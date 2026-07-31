@@ -2874,3 +2874,57 @@ testable now by 200 seeds at `k = 1, 2` (raise the lower side to the upper side'
 `λ_max − second_max`, SPECTRAL, so R93 bars the route to `harith`; and two-sided bimodality at a
 transition is textbook first-order phenomenology, so the PNAS attribution is VOCAB.
 Status: BANKED (measured) + REGISTERED.
+
+---
+
+## R114 (task #176, the stabilizer-ladder round, 2026-07-31) — a negative that gets stronger, and a control that was not one
+
+**THE DECOUPLING NEGATIVE HOLDS, AND IS STRONGER THAN ARGUED.** The subgroup lattice of `ℤ/2^k`
+is a chain, so `Stab(c) ⊇ ⟨2^j⟩` forces `Stab(c) ⊇ ⟨2^{j'}⟩` for all `j' ≥ j` — the rungs are
+nested and "symmetry retained" is a single integer. The strengthening the section left on the
+table: L6/M7 bank **time = fold depth**, and the fold tower *is* the `⟨2^j⟩` chain, so our
+"spatial" and "temporal" orders are **provably the same object**, not two that happen not to
+separate. **Prediction: negatives resting on a banked identity survive re-examination; negatives
+resting on "we could not find a second X" do not. When adjudicating a proof-shaped negative, look
+for whether the corpus already identifies the two objects it says are not independent.**
+Status: CONFIRMED + STRENGTHENED.
+
+**THE BOTTOM RUNG, AND A TRUNCATED LADDER AT THE PRIZE.** The Bragg step verifies:
+`H = ⟨2^j⟩`-invariance gives `ĉ(m)(ω^{2^j m} − 1) = 0`, so `ĉ(m) = 0` unless `2^{k−j} | m`; hence
+`{0,n/2}` kills only the odd characters and band-darkness needs `|H| ≥ d₀(q) = D`. Following it to
+the prize: `|H| | t` forces `|H| ≤ 2^{12}` (since `t = 2^{12}·127`) while band-darkness forces
+`|H| ≥ 2^{13}` — **the band-dark rung is empty at the prize**, which is the banked theorem
+`CRYSTAL.FRACTION.NEVER.INTEGRAL` (63 `μ_8192` blocks plus a 4096-point defect; R76's `.5` is the
+oddness of 127). **Prediction: the ladder's occupied rungs at the prize stop at `|H| = 2^{12}`, so
+any construction reaching for band-darkness through translation symmetry alone is empty before it
+starts.** Status: COMPOSED from banked results.
+
+**A CONTROL WHOSE NEGATIVE SIDE IS FORCED BY A TYPE CONDITION IS NOT A CONTROL — the round's
+method note.** The census compared `(D=2, D=3)` at composite `n` against `(D=2, D=3)` at a
+2-power, but `3 ∤ n` there, so `ONLY_3 = 0` **by divisibility**, not by lattice shape. The
+non-trivial control is a *comparable* pair at the same `n`: `n=16, t=8` gives `ONLY_E2 = 64`,
+`ONLY_E4 = 0`; `n=32, t=8` gives `1792`, `0` — **zero by nesting**. Grid side: `n=12, t=6` gives
+`18` and `4` simultaneously; `n=24, t=6` gives `216` and `24`. **Prediction: the discriminator is
+INCOMPARABILITY of the two subgroups, not compositeness of `n` and not the existence of two
+thresholds — a chain has graded thresholds too, merely nested. Any future "two transitions" claim
+should be tested by asking whether both ONLY-classes populate at once, which a chain forbids.**
+Fenced: weight-gated (`t` must be divisible by both block sizes — at `n=12, t=4` it fails), and
+type-level only, so no evidence about the prize instance. Status: MEASURED + CORRECTED.
+
+**§5 DIES TWICE, AND THE COSTUME WAS MISATTRIBUTED.** Defect proliferation maps to the near-flip
+family, which R84 measured **typical** — a saturated order parameter cannot mark a transition.
+Persistence decay fails R113's precondition test: a correlation decay needs a correlation time,
+which R105's no-symbol and R107's path-independence forbid. And it renames the **block/`d₀`
+threshold** (`q = E−1 → E`, band-dark iff `q < E`), **not** R13's annealed criterion `E[N] ~ 1` as
+pre-registered. **Prediction: the "fifth costume" prior keeps firing, but the object being worn
+must be named correctly each time — a negative ledger that accumulates wrong attributions stops
+working as the lookup table the precondition test needs.** Status: KILLED ×2 + attribution
+CORRECTED.
+
+**ON #150 (already banked by the curator), one adjudication left open.** The ladder is **not
+confirmed, not refuted**: its distinguishing prediction is the *step count* `k = log₂n`, and one
+drop fits every single-drop shape. The measurement's content is **two refutations and one
+survivor**. `l ≥ 3` is unreachable at any affordable scale — and since `C(n,16)` is smallest at the
+minimal `n = 32`, no larger `n` helps. **Prediction: the step count will stay untested by exhaustive
+census at every scale this programme can afford; if it is ever to be decided it must be by a
+non-exhaustive argument.** Status: ADJUDICATED (scoping unchanged).

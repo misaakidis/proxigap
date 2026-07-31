@@ -27323,3 +27323,291 @@ imported physics frames each die because the corpus has already proved absent th
 their mechanism requires — **no symbol, no angle, no divergence** — and the round's only positive is
 that the coexistence prediction **confirms on both sides** and thereby picks out which of `#163`'s two
 transition bands is the real one.
+
+---
+
+## R114 (task #176, the stabilizer-ladder round) — the group-theoretic negative **holds and is stronger than argued** (our time coordinate *is* the spatial chain, so the two candidate order parameters are provably one object); the composite-`n` census **confirms the mechanism but its 2-power control is trivial** — the real discriminator is *incomparability*, and the non-trivial control returns exactly `0` by nesting; §1(ii)'s bottom-rung correction is right and has a **prize-level consequence already banked as a theorem**: the band-dark rung is **empty** at the prize; §5 dies twice over (2026-07-31)
+
+*Adjudicates DEEP §"SPATIAL/TEMPORAL DECOUPLING: THE STABILIZER LADDER" (`286f4df`) against the
+builder's `#177` item 3 composite-`n` census (`baeae46`) and item 2's `D(l)` discriminator (`8a98515`).
+The section's author asked to be judged on §2 and §3 and to have the rest treated ruthlessly; that is
+what happened. Verification in `experiments/r114_chain_vs_grid.py` — exhaustive, exact, and
+deliberately **not** reusing the census's own `is_block_config`/pair machinery, so the lattice claim is
+tested independently of the code that produced the census. Consulted backwards first (R112, R113) and
+the law paid three times: R113 had already proved §1(i) in shell language, R76 had already banked the
+`63.5`, and `CRYSTAL.FRACTION.NEVER.INTEGRAL` had already banked §1(ii)'s prize-level consequence as a
+theorem — so the round's largest positive is a composition of banked results, not a new one.*
+
+### R114.0 Verdicts
+
+```text
+   ITEM 1a sec.1(i) IS CORRECT -- AND IS R113's THEOREM IN A SECOND VOCABULARY.  "Q = 0 iff
+   [CONF]   Stab(c) != {0}" at n = 2^k: every nontrivial subgroup of Z/2^k contains the unique
+            minimal one {0, n/2}, so a nontrivial stabilizer forces fold-invariance, and
+            conversely.  R113 proved the same statement one round earlier in shell language --
+            "Q = 0 iff minimal-H closed shell" -- verified exhaustively at n = 16.  n/2 in
+            Stab(c) and "c is a union of {0,n/2}-cosets" are the same condition written twice.
+            NO NEW CONTENT, and the agreement is a genuine cross-check of both rounds
+   ITEM 1b sec.1(ii)'s SELF-CORRECTION IS CORRECT, and the Bragg step verifies in one line.
+   [CONF]   If c is invariant under H = <2^j> then chat(m)*(omega^{2^j m} - 1) = 0, so
+   [EXACT]  chat(m) = 0 unless 2^k | 2^j m, i.e. unless 2^{k-j} | m -- exactly as stated.
+            H = {0, n/2} = <2^{k-1}> therefore kills ONLY the odd characters.  BAND-DARKNESS
+            (chat(m) = 0 for all band rows m = 1..q) needs 2^{k-j} > q, i.e. |H| >= d0(q) = D:
+            THE BAND-DARK SET IS THE |H| >= D STRATUM, which is the banked block structure.
+            So "Q = 0 detects one rung, not crystallinity" is right, and the gap between the
+            two is the whole ladder from |H| = 2 up to |H| = D
+   ITEM 1c AND THE PRIZE-LEVEL CONSEQUENCE IS ALREADY A BANKED THEOREM, which the section did
+   [CONF]   not know it was re-deriving.  A weight-t union of H-cosets needs |H| | t; at the
+   [PRIOR]  prize t = 520192 = 2^12 * 127, so |H| <= 2^12; band-darkness needs |H| >= D =
+            d0(4096) = 2^13.  THE TWO CONDITIONS ARE INCOMPATIBLE: THE BAND-DARK RUNG OF THE
+            LADDER IS EMPTY AT THE PRIZE.  This is CRYSTAL.FRACTION.NEVER.INTEGRAL, a banked
+            THM which proves it at EVERY radius, not just this one ("d0(n/2 - j) never divides
+            j"), and which already records the exact structure -- the prize fibre is 63 full
+            mu_8192 blocks PLUS a 4096-point defect, the defect is exactly D/2 = q, and the
+            ".5" in R76's 63.5 IS the oddness of 127.  CONSEQUENCE FOR THE LADDER, stated
+            positively: at the prize the ladder's OCCUPIED rungs are |H| = 1, 2, ..., 2^12 and
+            every rung from 2^13 up is EMPTY -- it is truncated exactly where band-darkness
+            would begin.  Nothing to bank as new; the composition is the product
+   ITEM 2  sec.2's TRANSPORT VERDICT HOLDS, AND IS STRONGER THAN THE SECTION ARGUES.  As
+   [CONF]   written: decoupling needs two independent order parameters, the subgroup lattice of
+   [+STR]   Z/2^k is a CHAIN, so the rungs are nested (Stab contains <2^j> forces Stab contains
+            <2^{j'}> for all j' >= j) and "the amount of symmetry retained" is a single
+            integer.  Correct.  THE STRENGTHENING THE SECTION LEFT ON THE TABLE: it silently
+            reads "temporal order" as a rung of the SAME spatial chain, which looks like a
+            substitution -- but the corpus has BANKED that identification.  L6/M7 bank TIME =
+            FOLD DEPTH with the arrow supplied by the co-isometry asymmetry T*T != TT*, and
+            the fold tower is the <2^j> chain.  So our two candidate order parameters are not
+            merely non-independent, THEY ARE PROVABLY THE SAME OBJECT.  The negative does not
+            rest on "we could not find a second parameter"; it rests on a banked identity
+   ITEM 3a THE COMPOSITE-n CENSUS CONFIRMS THE MECHANISM -- BUT ITS 2-POWER CONTROL IS
+   [CORR]   TRIVIAL, and this is the round's main correction to the builder.  The census
+            compared (D=2, D=3) at composite n against (D=2, D=3) at 2-power n and concluded
+            chain-vs-grid.  But at a 2-power, D = 3 IS NOT A DIVISOR AT ALL, so ONLY_3 and
+            BOTH are zero BY DIVISIBILITY, not by lattice shape -- the builder says so itself
+            ("D=3 is not even a valid divisor").  A contrast whose negative side is forced by
+            divisibility does not test a claim about the subgroup LATTICE
+   ITEM 3b THE NON-TRIVIAL CONTROL, RUN HERE, AND IT PASSES.  The right 2-power control is a
+   [MEAS]   COMPARABLE pair, e.g. (E=2, E=4).  Exhaustive, exact, independent of the census
+   [EXACT]  code:  n=16 t=8 -> ONLY_E2 = 64, ONLY_E4 = 0, BOTH = 6;  n=16 t=4 -> 24, 0, 4;
+            n=32 t=8 -> 1792, 0, 28.  ONLY_E4 IS EXACTLY ZERO, BY NESTING (E4-invariance
+            implies E2-invariance), not by divisibility.  And the grid side: n=12 t=6 ->
+            ONLY_E2 = 18, ONLY_E3 = 4, BOTH = 2, both ONLY-classes SIMULTANEOUSLY NONEMPTY;
+            n=24 t=6 -> 216, 24, 4.  THE SHARPENED STATEMENT: the discriminator is not
+            compositeness of n and not the existence of two thresholds -- a chain has graded
+            thresholds too, they are merely nested -- it is INCOMPARABILITY of the two
+            subgroups.  For subgroups H1, H2 of any finite abelian G, both ONLY-classes can be
+            nonempty ONLY IF H1 and H2 are incomparable; in a chain every pair is comparable,
+            so AT MOST ONE is ever populated.  Confirmed inside a grid too: at n=24 the
+            COMPARABLE pair (E2, E4) still gives ONLY_E4 = 0
+   ITEM 3c TWO FENCES THE CENSUS NEEDS AND DOES NOT CARRY.  (a) THE EFFECT IS WEIGHT-GATED:
+   [FENCE]  at n=12, t=4 the grid signature FAILS (ONLY_E3 = 0), because a union of 3-element
+            cosets needs 3 | t.  The census used t = lcm(2,3) = 6 for exactly this reason but
+            did not state it as a condition -- "both ONLY-classes nonempty" requires t
+            divisible by both block sizes, so it is a statement about (G, t), not about G.
+            (b) TYPE-LEVEL ONLY, and the section's own deflation is CORRECT and load-bearing:
+            a composite-n decoupling is a fact about G's subgroup lattice and NOT evidence
+            about the prize instance, which is n = 2^20, a chain, hence single-transition by
+            item 2.  The census is at n <= 48 with t = 6
+   ITEM 3d THE BLIND-SPOT CLAIM WAS PARTIALLY FALSE, and the builder recorded it correctly and
+   [CORR]   unprompted -- carried here so the correction is in the round log and not only in a
+            results file.  Composite n HAD been run in this repo before
+            (g1_mixed_radix_richer_forms.py, middle_m_sweep_part{A,B}.py, tower_detector.py,
+            c1_T2_census.py, at n in {12,20,24,28,30,40,44,48,56,80,...}) via the cyclotomic /
+            GFA toolset, finding a Theta(n) syndrome-0 mu_q-coset collision floor for an odd
+            prime factor against O(1) for a pure 2-power.  THAT ANSWERS A DIFFERENT QUESTION
+            ("does an odd factor create more structure").  What had genuinely never been run
+            is the separability question on THIS session's crystal/gas machinery.  The blind
+            spot is real but narrower than the section claimed
+   ITEM 4  sec.4's THIRD SHAPE: ALREADY BANKED BY THE CURATOR, and the banked scoping is
+   [PRIOR]  correct as written.  D150.DISCRIMINATOR... records one sharp drop, a flat floor at
+            exactly 0, then a vacuum, across three cells and four orders of magnitude in p;
+            Landauer-geometric REFUTED (a single discontinuous drop to exactly 0, not
+            successively smaller positive values), R93 holographic REFUTED (no oscillation, no
+            blow-up), the ladder MATCHING at its first rung only.  THE REACHABILITY FENCE IS
+            ALREADY IN THE STATEMENT and is exactly right: shell l needs n >= 2^{l+2}, so
+            l = 3 forces C(32,16) = 601,080,390 (40x the cap), and since C(n,16) is SMALLEST
+            at that minimal n = 32, NO LARGER n HELPS -- l >= 3 is unreachable at any
+            affordable scale.  R114 ADDS ONE ADJUDICATION THE CURATOR LEFT OPEN: the ladder is
+            NOT CONFIRMED, it is NOT REFUTED.  Its distinguishing prediction is the STEP COUNT
+            k = log2 n, and one drop is consistent with every single-drop shape; what the
+            measurement establishes is two refutations and one survivor.  Consistent with
+            R90.3's zero-width theorem (Hess(Q) = 2n P_anti, a projection, spectrum {0, 2n}),
+            which explains the zero width at the shell-0-vs-rest split rather than
+            accommodating it -- the l=1/l=2 extension is measured, not proven
+   ITEM 5a sec.5's DEFECT-PROLIFERATION MECHANISM IS DEAD, on the section's own cited
+   [KILL]   measurement.  Defect proliferation maps to the near-flip family; R84 measured
+            near-flips TYPICAL (0.88, 0.82, 0.46).  An order parameter already saturated in
+            the regime of interest cannot mark a transition -- the section offered two
+            readings ("wrong observable" or "we sit past that stage") and the first is correct,
+            because "past that stage" would require the observable to have been unsaturated
+            somewhere reachable, and R84 measured it typical exactly where the question lives
+   ITEM 5b sec.5's PERSISTENCE-DECAY MECHANISM IS DEAD ON A PRECONDITION, R113's test applied
+   [KILL]   again.  "Decay of directional persistence" is a TEMPORAL CORRELATION DECAY; it
+            requires a correlation time.  R105 banked no symbol and R107 banked
+            path-independence of census observables (no hysteresis), so there is no decay to
+            measure.  Naming it after M7's co-isometry asymmetry renames the ARROW, which is
+            banked, and supplies no rate
+   ITEM 5c AND THE COSTUME IS MISIDENTIFIED -- a correction to the pre-registered expectation.
+   [CORR]   The section's author, and the brief, expected sec.5 to be a fifth costume of R13's
+            ANNEALED criterion.  It is not: the census's transitions sit at q = E - 1 -> E,
+            which is the exact combinatorial BLOCK criterion (d0(q) = least power of 2
+            exceeding q, band-darkness iff q < E), not E[N] ~ 1.  So the melting vocabulary
+            renames the BLOCK/d0 threshold.  The verdict is unchanged -- VOCAB, no content --
+            but the banked object it renames should be named correctly, or the negative ledger
+            accumulates a wrong attribution
+   METHOD  THE PRECONDITION TEST (R113) FIRES AGAIN, ONCE: persistence decay needs a
+   [NOTE]   correlation time and R105/R107 forbid one.  AND A SECOND METHOD NOTE, new: WHEN A
+            CONTROL'S NEGATIVE SIDE IS FORCED BY A TYPE CONDITION (here, 3 not dividing n),
+            IT IS NOT A CONTROL.  The census's chain-vs-grid contrast needed a comparable pair
+            at the SAME n, and the difference between "zero by divisibility" and "zero by
+            nesting" is the whole claim
+   BIT-GAIN      0.0000
+```
+
+### R114.1 The finding, and its fences
+
+**The group-theoretic negative is the section's real product, and it is stronger than the section
+argued.** As written it is already sound: the subgroup lattice of `ℤ/2^k` is totally ordered, so
+`Stab(c) ⊇ ⟨2^j⟩` forces `Stab(c) ⊇ ⟨2^{j'}⟩` for every `j' ≥ j`, the rungs are nested, and "how much
+translation symmetry survives" is a single integer rather than two coordinates. What the section
+treated as an interpretive move — reading "temporal order" as a rung of the *spatial* chain — is not a
+move at all: **the corpus has banked that identification.** L6/M7 bank *time = fold depth*, with the
+arrow supplied by the co-isometry asymmetry `T*T ≠ TT*`, and the fold tower **is** the `⟨2^j⟩` chain.
+So the two candidate order parameters are not merely non-independent; they are the same object under
+two names, and the negative rests on a banked identity rather than on a failure to find a second
+parameter. That is the difference between "we cannot decouple" and "there is nothing to decouple", and
+the section was entitled to the second.
+
+**The bottom-rung correction is right, and its prize-level consequence is already a theorem.** The
+Bragg step verifies immediately — `H`-invariance gives `ĉ(m)(ω^{2^j m} − 1) = 0`, so `ĉ(m) = 0` unless
+`2^{k−j} | m` — and therefore `{0, n/2}` kills only the odd characters while band-darkness needs
+`|H| ≥ d₀(q) = D`. The section stopped there. Following it to the prize: a weight-`t` union of
+`H`-cosets needs `|H| | t`, and `t = 520192 = 2^{12}·127` gives `|H| ≤ 2^{12}`, while band-darkness
+needs `|H| ≥ 2^{13}`. **The two conditions are incompatible: the band-dark rung is empty at the
+prize.** This is not new — it is `CRYSTAL.FRACTION.NEVER.INTEGRAL`, a banked theorem proving
+`d₀(n/2 − j) ∤ j` at *every* radius, which already records that the prize fibre is 63 full `μ_8192`
+blocks plus a 4096-point defect, that the defect is exactly `D/2 = q`, and that **R76's `.5` in `63.5`
+is the oddness of `127`**. Stated positively for the ladder: at the prize the occupied rungs are
+`|H| = 1, 2, …, 2^{12}` and every rung from `2^{13}` up is empty — **the ladder is truncated exactly
+where band-darkness would begin.** The composition is the product; nothing new is banked from it.
+
+**The census confirms the mechanism, but the control it used cannot test the claim it was aimed at.**
+The builder compared `(D=2, D=3)` at composite `n` against `(D=2, D=3)` at a 2-power and read the
+contrast as chain-versus-grid. At a 2-power, `3 ∤ n`, so `ONLY_3` and `BOTH` are zero **by
+divisibility** — as the builder itself states. A contrast whose negative side is forced by a type
+condition is not a control. The non-trivial control is a **comparable** pair at the same `n`, and it
+was run here, independently of the census's own `is_block_config`/pair machinery: at `n = 16, t = 8`,
+`ONLY_E2 = 64` and `ONLY_E4 = 0`; at `n = 32, t = 8`, `1792` and `0`. **`ONLY_E4` is exactly zero by
+nesting**, since `E4`-invariance implies `E2`-invariance. On the grid side, `n = 12, t = 6` gives
+`ONLY_E2 = 18` and `ONLY_E3 = 4` **simultaneously**, and `n = 24, t = 6` gives `216` and `24`. So the
+sharpened statement is: **the discriminator is incomparability of the two subgroups**, not
+compositeness of `n`, and not the existence of two thresholds — a chain has graded thresholds too,
+they are merely nested. For subgroups `H₁, H₂` of any finite abelian group, both "only" classes can be
+populated only if `H₁ ⊄ H₂` and `H₂ ⊄ H₁`; in a chain every pair is comparable, so at most one is ever
+populated. Verified inside a grid as well: at `n = 24` the comparable pair `(E2, E4)` still returns
+`ONLY_E4 = 0`.
+
+**Two fences the census result needs.** First it is **weight-gated**: at `n = 12, t = 4` the grid
+signature fails outright (`ONLY_E3 = 0`), because a union of 3-element cosets needs `3 | t`. The
+builder chose `t = lcm(2,3) = 6` for precisely this reason but did not record it as a condition, so the
+statement is about `(G, t)` and not about `G` alone. Second, the section's own advance deflation is
+correct and load-bearing and must travel with the result: **a composite-`n` decoupling is a fact about
+`G`'s subgroup lattice, not evidence about the prize instance**, which is `ℤ/2^{20}` — a chain, hence
+single-transition by the negative above. The census runs at `n ≤ 48` with `t = 6`. The blind-spot claim
+that motivated it was **partially false**, and the builder caught that itself: composite `n` had been
+run before in this repo through the cyclotomic/GFA toolset (finding a `Θ(n)` syndrome-0 coset collision
+floor for an odd prime factor against `O(1)` for a 2-power), which answers a different question. The
+untested gap was the separability question on *this* session's crystal/gas machinery, and it was real.
+
+**§5 dies twice, and the costume was misidentified.** Defect proliferation maps to the near-flip
+family, and R84 measured near-flips **typical** — an order parameter already saturated where the
+question lives cannot mark a transition, which decides between the section's two offered readings in
+favour of "wrong observable". Persistence decay fails R113's precondition test: a decay of directional
+persistence *is* a temporal correlation decay and needs a correlation time, which R105's no-symbol and
+R107's path-independence forbid; naming it after M7's co-isometry asymmetry renames the banked arrow
+and supplies no rate. And the pre-registered expectation — that §5 would be a fifth costume of R13's
+**annealed** criterion — is **wrong about which object it renames**. The census's transitions sit at
+`q = E − 1 → E`, which is the exact combinatorial **block** criterion (`d₀(q)` = least power of 2
+exceeding `q`; band-darkness iff `q < E`), not `E[N] ~ 1`. The verdict is unchanged — VOCAB, no content
+— but the attribution matters, because a negative ledger that accumulates wrong attributions stops
+being usable as the lookup table R113 made it.
+
+**On §4, one adjudication the curator left open.** `D150.DISCRIMINATOR…` is already banked, with the
+reachability fence correct as written (shell `l` needs `n ≥ 2^{l+2}`; `l = 3` forces
+`C(32,16) = 601,080,390`, forty times the cap; and since `C(n,16)` is *smallest* at that minimal
+`n = 32`, no larger `n` helps). What the banked statement records as "the ladder MATCHES" should be
+read as **not refuted**, not as confirmed: the ladder's distinguishing prediction is the *step count*
+`k = log₂n`, and a single drop is consistent with every single-drop shape. **The measurement's content
+is two refutations and one survivor** — Landauer-geometric dies because the drop is to *exactly* zero
+rather than to a smaller positive value, R93-holographic dies because nothing oscillates or blows up.
+The zero width is not a surprise but a banked theorem: R90.3's `Hess(Q) = 2n·P_anti` is a projection
+with spectrum `{0, 2n}`, so there is no transition width on the shell axis at all — and that covers the
+shell-0-vs-rest split, with the `l=1`/`l=2` extension measured rather than proven.
+
+### R114.2 What changed
+
+```text
+   CONFIRMED     sec.1(i): Q = 0 iff Stab(c) != {0} at n = 2^k -- and it is R113's "Q = 0 iff
+                 minimal-H closed shell" in stabilizer vocabulary.  A cross-check of two
+                 rounds, no new content
+   CONFIRMED     sec.1(ii): the Bragg step verifies (chat(m) = 0 unless 2^{k-j} | m), so
+                 {0,n/2} kills only the ODD characters and band-darkness needs |H| >= d0(q)
+   COMPOSED      AND THE PRIZE-LEVEL CONSEQUENCE IS A BANKED THEOREM: |H| | t forces
+   [PRIOR]       |H| <= 2^12 while band-darkness forces |H| >= 2^13, so THE BAND-DARK RUNG IS
+                 EMPTY AT THE PRIZE -- CRYSTAL.FRACTION.NEVER.INTEGRAL, which proves it at
+                 every radius and records the prize fibre as 63 mu_8192 blocks plus a
+                 4096-point defect, with R76's .5 being the oddness of 127.  The ladder is
+                 truncated exactly where band-darkness would begin
+   CONFIRMED     sec.2's decoupling negative -- AND STRENGTHENED: L6/M7 bank TIME = FOLD
+   [+STRENGTH]   DEPTH, and the fold tower IS the <2^j> chain, so the two candidate order
+                 parameters are PROVABLY THE SAME OBJECT.  Not "we cannot decouple" but
+                 "there is nothing to decouple", resting on a banked identity
+   CORRECTED     THE CENSUS'S 2-POWER CONTROL IS TRIVIAL: at a 2-power 3 does not divide n, so
+                 ONLY_3 = 0 BY DIVISIBILITY, not by lattice shape.  A control whose negative
+                 side is forced by a type condition is not a control
+   MEASURED      THE NON-TRIVIAL CONTROL, run independently of the census machinery: at 2-power
+   [EXACT]       n with the COMPARABLE pair (E2,E4), ONLY_E4 = 0 EXACTLY, by nesting
+                 (n=16 t=8: 64/0/6; n=16 t=4: 24/0/4; n=32 t=8: 1792/0/28); at composite n with
+                 the INCOMPARABLE pair (E2,E3), both ONLY-classes populate simultaneously
+                 (n=12 t=6: 18/4/2; n=24 t=6: 216/24/4).  THE DISCRIMINATOR IS INCOMPARABILITY,
+                 not compositeness and not two thresholds -- a chain has graded thresholds too,
+                 merely nested.  Confirmed inside a grid: at n=24 the pair (E2,E4) gives 0
+   FENCED        THE GRID SIGNATURE IS WEIGHT-GATED (n=12, t=4 fails: ONLY_E3 = 0, since a
+                 3-coset union needs 3 | t) -- a statement about (G,t), not about G; and it is
+                 TYPE-LEVEL ONLY, with the section's own advance deflation correct: not
+                 evidence about the prize instance, which is a chain
+   CARRIED       THE BLIND-SPOT CLAIM WAS PARTIALLY FALSE (composite n had been run via the
+                 cyclotomic/GFA toolset for a different question), recorded by the builder
+                 unprompted and carried into the round log
+   ADJUDICATED   sec.4 / #150: the banked reachability fence is correct as written; R114 adds
+                 that the ladder is NOT CONFIRMED but NOT REFUTED -- its distinguishing
+                 prediction is the STEP COUNT, and one drop fits every single-drop shape.  The
+                 content is TWO REFUTATIONS AND ONE SURVIVOR, with R90.3's projection theorem
+                 explaining the zero width rather than accommodating it
+   KILLED x2     sec.5: defect proliferation dies on R84 (near-flips TYPICAL -- a saturated
+                 order parameter cannot mark a transition); persistence decay dies on R113's
+                 precondition test (a correlation decay needs a correlation time; R105 no
+                 symbol, R107 path-independence)
+   CORRECTED     AND THE COSTUME WAS MISIDENTIFIED: sec.5 renames the BLOCK/d0 threshold
+                 (q = E-1 -> E, band-darkness iff q < E), NOT R13's annealed criterion
+                 (E[N] ~ 1).  Verdict unchanged, attribution fixed
+   METHOD        NEW: a control whose negative side is forced by a type condition is not a
+                 control -- "zero by divisibility" and "zero by nesting" are different claims,
+                 and only the second tests a lattice
+   CONFIRMED     R110's consult-backwards law, three times in one round: R113 had sec.1(i),
+                 R76 had the 63.5, and CRYSTAL.FRACTION.NEVER.INTEGRAL had sec.1(ii)'s prize
+                 consequence.  The round's largest positive is a COMPOSITION of banked results
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The stabilizer ladder's group-theoretic negative **survives and
+gets stronger**: the subgroup lattice of `ℤ/2^k` is a chain so the rungs are nested, and because
+L6/M7 bank *time = fold depth* with the fold tower being that very chain, our "spatial" and "temporal"
+orders are **provably one object** rather than two that happen not to separate — while the bottom-rung
+correction is right and composes with `CRYSTAL.FRACTION.NEVER.INTEGRAL` into the sharp statement that
+at the prize the ladder's occupied rungs stop at `|H| = 2^{12}` and **the band-dark rung is empty**.
+The composite-`n` census confirms the mechanism but not with the control it used — at a 2-power
+`ONLY_3` is zero by *divisibility*, so the real test is a **comparable** pair, which returns
+`ONLY_E4 = 0` exactly by *nesting*, making **incomparability** and not compositeness the discriminator
+— and §5 dies twice, on R84's typical near-flips and on R113's precondition test, while renaming the
+block/`d₀` threshold rather than the annealed criterion it was expected to be wearing.
