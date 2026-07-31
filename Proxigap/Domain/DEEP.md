@@ -7623,3 +7623,109 @@ knife-edge is derived); items 2/5 apply the fit logic only to the
 UNDERIVED threshold constant, where fitting is honest because the
 answer is not known. And Zaslavskii's trace-integral observable is
 blind here (totals never split) — no item above uses it.
+
+---
+
+## THE ACTIVATION THESIS (orchestrator, 2026-07-31, feeds R118)
+
+User's direction, verbatim core: *"the code crystal as the informational
+substrate, setting the laws of the universe, and the physical reality
+arises from 'activating' it — its space, its resonance/wave."* My own
+reasoning and generalization below, built strictly on banked material
+with corrections carried. NOT adjudicated — R118's job.
+
+### 1. What the substrate is (banked, settled)
+
+The substrate is the domain `(G,R,H)`: complete three ways (R109),
+`T = 0`, undriven, spinless, radiationless, extremal, its ground-state
+manifold macroscopically degenerate, its identities conserving totals.
+**Pure law, no events.** Every physics-face round has confirmed the
+same division: the exact structure (Mackey orbits, mass–ramification,
+Bragg/Born, Donoho–Stark, action quantum) is LAW; nothing in the
+substrate alone moves.
+
+### 2. "Activation" is not one thing — it is exactly THREE banked maps
+
+The corpus already contains three inequivalent ways the static substrate
+acquires phenomena, and the user's word "activating" conflates them.
+Naming them is the section's main content:
+
+**(A) SECTOR ACTIVATION (excitation).** Populate the anti-invariant
+content: `B > 0` breaks fold-invariance, and EVERYTHING thermodynamic
+follows from that one departure — energy `Q = nB`, temperature `T(B)`,
+Landauer cost, the stabilizer ladder's rungs. The crystal is the vacuum;
+matter/heat = distance from the ground-state manifold. (Banked spine:
+R107, this session's §temperature; #150's measured one-step profile.)
+
+**(B) STATE ACTIVATION (the ensemble).** Put the substrate in a state:
+quenched instance = Boulware vacuum, annealed ensemble =
+Hartle–Hawking thermal state (the brick-wall section). "Temperature of
+the universe" is a property of the STATE, not the substrate — and the
+measured condensation says the true state is the vacuum, colder than
+the ensemble predicts.
+
+**(C) PROBE ACTIVATION (the observer).** R109's corrected centre: the
+band is a probe with a budget; time = fold depth with the co-isometry
+arrow (M7); the wall = observer resource cost. What a bounded observer
+extracts IS the phenomenology; the substrate unprobed has no
+phenomenology at all.
+
+**The user's "resonance/wave" is the SPECTRAL SIDE of (A)+(C), with
+the banked correction attached:** everything is a standing wave (R78 —
+no oriented oscillation, no temporal resonance); "wave" here means the
+character decomposition, "resonance" means Bragg alignment (dark band
+= engineered anti-resonance, per the R113 seeds). The phase torus —
+the natural home of "oscillation" — is the FORMAL layer, and R104
+proved it does not act on the genuine configuration space. So:
+resonance is structural, not temporal. Any version of the thesis that
+lets the substrate literally oscillate dies on three banked theorems.
+
+### 3. The generalization (the part the user asked for)
+
+Type-level over `(G,R,H)`, every instance is a universe with the same
+three-layer anatomy:
+
+| layer | content | our instance |
+|---|---|---|
+| LAW | the exact identities — conserved TOTALS, orbit structure, dualities | Parseval, Mackey, mass·ramification = φ(n), Bragg |
+| PHENOMENON | sector content under an activation (A/B/C) | Q, T(B), condensation, the census |
+| EPISTEMICS | whether a small probe is faithful at an instance | **harith** |
+
+**The generalized claim: every (G,R,H)-universe has its own harith** —
+the question of whether its boundary interface (the band-analogue,
+sized at capacity) separates at the instance. In this framing the prize
+conjecture is not A question about OUR crystal; it is THE canonical
+question any activated substrate poses about itself: **"can this
+universe be known from its surface, at its own capacity, by an observer
+it contains?"** The wall (~2^1048519.5 lines) is then a LAW OF THE
+OBSERVER: the substrate is complete, the interface is exactly
+capacity-sized, and the residual question is only ever whether the
+cheap probe is faithful — which R109 already banked as the corrected
+centre, here restated as the universal form.
+
+### 4. Kill-tests for R118
+
+1. **The three-activations split**: are (A)/(B)/(C) genuinely
+   inequivalent, or does the corpus already identify two of them?
+   (Candidate collapse: (B) is (A) averaged — the annealed ensemble is
+   a mixture over sectors. If so, the honest count is TWO activations:
+   excitation and observation.)
+2. **The universality claim** (§3, "every instance has its own
+   harith"): is this banked anywhere as a type-level statement, or is
+   it new? If new, its first test is the CENSUS: sub-prize instances
+   each have a band-separation question, and the census has ANSWERED
+   many of them (sporadics exist below threshold = the probe fails
+   there). So the generalized harith is: probe faithfulness holds iff
+   at/above capacity — which is R79's threshold read epistemically.
+   Check that this is a re-reading, not a new claim, and bank it as
+   the LENS if so.
+3. **The "laws = totals" identification**: LAW-layer = exactly the
+   identities that conserve totals (R97/R98). Then the split diagnostic
+   becomes: PHENOMENA are precisely what laws do not determine — the
+   splits. Is that a theorem-shaped statement or a tautology? One
+   consult against the banked split-diagnostic claims decides.
+4. **Falsifiability fence (mandatory, R54):** as a claim about OUR
+   physical universe the thesis remains unfalsifiable-as-stated (no
+   forced quantitative output). The thesis survives ONLY as a
+   statement about the (G,R,H) type and its instances. Any drift into
+   "and therefore our sky" must be cut on sight.
