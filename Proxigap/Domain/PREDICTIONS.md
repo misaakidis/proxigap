@@ -3155,3 +3155,39 @@ mismatch is worth testing first in R120.** Status: NATIVE + partial support gran
 the third banked "not posable" verdict to convert into a well-posed question under the added layer
 (after R117's reachability and connectivity pair) — which suggests the dynamics extension's main
 product is the CONVERSION of existing verdicts, not any new formalism.** Status: PARKED, conditional.
+
+---
+
+## R119 (task #182, Schrödinger / oscillator, 2026-07-31) — a decoupling that earns an import
+
+**THE GAUSSIAN'S TWO ROLES COME APART, AND CAN BE COUNTED.** Minimum-uncertainty and zero-energy are
+**independent**: `n=16` gives 31 DS-equality vs 255 `Q=0`, with 16 in the first not the second (the
+**singletons** — `|supp|=1`, `|supp ĉ|=n`, `B=1`, `Q=n`) and 240 in the second not the first.
+**Prediction: where an imported object carries two roles at once, the crystal will generally separate
+them, and the separation identifies which role any argument is leaning on. Look for decouplings
+before looking for matches.** Status: CORRECTED (candidate 4).
+
+**A CARDINALITY TRAP, RECORDED.** At `n=8` both counts are 15 and the sets still differ (intersection
+7). **Prediction: equal counts will keep being mistaken for equal sets at small `n`; compare
+membership, never cardinality.** Status: TRAP RECORDED.
+
+**AND THE INTERSECTION IS THE COMB — so candidate 3 is right, for a reason.** DS-equality = cosets of
+subgroups *including* the trivial one; `Q=0` **iff** the stabilizer is nontrivial (R114). The
+intersection is exactly the comb family. **Prediction: this is the shape of an earned import under
+the anti-overfit clause — the crystal singles out the object by an intersection it computes on its
+own, without reference to the import. Imports that cannot be re-derived this way should stay
+phenomena.** Status: CONFIRMED + EARNED.
+
+**ONE MISSING STRUCTURE EXPLAINS THREE OF FIVE CANDIDATES.** The kinetic term (R105's no symbol)
+makes zero-point energy exactly zero (`½ℏω` is the price of localizing *against* a kinetic term),
+makes our discreteness **integrality** rather than **confinement**, and turns candidate 2 into the
+dynamics extension itself. **Prediction: the precondition test's newest mode is PARTITIONING a batch
+before adjudication — expect multi-candidate seeds to split into base-object questions and
+extension questions along exactly one missing structure.** Status: POLICY, fourth round.
+
+**TWO ITEMS HAND TO R124, AND THEY ARE THE SAME ITEM.** `H = Vladimirov + Q` is inventory item (iii);
+the ladder kill-test resolves to the single-flip move, which is candidate dynamics (a). **Prediction:
+the ladder has NO canonical `a†` — the rungs are massively degenerate (`Ω(B)` states each), so only a
+rung count exists. And one constraint on the extension: since `Q` is diagonal, ANY added kinetic term
+is the entire source of non-stationarity, so the extension's whole content is off-diagonal and none
+of it is constrained by `Q`.** Status: REGISTERED ×2 (now five R124 items from adjudication rounds).

@@ -28691,3 +28691,214 @@ none collapse. But the generalization splits, and its substantive half is **circ
 the framing half may be banked as a lens; the whole thesis then survives **only** as a type-level
 statement under R54, and only in its static reading, because *activation as a process* needs a dynamics
 the base object does not have — which is precisely the clause R124 exists to test.
+
+---
+
+## R119 (task #182, Schrödinger / oscillator) — the Gaussian's **two roles come apart**, and that is the round's positive: minimum-uncertainty and zero-energy are **independent** properties here (they cross — singletons saturate uncertainty at `Q = n`, and 240 of 255 ground states do not saturate), and **the comb is exactly their intersection**, which is *why* it is the oscillator-ground-state analogue. Candidate 4 is corrected in the process; the kinetic term and the ladder both hand to R124 (2026-07-31)
+
+*Adjudicates `notes/schrodinger_oscillator_seed.md` (five pre-registered candidates; **provenance
+flagged in the note itself — the quotes are user-supplied, not scanner-verified**, so nothing below
+rests on a quotation). Precondition test first, as standing policy. Phenomena-over-mechanisms format.
+Measurement in `experiments/r119_ds_vs_Q.py`: exhaustive over **all** `2^n` configurations at `n = 8, 16`,
+with Fourier supports decided by **exact integer arithmetic** — at `n = 2^k` the minimal polynomial of
+`ζ` is `x^{n/2}+1`, so `ĉ(m) = 0` is tested by reducing the exponent-count vector mod `x^{n/2}+1` and
+checking for the zero vector; no floats anywhere. Candidates 2 and 3's ladder half are **handed to R124
+rather than duplicated**, per the coordinator's coordination instruction.*
+
+### R119.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST ON ALL FIVE.  (1) needs a Hamiltonian and a state
+   [MIXED]  space -- PRESENT (Q, configurations).  (2) needs a KINETIC TERM, i.e. a symbol or
+            dispersion relation -- ABSENT, R105.  (3) needs an uncertainty principle and an
+            energy -- BOTH PRESENT (Donoho-Stark #91, Q).  (4) same as (3) -- PRESENT.  (5)
+            needs CONFINEMENT, i.e. bound states, which presupposes a kinetic term to be bound
+            AGAINST -- ABSENT, same missing structure as (2).  SO THE TEST SPLITS THE SEED
+            CLEANLY BEFORE ANY ADJUDICATION: candidates 1, 3, 4 are about the base object and
+            can be settled here; candidates 2 and 5 both turn on the ONE missing structure, the
+            kinetic term, and 2 is therefore not a discovery about the base object at all --
+            IT IS THE DYNAMICS EXTENSION, and belongs to R124
+   ITEM 4  THE ROUND'S RESULT, AND IT CORRECTS THE SEED.  Candidate 4 proposed "the crystal has
+   [CORR]   zero-point UNCERTAINTY (exactly saturated) with zero zero-point ENERGY".  MEASURED
+   [EXACT]  EXHAUSTIVELY, and the truth is sharper and different: MINIMUM-UNCERTAINTY AND
+            ZERO-ENERGY ARE INDEPENDENT PROPERTIES -- the two sets CROSS.
+
+              n     DS-equality   Q = 0   DS and not Q=0   Q=0 and not DS   intersection
+              8         15          15          8                8               7
+              16        31         255         16              240              15
+
+            BOTH DIFFERENCES ARE NONEMPTY.  The DS-equality configs failing Q = 0 are exactly
+            the n SINGLETONS: a singleton has |supp| = 1 and |supp chat| = n, so it saturates
+            |supp|*|supp chat| = n -- it IS minimum-uncertainty -- while its antipodal pair
+            disagrees, giving B = 1 and Q = n.  And 240 of the 255 zero-energy configs at
+            n = 16 do not saturate at all.  NOTE THE TRAP AVOIDED: at n = 8 the two counts are
+            BOTH 15, which would read as an identification on a coincidence of cardinalities;
+            the sets are different (intersection 7)
+   ITEM 3  AND THAT IS WHY CANDIDATE 3 IS RIGHT -- THE COMB IS EXACTLY THE INTERSECTION.  The
+   [CONF]   DS-equality set is the cosets of subgroups INCLUDING the trivial one; Q = 0 holds
+   [EXACT]  iff the stabilizer is NONTRIVIAL (R114's iff, R113's ground-state theorem).  So
+            DS-equality AND Q = 0 = the cosets of NONTRIVIAL subgroups = THE COMB FAMILY, up to
+            translation: 15 at n = 16 (8 + 4 + 2 + 1 cosets of <8>, <4>, <2>, <1>), 7 at n = 8.
+            Verified separately: every subgroup comb saturates |supp|*|supp chat| = n exactly at
+            n = 8, 16, 32.  SO THE IDENTIFICATION "COMB = THE CRYSTAL'S OSCILLATOR GROUND
+            STATE" IS EARNED, AND EARNED FOR A REASON RATHER THAN BY RESEMBLANCE: the Gaussian
+            plays exactly two roles -- minimum-uncertainty state AND unique ground state -- and
+            the comb family is precisely the set of configurations that plays BOTH.  Under the
+            anti-overfitting clause this is what an import earning its place looks like: it
+            names an object the crystal singles out on its own
+   PHENOM  PHENOMENON 1 -- STATIONARY STATES / STANDING WAVES.  CRYSTAL-NATIVE AND SIMPLER.  Q
+   [NATIVE] is DIAGONAL IN THE POSITION BASIS (Q = nB, B a function of the configuration alone),
+            so every configuration is already an eigenvector: THE WHOLE STATE SPACE IS THE
+            EIGENBASIS AND THERE IS NO EIGENVALUE PROBLEM TO SOLVE.  The time-independent
+            equation is not a simplification here, it is the entire theory -- and the reason the
+            time-DEPENDENT counterpart has none is banked: Schrodinger evolution is UNITARY
+            while the crystal's only evolution, the fold, is a CO-ISOMETRY with T*T != TT* (M7),
+            i.e. coarse-graining rather than Hamiltonian flow.  Candidate 1 CONFIRMED as stated
+   PHENOM  PHENOMENON 2 -- A DISCRETE SPECTRUM.  CRYSTAL-NATIVE, DIFFERENT MECHANISM, DO NOT
+   [NATIVE] IDENTIFY -- candidate 5's one-line adjudication, and the precondition test supplies
+   [DECL]   it: their discreteness comes from CONFINEMENT (bound states), and confinement
+            presupposes a kinetic term to be bound against, which R105 says we do not have.
+            Ours comes from INTEGRALITY: Q = nB with B an integer count of broken antipodal
+            pairs, so the spectrum is {0, n, 2n, ..., n^2/2} by arithmetic, not by boundary
+            conditions.  Same conclusion, incompatible mechanisms.  DECLINED as an
+            identification, kept as a phenomenon with a native account
+   PHENOM  PHENOMENON 3 -- ZERO-POINT ENERGY.  ABSENT, WITH THE MISSING STRUCTURE NAMED, and
+   [ABSENT] the naming is the content: (1/2) h-bar omega is the PRICE OF LOCALIZING AGAINST A
+            KINETIC TERM -- squeeze the wave function and the momentum term pays.  With no
+            kinetic term there is nothing to pay, so the ground state sits at EXACTLY zero
+            (R113: Q = 0 exactly on the fold-invariant sector).  MISSING STRUCTURE: the kinetic
+            term.  This is the same absence as candidates 2 and 5, appearing for the third time
+            in one round, which is itself the round's cleanest structural observation
+   PHENOM  PHENOMENON 4 -- THE MINIMUM-UNCERTAINTY GROUND STATE (the Gaussian's double role).
+   [NATIVE] CRYSTAL-NATIVE BUT DECOUPLED, per item 4: in the oscillator the two roles are carried
+   [DECOUP] by ONE state and the coincidence is invisible because there is nothing to compare;
+            here they are carried by two DIFFERENT and CROSSING sets, and their intersection is
+            a named banked object.  A decoupling is more informative than a match, because it
+            says which of the Gaussian's properties is doing the work in any given argument
+   FRONTIER THE LADDER GOES TO R124, WITH ITS ANSWER ALREADY HALF-VISIBLE.  Candidate 3's
+   [->R124] kill-test asks whether the comb sits in a ladder -- an a-dagger analogue generating
+            excited states -- or whether the ground state alone is the whole contact.  Q's
+            levels are B = 0, 1, ..., n/2 and A SINGLE FLIP CHANGES B BY EXACTLY +/-1, so a
+            ladder EXISTS in the only sense available: the single-flip move.  But that move is
+            precisely R124's candidate dynamics (a), so the question "is there an a-dagger" and
+            the question "does the added single-flip dynamics stand up" ARE THE SAME QUESTION.
+            Registered for R124; not answered here.  Note the ladder is massively degenerate
+            (Omega(B) states per rung), so it cannot be a canonical a-dagger in the oscillator's
+            sense -- there is no distinguished excitation, only a rung count
+   ITEM 2  CANDIDATE 2 IS R124's, NOT R119's, AND THE PRECONDITION TEST SAYS SO IN ONE LINE.
+   [->R124] "Does H = Vladimirov + Q say anything, or is it precisely the move the domain
+            refuses?"  The move ADDS the one structure R105 proved absent.  So it is not a
+            discovery about the base object under any reading -- it IS the dynamics extension,
+            and it is already R124's inventory item (iii).  R119 adds only the constraint the
+            extension must respect, which follows from this round's phenomenon 1: since Q is
+            diagonal, ANY added kinetic term is the ENTIRE source of non-stationarity, so the
+            extension's whole content sits in the off-diagonal part and none of it is
+            constrained by Q.  Handed over; deliberately not duplicated
+   BIT-GAIN      0.0000
+```
+
+### R119.1 The finding, and its fences
+
+**The round's positive is a decoupling, and it earns an identification the seed proposed on
+resemblance.** The harmonic-oscillator ground state carries two roles at once — it is *the*
+minimum-uncertainty state and it is *the* unique ground state — and in the oscillator that coincidence
+is invisible, because there is only one object and nothing to compare it against. In the crystal the
+roles come apart and can be counted. Measured exhaustively over all `2^n` configurations: at `n = 16`
+there are `31` Donoho–Stark equality configurations and `255` zero-energy ones, **and neither contains
+the other** — `16` saturate uncertainty without being ground states, `240` are ground states without
+saturating. The `16` are exactly the **singletons**, which is instructive rather than a technicality: a
+singleton has `|supp| = 1` and `|supp ĉ| = n`, so it saturates the bound exactly, while its antipodal
+pair disagrees, giving `B = 1` and `Q = n`. The trap this round nearly walked into is worth recording —
+at `n = 8` both counts are `15`, which would have read as an identification if only cardinalities had
+been compared; the sets are different, intersecting in `7`.
+
+**And the intersection is the comb.** Donoho–Stark equality picks out cosets of subgroups *including*
+the trivial one; `Q = 0` holds **iff** the stabilizer is nontrivial (R114's iff, resting on R113). So
+the two conditions together select exactly the cosets of nontrivial subgroups — the comb family, up to
+translation, `15` of them at `n = 16` and `7` at `n = 8`. That is why candidate 3 is right, and it is
+right for a reason rather than by analogy: **the comb is precisely the set of configurations that plays
+both of the Gaussian's roles.** Under the anti-overfitting clause this is what an earned import looks
+like — it names an object the crystal singles out on its own, by an intersection the crystal computes
+without reference to the oscillator.
+
+**Candidate 4 is corrected in the process.** "Zero-point uncertainty with zero zero-point energy" is
+too simple: the crystal has states with saturated uncertainty and *nonzero* energy, and states with
+zero energy and *unsaturated* uncertainty. The defensible statement is the decoupling itself, plus the
+observation that the two conditions coincide only on the comb family. A decoupling is more useful than
+a match, because it tells you which of the Gaussian's properties any given argument is actually leaning
+on.
+
+**One missing structure explains three of the five candidates, which is the round's cleanest structural
+observation.** The kinetic term is absent (R105's no symbol), and that single absence accounts for:
+zero-point energy being exactly zero rather than `½ℏω` — because `½ℏω` is the *price of localizing
+against a kinetic term* and there is nothing here to pay it; discreteness arising from **integrality**
+(`Q = nB`, `B` an integer) rather than from **confinement**, since confinement presupposes something to
+be bound against; and candidate 2's `H = Vladimirov + Q` being not a discovery about the base object at
+all but **the dynamics extension itself**. The precondition test, run first as policy, separated these
+before any adjudication was attempted — its fourth consecutive round of useful work, and the first in
+which its main value was *partitioning a batch* rather than killing or fencing.
+
+**Two items hand to R124 and are deliberately not answered here.** Candidate 2 is R124's inventory item
+(iii) verbatim; R119 contributes only the constraint the extension must respect, which follows from
+phenomenon 1 — since `Q` is diagonal in the position basis, **any added kinetic term is the entire
+source of non-stationarity**, so the extension's whole content lives in the off-diagonal part and none
+of it is constrained by `Q`. And the ladder kill-test resolves into the same place: `Q`'s levels are
+`B = 0, …, n/2` and a single flip changes `B` by exactly `±1`, so a ladder exists in the only sense
+available — the single-flip move — which *is* R124's candidate dynamics (a). The two questions are one
+question. One observation to carry with it: the rungs are massively degenerate (`Ω(B)` states each), so
+there is **no canonical `a†`** in the oscillator's sense, only a rung count — which already constrains
+how much of the oscillator's structure could ever transport.
+
+### R119.2 What changed
+
+```text
+   POLICY        PRECONDITION TEST FIRST, fourth consecutive round, and a NEW mode: here its
+                 main value was PARTITIONING THE BATCH -- candidates 1/3/4 are about the base
+                 object, candidates 2/5 both turn on the ONE missing structure (the kinetic
+                 term), so 2 is not a base-object question at all
+   CORRECTED     CANDIDATE 4: not "zero-point uncertainty with zero zero-point energy" but a
+   [EXACT]       DECOUPLING.  Minimum-uncertainty and zero-energy are INDEPENDENT and the sets
+                 CROSS: n=16 gives 31 DS-equality vs 255 Q=0, with 16 in the first not the
+                 second (the SINGLETONS, |supp|=1 and |supp chat|=n, B=1, Q=n) and 240 in the
+                 second not the first.  TRAP RECORDED: at n=8 both counts are 15 and the sets
+                 still differ (intersection 7) -- a cardinality coincidence
+   CONFIRMED     CANDIDATE 3, AND WITH A REASON: DS-equality = cosets of subgroups INCLUDING the
+   [EARNED]      trivial one; Q=0 iff the stabilizer is NONTRIVIAL (R114); so the INTERSECTION
+                 is exactly the COMB FAMILY up to translation (15 at n=16, 7 at n=8).  The
+                 Gaussian plays two roles and THE COMB IS PRECISELY WHAT PLAYS BOTH.  An earned
+                 import under the anti-overfitting clause -- it names an object the crystal
+                 singles out by an intersection it computes on its own
+   CONFIRMED     CANDIDATE 1 as stated: Q is diagonal in the position basis so the WHOLE STATE
+                 SPACE IS THE EIGENBASIS -- no eigenvalue problem to solve -- and the missing
+                 time-dependent counterpart is banked, since Schrodinger evolution is UNITARY
+                 while the fold is a CO-ISOMETRY (T*T != TT*, M7)
+   DECLINED      CANDIDATE 5's identification, by the precondition test: confinement presupposes
+                 a kinetic term to be bound against (absent, R105), while ours is INTEGRALITY --
+                 Q = nB with B an integer.  Same conclusion, incompatible mechanisms
+   PHENOM        ZERO-POINT ENERGY: ABSENT, missing structure named -- (1/2) h-bar omega is the
+   [ABSENT]      PRICE OF LOCALIZING AGAINST A KINETIC TERM, and with no kinetic term there is
+                 nothing to price, so the ground state is exactly 0.  Third appearance of the
+                 SAME absence in one round
+   ->R124        CANDIDATE 2 (H = Vladimirov + Q) IS R124's INVENTORY ITEM (iii), not a
+                 base-object question -- it ADDS the structure R105 proved absent.  R119
+                 contributes one CONSTRAINT: since Q is diagonal, any added kinetic term is the
+                 ENTIRE source of non-stationarity, so the extension's whole content is
+                 off-diagonal and none of it is constrained by Q
+   ->R124        THE LADDER IS THE SAME QUESTION AS THE ADDED DYNAMICS: a single flip changes B
+                 by exactly +/-1, so the only available a-dagger IS the single-flip move.  AND
+                 ONE CONSTRAINT ALREADY VISIBLE: the rungs are massively degenerate (Omega(B)
+                 states each), so there is NO CANONICAL a-dagger, only a rung count
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The harmonic oscillator's ground state carries two roles at once —
+minimum-uncertainty state and unique ground state — and in the crystal **those roles come apart and can
+be counted**: measured exhaustively, the Donoho–Stark equality set and the zero-energy set neither
+contain one another nor coincide (`31` against `255` at `n = 16`, with singletons saturating uncertainty
+at `Q = n` and `240` ground states not saturating at all), so the seed's "zero-point uncertainty without
+zero-point energy" is replaced by the sharper statement that the two are **independent**. Their
+intersection is exactly the **comb family** — cosets of nontrivial subgroups — which is why the comb
+genuinely is the oscillator-ground-state analogue and is the round's one earned import; everything else
+in the batch turns on a single absent structure, the **kinetic term**, which makes zero-point energy
+exactly zero, makes our discreteness integrality rather than confinement, and turns candidate 2 and the
+ladder kill-test into the same R124 question.
