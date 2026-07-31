@@ -1,0 +1,122 @@
+{
+ "task": "177-item-2",
+ "title": "#150 the distortion profile D(l) -- three-way discriminator",
+ "index_convention_check": {
+  "finding": "l here (this script, unchanged from #150's original construction) is the BAND-SHELL index: l = v_2(r) for band row r, giving CUMULATIVE band q_l = min(2^(l+1)-1, q) and crystal block size D_l = 2^(l+1). This is the SAME l used throughout the corpus's mass ladder / ramification ladder (R50.3: m_l = gcd(r,n) = 2^l at row r=2^l, l=0..12 at the prize) -- confirmed by direct comparison of the two definitions.",
+  "NOT_the_same_as": "the domain-side 'fold tower' index v (R34/R35: 'the fold tower is indexed by v in {0,...,20}', a set of 21 elements at the prize, n=2^21). That v indexes SUBGROUP DEPTH of the full DOMAIN (block size 2^v up to v=log2(n)-1), a much LONGER ladder than the band-shell l (bounded by log2(q), and at the prize q=4096=2^12 while n=2^21 -- a factor of 2^9=512 shorter).",
+  "translation": "D_l = 2^(l+1) is a domain block size, so shell l corresponds to fold-tower level v = l+1 IN THE SENSE OF WHICH BLOCK SIZE IS BEING PROBED. They coincide in RANGE only in this reconstruction's choice q=n (used below to maximize the reachable shell tower for small n) -- at the actual prize, q << n and the band-shell ladder is a short PREFIX of the much longer fold tower, not the whole thing. Any shape finding below characterizes only the SHALLOWEST few rungs of the real tower."
+ },
+ "computational_ceiling_found": {
+  "finding": "Block-capability at shell l requires t >= D_l = 2^(l+1) (need at least one full block of that size to fit in a size-t subset). Combined with disjointness (2t <= n), the SMALLEST n admitting a block-capable shell l needs n >= 2^(l+2). For l=3 (D=16) this forces n>=32, t>=16, giving C(32,16)=601,080,390 -- 40x over the 15M safety cap. EXHAUSTIVE census cannot reach l=3 at ANY n: C(n,16) is smallest exactly at the minimal valid n=32, and it is already infeasible there, so no larger n helps. This is a hard computational ceiling, not a bug -- shells l=0,1,2 (D=2,4,8) are the full reachable range for exhaustive measurement at this session's resources.",
+  "smallest_prime_test": "At n=16, t=8, the SMALLEST valid prime (p=17, maximizing any residual gas signal) was swept over EVERY individual q_l=1..15 (not just shell boundaries): sporadic pairs hit EXACTLY 0 at q_l=3 and stay exactly 0 through q_l=15 -- confirms the collapse is a genuine combinatorial fact at this scale, not a probability tail that a smaller prime could reveal (17 is already the smallest prime the domain admits)."
+ },
+ "raw_curve": {
+  "n16_t8_p17": {
+   "l0": {
+    "q_l": 1,
+    "D": 2,
+    "block": 70,
+    "sporadic": 688,
+    "D_l": 0.9077
+   },
+   "l1": {
+    "q_l": 3,
+    "D": 4,
+    "block": 6,
+    "sporadic": 0,
+    "D_l": 0.0
+   },
+   "l2": {
+    "q_l": 7,
+    "D": 8,
+    "block": 2,
+    "sporadic": 0,
+    "D_l": 0.0
+   },
+   "l3": {
+    "q_l": 15,
+    "D": 16,
+    "block": 0,
+    "sporadic": 0,
+    "D_l": null,
+    "note": "vacuum: t=8<D=16, block impossible; 0 sporadic too"
+   }
+  },
+  "n32_t8_p10000481": {
+   "l0": {
+    "q_l": 1,
+    "D": 2,
+    "block": 900900,
+    "sporadic": 578688,
+    "D_l": 0.3911
+   },
+   "l1": {
+    "q_l": 3,
+    "D": 4,
+    "block": 420,
+    "sporadic": 0,
+    "D_l": 0.0
+   },
+   "l2": {
+    "q_l": 7,
+    "D": 8,
+    "block": 12,
+    "sporadic": 0,
+    "D_l": 0.0
+   },
+   "l3": {
+    "q_l": 15,
+    "D": 16,
+    "block": 0,
+    "sporadic": 0,
+    "D_l": null
+   }
+  },
+  "n64_t4_p1000193": {
+   "l0": {
+    "q_l": 1,
+    "D": 2,
+    "block": 215760,
+    "sporadic": 255104,
+    "D_l": 0.5418
+   },
+   "l1": {
+    "q_l": 3,
+    "D": 4,
+    "block": 240,
+    "sporadic": 0,
+    "D_l": 0.0
+   },
+   "l2": {
+    "q_l": 7,
+    "D": 8,
+    "block": 0,
+    "sporadic": 0,
+    "D_l": null,
+    "note": "t=4<D=8, block impossible"
+   },
+   "l3": {
+    "q_l": 15,
+    "D": 16,
+    "block": 0,
+    "sporadic": 0,
+    "D_l": null
+   },
+   "l4": {
+    "q_l": 31,
+    "D": 32,
+    "block": 0,
+    "sporadic": 0,
+    "D_l": null
+   }
+  }
+ },
+ "shape_verdict": {
+  "pattern": "ONE SHARP DROP (l=0 -> l=1) then a FLAT FLOOR (exactly 0, not decaying further) then a VACUUM (both block and sporadic hit exactly 0 once D_l exceeds t) -- consistent across all three (n, p) cells despite p spanning FOUR orders of magnitude (17 to 10^7) and n spanning 16 to 64. The drop location (l=0->1) and its sharpness (exactly one step, no intermediate value) do not depend on the prime chosen.",
+  "vs_i_landauer": "REFUTED. Landauer/geometric predicts a smooth, continuous decrease D(l) ~ n/2^l across many l -- what is measured is a single discontinuous drop to EXACTLY 0, not a continued geometric decline (D(1), D(2) are both exactly 0.0, not successively smaller positive numbers).",
+  "vs_ii_holographic": "REFUTED. No oscillation is observed anywhere, and there is no 'blow-up' -- the curve monotonically collapses toward a floor and then a vacuum, it never rises again within the reachable range.",
+  "vs_iii_stabilizer_ladder": "MATCHES, as far as the data reaches. The description ('plateaus separated by drops, one per rung of translation symmetry lost') exactly describes the ONE rung this session's compute can exhibit: a gas/mixed plateau at l=0, a sharp drop, then a crystal plateau at D=0 for l=1,2, then the tower runs out (vacuum) rather than showing further structure. Whether ADDITIONAL rungs (l=3,4,...) would show MORE drops (matching the ladder's full k=log2(n) prediction) is NOT reachable by exhaustive census at this scale -- honestly unresolved, not confirmed for the full ladder, only for its first rung.",
+  "theorem_context": "This matches an ALREADY-BANKED theorem (R90.3 item 3, this corpus): Hess(Q) = 2n*P_anti is a PROJECTION (spectrum {0, 2n} only), so 'there is no transition width on the shell/sigma-parity axis at all' -- exactly the zero-width single drop measured here, independently, three times. The theorem was proved for the odd/even (shell 0 vs rest) split specifically; this measurement extends the same zero-width behavior empirically to the l=1/l=2 boundary too, though that extension is measured, not proven."
+ },
+ "honest_scope": "This is a genuine measurement across 3 (n,p) cells at the only 3 shells (l=0,1,2) reachable by exhaustive census -- a hard computational ceiling (l=3 needs t>=16, forcing C(n,t)>=601M at the smallest valid n). It resolves the FIRST rung of the tower cleanly and rules out two of the three candidate shapes; it does NOT resolve whether the SAME step-ladder pattern repeats at deeper rungs (that would need either a fundamentally different, non-exhaustive method, or an LLL/lattice-based approach to find block-capable configurations without full enumeration -- not attempted here)."
+}
