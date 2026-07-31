@@ -3038,3 +3038,65 @@ harith-as-bulk-reconstruction (wrong direction, imports a false expectation); ro
 (frontier, not banked). **Prediction: the anti-overfit clause will bite hardest in exactly the
 rounds where a rich dictionary is available — this one had three temptations and no other round so
 far has had more than one.** Status: DECLINED, recorded.
+
+---
+
+## R117 (task #180, extremal / thermodynamics, 2026-07-31) — a corrected negative, an inverted phenomenon, and a saved fetch
+
+**THE RIGIDITY KILL IS ONE MISSING STRUCTURE, NOT TWO.** Both positive-energy engines presuppose a
+Riemannian manifold; minimal-surfaces-vs-spinors is only what each needs *on top*. **Prediction:
+when a source presents two independent proof routes and we fail both, the default is that we fail
+them for one shared reason — check the common precondition before recording two ledger entries.**
+Status: CORRECTED.
+
+**AND THE NEGATIVE MUST BE STATED AS "no spin structure on a Riemannian manifold", NOT "no
+spinors"** — the fold *is* a double cover and the σ-odd sector is projective (R104). **Prediction:
+loosely-stated negatives will collide with banked positives as the corpus grows; the fix is to name
+the missing structure at the precision the engine actually requires.** Status: FENCED.
+
+**PHENOMENON 1 — MINIMUM-ENERGY UNIQUENESS: absent AND INVERTED.** Schoen–Yau's minimum is a point;
+ours is `C(n/2,t/2) = 524255.09` bits. Missing structure named: `Q = nB` is blind to all but the
+antipodal disagreement count. **Prediction: the crystal will keep landing on the *extremal* side
+(degenerate minimum, `T = 0`, nonzero entropy) rather than the *rigidity* side (unique flat minimum)
+of every such dichotomy — an inversion is more informative than an absence and should be looked for
+first.** Status: INVERTED.
+
+**AND THE SCAN'S HEADLINE IS DECLINED TWICE** — content opposite, and `harith`'s banked "vacuum
+uniqueness" is about the solution set of the band condition, not about energy minimizers.
+**Prediction: word-level shape matches between a banked formulation and an imported theorem will
+usually fail on the object, not on the statement; check what each side quantifies over.**
+Status: DECLINED.
+
+**PHENOMENON 2 — DEGENERACY AT THE BOUND: crystal-native, and Majumdar–Papapetrou is a THIRD
+instance of R113's one-sided coincidence** (theorem there, tautology here). **Prediction: the
+extremality parallel will keep recurring and will keep being VOCAB, because our side collapses
+"extremal" and "exactly counted" into one hypothesis; treat further instances as confirmations of
+the collapse, not as accumulating evidence for the parallel.** Status: VOCAB ×3.
+
+**A SAVED FETCH — reversing the scan's own priority.** Strominger–Vafa was called "the round's
+biggest gap", but R113's kill is located on *our* side and detail about theirs cannot repair a
+tautology on ours. **Prediction: a fetch that cannot change a verdict is not a gap; asking "which
+side of the analogy is the kill on?" will retire several outstanding fetch requests.**
+Status: RECOMMEND CLOSING.
+
+**PHENOMENON 3 — TRANS-PLANCKIAN: absent and NOT POSABLE** (needs an unbounded scale hierarchy;
+R110 closed ours at `v = log₂n`). **And the analogue-gravity name is DECLINED as half-earned** — the
+smallest-scale half is ours, the horizon-phenomenology half is what R113 and R115 removed.
+**Prediction: "the crystal is on side X of debate Y" claims will usually be half-earned; separate
+the halves before adopting the name.** Status: ABSENT + DECLINED.
+
+**PHENOMENON 4 — THE THIRD LAW: not posable, and the contrast was ill-posed *independently* of
+Kehle–Unger** — unattainability is dynamical and R105/R107 leave no process. **This is the
+precondition test firing for the third consecutive round** (R113 divergence, R116 degree, R117
+process). **Prediction: the precondition test will keep being the fastest kill available, and its
+hit-rate is now high enough that it should be run FIRST on every import, before triage.**
+Status: ABSENT.
+
+**AND IT IS R124's FIRST CONCRETE ITEM, reached from the physics side.** Under the dynamics reframe
+the third law becomes posable with a native subject: **is the `Q = 0` manifold reachable in finite
+time from a generic configuration under an added single-flip dynamics with `Q` as Hamiltonian?**
+Companion residue: **what is the connectivity of the `Q = 0` manifold under that dynamics** — the
+analogue of Majumdar–Papapetrou's stratum being a moduli space rather than a bare set. **Prediction:
+several banked "not posable" verdicts will convert into well-posed questions under R124's added
+layer, and that conversion — not any new formalism — is what the dynamics extension actually buys.**
+Status: REGISTERED ×2.

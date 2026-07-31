@@ -28096,6 +28096,25 @@ on phenomenon 3 — whether a nonarchimedean CFT can have identically vanishing 
 whether that is exactly what excludes us from the class. **If the coordinator wants phenomenon 3
 closed rather than recorded, that is the fetch to make**; nothing else in this batch needs one.
 
+> **`[ADDENDUM, appended in R117 housekeeping]` The fetch was made and phenomenon 3 STAYS OPEN — but
+> the evidence now leans the other way, which is worth recording precisely.** `notes/melzer_nonarch_cft_scan.md`
+> (`74a6199`): the primary text is unreachable (1989 IJMPA, pre-arXiv; ADS blank, academia.edu 403), so
+> the definitional boundary is unconfirmed. The secondary evidence, from HMSS §4.1 raw-verified, leans
+> **PERMISSIVE**: the axioms as paraphrased have constant OPE coefficients with the weight spectrum as
+> free discrete data and **no explicit nonzero-`Δ` requirement**; HMSS's own free-boson example claims
+> `Δ = 0`; and the load-bearing sentence is *"A consistent model can be constructed using the structure
+> constants of any unital commutative algebra, subject to one simple condition"* — the **trivial
+> algebra** (all non-identity structure constants zero, i.e. fully factorizing) *is* a unital commutative
+> algebra, though whether the unstated "one simple condition" excludes it is unknown, and the scanner
+> flagged that step as inference rather than source. **Consequence for the verdict: R116's "recorded as
+> absence, not closed" was the right strength, and if this is ever revisited the likely honest statement
+> is not that the crystal is OUTSIDE Melzer's class but that it is a DEGENERATE MEMBER of it — the
+> trivial-algebra point — which would be a cleaner statement than exclusion.** One counter-datum kept
+> for balance: the hierarchical/Dyson realizations people actually built (Lerner–Missarov, not Melzer)
+> have **nontrivial** exponents and are non-factorizing — a fact about realizations, not about the
+> axioms. Two things would close it: direct access to Melzer's OPE-consistency condition, or a secondary
+> source discussing the `Δ = 0`/trivial-algebra edge case in Melzer's own framework.
+
 ### R116.2 What changed
 
 ```text
@@ -28156,3 +28175,273 @@ simpler (capacity saturation, `q·log₂p = n`), **radial = RG scale** is crysta
 import that *earns* its vocabulary by naming what the fold filtration already does, **power-law
 correlators are absent with the missing structure named** (any coupling between disjoint balls), and
 **the root** — the marked point our tower has and `T_p` does not — goes to the frontier as residue.
+
+---
+
+## R117 (task #180, extremal/thermodynamics) — the rigidity clause is **one missing structure applied twice, not two** (both engines need a Riemannian manifold; the dim-vs-spin trade-off is only what they need *on top*), and the phenomenon it explains is **absent and inverted**: Schoen–Yau's minimum is **unique**, ours is degenerate to `2^{524255}`. Majumdar–Papapetrou is a **third** instance of R113's one-sided coincidence, so the Strominger–Vafa fetch is **not needed**. The third law is **not posable** — and that is R124's first concrete item (2026-07-31)
+
+*Adjudicates `notes/extremal_thermo_scan.md` (four pages, scanner's own no-raw-recheck flag carried).
+Written to the phenomena-over-mechanisms format. **Two scope notes for the coordinator, both honest
+gaps rather than findings:** `notes/transplanckian_hprinciple_scan.md` named in the queue **does not
+exist** in the repo — the trans-Planckian material adjudicated below is §4 of the extremal scan, which
+covers it; and **Unruh appears nowhere in that scan**, so Unruh is **not adjudicated this round** and
+is not silently folded in. The activation thesis is R118's (`#181`) and is left there. The scan's
+flagged cross-page inconsistency is honoured: Kehle–Unger is cited from the Extremal page only, and the
+BH-thermodynamics page's unqualified third law is not treated as the settled view.*
+
+### R117.0 Verdicts
+
+```text
+   ITEM 1  THE RIGIDITY CLAUSE IS SOURCED EXACTLY AND ITS ADJUDICATION IS THE ROUND'S CENTRE.
+   [CONF]   Schoen-Yau 1981, verbatim: "the assumption that E(M_i) = 0 for some i implies that
+            n = 1, that M is diffeomorphic to R^3, and that Minkowski space R^{3,1} is a
+            development of the initial data set."  THE MINIMUM-ENERGY STATE IS UNIQUE AND
+            FLAT.  Two proof routes with exact requirements: SCHOEN-YAU via "variational
+            methods and minimal surfaces", dimension < 8; WITTEN via "spinors", requiring "a
+            restriction to the setting of spin manifolds", any dimension
+   ITEM 1b AND THE SCAN'S FRAMING OF WHY IT DOES NOT REACH US NEEDS CORRECTING -- the R114
+   [CORR]   attribution discipline applied to a negative.  The scan says "the crystal lacks
+            BOTH prerequisites for banked reasons (no geodesics; no Dirac operator, R105)",
+            reading the dimension-vs-spin trade-off as two independent kills.  IT IS ONE KILL
+            APPLIED TWICE.  Minimal surfaces need AREA, hence a metric; the Dirac operator
+            needs a metric AND a spin structure ON A MANIFOLD.  BOTH ENGINES PRESUPPOSE A
+            RIEMANNIAN MANIFOLD, and the trade-off the page records is only about what each
+            needs ON TOP of that shared base.  What we lack is the base -- R91 banked NO ANGLE,
+            R89 NO ORDER, R110 killed the comparison-geometry import -- so the two routes fail
+            for ONE reason, not two, and a future round must not count them as independent
+            evidence
+   ITEM 1c A PRECISION THAT PREVENTS A FUTURE COLLISION.  "The crystal has no spinors" is the
+   [FENCE]  wrong sentence and would contradict material already in DEEP: the fold IS a
+            canonical double cover and the sigma-odd sector consists of projective
+            representations linear only on the cover (R104; the FERMIONS DISASSEMBLED section
+            develops this).  WE HAVE A DOUBLE COVER; WHAT WE LACK IS A SPIN STRUCTURE ON A
+            RIEMANNIAN MANIFOLD, which is a different object.  Witten's engine needs the
+            latter.  State it that way or the banked half-spin result and this negative will
+            be read as contradicting each other
+   PHENOM  PHENOMENON 1 -- THE MINIMUM-ENERGY STATE IS UNIQUE AND FLAT.  ABSENT IN THE
+   [ABSENT] CRYSTAL, AND INVERTED, WHICH IS SHARPER THAN ABSENT.  R113 banked Q = 0 as the
+   [INVERT] ground state and R114 sharpened it to an IFF: the Q = 0 manifold is EXACTLY the
+            minimal-H closed-shell stratum, of size C(n/2, t/2), i.e. log2 = 524255.09 BITS at
+            the prize.  Schoen-Yau's minimum is a POINT; ours is a manifold of 2^524255
+            elements.  THE MISSING STRUCTURE IS NAMED: rigidity requires that zero energy force
+            triviality, and our energy Q = nB is blind to everything except the antipodal
+            disagreement count, so the entire fold-invariant sector is degenerate at the floor.
+            AND NOTE WHERE THIS PUTS US IN THE SCAN'S OWN MATERIAL: its page 3 (unique minimum)
+            and its page 1 (T = 0 with nonzero entropy) are STRUCTURALLY OPPOSED, and the
+            crystal is on the EXTREMAL side, not the positive-energy-theorem side
+   ITEM 2  SO THE SCAN'S HEADLINE READING IS DECLINED, on two counts.  It calls Schoen-Yau
+   [DECL]   "the vacuum-uniqueness statement shape, primary-sourced."  (i) THE CONTENT IS
+            OPPOSITE, per phenomenon 1 -- unique-and-flat against 2^524255-fold degenerate.
+            (ii) THE OBJECTS DIFFER: harith's banked "vacuum uniqueness" (family B formulation
+            2) is a statement about the SOLUTION SET OF THE BAND CONDITION -- that no sporadic
+            colliding pair exists -- not about energy minimizers.  Schoen-Yau minimizes an
+            energy; harith counts solutions of a linear condition.  The word-match is a
+            word-match and does not transport.  ANTI-OVERFIT DECLINE, recorded so it is not
+            re-minted
+   PHENOM  PHENOMENON 2 -- MACROSCOPIC DEGENERACY EXACTLY AT THE BOUND.  CRYSTAL-NATIVE, and
+   [NATIVE] the scan is right that the Majumdar-Papapetrou detail is better than the ask: the
+   [VOCAB]  equality case of M >= sqrt(Q^2 + P^2) is the MULTI-CENTER family, several extremal
+            holes in static equilibrium -- a moduli space at the bound, not a point.  That IS
+            our shape: R113's T = 0 with C(n/2, t/2) degeneracy, R114's minimal-H stratum.
+            THE SCAN ASKS EXPLICITLY WHETHER THIS UPGRADES THE EXTREMALITY PARALLEL.  IT DOES
+            NOT.  It is a THIRD instance of the one-sided coincidence R113 already adjudicated:
+            on their side the equality stratum being a moduli space of static equilibria is a
+            THEOREM about a dynamical system; on ours the degeneracy C(n/2, t/2) follows from
+            fold-invariance, which is the SAME hypothesis that makes the stratum exactly
+            countable.  Theorem there, tautology here -- R113's VOCAB verdict stands, now on
+            three instances rather than two
+   ITEM 3  AND THEREFORE THE STROMINGER-VAFA FETCH IS NOT NEEDED, which reverses the scan's
+   [SAVE]   own assessment that its absence is "THE ROUND'S BIGGEST GAP".  The parallel it
+            would document is "extremal = the exactly countable stratum".  R113's kill of that
+            parallel is located ON OUR SIDE -- extremal and exactly-counted are one hypothesis
+            stated twice here -- and NO AMOUNT OF DETAIL ABOUT THEIR SIDE REPAIRS A TAUTOLOGY
+            ON OURS.  A fetch that cannot change a verdict is not a gap.  Recommend closing the
+            request
+   PHENOM  PHENOMENON 3 -- THE TRANS-PLANCKIAN PROBLEM.  ABSENT, AND NOT POSABLE, which is
+   [ABSENT] stronger than solved.  The problem is sourced exactly: "A particle emitted from a
+            black hole with a finite frequency, if traced back to the horizon, must have had an
+            infinite frequency" -- i.e. arbitrarily short wavelengths below any cutoff.  R110
+            banked FINITELY MANY SCALES (the fold filtration closes at v = log2 n = 20 at the
+            prize).  THE MISSING STRUCTURE IS AN UNBOUNDED SCALE HIERARCHY, i.e. a continuum.
+            The crystal does not solve the trans-Planckian problem; the problem cannot be
+            stated.  Absent-problems list.  Consistent with the page's own current assessment
+            that it is "nowadays mostly considered a mathematical artifact of horizon
+            calculations"
+   ITEM 4  BUT THE ANALOGUE-GRAVITY CLAIM IS ONLY HALF EARNED, AND IS DECLINED.  The scan's
+   [DECL]   candidate is "the crystal is on the analogue-gravity side of the trans-Planckian
+            debate, by construction", resting on the sourced parallel that in analogue systems
+            "the analogue of the Planck scale is the interatomic scale".  THE FIRST HALF IS
+            OURS AND BANKED (a genuine smallest scale, R110's finite tower).  THE SECOND HALF
+            -- "reproducing horizon phenomenology" -- IS EXACTLY WHAT THIS SESSION REMOVED:
+            R113 killed the brick wall on its divergence precondition and R115 killed the film
+            decomposition twice.  A system with a smallest scale and no horizon phenomenology
+            is not an analogue-gravity system, it is a finite system.  DECLINED under the
+            anti-overfitting clause; the banked half needs no new name
+   PHENOM  PHENOMENON 4 -- THE THIRD LAW / UNATTAINABILITY OF EXTREMALITY.  NOT POSABLE, AND
+   [ABSENT] THE CONTRAST WAS ILL-POSED INDEPENDENTLY OF KEHLE-UNGER.  The orchestrator
+   [->R124] pre-registered "GR extremality dynamically unattainable vs our crystals exist
+            exactly" as a CONTRAST, and correctly flagged that Kehle-Unger 2024 (extremal holes
+            CAN form, as a critical phenomenon; the third law "controversial and potentially
+            refutable") weakens it toward agreement.  THE DEEPER POINT: unattainability is a
+            DYNAMICAL statement -- can a process reach the state in finite time -- and R105
+            banked no symbol with R107 banking path-independence, so THE THIRD LAW CANNOT BE
+            POSED FOR THE CRYSTAL IN EITHER DIRECTION.  Kehle-Unger is not what weakens the
+            contrast; the contrast never had a subject.  PRECONDITION TEST, THIRD CONSECUTIVE
+            ROUND (R113 no divergence, R116 degree, R117 no dynamics)
+   ITEM 5  AND THIS IS THE DYNAMICS DIRECTIVE'S FIRST CONCRETE ITEM, REGISTERED FOR R124.
+   [REG]    Under the user's standing reframe -- no-dynamics results are facts about the BASE
+            object and do not prohibit ADDING a dynamics layer -- the third law becomes POSABLE
+            the moment a dynamics is added, and it becomes a genuine question with a
+            crystal-native subject: IS THE Q = 0 GROUND-STATE MANIFOLD REACHABLE IN FINITE TIME
+            FROM A GENERIC CONFIGURATION UNDER AN ADDED SINGLE-FLIP DYNAMICS WITH Q AS
+            HAMILTONIAN?  Note this is exactly the shape of R124's item (c) Lyapunov question,
+            and it arrives from the physics side rather than the algorithmic one
+   ITEM 6  SOURCING HYGIENE, two items cleared.  (a) THE SPECIES PROBLEM IS CONFIRMED ABSENT
+   [CONF]   from the BH-thermodynamics page, so Mukohyama-Israel's alpha = l_pl sqrt(N/90pi)
+            cannot be cited there -- BUT R113's USE OF THAT FORMULA IS UNAFFECTED, because R113
+            took it from notes/brickwall_thinfilm_scan.md sec.5, the scanner's RAW-PDF-VERIFIED
+            reading of the paper itself.  No correction needed.  (b) The GSL quote is flagged
+            suspect in the scan and NOTHING IN THIS ROUND USES IT
+   FRONTIER RESIDUE: DOES THE GROUND-STATE MANIFOLD CARRY STRUCTURE?  Majumdar-Papapetrou's
+   [RES]    equality stratum is a moduli space of STATIC EQUILIBRIA -- the members stand in a
+            relation to each other, not merely in a set.  R114 established that ours is exactly
+            the minimal-H closed-shell stratum, but nothing banked says whether that stratum
+            carries any structure beyond being a set.  THE QUESTION GOES TO THE FRONTIER, and
+            under the dynamics directive it sharpens into a well-posed one: WHAT IS THE
+            CONNECTIVITY OF THE Q = 0 MANIFOLD UNDER AN ADDED SINGLE-FLIP DYNAMICS?  Registered
+            for R124 alongside item 5
+   BIT-GAIN      0.0000
+```
+
+### R117.1 The finding, and its fences
+
+**The centre of the round is a correction to a negative, not a new negative.** The scan sourced both
+positive-energy proof engines exactly and read our failure to meet them as two independent facts —
+"no geodesics; no Dirac operator". It is one fact. Minimal surfaces need area and therefore a metric;
+the Dirac operator needs a metric *and* a spin structure, both on a manifold. **Both engines
+presuppose a Riemannian manifold**, and the dimension-versus-spin trade-off the page records is only
+about what each needs *on top of* that shared base. We lack the base — R91's no angle, R89's no order,
+R110's killed comparison geometry — so the two routes fail for the same reason, and counting them as
+independent would inflate the negative ledger with a duplicate. This is R114's attribution point
+applied to a case where the temptation runs the other way: two named engines look like two results.
+
+**And one precision prevents a collision that was about to happen.** "The crystal has no spinors" is
+the wrong sentence, and DEEP already contains material that would contradict it — the fold *is* a
+canonical double cover, and the σ-odd sector consists of projective representations linear only on the
+cover (R104). **We have a double cover; what we lack is a spin structure on a Riemannian manifold.**
+Those are different objects, Witten's engine needs the second, and stating the negative loosely would
+have set the banked half-spin result against this round's negative for no reason.
+
+**The phenomenon inverts, which is more informative than absence.** Schoen–Yau's rigidity says the
+minimum-energy state is *unique and flat*. R113 banked our minimum and R114 sharpened it to an iff:
+the `Q = 0` manifold is exactly the minimal-`H` closed-shell stratum, of size `C(n/2, t/2)` —
+**`524255.09` bits at the prize**. A point against `2^{524255}` elements. The missing structure is
+precise: rigidity needs zero energy to *force* triviality, and `Q = nB` is blind to everything but the
+antipodal disagreement count, so the whole fold-invariant sector sits degenerate on the floor. What
+makes this worth stating rather than filing is where it puts us inside the scan's own material: its
+positive-energy page (unique minimum) and its extremal page (`T = 0` with nonzero entropy) are
+**structurally opposed**, and the crystal is unambiguously on the extremal side. The scan's headline —
+that Schoen–Yau is "the vacuum-uniqueness statement shape, primary-sourced" — is therefore declined
+twice: the content is opposite, and the objects differ, since `harith`'s banked vacuum uniqueness is
+about the *solution set of the band condition* while Schoen–Yau is about *energy minimizers*.
+
+**Majumdar–Papapetrou is real and does not upgrade anything, and that saves a fetch.** The scan is
+right that the detail is better than the ask: the equality case of `M ≥ √(Q²+P²)` is the multi-center
+family — several extremal holes in static equilibrium, a moduli space at the bound rather than a point
+— and that is our shape. But the scan asks explicitly whether this upgrades the extremality parallel,
+and it does not: it is a **third** instance of the one-sided coincidence R113 adjudicated. On their side
+the moduli space is a theorem about a dynamical system; on ours the degeneracy follows from
+fold-invariance, which is the same hypothesis that makes the stratum exactly countable. Theorem there,
+tautology here. **The consequence is worth stating plainly because it reverses the scan's own
+priority:** Strominger–Vafa was called "the round's biggest gap", but the parallel it would document is
+killed **on our side**, and no amount of detail about theirs repairs a tautology on ours. A fetch that
+cannot change a verdict is not a gap — recommend closing the request.
+
+**Two absences, both with named missing structures, and one declined name.** The trans-Planckian
+problem is **not posable**: it requires arbitrarily short wavelengths below any cutoff, and R110 banked
+that our scale hierarchy closes at `v = log₂n`. We do not solve it; it cannot be stated — which sits
+comfortably with the page's own current assessment that it is "mostly considered a mathematical
+artifact of horizon calculations". But the scan's candidate claim that "the crystal is on the
+analogue-gravity side by construction" is **only half earned and is declined**: the smallest-scale half
+is ours and banked, while the other half — *reproducing horizon phenomenology* — is precisely what R113
+and R115 removed this session. A system with a smallest scale and no horizon phenomenology is not an
+analogue-gravity system; it is a finite system, and the banked half needs no new name.
+
+**The third law is the round's handoff, and it lands on the user's new directive.** The pre-registered
+contrast — GR extremality dynamically unattainable against our crystals existing exactly — was
+ill-posed *independently* of Kehle–Unger, because unattainability is a statement about what a process
+can reach in finite time, and R105/R107 leave the crystal without a process. Kehle–Unger did not weaken
+the contrast; the contrast never had a subject. **That is the precondition test firing for the third
+consecutive round** (R113: no divergence; R116: degree; R117: no dynamics) — and it is exactly the
+class of statement the dynamics reframe reopens. Once a dynamics layer is *added*, the third law
+becomes posable with a crystal-native subject: **is the `Q = 0` ground-state manifold reachable in
+finite time from a generic configuration under an added single-flip dynamics with `Q` as Hamiltonian?**
+Registered for R124, where it arrives at the same question as that round's Lyapunov item but from the
+physics side rather than the algorithmic one. The frontier residue is its companion: Majumdar–Papapetrou's
+stratum is a moduli space of *static equilibria*, whose members stand in a relation and not merely in a
+set, and nothing banked says whether our `Q = 0` stratum carries any structure beyond being a set —
+under the directive that sharpens into **what is the connectivity of the `Q = 0` manifold under an added
+single-flip dynamics?**
+
+### R117.2 What changed
+
+```text
+   CORRECTED     THE RIGIDITY KILL IS ONE MISSING STRUCTURE, NOT TWO.  Both engines presuppose
+                 a RIEMANNIAN MANIFOLD; minimal-surfaces-vs-spinors is only what each needs ON
+                 TOP.  R91/R89/R110 remove the shared base.  Counting them separately would
+                 duplicate an entry in the negative ledger
+   FENCED        AND THE NEGATIVE MUST BE STATED AS "no spin structure on a Riemannian
+                 manifold", NOT "no spinors" -- the fold IS a double cover and the sigma-odd
+                 sector is projective (R104).  Stating it loosely would set the banked
+                 half-spin result against this round's negative for no reason
+   PHENOM 1      MINIMUM-ENERGY UNIQUENESS: ABSENT AND INVERTED.  Schoen-Yau's minimum is a
+   [INVERTED]    POINT; ours is C(n/2,t/2) = 524255.09 BITS at the prize (R113/R114).  Missing
+                 structure named: Q = nB is blind to all but the antipodal disagreement count.
+                 The scan's two pages are structurally OPPOSED and we are on the EXTREMAL side
+   DECLINED      THE SCAN'S HEADLINE, twice: Schoen-Yau is NOT "the vacuum-uniqueness statement
+                 shape" -- the content is opposite, and harith's banked vacuum uniqueness is
+                 about the SOLUTION SET of the band condition, not about energy minimizers
+   PHENOM 2      DEGENERACY AT THE BOUND: CRYSTAL-NATIVE.  Majumdar-Papapetrou's multi-center
+   [NATIVE]      equality stratum IS our shape -- but it is a THIRD instance of R113's
+                 one-sided coincidence (theorem there, tautology here), so the extremality
+                 parallel stays VOCAB, now on three instances
+   SAVED         THE STROMINGER-VAFA FETCH IS NOT NEEDED, reversing the scan's "biggest gap"
+                 assessment: R113's kill is located on OUR side and detail about theirs cannot
+                 repair a tautology on ours.  Recommend closing the request
+   PHENOM 3      TRANS-PLANCKIAN: ABSENT AND NOT POSABLE -- it needs an unbounded scale
+   [ABSENT]      hierarchy and R110 closed ours at v = log2 n.  Stronger than solved
+   DECLINED      "THE CRYSTAL IS ON THE ANALOGUE-GRAVITY SIDE BY CONSTRUCTION" is HALF earned
+                 and is declined: the smallest-scale half is banked (R110), the
+                 horizon-phenomenology half is what R113 and R115 removed this session
+   PHENOM 4      THE THIRD LAW: NOT POSABLE, and the pre-registered contrast was ill-posed
+   [ABSENT]      INDEPENDENTLY OF KEHLE-UNGER -- unattainability is dynamical and R105/R107
+   [->R124]      leave no process.  Kehle-Unger did not weaken the contrast; it never had a
+                 subject.  PRECONDITION TEST, THIRD CONSECUTIVE ROUND
+   REGISTERED    R124's FIRST CONCRETE ITEM, arriving from the physics side: once a dynamics is
+                 ADDED, is the Q = 0 manifold REACHABLE IN FINITE TIME from a generic
+                 configuration under single-flip dynamics with Q as Hamiltonian?  Plus its
+                 companion frontier residue: what is the CONNECTIVITY of the Q = 0 manifold
+                 under that dynamics -- the analogue of Majumdar-Papapetrou's stratum being a
+                 moduli space of static equilibria rather than a bare set
+   CLEARED       SOURCING: the species problem is absent from the BH-thermodynamics page, but
+                 R113's use of alpha = l_pl sqrt(N/90pi) is UNAFFECTED -- it came from the
+                 raw-PDF-verified reading of Mukohyama-Israel itself.  The suspect GSL quote is
+                 used nowhere in this round
+   GAPS          notes/transplanckian_hprinciple_scan.md, named in the queue, DOES NOT EXIST;
+                 the trans-Planckian material adjudicated here is sec.4 of the extremal scan.
+                 UNRUH APPEARS NOWHERE IN THAT SCAN and is NOT adjudicated this round
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The positive-energy rigidity clause does not reach the crystal for
+**one** reason rather than two — both engines presuppose a Riemannian manifold and the
+minimal-surfaces-versus-spinors trade-off is only what each needs on top — and the phenomenon it
+explains comes out **inverted** rather than merely absent: Schoen–Yau's minimum-energy state is unique
+and flat, while ours is degenerate to `C(n/2,t/2) = 2^{524255}`, which places the crystal squarely on
+the *extremal* side of the scan's own material rather than the positive-energy side. Majumdar–Papapetrou's
+multi-center stratum is genuinely our shape but is a **third** instance of R113's one-sided coincidence
+(a theorem there, a tautology here), which reverses the scan's priority and makes the Strominger–Vafa
+fetch unnecessary; the trans-Planckian problem is **not posable** because R110 closed the scale
+hierarchy, though the analogue-gravity name is declined as half-earned; and the third law is **not
+posable either** — for a reason that has nothing to do with Kehle–Unger and everything to do with the
+absent process, which makes it the first concrete item for R124's dynamics extension.
