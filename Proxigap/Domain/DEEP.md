@@ -7313,3 +7313,74 @@ DISCRIMINATES the Landauer-emission frame against the holographic-
 distortion frame** — a pending measurement upgraded from descriptive to
 decisive. (Check the index convention matches `#150`'s `l` before
 running.)
+
+### 7. ADDENDUM — what drives the crystal? (the pendulum and the time-crystal question)
+
+User: *"what is driving the crystal? i think there is a pendulum. what
+about time crystal properties, see the corpus"*. Consulted the corpus as
+instructed. The time-crystal question is ALREADY SETTLED there, twice,
+and this round adds a third kill from an unexpected direction.
+
+**(a) BANKED VERDICT: "time crystal" is REFUTED, marked do-not-retry.**
+`notes/time_crystal_direction.md` (INVENTORY: *"✗ REFUTED — do not
+retry"*) and `notes/time_crystal_engine_reading.md` (SUPERSEDED, salvage
+only). The mechanism, and it is the worst kind of misnomer — **the
+physics term names the exact opposite property**: a DTC is DEFINED by
+the spontaneous BREAKING of discrete time-translation symmetry, whereas
+our transition rule is UNIFORM, i.e. that symmetry is UNBROKEN. A
+structure that HAS the symmetry is not a crystal that BREAKS it. We are
+a **temporal lattice**. And the fold's period-doubling is a PUN on four
+separate counts (lattice-constant vs response-period; symmetry-
+PRESERVING vs breaking; coarsening vs adding a mode; dyadic hierarchy vs
+bifurcation cascade).
+
+**(b) THE THIRD KILL, new this round, from thermodynamics.** The banked
+source ledger records the **Watanabe–Oshikawa no-go** (arXiv:1410.2143,
+PRL 114 251603): **equilibrium/ground-state time crystals are ruled
+out.** §2 above derived that **every crystal is an exact zero-energy
+GROUND STATE** (`Q = 0`, fold-invariant). So the no-go applies to us
+DIRECTLY — not by analogy. Two independent routes (symmetry-unbroken;
+ground-state no-go) now close the same door, the second arriving from
+the temperature calculation rather than from the definition.
+
+**(c) WHAT IS DRIVING IT: NOTHING — and that is the point.** A ground
+state needs no drive. The banked note makes the assignment explicit: if
+anything, our uniform substrate is *"the analogue of the Floquet DRIVE —
+the symmetric substrate on which a DTC could form — not of the
+symmetry-broken crystal itself."* So the crystal is the symmetric ground
+state ON the substrate, never a driven response. This is the same fact
+as `T = 0` and as zero Landauer emission (§6c): **undriven, unexcited,
+extremal — three names for the vanishing of the anti-invariant content.**
+
+**(d) THE PENDULUM IS REAL AND IS ALREADY BANKED — as ACTION, not
+motion.** It is **L4 of the assembled model**: oscillator `½ = μ/4` =
+**two turning points** [SRC]; the **action quantum `= n/2` exactly, of
+INTEGRALITY origin, not postulated** [THM, R107]; the surviving halves
+live on the double cover (Maslov-mod-8/`ζ₈` [EXH-with-flag, R100/R104];
+half-integer NS modes = the band's odd rows, where R15.3's forced
+divisibility sits [THM, R104]). **A pendulum's `½` is a phase-space
+area with two turning points — a STATIC statement — and that is exactly
+what we have.** The user's intuition is right and already banked; what
+it does not license is motion, oscillation in time, or a drive. L4 also
+records the dead halves so they are not re-minted: exponent `q/2` = a
+count, rate `½` = a menu choice [REF ×2].
+
+**(e) A CORRECTION TO §6(d) OF THIS SECTION.** I wrote there that a rate
+is unavailable because "a rate needs a clock and R105 banked no
+dynamics." That is too strong: **L6 banks TIME = FOLD DEPTH, with the
+ARROW supplied by the co-isometry asymmetry `T*T ≠ TT*`** [M7]. So there
+IS a discrete time coordinate and an arrow — what is absent is a DRIVE
+and a continuous symbol. Consequence: emission per unit of banked time
+is well-defined as emission per fold level, which is exactly the
+geometric `n/2^l` prediction of §6(e). **That prediction is therefore
+better founded than I claimed** — it is a rate in the corpus's own time
+coordinate, not a heuristic.
+
+**(f) WHAT THE DTC LITERATURE DOES BUY US (banked salvage, unchanged).**
+Two roles, both real and source-demonstrated, neither compute nor
+certify: a rigid **CLOCK-DIVIDER** (`÷n` with a ratio robust to `O(1)`
+drive imperfection — but phase-locked, supplying no absolute reference)
+and a **PROTECTED MEMORY** (two symmetry-broken phases = one
+MBL-protected bit; demonstrated as a 36→60-qubit GHZ "safe house"). A
+STORE role in the machine dictionary. Also banked: *"time crystals
+themselves do not perform computational gates or algorithms."*
