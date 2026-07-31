@@ -94,3 +94,76 @@ judgment call. Not banked — for R113.
 - The defect-mode logical direction: only defect ⟹ states sourced;
   clean-gap converse needs own-knowledge flag.
 - Minor: wedge fringes absent; Bragg-vocabulary placement nuance.
+
+---
+
+## 4. Liu–Bai–Baggioli–Zhang 2026 — spacetime-crystal melting (user-supplied, no framing)
+
+"Three-stage melting of a macroscopic continuous spacetime crystal",
+arXiv:2603.09649v1 (10 Mar 2026), **published: PNAS 123(27)
+e2613063123 (2026)**, cond-mat.soft / cond-mat.stat-mech. Shanghai Jiao
+Tong (incl. the Wilczek Quantum Center). Scanner verified against raw
+HTML; the PNAS reference and the secondary category were BOTH missing
+from the first-pass fetch summary and recovered only on raw check.
+
+**What it is:** a table-top ACTIVE GRANULAR experiment — vibrated
+macroscopic disks in a circular boundary self-organize into a coherent
+rigid-body-rotating 2D triangular lattice persisting nearly a day. By
+tuning packing fraction they drive it through melting and find a
+**three-stage** process with an intermediate **HEXATIC** phase and
+**multiple COEXISTENCE regions**. Headline (abstract, verbatim):
+*"spatial and temporal crystalline orders melt separately through
+distinct mechanisms: spatial order is destroyed by the proliferation of
+topological defects, while temporal order is lost through the decay of
+directional persistence … the spontaneous breaking of spatial and
+temporal translational symmetries can be DECOUPLED."*
+
+**Scanner's placement: no technical relevance to the prize object.**
+Confirmed absent with explicit keyword checks — no Reed–Solomon, no
+proximity gaps, no list decoding, no capacity/Johnson regimes (a); no
+power sums, no vanishing character sums (b); no black holes/holography
+(d); no complexity or proof-length content (e). On (c) the overlap is
+VOCAB only: structure factors and correlation functions used
+DESCRIPTIVELY to detect order, with no Patterson function, no phase
+problem, no homometry, no inverse-problem uniqueness. Verdict recorded
+as given: shallow vocabulary kinship, no content connection.
+
+**Orchestrator addendum — the one placement the brief did not ask for
+(my checklist's gap, not the scan's).** The five tracked areas I listed
+omitted TRANSITION STRUCTURE, which is where this paper actually lands:
+
+- **(i) IT VINDICATES A BANKED NEGATIVE.** The corpus refuted "time
+  crystal" because our time-translation symmetry is UNBROKEN while our
+  spatial structure is genuinely crystalline —
+  `notes/time_crystal_direction.md`, do-not-retry. This paper
+  demonstrates EXPERIMENTALLY that spatial and temporal ordering
+  **decouple** and can be lost independently. So "spatially ordered,
+  temporally unbroken" is a REAL, realizable corner of a measured phase
+  diagram, not a degenerate impossibility. The banked verdict is
+  upgraded in status: not merely "the frame does not apply" but "we sit
+  in a physically populated sector." No new claim about `harith`.
+- **(ii) A TESTABLE READING OF THE MEASURED BIMODALITY.** Multi-stage
+  melting with **coexistence regions** is the textbook cause of a
+  BIMODAL order-parameter histogram — two phases present at once. The
+  builder's `#172` item 1 measured exactly a GRADED bimodality (clear at
+  `k=3`, moderate at `k=4`, ambiguous at `k=5`). Coexistence predicts
+  precisely that shape: bimodal INSIDE the coexistence window, unimodal
+  outside. **Prediction to register: the `k` values showing bimodality
+  should coincide with the transition band located by the `ε` sweep
+  (`#163`), and should be unimodal on both sides of it.** Cheap to check
+  against data already in `experiments/`.
+- **(iii) The intermediate-phase question.** The hexatic phase is
+  PARTIAL order (orientational retained, translational lost), i.e. 2D
+  melting is two-step (KTHNY shape). Is there an analogue — a
+  partially-crystalline stratum between crystal and gas? The banked
+  candidate is the NEAR-FLIP family, which R84 measured to be TYPICAL.
+  Adjudicate; do not assume.
+
+**STANDING CAUTION for whoever picks this up.** R110 item 2 killed
+`q`-as-regularity by showing it was R13's annealed criterion in a new
+costume, and that was the ELEVENTH consecutive SPECTRAL triage. Every
+physics-transition avatar so far (yield point, Nash–Kuiper, Wigner
+melting, critical thickness) has collapsed to the same banked object.
+Triage BEFORE identification; the prior that this is a fifth costume is
+strong, and the only item above that can escape it is (ii), because it
+makes a falsifiable prediction about data we already hold.
