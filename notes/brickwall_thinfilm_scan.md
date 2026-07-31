@@ -119,3 +119,70 @@ identification, which is why this note sits beside
   contact with the R103.4 bimodality (two branches in the transition
   band) and with R105's no-symbol/configuration-dependence finding —
   or a pun. Adjudicate, do not assume.
+
+---
+
+## 5. Mukohyama & Israel 1998 (scanner report, raw-PDF verified)
+
+"Black holes, brick walls and the Boulware state", Phys. Rev. D **58**,
+104005 (1998), arXiv:gr-qc/9806012 (YITP-98-35). Scanner downloaded the
+PDF by curl and ran pdftotext itself — every quote below checked against
+raw extracted text, not a fetch summary. No erratum/withdrawal.
+
+- CONTRIBUTION: not a criticism and not a generalization (NO Dirac
+  field, NO Kerr — searched, zero hits; real scalar throughout) but a
+  REINTERPRETATION — the brick-wall configuration's correct ground
+  state is the BOULWARE state, and once identified, the feared huge
+  near-wall energy densities and back-reaction cease to be problems.
+  Their summary: 't Hooft's model *"does provide a perfectly
+  self-consistent description of a configuration which is
+  indistinguishable from a black hole to outside observers …
+  providing one accepts the ad hoc but plausible ansatz (3.20) for a
+  Planck-length cutoff near the horizon."*
+- (1) THE CUTOFF — fit, but a UNIVERSAL fit. They impose
+  `S_wall = S_BH at T_∞ = T_H` (eq. 3.19) and solve for the wall
+  altitude: **`α = l_pl·√(N/90π)`** (eq. 3.20), *"very near the Planck
+  length if the effective number N of basic quantum fields in nature is
+  on the order of 300."* Their defence: *"It is significant and crucial
+  that the normalization (3.20) is universal, depending only on
+  fundamental physics, and independent of the mechanical and
+  geometrical characteristics of the system."* Their own epistemic
+  label, verbatim: *"ad hoc but plausible."* So — fitted ONCE, then
+  system-independent. **THE CUTOFF IS SET BY A SPECIES COUNT.**
+- (2) THE DIVERGENCE: *"the coefficient of proportionality is formally
+  infinite, corresponding to the fact that modes of arbitrarily small
+  wavelength can exist close to the horizon or partition. (This,
+  incidentally, yields the correct answer—infinity—for the entropy of a
+  classical black hole.) But an infinitely sharp boundary violates
+  quantum mechanics."* Wall terms `∝ α^{-2}`, diverging as `α→0`.
+  So the divergence is real classically; what is unphysical is the
+  infinitely sharp boundary.
+- (3) THIN LAYER — PRESENT THREE YEARS BEFORE Liu–Zhao, independently
+  (1998 vs 2001, so neither endorsement nor criticism is possible):
+  the combined stress-energy *"remains bounded near horizons, and
+  integrates virtually to zero for a very thin layer near the wall"*;
+  and the near-wall gas contribution is *"proportional to the wall
+  area, and diverging like (∆r)^{-1} when ∆r→0."*
+- (4) THE VOLUME TERM: neither subtracted nor renormalized nor
+  defended — set aside as expected and uninteresting: *"A volume term,
+  proportional to (4/3)πL³, representing the entropy and mass-energy of
+  a homogeneous quantum gas in a flat space … This is the result that
+  would have been expected, and we do not need to consider it in
+  detail."*
+- (5) ENTANGLEMENT — endorsed as the promising reading but explicitly
+  held at arm's length: entanglement entropy *"is proportional to the
+  area of the dividing wall … However, the coefficient of
+  proportionality is formally infinite"*, and the caveat, theirs:
+  *"the concentration of entropy at the wall is an artifact of the
+  model or of the choice of Fock representation … localization of
+  entanglement entropy is not an entirely well-defined concept … or
+  invariant under changes of the Fock representation."* R113 must NOT
+  treat this paper as settling the entanglement reading either way.
+
+### Scanner's flags
+- Strongest: the "ad hoc but plausible / universal" self-assessment
+  (the precise fit-vs-derivation answer, in the authors' words), and
+  the species-count cutoff formula `α = l_pl√(N/90π)`.
+- The thin-layer picture is independently PRIOR to Liu–Zhao.
+- The paper's own open question: wall-localized entropy may be a
+  representation artifact.

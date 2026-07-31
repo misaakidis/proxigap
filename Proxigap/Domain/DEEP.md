@@ -7039,3 +7039,131 @@ statement that the structured stratum is EVERYTHING below the threshold.
 If the frame survives 1–5, the frontier reorders: the sieve's main-term
 bookkeeping (test 3) is a consultation-round item, and the error term's
 entrywise control becomes the program's single named missing object.
+
+---
+
+## THE STRESS TENSOR AND THE CAPACITY LEDGER (orchestrator, 2026-07-31, feeds R113)
+
+Two user questions from the brick-wall batch: *"what is the 'stress'
+tensor in our case? how much info can we fit in the crystal/black
+hole?"* Answered here from banked material plus arithmetic I did myself
+(marked). Not adjudicated — R113's job. The arithmetic in §2 is
+CHECKABLE and should be checked before any of it is banked.
+
+### 1. The stress tensor: two candidates, one of them right
+
+**(a) Elastic stress — real but rank-too-low.** R107 banked the action
+`Q(c) = (n/2)·Σ_x (c(x) − c(x+n/2))²` with surface tension `n/2`. Read
+the antipodal difference `d(x) = c(x) − c(x+n/2)` as the STRAIN; then
+the conjugate stress is `σ(x) = ∂Q/∂d(x) = n·d(x)`, with `n/2` as the
+modulus. This is a genuine stress in the elasticity sense — it is what
+"surface tension `= n/2`" measures — but it is a field on sites, not a
+two-point object, so it is not the `T_μν` analogue.
+
+**(b) THE PATTERSON FUNCTION — the honest `T_μν`.** Define
+`P(u) = Σ_x c(x)·c(x+u)` (autocorrelation on `ℤ/n`). Every structural
+property of a stress-energy tensor is matched:
+
+| `T_μν` property | Patterson counterpart |
+|---|---|
+| bilinear in the field | `P` is bilinear in `c` by definition |
+| what experiment sees | `P̂(m) = \|ĉ(m)\|²` = the DIFFRACTION INTENSITY |
+| trace | `P(0) = Σ_x c(x)² = t`, the Hamming weight — FIXED |
+| conservation | `Σ_u P(u) = (Σ_x c(x))² = t²`, exactly conserved |
+| degeneracy of states with equal `T` | HOMOMETRY (R103): same Patterson, different structure |
+
+So the answer is: **our stress tensor is the Patterson/autocorrelation,
+and the diffraction intensity is its Fourier transform.** The phase
+problem (R98's naming) is exactly the statement that the experiment
+returns `T`, not the field.
+
+**THE REFINEMENT THAT MATTERS.** `harith`'s hypothesis is NOT a Patterson
+hypothesis. The band condition is agreement of AMPLITUDES `ĉ(χ)` on `q`
+characters; homometry is agreement of INTENSITIES `|ĉ|²` on ALL `n`.
+Pointwise the former is stronger, setwise far weaker — which is the
+MECHANISM behind R103's measured verdict that homometry and
+fibre-equivalence are INCOMPARABLE (zero crystal leaks at stage 1). The
+two hypotheses sit on different rungs of the same ladder:
+amplitudes-on-a-sliver vs intensities-everywhere.
+
+**THE BRIDGE, AND ITS BANKED CEILING.** In the AdS reading (banked
+`lattice_fermion_scan` §6, course-notes caveat) the boundary metric
+`g₍₀₎` sources the boundary stress tensor and the CFT lives on the
+boundary conformal structure; "the boundary stress tensor reconstructs
+the bulk" is then literally `harith`'s shape — band data determines the
+configuration. But note the ceiling this hits immediately: the
+Patterson's conservation law is a conservation of a **TOTAL**
+(`Σ_u P(u) = t²`), and R97/R98's split diagnostic says exact identities
+conserve totals and never supply the split. **So the stress tensor,
+however named, cannot by itself separate the sporadic sector** —
+consistent with R111's kill of the sieve, and a reason to expect the
+`T_μν` frame to be a DICTIONARY entry rather than a route.
+
+Two VOCAB cautions for R113: there is no metric, so `P` has no indices —
+it is a two-point function on a group, the right shape but not a tensor
+in the differential-geometric sense; and R105 banked NO SYMBOL / no
+dispersion relation, so there is no local conservation `∂^μ T_μν = 0`
+to import, only the global total above.
+
+### 2. The capacity ledger at the prize (MY ARITHMETIC — CHECK IT)
+
+Constants: `n = 2²⁰ = 1048576`, `q = 4096 = 2¹²`, `p < 2²⁵⁶`, and
+`t = 520192`, which is exactly `n/2 − q` (so `n − t = n/2 + q = 528384`
+and `n − 2t = 2q = 8192` — a fact worth noticing on its own).
+
+**(i) One configuration.** `log₂ C(n,t) = n·H₂(t/n) − ½log₂(2πnθ(1−θ))`
+with `θ = 0.49609375`, `H₂ = 0.999958`:
+`1048531.9 − 10.3 ≈ 1,048,522 bits ≈ 131 KB.`
+**CHECKABLE COINCIDENCE:** R39.5's brute-force figure is `2^1048519.5`
+— within ~2 bits of `log₂C(n,t)`. If that is not a coincidence, then
+**R39.5's line count is ONE LINE PER CONFIGURATION**, which retro-fits
+the whole compression frame with a concrete meaning. Verify against
+R39.5's actual derivation before banking.
+
+**(ii) The band.** `q·log₂p = 4096 × 256 = 1,048,576 bits = n exactly` —
+the knife-edge, restated as capacity. Against (i) the band has
+**≈ 54 bits of headroom** over the single-configuration entropy. So for
+ONE configuration the band is a lossless code with a few dozen spare
+bits.
+
+**(iii) The pair space — where it inverts.** The relevant objects are
+ordered pairs of disjoint `t`-sets:
+`log₂[C(n,t)·C(n−t,t)] = 1,048,522 + log₂C(528384, 8192)`, and
+`log₂C(528384, 8192) ≈ 8192·log₂(528384e/8192) − ½log₂(2π·8192)
+ ≈ 61,063 − 7.8 ≈ 61,055 bits`, total `≈ 1,109,577 bits`.
+**The pair space overflows the band by ≈ 61,000 bits.** Hence
+`log₂E[N] ≈ 1,109,577 − 1,048,576 ≈ 61,000`: the annealed count expects
+`≈ 2^61,000` colliding pairs, and `harith` says the true count is `0`.
+
+**THE ONE-LINE ANSWER TO "HOW MUCH INFO FITS":** the crystal holds
+`≈ 1.0485` megabits (`≈ 131 KB` — it fits in a phone's cache); the band
+holds `1,048,576` bits, i.e. the SAME to within ~54 bits; but the
+PAIR space holds `≈ 61,000` bits more than the band can carry, and
+`harith` asserts that this `2^61,000`-fold apparent surplus produces
+NOTHING.
+
+**Two numbers not to conflate** (both real, different quantities): the
+COUNTING deficit `≈ 61,000` bits (annealed surplus that must evaporate)
+and the PROOF-LENGTH gap `≈ 1,048,520` bits of exponent (R39.5, what a
+proof must compress). R111's "tens of bits of symmetry" cross-checks
+here: `log₂(n·φ(n)) ≈ 39` bits against a 61,000-bit counting deficit —
+an INDEPENDENT confirmation of R111's banked route-closure, from a
+different direction than R111 took.
+
+**(iv) The holographic reading, corrected.** The band is `q = 4096`
+field elements of `log₂p = 256` bits each; the bulk is `n = 2²⁰` sites
+of 1 bit each. Same total capacity, `256×` fewer objects each `256×`
+richer. That is **capacity repackaging, not an area law** — there is no
+geometric exponent (`4096 = n^{0.6}` is not a `L^{d−1}/L^d` ratio for
+any sensible `d`). R93's holographic reading should therefore be
+narrowed to CAPACITY SATURATION; "area law" claims need a separate
+justification the arithmetic does not supply.
+
+**(v) The species-count rhyme (Mukohyama–Israel, sourced).** Their
+cutoff is `α = l_pl·√(N/90π)` with `N ≈ 300` the number of field
+species — the shell thickness is set by dividing total capacity by
+per-mode capacity. Ours: `q = n / log₂p` — the band size is total
+capacity divided by the bits per field element. Same shape. But their
+constant is fitted (their words: *"ad hoc but plausible"*, mitigated by
+universality) while ours is derived, so the rhyme is a CONTRAST in
+epistemic status — see `notes/brickwall_thinfilm_scan.md` item B.
