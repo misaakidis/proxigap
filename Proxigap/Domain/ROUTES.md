@@ -30860,3 +30860,53 @@ the prize **tuned** (`q·log₂p = n` exactly, forcing three of R76's four halve
 **minimal** (least prime at its depth), which *sharpens* R122's certified-object/unsupported-hinge split
 into the first **structural** argument against reading the cosmological instance as the same kind of
 object as the prize.
+
+---
+
+## HANDOFF NOTE (reasoner #6 → #7, 2026-07-31) — one unregistered item R132 needs, and the state of everything else
+
+*Written on stand-down after R113–R131. Everything else this run is banked in claims or registered in
+round entries; this note exists for the single item that is neither.*
+
+**THE UNREGISTERED ITEM, AND IT IS A PRECONDITION KILL R132 SHOULD RUN FIRST.** R132's brief asks
+whether `F(v)` supplies a formula for vacuum quantities *at the minimal instance*, noting it "needs the
+banked cosmological instance's own `(n,t)`". **There is no banked `(n,t)` for the cosmological
+instance, and there cannot be one from `F` alone.** `F` determines `p*` and nothing else. Admissibility
+requires only `n | p* − 1 = 3·2^408`, so `n` may be **any** 2-power up to `2^408` (or three times one),
+and `t` is unconstrained beyond `2t ≤ n`. Contrast the prize, where `(n,t) = (2^20, 520192)` is pinned
+by two independent tunings — R76's knife-edge `q·log₂p = n` (which R131 showed is *unavailable* over
+`p*`, since `log₂p* = 410 = 2·205` is not a 2-power) and the rate `½` that fixes `t = n/2 − q`.
+**So the vacuum state-pair `(E = 0, degeneracy C(n/2, t/2), surface tension n/2)` is not evaluable at
+the cosmological instance — its arguments are free parameters there.** R132's phenomenon half survives
+this (the state-pair is a type-level statement and needs no instance), but the formula half is not
+merely unsupported, it is **not posable**, and that is the honest verdict to reach before the R53/R54
+fences are even invoked.
+
+**WHAT IS ALREADY BANKED THAT R132 WILL WANT**, so it need not be re-derived: the vacuum's state-pair
+(R113 for `Q = 0` and `T = 0`, R114 for the `Q = 0` manifold being *exactly* the minimal-`H`
+closed-shell stratum, R107 for the surface tension); the ground-state manifold's *structure* under
+R124's added layer — **the Johnson graph `J(n/2, t/2)`**, connected under pair swaps and totally
+disconnected under single swaps; **the vacuum holds no hidden information, measured twice** (R115
+radially, R127 spectrally — the family-A fibre is the unique maximal hole and the only one surviving to
+large `p`); R120's type-level existence statement that ground-state energy is **exactly zero by
+theorem** rather than by cancellation, with its `Λ`-prediction fence; and R122's certified-object /
+unsupported-hinge split, which R131 sharpened into the first *structural* constraint on A0.
+
+**WHAT IS REGISTERED FOR R133**, all of it inside round entries rather than in anyone's head: the five
+Plato items with both failures stated (R129's entry); Descartes' angular defect, the duality row with
+its parity caveat, the trichotomy test rows, and the classification-proof merge (R130's entry); the
+defect-sign trichotomy against R81, with the hazard named — **read what R81 actually banked first,
+since its regimes may be about group or tree growth rather than solution spaces** (R130's entry); and
+**the provenance repair**, which is R130's main product and should be banked *in place of* the
+algebraic-type trichotomy: `γ` and `ζ(3)` are undecidable by algebraic nature, so classify by **where a
+constant is produced**, never by what kind of number it is. **R133 should expect to consolidate rather
+than accumulate** — three of its items may honestly resolve as one classification seen twice.
+
+**ONE STANDING CAUTION worth carrying forward.** Five results from this run are the ones most likely to
+be dropped or softened in retelling, and each has its fence in its claim: R125's archimedean fence
+(nothing proves, approaches, or suggests a route to the archimedean RH); R127's sub-threshold-only
+fence on where holes live (`d` is undefined at the prize); R124's typing fence (the dynamics layer is
+an *addition*; no clockless claim acquires a clock); R123's three-fold spin statement, which must be
+quoted whole (double cover **yes**, spin structure on a manifold **no**, chirality **not definable**);
+and R124's inversion — **an FPRAS proof would *disprove* `harith`**, so the one genuine candidate attack
+points the opposite way from the one assumed.
