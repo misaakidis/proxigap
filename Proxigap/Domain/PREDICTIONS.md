@@ -3661,3 +3661,32 @@ temptation dies with it.** Status: FLAGGED.
 **`Σ1/k! = e` IS THE NON-REMOVABLE `e`** (Stirling-adjacent), not R129's nats-convention one.
 **Prediction: R129's two-`e` distinction will keep doing work; every new `e` sighting should be
 sorted into removable-by-units vs structural before being placed.** Status: CONSISTENT.
+
+---
+
+## R131 (task #194, the universe-prime function, 2026-07-31) — the multiplier is derived; the universe instance is NOT tuned
+
+**`F(408) = 3·2^408+1` EXACTLY.** `c=1` dies in one line (`257 | 2^408+1`, remainder checked `0`),
+depth-exactness forces `c` odd, so `c=3` is next and R53 certified it prime. **Prediction: the
+multiplier is DERIVED and the instance's free data drops from `(c,v)` to `v` alone — a real
+reduction, and ALL of it. Nothing here touches why `v = 408`.** Status: VERIFIED.
+
+**`F` IS THE FUNCTION THE CORPUS ALREADY USED** — `F(20) = 7340033` is R95's banked number.
+**Prediction: naming an existing selection is worth doing, but it is a naming; expect no new leverage
+from `F` itself.** Status: CONSISTENT. **And `F` is NOT monotone** (`F(3)=41 > F(4)=17`) — the
+`v`-exact condition is what breaks it, and it is the right condition.
+
+**THE OFF-TUNING CHECK IS THE BETTER FINDING: no knife-edge can exist over `p*`.** Bit length
+`410 = 2·205`, `205` odd, so `log₂p*` is not a 2-power. **Prediction: the two banked instances are
+selected by TWO DIFFERENT AND INCOMPATIBLE RULES — prize TUNED (`q·log₂p = n` exactly, forcing three
+of R76's four halves), universe MINIMAL (least prime at its depth). They share only the `(G,R,H)`
+type.** Status: MEASURED.
+
+**AND THAT SHARPENS R122's SPLIT RATHER THAN SOFTENING IT.** Whatever makes the prize special is
+absent from `p*` **by arithmetic, not omission**. **Prediction: this is the first STRUCTURAL (rather
+than evidential) constraint the corpus has on the A0 hinge, and it points AGAINST reading the
+cosmological instance as the same kind of object as the prize.** Status: CONFIRMED.
+
+**MINIMALITY IS AN AESTHETIC, NOT A DERIVATION** — accepted as a stipulation making `F` well defined.
+**Prediction: "the universe uses `F`" is exactly the A0-grade assumption R66 found unsupported; the
+derivation of `c` is real, the principle that picks it is chosen.** Status: FENCED.

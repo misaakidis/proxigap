@@ -30773,3 +30773,90 @@ cyclotomy at split places / archimedean limit only), under which `γ` and `ζ(3)
 *immediately* and their transcendence never has to be settled — a form R133 should bank, and one the
 scan's own texture finding independently supports, since the wild organizes by convergence and the
 algebraic axis is this programme's own framing.
+
+---
+
+## R131 (task #194, the universe-prime function) — `F(408) = 3·2^408+1` **verifies exactly**: `c=1` dies in one line (`257 | 2^408+1`), so **the multiplier 3 is DERIVED and the instance's free data drops from `(c,v)` to `v` alone**. And the off-tuning check **confirms**: bit length `410 = 2·205` with `205` odd, so **no knife-edge exists over `p*`** — the two banked instances embody **two different selection principles, tuned and minimal** (2026-07-31)
+
+*Adjudicates DEEP §"THE UNIVERSE-PRIME FUNCTION" (`d3af130`). R122's certified-instance/unsupported-hinge
+split consulted first, as instructed, and it binds the whole round. Verification with an own
+Miller–Rabin (no `sympy` in the environment); the `c=1` elimination is exact integer arithmetic.
+**R53/R54 fences armed: the Λ-numerology is dead and stays dead, and `v` remains free.***
+
+### R131.0 Verdicts
+
+```text
+   ITEM 1  F(v) COMPUTED FOR v = 1..20, AND IT IS THE FUNCTION THE CORPUS ALREADY USES.  Least
+   [CONF]   prime with v_2(p-1) = v EXACTLY, Proth form p = c*2^v + 1 with c ODD (depth-exactness
+            forces oddness).  Multipliers c = 1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1,
+            9, 3, 11, 7 giving F = 3, 5, 41, 17, 97, 193, 641, 257, 7681, 13313, 18433, 12289,
+            40961, 114689, 163841, 65537, 1179649, 786433, 5767169, 7340033.  CONSISTENCY CHECK
+            THAT MATTERS: F(20) = 7340033 IS THE BANKED NUMBER -- R95's locale round quoted
+            exactly this as the least prime p = 1 mod 2^v at v = 20.  So F is not a new function;
+            it is a NAME for the selection the corpus has been making all along
+   ITEM 1b AND F IS NOT MONOTONE, which should be recorded because "least prime" invites the
+   [NOTE]   wrong intuition: F(3) = 41 > F(4) = 17, and F(11) = 18433 > F(12) = 12289.  The
+            v-EXACT condition (v_2(p-1) = v, not >= v) is what breaks monotonicity, and it is the
+            right condition -- a v-cumulative version would collapse to F(1) at every level
+   ITEM 2  THE c = 1 ELIMINATION VERIFIES EXACTLY, AND IT IS ONE LINE AS CLAIMED.  2^408 + 1 =
+   [EXACT]  (2^8)^51 + 1 with 51 ODD, so 2^8 + 1 = 257 divides it -- CHECKED: (2^408 + 1) mod 257
+   [THM]    = 0.  So c = 1 is composite at v = 408.  Since c must be ODD for depth-exactness, the
+            next candidate is c = 3, giving 3*2^408 + 1 -- WHICH R53 CERTIFIED PRIME (Proth,
+            witness a = 11, 124 digits).  THEREFORE F(408) = 3*2^408 + 1 = THE BANKED
+            COSMOLOGICAL PRIME, EXACTLY.  THE MULTIPLIER 3 IS DERIVED, NOT CHOSEN
+   ITEM 2b AND THAT IS THE ROUND'S GENUINE PRODUCT, STATED AT ITS TRUE SIZE: THE INSTANCE'S FREE
+   [THM]    DATA DROPS FROM TWO PARAMETERS TO ONE.  Before, the cosmological instance required
+   [SCOPE]  choosing (c, v) = (3, 408); now c is FORCED by minimality once v is fixed, so only v
+            is free.  THAT IS A REAL REDUCTION AND IT IS ALL OF IT.  It says nothing whatever
+            about WHY v = 408 -- R122 banked that the instance is a CERTIFIED ARITHMETIC OBJECT
+            WITH AN UNSUPPORTED HINGE, and this round moves nothing on the hinge side.  The
+            Lambda-numerology stays DEAD (R53 killed it on instability: the excess is
+            log2(3) + (408 - v), a linear function of a freely chosen input) and DO-NOT-RETRY
+            stands
+   ITEM 3  MINIMALITY AS THE SELECTION PRINCIPLE: AN AESTHETIC, NOT A DERIVATION, AND FLAGGED AS
+   [FENCE]  SUCH.  The section grounds it in the model's extremal aesthetics plus Occam plus a
+            STARK-engineering convention, the last already flagged own-knowledge.  R131 accepts
+            it as a STIPULATION that makes F well defined and NOT as an argument that nature
+            selects minimally.  Stated operatively: F is the least-prime function BY DEFINITION,
+            and "the universe uses F" is exactly the A0-grade assumption R66 found unsupported.
+            The derivation of c is real; the principle that picks it is chosen
+   ITEM 4  THE OFF-TUNING OBSERVATION: CONFIRMED, AND IT IS THE ROUND'S BEST STRUCTURAL FINDING.
+   [MEAS]   p* = 3*2^408 + 1 has BIT LENGTH 410, and 410 = 2 * 205 WITH 205 ODD.  A knife-edge
+   [EXACT]  needs q * log2(p) = n with n a 2-power, which requires log2(p) to be a 2-power; 410
+            is not, its 2-part being only 2.  SO NO 2-POWER-n KNIFE-EDGE EXISTS OVER p*.  THE
+            CONSEQUENCE, WHICH IS WORTH MORE THAN THE ARITHMETIC: THE TWO BANKED INSTANCES
+            EMBODY TWO DIFFERENT SELECTION PRINCIPLES.  The prize instance is TUNED -- R113
+            verified q*log2 p = 4096*256 = 1048576 = n EXACTLY, and R76 showed that identity
+            forces q to be a 2-power and hence three of the four halves.  The cosmological
+            instance is MINIMAL -- least prime at its depth, with no capacity identity available
+            to it.  Tuned and minimal are DIFFERENT AND INCOMPATIBLE selection rules, and
+            nothing in the corpus makes one a special case of the other
+   ITEM 4b WHICH SHARPENS R122's SPLIT RATHER THAN SOFTENING IT.  If the cosmological instance
+   [CONF]   cannot carry a knife-edge, then whatever makes the prize instance special -- the
+            capacity saturation R113 banked, the doubly-tuned 63.5 of R76 -- is ABSENT there by
+            arithmetic, not by omission.  So the two instances are not two samples of one family;
+            they are selected by different rules and share only the (G,R,H) type.  THAT IS AN
+            ARGUMENT AGAINST, NOT FOR, READING THE COSMOLOGICAL INSTANCE AS "the same kind of
+            object as the prize" -- and it is the first structural (rather than evidential)
+            constraint the corpus has on the A0 hinge
+   FENCE   R53/R54, ENFORCED IN OPERATIVE FORM.  SAYABLE: "F is well defined; F(408) equals the
+   [MAND]   certified prime exactly; the multiplier is derived; the instance's free data is one
+            parameter."  NOT SAYABLE: anything deriving v, anything relating F(v) to an
+            observable, anything reviving the Lambda excess, and anything treating "our universe
+            is the F-instance at some v" as established -- that is A0, and R66 found it has ZERO
+            elementary evidence.  Cut on sight
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** `F(408) = 3·2^408 + 1` **verifies exactly**: `c = 1` dies in one
+line because `2^408 + 1 = (2^8)^51 + 1` with `51` odd, so `257` divides it (checked, remainder `0`),
+and since depth-exactness forces `c` odd the next candidate is `c = 3`, which R53 certified prime — so
+**the multiplier is derived rather than chosen and the instance's free data drops from `(c, v)` to `v`
+alone**, a real reduction that says nothing whatever about *why* `v = 408` and moves nothing on
+R122's unsupported hinge. The off-tuning check confirms and is the better structural finding: `p*` has
+bit length `410 = 2·205` with `205` odd, so `log₂p*` is not a 2-power and **no knife-edge can exist
+over `p*`** — meaning the two banked instances are selected by **two different and incompatible rules**,
+the prize **tuned** (`q·log₂p = n` exactly, forcing three of R76's four halves) and the universe
+**minimal** (least prime at its depth), which *sharpens* R122's certified-object/unsupported-hinge split
+into the first **structural** argument against reading the cosmological instance as the same kind of
+object as the prize.
