@@ -3100,3 +3100,58 @@ analogue of Majumdar–Papapetrou's stratum being a moduli space rather than a b
 several banked "not posable" verdicts will convert into well-posed questions under R124's added
 layer, and that conversion — not any new formalism — is what the dynamics extension actually buys.**
 Status: REGISTERED ×2.
+
+---
+
+## R118 (task #181, the activation thesis, 2026-07-31) — a proposal that passes the precondition test, and a generalization that assumes its own conclusion
+
+**PRECONDITION-TEST-FIRST, NOW STANDING POLICY, BEHAVES DIFFERENTLY ON A PASS.** All three activation
+maps have their preconditions present (energy, ensemble, bounded observer) — the first proposal in
+four rounds to clear the test. But it still did the round's most useful early work: it located the
+fence. **Prediction: a test that only kills is a filter; one that also locates fences is a tool — and
+on passing proposals the precondition test will keep returning the one clause that needs bounding
+rather than a verdict.** Status: POLICY ADOPTED, first application.
+
+**ACTIVATION IS A CHOICE, NOT AN EVENT.** Read as a process — the substrate *becoming* physical —
+it needs a dynamics (R105/R107). Read as a choice of sector/state/probe it needs nothing absent.
+**Prediction: every "the substrate becomes X" phrasing in this programme will need the same
+conversion to "one may choose X", and R124 is exactly the round that may lift the restriction.**
+Status: FENCED.
+
+**THE THREE-WAY SPLIT SURVIVES, AND ON A THEOREM.** The pre-registered collapse "(B) = (A) averaged"
+is refuted by R90.3: the `B`-axis is a projection with **zero transition width and no shape**, while
+(B) carries condensation and the measured crash — phenomena that are not functions of `B`.
+**Prediction: R90.3's zero-width projection will keep being the decisive fact whenever a proposal
+tries to route a phenomenon through the `B`/energy axis — it has now done so twice (R115's Boltzmann
+escape, R118's collapse candidate) and should be checked first in that situation.** Status: CONFIRMED
+(count stays three).
+
+**AND THE THREE ARE THREE TYPES** — (A) a point, (B) a measure, (C) a map. **Prediction: this typing
+is why no two collapse, and it is the form the split should be quoted in from now on.**
+Status: SHARPENED.
+
+**THE UNIVERSALITY CLAIM SPLITS, AND ITS SUBSTANTIVE HALF IS CIRCULAR AT THE PRIZE.** "Probe
+faithfulness holds iff at/above capacity" applied at the prize — which sits *at* capacity, since
+`q·log₂p = n` exactly — yields "faithful", i.e. **it implies `harith`**. **Prediction: generalizations
+of a conjecture will keep arriving in forms that quietly include the conjecture's own instance;
+the test is to evaluate the general claim AT the open case before banking it as a lens.** Status:
+framing half BANKED as lens, substantive half REFUSED.
+
+**"LAWS = TOTALS, PHENOMENA = SPLITS" is half theorem (R97/R98), half definition.** The converse of
+the theorem half is neither banked nor plausible. **Prediction: composite slogans of the form
+"X = Y, Z = W" will usually have exactly one half that is a result; quote the halves separately.**
+Status: LENS.
+
+**PHENOMENON — APPARENT COLLAPSE WITHOUT A COLLAPSE PROCESS: crystal-native and simpler** (fibre
+conditioning; no wave function, no guidance equation, no dynamics). The Bohmian conditional wave
+function is a genuine **phenomenon-level** confirmation of map (C); the **mechanism does not
+transport**, because DBB conditions on a spatial subsystem's actual configuration while we condition
+on a spectral functional, and R109 banked the band as a probe, not a subsystem. **Prediction: several
+quantum-foundations imports will confirm our phenomena while failing on the system/environment
+factorization, because we have no tensor-factor structure to condition over — that specific
+mismatch is worth testing first in R120.** Status: NATIVE + partial support granted.
+
+**UNRUH PARKED AS R124 ITEM (e), precondition named** (trajectory = dynamics). **Prediction: this is
+the third banked "not posable" verdict to convert into a well-posed question under the added layer
+(after R117's reachability and connectivity pair) — which suggests the dynamics extension's main
+product is the CONVERSION of existing verdicts, not any new formalism.** Status: PARKED, conditional.

@@ -28445,3 +28445,249 @@ fetch unnecessary; the trans-Planckian problem is **not posable** because R110 c
 hierarchy, though the analogue-gravity name is declined as half-earned; and the third law is **not
 posable either** — for a reason that has nothing to do with Kehle–Unger and everything to do with the
 absent process, which makes it the first concrete item for R124's dynamics extension.
+
+---
+
+## R118 (task #181, the activation thesis) — the three-activation split **survives, and the proof is R90.3**: `(B)` cannot be `(A)` averaged because the `B`-axis has **zero width** and carries no shape, so the ensemble produces phenomena the sector decomposition provably cannot. But the universality claim **splits in two**, and its substantive half is **circular at the prize** — "faithful iff at/above capacity" *implies* `harith`, since `q·log₂p = n` exactly. Activation is a **choice, not an event** (2026-07-31)
+
+*Adjudicates DEEP §"THE ACTIVATION THESIS" (`6c005a5`), the user's main direction. **First round with
+PRECONDITION-TEST-FIRST as standing policy** (adopted after R113/R116/R117 ran it at 3-for-3): before
+triage, ask what structure the proposal requires and look it up in the absence ledger. It fires here in
+an unusual way — the thesis **passes**, which no import in four rounds has done, but the test locates
+the exact fence the thesis needs. Written to the phenomena-over-mechanisms format; R54's falsifiability
+fence is enforced as mandatory and stated twice. Consulted backwards first (R116, R117) and the law
+paid once more: R115's use of R90.3 is what decides kill-test 1. **Unruh is parked here as R124 item
+(e)**, per the coordinator, with its precondition named.*
+
+### R118.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST (new standing policy).  WHAT DOES "ACTIVATION" REQUIRE?
+   [PASS]   Map by map: (A) sector activation needs a configuration space with an energy --
+   [+FENCE] PRESENT (Q = nB, R107/R113).  (B) state activation needs an ensemble -- PRESENT
+            (annealed/quenched, R85/R86).  (C) probe activation needs a bounded observer --
+            PRESENT (R109's band-as-probe with a budget).  ALL THREE PRECONDITIONS ARE MET;
+            THE THESIS IS THE FIRST PROPOSAL IN FOUR ROUNDS TO PASS THIS TEST.  BUT THE TEST
+            ALSO LOCATES THE FENCE, in one line: "activation" READ AS A PROCESS -- the
+            substrate BECOMING physical, a transition from unactivated to activated -- requires
+            a DYNAMICS, and R105 banked no symbol with R107 banking path-independence.  SO THE
+            THESIS SURVIVES ONLY IN ITS STATIC READING: ACTIVATION IS A CHOICE OF SECTOR, STATE
+            OR PROBE, NEVER AN EVENT.  Every use of the word must carry that
+   ITEM 1  KILL-TEST 1 -- THE THREE-WAY SPLIT SURVIVES, AND THE CANDIDATE COLLAPSE IS REFUTED
+   [CONF]   BY A BANKED THEOREM.  The section pre-registered the collapse "(B) is (A) averaged
+   [THM]    -- the annealed ensemble is a mixture over sectors.  If so, the honest count is
+            TWO."  IF that were right, every phenomenon of (B) would be a function of the
+            induced distribution over B.  IT IS NOT, and R90.3 is why: Hess(Q) = 2n P_anti is a
+            PROJECTION with spectrum {0, 2n} only, so THE B-AXIS HAS ZERO TRANSITION WIDTH AND
+            CARRIES NO SHAPE -- the same fact R115 used to show the Boulware move's Boltzmann
+            escape is vacuous rather than merely circular.  Meanwhile (B) carries the
+            condensation (E[N^2] >> E[N]^2, R85) and the measured crash to exactly zero at
+            three cells (R112), neither of which is a function of B.  SO (B) PRODUCES
+            PHENOMENA THAT (A) PROVABLY CANNOT.  THE COUNT STAYS THREE
+   ITEM 1b AND THE THREE ARE INEQUIVALENT IN A STATEABLE WAY, not merely un-collapsed: (A) is a
+   [EXACT]  choice of POINT (which configuration, hence which B); (B) is a choice of MEASURE
+            (which ensemble over configurations); (C) is a choice of MAP (which functional of
+            the configuration the observer may read, at what budget).  Point, measure,
+            functional -- three different types.  That is why no two collapse, and it is a
+            cleaner statement of the split than "three banked maps"
+   ITEM 2  KILL-TEST 2 -- THE UNIVERSALITY CLAIM SPLITS IN TWO, AND THE SECTION MISSED THAT ITS
+   [SPLIT]  OWN PROPOSED RESOLUTION APPLIES TO ONLY ONE HALF.  (i) THE FRAMING HALF: "every
+   [KILL]   (G,R,H) instance poses the question whether its band separates at that instance."
+            TRUE, and true by definition of the type -- a genuine and useful LENS, banked as
+            such, and it IS the type-level restatement of R109's corrected centre.  (ii) THE
+            SUBSTANTIVE HALF, which the section states as the generalized harith: "probe
+            faithfulness holds IFF at/above capacity", offered as "R79's threshold read
+            epistemically" and to be banked as a lens.  IT MUST NOT BE BANKED, AND NOT BECAUSE
+            IT IS A RE-READING -- BECAUSE IT IS CIRCULAR AT THE PRIZE.  R113 verified that
+            q * log2 p = 4096 * 256 = 1048576 = n EXACTLY: THE PRIZE SITS AT CAPACITY.  So
+            "faithful iff at/above capacity" applied at the prize yields "faithful", i.e. it
+            IMPLIES harith.  A statement that implies the open conjecture cannot be banked as a
+            lens on a measured threshold; it is at least as strong as the thing to be proved.
+            The census evidence the section cites (sporadics below threshold, none above) is
+            evidence for the BELOW-capacity direction only, and the knife-edge is exactly the
+            case it does not cover
+   ITEM 3  KILL-TEST 3 -- "LAWS = TOTALS, PHENOMENA = SPLITS" IS HALF THEOREM, HALF DEFINITION,
+   [LENS]   and the halves should not be quoted together as though both were results.  THE
+            THEOREM HALF is R97/R98, banked: exact identities conserve TOTALS and never supply
+            the SPLIT.  That is a real constraint and it has done real work this session --
+            R113 used it to show the Patterson/stress-tensor observable is blind by
+            construction (both totals constant, one identically zero on the difference
+            configuration).  THE DEFINITION HALF is "phenomena are precisely what laws do not
+            determine", which is a naming convention, not a discovered fact; and the converse
+            of the theorem half ("everything conserving totals is a law") is neither banked nor
+            plausible.  Verdict: LENS on R97/R98, with the naming doing no work beyond it
+   ITEM 4  KILL-TEST 4 -- THE R54 FALSIFIABILITY FENCE, ENFORCED, AND IT IS THE STRONGEST
+   [FENCE]  CONSTRAINT ON THE ROUND.  As a claim about OUR physical universe the thesis is
+   [MAND]   unfalsifiable as stated: it forces no quantitative output that could come out
+            wrong.  IT SURVIVES ONLY AS A STATEMENT ABOUT THE (G,R,H) TYPE AND ITS INSTANCES.
+            Concretely, the sentence that may be said is "every (G,R,H)-universe has its own
+            band-separation question"; the sentence that may NOT be said is any version in
+            which our physical universe is an instance, or in which the crystal's T = 0,
+            degeneracy, or wall are asserted of anything outside the type.  CUT ON SIGHT
+   PHENOM  PHENOMENON -- APPARENT COLLAPSE WITHOUT A COLLAPSE PROCESS, the phenomenon map (C)
+   [NATIVE] is about.  CRYSTAL-NATIVE, AND SIMPLER THAN THE IMPORT.  The crystal's account is
+   [PART]   FIBRE CONDITIONING: the full configuration space never changes, and what a bounded
+            observer obtains is the fibre over the band data it can afford to read.  No wave
+            function, no guidance equation, no dynamics.  THE COORDINATOR'S TWO CANDIDATE
+            SUPPORTS FOR (C), CHECKED AND PARTIALLY GRANTED: the Bohmian conditional wave
+            function psi^I(t,q^I) = psi(t,q^I,Q^II(t)) -- effective collapse by conditioning on
+            the ACTUAL environment configuration, with the universal wave never collapsing --
+            has the SAME SHAPE as (C) and is a real phenomenon-level confirmation.  WHAT DOES
+            NOT TRANSPORT, and the difference is structural: DBB conditions on a SPATIAL
+            SUBSYSTEM's actual configuration, a point of a factor; we condition on a SPECTRAL
+            FUNCTIONAL of the whole configuration, and R109 banked the band as a PROBE, NOT a
+            subsystem.  So the phenomenon is shared and the mechanism is not.  BANKED AT
+            PHENOMENON LEVEL ONLY; the mechanism adjudication is R120's and is not preempted
+   ITEM 5  THE "RESONANCE/WAVE" HALF OF THE USER'S DIRECTION IS CORRECT AS THE SECTION STATES
+   [CONF]   IT, and the correction it attaches is the load-bearing part.  "Wave" means the
+            character decomposition and "resonance" means Bragg alignment -- both structural.
+            R78 banked no oriented oscillation and no temporal resonance; R104 proved the phase
+            torus, the natural home of oscillation, does not act on the genuine configuration
+            space.  RESONANCE IS STRUCTURAL, NOT TEMPORAL, and any version of the thesis that
+            lets the substrate literally oscillate dies on those two plus R105's no symbol.
+            Consistent with R113's finding that the dark band's exact classical counterpart is
+            the two-term antipodal cancellation chat(r) = omega^{rx}(1 - (-1)^r), i.e.
+            engineered anti-resonance -- which is sigma-parity, already banked
+   PARKED  UNRUH IS PARKED AS R124 ITEM (e), per the coordinator, WITH ITS PRECONDITION NAMED.
+   [->R124] The Unruh phenomenon is observer-trajectory-dependent temperature; its precondition
+            is a moving observer, i.e. a TRAJECTORY, i.e. dynamics.  Under the base object it
+            is not posable and the precondition test would kill it in one line -- the same kill
+            as R117's third law, and no source material exists in this batch anyway, so R117's
+            record stands as NOT ADJUDICATED rather than dropped.  Under R124's added dynamics
+            layer it becomes posable with a native subject: DOES AN OBSERVER WHOSE PROBE
+            SCHEDULE ACCELERATES THROUGH THE FOLD TOWER, OR THROUGH CONFIGURATION SPACE UNDER
+            AN ADDED SINGLE-FLIP DYNAMICS, SEE AN EFFECTIVE TEMPERATURE DIFFERING FROM T(B)?
+            Conditional on the layer standing up; if the layer dies, Unruh dies with it by
+            precondition, at zero extra cost.  No fetch needed
+   METHOD  PRECONDITION-TEST-FIRST IS NOW STANDING POLICY, adopted on a 3-for-3 record (R113
+   [POLICY] divergence, R116 degree, R117 process) and applied here for the first time as
+            policy rather than as a discovery.  ITS VALUE ON A PASSING PROPOSAL IS DIFFERENT
+            AND WORTH RECORDING: it did not kill the thesis, it located the one fence the
+            thesis needs (activation-as-process needs dynamics; activation-as-choice does not).
+            A test that only ever kills is a filter; one that also locates fences is a tool
+   BIT-GAIN      0.0000
+```
+
+### R118.1 The finding, and its fences
+
+**The three-activation split is the section's real content and it survives on a banked theorem rather
+than on judgement.** The section pre-registered its own most likely failure — that `(B)` is `(A)`
+averaged, the annealed ensemble being a mixture over sectors, leaving two activations rather than
+three. The refutation is exact. If `(B)` were `(A)` averaged, every phenomenon of `(B)` would be a
+function of the induced distribution over `B`. But R90.3 proved `Hess(Q) = 2n·P_anti` is a **projection**
+with spectrum `{0, 2n}`, so the `B`-axis has **zero transition width and carries no shape** — this is
+the same fact R115 used to show that the Boulware move's Boltzmann escape is vacuous rather than merely
+circular. Meanwhile `(B)` carries the condensation (`E[N²] ≫ E[N]²`) and the measured crash to exactly
+zero at three cells. **Neither is a function of `B`, so `(B)` produces phenomena `(A)` provably
+cannot.** And the split can be stated more sharply than the section states it: `(A)` is a choice of
+**point**, `(B)` a choice of **measure**, `(C)` a choice of **map**. Three different types — which is
+why no two collapse.
+
+**The universality claim splits in two, and the section's proposed resolution covers only one half.**
+Its framing half — every `(G,R,H)` instance poses the question whether its band separates at that
+instance — is true by definition of the type, is a useful lens, and is the type-level restatement of
+R109's corrected centre. Banked as a lens. Its substantive half is the one the section wanted to bank
+as "R79's threshold read epistemically": *probe faithfulness holds iff at/above capacity*. **That must
+not be banked, and not because it is a re-reading — because it is circular at the prize.** R113 verified
+`q·log₂p = 4096 × 256 = 1048576 = n` **exactly**: the prize sits *at* capacity. So "faithful iff
+at/above capacity", applied at the prize, yields "faithful" — it **implies `harith`**. A statement that
+implies the open conjecture cannot be banked as a lens on a measured threshold. The census evidence the
+section cites is evidence for the *below*-capacity direction only, and the knife-edge is precisely the
+case it does not cover. This is the round's sharpest correction and it is the kind the R54 fence exists
+to catch one level up: a generalization that quietly assumes the thing being generalized from.
+
+**"Laws = totals, phenomena = splits" is half theorem and half definition**, and the halves should not
+travel quoted together. The theorem half is R97/R98 — exact identities conserve totals and never supply
+the split — and it has done real work this session, including R113's demonstration that the
+Patterson/stress-tensor observable is blind by construction. The definition half — *phenomena are
+precisely what laws do not determine* — is a naming convention; and the converse of the theorem half is
+neither banked nor plausible. Lens on R97/R98, with the naming doing no work beyond it.
+
+**The R54 fence is the round's strongest constraint and it is stated here in the operative form**, not
+as a caution. As a claim about our physical universe the thesis forces no quantitative output that
+could come out wrong, so it is unfalsifiable as stated and survives **only** as a statement about the
+`(G,R,H)` type and its instances. The sentence that may be said: *every `(G,R,H)`-universe has its own
+band-separation question*. The sentences that may not: any version in which our physical universe is an
+instance, and any assertion of the crystal's `T = 0`, its degeneracy, or its wall about anything outside
+the type. Cut on sight.
+
+**One phenomenon comes out of the round, and it is `(C)`'s.** The phenomenon is *apparent collapse
+without a collapse process*, and the crystal's account is **fibre conditioning**: the configuration
+space never changes, and what a bounded observer obtains is the fibre over the band data it can afford
+to read — no wave function, no guidance equation, no dynamics. The coordinator's two candidate supports
+are **partially granted**. Bohm's conditional wave function `ψ^I(t,q^I) = ψ(t,q^I,Q^{II}(t))` — effective
+collapse by conditioning on the *actual* environment configuration, with the universal wave never
+collapsing — has the same shape and is a genuine phenomenon-level confirmation of `(C)`. What does not
+transport is structural and should be recorded before R120 rather than after: **DBB conditions on a
+spatial subsystem's actual configuration, a point of a tensor factor; we condition on a spectral
+functional of the whole configuration**, and R109 banked the band as a *probe*, not a subsystem. Shared
+phenomenon, different mechanism. Banked at phenomenon level only; R120 owns the mechanism question and
+is not preempted here.
+
+**And the precondition test, now standing policy, behaved differently on a proposal that passes.** All
+three activation maps have their preconditions present — an energy, an ensemble, a bounded observer —
+making the thesis the first proposal in four rounds to clear the test. But the test still did the
+round's most useful early work: it located the fence. *Activation read as a process* — the substrate
+**becoming** physical, a transition from unactivated to activated — requires a dynamics, and R105/R107
+say there is none. **So activation is a choice of sector, state or probe, and never an event.** Every
+use of the word has to carry that, and under the user's dynamics directive it is exactly the clause
+that R124 may lift.
+
+### R118.2 What changed
+
+```text
+   POLICY        PRECONDITION-TEST-FIRST adopted as standing (3-for-3: R113 divergence, R116
+                 degree, R117 process) and applied here first as policy.  NEW OBSERVATION: on a
+                 proposal that PASSES, the test locates fences rather than killing -- a tool,
+                 not just a filter
+   FENCED        ACTIVATION IS A CHOICE, NOT AN EVENT.  Read as a process it needs a dynamics
+                 (R105 no symbol, R107 path-independence); read as a choice of sector/state/
+                 probe it needs nothing absent.  The static reading is the only one banked, and
+                 it is exactly the clause R124 may lift
+   CONFIRMED     THE THREE-WAY SPLIT SURVIVES, and the pre-registered collapse "(B) = (A)
+   [THM]         averaged" is REFUTED BY R90.3: the B-axis is a projection with zero transition
+                 width and carries no shape, while (B) carries condensation and the measured
+                 crash -- phenomena that are not functions of B.  THE COUNT STAYS THREE
+   SHARPENED     AND THE THREE ARE THREE TYPES: (A) a choice of POINT, (B) a choice of MEASURE,
+                 (C) a choice of MAP.  That is why no two collapse
+   SPLIT         THE UNIVERSALITY CLAIM IS TWO CLAIMS.  Framing half -- every (G,R,H) instance
+   [LENS+KILL]   poses its own band-separation question -- TRUE by type, banked as a LENS, and
+                 the type-level form of R109's corrected centre.  SUBSTANTIVE HALF -- "faithful
+                 iff at/above capacity" -- MUST NOT BE BANKED: the prize sits AT capacity
+                 (q*log2 p = n exactly, R113), so it IMPLIES harith.  Not a lens on R79; a
+                 statement at least as strong as the open conjecture
+   LENS          "LAWS = TOTALS, PHENOMENA = SPLITS" is half theorem (R97/R98, real and load-
+                 bearing) and half definition (the naming of "phenomenon"); the converse of the
+                 theorem half is neither banked nor plausible.  Do not quote the halves together
+   ENFORCED      THE R54 FENCE, in operative form: sayable -- "every (G,R,H)-universe has its
+   [MANDATORY]   own band-separation question"; NOT sayable -- any version making our physical
+                 universe an instance, or asserting T = 0 / degeneracy / the wall outside the
+                 type.  Cut on sight
+   PHENOM        APPARENT COLLAPSE WITHOUT A COLLAPSE PROCESS: CRYSTAL-NATIVE and simpler --
+   [NATIVE]      FIBRE CONDITIONING, no wave function, no guidance equation, no dynamics.  The
+                 Bohmian conditional wave function is a genuine PHENOMENON-LEVEL confirmation
+                 of map (C); the MECHANISM does not transport, because DBB conditions on a
+                 spatial subsystem's actual configuration while we condition on a spectral
+                 functional and R109 banked the band as a PROBE, not a subsystem.  R120 owns
+                 the mechanism question and is not preempted
+   CONFIRMED     RESONANCE IS STRUCTURAL, NOT TEMPORAL (R78 no oriented oscillation, R104 the
+                 phase torus does not act, R105 no symbol), consistent with R113's exact
+                 identification of the dark band's classical counterpart as antipodal
+                 two-term cancellation, i.e. sigma-parity
+   PARKED        UNRUH -> R124 ITEM (e), conditional on the dynamics layer, precondition named
+   [->R124]      (trajectory = dynamics).  Native subject if the layer stands: does an observer
+                 whose probe schedule ACCELERATES through the fold tower see an effective
+                 temperature differing from T(B)?  If the layer dies, Unruh dies by
+                 precondition at zero cost.  R117's record stands: NOT ADJUDICATED, parked
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The activation thesis's central structural claim **survives on a
+theorem rather than on judgement**: `(B)` cannot be `(A)` averaged, because R90.3 makes the `B`-axis a
+zero-width projection carrying no shape while the ensemble carries condensation and the measured crash,
+so the count stays three — and the three are three *types*, a point, a measure and a map, which is why
+none collapse. But the generalization splits, and its substantive half is **circular at the prize**:
+"probe faithfulness holds iff at/above capacity" implies `harith`, since `q·log₂p = n` exactly, so only
+the framing half may be banked as a lens; the whole thesis then survives **only** as a type-level
+statement under R54, and only in its static reading, because *activation as a process* needs a dynamics
+the base object does not have — which is precisely the clause R124 exists to test.
