@@ -186,3 +186,58 @@ raw extracted text, not a fetch summary. No erratum/withdrawal.
 - The thin-layer picture is independently PRIOR to Liu–Zhao.
 - The paper's own open question: wall-localized entropy may be a
   representation artifact.
+
+---
+
+## 6. Zaslavskii 2003 (scanner report, raw-PDF verified) — NOT a brick-wall paper
+
+"Boulware state and semiclassical thermodynamics of black holes in a
+cavity", O. B. Zaslavskii, Phys. Rev. D **68** (2003) 127502,
+arXiv:gr-qc/0310090v1. Same raw-PDF verification discipline.
+
+**HEADLINE: the paper is about the HAWKING TEMPERATURE, not entropy.**
+It shares the Boulware-state/reflecting-shell setup with
+Mukohyama–Israel but answers a different question, so four of the five
+requested items are CONFIRMED ABSENT (cutoff-fixing, thin-film
+localization, volume term, entanglement/species/holographic bound —
+zero hits for "entangl", "species", "holograph", "information").
+
+- ABSTRACT (verbatim, load-bearing): the quantum correction to the
+  Hawking temperature *"is proportional to the integral of the trace of
+  the total quantum stress-energy tensor over the whole space from the
+  horizon to infinity. For the shell, sufficiently close to the
+  horizon, the leading term comes from the boundary contribution of the
+  Boulware state."*
+- THE GAP IT FILLS (exact): *"it was usually implied that the region
+  outside the shell represents the usual vacuum, giving no contribution
+  to thermodynamics. Meanwhile, actually the space outside the shell is
+  not empty."*
+- ON ENTROPY (exact, and why it cannot arbitrate Liu–Zhao): *"The outer
+  region does not contribute to the entropy either since the Boulware
+  state does not possess thermal properties."* A zero-entropy
+  non-thermal state — a different regime, not a verdict on the
+  thin-film claim.
+- THE DIVERGENCE (the one on-target item, exact): *"If the radius of
+  the shell decreases further, `T_µν^B` diverges like `(1 − r₊/R)^{-2}`,
+  quantum backreaction fails to be small, and the perturbation theory
+  ceases to work."* Framed as the HONEST LIMIT OF VALIDITY, explicitly
+  NOT as something to regulate away — the opposite epistemic move from
+  't Hooft's regulate-and-fit. Same power-law SHAPE as the `α^{-2}`
+  divergence in Mukohyama–Israel, different question.
+- CITATION LINK: none in either direction between the two papers; no
+  shared authors. (Zaslavskii's ref. [7] cites W. Israel's classical
+  junction-conditions paper, Nuovo Cimento B 44, 1 — printed "1996",
+  almost certainly a typo for 1966; unrelated topic, not a link.)
+
+### Orchestrator note (feeds the stress-tensor thread, DEEP §"THE STRESS
+### TENSOR AND THE CAPACITY LEDGER")
+
+Zaslavskii's formula shape — an observable equal to **the integral of
+the TRACE of the stress tensor over the whole space** — transports to us
+as a NULL: our Patterson's trace is `P(0) = t` (fixed by the weight
+constraint) and its integral is `Σ_u P(u) = t²` (fixed). Both are
+constants of the problem, carrying zero configuration-dependent
+information. So the trace-integral observable is **blind by
+construction** here, which CONFIRMS the R97/R98 totals-never-split
+ceiling from an independent direction: even the physics literature's
+own stress-tensor observable is a total.
