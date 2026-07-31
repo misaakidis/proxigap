@@ -30637,3 +30637,139 @@ nor `e` — so what survives is the sound rendering-only argument for `e` (no de
 tangent direction) and the characterization of the trichotomy's **third** class as `(π, e)`-laden, with
 the repair belonging to R133; the `ℂ`-quarantine holds, with the layering doing the work and **no
 banked substrate constant involving `e`**.
+
+---
+
+## R130 (task #193, the Basel round) — the finite Basel sum **vanishes, by one line, with its edge case named** (`Σx^{-2} = 0` over `𝔽_p*` for `p > 3`; the `μ_n` version fails only at `n | 2`). And the scan forces a **correction to the trichotomy before R133 banks it**: `γ` and `ζ(3)` are not known algebraic *or* transcendental, so the classification must be **by PROVENANCE, not by algebraic type** — which de-fangs the `γ` third-kind threat properly (2026-07-31)
+
+*Adjudicates `notes/reciprocal_sums_scan.md`. Consulted backwards first, as instructed: R125 (the
+finite-place/archimedean split) and R129 (`e` is rendering-only; the units point). Verification is
+exact modular arithmetic. **Attribution flagged throughout: the scan CONFIRMS ABSENT both `ζ(4) = π⁴/90`
+and the coprimality density `6/π²`, so every use of those below is OWN-KNOWLEDGE, not page-sourced.***
+
+### R130.0 Verdicts
+
+```text
+   ITEM 1  THE FINITE BASEL SUM VANISHES -- VERIFIED, AND IT IS A ONE-LINE LEAN-ABLE THEOREM.
+   [THM]    Over F_p*: x -> x^{-1} is a bijection, so sum x^{-2} = sum y^2; and
+   [EXACT]  sum_{y in F_p*} y^k = -1 if (p-1) | k and 0 otherwise.  At k = 2 this vanishes unless
+            p - 1 divides 2, i.e. unless p is 2 or 3.  MEASURED: p = 2 gives 1, p = 3 gives 2,
+            and p = 5, 7, 11, 13, 17, 97, 193, 449, 1009 ALL GIVE EXACTLY 0.  SO THE BASEL SUM
+            IS ZERO AT EVERY ADMISSIBLE PLACE -- admissibility forces p = 1 mod n with n >= 4,
+            hence p >= 5.  THE mu_n VERSION AND ITS EDGE CASE, AS THE BRIEF DEMANDED:
+            sum_{x in mu_n} x^{-2} = sum_j omega^{-2j} = n if n | 2 and 0 otherwise -- measured
+            n at n = 1, 2 and 0 at n = 3, 4, 8, 16, 32.  AT EVERY ADMISSIBLE n = 2^v WITH v >= 2
+            IT VANISHES.  Both are orthogonality, one line each
+   ITEM 1b AND THE CONTRAST IS THE POINT: pi^2/6 AGAINST 0.  The archimedean Basel sum is a
+   [LENS]   transcendental number; the finite one is EXACTLY ZERO at every place we use.  This is
+            R125's finite/archimedean split at its cleanest -- the finite place has exact
+            orthogonality, which here does not merely simplify the answer, it ANNIHILATES it.
+            Banked as a lens on R125, not as a new object: "completing the product costs a pi^2"
+            is a vivid phrasing of a placement the corpus already has
+   ITEM 2  EULER-PRODUCT LOCALITY AS THE B5 INSTANCE: SURVIVES AS A PLACEMENT, WITH THE
+   [LENS]   ATTRIBUTION FLAGGED.  Local factors are rational per place; the transcendence appears
+   [SRC]    only at the adelic completion.  That is the right shape for the substrate/rendering
+            split and it anchors to R44.  BUT the scan CONFIRMS ABSENT any Euler-product or
+            coprimality content on the page it read, so this item rests on own knowledge and is
+            recorded as such rather than sourced.  If it ever becomes load-bearing, it needs a
+            dedicated fetch
+   ITEM 3  THE 90 IN THE BRICK-WALL FORMULAS: CONTRAST ANCHOR ONLY, AND THE FENCE HOLDS BECAUSE
+   [FENCE]  THE SOURCE IS ABSENT.  The scan CONFIRMS zeta(4) = pi^4/90 is NOT on the page, so the
+            identification of 't Hooft's 1/90 with zeta(4) via blackbody integrals is
+            OWN-KNOWLEDGE.  It is recorded as a CONTRAST anchor -- their constant is fitted, ours
+            is not, per R113's corrected axis (fitted-to-a-known-answer versus
+            fixed-independently-of-any-answer) -- and NO numerological use is made of it.  The
+            hard no-numerology fence is stated and observed: the appearance of 90 in two
+            unrelated places is not evidence of anything
+   ITEM 4  6/pi^2 AS THE RENDERING LIMIT OF EXACT RATIONAL DENSITIES: SURVIVES AS A PLACEMENT,
+   [LENS]   SAME ATTRIBUTION CAVEAT (confirmed absent from the page).  The shape is right and it
+            is the same shape as item 1: finite-place densities are exact rationals, and the pi
+            appears only in the limit.  Lens on R125/R129, no new object
+   ITEM 5  SUM 1/k! = e TIES TO R129 EXACTLY, AND THE SCAN SOURCES IT: "The reciprocals of the
+   [CONF]   factorials sum to the transcendental number e" (prose, phrasing noted).  R129 placed
+            e as RENDERING-ONLY, and the factorial reciprocals are the exponential's own series,
+            so this is the same placement seen from the sum side.  CONSISTENT, and it composes
+            with R129's distinction: this e is Stirling-adjacent, i.e. the NON-removable kind,
+            not the nats-convention kind that R129 dissolved
+   ITEM 6  THE SCAN FORCES A CORRECTION TO THE TRICHOTOMY BEFORE R133 BANKS IT -- the round's
+   [CORR]   real product, and it is a genuine problem the brief did not anticipate.  THE
+   [->R133] TRICHOTOMY AS REGISTERED CLASSIFIES BY ALGEBRAIC NATURE: rational everywhere /
+            algebraic at split places / transcendental with no finite-place avatar.  BUT THE
+            SCAN DELIVERS TWO CONSTANTS THAT CANNOT BE PLACED THAT WAY, EXACTLY: zeta(3) is
+            sourced as "irrational, but it is not known whether or not it is transcendental",
+            and gamma (Euler-Mascheroni, sourced by name) is not even known to be irrational.
+            SO ALGEBRAIC NATURE IS UNDECIDED FOR CONSTANTS THE CLASSIFICATION WOULD HAVE TO
+            SORT.  THE REPAIR, AND IT IS CLEAN: CLASSIFY BY PROVENANCE, NOT BY ALGEBRAIC TYPE --
+            class 1 = produced at the finite place and Galois-fixed; class 2 = produced by the
+            substrate's own cyclotomy at split places (sqrt(2) from zeta_8, sqrt(p) from Gauss
+            sums); class 3 = produced only as an ARCHIMEDEAN LIMIT.  Under provenance, gamma and
+            zeta(3) are class 3 IMMEDIATELY -- both are archimedean limits by construction -- and
+            their unknown algebraic nature never has to be settled.  PROVENANCE IS ALWAYS
+            DETERMINABLE; ALGEBRAIC TYPE IS NOT.  R133 should bank the provenance form
+   ITEM 6b AND THE SCAN'S OWN TEXTURE FINDING SUPPORTS THIS.  Item (g), which the scanner flagged
+   [CONF]   as load-bearing for B5: the page organizes BY CONVERGENCE/DIVERGENCE, not by
+            algebraic nature, with rationality labels appearing ad hoc per entry and NO
+            systematic taxonomy as an organizing axis.  That is a FINDING, not an absence -- the
+            wild's natural organization is convergence-first, and the algebraic axis is THIS
+            PROGRAMME'S OWN FRAMING.  Which is exactly why it must be built on something the
+            programme can always determine, i.e. provenance
+   REG     REGISTERED FORWARD FOR R133 (task #196), the four new items plus the correction above.
+   [->R133] (1) DESCARTES' ANGULAR-DEFECT THEOREM as a TOTALS instance: total defect = 4 pi
+            regardless of the solid, curvature concentrated at discrete points with the sum fixed
+            by topology (discrete Gauss-Bonnet, 2 pi chi) -- adjudicate as a geometric instance
+            of the totals law AND as an index-type invariant illustrating R126 FROM THE GEOMETRY
+            SIDE, since the total defect is blind to WHICH solid, an index seeing only topology
+            and never the shape.  It would be the SEVENTH totals instance (R128's C1 closed at
+            six).  Check contact with R107's defect/dislocation material -- defect-concentrated-
+            at-points is our banked crystal-defect shape, likely a lens.  (2) DUALITY MAPPED ONTO
+            R125: cube-octa, dodeca-icosa, tetra SELF-DUAL is the polyhedral face of H <-> H^perp,
+            with the tetrahedron as self-dual fixed point mapping onto R125's self-dual shell at
+            v/2 -- INCLUDING THE PARITY CAVEAT, which is a disanalogy to state and not hide: the
+            self-dual SHELL exists only at even v, while the tetrahedron always exists.  (3)
+            TRICHOTOMY TEST ROWS FROM THE METRIC DATA: combinatorial data (V, E, F, chi) is class
+            1, volumes/areas/radii are ALGEBRAIC (sqrt 2, phi) hence class 2, and only
+            sphere-related quantities drag pi into class 3 -- ONE OBJECT EXHIBITING ALL THREE
+            CLASSES IN ITS DIFFERENT ASPECTS, a clean texture test, to be verified against the
+            scanned closed forms AND against the provenance repair above.  (4) THE CLASSIFICATION
+            PROOF (exactly five) merges with the ontology-from-classification item -- and if the
+            page's proof is the ANGLE-DEFECT one then items 1 and 4 ARE THE SAME THEOREM SEEN
+            TWICE, which must be said rather than double-counted.  Plus the five Plato items
+            already registered in R129, with both failures stated (no space for solids to be
+            assembled in; interconversion is an EVENT needing R124's layer) and the Timaeus
+            attribution awaiting the scan's sourcing
+   REG     AND ONE FURTHER R133 ITEM, REGISTERED: THE DEFECT-SIGN TRICHOTOMY.  Angle sum at a
+   [->R133] vertex < 2 pi (positive defect) closes into a FINITE solid, the sphere case; = 2 pi
+            exactly (zero defect) tiles the INFINITE flat plane, the three regular tilings
+            {4,4}, {3,6}, {6,3}; > 2 pi (negative defect) is hyperbolic.  That is the
+            UNIFORMIZATION TRICHOTOMY IN POLYGON CLOTHING, and R81 BANKED the uniformization
+            trichotomy as the three capacity regimes.  THE COMPOSITION TO ADJUDICATE: does
+            defect-sign map onto R81's regimes with the ZERO-DEFECT/critical case corresponding
+            to the capacity knife-edge -- the exactly-balanced condition, measure-zero among
+            parameters, sitting between the closed/finite and open/exponential regimes, which is
+            exactly where the prize sits?  IF IT LANDS, the regular tilings are the geometric
+            face of critical tuning and the Platonic solids the geometric face of the
+            sub-critical/closed regime: one classification, two banked entries unified.  IF IT IS
+            A PUN, kill in one line -- and the specific hazard is named: R81's regimes may be
+            about growth of the GROUP or TREE rather than of SOLUTION SPACES, SO READ WHAT R81
+            ACTUALLY BANKED BEFORE COMPOSING.  The tiling dualities ({4,4} self-dual,
+            {3,6} <-> {6,3}) join item (2)'s duality row.  NOTE FOR WHOEVER RUNS IT: this is the
+            THIRD registered item whose honest outcome may be "one classification seen twice",
+            after the angular-defect/classification-proof pair and the Plato ontology item --
+            R133 should expect to CONSOLIDATE rather than accumulate
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The finite Basel sum **vanishes**, by one line of orthogonality and
+with its edge case named exactly — `Σ_{x∈𝔽_p*} x^{-2} = 0` for every `p > 3` (measured at nine primes,
+with `p = 2, 3` the only exceptions, and admissibility forcing `p ≥ 5`), while the `μ_n` version equals
+`n` precisely when `n | 2` and vanishes at every admissible `n = 2^v` with `v ≥ 2`; against `π²/6` at
+the archimedean place, this is R125's finite/archimedean split at its cleanest, since exact
+orthogonality here does not simplify the answer but **annihilates** it. The round's real product is a
+**correction the brief did not anticipate**: the scan sources `ζ(3)` as *"irrational, but it is not
+known whether or not it is transcendental"* and names `γ`, which is not known irrational at all — so
+**algebraic nature is undecided for constants the trichotomy would have to sort**, and the repair is to
+**classify by PROVENANCE rather than algebraic type** (finite-place-and-Galois-fixed / substrate
+cyclotomy at split places / archimedean limit only), under which `γ` and `ζ(3)` are class 3
+*immediately* and their transcendence never has to be settled — a form R133 should bank, and one the
+scan's own texture finding independently supports, since the wild organizes by convergence and the
+algebraic axis is this programme's own framing.
