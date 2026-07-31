@@ -29117,3 +29117,230 @@ meant to match); SVT dies in one line because emergent Lorentz *is* a dispersion
 cosmological-constant comparison is declined as a **category error**, since a resolution ranks against
 another only inside a problem we cannot pose — leaving the exact and fenced type-level statement that
 ground-state energy here is **zero by theorem**, with no `Λ` prediction of any kind.
+
+---
+
+## R121 (task #184, twistor / amplitudes / GUT) — the precondition test clears the whole batch in one pass, and the two candidate one-liners both need **correcting rather than confirming**: charge quantization is native but is **finiteness, not orbits** (so it is *not* a fourth costume of R106), and the googly answer is not "no chirality to miss" but **"chirality is not definable here — what we have is a parity"**. One earned lens: *a point below is an extended object above* is literally the fold (2026-07-31)
+
+*Adjudicates `notes/twistor_gut_scan.md` (`beeb699`). Precondition test first, as policy — its sixth
+consecutive round, and the fastest yet: **every item in the batch fails a precondition**, so the round's
+work is entirely in the phenomenon lines and in correcting two proposed one-liners. The scan's own
+precision correction is honoured: the Penrose transform is cited via the **Čech-representative** framing
+and no `H¹` quote is asserted. The GUT page's hedge on proton decay ("heavily constrained", not "ruled
+out") is preserved. **The coordinator's two R127 refinements are registered forward at the end of this
+entry** so they survive to task #190.*
+
+### R121.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST, CLEARS THE BATCH IN ONE PASS.  (1) The incidence
+   [SWEEP]  relation omega^A = i x^{AA'} pi_{A'} needs SPINOR INDICES on a 4-dimensional
+            spacetime, i.e. a spin structure and a complexified conformal metric -- and R117
+            established the exact form of our lack: WE HAVE A DOUBLE COVER, NOT A SPIN STRUCTURE
+            ON A MANIFOLD, and there is no manifold, metric or signature besides.  Without
+            indices there is nothing to write: the formula IS the content.  (2) The Penrose
+            transform needs ANALYTIC COHOMOLOGY on regions of PT -- complex-analytic structure,
+            which R91/R95 exclude (totally disconnected, no angle, no order).  (3) The optical
+            theorem needs an S-MATRIX AND ASYMPTOTIC STATES -- absent, no dynamics, no
+            scattering.  (4) The amplituhedron needs TREE AMPLITUDES, i.e. the same S-matrix.
+            (5) GUT charge quantization needs a GAUGE GROUP EMBEDDING -- see item 3, we need no
+            embedding at all.  FIVE FOR FIVE.  The round's work is therefore entirely in the
+            phenomenon lines, which is what the standing rule is for
+   ITEM 1  THE OPTICAL THEOREM RESOLVES EXACTLY AS PRE-REGISTERED: RESTATEMENT, AND BLIND.  The
+   [VOCAB]  scan predicted "restatement-or-kill expected since we have no S-matrix or asymptotic
+            states", and both halves land.  Sourced content: sigma = (4 pi / k) Im f(0), i.e.
+            unitarity forcing POSITIVITY of the forward element.  Our counterpart is R94/
+            Parseval, whose forward element is |chat(0)|^2 = t^2 -- non-negative because it is a
+            square, and FIXED because t is the weight.  So the crystal's "optical theorem" is
+            the statement that a square is non-negative, evaluated at a constant.  IT IS A
+            TOTAL, and R97/R98's split diagnostic says totals never supply the split.  Blind by
+            construction, exactly as the Zaslavskii trace-integral was in R113 -- the second
+            time this session a positivity-from-unitarity observable has landed on a constant
+   ITEM 2  THE GOOGLY ONE-LINER NEEDS CORRECTING, AND THE CORRECTION IS R117's, ONE ROUND OLD.
+   [CORR]   Proposed: "no googly problem because we have no chirality to miss."  THE CONCLUSION
+            IS RIGHT AND THE REASON IS NOT.  A chirality distinguishes SELF-DUAL from
+            ANTI-SELF-DUAL, which requires an orientation and a Hodge star, hence a metric --
+            so chirality is NOT DEFINABLE HERE rather than absent-on-inspection.  What we have
+            is the fold's Z/2, and that is a PARITY, not a chirality: R117 fenced exactly this
+            distinction for Witten's spinor engine ("we have a double cover; what we lack is a
+            spin structure on a Riemannian manifold"), and the banked fermion negative records
+            the fold Z/2 as a parity.  THE DISANALOGY IS ALSO POSITIVE: the googly problem is
+            that only the anti-self-dual HALF constructs, whereas R104 banked that harith lives
+            in NEITHER PURE SIGMA SECTOR -- both parity sectors are used.  So we do not have a
+            one-sided construction to be incomplete about.  Say it as "chirality is not
+            definable; the fold's Z/2 is a parity, and both its sectors are load-bearing"
+   ITEM 3  CHARGE QUANTIZATION IS CRYSTAL-NATIVE AND SIMPLER THAN BOTH CANDIDATES -- AND IT IS
+   [CORR]   NOT A FOURTH COSTUME OF R106.  The scan flags GUT's mechanism (observed quantization
+   [NATIVE] in multiples of e/3 "has led to the idea that interactions might be embedded in one
+            Grand Unified interaction", the embedding "automatically predict[s] the quantized
+            nature and values of all elementary particle charges") for triage against R106's
+            quantization-from-orbits, expecting same-mechanism-or-fourth-costume.  NEITHER.
+            GUT NEEDS THE EMBEDDING TO FIX RATIOS THAT WOULD OTHERWISE BE FREE.  WE NEED NO
+            EMBEDDING: the character group of a finite cyclic group is finite cyclic, so
+            discreteness is FINITENESS and the ratios are fixed by CYCLICITY -- every character
+            is a power of one generator.  AND THE DISAMBIGUATION MATTERS FOR THE LEDGER: R106's
+            orbits say which characters are EQUIVALENT (the 2-adic valuation shells), not why
+            values are DISCRETE.  Conflating them would credit R106 with a triviality and
+            obscure what it actually proved.  Two different facts, one of them trivial
+   PHENOM  PHENOMENON -- A POINT OF THE DERIVED SPACE IS AN EXTENDED OBJECT IN THE BASIC ARENA.
+   [EARNED] CRYSTAL-NATIVE, AND IT IS LITERALLY THE FOLD.  Twistor theory's sourced statement:
+   [FENCE]  "Fixing a point x in M instead determines a line CP^1 in PT" -- one spacetime point
+            is a whole Riemann sphere upstairs.  Ours: one point of mu_{n/2} is exactly its
+            2-element fibre in mu_n, and R104 banked that the cover IS the fold.  SAME SHAPE,
+            AND THE VOCABULARY EARNS ITS PLACE BY NAMING SOMETHING THE CRYSTAL DOES ANYWAY.
+            THE FENCE IS THE SIZE: CP^1 is infinite, our fibre has TWO elements, so nothing
+            about moduli, holomorphic sections or degree transports -- only the
+            point-below-is-extended-above shape.  Lens, not content
+   PHENOM  PHENOMENON -- SPACETIME EMERGENT FROM A MORE BASIC ARENA (the core reversal:
+   [ABSENT] "twistor space should be the basic arena for physics from which space-time itself
+            should emerge").  NOT POSABLE HERE, with the missing structure named: WE HAVE NO
+            SPACETIME TO DERIVE.  The domain mu_n is primitive, given by the instance rather
+            than emergent from anything, and R110 killed the comparison-geometry import that
+            would be needed to call it a space at all.  The scan's observation that this is
+            "pointless topology's move with a formula" is right about the LITERATURE and does
+            not create an object here.  Absent-problems list.  NOTE what is NOT claimed: the
+            substrate/probe distinction (R109) is a different statement -- about what an
+            observer extracts, not about one geometry generating another -- and identifying the
+            two would be the overfit
+   ITEM 4  TWO CROSS-REFERENCES LEFT OPEN HONESTLY RATHER THAN GUESSED.  (a) The scan routes
+   [OPEN]   the Penrose transform to R59's Cech material; that comparison was NOT made here,
+            because it needs R59 read in full and the precondition test had already closed the
+            transform on complex-analytic grounds -- so the cross-reference is recorded as
+            unclosed rather than asserted.  (b) The amplituhedron/positive-Grassmannian
+            lineage is a POSITIVITY-OF-MINORS object, which sits on the CONIC side rather than
+            the spectral one; that is potentially relevant to R123's determinantal-positivity
+            kill-test and is flagged there, NOT adjudicated here, since its own precondition
+            (tree amplitudes) is absent
+   REG     REGISTERED FORWARD FOR R127 (task #190), per the coordinator, so the refinements
+   [->R127] survive to that round.  (1) THE HOLE IS A DEGENERATE FIBRE, NOT A PAIR: a hole is a
+            syndrome whose fibre contains more than one orbit, and a pair is the MINIMAL
+            WITNESS; hole size = log2(orbit-count of the fibre) bits invisible from the screen,
+            so the minimal hole hides exactly ONE bit (a 2-orbit fibre).  To adjudicate: the
+            census's fibre-size distribution IS the hole-mass spectrum, and the banked
+            bimodality window (k = 3-4, two populations) would read as TWO HOLE POPULATIONS --
+            R127 should first check whether fibre-orbit-count data already exists in the census
+            outputs at small n.  (2) WHERE HOLES LIVE.  (a) If "orbit" means AGL orbit, NO, and
+            this is banked hard: symmetry bookkeeping totals ~39 bits (R111) against an ~n-bit
+            total, so orbit size carries essentially no information.  (b) If "orbit" means the
+            ENERGY/DISORDER ladder (B, or the census's radial classes where defined), YES and
+            it is banked thermodynamics: class entropy grows monotonically with B from the
+            crystal (T = 0, near-zero class entropy, fully reconstructible -- family A proves
+            the vacuum holds NO hidden information) to the typical configurations (T = infinity,
+            maximal entropy).  MEASURED CONFIRMATION ALREADY IN HAND: R115's far-edge inversion,
+            87% of sporadic mass at d in {3,4} with d = 1 EXACTLY EMPTY at t = 8 -- holes
+            concentrate where information density is highest and the vacuum's neighbourhood is
+            measured hole-free.  PHENOMENON LINE: black holes form in high-entropy regions and
+            the vacuum is protected -- the crystal's version of "collapse needs matter".
+            MANDATORY FENCE, to be stated explicitly in R127: d is UNDEFINED AT THE PRIZE
+            (R115 -- the closed-shell family is empty there), so the location statement is
+            SUB-THRESHOLD-ONLY
+   BIT-GAIN      0.0000
+```
+
+### R121.1 The finding, and its fences
+
+**This is the first round where the precondition test cleared an entire batch**, five items for five,
+which makes the standing rule's value visible in a way the earlier rounds did not: with every mechanism
+closed in one pass, all of the round's actual work sat in the phenomenon lines and in the two proposed
+one-liners — both of which needed **correcting rather than confirming**, and both corrections turn out
+to be one round old.
+
+**Charge quantization is native, simpler than the import, and — the part that matters for the ledger —
+*not* a fourth costume of R106.** GUT's mechanism is exact and sourced: quantization in multiples of
+`e/3` is explained by embedding the gauge interactions in a single Grand Unified interaction, which
+*"automatically predict[s] the quantized nature and values of all elementary particle charges"*. That
+embedding is needed because the **ratios** would otherwise be free. We need no embedding: the character
+group of a finite cyclic group is finite cyclic, so discreteness **is finiteness** and the ratios are
+fixed by **cyclicity**, every character being a power of one generator. And the disambiguation is worth
+recording precisely, because the scan invited exactly the wrong merge: **R106's orbits say which
+characters are *equivalent*** — the 2-adic valuation shells — **not why values are *discrete***.
+Crediting R106 with quantization would attach a triviality to a nontrivial theorem and obscure what it
+proved.
+
+**The googly one-liner has the right conclusion and the wrong reason, and R117 supplied the fix a round
+early.** "No googly problem because we have no chirality to miss" suggests we looked for a chirality and
+found none. In fact **chirality is not definable here**: it distinguishes self-dual from anti-self-dual
+and so requires an orientation and a Hodge star, hence a metric. What we have is the fold's `ℤ/2`, and
+that is a **parity** — precisely the distinction R117 fenced for Witten's spinor engine (*we have a
+double cover; what we lack is a spin structure on a Riemannian manifold*), and precisely what the banked
+fermion negative records. The disanalogy is also positive rather than merely absent: the googly problem
+is that only the anti-self-dual **half** constructs, whereas R104 banked that `harith` lives in **neither
+pure `σ` sector** — both parity sectors are load-bearing, so there is no one-sided construction here to
+be incomplete about.
+
+**One phenomenon earns its vocabulary and one is not posable.** *A point of the derived space is an
+extended object in the basic arena* — twistor theory's *"fixing a point `x ∈ M` determines a line `CP¹`
+in `PT`"* — is **literally the fold**: one point of `μ_{n/2}` is exactly its 2-element fibre in `μ_n`,
+and R104 banked that the cover *is* the fold. That is what an earned import looks like under the
+anti-overfit clause. **The fence is the size**: `CP¹` is infinite and our fibre has two elements, so
+nothing about moduli, holomorphic sections or degree transports — only the shape. By contrast the core
+reversal itself, *spacetime emerging from a more basic arena*, is **not posable**: we have no spacetime
+to derive, `μ_n` being given by the instance rather than emergent, and R110 having killed the
+comparison geometry that would be needed to call it a space. The overfit available here is to identify
+that reversal with R109's substrate/probe distinction; declined, because R109 is about what an observer
+*extracts*, not about one geometry *generating* another.
+
+**Two cross-references are left open rather than guessed.** The scan routes the Penrose transform to
+R59's Čech material; that comparison was not made, because it needs R59 read in full and the
+precondition test had already closed the transform on complex-analytic grounds — recorded as unclosed.
+And the amplituhedron/positive-Grassmannian lineage is a **positivity-of-minors** object, sitting on the
+**conic** side rather than the spectral one, which is potentially relevant to R123's
+determinantal-positivity kill-test; flagged there, not adjudicated here, since its own precondition is
+the same absent S-matrix.
+
+### R121.2 What changed
+
+```text
+   POLICY        PRECONDITION TEST, SIXTH ROUND, AND THE FIRST CLEAN SWEEP: 5 of 5 items closed
+                 in one pass (spinor indices, analytic cohomology, S-matrix x2, gauge embedding).
+                 All the round's work then sat in the phenomenon lines
+   VOCAB         THE OPTICAL THEOREM: restatement AND blind, exactly as pre-registered.  Its
+                 crystal counterpart is Parseval's forward element |chat(0)|^2 = t^2 -- a square,
+                 hence non-negative, and CONSTANT.  A TOTAL, so R97/R98 says it never splits.
+                 Second time this session a positivity-from-unitarity observable lands on a
+                 constant (after Zaslavskii's trace integral, R113)
+   CORRECTED     THE GOOGLY ONE-LINER: right conclusion, wrong reason.  Not "no chirality to
+                 miss" but CHIRALITY IS NOT DEFINABLE HERE -- it needs an orientation and a Hodge
+                 star, hence a metric -- and what we have is a PARITY (R117's double-cover-vs-
+                 spin-structure fence, one round old).  Positive disanalogy: the googly problem
+                 is a ONE-SIDED construction, while R104 banked harith in NEITHER pure sigma
+                 sector, so both parity sectors are load-bearing
+   CORRECTED     CHARGE QUANTIZATION: CRYSTAL-NATIVE, SIMPLER THAN GUT'S, AND NOT A FOURTH
+   [NATIVE]      COSTUME OF R106.  GUT needs the embedding to fix RATIOS; we need none, because
+                 discreteness is FINITENESS and the ratios are fixed by CYCLICITY.  LEDGER
+                 POINT: R106's orbits say which characters are EQUIVALENT, not why values are
+                 DISCRETE -- merging them would credit a theorem with a triviality
+   EARNED        POINT-BELOW-IS-EXTENDED-ABOVE is literally the fold (one point of mu_{n/2} = its
+   [LENS]        2-element fibre; R104's cover IS the fold).  FENCE: CP^1 is infinite and our
+                 fibre has two elements, so only the shape transports -- no moduli, no
+                 holomorphic sections, no degree.  Lens, not content
+   ABSENT        SPACETIME EMERGENT FROM A BASIC ARENA: NOT POSABLE -- we have no spacetime to
+                 derive; mu_n is given, and R110 killed the comparison geometry.  DECLINED
+                 overfit: identifying the reversal with R109's substrate/probe distinction, which
+                 is about extraction and not about one geometry generating another
+   OPEN          Penrose transform vs R59's Cech material: cross-reference RECORDED AS UNCLOSED,
+                 not asserted.  Amplituhedron positivity: a CONIC-side object, flagged to R123's
+                 determinantal kill-test, not adjudicated here
+   REGISTERED    R127 (task #190) REFINEMENTS CARRIED FORWARD IN FULL: the hole is a DEGENERATE
+   [->R127]      FIBRE with size log2(orbit-count) bits and the minimal hole hides exactly 1 bit;
+                 the census fibre-size distribution IS the hole-mass spectrum and the bimodality
+                 window would read as two hole populations (check for existing fibre-orbit-count
+                 data first).  And WHERE HOLES LIVE: AGL orbit NO (~39 bits, R111); energy/
+                 disorder ladder YES, with R115's far-edge inversion as measured confirmation
+                 (87% at d in {3,4}, d = 1 exactly empty) -- holes concentrate where information
+                 density is highest, the vacuum is measured hole-free.  MANDATORY FENCE: d is
+                 UNDEFINED AT THE PRIZE, so the location statement is SUB-THRESHOLD-ONLY
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The precondition test closed **every item in the batch in a single
+pass** — spinor indices, analytic cohomology, the S-matrix twice, a gauge embedding — so the round's
+content is entirely in the phenomenon lines, where the two candidate one-liners both needed
+**correcting**: charge quantization is native and simpler than GUT's embedding but is **finiteness, not
+orbits**, so it must not be filed as a fourth costume of R106 (whose orbits say which characters are
+*equivalent*, not why values are *discrete*); and the googly answer is not "no chirality to miss" but
+**"chirality is not definable here"** — it needs an orientation and a metric, whereas the fold's `ℤ/2`
+is a **parity** whose *both* sectors are load-bearing, so there is no one-sided construction to be
+incomplete about. One import earns its vocabulary — *a point below is an extended object above* is
+literally the fold, fenced by size (`CP¹` infinite against a 2-element fibre) — while the core reversal
+itself is **not posable**, since we have no spacetime to derive.
