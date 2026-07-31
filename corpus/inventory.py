@@ -9,6 +9,7 @@ invisible even before it has been promoted to a claim.
 """
 
 import os
+import re
 import sys
 from collections import defaultdict
 
@@ -135,15 +136,35 @@ def track_of(cluster):
     return "unsorted"
 
 
+def split_row(line):
+    r"""Split a PSV row on unescaped pipes.
+
+    `|` is legitimate mathematical notation in this corpus (`n | p-1`, `|Surv|`,
+    `|W+|`) and several authors already wrote it escaped as `\|`. The old reader
+    split on EVERY pipe and then padded or TRUNCATED to eight fields, so those
+    rows had their status and objects read out of the wrong columns with no
+    error — silent corruption of correctly-written data. The convention is `\|`
+    for a literal pipe in any field; readers unescape, and a row that does not
+    yield exactly eight fields is now a hard error rather than a silent reshape.
+    """
+    parts = re.split(r"(?<!\\)\|", line.rstrip("\n"))
+    return [p.replace("\\|", "|") for p in parts]
+
+
 def load():
     rows = []
     with open(SRC) as fh:
         next(fh)
-        for line in fh:
-            parts = line.rstrip("\n").split("|")
-            if len(parts) < len(FIELDS):
-                parts += ["-"] * (len(FIELDS) - len(parts))
-            r = dict(zip(FIELDS, parts[:len(FIELDS)]))
+        for lineno, line in enumerate(fh, start=2):
+            if not line.strip():
+                continue
+            parts = split_row(line)
+            if len(parts) != len(FIELDS):
+                raise SystemExit(
+                    f"{SRC}:{lineno}: {len(parts)} fields, expected "
+                    f"{len(FIELDS)} — a literal '|' in free text must be "
+                    f"written '\\|'. Row starts: {parts[0][:60]!r}")
+            r = dict(zip(FIELDS, parts))
             r["status_raw"] = r["status"].strip()
             r["status"] = norm_status(r["status_raw"])
             r["track"] = track_of(r["cluster"])

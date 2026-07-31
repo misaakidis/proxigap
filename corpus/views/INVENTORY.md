@@ -8,42 +8,41 @@
 
 | status | files |
 |---|---|
-| `THM` | 165 |
-| `DERIV` | 136 |
-| `MEASURED` | 105 |
-| `OPEN` | 72 |
-| `LIT` | 67 |
+| `THM` | 170 |
+| `DERIV` | 139 |
+| `MEASURED` | 114 |
+| `OPEN` | 73 |
+| `LIT` | 68 |
 | `NARRATIVE` | 63 |
-| `REFUTED` | 57 |
+| `REFUTED` | 58 |
 | `EMP` | 35 |
 | `INDEX` | 28 |
 | `SPECULATIVE` | 25 |
 | `SUPERSEDED` | 20 |
-| `OTHER` | 20 |
 | `ARTIFACT` | 19 |
 
-**77 files (9%) carry a claim that was later corrected.** They are listed below under *Closed — tried, and settled*, and marked in place in the per-track catalogue. They stay on the map: a closed route is a result, and the record of it is what stops the next person rediscovering it. Read them; never cite them forward.
+**78 files (9%) carry a claim that was later corrected.** They are listed below under *Closed — tried, and settled*, and marked in place in the per-track catalogue. They stay on the map: a closed route is a result, and the record of it is what stops the next person rediscovering it. Read them; never cite them forward.
 
 ## Tracks
 
 | track | files |
 |---|---|
 | Conj:SA — the live frontier | 189 |
-| unsorted | 85 |
-| monodromy — the (V) programme | 82 |
-| literature sweeps | 61 |
+| monodromy — the (V) programme | 87 |
+| unsorted | 75 |
+| literature sweeps | 60 |
 | physics analogies (fenced) | 57 |
+| Target-E — R_3 / excess | 55 |
 | information crystals — narrative | 52 |
-| Target-E — R_3 / excess | 51 |
-| MCA ladder — early scaffolding | 46 |
+| MCA ladder — early scaffolding | 48 |
 | indexes & handoffs | 41 |
 | post-SA — machines & crystalware | 36 |
 | fold / tower descent | 32 |
 | deployment & field design | 26 |
-| list size / Lambda_max | 22 |
+| list size / Lambda_max | 21 |
 | adversarial review | 16 |
 | the IT lens | 9 |
-| Lean formalization | 4 |
+| Lean formalization | 5 |
 | concurrent work | 3 |
 
 ```mermaid
@@ -54,48 +53,48 @@ mindmap
       OPEN 37
       DERIV 36
       EMP 26
-      MEASURED 22
-    unsorted
-      MEASURED 16
-      THM 16
-      OTHER 15
-      DERIV 12
-      LIT 9
+      MEASURED 23
     monodromy - the (V) programme
-      THM 33
+      THM 35
       DERIV 17
       OPEN 11
       REFUTED 7
-      SUPERSEDED 6
+      MEASURED 7
+    unsorted
+      MEASURED 18
+      THM 17
+      DERIV 14
+      LIT 9
+      OPEN 8
     literature sweeps
-      LIT 41
+      LIT 42
       NARRATIVE 6
       DERIV 5
-      OTHER 2
       INDEX 2
+      THM 1
     physics analogies (fenced)
       DERIV 11
       NARRATIVE 11
       LIT 10
       SPECULATIVE 8
       THM 7
+    Target-E - R_3 / excess
+      REFUTED 16
+      THM 13
+      DERIV 13
+      MEASURED 6
+      SUPERSEDED 5
     information crystals - narrative
       NARRATIVE 24
       SPECULATIVE 8
       THM 8
       MEASURED 5
       LIT 3
-    Target-E - R_3 / excess
-      REFUTED 15
-      THM 13
-      DERIV 12
-      SUPERSEDED 5
-      MEASURED 4
     MCA ladder - early scaffolding
-      THM 15
+      THM 16
       NARRATIVE 7
       DERIV 7
-      OPEN 5
+      OPEN 6
       ARTIFACT 4
     indexes & handoffs
       INDEX 13
@@ -112,8 +111,8 @@ mindmap
     fold / tower descent
       DERIV 12
       MEASURED 9
+      THM 5
       REFUTED 4
-      THM 4
       OPEN 1
     deployment & field design
       MEASURED 8
@@ -142,6 +141,7 @@ mindmap
       THM 2
       ARTIFACT 1
       INDEX 1
+      MEASURED 1
     concurrent work
       LIT 1
       MEASURED 1
@@ -195,6 +195,7 @@ These carried a claim later found wrong or replaced. **They stay on the map deli
 | `layer2_route_D_audit.md` | executes Route D of layer2_strategy.md: FALSIFIES two of its own claims — no sqrt(d) gap exists (real gap is factor d), and route C (Door A) is already REFUTED as circular | ✗ REFUTED — falsifies layer2_strategy.md §1 and §6 |
 | `layer2_strategy.md` | original how-to-approach Layer 2 strategy note | ↦ SUPERSEDED — SUPERSEDED IN PART by layer2_route_D_audit.md (own header notes this) |
 | `lemma_M_circ_attack.md` | attacks Lemma M-circ (every odd prime factor of M_n^circ < n^2): unrestricted Lemma M is [FALSE], reduces to non-extension of large edge-primes, Lemma M-circ itself OPEN | ✗ REFUTED — unrestricted Lemma M explicitly refuted in-note |
+| `levelset_structure.md` | The inverse problem for large \|W\|: THERE IS NO STRUCTURE beyond the group symmetries. Target \|L_lambda\| << p^2 lambda^{-3+eps} with L_lambda = {(t,u) : X >= lambda}, X = \|W(t,u)\|^2/n; the exact 4th moment plus Chebyshev give \|L_lambda\| <= 2p^2/lambda^2 and one more power of lambda is needed, which cannot come from moments (the 6th moment IS the target), so it would have to come from large values being rare for a structural reason -- run at full coverage in (u,c) coordinates, the answer is a clean negative | ✗ REFUTED — carries its own in-note CORRECTION (2026-07-21, maxX_resolution.md) withdrawing an earlier 'dead on the truth' assertion |
 | `lit_verify_dyadic_object.md` | verifies dyadic-tree census/two-word rung identity: no prior art for the exact deterministic census identity [NOT FOUND]; Masser-Zannier Pell-torsion finiteness does NOT apply to our S-sector | ✗ REFUTED — documents a dead-end (Masser-Zannier route) explicitly refuted as inapplicable |
 | `littlewood_offord_sweep_closed.md` | closes Littlewood-Offord sweep NEGATIVELY: LO theory is asymptotic in k but our k=6 forever, so Exc<=64*A(n/2) is exactly the trivial bound — vacuous at fixed k | ✗ REFUTED — downgrades prior turn's ranking of LO as "the right type with slack" |
 | `newton_obstruction_audit.md` | audits banked results against the rs-mca hidden-e_1=0 defect pattern: three theorems SURVIVE, but the N_sp<=2 numeric cap DOES NOT SURVIVE (reaches 3 at p~1.94n^2, 33 in density regime) — must be retracted | ✗ REFUTED — retracts the N_sp<=2 numeric cap figure (a corpus calibration figure) |
@@ -390,7 +391,7 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `glass_self_averaging.md` | makes the glass self-averaging dichotomy theorem-grade: crystal processor sparse/classified/bounded defects vs neural glass dense adversarial examples, CONDITIONAL statement | DERIV | adversarial density, C1-analogue, isoperimetric data measure | — |
 | `griffiths_rare_region_algebra.md` | Griffiths rare-region structure reduces to Angle A (same reason); archimedean height ceiling IS a hard optimal-fluctuation cutoff, z'=ceil(w/2) | DERIV | Griffiths rare-region, Angle A, archimedean ceiling, z' | experiments/griffiths_rare_region_density.py |
 | `hmax_is_probably_3_and_the_techniques_that_could_work.md` | h_max<=2 is probably FALSE per calibrated rate model (first triple predicted ~n=2^15); h_max=O(1) with constant 3 is what's true and sufficient | ✗ REFUTED — do not retry | h_max, rate model, char-0 theorem, technique shortlist | experiments/hmax_asymptotics_and_inversion.py |
-| `hmax_matching_reformulation.md` | collision graph is a matching: h_max=2 measured over full windows, but h_max=n/3 exactly when 3\ | OTHER | DERIV+MEASURED+CORRECTION | h_max-classification |
+| `hmax_matching_reformulation.md` | collision graph is a matching: h_max=2 measured over full windows, but h_max=n/3 exactly when 3\|n; resolves a contradiction between two prior notes | MEASURED | h_max, matching, collision graph, 3\|n exact | experiments/hmax_window_and_omega.py |
 | `johnson_landauer_residual_entropy.md` | thermodynamic reading of C1 via Johnson/Landauer; ties Λ_max=ground-state degeneracy to Landauer's principle through logical irreversibility, not thermal noise (name-pun fenced) | DERIV | Johnson radius, Landauer's principle, logical irreversibility, C1 | — |
 | `keyed_window_measured.md` | measures keyed-syndrome fold (G1' worst-case-over-keys gap): keying costs factor 20-116, worse than deployed, but deployed window {1,2} is not extremal (16x improvement exists, one window at exactly zero) | MEASURED | G1',keyed syndrome,Exc,window {1,2} | experiments/keyed_frequency_pairs.py |
 | `l4_cumulant_tail_measurement.md` | measures fibre-field cumulants beyond Fano: no heavy right tail, robust statement is N_bar/Poisson-max<1 in every dense case tested | MEASURED | L4,cumulants,Poisson,N_bar,fibre field G | — |
@@ -436,101 +437,9 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `variance_of_excess.md` | self-averaging route to Conj:SA via Var_p(Exc); revised verdict: "target inequality appears false" WITHDRAWN | ↦ SUPERSEDED | variance of excess, self-averaging, Chebyshev | experiments/excess_variance.py |
 | `what_math_must_be_invented.md` | the Conj:SA constant has NO downstream consumer; traces every consumer, all survive without it | DERIV | Conj:SA, downstream consumer, tolerance verdict | — |
 
-### unsorted
-
-85 files, 5 closed.
-
-| file | claim | status | objects | code |
-|---|---|---|---|---|
-| `CORRECTION_only_math_certifies.md` | RETRACTS the claim "only mathematics can certify / forbidden class certifies"; a pun on "2^k-fold symmetry" | ✗ REFUTED — do not retry | crystallographic restriction theorem, NTT, F_p root order | — |
-| `brauer_siegel_scan.md` | Scanner report feeding R98: Dixit arXiv:2601.18408 verified against directly-extracted HTML (not the fetch summary), with ONE FETCH-SUMMARY CORRECTION caught -- the first pass claimed L(1,chi) content absent, FALSE, it is load-bearing at Lemma 2.4. Siegel's quadratic statement and Conjecture 1.1 exact; THE RESIDUE FORM exact and tying to R97; and the effectivity landscape sourced -- Stark's unconditional f(n) = n! is useless in general, f(n) = 1 when K/Q is GALOIS, f(n) = 4 when almost normal | LIT | Brauer-Siegel, class number, regulator, Stark effectivity | — |
-| `brickwall_thinfilm_scan.md` | Deep-read feeding R113: Liu-Zhao 2001 (brick-wall entropy comes from a THIN FILM near the horizon) read in full -- cutoff h is FITTED to reproduce A/4, not derived, and the film restriction makes unwanted terms never arise rather than subtracting them; SdS payoff = two horizons, locally-equilibrium films; plus Mukohyama-Israel gr-qc/9806012 (thin-layer picture three years earlier and independent; cutoff FIT by imposing S_wall=S_BH, authors' own 'ad hoc but plausible') and Zaslavskii gr-qc/0310090 (NOT a brick-wall entropy paper; cannot arbitrate Liu-Zhao; its stress-tensor-integral observable transports as a NULL since our Patterson totals are constants) | LIT | brick wall, thin film, cutoff, Patterson/stress tensor | — |
-| `cdpr_logunit_scan.md` | Scanner report feeding R96 (#156). ACCESS NOTE recorded honestly: primary CDPR unreachable (the brief's arXiv ID was WRONG and resolves to an unrelated paper; ePrint 403 bot-blocked, Peikert's page 503), so all CDPR quotes are ONE CITATION-HOP removed via Ng-Toma arXiv:2405.13420, which restates Theorems 3.1/4.1 verbatim with original numbering -- treated as primary-quality with flagged indirection. CDPR Thm 3.1 exact (all dual-basis norms equal, bounded via L(1,chi) bounds), plus Dirichlet unit theorem and cyclotomic units | LIT | log-unit lattice, cyclotomic units, CDPR, Dirichlet unit theorem | — |
-| `collar_bound_and_collective_routes.md` | surviving collective mechanism (off-window budget -> syndrome repulsion -> Singleton) for the missing collective log n; four other collective routes die | DERIV | v_total, A_0, Singleton, log n gap, Λ_max | — |
-| `collision_code_MDS.md` | the collision code (diff of two 3-multiset indicators under Σ,Σ² constraints) is MDS, ruling out Hamming/Delsarte, pointing to Euclidean short vectors | MEASURED | collision code C, GRS[n,2], Hamming vs Euclidean | — |
-| `completeness_triad_scan.md` | Scanner report feeding R109: von Neumann universe / inaccessibles / Yoneda / separators; the completeness triad behind R109's probe-faithfulness reading of harith | LIT | V_kappa, Yoneda embedding, separator/generator | — |
-| `conditional_chain.md` | the divisibility-conjecture -> ABF 2026/680 chain does not close alone; provisional conjecture is false at list-face params, endpoint beats Johnson | ✗ REFUTED — do not retry | divisibility conjecture, ABF 2026/680, Johnson | — |
-| `connected_band_operator.md` | tests whether Shkredov operator bootstrap with Wick-subtracted input extends the almost-orthogonality anchor below p^(2/3); gap does not close | OPEN | Wick subtraction, R_2, kappa_6, OSV eigenvalue M_2 | — |
-| `connected_lag_parseval.md` | Wick + connected decomposition of the 6-point class correlator; 2-point function exactly diagonal, rung's missing input isolated to connected cumulant | OPEN | Wick decomposition, F_conn, S_k(t,u) | experiments/connected_lag.py |
-| `constant_term_is_model_dependent.md` | the KSV "P^# has >=2 monomials" hypothesis is model-dependent (one automorphism satisfies it); flagged as possibly vacuous, a lead not a result | OPEN | KSV hypothesis, model automorphism, P^# | — |
-| `constrained_quantum_c1_probe.md` | Diamantane's opacity-two is FORCED (>=2w) by its exact global-linear syndrome interface, not by quantum entropy bound | THM | Diamantane, opacity two, r>=2w, syndrome interface | — |
-| `contrapositive_gcd.md` | contrapositive/gcd mechanism: gcds ARE small (measured) but mechanism still fails to bound K | MEASURED | g(z) gcd invariant, orbit_gcd, accident tuple | experiments/orbit_gcd.py |
-| `converse_condensate_2power.md` | pins the condensate exactly on 2-power domains: E_w=0 forces mu_d-invariance, needing only single-prime Lam-Leung not the full classification (corrects earlier overstatement) | MEASURED | condensate, Lam-Leung, mu_d-invariance, Φ_{2^v} | Proxigap/Condensate.lean, Proxigap/CondensateCount.lean |
-| `core_object.md` | canonical statement: the prize's list face is the quantitative max-fiber problem for truncated elementary-symmetric maps E_w on mu_n subsets, Λ_max, δ* | THM | E_w, Λ_max, δ*(ε*), Newton-Girard | — |
-| `core_problem_gram.md` | core object: the Gram matrix of twist tensors T_J for the w=2 monodromy family | OPEN | Gram matrix, T_J, selection rule, monodromy | — |
-| `coupling_leaks_at_level_3.md` | coupling of domain+field (n\ | THM | MEASURED+CORRECTION | coupling-leak-measurement |
-| `crystalfilm_scan.md` | Scanner report feeding R113: anti-reflective coating mechanism exact (quarter-wave, both interfaces pi-shifted) = engineered extinction at a design wavelength; 1D photonic crystal = Bragg mirror bridge closed; DEFECT-MODE converse and epitaxy energy-balance framing confirmed ABSENT; plus a section 4 on arXiv:2603.09649 (Liu-Bai-Baggioli-Zhang, PNAS 2026, three-stage melting of a spacetime crystal) whose scanner verdict is NO technical relevance, crystallography overlap VOCAB-only | LIT | thin film, photonic crystal, Bragg mirror, epitaxy | — |
-| `crystalic_alu_and_first_machine.md` | design of the crystalic ALU (F_p ALU, BUTTERFLY op, Poseidon-round fused macro-op) for a first small machine | SPECULATIVE | crystalic ALU, BabyBear, butterfly, Poseidon-round | rust/ benchmarks |
-| `crystallization_measured.md` | direct measurement of fibre distribution G(z) near the melting curve gamma_c; liquid phase extends all the way to gamma_c, no earlier gas transition | MEASURED | G(z), gamma_c, condensate Λ_0, melting curve | experiments/crystallization_probe.py, crystallization_decondense.py |
-| `curvecount_eta_improvement.md` | eta_2=1/4 (square-root cancellation) is not reachable by curve-count or moment-amplification routes for our conics | MEASURED | Corvaja-Zannier curve count, eta_2, R_3/Layer-2 | — |
-| `dedekind_zeta_scan.md` | Scanner report feeding R97 (#157): Dedekind zeta definition and Euler product exact; the ANALYTIC CLASS NUMBER FORMULA sourced directly with the h*R product in the residue at s=1 (the R96-parked object); general abelian factorization sourced but the cyclotomic specialization NOT quoted verbatim -- derive, do not cite; ineffectivity / Siegel zeros / Brauer-Siegel confirmed ABSENT, now a cluster-wide SETTLED negative across two full rounds (stop re-checking this corner) | LIT | Dedekind zeta, class number formula, regulator, Euler product | — |
-| `deltaN_finiteness.md` | kappa=3 vacuity (delta_N=0 for most primes) is a sporadic arithmetic/finite phenomenon, not a regime effect; corrects own earlier misdiagnosis | MEASURED | delta_N, kappa=3 vacuity, off-diagonal pairs | — |
-| `delta_N_char_attempt.md` | attempts delta_N^cond<=0 via character decoupling; fails, but derives exact Fourier identity showing diagonal carries 89-100% of it | OPEN | delta_N^cond, Fourier identity, diagonal dominance | — |
-| `delta_N_vs_sweeps_10_11.md` | delta_N is strictly easier than sweep #10/#11's targets; the corpus's [NOT FOUND] literature gaps do not block it | DERIV | delta_N, sweep10 N(T,z), sweep11 joint fiber | — |
-| `density_regime_of_the_challenge.md` | ABF 2026/680 challenge is DENSE for every deployed field; annealed term A<<1 throughout, reduces challenge to bounding max fibre by poly(n) IF gas is bounded | DERIV | density regime, annealed term A, poly(n) fibre bound | experiments/large_w_fibre_probe.py, degree_capacity_check.py |
-| `depletion_refuted_mahler_is_the_wrong_invariant.md` | depletion hypothesis (collisions=Mahler-measure alignment, Navier-Stokes analogy) is REFUTED: collision polynomials have ordinary Mahler measure | ✗ REFUTED — do not retry | Mahler measure, depletion hypothesis, Boyd-Lawton, Lehmer conjecture | experiments/cascade_spectrum_mahler.py |
-| `diamantane_prior_art_and_benchmark.md` | Diamantane prior-art fence vs classical syndrome-coding literature + measured benchmark, corrected post-judge for over-harshness | MEASURED | Diamantane, PinSketch, IBLT, Bloom filter, syndrome coding | experiments/bench_compressors.py, rust/diamantane/src/compress.rs |
-| `dictionary_m_w_delta_rho.md` | settles m<->delta, w<->rho dictionary; w/n is exactly the gap to capacity; own earlier speculation in handoff_scorecard_b.md §5 refuted and withdrawn | ↦ SUPERSEDED | m/delta/w/rho dictionary, gap to capacity | experiments/dictionary_m_w_delta_rho.py |
-| `dimension_above_magic.md` | reopens the f-axis question "one dimension above" (F_{p^f}) after the f=1 fence; names three "above" objects with an f-lever | OPEN | f=ord_n(p), incomplete splitting, circle/twisted domain | — |
-| `dqi_Ew_residual_close.md` | Decoded Quantum Interferometry gives no E_w forgery route; closed as non-transfer | THM | DQI, E_w forgery, syndrome, quantum decoding | — |
-| `eprint680_quantifier_and_box.md` | verifies at source the ABF 2026/680 challenge statements (grand MCA / list decoding) verbatim, confirms local PDF is genuine | THM | ABF 2026/680, grand MCA challenge, grand list-decoding challenge | — |
-| `eps_polynomial_attack.md` | epsilon=poly(n) target retired: it is logically EQUIVALENT to Λ_max=poly(n); banked epsilon=O(1) measurement was wrong (p_min artifact) | ✗ REFUTED — do not retry | epsilon=poly(n), Λ_max=poly(n) equivalence, p_min sampling artefact | experiments/eps_pmin_sweep.py |
-| `ess_shadow_framing.md` | (R*) framed as rank-1 shadow of nondegenerate unit-equation counting; correspondence exact, char-0 count is zero, framing names but doesn't supply the missing inequality | DERIV | (R*), unit-equation counting, block-free, rank collapse | — |
-| `ethproofs_transcript.md` | raw call transcript (EF proofs call #6) on proximity gaps, largely unstructured/garbled | ARTIFACT | EF proofs call, proximity gaps, zkVM tracker | — |
-| `exc_as_a_newton_fibre_count.md` | Exc is a fibre count for A->(e1,e2) via Newton's identities; restates Conj:SA with no exponential sums, k=2 is a theorem | THM | Exc, Newton identities, e1/e2/e3, fibre count | — |
-| `exc_is_a_sixth_moment.md` | Exc is exactly a 6th moment of a subgroup Gauss sum S(u,v); reduces Conj:SA to a Gauss-sum statement | THM | Exc, subgroup Gauss sum S(u,v), R_3, Theorem M | — |
-| `exceptional_census_corrected.md` | rebuilds the exceptional-prime census on min_T (full parity checks) instead of Exc(1,2); corrects own earlier p=7937 survivor claim | MEASURED | exceptional primes, min_T census, hot primes | experiments/exceptional_census_minT.py |
-| `exponent_race.md` | quantifies the residual gap for the §8 theorem candidate: no deployed cells are inside its phase (BabyBear/Goldilocks all miss), zero deployed payoff | DERIV | exponent race, §8 theorem candidate, deployed cells, k<=2m refinement | — |
-| `f_vs_transversal_T_probe.md` | resolves f-axis OPEN as a scope error: over F_p on mu_n, f=ord_n(p)=1 identically, cannot govern availability | THM | f=ord_n(p), CSS codes, transversal non-Clifford, triorthogonality | — |
-| `fano_criterion_A_census.md` | exact identity for Fano factor kappa_2 as nontrivial exponential-sum mass; census of criterion (A) at various n | MEASURED | Fano factor, occupation field G, criterion (A), liquid predicate | experiments/fano_census_A.py |
-| `fano_floor_chars_probe.md` | validates dens>=10 floor for Fano factor F<=0.76; false liquids are quadratic-axis excesses in dens[6,8) | MEASURED | Fano factor F, dens floor, false liquids, C1 | experiments/fano_floor_and_chars.py |
-| `fibre_max_sharpening.md` | measured max_z fibre=2 at critical density (m=3); proved elementary Λ_max(3)<=floor(n/3), supersedes the paper's Thm 6.2 (weaker, conditional) | MEASURED | Λ_max(3), disjointness lemma, Cauchy step, m=3 w=2 | experiments/fibre_distribution.py |
-| `first_principles_accidental_energy.md` | teaching derivation of the combinatorial core: energy identity splitting forced relations from accidents, two-fluid picture, what's proved on average | DERIV | energy identity, two-fluid picture, condensate+gas, s^4/p | Proxigap/EnergyIdentity.lean |
-| `formula11_Surv_affine.md` | Surv is +1^6-closed of size<=6; Theorem S4-generic and Theorem S16 ( | OTHER | <=16 under fibre<=2), measured max 6 | Formula11-Conj-SA |
-| `formula11_W_bound.md` | Theorem P (partner bound) bounds Exc via  | OTHER | ; Conj:SA reduces to  | THM(conditional) |
-| `g3_mod_p_defect_census.md` | (G3) Lam-Leung antipodal decomposition fails mod p in the completely-split case; char-0 classification has zero overlap with the gas, measured across hot primes | MEASURED | (G3) antipodal decomposition, antipodal defect, ghost_dichotomy | experiments/g3_antipodal_defect.py |
-| `gauge_and_algebraic_group_framing.md` | our object IS an algebraic group (mu_n=n-torsion of G_m, fold=degree-2 isogeny); names the open problem in standard AG language without proving anything new | THM | algebraic group, isogeny, Tate module, cyclotomic character | — |
-| `gauge_invariant_sparsity_proxy.md` | constructs a gauge-invariant proxy P(a) (shortest-generator log-spread) detecting sparsity representability of an ideal | MEASURED | gauge-invariant proxy, shortest-generator spread, ideal | — |
-| `gauss_jacobi_expansion_of_the_moment.md` | expands the moment into a Gauss-sum/Jacobi form via character expansion; Hasse-Davenport and six-fold collapse identities verified | THM | Gauss-period expansion, Hasse-Davenport, Jacobi sum, six-fold collapse | — |
-| `gcd_sweep_and_kronecker_mod_p.md` | sweeps four gcd-literature lines, nothing transfers (structural reason: rank of apparition); reformulates Conj:SA as a quantitative Kronecker theorem mod p | DERIV | BCZ, Lam-Leung W_p(m), quantitative Kronecker theorem, Conj:SA | — |
-| `geometric_reformulation_isogeny_pullback.md` | geometric reformulation V=H intersect [2]^-1 H of "how primes fold"; one dead half, one live half, terminology collision flagged | DERIV | isogeny pullback, [2]^-1, torsion coset formulation | — |
-| `ghost_dichotomy.md` | a ghost (collision) reductio is complete in characteristic 0 via circle geometry (5 lines); mod p exactly one ingredient dies, identifiable and quantifiable | THM | ghost, dichotomy, six elements summing to zero, char-0 reductio | experiments/ghost_dichotomy.py |
-| `global_fourier_pincer.md` | derives the global Fourier/character-sum route exactly; residue is a single equidistribution statement, fails by a closed-form factor that cannot be improved (p>n forced) | DERIV | global route, equidistribution, Λ(z) Fourier identity | — |
-| `graphene_plasmonic_gates.md` | graphene nano-plasmonic SWAP gates: nonlinearity/footprint objections fall, exactness objection (F_p arithmetic) stands | LIT | graphene plasmons, quantum-Zeno, sqrt-SWAP, exactness wall | — |
-| `halasz_w2_proof.md` | complete elementary proof that the w=2 Halasz L1 sum S is O(poly), dissolving the sqrt(p) anticoncentration wall | THM | Halasz sum, sqrt(p) wall, R_2=2s^2-s diagonal exactness | experiments/verify_halasz_w2_bound.py |
-| `hardware_scoping_honest.md` | honest scoping: no graphene architecture was produced, real deliverable is silicon (Diamantane+Crystalline in Rust, crystalic ALU/FPGA path) | MEASURED | graphene, silicon, Diamantane, Crystalline, FPGA Artix-7 | rust/, FPGA Artix-7 path |
-| `hprinciple_scan.md` | Scanner report feeding R110: h-principle/Nash/sectional-curvature pages; relaxation object matches (R99's phase torus) but holonomy is GLOBAL where our restored constraint (integrality) is POINTWISE; Gromov dichotomy and open/ample NOT on the page (own-knowledge, flagged) | LIT | h-principle, phase torus, convex integration, Toponogov | — |
-| `idea3_exceptional_endgame.md` | tests premise of Serre-exceptional-endgame architecture (thin enumerable exceptional set); measures fraction of exceptional primes under two definitions | OPEN | exceptional prime definitions (a)/(b), excess>k*N_3 | experiments/targetE_exceptional_set.py |
-| `incomplete_splitting_delineation.md` | quantifies THE_ROOT as a theorem: residue degree f=ord_n(p) is exactly the corpus's missing log n; prize is f=1, delineation not a prize attack | THM | residue degree f, Frobenius forcing, THE_ROOT, incomplete splitting | experiments/incomplete_splitting_closure.py, deathscan.py |
-| `inspiration_cross_domain.md` | cross-domain analogue table (statistical physics, REM quenched/annealed) for two leftover problems (N_t, persistent sector) | INDEX | REM quenched/annealed, N_t, persistent sector | — |
-| `interior_band_census.md` | first measurement at constant rate interior band (Johnson<delta<capacity); divisor reformulation, meet-in-the-middle algorithm | MEASURED | interior band, divisor reformulation, Λ_max(m), meet-in-the-middle | experiments/interior_band.py |
-| `jacobi_kernel_w2.md` | Jacobi kernel of the w=2 family: Mellin transform = product of two Gauss sums; Stickelberger corollary, quasi-homogeneity theorem | THM | Jacobi kernel, Mellin, Gauss sums, quasi-homogeneity | experiments/jacobi_kernel_w2.py |
-| `jet_witt_carry_axis.md` | Witt-carry syndromes / p-jet axis: object is canonical with theorem-level algebra; candidate collective mechanism for one-factor-log-n dies at level 2 | DERIV | Witt-carry syndromes, p-jet axis, redundancy theorem, level-2 death | experiments/jet_syndrome_probe.py |
-| `kappa3_autocorr_numerics.md` | measures kappa=3 shift-variable autocorrelation: non-paired bilinear form obeys clean law  | OTHER | =c*d^3.97*p^3.00, exactly d^4 with growing margin above p=577 (not at threshold) | kappa3-monodromy |
-| `katz_contact_letter.md` | draft expert letter to Katz-Kowalski-Michel-Fresan posing the connected 6th-moment cancellation question as an open analytic input | OPEN | S_k,connected 6-point correlation,quadratic Vinogradov | — |
-| `layer1_axis_and_sparsity.md` | shows R_kappa axis terms closed form at every (w,kappa); reattributes the w>2 obstruction to sparsity r= | OTHER |  not w (r<=2 is one-parameter, r=3 is genuinely new) | Vinogradov-moments |
-| `layer2_compose1_commit.md` | commits to compose(1) attack: generic classes cancel ( | OTHER | / | EMP |
-| `layer2_premise_audit.md` | independently audits Layer-2 sqrt(d)/factor-d premise via direct arithmetic count; confirms KEY= | OTHER | /(d^4 p^{7/2})=O(1) flat, no decay | Layer2-monodromy |
-| `levelset_structure.md` | inverse problem for large  | OTHER | : NO structure beyond group symmetries found (clean negative), with embedded correction that pointwise route is NOT dead (n^0.6 misread) and an inverse theorem for L_lambda is [REFUTED] | list-size-bound |
-| `levelset_tail_attack.md` | works level-set/tail form of R_3<=Cs^3: exact tail formula, Halasz tilt does not extend cleanly, measured empirical tail — max | OTHER |  pointwise alone gives only R_3<=6s^{3.93} (OSV) not s^3 | list-size-bound |
-| `locale_stone_scan.md` | Scanner report feeding R95 (#154): frame and locale definitions exact, Omega functor sourced with the pt half of the adjunction only implied (partial gap); sober vs spatial full embedding exact; THE POINTLESS LOCALE example (surjections N onto R: nontrivial lattice, provably zero points) showing lattice-truth genuinely exceeds point-truth, so 'enough points' is a real hypothesis; choice-free localic Tychonoff; a follow-up appended closing the place-2 bridge (profinite = Stone space, Z_p profinite with valuation topology, points = ultrafilters) | LIT | frame, locale, sober space, Stone duality | — |
-| `magic_above_f_probe.md` | reopens Q-up from dimension_above_magic.md: measures f/ | OTHER |  is NOT a magic predictor — first extension-domain atoms all satisfy monomial power-sum triorthogonality analogue | G-ledger |
-| `methodology_measure_before_anomaly.md` | methodology note importing Mannheim's PT-symmetry lesson: an apparent pathology is often in the imposed measure not the object; instantiated 6 times this session | DERIV | Mannheim,PT-symmetry,imposed measure | — |
-| `minkowski_defining_set_magic_probe.md` | shows f/ | OTHER |  is definitively insufficient as a CSS-T predictor: equal-mass counterexample pair with identical Frobenius-orbit profile has opposite CSS-T verdicts, distinguished by Minkowski sum | G-ledger |
-| `multiplace_obstruction.md` | Lemma A.5.3.9 multi-place Bass-box obstruction: Strategy S1 as stated is OBSTRUCTED, S2/S3 not closed, no polylog  | OTHER | c | OBSTRUCTION |
-| `open_family_gamma_computation.md` | recomputes  | OTHER |  and sporadic N_bar on the open family CORRECTLY post Track-3 retraction, using right Lean objects and right generator | C1-self-averaging |
-| `prove_G_purity.md` | purity of V° (Katz packaging) gives \ | OTHER | ≤Cp^{5/2} independent of d, closing (G) for d≤p^{1/2+ε} | MCA-ladder(G) |
-| `pte_bridge_and_pure_products.md` | conspiring primes ↔ char-0 PTE configs bridge; census family = resultant saturation 2^a·p^⌈w/2⌉ | DERIV | PTE, resultant, window syndrome, heights | — |
-| `pte_discriminator_predictive_tests.md` | resultant discriminator predicts family primes but conspiracy is bounded-p, does not persist in fresh census | MEASURED | PTE discriminator, census, Res(Φ32,f_D) | experiments/pte_discriminator_predict.py |
-| `route1a_char0_theorem.md` | Theorem: R_3(ℂ)(s) exact closed form = D_3(s) + [3\ | OTHER | THM | — |
-| `stage2_object_mapping_ruling.md` | Reasoner's row-by-row ruling for all 15 sentence-valued object keys (task #155 item 5), written as a NOTE rather than executed because update_claim exposes no object/form/form_kind field and retarget is an edge-repair tool. Includes the eps_mca triple ruling (ONE object, three lenses, NOT a collision entry) with the provenance line separating R10's one-binomial occupancy from R13's annealed pair count. EXECUTED BY THE CURATOR; two rows (ROWENERGY.COPRIME.THM and UNCERTAINTY.EQUALITY.THM) were HELD as an R81 letter-pun on the symbol f and re-ruled at ROUTES R97.2 to RigidPair and crystal respectively | INDEX | object registry, form_kind, eps_mca | corpus/ledger.json |
-| `subset-sum-law.md` | 3^(s/2) subset-sum law for power-of-two smooth domains via antipodal pairing | THM | subset-sum law, antipodal pairs | verify.py, explore.py |
-| `targetE_orbit_count.md` | structured 3\ | THM | MEASURED | Target-E |
-| `target_B5_gapB.md` | Target B5/Gap B: shape of the lemma from Vinogradov moments to \ | OTHER |  or N_t (not proved) | MCA-ladder |
-
 ### monodromy — the (V) programme
 
-82 files, 13 closed.
+87 files, 13 closed.
 
 | file | claim | status | objects | code |
 |---|---|---|---|---|
@@ -559,9 +468,11 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `first_class_theorem.md` | proves first non-paired class J=(0,0,0) vs J'=(0,2,2) near-orthogonality by classical means only (Hasse-Davenport + rank-one kernel) | THM | non-paired class, Hasse-Davenport, F_3^dense, assembly conjecture | experiments/first_class_d4.py, first_class_d4_gauss.py |
 | `fold_structure_ramifications.md` | surveys ramifications of the [2]-descent/relative-norm/reflection structure; new (J,J')->(-J,-J') symmetry halves Layer-2's class pairs | DERIV | reflection trace identity, [2]-pushforward, Layer 2 Gram matrix symmetry | — |
 | `handoff_2026-07-20_layer2_frontier.md` | consolidates the open core into 4 equivalent faces (additive/spectral/monodromy/isogeny descent) at critical density, all open, shares Bourgain Problem 5 wall | INDEX | R_3, Layer 2 frame potential, Bourgain Problem 5 | — |
+| `kappa3_autocorr_numerics.md` | kappa=3 shift-variable autocorrelation, NUMERICS leg of the KMS second-saving measurement: the shift-variable cancellation is REAL, measured at two levels, and the threshold question is DECIDED IN-RANGE -- the non-paired bilinear form obeys a clean global law \|S_NP\| = c*d^3.9. Every claim is [MEASURED] on the stated finite range; nothing asymptotic is licensed by p <= 4177 | MEASURED | S_NP, shift-variable autocorrelation, KMS second saving | experiments/kappa3_autocorr_measure.py |
 | `kappa3_autocorrelation_sheaf.md` | defines kappa=3 Gauss-pair autocorrelation sheaf, computes conductor ≤31 absolute uniform in d,p (fixed-kappa dodge of C^kappa Betti wall is real), but overall an OBSTRUCTION with a reduction inside | DERIV | S_NP,tau-sheaf,conductor,Swan,d^4 vs d^5 | experiments/kappa3_verify_tau_sheaf.py |
 | `kappa6_census_hua_comparison.md` | measures kappa6 lag-sum: subgroup mu_s is NOT the hard case vs interval [1,s] (Hua) — excess(mu_s)~s^2.2 vs interval s^3 log s, far below classical hard case | MEASURED | kappa_6,excess,Hua,J_3,2,mu_s | experiments/hua_interval_subgroup_compare.py,excess_exponent_scan.py,excess_localization.py |
 | `layer1_all_k_680.md` | states list-size moment program at every kappa in 680 notation, defines excess w, X_z fiber count, Lambda_max target | DERIV | X_z,Lambda_max,excess w,RS[F,mu_n,k] | experiments/k_scan_layer1.py |
+| `layer1_axis_and_sparsity.md` | Two results. (1) The axis terms of R_kappa are in closed form at EVERY w and EVERY kappa, reducing to w=1 moments. (2) The 'quasi-homogeneous collapse is w=2-specific' obstruction is MIS-ATTRIBUTED: the collapse is governed by the sparsity r = \|supp xi\|, not by w -- r <= 2 is a one-parameter (curve) problem at every w, and the genuinely new difficulty begins at r = 3 | THM | R_kappa, axis terms, sparsity r, supp xi | experiments/axis_terms_general.py, experiments/layer1_sparsity_collapse.py |
 | `layer1_explicit_C0.md` | makes Layer 1's constant explicit: C(kappa)<=4^kappa so C_0=4, via Euler-Poincare count from local invariants | THM | Layer 1,C_0,FKM,Euler-Poincare | — |
 | `layer1_ik_A05_theorem.md` | proves A0(5) analogue for general (i,k): Step A unnecessary, factorisation generalises, new selection rule; one Weil nontriviality condition remains | THM | A0(5),(i,k),Step A,Weil | experiments/layer1_ik_A05_layers.py |
 | `layer1_ik_distinctness_and_scatter.md` | measures A0(5) analogue for (i,k)!=(1,2), REFUTES own conjectured "distinctness constant = i*k" (killed by 4 further test cases), diagnoses scatter source | ✗ REFUTED — do not retry | A0(5),(i,k),distinctness constant,D_chi | experiments/layer1_ik_distinctness.py |
@@ -572,10 +483,12 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `layer1_rank_k4_settled.md` | settles k=4 rank-3-excluded via FFT kernel (fixes prior pessimism about needing p~1.5e5 lookup table) | MEASURED | k=4,rank,FFT kernel,m8/m2^4 | experiments/layer1_rank_k4_fft.py |
 | `layer2_agent_report_2026-07-20.md` | Layer-2 frontier report: proves frame-potential face FALSE at critical density (correction), closes degenerate stratum sub-target with explicit constants, sharpens missing input | THM | frame-potential,degenerate stratum,Layer 2,triangle bound | experiments/layer2_report_census.py |
 | `layer2_brainstorm_2026-07-20.md` | brainstorms 8 new Layer-2 directions; flagship (A) DERIV: bad-frequency census may close conditioned-R_k lemma unconditionally for kappa>~log p | DERIV | W(eta,nu),bad-frequency census,conditioned R_k | — |
+| `layer2_compose1_commit.md` | Commit path after compose(1), Deg-only Target E / Conjecture B: on the true Layer-2 sum the generic-endpoint piece CANCELS (\|Gen\|/\|NP\| <~ 0.19, usually << 0.1) while the degenerate-endpoint piece CARRIES (\|Deg\|/\|NP\| >~ 0.8) and the non-resonant piece is ~0 (dense-line artifact only). So the open content of (JD-mix) / Layer 2 / Target E is NOT generic GKR cancellation -- that half is empirically free -- but the degenerate/resonant additive core | MEASURED | Gen/Deg/Non decomposition, JD-mix, Target E, Conjecture B | — |
 | `layer2_compose1_glue_test.md` | decisive glue test: on full F_3, Gen cancels yes, Deg carries ~80% of NP, NonRes~=0 — "compose(1) is LIVE on the true Layer-2 sum" | MEASURED | Gen,Deg,NonRes,F_3,NP | experiments/layer2_generic_vs_degenerate_NP.py,jacobi_kernel_w2.py |
 | `layer2_conic_route.md` | Layer-2 conic route theorem: R_3<<s^{11/3} via conic-section fiber identification, plus O(1)-gas finding at mu_3-condensate | THM | R_3,conic route,s^{11/3},condensate | experiments/layer2_conic_route.py |
 | `layer2_discussion_log_2026-07-20.md` | Q&A log: sqrt(p) wall is a citable technique barrier not truth barrier; R_3 shares the wall with pointwise sum but not proven equivalent | DERIV | sqrt(p) wall,R_3,Bourgain P5,Fermat prime census | — |
 | `layer2_monodromy_attempt.md` | attempts proving Gaussian equidistribution via Tannakian monodromy: reaches per-class near-orthogonality (=Layer 1) but NOT the summed cancellation d^5->d^4, which needs a large sieve — irreducible open core, unified two of six faces | OPEN | Gaussian equidistribution,Tannakian monodromy,large sieve,d^5 to d^4 | — |
+| `layer2_premise_audit.md` | Independent audit of the Layer-2 sqrt(d) / factor-d premise, approached from the arithmetic object directly rather than the dense-line accounting: Route D measured KEY := \|NP\|/(d^4 p^{7/2}) = O(1) with no decay, which read naively looks like it forces the off-diagonal excess R_3 - D_3 ~ p^{3/2}, i.e. (V) not tight -- the audit tests whether that shortfall is real or a lossy-upstream artifact | MEASURED | NP, KEY, R_3 - D_3, (V) tightness | experiments/layer2_excess_scaling_audit.py |
 | `layer2_route_D_audit.md` | executes Route D of layer2_strategy.md: FALSIFIES two of its own claims — no sqrt(d) gap exists (real gap is factor d), and route C (Door A) is already REFUTED as circular | ✗ REFUTED — do not retry | Route D,sqrt(d),Door A,prove_B2_assemble | — |
 | `layer2_strategy.md` | original how-to-approach Layer 2 strategy note | ↦ SUPERSEDED | Layer 2 strategy,route A/B/C/D,Door A | — |
 | `layer2_what_we_know.md` | consolidates everything corpus knows about Layer 2: one statement (kappa-uniform mixing, square-root cancellation over d^5 non-paired coset), six faces, one obstruction | DERIV | Layer 2,kappa-uniform mixing,F_kappa(J;J') | — |
@@ -595,6 +508,7 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `rank2_p1mod8_closure.md` | Theorem D': rank-2 class holds unconditionally for p≡1 mod 4, closing the open row of rank2_cone_vanishing.md | THM | Theorem D', circle Weil bound | experiments/rank2_p1mod8_closure.py |
 | `reply_to_reviewers.md` | response to Lean-track review: FKM multi-sheaf case is covered, "bountiful" not required | NARRATIVE | FKM fit, Layer 1, review response | — |
 | `route1_character_attack.md` | character-sum attack on J_3(μ_s): exact reduction to a coset-sum quantity that measurably fails to close | THM | J_3(μ_s), character sums, coset sums | — |
+| `route1a_char0_theorem.md` | Theorem: R_3(ℂ)(s) exact closed form = D_3(s) + [3\|s]-cube-triple term | THM | R_3(ℂ), diagonal count, char-0 rigidity | — |
 | `s185_theorem_closures.md` | four closures assembling R_3 = 6s³+O(s^{18/5}) ladder theorem | THM | ladder theorem, VSS adaptation | — |
 | `semaev_index_calculus.md` | Semaev summation polynomials analogy is real but bottlenecks are disjoint (degree vs subgroup restriction) | DERIV | Semaev polynomials, index calculus, ECDLP | — |
 | `specialist_review_layer1.md` | specialist adversarial review of Layer-1 {F_j} family and FKM fit: confirms most, refutes "j=d/2 unexceptional" | THM | Layer 1, FKM fit, F_j family | — |
@@ -617,9 +531,91 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `yuan_zhu_local_profile_exclusion.md` | Yuan-Zhu local-profile theorem consumes general position, which μ_n violates via exactly the blocks | THM | Yuan-Zhu, local-profile theorem, general position | experiments/yuan_zhu_local_profile_check2.py |
 | `yuan_zhu_syndrome_space.md` | Correction 20: Yuan-Zhu proves proximity gaps for RANDOM codes without list decoding; refutes our strategic premise | ↦ SUPERSEDED | Yuan-Zhu, syndrome space, random codes | — |
 
+### unsorted
+
+75 files, 5 closed.
+
+| file | claim | status | objects | code |
+|---|---|---|---|---|
+| `CORRECTION_only_math_certifies.md` | RETRACTS the claim "only mathematics can certify / forbidden class certifies"; a pun on "2^k-fold symmetry" | ✗ REFUTED — do not retry | crystallographic restriction theorem, NTT, F_p root order | — |
+| `brauer_siegel_scan.md` | Scanner report feeding R98: Dixit arXiv:2601.18408 verified against directly-extracted HTML (not the fetch summary), with ONE FETCH-SUMMARY CORRECTION caught -- the first pass claimed L(1,chi) content absent, FALSE, it is load-bearing at Lemma 2.4. Siegel's quadratic statement and Conjecture 1.1 exact; THE RESIDUE FORM exact and tying to R97; and the effectivity landscape sourced -- Stark's unconditional f(n) = n! is useless in general, f(n) = 1 when K/Q is GALOIS, f(n) = 4 when almost normal | LIT | Brauer-Siegel, class number, regulator, Stark effectivity | — |
+| `brickwall_thinfilm_scan.md` | Deep-read feeding R113: Liu-Zhao 2001 (brick-wall entropy comes from a THIN FILM near the horizon) read in full -- cutoff h is FITTED to reproduce A/4, not derived, and the film restriction makes unwanted terms never arise rather than subtracting them; SdS payoff = two horizons, locally-equilibrium films; plus Mukohyama-Israel gr-qc/9806012 (thin-layer picture three years earlier and independent; cutoff FIT by imposing S_wall=S_BH, authors' own 'ad hoc but plausible') and Zaslavskii gr-qc/0310090 (NOT a brick-wall entropy paper; cannot arbitrate Liu-Zhao; its stress-tensor-integral observable transports as a NULL since our Patterson totals are constants) | LIT | brick wall, thin film, cutoff, Patterson/stress tensor | — |
+| `cdpr_logunit_scan.md` | Scanner report feeding R96 (#156). ACCESS NOTE recorded honestly: primary CDPR unreachable (the brief's arXiv ID was WRONG and resolves to an unrelated paper; ePrint 403 bot-blocked, Peikert's page 503), so all CDPR quotes are ONE CITATION-HOP removed via Ng-Toma arXiv:2405.13420, which restates Theorems 3.1/4.1 verbatim with original numbering -- treated as primary-quality with flagged indirection. CDPR Thm 3.1 exact (all dual-basis norms equal, bounded via L(1,chi) bounds), plus Dirichlet unit theorem and cyclotomic units | LIT | log-unit lattice, cyclotomic units, CDPR, Dirichlet unit theorem | — |
+| `collar_bound_and_collective_routes.md` | surviving collective mechanism (off-window budget -> syndrome repulsion -> Singleton) for the missing collective log n; four other collective routes die | DERIV | v_total, A_0, Singleton, log n gap, Λ_max | — |
+| `collision_code_MDS.md` | the collision code (diff of two 3-multiset indicators under Σ,Σ² constraints) is MDS, ruling out Hamming/Delsarte, pointing to Euclidean short vectors | MEASURED | collision code C, GRS[n,2], Hamming vs Euclidean | — |
+| `completeness_triad_scan.md` | Scanner report feeding R109: von Neumann universe / inaccessibles / Yoneda / separators; the completeness triad behind R109's probe-faithfulness reading of harith | LIT | V_kappa, Yoneda embedding, separator/generator | — |
+| `conditional_chain.md` | the divisibility-conjecture -> ABF 2026/680 chain does not close alone; provisional conjecture is false at list-face params, endpoint beats Johnson | ✗ REFUTED — do not retry | divisibility conjecture, ABF 2026/680, Johnson | — |
+| `connected_band_operator.md` | tests whether Shkredov operator bootstrap with Wick-subtracted input extends the almost-orthogonality anchor below p^(2/3); gap does not close | OPEN | Wick subtraction, R_2, kappa_6, OSV eigenvalue M_2 | — |
+| `connected_lag_parseval.md` | Wick + connected decomposition of the 6-point class correlator; 2-point function exactly diagonal, rung's missing input isolated to connected cumulant | OPEN | Wick decomposition, F_conn, S_k(t,u) | experiments/connected_lag.py |
+| `constant_term_is_model_dependent.md` | the KSV "P^# has >=2 monomials" hypothesis is model-dependent (one automorphism satisfies it); flagged as possibly vacuous, a lead not a result | OPEN | KSV hypothesis, model automorphism, P^# | — |
+| `constrained_quantum_c1_probe.md` | Diamantane's opacity-two is FORCED (>=2w) by its exact global-linear syndrome interface, not by quantum entropy bound | THM | Diamantane, opacity two, r>=2w, syndrome interface | — |
+| `contrapositive_gcd.md` | contrapositive/gcd mechanism: gcds ARE small (measured) but mechanism still fails to bound K | MEASURED | g(z) gcd invariant, orbit_gcd, accident tuple | experiments/orbit_gcd.py |
+| `converse_condensate_2power.md` | pins the condensate exactly on 2-power domains: E_w=0 forces mu_d-invariance, needing only single-prime Lam-Leung not the full classification (corrects earlier overstatement) | MEASURED | condensate, Lam-Leung, mu_d-invariance, Φ_{2^v} | Proxigap/Condensate.lean, Proxigap/CondensateCount.lean |
+| `core_object.md` | canonical statement: the prize's list face is the quantitative max-fiber problem for truncated elementary-symmetric maps E_w on mu_n subsets, Λ_max, δ* | THM | E_w, Λ_max, δ*(ε*), Newton-Girard | — |
+| `core_problem_gram.md` | core object: the Gram matrix of twist tensors T_J for the w=2 monodromy family | OPEN | Gram matrix, T_J, selection rule, monodromy | — |
+| `coupling_leaks_at_level_3.md` | coupling of domain+field (n\|p-1) contributes exactly zero leak at level 2, subleading at level 3, after correcting a measurement error | MEASURED | coupling n\|p-1, R_k, moment curve, Sidon property | — |
+| `crystalfilm_scan.md` | Scanner report feeding R113: anti-reflective coating mechanism exact (quarter-wave, both interfaces pi-shifted) = engineered extinction at a design wavelength; 1D photonic crystal = Bragg mirror bridge closed; DEFECT-MODE converse and epitaxy energy-balance framing confirmed ABSENT; plus a section 4 on arXiv:2603.09649 (Liu-Bai-Baggioli-Zhang, PNAS 2026, three-stage melting of a spacetime crystal) whose scanner verdict is NO technical relevance, crystallography overlap VOCAB-only | LIT | thin film, photonic crystal, Bragg mirror, epitaxy | — |
+| `crystalic_alu_and_first_machine.md` | design of the crystalic ALU (F_p ALU, BUTTERFLY op, Poseidon-round fused macro-op) for a first small machine | SPECULATIVE | crystalic ALU, BabyBear, butterfly, Poseidon-round | rust/ benchmarks |
+| `crystallization_measured.md` | direct measurement of fibre distribution G(z) near the melting curve gamma_c; liquid phase extends all the way to gamma_c, no earlier gas transition | MEASURED | G(z), gamma_c, condensate Λ_0, melting curve | experiments/crystallization_probe.py, crystallization_decondense.py |
+| `curvecount_eta_improvement.md` | eta_2=1/4 (square-root cancellation) is not reachable by curve-count or moment-amplification routes for our conics | MEASURED | Corvaja-Zannier curve count, eta_2, R_3/Layer-2 | — |
+| `dedekind_zeta_scan.md` | Scanner report feeding R97 (#157): Dedekind zeta definition and Euler product exact; the ANALYTIC CLASS NUMBER FORMULA sourced directly with the h*R product in the residue at s=1 (the R96-parked object); general abelian factorization sourced but the cyclotomic specialization NOT quoted verbatim -- derive, do not cite; ineffectivity / Siegel zeros / Brauer-Siegel confirmed ABSENT, now a cluster-wide SETTLED negative across two full rounds (stop re-checking this corner) | LIT | Dedekind zeta, class number formula, regulator, Euler product | — |
+| `deltaN_finiteness.md` | kappa=3 vacuity (delta_N=0 for most primes) is a sporadic arithmetic/finite phenomenon, not a regime effect; corrects own earlier misdiagnosis | MEASURED | delta_N, kappa=3 vacuity, off-diagonal pairs | — |
+| `delta_N_char_attempt.md` | attempts delta_N^cond<=0 via character decoupling; fails, but derives exact Fourier identity showing diagonal carries 89-100% of it | OPEN | delta_N^cond, Fourier identity, diagonal dominance | — |
+| `delta_N_vs_sweeps_10_11.md` | delta_N is strictly easier than sweep #10/#11's targets; the corpus's [NOT FOUND] literature gaps do not block it | DERIV | delta_N, sweep10 N(T,z), sweep11 joint fiber | — |
+| `density_regime_of_the_challenge.md` | ABF 2026/680 challenge is DENSE for every deployed field; annealed term A<<1 throughout, reduces challenge to bounding max fibre by poly(n) IF gas is bounded | DERIV | density regime, annealed term A, poly(n) fibre bound | experiments/large_w_fibre_probe.py, degree_capacity_check.py |
+| `depletion_refuted_mahler_is_the_wrong_invariant.md` | depletion hypothesis (collisions=Mahler-measure alignment, Navier-Stokes analogy) is REFUTED: collision polynomials have ordinary Mahler measure | ✗ REFUTED — do not retry | Mahler measure, depletion hypothesis, Boyd-Lawton, Lehmer conjecture | experiments/cascade_spectrum_mahler.py |
+| `diamantane_prior_art_and_benchmark.md` | Diamantane prior-art fence vs classical syndrome-coding literature + measured benchmark, corrected post-judge for over-harshness | MEASURED | Diamantane, PinSketch, IBLT, Bloom filter, syndrome coding | experiments/bench_compressors.py, rust/diamantane/src/compress.rs |
+| `dictionary_m_w_delta_rho.md` | settles m<->delta, w<->rho dictionary; w/n is exactly the gap to capacity; own earlier speculation in handoff_scorecard_b.md §5 refuted and withdrawn | ↦ SUPERSEDED | m/delta/w/rho dictionary, gap to capacity | experiments/dictionary_m_w_delta_rho.py |
+| `dimension_above_magic.md` | reopens the f-axis question "one dimension above" (F_{p^f}) after the f=1 fence; names three "above" objects with an f-lever | OPEN | f=ord_n(p), incomplete splitting, circle/twisted domain | — |
+| `domain_and_prime.md` | the structure is exactly "domain + field", coupled by n\|p-1 (THE_ROOT); capacity term set by field, blindness term by domain | DERIV | log2 Λ_max formula, capacity term, blindness term, THE_ROOT | — |
+| `dqi_Ew_residual_close.md` | Decoded Quantum Interferometry gives no E_w forgery route; closed as non-transfer | THM | DQI, E_w forgery, syndrome, quantum decoding | — |
+| `eprint680_quantifier_and_box.md` | verifies at source the ABF 2026/680 challenge statements (grand MCA / list decoding) verbatim, confirms local PDF is genuine | THM | ABF 2026/680, grand MCA challenge, grand list-decoding challenge | — |
+| `eps_polynomial_attack.md` | epsilon=poly(n) target retired: it is logically EQUIVALENT to Λ_max=poly(n); banked epsilon=O(1) measurement was wrong (p_min artifact) | ✗ REFUTED — do not retry | epsilon=poly(n), Λ_max=poly(n) equivalence, p_min sampling artefact | experiments/eps_pmin_sweep.py |
+| `ess_shadow_framing.md` | (R*) framed as rank-1 shadow of nondegenerate unit-equation counting; correspondence exact, char-0 count is zero, framing names but doesn't supply the missing inequality | DERIV | (R*), unit-equation counting, block-free, rank collapse | — |
+| `ethproofs_transcript.md` | raw call transcript (EF proofs call #6) on proximity gaps, largely unstructured/garbled | ARTIFACT | EF proofs call, proximity gaps, zkVM tracker | — |
+| `exc_as_a_newton_fibre_count.md` | Exc is a fibre count for A->(e1,e2) via Newton's identities; restates Conj:SA with no exponential sums, k=2 is a theorem | THM | Exc, Newton identities, e1/e2/e3, fibre count | — |
+| `exc_is_a_sixth_moment.md` | Exc is exactly a 6th moment of a subgroup Gauss sum S(u,v); reduces Conj:SA to a Gauss-sum statement | THM | Exc, subgroup Gauss sum S(u,v), R_3, Theorem M | — |
+| `exceptional_census_corrected.md` | rebuilds the exceptional-prime census on min_T (full parity checks) instead of Exc(1,2); corrects own earlier p=7937 survivor claim | MEASURED | exceptional primes, min_T census, hot primes | experiments/exceptional_census_minT.py |
+| `exponent_race.md` | quantifies the residual gap for the §8 theorem candidate: no deployed cells are inside its phase (BabyBear/Goldilocks all miss), zero deployed payoff | DERIV | exponent race, §8 theorem candidate, deployed cells, k<=2m refinement | — |
+| `f_vs_transversal_T_probe.md` | resolves f-axis OPEN as a scope error: over F_p on mu_n, f=ord_n(p)=1 identically, cannot govern availability | THM | f=ord_n(p), CSS codes, transversal non-Clifford, triorthogonality | — |
+| `fano_criterion_A_census.md` | exact identity for Fano factor kappa_2 as nontrivial exponential-sum mass; census of criterion (A) at various n | MEASURED | Fano factor, occupation field G, criterion (A), liquid predicate | experiments/fano_census_A.py |
+| `fano_floor_chars_probe.md` | validates dens>=10 floor for Fano factor F<=0.76; false liquids are quadratic-axis excesses in dens[6,8) | MEASURED | Fano factor F, dens floor, false liquids, C1 | experiments/fano_floor_and_chars.py |
+| `fibre_max_sharpening.md` | measured max_z fibre=2 at critical density (m=3); proved elementary Λ_max(3)<=floor(n/3), supersedes the paper's Thm 6.2 (weaker, conditional) | MEASURED | Λ_max(3), disjointness lemma, Cauchy step, m=3 w=2 | experiments/fibre_distribution.py |
+| `first_principles_accidental_energy.md` | teaching derivation of the combinatorial core: energy identity splitting forced relations from accidents, two-fluid picture, what's proved on average | DERIV | energy identity, two-fluid picture, condensate+gas, s^4/p | Proxigap/EnergyIdentity.lean |
+| `formula11_Surv_affine.md` | Formula 11 branch (ii): Theorem S4-generic + Theorem S16 give \|Surv\| <= 16 under fibre <= 2, with measured max 6; Surv(U,V) is the set of surviving sign patterns in F_2^6 for a level-(n/2) sum-collision. The remaining Formula 11 gate is bounding #w at p >= 4(n/2)^2 | THM | Surv, sign patterns, Formula 11 branch (ii), Exc | experiments/formula11_Nprime_structure.py, experiments/formula11_Surv_quartic.py |
+| `formula11_W_bound.md` | Theorem P (partner bound) [THM], and the decomposition Exc <= O(n^2) + 72*16*\|W+\| = O(n^2) + 576\|W+\|, so Conj:SA reduces to \|W+\| = O(n^3) with C=24 under restricted F<=2. Measured Exc/\|W+\| in {72, 144, 256} on pure branch-(ii) primes, matching 2*o*o'*K_w with o=6 and K_w in {1,2} | THM | W+, partner bound, Exc, Surv | experiments/formula11_Wplus_partners.py |
+| `g3_mod_p_defect_census.md` | (G3) Lam-Leung antipodal decomposition fails mod p in the completely-split case; char-0 classification has zero overlap with the gas, measured across hot primes | MEASURED | (G3) antipodal decomposition, antipodal defect, ghost_dichotomy | experiments/g3_antipodal_defect.py |
+| `gauge_and_algebraic_group_framing.md` | our object IS an algebraic group (mu_n=n-torsion of G_m, fold=degree-2 isogeny); names the open problem in standard AG language without proving anything new | THM | algebraic group, isogeny, Tate module, cyclotomic character | — |
+| `gauge_invariant_sparsity_proxy.md` | constructs a gauge-invariant proxy P(a) (shortest-generator log-spread) detecting sparsity representability of an ideal | MEASURED | gauge-invariant proxy, shortest-generator spread, ideal | — |
+| `gauss_jacobi_expansion_of_the_moment.md` | expands the moment into a Gauss-sum/Jacobi form via character expansion; Hasse-Davenport and six-fold collapse identities verified | THM | Gauss-period expansion, Hasse-Davenport, Jacobi sum, six-fold collapse | — |
+| `gcd_sweep_and_kronecker_mod_p.md` | sweeps four gcd-literature lines, nothing transfers (structural reason: rank of apparition); reformulates Conj:SA as a quantitative Kronecker theorem mod p | DERIV | BCZ, Lam-Leung W_p(m), quantitative Kronecker theorem, Conj:SA | — |
+| `geometric_reformulation_isogeny_pullback.md` | geometric reformulation V=H intersect [2]^-1 H of "how primes fold"; one dead half, one live half, terminology collision flagged | DERIV | isogeny pullback, [2]^-1, torsion coset formulation | — |
+| `ghost_dichotomy.md` | a ghost (collision) reductio is complete in characteristic 0 via circle geometry (5 lines); mod p exactly one ingredient dies, identifiable and quantifiable | THM | ghost, dichotomy, six elements summing to zero, char-0 reductio | experiments/ghost_dichotomy.py |
+| `global_fourier_pincer.md` | derives the global Fourier/character-sum route exactly; residue is a single equidistribution statement, fails by a closed-form factor that cannot be improved (p>n forced) | DERIV | global route, equidistribution, Λ(z) Fourier identity | — |
+| `graphene_plasmonic_gates.md` | graphene nano-plasmonic SWAP gates: nonlinearity/footprint objections fall, exactness objection (F_p arithmetic) stands | LIT | graphene plasmons, quantum-Zeno, sqrt-SWAP, exactness wall | — |
+| `halasz_w2_proof.md` | complete elementary proof that the w=2 Halasz L1 sum S is O(poly), dissolving the sqrt(p) anticoncentration wall | THM | Halasz sum, sqrt(p) wall, R_2=2s^2-s diagonal exactness | experiments/verify_halasz_w2_bound.py |
+| `hardware_scoping_honest.md` | honest scoping: no graphene architecture was produced, real deliverable is silicon (Diamantane+Crystalline in Rust, crystalic ALU/FPGA path) | MEASURED | graphene, silicon, Diamantane, Crystalline, FPGA Artix-7 | rust/, FPGA Artix-7 path |
+| `hprinciple_scan.md` | Scanner report feeding R110: h-principle/Nash/sectional-curvature pages; relaxation object matches (R99's phase torus) but holonomy is GLOBAL where our restored constraint (integrality) is POINTWISE; Gromov dichotomy and open/ample NOT on the page (own-knowledge, flagged) | LIT | h-principle, phase torus, convex integration, Toponogov | — |
+| `idea3_exceptional_endgame.md` | tests premise of Serre-exceptional-endgame architecture (thin enumerable exceptional set); measures fraction of exceptional primes under two definitions | OPEN | exceptional prime definitions (a)/(b), excess>k*N_3 | experiments/targetE_exceptional_set.py |
+| `incomplete_splitting_delineation.md` | quantifies THE_ROOT as a theorem: residue degree f=ord_n(p) is exactly the corpus's missing log n; prize is f=1, delineation not a prize attack | THM | residue degree f, Frobenius forcing, THE_ROOT, incomplete splitting | experiments/incomplete_splitting_closure.py, deathscan.py |
+| `inspiration_cross_domain.md` | cross-domain analogue table (statistical physics, REM quenched/annealed) for two leftover problems (N_t, persistent sector) | INDEX | REM quenched/annealed, N_t, persistent sector | — |
+| `interior_band_census.md` | first measurement at constant rate interior band (Johnson<delta<capacity); divisor reformulation, meet-in-the-middle algorithm | MEASURED | interior band, divisor reformulation, Λ_max(m), meet-in-the-middle | experiments/interior_band.py |
+| `jacobi_kernel_w2.md` | Jacobi kernel of the w=2 family: Mellin transform = product of two Gauss sums; Stickelberger corollary, quasi-homogeneity theorem | THM | Jacobi kernel, Mellin, Gauss sums, quasi-homogeneity | experiments/jacobi_kernel_w2.py |
+| `jet_witt_carry_axis.md` | Witt-carry syndromes / p-jet axis: object is canonical with theorem-level algebra; candidate collective mechanism for one-factor-log-n dies at level 2 | DERIV | Witt-carry syndromes, p-jet axis, redundancy theorem, level-2 death | experiments/jet_syndrome_probe.py |
+| `katz_contact_letter.md` | draft expert letter to Katz-Kowalski-Michel-Fresan posing the connected 6th-moment cancellation question as an open analytic input | OPEN | S_k,connected 6-point correlation,quadratic Vinogradov | — |
+| `locale_stone_scan.md` | Scanner report feeding R95 (#154): frame and locale definitions exact, Omega functor sourced with the pt half of the adjunction only implied (partial gap); sober vs spatial full embedding exact; THE POINTLESS LOCALE example (surjections N onto R: nontrivial lattice, provably zero points) showing lattice-truth genuinely exceeds point-truth, so 'enough points' is a real hypothesis; choice-free localic Tychonoff; a follow-up appended closing the place-2 bridge (profinite = Stone space, Z_p profinite with valuation topology, points = ultrafilters) | LIT | frame, locale, sober space, Stone duality | — |
+| `magic_above_f_probe.md` | Extension-domain probe above the f=1 fence. VERDICT: NO -- f (equivalently \|Ubar\|) is NOT a magic predictor. The first non-vacuous extension-domain atoms all satisfy the same monomial power-sum analogue of Krishna-Tillich triorthogonality, so the residue degree does not separate them | MEASURED | f (residue degree), Ubar, triorthogonality, magic | experiments/magic_above_f_check.py |
+| `methodology_measure_before_anomaly.md` | methodology note importing Mannheim's PT-symmetry lesson: an apparent pathology is often in the imposed measure not the object; instantiated 6 times this session | DERIV | Mannheim,PT-symmetry,imposed measure | — |
+| `minkowski_defining_set_magic_probe.md` | Frobenius closure versus cyclic CSS-T, an equal-mass counterexample: f is DEFINITIVELY INSUFFICIENT [EXACT]. At the same binary residue degree f = ord_15(2) = 4, with defining sets having identical Frobenius-orbit profile and identical closure mass, one cyclic pair is CSS-T and the other is not -- the difference is the ADDITIVE PLACEMENT of the selected orbit, detected by the Minkowski sum | THM | f (residue degree), CSS-T, Frobenius orbits, Minkowski sum | experiments/minkowski_css_t_defining_sets.py |
+| `multiplace_obstruction.md` | Multi-place Bass-box obstruction (Lemma A.5.3.9). VERDICT: strategy S1 as stated is OBSTRUCTED, S2/S3 not closed, and there is NO polylog \|c\|_inf theorem. Goal recalled: prove \|c\|_inf << polylog s for resonance units, equivalently \|lambda(u)\|_2 = O((\|k\|+1) polylog s). S1, the Fourier / small-place shortcut, is the branch shown obstructed | DERIV | resonance units, lambda(u), Bass coordinates, places | verify_small_places.py, verify_multiplace.py, verify_rigidity.py, verify_bass_coords.py |
+| `pte_bridge_and_pure_products.md` | conspiring primes ↔ char-0 PTE configs bridge; census family = resultant saturation 2^a·p^⌈w/2⌉ | DERIV | PTE, resultant, window syndrome, heights | — |
+| `pte_discriminator_predictive_tests.md` | resultant discriminator predicts family primes but conspiracy is bounded-p, does not persist in fresh census | MEASURED | PTE discriminator, census, Res(Φ32,f_D) | experiments/pte_discriminator_predict.py |
+| `stage2_object_mapping_ruling.md` | Reasoner's row-by-row ruling for all 15 sentence-valued object keys (task #155 item 5), written as a NOTE rather than executed because update_claim exposes no object/form/form_kind field and retarget is an edge-repair tool. Includes the eps_mca triple ruling (ONE object, three lenses, NOT a collision entry) with the provenance line separating R10's one-binomial occupancy from R13's annealed pair count. EXECUTED BY THE CURATOR; two rows (ROWENERGY.COPRIME.THM and UNCERTAINTY.EQUALITY.THM) were HELD as an R81 letter-pun on the symbol f and re-ruled at ROUTES R97.2 to RigidPair and crystal respectively | INDEX | object registry, form_kind, eps_mca | corpus/ledger.json |
+| `subset-sum-law.md` | 3^(s/2) subset-sum law for power-of-two smooth domains via antipodal pairing | THM | subset-sum law, antipodal pairs | verify.py, explore.py |
+
 ### literature sweeps
 
-61 files, 1 closed.
+60 files, 1 closed.
 
 | file | claim | status | objects | code |
 |---|---|---|---|---|
@@ -662,7 +658,7 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `lit_sweep5_list_interior_maxfiber.md` | lit sweep #5: worst-case ~ average list size in interior reserve band; sets up 680 list challenge E_w/max-fiber object | LIT | E_w,Lambda_max(m),680 list challenge | — |
 | `lit_sweep6_structure_remainder_methods.md` | lit sweep #6: structure-plus-remainder METHODS survey (methodology only) for sqrt(q)-free fiber counts | LIT | structure-remainder,condensate,X_z | — |
 | `lit_sweep7_energy_powersum_kernel.md` | lit sweep #7: higher-order energies and joint power-sum equidistribution on mu_s — moment/energy/equidistribution tools survey | LIT | energy,power-sum,equidistribution,X_z moments | — |
-| `lit_sweep8_X0_joint_vanishing.md` | lit sweep #8: X_0 max fiber of joint power sums, w>=2; finds Mansfield-Mudgal quadratic Vinogradov J_s(A)<< | OTHER | ^{2s-2-1/9} | literature |
+| `lit_sweep8_X0_joint_vanishing.md` | Focused literature recon on X_0 = #{M subset mu_s : \|M\| = m, Sum_{a in M} a^j = 0 for all 1 <= j <= w}, the max fibre of joint power sums at s ~ sqrt(p), w >= 2; target X_0 <= Struct + poly(s) max(1, C(s,m)/p^w). Top hit: Mansfield-Mudgal, a quadratic Vinogradov mean value theorem in finite fields (Q. J. Math. 2024, arXiv:2310.02950), Thm 1.3 for \|A\| << p^{1/2} | LIT | X_0, joint power sums, quadratic Vinogradov | — |
 | `lit_sweep9_Dickson_fibers_subgroup.md` | lit sweep #9: Dickson value-set/fiber bounds on mu_s; finds Chou-Mullen-Wassermann exact single-variable Dickson fiber formula over full F_q | LIT | Dickson polynomials,value sets,fibers | — |
 | `lit_verify_A536_deep_research.md` | verifies A.5.3.6 load-bearing citations (MRSS additive energy of multiplicative subgroups) at source — numbering note resolves apparent Thm-number mismatch | LIT | A.5.3.6,MRSS,Thorner-Zaman | — |
 | `lit_verify_dyadic_object.md` | verifies dyadic-tree census/two-word rung identity: no prior art for the exact deterministic census identity [NOT FOUND]; Masser-Zannier Pell-torsion finiteness does NOT apply to our S-sector | ✗ REFUTED — do not retry | dyadic tree census,rung,Masser-Zannier,Pell | verify_rung32.py,verify_rung2w.py,verify_rung_curve.py |
@@ -682,7 +678,6 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `smooth_domain_codingtheory_verdict.md` | coding theory (GG25) proves capacity for FOLDED code but provably not for plain smooth domain (metric loss) | DERIV | folded RS, subspace-design, plain-domain wall | — |
 | `subdomain_johnson.md` | Johnson applies on k-block sub-domains with k× larger gap; second exponential improvement, dies at low-γ | DERIV | Johnson bound, sub-domains, exponential improvement | — |
 | `submission_stark_prime_admissibility.md` | submission draft toward Proximity Prize: two-fluid decomposition, condensate + gas, Conjecture A.5 | NARRATIVE | admissibility, two-fluid, unit resonances | reproduce.py |
-| `targetE_extremal_incompatibility.md` | s^{2/3} branch is exactly the 3\ | OTHER | DERIV | — |
 | `undergrad_smooth_domains_proximity.md` | undergraduate-style sketch: RS codes, proximity gaps, smooth domains explained from scratch | NARRATIVE | RS codes, proximity gap, smooth domain intro | — |
 
 ### physics analogies (fenced)
@@ -749,6 +744,68 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `what_is_a_hidden_crystal.md` | defines "hidden crystal" as the geometric form of the Hidden Subgroup Problem | DERIV | hidden crystal, Hidden Subgroup Problem | — |
 | `zkvm_holographic_turing_name.md` | "holographic Turing-universal machine" for a zkVM: fair as lineage with fine print, word-by-word graded | DERIV | zkVM, holographic, Turing-universal naming | — |
 
+### Target-E — R_3 / excess
+
+55 files, 21 closed.
+
+| file | claim | status | objects | code |
+|---|---|---|---|---|
+| `ROOT/targetE_gap_is_logarithmic.md` | crude bound's constant is BOUNDED (→6), not n^{1/3}; supersedes its own first-version conclusion | ↦ SUPERSEDED | Target E, crude bound constant | experiments/targetE_crude_exponent_stresstest.py |
+| `conditioned_Rk_route.md` | carries out sweep18's proposed Fourier/subgroup-exponential-sum route for conditioned R_k; does not close the lemma | OPEN | R_k(ρ), Fourier detection, off-diagonal estimate | — |
+| `conic_grid_bound.md` | T(c,δ) conic-grid count characterized fully but payoff for R_3 is insufficient (Job 3 decisive negative) | THM | T(c,δ), E^+(B_c), R_3 | experiments/conic_grid.py |
+| `conic_subgroup_problem.md` | poses subgroup-points-on-a-conic problem (N(u,v)=O(1)) closing w=2 slice of ABF 2026/680 | OPEN | conic C_{u,v}, mu_s points, Stepanov | experiments/targetE_conic_stepanov.py |
+| `energy_shell_ellipse.md` | energy shell of the collision condition is a circle; proves Conj:SA's shape unconditionally in the archimedean model but shows the mechanism can't reach Theorem H | MEASURED | energy shell identity, X_k, m=4(e1^2-3e2), Theorem H | experiments/energy_shell_ellipse.py |
+| `excess_e1zero_stratum.md` | classifies the e1=0 stratum of R_3 excess as exactly the zero-sum triples; two earlier candidate laws refuted (one a tautology) | ✗ REFUTED — do not retry | R_3 excess, e1=0 stratum, degenerate fibres | experiments/excess_negation_law.py |
+| `excess_measure_coefficients.md` | falsifies the dominant-pole-1/8 conjecture for the excess measure; excess tracks the annealed floor ~4^v instead | ✗ REFUTED — do not retry | excess measure, dominant pole 1/8, annealed floor 4^v | experiments/excess_measure_fit.py |
+| `handoff_targetE_layer2_2026-07-20.md` | Target E (w=2 list bound): rigorous R_3<=Cs^11/3 beating published s^4-1/9 bound, superseded by later s^18/5 result | ↦ SUPERSEDED | Target E, R_3<=Cs^11/3, Corvaja-Zannier, Layer 2 | — |
+| `levelset_structure.md` | The inverse problem for large \|W\|: THERE IS NO STRUCTURE beyond the group symmetries. Target \|L_lambda\| << p^2 lambda^{-3+eps} with L_lambda = {(t,u) : X >= lambda}, X = \|W(t,u)\|^2/n; the exact 4th moment plus Chebyshev give \|L_lambda\| <= 2p^2/lambda^2 and one more power of lambda is needed, which cannot come from moments (the 6th moment IS the target), so it would have to come from large values being rare for a structural reason -- run at full coverage in (u,c) coordinates, the answer is a clean negative | ✗ REFUTED — do not retry | L_lambda level sets, W(t,u), 4th/6th moments | experiments/levelset_structure.py |
+| `levelset_tail_attack.md` | The level-set / tail form of R_3 <= C s^3: what closes it, why the Halasz tilt stalls, and the measured tail. Three jobs -- the exact tail decay that would close R_3 <= C s^3 via layer-cake plus R_2-exact plus OSV truncation; whether the Halasz tilt extends to the (t,u)-aggregate and the precise missing ingredient; and the measured empirical tail. Setup P(t,u) = Sum_{a in mu_s} e_p(ta + ua^2) with s ~ sqrt(p) | MEASURED | R_3, level sets, Halasz tilt, OSV truncation | experiments/uline_energy.py |
+| `restricted_sumsets.md` | Erdős–Heilbronn/restricted-sumset proof shape is INVALID: direction mismatch, no tension to exploit | ✗ REFUTED — do not retry | Erdős-Heilbronn, restricted sumsets, support vs max | — |
+| `sidon_B3_reformulation.md` | Sidon/B_h[g] recast: leverage only for char-0 part we already hold, vocabulary for the open mod-p part | DERIV | Sidon sets, B_3[g], Λ_max | — |
+| `sidon_Bm_propagation.md` | B_2[1]⟹B_m[f(m)] is FALSE, refuted maximally; true bound is Θ(k^{m-2}/m!) | ✗ REFUTED — do not retry | B_2[1], B_m propagation, Bose-Chowla | — |
+| `sidon_is_newton.md` | Correction 22: level-2 zero is just Newton's identities (universal), carries no arithmetic; downgrades an earlier theorem | ↦ SUPERSEDED | Newton's identities, level-2 zero | — |
+| `splitting_advice_circular.md` | proposed "advice to split z" test is circular by the block-product bijection | ✗ REFUTED — do not retry | splitting advice, block-product encoding | — |
+| `sweep30_consequences.md` | Target B state-of-the-art is KSV not MV (drops P(0,0)=0 hypothesis) and still blocks us | DERIV | Target B, KSV theorem, lit sweep 30 | — |
+| `targetE_O1_meaning.md` | density scan pinpoints when O(1) holds for Target E; FFT/smooth-domain requirement removes leading obstruction | MEASURED | Target E, O(1) regime, density scan | — |
+| `targetE_central_moment_reduction.md` | moment-hierarchy identity R_3=4s³−3s²+E[Δ³]; reduces to single pointwise bound (open, harder than Bourgain P5) | DERIV | third central moment, Bourgain P5, R_2 exact | scratchpad/central_moment.py |
+| `targetE_conic_density_aware.md` | density-aware Stepanov attempt: no gain past s^{2/3}, obstruction survives even dropping Lemma 3 | ✗ REFUTED — do not retry | Stepanov, collision conic, density-aware | experiments/targetE_conic_density_aware.py |
+| `targetE_conic_stepanov.md` | Target E localized to one classical statement: fixed non-adapted conic has O(s²/p) points, Weil bound proved | THM | collision conic, Stepanov, Weil bound | experiments/targetE_conic_stepanov.py |
+| `targetE_core_extended.md` | extends irreducible-core max to s=128: bound holds but s=64 value corrected 4x upward from undersampling | MEASURED | Target E, max excess/s³ | — |
+| `targetE_corvaja_zannier.md` | first rigorous bound past d-wall: R_3≤Cs^{11/3} via Corvaja-Zannier subgroup-curve bound | THM | Corvaja-Zannier, García-Voloch, R_3 bound | experiments/targetE_cz_bound.py |
+| `targetE_crude_bound.md` | crude total bound for Target E claiming gap ~n^{1/3} — REFUTED entirely | ✗ REFUTED — do not retry | crude bound, n^{1/3} exponent | — |
+| `targetE_deltaN_unification.md` | Target E's LO crux and direction-(b)'s δ_N are literally the same object at κ=3 | THM | δ_N, Littlewood-Offord, unification | scratchpad/unify.py |
+| `targetE_density_aware_attempt.md` | three density-aware routes to O(1) all fail for precise reasons; density-aware O(1) is genuinely open | ✗ REFUTED — do not retry | density-aware bound, subspace theorem regime | moments.py |
+| `targetE_density_triangulation.md` | negatives triangulate: max M is a function of density ρ=s/√p alone; prize sits on Bourgain's Problem 5 | THM | density triangulation, Bourgain Problem 5 | scratchpad/triangulate.py, collapse.py |
+| `targetE_excess.md` | Target E true on average, appears false in worst case — problem for B2_assemble; §4 challenge later withdrawn | ↦ SUPERSEDED | excess, B2_assemble, R_3 distribution | — |
+| `targetE_excess_classes.md` | excess collapses to 1-6 symmetry classes under order-72n group | DERIV | excess classes, symmetry group, orbit count | experiments/targetE_excess_orbit_count.py |
+| `targetE_extremal_incompatibility.md` | s^{2/3} branch is exactly the 3\|s locus; conjecture sharpened for 3∤s | DERIV | extremal incompatibility, cube triples | experiments/targetE_extremal_incompatibility.py |
+| `targetE_extremal_proof_attempt.md` | (0,0) dichotomy proved as THEOREM; full δ>0 proof for 3∤s not reached | THM | (0,0) dichotomy, cube roots of unity | — |
+| `targetE_facec_conditioned_energy_attack.md` | sets up conditioned additive-energy lemma for face (c); kills one hoped leverage, states concrete open sub-lemma | DERIV | face (c), conditioned energy, fold split | scratchpad/facec.py |
+| `targetE_fold_LO_litcheck.md` | E_3^+ bound not in literature and false at critical size; whole cut reduces to signed-root LO bound | ✗ REFUTED — do not retry | E_3^+, Littlewood-Offord, fold | e3.py, fold2.py |
+| `targetE_fold_LO_route.md` | 2-power fold separates R_3 into subgroup additive energy × signed-root LO factor, both studied objects | DERIV | fold factorization, additive energy, LO factor | fold.py, fold2.py |
+| `targetE_gas_ratio_census.md` | gas ratio classification of excess symmetry classes: DEAD verdict | ✗ REFUTED — do not retry | gas ratio census, excess classes | experiments/targetE_gas_ratio_census.py |
+| `targetE_irreducible_core.md` | deepest clean characterization: Target E is trivial on average, entire open problem is bounded worst-case max_p excess≤Cs³ | DERIV | irreducible core, worst-case excess | core.py, badprime.py |
+| `targetE_is_deltaN.md` | Target E's LO bound and δ_N are the same object, Target E needs a bound √p weaker | THM | Target E, δ_N identification | — |
+| `targetE_linfty_maxfiber.md` | reduces Target E to ℓ∞ max-fiber bound, bounded exactly in FFT/prize regime | THM | ℓ∞ refinement, max-fiber bound | experiments/targetE_maxfiber_linfty.py |
+| `targetE_max_reachable.md` | max reachable by all methods is R_3≤Cs^{11/3}; sharp s³ remains open | DERIV | max reachable, Mansfield-Mudgal | — |
+| `targetE_mechanism_audit.md` | odd-factor hypothesis for worst-case excess REFUTED; prime s cleanest, s=2^v middling | ✗ REFUTED — do not retry | odd-factor hypothesis, arithmetic type | experiments/targetE_mechanism.py |
+| `targetE_orbit_count.md` | structured 3\|s family explained exactly, but free-orbit spikes remain genuinely unexplained | MEASURED | orbit count, 3\|s family, free orbits | experiments/targetE_orbits.py |
+| `targetE_own_objects.md` | new exact conic-family second-moment identity ties R_2 to E_2^+; but stalls at s^{11/3} (third-order difficulty) | DERIV | conic-family second moment, E_2^+ | secondmom.py |
+| `targetE_proof_attempt.md` | exact reduction to cubic-pencil value-distribution statement; three elementary attack classes proved unable to close it | THM | cubic-pencil reduction, obstruction proof | experiments/targetE_cubic_pencil.py |
+| `targetE_proofs.md` | Theorem 1 (Sidon, R_2=2s²−s) and Theorem 2 (cubic-pencil reduction) with full proofs | THM | Sidon theorem, cubic pencil, moment ladder | experiments/targetE_cubic_pencil.py |
+| `targetE_refined_bound.md` | refined diagonal-subtraction bound clears Target E numerically, not circular, margin grows | MEASURED | refined bound, diagonal subtraction | — |
+| `targetE_reformulation_insights.md` | five lenses on the cubic-pencil reformulation, all landing on the same one-factor-of-d-short wall | DERIV | Sidon set, moment curve, reformulation lenses | — |
+| `targetE_relative_norm_exact.md` | exact identity: mod-p vanishing of signed sum equals vanishing of relative norm N(α)=α_0²−ηα_1² | THM | relative norm, cyclotomic norm, fold | scratchpad/norm_fold.py |
+| `targetE_resultant_and_fold.md` | resultant dual-count route is the wrong (circular) direction for fixed-p excess; corrects prior over-hope | ↦ SUPERSEDED | resultant route, Kambiré direction | — |
+| `targetE_spikes_are_a_tail.md` | four structural hypotheses for the spike primes all refuted; spikes are a distributional tail | ✗ REFUTED — do not retry | spike primes, structural hypotheses | experiments/targetE_p5857.py |
+| `targetE_stepanov_average_orbit.md` | Stepanov-on-average caps at s^{18/5}: exponent drifts toward k=3 but any fixed power law is capped | DERIV | Stepanov-on-average, large-values exponent | scratchpad/stepanov_avg.py |
+| `targetE_stepanov_ceiling.md` | Stepanov method's ceiling for the conic is exactly s^{2/3}, provably cannot reach O(1) (density-blind) | ✗ REFUTED — do not retry | Stepanov auxiliary polynomial, ceiling | — |
+| `targetE_stickelberger_route.md` | Stickelberger route gives 𝔭-adic valuations but wrong side; excess is a unit, determined by Gauss-sum phases | ✗ REFUTED — do not retry | Stickelberger, Gauss-Jacobi expansion | stick.py |
+| `targetE_tail_law.md` | derived null (birthday) model fails; failure shape identifies a second algebraic-term component | DERIV | tail law, birthday term, algebraic term | experiments/targetE_tail_law.py |
+| `targetE_thm3_check.md` | Makarychev-Vyugin Thm 3 does NOT apply to R_3 (different energy); Thm 2/Corvaja-Zannier is the applicable result | ✗ REFUTED — do not retry | Makarychev-Vyugin, polynomial energy | — |
+| `targetE_w2_to_wn_transfer.md` | w=2→w=Θ(n) transfer via 2-adic fold descent: w=2 is the base case of the whole tower | THM | fold descent, w-transfer | transfer.py |
+| `targetEprime.md` | Target E': two conditions live at different FRI-tower levels, genuinely independent | THM | Target E', FRI tower levels | — |
+
 ### information crystals — narrative
 
 52 files, 1 closed.
@@ -808,67 +865,9 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `is_hydrogen_a_crystal.md` | hydrogen IS a real crystal below 14K, archetypal quantum crystal; validates "hydrogen atom of machines" metaphor for the p=17 minimal machine | LIT | hydrogen crystal, zero-point motion, p=17 minimal machine | — |
 | `recrystallization_pilot.md` | pilot: extracts grokked modular-addition circuit through glass→crystallite→AIR→Crystalline pipeline | MEASURED | recrystallization, grokking, DFT circuit | experiments/recrystallization_pilot.py |
 
-### Target-E — R_3 / excess
-
-51 files, 20 closed.
-
-| file | claim | status | objects | code |
-|---|---|---|---|---|
-| `ROOT/targetE_gap_is_logarithmic.md` | crude bound's constant is BOUNDED (→6), not n^{1/3}; supersedes its own first-version conclusion | ↦ SUPERSEDED | Target E, crude bound constant | experiments/targetE_crude_exponent_stresstest.py |
-| `conditioned_Rk_route.md` | carries out sweep18's proposed Fourier/subgroup-exponential-sum route for conditioned R_k; does not close the lemma | OPEN | R_k(ρ), Fourier detection, off-diagonal estimate | — |
-| `conic_grid_bound.md` | T(c,δ) conic-grid count characterized fully but payoff for R_3 is insufficient (Job 3 decisive negative) | THM | T(c,δ), E^+(B_c), R_3 | experiments/conic_grid.py |
-| `conic_subgroup_problem.md` | poses subgroup-points-on-a-conic problem (N(u,v)=O(1)) closing w=2 slice of ABF 2026/680 | OPEN | conic C_{u,v}, mu_s points, Stepanov | experiments/targetE_conic_stepanov.py |
-| `energy_shell_ellipse.md` | energy shell of the collision condition is a circle; proves Conj:SA's shape unconditionally in the archimedean model but shows the mechanism can't reach Theorem H | MEASURED | energy shell identity, X_k, m=4(e1^2-3e2), Theorem H | experiments/energy_shell_ellipse.py |
-| `excess_e1zero_stratum.md` | classifies the e1=0 stratum of R_3 excess as exactly the zero-sum triples; two earlier candidate laws refuted (one a tautology) | ✗ REFUTED — do not retry | R_3 excess, e1=0 stratum, degenerate fibres | experiments/excess_negation_law.py |
-| `excess_measure_coefficients.md` | falsifies the dominant-pole-1/8 conjecture for the excess measure; excess tracks the annealed floor ~4^v instead | ✗ REFUTED — do not retry | excess measure, dominant pole 1/8, annealed floor 4^v | experiments/excess_measure_fit.py |
-| `handoff_targetE_layer2_2026-07-20.md` | Target E (w=2 list bound): rigorous R_3<=Cs^11/3 beating published s^4-1/9 bound, superseded by later s^18/5 result | ↦ SUPERSEDED | Target E, R_3<=Cs^11/3, Corvaja-Zannier, Layer 2 | — |
-| `restricted_sumsets.md` | Erdős–Heilbronn/restricted-sumset proof shape is INVALID: direction mismatch, no tension to exploit | ✗ REFUTED — do not retry | Erdős-Heilbronn, restricted sumsets, support vs max | — |
-| `sidon_B3_reformulation.md` | Sidon/B_h[g] recast: leverage only for char-0 part we already hold, vocabulary for the open mod-p part | DERIV | Sidon sets, B_3[g], Λ_max | — |
-| `sidon_Bm_propagation.md` | B_2[1]⟹B_m[f(m)] is FALSE, refuted maximally; true bound is Θ(k^{m-2}/m!) | ✗ REFUTED — do not retry | B_2[1], B_m propagation, Bose-Chowla | — |
-| `sidon_is_newton.md` | Correction 22: level-2 zero is just Newton's identities (universal), carries no arithmetic; downgrades an earlier theorem | ↦ SUPERSEDED | Newton's identities, level-2 zero | — |
-| `splitting_advice_circular.md` | proposed "advice to split z" test is circular by the block-product bijection | ✗ REFUTED — do not retry | splitting advice, block-product encoding | — |
-| `sweep30_consequences.md` | Target B state-of-the-art is KSV not MV (drops P(0,0)=0 hypothesis) and still blocks us | DERIV | Target B, KSV theorem, lit sweep 30 | — |
-| `targetE_O1_meaning.md` | density scan pinpoints when O(1) holds for Target E; FFT/smooth-domain requirement removes leading obstruction | MEASURED | Target E, O(1) regime, density scan | — |
-| `targetE_central_moment_reduction.md` | moment-hierarchy identity R_3=4s³−3s²+E[Δ³]; reduces to single pointwise bound (open, harder than Bourgain P5) | DERIV | third central moment, Bourgain P5, R_2 exact | scratchpad/central_moment.py |
-| `targetE_conic_density_aware.md` | density-aware Stepanov attempt: no gain past s^{2/3}, obstruction survives even dropping Lemma 3 | ✗ REFUTED — do not retry | Stepanov, collision conic, density-aware | experiments/targetE_conic_density_aware.py |
-| `targetE_conic_stepanov.md` | Target E localized to one classical statement: fixed non-adapted conic has O(s²/p) points, Weil bound proved | THM | collision conic, Stepanov, Weil bound | experiments/targetE_conic_stepanov.py |
-| `targetE_core_extended.md` | extends irreducible-core max to s=128: bound holds but s=64 value corrected 4x upward from undersampling | MEASURED | Target E, max excess/s³ | — |
-| `targetE_corvaja_zannier.md` | first rigorous bound past d-wall: R_3≤Cs^{11/3} via Corvaja-Zannier subgroup-curve bound | THM | Corvaja-Zannier, García-Voloch, R_3 bound | experiments/targetE_cz_bound.py |
-| `targetE_crude_bound.md` | crude total bound for Target E claiming gap ~n^{1/3} — REFUTED entirely | ✗ REFUTED — do not retry | crude bound, n^{1/3} exponent | — |
-| `targetE_deltaN_unification.md` | Target E's LO crux and direction-(b)'s δ_N are literally the same object at κ=3 | THM | δ_N, Littlewood-Offord, unification | scratchpad/unify.py |
-| `targetE_density_aware_attempt.md` | three density-aware routes to O(1) all fail for precise reasons; density-aware O(1) is genuinely open | ✗ REFUTED — do not retry | density-aware bound, subspace theorem regime | moments.py |
-| `targetE_density_triangulation.md` | negatives triangulate: max M is a function of density ρ=s/√p alone; prize sits on Bourgain's Problem 5 | THM | density triangulation, Bourgain Problem 5 | scratchpad/triangulate.py, collapse.py |
-| `targetE_excess.md` | Target E true on average, appears false in worst case — problem for B2_assemble; §4 challenge later withdrawn | ↦ SUPERSEDED | excess, B2_assemble, R_3 distribution | — |
-| `targetE_excess_classes.md` | excess collapses to 1-6 symmetry classes under order-72n group | DERIV | excess classes, symmetry group, orbit count | experiments/targetE_excess_orbit_count.py |
-| `targetE_extremal_proof_attempt.md` | (0,0) dichotomy proved as THEOREM; full δ>0 proof for 3∤s not reached | THM | (0,0) dichotomy, cube roots of unity | — |
-| `targetE_facec_conditioned_energy_attack.md` | sets up conditioned additive-energy lemma for face (c); kills one hoped leverage, states concrete open sub-lemma | DERIV | face (c), conditioned energy, fold split | scratchpad/facec.py |
-| `targetE_fold_LO_litcheck.md` | E_3^+ bound not in literature and false at critical size; whole cut reduces to signed-root LO bound | ✗ REFUTED — do not retry | E_3^+, Littlewood-Offord, fold | e3.py, fold2.py |
-| `targetE_fold_LO_route.md` | 2-power fold separates R_3 into subgroup additive energy × signed-root LO factor, both studied objects | DERIV | fold factorization, additive energy, LO factor | fold.py, fold2.py |
-| `targetE_gas_ratio_census.md` | gas ratio classification of excess symmetry classes: DEAD verdict | ✗ REFUTED — do not retry | gas ratio census, excess classes | experiments/targetE_gas_ratio_census.py |
-| `targetE_irreducible_core.md` | deepest clean characterization: Target E is trivial on average, entire open problem is bounded worst-case max_p excess≤Cs³ | DERIV | irreducible core, worst-case excess | core.py, badprime.py |
-| `targetE_is_deltaN.md` | Target E's LO bound and δ_N are the same object, Target E needs a bound √p weaker | THM | Target E, δ_N identification | — |
-| `targetE_linfty_maxfiber.md` | reduces Target E to ℓ∞ max-fiber bound, bounded exactly in FFT/prize regime | THM | ℓ∞ refinement, max-fiber bound | experiments/targetE_maxfiber_linfty.py |
-| `targetE_max_reachable.md` | max reachable by all methods is R_3≤Cs^{11/3}; sharp s³ remains open | DERIV | max reachable, Mansfield-Mudgal | — |
-| `targetE_mechanism_audit.md` | odd-factor hypothesis for worst-case excess REFUTED; prime s cleanest, s=2^v middling | ✗ REFUTED — do not retry | odd-factor hypothesis, arithmetic type | experiments/targetE_mechanism.py |
-| `targetE_own_objects.md` | new exact conic-family second-moment identity ties R_2 to E_2^+; but stalls at s^{11/3} (third-order difficulty) | DERIV | conic-family second moment, E_2^+ | secondmom.py |
-| `targetE_proof_attempt.md` | exact reduction to cubic-pencil value-distribution statement; three elementary attack classes proved unable to close it | THM | cubic-pencil reduction, obstruction proof | experiments/targetE_cubic_pencil.py |
-| `targetE_proofs.md` | Theorem 1 (Sidon, R_2=2s²−s) and Theorem 2 (cubic-pencil reduction) with full proofs | THM | Sidon theorem, cubic pencil, moment ladder | experiments/targetE_cubic_pencil.py |
-| `targetE_refined_bound.md` | refined diagonal-subtraction bound clears Target E numerically, not circular, margin grows | MEASURED | refined bound, diagonal subtraction | — |
-| `targetE_reformulation_insights.md` | five lenses on the cubic-pencil reformulation, all landing on the same one-factor-of-d-short wall | DERIV | Sidon set, moment curve, reformulation lenses | — |
-| `targetE_relative_norm_exact.md` | exact identity: mod-p vanishing of signed sum equals vanishing of relative norm N(α)=α_0²−ηα_1² | THM | relative norm, cyclotomic norm, fold | scratchpad/norm_fold.py |
-| `targetE_resultant_and_fold.md` | resultant dual-count route is the wrong (circular) direction for fixed-p excess; corrects prior over-hope | ↦ SUPERSEDED | resultant route, Kambiré direction | — |
-| `targetE_spikes_are_a_tail.md` | four structural hypotheses for the spike primes all refuted; spikes are a distributional tail | ✗ REFUTED — do not retry | spike primes, structural hypotheses | experiments/targetE_p5857.py |
-| `targetE_stepanov_average_orbit.md` | Stepanov-on-average caps at s^{18/5}: exponent drifts toward k=3 but any fixed power law is capped | DERIV | Stepanov-on-average, large-values exponent | scratchpad/stepanov_avg.py |
-| `targetE_stepanov_ceiling.md` | Stepanov method's ceiling for the conic is exactly s^{2/3}, provably cannot reach O(1) (density-blind) | ✗ REFUTED — do not retry | Stepanov auxiliary polynomial, ceiling | — |
-| `targetE_stickelberger_route.md` | Stickelberger route gives 𝔭-adic valuations but wrong side; excess is a unit, determined by Gauss-sum phases | ✗ REFUTED — do not retry | Stickelberger, Gauss-Jacobi expansion | stick.py |
-| `targetE_tail_law.md` | derived null (birthday) model fails; failure shape identifies a second algebraic-term component | DERIV | tail law, birthday term, algebraic term | experiments/targetE_tail_law.py |
-| `targetE_thm3_check.md` | Makarychev-Vyugin Thm 3 does NOT apply to R_3 (different energy); Thm 2/Corvaja-Zannier is the applicable result | ✗ REFUTED — do not retry | Makarychev-Vyugin, polynomial energy | — |
-| `targetE_w2_to_wn_transfer.md` | w=2→w=Θ(n) transfer via 2-adic fold descent: w=2 is the base case of the whole tower | THM | fold descent, w-transfer | transfer.py |
-| `targetEprime.md` | Target E': two conditions live at different FRI-tower levels, genuinely independent | THM | Target E', FRI tower levels | — |
-
 ### MCA ladder — early scaffolding
 
-46 files, 3 closed.
+48 files, 3 closed.
 
 | file | claim | status | objects | code |
 |---|---|---|---|---|
@@ -912,10 +911,12 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `ROOT/stepanov_cube.md` | Stepanov attack plan on ±1-cube kernel; factorization-aware, 2-power can enter | DERIV | Stepanov attack, level-set kernel | — |
 | `coset_Nt_geometry_primer.md` | primer: sporadic cluster count N_t as coset-weight problem for MDS code D=RS_k+<f_2>; why FRI-only Track B is legitimate | OPEN | N_t, coset weight, MDS code D, Track B | — |
 | `handoff_mca_lean.md` | relays Lean state consolidation (0 sorry/admit/axiom besides compiler-trust), independent cross-check of sign-layer result with regime correction | INDEX | Lean formalization, MCA, Majorization, PowerSumRigidity | Proxigap/Majorization.lean, NewtonBridge, TiltedDecoupling, TwoTierMCA |
+| `prove_G_purity.md` | purity of V° (Katz packaging) gives \|S°\|≤Cp^{5/2} independent of d, closing (G) for d≤p^{1/2+ε} | THM | Theorem G, Katz purity, matching variety | — |
 | `rung_theorem.md` | Rung Theorem: two-word descent identity splitting agreement into even+S-sector, submission-grade | THM | Rung Theorem, S-sector, descent | verify_rung32.py, verify_rung2w.py, verify_rung_curve.py |
 | `s_census_pricing.md` | S-sector deterministic ceiling for polynomial word classes; "priced rung" REFUTED as useless | ✗ REFUTED — do not retry | S-sector, valuation parity, priced rung | — |
 | `target_A3_propagation.md` | Target A3/B3: propagation of seed control from k=w+1 to all k (conditional, not proved) | OPEN | Target A3/B3, propagation, seed control | — |
 | `target_B4_vinogradov_w2.md` | Target B4: w=2 Vinogradov mean value statement on μ_s (not proved, needs B2_assemble+A3) | OPEN | Target B4, Vinogradov mean value | — |
+| `target_B5_gapB.md` | Target B5/Gap B: shape of the lemma from Vinogradov moments to \|Λ\| or N_t (not proved) | OPEN | Target B5, Gap B, coding lemma | — |
 | `theorem_G_tame.md` | Theorem G_tame: (G) uniform in d, self-contained proof | THM | Theorem G_tame, uniform in d | — |
 | `union_tightening_and_z0_emptiness.md` | two bounded results: agreement-level union tightens to O(d0) [THM]; census G_bf(0)=0 is capacity not theorem | THM | agreement-level union, z=0 emptiness | experiments/union_tightening.py, z0_emptiness_probe.py |
 
@@ -1036,7 +1037,7 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `gas_window_vanishing.md` | window gas does not vanish cleanly per-p (case (i) refuted); exact per-p invariant found, bad primes confined to deeply supercritical regime | ✗ REFUTED — do not retry | window gas, per-p invariant, deeply supercritical primes | experiments/gas_window_*.py |
 | `jo_degree_count_route.md` | pursues Jo degree-count route to C1's fold sector; INCONCLUSIVE-AT-SCALE, structurally leaning obstruction | DERIV | degree-count route, C1 fold sector, h-scaling, bad-parameter locus | experiments/jo_h_scaling.py |
 | `r102_handoff.md` | Orchestrator transcription of the outgoing reasoner's final report (task #165), handed off rather than producing a substandard entry after the R87-R102 arc exhausted its context. SETTLED: the raw-vs-canonical discrepancy (six raw classes collapse to exactly two canonical, 416 = 832/2 ordered factor; raw block-shape is NOT an orbit invariant). RETRACTED at the point the measurement refuted it: the Z-basis absence argument. Standing lesson recorded: shape-of-a-representative is not an invariant | INDEX | critical pair types, AGL orbits, canonicalization | — |
-| `rung_as_norm_divisibility.md` | rung reframed as Iwasawa norm-divisibility; exact identity #{p\ | OTHER | THM | — |
+| `rung_as_norm_divisibility.md` | rung reframed as Iwasawa norm-divisibility; exact identity #{p\|N(α)}=2E_v−Cond_v | THM | Iwasawa norm, rung, condensate | experiments/norm_divisibility_bookkeeping.py |
 | `seventh_projection_synthesis.md` | canonical conjecture (µ_excess=0) stated; corrects coordinator's entry-level hypothesis (refuted 0/1046) | DERIV | µ_excess=0, Sinnott, cyclotomic tower | — |
 | `signed_Tg_rung_attack.md` | signed-weight operator attack on Signed Rung Lemma; exact signed spectral functional identity | THM | Signed Rung Lemma, twisted operator | experiments/signed_Tg_rung.py |
 | `signed_layer_R8_identification.md` | proposed identification of signed layer with (R8) odd-frequency sector FAILS (λ trivial on -1) | ✗ REFUTED — do not retry | signed layer, R8 sector, fold fibre | experiments/signed_layer_R8_identification.py |
@@ -1084,7 +1085,7 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 
 ### list size / Lambda_max
 
-22 files, 2 closed.
+21 files, 2 closed.
 
 | file | claim | status | objects | code |
 |---|---|---|---|---|
@@ -1093,7 +1094,6 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 | `degree_capacity_dichotomy.md` | confirms the degree-capacity dichotomy structurally, with corrected scale (method's domain strictly inside KKH strip, not equal to it) | THM | coefficient extraction lemma, KKH strip, degree-capacity dichotomy | experiments/degree_capacity_check.py |
 | `diamond_gruen_2025_2010.md` | Diamond-Gruen ePrint 2025/2010: BCIKS capacity conjecture disproved (abstract-only reading) | ↦ SUPERSEDED | BCIKS capacity conjecture, Diamond-Gruen counterexample, rho->0 | — |
 | `diamond_gruen_verified.md` | Diamond-Gruen read at source: corrects two abstract-only claims (domain-blindness via MDS only, our regime only half-salvaged); our (R) strictly stronger | MEASURED | Diamond-Gruen, MacWilliams blindness, FRI_TRANSFER §5 | — |
-| `domain_and_prime.md` | the structure is exactly "domain + field", coupled by n\ | OTHER | VERIFIED+DERIV | — |
 | `kkh_functional_check.md` | downgrades lambda0_growth.md's "[EXACT]" claim that Lambda_0=2^{(1/2)(1/eta)} reproduces KKH's 2^{Omega(1/eta)} exactly — KKH counts distinct scalars not list codewords, different functionals, agreement is coincidental | ✗ REFUTED — do not retry | Lambda_0,KKH,Kambire,scalars vs codewords | — |
 | `lambda0_growth.md` | derives growth of char-0 max fibre Lambda_0 from exact closed form: bounded O(1) at constant gap, poly<->super-poly threshold exactly gamma~=1/log2(n) | THM | Lambda_0,gamma,poly threshold,KKH | experiments/lambda0_growth.py |
 | `large_w_methods.md` | surveys non-exponential-sum methods at w=Theta(n): 5 of 6 fail, but attempt reveals interior-band max fibre is essentially characteristic-zero (arithmetic programme attacking subdominant fluid) | EMP | Lambda_max(m,w),polynomial method,char-0 fibre | experiments/large_w_fibre_probe.py |
@@ -1152,13 +1152,14 @@ Closed rows are marked in place rather than removed, so the dead ends sit next t
 
 ### Lean formalization
 
-4 files, 0 closed.
+5 files, 0 closed.
 
 | file | claim | status | objects | code |
 |---|---|---|---|---|
 | `lean_Nbar_convention_resolved.md` | resolves [FLAG]: Lean's N_bar in mcaErrorLE_of_lineKernel_main is the SPORADIC (post-split) cluster count, not raw total-agreement codeword count | THM | N_bar,LineKernel,sporAgr,persAgr,Lean | Proxigap/LineDecoding.lean |
 | `lean_scoping_norm_per_rung.md` | scopes Lean formalization of NormPerRung.lean: 3 defs + 7 proof_wanted, 0 sorry, ~2-4 month bridge estimate with one named riskiest gap (totally-split valuation harvest) | ARTIFACT | NormPerRung.lean,mathlib inventory,riskiest gap | Proxigap/NormPerRung.lean |
 | `lean_status.md` | honest Lean status ledger: what carries only standard 3 axioms vs native_decide compiler-trust axioms vs PAPER vs OPEN; tower-induction multiplicative step [REFUTED] by 12/24 primes | INDEX | LEAN tag,PAPER tag,OPEN tag,native_decide,tower induction | — |
+| `open_family_gamma_computation.md` | Recomputes the two Lean-bridge objects of the high-degree line sector on the RIGHT object (the sporadic cluster count Nbar and the live-challenge count \|Gamma\|, NOT the raw total-agreement codeword count) and the RIGHT generator (the descent-note open family, NOT the adv680 near-codeword carve-out indicator), then fits the growth across the n-ladder without the Track-3 over-read. The mandatory scale caveat is load-bearing on every conclusion | MEASURED | Gamma, Nbar, sporAgr, open family | experiments/open_family_gamma.py |
 | `proof_completion_sweep.md` | final consolidation sweep: completes every remaining PROVABLE item as Lean or paper-proof (WickLayer.lean, D_3 tower recurrence, poles {1/8,1/4,1/2}) | THM | WickLayer.lean,D_3 tower recurrence,rung residual split | Proxigap/WickLayer.lean |
 
 ### concurrent work

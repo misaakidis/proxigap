@@ -7492,3 +7492,134 @@ vocabulary.** The parts that can survive are §2 (a group-theoretic
 negative that stands or falls on the subgroup lattice alone) and §3 (a
 falsifiable experiment at composite `n`). R114 should judge those two
 and be ruthless with the rest.
+
+---
+
+## THE BRICK WALL DIRECTION (orchestrator brainstorm, 2026-07-31, feeds R115)
+
+Develops items A–F of `notes/brickwall_thinfilm_scan.md` §4 into five
+moves. The brick-wall literature makes exactly three moves — fix the
+wrong state, fit one universal constant, restrict the domain — and each
+transports to something concrete here. Sources: Liu–Zhao 2001 (read in
+full), Mukohyama–Israel 1998, Zaslavskii 2003 (both raw-PDF-verified).
+NOT adjudicated — R115's job, after R114.
+
+### 1. The Boulware move: annealed = Hartle–Hawking, quenched = Boulware
+
+Mukohyama–Israel's resolution of the brick wall's paradoxes was not a
+new calculation but a STATE CORRECTION: the feared huge near-wall energy
+densities were an artifact of computing in the thermal (Hartle–Hawking)
+state when the physical ground state is Boulware; subtract correctly and
+the on-shell stress is finite. Transport: **the annealed ensemble is our
+thermal state, the quenched instance is our vacuum**, and the measured
+condensation (true count 0 where annealed predicts hundreds — three
+cells, banked) is exactly a wrong-state artifact: the thermal state
+carries a near-horizon atmosphere the vacuum does not have. In this
+vocabulary **harith says the prize crystal has no thermal atmosphere**
+— which is R101's clustering ⟺ vacuum-uniqueness form wearing the
+horizon. Kill-test (a): is this MORE than a renaming of R85/R86's
+ensemble-instance gap? The one candidate for new content: the
+state-subtraction reading predicts the SHAPE of the crash — a
+Boltzmann-suppressed tail `count(B) ∝ Ω(B)·e^{−E(B)/T}` in the banked
+temperature `T(B) = n/ln((n/2−B)/B)`. CAUTION, pre-registered: `T(B)`
+was derived FROM `Ω(B)`, so a Boltzmann fit risks circularity — the
+non-circular version conditions on the MEASURED census classes, not the
+derived ones. If no non-circular version exists, the item is a naming
+and should be banked as such.
+
+### 2. The one-fitted-universal-constant test (the sharpest new item)
+
+The brick wall's epistemic structure: ONE undetermined constant, fitted
+ONCE (`h = T/90`; `α = l_pl√(N/90π)`, "ad hoc but plausible"), then
+UNIVERSAL — independent of the black hole's mass and geometry. That
+universality is the model's entire defense. We hold the mirror image:
+the knife-edge is derived, but **the threshold LOCATION `p_c(n,q,t)` has
+an underived constant** — the R77/R79 threshold-gap material. Transport
+as a falsifiable prediction:
+
+> **Fit the threshold constant at ONE census cell; it must transport to
+> ALL cells with no refit.** If the fitted constant drifts with `(n,q)`,
+> the brick-wall rhyme dies and — more importantly — the threshold
+> constant is not universal, which constrains R77's `v₂(p−1)`
+> hypothesis. If it holds, we get a one-parameter phenomenological law
+> for the threshold across the census: the crystal's `1/90`.
+
+Existing census data may already decide this. Builder item.
+
+### 3. The film decomposition: RESTRICTION, not subtraction
+
+The thin-film move beats R111's dead sieve on exactly the point that
+killed the sieve: it has NO main term. Nothing is subtracted — the
+domain is restricted so the bulk terms (`L³`, the log, `m₀`) are never
+generated. Transport: partition configuration space by
+**`d(c) = min distance from c to the closed-shell family`** (the radial
+coordinate off the horizon). Then:
+
+- **Inner annulus `d < ε`: provably empty.** Small perturbations of
+  crystals die by rigidity (the R15 valuation machinery; defect
+  rigidity at char > q, #14) — this is the code's minimum-distance
+  logic. The inner edge ε is the reach of perturbative rigidity.
+- **Bulk `d > ε + δ`: empty by counting?** — the OPEN piece: no banked
+  result bounds the far region separately. If a far-region union bound
+  closes (the annealed count restricted to far configurations), then
+- **everything undecided lives in the FILM `ε ≤ d ≤ ε + δ`** — and
+  `harith` becomes a statement about a thin annulus around the crystal
+  family, with Liu–Zhao's structural lesson attached: only the
+  COMBINATION `δ/(ε(ε+δ))` was meaningful, position and thickness never
+  separately.
+
+**NEW MEASURABLE, cheap:** the radial profile — histogram the
+sub-threshold census sporadics by `d(c)`. The film hypothesis predicts
+concentration in a thin annulus; the alternative (sporadics spread
+through the bulk) kills item 3 outright. R84's tension must be handled
+honestly here: the near-flip THEOREM bounds low-weight flips by
+`poly(n)·p^{−c}` (suppression) while the MEASUREMENT found near-flips
+typical among critical pairs — whichever way R115 resolves that, the
+radial profile measurement subsumes both as the `d`-histogram's two
+ends.
+
+### 4. Two places = two films (item F, minimal claim)
+
+Schwarzschild–de Sitter: two horizons at different temperatures, no
+global equilibrium, yet each film is locally equilibrium and the
+entropies ADD (`S = ¼A_c + ¼A_h`). Ours: the banked two-transition-types
+result — the zero-width shell transition and the banded ε transition,
+matching the two places (identity vs limit). Minimal transportable
+claim, posed as a question: is any banked deficit/entropy bookkeeping
+ADDITIVE across the two places, with each place separately
+"equilibrium"? If R76's halves bookkeeping already contains this,
+it is a lens on a banked fact; bank as lens and stop.
+
+### 5. The brick-wall thickness is MEASURABLE here (items 2+5 join)
+
+Their divergence: state density blows up at the horizon; the wall at
+altitude `h` keeps it finite; `h` is fitted. Our radial coordinate near
+the wall: `p − p_c`. The annealed count blows up as `p → p_c` from
+above (in the appropriate normalization), but the TRUE count dies
+EARLY — the measured crash brackets (three cells, banked, n-trend
+confounded). So define:
+
+> **`h_crystal(n,q)` = the gap between where the annealed count would
+> still be large and where the true count hits zero** — i.e. the crash
+> bracket, read as the crystal's brick-wall altitude.
+
+This makes #139's continuation a measurement OF `h_crystal`, and item
+2's universality question becomes: is `h_crystal` one constant across
+cells (their `1/90`) or does it drift (no brick wall, just finite-size
+noise)? The confounded n-trend (R112) is exactly the obstruction to
+answering this today — so the laptop-scale #139 protocol should be
+DESIGNED to deconfound `h_crystal(n)` specifically: matched `t/n`,
+matched seed counts, `p`-window bracketing the crash at each `n`.
+
+### 6. What CANNOT transport (pre-registered fences, from the notes)
+
+The divergence disanalogy stands: their cutoff regulates a genuine
+infinity; our count is finite everywhere (R110 finite scales, R109
+cost-not-pathology) — item 5 above deliberately uses only the
+FINITE-side shadow (early death of the true count), never an actual
+divergence. The tuning direction stands: transporting their FIT of the
+cutoff to the KNOWN answer would be circular for the band itself (the
+knife-edge is derived); items 2/5 apply the fit logic only to the
+UNDERIVED threshold constant, where fitting is honest because the
+answer is not known. And Zaslavskii's trace-integral observable is
+blind here (totals never split) — no item above uses it.
