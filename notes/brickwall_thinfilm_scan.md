@@ -1,0 +1,121 @@
+# Brick wall / thin film near the horizon — deep-read note
+
+Liu & Zhao, "The entropy calculated via brick-wall method comes from a
+thin film near the event horizon", Int. J. Mod. Phys. A **16**(23)
+(2001) 3793–3803 (received 11 Dec 2000). User-supplied PDF, read in
+full by the ORCHESTRATOR (not a scanner report — I read all 11 pages
+directly, so quotes below are first-hand). Feeds R113. Not banked.
+
+The user's framing: *"the same phenomenon in black holes is called
+brick-wall"* — and the paper's own title asserts exactly that
+identification, which is why this note sits beside
+`notes/crystalfilm_scan.md`.
+
+## 1. The original brick wall ('t Hooft 1985, ref. 6 in the paper)
+
+- SETUP. Schwarzschild, `ds² = −(1−2M/r)dt² + (1−2M/r)^{-1}dr² + …`,
+  horizon `r = 2M`, `T = 1/β = 1/(8πM)`. Scalar field, WKB:
+  `k_r² = [(1−2M/r)^{-1}E² − (m₀² + l(l+1)/r²)](1−2M/r)^{-1}`.
+- The free energy `βF = Σ_E ln(1−e^{−βE})` → `−β∫Γ(E)/(e^{βE}−1) dE`
+  with `Γ(E)` the state count, via the semiclassical rule
+  `Γ(E) = ∫(2l+1)dl (1/π)∫k_r dr`.
+- **THE DIVERGENCE AND THE CUTOFF (exact):** *"due to the divergence of
+  state density near the horizon, one must assume that the wave
+  functions should have a cutoff distance `h` from the horizon. In the
+  meantime, we need an infrared cutoff `L`."* Integration region
+  `r_h + h ≤ r ≤ L`, `L ≫ r_h`. So: **TWO cutoffs, UV (`h`, the brick
+  wall) and IR (`L`).**
+- Result (their eq. 14), keeping leading terms `h^{-1}`, `L³`, log:
+  `F = −(2π³/45β⁴)(16M⁴h^{-1} + (1/3)L³ + 32M³ ln(L/h))`.
+- **THE THREE TERMS AND THE HAND-WORK (exact):** *"the first term is
+  the only one that is proportional to the area of black hole horizon,
+  and the following two terms must be abandoned. The second term
+  including `L³` was explained as a contribution of the vacuum
+  surrounding the black hole, and the last term was simply neglected."*
+- **THE TUNING (their eq. 15):** `S = β²∂F/∂β = (1/4)·A_h/(90βh)`, so
+  `S = (1/4)A_h` **iff** `h = T/90 = 1/(90β)`. The Bekenstein–Hawking
+  value is obtained **by choosing the cutoff**, not by deriving it.
+- Also forced: the **little-mass approximation** `m₀ = 0`, needed only
+  to separate the `E` and `r` integrations.
+
+## 2. The improvement: a THIN FILM, not a half-space
+
+- **THE MOVE (exact):** *"Now that the density of quantum states near
+  the black hole horizon is divergent, why do we not think of only an
+  infinitesimal thin layer near the horizon so that the sum of states
+  in the thin layer may be definite. One can take that the free energy
+  of a black hole is contributed only by the thin layer."*
+- Integration region becomes `r_h + ε ≤ r ≤ r_h + ε + δ`: **`ε` = the
+  film's distance from the horizon, `δ` = its thickness.** Both
+  infinitesimal.
+- Result (eq. 17): `F = −(32π³M⁴/45β⁴)·δ/(ε(ε+δ))`, and (eq. 18)
+  `S = (1/4)·(A_h/90β)·δ/(ε(ε+δ))`, giving `S = (1/4)A_h` **iff**
+  `δ/(ε(ε+δ)) = 90β = 90/T`.
+- **WHAT THE RESTRICTION BUYS (all three drawbacks, exact):** the `m₀²`
+  term *"disappears naturally because of the thin film model … in
+  contrast to the original brick-wall method where `m₀ = 0` is
+  arbitrary"*; and *"The term including `L³` and the logarithm term do
+  not appear now."* I.e. **the unwanted terms are never generated
+  rather than subtracted** — the improvement is a RESTRICTION OF THE
+  DOMAIN OF INTEGRATION, not a cancellation.
+- Structural point worth keeping: only the **combination**
+  `δ/(ε(ε+δ))` appears — position and thickness are not separately
+  meaningful, one tuned combination is.
+- **THE MOTIVE (exact):** *"the fundamental problem is why the entropy
+  of scalar field or Dirac field surrounding a black hole is the
+  entropy of the black hole itself … The entropy calculation of a black
+  hole should be only related to its horizon."* The film localizes the
+  entropy AT the horizon.
+
+## 3. Schwarzschild–de Sitter: the payoff case
+
+- Two horizons (`r_h` black hole, `r_c` cosmic) from the cubic
+  `1 − 2M/r − Λr²/3 = 0` (`9M²Λ < 1`), with **different surface
+  gravities hence different temperatures** — so the total system is in
+  **thermal NON-equilibrium** and *"it is impossible to calculate the
+  entropy of this space–time via the original brick-wall method"*
+  (which is built on equilibrium thermodynamics).
+- The thin-film method still works because **each film is locally
+  equilibrium**: *"Although the total system is thermal nonequilibrium,
+  the thin film can be taken as a thermal equilibrium system."*
+- Two films, two tunings (eq. 30): `δ_c/(ε_c(ε_c+δ_c)) = 90/T_c` and
+  `δ_h/(ε_h(ε_h+δ_h)) = 90/T_h`, giving `S = (1/4)A_c + (1/4)A_h`.
+
+## 4. Reading notes for R113 (candidates, NOT adjudicated)
+
+- **A. The band as the film.** Their claim "all the entropy comes from
+  a thin shell, not the bulk" is our holographic reading (R93) in its
+  physics home. Test: is our band a *shell of the object* or a *probe
+  of the observer*? R109 says the latter — a possible type mismatch.
+- **B. The tuning rhyme, and its poison.** `h = T/90` (or the `δ,ε`
+  combination) is an arbitrary parameter FIXED BY MATCHING to the known
+  answer `A/4`. Our knife-edge `q·log₂p = n` is by contrast **derived**
+  (capacity), not fitted. So the rhyme is real but the ANALOGY RUNS
+  THE WRONG WAY: transporting the brick-wall move to us would be
+  circular (choose the band to give the known count). Sharpest
+  kill-test of the batch — and if it holds, the honest product is a
+  CONTRAST, not an identification.
+- **C. Restriction vs subtraction — the one live idea.** R111 killed
+  the sieve because its main term could be neither exact nor cheap.
+  The thin-film move is NOT inclusion–exclusion: it **shrinks the
+  domain so the unwanted terms never arise** (`L³` and the log simply
+  never appear). Does a domain-restriction analogue exist for the
+  count — a sub-region of configuration space provably carrying the
+  whole answer? Note the trap: their restriction is justified *by the
+  divergence*, and ours has none (item D).
+- **D. THE STRUCTURAL DISANALOGY.** Their cutoff regulates a genuine
+  DIVERGENCE (state density blows up at the horizon). R110 banked
+  **finitely many scales** (fold filtration closes at `v = log₂n`) and
+  R109 banked that our obstruction is **cost, not pathology**. A finite
+  but unaffordable count is not a divergence. If the brick-wall
+  mechanism *requires* a divergence to regulate, the frame is VOCAB.
+- **E. The convention-defined-transition pattern (third instance).**
+  R107 banked the offset yield point as *"arbitrarily defined"*; here
+  the cutoff is fitted; ours (`ε_c`) had two convention values. Three
+  independent literatures where the transition parameter is a
+  CONVENTION — and ours is the one with a derived alternative.
+- **F. Two horizons, two temperatures, one nonequilibrium system.**
+  Local-equilibrium films where no global equilibrium exists. Possible
+  contact with the R103.4 bimodality (two branches in the transition
+  band) and with R105's no-symbol/configuration-dependence finding —
+  or a pun. Adjudicate, do not assume.
