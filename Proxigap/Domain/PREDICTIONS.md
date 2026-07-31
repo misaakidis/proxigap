@@ -3330,3 +3330,43 @@ PRICED); ER=EPR a **tautology in-model**. **Prediction: the user's `log₂(orbit
 R63's mouth count in LOG UNITS — a units change on a banked object, not a new object — so R127's
 honest product is the MASS SPECTRUM (the distribution of `Λ_max` over syndromes), and the
 lens-not-fourth-member counting law should fire.** Status: REGISTERED.
+
+---
+
+## R123 (task #186, fermions disassembled, 2026-07-31) — three confirmations, one theorem, one refuted prediction
+
+**HALF-SPIN IS PRESENT AND EXACT, IN ONE LINE:** `χ_m(x+n/2) = (−1)^m χ_m(x)`, machine-checked for
+all characters and all points at `n = 8, 16, 32`. The σ-odd sector is **projective on the base,
+linear only on the cover**. **Prediction: the three-fold statement — double cover YES, spin structure
+on a manifold NO, chirality NOT DEFINABLE — must be quoted whole, or any single piece will read as
+contradicting another. Expect this to be the most-misquoted result in the corpus.** Status: CONFIRMED.
+
+**NEWTON IS ALWAYS VALID HERE — a one-line theorem the section did not expect.** `p ≡ 1 mod n` gives
+`p > n`; disjointness gives `2t ≤ n`; hence `p > n ≥ 2t > t` in **every** admissible instance.
+**Prediction: no `(G,R,H)` fence is needed for symmetric-function arguments — the bound comes from
+admissibility plus disjointness, not from the 2-power hypothesis. Other "char large enough" worries
+in this programme will dissolve the same way.** Status: THEOREM (new).
+
+**THE BOSON–FERMION THREAD'S ONE GENUINE PREDICTION IS REFUTED, INFORMATIVELY.** At `q = t−1` the
+stable collisions are **exactly the block pairs**, count `C(n/t, 2)` — measured `1, 6, 1, 28` at
+`(8,4), (16,4), (16,8), (32,4)`, matching `C(2,2), C(4,2), C(2,2), C(8,2)`, witnesses being cosets of
+the order-`t` subgroup. **No `t=8` vs `t=4` asymmetry.** **Prediction: the correspondence re-derives
+the EASY DIRECTION and nothing else — and this is the general shape to expect from
+symmetric-function reformulations, since the band constraints already ARE power sums. A
+reformulation that renames the hypothesis will re-derive whatever the hypothesis already
+constructs.** Status: REFUTED (postdiction), LENS (framing).
+
+**AND THE SMALL-`p` EXCESS IS THE BANKED ACCIDENTAL-PAIR PHENOMENON** (126 at `p=17` → 6 from `p=97`,
+stable). **Prediction: any count that decays with `p` toward a stable floor is separating accidental
+from forced pairs; the floor is the structural answer and the excess is noise.** Status: CONSISTENT
+with R114.
+
+**DETERMINANTAL POSITIVITY IS NOT DEFINABLE — one line, and it retires R121's forward flag.**
+Positivity of minors needs an **order**; R89 banked none. **Prediction: "is our X positive?" questions
+will keep resolving as "positive is not a predicate here" — the same shape as chirality (R121). Check
+for the ordered-field precondition before investigating any positivity property.** Status: KILLED,
+flag discharged negative.
+
+**ONE TEST LEFT OPEN HONESTLY** (tau-function totals) and **one scope note** (`#46`'s own statement
+was not re-read). **Prediction: recording these costs two lines and prevents a fabricated
+adjudication.** Status: OPEN + SCOPED.

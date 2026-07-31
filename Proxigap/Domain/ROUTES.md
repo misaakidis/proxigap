@@ -29603,3 +29603,213 @@ points); macroscopic matter has five native accounts and one exact stopping line
 matter and no interactions**, because a force is `dp/dt` and R101 makes disjoint balls factorize
 exactly; and *interacting crystals* is **empty by theorem**, which turns out to be **the same missing
 structure** that removed power-law correlators in R116 — one absence, two phenomena.
+
+---
+
+## R123 (task #186, fermions disassembled) — half-spin and exclusion **confirmed exactly**; Newton is **always** valid here (a one-line theorem: `p > n ≥ 2t`); but the boson–fermion thread's one registered prediction **fails and fails informatively** — at `q = t−1` the surviving collisions are, at every large enough prime, **exactly the `C(n/t, 2)` block pairs**, i.e. the correspondence reproduces the **easy direction and nothing else**. Determinantal positivity is **not definable** (no order) (2026-07-31)
+
+*Adjudicates DEEP §"FERMIONS DISASSEMBLED" (`ad3cb12`). Precondition test first, as policy.
+Phenomena-first format. Measurements in `experiments/r123_bosferm.py` and `r123c.py`, exact modular
+arithmetic. R122 carried only the banked statistics negative and explicitly deferred the disassembly
+here; that deferral is now discharged. **One honest scope note: `#46`'s own statement was not re-read
+this round, so what follows reports the measurement and its consequence for the DEEP section's
+prediction, not an adjudication of `#46` itself.***
+
+### R123.0 Verdicts
+
+```text
+   ITEM 1  HALF-SPIN IS PRESENT AND THE COMPUTATION IS EXACT -- CONFIRMED, and it is one line.
+   [CONF]   chi_m(x + n/2) = chi_m(x) * omega^{m n/2} = (-1)^m chi_m(x).  Machine-checked for
+   [EXACT]  ALL characters and ALL points at n = 8, 16, 32: TRUE without exception.  So a full
+            turn of the BASE Z/(n/2) multiplies an odd character by -1 and a double turn by +1 --
+            the sigma-odd sector consists of PROJECTIVE representations of the base, linear only
+            on the cover.  That is the mechanism of spin-1/2, computed rather than analogized,
+            and R104 had already banked the vocabulary half (odd rows = half-integer NS modes).
+            THE SECTION'S COROLLARY ALSO STANDS: R15.3's forced divisibility sits on the odd
+            rows, so HARITH'S BINDING CONSTRAINT LIVES IN THE SECTOR THAT EXISTS ONLY ON THE
+            DOUBLE COVER
+   ITEM 1b AND THE FENCE THAT MUST TRAVEL WITH IT, from R117 and R121, is now three-fold
+   [FENCE]  consistent: we have a DOUBLE COVER, not a spin structure on a Riemannian manifold
+            (R117); CHIRALITY is not definable, the fold Z/2 being a PARITY (R121); and
+            half-spin IS present as projectivity on that cover (here).  The three are compatible
+            and must be quoted together, because any one alone reads as contradicting another
+   ITEM 2  PAULI EXCLUSION IS PRESENT -- CONFIRMED, and it is the program's load-bearing
+   [CONF]   arithmetic fact rather than a new observation: 0/1 integrality IS hard-core
+            occupancy, each site occupied at most once.  Nothing to bank beyond the naming, and
+            the naming is honest because the crystal does it anyway
+   ITEM 3  FERMI STATISTICS ABSENT, AND CONSISTENTLY SO -- CONFIRMED, with the section's own
+   [CONF]   explanation accepted: the spin-statistics theorem's hypotheses are LORENTZ
+            INVARIANCE, LOCALITY and DYNAMICS, which are precisely three banked absences, so
+            half-spin-without-statistics is what a kinematic theory BELOW THE THEOREM'S FLOOR is
+            permitted to be.  This is the correct form of R122's item (d) and supersedes the
+            folk memory: the negative is about STATISTICS, and only statistics
+   ITEM 4a NEWTON EXACTNESS: THE WORRY IS UNFOUNDED, BY A ONE-LINE THEOREM.  The section
+   [THM]    pre-registered "Newton needs char large -- check p > t and fence general (G,R,H)".
+            THEOREM: admissibility forces p = 1 mod n, hence p >= n + 1 > n; disjointness of a
+            pair forces 2t <= n.  THEREFORE p > n >= 2t > t, ALWAYS.  char p > t holds in every
+            admissible instance, so NEWTON'S IDENTITIES ARE ALWAYS VALID HERE and the
+            power-sum-to-elementary-symmetric conversion is exact at the prize and at every
+            census cell.  Checked at (16,8,17), (16,4,17), (32,8,449), (64,4,1000193) and the
+            prize.  THE GENERAL (G,R,H) FENCE IS THEREFORE NOT NEEDED FOR THIS ITEM: the bound
+            follows from admissibility plus disjointness, not from the 2-power hypothesis
+   ITEM 4b THE CORRESPONDENCE IS EXACT AND IT RESTATES HARITH IN ITS OWN DEFINITION.  With
+   [LENS]   Newton valid, the first q power sums determine e_1..e_q, and e_1..e_t determine the
+            SET (the monic polynomial has the e_k as coefficients).  So harith becomes "the
+            first q of t elementary symmetric functions determine the t-set" -- the TRUNCATION-
+            INJECTIVITY question.  BUT THE BAND CONSTRAINTS WERE ALREADY POWER SUMS BY
+            DEFINITION (psum_block_eq_zero is literally a power-sum condition), so the
+            correspondence renames the hypothesis rather than supplying machinery.  LENS
+   ITEM 4c THE ONE REGISTERED GENUINE PREDICTION FAILS, AND FAILS INFORMATIVELY -- the round's
+   [REF]    result.  The section asked whether truncation-loss location postdicts #46's puzzle
+   [EXACT]  (q = t-1 behaving differently at t = 8 and t = 4).  MEASURED EXACTLY, counting pairs
+            of t-sets with equal e_1..e_{t-1} but DIFFERENT e_t -- i.e. monic polynomials
+            differing only in the constant term:
+
+              cell            p = 17   p = 97   p = 113   p = 193   p = 449   stable value
+              n=8,  t=4          1        1        1         1         1        1  = C(2,2)
+              n=16, t=4        126        6        6         6         6        6  = C(4,2)
+              n=16, t=8          1        1        1         1         1        1  = C(2,2)
+              n=32, t=4          -       396       -         60        28       28 = C(8,2)
+
+            EVERY STABLE COLLISION IS A BLOCK PAIR.  The witnesses are cosets of the subgroup of
+            order t: (0,4,8,12) vs (1,5,9,13) at n=16,t=4; (0,2,4,...,14) vs (1,3,...,15) at
+            n=16,t=8; (0,8,16,24) vs (1,9,17,25) at n=32,t=4 -- and the stable COUNT is exactly
+            C(n/t, 2), the number of pairs of distinct cosets, at all four cells.  SO THERE IS
+            NO t=8-VERSUS-t=4 ASYMMETRY: at q = t-1 the sporadics die at BOTH, and what survives
+            at both is the FORCED family that psum_block_eq_zero constructs.  THE POSTDICTION IS
+            REFUTED, and what the correspondence actually produces is A RE-DERIVATION OF THE
+            EASY DIRECTION.  The small-p excess (126 at p=17 collapsing to 6) is the banked
+            accidental-pair phenomenon, not structure -- R114 recorded the same at composite n
+   ITEM 4d DETERMINANTAL POSITIVITY IS NOT DEFINABLE HERE, which closes the section's third
+   [KILL]   kill-test in one line AND retires R121's forward flag.  Positivity of minors -- the
+            positive-Grassmannian / amplituhedron property R121 flagged as a possible CONIC-side
+            object -- requires AN ORDER ON THE FIELD, and R89 banked NO ORDER (F_p is not an
+            ordered field; R91/R95 say the same three ways).  So the question is not whether our
+            determinants are positive but that POSITIVE IS NOT A PREDICATE HERE.  Same shape as
+            R121's chirality finding: not absent on inspection, undefined.  R121's forward flag
+            to this round is discharged NEGATIVE
+   ITEM 4e THE TAU-FUNCTION HALF IS UNTESTED AND IS LEFT OPEN HONESTLY.  The section's
+   [OPEN]   lens-vs-tool test asked whether tau-function identities plausibly conserve TOTALS
+            (R97/R98) and so are blind.  That was NOT tested here -- it needs the identities
+            written out, which this round did not do -- and it is recorded as unclosed rather
+            than asserted.  Note however that items 4b and 4c already settle the practical
+            question: the correspondence renames the hypothesis and re-derives the easy
+            direction, so a tool would have to come from the tau-function side alone
+   PHENOM  PHENOMENON -- HALF-INTEGER SPIN.  CRYSTAL-NATIVE, EXACT, AND SIMPLER THAN THE
+   [NATIVE] IMPORT: no Lorentz group, no SU(2), no manifold -- just omega^{m n/2} = (-1)^m on a
+            finite cyclic group.  The double cover IS the fold (R104), so the finite avatar of
+            SO(3) -> SU(2) is an object the crystal already has
+   PHENOM  PHENOMENON -- EXCLUSION.  CRYSTAL-NATIVE AND TRIVIAL: 0/1 integrality.  Worth
+   [NATIVE] recording precisely because it is trivial here and deep there -- exclusion needs
+            antisymmetrization in the quantum setting and needs nothing at all in ours
+   PHENOM  PHENOMENON -- FERMI STATISTICS.  ABSENT, MISSING STRUCTURE NAMED THREE TIMES OVER:
+   [ABSENT] Lorentz invariance, locality, dynamics -- the spin-statistics theorem's own
+            hypotheses.  This is the cleanest absent-problems entry the session has produced,
+            because the missing structures are named BY THE THEOREM THAT WOULD OTHERWISE FORCE
+            THE PHENOMENON
+   BIT-GAIN      0.0000
+```
+
+### R123.1 The finding, and its fences
+
+**Three of the four parts confirm, and the fourth fails on its own registered test — which is the
+round's product.** Half-spin is present and the computation is exactly one line:
+`χ_m(x + n/2) = χ_m(x)·ω^{mn/2} = (−1)^m χ_m(x)`, machine-checked for every character and every point
+at `n = 8, 16, 32` without exception. A full turn of the base `ℤ/(n/2)` multiplies an odd character by
+`−1` and a double turn by `+1`, so the `σ`-odd sector consists of **projective representations of the
+base, linear only on the cover** — the mechanism of spin-`½`, computed rather than analogized. The
+section's corollary stands with it: R15.3's forced divisibility sits on the odd rows, so **`harith`'s
+binding constraint lives in the sector that exists only on the double cover.**
+
+**The fence that must travel with that is now three-fold and mutually consistent**, and it should be
+quoted whole because any single piece reads as contradicting the others: we have a **double cover**,
+not a spin structure on a Riemannian manifold (R117); **chirality is not definable**, the fold's `ℤ/2`
+being a parity (R121); and **half-spin is present** as projectivity on that cover (here). Pauli
+exclusion is present and trivial — `0/1` integrality *is* hard-core occupancy — and Fermi statistics
+are absent for the reason the section gives, which R123 accepts: the spin-statistics theorem's
+hypotheses are **Lorentz invariance, locality and dynamics**, three banked absences, so
+half-spin-without-statistics is exactly what a kinematic theory below the theorem's floor is permitted
+to be.
+
+**The Newton worry dissolves into a one-line theorem, and it is stronger than the section hoped.**
+The section pre-registered "check `p > t` and fence general `(G,R,H)`". Admissibility forces
+`p ≡ 1 mod n`, hence `p ≥ n+1 > n`; disjointness of a pair forces `2t ≤ n`. Therefore
+**`p > n ≥ 2t > t`, always** — so `char p > t` in *every* admissible instance, the power-sum-to-
+elementary-symmetric conversion is exact at the prize and at every census cell, and **the general
+`(G,R,H)` fence is not needed for this item**, because the bound comes from admissibility plus
+disjointness rather than from the 2-power hypothesis.
+
+**But the correspondence's one registered genuine prediction fails, and how it fails is the finding.**
+With Newton valid, `harith` becomes *"the first `q` of `t` elementary symmetric functions determine the
+`t`-set"* — which is a restatement, since the band constraints were power sums by definition. The
+section's escape from mere restatement was a postdiction: that truncation-loss location would explain
+`#46`'s `q = t−1` puzzle. Measured exactly — counting pairs of `t`-sets whose monic polynomials differ
+**only in the constant term** — the answer is clean and negative. At every cell and every large enough
+prime, **the surviving collisions are exactly the block pairs**: witnesses are cosets of the subgroup of
+order `t` (`(0,4,8,12)` vs `(1,5,9,13)`; evens vs odds; `(0,8,16,24)` vs `(1,9,17,25)`), and the stable
+count is exactly **`C(n/t, 2)`** — `1, 6, 1, 28` at the four cells, matching `C(2,2), C(4,2), C(2,2),
+C(8,2)`. **There is no `t=8`-versus-`t=4` asymmetry**: at `q = t−1` the sporadics die at both, and what
+survives at both is the forced family `psum_block_eq_zero` constructs. So the boson–fermion
+correspondence, tested on its own prediction, **re-derives the easy direction and nothing else** — which
+is precisely what a lens does. The small-`p` excess (126 at `p = 17` collapsing to 6 by `p = 97` and
+staying) is the banked accidental-pair phenomenon, the same one R114 recorded at composite `n`, not
+structure.
+
+**One kill-test closes in a line and retires a forward flag.** Determinantal **positivity** — the
+positive-Grassmannian property R121 flagged forward as a possible conic-side object — requires **an
+order on the field**, and R89 banked **no order**. So the question is not whether our determinants are
+positive: **"positive" is not a predicate here.** Same shape as R121's chirality finding — undefined
+rather than absent — and R121's flag to this round is discharged negative. **One kill-test is left open
+honestly:** whether tau-function identities conserve totals and are therefore blind was *not* tested,
+because it needs the identities written out, and it is recorded as unclosed rather than asserted —
+though items 4b and 4c already settle the practical question, since a tool would now have to come from
+the tau-function side alone.
+
+### R123.2 What changed
+
+```text
+   CONFIRMED     HALF-SPIN PRESENT AND EXACT: chi_m(x+n/2) = (-1)^m chi_m(x), machine-checked
+   [EXACT]       for ALL characters and ALL points at n = 8, 16, 32.  The sigma-odd sector is
+                 PROJECTIVE on the base, linear on the cover -- spin-1/2's mechanism, computed.
+                 Corollary stands: harith's binding constraint (R15.3) lives in the
+                 cover-only sector
+   FENCED        THE THREE-FOLD CONSISTENT STATEMENT, to be quoted whole: DOUBLE COVER yes
+                 (here), SPIN STRUCTURE ON A MANIFOLD no (R117), CHIRALITY not definable (R121)
+   CONFIRMED     EXCLUSION PRESENT (0/1 integrality = hard-core occupancy); FERMI STATISTICS
+                 ABSENT, with the missing structures named BY THE SPIN-STATISTICS THEOREM
+                 ITSELF -- Lorentz, locality, dynamics.  The cleanest absent-problems entry yet
+   THEOREM       NEWTON IS ALWAYS VALID HERE: p = 1 mod n gives p > n, disjointness gives
+   [NEW]         2t <= n, hence p > n >= 2t > t in EVERY admissible instance.  The
+                 pre-registered "check p > t and fence general (G,R,H)" resolves with NO FENCE
+                 NEEDED -- the bound is from admissibility plus disjointness, not from 2-powers
+   LENS          THE CORRESPONDENCE RESTATES HARITH IN ITS OWN DEFINITION (band constraints were
+                 power sums by definition; harith becomes truncation-injectivity of e_1..e_q).
+                 Renames the hypothesis, supplies no machinery
+   REFUTED       THE ONE REGISTERED GENUINE PREDICTION.  At q = t-1 the stable collisions are
+   [EXACT]       EXACTLY THE BLOCK PAIRS, count C(n/t, 2) -- measured 1, 6, 1, 28 at (8,4),
+                 (16,4), (16,8), (32,4), matching C(2,2), C(4,2), C(2,2), C(8,2), with witnesses
+                 that are cosets of the order-t subgroup.  NO t=8-vs-t=4 ASYMMETRY; sporadics
+                 die at both.  THE CORRESPONDENCE RE-DERIVES THE EASY DIRECTION AND NOTHING
+                 ELSE.  Small-p excess (126 -> 6) is the banked accidental-pair phenomenon
+   KILLED        DETERMINANTAL POSITIVITY IS NOT DEFINABLE -- positivity of minors needs an
+   [1 LINE]      ORDER and R89 banked none.  Not absent on inspection: UNDEFINED.  R121's
+                 forward flag (amplituhedron / positive Grassmannian) is DISCHARGED NEGATIVE
+   OPEN          The tau-function lens-vs-tool test was NOT run (it needs the identities written
+                 out) and is recorded as unclosed, not asserted
+   SCOPE         #46's own statement was NOT re-read this round; what is reported is the
+                 measurement and its consequence for the DEEP section's prediction, not an
+                 adjudication of #46
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** Three of the four disassembled properties confirm exactly —
+**half-spin is present** and computed in one line (`χ_m(x+n/2) = (−1)^m χ_m(x)`, machine-checked for
+every character and point, the `σ`-odd sector being projective on the base and linear only on the
+cover), **exclusion is present and trivial** (`0/1` integrality), and **Fermi statistics are absent**
+with the missing structures named by the spin-statistics theorem's own hypotheses. The fourth, the
+boson–fermion thread, gains a one-line theorem it did not expect (**Newton is always valid here**,
+since `p > n ≥ 2t > t` in every admissible instance) and then **fails its own registered prediction**:
+at `q = t−1` the surviving collisions are, at every large enough prime, exactly the `C(n/t, 2)` block
+pairs at *both* `t = 4` and `t = 8`, so there is no asymmetry to postdict and the correspondence
+**re-derives the easy direction and nothing else** — while determinantal positivity closes in a line,
+because "positive" is not a predicate over a field with no order.
