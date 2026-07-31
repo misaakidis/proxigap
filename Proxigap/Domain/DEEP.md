@@ -7729,3 +7729,133 @@ centre, here restated as the universal form.
    forced quantitative output). The thesis survives ONLY as a
    statement about the (G,R,H) type and its instances. Any drift into
    "and therefore our sky" must be cut on sight.
+
+---
+
+## FERMIONS DISASSEMBLED: HALF-SPIN WITHOUT STATISTICS (orchestrator brainstorm, 2026-07-31, feeds R123)
+
+User prompt: *"think how fermions fit in our model, particularly their
+half spin."* The banked negative (NO fermionic sector, three levels,
+R108 C5) is a statement about STATISTICS. But "fermion" bundles three
+logically distinct properties, and the crystal takes a definite,
+different stance on each. Disassembling the bundle turns one negative
+into one exact positive, one exact positive, one standing negative, and
+one genuinely new thread. NOT adjudicated — R123's job.
+
+### 1. Half-SPIN: present, exact, and mostly already banked
+
+Half-integer spin's mechanism is not statistics — it is THE DOUBLE
+COVER: spin-½ objects are projective representations of the rotation
+group that linearize only on its double cover (SO(3)→SU(2)). We own a
+canonical double cover: the fold `π: ℤ/n → ℤ/(n/2)` (R104: "the cover
+IS the fold").
+
+Take the base's rotation group `ℤ/(n/2)` and ask which characters of
+the total space descend. For `χ_m` on `ℤ/n`: translating by one full
+base-rotation (`n/2` steps upstairs) multiplies by
+`ω^{m·n/2} = (−1)^m`. So:
+
+- **even `m`: descends** — a genuine (integer-spin) representation of
+  the base;
+- **odd `m`: picks up `−1` per full base rotation** — a PROJECTIVE
+  representation of `ℤ/(n/2)`, linear only on the cover. A 2π rotation
+  gives `−1`; 4π gives `+1`.
+
+**The σ-odd sector IS the crystal's spinor sector**, in the precise
+representation-theoretic sense — the finite avatar of "spinors are
+projective reps of SO(3), linear reps of SU(2)." R104 banked the
+vocabulary half of this (odd characters = half-integer NS modes,
+antiperiodic sector); the sharpening here is the mechanism-level
+statement: **the −1 per 2π is literally computed, not analogized**, and
+it is Lean-shaped (`χ_m(x + n/2) = (−1)^m χ_m(x)` is one line). The
+same index-2 structure as the program's other halves — the
+representation-theoretic face of the fold, not a new half (R76 fence:
+do not mint).
+
+**Corollary already banked in different words:** the R15.3 divisibility
+constraint sits at the odd modes (R104) — i.e. **harith's binding
+constraint is SPINORIAL: it lives in the sector that only exists on the
+double cover.** The objects are not spinors; the constraint is.
+
+### 2. Pauli EXCLUSION: present — it is the integrality
+
+Occupation numbers in `{0,1}` — each site at most once — is the
+crystal's 0/1 integrality itself. The exclusion-principle PHENOMENOLOGY
+(hard-core occupancy) is not merely present, it is THE load-bearing
+arithmetic fact of the whole program (R110: integrality is pointwise;
+R94's floor; the phases pinned). Hard-core ≠ fermionic — in the absence
+of exchange dynamics the sign that separates hard-core bosons from
+fermions has nowhere to live — but the OCCUPANCY half of "fermion" is
+exactly our integrality.
+
+### 3. Fermi STATISTICS: absent, and CONSISTENTLY absent
+
+The banked negative stands untouched: no antisymmetric exchange sector,
+the fold ℤ/2 is a parity, purely bosonic excitation spectrum (R50,
+R105, R108 C5). The new observation is that this is CONSISTENT with §1
+rather than in tension with it: **the spin-statistics theorem's
+hypotheses are precisely the banked absences.** Spin-statistics needs
+Lorentz invariance + locality/microcausality + dynamics (Wightman
+setting, R101's scan); we have none of the three (no symbol R105, no
+metric, no dynamics R107). So "half-spin objects without Fermi
+statistics" is not a paradox here — it is what a kinematic theory below
+the spin-statistics theorem's floor is ALLOWED to be. The crystal
+separates two things physics usually welds together, because the
+welding torch (Lorentzian dynamics) is exactly what it lacks.
+
+### 4. THE NEW THREAD: fermions as the DUAL BASIS — the boson–fermion
+### correspondence, truncated
+
+Where fermions genuinely live in our mathematics is neither the
+excitation spectrum nor the statistics — it is the DESCRIPTION DUALITY:
+
+- A configuration (t-subset `A`) is, verbatim, a **Slater determinant**:
+  its Vandermonde `∏_{i<j}(a_i − a_j)` is the determinant of the
+  orbital matrix `(a_i^k)` — the free-fermion wavefunction of orbitals
+  `x^k`. Sets (not multisets) = antisymmetrized occupation. Our
+  counting machinery is DETERMINANTAL through and through: resultants,
+  Vandermondes, the sepRes object.
+- The band constraints are **power sums** `p_r(A)` — the BOSONIC modes
+  of symmetric-function theory (Newton/Miwa variables).
+- The classical **boson–fermion correspondence** of symmetric-function
+  theory (power-sum basis ↔ Schur/free-fermion basis) says the two
+  descriptions are equivalent — WHEN ALL MODES ARE AVAILABLE.
+
+> **harith, restated: the q-mode TRUNCATION of the boson–fermion
+> correspondence, tested for injectivity on the physical (0/1) states
+> at one instance.** The full correspondence is the Yoneda-complete
+> statement (all n characters, always faithful — R109); the band is its
+> truncation to q bosonic modes; harith asks whether the truncated
+> bosonic description still separates the fermionic states.
+
+This gives the program's central question a THIRD classical vocabulary
+(after the phase problem and the separator question) — and this one
+comes with heavy machinery attached (Schur functions, Jacobi–Trudi,
+Giambelli, τ-functions, determinantal point processes). Kill-tests for
+R123: (a) is the restatement EXACT (Newton's identities need the
+characteristic to be large — check `p > t` at the prize and state the
+general-(G,R,H) fence); (b) does it say anything the separator form
+does not — the correspondence's classical theory is about ALL modes,
+and R97/R98's totals-never-split diagnostic plausibly reappears as
+"τ-function identities conserve totals" (if so, say so and file the
+vocabulary as a LENS); (c) does the determinantal structure interact
+with the banked SPECTRAL/CONIC wall — determinantal processes have
+strong POSITIVITY theory (kernels, negative dependence), and whether
+that positivity is spectral or entrywise decides whether anything can
+transport; (d) the Frenkel-collapse puzzle (q = t−1 kills sporadics at
+t=8 but not t=4, #46) — does the truncated-correspondence view predict
+exactly WHERE truncation starts losing injectivity, and does it match
+the census thresholds (R79)? A yes on (d) would be the first genuinely
+new prediction from this vocabulary.
+
+### 5. The honest summary sentence
+
+The crystal has no fermions; it has, exactly: fermionic OCCUPANCY
+(integrality), a SPINOR SECTOR (the odd characters, −1 per 2π,
+machine-checkable), a spinorial CONSTRAINT (the band's binding
+divisibility lives at the half-integer modes), and a FERMIONIC DUAL
+DESCRIPTION (configurations as Slater determinants, with harith as the
+truncated boson–fermion correspondence) — while Fermi STATISTICS is
+absent for the same reason the spin-statistics theorem cannot force it:
+no Lorentz, no locality, no dynamics. What physics fuses into one
+particle, the crystal factors into four properties and takes three.
