@@ -7384,3 +7384,111 @@ and a **PROTECTED MEMORY** (two symmetry-broken phases = one
 MBL-protected bit; demonstrated as a 36→60-qubit GHZ "safe house"). A
 STORE role in the machine dictionary. Also banked: *"time crystals
 themselves do not perform computational gates or algorithms."*
+
+---
+
+## SPATIAL/TEMPORAL DECOUPLING: THE STABILIZER LADDER (orchestrator, 2026-07-31, feeds R114)
+
+Brainstorm on the user's seed (arXiv:2603.09649 — spatial and temporal
+order melting SEPARATELY by distinct mechanisms). Adjudication is R114's
+job. The core is a small piece of group theory that I believe settles
+the transport question outright, plus a NEW EXPERIMENT the program has
+never run because every instance we own is a 2-power.
+
+### 1. Our order parameter is not binary — it is a LADDER
+
+For `c: ℤ/n → {0,1}` let `Stab(c) = {g : c(·+g) = c}`, a subgroup. Two
+exact statements at `n = 2^k`:
+
+- **(i) `Q = 0 ⟺ Stab(c) ≠ {0}`.** Every nontrivial subgroup of `ℤ/2^k`
+  contains the unique minimal one `{0, n/2}`, so a nontrivial stabilizer
+  forces fold-invariance; conversely fold-invariance puts `n/2` in the
+  stabilizer. So §2's ground-state condition is exactly *"has some
+  translation symmetry."*
+- **(ii) BUT `Q = 0` IS ONLY THE BOTTOM RUNG.** Via the banked Bragg
+  factorization (#158), `H = ⟨2^j⟩` annihilates `ĉ(χ_m)` exactly for
+  `2^{k−j} ∤ m`. So `H = {0,n/2}` (the `Q = 0` condition) kills ONLY the
+  ODD characters; killing the whole band needs a LARGER stabilizer.
+  **Correcting my §2 gloss:** every crystal is a ground state, but the
+  ground-state manifold is far larger than the band-dark set — `Q = 0`
+  detects one rung, not crystallinity.
+
+So crystallinity is graded by `Stab(c) = ⟨2^j⟩`, `j = k, k−1, …, 0`:
+**a ladder of `k = log₂n` rungs**, which is exactly the banked
+depth-`k`/fold-filtration sector structure (#88, `v₂ ≥ k` shells).
+
+### 2. THE TRANSPORT VERDICT: decoupling is IMPOSSIBLE at `n = 2^k`
+
+Decoupling requires **two independent order parameters**. The subgroup
+lattice of `ℤ/2^k` is a **CHAIN** — totally ordered, `⟨1⟩ ⊃ ⟨2⟩ ⊃ … ⊃
+{0}` — so the rungs are **NESTED, never independent**: you cannot hold
+rung 3 while losing rung 1, because `Stab ⊇ ⟨2^j⟩` forces
+`Stab ⊇ ⟨2^{j'}⟩` for all `j' ≥ j`. **A chain has no independent
+directions, so there is nothing to decouple.** Our "spatial" and
+"temporal" orders are not two orders; they are one order read at two
+depths.
+
+This is a PROOF-SHAPED negative, not a triage intuition — and it
+predicts the failure without running anything.
+
+### 3. THE NEW EXPERIMENT: decoupling needs two primes
+
+The same argument says exactly WHEN decoupling can occur. For
+`G = ℤ/(p^a q^b)` the subgroup lattice is a **product of two chains — a
+GRID** — so `Stab` can carry `p`-order WITHOUT `q`-order. **Independent
+directions exist precisely when `|G|` has ≥ 2 prime factors.**
+
+> **PREDICTION (type-level over `(G,R,H)`, registered):** run the census
+> at `n = 2^a·3^b`. If the decoupling frame has any content, the melting
+> should show **TWO independent transitions** (a `2`-order threshold and
+> a `3`-order threshold) that can be crossed separately, with a genuine
+> intermediate phase between them — configurations with one prime's
+> symmetry and not the other's. At any `n = 2^k` there must be exactly
+> ONE transition.
+
+**This is a real blind spot: every instance in the census is a 2-power**
+(`n = 16, 32, 64, …, 2^20`), so the program has never been in a position
+to SEE a decoupled transition even if the theory has one. Cheap to run
+at `n = 12, 24, 36, 48, 72`. Note the honest deflation in advance: a
+composite-`n` decoupling would be a fact about `G`'s subgroup lattice,
+NOT evidence about the prize instance, which is a chain and therefore
+single-transition by §2.
+
+### 4. A THIRD SHAPE FOR `#150`
+
+The ladder reading gives the distortion profile a third candidate shape,
+now making `#150` a three-way discriminator:
+
+| frame | predicted `D(l)` |
+|---|---|
+| Landauer emission (§6e) | GEOMETRIC `∝ n/2^l`, monotone, structureless |
+| R93 holographic distortion | PLATEAU → OSCILLATION → BLOW-UP |
+| **stabilizer ladder (this §)** | **`k` STEPS — plateaus separated by drops, one per rung lost** |
+
+The step-count is a sharp forward prediction: **`k = log₂n` stages**
+(20 at the prize), against the paper's three in `2+1` dimensions.
+
+### 5. What the melting MECHANISMS transport to (weaker, flag-level)
+
+The paper's two mechanisms are defect proliferation (spatial) and decay
+of directional persistence (temporal). Candidate counterparts, all
+requiring triage before use: defect proliferation ↦ the near-flip family
+— but note **R84 measured near-flips to be TYPICAL** (`0.88, 0.82,
+0.46`), so by a defect-density criterion our "spatial order" has
+ALREADY proliferated defects in the regime of interest, which either
+means the criterion is the wrong observable or that we sit past that
+stage; persistence decay ↦ the fold coupling and M7's co-isometry
+asymmetry `T*T ≠ TT*` (the banked source of the arrow). Neither is more
+than a naming yet.
+
+### 6. Standing caution, applied to myself
+
+R110 item 2 killed `q`-as-regularity as R13's annealed criterion in
+costume — the eleventh consecutive SPECTRAL triage — and every
+physics-transition avatar since (yield point, Nash–Kuiper, Wigner
+melting, critical thickness) has collapsed the same way. **The parts of
+this section most likely to be a fifth costume are §5 and the melting
+vocabulary.** The parts that can survive are §2 (a group-theoretic
+negative that stands or falls on the subgroup lattice alone) and §3 (a
+falsifiable experiment at composite `n`). R114 should judge those two
+and be ruthless with the rest.
