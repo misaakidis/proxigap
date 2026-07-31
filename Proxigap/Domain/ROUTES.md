@@ -27915,3 +27915,244 @@ with an exact floor of 16 before the cliff) — while the Boulware move is a ren
 just circular but **vacuous** (R90.3's projection theorem leaves the `B`-axis with zero width and hence
 no shape to fit), and the two-films item is a lens on R101 that loses the paper's own motivation, since
 Schwarzschild–de Sitter needs two *temperatures* and the crystal has `T = 0` on both axes.
+
+---
+
+## R116 (task #179, p-adic AdS/CFT) — the propagator identity **holds exactly in the bulk interior and fails on the entire boundary**: harmonic at every degree-3 vertex, defect exactly `−1/2` at all `2^k` leaves and `2^{−(k+1)}` at the root — so **finiteness is not what breaks the analogy, the boundary is**. First round under the phenomena-over-mechanisms rule: **holography** and **radial = RG scale** both have crystal-native accounts (one simpler, one *earned* by the import), **power-law boundary correlators are absent with a named reason** (R101's exact factorization), and the **root** goes to the frontier (2026-07-31)
+
+*Adjudicates `notes/bruhat_tits_holography_scan.md` (task #80: GKPSW arXiv:1605.01061v2 and HMSS
+arXiv:1605.07639v2, both read in full by the scanner; Melzer honestly not reached). **No new fetch was
+needed** — the scan already carries the two formulas the kill-test requires, so the coordinator's
+"scanner fetch may be needed" contingency did not fire. Kill-test in
+`experiments/r116_tree_propagator.py`, exact `Fraction` arithmetic, no floats. **Written under the new
+standing rule** (DEEP §"STANDING RULE: PHENOMENA OVER MECHANISMS", `f4788d1`): every kill below ends
+with its phenomenon line, and the anti-overfitting clause was applied to this round's own temptations,
+which are named and declined in R116.1.*
+
+### R116.0 Verdicts
+
+```text
+   ITEM 1  THE STRUCTURAL IDENTIFICATION IS REAL AND EXACT, AND THE SCAN STATED IT CORRECTLY.
+   [CONF]   Our fold tower mu_n -> mu_{n/2} -> ... -> mu_1, read by preimages, is a FINITE
+            ROOTED BINARY SUBTREE of the Bruhat-Tits tree T_2: root at mu_1, only the two
+            child directions ever used, the third (coarser, toward infinity) never taken,
+            truncated at depth k = log2 n.  The degree census confirms the fit is not loose:
+            INTERNAL vertices have degree 3 = p+1 for p = 2, EXACTLY GKPSW's coordination
+            number.  The two mismatches are the root (degree 2) and the leaves (degree 1)
+   ITEM 2  THE KILL-TEST FIRES, AND ITS SHAPE IS THE RESULT.  HMSS eqs. 4.27-4.29 give, on the
+   [KILL]   (p+1)-REGULAR tree, eps_{kappa,x}(v) = p^{-kappa d(x,v)} as a Laplacian
+   [EXACT]  eigenfunction with m^2_kappa = (p^kappa + p^{1-kappa}) - (p+1), harmonic at
+            kappa = 1.  At p = 2, kappa = 1 this says phi(v) = 2^{-d(x,v)} is EXACTLY
+            HARMONIC.  Tested vertex by vertex on our tree with exact rationals, x a leaf
+            (a boundary point), (L phi)(v) = sum_{w ~ v} (phi(w) - phi(v)):
+
+              k    vertices   harmonic   fails   defect at root   defect at each leaf
+              3      15          6         9        +1/16              -1/2
+              4      31         14        17        +1/32              -1/2
+              5      63         30        33        +1/64              -1/2
+
+            HARMONIC ON ALL DEGREE-3 INTERNAL VERTICES, EVERY k -- the analogy is exact where
+            the degree matches.  IT FAILS AT ALL 2^k LEAVES AND AT THE ROOT, i.e. on just over
+            half the tree (asymptotically exactly half)
+   ITEM 2b AND THE TWO FAILURES ARE NOT THE SAME SIZE -- which CORRECTS the scan's non-transfer
+   [CORR]   list, where finiteness and basepoint were listed together as one objection (item
+   [EXACT]  5.2).  THE ROOT DEFECT IS 2^{-(k+1)}, EXPONENTIALLY SMALL, vanishing as the tower
+            deepens; at the prize k = 20 it is 2^-21.  THE LEAF DEFECT IS EXACTLY -1/2 AT
+            EVERY LEAF, INDEPENDENT OF k AND OF WHICH LEAF -- O(1), and there are 2^k of them.
+            SO TRUNCATION AT THE TOP IS ASYMPTOTICALLY HARMLESS AND THE BOUNDARY IS NOT.
+            The identity holds precisely where the holographic dictionary does not need it (the
+            bulk interior) and fails precisely where the dictionary LIVES (the boundary, where
+            the bulk-to-boundary propagator is evaluated and the CFT sits)
+   ITEM 3  THE SECOND KILL IS INDEPENDENT AND IS ABOUT THE PHENOMENON, NOT THE MECHANISM.  On
+   [KILL]   the tree the leaf-to-leaf propagator reproduces the CFT form exactly: with
+   [EXACT]  |x-y|_2 = 2^{-v_2(x-y)} and leaf distance d(x,y) = 2(k - v_2(x-y)),
+            2^{-Delta d} = 2^{-2 Delta k} * |x-y|_2^{-2Delta}, STRICTLY POSITIVE at every
+            separation (computed: 1/256, 1/64, 1/16, 1/4, 1 at v_2 = 0..4 for k = 4).  But
+            R101 banked that OUR ultrametric clustering is an IDENTITY -- disjoint balls
+            factorize EXACTLY at finite separation, which is statistical independence, i.e.
+            THE CONNECTED TWO-POINT FUNCTION IS IDENTICALLY ZERO beyond separation, not a
+            decaying power law.  A p-adic CFT with any finite Delta has a nonvanishing
+            |x-y|^{-2Delta}; we have exactly 0.  The propagator cannot reproduce our
+            correlations because THE TARGET IS THE ZERO FUNCTION
+   ITEM 4  THE SCAN'S REMAINING NON-TRANSFERS ARE CONFIRMED, unchanged, and one is worth
+   [CONF]   restating because it is the sharpest thing in the literature about us: HMSS build
+            (q+1)-index perfect tensors DIRECTLY FROM REED-SOLOMON evaluation codes at tree
+            vertices -- the closest the literature comes to our object -- and their footnote 3
+            EXPLICITLY EXCLUDES OUR CHARACTERISTIC: "codes with p=2 are not a part of this
+            family."  Their own self-assessment of that dictionary is "the exact way to
+            combine these ingredients remains a little unclear."  Also confirmed: no
+            radial-shell/equipartition analogue; no Laplacian identification (their
+            (p^kappa + p^{1-kappa}) - (p+1) does not derive T*T = 2 P_even); and their physics
+            content is Archimedean AdS/CFT transported to the tree, engaging no
+            characteristic-p arithmetic, hence supplying no counting or algebraic technique
+            transferable to harith
+   PHENOM  PHENOMENON 1 -- HOLOGRAPHY (bulk content encoded on a lower-dimensional boundary).
+   [NATIVE] CRYSTAL-NATIVE, AND SIMPLER.  R113 banked the exact form: q * log2 p = 1048576 = n
+            EXACTLY, so the band and the bulk hold the SAME total capacity, 256x fewer objects
+            each 256x richer -- CAPACITY SATURATION, an exact arithmetic identity requiring no
+            metric, no action, no propagator and no tree.  R113 also banked the narrowing that
+            must travel with it: this is capacity REPACKAGING and NOT an area law, since
+            q = n^0.600000 exactly (12/20) is not an L^{d-1}/L^d ratio for any sensible d.  The
+            import is not needed to produce the phenomenon and produces a weaker version of it
+   PHENOM  PHENOMENON 2 -- THE RADIAL DIRECTION IS RG SCALE.  CRYSTAL-NATIVE, AND THIS IS THE
+   [EARNED] ROUND'S ONE EARNED IMPORT.  The crystal does this anyway: the fold filtration
+            (R34/R35 tower, #88's depth-k sectors, R50.3's shells = ramification depth) grades
+            everything by tower depth, and L6/M7 bank TIME = FOLD DEPTH with the arrow from
+            T*T != TT*.  HMSS say it themselves -- "renormalization-group methods become exact
+            in the context of hierarchical models" -- so the vocabulary NAMES SOMETHING THE
+            CRYSTAL DOES ANYWAY, which is exactly the condition the standing rule sets for an
+            import to keep its place.  What is ours and not theirs: our version is a DISCRETE
+            ENUMERATED shell column (the scan's finding 3: no counterpart in either paper),
+            and it is EXACT rather than a continuum mode decomposition
+   PHENOM  PHENOMENON 3 -- POWER-LAW BOUNDARY CORRELATORS |x-y|^{-2Delta}.  ABSENT, WITH A
+   [ABSENT] NAMED MISSING STRUCTURE, and this is the absent-problems entry: our connected
+            two-point function between disjoint ultrametric balls is IDENTICALLY ZERO (R101,
+            factorization is an identity at finite separation, not a limit).  THE MISSING
+            STRUCTURE IS ANY COUPLING BETWEEN DISJOINT BALLS -- an interaction.  Note this is
+            the same absence, seen from the correlator side, that makes R101's clustering an
+            identity in the first place, so the absence is not a defect but the content of a
+            banked theorem.  A theory whose connected correlator vanishes exactly has no finite
+            Delta; there is no conformal weight to fit
+   PHENOM  PHENOMENON 4 -- BULK LOCALITY (a propagator obeying a wave/mass-shell equation).
+   [ABSENT] ABSENT AT THE BOUNDARY SPECIFICALLY, with the missing structure named and MEASURED:
+            degree.  The mass-shell equation is a degree-(p+1) identity; our leaves have degree
+            1 and the defect is exactly -1/2 at every one of them.  This is a sharper form of
+            R105's banked NO SYMBOL -- not "there is no dispersion relation anywhere" but "the
+            tree equation is satisfied in the interior and violated by an O(1) amount on the
+            whole boundary"
+   FRONTIER THE ROOT IS RESIDUE, NOT A LOSS.  T_p is homogeneous with no distinguished vertex
+   [RES]    (PGL(2,Q_p) acts transitively); our tower has a canonical root, mu_1, the whole
+            group.  In tree language a root is a MARKED BOUNDARY POINT AT INFINITY, so the
+            honest question the dead import leaves behind is: WHICH CRYSTAL OBJECT IS THE
+            MARKED POINT?  One candidate, FLAGGED AND NOT BANKED per the anti-overfitting
+            clause: the r = 0 row -- the weight constraint sum_x c(x) = t, the single row
+            always imposed and never part of the band, and the object R97/R98 call a TOTAL.
+            The quantitative finding above says this residue is small (2^{-(k+1)}) while the
+            boundary residue is not, so if any of this is worth chasing it is the boundary, not
+            the root
+   BIT-GAIN      0.0000
+```
+
+### R116.1 The finding, and its fences
+
+**The kill-test's value is its shape, not its verdict.** That p-adic AdS/CFT would not transport was
+already the scan's judgment ("real but shallow structural analogy, not a match") and #80 listed six
+non-transfers. What R116 adds is that the analogy is **exact where it holds and fails by a computable
+amount where it does not**, and the two facts together locate the failure precisely. HMSS's
+eigenfunction identity — `ε_{κ,x}(v) = p^{−κ d(x,v)}` with `m²_κ = (p^κ + p^{1−κ}) − (p+1)`, harmonic at
+`κ = 1` — specializes at `p = 2, κ = 1` to the statement that `φ(v) = 2^{−d(x,v)}` is exactly harmonic.
+On our finite rooted binary tree it **is** exactly harmonic on every degree-3 internal vertex, at every
+depth tested. It fails at exactly two kinds of place, and the defects are of different orders: `2^{−(k+1)}`
+at the root, `−1/2` at each of the `2^k` leaves, the latter **independent of `k` and of which leaf**.
+
+**That corrects the scan's own non-transfer list.** Item 5.2 there bundles "our tower is finite" and
+"our tower has a basepoint" into one objection. The measurement separates them and inverts their
+importance: **truncation at the top is asymptotically harmless** (at the prize the root defect is
+`2^{−21}`), while **the boundary defect never decays**. So the reason p-adic AdS/CFT does not transport
+is not that our tower is finite — R110's finite-scales result, which has closed several other imports,
+is *not* what closes this one. It is that our tree **has a boundary at all**: `T_p`'s boundary is an end
+at infinity, ours is a set of `2^k` degree-1 vertices, and the mass-shell identity is a degree-`(p+1)`
+statement that every one of them violates by `1/2`. The identity holds where the dictionary does not
+need it and fails where the dictionary lives.
+
+**The second kill is independent and belongs to the phenomenon side.** The tree does reproduce the CFT
+two-point form on the leaves — with `|x−y|_2 = 2^{−v₂(x−y)}` and leaf distance `d(x,y) = 2(k − v₂(x−y))`,
+the propagator is `2^{−2Δk}·|x−y|_2^{−2Δ}`, strictly positive at every separation. But R101 banked that
+our ultrametric clustering is an **identity**: disjoint balls factorize *exactly* at finite separation,
+which is statistical independence, so **our connected two-point function is identically zero** where a
+p-adic CFT's is a nonvanishing power law. The propagator cannot reproduce our correlations because the
+target is the zero function, and no finite conformal weight `Δ` describes it.
+
+**Under the new standing rule, four phenomena come out of the wreckage and only one is a loss.**
+*Holography* — bulk content encoded on a smaller boundary — is crystal-native and **simpler**: R113's
+`q·log₂p = n` exactly, capacity saturation, an arithmetic identity with no metric, action, propagator or
+tree, carrying its own banked narrowing that this is repackaging and not an area law. *Radial = RG
+scale* is crystal-native too, and here the imported vocabulary **earns its place** by the rule's own
+criterion — it names something the crystal does anyway (the fold filtration; `#88`'s depth-`k` sectors;
+R50.3's shells as ramification depth; L6/M7's time = fold depth), and HMSS themselves say RG becomes
+*exact* in hierarchical models, which is the one place their sentence is a statement about our object
+rather than about theirs. *Power-law correlators* are **absent with a named missing structure** —
+any coupling between disjoint balls — and that absence is not a defect but the content of R101's
+theorem read from the correlator side; it belongs on the absent-problems list. *Bulk locality* is
+absent at the boundary specifically, with the missing structure now **measured** rather than asserted:
+degree, defect `−1/2`, `2^k` times.
+
+**Three temptations, named and declined, because this round is where overfitting would be easiest.**
+(i) *"The band is bulk-radial data and the configuration is boundary data."* The grading of band rows by
+`l = v₂(r)` is banked (R50.3) and the configuration does live on `μ_n` = the leaves, so the sentence is
+not false — but it renames R50.3 and buys nothing, so under clause 2 it does not earn a place and is not
+minted. (ii) *"`harith` is bulk reconstruction from boundary data."* Declined: the direction is wrong
+(the band is the *small* datum, and R113 already fixed the honest reading as capacity saturation), and
+adopting the phrase would import an expectation — that a local bulk equation propagates the data inward
+— which item 2 has just measured to be false on the entire boundary. (iii) *"The root is the point at
+infinity, therefore the total is `∞`."* The identification of the marked point is a genuine frontier
+question and the `r = 0` row is a genuine candidate, but it is flagged, not banked, and the round's own
+arithmetic argues against spending on it: the root residue is `2^{−(k+1)}` and the boundary residue is
+`1/2`.
+
+**One honest gap, carried from the scan unchanged.** Melzer's *"Nonarchimedean conformal field theory"*
+was not fetched at `#80` and has not been fetched since. It is the one source that could bear directly
+on phenomenon 3 — whether a nonarchimedean CFT can have identically vanishing connected correlators, or
+whether that is exactly what excludes us from the class. **If the coordinator wants phenomenon 3
+closed rather than recorded, that is the fetch to make**; nothing else in this batch needs one.
+
+### R116.2 What changed
+
+```text
+   CONFIRMED     THE STRUCTURAL IDENTIFICATION, exactly: our fold tower is a finite rooted
+                 binary subtree of T_2, with INTERNAL degree 3 = p+1 matching GKPSW's
+                 coordination number exactly.  The scan stated this correctly
+   KILLED        THE BULK-PROPAGATOR IDENTITY, by exact computation: phi(v) = 2^{-d(x,v)} is
+   [EXACT]       harmonic on ALL degree-3 internal vertices at k = 3, 4, 5, and FAILS at all
+                 2^k leaves and at the root -- just over half the tree, asymptotically half
+   CORRECTED     AND THE TWO FAILURES DIFFER IN ORDER, which splits an objection the scan had
+   [EXACT]       bundled: root defect 2^{-(k+1)} (2^-21 at the prize, asymptotically harmless);
+                 LEAF defect exactly -1/2, independent of k and of which leaf, at 2^k places.
+                 SO FINITENESS IS NOT WHAT BREAKS THIS ANALOGY -- R110's finite-scales result,
+                 which closed other imports, does NOT close this one.  THE BOUNDARY DOES
+   KILLED        SECOND AND INDEPENDENT: the leaf-to-leaf propagator is 2^{-2 Delta k}
+   [PHENOM]      |x-y|_2^{-2Delta}, strictly positive at every separation, while R101 banked
+                 that our disjoint balls factorize EXACTLY -- connected correlator identically
+                 ZERO.  The target is the zero function; no finite Delta describes it
+   CONFIRMED     The scan's remaining non-transfers, including the sharpest: HMSS's perfect
+                 tensors are built from REED-SOLOMON codes at tree vertices -- the literature's
+                 closest approach to us -- and footnote 3 EXCLUDES p = 2, our characteristic
+   PHENOM 1      HOLOGRAPHY: CRYSTAL-NATIVE AND SIMPLER -- capacity saturation, q*log2 p = n
+   [NATIVE]      exactly (R113), no metric/action/propagator, with the not-an-area-law
+                 narrowing attached (q = n^0.6 exactly)
+   PHENOM 2      RADIAL = RG SCALE: CRYSTAL-NATIVE, and THE IMPORT EARNS ITS PLACE by the
+   [EARNED]      standing rule's own criterion -- the fold filtration does this anyway
+                 (R34/R35, #88, R50.3, L6/M7), and HMSS's "RG becomes exact in hierarchical
+                 models" is the one sentence of theirs that is about our object.  Ours is
+                 discrete, enumerated and exact where theirs is a continuum decomposition
+   PHENOM 3      POWER-LAW CORRELATORS: ABSENT, missing structure NAMED -- any coupling between
+   [ABSENT]      disjoint balls.  Absent-problems list.  The absence IS R101's theorem read
+                 from the correlator side, so it is content, not a gap
+   PHENOM 4      BULK LOCALITY: ABSENT ON THE BOUNDARY, missing structure MEASURED -- degree,
+   [ABSENT]      defect -1/2, at 2^k places.  A sharper form of R105's NO SYMBOL
+   FRONTIER      THE ROOT: T_p is homogeneous, our tower is rooted, and a root is a marked
+   [RESIDUE]     boundary point at infinity -- so WHICH CRYSTAL OBJECT IS THE MARKED POINT?
+                 Candidate flagged and NOT banked: the r = 0 row, the always-imposed weight
+                 constraint, R97/R98's TOTAL.  The round's own arithmetic deprioritizes it
+   DECLINED      THREE OVERFITS, named: band-as-bulk-radial-data (renames R50.3, buys nothing);
+                 harith-as-bulk-reconstruction (wrong direction, and imports an expectation
+                 item 2 measured false); root-as-infinity-therefore-total (frontier, not banked)
+   GAP           MELZER, "Nonarchimedean conformal field theory", still not fetched (carried
+                 from #80).  It is the one source bearing on phenomenon 3 -- whether vanishing
+                 connected correlators are permitted in a nonarchimedean CFT or are exactly
+                 what excludes us.  THE ONLY FETCH THIS BATCH WOULD USE
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The p-adic AdS/CFT bulk-propagator identity is **exactly true on our
+fold tower wherever the degree matches and exactly false where it does not** — harmonic at every
+degree-3 internal vertex, defect `2^{−(k+1)}` at the root and exactly `−1/2` at every one of the `2^k`
+leaves — so the analogy fails **not because our tower is finite** (that residue vanishes as `2^{−21}` at
+the prize) **but because it has a boundary**, which is precisely where the holographic dictionary lives;
+and independently, the leaf-to-leaf propagator's `|x−y|^{−2Δ}` cannot describe correlations that R101
+proved are **identically zero** between disjoint balls. Under the phenomena-over-mechanisms rule the
+round's product is not the kill but the four phenomena it frees: **holography** is crystal-native and
+simpler (capacity saturation, `q·log₂p = n`), **radial = RG scale** is crystal-native and is the one
+import that *earns* its vocabulary by naming what the fold filtration already does, **power-law
+correlators are absent with the missing structure named** (any coupling between disjoint balls), and
+**the root** — the marked point our tower has and `T_p` does not — goes to the frontier as residue.

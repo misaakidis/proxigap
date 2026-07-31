@@ -2981,3 +2981,60 @@ fenced ("their restriction is justified BY the divergence; ours needs an indepen
 Item 3 was that attempt. **Prediction: what continues is item 2 under its own name as a universality
 test on `p_c(n,q,t)` — carrying it under the wall's name would import an epistemic defence ("ad hoc
 but plausible… but universal") our constant has not earned.** Status: CLOSED + one item carried.
+
+---
+
+## R116 (task #179, p-adic AdS/CFT, 2026-07-31) — first round under phenomena-over-mechanisms
+
+**THE PROPAGATOR IDENTITY IS EXACTLY TRUE WHERE THE DEGREE MATCHES AND EXACTLY FALSE WHERE IT DOES
+NOT.** `φ(v) = 2^{−d(x,v)}` is harmonic on **every** degree-3 internal vertex (`k = 3,4,5`, exact
+rationals), and fails at all `2^k` leaves and at the root. **Prediction: when an imported identity
+is stated for a regular structure, test it vertex-by-vertex rather than in aggregate — the pattern
+of failure locates the disanalogy, and an identity that holds on half the object is more
+informative than one that fails everywhere.** Status: KILLED, shape recorded.
+
+**AND THE TWO FAILURES DIFFER IN ORDER — which corrects the scan's own bundling.** Root defect
+`2^{−(k+1)}` (`2^{−21}` at the prize, asymptotically harmless); leaf defect **exactly `−1/2`**,
+independent of `k` and of which leaf, at `2^k` places. **Prediction: finiteness is NOT what breaks
+this analogy — R110's finite-scales result, which closed several other imports, does not close this
+one. The boundary does. Future tree/tower imports should be tested at the boundary first, since
+that is where the defect is `O(1)`.** Status: CORRECTED.
+
+**SECOND, INDEPENDENT KILL, ON THE PHENOMENON SIDE.** The leaf-to-leaf propagator is
+`2^{−2Δk}|x−y|_2^{−2Δ}`, strictly positive at every separation; R101 banked that our disjoint balls
+factorize **exactly**, so the connected correlator is identically zero. **Prediction: no finite
+conformal weight `Δ` will ever describe the crystal's boundary correlations, because the target is
+the zero function — any future CFT-shaped import should be tested against exact factorization
+before its dictionary is built.** Status: KILLED.
+
+**PHENOMENON 1 — HOLOGRAPHY: crystal-native and simpler.** Capacity saturation, `q·log₂p = n`
+exactly (R113), no metric/action/propagator, with the not-an-area-law narrowing attached.
+**Prediction: every future holography-shaped import will reproduce a weaker version of this
+identity, not a stronger one.** Status: NATIVE.
+
+**PHENOMENON 2 — RADIAL = RG SCALE: crystal-native, and the import EARNS its vocabulary.** The fold
+filtration does this anyway (R34/R35, #88, R50.3, L6/M7), and HMSS's "RG becomes exact in
+hierarchical models" is the one sentence of theirs that is about our object. **Prediction: this is
+the shape of a legitimate import under the new rule — vocabulary that names what the crystal already
+does, adding language and not content. Imports that cannot pass this test should be recorded as
+phenomena, not adopted as dictionary.** Status: EARNED (vocabulary, not content).
+
+**PHENOMENON 3 — POWER-LAW CORRELATORS: absent, missing structure named** (any coupling between
+disjoint balls). **Prediction: the absent-problems list will keep growing from R101's factorization
+identity, because every phenomenon requiring interaction between separated regions is absent for the
+same single reason.** Status: ABSENT (recorded, not closed — Melzer unfetched).
+
+**PHENOMENON 4 — BULK LOCALITY: absent on the boundary, missing structure MEASURED** (degree;
+defect `−1/2`; `2^k` places). A sharper form of R105's no-symbol. Status: ABSENT.
+
+**FRONTIER RESIDUE — THE ROOT.** `T_p` is homogeneous; our tower is rooted, and a root is a marked
+boundary point at infinity. **Prediction: the question "which crystal object is the marked point?"
+is the real residue of this import. Candidate flagged and NOT banked: the `r = 0` row, the
+always-imposed weight constraint, R97/R98's TOTAL. The round's own arithmetic deprioritizes it
+(`2^{−21}` vs `1/2`).** Status: FRONTIER.
+
+**THREE OVERFITS NAMED AND DECLINED** — band-as-bulk-radial-data (renames R50.3, buys nothing);
+harith-as-bulk-reconstruction (wrong direction, imports a false expectation); root-as-infinity
+(frontier, not banked). **Prediction: the anti-overfit clause will bite hardest in exactly the
+rounds where a rich dictionary is available — this one had three temptations and no other round so
+far has had more than one.** Status: DECLINED, recorded.
