@@ -7167,3 +7167,95 @@ capacity divided by the bits per field element. Same shape. But their
 constant is fitted (their words: *"ad hoc but plausible"*, mitigated by
 universality) while ours is derived, so the rhyme is a CONTRAST in
 epistemic status — see `notes/brickwall_thinfilm_scan.md` item B.
+
+---
+
+## THE CRYSTAL'S TEMPERATURE (orchestrator, 2026-07-31, feeds R113)
+
+User question: *"what is the Hawking temperature of our crystal?"*
+Derived below from R107's banked energy. MY ARITHMETIC — checkable,
+not banked. One framing caution first: R105 banked NO SYMBOL and R107
+banked path-independence of census observables (no hysteresis), so
+there is no dynamics and hence no RADIATION here. "Temperature" can
+only mean the thermodynamic `β = dS/dE`, never an emission rate. Say
+so wherever this is used.
+
+### 1. The energy counts broken antipodal pairs
+
+R107 banked `Q(c) = (n/2)·Σ_{x∈ℤ/n}(c(x) − c(x+n/2))²`. For `0/1`
+configurations `(c(x)−c(x+n/2))² ∈ {0,1}`, equal to 1 exactly when the
+antipodal pair disagrees. Writing `m = n/2` for the number of antipodal
+pairs and `B` for how many of them disagree, each broken pair is counted
+twice in the sum, so
+
+  **`Q = n·B`** — energy `n` per broken pair (R107's per-site quantum
+  `n/2`, restated per pair).
+
+### 2. EVERY CRYSTAL IS A ZERO-ENERGY GROUND STATE (at `n = 2^k`)
+
+The subgroups of `ℤ/2^k` are the `⟨2^j⟩`, and **every nontrivial one
+contains `n/2`** (the unique minimal nontrivial subgroup is `{0,n/2}`).
+A closed shell is a union of `H`-cosets, hence invariant under `+h` for
+every `h ∈ H`, hence — since `n/2 ∈ H` — invariant under the fold. So
+`B = 0` and
+
+  **`Q(crystal) = 0` exactly, for every closed shell.**
+
+`Q` is therefore precisely the *distance from crystallinity in the fold
+direction*, and the crystals are the exact ground states. **CAVEAT: this
+is a 2-POWER fact.** For general `n` an odd-order `H` gives a crystal
+with `n/2 ∉ H`; the theory is type-level over `(G,R,H)`, so this
+statement must carry its hypothesis.
+
+### 3. The temperature
+
+Parametrize by `B`, with `a = (t−B)/2` pairs of type `(1,1)`:
+`Ω(B) = C(m,B)·2^B·C(m−B, (t−B)/2)`, `S = ln Ω`, `E = nB`, so
+`1/T = dS/dE = (1/n)·dS/dB`. At the symmetric point `t = m` the two
+correction terms cancel exactly (`a = (m−B)/2` gives
+`ln(M/(M−a)) = ln 2` and `ln((M−a)/a) = 0`), leaving
+
+  **`1/T = (1/n)·ln((m−B)/B)`, i.e. `T(B) = n / ln((n/2 − B)/B)`.**
+
+Consequences: `T → 0` as `B → 0` (the crystal); `T → ∞` at `B = m/2 =
+n/4` (the typical configuration — a random configuration is at infinite
+temperature); `T < 0` beyond, the standard bounded-spectrum inversion.
+The prize sits at `t = m − q` (since `t = 520192 = n/2 − 4096`), an
+`O(q/m) = O(2^{-7})` perturbation of the symmetric case — so the formula
+is a good approximation there, not exact.
+
+  **ANSWER: the crystal's temperature is ZERO. It is an EXTREMAL
+  object — zero temperature with macroscopic ground-state degeneracy.**
+
+### 4. Two things that fall out, both for R113
+
+**(a) The extremality parallel is exact where it matters.** In black-hole
+physics the extremal (`T = 0`) stratum is precisely the one whose
+microstates are counted EXACTLY (Strominger–Vafa), while the generic
+stratum is not. In our program the closed-shell stratum is precisely the
+one we count EXACTLY by duality (family A, six lenses), while the
+generic stratum is `harith`. **Same split, same side, both times.** This
+is a stronger form of the Hodge-sibling observation (R103) — there the
+parallel was "simplest stratum proven by duality"; here the *physical
+reason* matches too (extremality). Adjudicate whether this is CONTENT or
+a third instance of the same coincidence.
+
+**(b) A candidate FIFTH HALF for R76's "four halves — one cause?"** The
+ground-state (fold-invariant) sector has degeneracy `C(m, t/2)`, i.e.
+`log₂ ≈ 524,256` bits against the full `≈ 1,048,522` — **exactly half
+the information, to leading order.** The `T = 0` sector carries half the
+bits, the action quantum is `n/2`, the surface tension is `n/2`. Test
+against R76's banked list before minting: is this the SAME half (the
+fold's index-2 subgroup) wearing a thermodynamic costume, or a new one?
+Prior is strongly "same" — it is the fold's index again — in which case
+the honest product is that the halves' one cause has a THERMODYNAMIC
+reading, not a fifth entry.
+
+### 5. What this does NOT give
+
+No surface gravity (no metric, no null geodesics — R110 killed the
+comparison-geometry import); no radiation (no dynamics); and no
+Bekenstein–Hawking-style `S ∝ A` (the R113 capacity note already
+narrowed our holography to capacity saturation, not an area law). The
+one honest thermodynamic statement is the pair `(E = nB, T = n/ln((m−B)/B))`
+with the crystal at the `T = 0` end.
