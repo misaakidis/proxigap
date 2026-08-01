@@ -119,6 +119,7 @@ mindmap
     harith
       (unclustered)
         ■ EXC.IS.THE.LOCAL.CLT.RESIDUAL.MOMENTS.ONE.AND.TWO.ARE.EXACT.AND.THE.SLIVERS.SQRT.PI.IS.RAYLEIGH
+        ■ HOLDER.IS.A.TRANSPORT.THEOREM.IN.M.AND.IT.RUNS.DOWNWARD.SO.CONJ.SA.IS.THE.WEAKEST.RUNG
     main
       (unclustered)
         ■ THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY
@@ -320,7 +321,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `EXC.IS.THE.LOCAL.CLT.RESIDUAL.MOMENTS.ONE.AND.TWO.ARE.EXACT.AND.THE.SLIVERS.SQRT.PI.IS.RAYLEIGH` | `experiments/exc_is_the_gaussian_moment_defect.py` | — |
+| (unclustered) | `EXC.IS.THE.LOCAL.CLT.RESIDUAL.MOMENTS.ONE.AND.TWO.ARE.EXACT.AND.THE.SLIVERS.SQRT.PI.IS.RAYLEIGH`, `HOLDER.IS.A.TRANSPORT.THEOREM.IN.M.AND.IT.RUNS.DOWNWARD.SO.CONJ.SA.IS.THE.WEAKEST.RUNG` | `experiments/exc_is_the_gaussian_moment_defect.py`, `experiments/holder_transports_m4_to_m3.py` | — |
 
 ### main
 
