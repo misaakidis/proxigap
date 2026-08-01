@@ -42,9 +42,20 @@ HOST = "NormBound.lean"
 #   Uncertainty states the Donoho-Stark bound |supp f|*|supp DFT f| >= N on
 #   ZMod N: statement combinatorial, proof analytic; ℂ is confined to the
 #   proof layer and to the transform itself (task #91).
+#   PAdicChar builds the standard additive character of ℚ_[p], χ(x) = exp(2πi{x}),
+#   as an `AddChar ℚ_[p] Circle`.  `Circle` is a submonoid of ℂ, so ℂ is in the
+#   *statement* and cannot be confined to the proof layer: the character is the
+#   content.  Added deliberately (§1.1 of Blanco Cabanillas, TFG UB 2022).
 ALLOWLIST = {"NormBound.lean", "Crystal.lean", "Moment.lean", "Weyl.lean",
-             "Uncertainty.lean"}
-UNIV_ALLOWLIST = {"Hamiltonian.lean", "Vacuum.lean"}
+             "Uncertainty.lean", "PAdicChar.lean"}
+#   univ/:   Completeness states the fold's ℓ²-contraction bound ‖T f‖² ≤ 2‖f‖²,
+#            which is the metric statement Domain/FoldNetwork.lean's header
+#            explicitly defers ("needs ℂ, or at least a square root of 2 …
+#            belongs with NormBound/univ.Hamiltonian, not here").  A norm is the
+#            content, so ℂ cannot be confined to the proof layer here.  Added
+#            deliberately, per this script's own instruction that a new analytic
+#            module is a lint failure until the allowlist is edited.
+UNIV_ALLOWLIST = {"Hamiltonian.lean", "Vacuum.lean", "Completeness.lean"}
 MARKS = ("ℂ", "Complex.", "Complex ")
 
 

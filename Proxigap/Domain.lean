@@ -199,3 +199,8 @@ import Proxigap.Domain.AngularMomentum
 import Proxigap.Domain.Sliver
 import Proxigap.Domain.CodeCrystal
 import Proxigap.Domain.Diffraction
+-- §1.1–1.2 of Blanco Cabanillas, *p-adic groups in Quantum Mechanics* (TFG, UB 2022).
+-- Genuine ℚ_[p] analysis, not the finite ℤ/n Weyl layer of `StoneVonNeumann`; the two are
+-- not yet connected by any theorem (see each file's header).
+import Proxigap.Domain.PAdicChar
+import Proxigap.Domain.Symplectic

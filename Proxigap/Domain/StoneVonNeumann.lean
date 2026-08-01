@@ -40,13 +40,28 @@ from it.
   *same* matrices; the map matching the bases is a linear equivalence commuting
   with both operators.  **Uniqueness up to isomorphism**, constructively.
 
+* **`IsWeylPair.commutant_scalar`** — **Schur**: any endomorphism commuting with both
+  the clock and the shift of an irreducible pair is a scalar.  `C` commutes with `A`,
+  so it preserves `A`'s eigenspaces, which the orbit exhibits as *lines* (the `ζ^j`
+  are distinct); `C` commutes with `B`, which permutes those lines cyclically, so the
+  eigenvalue is constant.  With `exists_intertwiner` this completes Stone–von Neumann:
+  unique up to a **unique** isomorphism, up to scalar.
+
 ## Scope
 
 Irreducibility is taken in the only form the statement needs: no proper nonzero
-submodule invariant under both operators (`IsWeylIrred`).  The Schur step — that
-the intertwiner is unique *up to scalar* — is not proved here; it is a separate
-statement about the commutant and is exactly what
-`Proxigap.Domain.Commutant`'s `CommutantBound` isolates for the `harith` attack.
+submodule invariant under both operators (`IsWeylIrred`).
+
+An earlier version of this header deferred the Schur step, saying it "is not proved
+here; it is a separate statement about the commutant and is exactly what
+`Proxigap.Domain.Commutant`'s `CommutantBound` isolates".  That was a **misfiling**,
+now corrected: `Commutant.lean` is about a *different* commutant — syndrome-invariant
+self-maps of configurations, which R21.2 corrected to a groupoid and which
+`ANTISYMMETRY.NO.SPLIT` then measured to carry no representation off the crystal —
+whereas Schur for a clock–shift pair is a statement about `Module.End K V` and needs
+nothing but the orbit basis already built above.  `commutant_scalar` proves it.  The
+`harith` attack's Schur-type step remains `Commutant.lean`'s `htrans`, which is a
+different statement and still open.
 
 Mathlib has no finite Heisenberg/Weyl-pair material (checked: the `Heisenberg`
 name does not occur), so this is written from the relations up.
@@ -286,6 +301,90 @@ theorem IsWeylPair.exists_intertwiner {V' : Type*} [AddCommGroup V'] [Module K V
       rw [hbj j, h.shift_orbit v j, ← hbj (j + 1), hbe (j + 1), ← hbj j, hbe j, hbj' j,
         hbj' (j + 1), h'.shift_orbit v' j]
     exact fun x => LinearMap.congr_fun hmap x
+
+/-! ## 5. Schur: the commutant is scalar
+
+`exists_intertwiner` gives uniqueness *up to isomorphism*.  Uniqueness up to a
+**unique** isomorphism is the Schur step, and it is exactly the statement that the
+commutant of the pair is `K · 1`.  The orbit basis makes it short, and the argument
+is the same mechanism as everything else here: `C` commutes with the clock, so it
+preserves the clock's eigenspaces, which the orbit exhibits as *lines* (the `n`
+eigenvalues `ζ^j` are distinct); and `C` commutes with the shift, which permutes
+those lines cyclically, so the eigenvalue is the same on every one.
+
+This is the step the header's Scope section used to defer to `Commutant.lean`.  That
+was a misfiling: `Commutant.lean`'s `CommutantBound` is about a *different*
+commutant — syndrome-invariant self-maps of configurations, which R21.2 corrected to
+a groupoid — whereas the Schur step for a clock–shift pair is a statement about
+`Module.End K V` and belongs here. -/
+
+/-- **SCHUR FOR A WEYL PAIR.**  Any endomorphism commuting with both the clock and
+the shift of an irreducible pair is a scalar multiple of the identity.  Together
+with `exists_intertwiner` this completes Stone–von Neumann: the irreducible module
+with central character `ζ` is unique up to a *unique* isomorphism, up to scalar. -/
+theorem IsWeylPair.commutant_scalar [Nontrivial V] {ζ : K} {n : ℕ} {A B : Module.End K V}
+    [NeZero n] (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
+    (hirr : IsWeylIrred A B) {C : Module.End K V}
+    (hA : C * A = A * C) (hB : C * B = B * C) :
+    ∃ c : K, C = c • (1 : Module.End K V) := by
+  obtain ⟨v, hv0, hv⟩ := h.exists_fixed_eigenvector hn hζ
+  set b := h.basisOrbit hn hζ hirr hv0 hv with hb
+  have hbj : ∀ j : Fin n, b j = (B ^ (j : ℕ)) v := fun j => by
+    rw [hb, IsWeylPair.basisOrbit_apply]
+  -- `C v` is fixed by the clock, because `v` is and `C` commutes with it.
+  have hCv : A (C v) = C v := by
+    have h1 : (C * A) v = (A * C) v := by rw [hA]
+    have h2 : C v = A (C v) := by simpa [Module.End.mul_apply, hv] using h1
+    exact h2.symm
+  set c := fun j : Fin n => b.repr (C v) j with hc
+  have hexp : ∑ j : Fin n, c j • (B ^ (j : ℕ)) v = C v := by
+    have h1 := b.sum_repr (C v)
+    simpa [hbj, hc] using h1
+  -- The clock multiplies the `j`-th coordinate by `ζ^j`.
+  have hA_exp : A (∑ j : Fin n, c j • (B ^ (j : ℕ)) v)
+      = ∑ j : Fin n, (c j * ζ ^ (j : ℕ)) • (B ^ (j : ℕ)) v := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_smul, h.apply_pow (μ := 1) (by simpa using hv) (j : ℕ), mul_one, smul_smul]
+  -- Being fixed forces every coordinate off `j = 0` to vanish.
+  have hzero : ∑ j : Fin n, (c j * ζ ^ (j : ℕ) - c j) • (B ^ (j : ℕ)) v = 0 := by
+    have h1 : ∑ j : Fin n, (c j * ζ ^ (j : ℕ)) • (B ^ (j : ℕ)) v
+        = ∑ j : Fin n, c j • (B ^ (j : ℕ)) v := by
+      rw [← hA_exp, hexp]; exact hCv
+    simp only [sub_smul]
+    rw [Finset.sum_sub_distrib, h1, sub_self]
+  have hli := h.linearIndependent_orbit hn hζ hv0 hv
+  rw [Fintype.linearIndependent_iff] at hli
+  have hcoef := hli _ hzero
+  have hkill : ∀ j : Fin n, j ≠ 0 → c j = 0 := by
+    intro j hj
+    have hjpos : 0 < (j : ℕ) := Nat.pos_of_ne_zero (fun hz => hj (Fin.ext (by simpa using hz)))
+    have hne : ζ ^ (j : ℕ) ≠ 1 := by
+      intro hone
+      have hdvd : n ∣ (j : ℕ) := (hζ.pow_eq_one_iff_dvd _).mp hone
+      exact absurd (Nat.le_of_dvd hjpos hdvd) (by have := j.2; omega)
+    have h1 : c j * (ζ ^ (j : ℕ) - 1) = 0 := by
+      have := hcoef j; ring_nf at this ⊢; linear_combination this
+    rcases mul_eq_zero.mp h1 with h' | h'
+    · exact h'
+    · exact absurd (by linear_combination h' : ζ ^ (j : ℕ) = 1) hne
+  -- So `C v = c₀ • v`, and the shift spreads that scalar over the whole basis.
+  have hCv0 : C v = c 0 • v := by
+    rw [← hexp,
+      Finset.sum_eq_single_of_mem (0 : Fin n) (Finset.mem_univ _)
+        (fun j _ hj => by rw [hkill j hj, zero_smul])]
+    simp
+  have hBpow : ∀ j : ℕ, C * B ^ j = B ^ j * C := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih => rw [pow_succ, ← mul_assoc, ih, mul_assoc, hB, ← mul_assoc]
+  refine ⟨c 0, b.ext fun j => ?_⟩
+  have hcomm : C ((B ^ (j : ℕ)) v) = (B ^ (j : ℕ)) (C v) := by
+    have h1 := congrArg (fun f : Module.End K V => f v) (hBpow (j : ℕ))
+    simpa [Module.End.mul_apply] using h1
+  rw [hbj j, hcomm, hCv0, map_smul]
+  simp
 
 end FiniteDim
 

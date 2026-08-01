@@ -2,8 +2,10 @@
 # Proxigap.Domain.Metaplectic — pinning the S/T convention
 
 The `(S·T)³` relation was reported as `= c·I` and the SL₂ normalization predicts
-`scalar × PARITY`.  This module settles it: **the harness never tested `c·I`, and
-the two forms are incompatible.**
+`scalar × PARITY`.  The two forms are incompatible — that is
+`incompatible_of_scalar_and_parity`, proved below and unaffected by anything that
+follows.  **Which** of them holds was got wrong here, and is corrected in the next
+section.
 
 ## The harness's own conventions (`experiments/st_modular_relations.py`)
 
@@ -16,14 +18,54 @@ the two forms are incompatible.**
    tested:  (S·T)³ =? c·S²    and  (S·T_quad)³ =? c·S²     (lines 511, 543)
 ```
 
-So the measured relation is `(S·T)³ = c·S² = (c·n)·J` — a scalar times the
-**parity**, exactly the SL₂ normalization.  `c·I` was never a hypothesis of the
-test; the report of `= c·I` is a misreading of the harness's own comparand.
-
 `incompatible_of_scalar_and_parity` makes the reconciliation a theorem rather than
 a remark: for `n ≥ 3` no nonzero operator is simultaneously a scalar and a scalar
 times the parity, so the two forms are not two normalizations of one fact — one
 of them is simply false.
+
+## CORRECTION — `c·I` is the true form, and the harness tested the wrong operator
+
+An earlier version of this header concluded from the above that "the report of
+`= c·I` is a misreading of the harness's own comparand" and that the parity form
+"is the form that holds".  **Both conclusions are wrong.**  Direct computation
+(`experiments/metaplectic_anomaly_weil_index.py`, 50-digit `mpmath`, exact to
+`10⁻⁴⁷`, plus float sweep to `n = 512`):
+
+```text
+   with the harness's T_quad = ζ_n^{j²} = τ^{2j²}   (the LEVEL-2 character):
+        (S·T_quad)³  is proportional to NOTHING — not I, not J, not S².
+        So the parity form does not hold either; the harness's operator
+        satisfies no scalar relation at all.
+
+   with the WEIL phase T = diag(τ^{j²}),  τ of order 2n,  τ² = ζ_n:
+        (S·T)³   =  n^{3/2} · ζ₈ · I           ζ₈ = e^{2πi/8}
+        (Ŝ·T)³   =  ζ₈ · I                     Ŝ = S/√n unitary
+        (Ŝ·T)⁶   =  i · I
+        (Ŝ·T)²⁴  =  I
+        Σ_j τ^{j²} = √n · ζ₈                   the Weil Gauss sum
+```
+
+So `c·I` is correct, and this module's own next section already contained the
+explanation: `T_quad` is the *square* of the Weil quadratic phase.  The
+observation was right; only the inference drawn from it was wrong.  The harness
+was cubing the wrong operator, which is why neither comparand fitted.
+
+Three consequences worth recording, none of them Lean-verified here:
+
+* **The anomaly is `n`-independent.**  `ST.WEIL.CENTRAL.MEASURED` reports
+  `c = n·√(n/2)·(1+i)`, fitted at `n = 16, 32`.  That is the same number as
+  `n^{3/2}·ζ₈`, written so as to hide the structure: the `n^{3/2}` is three
+  un-normalized Fourier transforms and carries no content, and what remains is a
+  pure 8th root of unity — **the Weil index**.  Status should move from measured
+  to derived.
+* **The `ℤ/8` is the expected one.**  The Witt group of finite quadratic forms is
+  `ℤ/8`, which is where a Weil index lives; this agrees with R55/R58's `ℤ/8` and
+  with the corpus's own "ζ₈ anomaly's mod 8" remark, previously unexplained.
+* **`(Ŝ·T)²⁴ = I` is the eta/theta 24.**  The projective `SL₂` representation
+  becomes linear on a `ℤ/24` cover — the Dedekind eta multiplier system.  Also
+  `√2 = ζ₈ + ζ₈⁻¹`, so the anomaly, the fold's operator norm `‖T‖ = √2`
+  (`univ/Completeness.lean`), and B5's dichotomy-breaking algebraic irrational are
+  **one 8th root of unity**, not three coincidences.
 
 ## Two further convention facts, recorded
 
@@ -39,12 +81,17 @@ of them is simply false.
 
 ## Scope
 
-The full operator identity `(S·T_quad)³ = c·(parity)` is **not** proved here.  Its
-entrywise content is `Weil.complete_square_measured` (complete and measured); what
-is missing is the matrix-bookkeeping layer, and that layer cannot be written
-against the harness's `T_quad` until the `τ` versus `ζ_n` mismatch above is fixed
-at the source.  Stating the convention correctly is the prerequisite, and that is
-this module.
+No operator identity for `(S·T)³` is proved here.  The target is now known — it is
+`n^{3/2}·ζ₈·I` with the Weil phase, not `c·(parity)` with the harness's — and the
+`τ` versus `ζ_n` mismatch that blocked the matrix-bookkeeping layer is diagnosed
+rather than merely suspected.  What is still missing for a Lean proof is the Gauss
+sum in the form `Σ_j τ^{j²} = √n·ζ₈`; `Weil.lean`'s `gauss_two_pow_closed` is the
+entrywise machinery, and bridging it to that closed form (which needs `√n` and so
+needs `ℂ`, hence `NormBound`'s analysis perimeter) is the remaining work.
+
+Until then the numerical status is honest: `experiments/metaplectic_anomaly_weil_index.py`
+is a computation, not a proof.  `incompatible_of_scalar_and_parity` is the only
+theorem in this module and it is independent of all of the above.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -83,7 +130,9 @@ different statements: as soon as some point of `ℤ/n` is not its own negative �
 i.e. for every `n ≥ 3` — an operator cannot be both unless both scalars vanish.
 
 So `(S·T)³ = c·I` and `(S·T)³ = c'·S² = (c'n)·J` are not two normalizations of one
-fact.  The harness compares against `S²`, and that is the form that holds. -/
+fact; exactly one can hold.  Per the CORRECTION in the header, the one that holds
+is `c·I`, with `c = n^{3/2}·ζ₈`, once the quadratic phase is the Weil one `τ^{j²}`
+rather than the harness's `τ^{2j²}`. -/
 theorem incompatible_of_scalar_and_parity [DecidableEq (ZMod n)] {c c' : R} {a : ZMod n}
     (ha : a ≠ -a)
     (hEq : ∀ f : ZMod n → R, ∀ j : ZMod n,
