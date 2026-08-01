@@ -27,9 +27,22 @@ fold = TIMELIKE"). What is new is the middle clause — that the timelike axis i
 | | **radial** | **angular** |
 |---|---|---|
 | object | the fold `T`, the `v₂` filtration, the tower | characters, Galois `(ℤ/n)ˣ`, metaplectic |
+| acts | *between* levels, `ℂ[μ_n] → ℂ[μ_{n/2}]` | *within* a level |
 | role | time, entropy, the arrow | observables, phase, interference |
-| character | classical, dissipative, **divisible** | quantum, unitary, **indivisible** |
+| character | **phase-free**, dissipative, **divisible** | quantum, unitary, **indivisible** |
 | fixes the crystal? | yes, for any `D·B = n` | only at `D = B = √n` |
+
+**Read this table with two corrections** [both 2026-08-01]. (i) The radial row says
+*phase-free*, **not** "classical": the fold is a bounded operator between complex
+inner-product spaces and §IV.1's theorem is an `ℓ²` bound about it, so the radial axis
+is not Hilbert-space-free. What is true is that its matrix is real and non-negative in
+the natural basis, so `Θ` is recoverable from `|Θ|²`. The headline is therefore *all
+**phase** content is angular*. (ii) These are **not two independent axes**. There is one
+Hilbert space per level; the angular operators act within a level and the radial one maps
+between levels. The object is a **tower of Hilbert spaces with contractions**, each
+carrying a unitary representation — the UHF/AF shape — and the two directions form a
+*semidirect* product (`fold ∘ (×u) = (×u²) ∘ fold`), not a product. A two-column table
+overstates the separation.
 
 ---
 
