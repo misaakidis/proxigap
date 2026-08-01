@@ -232,6 +232,31 @@ def main():
     print("  Physical 'time' for interference/Talbot lives on angular U(t);")
     print("  radial fold time is coarse-graining, not the same generator.")
 
+    # A7 quadratic free evolution (Talbot-shaped)
+    print()
+    print("=" * 72)
+    print("A7  Quadratic angular Hamiltonian H=N² — Talbot-shaped revivals")
+    print("=" * 72)
+    n = 16
+    f = [0j] * n
+    f[0] = 1.0
+
+    def U_N2(f, t):
+        fh = dft_matrix_apply(f)
+        gh = [fh[r] * cmath.exp(-2j * math.pi * (r * r) * t / n) for r in range(n)]
+        return idft(gh)
+
+    # self-images when 2 t / n ∈ ℤ for all r² phases mod 1, i.e. t ∈ (n/gcd(2,n)) ℤ ...
+    # for integer lattice, full revival at t=n; half-Talbot-like at t=n/2
+    for t in (0, n // 4, n // 2, n):
+        g = U_N2(f, t=float(t))
+        dens = [abs(z) ** 2 for z in g]
+        peaks = sorted(((dens[x], x) for x in range(n)), reverse=True)[:4]
+        print(f"  U_{{N²}}(t={t:>2}): top |ψ|² sites "
+              + ", ".join(f"x={x}:{p:.3f}" for p, x in peaks))
+    print("  Quadratic phases on H_n = optical Talbot carpet substrate")
+    print("  (Berry–Klein / measured Gauss-sum images — EXPERIMENTAL.CONTACT).")
+
 
 if __name__ == "__main__":
     main()
