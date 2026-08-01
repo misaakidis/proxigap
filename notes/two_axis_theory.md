@@ -73,7 +73,7 @@ This is the case for the theory. Each item is something textbook QM *postulates*
 | interference | derived and **exact**: subgroup power sums vanish identically — stronger than archimedean, which only cancels approximately | **THM** (`psum_block_eq_zero`) |
 | arrow of time | derived, algebraically: `T*T ≠ TT*` gives a direction with no ensemble, no coarse-graining, no environment | **THM** (B1) |
 | the second law *and* least action | one statement: the norm defect **is** a discrete Dirichlet energy, so the arrow is gradient descent and the crystal is its minimiser | **THM**, Lean (`l2Sq_defect_eq_odd_energy`) |
-| the Born rule | forced, in `ℂ`: the pullback tower `M₁→M₂→M₄→⋯` is UHF(2^∞), whose tracial state is **unique** and uniform | DERIV, **mine, unformalized** |
+| the Born rule | forced: the tracial state on `M_n(F)` is **unique** and is `trace/n` | **THM**, Lean, field-agnostic (`UniqueTrace`) — *tower-stability (UHF) still unproved* |
 | a preferred basis | the character basis, because it diagonalises the Galois action — a *symmetry* mechanism, **not** einselection | DERIV |
 | quantum ≠ classical | the metaplectic layer is **indivisible** with a rank obstruction at `(ŜT)³`; the fold is divisible | DERIV |
 
@@ -159,11 +159,21 @@ Not gaps in effort — each follows from something proved.
 
 ## VI. Honest assessment
 
-**The decisive weakness.** There are **no interactions**. One fixed evolution, no
-forces, no bound states, no chemistry [`UNIVERSALITY…`, banked]. A theory of physics
-whose objects have no parts cannot describe anything with parts. Everything above is
-kinematics plus one dissipative map, and no amount of axis-separation fixes that.
-This is the first thing an honest reader will say and they will be right.
+**The decisive weakness — RESTATED, because the first version was false.** It is *not*
+that there are no interactions: `INTERACTION.EXISTS.AND.IS.INTERFERENCE…` [**THM**,
+Lean] shows the energy is **not** additive on disjoint unions, the defect is exactly the
+interference cross term, and it is nonzero (witness `interaction 1 {1} {-1} = -2`). What
+is true is that it vanishes *exactly on the dark configurations*, so "the crystal has
+matter and no interactions" is right about the **crystal** and wrong about the model.
+
+The real weakness is sharper: **interaction energy without interaction dynamics.** The
+cross term exists but cannot act, because the dynamics is the fold and the fold is fixed
+by the domain's arithmetic rather than *generated* by `H` — there is no `exp(-iHt)` and
+no time parameter for one. So the binding constraint is the absence of any **map from
+energies to evolutions**. That is still fatal for describing anything with parts, and
+still the first thing an honest reader will say; but the earlier phrasing was false and
+this one is not. (That absence is an observation about what the theory contains, not a
+theorem — it is not formalized and probably cannot be.)
 
 **The token claim is dead.** Every empirical row audited to zero: flatness 0 bits,
 holography a units convention, deployment not an independent sample. H1 is
@@ -189,13 +199,14 @@ correspondence to the world.
 
 Ranked by (would-settle-something) × (reachable):
 
-1. **Formalize the Born derivation.** The UHF unique-trace argument is the single
-   most valuable unproved item — it converts a postulate into a theorem. Needs
-   double commutant (a dimension count in finite dimensions) plus uniqueness of the
-   trace on a UHF algebra.
-2. **Interactions, or a proof that there are none.** Either find a second operation
-   that couples two configurations, or prove the model admits none. Currently the
-   absence is observed, not proved, and it is the theory's binding constraint.
+1. ~~**Formalize the Born derivation.**~~ **DONE at the finite level**
+   (`UniqueTrace.tracial_state_unique`, THM, field-agnostic). Remaining: the
+   double-commutant step for an end-to-end result, and UHF theory — absent from
+   mathlib — for tower-stability.
+2. ~~**Interactions, or a proof that there are none.**~~ **DONE, and it went the other
+   way**: interactions exist and vanish exactly on the crystal (THM). The live question
+   is the sharper one — is there *any* map from energies to evolutions? If not, that
+   should become a theorem rather than an observation.
 3. **Vacuum uniqueness at char `p`** — `harith`, and provably needing an archimedean
    input [R44]. The theory's one genuinely open mathematical problem.
 4. **A gas witness.** Every reachable parameter gives crystal-only dark states, in
