@@ -73,7 +73,7 @@ This is the case for the theory. Each item is something textbook QM *postulates*
 | interference | derived and **exact**: subgroup power sums vanish identically — stronger than archimedean, which only cancels approximately | **THM** (`psum_block_eq_zero`) |
 | arrow of time | derived, algebraically: `T*T ≠ TT*` gives a direction with no ensemble, no coarse-graining, no environment | **THM** (B1) |
 | the second law *and* least action | one statement: the norm defect **is** a discrete Dirichlet energy, so the arrow is gradient descent and the crystal is its minimiser | **THM**, Lean (`l2Sq_defect_eq_odd_energy`) |
-| the Born rule | forced: the tracial state on `M_n(F)` is **unique** and is `trace/n` | **THM**, Lean, field-agnostic (`UniqueTrace`) — *tower-stability (UHF) still unproved* |
+| ~~the Born rule~~ **the unique *tracial* state is uniform** | **THM** for the conditional (`UniqueTrace`, Lean, field-agnostic) — **but this is NOT a derivation of Born**: `M_n(ℂ)` has an `n²−1`-dimensional simplex of states and traciality forces `ρ = I/n` by itself, so the assumption is most of the conclusion. Corrected on audit. |
 | a preferred basis | the character basis, because it diagonalises the Galois action — a *symmetry* mechanism, **not** einselection | DERIV |
 | quantum ≠ classical | the metaplectic layer is **indivisible** with a rank obstruction at `(ŜT)³`; the fold is divisible | DERIV |
 
