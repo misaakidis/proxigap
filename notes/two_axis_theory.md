@@ -1,0 +1,211 @@
+# A two-axis theory of quantum physics on the code crystal — PROPOSAL
+
+**Status: PROPOSAL, unadjudicated.** Nothing here is banked as a claim. Every line
+carries a status tag; the tags are the point. Written 2026-08-01.
+
+The organising discovery is `FOLD.IS.CLASSICAL.INDIVISIBILITY.IS.METAPLECTIC.AND.THE.OBSTRUCTION.IS.RANK`
+[DERIV]: **the fold is a divisible, hence classical, stochastic process, and all
+quantum content is angular.** The corpus had been calling the fold "the dynamics",
+and that single conflation is why measurement, decoherence, and collapse looked
+unanswerable — they were being asked of the wrong axis.
+
+This note asks what theory you get if you take the split as a *founding axiom*
+rather than a discovery.
+
+---
+
+## I. The one structural principle
+
+> **Axis separation.** The radial direction carries *dynamics* and is classical.
+> The angular direction carries *observables* and is quantum. Nothing crosses
+> shells except by folding.
+
+The last sentence is `DEEP.md`'s own banked wording ("Galois action = SPACELIKE,
+fold = TIMELIKE"). What is new is the middle clause — that the timelike axis is
+*classical* — and that it is promoted from observation to axiom.
+
+| | **radial** | **angular** |
+|---|---|---|
+| object | the fold `T`, the `v₂` filtration, the tower | characters, Galois `(ℤ/n)ˣ`, metaplectic |
+| role | time, entropy, the arrow | observables, phase, interference |
+| character | classical, dissipative, **divisible** | quantum, unitary, **indivisible** |
+| fixes the crystal? | yes, for any `D·B = n` | only at `D = B = √n` |
+
+---
+
+## II. Primitives and axioms
+
+Deliberately thin. The base is *two integers*.
+
+**Primitives.**
+- **P1.** A finite cyclic group `μ_n`, `n = 2^v`. (The boundary of the tree; the
+  leaves.) [banked setup]
+- **P2.** A field `F` with `μ_n ⊆ F*` — either `𝔽_p` with `p ≡ 1 mod n`, or `ℂ`.
+  [banked setup]
+- A **state** is a function `μ_n → F`; a configuration is a subset (its indicator).
+
+**Axioms.**
+- **A1** (axis separation) — §I. **This is the only new axiom.**
+- **A2** (dynamics) — time evolution is the fold `T`, one step down the `v₂`
+  filtration. There is exactly one dynamics, it is **not unitary**, and its
+  consistency condition is one-sided norm non-increase, not unitarity.
+  [`FOLD.CONTRACTION.IS.QUANTUM.COMPLETENESS…`, THM in Lean]
+- **A3** (observables) — an observable is a **band**: a finite set of characters.
+  Measurement is Fourier restriction to the band; the record is the syndrome.
+  [`MEASUREMENT.IS.BAND.RESTRICTION…`, DERIV]
+- **A4** (budget) — an observer's band has size `q ≪ n`.
+  [R128 B2's "budget-limited probe", banked]
+
+No continuous parameter appears. The whole family is fixed by `(v, log₂ p)`
+[`NINE.ARGUMENTS…`, DERIV].
+
+---
+
+## III. What is derived rather than assumed
+
+This is the case for the theory. Each item is something textbook QM *postulates*.
+
+| Postulate in QM | Here | Status |
+|---|---|---|
+| Hilbert space, its dimension | forced: from the clock–shift relations alone, exactly one irrep, dimension exactly `n` | **THM**, Lean (`StoneVonNeumann`) |
+| observables form an algebra | forced: commutant `= ℂ·1`, so the algebra is all of `M_n(ℂ)` — simple, unique trace, no superselection | **THM** (Schur) + DERIV (double commutant, unformalized) |
+| uncertainty relation | derived, and **sharp**: `\|supp f\|·\|supp f̂\| ≥ n`, attained exactly by blocks | **THM**, Lean, field-agnostic (`SelfDual`) |
+| interference | derived and **exact**: subgroup power sums vanish identically — stronger than archimedean, which only cancels approximately | **THM** (`psum_block_eq_zero`) |
+| arrow of time | derived, algebraically: `T*T ≠ TT*` gives a direction with no ensemble, no coarse-graining, no environment | **THM** (B1) |
+| the second law *and* least action | one statement: the norm defect **is** a discrete Dirichlet energy, so the arrow is gradient descent and the crystal is its minimiser | **THM**, Lean (`l2Sq_defect_eq_odd_energy`) |
+| the Born rule | forced, in `ℂ`: the pullback tower `M₁→M₂→M₄→⋯` is UHF(2^∞), whose tracial state is **unique** and uniform | DERIV, **mine, unformalized** |
+| a preferred basis | the character basis, because it diagonalises the Galois action — a *symmetry* mechanism, **not** einselection | DERIV |
+| quantum ≠ classical | the metaplectic layer is **indivisible** with a rank obstruction at `(ŜT)³`; the fold is divisible | DERIV |
+
+Also derived: the metaplectic anomaly is the **Weil index** `ζ₈`, `n`-independent,
+with `(ŜT)²⁴ = I` the eta/theta 24 [DERIV]; and `√2 = ζ₈ + ζ₈⁻¹` is simultaneously
+the fold's operator norm, the Born normalisation, and B5's dichotomy-breaking
+irrational — one root of unity doing four jobs [DERIV].
+
+---
+
+## IV. The four distinctive claims
+
+Where this differs from textbook QM in substance, not vocabulary.
+
+### 1. Unitarity is not fundamental. It is what happens on the crystal.
+
+The strongest idea here, and nearly proved. `foldT_l2Sq_eq_iff_mem_depthSector_one`
+[**THM**, Lean] says the fold is norm-preserving **exactly** on radial depth `≥ 1`,
+and `l2Sq_pullback` [**THM**, Lean] says depth `k` gives exactly `k` lossless folds.
+So:
+
+> **Unitary evolution is evolution restricted to the crystal.** Off it, evolution is
+> strictly contracting, at a rate equal to the Dirichlet energy of the slope.
+
+This is not vacuous, because it says *when* unitarity fails and *by how much*.
+"Why is the world unitary?" becomes "because it is crystalline, and unitarity holds
+exactly there" — with a computable failure mode rather than an appeal.
+
+**Fence** [DERIV, this session]: crystallinity is **scale-relative**. Depth `k` buys
+exactly `k` lossless folds and no more; past its own depth the crystal is generic and
+dissipates like anything else.
+
+### 2. Probability is not a postulate; it is what passing to `ℂ` costs.
+
+Two tiers, and the boundary is the analysis quarantine
+[`CHAR.P.CIRCLE.GIVES.INTERFERENCE.WITHOUT.INTENSITY…`, DERIV]:
+
+- **char `p`**: superposition, exact interference, phase, frequency, and a sharp
+  uncertainty relation — with **no probability at all**, because `|·|²` needs an
+  *ordered* field and `𝔽_p` has none.
+- **`ℂ`**: intensities exist, and the state is then *forced* — unique trace on UHF.
+
+So the Born rule is a consequence of wanting intensities, not an axiom. And
+interference is the more primitive phenomenon: it survives where probability cannot.
+
+### 3. Measurement and time evolution are the two legs of one factorization.
+
+`D·B = n` splits the tower. The band exhausts the `D`-leg in `log₂D` folds; the
+remaining `log₂B` folds are the `B`-leg [DERIV, this session, exact at four
+parameter sets]. Along the way, **measurement resolution halves per fold** — one bit
+of information about the initial state per tick, the epistemic counterpart of B1.
+
+And the crystal is the **dark state** of a band measurement — zero syndrome, by
+admissibility [reading of `Ew_block_eq_zero`]. With `crystal_eq_stationary` that is
+a two-axis characterisation: *radially the fixed point, angularly invisible* —
+dynamically inert and epistemically dark, both within its depth.
+
+### 4. The classical/quantum boundary is an axis, not a scale.
+
+No decoherence is needed and none is available: R106 killed "powder = decoherence"
+on three counts, and the einselection mechanism was **unsourced**. Under A1 that is
+the expected outcome — classicality is not emergent from environment coupling,
+it *is* the radial axis, and always was. This is a genuinely different stance from
+decoherence programmes, and it retroactively explains why every decoherence hunt in
+this corpus failed.
+
+---
+
+## V. What the theory forbids, structurally
+
+Not gaps in effort — each follows from something proved.
+
+| Absent | Because |
+|---|---|
+| entanglement | crystal is Lagrangian ⟹ `N(S) = S` ⟹ **zero logical operators** ⟹ one stabilizer state, no tensor factorization |
+| density-matrix freedom | the trace is **unique**; the state is determined, not underdetermined |
+| exchange statistics | no `S_B`-representation off the crystal; configurations are `Finset`-valued (subsets, not multisets) hence entirely antisymmetric |
+| Bohmian trajectories | `v = ∇S/m` needs a phase gradient; totally disconnected ⟹ no gradient |
+| the measurement problem | one evolution, so the paradox is **not statable** |
+| horizon as a locus | killed twice; survives only as an information-**capacity** surface |
+
+---
+
+## VI. Honest assessment
+
+**The decisive weakness.** There are **no interactions**. One fixed evolution, no
+forces, no bound states, no chemistry [`UNIVERSALITY…`, banked]. A theory of physics
+whose objects have no parts cannot describe anything with parts. Everything above is
+kinematics plus one dissipative map, and no amount of axis-separation fixes that.
+This is the first thing an honest reader will say and they will be right.
+
+**The token claim is dead.** Every empirical row audited to zero: flatness 0 bits,
+holography a units convention, deployment not an independent sample. H1 is
+*falsified* by published data (Pizzi–Knolle–Nunnenkamp 2021); H1′ is the repair. So
+this is a theory of a **class of mathematical objects**, not a claim about our
+universe, and it should be presented that way.
+
+**What it genuinely has.** A very thin base (two integers, one new axiom) from which
+an unusual amount is *derived* rather than postulated — dimension, algebra,
+uncertainty, interference, the arrow, least action, and (conjecturally) the Born
+rule. And a sharp, novel stance on unitarity.
+
+**Mortality warning.** This program's physics interpretations have historically had
+roughly a 70% mortality rate on audit ([VOCAB], [PUN], [KILLED as decorative],
+"true and empty", [NUMEROLOGY], 5-of-7, 2-of-6). Expect several rows of §III–IV to
+die. The survivors have always been statements about *one operator or one group*,
+provable in isolation; the casualties have always been statements about
+correspondence to the world.
+
+---
+
+## VII. What would move it
+
+Ranked by (would-settle-something) × (reachable):
+
+1. **Formalize the Born derivation.** The UHF unique-trace argument is the single
+   most valuable unproved item — it converts a postulate into a theorem. Needs
+   double commutant (a dimension count in finite dimensions) plus uniqueness of the
+   trace on a UHF algebra.
+2. **Interactions, or a proof that there are none.** Either find a second operation
+   that couples two configurations, or prove the model admits none. Currently the
+   absence is observed, not proved, and it is the theory's binding constraint.
+3. **Vacuum uniqueness at char `p`** — `harith`, and provably needing an archimedean
+   input [R44]. The theory's one genuinely open mathematical problem.
+4. **A gas witness.** Every reachable parameter gives crystal-only dark states, in
+   both characteristics. Either exhibit an unstructured dark state or prove none
+   exists; this is `harith` from the measurement side.
+5. **Resolve the unitarity fence.** Since crystallinity is scale-relative, "the world
+   is unitary because it is crystalline" needs a depth budget. What sets it?
+
+---
+
+*Vocabulary check per `map_680.md`: this note introduces no new names. "Radial",
+"angular", "band", "crystal", "fold", "shell", "dark state" are all banked terms;
+"axis separation" is a label for a banked sentence, not a new object.*
