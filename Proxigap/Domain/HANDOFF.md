@@ -1,6 +1,9 @@
 # HANDOFF — the problem, the object, the target, and where to look
 
-Written 2026-07-28 at the end of a long session. Everything below is either a
+Written 2026-07-28 at the end of a long session.  **The physics/quantum layer has a
+separate handoff:** `notes/handoff_quantum_layer.md` (2026-08-01) — scoped to that
+thread, BIT-GAIN on `harith` zero, and carrying two reversals of the corpus's own prior
+corrections that anyone working near `Metaplectic.lean` or `SEVEN.PHENOMENA` must read. Everything below is either a
 machine-checked theorem in `Proxigap/Domain/` or a measurement in
 `experiments/`; the corpus tag after each claim is its entry in
 `corpus/ledger.json` (search by `id`). Read `GAPS.md` for the gap-by-gap detail
