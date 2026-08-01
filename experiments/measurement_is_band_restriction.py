@@ -137,8 +137,61 @@ def part4_no_gas():
     print("      RESTATES harith; it does not advance it, and no gas witness is claimed.")
 
 
+def part5_what_the_remaining_folds_do():
+    """The follow-up this file registered: the band dies at fold ~log2(q) but the
+    tower runs to v. What happens in the remaining folds?
+
+    ANSWER: they are the B-LEG of the (D,B) factorization, and they DISSIPATE THE
+    CRYSTAL. Not slack, and not empty of dynamics -- empty of MEASURABLE dynamics.
+    """
+    print("\n5. WHAT THE POST-BLINDNESS FOLDS DO: they are the B-leg, and they erase")
+    hdr = (f"   {'v':>3} {'q':>6} {'log2D':>6} {'log2B':>6} {'blind at':>9}"
+           f" {'crystal modes':>14} {'B':>6} {'folds left':>11}")
+    print(hdr)
+    for v, q in [(6, 12), (8, 50), (10, 200), (20, 4096)]:
+        n = 2 ** v
+        D = 1
+        while D <= q:
+            D *= 2
+        B = n // D
+        band = set(range(1, q + 1))
+        blind = next(k for k in range(64) if not {r for r in band if r % 2 ** k == 0})
+        cmodes = len([r for r in range(n) if r % D == 0])
+        assert blind == D.bit_length() - 1 and cmodes == B      # the two exact facts
+        print(f"   {v:>3} {q:>6} {D.bit_length()-1:>6} {B.bit_length()-1:>6} {blind:>9}"
+              f" {cmodes:>14} {B:>6} {v-blind:>11}")
+    print("   band blind at fold log2(D) EXACTLY; crystal modes = B EXACTLY; and")
+    print("   log2(D) + log2(B) = v, which is D*B = n. So the tower splits at the band's")
+    print("   death and THE SPLIT IS THE (D,B) FACTORIZATION -- the 7 folds are the B-leg.")
+    print()
+    print("   crystal mode count past its own depth (DepthSector k = {r : 2^k | r}):")
+    for v, q in [(6, 12), (20, 4096)]:
+        n = 2 ** v
+        D = 1
+        while D <= q:
+            D *= 2
+        L = D.bit_length() - 1
+        print(f"     v={v:2d} D=2^{L}: depths {L}..{v} -> "
+              f"{[len([r for r in range(n) if r % 2**k == 0]) for k in range(L, v+1)]}")
+    print("   halves every fold, B -> 1. And univ/Completeness.l2Sq_pullback says depth k")
+    print("   gives EXACTLY k lossless folds -- so past its own depth the crystal is NOT")
+    print("   protected. The image of a union of j cosets of mu_D under the D-power map is")
+    print("   an arbitrary j-subset of mu_B: the block structure is entirely consumed by the")
+    print("   first log2(D) folds, and what remains is generic.")
+    print()
+    print("   AT THE PRIZE (v=20, q~2^12, D=2^13, B=2^7):")
+    print("     folds  1..12 : band SEES,  crystal PROTECTED")
+    print("     fold      13 : band DEAD,  crystal PROTECTED   <- one fold of grace")
+    print("     folds 14..20 : band DEAD,  crystal DISSIPATING  (the 7)")
+    print("   'radical deficit exactly 1' IS that one fold of grace.")
+    print("   DEFLATION: 7 = log2(B) = v - log2(d0(q)), so it is fixed by the PRIZE's q.")
+    print("   'Why 7' reduces to 'why q ~ 2^12', a parameter choice, not a fact about the")
+    print("   model. The number carries no independent significance.")
+
+
 if __name__ == "__main__":
     part1_projective()
     part2_crystal_is_dark()
     part3_resolution_decay()
     part4_no_gas()
+    part5_what_the_remaining_folds_do()
