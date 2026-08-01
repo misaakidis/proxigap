@@ -8968,6 +8968,24 @@
           "kind": "bounds"
         }
       ]
+    },
+    "SELF.DUAL.COSET.IS.THE.FOURIER.EIGENVECTOR.AND.THE.PRIZE.IS.A.SKEW.LAGRANGIAN": {
+      "id": "SELF.DUAL.COSET.IS.THE.FOURIER.EIGENVECTOR.AND.THE.PRIZE.IS.A.SKEW.LAGRANGIAN",
+      "statement": "THE THETA-EIGENVECTOR QUESTION IS RESOLVED, AND NO GAUSS-SUM COMBINATION IS NEEDED: A COSET INDICATOR IS ALREADY A FOURIER EIGENVECTOR, EXACTLY WHEN IT IS SELF-DUAL (experiments/theta_eigenvector_self_dual_coset.py). For H the order-E subgroup of mu_n and Sh the unitary DFT: 1_H is an Sh-eigenvector IFF E^2 = n, i.e. IFF H = H-perp, with eigenvalue EXACTLY 1. Verified as a clean iff at n = 16, 64, 256 over every subgroup order -- eigenvector at E = sqrt(n) and at no other E -- and 1_H then occupies a SINGLE Sh-eigenspace (Sh^4 = I, spectrum {1, i, -1, -i}), so it is a genuine eigenvector and not a combination. THIS CLOSES ST.WEIL.CENTRAL.MEASURED's OPEN ITEM, which read 'theta-eigenvector status needs GAUSS-SUM LINEAR COMBINATIONS, unresolved'. What was missing was the SELF-DUALITY CONDITION, not a Gauss-sum combination. TWO CORRECTIONS THIS FORCES. (1) THE MULTIPLIER IS 1, NOT zeta_8, and the quadratic-phase twist T.1_H is NOT an eigenvector at all. So the metaplectic anomaly is NOT the multiplier of this theta-like vector: the anomaly lives in the GROUP RELATION (Sh.T)^3 = zeta_8.I, a statement about the metaplectic generators, whereas the self-dual coset sits in the EIGENVALUE-1 eigenspace of Sh. Two different objects, and the conjecture that the measured anomaly should be derivable as a theta multiplier is WITHDRAWN. (2) TWO DIFFERENT 'LAGRANGIAN' CONDITIONS ARE IN PLAY AND MUST NOT BE CONFLATED -- symplectic isotropy in phase space (Z/n)^2, which is D*B = n, versus Fourier self-duality of a configuration, which is E^2 = n. FOLD.IS.SYMPLECTIC.REDUCTION's comb stabilizer L = <(B,0),(0,D)> is maximal isotropic for ANY factorization D*B = n, and the prize's (D,B) = (2^13, 2^7) satisfies it; but the associated STATE is Fourier-self-dual only when D = B = sqrt(n) = 2^10. SO THE PRIZE CRYSTAL IS A SKEW LAGRANGIAN -- isotropic but not balanced -- AND IS PROVABLY NOT A FOURIER EIGENVECTOR, off the self-dual point by a factor 2^3 in each coordinate. That is precisely why the corpus's crystal-atom indicators failed the S-eigenvector test: they were prize-shaped. The theta point of the family DOES exist, since v = 20 is even and sqrt(n) = 2^10 is an integer, but the prize instance is not it. NET: the theta reading of the crystal HALF-SURVIVES -- the existence condition is confirmed and is exactly self-duality, the multiplier half is refuted, and the balanced member is a different instance from the prize one.",
+      "status": "DERIV",
+      "home": "experiments/theta_eigenvector_self_dual_coset.py",
+      "home_anchor": "SKEW LAGRANGIAN",
+      "object": "crystal",
+      "track": "census",
+      "form_kind": "classification",
+      "fence": "DISTINCT FROM Domain/Isodual.lean, which proves a DIFFERENT self-duality: Reed-Solomon code isoduality RS[mu_n, n/2]-perp = x . RS[mu_n, n/2] under the bilinear pairing on WORDS. That is about the code; this is about a configuration indicator under the CHARACTER pairing. Different object, different pairing, no overlap. Verified at three values of n over subgroup indicators only; cosets of a subgroup are covered by translation but general configurations are NOT tested, and the 'gas vector' half of ST.WEIL.CENTRAL.MEASURED's open item is untouched. Numerics, not Lean, and not proved for general (n,E) -- though the iff is the standard fact that the Fourier transform of a subgroup indicator is |H| times the indicator of its annihilator, so a proof is routine and would be a good formalizer item.",
+      "note": "Withdraws a conjecture of the assistant's from two rounds earlier (that the crystal is a finite theta function whose multiplier is the measured anomaly). Half fires, half dies; the surviving half resolves a banked open item. Follow-up worth registering: what IS the balanced instance D = B = 2^10 in the family, and does anything else distinguish it?",
+      "edges": [
+        {
+          "to": "ST.WEIL.CENTRAL.MEASURED",
+          "kind": "implies"
+        }
+      ]
     }
   }
 }
