@@ -3,15 +3,18 @@
 
 Aggregator.  The dependency order is the mathematical order.
 
-**Analysis quarantine (invariant, lint-checked).**  Exactly four modules under
-`Domain/` mention `ℂ`: `Crystal` (`complexSmooth`, for char-`0` arguments),
-`Moment` and `Weyl` (Plancherel / large deviations over `AddChar _ ℂ`), and
-`NormBound` (the archimedean norm bound).  `NormBound` satisfies the strong
-form the other three do not — every theorem on its `INTERFACE:` line has a
-`ℂ`-free *statement*, so `PhasePlane` consumes the bound while staying `ℕ`-only.
-Adding a fifth `ℂ` module is a deliberate edit to the allowlist in
-`corpus/lint_analysis_quarantine.py`; run it with
-`python3 corpus/lint_analysis_quarantine.py`.
+**Analysis quarantine (invariant, lint-checked).**  Six modules under `Domain/`
+mention `ℂ`: `Crystal` (`complexSmooth`, for char-`0` arguments), `Moment` and
+`Weyl` (Plancherel / large deviations over `AddChar _ ℂ`), `NormBound` (the
+archimedean norm bound), `Uncertainty` (the Donoho–Stark transform), and
+`PAdicChar` (the additive character of `ℚ_p`, valued in `Circle ⊂ ℂ`).
+`NormBound` satisfies the strong form the others do not — every theorem on its
+`INTERFACE:` line has a `ℂ`-free *statement*, so `PhasePlane` consumes the bound
+while staying `ℕ`-only.  `SelfDual` deliberately does **not** join the list: it
+proves the self-duality condition over an arbitrary field, and only the unitary
+normalization (dividing by `√n`) would need `ℂ`.  Adding a module to the list is
+a deliberate edit to the allowlist in `corpus/lint_analysis_quarantine.py`; run
+it with `python3 corpus/lint_analysis_quarantine.py`.
 
 
 ```text
@@ -202,5 +205,6 @@ import Proxigap.Domain.Diffraction
 -- §1.1–1.2 of Blanco Cabanillas, *p-adic groups in Quantum Mechanics* (TFG, UB 2022).
 -- Genuine ℚ_[p] analysis, not the finite ℤ/n Weyl layer of `StoneVonNeumann`; the two are
 -- not yet connected by any theorem (see each file's header).
+import Proxigap.Domain.SelfDual
 import Proxigap.Domain.PAdicChar
 import Proxigap.Domain.Symplectic

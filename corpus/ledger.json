@@ -8986,6 +8986,28 @@
           "kind": "implies"
         }
       ]
+    },
+    "BLOCK.ATTAINS.UNCERTAINTY.AND.SELF.DUALITY.IS.D.SQUARED.EQUALS.N": {
+      "id": "BLOCK.ATTAINS.UNCERTAINTY.AND.SELF.DUALITY.IS.D.SQUARED.EQUALS.N",
+      "statement": "A BLOCK ATTAINS THE UNCERTAINTY BOUND EXACTLY, AND SELF-DUALITY IS d^2 = n (Proxigap/Domain/SelfDual.lean, all sorry-free, standard axioms, no native_decide, FIELD-AGNOSTIC -- no C anywhere). Vanishing.psum_block_eq_zero gave one half of a block's Fourier transform, p_r(g^j mu_d) = 0 for d not dividing r; psum_block_zero_eq_card_of_dvd supplies THE OTHER HALF, p_r(mu_d) = d when d divides r, since every element of mu_d has x^r = 1 for such r and the sum simply counts. Reading off the two supports as Finsets of exponents: blockSupport d = the multiples of n/d, of size d (card_blockSupport); fourierSupport d = the multiples of d, of size n/d (card_fourierSupport), and mem_fourierSupport_iff certifies that this IS the set where the power sum is nonzero, given (d : F) != 0. TWO CONSEQUENCES. (1) card_blockSupport_mul_card_fourierSupport: |supp| * |supp Fourier| = n EXACTLY. This is Domain.Uncertainty's Donoho-Stark bound N <= |supp f| * |supp DFT f| ATTAINED -- a block is a minimum-uncertainty configuration. Uncertainty.lean states the inequality over ZMod N and needs C in its proof; this is the equality case over an ARBITRARY FIELD with no analysis at all, which is why it belongs on the char-p side of the analysis quarantine. It also machine-checks the sharpness that CHAR.P.CIRCLE.GIVES.INTERFERENCE.WITHOUT.INTENSITY only measured. (2) blockSupport_eq_fourierSupport_iff: the two supports COINCIDE IFF d * d = n, with blockSupport_eq_fourierSupport_iff_card_sq the equivalent balanced form d = blockCount d. That is the self-duality condition H = H-perp, and it is what makes 1_{mu_d} a Fourier eigenvector. It is STRICTLY STRONGER than the symplectic isotropy D*B = n of FOLD.IS.SYMPLECTIC.REDUCTION, which every factorization satisfies. AND THE BALANCED INSTANCE IS THE UNIQUE SIMULTANEOUS FIXED POINT OF BOTH DYNAMICS (experiments/theta_eigenvector_self_dual_coset.py part 4, verified at n = 16, 64, 256): the Lagrangian L = <(B,0),(0,D)> in (Z/n)^2 is isotropic with |L| = n for EVERY factorization D*B = n, but is invariant under the symplectic 90-degree rotation S : (a,b) -> (-b,a) -- the Fourier transform -- ONLY at D = B = sqrt(n). So the RADIAL dynamics (the fold) fixes the crystal for any D*B = n, while the ANGULAR dynamics (S) fixes only the balanced one, and that is WHY the balanced state is Fourier-self-dual: its Lagrangian is. This gives the family a distinguished member on structural rather than numerological grounds -- and it is NOT the prize instance, whose (D,B) = (2^13, 2^7) is isotropic but skew.",
+      "status": "THM",
+      "home": "Proxigap/Domain/SelfDual.lean",
+      "home_anchor": "blockSupport_eq_fourierSupport_iff",
+      "object": "crystal",
+      "track": "structure",
+      "form_kind": "identity",
+      "fence": "The Lean content is the SUPPORT characterization and the self-duality iff, both field-agnostic. It does NOT include the eigenvector statement itself or the eigenvalue 1, which need the unitary normalization by sqrt(n) and hence C; those remain numerics under SELF.DUAL.COSET.IS.THE.FOURIER.EIGENVECTOR. The non-vanishing half is proved at j = 0 (the subgroup), which is where self-duality is a statement about subgroups; general cosets are covered for the vanishing half by Vanishing only. The S-invariance of the Lagrangian in the final clause is a COMPUTATION at three values of n, not a theorem, though the argument is a two-line one (S maps <(B,0),(0,D)> to <(D,0),(0,B)>) and would formalize easily. DISTINCT from Domain/Isodual.lean, which proves Reed-Solomon code isoduality under the pairing on WORDS -- a different object under a different pairing. Nothing here bears on harith.",
+      "note": "Upgrades the Lean-provable core of SELF.DUAL.COSET.IS.THE.FOURIER.EIGENVECTOR from numerics to theorem, and answers that claim's registered follow-up ('what else distinguishes the balanced instance D = B = 2^10?') with the S-invariance result. Also updates Domain.lean's analysis-quarantine header, which had gone stale at 'exactly four modules'. Commit follows.",
+      "edges": [
+        {
+          "to": "SELF.DUAL.COSET.IS.THE.FOURIER.EIGENVECTOR.AND.THE.PRIZE.IS.A.SKEW.LAGRANGIAN",
+          "kind": "implies"
+        },
+        {
+          "to": "CHAR.P.CIRCLE.GIVES.INTERFERENCE.WITHOUT.INTENSITY.AND.UNCERTAINTY.SURVIVES",
+          "kind": "implies"
+        }
+      ]
     }
   }
 }

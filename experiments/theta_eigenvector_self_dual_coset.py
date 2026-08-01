@@ -119,7 +119,34 @@ def part3_prize():
     print("      the corpus's crystal-atom indicators failed the S-eigenvector test.")
 
 
+def part4_s_invariance(vs=(4, 6, 8)):
+    """What distinguishes the balanced instance: its Lagrangian is S-invariant."""
+    print("\n4. THE BALANCED INSTANCE IS THE UNIQUE S-INVARIANT LAGRANGIAN")
+    print("   L = <(B,0),(0,D)> in (Z/n)^2 ;  S:(a,b) -> (-b,a), the symplectic 90-deg rotation")
+
+    def lagr(n, B, D):
+        return frozenset(((i * B) % n, (j * D) % n)
+                         for i in range(n // B) for j in range(n // D))
+
+    for v in vs:
+        n = 2 ** v
+        inv = []
+        for k in range(v + 1):
+            B, D = 2 ** k, n // 2 ** k
+            L = lagr(n, B, D)
+            assert D * B == n and len(L) == n          # isotropic for EVERY factorization
+            if frozenset(((-b) % n, a) for (a, b) in L) == L:
+                inv.append((B, D))
+        print(f"   n={n:4d}: every factorization is Lagrangian (|L| = n);"
+              f"  S-invariant only at {inv}")
+    print("   => radial dynamics (the fold) fixes the crystal for ANY D*B = n;")
+    print("      angular dynamics (S) fixes ONLY the balanced D = B = sqrt(n).")
+    print("      The balanced instance is the unique SIMULTANEOUS fixed point of both,")
+    print("      and that is why its state is Fourier-self-dual: the Lagrangian is.")
+
+
 if __name__ == "__main__":
     part1_iff()
     part2_multiplier()
     part3_prize()
+    part4_s_invariance()
