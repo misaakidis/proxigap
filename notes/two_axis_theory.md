@@ -220,3 +220,39 @@ Ranked by (would-settle-something) × (reachable):
 *Vocabulary check per `map_680.md`: this note introduces no new names. "Radial",
 "angular", "band", "crystal", "fold", "shell", "dark state" are all banked terms;
 "axis separation" is a label for a banked sentence, not a new object.*
+
+---
+
+## VIII. Space is intrinsic to the crystal — and it is `μ_B`
+
+Added 2026-08-01. Banked as `INTRINSIC.SPACE.IS.MU.B.AND.THE.RECURSION.TERMINATES`
+[DERIV]; the identification is a proposal, its two consistency conditions are verified.
+
+A crystal is `μ_D`-periodic, so intrinsically it is not a configuration *in* `μ_n` but a
+function on `μ_n / μ_D ≅ μ_B`, `B = n/D`, with the ultrametric of depth `log₂B`. **That
+is the crystal's own space, and the `log₂B` folds acting on it are its own time.** At the
+prize: `B = 128` points, depth 7 — the same 7 §IV.3's follow-up called the leftover
+`B`-leg, which under this reading is not leftover but *is* intrinsic spacetime.
+
+**`D·B = n` now has three readings**: symplectic isotropy [banked], the uncertainty
+relation `|supp|·|supp 𝓕| = n` [**THM**], and *observer budget × intrinsic space size*.
+Since `D = d0(q)`, the third gives `B = n/d0(q)` — **the more you can measure, the less
+space there is**, product pinned at `n`. An uncertainty relation between *observation and
+extent*.
+
+**Check 1, self-consistency: passes.** Iterating B7 gives
+`p_{Dr}(crystal on μ_n) = D·p_r(blocks on μ_B)`, verified at five `(n,D)` and provable in
+one line. Corollary: intrinsic row `r` pulls back to row `D·r > q`, so **every intrinsic
+row lies outside the original band** — information about the crystal necessarily lives
+where the band cannot see it, exactly as "the crystal is the dark state" requires.
+
+**Check 2, recursion: terminates.** The block-set is itself crystalline for exactly
+`2^(B/2)` of `2^B` block-sets — fraction `2^(-B/2)`, at the prize `2^(-64)`. So
+**self-similar-all-the-way-down is false; the structure is one level deep.** The
+crystallinity is consumed by the quotient, since the image of a union of `j` cosets of
+`μ_D` is an *arbitrary* `j`-subset of `μ_B`.
+
+**Limits.** Intrinsic space inherits `SPATIALITY.IS.DIRICHLET`'s verdict — no order, no
+angle, totally disconnected — so it is a tree boundary and **can never be a manifold**.
+And 128 points with 7 ticks is not a cosmology; it is survivable only because the token
+claim is already dead.
