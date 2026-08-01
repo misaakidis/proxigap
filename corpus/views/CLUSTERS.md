@@ -117,6 +117,8 @@ mindmap
         ▧ HPRINCIPLE.DOES.NOT.TRANSPORT.INTEGRALITY.IS.POINTWISE.AND.CONVEX.INTEGRATION.HAS.NO.SCALES
         ▧ INHERITANCE.NO.WRONG.JOINT.DIAGNOSTIC.YES.THE.LITERATURE.NEVER.SPLITS.H.FROM.R
     main
+      (unclustered)
+        ■ THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY
       metaplectic
         ■ ANGULAR.MOMENTUM.THM
         ■ CODECRYSTAL.GRH.AXIOMATIZATION.THM
@@ -315,6 +317,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
+| (unclustered) | `THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY` | `Proxigap/Domain/FoldNetwork.lean` | — |
 | metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM`, `CODECRYSTAL.GRH.AXIOMATIZATION.THM`, `DIFFRACTION.BRAGG.AND.POWDER.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/CodeCrystal.lean`, `Proxigap/Domain/Diffraction.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
 | rigidity15 | `SLIVER.RATIONAL.THM`, `SLIVER.WALLIS.LIMIT.THM`, `A1.REPAIR.SPINE.AUDIT` | `Proxigap/Domain/Sliver.lean` | — |
 

@@ -276,6 +276,56 @@ theorem monomial_not_mem_depthSector_of_band (hv : 13 ≤ D.v) :
   have := (Nat.pow_dvd_pow_iff_le_right one_lt_two).mp h
   omega
 
+/-! ## 4. The root: the singularity of the tower
+
+The filtration descends `DepthSector 0 = everything ⊇ DepthSector 1 ⊇ ⋯`.  Where does
+it end?  At full depth `k = v` the map `x ↦ x^(2^v) = x^n` is constant on all of `μ_n`,
+so its single fibre is everything and **the sector collapses to the constants**.  The
+tower's terminal object is one-dimensional.
+
+That is this model's **singularity**, in the precise sense Hofmann–Schneider's criterion
+needs: `monomial_mem_depthSector_v_iff` says **only the DC mode `χ_0` reaches the root**,
+every non-constant character dying strictly before it.  So a state's support genuinely
+*vanishes toward the singularity* — not asymptotically, but at an exactly computed height
+`v₂(r)` for each mode (`monomial_mem_depthSector_iff_le_factorization`).
+
+This also identifies the FRONTIER item `PREDICTIONS.md` records as "`𝒯_p` is homogeneous;
+our tower is rooted … *which crystal object is the marked point?*".  The marked point is
+the constants, i.e. the DC mode `χ_0` — the unique mode of infinite `v₂`-height. -/
+
+/-- Every domain point is an `n`-th root of unity. -/
+theorem pow_n_eq_one {x : F} (hx : x ∈ D.pts) : x ^ D.n = 1 := by
+  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
+  rw [← pow_mul, mul_comm i D.n, pow_mul, show D.n = 2 ^ D.v from rfl,
+    D.isRoot.pow_eq_one, one_pow]
+
+/-- **THE ROOT IS ONE-DIMENSIONAL.**  At the tower's full depth the only surviving
+functions are the constants: `x ↦ x^(2^v)` is constant on `μ_n`, so its one fibre is the
+whole domain and the fibre condition degenerates to `f x = f y` for all `x, y`. -/
+theorem depthSector_v_eq_constants (f : ↥D.pts → F) :
+    f ∈ D.DepthSector D.v ↔ ∀ x y : ↥D.pts, f x = f y := by
+  constructor
+  · intro hf x y
+    exact hf x y (by rw [show (2 : ℕ) ^ D.v = D.n from rfl,
+      D.pow_n_eq_one x.2, D.pow_n_eq_one y.2])
+  · intro h x y _
+    exact h x y
+
+/-- **ONLY THE DC MODE REACHES THE ROOT.**  Every non-constant character dies strictly
+before full depth — the precise form of "the state's support vanishes toward the
+singularity". -/
+theorem monomial_mem_depthSector_v_iff {r : ℕ} (hr : r < D.n) :
+    (fun x : ↥D.pts => (x : F) ^ r) ∈ D.DepthSector D.v ↔ r = 0 := by
+  rw [D.monomial_mem_depthSector_iff (le_refl D.v) r]
+  constructor
+  · intro h
+    by_contra hne
+    have hle : (2 : ℕ) ^ D.v ≤ r := Nat.le_of_dvd (Nat.pos_of_ne_zero hne) h
+    have : D.n ≤ r := by rwa [show (2 : ℕ) ^ D.v = D.n from rfl] at hle
+    omega
+  · rintro rfl
+    exact dvd_zero _
+
 end Smooth
 
 end Proxigap.Domain

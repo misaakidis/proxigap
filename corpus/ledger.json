@@ -9088,6 +9088,19 @@
           "kind": "needs"
         }
       ]
+    },
+    "THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY": {
+      "id": "THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY",
+      "statement": "THE TOWER'S ROOT IS ONE-DIMENSIONAL AND ONLY THE DC MODE REACHES IT (Proxigap/Domain/FoldNetwork.lean sec 4, sorry-free, standard axioms, no native_decide, FIELD-AGNOSTIC). Three theorems. (1) pow_n_eq_one: every domain point is an n-th root of unity. (2) depthSector_v_eq_constants: f is in DepthSector v IFF f is constant. At full depth the map x -> x^(2^v) = x^n is constant on all of mu_n, so its single fibre is the whole domain and the fibre condition degenerates to 'f x = f y for all x, y'. THE FILTRATION THEREFORE TERMINATES AT A ONE-DIMENSIONAL SPACE. (3) monomial_mem_depthSector_v_iff: for r < n, chi_r is in DepthSector v IFF r = 0 -- a one-line corollary of the banked exact-height theorem monomial_mem_depthSector_iff, since 2^v | r with 0 < r < n = 2^v is impossible. SO ONLY THE DC MODE REACHES THE ROOT, every non-constant character dying strictly before it, at the exactly computed height v_2(r). THIS IS THE MODEL'S SINGULARITY, in the precise sense Hofmann-Schneider's quantum-completeness criterion needs: a state's support genuinely VANISHES TOWARD THE SINGULARITY, and not asymptotically but at a computed height per mode. IT ALSO SETTLES A FRONTIER ITEM. PREDICTIONS.md records 'T_p is homogeneous; our tower is rooted ... which crystal object is the marked point? Status: FRONTIER'. THE MARKED POINT IS THE CONSTANTS -- equivalently the DC mode chi_0, the unique mode of unbounded v_2-height, and the unique mode surviving to depth v. That identification was proposed several rounds earlier as 'root = singularity' and repeatedly deferred; it is now a theorem rather than a proposal, and the two descriptions coincide because the mode that survives to the root is exactly the mode with no v_2-height obstruction.",
+      "status": "THM",
+      "home": "Proxigap/Domain/FoldNetwork.lean",
+      "home_anchor": "ONLY THE DC MODE REACHES THE ROOT",
+      "object": "crystal",
+      "track": "main",
+      "form_kind": "identity",
+      "fence": "This is a statement about the DepthSector FILTRATION, not about iterating the operator T -- T changes type at each level and is not iterated here. 'Singularity' names one thing: the terminal one-dimensional sector, together with the fact that every non-DC mode leaves the filtration before it. It supplies the foliation endpoint that FOLD.CONTRACTION.IS.QUANTUM.COMPLETENESS's fence named as missing, but it does NOT by itself complete the Hofmann-Schneider import, which additionally needs their functional-Schrodinger setting; and per that claim's fence the collision with black_holes_in_our_research.md's 'no information-LOSS reading, the modern lesson is unitarity (Page curve)' is still unresolved. No metric, no curvature, no horizon is supplied or implied -- the horizon remains killed as a locus. Nothing here bears on harith.",
+      "note": "Closes the 'root = singularity' item deferred across four rounds, and the PREDICTIONS.md FRONTIER entry 'which crystal object is the marked point?'. Cheap in the end -- a one-line corollary of the banked exact-height theorem plus a degenerate-fibre observation -- which is itself worth recording: the item survived four rounds of deferral not because it was hard but because it was never attempted.",
+      "edges": []
     }
   }
 }
