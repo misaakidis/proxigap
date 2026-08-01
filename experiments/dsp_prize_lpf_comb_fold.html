@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DSP-shaped prize story — LPF · comb · FRI fold</title>
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 16px; max-width: 1100px; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 1.15rem; margin: 0 0 6px; font-family: ui-monospace, monospace; }
+  h2 { font-size: 0.95rem; margin: 14px 0 6px; font-family: ui-monospace, monospace; }
+  p, li { margin: 4px 0; }
+  .muted { color: #555; font-size: 0.9rem; }
+  .warn { background: #fff8e6; border: 1px solid #e6c200; padding: 8px 10px; margin: 10px 0; }
+  .ok { background: #eef8ee; border: 1px solid #6a6; padding: 6px 10px; }
+  .bad { background: #f8eeee; border: 1px solid #c66; padding: 6px 10px; }
+  .panel { border: 1px solid #ccc; padding: 8px 10px; margin: 8px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  canvas { border: 1px solid #333; background: #fafafa; display: block; }
+  label { margin-right: 12px; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+  input[type=range] { vertical-align: middle; width: 120px; }
+  button { font: inherit; margin: 2px 6px 2px 0; cursor: pointer; }
+  #verdict { font-family: ui-monospace, monospace; font-weight: 600; }
+  .leg span { display: inline-block; width: 11px; height: 11px; margin-right: 3px; border: 1px solid #333; vertical-align: middle; }
+</style>
+</head>
+<body>
+<h1>DSP-shaped “prize solution” (visualization)</h1>
+<p class="muted">
+  Finite circle Z/n · DFT · brick-wall band LPF · crystal comb · one FRI fold (γ-mix + decimation).
+  <b>Not a prize proof</b> — shows why LPF intuition hits Johnson / darkness, and why dark combs evade the stopband story.
+</p>
+
+<div class="warn">
+  <b>Honest fence:</b> Signal theory explains Johnson (packing) + observer-as-LPF.
+  The prize gap is large <i>structured</i> signals dark to the passband — this viz makes that adversary visible.
+</div>
+
+<div class="panel">
+  <label>n
+    <select id="nSel">
+      <option value="32" selected>32</option>
+      <option value="64">64</option>
+      <option value="16">16</option>
+    </select>
+  </label>
+  <label>D (freq tooth spacing)
+    <input id="Dsl" type="range" min="2" max="16" step="2" value="8" />
+    <span id="Dv">8</span>
+  </label>
+  <label>q (LPF cutoff / band)
+    <input id="qsl" type="range" min="1" max="15" step="1" value="3" />
+    <span id="qv">3</span>
+  </label>
+  <label>γ (FRI mix)
+    <input id="gsl" type="range" min="0" max="628" step="1" value="100" />
+    <span id="gv">1.00</span>
+  </label>
+  <div style="margin-top:6px">
+    <button id="btnCrystal">Signal: crystal comb</button>
+    <button id="btnGas">Signal: random gas</button>
+    <button id="btnCode">Signal: low-degree-ish (smooth)</button>
+    <button id="btnFold">Apply one FRI fold →</button>
+    <button id="btnReset">Reset fold</button>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <h2>1. Spectrum |F̂(r)| — passband vs stopband</h2>
+    <canvas id="spec" width="520" height="200"></canvas>
+    <div class="leg muted" style="margin-top:4px">
+      <span style="background:#4a90d9"></span> passband r=1..q
+      <span style="background:#ddd"></span> stopband
+      <span style="background:#c0392b"></span> |F̂|
+      <span style="background:#27ae60"></span> comb tooth (D|r)
+    </div>
+  </div>
+  <div>
+    <h2>2. After LPF (band keep + DC)</h2>
+    <canvas id="lpf" width="520" height="200"></canvas>
+    <p class="muted">Ideal brick-wall: keep r=0 and |r|≤q (circular). Residual energy in passband = what verifier “sees”.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <h2>3. Time / config on the circle (Re F)</h2>
+    <canvas id="time" width="520" height="160"></canvas>
+  </div>
+  <div style="min-width:280px; flex:1">
+    <h2>Meter</h2>
+    <div id="verdict" class="ok">—</div>
+    <ul class="muted" id="meters"></ul>
+    <p class="muted" id="foldNote"></p>
+  </div>
+</div>
+
+<h2>What to watch</h2>
+<ul>
+  <li><b>Crystal + D &gt; q:</b> teeth sit in stopband → LPF output ≈ DC only → <b>dark</b> (DSP “solution” thinks far energy is invisible — adversary wins the story).</li>
+  <li><b>Crystal + D ≤ q:</b> a tooth enters the passband → Bragg leak → not a vacuum for that band.</li>
+  <li><b>Gas:</b> energy everywhere → LPF still sees passband junk (proximity wants folds to push this away).</li>
+  <li><b>FRI fold:</b> γ-mix even/odd then decimate — watch teeth <b>alias</b> (mode halving / odd kill). Dark combs can stay structured after a fold.</li>
+</ul>
+
+<script>
+/** DFT on Z/n, unitary-ish scaling 1/sqrt(n) for display */
+function dft(f) {
+  const n = f.length;
+  const out = new Array(n);
+  const s = 1 / Math.sqrt(n);
+  for (let k = 0; k < n; k++) {
+    let re = 0, im = 0;
+    for (let t = 0; t < n; t++) {
+      const ang = -2 * Math.PI * k * t / n;
+      re += f[t] * Math.cos(ang);
+      im += f[t] * Math.sin(ang);
+    }
+    out[k] = { re: re * s, im: im * s };
+  }
+  return out;
+}
+function idft(F) {
+  const n = F.length;
+  const out = new Float64Array(n);
+  const s = 1 / Math.sqrt(n);
+  for (let t = 0; t < n; t++) {
+    let re = 0;
+    for (let k = 0; k < n; k++) {
+      const ang = 2 * Math.PI * k * t / n;
+      re += F[k].re * Math.cos(ang) - F[k].im * Math.sin(ang);
+    }
+    out[t] = re * s;
+  }
+  return out;
+}
+function mag(z) { return Math.hypot(z.re, z.im); }
+function lowPass(F, q) {
+  const n = F.length;
+  const G = F.map(z => ({ re: z.re, im: z.im }));
+  for (let k = 0; k < n; k++) {
+    const r = Math.min(k, n - k); // circular distance to 0
+    if (k !== 0 && r > q) { G[k] = { re: 0, im: 0 }; }
+  }
+  return G;
+}
+function passbandEnergy(F, q) {
+  const n = F.length;
+  let e = 0;
+  for (let k = 0; k < n; k++) {
+    const r = Math.min(k, n - k);
+    if (k === 0) continue;
+    if (r >= 1 && r <= q) e += mag(F[k]) ** 2;
+  }
+  return e;
+}
+function totalEnergy(F) {
+  return F.reduce((s, z) => s + mag(z) ** 2, 0);
+}
+
+function crystalSignal(n, D) {
+  // D = frequency tooth spacing (pedagogy: dark iff first tooth D > q).
+  // Spatial support every n/D samples ⇒ DFT supported on multiples of D.
+  // (Support every D samples would put teeth at multiples of n/D — wrong for D>q.)
+  const f = new Float64Array(n);
+  if (D <= 0 || n % D !== 0) return f;
+  const step = n / D;
+  for (let t = 0; t < n; t += step) f[t] = 1;
+  return f;
+}
+function gasSignal(n, seed) {
+  let s = seed | 0;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return (s / 0xffffffff) * 2 - 1; };
+  const f = new Float64Array(n);
+  for (let i = 0; i < n; i++) f[i] = rnd();
+  return f;
+}
+function smoothSignal(n, deg) {
+  // sum_{k=0}^{deg} cos(2π k t / n) — energy in low modes only (honest-ish)
+  const f = new Float64Array(n);
+  for (let t = 0; t < n; t++) {
+    let v = 0;
+    for (let k = 0; k <= deg; k++) v += Math.cos(2 * Math.PI * k * t / n);
+    f[t] = v;
+  }
+  return f;
+}
+
+/** FRI foldGamma on additive picture: even/odd in x vs -x fibres, then to n/2 */
+function friFold(f, gamma) {
+  const n = f.length;
+  const m = n >> 1;
+  const g = new Float64Array(m);
+  // For each y in 0..m-1, fibre of squaring in multiplicative = {x,-x} with 2x≡ something.
+  // Additive model matching fold: pair t and t+m (antipodes), map to 2t mod n projected to m.
+  // foldE(y) ~ (f[x]+f[-x])/2, foldO ~ (f[x]-f[-x])/(2x) — use discrete:
+  // g[y] = (f[y] + f[y+m])/2 + gamma * (f[y] - f[y+m])/2   with y in 0..m-1
+  // This matches even/odd mix then live on half domain (decimation).
+  for (let y = 0; y < m; y++) {
+    const a = f[y], b = f[y + m];
+    const even = 0.5 * (a + b);
+    const odd = 0.5 * (a - b);
+    g[y] = even + gamma * odd;
+  }
+  return g;
+}
+
+let n = 32, D = 8, q = 3, gamma = 1.0;
+let mode = "crystal";
+let folded = false;
+let f = crystalSignal(n, D);
+
+function syncSliders() {
+  document.getElementById("Dv").textContent = D;
+  document.getElementById("qv").textContent = q;
+  document.getElementById("gv").textContent = gamma.toFixed(2);
+  const Dsl = document.getElementById("Dsl");
+  Dsl.max = n / 2;
+  if (+Dsl.value > n / 2) Dsl.value = n / 2;
+  D = +Dsl.value;
+  document.getElementById("Dv").textContent = D;
+}
+
+function rebuildBase() {
+  folded = false;
+  if (mode === "crystal") f = crystalSignal(n, D);
+  else if (mode === "gas") f = gasSignal(n, 42 + n + D);
+  else f = smoothSignal(n, Math.max(1, Math.min(q, 4)));
+  draw();
+}
+
+function drawBars(canvas, F, opts) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const n = F.length;
+  const mags = F.map(mag);
+  const maxM = Math.max(...mags, 1e-12);
+  const barW = W / n;
+  // passband highlight
+  for (let k = 0; k < n; k++) {
+    const r = Math.min(k, n - k);
+    const inPass = (k === 0) || (r >= 1 && r <= q);
+    ctx.fillStyle = inPass ? "rgba(74,144,217,0.25)" : "rgba(0,0,0,0.04)";
+    ctx.fillRect(k * barW, 0, barW + 0.5, H);
+  }
+  // cutoff lines
+  ctx.strokeStyle = "#4a90d9";
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(q * barW, 0); ctx.lineTo(q * barW, H);
+  ctx.moveTo((n - q) * barW, 0); ctx.lineTo((n - q) * barW, H);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  for (let k = 0; k < n; k++) {
+    const h = (mags[k] / maxM) * (H - 16);
+    const tooth = (opts.markTeeth && D > 0 && k % D === 0);
+    ctx.fillStyle = tooth ? "#27ae60" : "#c0392b";
+    ctx.fillRect(k * barW + 0.5, H - 8 - h, Math.max(barW - 1, 1), h);
+  }
+  ctx.fillStyle = "#333";
+  ctx.font = "11px monospace";
+  ctx.fillText("r=0", 2, 12);
+  ctx.fillText("r=" + (n - 1), W - 36, 12);
+}
+
+function drawTime(canvas, sig) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const n = sig.length;
+  let mn = Infinity, mx = -Infinity;
+  for (const v of sig) { mn = Math.min(mn, v); mx = Math.max(mx, v); }
+  const pad = 0.1 * (mx - mn || 1);
+  mn -= pad; mx += pad;
+  ctx.strokeStyle = "#bbb";
+  ctx.beginPath();
+  ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+  ctx.strokeStyle = "#2c3e50";
+  ctx.beginPath();
+  for (let t = 0; t < n; t++) {
+    const x = (t + 0.5) / n * W;
+    const y = H - ((sig[t] - mn) / (mx - mn)) * (H - 10) - 5;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // mark support spikes for crystal
+  if (mode === "crystal" && !folded) {
+    ctx.fillStyle = "#27ae60";
+    for (let t = 0; t < n; t += D) {
+      const x = (t + 0.5) / n * W;
+      ctx.fillRect(x - 2, 4, 4, 6);
+    }
+  }
+}
+
+function draw() {
+  syncSliders();
+  const F = dft(Array.from(f));
+  const Flpf = lowPass(F, q);
+  const fLpf = idft(Flpf);
+
+  drawBars(document.getElementById("spec"), F, { markTeeth: mode === "crystal" });
+  drawBars(document.getElementById("lpf"), Flpf, { markTeeth: false });
+  drawTime(document.getElementById("time"), f);
+
+  const Epass = passbandEnergy(F, q);
+  const Etot = totalEnergy(F);
+  const dark = mode === "crystal" && D > q;
+  const leak = mode === "crystal" && D <= q && D > 0;
+  const v = document.getElementById("verdict");
+  if (dark) {
+    v.className = "bad";
+    v.textContent = "DARK COMB — D>q: teeth in stopband; LPF sees ~vacuum. DSP stopband story fails (prize adversary).";
+  } else if (leak) {
+    v.className = "ok";
+    v.textContent = "BRAGG LEAK — D≤q: a tooth sits in the passband; not admissible vacuum for this band.";
+  } else if (mode === "gas") {
+    v.className = "ok";
+    v.textContent = "GAS — energy in passband; proximity/FRI aims to reject after folds.";
+  } else {
+    v.className = "ok";
+    v.textContent = "SMOOTH — energy concentrated at low r (honest-ish).";
+  }
+
+  const meters = document.getElementById("meters");
+  meters.innerHTML = `
+    <li>n=${f.length}, D=${D}, q=${q}, mode=${mode}${folded ? " (folded)" : ""}</li>
+    <li>passband energy (r=1..q): <b>${Epass.toFixed(4)}</b> / total ${Etot.toFixed(4)}
+      (${Etot > 0 ? (100 * Epass / Etot).toFixed(1) : 0}%)</li>
+    <li>darkness criterion D&gt;q: <b>${D > q}</b></li>
+    <li>LPF residual ‖P_q F‖² ≈ passband (+DC handled separately in display)</li>
+  `;
+  document.getElementById("foldNote").textContent = folded
+    ? "After fold: domain halved. Teeth alias (r → patterns on n/2). Structured combs often stay structured."
+    : "Fold applies g(y)=(f(y)+f(y+n/2))/2 + γ(f(y)-f(y+n/2))/2 — even/odd mix + decimation.";
+}
+
+document.getElementById("nSel").onchange = (e) => {
+  n = +e.target.value;
+  document.getElementById("Dsl").max = n / 2;
+  if (D > n / 2) { D = n / 2; document.getElementById("Dsl").value = D; }
+  rebuildBase();
+};
+document.getElementById("Dsl").oninput = (e) => { D = +e.target.value; if (mode === "crystal" && !folded) rebuildBase(); else draw(); };
+document.getElementById("qsl").oninput = (e) => { q = +e.target.value; draw(); };
+document.getElementById("gsl").oninput = (e) => {
+  gamma = (+e.target.value) / 100;
+  document.getElementById("gv").textContent = gamma.toFixed(2);
+};
+document.getElementById("btnCrystal").onclick = () => { mode = "crystal"; rebuildBase(); };
+document.getElementById("btnGas").onclick = () => { mode = "gas"; rebuildBase(); };
+document.getElementById("btnCode").onclick = () => { mode = "smooth"; rebuildBase(); };
+document.getElementById("btnFold").onclick = () => {
+  f = friFold(f, gamma);
+  folded = true;
+  // After fold, D interpretation changes; keep q but clamp q to new n/2
+  n = f.length;
+  document.getElementById("nSel").value = String(n);
+  if (q > n / 2 - 1) { q = Math.max(1, (n >> 1) - 1); document.getElementById("qsl").value = q; }
+  document.getElementById("Dsl").max = Math.max(2, n / 2);
+  draw();
+};
+document.getElementById("btnReset").onclick = () => {
+  n = +document.getElementById("nSel").value || 32;
+  // if currently folded small, reset select to 32
+  if (n < 16) { n = 32; document.getElementById("nSel").value = "32"; }
+  rebuildBase();
+};
+
+rebuildBase();
+</script>
+</body>
+</html>
