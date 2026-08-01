@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Code crystal mechanics — cosets + fold</title>
+<style>
+  body { font: 14px/1.4 monospace; margin: 16px; max-width: 920px; color: #111; background: #fff; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  p, li { margin: 4px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  canvas { border: 1px solid #333; background: #fafafa; }
+  .panel { border: 1px solid #ccc; padding: 8px 10px; min-width: 200px; }
+  button, select { font: inherit; margin: 2px 4px 2px 0; }
+  .legend span { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: middle; border: 1px solid #333; }
+  #log { white-space: pre-wrap; border: 1px solid #ccc; padding: 8px; min-height: 4.5em; background: #f7f7f7; }
+  .muted { color: #555; }
+</style>
+</head>
+<body>
+<h1>Code crystal mechanics (additive picture)</h1>
+<p class="muted">
+  Domain G = Z/n (same as exponents on μ_n). Fold = multiply by 2 mod n (that's x ↦ x² on the circle).
+  Crystal atom = one coset of subgroup H. Symmetry = translate by any h ∈ H (paints whole comb the same).
+</p>
+
+<div class="panel">
+  <label>n =
+    <select id="nSel">
+      <option value="16" selected>16</option>
+      <option value="32">32</option>
+      <option value="8">8</option>
+    </select>
+  </label>
+  <label>|H| =
+    <select id="hSel">
+      <option value="4" selected>4</option>
+      <option value="8">8</option>
+      <option value="2">2</option>
+    </select>
+  </label>
+  <button id="btnFold">Fold once (×2)</button>
+  <button id="btnReset">Reset level</button>
+  <button id="btnToggle">Toggle crystal paint</button>
+</div>
+
+<div class="row" style="margin-top:12px">
+  <div>
+    <div class="muted">Domain at current level (points = group elements)</div>
+    <canvas id="cv" width="420" height="420"></canvas>
+  </div>
+  <div>
+    <div class="muted">Fourier bins r = 0..n−1 — Bragg vs band</div>
+    <canvas id="ft" width="420" height="140"></canvas>
+    <div class="panel" style="margin-top:8px">
+      <div><b>Current</b>: n=<span id="nNow"></span>, |H|=<span id="hNow"></span>, index [G:H]=<span id="idx"></span>, depth=<span id="depth"></span></div>
+      <div>H = {0, d, 2d, …} with d = n/|H| = <span id="dNow"></span></div>
+      <div>H⊥ = modes with d | r (Bragg support of one comb)</div>
+      <div>Band demo R = {1..q}, q = <span id="qNow"></span></div>
+      <div id="adm"></div>
+      <div class="legend" id="leg" style="margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<p><b>What to look at</b></p>
+<ul>
+  <li><b>Crystal structure</b>: same color = one H-coset (arithmetic progression with step d). Translating by d cycles within a color — that is the crystal symmetry.</li>
+  <li><b>Fold in half</b>: each arrow pairs x with x+n/2 (antipodes) and sends both to 2x mod n on a circle half the size. Colors: a coset folds to a coset of the image subgroup (or merges).</li>
+  <li><b>Admissible</b>: band (soft modes) must miss H⊥. If they meet, Bragg leaks into the band — not a vacuum crystal for that band.</li>
+</ul>
+
+<div id="log"></div>
+
+<script>
+const COLORS = ["#c0392b","#2980b9","#27ae60","#8e44ad","#d35400","#16a085","#2c3e50","#7f8c8d"];
+
+let n0 = 16, Horder = 4, level = 0, paint = true;
+
+function nCur() { return n0 >> level; }
+function dCur() { return nCur() / Horder; } // may be fractional if |H| doesn't divide — clamp UI
+
+function setupSelectors() {
+  const n = nCur();
+  // keep |H| dividing n
+  const hSel = document.getElementById("hSel");
+  [...hSel.options].forEach(o => {
+    o.disabled = (n % Number(o.value) !== 0);
+  });
+  if (n % Horder !== 0) {
+    Horder = [...hSel.options].map(o => Number(o.value)).find(h => n % h === 0) || 2;
+    hSel.value = String(Horder);
+  }
+}
+
+function cosetId(x) {
+  const d = dCur();
+  if (!Number.isInteger(d) || d < 1) return 0;
+  return x % d; // residue mod d labels cosets of <d>
+}
+
+function log(msg) {
+  const el = document.getElementById("log");
+  el.textContent = msg + "\n" + el.textContent.split("\n").slice(0, 8).join("\n");
+}
+
+function drawDomain() {
+  const cv = document.getElementById("cv");
+  const ctx = cv.getContext("2d");
+  const n = nCur();
+  const d = dCur();
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const cx = cv.width/2, cy = cv.height/2, R = 160;
+
+  // H generators as ticks
+  ctx.strokeStyle = "#bbb";
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI*2);
+  ctx.stroke();
+
+  // fold chords: x -- x+n/2
+  if (n >= 2) {
+    ctx.strokeStyle = "#ddd";
+    for (let x = 0; x < n/2; x++) {
+      const a = pos(x, n, cx, cy, R);
+      const b = pos(x + n/2, n, cx, cy, R);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+
+  // arrows to folded positions (ghost circle)
+  const R2 = 90;
+  ctx.strokeStyle = "#aaa";
+  ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.arc(cx, cy, R2, 0, Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#888";
+  ctx.fillText("after fold (n/2)", cx - 50, cy + R2 + 14);
+
+  for (let x = 0; x < n; x++) {
+    const p = pos(x, n, cx, cy, R);
+    const y = (2 * x) % (n/2 || 1);
+    const q = pos(y, n/2, cx, cy, R2);
+    ctx.strokeStyle = "rgba(0,0,0,0.15)";
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+  }
+
+  // points
+  for (let x = 0; x < n; x++) {
+    const p = pos(x, n, cx, cy, R);
+    const cid = cosetId(x);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, paint ? 8 : 5, 0, Math.PI*2);
+    ctx.fillStyle = paint && Number.isInteger(d) ? COLORS[cid % COLORS.length] : "#333";
+    ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.font = "11px monospace";
+    ctx.fillText(String(x), p.x + 10, p.y + 4);
+  }
+
+  // label H
+  ctx.fillStyle = "#000";
+  ctx.font = "12px monospace";
+  if (Number.isInteger(d) && d >= 1) {
+    const hPts = [];
+    for (let k = 0; k < Horder; k++) hPts.push((k * d) % n);
+    ctx.fillText("H = {" + hPts.join(",") + "}  (step d=" + d + ")", 8, 16);
+    ctx.fillText("same color = one coset  g+H", 8, 32);
+  }
+}
+
+function pos(i, n, cx, cy, R) {
+  if (n <= 0) return {x: cx, y: cy};
+  const th = -Math.PI/2 + (2*Math.PI * i)/n;
+  return { x: cx + R*Math.cos(th), y: cy + R*Math.sin(th) };
+}
+
+function drawFourier() {
+  const cv = document.getElementById("ft");
+  const ctx = cv.getContext("2d");
+  const n = nCur();
+  const d = dCur();
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const q = Math.max(1, Math.floor(n / 8)); // demo band size
+  const w = (cv.width - 20) / n;
+  for (let r = 0; r < n; r++) {
+    const inHperp = Number.isInteger(d) && d >= 1 && (r % d === 0);
+    const inBand = r >= 1 && r <= q;
+    let h = 20;
+    if (inHperp) h = 90;
+    if (inBand && !inHperp) h = 40;
+    if (inBand && inHperp) h = 100;
+    ctx.fillStyle = inHperp ? (inBand ? "#c0392b" : "#2980b9") : (inBand ? "#f1c40f" : "#ddd");
+    ctx.fillRect(10 + r*w, cv.height - 20 - h, Math.max(w-1, 1), h);
+  }
+  ctx.fillStyle = "#000";
+  ctx.font = "11px monospace";
+  ctx.fillText("blue = H⊥ (Bragg)   yellow = band R   red = LEAK (band ∩ H⊥)", 10, 14);
+
+  const admissible = Number.isInteger(d) && [...Array(q).keys()].every(i => {
+    const r = i+1;
+    return r % d !== 0;
+  });
+  document.getElementById("adm").innerHTML = admissible
+    ? "<b>admissible</b>: band ∩ H⊥ = ∅ (vacuum / dark band)"
+    : "<b>NOT admissible</b>: band hits H⊥ (Bragg in soft modes)";
+  document.getElementById("qNow").textContent = q;
+}
+
+function refresh() {
+  setupSelectors();
+  const n = nCur();
+  document.getElementById("nNow").textContent = n;
+  document.getElementById("hNow").textContent = Horder;
+  document.getElementById("dNow").textContent = dCur();
+  document.getElementById("idx").textContent = Number.isInteger(dCur()) ? dCur() : "?";
+  document.getElementById("depth").textContent = level;
+  const leg = document.getElementById("leg");
+  leg.innerHTML = "";
+  if (Number.isInteger(dCur())) {
+    for (let c = 0; c < dCur(); c++) {
+      const s = document.createElement("div");
+      s.innerHTML = `<span style="background:${COLORS[c % COLORS.length]}"></span>coset residue ${c} (mod d)`;
+      leg.appendChild(s);
+    }
+  }
+  drawDomain();
+  drawFourier();
+}
+
+document.getElementById("nSel").onchange = (e) => {
+  n0 = Number(e.target.value); level = 0; refresh();
+  log(`reset domain n=${n0}`);
+};
+document.getElementById("hSel").onchange = (e) => {
+  Horder = Number(e.target.value); refresh();
+  log(`|H|=${Horder}, d=n/|H|=${dCur()}, cosets=[G:H]=${dCur()}`);
+};
+document.getElementById("btnFold").onclick = () => {
+  const n = nCur();
+  if (n <= 2) { log("already at μ_1 scale"); return; }
+  if (n % (2*Horder) !== 0 && n/2 % Horder !== 0) {
+    // still allow fold; Horder may need rethink
+  }
+  log(`fold: n=${n} → ${n/2}.  Map x ↦ 2x mod ${n/2}. Antipodes {x,x+${n/2}} merge.`);
+  // For crystal: image of <d> under ×2. Keep |H| if it still divides n/2.
+  level += 1;
+  if (nCur() % Horder !== 0) {
+    // shrink Horder to largest divisor option
+    const opts = [8,4,2].filter(h => nCur() % h === 0);
+    Horder = opts[0] || 1;
+    document.getElementById("hSel").value = String(Horder);
+    log(`|H| adjusted to ${Horder} so it divides new n`);
+  }
+  refresh();
+};
+document.getElementById("btnReset").onclick = () => {
+  level = 0; refresh(); log("back to top of tower");
+};
+document.getElementById("btnToggle").onclick = () => {
+  paint = !paint; refresh();
+};
+
+refresh();
+log("Colors = H-cosets. Grey chords = antipodal fibres of the fold. Dashed circle = next level.");
+</script>
+</body>
+</html>
