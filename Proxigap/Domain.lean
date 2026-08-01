@@ -206,5 +206,6 @@ import Proxigap.Domain.Diffraction
 -- Genuine ℚ_[p] analysis, not the finite ℤ/n Weyl layer of `StoneVonNeumann`; the two are
 -- not yet connected by any theorem (see each file's header).
 import Proxigap.Domain.SelfDual
+import Proxigap.Domain.UniqueTrace
 import Proxigap.Domain.PAdicChar
 import Proxigap.Domain.Symplectic
