@@ -51,7 +51,8 @@ thesis.
 - Does **not** claim our cosmos is \(H_n\).
 - Does **not** make Glauber “quantum.”
 - Does **not** resurrect energy-generated fold dynamics.
-- Double commutant / Born completion still open on the operator algebra of \(H_n\).
+- Double commutant / Born completion: **closed** — `Proxigap/Domain/DoubleCommutant.lean`
+  (`adjoin_eq_top`: Weyl words basis `End`; with Schur + `UniqueTrace`, counting is forced).
 
 ## Next (angular track)
 
@@ -59,5 +60,4 @@ thesis.
    study wave packets / Talbot revival times vs fold depth (two clocks).
 2. Formalize “dark state = crystal” as a statement about \(\mathrm{Ran}(P_q)^\perp\)
    in Lean (Diffraction already close).
-3. Double commutant on the Weyl algebra of \(H_n\) (handoff queue #1).
-4. Keep Glauber as a classical probe of the dark set, not a substitute for (1)–(3).
+3. Keep Glauber as a classical probe of the dark set, not a substitute for (1)–(2).

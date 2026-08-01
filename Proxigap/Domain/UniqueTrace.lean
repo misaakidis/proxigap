@@ -2,8 +2,10 @@
 # Proxigap.Domain.UniqueTrace — the Born rule is forced, not postulated
 
 `SVN.SCHUR.COMMUTANT.IS.SCALAR` gives, with double commutant, that the observable
-algebra of an irreducible clock–shift pair is **all of** `M_n(F)`.  This file supplies
-the second half of the Born derivation:
+algebra of an irreducible clock–shift pair is **all of** `M_n(F)`.  The double
+commutant step is now `IsWeylPair.adjoin_eq_top` in `DoubleCommutant.lean`
+(Weyl words `AⁱBʲ` form a basis of `End`).  This file supplies the second half
+of the Born derivation:
 
 ```text
         the tracial state on M_n(F) is UNIQUE, and it is the NORMALIZED TRACE
@@ -65,8 +67,9 @@ variable {F : Type*} [Field F] {n : ℕ}
 
 /-- **THE TRACIAL STATE IS UNIQUE, AND IT IS THE NORMALIZED TRACE.**  Any linear
 functional on `M_n(F)` that is blind to the order of a product and normalized at the
-identity is `trace / n`.  With `SVN.SCHUR.COMMUTANT.IS.SCALAR` — which makes the
-observable algebra all of `M_n(F)` — this leaves **no freedom in the state**, so the
+identity is `trace / n`.  With `SVN.SCHUR.COMMUTANT.IS.SCALAR` and
+`IsWeylPair.adjoin_eq_top` — which together make the observable algebra all of
+`M_n(F)` — this leaves **no freedom in the state**, so the
 uniform ("counting") state is forced rather than postulated. -/
 theorem tracial_state_unique (hn : (n : F) ≠ 0)
     (φ : Matrix (Fin n) (Fin n) F →ₗ[F] F)
