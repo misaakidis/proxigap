@@ -133,6 +133,7 @@ import Proxigap.Domain.PTE
 import Proxigap.Domain.Defect
 import Proxigap.Domain.ClassCeiling
 import Proxigap.Domain.Condensate
+import Proxigap.Domain.ConeMeasure
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Averaging
 import Proxigap.Domain.Energy
