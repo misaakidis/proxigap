@@ -1,0 +1,102 @@
+
+dilation_closure_bound.py
+=========================
+THE ONE CONSTRAINT THE CODING MACHINERY CANNOT SEE: the condensate fibre is mu_n-INVARIANT.
+
+G3 (general_crystal_theorems_G1-G4.md) proves the symmetry group of the fibre structure is
+exactly the dilation group of order n.  Dilation by lambda sends the syndrome
+z = (z_1, .., z_w) to (lambda z_1, lambda^2 z_2, ..), so THE FIBRE OVER z = 0 IS CARRIED TO
+ITSELF.  Hence if M lies in fibre(0), so does every rotation rot_k(M) -- and any two
+DISTINCT fibre members must sit at an ACHIEVABLE distance.  Therefore
+
+    M in fibre(0)  ==>  for every k,  either rot_k(M) = M,  or  m - |M cap rot_k(M)| in Allowed.
+
+Call an M satisfying that DILATION-CLOSED.  Then  Lambda_max(0) <= #{dilation-closed M}.
+No LP, no scheme, no eigenvalues -- and no coding-theoretic bound can express it, because
+it is a statement about a group action on the code, not about its distance distribution.
+
+WHEN IT BITES.  Typical |M cap rot_k M| is about m^2/n, i.e. SMALL, so typical rotation
+distances are LARGE, near m -- and Allowed = {w+1, .., m} normally contains exactly those.
+So the constraint is vacuous at small w.  It bites when the arithmetic has stripped Allowed
+down to a few LARGE distances, which is the large-w regime.  The extreme case is
+Allowed = {m}: then every rotation must be either the identity on M or DISJOINT from M,
+and disjointness from all rotations is impossible for |M| >= 2 (the difference set of M is
+nonempty), so fibre(0) can contain ONLY M with rot_k(M) = M for some k -- i.e. only unions
+of cosets of a subgroup, THE CRYSTALLINE CONFIGURATIONS.  The bound then reproduces
+Lambda_0 = C(n/d, m/d) from a completely different direction.
+
+SCOPE.  This bounds the CONDENSATE fibre, not max_z.  Under the two measured hypotheses
+(d0 = 2w divides gcd(n,m), and p >= n^2) the argmax is z = 0, and there the bound applies
+to Lambda_max itself -- but that argmax fact is MEASURED, not proved, so the unconditional
+reading of this file is a bound on Lambda_max(0).
+
+Every value is ASSERTED against the exact fibre(0) count at the same prime.
+
+BIT-GAIN ON harith: ZERO.
+
+================================================================================================================
+   n    m   w      p            allowed  prev best  DIL-CLOSED  fibre(0)     slack
+   (DIL-CLOSED bounds fibre(0) ONLY; the max_z column is context, never min-ed)
+================================================================================================================
+   8    2   1     97                [2]          4           4         4     EXACT
+   8    3   1     97                [2]          7           0         0     EXACT
+   8    3   2     97                 []          1           0         0     EXACT
+   8    4   1     97             [2, 4]         14           6         6     EXACT
+   8    4   2     97                [4]          2           2         2     EXACT
+   8    4   3     97                [4]          2           2         2     EXACT
+  16    2   1     97                [2]          8           8         8     EXACT
+  16    3   1     97             [2, 3]         36         352         0    352.0x
+  16    3   2     97                [3]          3           0         0     EXACT
+  16    4   1     97          [2, 3, 4]        137        1724        44     39.2x
+  16    4   2     97             [3, 4]         13         196         4     49.0x
+  16    4   3     97                [4]          4           4         4     EXACT
+  16    5   1     97       [2, 3, 4, 5]        364        3936        16    246.0x
+  16    5   2     97          [3, 4, 5]         45        2304         0   2304.0x
+  16    5   3     97                [4]          7           0         0     EXACT
+  16    5   4     97                 []          1           0         0     EXACT
+  16    6   1     97    [2, 3, 4, 5, 6]        728        7864       136     57.8x
+  16    6   2     97       [3, 4, 5, 6]        112        4624         0   4624.0x
+  16    6   3     97                [4]         16           0         0     EXACT
+  16    6   4     97                 []          1           0         0     EXACT
+  16    7   1     97 [2, 3, 4, 5, 6, 7]       1144       10816        64    169.0x
+  16    7   2     97    [3, 4, 5, 6, 7]        156        8448         0   8448.0x
+  16    7   3     97                [4]         15           0         0     EXACT
+  16    7   4     97                 []          1           0         0     EXACT
+  16    8   1     97 [2, 3, 4, 5, 6, 7, 8]       1430       12806       198     64.7x
+  16    8   2     97 [3, 4, 5, 6, 7, 8]        150        8630         6   1438.3x
+  16    8   3     97             [4, 8]         30           6         6     EXACT
+  16    8   4     97                [8]          2           2         2     EXACT
+  32    2   1   1153                [2]         16          16        16     EXACT
+  32    3   1   1153             [2, 3]         68        4032         0   4032.0x
+  32    3   2   1153                 []          1           0         0     EXACT
+  32    4   1   1153          [2, 3, 4]        325       35512       152    233.6x
+  32    4   2   1153                [4]          8           8         8     EXACT
+  32    4   3   1153                [4]          8           8         8     EXACT
+  32    5   1   1153       [2, 3, 4, 5]       1396      197568        96   2058.0x
+  32    5   2   1153             [4, 5]         48       13824         0  13824.0x
+  32    5   3   1153                [4]         24           0         0     EXACT
+  32    5   4   1153                 []          1           0         0     EXACT
+  32    6   1   1153    [2, 3, 4, 5, 6]       6067      905520      1456    621.9x
+  32    6   2   1153          [4, 5, 6]        174      487776         0 487776.0x
+  32    6   3   1153             [4, 6]         92         352         0    352.0x
+  32    6   4   1153                 []          1           0         0     EXACT
+  32    7   1   1153 [2, 3, 4, 5, 6, 7]      25932     3350912      2432   1377.8x
+  32    7   2   1153       [4, 5, 6, 7]        522     2490496         0 2490496.0x
+  32    7   3   1153          [4, 6, 7]        337        3200         0   3200.0x
+  32    7   4   1153                 []          1           0         0     EXACT
+  32    8   1   1153 [2, 3, 4, 5, 6, 7, 8]     107893    10517916     11548    910.8x
+  32    8   2   1153    [4, 5, 6, 7, 8]       1457     9541820        60 159030.3x
+  32    8   3   1153       [4, 6, 7, 8]        841      207804        28   7421.6x
+  32    8   4   1153                [8]          4           4         4     EXACT
+
+  cells 50   dilation closure is EXACT on fibre(0) at 26
+  where loose, slack factor: median 1438.3  max 2490496
+  loose cells sit at w = [1, 2, 3]
+
+  working column n=32, m=8, p=1153:
+    w=1: max_z bound  107893   dilation-closed 10517916   fibre(0) 11548   
+    w=2: max_z bound    1457   dilation-closed  9541820   fibre(0)    60   
+    w=3: max_z bound     841   dilation-closed   207804   fibre(0)    28   
+    w=4: max_z bound       4   dilation-closed        4   fibre(0)     4   EXACT
+
+wrote dilation_closure_bound.json
