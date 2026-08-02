@@ -260,3 +260,133 @@ structure of the ambient ring, which is real and which we just used; it does not
 4. arXiv 2402.04738 is not a mathematics contact and should not be cited by us.
 
 **BIT-GAIN ON `harith`: ZERO.**
+
+---
+
+# Lit review, part 3: packing factor, percolation, random sequential adsorption
+
+Scanned 2026-08-03. Sources: Wikipedia *Atomic packing factor*, *Percolation threshold*,
+*Random sequential adsorption*, *Kepler conjecture*.
+
+**Headline: one LIVE (packing factor, as vocabulary for the slack in our own best
+theorem — and it produced an exhibited extremal family), one DECORATIVE (percolation),
+one CONTRADICTED (RSA).**
+
+## I. Atomic packing factor — LIVE, and it names the right question
+
+`APF = (N·V_particle)/V_cell`. FCC = HCP = `π/(3√2) ≈ 0.74048`, BCC = `π√3/8 ≈ 0.68017`,
+simple cubic = `π/6 ≈ 0.5236`, diamond cubic ≈ 0.34.
+
+**Why this one is not an analogy.** Our best proved bound *is* a packing bound —
+`|Λ(RS_k,δ,f)|·C(m,k) ≤ C(n,k)`, because distinct codewords agree on ≤ `k−1` points so
+their agreement sets carry disjoint families of `k`-subsets. Dividing through,
+
+```
+        φ  :=  Λ_max · C(m,k) / C(n,k)          (k = m − w)
+```
+
+is literally a packing fraction: occupied sites over available sites. So APF is the
+correct vocabulary for **the slack in our own theorem**, not an imported picture.
+
+**What Hales actually proved, and the precise negative.** Kepler: no packing of congruent
+spheres — *not* restricted to lattices — beats 0.74048. Method: Fejes Tóth's reduction to
+finitely many local cases, then minimisation of a 150-variable function over 5000+ local
+configurations via ~100,000 **linear-programming subproblems**, machine-verified by
+Flyspeck (2014). **But those LPs are per-cluster feasibility checks inside a branch-and-
+bound exhaustion — NOT a Delsarte/Cohn–Elkies LP-duality certificate.** So Hales' method
+is *not* the transferable one. The transferable LP method is Cohn–Elkies (later Viazovska
+in dims 8 and 24), and the corpus already runs Delsarte LPs. Recorded precisely rather
+than blurred.
+
+**The shape we were hunting.** Gauss (1831) proved 0.74048 optimal among *lattices*;
+Hales' whole contribution was eliminating non-lattice arrangements. Equality holds for
+FCC **and** HCP — "density ≤ X with equality iff ⟨structure⟩, extremal family
+non-unique". That is exactly the sup→max-at-a-named-point shape the place-selection law
+predicts.
+
+### I.1 MEASURED — the packing fraction of our own bound
+
+Over the 446 exhaustive cells of `experiments/hunt_the_extremal_family.py`, with
+`φ = Λ_max / min(direct, complementary)`:
+
+```
+        max φ = 1.0000        median 0.187        min 0.0018
+        φ = 1 exactly in 76 cells;  φ ≥ 0.5 in 92;  φ ≥ 0.1 in 281
+        the complementary (duality) bound is the tighter one in 102/446
+```
+
+**No convergence to a `φ*`.** `φ` spans three orders of magnitude and shows no sign of a
+universal constant. So the Kepler analogue — *is there a `φ*` strictly between 0 and 1,
+achieved and provably optimal?* — is answered **no** at this range, for the whole family.
+It is answered **yes** on one slice, below.
+
+### I.2 THE EXTREMAL FAMILY, EXHIBITED AND PROVED
+
+`φ = 1` occurs in 76 cells and **tightness implies `min(k, k′) = 1` or `m = n`, 76/76 with
+no exceptions**. On that slice the bound is not merely attained, it is an identity:
+
+> **Theorem.** Let `m | n`, `w = m − 1` (so `k = 1`), `p ≡ 1 mod n`, `p > m`. Then
+> `Λ_max(m, m−1) = n/m`, attained exactly by the `n/m` cosets of `μ_m` in `μ_n`.
+>
+> *Proof.* **Upper:** the packing bound at `k = 1` is `Λ_max · C(m,1) ≤ C(n,1)`, i.e.
+> `Λ_max · m ≤ n`. (Already Lean: `WorstCase.lambdaMax_mul_choose_le'`.)
+> **Lower:** let `H = μ_m ⊆ μ_n`, which exists since `m | n`. For a coset `aH` and
+> `1 ≤ j ≤ m−1`, `p_j(aH) = a^j Σ_{h∈H} h^j = 0`, since a full character sum over `H`
+> vanishes unless `m | j`. So all `n/m` cosets are distinct `m`-subsets in the fibre over
+> `z = 0`, giving `Λ_max ≥ n/m`. ∎
+
+Verified exactly, 18/18, at `n = 8, 16, 32, 64`, two primes each: `Λ_max = N(0) = #cosets
+= n/m` in every case, and the argmax is `z = 0` throughout.
+
+**Corollary, and it is the sharp part: at `w = m − 1` there are no sporadics at all.**
+Equality forces the `z = 0` fibre to be *exactly* the coset family, so `N_sp = 0`
+identically on this slice.
+
+**Honest limit.** `k = 1` means rate `ρ → 0` — the opposite corner of the `(ρ,γ)` plane
+from the prize, just as `w = 2` is the other one. This is the *shape* the law predicted,
+demonstrated, not progress on `harith`. What it shows is that the shape is realisable
+here at all, which had not been exhibited before.
+
+## II. Percolation — DECORATIVE, and the reason is structural
+
+Thresholds obtained, with exactness correctly separated: square bond = **1/2 exact**
+(Kesten); triangular site = **1/2 exact**; triangular bond = `2sin(π/18) ≈ 0.3473`
+**exact**; honeycomb bond = `1 − 2sin(π/18)` **exact**; square site ≈ 0.5927460508
+**numerical, unproven**.
+
+**The transfer dies at the root.** Percolation is defined over Bernoulli (or explicitly
+correlated) *random* inclusion at a tunable density `p`. Our fibre over a syndrome is not
+a random subgraph — it is arithmetically determined, with **no free parameter analogous
+to percolation's `p`**. There is no threshold to cross. What we actually have is a plain
+non-probabilistic connectivity question on a syndrome-fixed subgraph of the Johnson graph
+`J(n,m)` under block moves — which is rigidity itself, answerable only by combinatorial
+argument.
+
+**Two clean absences:** no percolation literature for Johnson or Kneser graphs, and no
+percolation results under conserved-exchange (Kawasaki) dynamics. Nothing to import.
+
+## III. Random sequential adsorption — CONTRADICTED
+
+Rényi 1-D car-parking constant `θ₁ = ∫₀^∞ exp(−2∫₀^x (1−e^{−y})/y dy) dx = 0.7475979203…`;
+2-D disk jamming ≈ 0.5471.
+
+The tempting map was: block-crystalline = close packing, generic same-syndrome = a jammed
+state below it. **It fails on the mechanism.** RSA's jamming gap exists *precisely because*
+deposition is irreversible — a kinetically trapped, history-dependent metastable endpoint
+that cannot rearrange. Our dynamics are the opposite: **reversible Kawasaki exchange with
+a conserved order parameter (Model B)**, full detailed balance over the fibre. A
+reversible-exchange system does not get stuck for the reason RSA does. Importing 0.547 or
+0.7476 would be numerology.
+
+## IV. What this changes
+
+1. **`φ` is the right name for the slack in our best theorem**, and measuring it was worth
+   doing: it is tight on a characterised slice and loose by three orders of magnitude
+   elsewhere.
+2. **An extremal family now exists in this corpus**, exhibited and proved — the cosets of
+   `μ_m` — with the same "equality iff ⟨structure⟩" shape as FCC/HCP. At `k = 1` only.
+3. **If any packing method transfers it is Cohn–Elkies LP duality, not Hales' exhaustion.**
+   That is a concrete, checkable next step, and the corpus already has Delsarte machinery.
+4. Percolation and RSA are closed; neither needs revisiting.
+
+**BIT-GAIN ON `harith`: ZERO.**
