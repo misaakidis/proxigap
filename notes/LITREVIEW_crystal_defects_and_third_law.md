@@ -390,3 +390,136 @@ reversible-exchange system does not get stuck for the reason RSA does. Importing
 4. Percolation and RSA are closed; neither needs revisiting.
 
 **BIT-GAIN ON `harith`: ZERO.**
+
+---
+
+# Lit review, part 4: the tree is the right geometry — percolation, adsorption, QCM
+
+Scanned 2026-08-03. Sources: Wikipedia *Percolation threshold* (re-fetch), *Bethe
+lattice*, *Galton–Watson process*, *Adsorption*, *Temkin isotherm*, *Quartz crystal
+microbalance*. (*Fowler–Guggenheim isotherm*: **404, no such page.**)
+
+**Correction carried from part 3.** In part 3 I filed percolation DECORATIVE on the
+grounds that our object was a syndrome-fixed subgraph of the Johnson graph with no
+tunable Bernoulli density. **That was the wrong object.** The corpus's geometry is
+ultrametric, and *an ultrametric space is a rooted binary tree*: `μ_n ▷ μ_{n/2} ▷ … ▷ 1`,
+level `j` being the `2^j` cosets of `μ_{n/2^j}`, leaves the `n` points, and the distance
+between two points set by the level at which they separate. That tree **is** the
+FRI/STARK folding tower. Percolation on a tree is the one geometry where the theory is
+exact, so the question deserved a second pass.
+
+## J. Percolation on the tree — the geometry is right, the threshold is a reference only
+
+**Negative on sourcing, stated first.** None of the three fetched pages contains
+`p_c = 1/(z−1)` or `p_c = 1/b` anywhere. *Percolation threshold* has **zero** Bethe /
+Cayley-tree content — only 2-D/3-D lattices and random-graph degree formulas.
+
+What *is* verbatim: *Bethe lattice* — "an infinite symmetric regular tree where all
+vertices have the same number of neighbors", layer sizes `z(z−1)^{d−1}`, so the article
+names `z−1` as the **branching ratio**, distinct from the coordination number `z`.
+*Galton–Watson* — "the probability of final extinction is equal to 1 if `E[ξ₁] ≤ 1` and
+strictly less than 1 if `E[ξ₁] > 1`".
+
+Combining the two (a derivation, not a citation): keeping each non-root edge at rate `p`
+gives every node `Binomial(z−1, p)` surviving children, critical at `(z−1)p = 1`, hence
+`p_c = 1/(z−1)`; for a rooted tree with `b` children per node, `p_c = 1/b`, so **for our
+rooted binary tree `p_c = 1/2`**. Exactness on a tree is definitional — no cycles, so the
+Bethe approximation is not an approximation there. **Two absences:** no finite-depth
+survival asymptotic in any source, and nothing at all on quenched/deterministic
+occupation of a tree, which is our actual situation.
+
+### J.1 MEASURED — the conflicts are tree-GENERIC
+
+`experiments/tree_percolation_of_conflicts.py`. For each minimal vector of `Λ₁` take the
+occupation profile `o_j = #{level-j nodes met}` (two exponents share a level-`j` node iff
+they agree mod `2^j`), and compare level by level against a same-size random baseline.
+
+**`o_j` is a `μ_n`-orbit invariant** — translating exponents permutes the level-`j` nodes
+and preserves the count — so this is a legitimate observable on the orbit, which G3 says
+is the correct statistical unit.
+
+```
+        shape excess (mean of o_j / random, over 1 ≤ j ≤ v−1)
+        n = 16   15 primes   mean 1.0095   sd 0.071
+        n = 32   23 primes   mean 0.9947   sd 0.067
+        n = 64   49 primes   mean 1.0121   sd 0.076
+        ALL      87 primes   mean 1.0070   sd 0.073
+```
+
+**Within 1% of chance at every `n`.** Per-prime scatter is real (0.72 to 1.17) and larger
+than the mean deviation, and the sign is balanced — at `n = 64`, 16 confined / 14 chance
+/ 19 spread. So what is established is **no systematic bias**, not the absence of
+structure.
+
+**This answers the corpus's standing ultrametric question — "does the ultrametric space
+point to where the conflicts end up?" — with NO.** The support of a nucleus sits in the
+tree the way a random support of the same size would. And it gives a better reason than
+part 3's for percolation not biting: not "there is no tunable `p`", but **the conflict
+support is tree-generic, so the tree carries no information about it.**
+
+**A methodological trap, recorded because I fell into it.** My first statistic was the
+geometric mean of the branching ratios `o_{j+1}/o_j`. That **telescopes** to
+`(o_v/o_0)^{1/v} = |S|^{1/v}` — it depends only on the support *size* and carries no shape
+information whatever. Measured against a same-size baseline it returns exactly `1.0000`
+at 87/87 primes *by construction*. The suspicious exactness is what caught it. A
+statistic that cannot fail is not a measurement.
+
+**Verdict: the tree geometry is LIVE and exact and was worth correcting; `p_c = 1/2` is a
+reference constant, not a transferred theorem; and the conflicts turn out generic in it.**
+
+## K. Adsorption — LIVE for the coverage curve, and Poisson wins
+
+Langmuir `θ = KP/(1+KP)`, whose stated assumptions include **"adsorbed molecules do not
+interact"**. BET (multilayer) and Freundlich `x/m = kP^{1/n}` (empirical). The
+interacting family is **Temkin**: `ln(K⁰p) = −ΔH⁰α_Tθ/(RT) + ln[θ/(1−θ)]`, from a heat of
+adsorption falling linearly with coverage.
+
+The reason to send adsorption after RSA died is sound: RSA died on *irreversibility*, and
+adsorption is the reversible equilibrium theory, so that objection does not apply.
+
+**The test.** Load `ρ = C(n,m)/p^w` is a pressure and coverage `θ` = fraction of syndrome
+classes occupied. Ideal hashing gives `θ = 1 − e^{−ρ}` exactly; Langmuir gives
+`Kρ/(1+Kρ)`. Different functional forms, and `θ` is directly measurable. Over 48 exact
+cells (`n = 16, 32`; `m = 4,6,8`; `w = 1,2`; four primes each):
+
+```
+        RMS relative error   Poisson  0.0345        Langmuir  0.0923
+        θ / Poisson   mean 0.9868, range [0.877, 1.034]
+        θ / Langmuir  mean 1.0547, range [0.978, 1.253]
+```
+
+**Poisson wins by 2.7×.** Langmuir is the wrong shape. And the residual is informative:
+the largest deviations from Poisson are systematically **negative** (0.877, 0.904, 0.914
+in the unsaturated regime) — coverage *below* ideal, i.e. fewer classes occupied than
+chance, which is exactly what clustering does. **That is the Fano finding seen in a
+second observable:** super-Poissonian load and sub-Poissonian coverage are one fact.
+
+**Verdict: LIVE for the shape question and it settles it (Poisson, not Langmuir);
+DECORATIVE for clustering** — Langmuir, BET, Freundlich and Temkin are all first-moment
+theories and none of them predicts a variance.
+
+## L. Quartz crystal microbalance — a pun on the word "crystal"
+
+Sauerbrey `Δf*/f_f ≈ −2f·m_F/Z_q` with `Z_q = 8.8×10⁶ kg m⁻² s⁻¹`, valid only when "the
+deposited mass has the same acoustic properties as the crystal" and `Δf/f < 0.05` — i.e.
+**rigidly coupled and thin relative to the acoustic wavelength**. Kanazawa extends it
+viscoelastically.
+
+We have no acoustic wave, no elastic modulus, and no physical thickness for a sporadic
+defect — there is no candidate quantity playing "thin relative to a wavelength". The
+linearity Sauerbrey provides is a consequence of exactly the condition we cannot state.
+**Killed at that step, not softened.** (For completeness the QCM-D dissipation
+discriminator has no exportable numeric threshold either — `Δ(ω/2) ≪ Δf` is qualitative.)
+
+## M. What this changes
+
+1. **The ultrametric tree is the right geometry and I had the wrong object in part 3.**
+   Correcting it was worth doing even though the answer came back generic.
+2. **The conflicts do not live anywhere special in the tree** — 87 primes, within 1% of
+   chance. A standing question closes negatively.
+3. **Coverage follows Poisson, not Langmuir**, to 3.5%, with the residual carrying the
+   same clustering the Fano factor reports. One fact, two observables.
+4. QCM is closed. Percolation is closed for a better reason than before.
+5. Trap worth keeping: *a statistic that cannot fail is not a measurement.*
+
+**BIT-GAIN ON `harith`: ZERO.**

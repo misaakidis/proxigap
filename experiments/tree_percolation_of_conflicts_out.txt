@@ -1,0 +1,165 @@
+
+tree_percolation_of_conflicts.py
+================================
+THE ULTRAMETRIC SPACE IS A BINARY TREE, so the percolation question is the one geometry
+where percolation is EXACT rather than numerical -- the Bethe / branching-process case.
+
+THE TREE.  mu_n with n = 2^v carries the subgroup chain mu_n > mu_{n/2} > ... > 1.  Level
+j is the set of 2^j cosets of mu_{n/2^j}; the leaves are the n points; the ultrametric
+distance between two points is set by the level at which they separate.  Concretely, in
+exponent coordinates r in Z/n, two points share a node at level j iff their exponents
+agree modulo 2^j.  THIS IS THE FRI/STARK FOLDING TOWER, one level per fold.
+
+THE QUESTION.  Where do the conflicts sit in that tree?  A conflict is a nonzero vector
+c in Lambda_1 = {c in Z^{n/2} : sum_r c_r zeta_n^r == 0 mod p}; the minimal ones are the
+nuclei of the sporadic sector.  Define the OCCUPATION PROFILE of a support S:
+
+    o_j(S) = # of level-j nodes that S meets,     o_0 = 1,  o_v = |S|
+
+and the EFFECTIVE BRANCHING NUMBER  beta_j = o_{j+1}/o_j.  On a binary tree the tree's
+own branching number is 2, so:
+
+    beta_j = 2  -- the support splits at every node, spreading maximally (supercritical)
+    beta_j = 1 -- the support rides a single lineage, confined to one subtree (critical/
+                  subcritical, i.e. the conflicts DO NOT percolate across the tree)
+
+The branching-process comparison makes this quantitative: a support that behaved like
+i.i.d. percolation at density q would have expected occupation (2q)^j, so the measured
+geometric-mean branching beta_bar is 2q_eff and THE PERCOLATION THRESHOLD q = 1/2
+CORRESPONDS TO beta_bar = 1.  So beta_bar > 1 means the conflicts spread through the tree
+and beta_bar < 1 is impossible for a nonempty support -- the real comparison is against
+the RANDOM BASELINE: what beta_bar would a uniformly random support of the same size give?
+
+    beta measured  >  beta random   ==>  conflicts SPREAD more than chance
+    beta measured  <  beta random   ==>  conflicts are CONFINED to few subtrees
+
+The corpus's ultrametric question ("does the ultrametric space point to where the
+conflicts end up?") is exactly this comparison, and the earlier finding that conflicts
+concentrate in a band toward the border predicts CONFINEMENT.
+
+WHAT IS MEASURED.  Exact.  All minimal vectors of Lambda_1, found by increasing squared
+norm with square-partition placement (no box assumption), at n = 16, 32, 64 over the
+standard windows p = 1 mod n in [n^2, 4n^2].  Note the coordinates: Lambda_1 lives in
+Z^{n/2} after the antipodal reduction, so the tree here has n/2 leaves and depth
+v = log2(n/2).  The random baseline is computed EXACTLY by averaging over all supports of
+the same size, not by sampling, wherever C(n/2, s) is small enough, else by 20000 draws.
+
+BIT-GAIN ON harith: ZERO.
+
+================================================================================================================
+n = 16   Lambda_1 in Z^8   tree depth v = 3   15 primes in [256, 1024]
+================================================================================================================
+     p  lam^2  #sup             profile o_0..o_v     o_j / rand, 1<=j<v     mean    verdict
+   257      5     8                [1.,2.,2.,2.]          [1.273,1.077]   1.1748     spread
+   337      6     8                [1.,2.,2.,3.]          [1.077,0.778]   0.9274   CONFINED
+   353      6     8                [1.,2.,4.,6.]          [1.   ,1.037]   1.0185   = chance
+   401      5     8                [1.,2.,4.,5.]            [1.  ,1.12]   1.0600     spread
+   433      5     8                [1.,2.,3.,5.]            [1.  ,0.84]   0.9200   CONFINED
+   449      7    12        [1.  ,2.  ,3.33,4.  ]          [1.014,1.061]   1.0375     spread
+   577      6     8                [1.,2.,4.,6.]          [1.   ,1.037]   1.0185   = chance
+   593      7     8                [1.,2.,3.,4.]          [1.014,0.955]   0.9845   = chance
+   641      7     8                [1.,2.,3.,4.]          [1.014,0.955]   0.9845   = chance
+   673      7     8                [1.,2.,3.,4.]          [1.014,0.955]   0.9845   = chance
+   769      7     8                [1.,2.,4.,4.]          [1.014,1.273]   1.1436     spread
+   881      7     8                [1.,2.,4.,7.]                [1.,1.]   1.0000   = chance
+   929      8     8                [1.,2.,3.,5.]            [1.  ,0.84]   0.9200   CONFINED
+   977      7     8                [1.,2.,3.,4.]          [1.014,0.955]   0.9845   = chance
+  1009      7     8                [1.,2.,3.,4.]          [1.014,0.955]   0.9845   = chance
+
+  shape excess o_j/rand (mean over 1<=j<v): min 0.9200  mean 1.0095  max 1.1748
+  CONFINED (<0.98): 3/15   chance: 8   spread (>1.02): 4
+  (the telescoping geometric-mean branching, recorded but NOT a shape statistic, ranges [1.260, 1.913])
+================================================================================================================
+n = 32   Lambda_1 in Z^16   tree depth v = 4   23 primes in [1024, 4096]
+================================================================================================================
+     p  lam^2  #sup             profile o_0..o_v     o_j / rand, 1<=j<v     mean    verdict
+  1153      4    16             [1.,2.,3.,4.,4.]    [1.04 ,1.03 ,1.111]   1.0604     spread
+  1217      4    32        [1. ,2. ,3.5,3.5,4. ]    [1.04 ,1.202,0.972]   1.0714     spread
+  1249      4    16             [1.,2.,3.,3.,4.]    [1.04 ,1.03 ,0.833]   0.9678   CONFINED
+  1409      4    16             [1.,2.,3.,4.,4.]    [1.04 ,1.03 ,1.111]   1.0604     spread
+  1601      5    64   [1.  ,2.  ,3.25,4.25,5.  ]    [1.013,0.992,0.981]   0.9954   = chance
+  1697      5    48   [1.  ,2.  ,3.  ,4.33,5.  ]    [1.013,0.916,1.   ]   0.9764   CONFINED
+  1889      5    32             [1.,2.,3.,5.,5.]    [1.013,0.916,1.154]   1.0276     spread
+  2017      5    32        [1. ,2. ,3. ,4.5,5. ]    [1.013,0.916,1.038]   0.9892   = chance
+  2081      5    32        [1. ,2. ,3. ,4.5,5. ]    [1.013,0.916,1.038]   0.9892   = chance
+  2113      4    16             [1.,2.,4.,4.,4.]    [1.04 ,1.374,1.111]   1.1749     spread
+  2273      4    16             [1.,2.,3.,3.,4.]    [1.04 ,1.03 ,0.833]   0.9678   CONFINED
+  2593      4    16             [1.,2.,3.,3.,4.]    [1.04 ,1.03 ,0.833]   0.9678   CONFINED
+  2657      5    48   [1.  ,2.  ,3.33,4.  ,5.  ]    [1.013,1.018,0.923]   0.9847   = chance
+  2689      4    16             [1.,2.,2.,3.,4.]    [1.04 ,0.687,0.833]   0.8534   CONFINED
+  2753      5    32        [1. ,2. ,3. ,4.5,5. ]    [1.013,0.916,1.038]   0.9892   = chance
+  3041      5    32        [1. ,2. ,3. ,4.5,5. ]    [1.013,0.916,1.038]   0.9892   = chance
+  3137      4    16             [1.,2.,3.,3.,4.]    [1.04 ,1.03 ,0.833]   0.9678   CONFINED
+  3169      5    16             [1.,2.,3.,4.,5.]    [1.013,0.916,0.923]   0.9507   CONFINED
+  3329      5    32        [1. ,2. ,3.5,4.5,5. ]    [1.013,1.069,1.038]   1.0401     spread
+  3361      5    16             [1.,2.,3.,4.,5.]    [1.013,0.916,0.923]   0.9507   CONFINED
+  3457      4    16             [1.,2.,3.,4.,4.]    [1.04 ,1.03 ,1.111]   1.0604     spread
+  3617      5    32        [1. ,2. ,3. ,4.5,5. ]    [1.013,0.916,1.038]   0.9892   = chance
+  4001      4    16             [1.,2.,2.,3.,4.]    [1.04 ,0.687,0.833]   0.8534   CONFINED
+
+  shape excess o_j/rand (mean over 1<=j<v): min 0.8534  mean 0.9947  max 1.1749
+  CONFINED (<0.98): 9/23   chance: 7   spread (>1.02): 7
+  (the telescoping geometric-mean branching, recorded but NOT a shape statistic, ranges [1.414, 1.495])
+================================================================================================================
+n = 64   Lambda_1 in Z^32   tree depth v = 5   49 primes in [4096, 16384]
+================================================================================================================
+     p  lam^2  #sup             profile o_0..o_v     o_j / rand, 1<=j<v     mean    verdict
+  4289      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+  4481      5   768 [1.  ,1.96,3.12,3.96,4.75,5. [1.001,0.99 ,0.968,1.0   0.9937   = chance
+  4673      4    64    [1. ,2. ,3.5,4. ,4. ,4. ] [1.052,1.24 ,1.16 ,1.0   1.1256     spread
+  4801      4    32          [1.,2.,3.,3.,4.,4.] [1.052,1.063,0.87 ,1.0   1.0088   = chance
+  4993      4    32          [1.,1.,2.,3.,3.,4.] [0.526,0.709,0.87 ,0.7   0.7231   CONFINED
+  5441      4    32          [1.,2.,3.,3.,3.,4.] [1.052,1.063,0.87 ,0.7   0.9431   CONFINED
+  5569      4    32          [1.,2.,2.,3.,4.,4.] [1.052,0.709,0.87 ,1.0   0.9202   CONFINED
+  5953      4    32          [1.,2.,3.,3.,3.,4.] [1.052,1.063,0.87 ,0.7   0.9431   CONFINED
+  6337      5   512 [1.  ,1.94,3.31,4.31,4.75,5. [0.99 ,1.05 ,1.054,1.0   1.0275     spread
+  6529      5   448 [1.  ,1.93,3.  ,3.93,4.79,5. [0.986,0.951,0.96 ,1.0   0.9801   = chance
+  6977      5   448 [1.  ,1.86,3.21,4.21,4.71,5. [0.949,1.018,1.03 ,1.0   1.0016   = chance
+  7297      4    32          [1.,2.,3.,3.,4.,4.] [1.052,1.063,0.87 ,1.0   1.0088   = chance
+  7489      4    64    [1. ,2. ,2.5,3. ,3.5,4. ] [1.052,0.886,0.87 ,0.9   0.9317   CONFINED
+  7681      4    32          [1.,2.,2.,3.,4.,4.] [1.052,0.709,0.87 ,1.0   0.9202   CONFINED
+  7873      4    32          [1.,2.,4.,4.,4.,4.] [1.052,1.417,1.16 ,1.0   1.1698     spread
+  7937      3    64    [1. ,2. ,2.5,3. ,3. ,3. ] [1.127,1.056,1.105,1.0   1.0802     spread
+  8513      5   416 [1.  ,1.92,3.15,4.15,4.85,5. [0.983,0.999,1.015,1.0   1.0086   = chance
+  8641      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+  9281      5   320    [1. ,1.9,3. ,4. ,4.6,5. ] [0.971,0.951,0.978,0.9   0.9709   CONFINED
+  9473      4    32          [1.,2.,3.,3.,3.,4.] [1.052,1.063,0.87 ,0.7   0.9431   CONFINED
+  9601      4    32          [1.,2.,3.,3.,4.,4.] [1.052,1.063,0.87 ,1.0   1.0088   = chance
+  9857      5   352 [1.  ,1.91,3.09,4.09,4.55,5. [0.976,0.979,1.   ,0.9   0.9819   = chance
+ 10177      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 10369      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 10433      5   320    [1. ,1.9,2.9,4.1,4.7,5. ] [0.971,0.919,1.002,1.0   0.9744   CONFINED
+ 10753      4    32          [1.,2.,2.,3.,4.,4.] [1.052,0.709,0.87 ,1.0   0.9202   CONFINED
+ 11329      5   352 [1.  ,1.82,2.91,4.  ,4.73,5. [0.929,0.922,0.978,1.0   0.9600   CONFINED
+ 11393      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 11777      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 11969      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 12097      4    32          [1.,2.,2.,4.,4.,4.] [1.052,0.709,1.16 ,1.0   0.9927   = chance
+ 12161      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 12289      5   288 [1.  ,2.  ,2.89,3.89,4.44,5. [1.022,0.915,0.951,0.9   0.9597   CONFINED
+ 13121      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 13249      5   128 [1.  ,2.  ,3.5 ,4.  ,4.75,5. [1.022,1.109,0.978,1.0   1.0313     spread
+ 13313      4    32          [1.,2.,3.,4.,4.,4.] [1.052,1.063,1.16 ,1.0   1.0813     spread
+ 13441      5   256 [1.  ,1.88,3.12,3.88,4.38,5. [0.959,0.99 ,0.947,0.9   0.9579   CONFINED
+ 13633      5   224 [1.  ,1.86,3.  ,4.29,4.71,5. [0.949,0.951,1.048,1.0   0.9890   = chance
+ 13697      4    32          [1.,2.,3.,3.,4.,4.] [1.052,1.063,0.87 ,1.0   1.0088   = chance
+ 14081      4    32          [1.,2.,4.,4.,4.,4.] [1.052,1.417,1.16 ,1.0   1.1698     spread
+ 14401      5   192 [1.  ,2.  ,3.  ,4.5 ,4.67,5. [1.022,0.951,1.1  ,0.9   1.0178   = chance
+ 14593      5   256 [1.  ,1.88,3.25,3.75,4.38,5. [0.959,1.03 ,0.917,0.9   0.9602   CONFINED
+ 14657      3    32          [1.,2.,3.,3.,3.,3.] [1.127,1.267,1.105,1.0   1.1330     spread
+ 15233      5   224 [1.  ,2.  ,3.29,4.  ,4.71,5. [1.022,1.041,0.978,1.0   1.0124   = chance
+ 15361      5   256 [1.  ,2.  ,3.25,4.5 ,4.88,5. [1.022,1.03 ,1.1  ,1.0   1.0487     spread
+ 15809      3    32          [1.,2.,2.,2.,3.,3.] [1.127,0.845,0.736,1.0   0.9354   CONFINED
+ 15937      5   256 [1.  ,2.  ,3.38,4.12,4.75,5. [1.022,1.069,1.008,1.0   1.0290     spread
+ 16001      5   224 [1.  ,2.  ,3.14,3.71,4.57,5. [1.022,0.996,0.908,0.9   0.9760   CONFINED
+ 16193      5   192 [1.  ,2.  ,3.33,3.83,4.83,5. [1.022,1.056,0.937,1.0   1.0123   = chance
+
+  shape excess o_j/rand (mean over 1<=j<v): min 0.7231  mean 1.0121  max 1.1698
+  CONFINED (<0.98): 16/49   chance: 14   spread (>1.02): 19
+  (the telescoping geometric-mean branching, recorded but NOT a shape statistic, ranges [1.246, 1.380])
+
+================================================================================================================
+BRANCHING-PROCESS READING.  beta = 2q_eff, so the percolation threshold q = 1/2
+is beta = 1.  A nonempty support always has beta >= 1, so the tree threshold is
+never the binding constraint; the informative comparison is against chance.
+wrote tree_percolation_of_conflicts.json
