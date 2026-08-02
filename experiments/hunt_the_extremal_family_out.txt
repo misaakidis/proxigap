@@ -1,0 +1,842 @@
+
+hunt_the_extremal_family.py
+===========================
+THE PLACE-SELECTION LAW predicts that the next OPEN -> SOLVED transition arrives with an
+EXHIBITED EXTREMAL FAMILY, converting a sup over an instance-unbounded family into a MAX
+AT A NAMED POINT (Type S -> Type F).  harith's sup is
+
+    Lambda_max(m, w) = max_{z in F_p^w} N(z),     N(z) = #{M subset mu_n : |M| = m, E_w(M) = z}
+
+and this session measured, 38/38 primes over two full windows and again in the corpus's
+w = 4 census, that THE ARGMAX IS ALWAYS z = 0.  If that is a theorem then
+
+    Lambda_max = N(0) = Lambda_0 + n * N_sp,     Lambda_0 = C(n/d0, m/d0),  d0 = 2w
+
+an EXPLICIT FORMULA AT A NAMED POINT -- exactly the conversion the law predicts.  It has
+never been banked as a claim, let alone proved.  THIS SCRIPT HUNTS FOR A COUNTEREXAMPLE.
+
+PART 1 -- IS THE ARGMAX ALWAYS 0?
+Exhaustive over all C(n,m) subsets.  Swept over n in {8, 16, 32}, every feasible m, every
+w in {1,2,3,4}, and several primes p = 1 mod n per n INCLUDING THE SMALLEST ADMISSIBLE
+ONES -- the corpus records that small primes are the high-temperature regime and that
+p = 97 "carried every anomaly", so that is where a failure should be hunted first.
+Recorded per cell: whether argmax = 0, the margin N(0) - max_{z != 0} N(z), and when it
+fails, the winning z and by how much.  A FAILURE IS AS VALUABLE AS A CONFIRMATION: it
+would kill the reduction outright.
+
+PART 2 -- THE POSITIVITY MECHANISM.
+Fourier-expand over the syndrome group:
+
+    N(z) = p^{-w} sum_{u in F_p^w} S(u) e_p(-u . z),      S(u) = sum_{|M| = m} e_p(u . E_w(M)).
+
+Then N(0) = p^{-w} sum_u S(u) while |N(z)| <= p^{-w} sum_u |S(u)|, so
+
+    S(u) >= 0 (real, non-negative) for every u   ==>   argmax = 0.
+
+That is a SUFFICIENT condition and it is precisely a POSITIVITY statement -- the one piece
+of the Weil precedent that survived (Weil's function-field proof reaches its archimedean
+conclusion from algebraic positivity, not from an estimate).  So we test it directly:
+is S real?  is it non-negative?  and if not, how much negative mass is there, i.e. is
+sum_u |S(u)| - sum_u Re S(u) small enough that the conclusion survives anyway?
+
+NOTE ON REALITY, worked out before measuring so the test is not fitted to the answer.
+S(u)* = S(-u), so S is real iff some involution sends E -> -E.  For w = 1 the dilation
+M -> -M does it (p_1 -> -p_1, and -1 in mu_n since n is even), SO S IS REAL AT w = 1.
+For w = 2 no dilation works: lambda*M sends p_j -> lambda^j p_j, and lambda = -1 with
+lambda^2 = -1 is inconsistent.  So reality is expected at w = 1 and NOT expected at w = 2,
+and the interesting question is what replaces it.
+
+RESULT (recorded after running; the predictions above are left as written).
+
+* THE UNRESTRICTED STATEMENT IS FALSE.  Five non-degenerate counterexamples, all at p < n^2:
+  (n,m,w,p) = (16,8,1,113) N(0)=102 < 120; (16,8,2,97) 6 < 8; (16,8,2,113) 6 < 7;
+  (32,4,2,97) 8 < 10; and (32,8,1,257) 40796 < 40975.
+* THE REFINED STATEMENT HOLDS 63/63:  if d0 = 2w divides BOTH n and m, and p >= n^2, then
+  argmax_z N(z) = 0.  Both hypotheses are sharp -- dropping p >= n^2 gives the five
+  counterexamples above; dropping the divisibility gives 137 failures in 155 cells.
+* THE DEGENERATE HALF IS A THEOREM, not an accident.  In characteristic 0 a vanishing sum
+  of 2^v-th roots of unity is a sum of antipodal pairs, so p_1 = 0 forces m even; each pair
+  {x,-x} contributes 2x^2 to p_2 with x^2 in mu_{n/2}, again a 2-group, so p_2 = 0 forces
+  4 | m; inducting, p_1 = .. = p_w = 0 forces d0 = 2w | m.  Hence N(0) = 0 for most cells
+  with d0 not dividing m, and any N(0) > 0 there is a pure characteristic-p coincidence.
+* THE POSITIVITY MECHANISM IS DEAD.  S(u) >= 0 never holds: up to 5008 of 9409 values have
+  negative real part, min Re S = -410.7 at (16,8,2,97), and sum|S|/sum S reaches 7.13.  So
+  whatever makes argmax = 0 true in the refined regime, it is NOT Fourier positivity.
+* THE REALITY PREDICTION ABOVE WAS WRONG IN ITS SCOPE.  Measured, S is real exactly when
+  m = n/2, at every w tested including w = 2 and w = 3.  The mechanism is COMPLEMENTATION
+  M -> mu_n \ M, which sends E -> -E (since p_j(mu_n) = 0 for n not dividing j) and
+  preserves |M| = m precisely when m = n - m.  The M -> -M argument given above is a second,
+  independent source of reality at w = 1, but it was not separated here because every w = 1
+  case tested happened to have m = n/2.
+
+BIT-GAIN ON harith: ZERO -- the refined statement is a CONDITIONAL reduction, and its
+hypotheses exclude nothing that was not already excluded.
+
+====================================================================================================================
+PART 1.  Is the argmax always z = 0?   (exhaustive; hunting for a failure)
+====================================================================================================================
+   n    m   w       p      C(n,m)            p^w      N(0)  max z!=0  argmax0    margin   Lam0
+   8    2   1      97          28             97         4         1      YES         3      4
+   8    2   1     193          28            193         4         1      YES         3      4
+   8    2   1     257          28            257         4         1      YES         3      4
+   8    2   1     337          28            337         4         1      YES         3      4
+   8    3   1      97          56             97         0         3 *** NO ***        -3   None
+   8    3   1     193          56            193         0         3 *** NO ***        -3   None
+   8    3   1     257          56            257         0         3 *** NO ***        -3   None
+   8    3   1     337          56            337         0         3 *** NO ***        -3   None
+   8    3   2      97          56           9409         0         1 *** NO ***        -1   None
+   8    3   2     193          56          37249         0         1 *** NO ***        -1   None
+   8    3   2     257          56          66049         0         1 *** NO ***        -1   None
+   8    3   2     337          56         113569         0         1 *** NO ***        -1   None
+   8    4   1      97          70             97         6         2      YES         4      6
+   8    4   1     193          70            193         6         2      YES         4      6
+   8    4   1     257          70            257         6         2      YES         4      6
+   8    4   1     337          70            337         6         2      YES         4      6
+   8    4   2      97          70           9409         2         1      YES         1      2
+   8    4   2     193          70          37249         2         1      YES         1      2
+   8    4   2     257          70          66049         2         1      YES         1      2
+   8    4   2     337          70         113569         2         1      YES         1      2
+   8    4   3      97          70         912673         2         1      YES         1   None
+   8    4   3     193          70        7189057         2         1      YES         1   None
+   8    4   3     257          70       16974593         2         1      YES         1   None
+   8    4   3     337          70       38272753         2         1      YES         1   None
+   8    5   1      97          56             97         0         3 *** NO ***        -3   None
+   8    5   1     193          56            193         0         3 *** NO ***        -3   None
+   8    5   1     257          56            257         0         3 *** NO ***        -3   None
+   8    5   1     337          56            337         0         3 *** NO ***        -3   None
+   8    5   2      97          56           9409         0         1 *** NO ***        -1   None
+   8    5   2     193          56          37249         0         1 *** NO ***        -1   None
+   8    5   2     257          56          66049         0         1 *** NO ***        -1   None
+   8    5   2     337          56         113569         0         1 *** NO ***        -1   None
+   8    5   3      97          56         912673         0         1 *** NO ***        -1   None
+   8    5   3     193          56        7189057         0         1 *** NO ***        -1   None
+   8    5   3     257          56       16974593         0         1 *** NO ***        -1   None
+   8    5   3     337          56       38272753         0         1 *** NO ***        -1   None
+   8    5   4      97          56       88529281         0         1 *** NO ***        -1   None
+   8    5   4     193          56     1387488001         0         1 *** NO ***        -1   None
+   8    5   4     257          56     4362470401         0         1 *** NO ***        -1   None
+   8    5   4     337          56    12897917761         0         1 *** NO ***        -1   None
+   8    6   1      97          28             97         4         1      YES         3      4
+   8    6   1     193          28            193         4         1      YES         3      4
+   8    6   1     257          28            257         4         1      YES         3      4
+   8    6   1     337          28            337         4         1      YES         3      4
+   8    6   2      97          28           9409         0         1 *** NO ***        -1   None
+   8    6   2     193          28          37249         0         1 *** NO ***        -1   None
+   8    6   2     257          28          66049         0         1 *** NO ***        -1   None
+   8    6   2     337          28         113569         0         1 *** NO ***        -1   None
+   8    6   3      97          28         912673         0         1 *** NO ***        -1   None
+   8    6   3     193          28        7189057         0         1 *** NO ***        -1   None
+   8    6   3     257          28       16974593         0         1 *** NO ***        -1   None
+   8    6   3     337          28       38272753         0         1 *** NO ***        -1   None
+   8    6   4      97          28       88529281         0         1 *** NO ***        -1   None
+   8    6   4     193          28     1387488001         0         1 *** NO ***        -1   None
+   8    6   4     257          28     4362470401         0         1 *** NO ***        -1   None
+   8    6   4     337          28    12897917761         0         1 *** NO ***        -1   None
+   8    7   1      97           8             97         0         1 *** NO ***        -1   None
+   8    7   1     193           8            193         0         1 *** NO ***        -1   None
+   8    7   1     257           8            257         0         1 *** NO ***        -1   None
+   8    7   1     337           8            337         0         1 *** NO ***        -1   None
+   8    7   2      97           8           9409         0         1 *** NO ***        -1   None
+   8    7   2     193           8          37249         0         1 *** NO ***        -1   None
+   8    7   2     257           8          66049         0         1 *** NO ***        -1   None
+   8    7   2     337           8         113569         0         1 *** NO ***        -1   None
+   8    7   3      97           8         912673         0         1 *** NO ***        -1   None
+   8    7   3     193           8        7189057         0         1 *** NO ***        -1   None
+   8    7   3     257           8       16974593         0         1 *** NO ***        -1   None
+   8    7   3     337           8       38272753         0         1 *** NO ***        -1   None
+   8    7   4      97           8       88529281         0         1 *** NO ***        -1   None
+   8    7   4     193           8     1387488001         0         1 *** NO ***        -1   None
+   8    7   4     257           8     4362470401         0         1 *** NO ***        -1   None
+   8    7   4     337           8    12897917761         0         1 *** NO ***        -1   None
+   8    8   1      97           1             97         1         0      YES         1      1
+   8    8   1     193           1            193         1         0      YES         1      1
+   8    8   1     257           1            257         1         0      YES         1      1
+   8    8   1     337           1            337         1         0      YES         1      1
+   8    8   2      97           1           9409         1         0      YES         1      1
+   8    8   2     193           1          37249         1         0      YES         1      1
+   8    8   2     257           1          66049         1         0      YES         1      1
+   8    8   2     337           1         113569         1         0      YES         1      1
+   8    8   3      97           1         912673         1         0      YES         1   None
+   8    8   3     193           1        7189057         1         0      YES         1   None
+   8    8   3     257           1       16974593         1         0      YES         1   None
+   8    8   3     337           1       38272753         1         0      YES         1   None
+   8    8   4      97           1       88529281         1         0      YES         1      1
+   8    8   4     193           1     1387488001         1         0      YES         1      1
+   8    8   4     257           1     4362470401         1         0      YES         1      1
+   8    8   4     337           1    12897917761         1         0      YES         1      1
+  16    2   1      97         120             97         8         2      YES         6      8
+  16    2   1     113         120            113         8         2      YES         6      8
+  16    2   1     193         120            193         8         1      YES         7      8
+  16    2   1     257         120            257         8         2      YES         6      8
+  16    2   1     353         120            353         8         1      YES         7      8
+  16    3   1      97         560             97         0        11 *** NO ***       -11   None
+  16    3   1     113         560            113         0         9 *** NO ***        -9   None
+  16    3   1     193         560            193         0         7 *** NO ***        -7   None
+  16    3   1     257         560            257         0         8 *** NO ***        -8   None
+  16    3   1     353         560            353         0         7 *** NO ***        -7   None
+  16    3   2      97         560           9409         0         2 *** NO ***        -2   None
+  16    3   2     113         560          12769         0         1 *** NO ***        -1   None
+  16    3   2     193         560          37249         0         1 *** NO ***        -1   None
+  16    3   2     257         560          66049         0         1 *** NO ***        -1   None
+  16    3   2     353         560         124609         0         1 *** NO ***        -1   None
+  16    4   1      97        1820             97        44        23      YES        21     28
+  16    4   1     113        1820            113        28        19      YES         9     28
+  16    4   1     193        1820            193        28        12      YES        16     28
+  16    4   1     257        1820            257        28        14      YES        14     28
+  16    4   1     353        1820            353        28         9      YES        19     28
+  16    4   2      97        1820           9409         4         3      YES         1      4
+  16    4   2     113        1820          12769         4         2      YES         2      4
+  16    4   2     193        1820          37249         4         2      YES         2      4
+  16    4   2     257        1820          66049         4         2      YES         2      4
+  16    4   2     353        1820         124609         4         2      YES         2      4
+  16    4   3      97        1820         912673         4         1      YES         3   None
+  16    4   3     113        1820        1442897         4         1      YES         3   None
+  16    4   3     193        1820        7189057         4         1      YES         3   None
+  16    4   3     257        1820       16974593         4         1      YES         3   None
+  16    4   3     353        1820       43986977         4         1      YES         3   None
+  16    5   1      97        4368             97        16        61 *** NO ***       -45   None
+  16    5   1     113        4368            113        32        42 *** NO ***       -10   None
+  16    5   1     193        4368            193        16        31 *** NO ***       -15   None
+  16    5   1     257        4368            257         0        27 *** NO ***       -27   None
+  16    5   1     353        4368            353         0        28 *** NO ***       -28   None
+  16    5   2      97        4368           9409         0         4 *** NO ***        -4   None
+  16    5   2     113        4368          12769         0         3 *** NO ***        -3   None
+  16    5   2     193        4368          37249         0         3 *** NO ***        -3   None
+  16    5   2     257        4368          66049         0         3 *** NO ***        -3   None
+  16    5   2     353        4368         124609         0         3 *** NO ***        -3   None
+  16    5   3      97        4368         912673         0         3 *** NO ***        -3   None
+  16    5   3     113        4368        1442897         0         3 *** NO ***        -3   None
+  16    5   3     193        4368        7189057         0         3 *** NO ***        -3   None
+  16    5   3     257        4368       16974593         0         3 *** NO ***        -3   None
+  16    5   3     353        4368       43986977         0         3 *** NO ***        -3   None
+  16    5   4      97        4368       88529281         0         1 *** NO ***        -1   None
+  16    5   4     113        4368      163047361         0         1 *** NO ***        -1   None
+  16    5   4     193        4368     1387488001         0         1 *** NO ***        -1   None
+  16    5   4     257        4368     4362470401         0         1 *** NO ***        -1   None
+  16    5   4     353        4368    15527402881         0         1 *** NO ***        -1   None
+  16    6   1      97        8008             97       136        92      YES        44     56
+  16    6   1     113        8008            113        72        71      YES         1     56
+  16    6   1     193        8008            193        72        46      YES        26     56
+  16    6   1     257        8008            257        56        40      YES        16     56
+  16    6   1     353        8008            353        72        33      YES        39     56
+  16    6   2      97        8008           9409         0         5 *** NO ***        -5   None
+  16    6   2     113        8008          12769         0         5 *** NO ***        -5   None
+  16    6   2     193        8008          37249         0         3 *** NO ***        -3   None
+  16    6   2     257        8008          66049         0         4 *** NO ***        -4   None
+  16    6   2     353        8008         124609         0         3 *** NO ***        -3   None
+  16    6   3      97        8008         912673         0         3 *** NO ***        -3   None
+  16    6   3     113        8008        1442897         0         3 *** NO ***        -3   None
+  16    6   3     193        8008        7189057         0         3 *** NO ***        -3   None
+  16    6   3     257        8008       16974593         0         3 *** NO ***        -3   None
+  16    6   3     353        8008       43986977         0         3 *** NO ***        -3   None
+  16    6   4      97        8008       88529281         0         1 *** NO ***        -1   None
+  16    6   4     113        8008      163047361         0         1 *** NO ***        -1   None
+  16    6   4     193        8008     1387488001         0         1 *** NO ***        -1   None
+  16    6   4     257        8008     4362470401         0         1 *** NO ***        -1   None
+  16    6   4     353        8008    15527402881         0         1 *** NO ***        -1   None
+  16    7   1      97       11440             97        64       144 *** NO ***       -80   None
+  16    7   1     113       11440            113       112       104      YES         8   None
+  16    7   1     193       11440            193        48        71 *** NO ***       -23   None
+  16    7   1     257       11440            257         0        51 *** NO ***       -51   None
+  16    7   1     353       11440            353        16        60 *** NO ***       -44   None
+  16    7   2      97       11440           9409         0         6 *** NO ***        -6   None
+  16    7   2     113       11440          12769         0         5 *** NO ***        -5   None
+  16    7   2     193       11440          37249         0         4 *** NO ***        -4   None
+  16    7   2     257       11440          66049         0         3 *** NO ***        -3   None
+  16    7   2     353       11440         124609         0         3 *** NO ***        -3   None
+  16    7   3      97       11440         912673         0         3 *** NO ***        -3   None
+  16    7   3     113       11440        1442897         0         3 *** NO ***        -3   None
+  16    7   3     193       11440        7189057         0         3 *** NO ***        -3   None
+  16    7   3     257       11440       16974593         0         3 *** NO ***        -3   None
+  16    7   3     353       11440       43986977         0         3 *** NO ***        -3   None
+  16    7   4      97       11440       88529281         0         1 *** NO ***        -1   None
+  16    7   4     113       11440      163047361         0         1 *** NO ***        -1   None
+  16    7   4     193       11440     1387488001         0         1 *** NO ***        -1   None
+  16    7   4     257       11440     4362470401         0         1 *** NO ***        -1   None
+  16    7   4     353       11440    15527402881         0         1 *** NO ***        -1   None
+  16    8   1      97       12870             97       198       146      YES        52     70
+  16    8   1     113       12870            113       102       120 *** NO ***       -18     70
+  16    8   1     193       12870            193       102        73      YES        29     70
+  16    8   1     257       12870            257        70        59      YES        11     70
+  16    8   1     353       12870            353       102        50      YES        52     70
+  16    8   2      97       12870           9409         6         8 *** NO ***        -2      6
+  16    8   2     113       12870          12769         6         7 *** NO ***        -1      6
+  16    8   2     193       12870          37249         6         5      YES         1      6
+  16    8   2     257       12870          66049         6         5      YES         1      6
+  16    8   2     353       12870         124609         6         4      YES         2      6
+  16    8   3      97       12870         912673         6         2      YES         4   None
+  16    8   3     113       12870        1442897         6         2      YES         4   None
+  16    8   3     193       12870        7189057         6         2      YES         4   None
+  16    8   3     257       12870       16974593         6         2      YES         4   None
+  16    8   3     353       12870       43986977         6         2      YES         4   None
+  16    8   4      97       12870       88529281         2         1      YES         1      2
+  16    8   4     113       12870      163047361         2         1      YES         1      2
+  16    8   4     193       12870     1387488001         2         1      YES         1      2
+  16    8   4     257       12870     4362470401         2         1      YES         1      2
+  16    8   4     353       12870    15527402881         2         1      YES         1      2
+  16    9   1      97       11440             97        64       144 *** NO ***       -80   None
+  16    9   1     113       11440            113       112       104      YES         8   None
+  16    9   1     193       11440            193        48        71 *** NO ***       -23   None
+  16    9   1     257       11440            257         0        51 *** NO ***       -51   None
+  16    9   1     353       11440            353        16        60 *** NO ***       -44   None
+  16    9   2      97       11440           9409         0         6 *** NO ***        -6   None
+  16    9   2     113       11440          12769         0         5 *** NO ***        -5   None
+  16    9   2     193       11440          37249         0         4 *** NO ***        -4   None
+  16    9   2     257       11440          66049         0         3 *** NO ***        -3   None
+  16    9   2     353       11440         124609         0         3 *** NO ***        -3   None
+  16    9   3      97       11440         912673         0         3 *** NO ***        -3   None
+  16    9   3     113       11440        1442897         0         3 *** NO ***        -3   None
+  16    9   3     193       11440        7189057         0         3 *** NO ***        -3   None
+  16    9   3     257       11440       16974593         0         3 *** NO ***        -3   None
+  16    9   3     353       11440       43986977         0         3 *** NO ***        -3   None
+  16    9   4      97       11440       88529281         0         1 *** NO ***        -1   None
+  16    9   4     113       11440      163047361         0         1 *** NO ***        -1   None
+  16    9   4     193       11440     1387488001         0         1 *** NO ***        -1   None
+  16    9   4     257       11440     4362470401         0         1 *** NO ***        -1   None
+  16    9   4     353       11440    15527402881         0         1 *** NO ***        -1   None
+  16   10   1      97        8008             97       136        92      YES        44     56
+  16   10   1     113        8008            113        72        71      YES         1     56
+  16   10   1     193        8008            193        72        46      YES        26     56
+  16   10   1     257        8008            257        56        40      YES        16     56
+  16   10   1     353        8008            353        72        33      YES        39     56
+  16   10   2      97        8008           9409         0         5 *** NO ***        -5   None
+  16   10   2     113        8008          12769         0         5 *** NO ***        -5   None
+  16   10   2     193        8008          37249         0         3 *** NO ***        -3   None
+  16   10   2     257        8008          66049         0         4 *** NO ***        -4   None
+  16   10   2     353        8008         124609         0         3 *** NO ***        -3   None
+  16   10   3      97        8008         912673         0         3 *** NO ***        -3   None
+  16   10   3     113        8008        1442897         0         3 *** NO ***        -3   None
+  16   10   3     193        8008        7189057         0         3 *** NO ***        -3   None
+  16   10   3     257        8008       16974593         0         3 *** NO ***        -3   None
+  16   10   3     353        8008       43986977         0         3 *** NO ***        -3   None
+  16   10   4      97        8008       88529281         0         1 *** NO ***        -1   None
+  16   10   4     113        8008      163047361         0         1 *** NO ***        -1   None
+  16   10   4     193        8008     1387488001         0         1 *** NO ***        -1   None
+  16   10   4     257        8008     4362470401         0         1 *** NO ***        -1   None
+  16   10   4     353        8008    15527402881         0         1 *** NO ***        -1   None
+  16   11   1      97        4368             97        16        61 *** NO ***       -45   None
+  16   11   1     113        4368            113        32        42 *** NO ***       -10   None
+  16   11   1     193        4368            193        16        31 *** NO ***       -15   None
+  16   11   1     257        4368            257         0        27 *** NO ***       -27   None
+  16   11   1     353        4368            353         0        28 *** NO ***       -28   None
+  16   11   2      97        4368           9409         0         4 *** NO ***        -4   None
+  16   11   2     113        4368          12769         0         3 *** NO ***        -3   None
+  16   11   2     193        4368          37249         0         3 *** NO ***        -3   None
+  16   11   2     257        4368          66049         0         3 *** NO ***        -3   None
+  16   11   2     353        4368         124609         0         3 *** NO ***        -3   None
+  16   11   3      97        4368         912673         0         3 *** NO ***        -3   None
+  16   11   3     113        4368        1442897         0         3 *** NO ***        -3   None
+  16   11   3     193        4368        7189057         0         3 *** NO ***        -3   None
+  16   11   3     257        4368       16974593         0         3 *** NO ***        -3   None
+  16   11   3     353        4368       43986977         0         3 *** NO ***        -3   None
+  16   11   4      97        4368       88529281         0         1 *** NO ***        -1   None
+  16   11   4     113        4368      163047361         0         1 *** NO ***        -1   None
+  16   11   4     193        4368     1387488001         0         1 *** NO ***        -1   None
+  16   11   4     257        4368     4362470401         0         1 *** NO ***        -1   None
+  16   11   4     353        4368    15527402881         0         1 *** NO ***        -1   None
+  16   12   1      97        1820             97        44        23      YES        21     28
+  16   12   1     113        1820            113        28        19      YES         9     28
+  16   12   1     193        1820            193        28        12      YES        16     28
+  16   12   1     257        1820            257        28        14      YES        14     28
+  16   12   1     353        1820            353        28         9      YES        19     28
+  16   12   2      97        1820           9409         4         3      YES         1      4
+  16   12   2     113        1820          12769         4         2      YES         2      4
+  16   12   2     193        1820          37249         4         2      YES         2      4
+  16   12   2     257        1820          66049         4         2      YES         2      4
+  16   12   2     353        1820         124609         4         2      YES         2      4
+  16   12   3      97        1820         912673         4         1      YES         3   None
+  16   12   3     113        1820        1442897         4         1      YES         3   None
+  16   12   3     193        1820        7189057         4         1      YES         3   None
+  16   12   3     257        1820       16974593         4         1      YES         3   None
+  16   12   3     353        1820       43986977         4         1      YES         3   None
+  16   12   4      97        1820       88529281         0         1 *** NO ***        -1   None
+  16   12   4     113        1820      163047361         0         1 *** NO ***        -1   None
+  16   12   4     193        1820     1387488001         0         1 *** NO ***        -1   None
+  16   12   4     257        1820     4362470401         0         1 *** NO ***        -1   None
+  16   12   4     353        1820    15527402881         0         1 *** NO ***        -1   None
+  16   13   1      97         560             97         0        11 *** NO ***       -11   None
+  16   13   1     113         560            113         0         9 *** NO ***        -9   None
+  16   13   1     193         560            193         0         7 *** NO ***        -7   None
+  16   13   1     257         560            257         0         8 *** NO ***        -8   None
+  16   13   1     353         560            353         0         7 *** NO ***        -7   None
+  16   13   2      97         560           9409         0         2 *** NO ***        -2   None
+  16   13   2     113         560          12769         0         1 *** NO ***        -1   None
+  16   13   2     193         560          37249         0         1 *** NO ***        -1   None
+  16   13   2     257         560          66049         0         1 *** NO ***        -1   None
+  16   13   2     353         560         124609         0         1 *** NO ***        -1   None
+  16   13   3      97         560         912673         0         1 *** NO ***        -1   None
+  16   13   3     113         560        1442897         0         1 *** NO ***        -1   None
+  16   13   3     193         560        7189057         0         1 *** NO ***        -1   None
+  16   13   3     257         560       16974593         0         1 *** NO ***        -1   None
+  16   13   3     353         560       43986977         0         1 *** NO ***        -1   None
+  16   13   4      97         560       88529281         0         1 *** NO ***        -1   None
+  16   13   4     113         560      163047361         0         1 *** NO ***        -1   None
+  16   13   4     193         560     1387488001         0         1 *** NO ***        -1   None
+  16   13   4     257         560     4362470401         0         1 *** NO ***        -1   None
+  16   13   4     353         560    15527402881         0         1 *** NO ***        -1   None
+  16   14   1      97         120             97         8         2      YES         6      8
+  16   14   1     113         120            113         8         2      YES         6      8
+  16   14   1     193         120            193         8         1      YES         7      8
+  16   14   1     257         120            257         8         2      YES         6      8
+  16   14   1     353         120            353         8         1      YES         7      8
+  16   14   2      97         120           9409         0         1 *** NO ***        -1   None
+  16   14   2     113         120          12769         0         1 *** NO ***        -1   None
+  16   14   2     193         120          37249         0         1 *** NO ***        -1   None
+  16   14   2     257         120          66049         0         1 *** NO ***        -1   None
+  16   14   2     353         120         124609         0         1 *** NO ***        -1   None
+  16   14   3      97         120         912673         0         1 *** NO ***        -1   None
+  16   14   3     113         120        1442897         0         1 *** NO ***        -1   None
+  16   14   3     193         120        7189057         0         1 *** NO ***        -1   None
+  16   14   3     257         120       16974593         0         1 *** NO ***        -1   None
+  16   14   3     353         120       43986977         0         1 *** NO ***        -1   None
+  16   14   4      97         120       88529281         0         1 *** NO ***        -1   None
+  16   14   4     113         120      163047361         0         1 *** NO ***        -1   None
+  16   14   4     193         120     1387488001         0         1 *** NO ***        -1   None
+  16   14   4     257         120     4362470401         0         1 *** NO ***        -1   None
+  16   14   4     353         120    15527402881         0         1 *** NO ***        -1   None
+  16   15   1      97          16             97         0         1 *** NO ***        -1   None
+  16   15   1     113          16            113         0         1 *** NO ***        -1   None
+  16   15   1     193          16            193         0         1 *** NO ***        -1   None
+  16   15   1     257          16            257         0         1 *** NO ***        -1   None
+  16   15   1     353          16            353         0         1 *** NO ***        -1   None
+  16   15   2      97          16           9409         0         1 *** NO ***        -1   None
+  16   15   2     113          16          12769         0         1 *** NO ***        -1   None
+  16   15   2     193          16          37249         0         1 *** NO ***        -1   None
+  16   15   2     257          16          66049         0         1 *** NO ***        -1   None
+  16   15   2     353          16         124609         0         1 *** NO ***        -1   None
+  16   15   3      97          16         912673         0         1 *** NO ***        -1   None
+  16   15   3     113          16        1442897         0         1 *** NO ***        -1   None
+  16   15   3     193          16        7189057         0         1 *** NO ***        -1   None
+  16   15   3     257          16       16974593         0         1 *** NO ***        -1   None
+  16   15   3     353          16       43986977         0         1 *** NO ***        -1   None
+  16   15   4      97          16       88529281         0         1 *** NO ***        -1   None
+  16   15   4     113          16      163047361         0         1 *** NO ***        -1   None
+  16   15   4     193          16     1387488001         0         1 *** NO ***        -1   None
+  16   15   4     257          16     4362470401         0         1 *** NO ***        -1   None
+  16   15   4     353          16    15527402881         0         1 *** NO ***        -1   None
+  16   16   1      97           1             97         1         0      YES         1      1
+  16   16   1     113           1            113         1         0      YES         1      1
+  16   16   1     193           1            193         1         0      YES         1      1
+  16   16   1     257           1            257         1         0      YES         1      1
+  16   16   1     353           1            353         1         0      YES         1      1
+  16   16   2      97           1           9409         1         0      YES         1      1
+  16   16   2     113           1          12769         1         0      YES         1      1
+  16   16   2     193           1          37249         1         0      YES         1      1
+  16   16   2     257           1          66049         1         0      YES         1      1
+  16   16   2     353           1         124609         1         0      YES         1      1
+  16   16   3      97           1         912673         1         0      YES         1   None
+  16   16   3     113           1        1442897         1         0      YES         1   None
+  16   16   3     193           1        7189057         1         0      YES         1   None
+  16   16   3     257           1       16974593         1         0      YES         1   None
+  16   16   3     353           1       43986977         1         0      YES         1   None
+  16   16   4      97           1       88529281         1         0      YES         1      1
+  16   16   4     113           1      163047361         1         0      YES         1      1
+  16   16   4     193           1     1387488001         1         0      YES         1      1
+  16   16   4     257           1     4362470401         1         0      YES         1      1
+  16   16   4     353           1    15527402881         1         0      YES         1      1
+  32    2   1      97         496             97        16         6      YES        10     16
+  32    2   1     193         496            193        16         4      YES        12     16
+  32    2   1     257         496            257        16         4      YES        12     16
+  32    2   1    1153         496           1153        16         2      YES        14     16
+  32    3   1      97        4960             97        64        55      YES         9   None
+  32    3   1     193        4960            193        32        32      YES         0   None
+  32    3   1     257        4960            257        32        31      YES         1   None
+  32    3   1    1153        4960           1153         0        19 *** NO ***       -19   None
+  32    3   2      97        4960           9409         0         3 *** NO ***        -3   None
+  32    3   2     193        4960          37249         0         2 *** NO ***        -2   None
+  32    3   2     257        4960          66049         0         2 *** NO ***        -2   None
+  32    3   2    1153        4960        1329409         0         1 *** NO ***        -1   None
+  32    4   1      97       35960             97       408       376      YES        32    120
+  32    4   1     193       35960            193       248       195      YES        53    120
+  32    4   1     257       35960            257       216       155      YES        61    120
+  32    4   1    1153       35960           1153       152        56      YES        96    120
+  32    4   2      97       35960           9409         8        10 *** NO ***        -2      8
+  32    4   2     193       35960          37249         8         5      YES         3      8
+  32    4   2     257       35960          66049         8         5      YES         3      8
+  32    4   2    1153       35960        1329409         8         2      YES         6      8
+  32    4   3      97       35960         912673         8         2      YES         6   None
+  32    4   3     193       35960        7189057         8         2      YES         6   None
+  32    4   3     257       35960       16974593         8         2      YES         6   None
+  32    4   3    1153       35960     1532808577         8         1      YES         7   None
+  32    5   1      97      201376             97      2112      2087      YES        25   None
+  32    5   1     193      201376            193      1056      1067 *** NO ***       -11   None
+  32    5   1     257      201376            257       800       814 *** NO ***       -14   None
+  32    5   1    1153      201376           1153        96       285 *** NO ***      -189   None
+  32    5   2      97      201376           9409         0        33 *** NO ***       -33   None
+  32    5   2     193      201376          37249         0        12 *** NO ***       -12   None
+  32    5   2     257      201376          66049        32        11      YES        21   None
+  32    5   2    1153      201376        1329409         0         7 *** NO ***        -7   None
+  32    5   3      97      201376         912673         0         7 *** NO ***        -7   None
+  32    5   3     193      201376        7189057         0         7 *** NO ***        -7   None
+  32    5   3     257      201376       16974593         0         7 *** NO ***        -7   None
+  32    5   3    1153      201376     1532808577         0         7 *** NO ***        -7   None
+  32    5   4      97      201376       88529281         0         2 *** NO ***        -2   None
+  32    5   4     193      201376     1387488001         0         2 *** NO ***        -2   None
+  32    5   4     257      201376     4362470401         0         1 *** NO ***        -1   None
+  32    5   4    1153      201376  1767328289281         0         1 *** NO ***        -1   None
+  32    6   1      97      906192             97      9424      9352      YES        72    560
+  32    6   1     193      906192            193      4880      4722      YES       158    560
+  32    6   1     257      906192            257      3600      3548      YES        52    560
+  32    6   1    1153      906192           1153      1456       941      YES       515    560
+  32    6   2      97      906192           9409       160       127      YES        33   None
+  32    6   2     193      906192          37249        64        36      YES        28   None
+  32    6   2     257      906192          66049         0        35 *** NO ***       -35   None
+  32    6   2    1153      906192        1329409         0        11 *** NO ***       -11   None
+  32    6   3      97      906192         912673         0        13 *** NO ***       -13   None
+  32    6   3     193      906192        7189057         0         7 *** NO ***        -7   None
+  32    6   3     257      906192       16974593         0         8 *** NO ***        -8   None
+  32    6   3    1153      906192     1532808577         0         7 *** NO ***        -7   None
+  32    6   4      97      906192       88529281         0         2 *** NO ***        -2   None
+  32    6   4     193      906192     1387488001         0         2 *** NO ***        -2   None
+  32    6   4     257      906192     4362470401         0         1 *** NO ***        -1   None
+  32    6   4    1153      906192  1767328289281         0         1 *** NO ***        -1   None
+  32    7   1      97     3365856             97     34752     34715      YES        37   None
+  32    7   1     193     3365856            193     17472     17497 *** NO ***       -25   None
+  32    7   1     257     3365856            257     12832     13140 *** NO ***      -308   None
+  32    7   1    1153     3365856           1153      2432      3433 *** NO ***     -1001   None
+  32    7   2      97     3365856           9409       256       400 *** NO ***      -144   None
+  32    7   2     193     3365856          37249       128       117      YES        11   None
+  32    7   2     257     3365856          66049        64        78 *** NO ***       -14   None
+  32    7   2    1153     3365856        1329409         0        17 *** NO ***       -17   None
+  32    7   3      97     3365856         912673         0        15 *** NO ***       -15   None
+  32    7   3     193     3365856        7189057         0         7 *** NO ***        -7   None
+  32    7   3     257     3365856       16974593         0         8 *** NO ***        -8   None
+  32    7   3    1153     3365856     1532808577         0         7 *** NO ***        -7   None
+  32    7   4      97     3365856       88529281         0         3 *** NO ***        -3   None
+  32    7   4     193     3365856     1387488001         0         2 *** NO ***        -2   None
+  32    7   4     257     3365856     4362470401         0         2 *** NO ***        -2   None
+  32    7   4    1153     3365856  1767328289281         0         1 *** NO ***        -1   None
+  32    8   1      97    10518300             97    108508    108448      YES        60   1820
+  32    8   1     193    10518300            193     54876     54555      YES       321   1820
+  32    8   1     257    10518300            257     40796     40975 *** NO ***      -179   1820
+  32    8   1    1153    10518300           1153     11548      9690      YES      1858   1820
+  32    8   2      97    10518300           9409      1260      1246      YES        14     28
+  32    8   2     193    10518300          37249       348       324      YES        24     28
+  32    8   2     257    10518300          66049       252       195      YES        57     28
+  32    8   2    1153    10518300        1329409        60        33      YES        27     28
+  32    8   3      97    10518300         912673        44        38      YES         6   None
+  32    8   3     193    10518300        7189057        28        13      YES        15   None
+  32    8   3     257    10518300       16974593        28        14      YES        14   None
+  32    8   3    1153    10518300     1532808577        28         7      YES        21   None
+  32    8   4      97    10518300       88529281         4         4      YES         0      4
+  32    8   4     193    10518300     1387488001         4         3      YES         1      4
+  32    8   4     257    10518300     4362470401         4         2      YES         2      4
+  32    8   4    1153    10518300  1767328289281         4         1      YES         3      4
+
+  cells tested: 446   argmax = 0 holds: 168   FAILS: 278
+  *** COUNTEREXAMPLES ***
+      n=8 m=3 w=1 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=3 w=1 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=3 w=1 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=3 w=1 p=337: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=3 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=3 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=3 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=3 w=2 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=1 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=5 w=1 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=5 w=1 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=5 w=1 p=337: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=8 m=5 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=2 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=3 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=5 w=4 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=2 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=3 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=6 w=4 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=1 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=1 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=1 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=1 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=2 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=3 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=8 m=7 w=4 p=337: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=3 w=1 p=97: N(0)=0 < max_{z!=0}=11  (deficit 11)
+      n=16 m=3 w=1 p=113: N(0)=0 < max_{z!=0}=9  (deficit 9)
+      n=16 m=3 w=1 p=193: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=16 m=3 w=1 p=257: N(0)=0 < max_{z!=0}=8  (deficit 8)
+      n=16 m=3 w=1 p=353: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=16 m=3 w=2 p=97: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=16 m=3 w=2 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=3 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=3 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=3 w=2 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=5 w=1 p=97: N(0)=16 < max_{z!=0}=61  (deficit 45)
+      n=16 m=5 w=1 p=113: N(0)=32 < max_{z!=0}=42  (deficit 10)
+      n=16 m=5 w=1 p=193: N(0)=16 < max_{z!=0}=31  (deficit 15)
+      n=16 m=5 w=1 p=257: N(0)=0 < max_{z!=0}=27  (deficit 27)
+      n=16 m=5 w=1 p=353: N(0)=0 < max_{z!=0}=28  (deficit 28)
+      n=16 m=5 w=2 p=97: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=5 w=2 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=2 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=2 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=5 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=5 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=5 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=5 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=5 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=6 w=2 p=97: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=6 w=2 p=113: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=6 w=2 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=2 p=257: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=6 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=6 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=6 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=6 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=6 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=6 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=7 w=1 p=97: N(0)=64 < max_{z!=0}=144  (deficit 80)
+      n=16 m=7 w=1 p=193: N(0)=48 < max_{z!=0}=71  (deficit 23)
+      n=16 m=7 w=1 p=257: N(0)=0 < max_{z!=0}=51  (deficit 51)
+      n=16 m=7 w=1 p=353: N(0)=16 < max_{z!=0}=60  (deficit 44)
+      n=16 m=7 w=2 p=97: N(0)=0 < max_{z!=0}=6  (deficit 6)
+      n=16 m=7 w=2 p=113: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=7 w=2 p=193: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=7 w=2 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=7 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=7 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=7 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=7 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=7 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=8 w=1 p=113: N(0)=102 < max_{z!=0}=120  (deficit 18)
+      n=16 m=8 w=2 p=97: N(0)=6 < max_{z!=0}=8  (deficit 2)
+      n=16 m=8 w=2 p=113: N(0)=6 < max_{z!=0}=7  (deficit 1)
+      n=16 m=9 w=1 p=97: N(0)=64 < max_{z!=0}=144  (deficit 80)
+      n=16 m=9 w=1 p=193: N(0)=48 < max_{z!=0}=71  (deficit 23)
+      n=16 m=9 w=1 p=257: N(0)=0 < max_{z!=0}=51  (deficit 51)
+      n=16 m=9 w=1 p=353: N(0)=16 < max_{z!=0}=60  (deficit 44)
+      n=16 m=9 w=2 p=97: N(0)=0 < max_{z!=0}=6  (deficit 6)
+      n=16 m=9 w=2 p=113: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=9 w=2 p=193: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=9 w=2 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=9 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=9 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=9 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=9 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=9 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=10 w=2 p=97: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=10 w=2 p=113: N(0)=0 < max_{z!=0}=5  (deficit 5)
+      n=16 m=10 w=2 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=2 p=257: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=10 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=10 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=10 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=10 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=10 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=10 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=11 w=1 p=97: N(0)=16 < max_{z!=0}=61  (deficit 45)
+      n=16 m=11 w=1 p=113: N(0)=32 < max_{z!=0}=42  (deficit 10)
+      n=16 m=11 w=1 p=193: N(0)=16 < max_{z!=0}=31  (deficit 15)
+      n=16 m=11 w=1 p=257: N(0)=0 < max_{z!=0}=27  (deficit 27)
+      n=16 m=11 w=1 p=353: N(0)=0 < max_{z!=0}=28  (deficit 28)
+      n=16 m=11 w=2 p=97: N(0)=0 < max_{z!=0}=4  (deficit 4)
+      n=16 m=11 w=2 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=2 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=2 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=2 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=3 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=3 p=113: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=3 p=193: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=3 p=257: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=3 p=353: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=16 m=11 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=11 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=11 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=11 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=11 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=12 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=12 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=12 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=12 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=12 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=1 p=97: N(0)=0 < max_{z!=0}=11  (deficit 11)
+      n=16 m=13 w=1 p=113: N(0)=0 < max_{z!=0}=9  (deficit 9)
+      n=16 m=13 w=1 p=193: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=16 m=13 w=1 p=257: N(0)=0 < max_{z!=0}=8  (deficit 8)
+      n=16 m=13 w=1 p=353: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=16 m=13 w=2 p=97: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=16 m=13 w=2 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=2 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=3 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=3 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=13 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=2 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=2 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=3 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=3 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=14 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=1 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=1 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=1 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=1 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=1 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=2 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=2 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=2 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=2 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=2 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=3 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=3 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=3 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=3 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=3 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=4 p=97: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=4 p=113: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=4 p=193: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=16 m=15 w=4 p=353: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=3 w=1 p=1153: N(0)=0 < max_{z!=0}=19  (deficit 19)
+      n=32 m=3 w=2 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=32 m=3 w=2 p=193: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=3 w=2 p=257: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=3 w=2 p=1153: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=4 w=2 p=97: N(0)=8 < max_{z!=0}=10  (deficit 2)
+      n=32 m=5 w=1 p=193: N(0)=1056 < max_{z!=0}=1067  (deficit 11)
+      n=32 m=5 w=1 p=257: N(0)=800 < max_{z!=0}=814  (deficit 14)
+      n=32 m=5 w=1 p=1153: N(0)=96 < max_{z!=0}=285  (deficit 189)
+      n=32 m=5 w=2 p=97: N(0)=0 < max_{z!=0}=33  (deficit 33)
+      n=32 m=5 w=2 p=193: N(0)=0 < max_{z!=0}=12  (deficit 12)
+      n=32 m=5 w=2 p=1153: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=5 w=3 p=97: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=5 w=3 p=193: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=5 w=3 p=257: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=5 w=3 p=1153: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=5 w=4 p=97: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=5 w=4 p=193: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=5 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=5 w=4 p=1153: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=6 w=2 p=257: N(0)=0 < max_{z!=0}=35  (deficit 35)
+      n=32 m=6 w=2 p=1153: N(0)=0 < max_{z!=0}=11  (deficit 11)
+      n=32 m=6 w=3 p=97: N(0)=0 < max_{z!=0}=13  (deficit 13)
+      n=32 m=6 w=3 p=193: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=6 w=3 p=257: N(0)=0 < max_{z!=0}=8  (deficit 8)
+      n=32 m=6 w=3 p=1153: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=6 w=4 p=97: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=6 w=4 p=193: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=6 w=4 p=257: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=6 w=4 p=1153: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=7 w=1 p=193: N(0)=17472 < max_{z!=0}=17497  (deficit 25)
+      n=32 m=7 w=1 p=257: N(0)=12832 < max_{z!=0}=13140  (deficit 308)
+      n=32 m=7 w=1 p=1153: N(0)=2432 < max_{z!=0}=3433  (deficit 1001)
+      n=32 m=7 w=2 p=97: N(0)=256 < max_{z!=0}=400  (deficit 144)
+      n=32 m=7 w=2 p=257: N(0)=64 < max_{z!=0}=78  (deficit 14)
+      n=32 m=7 w=2 p=1153: N(0)=0 < max_{z!=0}=17  (deficit 17)
+      n=32 m=7 w=3 p=97: N(0)=0 < max_{z!=0}=15  (deficit 15)
+      n=32 m=7 w=3 p=193: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=7 w=3 p=257: N(0)=0 < max_{z!=0}=8  (deficit 8)
+      n=32 m=7 w=3 p=1153: N(0)=0 < max_{z!=0}=7  (deficit 7)
+      n=32 m=7 w=4 p=97: N(0)=0 < max_{z!=0}=3  (deficit 3)
+      n=32 m=7 w=4 p=193: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=7 w=4 p=257: N(0)=0 < max_{z!=0}=2  (deficit 2)
+      n=32 m=7 w=4 p=1153: N(0)=0 < max_{z!=0}=1  (deficit 1)
+      n=32 m=8 w=1 p=257: N(0)=40796 < max_{z!=0}=40975  (deficit 179)
+
+  where d0 = 2w divides both n and m, is N(0) = Lambda_0 mod n?
+      n=16 m=6 w=1 p=97: N(0)=136 Lam0=56 resid=80 = 5.000 * n   OK
+      n=16 m=8 w=1 p=97: N(0)=198 Lam0=70 resid=128 = 8.000 * n   OK
+      n=16 m=10 w=1 p=97: N(0)=136 Lam0=56 resid=80 = 5.000 * n   OK
+      n=32 m=4 w=1 p=97: N(0)=408 Lam0=120 resid=288 = 9.000 * n   OK
+      n=32 m=4 w=1 p=193: N(0)=248 Lam0=120 resid=128 = 4.000 * n   OK
+      n=32 m=6 w=1 p=97: N(0)=9424 Lam0=560 resid=8864 = 277.000 * n   OK
+      n=32 m=6 w=1 p=193: N(0)=4880 Lam0=560 resid=4320 = 135.000 * n   OK
+      n=32 m=6 w=1 p=257: N(0)=3600 Lam0=560 resid=3040 = 95.000 * n   OK
+      n=32 m=6 w=1 p=1153: N(0)=1456 Lam0=560 resid=896 = 28.000 * n   OK
+      n=32 m=8 w=1 p=97: N(0)=108508 Lam0=1820 resid=106688 = 3334.000 * n   OK
+      n=32 m=8 w=1 p=193: N(0)=54876 Lam0=1820 resid=53056 = 1658.000 * n   OK
+      n=32 m=8 w=1 p=257: N(0)=40796 Lam0=1820 resid=38976 = 1218.000 * n   OK
+      n=32 m=8 w=1 p=1153: N(0)=11548 Lam0=1820 resid=9728 = 304.000 * n   OK
+      n=32 m=8 w=2 p=97: N(0)=1260 Lam0=28 resid=1232 = 38.500 * n   *** NOT A MULTIPLE OF n ***
+      n=32 m=8 w=2 p=193: N(0)=348 Lam0=28 resid=320 = 10.000 * n   OK
+      n=32 m=8 w=2 p=257: N(0)=252 Lam0=28 resid=224 = 7.000 * n   OK
+
+====================================================================================================================
+PART 2.  The positivity mechanism:  S(u) >= 0 for all u  ==>  argmax = 0
+====================================================================================================================
+   n    m   w      p   S real?    max|Im|     min Re S    #Re<0  sum|S|/sumS  suff?
+   8    4   1     97      True   0.00e+00        -3.13       16       1.1228     no
+   8    4   2     97      True   0.00e+00       -19.94     3984       2.7054     no
+  16    8   1     97      True   0.00e+00        -7.58       48       1.0254     no
+  16    8   2     97      True   0.00e+00      -410.68     5008       7.1272     no
+  16    8   1    113      True   7.83e-13       -91.28       48       1.2757     no
+  16    8   2    113      True   1.08e-12      -934.85     5776       6.5407     no
+  16    4   2     97     False   1.35e+02      -134.09     4752       5.5643     no
+  16    6   2     97     False   2.67e+02     -1111.56     4704 -3605452121708664.0000     no
+   8    4   3     97      True   0.00e+00       -32.18   387672       2.7173     no
+  16    8   3     97      True   0.00e+00     -1797.17   446752       6.4489     no
+
+  reality was PREDICTED at w = 1 (dilation M -> -M sends p_1 -> -p_1) and
+  NOT predicted at w >= 2 (no lambda has lambda = -1 and lambda^2 = -1).
+wrote hunt_the_extremal_family.json
