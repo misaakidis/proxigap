@@ -710,3 +710,87 @@ localises in frequency. **RENAMING**, correctly classified, no new quantity.
 **Net effect: one verdict moves from inferred to sourced, one object is identified and
 classified as ours. No prior verdict changes and no new number becomes measurable.** The
 family stays closed.
+
+---
+
+# Part 6: the audit reorganised BY TECHNIQUE CATEGORY, not by page
+
+Prompted by a fair objection: parts 1–5 closed the family on "no counting theorem", and
+counting is only one *kind* of technique. `p = ℏk` makes reciprocal space **momentum
+space**, which opens a different toolbox. Auditing that toolbox by category, so the
+closure is a statement about techniques rather than about pages.
+
+## A. Counting / enumeration — CLOSED (part 5)
+No counting or uniqueness theorem in direct methods or homometry. `Λ_max` upper-bounds
+classical homometric multiplicity, so the literature was never asking our question.
+
+## B. Uncertainty inequalities — BANKED IN LEAN, and my instinct was wrong
+`UNCERTAINTY.EQUALITY.THM` (THM, `Proxigap/Domain/Uncertainty.lean`): Donoho–Stark /
+Matolcsi–Szűcs `|supp f|·|supp f̂| ≥ N`, machine-checked over `ZMod N`, with equality iff
+`f = c·χ·1_{a+H}` (Smith 1990).
+
+**The correction I needed:** I was about to observe that our block-crystalline states are
+the uncertainty extremisers. **The corpus already proved that FALSE** — it "falsifies
+R48's anchor: the crystal is NOT the set of minimum-uncertainty states — the SINGLE BLOCKS
+are, and the crystal is the set of their UNIONS." A union of two or more cosets is not a
+coset, so it is not an equality case.
+
+**And the strengthening I wanted does not exist.** I hoped a sharper uncertainty principle
+for non-coset supports would lower-bound the weight of a collision difference `c` and
+thereby feed the packing bound. It cannot: for `ĉ` vanishing on `w` consecutive
+frequencies the sharp statement is the **BCH bound `|supp c| ≥ w+1`**, already banked
+(`MILE.PTE.FOURIER`) — and it is **tight**, because Reed–Solomon codes are MDS and meet
+Singleton with equality. There is no slack to recover. (Tao's sharper `|supp f| + |supp f̂|
+≥ p+1` is prime-order only and fails on `ℤ/2^v`, where subgroups saturate the bound
+exactly.)
+
+## C. Symmetry / selection rules — RENAMINGS (parts 4–5)
+Systematic absences = the coset-vanishing law; Pontryagin duality shows that law and the
+`v_2` grading are two halves of one annihilator statement (addendum S).
+
+## D. Momentum conservation under folding — BANKED IN LEAN
+`ANGULAR.MOMENTUM.THM` (THM, `Proxigap/Domain/AngularMomentum.lean`): `T χ_r = 2χ_{r/2}`
+for `r` even, `T χ_r = 0` for `r` odd — the fold is the **binary-digit shift on the mode
+label**, and the rotation number `r/n` is conserved. That is exactly the momentum-space
+content of "the fold is Fourier decimation", already machine-checked.
+
+## E. Dispersion, band structure, zone edge — EXAMINED AND KILLED
+`NO.DOUBLER.THE.ZONE.EDGE.IS.SIGMA.EVEN.AND.A.PROJECTION.IS.NOT.A.DISPERSION.RELATION`
+(THM). The Brillouin zone edge is `m = n/2`, which is **σ-even** for every `v ≥ 2`, and
+lands in the sector proved to contain no sporadic pair. Nielsen–Ninomiya doubling killed
+twice independently. Downstream of "a projection is not a dispersion relation":
+**effective mass** `m* = ℏ²/(d²E/dk²)` has nothing to differentiate, and **van Hove
+singularities** need a continuum DOS — ours is a finite combinatorial spectrum (the `Q₄`
+density of states is 11 integer strata), so no divergence can form.
+
+## F. Variational / period selection (Peierls) — CHEAP INFORMATIVE MISMATCH
+Peierls: a 1-D chain dimerises, doubling the period and opening a gap at the zone
+boundary. The mechanism *selects a period*, which is exactly the question "why `d₀`?".
+But Peierls ties the period to the **filling** (`2k_F`, i.e. to `m/n = 1−δ`), whereas our
+`d₀ = 2w` is set by the **number of constraints** and is independent of the filling.
+Different selectors, so the mechanism does not transfer — recorded rather than tested,
+since the mismatch is visible without computation.
+
+## G. Transport / Umklapp — FORECLOSED
+Normal-vs-Umklapp classification is about **rates**, and rates need a time axis.
+`PHASE.DIAGRAM.IS.ONE.BOUNDARY` already kills that: "a rate needs a time axis — there is
+none, since the fold tower is 21 points with no continuum limit."
+
+## H. Convex duality — THE ONE LIVE ITEM, and it is itself a momentum-space method
+Cohn–Elkies. And the objection that prompted this audit actually **strengthens** the
+recommendation rather than opening a rival: Cohn–Elkies works entirely in reciprocal
+space — choose a test function with `f̂ ≥ 0` and `f ≤ 0` outside a ball, and the linear
+programming bound follows from Poisson summation. **It is a momentum-space positivity
+method**, which is the same positivity the Weil precedent pointed at and the only one not
+yet foreclosed. Delsarte machinery already exists in the corpus.
+
+## Verdict
+Eight technique categories. Six closed (counting, symmetry, dispersion, variational,
+transport, and the uncertainty inequalities — the last banked rather than dead). One is
+banked in Lean (momentum conservation under the fold). **One is live: Cohn–Elkies LP
+duality**, and the momentum-space framing is the reason to take it seriously rather than
+a reason to reopen anything else. The closure survives the objection, but it should now be
+read as a statement about *techniques*, which is a stronger and more useful claim than the
+page-by-page version.
+
+**BIT-GAIN ON `harith`: ZERO.**
