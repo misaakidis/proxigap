@@ -1,0 +1,135 @@
+
+arithmetic_triples_and_recursion.py
+===================================
+PUSH THE ARITHMETIC BELOW THE PAIR LEVEL.
+
+The Delsarte LP has only PAIR variables a_i, so the arithmetic restriction could only ever
+delete relations.  Two ways to go further, both rigorous, both implemented here.
+
+--------------------------------------------------------------------------------------
+PART 1 -- THE LOCAL RECURSION (the one that pays)
+
+Fix M_0 in a fibre F.  For any other M in F put T = M_0 \ M and S = M \ M_0.  Then
+|T| = |S| = i, T is inside M_0, S is inside the complement of M_0, and -- because M and
+M_0 share M_0 cap M and have equal syndromes -- E_w(T) = E_w(S).  Distinct M give distinct
+pairs (T, S).  Therefore, counting over each achievable relation i,
+
+    |F| - 1  <=  sum_i  #{(T,S) : T in M_0, |T| = i, S in complement, E_w(S) = E_w(T)}
+             <=  sum_i  C(m,i) * max_z #{i-subsets of mu_n with syndrome z}
+             =   sum_i  C(m,i) * Lambda_max(n, i, w).
+
+    ==>   Lambda_max(n,m,w)  <=  1 + sum_{i in Allowed}  C(m,i) * Lambda_max(n,i,w)
+
+A RECURSION INTO SMALLER m, where Lambda_max is exactly computable by exhaustive census.
+It uses the arithmetic at EVERY subset size, not just the yes/no achievability of a
+relation, so it sees strictly more than the pair-restricted LP.  The final bound reported
+is min(LP-with-arithmetic, this recursion).
+
+--------------------------------------------------------------------------------------
+PART 2 -- THE GENUINE TRIPLE CENSUS
+
+Three fibre members M_0, M_1, M_2 give difference vectors c_1 = 1_{M_1} - 1_{M_0} and
+c_2 = 1_{M_2} - 1_{M_0}, both in Lambda_w, with c_2 - c_1 = 1_{M_2} - 1_{M_1} also in
+Lambda_w.  The pairwise distances are (i, j, k) = (|c_1|/2, |c_2|/2, |c_1 - c_2|/2).  So a
+distance-TRIANGLE (i,j,k) is achievable only if such a configuration exists AND some
+m-set M_0 contains all the negative supports while avoiding all the positive ones.
+
+Where a triangle is forbidden the fibre's distance-i graph is constrained.  The clean
+consequence used here: if the achievable relation set is a SINGLE distance {i} and the
+triangle (i,i,i) is NOT achievable, then F is a clique in a triangle-free graph, so
+|F| <= 2 -- regardless of what any LP says.
+
+--------------------------------------------------------------------------------------
+RIGOUR.  Every bound is ASSERTED against the exact Lambda_max at the same prime; a
+p-specific bound compared against a multi-prime maximum already produced a false alarm
+once in this thread and the assertion is what catches the real thing.  Achievability
+exclusions are decided by exhaustive enumeration; over budget, the relation or triangle is
+INCLUDED (conservative).
+
+BIT-GAIN ON harith: ZERO -- still n <= 32, still p-by-p, still exponential in general.
+
+================================================================================================================
+   n    m   w      p            allowed  LP arith  RECURSION      BEST  truth@p    gain
+================================================================================================================
+   8    2   1     97                [2]         4          5         4        4    1.00
+   8    3   1     97                [2]         7         13         7        3    1.00
+   8    3   2     97                 []         1          1         1        1    1.00
+   8    4   1     97             [2, 4]        14         31        14        6    1.00
+   8    4   2     97                [4]         2          3         2        2    1.00
+   8    4   3     97                [4]         2          3         2        2    1.00
+  16    2   1     97                [2]         8          9         8        8    1.00
+  16    3   1     97             [2, 3]        40         36        36       11    1.11  <<<
+  16    3   2     97                [3]         5          3         3        2    1.67  <<<
+  16    4   1     97          [2, 3, 4]       140        137       137       44    1.02  <<<
+  16    4   2     97             [3, 4]        20         13        13        4    1.54  <<<
+  16    4   3     97                [4]         4          5         4        4    1.00
+  16    5   1     97       [2, 3, 4, 5]       364        472       364       61    1.00
+  16    5   2     97          [3, 4, 5]        56         45        45        4    1.24  <<<
+  16    5   3     97                [4]         7         21         7        3    1.00
+  16    5   4     97                 []         1          1         1        1    1.00
+  16    6   1     97    [2, 3, 4, 5, 6]       728       1503       728      136    1.00
+  16    6   2     97       [3, 4, 5, 6]       112        130       112        5    1.00
+  16    6   3     97                [4]        16         61        16        3    1.00
+  16    6   4     97                 []         1          1         1        1    1.00
+  16    7   1     97 [2, 3, 4, 5, 6, 7]      1144       4471      1144      144    1.00
+  16    7   2     97    [3, 4, 5, 6, 7]       156        336       156        6    1.00
+  16    7   3     97                [4]        15        141        15        3    1.00
+  16    7   4     97                 []         1          1         1        1    1.00
+  16    8   1     97 [2, 3, 4, 5, 6, 7, 8]      1430      12495      1430      198    1.00
+  16    8   2     97 [3, 4, 5, 6, 7, 8]       150        813       150        8    1.00
+  16    8   3     97             [4, 8]        30        287        30        6    1.00
+  16    8   4     97                [8]         2          3         2        2    1.00
+  32    2   1   1153                [2]        16         17        16       16    1.00
+  32    3   1   1153             [2, 3]       165         68        68       19    2.43  <<<
+  32    3   2   1153                 []         1          1         1        1    1.00
+  32    4   1   1153          [2, 3, 4]      1240        325       325      152    3.82  <<<
+  32    4   2   1153                [4]         8          9         8        8    1.00
+  32    4   3   1153                [4]         8          9         8        8    1.00
+  32    5   1   1153       [2, 3, 4, 5]      7192       1396      1396      285    5.15  <<<
+  32    5   2   1153             [4, 5]        49         48        48        7    1.02  <<<
+  32    5   3   1153                [4]        24         41        24        7    1.00
+  32    5   4   1153                 []         1          1         1        1    1.00
+  32    6   1   1153    [2, 3, 4, 5, 6]     33562       6067      6067     1456    5.53  <<<
+  32    6   2   1153          [4, 5, 6]       248        174       174       11    1.43  <<<
+  32    6   3   1153             [4, 6]        92        128        92        7    1.00
+  32    6   4   1153                 []         1          1         1        1    1.00
+  32    7   1   1153 [2, 3, 4, 5, 6, 7]    129456      25932     25932     3433    4.99  <<<
+  32    7   2   1153       [4, 5, 6, 7]      1027        522       522       17    1.97  <<<
+  32    7   3   1153          [4, 6, 7]       378        337       337        7    1.12  <<<
+  32    7   4   1153                 []         1          1         1        1    1.00
+  32    8   1   1153 [2, 3, 4, 5, 6, 7, 8]    420732     107893    107893    11548    3.90  <<<
+  32    8   2   1153    [4, 5, 6, 7, 8]      3596       1457      1457       60    2.47  <<<
+  32    8   3   1153       [4, 6, 7, 8]      1271        841       841       28    1.51  <<<
+  32    8   4   1153                [8]         4          5         4        4    1.00
+
+  cells 50   recursion strictly beats the arithmetic LP: 17
+  improvement factors: median 1.67  max 5.5
+  BEST bound is EXACTLY the truth at 18 of 50 cells (arithmetic LP alone: 18)
+
+  working column n=32, m=8, p=1153:
+    w=1: LP  420732  recursion  107893  BEST  107893   truth 11548   slack 9.3x
+    w=2: LP    3596  recursion    1457  BEST    1457   truth    60   slack 24.3x
+    w=3: LP    1271  recursion     841  BEST     841   truth    28   slack 30.0x
+    w=4: LP       4  recursion       5  BEST       4   truth     4   slack 1.0x
+
+================================================================================================================
+TRIPLE CENSUS on cells whose achievable relation set is a SINGLE distance
+================================================================================================================
+  n= 8 m= 2 w=1 p=   97  allowed={2}  triangle (2,2,2) ACHIEVABLE   bound 4 -> 4   truth 4
+  n= 8 m= 3 w=1 p=   97  allowed={2}  triangle (2,2,2) ACHIEVABLE   bound 7 -> 7   truth 3
+  n= 8 m= 4 w=2 p=   97  allowed={4}  triangle (4,4,4) FORBIDDEN   bound 2 -> 2   truth 2
+  n= 8 m= 4 w=3 p=   97  allowed={4}  triangle (4,4,4) FORBIDDEN   bound 2 -> 2   truth 2
+  n=16 m= 2 w=1 p=   97  allowed={2}  triangle (2,2,2) ACHIEVABLE   bound 8 -> 8   truth 8
+  n=16 m= 3 w=2 p=   97  allowed={3}  triangle (3,3,3) FORBIDDEN   bound 3 -> 2   truth 2
+  n=16 m= 4 w=3 p=   97  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 4 -> 4   truth 4
+  n=16 m= 5 w=3 p=   97  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 7 -> 7   truth 3
+  n=16 m= 6 w=3 p=   97  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 16 -> 16   truth 3
+  n=16 m= 7 w=3 p=   97  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 15 -> 15   truth 3
+  n=16 m= 8 w=4 p=   97  allowed={8}  triangle (8,8,8) FORBIDDEN   bound 2 -> 2   truth 2
+  n=32 m= 2 w=1 p= 1153  allowed={2}  triangle (2,2,2) ACHIEVABLE   bound 16 -> 16   truth 16
+  n=32 m= 4 w=2 p= 1153  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 8 -> 8   truth 8
+  n=32 m= 4 w=3 p= 1153  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 8 -> 8   truth 8
+  n=32 m= 5 w=3 p= 1153  allowed={4}  triangle (4,4,4) ACHIEVABLE   bound 24 -> 24   truth 7
+  n=32 m= 8 w=4 p= 1153  allowed={8}  triangle (8,8,8) undecided   bound 4 -> 4   truth 4
+
+wrote arithmetic_triples_and_recursion.json

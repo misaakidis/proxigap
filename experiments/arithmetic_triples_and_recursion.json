@@ -1,0 +1,891 @@
+{
+ "recursion": [
+  {
+   "n": 8,
+   "m": 2,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2
+   ],
+   "lp": 4,
+   "recursion": 5,
+   "best": 4,
+   "truth": 4
+  },
+  {
+   "n": 8,
+   "m": 3,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2
+   ],
+   "lp": 7,
+   "recursion": 13,
+   "best": 7,
+   "truth": 3
+  },
+  {
+   "n": 8,
+   "m": 3,
+   "w": 2,
+   "p": 97,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    4
+   ],
+   "lp": 14,
+   "recursion": 31,
+   "best": 14,
+   "truth": 6
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 2,
+   "recursion": 3,
+   "best": 2,
+   "truth": 2
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 2,
+   "recursion": 3,
+   "best": 2,
+   "truth": 2
+  },
+  {
+   "n": 16,
+   "m": 2,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2
+   ],
+   "lp": 8,
+   "recursion": 9,
+   "best": 8,
+   "truth": 8
+  },
+  {
+   "n": 16,
+   "m": 3,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3
+   ],
+   "lp": 40,
+   "recursion": 36,
+   "best": 36,
+   "truth": 11
+  },
+  {
+   "n": 16,
+   "m": 3,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3
+   ],
+   "lp": 5,
+   "recursion": 3,
+   "best": 3,
+   "truth": 2
+  },
+  {
+   "n": 16,
+   "m": 4,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3,
+    4
+   ],
+   "lp": 140,
+   "recursion": 137,
+   "best": 137,
+   "truth": 44
+  },
+  {
+   "n": 16,
+   "m": 4,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3,
+    4
+   ],
+   "lp": 20,
+   "recursion": 13,
+   "best": 13,
+   "truth": 4
+  },
+  {
+   "n": 16,
+   "m": 4,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 4,
+   "recursion": 5,
+   "best": 4,
+   "truth": 4
+  },
+  {
+   "n": 16,
+   "m": 5,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "lp": 364,
+   "recursion": 472,
+   "best": 364,
+   "truth": 61
+  },
+  {
+   "n": 16,
+   "m": 5,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3,
+    4,
+    5
+   ],
+   "lp": 56,
+   "recursion": 45,
+   "best": 45,
+   "truth": 4
+  },
+  {
+   "n": 16,
+   "m": 5,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 7,
+   "recursion": 21,
+   "best": 7,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 5,
+   "w": 4,
+   "p": 97,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 16,
+   "m": 6,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "lp": 728,
+   "recursion": 1503,
+   "best": 728,
+   "truth": 136
+  },
+  {
+   "n": 16,
+   "m": 6,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "lp": 112,
+   "recursion": 130,
+   "best": 112,
+   "truth": 5
+  },
+  {
+   "n": 16,
+   "m": 6,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 16,
+   "recursion": 61,
+   "best": 16,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 6,
+   "w": 4,
+   "p": 97,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 16,
+   "m": 7,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "lp": 1144,
+   "recursion": 4471,
+   "best": 1144,
+   "truth": 144
+  },
+  {
+   "n": 16,
+   "m": 7,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "lp": 156,
+   "recursion": 336,
+   "best": 156,
+   "truth": 6
+  },
+  {
+   "n": 16,
+   "m": 7,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4
+   ],
+   "lp": 15,
+   "recursion": 141,
+   "best": 15,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 7,
+   "w": 4,
+   "p": 97,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 16,
+   "m": 8,
+   "w": 1,
+   "p": 97,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "lp": 1430,
+   "recursion": 12495,
+   "best": 1430,
+   "truth": 198
+  },
+  {
+   "n": 16,
+   "m": 8,
+   "w": 2,
+   "p": 97,
+   "allowed": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "lp": 150,
+   "recursion": 813,
+   "best": 150,
+   "truth": 8
+  },
+  {
+   "n": 16,
+   "m": 8,
+   "w": 3,
+   "p": 97,
+   "allowed": [
+    4,
+    8
+   ],
+   "lp": 30,
+   "recursion": 287,
+   "best": 30,
+   "truth": 6
+  },
+  {
+   "n": 16,
+   "m": 8,
+   "w": 4,
+   "p": 97,
+   "allowed": [
+    8
+   ],
+   "lp": 2,
+   "recursion": 3,
+   "best": 2,
+   "truth": 2
+  },
+  {
+   "n": 32,
+   "m": 2,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2
+   ],
+   "lp": 16,
+   "recursion": 17,
+   "best": 16,
+   "truth": 16
+  },
+  {
+   "n": 32,
+   "m": 3,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3
+   ],
+   "lp": 165,
+   "recursion": 68,
+   "best": 68,
+   "truth": 19
+  },
+  {
+   "n": 32,
+   "m": 3,
+   "w": 2,
+   "p": 1153,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 32,
+   "m": 4,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3,
+    4
+   ],
+   "lp": 1240,
+   "recursion": 325,
+   "best": 325,
+   "truth": 152
+  },
+  {
+   "n": 32,
+   "m": 4,
+   "w": 2,
+   "p": 1153,
+   "allowed": [
+    4
+   ],
+   "lp": 8,
+   "recursion": 9,
+   "best": 8,
+   "truth": 8
+  },
+  {
+   "n": 32,
+   "m": 4,
+   "w": 3,
+   "p": 1153,
+   "allowed": [
+    4
+   ],
+   "lp": 8,
+   "recursion": 9,
+   "best": 8,
+   "truth": 8
+  },
+  {
+   "n": 32,
+   "m": 5,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "lp": 7192,
+   "recursion": 1396,
+   "best": 1396,
+   "truth": 285
+  },
+  {
+   "n": 32,
+   "m": 5,
+   "w": 2,
+   "p": 1153,
+   "allowed": [
+    4,
+    5
+   ],
+   "lp": 49,
+   "recursion": 48,
+   "best": 48,
+   "truth": 7
+  },
+  {
+   "n": 32,
+   "m": 5,
+   "w": 3,
+   "p": 1153,
+   "allowed": [
+    4
+   ],
+   "lp": 24,
+   "recursion": 41,
+   "best": 24,
+   "truth": 7
+  },
+  {
+   "n": 32,
+   "m": 5,
+   "w": 4,
+   "p": 1153,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 32,
+   "m": 6,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "lp": 33562,
+   "recursion": 6067,
+   "best": 6067,
+   "truth": 1456
+  },
+  {
+   "n": 32,
+   "m": 6,
+   "w": 2,
+   "p": 1153,
+   "allowed": [
+    4,
+    5,
+    6
+   ],
+   "lp": 248,
+   "recursion": 174,
+   "best": 174,
+   "truth": 11
+  },
+  {
+   "n": 32,
+   "m": 6,
+   "w": 3,
+   "p": 1153,
+   "allowed": [
+    4,
+    6
+   ],
+   "lp": 92,
+   "recursion": 128,
+   "best": 92,
+   "truth": 7
+  },
+  {
+   "n": 32,
+   "m": 6,
+   "w": 4,
+   "p": 1153,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 32,
+   "m": 7,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "lp": 129456,
+   "recursion": 25932,
+   "best": 25932,
+   "truth": 3433
+  },
+  {
+   "n": 32,
+   "m": 7,
+   "w": 2,
+   "p": 1153,
+   "allowed": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "lp": 1027,
+   "recursion": 522,
+   "best": 522,
+   "truth": 17
+  },
+  {
+   "n": 32,
+   "m": 7,
+   "w": 3,
+   "p": 1153,
+   "allowed": [
+    4,
+    6,
+    7
+   ],
+   "lp": 378,
+   "recursion": 337,
+   "best": 337,
+   "truth": 7
+  },
+  {
+   "n": 32,
+   "m": 7,
+   "w": 4,
+   "p": 1153,
+   "allowed": [],
+   "lp": 1,
+   "recursion": 1,
+   "best": 1,
+   "truth": 1
+  },
+  {
+   "n": 32,
+   "m": 8,
+   "w": 1,
+   "p": 1153,
+   "allowed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "lp": 420732,
+   "recursion": 107893,
+   "best": 107893,
+   "truth": 11548
+  },
+  {
+   "n": 32,
+   "m": 8,
+   "w": 2,
+   "p": 1153,
+   "allowed": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "lp": 3596,
+   "recursion": 1457,
+   "best": 1457,
+   "truth": 60
+  },
+  {
+   "n": 32,
+   "m": 8,
+   "w": 3,
+   "p": 1153,
+   "allowed": [
+    4,
+    6,
+    7,
+    8
+   ],
+   "lp": 1271,
+   "recursion": 841,
+   "best": 841,
+   "truth": 28
+  },
+  {
+   "n": 32,
+   "m": 8,
+   "w": 4,
+   "p": 1153,
+   "allowed": [
+    8
+   ],
+   "lp": 4,
+   "recursion": 5,
+   "best": 4,
+   "truth": 4
+  }
+ ],
+ "triples": [
+  {
+   "n": 8,
+   "m": 2,
+   "w": 1,
+   "p": 97,
+   "i": 2,
+   "triangle": true,
+   "before": 4,
+   "after": 4,
+   "truth": 4
+  },
+  {
+   "n": 8,
+   "m": 3,
+   "w": 1,
+   "p": 97,
+   "i": 2,
+   "triangle": true,
+   "before": 7,
+   "after": 7,
+   "truth": 3
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "w": 2,
+   "p": 97,
+   "i": 4,
+   "triangle": false,
+   "before": 2,
+   "after": 2,
+   "truth": 2
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "w": 3,
+   "p": 97,
+   "i": 4,
+   "triangle": false,
+   "before": 2,
+   "after": 2,
+   "truth": 2
+  },
+  {
+   "n": 16,
+   "m": 2,
+   "w": 1,
+   "p": 97,
+   "i": 2,
+   "triangle": true,
+   "before": 8,
+   "after": 8,
+   "truth": 8
+  },
+  {
+   "n": 16,
+   "m": 3,
+   "w": 2,
+   "p": 97,
+   "i": 3,
+   "triangle": false,
+   "before": 3,
+   "after": 2,
+   "truth": 2
+  },
+  {
+   "n": 16,
+   "m": 4,
+   "w": 3,
+   "p": 97,
+   "i": 4,
+   "triangle": true,
+   "before": 4,
+   "after": 4,
+   "truth": 4
+  },
+  {
+   "n": 16,
+   "m": 5,
+   "w": 3,
+   "p": 97,
+   "i": 4,
+   "triangle": true,
+   "before": 7,
+   "after": 7,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 6,
+   "w": 3,
+   "p": 97,
+   "i": 4,
+   "triangle": true,
+   "before": 16,
+   "after": 16,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 7,
+   "w": 3,
+   "p": 97,
+   "i": 4,
+   "triangle": true,
+   "before": 15,
+   "after": 15,
+   "truth": 3
+  },
+  {
+   "n": 16,
+   "m": 8,
+   "w": 4,
+   "p": 97,
+   "i": 8,
+   "triangle": false,
+   "before": 2,
+   "after": 2,
+   "truth": 2
+  },
+  {
+   "n": 32,
+   "m": 2,
+   "w": 1,
+   "p": 1153,
+   "i": 2,
+   "triangle": true,
+   "before": 16,
+   "after": 16,
+   "truth": 16
+  },
+  {
+   "n": 32,
+   "m": 4,
+   "w": 2,
+   "p": 1153,
+   "i": 4,
+   "triangle": true,
+   "before": 8,
+   "after": 8,
+   "truth": 8
+  },
+  {
+   "n": 32,
+   "m": 4,
+   "w": 3,
+   "p": 1153,
+   "i": 4,
+   "triangle": true,
+   "before": 8,
+   "after": 8,
+   "truth": 8
+  },
+  {
+   "n": 32,
+   "m": 5,
+   "w": 3,
+   "p": 1153,
+   "i": 4,
+   "triangle": true,
+   "before": 24,
+   "after": 24,
+   "truth": 7
+  },
+  {
+   "n": 32,
+   "m": 8,
+   "w": 4,
+   "p": 1153,
+   "i": 8,
+   "triangle": null,
+   "before": 4,
+   "after": 4,
+   "truth": 4
+  }
+ ]
+}
