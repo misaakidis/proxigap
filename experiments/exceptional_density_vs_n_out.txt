@@ -1,0 +1,146 @@
+
+exceptional_density_vs_n.py
+===========================
+DOES THE EXCEPTIONAL SET THIN WITH n?  C1.RESIDUE (OPEN) asserts "quenched Lambda_max
+tracks annealed over a Dirichlet class, with NO GLASS PHASE BEYOND A SPARSE EXCEPTIONAL
+SET".  The no-glass half is confirmed (RESIDUAL.ENTROPY.TRANSFERS.EXACTLY..., ratio
+bounded by 1.68 over 38 primes).  THE SPARSENESS HALF IS UNTESTED and looks wrong: the
+exceptional set is 11 of 23 primes (48%) at n = 32.
+
+PREDICTION UNDER TEST.  Define a prime to be EXCEPTIONAL when some minimal vector of
+Lambda_1 is divisible by the ramified prime (1 - zeta), i.e. has even coefficient sum.
+At n = 32 this coincides with the banked lambda_1^2 = 4 rule and selects 11 of 23 primes.
+Heuristically the minimal vectors come in mu_n-orbits of size n, all-in-or-all-out, and
+each candidate orbit lies in Lambda_1 with probability about 1/p, so across the standard
+window p in [n^2, 4n^2] the number of minimal orbits per prime should GROW with n.  If it
+does, the exceptional set gets DENSER, NOT SPARSER, and C1.RESIDUE's sparseness clause is
+REFUTED rather than merely unsupported.
+
+METHOD.  Exact enumeration by INCREASING SQUARED NORM, over all integer vectors, not
+over a fixed {-1,0,1} box -- which matters, because at n = 16 the minima are 5 to 8 with
+entries reaching +-2, so a 0/+-1 box would silently miss them.  For each t = 1, 2, 3, ...
+we enumerate every partition of t into squares of positive integers, place each value
+group, and sign it; the first t with a nonzero solution IS the squared minimum, with no
+box assumption at all.
+
+THE RAMIFICATION TEST IS ON THE COEFFICIENT SUM, NOT THE NORM.  Two is totally ramified,
+(2) = (1 - zeta)^{n/2}, and Z[zeta]/(1 - zeta) = F_2 by c -> sum_r c_r mod 2.  So
+(1 - zeta) | c  <=>  sum_r c_r is even, ALWAYS.  At n = 32 that happened to coincide with
+"squared norm even", because there every minimal vector has entries in {-1,0,1} and then
+||c||^2 = |support| = sum_r c_r mod 2.  That coincidence FAILS as soon as an entry is
++-2, so this script tests the coefficient sum directly.
+
+Windows (the standard choice p in [n^2, 4n^2], p = 1 mod n):
+    n = 16  dim  8   p in [256, 1024]
+    n = 32  dim 16   p in [1024, 4096]      -- must reproduce the banked 11/23
+    n = 64  dim 32   p in [4096, 16384]     -- the new measurement
+
+BIT-GAIN ON harith: ZERO.
+
+======================================================================================================================
+n = 32   dim = 16   window p = 1 mod 32 in [1024, 4096]   -> 23 primes
+======================================================================================================================
+      p  lam^2   #min  orbits  even?          |N|/p      k  principal   secs
+   1153      4     32       1    YES              4      2       True    0.0
+   1217      4     64       2    YES            4,8    2,3       True    0.0
+   1249      4     32       1    YES              4      2       True    0.0
+   1409      4     32       1    YES              2      1       True    0.0
+   1601      5    128       4     no              1      0       True    0.0
+   1697      5     96       3     no              1      0       True    0.0
+   1889      5     64       2     no             97      0      False    0.0
+   2017      5     64       2     no              1      0       True    0.0
+   2081      5     64       2     no              1      0       True    0.0
+   2113      4     32       1    YES              8      3       True    0.0
+   2273      4     32       1    YES              2      1       True    0.0
+   2593      4     32       1    YES              2      1       True    0.0
+   2657      5     96       3     no              1      0       True    0.0
+   2689      4     32       1    YES              2      1       True    0.0
+   2753      5     64       2     no              1      0       True    0.0
+   3041      5     64       2     no              1      0       True    0.0
+   3137      4     32       1    YES              2      1       True    0.0
+   3169      5     32       1     no              1      0       True    0.0
+   3329      5     64       2     no              1      0       True    0.0
+   3361      5     32       1     no              1      0       True    0.0
+   3457      4     32       1    YES              2      1       True    0.0
+   3617      5     64       2     no              1      0       True    0.0
+   4001      4     32       1    YES              2      1       True    0.0
+
+  EXCEPTIONAL ((1-zeta) | some minimal vector, i.e. sum_r c_r even): 11/23 = 47.8%   [1153, 1217, 1249, 1409, 2113, 2273, 2593, 2689, 3137, 3457, 4001]
+  squared minima observed: [4, 5]
+  max |entry| in a minimal vector: 1   (a 0/+-1 box would be VALID only if this is 1)
+  orbit sizes observed:    [32]  (free orbit = 32)
+  orbit counts observed:   [1, 2, 3, 4]
+  principality witnessed:  22/23   NOT witnessed: [1889]
+  |N|/p with an odd factor: [(1889, [97])]
+  mean number of minimal orbits per prime: 1.65   (heuristic C(n/2,4)*2^4/(n*p_mid) = 0.36)
+======================================================================================================================
+n = 64   dim = 32   window p = 1 mod 64 in [4096, 16384]   -> 49 primes
+======================================================================================================================
+      p  lam^2   #min  orbits  even?          |N|/p      k  principal   secs
+   4289      4     64       1    YES            898      1      False    0.0
+   4481      5   1536      24     no 193,257,449,769,1217,4481,10177,13633,16193,27329,28097,33857,37249,45697,47809,49601,75329,94273,148417,228737,1074817      0      False    0.3
+   4673      4    128       2    YES     1154,62984    1,3      False    0.0
+   4801      4     64       1    YES            514      1      False    0.0
+   4993      4     64       1    YES          19972      2      False    0.0
+   5441      4     64       1    YES            386      1      False    0.0
+   5569      4     64       1    YES            514      1      False    0.0
+   5953      4     64       1    YES            772      2      False    0.1
+   6337      5   1024      16     no 193,257,1217,2113,2689,3137,4289,4993,6337,6977,13121,16193,38593,119489,158017,660097      0      False    0.3
+   6529      5    896      14     no 193,257,1409,1601,4993,6529,11969,17729,37249,49601,86657,138497,169217      0      False    0.3
+   6977      5    896      14     no 257,1217,1409,1601,2113,6337,6977,11329,32321,37249,102337,111361,259073      0      False    0.3
+   7297      4     64       1    YES            772      2      False    0.0
+   7489      4    128       2    YES       514,1028    1,2      False    0.0
+   7681      4     64       1    YES            386      1      False    0.0
+   7873      4     64       1    YES          37384      3      False    0.0
+   7937      3    128       2     no              1      0       True    0.0
+   8513      5    832      13     no 641,769,1217,1409,1601,2113,2753,3329,8513,31873,49601,60161,137089      0      False    0.3
+   8641      4     64       1    YES           3202      1      False    0.0
+   9281      5    640      10     no 257,1153,1409,3329,4289,5569,9281,159233,310081      0      False    0.3
+   9473      4     64       1    YES           2308      2      False    0.0
+   9601      4     64       1    YES            514      1      False    0.0
+   9857      5    704      11     no 449,769,1217,3457,7873,9857,12289,31873,49601,111361,901889      0      False    0.3
+  10177      4     64       1    YES            386      1      False    0.0
+  10369      4     64       1    YES           1282      1      False    0.0
+  10433      5    640      10     no 577,641,769,1409,3457,10433,35393,113921,175361,239489      0      False    0.3
+  10753      4     64       1    YES            386      1      False    0.0
+  11329      5    704      11     no 193,257,6977,11329,53441,59009,65089,148289,346561      0      False    0.3
+  11393      4     64       1    YES            772      2      False    0.0
+  11777      4     64       1    YES            386      1      False    0.0
+  11969      4     64       1    YES            386      1      False    0.0
+  12097      4     64       1    YES          14368      5      False    0.1
+  12161      4     64       1    YES            772      2      False    0.0
+  12289      5    576       9     no 193,257,449,577,641,5953,9857,67073,170689      0      False    0.3
+  13121      4     64       1    YES           1796      2      False    0.0
+  13249      5    256       4     no 193,449,170497      0      False    0.3
+  13313      4     64       1    YES            514      1      False    0.0
+  13441      5    512       8     no 193,449,2689,5569,10369,13441      0      False    0.3
+  13633      5    448       7     no 193,449,4481,12161,13633,28097      0      False    0.3
+  13697      4     64       1    YES            772      2      False    0.0
+  14081      4     64       1    YES           1544      3      False    0.0
+  14401      5    384       6     no 257,577,11777,49601,92737      0      False    0.3
+  14593      5    512       8     no 1217,1409,7489,14593,18049,50177,99137,115201      0      False    0.3
+  14657      3     64       1     no              1      0       True    0.0
+  15233      5    448       7     no 193,769,1409,4673,19841,53633,91457      0      False    0.4
+  15361      5    512       8     no 193,257,449,769,1601,10753      0      False    0.3
+  15809      3     64       1     no              1      0       True    0.0
+  15937      5    512       8     no 193,641,769,3137,10369,16001,23297,37249      0      False    0.4
+  16001      5    448       7     no 193,1409,7681,15937,17729,53377,111361      0      False    0.4
+  16193      5    384       6     no 1601,4289,4481,4673,6337,96001      0      False    0.3
+
+  EXCEPTIONAL ((1-zeta) | some minimal vector, i.e. sum_r c_r even): 26/49 = 53.1%   [4289, 4673, 4801, 4993, 5441, 5569, 5953, 7297, 7489, 7681, 7873, 8641, 9473, 9601, 10177, 10369, 10753, 11393, 11777, 11969, 12097, 12161, 13121, 13313, 13697, 14081]
+  squared minima observed: [3, 4, 5]
+  max |entry| in a minimal vector: 1   (a 0/+-1 box would be VALID only if this is 1)
+  orbit sizes observed:    [64]  (free orbit = 64)
+  orbit counts observed:   [1, 2, 4, 6, 7, 8, 9, 10, 11, 13, 14, 16, 24]
+  principality witnessed:  3/49   NOT witnessed: [4289, 4481, 4673, 4801, 4993, 5441, 5569, 5953, 6337, 6529, 6977, 7297, 7489, 7681, 7873, 8513, 8641, 9281, 9473, 9601, 9857, 10177, 10369, 10433, 10753, 11329, 11393, 11777, 11969, 12097, 12161, 12289, 13121, 13249, 13313, 13441, 13633, 13697, 14081, 14401, 14593, 15233, 15361, 15937, 16001, 16193]
+  |N|/p with an odd factor: [(4289, [898]), (4481, [193, 257, 449, 769, 1217, 4481, 10177, 13633, 16193, 27329, 28097, 33857, 37249, 45697, 47809, 49601, 75329, 94273, 148417, 228737, 1074817]), (4673, [1154, 62984]), (4801, [514]), (4993, [19972]), (5441, [386]), (5569, [514]), (5953, [772]), (6337, [193, 257, 1217, 2113, 2689, 3137, 4289, 4993, 6337, 6977, 13121, 16193, 38593, 119489, 158017, 660097]), (6529, [193, 257, 1409, 1601, 4993, 6529, 11969, 17729, 37249, 49601, 86657, 138497, 169217]), (6977, [257, 1217, 1409, 1601, 2113, 6337, 6977, 11329, 32321, 37249, 102337, 111361, 259073]), (7297, [772]), (7489, [514, 1028]), (7681, [386]), (7873, [37384]), (8513, [641, 769, 1217, 1409, 1601, 2113, 2753, 3329, 8513, 31873, 49601, 60161, 137089]), (8641, [3202]), (9281, [257, 1153, 1409, 3329, 4289, 5569, 9281, 159233, 310081]), (9473, [2308]), (9601, [514]), (9857, [449, 769, 1217, 3457, 7873, 9857, 12289, 31873, 49601, 111361, 901889]), (10177, [386]), (10369, [1282]), (10433, [577, 641, 769, 1409, 3457, 10433, 35393, 113921, 175361, 239489]), (10753, [386]), (11329, [193, 257, 6977, 11329, 53441, 59009, 65089, 148289, 346561]), (11393, [772]), (11777, [386]), (11969, [386]), (12097, [14368]), (12161, [772]), (12289, [193, 257, 449, 577, 641, 5953, 9857, 67073, 170689]), (13121, [1796]), (13249, [193, 449, 170497]), (13313, [514]), (13441, [193, 449, 2689, 5569, 10369, 13441]), (13633, [193, 449, 4481, 12161, 13633, 28097]), (13697, [772]), (14081, [1544]), (14401, [257, 577, 11777, 49601, 92737]), (14593, [1217, 1409, 7489, 14593, 18049, 50177, 99137, 115201]), (15233, [193, 769, 1409, 4673, 19841, 53633, 91457]), (15361, [193, 257, 449, 769, 1601, 10753]), (15937, [193, 641, 769, 3137, 10369, 16001, 23297, 37249]), (16001, [193, 1409, 7681, 15937, 17729, 53377, 111361]), (16193, [1601, 4289, 4481, 4673, 6337, 96001])]
+  mean number of minimal orbits per prime: 4.76   (heuristic C(n/2,4)*2^4/(n*p_mid) = 0.88)
+
+======================================================================================================================
+DENSITY OF THE EXCEPTIONAL SET vs n
+    n  primes  exceptional   density  mean orbits
+   32      23           11     47.8%         1.65
+   64      49           26     53.1%         4.76
+
+VERDICT on C1.RESIDUE's 'sparse exceptional set': sparse means the density -> 0 with n.
+wrote exceptional_density_vs_n.json
