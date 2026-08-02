@@ -669,3 +669,44 @@ UNADJUDICATED` is OPEN. This says the coset law and the grading would transfer t
 composite `n` with no new proof — only the *2-adic* specifics (antipodal pairs, the
 binary tree, `d₀ = 2w`) are power-of-two facts. That narrows what a composite-`n`
 experiment would actually be testing.
+
+## T. Addendum 2 — the round-5 sourcing gap is closed, and `IL(H)` is our own Dirichlet kernel
+
+**Record correction.** Part 5 recorded the atomic-scattering-factor verdict as reached
+*structurally, independent of a fetch failure*. The formulas have since been obtained from
+the CSIC course pages (the bohrium page remains WAF-blocked and unfetchable — that part
+of the note stands). So the verdict is now **sourced rather than inferred**, and it is
+unchanged:
+
+- `f(H) = 4π ∫₀^∞ r²ρ(r) (sin Hr / Hr) dr`, with `H = 2sinθ/λ` and `f(0) = Z` stated
+  explicitly.
+- Debye–Waller: `f(H)·exp[−B_iso sin²θ/λ²]` with `B = 8π²⟨u²⟩`.
+- Anomalous dispersion: `f(H) = f₀ + f′ + i f″`.
+
+**And the sourcing makes the kill mechanical rather than merely structural.** Both
+Debye–Waller and anomalous dispersion are corrections *to a nontrivial `f(H)`* — one an
+exponential envelope from thermal smearing of a real electron cloud, the other a phase
+shift of a base profile. Our scatterers are identical unit points on the circle, so
+`f ≡ 1` for every `H`: **there is no cloud to vibrate and no base profile to correct.**
+Every one of these corrections modifies a spatial profile we do not have. That is *why*
+the apparatus is gutted, not just *that* it is.
+
+The anisotropy remark is also now sourced — "the hypothesis of isotropy… appears to be
+unsuitable for transition momentum in which d or f orbitals are involved" — confirming
+that the angular apparatus exists precisely to handle `l > 0` clouds, and **still with no
+valuation-graded analogue anywhere**. Grading is by orbital angular momentum, full stop.
+Our `v_2(r)` grading remains our own.
+
+**One new object, and it is ours already.** The lattice-interference function `IL(H)` is a
+product of terms `sin²(πCx)/sin²(πx)`, "almost zero for all `x` except where `x` is an
+integer multiple of `π`, where it takes its maximum value `C²`", with maxima going as
+`M₁²` and narrowing as the cell count grows. That is exactly the **squared Dirichlet
+kernel** `|Σ_{m<M} e^{iθm}|² = sin²(Mθ/2)/sin²(θ/2)` — the same finite-geometric-sum
+identity behind every power-sum computation here, and specifically the **Dirichlet-kernel
+packet already measured** in `experiments/angular_waves_comb_and_packet.py`. Peak height
+`M²` ↔ the block-crystalline degeneracy scaling; narrowing width ↔ how sharply a coset
+localises in frequency. **RENAMING**, correctly classified, no new quantity.
+
+**Net effect: one verdict moves from inferred to sourced, one object is identified and
+classified as ours. No prior verdict changes and no new number becomes measurable.** The
+family stays closed.
