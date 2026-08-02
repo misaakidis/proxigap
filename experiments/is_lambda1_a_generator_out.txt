@@ -1,0 +1,96 @@
+
+is_lambda1_a_generator.py
+=========================
+COMPUTATION OVER CITATION.  The K-theory reading of our sporadic sector says: for a
+Dedekind domain R, K_0(R) = Z (+) Cl(R), so if the class group of Z[zeta_32] is trivial
+then EVERY ideal is principal, and our index-p ideal
+
+    Lambda_1 = {c in Z^16 : sum_{r<16} c_r zeta_32^r == 0 mod p}          [zeta_32 = a
+                                                                          primitive 32nd
+                                                                          root of 1 mod p]
+
+has a single generator, unique up to units.  That would EXPLAIN the measured 8/8 template
+family (every nucleus is zeta^a * lambda_1, or zeta^a * (1 - zeta) * lambda_1).
+
+Rather than cite a class number, WITNESS IT.  For each prime in the n = 32 window:
+
+  1. Find the minimal vector lambda_1 of Lambda_1 exactly (meet-in-the-middle over
+     {-1,0,1}^16; the minimum is 4 or 5 so the box is sufficient).
+  2. Compute N(lambda_1) exactly in Z[x]/(x^16 + 1) by Bareiss.  Report |N|/p.
+  3. Strip the ramified prime: 2 is totally ramified, (2) = (1 - zeta)^16, and
+     Z[zeta]/(1 - zeta) = F_2 with the quotient map c -> sum_r c_r mod 2.  So divide by
+     (1 - zeta) while the coefficient sum is even, by exact rational solve against the
+     multiplication matrix (whose determinant is N(1 - zeta) = Phi_32(1) = 2).
+  4. Let g be the result, with |N(g)| = |N(lambda_1)| / 2^k.  Then:
+       - g lies in Lambda_1, because lambda_1(z) = (1-z)^k g(z) == 0 mod p and (1 - z) is
+         a UNIT mod p (z is a primitive 32nd root of unity, so z != 1);
+       - (g) has index |N(g)| in Z[zeta] = Z^16;
+       - Lambda_1 has index exactly p.
+     Hence IF |N(g)| = p THEN (g) subset Lambda_1 with equal index, so (g) = Lambda_1 and
+     LAMBDA_1 IS PRINCIPAL WITH AN EXPLICIT GENERATOR -- proved per prime, no class-number
+     citation used anywhere.
+  5. Enumerate ALL minimal vectors and test whether they form exactly one FREE orbit under
+     the torsion unit group.  The roots of unity in Q(zeta_32) are exactly mu_32 (order 32;
+     note -1 = zeta^16 is already inside, and zeta_64 is NOT, since [Q(zeta_64):Q] = 32
+     while [Q(zeta_32):Q] = 16).  So the prediction is: ONE orbit, size exactly 32.
+
+WHAT WOULD FALSIFY THE PICTURE: any prime where |N(g)| != p after stripping 2-powers.
+Such a prime has a shortest vector that is NOT a generator, and its |N|/p carries an odd
+factor other than p.
+
+BIT-GAIN ON harith: ZERO.
+
+================================================================================================================
+     p  lam^2  #min orbits  |N(lam)|/p      factors     k  |N(g)|/p  PRINCIPAL?  Nsp
+   (|N|/p, factors, k, |N(g)|/p are the SET over all orbits of minimal vectors)
+================================================================================================================
+  1153      4    32      1           4          2*2     2         1         YES    1
+  1217      4    64      2         4,8    2*2,2*2*2   2,3         1         YES    1
+  1249      4    32      1           4          2*2     2         1         YES    1
+  1409      4    32      1           2            2     1         1         YES    1
+  1601      5   128      4           1            1     0         1         YES    0
+  1697      5    96      3           1            1     0         1         YES    0
+  1889      5    64      2          97           97     0        97          NO    0
+  2017      5    64      2           1            1     0         1         YES    0
+  2081      5    64      2           1            1     0         1         YES    0
+  2113      4    32      1           8        2*2*2     3         1         YES    1
+  2273      4    32      1           2            2     1         1         YES    0
+  2593      4    32      1           2            2     1         1         YES    0
+  2657      5    96      3           1            1     0         1         YES    0
+  2689      4    32      1           2            2     1         1         YES    1
+  2753      5    64      2           1            1     0         1         YES    0
+  3041      5    64      2           1            1     0         1         YES    0
+  3137      4    32      1           2            2     1         1         YES    0
+  3169      5    32      1           1            1     0         1         YES    0
+  3329      5    64      2           1            1     0         1         YES    0
+  3361      5    32      1           1            1     0         1         YES    0
+  3457      4    32      1           2            2     1         1         YES    1
+  3617      5    64      2           1            1     0         1         YES    0
+  4001      4    32      1           2            2     1         1         YES    1
+================================================================================================================
+
+Lambda_1 = (g) WITNESSED PRINCIPAL at 22/23 primes.  NOT witnessed: [1889]
+mu_32-orbit sizes observed among minimal vectors: [32]   (free orbit = 32; prediction from W(Q(zeta_32)) = mu_32)
+number of mu_32-orbits of minimal vectors per prime: [1, 2, 3, 4]
+  DEVIATION p=1217: 2 orbit(s), sizes [32, 32], lam^2=4
+  DEVIATION p=1601: 4 orbit(s), sizes [32, 32, 32, 32], lam^2=5
+  DEVIATION p=1697: 3 orbit(s), sizes [32, 32, 32], lam^2=5
+  DEVIATION p=1889: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=2017: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=2081: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=2657: 3 orbit(s), sizes [32, 32, 32], lam^2=5
+  DEVIATION p=2753: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=3041: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=3329: 2 orbit(s), sizes [32, 32], lam^2=5
+  DEVIATION p=3617: 2 orbit(s), sizes [32, 32], lam^2=5
+
+|N(lambda_1)|/p is a power of 2 for EVERY minimal orbit except at:
+  p=1889: |N|/p in [97], odd factors [97]   lam^2=5  N_sp=0  principal=False
+
+k (power of the ramified prime dividing lambda_1) vs the template form:
+  k = 0: 12 primes [1601, 1697, 1889, 2017, 2081, 2657, 2753, 3041, 3169, 3329, 3361, 3617]   of which N_sp=1: []
+  k = 1:  7 primes [1409, 2273, 2593, 2689, 3137, 3457, 4001]   of which N_sp=1: [1409, 2689, 3457, 4001]
+  k = 2:  3 primes [1153, 1217, 1249]   of which N_sp=1: [1153, 1217, 1249]
+  k = 3:  2 primes [1217, 2113]   of which N_sp=1: [1217, 2113]
+
+wrote is_lambda1_a_generator.json
