@@ -1,0 +1,162 @@
+
+delsarte_lp_vs_packing.py
+=========================
+THE ONE LIVE ITEM: does LP DUALITY beat our best proved bound?
+
+Six technique categories from the crystallography audit are closed; the survivor is
+Cohn-Elkies / Delsarte LP duality, a reciprocal-space positivity method.  This script
+runs it, exactly, against the corpus's best unconditional bound.
+
+THE STRUCTURAL POINT THAT MAKES IT CONCRETE.  Members of one syndrome fibre are the
+agreement sets of DISTINCT Reed-Solomon codewords of degree < k, and two distinct such
+codewords agree on at most k - 1 points.  So for M, M' in a fibre,
+
+    |M cap M'| <= k - 1 = m - w - 1,   hence   i := |M \ M'| = m - |M cap M'| >= w + 1.
+
+THE FIBRE IS THEREFORE A BINARY CONSTANT-WEIGHT CODE of length n, weight m, and minimum
+Johnson distance d = w + 1 (Hamming distance 2(w+1)).  Consequently
+
+    Lambda_max  <=  A(n, 2(w+1), m).
+
+(Note this beats the BCH route by a factor of two: BCH on the cyclic code with zeros at
+zeta^1..zeta^w gives only |supp c| >= w+1, i.e. i >= ceil((w+1)/2).  The agreement
+argument is the stronger one and is what the corpus already uses.)
+
+AND OUR PACKING BOUND IS EXACTLY THE JOHNSON BOUND FOR THAT CODE.  The standard
+constant-weight Johnson bound A(n, 2*delta, m) <= C(n, m-delta+1)/C(m, m-delta+1) at
+delta = w+1 reads C(n, m-w)/C(m, m-w) -- which is WorstCase.lambdaMax_mul_choose_le'
+verbatim.  So "does LP beat the packing bound" is precisely "does Delsarte beat Johnson
+here", a completely standard question with a completely standard answer procedure.
+
+THE DELSARTE LP IN THE JOHNSON SCHEME J(n,m).  Relations i = |M \ M'|, i = 0..m.
+    valencies      v_i   = C(m,i) C(n-m,i)
+    eigenvalues    P_k(i) = sum_j (-1)^j C(i,j) C(m-i, k-j) C(n-m-i, k-j)   [Eberlein]
+    multiplicities mu_k  = C(n,k) - C(n,k-1)
+    dual eigenvalues     Q_k(i) = mu_k * P_i(k) / v_i
+LP:   maximise 1 + sum_{i >= d} a_i
+      subject to a_i >= 0  and  mu_k + sum_{i >= d} a_i Q_k(i) >= 0  for k = 1..m.
+
+VALIDATION FIRST, against published constant-weight numbers, before any of it is believed.
+
+BIT-GAIN ON harith: ZERO unless the LP strictly beats the packing bound at some cell.
+
+====================================================================================================
+VALIDATION against published A(n, 2d, m) -- LP must be >= the true value
+====================================================================================================
+   n    m   d   A known    LP bound     Johnson    ok
+   8    4   2        14      14.000      14.000   YES
+  10    5   2        36      36.000      42.000   YES
+   9    3   2        12      12.000      12.000   YES
+  12    6   2       132     132.000     132.000   YES
+  11    5   2        66      66.000      66.000   YES
+  13    4   2        65      71.500      71.500   YES
+  16    6   3       112     112.000     121.333   YES
+  (LP must be an UPPER bound, so LP >= A for every published value)
+
+====================================================================================================
+OUR CELLS.  fibre = constant-weight code, n, m, min |M\M'| >= d = w+1
+====================================================================================================
+   n    m   w   d   Lam_max       PACKING   DELSARTE LP   LP/pack  LP beats?
+   8    2   1   2         4             4             4    1.0000         no
+   8    3   1   2         3         9.333         9.333    1.0000         no
+   8    3   2   3         1         2.667         2.667    1.0000         no
+   8    4   1   2         6            14            14    1.0000         no
+   8    4   2   3         2         4.667             3    0.6429 *** YES ***
+   8    4   3   4         2             2             2    1.0000         no
+   8    5   1   2         3         9.333         9.333    1.0000         no
+   8    5   2   3         1         2.667         2.667    1.0000         no
+   8    5   3   4         1           2.8             1    0.3571 *** YES ***
+   8    5   4   5         1           1.6             1    0.6250 *** YES ***
+   8    6   1   2         4             4             4    1.0000         no
+   8    6   2   3         1         4.667             1    0.2143 *** YES ***
+   8    6   3   4         1           2.8             1    0.3571 *** YES ***
+   8    6   4   5         1         1.867             1    0.5357 *** YES ***
+   8    7   1   2         1             4             1    0.2500 *** YES ***
+   8    7   2   3         1         2.667             1    0.3750 *** YES ***
+   8    7   3   4         1             2             1    0.5000 *** YES ***
+   8    7   4   5         1           1.6             1    0.6250 *** YES ***
+   8    8   1   2         1             1             1    1.0000         no
+   8    8   2   3         1             1             1    1.0000         no
+   8    8   3   4         1             1             1    1.0000         no
+   8    8   4   5         1             1             1    1.0000         no
+  16    2   1   2         8             8             8    1.0000         no
+  16    3   1   2        11            40            40    1.0000         no
+  16    3   2   3         2         5.333         5.333    1.0000         no
+  16    4   1   2        44           140           140    1.0000         no
+  16    4   2   3         4            20            20    1.0000         no
+  16    4   3   4         4             4             4    1.0000         no
+  16    5   1   2        61           364           364    1.0000         no
+  16    5   2   3         4            56            56    1.0000         no
+  16    5   3   4         3            12         7.111    0.5926 *** YES ***
+  16    5   4   5         1           3.2           3.2    1.0000         no
+  16    6   1   2       136           728           728    1.0000         no
+  16    6   2   3         5         121.3           112    0.9231 *** YES ***
+  16    6   3   4         3            28            16    0.5714 *** YES ***
+  16    6   4   5         1             8             4    0.5000 *** YES ***
+  16    7   1   2       144          1144          1144    1.0000         no
+  16    7   2   3         6           208           156    0.7500 *** YES ***
+  16    7   3   4         3            52         22.86    0.4396 *** YES ***
+  16    7   4   5         1            16         4.706    0.2941 *** YES ***
+  16    8   1   2       198          1430          1430    1.0000         no
+  16    8   2   3         8           286           150    0.5245 *** YES ***
+  16    8   3   4         6            78            30    0.3846 *** YES ***
+  16    8   4   5         2            26             5    0.1923 *** YES ***
+  16    9   1   2       144          1144          1144    1.0000         no
+  16    9   2   3         6           208           156    0.7500 *** YES ***
+  16    9   3   4         3            52         22.86    0.4396 *** YES ***
+  16    9   4   5         1            16         4.706    0.2941 *** YES ***
+  16   10   1   2       136           728           728    1.0000         no
+  16   10   2   3         5         121.3           112    0.9231 *** YES ***
+  16   10   3   4         3            28            16    0.5714 *** YES ***
+  16   10   4   5         1             8             4    0.5000 *** YES ***
+  16   11   1   2        61           364           364    1.0000         no
+  16   11   2   3         4            56            56    1.0000         no
+  16   11   3   4         3            12         7.111    0.5926 *** YES ***
+  16   11   4   5         1           3.2           3.2    1.0000         no
+  16   12   1   2        44           140           140    1.0000         no
+  16   12   2   3         4            20            20    1.0000         no
+  16   12   3   4         4             4             4    1.0000         no
+  16   12   4   5         1            26             1    0.0385 *** YES ***
+  16   13   1   2        11            40            40    1.0000         no
+  16   13   2   3         2         5.333         5.333    1.0000         no
+  16   13   3   4         1            28             1    0.0357 *** YES ***
+  16   13   4   5         1            16             1    0.0625 *** YES ***
+  16   14   1   2         8             8             8    1.0000         no
+  16   14   2   3         1            20             1    0.0500 *** YES ***
+  16   14   3   4         1            12             1    0.0833 *** YES ***
+  16   14   4   5         1             8             1    0.1250 *** YES ***
+  16   15   1   2         1             8             1    0.1250 *** YES ***
+  16   15   2   3         1         5.333             1    0.1875 *** YES ***
+  16   15   3   4         1             4             1    0.2500 *** YES ***
+  16   15   4   5         1           3.2             1    0.3125 *** YES ***
+  16   16   1   2         1             1             1    1.0000         no
+  16   16   2   3         1             1             1    1.0000         no
+  16   16   3   4         1             1             1    1.0000         no
+  16   16   4   5         1             1             1    1.0000         no
+  32    2   1   2        16            16            16    1.0000         no
+  32    3   1   2        64         165.3         165.3    1.0000         no
+  32    3   2   3         3         10.67         10.67    1.0000         no
+  32    4   1   2       408          1240          1240    1.0000         no
+  32    4   2   3        10         82.67         82.67    1.0000         no
+  32    4   3   4         8             8             8    1.0000         no
+  32    5   1   2      2112          7192          7192    1.0000         no
+  32    5   2   3        33           496           496    1.0000         no
+  32    5   3   4         7          49.6          49.6    1.0000         no
+  32    5   4   5         2           6.4           6.4    1.0000         no
+  32    6   1   2      9424     3.356e+04     3.356e+04    1.0000         no
+  32    6   2   3       160          2397          2397    1.0000         no
+  32    6   3   4        13           248           248    1.0000         no
+  32    6   4   5         2         33.07         33.07    1.0000         no
+  32    7   1   2     34752     1.295e+05     1.295e+05    1.0000         no
+  32    7   2   3       400          9589          9589    1.0000         no
+  32    7   3   4        15          1027          1027    1.0000         no
+  32    7   4   5         3         141.7         141.7    1.0000         no
+  32    8   1   2    108508     4.207e+05     4.207e+05    1.0000         no
+  32    8   2   3      1260     3.236e+04     3.236e+04    1.0000         no
+  32    8   3   4        44          3596          3596    1.0000         no
+  32    8   4   5         4         513.7         442.9    0.8621 *** YES ***
+
+  cells: 98   LP strictly beats packing: 38
+  best improvement: n=16 m=13 w=3  packing 28 -> LP 1  (factor 28.000),  true Lambda_max 1
+  slack of the WINNING bound over truth: 1.000 to 110.7
+wrote delsarte_lp_vs_packing.json
