@@ -1,0 +1,61 @@
+
+theta_prime_cross_check.py
+==========================
+TRYING SCHRIJVER'S SDP -- and reporting honestly what level of it is reachable.
+
+Schrijver's semidefinite bound for constant-weight codes is the LEVEL-2 (triple) SDP over
+the TERWILLIGER ALGEBRA of the Johnson scheme.  Its strength over Delsarte comes precisely
+from constraining TRIPLES of codewords rather than pairs.  The LEVEL-1 SDP -- the Lovasz
+theta-prime, theta'(H) -- provably CANNOT beat Delsarte here: for a graph whose
+automorphism group is transitive and generates an association scheme, theta' EQUALS the
+Delsarte LP bound.  Our allowed-distance graph is a union of Johnson relations with Sym(n)
+acting transitively, so it is exactly that case.
+
+SO LEVEL 1 IS NOT AN IMPROVEMENT -- BUT IT IS AN INDEPENDENT CHECK, AND THAT IS WORTH
+RUNNING.  The Delsarte numbers in arithmetic_restricted_lp.py come from scheme eigenvalues
+(Eberlein polynomials, multiplicities, an LP in |relations| variables).  theta' comes from
+a completely different route: build the EXPLICIT graph on all C(n,m) weight-m subsets and
+solve a |V| x |V| semidefinite program.  Shared bugs are very unlikely.  Agreement
+validates both; disagreement finds a bug -- which matters, since this thread has already
+produced three errors caught only by cross-checks.
+
+    theta'(H) = max sum_ij X_ij  s.t.  X psd,  tr X = 1,  X >= 0 entrywise,
+                                       X_ij = 0 whenever {i,j} is an edge of H.
+
+We want the largest set of weight-m subsets pairwise at an ALLOWED distance -- a CLIQUE in
+the allowed-graph G, i.e. an independent set in H = complement(G).  So Lambda_max <=
+alpha(H) <= theta'(H).
+
+Solved with SCS in a scratch virtualenv (no SDP solver is present in the project env).
+Validated first on two graphs with known theta: C_5 (theta = sqrt 5) and Petersen
+(theta = 4).
+
+WHAT THIS DOES NOT DO: it does not implement Schrijver's level-2 bound.  That needs the
+Terwilliger block-diagonalisation, and -- the part that actually matters for us -- an
+exact PSD certificate rather than an exact rational LP witness, which is materially harder
+than the LP certification already done.  Scope stated rather than skipped.
+
+BIT-GAIN ON harith: ZERO.
+
+====================================================================================================
+VALIDATION of the theta' solver
+====================================================================================================
+  C_5      : theta' = 2.236068   expected sqrt(5) = 2.236068   OK
+  Petersen : theta' = 4.000000   expected 4                  OK
+
+====================================================================================================
+CROSS-CHECK: theta' on the explicit graph vs the arithmetic-restricted LP
+====================================================================================================
+   n    m   w      p    |V|            allowed  LP (arith)  theta prime   agree?  truth@p
+   8    2   1     97     28                [2]           4       4.0000      YES        4
+   8    3   1     97     56                [2]           7       7.0000      YES        3
+   8    3   2     97     56                 []           1       1.0000      YES        1
+   8    4   1     97     70             [2, 4]          14      14.0000      YES        6
+   8    4   2     97     70                [4]           2       2.0000      YES        2
+   8    4   3     97     70                [4]           2       2.0000      YES        2
+  16    2   1     97    120                [2]           8       8.0000      YES        8
+
+  cells compared: 7   agree: 7   disagree: 0
+  (theory predicts EQUALITY: theta' = Delsarte LP for a scheme graph, so any
+   disagreement is a bug in one of the two independent implementations)
+wrote theta_prime_cross_check.json
