@@ -1,0 +1,160 @@
+
+delsarte_dual_certificates.py
+=============================
+TURN THE LP NUMBERS INTO THEOREMS.
+
+delsarte_lp_vs_packing.py showed the Delsarte LP strictly beats the corpus's best proved
+bound on Lambda_max at 38 of 98 cells -- but the LP value came out of a floating-point
+solver, so it was a NUMBER, not a THEOREM.  LP duality fixes that: ANY FEASIBLE DUAL
+SOLUTION certifies an upper bound, whether or not it is optimal.  So a rational dual
+vector, verified feasible in exact arithmetic, IS a proof.
+
+THE CERTIFICATE, derived from the primal.
+Primal (Delsarte LP in the Johnson scheme J(n,m), relations i = 0..imax, imax = min(m,n-m)):
+
+    maximise  1 + sum_{i>=d} a_i     s.t.  a_i >= 0,  mu_k + sum_{i>=d} a_i Q_k(i) >= 0.
+
+Writing it as  min (-1)^T a  s.t.  A a <= mu,  a >= 0  with  A[k][i] = -Q_k(i),
+the LP dual is
+
+    min mu^T z    s.t.   z >= 0   and   -sum_k z_k Q_k(i) >= 1  for every i in [d, imax].
+
+SO: any z >= 0 satisfying those |[d,imax]| inequalities gives
+
+    Lambda_max  <=  A(n, 2d, m)  <=  1 + sum_k mu_k z_k ,        d = w + 1,
+
+and because Lambda_max is an integer the bound may be floored.  No optimality is needed --
+feasibility alone is the proof.  That is exactly the Cohn-Elkies pattern: the bound comes
+from exhibiting a witness, not from solving anything.
+
+METHOD.  Solve the LP with a strict margin (require >= 1 + eps rather than >= 1) so the
+optimum is interior rather than on the vertex where rounding would break feasibility;
+rationalise z with Fraction.limit_denominator; then VERIFY every inequality in exact
+rational arithmetic.  Only certificates that verify are reported.  The certified bound is
+computed as an exact Fraction and floored.
+
+WHAT IS AND IS NOT PROVED BY THIS FILE.  The reduction Lambda_max <= A(n, 2(w+1), m) is
+already proved in the corpus (WorstCase's agreement lemma: distinct RS codewords of degree
+< k agree on at most k-1 points, so fibre members pairwise satisfy |M \ M'| >= w+1).  The
+Johnson-scheme eigenvalue formulas are classical identities.  What this file adds is an
+exactly-verified rational witness for each cell, so the chain is complete.
+
+BIT-GAIN ON harith: ZERO -- the bounds remain exponential in general and n <= 32.
+
+============================================================================================================
+   n    m   w   truth      PACKING   LP (float)    CERTIFIED  #ineq  beats packing?
+============================================================================================================
+   8    2   1       4            4            4            4      1              no
+   8    3   1       3       9.3333       9.3333            9      2     *** YES ***
+   8    3   2       1       2.6667       2.6667            2      1     *** YES ***
+   8    4   1       6           14           14           14      3              no
+   8    4   2       2       4.6667            3            3      2     *** YES ***
+   8    4   3       2            2            2            2      1              no
+   8    5   1       3       9.3333       9.3333            9      2     *** YES ***
+   8    5   2       1       2.6667       2.6667            2      1     *** YES ***
+   8    5   3       1          2.8            1            1      0     *** YES ***
+   8    5   4       1          1.6            1            1      0     *** YES ***
+   8    6   1       4            4            4            4      1              no
+   8    6   2       1       4.6667            1            1      0     *** YES ***
+   8    6   3       1          2.8            1            1      0     *** YES ***
+   8    6   4       1       1.8667            1            1      0     *** YES ***
+   8    7   1       1            4            1            1      0     *** YES ***
+   8    7   2       1       2.6667            1            1      0     *** YES ***
+   8    7   3       1            2            1            1      0     *** YES ***
+   8    7   4       1          1.6            1            1      0     *** YES ***
+   8    8   1       1            1            1            1      0              no
+   8    8   2       1            1            1            1      0              no
+   8    8   3       1            1            1            1      0              no
+   8    8   4       1            1            1            1      0              no
+  16    2   1       8            8            8            8      1              no
+  16    3   1      11           40           40           40      2              no
+  16    3   2       2       5.3333       5.3333            5      1     *** YES ***
+  16    4   1      44          140          140          140      3              no
+  16    4   2       4           20           20           20      2              no
+  16    4   3       4            4            4            4      1              no
+  16    5   1      61          364          364          364      4              no
+  16    5   2       4           56           56           56      3              no
+  16    5   3       3           12       7.1111            7      2     *** YES ***
+  16    5   4       1          3.2          3.2            3      1     *** YES ***
+  16    6   1     136          728          728          728      5              no
+  16    6   2       5       121.33          112          112      4     *** YES ***
+  16    6   3       3           28           16           16      3     *** YES ***
+  16    6   4       1            8            4            4      2     *** YES ***
+  16    7   1     144         1144         1144         1144      6              no
+  16    7   2       6          208          156          156      5     *** YES ***
+  16    7   3       3           52       22.857           22      4     *** YES ***
+  16    7   4       1           16       4.7059            4      3     *** YES ***
+  16    8   1     198         1430         1430         1430      7              no
+  16    8   2       8          286          150          150      6     *** YES ***
+  16    8   3       6           78           30           30      5     *** YES ***
+  16    8   4       2           26            5            5      4     *** YES ***
+  16    9   1     144         1144         1144         1144      6              no
+  16    9   2       6          208          156          156      5     *** YES ***
+  16    9   3       3           52       22.857           22      4     *** YES ***
+  16    9   4       1           16       4.7059            4      3     *** YES ***
+  16   10   1     136          728          728          728      5              no
+  16   10   2       5       121.33          112          112      4     *** YES ***
+  16   10   3       3           28           16           16      3     *** YES ***
+  16   10   4       1            8            4            4      2     *** YES ***
+  16   11   1      61          364          364          364      4              no
+  16   11   2       4           56           56           56      3              no
+  16   11   3       3           12       7.1111            7      2     *** YES ***
+  16   11   4       1          3.2          3.2            3      1     *** YES ***
+  16   12   1      44          140          140          140      3              no
+  16   12   2       4           20           20           20      2              no
+  16   12   3       4            4            4            4      1              no
+  16   12   4       1           26            1            1      0     *** YES ***
+  16   13   1      11           40           40           40      2              no
+  16   13   2       2       5.3333       5.3333            5      1     *** YES ***
+  16   13   3       1           28            1            1      0     *** YES ***
+  16   13   4       1           16            1            1      0     *** YES ***
+  16   14   1       8            8            8            8      1              no
+  16   14   2       1           20            1            1      0     *** YES ***
+  16   14   3       1           12            1            1      0     *** YES ***
+  16   14   4       1            8            1            1      0     *** YES ***
+  16   15   1       1            8            1            1      0     *** YES ***
+  16   15   2       1       5.3333            1            1      0     *** YES ***
+  16   15   3       1            4            1            1      0     *** YES ***
+  16   15   4       1          3.2            1            1      0     *** YES ***
+  16   16   1       1            1            1            1      0              no
+  16   16   2       1            1            1            1      0              no
+  16   16   3       1            1            1            1      0              no
+  16   16   4       1            1            1            1      0              no
+  32    2   1      16           16           16           16      1              no
+  32    3   1      64       165.33       165.33          165      2     *** YES ***
+  32    3   2       3       10.667       10.667           10      1     *** YES ***
+  32    4   1     408         1240         1240         1240      3              no
+  32    4   2      10       82.667       82.667           82      2     *** YES ***
+  32    4   3       8            8            8            8      1              no
+  32    5   1    2112         7192         7192         7192      4              no
+  32    5   2      33          496          496          496      3              no
+  32    5   3       7         49.6         49.6           49      2     *** YES ***
+  32    5   4       2          6.4          6.4            6      1     *** YES ***
+  32    6   1    9424        33563        33563        33562      5     *** YES ***
+  32    6   2     160       2397.3       2397.3         2397      4     *** YES ***
+  32    6   3      13          248          248          248      3              no
+  32    6   4       2       33.067       33.067           33      2     *** YES ***
+  32    7   1   34752   1.2946e+05   1.2946e+05       129456      6              no
+  32    7   2     400       9589.3       9589.3         9589      5     *** YES ***
+  32    7   3      15       1027.4       1027.4         1027      4     *** YES ***
+  32    7   4       3       141.71       141.71          141      3     *** YES ***
+  32    8   1  108508   4.2073e+05   4.2073e+05       420732      7              no
+  32    8   2    1260        32364        32364        32364      6              no
+  32    8   3      44         3596         3596         3596      5              no
+  32    8   4       4       513.71       442.86          442      4     *** YES ***
+
+  cells certified: 98/98   CERTIFIED bound strictly beats the packing bound: 57
+  certified bound EXACTLY equals the measured Lambda_max at 36 cells
+  improvement factors: median 1.71, max 28.0
+
+  the corpus's working column:
+    n=16 m=8 w=1: truth    198  packing       1430  ->  CERTIFIED     1430
+    n=16 m=8 w=2: truth      8  packing        286  ->  CERTIFIED      150   (improved)
+    n=16 m=8 w=3: truth      6  packing         78  ->  CERTIFIED       30   (improved)
+    n=16 m=8 w=4: truth      2  packing         26  ->  CERTIFIED        5   (improved)
+    n=32 m=8 w=1: truth 108508  packing 4.2073e+05  ->  CERTIFIED   420732
+    n=32 m=8 w=2: truth   1260  packing      32364  ->  CERTIFIED    32364
+    n=32 m=8 w=3: truth     44  packing       3596  ->  CERTIFIED     3596
+    n=32 m=8 w=4: truth      4  packing     513.71  ->  CERTIFIED      442   (improved)
+
+wrote delsarte_dual_certificates.json
