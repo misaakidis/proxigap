@@ -636,3 +636,36 @@ diffraction-adjacent effort should go. **The crystallography seam is otherwise m
 and should be closed as a family rather than one page at a time.**
 
 **BIT-GAIN ON `harith`: ZERO.**
+
+## S. Addendum — Pontryagin duality: the two banked laws are one theorem, and it is not
+about powers of two
+
+*Sources: Wikipedia* Pontryagin duality*,* Reciprocal lattice*.*
+
+Verbatim: `Z/nZ^ ≅ Z/nZ`, with the page explicit that the isomorphism is **not
+canonical**; and, for lattices, "the dual group `V^` to `V` is again a real vector space,
+and its closed subgroup `L^` dual to `L` turns out to be a lattice in `V^`" — so
+reciprocal space *is* the Pontryagin dual of direct space, not an analogy for it. (Both
+pages lack the annihilator theorem, character orthogonality and index arithmetic; those
+had to be derived.)
+
+**No new number, so DECORATIVE by our standard. But one structural sentence is worth
+keeping**, because it is a generality certificate for two facts we use constantly:
+
+- For `H ≤ Z/n` of order `d`, the annihilator `H^⊥ = {r : χ_r|_H = 1}` has order `n/d`.
+  Our coset law — a full `μ_d`-coset has `p_j = 0` unless `d | j` — is exactly the
+  statement that `χ_j` lies in `μ_d`'s annihilator.
+- Dually, the fold tower `μ_n ▷ μ_{n/2} ▷ … ▷ 1` transforms to the **reversed chain of
+  annihilators in frequency space**, and the level at which a character first enters that
+  chain is `v_2(r)`.
+
+So **the coset-vanishing law and the `v_2` grading are the two halves of one
+subgroup ↔ annihilator duality statement** — and that statement holds for *any* finite
+abelian group and *any* subgroup chain. Neither is an accident of `n = 2^v`; the `v_2`
+grading is the annihilator filtration dual to the fold tower rather than an ad hoc choice.
+
+**Where this could matter:** `PROPOSED.STABILIZER.LADDER...COMPOSITE.N.EXPERIMENT.
+UNADJUDICATED` is OPEN. This says the coset law and the grading would transfer to
+composite `n` with no new proof — only the *2-adic* specifics (antipodal pairs, the
+binary tree, `d₀ = 2w`) are power-of-two facts. That narrows what a composite-`n`
+experiment would actually be testing.
