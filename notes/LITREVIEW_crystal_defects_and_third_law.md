@@ -523,3 +523,116 @@ discriminator has no exportable numeric threshold either — `Δ(ω/2) ≪ Δf` 
 5. Trap worth keeping: *a statistic that cannot fail is not a measurement.*
 
 **BIT-GAIN ON `harith`: ZERO.**
+
+---
+
+# Lit review, part 5: structure factor, Sayre, homometry — THE FAMILY IS CLOSED
+
+Scanned 2026-08-03. Sources: xtal.iqf.csic.es *Cristalografía* parte_05; Wikipedia
+*Structure factor*, *Sayre equation*, *Patterson function*, *Direct methods
+(crystallography)*. (*Homometric structure*: **404, no such page.**
+bohrium.com *atomic scattering factor*: **fetch failed twice, WAF-protected, returns only
+security tokens — record so nobody retries it.**)
+
+**Headline: every item is a renaming of banked material, vacuous, unsourceable, or
+pre-contradicted. The decisive finding is a NEGATIVE that closes the whole family:
+crystallography has never produced the counting theorem we need.**
+
+## N. The dictionary is an identity, and three entries were already banked
+
+Our syndrome *is* the first `w` structure factors: `p_j(M) = Σ_r ζ^{jr} = F(j)` for a 1-D
+crystal of unit point scatterers with occupancy `1_S`. Not an analogy — the same formula.
+But the corpus already owns the consequences:
+
+- `DIFFRACTION.BRAGG.AND.POWDER.THM` (THM, Lean, `Proxigap/Domain/Diffraction.lean`) —
+  Bragg factorization `ĉ(χ) = (Σ_{h∈H} χ(h))·Ŝ(χ)`, peaks on the annihilator, plus the
+  dark-band corollary.
+- Systematic absences. Verbatim: BCC `F = 2f if h+k+ℓ even, 0 if odd`; FCC `F = 4f if
+  h,k,ℓ all even or all odd, 0 if mixed`. **This is a confirmed RENAMING** of the banked
+  "a full `μ_d`-coset has `p_j = 0` unless `d | j`" — parity vocabulary for divisibility
+  vocabulary, no new content.
+- Patterson `P(u) = ρ(r) * ρ(−r)`, maximised at `u = 0` "because every atom correlates
+  perfectly with itself" — our Cauchy–Schwarz, no new content.
+
+## O. Sayre — confirmed vacuous, now by a second and independent route
+
+My reconstruction was right in form: `1_S² = 1_S` transforms to
+`Σ_k F(k)F(j−k) = n·F(j)`, cyclically over all `n` frequencies. **Confirmed correct.**
+
+But the literature side supplies the sharper reason it is useless, and it is *not* the one
+I had. In real crystallography `ρ² = ρ` is a genuine restriction, because real electron
+density is continuous and smeared — assuming equal resolved point atoms prunes a large
+continuous space down to the point-atom subspace, and *that pruning is Sayre's power*. **In
+our world `M` is always exactly a 0/1 subset. There is no larger continuous relaxation to
+prune, so the identity holds for every candidate `M` unconditionally** — every
+non-crystalline, arbitrary `M` included. It cannot separate high-multiplicity from
+low-multiplicity configurations because all of them satisfy it identically.
+
+That converges with the banked `SAYRE.IS.FINITENESS.IN.DISGUISE` (THM), which reached
+"Sayre removes no 0/1 point" from the algebraic-geometry side and priced the equivariant
+certificate space at `2^1048537` — **larger than the brute-force search it was meant to
+replace, by `2^17.5`**. Two independent derivations, one conclusion. Worth recording that
+the convergence happened, since it makes the kill robust rather than a one-route artifact.
+
+## P. THE DECISIVE NEGATIVE — direct methods have no counting theorem
+
+This was the one question that could have evaded the corpus's pre-registered kill: does
+direct methods ever prove *"N reflections determine the structure"*, i.e. a bound on the
+NUMBER of solutions rather than a phase-retrieval heuristic? Such a theorem would have a
+hypothesis checkable on a **syndrome** (few frequencies, phase kept) rather than on an
+**autocorrelation** (all frequencies, phase destroyed), and would therefore escape the
+incomparability argument.
+
+**Answer: no. Confirmed absent from every source checked.** The *Direct methods* page
+describes practice, not theorems — the methods exploit that "the scattering density must
+be a positive real number", work "for small molecules with up to 1000 atoms", and are
+"generally not feasible... for larger molecules". That is a search heuristic that verifies
+structures *post hoc*; it never bounds the solution set combinatorially.
+
+And homometry is a cleaner double-negative than expected: **no Wikipedia page at all
+(404)**, and *Patterson function* does not define homometric structures, does not mention
+the Patterson-1944 / Buerger / Rosenblatt / Grünbaum–Moore constructions, and **states no
+counting bound**.
+
+**The structural reason, and it is the useful sentence:** classical homometry fixes *all
+`n`* frequencies with phase destroyed; our syndrome fixes only the *first `w`* with phase
+kept. Ours is the strictly weaker equivalence, so **`Λ_max` upper-bounds the classical
+homometric multiplicity — our question is strictly more general than anything homometric
+theory addresses.** Crystallography never needed our bound, so it never proved it.
+
+## Q. Two items killed before they cost anything
+
+- **Superstructure / Bragg–Williams `I_super ∝ S²`.** Unsourceable from the assigned pages,
+  and independently **pre-contradicted**: the long-range order parameter `S(T)` is a
+  mean-field *thermal-equilibrium* quantity, the same class of object as the
+  `exp(−ΔH/kT)` defect activation already foreclosed by our p-flatness measurement. It
+  would die on contact even if sourced. Not pursued.
+- **Atomic scattering factor.** Gutted structurally, independent of the fetch failure: all
+  our scatterers are identical unit points, so `f ≡ 1` and form factors, Debye–Waller
+  smearing and dispersion corrections have nothing to act on. And there is **no
+  valuation-graded multipole formalism** — channels are graded by angular momentum `l`, a
+  representation label of `SO(3)`, never by a subgroup-chain depth. Our `v_2(r)` grading
+  is our own theorem; "multipole" would be borrowed words for it.
+
+## R. Verdict: close the family, not the pages
+
+Five scans over three days have taken crystallography, defect chemistry, third-law
+thermodynamics, packing, percolation, adsorption and diffraction. The pattern is now
+consistent enough to act on:
+
+1. **Every structural correspondence is exact and already banked** — structure factor,
+   systematic absences, Patterson, Bragg, the fold as Fourier decimation. The corpus got
+   there first, and in Lean.
+2. **Every *technique* either is vacuous on our objects** (Sayre, because we have no
+   continuous relaxation to prune) **or is a heuristic without a counting theorem**
+   (direct methods).
+3. **Every *rate* or *thermal* law is foreclosed by p-flatness** — defect activation,
+   defect association, Bragg–Williams order.
+
+The one method that has not been tried and is not foreclosed remains **Cohn–Elkies LP
+duality** (part 3), which is a genuine duality certificate rather than an exhaustion, and
+for which the corpus already has Delsarte machinery. That is where any further packing- or
+diffraction-adjacent effort should go. **The crystallography seam is otherwise mined out
+and should be closed as a family rather than one page at a time.**
+
+**BIT-GAIN ON `harith`: ZERO.**
