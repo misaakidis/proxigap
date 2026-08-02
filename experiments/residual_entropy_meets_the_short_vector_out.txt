@@ -1,0 +1,144 @@
+
+residual_entropy_meets_the_short_vector.py
+==========================================
+Two questions, both asking whether the THERMODYNAMIC vocabulary the corpus already
+carries is load-bearing on the w = 2 sporadic sector, or a rename.
+
+CONTEXT.  The corpus's RESIDUAL ENTROPY object (ENTROPY_ROUND2_CORRECTIONS.md, computed
+in exceptional_residual_entropy.py) is defined at w = 4, n = 32, m = 8:
+
+    G(z) = #{M subset mu_32 : |M| = 8, (E_1..E_4)(M) == z in F_p^4}
+    Lambda_bulk = max_{z != 0} G(z)          -- ground-state energy off the condensate
+    N_max_bulk  = #{z != 0 : G(z) = Lambda_bulk}
+    residual entropy  S(T -> 0) = log2 N_max_bulk
+
+Its exceptional set at m = 8 is {1217, 1249, 2113, 2273, 2657}, defined ARITHMETICALLY
+(block-free difference with matching power sums and monoprime resultant Res = +-2^a p^2).
+
+This session's w = 2 sector produced a completely separate structure:
+    Lambda_1 = {c in Z^16 : sum_r c_r zeta_32^r == 0 mod p},  an index-p ideal
+    lambda_1(Lambda_1)^2 in {4, 5},  and the measured rule
+        lambda_1^2 = 5  =>  N_sp = 0   (12/12)
+        N_sp > 0        =>  lambda_1^2 = 4  (8/8), with 2273, 2593, 3137 unexplained.
+
+QUESTION 1 -- DOES THE SHORT VECTOR SEE THE RESIDUAL ENTROPY?
+The two definitions share no machinery: one is a w = 4 fibre census with a resultant
+condition, the other a w = 2 lattice minimum.  Cross-tabulate them.  The specific thing
+to check is 2273, which is a residual-entropy exceptional AND a lambda_1^2 = 4 prime
+with N_sp = 0 -- i.e. whether the w = 2 "false positives" are w = 4 true positives.
+
+QUESTION 2 -- IS THE ANNEALED EXCESS A BOLTZMANN FACTOR OR A MULTIPLICITY?
+BOLTZMANN.TEMPERATURE.IS.LOG.P pins T = 1/log p.  If the measured quenched-over-annealed
+excess X(p) = sum_z N(z)^2 - annealed is thermodynamic, it must move with temperature,
+i.e. be a nontrivial power of p.  If it is a fixed combinatorial multiplicity it is
+p-flat and the thermodynamic reading of THAT quantity is decoration.  Fit log X vs log p
+on the full window, split hot/cold.  Also report the Fano factor
+
+    F(p) = Var_z[N(z)] / E_z[N(z)] = sum_z N(z)^2 / C(n,m) - C(n,m)/p^2
+
+which is 1 for Poisson (ideal random hashing).  F < 1 is sub-Poissonian (hyperuniform-
+like, and a free win for the perfect-hash route); F > 1 is clustering.
+
+Everything is exact integer enumeration.  n = 16 and n = 32 full windows, m = 8.
+BIT-GAIN ON harith: ZERO -- both questions are about which VOCABULARY is load-bearing.
+
+========================================================================================================
+QUESTION 1.  Does the w=2 short vector see the w=4 residual entropy?
+========================================================================================================
+     p  lam1^2   |N|/p |  Nsp(w2) |  Lam_bulk  Nmax_bulk   S_res | exc(arith)
+  1153       4       4 |        1 |         1   10518296   23.33 |      False
+  1217       4       8 |        1 |         2         32    5.00 |       True
+  1249       4       4 |        1 |         2        608    9.25 |       True
+  1409       4       2 |        1 |         1   10518296   23.33 |      False
+  1601       5       1 |        0 |         1   10518296   23.33 |      False
+  1697       5       1 |        0 |         1   10518296   23.33 |      False
+  1889       5      97 |        0 |         1   10518296   23.33 |      False
+  2017       5       1 |        0 |         1   10518296   23.33 |      False
+  2081       5       1 |        0 |         1   10518296   23.33 |      False
+  2113       4       8 |        1 |         2         32    5.00 |       True
+  2273       4       2 |        0 |         2         32    5.00 |       True
+  2593       4       2 |        0 |         1   10518296   23.33 |      False
+  2657       5       1 |        0 |         1   10518296   23.33 |       True
+  2689       4       2 |        1 |         1   10518296   23.33 |      False
+  2753       5       1 |        0 |         1   10518296   23.33 |      False
+  3041       5       1 |        0 |         1   10518296   23.33 |      False
+  3137       4       2 |        0 |         1   10518296   23.33 |      False
+  3169       5       1 |        0 |         1   10518296   23.33 |      False
+  3329       5       1 |        0 |         1   10518296   23.33 |      False
+  3361       5       1 |        0 |         1   10518296   23.33 |      False
+  3457       4       2 |        1 |         1   10518296   23.33 |      False
+  3617       5       1 |        0 |         1   10518296   23.33 |      False
+  4001       4       2 |        1 |         1   10518296   23.33 |      False
+
+  lambda_1^2 = 4 group: 11 primes [1153, 1217, 1249, 1409, 2113, 2273, 2593, 2689, 3137, 3457, 4001]
+  lambda_1^2 = 5 group: 12 primes [1601, 1697, 1889, 2017, 2081, 2657, 2753, 3041, 3169, 3329, 3361, 3617]
+
+  residual-entropy exceptional (Lam_bulk >= 2): 4 primes [1217, 1249, 2113, 2273]
+    inside lambda_1^2 = 4 group: 4/4   [1217, 1249, 2113, 2273]
+    P(all K inside | random) = C(11,4)/C(23,4) = 0.0373   (4.75 bits)
+
+  arithmetic exceptional flag: 5 primes [1217, 1249, 2113, 2273, 2657]
+    inside lambda_1^2 = 4 group: 4/5   [1217, 1249, 2113, 2273]
+    NOT contained -- outside: [2657]
+
+  w=2 sporadic N_sp = 1: 8 primes [1153, 1217, 1249, 1409, 2113, 2689, 3457, 4001]
+    inside lambda_1^2 = 4 group: 8/8   [1153, 1217, 1249, 1409, 2113, 2689, 3457, 4001]
+    P(all K inside | random) = C(11,8)/C(23,8) = 0.0003   (11.54 bits)
+
+========================================================================================================
+QUESTION 2.  Is the annealed excess a Boltzmann factor (moves with T = 1/log p)
+             or a fixed combinatorial multiplicity (p-flat)?
+========================================================================================================
+
+  n = 16, m = 8, C(n,m) = 12870,  15 primes in [256,1024]
+       p          sumN2       annealed       excess X   ratio    Fano    maxN    G(0)  hot
+     257          16532        15377.6         1154.4  1.0751  1.0897       6       6    0
+     337          13748        14328.4         -580.4  0.9595  0.9549       6       6    0
+     353          16084        14199.1         1884.9  1.1327  1.1464       6       6    0
+     401          15316        13900.0         1416.0  1.1019  1.1100       6       6    0
+     433          14676        13753.4          922.6  1.0671  1.0717       6       6    0
+     449          14356        13691.5          664.5  1.0485  1.0516       6       6    0
+     577          16052        13367.5         2684.5  1.2008  1.2086       6       6    0
+     593          14356        13341.0         1015.0  1.0761  1.0789       6       6    0
+     641          14356        13273.1         1082.9  1.0816  1.0841       6       6    0
+     673          13716        13235.7          480.3  1.0363  1.0373       6       6    0
+     769          13716        13150.1          565.9  1.0430  1.0440       6       6    0
+     881          13940        13083.4          856.6  1.0655  1.0666       6       6    0
+     929          13716        13061.9          654.1  1.0501  1.0508       6       6    0
+     977          14356        13043.5         1312.5  1.1006  1.1020       6       6    0
+    1009          13716        13032.7          683.3  1.0524  1.0531       6       6    0
+    [ all] d log X / d log p = +5.240   (annealed baseline -0.101)   d Fano / d log p = -0.006
+    [cold] d log X / d log p = +5.240   (annealed baseline -0.101)   d Fano / d log p = -0.006
+    Fano: min 0.9549  max 1.2086  (Poisson = 1.0000; <1 sub-Poissonian)
+
+  n = 32, m = 8, C(n,m) = 10518300,  23 primes in [1024,4096]
+       p          sumN2       annealed       excess X   ratio    Fano    maxN    G(0)  hot
+    1153       99185712     93739208.2      5446503.8  1.0581  1.5178      60      60    1
+    1217       94348720     85216460.9      9132259.1  1.1072  1.8682      60      60    1
+    1249       86979152     81437885.5      5541266.5  1.0680  1.5268      60      60    1
+    1409       69609776     66245738.3      3364037.7  1.0508  1.3198      60      60    1
+    1601       55396304     53680979.9      1715324.1  1.0320  1.1631      28      28    0
+    1697       49512208     48935647.9       576560.1  1.0118  1.0548      28      28    0
+    1889       46432208     41522972.6      4909235.4  1.1182  1.4667      28      28    0
+    2017       38506736     37712686.7       794049.3  1.0211  1.0755      28      28    0
+    2081       36430416     36065711.6       364704.4  1.0101  1.0347      28      28    0
+    2113       42366384     35297773.3      7068610.7  1.2003  1.6720      60      60    1
+    2273       37957904     31932023.7      6025880.3  1.1887  1.5729      28      28    0
+    2593       33698160     26972850.9      6725309.1  1.2493  1.6394      28      28    0
+    2657       27627440     26189705.8      1437734.2  1.0549  1.1367      28      28    0
+    2689       34817456     25818935.2      8998520.8  1.3485  1.8555      60      60    1
+    2753       25544592     25115805.3       428786.7  1.0171  1.0408      28      28    0
+    3041       23819152     22481799.2      1337352.8  1.0595  1.1271      28      28    0
+    3137       29909744     21760777.5      8148966.5  1.3745  1.7747      28      28    0
+    3169       22489296     21534874.8       954421.2  1.0443  1.0907      28      28    0
+    3329       21989296     20501355.3      1487940.7  1.0726  1.1415      28      28    0
+    3361       22624144     20312163.4      2311980.6  1.1138  1.2198      28      28    0
+    3457       25941744     19775769.9      6165974.1  1.3118  1.5862      60      60    1
+    3617       20657040     18974866.1      1682173.9  1.0887  1.1599      28      28    0
+    4001       29252304     17429508.0     11822796.0  1.6783  2.1240      60      60    1
+    [ all] d log X / d log p = -0.215   (annealed baseline -1.373)   d Fano / d log p = -0.014
+    [ hot] d log X / d log p = +0.417   (annealed baseline -1.383)   d Fano / d log p = +0.287
+    [cold] d log X / d log p = +0.587   (annealed baseline -1.276)   d Fano / d log p = +0.073
+    Fano: min 1.0347  max 2.1240  (Poisson = 1.0000; <1 sub-Poissonian)
+
+wrote residual_entropy_meets_the_short_vector.json

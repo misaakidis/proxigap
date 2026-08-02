@@ -127,6 +127,7 @@ mindmap
     main
       (unclustered)
         ■ C1.SHAPE.FACTORS.ARE.THE.CONE.MEASURE.AND.SUM.TO.M.OVER.N
+        ▨ RESIDUAL.ENTROPY.TRANSFERS.EXACTLY.LAMBDA.MAX.IS.GROUND.STATE.PLUS.EXCITATIONS.AND.ONE.LATTICE.MINIMUM.CONTAINS.BOTH.EXCEPTIONAL.SETS.BUT.TEMPERATURE.AND.HYPERUNIFORMITY.DIE
         ■ THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY
       metaplectic
         ■ ANGULAR.MOMENTUM.THM
@@ -332,7 +333,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY`, `C1.SHAPE.FACTORS.ARE.THE.CONE.MEASURE.AND.SUM.TO.M.OVER.N` | `Proxigap/Domain/ConeMeasure.lean`, `Proxigap/Domain/FoldNetwork.lean` | — |
+| (unclustered) | `THE.ROOT.IS.THE.CONSTANTS.AND.ONLY.THE.DC.MODE.REACHES.THE.SINGULARITY`, `C1.SHAPE.FACTORS.ARE.THE.CONE.MEASURE.AND.SUM.TO.M.OVER.N`, `RESIDUAL.ENTROPY.TRANSFERS.EXACTLY.LAMBDA.MAX.IS.GROUND.STATE.PLUS.EXCITATIONS.AND.ONE.LATTICE.MINIMUM.CONTAINS.BOTH.EXCEPTIONAL.SETS.BUT.TEMPERATURE.AND.HYPERUNIFORMITY.DIE` | `Proxigap/Domain/ConeMeasure.lean`, `Proxigap/Domain/FoldNetwork.lean`, `experiments/residual_entropy_meets_the_short_vector.py` | — |
 | metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM`, `CODECRYSTAL.GRH.AXIOMATIZATION.THM`, `DIFFRACTION.BRAGG.AND.POWDER.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/CodeCrystal.lean`, `Proxigap/Domain/Diffraction.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
 | rigidity15 | `SLIVER.RATIONAL.THM`, `SLIVER.WALLIS.LIMIT.THM`, `A1.REPAIR.SPINE.AUDIT` | `Proxigap/Domain/Sliver.lean` | — |
 
