@@ -1,0 +1,119 @@
+
+arithmetic_restricted_lp.py
+===========================
+FEED THE ARITHMETIC INTO THE LP.  The Delsarte bound certified in
+delsarte_dual_certificates.py uses ONLY the distance constraint |M \ M'| >= w+1.  It
+discards everything we know about WHICH differences actually occur -- and that is
+information no coding theorist or crystallographer has, because it is arithmetic in p.
+
+THE OBSERVATION.  Let M, M' lie in one fibre with |M \ M'| = i.  Put A = M \ M' and
+B = M' \ M.  These are DISJOINT i-subsets, and since M and M' have the same syndrome and
+share M cap M',
+
+        E_w(A) = E_w(B).
+
+Conversely, given disjoint i-subsets A, B with E_w(A) = E_w(B) and any common part K of
+size m - i disjoint from A u B -- which exists exactly when m + i <= n -- the sets
+M = A u K and M' = B u K lie in a common fibre at distance i.  Hence
+
+  RELATION i IS ACHIEVABLE  <=>  m + i <= n  AND  two disjoint i-subsets share a syndrome.
+
+THE RESULTING BOUND IS p-SPECIFIC.  Achievability depends on p, so the bound holds for THAT
+p and must be compared against Lambda_max AT THAT p.  Comparing it against a maximum over a
+sweep of several primes is a category error and produced apparent violations on the first
+run; every cell now recomputes the exact Lambda_max at its own prime and ASSERTS the bound.
+
+Every unachievable i forces a_i = 0 in the Delsarte LP, which STRICTLY STRENGTHENS it.
+
+WHY THIS IS THE RIGHT PLACE TO PUSH.  The LP bound is dominated by the SMALL relations --
+short distances are what let a code be large -- and those are exactly the ones the
+arithmetic is most likely to forbid, since a short difference vector must be a very sparse
+element of an index-p^w condition.
+
+RIGOUR.  An exclusion must be CERTAIN or the bound is invalid, so achievability is decided
+by EXHAUSTIVE enumeration of all C(n,i) subsets, grouped by exact syndrome, with a full
+disjointness search inside each class.  Where the enumeration is not run to completion the
+relation is INCLUDED (the conservative direction: including a relation can only weaken the
+bound, never invalidate it).  Every reported bound is then re-certified with an exact
+rational dual witness, as before.
+
+BIT-GAIN ON harith: ZERO -- still exponential, still n <= 32.
+
+====================================================================================================================
+   n    m   w      p   relations [d,imax]           ACHIEVABLE     plain     ARITH  truth@p   gain
+====================================================================================================================
+   8    2   1     97                  [2]                  [2]         4         4        4   1.00
+   8    3   1     97               [2, 3]                  [2]         9         7        3   1.29  <<<
+   8    3   2     97                  [3]                   []         2         1        1   2.00  <<<
+   8    4   1     97            [2, 3, 4]               [2, 4]        14        14        6   1.00
+   8    4   2     97               [3, 4]                  [4]         3         2        2   1.50  <<<
+   8    4   3     97                  [4]                  [4]         2         2        2   1.00
+  16    2   1     97                  [2]                  [2]         8         8        8   1.00
+  16    3   1     97               [2, 3]               [2, 3]        40        40       11   1.00
+  16    3   2     97                  [3]                  [3]         5         5        2   1.00
+  16    4   1     97            [2, 3, 4]            [2, 3, 4]       140       140       44   1.00
+  16    4   2     97               [3, 4]               [3, 4]        20        20        4   1.00
+  16    4   3     97                  [4]                  [4]         4         4        4   1.00
+  16    5   1     97         [2, 3, 4, 5]         [2, 3, 4, 5]       364       364       61   1.00
+  16    5   2     97            [3, 4, 5]            [3, 4, 5]        56        56        4   1.00
+  16    5   3     97               [4, 5]                  [4]         7         7        3   1.00
+  16    5   4     97                  [5]                   []         3         1        1   3.00  <<<
+  16    6   1     97      [2, 3, 4, 5, 6]      [2, 3, 4, 5, 6]       728       728      136   1.00
+  16    6   2     97         [3, 4, 5, 6]         [3, 4, 5, 6]       112       112        5   1.00
+  16    6   3     97            [4, 5, 6]                  [4]        16        16        3   1.00
+  16    6   4     97               [5, 6]                   []         4         1        1   4.00  <<<
+  16    7   1     97   [2, 3, 4, 5, 6, 7]   [2, 3, 4, 5, 6, 7]      1144      1144      144   1.00
+  16    7   2     97      [3, 4, 5, 6, 7]      [3, 4, 5, 6, 7]       156       156        6   1.00
+  16    7   3     97         [4, 5, 6, 7]                  [4]        22        15        3   1.47  <<<
+  16    7   4     97            [5, 6, 7]                   []         4         1        1   4.00  <<<
+  16    8   1     97 [2, 3, 4, 5, 6, 7, 8] [2, 3, 4, 5, 6, 7, 8]      1430      1430      198   1.00
+  16    8   2     97   [3, 4, 5, 6, 7, 8]   [3, 4, 5, 6, 7, 8]       150       150        8   1.00
+  16    8   3     97      [4, 5, 6, 7, 8]               [4, 8]        30        30        6   1.00
+  16    8   4     97         [5, 6, 7, 8]                  [8]         5         2        2   2.50  <<<
+  32    2   1   1153                  [2]                  [2]        16        16       16   1.00
+  32    3   1   1153               [2, 3]               [2, 3]       165       165       19   1.00
+  32    3   2   1153                  [3]                   []        10         1        1  10.00  <<<
+  32    4   1   1153            [2, 3, 4]            [2, 3, 4]      1240      1240      152   1.00
+  32    4   2   1153               [3, 4]                  [4]        82         8        8  10.25  <<<
+  32    4   3   1153                  [4]                  [4]         8         8        8   1.00
+  32    5   1   1153         [2, 3, 4, 5]         [2, 3, 4, 5]      7192      7192      285   1.00
+  32    5   2   1153            [3, 4, 5]               [4, 5]       496        49        7  10.12  <<<
+  32    5   3   1153               [4, 5]                  [4]        49        24        7   2.04  <<<
+  32    5   4   1153                  [5]                   []         6         1        1   6.00  <<<
+  32    6   1   1153      [2, 3, 4, 5, 6]      [2, 3, 4, 5, 6]     33562     33562     1456   1.00
+  32    6   2   1153         [3, 4, 5, 6]            [4, 5, 6]      2397       248       11   9.67  <<<
+  32    6   3   1153            [4, 5, 6]               [4, 6]       248        92        7   2.70  <<<
+  32    6   4   1153               [5, 6]                   []        33         1        1  33.00  <<<
+  32    7   1   1153   [2, 3, 4, 5, 6, 7]   [2, 3, 4, 5, 6, 7]    129456    129456     3433   1.00
+  32    7   2   1153      [3, 4, 5, 6, 7]         [4, 5, 6, 7]      9589      1027       17   9.34  <<<
+  32    7   3   1153         [4, 5, 6, 7]            [4, 6, 7]      1027       378        7   2.72  <<<
+  32    7   4   1153            [5, 6, 7]                   []       141         1        1 141.00  <<<
+  32    8   1   1153 [2, 3, 4, 5, 6, 7, 8] [2, 3, 4, 5, 6, 7, 8]    420732    420732    11548   1.00
+  32    8   2   1153   [3, 4, 5, 6, 7, 8]      [4, 5, 6, 7, 8]     32364      3596       60   9.00  <<<
+  32    8   3   1153      [4, 5, 6, 7, 8]         [4, 6, 7, 8]      3596      1271       28   2.83  <<<
+  32    8   4   1153         [5, 6, 7, 8]                 [8]?       442         4        4 110.50  <<<
+
+  cells: 50   arithmetic restriction strictly improves: 22
+  cells where the arithmetic KILLED at least one relation: 26
+    n=8 m=3 w=1: [2, 3] -> [2]   9 -> 7   truth 3
+    n=8 m=3 w=2: [3] -> []   2 -> 1   truth 1
+    n=8 m=4 w=1: [2, 3, 4] -> [2, 4]   14 -> 14   truth 6
+    n=8 m=4 w=2: [3, 4] -> [4]   3 -> 2   truth 2
+    n=16 m=5 w=3: [4, 5] -> [4]   7 -> 7   truth 3
+    n=16 m=5 w=4: [5] -> []   3 -> 1   truth 1
+    n=16 m=6 w=3: [4, 5, 6] -> [4]   16 -> 16   truth 3
+    n=16 m=6 w=4: [5, 6] -> []   4 -> 1   truth 1
+    n=16 m=7 w=3: [4, 5, 6, 7] -> [4]   22 -> 15   truth 3
+    n=16 m=7 w=4: [5, 6, 7] -> []   4 -> 1   truth 1
+    n=16 m=8 w=3: [4, 5, 6, 7, 8] -> [4, 8]   30 -> 30   truth 6
+    n=16 m=8 w=4: [5, 6, 7, 8] -> [8]   5 -> 2   truth 2
+    n=32 m=3 w=2: [3] -> []   10 -> 1   truth 1
+    n=32 m=4 w=2: [3, 4] -> [4]   82 -> 8   truth 8
+    n=32 m=5 w=2: [3, 4, 5] -> [4, 5]   496 -> 49   truth 7
+    n=32 m=5 w=3: [4, 5] -> [4]   49 -> 24   truth 7
+    n=32 m=5 w=4: [5] -> []   6 -> 1   truth 1
+    n=32 m=6 w=2: [3, 4, 5, 6] -> [4, 5, 6]   2397 -> 248   truth 11
+    n=32 m=6 w=3: [4, 5, 6] -> [4, 6]   248 -> 92   truth 7
+    n=32 m=6 w=4: [5, 6] -> []   33 -> 1   truth 1
+
+wrote arithmetic_restricted_lp.json
