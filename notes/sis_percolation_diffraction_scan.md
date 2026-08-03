@@ -91,6 +91,64 @@ Scanner's own flag: unintentional omission. Follow-up dispatched.
   fetched: arXiv:1606.08831, "A short guide to pure point diffraction
   in cut-and-project sets" (follow-up dispatched).
 
+## Follow-up round (same day, transcribed from text delivery)
+
+### 2'. SDitH / MPC-in-the-head — CONFIRMED ABSENT from Wikipedia
+
+"MPC-in-the-head" page: HTTP 404, does not exist. "Post-quantum
+cryptography" page searched for MPC-in-the-head, Ishai, Kushilevitz,
+Ostrovsky, Sahai, SDitH, Syndrome Decoding in the Head: zero matches —
+the page covers only the six approach categories. Every sub-item
+(relation, field size, transform attribution, structured parity
+checks) is Wikipedia-absent. Non-Wikipedia sources (sdith.org, NIST
+PQC submission page) are the next target — dispatched.
+
+### 4'. Dual Hahn lower parameter — Wikipedia genuinely renders "a−b+a"
+
+Re-fetched, read character-by-character across two independent
+fetches: the page literally displays ₃F₂(−n, a−s, a+s+1; a−b+a,
+a+c+1; 1). Whether this is a Wikipedia typo for "a−b+1" (expected by
+analogy with the prefactor (a−b+1)_n) or an intentional form (= 2a−b)
+is UNRESOLVED — requires a primary reference (Koekoek–Lesky–
+Swarttouw / DLMF §18.25), dispatched. The literal transcription is
+reported faithfully, not silently corrected.
+
+### 6'. arXiv:1606.08831 (Richard–Strungaru) — item 6 CLOSED, primary
+
+Method: raw curl of abs page + curl'd PDF through pdftotext; quotes
+verified against extracted text.
+- Bibliographic: "A short guide to pure point diffraction in
+  cut-and-project sets," Richard & Strungaru, J. Phys. A 50:15 (2017).
+- THE BAAKE–GRIMM ATTRIBUTION, exact: "It has been argued from the
+  beginning that the diffraction of a cut-and-project set should be
+  deducible from that of the underlying lattice. However a
+  corresponding proof appeared only in 2013 by Baake and Grimm [4]
+  for Euclidean superspace." Ref [4] glossed as "a very useful
+  compendium … on mathematics of aperiodic order" (the monograph).
+- MODEL-SET THEOREM DATED: pure-point diffractivity of cut-and-project
+  sets proved by Schlottmann 2000 ("in fact for a more general
+  setting than Euclidean space"); regular model set defined exactly
+  (Definition 5.2: relatively compact measurable window W, nonempty
+  interior, θ_H(∂W) = 0, ⋏(W) = π_G(L ∩ (G×W))).
+- BOCHNER'S ROLE, formal (Theorem B.3): positive definite continuous
+  φ ⟺ unique positive finite measure σ_φ with φ(x) = ∫χ(x)dσ_φ(χ) —
+  the engine turning autocorrelation into a unique diffraction
+  measure.
+- TRICHOTOMY BY NAME: CONFIRMED ABSENT in this paper (grepped
+  "absolutely continuous," "singular continuous," "Lebesgue
+  decomposition," "trichotomy" — zero matches). Operational
+  pure-point characterization present instead: the normalized
+  infinite-volume limit is "a discontinuous limiting function
+  vanishing almost everywhere, up to some countable set of Bragg
+  peak positions." Route any trichotomy-by-name citation to the
+  Baake–Grimm monograph, not this paper.
+- BONUS, bridges to banked material: the paper identifies its
+  autocorrelation ω∗ω̃ with THE PATTERSON FUNCTION by name ("is also
+  called the Patterson function [19]") — a primary-sourced bridge
+  between the aperiodic-diffraction literature and the banked
+  Patterson/homometric material (R103.4, R113's stress-tensor
+  corrections).
+
 ## Flags
 
 - Strongest sourced: the Vandermonde CONFIRMED ABSENT (a decisive
