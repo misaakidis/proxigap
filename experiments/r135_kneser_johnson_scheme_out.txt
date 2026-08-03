@@ -96,3 +96,48 @@
     n= 16 t=  8: |Q-vacuum| =    70 = C(8,4) =    70   fold image = ALL (4)-subsets of Z/8: True  (injective: True)
     n= 16 t=  6: |Q-vacuum| =    56 = C(8,3) =    56   fold image = ALL (3)-subsets of Z/8: True  (injective: True)
     n= 16 t=  4: |Q-vacuum| =    28 = C(8,2) =    28   fold image = ALL (2)-subsets of Z/8: True  (injective: True)
+    n= 32 t= 12: |Q-vacuum| =  8008 = C(16,6) =  8008   fold image = ALL (6)-subsets of Z/16: True  (injective: True)
+  => ONE STRUCTURE, TWO SCHEMES, AND THE FOLD IS THE MAP.  J(n,t) holds
+     the pair space and the Delsarte machinery; J(n/2,t/2) holds the
+     vacuum manifold; and the fold carries the second out of the first.
+     THE TWO ARE NOT ONE SCHEME -- they are two members of one family,
+     related by the corpus's own central operator.
+
+==============================================================================
+5. THE BORSUK-ULAM PRECONDITION TEST -- AND THE ONE HYPOTHESIS WE VIOLATE
+==============================================================================
+  Lovasz's proof needs: a SPHERE S^d, CONTINUOUS maps, and the FREE
+  antipodal Z/2 action x -> -x.  Our antipode is sigma: translation by
+  n/2 on Z/n, acting on t-subsets by M -> M + n/2.  Finite, no topology,
+  no continuity -- and, decisively, NOT FREE:
+    n=  8 t=  4: sigma-FIXED t-subsets =     6  = C(n/2,t/2) =     6  (True)  free action: False
+    n= 16 t=  8: sigma-FIXED t-subsets =    70  = C(n/2,t/2) =    70  (True)  free action: False
+    n= 16 t=  6: sigma-FIXED t-subsets =    56  = C(n/2,t/2) =    56  (True)  free action: False
+    n= 16 t=  4: sigma-FIXED t-subsets =    28  = C(n/2,t/2) =    28  (True)  free action: False
+    n= 16 t=  5: sigma-FIXED t-subsets =     0  = C(n/2,t/2) =     0  (True)  free action: True
+    n= 32 t= 12: sigma-FIXED t-subsets =  8008  = C(n/2,t/2) =  8008  (True)  free action: False
+  THE FIXED SET OF OUR ANTIPODE IS EXACTLY THE Q-VACUUM (R132), of size
+  C(n/2, t/2) -- so the single hypothesis Borsuk-Ulam most needs, FREENESS,
+  is the one the crystal most conspicuously violates, and the violation is
+  a BANKED OBJECT.  At the prize t = 520192 is even, so the fixed set has
+  C(2^19, 260096) elements, about 2^524255.  The action is maximally
+  non-free.  THE TOPOLOGICAL PROOF DOES NOT TRANSPORT; ONLY THE NUMBER DOES.
+
+==============================================================================
+6. SCOPING: THE LEVERAGE TEST NEEDS ONLY THE ELEMENTARY HALF OF LOVASZ
+==============================================================================
+  chi <= n-2t+2 is an EXPLICIT COLOURING and needs no topology:
+    colour A by  c(A) = min( min(A), n-2t+2 ).
+    If c(A) = c(B) = j < n-2t+2 then min A = min B = j, so j in A cap B.
+    If c(A) = c(B) = r := n-2t+2 then A, B are contained in {r,...,n},
+    which has n-r+1 = 2t-1 < 2t elements, so A and B must meet.
+  Either way no colour class contains a disjoint pair.  VERIFIED:
+    n=  8 t= 3: chi_upper =   4, classes used =   4, disjoint pairs inside a class = 0
+    n= 10 t= 4: chi_upper =   4, classes used =   4, disjoint pairs inside a class = 0
+    n= 12 t= 4: chi_upper =   6, classes used =   6, disjoint pairs inside a class = 0
+    n= 14 t= 5: chi_upper =   6, classes used =   6, disjoint pairs inside a class = 0
+    n= 16 t= 6: chi_upper =   6, classes used =   6, disjoint pairs inside a class = 0
+  SO THE ROUND'S NEGATIVE (no leverage) DOES NOT REST ON THE UNSCANNED
+  LOVASZ THEOREM: it uses only the elementary upper bound.  Lovasz's
+  contribution is the matching LOWER bound -- the Borsuk-Ulam half -- and
+  that half is exactly the one whose transport is killed in section 5.

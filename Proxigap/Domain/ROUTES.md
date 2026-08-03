@@ -32043,3 +32043,289 @@ sequence approximating a class-2 constant in R133's trichotomy — and it carrie
 its own corollary, since the Pell numbers are attached to `√2` and not to `v`.
 
 ---
+
+## R135 (task #200, the Johnson-scheme round) — **the Kneser naming is CORRECTED rather than confirmed, and the correction is the round's payoff**: `K(n,t)` is the *single* relation `i = t` of `J(n,t)` and the equal-syndrome pair relation is a different subgraph (disjoint pairs measured at `0.13%`–`28%` of fibre pairs), while the corpus's *real* Kneser object is `K(n,a)` over the **PTE size**, which it has been computing in since `MILE.PTE.CENSUS`. `χ = 8194 = 2q+2` verifies and is the banked identity in graph clothing; the one candidate leverage route is **tested and loses at 0 of 50 cells**; and Borsuk–Ulam fails on a sharper hypothesis than topology — **our `ℤ/2` is not free, and its fixed set is exactly the banked vacuum** (2026-08-03)
+
+*Adjudicates `notes/lit_dark_kneser_directions.md` (`870c079`). **AUDIT-199 is the previous round and
+is incorporated, not re-derived** — its constant-weight-code fact (`|M \ M'| ≥ w+1`) is what locates
+the pair relation inside the scheme, and its totals/split verdict on the Delsarte LP is carried
+forward unchanged. Verification in `experiments/r135_kneser_johnson_scheme.py`: exhaustive fibre
+censuses at five cells, exact-rational Johnson-scheme eigenvalues, LP comparisons over the 50 audited
+cells. **Lovász's theorem and CPT dark states are OWN-KNOWLEDGE — unscanned, flagged throughout, and
+deliberately made non-load-bearing (§6).** Phenomena-first.*
+
+### R135.0 Verdicts
+
+```text
+   ITEM 1  THE KNESER IDENTIFICATION IS NOT CORRECT AS STATED, AND THE PRECONDITION TEST FINDS IT
+   [CORR]   IN ONE LINE.  K(n,t) has vertices the t-subsets and edges the DISJOINT pairs -- i.e.
+   [MEAS]   |M \ M'| = t exactly, which is THE SINGLE RELATION i = t, the extreme relation, of the
+            Johnson scheme J(n,t).  But the harith pair relation is EQUAL SYNDROME, and AUDIT-199
+            established that fibre members satisfy |M \ M'| >= w+1, so the pair relation is
+            supported on the WHOLE INTERVAL [w+1, min(t, n-t)].  MEASURED EXHAUSTIVELY: at
+            (n,t,w,p) = (16,4,2,97) the disjoint pairs are 62 of 222 = 27.9%; at (16,6,2,97),
+            24 of 4688 = 0.51%; at (16,8,3,97), 3 of 423 = 0.71%; at (16,8,2,193), 3 of 2391 =
+            0.13%; at (12,4,2,97), 3 of 39 = 7.7%.  THE FIBRE PAIRS ARE OVERWHELMINGLY NOT
+            KNESER EDGES.  So "the harith pair space IS the edge set of K(n,t)" is false; the
+            Kneser graph is one relation of the scheme the pair space lives in
+   ITEM 1b AND THE CORRECTED VERSION IS THE ROUND'S PAYOFF, BECAUSE IT IS THE CORPUS'S OWN OBJECT
+   [CONF]   WEARING A STANDARD NAME.  MILE.PTE: two distinct m-subsets share a syndrome IFF
+   [SHARP]  A = M \ M' and B = M' \ M are DISJOINT equal-size sets with p_r(A) = p_r(B).
+            MILE.PTE.RIGID: every colliding pair decomposes UNIQUELY as a disjoint PTE pair of
+            size a plus a common part.  SO THE CORPUS'S CANONICAL PAIR OBJECT IS THE DISJOINT
+            PTE PAIR, AND DISJOINT PAIRS OF a-SUBSETS ARE EXACTLY THE EDGES OF K(n,a) -- with a
+            THE SYMMETRIC-DIFFERENCE HALF, NOT THE WEIGHT t.  The right statement is therefore:
+            THE SYNDROME CONDITION CUTS A SUBGRAPH OUT OF THE KNESER FAMILY K(n,a),
+            a = w+1 .. floor(n/2), and MILE.PTE.CENSUS / MILE.NONBLOCK.SPORADIC / PTE.COSET.FAMILY
+            HAVE BEEN COMPUTING INSIDE KNESER GRAPHS FOR MANY ROUNDS WITHOUT THE NAME.  That is
+            exactly AUDIT-199's shape ("our packing bound IS the Johnson bound") a second time,
+            and it is a naming with a real referent rather than a resemblance
+   ITEM 2  THE LOVASZ NUMBER VERIFIES AND IS THE BANKED IDENTITY IN GRAPH CLOTHING.  At the prize
+   [CONF]   n = 2^20, t = 520192, q = 4096: n - 2t = 8192 = 2q EXACTLY (the rate-1/2 identity
+   [EXACT]  t = n/2 - q), so chi(K(n,t)) = n - 2t + 2 = 8194 = 2q + 2.  Arithmetic confirmed.
+            AND THE PLACEMENT IS IMMEDIATE: chi is a function of (n,t) ALONE -- no p, no
+            characters, no arithmetic anywhere -- so it is TOTAL-type BY CONSTRUCTION, provable
+            and blind.  It is a stronger instance than most, because a chromatic number is
+            exactly the sort of invariant that COULD have been sensitive (a colouring is a
+            partition of the configuration space) and is not.  Recorded as a totals instance,
+            with the anti-accumulation discipline noted: it is genuinely new to the corpus (a
+            graph invariant, not a re-read), unlike R132's, which was declined
+   ITEM 3  THE ONE CANDIDATE LEVERAGE ROUTE THE NAMING OFFERS -- TESTED, AND IT LOSES AT 0 OF 50
+   [KILL]   CELLS.  The route is real and worth stating: the colouring partitions the m-subsets
+   [MEAS]   into chi = n-2m+2 INTERSECTING classes, a fibre of size L meets one of them in
+            >= L/chi members, and such a sub-family is a constant-weight code with the EXTRA
+            constraint a_m = 0.  Hence Lambda_max <= chi(K(n,m)) * A(n, 2(w+1), m ; a_m = 0),
+            a genuine composition of the Kneser naming with AUDIT-199's Delsarte machinery.
+            RUN OVER THE 50 AUDITED CELLS WITH 2m <= n: THE KNESER-COLOURING BOUND BEATS PLAIN
+            DELSARTE AT ZERO OF THEM.  Ratio (Kneser / plain): min 1.00, median 3.92, max 20.63.
+            THE REASON IS STRUCTURAL AND SCALES THE WRONG WAY: the colouring costs a factor chi
+            and buys ONE relation, and at the prize that trade is 8194 against forbidding
+            relation t alone out of the t - w relations present.  THE NAMING HAS NO LEVERAGE,
+            and this is a MEASURED negative rather than an asserted one
+   ITEM 4  BORSUK-ULAM DOES NOT TRANSPORT -- AND THE REASON IS SHARPER THAN "NO TOPOLOGY", WHICH
+   [KILL]   IS THE ROUND'S BEST LINE.  The precondition test first: Lovasz's proof needs a SPHERE,
+   [EXACT]  CONTINUOUS maps, and a FREE antipodal Z/2 action.  The first two are banked-absent
+            (R91 no angle, R110 no scales to oscillate at, R117 no Riemannian manifold), which
+            already kills it.  BUT THE THIRD IS THE INTERESTING ONE.  Our antipode is sigma:
+            translation by n/2, acting on t-subsets by M -> M + n/2, AND ITS FIXED SET IS EXACTLY
+            THE Q-VACUUM OF R132, of size C(n/2, t/2) -- verified at n = 8, 16, 32 (6, 70, 56, 28,
+            8008, all matching C(n/2,t/2) exactly).  THE ACTION IS FREE IFF t IS ODD (measured:
+            n=16, t=5 gives 0 fixed points, the only free cell in the list), AND THE PRIZE HAS
+            t = 520192 EVEN, with about 2^524255 fixed configurations.  SO THE ONE HYPOTHESIS
+            BORSUK-ULAM MOST NEEDS IS THE ONE THE CRYSTAL MOST CONSPICUOUSLY VIOLATES, AND THE
+            VIOLATION IS A BANKED OBJECT.  The antipodal "rhyme" is a word-match: Lovasz's Z/2
+            acts on an AUXILIARY topological space built from the graph, ours acts on the DOMAIN,
+            no map is exhibited, and the sphere's dimension n-2t is the same number as chi - 2 BY
+            CONSTRUCTION WITHIN ONE PROOF -- one occurrence, not two independent ones.  Same
+            shape as R81's caught chi-pun and R120's category error.  THE NUMBER TRANSPORTS; THE
+            PROOF DOES NOT
+   ITEM 5  THE SCHEME PLACEMENT, WITH A PRECISION THE NOTE MISSED: THEY ARE TWO SCHEMES, NOT ONE
+   [THM]    -- AND THE FOLD IS THE MAP BETWEEN THEM.  J(n,t) holds the pair space, the Kneser
+   [EXACT]  relation, the Eberlein eigenvalues and the whole Delsarte/Terwilliger apparatus.
+            J(n/2, t/2) holds R124's vacuum manifold.  THOSE ARE DIFFERENT SCHEMES, and the
+            unification is not "one structure" but "two members of one family related by the
+            corpus's own central operator".  PROVED AND VERIFIED: the fold restricted to the
+            Q-vacuum is a BIJECTION onto ALL (t/2)-subsets of Z/(n/2) -- i.e. onto the VERTEX SET
+            of J(n/2, t/2) -- checked at (n,t) = (8,4), (16,8), (16,6), (16,4), (32,12), with
+            image equal to the full set of (t/2)-subsets and injectivity holding at every cell.
+            SO R132's COUNT C(n/2,t/2) IS THE VERTEX COUNT OF R124's GRAPH, AND THE FOLD IS WHY.
+            That composes R124 + R132 + R128's B7 intertwining into one sentence, and it is the
+            placement chapter the brief asked for
+   ITEM 5b THE REST OF THE PLACEMENT, CARRIED FROM AUDIT-199 UNCHANGED AND NOT RE-DERIVED.
+   [CONF]   Eberlein eigenvalues verified there by exact Delsarte orthogonality at five schemes;
+            Delsarte LP duality sound, with 98/98 certificates reproduced and the corrected win
+            count 28; the LP INSTANTIATES the totals/split diagnostic (plain Delsarte is blind to
+            p, every gain is p-specific SPLIT input, exactness runs 0/13 -> 7/23 -> 11/14 across
+            the w/m buckets while the prize sits at w/m = 1/127); Terwilliger algebra = the
+            Schrijver level, whose LEVEL 1 IS PROVABLY NULL here, with certification rather than
+            the solver as the blocker at level 2.  ONE PLACEMENT CHAPTER, NOT A ROUTE, exactly as
+            the brief specifies
+   ITEM 6  DARK STATES: THE CRYSTAL-NATIVE ACCOUNT ALREADY EXISTS AND IS CRYSTALLOGRAPHIC, SO THE
+   [NATIVE] QM IMPORT SUPPLIES A NAME AND NOT CONTENT.  The phenomenon -- POPULATED YET INVISIBLE
+   [SIZE]   TO THE PROBE -- has a banked, machine-checked account: the Bragg factorization (#158,
+            DIFFRACTION.BRAGG.AND.POWDER.THM), whose crystallographic name is SYSTEMATIC ABSENCE,
+            and which the parallel session sourced verbatim as a CONFIRMED RENAMING (BCC F = 0
+            for h+k+l odd; FCC F = 0 for mixed parity IS "a full mu_d coset has p_j = 0 unless
+            d | j").  THE CPT DARK STATE IS THE SAME MECHANISM UNDER A THIRD NAME: destructive
+            interference of amplitudes at the probe frequency.  ACCEPTED AT PHENOMENON LEVEL,
+            with the mechanism shared EXACTLY and the OBJECT not: a CPT dark state is a quantum
+            SUPERPOSITION, ours is a classical POINT SET, and R122 banked that the fibres are not
+            wavefunctions and that every configuration here has uniform amplitude.  So the
+            honest form is MECHANISM SHARED, OBJECT DIFFERENT -- and R128's B3 refinement is what
+            makes even the mechanism half precise, since the band reads AMPLITUDES, so
+            band-darkness is amplitude-zero rather than intensity-zero.  OWN-KNOWLEDGE FLAG ON
+            CPT: unscanned, and nothing above rests on a quotation
+   ITEM 6b AND ONE PRECISION THAT MUST TRAVEL WITH IT, BECAUSE TWO ROUNDS ALREADY DEPEND ON IT:
+   [FENCE]  BAND-DARK IS NOT THE Q-VACUUM.  R114 banked that Q = 0 is only the BOTTOM RUNG -- the
+            Bragg step gives chat(m) = 0 unless 2^{k-j} | m, so H = {0, n/2} kills ONLY the odd
+            characters, and band-darkness (chat(m) = 0 for all m = 1..q) requires |H| >= d0(q) =
+            D.  That is exactly R132's TWO-VACUA disambiguation seen from the darkness side:
+            the Q-vacuum (|H| >= 2, count C(n/2,t/2)) STRICTLY CONTAINS the band-dark set
+            (|H| >= D), with equality iff D = 2 and D = 8192 at the prize.  SO "THE CRYSTAL IS
+            DARK ON THE BAND" REFERS TO THE SMALLER OBJECT, and item 4's Borsuk-Ulam fixed set is
+            the LARGER one.  Both are used above and they must not be conflated
+   ITEM 7  THE BLACK-HOLE PLACEMENT STAYS WHERE R127 PUT IT, AND THE MECHANISM SPLIT IS BANKED AS
+   [CONTRAST] A CONTRAST RATHER THAN AN IDENTIFICATION.  BLACK HOLES HIDE BY TRAPPING -- a horizon,
+            causal and geometric; THE CRYSTAL HIDES BY CANCELLATION -- amplitudes sum to zero and
+            nothing is trapped, the information simply not coupling to the probe.  The honest
+            contact remains R127/R63's hiding dictionary (a sporadic pair = two band-dark
+            configurations sharing all band data; MOUTHS = Lambda_max - 1), and it is
+            PHENOMENON-LEVEL ONLY.  NO DARKNESS IDENTIFICATION IS MADE, and R120's discipline
+            applies verbatim: we cannot rank inside a problem we cannot pose
+   FENCE   ATTRIBUTION AND SCOPE.  Lovasz's theorem and CPT dark states are OWN-KNOWLEDGE, with
+   [MAND]   no scan run, and both are flagged at every use.  CRITICALLY, THE ROUND'S NEGATIVE
+            DOES NOT DEPEND ON THE UNSCANNED THEOREM: item 3's leverage test needs only the
+            ELEMENTARY UPPER BOUND chi <= n-2t+2, which is the explicit colouring
+            c(A) = min(min A, n-2t+2) -- if two sets share a colour j < n-2t+2 they share the
+            element j, and if they share the top colour they both live in a set of size 2t-1 and
+            must meet.  VERIFIED with zero disjoint pairs inside a colour class at five cells.
+            Lovasz's contribution is the matching LOWER bound, i.e. precisely the Borsuk-Ulam
+            half whose transport item 4 kills.  NO ROUTE CLAIM ANYWHERE; the chi = 2q+2 identity
+            is THEOREM-backed rather than a list membership, so R134's null-model discipline does
+            not apply to it -- but the OVERFIT would have entered at the Borsuk-Ulam content
+            question, which is where it was cut
+   BIT-GAIN      0.0000
+```
+
+### R135.1 The finding, and its fences
+
+**The Kneser identification is corrected rather than confirmed, and the correction is worth more than
+the original claim.** `K(n,t)` is the *disjointness* graph — the single extreme relation `i = t` of the
+Johnson scheme `J(n,t)` — while the `harith` pair relation is *equal syndrome*, which AUDIT-199 places
+on the whole interval `[w+1, min(t, n−t)]`. Measured exhaustively, fibre pairs are overwhelmingly **not**
+Kneser edges: `27.9%` disjoint at `(16,4,2,97)`, but `0.51%`, `0.71%` and `0.13%` at the larger cells.
+What *is* correct is better, because it is the corpus's own object under a standard name: `MILE.PTE`
+says two subsets collide iff their difference sets form a **disjoint** PTE pair, `MILE.PTE.RIGID` says
+every collision decomposes uniquely into such a pair plus a common part — and disjoint pairs of
+`a`-subsets are exactly the edges of `K(n, a)`, with `a` the **symmetric-difference half, not the
+weight**. So the syndrome condition cuts a subgraph out of the Kneser family `K(n,a)`, and
+`MILE.PTE.CENSUS`, `MILE.NONBLOCK.SPORADIC` and `PTE.COSET.FAMILY` have been computing inside Kneser
+graphs for many rounds without the name — the same shape AUDIT-199 found one round ago when the
+corpus's "packing bound" turned out to *be* the Johnson bound.
+
+**The Lovász number verifies and is the banked identity in graph clothing.** `n − 2t = 8192 = 2q`
+exactly at the prize, so `χ = n − 2t + 2 = 8194 = 2q + 2`. Its placement is immediate and is the point:
+`χ` is a function of `(n,t)` alone — **no `p`, no characters, no arithmetic** — so it is TOTAL-type by
+construction, and a strong instance, because a chromatic number is exactly the kind of invariant that
+*could* have been sensitive (a colouring is a partition of the configuration space) and is not.
+
+**The one leverage route the naming offers is real, is tested, and loses everywhere.** The colouring
+partitions the `m`-subsets into `χ` **intersecting** classes; a fibre of size `L` meets one in `≥ L/χ`
+members; that sub-family is a constant-weight code with the extra constraint `a_m = 0`; hence
+`Λ_max ≤ χ(K(n,m)) · A(n, 2(w+1), m ; a_m = 0)` — a genuine composition of the Kneser naming with
+AUDIT-199's Delsarte machinery. Run over the 50 audited cells: **it beats plain Delsarte at zero of
+them**, ratio median `3.92` and max `20.63`. The reason is structural and scales the wrong way — the
+colouring costs a factor `χ` and buys **one** relation, and at the prize that trade is `8194` against
+forbidding relation `t` alone out of `t − w` relations. A measured negative, not an asserted one.
+
+**Borsuk–Ulam does not transport, and the reason is sharper than "no topology".** The sphere and the
+continuity are banked-absent and that already ends it; but the third hypothesis is the interesting one.
+Our antipode is `σ`, translation by `n/2`, acting on `t`-subsets by `M ↦ M + n/2` — and **its fixed set
+is exactly R132's `Q`-vacuum**, of size `C(n/2, t/2)`, verified at every tested cell. The action is
+**free iff `t` is odd** (measured: `n = 16, t = 5` is the one free cell), and the prize has `t` even
+with roughly `2^524255` fixed configurations. So the single hypothesis Borsuk–Ulam most needs is the
+one the crystal most conspicuously violates, **and the violation is a banked object**. The antipodal
+"rhyme" is a word-match: Lovász's `ℤ/2` acts on an auxiliary topological space built *from* the graph,
+ours acts on the domain, no map is exhibited, and the sphere's dimension `n − 2t` is the same number as
+`χ − 2` **by construction inside one proof** — one occurrence, not two independent ones. The number
+transports; the proof does not.
+
+**The scheme placement gets a precision the note missed, and it is the round's positive.** These are
+**two** schemes, not one: `J(n,t)` holds the pair space, the Kneser relation, the Eberlein eigenvalues
+and the entire Delsarte/Terwilliger apparatus, while `J(n/2, t/2)` holds R124's vacuum manifold. The
+unification is not "one structure" but *two members of one family related by the corpus's own central
+operator* — and that is proved: **the fold restricted to the `Q`-vacuum is a bijection onto all
+`(t/2)`-subsets of `ℤ/(n/2)`, i.e. onto the vertex set of `J(n/2, t/2)`**, verified at five cells with
+image equal to the full subset family and injectivity everywhere. So R132's count `C(n/2, t/2)` *is*
+the vertex count of R124's graph, and the fold is why — one sentence composing R124, R132 and R128's
+B7 intertwining. The rest of the chapter is carried from AUDIT-199 unchanged: eigenvalues verified,
+duality sound with `98/98` certificates and the corrected win count `28`, the LP instantiating the
+totals/split diagnostic, and Terwilliger = the Schrijver level with level 1 provably null.
+
+**Dark states get a name, not content, and the sizing is the honest part.** The phenomenon — *populated
+yet invisible to the probe* — already has a banked, machine-checked, crystallographic account: the
+Bragg factorization (`#158`), whose classical name is **systematic absence**, sourced verbatim by the
+parallel session as a confirmed renaming. CPT dark states are the same mechanism under a third name.
+Accepted at phenomenon level with the mechanism shared **exactly** and the object **not** — a CPT dark
+state is a quantum superposition, ours is a classical point set, and R122 banked that the fibres are
+not wavefunctions and that every configuration carries uniform amplitude. R128's B3 is what makes even
+the mechanism half precise: the band reads *amplitudes*, so band-darkness is amplitude-zero rather than
+intensity-zero. And one precision must travel with all of it, because two rounds now depend on it:
+**band-dark is not the `Q`-vacuum.** R114 banked that `Q = 0` is only the bottom rung — `H = {0, n/2}`
+kills only the *odd* characters, and band-darkness needs `|H| ≥ d₀(q) = D` — which is exactly R132's
+two-vacua disambiguation seen from the darkness side, with `D = 8192` at the prize. The black-hole
+placement stays where R127 put it: **black holes hide by trapping, the crystal hides by cancellation**,
+banked as a *contrast* and never an identification.
+
+**Attribution.** Lovász's theorem and CPT dark states are own-knowledge, unscanned, flagged at every
+use — and, critically, **the round's negative does not depend on the unscanned theorem**: the leverage
+test needs only the elementary upper bound `χ ≤ n − 2t + 2`, which is the explicit colouring
+`c(A) = min(min A, n − 2t + 2)`, verified with zero disjoint pairs inside a colour class at five cells.
+Lovász's contribution is the matching *lower* bound — precisely the Borsuk–Ulam half whose transport is
+killed above.
+
+### R135.2 What changed
+
+```text
+   CORRECTED     "THE harith PAIR SPACE IS THE EDGE SET OF K(n,t)" IS FALSE.  K(n,t) is the
+   [MEAS]        single relation i = t of J(n,t); the equal-syndrome relation occupies
+                 [w+1, min(t,n-t)].  Disjoint pairs measured at 27.9% / 0.51% / 0.71% / 0.13% /
+                 7.7% of fibre pairs across five exhaustive censuses
+   BANKED        THE CORRECTED NAMING, WHICH IS BETTER: the corpus's canonical pair object is the
+   [SHARP]       DISJOINT PTE PAIR (MILE.PTE, MILE.PTE.RIGID), and disjoint pairs of a-subsets ARE
+                 the edges of K(n,a) with a the SYMMETRIC-DIFFERENCE HALF.  The corpus has been
+                 computing inside Kneser graphs since MILE.PTE.CENSUS without the name -- the
+                 same shape as AUDIT-199's Johnson-bound identification
+   CONFIRMED     chi(K(n,t)) = n - 2t + 2 = 8194 = 2q + 2 at the prize, exactly, and it is the
+   [TOTAL]       banked rate identity n - 2t = 2q plus 2.  TOTAL-type BY CONSTRUCTION (a function
+                 of (n,t) alone, no p anywhere) -- and a strong instance, since a chromatic
+                 number could have been sensitive and is not
+   KILLED        THE NAMING'S ONE LEVERAGE ROUTE, MEASURED: Lambda_max <= chi * A(n,2(w+1),m;
+   [0/50]        a_m = 0) beats plain Delsarte at ZERO of 50 audited cells; ratio min 1.00,
+                 median 3.92, max 20.63.  The colouring costs chi and buys ONE relation
+   KILLED        BORSUK-ULAM'S TRANSPORT, ON A SHARPER HYPOTHESIS THAN TOPOLOGY: our Z/2 IS NOT
+   [EXACT]       FREE, and its fixed set is EXACTLY R132's Q-vacuum, C(n/2,t/2) (verified at five
+                 cells).  Free iff t is ODD; the prize has t EVEN with about 2^524255 fixed
+                 points.  The antipodal rhyme is a word-match -- Lovasz's Z/2 acts on an
+                 auxiliary space built from the graph, ours on the domain, no map exhibited, and
+                 n-2t = chi-2 is one occurrence inside one proof, not two
+   BANKED        THE FOLD IS THE MAP BETWEEN THE TWO SCHEMES.  J(n,t) holds the pair space and
+   [THM]         the Delsarte apparatus; J(n/2,t/2) holds R124's vacuum manifold; and the fold
+                 restricted to the Q-vacuum is a BIJECTION onto the vertex set of the second,
+                 verified at (8,4), (16,8), (16,6), (16,4), (32,12).  R132's C(n/2,t/2) IS that
+                 vertex count.  TWO SCHEMES, ONE FAMILY, THE FOLD BETWEEN THEM -- not one scheme
+   PHENOM        DARK STATES: CRYSTAL-NATIVE ACCOUNT ALREADY EXISTS AND IS CRYSTALLOGRAPHIC
+   [NATIVE]      (Bragg factorization #158 = SYSTEMATIC ABSENCE, machine-checked, and sourced by
+                 the parallel session as a confirmed renaming).  CPT supplies a THIRD NAME for
+                 the same mechanism: MECHANISM SHARED EXACTLY, OBJECT DIFFERENT (superposition vs
+                 classical point set; R122's fibres-are-not-wavefunctions).  Own-knowledge flag
+   FENCE         BAND-DARK IS NOT THE Q-VACUUM.  R114: Q = 0 is the BOTTOM RUNG; band-darkness
+   [PRECISION]   needs |H| >= d0(q) = D, and D = 8192 at the prize.  This is R132's two-vacua
+                 disambiguation from the darkness side, and item 4's fixed set is the LARGER
+                 object.  The two must never be conflated
+   CONTRAST      BLACK HOLES HIDE BY TRAPPING; THE CRYSTAL HIDES BY CANCELLATION.  Banked as a
+                 CONTRAST, not an identification; the BH contact stays R127/R63's hiding
+                 dictionary at phenomenon level, with R120's no-ranking discipline verbatim
+   SCOPE         THE ROUND'S NEGATIVE DOES NOT REST ON THE UNSCANNED LOVASZ THEOREM: the leverage
+   [ATTRIB]      test uses only the ELEMENTARY colouring chi <= n-2t+2, verified directly with
+                 zero disjoint pairs inside a colour class at five cells.  Lovasz's half is the
+                 LOWER bound -- the Borsuk-Ulam one, whose transport is killed
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The Kneser naming is **corrected rather than confirmed** — `K(n,t)`
+is the single extreme relation `i = t` of `J(n,t)` while the equal-syndrome pair relation spreads over
+`[w+1, min(t,n−t)]`, with disjoint pairs measured at under `1%` of fibre pairs at the larger cells — and
+the corrected version is worth more than the original, because the corpus's canonical pair object is the
+**disjoint PTE pair**, and those *are* the edges of `K(n,a)` over the symmetric-difference half, so
+`MILE.PTE.CENSUS` and its successors have been computing inside Kneser graphs for many rounds without
+the name, exactly as AUDIT-199 found for the Johnson bound. `χ = 8194 = 2q+2` verifies and is the banked
+rate identity in graph clothing, TOTAL-type by construction; the one leverage route the naming offers is
+**composed with AUDIT-199's LP, tested, and loses at 0 of 50 cells**; Borsuk–Ulam fails on a hypothesis
+sharper than topology, since **our `ℤ/2` is not free and its fixed set is exactly the banked
+`Q`-vacuum** (free only at odd `t`, and the prize is even with `~2^524255` fixed points); and the
+placement's real content is that these are **two** schemes joined by the fold, which restricted to the
+`Q`-vacuum is a verified bijection onto the vertex set of R124's `J(n/2, t/2)` — so R132's `C(n/2,t/2)`
+*is* that vertex count.
+
+---
