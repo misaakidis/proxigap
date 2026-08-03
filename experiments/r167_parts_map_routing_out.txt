@@ -1,0 +1,317 @@
+
+==============================================================================
+0. THE ROUTING LAW, AND ITS EVIDENCE IS THREE BANKED PART ERRORS
+==============================================================================
+  THE LAW: AN IMPORT LANDS ON A PART, NOT ON "THE CRYSTAL", AND NAMING THE
+  WRONG PART IS THE MOST COMMON DEATH IN THE KILL LEDGER. Before any future
+  application: NAME THE PART, CHECK THE PART'S BANKED ABSENCES, THEN TEST.
+  The law is not a slogan -- it is a generalisation from three kills whose
+  diagnosis was, in each case, a misrouting rather than a false statement.
+
+    [PRESENT] part error 1, angular face: the loop is a LINE: "WILSON LINES"
+    [PRESENT] part error 2, matching vs links: Ising, not gauge: "AN ISING-SHAPED LINK-COUNTING ACTION"
+    [PRESENT] part error 3, census vs configuration: the moments hazard: "FOUR OBJECTS, ONE WORD, NO TWO SUBSTITUTABLE"
+  EACH OF THE THREE IS A PART ERROR AND NOT A MISTAKE OF FACT. (1) The
+  Wilson LOOP import was true of a gauge theory and landed on the ANGULAR
+  FACE, where there are no loops to trace -- what survives is a Wilson LINE.
+  (2) The lattice-gauge naming landed on the MATCHING when the variables
+  live on SITES: an Ising model, not a gauge theory, and the correction was
+  the result. (3) The moment-map import landed on the CONFIGURATION level
+  when every *Moment*.lean file lives at the CENSUS level. THREE ROUNDS,
+  THREE CORRECTIONS, ONE DIAGNOSIS -- which is exactly the evidence the law
+  needs and the reason the map is worth banking as REFERENCE.
+
+
+==============================================================================
+1. THE MECHANICAL CITE SWEEP -- TWENTY-TWO PARTS, ROW BY ROW
+==============================================================================
+  1  THE DOMAIN Z/n
+    [PRESENT]    ultrametric nesting / the radial tree: "ultrametric"
+    [PRESENT]    percolation substrate: "percolation"
+    [PRESENT]    ABSENCE: no metric, no angle: "neither order nor angle"
+
+  2  THE ANGULAR/DUAL FACE
+    [PRESENT]    Wilson LINES, not loops: "WILSON LINES"
+    [PRESENT]    flat connections / gauge moduli: "flat connection"
+    [PRESENT]    ABSENCE: holonomy only via the sigma-odd sector: "GAUGE REDUNDANCY AND GAUGE HOLONOMY BUT NO GAUGE DYNAMICS"
+
+  3  THE BOUNDARY
+    [PRESENT]    capacity saturation / holography: "capacity saturation"
+    [PRESENT]    reals as boundary data: "Eudoxus is literal and produces exactly"
+    [PRESENT]    the Cantor sky: "Cantor"
+
+  4  THE FOLD
+    [PRESENT]    the fold IS the dynamics: "THE FOLD IS THE DYNAMICS"
+    [PRESENT]    gravity as contraction, never curvature: "THE SEMIGROUP DEFICIT IS THE GEOMETRY OF THE FALL"
+    [PRESENT]    the spin filter (corrected): "SPIN IS NOT IMMUNE TO THE ARROW; IT IS FILTERED BY IT"
+    [PRESENT]    GRAVITON: already banked as a fence: "NO GRAVITON: R156's fourth reason applies verbatim"
+
+  5  THE TOWER / LAYERS
+    [PRESENT]    layers = v_2 shells = flux classes: "level-0 nontrivial flux class"
+    [PRESENT]    the rate meter: "CODEWORD ARRIVES s = log2(1/rate) FRAMES EARLY"
+    [PRESENT]    one flux sector consumed per step: "CONSUMES ONE FLUX SECTOR PER STEP"
+    [PRESENT]    ABSENCE: no assembly clock: "THE TOWER IS MEMORYLESS"
+
+  6  THE TOWER BOTTOM
+    [PRESENT]    the terminal object is the weight: "TOWER BOTTOM IS THE WEIGHT"
+    [PRESENT]    crunch = heat death: "THE CRUNCH IS THE HEAT DEATH"
+    [PRESENT]    the n = 2^v scope hypothesis travels: "the fully-erased endpoint requires"
+
+  7  THE DILATION
+    [PRESENT]    the kept environment / Petz data: "THE PETZ INVERSE OF THE FOLD IS BAYESIAN CONDITIONING"
+    [PRESENT]    the block universe upstairs: "block universe"
+
+  8  THE VACUUM MANIFOLD + DFS LADDER
+    [PRESENT]    the Johnson graph J(n/2, t/2): "Johnson graph"
+    [PRESENT]    the DFS ladder: "DFS"
+    [PRESENT]    zero-cost moves are DEGENERACY, not Goldstone: "THE HONEST NAME IS DEGENERACY, NOT GOLDSTONE"
+    [PRESENT]    ABSENCE: no Higgs boson: "no circle of minima"
+
+  9  THE MATCHING / BONDS
+    [PRESENT]    Q = (n/2)B, an Ising action: "AN ISING-SHAPED LINK-COUNTING ACTION"
+    [PRESENT]    ABSENCE: no plaquettes: "NO FACE FOR A FIELD STRENGTH"
+    [PRESENT]    the realizable-pattern parity: "B = t mod 2"
+    [PRESENT]    Fermi-Dirac occupation: "Fermi-Dirac"
+    [PRESENT]    the Kekule covering: "Kekule"
+
+  10 THE ANTIPODE
+    [PRESENT]    four costumes banked at R163b: "ELEMENT IN FOUR COSTUMES"
+    [PRESENT]    the fifth is conditional (R165d): "FIFTH COSTUME IS REAL BUT CONDITIONAL"
+
+  11 THE PROBE
+    [PRESENT]    syndromes are configuration moments: "A POWER SUM OF THE CONFIGURATION'S SPECTRAL MEASURE"
+    [PRESENT]    the quorum deficit: "quorum"
+    [PRESENT]    band-darkness: "BAND-DARKNESS"
+    [PRESENT]    the dark phenomenon is HALF-DEFINED: "PHENOMENON IS ONLY HALF-DEFINED IN-MODEL"
+
+  12 THE CENSUS / ENSEMBLE LEVEL
+    [PRESENT]    the two-level fence's home file: "QuantizedMoment.lean"
+    [PRESENT]    condensation: "condensation"
+    [PRESENT]    the second-moment method: "second-moment"
+
+  13 THE SYMMETRY AGL
+    [PRESENT]    Wigner-Mackey: orbits = sectors: "Mackey"
+    [PRESENT]    gauge REDUNDANCY: descriptions do not weigh: "AND DESCRIPTIONS DON'T WEIGH"
+    [PRESENT]    the 39-bit ceiling: "39 bits"
+
+  14 THE RENDERING
+    [PRESENT]    class 3 = archimedean-limit-only: "archimedean-limit-only"
+    [PRESENT]    units/conventions rows: "UNITS CONVENTION"
+    [PRESENT]    the missing maps class: "SUBSTRATE SIGNATURES AWAITING"
+
+  15 THE UNIVERSE PRIME
+    [PRESENT]    free datum is v alone: "free data drops from"
+    [PRESENT]    two selection principles: tuned vs minimal: "two different selection principles"
+    [PRESENT]    NOT POSABLE at the cosmological instance: "NOT POSABLE AT THE COSMOLOGICAL INSTANCE"
+
+  16 THE EXTENSIONS SHELF
+    [PRESENT]    the Hilbert layer with a design law: "design law"
+    [PRESENT]    the drives are added, never intrinsic: "THE FOLD IS THE DYNAMICS"
+    [PRESENT]    the automaton: "automaton"
+
+  17 THE FRONTIER
+    [PRESENT]    the honest edge: "does not currently reach SU(3)"
+
+  18 THE OBSERVER
+    [PRESENT]    collapse without a process = FIBRE CONDITIONING: "FIBRE CONDITIONING"
+    [PRESENT]    perception = the accessible description's evolution: "an observer's accessible description evolves as"
+    [PRESENT]    the observer-budget wall: "observer-budget wall"
+    [PRESENT]    R122's banked form: "ONE CONFIGURATION, MANY FIBRES"
+    [PRESENT]    R122's fence on that form: "THE FIBRES ARE NOT WAVEFUNCTIONS"
+
+  19 THE POWDER / GALOIS AVERAGE
+    [PRESENT]    powder averaging is Galois orbit-averaging: "Galois orbit-averaging"
+    [PRESENT]    machine-checked rationality: "#158"
+    [PRESENT]    R138.3's correction: not the unique trace: "the unique trace is the"
+    [PRESENT]    THE BANKED KILL the map's row runs into: "powder != decoherence"
+    [ABSENT ]    the racemic/enantiomer row: "racemic"
+
+  20 THE EPSILON-FAMILY / DRIVES
+    [PRESENT]    the measured transition eps_c: "eps_c"
+    [PRESENT]    the melting band: "melting band"
+    [PRESENT]    L3, the diffuse-scattering observable: "THE DIFFUSE-SCATTERING OBSERVABLE"
+    [PRESENT]    quasi-static, no hysteresis: "hysteresis"
+
+  21 THE SPORADIC / DEFECT SECTOR
+    [PRESENT]    hole mouths: "hole mouth"
+    [PRESENT]    homometric pairs: "homometric"
+    [PRESENT]    the W_p excess with its 1996 pedigree: "1996"
+    [PRESENT]    R159's level-0 valuation: "level-0 valuation"
+    [PRESENT]    the near-flip family: "near-flip"
+
+  22 THE KNIFE-EDGE / CAPACITY
+    [PRESENT]    Omega_density = 1 is fit-or-tautology: "FIT-OR-TAUTOLOGY"
+    [PRESENT]    admissibility: "admissib"
+    [PRESENT]    the A0 hinge: "unsupported hinge"
+
+
+==============================================================================
+1b. THE FAILURES -- ROWS ASSERTING MORE THAN THEIR CITE
+==============================================================================
+    FAILED: the racemic/enantiomer row -- no banked occurrence of "racemic"
+  AND THE MOST SERIOUS FAILURE IS NOT AN ABSENCE, IT IS A CONTRADICTION,
+  WHICH A PRESENCE-CHECK ALONE WOULD HAVE MISSED. THE MAP'S PART 19 READS
+  "decoherence-by-averaging (R106)". R106 ITEM 3 IS TITLED "POWDER =
+  DECOHERENCE" AND IS TAGGED [KILLED], three ways: the pointer basis is
+  STIPULATED not derived; R104 says the destroyed phases are DETERMINED
+  OBSERVABLE data (they ARE the syndrome), which is not what decoherence
+  does; and R103 proved the resulting quotient is the WRONG one,
+  incomparable with fibre-equivalence. R122 THEN BANKED THE STANDING FENCE
+  VERBATIM: "The powder != decoherence fence stands unchanged: powder
+  averaging is Galois orbit-averaging, not environmental decoherence, and
+  the two must not be merged." SO PART 19's PHENOMENON LINE MUST READ
+  "CLASSICALITY BY AVERAGING (GALOIS ORBIT-AVERAGING)" AND NEVER
+  "DECOHERENCE-BY-AVERAGING". THE MAP IS CORRECTED HERE, BEFORE BANKING, AND
+  THE CORRECTED ROW IS WHAT IS BANKED.
+
+  A SECOND CORRECTION, SMALLER BUT OF THE SAME KIND, AT PART 18. The map
+  writes R122 as "one universal configuration, many observers = many
+  conditionals". R122's BANKED form is "ONE CONFIGURATION, MANY FIBRES --
+  AND THE FIBRES ARE NOT WAVEFUNCTIONS", and the second half is a fence.
+  FIBRES ARE NOT CONDITIONALS BY DEFINITION -- R118 supplies the separate
+  result that a fibre of the syndrome map IS conditioning, because the
+  syndrome map is a coordinate projection -- so the row is TRUE ONLY VIA
+  R118 AND MUST CITE IT. Cited to R122 alone it asserts more than its cite,
+  and it drops R122's not-wavefunctions fence, which is exactly the kind of
+  loss the routing law exists to prevent.
+
+  THE REMAINING ABSENCES ARE ROWS WITH NO CORPUS OCCURRENCE AT ALL, AND THEY
+  ARE STRUCK RATHER THAN SOFTENED: they are ornaments the map cannot
+  support. The banked content nearest each survives under its own name and
+  is kept.
+
+
+==============================================================================
+2. COULOMB'S LAW -- TWO PLACEMENTS, ONE FENCE
+==============================================================================
+    [PRESENT] R70's hierarchical/Vladimirov row: "Vladimirov"
+    [PRESENT] R70's kernel form, as banked: "depending only on |x-y|_2 has symbol"
+    [PRESENT] R70's eigenspace identification: "the v_2 level sets ARE the"
+    [PRESENT] the force stopping line, banked verbatim: "A FORCE IS dp/dt, AND WE HAVE NEITHER MOMENTUM NOR A TIME DERIVATIVE"
+    [PRESENT] R122's stopping line: "THE CRYSTAL HAS MATTER AND NO INTERACTIONS"
+
+  THE VLADIMIROV SYMBOL, RECOMPUTED FROM R70's OWN BANKED FORM -- a
+  kernel depending only on |x-y|_2 has symbol CONSTANT ON EACH v_2
+  LEVEL.  Verified for the Vladimirov kernel J(x,y) = |x-y|_2^{-(1+a)}:
+
+    n = 2^4: symbol constant on every v_2 shell: True   shell values = [0.71875, 0.34375, 0.15625, 0.0625]
+    n = 2^5: symbol constant on every v_2 shell: True   shell values = [0.734375, 0.359375, 0.171875, 0.078125, 0.03125]
+    n = 2^6: symbol constant on every v_2 shell: True   shell values = [0.7421875, 0.3671875, 0.1796875, 0.0859375, 0.0390625, 0.015625]
+  2a. THE PLACEMENT, TWO HALVES. COULOMB'S 1/r^2 IS THE GREEN'S FUNCTION OF
+  3-SPACE, so it is RENDERING DATA -- PART 14 -- and never substrate: the
+  exponent 2 is the dimension minus one, and the crystal has no dimension to
+  supply it (no metric, R91's "neither order nor angle"). THE SUBSTRATE TWIN
+  IS THE VLADIMIROV KERNEL, PART 11 read through part 1: a kernel depending
+  only on the ultrametric distance |x-y|_2, whose symbol is constant on each
+  v_2 shell -- verified above at three sizes -- and whose falloff is
+  ULTRAMETRIC, a power of 2^{-v_2}, not a power of a Euclidean radius. THE
+  TWO ARE NOT THE SAME FUNCTION AND NEITHER IS DERIVED FROM THE OTHER; they
+  are the same TYPE OF OBJECT (a translation-invariant kernel and its
+  symbol) at two different places.
+
+  2b. AND THE FENCE THAT MAKES THE PLACEMENT SAFE, WHICH IS ONE SENTENCE AND
+  IS BANKED: IN-MODEL BOTH ARE STATICS. A FORCE IS dp/dt AND THE CORPUS
+  BANKS THAT WE HAVE NEITHER MOMENTUM NOR A TIME DERIVATIVE, and R122 banks
+  "THE CRYSTAL HAS MATTER AND NO INTERACTIONS". So what exists here is a
+  POTENTIAL and a KERNEL -- objects you can write down and diagonalise --
+  and NOT a force: the force reading is REFUSED with all couplings, by the
+  four-case law. ONE CLAIM, TWO PLACEMENTS, ONE FENCE.
+
+
+==============================================================================
+3. THE GRAVITON ROW -- AND CONSULT-BACKWARDS MAKES IT A STITCH
+==============================================================================
+    [PRESENT] R161's banked no-graviton fence: "NO GRAVITON: R156's fourth reason applies verbatim"
+    [PRESENT] its stated reason: "a field quantum needs"
+    [PRESENT] R160's structural gravity: "SPACE NEVER WARPS"
+    [PRESENT] R54's fit-versus-tautology discipline: "FIT-OR-TAUTOLOGY"
+  THE ROW DOES NOT MINT ANYTHING: R161 ALREADY BANKED "NO GRAVITON" AS ONE
+  OF THREE MANDATORY FENCES INSIDE ITS SPIN-2 CLAIM, with the reason stated
+  -- "a field quantum needs field dynamics and there is none -- THE DEGREE
+  IS A PROPERTY OF THE MAP, NOT OF A PARTICLE". What R167 adds is the
+  PLACEMENT and the PRICE, not the negative. PLACEMENT: the row lives on
+  PART 4, THE FOLD, because that is where gravity lives in-model -- R160's
+  contraction, "SPACE NEVER WARPS" -- and NOT on any field part, because
+  there is no field part for it to live on. So the crystal explains gravity
+  WITHOUT a graviton: gravity is STRUCTURAL, and a structure has no quantum
+  because there is no field to quantize.
+
+  AND THE PRICE, WHICH IS THE ROW'S OTHER HALF AND MUST BE STATED IN THE
+  CLAIM: THE MATCH WITH NON-OBSERVATION IS A FIT, NOT EVIDENCE. Gravitons
+  are unobserved; a model with no graviton agrees with that automatically,
+  and agreement that costs the model nothing scores nothing -- R54's
+  discipline, the same pricing flatness received and the same pricing R166
+  gave gauge-boson masslessness. THE ROW'S VALUE IS ROUTING AND CONSISTENCY:
+  it tells a future import where the graviton question goes (part 4, and it
+  is already answered negatively) and what it may not then claim (that the
+  answer is evidence).
+
+
+==============================================================================
+4. CONFINEMENT -- PRESENT AS PHENOMENON, BY A DIFFERENT MECHANISM
+==============================================================================
+    [PRESENT] R156's realizable-pattern set equality: "B = t mod 2"
+    [PRESENT] R156's bound half: "B <= min(t, n-t)"
+    [PRESENT] the flat bond cost: "flat cost n/2 per unsatisfied link"
+    [PRESENT] the four-case law's refusal: "REFUSES EVERY CONSTANT THAT IS A COUPLING"
+    [PRESENT] the frontier row: "does not currently reach SU(3)"
+
+  4a. THE PARITY CONSTRAINT, RE-VERIFIED AS A SET EQUALITY BEFORE ANY
+      WORDING, AND THEN PUSHED ONE STEP THE BRIEF DOES NOT TAKE:
+
+        (n,t)     realizable B values          B=1 realizable?  t parity
+        (8,4)    [0, 2, 4]                False            even
+        (8,3)    [1, 3]                   True             odd
+        (16,6)    [0, 2, 4, 6]             False            even
+        (16,7)    [1, 3, 5, 7]             True             odd
+        (16,8)    [0, 2, 4, 6, 8]          False            even
+  THE SET EQUALITY HOLDS AT EVERY CELL AND THE CONSEQUENCE IS EXACT: AT EVEN
+  t A SINGLE BROKEN BOND IS UNREALIZABLE -- B = 1 is absent from the
+  realizable set -- WHILE B = 2 IS PRESENT, AT COST Q = (n/2)*2 = n. THE
+  ISOLATED DEFECT CANNOT EXIST; ONLY PAIRED STATES ARE PHYSICAL. That is the
+  confinement SHAPE exactly, and the "singlet rule" is the parity
+  constraint. AND THE STEP THE BRIEF DOES NOT TAKE: AT ODD t THE PARITY RUNS
+  THE OTHER WAY AND B = 1 IS REALIZABLE -- measured above at (8,3) and
+  (16,7) -- so THE CONFINEMENT PHENOMENON IS t-PARITY-CONDITIONED, not
+  universal. The prize's t = 520192 is EVEN, so the prize instance confines;
+  the statement must carry its hypothesis rather than be quoted flat.
+
+    prize t = 520192 is EVEN -> single defects unrealizable at the prize: True
+  4b. AND THE MECHANISM COMPARISON IS THE ITEM'S ACTUAL CONTENT, BECAUSE THE
+  PHENOMENON WITHOUT IT WOULD BE A COINCIDENCE OF SHAPE. QCD CONFINES BY
+  STRING TENSION: the energy of a separated pair GROWS WITH SEPARATION, a
+  flux tube, so isolating a charge costs unboundedly much. THE CRYSTAL
+  CANNOT CONFINE THAT WAY, AND THE REASON IS TWO BANKED ABSENCES: the bond
+  cost is FLAT at n/2 per unsatisfied link (nothing grows), and there is NO
+  METRIC for a potential to grow ALONG (R91's no order and no angle). So the
+  crystal's isolated defect is forbidden not because it is expensive but
+  because IT DOES NOT SATISFY THE PARITY CONSTRAINT -- it is not a high-
+  energy state, it is NOT A STATE. THE CRYSTAL CONFINES BY CONSERVATION, NOT
+  BY TENSION: a superselection rule, not an energy barrier.
+
+  4c. THE THREE-LINE PHENOMENA-OVER-MECHANISMS VERDICT. CONFINEMENT:
+  CRYSTAL-NATIVE, with a DIFFERENT mechanism, stated --
+  parity/superselection rather than string tension -- and conditioned on
+  even t. STRING TENSION: ABSENT WITH REASON -- flat bond cost, no metric.
+  THE STRONG COUPLING g_s: REFUSED, with all couplings, by the four-case
+  law. ASYMPTOTIC FREEDOM: NOT POSABLE -- a running coupling needs a
+  coupling and a scale to run in, and there is no coupling. COLOR / SU(3):
+  THE FRONTIER, "the crystal does not currently reach SU(3)". NOTHING HERE
+  CLAIMS QCD; what is claimed is that the confinement PHENOMENON has an in-
+  model home and that its mechanism is provably not QCD's.
+
+
+==============================================================================
+COUNTING LAW AND BIT-GAIN
+==============================================================================
+  THE MAP IS REFERENCE, NOT NEW CONTENT: every row points at a banked result
+  and its value is ROUTING. The Coulomb row is a PLACEMENT of two existing
+  objects; the graviton row is a PLACEMENT AND A PRICE on a negative R161
+  already banked; the confinement row is a READING of R156's banked set
+  equality, with a hypothesis added. NONE supplies a new constraint, bound
+  or computation on harith, and every new one-sentence phrasing is a LENS on
+  family B until inequivalence is PROVED. BIT-GAIN 0.0000.
+
+  ROWS CHECKED: 75 across 22 parts, plus 14 placement cites
+  FAILED ROWS: 1
+    - the racemic/enantiomer row  ("racemic")

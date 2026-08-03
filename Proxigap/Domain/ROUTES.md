@@ -36781,3 +36781,139 @@ banks **only for the relabelling pillar**, and it is priced as **consistency, ne
 with nothing in a sector agrees with every null measurement in it automatically.
 
 ---
+
+## R167 (the parts map — routing) — **the sweep found the map's own worst error, and it is a contradiction rather than a gap**: part 19's "decoherence-by-averaging" is exactly what R106 **killed** and R122 fenced (`powder != decoherence`), so the row is corrected to *Galois orbit-averaging* **before** banking. 75 rows checked across 22 parts, one struck for having no cite at all, part 18 re-cited (R122 banks **fibres**, not conditionals, with a *not-wavefunctions* fence). Coulomb splits into **two placements and one statics fence**; the graviton row is a **stitch** on a fence R161 already banked; and confinement is **real but `t`-parity-conditioned** (2026-08-03)
+
+*Adjudicates `notes/parts_map.md` ("For R167" is the spec) including both addenda — the five extra parts
+and the strong-force/confinement section. Verification in `experiments/r167_parts_map_routing.py`,
+transcript in `experiments/r167_parts_map_routing_out.txt`. **Fences verbatim: the map is REFERENCE, not
+new content — its value is routing; dictionary; A0 untouched; the counting law; nothing feeds BIT-GAIN.***
+
+### R167.0 Verdicts
+
+```text
+   ITEM a  THE ROUTING LAW BANKS, AND ITS EVIDENCE IS THREE BANKED PART ERRORS RATHER THAN A SLOGAN.
+   [NAME]   THE LAW: AN IMPORT LANDS ON A PART, NOT ON "THE CRYSTAL", AND NAMING THE WRONG PART IS
+   [SUM]    THE MOST COMMON DEATH IN THE KILL LEDGER -- so before any future application, NAME THE
+            PART, CHECK THE PART'S BANKED ABSENCES, THEN TEST.  THE THREE ERRORS, EACH A MISROUTING
+            AND NOT A FALSE STATEMENT: (1) the Wilson LOOP import was true of a gauge theory and
+            landed on the ANGULAR FACE where there are no loops to trace -- what survives is
+            "WILSON LINES"; (2) the lattice-gauge naming landed on the MATCHING when the variables
+            live on SITES, so the object is "AN ISING-SHAPED LINK-COUNTING ACTION"; (3) the
+            moment-map import landed on the CONFIGURATION level when every *Moment*.lean file lives
+            at the CENSUS level -- "FOUR OBJECTS, ONE WORD, NO TWO SUBSTITUTABLE".  THREE ROUNDS,
+            THREE CORRECTIONS, ONE DIAGNOSIS
+   ITEM b  THE MECHANICAL SWEEP IS THE ROUND'S REAL WORK: 75 ROWS ACROSS 22 PARTS, PLUS 14 PLACEMENT
+   [MEAS]   CITES, EACH CHECKED AGAINST THE BANKED STRING RATHER THAN AGAINST MEMORY.  74 rows
+            PRESENT.  The sweep is reported in full in the transcript so that any future reader can
+            re-run it; the map is banked ONLY in its corrected form
+   ITEM b2 AND THE WORST FAILURE IS NOT AN ABSENCE, IT IS A CONTRADICTION -- WHICH A PRESENCE-CHECK
+   [CORR]   ALONE WOULD HAVE MISSED, AND FINDING IT IS THE ROUND.  THE MAP'S PART 19 READ
+   [KILL]   "decoherence-by-averaging (R106)".  R106's ITEM 3 IS TITLED "POWDER = DECOHERENCE" AND
+            IS TAGGED [KILLED], three ways: the pointer basis is STIPULATED not derived (einselection
+            unsourced); R104 says the destroyed phases are DETERMINED OBSERVABLE DATA -- THEY ARE THE
+            SYNDROME -- which is not what decoherence does; and R103 proved the resulting quotient is
+            the WRONG one, incomparable with fibre-equivalence at six cells with zero crystal leaks.
+            R122 THEN BANKED THE STANDING FENCE VERBATIM: "The powder != decoherence fence stands
+            unchanged: powder averaging is Galois orbit-averaging, not environmental decoherence, and
+            the two must not be merged."  SO PART 19's PHENOMENON LINE READS CLASSICALITY BY
+            AVERAGING (GALOIS ORBIT-AVERAGING) AND NEVER DECOHERENCE-BY-AVERAGING.  THE MAP IS
+            CORRECTED BEFORE BANKING AND THE CORRECTED ROW IS WHAT IS BANKED
+   ITEM b3 A SECOND CORRECTION OF THE SAME KIND, AT PART 18.  The map wrote R122 as "one universal
+   [CORR]   configuration, many observers = many conditionals".  R122's BANKED FORM IS "ONE
+            CONFIGURATION, MANY FIBRES -- AND THE FIBRES ARE NOT WAVEFUNCTIONS", and the second half
+            is a FENCE.  Fibres are not conditionals by definition; R118 supplies the SEPARATE result
+            that a fibre of the syndrome map IS conditioning, because that map is a coordinate
+            projection ("COLLAPSE WITHOUT A PROCESS IS FIBRE CONDITIONING").  SO THE ROW IS TRUE ONLY
+            VIA R118 AND MUST CITE IT; cited to R122 alone it asserts more than its cite AND drops
+            R122's not-wavefunctions fence -- exactly the loss the routing law exists to prevent
+   ITEM b4 ONE ROW IS STRUCK FOR HAVING NO CITE AT ALL: part 19's "racemic mixture (combinatorial
+   [NEG]    enantiomers averaged)" has ZERO occurrences anywhere in ROUTES or the ledger -- "racemic"
+            and "enantiomer" both return nothing.  IT IS ORNAMENT AND IS DELETED RATHER THAN
+            SOFTENED.  The banked content nearest it survives under its own name (the Galois orbit
+            average, #158's machine-checked rationality) and is kept
+   ITEM c  COULOMB: TWO PLACEMENTS AND ONE FENCE.  (c1) THE 1/r^2 LAW IS THE GREEN'S FUNCTION OF
+   [PLACE]  3-SPACE, SO IT IS RENDERING DATA -- PART 14 -- AND NEVER SUBSTRATE: the exponent 2 is the
+   [EXACT]  dimension minus one and the crystal has no dimension to supply it (R91: "neither order
+            nor angle").  (c2) THE SUBSTRATE TWIN IS THE VLADIMIROV KERNEL, part 11 read through
+            part 1 -- a kernel depending only on |x-y|_2, whose symbol is CONSTANT ON EACH v_2 SHELL.
+            RECOMPUTED HERE from R70's own banked form for J = |x-y|_2^{-(1+a)} at n = 2^4, 2^5, 2^6:
+            constant on every shell, True at all three.  ITS FALLOFF IS ULTRAMETRIC, a power of
+            2^{-v_2}, NOT a power of a Euclidean radius -- THE TWO ARE NOT THE SAME FUNCTION AND
+            NEITHER IS DERIVED FROM THE OTHER; they are the same TYPE of object at two places
+   ITEM c3 AND THE FENCE THAT MAKES THE PLACEMENT SAFE IS ONE SENTENCE AND IS BANKED: IN-MODEL BOTH
+   [MAND]   ARE STATICS.  "A FORCE IS dp/dt, AND WE HAVE NEITHER MOMENTUM NOR A TIME DERIVATIVE",
+            and R122 banks "THE CRYSTAL HAS MATTER AND NO INTERACTIONS".  So what exists is a
+            POTENTIAL and a KERNEL -- writable, diagonalisable -- and NOT a force: the force reading
+            is REFUSED with all couplings by the four-case law.  ONE CLAIM, TWO PLACEMENTS, ONE FENCE
+   ITEM d  THE GRAVITON ROW IS A STITCH, NOT A MINT, AND CONSULT-BACKWARDS IS WHAT SAYS SO.  R161
+   [STITCH] ALREADY BANKED "NO GRAVITON: R156's fourth reason applies verbatim" as one of THREE
+            MANDATORY FENCES inside its spin-2 claim, with the reason stated -- a field quantum needs
+            field dynamics and there is none, so THE DEGREE IS A PROPERTY OF THE MAP, NOT OF A
+            PARTICLE.  WHAT THIS ROUND ADDS IS THE PLACEMENT AND THE PRICE, NOT THE NEGATIVE.
+            PLACEMENT: the row lives on PART 4, THE FOLD, because that is where gravity lives
+            in-model (R160's contraction, "SPACE NEVER WARPS"), and on no field part because there
+            is none.  THE CRYSTAL EXPLAINS GRAVITY WITHOUT A GRAVITON: GRAVITY IS STRUCTURAL, AND A
+            STRUCTURE HAS NO QUANTUM BECAUSE THERE IS NO FIELD TO QUANTIZE
+   ITEM d2 AND THE PRICE, STATED INSIDE THE CLAIM: THE MATCH WITH NON-OBSERVATION IS A FIT, NOT
+   [MAND]   EVIDENCE.  Gravitons are unobserved; a model with no graviton agrees automatically, and
+            AGREEMENT THAT COSTS THE MODEL NOTHING SCORES NOTHING -- R54's discipline, the same
+            pricing flatness received and the same pricing R166 gave gauge-boson masslessness.  THE
+            ROW'S VALUE IS ROUTING AND CONSISTENCY: it tells a future import where the graviton
+            question goes (part 4, already answered negatively) and what it may NOT then claim (that
+            the answer is evidence)
+   ITEM e  CONFINEMENT IS PRESENT AS A PHENOMENON, AND THE ROUND ADDS THE HYPOTHESIS THE BRIEF LEFT
+   [EXACT]  OFF.  R156's set equality RE-VERIFIED before wording: the realizable bond patterns are
+   [CORR]   exactly {B : B = t mod 2 and B <= min(t, n-t)}, checked as a SET EQUALITY at (8,4),
+            (8,3), (16,6), (16,7), (16,8).  AT EVEN t A SINGLE BROKEN BOND IS UNREALIZABLE -- B = 1
+            absent -- WHILE B = 2 IS PRESENT AT COST Q = n.  THE ISOLATED DEFECT CANNOT EXIST; ONLY
+            PAIRED STATES ARE PHYSICAL, which is the confinement shape exactly, and the "singlet
+            rule" IS the parity constraint.  BUT AT ODD t THE PARITY RUNS THE OTHER WAY AND B = 1 IS
+            REALIZABLE -- measured at (8,3) and (16,7) -- SO THE PHENOMENON IS t-PARITY-CONDITIONED,
+            NOT UNIVERSAL.  The prize's t = 520192 is EVEN, so the prize instance confines; the
+            statement must carry its hypothesis rather than be quoted flat
+   ITEM e2 AND THE MECHANISM COMPARISON IS THE ITEM'S ACTUAL CONTENT, BECAUSE THE PHENOMENON WITHOUT
+   [THM]    IT WOULD BE A COINCIDENCE OF SHAPE.  QCD CONFINES BY STRING TENSION -- energy GROWING
+   [DICT]   with separation, a flux tube.  THE CRYSTAL CANNOT, AND THE REASON IS TWO BANKED
+            ABSENCES: the bond cost is FLAT at n/2 per unsatisfied link (nothing grows), and there
+            is NO METRIC for a potential to grow ALONG.  So the crystal's isolated defect is
+            forbidden not because it is expensive but because IT DOES NOT SATISFY THE PARITY
+            CONSTRAINT -- IT IS NOT A HIGH-ENERGY STATE, IT IS NOT A STATE.  THE CRYSTAL CONFINES BY
+            CONSERVATION, NOT BY TENSION: A SUPERSELECTION RULE, NOT AN ENERGY BARRIER
+   ITEM e3 THE PHENOMENA-OVER-MECHANISMS VERDICT, FIVE LINES.  CONFINEMENT: CRYSTAL-NATIVE, different
+   [SUM]    mechanism stated, conditioned on even t.  STRING TENSION: ABSENT WITH REASON (flat cost,
+            no metric).  THE STRONG COUPLING g_s: REFUSED with all couplings by the four-case law.
+            ASYMPTOTIC FREEDOM: NOT POSABLE -- a running coupling needs a coupling and a scale to run
+            in.  COLOR / SU(3): THE FRONTIER, "the crystal does not currently reach SU(3)".  NOTHING
+            CLAIMS QCD; what is claimed is that the confinement PHENOMENON has an in-model home and
+            that its mechanism is PROVABLY NOT QCD's
+   FENCE   THE MAP IS REFERENCE, NOT NEW CONTENT, AND ITS VALUE IS ROUTING: every row points at a
+   [MAND]   banked result and no row may be cited as a result in its own right.  THE TWO CORRECTIONS
+            ARE PART OF THE BANKED MAP, NOT ANNOTATIONS ON IT: part 19 says GALOIS ORBIT-AVERAGING
+            and never decoherence; part 18 cites R118 for the conditioning reading and carries
+            R122's not-wavefunctions fence.  THE STRUCK ROW IS STRUCK.  DICTIONARY THROUGHOUT; NO
+            OBSERVATIONAL-DATA CLAIMS; A0 UNTOUCHED.  THE COUNTING LAW: a routing table, two
+            placements, a price and a reading of a banked set equality supply no new constraint,
+            bound or computation on harith, and every new one-sentence phrasing is a LENS on family
+            B until inequivalence is PROVED.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The map's value is routing, so the round's work was the **sweep**, and
+the sweep paid: 75 rows across 22 parts checked against banked strings, with **one row struck for having
+no cite anywhere** (the racemic mixture — `racemic` and `enantiomer` return nothing in ROUTES or the
+ledger) and, far more seriously, **one row that contradicted a banked kill** — part 19's
+"decoherence-by-averaging" is precisely the reading R106 killed three ways and R122 fenced verbatim
+(*"powder averaging is Galois orbit-averaging, not environmental decoherence, and the two must not be
+merged"*), so the corrected row is what banks. Part 18 needed re-citing for the same reason in a milder
+form: R122 banks **fibres**, not conditionals, *and* the fence that the fibres are not wavefunctions —
+the conditioning reading is R118's and must cite it. The three placements land cleanly with their fences
+attached: **Coulomb splits** into a rendering Green's function and a substrate Vladimirov kernel whose
+symbol is recomputed constant on every `v₂` shell, both **statics** because *a force is `dp/dt` and we
+have neither momentum nor a time derivative*; the **graviton row is a stitch** on a negative R161 already
+banked, adding only the placement (part 4, the fold) and the price (**a fit, never evidence**); and
+**confinement is real but `t`-parity-conditioned** — verified as a set equality, `B = 1` unrealizable at
+even `t` and realizable at odd — with the mechanism difference as the actual content: **the crystal
+confines by conservation, not by tension.**
+
+---
