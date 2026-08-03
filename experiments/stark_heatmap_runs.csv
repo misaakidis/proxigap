@@ -1,0 +1,7 @@
+field,modulus,variant,log_n,layers,touched_positions,verified,prove_ms,verify_ms
+babybear,2013265921,honest,16,14,0,true,161.263,5.764
+babybear,2013265921,corrupt,16,14,4096,false,156.507,0.044
+babybear,2013265921,coset,16,14,8192,false,156.023,0.047
+goldilocks,18446744069414584321,honest,16,14,0,true,185.710,5.555
+goldilocks,18446744069414584321,corrupt,16,14,4096,false,192.177,0.046
+goldilocks,18446744069414584321,coset,16,14,8192,false,191.413,0.047

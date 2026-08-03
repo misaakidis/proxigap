@@ -29,11 +29,17 @@ Everything is generic over a `Field` trait and runs over two fields:
 Fiat–Shamir transcript are all pure `std`. No `unsafe`.
 
 ```
-cargo test --workspace          # 22 unit tests + 2 doctests
+cargo test --workspace          # 46 unit tests + 2 doctests
 cargo clippy --workspace        # clean
 cargo run --release -p diamantane  --bin diamantane-demo
 cargo run --release -p crystalline --bin crystalline-demo
+cargo run --release -p crystalline --bin heatmap   # layer spectra -> ../experiments/stark_heatmap_*.csv
 ```
+
+The `heatmap` binary is instrumentation only: it replays the prover's decimation tower via
+`crystalline::fri::layer_tower` and dumps each layer's NTT spectrum (per frequency and per
+`v_2(r)` shell) for an honest, a corrupted, and a condensate-coset codeword; see
+`notes/stark_crystallography_heatmap.md` and `experiments/stark_crystallography_heatmap.py`.
 
 ---
 

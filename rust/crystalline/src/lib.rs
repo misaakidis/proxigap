@@ -41,6 +41,7 @@ pub mod air;
 pub mod fri;
 pub mod merkle;
 pub mod sha256;
+pub mod spectrum;
 pub mod transcript;
 
 pub use air::{
@@ -48,8 +49,12 @@ pub use air::{
     AirQuery, ResetAirProof,
 };
 pub use fri::{
-    inspect_field, inspect_prime, prove, verify, Params, Proof, QueryProof, RoundOpening,
-    SetupError, DEFAULT_LOG_BLOWUP, EXCEPTIONAL_PRIMES,
+    inspect_field, inspect_prime, layer_tower, prove, verify, Params, Proof, QueryProof,
+    RoundOpening, SetupError, DEFAULT_LOG_BLOWUP, EXCEPTIONAL_PRIMES,
+};
+pub use spectrum::{
+    band_edge, bin_intensities, intensities, intensity, lit_fraction, shell, shell_energies,
+    shell_occupancy, spectrum, Bin,
 };
 pub use merkle::MerkleTree;
 pub use sha256::{sha256, Digest};

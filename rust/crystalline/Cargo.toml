@@ -14,5 +14,10 @@ path = "src/lib.rs"
 name = "crystalline-demo"
 path = "src/bin/demo.rs"
 
+# Crystallography instrumentation: dumps every FRI layer's NTT spectrum to CSV.
+[[bin]]
+name = "heatmap"
+path = "src/bin/heatmap.rs"
+
 [dependencies]
 diamantane = { path = "../diamantane" }

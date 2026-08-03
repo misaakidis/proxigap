@@ -158,12 +158,18 @@ fn decimation_step<F: Field>(layer: &[F], gamma: F, omega: F) -> Vec<F> {
     out
 }
 
-/// Prove that `codeword` (evaluations on `mu_n`) is close to a rate-`2^{-log_blowup}`
-/// Reed–Solomon codeword.
-///
-/// Panics if the chosen field fails [`inspect_field`] — the defect inspection is a
-/// mandatory setup step.
-pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
+/// The prover's decimation tower: every layer's evaluation vector together with its
+/// Merkle commitment and its Diamantane syndrome, in fold order (layer 0 = the codeword,
+/// last = the final layer).
+struct Tower<F: Field> {
+    layers: Vec<Vec<F>>,
+    trees: Vec<MerkleTree>,
+    syndromes: Vec<Vec<F>>,
+}
+
+/// Common setup shared by [`prove`] and [`layer_tower`]: defect inspection, domain
+/// checks, and the freshly seeded Fiat–Shamir transcript. Returns `(final_len, transcript)`.
+fn tower_setup<F: Field>(codeword: &[F], params: Params) -> (usize, Transcript) {
     inspect_field::<F>().expect("field failed defect inspection");
     let n = codeword.len();
     assert!(
@@ -174,17 +180,17 @@ pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
         n.trailing_zeros() <= F::TWO_ADICITY,
         "domain exceeds two-adicity"
     );
-
-    let final_len = 1usize << params.log_blowup;
-
     let mut transcript = Transcript::new(b"crystalline-v1");
     transcript.absorb(&(n as u64).to_le_bytes());
+    (1usize << params.log_blowup, transcript)
+}
 
-    // Build the decimation tower, binding a Diamantane syndrome per layer.
+/// Build the decimation tower, binding a Diamantane syndrome per layer into `transcript`.
+/// On return the transcript is in exactly the state the query phase expects.
+fn build_tower<F: Field>(codeword: &[F], final_len: usize, transcript: &mut Transcript) -> Tower<F> {
     let mut layers: Vec<Vec<F>> = Vec::new();
     let mut trees: Vec<MerkleTree> = Vec::new();
-    let mut layer_syndromes: Vec<Vec<F>> = Vec::new();
-    let mut challenges: Vec<F> = Vec::new();
+    let mut syndromes: Vec<Vec<F>> = Vec::new();
 
     let mut current = codeword.to_vec();
     loop {
@@ -195,7 +201,7 @@ pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
         transcript.absorb_field(&syn);
 
         trees.push(tree);
-        layer_syndromes.push(syn);
+        syndromes.push(syn);
         layers.push(current.clone());
 
         if m <= final_len {
@@ -204,8 +210,42 @@ pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
         let gamma: F = transcript.challenge();
         let omega = F::two_adic_root(m.trailing_zeros());
         current = decimation_step(&current, gamma, omega);
-        challenges.push(gamma);
     }
+
+    Tower {
+        layers,
+        trees,
+        syndromes,
+    }
+}
+
+/// The evaluation vectors of every committed layer of the decimation tower, in fold order:
+/// index `0` is the codeword on `mu_n`, index `r` is the layer on `mu_{n >> r}`, and the
+/// last entry is the final layer sent in the clear by [`prove`].
+///
+/// This is the **instrumentation hook**: it replays exactly the tower [`prove`] builds
+/// (same Fiat–Shamir challenges, same fold rule — both go through the same internal
+/// builder), so a spectral analysis of these vectors is an analysis of the real prover's
+/// layers. It performs no commitment opening and returns no proof.
+pub fn layer_tower<F: Field>(codeword: &[F], params: Params) -> Vec<Vec<F>> {
+    let (final_len, mut transcript) = tower_setup(codeword, params);
+    build_tower(codeword, final_len, &mut transcript).layers
+}
+
+/// Prove that `codeword` (evaluations on `mu_n`) is close to a rate-`2^{-log_blowup}`
+/// Reed–Solomon codeword.
+///
+/// Panics if the chosen field fails [`inspect_field`] — the defect inspection is a
+/// mandatory setup step.
+pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
+    let n = codeword.len();
+    let (final_len, mut transcript) = tower_setup(codeword, params);
+
+    let Tower {
+        layers,
+        trees,
+        syndromes: layer_syndromes,
+    } = build_tower(codeword, final_len, &mut transcript);
 
     let final_layer = layers.last().unwrap().clone();
     let roots: Vec<Digest> = trees[..trees.len() - 1].iter().map(|t| t.root()).collect();
@@ -431,6 +471,26 @@ mod tests {
             }
         }
         assert_eq!(rejects, trials, "all corrupted codewords must be rejected");
+    }
+
+    /// The instrumentation hook must reproduce exactly the prover's tower: one layer per
+    /// committed root plus the final layer, and the same final layer contents.
+    #[test]
+    fn layer_tower_matches_prover() {
+        fn check<F: Field>(log_n: u32) {
+            let cw = honest_codeword::<F>(log_n, 0x5EED ^ log_n as u64);
+            let params = Params::default();
+            let proof = prove(&cw, params);
+            let layers = layer_tower(&cw, params);
+            assert_eq!(layers.len(), proof.roots.len() + 1, "layer count");
+            assert_eq!(layers[0], cw, "layer 0 is the codeword");
+            for (r, layer) in layers.iter().enumerate() {
+                assert_eq!(layer.len(), (1usize << log_n) >> r, "layer {r} length");
+            }
+            assert_eq!(*layers.last().unwrap(), proof.final_layer, "final layer");
+        }
+        check::<Goldilocks>(10);
+        check::<BabyBear>(12);
     }
 
     #[test]
