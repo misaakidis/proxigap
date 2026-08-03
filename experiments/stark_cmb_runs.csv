@@ -1,0 +1,7 @@
+field,variant,log_n,layers,accepted,terminal_constant,monopole,terminal_value_centered,sky_mean_intensity,sky_contrast
+babybear,honest,16,14,true,true,1754256117,-0.022239,0.083189,0.895167
+babybear,corrupt,16,14,false,false,1491305538,0.281989,0.083267,0.894250
+babybear,coset,16,14,false,false,1754264309,-0.366393,0.083189,0.895167
+goldilocks,honest,16,14,true,true,15948635807943742809,-0.278998,0.083300,0.894488
+goldilocks,corrupt,16,14,false,false,11466780878016214459,0.460565,0.083416,0.893306
+goldilocks,coset,16,14,false,false,15948635807943751001,-0.153935,0.083300,0.894488

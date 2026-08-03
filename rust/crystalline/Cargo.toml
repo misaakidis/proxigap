@@ -26,3 +26,8 @@ diamantane = { path = "../diamantane" }
 [[bin]]
 name = "tomograph"
 path = "src/bin/tomograph.rs"
+
+# The observer's sky: radial shells, the tree's multipole decomposition, and its power.
+[[bin]]
+name = "cmb"
+path = "src/bin/cmb.rs"

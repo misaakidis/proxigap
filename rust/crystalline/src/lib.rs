@@ -39,6 +39,7 @@
 
 pub mod air;
 pub mod fri;
+pub mod haar;
 pub mod merkle;
 pub mod sha256;
 pub mod spectrum;
@@ -52,6 +53,9 @@ pub use air::{
 pub use fri::{
     fold_pair, inspect_field, inspect_prime, layer_tower, prove, prove_with_layer_hook, verify,
     Params, Proof, QueryProof, RoundOpening, SetupError, DEFAULT_LOG_BLOWUP, EXCEPTIONAL_PRIMES,
+};
+pub use haar::{
+    haar_inverse, haar_step, haar_transform, redshift, scale_occupancy, scale_power, tree_arc,
 };
 pub use spectrum::{
     band_edge, bin_intensities, intensities, intensity, lit_fraction, shell, shell_energies,
