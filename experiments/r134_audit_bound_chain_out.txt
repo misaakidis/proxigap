@@ -1,0 +1,112 @@
+==============================================================================
+A. IS THE CORPUS PACKING BOUND THE CONSTANT-WEIGHT JOHNSON BOUND?
+==============================================================================
+  corpus:  Lambda_max * C(m, m-w) <= C(n, m-w)   (lambdaMax_mul_choose_le')
+  Johnson: A(n, 2*delta, m) <= C(n, m-delta+1)/C(m, m-delta+1), delta = w+1
+           -> C(n, m-w)/C(m, m-w).   IDENTICAL as formulas.
+  numeric agreement over all (n,m,w) cells tested: mismatches = 0
+
+==============================================================================
+B. THE JOHNSON-SCHEME Q-MATRIX, VERIFIED BY ORTHOGONALITY
+==============================================================================
+  J(8,3): imax=3  sum v_i = 56 = C(n,m) = 56 (True)   sum_k P_i(k) Q_k(j) = |X| delta_ij : True
+  J(16,6): imax=6  sum v_i = 8008 = C(n,m) = 8008 (True)   sum_k P_i(k) Q_k(j) = |X| delta_ij : True
+  J(16,8): imax=8  sum v_i = 12870 = C(n,m) = 12870 (True)   sum_k P_i(k) Q_k(j) = |X| delta_ij : True
+  J(32,8): imax=8  sum v_i = 10518300 = C(n,m) = 10518300 (True)   sum_k P_i(k) Q_k(j) = |X| delta_ij : True
+  J(24,7): imax=7  sum v_i = 346104 = C(n,m) = 346104 (True)   sum_k P_i(k) Q_k(j) = |X| delta_ij : True
+  (A first pass of this audit reported FALSE here; that was the AUDITOR's
+   index convention, not the parallel session's matrix.  With the standard
+   Delsarte convention the Q-matrix is EXACTLY correct at every cell.)
+
+==============================================================================
+C. WEAK DUALITY RE-DERIVED, AND INDEPENDENT EXACT CERTIFICATES
+==============================================================================
+  primal: max 1 + sum_{i>=d} a_i  s.t.  a_i >= 0,
+                                 mu_k + sum_i a_i Q_k(i) >= 0  (k = 1..imax)
+  For z >= 0:  sum_k z_k (mu_k + sum_i a_i Q_k(i)) >= 0
+            => sum_k z_k mu_k >= sum_i a_i (-sum_k z_k Q_k(i)) >= sum_i a_i
+     whenever  -sum_k z_k Q_k(i) >= 1 for every i >= d.
+  So 1 + mu^T z >= 1 + sum a_i = primal objective.  WEAK DUALITY HOLDS,
+  and FEASIBILITY ALONE certifies -- the parallel session's claim is correct.
+
+  independently certified: 98/98  (failures 0)
+  floor(my certificate) == committed certificate at 98 cells, differs at 0
+
+==============================================================================
+D. SOUNDNESS -- IS THE CERTIFIED BOUND >= THE MEASURED TRUTH EVERYWHERE?
+==============================================================================
+  cells where certified < measured Lambda_max: 0   (a violation would be FATAL)
+  cells where the float LP value < measured Lambda_max: 0
+
+==============================================================================
+E. THE HONEST WIN COUNT AGAINST THE BEST *FREE* INCUMBENT
+==============================================================================
+  free incumbent = floor( min( Johnson(n,m,w), Johnson(n,n-m,w) ) ),
+  using A(n,2d,m) = A(n,2d,n-m) -- complementation is free, and so is
+  integrality flooring.  This is error #4 in the parallel session's own list.
+  committed JSON 'beats' field (vs DIRECT packing only, unfloored): 57
+  recomputed vs the BEST FREE INCUMBENT (complement + floor):      28
+  handoff's corrected headline: 35
+
+==============================================================================
+F. THE ARITHMETIC RESTRICTION -- CRITERION RE-DERIVED AND SPOT-CHECKED
+==============================================================================
+  CLAIM: relation i is achievable in some fibre  <=>  m + i <= n  AND
+         two DISJOINT i-subsets of Z/n share their E_w syndrome.
+  FORWARD: M, M' in one fibre at distance i give A = M\M', B = M'\M,
+     disjoint i-sets, and E_w additive => E_w(A) = E_w(B).  NECESSARY.
+  CONVERSE: given such A, B, pick K of size m-i disjoint from A u B --
+     possible iff m-i <= n-2i iff m+i <= n -- then M = K u A, M' = K u B
+     lie in one fibre at distance i.  SUFFICIENT.  THE CRITERION IS CORRECT.
+
+  SPOT-CHECK BY BRUTE FORCE (independent enumeration, small cells):
+  committed arithmetic_restricted_lp.json cells: 50
+  keys: ['n', 'm', 'w', 'p', 'relations', 'allowed', 'unknown', 'plain', 'arith', 'exact', 'truth']
+    {'n': 8, 'm': 2, 'w': 1, 'p': 97, 'relations': [2], 'allowed': [2], 'unknown': [], 'plain': 4, 'arith': 4}
+    {'n': 8, 'm': 3, 'w': 1, 'p': 97, 'relations': [2, 3], 'allowed': [2], 'unknown': [], 'plain': 9, 'arith': 7}
+    {'n': 8, 'm': 3, 'w': 2, 'p': 97, 'relations': [3], 'allowed': [], 'unknown': [], 'plain': 2, 'arith': 1}
+
+==============================================================================
+G. WHERE THE 35 COMES FROM, AND WHY 28 IS THE HONEST NUMBER
+==============================================================================
+  certified < floor(pack field)      : 35   (the handoff's 35)
+  certified < best FREE incumbent    : 28   (the honest number)
+  cells counted as wins but are not  : 7
+    (n, m, w, certified, pack-field, TRUE free incumbent):
+       (8, 5, 3, 1, 2.8, 1)
+       (8, 6, 2, 1, 4.666666666666667, 1)
+       (8, 7, 1, 1, 4.0, 1)
+       (16, 12, 4, 1, 26.0, 1)
+       (16, 13, 3, 1, 28.0, 1)
+       (16, 14, 2, 1, 20.0, 1)
+       (16, 15, 1, 1, 8.0, 1)
+  At each of these the COMPLEMENT bound is 1 -- weight n-m is below the
+  minimum distance, so no two distinct codewords exist and A = 1 with no
+  LP at all.  The pack field used the DIRECT bound there.  This is a THIRD
+  instance of the parallel session's own error #4, one level deeper.
+
+==============================================================================
+H. DOES THE LIVE TECHNIQUE EVADE THE WALLS, OR INSTANTIATE THEM?
+==============================================================================
+  PLAIN DELSARTE IS BLIND TO p.  Its inputs are (n, m, w) only -- no prime,
+  no arithmetic.  That is TOTAL-type in the R97/R98/R125 sense exactly:
+  provable and blind.  Every genuine gain in the chain comes from the
+  ARITHMETIC RESTRICTION, which is p-specific, i.e. SPLIT-type input.
+
+  AND THE EXACTNESS IS CONCENTRATED AWAY FROM THE PRIZE:
+             w/m <= 0.25:  exact at  0/13    median slack      8.2   max slack        60
+       0.25 < w/m <= 0.5:  exact at  7/23    median slack      5.0   max slack        60
+               w/m > 0.5:  exact at 11/14    median slack      1.0   max slack         3
+
+  THE PRIZE: n = 2^20, m = t = 520192, w = q = 4096  ->  w/m = 0.00787 = 1/127
+  smallest w/m among the 50 tested cells: 0.12500 = 1/8
+  The prize sits SIXTEEN TIMES further into the small-w corner than any
+  cell tested, inside the bucket where the chain is exact at 0 of 13.
+
+  FPRAS INVERSION CHECK (R124).  R124's inversion is specific to MIXING /
+  CONCENTRATION arguments: rapid mixing would assert concentration, and
+  harith is condensation, so a proof there would DISPROVE it.  An LP dual
+  certificate asserts NO distributional property -- it is a witness for an
+  upper bound on the max, which is the direction harith needs.  SO THERE IS
+  NO INVERSION RISK OF R124's KIND.  The technique is a CERTIFICATE method
+  (Cohn-Elkies pattern), not a sampling one.
