@@ -1,0 +1,141 @@
+==============================================================================
+A. THE FOLD-ONLY VIEW IS EXACTLY THE EVEN ROWS
+==============================================================================
+  PROOF.  Let m = n/2 and omega_m = omega_n^2.  Then
+    DFT_{Z/m}(fold c)(r) = sum_y (c(y) + c(y+m)) omega_m^{ry}
+                         = sum_{x in Z/n} c(x) omega_n^{2rx} = chat_n(2r).
+  So fold(c) determines EXACTLY {chat_n(m) : m EVEN} and nothing else,
+  and fold^k determines {chat_n(m) : 2^k | m}, a SUBSET of those.  Hence
+  the FULL fold-only view -- every fold^k, k >= 1 -- is precisely the
+  EVEN-INDEX SPECTRUM.  This is R128's B7 (sigma_{n/2}(fold c)_r =
+  sigma_n(c)_{2r}) read as an OBSERVABILITY statement.  CHECKED mod p:
+    n=  8 p=   97: DFT(fold c)(r) == chat(2r) on 200 configs, all r: mismatches = 0
+    n= 16 p=   97: DFT(fold c)(r) == chat(2r) on 200 configs, all r: mismatches = 0
+    n= 16 p=  193: DFT(fold c)(r) == chat(2r) on 200 configs, all r: mismatches = 0
+    n= 32 p= 1153: DFT(fold c)(r) == chat(2r) on 200 configs, all r: mismatches = 0
+
+==============================================================================
+B. THE FOLD CLASS HAS SIZE 2^B, AND Q = (n/2)B -- AMBIGUITY IS 2^{2Q/n}
+==============================================================================
+  fold c' = fold c  iff  c'(y) + c'(y+m) = c(y) + c(y+m) for all y.
+  With 0/1 values: where the pair sums to 0 or 2 both entries are
+  FORCED; where it sums to 1 there are exactly TWO choices.  So the
+  class has size 2^B with B = #{y < n/2 : c(y) != c(y+n/2)} -- WHICH IS
+  R113's ANTIPODAL-DISAGREEMENT COUNT.  AND R107's BANKED ACTION IS
+  Q = (n/2) sum_{x < n/2} d(x)^2 = (n/2) B  -- see section G, where a
+  factor-2 misquotation inside R113 is caught and corrected.
+  SO THE FOLD-ONLY VERIFIER'S AMBIGUITY IS EXACTLY 2^{2Q/n}.  MEASURED:
+    n=  8: |fold class| == 2^B AND Q == (n/2)B on 60 configs: failures = 0
+    n= 16: |fold class| == 2^B AND Q == (n/2)B on 60 configs: failures = 0
+
+==============================================================================
+C-D. THE LEAK-REQUIREMENT THEOREM, AND THE COMPLETENESS EQUIVALENCE
+==============================================================================
+  THE SWAP.  If c(x) = 1 and c(x + n/2) = 0, put c' = c - delta_x +
+  delta_{x+n/2}.  Then c' is 0/1 of the SAME WEIGHT, fold c' = fold c,
+  and for every row r
+     chat'(r) - chat(r) = omega^{rx} ( (-1)^r - 1 )
+                        = 0 for r EVEN,  -2 omega^{rx} for r ODD.
+  Since p is ODD (R136: admissibility forces p = 1 mod 4) and omega is a
+  unit, THE ODD-ROW DIFFERENCE IS NONZERO AT EVERY ODD ROW.  CONSEQUENCE,
+  and this is the theorem: IF c IS BAND-DARK AND B >= 1 THEN EVERY OTHER
+  MEMBER OF ITS FOLD CLASS FAILS BAND-DARKNESS AT ROW 1 (odd, and in the
+  band whenever q >= 1).  So a SOUND fold-only verifier must REJECT c,
+  and certifying it requires pinning c down inside a class of size 2^B,
+  i.e. AT LEAST B = 2Q/n BITS OF ODD-ROW INFORMATION NO FOLD SUPPLIES.
+
+  AND THE COMPLETENESS EQUIVALENCE FOLLOWS IMMEDIATELY:
+     fold-only certification is COMPLETE  <=>  every band-dark
+     configuration has B = 0  <=>  every band-dark configuration is
+     SIGMA-INVARIANT.
+  Over C that HOLDS (VACUUM.CRYSTAL.CHAR0.THM: band-dark => block union,
+  and every block is sigma-invariant since D = d0(q) is even).  Over F_p
+  it is the OPEN char-p vacuum question.  SO THE SOUNDNESS-PLUS-
+  COMPLETENESS OF FOLD-ONLY PROOFS IS ITSELF CONJECTURAL, AND EXACTLY AS
+  CONJECTURAL AS crystal = vacuum.  MEASURED at small cells:
+     n   t   w     p  band-dark  of those sigma-inv  B>=1 band-dark
+     8   4   2    97          2                   2               0
+    16   4   2    97          4                   4               0
+    16   8   3    97          6                   6               0
+    16   8   2   193          6                   6               0
+    16   6   2    97          0                   0               0
+  (a nonzero last column at any cell would be a char-p band-dark
+   configuration that is NOT sigma-invariant -- the object whose
+   existence decides completeness.)
+
+  EXHIBIT, as the brief asks: two configurations agreeing on EVERY even
+  row and differing on EVERY odd row, at n = 8 (p = 97):
+    c  = [0, 1, 1, 0, 0, 0, 0, 0]
+    c' = [0, 0, 1, 0, 0, 1, 0, 0]   (antipodal swap at x = 1)
+    fold c  = [0, 1, 1, 0]   fold c' = [0, 1, 1, 0]   equal: True
+    rows where they AGREE   : [0, 2, 4, 6]
+    rows where they DIFFER  : [1, 3, 5, 7]
+
+==============================================================================
+E. THE PERFECT-GRAPH UNIFICATION -- THREE NAMES, ONE OBJECT
+==============================================================================
+  R138.6 proved the confusability graph is a DISJOINT UNION OF CLIQUES.
+  So: CLIQUE-SIZE SPECTRUM = FIBRE-SIZE CENSUS = R127's HOLE-MASS
+  SPECTRUM (a hole is a fibre of size >= 2; its mass is log2 of the
+  size).  And alpha = #cliques = #fibres, with Theta(G) = alpha exactly
+  because a union of cliques is PERFECT.  MEASURED, with R127's banked
+  cells reproduced:
+     n   t   w     p  #fibres=alpha  Lambda_max=omega   holes  hidden bits  spectrum
+    16   4   2    97           1609                 4     201       206.68  {1: 1408, 2: 192, 3: 8, 4: 1}
+    16   4   3    97           1817                 4       1         2.00  {1: 1816, 4: 1}
+    16   4   3   193           1817                 4       1         2.00  {1: 1816, 4: 1}
+    16   6   2    97           4728                 5    2224      2785.59  {1: 2504, 2: 1472, 3: 496, 4: 208, 5: 48}
+    16   8   3    97          12457                 6     409       410.58  {1: 12048, 2: 408, 6: 1}
+    16   8   3   193          12457                 6     409       410.58  {1: 12048, 2: 408, 6: 1}
+    16   8   2   193          10817                 6    1777      1929.41  {1: 9040, 2: 1544, 3: 208, 4: 8, 5: 16, 6: 1}
+    16   4   2   193           1801                 4      17        18.00  {1: 1784, 2: 16, 4: 1}
+  CAPACITY IDENTITY: for a disjoint union of cliques the independence
+  number is the number of cliques, and perfection gives Theta = alpha,
+  so ZERO-ERROR CAPACITY PER USE = log2(#fibres) EXACTLY:
+    (n,t,w,p) = (16,4,2,97): alpha = 1609, capacity/use = log2 alpha = 10.651949 bits, against log2 C(n,t) = 10.829723
+    (n,t,w,p) = (16,6,2,97): alpha = 4728, capacity/use = log2 alpha = 12.207014 bits, against log2 C(n,t) = 12.967226
+    (n,t,w,p) = (16,8,3,97): alpha = 12457, capacity/use = log2 alpha = 13.604669 bits, against log2 C(n,t) = 13.651724
+    (n,t,w,p) = (16,8,2,193): alpha = 10817, capacity/use = log2 alpha = 13.401013 bits, against log2 C(n,t) = 13.651724
+
+==============================================================================
+F. THE UNIFORM-TRACE ONE-LINER -- WHAT THE UNIQUE TRACE COMPUTES
+==============================================================================
+  R138.3: the unique trace on the limit algebra is tau(A) = 2^{-k}Tr(A),
+  which on a multiplication operator M_c is the UNIFORM average of c.
+  ON A CONFIGURATION THAT IS  (1/n) sum_x c(x) = t/n  EXACTLY -- i.e.
+  THE WEIGHT DENSITY, which is R113's theta, and which is R138's TOWER
+  BOTTOM (the r = 0 row, sigma_n(c)_0 = t) DIVIDED BY n.
+  So the trace lands on an ALREADY-BANKED TOTAL and has a census name.
+    n =       16, t =       8: tau = t/n = 0.500000000
+    n =       16, t =       4: tau = t/n = 0.250000000
+    n =       32, t =      12: tau = t/n = 0.375000000
+    n =  1048576, t =  520192: tau = t/n = 0.496093750   (the prize: 1/2 - q/n = 1/2 - 2^-8)
+  TOTALS-TYPE BY CONSTRUCTION: it is a complete sum, provable, and BLIND
+  -- every configuration of weight t has the same trace.  Recorded as a
+  PLACEMENT, not a tally increment, per R137's closure.
+
+==============================================================================
+G. A FACTOR-2 CORRECTION TO R113, CAUGHT WHILE COMPUTING SECTION B
+==============================================================================
+  R107's BANKED FORMULA, verbatim: 'Put d(x) := c(x) - c(x + n/2) ...
+  giving THE IDENTITY Q(c) = (n/2) * sum_{x<n/2} d(x)^2.'  HALF RANGE.
+  R113's RESTATEMENT, verbatim: "R107's action Q(c) = (n/2) sum_{x in
+  Z/n} (c(x) - c(x+n/2))^2 equals n times the number B of disagreeing
+  antipodal pairs".  FULL RANGE -- and the full-range sum is TWICE the
+  half-range one, which is exactly where the factor 2 enters.
+  DECIDED AGAINST THE FOURIER DEFINITION Q = sum_{m ODD} |chat(m)|^2,
+  exhaustively over all 2^n configurations:
+    n =   8, 256 configurations: Q == (n/2)B fails 0 times; Q == nB fails 240 times
+    n =  16, 262 configurations: Q == (n/2)B fails 0 times; Q == nB fails 260 times
+  SO R107 IS RIGHT AND R113's RESTATEMENT IS OFF BY A FACTOR OF 2.
+  WHAT CHANGES AND WHAT DOES NOT.  R113's density of states Omega(B) =
+  C(m,B) 2^B C(m-B,(t-B)/2) is UNAFFECTED (it is indexed by B, not E),
+  and so is its dS/dB = ln((m-B)/B), which R113 verified numerically.
+  ONLY THE B-TO-ENERGY CONVERSION MOVES: E = (n/2)B, not nB, so
+     1/T = dS/dE = (2/n) ln((n/2 - B)/B),  i.e.  T(B) = (n/2)/ln(...)
+  and THE TEMPERATURE SCALE HALVES.  EVERYTHING QUALITATIVE SURVIVES:
+  T = 0 at B = 0, T -> infinity at B = n/4, T < 0 beyond, and the
+  headline 'the crystal is at T = 0' is untouched.  R132's vacuum triple
+  is ALSO untouched: it quotes R107's HALF-RANGE form, its E = 0 is
+  independent of the scale, and its gap -- the minimal nonzero Q -- is
+  (n/2)*1 = n/2 exactly, as banked.

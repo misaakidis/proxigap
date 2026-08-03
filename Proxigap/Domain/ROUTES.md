@@ -32989,3 +32989,165 @@ apparatus is literally discrete hypergeometric orthogonal-polynomial theory, wit
 (dual Hahn, Askey) left as an own-knowledge flag.
 
 ---
+
+## R113 — CORRECTION BLOCK (appended 2026-08-03 by R140; the original entry stands)
+
+R140 computed the fold class size and found a **factor-2 misquotation inside R113's item (1)**, decided
+against the Fourier definition exhaustively. The original entry stands; this block is the authority
+where they differ.
+
+```text
+   CORRECT  R107's BANKED FORMULA IS HALF-RANGE: "Put d(x) := c(x) - c(x + n/2) ... giving THE
+   [FACTOR2] IDENTITY Q(c) = (n/2) * sum_{x<n/2} d(x)^2."  R113's RESTATEMENT IS FULL-RANGE:
+             "R107's action Q(c) = (n/2) sum_{x in Z/n} (c(x) - c(x+n/2))^2 equals n times the
+             number B of disagreeing antipodal pairs."  The full-range sum is TWICE the half-range
+             one, and that is exactly where the factor enters.  DECIDED AGAINST THE DEFINITION
+             Q = sum_{m ODD} |chat(m)|^2: at n = 8, over ALL 256 configurations, Q = (n/2)B fails
+             0 times and Q = nB fails 240 times; at n = 16 over 262 sampled configurations
+             (prime stride, so the sample is not accidentally sigma-invariant), 0 against 260.
+             SO Q = (n/2) B, AND R113's E = nB SHOULD BE E = (n/2) B
+   SCOPE    WHAT CHANGES AND WHAT DOES NOT.  UNAFFECTED: R113's density of states
+   [MINOR]   Omega(B) = C(m,B) 2^B C(m-B,(t-B)/2), which is indexed by B and not by E; its
+             numerically verified dS/dB = ln((m-B)/B); item (2)'s Q = 0 iff minimal-H closed shell;
+             item (4)'s ratio log2 C(n/2,t/2)/log2 C(n,t) = 0.49999555; and THE HEADLINE, the
+             crystal is at T = 0 with macroscopic ground-state degeneracy.  CHANGED: only the
+             B-to-energy conversion, so 1/T = dS/dE = (2/n) ln((n/2 - B)/B) and
+             T(B) = (n/2)/ln((n/2 - B)/B) -- THE TEMPERATURE SCALE HALVES.  Qualitatively
+             everything survives: T = 0 at B = 0, T -> infinity at B = n/4, T < 0 beyond
+   CONF     R132 IS UNAFFECTED AND WAS CHECKED: its vacuum triple quotes R107's HALF-RANGE form,
+             its E = 0 is independent of any scale, and its GAP -- the minimal nonzero Q -- is
+             (n/2)*1 = n/2 exactly, as banked.  R140's own use is stated in the corrected units
+```
+
+---
+
+## R140 (the B7 fold-only obstruction + the perfect-graph unification) — **the fold-only view is exactly the even-index spectrum, and that turns B7 into a soundness theorem**: a band-dark configuration with `B ≥ 1` has **every** other member of its fold class non-band-dark, so a sound fold-only verifier must reject it — and fold-only certification is **complete iff every band-dark configuration is σ-invariant**, i.e. exactly as conjectural as `crystal = vacuum`. The perfect-graph unification **checks exactly** against R127's banked cells (three names, one object). And a **factor-2 error in R113 is caught and corrected** (2026-08-03)
+
+*Adjudicates the B7-obstruction item of `notes/np_problems_and_succinct_proofs.md` §2 and openings 1
+and 3 of `notes/brainstorm_delegation_20260803b.md`. Verification in
+`experiments/r140_fold_only_obstruction.py`. **THE LEAK-REQUIREMENT RESULT IS AN APPLICATIONS RESULT
+AND DOES NOT FEED BIT-GAIN**, per the board's fence. Precondition test run on the "verifier" import
+before anything else. The R113 correction is appended above as its own block.*
+
+### R140.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST ON THE "VERIFIER" IMPORT, RUN FIRST, AND IT PASSES -- WHICH IS ITSELF
+   [PASS]   WORTH RECORDING, SINCE MOST IMPORTS IN THIS ARC HAVE FAILED IT.  A verifier needs: a
+            statement (band membership -- banked, exact), a claimed object (a configuration --
+            banked), a VIEW (here stipulated as any function of {fold^k(c)}), and an accept/reject
+            rule.  ALL FOUR EXIST IN-MODEL WITH NO ADDED STRUCTURE: no metric, no dynamics, no
+            probability measure is required, because the definition quantifies over functions of a
+            banked object.  SO THE IMPORT IS TYPE-CORRECT and the round can proceed to content
+   ITEM A  THE FOLD-ONLY VIEW IS EXACTLY THE EVEN-INDEX SPECTRUM.  PROOF: with m = n/2 and
+   [THM]    omega_m = omega_n^2, DFT_{Z/m}(fold c)(r) = sum_y (c(y)+c(y+m)) omega_m^{ry} =
+   [EXACT]  sum_{x in Z/n} c(x) omega_n^{2rx} = chat_n(2r).  So fold(c) determines EXACTLY
+            {chat_n(m) : m even}, and fold^k determines {chat_n(m) : 2^k | m}, a SUBSET.  HENCE THE
+            FULL FOLD-ONLY VIEW -- every fold^k for k >= 1 -- IS PRECISELY THE EVEN-INDEX SPECTRUM
+            AND NOTHING MORE.  This is R128's B7 read as an OBSERVABILITY statement rather than an
+            intertwining.  CHECKED mod p at (n,p) = (8,97), (16,97), (16,193), (32,1153), 200
+            configurations each, every row: ZERO mismatches
+   ITEM B  THE FOLD CLASS HAS SIZE 2^B, AND THAT IDENTIFIES THE AMBIGUITY WITH A BANKED QUANTITY.
+   [THM]    fold c' = fold c iff c'(y) + c'(y+m) = c(y) + c(y+m) for every y; with 0/1 values a
+   [EXACT]  pair summing to 0 or 2 is FORCED and a pair summing to 1 has exactly TWO completions.
+            So |class| = 2^B with B = #{y < n/2 : c(y) != c(y+n/2)}, R113's antipodal-disagreement
+            count -- and R107's action is Q = (n/2)B (see the correction block above).  SO THE
+            FOLD-ONLY VERIFIER'S AMBIGUITY IS EXACTLY 2^{2Q/n}, i.e. THE ENERGY MEASURES THE BLIND
+            SPOT.  Verified at n = 8, 16 by exhaustive class enumeration: zero failures
+   ITEM C  THE LEAK-REQUIREMENT THEOREM.  THE SWAP: if c(x) = 1 and c(x + n/2) = 0, put
+   [THM]    c' = c - delta_x + delta_{x+n/2}.  Then c' is 0/1 of the SAME WEIGHT with fold c' =
+   [EXACT]  fold c, and chat'(r) - chat(r) = omega^{rx}((-1)^r - 1), which is 0 at EVERY EVEN row
+            and -2 omega^{rx} at EVERY ODD row.  Since p is ODD (R136: admissibility forces
+            p = 1 mod 4) and omega is a unit, THE ODD-ROW DIFFERENCE IS NONZERO AT EVERY ODD ROW.
+            THEREFORE: IF c IS BAND-DARK AND B >= 1, EVERY OTHER MEMBER OF ITS FOLD CLASS FAILS
+            BAND-DARKNESS ALREADY AT ROW 1 -- odd, and in the band whenever q >= 1.  A SOUND
+            FOLD-ONLY VERIFIER MUST THEREFORE REJECT c, AND CERTIFYING IT REQUIRES PINNING c DOWN
+            INSIDE A CLASS OF SIZE 2^B, i.e. AT LEAST B = 2Q/n BITS OF ODD-ROW INFORMATION THAT NO
+            FOLD SUPPLIES.  THE LEAK REQUIREMENT HAS A NUMBER
+   ITEM C2 EXHIBIT, as the brief asked, at n = 8, p = 97: c = [0,1,1,0,0,0,0,0] and
+   [EXH]    c' = [0,0,1,0,0,1,0,0] have the SAME fold [0,1,1,0], AGREE at rows 0, 2, 4, 6 and
+            DIFFER at rows 1, 3, 5, 7.  Indistinguishable to any fold-only verifier; different in
+            band-relevant data at the very first band row
+   ITEM D  AND THE COMPLETENESS EQUIVALENCE FALLS OUT, WHICH IS THE ROUND'S SHARPEST SENTENCE:
+   [THM]    FOLD-ONLY CERTIFICATION IS COMPLETE IF AND ONLY IF EVERY BAND-DARK CONFIGURATION IS
+   [SPLIT]  SIGMA-INVARIANT.  Over C that HOLDS -- VACUUM.CRYSTAL.CHAR0.THM gives band-dark =>
+            block union, and every block is sigma-invariant because D = d0(q) is even, so the
+            subgroup of order D contains n/2.  OVER F_p IT IS THE OPEN CHAR-p VACUUM QUESTION.  SO
+            THE SOUNDNESS-PLUS-COMPLETENESS OF FOLD-ONLY PROOFS IS ITSELF CONJECTURAL, AND EXACTLY
+            AS CONJECTURAL AS crystal = vacuum.  MEASURED at five small cells: band-dark counts
+            2, 4, 6, 6, 0 and ALL of them sigma-invariant, with the B >= 1 band-dark column ZERO
+            everywhere -- consistent with no sporadics at those cells
+   ITEM D2 THE APPLICATIONS CONCLUSION, BANKED AT ITS TRUE SIZE.  ANY SOUND SUCCINCT PROOF OF
+   [APPL]   BAND MEMBERSHIP MUST ACCESS ODD-ROW INFORMATION NOT DERIVABLE FROM FOLDS -- and FULL
+   [FENCE]  FRI IS EXACTLY SUCH AN ACCESS MECHANISM, because its per-round randomness selects a
+            random linear combination of the two halves rather than their SUM, which is precisely
+            the odd-row content the plain fold destroys (M7/#134 banks the FRI-fold comparison).
+            THIS IS AN APPLICATIONS RESULT AND DOES NOT FEED BIT-GAIN, per the board's fence: it
+            constrains proof-system DESIGN, not harith
+   PHENOM  PHENOMENON -- "A CHEAP RECURSIVE PROOF OF STRUCTURED MEMBERSHIP".  ABSENT WITH THE
+   [ABSENT] REASON NAMED, AND THE REASON IS AN IDENTITY RATHER THAN A DIFFICULTY.  The tempting
+            scheme -- commit, then prove membership by folding down the droplet tree -- fails not
+            because folding is weak but because THE FOLD'S IMAGE IS EXACTLY THE EVEN SPECTRUM, so
+            the odd rows where the binding constraint lives (R15.3) are not merely hard to reach,
+            they are ABSENT FROM THE VIEW.  Absence-by-identity, priced at 2Q/n bits
+   ITEM E  THE PERFECT-GRAPH UNIFICATION CHECKS EXACTLY, SO THE NAMING CLAIM BANKS.  R138.6 proved
+   [THM]    the confusability graph is a DISJOINT UNION OF CLIQUES, so the CLIQUE-SIZE SPECTRUM,
+   [EXACT]  the FIBRE-SIZE CENSUS and R127's HOLE-MASS SPECTRUM are the same list read three ways
+            (a hole is a fibre of size >= 2 and its mass is log2 of the size).  REPRODUCED AGAINST
+            R127's BANKED CELLS, DIGIT FOR DIGIT: (t=4,q=3,p=97) and (t=4,q=3,p=193) both give
+            1817 fibres, 1 hole, Lambda_max = 4, 2.00 hidden bits, spectrum {1:1816, 4:1};
+            (t=4,q=2,p=193) gives 1801 fibres, 17 holes, 18.00 bits, {1:1784, 2:16, 4:1};
+            (t=8,q=3,p=97) and (t=8,q=3,p=193) both give 12457 fibres, 409 holes, Lambda_max = 6,
+            410.58 bits, {1:12048, 2:408, 6:1}; (t=8,q=2,p=193) gives 10817 fibres, 1777 holes,
+            1929.41 bits.  EVERY ONE MATCHES R127 EXACTLY
+   ITEM E2 AND THE CAPACITY IDENTITY IS EXACT, SO THE NAMING FENCE IS DISCHARGED.  For a disjoint
+   [EXACT]  union of cliques the independence number IS the number of cliques, and perfection gives
+            Theta = alpha, so ZERO-ERROR CAPACITY PER USE = log2(#fibres) EXACTLY -- no gap, no
+            approximation, no SDP needed.  Measured: alpha = 1609, 4728, 12457, 10817 at
+            (16,4,2,97), (16,6,2,97), (16,8,3,97), (16,8,2,193), matching R138's values, giving
+            capacities 10.651949, 12.207014, 13.604669, 13.401013 bits against log2 C(n,t) =
+            10.829723, 12.967226, 13.651724, 13.651724.  THE DEFICIT IS THE CHANNEL'S LOSS AND IS
+            EXACTLY log2(C(n,t)/#fibres) = the average log fibre size.  FOUR BANKED NAMES, ONE
+            OBJECT: clique spectrum / fibre census / hole-mass spectrum / zero-error capacity
+   ITEM F  THE UNIFORM-TRACE ONE-LINER LANDS ON SOMETHING EXACT, SO IT BANKS.  R138.3 established
+   [PLACE]  that the unique trace on the limit algebra is tau(A) = 2^{-k} Tr(A), the UNIFORM
+   [EXACT]  average.  ON A CONFIGURATION THAT IS (1/n) sum_x c(x) = t/n EXACTLY -- THE WEIGHT
+            DENSITY, which is R113's theta, and which is R138's TOWER BOTTOM (sigma_n(c)_0 = t)
+            DIVIDED BY n.  So the trace computes an ALREADY-BANKED TOTAL and has a census name:
+            the density.  At the prize tau = t/n = 1/2 - q/n = 1/2 - 2^-8 = 0.49609375.  TOTALS-
+            TYPE BY CONSTRUCTION -- a complete sum, provable, and BLIND, every configuration of
+            weight t having the same trace.  Recorded as a PLACEMENT, not a tally increment, per
+            R137's closure
+   FENCE   SCOPE.  THE LEAK-REQUIREMENT RESULT IS AN APPLICATIONS RESULT AND DOES NOT FEED
+   [MAND]   BIT-GAIN.  It says what a fold-only verifier CANNOT certify; it says nothing about
+            harith's truth value, and its completeness half is CONDITIONAL on the char-p vacuum
+            question rather than resolving it.  The FRI comparison cites M7/#134 and is a
+            statement about why full FRI's randomness is the right mechanism, NOT a soundness
+            proof of any protocol.  The perfect-graph unification is a NAMING claim whose fence
+            the capacity identity discharges; it adds no object.  The R113 correction is a
+            FACTOR-2 SCALE fix that leaves every qualitative statement of R113 standing, and R132
+            was checked and is unaffected.  BIT-GAIN ZERO
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The fold-only view is **exactly the even-index spectrum** — proved
+in one line (`DFT(fold c)(r) = ĉ(2r)`) and checked at four cells with zero mismatches — which turns
+B7 from an intertwining into an **observability theorem**, and the fold class of `c` has size `2^B`
+with `B` R113's antipodal-disagreement count, so **the verifier's blind spot is measured by the
+energy**, `2^{2Q/n}`. From there the leak requirement is immediate and quantitative: the antipodal
+swap `c ↦ c − δ_x + δ_{x+n/2}` preserves weight and fold while changing **every odd row** by
+`−2ω^{rx} ≠ 0` (nonzero because admissibility forces `p` odd), so **a band-dark configuration with
+`B ≥ 1` sits in a fold class every other member of which fails band-darkness at row 1** — a sound
+fold-only verifier must reject it, and certifying it needs at least `B = 2Q/n` bits of odd-row
+information no fold supplies, which is exactly what full FRI's per-round randomness provides. The
+sharpest consequence is an equivalence: **fold-only certification is complete iff every band-dark
+configuration is σ-invariant** — true over `ℂ` by the char-0 vacuum theorem, and over `𝔽_p` the open
+question, so the soundness-plus-completeness of fold-only proofs is *exactly as conjectural as
+`crystal = vacuum`*. The perfect-graph unification then checks exactly against R127's banked cells
+digit for digit (1817/1/4/2.00, 1801/17/18.00, 12457/409/410.58, 10817/1777/1929.41) with the capacity
+identity `Θ = α = #fibres` exact, so **four banked names name one object**; the uniform trace is
+identified as the **weight density `t/n`**, the tower bottom normalized; and a **factor-2
+misquotation inside R113 is caught and corrected** — `Q = (n/2)B`, not `nB`, so the temperature scale
+halves while every qualitative statement of R113 stands.
+
+---
