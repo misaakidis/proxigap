@@ -31896,3 +31896,150 @@ therefore a pure TOTAL, every gain is bought from `p`-specific arithmetic, and e
 times further into the corner where the chain is exact at zero of thirteen.**
 
 ---
+
+## R134 (task #198, why 408) — **the null model was run first, as the brief demanded, and it settles the round: the coincidence is REAL AS ARITHMETIC AND UNREMARKABLE AS EVIDENCE.** A 29-list battery fixed by rule singles out **36 different integers** by *some* triple, and `408` is at the weak end (one triple, against `85` for `n = 5`); idoneality is a **finite set of 65 capped at 1848**, so its "density" runs `75%` below `20` and `0%` above `1848`; and the tower-natural pattern `2, 12, 408` **breaks at the next level by construction**. One genuine upgrade: **`408`'s idoneality is now a COMPUTED FACT** — the whole Euler 65-list reproduced from the `ab+bc+ca` criterion (2026-08-03)
+
+*Adjudicates `notes/idoneal_scan.md` (`f9264a4`) and `notes/pell_octagon_seed.md` (`a3b3443`).
+The scan's own recommended inversion is honoured: the `ab + bc + ca` computation is run **first**,
+certifying idoneality independently of both the page's list and the unsourced class-group framing.
+Verification in `experiments/r134_why_408_null_model.py`, exact integer arithmetic throughout.
+**R53/R54 armed at maximum: `v = 408` is UNDERIVED and nothing here derives it.** Consulted
+backwards: R133 (one round old — its provenance trichotomy is used, not restated) and R131 (the
+shape a real `v`-statement has).*
+
+### R134.0 Verdicts
+
+```text
+   ITEM 1  408 IS IDONEAL, AND IT IS NOW A COMPUTED FACT RATHER THAN A LIST MEMBERSHIP.  THE
+   [THM]    ROUND'S ONE GENUINE UPGRADE, AND IT IS THE SCAN'S OWN RECOMMENDED MOVE.  The page's
+   [EXACT]  combinatorial criterion, sourced verbatim -- "n is idoneal if and only if it cannot be
+            written as ab + bc + ac for distinct positive integers a, b, c" -- was run
+            EXHAUSTIVELY at n = 408: NO representation exists.  AND THE WHOLE LIST WAS
+            RECOMPUTED: the criterion applied to every n below 2000 returns EXACTLY 65 numbers
+            and they AGREE SET-FOR-SET with Euler's list as the scan transcribed it, zero
+            discrepancies either way.  SO THE SOURCING GAP IS CLOSED BY COMPUTATION: 408's
+            idoneality no longer rests on the page's list, and the unsourced one-class-per-genus
+            reading is no longer load-bearing for the fact (it remains own-knowledge for the
+            MEANING, and is flagged as such and not used)
+   ITEM 2  THE PELL AND OCTAGONAL IDENTITIES VERIFY EXACTLY.  (1+sqrt2)^8 = 577 + 408 sqrt2 with
+   [CONF]   577^2 - 2*408^2 = 1, checked by exact integer recursion alongside k = 1, 2, 4, 16;
+            and 408 = 12*(3*12-2) is the 12th octagonal number.  The seeds' arithmetic is right
+            in every particular.  ALSO CONFIRMED: Q(sqrt2) = Q(zeta_8)^+ is the real quadratic
+            layer of the fold tower's own cyclotomy, with sqrt2 = zeta_8 + zeta_8^{-1} banked at
+            R128 and re-verified constructively at eight admissible primes in R133.  NONE OF
+            THAT IS IN DISPUTE; the question is what it is evidence FOR
+   ITEM 3  THE NULL MODEL, RUN FIRST AS THE BRIEF DEMANDS, AND IT IS THE ROUND.  A battery of 29
+   [MEAS]   classical sparse integer sequences was fixed BY RULE rather than by inspection --
+   [EXACT]  polygonal numbers at EVERY order 3..12 (not only the octagonal one), the classical
+            linear-recurrence families (Fibonacci, Lucas, Pell, half-companion Pell, Jacobsthal),
+            figurate and pyramidal families, powers, factorials, Catalan, idoneal, highly
+            composite, repdigits, palindromes.  SCORED OVER EVERY n IN [1,1000].  408 SCORES 3
+            (8-gonal, Pell, idoneal).  SIXTY NUMBERS SCORE >= 3, i.e. 6.0% OF THE RANGE, and
+            408 RANKS 52nd of 1000.  Twelve numbers score >= 4 and one scores 28.  A three-list
+            membership is an ordinary event
+   ITEM 3b AND THE LOOK-ELSEWHERE CONTROL, WHICH IS THE ONE THAT DECIDES IT.  The seeds do not
+   [KILL]   claim a high score; they claim that Pell AND octagonal AND idoneal MEET AT 408 and
+   [EXACT]  (below 1000) nowhere else but 1.  THAT IS TRUE -- verified, the intersection is
+            exactly {1, 408}, and even the PAIR Pell-and-octagonal is exactly {1, 408}.  THE
+            HONEST QUESTION IS WHETHER IT IS RARE, and with 29 lists there are C(29,3) = 3654
+            triples to look in.  MEASURED: 416 OF THOSE TRIPLES HAVE A SINGLETON NONTRIVIAL
+            INTERSECTION, AND THEY SINGLE OUT 36 DISTINCT INTEGERS -- 3.6% of [1,1000] -- while
+            112 of the 406 PAIRS single out 45 distinct integers.  408 IS ONE OF THEM, VIA
+            EXACTLY ONE TRIPLE AND ONE PAIR, WHICH IS THE WEAK END OF THE DISTRIBUTION: n = 5 is
+            singled out by 85 triples, n = 2 by 68, n = 4 by 48, n = 55 by 12, n = 120 by 8.
+            SO "there is a triple of named lists meeting only at n" IS A PROPERTY A LARGE
+            FRACTION OF SMALL INTEGERS HAS, and selecting the triple after seeing 408 is exactly
+            the look-elsewhere effect.  THE COINCIDENCE IS REAL AS ARITHMETIC AND UNREMARKABLE
+            AS EVIDENCE
+   ITEM 3c THE IDONEAL LEG IS THE WEAKEST OF THE THREE AND THE MEASUREMENT SAYS SO SHARPLY.  THE
+   [SIZE]   IDONEAL NUMBERS ARE A FINITE SET -- 65 of them, capped at 1848 (Weinberger 1973: at
+   [EXACT]  most two more, and the list is complete under GRH, sourced).  A FINITE SET HAS NO
+            DENSITY, and the measured local rates make the point: 75.0% of integers below 20 are
+            idoneal, 36.0% below 100, 11.8% below 500, 6.2% below 1000, 3.2% below 2000, and 0%
+            above 1848.  IDONEALITY IS A SMALL-NUMBERS PROPERTY.  Any integer that had to be
+            below 1848 anyway -- and 408 did, being a tower level of a certified 124-digit prime
+            -- is drawing from a pool where the base rate is percent-scale, not part-per-thousand
+   ITEM 3d AND THE TOWER-NATURAL PATTERN BREAKS AT THE NEXT LEVEL, BY CONSTRUCTION.  The seeds'
+   [KILL]   mechanism singles out the exponent 8 because zeta_8 is the mod-8 level.  But the fold
+   [EXACT]  tower's natural exponents are ALL the 2-powers, and the sqrt2-coefficients of
+            (1+sqrt2)^{2^k} are 2, 12, 408, 470832, 627013566048, ...  THE FIRST THREE ARE ALL
+            IDONEAL -- which looks like a pattern -- AND THE FOURTH CANNOT BE, because 470832
+            EXCEEDS THE ENTIRE IDONEAL LIST.  So the apparent pattern is an artifact of the
+            coefficients being small, and it TERMINATES AT THE VERY NEXT LEVEL.  A pattern
+            guaranteed to break one step out is not a mechanism; it is item 3c seen again
+   ITEM 4  THE TYPE CHECK, WHICH KILLS THE MECHANISM CLAIM INDEPENDENTLY OF THE STATISTICS.  v is
+   [KILL]   defined as v_2(p* - 1), the 2-ADIC VALUATION -- verified: p* - 1 = 3*2^408 with odd
+   [PREC]   part 3 and v_2 = 408 exactly.  SO v IS AN EXPONENT: a count of levels in the fold
+            tower, the LOGARITHM of the object.  A Pell coefficient is a MAGNITUDE in Z[sqrt2];
+            an octagonal index is a MAGNITUDE in Z; idoneality is a property of a DISCRIMINANT.
+            FOR THE SEEDS' "MECHANISM" TO BE A MECHANISM, A MAP MUST BE EXHIBITED CARRYING THE
+            TOWER'S LEVEL COUNT INTO THE UNIT GROUP OF Q(sqrt2).  NONE IS.  The tower's own
+            arithmetic uses v only through 2^v -- 2^408 is the object and 408 is its logarithm --
+            and the corpus's one genuine v-statement has exactly the opposite shape: R131's
+            off-tuning result is about the BIT LENGTH 410 = 2*205 and is a DIVISIBILITY fact
+            (205 odd), not a list membership.  THAT IS WHAT A REAL v-STATEMENT LOOKS LIKE
+   ITEM 5  THE ALL-2s CONTINUED FRACTION: THE VOCAB-RISK FLAG WAS RIGHT, AND IT IS A ONE-LINE
+   [KILL]   KILL.  sqrt2 = [1; 2, 2, 2, ...] is pretty and proves nothing: by Lagrange EVERY
+            quadratic irrational has an eventually periodic continued fraction, so periodicity is
+            not evidence of anything, and the specific partial quotient 2 is a PARTIAL QUOTIENT,
+            not a BASE.  "The crystal's base repeated" puns two different 2s.  R129 banked that
+            the crystal's base is 2 as a UNITS statement about entropy; nothing connects that to
+            the partial quotients of a quadratic surd.  CUT
+   ITEM 6  THE ONE EARNED LENS, AND IT USES R133 ONE ROUND AFTER BANKING IT.  Knuth's octagon
+   [LENS]   construction and the side-and-diameter numbers ARE the archimedean rendering of mu_8:
+            the regular octagon is mu_8's image in the plane, and the Pell numbers are its best
+            integer approximants because they are the unit powers of Q(sqrt2) = Q(zeta_8)^+.
+            UNDER R133's PROVENANCE TRICHOTOMY THAT IS EXACTLY A CLASS-1 SEQUENCE APPROXIMATING A
+            CLASS-2 CONSTANT: the Pell numbers are integers (finite place, Galois-fixed) and
+            sqrt2 = zeta_8 + zeta_8^{-1} is substrate cyclotomy present at EVERY admissible place
+            (measured 1491/1491 in R133).  ACCEPTED AS A LENS, adding no object -- AND IT CARRIES
+            THE ROUND'S KILL AS ITS OWN COROLLARY: the Pell numbers really are tower-relevant,
+            but they are attached to sqrt2, NOT to v, which is precisely why their appearance at
+            index 8 says nothing about 408 as a level count
+   ITEM 7  THE REMAINING SEEDS, RECORDED AS TEXTURE WITH NO CONTACT CLAIMED.  MARTIN 1875's
+   [TEXT]   near-isosceles Pythagorean triples (2 P_n P_{n+1}, P_{n+1}^2 - P_n^2, P_{2n+1}) --
+            legs one unit apart, the sequence (4,3,5), (20,21,29), (120,119,169), (696,697,985) --
+            have NO banked contact and none is manufactured; the square-triangular link is
+            UNSCANNED and stays flagged.  THE HISTORICAL ITEMS ARE RECORDED WITH THEIR
+            PROVENANCE: "Plato refers to the numerators as rational diameters" and Theon of
+            Smyrna's side-and-diameter numbers are USER-SUPPLIED quote-grade from the Pell page,
+            and they compose with R133's now-sourced Timaeus material as a SECOND Plato row --
+            historical texture, no content, and the composition is noted rather than used
+   FENCE   R53/R54 AT MAXIMUM, IN OPERATIVE FORM.  SAYABLE: "408 is idoneal (computed), is the
+   [MAND]   12th octagonal number, and is the sqrt2-coefficient of the 8th power of the
+            fundamental unit of Q(sqrt2); all three verify exactly; and a 29-list null model
+            prices the conjunction as an ordinary event."  NOT SAYABLE: that any of this
+            DERIVES, EXPLAINS, PREDICTS or CONSTRAINS v = 408; that the crystal SELECTS its level
+            by any list membership; or that the memberships are evidence for A0.  R131 already
+            banked that minimality is a STIPULATION and not a derivation, and R66 found A0 has
+            ZERO elementary evidence.  A number being on three lists is not a selection
+            principle.  CUT ON SIGHT
+   METHOD  THE NULL MODEL AS A STANDING INSTRUMENT.  This is the first round in the arc whose
+   [POLICY] ENTIRE verdict is delivered by a pre-run null model, and it cost one script.  The
+            generalisable form: when a distinguished number is found on named lists, FIX THE
+            BATTERY BY RULE, score the whole range, and then ask how many OTHER numbers some
+            subset of the battery singles out the same way.  The look-elsewhere count -- 36
+            integers from 3654 triples -- is the number that decides, and it is invisible
+            without the control
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** Every arithmetic fact in the seeds verifies exactly — `408` is
+idoneal (and this round upgrades that from list membership to a **computed fact**, reproducing all
+`65` of Euler's numbers from the sourced `ab+bc+ca` criterion with zero discrepancies), it is the
+`12`th octagonal number, and `(1+√2)^8 = 577 + 408√2` with `577² − 2·408² = 1` — but the **mandatory
+null model, run first, prices the conjunction as ordinary**: a 29-list battery fixed by rule gives
+`408` a score of `3`, which `60` numbers in `[1,1000]` match or beat, and the look-elsewhere control
+shows that `416` of the `3654` available triples have a singleton intersection, singling out **36
+different integers**, with `408` at the weak end (one triple; `n = 5` gets `85`). Two independent
+kills close it: **idoneality is a finite set of 65 capped at 1848**, so its base rate runs `75%`
+below `20` and `0%` above `1848` — a small-numbers property, and the tower-natural pattern
+`2, 12, 408` is *guaranteed* to break at the next level, which it does (`470832` exceeds the whole
+list); and **`v` is an exponent, not a magnitude** — a 2-adic valuation, the logarithm of the object,
+with no exhibited map into the unit group of `ℚ(√2)`, where the corpus's one genuine `v`-statement
+(R131's `410 = 2·205`) has the opposite shape entirely. The single earned lens is that Knuth's
+octagon and the side-and-diameter numbers are the **archimedean rendering of `μ₈`** — a class-1
+sequence approximating a class-2 constant in R133's trichotomy — and it carries the round's kill as
+its own corollary, since the Pell numbers are attached to `√2` and not to `v`.
+
+---

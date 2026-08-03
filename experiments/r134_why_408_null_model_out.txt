@@ -1,0 +1,141 @@
+==============================================================================
+1. IS 408 IDONEAL?  CERTIFIED BY COMPUTATION, NOT BY LIST MEMBERSHIP
+==============================================================================
+  Criterion (sourced verbatim on the page): n is idoneal iff it CANNOT
+  be written as ab + bc + ca for DISTINCT positive integers a, b, c.
+  408: exhaustive search over all a < b < c -> NO representation exists => IDONEAL
+  recomputed idoneal set below 2000: 65 numbers
+  Euler's list as transcribed by the scan:  65 numbers
+  SETS AGREE: True
+  408 in the recomputed set: True
+  => THE SOURCING GAP IS SIDESTEPPED: 408's idoneality is now a
+     COMPUTED FACT, independent of both the page's list and the
+     unsourced class-group framing.
+
+==============================================================================
+2-3. THE PELL AND OCTAGONAL IDENTITIES, EXACT
+==============================================================================
+  (1+sqrt2)^1  = 1 + 1 sqrt2      a^2 - 2 b^2 = -1
+  (1+sqrt2)^2  = 3 + 2 sqrt2      a^2 - 2 b^2 = 1
+  (1+sqrt2)^4  = 17 + 12 sqrt2      a^2 - 2 b^2 = 1
+  (1+sqrt2)^8  = 577 + 408 sqrt2      a^2 - 2 b^2 = 1
+  (1+sqrt2)^16 = 665857 + 470832 sqrt2      a^2 - 2 b^2 = 1
+  => 408 IS the sqrt2-coefficient of (1+sqrt2)^8: True, and 577^2 - 2*408^2 = 1
+  408 = 12*(3*12-2) = 408  -> the 12th octagonal number: True
+
+==============================================================================
+4. THE MANDATORY NULL MODEL
+==============================================================================
+  The battery below is fixed by a RULE, not by inspection of 408:
+  every classical named integer sequence of comparable sparsity that a
+  reader would have accepted as 'a real list'.  Polygonal numbers are
+  included for EVERY order 3..12 (not just the octagonal one), and the
+  linear-recurrence families for every classical member.  If 408 is
+  special the score should be an outlier; if the memberships are the
+  look-elsewhere effect, it will not be.
+
+  battery: 29 sequences, densities in [1,1000]:
+    base-10 palindrome      108  (10.80%)
+    idoneal                  62  ( 6.20%)
+    3-gonal                  44  ( 4.40%)
+    perfect power            40  ( 4.00%)
+    4-gonal                  31  ( 3.10%)
+    repdigit                 27  ( 2.70%)
+    5-gonal                  25  ( 2.50%)
+    6-gonal                  22  ( 2.20%)
+    centered square          22  ( 2.20%)
+    7-gonal                  20  ( 2.00%)
+    8-gonal                  18  ( 1.80%)
+    centered hexagonal       18  ( 1.80%)
+    9-gonal                  17  ( 1.70%)
+    tetrahedral              17  ( 1.70%)
+    10-gonal                 16  ( 1.60%)
+    11-gonal                 15  ( 1.50%)
+    Fibonacci                15  ( 1.50%)
+    Lucas                    15  ( 1.50%)
+    highly composite         15  ( 1.50%)
+    12-gonal                 14  ( 1.40%)
+    square pyramidal         13  ( 1.30%)
+    cube                     10  ( 1.00%)
+    Jacobsthal               10  ( 1.00%)
+    powers of 2              10  ( 1.00%)
+    Pell                      9  ( 0.90%)
+    2^k - 1                   9  ( 0.90%)
+    half-companion Pell       8  ( 0.80%)
+    Catalan                   7  ( 0.70%)
+    factorial                 6  ( 0.60%)
+
+  distribution of membership counts over n in [1,1000]:
+    0 membership(s):  656 numbers  ( 65.6%)
+    1 membership(s):  199 numbers  ( 19.9%)
+    2 membership(s):   85 numbers  (  8.5%)
+    3 membership(s):   33 numbers  (  3.3%)
+    4 membership(s):   12 numbers  (  1.2%)
+    5 membership(s):    4 numbers  (  0.4%)
+    6 membership(s):    3 numbers  (  0.3%)
+    7 membership(s):    1 numbers  (  0.1%)
+    8 membership(s):    2 numbers  (  0.2%)
+    9 membership(s):    2 numbers  (  0.2%)
+    10 membership(s):    2 numbers  (  0.2%)
+    28 membership(s):    1 numbers  (  0.1%)
+
+  408 scores 3: ['8-gonal', 'Pell', 'idoneal']
+  numbers in [1,1000] scoring >= 3: 60  (6.0%)
+  408's rank by score (ties by value): 52 of 1000
+  the top scorers: [1, 2, 5, 3, 4, 7, 8, 6, 9, 55, 120, 11]
+  MAX score achieved anywhere: 28
+
+  AND THE CONTROL THAT MATTERS -- how many OTHER n in [1,1000] are
+  simultaneously on ALL THREE of the lists the seeds used?
+    Pell AND octagonal AND idoneal: [1, 408]
+    Pell & octagonal      : [1, 408]
+    Pell & idoneal        : [1, 2, 5, 12, 70, 408]
+    octagonal & idoneal   : [1, 8, 21, 40, 133, 280, 408]
+
+==============================================================================
+5. THE TYPE CHECK -- WHAT KIND OF NUMBER IS v = 408?
+==============================================================================
+  v is defined by  v = v_2(p* - 1),  the 2-ADIC VALUATION of p* - 1:
+    p* - 1 = 3 * 2^408, and v_2(p* - 1) = 408  (odd part 3)
+  So v is an EXPONENT: a count of levels in the fold tower, i.e. the
+  LOGARITHM of a structure, not a magnitude in any ring the seeds use.
+  A Pell coefficient 408 is a MAGNITUDE in Z[sqrt2]; an octagonal index
+  is a MAGNITUDE in Z; idoneality is a property of a DISCRIMINANT.
+  For the seeds' mechanism to be a mechanism, a map must be exhibited
+  sending the tower's LEVEL COUNT into the unit group of Q(sqrt2).
+  NONE IS.  Compare: the tower's own arithmetic uses v through 2^v, and
+  2^408 is the object; 408 is its logarithm.
+    2^408 mod (interesting things) is where the tower lives; e.g.
+    2^408 = 1 mod 5 (R133), and log2(p*) = 410 = 2*205.
+  THE HONEST TEST: does ANY banked statement use v as a magnitude?
+  R131's off-tuning result uses BIT LENGTH 410 = 2 * 205 -- a magnitude
+  statement about log2 p*, and it is a DIVISIBILITY fact (205 odd), not
+  a list membership.  That is the shape a real v-statement has.
+
+==============================================================================
+6. THE LOOK-ELSEWHERE CONTROL -- THE ONE THAT DECIDES THE ROUND
+==============================================================================
+  Section 4 shows 408 scoring 3 of 29, a 6.0% event.  But the seeds do
+  not claim a high score: they claim that Pell AND octagonal AND idoneal
+  meet at 408 and (below 1000) nowhere else but 1.  That is TRUE.
+  THE QUESTION IS WHETHER IT IS RARE, and the honest test is: for how
+  many n in [1,1000] does SOME triple of battery lists single n out the
+  same way?  With 29 lists there are C(29,3) = 3654 triples to look in.
+
+  triples of lists whose nontrivial intersection is a SINGLE number:
+    such triples: 416 of 3654
+    DISTINCT n singled out this way: 36  (3.6% of [1,1000])
+    408 among them: True  (via 1 distinct triples)
+    the n singled out by the MOST triples: [(5, 85), (2, 68), (4, 48), (3, 40), (8, 37), (7, 34), (55, 12), (6, 10), (9, 9), (12, 8), (120, 8), (64, 7), (11, 5), (21, 5), (91, 4)]
+
+  PAIRS of lists whose nontrivial intersection is a SINGLE number:
+    such pairs: 112 of 406
+    DISTINCT n singled out: 45  (4.5% of [1,1000])
+    408 among them: True (via [('8-gonal', 'Pell')])
+
+  VERDICT ON THE NULL MODEL: the coincidence is REAL AS ARITHMETIC and
+  UNREMARKABLE AS EVIDENCE.  A battery of 29 ordinary lists singles out
+  36 different integers by SOME triple, so 'there is a triple of
+  named lists meeting only at n' is a property a large fraction of small
+  integers has.  Selecting the triple AFTER seeing 408 is exactly the
+  look-elsewhere effect, and the seeds were selected that way.
