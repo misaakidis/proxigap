@@ -36005,3 +36005,121 @@ and the prize-adjacent identification carries its counting-law verdict: a lens, 
 object R159 priced as a null.
 
 ---
+
+## R162 (dark halos, π and the prime, moments) — **consult-backwards changed all three items**: R51's dark-matter kill turns out to be about the *photon*, so substituting the **probe** repairs the coupling — but *gravitates* has no in-model referent (R147), so the phenomenon is only **half-defined**; the Ω = 1 contact is a **stitch on R54's existing flatness row**, which already scores **0 bits under either reading**; and the repository's one `Moments.lean` is the **ensemble** level, making the two-level fence a live hazard rather than a precaution. Dark fraction verified **monotone**, reaching 1 at the terminus (2026-08-03)
+
+*Adjudicates `notes/darkmatter_pi_moments.md` ("For R162" is the spec). Verification in
+`experiments/r162_dark_pi_moments.py`, transcript in `experiments/r162_dark_pi_moments_out.txt`; all
+cites checked mechanically, ALL PRESENT. **Fences verbatim: dictionary language for all cosmology; A0
+untouched; no spatial/halo geometry claims; nothing feeds BIT-GAIN.***
+
+### R162.0 Verdicts
+
+```text
+   ITEM a  R51 CONSULTED FIRST, AND ITS KILL IS ABOUT THE PHOTON -- WHICH IS WHAT LETS THE BRIEF'S
+   [PREC]   MOVE THROUGH, AND ONLY HALFWAY.  R51 banked that the draft derived dark matter from "the
+            modes that do NOT couple to the photon", that R50.6 killed the photon, and that with no
+            photon there is "no coupling for anything to lack"; both candidate identifications --
+            dyadic MODES in the dual group and sporadic CONFIGURATIONS -- were killed as different
+            kinds of object with no map proposed, "and neither is dark matter".  WHAT THE BRIEF'S
+            MOVE REPAIRS: substituting THE PROBE (a banked object, the q syndrome rows) for the
+            killed PHOTON makes "does not couple" well defined again, band-darkness being banked
+            (R135's systematic absence, R128's amplitude-zero precision) -- so R51's FIRST kill,
+            being about the photon, does not reach this formulation
+   ITEM a2 WHAT IT DOES NOT REPAIR IS THE ROUND'S FIRST CORRECTION: THE DARK-MATTER PHENOMENON IS
+   [CORR]   "WEIGHT THAT GRAVITATES BUT DOES NOT COUPLE TO LIGHT", AND *GRAVITATES* HAS NO IN-MODEL
+            REFERENT.  R147 withdrew the gravity noun -- no banked object is the model's gravity --
+            and R160 banked that what survives at the substrate is the ARROW/CONTRACTION.  SO THE
+            PHENOMENON IS ONLY HALF-DEFINED IN-MODEL: THE INVISIBLE HALF IS BANKED AND THE
+            GRAVITATING HALF IS PRECISELY THE ABSENT ONE.  VERDICT: the phenomenon-level half banks
+            (weight with zero band syndrome IS mass-without-light, the defining object rather than
+            an analogy), WHILE R51's IDENTIFICATION KILL STANDS UNCHANGED -- no in-model object IS
+            dark matter, and this round proposes none
+   ITEM a3 THE DOMINANCE CANDIDATE, MADE EXACT AND MEASURED.  At depth k the accessible spectrum is
+   [EXACT]  the surviving modes {r : 2^k | r}, of which exactly ONE is r = 0 (the conserved total,
+            the weight) and the rest are rows the probe could in principle see; so DARK FRACTION(k)
+            := 1/(n/2^k) = 2^k/n.  MEASURED at v = 4, 6, 10, 20: surviving modes [16,8,4,2,1],
+            [64,32,...], [1024,512,...], [2^20,...] with dark fraction [0.0625, 0.125, 0.25, 0.5,
+            1.0] and its analogues, MONOTONE NON-DECREASING at every tower and reaching EXACTLY 1
+            at the terminus.  SO THE DARK-TO-LIT RATIO IS MONOTONE UNDER THE ARROW AND THE WEIGHT
+            IS THE LAST THING STANDING -- R138.1's tower bottom read as a visibility statement, with
+            R161's corrected filter as the mechanism (the odd modes, layer 0, R160's one-per-step
+            casualty, go first, so the probe-visible fraction can only shrink).  DICTIONARY BAR
+   ITEM a4 THE HALO FENCE, STATED PLAINLY: THIS SAYS NOTHING ABOUT SPATIAL PROFILES OR ROTATION
+   [MAND]   CURVES.  A halo is a SPATIAL DISTRIBUTION and the model supplies NO substrate geometry
+            for one -- no metric (R91), no distance on the domain, and R160's three curvatures
+            undefined/extremal/domainless.  THE CLAIM IS A SPECTRAL BOOKKEEPING STATEMENT ABOUT
+            VISIBILITY AND NOT A DISTRIBUTION OF ANYTHING IN SPACE
+   ITEM b  PI IS NOT DERIVED FROM THE PRIME, AND THE BANKED TRICHOTOMY IS THE REASON: pi is CLASS
+   [ABS]    3, ARCHIMEDEAN-LIMIT-ONLY, while p* is a substrate object.  PI IS THE PRICE OF DRAWING
+            THE 2-ADIC SUBSTRATE ON A CIRCLE, never a substrate output; in rho_c = 3H^2/8 pi G the
+            pi enters through 3-space sphere geometry, which is pure rendering and consistent
+   ITEM b2 AND THE "REAL CONTACT" IS A STITCH ON A ROW THAT ALREADY EXISTS -- WITH A VERDICT THE
+   [CORR]   BRIEF DID NOT ANTICIPATE.  R54's validation table ALREADY CARRIES FLATNESS, as its own
+   [EXACT]  BEST ROW, and prices it: "flatness Omega = 1.000 +/- 0.001 ... 0 BITS UNDER EITHER
+            READING, and the two readings exhaust the options: q free implies the row is a FIT;
+            q := n/log2 p (the counting-cone grid index) implies the row is a TAUTOLOGY.  THE TABLE
+            HAS NO LOAD-BEARING ROW."  SO THE Omega = 1 = KNIFE-EDGE OBSERVATION IS A STITCH AND IT
+            INHERITS THAT NEGATIVE VERDICT: THE FLATNESS READING IS A FIT OR A TAUTOLOGY, NEVER
+            EVIDENCE.  The capacity ratio is computed here only to show the identification is
+            arithmetically exact -- q log2(p)/n = 4096*256/2^20 = 1.000000 at the prize -- WHICH IS
+            PRECISELY WHY IT IS A TAUTOLOGY UNDER THE SECOND READING.  A0 IS UNTOUCHED: the tuning
+            is the banked hinge and this is NOT new evidence for it
+   ITEM c  THE MOMENT NAMING IS EXACT AND COSTS NOTHING: sigma_s(c) = sum_i (omega^{x_i})^s IS the
+   [NAME]   s-th moment of the configuration's atomic spectral measure on the rendered circle, and
+            THE BAND CONDITION IS "THE FIRST q MOMENTS VANISH".  This is not an import -- it is what
+            the probe already computes, the power-sum form being the corpus's own definition of the
+            syndrome
+   ITEM c2 AND THE MACHINE-CHECKED CITE THE BRIEF GAVE IS WRONG IN A WAY THAT MATTERS.  The brief
+   [CORR]   names "Moment/QuantizedMoment/FirstMoment.lean"; the repository has EXACTLY ONE matching
+   [EXACT]  file, Proxigap/Moments.lean, and its declarations are listCount, ballVol, coBallVol,
+            sum_listCount, sum_listCount_sq, card_nonemptyList_le, paley_zygmund -- THE
+            SECOND-MOMENT METHOD ON THE ENSEMBLE COUNT, i.e. R85's LEVEL.  THERE IS NO
+            CONFIGURATION-MOMENT LEAN FILE, AND THE ONE FILE NAMED "Moments" IS THE ENSEMBLE ONE.
+            SO THE TWO-LEVEL FENCE IS NOT A PRECAUTION BUT A LIVE HAZARD THE REPOSITORY'S OWN
+            NAMING CREATES, and it must be stated in exactly that form: CONFIGURATION MOMENTS ARE
+            THE SYNDROME (power sums of the lit points) WHILE Moments.lean IS THE ENSEMBLE
+            SECOND-MOMENT MACHINERY (Paley-Zygmund on the count).  SAME WORD, ONE LEVEL APART,
+            NEVER TO BE CONFLATED
+   ITEM c3 THE FOURTH NAME, WITH THE COUNTING LAW EXPLICIT AND THE THREE PRIOR NAMES CITED.  "harith
+   [LENS]   = does the truncated moment sequence (q moments, at exact capacity) determine the
+            configuration up to symmetry?" is a TRUNCATED TRIGONOMETRIC MOMENT PROBLEM at the
+            knife-edge, and it joins STRUCTURE ELUCIDATION (the molecular note), THE PHASE PROBLEM
+            (R98/R99, R143's third-name row) and UNIQUENESS OF INCOMPLETE TOMOGRAPHY WITH A
+            SPARSITY PRIOR (R144) -- all three verified present.  COUNTING LAW, APPLIED EXPLICITLY:
+            this is a ONE-SENTENCE RE-PHRASING OF harith in a new vocabulary, so IT IS A LENS ON
+            FAMILY B UNTIL INEQUIVALENCE IS PROVED -- THE FOURTH NAME OF ONE OBJECT, NOT A FOURTH
+            OBJECT -- supplying no new constraint, bound or computation, with BIT-GAIN 0.  ITS VALUE
+            IS THAT IT SAYS WHERE TO LOOK FOR PRIOR ART, exactly as R159's vanishing-sums naming
+            did; the Hamburger/Hausdorff/trigonometric names stay OWN-KNOWLEDGE and no scan is
+            warranted by this round
+   FENCE   VERBATIM.  DICTIONARY LANGUAGE FOR ALL COSMOLOGY -- "dark matter", "flatness" and "halo"
+   [MAND]   name in-model objects or nothing at all, and NO CLAIM IS MADE ABOUT ANY OBSERVATION.  A0
+            IS UNTOUCHED and item b2 is explicitly NOT new evidence for the tuning.  NO SPATIAL OR
+            HALO GEOMETRY CLAIMS (item a4).  R51's IDENTIFICATION KILL STANDS -- no in-model object
+            IS dark matter.  THE GRAVITATING HALF OF THE PHENOMENON HAS NO REFERENT (R147), so the
+            dominance claim is about VISIBILITY ONLY.  THE TWO-LEVEL MOMENT FENCE IS MANDATORY AND
+            CONCRETE (item c2).  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consult-backwards changed **all three** items. On the dark sector,
+R51's kill turns out to rest on the *photon* — "with no photon there is no coupling for anything to lack"
+— so substituting the **probe** legitimately repairs the coupling and band-darkness is the banked
+invisible half; but the phenomenon's other half, *gravitates*, is exactly the noun R147 withdrew, so
+**the dark-matter phenomenon is only half-defined in-model** and R51's identification kill stands
+untouched — while the dominance candidate does bank at the dictionary bar, with the dark fraction
+`2^k/n` verified **monotone non-decreasing** at four towers and reaching **exactly 1** at the terminus,
+the weight being the last thing standing. On π the answer is a clean **no** (class 3,
+archimedean-limit-only; π is the price of drawing the substrate on a circle), and the "real contact"
+turns out to be a **stitch on R54's existing flatness row** — which is that table's own *best* row and
+still scores **0 bits under either reading**, since `q` free makes it a fit and `q := n/log₂p` makes it a
+tautology; the capacity ratio computes to `1.000000` at the prize, *which is the tautology arriving
+again*. On moments the naming is exact and free, but the brief's machine-checked cite is wrong in a way
+that matters: the repository's one `Moments.lean` contains `listCount`, `paley_zygmund` and the rest —
+**the ensemble second-moment method**, R85's level — so there is no configuration-moment Lean file and
+the two-level fence is a **live hazard created by the repository's own naming** rather than a
+precaution. The fourth name banks as a lens with the counting law explicit and the three prior names
+cited, BIT-GAIN 0.
+
+---
