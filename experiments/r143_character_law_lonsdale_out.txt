@@ -1,0 +1,121 @@
+==============================================================================
+A. LEG (ii) -- THE DFS THEOREM, CHECKED AND CORRECTED TWICE
+==============================================================================
+  R142's dilation: U|c>|0> = |fold c> tensor |d(c)>, unitary because the
+  pair (fold c, d) determines c -- c(y) = (fold c(y) + d(y))/2.  For
+  |psi> = sum alpha_c |c>, tracing out the register gives
+      rho_out = sum over d0 of |phi_{d0}><phi_{d0}|,
+      |phi_{d0}> = sum over {c : d(c) = d0} of alpha_c |fold c>.
+  SO THE CHANNEL IS UNITARY EXACTLY ON SUBSPACES WHERE d IS CONSTANT.
+
+  A1. SIZE-1 FOLD CLASSES ARE EXACTLY THE Q-VACUUM (the note's leg):
+    n=  8 t= 4: singleton classes     6, Q-vacuum     6, C(n/2,t/2) =     6, EQUAL: True
+    n= 16 t= 4: singleton classes    28, Q-vacuum    28, C(n/2,t/2) =    28, EQUAL: True
+    n= 16 t= 6: singleton classes    56, Q-vacuum    56, C(n/2,t/2) =    56, EQUAL: True
+    n= 16 t= 8: singleton classes    70, Q-vacuum    70, C(n/2,t/2) =    70, EQUAL: True
+    n= 12 t= 6: singleton classes    20, Q-vacuum    20, C(n/2,t/2) =    20, EQUAL: True
+
+  A2. CORRECTION ONE, AND IT IS A GENUINE STRENGTHENING: THE DFSs ARE
+      THE LEVEL SETS OF d, NOT ONLY THE Q-VACUUM.  On any level set
+      {c : d(c) = d0} the fold is INJECTIVE (since (fold c, d) determines
+      c), so the channel restricts to an ISOMETRY there.  Checked, with
+      Q constant on each level set (Q = (n/2) sum d^2, R107 half-range):
+    n=  8 t= 4:   41 level sets; fold injective on every one: True; Q constant on every one: True; d=0 set has 6 members
+    n= 16 t= 6: 3025 level sets; fold injective on every one: True; Q constant on every one: True; d=0 set has 56 members
+    n= 16 t= 8: 3281 level sets; fold injective on every one: True; Q constant on every one: True; d=0 set has 70 members
+      SO 'THE DFS IS THE Q-VACUUM' IS TOO STRONG AS A UNIQUENESS CLAIM.
+
+  A3. BUT THE Q-VACUUM *IS* DISTINGUISHED, TWICE, AND THAT RESCUES THE
+      LEG IN A SHARPER FORM.  (i) It is the UNIQUE ZERO-ENERGY DFS, since
+      Q = 0 iff d = 0.  (ii) It is the UNIQUE DFS WHOSE FOLD IMAGE IS THE
+      FULL CONFIGURATION SPACE ONE LEVEL DOWN -- R135's banked bijection.
+      On d0 != 0 the image is constrained: sites with d0 != 0 are
+      forced to folded value 1.  CHECKED:
+    n=  8 t= 4: d=0 level set folds ONTO all (2)-subsets of Z/4: True (|d=0| = 6 = C(4,2) = 6)
+    n= 16 t= 8: d=0 level set folds ONTO all (4)-subsets of Z/8: True (|d=0| = 70 = C(8,4) = 70)
+    n= 16 t= 6: d=0 level set folds ONTO all (3)-subsets of Z/8: True (|d=0| = 56 = C(8,3) = 56)
+
+  A4. CORRECTION TWO: THE DFS IS A ONE-STEP NOTION, AND THE MULTI-STEP
+      DFS IS R114's LADDER.  The fold image of the Q-vacuum is ALL
+      (t/2)-subsets one level down -- most of which are NOT Q-vacuum
+      there, so they decohere at the NEXT step.  DFS_k := configurations
+      whose class is a singleton at each of the first k steps =
+      configurations invariant under the subgroup H_k of order 2^k,
+      counted C(n/2^k, t/2^k).  CHECKED:
+    n= 16 t= 8: (k, |DFS_k|, C(n/2^k,t/2^k), H_k-invariant?) = [(1, 70, 70, True), (2, 6, 6, True), (3, 2, 2, True)]
+    n= 16 t= 4: (k, |DFS_k|, C(n/2^k,t/2^k), H_k-invariant?) = [(1, 28, 28, True), (2, 4, 4, True)]
+    n= 32 t= 8: (k, |DFS_k|, C(n/2^k,t/2^k), H_k-invariant?) = [(1, 1820, 1820, True), (2, 28, 28, True), (3, 4, 4, True)]
+    n= 32 t=16: (k, |DFS_k|, C(n/2^k,t/2^k), H_k-invariant?) = [(1, 12870, 12870, True), (2, 70, 70, True), (3, 6, 6, True), (4, 2, 2, True)]
+    n= 64 t=16: (k, |DFS_k|, C(n/2^k,t/2^k), H_k-invariant?) = [(2, 1820, 1820, True), (3, 28, 28, True), (4, 4, 4, True)]
+      SO THE DECOHERENCE-FREE HIERARCHY IS EXACTLY R114's STABILIZER
+      LADDER -- 'Q = 0 is only the BOTTOM RUNG' read as a quantum
+      statement, with rung k = the k-step decoherence-free subspace.
+
+  A5. THE DECOHERENCE RATE, MEASURED AGAINST THE PREDICTION.  rho_out has
+      RANK = the number of distinct d-values in the support of |psi>, so a
+      superposition over ONE fold class (all d distinct) is maximally
+      decohered -- rank = class size = 2^B -- while one inside a d-level
+      set stays PURE (rank 1).  MEASURED at n = 16, t = 4:
+      fold class of size  16: distinct d-values =  16, so rank(rho_out) = 16, B = log2(size) = 4, erased bits = 4
+
+==============================================================================
+B. LEG (iii) -- CANONICAL ORBIT STATES, WITH THE ACTION CORRECTLY SCOPED
+==============================================================================
+  SCOPING FIRST, BECAUSE THE BANKED RESULT IS ABOUT A DIFFERENT SET.
+  R106's orbits are H-orbits on N-hat, the DUAL OF THE DOMAIN (n points),
+  and its stabilizer irreps are 1-dimensional because H is abelian.  THAT
+  IS NOT H = span{|c>} (dimension C(n,t)).  So leg (iii) is an
+  APPLICATION OF THE MECHANISM to a different action -- the TRANSLATION
+  action on CONFIGURATIONS -- and must be stated as such, not cited.
+  WHAT THE MECHANISM GIVES THERE: for a translation orbit of size L,
+  the canonical states are |psi_k> = L^{-1/2} sum_j omega_L^{jk} |T^j c0>
+  -- UNIFORM MAGNITUDES, L-th ROOT OF UNITY PHASES -- and they diagonalise
+  the translation operator.  VERIFIED:
+    n=  8 t= 3:    56 canonical orbit states -- uniform magnitude AND translation eigenvector AND root-of-unity phase: failures = 0
+    n= 12 t= 4:   495 canonical orbit states -- uniform magnitude AND translation eigenvector AND root-of-unity phase: failures = 0
+    n= 16 t= 4:  1820 canonical orbit states -- uniform magnitude AND translation eigenvector AND root-of-unity phase: failures = 0
+  SO THE PHASES THE MODEL'S OWN QUANTIZATION SELECTS ARE L-th ROOTS OF
+  UNITY WITH L | n -- i.e. n-th roots of unity.  NO CONTINUOUS PHASE
+  FREEDOM IS PRODUCED.
+
+==============================================================================
+C. ITEM L1 -- THE LONSDALE CELLS, WITH THE COUNTING LAW APPLIED FIRST
+==============================================================================
+  DEFINITION CHOSEN FOR CHECKABILITY: a cell is ORBIT-COMPLETE if every
+  fibre with >= 2 members lies inside a SINGLE AGL(1, Z/n)-orbit of
+  configurations -- i.e. symmetry alone explains every coincidence.
+  THE COUNTING LAW FIRES BEFORE ANY COMPUTATION: that is exactly
+  HARITH.IS.FIBRE.TRANSITIVITY ('every fibre is a single orbit of the
+  known symmetry group'), a member of family B.  SO L1 IS A LENS ON
+  FAMILY B AND ITS COMPUTATION IS A RE-READING OF THE CENSUS, NOT A NEW
+  MEASUREMENT.  Stated up front so the list below is not oversold.
+
+     n   t   w     p  fibres  multi  orbit-complete?  null rate  log2|AGL|
+     8   3   1    97      40      8               no      0.000  5.0 bits
+     8   4   2    97      69      1              YES      0.270  5.0 bits
+    16   4   2    97    1609    201               no      0.000  7.0 bits
+    16   4   3    97    1817      1              YES      0.003  7.0 bits
+    16   6   2    97    4728   2224               no      0.000  7.0 bits
+    16   8   3    97   12457    409               no      0.000  7.0 bits
+    16   8   2   193   10817   1777               no      0.000  7.0 bits
+
+  NULL-MODEL DISCIPLINE, AND THE BANKED WARNING IS OBSERVED: the corpus
+  banked NEG.PTE.UNIFORM.NULL ('the uniform-syndrome model is wrong in
+  BOTH directions and is not a bound of either sign'), so the null here is
+  NOT uniform syndromes -- it is a PERMUTATION null that re-partitions the
+  same configurations into blocks with the SAME SIZE PROFILE and asks how
+  often every multi-block lands inside one AGL-orbit.  A null rate near 1
+  means orbit-completeness is CHEAP at that cell and carries no
+  information; a null rate near 0 means it is informative.
+
+  THE RELATION TO R111, EXACTLY.  |AGL(1, Z/n)| = n * phi(n), so symmetry
+  can explain at most log2(n phi(n)) bits of coincidence -- and at the
+  prize n = 2^20 that is 20 + 19 = 39 BITS, WHICH IS R111's CEILING TO
+  THE DIGIT.  R111 bounds symmetry's reach FROM ABOVE (39 bits against a
+  ~10^6-order deficit); L1 measures FROM BELOW (at which cells do those
+  bits suffice to explain every coincidence).  THE TWO ARE THE SAME
+  QUANTITY read as a budget and as a sufficiency test.
+    n = 2^3 : log2|AGL| = log2(n) + log2(phi(n)) = 3 + 2 = 5 bits
+    n = 2^4 : log2|AGL| = log2(n) + log2(phi(n)) = 4 + 3 = 7 bits
+    n = 2^5 : log2|AGL| = log2(n) + log2(phi(n)) = 5 + 4 = 9 bits
+    n = 2^20: log2|AGL| = log2(n) + log2(phi(n)) = 20 + 19 = 39 bits

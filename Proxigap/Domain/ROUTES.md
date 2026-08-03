@@ -33449,3 +33449,158 @@ dark-state gap does not close but **moves** to a new candidate object requiring 
 its own round.
 
 ---
+
+## R143 (the character design law + the Lonsdale cells) — **the theorem candidate lands but is corrected twice, and both corrections strengthen it**: the decoherence-free subspaces are the **level sets of the anti-invariant component `d`** (the `Q`-vacuum is the `d = 0` one, distinguished as the unique zero-energy DFS *and* the unique one folding **onto** the full space below), and the DFS is a **one-step** notion whose multi-step version is **exactly R114's stabilizer ladder**. Leg (iii) holds with the action re-scoped. And L1's answer is honest and small: **orbit-completeness holds only where there is almost nothing to explain** (2026-08-03)
+
+*Adjudicates `notes/amplitude_design_law_lonsdale.md` ("For R143" is the spec). Verification in
+`experiments/r143_character_law_lonsdale.py`. **Fences verbatim: the law governs CANONICAL states only
+— arbitrary states remain definable, and the claim is about what the model's own principles select; QM's
+continuous amplitudes are NOT refuted, merely never produced in-model; the Lonsdale lens is scaffolding,
+not authority; nothing feeds BIT-GAIN.***
+
+### R143.0 Verdicts
+
+```text
+   LEG i   GAUGE STATICALLY: CITED, NOTHING NEW.  R142 proved no banked object is a non-diagonal
+   [CITE]   observable on H, so amplitudes are invisible to everything banked.  A design law must
+            therefore come from beyond the static base -- which is what makes legs (ii) and (iii)
+            the only live ones, and the note's own triage (symmetry / dynamics / thermality) is
+            correct.  THERMALITY IS SILENT ON PHASES for the reason the note gives: the only
+            banked energy Q is diagonal, and Gibbs states of a diagonal Hamiltonian are MIXTURES
+   LEG ii  THE THEOREM CANDIDATE LANDS -- AND IS CORRECTED TWICE, BOTH TIMES UPWARD.  The
+   [THM]    verified core first.  A1: THE SIZE-1 FOLD CLASSES ARE EXACTLY THE Q-VACUUM, checked at
+   [EXACT]  (n,t) = (8,4), (16,4), (16,6), (16,8), (12,6) with counts 6, 28, 56, 70, 20 equal to
+            C(n/2, t/2) and set equality holding at every cell.  So the note's identification of
+            the B = 0 sector is right
+   LEG ii-a CORRECTION ONE: THE DECOHERENCE-FREE SUBSPACES ARE THE LEVEL SETS OF d, NOT ONLY THE
+   [CORR]   Q-VACUUM.  R142's dilation is U|c>|0> = |fold c> tensor |d(c)> with d the
+   [EXACT]  anti-invariant component, so tracing out gives rho_out = sum_{d0} |phi_{d0}><phi_{d0}|
+            and THE CHANNEL IS UNITARY EXACTLY ON SUBSPACES WHERE d IS CONSTANT.  On any level set
+            {c : d(c) = d0} the fold is INJECTIVE, since (fold c, d) determines c -- VERIFIED at
+            (8,4), (16,6), (16,8) over 41, 3025 and 3281 level sets, injective on every one, with
+            Q CONSTANT on every one (Q = (n/2) sum d^2, R107's half-range form).  SO "THE DFS IS
+            THE Q-VACUUM" IS TOO STRONG AS A UNIQUENESS CLAIM
+   LEG ii-b BUT THE Q-VACUUM IS DISTINGUISHED, TWICE, WHICH RESCUES THE LEG IN A SHARPER FORM.
+   [SHARP]  (i) IT IS THE UNIQUE ZERO-ENERGY DFS, since Q = 0 iff d = 0.  (ii) IT IS THE UNIQUE
+            DFS WHOSE FOLD IMAGE IS THE FULL CONFIGURATION SPACE ONE LEVEL DOWN -- R135's banked
+            bijection -- because for d0 != 0 the sites where d0 is nonzero are forced to folded
+            value 1 and the image is constrained.  VERIFIED at (8,4), (16,8), (16,6): the d = 0
+            level set folds ONTO all (t/2)-subsets of Z/(n/2), with |d = 0| = 6, 70, 56 =
+            C(n/2, t/2) exactly.  THE CORRECTED LEG: THE Q-VACUUM IS THE CANONICAL DFS -- the
+            zero-energy one, and the only one that folds onto everything
+   LEG ii-c CORRECTION TWO, AND IT IS THE ROUND'S BEST COMPOSITION: THE DFS IS A ONE-STEP NOTION,
+   [THM]    AND THE MULTI-STEP DFS IS EXACTLY R114's LADDER.  The fold image of the Q-vacuum is
+   [UNIFY]  ALL (t/2)-subsets one level down, most of which are NOT Q-vacuum there and so decohere
+            at the NEXT step -- so span(Q-vacuum) is decoherence-free for one application and not
+            for the semigroup.  DEFINE DFS_k = configurations whose class is a singleton at each
+            of the first k steps; then DFS_k = the H_k-INVARIANT configurations, H_k the subgroup
+            of order 2^k, counted C(n/2^k, t/2^k).  VERIFIED BY CONSTRUCTION (not filtering) at
+            (16,8): 70, 6, 2 at k = 1, 2, 3; (16,4): 28, 4; (32,8): 1820, 28, 4; (32,16): 12870,
+            70, 6, 2; (64,16): 1820, 28, 4 -- every count equal to C(n/2^k, t/2^k) and every
+            constructed set verified H_k-invariant.  SO THE DECOHERENCE-FREE HIERARCHY IS R114's
+            STABILIZER LADDER: "Q = 0 is only the BOTTOM RUNG" read as a QUANTUM statement, with
+            RUNG k = THE k-STEP DECOHERENCE-FREE SUBSPACE.  A banked classical ladder acquires an
+            operational meaning it did not have
+   LEG ii-d THE DECOHERENCE RATE MATCHES THE PREDICTION EXACTLY.  rho_out has RANK equal to the
+   [CONF]   number of distinct d-values in the support, so a superposition over ONE fold class --
+            whose members all have distinct d -- is MAXIMALLY decohered, rank = class size = 2^B,
+            while a superposition inside a d-level set stays PURE.  Measured at n = 16, t = 4 on a
+            size-16 class: 16 distinct d-values, rank 16, B = 4, erased bits = 4.  R142's Landauer
+            accounting is reproduced with no free parameter
+   LEG iii CHARACTERS WHERE NONTRIVIAL: HOLDS, WITH THE ACTION RE-SCOPED, AND THE RE-SCOPING IS
+   [PART]   MANDATORY.  R106's orbits are H-ORBITS ON N-HAT, the DUAL OF THE DOMAIN (n points),
+   [PREC]   and its 1-dimensional stabilizer irreps are a statement about THAT set -- NOT about
+            H = span{|c>} of dimension C(n,t).  So leg (iii) is an APPLICATION OF THE MECHANISM to
+            a different action, the TRANSLATION action on CONFIGURATIONS, and must be stated as
+            such rather than cited.  APPLIED THERE IT DELIVERS: for a translation orbit of size L
+            the canonical states |psi_k> = L^{-1/2} sum_j omega_L^{jk} |T^j c0> have UNIFORM
+            MAGNITUDES and L-th ROOT-OF-UNITY PHASES and diagonalise the translation operator --
+            VERIFIED over 56, 495 and 1820 canonical orbit states at (8,3), (12,4), (16,4) with
+            ZERO failures on all three properties simultaneously.  L divides n, so the phases the
+            model's own quantization selects are n-th roots of unity
+   ITEM b1 THE INTEGRALITY COROLLARY IS A COROLLARY, NOT A SEPARATE ARGUMENT -- it follows from
+   [CONF]   leg (iii) in one line, because L | n forces every canonically selected phase into
+            mu_n.  THE MODEL SUPPORTS NO CONTINUOUS AMPLITUDE FREEDOM AMONG ITS CANONICAL STATES:
+            integrality, which R99 banked as the wall on the configuration side and R110 as the
+            reason the h-principle fails, reaches into the quantum layer as PHASE QUANTIZATION.
+            FENCE: this is about CANONICAL states; arbitrary states with arbitrary phases remain
+            definable in H, and nothing here refutes continuous amplitudes -- the model simply
+            never produces them
+   ITEM b2 THE PHASE-PROBLEM IDENTITY IS A NAMING AND IT IS EXACT.  The amplitudes the design law
+   [NAME]   cannot pin are the RELATIVE PHASES ON A DEGENERATE FIBRE; the data the probe cannot
+            measure is banked at R98/R99 as exactly that.  SO THE DESIGN-LAW GAP IS THE PHASE
+            PROBLEM, STATED IN THE EXTENSION -- and this is the THIRD name for one object after
+            the crystallographic phase problem and R142's off-diagonal content.  Costs one
+            sentence; adds no object
+   ITEM L1 THE LONSDALE CELLS, WITH THE COUNTING LAW APPLIED BEFORE THE COMPUTATION.  DEFINITION
+   [LENS]   CHOSEN FOR CHECKABILITY: a cell is ORBIT-COMPLETE if every fibre with >= 2 members
+   [MEAS]   lies inside a SINGLE AGL(1, Z/n)-orbit, i.e. symmetry alone explains every
+            coincidence.  THE COUNTING LAW FIRES FIRST: that is exactly HARITH.IS.FIBRE.
+            TRANSITIVITY ("every fibre is a single orbit of the known symmetry group"), a member
+            of FAMILY B -- SO L1 IS A LENS ON FAMILY B AND ITS COMPUTATION IS A RE-READING OF THE
+            CENSUS, NOT A NEW MEASUREMENT.  Stated up front so the list is not oversold
+   ITEM L1b MEASURED, SEVEN CELLS: orbit-complete at (8,4,2,97) and (16,4,3,97) ONLY; not at
+   [EXACT]  (8,3,1,97), (16,4,2,97), (16,6,2,97), (16,8,3,97), (16,8,2,193).  AND THE HONEST
+            READING IS SMALL: BOTH ORBIT-COMPLETE CELLS HAVE EXACTLY ONE MULTI-MEMBER FIBRE, while
+            the failures have 8, 201, 2224, 409 and 1777 of them.  SO ORBIT-COMPLETENESS HOLDS
+            ONLY WHERE THERE IS ALMOST NOTHING TO EXPLAIN, AND IT STOPS AS SOON AS THE CENSUS IS
+            POPULATED -- that is where "solve by symmetry, transfer inward" dies, and it dies
+            early
+   ITEM L1c THE NULL MODEL, AND THE BANKED WARNING IS OBSERVED.  NEG.PTE.UNIFORM.NULL banked that
+   [NULL]   the uniform-syndrome model "is wrong in BOTH directions and is not a bound of either
+            sign", so the null used here is NOT uniform syndromes: it is a PERMUTATION null that
+            re-partitions the same configurations into blocks with the SAME SIZE PROFILE and asks
+            how often every multi-block lands inside one AGL-orbit.  RATES: 0.270 at (8,4,2,97)
+            and 0.003 at (16,4,3,97), against 0.000 at all five failures.  SO ONE OF THE TWO
+            ORBIT-COMPLETE CELLS IS A CHEAP COINCIDENCE (27% under the null, carrying no
+            information) AND ONLY (16,4,3,97) IS INFORMATIVE.  Pricing before reading meaning,
+            per R134
+   ITEM L1d THE RELATION TO R111, EXACTLY, AND IT IS AN IDENTITY RATHER THAN AN ANALOGY.
+   [UNIFY]  |AGL(1, Z/n)| = n * phi(n), so symmetry can explain AT MOST log2(n phi(n)) = 2v - 1
+   [EXACT]  bits of coincidence -- 5 bits at n = 8, 7 at n = 16, 9 at n = 32, AND 39 BITS AT THE
+            PRIZE n = 2^20, WHICH IS R111's CEILING TO THE DIGIT.  R111 bounds symmetry's reach
+            FROM ABOVE (39 bits against a ~10^6-order deficit); L1 measures FROM BELOW (at which
+            cells those bits suffice to explain every coincidence).  THE TWO BOUNDS ARE THE SAME
+            QUANTITY read as a BUDGET and as a SUFFICIENCY TEST, and they agree: the budget is
+            tiny and it runs out immediately
+   REG     REGISTERED FOR THE BUILDER AFTER ITS #139 BATCH, NOT RUN.  L2, THE INVARIANT HIERARCHY:
+   [->BLD]  between full |chat|^2 (homometry) and total weight sit the PER-LAYER sums (R142's
+            registered layer tomography) -- are there same-layer-profile, different-|chat| pairs,
+            a genuine intermediate equivalence, or does the layer profile already separate
+            everything the full spectrum does?  L3, THE DIFFUSE-SCATTERING OBSERVABLE: the
+            powder-averaged off-comb |chat|^2 of the eps/near-flip ensemble minus the crystal
+            comb, with the melting band's bimodality read as its temperature dependence -- gives
+            the banked R75/R84 near-flip material its crystallographic name and one new curve
+   FENCE   VERBATIM.  THE LAW GOVERNS CANONICAL STATES ONLY: arbitrary states remain definable in
+   [MAND]   H and the claim is about what the model's own principles SELECT.  QM's CONTINUOUS
+            AMPLITUDES ARE NOT REFUTED -- they are simply never produced in-model.  THE LONSDALE
+            LENS IS SCAFFOLDING, NOT AUTHORITY: no verdict above cites her as a warrant, and L1's
+            list is priced by a null before any meaning is read into it.  LEG (iii) IS AN
+            APPLICATION of R106's mechanism to a DIFFERENT ACTION and must never be quoted as
+            R106's banked result.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The character design law banks as one composite claim whose
+centerpiece **lands and is corrected twice, both times upward**: the size-1 fold classes really are the
+`Q`-vacuum (checked at five cells), but the decoherence-free subspaces are the **level sets of the
+anti-invariant component `d`** — on each of which the fold is injective and `Q` is constant, verified
+over 41, 3025 and 3281 level sets — so "the DFS *is* the `Q`-vacuum" is too strong as uniqueness; what
+rescues the leg is that the `Q`-vacuum is distinguished **twice**, as the unique **zero-energy** DFS
+and as the unique DFS folding **onto** the whole configuration space one level down (R135's bijection,
+`|d = 0| = C(n/2, t/2)` exactly). The second correction is the round's best composition: the DFS is a
+**one-step** notion, since the `Q`-vacuum's image is mostly *not* vacuum below, and the multi-step
+`DFS_k` is exactly the `H_k`-invariant sector counted `C(n/2^k, t/2^k)` — verified by construction at
+five cells — so **the decoherence-free hierarchy is R114's stabilizer ladder**, and a banked classical
+ladder acquires an operational meaning it did not have. Leg (iii) holds with the action re-scoped (R106's
+orbits are on `N̂`, not on `ℋ`; applied to the *translation action on configurations* the mechanism gives
+uniform magnitudes and `L`-th root-of-unity phases, zero failures over 2371 canonical states), which
+makes the **integrality corollary** a one-line corollary — no continuous amplitude freedom among
+canonical states — and the **phase-problem identity** a third name for one object. L1's answer is honest
+and small: orbit-completeness holds at **2 of 7 cells, both with exactly one multi-member fibre**, and
+the permutation null prices one of those two at **27%** — cheap — leaving only `(16,4,3,97)` informative
+at `0.003`. **Symmetry explains everything only where there is almost nothing to explain**, and the
+budget is exactly R111's: `log₂|AGL| = 2v − 1`, which is **39 bits at the prize, R111's ceiling to the
+digit** — the same quantity read as a budget from above and a sufficiency test from below.
+
+---
