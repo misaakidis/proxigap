@@ -1,0 +1,355 @@
+{
+ "task": "job3-of-batch (#139 batch, THE COVARIANCE AUDIT / P6 completion, registered in ROUTES R138)",
+ "title": "Classify every census observable as AGL-covariant (physical) or generator-dependent (gauge artifact)",
+ "template": "B6's proof (experiments/b6_species_orbit_audit.py, task #197 item 2): is_block_config(A,n,D) is AGL(1,Z/n)-invariant for every D|n.",
+ "cautionary_example": "R102's 8 = 185^17 raw-block-shape artifact (ROUTES R102 item 1, experiments/r102_ss_orbit_check.py).",
+ "part_1_b6_cited": {
+  "cited": true,
+  "rerun": false,
+  "source": "/home/user/proxigap/experiments/results_b6_species_orbit_audit.json"
+ },
+ "part_2_r102_cited": {
+  "cited": true,
+  "rerun": false,
+  "source": "/home/user/proxigap/experiments/results_r102_ss_orbit_check.json",
+  "data": {
+   "task": "R102 / #165",
+   "cell": {
+    "n": 32,
+    "t": 2,
+    "q": 1,
+    "p": 193,
+    "D": 2,
+    "B": 16
+   },
+   "counts": {
+    "sporadic_ordered": 832,
+    "sporadic_unordered": 416,
+    "block_pairs_ordered": 240
+   },
+   "raw_classes": {
+    "AL/ST": 236,
+    "AL/AL": 68,
+    "ST/ST": 112
+   },
+   "raw_SS_count": 112,
+   "check1_canonical_images": {
+    "AL/ST": 62,
+    "AL/AL": 50
+   },
+   "check1_counterexamples": [],
+   "canonical_catalogue_all": {
+    "AL/ST": 192,
+    "AL/AL": 224
+   },
+   "check2_witnessed": 112,
+   "check2_failures": [],
+   "check2_examples": [
+    {
+     "A": [
+      1,
+      16
+     ],
+     "B": [
+      11,
+      23
+     ],
+     "u": 3,
+     "k": 15
+    },
+    {
+     "A": [
+      3,
+      16
+     ],
+     "B": [
+      4,
+      27
+     ],
+     "u": 3,
+     "k": 7
+    },
+    {
+     "A": [
+      3,
+      16
+     ],
+     "B": [
+      9,
+      30
+     ],
+     "u": 3,
+     "k": 7
+    },
+    {
+     "A": [
+      3,
+      16
+     ],
+     "B": [
+      5,
+      31
+     ],
+     "u": 5,
+     "k": 1
+    },
+    {
+     "A": [
+      4,
+      16
+     ],
+     "B": [
+      9,
+      26
+     ],
+     "u": 3,
+     "k": 4
+    },
+    {
+     "A": [
+      5,
+      16
+     ],
+     "B": [
+      10,
+      23
+     ],
+     "u": 3,
+     "k": 2
+    },
+    {
+     "A": [
+      7,
+      16
+     ],
+     "B": [
+      11,
+      17
+     ],
+     "u": 1,
+     "k": 9
+    },
+    {
+     "A": [
+      7,
+      16
+     ],
+     "B": [
+      10,
+      21
+     ],
+     "u": 1,
+     "k": 9
+    },
+    {
+     "A": [
+      7,
+      16
+     ],
+     "B": [
+      15,
+      28
+     ],
+     "u": 3,
+     "k": 3
+    },
+    {
+     "A": [
+      10,
+      16
+     ],
+     "B": [
+      9,
+      20
+     ],
+     "u": 1,
+     "k": 7
+    }
+   ],
+   "mechanism_shape_orbits": {
+    "AL:AL,ST": 240,
+    "BL:BL": 16,
+    "ST:AL,ST": 240
+   },
+   "generators": {
+    "order_n_generator": 185,
+    "smallest": 8
+   },
+   "raw_table_per_generator": {
+    "order_n_generator": {
+     "A0/ST": 118,
+     "A0/A0": 28,
+     "ST/ST": 112,
+     "A0/A1": 12,
+     "A1/ST": 118,
+     "A1/A1": 28
+    },
+    "smallest": {
+     "A0/ST": 106,
+     "ST/ST": 80,
+     "A0/A0": 17,
+     "A0/A1": 90,
+     "A1/ST": 106,
+     "A1/A1": 17
+    }
+   },
+   "raw_table_generator_independent": false,
+   "checks_under_g8": {
+    "generator": 8,
+    "sporadic_unordered": 416,
+    "raw_SS": 80,
+    "canonical_images": {
+     "AL/AL": 38,
+     "AL/ST": 42
+    },
+    "counterexamples": 0,
+    "witnessed": 80,
+    "failures": 0,
+    "catalogue": {
+     "AL/ST": 192,
+     "AL/AL": 224
+    }
+   }
+  }
+ },
+ "part_3_new_aggregate_field_test": {
+  "rows": [
+   {
+    "n": 16,
+    "p": 97,
+    "t": 4,
+    "q": 2,
+    "g1": 8,
+    "g2": 27,
+    "unit": 3,
+    "fields_g1": {
+     "n_block_pairs": 12,
+     "n_sporadic_pairs": 112,
+     "lambda_max": 4,
+     "sum_n3": 3224,
+     "n_distinct_syndromes": 1609
+    },
+    "fields_g2": {
+     "n_block_pairs": 12,
+     "n_sporadic_pairs": 112,
+     "lambda_max": 4,
+     "sum_n3": 3224,
+     "n_distinct_syndromes": 1609
+    },
+    "match": true
+   },
+   {
+    "n": 16,
+    "p": 97,
+    "t": 4,
+    "q": 3,
+    "g1": 8,
+    "g2": 27,
+    "unit": 3,
+    "fields_g1": {
+     "n_block_pairs": 12,
+     "n_sporadic_pairs": 0,
+     "lambda_max": 4,
+     "sum_n3": 1880,
+     "n_distinct_syndromes": 1817
+    },
+    "fields_g2": {
+     "n_block_pairs": 12,
+     "n_sporadic_pairs": 0,
+     "lambda_max": 4,
+     "sum_n3": 1880,
+     "n_distinct_syndromes": 1817
+    },
+    "match": true
+   },
+   {
+    "n": 32,
+    "p": 193,
+    "t": 2,
+    "q": 1,
+    "g1": 185,
+    "g2": 67,
+    "unit": 3,
+    "fields_g1": {
+     "n_block_pairs": 240,
+     "n_sporadic_pairs": 832,
+     "lambda_max": 16,
+     "sum_n3": 8032,
+     "n_distinct_syndromes": 193
+    },
+    "fields_g2": {
+     "n_block_pairs": 240,
+     "n_sporadic_pairs": 832,
+     "lambda_max": 16,
+     "sum_n3": 8032,
+     "n_distinct_syndromes": 193
+    },
+    "match": true
+   }
+  ],
+  "all_match": true
+ },
+ "part_4_banked_claim_flag": {
+  "searched_terms": [
+   "smallest generator",
+   "naive generator",
+   "generator-dependent",
+   "generator-independent",
+   "index parity",
+   "A0",
+   "A1",
+   "offset flips"
+  ],
+  "found_outside_r102": [],
+  "r102_self_flagged": true,
+  "scope_caveat": "grep-based search of ROUTES.md prose only, not an exhaustive semantic audit of every script/result file"
+ },
+ "classification_table": [
+  {
+   "observable": "is_block_config(A,n,D) / block_alignment_profile ('species', hadron/confinement)",
+   "classification": "AGL-COVARIANT (physical)",
+   "basis": "B6 proof (translation permutes D-cosets; unit mult maps each D-coset bijectively into one other, since gcd(u,n)=1 => gcd(u,D)=1). Exhaustively checked n=16 (all 65,536 subsets) and n=32 (t<=4, 41,449 subsets), 0 violations."
+  },
+  {
+   "observable": "mass shell m(r)=gcd(r,n) / v2(r)-shell label (character side)",
+   "classification": "AGL-COVARIANT (physical)",
+   "basis": "R106 theorem (H-orbits on characters are exactly the 2-adic valuation shells). Exhaustively checked n=16,32, 0 violations."
+  },
+  {
+   "observable": "crystal_term(n,t,q)",
+   "classification": "AGL-COVARIANT (physical)",
+   "basis": "Pure combinatorial formula over divisors of n and binomial coefficients -- no point-labeling enters the computation at all, trivially covariant."
+  },
+  {
+   "observable": "n_block_pairs, n_sporadic_pairs, sporadic_fraction, lambda_max, predicted_lambda_max, lambda_ratio, sum_n3, n_distinct_syndromes (the census aggregate fields, r12 in pte_pair_census.py)",
+   "classification": "AGL-COVARIANT (physical)",
+   "basis": "NEW this round: empirically confirmed identical under two independently-chosen generators (a unit-multiplication relabeling) at 3 cells, 0 mismatches -- see part_3. Consistent with B6's proof, since these are all built from a FULL exhaustive census (all C(n,t) subsets) plus is_block_config."
+  },
+  {
+   "observable": "canonical_agl(bmA,bmB,n,group) / canonical_full(...) type-counts (types_agl_only, types_full_wreath, task #137)",
+   "classification": "AGL-COVARIANT (physical) BY CONSTRUCTION",
+   "basis": "Explicitly defined as the min over the ENTIRE AGL(1,Z/n) orbit (+ block-relabeling for FULL) -- invariant to the underlying generator/labeling choice used to build the witness set by definition, not merely by luck."
+  },
+  {
+   "observable": "R102's canonical catalogue (AL/AL, AL/ST counts, after full quotient including the A0/A1 collapse)",
+   "classification": "AGL-COVARIANT (physical)",
+   "basis": "R102's own resolved deliverable: confirmed identical (224/192) under both g=8 and g=185 -- cited from results_r102_ss_orbit_check.json, not re-run."
+  },
+  {
+   "observable": "R102's RAW six-class SS table (A0/A0, A0/A1, A0/ST, A1/A1, A1/ST, ST/ST counts, raw_shape4-based -- distinguishes A0 from A1 without fully quotienting by the unit part of AGL)",
+   "classification": "GENERATOR-DEPENDENT (gauge artifact)",
+   "basis": "THE caught-in-the-act example this audit uses as its template caution: g=8 gives {17,90,106,17,106,80}, g=185 gives {28,12,118,28,118,112} -- completely different per-class breakdown (same total, 416 unordered) under the two generators, differing by the specific unit 17=(1+n/2) that flips the A0/A1 label. Already self-flagged and resolved within R102's own task."
+  },
+  {
+   "observable": "Literal witness bitmask VALUES stored in 'witnesses' fields (the raw bmA/bmB integers, e.g. in results_*.json 'witnesses' lists)",
+   "classification": "GENERATOR-DEPENDENT as raw values -- MIXED, flagged for care",
+   "basis": "The SPECIFIC integer bitmask value depends on which generator indexed the domain (relabels under unit multiplication exactly as R102's A0/A1 did). DERIVED INVARIANT LABELS computed from a witness (classify_pair's both-crystal/partial/non-aligned, is_block_pair's boolean, block_profile's j_M / confined_to_one_block) ARE covariant, by the same B6 argument as row 1 -- only the raw integer itself is not. A witness bitmask should be read as 'an example exists with these derived properties', never as a meaningful specific pattern in its own right."
+  },
+  {
+   "observable": "'smallest generator' / 'naive g' conventions when used to LABEL or REPORT results (e.g. R102's naive g=8 = smallest x with pow(x,n,p)==1 and pow(x,n//2,p)!=1)",
+   "classification": "GENERATOR-DEPENDENT BY CONSTRUCTION",
+   "basis": "Exactly the pathological case R102 caught. Note the corpus-wide DEFAULT (order_n_generator: smallest primitive root of p, then raised to (p-1)/n) is EQUALLY an arbitrary specific choice among the phi(n) generators of order n -- being the corpus's default does not make raw-labeled quantities physical; only AGL-invariant DERIVED quantities are, regardless of which generator convention underlies the labeling."
+  }
+ ],
+ "summary": "Most of the corpus's core machinery is ALREADY covariant by design (is_block_config and everything built from it, per B6's proof; canonical_agl/canonical_full by explicit construction as an orbit-min; crystal_term as pure combinatorics; and the census's own aggregate fields, confirmed empirically this round for the first time). The ONE genuine gauge artifact found in the corpus -- R102's raw six-class SS table, which distinguishes A0 from A1 without fully quotienting by the unit part of AGL(1,Z/n) -- was already self-diagnosed and fixed within R102's own task, and a targeted search of ROUTES.md turned up no other unflagged instance. The one standing caution for future work: literal witness bitmask VALUES (as opposed to their derived invariant labels) are generator-dependent and should never be read as meaningful patterns in their own right, only as existence examples."
+}
