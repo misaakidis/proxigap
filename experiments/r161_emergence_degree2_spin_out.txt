@@ -1,0 +1,110 @@
+==============================================================================
+A. THE EMERGENCE STACK -- FOUR SHELVES, EACH EXAMPLE PLACED AND CITED
+==============================================================================
+    [PRESENT] SHELF 1, INSIDE the substrate -- zeta_8 via the mod-8 anomaly: "Maslov"
+    [PRESENT] SHELF 1b -- the octagon as archimedean rendering: "octagon"
+    [PRESENT] SHELF 2, EXTENSION -- the quantum layer is stipulated in R124's sense: "BOTH PROPOSALS ARE TYPED AS EXTENSIONS IN R124's SENSE"
+    [PRESENT] SHELF 3, FRONTIER -- nonabelian is outside (G,R,H) as axiomatized: "nonabelian"
+    [PRESENT] SHELF 4, RENDERING -- the archimedean split: "THE FINITE PLACE HAS NEITHER ORDER NOR ANGLE"
+    [PRESENT] SHELF 4b -- p-adic AdS/CFT at v = infinity, crystal as IR cutoff: "TRUE AT FINITE v; REVERSES OR DISSOLVES AT v = INFINITY"
+    [PRESENT] R151's banked thesis form, which this sharpens: "PHYSICS STUDIES THE CRYSTAL'S LIMIT"
+  ALL SHELF CITES PRESENT: True
+  THE ROW: SUBSTRATE / EXTENSION / RENDERING / FRONTIER, with the user's
+  three examples landing one on each of the first, second and fourth.
+  zeta_8 IS IN THE CRYSTAL, NOT BUILT ON IT (the mod-8 level, the Maslov
+  anomaly, sqrt2 = zeta_8 + zeta_8^{-1}, the octagon rendering).
+  HILBERT IS AN EXTENSION with a design law (R142's layer, R124's
+  pattern).  SU(3) AND ALL NONABELIAN CONTENT IS THE HONEST FRONTIER --
+  R133 banked that the abelian machinery is A-type-specific and that
+  E-type/nonabelian content costs nonabelian Fourier and sits OUTSIDE
+  (G,R,H) AS AXIOMATIZED.  SAID PLAINLY: THE CRYSTAL DOES NOT CURRENTLY
+  REACH SU(3).  AND THE OTHER NAMED EMERGENTS PLACE AS BANKED: p-adic
+  AdS/CFT works at v = infinity with the crystal its IR cutoff, while 4D
+  and continuum gravity-language live in the ARCHIMEDEAN RENDERING --
+  what survives at the substrate is R160's CONTRACTION.  THIS SHARPENS
+  R151's TWO-REGIME THESIS BY ADDING THE SHELVES; it adds no object.
+
+==============================================================================
+B. THE DEGREE-2 NAMING -- CONSULT-BACKWARDS SAYS: STITCH, NOT MINT
+==============================================================================
+  THE BRIEF ASKED THE RIGHT QUESTION FIRST, AND THE ANSWER IS THAT THE
+  z^2 MAP IS ALREADY BANKED -- at R129, not at R10/R41/R87:
+    [PRESENT] R129's S1, the banked identification: "The spectral fold is squaring on roots of unity"
+    [PRESENT] R129's S1, its kernel computed at k = 1..8: "whose kernel is {z : z^2 = 1} = {1, -1}"
+    [PRESENT] B7, the spectral statement: "sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}"
+  SO THE IDENTIFICATION IS A STITCH ON BANKED CONTENT AND NOT A NEW
+  MINT: R129 already named the spectral fold AS SQUARING ON ROOTS OF
+  UNITY, mu_{2^k} -> mu_{2^{k-1}}, and already computed its kernel
+  {1, -1} at k = 1..8.  What this round adds is one word -- DEGREE --
+  and the word is checkable:
+    k=  3: mu_8 -> mu_4 by z -> z^2: image size 4 = 4: True; every fibre has size {2} -- DEGREE 2
+    k=  5: mu_32 -> mu_16 by z -> z^2: image size 16 = 16: True; every fibre has size {2} -- DEGREE 2
+    k=  8: mu_256 -> mu_128 by z -> z^2: image size 128 = 128: True; every fibre has size {2} -- DEGREE 2
+    k= 20: mu_1048576 -> mu_524288: 2-to-1 by the kernel {1,-1} (order 2), degree 2 -- structural, not enumerated
+  SO THE ARROW'S ACTION ON THE ANGULAR FACE IS THE DEGREE-2 SELF-MAP.
+  THE NAMING: THE CRYSTAL'S GRAVITY IS "SPIN-2" IN THE DEGREE SENSE --
+  the fall winds the angular face twice per step.
+
+  B2. THE MANDATORY FENCES, INSIDE THE CLAIM AND NOT ONLY HERE.
+      (1) DEGREE, NOT HELICITY: there is no rotation group acting and no
+      polarization states -- R78 banked that the model's states DO NOT
+      ROTATE and that capacity is angular-blind, so helicity has no
+      referent.  (2) NO GRAVITON: R156's fourth reason applies verbatim
+      -- a field quantum needs field dynamics and there is none -- so
+      THE DEGREE IS A PROPERTY OF THE MAP, NOT OF A PARTICLE.
+      (3) "SPIN-2" IS THE DICTIONARY WORD AND TRAVELS IN QUOTES.
+    [PRESENT] R78 -- the states do not rotate: "THE MODEL'S STATES DO NOT ROTATE"
+    [PRESENT] R156's fourth reason -- no field dynamics, therefore no quantum: "NO FIELD DYNAMICS, THEREFORE NO QUANTUM"
+  ALL CITES PRESENT: True
+
+==============================================================================
+C. WHY EVERYTHING SPINS -- AND THE HYPOTHESIS THE BRIEF ASKED ABOUT
+==============================================================================
+  THE BRIEF ASKS WHETHER #103's CONSERVATION IS UNCONDITIONAL.  IT IS
+  NOT, AND THE BANKED FORM SAYS SO IN ONE LINE:
+    [PRESENT] the banked conservation, with its condition: "Tχ_r = 2χ_{r/2}` for `r` even, `0` for `r` odd"
+  QUOTED: the fold acts on modes by T chi_r = 2 chi_{r/2} FOR r EVEN and
+  0 FOR r ODD, 'so the rotation number r/n in Q/Z is conserved'.  SO
+  CONSERVATION IS CONDITIONAL: THE FOLD ANNIHILATES ODD MODES AND
+  CONSERVES EVEN ONES WITH THEIR LABEL HALVED.  VERIFIED:
+    n=  8: odd modes annihilated 4 of 8; even modes survive relabelled r -> r/2, 4 of 8; relabelling consistent: True
+    n= 16: odd modes annihilated 8 of 16; even modes survive relabelled r -> r/2, 8 of 16; relabelling consistent: True
+    n= 32: odd modes annihilated 16 of 32; even modes survive relabelled r -> r/2, 16 of 32; relabelling consistent: True
+
+  C2. AND THE ANNIHILATED SET IS EXACTLY R160's CONSUMED FLUX SECTOR --
+      SO #103 AND R160 ARE THE SAME STATEMENT IN TWO COORDINATES.  The
+      odd modes are layer 0, which R155 identified as the level-0
+      nontrivial flux class and R160 measured as the one sector the fold
+      consumes per step.  CHECKED as a set identity:
+    n=  8: {odd modes} == {layer 0} == {level-0 nontrivial flux class}: True
+    n= 16: {odd modes} == {layer 0} == {level-0 nontrivial flux class}: True
+    n= 32: {odd modes} == {layer 0} == {level-0 nontrivial flux class}: True
+
+  C3. THEREFORE THE BRIEF'S CENTREPIECE NEEDS A CORRECTION, AND IT IS
+      THE ROUND'S SHARPEST ITEM.  'SPIN IS WHAT THE DYNAMICS CANNOT
+      ERASE' IS TOO STRONG: the fold erases HALF THE ANGULAR SPECTRUM AT
+      EVERY STEP -- precisely the odd half -- and what survives k steps
+      is exactly the modes with 2^k | r.  MEASURED, surviving modes by
+      depth:
+    v=  4: surviving modes by depth [16, 8, 4, 2, 1] -> at the bottom only r = 0, the total
+    v=  6: surviving modes by depth [64, 32, 16, 8, 4, 2, 1] -> at the bottom only r = 0, the total
+    v= 10: surviving modes by depth [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] -> at the bottom only r = 0, the total
+      SO THE CORRECTED CLAIM IS SHARPER AND TRUE: ROTATION NUMBER IS
+      CONSERVED CONDITIONALLY -- ANNIHILATED ON ODD MODES, CARRIED WITH
+      LABEL HALVED ON EVEN ONES -- AND WHAT SURVIVES THE FALL IS THE
+      DEEP ANGULAR CONTENT, THE MODES OF HIGH 2-ADIC VALUATION.  Spin is
+      not immune to the arrow; it is FILTERED by it, and the filter is
+      exactly the flux consumption R160 measured.  THE SURVIVOR FRAMING
+      SURVIVES IN THAT FORM AND ONLY IN IT: among the things the fall
+      does not destroy at step k are the rotation numbers divisible by
+      2^k, which is why an object old in fold-time still carries angular
+      structure at all -- but it carries only the DEEP part.
+      THE DICTIONARY FACE (galaxies, planets) RIDES AS DICTIONARY ONLY:
+      nothing here is a claim about any physical rotating body, and A0
+      is untouched.
+
+  COUNTING LAW ON THE PRIZE-ADJACENT PHRASING: item C2 identifies the
+  annihilated modes with the odd rows where R15.3 lives, which is the
+  same object R160's corollary named and R159 measured as a null.  IT IS
+  A LENS ON FAMILY B AND ITS BIT-GAIN IS 0; nothing here was offered to
+  the law as new.
