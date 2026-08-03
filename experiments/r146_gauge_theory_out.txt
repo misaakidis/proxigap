@@ -1,0 +1,154 @@
+==============================================================================
+A. LENS 1 -- PRECONDITION TEST ON 'CHARACTERS = FLAT GAUGE FIELDS'
+==============================================================================
+  SOURCED (scan item 3): 'A quantity which is gauge-invariant ... is the
+  Wilson loop, which is defined over any closed path.'  SOURCED (item 2):
+  'a gauge is just a choice of a (local) section of some principal
+  bundle.  A gauge transformation is just a transformation between two
+  such sections.'  BOTH ARE USED LITERALLY BELOW.
+
+  THE OBJECT: mu_n-valued connections on the cycle C_n -- one group
+  element g_i per edge (i, i+1) -- with gauge transformations h_i at
+  vertices acting by g_i -> h_{i+1} g_i h_i^{-1} (abelian, so
+  g_i -> g_i h_{i+1} h_i^{-1}).  EXHAUSTIVE ORBIT COUNT:
+      n  connections  gauge orbits  holonomy separates?  moduli = mu_n?
+      3           27             3                 True            True
+      4          256             4                 True            True
+      5         3125             5                 True            True
+      6        46656             6                 True            True
+  SO THE MODULI SPACE OF FLAT mu_n-CONNECTIONS ON THE RING IS mu_n,
+  WITH HOLONOMY A COMPLETE INVARIANT -- exhaustively verified.  The
+  precondition test PASSES for the OBJECT: the moduli space is
+  isomorphic to Ghat AS A GROUP.  But the identification of its
+  ELEMENTS with characters is where the lens has to be corrected.
+
+==============================================================================
+B. THE CORRECTION -- CHARACTER EVALUATION IS A WILSON *LINE*, AND THE
+   LOOP'S TRIVIALITY IS EXACTLY THE QUANTIZATION CONDITION
+==============================================================================
+  Take the CONSTANT connection A_theta with every edge carrying
+  exp(2 pi i theta).  Parallel transport from 0 to x is
+  exp(2 pi i theta x) -- an OPEN path, i.e. a WILSON LINE, and it is a
+  character of Z/n precisely when it is SINGLE-VALUED around the cycle,
+  i.e. when the WILSON LOOP exp(2 pi i theta n) equals 1.  SCANNED over
+  a fine grid of theta:
+    n=  8:   8 of 4096 grid values give a TRIVIAL Wilson loop; they are exactly r/n for r = 0..n-1: True
+          transport of A_{r/n} equals chi_r at every (r,x): True
+    n= 16:  16 of 4096 grid values give a TRIVIAL Wilson loop; they are exactly r/n for r = 0..n-1: True
+          transport of A_{r/n} equals chi_r at every (r,x): True
+  TWO CONSEQUENCES, AND THE SECOND IS A DOWNGRADE THE NOTE DID NOT
+  ANTICIPATE.  (1) THE INTEGRALITY OF THE MOMENTUM LABEL IS A HOLONOMY
+  CONDITION: r is an integer BECAUSE the transport must close up around
+  the ring, which is the flux-quantization shape stated in the model's
+  own terms and composes with R143's quantized canonical phases.
+  (2) BUT A CHARACTER EVALUATION IS A WILSON LINE, NOT A WILSON LOOP,
+  and the sourced gauge-INVARIANT object is the LOOP -- which for every
+  character is IDENTICALLY 1.  So 'a character evaluation is a Wilson
+  loop' is FALSE as stated, and the corrected sentence is: THE BANKED
+  CHARACTERS ARE WILSON LINES IN A FIXED GAUGE, ALL SITTING AT THE
+  IDENTITY OF THE MODULI SPACE.
+
+==============================================================================
+C. THE PAYOFF -- THE CRYSTAL DOES OCCUPY A NONTRIVIAL HOLONOMY CLASS,
+   AND IT IS R123's ODD SECTOR
+==============================================================================
+  Ask the same question ONE LEVEL DOWN, on the BASE ring Z/(n/2), which
+  is where the fold lives.  R123 machine-checked the identity
+  chi_m(x + n/2) = (-1)^m chi_m(x).  RE-VERIFIED HERE:
+    n=  8: identity fails at 0 of 64 (m,x) pairs; even characters 4, odd 4
+    n= 16: identity fails at 0 of 256 (m,x) pairs; even characters 8, odd 8
+    n= 32: identity fails at 0 of 1024 (m,x) pairs; even characters 16, odd 16
+  READ AS GAUGE THEORY: a full turn of the BASE multiplies an odd
+  character by -1, so AS A FUNCTION ON THE BASE RING an odd character
+  is NOT single-valued -- it is a section of a flat mu_2 bundle with
+  HOLONOMY -1.  The moduli of flat mu_2-connections on C_{n/2} has
+  EXACTLY TWO classes (item A at the group mu_2), and the characters
+  split evenly between them:
+    n=  8: base ring Z/4; holonomy +1 class carries the 4 even characters, holonomy -1 class the 4 odd ones
+    n= 16: base ring Z/8; holonomy +1 class carries the 8 even characters, holonomy -1 class the 8 odd ones
+    n= 32: base ring Z/16; holonomy +1 class carries the 16 even characters, holonomy -1 class the 16 odd ones
+  SO THE ODD SECTOR IS THE FLUX-PI / ANTIPERIODIC SECTOR OF THE BASE,
+  which is the gauge-theoretic name for R123's 'projective
+  representations of the base, linear only on the cover'.  AND THE
+  COROLLARY IS THE ONE R123 ALREADY BANKED, NOW WITH A GAUGE NAME:
+  R15.3's forced divisibility sits on the ODD rows, so HARITH'S BINDING
+  CONSTRAINT LIVES IN THE NONTRIVIAL HOLONOMY SECTOR.  This is a
+  NAMING of banked content -- no new object, no new mechanism -- and it
+  is what rescues the holonomy pillar after item B's downgrade.
+
+==============================================================================
+D. THE TREE/RING SPLIT, COMPUTED
+==============================================================================
+  The note asserts the ultrametric tree has no loops hence no holonomy.
+  CHECKED as a Betti number: a finite tree on V vertices has V-1 edges
+  and b1 = E - V + 1 = 0, so pi_1 is trivial and the ONLY flat
+  connection up to gauge is the trivial one.
+     depth        V        E   b1   ring C_n for comparison: b1 = 1 always
+         3       15       14    0
+         5       63       62    0
+         8      511      510    0
+        12     8191     8190    0
+  SO GAUGE STRUCTURE IS AN ANGULAR-FACE PHENOMENON: all holonomy lives
+  on the ring, and the tree side has NO gauge sector to find -- which
+  is consistent with, and does not weaken, the banked absence (R104,
+  R138.5) rather than contradicting it.
+
+==============================================================================
+E. THE LATTICE-GAUGE GATE -- IS ANY BANKED OBSERVABLE EDGE-SHAPED?
+==============================================================================
+  THE GATE (the note's own): register the lattice-gauge extension only
+  if some banked observable is a function of EDGE differences rather
+  than of site values.  TESTED, AND THE ANSWER IS YES WITH A TWIST:
+  Q = (n/2) sum_x d(x)^2 with d(x) = c(x) - c(x + n/2) is a function of
+  the ANTIPODAL PAIRS {x, x+n/2} -- a PERFECT MATCHING of Z/n -- and
+  NOT of the cycle's nearest-neighbour edges.  BOTH HALVES CHECKED:
+    n=  8 t= 4:     70 configurations; Q determined by MATCHING edges: True (41 classes -- a STRICT coarsening); by CYCLE edges: True (70 classes = FULL re-encoding, no coarsening)
+    n= 12 t= 6:    924 configurations; Q determined by MATCHING edges: True (365 classes -- a STRICT coarsening); by CYCLE edges: True (924 classes = FULL re-encoding, no coarsening)
+    n= 16 t= 8:  12870 configurations; Q determined by MATCHING edges: True (3281 classes -- a STRICT coarsening); by CYCLE edges: True (12870 classes = FULL re-encoding, no coarsening)
+  AND THE SECOND COLUMN IS THE CONTROL THAT MAKES THE FIRST MEAN
+  SOMETHING: the cycle-edge differences determine Q only because they
+  determine the CONFIGURATION (the class count equals the configuration
+  count at every cell), which is a re-encoding and not an edge-shaped
+  observable.  The matching data is a STRICT coarsening -- 41 of 70,
+  365 of 924, 3281 of 12870 -- and Q is still a function of it.  THAT
+  is what 'edge-shaped' has to mean to have content.
+  SO THE GATE IS PASSED AND THE EXTENSION IS REGISTERED WITH ITS EDGE
+  SET SPECIFIED: any lattice-gauge extension of this model puts its
+  link variables on the ANTIPODAL PERFECT MATCHING, not on the cycle --
+  which is also the graph on which the banked dimer/Kekule material
+  lives.  REGISTERED, NOT DEVELOPED, and the R138.5 fence rides along:
+  adding link variables is an EXTENSION in R124's sense and cannot be
+  read back as evidence that the base object has a gauge sector.
+
+==============================================================================
+F. THE CONTINGENT NAMINGS -- NOW UNBLOCKED, THE AUDIT HAVING LANDED
+==============================================================================
+  The brief gated the gauge-fixing / Faddeev-Popov namings on the
+  builder's covariance audit.  IT HAS LANDED (experiments/
+  covariance_audit.py, results_covariance_audit.json), so the namings
+  are applied here against its ACTUAL result rather than its expected
+  one.  Read back from the result file:
+    aggregate-field test: 3 cells, 2 generators each, all_match = True
+      n= 16 p=  97 t= 4 q=2 generators 8 vs 27 (unit 3): match = True
+      n= 16 p=  97 t= 4 q=3 generators 8 vs 27 (unit 3): match = True
+      n= 32 p= 193 t= 2 q=1 generators 185 vs 67 (unit 3): match = True
+    classification table: 6 observables AGL-COVARIANT (physical), 3 GENERATOR-DEPENDENT (gauge artifact or mixed)
+  SO THE NAMINGS ARE EARNED, NOT DECORATIVE, AND EACH COSTS ONE
+  SENTENCE.  (i) GAUGE FIXING = THE COVARIANCE AUDIT'S CANONICAL-FORM
+  PROGRAM, and the scanned phrasing is a free gift: 'a gauge fixing
+  prescription to reduce the ORBIT of mathematical configurations' --
+  ORBIT is exactly the word canonical_agl/canonical_full implement, by
+  construction as an orbit-minimum.  (ii) FADDEEV-POPOV = ORBIT
+  COUNTING: B6's species-vs-orbit method counts ORBITS rather than
+  REPRESENTATIVES, which is the job the ghosts do; the scan sources
+  Faddeev-Popov tied to BRST ('introducing additional fields (the
+  Faddeev-Popov ghosts) ... in an approach known as BRST quantization'),
+  cross-confirming R101's BRST lineage from an independent page.
+  (iii) AND THE AUDIT SUPPLIES THE MODEL'S ONE ACTUAL GAUGE ARTIFACT:
+  R102's RAW six-class SS table, generator-dependent because it does
+  not fully quotient by the unit part of AGL -- self-diagnosed and
+  fixed inside R102's own round.  ONE ARTIFACT FOUND, ONE ARTIFACT
+  ALREADY REPAIRED, and the census's aggregate fields confirmed
+  generator-independent EMPIRICALLY for the first time.  FENCE: the
+  audit's own adjudication is NOT performed here -- it gets its own
+  round; what is used is only its result as an input to the naming.

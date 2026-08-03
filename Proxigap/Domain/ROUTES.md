@@ -33934,3 +33934,154 @@ reread banks **corrected**: the equality set is exactly the subgroup cosets, `Σ
 reproducing R119 independently and not "the combs" alone.
 
 ---
+
+## R146 (gauge theory, adjudicated) — **the three-pillar verdict survives with the holonomy pillar rebuilt on a correction**: a character evaluation is a Wilson **line**, not a Wilson loop, and every banked character sits at the **identity** of the moduli space — but one level down the **σ-odd sector is the holonomy = −1 class**, so harith's binding constraint lives in the **nontrivial flux sector**. The lattice-gauge gate passes with its edge set specified: the **antipodal matching**, not the cycle. Contingent namings applied — the covariance audit landed (2026-08-03)
+
+*Adjudicates `notes/gauge_theory_review.md` ("For R146" is the spec), consuming the scanner's
+transcription at `notes/gauge_theory_scan.md`. Verification in `experiments/r146_gauge_theory.py`,
+transcript in `experiments/r146_gauge_theory_out.txt`. **Fences verbatim: no dynamics on the base object;
+no claim that the absence of gauge dynamics is a deficiency (it is a result); nothing feeds BIT-GAIN.***
+
+### R146.0 Verdicts
+
+```text
+   ITEM a  LENS 1's PRECONDITION TEST PASSES FOR THE OBJECT AND FAILS FOR THE IDENTIFICATION, WHICH
+   [PART]   IS WHY THE LENS BANKS ONLY AFTER A CORRECTION.  THE OBJECT FIRST: mu_n-valued
+   [EXACT]  connections on the cycle C_n, one group element per edge, with gauge transformations at
+            vertices.  EXHAUSTIVE ORBIT COUNT at n = 3, 4, 5, 6 over 27, 256, 3125 and 46656
+            connections gives EXACTLY n gauge orbits at every n, with the HOLONOMY a COMPLETE
+            invariant (True at all four).  SO THE MODULI SPACE OF FLAT CONNECTIONS ON THE RING IS
+            mu_n, isomorphic to Ghat AS A GROUP -- the note's "momentum face = gauge moduli" is
+            right at the level of the object
+   ITEM a2 BUT THE ELEMENT-LEVEL IDENTIFICATION IS WRONG AS STATED, AND THE SCAN IS WHAT CATCHES
+   [CORR]   IT.  Sourced: "A quantity which is gauge-invariant ... is the Wilson loop, which is
+   [EXACT]  defined over any closed path."  Take the CONSTANT connection A_theta carrying
+            exp(2 pi i theta) on every edge; parallel transport from 0 to x is exp(2 pi i theta x),
+            an OPEN path -- a WILSON LINE -- and it is a character of Z/n precisely when the WILSON
+            LOOP exp(2 pi i theta n) equals 1.  MEASURED over a 4096-point theta grid at n = 8 and
+            16: exactly 8 and exactly 16 values give a trivial loop, and they are exactly r/n for
+            r = 0..n-1, with the transport of A_{r/n} equal to chi_r at every (r,x).  TWO
+            CONSEQUENCES.  (1) POSITIVE: THE INTEGRALITY OF THE MOMENTUM LABEL IS A HOLONOMY
+            CONDITION -- r is an integer BECAUSE the transport must close up around the ring, the
+            flux-quantization shape stated in the model's own terms, composing with R143's
+            quantized canonical phases.  (2) NEGATIVE, AND THE NOTE DID NOT ANTICIPATE IT: A
+            CHARACTER EVALUATION IS A WILSON LINE, NOT A WILSON LOOP, and the sourced
+            gauge-INVARIANT object is the LOOP, which for every character is IDENTICALLY 1.  SO
+            "A CHARACTER EVALUATION IS A WILSON LOOP" IS FALSE AS STATED and the corrected sentence
+            is: THE BANKED CHARACTERS ARE WILSON LINES IN A FIXED GAUGE, ALL SITTING AT THE
+            IDENTITY OF THE MODULI SPACE
+   ITEM a3 AND THE PAYOFF RESCUES THE HOLONOMY PILLAR IN A SHARPER PLACE THAN THE NOTE LOOKED:
+   [THM]    THE CRYSTAL DOES OCCUPY A NONTRIVIAL HOLONOMY CLASS, ONE LEVEL DOWN.  R123 machine-
+   [UNIFY]  checked chi_m(x + n/2) = (-1)^m chi_m(x); RE-VERIFIED here with 0 failures out of 64,
+            256 and 1024 (m,x) pairs at n = 8, 16, 32.  READ AS GAUGE THEORY: a full turn of the
+            BASE ring Z/(n/2) multiplies an ODD character by -1, so as a function on the base an
+            odd character is NOT single-valued -- it is a section of a flat mu_2 bundle with
+            HOLONOMY -1.  The mu_2 moduli on C_{n/2} has exactly two classes and the characters
+            split n/2 and n/2 between them.  SO THE ODD SECTOR IS THE FLUX-PI / ANTIPERIODIC
+            SECTOR OF THE BASE, which is the gauge-theoretic name for R123's "projective
+            representations of the base, linear only on the cover".  AND THE COROLLARY IS BANKED
+            CONTENT WITH A NEW NAME: R15.3's forced divisibility sits on the ODD rows, so HARITH'S
+            BINDING CONSTRAINT LIVES IN THE NONTRIVIAL HOLONOMY SECTOR.  Naming of banked content;
+            no new object, no new mechanism
+   ITEM b  THE THREE-PILLAR VERDICT BANKS, WITH ONE PILLAR RESTATED.  (1) REDUNDANCY: PRESENT AND
+   [THM]    ALREADY BANKED, and DYNAMICS-FREE -- R102's generator-artifact lesson (8 = 185^17
+   [SUM]    caught in the act) is gauge-dependence in the exact sense of an unphysical coordinate
+            choice.  NOTE THE SCAN'S GAP HONESTLY: the redundancy-not-symmetry framing is CONFIRMED
+            ABSENT from the page, so this pillar is stated IN-MODEL via R102 and carries no
+            Wikipedia warrant.  (2) CONNECTION/CURVATURE AND GAUGE DYNAMICS: ABSENT, theorem-grade,
+            R104 plus R138.5's not-posable finding for the second Noether theorem -- AND THE SCAN
+            SUPPORTS RATHER THAN THREATENS IT, reporting Noether present in FIRST-theorem form only
+            and the SECOND theorem CONFIRMED ABSENT from the page.  (3) HOLONOMY: DEFINABLE, and
+            occupied only at the identity by every banked object on the top ring (item a2) but
+            NONTRIVIALLY occupied on the BASE ring by the odd sector (item a3).  ONE SENTENCE: THE
+            CRYSTAL HAS GAUGE REDUNDANCY AND GAUGE HOLONOMY BUT NO GAUGE DYNAMICS -- the middle
+            pillar is the named absence, the two outer pillars were banked before they were named,
+            and the holonomy pillar's content is the parity/flux split rather than a Wilson-loop
+            observable
+   ITEM b2 THE TREE/RING SPLIT, COMPUTED RATHER THAN ASSERTED: a finite tree on V vertices has
+   [EXACT]  V - 1 edges and b1 = 0, checked at depths 3, 5, 8, 12 (V = 15, 63, 511, 8191), so pi_1
+            is trivial and the ONLY flat connection up to gauge is the trivial one, against b1 = 1
+            for the ring.  GAUGE STRUCTURE IS AN ANGULAR-FACE PHENOMENON: all holonomy lives on the
+            ring and the tree side has NO gauge sector to find -- consistent with the banked
+            absence rather than in tension with it
+   ITEM c  THE CONTINGENT NAMINGS ARE APPLIED, THE GATE HAVING OPENED MID-ROUND: the builder's
+   [NAME]   covariance audit landed (experiments/covariance_audit.py,
+            results_covariance_audit.json) with 3 cells x 2 generators and all_match = True
+            (n=16 p=97 t=4 at q=2 and q=3 with generators 8 vs 27; n=32 p=193 t=2 q=1 with 185 vs
+            67), and a classification table of 6 AGL-COVARIANT observables against 3
+            generator-dependent ones.  (i) GAUGE FIXING = THE COVARIANCE AUDIT'S CANONICAL-FORM
+            PROGRAM, and the scanned phrasing is a free gift -- "a gauge fixing prescription to
+            reduce the ORBIT of mathematical configurations", ORBIT being exactly what
+            canonical_agl/canonical_full implement as an orbit-minimum.  (ii) FADDEEV-POPOV =
+            ORBIT COUNTING: B6's species-vs-orbit method counts ORBITS rather than
+            REPRESENTATIVES, and the scan sources Faddeev-Popov tied to BRST, cross-confirming
+            R101's BRST lineage from an independent page.  (iii) AND THE AUDIT SUPPLIES THE
+            MODEL'S ONE ACTUAL GAUGE ARTIFACT: R102's RAW six-class SS table, generator-dependent
+            because it does not fully quotient by the unit part of AGL, self-diagnosed and fixed
+            inside R102's own round.  ONE ARTIFACT FOUND, ONE ALREADY REPAIRED, and the census's
+            aggregate fields confirmed generator-independent EMPIRICALLY for the first time.
+            FENCE: THE AUDIT'S OWN ADJUDICATION IS NOT PERFORMED HERE -- it gets its own round, and
+            only its result is used as an input to the naming
+   ITEM d  THE LATTICE-GAUGE GATE PASSES, AND PASSES WITH ITS EDGE SET SPECIFIED, WHICH IS MORE
+   [REG]    THAN THE NOTE ASKED FOR.  The gate: register the extension only if some banked
+   [EXACT]  observable is a function of EDGE differences rather than of site values.  TESTED: Q =
+            (n/2) sum d(x)^2 with d(x) = c(x) - c(x + n/2) is a function of the ANTIPODAL PAIRS
+            {x, x + n/2}, a PERFECT MATCHING of Z/n -- True at (8,4), (12,6), (16,8) with 41, 365
+            and 3281 matching classes against 70, 924 and 12870 configurations, A STRICT
+            COARSENING.  AND THE CONTROL IS WHAT GIVES THAT CONTENT: the cycle's nearest-neighbour
+            differences also determine Q, but with 70, 924 and 12870 classes -- EXACTLY THE
+            CONFIGURATION COUNT -- so they determine Q only by determining the configuration, a
+            re-encoding rather than an edge-shaped observable.  SO ANY LATTICE-GAUGE EXTENSION OF
+            THIS MODEL PUTS ITS LINK VARIABLES ON THE ANTIPODAL PERFECT MATCHING, NOT ON THE
+            CYCLE -- also the graph the banked dimer/Kekule material lives on.  REGISTERED, NOT
+            DEVELOPED, with R138.5's fence riding along: adding link variables is an EXTENSION in
+            R124's sense and can never be read back as evidence that the base object has a gauge
+            sector.  THE SCAN'S GAP TRAVELS TOO: lattice gauge theory is a NAME-DROP on the page
+            with the plaquette/link mechanism absent, so the own-knowledge flag on Wilson's
+            construction stands
+   ITEM e  THE ANOMALY QUESTION IS CLOSED BY PRECONDITION IN ONE LINE, AS EXPECTED.  "Obstruction
+   [ABS]    to gauging AGL" presupposes a gauging procedure; gauging promotes a global symmetry to
+            a local one and needs a CONNECTION and a COVARIANT DERIVATIVE, and Melzer banked
+            no-partial while R104/R138.5 banked the gauge sector absent and the second Noether
+            theorem not posable.  SO THE QUESTION IS NOT POSABLE ON THE BASE OBJECT -- not
+            answered negatively, not posable, the same modality as R117's third law and R118's
+            Unruh item.  The scan's anomaly content is TERSE ("The gauge anomaly, which must
+            cancel in any consistent physical theory") and the fuller
+            classical-symmetry-fails-quantum-mechanically framing is the extraction's GLOSS and
+            NOT quoted, so nothing beyond the bare sentence is attributed.  R100's mod-8 Maslov
+            material and the sourced CS framing-anomaly formula (#116) keep their fences intact and
+            are NOT re-read here
+   ATTRIB  THE TWO-DATE WEYL ATTRIBUTION IS CARRIED EXACTLY AS SOURCED: the concept and the name
+   [SRC]    derive from Hermann Weyl in 1918 (Eichinvarianz, a conjectured local scale invariance
+            of GR, since abandoned), and Weyl 1929 "introduced the modern concept of gauge
+            invariance".  Use both dates; the 1918 object is not the modern one
+   FENCE   VERBATIM.  NO DYNAMICS ON THE BASE OBJECT.  THE ABSENCE OF GAUGE DYNAMICS IS A RESULT,
+   [MAND]   NOT A DEFICIENCY -- R104 and R138.5 are theorem-grade and item b2 shows the tree side
+            has nothing to find.  NOTHING FEEDS BIT-GAIN.  EARNED: A CHARACTER IS A WILSON LINE,
+            NEVER A WILSON LOOP, and the banked characters all sit at the moduli identity; the one
+            nontrivial holonomy the corpus owns is the sigma-odd class on the BASE ring.  EARNED:
+            THE LATTICE-GAUGE EXTENSION IS REGISTERED, NOT DEVELOPED, and its link variables belong
+            on the antipodal matching.  EARNED: THE COVARIANCE AUDIT IS USED AS AN INPUT AND NOT
+            ADJUDICATED HERE
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Gauge theory lands as **two outer pillars and a hole**: redundancy
+is banked already (R102's generator artifact, stated in-model because the scan confirms the
+redundancy-not-symmetry framing is **absent** from the page), gauge dynamics is a theorem-grade absence
+(R104 + R138.5, and the scan *supports* it by carrying Noether's first theorem only), and holonomy needed
+a correction before it could be banked at all — the moduli of flat `μ_n`-connections on the ring is
+exactly `μ_n` with holonomy a complete invariant (exhaustive at `n = 3,4,5,6`), but a **character
+evaluation is a Wilson *line***, and the gauge-invariant **loop** of every character is identically 1, so
+all banked characters sit at the moduli **identity**. What rescues the pillar is one level down: R123's
+identity `χ_m(x+n/2) = (−1)^m χ_m(x)` (re-verified, 0 failures in 1344 pairs) says the **σ-odd characters
+are sections of a flat `μ₂` bundle with holonomy −1**, so the odd sector *is* the flux-π/antiperiodic
+sector of the base — and since R15.3's forced divisibility lives on the odd rows, **harith's binding
+constraint lives in the nontrivial holonomy sector**. The lattice-gauge gate passes with more precision
+than asked: `Q` is a function of the **antipodal matching** (a strict coarsening — 41 of 70, 365 of 924,
+3281 of 12870), while the cycle's edges determine `Q` only by determining the configuration outright, so
+any link variables belong on the matching; the anomaly question is **not posable** by precondition; and
+the contingent namings are applied because the covariance audit landed mid-round with `all_match = True`
+at 3 cells × 2 generators and exactly one gauge artifact in the corpus, already repaired inside R102.
+
+---
