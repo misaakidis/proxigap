@@ -1,0 +1,206 @@
+==============================================================================
+A. THE TYPE CHECK -- IS THIS A GAUGE THEORY AT ALL?
+==============================================================================
+  THE GATE'S OWN CONTROL AND FENCE, QUOTED BEFORE ANYTHING IS BUILT:
+    [PRESENT] R146's gate result: "PUTS ITS LINK VARIABLES ON THE ANTIPODAL PERFECT MATCHING, NOT ON THE"
+    [PRESENT] R146's gate FENCE, which constrains this whole round: "adding link variables is an EXTENSION in"
+    [PRESENT] the banked energy's corrected form: "Q = (n/2) B"
+    [PRESENT] R150's flat quantum: "every broken antipodal pair costs the same"
+
+  THE TYPE QUESTION MUST BE ASKED FIRST, AND IT DECIDES THE NAMING.
+  A LATTICE GAUGE THEORY has variables ON LINKS, gauge transformations
+  AT SITES, and an action summed over PLAQUETTES.  AN ISING MODEL has
+  variables ON SITES and an interaction summed over LINKS.  WHICH IS
+  THE CRYSTAL'S ENERGY SECTOR?  The variables are c(x) in {0,1} at
+  SITES, and Q = (n/2) * #{pairs whose two sites DIFFER} is a sum over
+  matching EDGES of a function of the two endpoint variables.  CHECKED
+  -- the bond state is DERIVED from the sites, not independent:
+    n=  8 t= 4: broken(y) = c(y) XOR c(y+n/2) at every pair of every configuration: True; and Q = (n/2)*#broken identically
+    n= 16 t= 6: broken(y) = c(y) XOR c(y+n/2) at every pair of every configuration: True; and Q = (n/2)*#broken identically
+    n= 16 t= 8: broken(y) = c(y) XOR c(y+n/2) at every pair of every configuration: True; and Q = (n/2)*#broken identically
+  SO THE LINK VARIABLE IS THE ISING BOND ENERGY, NOT AN INDEPENDENT
+  GAUGE FIELD.  THE TYPE IS: A Z/2 ISING MODEL ON THE ANTIPODAL
+  MATCHING -- MATTER ON SITES, INTERACTION ON LINKS -- AND NOT A
+  LATTICE GAUGE THEORY.  The brief's sentence 'the crystal's energy
+  sector IS a Z/2 lattice gauge theory on the matching' is a TYPE
+  ERROR, and correcting it is the round's first result.  What survives
+  is the weaker and true naming: the energy sector is an ISING-SHAPED
+  LINK-COUNTING ACTION on the matching, with flat cost n/2 per
+  unsatisfied link.
+
+==============================================================================
+B. THE CYCLE SPACE -- AND WHAT ITS TRIVIALITY ACTUALLY BUYS
+==============================================================================
+  THE GRAPH FACT, VERIFIED EXACTLY.  A perfect matching on n vertices
+  has V = n vertices, E = n/2 edges and C = n/2 connected components
+  (each edge is its own component), so its CYCLE RANK is
+  E - V + C = n/2 - n + n/2 = 0.
+           n        V        E        C   cycle rank E-V+C  cycles found by search
+           8        8        4        4                  0                       0
+          16       16        8        8                  0                       0
+          32       32       16       16                  0                       0
+     1048576  1048576   524288   524288                  0                       0
+  ZERO AT EVERY n, INCLUDING THE PRIZE, AND THE REASON IS ELEMENTARY:
+  EVERY VERTEX HAS DEGREE 1, SO NO CYCLE CAN EXIST.  NOW WHAT DOES
+  THAT BUY?  TWO THINGS, AND THEY ARE DIFFERENT.
+
+  B1. NO PLAQUETTES, HENCE NO FACE FOR A FIELD STRENGTH.  A curvature /
+      field-strength term is a product of link variables around a
+      CLOSED path; with cycle rank 0 the only closed path is trivial,
+      so NO CURVATURE TERM CAN BE WRITTEN AT ALL -- not 'is zero', but
+      'has no domain'.  This is the brief's derivation and it is
+      correct as a statement ABOUT THE EXTENSION.
+
+  B2. AND THE SHARPER CONSEQUENCE THE BRIEF DID NOT STATE: IF THE LINKS
+      WERE AN INDEPENDENT Z/2 GAUGE FIELD, THE GAUGE ACTION ON A
+      MATCHING WOULD BE TRANSITIVE -- every configuration gauge-
+      equivalent to every other -- so the gauge-invariant content would
+      be A SINGLE POINT.  Brute-forced over all link configurations and
+      all vertex gauge transformations:
+    n=  4:     4 link configurations,   1 gauge orbit(s) -> gauge-invariant content has 1 point(s)
+    n=  6:     8 link configurations,   1 gauge orbit(s) -> gauge-invariant content has 1 point(s)
+    n=  8:    16 link configurations,   1 gauge orbit(s) -> gauge-invariant content has 1 point(s)
+    n= 10:    32 link configurations,   1 gauge orbit(s) -> gauge-invariant content has 1 point(s)
+      ONE ORBIT AT EVERY CELL.  SO A GENUINE Z/2 GAUGE FIELD ON THIS
+      GRAPH HAS NO GAUGE-INVARIANT OBSERVABLES WHATSOEVER -- which is
+      STRONGER than 'no plaquettes' and is also why item A's type
+      correction matters: Q IS gauge-variant under that action, so Q
+      could not be a gauge action, and the object had to be an Ising
+      model all along.  The two findings are one fact seen twice.
+
+  B3. THE THIRD CONSEQUENCE, WHICH IS A POSITIVE: WITH NO CYCLES THERE
+      IS NO BIANCHI-TYPE CONSTRAINT, so the bond pattern is
+      UNCONSTRAINED -- every subset of links is realizable as the
+      broken set of some configuration (subject only to the weight).
+      MEASURED, realizable broken-patterns against all 2^{n/2}:
+    n=  8 t= 4:     8 realizable patterns of    16; predicted by (B = t mod 2) AND (B <= min(t, n-t) = 4):     8; sets equal: True
+    n= 16 t= 8:   128 realizable patterns of   256; predicted by (B = t mod 2) AND (B <= min(t, n-t) = 8):   128; sets equal: True
+    n= 16 t= 6:   127 realizable patterns of   256; predicted by (B = t mod 2) AND (B <= min(t, n-t) = 6):   127; sets equal: True
+      THE REALIZABLE SET IS CHARACTERISED EXACTLY, AND BOTH OF ITS TWO
+      CONSTRAINTS COME FROM THE CONSERVED WEIGHT RATHER THAN FROM ANY
+      COCYCLE CONDITION: a PARITY, B = t mod 2, and a BUDGET,
+      B <= min(t, n-t).  NO CLOSEDNESS CONDITION APPEARS ANYWHERE --
+      which is precisely what a cycle-free graph cannot impose, and the
+      measurement confirms it as a set equality rather than a count.
+
+==============================================================================
+C. THE THREE DICTIONARIES -- COUNTED, AND THEY DO NOT ALL AGREE
+==============================================================================
+  C1. ORBITS AND SECTORS ARE THE SAME LIST UNDER TWO NAMES, AND THE
+      IDENTIFICATION IS AN EQUALITY OF PARTITIONS.  R50's dictionary
+      labels species by the MASS SHELL m(r) = gcd(r, n); R155 banked
+      that the FLUX CLASSES ARE THE LAYERS, layer j = {r : v_2(r) = j}.
+      For n = 2^v, gcd(r, n) = 2^{v_2(r)}, so the two partitions of the
+      nonzero rows must coincide.  CHECKED AS SETS:
+    n= 16: 4 mass shells, 4 layers/flux classes, partitions equal: True; sizes [8, 4, 2, 1]
+    n= 32: 5 mass shells, 5 layers/flux classes, partitions equal: True; sizes [16, 8, 4, 2, 1]
+    n= 64: 6 mass shells, 6 layers/flux classes, partitions equal: True; sizes [32, 16, 8, 4, 2, 1]
+      SO ORBITS AND SECTORS GIVE ONE SPECIES LIST OF v ENTRIES, NOT
+      TWO.  This is the R140b four-names shape a further time: the
+      Wigner-style orbit label and the superselection-sector label are
+      the SAME partition of the rows, and the corpus has been computing
+      with it under both names.  DHR IS THE OUTSIDE NAME FOR THE SECTOR
+      SIDE AND IS FENCED AS OWN-KNOWLEDGE, UNSCANNED: it is used as a
+      SHAPE (particles = superselection sectors when there is no gauge
+      dynamics), never as a warrant.
+
+  C2. THE OTHER TWO CANDIDATES ARE A DIFFERENT TYPE, AND THAT IS THE
+      RECONCILIATION'S REAL CONTENT.  The DFS ladder (R143) is a nested
+      family of SUBSPACES OF CONFIGURATION SPACE, DFS_k = the
+      H_k-invariant configurations, counted C(n/2^k, t/2^k); the link
+      excitations are EXCITATIONS OF A STATE counted by B.  NEITHER IS
+      A PARTITION OF THE ROWS, so neither can be compared entry-by-
+      entry with the shell/layer list.  THE COUNTS, SIDE BY SIDE:
+    n= 16 t= 8: row species (shells = layers) = 4; DFS ladder rungs = 4 with sizes [12870, 70, 6, 2]; link-excitation species = 1 (all broken bonds cost the same n/2 = 8)
+    n= 32 t=16: row species (shells = layers) = 5; DFS ladder rungs = 5 with sizes [601080390, 12870, 70, 6, 2]; link-excitation species = 1 (all broken bonds cost the same n/2 = 16)
+      SO THE ANSWER IS NEITHER 'ONE LIST' NOR 'THREE LISTS': TWO OF THE
+      THREE COINCIDE EXACTLY AND THE THIRD IS NOT THE SAME KIND OF
+      OBJECT.  That is R142's type distinction again -- some candidates
+      are not operators on the same space at all -- and it is why the
+      question 'do they give the same species?' had to be answered with
+      a type check rather than a count.
+
+  C3. AND THE LINK EXCITATION HAS A CORRECTION OF ITS OWN, MEASURED:
+      THE ELEMENTARY EXCITATION IS NOT ONE BROKEN BOND.  Since
+      B = #{pairs with exactly one site occupied} and the occupied
+      total is t, B and t have the SAME PARITY -- so at even t a single
+      broken bond is NOT REALIZABLE and the minimum nonzero excitation
+      is TWO.  MEASURED:
+    n=  8 t= 4: B values [0, 2, 4]; minimum nonzero B = 2; t parity 0, all B share it: True
+    n= 16 t= 8: B values [0, 2, 4, 6, 8]; minimum nonzero B = 2; t parity 0, all B share it: True
+    n= 16 t= 6: B values [0, 2, 4, 6]; minimum nonzero B = 2; t parity 0, all B share it: True
+    n= 16 t= 5: B values [1, 3, 5]; minimum nonzero B = 1; t parity 1, all B share it: True
+    n= 12 t= 6: B values [0, 2, 4, 6]; minimum nonzero B = 2; t parity 0, all B share it: True
+      SO THE QUANTUM OF EXCITATION IS A PAIR OF BROKEN BONDS AT EVEN t,
+      COSTING 2*(n/2) = n -- exactly R153's measured off-manifold cost.
+      The brief's 'the elementary excitation = one broken antipodal
+      bond' is corrected: ONE BOND IS THE QUANTUM OF ENERGY (n/2) BUT
+      NOT A REALIZABLE EXCITATION AT EVEN t; the realizable quantum is
+      TWO.  R150's flat quantum is untouched -- it prices a bond, not
+      an excitation.
+
+==============================================================================
+D. THE HIGGS VERDICT -- THE KILL STANDS, NOW WITH ITS GAUGE-SIDE REASON
+==============================================================================
+    [PRESENT] R50's kill: "Higgs = amplitude mode           KILLED"
+    [PRESENT] R50's survivor: "a Higgs mechanism without a Higgs boson"
+    [PRESENT] R153's re-verification, binding here: "ALL THREE KILLS SURVIVE RE-TESTING"
+
+  D1. THE GAUGE-SIDE REASON, AND IT IS A SECOND INDEPENDENT ONE RATHER
+      THAN A RESTATEMENT.  A Higgs BOSON is the quantum of a DYNAMICAL
+      FIELD.  Item B shows the matching supports no field dynamics --
+      no plaquettes to carry a field strength (B1), and no
+      gauge-invariant content at all if the links are treated as a
+      gauge field (B2).  NO FIELD DYNAMICS, THEREFORE NO QUANTUM: the
+      boson is absent for the same TOPOLOGICAL reason the gauge
+      dynamics is.  R50's kill was kinematic, dynamical and geometric;
+      this is a fourth reason and it is about the EXTENSION rather than
+      the base -- which is exactly the gate's fence being respected.
+
+  D2. THE W/Z ROW IS DOUBLY DEAD AND BOTH DEATHS ARE BANKED: no
+      GOLDSTONES to eat (R50's kill 1, re-verified in R153 -- the
+      broken symmetry is DISCRETE and Goldstone's hypothesis fails at
+      the first word) and no GAUGE FIELD to become massive (R146's
+      not-posable finding, sharpened by item B).  Either alone is
+      fatal, and neither is a new claim.
+
+  D3. THE SURVIVING MECHANISM SKELETON, RESTATED IN LINK LANGUAGE AND
+      RECONCILED WITH R153's LANDED CORRECTIONS: (i) a DEGENERATE
+      VACUUM MANIFOLD -- the zero-broken-link configurations, C(n/2,
+      t/2) of them; (ii) STABILIZER BREAKING -- choosing one breaks AGL
+      to a proper nontrivial stabilizer (R153 verified, orbit-
+      stabilizer at every orbit); (iii) MASS AS THE FLAT LINK COST n/2
+      PER BROKEN BOND, with the realizable quantum 2*(n/2) = n by item
+      C3.  AND R153's CORRECTIONS RIDE ALONG UNCHANGED: the flat
+      directions are DEGENERACY, NOT GOLDSTONE, and 'mass' here is the
+      transverse-rigidity mass, still separated from the conserved
+      total by R153's registered equivalence-principle question.
+
+  D4. THE FLUX-SECTOR HIGGS CANDIDATE, RUN AGAINST R50's THREE KILLS
+      EXPLICITLY.  THE CANDIDATE: a sigma-odd condensate -- some order
+      parameter built from the odd rows acquiring a nonzero value whose
+      AMPLITUDE could fluctuate.  KILL 1 (no continuous vacuum manifold,
+      hence no radial direction): the odd-row coefficients take values
+      in a FINITE set, so any such order parameter has a FINITE value
+      set and there is no circle of minima.  MEASURED:
+    n=  8 t= 4 p=  17: distinct values of the odd row r = 1 over all 70 configurations = 17 (finite, and a subset of F_p -- no circle, no radius)
+    n= 16 t= 4 p=  97: distinct values of the odd row r = 1 over all 1820 configurations = 97 (finite, and a subset of F_p -- no circle, no radius)
+    n= 16 t= 6 p=  97: distinct values of the odd row r = 1 over all 8008 configurations = 97 (finite, and a subset of F_p -- no circle, no radius)
+      KILL 2 (conserved order parameter): the weight is conserved by
+      the dynamics (R138.1's always-imposed total), and any odd-sector
+      order parameter is a function of the same configuration, so it
+      inherits the constraint rather than escaping it.  KILL 3 (no
+      representable non-uniform amplitude): configurations are 0/1 by
+      integrality, so there is no state for an amplitude fluctuation to
+      BE -- and R142's quantum layer supplies between-configuration
+      amplitudes, not a within-configuration amplitude field.
+      VERDICT: CLEAN NO.  ALL THREE KILLS APPLY TO THE FLUX-SECTOR
+      CANDIDATE UNCHANGED, and none of them needed weakening to say so.
+      THE HEADLINE STAYS WHERE R50 PUT IT.
+
+  COUNTING LAW, APPLIED TO EVERY NEW PHRASING IN THIS ROUND: the Ising
+  naming (A), the no-plaquette derivation (B), the orbits = sectors
+  identification (C1) and the gauge-side Higgs reason (D1) all
+  re-describe banked objects in new vocabulary and supply NO new
+  constraint, bound or computation on harith.  ALL ARE LENSES; BIT-GAIN
+  IS 0.  Nothing was offered to the law as new.

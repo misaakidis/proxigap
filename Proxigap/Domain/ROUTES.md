@@ -35252,3 +35252,150 @@ the spectrum in the first layer against one bit per layer all the way down. **LE
 0.**
 
 ---
+
+## R156 (the ℤ/2 link theory, the three particle dictionaries, the Higgs) — **the centrepiece is a type error and correcting it is the result**: the energy sector is a ℤ/2 **Ising model** on the matching (matter on sites, interaction on links), *not* a lattice gauge theory — and if the links *were* a gauge field the whole gauge-invariant content would be **a single point** (1 orbit at four cells), which is stronger than "no plaquettes". Orbits and sectors are **one list** (mass shells = layers, partitions equal); the DFS ladder and link excitations are different **types**. Higgs kill stands with a fourth, gauge-side reason (2026-08-03)
+
+*Adjudicates `notes/gauge_particles_higgs.md` ("For R156" is the spec), opening R146's passed gate under
+that gate's own control **and its fence**. Verification in
+`experiments/r156_link_theory_particles_higgs.py`, transcript in
+`experiments/r156_link_theory_particles_higgs_out.txt`. **Fences verbatim: no dynamics minted — the link
+theory is STATIC BOOKKEEPING of the banked energy; DHR is own-knowledge until scanned; R50's kills are
+binding throughout; the counting law is applied to every new phrasing; nothing feeds BIT-GAIN.***
+
+### R156.0 Verdicts
+
+```text
+   ITEM a  THE TYPE CHECK IS RUN BEFORE THE NAMING, AND IT INVALIDATES THE NAMING AS WRITTEN.  A
+   [CORR]   LATTICE GAUGE THEORY has variables ON LINKS, gauge transformations AT SITES and an
+   [EXACT]  action summed over PLAQUETTES; AN ISING MODEL has variables ON SITES and an interaction
+            summed over LINKS.  The crystal's variables are c(x) in {0,1} AT SITES, and Q =
+            (n/2)*#{pairs whose two sites differ} is a sum over matching EDGES of a function of the
+            two endpoint variables -- with the bond state DERIVED rather than independent, verified
+            as broken(y) = c(y) XOR c(y + n/2) at every pair of every configuration at (8,4),
+            (16,6), (16,8), and Q = (n/2)*#broken identically.  SO THE TYPE IS A Z/2 ISING MODEL ON
+            THE ANTIPODAL MATCHING -- MATTER ON SITES, INTERACTION ON LINKS -- AND NOT A LATTICE
+            GAUGE THEORY.  The brief's "the crystal's energy sector IS a Z/2 lattice gauge theory on
+            the matching" is a TYPE ERROR; what survives is the weaker true naming, AN ISING-SHAPED
+            LINK-COUNTING ACTION with flat cost n/2 per unsatisfied link
+   ITEM b  THE CYCLE SPACE IS TRIVIAL, VERIFIED, AND IT BUYS THREE THINGS RATHER THAN ONE.  A
+   [EXACT]  perfect matching has V = n, E = n/2 and C = n/2 components, so CYCLE RANK = E - V + C =
+            0 -- computed at n = 8, 16, 32 AND AT THE PRIZE n = 2^20, with the elementary reason
+            recorded: every vertex has degree 1, so no cycle can exist.  (b1) NO PLAQUETTES, HENCE
+            NO FACE FOR A FIELD STRENGTH: a curvature term is a product of link variables around a
+            CLOSED path, and with cycle rank 0 no such term CAN BE WRITTEN -- not "is zero" but "has
+            no domain".  The brief's derivation is correct AS A STATEMENT ABOUT THE EXTENSION
+   ITEM b2 AND THE SHARPER CONSEQUENCE, WHICH THE BRIEF DID NOT STATE AND WHICH SUBSUMES ITS
+   [KILL]   DERIVATION: IF THE LINKS WERE AN INDEPENDENT Z/2 GAUGE FIELD, THE VERTEX GAUGE ACTION ON
+   [EXACT]  A MATCHING IS TRANSITIVE, so the gauge-invariant content is A SINGLE POINT.  BRUTE-
+            FORCED over all link configurations and all vertex gauge transformations at n = 4, 6, 8,
+            10: 4, 8, 16 and 32 link configurations collapsing to EXACTLY 1 ORBIT in every case.
+            SO A GENUINE Z/2 GAUGE FIELD ON THIS GRAPH HAS NO GAUGE-INVARIANT OBSERVABLES
+            WHATSOEVER -- stronger than "no plaquettes" -- AND IT EXPLAINS ITEM a FROM THE OTHER
+            SIDE: Q is gauge-VARIANT under that action, so Q could never have been a gauge action,
+            and the object had to be an Ising model all along.  TWO FINDINGS, ONE FACT
+   ITEM b3 THE THIRD CONSEQUENCE IS A POSITIVE AND IT IS CHARACTERISED EXACTLY: with no cycles there
+   [EXACT]  is NO BIANCHI-TYPE CLOSEDNESS CONDITION, so the realizable bond patterns are cut out by
+            the CONSERVED WEIGHT ALONE.  MEASURED AS A SET EQUALITY, not a count: the realizable
+            patterns are exactly those with B = t mod 2 AND B <= min(t, n-t) -- 8 of 16 at (8,4),
+            128 of 256 at (16,8), 127 of 256 at (16,6), sets equal at all three.  A PARITY AND A
+            BUDGET, BOTH FROM THE CONSERVED TOTAL, AND NO COCYCLE CONDITION ANYWHERE
+   ITEM c  THE THREE DICTIONARIES: THE ANSWER IS NEITHER "ONE LIST" NOR "THREE LISTS".  (c1) ORBITS
+   [THM]    AND SECTORS ARE THE SAME LIST UNDER TWO NAMES, AND THE IDENTIFICATION IS AN EQUALITY OF
+   [UNIFY]  PARTITIONS.  R50's dictionary labels species by the MASS SHELL m(r) = gcd(r, n); R155
+            banked that the FLUX CLASSES ARE THE LAYERS, layer j = {r : v_2(r) = j}; and for
+            n = 2^v, gcd(r, n) = 2^{v_2(r)}, so the two partitions must coincide.  CHECKED AS SETS
+            at n = 16, 32, 64: 4, 5 and 6 shells against 4, 5 and 6 layers, PARTITIONS EQUAL at all
+            three, with sizes [8,4,2,1], [16,8,4,2,1], [32,16,8,4,2,1].  SO THE WIGNER-STYLE ORBIT
+            LABEL AND THE SUPERSELECTION-SECTOR LABEL ARE THE SAME PARTITION OF THE ROWS -- the
+            R140b four-names shape a further time, and the corpus has been computing with one list
+            under two names.  DHR IS THE OUTSIDE NAME FOR THE SECTOR SIDE AND IS FENCED AS
+            OWN-KNOWLEDGE, UNSCANNED: used as a SHAPE (particles = superselection sectors when there
+            is no gauge dynamics), never as a warrant
+   ITEM c2 AND THE OTHER TWO CANDIDATES ARE A DIFFERENT TYPE, WHICH IS THE RECONCILIATION'S REAL
+   [TYPE]   CONTENT.  The DFS ladder (R143) is a nested family of SUBSPACES OF CONFIGURATION SPACE,
+            DFS_k = the H_k-invariant configurations counted C(n/2^k, t/2^k); the link excitations
+            are EXCITATIONS OF A STATE counted by B.  NEITHER IS A PARTITION OF THE ROWS, so neither
+            can be compared entry-by-entry with the shell/layer list.  COUNTS SIDE BY SIDE at
+            (16,8): 4 row species, 4 DFS rungs of sizes [12870, 70, 6, 2], and 1 link-excitation
+            species; at (32,16): 5, 5 rungs [601080390, 12870, 70, 6, 2], and 1.  THE QUESTION HAD
+            TO BE ANSWERED WITH A TYPE CHECK RATHER THAN A COUNT -- R142's distinction a second time
+   ITEM c3 THE LINK EXCITATION CARRIES A CORRECTION OF ITS OWN, MEASURED: THE ELEMENTARY EXCITATION
+   [CORR]   IS NOT ONE BROKEN BOND.  Since B counts pairs with exactly one site occupied and the
+   [EXACT]  occupied total is t, B AND t HAVE THE SAME PARITY -- so at even t a single broken bond
+            is NOT REALIZABLE.  MEASURED: B values {0,2,4} at (8,4), {0,2,4,6,8} at (16,8),
+            {0,2,4,6} at (16,6) and (12,6), against {1,3,5} at the ODD-t cell (16,5); minimum
+            nonzero B = 2 at every even-t cell and 1 at the odd-t cell.  SO AT EVEN t THE
+            REALIZABLE QUANTUM IS TWO BROKEN BONDS COSTING 2*(n/2) = n -- exactly R153's measured
+            off-manifold cost -- while R150's flat quantum is untouched, since it prices A BOND and
+            not AN EXCITATION.  The brief's "the elementary excitation = one broken antipodal bond"
+            is corrected accordingly
+   ITEM d  THE HIGGS VERDICT: THE KILL STANDS AND GAINS A FOURTH, INDEPENDENT REASON.  R50's triple
+   [CONF]   kill and its survivor ("a Higgs mechanism without a Higgs boson") are binding, and R153
+            re-verified all three kills.  (d1) THE GAUGE-SIDE REASON: a Higgs BOSON is the quantum
+            of a DYNAMICAL FIELD; item b shows the matching supports no field dynamics -- no
+            plaquettes to carry a field strength (b1) and no gauge-invariant content at all if the
+            links are treated as a gauge field (b2).  NO FIELD DYNAMICS, THEREFORE NO QUANTUM: THE
+            BOSON IS ABSENT FOR THE SAME TOPOLOGICAL REASON THE GAUGE DYNAMICS IS.  R50's three
+            reasons were kinematic, dynamical and geometric; this is a fourth, and it is ABOUT THE
+            EXTENSION rather than the base -- which is the gate's fence being respected rather than
+            circumvented.  (d2) THE W/Z ROW IS DOUBLY DEAD, both deaths banked: NO GOLDSTONES TO EAT
+            (R50's kill 1, re-verified in R153 -- the broken symmetry is DISCRETE and Goldstone's
+            hypothesis fails at the first word) and NO GAUGE FIELD TO BECOME MASSIVE (R146, sharpened
+            by item b).  Either alone is fatal and neither is new
+   ITEM d3 THE SURVIVING MECHANISM SKELETON, RESTATED IN LINK LANGUAGE AND RECONCILED WITH R153's
+   [SUM]    LANDED CORRECTIONS: (i) a DEGENERATE VACUUM MANIFOLD, the zero-broken-link
+            configurations, C(n/2, t/2) of them; (ii) STABILIZER BREAKING, a chosen vacuum breaking
+            AGL to a proper nontrivial stabilizer (R153, orbit-stabilizer verified at every orbit);
+            (iii) MASS AS THE FLAT LINK COST n/2 PER BROKEN BOND, with the REALIZABLE quantum
+            2*(n/2) = n by item c3.  AND R153's CORRECTIONS RIDE ALONG UNCHANGED: the flat
+            directions are DEGENERACY, NOT GOLDSTONE, and this "mass" is the transverse-rigidity one,
+            still separated from the conserved total by R153's registered equivalence-principle
+            question
+   ITEM d4 THE FLUX-SECTOR HIGGS CANDIDATE IS RUN AGAINST R50's THREE KILLS EXPLICITLY, AND THE
+   [KILL]   ANSWER IS A CLEAN NO WITH NO KILL WEAKENED.  THE CANDIDATE: a sigma-odd condensate, some
+            order parameter built from the odd rows whose AMPLITUDE could fluctuate.  KILL 1 (no
+            continuous vacuum manifold, hence no radial direction): the odd-row coefficient takes
+            values in a FINITE set -- MEASURED as 17 distinct values at (8,4,p=17) and 97 at
+            (16,4,p=97) and (16,6,p=97), i.e. ALL of F_p and therefore no distinguished modulus, no
+            circle of minima and no radius to oscillate along.  KILL 2 (conserved order parameter):
+            the weight is conserved by the dynamics (R138.1's always-imposed total) and any
+            odd-sector order parameter is a function of the same configuration, inheriting the
+            constraint rather than escaping it.  KILL 3 (no representable non-uniform amplitude):
+            configurations are 0/1 by integrality, so there is no state for an amplitude fluctuation
+            to BE, and R142's quantum layer supplies BETWEEN-configuration amplitudes rather than a
+            within-configuration amplitude field.  THE HEADLINE STAYS WHERE R50 PUT IT
+   LAW     THE COUNTING LAW, APPLIED TO EVERY NEW PHRASING IN THIS ROUND: the Ising naming (a), the
+   [LENS]   no-plaquette derivation (b), the orbits-equal-sectors identification (c1) and the
+            gauge-side Higgs reason (d1) all re-describe banked objects in new vocabulary and supply
+            NO new constraint, NO new bound and NO new computation on harith.  ALL ARE LENSES AND
+            BIT-GAIN IS 0.  Nothing was offered to the law as new
+   FENCE   VERBATIM.  NO DYNAMICS IS MINTED: the link theory is STATIC BOOKKEEPING of the banked
+   [MAND]   energy, and item a shows it is not even a gauge theory.  THE GATE'S OWN FENCE IS
+            RESPECTED: adding link variables is an EXTENSION in R124's sense and item b's derivation
+            is a statement ABOUT THAT EXTENSION -- the BASE object's no-gauge-dynamics absence keeps
+            its own warrant (R104/R138.5) and is NOT re-derived here.  DHR IS OWN-KNOWLEDGE UNTIL
+            SCANNED.  R50's KILLS ARE BINDING AND NONE WAS WEAKENED.  "LATTICE GAUGE THEORY" MUST
+            NEVER BE WRITTEN OF THE ENERGY SECTOR -- item a's type error.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Opening the gate produced a **type error** rather than a theory: the
+crystal's energy sector has its variables on **sites**, with the bond state *derived* (`broken(y) =
+c(y) XOR c(y+n/2)`, verified at every pair of every configuration at three cells), so it is a ℤ/2 **Ising
+model** on the antipodal matching and not a lattice gauge theory — and the graph fact the brief wanted
+proves something stronger than it asked for: the matching's cycle rank is `0` (at `n = 8, 16, 32` and at
+the prize), which kills plaquettes, but the vertex gauge action on a matching is also **transitive**, so a
+genuine ℤ/2 gauge field there would have its entire invariant content collapse to **one point** (1 orbit
+at four cells) — which is why `Q`, being gauge-variant, could never have been a gauge action. The
+positive residue is exact: with no cycles there is **no cocycle condition**, and the realizable bond
+patterns are cut out by the conserved weight alone, `B ≡ t (mod 2)` and `B ≤ min(t, n−t)`, as a *set
+equality* at three cells. On the dictionaries the answer is neither one list nor three: **orbits and
+sectors are the same partition** (mass shells `gcd(r,n)` = layers `v₂(r)`, equal as sets at three `n`)
+while the DFS ladder and the link excitations are different **types** — and the link excitation is
+corrected, since `B ≡ t (mod 2)` makes a single broken bond unrealizable at even `t`, so the realizable
+quantum is **two** bonds costing `n`, matching R153's off-manifold measurement. The Higgs kill stands and
+gains a **fourth** reason — no field dynamics, therefore no quantum — the W/Z row is doubly dead, and the
+σ-odd condensate candidate fails all three of R50's kills with none weakened, the odd-row order parameter
+taking **all of `𝔽_p`** and so offering no circle of minima at all.
+
+---
