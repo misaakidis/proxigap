@@ -29,7 +29,7 @@ Everything is generic over a `Field` trait and runs over two fields:
 Fiat–Shamir transcript are all pure `std`. No `unsafe`.
 
 ```
-cargo test --workspace          # 46 unit tests + 2 doctests
+cargo test --workspace          # 55 unit tests + 2 doctests
 cargo clippy --workspace        # clean
 cargo run --release -p diamantane  --bin diamantane-demo
 cargo run --release -p crystalline --bin crystalline-demo
@@ -40,6 +40,16 @@ The `heatmap` binary is instrumentation only: it replays the prover's decimation
 `crystalline::fri::layer_tower` and dumps each layer's NTT spectrum (per frequency and per
 `v_2(r)` shell) for an honest, a corrupted, and a condensate-coset codeword; see
 `notes/stark_crystallography_heatmap.md` and `experiments/stark_crystallography_heatmap.py`.
+
+```
+cargo run --release -p crystalline --bin tomograph  # verifier tomography -> ../experiments/stark_tomograph_*
+```
+
+The `tomograph` binary is the measurement-theoretic companion: it builds a
+`crystalline::tomography::VerifierView` — exactly what a verifier observes and nothing more —
+and reports the quorum deficit per layer, the fold-agreement estimate with exact
+Clopper–Pearson intervals, a crystal-vs-melt likelihood ratio, and the view's stated
+incompleteness; see `notes/stark_tomographer.md`.
 
 ---
 

@@ -134,9 +134,10 @@ pub struct Proof<F: Field> {
 /// return `f_e(x^2) + gamma * f_o(x^2)`.
 ///
 /// Shared with [`crate::air`], which folds its composition codeword with the identical
-/// rule so the two provers stay bit-compatible.
+/// rule so the two provers stay bit-compatible, and with [`crate::tomography`], which
+/// replays the verifier's fold-consistency check on an observed proof.
 #[inline]
-pub(crate) fn fold_pair<F: Field>(f_lo: F, f_hi: F, gamma: F, x: F) -> F {
+pub fn fold_pair<F: Field>(f_lo: F, f_hi: F, gamma: F, x: F) -> F {
     let two_inv = F::from_u64(2).inv();
     let even = f_lo.add(f_hi).mul(two_inv); // f_e(x^2)
     let odd = f_lo.sub(f_hi).mul(two_inv).mul(x.inv()); // f_o(x^2)
@@ -187,22 +188,37 @@ fn tower_setup<F: Field>(codeword: &[F], params: Params) -> (usize, Transcript) 
 
 /// Build the decimation tower, binding a Diamantane syndrome per layer into `transcript`.
 /// On return the transcript is in exactly the state the query phase expects.
-fn build_tower<F: Field>(codeword: &[F], final_len: usize, transcript: &mut Transcript) -> Tower<F> {
+///
+/// `hook` is the simulated-adversary hook of [`prove_with_layer_hook`]: it is handed each
+/// layer, by index, *after* the fold produced it and *before* it is committed. Folding
+/// continues from the untouched layer, so a hook that mutates entry `i` of layer `r`
+/// models a prover that **commits one vector while folding another** — exactly the degree
+/// of freedom the query phase exists to police. The honest prover passes a no-op.
+fn build_tower<F: Field>(
+    codeword: &[F],
+    final_len: usize,
+    transcript: &mut Transcript,
+    hook: &mut dyn FnMut(usize, &mut Vec<F>),
+) -> Tower<F> {
     let mut layers: Vec<Vec<F>> = Vec::new();
     let mut trees: Vec<MerkleTree> = Vec::new();
     let mut syndromes: Vec<Vec<F>> = Vec::new();
 
     let mut current = codeword.to_vec();
+    let mut index = 0usize;
     loop {
         let m = current.len();
-        let tree = MerkleTree::commit(&current);
+        let mut committed = current.clone();
+        hook(index, &mut committed);
+
+        let tree = MerkleTree::commit(&committed);
         transcript.absorb_digest(&tree.root());
-        let syn = syndrome(&current, LAYER_SYNDROME_LEN); // a Diamantane emitted per layer
+        let syn = syndrome(&committed, LAYER_SYNDROME_LEN); // a Diamantane emitted per layer
         transcript.absorb_field(&syn);
 
         trees.push(tree);
         syndromes.push(syn);
-        layers.push(current.clone());
+        layers.push(committed);
 
         if m <= final_len {
             break;
@@ -210,6 +226,7 @@ fn build_tower<F: Field>(codeword: &[F], final_len: usize, transcript: &mut Tran
         let gamma: F = transcript.challenge();
         let omega = F::two_adic_root(m.trailing_zeros());
         current = decimation_step(&current, gamma, omega);
+        index += 1;
     }
 
     Tower {
@@ -229,7 +246,22 @@ fn build_tower<F: Field>(codeword: &[F], final_len: usize, transcript: &mut Tran
 /// layers. It performs no commitment opening and returns no proof.
 pub fn layer_tower<F: Field>(codeword: &[F], params: Params) -> Vec<Vec<F>> {
     let (final_len, mut transcript) = tower_setup(codeword, params);
-    build_tower(codeword, final_len, &mut transcript).layers
+    build_tower(codeword, final_len, &mut transcript, &mut |_, _| {}).layers
+}
+
+/// [`prove`] with a **simulated-adversary hook**: `hook(layer_index, layer)` may rewrite
+/// the layer the prover commits, while the fold continues from the untouched layer.
+///
+/// This exists for measurement — it is how [`crate::tomography`] manufactures a prover
+/// that is faithful everywhere except a controlled fraction of one layer, so the
+/// verifier's fold-consistency statistic has something to detect. `prove(cw, p)` is
+/// exactly `prove_with_layer_hook(cw, p, |_, _| {})`, and a unit test pins that.
+pub fn prove_with_layer_hook<F: Field>(
+    codeword: &[F],
+    params: Params,
+    mut hook: impl FnMut(usize, &mut Vec<F>),
+) -> Proof<F> {
+    prove_inner(codeword, params, &mut hook)
 }
 
 /// Prove that `codeword` (evaluations on `mu_n`) is close to a rate-`2^{-log_blowup}`
@@ -238,6 +270,14 @@ pub fn layer_tower<F: Field>(codeword: &[F], params: Params) -> Vec<Vec<F>> {
 /// Panics if the chosen field fails [`inspect_field`] — the defect inspection is a
 /// mandatory setup step.
 pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
+    prove_inner(codeword, params, &mut |_, _| {})
+}
+
+fn prove_inner<F: Field>(
+    codeword: &[F],
+    params: Params,
+    hook: &mut dyn FnMut(usize, &mut Vec<F>),
+) -> Proof<F> {
     let n = codeword.len();
     let (final_len, mut transcript) = tower_setup(codeword, params);
 
@@ -245,7 +285,7 @@ pub fn prove<F: Field>(codeword: &[F], params: Params) -> Proof<F> {
         layers,
         trees,
         syndromes: layer_syndromes,
-    } = build_tower(codeword, final_len, &mut transcript);
+    } = build_tower(codeword, final_len, &mut transcript, hook);
 
     let final_layer = layers.last().unwrap().clone();
     let roots: Vec<Digest> = trees[..trees.len() - 1].iter().map(|t| t.root()).collect();

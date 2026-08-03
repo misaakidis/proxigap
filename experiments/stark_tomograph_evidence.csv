@@ -1,0 +1,9 @@
+field,scenario,accepted,fold_bits,terminal_bits,spectral_bits,total_bits,verdict,fold_checks,delta_ci_hi,opened_values,chi_square
+babybear,honest,true,12857.3,216.3,3430.7,16504.3,crystal,416,0.009,714,18.370
+babybear,corrupt,false,12857.3,-inf,-inf,-inf,melt,416,0.009,682,18.246
+babybear,splice25,false,-inf,216.3,-inf,-inf,melt,416,0.068,708,15.209
+babybear,splice02,false,-inf,216.3,-inf,-inf,melt,416,0.017,696,11.678
+goldilocks,honest,true,26624.0,448.0,7104.0,34176.0,crystal,416,0.009,700,17.166
+goldilocks,corrupt,false,26624.0,-inf,-inf,-inf,melt,416,0.009,690,19.009
+goldilocks,splice25,false,-inf,448.0,-inf,-inf,melt,416,0.082,704,12.955
+goldilocks,splice02,false,-inf,448.0,-inf,-inf,melt,416,0.013,678,9.717

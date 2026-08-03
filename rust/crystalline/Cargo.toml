@@ -21,3 +21,8 @@ path = "src/bin/heatmap.rs"
 
 [dependencies]
 diamantane = { path = "../diamantane" }
+
+# Verifier-side tomography: quorum deficit, distance CI, crystal-vs-melt evidence.
+[[bin]]
+name = "tomograph"
+path = "src/bin/tomograph.rs"

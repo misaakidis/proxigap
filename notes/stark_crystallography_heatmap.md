@@ -33,7 +33,7 @@ Prove times were 156–192 ms per run (release, single core); the whole data dum
 
 ```bash
 cd rust
-cargo test --workspace          # 34 crystalline + 12 diamantane unit tests + 2 doctests
+cargo test --workspace          # crystalline + diamantane unit tests + 2 doctests
 cargo clippy --workspace
 cargo run --release -p crystalline --bin heatmap        # writes experiments/stark_heatmap_*.csv
 cd ../experiments

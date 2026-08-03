@@ -1,0 +1,535 @@
+CRYSTALLINE VERIFIER — TOMOGRAPHY REPORT
+=========================================
+The verifier is an incomplete tomographer. This report contains only what a
+verifier observes: Merkle roots, per-layer Diamantane syndromes, re-derived
+Fiat-Shamir challenges, 64 query openings per layer, and the final layer in the
+clear. Parameters: log n = 16, rate 1/8, s = 32 queries, 95% intervals.
+Descriptive instrumentation; no soundness claim is made or implied.
+
+================================================================================
+BABYBEAR / honest  —  honest rate-1/8 codeword, faithful prover
+verifier verdict: ACCEPT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          2023289   no
+    1   32768       64   0.00195     8        72/32768          1010532   no
+    2   16384       64   0.00391     8        72/16384           504153   no
+    3    8192       64   0.00781     8        72/8192            250964   no
+    4    4096       64   0.01562     8        72/4096            124369   no
+    5    2048       64   0.03125     8        72/2048             61072   no
+    6    1024       62   0.06055     8        70/1024             29485   no
+    7     512       62   0.12109     8        70/512              13661   no
+    8     256       62   0.24219     8        70/256               5749   no
+    9     128       52   0.40625     8        60/128               2102   no
+   10      64       46   0.71875     8        54/64                 309   no
+   11      32       30   0.93750     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 4025684 of 4050781 state bits undetermined (0.6195% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    6    1024      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     1.0000   [0.9912, 1.0000]      0.0000       0.0088
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :      12857.3   (416 checks, 0 failures)
+terminal-constancy channel:        216.3   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:      3430.7   (111 forced-zero probes over the tower)
+TOTAL                     :      16504.3   verdict: CRYSTAL
+opened VALUES alone: 714 field elements, chi-square vs uniform over 16 buckets = 18.37 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     2023289                    32736
+    1   32768       32704        32696     1010532                    16352
+    2   16384       16320        16312      504153                     8160
+    3    8192        8128         8120      250964                     4064
+    4    4096        4032         4024      124369                     2016
+    5    2048        1984         1976       61072                      992
+    6    1024         962          954       29485                      481
+    7     512         450          442       13661                      225
+    8     256         194          186        5749                       97
+    9     128          76           68        2102                       38
+   10      64          18           10         309                        9
+   11      32           2            0           0                        1
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 4025684 bits free, 65171 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+BABYBEAR / corrupt  —  codeword corrupted at n/16 positions, still folded faithfully
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          2023289   no
+    1   32768       64   0.00195     8        72/32768          1010532   no
+    2   16384       62   0.00378     8        70/16384           504215   no
+    3    8192       62   0.00757     8        70/8192            251026   no
+    4    4096       62   0.01514     8        70/4096            124431   no
+    5    2048       60   0.02930     8        68/2048             61196   no
+    6    1024       60   0.05859     8        68/1024             29547   no
+    7     512       60   0.11719     8        68/512              13723   no
+    8     256       56   0.21875     8        64/256               5934   no
+    9     128       50   0.39062     8        58/128               2163   no
+   10      64       40   0.62500     8        48/64                 495   no
+   11      32       28   0.87500     8        32/32                   0   YES (complete)
+   12      16       14   0.87500     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 4026550 of 4050781 state bits undetermined (0.5982% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    6    1024      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     1.0000   [0.9912, 1.0000]      0.0000       0.0088
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :      12857.3   (416 checks, 0 failures)
+terminal-constancy channel:         -inf   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 682 field elements, chi-square vs uniform over 16 buckets = 18.25 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     2023289                    32736
+    1   32768       32704        32696     1010532                    16352
+    2   16384       16322        16314      504215                     8161
+    3    8192        8130         8122      251026                     4065
+    4    4096        4034         4026      124431                     2017
+    5    2048        1988         1980       61196                      994
+    6    1024         964          956       29547                      482
+    7     512         452          444       13723                      226
+    8     256         200          192        5934                      100
+    9     128          78           70        2163                       39
+   10      64          24           16         495                       12
+   11      32           4            0           0                        2
+   12      16           2            0           0                        1
+   13       8           0            0           0                        0
+tower total: 4026550 bits free, 65187 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+BABYBEAR / splice25  —  faithful prover except layer 6: commits a vector differing from the folded one on 25% of positions
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          2023289   no
+    1   32768       64   0.00195     8        72/32768          1010532   no
+    2   16384       64   0.00391     8        72/16384           504153   no
+    3    8192       64   0.00781     8        72/8192            250964   no
+    4    4096       64   0.01562     8        72/4096            124369   no
+    5    2048       64   0.03125     8        72/2048             61072   no
+    6    1024       64   0.06250     8        72/1024             29423   no
+    7     512       62   0.12109     8        70/512              13661   no
+    8     256       58   0.22656     8        66/256               5872   no
+    9     128       52   0.40625     8        60/128               2102   no
+   10      64       42   0.65625     8        50/64                 433   no
+   11      32       30   0.93750     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 4025870 of 4050781 state bits undetermined (0.6150% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    26     0.8125   [0.6356, 0.9279]      0.1875       0.3644
+    6    1024      32    20     0.6250   [0.4369, 0.7890]      0.3750       0.5631
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     0.9567   [0.9325, 0.9742]      0.0433       0.0675
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :         -inf   (416 checks, 18 failures)
+terminal-constancy channel:        216.3   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 708 field elements, chi-square vs uniform over 16 buckets = 15.21 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     2023289                    32736
+    1   32768       32704        32696     1010532                    16352
+    2   16384       16320        16312      504153                     8160
+    3    8192        8128         8120      250964                     4064
+    4    4096        4032         4024      124369                     2016
+    5    2048        1984         1976       61072                      992
+    6    1024         960          952       29423                      480
+    7     512         450          442       13661                      225
+    8     256         198          190        5872                       99
+    9     128          76           68        2102                       38
+   10      64          22           14         433                       11
+   11      32           2            0           0                        1
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 4025870 bits free, 65174 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+BABYBEAR / splice02  —  faithful prover except layer 6: commits a vector differing from the folded one on 2% of positions
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          2023289   no
+    1   32768       64   0.00195     8        72/32768          1010532   no
+    2   16384       64   0.00391     8        72/16384           504153   no
+    3    8192       62   0.00757     8        70/8192            251026   no
+    4    4096       62   0.01514     8        70/4096            124431   no
+    5    2048       60   0.02930     8        68/2048             61196   no
+    6    1024       60   0.05859     8        68/1024             29547   no
+    7     512       58   0.11328     8        66/512              13784   no
+    8     256       56   0.21875     8        64/256               5934   no
+    9     128       56   0.43750     8        64/128               1978   no
+   10      64       46   0.71875     8        54/64                 309   no
+   11      32       28   0.87500     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 4026179 of 4050781 state bits undetermined (0.6073% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    31     0.9688   [0.8378, 0.9992]      0.0312       0.1622
+    6    1024      32    31     0.9688   [0.8378, 0.9992]      0.0312       0.1622
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     0.9952   [0.9827, 0.9994]      0.0048       0.0173
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :         -inf   (416 checks, 2 failures)
+terminal-constancy channel:        216.3   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 696 field elements, chi-square vs uniform over 16 buckets = 11.68 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     2023289                    32736
+    1   32768       32704        32696     1010532                    16352
+    2   16384       16320        16312      504153                     8160
+    3    8192        8130         8122      251026                     4065
+    4    4096        4034         4026      124431                     2017
+    5    2048        1988         1980       61196                      994
+    6    1024         964          956       29547                      482
+    7     512         454          446       13784                      227
+    8     256         200          192        5934                      100
+    9     128          72           64        1978                       36
+   10      64          18           10         309                        9
+   11      32           4            0           0                        2
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 4026179 bits free, 65180 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+GOLDILOCKS / honest  —  honest rate-1/8 codeword, faithful prover
+verifier verdict: ACCEPT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          4189696   no
+    1   32768       64   0.00195     8        72/32768          2092544   no
+    2   16384       64   0.00391     8        72/16384          1043968   no
+    3    8192       64   0.00781     8        72/8192            519680   no
+    4    4096       64   0.01562     8        72/4096            257536   no
+    5    2048       62   0.03027     8        70/2048            126592   no
+    6    1024       62   0.06055     8        70/1024             61056   no
+    7     512       62   0.12109     8        70/512              28288   no
+    8     256       58   0.22656     8        66/256              12160   no
+    9     128       52   0.40625     8        60/128               4352   no
+   10      64       42   0.65625     8        50/64                 896   no
+   11      32       26   0.81250     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 8336768 of 8388096 state bits undetermined (0.6119% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    6    1024      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     1.0000   [0.9912, 1.0000]      0.0000       0.0088
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :      26624.0   (416 checks, 0 failures)
+terminal-constancy channel:        448.0   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:      7104.0   (111 forced-zero probes over the tower)
+TOTAL                     :      34176.0   verdict: CRYSTAL
+opened VALUES alone: 700 field elements, chi-square vs uniform over 16 buckets = 17.17 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     4189696                    32736
+    1   32768       32704        32696     2092544                    16352
+    2   16384       16320        16312     1043968                     8160
+    3    8192        8128         8120      519680                     4064
+    4    4096        4032         4024      257536                     2016
+    5    2048        1986         1978      126592                      993
+    6    1024         962          954       61056                      481
+    7     512         450          442       28288                      225
+    8     256         198          190       12160                       99
+    9     128          76           68        4352                       38
+   10      64          22           14         896                       11
+   11      32           6            0           0                        3
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 8336768 bits free, 65178 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+GOLDILOCKS / corrupt  —  codeword corrupted at n/16 positions, still folded faithfully
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          4189696   no
+    1   32768       64   0.00195     8        72/32768          2092544   no
+    2   16384       64   0.00391     8        72/16384          1043968   no
+    3    8192       64   0.00781     8        72/8192            519680   no
+    4    4096       62   0.01514     8        70/4096            257664   no
+    5    2048       62   0.03027     8        70/2048            126592   no
+    6    1024       60   0.05859     8        68/1024             61184   no
+    7     512       58   0.11328     8        66/512              28544   no
+    8     256       56   0.21875     8        64/256              12288   no
+    9     128       52   0.40625     8        60/128               4352   no
+   10      64       38   0.59375     8        46/64                1152   no
+   11      32       30   0.93750     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 8337664 of 8388096 state bits undetermined (0.6012% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    6    1024      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     1.0000   [0.9912, 1.0000]      0.0000       0.0088
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :      26624.0   (416 checks, 0 failures)
+terminal-constancy channel:         -inf   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 690 field elements, chi-square vs uniform over 16 buckets = 19.01 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     4189696                    32736
+    1   32768       32704        32696     2092544                    16352
+    2   16384       16320        16312     1043968                     8160
+    3    8192        8128         8120      519680                     4064
+    4    4096        4034         4026      257664                     2017
+    5    2048        1986         1978      126592                      993
+    6    1024         964          956       61184                      482
+    7     512         454          446       28544                      227
+    8     256         200          192       12288                      100
+    9     128          76           68        4352                       38
+   10      64          26           18        1152                       13
+   11      32           2            0           0                        1
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 8337664 bits free, 65183 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+GOLDILOCKS / splice25  —  faithful prover except layer 6: commits a vector differing from the folded one on 25% of positions
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          4189696   no
+    1   32768       64   0.00195     8        72/32768          2092544   no
+    2   16384       64   0.00391     8        72/16384          1043968   no
+    3    8192       64   0.00781     8        72/8192            519680   no
+    4    4096       64   0.01562     8        72/4096            257536   no
+    5    2048       64   0.03125     8        72/2048            126464   no
+    6    1024       64   0.06250     8        72/1024             60928   no
+    7     512       62   0.12109     8        70/512              28288   no
+    8     256       60   0.23438     8        68/256              12032   no
+    9     128       48   0.37500     8        56/128               4608   no
+   10      64       40   0.62500     8        48/64                1024   no
+   11      32       30   0.93750     8        32/32                   0   YES (complete)
+   12      16       16   1.00000     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 8336768 of 8388096 state bits undetermined (0.6119% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    23     0.7188   [0.5325, 0.8625]      0.2812       0.4675
+    6    1024      32    18     0.5625   [0.3766, 0.7364]      0.4375       0.6234
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     0.9447   [0.9182, 0.9646]      0.0553       0.0818
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :         -inf   (416 checks, 23 failures)
+terminal-constancy channel:        448.0   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 704 field elements, chi-square vs uniform over 16 buckets = 12.95 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     4189696                    32736
+    1   32768       32704        32696     2092544                    16352
+    2   16384       16320        16312     1043968                     8160
+    3    8192        8128         8120      519680                     4064
+    4    4096        4032         4024      257536                     2016
+    5    2048        1984         1976      126464                      992
+    6    1024         960          952       60928                      480
+    7     512         450          442       28288                      225
+    8     256         196          188       12032                       98
+    9     128          80           72        4608                       40
+   10      64          24           16        1024                       12
+   11      32           2            0           0                        1
+   12      16           0            0           0                        0
+   13       8           0            0           0                        0
+tower total: 8336768 bits free, 65176 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
+
+================================================================================
+GOLDILOCKS / splice02  —  faithful prover except layer 6: commits a vector differing from the folded one on 2% of positions
+verifier verdict: REJECT
+================================================================================
+
+(a) QUORUM DEFICIT  — how much of each layer the view determines
+layer      m   opened  coverage  +syn  determined/m   deficit (bits)   quorum?
+    0   65536       64   0.00098     8        72/65536          4189696   no
+    1   32768       64   0.00195     8        72/32768          2092544   no
+    2   16384       64   0.00391     8        72/16384          1043968   no
+    3    8192       64   0.00781     8        72/8192            519680   no
+    4    4096       64   0.01562     8        72/4096            257536   no
+    5    2048       64   0.03125     8        72/2048            126464   no
+    6    1024       60   0.05859     8        68/1024             61184   no
+    7     512       58   0.11328     8        66/512              28544   no
+    8     256       50   0.19531     8        58/256              12672   no
+    9     128       46   0.35938     8        54/128               4736   no
+   10      64       40   0.62500     8        48/64                1024   no
+   11      32       26   0.81250     8        32/32                   0   YES (complete)
+   12      16       14   0.87500     8        16/16                   0   YES (complete)
+   13       8        8   1.00000     0         8/8                    0   YES (complete)
+tower total: 8338048 of 8388096 state bits undetermined (0.5967% determined)
+
+(b) DISTANCE ESTIMATOR — fold agreement per round, exact 95% Clopper-Pearson
+round      m  checks  pass  agreement   95% CI (agreement)     delta_MLE  delta <= (95%)
+    0   65536      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    1   32768      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    2   16384      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    3    8192      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    4    4096      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    5    2048      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    6    1024      32    31     0.9688   [0.8378, 0.9992]      0.0312       0.1622
+    7     512      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    8     256      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+    9     128      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   10      64      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   11      32      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+   12      16      32    32     1.0000   [0.8911, 1.0000]      0.0000       0.1089
+pooled                416 checks     0.9976   [0.9867, 0.9999]      0.0024       0.0133
+
+(c) CRYSTAL vs MELT — log-likelihood ratio in bits (log2 p per satisfied constraint)
+fold-consistency channel :         -inf   (416 checks, 1 failures)
+terminal-constancy channel:        448.0   (final layer of 8 points, fully observed)
+spectral (syndrome) channel:        -inf   (111 forced-zero probes over the tower)
+TOTAL                     :         -inf   verdict: MELT (a channel is decisive against)
+opened VALUES alone: 678 field elements, chi-square vs uniform over 16 buckets = 9.72 (95% critical value 24.996 on 15 d.o.f.) -> indistinguishable from uniform: the values carry no spectral information
+
+(d) WHAT THE VIEW CANNOT DETERMINE
+layer      m  unobserved   free cells   free bits   fibre-degenerate pairs
+    0   65536       65472        65464     4189696                    32736
+    1   32768       32704        32696     2092544                    16352
+    2   16384       16320        16312     1043968                     8160
+    3    8192        8128         8120      519680                     4064
+    4    4096        4032         4024      257536                     2016
+    5    2048        1984         1976      126464                      992
+    6    1024         964          956       61184                      482
+    7     512         454          446       28544                      227
+    8     256         206          198       12672                      103
+    9     128          82           74        4736                       41
+   10      64          24           16        1024                       12
+   11      32           6            0           0                        3
+   12      16           2            0           0                        1
+   13       8           0            0           0                        0
+tower total: 8338048 bits free, 65189 fold pairs with neither element opened
+(each such pair is a p-element fibre: the probe cannot distinguish states differing along it)
