@@ -37088,3 +37088,144 @@ the crystal** — so the unopened layer owes *a map from energies to evolutions*
 `H` is **trivial on the vacuum before it is written**.
 
 ---
+
+## R169 (the freeze, the interaction layer's design law, oscillations) — **the freeze composes exactly and then differs from GR twice, and both differences are the brief's own caveat taken seriously**: the tower is FINITE, so the freeze **completes** at depth `v` where GR's asymptotes forever (distinct images `70, 19, 5, 1` at `(8,4)`), and with no boosts (R62), no exempt observer (R153) and one configuration (R122) the crystal's freeze is **frame-ABSOLUTE**, not the frame-relative effect GR's mechanism is. The design law is **incomplete and one of its four conditions is vacuous**: `L3` is automatic at fixed weight, R124 already banked the governing law, and R101/R168d each force a further condition. But the **existence exhibit lands** — nonzero `Hom_AGL` between distinct energy sectors at four cells, with an explicit witness passing every condition (2026-08-03)
+
+*Adjudicates `notes/interaction_layer_oscillations_freeze.md` ("For R169" is the spec). Verification in
+`experiments/r169_freeze_interaction_layer.py`, transcript in
+`experiments/r169_freeze_interaction_layer_out.txt`; **16 cites checked mechanically, ALL PRESENT**. The
+fall-film data (`bdffb50`) is **DESCRIPTIVE SUPPORT ONLY**, per R152's discipline for instrument output.
+**Fences verbatim: dictionary; A0 untouched; the layer is a SPECIFICATION, not a claim that nature uses
+it; the counting law; nothing feeds BIT-GAIN.***
+
+### R169.0 Verdicts
+
+```text
+   ITEM a  THE FREEZE COMPOSES, AND THE COMPOSITION IS A STITCH RATHER THAN A MINT.  All three
+   [STITCH] ingredients are banked: R161/#103's filter (surviving modes = {r : 2^k | r}), R144's
+   [MEAS]   erased register = LAYER 0, and R148's two faces with the erasure measured NOT expandable
+            ("ONE VALUE PER CLASS at every cell").  THE WATCHED CLOCK RUNS AT 2^{-k}: re-verified
+            here by counting surviving modes at n = 2^4, 2^6, 2^10 (equal to n/2^k at every depth),
+            and CONFIRMED INDEPENDENTLY BY THE COMMITTED FALL-FILM DATA -- 12 tracks, 168 frames,
+            m(k) = m(0)/2^k EXACTLY on every track and lit_scales decrementing by exactly one per
+            frame on every track.  THE CROSSING DATUM IS THE ERASED BIT: re-verified exhaustively at
+            (8,4), (12,4), (16,4) -- 19/90/266 fold classes of sizes {1,4,16} with 13/75/238
+            multi-member, so THE POST-FOLD DATUM NAMES THE CLASS AND NEVER THE MEMBER
+   ITEM a2 CORRECTION ONE, AND IT IS ON THE BRIEF'S OWN WORDING.  The brief writes "an asymptotic
+   [CORR]   freeze, NEVER A STOP".  In GR that is right and it is the entire phenomenon -- the image
+   [EXACT]  asymptotes forever.  IN-MODEL THE TOWER IS FINITE, SO THE FREEZE COMPLETES: after exactly
+            v = log2(n) folds the object is the weight and nothing else (R138.1's terminal object).
+            MEASURED EXHAUSTIVELY, distinct images by depth: [70, 19, 5, 1] at (8,4), [1820, 266, 35,
+            5, 1] at (16,4), [8008, 784, 68, 7, 1] at (16,6) -- ONE AT k = v AT EVERY CELL.  SAME
+            SHAPE, DIFFERENT ENDING, and the difference is stated INSIDE the claim
+   ITEM a3 CORRECTION TWO, WHICH THE BRIEF RAISES AS A CAVEAT AND THEN UNDER-USES: IT IS A MECHANISM
+   [CORR]   CHANGE, NOT A CAVEAT.  GR's freeze is FRAME-RELATIVE -- the discrepancy between a STATIC
+            exterior observer and an infaller -- and it needs both frames to exist.  THE CRYSTAL HAS
+            NEITHER INGREDIENT: R62 banks NO BOOSTS as a theorem, so there is no family of frames to
+            be relative to; R153 banks infall as UNIVERSAL AND SCHEDULED, so no observer is exempt;
+            R122 banks ONE universal configuration, so observer and object are parts of the same
+            falling object and share one fold.  THE CRYSTAL'S FREEZE IS FRAME-ABSOLUTE: everyone
+            loses the same layer at the same step, and the loss is a fact about the object rather
+            than a disagreement between observers
+   ITEM a4 PHENOMENA-OVER-MECHANISMS VERDICT, THREE LINES.  THE FREEZE (content becoming inaccessible
+   [SUM]    at 2^{-k}): CRYSTAL-NATIVE, by strict composition.  GR's MECHANISM (frame relativity):
+            ABSENT WITH REASON -- no boosts, no exempt observer, one configuration.  THE ETERNAL
+            ASYMPTOTE: ABSENT WITH REASON -- the tower is finite and the freeze completes at depth v
+   ITEM b  L3 IS VACUOUS WHERE THE LAYER WOULD LIVE, AND SAYING SO IS THE AUDIT'S FIRST PRODUCT.
+   [CORR]   "Interactions commute with the weight" is automatic on any fixed-t space, because the
+            weight is a CONSTANT there -- checked at (8,4), (12,4), (16,6), one distinct weight value
+            at each.  SO L3 IS NOT A CONSTRAINT ON THE COUPLING BUT A SCOPE DECLARATION: the layer
+            stays inside one weight sector, which is where the base object already lives.  Kept as a
+            scope, struck as a constraint
+   ITEM b2 AND THE LAW IS INCOMPLETE: THREE CONDITIONS ARE MISSING AND ALL THREE ARE ALREADY BANKED.
+   [CORR]   L0, INHERITED AND GOVERNING (R124): "AN ADDED DYNAMICS MUST HAVE THE BANKED STATICS AS
+   [MAND]   ITS STATIONARY MEASURE" -- L1's free limit is strictly weaker and does not imply it.  L5,
+            FORCED BY R124 VIA R101: THE COUPLING MAY NOT CONNECT DISJOINT ULTRAMETRIC BALLS, because
+            such a dynamics "would not EXTEND the base object but REPLACE it".  L6, FORCED BY R168d:
+            THE GENERATOR MAY NOT BE H, since anything generated by H is identically trivial on the
+            vacuum.  L1-L4 AS BRIEFED WOULD ADMIT LAYERS THAT REPLACE THE OBJECT AND LAYERS THAT
+            CANNOT ACT ON IT
+   ITEM b3 AND L5 FIXES THE LAYER'S TYPE, WHICH IS THE AUDIT'S MOST USEFUL OUTPUT: THE COUPLINGS MUST
+   [PLACE]  LIVE ON THE DUAL/ANGULAR FACE, PART 2.  The layer's sectors are FREQUENCY SHELLS -- R106
+            banked that the H-orbits on N-hat are exactly the 2-adic valuation levels -- and those
+            are GLOBAL objects, not regions, so coupling them does not couple disjoint balls.  A
+            POSITION-SPACE coupling between separated sites is exactly what L5 forbids.  The brief's
+            sector language is therefore right and its silence about position space was the gap
+   ITEM c  THE EXISTENCE EXHIBIT LANDS: EXISTENCE, NOT OBSTRUCTION, AND THE QUESTION WAS MADE
+   [EXACT]  DECIDABLE BEFORE IT WAS ANSWERED.  The energy sectors Q = (n/2)B are AGL-STABLE (AGL
+   [MEAS]   preserves the antipodal pairing: (x+n/2)+b = (x+b)+n/2, and a odd gives a(x+n/2) =
+            ax + n/2), so a coupling meeting L1-L4 between sectors S_i and S_j exists iff
+            dim Hom_AGL(S_i, S_j) > 0, which is the character inner product.  COMPUTED EXACTLY in
+            integer arithmetic at (8,4), (8,3), (12,4), (16,4): EVERY CELL HAS NONZERO OFF-DIAGONAL
+            BLOCKS -- at (8,4) the B0->B2 block has dimension 14, B0->B4 dimension 4, B2->B4
+            dimension 24; at (16,4), 222, 264 and 5934.  THE DESIGN LAW IS SATISFIABLE
+   ITEM c2 AND THE WITNESS IS BUILT AND CHECKED RATHER THAN ASSERTED.  At (8,4), coupling the vacuum
+   [EXACT]  B = 0 to the first excited sector B = 2: L2 AGL-covariance max_g |P_g V P_g^T - V| =
+            0.00e+00 over all 32 group elements; L4 Hermitian to 0.00e+00 with exp(0.3iV) unitary to
+            3.1e-15; L1 free limit |exp(i eps V) - I|_max = 1.0e-09 at eps = 1e-9; L3 vacuous;
+            every nonzero entry joins different B; AND L6 SATISFIED -- max |V| on the vacuum rows is
+            1.000, so the generator is NOT the diagonal H and does act on the crystal.  HONEST NOTE
+            CARRIED WITH IT: the witness is the SIMPLEST element of a 14-dimensional space, the
+            trivial-isotypic coupling of the two sectors' AGL-invariant vectors; choosing WITHIN that
+            space is the layer's open design problem
+   ITEM c3 THE EXHIBIT'S LIMIT IS STATED WITH IT AND IS WHY THE LAYER STAYS UNOPENED.  What is
+   [MAND]   exhibited is a GENERATOR meeting L1-L4 and L6, not a dynamics.  L0 (statics as stationary
+            measure) and L5 (no coupling of disjoint balls) are conditions on the EVOLUTION the
+            generator would produce, and NEITHER IS TESTABLE UNTIL THE LAYER IS OPENED.  THE LAYER
+            REMAINS UNOPENED, WITH ITS EMPTINESS RULED OUT AT THE GENERATOR LEVEL AND ITS TWO HARDEST
+            CONDITIONS UNTESTED
+   ITEM d  THE OSCILLATION ACCOUNT: TWO PRECONDITIONS FAIL AND ONE CITE DOES NOT SAY WHAT THE BRIEF
+   [PREC]   ATTRIBUTES TO IT.  (d1) THERE IS NO BASELINE.  The established observable is P(nu_a ->
+            nu_b) as a function of L/E, with L a DISTANCE; R91 banks "neither order nor angle" and
+            R160 no metric, so the only in-model ordering parameter is FOLD DEPTH.  THE IN-MODEL
+            ANALOGUE IS OSCILLATION IN DEPTH, NOT IN DISTANCE, AND THE DEPTH -> BASELINE MAP IS THE
+            MISSING RENDERING MAP -- without it there is no observable to compare with data, so the
+            account cannot be scored even if the layer opens
+   ITEM d2 (d2) AND THE COHERENCE IS BUDGETED, WHICH THE BRIEF DOES NOT SAY.  R143 banks that
+   [MEAS]   amplitudes are ERASED at B bits per fold step EXCEPT ON THE DECOHERENCE-FREE SUBSPACE,
+            with DFS_k = the H_k-invariant configurations, counted C(n/2^k, t/2^k).  AN OSCILLATION
+            COHERENT FOR k STEPS LIVES IN DFS_k.  COMPUTED: at (16,8) the ladder is 12870, 70, 6, 2;
+            at (32,16) it is 601080390, 12870, 70, 6, 2; at the prize log2|DFS_k| runs 1048519,
+            524255, 262123, 131057, 65524.  COHERENCE ACROSS k STEPS COSTS AN EXPONENTIALLY
+            SHRINKING SUBSPACE, so the account is conditional on the layer AND confined to the DFS
+            ladder, quantitatively
+   ITEM d3 (d3) AND THE QUANTIZED-PHASE SIGNATURE IS A MINT MIS-CITED AS A STITCH.  The brief writes
+   [CORR]   "the phases available in-model are QUANTIZED (the character law, R143): eigenphases are
+            roots of unity".  R143's banked content is that AMPLITUDES ARE ERASED, not that phases
+            are quantized.  WHAT IS ACTUALLY AVAILABLE IS WEAKER AND IS STATED AS SUCH: the
+            characters take values in mu_n, so any phase BUILT FROM THE BANKED CHARACTER STRUCTURE is
+            an n-th root of unity -- a property of a construction one would CHOOSE, not a theorem
+            about a layer that does not exist.  THE SIGNATURE IS REGISTERED AS PREDICTION-SHAPED AND
+            DOUBLY CONDITIONAL (on the layer opening, and on its couplings being character-built),
+            AND IT JOINS THE MAPPING-MISSING CLASS RATHER THAN THE FALSIFIABLE-SHAPES LIST
+   FENCE   VERBATIM.  THE LAYER IS A SPECIFICATION AND IS UNOPENED -- nothing here claims nature uses
+   [MAND]   it, and the existence exhibit is a GENERATOR, not a dynamics.  L0 AND L5 ARE UNTESTED AND
+            MUST TRAVEL WITH ANY CITATION OF THE EXHIBIT.  THE FALL-FILM DATA IS DESCRIPTIVE SUPPORT
+            ONLY (R152's discipline) and no instrument output is cited as a result.  R148's residue
+            travels: the query budget is EXPANDABLE and the erasure is not, and the two boundaries
+            must never be merged.  NO NUMEROLOGY; the oscillation account makes NO contact with any
+            measured mixing parameter and none may be claimed.  DICTIONARY THROUGHOUT; A0 UNTOUCHED.
+            THE COUNTING LAW: a composition, two corrections, an audited design law, a character-
+            theoretic existence count and a doubly-conditional registration supply no new constraint,
+            bound or computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The freeze is a **strict composition** of four banked results and
+needed no new mathematics — but taking the brief's own caveat seriously produces **two mechanism-level
+differences from GR**, and they are the round's content: the crystal's tower is **finite**, so the freeze
+*completes* at depth `v` (distinct images `70, 19, 5, 1`) where GR's asymptotes forever, and with **no
+boosts, no exempt observer and one universal configuration** the crystal's freeze is **frame-absolute** —
+everyone loses the same layer at the same step, so it is a fact about the object rather than a
+disagreement between observers. The design law audits **worse and better than briefed**: `L3` is
+**vacuous** at fixed weight (a scope, not a constraint), and three conditions are missing — R124's
+governing *statics-as-stationary-measure*, R101's *no coupling of disjoint balls* (which fixes the
+layer's type: the couplings must live on the **dual/angular face**, because the sectors are frequency
+shells), and R168d's *the generator may not be `H`* — yet the **existence question answers positively**,
+with `dim Hom_AGL` between distinct energy sectors nonzero at all four cells and an explicit witness
+passing every testable condition. The oscillation account survives only as a **doubly-conditional
+registration**: there is **no baseline** (the depth → distance map is the missing rendering map), the
+coherence is **budgeted** on an exponentially shrinking DFS ladder, and the quantized-phase signature is
+a **mint mis-cited as a stitch** — R143 banks that amplitudes are *erased*, not that phases are quantized.
+
+---
