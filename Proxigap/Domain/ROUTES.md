@@ -32496,3 +32496,195 @@ instance of *algebraic characterisation is cheap, algebraic certification is not
 ```
 
 ---
+
+## R135 — CORRECTION BLOCK (appended 2026-08-03, on the arrival of `notes/kneser_darkstate_ramanujan_ihara_scan.md`; the original entry stands unaltered)
+
+The scan requested for R135's own-knowledge flags landed after that round closed. **Three items
+upgrade from own-knowledge to sourced and two require correction.** The originals above stand; this
+block is the authority where they differ.
+
+```text
+   UPGRADE  LOVASZ IS NOW SOURCED: "chi(K(n,k)) = n - 2k + 2 for n >= 2k", proved by Lovasz in
+   [SRC]     1978 "using topological methods, giving rise to the field of topological
+             combinatorics."  R135's own-knowledge flag on the theorem is DISCHARGED
+   CORRECT  BUT THE BORSUK-ULAM ATTRIBUTION IN R135 IS TOO STRONG AND IS CORRECTED HERE.  The
+   [ATTRIB]  page says Lovasz used "topological methods" and that BARANY LATER USED BORSUK-ULAM
+             PLUS A LEMMA OF GALE.  R135 wrote "Lovasz's proof is Borsuk-Ulam"; the sourced form
+             is "the topological proofs of the Kneser conjecture use Borsuk-Ulam, Barany's
+             explicitly."  R135's ADJUDICATION IS UNAFFECTED -- it tested whether an antipodal
+             theorem transports, and the answer (no: no sphere, no continuity, and our Z/2 is not
+             free) does not depend on which author's proof is meant.  Only the attribution moves
+   NOTE     PROOF MACHINERY IS THIN ON THE PAGE: no neighbourhood-complex or Gale details.  The
+   [GAP]     dimension-(n-2t) sphere that R135 discussed is therefore OWN-KNOWLEDGE STILL, and
+             R135's remark that "the sphere's dimension is chi - 2 by construction inside one
+             proof" carries that flag
+   CONF     THE ELEMENTARY COLOURING IS CONFIRMED ABSENT from the page, so R135's
+   [OWN]     c(A) = min(min A, n-2k+2) remains an OWN-DERIVATION -- which costs nothing, because
+             R135 verified it directly in-round (zero disjoint pairs inside a colour class at
+             five cells).  THE ROUND'S NEGATIVE THEREFORE STILL RESTS ON NOTHING UNSCANNED
+   CONF     AND THE SCHEME PLACEMENT IS SOURCED: "J(n,2) is the complement of K(n,2)", both
+   [SRC]     named for Selmer Johnson, "jointly the Johnson scheme".  R135's item 5 stands with a
+             source
+   CORRECT  THE DARK-STATE MECHANISM PHRASING IS CORRECTED.  R135 wrote "destructive interference
+   [PHRASE]  of amplitudes at the probe frequency".  THE PAGE DOES NOT SAY "DESTRUCTIVE": it says
+             a dark state is "a state of an atom or molecule that cannot absorb (or emit)
+             photons", arising from "quantum interference in a three-level system, when an atom
+             is in a coherent superposition of two states", with decay "inevitably result[ing] in
+             the system being 'trapped' coherently in that state ... coherent population
+             trapping".  SAME PHYSICS, DIFFERENT WORDS, AND THE PAGE'S PHRASING IS THE ONE TO
+             CITE.  R135's substantive verdict is unchanged and if anything sharpened: the page's
+             mechanism is QUANTUM INTERFERENCE IN A COHERENT SUPERPOSITION (a Lambda-system with
+             |1>-|3> and |2>-|3> dipole-allowed and the superposition immune to the fields),
+             which makes R135's OBJECT-LEVEL DISANALOGY EXPLICIT RATHER THAN INFERRED -- the
+             sourced mechanism REQUIRES a superposition, and R122 banked that our configurations
+             are not superpositions and carry uniform amplitude.  MECHANISM SHARED IN SHAPE,
+             OBJECT DIFFERENT, and now the source says so
+   NOTE     STIRAP CONFIRMED ABSENT; EIT present only as a see-also.  Kneser's conjecture is
+   [MINOR]   dated 1956 by the page (relayed as-is, unresolved against other datings)
+```
+
+---
+
+## R137 (task #202, the Ramanujan / Ihara round) — **the precondition test settles item (b) in one line: a tree has no closed geodesics, so our zeta is identically 1 and the graph-RH is vacuous on the tower — we have the tree and not the lattice.** The corpus's own 3-regular graph (cycle + antipodal chords) is **Ramanujan at `n = 8` only** and fails from `n = 16` with `λ₂ → 3`, for a banked reason: **a flat object cannot be an expander**. The graph-RH is the **third member** of the provable-critical-line family, sorts TOTAL-type, and its distinctive addition — the expansion equivalence — **carries an error term and so can never certify a zero** (2026-08-03)
+
+*Adjudicates `notes/kneser_darkstate_ramanujan_ihara_scan.md` items 3 and 4; the R135 flag upgrades
+are discharged in the correction block immediately above. Verification in
+`experiments/r137_ramanujan_ihara.py`. **Bruhat–Tits is CONFIRMED ABSENT from the Ramanujan page**, so
+the tree identification keeps its own-knowledge flag; the Ihara/Ramanujan equivalence is **doubly
+sourced** with Sunada's attribution. Precondition test first; phenomena-first; anti-overfit armed on
+item (c) as instructed.*
+
+### R137.0 Verdicts
+
+```text
+   ITEM A  THE PRECONDITION TEST SETTLES THE TREE ITEM IN ONE LINE, AND IT IS A CLEANER KILL THAN
+   [KILL]   THE BRIEF EXPECTED.  The Ihara zeta is, sourced verbatim, an Euler product over PRIME
+   [EXACT]  CLOSED GEODESICS -- backtrackless, tailless, reduced closed walks.  A TREE HAS NONE:
+            every closed walk in a tree retraces an edge.  So the Euler product is EMPTY and
+            zeta_tree(u) = 1 IDENTICALLY.  Cycle rank confirms it at every level of the fold
+            tower: v = 2..6 give |V| = 7, 15, 31, 63, 127 with |E| = |V| - 1 and r = 0 exactly.
+            THE GRAPH-RH IS VACUOUSLY TRUE ON THE TOWER AND COMPUTES NOTHING
+   ITEM A2 AND THE PLACEMENT THAT FOLLOWS IS THE HONEST ANSWER TO "PLACE THE CRYSTAL'S TREE IN
+   [PREC]   THE RAMANUJAN UNIVERSE": THE RAMANUJAN PROPERTY IS A PROPERTY OF FINITE QUOTIENTS
+            Gamma\T OF THE (q+1)-REGULAR TREE, NOT OF THE TREE.  WE HAVE THE TREE AND WE DO NOT
+            HAVE THE LATTICE.  The irony is sourced and worth recording: Ihara's own origin is
+            our home -- "discrete subgroups of the two-by-two p-adic special linear group",
+            verbatim -- and a DISCRETE SUBGROUP is precisely the structure the corpus lacks.
+            R116's measured internal degree 3 identifies which tree, and that identification
+            (Bruhat-Tits at q = 2) KEEPS ITS OWN-KNOWLEDGE FLAG, the scan confirming Bruhat-Tits
+            ABSENT from the Ramanujan page
+   ITEM B  BUT THE CORPUS DOES OWN A LEGITIMATE FINITE 3-REGULAR GRAPH, AND MEASURING IT IS THE
+   [MEAS]   ROUND'S CONCRETE PRODUCT.  Cay(Z/n, {+1, -1, n/2}) -- the n-cycle plus the ANTIPODAL
+   [EXACT]  CHORDS, i.e. the domain's cyclic structure plus THE FOLD.  The generating set is
+            symmetric (n/2 is its own inverse), so the graph is 3-regular, and its spectrum is
+            exact in closed form: lambda_k = 2 cos(2 pi k/n) + (-1)^k.  RAMANUJAN TEST AGAINST
+            2 sqrt(2) = 2.828427: n = 8 gives max nontrivial 2.414214 (YES); n = 16 gives
+            2.847759 (no); n = 32, 64, 128, 256, 512, 1024, 2048 give 2.961571, 2.990369,
+            2.997591, 2.999398, 2.999849, 2.999962, 2.999991 (all no).  RAMANUJAN AT n = 8 ONLY
+   ITEM B2 AND THE FAILURE HAS A BANKED CAUSE RATHER THAN BEING A MEASUREMENT: A FLAT OBJECT
+   [CONF]   CANNOT BE AN EXPANDER.  lambda_2 = 2cos(4 pi/n) + 1 -> 3 = d, with d - lambda_2 =
+            5.86e-1, 1.52e-1, 3.84e-2, 2.41e-3, 1.51e-4, 9.41e-6, 5.88e-7, 3.68e-8 at
+            n = 2^4..2^16 and 1.44e-10 at the prize's n = 2^20 -- THE SPECTRAL GAP CLOSES LIKE
+            1/n^2, which is the cycle's behaviour.  R76/R81 banked why: the crystal's symmetry
+            group is a Bieberbach space group on a CAT(0) space sitting at the FLAT/PARABOLIC
+            locus, i.e. POLYNOMIAL GROWTH, and expanders require exponential growth.  R135 said
+            the same thing from the other side -- THE CRYSTAL HAS NO SPHERICAL LEG.  So "is the
+            crystal Ramanujan" was decidable from banked structure before the computation, and
+            the computation confirms it with a rate
+   ITEM C  THE GRAPH-RH, VERIFIED ON OUR OWN GRAPHS, WHICH MAKES THE SOURCED THEOREM CONCRETE.
+   [CONF]   Sunada's equivalence is doubly sourced; Ihara's formula is sourced as
+   [EXACT]  zeta^{-1}(u) = (1-u^2)^{r-1} det(I - Au + q u^2 I).  The spectral factors are
+            1 - lambda u + q u^2, whose roots multiply to 1/q, so lambda^2 <= 4q puts a conjugate
+            pair ON the circle |u| = 1/sqrt(q) while lambda^2 > 4q gives real roots OFF it --
+            THAT IS THE EQUIVALENCE, in one line.  MEASURED: at n = 8 (r = 5) ZERO roots lie off
+            the critical circle and RH HOLDS; at n = 16, 32, 64, 128, 256 (r = 9, 17, 33, 65,
+            129) exactly 2, 4, 8, 16, 32 roots lie off it and RH FAILS.  THE OFF-CIRCLE COUNT IS
+            EXACTLY n/8 PAIRS, tracking the eigenvalues that exceed the Ramanujan bound.  The
+            zeta is also computed exactly at n = 8: det(I - Au + 2u^2 I) has integer coefficients
+            1, 0, 4, 0, 2, -16, -20, -80, -67, -160, -80, -128, 32, 0, 256, 0, 256, with constant
+            term 1 and leading term 2^n = 256 as the formula requires
+   ITEM D  THE SQUARE-ROOT CEILING PLACEMENT LANDS, AND IT IS THE PLACEMENT THE BRIEF PREDICTED.
+   [THM]    RAMANUJAN bounds the nontrivial spectrum by 2 sqrt(d-1) against the trivial d; the
+   [UNIFY]  GAUSS SUM has |G| = sqrt(p) against the trivial p.  BOTH ARE SQUARE-ROOT-OF-THE-
+            TRIVIAL-SCALE CEILINGS -- square-root cancellation, i.e. "RH at the relevant place".
+            The shapes agree and the constants differ only because the trivial scale is a DEGREE
+            in one case and a FIELD SIZE in the other (2 sqrt(d-1)/d = 0.9428, 0.8660, 0.8000,
+            0.6614, 0.4706, 0.1990 at d = 3, 4, 5, 8, 17, 100; sqrt(p)/p = 0.1015, 0.0720,
+            0.0295, 0.0039 at p = 97, 193, 1153, 65537).  SO THE RAMANUJAN PROPERTY IS THE SAME
+            FAMILY AS THE CORPUS'S SQUARE-ROOT CANCELLATION, AND THE PLACEMENT WRITES ITSELF
+   ITEM D2 THE GRAPH-RH IS THE THIRD MEMBER OF THE PROVABLE-CRITICAL-LINE FAMILY AND SORTS
+   [TRIAGE] TOTAL-TYPE, AS EXPECTED.  Gauss sums (R73/R125), the crystal xi (R125), and now Ihara:
+            each is a bound on the magnitude of a COMPLETE object -- a complete character sum, a
+            duality-symmetrized tower observable, a complete spectrum -- provable and BLIND to
+            which configuration.  Three for three
+   ITEM D3 AND THE INTERESTING QUESTION -- DOES THE GRAPH CASE ADD ANYTHING THE OTHER TWO LACK?
+   [KILL]   -- HAS A NEGATIVE ANSWER WITH A REASON.  Its distinctive feature is the SPECTRAL GAP
+   [EXACT]  = COMBINATORIAL EXPANSION equivalence, whose working form is the expander mixing
+            lemma |e(S,T) - d|S||T|/N| <= lambda sqrt(|S||T|).  THAT IS A BOUND WITH A NONZERO
+            ERROR TERM, AND harith NEEDS AN EXACT SECTOR COUNT -- zero collisions.  A STATEMENT
+            WITH AN ERROR TERM CAN NEVER CERTIFY A ZERO.  Sized for the record at the prize:
+            with |S| = |T| = 2^19 the error term is 2^20.5 at the Ramanujan value and 2^20.6 at
+            lambda = 3, against a target of EXACTLY ZERO.  So the expansion equivalence is ALSO
+            total-type and NOTHING ESCAPES THE DIAGNOSTIC -- which is R97/R98's split obstruction
+            reached from graph theory
+   ITEM E  LPS AS A LENS ON INSTANCE SELECTION: DECLINED, AND THE SCAN'S NEW PRECISION IS EXACTLY
+   [DECL]   WHAT DECLINES IT.  The scan sources a restriction the brief missed -- LPS REQUIRES
+   [R134]   p = 1 (mod 4) (Jacobi four-square generators; Cayley graphs of PGL_2/PSL_2(Z/q)) --
+            and our admissibility requires p = 1 mod 2^v with v >= 2, hence p = 1 mod 4 TOO.  THE
+            SAME CONGRUENCE.  BUT R134's NULL-MODEL DISCIPLINE APPLIES VERBATIM AND KILLS IT:
+            p = 1 mod 4 holds for HALF OF ALL PRIMES, so a shared 50% condition is not evidence
+            of anything, and "LPS is spectrally optimal BY arithmetic" remains a PRECEDENT, not a
+            derivation -- R131 already banked that our minimality is an AESTHETIC.  WHAT IS WORTH
+            RECORDING is that ONE congruence has THREE banked consequences pulling in different
+            directions: p = 1 mod 4 is what makes LPS-style constructions possible, what makes
+            -1 a square so that F_p HAS NO ORDER (R89, and hence R123's "positive is not a
+            predicate"), and what FORBIDS char 2 (R136, one round ago).  Same hypothesis, three
+            unrelated consequences, no numerology
+   METHOD  THE TOTALS/SPLIT TALLY IS CLOSED AT SATURATION, AND CLOSING IT IS THE ROUND'S
+   [POLICY] METHODOLOGICAL PRODUCT.  The count has run R125 (four), R126 (five), R128 (six),
+            R133 (seven, Descartes), R135 (eight, the chromatic number) and would now be nine.
+            AN INSTRUMENT THAT HAS NOT MISSED IN NINE CONSECUTIVE HETEROGENEOUS TESTS IS NO
+            LONGER BEING TESTED BY NEW INSTANCES -- further instances are CONFIRMATIONS, not
+            information, and continuing to number them would be accumulation of exactly the kind
+            the anti-overfit clause forbids.  RULE ADOPTED: record future totals/split placements
+            as placements, do NOT increment a tally, and reserve a new number only for a
+            genuine SURPRISE -- an instance that sorts the WRONG way
+   FENCE   ATTRIBUTION AND SCOPE.  SOURCED: the Ihara/Ramanujan equivalence (doubly, with
+   [MAND]   Sunada), Ihara's formula and the Euler-product definition, Alon-Boppana's sharpness,
+            the LPS p = 1 mod 4 restriction, MSS and Friedman.  OWN-KNOWLEDGE, FLAGGED: the
+            identification of our tree with the Bruhat-Tits tree at q = 2 (CONFIRMED ABSENT from
+            the Ramanujan page), and the neighbourhood-complex machinery discussed in R135.  NO
+            ROUTE CLAIM: nothing here bears on harith, and item D3 is the reason -- the one
+            mechanism the graph case adds is a bound with an error term, which is structurally
+            the wrong instrument for a zero.  The Cay(Z/n, {+-1, n/2}) computation is EXACT in
+            closed form but is a statement about THAT graph, not about the configuration space:
+            it is the DOMAIN's graph, and the corpus's hard object lives on {0,1}^n
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The precondition test settles the tree item in one line and more
+cleanly than expected: the Ihara zeta is an Euler product over **prime closed geodesics**, a tree has
+none (every closed walk retraces an edge), so `ζ_tree(u) = 1` identically and the graph-RH is
+**vacuous** on the fold tower — cycle rank `r = 0` at every level — which yields the honest placement
+that the Ramanujan property belongs to finite **quotients** `Γ\T`, so **we have the tree and we do not
+have the lattice**, with the sourced irony that Ihara's own origin is our home (*"discrete subgroups of
+the two-by-two `p`-adic special linear group"*) and a discrete subgroup is exactly what the corpus
+lacks. The corpus does own one legitimate finite 3-regular graph — `Cay(ℤ/n, {±1, n/2})`, the cycle
+plus the **antipodal chords**, i.e. the domain plus the fold — and it is **Ramanujan at `n = 8` only**,
+failing from `n = 16` with `λ₂ = 2cos(4π/n) + 1 → 3` at rate `1/n²` (`d − λ₂ = 1.44·10^{−10}` at the
+prize), for a cause that was banked before the computation: **R76/R81's CAT(0) flat means polynomial
+growth, and a flat object cannot be an expander** — R135's "no spherical leg" from the other side. The
+graph-RH is verified concretely on those graphs (zero roots off `|u| = 1/√q` at `n = 8`; exactly
+`2, 4, 8, 16, 32` off it at `n = 16…256`), it takes its place as the **third member** of the
+provable-critical-line family alongside Gauss sums and the crystal `ξ` — all three bounds on the
+magnitude of a *complete* object, provable and blind — and the interesting question gets a negative
+answer with a reason: the graph case's distinctive addition, the **expansion equivalence**, works
+through a mixing lemma carrying a **nonzero error term** (`2^{20.5}` at `|S| = |T| = 2^19`), and a
+statement with an error term **can never certify a zero**, which is R97/R98's split obstruction reached
+from graph theory. LPS is declined as a lens by R134's own instrument (`p ≡ 1 mod 4` is a 50%
+condition), leaving the one worthwhile observation that a single congruence has three banked and
+unrelated consequences — LPS-style constructions, R89's no-order, and R136's char-2 forbiddance — and
+the totals/split tally is **closed at saturation**, since an instrument unbeaten in nine consecutive
+heterogeneous tests is no longer being tested by new instances.
+
+---
