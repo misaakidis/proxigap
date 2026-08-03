@@ -37624,3 +37624,96 @@ radiation is made of angular momentum, and angular momentum is not immune to the
 by it.**
 
 ---
+
+## R173 (where 577 comes from) — **the provenance is exact and the costume claim is a PART ERROR**: the numerator is the Galois-EVEN half and the denominator the Galois-ODD half of the same norm-one unit at the third rung of the squaring tower — but the quadratic conjugation is **not a sixth costume of the antipode**, because the antipode lives in `N` (translations) and a Galois automorphism in `H` (units). The repair is sharper and general: the conjugation **is the unit `u = 1 + n/2`**, and `z ↦ z^u` coincides with the antipode **exactly on the primitive locus** and is the identity on `μ_{n/2}`. And the Proth flag is **explained away by a recursion that also predicts its death** — `577`'s Proth-ness is a small-index accident that fails from rung 4 on (2026-08-03)
+
+*Adjudicates `notes/sqrt2_numerator.md` ("For R173" is the spec). Verification in
+`experiments/r173_sqrt2_numerator.py`, transcript in `experiments/r173_sqrt2_numerator_out.txt`; exact
+integer arithmetic throughout, **10 cites checked mechanically, ALL PRESENT**. **Fences verbatim: no
+numerology beyond the priced flag; dictionary; the counting law; nothing feeds BIT-GAIN.***
+
+### R173.0 Verdicts
+
+```text
+   ITEM a  THE PROVENANCE BANKS AND IS EXACT IN INTEGERS.  (1+sqrt2)^8 = 577 + 408 sqrt2 (R134's
+   [EXACT]  banked identity, re-derived).  Under the quadratic Galois involution sqrt2 -> -sqrt2:
+            577 = [(1+sqrt2)^8 + (1-sqrt2)^8]/2, THE TRACE HALF, GALOIS-EVEN; 408 =
+            [(1+sqrt2)^8 - (1-sqrt2)^8]/(2 sqrt2), THE ANTI-TRACE, GALOIS-ODD.  SO THE CONVERGENT
+            sqrt2 ~ 577/408 IS THE RATIO EVEN-PART / ODD-PART OF ONE UNIT POWER, and the tower
+            position is exact: 8 = 2^3 is THREE SQUARINGS of the fundamental unit, the arrow's own
+            map (R129's squaring, R161's degree).  The rung table is printed with H^2 - 2P^2 at each
+            rung, alternating +1 / -1
+   ITEM b  THE SIXTH-COSTUME CLAIM IS A PART ERROR IN R167's SENSE, AND CATCHING IT IS THE ROUND.
+   [CORR]   The brief joins the quadratic conjugation to the antipode's family as "another order-2
+   [PREC]   involution splitting a structure into even/odd halves".  THAT IS TRUE AND IS NOT ENOUGH:
+            R163b's banked family is "ONE GROUP ELEMENT IN FOUR COSTUMES" -- an identity of a single
+            element, not a resemblance among order-2 maps.  AND THE TWO LIVE IN DIFFERENT FACTORS OF
+            AGL: the antipode is -1 in mu_n, the half-shift, an element of N = Z/n THE TRANSLATIONS;
+            a Galois automorphism is an element of H = (Z/n)^* THE UNITS.  R106 banked that N and H
+            play different roles (N abelian normal, H acting on N-hat by multiplication).  "BOTH ARE
+            ORDER 2" IS NOT "THE SAME ELEMENT"
+   ITEM b2 THE REPAIR IS EXACT, GENERAL, AND STRONGER THAN THE CLAIM IT REPLACES.  sqrt2 = zeta_8 +
+   [EXACT]  zeta_8^{-1}, so the conjugation is induced by the unit u with zeta^u + zeta^{-u} =
+   [MEAS]   -(zeta + zeta^{-1}).  THE UNIT IS u = 1 + n/2 AND THE COMPUTATION IS ONE LINE:
+            zeta^{1+n/2} = zeta * zeta^{n/2} = -zeta for zeta of exact order n, while on mu_{n/2} the
+            twist is trivial.  IN EXPONENT COORDINATES: r*u = r + n/2 mod n iff r is ODD, and r*u = r
+            mod n iff r is EVEN.  VERIFIED AT n = 2^2 .. 2^11: u is a unit at every size, z^u = -z on
+            the PRIMITIVE locus at every size, z^u = z on mu_{n/2} at every size.  SO THE COSTUME
+            BANKS WITH ITS LOCUS: THE QUADRATIC CONJUGATION COINCIDES WITH THE ANTIPODE ONLY ON THE
+            PRIMITIVE LOCUS, AND IT IS A COSTUME IN H, NOT IN N.  Stated flat the claim is FALSE;
+            stated with its locus it is exact -- EXACTLY THE R165 PRECEDENT THE BRIEF INVOKED, whose
+            fifth costume also needed a hypothesis (Legendre|_{mu_n} = Phi iff d = (p-1)/n is odd)
+   ITEM c  THE DEFECT-1 NAMING BANKS, WITH THE COUNTING LAW EXPLICIT.  577^2 - 2*408^2 = 332929 -
+   [EXACT]  332928 = 1, so N(577 + 408 sqrt2) = 1: THE PAIR IS A NORM-ONE UNIT.  Exact integer
+   [MAND]   doubling x^2 = 2y^2 is impossible (irrationality; in crystal terms the boundary branch
+            never terminates, R89/R164's algebraic/transcendental split), so the Pell solutions are
+            the MINIMAL-DEFECT near-solutions and THE MISS IS QUANTIZED TO EXACTLY 1 -- verified
+            along the whole tower k = 1..12 with the sign alternating and |defect| = 1 throughout.
+            THE KNIFE-EDGE RESEMBLANCE IS NAMED AND NOT IDENTIFIED: the Pell defect is a UNIT-NORM
+            fact about Z[sqrt2] and the corpus's knife-edges are CAPACITY facts; no identification is
+            made and nothing computed here supports one
+   ITEM d  THE PROTH FLAG IS PRICED AND THE NULL MODEL DOES BETTER THAN RARITY -- IT SUPPLIES A
+   [NEG]    MECHANISM AND THEN PREDICTS THE FLAG'S DEATH.  RAW SCORE over the half-companion Pell
+   [MEAS]   numbers H_k, k = 2..20: 4 of 19 are of Proth form (3, 17, 41, 577), 8 of 19 are prime.
+            THE MECHANISM IS AN IDENTITY: H_{2k} = 2 H_k^2 - (-1)^k, so for EVEN k, H_{2k} - 1 =
+            2(H_k - 1)(H_k + 1) and therefore v2(H_{2k} - 1) = 1 + v2(H_k - 1) + v2(H_k + 1) --
+            VERIFIED EXACT at every even k <= 18.  SO THE 2-ADIC STRUCTURE IS FORCED BY THE DOUBLING
+            RECURSION AND IS NOT A COINCIDENCE
+   ITEM d2 AND THE SAME RECURSION KILLS THE FLAG, WHICH IS WHAT A NULL MODEL IS FOR: v2(H-1) grows
+   [MEAS]   LINEARLY along the squaring tower while the BIT LENGTH grows EXPONENTIALLY, so the Proth
+            condition (v2 above half the bit length) must fail from some rung on.  MEASURED ON THE
+            RUNGS 577 BELONGS TO: j = 1, 2, 3 are Proth (bits 2, 5, 10 against v2 = 1, 4, 6) and
+            j = 4..8 are NOT (bits 20, 40, 81, 162, 325 against v2 = 8, 10, 12, 14, 16).  577's
+            PROTH-NESS IS A SMALL-INDEX ACCIDENT AND STOPS IMMEDIATELY AFTER IT.  VERDICT:
+            CURIOSITY-FENCED, and for a better reason than rarity -- the shared
+            "2-power-plus-small-3-power" silhouette of 577 = 9*2^6 + 1 and p* = 3*2^408 + 1 has TWO
+            DIFFERENT ORIGINS, the first FORCED by a recursion and the second CHOSEN (R53's certified
+            Proth instance).  R134's null-model discipline applies verbatim and nothing is read in
+   FENCE   VERBATIM.  THE SIXTH COSTUME TRAVELS WITH ITS LOCUS OR NOT AT ALL -- "the quadratic
+   [MAND]   conjugation is a costume of the antipode" is FALSE as stated and must always carry
+            "on the primitive locus, as the unit u = 1 + n/2 in H".  THE KNIFE-EDGE RESEMBLANCE IS
+            NAMED, NEVER IDENTIFIED.  NO NUMEROLOGY BEYOND THE PRICED FLAG, and the flag is priced
+            NEGATIVE.  R165's rate fence travels wherever the squaring tower is cited (the
+            convergence rate is a property of the approximant, not of the number).  DICTIONARY;
+            A0 UNTOUCHED.  THE COUNTING LAW: a provenance identity, a corrected costume, a naming and
+            a priced-away flag supply no new constraint, bound or computation on harith.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The provenance question has a clean exact answer — `577` is the
+**Galois-even (trace) half** and `408` the **Galois-odd (anti-trace) half** of the same norm-one unit,
+taken at the third rung of the squaring tower, so the convergent `√2 ≈ 577/408` **is** the ratio
+even-part / odd-part and converges by the arrow's own map. But the brief's framing of that as *"the
+antipode's costume family gains a sixth member"* is a **part error**: the antipode is an element of the
+**translations** and a Galois automorphism is an element of the **units**, and R163b's family is an
+identity of one element rather than a resemblance among order-2 maps — the repair, verified at ten sizes,
+is that the conjugation **is the unit `u = 1 + n/2`**, which acts as the antipode **exactly on the
+primitive locus** and as the identity on `μ_{n/2}`, so the costume banks with a locus exactly as R165's
+Legendre costume banked with a hypothesis. The Proth flag is disposed of better than by rarity: the
+identity `H_{2k} − 1 = 2(H_k − 1)(H_k + 1)` **forces** the 2-adic structure and simultaneously **predicts
+its failure**, since `v₂` grows linearly while the bit length grows exponentially — `577` is Proth at
+rung 3 and nothing is from rung 4 on, so the silhouette it shares with `p* = 3·2^408 + 1` has two
+different origins, one forced and one chosen.
+
+---

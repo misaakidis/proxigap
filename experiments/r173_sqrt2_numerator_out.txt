@@ -1,0 +1,195 @@
+==============================================================================
+0. CONSULT-BACKWARDS
+==============================================================================
+  (i)  R134 banked the identity: (1+sqrt2)^8 = 577 + 408 sqrt2, with
+       408 = v the universe prime's exponent and the 408-idoneal null
+       model attached.  THE NUMERATOR'S PROVENANCE IS WHAT IS NEW.
+  (ii) THE COSTUME FAMILY AS BANKED: R163b banked the antipode, the
+       fold's kernel, the flux-pi half-turn and e^{i pi} = -1 as ONE
+       GROUP ELEMENT IN FOUR COSTUMES; R165 added the Legendre symbol
+       as a FIFTH, and CONDITIONALLY -- 'Legendre|_{mu_n} = Phi iff
+       d = (p-1)/n is odd, and TRIVIAL otherwise'.  THE PRECEDENT THE
+       BRIEF INVOKES IS THEREFORE A PRECEDENT FOR A HYPOTHESIS, AND
+       THIS ROUND SUPPLIES ONE.
+  (iii) R167's ROUTING LAW: an import lands on a PART, and naming the
+       wrong part is the kill pattern.  AGL = N x| H with N the
+       translations and H the units -- two different parts.
+
+==============================================================================
+A. THE PROVENANCE -- THE TRACE / ANTI-TRACE SPLIT, EXACT
+==============================================================================
+  (1+sqrt2)^8 = 577 + 408 sqrt2       (R134's banked identity: True)
+  Under the quadratic Galois involution sqrt2 -> -sqrt2, (1-sqrt2)^8 = H - P sqrt2, so
+      TRACE       (1+sqrt2)^8 + (1-sqrt2)^8 = 2H = 1154, half = 577
+      ANTI-TRACE  (1+sqrt2)^8 - (1-sqrt2)^8 = 2P sqrt2, /(2 sqrt2) = 408
+  BOTH EXACT IN INTEGERS, no floats used.  SO THE NUMERATOR IS THE
+  GALOIS-EVEN (INVARIANT) HALF AND THE DENOMINATOR THE GALOIS-ODD
+  (ANTI-INVARIANT) HALF OF THE SAME UNIT POWER.
+
+  AND THE TOWER POSITION IS EXACT: 8 = 2^3, so the eighth power is
+  THREE SQUARINGS of the fundamental unit -- the arrow's own map
+  (R129's squaring, R161's degree).  THE RUNGS:
+    rung j=0 (k=2^0= 1): H=           1  P=           1  H^2 - 2P^2 = -1   H/P approximates sqrt2 to 1 digits of numerator
+    rung j=1 (k=2^1= 2): H=           3  P=           2  H^2 - 2P^2 = +1   H/P approximates sqrt2 to 1 digits of numerator
+    rung j=2 (k=2^2= 4): H=          17  P=          12  H^2 - 2P^2 = +1   H/P approximates sqrt2 to 2 digits of numerator
+    rung j=3 (k=2^3= 8): H=         577  P=         408  H^2 - 2P^2 = +1   H/P approximates sqrt2 to 3 digits of numerator
+    rung j=4 (k=2^4=16): H=      665857  P=      470832  H^2 - 2P^2 = +1   H/P approximates sqrt2 to 6 digits of numerator
+
+==============================================================================
+B. THE SIXTH COSTUME -- A PART ERROR, AND THE REPAIR IS SHARPER
+==============================================================================
+  B1.  THE BRIEF'S CLAIM: the quadratic conjugation joins the
+  antipode's costume family as 'another order-2 involution splitting a
+  structure into even/odd halves'.  THAT IS TRUE AND IS NOT ENOUGH.
+  R163b's banked family is 'ONE GROUP ELEMENT IN FOUR COSTUMES' -- an
+  identity of a single element, not a family resemblance among
+  order-2 maps.  AND THE TWO LIVE IN DIFFERENT FACTORS OF AGL:
+    THE ANTIPODE is the element -1 of mu_n, i.e. the half-shift, and
+      lives in N = Z/n, THE TRANSLATIONS.
+    THE QUADRATIC CONJUGATION is a GALOIS automorphism, hence an
+      element of H = (Z/n)^*, THE UNITS.
+  BY R167's ROUTING LAW THAT IS A PART ERROR: 'both are order 2' is
+  not 'the same element', and R106 banked that N and H play different
+  roles (N abelian normal, H acting on N-hat by multiplication).
+
+  B2.  THE REPAIR, AND IT IS EXACT AND GENERAL.  sqrt2 = zeta_8 +
+  zeta_8^{-1} (R100/R134's banked mod-8 level), so the conjugation
+  sqrt2 -> -sqrt2 is induced by a unit u with zeta^u + zeta^{-u} =
+  -(zeta + zeta^{-1}).  THE UNIT IS u = 1 + n/2, AND THE COMPUTATION
+  IS ONE LINE: zeta^{1+n/2} = zeta * zeta^{n/2} = -zeta for zeta of
+  exact order n.  CHECKED AT EVERY 2-POWER SIZE:
+    n=2^2 =    4: u = 1 + n/2 =     3, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^3 =    8: u = 1 + n/2 =     5, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^4 =   16: u = 1 + n/2 =     9, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^5 =   32: u = 1 + n/2 =    17, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^6 =   64: u = 1 + n/2 =    33, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^7 =  128: u = 1 + n/2 =    65, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^8 =  256: u = 1 + n/2 =   129, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^9 =  512: u = 1 + n/2 =   257, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^10= 1024: u = 1 + n/2 =   513, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+    n=2^11= 2048: u = 1 + n/2 =  1025, a unit: True; z^u = -z on the PRIMITIVE locus: True; z^u = z on mu_{n/2}: True
+  AND THE REAL-PART GENERATOR IS NEGATED AT EVERY n, WHICH IS THE
+  STATEMENT THE BRIEF WANTED: zeta^u + zeta^{-u} = -(zeta + zeta^{-1}),
+  i.e. the unit u = 1 + n/2 IS the quadratic conjugation on the real
+  subfield.  At n = 8 this is u = 5 and sqrt2 -> -sqrt2 exactly.
+
+  B3.  SO THE SIXTH COSTUME BANKS WITH A HYPOTHESIS, EXACTLY AS THE
+  LEGENDRE COSTUME DID (R165's precedent, which the brief invoked and
+  which turns out to be needed): THE QUADRATIC CONJUGATION IS THE UNIT
+  u = 1 + n/2 ACTING BY z -> z^u, AND IT COINCIDES WITH THE ANTIPODE
+  ONLY ON THE PRIMITIVE LOCUS -- ON mu_{n/2} IT IS THE IDENTITY WHILE
+  THE ANTIPODE IS NOT.  IT IS A COSTUME IN H, NOT IN N.  Stated flat
+  ('a sixth costume of the antipode') the claim is FALSE; stated with
+  its locus it is exact.
+
+==============================================================================
+C. THE DEFECT-1 NAMING -- THE QUANTIZED MISS
+==============================================================================
+  577^2 - 2*408^2 = 332929 - 332928 = 1
+  So N(577 + 408 sqrt2) = 1: THE PAIR IS A NORM-ONE UNIT.  Exact
+  integer doubling x^2 = 2y^2 is impossible (sqrt2 irrational -- in
+  crystal terms the boundary branch never terminates, R89/R164's
+  transcendental/algebraic split), so the Pell solutions are the
+  MINIMAL-DEFECT near-solutions and the miss is quantized to 1.
+  VERIFIED ALONG THE WHOLE TOWER (the sign alternates, |defect| = 1):
+    k= 1: H=       1 P=       1  H^2 - 2P^2 = -1
+    k= 2: H=       3 P=       2  H^2 - 2P^2 = +1
+    k= 3: H=       7 P=       5  H^2 - 2P^2 = -1
+    k= 4: H=      17 P=      12  H^2 - 2P^2 = +1
+    k= 5: H=      41 P=      29  H^2 - 2P^2 = -1
+    k= 6: H=      99 P=      70  H^2 - 2P^2 = +1
+    k= 7: H=     239 P=     169  H^2 - 2P^2 = -1
+    k= 8: H=     577 P=     408  H^2 - 2P^2 = +1
+    k= 9: H=    1393 P=     985  H^2 - 2P^2 = -1
+    k=10: H=    3363 P=    2378  H^2 - 2P^2 = +1
+    k=11: H=    8119 P=    5741  H^2 - 2P^2 = -1
+    k=12: H=   19601 P=   13860  H^2 - 2P^2 = +1
+  AND THE COUNTING-LAW LINE, EXPLICIT: the knife-edge RESEMBLANCE (a
+  near-miss off exact doubling by the minimal unit) is NAMED AND NOT
+  IDENTIFIED.  The Pell defect is a UNIT-NORM fact about Z[sqrt2]; the
+  corpus's knife-edges are CAPACITY facts.  No identification is made,
+  and none is supported by anything computed here.
+
+==============================================================================
+D. THE PROTH FLAG, PRICED -- AND THE NULL MODEL EXPLAINS IT AWAY
+==============================================================================
+  D1.  THE RAW OBSERVATION, SCORED RATHER THAN ASSUMED.  A Proth
+  number is N = k*2^m + 1 with k ODD and 2^m > k.  Scoring the
+  half-companion Pell numbers H_k (the convergents' numerators):
+    k= 2: H=           3 = 1*2^1 + 1   Proth form: True    prime: True    bits   2, v2(H-1) = 1
+    k= 3: H=           7 = 3*2^1 + 1   Proth form: False   prime: True    bits   3, v2(H-1) = 1
+    k= 4: H=          17 = 1*2^4 + 1   Proth form: True    prime: True    bits   5, v2(H-1) = 4
+    k= 5: H=          41 = 5*2^3 + 1   Proth form: True    prime: True    bits   6, v2(H-1) = 3
+    k= 6: H=          99 = 49*2^1 + 1   Proth form: False   prime: False   bits   7, v2(H-1) = 1
+    k= 7: H=         239 = 119*2^1 + 1   Proth form: False   prime: True    bits   8, v2(H-1) = 1
+    k= 8: H=         577 = 9*2^6 + 1   Proth form: True    prime: True    bits  10, v2(H-1) = 6
+    k= 9: H=        1393 = 87*2^4 + 1   Proth form: False   prime: False   bits  11, v2(H-1) = 4
+    k=10: H=        3363 = 1681*2^1 + 1   Proth form: False   prime: False   bits  12, v2(H-1) = 1
+    k=11: H=        8119 = 4059*2^1 + 1   Proth form: False   prime: False   bits  13, v2(H-1) = 1
+    k=12: H=       19601 = 1225*2^4 + 1   Proth form: False   prime: False   bits  15, v2(H-1) = 4
+    k=13: H=       47321 = 5915*2^3 + 1   Proth form: False   prime: False   bits  16, v2(H-1) = 3
+    k=14: H=      114243 = 57121*2^1 + 1   Proth form: False   prime: False   bits  17, v2(H-1) = 1
+    ... over k = 2..20: 4 Proth-form, 8 prime.
+
+  D2.  THE NULL MODEL IS NOT A FREQUENCY COUNT, IT IS A MECHANISM --
+  AND THE MECHANISM IS AN IDENTITY.  H_{2k} = 2 H_k^2 - (-1)^k, so for
+  EVEN k,  H_{2k} - 1 = 2(H_k - 1)(H_k + 1),  giving
+      v2(H_{2k} - 1) = 1 + v2(H_k - 1) + v2(H_k + 1).
+  VERIFIED at every even k, and the recursion reproduces the measured
+  valuations exactly:
+    k= 2: v2(H_4-1) =   4  vs  1 + v2(H_2-1) + v2(H_2+1) =   4
+    k= 4: v2(H_8-1) =   6  vs  1 + v2(H_4-1) + v2(H_4+1) =   6
+    k= 6: v2(H_12-1) =   4  vs  1 + v2(H_6-1) + v2(H_6+1) =   4
+    k= 8: v2(H_16-1) =   8  vs  1 + v2(H_8-1) + v2(H_8+1) =   8
+    k=10: v2(H_20-1) =   4  vs  1 + v2(H_10-1) + v2(H_10+1) =   4
+    recursion exact at every even k <= 18: True
+
+  D3.  AND THE MECHANISM PREDICTS THE FLAG'S DEATH, WHICH IS WHAT A
+  NULL MODEL IS FOR.  v2(H-1) grows ROUGHLY LINEARLY along the
+  squaring tower while the BIT LENGTH grows EXPONENTIALLY, so the
+  Proth condition 2^m > k -- i.e. v2(H-1) > half the bit length --
+  must FAIL from some rung on.  MEASURED ON THE SQUARING TOWER ITSELF
+  (k = 2^j, the rungs 577 belongs to):
+    rung j= 1 (k=   2): bits     2, v2(H-1) =   1, Proth: True    (needs v2 > ~1)
+    rung j= 2 (k=   4): bits     5, v2(H-1) =   4, Proth: True    (needs v2 > ~2)
+    rung j= 3 (k=   8): bits    10, v2(H-1) =   6, Proth: True    (needs v2 > ~5)
+    rung j= 4 (k=  16): bits    20, v2(H-1) =   8, Proth: False   (needs v2 > ~10)
+    rung j= 5 (k=  32): bits    40, v2(H-1) =  10, Proth: False   (needs v2 > ~20)
+    rung j= 6 (k=  64): bits    81, v2(H-1) =  12, Proth: False   (needs v2 > ~40)
+    rung j= 7 (k= 128): bits   162, v2(H-1) =  14, Proth: False   (needs v2 > ~81)
+    rung j= 8 (k= 256): bits   325, v2(H-1) =  16, Proth: False   (needs v2 > ~162)
+    SO 577's PROTH-NESS IS A SMALL-INDEX ACCIDENT: at rung j = 3 the
+    linear valuation still beats the half-bit-length threshold, and it
+    stops doing so immediately after.  THE FLAG IS EXPLAINED BY A
+    RECURSION AND DIES BY THE SAME RECURSION.
+
+  D4.  VERDICT ON THE FLAG: CURIOSITY-FENCED, exactly as the brief
+  expected and for a better reason than rarity.  The shared
+  '2-power-plus-small-3-power' shape of 577 = 9*2^6 + 1 and
+  p* = 3*2^408 + 1 is NOT evidence of a common mechanism: the Pell
+  numerator's 2-adic structure is forced by the doubling recursion,
+  while p*'s is a CHOSEN Proth form (R53's certified instance).  TWO
+  DIFFERENT ORIGINS FOR THE SAME SILHOUETTE.  R134's null-model
+  discipline applies verbatim and nothing is read in.
+
+==============================================================================
+E. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R134 the banked identity (1+sqrt2)^8 = 577 + 408 sqrt2
+    [PRESENT] R163b one group element in four costumes
+    [PRESENT] R165 the fifth costume is CONDITIONAL
+    [PRESENT] R129 the spectral fold is squaring on roots of unity
+    [PRESENT] R165 the rate belongs to the approximant
+    [PRESENT] R106 N abelian normal, H the units acting on N-hat
+    [PRESENT] R167 the routing law: an import lands on a PART
+    [PRESENT] R134 the 408-idoneal null model
+    [PRESENT] R53 the certified Proth instance p* = 3*2^408 + 1
+    [PRESENT] sqrt2 = zeta_8 + zeta_8^{-1} banked at the mod-8 level
+
+  CITE SWEEP: 10/10 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a provenance identity, a corrected costume with its
+locus, a naming and a priced-away flag supply no constraint, bound or
+computation on harith.
+==============================================================================
