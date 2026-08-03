@@ -1,0 +1,304 @@
+
+==============================================================================
+A. THE BACKWARD METER -- NO BANKED UNIVERSE RATE EXISTS
+==============================================================================
+    [PRESENT] R158's meter, as banked: "CODEWORD ARRIVES s = log2(1/rate) FRAMES EARLY"
+    [PRESENT] R131's free-data collapse: "free data drops from"
+    [PRESENT] R53's cosmological instance: "3*2^408 + 1"
+    [PRESENT] R54's no-load-bearing-row verdict: "THE TABLE HAS NO LOAD-BEARING"
+    [PRESENT] R165a's class: "SUBSTRATE SIGNATURES AWAITING"
+  A1. THE ABSENCE IS ESTABLISHED BY A FULL MECHANICAL SCAN, NOT BY MEMORY --
+  R162's hygiene lesson applied: an absence claim must come from an
+  exhaustive search with no truncation anywhere. Scanning EVERY claim in the
+  ledger and EVERY line of ROUTES for a row that assigns a RATE, a BAND EDGE
+  D, or a syndrome count q to the COSMOLOGICAL instance:
+
+    ledger claims mentioning a cosmological term AND a rate term: 39 of 569
+      - R10.SPARSE.REGIME.EIGHTH
+      - PHASE.DIAGRAM.IS.ONE.BOUNDARY
+      - DARK.SECTOR.ARTIFACTS.AND.THE.THREE.PLACE.CONSTANT.TAXONOMY
+      - PAST.CONE.ULTRAMETRIC.NO.COMMON.PAST.AND.LANDAUER.EQUALS.Q
+      - COSMOLOGICAL.INSTANCE.CERTIFIED.AND.THE.EXCESS.IS.DIALLABLE
+      - VALIDATION.TABLE.HAS.NO.LOAD.BEARING.ROW
+      - AXIOM.SET.CONSISTENT.NOT.MINIMAL.AND.PROVABLY.UNDER.AXIOMATISED
+      - THREE.HALVES.ARE.D0.EQUALS.2Q.THE.FOURTH.IS.THE.RATE.PRIZE.DOUBLY.TUNED
+      - A1.REPAIRED.LAW.HOLDS.ON.THE.DISCRIMINATING.SLICE.SEVEN.OF.TEN.EXACT.EXCESS.ONLY.AT.Q.ONE
+      - OVERLAP.ULTRAMETRICITY.EXCESS.MEASURED.GROWS.WITH.B.TWO.THIRDS.ALPHABET.ARTIFACT.PENDING
+      - INHERITANCE.NO.WRONG.JOINT.DIAGNOSTIC.YES.THE.LITERATURE.NEVER.SPLITS.H.FROM.R
+      - A3.IS.A.CEILING.NOT.A.MASLOV.INDEX.AND.THE.EPSILON.CURVE.TERMINATES.AT.A.CRITICAL.POINT
+      - CONSTANT.TWO.IS.A.CEILING.PLUS.SATURATION.AND.RAW.BLOCK.SHAPE.IS.GENERATOR.DEPENDENT
+      - CRYSTAL.HAS.TWO.TRANSITION.TYPES.SHELL.ZERO.WIDTH.THEOREM.EPSILON.BROAD.BAND
+      - NEG.CONDITIONAL.WAVE.FUNCTION.FAILS.ON.THE.ZERO.ONE.POINTS.AND.THE.CC.COMPARISON.IS.A.CATEGORY.ERROR
+      - UNIVERSALITY.ONE.TYPE.MANY.INSTANCES.MATTER.WITHOUT.INTERACTIONS.AND.INTERACTING.CRYSTALS.EMPTY.BY.THEOREM
+      - HOLE.MASS.SPECTRUM.MEASURED.ONE.MAXIMAL.FORCED.HOLE.PLUS.A.GAS.OF.ONE.BIT.HOLES
+      - FINITE.BASEL.VANISHES.AND.THE.TRICHOTOMY.MUST.CLASSIFY.BY.PROVENANCE.NOT.ALGEBRAIC.TYPE
+      - VACUUM.TRIPLE.IS.ZERO.AND.C.HALF.N.HALF.T.AND.N.HALF.AND.THE.FORMULA.IS.NOT.POSABLE.AT.THE.COSMOLOGICAL.INSTANCE
+      - THE.NSP.PRIMES.ARE.EXACTLY.THE.MONOPRIME.SATURATED.ONES.RESULTANT.ODD.PART.IS.THE.PRIME.EIGHT.FOR.EIGHT
+      - THE.ANNEALED.EXCESS.IS.ENTIRELY.IN.THE.SHORT.TEMPLATE.GROUP.HETEROGENEOUS.VERSUS.HOMOGENEOUS.NUCLEATION
+      - RESIDUAL.ENTROPY.TRANSFERS.EXACTLY.LAMBDA.MAX.IS.GROUND.STATE.PLUS.EXCITATIONS.AND.ONE.LATTICE.MINIMUM.CONTAINS.BOTH.EXCEPTIONAL.SETS.BUT.TEMPERATURE.AND.HYPERUNIFORMITY.DIE
+      - CONSTANTS.CLASSIFY.BY.PROVENANCE.AND.THE.TRICHOTOMY.CLASSIFIES.PROOFS.TOO.THE.PLATONIC.TEST.CONSOLIDATES
+      - WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE
+      - TOWER.BOTTOM.IS.THE.WEIGHT.RECIPROCITY.IS.ANTISYMMETRIC.AND.THE.CONFUSABILITY.GRAPH.IS.PERFECT
+      - THE.PETZ.INVERSE.OF.THE.FOLD.IS.BAYESIAN.CONDITIONING.AND.RECOVERY.FIDELITY.IS.ONE.EXPONENTIAL.IN.THE.RETAINED.ENVIRONMENT.BITS
+      - CONDENSATION.CONFIRMED.AT.FOUR.N.BUT.THE.ZERO.IS.NOT.ABSORBING.AT.N16.AND.THE.LP.ROUTE.DIES.ON.A.NUMERICAL.WALL
+      - THE.BANG.IS.AT.THE.OTHER.END.OF.THE.TOWER.GENESIS.IS.TYPE.ASCENT.AND.THE.RESIDUAL.TEMPERATURE.IS.ZERO.DOUBLY
+      - EXPANSION.IS.THE.DOUBLING.AND.R50S.HIGGS.KILL.STANDS.RE.TESTED.SO.THE.MECHANISM.IS.ABSENT.TWICE.OVER
+      - ACCESSIBLE.PLUS.LEDGER.IS.CONSERVED.SO.THE.CRUNCH.IS.THE.HEAT.DEATH.AND.THE.PAST.IS.THE.AMBIGUOUS.DIRECTION
+      - EARLY.ARRIVAL.IS.A.B7.THEOREM.AND.THE.RATE.METER.READS.ONE.NUMBER.IN.THREE.INSTRUMENT.COORDINATES
+      - THE.MARKER.ROW.COORDINATE.IS.INFORMATION.NEUTRAL.THE.LEVEL.VALUATION.IS.A.NULL.AND.THE.13.ROW.LEMMA.HAS.A.1996.PEDIGREE
+      - THE.EMERGENCE.STACK.HAS.FOUR.SHELVES.THE.DEGREE.2.NAMING.IS.A.STITCH.AND.SPIN.IS.FILTERED.NOT.CONSERVED
+      - THE.DARK.PHENOMENON.IS.HALF.DEFINED.FLATNESS.IS.A.BANKED.ZERO.BIT.ROW.AND.THE.SYNDROME.IS.A.MOMENT.SEQUENCE
+      - CONSTANTS.SORT.FOUR.WAYS.EULER.IS.THE.ANTIPODE.RENDERED.THE.MOMENT.MAP.IS.A.PUN.AND.THE.CRYSTAL.IS.PURE.DE.SITTER
+      - CONSTANTS.ARE.EXPLAINED.BY.PROVENANCE.AND.THE.IRRATIONALS.SPLIT.ABELIAN.NONABELIAN.TRANSCENDENTAL
+      - THE.DARK.ENERGY.PACKAGE.IS.FOUR.LEGS.WITH.THE.KILL.SWITCH.INSIDE.AND.THE.DARKNESS.MAP.IS.MISSING
+      - THE.HUBBLE.VALUE.IS.REFUSED.AS.A.UNIT.AND.THE.TENSION.MUST.RESOLVE.WITHOUT.NEW.DYNAMICS
+      - THE.CONVERGENCE.RATE.BELONGS.TO.THE.APPROXIMANT.NOT.THE.NUMBER.AND.THE.SIGNATURE.IS.EXACTNESS.VERSUS.LIMIT
+    ROUTES lines mentioning both: 10 of 36644 (scanned in full, no head, no truncation)
+      L10936: a cosmological constant     :  drives accelerated EXPANSION
+      L12333: the canonical lift of the 2-Frobenius on the multiplicative group** … time evolution = i
+      L19538: > **`[EXACT — RELOCATION]` What the R79 family *does* support is a **deterministic growt
+      L19608: growth-rate gap** `J = lim(1/λ)(log E[N] − log N)` whose positivity is `harith` and whos
+      L19800: ## R88 (task #144) — the deployment cut and the zeta seeds: **there IS daylight**, and i
+      L24373: > class is a **finite-width crossover with one anomalous accelerated step**, not an orde
+      L28181: ## R117 (task #180, extremal/thermodynamics) — the rigidity clause is **one missing stru
+      L30878: `p*`, since `log₂p* = 410 = 2·205` is not a 2-power) and the rate `½` that fixes `t = n/
+
+  A2. WHAT THE TWO INSTANCES ACTUALLY FIX, SIDE BY SIDE:
+
+        instance      n            t         q       D        rate      s
+        prize         2^20         520192    4096    8192     2^-7      7
+        universe      (v = 408)    --        --      --       --        --
+
+      THE PRIZE INSTANCE HAS A RATE -- D/n = 2^13/2^20 = 2^-7, so s = 7.
+      THE COSMOLOGICAL INSTANCE HAS NONE: R53 fixes p* = 3*2^408 + 1 and
+      v = 408 with a Proth certificate and NOTHING ELSE; R131 collapses
+      its free data to v ALONE; and R54's priced table -- scanned above,
+      row by row -- carries no rate row to inherit.
+
+    [PRESENT] R132's banked not-posable verdict: "NOT POSABLE AT THE COSMOLOGICAL INSTANCE"
+    [PRESENT] reasoner #6's handoff, quoted: "There is no banked `(n,t)` for the cosmological"
+    AND THE ABSENCE IS NOT THIS ROUND'S DISCOVERY -- IT IS BANKED, WHICH IS
+    STRONGER THAN A SCAN. Reasoner #6's handoff note states it verbatim:
+    "There is no banked `(n,t)` for the cosmological instance, and there
+    cannot be one from `F` alone" -- because F determines p* and nothing else,
+    admissibility requires only n | 3*2^408, so n may be ANY 2-power up to
+    2^408, and t is unconstrained beyond 2t <= n. R132 then banked the
+    corresponding verdict as NOT POSABLE at the cosmological instance. WITHOUT
+    (n,t) THERE IS NO D, WITHOUT D THERE IS NO RATE, AND WITHOUT A RATE THERE
+    IS NOTHING FOR THE METER TO PREDICT FROM. The scan above CONFIRMS a banked
+    negative rather than establishing a new one.
+
+    A2b. AND A DISAMBIGUATION THE ITEM CANNOT PROCEED WITHOUT, BECAUSE THE
+    CORPUS USES THE WORD "RATE" FOR THREE DIFFERENT NUMBERS AND ONLY ONE OF
+    THEM IS THE METER'S VARIABLE. (i) THE CODE RATE D/n -- R158's meter input,
+    2^-7 at the prize. (ii) THE WEIGHT RATE t/n -- the handoff's "the rate 1/2
+    that fixes t = n/2 - q", verified: n/2 - q = 524288 - 4096 = 520192 = t
+    EXACTLY. (iii) THE REFERENCE IMPLEMENTATION'S DEFAULT 1/8, a software
+    parameter (R158's design point). THESE ARE THREE DIFFERENT NUMBERS --
+    2^-7, ~1/2 and 2^-3 -- AND READING A LOW-ell COUNT THROUGH THE WRONG ONE
+    WOULD BE A ROUTING ERROR, NOT A SMALL ONE. The backward meter reads (i)
+    and only (i).
+
+  A3. SO THE METER RUNS BACKWARD, AND THAT IS THE ITEM'S HONEST DIRECTION.
+  There is nothing to predict s FROM. What R158's theorem gives instead is a
+  MEASUREMENT: AN OBSERVED SUPPRESSION COUNT s WOULD MEASURE THE UNIVERSE'S
+  RATE, not be predicted by it. The arithmetic of the inversion, stated as
+  arithmetic and nothing else: s = 2 reads rate 1/4, s = 3 reads rate 1/8.
+  THAT IS AN ILLUSTRATION OF THE METER'S ARITHMETIC AND NOT A DATA CLAIM --
+  no assertion is made here that the large-angle deficit is real, that it
+  has any particular significance, or that any count has been observed. AND
+  THE COINCIDENCE IS TO BE DISTRUSTED, SAID OUT LOUD: the instruments'
+  default rate is 1/8 because that is the reference implementation's
+  parameter choice (R158's design point), so an s = 3 reading agreeing with
+  it would be an agreement with a SOFTWARE DEFAULT and evidence of nothing.
+  Note also that the PRIZE instance's own rate is 2^-7, not 1/8 -- the
+  corpus does not even have one rate.
+
+  A4. AND THE BACKWARD READING IS WEAKER THAN THE BRIEF STATES.  R158's
+      theorem carries the hypothesis that the rate is an EXACT NEGATIVE
+      2-POWER.  Drop it and the extinct-shell count still exists but no
+      longer determines the rate.  COUNTED for non-2-power band edges:
+
+        n      D      extinct shells   s_obs   log2(n/D)   rate interval
+        2^10   128    3                3       3.0000      (0.06250, 0.12500]   <- exact 2-power
+        2^10   100    3                3       3.3561      (0.06250, 0.12500]
+        2^10   200    2                2       2.3561      (0.12500, 0.25000]
+        2^10   300    1                1       1.7712      (0.25000, 0.50000]
+        2^12   256    4                4       4.0000      (0.03125, 0.06250]   <- exact 2-power
+        2^12   700    2                2       2.5488      (0.12500, 0.25000]
+        2^12   1500   1                1       1.4493      (0.25000, 0.50000]
+  SO THE COUNT ALWAYS RETURNS AN INTEGER AND THEREFORE PINS THE RATE ONLY TO
+  A DYADIC INTERVAL (2^{-(s+1)}, 2^{-s}] -- IT RETURNS THE EXACT VALUE
+  2^{-s} ONLY WHEN THE 2-POWER HYPOTHESIS IS IMPOSED. That hypothesis is a
+  design condition of the protocol, not something an observation could
+  supply, so the backward meter's honest output is AN INTERVAL PLUS A
+  HYPOTHESIS, and the sentence "an observed count measures the rate as
+  2^{-s}" must carry the hypothesis with it. THE BRIEF'S INVERSION SURVIVES;
+  ITS PRECISION DOES NOT.
+
+
+==============================================================================
+B. THE TWO DISCRIMINATING SIGNATURES, MEASURED
+==============================================================================
+  B1. SHARPNESS.  Honest codewords = random polynomials of degree < D,
+      evaluated on mu_n over an admissible prime.  Per FREQUENCY SHELL
+      j = {r : v_2(r) = j}, the count of NONZERO spectral entries:
+
+      n = 2^6, rate = 1/2^2 (D = 16), p = 193
+        shell j :       0     1     2     3     4     5
+        nonzero :       8     4     2     1     0     0
+        of      :      32    16     8     4     2     1
+        -> extinct shells [4, 5] = the top 2, EXACTLY, and every
+           lower shell is nonzero.  A STEP, NOT A RAMP.
+
+      n = 2^6, rate = 1/2^3 (D = 8), p = 193
+        shell j :       0     1     2     3     4     5
+        nonzero :       4     2     1     0     0     0
+        of      :      32    16     8     4     2     1
+        -> extinct shells [3, 4, 5] = the top 3, EXACTLY, and every
+           lower shell is nonzero.  A STEP, NOT A RAMP.
+
+      n = 2^8, rate = 1/2^3 (D = 32), p = 769
+        shell j :       0     1     2     3     4     5     6     7
+        nonzero :      16     8     4     2     1     0     0     0
+        of      :     128    64    32    16     8     4     2     1
+        -> extinct shells [5, 6, 7] = the top 3, EXACTLY, and every
+           lower shell is nonzero.  A STEP, NOT A RAMP.
+
+  THE ZEROS ARE EXACT AND THE TRANSITION IS ONE SHELL WIDE: shells v-s..v-1
+  carry IDENTICALLY ZERO (not "small"), shell v-s-1 carries nonzero entries,
+  and there is no monotone decay approaching the edge -- the lower shells'
+  occupancy does not taper. THAT IS THE SHARPNESS SIGNATURE, and it is what
+  would discriminate the crystal reading from an account producing gradual
+  suppression: A GRADUAL ROLL-OFF WOULD BREAK THE READING, because the
+  substrate's zeros are algebraic (the shell lies outside the band) and
+  algebraic zeros do not taper.
+
+  B2. INTEGER-s QUANTIZATION, WHICH IS THE SECOND SIGNATURE AND WAS
+      ALREADY HALF-MEASURED IN A4.  The count is a CARDINALITY, so it
+      is an integer by construction; and R158's theorem needs the rate
+      to be an exact negative 2-power for the count to READ it.  So a
+      crystal-universe reading cannot place the deficit depth BETWEEN
+      integer mode counts: the depth is quantized because the shells
+      are, and the shells are because n = 2^v.
+  B3. BOTH SIGNATURES JOIN R165a's CLASS -- SUBSTRATE SIGNATURES AWAITING
+  RENDERING MAPS -- AND NEITHER IS STAKED. They satisfy the membership test:
+  each is EXACT and banked on the substrate, each is PREDICTION-SHAPED (a
+  roll-off or a fractional depth would break the reading), and each has NO
+  IDENTIFIED OBSERVABLE because the tree/Haar-to-spherical-harmonic map is
+  still missing. Their value is that they are SHAPE signatures rather than
+  VALUE signatures: they would survive the mapping without needing a rate,
+  which is exactly what item A shows the corpus does not have. AND THE
+  INVERSION SENTENCE IS THE CLASS'S FIRST BACKWARD-RUNNING MEMBER: a member
+  whose confrontation, once mapped, would MEASURE a substrate parameter
+  rather than test a substrate value.
+
+
+==============================================================================
+C. 'GAUGE BOSONS ARE MASSLESS' -- AND THE NAMING MUST NAME ITS GAUGE
+==============================================================================
+    [PRESENT] R102's redundancy pillar, as R146 restated it: "generator-artifact"
+    [PRESENT] R146's one-sentence verdict: "GAUGE REDUNDANCY AND GAUGE HOLONOMY BUT NO GAUGE DYNAMICS"
+    [PRESENT] R156's no-plaquette result: "NO FACE FOR A FIELD STRENGTH"
+    [PRESENT] R156's stronger consequence: "the gauge-invariant content is A SINGLE POINT"
+    [PRESENT] R156's gauge-variance of Q: "Q is gauge-VARIANT under that action"
+    [PRESENT] R50.6's photon kill: "R50.6 killed both photon candidates"
+    [PRESENT] R153's corrected naming: "THE HONEST NAME IS DEGENERACY, NOT GOLDSTONE"
+    [PRESENT] R156's double death: "NO GOLDSTONES TO EAT"
+    [PRESENT] R160's structural gravity: "THE SEMIGROUP DEFICIT IS THE GEOMETRY OF THE FALL"
+
+  C1. THE TRIVIALITY, VERIFIED AS A COMPUTATION RATHER THAN ASSERTED.
+      R102's redundancy is a RELABELLING of the domain: x -> u*x + a
+      with u a unit of Z/n.  Since n is a 2-power every unit is ODD, so
+      u*(n/2) = n/2 and THE ANTIPODAL MATCHING IS PRESERVED SETWISE.
+      Hence Q = (n/2)*#broken cannot move.  CHECKED EXHAUSTIVELY over
+      every configuration and every relabelling:
+
+        (n,t)     #configs  #relabellings  Q fixed  B fixed  t fixed  shells fixed   [n=12 is a SCOPE PROBE, not admissible]
+        (8,4)    70        32             True     True     True     True
+        (8,3)    56        32             True     True     True     True
+        (12,6)    924       48             True     True     True     False
+        (16,6)    8008      128            True     True     True     True
+  SO GAUGE-EQUIVALENT DESCRIPTIONS HAVE IDENTICAL Q, IDENTICAL BOND COUNT
+  AND IDENTICAL WEIGHT -- exhaustively, at four cells, over every
+  configuration crossed with every relabelling. THE CLAIM NOW CITES A
+  COMPUTATION AND NOT A SHRUG. AND THE SCOPE PROBE EARNED ITS PLACE: THE
+  SHELL COLUMN FAILS AT n = 12. The energy invariance needs only that every
+  unit is odd, which holds for any even n; the FREQUENCY-SHELL invariance
+  needs v_2(u*r) = v_2(r), which needs n = 2^v -- at n = 12 the unit 5 sends
+  r = 4 to 8 and the valuation jumps from 2 to 3. Every admissible instance
+  has n = 2^v so nothing is lost, but the two invariances have DIFFERENT
+  hypotheses and the claim states them separately rather than bundling them.
+  ONE HONEST CAVEAT, RECORDED RATHER THAN HIDDEN: the BAND {r < D} is NOT
+  relabelling-invariant, because r -> u*r permutes the shells' interiors and
+  can carry an in-band index out of the band; what is invariant is the SHELL
+  STRUCTURE (v_2 is preserved because u is odd). Translations x -> x + a
+  preserve everything including the band, since they only multiply sigma_r
+  by a phase. The redundancy that leaves the ENERGY alone and the redundancy
+  that leaves the BAND alone are therefore not the same subgroup, and the
+  claim is made only about the energy.
+
+  C2. AND HERE IS THE CORRECTION THE BRIEF NEEDS: 'GAUGE-EQUIVALENT
+      DESCRIPTIONS HAVE IDENTICAL Q' IS TRUE FOR ONE GAUGE AND FALSE
+      FOR THE OTHER, AND R156 BANKED THE FALSE ONE.  Under R156's
+      HYPOTHETICAL Z/2 link gauge action -- links flipped by vertex
+      transformations -- the corpus banks that 'Q is gauge-VARIANT
+      under that action, so Q could never have been a gauge action'.
+      RE-VERIFIED HERE at (8,4) and (16,6): a vertex flip at one site
+      changes the broken-bond count, hence Q:
+
+        (8,4): vertex flips changing #broken (hence Q): 280 of 280 = 1.0000
+        (16,6): vertex flips changing #broken (hence Q): 64064 of 64064 = 1.0000
+  EVERY SINGLE VERTEX FLIP MOVES Q. So the sentence "descriptions don't
+  weigh" is TRUE OF R102's RELABELLING REDUNDANCY -- the pillar R146 banked
+  as "GAUGE REDUNDANCY AND GAUGE HOLONOMY BUT NO GAUGE DYNAMICS" -- AND
+  FALSE OF THE LINK-GAUGE ACTION R156 CONSIDERED AND REJECTED. The naming
+  must name its gauge, and this round banks it only for the relabelling
+  pillar. (There is no contradiction with R156: that round's point was
+  precisely that Q's gauge-variance under the link action PROVES the object
+  is an Ising model rather than a gauge theory. Here the object acting is a
+  different group.)
+
+  C3. THE THREE-WAY LANDING, EACH LEG A CITE. (1) THERE ARE NO GAUGE BOSONS
+  AT ALL, massless or otherwise: a boson is the quantum of a DYNAMICAL
+  field, and the gauge sector has no dynamics -- R156's "NO FACE FOR A FIELD
+  STRENGTH" (cycle rank 0, so a curvature term has no domain) and, stronger,
+  "the gauge-invariant content is A SINGLE POINT" if the links were a gauge
+  field at all; the photon specifically died at R50.6, where "R50.6 killed
+  both photon candidates". THERE IS NO FIELD TO QUANTIZE. (2) THE
+  MASSLESSNESS PHENOMENON EXISTS as the zero-cost moves on the vacuum
+  manifold, banked with R153's corrected naming which travels VERBATIM: "THE
+  HONEST NAME IS DEGENERACY, NOT GOLDSTONE". (3) THE LOGIC SURVIVES AS THE
+  TRIVIALITY: established masslessness follows from gauge invariance
+  forbidding a mass term; in-model, gauge is REDUNDANCY (R102's generator-
+  artifact pillar), and redundancy is WEIGHTLESS BY TYPE -- C1's
+  computation. THE CRYSTAL EXPLAINS GAUGE-BOSON MASSLESSNESS BY HAVING
+  NOTHING THERE TO WEIGH: GAUGE CONTENT IS DESCRIPTIVE, AND DESCRIPTIONS
+  DON'T WEIGH. (4) W/Z: the DOUBLY-IMPOSSIBLE object, both deaths banked --
+  "NO GOLDSTONES TO EAT" (discrete breaking) and no gauge field to become
+  massive (R156). Read strictly, the user's statement is CONSISTENT with the
+  model: gauge bosons per se are massless, and the massive ones require
+  exactly the mechanism the model lacks.
+
+  C4. AND THE PRICE, STATED IN THE CLAIM RATHER THAN LEFT TO THE READER.
+  This is a CONSISTENCY result and not evidence. The model agrees with
+  observed gauge-boson masslessness by having no gauge bosons at all, which
+  is agreement of the cheapest kind -- a theory with nothing in a sector
+  agrees with every null measurement in that sector automatically. R54's
+  discipline applies verbatim, the same pricing flatness received: agreement
+  that costs the model nothing scores nothing. THE VALUE OF THE ROW IS THAT
+  THE THREE LANDINGS ARE CONSISTENT WITH EACH OTHER AND WITH FOUR BANKED
+  KILLS, NOT THAT THE MODEL PREDICTED ANYTHING.
+
+
+==============================================================================
+COUNTING LAW AND BIT-GAIN
+==============================================================================
+  ITEM a is a NEGATIVE (no banked rate) plus an INVERSION, weakened to an
+  interval; item b is a REGISTRATION of two shape signatures into R165a's
+  class; item c is a NAMING banked with its gauge specified, plus a
+  verification and a correction. NONE supplies a new constraint, bound or
+  computation on harith. Every new one-sentence phrasing is a LENS on family
+  B until inequivalence is PROVED. BIT-GAIN 0.0000.
+
+  ALL CITES PRESENT: True

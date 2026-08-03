@@ -36641,3 +36641,143 @@ convention** and a **falsification symmetry**: a resolution requiring new dynami
 exactly as evolving `w` does.
 
 ---
+
+## R166 (the low-ℓ count from the rate; "gauge bosons are massless") — **the meter cannot run forwards because there is no banked universe rate — and that absence was already banked**: R132's not-posable verdict and reasoner #6's handoff both say `(n,t)` does not exist at the cosmological instance, so there is no `D` and no rate. The inversion survives but **loses its precision**: an integer count pins the rate only to a **dyadic interval** unless the 2-power hypothesis is imposed. And "descriptions don't weigh" is true — **for one gauge and false for the other**, with R156 having banked the false one (2026-08-03)
+
+*Adjudicates `notes/lowell_rate_massless_gauge.md` ("For R166" is the spec). Verification in
+`experiments/r166_backward_meter_massless_gauge.py`, transcript in
+`experiments/r166_backward_meter_massless_gauge_out.txt`; all cites checked mechanically, ALL PRESENT.
+**Fences verbatim: no observational-data claims; the mapping-missing status governs everything in item a;
+dictionary; A0 untouched; the counting law; nothing feeds BIT-GAIN.***
+
+### R166.0 Verdicts
+
+```text
+   ITEM a  THE ABSENCE IS ESTABLISHED BY AN EXHAUSTIVE SCAN AND THEN FOUND TO BE ALREADY BANKED,
+   [NEG]    WHICH IS STRONGER.  R162's hygiene lesson applied: every claim in the ledger and every
+   [EXACT]  line of ROUTES scanned for a row assigning a rate, a band edge D or a syndrome count q to
+            the cosmological instance -- no head, no truncation.  AND THE BANKED NEGATIVE IS
+            EXPLICIT: reasoner #6's handoff states "There is no banked `(n,t)` for the cosmological
+            instance, and there cannot be one from `F` alone" (F fixes p* and nothing else;
+            admissibility requires only n | 3*2^408, so n may be ANY 2-power up to 2^408 and t is
+            unconstrained beyond 2t <= n), and R132 banked the corresponding verdict as NOT POSABLE
+            AT THE COSMOLOGICAL INSTANCE.  WITHOUT (n,t) THERE IS NO D, WITHOUT D THERE IS NO RATE,
+            AND WITHOUT A RATE THERE IS NOTHING FOR THE METER TO PREDICT FROM
+   ITEM a2 AND A DISAMBIGUATION THE ITEM CANNOT PROCEED WITHOUT, BECAUSE THE CORPUS USES THE WORD
+   [PREC]   "RATE" FOR THREE DIFFERENT NUMBERS AND ONLY ONE IS THE METER'S VARIABLE.  (i) THE CODE
+            RATE D/n -- R158's meter input, 2^-7 at the prize (D = 8192, n = 2^20).  (ii) THE WEIGHT
+            RATE t/n -- the handoff's "the rate 1/2 that fixes t = n/2 - q", VERIFIED: 524288 - 4096
+            = 520192 = t exactly.  (iii) THE REFERENCE IMPLEMENTATION'S DEFAULT 1/8, a software
+            parameter (R158's design point).  THREE DIFFERENT NUMBERS -- 2^-7, ~1/2 AND 2^-3 -- AND
+            READING A LOW-ell COUNT THROUGH THE WRONG ONE WOULD BE A ROUTING ERROR, NOT A SMALL ONE.
+            THE BACKWARD METER READS (i) AND ONLY (i)
+   ITEM a3 SO THE METER RUNS BACKWARD: AN OBSERVED SUPPRESSION COUNT WOULD MEASURE THE UNIVERSE'S
+   [DICT]   RATE RATHER THAN BE PREDICTED BY IT.  The inversion's arithmetic, stated AS ARITHMETIC:
+            s = 2 reads rate 1/4, s = 3 reads 1/8.  NO DATA CLAIM IS MADE -- nothing is asserted
+            about whether the large-angle deficit is real, what its significance is, or that any
+            count has been observed.  AND THE COINCIDENCE IS DISTRUSTED OUT LOUD: the instruments'
+            default rate is 1/8 because that is the reference implementation's parameter choice, so
+            an s = 3 reading agreeing with it would be agreement with A SOFTWARE DEFAULT and
+            evidence of nothing -- the more so since the PRIZE instance's own rate is 2^-7, not 1/8
+   ITEM a4 AND THE BACKWARD READING IS WEAKER THAN THE BRIEF STATES, WHICH IS THIS ITEM'S CORRECTION.
+   [CORR]   R158's theorem carries the hypothesis that the rate is an EXACT NEGATIVE 2-POWER; drop it
+   [MEAS]   and the extinct-shell count still exists but no longer determines the rate.  COUNTED at
+            seven cells with non-2-power band edges: the count is always v - ceil(log2 D), so it
+            PINS THE RATE ONLY TO THE DYADIC INTERVAL (2^{-(s+1)}, 2^{-s}] -- verified to contain
+            D/n at every cell.  IT RETURNS THE EXACT VALUE 2^{-s} ONLY WHEN THE 2-POWER HYPOTHESIS
+            IS IMPOSED, and that hypothesis is a design condition of the protocol, not something an
+            observation could supply.  THE BRIEF'S INVERSION SURVIVES; ITS PRECISION DOES NOT
+   ITEM b  SHARPNESS, MEASURED: THE ZEROS ARE EXACT AND THE TRANSITION IS ONE SHELL WIDE.  Honest
+   [EXACT]  codewords (random polynomials of degree < D evaluated on mu_n over an admissible prime)
+            at (n,s) = (2^6,2), (2^6,3), (2^8,3): the per-shell nonzero counts are
+            [8,4,2,1,0,0], [4,2,1,0,0,0] and [16,8,4,2,1,0,0,0] -- the top s shells IDENTICALLY
+            ZERO, not small, and every lower shell nonzero with NO taper approaching the edge.  A
+            STEP, NOT A RAMP.  A GRADUAL ROLL-OFF WOULD BREAK THE READING, because the substrate's
+            zeros are ALGEBRAIC (the shell lies outside the band) and algebraic zeros do not taper
+   ITEM b2 INTEGER-s QUANTIZATION, THE SECOND SIGNATURE, ALREADY HALF-MEASURED IN a4: the count is a
+   [EXACT]  CARDINALITY and therefore an integer by construction, and the shells are 2-power-indexed
+            because n = 2^v.  SO A CRYSTAL-UNIVERSE READING CANNOT PLACE THE DEFICIT DEPTH BETWEEN
+            INTEGER MODE COUNTS.  BOTH SIGNATURES JOIN R165a's CLASS -- SUBSTRATE SIGNATURES
+            AWAITING RENDERING MAPS -- AND NEITHER IS STAKED: each is exact and banked on the
+            substrate, each is prediction-shaped, and each has NO IDENTIFIED OBSERVABLE while the
+            tree/Haar-to-spherical-harmonic map is missing.  Their value is that they are SHAPE
+            signatures rather than VALUE signatures, so they would survive the mapping WITHOUT
+            needing the rate item a shows the corpus does not have.  AND THE INVERSION SENTENCE IS
+            THE CLASS'S FIRST BACKWARD-RUNNING MEMBER -- one whose confrontation, once mapped, would
+            MEASURE a substrate parameter rather than test a substrate value
+   ITEM c  THE TRIVIALITY IS VERIFIED AS A COMPUTATION RATHER THAN ASSERTED.  R102's redundancy is a
+   [THM]    RELABELLING x -> u*x + a with u a unit of Z/n; since n is a 2-power every unit is ODD, so
+   [EXACT]  u*(n/2) = n/2 and THE ANTIPODAL MATCHING IS PRESERVED SETWISE, whence Q = (n/2)*#broken
+            cannot move.  CHECKED EXHAUSTIVELY over every configuration crossed with every
+            relabelling at (8,4), (8,3), (12,6) and (16,6) -- 70, 56, 924 and 8008 configurations
+            against 32, 32, 48 and 128 relabellings: Q, BOND COUNT and WEIGHT FIXED AT EVERY CELL
+   ITEM c2 AND THE SCOPE PROBE EARNED ITS PLACE: THE SHELL COLUMN FAILS AT n = 12.  The ENERGY
+   [PREC]   invariance needs only that every unit is odd, true for any even n; the FREQUENCY-SHELL
+            invariance needs v_2(u*r) = v_2(r), which needs n = 2^v -- at n = 12 the unit 5 sends
+            r = 4 to 8 and the valuation jumps 2 -> 3.  Every admissible instance has n = 2^v so
+            nothing is lost, but THE TWO INVARIANCES HAVE DIFFERENT HYPOTHESES and are stated
+            separately rather than bundled.  A SECOND CAVEAT RECORDED RATHER THAN HIDDEN: the BAND
+            {r < D} is NOT relabelling-invariant, since r -> u*r can carry an in-band index out of
+            the band; translations preserve everything including the band (they only multiply
+            sigma_r by a phase).  THE REDUNDANCY THAT LEAVES THE ENERGY ALONE AND THE ONE THAT
+            LEAVES THE BAND ALONE ARE NOT THE SAME SUBGROUP, and the claim is made only about energy
+   ITEM c3 AND HERE IS THE CORRECTION THE BRIEF NEEDS: "GAUGE-EQUIVALENT DESCRIPTIONS HAVE IDENTICAL
+   [CORR]   Q" IS TRUE FOR ONE GAUGE AND FALSE FOR THE OTHER, AND R156 BANKED THE FALSE ONE.  Under
+   [EXACT]  R156's HYPOTHETICAL Z/2 link gauge action the corpus banks that "Q is gauge-VARIANT under
+            that action, so Q could never have been a gauge action".  RE-VERIFIED: at (8,4) and
+            (16,6) EVERY SINGLE vertex flip moves the broken-bond count -- 280 of 280 and 64064 of
+            64064.  SO THE NAMING MUST NAME ITS GAUGE, and this round banks it ONLY for R102's
+            relabelling pillar, which R146 banked as "GAUGE REDUNDANCY AND GAUGE HOLONOMY BUT NO
+            GAUGE DYNAMICS".  No contradiction with R156: that round's point was precisely that Q's
+            gauge-variance under the LINK action proves the object is an Ising model
+   ITEM c4 THE THREE-WAY LANDING, EACH LEG A CITE.  (1) THERE ARE NO GAUGE BOSONS AT ALL, massless or
+   [SUM]    otherwise: a boson is the quantum of a DYNAMICAL field and the gauge sector has no
+            dynamics -- R156's "NO FACE FOR A FIELD STRENGTH" (cycle rank 0, so a curvature term has
+            no domain) and, stronger, "the gauge-invariant content is A SINGLE POINT" were the links
+            a gauge field at all; the photon died at R50.6.  THERE IS NO FIELD TO QUANTIZE.  (2) THE
+            MASSLESSNESS PHENOMENON EXISTS as the zero-cost moves on the vacuum manifold, with
+            R153's corrected naming travelling VERBATIM: "THE HONEST NAME IS DEGENERACY, NOT
+            GOLDSTONE".  (3) THE LOGIC SURVIVES AS THE TRIVIALITY: established masslessness follows
+            from gauge invariance forbidding a mass term; in-model gauge is REDUNDANCY and
+            redundancy is WEIGHTLESS BY TYPE, item c's computation.  THE CRYSTAL EXPLAINS
+            GAUGE-BOSON MASSLESSNESS BY HAVING NOTHING THERE TO WEIGH: GAUGE CONTENT IS DESCRIPTIVE,
+            AND DESCRIPTIONS DON'T WEIGH.  (4) W/Z: THE DOUBLY-IMPOSSIBLE OBJECT, both deaths banked
+            -- "NO GOLDSTONES TO EAT" and no gauge field to become massive.  Read strictly the
+            user's statement is CONSISTENT with the model
+   ITEM c5 AND THE PRICE, STATED IN THE CLAIM RATHER THAN LEFT TO THE READER: THIS IS A CONSISTENCY
+   [MAND]   RESULT AND NOT EVIDENCE.  The model agrees with observed gauge-boson masslessness by
+            having no gauge bosons at all -- agreement of the cheapest kind, since a theory with
+            nothing in a sector agrees with every null measurement in that sector automatically.
+            R54's discipline applies verbatim, the same pricing flatness received: AGREEMENT THAT
+            COSTS THE MODEL NOTHING SCORES NOTHING.  The row's value is that the three landings are
+            consistent with each other and with four banked kills, NOT that the model predicted
+            anything
+   FENCE   NO OBSERVATIONAL-DATA CLAIMS ANYWHERE.  THE MAPPING-MISSING STATUS GOVERNS ALL OF ITEM a
+   [MAND]   AND ITEM b: nothing here is staked, nothing joins R164's kill switch, and no
+            confrontation is possible until the tree/Haar-to-spherical-harmonic map exists.
+            DICTIONARY FOR ALL COSMOLOGY.  A0 UNTOUCHED.  THE COUNTING LAW: item a is a NEGATIVE
+            plus an INVERSION weakened to an interval, item b is a REGISTRATION into a banked class,
+            item c is a NAMING banked with its gauge specified plus a verification and a correction
+            -- none supplies a new constraint, bound or computation on harith, and every new
+            one-sentence phrasing is a LENS on family B until inequivalence is PROVED.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The forward prediction is impossible for a reason already in the
+corpus: reasoner #6's handoff and R132's **not-posable** verdict both say the cosmological instance has no
+`(n,t)` and cannot get one from `F`, so there is no `D`, no rate, and nothing to predict `s` from — and
+along the way the round had to separate **three different numbers the corpus all calls "the rate"**
+(`D/n = 2^{−7}` at the prize, the weight rate `t/n ≈ ½` that fixes `t = n/2 − q`, and the reference
+implementation's `1/8` default), because reading a low-ℓ count through the wrong one would be a routing
+error. The inversion therefore survives — an observed count would **measure** the rate — but its precision
+does not: the count is `v − ⌈log₂D⌉`, an integer, so it pins the rate only to the **dyadic interval**
+`(2^{−(s+1)}, 2^{−s}]` unless the 2-power hypothesis is imposed, and that hypothesis is a design condition
+no observation can supply. The gauge item lands with its own correction: **"descriptions don't weigh" is
+true of R102's relabelling redundancy and false of R156's link-gauge action**, where the corpus already
+banks that `Q` is gauge-*variant* — verified both ways here (Q, bond count and weight fixed under all
+`|AGL|` relabellings at four cells; every one of 280 and 64064 vertex flips moving `Q`) — so the naming
+banks **only for the relabelling pillar**, and it is priced as **consistency, never evidence**: a theory
+with nothing in a sector agrees with every null measurement in it automatically.
+
+---
