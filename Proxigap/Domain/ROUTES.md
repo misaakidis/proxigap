@@ -34377,3 +34377,134 @@ limit** of the exact digamma expression, excellent at the prize (`3.4e−6` at `
 `13%` at `B = 1, n = 64`, so it must be quoted as an asymptotic.
 
 ---
+
+## R149 (the builder's #139 batch, adjudicated) — **the condensation signature is confirmed at four `n` and the "crash threshold" is not**: re-deriving the raw series shows the `n = 16` zero is **not absorbing** (688, 128, **0**, 32, 0, …), which is also why the builder's own `.md` and `.json` disagree on that one bracket. The LP route **dies in the wrong direction** (certifiable `w/m` grows from 4.5× to 63× the prize ratio) on a **numerical, not mathematical, wall**. P6 completes (2026-08-03)
+
+*Adjudicates the builder's committed batch: `experiments/results_r139_feasibility_slice.{json,md}`,
+`results_r199_lp_push_toward_prize.{json,md}`, `results_covariance_audit.{json,md}`. Independent audit in
+`experiments/r149_builder_batch_audit.py`, transcript in `experiments/r149_builder_batch_audit_out.txt` —
+every headline number is **re-derived from the raw per-prime data** rather than quoted from the summary
+tables. **BIT-GAIN discipline: a measurement is not a proof; BIT-GAIN 0.0000.***
+
+### R149.0 Verdicts
+
+```text
+   ITEM 0  THE ARITHMETIC IS SOUND, CHECKED BEFORE ANYTHING IS READ INTO IT.  The builder's
+   [CONF]   corrected formula E[N_sporadic] = (C(n,t) C(n-t,t) - crystal_term(n,t,q)) / p^q --
+            applying the 1/p^q collision probability ONLY to random-collision candidates, because
+            block pairs collide with probability 1 by an exact character-sum identity -- was
+            recomputed independently at EVERY swept prime of all four cells: max |E_stored -
+            E_recomputed| = 0 EXACTLY at n = 16, 32, 64, 128.  Exact rationals throughout
+   ITEM a  THE CONDENSATION SIGNATURE IS CONFIRMED AT FOUR n, AND THAT IS THE HEADLINE.  R85
+   [CONF]   banked the regime: at elimination the true count N = 0 while the annealed E[N] >> 1, so
+   [EXACT]  the ensemble is in CONDENSATION and not concentration -- and harith REQUIRES
+            condensation, the DEEP brief's chain being backwards.  MEASURED: the last nonzero N
+            sits at log2 E = 4.47 (n=16, N=32), 13.17 (n=32, N=2880), 10.90 (n=64, N=10240) and
+            14.31 (n=128, N=17920), i.e. THE TRUE COUNT REACHES ZERO WHILE THE ANNEALED PREDICTION
+            IS STILL FOUR TO FIVE FIGURES.  This matches in magnitude the figures R85 cited from
+            elsewhere in the corpus (E[N] = 327, 73, 43 with true N = 0 at elimination), now at a
+            fourth and larger n
+   ITEM a2 BUT THE ZERO IS NOT ABSORBING AT n = 16, AND THAT IS THE AUDIT'S OWN FINDING.  THE RAW
+   [CORR]   SERIES: N = 688, 128, 0, 32, 0, 0, 0, 0, 0, 0 across p = 17, 97, 241, 577, 1297, ...
+   [EXACT]  -- the count hits ZERO at p = 241 and RETURNS TO 32 at p = 577 before vanishing for
+            good.  SO THERE IS NO MEASURED THRESHOLD p* AT n = 16, ONLY A TRANSITION REGION, and
+            the same shape is visible more weakly at the others (n = 64 jumps 2560 -> 10240 in the
+            step before its last zero; n = 128 repeats 17920 twice; the n = 32 ratio sequence
+            oscillates 1.11, 0.85, 0.29, 1.33, 0.42, 0.12, 0.31 with no monotone trend).  CHECKED
+            SYSTEMATICALLY: nonzero indices after the first zero are [3] at n = 16 and EMPTY at
+            n = 32, 64, 128, so the zero is absorbing WITHIN THIS SWEEP at three of four cells and
+            demonstrably NOT at the fourth
+   ITEM a3 AND THAT NON-MONOTONICITY EXPLAINS A DISAGREEMENT INSIDE THE BUILDER'S OWN FILES, WHICH
+   [HYG]    IS A HYGIENE FLAG RATHER THAN AN ERROR.  For n = 16 the results .md table reports the
+            bracket 4.47 -> 3.30 (last nonzero ANYWHERE, then the next prime) while the .json
+            crash_windows field reports 7.04 -> 5.73 (last nonzero BEFORE THE FIRST ZERO, then that
+            zero).  Both conventions are defensible and they agree EXACTLY at n = 32, 64, 128
+            (13.17 -> 12.04, 10.90 -> 9.76, 14.31 -> 13.17); they differ at n = 16 ONLY because the
+            series is non-monotone there.  Recorded so that a future round quoting either number
+            knows which convention it inherited
+   ITEM a4 THE STRENGTH, STATED EXACTLY AS THE BRIEF DEMANDS.  WHAT BANKS: "CONDENSATION CONFIRMED
+   [SCOPE]  AT MEASURED SCALES", four n, the true count reaching zero while the annealed prediction
+            is four to five figures.  WHAT DOES NOT BANK: (i) any threshold p*, per item a2; (ii)
+            anything about harith -- a measurement is not a proof, and R85's own logic runs the
+            other way, condensation being harith's PRECONDITION rather than its evidence; (iii) any
+            rate-function statement, because R86 closed that fork negative -- the R79 matched-gamma
+            family is ONE DETERMINISTIC INSTANCE PER n with no randomness, so THERE IS NO CLASSICAL
+            RATE FUNCTION OVER IT, and the honest deterministic analogue is R86's growth-rate gap
+            J = lim (1/lambda_n)(log E[N] - log N).  READ THROUGH R86, THIS MEASUREMENT IS FOUR
+            FINITE-n SAMPLES OF THE SIGN OF J, ALL POSITIVE, and calling it "I(0) > 0" would import
+            an ensemble the corpus banked as absent
+   ITEM a5 WHAT REMAINS OF THE FULL #139 SPEC: THE APPROACH CURVE, AND IT REMAINS OPEN.  The
+   [OPEN]   measured slice is POINTS, NOT A CURVE -- each n's sweep is a GEOMETRIC ladder of valid
+            primes with step factors measured between 2.15 and 2.26, so the transition is bracketed
+            to within a factor ~2.2 in p and no finer.  AND ITEM a2 SHOWS THE POINTS DO NOT LIE ON
+            A SMOOTH MONOTONE DESCENT, so there is no curve to read at this resolution even in
+            principle.  SO SECTION 15/17's P2 STAYS OPEN WITH REDUCED UNCERTAINTY: the collapse is
+            real, measured and located within a factor 2.2 at four n; its scaling with n is a
+            FOUR-POINT NON-MONOTONE finding (brackets 4.47, 13.17, 10.90, 14.31 -- n = 128 sits
+            ABOVE both n = 32 and n = 64, breaking any "threshold shrinks with n" story); and the
+            transition is not even known to be sharp at n = 16.  A finer, non-geometric sweep
+            around each bracket is the named next measurement
+   ITEM b  THE LP-PUSH NEGATIVE BANKS AS A BOUND-LEDGER ENTRY, WITH ITS CAUSE AND ITS DIRECTION.
+   [NEG]    THE DIRECTION IS THE WRONG ONE AND IT IS UNAMBIGUOUS: the smallest certifiable w/m is
+   [EXACT]  0.0357 at (n,m) = (56,28) and then 0.2500, 0.2750, 0.3200, 0.5000, 0.3625, 0.4000 at
+            n = 64, 80, 100, 128, 160, 200 -- against the prize's w/m = 4096/520192 = 0.007874,
+            that is 4.5x, 31.8x, 34.9x, 40.6x, 63.5x, 46.0x, 50.8x.  GROWING n MAKES THE
+            NUMERICALLY CERTIFIABLE RATIO LARGER, NOT SMALLER, at exactly the small-w end the prize
+            needs.  THE CAUSE DECIDES THE WORDING, AND THE DISTINCTION IS LOAD-BEARING: the float
+            LP SOLVES cleanly at every n tested (status Optimal to n = 200); the failure is
+            entirely downstream, in rationalizing that solution and re-verifying it EXACTLY against
+            Q-entries of magnitude ~2.7e17, where float64's ~1e-16 relative precision becomes
+            constraint violations of order 1e6 against a required margin >= 1.  THAT IS A NUMERICAL
+            WALL, NOT A MATHEMATICAL ONE -- NOTHING HERE LICENSES ANY CLAIM ABOUT WHETHER THE
+            CERTIFICATE EXISTS.  AND AUDIT-199's VERDICT IS NOW DOUBLE-CONFIRMED FROM THE
+            FEASIBILITY SIDE: its own exactness profile (0/13 at w/m <= 0.25, 7/23 at 0.25 < w/m <=
+            0.5, 11/14 at w/m > 0.5) and this frontier scan are two independent signals that the
+            LP-certificate route gets HARDER on approach to the prize.  BOUND-LEDGER UPGRADE, NOT
+            A ROUTE
+   ITEM b2 AND ONE TOOL OUTLIVES THE NEGATIVE: the terminating-3F2 term-ratio evaluator, O(min(i,k))
+   [TOOL]   per Eberlein entry, EQUIVALENCE-TESTED AGAINST THE DIRECT SUM AT 785 CELLS WITH 0
+            MISMATCHES, including (48,12) and (64,16) -- larger than anything R139 or AUDIT-199
+            tested.  It speeds Q-matrix CONSTRUCTION only and does not touch the wall, which is
+            intrinsic to the float-LP-then-rationalize method.  Registered as a reusable instrument
+   ITEM c  THE COVARIANCE AUDIT COMPLETES P6, WITH A POSITIVE AND A BOUNDED NEGATIVE.  POSITIVE,
+   [CONF]   AND IT IS THE FIRST DIRECT TEST: the census's own AGGREGATE fields -- n_block_pairs,
+            n_sporadic_pairs, lambda_max, sum_n3, n_distinct_syndromes, the numbers the corpus
+            actually quotes as "the measurement" -- are GENERATOR-INDEPENDENT, verified at 3 cells
+            with 2 independent order-n generators each (n=16 p=97 t=4 at q=2 and q=3 with 8 vs 27;
+            n=32 p=193 t=2 q=1 with 185 vs 67), field dictionaries IDENTICAL in every case,
+            all_match = True.  NEGATIVE, BOUNDED: the search for other banked claims leaning on a
+            generator-dependent observable returned EMPTY beyond R102's own self-flagged case, and
+            THE SCOPE CAVEAT IS CARRIED VERBATIM RATHER THAN SOFTENED -- "grep-based search of
+            ROUTES.md prose only, not an exhaustive semantic audit of every script/result file".
+            CLASSIFICATION: 6 observables AGL-covariant, 3 generator-dependent, the only genuine
+            artifact being R102's RAW six-class SS table, self-diagnosed and fixed in its own round
+   ITEM c2 CROSS-CITE: THIS IS THE INPUT R146(c) USED.  R146 applied the gauge-fixing and
+   [LINK]   Faddeev-Popov namings on the strength of this audit -- gauge fixing = the canonical-form
+            program (the scanned phrasing "a gauge fixing prescription to reduce the ORBIT of
+            mathematical configurations" being a free gift, ORBIT being exactly what canonical_agl /
+            canonical_full implement), Faddeev-Popov = B6's orbit counting.  R146 explicitly did NOT
+            adjudicate the audit; this round does, and the two are consistent
+   FENCE   BIT-GAIN DISCIPLINE, STATED: A MEASUREMENT IS NOT A PROOF.  Item a banks a SIGNATURE at
+   [MAND]   measured scales and nothing about harith's truth value; item a4 lists the three things
+            that do NOT bank; item b is a BOUND-LEDGER entry whose cause is explicitly numerical
+            rather than mathematical; item c carries its own grep-scope caveat verbatim.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The batch's headline survives audit and is strengthened by having
+its arithmetic re-derived exactly — `max |E_stored − E_recomputed| = 0` at every prime of all four cells
+— so **the condensation signature R85 registered #139 to measure is confirmed at four `n`**: the true
+sporadic count reaches zero while the annealed prediction is still 4–5 figures (`log₂E` = 4.47, 13.17,
+10.90, 14.31 at the last nonzero). What does **not** survive is the word "threshold": the raw `n = 16`
+series is `688, 128, 0, 32, 0, …`, so the zero is **not absorbing** there, and that single fact also
+explains why the builder's `.md` and `.json` report different brackets for `n = 16` while agreeing
+exactly at the other three — two defensible conventions applied to a non-monotone series. Read through
+R86 the measurement is four finite-`n` samples of the sign of the **deterministic growth-rate gap `J`**,
+all positive, and calling it `I(0) > 0` would import an ensemble the corpus banked as absent; the LP push
+banks as a bound-ledger negative moving **away** from the prize (4.5× → 63× the prize ratio) on a wall
+that is **numerical, not mathematical** (float64 against `Q`-entries of `~2.7e17`), leaving behind one
+verified instrument (the 3F₂ evaluator, 785 cells, 0 mismatches); and the covariance audit completes P6
+with the census's aggregate fields directly confirmed generator-independent for the first time.
+
+---
