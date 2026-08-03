@@ -78,6 +78,43 @@ exactly and (iv) is a banked absence:
   is a QUESTION, register it — an equivalence-principle-shaped
   question stated without a claim.)
 
+## Addendum (user, mid-round): are we stretching/falling into a black
+## hole? can we test the acceleration rate?
+
+The crystal makes this hypothesis EXACT, and its answer-shape is
+already banked:
+
+1. **Expansion-redshift and infall-redshift are THE SAME DATA.** The
+   redshift ladder (2^k between layers, B7-exact) is a relation
+   between layers — DIRECTION-INDEPENDENT. Read the tower as growth
+   (bang in the past) or as infall (singularity in the future): an
+   observer at layer 0 sees identical redshifts. The two cosmologies
+   are observationally indistinguishable in-model; they differ only
+   in the arrow chosen. And the model's fundamental arrow IS the
+   fold — so in the crystal's own reading, **yes: the forward-
+   computed story is the falling one; the expansion narrative is its
+   Petz retrodiction** (R152's "crunch computed forward, bang
+   remembered backward," now as the answer to "are we falling").
+   CAUTION for R153: the word "infall" must be re-earned from R148's
+   banked rows (erasure boundary + tower-bottom singularity +
+   horizon-in-time), NOT from the withdrawn R127 warrant (R147) —
+   adjudicate whether "falling toward the singularity along the
+   arrow" now composes from R148 alone.
+2. **The acceleration-rate test exists in-model and already ran.**
+   The model's expansion history is the layer-size ladder; measured
+   exactly geometric (R142d: {n/2^{j+1}}, no drift). Prediction
+   shape: H = ln 2 per step EXACTLY constant — pure de Sitter,
+   deceleration parameter q = −1, equation of state w = −1, with
+   ZERO drift at all epochs. Dictionary-level falsifiable shape: a
+   crystal-universe reading REQUIRES exactly-constant acceleration;
+   any measured evolution of w(z) in the physical universe breaks
+   the reading (stated as the test's shape only — A0 fences, no
+   claim about actual cosmological data).
+3. **Tidal flag**: the fold compresses the radial extent while
+   doubling frequencies on the angular face — a stretch/compress
+   split along the banked radial/angular axes, the spaghettification
+   shape. Flag only; no development.
+
 ## For R153
 
 (a) Bank the DOUBLING-EXPANSION claim (unfold = doubling ⟹
