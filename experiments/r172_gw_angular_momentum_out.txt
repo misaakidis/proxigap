@@ -1,0 +1,166 @@
+==============================================================================
+0. CONSULT-BACKWARDS, AND THE ONE CHECK THE BRIEF ITSELF DEMANDS
+==============================================================================
+  The brief writes, of leg (ii): 'verify the rendered-frequency-
+  doubling statement carefully, it must be the pushforward direction,
+  not the pullback'.  THAT CHECK IS RUN FIRST BELOW AND IT DECIDES THE
+  ROUND.  The banked statements it is run against:
+    R129 (via R161): 'The spectral fold is squaring on roots of unity,
+      mu_{2^k} -> mu_{2^{k-1}}, whose kernel is {z : z^2 = 1}'.
+    #103 (via R161): 'Tchi_r = 2chi_{r/2} for r EVEN, 0 for r ODD, so
+      the rotation number r/n in Q/Z is conserved'.
+  NOTE WHAT THE SECOND ONE SAYS: the LABEL halves and the ROTATION
+  NUMBER is CONSERVED.  Neither is a doubling.
+
+==============================================================================
+A. LEG (i) -- THE SOURCE: THE FALL SHEDS ANGULAR CONTENT.  SURVIVES
+==============================================================================
+  THE COMPOSITION: R161's filter says the fold ANNIHILATES the odd
+  modes; R144 verified the erased register IS layer 0; R160 measured
+  the consumed flux sector as the same set.  So what leaves the object
+  at every step is exactly the angular content of layer 0.
+  RE-VERIFIED HERE, the mechanism rather than the citation: within a
+  fold class the EVEN Fourier rows must be constant (they survive) and
+  the ODD rows must separate the members (they are what was erased).
+    n=  8 t= 4:   13 multi-member fold classes; EVEN rows constant on every class: True; ODD rows jointly separate every member: True
+    n= 16 t= 4:  238 multi-member fold classes; EVEN rows constant on every class: True; ODD rows jointly separate every member: True
+    n= 16 t= 6:  728 multi-member fold classes; EVEN rows constant on every class: True; ODD rows jointly separate every member: True
+    SO THE ERASED REGISTER IS ANGULAR DATA, EXACTLY.  LEG (i) SURVIVES
+    AS A STRICT COMPOSITION, and it is the round's one clean positive:
+    THE CRYSTAL'S RADIATION IS MADE OF ANGULAR MOMENTUM.
+
+==============================================================================
+B. LEG (ii) -- THE FREQUENCY DOUBLING.  FAILS, ON DIRECTION
+==============================================================================
+  B1.  THE TWO DIRECTIONS COMPUTED SEPARATELY AND EXPLICITLY.
+  The fold on functions is (Tf)(y) = f(y) + f(y + n/2) on Z/(n/2);
+  the domain map is the squaring mu_n -> mu_{n/2}.  A character can
+  be moved either way and the two ways do OPPOSITE things:
+
+    PUSHFORWARD (the FOLD, the radiating/forward direction):
+      n=  8: T chi_r = 2 chi_{r/2} for every even r: True;  T chi_r = 0 for every odd r: True   -> THE LABEL HALVES
+      n= 16: T chi_r = 2 chi_{r/2} for every even r: True;  T chi_r = 0 for every odd r: True   -> THE LABEL HALVES
+      n= 32: T chi_r = 2 chi_{r/2} for every even r: True;  T chi_r = 0 for every odd r: True   -> THE LABEL HALVES
+
+    PULLBACK (the UNFOLD, along z -> z^2, up the tower):
+      n=  8: chi_m(z^2) = chi_{2m}(z) for every m < n/2: True   -> THE LABEL DOUBLES
+      n= 16: chi_m(z^2) = chi_{2m}(z) for every m < n/2: True   -> THE LABEL DOUBLES
+      n= 32: chi_m(z^2) = chi_{2m}(z) for every m < n/2: True   -> THE LABEL DOUBLES
+
+  B2.  AND THE INVARIANT QUANTITY DOES NEITHER.  #103's banked form is
+  that the ROTATION NUMBER r/n in Q/Z is CONSERVED.  Checked: an even
+  mode r on Z/n becomes r/2 on Z/(n/2), and (r/2)/(n/2) = r/n exactly:
+      n=    8: rotation number conserved on every even mode: True
+      n=   16: rotation number conserved on every even mode: True
+      n=   32: rotation number conserved on every even mode: True
+      n= 1024: rotation number conserved on every even mode: True
+
+  B3.  THE VERDICT, AND IT IS THE ROUND'S RESULT.  THE OBSERVED FACT IS
+  f_GW = 2 * f_orbital: THE EMITTED SIGNAL IS AT TWICE THE SOURCE'S
+  FREQUENCY.  THE BRIEF NEEDS THE FORWARD/RADIATING DIRECTION TO
+  DOUBLE.  IT DOES NOT.  The forward direction HALVES the label and
+  CONSERVES the rotation number; the doubling belongs to the PULLBACK,
+  which is the UNFOLD -- R152's genesis/white-hole direction, read
+  BACKWARD, not the direction anything is radiated in.  THE BRIEF'S
+  OWN INSTRUCTION ('it must be the pushforward direction, not the
+  pullback') IS THE TEST, AND THE TEST FAILS.
+
+  B4.  AND THE BANKED FREQUENCY PHENOMENON POINTS THE OTHER WAY, WHICH
+  MAKES THE FAILURE STRUCTURAL RATHER THAN A DETAIL.  The parts map
+  places REDSHIFT -- frequency HALVING -- on part 4, the fold, as the
+  arrow's own action on the angular face.  A model whose banked
+  forward-time frequency phenomenon is HALVING cannot supply a
+  DOUBLING at the same place by the same map.  THE DEGREE-2 NAMING IS
+  ABOUT THE FIBRE SIZE OF THE DOMAIN MAP (R161: 'THE DEGREE IS A
+  PROPERTY OF THE MAP, NOT OF A PARTICLE'), AND IT WAS ALREADY FENCED
+  AGAINST EXACTLY THIS KIND OF READING: 'DEGREE, NOT HELICITY ...
+  HELICITY HAS NO REFERENT here'.  The GW quadrupole factor 2 is a
+  helicity/multipole statement, which is the reading R161 forbade.
+
+==============================================================================
+C. LEG (iii) -- THE CHIRP.  AMBIGUOUS, AND THE AMBIGUITY IS MEASURED
+==============================================================================
+  C1.  TWO NATURAL IN-MODEL FREQUENCY OBSERVABLES EXIST AND THEY SWEEP
+  IN OPPOSITE DIRECTIONS.  After k folds the surviving modes are
+  exactly {r : 2^k | r} on the ORIGINAL labelling, so:
+    n=2^10: lowest surviving NONZERO label by depth: [1, 2, 4, 8, 16, 32]...  -> CLIMBS
+            highest label present (band edge) by depth: [1024, 512, 256, 128, 64, 32]...  -> FALLS
+    n=2^14: lowest surviving NONZERO label by depth: [1, 2, 4, 8, 16, 32]...  -> CLIMBS
+            highest label present (band edge) by depth: [16384, 8192, 4096, 2048, 1024, 512]...  -> FALLS
+
+  C2.  THE COMMITTED FALL-FILM DATA SHOWS THE FALLING ONE, NOT THE
+  CLIMBING ONE (bdffb50, DESCRIPTIVE SUPPORT ONLY):
+    band_edge STRICTLY DECREASING on 12/12 tracks
+    band_edge EXACTLY halving on 8/12 tracks (the 4 'coset' tracks halve with a ceiling: 57345 -> 28673 -> ...)
+    band_frac CONSTANT on 8/12 tracks (the same 4 'coset' tracks drift 0.875 -> 1.000)
+    SO THE INSTRUMENT'S OWN FREQUENCY COORDINATE SWEEPS DOWNWARD ON
+    EVERY TRACK, AND THE RELATIVE BAND FRACTION EITHER DOES NOT SWEEP
+    AT ALL (8 tracks) OR SWEEPS UPWARD (4 tracks) -- A THIRD ANSWER,
+    AND ONE THAT IS NOT EVEN VARIANT-INDEPENDENT.  The 'waterfall
+    diagonal' the brief cites is the one-scale-per-frame LOSS, which
+    is a statement about how many scales remain, not about a rising
+    instantaneous frequency.
+
+  C3.  VERDICT ON LEG (iii): AMBIGUOUS, NOT MERELY LAW-MISMATCHED.
+  The brief's caveat was 'the shapes agree in direction, not in law'.
+  THE MEASUREMENT SAYS THE DIRECTION ITSELF IS OBSERVABLE-DEPENDENT:
+  the low cutoff climbs, the band edge falls, and the band fraction is
+  flat on 8 tracks and rising on 4, AND NO BANKED PRINCIPLE SELECTS
+  WHICH IS 'THE FREQUENCY OF THE SIGNAL'.  A chirp claim needs ONE
+  instantaneous frequency and the model supplies three answers, one of
+  them variant-dependent.  The exponential-vs-power-law caveat
+  is real and survives, but it is the SECOND problem, not the first.
+
+==============================================================================
+D. THE VERDICT ON THE RE-ATTACHMENT, AND THE STANDINGS ROW
+==============================================================================
+  D1.  THE BRIEF'S OWN VERDICT RULE APPLIES: 'Any leg fails => the
+  liability stands unsoftened and the failure is the result.'  LEG (ii)
+  FAILS ON DIRECTION and LEG (iii) IS AMBIGUOUS, SO THE GRAVITATIONAL-
+  WAVE REGISTRY ROW DOES NOT DOWNGRADE.  R168e's row stands exactly as
+  written: a PRESENT-TENSE LIABILITY, an observed object with no
+  in-model account.  AND THE ATTEMPT WAS WORTH MAKING, because it
+  localizes what would have to be true: a downgrade needs (1) a
+  forward-direction frequency doubling, which the banked maps refuse,
+  and (2) a principle selecting one instantaneous frequency, which the
+  corpus does not have.  BOTH ARE NOW NAMED.
+
+  D2.  WHAT BANKS ANYWAY IS THE STANDINGS ROW, and leg (i) is its
+  sharpest line.  FOUR ENTRIES, ALL CITED:
+    [PRESENT] THE MODEL'S L IS THE ROTATION NUMBER
+              AngularMomentum.lean / #103, machine-checked
+    [PRESENT] CONSERVATION IS CONDITIONAL (the load-bearing fence)
+              even modes carried with label halved, odd modes ANNIHILATED -- angular momentum is filtered by the arrow, not immune to it
+    [PRESENT] ITS QUANTUM STRUCTURE IS THE ORBIT STRUCTURE
+              R106: the H-orbits on N-hat are exactly the 2-adic valuation levels
+    [PRESENT] THE SHEDDING IDENTITY (leg i, and it is the user's observation read as a definition)
+              what the filter removes is what the register carries: THE CRYSTAL'S RADIATION IS MADE OF ANGULAR MOMENTUM
+
+  D3.  AND THE SURVIVORS STORY, RE-VERIFIED: what persists after k
+  steps is exactly the deep angular content, and at the bottom only
+  r = 0 -- so anything old in fold-time carries only DEEP spin.
+    n=2^4 : surviving modes by depth [16, 8, 4, 2, 1] -> terminal 1 (r = 0 alone: True)
+    n=2^6 : surviving modes by depth [64, 32, 16, 8, 4, 2, 1] -> terminal 1 (r = 0 alone: True)
+    n=2^10: surviving modes by depth [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] -> terminal 1 (r = 0 alone: True)
+
+==============================================================================
+E. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R161 the fold annihilates odd modes
+    [PRESENT] R161 degree is a property of the map, not of a particle
+    [PRESENT] R161/R78 helicity has no referent
+    [PRESENT] R129 the spectral fold is squaring on roots of unity
+    [PRESENT] #103 rotation number conserved (conditionally)
+    [PRESENT] R144 the erased register is layer 0
+    [PRESENT] R160 the fold consumes one flux sector per step
+    [PRESENT] R106 orbits are the 2-adic valuation levels
+    [PRESENT] R168e the waves are a present-tense liability
+    [PRESENT] R167d agreement that costs nothing scores nothing
+    [PRESENT] R152 the bang is the unfold read backward
+
+  CITE SWEEP: 11/11 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a failed re-attachment and a standings row supply
+no constraint, bound or computation on harith.
+==============================================================================

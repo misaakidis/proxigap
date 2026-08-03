@@ -37520,3 +37520,107 @@ row whose **which-end fence** must travel; meanwhile the waves liability stands 
 which is the honest shape of the answer to *"are we wrong about gravity?"*
 
 ---
+
+## R172 (gravitational waves as radiated angular content; the angular-momentum standings) — **the re-attachment FAILS on the one check the brief itself demanded, and the failure is the result**: `f_GW = 2·f_orbital` needs the *forward* direction to double, and the forward direction **halves the label and conserves the rotation number** — the doubling belongs to the **pullback**, which is the unfold, R152's genesis direction read backward. Leg (iii) is worse than law-mismatched: **three in-model frequency observables sweep in three directions**, one of them variant-dependent, and no banked principle selects one. So the **gravitational-wave liability stands unsoftened**. What banks is leg (i) and the standings row: **the crystal's radiation is made of angular momentum** (2026-08-03)
+
+*Adjudicates `notes/gw_angular_momentum.md` ("For R172" is the spec). Verification in
+`experiments/r172_gw_angular_momentum.py`, transcript in
+`experiments/r172_gw_angular_momentum_out.txt`; **11 cites checked mechanically, ALL PRESENT**. The
+fall-film data (`bdffb50`) is **DESCRIPTIVE SUPPORT ONLY**. **Fences verbatim: dictionary for all
+astrophysics; NO waveform numerology — no chirp mass, no rate, no amplitude is matched or claimed; A0
+untouched; the counting law; nothing feeds BIT-GAIN.***
+
+### R172.0 Verdicts
+
+```text
+   ITEM a  LEG (i), THE SOURCE, SURVIVES AS A STRICT COMPOSITION AND IS THE ROUND'S ONE CLEAN
+   [EXACT]  POSITIVE.  R161's filter annihilates the odd modes; R144 verified the erased register IS
+   [MEAS]   layer 0; R160 measured the consumed flux sector as the same set.  RE-VERIFIED HERE AS A
+            MECHANISM RATHER THAN A CITATION, at (8,4), (16,4), (16,6): within every multi-member
+            fold class (13, 238, 728 of them) the EVEN Fourier rows are CONSTANT and the ODD rows
+            JOINTLY SEPARATE every member, True at all three.  SO WHAT LEAVES THE OBJECT AT EVERY
+            STEP IS EXACTLY ANGULAR DATA: THE CRYSTAL'S RADIATION IS MADE OF ANGULAR MOMENTUM, which
+            is the user's observation read as a definition
+   ITEM b  LEG (ii), THE FREQUENCY DOUBLING, FAILS ON DIRECTION -- AND THE BRIEF ASKED FOR PRECISELY
+   [KILL]   THIS CHECK ("it must be the pushforward direction, not the pullback").  THE TWO
+   [EXACT]  DIRECTIONS COMPUTED SEPARATELY AND EXPLICITLY at n = 8, 16, 32.  PUSHFORWARD (THE FOLD,
+            the radiating/forward direction): T chi_r = 2 chi_{r/2} for every even r and 0 for every
+            odd r, True at all three -- THE LABEL HALVES.  PULLBACK (THE UNFOLD, along z -> z^2):
+            chi_m(z^2) = chi_{2m}(z) for every m < n/2, True at all three -- THE LABEL DOUBLES.  AND
+            THE INVARIANT DOES NEITHER: #103's banked form is that the ROTATION NUMBER r/n in Q/Z is
+            CONSERVED, verified at n = 8, 16, 32, 1024 on every even mode.  THE OBSERVED FACT IS THAT
+            THE EMITTED SIGNAL IS AT TWICE THE SOURCE'S FREQUENCY; THE FORWARD DIRECTION DOES NOT
+            DOUBLE, AND THE DOUBLING BELONGS TO THE UNFOLD -- R152's genesis direction, read
+            BACKWARD, which is not the direction anything is radiated in
+   ITEM b2 AND THE FAILURE IS STRUCTURAL RATHER THAN A DETAIL, FOR TWO BANKED REASONS.  (1) THE
+   [MAND]   BANKED FORWARD-TIME FREQUENCY PHENOMENON IS REDSHIFT -- frequency HALVING -- placed on
+            part 4, the fold, as the arrow's own action on the angular face.  A model whose forward
+            frequency phenomenon is halving cannot supply a doubling at the same place by the same
+            map.  (2) R161 ALREADY FENCED THIS EXACT READING: "DEGREE, NOT HELICITY ... there is no
+            rotation group acting and no polarization states ... HELICITY HAS NO REFERENT here", and
+            "THE DEGREE IS A PROPERTY OF THE MAP, NOT OF A PARTICLE".  THE GW FACTOR 2 IS A
+            QUADRUPOLE/HELICITY STATEMENT, which is the reading R161 forbade -- so the leg was
+            fenced against before it was proposed
+   ITEM c  LEG (iii), THE CHIRP, IS AMBIGUOUS RATHER THAN MERELY LAW-MISMATCHED, AND THE AMBIGUITY IS
+   [MEAS]   MEASURED.  THREE NATURAL IN-MODEL FREQUENCY OBSERVABLES EXIST AND THEY DISAGREE.  (1) The
+            LOWEST surviving nonzero label is 2^k and CLIMBS geometrically.  (2) The HIGHEST label
+            present -- the band edge -- FALLS: measured STRICTLY DECREASING on 12/12 fall-film
+            tracks, exactly halving on 8/12 (the four "coset" tracks halve with a ceiling,
+            57345 -> 28673 -> ...).  (3) The RELATIVE band fraction is CONSTANT on 8/12 tracks and
+            RISES 0.875 -> 1.000 on the other 4 -- a third answer, and one that is not even
+            variant-independent.  A CHIRP CLAIM NEEDS ONE INSTANTANEOUS FREQUENCY AND THE MODEL
+            SUPPLIES THREE ANSWERS, with no banked principle selecting among them.  The
+            exponential-vs-power-law caveat the brief states is real and survives, but it is the
+            SECOND problem, not the first
+   ITEM c2 AND THE BRIEF'S CITE FOR THIS LEG IS MIS-READ.  The "waterfall diagonal" is the
+   [CORR]   one-scale-per-frame LOSS -- a statement about HOW MANY scales remain (R169a re-verified
+            lit_scales decrementing by exactly one per frame on every track) -- and NOT about a
+            rising instantaneous frequency.  A diagonal in a scale-vs-depth plot is not a chirp
+   ITEM d  THE VERDICT, UNDER THE BRIEF'S OWN RULE: "Any leg fails => the liability stands unsoftened
+   [NEG]    and the failure is the result."  LEG (ii) FAILS AND LEG (iii) IS AMBIGUOUS, SO THE
+   [MAND]   GRAVITATIONAL-WAVE REGISTRY ROW DOES NOT DOWNGRADE.  R168e's row stands EXACTLY as
+            written: a PRESENT-TENSE LIABILITY, an observed object with no in-model account.  AND THE
+            ATTEMPT WAS WORTH MAKING, because it LOCALIZES what a future downgrade would have to
+            supply, and both requirements are now named: (1) A FORWARD-DIRECTION FREQUENCY DOUBLING,
+            which the banked maps refuse, and (2) A PRINCIPLE SELECTING ONE INSTANTANEOUS FREQUENCY,
+            which the corpus does not have.  The propagation debt the brief already named -- strain
+            transiting a detector at light speed -- is a THIRD missing piece and is untouched
+   ITEM e  THE ANGULAR-MOMENTUM STANDINGS ROW BANKS REGARDLESS, FOUR ENTRIES, ALL CITED.  (1) THE
+   [SUM]    MODEL'S L IS THE ROTATION NUMBER (AngularMomentum.lean, #103, machine-checked).  (2)
+            CONSERVATION IS CONDITIONAL and this is the load-bearing fence (R161): even modes carried
+            with label halved, odd modes ANNIHILATED -- ANGULAR MOMENTUM IS NOT IMMUNE TO THE ARROW,
+            IT IS FILTERED BY IT.  (3) ITS QUANTUM STRUCTURE IS THE ORBIT STRUCTURE (R106: the
+            H-orbits on N-hat are exactly the 2-adic valuation levels).  (4) THE SHEDDING IDENTITY
+            (item a): what the filter removes is what the register carries.  SURVIVORS STORY
+            RE-VERIFIED: surviving modes by depth [16,8,4,2,1] at v = 4, [64,...,1] at v = 6,
+            [1024,...,1] at v = 10 -- at the bottom only r = 0, so anything old in fold-time carries
+            only DEEP angular content
+   FENCE   VERBATIM.  THE GRAVITATIONAL-WAVE LIABILITY IS UNCHANGED BY THIS ROUND AND NO PART OF IT
+   [MAND]   MAY BE CITED AS SOFTENING THE ROW -- leg (i) is about what the radiation IS MADE OF, not
+            about a wave.  NO WAVEFORM NUMEROLOGY: no chirp mass, no rate, no amplitude, no frequency
+            in physical units is matched or claimed anywhere.  #103's CONDITIONAL HYPOTHESIS TRAVELS
+            with every use of "rotation number is conserved" (R161's fence).  R161's THREE MANDATORY
+            FENCES TRAVEL WHOLE: degree not helicity, no graviton, "spin-2" in quotes.  THE FALL-FILM
+            DATA IS DESCRIPTIVE SUPPORT ONLY.  DICTIONARY FOR ALL ASTROPHYSICS; A0 UNTOUCHED.  THE
+            COUNTING LAW: a failed re-attachment and a standings row supply no new constraint, bound
+            or computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief asked for one check — *"it must be the pushforward
+direction, not the pullback"* — and that check **decides the round against the brief**: computed
+explicitly at three sizes, the **fold halves** the mode label (`Tχ_r = 2χ_{r/2}`, `0` on odd) while the
+**pullback along `z ↦ z²` doubles** it, and the invariant `r/n` is simply **conserved** — so the observed
+`f_GW = 2·f_orbital` would need the *unfold*, which is the direction the corpus banks as **genesis read
+backward**, not as radiation. Leg (iii) is worse than the brief's own caveat allowed: the model offers
+**three** instantaneous-frequency observables — a climbing low cutoff, a falling band edge (strictly
+decreasing on 12/12 tracks), and a band fraction that is flat on 8 tracks and rising on 4 — and **no
+banked principle selects one**, so "the direction agrees" is not even determinate before the
+exponential-vs-power-law problem is reached. Under the brief's own verdict rule the **gravitational-wave
+liability therefore stands unsoftened**, with the two missing ingredients now named; what banks is leg
+(i), verified as a mechanism rather than a citation — within every multi-member fold class the even rows
+are constant and the odd rows separate every member — and the standings row it supports: **the crystal's
+radiation is made of angular momentum, and angular momentum is not immune to the arrow but filtered
+by it.**
+
+---
