@@ -1,0 +1,221 @@
+==============================================================================
+0. PRE-REGISTRATION -- STATED BEFORE ANY NUMBER IS COMPUTED
+==============================================================================
+  The brief pre-registers ONE curve and this round adds three more
+  predictions in the same discipline.  All four are recorded here and
+  scored HIT or MISS below; a MISS is reported, not repaired.
+
+  P1  PER-MEMBER RECOVERY FIDELITY = 2^{-B}.  For a configuration c in
+      a fold class of size 2^B, the Petz inverse of the fold recovers
+      <c|P(E(|c><c|))|c> = 2^{-B} EXACTLY (overlap convention).  In the
+      Uhlmann sqrt convention the same number reads 2^{-B/2}; both are
+      reported so the convention cannot be chosen after the fact.
+  P2  PETZ = BAYES.  With the uniform reference the Petz map sends
+      |f><f| to the UNIFORM MIXTURE over the fold class of f -- i.e. to
+      conditioning on the fold image.  Predicted to hold as an EXACT
+      matrix identity, not an approximation.
+  P3  RECOVERY DEFECT = THE BANKED LANDAUER COUNT.  -log2 of the P1
+      fidelity is B bits, equal to R140's log2(class size) and to
+      R142's erased-register size, with no free parameter.
+  P4  PARTIAL-ENVIRONMENT INTERPOLATION.  Retaining k of the B erased
+      bits gives fidelity 2^{-(B-k)}, so k = 0 is Petz and k = B is the
+      dilation -- predicted to be ONE curve, not two endpoints.
+
+==============================================================================
+A. PETZ = CONDITIONING -- DERIVED IN-MODEL, THEN VERIFIED EXACTLY
+==============================================================================
+  THE SCAN IS LOAD-BEARING HERE.  notes/tomography_petz_scan.md reports
+  the Petz page gives the symbolic form
+      P_{sigma,E}(rho) = sigma^{1/2} E^dag( E(sigma)^{-1/2} rho
+                                             E(sigma)^{-1/2} ) sigma^{1/2}
+  and CONFIRMS ABSENT any statement of the classical/Bayesian reduction
+  ('no statement whatsoever').  So the reduction is DERIVED below and
+  cited to nobody.  The scan also flags that the page states only the
+  single-state identity P(E(sigma)) = sigma and NOT the general
+  recoverability theorem -- so only the identity is used as sourced.
+
+  THE DERIVATION (three lines, no analysis).  E is the fold channel of
+  R142: E(|c><c'|) = delta_{d(c),d(c')} |f(c)><f(c')|, where f = fold
+  and d = the anti-invariant component, because U|c>|0> = |f(c)>|d(c)>
+  is unitary.  Take sigma = I/N (uniform).  Then E(sigma) is diagonal
+  with entries m_f/N, m_f the fold-class size, so for rho = |f><f|
+      E(sigma)^{-1/2} |f><f| E(sigma)^{-1/2} = (N/m_f) |f><f|,
+  and E^dag(|f><f|) = sum over pairs c,c' in the class with d(c)=d(c')
+  of |c><c'| = sum over c in the class of |c><c|, since (f,d) is
+  injective and the d-values in one class are DISTINCT.  Assembling:
+      P(|f><f|) = (1/N)(N/m_f) sum_{c in class} |c><c| = the UNIFORM
+                  MIXTURE over the fold class = CONDITIONING.
+  That is Bayes' rule with the counting prior, and it is exact.
+
+  A1. THE MATRIX IDENTITY, CHECKED WITH THE SCANNED FORMULA VERBATIM.
+    n=  8 t= 4: N=   70 configs,    19 fold images; sourced identity |P(E(sigma)) - sigma|_max = 3.47e-18; |Petz - conditioning|_max over ALL classes = 2.78e-17
+    n= 12 t= 4: N=  495 configs,    90 fold images; sourced identity |P(E(sigma)) - sigma|_max = 0.00e+00; |Petz - conditioning|_max over ALL classes = 2.78e-17
+    VERDICT P2: HIT.  The Petz map IS conditioning on the fold image,
+    to machine precision, at every class of both cells.
+
+  A2. THE UNIFORM REFERENCE IS A CHOICE, AND THE CHOICE IS R143's
+      THERMAL LEG.  Re-running with a GIBBS reference exp(-beta Q)
+      instead of I/N gives Bayes with THAT prior -- so 'Petz = 
+      conditioning' is a theorem about the pair (channel, prior), and
+      the uniform prior is imported from R143 leg (i) (the only banked
+      energy is diagonal; thermality fixes magnitudes uniform on the
+      fibre).  CHECKED:
+    n=  8 t= 4 beta=0.05: |Petz - BAYES-with-Gibbs-prior|_max = 2.22e-16
+    n= 12 t= 4 beta=0.03: |Petz - BAYES-with-Gibbs-prior|_max = 2.22e-16
+    SO THE THEOREM IS 'PETZ = BAYESIAN RETRODICTION', AND THE MODEL'S
+    OWN PRIOR IS THE COUNTING ONE.  Stated as a pair, not a constant.
+
+  A3. THE PRE-REGISTERED FIDELITY CURVE, SCORED.
+         n   t   B  classes     measured F  predicted 2^-B   sqrt conv  -log2 F  HIT?
+         8   4   0        6   1.0000000000    1.0000000000   1.0000000   -0.000  HIT
+         8   4   2       12   0.2500000000    0.2500000000   0.5000000    2.000  HIT
+         8   4   4        1   0.0625000000    0.0625000000   0.2500000    4.000  HIT
+        12   4   0       15   1.0000000000    1.0000000000   1.0000000   -0.000  HIT
+        12   4   2       60   0.2500000000    0.2500000000   0.5000000    2.000  HIT
+        12   4   4       15   0.0625000000    0.0625000000   0.2500000    4.000  HIT
+        16   4   0       28   1.0000000000    1.0000000000   1.0000000   -0.000  HIT
+        16   4   2      168   0.2500000000    0.2500000000   0.5000000    2.000  HIT
+        16   4   4       70   0.0625000000    0.0625000000   0.2500000    4.000  HIT
+        16   6   0       56   1.0000000000    1.0000000000   1.0000000   -0.000  HIT
+        16   6   2      420   0.2500000000    0.2500000000   0.5000000    2.000  HIT
+        16   6   4      280   0.0625000000    0.0625000000   0.2500000    4.000  HIT
+        16   6   6       28   0.0156250000    0.0156250000   0.1250000    6.000  HIT
+    VERDICT P1 AND P3: HIT at every class size of every cell.  The
+    class sizes are EXACTLY powers of two (R140), the fidelity is
+    exactly their reciprocal, and -log2 F = B is the banked erased-bit
+    count -- THE RECOVERY DEFECT IS THE LANDAUER ERASURE, in bits, with
+    no fitted constant anywhere.
+
+==============================================================================
+B. THE TRICHOTOMY -- AND R143's CORRECTION TO ITS FIRST LEG
+==============================================================================
+  The note's trichotomy: (1) exact unitary inverse on the Q-vacuum;
+  (2) no inverse off it, but Petz = conditioning; (3) fully unitary on
+  the dilation.  Leg (2) is A above.  Legs (1) and (3) are checked here
+  -- and R143 forces a correction to leg (1) of exactly the shape it
+  forced on the DFS: the exact-inverse sector is NOT only the vacuum.
+
+    n=  8 t= 4: |vacuum| =     6 = singleton classes     6; fold injective on vacuum: True; recovery exact there: True
+                (f,d) injective on ALL 70 configs (leg 3): True; fold injective on EVERY one of 41 d-level sets: True
+    n= 16 t= 4: |vacuum| =    28 = singleton classes    28; fold injective on vacuum: True; recovery exact there: True
+                (f,d) injective on ALL 1820 configs (leg 3): True; fold injective on EVERY one of 1233 d-level sets: True
+    n= 16 t= 6: |vacuum| =    56 = singleton classes    56; fold injective on vacuum: True; recovery exact there: True
+                (f,d) injective on ALL 8008 configs (leg 3): True; fold injective on EVERY one of 3025 d-level sets: True
+    n= 16 t= 8: |vacuum| =    70 = singleton classes    70; fold injective on vacuum: True; recovery exact there: True
+                (f,d) injective on ALL 12870 configs (leg 3): True; fold injective on EVERY one of 3281 d-level sets: True
+
+  B2. THE CORRECTION, AND IT COLLAPSES THE TRICHOTOMY INTO ONE CURVE.
+      Legs (1) and (3) are the SAME statement with different amounts of
+      side information: the fold is injective on each d-level set, so
+      KNOWING d0 restores the inverse exactly -- and d0 IS the dilation's
+      environment register.  The Q-vacuum is the sector where d0 = 0 is
+      known for free (B = 0), which is why leg (1) needs no register.
+      So the honest object is a ONE-PARAMETER FAMILY indexed by how many
+      of the B erased bits are retained.  P4 SCORED:
+         n   t   B   k    measured F     predicted  HIT?
+         8   4   4   0   0.062500000   0.062500000  HIT
+         8   4   4   1   0.125000000   0.125000000  HIT
+         8   4   4   2   0.250000000   0.250000000  HIT
+         8   4   4   3   0.500000000   0.500000000  HIT
+         8   4   4   4   1.000000000   1.000000000  HIT
+         8   4   2   0   0.250000000   0.250000000  HIT
+         8   4   2   1   0.500000000   0.500000000  HIT
+         8   4   2   2   1.000000000   1.000000000  HIT
+        16   4   4   0   0.062500000   0.062500000  HIT
+        16   4   4   1   0.125000000   0.125000000  HIT
+        16   4   4   2   0.250000000   0.250000000  HIT
+        16   4   4   3   0.500000000   0.500000000  HIT
+        16   4   4   4   1.000000000   1.000000000  HIT
+        16   4   2   0   0.250000000   0.250000000  HIT
+        16   4   2   1   0.500000000   0.500000000  HIT
+        16   4   2   2   1.000000000   1.000000000  HIT
+      ALL (class, k) pairs at both cells: HIT
+    VERDICT P4: HIT.  k = 0 is Petz (2^-B), k = B is the dilation (1),
+    and every intermediate value is on the same exponential -- the
+    'trichotomy' is three points on ONE interpolation, which is a
+    strengthening of the note's claim, not a refutation of it.
+
+==============================================================================
+C. THE ENVIRONMENT REGISTER IS LAYER 0 -- CHECKED, NOT ASSERTED
+==============================================================================
+  The note's evaporation sentence needs the 'radiation' to be a banked
+  object: R142d says it is LAYER 0, the odd rows.  TEST: within a fold
+  class the EVEN Fourier rows must agree (B7's intertwining) and the ODD
+  rows must separate the members (else the register is not the odd rows).
+    n=  8 t= 4 p=  17: even rows CONSTANT on every fold class: True; odd rows SEPARATE every class member: True
+    n= 16 t= 4 p=  97: even rows CONSTANT on every fold class: True; odd rows SEPARATE every class member: True
+    n= 16 t= 6 p=  97: even rows CONSTANT on every fold class: True; odd rows SEPARATE every class member: True
+  SO THE ERASED REGISTER IS EXACTLY THE ODD ROWS = LAYER 0 = R142d's
+  SURFACE LAYER, and the evaporation sentence's 'radiated register' has
+  a banked referent.  DICTIONARY ONLY -- no mechanism is claimed.
+
+==============================================================================
+D. TOMOGRAPHY -- THE QUORUM TEST AND THE COMPLETENESS DEFICIT
+==============================================================================
+  THE SCANNED TERM IS 'QUORUM': the page defines an informationally
+  complete set as one whose operators 'form an operator basis on the
+  Hilbert space', dimension N^2 for dim H = N.  APPLY IT LITERALLY.
+
+     n   t   w     p   N=dim H        N^2   fibres  span of band  Lambda_max  log2 Lmax
+     8   4   2    97        70       4900       69            69           2     1.0000
+    12   4   2    97       495     245025      469           469           3     1.5850
+    16   4   2    97      1820    3312400     1609          1609           4     2.0000
+    16   6   2    97      8008   64128064     4728          4728           5     2.3219
+    16   8   3    97     12870  165636900    12457         12457           6     2.5850
+
+  D1. THE PROBE IS NEVER A QUORUM, AND THE REASON IS NOT SMALLNESS.
+      The band's measurement operators are the fibre projectors, so they
+      span exactly (number of fibres) dimensions -- and even the LIMIT of
+      making the band complete (Lambda_max = 1, every fibre a singleton)
+      spans only N of the N^2 dimensions a quorum needs, because every
+      band observable is DIAGONAL (R142).  SO INFORMATIONAL COMPLETENESS
+      FAILS BY A FACTOR N NO MATTER HOW LARGE q IS: harith is the
+      completeness question INSIDE the diagonal sector, and the quantum
+      layer's deficit is a separate, larger, and unclosable one.
+  D2. THE COMPLETENESS DEFICIT IS A STRICT RENAMING, so it costs one
+      sentence: log2 Lambda_max is the number of UNTOMOGRAPHABLE BITS
+      per worst fibre, and it is the same number the corpus already
+      carries as the census maximum -- no new run, no new object.
+
+==============================================================================
+F. CONSULT-BACKWARDS: WHICH CONDITIONING?  R118 IS ABOUT A DIFFERENT
+   PARTITION, AND THE NOTE'S SENTENCE NEEDS THE CORRECTION
+==============================================================================
+  R118 banked COLLAPSE = FIBRE CONDITIONING, with the precision that we
+  condition on a SPECTRAL FUNCTIONAL of the whole configuration (the
+  band), NOT on a subsystem.  The note says the Petz inverse is 'the
+  model's conditioning apparatus (R118) run backwards'.  TEST: are the
+  two partitions the same?  FOLD CLASSES vs BAND FIBRES:
+    n=  8 t= 4 w=2 p=97:    19 fold classes vs    69 band fibres; SAME partition: False; fold refines band: False; band refines fold: False; co-classed pairs also co-fibred: 0/192
+    n= 16 t= 4 w=2 p=97:   266 fold classes vs  1609 band fibres; SAME partition: False; fold refines band: False; band refines fold: False; co-classed pairs also co-fibred: 8/9408
+    n= 16 t= 6 w=2 p=97:   784 fold classes vs  4728 band fibres; SAME partition: False; fold refines band: False; band refines fold: False; co-classed pairs also co-fibred: 280/92568
+  SO THE TWO ARE INDEPENDENT PARTITIONS OF THE SAME SET, NEITHER
+  REFINING THE OTHER.  THE CORRECTED SENTENCE: the Petz inverse is the
+  SAME OPERATION as R118's collapse -- conditioning on a coarse-graining
+  -- applied to a DIFFERENT coarse-graining (the fold partition, not the
+  band partition).  Calling it 'R118 run backwards' without that
+  qualifier would merge two partitions the corpus keeps apart.
+
+==============================================================================
+E. THE LAYER-INDEX = TIME COROLLARY, TESTED AS A COMPOSITION
+==============================================================================
+  The standing frame (notes/fold_is_the_dynamics.md) proposes: layers
+  (R142d, banked) + fold-is-the-dynamics (R124's intrinsic leg, time =
+  depth) ==> layer j = time step j.  THE ONE COMPUTATIONAL PREMISE is
+  R142d(ii): each fold step peels EXACTLY one layer.  Re-verified here
+  independently -- after k folds the surviving rows must be exactly
+  {r : v_2(r) >= k}, so a row of layer j survives exactly j steps.
+    v=4: n=  16; surviving set = {v_2 >= k} at every k = 1..4: True; layer sizes [8, 4, 2, 1] sum 15 = n-1 = 15
+    v=5: n=  32; surviving set = {v_2 >= k} at every k = 1..5: True; layer sizes [16, 8, 4, 2, 1] sum 31 = n-1 = 31
+    v=6: n=  64; surviving set = {v_2 >= k} at every k = 1..6: True; layer sizes [32, 16, 8, 4, 2, 1] sum 63 = n-1 = 63
+    v=7: n= 128; surviving set = {v_2 >= k} at every k = 1..7: True; layer sizes [64, 32, 16, 8, 4, 2, 1] sum 127 = n-1 = 127
+  SO THE PEELING SCHEDULE IS EXACT: LAYER j IS DESTROYED AT STEP j+1 AND
+  ITS LIFETIME IS j+1 STEPS.  Given the frame's identification of the
+  fold with THE dynamics, the layer index IS the time index, and the
+  stack is a spacetime diagram rather than a spatial one.  THE FENCE
+  THAT MUST TRAVEL WITH IT: this is a DICTIONARY entry resting on the
+  frame, and the frame's own status (fold = the dynamics) is R124's
+  intrinsic leg -- no metric, no signature, no light cone is claimed,
+  and 'spacetime diagram' names the picture, not a geometry.  ALSO: the
+  binding constraint (R15.3, odd rows) is layer 0 = THE FIRST STEP, so
+  R140's obstruction re-reads as 'the information is gone by step two'.
