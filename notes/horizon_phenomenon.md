@@ -77,6 +77,25 @@ generates. That is the phenomena-over-mechanisms thesis running in
 the profitable direction: not "does GR transport here" but "here is
 the common referent the theories were each partially describing."
 
+## Addendum (user refinement): the two boundaries are two VIEWS of one
+
+User correction to the two-boundary split above: "no return is a
+budget boundary, outsiders can't know, inside the black hole you fall
+into singularity." The unification: the erasure boundary AS SEEN FROM
+OUTSIDE is a budget boundary (the outsider's tomography can never
+include the traced-out register — "can't know" is the outside face of
+no-return); FROM INSIDE, the same boundary is infall — and the
+infall's terminus is banked: **the singularity is the tower bottom
+(R138.1) — fold^v(c) = [weight(c)], "a number, not a configuration."**
+So the crystal's black hole has the full anatomy: horizon = the
+erasure boundary (budget from outside, no-return from inside),
+radiation = the environment register, singularity = the degenerate
+terminal object where configuration-hood itself ends. R148 should
+adjudicate the unification (budget and no-return as the two faces of
+one boundary — outside/inside observer split, R122's conditional
+descriptions) and the singularity naming (tower bottom = the
+in-model singularity: not a divergence but a TYPE degeneration).
+
 ## For R148
 
 (a) Bank the TWO-BOUNDARY distinction (budget vs erasure; only the
