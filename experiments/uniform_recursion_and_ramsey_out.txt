@@ -1,0 +1,166 @@
+
+uniform_recursion_and_ramsey.py
+===============================
+TWO FOLLOW-UPS, AND A RETRACTION.
+
+--------------------------------------------------------------------------------------
+THE RETRACTION.  The recursion banked as THE.LOCAL.RECURSION.INTO.SMALLER.M... reads
+
+    Lambda_max(n,m,w) <= 1 + sum_{i in Allowed} C(m,i) * Lambda_max(n,i,w)
+
+and its inner values were taken from exact census.  BUT WHEN i = m THE RIGHT-HAND SIDE
+CONTAINS THE LEFT-HAND SIDE.  The inequality X <= A + X is vacuous as a derivation: the
+reported numbers are true inequalities, but they were computed by feeding in the ANSWER for
+the i = m term, so they do not DERIVE a bound on an unknown Lambda_max.  Every cell with
+m in Allowed is affected, which includes the whole n = 32, m = 8 working column.
+
+--------------------------------------------------------------------------------------
+THE FIX, AND IT IS BETTER THAN THE ORIGINAL.  Sharpen the inner step instead of weakening
+it.  Fix M_0 in the fibre F and fix T inside M_0 with |T| = i.  Every M in F with
+M_0 \ M = T has the form (M_0 \ T) u S with S inside D := complement(M_0), |S| = i, and
+E_w(S) = E_w(T).  For two such, |M \ M'| = |S \ S'|, and fibre members are pairwise at
+Johnson distance >= w+1, so
+
+    {S} IS A CONSTANT-WEIGHT CODE IN D:  length n-m,  weight i,  min distance w+1.
+
+Hence #{S for fixed T} <= A(n-m, 2(w+1), i), and
+
+    Lambda_max(n,m,w)  <=  1 + sum_{i=w+1}^{min(m, n-m)} C(m,i) * A(n-m, 2(w+1), i).
+
+THE INNER OBJECT NOW LIVES ON A DOMAIN OF SIZE n-m, SO THERE IS NO SELF-REFERENCE AT ALL,
+and A(...) is bounded by the certified Delsarte LP, which depends only on (n-m, i, w).
+THE RESULT IS THEREFORE UNIFORM IN p -- the property the entire chain has lacked, and the
+only route by which any of it could speak to asymptotics.
+
+Two variants are reported: over the FULL relation range (fully uniform in p) and over the
+arithmetic-restricted Allowed set (p-specific but tighter).
+
+--------------------------------------------------------------------------------------
+PART 2 -- THE GENERAL DIAGONAL-TRIANGLE CENSUS AND MULTICOLOUR RAMSEY.
+For each allowed distance i, decide whether three fibre members can sit pairwise at
+distance i.  If the triangle (i,i,i) is forbidden then the colour-i graph on F is
+triangle-free.  If EVERY allowed distance is triangle-free, F is a clique whose edges are
+t-coloured with every class triangle-free, so |F| < R_t(3) -- the multicolour Ramsey number
+for triangles.  Known exactly only for small t: R_1(3) = 3, R_2(3) = 6, R_3(3) = 17, and
+R_4(3) is open (>= 51), so the argument is usable for t <= 3 and is reported as
+inapplicable beyond.
+
+Everything is asserted against exact Lambda_max at the same prime.
+
+BIT-GAIN ON harith: ZERO.
+
+======================================================================================================================
+PART 1  -- the UNIFORM recursion (no self-reference), vs the retracted one
+======================================================================================================================
+   n    m   w  circular?  old (bad)   UNIFORM    +arith  LP arith   BEST ok   truth
+   8    2   1        YES          5         4         4         4         4       4
+   8    3   1         no         13         9         7         7         7       3
+   8    3   2         no          1         2         1         1         1       1
+   8    4   1        YES         31        18        14        14        14       6
+   8    4   2        YES          3         6         2         2         2       2
+   8    4   3        YES          3         2         2         2         2       2
+  16    2   1        YES          9         8         8         8         8       8
+  16    3   1        YES         36        45        45        40        40      11
+  16    3   2        YES          3         5         5         5         5       2
+  16    4   1        YES        137       180       180       140       140      44
+  16    4   2        YES         13        26        26        20        20       4
+  16    4   3        YES          5         4         4         4         4       4
+  16    5   1        YES        472       502       502       364       364      61
+  16    5   2        YES         45        72        72        56        56       4
+  16    5   3         no         21        14        11         7         7       3
+  16    5   4         no          1         3         1         1         1       1
+  16    6   1        YES       1503      1072      1072       728       728     136
+  16    6   2        YES        130       177       177       112       112       5
+  16    6   3         no         61        45        31        16        16       3
+  16    6   4         no          1        14         1         1         1       1
+  16    7   1        YES       4471      1769      1769      1144      1144     144
+  16    7   2        YES        336       296       296       156       156       6
+  16    7   3         no        141       121        71        15        15       3
+  16    7   4         no          1        30         1         1         1       1
+  16    8   1        YES      12495      2222      2222      1430      1430     198
+  16    8   2        YES        813       472       472       150       150       8
+  16    8   3        YES        287       234       142        30        30       6
+  16    8   4        YES          3        94         2         2         2       2
+  32    2   1        YES         17        16        16        16        16      16
+  32    3   1        YES         68       178       178       165       165      19
+  32    3   2         no          1        10         1         1         1       1
+  32    4   1        YES        325      1408      1408      1240      1240     152
+  32    4   2        YES          9       100        64         8         8       8
+  32    4   3        YES          9         8         8         8         8       8
+  32    5   1        YES       1396      8466      8466      7192      7192     285
+  32    5   2        YES         48       673       583        49        49       7
+  32    5   3         no         41        66        31        24        24       7
+  32    5   4         no          1         6         1         1         1       1
+  32    6   1        YES       6067     41009     41009     33562     33562    1456
+  32    6   2        YES        174      3527      3367       248       248      11
+  32    6   3        YES        128       413       221        92        92       7
+  32    6   4         no          1        44         1         1         1       1
+  32    7   1        YES      25932    164293    164293    129456    129456    3433
+  32    7   2        YES        522     15292     15012      1027      1027      17
+  32    7   3        YES        337      2007      1377       378       378       7
+  32    7   4         no          1       218         1         1         1       1
+  32    8   1        YES     107893    555348    555348    420732    420732   11548
+  32    8   2        YES       1457     55804     55356      3596      3596      60
+  32    8   3        YES        841      7944      6432      1271      1271      28
+  32    8   4        YES          5       822        78         4         4       4
+
+  cells 50;  RETRACTED as circular (m in Allowed): 37
+  uniform recursion beats the arithmetic LP at 0 cells (fully p-uniform)
+  arith-restricted version beats it at 0 cells (p-specific)
+  BEST valid bound is exact at 18 of 50
+
+  working column n=32, m=8:
+    w=1: retracted  107893  UNIFORM   555348  +arith   555348  LP  420732  BEST  420732  truth 11548
+    w=2: retracted    1457  UNIFORM    55804  +arith    55356  LP    3596  BEST    3596  truth    60
+    w=3: retracted     841  UNIFORM     7944  +arith     6432  LP    1271  BEST    1271  truth    28
+    w=4: retracted       5  UNIFORM      822  +arith       78  LP       4  BEST       4  truth     4
+
+======================================================================================================================
+PART 2  -- general diagonal-triangle census + multicolour Ramsey
+======================================================================================================================
+  n= 8 m= 2 w=1 allowed=               [2] triangle-free at              []  Ramsey n/a   bound 4 -> 4   truth 4
+  n= 8 m= 3 w=1 allowed=               [2] triangle-free at              []  Ramsey n/a   bound 7 -> 7   truth 3
+  n= 8 m= 4 w=1 allowed=            [2, 4] triangle-free at             [4]  Ramsey n/a   bound 14 -> 14   truth 6
+  n= 8 m= 4 w=2 allowed=               [4] triangle-free at             [4]  Ramsey R_1(3)-1 = 2   bound 2 -> 2   truth 2
+  n= 8 m= 4 w=3 allowed=               [4] triangle-free at             [4]  Ramsey R_1(3)-1 = 2   bound 2 -> 2   truth 2
+  n=16 m= 2 w=1 allowed=               [2] triangle-free at              []  Ramsey n/a   bound 8 -> 8   truth 8
+  n=16 m= 3 w=1 allowed=            [2, 3] triangle-free at              []  Ramsey n/a   bound 40 -> 40   truth 11
+  n=16 m= 3 w=2 allowed=               [3] triangle-free at             [3]  Ramsey R_1(3)-1 = 2   bound 5 -> 2   truth 2
+  n=16 m= 4 w=1 allowed=         [2, 3, 4] triangle-free at              []  Ramsey n/a   bound 140 -> 140   truth 44
+  n=16 m= 4 w=2 allowed=            [3, 4] triangle-free at             [3]  Ramsey n/a   bound 20 -> 20   truth 4
+  n=16 m= 4 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 4 -> 4   truth 4
+  n=16 m= 5 w=1 allowed=      [2, 3, 4, 5] triangle-free at              []  Ramsey n/a   bound 364 -> 364   truth 61
+  n=16 m= 5 w=2 allowed=         [3, 4, 5] triangle-free at          [3, 5]  Ramsey n/a   bound 56 -> 56   truth 4
+  n=16 m= 5 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 7 -> 7   truth 3
+  n=16 m= 6 w=1 allowed=   [2, 3, 4, 5, 6] triangle-free at             [6]  Ramsey n/a   bound 728 -> 728   truth 136
+  n=16 m= 6 w=2 allowed=      [3, 4, 5, 6] triangle-free at       [3, 5, 6]  Ramsey n/a   bound 112 -> 112   truth 5
+  n=16 m= 6 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 16 -> 16   truth 3
+  n=16 m= 7 w=1 allowed=[2, 3, 4, 5, 6, 7] triangle-free at          [6, 7]  Ramsey n/a   bound 1144 -> 1144   truth 144
+  n=16 m= 7 w=2 allowed=   [3, 4, 5, 6, 7] triangle-free at    [3, 5, 6, 7]  Ramsey n/a   bound 156 -> 156   truth 6
+  n=16 m= 7 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 15 -> 15   truth 3
+  n=16 m= 8 w=1 allowed=[2, 3, 4, 5, 6, 7, 8] triangle-free at       [6, 7, 8]  Ramsey n/a   bound 1430 -> 1430   truth 198
+  n=16 m= 8 w=2 allowed=[3, 4, 5, 6, 7, 8] triangle-free at [3, 5, 6, 7, 8]  Ramsey n/a   bound 150 -> 150   truth 8
+  n=16 m= 8 w=3 allowed=            [4, 8] triangle-free at             [8]  Ramsey n/a   bound 30 -> 30   truth 6
+  n=16 m= 8 w=4 allowed=               [8] triangle-free at             [8]  Ramsey R_1(3)-1 = 2   bound 2 -> 2   truth 2
+  n=32 m= 2 w=1 allowed=               [2] triangle-free at              []  Ramsey n/a   bound 16 -> 16   truth 16
+  n=32 m= 3 w=1 allowed=            [2, 3] triangle-free at              []  Ramsey n/a   bound 165 -> 165   truth 19
+  n=32 m= 4 w=1 allowed=         [2, 3, 4] triangle-free at              []  Ramsey n/a   bound 1240 -> 1240   truth 152
+  n=32 m= 4 w=2 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 8 -> 8   truth 8
+  n=32 m= 4 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 8 -> 8   truth 8
+  n=32 m= 5 w=1 allowed=      [2, 3, 4, 5] triangle-free at              []  Ramsey n/a   bound 7192 -> 7192   truth 285
+  n=32 m= 5 w=2 allowed=            [4, 5] triangle-free at              []  Ramsey n/a   bound 49 -> 49   truth 7
+  n=32 m= 5 w=3 allowed=               [4] triangle-free at              []  Ramsey n/a   bound 24 -> 24   truth 7
+  n=32 m= 6 w=1 allowed=   [2, 3, 4, 5, 6] triangle-free at              []  Ramsey n/a   bound 33562 -> 33562   truth 1456
+  n=32 m= 6 w=2 allowed=         [4, 5, 6] triangle-free at              []  Ramsey n/a   bound 248 -> 248   truth 11
+  n=32 m= 6 w=3 allowed=            [4, 6] triangle-free at             [6]  Ramsey n/a   bound 92 -> 92   truth 7
+  n=32 m= 7 w=1 allowed=[2, 3, 4, 5, 6, 7] triangle-free at              []  Ramsey n/a   bound 129456 -> 129456   truth 3433
+  n=32 m= 7 w=2 allowed=      [4, 5, 6, 7] triangle-free at              []  Ramsey n/a   bound 1027 -> 1027   truth 17
+  n=32 m= 7 w=3 allowed=         [4, 6, 7] triangle-free at          [6, 7]  Ramsey n/a   bound 378 -> 378   truth 7
+  n=32 m= 8 w=1 allowed=[2, 3, 4, 5, 6, 7, 8] triangle-free at              []  Ramsey n/a   bound 420732 -> 420732   truth 11548
+  n=32 m= 8 w=2 allowed=   [4, 5, 6, 7, 8] triangle-free at              []  Ramsey n/a   bound 3596 -> 3596   truth 60
+  n=32 m= 8 w=3 allowed=      [4, 6, 7, 8] triangle-free at          [6, 7]  Ramsey n/a   bound 1271 -> 1271   truth 28
+  n=32 m= 8 w=4 allowed=               [8] triangle-free at              []  Ramsey n/a   bound 4 -> 4   truth 4
+
+  cells examined 42;  Ramsey applicable at 4;  improves 1
+
+wrote uniform_recursion_and_ramsey.json
