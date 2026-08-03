@@ -1,0 +1,183 @@
+==============================================================================
+0. CONSULT-BACKWARDS, AND ONE INTERNAL CONSISTENCY CHECK FIRST
+==============================================================================
+  R172 (this window) established that THE FOLD'S PUSHFORWARD HALVES
+  the mode label -- T chi_r = 2 chi_{r/2} -- and that the DOUBLING
+  belongs to the PULLBACK.  This round's brief says the arrow's
+  rendered action is the DOUBLING map.  THE TWO MUST BE RECONCILED
+  BEFORE ANYTHING IS WORDED, or the corpus contradicts itself.
+
+  THE RECONCILIATION, and it is exact: THEY ARE DUAL AND ACT ON
+  DIFFERENT OBJECTS.  On the DOMAIN mu_n the projection to mu_{n/2} is
+  z -> z^2, which DOUBLES THE ANGLE.  On the CHARACTERS the induced
+  pushforward sends chi_r to chi_{r/2}, which HALVES THE LABEL, while
+  the pullback sends chi_m to chi_{2m}.  SO 'THE DOUBLING MAP' NAMES
+  THE DOMAIN MAP AND NOTHING ELSE, and R172's verdict is untouched:
+  the angle doubles, the mode label halves, and no round may quote
+  either sentence for the other object.  CHECKED:
+    n=  8: domain map z -> z^2 in exponent coordinates is r -> 2r (image lands in mu_{n/2} as r mod 4): True
+    n= 16: domain map z -> z^2 in exponent coordinates is r -> 2r (image lands in mu_{n/2} as r mod 8): True
+    n= 32: domain map z -> z^2 in exponent coordinates is r -> 2r (image lands in mu_{n/2} as r mod 16): True
+
+==============================================================================
+A. THE PLACEMENT -- AND THE PRECONDITION TEST THAT CHANGES IT
+==============================================================================
+  A1.  THE PLACEMENT AS BRIEFED.  The doubling map x -> 2x mod 1 on
+  the circle is the textbook maximally chaotic system: distances
+  stretch by 2 per step, it is conjugate to the one-sided Bernoulli
+  shift on binary expansions, Lyapunov exponent ln 2, KS entropy ln 2.
+  (Devaney / Kolmogorov-Sinai / Bernoulli-shift names are
+  OWN-KNOWLEDGE and are fenced as such -- no scan was run.)  The
+  crystal's arrow renders as exactly this map (R129's squaring).
+
+  A2.  BUT THE PRECONDITION TEST FAILS AT EVERY ADMISSIBLE INSTANCE,
+  AND THIS IS THE ROUND'S SHARPEST ITEM.  Chaos -- sensitive
+  dependence sustained forever, a positive Lyapunov exponent as a
+  limit -- REQUIRES AN INFINITE STATE SPACE.  The crystal's domain is
+  mu_n with n = 2^v, FINITE, and z -> z^2 there is eventually
+  CONSTANT.  MEASURED: the orbit of every element under squaring
+  reaches the fixed point 1 in at most v steps, at every size:
+    n=2^2 =    4: max steps for z^(2^k) = 1 over all z:  2  (= v: True)
+    n=2^3 =    8: max steps for z^(2^k) = 1 over all z:  3  (= v: True)
+    n=2^4 =   16: max steps for z^(2^k) = 1 over all z:  4  (= v: True)
+    n=2^5 =   32: max steps for z^(2^k) = 1 over all z:  5  (= v: True)
+    n=2^6 =   64: max steps for z^(2^k) = 1 over all z:  6  (= v: True)
+    n=2^7 =  128: max steps for z^(2^k) = 1 over all z:  7  (= v: True)
+    n=2^8 =  256: max steps for z^(2^k) = 1 over all z:  8  (= v: True)
+    n=2^9 =  512: max steps for z^(2^k) = 1 over all z:  9  (= v: True)
+    n=2^10= 1024: max steps for z^(2^k) = 1 over all z: 10  (= v: True)
+    n=2^11= 2048: max steps for z^(2^k) = 1 over all z: 11  (= v: True)
+    SO AT FINITE v EVERY ORBIT IS ABSORBED BY THE FIXED POINT IN
+    EXACTLY v STEPS.  THERE IS NO CHAOS AT ANY ADMISSIBLE INSTANCE.
+
+  A3.  WHAT IS TRUE INSTEAD IS SHARPER AND IS EXACT: THE STRETCHING IS
+  REAL AND FINITE-HORIZON.  Two points at ultrametric separation
+  v_2(difference) = j are driven apart by exactly one level per step
+  and SATURATE after v - j steps.  Equivalently, in the archimedean
+  rendering the angle difference doubles per step until it wraps.
+  MEASURED (separation level of the pair after k steps):
+    n=2^4: initial separation level 0 -> by step: [0, 1, 2, 3, 4]   (one level per step, then absorbed)
+    n=2^4: initial separation level 1 -> by step: [1, 2, 3, 4, 4]   (one level per step, then absorbed)
+    n=2^4: initial separation level 2 -> by step: [2, 3, 4, 4, 4]   (one level per step, then absorbed)
+    n=2^6: initial separation level 0 -> by step: [0, 1, 2, 3, 4, 5, 6]   (one level per step, then absorbed)
+    n=2^6: initial separation level 1 -> by step: [1, 2, 3, 4, 5, 6, 6]   (one level per step, then absorbed)
+    n=2^6: initial separation level 2 -> by step: [2, 3, 4, 5, 6, 6, 6]   (one level per step, then absorbed)
+    CHAOS IS THEREFORE A LIMIT PHENOMENON IN-MODEL: the stretching is
+    exact, the horizon is v steps, and the textbook statements
+    (positive Lyapunov exponent, mixing, Bernoulli conjugacy) are
+    v = INFINITY statements.  R139's SCOPE-STAMP DISCIPLINE IS THE
+    PRECEDENT and it fires in the MIRROR direction: the corpus's usual
+    stamp reads 'TRUE AT FINITE v; REVERSES OR DISSOLVES AT
+    v = INFINITY', and here the polarity is reversed -- TRUE AT
+    v = INFINITY, ABSENT AT FINITE v.  THE STAMP MUST BE WRITTEN THE
+    OTHER WAY ROUND AND CARRIED WITH EVERY CHAOS SENTENCE.
+
+==============================================================================
+B. THE TWO-FACES SPLIT -- EXACT, AND IT BANKS
+==============================================================================
+  The SAME formula 'multiply by 2' is EXPANDING archimedeanly and
+  CONTRACTING 2-adically.  The 2-adic half is an identity:
+  v_2(2x) = v_2(x) + 1, hence |2x|_2 = |x|_2 / 2, for every x != 0.
+  CHECKED EXHAUSTIVELY:
+    n=2^4 : v_2(2x) = v_2(x) + 1 at all    14 nonzero non-absorbed x: True
+    n=2^6 : v_2(2x) = v_2(x) + 1 at all    62 nonzero non-absorbed x: True
+    n=2^10: v_2(2x) = v_2(x) + 1 at all  1022 nonzero non-absorbed x: True
+  AND THE ARCHIMEDEAN HALF IS THE SAME MAP READ ON THE CIRCLE, where
+  the angle difference doubles until it wraps (section A3).
+  SO: ONE MAP, CHAOTIC ON THE CIRCLE, CONTRACTIVE ON THE TREE --
+  CHAOS IS HOW ULTRAMETRIC DESCENT LOOKS WHEN RENDERED.  This is the
+  banked radial/angular two-places split (R44's two places; R89/R91's
+  archimedean-vs-finite split) APPLIED TO DYNAMICS, and it gives the
+  model an EXPLANATION of chaos rather than an instance of it -- with
+  A2's stamp attached: the explanation is of the RENDERED phenomenon.
+
+==============================================================================
+C. THE RATE IDENTITY -- THREE NAMES ARE ONE FACT, THE FOURTH DIFFERS
+==============================================================================
+  C1.  THE THREE THAT AGREE, AND WHY AGREEING IS CHEAP.  The doubling
+  map's Lyapunov exponent is ln 2 BY CONSTRUCTION (the derivative is
+  2).  Its KS entropy is ln 2 BY THE SAME CONSTRUCTION (one binary
+  digit consumed per step).  R153's banked expansion rate is
+  H = ln 2 per step, derived from THE SAME DOUBLING.  AND THE
+  PER-BRANCH LEDGER PRODUCTION IS ONE BIT PER STEP, again because the
+  shift eats one digit.  THESE ARE NOT FOUR MEASUREMENTS THAT AGREE;
+  THEY ARE ONE STATEMENT -- 'THE MAP DOUBLES' -- IN FOUR VOCABULARIES.
+  R158's PATTERN EXACTLY: derive from one statement, do not observe
+  thrice.  A TAUTOLOGY IS NOT A COINCIDENCE AND SCORES NOTHING.
+
+  C2.  AND THE FOURTH CANDIDATE IS GENUINELY DIFFERENT -- THE BRIEF
+  ASKED FOR THIS CHECK AND IT FAILS.  R157's ledger production is
+  PER CONFIGURATION, not per branch, and equals the erased-register
+  size B, which VARIES.  MEASURED, ledger increments in bits per step
+  (ACCESSIBLE(k) = log2 of the number of distinct level-k objects):
+    n=  8 t= 4: per-step ledger increments [1.8814, 1.926, 2.3219]
+              all equal to 1 bit: False;  range [1.8814, 2.3219]
+    n= 16 t= 4: per-step ledger increments [2.7744, 2.926, 2.8074, 2.3219]
+              all equal to 1 bit: False;  range [2.3219, 2.9260]
+    n= 16 t= 8: per-step ledger increments [3.5393, 3.703, 3.2395, 3.1699]
+              all equal to 1 bit: False;  range [3.1699, 3.7030]
+    SO THE PER-CONFIGURATION ENTROPY PRODUCTION IS NOT ln 2 PER STEP
+    AND IS NOT EVEN CONSTANT ALONG THE FALL.  THE IDENTITY HOLDS ON
+    THE BRANCH READING AND FAILS ON THE CONFIGURATION READING, and
+    the two must never be quoted for each other -- the same two-level
+    fence R162/R167 banked for the moments (census level vs
+    configuration level), here between BRANCH level and CONFIGURATION
+    level.  THE MISALIGNMENT IS THE ITEM'S RESULT.
+
+==============================================================================
+D. THE UNPREDICTABILITY INVENTORY
+==============================================================================
+  D1.  FORWARD IS A FUNCTION, EXACTLY.  R157 banked 'forward is a
+  FUNCTION (the fold is deterministic, branching 1 at every step of
+  every cell)'.  RE-VERIFIED: the fold image is single-valued at
+  every configuration of every cell tested.  SO WITH EXACT DATA
+  NOTHING FORWARD IS UNPREDICTABLE, and classical forward-chaos is
+  NOT a property of the map -- it is a property of an observer with
+  finite precision.  THE COMPOSITION, and it is the item's content:
+  CHAOS IS WHAT A BUDGETED OBSERVER SEES OF A DETERMINISTIC DESCENT
+  (the observer part's quorum deficit + the shift's bit consumption).
+
+  D2.  BACKWARD IS WHERE THE MODEL'S OWN UNPREDICTABILITY LIVES, AND
+  IT IS ALREADY BANKED.  R157: 'the crystal's time has a DETERMINED
+  future and an AMBIGUOUS past'.  The doubling map's TWO PREIMAGES
+  per point is that statement in its simplest costume; the model's
+  general form is 2^B backward branching per step (R152), which is
+  B-dependent and reduces to 2 exactly on the boundary-branch
+  reading.  MEASURED backward branching (preimage counts) under
+  squaring on mu_n -- exactly 2 for every image point:
+    n=2^3: preimage sizes over the image = [2]  (image size 4 = n/2: True)
+    n=2^5: preimage sizes over the image = [2]  (image size 16 = n/2: True)
+    n=2^8: preimage sizes over the image = [2]  (image size 128 = n/2: True)
+    SO THE DOUBLING MAP'S 2-TO-1-NESS IS THE BOUNDARY COSTUME OF THE
+    BANKED 2^B BRANCHING, AND THE TWO MUST NOT BE MERGED: B = 1 is
+    the branch reading, B general is the configuration reading.
+
+  D3.  THE MIXING LEG IS A STITCH AND IS LABELLED ONE.  The doubling
+  map's equidistribution is the dynamical-systems name for what R152
+  banked arithmetically as the whiteness of the sky.  R174 adds the
+  NAME and no content; the counting law applies and the row may not
+  be cited as a result about the sky.
+
+==============================================================================
+E. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R129 the spectral fold is squaring on roots of unity
+    [PRESENT] R161 the degree-2 naming (a stitch on R129)
+    [PRESENT] R172 the fold halves the label; doubling is the pullback
+    [PRESENT] R153 expansion: H = ln 2 per step
+    [PRESENT] R157 forward is a function, branching 1
+    [PRESENT] R157 determined future, ambiguous past
+    [PRESENT] R152 backward branching 2^B per step
+    [PRESENT] R139 the scope-stamp discipline
+    [PRESENT] R158 derive from one statement, do not observe thrice
+    [PRESENT] R91 the finite place has neither order nor angle
+    [PRESENT] R167 the two-level fence (census vs configuration)
+
+  CITE SWEEP: 11/11 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a rendering-level placement with a scope stamp, an
+exact two-faces identity, a tautology correctly labelled and a
+measured misalignment supply no constraint, bound or computation on
+harith.
+==============================================================================

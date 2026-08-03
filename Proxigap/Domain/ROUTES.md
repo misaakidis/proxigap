@@ -37717,3 +37717,112 @@ rung 3 and nothing is from rung 4 on, so the silhouette it shares with `p* = 3·
 different origins, one forced and one chosen.
 
 ---
+
+## R174 (what about chaos?) — **the placement lands and then fails its own precondition test at every admissible instance**: chaos needs an infinite state space, and on `μ_n` the squaring map absorbs **every** orbit into the fixed point in exactly `v` steps — measured at `n = 2^2…2^11`. What is true instead is exact and sharper: the stretching is **one ultrametric level per step with a horizon of `v`**, so chaos is a `v = ∞` phenomenon and R139's scope stamp fires in the **mirror** direction. The two-faces split banks exactly (`v₂(2x) = v₂(x)+1`). And the rate identity is a **tautology correctly labelled** — three names for "the map doubles" — while the fourth candidate, the per-**configuration** ledger production, is measured at `1.88–3.70` bits and is **not** `ln 2` (2026-08-03)
+
+*Adjudicates `notes/chaos.md` ("For R174" is the spec). Verification in `experiments/r174_chaos.py`,
+transcript in `experiments/r174_chaos_out.txt`; **11 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: "chaos" is RENDERING-LEVEL language throughout; no continuous-flow claims; the
+Devaney / Kolmogorov–Sinai / Bernoulli-shift names are OWN-KNOWLEDGE and unscanned; the counting law;
+nothing feeds BIT-GAIN.***
+
+### R174.0 Verdicts
+
+```text
+   ITEM 0  AN INTERNAL CONSISTENCY CHECK IS RUN BEFORE ANYTHING IS WORDED, BECAUSE R172 (two rounds
+   [CORR]   ago) ESTABLISHED THAT THE FOLD'S PUSHFORWARD *HALVES* THE MODE LABEL AND THAT THE
+            DOUBLING BELONGS TO THE PULLBACK.  THE RECONCILIATION IS EXACT AND THE TWO ROUNDS DO NOT
+            CONFLICT: they act on DIFFERENT OBJECTS.  On the DOMAIN mu_n the projection to mu_{n/2}
+            is z -> z^2, which DOUBLES THE ANGLE; on the CHARACTERS the pushforward sends chi_r to
+            chi_{r/2} (HALVES) and the pullback sends chi_m to chi_{2m} (DOUBLES).  SO "THE DOUBLING
+            MAP" NAMES THE DOMAIN MAP AND NOTHING ELSE, and neither sentence may be quoted for the
+            other object.  Verified in exponent coordinates at n = 8, 16, 32
+   ITEM a  THE PLACEMENT IS RIGHT AS FAR AS IT GOES: the arrow's rendered action IS the doubling map
+   [PLACE]  (R129's banked squaring), which is the textbook maximally chaotic system -- stretching by
+            2 per step, conjugate to the one-sided Bernoulli shift on binary expansions, Lyapunov
+            exponent and KS entropy ln 2.  ALL THREE NAMES ARE OWN-KNOWLEDGE, UNSCANNED, AND FENCED
+   ITEM a2 BUT THE PRECONDITION TEST FAILS AT EVERY ADMISSIBLE INSTANCE, AND THIS IS THE ROUND'S
+   [PREC]   SHARPEST ITEM.  CHAOS -- SENSITIVE DEPENDENCE SUSTAINED FOREVER, A POSITIVE LYAPUNOV
+   [KILL]   EXPONENT AS A LIMIT -- REQUIRES AN INFINITE STATE SPACE.  The crystal's domain is mu_n
+            with n = 2^v, FINITE, and z -> z^2 there is EVENTUALLY CONSTANT.  MEASURED at
+            n = 2^2 .. 2^11: the orbit of EVERY element reaches the fixed point 1 in EXACTLY v steps
+            at every size.  THERE IS NO CHAOS AT ANY ADMISSIBLE INSTANCE -- the map is absorbing, not
+            mixing, and "maximally chaotic" is false of the object the corpus actually has
+   ITEM a3 WHAT IS TRUE INSTEAD IS EXACT AND IS BETTER STATED: THE STRETCHING IS REAL AND
+   [EXACT]  FINITE-HORIZON.  Two points at ultrametric separation level j are driven apart by
+   [MAND]   EXACTLY ONE LEVEL PER STEP and saturate after v - j steps -- measured at v = 4 and 6 for
+            j = 0, 1, 2, the separation sequences running [0,1,2,3,4], [1,2,3,4,4], [2,3,4,4,4] and
+            their v = 6 analogues.  SO CHAOS IS A LIMIT PHENOMENON IN-MODEL, AND R139's SCOPE-STAMP
+            DISCIPLINE IS THE PRECEDENT -- FIRING IN THE MIRROR DIRECTION.  The corpus's usual stamp
+            reads "TRUE AT FINITE v; REVERSES OR DISSOLVES AT v = infinity"; HERE THE POLARITY IS
+            REVERSED: TRUE AT v = INFINITY, ABSENT AT FINITE v.  THE REVERSED STAMP IS MANDATORY ON
+            EVERY CHAOS SENTENCE THIS ROUND PRODUCES
+   ITEM b  THE TWO-FACES SPLIT IS EXACT AND BANKS, AND IT IS THE ITEM THAT SURVIVES INTACT.  The same
+   [EXACT]  formula "multiply by 2" is EXPANDING archimedeanly and CONTRACTING 2-adically, the
+            2-adic half being an identity: v_2(2x) = v_2(x) + 1, hence |2x|_2 = |x|_2 / 2.  CHECKED
+            EXHAUSTIVELY at n = 2^4, 2^6, 2^10 over every nonzero non-absorbed x.  ONE MAP, CHAOTIC
+            ON THE CIRCLE AND CONTRACTIVE ON THE TREE: CHAOS IS HOW ULTRAMETRIC DESCENT LOOKS WHEN
+            RENDERED.  This is the banked two-places split (R44; R89/R91's archimedean-vs-finite
+            split) APPLIED TO DYNAMICS, and it gives the model an EXPLANATION of the rendered
+            phenomenon rather than an instance of it -- with item a2's stamp attached, because what
+            is explained is the RENDERING and not the substrate
+   ITEM c  THE RATE IDENTITY IS A TAUTOLOGY, AND LABELLING IT ONE IS THE ADJUDICATION.  The doubling
+   [SUM]    map's Lyapunov exponent is ln 2 BY CONSTRUCTION (the derivative is 2); its KS entropy is
+   [MAND]   ln 2 BY THE SAME CONSTRUCTION (one binary digit per step); R153's banked H = ln 2 per
+            step is DERIVED FROM THE SAME DOUBLING; and the per-BRANCH ledger production is one bit
+            per step because the shift eats one digit.  THESE ARE NOT FOUR MEASUREMENTS THAT AGREE --
+            THEY ARE ONE STATEMENT, "THE MAP DOUBLES", IN FOUR VOCABULARIES.  R158's pattern exactly
+            (derive from one statement, do not observe thrice).  A TAUTOLOGY IS NOT A COINCIDENCE AND
+            SCORES NOTHING
+   ITEM c2 AND THE FOURTH CANDIDATE IS GENUINELY DIFFERENT -- THE BRIEF ASKED FOR THIS CHECK AND IT
+   [MEAS]   FAILS.  R157's ledger production is PER CONFIGURATION, not per branch, and equals the
+   [CORR]   erased-register size B, WHICH VARIES.  MEASURED per-step increments: [1.8814, 1.9260,
+            2.3219] at (8,4); [2.7744, 2.9260, 2.8074, 2.3219] at (16,4); [3.5393, 3.7030, 3.2395,
+            3.1699] at (16,8).  NONE IS 1 BIT AND NONE IS CONSTANT ALONG THE FALL.  SO THE IDENTITY
+            HOLDS ON THE BRANCH READING AND FAILS ON THE CONFIGURATION READING, and the two may never
+            be quoted for each other -- THE SAME TWO-LEVEL FENCE R162/R167 BANKED FOR THE MOMENTS
+            (census level vs configuration level), HERE BETWEEN BRANCH LEVEL AND CONFIGURATION LEVEL.
+            THE MISALIGNMENT IS THE ITEM'S RESULT
+   ITEM d  THE UNPREDICTABILITY INVENTORY BANKS IN THREE LINES.  (d1) FORWARD IS A FUNCTION: R157
+   [SUM]    banked "forward is a FUNCTION (the fold is deterministic, branching 1 at every step of
+            every cell)", so WITH EXACT DATA NOTHING FORWARD IS UNPREDICTABLE and classical
+            forward-chaos is a property of an OBSERVER, not of the map.  THE COMPOSITION: CHAOS IS
+            WHAT A BUDGETED OBSERVER SEES OF A DETERMINISTIC DESCENT -- the observer part's quorum
+            deficit plus the shift's bit consumption.  (d2) BACKWARD IS WHERE THE MODEL'S OWN
+            UNPREDICTABILITY LIVES AND IT IS ALREADY BANKED (R157's determined future / ambiguous
+            past); the doubling map is exactly 2-to-1 -- measured, preimage sizes {2} and image size
+            n/2 at n = 2^3, 2^5, 2^8 -- which is the BOUNDARY costume of R152's 2^B branching, and
+            the two must not be merged (B = 1 is the branch reading).  (d3) MIXING IS A STITCH ON
+            R152's WHITENESS and adds a NAME and no content
+   FENCE   VERBATIM.  "CHAOS" IS RENDERING-LEVEL LANGUAGE THROUGHOUT AND CARRIES THE REVERSED SCOPE
+   [MAND]   STAMP: TRUE AT v = INFINITY, ABSENT AT FINITE v -- no round may say the crystal IS
+            chaotic without it, because at every admissible instance the map is absorbing in v steps.
+            NO CONTINUOUS-FLOW CLAIMS: there is no vector field, no time parameter, no flow -- only
+            the discrete fold.  THE DYNAMICAL-SYSTEMS NAMES (Devaney, Kolmogorov-Sinai, Bernoulli
+            shift, Lyapunov) ARE OWN-KNOWLEDGE AND UNSCANNED and are used as vocabulary only.  THE
+            RATE IDENTITY IS A TAUTOLOGY AND MAY NEVER BE CITED AS A COINCIDENCE OR AS EVIDENCE.
+            THE BRANCH / CONFIGURATION FENCE IS BINDING.  R172's DIRECTION VERDICT IS UNTOUCHED: the
+            angle doubles, the mode label halves.  DICTIONARY; A0 UNTOUCHED.  THE COUNTING LAW: a
+            rendering-level placement with a scope stamp, an exact valuation identity, a tautology
+            correctly labelled and a measured misalignment supply no new constraint, bound or
+            computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The placement is right and then **fails its own precondition test**:
+chaos in the textbook sense needs an infinite state space, and on `μ_n` the squaring map is **absorbing** —
+measured at `n = 2^2…2^11`, every orbit reaches the fixed point in exactly `v` steps — so "the crystal's
+time evolution *is* the canonical chaotic map" is false of the object the corpus actually has, and the
+honest statement is that the stretching is **exact, one ultrametric level per step, with a horizon of `v`**,
+making chaos a `v = ∞` phenomenon that carries R139's scope stamp **written the other way round**. What
+survives intact is the two-faces split, and it is an identity: `v₂(2x) = v₂(x) + 1`, so the same
+"multiply by 2" is expanding archimedeanly and contracting 2-adically — **chaos is how ultrametric
+descent looks when rendered** — which is the banked two-places frame applied to dynamics. And the rate
+identity is adjudicated rather than banked as a discovery: the Lyapunov exponent, the KS entropy, R153's
+`H`, and the per-branch ledger production are **one statement in four vocabularies** (`the map doubles`),
+a tautology and not a coincidence, while the per-**configuration** ledger production — the quantity R157
+actually banked — is measured at `1.88–3.70` bits per step and is **neither `ln 2` nor constant**, so the
+identity holds on the branch reading and fails on the configuration reading, and the two levels are now
+fenced apart exactly as the moments were.
+
+---
