@@ -34755,3 +34755,148 @@ with R139.c's correction quoted verbatim — *finiteness closes routes and suppl
 the source of the difficulty* — and the IR-cutoff causal inversion still declined.
 
 ---
+
+## R152 (the first fold, the big bang, the residual temperature) — **the bang is at the other end, and the centrepiece survives the withdrawn warrant**: the first fold creates nothing, genesis is the unfold read from the tower bottom (**type ascent**, `1 → C(n,t)` objects, branching exactly `2^B` per image), and the arrow the bang lies in the past of is R144's **Petz direction** — one tower, a crunch computed forward and a bang remembered backward. Residual temperature **zero doubly**, the second half a divergent-gap theorem: expected defects, not merely defect density, go to zero at every fixed `T` (2026-08-03)
+
+*Adjudicates `notes/big_bang_cmb_residual.md` ("For R152" is the spec), leaning on the sky instrument's
+committed measurements (`notes/stark_cmb.md`, `experiments/stark_cmb_*_wavelet.csv`) as **descriptive
+support only**. Verification in `experiments/r152_bang_cmb_residual.py`, transcript in
+`experiments/r152_bang_cmb_residual_out.txt` — 16 anchor phrases checked mechanically, all PRESENT.
+**Two corrections from this window were applied to the brief BEFORE the round ran** (items A and E2).
+**Fences verbatim: cosmological language is DICTIONARY throughout — A0 untouched (R53/R54's fences;
+R131's two-selection-principles split stands); no claim about the physical CMB or the actual universe;
+the `1/12` level is per-normalized-cell and unit-dependent, the invariant statements being
+zero-versus-nonzero and scale-flatness; nothing feeds BIT-GAIN.***
+
+### R152.0 Verdicts
+
+```text
+   ITEM A  THE BRIEF'S ARROW SENTENCE LEANS ON A WITHDRAWN WARRANT, AND THE CORRECTION IS APPLIED
+   [CORR]   BEFORE THE ROUND RUNS RATHER THAN NOTED AFTER IT.  The brief writes "the fold's arrow
+            points at the crunch (erasure, INFALL, the tower-bottom singularity)".  R147 checked
+            that noun's warrant -- the claim that R127 banked fold-sink = irreversible infall --
+            and found the strings DO NOT OCCUR IN ROUTES AT ALL; R127 is the hole-in-the-screen
+            round and banks the HOLE-MASS SPECTRUM.  SO THE SENTENCE USED THROUGHOUT THIS ROUND IS:
+            THE FOLD'S ARROW POINTS AT ERASURE AND AT THE TOWER-BOTTOM SINGULARITY.  "Infall" is
+            dropped; the arrow's real sources are R52's past cone and the standing frame, and
+            R147's banked replacement -- "ITS ARROW AND ITS TIME WERE NEVER SEPARATE" -- is the
+            form quoted, with the gravity version explicitly unsayable
+   ITEM A2 AND THE CENTREPIECE SURVIVES THE WITHDRAWAL, WHICH IS WHY THE CORRECTION COSTS NOTHING:
+   [CONF]   ALL FOUR REMAINING LEGS ARE PRESENT IN THE RECORD, checked phrase by phrase -- R138.1
+            ("THE TOWER BOTTOM IS THE WEIGHT, EXACTLY"; "fold^v(c) = [weight(c)]"), R142d ("GROWTH
+            IS UNFOLDING"), R144 ("PETZ = CONDITIONING") and R148's singularity naming ("THE
+            SINGULARITY IS A TOTAL-TYPE OBJECT"; "THE OBJECT STOPS BEING OF THE KIND THAT COULD
+            HAVE STRUCTURE").  THE WORD "INFALL" WAS DOING RHETORICAL AND NOT LOGICAL WORK: the
+            tension the claim states is between ERASURE and CREATION, and both are banked
+   ITEM a  THE BANG-AT-THE-OTHER-END CLAIM BANKS.  "THE FIRST FOLD" IS THE FIRST STEP OF TIME AND
+   [THM]    IT CREATES NOTHING -- it erases, B bits, and its direction terminates at the tower
+            bottom.  THE BIG BANG IS THE SAME BOTTOM READ IN THE UNFOLD DIRECTION: genesis as TYPE
+            ASCENT, from "a number, not a configuration" to a configuration, the exact inverse of
+            the singularity's TYPE DEGENERATION rather than a divergence at either end
+   ITEM a2 GENESIS IS COUNTED, NOT ASSERTED, AND THE COUNT IS EXACT.  (i) THE BRANCHING IS EXACTLY
+   [EXACT]  2^B: the number of preimages of a fold image equals 2^(number of sites of folded value
+            1) at EVERY image of every cell -- True at (8,4), (12,6), (16,4), (16,8) over 19, 141,
+            266 and 1107 images -- and the preimage counts sum to 70, 924, 1820, 12870 = C(n,t)
+            exactly.  SO THE CREATED CONTENT AT EACH STEP IS PRECISELY THE FREE SURFACE DATA,
+            R142d's growth leg, with R89's reals-as-boundary-data as its archimedean rendering.
+            (ii) THE ASCENT'S ENDPOINTS ARE COUNTED: the tower's level sizes top-to-bottom are
+            [70, 19, 5, 1] at (8,4), [1820, 266, 35, 5, 1] at (16,4) and [12870, 1107, 85, 9, 1] at
+            (16,8), THE BOTTOM BEING A SINGLE OBJECT -- the number t -- at every cell.  Folding is
+            deterministic, so upward paths from the bottom are in bijection with configurations and
+            THE TOTAL CREATED INFORMATION IS log2 C(n,t) BITS: 6.13, 10.83, 13.65 at the three
+            cells.  Genesis begins from a one-point set and ends on the full configuration space
+   ITEM a3 THE ARROW TENSION IS STATED AS A RESULT, NOT AS A PROBLEM TO FIX, AND R144 QUANTIFIES
+   [THM]    IT.  The THERMODYNAMIC arrow is the fold run forward -- erasure, B bits per step,
+   [UNIFY]  terminating at the tower bottom: A CRUNCH COMPUTED FORWARD.  The COSMOLOGICAL growth
+            direction is the UNFOLD, its adjoint, and the model already names that direction:
+            R144's EPISTEMIC/PETZ direction, whose retrodiction runs backward up the tower.  SO THE
+            BIG BANG LIES IN THE PAST OF THE EPISTEMIC ARROW: RETRODICTION UNFOLDS, AND THE BANG IS
+            WHERE RETRODICTION TERMINATES.  ONE TOWER, TWO READINGS -- A CRUNCH COMPUTED FORWARD, A
+            BANG REMEMBERED BACKWARD -- and the asymmetry between the readings is not merely named
+            but PRICED, at R144's 2^{-(B-k)} in the retained environment bits.  This is B7's arrow
+            epigram in cosmological clothing and it needs no new object
+   ITEM b  THE INFINITE-SKY TRIPLE BANKS AS THREE R139-STAMPED COROLLARIES, EACH CITING ITS STAMP
+   [ABS]    AND MAKING NO NEW LIMIT CLAIM.  The stamp text is verified present verbatim: "TRUE AT
+            FINITE v; REVERSES OR DISSOLVES AT v = INFINITY".  (i) NO BANG MOMENT AND NO
+            SINGULARITY AT v = INFINITY: the stamped rank leg is "the fold filtration closes at
+            FINITE height v = log2 n", so at infinity the tower no longer closes and the terminal
+            object recedes -- THE GENESIS QUESTION JOINS HAWKING'S ENDPOINT QUESTION as ill-posed
+            there, R138 having made the endpoint degenerate in the limit (zeta_tree(u) = 1
+            IDENTICALLY) and the bang being the same object read backwards.  (ii) NO ACCESSIBLE
+            CRYSTALLINE SKY SIGNATURE: the crystal's ONE sky signature is the low-multipole
+            extinction, defined as "the three coarsest scales", which DO NOT EXIST at v = infinity
+            -- so no finite scale window placed near the boundary carries it.  (iii) THE SKY
+            BECOMES A MEASURE: Haar-uniform on the Cantor boundary with the redshift ladder 2^k
+            unbounded, all structure moving into correlations -- and R139's tree geometry is why
+            this is not a loss of information but a relocation, since IN A TREE "AREA LAW" AND
+            "VOLUME LAW" ARE THE SAME STATEMENT
+   ITEM c  THE RESIDUAL TEMPERATURE IS ZERO DOUBLY, AND THE SECOND HALF IS A THEOREM RATHER THAN A
+   [THM]    MEASUREMENT.  (i) THE FINITE CRYSTAL IS THE BANKED T = 0 PHASE (B = 0, F identically
+   [EXACT]  0), and its coarse multipoles are MEASURED exactly zero -- item d.  (ii) THE
+            DIVERGENT-GAP FREEZE-OUT, VERIFIED AGAINST R150's FD THEOREM AS LANDED: R150 banked
+            B/(n/2) = 1/(e^{x} + 1) with x = (n/2)/T and corrected nothing in the form, so the
+            limit is taken on that expression exactly.  At FIXED T the gap (n/2)/T diverges with n,
+            and BOTH the occupation density AND the expected defect COUNT vanish -- at T = 10 the
+            density runs 3.10e-1, 2.76e-6, 0, 0, 0 and the expected defects 2.48e0, 3.53e-4, 0, 0,
+            0 across n = 16, 256, 2^16, 2^24, 2^32; at T = 1000 the density runs 4.98e-1, 4.68e-1,
+            5.88e-15, 0, 0 and the defects 3.98e0, 5.99e1, 1.93e-10, 0, 0.  THE SECOND COLUMN IS
+            THE STRONGER STATEMENT: a linear prefactor cannot rescue an exponential suppression, so
+            THE INFINITE CRYSTAL HAS ZERO EXPECTED DEFECTS AT EVERY FIXED TEMPERATURE, not merely
+            zero defect density.  THE INFINITE CRYSTAL CANNOT BE WARMED.  AND THE CAUSE IS R150's
+            FLAT QUANTUM: every broken antipodal pair costs the same n/2, so THE GAP IS THE SYSTEM
+            SIZE -- a crystal whose bond quantum is extensive has no warm limit
+   ITEM d  WHITENESS IS ARITHMETIC: THE NAMING BANKS, WITH THE SKY INSTRUMENT AS DESCRIPTIVE
+   [NAME]   SUPPORT AND THE INVARIANTS STATED FIRST.  THE INVARIANT STATEMENTS ARE
+   [EXACT]  ZERO-VERSUS-NONZERO AND SCALE-FLATNESS; the 1/12 level is per-normalized-cell and
+            unit-dependent and is quoted as a LEVEL, never as a temperature.  MEASURED from the
+            committed CSVs: the honest crystal's three coarsest multipoles are EXACTLY 0 at both
+            fields (babybear and goldilocks, [True, True, True]), while the corrupted runs are
+            nonzero (0.0925, 0.1312, 0.2073 and 0.0432, 0.0084, 0.0671) and the condensate coset is
+            nonzero at the 1e-12 and 1e-32 level -- ZERO VERSUS NONZERO, which is unit-free.  At
+            fine scales 1-13 crystal and melt are INDISTINGUISHABLE and FLAT (means 0.0840 vs
+            0.0851 at babybear, 0.0835 vs 0.0804 at goldilocks).  AND THAT FLATNESS IS NOT HEAT: it
+            is the equidistribution of a low-degree polynomial's values over F_p -- the same fact
+            the tomographer measured as uniform marginals -- so THE SKY IS HOT IN VALUES AND COLD
+            IN STRUCTURE, and WHAT LOOKS LIKE LEFTOVER HEAT IS LEFTOVER ARITHMETIC.  R150 already
+            scored the identical point from the other side, marking the melt spectrum's shape a HIT
+            and its thermodynamic CAUSE not tested; this round is the cosmological reading of that
+            same split and adds no new measurement
+   ITEM E2 THE SECOND CORRECTION, APPLIED WHERE THE BRIEF'S SKY DISCUSSION TOUCHES GAUGE LANGUAGE:
+   [CORR]   per R146, CHARACTERS ARE WILSON LINES IN A FIXED GAUGE, ALL AT THE MODULI IDENTITY -- a
+            character evaluation is NOT a Wilson loop, whose value is identically 1 -- and the
+            corpus's ONE nontrivial holonomy class is the SIGMA-ODD FLUX-PI sector on the base
+            ring.  NOTHING IN THE SKY'S MULTIPOLE STRUCTURE IS A HOLONOMY OBSERVABLE and no such
+            reading is claimed here; the multipoles are Haar-detail power on the tree, which is a
+            radial/boundary object, while holonomy lives on the angular face (R151)
+   FENCE   VERBATIM, AND THE FIRST IS THE ONE THAT GOVERNS THE WHOLE ROUND.  COSMOLOGICAL LANGUAGE
+   [MAND]   IS DICTIONARY THROUGHOUT: "big bang", "crunch", "genesis" and "residual temperature"
+            name in-model objects (the tower bottom, the fold's direction, the unfold's branching,
+            the FD occupation) and assert NOTHING about the physical universe.  A0 IS UNTOUCHED --
+            R53/R54's fences stand and R131's two-selection-principles split is not disturbed -- so
+            nothing here connects the instance to our cosmos.  NO CLAIM IS MADE ABOUT THE PHYSICAL
+            CMB.  THE 1/12 LEVEL IS UNIT-DEPENDENT; the invariants are zero-versus-nonzero and
+            scale-flatness.  THE WITHDRAWN "INFALL" WARRANT IS NOT REINTRODUCED.  NOTHING FEEDS
+            BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's centrepiece banks and it banks **without one of its
+nouns**: R147 had already found the "infall" warrant absent from the record, so the arrow sentence is used
+in its corrected form (erasure and the tower-bottom singularity, sourced to R52), and the claim survives
+untouched because all four load-bearing legs — R138.1's tower bottom, R142d's growth-by-unfolding,
+R144's Petz direction and R148's singularity naming — are verified present, "infall" having done
+rhetorical rather than logical work. **Genesis is type ascent and it is counted**: the branching at each
+unfold step is exactly `2^B` (the sites of folded value 1, True at every image of four cells, preimage
+counts summing to `C(n,t)`), and the tower's level sizes run `[70, 19, 5, 1]`, `[1820, 266, 35, 5, 1]`,
+`[12870, 1107, 85, 9, 1]` from a **one-point** bottom, so the created information is exactly `log₂C(n,t)`
+bits — with the arrow tension banked **as a result**: one tower, a crunch computed forward and a bang
+remembered backward, the asymmetry already priced by R144 at `2^{−(B−k)}`. The residual temperature is
+zero twice over, the second time as a **divergent-gap theorem** stronger than the brief asked for — at
+fixed `T` not only the occupation density but the **expected defect count** vanishes (`2.48 → 3.5e−4 → 0`
+at `T = 10`), because R150's flat quantum makes the gap *the system size* — and the whiteness naming banks
+with the invariants stated first: the honest crystal's three coarsest multipoles are **exactly zero** at
+both fields while the corrupted and coset runs are not, the fine scales are flat and indistinguishable
+from the melt, and that flatness is Weil-equidistribution of low-degree values over `𝔽_p`: **leftover
+arithmetic, not leftover heat**.
+
+---
