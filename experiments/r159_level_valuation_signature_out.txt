@@ -1,0 +1,214 @@
+==============================================================================
+A. THE COORDINATE-CHANGE THEOREM -- VERIFIED, THEN CONSULTED BACKWARDS
+==============================================================================
+  THE STATEMENT: sigma_n(c)_{2^l} = sigma_{n/2^l}(fold^l c)_1, i.e. the
+  13 dyadic marker rows of ONE object are ROW 1 of the 13 TOWER LEVELS.
+  THE CARE THE BRIEF FLAGS IS REAL: the fold's VALUES leave {0,1}, since
+  fold(c)(y) = c(y) + c(y + n/2) takes the value 2 on doubly occupied
+  pairs.  B7 is a SYNDROME identity, so the statement is about syndromes
+  of integer-valued vectors and should survive exactly.  VERIFIED over
+  ALL configurations at three cells, all levels, in exact F_p:
+    n=  8 t= 4 p=  17:    210 (configuration, level) checks, mismatches = 0; levels where the folded vector had values outside {0,1}: 124 -- the identity holds anyway
+    n= 16 t= 6 p=  97:  32032 (configuration, level) checks, mismatches = 0; levels where the folded vector had values outside {0,1}: 22232 -- the identity holds anyway
+    n= 16 t= 8 p=  97:  51480 (configuration, level) checks, mismatches = 0; levels where the folded vector had values outside {0,1}: 38354 -- the identity holds anyway
+  SO THE COORDINATE CHANGE IS A THEOREM, AND THE {0,1} CAVEAT IS REAL
+  BUT HARMLESS: the folded objects genuinely leave the configuration
+  type, and the identity is about their SYNDROMES, which is exactly why
+  it survives.
+
+  NOW CONSULT BACKWARDS, WHICH CHANGES WHAT THIS ROUND MAY CLAIM:
+    [PRESENT] the tower factorization, ALREADY BANKED at R36: "sepRes(twistPoly f 2^k) = |sepRes(n/2^k, f)|^{2^k}"
+    [PRESENT] R36's verdict on the raising: "The raising loses nothing"
+    [PRESENT] R36's geometric-mean framing: "spectral geometric mean is below"
+    [PRESENT] sepRes IS the norm: "a norm on `ℤ[ζ_n]`"
+  SO THE MARKER-ROW COORDINATE CHANGE IS THE SYNDROME-SIDE TWIN OF A
+  RESULTANT-SIDE IDENTITY THE CORPUS BANKED AT R36: row 2^k's separation
+  resultant IS the level-k row-1 resultant raised to the 2^k.  AND R36
+  ALREADY DREW THE CONSEQUENCE THIS ROUND WOULD OTHERWISE HAVE TO TEST:
+  BOTH the budget exponent AND the conjugate count divide by 2^k, so the
+  required geometric mean is GM < 2 at every dyadic row IDENTICALLY --
+  'the raising loses nothing.  What degrades is the ESTIMATE, not the
+  REQUIREMENT.'  THE COORDINATE CHANGE IS THEREFORE INFORMATION-NEUTRAL
+  BY A BANKED RESULT, WHICH IS THE COUNTING LAW'S ANSWER BEFORE THE
+  MEASUREMENT: A LENS.
+
+==============================================================================
+B. THE LEVEL-VALUATION MEASURABLE -- BLOCK VS SPORADIC PROFILES
+==============================================================================
+  METHOD, STATED AS THE BRIEF REQUIRES.  The per-level factorization IS
+  banked (R36, above), so the level norms are the corpus's own objects
+  and not an ad-hoc construction: for a colliding pair (M, M') put
+  delta = 1_M - 1_M', and at level l let A_l(x) = sum_y (fold^l delta)_y
+  x^y over Z/(n/2^l).  THE LEVEL NORM IS N_l := Res(Phi_{n/2^l}, A_l) =
+  N_{Q(zeta_{n/2^l})/Q}(A_l(zeta)), COMPUTED EXACTLY IN INTEGER
+  ARITHMETIC as the determinant of multiplication by A_l on
+  Z[x]/(x^{m/2} + 1) (Phi_m = x^{m/2} + 1 for 2-power m).  I computed
+  the per-level row-1 norms DIRECTLY rather than factoring a global
+  resultant; R36's identity says these are the same objects.
+
+  CELL n=16 t=4 q=2 p=97: 6 block pairs, 216 sporadic pairs (banked aggregate fields at n=16,t=4,q=2 are 12 block / 112 sporadic -- classifier agreement: False)
+       BLOCK: distinct profiles 2; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {None: 6}
+        level 1 (m =   8): {None: 6}
+        level 2 (m =   4): {0: 6}
+        level 3 (m =   2): {0: 4, None: 2}
+    SPORADIC: distinct profiles 4; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {1: 216}
+        level 1 (m =   8): {1: 32, None: 184}
+        level 2 (m =   4): {0: 208, None: 8}
+        level 3 (m =   2): {0: 192, None: 24}
+
+  CELL n=16 t=4 q=2 p=193: 6 block pairs, 16 sporadic pairs (banked aggregate fields at n=16,t=4,q=2 are 12 block / 112 sporadic -- classifier agreement: False)
+       BLOCK: distinct profiles 2; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {None: 6}
+        level 1 (m =   8): {None: 6}
+        level 2 (m =   4): {0: 6}
+        level 3 (m =   2): {0: 4, None: 2}
+    SPORADIC: distinct profiles 1; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {1: 16}
+        level 1 (m =   8): {None: 16}
+        level 2 (m =   4): {0: 16}
+        level 3 (m =   2): {None: 16}
+
+  CELL n=16 t=6 q=2 p=97: 168 block pairs, 4520 sporadic pairs (banked aggregate fields at n=16,t=4,q=2 are 12 block / 112 sporadic -- classifier agreement: n/a)
+       BLOCK: distinct profiles 2; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {None: 168}
+        level 1 (m =   8): {None: 168}
+        level 2 (m =   4): {0: 168}
+        level 3 (m =   2): {0: 112, None: 56}
+    SPORADIC: distinct profiles 5; per-level valuation histograms (None = norm is 0):
+        level 0 (m =  16): {1: 4520}
+        level 1 (m =   8): {1: 1568, None: 2952}
+        level 2 (m =   4): {0: 4240, None: 280}
+        level 3 (m =   2): {0: 3600, None: 920}
+
+==============================================================================
+B2. THE CENSUS CROSS-CHECK, AND WHY THE RAW COUNTS DIFFER
+==============================================================================
+  The banked aggregate fields at n=16, t=4, q=2 are 12 block / 112
+  sporadic ORDERED pairs.  Those are counted over the DISJOINT pairs
+  only (MILE.PTE: a collision decomposes as a disjoint PTE pair plus a
+  common part), while the run above classifies ALL colliding pairs.
+  RESTRICTING TO DISJOINT PAIRS REPRODUCES THE CENSUS EXACTLY:
+    n=16 t=4 q=2 p=97: 222 colliding pairs in all (R135 banked 222 at this cell); DISJOINT ones 62 (R135 banked 62)
+      of those, BLOCK 6 unordered = 12 ordered (banked 12); SPORADIC 56 unordered = 112 ordered (banked 112)
+      CENSUS AGREEMENT: True
+
+==============================================================================
+B3. THE CHAR-0 SIDE IS LAM-LEUNG AT 2-POWER ORDER, IN OUR OWN LANGUAGE
+==============================================================================
+  The scan transcribes the char-0 Lam-Leung statement (secondary,
+  search-level): for N = prod p_j^{a_j}, a vanishing sum of k N-th
+  roots forces k = sum a_j p_j.  AT 2-POWER N THE ONLY PRIME IS 2, so
+  every char-0 vanishing sum has EVEN weight and is built from the
+  minimal ones -- ANTIPODAL PAIRS zeta^x + zeta^{x+n/2} = 0.  IN THE
+  CORPUS'S OWN LANGUAGE THAT IS A sigma-INVARIANCE STATEMENT, and it is
+  exactly checkable: an integer vector's row-1 norm vanishes in char 0
+  IFF the vector is sigma-INVARIANT, delta(x) = delta(x + n/2).
+  VERIFIED EXHAUSTIVELY over integer vectors on Z/n:
+    n=  4:     81 integer vectors tested; (row-1 norm = 0) differs from (sigma-invariant) at 0 of them
+    n=  8:   6561 integer vectors tested; (row-1 norm = 0) differs from (sigma-invariant) at 0 of them
+    n= 16:  20000 integer vectors tested; (row-1 norm = 0) differs from (sigma-invariant) at 0 of them
+  SO THE CHAR-0 VACUUM THEOREM'S CLASSICAL HOME IS LAM-LEUNG AT 2-POWER
+  ORDER, AND OUR sigma-INVARIANCE IS ITS ANTIPODAL-PAIR CLAUSE.  R132's
+  Q-vacuum condition is the same statement on differences.  CITED AS
+  SECONDARY (the scan's search-level transcription); the char-0 paper
+  itself was not fetched.
+
+==============================================================================
+B4. THE VERDICT ON THE MEASURABLE, AND WHAT IT PRICES
+==============================================================================
+  THE SEPARATION IS TOTAL AT LEVEL 0 AND IT IS DEFINITIONAL, NOT NEW:
+  block pairs have level-0 norm EXACTLY ZERO (char-0 vanishing, i.e.
+  sigma-invariant delta by B3), while EVERY sporadic pair at every cell
+  measured has level-0 norm NONZERO WITH p-VALUATION EXACTLY 1.  In the
+  scan's vocabulary that is precisely W_p(m) STRICTLY LARGER THAN W(m):
+  the sporadic sector IS the char-p-only weights, measured.  BUT AS A
+  DISCRIMINATOR IT IS THE DEFINITION RESTATED -- 'sporadic' MEANS the
+  vanishing is p-dependent -- so it supplies no lever.
+  AND THE INTERESTING NUMBER IS THE SPREAD, WHICH IS ZERO: the level-0
+  valuation is CONSTANT AT 1 across every sporadic pair at every cell,
+  so there is no per-level valuation profile that discriminates AMONG
+  sporadics.  NO CONCENTRATION SIGNATURE BEYOND THE DEFINITION.
+  THE ONE POSITIVE THE RUN DOES DELIVER IS ABOUT THE DESCENT: after a
+  SINGLE fold, most sporadic differences become char-0 degenerate
+  (level-1 norm exactly 0) -- 184 of 216 at (16,4,2,97), 16 of 16 at
+  (16,4,2,193), 2952 of 4520 at (16,6,2,97).  THE FOLD ABSORBS THE
+  CHAR-p-ONLY WEIGHTS INTO CHAR-0 ONES AT THE FIRST STEP, which is the
+  banked descent kill (R112's K* = 2) and the leak-requirement theorem
+  (R140) seen as a valuation statement: the sporadic information is not
+  spread over the 13 levels for a descent to accumulate -- IT IS ALL AT
+  LEVEL 0, THE ODD ROWS, AND ONE FOLD REMOVES IT.
+  ROUTE-A PRICE, STATED HONESTLY: a valuation-concentration theorem
+  over the 13 levels has nothing to concentrate -- the measurement says
+  the valuation is already concentrated in ONE level, and it is the
+  level the fold destroys first.  THIS IS A NULL FOR THE ROUTE AND A
+  FULL RESULT FOR THE ROUND.  BIT-GAIN 0.
+==============================================================================
+D. THE REGIME CALIBRATION -- WHERE WE SIT IN LAM-LEUNG'S OWN THEOREMS
+==============================================================================
+  THE ADDENDUM'S VERBATIM FORMS ARE THE INPUT.  Theorem 2.6: m = l^a
+  with Phi_m IRREDUCIBLE mod p implies W_p(m) = N p + N l.  Theorem 1.3:
+  with d = (p^k - 1)/m, 'whenever n > d ... W_p(m) contains all integers
+  >= d+1'.  TWO CALIBRATIONS FOLLOW, AND BOTH ARE COMPUTABLE.
+
+  D1. WE ARE AT THE OPPOSITE EXTREME FROM THEOREM 2.6's CLEAN CASE.
+      Admissibility is p = 1 mod n, so Phi_n SPLITS COMPLETELY and the
+      multiplicative order of p mod n is 1, maximally far from the
+      irreducible case where the order is phi(n).  (The order/irreducible
+      equivalence is the orchestrator's GLOSS, marked as such; what is
+      computed here is just the order.)  MEASURED:
+             n            p  ord_n(p)   phi(n)  Thm 2.6 regime?
+            16           97         1        8 NO (needs ord = phi)
+            16          193         1        8 NO (needs ord = phi)
+            32          193         1       16 NO (needs ord = phi)
+       1048576    3*2^408+1         1   524288 NO (needs ord = phi)
+      SO THE ONE CLEAN THEOREM IN THE LITERATURE IS INAPPLICABLE TO
+      EVERY ADMISSIBLE INSTANCE BY CONSTRUCTION -- admissibility is
+      exactly the hypothesis Theorem 2.6 excludes.
+
+  D2. AND THE GENERAL THEOREM'S FLOOR PUTS THE TOY CELLS AND THE PRIZE
+      IN DIFFERENT REGIMES, WHICH IS A SCOPE WARNING WORTH BANKING.
+      Theorem 1.3 is informative only for weights >= d+1 with
+      d = (p-1)/n; our pair weights are 2a <= 2t.  MEASURED:
+             n        t            p    d=(p-1)/n  max weight 2t  above the floor?
+            16        4           97            6              8              True
+            16        4          193           12              8             False
+            16        6           97            6             12              True
+            32        8          193            6             16              True
+       1048576   520192 knife-edge scale       ~2^236        1040384             False
+       1048576   520192           p*       ~2^389        1040384             False
+      SO THE TOY CELLS STRADDLE THEOREM 1.3's FLOOR -- (16,4,97),
+      (16,6,97) and (32,8,193) sit ABOVE it, where the literature
+      ALREADY GUARANTEES solutions, while (16,4,193) sits below --
+      AND THE PRIZE IS ASTRONOMICALLY BELOW IT (weights ~2^20 against a
+      floor ~2^236 at knife-edge scale), where the theorem is VACUOUS.
+      THE CENSUS'S SMALL CELLS AND THE PRIZE
+      ARE THEREFORE IN DIFFERENT REGIMES OF THE LITERATURE'S OWN
+      THEOREM -- a scope warning for any extrapolation from census
+      cells to the knife-edge, and an independent one, since it comes
+      from outside the corpus.
+
+  D3. EXAMPLE 2.2 IS THE LITERATURE'S ONE ADJACENT DATA POINT, and it
+      is adjacent to THIS round's experiment specifically: W_5(2) =
+      {0,2} u [4,inf) but W_5(4) = {0} u [2,inf) -- 2-POWER WEIGHT SETS
+      GENUINELY CHANGE WITH THE EXPONENT.  Our tower levels ARE
+      different 2-power exponents (m = n, n/2, n/4, ...), so the
+      literature's one data point says level-dependence is REAL rather
+      than an artefact -- and item ii3 measured the direction in-model:
+      the char-p-only weights are absorbed into char-0 ones after one
+      fold.  CONTEXT, NOT WARRANT: Example 2.2 is at p = 5, m = 4, and
+      nothing is transported from it.
+
+  D4. THE POSITIONING, WHICH IS WHAT THIS ROUND MAY BANK: THE 13-ROW
+      LEMMA IS A STRUCTURED SPECIAL CASE OF A PROBLEM LAM-LEUNG LEFT
+      WITHOUT A VIABLE CONJECTURE IN 1996 -- sub-d weights at fully
+      split p on 2-power m, the paper's own words being 'we are left
+      with no viable conjecture on the structure of the weight set
+      W_p(m) in characteristic p', with NO 2-power theorem and NO
+      lifting criterion (both CONFIRMED ABSENT).  AND THE CRYSTAL'S
+      EXTRA HYPOTHESES -- the q SIMULTANEOUS rows, the tower, the
+      knife-edge tuning -- ARE THE ONLY LEVERS THE GENERAL PROBLEM
+      LACKS.  THIS IS A WALL-PEDIGREE STATEMENT: it strengthens the
+      honest difficulty account and aims the levers, and it is NOT a
+      route.  The walls stand exactly where they stood.

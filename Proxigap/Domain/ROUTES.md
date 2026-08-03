@@ -35595,3 +35595,194 @@ constant precisely when FRI stops folding**, recorded as a descriptive observati
 implementation's parameter choice and carrying no soundness content.
 
 ---
+
+## R159 (prize track: the marker-row coordinate and the level-valuation signature) — **the coordinate change is a theorem and a LENS, by a banked result rather than by the counting law's default**: R36 already banked the resultant-side twin `sepRes(twistPoly f 2^k) = |sepRes(n/2^k,f)|^{2^k}` and drew the consequence — *"the raising loses nothing"*. The new measurable returns a **null with a positive inside it**: sporadic pairs' level-0 valuation is **constant at 1** (no spread to concentrate), and **one fold absorbs the char-`p`-only weights into char-0 ones** (184/216, 16/16, 2952/4520). And the mod-`p` Lam–Leung **exists as a paper** (2026-08-03)
+
+*Adjudicates `notes/route_from_rate_meter.md` §4, consuming `notes/vanishing_sums_scan.md` (`240d0d0`).
+Verification in `experiments/r159_level_valuation_signature.py`, transcript in
+`experiments/r159_level_valuation_signature_out.txt`. **Fences verbatim: NO ROUTE IS CLAIMED; the walls
+(R111/R124/R126) are cited and not challenged; the counting law gates every phrasing; BIT-GAIN stays
+0.0000.***
+
+### R159.0 Verdicts
+
+```text
+   ITEM i  THE COORDINATE-CHANGE THEOREM VERIFIES, AND THE {0,1} CAVEAT IS REAL BUT HARMLESS.
+   [THM]    sigma_n(c)_{2^l} = sigma_{n/2^l}(fold^l c)_1 -- iterated B7 at r = 1 -- CHECKED over ALL
+   [EXACT]  configurations at (8,4,p=17), (16,6,p=97), (16,8,p=97), every level, in exact F_p: 210,
+            32032 and 51480 (configuration, level) checks with ZERO mismatches.  THE CAVEAT THE
+            BRIEF FLAGS IS GENUINE -- the folded objects leave {0,1} at essentially every level past
+            the first (counted in the transcript) -- AND THE IDENTITY HOLDS ANYWAY, because B7 is a
+            SYNDROME identity about integer-valued vectors and not a statement about configurations.
+            SO THE 13-ROW LEMMA RESTATES IN TOWER FORM: THE STACK IS RIGID IFF ROW 1 VANISHES
+            CORRECTLY AT EVERY LEVEL.  STATEMENT UPGRADE ONLY -- THE LEMMA'S TRUTH IS UNTOUCHED,
+            and this round neither proves nor weakens it
+   ITEM i2 BUT CONSULT-BACKWARDS CHANGES WHAT MAY BE CLAIMED, AND IT IS THE ROUND'S FIRST RESULT:
+   [PREC]   THE CORPUS ALREADY BANKED THE RESULTANT-SIDE TWIN AT R36.  Verified present verbatim:
+            "sepRes(twistPoly f 2^k) = |sepRes(n/2^k, f)|^{2^k}", with sepRes identified as "a norm
+            on Z[zeta_n]".  So row 2^k's separation resultant IS the level-k row-1 resultant raised
+            to the 2^k -- the marker-row coordinate change is the SYNDROME-SIDE TWIN of a banked
+            RESULTANT-SIDE identity.  AND R36 ALREADY DREW THE CONSEQUENCE THIS ROUND WOULD
+            OTHERWISE HAVE HAD TO TEST: both the budget exponent and the conjugate count divide by
+            2^k, so the required geometric mean is unchanged at every dyadic row, and -- quoted --
+            "THE RAISING LOSES NOTHING.  What degrades is the ESTIMATE, not the REQUIREMENT."
+            THEREFORE THE COORDINATE CHANGE IS INFORMATION-NEUTRAL BY A BANKED RESULT, not merely a
+            lens by the counting law's default.  THE COUNTING-LAW VERDICT IS DELIVERED WITH A REASON
+   ITEM ii THE LEVEL-VALUATION MEASURABLE: METHOD FIRST, AS THE BRIEF REQUIRES.  For a colliding
+   [MEAS]   pair put delta = 1_M - 1_M'; at level l the level norm is N_l := Res(Phi_{n/2^l}, A_l) =
+   [EXACT]  N_{Q(zeta_{n/2^l})/Q} of row 1 of fold^l delta, computed EXACTLY in integer arithmetic as
+            the determinant of multiplication on Z[x]/(x^{m/2} + 1).  I COMPUTED THE PER-LEVEL ROW-1
+            NORMS DIRECTLY rather than factoring a global resultant; R36's identity says these are
+            the same objects, which is why the measurable is the corpus's own and not ad hoc.
+            CLASSIFIER: block = delta has a nontrivial period, sporadic = aperiodic.  VALIDATED
+            AGAINST THE BANKED CENSUS at (16,4,2,97): 222 colliding pairs in all (R135 banked 222),
+            62 of them disjoint (R135 banked 62), splitting 12 block and 112 ORDERED (banked 12 and
+            112) -- exact agreement, and the ordered/unordered and disjoint/all distinctions are
+            what reconcile the raw counts
+   ITEM ii2 THE RESULT IS A NULL FOR THE ROUTE, AND IT IS CLEAN.  THE SEPARATION AT LEVEL 0 IS TOTAL
+   [NULL]   AND DEFINITIONAL: block pairs have level-0 norm EXACTLY ZERO while EVERY sporadic pair at
+   [EXACT]  every cell has level-0 norm nonzero with p-VALUATION EXACTLY 1.  In the scan's vocabulary
+            that is W_p(m) STRICTLY LARGER THAN W(m) measured -- the sporadic sector IS the
+            char-p-only weights -- but as a DISCRIMINATOR it is the definition restated, since
+            "sporadic" MEANS the vanishing is p-dependent.  AND THE NUMBER THAT WOULD HAVE MATTERED
+            IS THE SPREAD, WHICH IS ZERO: the level-0 valuation is CONSTANT AT 1 across every
+            sporadic pair at every cell measured, so NO per-level valuation profile discriminates
+            AMONG sporadics.  NO CONCENTRATION SIGNATURE BEYOND THE DEFINITION
+   ITEM ii3 AND THE NULL HAS A POSITIVE INSIDE IT, WHICH IS THE ROUND'S SHARPEST MEASUREMENT: AFTER
+   [EXACT]  A SINGLE FOLD, MOST SPORADIC DIFFERENCES BECOME CHAR-0 DEGENERATE -- level-1 norm exactly
+            0 at 184 of 216 pairs at (16,4,2,97), 16 of 16 at (16,4,2,193), and 2952 of 4520 at
+            (16,6,2,97).  THE FOLD ABSORBS THE CHAR-p-ONLY WEIGHTS INTO CHAR-0 ONES AT THE FIRST
+            STEP.  READ AGAINST THE BANKED WALLS THIS IS R112's DESCENT KILL (K* = 2) AND R140's
+            LEAK-REQUIREMENT THEOREM SEEN AS A VALUATION STATEMENT: the sporadic information is NOT
+            spread over the 13 levels for a descent to accumulate -- IT IS ALL AT LEVEL 0, THE ODD
+            ROWS, AND ONE FOLD REMOVES IT.  ROUTE-A PRICE, STATED PLAINLY: A
+            VALUATION-CONCENTRATION THEOREM OVER THE 13 LEVELS HAS NOTHING TO CONCENTRATE, because
+            the valuation is already concentrated in ONE level and it is the level the fold destroys
+            first.  A null for the route and a full result for the round
+   ITEM iii THE SCAN, CONSUMED, WITH ITS THREE FINDINGS KEPT DISTINCT.  (1) THE MOD-p LAM-LEUNG IS
+   [SRC]    NOT A COINAGE: arXiv:math/9605216, "On vanishing sums of m-th roots of unity in finite
+            fields", BY LAM AND LEUNG THEMSELVES (primary-verified in the scanner's prior-session
+            cache, not a fresh fetch), whose Theorems 1.1/1.3 give the mod-p analogue with the
+            explicit divergence "Contrary to the characteristic 0 case, the set W_p(m) may be
+            larger", and which notes that classifying minimal vanishing sums "is difficult (both in
+            characteristic 0 and in characteristic p)".  SO W_p(m) STRICTLY LARGER THAN W(m) IS THE
+            CLASSICAL NAME OF THE SPORADIC SECTOR'S EXISTENCE, and the missing lemma sits in the
+            REFINEMENT -- which weights, at which p, on 2-power m, uniformly over the levels.  (2)
+            MANN MIS-CITATION PREVENTED: Wikipedia's "Mann's theorem" is Schnirelmann-density (1942),
+            NOT H. B. Mann's 1965 "On linear relations between roots of unity" (Mathematika 12) --
+            cite the paper directly or keep an own-knowledge flag.  (3) WIKIPEDIA IS TOTALLY ABSENT
+            on the topic, and the two facts must stay distinct: ENCYCLOPEDIA-ABSENT is not
+            LITERATURE-ABSENT, and here the literature is genuinely subtle rather than empty --
+            which calibrates the route as "not off-the-shelf" rather than "unstudied".  A CONFIRMED
+            ABSENT ON THE LIFTING CRITERION IS STILL PENDING the scanner's cache-read addendum, and
+            no lifting bound is claimed from the literature in this round
+   ITEM iii2 THE CHAR-0 SIDE IS LAM-LEUNG AT 2-POWER ORDER, AND IT IS OUR OWN sigma-INVARIANCE.  The
+   [NAME]   scan's secondary transcription: for N = prod p_j^{a_j}, a vanishing sum of k N-th roots
+   [EXACT]  forces k = sum a_j p_j; AT 2-POWER N the only prime is 2, so every char-0 vanishing sum
+            has EVEN weight and is built from ANTIPODAL PAIRS.  IN THE CORPUS'S LANGUAGE THAT IS
+            EXACTLY sigma-INVARIANCE, AND IT IS CHECKABLE: an integer vector's row-1 norm vanishes
+            in char 0 IFF delta(x) = delta(x + n/2).  VERIFIED with ZERO discrepancies over all 81
+            and 6561 vectors in {-1,0,1}^n at n = 4, 8 and 20000 sampled at n = 16.  SO THE CHAR-0
+            VACUUM THEOREM'S CLASSICAL HOME IS LAM-LEUNG AT 2-POWER ORDER, and R132's Q-vacuum
+            condition is the same statement on differences.  CITED AS SECONDARY -- the char-0 paper
+            was not fetched and the statement comes from the scan's search-level transcription
+   ITEM iv THE TRIAGE, WITH A COUNTING-LAW VERDICT ON EACH.  (1) THE BAND TOWER: B7 maps band(n,q)
+   [LENS]   into band(n/2, q/2), a 12-level descent chain -- but naive descent is the banked kill
+            (R112, K* = 2) and R140 says why (descent sees only even data while the binding rows are
+            odd).  VERDICT: FAMILY B'S REDUCTION RE-DERIVED, A LENS -- and item ii3 now supplies the
+            valuation-side evidence for exactly that.  (2) DILATED DESCENT: descending the dilated
+            object reorganizes the lemma as 13 layer-steps each needing one layer's environment,
+            which is the flux-ladder picture (R155) and the existing reduction's own decomposition.
+            ADJUDICATED: A RE-COORDINATE, NOT A ROUTE -- and item i2's information-neutrality is the
+            reason, since the dilation is lossless by construction and cannot add what the raising
+            does not lose.  (3) THE CONSERVATION-LAW / DFS-LADDER PHRASING: "harith = the band's
+            accessible ladder equals the vacuum ladder" is vacuum uniqueness restated -- FAMILY B,
+            LENS, one sentence.  (4) THE FPRAS INVERSION remains the falsification lane (P2), not a
+            proof lane, and is untouched here
+   ITEM v  THE ADDENDUM LANDED MID-ROUND AND IT CALIBRATES THE REGIME, WHICH IS THE ROUND'S SECOND
+   [SRC]    RESULT.  THE VERBATIM FORMS ARE THE INPUT, NOT THE GLOSSES.  Theorem 1.1 (char 0, from
+   [EXACT]  [LL]): "For any natural number m with prime factorization p_1^a_1...p_r^a_r, the weight
+            set W(m) is exactly given by N p_1 + ... + N p_r."  Theorem 1.3: with d = (p^k - 1)/m,
+            "whenever n > d, the equation x_1^d + ... + x_n^d = 0 has a 'good' solution in K.  In
+            other words, W_p(m) contains all integers >= d+1."  Theorem 2.6, the ONE clean case:
+            m = l^a with Phi_m IRREDUCIBLE mod p implies W_p(m) = N p + N l.  TWO CALIBRATIONS
+            FOLLOW AND BOTH ARE COMPUTED
+   ITEM v2 CALIBRATION ONE: WE ARE AT THE OPPOSITE EXTREME FROM THEOREM 2.6.  Admissibility is
+   [EXACT]  p = 1 mod n, so the multiplicative order of p mod n is 1 -- MEASURED as 1 at (16,97),
+            (16,193), (32,193) AND at n = 2^20 with p* -- against phi(n) = 8, 8, 16 and 524288.
+            THE ONE CLEAN THEOREM IN THE LITERATURE IS THEREFORE INAPPLICABLE TO EVERY ADMISSIBLE
+            INSTANCE BY CONSTRUCTION: admissibility is exactly the hypothesis it excludes.  (The
+            irreducible-iff-ord-phi(m) equivalence is the ORCHESTRATOR'S GLOSS and is marked as
+            such; what is computed here is only the order.)
+   ITEM v3 CALIBRATION TWO, AND IT IS A SCOPE WARNING WORTH BANKING IN ITS OWN RIGHT: THEOREM 1.3's
+   [PREC]   FLOOR PUTS THE TOY CELLS AND THE PRIZE IN DIFFERENT REGIMES.  With d = (p-1)/n and pair
+   [EXACT]  weights 2a <= 2t, MEASURED: (16,4,97) d = 6 against weight 8 -- ABOVE the floor;
+            (16,6,97) d = 6 against 12 -- ABOVE; (32,8,193) d = 6 against 16 -- ABOVE; (16,4,193)
+            d = 12 against 8 -- BELOW; and at knife-edge scale d ~ 2^236 against weights ~2^20 --
+            ASTRONOMICALLY BELOW, with p* giving d ~ 2^389.  SO THE CENSUS'S SMALL CELLS STRADDLE
+            THE FLOOR WHERE THE LITERATURE ALREADY GUARANTEES SOLUTIONS, WHILE THE PRIZE SITS FAR
+            BELOW IT WHERE THEOREM 1.3 IS VACUOUS -- an INDEPENDENT scope warning against
+            extrapolating from census cells to the knife-edge, independent because it comes from
+            outside the corpus entirely
+   ITEM v4 EXAMPLE 2.2 IS THE LITERATURE'S ONE DATA POINT ADJACENT TO THIS ROUND'S EXPERIMENT, AND
+   [SRC]    IT IS ADJACENT SPECIFICALLY: W_5(2) = {0,2} u [4,inf) but W_5(4) = {0} u [2,inf), so
+            2-POWER WEIGHT SETS GENUINELY CHANGE WITH THE EXPONENT.  Our tower levels ARE different
+            2-power exponents, so the literature's one data point says LEVEL-DEPENDENCE IS REAL
+            rather than an artefact -- and item ii3 measured its direction in-model, the
+            char-p-only weights being absorbed into char-0 ones after one fold.  CONTEXT, NOT
+            WARRANT: Example 2.2 is at p = 5, m = 4 and nothing is transported from it
+   ITEM v5 THE POSITIONING CLAIM, WHICH IS WHAT THIS ROUND BANKS FROM THE LITERATURE SIDE: THE
+   [NAME]   13-ROW LEMMA IS A STRUCTURED SPECIAL CASE OF A PROBLEM LAM-LEUNG LEFT WITHOUT A VIABLE
+            CONJECTURE IN 1996 -- sub-d weights at fully split p on 2-power m -- the paper's own
+            words being "we are left with no viable conjecture on the structure of the weight set
+            W_p(m) in characteristic p", with NO 2-power theorem and NO lifting criterion (both
+            CONFIRMED ABSENT, the latter having only "one narrow reduction mod p technical step",
+            flagged in the scan so it is not mistaken for a hit).  AND THE CRYSTAL'S EXTRA
+            HYPOTHESES -- THE q SIMULTANEOUS ROWS, THE TOWER, THE KNIFE-EDGE TUNING -- ARE THE ONLY
+            LEVERS THE GENERAL PROBLEM LACKS.  THIS IS A WALL-PEDIGREE STATEMENT: it strengthens the
+            honest difficulty account and aims the levers, AND IT IS NOT A ROUTE.  THE PRIZE'S
+            DIFFICULTY NOW HAS A 1996 PEDIGREE, and the walls stand exactly where they stood
+   FENCE   VERBATIM AND LOAD-BEARING.  NO ROUTE IS CLAIMED.  THE WALLS ARE CITED, NOT CHALLENGED:
+   [MAND]   localizing the difficulty at one inequality does not shrink it, and item ii3 is evidence
+            about WHERE the difficulty sits rather than progress against it.  THE COUNTING LAW GATES
+            EVERY PHRASING and all four in item iv are LENSES, with item i's coordinate change a
+            lens FOR A BANKED REASON (R36) rather than by default.  THE LITERATURE IS CITED AT THE
+            LEVEL IT WAS VERIFIED: 9605216 primary-from-cache for the mod-p side, Lam-Leung char-0
+            SECONDARY from the scan, Mann 1965 own-knowledge and NOT the Wikipedia page, the
+            addendum's theorem statements quoted VERBATIM rather than through any gloss, and NO
+            LIFTING CRITERION IS CLAIMED because none exists as a general theorem.  BIT-GAIN 0.0000 -- nothing in this
+            round was offered to the counting law as new, and the measurable returned a null
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The marker-row coordinate change verifies as a theorem — `σ_n(c)_{2^l}
+= σ_{n/2^l}(fold^l c)_1`, zero mismatches over every configuration and level at three cells, with the
+`{0,1}` caveat real (the folded objects leave the configuration type) but harmless (B7 is a *syndrome*
+identity) — and then **consult-backwards decides its status with a reason rather than by default**: R36
+already banked the resultant-side twin `sepRes(twistPoly f 2^k) = |sepRes(n/2^k,f)|^{2^k}` and already
+concluded *"the raising loses nothing — what degrades is the estimate, not the requirement"*, so the new
+coordinate is **information-neutral by a banked result**. The round's experiment — the first new
+measurable aimed at the lemma since the reduction — returns a **null**: the block/sporadic separation at
+level 0 is total but definitional (`W_p(m) ⊋ W(m)` measured, block norms exactly `0`, sporadic valuation
+**constant at 1**), so there is no spread to concentrate and no profile discriminating among sporadics;
+the census cross-check reproduces the banked `222`/`62`/`12`/`112` exactly, so the classifier is the
+corpus's own. Inside the null sits the sharpest measurement: **one fold absorbs the char-`p`-only weights
+into char-0 ones** (184/216, 16/16, 2952/4520 pairs become char-0 degenerate at level 1), which prices
+Route A plainly — *a valuation-concentration theorem over the 13 levels has nothing to concentrate,
+because the valuation is already concentrated in one level and it is the level the fold destroys first* —
+and this is R112's `K* = 2` and R140's leak requirement seen as a valuation statement. The scan is
+consumed with its three findings kept distinct: the mod-`p` Lam–Leung **exists as a paper** (arXiv:math/9605216,
+by Lam and Leung, `W_p(m)` "may be larger"), the Mann mis-citation is prevented (Schnirelmann 1942 ≠
+Mathematika 12, 1965), and Wikipedia's total absence is **not** literature-absence — the char-0 side, at
+2-power order, turns out to be our own `σ`-invariance, verified with zero discrepancies. The addendum then **calibrates the regime**, and
+that is the round's second result: admissibility puts every instance at multiplicative order `1` — the
+**opposite extreme** from Theorem 2.6's irreducible case, whose hypothesis admissibility excludes by
+construction — while Theorem 1.3's floor `d = (p−1)/n` puts the toy cells **straddling** it (three above,
+`(16,4,193)` below) and the prize **astronomically below** (`~2^20` weights against `d ~ 2^236`), an
+independent scope warning against extrapolating from census cells to the knife-edge. So the positioning
+banks as a **wall-pedigree** statement and not a route: **the 13-row lemma is a structured special case of
+a problem Lam–Leung left in 1996 with "no viable conjecture on the structure of the weight set `W_p(m)`",
+no 2-power theorem and no lifting criterion — and the crystal's extra hypotheses (the `q` simultaneous
+rows, the tower, the knife-edge tuning) are the only levers the general problem does not have.**
+
+---
