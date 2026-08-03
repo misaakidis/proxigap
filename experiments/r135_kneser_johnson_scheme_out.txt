@@ -1,0 +1,98 @@
+==============================================================================
+1. IS THE harith PAIR SPACE THE EDGE SET OF K(n,t)?  MEASURED.
+==============================================================================
+  K(n,t): vertices = t-subsets, edges = DISJOINT pairs.  Disjoint means
+  |M \ M'| = t exactly, which is the SINGLE relation i = t (the maximum)
+  of the Johnson scheme J(n,t).  AUDIT-199 established that fibre pairs
+  satisfy |M \ M'| >= w+1, so they occupy relations [w+1, min(t, n-t)].
+  The question is whether they concentrate at i = t.  Exhaustive census:
+
+  n= 16 t=4 w=2 p=  97: Lambda_max=   4, fibre pairs=   222
+      relation histogram i -> count: {3: 160, 4: 62}
+      DISJOINT (i = t, i.e. Kneser edges): 62 of 222 = 27.93%
+  n= 16 t=6 w=2 p=  97: Lambda_max=   5, fibre pairs=  4688
+      relation histogram i -> count: {3: 1920, 4: 1736, 5: 1008, 6: 24}
+      DISJOINT (i = t, i.e. Kneser edges): 24 of 4688 = 0.51%
+  n= 16 t=8 w=3 p=  97: Lambda_max=   6, fibre pairs=   423
+      relation histogram i -> count: {4: 420, 8: 3}
+      DISJOINT (i = t, i.e. Kneser edges): 3 of 423 = 0.71%
+  n= 16 t=8 w=2 p= 193: Lambda_max=   6, fibre pairs=  2391
+      relation histogram i -> count: {4: 1540, 5: 800, 6: 48, 8: 3}
+      DISJOINT (i = t, i.e. Kneser edges): 3 of 2391 = 0.13%
+  n= 12 t=4 w=2 p=  97: Lambda_max=   3, fibre pairs=    39
+      relation histogram i -> count: {3: 36, 4: 3}
+      DISJOINT (i = t, i.e. Kneser edges): 3 of 39 = 7.69%
+
+  VERDICT ON THE NAMING: K(n,t) is the DISJOINTNESS relation of J(n,t),
+  the single EXTREME relation.  The equal-syndrome pair relation is a
+  DIFFERENT subgraph of the same scheme, supported on [w+1, min(t,n-t)],
+  of which i = t is only the top.  'The harith pair space IS the edge set
+  of K(n,t)' is therefore NOT correct as stated.
+
+  WHAT IS CORRECT, and it is the corpus's own object (MILE.PTE /
+  MILE.PTE.RIGID): every colliding pair decomposes UNIQUELY as a DISJOINT
+  PTE pair of size a plus a common part.  THE DISJOINT PTE PAIRS OF SIZE a
+  ARE EXACTLY THE KNESER EDGES OF K(n,a) THAT SURVIVE THE SYNDROME
+  CONDITION -- and a is the SYMMETRIC-DIFFERENCE HALF, not the weight t.
+  So the Kneser family K(n,a), a = w+1 .. floor(n/2), is the right home,
+  and the corpus has been computing inside it since MILE.PTE.CENSUS.
+
+==============================================================================
+2. THE LOVASZ NUMBER AT THE PRIZE
+==============================================================================
+  n = 2^20 = 1048576,  t = 520192,  q = 4096
+  n - 2t     = 8192   and 2q = 8192   equal: True
+  chi(K(n,t)) = n - 2t + 2 = 8194   and 2q + 2 = 8194   equal: True
+  t = n/2 - q : True   (the banked rate-1/2 identity)
+  So chi = 2q + 2 is EXACTLY the banked identity n - 2t = 2q, plus 2.
+  It is an INVARIANT OF THE WHOLE GRAPH -- a function of (n,t) alone,
+  with NO p, NO characters, NO arithmetic.  TOTAL-type by construction.
+
+==============================================================================
+3. THE ONE CANDIDATE LEVERAGE ROUTE, TESTED ON THE AUDITED CELLS
+==============================================================================
+  Lovasz's colouring partitions the t-subsets into chi = n-2m+2 classes,
+  each INTERSECTING (no two disjoint sets share a colour).  A fibre of
+  size L meets some class in >= L/chi members, and that sub-family is a
+  constant-weight code with the extra constraint a_m = 0 (no disjoint
+  pairs).  Hence   Lambda_max <= chi(K(n,m)) * A(n, 2(w+1), m ; a_m = 0).
+  DOES IT EVER BEAT PLAIN DELSARTE?  Re-run the LP with a_imax pinned to 0
+  where imax = m (the disjointness relation), and compare.
+
+     n   m   w   chi     plain LP     LP|a_m=0     chi * that   truth
+     8   2   1     6            4            1              6       4
+     8   3   1     4        9.333            7             28       3
+     8   3   2     4        2.667            1              4       1
+     8   4   1     2           14         10.5             21       6
+     8   4   2     2            3            3              6       2
+     8   4   3     2            2            1              2       2
+    32   6   3    22          248        58.35           1284      13
+    32   6   4    22        33.07           31            682       2
+    32   7   1    20    1.295e+05    3.283e+04      6.567e+05   34752
+    32   7   2    20         9589         2826      5.651e+04     400
+    32   7   3    20         1027        420.3           8405      15
+    32   7   4    20        141.7        41.92          838.3       3
+    32   8   1    18    4.207e+05    1.195e+05      2.151e+06  108508
+    32   8   2    18    3.236e+04    1.058e+04      1.904e+05    1260
+    32   8   3    18         3596         1192      2.146e+04      44
+    32   8   4    18        442.9          217           3906       4
+
+  cells tested (2m <= n): 50
+  cells where the KNESER-COLOURING bound beats plain Delsarte: 0
+  ratio (Kneser bound / plain Delsarte): min 1.00, median 3.92, max 20.63
+  => THE COLOURING COSTS A FACTOR chi AND BUYS ONE RELATION.  At the
+     prize that trade is chi = 8194 against forbidding relation t alone,
+     out of t - w relations.  THE NAMING HAS NO LEVERAGE.
+
+==============================================================================
+4. THE FOLD IS THE MAP BETWEEN THE TWO SCHEMES
+==============================================================================
+  R132: the Q-vacuum is the sigma-INVARIANT t-subsets, counted C(n/2,t/2).
+  R124: the vacuum manifold's connectivity under pair swaps is the JOHNSON
+  GRAPH J(n/2, t/2).  CLAIM: those are the same statement, because the
+  FOLD restricted to the vacuum is a BIJECTION onto the (t/2)-subsets of
+  Z/(n/2) -- i.e. onto the VERTEX SET of J(n/2, t/2).  Verified:
+    n=  8 t=  4: |Q-vacuum| =     6 = C(4,2) =     6   fold image = ALL (2)-subsets of Z/4: True  (injective: True)
+    n= 16 t=  8: |Q-vacuum| =    70 = C(8,4) =    70   fold image = ALL (4)-subsets of Z/8: True  (injective: True)
+    n= 16 t=  6: |Q-vacuum| =    56 = C(8,3) =    56   fold image = ALL (3)-subsets of Z/8: True  (injective: True)
+    n= 16 t=  4: |Q-vacuum| =    28 = C(8,2) =    28   fold image = ALL (2)-subsets of Z/8: True  (injective: True)
