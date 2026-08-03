@@ -8469,3 +8469,108 @@ sections above and in pre-R140 ROUTES/PREDICTIONS entries should be
 read with this correction; per append-only discipline the originals
 stand with the error visible. Authority: ROUTES §R140's correction
 block + the amended claim note.
+
+---
+
+## THE ODD SECTOR IS THE PROGRAM (orchestrator capstone, 2026-08-03)
+
+Orchestrator synthesis from full-window context (R134–R175). Prior
+capstones from this seat were killed or heavily corrected on audit
+(the compression budget died at its own citation; the capacity
+ledger's figures were all wrong) — this one is written expecting the
+same treatment, with its kill-tests attached. R176 audits it.
+
+### 1. The collapse-count: one structure, told ~sixteen times
+
+Nearly everything banked this window is a face of ONE structure: an
+order-2 involution, its even/odd split, and the arrow consuming the
+odd half. The instances, with homes:
+antipodal pairs/bonds (the matching; Q = (n/2)B); the σ-sectors
+(R104); the fold's kernel {±1} (R129/R161); the spectral even/odd
+split (B7 — fold keeps even rows); the binding constraint ON the odd
+rows (R15.3; the 13-row lemma's home); the flux-π sector = the odd
+level (R146/R155); the Legendre costume (R165, conditional); the
+quadratic conjugation's trace/anti-trace (577/408 — R173 pending);
+Euler's identity as the antipode rendered (R163b); the filter (odd
+modes annihilated — R161); the matter/antimatter refusal (100%
+odd-annihilation deletes the puzzle — R168); the GW re-attachment
+candidate (the radiated register IS the consumed odd content —
+R172 pending); the freeze (the crossing datum = the erased odd
+bit — R169); memory (Petz reconstructs the erased half at 2^{−B} —
+R144); the level-valuation null (sporadic valuation constant 1 AT
+LEVEL 0 — the odd level — R159); the 2048 nontrivial-flux band rows
+at the prize (R155).
+
+### 2. The convergence claim (the capstone's content)
+
+The interpretation track and the prize track converge on the same
+grading: **the arrow consumes the odd sector; the register carries
+it; memory reconstructs it lossily; the flux labels it; and the one
+missing lemma is a statement about it.** In one sentence: **the
+program's every thread — prize, physics, instruments — is a face of
+the single question "what is the structure of the σ-odd half, and
+what can it hide?"** harith's sporadics are odd-sector accidents in
+the precise measured sense of R159 (the char-p-only excess lives at
+level 0 and nowhere else); the prize asks whether the odd sector can
+hide anything the even sector does not force. COUNTING-LAW STATUS:
+this is a LENS on family B — its value is compression (forty rounds
+into one object), not new constraint. BIT-GAIN 0.
+
+### 3. The odd-sector dossier (what is actually known about the one
+###    object, gathered)
+
+The object: the σ-odd subspace (odd-index rows/modes) with its AGL
+action, per-level structure, and valuation profile. Banked facts:
+(i) it is what the fold annihilates — one flux class per step, layer
+0 first (R140/R155/R161); (ii) it carries R15.3 — the binding
+constraint is odd-row, and fold-only verification is blind to it
+(R140); (iii) its erasure is Landauer-priced at B bits/step and its
+reconstruction fidelity is exactly 2^{−B} (R142/R144); (iv) at the
+prize, 2048 band rows are nontrivial-flux (R155); (v) the sporadic
+sector's valuation lives entirely at its level-0 face, constant 1,
+zero spread (R159); (vi) it is the model's one nontrivial holonomy
+sector (R146); (vii) its particle reading is FORBIDDEN (R105 σ-even
+zone edge; R168's kill); (viii) the char-0 statement about it is
+maximally rigid (antipodal pairs only — the vacuum theorem/
+Lam–Leung), and the char-p excess is exactly the 1996 open zone.
+What is NOT known: any structure theorem for the odd sector's
+band-dark content beyond level 0 — which IS the missing lemma,
+restated.
+
+### 4. The process finding (from the orchestrator's own record)
+
+My briefs' error taxonomy this window, honest counts from the
+reports: phantom warrants (≥4: R127-infall, R105-doubler, the Wilson
+loop, the Moment.lean cite), polarity inversions (≥1: the Higgs
+amplitude mode), over-strong quantifiers (≥3: spin-immunity, the
+eternal freeze, abelian-everywhere), mints-as-stitches (≥1: the
+quantized phases), part errors (≥2: Ising-not-gauge, powder-as-
+decoherence). Pattern: the errors were almost never in the NEW
+composition — they were in the INTERFACE WITH THE PAST. And every
+one was caught: **the orchestration itself runs as an
+error-correcting code — a high-rate noisy generator (this seat)
+against a decoder (consult-backwards) — and the window's zero known
+undetected errors says the pair operated inside its correction
+capacity.** The process lesson, stated as the coding theory the
+program studies: keep the generation rate high and the decoder
+independent; do not "fix" the generator into silence — the corrected
+error is the mechanism, not the failure. (Methods row; the analogy
+is a description of workflow, not a claim about the mathematics.)
+
+### 5. Kill-tests for R176
+
+(a) TAUTOLOGY TEST: every ℤ/2-graded object trivially localizes its
+non-invariant content in the odd part — does §2 say more than that?
+The content must be the CONVERGENCE (that independently-motivated
+threads all landed on the same grading without being steered) plus
+the DOSSIER's non-trivial intersections (e.g. (v): nothing forced
+the sporadic valuation to sit at level 0 with zero spread). Price
+the steering honestly: how many of the sixteen instances were
+seeded by user prompts already carrying parity language? (b) CITE
+SWEEP: every dossier fact verbatim-verified (the R151/R167
+mechanical-sweep pattern). (c) PREDICTION TEST: does the lens say
+anything checkable about the NEXT thread — e.g., that any future
+liability re-attachment (the observed Higgs?) must route through
+the odd sector to compose? State one such expectation before the
+fact. (d) The process finding banks as a METHODS row or not at all
+— it must not be quotable as physics.
