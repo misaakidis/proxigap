@@ -36123,3 +36123,191 @@ precaution. The fourth name banks as a lens with the counting law explicit and t
 cited, BIT-GAIN 0.
 
 ---
+
+### R162 CORRECTION BLOCK (appended by R163, 2026-08-03) — the Lean inventory in R162(c2) is **wrong**, and correcting it **strengthens** the fence
+
+*Append-only: R162's entry stands as written; this block corrects one factual statement inside it and is
+the row future rounds must read with it.*
+
+```text
+   WRONG    R162 item (c2) states: "the repository has EXACTLY ONE matching file, Proxigap/Moments.lean".
+   [CORR]   THAT IS FALSE AND THE ERROR WAS MINE.  Two search mistakes compounded:
+            os.listdir("Proxigap") is NON-RECURSIVE, and my `find . -iname "*moment*" | head -10` was
+            truncated by ten notes/*.md matches before it reached a single Lean file.  THE ACTUAL
+            INVENTORY IS FIVE FILES: Proxigap/Domain/Moment.lean, Proxigap/Domain/QuantizedMoment.lean,
+            Proxigap/Domain/FirstMoment.lean, Proxigap/Domain/AngularMomentum.lean, and
+            Proxigap/Moments.lean
+   RIGHT    AND READING THEIR DECLARATIONS STRENGTHENS R162's FENCE RATHER THAN WEAKENING IT.
+   [EXACT]  Moment.lean: sum_fibreCard_mul_char_neg, census_norm_sq, lambdaMax_sq_mul_le,
+            card_large_values_mul_sq_le, norm_Ea_le, fibreCard_le_one -- SECOND MOMENTS OF THE
+            FIBRE-CARDINALITY DISTRIBUTION, a Parseval over the syndrome space.  QuantizedMoment.lean:
+            agreeQ_eq_card_agreementSet, interQ_eq_card_inter, sum_covMult_sq_eq_sum_interQ,
+            card_le_of_overlap_le, QuantizedOverlap -- AGREEMENT AND OVERLAP COUNTS.
+            FirstMoment.lean: support, card_weight_eq, card_weight_le_ballVol, listSize_eq_card_filter
+            -- FIRST-MOMENT COUNTING OVER CODEWORDS.  Proxigap/Moments.lean: listCount, ballVol,
+            paley_zygmund -- PALEY-ZYGMUND ON THE COUNT.  SO ALL FOUR "MOMENT"-NAMED COUNTING FILES
+            SIT AT THE ENSEMBLE/COUNTING LEVEL, and NONE of them is the configuration-level moment
+            sequence
+   AND      THE FIFTH FILE ADDS A FIFTH SENSE RATHER THAN CLOSING THE GAP: AngularMomentum.lean
+   [PREC]   (foldT_monomial_even/odd) is #103's ROTATION NUMBER -- the fold's action on monomials,
+            which R161 showed is conserved only CONDITIONALLY -- and that is angular momentum, neither
+            a moment sequence nor a moment map.  THE CONFIGURATION MOMENT -- the syndrome, the power
+            sums of the lit points -- STILL HAS NO FILE NAMED "moment" AT ALL: it lives under the
+            power-sum machinery (psum / Ew, in Basic/CodeCrystal/Crystal and the rigidity files)
+   NET      R162's FENCE SURVIVES AND SHARPENS.  Its wrong sentence was "exactly one matching file";
+   [KEEP]   its right sentence is FIVE FILES CARRY THE WORD "MOMENT", FOUR OF THEM ARE THE ENSEMBLE /
+            COUNTING LEVEL, ONE IS ANGULAR MOMENTUM, AND NONE IS THE SYNDROME.  The two-level hazard
+            R162 named is therefore worse than it stated, not better.  AND THE CITE CONSEQUENCE IS
+            EXPLICIT: R162's fourth-name claim, and any future configuration-level moment claim, must
+            cite THE POWER-SUM MACHINERY and NEVER any *Moment*.lean
+   HYGIENE  THE SEARCH LESSON, RECORDED BECAUSE IT WILL RECUR: a non-recursive listdir and a
+   [FLAG]   head-truncated find are the same failure mode -- an ABSENCE claim inferred from a
+            truncated search.  Absence claims about the repository must come from a recursive glob
+            with no head, and this round used
+            glob("Proxigap/**/*[Mm]oment*.lean", recursive=True) for exactly that reason
+```
+
+---
+
+## R163 (constants, Euler's bridge, the moments trio, Ω) — **R54's table adds a fourth case the brief's trichotomy misses**: `c`, `G` and `ħ` are banked as **units conventions**, neither derived nor refused, and the mass **ladder** is derived while its calibration is not. Euler's identity banks as a **stitch**: the antipode, the fold's kernel, the flux-π half-turn and `e^{iπ} = −1` are **one group element in four costumes**, verified. The moment-map question is a **pun**, with a now-**four-way** disambiguation. And the Friedmann decomposition computes **pure de Sitter**, separating two budgets ΛCDM mixes (2026-08-03)
+
+*Adjudicates `notes/constants_euler_moments_omega.md` ("For R163" is the spec) including the user's
+mid-round Friedmann addendum. Verification in `experiments/r163_constants_euler_moments_omega.py`,
+transcript in `experiments/r163_constants_euler_moments_omega_out.txt`; all cites checked mechanically,
+ALL PRESENT. **Fences verbatim: dictionary for all cosmology; A0 untouched; the counting law on the
+moment namings; nothing feeds BIT-GAIN.***
+
+### R163.0 Verdicts
+
+```text
+   ITEM a  THE CONSTANTS INVENTORY: R54 CONSULTED FIRST, AND ITS TABLE ADDS A CASE THE BRIEF'S
+   [CORR]   TRICHOTOMY MISSES.  Quoted from the validation table: "speed of light c ... UNITS
+   [EXACT]  CONVENTION"; "Planck constant hbar = 2 pi/n ... STANDS as a dictionary entry"; "Newton
+            constant G ... STANDS as deflation"; "temperature T = 1/log p ... STANDS, banked"; the
+            "alpha is not fundamental" verdict STANDS; and "particle mass ladder ... STANDS and
+            STRENGTHENED".  SO THERE IS A FOURTH CASE -- CONSTANTS FIXED BY CONVENTION -- and folding
+            c, G and hbar into "refused" would contradict three banked rows.  A SECOND, SMALLER
+            CORRECTION: the MASS LADDER is DERIVED (R50.3's m_l = gcd(r,n) = 2^l); what is absent is
+            MASSES IN EXTERNAL UNITS.  The ladder is derived, its calibration is not
+   ITEM a2 THE CORRECTED INVENTORY, FOUR CASES, EXHAUSTIVE AGAINST R54's TABLE.  (1) DERIVED, counts
+   [SUM]    and exchange rates: ln 2; the rate meter s = log2(1/rate); the flat quantum n/2 and the
+            two-bond cost n; 39 = 2v-1; the fidelities 2^{-B}; sqrt2 = zeta_8 + zeta_8^{-1} and the
+            mu_8 family; the quantized canonical phases; the vacuum triple; T = 1/log p; the mass
+            ladder; the mod-8 anomaly.  (2) PRICED, renderings/class 3: pi, the removable e,
+            sqrt(pi) and the 16 sqrt(pi) sliver, zeta(2).  (3) FIXED BY CONVENTION: c, G (4G = 1),
+            hbar = 2 pi/n -- BANKED ROWS, NOT REFUSALS.  (4) ABSENT ON PRINCIPLE, couplings proper:
+            alpha, and any mass in EXTERNAL units.  ONE SENTENCE: THE CRYSTAL DERIVES EVERY CONSTANT
+            THAT IS A COUNT OR AN EXCHANGE RATE, PRICES EVERY CONSTANT THAT IS A RENDERING, FIXES BY
+            CONVENTION EVERY CONSTANT THAT IS A UNIT, AND REFUSES EVERY CONSTANT THAT IS A COUPLING
+   ITEM b  THE EULER BRIDGE BANKS AS A STITCH, WITH THE ANTIPODE CHAIN VERIFIED BEFORE WORDING.  The
+   [NAME]   chain: the antipode sigma (x -> x + n/2) is z -> -z on the rendered circle; the fold's
+   [EXACT]  kernel is {1, -1} (R129, banked); the flux character is Phi(r) = (-1)^r (R146's corrected
+            sector); and -1 = e^{i pi}.  CHECKED at n = 8, 16, 32: zeta^{n/2} = -1 to 4.4e-16,
+            e^{i pi} = -1 to 1.2e-16, and Phi(r) = (-1)^r = zeta^{r n/2} at EVERY r.  SO THE
+            ANTIPODE, THE FOLD'S KERNEL, THE FLUX-PI HALF-TURN AND EULER'S MINUS ONE ARE ONE GROUP
+            ELEMENT IN FOUR COSTUMES.  THE CLAIM: EULER'S IDENTITY IS THE RENDERED NAME OF THE
+            ANTIPODE -- e^{i pi} = -1 equates the RADIAL exponential with the ANGULAR half-turn, so
+            it is the exchange rate between the crystal's two faces, and every radial/angular
+            constant exchange passes through sigma.  R129's TWO-e FENCE TRAVELS VERBATIM: the nats e
+            is removable, Stirling's is not, they must never be merged, and "base e" here is the
+            REMOVABLE rendering-side e -- nothing says the crystal contains e.  ADDS NO OBJECT
+   ITEM c  THE MOMENTS TRIO.  (c1) PLACEMENT: the Delsarte/LP bound ledger's classical home is the
+   [LENS]   TRUNCATED MOMENT PROBLEM, whose trigonometric face is Toeplitz/Caratheodory positivity --
+            the corpus's character-PSD material and the audited Delsarte chain.  PLACEMENT ONLY, the
+            names staying OWN-KNOWLEDGE and UNSCANNED.  (c2) STITCH: Prony/Berlekamp-Massey recovers
+            a t-atomic measure from 2w moments -- the truncated moment problem's CONSTRUCTIVE face,
+            the banked decoder contact.  Both follow R162's fourth name and add no object
+   ITEM c3 THE MOMENT-MAP QUESTION IS A PUN, AND THE CITE FAILED FIRST -- SEE THE R162 CORRECTION
+   [KILL]   BLOCK ABOVE, WHICH THIS ROUND WROTE.  With the inventory corrected, the substantive
+   [PREC]   verdict is unchanged and is a TYPE verdict: a MOMENT MAP goes from a symplectic manifold
+            to the DUAL OF A LIE ALGEBRA, equivariantly, with reduced level sets; THE SYNDROME is a
+            SEQUENCE OF POWER SUMS of an atomic measure -- moments OF A MEASURE, not a moment MAP.
+            Different objects, different types, no map exhibited anywhere in the corpus.  AND THE
+            LEAN INVENTORY CONFIRMS RATHER THAN CARRIES THE DIAGNOSIS: QuantizedMoment.lean, the file
+            whose NAME most suggests the symplectic reading, contains OVERLAP COUNTS.  VERDICT: PUN,
+            WITH A DISAMBIGUATION FENCE OF THE R157 "PERCEIVE" KIND, NOW FOUR-WAY -- "MOMENT" IN THE
+            CORPUS MEANS (i) A POWER SUM OF THE CONFIGURATION'S SPECTRAL MEASURE, THE SYNDROME, whose
+            home is the power-sum machinery and NO *Moment*.lean; (ii) AN ENSEMBLE/COUNTING MOMENT --
+            Moment.lean, QuantizedMoment.lean, FirstMoment.lean, Moments.lean, ALL FOUR; (iii) A
+            SYMPLECTIC MOMENT MAP -- R67's material, with no Lean home; or (iv) ANGULAR MOMENTUM --
+            AngularMomentum.lean, #103's rotation number, conserved only conditionally per R161.
+            FOUR OBJECTS, ONE WORD, NO TWO SUBSTITUTABLE.  WHAT WOULD MAKE IT A THEOREM, RECORDED SO
+            THE QUESTION IS NOT REOPENED CASUALLY: an exhibited equivariant map from the
+            configuration space to a Lie coalgebra whose components ARE the syndrome rows.  R106's
+            orbits are on N-hat and R143 already re-scoped that action; nothing supplies the map
+   ITEM d  THE FOUR OMEGAS MEET AT ONE POINT, AND THE MEETING IS A DESCRIPTION RATHER THAN AN
+   [SUM]    ARGUMENT.  The capacity ratio is 1 at the knife-edge by construction (R162), and R149
+            measured that the TRUE count crashes to 0 there while the annealed count is still four to
+            five figures.  SO Omega_density = 1 IS WHERE Omega_count CONDENSES: THE FLATNESS TUNING
+            AND THE CONDENSATION PHENOMENON ARE ONE POINT SEEN FROM COSMOLOGY AND FROM COUNTING.  AND
+            THE PRICE IS INHERITED FROM R162: the flatness reading is a FIT OR A TAUTOLOGY, never
+            evidence, so this locates one point and argues nothing.  R149's own fences travel:
+            condensation is confirmed at MEASURED scales only, the zero is not absorbing at n = 16,
+            and no rate-function language is licensed.  A0's hinge is cited AS THE HINGE
+   ITEM d2 THE CHAITIN CONTRAST ROW EXISTS TO PREVENT A CONFLATION.  Chaitin's Omega is
+   [PREC]   UNCOMPUTABLE; harith is DECIDABLE -- banked as provable in Robinson Q, a finite check --
+            but COMPRESSION-HARD, the deficit being the banked ~10^6 orders against R111's 39-bit
+            symmetry ceiling.  SO THE MODEL'S DIFFICULTY IS CHAITIN-SHAPED (INCOMPRESSIBILITY)
+            WITHOUT BEING CHAITIN-TYPED (UNCOMPUTABILITY), and the two must never be merged
+   ITEM e  THE FRIEDMANN DECOMPOSITION (user's mid-round addendum) COMPUTES, AND THE COMPUTATION IS
+   [EXACT]  FORCED RATHER THAN FITTED.  The budget H^2/H_0^2 = Omega_R a^{-4} + Omega_M a^{-3} +
+            Omega_k a^{-2} + Omega_Lambda sorts components by their SCALING with a; the crystal's
+            history is a(k) = 2^k with H = ln 2 CONSTANT and zero drift at every epoch.  MEASURED at
+            a = 1, 2, 32, 1024, 2^20: H^2/H_0^2 is IDENTICALLY 1 while a^{-4}, a^{-3} and a^{-2} fall
+            off by 6, 9 and 12 orders by k = 20, so the only component that can carry the budget is
+            the constant one: Omega_Lambda = 1 and Omega_R = Omega_M = Omega_k = 0, EXACTLY, AT EVERY
+            EPOCH.  THE INFINITE CODE CRYSTAL IS PURE de SITTER
+   ITEM e2 AND THE THREE ZEROS EACH HAVE A BANKED REASON, WHICH IS WHY THIS IS A COMPOSITION RATHER
+   [SUM]    THAN A FIT.  NO RADIATION TERM: nothing dilutes as a^{-4}.  NO MATTER TERM: nothing
+            dilutes as a^{-3}, because the conserved total does NOT thin into the new layers -- each
+            level's content is FRESH SURFACE DATA, which is R154's no-assembly result (the tower is
+            memoryless; the per-step ceiling is set by the layer's own size).  NO CURVATURE TERM:
+            R160's three-curvatures row says the substrate has NO CURVATURE NUMBER TO CONTRIBUTE --
+            metric undefined, coarse extremal, gauge domainless -- so Omega_k is not "measured flat",
+            it is undefined-and-therefore-absent on the substrate and flat only in the rendering
+   ITEM e3 THE TWO-BUDGETS SEPARATION IS THE COMPUTATION'S ACTUAL CONTENT AND THE CLAIM ADJUDICATED
+   [THM]    HERE.  The crystal SEPARATES two budgets the LambdaCDM decomposition mixes.  THE
+   [DICT]   EXPANSION BUDGET is 100% Lambda-like and STRUCTURAL: the doubling needs no fuel and never
+            decelerates because THE ARROW'S RATE IS STRUCTURAL (self-similarity), and matter cannot
+            enter it -- there is no Omega_M to decelerate anything.  THE CONTENT/VISIBILITY BUDGET is
+            the dark fraction 2^k/n, R162's banked monotone, rising to exactly 1 at the terminus --
+            AND MATTER LIVES HERE, as weight, the conserved total.  SO A CRYSTAL-UNIVERSE READING
+            REQUIRES BOTH: AN EXACTLY DE SITTER EXPANSION HISTORY (R153/R154's banked falsifiable
+            shape) AND A CONTENT BUDGET WHOSE DARK SHARE GROWS WITH AGE (R162).  The 69/26/5 numbers
+            live at ONE EPOCH OF THE SECOND BUDGET and do not decompose the first -- so IN THE
+            CRYSTAL READING THE CONFLATION OF THE TWO BUDGETS IS WHY DARK ENERGY AND DARK MATTER
+            PRESENT AS TWO MYSTERIES INSTEAD OF ONE STRUCTURE (self-similarity) AND ONE FILTER
+            (R161's corrected mode filter).  DICTIONARY BAR
+   FENCE   VERBATIM, AND R162's EARNED ROW IS QUOTED RATHER THAN PARAPHRASED: Omega_total = 1 HERE IS
+   [MAND]   A FIT-OR-TAUTOLOGY, NEVER EVIDENCE -- the decomposition is exact BY CONSTRUCTION of the
+            self-similar tower and its value is the CONTRAST, not a match.  DICTIONARY FOR ALL
+            COSMOLOGY; NO CLAIM IS MADE ABOUT ANY MEASUREMENT, the Planck numbers being quoted as the
+            contrast the brief names.  A0 UNTOUCHED.  THE COUNTING LAW ON THE MOMENT NAMINGS: (c1) is
+            PLACEMENT and (c2) is STITCH on R162's fourth name, itself banked as a LENS on family B,
+            so both add no constraint, bound or computation and their BIT-GAIN is 0; (c3) is a
+            NEGATIVE and gains nothing by construction.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consulting R54 first corrected the inventory: the brief's trichotomy
+misses a **fourth case**, because `c` is banked as a **units convention**, `G` **stands as deflation**
+(`4G ≡ 1`) and `ħ = 2π/n` **stands as a dictionary entry** — three banked rows that are neither derived
+nor refused — while the **mass ladder is derived** (`m_l = 2^l`) and only its *calibration in external
+units* is absent, so the corrected sentence is that the crystal *derives* every count and exchange rate,
+*prices* every rendering, *fixes by convention* every unit, and *refuses* every coupling. Euler's identity
+banks as a **stitch** on four banked pieces after the chain was verified — `ζ^{n/2} = −1` to `4e−16`,
+`e^{iπ} = −1`, and the flux character `Φ(r) = (−1)^r = ζ^{rn/2}` at every `r`, so the antipode, the fold's
+kernel, the flux-π half-turn and Euler's minus one are **one group element in four costumes**, with
+R129's two-`e` fence travelling verbatim. The moment-map question is a **pun** on a type argument (moments
+*of a measure* versus a moment *map*), and checking its cite produced the round's other correction —
+appended above as an **R162 correction block**: there are **five** `moment`-named Lean files, not one;
+four sit at the ensemble/counting level and the fifth is angular momentum, so the configuration-level
+syndrome still has **no** file named "moment", and R162's fence is sharpened rather than weakened. The
+Friedmann addendum computes cleanly — `H²/H₀²` identically `1` while the diluting terms fall off by 6, 9
+and 12 orders, forcing **`Ω_Λ = 1`, `Ω_R = Ω_M = Ω_k = 0` exactly at every epoch**, each zero with a
+banked reason — and its content is the **two-budgets separation**: a structural expansion budget matter
+cannot enter, and a content/visibility budget where matter actually lives, whose conflation is, in the
+crystal reading, why dark energy and dark matter present as two mysteries instead of one structure and
+one filter. `Ω = 1` remains a fit-or-tautology, never evidence.
+
+---
