@@ -34650,3 +34650,108 @@ a law**, true because the dilation is unitary and trivial because the same regis
 it, which is precisely why the physical version needs an equilibrium hypothesis and ours does not.
 
 ---
+
+## R151 (the geometry of each physics layer) — **both legs of the two-faces claim survive and neither survives as written**: "Wilson loops = characters" is the exact sentence R146 marked FALSE (they are Wilson **lines** at the moduli identity; the one nontrivial holonomy is the σ-odd flux-π class), and "gravity is the radial geometry" loses its noun because R147 withdrew the warrant — **the arrow** is the radial geometry. All 34 anchor phrases checked mechanically; the six-row table banks with every row's anchors PRESENT (2026-08-03)
+
+*Adjudicates `notes/geometry_of_physics_layers.md` ("For R151" is the spec). Verification in
+`experiments/r151_geometry_of_layers.py`, transcript in `experiments/r151_geometry_of_layers_out.txt` — a
+**mechanical cite-check** of every anchor phrase against the committed record, because R147 caught one
+warrant in this very cluster that did not exist. **Fences verbatim: no new geometry is minted — the faces
+are the banked radial/angular/boundary decomposition and nothing more; rows touching in-flight rounds cite
+them AS LANDED or defer; nothing feeds BIT-GAIN.***
+
+### R151.0 Verdicts
+
+```text
+   ITEM a  THE TWO-FACES CANDIDATE: BOTH LEGS SURVIVE AND NEITHER SURVIVES AS WRITTEN, AND THE TWO
+   [CORR]   BREAKS ARE THE ROUND'S RESULT -- exactly the outcome the brief asked for if a leg broke.
+   ITEM a1 THE GAUGE LEG.  WHAT STANDS: R146 verified exhaustively that THE MODULI SPACE OF FLAT
+   [PART]   CONNECTIONS ON THE RING IS mu_n WITH HOLONOMY A COMPLETE INVARIANT (n = 3, 4, 5, 6 over
+            27, 256, 3125, 46656 connections), so "the angular face is the moduli space of flat
+            connections" is banked.  WHAT BREAKS: the note's supporting sentence "a character
+            evaluation is a Wilson loop" is the EXACT phrasing R146 marked FALSE AS STATED -- the
+            gauge-invariant object is the LOOP and every character's loop is identically 1, so THE
+            BANKED CHARACTERS ARE WILSON LINES IN A FIXED GAUGE, ALL SITTING AT THE MODULI IDENTITY.
+            THE CORRECTED LEG: the angular face IS the moduli space, the banked objects sit at its
+            IDENTITY, and the crystal's ONE nontrivial holonomy class is R146's sigma-odd FLUX-PI
+            sector on the BASE ring -- which is also where R15.3's binding constraint lives
+   ITEM a2 THE GRAVITY LEG.  WHAT STANDS: the radial-tree geometry, in full -- 0-hyperbolicity
+   [CORR]   proved rather than scanned (R139), the fold as the timelike direction and the
+            group-versus-semigroup split (R147), the horizon as a boundary IN TIME and the tower
+            bottom as a TOTAL-TYPE singularity (R148).  WHAT BREAKS: THE NOUN.  The note writes
+            "time = gravity = the fold", but R147 checked the warrant -- the claim that R127 banked
+            fold-sink = irreversible infall -- and found that the strings DO NOT OCCUR IN ROUTES AT
+            ALL, weakening the sentence to ARROW; R147's banked form is "ITS ARROW AND ITS TIME WERE
+            NEVER SEPARATE", with the gravity version explicitly marked as NOT sayable because no
+            banked object is the model's gravity.  THE CORRECTED LEG: THE ARROW IS THE RADIAL
+            GEOMETRY, and "gravity" names a resemblance rather than a banked object
+   ITEM a3 SO THE TWO-FACES CLAIM BANKS IN THIS FORM AND NO OTHER: THE ANGULAR FACE CARRIES THE
+   [THM]    GAUGE STRUCTURE (moduli of flat connections; banked objects at the identity; one
+            nontrivial parity class) AND THE RADIAL FACE CARRIES THE ARROW (the tree, 0-hyperbolic,
+            with the fold as its timelike direction).  THE ESTABLISHED-PHYSICS MAPPING ENTERS AT THE
+            NAMING BAR ONLY: gauge fields live on internal/compact directions and gravity on
+            spacetime, which in-model reads as internal space = the angular face and spacetime =
+            the radial face plus the fold.  NAMING, NOT IDENTIFICATION -- there is no metric (R91),
+            no boost (R62), and no gauge dynamics (R104/R138.5)
+   ITEM b  THE SIX-ROW TABLE BANKS AS A STITCHING CLAIM, AND EVERY ANCHOR WAS CHECKED MECHANICALLY
+   [SUM]    RATHER THAN ASSERTED -- 34 phrase checks against ROUTES plus the ledger, ALL PRESENT.
+   [EXACT]  ENERGY = THE RADIAL/VALUATION GRADING: Q = (n/2) B at R140's corrected scale, living on
+            the ANTIPODAL PERFECT MATCHING (R146d), spectrally decomposed by layer with sizes
+            n/2^{j+1} (R142d), flat quantum with FERMI-DIRAC occupation (R150, landed).  VACUUM =
+            THE JOHNSON GRAPH J(n/2, t/2): the fold is the map between the two schemes (R135), the
+            two nested vacua are banked (R132), and the vacuum is the CANONICAL DFS (R143, landed)
+            -- the most exactly geometric layer, and worth saying so.  GAUGE = THE ANGULAR MODULI,
+            per item a1, with no gauge dynamics.  ARROW = THE RADIAL TREE, per item a2, with
+            no-boosts a theorem and the horizon signatures five-for-five on the dynamics face
+            (R148).  INFORMATION = THE BOUNDARY: capacity repackaging and NOT an area law
+            (R113/R139), the surface layer carrying the binding constraint (R140/R142d), and the
+            erased register verified to BE layer 0 (R144, landed).  STATES = UConf_t(Z/n) (R145,
+            landed), with phase space G x Ghat a QUORUM for the domain space and the canonical
+            phases quantized (R143) -- the two faces reunited as position x momentum
+   ITEM b2 AND THE PATTERN THE TABLE EXPOSES IS THE ONE THING IT ADDS BEYOND ITS ROWS: the
+   [NAME]   established-physics division of labour -- gauge on internal spaces, gravity on
+            spacetime, information on horizons and boundaries -- maps onto the crystal's THREE
+            canonical geometric faces, ANGULAR / RADIAL / BOUNDARY.  ONE OBJECT, AND THE PHYSICS
+            LAYERS ARE ITS FACES READ SEPARATELY.  NO NEW GEOMETRY IS MINTED: those three faces are
+            the banked decomposition and nothing more
+   ITEM c  THE THESIS BANKS IN R139's FENCED FORM, WITH THE STAMPS QUOTED AND VERIFIED PRESENT.
+   [THM]    SAYABLE: established physics' machinery -- continuum limits, Haar integration,
+   [MAND]   continuous spectra, ensembles, asymptotics, working p-adic AdS/CFT -- is the
+            v -> infinity object's toolkit, so PHYSICS STUDIES THE CRYSTAL'S LIMIT AND THE PRIZE
+            STUDIES ITS CUTOFF: ONE TOWER, TWO REGIMES, with R139's stamps saying which results
+            live where.  The stamp text is verified present verbatim: "TRUE AT FINITE v; REVERSES
+            OR DISSOLVES AT v = INFINITY".  NOT SAYABLE, AND THE FENCE IS MANDATORY: R139.c's
+            correction is banked verbatim -- "FINITENESS CLOSES ROUTES AND SUPPLIES DECIDABILITY;
+            IT IS NOT THE SOURCE OF THE DIFFICULTY" -- and "THE IR-CUTOFF INVERSION IS DECLINED AS
+            A CAUSAL CLAIM" stays declined, on R139's own deciding point that one cannot
+            simultaneously hold that finiteness makes the problem hard and that finiteness makes it
+            decidable.  ONE FURTHER PRECISION CARRIED FROM R139's A2 SO THE STAMPS ARE NOT
+            OVERSTATED: R110's kill does NOT reverse at v = infinity, since only half of its
+            support lapses -- integrality versus holonomy is a mismatch of LOGICAL TYPE that
+            survives any limit
+   FENCE   VERBATIM.  NO NEW GEOMETRY IS MINTED: the faces are the banked radial/angular/boundary
+   [MAND]   decomposition and nothing more.  ROWS TOUCHING OTHER ROUNDS CITE THEM AS LANDED -- every
+            anchor was checked mechanically and all 34 are present.  THE ESTABLISHED-PHYSICS MAPPING
+            IS A NAMING AND NEVER AN IDENTIFICATION.  "GRAVITY" IS NOT SAYABLE AS THE RADIAL FACE'S
+            NOUN -- R147 withdrew that warrant and the word is ARROW.  "WILSON LOOP" IS NOT SAYABLE
+            OF A CHARACTER -- R146 marked it false and the word is LINE.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The stitching claim banks, but the round's actual product is that
+**both legs of the headline needed correcting and the corrections came from inside the corpus** — a
+mechanical cite-check of all 34 anchor phrases found every row's support PRESENT while catching the note's
+two load-bearing sentences: "a character evaluation is a Wilson loop" is the exact phrasing R146 marked
+**FALSE AS STATED** (characters are Wilson **lines** in a fixed gauge, all at the moduli **identity**, the
+one nontrivial holonomy being the σ-odd flux-π class on the base ring), and "time = gravity = the fold"
+loses its middle noun because R147 checked the warrant and found the strings **do not occur in ROUTES at
+all**. So the two-faces claim banks as **the angular face carries the gauge structure and the radial face
+carries the arrow** — with the established-physics mapping (internal space ↔ angular, spacetime ↔ radial +
+fold) entering at the **naming bar only**, since there is no metric, no boost and no gauge dynamics. The
+six-row table banks with every anchor verified, its one added observation being that the discipline's own
+division of labour maps onto exactly **three** banked faces (angular / radial / boundary), and the user's
+thesis banks in R139's fenced form: **physics studies the crystal's limit, the prize studies its cutoff**,
+with R139.c's correction quoted verbatim — *finiteness closes routes and supplies decidability; it is not
+the source of the difficulty* — and the IR-cutoff causal inversion still declined.
+
+---

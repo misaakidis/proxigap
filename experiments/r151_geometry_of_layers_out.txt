@@ -1,0 +1,98 @@
+==============================================================================
+A. THE TWO-FACES CANDIDATE -- THE STRICT-COMPOSITION TEST
+==============================================================================
+  The brief: bank 'GAUGE FIELDS ARE THE ANGULAR GEOMETRY, GRAVITY IS
+  THE RADIAL GEOMETRY' as a strict composition of R146 and R147 AS
+  LANDED -- and 'if R146 or R147 landed with corrections that break a
+  leg, the break is the result'.  BOTH LEGS ARE TESTED AGAINST WHAT
+  THOSE ROUNDS ACTUALLY BANKED, PHRASE BY PHRASE.
+
+  LEG 1, GAUGE = ANGULAR.  The note's supporting sentences:
+    [PRESENT] moduli of flat connections = Ghat: "THE MODULI SPACE OF FLAT CONNECTIONS ON THE RING IS mu_n"
+    [PRESENT] Wilson loops = character evaluations (the note's phrasing): "a character evaluation is a Wilson loop"
+    [PRESENT] R146's actual verdict on that phrasing: "IS FALSE AS STATED"
+    [PRESENT] what R146 banked instead: "THE BANKED CHARACTERS ARE WILSON LINES IN A FIXED GAUGE"
+    [PRESENT] the one nontrivial holonomy the corpus owns: "THE SIGMA-ODD SECTOR IS THE FLUX-PI"
+
+  LEG 2, GRAVITY = RADIAL.  The note's supporting sentences:
+    [PRESENT] time = gravity = the fold (the note's phrasing): "its GRAVITY and its time were never separate"
+    [PRESENT] R147's verdict on that phrasing: "IS NOT, because no banked"
+    [PRESENT] what R147 banked instead: "ITS ARROW AND ITS TIME WERE NEVER SEPARATE"
+    [PRESENT] the withdrawn warrant: "DO NOT OCCUR IN ROUTES AT ALL"
+    [PRESENT] horizon in time, banked: "boundary IN TIME"
+    [PRESENT] singularity = tower bottom, banked: "THE SINGULARITY IS A TOTAL-TYPE OBJECT"
+    [PRESENT] 0-hyperbolicity, banked: "delta = 0 FOR TREES IS PROVED HERE"
+
+  VERDICT ON (a): BOTH LEGS SURVIVE, BUT NEITHER SURVIVES AS WRITTEN,
+  AND THE TWO BREAKS ARE THE ROUND'S RESULT.
+   * GAUGE LEG: the moduli identification stands (R146 verified it
+     exhaustively), but 'Wilson loops = characters' is EXACTLY the
+     sentence R146 marked FALSE AS STATED -- characters are Wilson
+     LINES in a fixed gauge, all sitting at the moduli IDENTITY, and
+     the corpus's one NONTRIVIAL holonomy class is the sigma-odd
+     flux-pi sector on the BASE ring.  So the corrected leg is: THE
+     ANGULAR FACE IS THE MODULI SPACE OF FLAT CONNECTIONS, THE BANKED
+     OBJECTS SIT AT ITS IDENTITY, AND THE PARITY SPLIT IS THE ONE
+     PLACE THE CRYSTAL OCCUPIES A NONTRIVIAL CLASS.
+   * GRAVITY LEG: the radial-tree geometry stands (0-hyperbolic, fold
+     as the timelike direction, horizon-in-time, tower-bottom
+     singularity), but the word GRAVITY does not: R147 checked the
+     'R127 banked fold-sink = irreversible infall' warrant and found
+     it ABSENT FROM THE RECORD, weakening the sentence to ARROW.  So
+     the corrected leg is: THE ARROW IS THE RADIAL GEOMETRY, and
+     'gravity' names a resemblance, not a banked object.
+
+==============================================================================
+B. THE SIX-ROW TABLE -- EVERY ANCHOR CHECKED
+==============================================================================
+  ROW: ENERGY = the radial/valuation grading
+    [PRESENT]   Q = (n/2) B, R140's correction: "Q = (n/2) B"
+    [PRESENT]   Q on the antipodal matching (R146d): "a PERFECT MATCHING of Z/n"
+    [PRESENT]   layer sizes n/2^{j+1} (R142d): "n/2^{j+1}"
+    [PRESENT]   flat quantum + FD occupation (R150, landed): "EXACTLY THE FERMI-DIRAC OCCUPATION"
+    -> row anchors all present: True
+  ROW: VACUUM = the Johnson graph J(n/2, t/2)
+    [PRESENT]   fold restricted to the vacuum is a bijection onto it (R135): "the FOLD IS THE MAP BETWEEN THEM"
+    [PRESENT]   two nested vacua (R132): "TWO-VACUA"
+    [PRESENT]   vacuum = the canonical DFS (R143, landed): "THE Q-VACUUM IS THE CANONICAL DFS"
+    -> row anchors all present: True
+  ROW: GAUGE = the angular moduli
+    [PRESENT]   moduli = mu_n, holonomy complete (R146): "WITH HOLONOMY A COMPLETE INVARIANT"
+    [PRESENT]   no gauge dynamics (R104/R138.5, via R146): "NO GAUGE DYNAMICS"
+    -> row anchors all present: True
+  ROW: ARROW (not gravity) = the radial tree
+    [PRESENT]   group vs semigroup split (R147): "GROUP-VERSUS-SEMIGROUP"
+    [PRESENT]   no boosts is a theorem (R62, re-verified in R147): "NO BOOSTS IS A THEOREM"
+    [PRESENT]   horizon signatures at the dynamics level (R148): "FIVE FOR FIVE ON THE DYNAMICS FACE"
+    -> row anchors all present: True
+  ROW: INFORMATION = the boundary
+    [PRESENT]   capacity repackaging, NOT an area law (R113/R139): "capacity repackaging, NOT an area law"
+    [PRESENT]   the surface layer carries the binding constraint (R140/R142d): "THE BINDING CONSTRAINT IS THE SURFACE LAYER"
+    [PRESENT]   the erased register IS layer 0 (R144, landed): "THE ERASED REGISTER IS EXACTLY LAYER 0"
+    -> row anchors all present: True
+  ROW: STATES = UConf_t(Z/n), phase space = G x Ghat
+    [PRESENT]   states are the unordered configuration space (R145, landed): "THE CENSUS HAS BEEN COMPUTING IN UNORDERED CONFIGURATION SPACES"
+    [PRESENT]   phase space is a quorum for the domain space (R145): "G x Ghat IS A QUORUM"
+    [PRESENT]   canonical phases are quantized (R143): "NO CONTINUOUS AMPLITUDE FREEDOM"
+    -> row anchors all present: True
+  EVERY ROW'S ANCHORS PRESENT: True
+
+==============================================================================
+C. THE THESIS -- R139's STAMPS, QUOTED AND OBEYED
+==============================================================================
+    [PRESENT] the stamp text itself: "TRUE AT FINITE v; REVERSES OR DISSOLVES AT v = INFINITY"
+    [PRESENT] R139.c, the mandatory correction: "FINITENESS CLOSES ROUTES AND SUPPLIES DECIDABILITY; IT IS NOT THE SOURCE OF THE DIFFICULTY"
+    [PRESENT] the killed causal inversion, still killed: "THE IR-CUTOFF INVERSION IS DECLINED AS A CAUSAL CLAIM"
+    [PRESENT] R139's A2 precision (half of R110's support lapses): "only half of its support lapses"
+
+  SO THE THESIS IS SAYABLE IN EXACTLY ONE FORM: established physics'
+  machinery -- continuum limits, Haar integration, continuous spectra,
+  ensembles, asymptotics, working p-adic AdS/CFT -- is the v -> infinity
+  object's toolkit, so PHYSICS STUDIES THE CRYSTAL'S LIMIT AND THE PRIZE
+  STUDIES ITS CUTOFF: one tower, two regimes, with R139's stamps saying
+  which results live where.  AND THE FENCE IS NOT OPTIONAL: FINITENESS
+  CLOSES ROUTES AND SUPPLIES DECIDABILITY, IT IS NOT THE SOURCE OF THE
+  DIFFICULTY -- the note's own framing would otherwise drift back into
+  the causal inversion R139 declined, and R139's deciding point stands:
+  one cannot hold that finiteness makes the problem hard and that
+  finiteness makes it decidable.
