@@ -1,0 +1,106 @@
+==============================================================================
+A. THE CORE NO, MADE QUANTITATIVE
+==============================================================================
+  The Poincare group is a GROUP.  The fold is a SEMIGROUP: R124 banked
+  it verbatim as 'the only INTRINSIC map', to be kept as 'the base
+  object's own map, not as the added layer', and the standing frame
+  (notes/fold_is_the_dynamics.md) makes it THE dynamics.  A semigroup
+  element with no inverse cannot sit inside any isometry group.  AND
+  THE NO IS LOAD-BEARING RATHER THAN A DEFECT: making the fold
+  invertible would force every fold class to be a singleton, i.e.
+  B = 0 everywhere, which deletes R140's class sizes, R142's Landauer
+  erasure and its decoherence channel, and R144's 2^{-B} recovery
+  defect ALL AT ONCE.  MEASURED -- how much of the space would have to
+  vanish for the fold to be a group element:
+       n   t  configs    B = 0    B > 0  fraction B > 0
+       8   4       70        6       64          0.9143
+      12   6      924       20      904          0.9784
+      16   4     1820       28     1792          0.9846
+      16   8    12870       70    12800          0.9946
+  SO THE ANSWER TO THE QUESTION AS ASKED IS NO, AND THE NO IS STATED
+  ONCE: the fold is not a group element, and every banked arrow result
+  depends on that.
+
+==============================================================================
+B. THE AGL NAMING -- BOUNDED BY R62's BANKED NO-BOOSTS THEOREM
+==============================================================================
+  THE SEMIDIRECT SHAPE IS REAL: AGL(1, Z/n) = translations semidirect
+  units, |AGL| = n * phi(n), the same shape as translations semidirect
+  Lorentz.  BUT CONSULT-BACKWARDS BOUNDS THE WORDING, AND IT BOUNDS IT
+  HARD.  R62 banked NO BOOSTS IS A THEOREM: v_2(u x) = v_2(x) for every
+  ODD unit u, so the filtration index -- the model's time coordinate --
+  IS AN INVARIANT OF THE FULL AUTOMORPHISM GROUP, and 'no symmetry of
+  this object moves v_2 at all'.  RE-VERIFIED:
+      v     n  units  (u,x) pairs  v2(ux) != v2(x)  translations moving v2
+      3     8      4           28                0                      28
+      4    16      8          120                0                     140
+      5    32     16          496                0                     620
+      6    64     32         2016                0                    2604
+  THE POINT GROUP PROVABLY CANNOT MOVE THE TIME COORDINATE, WHILE THE
+  TRANSLATIONS ROUTINELY DO.  A boost is by definition a symmetry
+  mixing the time direction with a spatial one, so THE UNIT PART IS A
+  ROTATION-ONLY POINT GROUP.  THEREFORE THE HONEST NAMING IS NOT
+  'POINCARE': translations semidirect a boost-free point group is the
+  EUCLIDEAN / SPACE-GROUP shape, which is also the crystallographic
+  name the object already deserves.  What DOES transport under the
+  Poincare heading is the METHOD, not the group: Wigner classified
+  particles as irreps of Poincare via little groups, and MACKEY'S ORBIT
+  METHOD -- banked at R106 as the crystal's quantization mechanism --
+  is the generalization of exactly that.  SO THE SURVIVING SENTENCE IS
+  'R106's ORBIT CLASSIFICATION IS THE CRYSTAL'S WIGNER CLASSIFICATION',
+  WITH THE GROUP-LEVEL ANALOGY DOWNGRADED TO THE EUCLIDEAN SHAPE AND
+  R62's THEOREM QUOTED WHENEVER IT IS USED.
+
+==============================================================================
+C. THE SPLIT THEOREM -- GROUP VS SEMIGROUP, WITH THE EQUIVARIANCE
+   COMPUTED RATHER THAN ASSUMED
+==============================================================================
+  THE CLAIM: space translations form a GROUP (invertible, inside AGL);
+  the time step is the fold SEMIGROUP (many-to-one, outside AGL); so
+  the model SPLITS by algebraic type what Minkowski unifies, and the
+  Lorentzian time/space asymmetry is rendered as group-vs-semigroup.
+  THREE LEGS, ALL CHECKED.
+  LEG 1: every AGL element acts on configurations as a BIJECTION;
+  the fold does not.  LEG 2: the fold INTERTWINES the two AGL's --
+  fold(g . c) = g' . fold(c) with g' the reduction of g mod n/2 --
+  which is what makes 'the time step is outside the group' a statement
+  about a COMPATIBLE pair rather than about two unrelated objects.
+  LEG 3: the failure of invertibility is exactly B.
+       n   t  AGL bijective  fold bijective  fold equivariant (transl)   (units)
+       8   4           True           False                       True      True
+      12   6           True           False                       True      True
+      16   4           True           False                       True      True
+      16   6           True           False                       True      True
+  SO THE TWO MOTIONS ARE COMPATIBLE AND ALGEBRAICALLY DIFFERENT: AGL
+  acts by bijections and the fold never does; the fold carries the AGL
+  of Z/n to the AGL of Z/(n/2) by reduction.  THE SPLIT IS THEREFORE A
+  STRICT COMPOSITION of R124's intrinsic/added typing, the AGL
+  structure, and R142's dilation -- AND THE DILATION CAVEAT IS
+  MANDATORY: reversibility is restorable ONLY UPSTAIRS, on the dilated
+  space where the erased register is kept (R142, R144's k = B end of
+  the recovery curve).  THE BLOCK UNIVERSE EXISTS ONLY ON THE DILATED
+  SPACE; downstairs there is no block and no group.
+
+==============================================================================
+D. THE DILATED-GROUP GATE (ITEM e) -- RUN BEFORE ANY STRUCTURE CLAIM
+==============================================================================
+  THE GATE, as briefed: does the dilated unitary NORMALIZE AGL's action
+  in any exact sense?  The dilated step is c -> (fold c, d(c)).  It
+  normalizes the action iff BOTH components are equivariant, i.e. iff
+  d(g . c) is a function of (g, d(c)) alone.  The fold half is checked
+  in item C; the register half is the new test:
+       n   t  d equivariant under translations?   under units?
+       8   4                               True           True
+      12   6                               True           True
+      16   4                               True           True
+      16   6                               True           True
+  THE GATE RESULT IS THE ROUND'S REGISTERED ITEM, AND IT IS POSITIVE:
+  the environment register transforms covariantly too -- translations
+  act on d by a shift TOGETHER WITH A SIGN (a half-turn exchanges the
+  two members of every antipodal pair, so d -> -d), and units act by
+  the reduced substitution.  SO THE DILATED STEP DOES NORMALIZE THE AGL
+  ACTION, WHICH IS EXACTLY THE PRECONDITION A 'CRYSTAL POINCARE
+  UPSTAIRS' WOULD NEED.  REGISTERED, NOT CLAIMED: what the generated
+  group IS remains uncomputed, and the sign character on d is the first
+  thing a future round must account for -- it is a Z/2 grading, which
+  is the same Z/2 R121 banked as a PARITY and not a chirality.

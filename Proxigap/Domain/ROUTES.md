@@ -34085,3 +34085,156 @@ the contingent namings are applied because the covariance audit landed mid-round
 at 3 cells × 2 generators and exactly one gauge artifact in the corpus, already repaired inside R102.
 
 ---
+
+## R147 (is the fold a Poincaré group?) — **no, and the no is load-bearing** — but the decomposition survives with one naming **downgraded by a banked theorem**: R62's no-boosts result makes the unit part a **rotation-only point group**, so AGL's honest analogue is the **Euclidean/space-group** shape and "Poincaré" survives only as the name of the **method** (Mackey generalizes Wigner). The split theorem banks with the fold's AGL-equivariance computed. And one cited warrant **fails its check**: the "fold sink = irreversible infall" attribution to R127 is not in the record (2026-08-03)
+
+*Adjudicates `notes/fold_poincare.md` ("For R147" is the spec), under the standing frame
+`notes/fold_is_the_dynamics.md` (00ba26d). Verification in `experiments/r147_fold_poincare.py`,
+transcript in `experiments/r147_fold_poincare_out.txt`. **Fences verbatim: no boost construction; no
+metric (R91); "Poincaré" names the analogue and never an identification — the crystal has no Minkowski
+space; nothing feeds BIT-GAIN.***
+
+### R147.0 Verdicts
+
+```text
+   ITEM a  THE CORE NO, STATED ONCE AND MADE QUANTITATIVE.  The Poincare group is a GROUP; the fold
+   [THM]    is a SEMIGROUP.  R124's wording is quoted rather than paraphrased -- the fold is "the
+            only INTRINSIC map", to be kept as "the base object's own map, not as the added layer"
+            -- and the standing frame makes it THE dynamics.  A map with no inverse cannot sit
+            inside any isometry group.  AND THE NO IS LOAD-BEARING RATHER THAN A DEFECT TO REPAIR:
+            forcing invertibility would make every fold class a singleton, i.e. B = 0 everywhere,
+            deleting R140's class sizes, R142's Landauer erasure and decoherence channel, and
+            R144's 2^{-B} recovery defect ALL AT ONCE.  MEASURED, the fraction of configurations
+            that would have to vanish: 0.9143 at (8,4), 0.9784 at (12,6), 0.9846 at (16,4), 0.9946
+            at (16,8).  The irreversibility is not a corner of the space; it is almost all of it
+   ITEM b  THE AGL NAMING IS DOWNGRADED BY A BANKED THEOREM, AND THE DOWNGRADE IS THE ROUND'S FIRST
+   [CORR]   RESULT.  The semidirect SHAPE is real -- AGL(1,Z/n) = translations semidirect units,
+   [EXACT]  |AGL| = n phi(n), the same shape as translations semidirect Lorentz.  BUT CONSULT-
+            BACKWARDS BOUNDS THE WORDING HARD: R62 banked NO BOOSTS IS A THEOREM, since
+            v_2(u x) = v_2(x) for every odd unit, so the filtration index -- THE MODEL'S TIME
+            COORDINATE -- is an invariant of the FULL automorphism group and "no symmetry of this
+            object moves v_2 at all".  RE-VERIFIED: 0 violations out of 28, 120, 496 and 2016 (u,x)
+            pairs at v = 3, 4, 5, 6, against 28, 140, 620 and 2604 TRANSLATIONS that do move v_2.
+            A boost is by definition a symmetry mixing the time direction with a spatial one, so
+            THE UNIT PART IS A ROTATION-ONLY POINT GROUP AND THE HONEST GROUP-LEVEL ANALOGUE IS THE
+            EUCLIDEAN / SPACE-GROUP SHAPE, not Poincare -- which is also the crystallographic name
+            the object already deserved.  WHAT DOES TRANSPORT IS THE METHOD, NOT THE GROUP: Wigner
+            classified particles as irreps of Poincare via little groups and Mackey's orbit method,
+            banked at R106 as the crystal's quantization mechanism, is the generalization of
+            exactly that.  SO THE SURVIVING SENTENCE IS "R106's ORBIT CLASSIFICATION IS THE
+            CRYSTAL'S WIGNER CLASSIFICATION", with R62's theorem quoted wherever it is used and no
+            boost ever constructed
+   ITEM c  THE SPLIT THEOREM BANKS AS A STRICT COMPOSITION, WITH ITS MIDDLE LEG COMPUTED RATHER
+   [THM]    THAN ASSUMED.  Space translations form a GROUP (invertible, inside AGL); the time step
+   [EXACT]  is the fold SEMIGROUP (many-to-one, outside AGL); so THE MODEL SPLITS BY ALGEBRAIC TYPE
+            WHAT MINKOWSKI UNIFIES, AND THE LORENTZIAN TIME/SPACE ASYMMETRY IS RENDERED AS
+            GROUP-VERSUS-SEMIGROUP.  Three legs checked at (8,4), (12,6), (16,4), (16,6): every AGL
+            element acts on configurations as a BIJECTION (True at all four); the fold never does
+            (False at all four); and -- the leg the note did not ask for and the one that makes the
+            statement about a COMPATIBLE PAIR rather than two unrelated objects -- THE FOLD
+            INTERTWINES THE TWO AGL's, fold(g . c) = g' . fold(c) with g' the reduction of g mod
+            n/2, True for translations AND for units at all four cells.  THE DILATION CAVEAT IS
+            MANDATORY AND IS STATED WITH THE CLAIM: reversibility is restorable ONLY UPSTAIRS, on
+            the dilated space where the erased register is kept (R142; R144's k = B end of the
+            recovery curve).  THE BLOCK UNIVERSE EXISTS ONLY ON THE DILATED SPACE -- downstairs
+            there is no block and no group
+   ITEM d  THE DICTIONARY CLAIM'S WARRANT FAILS ITS CITE-CHECK, AND THE FAILURE IS REPORTED RATHER
+   [FAIL]   THAN ROUTED AROUND.  The brief and the note both attribute to R127 that its "dynamic
+   [CORR]   face banked fold-sink = irreversible infall".  CHECKED: R127 is the hole-in-the-screen
+            round, and what it banks is the HOLE-MASS SPECTRUM (one maximal hole = the closed-shell
+            family, plus a gas of one-bit holes, MOUTHS = |family A| - 1).  THE STRINGS "infall"
+            AND "fold sink" DO NOT OCCUR IN ROUTES AT ALL.  So the cited warrant does not exist.
+            WHAT DOES EXIST, AND IS THE CORRECT SOURCE: R52's time-and-causality round banked the
+            PAST CONE, the ultrametric cones and NO COMMON PAST, plus the Landauer cost of the
+            whole machine being exactly q; and R55 banked the gravity chapter with background
+            independence NOT the (G,R,H) theory's to give.  RE-SOURCED, THE DICTIONARY SENTENCE
+            SURVIVES IN A WEAKER AND HONEST FORM: the gauging move (Poincare gauge theory:
+            gauge translations, obtain gravity) is BLOCKED in-model by R104 + R138.5 and by R146e's
+            not-posable finding, while the model's arrow-shaped phenomena -- the past cone, the
+            Landauer ledger, the fold's contraction -- are all the SAME operation, the fold.  SO
+            "THE CRYSTAL DOES NOT GAUGE TRANSLATIONS TO GET GRAVITY; ITS ARROW AND ITS TIME WERE
+            NEVER SEPARATE" IS SAYABLE, and "its GRAVITY and its time were never separate" IS NOT,
+            because no banked object is the model's gravity.  DICTIONARY, NOT MECHANISM, and R55's
+            background-independence verdict stands over it
+   ITEM e  THE DILATED-GROUP GATE IS RUN BEFORE ANY STRUCTURE CLAIM, AS BRIEFED, AND IT PASSES.
+   [REG]    The dilated step is c -> (fold c, d(c)); it normalizes the AGL action iff BOTH
+   [EXACT]  components are equivariant.  The fold half is item c.  THE REGISTER HALF: d transforms
+            by a SIGNED PERMUTATION -- extending d to all of Z/n by d(s + n/2) = -d(s), one has
+            d(g . c)(y) = d(c)(g^{-1} y) with that sign convention -- VERIFIED True for every
+            translation and every unit at (8,4), (12,6), (16,4), (16,6).  SO THE DILATED STEP DOES
+            NORMALIZE THE AGL ACTION, which is exactly the precondition a "crystal Poincare
+            upstairs" would need.  REGISTERED, NOT CLAIMED: what the generated group IS remains
+            uncomputed, and the SIGN CHARACTER on d is the first thing a future round must account
+            for -- it is a Z/2 grading, the same Z/2 R121 banked as a PARITY and not a chirality
+   PROCESS  A SELF-CAUGHT FALSE NEGATIVE, RECORDED AS R139's PRECEDENT REQUIRES.  The gate's first
+   [HYG]    implementation used a sign depending on the translation amount ALONE and reported False
+            at every cell.  The error was mine: the sign is per-coordinate, determined by whether
+            (y - a) mod n falls below n/2, so the correct rule is the signed permutation above.
+            Fixed, re-run, True everywhere.  Recorded rather than hidden because a negative gate
+            result would have been the round's registered item
+   FENCE   VERBATIM.  NO BOOST IS CONSTRUCTED ANYWHERE -- R62's theorem says none exists, and item
+   [MAND]   b defers to it.  NO METRIC (R91).  "POINCARE" NAMES THE ANALOGUE AND NEVER AN
+            IDENTIFICATION, and after item b it names only the METHOD correspondence: the crystal
+            has no Minkowski space, and its group-level analogue is the Euclidean/space-group shape.
+            THE GRAVITY SENTENCE IS DICTIONARY AND ITS ORIGINAL WARRANT WAS WITHDRAWN.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+### R147.1 The standing-frame consolidation, banked as its own claim
+
+*The coordinator's standing-frame update asked for the consolidation to be banked as one claim IF each
+consequence is a strict composition, citing R124's exact intrinsic/added wording plus R142, and citing
+R143/R144 results only as they actually land. They have now landed, so the claim is banked here with
+each consequence checked against the round that produced it.*
+
+```text
+   FRAME   THE FOLD IS THE DYNAMICS.  R124's wording, quoted: the fold semigroup is "the only
+   [THM]    INTRINSIC map", to be kept as "the base object's own map, not as the added layer", and
+            its design law for everything else is that "AN ADDED DYNAMICS MUST HAVE THE BANKED
+            STATICS AS ITS STATIONARY MEASURE".  R142 supplies the load-bearing half from the other
+            side: the fold is BASE, not an added layer, and IT MOVES CONFIGURATIONS.  SO GLAUBER
+            AND THE EPSILON-DRIVE ARE AUXILIARY ADDED DRIVES WITH DESIGN LAWS, NOT PEERS OF THE
+            FOLD, and any phrasing listing the fold among the "added movers" is wrong
+   CONS 1  DECOHERENCE IS NOT OPTIONAL -- IT IS THE TIME EVOLUTION.  STRICT: R142 banked the fold
+   [OK]     as the model's own decoherence channel; with the fold as THE dynamics the model's time
+            evolution itself decoheres at B bits per step, and R143 LANDED the sector where
+            coherence survives (the DFS foliation, with the Q-vacuum its canonical member and
+            DFS_k = R114's ladder).  Composition, not extrapolation
+   CONS 2  THE INVERSE THEORY IS THE INVERSE THEORY OF THE DYNAMICS.  STRICT, AND R144 LANDED IT
+   [OK]     STRONGER THAN THE FRAME ANTICIPATED: the trichotomy collapsed into ONE exponential,
+            recovery fidelity 2^{-(B-k)} in the retained environment bits, so the model's COMPLETE
+            RETRODICTION THEORY is a single curve rather than three cases
+   CONS 3  NO-LIOUVILLE IS A STATEMENT ABOUT THE DYNAMICS.  STRICT: R145 measured the three
+   [OK]     contraction rates (domain halves, phase plane quarters, configuration space by the
+            Landauer ledger) and banked the absence in-model, the scan having confirmed the
+            dissipative side unsourced
+   CONS 4  THE LAYER INDEX IS TIME.  STRICT AND ALREADY BANKED IN R144, whose re-verification of
+   [OK]     R142d(ii) showed the surviving rows after k folds are exactly {r : v_2(r) >= k} at every
+            k for v = 4, 5, 6, 7.  DICTIONARY: no metric, no signature, no light cone
+   CONS 5  ARROW UNIFICATION.  STRICT AFTER R144: B7's epigram (the thermodynamic arrow erases
+   [OK]     exactly what the epistemic arrow needs) has its mechanism, since the epistemic arrow IS
+            the Petz direction and what it needs -- the odd rows, layer 0 -- is exactly the
+            environment the thermodynamic direction traces out, VERIFIED at three cells
+   FENCE   THE ADDED DRIVES KEEP THEIR R124 DESIGN-LAW STATUS; NOTHING HERE PROMOTES GLAUBER OR THE
+   [MAND]   EPSILON-DRIVE TO INTRINSIC.  NOTHING FEEDS BIT-GAIN
+```
+
+**The finding, in three sentences.** The answer to "is the fold a Poincaré group" is **no**, and the no
+is load-bearing rather than repairable: 91–99% of configurations at the four measured cells sit in
+non-singleton fold classes, so forcing invertibility would delete R140's class sizes, R142's erasure and
+R144's recovery defect simultaneously. Of the three surviving pieces, one is **downgraded by a banked
+theorem** — R62's no-boosts result (re-verified: 0 violations in 2660 `(u,x)` pairs, against 3392
+translations that *do* move `v₂`) makes the unit part a rotation-only point group, so AGL's group-level
+analogue is the **Euclidean/space-group** shape and "Poincaré" survives only as the name of the
+**method**, Mackey generalizing Wigner — one **banks as briefed and stronger**, the split theorem, whose
+middle leg (the fold intertwines the two AGLs, `fold(g·c) = g'·fold(c)`) was computed rather than assumed
+and holds for translations and units at all four cells — and one **fails its cite-check**: the "fold sink
+= irreversible infall" warrant attributed to R127 does not exist in the record (R127 is the hole-mass
+spectrum), so the dictionary sentence is re-sourced to R52's cones and weakened to "its **arrow** and its
+time were never separate", since no banked object is the model's gravity. The dilated-group gate was run
+before any structure claim and **passes** — `d` transforms by a signed permutation, verified at four
+cells — so a "crystal Poincaré upstairs" has its precondition met and is registered, not claimed; and the
+standing-frame consolidation banks as its own claim with all five consequences checked strict.
+
+---
