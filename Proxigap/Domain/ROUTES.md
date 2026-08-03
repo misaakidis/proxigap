@@ -35495,3 +35495,103 @@ possibility). One scope condition was found and is not cosmetic: at `n = 12` the
 admissible instance, but a hypothesis rather than a universal.
 
 ---
+
+## R158 (the rate meter) — **early arrival is a one-line theorem from B7 alone**: `fold^k(c)` is constant iff the spectrum vanishes on every nonzero multiple of `2^k`, so a band edge `D = n·rate` gives constancy at `k = log₂n − log₂(1/rate)` — **verified at 16 cells across four rates and four sizes**, melt always arriving only when the domain runs out. The three appearances are **one number in three instrument coordinates**, all reading the fold-invariant band fraction. And the arrival frame *is* the protocol's terminal layer: `2^s = 1/rate` points (2026-08-03)
+
+*Adjudicates the p*-film's early-arrival finding (`notes/stark_cmb_pstar.md`, `4b1fafe`; siblings
+`9a5d2ca`/`2e733cc`/`bdffb50`). Verification in `experiments/r158_rate_meter.py`, transcript in
+`experiments/r158_rate_meter_out.txt`. **Fences verbatim: instrument data is DESCRIPTIVE SUPPORT and the
+theorem rests on the in-model degree/spectrum argument; the counting law is applied to every new
+phrasing; nothing feeds BIT-GAIN.***
+
+### R158.0 Verdicts
+
+```text
+   ITEM a  THE THEOREM, AND IT NEEDS NEITHER POLYNOMIALS NOR AN INSTRUMENT -- B7 ALONE SUFFICES.
+   [THM]    B7 banks sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}, so iterating gives "spectrum of
+   [EXACT]  fold^k(c) at r = spectrum of c at 2^k r".  A vector is CONSTANT exactly when its
+            spectrum vanishes at every r != 0, so FOLD^k(c) IS CONSTANT IFF sigma_n(c) VANISHES AT
+            EVERY NONZERO MULTIPLE OF 2^k.  For a codeword band-limited at D = n * rate the nonzero
+            multiples of 2^k below D are absent exactly when 2^k >= D, HENCE CONSTANCY AT
+            k >= log2 n - log2(1/rate) WHILE THE DOMAIN RUNS OUT AT k = log2 n: A RATE-1/2^s
+            CODEWORD ARRIVES s = log2(1/rate) FRAMES EARLY.  The p*-film's "frame log2 n - 3 with
+            3 = log2(1/rate)" is that statement at s = 3
+   ITEM a2 VERIFIED AS A PARAMETERISED LAW RATHER THAN AT ONE RATE, WHICH IS WHAT EARNS THE "METER"
+   [EXACT]  NAME.  Honest codewords built as random polynomials of degree exactly D - 1 over a real
+            prime with p = 1 mod n, evaluated on mu_n and folded with the plain corpus fold:
+            MEASURED ARRIVAL EQUALS v - s AT ALL 16 CELLS -- n = 2^6, 2^8, 2^10, 2^12 crossed with
+            s = 1, 2, 3, 4 -- and the MELT arrives only at k = v in every row, which is the
+            sectored core the films draw.  So the finding is not a rate-1/8 curiosity: the arrival
+            time READS THE RATE
+   ITEM a3 AND THE CONVERSE IS GENERIC, NOT UNIVERSAL, WHICH THE THEOREM STATES RATHER THAN HIDES:
+   [PREC]   at k = v - s - 1 the multiple 2^k lies below D, so constancy there requires
+            sigma_n(c)_{2^k} = 0 -- true for special codewords (a polynomial whose even part dies)
+            and false generically.  THE HYPOTHESES ARE STATED HONESTLY: PLAIN CORPUS FOLD (no FRI
+            challenge, so B7 is an identity rather than a challenge-dependent relation); RATE AN
+            EXACT NEGATIVE POWER OF TWO (else n * rate is not a 2-power and the multiples-of-2^k
+            count does not close); AND n = 2^v -- R157's scope condition travelling for the same
+            reason, that the tower must halve all the way down.  Outside those, nothing is claimed
+   ITEM b  THE UNIFICATION BANKS, AND ITS COMMON CAUSE IS ONE LINE: THE BAND FRACTION IS
+   [THM]    FOLD-INVARIANT.  By B7 the surviving spectrum after k folds is {r : 2^k r < D} =
+   [UNIFY]  {0, ..., D/2^k - 1}, so THE BAND EDGE AND THE DOMAIN HALVE TOGETHER and the fraction
+            D/n = rate is unchanged at every frame -- VERIFIED, band edges [256,128,64,32,16,8] and
+            [128,64,32,16,8,4] at n = 1024 for s = 2, 3 with the fraction set a SINGLETON in both.
+            A FOLD-INVARIANT FRACTION IS EXACTLY WHAT A METER READS
+   ITEM b2 THE THREE COORDINATES, EACH DERIVED FROM THAT SAME BAND STATEMENT RATHER THAN OBSERVED
+   [EXACT]  SEPARATELY.  (i) EXTINCT v_2-SHELLS: layer j = {r : v_2(r) = j} has smallest element
+            2^j, so it lies entirely outside the band exactly when 2^j >= D, i.e. j >= v - s --
+            WHICH IS s LAYERS.  MEASURED: extinct layers [4,5] and [3,4,5] at n = 2^6, [8,9] and
+            [7,8,9] at 2^10, [14,15] and [13,14,15] at 2^16, for s = 2 and 3.  (ii) DARK
+            MULTIPOLES PER FRAME: s at every frame with s scales to hold it -- read DESCRIPTIVELY
+            from the committed fall metrics, dark_scales = 3 at every honest frame with band_frac
+            0.125000, against 0 dark and band_frac 1.000000 for the melt.  (iii) ARRIVAL TIME:
+            s frames early, item a2, 16 cells.  SO THE THREE APPEARANCES ARE ONE NUMBER IN THREE
+            INSTRUMENT COORDINATES -- v_2-SHELLS, HAAR SCALES, ARRIVAL TIME -- ALL EQUAL
+            log2(1/rate) BECAUSE ALL THREE READ THE SAME FOLD-INVARIANT FRACTION.  The R140b
+            four-names shape a further time, and the composition is STRICT rather than analogical
+            because each coordinate is derived above from the one band-edge statement
+   ITEM c  THE DESIGN POINT, AS A DESCRIPTIVE OBSERVATION AND NOTHING MORE.  The arrival frame has
+   [DICT]   a second description and it is the one the protocol uses: at k = v - s the domain has
+   [EXACT]  n/2^{v-s} = 2^s = 1/rate POINTS, so "the honest word becomes constant" and "the domain
+            reaches 1/rate points" ARE THE SAME FRAME, by arithmetic -- tabulated at n = 2^10 and
+            2^16 for s = 2, 3, 4.  AND THE REFERENCE IMPLEMENTATION STOPS EXACTLY THERE, quoted
+            from rust/README.md: rate "1/8 (log_blowup = 3)" with "honest message degree < n/8";
+            "final layer | 8 points | terminal constant code, sent in clear"; and the folding
+            running "down the tower; the final layer (degree < 1, i.e. constant)".  SO THE
+            INSTRUMENT RE-DERIVED THE PROTOCOL'S TERMINAL-LAYER DESIGN POINT: THE HONEST WORD IS
+            CONSTANT PRECISELY WHEN FRI STOPS FOLDING, WHICH IS WHY THE TERMINAL LAYER CAN BE SENT
+            IN THE CLEAR -- for an honest prover there is nothing left to hide, the layer being one
+            repeated value.  DICTIONARY-LEVEL AND DESCRIPTIVE: an observation ABOUT THE REFERENCE
+            IMPLEMENTATION's parameter choice, NOT a soundness claim, NOT a proof about FRI, and NOT
+            a statement about security -- the README's own rate-only soundness heuristic carries its
+            own honest caveat and is untouched here
+   FENCE   VERBATIM.  INSTRUMENT DATA IS DESCRIPTIVE SUPPORT: the theorem rests on B7 plus
+   [MAND]   band-limitation, both banked, and item a2's verification is computed from the fold and
+            not read off any film.  THE HYPOTHESES TRAVEL WITH THE THEOREM (plain fold, 2-power
+            rate, 2-power n) AND THE CONVERSE IS GENERIC.  ITEM c IS DESCRIPTIVE AND CARRIES NO
+            SOUNDNESS CONTENT.  COUNTING LAW: the theorem adds a DERIVATION and no new object, the
+            unification is a NAMING of one banked number in three coordinates, and the design point
+            is descriptive -- none supplies a new constraint, bound or computation on harith, so
+            ALL ARE LENSES.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The p*-film's early-arrival observation is a **theorem**, and the
+derivation needs nothing but B7: iterating `σ_{n/2}(fold c)_r = σ_n(c)_{2r}` says the spectrum of
+`fold^k(c)` at `r` is the original at `2^k r`, a vector is constant exactly when its spectrum vanishes off
+zero, so **`fold^k(c)` is constant iff `σ_n(c)` vanishes on every nonzero multiple of `2^k`** — which for
+band edge `D = n·rate` happens exactly when `2^k ≥ D`, i.e. `s = log₂(1/rate)` frames before the domain
+runs out. It verifies as a **parameterised law rather than a rate-1/8 curiosity**: measured arrival equals
+`v − s` at all 16 cells (`n = 2^6…2^12` × `s = 1…4`), with the melt always arriving only at `k = v`, and
+the honest hypotheses stated — plain fold, 2-power rate, 2-power `n` (R157's scope condition travelling),
+with the converse generic rather than universal. The unification then costs one line, because the band
+edge and the domain **halve together** so the fraction is fold-invariant (band edges `[256,128,…,8]`,
+fraction a singleton): the extinct `v₂`-shells (`[13,14,15]` at `n = 2^16, s = 3`), the dark multipoles
+per frame (`3`, with `band_frac 0.125000`), and the arrival time are **one number in three instrument
+coordinates**, each *derived* from the same band statement rather than observed separately. And the
+arrival frame has a second description — the domain there has `2^s = 1/rate` points — which is exactly
+where Crystalline stops folding and sends its `8`-point terminal layer in the clear: **the honest word is
+constant precisely when FRI stops folding**, recorded as a descriptive observation about the reference
+implementation's parameter choice and carrying no soundness content.
+
+---

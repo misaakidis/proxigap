@@ -1,0 +1,135 @@
+==============================================================================
+A. THE ANCHORS
+==============================================================================
+    [PRESENT] B7's intertwining, the theorem's only input: "sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}"
+    [PRESENT] R157's scope condition, which travels here: "THE FULLY-ERASED ENDPOINT REQUIRES n A POWER OF TWO"
+    [PRESENT] the four-names precedent (R140b), the unification's shape: "FOUR-NAMES"
+    [PRESENT] R142d -- layers are frequency shells: "THESE ARE FREQUENCY SHELLS, NOT SPATIAL STACKING"
+  ALL ANCHORS PRESENT: True
+
+==============================================================================
+B. THE THEOREM -- DERIVED FROM B7 ALONE, THEN VERIFIED
+==============================================================================
+  THE DERIVATION NEEDS NO POLYNOMIALS AND NO INSTRUMENT.  B7 banks
+  sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}, so iterating k times gives
+      spectrum of fold^k(c) at r  =  spectrum of c at 2^k r.
+  A vector is CONSTANT exactly when its spectrum vanishes at every
+  r != 0.  So fold^k(c) IS CONSTANT IFF sigma_n(c) VANISHES AT EVERY
+  NONZERO MULTIPLE OF 2^k.  Now let the codeword be BAND-LIMITED with
+  band edge D, i.e. sigma_n(c)_r = 0 for r >= D (rate = D/n).  The
+  nonzero multiples of 2^k below D are 2^k, 2*2^k, ..., and there are
+  NONE exactly when 2^k >= D.  THEREFORE:
+      fold^k(c) is constant  <==  2^k >= D = n * rate,
+      i.e.  k >= log2 n - log2(1/rate),
+  and the domain runs out at k = log2 n.  SO A RATE-1/2^s CODEWORD
+  ARRIVES AT CONSTANCY EXACTLY s = log2(1/rate) FRAMES EARLY.
+  THE CONVERSE DIRECTION IS GENERIC, NOT UNIVERSAL, and saying so is
+  part of the theorem: at k = v - s - 1 the multiple 2^k is below D, so
+  constancy requires sigma_n(c)_{2^k} = 0 -- true for special codewords
+  (a polynomial with no surviving even part) and false generically.
+
+  VERIFIED IN-MODEL over a real prime, honest codewords built as random
+  polynomials of degree exactly D - 1 evaluated on mu_n, folded with the
+  plain corpus fold:
+         n   v   s  D = n*rate  predicted v-s  measured arrival  melt arrival   hit
+        64   6   1          32              5                 5             6  True
+        64   6   2          16              4                 4             6  True
+        64   6   3           8              3                 3             6  True
+        64   6   4           4              2                 2             6  True
+       256   8   1         128              7                 7             8  True
+       256   8   2          64              6                 6             8  True
+       256   8   3          32              5                 5             8  True
+       256   8   4          16              4                 4             8  True
+      1024  10   1         512              9                 9            10  True
+      1024  10   2         256              8                 8            10  True
+      1024  10   3         128              7                 7            10  True
+      1024  10   4          64              6                 6            10  True
+      4096  12   1        2048             11                11            12  True
+      4096  12   2        1024             10                10            12  True
+      4096  12   3         512              9                 9            12  True
+      4096  12   4         256              8                 8            12  True
+  EVERY CELL A HIT: True
+  AND THE MELT ARRIVES ONLY WHEN THE DOMAIN RUNS OUT, at k = v, in
+  every row -- the contrast the films draw as a sectored core.
+
+  THE HYPOTHESIS, STATED HONESTLY AS THE BRIEF REQUIRES: PLAIN CORPUS
+  FOLD (no FRI challenge, so B7 is an identity); RATE AN EXACT NEGATIVE
+  POWER OF TWO (else n*rate is not a 2-power and the multiples-of-2^k
+  count does not close); n = 2^v (R157's scope condition, and the same
+  reason -- the tower must halve all the way).  Outside those the
+  statement is not claimed.
+
+==============================================================================
+C. THE UNIFICATION -- THREE COORDINATES, ONE NUMBER
+==============================================================================
+  THE COMMON CAUSE IS ONE LINE: THE BAND FRACTION IS FOLD-INVARIANT.
+  By B7 the surviving spectrum after k folds is {r : 2^k r < D} =
+  {0, ..., D/2^k - 1}, so the band edge is D/2^k while the domain is
+  n/2^k -- BOTH HALVE, so the fraction D/n = rate is unchanged at every
+  frame.  A fold-invariant fraction is exactly what a METER reads.
+         n   s          band edges down the tower    fractions  invariant
+        64   2                   [16, 8, 4, 2, 1]       {0.25}          1
+        64   3                       [8, 4, 2, 1]      {0.125}          1
+      1024   2          [256, 128, 64, 32, 16, 8]       {0.25}          1
+      1024   3            [128, 64, 32, 16, 8, 4]      {0.125}          1
+
+  NOW THE THREE COORDINATES, EACH COMPUTED FROM THE SAME BAND:
+  (i) EXTINCT v_2-SHELLS.  Layer j is {r : v_2(r) = j}; its smallest
+      element is 2^j; so layer j is entirely outside the band exactly
+      when 2^j >= D, i.e. j >= v - s -- which is s layers.  MEASURED:
+    n=2^6  s=2: extinct layers [4, 5] -> count 2  (s = 2)
+    n=2^6  s=3: extinct layers [3, 4, 5] -> count 3  (s = 3)
+    n=2^10 s=2: extinct layers [8, 9] -> count 2  (s = 2)
+    n=2^10 s=3: extinct layers [7, 8, 9] -> count 3  (s = 3)
+    n=2^16 s=2: extinct layers [14, 15] -> count 2  (s = 2)
+    n=2^16 s=3: extinct layers [13, 14, 15] -> count 3  (s = 3)
+  (ii) DARK MULTIPOLES PER FRAME: the instruments measure s at every
+       frame that has s scales to hold it.  READ DESCRIPTIVELY from the
+       committed fall metrics:
+    babybear/  honest: dark_scales per frame [3, 3, 3, 3, 3, 3, 3, 3]...; band_frac values ['0.125000']
+    babybear/ corrupt: dark_scales per frame [0, 0, 0, 0, 0, 0, 0, 0]...; band_frac values ['1.000000']
+  (iii) ARRIVAL TIME: s frames early, item B, measured at 16 cells.
+
+  SO THE THREE ARE ONE NUMBER IN THREE INSTRUMENT COORDINATES --
+  v_2-SHELLS, HAAR SCALES, ARRIVAL TIME -- ALL EQUAL log2(1/rate),
+  BECAUSE ALL THREE READ THE SAME FOLD-INVARIANT BAND FRACTION.  The
+  R140b four-names shape a further time: one object, several
+  instrument-side names, and the composition is strict rather than
+  analogical because each coordinate is derived above from the same
+  band-edge statement.
+
+==============================================================================
+D. THE DESIGN POINT -- A DESCRIPTIVE OBSERVATION
+==============================================================================
+  THE ARRIVAL FRAME HAS A SECOND DESCRIPTION, AND IT IS THE ONE THE
+  PROTOCOL USES.  At frame k = v - s the domain has n/2^{v-s} = 2^s =
+  1/rate POINTS.  So 'the honest word becomes constant' and 'the domain
+  reaches 1/rate points' are the same frame, by arithmetic:
+    n=2^10 s=2: arrival frame 8, domain there = 2^2 = 4 points = 1/rate
+    n=2^10 s=3: arrival frame 7, domain there = 2^3 = 8 points = 1/rate
+    n=2^10 s=4: arrival frame 6, domain there = 2^4 = 16 points = 1/rate
+    n=2^16 s=2: arrival frame 14, domain there = 2^2 = 4 points = 1/rate
+    n=2^16 s=3: arrival frame 13, domain there = 2^3 = 8 points = 1/rate
+    n=2^16 s=4: arrival frame 12, domain there = 2^4 = 16 points = 1/rate
+
+  AND THE REFERENCE IMPLEMENTATION STOPS EXACTLY THERE.  From
+  rust/README.md, quoted: rate '1/8 (log_blowup = 3)' with 'honest
+  message degree < n/8'; and 'final layer | 8 points | terminal constant
+  code, sent in clear'; with the folding described as running 'down the
+  tower; the final layer (degree < 1, i.e. constant)'.  SO THE
+  INSTRUMENT RE-DERIVED THE PROTOCOL'S TERMINAL-LAYER DESIGN POINT: THE
+  HONEST WORD IS CONSTANT PRECISELY WHEN FRI STOPS FOLDING, AND THAT IS
+  WHY THE TERMINAL LAYER CAN BE SENT IN THE CLEAR -- there is nothing
+  left to hide, the layer being one repeated value for an honest
+  prover.  DESCRIPTIVE AND DICTIONARY-LEVEL: this is an observation
+  ABOUT THE REFERENCE IMPLEMENTATION's parameter choice, NOT a
+  soundness claim, NOT a proof about FRI, and NOT a statement about the
+  protocol's security -- the rate-only soundness heuristic in the same
+  README carries its own honest caveat and is untouched here.
+
+  COUNTING LAW ON THE NEW PHRASINGS: the theorem (B) is a strict
+  consequence of B7 plus band-limitation, both banked, so it adds a
+  DERIVATION and no new object; the unification (C) is a naming of one
+  banked number in three coordinates; the design point (D) is
+  descriptive.  NONE supplies a new constraint, bound or computation on
+  harith.  ALL ARE LENSES; BIT-GAIN 0.
