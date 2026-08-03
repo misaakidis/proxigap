@@ -1,0 +1,116 @@
+==============================================================================
+A. THE BOUNDED QUESTION -- BOTH ENCODINGS PRICED AT THE SAME INSTANCES
+==============================================================================
+
+  GENERIC ARITHMETIZATION OF THE HAMILTONICITY *VERIFIER* (the QAP/AIR
+  pattern the corpus already banks).  Witness: a permutation sigma on the N
+  vertices, plus a rank labelling l.  Three constraint families, all standard:
+     (i)   sigma is a permutation        -- grand-product / permutation argument
+     (ii)  every arc (i, sigma(i)) is present -- a LOOKUP into the arc set
+     (iii) sigma is a SINGLE N-cycle     -- l(sigma(i)) = l(i) + 1 mod N with l
+                                            a bijection onto Z/N
+  Trace length T ~ N + |E| rows.  Prover cost ~ O(T log T) field operations
+  (FRI / low-degree extension).  Proof size polylog(T).  VERIFIER RELATION IS
+  IN P -- that is the whole design.
+
+  HC-POLYNOMIAL ENCODING.  HC(w) = sum over Hamiltonian cycles of the product
+  of arc weights; not identically zero iff Hamiltonian.  To prove ANY statement
+  about HC(w) the prover must first COMPUTE HC(w).  Monomial count (N-1)!;
+  best known evaluation is permanent-grade, i.e. Ryser 2^N * N for the directed
+  case, or Bjorklund's O*(1.657^N) for undirected Hamiltonicity (OWN-KNOWLEDGE,
+  UNSCANNED -- and note the verdict below does not depend on which is used,
+  because every candidate is exponential).
+
+          N   AIR trace        AIR ops   log2 Ryser   log2 Bjork   log2 (N-1)!
+         20          80            506         24.3         14.6          56.8
+         50         200       1.53e+03         55.6         36.4         208.6
+        100         400       3.46e+03        106.6         72.9         518.1
+       1000        4000       4.79e+04       1010.0        728.6        8519.4
+    1000000     4000000       8.77e+07    1000019.9     728573.6    18488864.9
+
+  THE ANSWER IS NOT CLOSE AND IT IS NOT A TUNING QUESTION.  The generic
+  encoding is LINEAR-TIMES-LOG in the instance; every HC-polynomial
+  encoding is EXPONENTIAL for the prover.  At N = 100 the AIR prover does
+  about 3458 field operations while the HC route needs at least
+  2^73 -- a gap of 2^61.
+
+  AND THE STRUCTURAL REASON, WHICH IS THE ROUND'S SENTENCE:
+    A PROOF SYSTEM ARITHMETIZES THE VERIFIER, NOT THE LANGUAGE.
+  The verifier relation for Hamiltonicity is in P (check a permutation),
+  so its arithmetization is cheap.  The HC polynomial deliberately
+  packages the ENTIRE SEARCH into one algebraic object, which is the
+  opposite design goal -- it is a tool for ALGORITHMS, not for proofs.
+
+  AND THE AXIS THE INSTINCT WANTED IS ALREADY CLOSED: a STARK proof of
+  the Hamiltonicity verifier is ALREADY succinct (polylog in T), so there
+  is no succinctness left to buy.  The only axis with room is PROVER
+  TIME, and the HC encoding makes it exponential.  IT LOSES ON THE ONLY
+  AXIS WHERE THERE WAS ROOM.
+
+==============================================================================
+B. THE PIT / SCHWARTZ-ZIPPEL BRIDGE, STATED PRECISELY
+==============================================================================
+  WHAT IT GIVES.  deg HC = N (each monomial is a product of N arc
+  weights), so for a uniform random w in F^|E| with F large,
+     HC not identically 0  =>  Pr[HC(w) != 0] >= 1 - N/|F|.
+  ONE-SIDED AND EXACT IN ONE DIRECTION: if the digraph is NOT
+  Hamiltonian the polynomial is the EMPTY SUM, identically zero, so
+  every evaluation is 0 -- no false positives at all.
+    N =      100, |F| = 2^64: one-sided error <= N/|F| = 2^-57.4
+    N =      100, |F| = 2^256: one-sided error <= N/|F| = 2^-249.4
+    N =     1000, |F| = 2^256: one-sided error <= N/|F| = 2^-246.0
+    N =  1000000, |F| = 2^256: one-sided error <= N/|F| = 2^-236.1
+
+  WHAT IT DOES NOT GIVE, AND THIS IS THE PRECISION THE BRIEF ASKS FOR.
+  (1) It is a DECISION procedure CONDITIONAL ON BEING ABLE TO EVALUATE,
+      and evaluation is the hard part -- see A.
+  (2) A nonzero evaluation is a CERTIFICATE OF EXISTENCE TO SOMEONE WHO
+      TRUSTS THE COMPUTATION.  It is NOT a witness in the NP sense: it
+      exhibits no cycle, and the verifier cannot recheck it without
+      redoing the exponential work.
+  (3) Making it verifiable means arithmetizing the EVALUATION ALGORITHM
+      -- i.e. proving a Bjorklund-style 1.657^N computation -- which is
+      strictly worse than arithmetizing the O(N) witness-checker.
+  (4) SO IT IS NOT A COMMITMENT SCHEME.  A commitment needs the prover
+      to compute the committed object efficiently; HC is permanent-hard
+      (Kogan -- OWN-KNOWLEDGE, UNSCANNED).  The note's own triage was
+      right and this round confirms it quantitatively.
+
+==============================================================================
+C. THE CHAR-2 ITEM IS A PRECONDITION KILL, NOT A FLAG
+==============================================================================
+  Char 2 is where HC/permanent objects become determinant-like, because
+  the sign character of S_N is trivial there and per = det.
+  BUT THE CRYSTAL CANNOT USE IT, BY AXIOM: admissibility requires
+  p = 1 mod n with n = 2^v and v >= 2, so p = 1 mod 4 and p IS ODD.
+    v = 2: n =    4; any admissible p = 1 mod 4 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 3: n =    8; any admissible p = 1 mod 8 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 4: n =   16; any admissible p = 1 mod 16 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 5: n =   32; any admissible p = 1 mod 32 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 6: n =   64; any admissible p = 1 mod 64 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 7: n =  128; any admissible p = 1 mod 128 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+    v = 8: n =  256; any admissible p = 1 mod 256 is odd (p = 1 mod 4: True); char(F_p) = p != 2
+  So char(F_p) is NEVER 2 for any admissible instance, and the char-2
+  route is unavailable to the crystal before any complexity question is
+  asked.  THE RHYME WITH R123 IS A COINCIDENCE OF THE WORD 'SIGN' AND
+  THE TWO ABSENCES ARE DIFFERENT OBJECTS: R123's is the absence of an
+  ORDER on F_p (p = 1 mod 4 makes -1 a square, R89), while char 2 is the
+  triviality of a CHARACTER OF S_N.  Same word, different structures --
+  and our p = 1 mod 4 is what causes the first and forbids the second.
+  FLAG-LEVEL ONLY, as the brief instructs, now with a reason.
+
+==============================================================================
+D. THE BANKED PRECEDENT: THE CORPUS HAS RUN THIS PATTERN BEFORE
+==============================================================================
+  R99 (SAYRE.IS.FINITENESS.IN.DISGUISE.AND.THE.EQUIVARIANT.CERTIFICATE.
+  SPACE.EXCEEDS.BRUTE.FORCE, THM): take the NP-ish property, characterise
+  it by polynomial (non-)vanishing, and certify -- and the kill was
+  QUANTITATIVE.  The equivariant certificate space was priced at
+  2^1048537 against a brute-force search of 2^1048519.5:
+    certificate space 2^1048537  vs  brute force 2^1048519.5
+    ratio 2^17.5 -- the 'shortcut' is 185364x LARGER
+  SO THE HC SEED IS A THIRD INSTANCE OF A PATTERN THE CORPUS HAS ALREADY
+  PRICED TWICE (R99's Sayre-Nullstellensatz, and R111's compression
+  budget where every symmetry compressor totalled TENS OF BITS against a
+  deficit of ~10^6 orders).  ALGEBRAIC CHARACTERISATION IS CHEAP;
+  ALGEBRAIC CERTIFICATION IS NOT, AND THE CORPUS'S OWN LEDGER SAYS SO.

@@ -32329,3 +32329,170 @@ placement's real content is that these are **two** schemes joined by the fold, w
 *is* that vertex count.
 
 ---
+
+## R136 (task #201, the HC-polynomial round) — **the bounded applications question has a decisive answer and it is not close: the HC encoding loses to generic arithmetization by an exponential, and it loses on the only axis where there was room.** A proof system **arithmetizes the verifier, not the language** — Hamiltonicity's verifier is in P, so its AIR is `O(N log N)`, while every HC evaluation is exponential (`2^73` against `3458` field ops at `N = 100`). Succinctness was already polylog, so nothing was left to buy. Char 2 is a **precondition kill**, not a flag: admissibility forces `p ≡ 1 mod 4`, so `char(𝔽_p) ≠ 2` **by axiom** (2026-08-03)
+
+*Adjudicates `notes/proximity_droplets_hamiltonicity.md` part 2. **An applications adjudication, not a
+route**, exactly as the brief scopes it. Verification in
+`experiments/r136_hc_polynomial_arithmetization.py` — elementary arithmetic, both encodings costed at
+the same instance sizes. **Own-knowledge flags, none load-bearing:** Kogan's exact theorem, Björklund's
+determinant sums and the char-2 HC structure are UNSCANNED, and the verdict is independent of which
+exponential evaluation bound is used, because every candidate is exponential. Part 1.iv's droplet-shadow
+question rides along for REGISTRATION only and is not adjudicated.*
+
+### R136.0 Verdicts
+
+```text
+   ITEM 1  THE BOUNDED QUESTION, PRICED, AND THE ANSWER IS NOT CLOSE.  Generic arithmetization of
+   [KILL]   the Hamiltonicity VERIFIER is the QAP/AIR pattern the corpus already banks: witness a
+   [EXACT]  permutation sigma plus a rank labelling l, with three standard constraint families --
+            (i) sigma is a permutation (grand product), (ii) every arc (i, sigma(i)) is present
+            (a lookup), (iii) sigma is a SINGLE N-cycle, forced by l(sigma(i)) = l(i)+1 mod N
+            with l a bijection onto Z/N.  Trace T ~ N + |E|, prover O(T log T), proof polylog.
+            THE HC-POLYNOMIAL ENCODING REQUIRES THE PROVER TO EVALUATE HC(w) FIRST, and that is
+            permanent-grade: (N-1)! monomials, Ryser N*2^N, Bjorklund O*(1.657^N).  MEASURED at
+            N = 20/50/100/1000/10^6, AIR ops 506 / 1530 / 3458 / 47900 / 8.8e7 against log2 of
+            the best HC evaluation 14.6 / 36.4 / 72.9 / 728.6 / 728574.  AT N = 100 THE GAP IS
+            2^61.  LINEAR-TIMES-LOG AGAINST EXPONENTIAL: not a tuning question
+   ITEM 1b AND THE STRUCTURAL REASON IS THE ROUND'S SENTENCE: A PROOF SYSTEM ARITHMETIZES THE
+   [SHARP]  VERIFIER, NOT THE LANGUAGE.  The verifier relation for Hamiltonicity is in P -- check
+            a claimed permutation -- so its arithmetization is cheap by construction.  The HC
+            polynomial deliberately packages THE ENTIRE SEARCH into one algebraic object, which
+            is the OPPOSITE design goal.  It is a tool for ALGORITHMS, not for proof systems, and
+            the two disciplines want opposite things from the same object
+   ITEM 1c AND THE AXIS THE INSTINCT WANTED WAS ALREADY CLOSED, WHICH IS WHY THE LOSS IS TOTAL.
+   [SIZE]   A STARK proof of the Hamiltonicity verifier is ALREADY succinct -- polylog in T -- so
+            there is no succinctness left to buy.  The only axis with headroom is PROVER TIME,
+            and the HC encoding makes prover time EXPONENTIAL.  IT LOSES ON THE ONLY AXIS WHERE
+            THERE WAS ROOM.  The user's instinct located a real object; the direction of the
+            trade is what inverts
+   ITEM 2  THE PIT / SCHWARTZ-ZIPPEL BRIDGE, STATED PRECISELY AS THE BRIEF DEMANDS.  WHAT IT
+   [PREC]   GIVES: deg HC = N (each monomial is a product of N arc weights), so a uniform random
+   [EXACT]  w over a large field gives Pr[HC(w) != 0] >= 1 - N/|F| when HC is not identically
+            zero, ONE-SIDED AND EXACT IN ONE DIRECTION -- a non-Hamiltonian digraph makes HC the
+            EMPTY SUM, identically zero, so there are NO false positives at all.  Error at
+            |F| = 2^256: 2^-249.4 at N = 100, 2^-246.0 at N = 1000, 2^-236.1 at N = 10^6.  THE
+            RANDOMISATION IS FREE; THE EVALUATION IS THE PROBLEM.  WHAT IT DOES NOT GIVE, four
+            points.  (a) It is a decision procedure CONDITIONAL ON BEING ABLE TO EVALUATE.  (b) A
+            nonzero evaluation is a CERTIFICATE OF EXISTENCE TO SOMEONE WHO TRUSTS THE
+            COMPUTATION -- not an NP witness: it exhibits no cycle and the verifier cannot
+            recheck it without redoing the exponential work.  (c) Making it verifiable means
+            arithmetizing the EVALUATION ALGORITHM, i.e. proving a 1.657^N computation, strictly
+            worse than arithmetizing the O(N) witness-checker.  (d) SO IT IS NOT A COMMITMENT
+            SCHEME: a commitment needs the prover to compute the committed object efficiently and
+            HC is permanent-hard.  THE NOTE'S OWN TRIAGE WAS RIGHT AND THIS ROUND CONFIRMS IT
+            QUANTITATIVELY RATHER THAN BY ASSERTION
+   ITEM 3  THE CHAR-2 ITEM IS A PRECONDITION KILL, NOT MERELY A FLAG -- and this is the round's
+   [KILL]   one upgrade over the brief.  Char 2 is where permanent-type objects become
+   [AXIOM]  determinant-like, because the sign character of S_N is trivial there and per = det.
+            BUT THE CRYSTAL CANNOT USE IT BY AXIOM: admissibility requires p = 1 mod n with
+            n = 2^v and v >= 2, so p = 1 mod 4 and p IS ODD, hence char(F_p) IS NEVER 2 at any
+            admissible instance (checked v = 2..8).  The char-2 route is unavailable BEFORE any
+            complexity question is asked
+   ITEM 3b AND THE R123 RHYME IS A COINCIDENCE OF THE WORD "SIGN", WITH THE TWO ABSENCES BEING
+   [FLAG]   DIFFERENT OBJECTS -- flag level only, as instructed, but now with a reason instead of
+            a resemblance.  R123's absence is of an ORDER on F_p (p = 1 mod 4 makes -1 a square,
+            R89's no-order); char 2's is the triviality of a CHARACTER OF S_N.  Different
+            structures, and the SAME hypothesis p = 1 mod 4 CAUSES the first while FORBIDDING the
+            second.  Nothing transports
+   ITEM 4  THE BANKED PRECEDENT, WHICH IS WHY THE ROUND COULD BE DECIDED SO FAST: THE CORPUS HAS
+   [CONF]   RUN THIS PATTERN BEFORE AND PRICED IT TWICE.  R99 (SAYRE.IS.FINITENESS.IN.DISGUISE.
+   [EXACT]  AND.THE.EQUIVARIANT.CERTIFICATE.SPACE.EXCEEDS.BRUTE.FORCE, THM) took an NP-ish
+            property, characterised it by polynomial non-vanishing, and certified -- and the kill
+            was QUANTITATIVE: the equivariant certificate space priced at 2^1048537 against a
+            brute-force search of 2^1048519.5, so the "shortcut" is 2^17.5 = 185364 times LARGER.
+            R111 priced the second instance: every symmetry compressor totals TENS OF BITS
+            against a deficit of ~10^6 orders of magnitude, i.e. the WRONG TYPE of compressor.
+            THE HC SEED IS THE THIRD INSTANCE OF ONE PATTERN: ALGEBRAIC CHARACTERISATION IS
+            CHEAP, ALGEBRAIC CERTIFICATION IS NOT
+   PHENOM  PHENOMENON -- "AN NP PROPERTY CHARACTERISED BY A POLYNOMIAL NOT VANISHING".
+   [NATIVE] CRYSTAL-NATIVE, AND THE NATIVE INSTANCE IS harith ITSELF.  A fibre is degenerate iff a
+            specific system has a nontrivial solution, and the corpus's own algebraic
+            characterisation (Sayre + the magnitude ideal, R99) is exactly this shape -- which is
+            why R99's pricing is the right precedent rather than an analogy.  The account is
+            older and sharper than the import: not only is the pattern native, its FAILURE MODE
+            is native too, and it has a number attached
+   ITEM 5  THE DROPLET-SHADOW QUESTION (part 1.iv) IS REGISTERED, NOT ADJUDICATED, as instructed
+   [->REG]  -- and one free observation is recorded because it fell out of the reading.  THE
+            QUESTION: is the proximity gap the CODE-SIDE SHADOW of domain ultrametricity, i.e.
+            does the all-or-almost-nothing dichotomy hold BECAUSE the folding domain is a droplet
+            tree?  THE OBSTACLE THE NOTE NAMES IS REAL AND MUST BE SURVIVED: Hamming space has NO
+            clopen balls and is NOT ultrametric, so no naive transport works.  THE FREE
+            OBSERVATION: the in-model precedent the note cites, R102's banked ABSENCE of
+            STRADDLING/STRADDLING critical pairs, is a statement about the TYPE CEILING at D = 2
+            and is therefore a statement about the DOMAIN side, not the code side -- so it is
+            evidence that the domain has no straddlers, which is what ultrametricity already
+            says, and NOT independent evidence that the code side inherits it.  Whoever runs it
+            should start by asking what carries the property ACROSS the fold, since that is the
+            only place the two sides meet (R136 does not answer this)
+   FENCE   ATTRIBUTION AND SCOPE.  Kogan's exact theorem, Bjorklund's determinant sums and the
+   [MAND]   char-2 HC structure are OWN-KNOWLEDGE, UNSCANNED, and flagged at every use.  NONE IS
+            LOAD-BEARING: item 1's verdict holds for ANY exponential evaluation bound, and item
+            3's kill is a fact about admissible primes that needs no external source.  NO ROUTE
+            CLAIM: nothing here bears on harith, nothing improves any bound, and the round is an
+            APPLICATIONS adjudication about proof-system engineering.  The cost model is the
+            standard one (O(T log T) prover, polylog proof) and is used comparatively, not as a
+            benchmark.  BIT-GAIN ZERO
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The bounded applications question — does the HC-polynomial encoding
+beat generic QAP/AIR arithmetization for the *specific* language of Hamiltonicity — has a decisive
+negative answer, priced at the same instance sizes on both sides: the generic route arithmetizes the
+**verifier**, whose relation is in P, giving a trace of `~N + |E|` rows and `O(T log T)` prover work
+(`3458` field operations at `N = 100`), while every HC-polynomial route requires the prover to
+**evaluate** a permanent-grade object first (`(N−1)!` monomials; best known `1.657^N`, i.e. `2^73` at
+`N = 100`) — **a gap of `2^61`, linear-times-log against exponential**. The structural reason is the
+round's sentence, **a proof system arithmetizes the verifier, not the language**, and it explains why
+the loss is total rather than parametric: STARK proofs of the verifier are *already* succinct at
+polylog size, so the only axis with headroom was prover time, and the HC encoding makes prover time
+exponential — it loses on the only axis where there was room. Schwartz–Zippel is stated precisely (a
+one-sided randomised decision procedure with error `≤ N/|F|`, `2^{−249}` at `N = 100` over a 256-bit
+field, **conditional on being able to evaluate**, exhibiting no cycle, and not a commitment scheme
+because commitments need the prover to compute the committed object efficiently); char 2 is a
+**precondition kill rather than a flag**, since admissibility forces `p ≡ 1 mod 4` so `char(𝔽_p) ≠ 2`
+at every admissible instance; and the whole verdict rests on a pattern the corpus has already priced
+twice — R99's equivariant certificate space at `2^17.5` **larger** than the brute force it replaced,
+and R111's symmetry compressors at tens of bits against `~10^6` orders — making the HC seed the third
+instance of *algebraic characterisation is cheap, algebraic certification is not*.
+
+### R136.2 What changed
+
+```text
+   KILLED        THE HC-POLYNOMIAL ENCODING AS AN ARITHMETIZATION FOR HAMILTONICITY: it loses to
+   [EXACT]       the generic verifier-AIR by 2^61 at N = 100 and by an exponential at every N.
+                 Priced both sides: AIR 506/1530/3458/47900/8.8e7 ops at N = 20/50/100/1000/10^6
+                 against log2(best HC evaluation) 14.6/36.4/72.9/728.6/728574
+   BANKED        THE SENTENCE: A PROOF SYSTEM ARITHMETIZES THE VERIFIER, NOT THE LANGUAGE.  The
+   [SHARP]       verifier relation is in P; the HC polynomial packages the whole search, which is
+                 the opposite design goal.  A tool for ALGORITHMS, not for proof systems
+   SIZED         AND THE LOSS IS TOTAL BECAUSE THE OTHER AXIS WAS ALREADY CLOSED: STARK proofs of
+                 the verifier are already polylog, so only prover time had headroom, and the HC
+                 encoding makes it exponential
+   PRECISED      SCHWARTZ-ZIPPEL: one-sided (no false positives -- a non-Hamiltonian digraph makes
+   [EXACT]       HC the empty sum), error <= N/|F| = 2^-249.4 at N = 100 over a 256-bit field, and
+                 CONDITIONAL ON EVALUATION.  A nonzero evaluation is a certificate to whoever
+                 trusts the computation, NOT an NP witness -- no cycle exhibited, no recheck
+                 without redoing the exponential work.  NOT A COMMITMENT SCHEME
+   KILLED        THE CHAR-2 ROUTE, BY AXIOM: admissibility forces p = 1 mod n with n = 2^v, v >= 2,
+   [AXIOM]       hence p = 1 mod 4 and char(F_p) != 2 at EVERY admissible instance (v = 2..8
+                 checked).  Unavailable before any complexity question is asked
+   FLAGGED       THE R123 RHYME IS A COINCIDENCE OF THE WORD "SIGN": R123's absence is of an ORDER
+                 on F_p, char 2's is the triviality of a CHARACTER OF S_N -- and the same
+                 hypothesis p = 1 mod 4 CAUSES the first while FORBIDDING the second
+   CONFIRMED     THE THIRD INSTANCE OF A TWICE-PRICED PATTERN: R99's certificate space 2^1048537
+   [3rd]         against brute force 2^1048519.5 (2^17.5 = 185364x LARGER), and R111's compressors
+                 at tens of bits against ~10^6 orders.  ALGEBRAIC CHARACTERISATION IS CHEAP;
+                 ALGEBRAIC CERTIFICATION IS NOT
+   PHENOM        "AN NP PROPERTY CHARACTERISED BY POLYNOMIAL NON-VANISHING" IS CRYSTAL-NATIVE, and
+   [NATIVE]      the native instance is harith itself via R99's Sayre + magnitude ideal -- which is
+                 why R99 is the precedent rather than an analogy: the pattern is native AND its
+                 failure mode is native, with a number attached
+   REGISTERED    THE DROPLET-SHADOW QUESTION (part 1.iv), NOT ADJUDICATED.  One free observation:
+   [->FUTURE]    R102's banked no-STRADDLING result is a DOMAIN-side statement at the type ceiling,
+                 so it re-states ultrametricity rather than showing the CODE side inherits it --
+                 whoever runs it should start from what carries the property ACROSS the fold
+   BIT-GAIN      0.0000
+```
+
+---
