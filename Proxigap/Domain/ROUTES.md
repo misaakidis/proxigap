@@ -33151,3 +33151,114 @@ misquotation inside R113 is caught and corrected** — `Q = (n/2)B`, not `nB`, s
 halves while every qualitative statement of R113 stands.
 
 ---
+
+## R141 (the droplet-shadow adjudication) — **KILL, with the absence named and measured: the gap is FIELD-GENERIC.** The dichotomy's mechanism is **affine rigidity over a field**, and it holds identically on domains with no 2-adic tree and no group structure at all (`INTERMEDIATE = 0` on all four, including a random subset of `𝔽_193`). Hamming space fails the strong triangle inequality on **~33% of triples**, not marginally. And R102's no-straddle turns out **not to be an ultrametric theorem either** — its own proof says "no archimedean or `p`-adic input" — so it is a rhyme, not an avatar: **three all-or-nothing statements, three unrelated mechanisms** (2026-08-03)
+
+*Adjudicates the registered question of `notes/proximity_droplets_hamiltonicity.md` §1.iv, carried
+forward from R136's registration. Verification in `experiments/r141_droplet_shadow.py`. The banked
+proof structure was consulted before any test: `NAMES.GAP.AND.MCA` states the mechanism verbatim and
+`Proxigap/Domain/MCA.lean` carries it. Precondition test first on the transport. **Either outcome was
+content; this is the clean kill, and it retires a seductive conflation permanently.***
+
+### R141.0 Verdicts
+
+```text
+   LAYER 1  WHAT THE GAP LITERALLY IS, RESTATED FROM THE BANKED CLAIM SO THE TARGET IS EXACT.
+   [CITE]    NAMES.GAP.AND.MCA: "the measured quantity is PROXIMITY to the code, Delta(u,C), and
+             over a FAMILY -- a line {u + z v} -- the distribution of that proximity has a GAP".
+             The name refers to a gap in the DISTRIBUTION OVER THE FAMILY, not in the radius --
+             the banked claim flags that misreading explicitly.  It lives in HAMMING space, on the
+             CODE side
+   LAYER 2  WHAT IS ULTRAMETRIC IS THE DOMAIN, AND THE TWO METRICS ARE MEASURED AGAINST EACH
+   [MEAS]    OTHER.  Domain metric d(x,y) = 2^{-v_2(x-y)} on Z/2^v: STRONG TRIANGLE INEQUALITY
+   [EXACT]   HOLDS, ZERO VIOLATIONS over all triples at v = 4, 5, 6.  Hamming metric on {0,1}^N:
+             VIOLATIONS AT 200/560 = 35.7%, 1632/4960 = 32.9%, 13536/41664 = 32.5% of triples at
+             N = 4, 5, 6.  SO THE PROPERTY THE CONJECTURE WANTS TO TRANSPORT -- clopen balls,
+             nothing straddles -- IS PRECISELY THE PROPERTY THE TARGET METRIC LACKS, and it lacks
+             it on a THIRD of all triples rather than in edge cases.  The note's own caveat was
+             not merely a technicality to be finessed; it is the whole obstruction, quantified
+   LAYER 3  WHERE THEY GENUINELY MEET IS FRI, AND THE NOTE'S OWN SENTENCE SURVIVES INTACT: THE
+   [CONF]    DROPLETS STRUCTURE THE DESCENT, THE GAP LICENSES IT.  Two different objects, one
+             procedure.  That much is banked (M7/#134 for the FRI-fold comparison) and nothing in
+             this round disturbs it
+   LAYER 4  AND THE CANDIDATE LENS DIES, ON THE PROOF'S OWN INPUT INVENTORY.  THE MECHANISM,
+   [KILL]    QUOTED FROM THE BANKED CLAIM: "for a FIXED candidate agreement set S the map
+   [PREC]    gamma -> f1|_S + gamma f2|_S is affine into F^S, so the set of challenges agreeing on
+             S is an affine subspace of the line -- empty, a point, or all of it.  The
+             intermediate case is impossible for a fixed S.  An intermediate COUNT can therefore
+             only arise by unioning over many witness sets S, and that union is what the list size
+             controls."  READ AS AN INVENTORY, WHICH IS WHAT THE PRECONDITION TEST ASKS: the proof
+             uses (i) that F IS A FIELD, so affine solution sets are empty/point/whole; (ii) that
+             the family is a LINE, so the map is affine; (iii) DEGREE, via list decoding, to bound
+             the union over S.  IT USES NO METRIC ON THE DOMAIN, NO VALUATION, NO TREE AND NO
+             2-ADIC STRUCTURE ANYWHERE
+   ITEM D  THE DECISIVE TEST, AND IT IS THE ROUND'S PRODUCT: RUN THE DICHOTOMY ON DOMAINS THAT
+   [EXACT]  HAVE NO TREE.  4000 random trials each, over random lines, random candidate sets S and
+   [MEAS]   random codewords, counting how often {gamma : (f1 + gamma f2)|_S = c|_S} is empty, a
+            point, all of F, or INTERMEDIATE.  smooth mu_16 over F_193 (HAS the tree): 3730 / 270 /
+            0 / 0.  mu_3, odd prime order (NO 2-adic tree exists on it): 2657 / 1343 / 0 / 0.
+            mu_11 over F_199 (NO 2-adic tree): 3666 / 334 / 0 / 0.  A RANDOM 13-SUBSET of F_193
+            with NO GROUP STRUCTURE AT ALL: 3686 / 313 / 1 / 0.  THE INTERMEDIATE COUNT IS ZERO ON
+            EVERY DOMAIN.  THE DICHOTOMY IS FIELD-GENERIC AND THE DROPLET TREE IS NOT DOING THE
+            WORK -- which is exactly the honest kill-shape the brief pre-named
+   ITEM E  R102's NO-STRADDLE IS A RHYME, NOT AN AVATAR, AND READING ITS PROOF IS WHAT DECIDES
+   [KILL]   IT.  Its banked theorem excludes STRADDLING/STRADDLING from the D = 2 critical-pair
+   [PREC]   catalogue, which LOOKS like a clopen-ball statement.  BUT ITS OWN PROOF DESCRIPTION IS
+            DECISIVE AND SELF-DISQUALIFYING FOR THIS PURPOSE: "PROOF, four finite steps, NO
+            ANALYSIS AND NO ARCHIMEDEAN OR p-ADIC INPUT" -- a syndrome computation
+            (g^x + g^y = 0 iff y - x = n/2) plus a LEX-MIN argument on bitmask order over the
+            AGL(1, Z/n) orbit.  SO R102's NO-STRADDLE IS NOT AN ULTRAMETRIC THEOREM EITHER, and
+            R136's registered free observation is sharpened: it is not merely a domain-side
+            statement, IT IS NOT EVEN AN ULTRAMETRIC ONE
+   PHENOM  PHENOMENON -- "AN ALL-OR-NOTHING DICHOTOMY WITH NO INTERMEDIATE REGIME".  CRYSTAL-
+   [NATIVE] NATIVE, TWICE OVER, BY MECHANISMS UNRELATED TO EACH OTHER AND TO THE GAP'S.  THREE
+   [3-WAY]  STATEMENTS, THREE CAUSES: (1) THE PROXIMITY GAP -- AFFINE RIGIDITY OVER A FIELD;
+            (2) ULTRAMETRIC BALLS -- THE STRONG TRIANGLE INEQUALITY; (3) R102's TYPE CEILING --
+            LEX-MIN / AGL-ORBIT COMBINATORICS.  Same SHAPE, three different producers.  AND THAT
+            IS THE POINT: a shared shape arising from three unrelated mechanisms is the signature
+            of a GENERIC phenomenon rather than of a common root, which is exactly what R134's
+            null-model discipline says to conclude when a pattern has many independent producers.
+            The conjecture proposed a common root; the round finds three roots
+   VERDICT THE CONJECTURE IS KILLED, AND WHAT REPLACES IT IS SAYABLE AND USEFUL: THE GAP IS
+   [SHARP]  FIELD-GENERIC; THE TREE ONLY ORGANIZES THE RECURSION.  Droplets structure the descent,
+            the gap licenses it -- two objects, one procedure.  THE CONVERSE READING IS ALSO NOW
+            CLOSED: one cannot argue from the gap back to the domain either, since the gap holds
+            on domains with no group structure at all.  A SEDUCTIVE CONFLATION IS RETIRED
+            PERMANENTLY, which the brief named as the full value of a clean kill
+   FENCE   SCOPE AND ATTRIBUTION.  The measurement tests the AFFINE-RIGIDITY CORE, which is the
+   [MAND]   banked mechanism's first step, not the full BCIKS-lineage theorem: the union-over-S
+            step is bounded by LIST DECODING, which is a DEGREE argument and likewise carries no
+            domain metric, but this round did not re-derive it and cites it.  Nothing here
+            evaluates the gap's QUANTITATIVE parameters, improves any bound, or bears on harith --
+            it adjudicates a proposed EXPLANATION of the gap's shape and finds the explanation
+            unnecessary.  The three-mechanism phenomenon line is a placement, not a theorem about
+            all-or-nothing dichotomies in general.  R136's registration is hereby DISCHARGED.
+            BIT-GAIN ZERO
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The droplet-shadow conjecture is **killed, with the absence named
+and measured**: the proximity gap's mechanism is **affine rigidity over a field** — for a fixed
+candidate agreement set the challenge set is an affine subspace of the line, so *empty, a point, or all
+of it*, with the intermediate case impossible — and its input inventory is (i) `𝔽` is a field, (ii) the
+family is a line, (iii) degree bounds the union over witness sets, with **no metric, no valuation, no
+tree and no 2-adic structure anywhere**. The decisive test makes that concrete rather than merely
+asserting it: run the same dichotomy on domains that *have no tree* — `μ_3` and `μ_11` of odd prime
+order, and a **random 13-subset of `𝔽_193` with no group structure at all** — and the intermediate
+count is **zero on every one**, exactly as on the smooth `μ_16` that does have the tree. Meanwhile the
+obstruction the note flagged is not a technicality to be finessed but the whole story, quantified:
+the domain metric satisfies the strong triangle inequality with **zero violations**, while Hamming
+space violates it on **35.7% / 32.9% / 32.5%** of triples at `N = 4, 5, 6`. And the in-model precedent
+does not rescue it — R102's no-straddle *looks* like a clopen-ball statement but its own banked proof
+says **"four finite steps, no analysis and no archimedean or `p`-adic input"**, so it is orbit
+combinatorics, a rhyme rather than an avatar, sharpening R136's registered observation from
+*domain-side* to *not even ultrametric*. The phenomenon line is the round's keeper: **an all-or-nothing
+dichotomy with no intermediate regime is crystal-native twice over, by three mutually unrelated
+mechanisms** — affine rigidity, the strong triangle inequality, and lex-min orbit combinatorics — and a
+shape produced by three independent causes is the signature of a **generic** phenomenon, not of a
+common root, which is precisely what R134's null-model discipline instructs. What survives is the
+note's own sentence, now earned rather than hoped: **the droplets structure the descent, the gap
+licenses it — two objects, one procedure** — with the converse route closed too, since the gap holds
+where there is no domain structure to argue back to.
+
+---
