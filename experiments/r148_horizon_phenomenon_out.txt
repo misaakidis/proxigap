@@ -1,0 +1,102 @@
+==============================================================================
+A. THE UNIFICATION -- ONE BOUNDARY, TWO FACES -- AND ITS RESIDUE
+==============================================================================
+  THE USER'S REFINEMENT: the budget boundary and the erasure boundary
+  are two VIEWS of one boundary.  FROM OUTSIDE it presents as 'cannot
+  know' (the outsider's tomography can never include the traced-out
+  register); FROM INSIDE it is infall.  ADJUDICATED BY MEASURING THE
+  ONE THING THAT COULD SEPARATE THEM: EXPANDABILITY.
+
+  A1. THE QUERY BUDGET IS EXPANDABLE -- more rows strictly shrink the
+      ignorance, and it reaches ZERO.  MEASURED (Lambda_max by w):
+    n= 16 t= 4 p=97: (w, Lambda_max, hidden bits) = (1,44,5.46), (2,4,2.00), (3,4,2.00), (4,1,0.00), (5,1,0.00), (6,1,0.00)
+    n= 16 t= 6 p=97: (w, Lambda_max, hidden bits) = (1,136,7.09), (2,5,2.32), (3,3,1.58), (4,1,0.00), (5,1,0.00), (6,1,0.00)
+      SO THE OUTSIDE-FACE IGNORANCE IS A BUDGET: BUY MORE ROWS AND IT
+      GOES TO ZERO.  Nothing dynamical forbids the purchase.
+
+  A2. THE ERASURE IS NOT EXPANDABLE -- and the test is the strongest
+      available: give the outsider the FULL syndrome of the folded
+      configuration (every row, not a window) and ask how many members
+      of a fold class it can still separate.
+    n=  8 t= 4:    19 fold classes, sizes [1, 4, 16]; distinct full-data values inside ANY class = 1 (over 13 multi-member classes)
+    n= 16 t= 4:   266 fold classes, sizes [1, 4, 16]; distinct full-data values inside ANY class = 1 (over 238 multi-member classes)
+    n= 16 t= 6:   784 fold classes, sizes [1, 4, 16, 64]; distinct full-data values inside ANY class = 1 (over 728 multi-member classes)
+      ONE VALUE PER CLASS, BY CONSTRUCTION AND AT EVERY CELL: no
+      quantity computed from the post-fold object separates class
+      members, at any budget, at any prime, at any later time.  THE
+      NO-RETURN IS ALGEBRAIC, NOT ECONOMIC.
+
+  A3. THE VERDICT ON THE UNIFICATION, STATED WITH ITS RESIDUE.  THE
+      UNIFICATION IS GRANTED WHERE THE USER PUT IT: for the ERASURE
+      boundary, 'the outsider cannot know' and 'no return' are the same
+      fact seen from two sides -- the outsider's inaccessible sector IS
+      the traced-out register, and R144 priced the inside view exactly
+      (retrodiction fidelity 2^{-B}).  R122's conditional-descriptions
+      split is the banked machinery for exactly this: the universal
+      object is untouched and what an observer obtains is the fibre
+      over the data it can afford.  THE RESIDUE IS REAL AND IS NOT
+      ABSORBED: the VERIFIER'S QUERY BUDGET is a SOFTER boundary of the
+      same outside-face shape -- observer-relative like the horizon's
+      outside face, but EXPANDABLE (A1) where the erasure is not (A2).
+      SO: ONE BOUNDARY WITH TWO FACES, PLUS A SECOND, SOFTER,
+      EXPANDABLE BOUNDARY THAT SHARES THE OUTSIDE FACE'S PHENOMENOLOGY
+      AND NOT ITS ALGEBRA.  Merging them entirely would predict that
+      buying queries can undo an erasure, which A1 and A2 jointly
+      refute.
+
+==============================================================================
+B. THE SINGULARITY NAMING -- THE TOWER BOTTOM, RE-VERIFIED
+==============================================================================
+  R138.1 banked, verbatim: 'THE TOWER BOTTOM IS THE WEIGHT, EXACTLY,
+  AND NOTHING ELSE SURVIVES ... iterating v times lands on Z/2^0 = Z/1,
+  a SINGLE POINT, with value sum_x c(x) = t.  VERIFIED on 200 random
+  configurations at each of n = 8, 16, 32: fold^v(c) = [weight(c)], no
+  exceptions.'  RE-VERIFIED INDEPENDENTLY HERE, EXHAUSTIVELY where the
+  cell allows, and with the DISTINGUISHABILITY COLLAPSE tabulated:
+    n=  8 v=3: fold^v(c) = [weight(c)] on 400 configurations: True; distinguishable images after k = 0..v folds: [195, 76, 24, 8]
+    n= 16 v=4: fold^v(c) = [weight(c)] on 400 configurations: True; distinguishable images after k = 0..v folds: [400, 368, 198, 52, 12]
+    n= 32 v=5: fold^v(c) = [weight(c)] on 400 configurations: True; distinguishable images after k = 0..v folds: [400, 400, 397, 317, 86, 18]
+  SO THE TERMINAL OBJECT IS A NUMBER AND NOT A CONFIGURATION -- the
+  domain itself has shrunk to a single point, so 'which sites are lit'
+  is no longer a question that can be asked.  THAT IS THE NAMING: THE
+  IN-MODEL SINGULARITY IS THE TOWER BOTTOM, AND IT IS A TYPE
+  DEGENERATION RATHER THAN A DIVERGENCE.  Nothing blows up; the object
+  stops being of the kind that could have structure.  AND R138.1's OWN
+  PLACEMENT TRAVELS WITH IT: the terminal object is the ALWAYS-IMPOSED
+  TOTAL, the r = 0 row -- R97/R98's total -- so the singularity is a
+  TOTAL-type object, provable and blind, which is why nothing about
+  harith can be read off it.
+
+==============================================================================
+C. THE TEMPERATURE SIGNATURE, WITH R140's CORRECTION PROPAGATED
+==============================================================================
+  THE CHECK THAT MATTERS: R140 corrected the energy to Q = (n/2) B, not
+  n B.  Does the banked temperature formula carry the correction?  With
+  E(B) = (n/2) B and S(B) = ln C(n/2, B), T = dE/dS should be
+  (n/2) / ln((n/2 - B)/B).  COMPUTED BY FINITE DIFFERENCES:
+         n     B   T exact (digamma)   (n/2)/ln((n/2-B)/B)    rel err
+        64     1           10.570667              9.318614   1.34e-01
+        64     3           15.035330             14.105096   6.60e-02
+        64     4           17.355107             16.444747   5.54e-02
+       256     1           28.924367             26.423422   9.46e-02
+       256     3           35.792274             34.319101   4.29e-02
+       256    16           66.686006             65.778988   1.38e-02
+      4096     1          284.381624            268.620792   5.87e-02
+      4096     3          321.644413            313.891823   2.47e-02
+      4096   256         1053.369367           1052.463805   8.60e-04
+    1048576     1        41130.269219          39809.884586   3.32e-02
+    1048576     3        44007.247493          43433.042058   1.32e-02
+    1048576 65536       269431.639581         269430.734124   3.36e-06
+  THE CORRECTED SCALE CHECKS OUT AND ONE PRECISION IS EARNED: the EXACT
+  dE/dS is (n/2)/(psi(n/2 - B + 1) - psi(B + 1)), and the banked closed
+  form is its STIRLING LIMIT -- the relative error above shrinks with n
+  and with B, so at the prize the two agree to well under a percent
+  while at B = 1 on a small cell they differ by over 10%.  Quote the
+  closed form as an asymptotic, not as an identity.  T(B) = 
+  (n/2)/ln((n/2 - B)/B), which
+  is HALF the pre-R140 value, and the crystal (B = 0) sits at T = 0 as
+  banked.  THE CAVEAT THAT MUST TRAVEL: this is a COUNTING temperature
+  read off a density of states, not a detected radiation temperature --
+  there is no metric (R91), no surface gravity and no asymptotic region,
+  so the Boulware-style vacuity caveat stands: the analogy names a
+  SCALE, not an emission spectrum.

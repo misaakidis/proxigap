@@ -34238,3 +34238,142 @@ cells — so a "crystal Poincaré upstairs" has its precondition met and is regi
 standing-frame consolidation banks as its own claim with all five consequences checked strict.
 
 ---
+
+## R148 (is this a black-hole horizon? — the phenomenon) — **the unification is granted with a residue that survives measurement**: the erasure boundary's outside face ("cannot know") and inside face (no-return) are one fact, but the verifier's **query budget is expandable to zero hidden bits (Λ_max → 1 at w = 4)** while the erasure is not (one full-data value per fold class at every cell), so merging them entirely would predict that buying queries undoes an erasure. The **singularity names**: the tower bottom, a **type degeneration**. And R71 is reconciled — it adjudicated the **static** face and shares no signature with this one (2026-08-03)
+
+*Adjudicates `notes/horizon_phenomenon.md` ("For R148" is the spec) including the user's addendum
+(f2a6f3f). Verification in `experiments/r148_horizon_phenomenon.py`, transcript in
+`experiments/r148_horizon_phenomenon_out.txt`. **Fences verbatim: R127's cancellation-not-trapping fence
+is untouched; no spatial horizon; no metric (R91); the Hawking-temperature analogy keeps R113/R140's
+corrected scale and its vacuity caveats; nothing feeds BIT-GAIN.***
+
+### R148.0 Verdicts
+
+```text
+   ITEM a  THE UNIFICATION IS GRANTED WHERE THE USER PUT IT, AND THE ONE THING THAT COULD SEPARATE
+   [THM]    THE TWO BOUNDARIES WAS MEASURED RATHER THAN ARGUED: EXPANDABILITY.  (a1) THE QUERY
+   [EXACT]  BUDGET IS EXPANDABLE AND REACHES ZERO.  MEASURED at (16,4,97): Lambda_max by w = 44,
+            4, 4, 1, 1, 1 for w = 1..6, i.e. hidden bits 5.46, 2.00, 2.00, 0.00, 0.00, 0.00; at
+            (16,6,97): 136, 5, 3, 1, 1, 1, i.e. 7.09, 2.32, 1.58, 0.00, 0.00, 0.00.  BUY MORE ROWS
+            AND THE OUTSIDE-FACE IGNORANCE GOES TO ZERO; nothing dynamical forbids the purchase.
+            (a2) THE ERASURE IS NOT EXPANDABLE, tested at the strongest available setting -- give
+            the outsider the FULL post-fold object (hence every syndrome row at every prime) and
+            ask how many members of a fold class it separates.  ONE VALUE PER CLASS at every cell:
+            19 classes of sizes {1,4,16} at (8,4) with 13 multi-member ones, 266 of {1,4,16} at
+            (16,4) with 238, 784 of {1,4,16,64} at (16,6) with 728.  THE NO-RETURN IS ALGEBRAIC,
+            NOT ECONOMIC
+   ITEM a3 SO THE VERDICT IS A UNIFICATION WITH A NAMED RESIDUE, WHICH IS SHARPER THAN EITHER THE
+   [PREC]   ORIGINAL DISTINCTION OR THE UNQUALIFIED MERGE.  GRANTED: for the ERASURE boundary,
+            "the outsider cannot know" and "no return" are ONE FACT SEEN FROM TWO SIDES -- the
+            outsider's inaccessible sector IS the traced-out register, and R144 priced the inside
+            view exactly at retrodiction fidelity 2^{-B}.  R122's conditional-descriptions split is
+            the banked machinery for precisely this, the universal object being untouched while
+            what an observer obtains is the fibre over the data it can afford.  NOT ABSORBED: THE
+            VERIFIER'S QUERY BUDGET IS A SECOND, SOFTER BOUNDARY OF THE SAME OUTSIDE-FACE SHAPE --
+            observer-relative like the horizon's outside face, but EXPANDABLE where the erasure is
+            not.  MERGING THEM ENTIRELY WOULD PREDICT THAT BUYING QUERIES CAN UNDO AN ERASURE,
+            which (a1) and (a2) jointly refute.  R109's observer-budget wall keeps its own row
+   ITEM a' THE SINGULARITY NAMING BANKS, AND IT IS A TYPE DEGENERATION RATHER THAN A DIVERGENCE.
+   [NAME]   R138.1 verbatim: "THE TOWER BOTTOM IS THE WEIGHT, EXACTLY, AND NOTHING ELSE SURVIVES
+   [EXACT]  ... iterating v times lands on Z/2^0 = Z/1, a SINGLE POINT, with value sum_x c(x) = t.
+            VERIFIED on 200 random configurations at each of n = 8, 16, 32: fold^v(c) =
+            [weight(c)], no exceptions."  RE-VERIFIED INDEPENDENTLY on 400 configurations at n = 8,
+            16, 32 (True at all three), with the DISTINGUISHABILITY COLLAPSE tabulated: distinct
+            images after k = 0..v folds are 195, 76, 24, 8 at n = 8; 400, 368, 198, 52, 12 at
+            n = 16; 400, 400, 397, 317, 86, 18 at n = 32.  THE TERMINAL OBJECT IS A NUMBER AND NOT
+            A CONFIGURATION -- the domain itself has shrunk to a single point, so "which sites are
+            lit" is no longer a question that can be asked.  NOTHING BLOWS UP; THE OBJECT STOPS
+            BEING OF THE KIND THAT COULD HAVE STRUCTURE.  And R138.1's own placement travels with
+            the name: the terminal object is the ALWAYS-IMPOSED TOTAL, the r = 0 row, R97/R98's
+            total -- so THE SINGULARITY IS A TOTAL-TYPE OBJECT, provable and blind, and nothing
+            about harith can be read off it
+   ITEM b  THE FIVE-SIGNATURE CHECKLIST BANKS AS ONE CLAIM: HORIZON-AS-PHENOMENON PRESENT AT THE
+   [THM]    DYNAMICS LEVEL, ABSENT AT THE STATIC/SPATIAL LEVEL.  (1) NO-RETURN BOUNDARY: PRESENT,
+   [SUM]    algebraic (semigroup, the standing frame), and it is a boundary IN TIME -- one per fold
+            step -- not in space.  NOTE THE ONE CORRECTION R147 FORCES ON THE NOTE'S WORDING HERE:
+            R147 found the "R127 banked fold-sink = irreversible infall" attribution ABSENT from
+            the record, so signature 1 cites R52's past cone and the standing frame, and the
+            time/gravity sentence is carried in R147's weakened form (ARROW, not gravity).  (2)
+            BOUNDARY ENTROPY: PRESENT, exactly B bits per step (R142's Landauer ledger, R140's
+            class sizes), and R139's 0-hyperbolicity result explains why NO AREA LAW PRESENTS --
+            boundary is comparable to bulk on a tree, so the area/volume distinction degenerates
+            and capacity saturation is the surviving statement.  (3) TEMPERATURE: PRESENT at the
+            R140-corrected scale, and item c below adds one precision.  (4) RADIATION: PRESENT as a
+            BANKED OBJECT -- R144 verified the environment register IS layer 0 (even rows constant
+            on every fold class, odd rows separating every member).  (5) COMPLEMENTARITY: PRESENT
+            AND EXACT -- unitary on the dilated space, irreversible after trace-out, with R144's
+            interpolation making "keep the radiation and you can decode" quantitative at
+            2^{-(B-k)}; the information PARADOX stays in the banked absent-problems list,
+            DISSOLVED rather than unresolved, because the dilation is explicit.  FIVE FOR FIVE ON
+            THE DYNAMICS FACE
+   ITEM b2 THE MANDATORY CONSULT-BACKWARDS: R71 IS RECONCILED, AND THE RECONCILIATION IS THAT THE
+   [PREC]   TWO ROUNDS SHARE NO SIGNATURE.  R71 adjudicated a PRE-HORIZON assembly on the
+            STATIC/CENSUS face and left "two signatures standing with corrections and two on the
+            floor": the membrane is real but is a FIBRE-SIZE threshold with quantifier
+            (q >= 3) AND (Lambda >= 14) and an honestly named B-gap; the equatorial DOS constant is
+            8 sqrt(pi), HALF the claimed value, "because a density normalisation is not a margin";
+            the l = 12 half-occupancy CANNOT be a pre-horizon signature "because M(l) is a function
+            of q alone and so is constant along the very direction the horizon lives in"; and the
+            criticality-clustering claim failed its own permutation null (p = 0.40, 0.11).  WHAT
+            THE FOLD-IS-THE-DYNAMICS FRAME CHANGES: only the DIRECTION in which a horizon is looked
+            for -- R148's five signatures live along FOLD DEPTH, a direction R71 never tested.
+            WHAT IT DOES NOT CHANGE: nothing.  NO KILLED R71 SIGNATURE IS REVIVED, the l = 12 kill
+            stands on its own reasoning, the 8 sqrt(pi) correction stands, and R71's two surviving
+            corrected items REMAIN STATIC-FACE FACTS THAT MUST NOT BE RE-READ AS HORIZON EVIDENCE
+            UNDER THE NEW FRAME.  The two rounds are compatible because they are about different
+            faces of the object, and that is the whole reconciliation
+   ITEM c  THE TEMPERATURE SIGNATURE CARRIES R140's CORRECTION -- AND ONE PRECISION IS EARNED THAT
+   [CORR]   THE NOTE DID NOT STATE.  With E(B) = (n/2) B (R140's corrected energy, HALF the
+   [EXACT]  pre-correction value) and S(B) = ln C(n/2, B), the EXACT dE/dS is
+            (n/2)/(psi(n/2 - B + 1) - psi(B + 1)), and the banked closed form
+            T(B) = (n/2)/ln((n/2 - B)/B) IS ITS STIRLING LIMIT, NOT AN IDENTITY.  MEASURED
+            relative error: 1.34e-1 at (n,B) = (64,1), 5.54e-2 at (64,4), 9.46e-2 at (256,1),
+            1.38e-2 at (256,16), 5.87e-2 at (4096,1), 8.60e-4 at (4096,256), 3.32e-2 at
+            (2^20, 1) and 3.36e-6 at (2^20, 65536).  SO THE CLOSED FORM IS EXCELLENT AT THE PRIZE
+            AND POOR AT SMALL B ON SMALL CELLS, AND MUST BE QUOTED AS AN ASYMPTOTIC.  The crystal
+            (B = 0) sits at T = 0 as banked.  THE VACUITY CAVEAT TRAVELS: this is a COUNTING
+            temperature read off a density of states, not a detected radiation temperature -- no
+            metric (R91), no surface gravity, no asymptotic region -- so the analogy names a SCALE
+            and not an emission spectrum
+   ITEM d  THE FOUR-NAMES CLAIM PASSES THE NAMING BAR, AND ITS CONTENT IS THE ADJUDICATOR READING.
+   [NAME]   ONE BANKED DATA PACKAGE -- {inaccessible sector, B-bit boundary entropy, T(B), leaked
+            register, exponential retrodiction decay} -- carries four established-theory names:
+            GR/semiclassical (horizon + Hawking radiation + information paradox); QUANTUM
+            INFORMATION (decoherence channel + environment + Petz recovery); THERMODYNAMICS
+            (Landauer erasure + free-energy accounting); CODING/TOMOGRAPHY (non-quorum + windowed
+            probe + fidelity bound).  IN ESTABLISHED PHYSICS THESE READINGS ARE HARD TO SEPARATE
+            OBSERVATIONALLY; IN-MODEL THEY ARE ONE OBJECT WITH THE MECHANISM EXACT (the fold's
+            erasure), so THE CRYSTAL FUNCTIONS AS AN ADJUDICATOR -- it says the four vocabularies
+            name one phenomenon, and it exhibits the dilation that dissolves the paradox the first
+            vocabulary generates.  THE COST IS ZERO NEW OBJECTS, and every one of the four names
+            has already been banked separately (R142, R144, R145's quorum contrast, R127's ledger)
+   FENCE   VERBATIM, AND THE FIRST ONE IS THE LOAD-BEARING ONE.  R127's CANCELLATION-NOT-TRAPPING
+   [MAND]   FENCE IS UNTOUCHED: the STATIC face hides by CANCELLATION (amplitudes sum to zero,
+            nothing is trapped) and is NOT a horizon, and nothing in this round is evidence about
+            the static face.  NO SPATIAL HORIZON.  NO METRIC (R91).  THE HAWKING-TEMPERATURE
+            ANALOGY KEEPS R113/R140's CORRECTED SCALE AND ITS VACUITY CAVEATS, and after item c it
+            also keeps an ASYMPTOTIC flag.  R71's STATIC-FACE VERDICTS ARE NOT RE-READ.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The user's unification is **granted with a residue that survived a
+test designed to break it**: for the erasure boundary, "the outsider cannot know" and "no return" are one
+fact seen from two sides, but the verifier's query budget is **expandable to zero hidden bits** (Λ_max =
+44, 4, 4, **1** at `w = 1..4`, and 136, 5, 3, **1**) while the erasure is not — given the *entire*
+post-fold object, every fold class still collapses to **one** value at every cell — so merging the two
+boundaries completely would predict that buying queries can undo an erasure, and the honest statement is
+one boundary with two faces **plus** a second, softer, expandable boundary sharing the outside face's
+phenomenology and not its algebra. The singularity names cleanly and is a **type degeneration**: R138.1's
+tower bottom, re-verified on 400 configurations at three `n` with the distinguishability collapse
+tabulated (400 → 368 → 198 → 52 → 12 at `n = 16`), where the terminal object is a *number* because the
+domain has shrunk to a point — nothing diverges, the object simply stops being the kind of thing that
+could have structure, and it is a **TOTAL-type** object so nothing about harith reads off it. The
+five-signature checklist banks at the dynamics level and is **reconciled with R71 by sharing no signature
+with it** — R71 adjudicated the static/census face, killed the `l = 12` item precisely because it was
+"constant along the very direction the horizon lives in", and none of its killed items is revived here —
+while item c adds the round's one correction: the banked `T(B) = (n/2)/ln((n/2−B)/B)` is the **Stirling
+limit** of the exact digamma expression, excellent at the prize (`3.4e−6` at `B = 65536`) and off by
+`13%` at `B = 1, n = 64`, so it must be quoted as an asymptotic.
+
+---
