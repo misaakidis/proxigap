@@ -1,0 +1,250 @@
+==============================================================================
+THE CURVE FILM -- 2-isogeny graphs on the ELLIPTIC LIFT
+==============================================================================
+  Every number below is measured on j-invariants over F_p and the 2-isogeny graph
+  on them.  Nothing here is a statement about the crystal.  Volcano / rim / floor
+  are descriptive own-knowledge names (no scan round has run).
+
+0. SANITY ON Phi_2 (before any measurement)
+   diagonal identity Phi_2(X,X) = -(X-1728)(X-8000)(X+3375)^2 : HOLDS
+   Velu cross-check at p=97: 138 isogenous pairs satisfy Phi_2 = 0, 0 fail
+   Velu cross-check at p=193: 138 isogenous pairs satisfy Phi_2 = 0, 0 fail
+   model round-trip j(E_j) = j at p=97: 97/97 (all)
+   model round-trip j(E_j) = j at p=193: 193/193 (all)
+   model round-trip j(E_j) = j at p=769: 769/769 (all)
+
+PRE-REGISTERED PREDICTION (written before the sweep was run):
+   Volcano depth is governed by the 2-adic valuation of the conductor f in
+   t^2 - 4p = f^2 d_K, and |t| <= 2 sqrt(p) bounds f, so I expect MAX DEPTH to track
+   log2(p)/2 and NOT v_2(p-1); rim lengths are class-group data and I expect them
+   not to track v_2(p-1) either.  So my prediction is NO correlation with v_2(p-1)
+   once the size of p is accounted for.  The table below is the test.
+
+==============================================================================
+p = 97  (admissible-type)   v_2(p-1) = 5   p mod 12 = 1
+==============================================================================
+  graph: 97 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 2 measured (a_p = 0 by exact point count); the total over the closure is 8 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 1 component(s)
+  ordinary components: 49; sizes {1: 32, 2: 11, 3: 1, 4: 1, 6: 2, 8: 1, 14: 1}
+  crater sizes (vertices at maximal height): {1: 35, 2: 14}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 46, 1: 3}
+  depths:      {0: 43, 1: 3, 2: 2, 3: 1}   MAX DEPTH 3
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 95, 1: 17, 2: 5, 3: 1}
+  film: 40 descending walks, termination depths {1: 19, 2: 14, 3: 7}
+
+==============================================================================
+p = 103  (low-2-adicity control)   v_2(p-1) = 1   p mod 12 = 7
+==============================================================================
+  graph: 103 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 5 measured (a_p = 0 by exact point count); the total over the closure is 9 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 1 component(s)
+  ordinary components: 54; sizes {1: 34, 2: 14, 4: 4, 8: 1, 12: 1}
+  crater sizes (vertices at maximal height): {1: 39, 2: 13, 4: 1, 6: 1}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 51, 1: 1, 4: 1, 6: 1}
+  depths:      {0: 47, 1: 7}   MAX DEPTH 1
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 98, 1: 15}
+  film: 40 descending walks, termination depths {1: 40}
+
+==============================================================================
+p = 193  (admissible-type)   v_2(p-1) = 6   p mod 12 = 1
+==============================================================================
+  graph: 191 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 2 measured (a_p = 0 by exact point count); the total over the closure is 16 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 1 component(s)
+  ordinary components: 98; sizes {1: 64, 2: 23, 3: 1, 4: 1, 6: 6, 8: 1, 14: 1, 16: 1}
+  crater sizes (vertices at maximal height): {1: 68, 2: 30}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 94, 1: 4}
+  depths:      {0: 87, 1: 7, 2: 2, 3: 1, 4: 1}   MAX DEPTH 4
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 191, 1: 33, 2: 9, 3: 3, 4: 1}
+  film: 40 descending walks, termination depths {1: 19, 2: 7, 3: 7, 4: 7}
+
+==============================================================================
+p = 199  (low-2-adicity control)   v_2(p-1) = 1   p mod 12 = 7
+==============================================================================
+  graph: 197 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 9 measured (a_p = 0 by exact point count); the total over the closure is 17 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 1 component(s)
+  ordinary components: 104; sizes {1: 66, 2: 26, 4: 9, 8: 1, 12: 1, 16: 1}
+  crater sizes (vertices at maximal height): {1: 75, 2: 26, 4: 1, 6: 1, 8: 1}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 99, 1: 1, 2: 1, 4: 1, 6: 1, 8: 1}
+  depths:      {0: 91, 1: 13}   MAX DEPTH 1
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 190, 1: 29}
+  film: 40 descending walks, termination depths {1: 40}
+
+==============================================================================
+p = 257  (admissible-type)   v_2(p-1) = 8   p mod 12 = 5
+==============================================================================
+  graph: 257 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 8 measured (a_p = 0 by exact point count); the total over the closure is 22 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 4 component(s)
+  ordinary components: 126; sizes {1: 86, 2: 28, 6: 8, 7: 1, 14: 1, 16: 1, 22: 1}
+  crater sizes (vertices at maximal height): {1: 89, 2: 37}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 124, 1: 2}
+  depths:      {0: 114, 1: 8, 2: 2, 3: 1, 4: 1}   MAX DEPTH 4
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 249, 1: 43, 2: 11, 3: 3, 4: 1}
+  film: 40 descending walks, termination depths {1: 12, 2: 14, 3: 7, 4: 7}
+
+==============================================================================
+p = 263  (low-2-adicity control)   v_2(p-1) = 1   p mod 12 = 11
+==============================================================================
+  graph: 261 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 13 measured (a_p = 0 by exact point count); the total over the closure is 23 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 1 component(s)
+  ordinary components: 137; sizes {1: 88, 2: 34, 4: 11, 10: 2, 12: 1, 18: 1}
+  crater sizes (vertices at maximal height): {1: 100, 2: 33, 5: 2, 6: 1, 9: 1}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 132, 1: 1, 5: 2, 6: 1, 9: 1}
+  depths:      {0: 121, 1: 16}   MAX DEPTH 1
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 250, 1: 37}
+  film: 40 descending walks, termination depths {1: 40}
+
+==============================================================================
+p = 577  (admissible-type)   v_2(p-1) = 6   p mod 12 = 1
+==============================================================================
+  graph: 577 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 4 measured (a_p = 0 by exact point count); the total over the closure is 48 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 2 component(s)
+  ordinary components: 289; sizes {1: 192, 2: 70, 6: 18, 7: 1, 8: 2, 14: 4, 24: 1, 30: 1}
+  crater sizes (vertices at maximal height): {1: 195, 2: 93, 3: 1}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 285, 1: 3, 3: 1}
+  depths:      {0: 262, 1: 18, 2: 5, 3: 4}   MAX DEPTH 3
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 573, 1: 97, 2: 25, 3: 7}
+  film: 40 descending walks, termination depths {2: 26, 3: 14}
+
+==============================================================================
+p = 769  (admissible-type)   v_2(p-1) = 8   p mod 12 = 1
+==============================================================================
+  graph: 767 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 10 measured (a_p = 0 by exact point count); the total over the closure is 64 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 5 component(s)
+  ordinary components: 382; sizes {1: 256, 2: 91, 3: 1, 4: 1, 6: 22, 14: 8, 16: 1, 22: 1, 32: 1}
+  crater sizes (vertices at maximal height): {1: 260, 2: 122}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 378, 1: 3, 2: 1}
+  depths:      {0: 347, 1: 23, 2: 9, 3: 2, 5: 1}   MAX DEPTH 5
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 759, 1: 129, 2: 33, 3: 7, 4: 2, 5: 1}
+  film: 40 descending walks, termination depths {2: 19, 3: 14, 5: 7}
+
+==============================================================================
+p = 101  (intermediate v2)   v_2(p-1) = 2   p mod 12 = 5
+==============================================================================
+  graph: 103 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 7 measured (a_p = 0 by exact point count); the total over the closure is 9 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 3 component(s)
+  ordinary components: 49; sizes {1: 34, 2: 10, 6: 3, 10: 1, 12: 1}
+  crater sizes (vertices at maximal height): {1: 36, 2: 12, 3: 1}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 47, 1: 1, 3: 1}
+  depths:      {0: 43, 1: 4, 2: 2}   MAX DEPTH 2
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 94, 1: 17, 2: 4}
+  film: 40 descending walks, termination depths {0: 5, 1: 21, 2: 14}
+
+==============================================================================
+p = 233  (intermediate v2)   v_2(p-1) = 3   p mod 12 = 5
+==============================================================================
+  graph: 231 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 6 measured (a_p = 0 by exact point count); the total over the closure is 20 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 3 component(s)
+  ordinary components: 116; sizes {1: 78, 2: 26, 3: 1, 6: 6, 8: 2, 14: 3}
+  crater sizes (vertices at maximal height): {1: 81, 2: 35}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 113, 1: 3}
+  depths:      {0: 104, 1: 7, 2: 3, 3: 2}   MAX DEPTH 3
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 227, 1: 39, 2: 10, 3: 2}
+  film: 40 descending walks, termination depths {1: 5, 2: 21, 3: 14}
+
+==============================================================================
+p = 241  (intermediate v2)   v_2(p-1) = 4   p mod 12 = 1
+==============================================================================
+  graph: 239 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 6 measured (a_p = 0 by exact point count); the total over the closure is 20 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 3 component(s)
+  ordinary components: 120; sizes {1: 80, 2: 27, 3: 1, 4: 1, 6: 8, 14: 1, 16: 2}
+  crater sizes (vertices at maximal height): {1: 83, 2: 37}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 116, 1: 3, 2: 1}
+  depths:      {0: 107, 1: 9, 2: 2, 3: 1, 4: 1}   MAX DEPTH 4
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 235, 1: 41, 2: 11, 3: 4, 4: 1}
+  film: 40 descending walks, termination depths {1: 19, 2: 7, 3: 7, 4: 7}
+
+==============================================================================
+p = 281  (intermediate v2)   v_2(p-1) = 3   p mod 12 = 5
+==============================================================================
+  graph: 281 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 10 measured (a_p = 0 by exact point count); the total over the closure is 24 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 4 component(s)
+  ordinary components: 138; sizes {1: 94, 2: 30, 3: 1, 6: 8, 8: 1, 14: 3, 16: 1}
+  crater sizes (vertices at maximal height): {1: 97, 2: 41}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 135, 1: 3}
+  depths:      {0: 124, 1: 9, 2: 3, 3: 1, 4: 1}   MAX DEPTH 4
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 271, 1: 47, 2: 12, 3: 3, 4: 1}
+  film: 40 descending walks, termination depths {1: 5, 2: 21, 3: 7, 4: 7}
+
+==============================================================================
+p = 337  (intermediate v2)   v_2(p-1) = 4   p mod 12 = 1
+==============================================================================
+  graph: 335 directed edges (with multiplicity), asymmetric pairs 0 (must be 0)
+  j = 0 has 3 roots, j = 1728 has 3 roots (multiplicity quirks flagged)
+  supersingular j in F_p: 4 measured (a_p = 0 by exact point count); the total over the closure is 28 = floor(p/12) + [p mod 12], so the F_p-rational count must not exceed it: ok; in 2 component(s)
+  ordinary components: 169; sizes {1: 112, 2: 40, 6: 10, 7: 1, 8: 2, 14: 3, 16: 1}
+  crater sizes (vertices at maximal height): {1: 116, 2: 53}
+  rim CYCLE lengths (2-core; 0 = the component is a tree): {0: 165, 1: 4}
+  depths:      {0: 152, 1: 10, 2: 4, 3: 2, 4: 1}   MAX DEPTH 4
+  elliptic shell occupancy (j admitting a descending chain of length >= k): {0: 333, 1: 57, 2: 15, 3: 4, 4: 1}
+  film: 40 descending walks, termination depths {2: 21, 3: 12, 4: 7}
+
+==============================================================================
+THE PRE-REGISTERED TABLE: depth and rim statistics against v_2(p-1)
+==============================================================================
+      p                   type  v2(p-1)  log2 p  maxdep  meandep  maxrim  meanrim  #comp   #ss
+     97        admissible-type        5    6.60       3     0.20       2     1.29     49     2
+    103  low-2-adicity control        1    6.69       1     0.13       6     1.39     54     5
+    193        admissible-type        6    7.59       4     0.18       2     1.31     98     2
+    199  low-2-adicity control        1    7.64       1     0.12       8     1.39    104     9
+    257        admissible-type        8    8.01       4     0.15       2     1.29    126     8
+    263  low-2-adicity control        1    8.04       1     0.12       9     1.39    137    13
+    577        admissible-type        6    9.17       3     0.14       3     1.33    289     4
+    769        admissible-type        8    9.59       5     0.14       2     1.32    382    10
+    101        intermediate v2        2    6.66       2     0.16       3     1.29     49     7
+    233        intermediate v2        3    7.86       3     0.16       2     1.30    116     6
+    241        intermediate v2        4    7.91       4     0.17       2     1.31    120     6
+    281        intermediate v2        3    8.13       4     0.16       2     1.30    138    10
+    337        intermediate v2        4    8.40       4     0.17       2     1.31    169     4
+
+  corr( max_depth, v2(p-1)) = +0.818      corr( max_depth, log2 p) = +0.538
+  corr(mean_depth, v2(p-1)) = +0.316      corr(mean_depth, log2 p) = -0.366
+  corr(   max_rim, v2(p-1)) = -0.684      corr(   max_rim, log2 p) = -0.179
+  corr(  mean_rim, v2(p-1)) = -0.573      corr(  mean_rim, log2 p) = -0.001
+  corr( max_cycle, v2(p-1)) = -0.664      corr( max_cycle, log2 p) = -0.138
+
+  THE CONFOUND, AND THE STRATIFIED TEST.  In the commissioned sweep every control
+  has v_2(p-1) = 1, i.e. p = 3 mod 4, so v_2 and p mod 4 move together and the
+  correlations above cannot separate them.  Restricting to p = 1 mod 4 (where
+  v_2 >= 2 varies on its own) is the test that can:
+    10 primes with p = 1 mod 4, v_2 in [2, 3, 4, 5, 6, 8]
+    corr( max_depth, v2(p-1) | p=1 mod 4) = +0.608      corr(., log2 p | p=1 mod 4) = +0.643
+    corr(mean_depth, v2(p-1) | p=1 mod 4) = -0.326      corr(., log2 p | p=1 mod 4) = -0.807
+    corr(   max_rim, v2(p-1) | p=1 mod 4) = -0.228      corr(., log2 p | p=1 mod 4) = -0.043
+    corr( max_cycle, v2(p-1) | p=1 mod 4) = -0.089      corr(., log2 p | p=1 mod 4) = +0.168
+
+  BY VALUATION (max depth / max rim cycle per prime):
+    v2 = 1  p =  103 (p mod 4 = 3)   max depth 1   max rim cycle 6   max crater 6
+    v2 = 1  p =  199 (p mod 4 = 3)   max depth 1   max rim cycle 8   max crater 8
+    v2 = 1  p =  263 (p mod 4 = 3)   max depth 1   max rim cycle 9   max crater 9
+    v2 = 2  p =  101 (p mod 4 = 1)   max depth 2   max rim cycle 3   max crater 3
+    v2 = 3  p =  233 (p mod 4 = 1)   max depth 3   max rim cycle 1   max crater 2
+    v2 = 3  p =  281 (p mod 4 = 1)   max depth 4   max rim cycle 1   max crater 2
+    v2 = 4  p =  241 (p mod 4 = 1)   max depth 4   max rim cycle 2   max crater 2
+    v2 = 4  p =  337 (p mod 4 = 1)   max depth 4   max rim cycle 1   max crater 2
+    v2 = 5  p =   97 (p mod 4 = 1)   max depth 3   max rim cycle 1   max crater 2
+    v2 = 6  p =  193 (p mod 4 = 1)   max depth 4   max rim cycle 1   max crater 2
+    v2 = 6  p =  577 (p mod 4 = 1)   max depth 3   max rim cycle 3   max crater 3
+    v2 = 8  p =  257 (p mod 4 = 1)   max depth 4   max rim cycle 1   max crater 2
+    v2 = 8  p =  769 (p mod 4 = 1)   max depth 5   max rim cycle 2   max crater 2
+
+  MATCHED PAIRS (near-equal p, opposite 2-adicity):
+    p=97 (v2=5): max depth 3, max rim 2, craters {1: 35, 2: 14}, cycles {0: 46, 1: 3}
+    p=103 (v2=1): max depth 1, max rim 6, craters {1: 39, 2: 13, 4: 1, 6: 1}, cycles {0: 51, 1: 1, 4: 1, 6: 1}
+    p=193 (v2=6): max depth 4, max rim 2, craters {1: 68, 2: 30}, cycles {0: 94, 1: 4}
+    p=199 (v2=1): max depth 1, max rim 8, craters {1: 75, 2: 26, 4: 1, 6: 1, 8: 1}, cycles {0: 99, 1: 1, 2: 1, 4: 1, 6: 1, 8: 1}
+    p=257 (v2=8): max depth 4, max rim 2, craters {1: 89, 2: 37}, cycles {0: 124, 1: 2}
+    p=263 (v2=1): max depth 1, max rim 9, craters {1: 100, 2: 33, 5: 2, 6: 1, 9: 1}, cycles {0: 132, 1: 1, 5: 2, 6: 1, 9: 1}
+
+  No interpretation beyond the table; R178 prices it.
+  ELLIPTIC LIFT throughout.

@@ -1,0 +1,15 @@
+# elliptic lift: 2-isogeny graph statistics per prime
+p,kind,v2_p_minus_1,log2p,supersingular,ordinary_components,max_depth,mean_depth,max_crater,mean_crater,max_rim_cycle,cyclic_components,largest_component
+97,admissible-type,5,6.600,2,49,3,0.204,2,1.286,1,3,14
+103,low-2-adicity control,1,6.687,5,54,1,0.130,6,1.389,6,3,12
+193,admissible-type,6,7.592,2,98,4,0.184,2,1.306,1,4,16
+199,low-2-adicity control,1,7.637,9,104,1,0.125,8,1.394,8,5,16
+257,admissible-type,8,8.006,8,126,4,0.151,2,1.294,1,2,22
+263,low-2-adicity control,1,8.039,13,137,1,0.117,9,1.394,9,5,18
+577,admissible-type,6,9.172,4,289,3,0.138,3,1.329,3,4,30
+769,admissible-type,8,9.587,10,382,5,0.136,2,1.319,2,4,32
+101,intermediate v2,2,6.658,7,49,2,0.163,3,1.286,3,2,12
+233,intermediate v2,3,7.864,6,116,3,0.164,2,1.302,1,3,14
+241,intermediate v2,4,7.913,6,120,4,0.167,2,1.308,2,4,16
+281,intermediate v2,3,8.134,10,138,4,0.159,2,1.297,1,3,16
+337,intermediate v2,4,8.397,4,169,4,0.166,2,1.314,1,4,16
