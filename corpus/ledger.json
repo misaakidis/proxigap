@@ -11373,6 +11373,59 @@
           "under": "R157 supplies the ledger definition whose per-step increments are measured here and found NOT to equal one bit -- 1.88 to 3.70 bits across three cells, and not constant along the fall. That is what separates the configuration reading from the branch reading and earns the two-level fence. R157's (12,6) numbers carry the R170 correction block."
         }
       ]
+    },
+    "THE.FOLD.IS.DISSIPATION.WITHOUT.CASCADE.BECAUSE.IT.IS.DIAGONAL.AND.THE.FREE.SPECTRUM.IS.WHITE.BY.IDENTITY": {
+      "code": [
+        "experiments/r175_turbulence.py"
+      ],
+      "fence": "\"CASCADE\" IS REFUSED AS A WHOLE AND ONLY DISSIPATION-AT-THE-FINE-END SURVIVES: no round may cite this row for a transfer, a flux, an inertial range, or an exponent. THE WHITE-SPECTRUM RESULT IS AN IDENTITY ABOUT THE UNIFORM MEASURE ON t-SUBSETS and says nothing about any physical spectrum; the films are DESCRIPTIVE SUPPORT and not warrant. THE Re = 0 READING CARRIES NO NUMBER -- there is no in-model Reynolds number, only the ratio's two ends with one identically zero. NO FLUID DYNAMICS IS MINTED. R103's LIMIT-PROBLEM FENCE GOVERNS: Navier-Stokes is a limit problem and the crystal is finite, so every NS sentence here is about SHAPE and never about the problem. Dictionary; A0 untouched. THE COUNTING LAW: a halved placement plus a spectral identity supply no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
+      "form": "sigma_{n/2}(fold c)_r = sigma_n(c)_{2r} with fan-in exactly 1 at every output row; E|chat(r)|^2 = t(n-t)/(n-1) for every r != 0",
+      "form_kind": "identity",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "DISSIPATION WITHOUT CASCADE",
+      "id": "THE.FOLD.IS.DISSIPATION.WITHOUT.CASCADE.BECAUSE.IT.IS.DIAGONAL.AND.THE.FREE.SPECTRUM.IS.WHITE.BY.IDENTITY",
+      "note": "Round R175, items (a) and (b) of notes/turbulence_navier_stokes.md. Script experiments/r175_turbulence.py, transcript ..._out.txt sections A and B. The round's shape repeats R172's and R174's: the brief names a phenomenon, the mechanism check finds the model has only part of it, and the honest half is exact. Two upgrades over the brief: the white spectrum is DERIVED rather than read off the films, and the missing ingredient is the CASCADE rather than merely its exponent.",
+      "null": "a placement that survives at one end and dies at the other, with the death located by a fan-in count -- and a phenomenological \"flat level\" replaced by a one-line identity",
+      "object": "fold",
+      "scale": "(8,4), (12,4), (16,4) exhaustively for the intertwining; n = 8, 16 for the fan-in; (8,4), (8,3), (12,4), (16,4), (16,6) exhaustively for the spectrum",
+      "statement": "R175a/b, THE CASCADE SKELETON AND THE FREE SPECTRUM, adjudicating notes/turbulence_navier_stokes.md sections 1 and 2. THE SKELETON CLAIM HAS TWO HALVES AND ONLY ONE SURVIVES. (a1) B7's INTERTWINING RE-VERIFIED AS THE MECHANISM: sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}, checked over EVERY configuration at (8,4), (12,4), (16,4), maximum deviation 3.7e-15, 1.1e-14, 1.1e-14. The folded object's row r IS the original's row 2r. (a2) AND THAT IDENTITY SAYS THE MAP IS DIAGONAL, WHICH IS THE ROUND'S RESULT. A CASCADE IS A FLUX -- content LEAVING one scale and ARRIVING at another -- and a flux requires an output row to receive from a DIFFERENT row. MEASURED dependency structure at n = 8 and n = 16: every output row depends on EXACTLY ONE input row, namely 2r, distinct fan-in sizes {1}. THE FOLD IS DIAGONAL IN THE MODE BASIS UP TO RELABELLING, SO NO CONTENT EVER MOVES BETWEEN SCALES, AND \"THE ARROW IS A CASCADE\" IS FALSE: the octave-per-step is a RELABELLING, not a transfer. (a3) WHAT IS TRUE IS THE OTHER HALF AND IT IS EXACT. The odd rows -- the finest content in the window, layer 0 -- are annihilated at every step and pass into the environment register at the banked Landauer price (R161's filter; R144's layer-0 register; R142's ledger). THE HONEST STATEMENT IS: THE ARROW IS A FINE-END TRUNCATION WITH EXACT BOOKKEEPING -- DISSIPATION WITHOUT CASCADE. Richardson's picture has both; the crystal has one. (a4) AND THIS DEEPENS THE BRIEF'S SECOND SECTION RATHER THAN CONTRADICTING IT: the brief says the -5/3 EXPONENT is missing because it needs nonlinearity; the stronger and correct statement is that THE CASCADE ITSELF IS MISSING, BECAUSE A CASCADE *IS* A FLUX AND A FLUX *IS* THE NONLINEARITY. The layer does not owe an exponent on top of a cascade; it owes the transfer that would make a cascade exist at all. (b) THE FREE SPECTRUM IS EXACTLY WHITE, BY AN IDENTITY RATHER THAN A FILM READING. For a uniformly random t-subset M of Z/n, E|chat(r)|^2 = sum_{x,y} P(x,y in M) zeta^{r(x-y)} = t + [t(t-1)/(n(n-1))](|sum_x zeta^{rx}|^2 - n), and the inner sum vanishes for r != 0, leaving E|chat(r)|^2 = t(n-t)/(n-1), INDEPENDENT OF r. VERIFIED EXHAUSTIVELY at (8,4), (8,3), (12,4), (16,4), (16,6) with maximum deviation 2.0e-14 and the r = 0 row sitting at t^2 as it must. SO K41's E(k) ~ k^{-5/3} IS ABSENT WITH AN EXACT REASON: the contrast is between an IDENTITY (white, k^0) and a SELECTED exponent that only a nonlinear flux can select. This REPLACES the brief's appeal to the films' measured flat level with a derivation, and demotes the films to descriptive support. (b2) THE REYNOLDS READING IS A ROUTING AND CARRIES NO NUMBER: Re ~ transfer/dissipation, the transfer is measured ZERO and the dissipation is exact, so THE FREE CRYSTAL SITS AT Re = 0, THE STOKES LIMIT, BY CONSTRUCTION AND NOT BY TUNING, and turbulence onset is a LAYER phenomenon by definition. There is no in-model Reynolds number.",
+      "status": "THM",
+      "technique": "test an imported phenomenon by its mechanism rather than its shape: count the fan-in of the map in the basis the phenomenon is stated in, and derive the stationary spectrum instead of reading it off an instrument",
+      "track": "physics",
+      "volatility": 1,
+      "edges": [
+        {
+          "to": "HODGE.IS.THE.SHAPE.SIBLING.AND.OUR.GRIFFITHS.TRANSVERSALITY.IS.THE.TRIVIAL.DECOMPOSITION.GROUP",
+          "kind": "needs",
+          "under": "R103 supplies both the banked Navier-Stokes placement (supercriticality matches harith's shape because \"conservation pins totals, the question needs splits\") and the governing fence that Yang-Mills and Navier-Stokes are LIMIT problems whose difficulty is a limit-interchange failure -- the crystal is finite and has no limit, so every NS sentence in R175 is about SHAPE and never about the problem."
+        }
+      ]
+    },
+    "THE.INTERACTION.LAYERS.DEBTS.ARE.ONE.DEBT.FIVE.TIMES.AND.EVERY.ONE.IS.A.NONLINEARITY": {
+      "code": [
+        "experiments/r175_turbulence.py"
+      ],
+      "fence": "THIS IS A DEBTS INVENTORY, NOT A PROMISE: the interaction layer is UNOPENED (R169), its emptiness is ruled out only at the GENERATOR level, and L0 and L5 remain untested -- so no debt on this list may be presented as owed-and-therefore-forthcoming. NO ROW HERE IS A PREDICTION and none may be cited as evidence for the reading. THE PATTERN CLAIM IS THE ROW'S CONTENT AND IS ALSO ITS LIMIT: \"every debt is a nonlinearity\" is a classification of what is missing, not a mechanism for supplying it. Each debt keeps its own round's fences verbatim (R169d's double conditionality, R167e's four-case refusal, R172d's two named requirements, R168a's unchanged R48 absence). R122's stopping line is untouched: no forces, no bound states, no aggregation, no chemistry. Dictionary; A0 untouched. THE COUNTING LAW: an inventory supplies no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
+      "form": "five debts routed to part 16 across R167e, R168a, R169d, R172d and R175, each requiring an off-diagonal or flux-like structure the diagonal base cannot express",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "IT IS OWED ONE THING, FIVE TIMES",
+      "id": "THE.INTERACTION.LAYERS.DEBTS.ARE.ONE.DEBT.FIVE.TIMES.AND.EVERY.ONE.IS.A.NONLINEARITY",
+      "note": "Round R175, item (c) of notes/turbulence_navier_stokes.md -- the brief asked for the debts to be collected \"so the debts stop scattering\", and collecting them produced the pattern rather than merely the list. Script experiments/r175_turbulence.py, transcript ..._out.txt section C. Companion to R169b/c (the specification) and R168d (the address): together they say WHERE the layer lives, WHAT it must respect, and now WHAT it must produce.",
+      "null": "five separately-incurred absences that turn out to be one absence, so the unopened layer has a single specification-of-output rather than a scattered wish list",
+      "object": "programme",
+      "statement": "R175c, THE INTERACTION LAYER'S DEBTS, adjudicating notes/turbulence_navier_stokes.md item (b)'s instruction to collect them into one row. FIVE DEBTS, EACH WITH THE ROUND THAT INCURRED IT, AND ONE PATTERN. (c1) THE LIST. NEUTRINO OSCILLATIONS (R169d): needs species interference AND a depth-to-baseline map, with coherence budgeted on the DFS ladder |DFS_k| = C(n/2^k, t/2^k). THE STRONG FORCE'S FLESH (R167e): confinement is crystal-native by conservation, but g_s is refused with all couplings by the four-case law and asymptotic freedom is NOT POSABLE. K41's -5/3 AND THE CASCADE ITSELF (R175a): the fold is diagonal, so there is no flux to carry a cascade and no selected exponent. GRAVITATIONAL-WAVE PROPAGATION (R172d): the third missing piece after the forward-direction frequency doubling and the frequency-selection principle. THE BORN RULE's NON-UNIFORMITY (R168a): the retrodiction weights are dyadic and flat on the class, so non-uniform |amplitude|^2 needs structure the base does not have. (c2) AND THE PATTERN THE COLLECTION EXPOSES IS THE ROW'S CONTENT: EVERY DEBT IS A NONLINEARITY. Oscillation needs interference BETWEEN sectors; the strong force needs a coupling; the cascade needs a flux; wave propagation needs a source-to-field map; non-uniform amplitudes need an off-diagonal element. THE LAYER IS NOT OWED FIVE DIFFERENT THINGS -- IT IS OWED ONE THING, FIVE TIMES. (c3) AND THAT SHARPENS R169's SPECIFICATION IN A USABLE DIRECTION. L0-L6 say what a coupling must RESPECT (the banked statics as stationary measure; the free limit; AGL-covariance; the weight as a scope; dilation unitarity; no coupling of disjoint balls; not generated by H). THIS ROW SAYS WHAT IT MUST PRODUCE: transfer between sectors that the diagonal base cannot express. A candidate layer that satisfies L0-L6 and remains diagonal in the sector basis would satisfy the specification and discharge NONE of the debts, which is a test any future opening attempt must pass.",
+      "status": "THM",
+      "technique": "collect independently-incurred absences routed to the same part and classify what each one requires, rather than listing them",
+      "track": "programme",
+      "volatility": 2,
+      "edges": [
+        {
+          "to": "THE.INTERACTION.LAYERS.DESIGN.LAW.IS.L0.TO.L6.WITH.L3.VACUOUS.AND.A.NONTRIVIAL.SOLUTION.EXISTS.AT.THE.GENERATOR.LEVEL",
+          "kind": "needs",
+          "under": "R169b/c supplies the specification (what a coupling must RESPECT: L0-L6, with the layer unopened and L0/L5 untested); R175c supplies the complementary requirement (what it must PRODUCE: transfer between sectors). Together they give a test any opening attempt must pass -- a layer satisfying L0-L6 that remains diagonal in the sector basis would discharge none of the five debts."
+        }
+      ]
     }
   }
 }

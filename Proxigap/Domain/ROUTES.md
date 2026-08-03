@@ -37826,3 +37826,117 @@ identity holds on the branch reading and fails on the configuration reading, and
 fenced apart exactly as the moments were.
 
 ---
+
+## R175 (turbulence and Navier–Stokes) — **the cascade skeleton splits in two and only half of it survives**: fine-end dissipation is crystal-native and exact, but **scale-to-scale TRANSFER is absent** — B7's intertwining makes the fold **diagonal in the mode basis**, every output row having fan-in exactly one, so no content ever moves between scales and *"the arrow is a cascade"* is false. That deepens the brief's own §2: the layer does not owe an exponent on top of a cascade, **it owes the flux that would make a cascade exist**. And the free spectrum is white **by an identity** — `E|ĉ(r)|² = t(n−t)/(n−1)` for every `r ≠ 0`, verified at five cells — so K41's `−5/3` is absent exactly rather than measurably (2026-08-03)
+
+*Adjudicates `notes/turbulence_navier_stokes.md` ("For R175" is the spec). Verification in
+`experiments/r175_turbulence.py`, transcript in `experiments/r175_turbulence_out.txt`; **11 cites checked
+mechanically, ALL PRESENT**. **Fences verbatim: no fluid dynamics is minted; "cascade" names a kinematic
+shape and is here REFUSED as a whole; the incompressibility and pressure routings are FLAGS and not
+placements; dictionary; the counting law; nothing feeds BIT-GAIN.***
+
+### R175.0 Verdicts
+
+```text
+   ITEM 0  THE GOVERNING FENCE IS R103's AND IS QUOTED FIRST: "Yang-Mills (R101) and Navier-Stokes
+   [MAND]   (this round) are LIMIT problems -- their difficulty is a continuum limit or a small-scale
+            blow-up, i.e. a limit-interchange failure".  THE CRYSTAL IS FINITE AND HAS NO LIMIT, so
+            every Navier-Stokes sentence in this round is about SHAPE and never about the problem
+   ITEM a  B7's INTERTWINING RE-VERIFIED, AND IT IS THE WHOLE MECHANISM: sigma_{n/2}(fold c)_r =
+   [EXACT]  sigma_n(c)_{2r}, checked over EVERY configuration at (8,4), (12,4), (16,4) with maximum
+            deviation 3.7e-15, 1.1e-14, 1.1e-14.  The folded object's row r IS the original's row 2r
+   ITEM a2 AND THAT IDENTITY SAYS THE MAP IS DIAGONAL, WHICH IS THE ROUND'S RESULT.  A CASCADE IS A
+   [KILL]   FLUX -- content LEAVING one scale and ARRIVING at another -- and a flux requires an
+   [MEAS]   output row to receive from a DIFFERENT row.  MEASURED dependency structure at n = 8 and
+            n = 16: every output row depends on EXACTLY ONE input row, namely 2r, with distinct
+            fan-in sizes {1}.  THE FOLD IS DIAGONAL IN THE MODE BASIS UP TO RELABELLING, SO NO
+            CONTENT EVER MOVES BETWEEN SCALES.  "THE ARROW IS A CASCADE" IS FALSE; the octave-per-
+            step is a RELABELLING, not a transfer
+   ITEM a3 WHAT IS TRUE IS THE OTHER HALF AND IT IS EXACT.  The odd rows -- the finest content in the
+   [EXACT]  window, layer 0 -- are annihilated at every step and pass into the environment register at
+            the banked Landauer price (R161's filter, R144's layer-0 register, R142's ledger).  THE
+            HONEST STATEMENT: THE ARROW IS A FINE-END TRUNCATION WITH EXACT BOOKKEEPING --
+            DISSIPATION WITHOUT CASCADE.  Richardson's picture has both; the crystal has one
+   ITEM a4 AND THIS DEEPENS THE BRIEF'S OWN SECTION 2 RATHER THAN CONTRADICTING IT.  The brief says
+   [CORR]   the -5/3 EXPONENT is missing because it needs nonlinearity.  THE STRONGER AND CORRECT
+            STATEMENT: THE CASCADE ITSELF IS MISSING, BECAUSE A CASCADE *IS* A FLUX AND A FLUX *IS*
+            THE NONLINEARITY.  The layer does not owe an exponent on top of a cascade; it owes the
+            transfer that would make a cascade exist at all
+   ITEM b  THE FREE SPECTRUM IS EXACTLY WHITE, AND THIS IS AN IDENTITY RATHER THAN A FILM READING.
+   [EXACT]  For a uniformly random t-subset, E|chat(r)|^2 = t + [t(t-1)/(n(n-1))](|sum_x zeta^{rx}|^2
+            - n), and the inner sum vanishes for r != 0, leaving E|chat(r)|^2 = t(n-t)/(n-1),
+            INDEPENDENT OF r.  VERIFIED EXHAUSTIVELY at (8,4), (8,3), (12,4), (16,4), (16,6) with
+            maximum deviation 2.0e-14, and the r = 0 row sitting at t^2 as it must.  SO K41's
+            E(k) ~ k^{-5/3} IS ABSENT WITH AN EXACT REASON: the contrast is between an IDENTITY
+            (white, k^0) and a SELECTED exponent that only a nonlinear flux can select.  THIS
+            REPLACES the brief's appeal to the films' measured flat level with a derivation, and the
+            films become descriptive support rather than warrant
+   ITEM b2 THE REYNOLDS READING IS A ROUTING AND CARRIES NO NUMBER.  Re ~ transfer/dissipation; item
+   [PLACE]  (a2) measured the transfer to be ZERO and (a3) the dissipation to be exact, so THE FREE
+            CRYSTAL SITS AT Re = 0, THE STOKES LIMIT, BY CONSTRUCTION AND NOT BY TUNING.  Turbulence
+            onset is a LAYER phenomenon by definition.  THERE IS NO IN-MODEL REYNOLDS NUMBER -- only
+            the ratio's two ends, one of them identically zero
+   ITEM c  THE LAYER'S DEBTS COLLECT INTO ONE ROW, AND COLLECTING THEM EXPOSES A PATTERN THAT IS THE
+   [SUM]    ROW'S CONTENT.  FIVE DEBTS, EACH WITH THE ROUND THAT INCURRED IT: NEUTRINO OSCILLATIONS
+            (R169d -- species interference plus a depth->baseline map, coherence budgeted on the DFS
+            ladder); THE STRONG FORCE'S FLESH (R167e -- g_s refused, asymptotic freedom not posable);
+            K41's -5/3 AND THE CASCADE ITSELF (this round); GRAVITATIONAL-WAVE PROPAGATION (R172d --
+            the third missing piece after the forward doubling and the frequency-selection
+            principle); THE BORN RULE's NON-UNIFORMITY (R168a -- the weights are dyadic and flat).
+            AND EVERY ONE OF THEM IS A NONLINEARITY: interference between sectors, a coupling, a
+            flux, a source-to-field map, an off-diagonal amplitude.  THE LAYER IS NOT OWED FIVE
+            DIFFERENT THINGS -- IT IS OWED ONE THING, FIVE TIMES.  That sharpens R169's
+            specification: L0-L6 say what a coupling must RESPECT; this row says what it must
+            PRODUCE, namely transfer between sectors that the diagonal base cannot express
+   ITEM d  THE NAVIER-STOKES PLACEMENTS ARE RE-CITED AND NOT RESTATED, AS THE BRIEF REQUIRED.
+   [STITCH] (d1) SUPERCRITICALITY: R103 item 1a's banked form is one clause -- NS supercriticality
+            matches harith's shape because "conservation pins totals, the question needs splits",
+            Parseval pinning sum_m |chat(m)|^2 = 2tn while harith needs the SPLIT, with an exhibited
+            falsifier (radial profile [6,2,2,0] carrying |N| = 2 and |N| = 98, ratio 49).  R97/R98's
+            TOTALS NEVER SPLIT is the general form.  (d2) REGULARITY / BLOW-UP: NOT POSABLE, and for
+            a reason prior to the physics -- there are no derivatives on the base object (no metric,
+            R91; neither order nor angle at the finite place), SO THERE IS NO SMOOTHNESS TO LOSE.
+            (d3) WILD SOLUTIONS: A COROLLARY OF R110's KILL, not a new result -- the transported
+            convex-integration builder is UNAVAILABLE, oscillatory constructions need room at
+            infinitely many scales and the finite tower has exactly v, so NONUNIQUENESS OF THE MODERN
+            NS/EULER TYPE IS A v = INFINITY PHENOMENON.  That is the SECOND instance in two rounds of
+            R174's REVERSED scope stamp (true at v = infinity, absent at finite v), and R110's five
+            fences travel whole
+   ITEM d2 THE EQUATION'S PARTS, ROUTED: TWO PLACEMENTS AND TWO FLAGS, AND THE FLAGS ARE RECORDED SO
+   [MAND]   A LATER ROUND DOES NOT RE-MINT THEM AS PLACEMENTS (R116's anti-overfitting clause).
+            VISCOSITY -> PART 4, the fold: the ledger IS the dissipation, exact bookkeeping rather
+            than a modelled coefficient.  PLACEMENT.  NONLINEARITY -> PART 16, the unopened layer.
+            PLACEMENT, and by item (c) it is the layer's single recurring debt.  INCOMPRESSIBILITY ->
+            the band conditions as a constraint idiom: FLAG ONLY, since no divergence operator
+            exists and the analogy is of SHAPE.  PRESSURE -> the multiplier of that constraint: FLAG
+            ONLY, and it inherits the previous flag's weakness -- without a constraint there is no
+            multiplier
+   FENCE   VERBATIM.  NO FLUID DYNAMICS IS MINTED.  "CASCADE" IS REFUSED AS A WHOLE and only
+   [MAND]   DISSIPATION-AT-THE-FINE-END survives; no round may cite this row for a transfer, a flux,
+            an inertial range or an exponent.  THE WHITE SPECTRUM IS AN IDENTITY ABOUT THE UNIFORM
+            MEASURE ON t-SUBSETS and says nothing about any physical spectrum.  THE Re = 0 READING
+            CARRIES NO NUMBER.  THE INCOMPRESSIBILITY AND PRESSURE ROUTINGS ARE FLAGS, NOT
+            PLACEMENTS.  R103's LIMIT-PROBLEM FENCE GOVERNS every NS sentence.  R110's kill and its
+            five fences are cited, not re-derived.  DICTIONARY; A0 UNTOUCHED.  THE COUNTING LAW: a
+            halved placement, an exact spectral identity, a debts inventory and two re-cited
+            placements supply no new constraint, bound or computation on harith.  NOTHING FEEDS
+            BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's skeleton claim has two halves and **only one survives**:
+B7's intertwining, re-verified over every configuration at three cells, makes the fold **diagonal in the
+mode basis** — measured fan-in is exactly one at every output row — so no content ever moves between
+scales, and since **a cascade is a flux**, the crystal has *dissipation without cascade*, a fine-end
+truncation with exact bookkeeping rather than Richardson's picture. That correction **deepens** the
+brief's own second section instead of contradicting it: the layer is not owed the `−5/3` exponent on top
+of an existing cascade, it is owed **the transfer that would make a cascade exist at all** — and the free
+spectrum turns out to be white by an *identity*, `E|ĉ(r)|² = t(n−t)/(n−1)` for every `r ≠ 0` (verified at
+five cells to `2×10⁻¹⁴`), so K41's exponent is absent exactly rather than measurably and the films drop
+from warrant to descriptive support. Collecting the interaction layer's debts into one row exposes the
+pattern worth carrying: oscillation baselines, the strong force's flesh, the cascade, wave propagation
+and the Born rule's non-uniformity are **not five debts but one debt five times** — every one of them is
+a nonlinearity — which sharpens R169's specification from *what a coupling must respect* to *what it must
+produce*.
+
+---
