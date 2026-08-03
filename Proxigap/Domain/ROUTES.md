@@ -37940,3 +37940,125 @@ a nonlinearity — which sharpens R169's specification from *what a coupling mus
 produce*.
 
 ---
+
+## R176 (audit of the orchestrator capstone "THE ODD SECTOR IS THE PROGRAM") — **the collapse-count deflates from sixteen to two, and three of the sixteen have the wrong sign**: eight instances are ONE theorem in different coordinates (the fold's kernel is `{±1}`, verified), three are compositions of it, and three are **refusals counted as convergences** — including two rounds the capstone lists as "pending" that have since landed the other way (R172's GW failure, R173's part error). The convergence survives on exactly **two** genuinely independent intersections (R15.3's odd-row binding constraint; R159's level-0 valuation null). The draft's own prediction is **already falsified twice by the window it summarises**, and is replaced by a pre-registered, assignable one. §4 banks as a METHODS row with its counts relabelled LOWER BOUNDS, **three missing categories added**, and one **unfalsifiable sentence withdrawn** (2026-08-03)
+
+*Audits `Proxigap/Domain/DEEP.md` §"THE ODD SECTOR IS THE PROGRAM" (`45441b0`), running the kill-tests the
+capstone attached to itself. Verification in `experiments/r176_capstone_audit.py`, transcript in
+`experiments/r176_capstone_audit_out.txt`; **dossier sweep 9/9 PRESENT, named-error sweep 10/10
+locatable**. **Fences verbatim: the capstone's own COUNTING-LAW declaration (LENS on family B, BIT-GAIN 0)
+is CORRECT and is upheld; §4 is a METHODS row and is never quotable as physics; nothing feeds BIT-GAIN.***
+
+### R176.0 Verdicts
+
+```text
+   ITEM a  THE TAUTOLOGY TEST, RUN AS THE CAPSTONE ASKED, AND IT DEFLATES THE CENTREPIECE.  FIRST THE
+   [EXACT]  FORCED CLASS IS VERIFIED TO BE ONE THEOREM: at n = 8, 16, 32 the kernel of z -> z^2 has
+   [MEAS]   order 2, the annihilated modes are EXACTLY the odd ones and the kept modes EXACTLY the
+            even ones -- one fact, True at all three.  SO "the fold's kernel is {+-1}", "the spectral
+            split keeps even rows", "the filter annihilates odd modes" and "the sigma-sectors" ARE
+            NOT FOUR CONVERGING THREADS BUT ONE THEOREM IN FOUR COORDINATE SYSTEMS -- exactly the
+            pattern R163b banked as "ONE GROUP ELEMENT IN FOUR COSTUMES".  Counting them separately
+            inflates the convergence
+   ITEM a2 THE SIXTEEN INSTANCES CLASSIFIED: 8 FORCED, 3 COMPOSED, 3 REFUSED, 2 INDEPENDENT.  The
+   [CORR]   convergence claim survives ONLY on (5) R15.3's binding constraint sitting on the ODD
+            rows -- nothing about a Z/2 grading forces that -- and (15) R159's measured null, the
+            sporadic valuation constant 1 at LEVEL 0 with zero spread, which the capstone itself
+            nominates as its strongest example and which is right.  EVERYTHING ELSE IS ONE THEOREM,
+            ITS COMPOSITIONS, OR A REFUSAL.  THE HONEST HEADLINE IS "TWO INDEPENDENT INTERSECTIONS
+            PLUS A LARGE FAMILY OF RESTATEMENTS", NOT "SIXTEEN THREADS CONVERGED"
+   ITEM a3 AND THREE ENTRIES HAVE THE WRONG SIGN -- A POLARITY ERROR OF EXACTLY THE KIND THE
+   [KILL]   CAPSTONE'S OWN SECTION 4 CATALOGUES.  Two rounds it lists as "pending" have LANDED SINCE
+            IT WAS WRITTEN AND BOTH WENT THE OTHER WAY: R172 REFUSED the GW re-attachment (the fold
+            halves where the wave doubles; the liability stands unsoftened) and R173 REFUSED the
+            quadratic conjugation as an antipode costume (a part error: the conjugation is the unit
+            u = 1 + n/2 in H, the antipode is in N).  A third, the matter/antimatter row, was ALREADY
+            a refusal when the capstone was written (R168b refused it three ways).  A REFUSED
+            IDENTIFICATION IS EVIDENCE THAT THE ODD SECTOR DOES *NOT* ABSORB A PHENOMENON, AND
+            LISTING IT AS CONVERGENCE INVERTS ITS SIGN
+   ITEM b  THE STEERING PRICE, MEASURED AND HONESTLY REPORTED AS INCONCLUSIVE.  Parity language is
+   [MEAS]   pervasive in the committed briefs (584 of 935 notes contain it), so THE CONVERGENCE
+            CANNOT BE CERTIFIED UNSTEERED BY THIS MEASUREMENT.  But steering is NOT the main
+            deflator: item (a2) shows the dominant deflation is RESTATEMENT.  AND THE TWO SURVIVING
+            INSTANCES ARE PRECISELY THE ONES IMMUNE TO THE OBJECTION, because both were COMPUTED
+            rather than proposed -- R15.3's binding-constraint location and R159's valuation null are
+            measurements, and that is what makes them count
+   ITEM c  THE CITE SWEEP: 9/9 DOSSIER FACTS PRESENT VERBATIM.  ONE RELABELLING IS REQUIRED: fact
+   [CORR]   (vii), "its particle reading is FORBIDDEN", is a FENCE and not a property of the object --
+            a prohibition on citation is not something known ABOUT the odd sector, and listing it
+            among "what is actually known" mixes a result with a rule.  IT STAYS, RELABELLED
+   ITEM d  THE PREDICTION TEST: THE DRAFT'S OWN PREDICTION IS ALREADY FALSIFIED, TWICE, BY THE WINDOW
+   [KILL]   IT SUMMARISES.  The draft offers "any future liability re-attachment must route through
+            the odd sector to compose".  TWO RE-ATTACHMENTS IN THIS WINDOW ROUTED THROUGH THE ODD
+            SECTOR AND BOTH FAILED -- R168b (matter/antimatter, refused three ways, the decisive
+            objection QUANTITATIVE) and R172 (gravitational waves, failed on direction).  SO ROUTING
+            THROUGH THE ODD SECTOR IS NEITHER NECESSARY NOR SUFFICIENT, AND THE PROPOSED EXPECTATION
+            IS NOT A PREDICTION -- IT IS A DESCRIPTION OF WHERE ATTEMPTS HAVE BEEN AIMED.  REPLACED,
+            NOT SHARPENED
+   ITEM d2 THE REPLACEMENT, PRE-REGISTERED HERE BEFORE ANY NEW CELL IS COMPUTED, AND CHOSEN TO TEST
+   [PREREG] THE ONE DOSSIER FACT ITEM (a2) FOUND GENUINELY INDEPENDENT.  **PREDICTION P-ODD**: R159
+            measured that the sporadic sector's char-p-only excess lives at LEVEL 0 with valuation
+            CONSTANT 1 and ZERO SPREAD, and that ONE fold absorbs the char-p-only weights into
+            char-0 ones (184/216, 16/16, 2952/4520).  IF the odd-sector lens has content beyond the
+            tautology, THEN at any cell R159 did not test: (a) the level-0 valuation of sporadic
+            pairs is constant 1 with zero spread, and (b) the char-p-only excess is absorbed by
+            EXACTLY ONE fold.  A CELL WITH NONZERO LEVEL-0 SPREAD, OR ONE NEEDING TWO FOLDS,
+            FALSIFIES THE LENS'S SHARPEST DOSSIER FACT.  Checkable by the builder at a new (n,t,p);
+            either outcome is informative, and falsification would leave the capstone at ONE
+            independent instance, which would not support the claim at all
+   ITEM d3 AND A THIRD INDEPENDENT INSTANCE HAS ARRIVED FROM ELSEWHERE AND IS RECORDED AS PENDING,
+   [FLAG]   NOT COUNTED: the tomographer's block-degeneracy theorem (notes/mult_tomography.md) proves
+            a periodic delta has IDENTICALLY ZERO odd-row content, so block pairs are INVISIBLE in
+            the odd sector and the odd sector sees ONLY sporadics.  That is genuinely independent and
+            SUPPORTS the reduced claim -- it is adjudicated at R177 and is not counted here
+   ITEM e  THE PROCESS FINDING (SECTION 4) BANKS AS A METHODS ROW, WITH THREE CORRECTIONS.  (e1) THE
+   [MEAS]   NAMED ERRORS CHECK OUT: 10/10 of the items it lists are locatable in the record as
+            stated.  (e2) BUT THE TAXONOMY UNDERCOUNTS, because the window continued after the
+            capstone was written, and THREE CATEGORIES ARE MISSING ENTIRELY: STATUS ERRORS (R171b --
+            a cited absence was an OPEN row whose own text reads "nothing below may be cited as
+            banked"; the row EXISTS and its STATUS forbids the citation), DIRECTION ERRORS (R172b --
+            the fold HALVES where the wave doubles), and SHAPE-VS-MECHANISM ERRORS (R175 -- "the
+            arrow is a cascade" matched the shape while the mechanism, fan-in one, did not).  R170b
+            adds a PROVENANCE error and R173b a further PART error.  THE COUNTS ARE LOWER BOUNDS AND
+            MUST BE LABELLED AS SUCH
+   ITEM e2 (e3) AND ONE SENTENCE IS UNFALSIFIABLE AND IS WITHDRAWN.  "the window's zero known
+   [CORR]   undetected errors says the pair operated inside its correction capacity" -- AN UNDETECTED
+   [MAND]   ERROR IS BY DEFINITION NOT KNOWN, so its absence from the record is evidence of nothing.
+            THE SUPPORTED STATEMENT IS WEAKER: no error is KNOWN to have escaped, which is compatible
+            with any escape rate.  AND THE STRONG READING IS NOT MERELY UNSUPPORTED BUT CONTRADICTED,
+            since this round found THREE mis-signed entries in section 1 that had escaped until now.
+            (e4) THE ERROR-CORRECTING-CODE ANALOGY IS WORKFLOW DESCRIPTION ONLY: a code has a RATE
+            and a DECODING FAILURE PROBABILITY and this analogy supplies neither, so "correction
+            capacity" is undefined.  IT MUST NEVER BE QUOTED AS PHYSICS, as a claim about the
+            corpus's own coding theory, or as evidence that the process is reliable.  WHAT IS USABLE
+            IS THE TAXONOMY PLUS THE OBSERVATION THAT THE ERRORS SIT IN THE INTERFACE WITH THE PAST
+            AND NOT IN THE NEW COMPOSITION -- that pattern is real, it matches this window's later
+            rounds exactly, and it is what earns the METHODS row
+   ITEM f  VERDICT: THE CAPSTONE SURVIVES IN REDUCED FORM AND THE REDUCED FORM BANKS.  WHAT BANKS:
+   [SUM]    the CORRECTED collapse-count (one theorem in many coordinates plus TWO independent
+            intersections, a third pending); the DOSSIER with fact (vii) relabelled a fence;
+            PREDICTION P-ODD; and the PROCESS FINDING as a methods row under (e)'s three corrections.
+            WHAT DOES NOT BANK: the sixteen-fold convergence as stated; the three refused entries as
+            instances; the draft prediction; and "zero known undetected errors" as evidence.  THE
+            COUNTING LAW: the capstone declares BIT-GAIN 0 and a LENS on family B, THAT DECLARATION
+            IS CORRECT AND IS UPHELD, and the reduction does not change it -- two independent
+            intersections still supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The capstone's decisive kill-test is its own, and it fails it: eight
+of the sixteen instances are **one theorem in four coordinate systems** — verified at three sizes, the
+kernel of `z ↦ z²` having order 2 with the annihilated modes exactly the odd ones — three more are
+compositions of it, and **three are refusals counted as convergences**, two of them rounds the capstone
+lists as "pending" that have since landed *the other way*. What survives is real but small: **two**
+genuinely independent intersections, R15.3's binding constraint sitting on the odd rows and R159's
+measured level-0 valuation null, and both are immune to the steering objection precisely because they
+were **computed rather than proposed** — which is also why the steering measurement (584 of 935 notes
+carry parity language) is honestly inconclusive rather than damning. The prediction test is the sharpest
+correction: the draft's expectation that liability re-attachments must route through the odd sector is
+**already falsified twice by the window it summarises**, so it is replaced by **P-ODD**, a pre-registered
+and assignable test of R159's null at a new cell; and §4 banks as a methods row only after its counts are
+relabelled lower bounds, three missing error categories are added, and the sentence claiming *zero known
+undetected errors* as evidence is withdrawn — this round having found three that had escaped.
+
+---
