@@ -258,6 +258,60 @@ mod tests {
         }
     }
 
+    /// **The fall's exact statement.** Along the plain corpus fold the ladder shifts by
+    /// exactly one scale per step, bit for bit: the details of `fold(c)` are the details of
+    /// `c` with the finest scale dropped. Along the FRI `gamma`-fold the *structure* shifts
+    /// identically (one scale fewer, the same dark scales) but the amplitudes do not — the
+    /// challenge re-randomizes them.
+    #[test]
+    fn the_ladder_shifts_by_one_scale_per_fold() {
+        let log_n = 12u32;
+        let cw = honest_codeword::<BabyBear>(log_n, 2024);
+        let (leaf, _) = haar_transform(&cw);
+
+        // plain fold: bit-level shift, at every depth
+        let mut current = cw.clone();
+        for k in 1..=6usize {
+            current = haar_step(&current).0;
+            let (details, _) = haar_transform(&current);
+            assert_eq!(details.len() + k, leaf.len(), "one scale fewer per step");
+            for (s, d) in details.iter().enumerate() {
+                assert_eq!(d, &leaf[s + k], "plain fold, depth {k}, scale {}", s + 1);
+            }
+        }
+
+        // FRI fold: the dark-scale pattern shifts exactly, the amplitudes do not
+        let tower = layer_tower(&cw, Params::default());
+        let dark = |d: &[Vec<BabyBear>]| -> Vec<usize> {
+            d.iter()
+                .enumerate()
+                .filter(|(_, x)| scale_occupancy(x) == 0)
+                .map(|(i, _)| i + 1)
+                .collect()
+        };
+        let mut differs = false;
+        for (k, layer) in tower.iter().enumerate() {
+            let (details, _) = haar_transform(layer);
+            let scales = details.len();
+            assert_eq!(scales + k, leaf.len(), "FRI tower loses one scale per step");
+            // the top three scales are extinct while the band is wider than a point
+            if scales > DEFAULT_LOG_BLOWUP as usize {
+                assert_eq!(
+                    dark(&details),
+                    ((scales - DEFAULT_LOG_BLOWUP as usize + 1)..=scales).collect::<Vec<_>>(),
+                    "FRI tower, depth {k}: the three coarsest scales must be dark"
+                );
+            }
+            if k > 0 && details.iter().enumerate().any(|(s, d)| d != &leaf[s + k]) {
+                differs = true;
+            }
+        }
+        assert!(
+            differs,
+            "the gamma-fold must not reproduce the plain fold's coefficients"
+        );
+    }
+
     /// The redshift ladder: each fold step scales frequencies by 2.
     #[test]
     fn redshift_ladder_is_powers_of_two() {

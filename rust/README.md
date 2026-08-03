@@ -29,7 +29,7 @@ Everything is generic over a `Field` trait and runs over two fields:
 Fiat–Shamir transcript are all pure `std`. No `unsafe`.
 
 ```
-cargo test --workspace          # 61 unit tests + 2 doctests
+cargo test --workspace          # 62 unit tests + 2 doctests
 cargo clippy --workspace        # clean
 cargo run --release -p diamantane  --bin diamantane-demo
 cargo run --release -p crystalline --bin crystalline-demo
@@ -58,7 +58,9 @@ cargo run --release -p crystalline --bin cmb        # the observer's sky -> ../e
 The `cmb` binary renders the tower from inside: with time = depth, the layers are radial
 shells on the tree, its boundary-at-infinity is the sky, and the Haar decomposition by scale
 (`crystalline::haar` — the corpus fold is exactly a Haar scaling step) is the tree's angular
-power spectrum, one factor-2 redshift per fold; see `notes/stark_cmb.md`.
+power spectrum, one factor-2 redshift per fold; see `notes/stark_cmb.md`. It also dumps the
+**fall**: the same sky at every depth of the tower, whose film and waterfall are rendered by
+`experiments/stark_cmb_fall.py` — see `notes/stark_cmb_fall.md`.
 
 ---
 

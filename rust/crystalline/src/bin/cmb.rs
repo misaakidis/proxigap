@@ -25,7 +25,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crystalline::haar::{haar_transform, redshift, scale_occupancy, scale_power, tree_arc};
-use crystalline::spectrum::{centered, intensity};
+use crystalline::spectrum::{band_edge, centered, intensity, lit_fraction, spectrum};
 use crystalline::{layer_tower, prove, verify, Params, DEFAULT_LOG_BLOWUP};
 use diamantane::field::{BabyBear, Field, Goldilocks};
 use diamantane::ntt;
@@ -159,6 +159,8 @@ fn run<F: Field>(
     dump_full: bool,
     haar_csv: &mut String,
     runs_csv: &mut String,
+    fall_haar: &mut String,
+    fall_metrics: &mut String,
 ) {
     let cw = codeword::<F>(variant, log_n);
     let proof = prove(&cw, params);
@@ -239,6 +241,84 @@ fn run<F: Field>(
         );
     }
 
+    // ---- THE FALL: one frame per fold step, the sky as seen from depth k.
+    //
+    // Frame k is built from the remaining tower (layers k and below), so its sky is layer
+    // k's evaluation vector. Two towers are measured: the FRI gamma-fold (the prover's own
+    // frames) and the plain corpus fold `c(y) + c(y + m/2)`, along which B7's shift is an
+    // identity. The infall is universal and scheduled: one layer per time step, terminating
+    // at the tower bottom.
+    let n = cw.len();
+    let mut plain: Vec<Vec<F>> = vec![cw.clone()];
+    while plain.last().unwrap().len() > layers.last().unwrap().len() {
+        let (scaling, _) = crystalline::haar::haar_step(plain.last().unwrap());
+        plain.push(scaling);
+    }
+    let leaf_details = haar_transform(&cw).0;
+
+    for (tower, frames) in [("fri", &layers), ("plain", &plain)] {
+        let mut previous: Option<Vec<Vec<F>>> = None;
+        for (k, frame) in frames.iter().enumerate() {
+            let m = frame.len();
+            let (details, _) = haar_transform(frame);
+            let spec = spectrum(frame);
+
+            // does the ladder shift by exactly one scale relative to the previous frame?
+            let shift_exact = match &previous {
+                None => true,
+                Some(prev) => {
+                    details.len() + 1 == prev.len()
+                        && details.iter().zip(prev.iter().skip(1)).all(|(a, b)| a == b)
+                }
+            };
+            // and relative to the leaf frame, dropping k scales?
+            let shift_from_leaf = details.len() + k == leaf_details.len()
+                && details
+                    .iter()
+                    .zip(leaf_details.iter().skip(k))
+                    .all(|(a, b)| a == b);
+
+            let dark: Vec<usize> = details
+                .iter()
+                .enumerate()
+                .filter(|(_, d)| scale_occupancy(d) == 0)
+                .map(|(k1, _)| k1 + 1)
+                .collect();
+
+            for (k1, detail) in details.iter().enumerate() {
+                let scale = k1 + 1;
+                let cells = detail.len();
+                let power = scale_power(detail);
+                let occ = scale_occupancy(detail);
+                let _ = writeln!(
+                    fall_haar,
+                    "{field},{name},{tower},{k},{m},{scale},{cells},{},{power:.6e},{:.6e},{occ},{:.6}",
+                    redshift(scale),
+                    power / cells as f64,
+                    occ as f64 / cells as f64
+                );
+            }
+
+            let (mean, contrast) = sky_statistics(frame);
+            // the horizon ledger behind the observer: every peeled layer contributed m/2
+            // cells to the traced-out register, and they sum to n - m.
+            let erased = n - m;
+            let _ = writeln!(
+                fall_metrics,
+                "{field},{name},{tower},{k},{m},{},{},{},{},{},{:.6},{:.6},{mean:.6},{contrast:.6},{erased},{:.1},{shift_exact},{shift_from_leaf}",
+                frames.len() - k,
+                details.len(),
+                details.len() - dark.len(),
+                dark.len(),
+                band_edge(&spec),
+                band_edge(&spec) as f64 / m as f64,
+                lit_fraction(&spec),
+                erased as f64 * (F::MODULUS as f64).log2(),
+            );
+            previous = Some(details);
+        }
+    }
+
     // ---- the run row
     let final_layer = layers.last().unwrap();
     let constant = final_layer.iter().all(|&v| v == final_layer[0]);
@@ -309,6 +389,13 @@ fn main() {
         "field,variant,log_n,layers,accepted,terminal_constant,monopole,terminal_value_centered,sky_mean_intensity,sky_contrast\n",
     );
 
+    let mut fall_haar = String::from(
+        "field,variant,tower,frame,m,scale,cells,redshift,power,power_per_cell,nonzero_cells,occupancy\n",
+    );
+    let mut fall_metrics = String::from(
+        "field,variant,tower,frame,m,layers_remaining,scales,lit_scales,dark_scales,band_edge,band_frac,spectral_lit_fraction,sky_mean_intensity,sky_contrast,erased_cells,erased_bits,shift_exact_vs_previous,shift_exact_vs_leaf\n",
+    );
+
     for variant in [Variant::Honest, Variant::Corrupt, Variant::Coset] {
         run::<BabyBear>(
             "babybear",
@@ -319,6 +406,8 @@ fn main() {
             dump_full,
             &mut haar_csv,
             &mut runs_csv,
+            &mut fall_haar,
+            &mut fall_metrics,
         );
     }
     for variant in [Variant::Honest, Variant::Corrupt, Variant::Coset] {
@@ -331,10 +420,14 @@ fn main() {
             dump_full,
             &mut haar_csv,
             &mut runs_csv,
+            &mut fall_haar,
+            &mut fall_metrics,
         );
     }
 
     fs::write(out.join("stark_cmb_haar.csv"), haar_csv).expect("write haar csv");
+    fs::write(out.join("stark_cmb_fall_haar.csv"), fall_haar).expect("write fall haar csv");
+    fs::write(out.join("stark_cmb_fall_metrics.csv"), fall_metrics).expect("write fall metrics csv");
     fs::write(out.join("stark_cmb_runs.csv"), runs_csv).expect("write runs csv");
     println!("wrote stark_cmb_*.csv to {}", out.display());
 }

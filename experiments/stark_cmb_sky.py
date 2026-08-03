@@ -67,22 +67,24 @@ def radii(levels):
     return [math.tanh((levels - i) * STEP / 2) / top for i in range(levels + 1)]
 
 
-def draw_disk(rings, lo, hi, mode="log"):
+def draw_disk(rings, lo, hi, mode="log", radius=None, pad=None):
     """Render one disk. `rings` is a list, outermost first, of (cells, [value per cell]).
 
     `mode` is "linear" for the sky (the cell holds a field value in [0, 1), which has no
     magnitude structure to compress) or "log" for the multipole sky (the cell holds an
     intensity spanning many decades).
     """
+    radius = R if radius is None else radius
+    pad = PAD if pad is None else pad
     b = radii(len(rings))
-    size = 2 * (R + PAD)
+    size = 2 * (radius + pad)
     ras = Raster(size, size, bg=OUTSIDE)
-    cx = cy = R + PAD
+    cx = cy = radius + pad
     for py in range(size):
         dy = py - cy + 0.5
         for px in range(size):
             dx = px - cx + 0.5
-            rr = math.hypot(dx, dy) / R
+            rr = math.hypot(dx, dy) / radius
             if rr > b[0]:
                 continue
             level = 0
