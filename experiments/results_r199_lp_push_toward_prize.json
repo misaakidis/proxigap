@@ -1,0 +1,382 @@
+{
+ "task": "job2-of-batch (#139 batch, priority after job1)",
+ "title": "AUDIT-199's Delsarte LP bound chain pushed toward the prize ratio w/m=1/127 -- feasibility frontier + verdict",
+ "provenance": "Reuses experiments/r134_audit_bound_chain.py's scheme() (Q-matrix construction) and eberlein_direct summation unchanged, as ground truth. Adds a new exact-rational 3F2 term-ratio Eberlein evaluator (eberlein_3f2), equivalence-tested against the direct sum at 785 cells (0 mismatches) including two cells larger than any tested by R139 or AUDIT-199 -- (48,12) and (64,16). The initial plan (naive w/m sweep at increasing n) immediately hit LP certification failure at n=64; reproducing the SAME cell with r134_audit_bound_chain.py's own unmodified my_certify() gives the identical failure, ruling out a bug local to this file's plumbing -- see bug_investigation.",
+ "method": "exact rational scheme()/Q-matrix construction (3F2 term-ratio Eberlein), scipy float64 LP relaxation (HiGHS), rationalize via Fraction.limit_denominator, then EXACT verification of the >=1 dual margin against the true rational Q-matrix before any certificate is trusted.",
+ "speedup_contribution": "eberlein_3f2: O(min(i,k)) exact-rational term-ratio recurrence per matrix entry, replacing the direct sum's fresh binomial-coefficient recomputation and R139's own hyper3f2's fresh-Pochhammer-per-term approach. Verified equivalent, not merely assumed -- see equivalence_test in the script. This speedup only affects Q-matrix CONSTRUCTION cost, not the numerical wall below, which is intrinsic to the float64-LP-then-rationalize METHOD.",
+ "bug_investigation": "The naive plan (sweep (n,m=n/2,w) at increasing n) is NOT what failed for an algorithmic reason -- it failed because AUDIT-199's own my_certify() genuinely cannot certify past a small imax at half-density, confirmed by calling r134_audit_bound_chain.audit199.my_certify(64,32,2) directly: ok=False, identical to this file's own certify_unscaled. Diagnosed root cause: scipy's HiGHS float64 solver still SOLVES the LP relaxation fine (status 'Optimal') at n=64 -- the failure is entirely in rationalizing that float solution (Fraction(x).limit_denominator(10^7..10^10)) and re-verifying it EXACTLY against Q-matrix entries as large as ~2.7*10^17 (measured at n=64: max|Q| float ~= 2.7e17, no inf/nan). The rationalized z, when multiplied back against the TRUE rational Q, violates the >=1 margin by up to ~10^6 at the worst constraint row -- an amplification of float64's ~1e-16 relative precision through Q's own ~1e17 magnitude, not ordinary rounding noise.",
+ "numerical_wall": {
+  "diagnose_wall": {
+   "r134_reproduces_failure": true,
+   "rows": [
+    {
+     "n": 16,
+     "m": 8,
+     "imax": 8,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0017969608306884766,
+     "dt_rescaled": 0.001810312271118164
+    },
+    {
+     "n": 18,
+     "m": 9,
+     "imax": 9,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0018203258514404297,
+     "dt_rescaled": 0.001766204833984375
+    },
+    {
+     "n": 20,
+     "m": 10,
+     "imax": 10,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0019130706787109375,
+     "dt_rescaled": 0.0018770694732666016
+    },
+    {
+     "n": 22,
+     "m": 11,
+     "imax": 11,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0019898414611816406,
+     "dt_rescaled": 0.0018513202667236328
+    },
+    {
+     "n": 24,
+     "m": 12,
+     "imax": 12,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0020208358764648438,
+     "dt_rescaled": 0.0021653175354003906
+    },
+    {
+     "n": 26,
+     "m": 13,
+     "imax": 13,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0022809505462646484,
+     "dt_rescaled": 0.0022013187408447266
+    },
+    {
+     "n": 28,
+     "m": 14,
+     "imax": 14,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0024361610412597656,
+     "dt_rescaled": 0.0023550987243652344
+    },
+    {
+     "n": 30,
+     "m": 15,
+     "imax": 15,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.002541780471801758,
+     "dt_rescaled": 0.002712726593017578
+    },
+    {
+     "n": 32,
+     "m": 16,
+     "imax": 16,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0051059722900390625,
+     "dt_rescaled": 0.002651214599609375
+    },
+    {
+     "n": 34,
+     "m": 17,
+     "imax": 17,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.004735231399536133,
+     "dt_rescaled": 0.0028824806213378906
+    },
+    {
+     "n": 36,
+     "m": 18,
+     "imax": 18,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.005055665969848633,
+     "dt_rescaled": 0.0059356689453125
+    },
+    {
+     "n": 38,
+     "m": 19,
+     "imax": 19,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.006157636642456055,
+     "dt_rescaled": 0.003095865249633789
+    },
+    {
+     "n": 40,
+     "m": 20,
+     "imax": 20,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0055694580078125,
+     "dt_rescaled": 0.0094757080078125
+    },
+    {
+     "n": 42,
+     "m": 21,
+     "imax": 21,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.0058553218841552734,
+     "dt_rescaled": 0.009067773818969727
+    },
+    {
+     "n": 44,
+     "m": 22,
+     "imax": 22,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.01016688346862793,
+     "dt_rescaled": 0.01349329948425293
+    },
+    {
+     "n": 46,
+     "m": 23,
+     "imax": 23,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.009971141815185547,
+     "dt_rescaled": 0.008077383041381836
+    },
+    {
+     "n": 48,
+     "m": 24,
+     "imax": 24,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.010882377624511719,
+     "dt_rescaled": 0.017161846160888672
+    },
+    {
+     "n": 50,
+     "m": 25,
+     "imax": 25,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.01571941375732422,
+     "dt_rescaled": 0.012460470199584961
+    },
+    {
+     "n": 52,
+     "m": 26,
+     "imax": 26,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.020078420639038086,
+     "dt_rescaled": 0.017008066177368164
+    },
+    {
+     "n": 54,
+     "m": 27,
+     "imax": 27,
+     "w": 1,
+     "ok_unscaled": true,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.01499795913696289,
+     "dt_rescaled": 0.015433073043823242
+    },
+    {
+     "n": 56,
+     "m": 28,
+     "imax": 28,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": true,
+     "dt_unscaled": 0.006918430328369141,
+     "dt_rescaled": 0.015631675720214844
+    },
+    {
+     "n": 58,
+     "m": 29,
+     "imax": 29,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.007169008255004883,
+     "dt_rescaled": 0.00979304313659668
+    },
+    {
+     "n": 60,
+     "m": 30,
+     "imax": 30,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.007293224334716797,
+     "dt_rescaled": 0.01403188705444336
+    },
+    {
+     "n": 62,
+     "m": 31,
+     "imax": 31,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.007929801940917969,
+     "dt_rescaled": 0.011237144470214844
+    },
+    {
+     "n": 64,
+     "m": 32,
+     "imax": 32,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.007364034652709961,
+     "dt_rescaled": 0.010848760604858398
+    },
+    {
+     "n": 66,
+     "m": 33,
+     "imax": 33,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.008525609970092773,
+     "dt_rescaled": 0.010499954223632812
+    },
+    {
+     "n": 68,
+     "m": 34,
+     "imax": 34,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.0077893733978271484,
+     "dt_rescaled": 0.01214146614074707
+    },
+    {
+     "n": 70,
+     "m": 35,
+     "imax": 35,
+     "w": 1,
+     "ok_unscaled": false,
+     "ok_rescaled": false,
+     "dt_unscaled": 0.008307933807373047,
+     "dt_rescaled": 0.0123748779296875
+    }
+   ],
+   "unscaled_max_certifiable_imax": 27,
+   "rescaled_max_certifiable_imax": 28
+  },
+  "interpretation": "unscaled (r134's own certify): certifiable up to imax=27 (n<=48-54) at w=1, half-density -- fails from n=56 (imax=28) onward. rescaled (this file's y_k=mu_k*z_k substitution, dividing out exactly the factor that explodes each Q-column's dynamic range before casting to float): pushes this to imax=28 (n<=56) -- one step further, then the same wall recurs from n=58 (imax=29) onward. Row/column Ruiz-style rescaling checked separately on top of the mu-rescaling at n=64: LP itself still solves (confirmed 'Optimal'), but the exact re-verification still fails -- no further headroom found."
+ },
+ "frontier_scan": {
+  "rows": [
+   {
+    "n": 56,
+    "m": 28,
+    "imax": 28,
+    "min_certifiable_d": 2,
+    "min_certifiable_w": 1,
+    "min_certifiable_w_over_m": 0.03571428571428571,
+    "dt": 0.06719326972961426
+   },
+   {
+    "n": 64,
+    "m": 32,
+    "imax": 32,
+    "min_certifiable_d": 9,
+    "min_certifiable_w": 8,
+    "min_certifiable_w_over_m": 0.25,
+    "dt": 0.06770849227905273
+   },
+   {
+    "n": 80,
+    "m": 40,
+    "imax": 40,
+    "min_certifiable_d": 12,
+    "min_certifiable_w": 11,
+    "min_certifiable_w_over_m": 0.275,
+    "dt": 0.11147141456604004
+   },
+   {
+    "n": 100,
+    "m": 50,
+    "imax": 50,
+    "min_certifiable_d": 17,
+    "min_certifiable_w": 16,
+    "min_certifiable_w_over_m": 0.32,
+    "dt": 0.1515359878540039
+   },
+   {
+    "n": 128,
+    "m": 64,
+    "imax": 64,
+    "min_certifiable_d": 33,
+    "min_certifiable_w": 32,
+    "min_certifiable_w_over_m": 0.5,
+    "dt": 0.2184925079345703
+   },
+   {
+    "n": 160,
+    "m": 80,
+    "imax": 80,
+    "min_certifiable_d": 30,
+    "min_certifiable_w": 29,
+    "min_certifiable_w_over_m": 0.3625,
+    "dt": 0.37036561965942383
+   },
+   {
+    "n": 200,
+    "m": 100,
+    "imax": 100,
+    "min_certifiable_d": 41,
+    "min_certifiable_w": 40,
+    "min_certifiable_w_over_m": 0.4,
+    "dt": 0.6815581321716309
+   }
+  ],
+  "interpretation": "For imax>28, binary-searched (structurally monotone: idx=range(d,imax+1) only SHRINKS as d grows, so certifiability at d implies certifiability at all d'>d) the SMALLEST w/m this method can still certify at each n. Result: that minimum w/m GROWS with imax -- 0.036 at imax=28, jumping to 0.25-0.5 by imax=32-200, with no return toward small ratios in the range tested. The small-w (small-d) end is exactly where the Q-matrix's highest-magnitude, most ill-conditioned entries live (the low-i rows), so the numerical wall bites hardest precisely in the direction the prize needs."
+ },
+ "feasibility_frontier": {
+  "headline": "The plain-LP-then-rationalize method certifies at most imax=28 (n<=56) at the small-w end (w=1, w/m~0.036) -- an order of magnitude below the prize's imax (~520,192, five to six orders of magnitude beyond anything reached here).",
+  "why_it_stops": "NOT a mathematical non-existence of the dual certificate -- the float64 LP relaxation solves cleanly at every n tested, including n=200. The stop is that scipy/HiGHS has no exact-rational solve mode, and AUDIT-199's rationalize-then-verify method needs the float solution accurate to roughly the same number of significant digits as the LARGEST Q-matrix entry's magnitude (which grows combinatorially with imax, reaching ~10^17 already by imax=32) -- float64's ~15-17 significant decimal digits are already exhausted at exactly this scale, so there is no room left for the rationalization's own necessary rounding. This is a laptop/toolchain-resources wall specific to 'solve in float, then recover an exact rational certificate' -- not evidence against the bound's mathematical existence.",
+  "two_frontiers_distinguished": "This measured frontier is for the PLAIN Delsarte LP only (inputs: n, m, w -- no prime, TOTAL-type in the R97/R98/R125 sense). AUDIT-199's actual '28-win' object is the FULL arithmetic-restricted chain, which additionally needs achievable_bruteforce's brute-force i-subset enumeration over combinations(range(n), i) -- EXPONENTIAL IN n regardless of how the Eberlein/Q-matrix evaluation is sped up. That chain was NOT re-run here (n=200 alone would be combinatorially impossible to brute-force); AUDIT-199's own honest characterization (0/13 exact at w/m<=0.25, smallest tested w/m=1/8, prize sixteen times further into the small-w corner) is reused unchanged, not re-derived."
+ },
+ "verdict": {
+  "does_the_pattern_persist_strengthen_or_die": "DIES, and moves in the WRONG direction as n grows. This is a statement about the PLAIN LP's OWN reach (not the arithmetic-restricted 28-win chain, which is untouched by this measurement). The minimum w/m ratio this float64-LP-then-rationalize method can still produce a verified exact certificate for GROWS with imax: 0.036 at imax=28, rising to 0.25-0.5 by imax=32-200 in the cells tested, instead of shrinking toward the prize's 1/127=0.00787. Growing n does not bring this technique closer to the prize ratio; it makes the technique WORSE at exactly the small-w end the prize needs, because that end is precisely where the Q-matrix's highest-magnitude, most ill-conditioned entries concentrate. Combined with AUDIT-199's own already-banked finding (exactness of the full chain is 0/13 at w/m<=0.25 and the prize sits sixteen times past the smallest tested ratio), this is a second, independent, converging signal that this LP route gets harder, not easier, on approach to the prize."
+ },
+ "prize_reference": {
+  "n": 1048576,
+  "m": 520192,
+  "w": 4096,
+  "w_over_m": "4096/520192 = 1/127 ~= 0.00787",
+  "smallest_ratio_reached_this_round": "1/28 ~= 0.036 (at imax=28, n=56, w=1) -- itself only reachable at a tiny imax utterly unlike the prize's imax~520192"
+ },
+ "scope": "This is a BOUND-LEDGER measurement (feasibility + verdict on an existing audited chain), not a route -- no claim is made that this result moves harith in either direction. Exact rational arithmetic throughout except the necessarily-float64 LP relaxation itself, whose every reported certificate is exactly re-verified before being trusted."
+}
