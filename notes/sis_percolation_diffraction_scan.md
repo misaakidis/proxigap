@@ -149,6 +149,55 @@ verified against extracted text.
   Patterson/homometric material (R103.4, R113's stress-tensor
   corrections).
 
+## Final round (sdith.org spec v2.0 + DLMF, transcribed)
+
+### 2''. SDitH — CLOSED, primary (sdith.org + spec v2.0 PDF, raw-fetched)
+
+- Scheme: "a digital signature scheme based on the hardness of the
+  syndrome decoding problem for random linear codes on a finite
+  field"; NIST additional-signatures submission.
+- THE RELATION, exact: "a zero-knowledge proof of knowledge of a
+  low-weight vector x solution of a syndrome decoding instance
+  y = Hx, which is made non-interactive using the Fiat-Shamir
+  transform."
+- FIELD, with history: v2.0 moved to 𝔽₂ ("Previously, we focused on
+  F256 and F251; now, we are using the binary field F2, which offers
+  a more conservative security"); an 𝔽₂₅₆ variant retained for speed
+  (§6.1).
+- ATTRIBUTION VERIFIED against the spec bibliography: MPCitH
+  "originally introduced in [IKO+07]" = Ishai–Kushilevitz–Ostrovsky–
+  Sahai; prior notable use Picnic.
+- STRUCTURE, the nuance that matters for P9: the scheme uses
+  STRUCTURED instances (regular syndrome decoding — regularity of
+  the error vector's block weights, NOT an algebraic H) as an
+  efficiency device, WITH a cited provable reduction ([FJR22] via
+  [BBG+24]) back to unstructured random-code SD: "the security …
+  still inherits from … the syndrome decoding problem for
+  (unstructured) random linear codes. This problem is known to be
+  NP-hard."
+- P9 reading (orchestrator): the deployed art structures the WITNESS
+  and keeps H random-reducible; the crystal structures H itself
+  (Vandermonde rows). No deployed scheme reached matches our
+  structure axis — the P9 question stays genuinely open, now with a
+  sourced map of where the existing reductions do and do not reach.
+
+### 4''. Dual Hahn at DLMF — honest gap; question demoted
+
+DLMF §18.25 raw-fetched: parameter conventions (γ, δ, N; lattice
+x = y(y+γ+δ+1)), weight and norm formulas present, but the explicit
+₃F₂ defining sum was NOT retrievable as plain text (DLMF renders
+equations as MathML/PNG; extraction limitation, not proven absence).
+§18.19/§18.20 checked, no "dual hahn" string. The character-level
+Wikipedia-vs-primary comparison remains undone; convention mapping
+(γδN vs abcs) would be needed anyway. ORCHESTRATOR NOTE, own-knowledge
+flag: in Askey-scheme conventions the Pochhammer prefactors match the
+lower parameters, so the prefactor (a−b+1)_n strongly implies the
+lower parameter is a−b+1 and Wikipedia's "a−b+a" is a typo — an
+INFERENCE, not sourced; Koekoek–Lesky–Swarttouw is the outstanding
+primary. Materially moot for us: R139's Eberlein-₃F₂ identity is
+derived in-model and does not depend on either page; only the NAME's
+citation hygiene is affected.
+
 ## Flags
 
 - Strongest sourced: the Vandermonde CONFIRMED ABSENT (a decisive
