@@ -36917,3 +36917,174 @@ even `t` and realizable at odd — with the mechanism difference as the actual c
 confines by conservation, not by tension.**
 
 ---
+
+## R168 (the misfit re-attachments) — **consult-backwards overturns the premise of three of the five items, and the sharpest is a misread that had already propagated into a second note**: R105 did not bank an "odd sector's particle reading", it **killed the doubler and proved the zone-edge mode `σ`-EVEN**, so the gate the brief points at asserts the opposite of the record (the same sentence is committed at `notes/particle_standings.md` line 22). The Born re-address **lands and is priced**: the retrodiction weights are `2^{−B}`, **dyadic and flat on every class**, so R48's identity holds one level up rather than being escaped. Renormalization's flow half is **already banked at R116 as vocabulary-not-a-result**; and interactions are **not absent** — the interaction *energy* is machine-checked, so the layer owes **a map from energies to evolutions**, not a coupling (2026-08-03)
+
+*Adjudicates `notes/misfits_reattachment.md` ("For R168" is the spec) plus the orchestrator's mid-round
+addendum (the registry's sixth row: the OBSERVED HIGGS BOSON; reference assembly
+`notes/particle_standings.md`, `026a987`). Verification in `experiments/r168_misfit_reattachments.py`,
+transcript in `experiments/r168_misfit_reattachments_out.txt`; **19 cites checked mechanically, ALL
+PRESENT**. **Fences verbatim: dictionary; A0 untouched; the counting law; the misfit rows are LIABILITIES
+stated honestly, not problems argued away; nothing feeds BIT-GAIN.***
+
+### R168.0 Verdicts
+
+```text
+   ITEM a  THE BORN RE-ADDRESS LANDS AS AN ADDRESS AND FAILS AS A REPAIR, AND MEASURING WHICH IS THE
+   [MEAS]   ITEM'S CONTENT.  THE CANDIDATE: Born weights are retrodiction fidelities, so the
+   [EXACT]  probabilistic content sits on PART 7 (the dilation/memory) and not on PART 11 (the
+            probe).  WHAT COMPOSES: R144 banked, pre-registered and hit, per-member recovery
+            fidelity EXACTLY 2^{-B}; R142 banked the dilation; so <c|Petz(fold(c))|c> IS a
+            squared-amplitude-shaped number with an OPERATIONAL MEANING -- the success rate of
+            reconstructing the erased past.  THAT IS A REAL GAIN OVER R48, WHICH HAD ONLY A SHAPE.
+            WHAT DOES NOT COMPOSE, MEASURED HERE: the weights are UNIFORM ON THE CLASS (max spread
+            of the Petz output's diagonal inside a class = 0.00e+00 at (8,4) and (12,4), and
+            |weight - 1/|class||_max = 2.8e-17), AND THE CLASS SIZE IS ALWAYS 2^B -- verified as a
+            set equality at five cells, with B the count of 1s in the fold image = R156's BROKEN-BOND
+            COUNT, whose achieved spectrum equals the predicted parity-constrained one {B = t mod 2,
+            B <= min(t,n-t)} at all five.  SO THE ACHIEVABLE WEIGHT SET IS A FINITE SET OF DYADIC
+            RATIONALS, 2^{-0}, 2^{-2}, 2^{-4}, 2^{-6}: NO NON-DYADIC WEIGHT IS REPRESENTABLE AND NO
+            WEIGHT IS NON-UNIFORM WITHIN ITS CLASS
+   ITEM a2 THEREFORE R48 IS NOT ESCAPED BY MOVING THE ADDRESS -- IT REAPPEARS ONE LEVEL UP, AND
+   [CORR]   THIS IS THE ROUND'S FIRST CORRECTION TO THE BRIEF.  R48 banked "Born = counting
+            IDENTICALLY on the whole of this object's state space" and priced it: "the object has
+            NO Born-rule phenomenology to explain -- no interference between unequal amplitudes, no
+            probability structure beyond counting".  THE MEMORY OBEYS THE SAME IDENTITY: 1/|class|
+            IS THE COUNTING MEASURE ON THE FOLD CLASS.  ONE IDENTITY, TWO PARTS.  The honest
+            statement is therefore: THE ABSENCE GETS AN ADDRESS AND AN OPERATIONAL READING, AND THE
+            ABSENCE ITSELF IS UNCHANGED -- the distinctive content of the Born rule is NON-UNIFORM
+            |amplitude|^2, and cos^2(theta) for arbitrary theta is not in the model's weight set at
+            any cell.  A FALSIFIABLE SHAPE COMES OUT OF THE PRICE: THE MODEL'S PROBABILITIES ARE
+            DYADIC AND PARITY-CONSTRAINED, WHICH IS A DIFFERENCE FROM QUANTUM MECHANICS AND NOT AN
+            AGREEMENT WITH IT
+   ITEM b  THE GATE THE BRIEF NAMES DOES NOT EXIST, AND FINDING THAT IS THE ROUND.  The brief says
+   [KILL]   "consult R105's doubler round FIRST -- the odd sector's banked particle reading is the
+   [CORR]   gate".  R105 BANKED THE OPPOSITE, TWICE OVER: "THERE IS NO NIELSEN-NINOMIYA DOUBLER
+            HERE -- killed twice independently", and "THE ZONE-EDGE MODE IS sigma-EVEN", so the
+            putative doubler is not even IN the odd sector; and R105's fence 3 states that the
+            chirality naming is ALGEBRA ONLY and "must not be cited as evidence that a fermionic
+            structure exists".  RE-VERIFIED INDEPENDENTLY at n = 2^2..2^11: the twist exponent
+            (n^2/4)/n is an integer at every v, so chi_{n/2} is sigma-even at every admissible size.
+            AND THE MISREAD IS COMMITTED TWICE IN THE REPOSITORY: notes/misfits_reattachment.md's
+            fence line, and notes/particle_standings.md line 22 ("The odd sector's particle reading:
+            the lattice doubler at the antipode (R105)").  BOTH ARE CORRECTED HERE
+   ITEM b2 WHAT IS TRUE IS ALREADY BANKED, AND EARLIER THAN THE BRIEF'S CITE LIST SAYS.  The brief
+   [STITCH] cites R161/#103/R160 for the maximal parity asymmetry; THE ORIGIN IS R40 -- "maximal
+            parity violation is a THEOREM here, not an analogy" -- which ALSO settles why even and
+            not odd: the even sector is a unital pointwise subalgebra isomorphic to F[mu_{n/2}] and
+            the odd sector omits the unit, so "it is not the function ring of ANY domain".  THERE IS
+            NO MIRROR MACHINE.  The filter is re-verified here by applying the fold to each character
+            vector and MEASURING the image norm: at n = 8, 16, 32, 64, 1024 the pairing r <-> r+1
+            gives exactly one survivor per pair at every pair, and the mean post-fold pair asymmetry
+            (S-K)/(S+K) is 1.000000 EXACTLY.  SO THE ARROW IS MAXIMALLY PARITY-ASYMMETRIC BY
+            THEOREM -- AND THE STATEMENT IS A STITCH ON R40 + R161, NOT A MINT
+   ITEM b3 AND THAT IS THE WRONG SHAPE FOR THE PHENOMENON, WHICH IS THE DECISIVE OBJECTION AND IS
+   [KILL]   QUANTITATIVE.  BARYOGENESIS'S ENTIRE CONTENT IS THAT THE ASYMMETRY IS TINY AND NONZERO:
+            the observed baryon-to-photon ratio is eta ~ 6.1e-10.  THE CRYSTAL'S FILTER GIVES 1 --
+            one survivor per pair, everywhere, at every step, by theorem -- a factor 1.6e9 away, in
+            the direction that DELETES the puzzle rather than solving it.  A MODEL THAT ANNIHILATES
+            100% OF ONE SECTOR DOES NOT EXPLAIN A 10^{-9} RESIDUAL.  The re-attachment matches the
+            qualitative outcome (one sector survives) and misses the only quantitative content the
+            phenomenon has
+   ITEM b4 THE PRECONDITION TEST THE BRIEF DID NOT RUN, AND IT CLOSES THE ITEM BEFORE THE DICTIONARY
+   [PREC]   QUESTION IS REACHED.  SAKHAROV'S THREE CONDITIONS, TESTED FOR POSABILITY: (1) BARYON-
+            NUMBER VIOLATION -- NOT POSABLE, because R50 banks "BARYON-LIKE SINGLETS ARE IMPOSSIBLE
+            IN ANY CHAIN-CONDITION INSTANCE" and R50/R122 bank "NO FERMIONIC SECTOR at three
+            independent levels", so there is no baryon number to violate and no antiparticle to pair
+            with a particle; (2) C AND CP VIOLATION -- NOT POSABLE, there being no charge (couplings
+            refused by the four-case law) and no particle/antiparticle involution; (3) DEPARTURE FROM
+            EQUILIBRIUM -- POSABLE AND SATISFIED (the fold is a semigroup, T*T != TT*).  ONE OF THREE
+            IS EVEN POSABLE
+   ITEM b5 AND THE DICTIONARY SLOT IS ALREADY OCCUPIED TWICE.  The odd sector carries TWO banked
+   [FENCE]  readings: R40's P_odd = the annihilated chirality sector (the weak-interaction analogue,
+            VOCAB, fenced "nothing about gauge structure, coupling strength, or V-A current algebra
+            transfers"), and R50/R39.7's odd sector = the AIR constraint sector at blowup 2,
+            "radially sterile and boundary-ACTIVE" -- the NEUTRINO row, VOCAB.  A THIRD, INCOMPATIBLE
+            NAME ON THE SAME OBJECT WOULD MAKE THE DICTIONARY MANY-TO-ONE IN THE DIRECTION THAT
+            DESTROYS IT: mirror chirality, sterile neutrino and antimatter are not one concept.
+            VERDICT, PHENOMENA-OVER-MECHANISMS: THE MATTER-ANTIMATTER ASYMMETRY IS ABSENT-WITH-REASON
+            (no baryons, provably, not merely unbuilt); THE ARROW'S MAXIMAL PARITY ASYMMETRY IS
+            CRYSTAL-NATIVE AND ALREADY BANKED; THE IDENTIFICATION BETWEEN THEM IS REFUSED
+   ITEM c  RENORMALIZATION: THE SPLIT IS RIGHT AND THE MINT IS NOT.  The brief calls this "cheap,
+   [STITCH] the cites exist"; the cites do more than exist.  R116's PHENOMENON 2 ALREADY BANKS the
+            flow half verbatim -- "THE RADIAL DIRECTION IS RG SCALE: CRYSTAL-NATIVE, AND THIS IS THE
+            ROUND'S ONE EARNED IMPORT" -- and attaches a fence the brief drops: it "names the banked
+            fold filtration and adds nothing to it; it may be used as language and MUST NOT BE CITED
+            AS A RESULT".  WHAT R168 ADDS IS THE PLACEMENT AND THE SPLIT: the flow lives on PART 5
+            (the tower = the v_2 shells = the flux classes), and what remains absent is only RUNNING
+            COUPLINGS, refused with all couplings by the four-case law exactly as R167e refused
+            asymptotic freedom ("a running coupling needs a coupling and a scale to run in").  THE
+            MISFIT WAS A CONFLATION OF FLOW WITH RUNNING, and the flow half travels as VOCABULARY
+   ITEM d  THE INTERACTION LAYER: THE BRIEF'S PREMISE IS WRONG IN THE DIRECTION THAT SHARPENS THE
+   [CORR]   QUESTION.  "Interactions are refused" is not the record.  The Lean-banked row reads "THE
+   [EXACT]  MODEL HAS AN INTERACTION ENERGY, IT IS THE INTERFERENCE TERM AND NOTHING ELSE, AND IT
+            VANISHES EXACTLY ON THE DARK CONFIGURATIONS": H is NOT additive and the defect is the
+            cross term sum_{r=1..q} 2 Re(p_r(A) conj(p_r(B))).  RE-VERIFIED NUMERICALLY HERE over the
+            complex circle -- H(A u B) - H(A) - H(B) - I(A,B) = 0 to 1e-32 at three cells, with the
+            Lean witness I({1},{-1}) = -2 reproduced -- AND SO IS THE VANISHING: a dark A has
+            |I(A,B)| <= 4e-14 over 200 random B at four cells, no disjointness needed.  THE CORRECT
+            ADDRESS THEREFORE READS: THE LAYER DOES NOT OWE A COUPLING, IT OWES A MAP FROM ENERGIES
+            TO EVOLUTIONS -- the banked correction's own words, "INTERACTION ENERGY WITHOUT
+            INTERACTION DYNAMICS ... there is no exp(-iHt) and no time parameter for one"
+   ITEM d2 AND THE FIRST DESIGN CONSTRAINT IS FIXED IN ADVANCE BY THE VANISHING THEOREM, WHICH IS THE
+   [MAND]   ITEM'S USABLE OUTPUT: ANY INTERACTION LAYER GENERATED BY H IS IDENTICALLY TRIVIAL ON THE
+            VACUUM, because the cross term vanishes against everything for every dark configuration.
+            So a layer that wants dynamics ON the crystal must be generated by something that is NOT
+            H, and a layer generated by H can only move EXCITED configurations.  THE ADDRESS IS
+            REGISTERED, THE LAYER IS UNOPENED, AND R122'S STOPPING LINE IS UNTOUCHED: no forces, no
+            bound states, no aggregation, no chemistry -- this round mints none of them
+   ITEM e  THE MISFIT REGISTRY BANKS WITH SIX ROWS, AND THE SIXTH IS THE ORCHESTRATOR'S MID-ROUND
+   [NEG]    ADDENDUM.  TWO PRESENT-TENSE LIABILITIES -- an object is OBSERVED and has no in-model
+   [MAND]   account: GRAVITATIONAL WAVES (in-model gravity is the arrow/contraction and there is no
+            metric to oscillate -- R167d already recorded this as a liability rather than a success)
+            and THE OBSERVED HIGGS BOSON (the model keeps the mechanism's skeleton and kills the
+            particle four ways, R50's triple plus R156's topological fourth; confronted with the
+            125-GeV discovery that verdict is a liability of exactly the gravitational-wave class).
+            FOUR FUTURE SWITCHES: evolving-w; a new-dynamics resolution of the Hubble tension;
+            INVERTED neutrino ordering (conditional on R169's layer, R170's stake); and SCALABLE
+            QUANTUM COMPUTATION (soft -- the superposition layer is gauge without dynamics, so
+            nothing in-model computes faster than classically; a cryptographically-relevant machine
+            would pressure the reading).  PLUS THE OPEN ADDRESSES, kept separate from the switches:
+            3+1 DIMENSIONALITY (the rendering takes dimension as input), NEUTRINO OSCILLATIONS
+            (UNFIT pending the layer), CHIRALITY (R123's UNDEFINED stands; the rendering
+            re-attachment is a half-candidate, not adjudicated here)
+   ITEM e2 THE REGISTRY'S DISCIPLINE IS PART OF THE ROW AND IS BINDING: THESE ARE LIABILITIES STATED
+   [MAND]   HONESTLY, NOT PROBLEMS ARGUED AWAY.  No row may be cited as a prediction, and no future
+            round may convert a liability into a success by renaming it.  The asymmetry with R167d's
+            graviton pricing is deliberate and is the registry's point: absence-matching-absence is
+            a FIT that scores nothing, while PRESENCE-against-absence is a DEBT that must be carried
+   ITEM f  ABSENCE CHECK, RECURSIVE AND WITHOUT A HEAD (the banked hygiene lesson).  1070 .md/.json
+   [MEAS]   files read: "baryon asymmetry", "CP violation" and "matter-antimatter" are ABSENT
+            REPOSITORY-WIDE; "Sakharov" and "baryogenesis" occur ONLY in the brief being adjudicated;
+            "antimatter" occurs in the brief and once in notes/quantum_hydrogen_minimal_machine.md.
+            SO THE IMPORT IS GENUINELY NEW AND IS BEING REFUSED ON ITS FIRST HEARING, which is the
+            cheapest place to refuse it
+   FENCE   VERBATIM.  DICTIONARY THROUGHOUT; A0 UNTOUCHED; NO OBSERVATIONAL-DATA CLAIMS ARE MADE --
+   [MAND]   eta ~ 6.1e-10 is quoted to PRICE A REFUSAL, not to fit anything.  THE FOUR CARRIED
+            FENCES: (1) R48's absence is UNCHANGED by item (a) -- the address moves, the hole does
+            not close, and no round may cite item (a) as a derivation of the Born rule; (2) R105
+            KILLED the doubler and its chirality naming is ALGEBRA ONLY -- neither may be cited as
+            an odd-sector particle reading; (3) R116's RG vocabulary MUST NOT BE CITED AS A RESULT;
+            (4) the interaction layer is REGISTERED AND UNOPENED, and R122's stopping line stands in
+            full.  THE COUNTING LAW: an address, a price, a stitch, a registration and a liability
+            list supply no new constraint, bound or computation on harith, and every new one-sentence
+            phrasing is a LENS on family B until inequivalence is PROVED.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consult-backwards was run first, as the standing rule requires, and
+it **overturned the premise of three of the five items** — the sharpest being that R105 banked no
+"odd sector particle reading" at all but its **opposite** (the doubler killed twice, the zone-edge mode
+proved `σ`-even, and an explicit fence forbidding the parity grading from being read as particle
+content), a misread already propagated into `notes/particle_standings.md`. The Born re-address is the
+round's one genuine gain and it comes with its own price: the retrodiction weights are real, operational
+and `2^{−B}` — but **flat on every class and dyadic at every cell** (class size `= 2^B` as a set equality
+at five cells, `B` the broken-bond count), so R48's *Born = counting* identity reappears one level up
+instead of being escaped, and what the model gains is an **address and an operational reading**, not the
+missing non-uniformity. The two structural items invert in the same way: renormalization's **flow** was
+already banked at R116 as vocabulary-that-is-not-a-result (only *running* is refused, with all couplings),
+and interactions were never absent — **the interaction energy is machine-checked and vanishes exactly on
+the crystal** — so the unopened layer owes *a map from energies to evolutions*, and any layer generated by
+`H` is **trivial on the vacuum before it is written**.
+
+---
