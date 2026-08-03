@@ -1,0 +1,120 @@
+==============================================================================
+A. THE DIAGONALITY QUANTIFIER -- HUNTED, NOT ASSUMED
+==============================================================================
+  H = span{|c>} over CONFIGURATIONS, dimension C(n,t) on a weight slice.
+  An OBSERVABLE that is a function of a single configuration is diagonal
+  in that basis BY CONSTRUCTION.  The hunt is for a banked object that is
+  a NON-DIAGONAL OBSERVABLE ON H.  Candidates examined:
+
+   1. syndromes sigma_r, weight t, energy Q, B, entropy, Patterson,
+      autocorrelation, all census statistics  -- FUNCTIONS OF c, DIAGONAL.
+   2. PAIR-LEVEL CENSUS STATISTICS (MILE.PTE, collision counts, Lambda_max
+      itself, homometry, fibre-equivalence)  -- NOT OPERATORS ON H AT ALL.
+      They are functions of the PARTITION of the configuration space, not
+      of a state in it.  A TYPE DISTINCTION, NOT AN EXCEPTION -- and worth
+      recording, because 'pair observable' sounds like a counterexample.
+   3. THE CORPUS'S ACTUAL NON-DIAGONAL OPERATORS -- R93's g = T*T = 2P_sigma,
+      R90's Hess(Q) = 2n P_anti, R104's phase torus -- LIVE ON A DIFFERENT
+      HILBERT SPACE: C^{Z/n}, of dimension n, the DOMAIN function space,
+      not H of dimension C(n,t).  R104 banked explicitly that the phase
+      torus DOES NOT ACT ON THE CONFIGURATION SPACE AT ALL.
+   4. R106's purity tr(rho^2): also on the domain-side factorization, and
+      R106 KILLED it as blind.  Not an observable on H.
+  SO THE QUANTIFIER SURVIVES IN THIS PRECISE FORM: NO BANKED OBJECT IS A
+  NON-DIAGONAL OBSERVABLE ON H.  The corpus's non-diagonal operators are
+  all on the n-dimensional DOMAIN space, where they are already banked as
+  acting, and the pair-level statistics are of a different type entirely.
+
+==============================================================================
+B. SUPERPOSITION vs MIXTURE ON DIAGONAL OBSERVABLES -- IDENTICAL, EXACTLY
+==============================================================================
+  cell (n,t,w,p) = (16,4,2,97); a maximal fibre has 4 members: [(0, 4, 8, 12), (1, 5, 9, 13), (2, 6, 10, 14), (3, 7, 11, 15)]
+  amplitudes: random phases, |alpha_i|^2 = 1/4 each
+    <weight     >_superposition =     4.000000000000   _mixture =     4.000000000000   equal: True
+    <Q          >_superposition =     0.000000000000   _mixture =     0.000000000000   equal: True
+    <syn1       >_superposition =     0.000000000000   _mixture =     0.000000000000   equal: True
+    <patterson0 >_superposition =     4.000000000000   _mixture =     4.000000000000   equal: True
+  IDENTICAL, as the design law requires: a diagonal observable's
+  expectation depends only on |alpha_i|^2, never on the relative phases.
+  THE PHASES ARE THE ENTIRE OFF-DIAGONAL CONTENT.
+
+==============================================================================
+C. THE FOLD -- THE ONE SERIOUS CHALLENGE, AND ITS RESOLUTION
+==============================================================================
+  THE CHALLENGE.  The claim in (b) says only ADDED dynamics can reveal
+  coherence.  But THE FOLD IS BASE -- machine-checked in FoldNetwork, not
+  an added layer -- and it MOVES configurations (many-to-one, R140's
+  class of size 2^B).  If the fold were promoted to a linear map
+  F|c> = |fold c>, then on a fold class F(sum alpha_i |c_i>) =
+  (sum alpha_i)|f>, whose weight |sum alpha_i|^2 DIFFERS from the
+  mixture's sum |alpha_i|^2 -- apparent interference:
+    a fold class of size 16 at n = 16, t = 4
+    |sum alpha_i|^2 = 0.535552407   sum |alpha_i|^2 = 1.000000000   differ: True
+
+  THE RESOLUTION, AND IT IS THE ROUND'S SHARPEST ITEM.  THAT LINEAR LIFT
+  IS NOT A LEGITIMATE QUANTUM OPERATION: F sends the ORTHOGONAL basis
+  vectors of a fold class to THE SAME vector, so <Fc|Fc'> = 1 while
+  <c|c'> = 0 -- F IS NOT AN ISOMETRY AND HAS NO UNITARY EXTENSION.
+  A MANY-TO-ONE CLASSICAL MAP HAS NO UNITARY LIFT.  Its legitimate lift
+  is the STINESPRING DILATION, which keeps the erased data:
+      U |c>|0> = |fold c> tensor |which member of the class>,
+  unitary because (fold c, which-member) determines c.  VERIFIED:
+    the map c -> (fold c, index within class) is INJECTIVE on all 1820 configurations: True
+  AND THE DILATION DECOHERES.  For |psi> = sum alpha_i |c_i> in ONE class,
+      U|psi>|0> = |f> tensor (sum alpha_i |i>),
+  so tracing out the environment register leaves the system in |f><f|
+  EXACTLY, INDEPENDENT OF EVERY alpha_i.  The coherence has moved wholly
+  into the erased register.  NO INTERFERENCE SURVIVES IN THE SYSTEM.
+  AND THE ERASED REGISTER IS THE BANKED OBJECT: log2 of the class size is
+  B bits (R140), the anti-invariant sector the fold destroys, whose
+  erasure the corpus already prices by LANDAUER.  SO THE FOLD IS NOT A
+  COUNTEREXAMPLE TO (b) -- IT IS THE MODEL'S OWN DECOHERENCE CHANNEL, AND
+  ITS DECOHERENCE IS EXACTLY THE BANKED LANDAUER ERASURE.
+  Class sizes and their Landauer cost at this cell:
+    class size   1 (   28 classes): erased bits = log2(1) = 0.0000
+    class size   4 (  168 classes): erased bits = log2(4) = 2.0000
+    class size  16 (   70 classes): erased bits = log2(16) = 4.0000
+
+==============================================================================
+D. THE LAYER READING -- COMPOSED FROM BANKED FACTS, CHECKED
+==============================================================================
+  LAYER j := {r in Z/n, r != 0 : v_2(r) = j}.  'LAYERS ARE FREQUENCY
+  SHELLS, NOT SPATIAL STACKING' -- said here and wherever used.
+    v =  4: layer sizes measured {0: 8, 1: 4, 2: 2, 3: 1}
+            predicted n/2^{j+1}  {0: 8, 1: 4, 2: 2, 3: 1}   match: True   total 15 = n-1
+    v =  5: layer sizes measured {0: 16, 1: 8, 2: 4, 3: 2, 4: 1}
+            predicted n/2^{j+1}  {0: 16, 1: 8, 2: 4, 3: 2, 4: 1}   match: True   total 31 = n-1
+    v =  6: layer sizes measured {0: 32, 1: 16, 2: 8, 3: 4, 4: 2, 5: 1}
+            predicted n/2^{j+1}  {0: 32, 1: 16, 2: 8, 3: 4, 4: 2, 5: 1}   match: True   total 63 = n-1
+    v = 20: layer sizes n/2^{j+1} = 2^19, 2^18, ..., 1 (sum = n-1 = 1048575)
+
+  FOLD PEELS LAYER 0, AND RELABELS.  B7/R140: the fold keeps exactly the
+  EVEN rows, i.e. discards {r : v_2(r) = 0} = LAYER 0, and the surviving
+  row 2r at level v-1 is row r at level v-1's own indexing -- so layer j
+  becomes layer j-1.  CHECKED on the index sets:
+    v = 4: kept rows = even rows (7 of 15); layer j -> layer j-1 under r -> r/2: True
+    v = 5: kept rows = even rows (15 of 31); layer j -> layer j-1 under r -> r/2: True
+
+  THE 13 DYADIC MARKERS = ONE ROW PER ACCESSIBLE LAYER.  q = 4096 = 2^12,
+  so the dyadic rows r = 2^l for l = 0..12 number 13, one in each of
+  layers 0..12, and layer l is the FIRST layer whose rows exceed 2^{l-1}:
+    l =  0: marker r = 2^0 =     1, v_2 = 0, so it lies in LAYER 0
+    l =  1: marker r = 2^1 =     2, v_2 = 1, so it lies in LAYER 1
+    l =  2: marker r = 2^2 =     4, v_2 = 2, so it lies in LAYER 2
+    l = 11: marker r = 2^11 =  2048, v_2 = 11, so it lies in LAYER 11
+    l = 12: marker r = 2^12 =  4096, v_2 = 12, so it lies in LAYER 12
+    layers 0..12 inclusive: 13 markers, and log2(q) = 12 -- the banked 4096 -> 13 reduction is ONE MARKER
+    PER ACCESSIBLE LAYER.
+
+  THE BINDING CONSTRAINT IS THE SURFACE LAYER.  R15.3 lives on ODD rows =
+  {r : v_2(r) = 0} = LAYER 0 = the FIRST layer the fold peels.  So R140's
+  obstruction in stacking language: a fold-only verifier sees only the
+  BURIED BULK and never the surface, and the surface is where the binding
+  information is.  Layer 0 carries n/2 of the n rows -- HALF THE SPECTRUM
+  IN ONE LAYER, which is the geometric reason the peel is so costly.
+
+  GROWTH = UNFOLDING, AND THE FREE DATA IS EXACTLY R140's B.  Lifting a
+  configuration from Z/(n/2) to Z/n: sites where the folded value is 1
+  admit TWO preimages and sites where it is 0 or 2 are forced, so the
+  lift adds exactly B free bits with B <= n/2.  MEASURED at this cell:
+    max class size over all fold classes = 16 = 2^4, and n/2 = 8 is the ceiling on B

@@ -33262,3 +33262,190 @@ licenses it — two objects, one procedure** — with the converse route closed 
 where there is no domain structure to argue back to.
 
 ---
+
+## R142 (superposition and layers, typed) — **the theorem candidate survives a serious challenge and comes out stronger.** No banked object is a non-diagonal observable on `ℋ` (the corpus's non-diagonal operators live on the *domain* space, and pair-level statistics are not operators at all), so superposition **is gauge on the static base**. The one real threat — **the fold is base and moves configurations** — resolves into the round's sharpest item: a many-to-one map has no unitary lift, and its Stinespring dilation **is the banked Landauer erasure**, so the fold is not a counterexample but **the model's own decoherence channel**. The layer reading is a **pure renaming** and banks (2026-08-03)
+
+*Adjudicates `notes/superposition_and_fold_layers.md`, whose "For R142" section is the spec. Both
+proposals typed as EXTENSIONS in R124's sense. Verification in
+`experiments/r142_superposition_and_layers.py`. **Fences carried verbatim from the note: no claim that
+QM is derived; the amplitude design law (which `α_i`) is OPEN and is flagged, not filled; "layers" are
+FREQUENCY SHELLS, not spatial stacking, said wherever used; harith-as-degeneracy-bound is a
+restatement of banked R63/R127 content, not a new route; nothing feeds BIT-GAIN.***
+
+### R142.0 Verdicts
+
+```text
+   ITEM A  BOTH PROPOSALS TYPED AS EXTENSIONS, EACH WITH ITS DESIGN LAW, AND THE TWO TYPES ARE
+   [TYPE]   NOT THE SAME.  THE QUANTUM LAYER is a genuine addition: H = span{|c>} over
+            configurations, with the design law EXPECTATIONS OF DIAGONAL OBSERVABLES IN THE
+            CANONICAL STATES REPRODUCE THE BANKED COUNTING -- the base theory is the DIAGONAL of
+            the extension, exactly as R124's added dynamics must have the banked statics as its
+            stationary measure.  THE LAYER/STACKING READING IS NOT AN ADDITION AT ALL: it adds no
+            object, no operator and no axiom, and is verified below to be a RENAMING of banked
+            machine-checked content.  Two proposals, two different types, and saying so is the
+            first thing the round owes
+   ITEM A2 THE BANKED NEGATIVES ARE SCOPED, NOT CONTRADICTED, AND THE SCOPING IS EXACT.  R122
+   [SCOPE]  ("one universal configuration and many fibres -- AND THE FIBRES ARE NOT WAVEFUNCTIONS
+            ... carrying no amplitude, no norm and no dynamics"), R135 (the sourced dark-state
+            mechanism REQUIRES a coherent superposition and our configurations are classical point
+            sets with uniform amplitude), and R48's Born row ("every configuration here is a
+            subset, so every state has uniform amplitude and |amplitude|^2 is the counting measure
+            identically") ARE ALL STATEMENTS ABOUT THE BASE OBJECT AS GIVEN.  The extension does
+            not overturn them; it stipulates a new object in which they are the diagonal.  STAMPS
+            APPLIED to R122's and R135's claim notes.  AND THE SCOPING HAS TEETH RATHER THAN BEING
+            a courtesy: by ITEM B the extension is EMPIRICALLY INDISTINGUISHABLE from the base on
+            everything banked, so the negatives are not merely compatible with it -- nothing in
+            the extension could ever have contradicted them
+   ITEM B  THE DIAGONALITY QUANTIFIER, HUNTED RATHER THAN ASSUMED, AND IT SURVIVES IN A PRECISE
+   [THM]    FORM.  The claim needed was "every banked observable is diagonal on H".  THREE
+   [PREC]   CANDIDATE COUNTEREXAMPLES WERE EXAMINED AND ALL THREE ARE TYPE ERRORS RATHER THAN
+            EXCEPTIONS.  (1) Syndromes, weight, Q, B, entropy, Patterson, autocorrelation and
+            every census statistic are FUNCTIONS OF A SINGLE CONFIGURATION and hence diagonal by
+            construction.  (2) PAIR-LEVEL STATISTICS -- MILE.PTE's collision counts, Lambda_max
+            itself, homometry, fibre-equivalence -- ARE NOT OPERATORS ON H AT ALL: they are
+            functions of the PARTITION of the configuration space, not of a state in it.  A TYPE
+            DISTINCTION, and worth recording precisely because "pair observable" sounds like a
+            counterexample.  (3) THE CORPUS'S ACTUAL NON-DIAGONAL OPERATORS -- R93's g = T*T =
+            2 P_sigma, R90's Hess(Q) = 2n P_anti, R104's phase torus, R106's purity -- LIVE ON A
+            DIFFERENT HILBERT SPACE, the n-dimensional DOMAIN function space C^{Z/n}, not on H of
+            dimension C(n,t); and R104 banked EXPLICITLY that the phase torus DOES NOT ACT ON THE
+            CONFIGURATION SPACE AT ALL.  SO THE HONEST QUANTIFIER IS: NO BANKED OBJECT IS A
+            NON-DIAGONAL OBSERVABLE ON H
+   ITEM B2 AND THE CONSEQUENCE IS EXACT AND MEASURED.  A superposition and the corresponding
+   [EXACT]  mixture agree on EVERY diagonal observable, since such an expectation depends only on
+            |alpha_i|^2 and never on relative phases.  CHECKED at (n,t,w,p) = (16,4,2,97) on a
+            maximal fibre {(0,4,8,12), (1,5,9,13), (2,6,10,14), (3,7,11,15)} with random phases:
+            weight 4.000000000000, Q 0.000000000000, syndrome row 1 = 0, Patterson at 0 = 4 --
+            IDENTICAL to twelve decimal places in both readings.  THE PHASES ARE THE ENTIRE
+            OFF-DIAGONAL CONTENT.  SO THE SUPERPOSITION POSTULATE IS GAUGE ON THE STATIC BASE
+            THEORY, AND THE BASE CRYSTAL IS THE FULLY DECOHERED / SUPERSELECTED SECTOR
+   ITEM C  THE ONE SERIOUS CHALLENGE, WHICH THE NOTE DID NOT ANTICIPATE, AND ITS RESOLUTION IS
+   [SHARP]  THE ROUND'S BEST ITEM.  THE CHALLENGE: the claim says only ADDED dynamics can reveal
+            coherence -- but THE FOLD IS BASE, machine-checked in FoldNetwork and not an added
+            layer, and it MOVES configurations (many-to-one, class size 2^B by R140).  Promoting
+            it to a linear map F|c> = |fold c> would give F(sum alpha_i|c_i>) = (sum alpha_i)|f>
+            on a fold class, and MEASURED at a size-16 class at n = 16, t = 4 with random phases,
+            |sum alpha_i|^2 = 0.535552 against sum|alpha_i|^2 = 1.000000 -- APPARENT INTERFERENCE
+            INSIDE THE BASE THEORY, which would refute ITEM B2
+   ITEM C2 THE RESOLUTION: THAT LIFT IS NOT A LEGITIMATE QUANTUM OPERATION, AND THE LEGITIMATE ONE
+   [THM]    IS THE CORPUS'S OWN LANDAUER ERASURE.  F sends the ORTHOGONAL basis vectors of a fold
+   [EXACT]  class to THE SAME vector, so <Fc|Fc'> = 1 while <c|c'> = 0 -- F IS NOT AN ISOMETRY AND
+            HAS NO UNITARY EXTENSION.  A many-to-one classical map has no unitary lift.  ITS
+            LEGITIMATE LIFT IS THE STINESPRING DILATION THAT KEEPS THE ERASED DATA,
+            U|c>|0> = |fold c> tensor |which member of the class>, which IS unitary because the
+            pair (fold c, which-member) determines c -- VERIFIED INJECTIVE over all 1820
+            configurations at the cell.  AND THE DILATION DECOHERES: for |psi> = sum alpha_i|c_i>
+            inside one class, U|psi>|0> = |f> tensor (sum alpha_i|i>), so tracing out the
+            environment leaves the system in |f><f| EXACTLY, INDEPENDENT OF EVERY alpha_i.  THE
+            COHERENCE MOVES WHOLLY INTO THE ERASED REGISTER
+   ITEM C3 AND THE ERASED REGISTER IS A BANKED OBJECT, WHICH IS WHY THIS STRENGTHENS RATHER THAN
+   [UNIFY]  PATCHES THE CLAIM.  Its size is log2(class size) = B bits (R140), i.e. the
+            ANTI-INVARIANT SECTOR the fold destroys, whose erasure the corpus already prices by
+            LANDAUER.  MEASURED at the cell: class sizes 1, 4, 16 (28, 168 and 70 classes) with
+            erased bits 0, 2, 4 exactly.  SO THE FOLD IS NOT A COUNTEREXAMPLE TO ITEM B2 -- IT IS
+            THE MODEL'S OWN DECOHERENCE CHANNEL, AND ITS DECOHERENCE IS EXACTLY THE BANKED
+            LANDAUER ERASURE.  The decoherence story now has both its exact statement (item B2)
+            and its mechanism (this item), and the mechanism was already in the ledger
+   ITEM D  THE LAYER READING IS A PURE RENAMING AND BANKS, WITH ZERO NEW ASSUMPTIONS.  LAYER j :=
+   [NAME]   {r != 0 : v_2(r) = j} -- AND THESE ARE FREQUENCY SHELLS, NOT SPATIAL STACKING, said
+   [EXACT]  here and required wherever used.  FIVE COMPOSED FACTS, EACH CHECKED.  (i) #88's
+            depth-k sector = the v_2 >= k shells is machine-checked, and the layer sizes are
+            n/2^{j+1}: MEASURED {8,4,2,1} at v = 4, {16,8,4,2,1} at v = 5, {32,16,8,4,2,1} at
+            v = 6, each summing to n - 1, matching the prediction exactly -- a GEOMETRICALLY
+            THINNING, self-similar stack, polytype-like rather than ABAB.  (ii) EACH FOLD STEP
+            PEELS EXACTLY ONE LAYER: B7/R140 give that the fold keeps precisely the EVEN rows,
+            i.e. discards layer 0, and r -> r/2 carries layer j to layer j-1 -- CHECKED on the
+            index sets at v = 4, 5.  (iii) THE 13 DYADIC ROWS ARE ONE MARKER PER ACCESSIBLE
+            LAYER: q = 4096 = 2^12, the rows r = 2^l for l = 0..12 number 13, and v_2(2^l) = l
+            places exactly one in each of layers 0..12 -- so the banked 4096 -> 13 reduction
+            (#70/#71) says the stack is rigid iff its THIRTEEN LAYER MARKERS are.  (iv) THE
+            BINDING CONSTRAINT IS THE SURFACE LAYER: R15.3 lives on ODD rows = layer 0 = the first
+            layer peeled, and layer 0 carries n/2 of the n rows, HALF THE SPECTRUM IN ONE LAYER.
+            (v) GROWTH IS UNFOLDING and the free data is exactly R140's B, since lifting from
+            Z/(n/2) to Z/n leaves sites with folded value 1 free and forces the rest.  ZERO NEW
+            ASSUMPTIONS AT EVERY STEP
+   ITEM D2 AND THE READING PAYS ONE SENTENCE BACK TO R140, WHICH IS WHY IT IS WORTH THE NAME:
+   [LENS]   R140's OBSTRUCTION IN STACKING LANGUAGE IS THAT A FOLD-ONLY VERIFIER SEES ONLY THE
+            BURIED BULK, NEVER THE SURFACE -- and the binding information is epitaxial surface
+            content.  The 2Q/n leak requirement becomes "you must sample the surface layer", and
+            the reason it is expensive is geometric: the surface is half the stack
+   ITEM E  THE JOIN (section 7): THE AR-COATING UPGRADE IS DECLINED, AND THE DECLINE IS THE
+   [DECL]   ROUND'S ANTI-OVERFIT CALL.  The proposal: with layers = fold levels and superposition
+   [PREC]   accepted, R113's earned AR-coating/thin-film analogy upgrades to a candidate MECHANISM
+            -- band-darkness as a perfectly anti-reflective stack, each layer's reflection
+            cancelled by coherent combination.  IT DOES NOT UPGRADE, FOR A REASON ITEM B2 ITSELF
+            SUPPLIES: band-darkness is a property of ONE configuration -- chat(m) = 0 for the band
+            rows -- and is therefore a DIAGONAL observable, so it is a statement about the base
+            theory that the quantum layer leaves untouched by construction.  The "coherent
+            combination" in an AR stack is between reflections at DIFFERENT INTERFACES OF ONE
+            OBJECT, which in-model is Fourier cancellation among the t lit sites -- exactly what
+            R113 already banked and exactly what R135 already distinguished from between-
+            configuration coherence.  ADDING SUPERPOSITION SUPPLIES BETWEEN-CONFIGURATION
+            COHERENCE, WHICH IS NOT THE COHERENCE THE AR STORY NEEDS.  So the two proposals do
+            NOT join here: the analogy stays where R113 put it, earned and analogical
+   ITEM F  AND THE DARK-STATE ITEM GETS THE SAME TREATMENT, WHICH IS THE CONSISTENT APPLICATION
+   [PART]   OF THE SAME TEST.  The note claims R135's honest gap CLOSES: the sourced mechanism
+            needed a superposition and now has one.  HALF TRUE.  The extension does supply
+            between-configuration superpositions, so a fibre superposition IS a coherent state in
+            the sourced sense -- GRANTED.  BUT R135's dark state was BAND-DARKNESS, which item E
+            just showed is diagonal and per-configuration, so THE OBJECT R135 CALLED DARK IS NOT
+            THE OBJECT THE EXTENSION MAKES COHERENT.  The gap does not close; it MOVES: the
+            extension creates a NEW candidate dark state (a fibre superposition annihilated by
+            some coupling), which is a different object needing its own adjudication and its own
+            coupling.  Registered, not claimed
+   REG     THE THREE MEASURABLES ARE REGISTERED AND NOT RUN, AND THE BUILDER'S #139 BATCH IS NOT
+   [->BLD]  INTERRUPTED, as instructed.  (1) ENTANGLEMENT ENTROPY of uniform fibre superpositions
+            at n = 8, 16, 32 across ring cuts, against log Lambda, with an area/volume signature
+            to compare against the banked capacity saturation -- NOTE FOR WHOEVER RUNS IT: R139
+            found the tower's own boundary/volume ratio is Theta(1), so an area/volume distinction
+            read off the TOWER carries no information, and the cut here must be a SITE cut, not a
+            tower cut.  (2) INTERFERENCE CROSS-TERMS: the Patterson of a two-member fibre
+            superposition against the mixture, exhibiting the off-diagonal content item B2 says
+            only dynamics can reveal, and checking it vanishes under the diagonal design law.
+            (3) LAYER TOMOGRAPHY: per-v_2-shell |chat|^2 profiles of census configurations, the
+            stacking picture's basic observable, refining R107's half-range strain per layer
+   FENCE   VERBATIM FROM THE NOTE, AND EACH ONE IS LOAD-BEARING HERE.  NO CLAIM THAT QM IS
+   [MAND]   DERIVED: the extension is STIPULATED and item B2 shows it is empirically inert on the
+            base, which is the opposite of a derivation.  THE AMPLITUDE DESIGN LAW IS OPEN --
+            which alpha_i a canonical state carries is NOT fixed by anything banked, and this
+            round FLAGS it rather than filling it; every computation above uses arbitrary random
+            phases precisely to show the answers do not depend on the choice.  "LAYERS" ARE
+            FREQUENCY SHELLS, NOT SPATIAL STACKING, and any use of the stacking vocabulary must
+            carry that.  HARITH-AS-DEGENERACY-BOUND is a RESTATEMENT of banked R63/R127 content
+            (mouths = Lambda_max - 1) in spectral vocabulary, NOT a new route -- the degeneracy of
+            a diagonal operator is exactly the fibre size, so nothing is added.  NOTHING FEEDS
+            BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The round's theorem candidate **survives a challenge the note did
+not anticipate, and comes out with a mechanism attached**. The quantifier holds in a precise form —
+**no banked object is a non-diagonal observable on `ℋ`**, because the corpus's genuinely non-diagonal
+operators (`P_σ`, `P_anti`, the phase torus, R106's purity) all live on the `n`-dimensional *domain*
+function space rather than on `ℋ`, and pair-level statistics (collision counts, `Λ_max`, homometry) are
+not operators on `ℋ` at all but functions of the *partition*, a type distinction rather than an
+exception — so superposition and mixture agree on every banked observable (measured to twelve decimals
+on a maximal fibre with random phases) and **the superposition postulate is gauge on the static base,
+the base crystal being the fully decohered sector**. The challenge is that **the fold is base, not an
+added layer, and it moves configurations**: promoting it to a linear map gives apparent interference
+(`|Σα|² = 0.535552` against `Σ|α|² = 1`) inside the base theory. The resolution is the round's sharpest
+item and it strengthens rather than patches the claim: that lift is **not a legitimate quantum
+operation** — it sends orthogonal basis vectors to the same vector, so it is not an isometry and has no
+unitary extension — and the legitimate lift is the **Stinespring dilation that keeps the erased data**,
+`U|c⟩|0⟩ = |fold c⟩ ⊗ |which member⟩`, verified injective over all 1820 configurations, under which
+tracing out the environment leaves `|f⟩⟨f|` **independent of every amplitude**. The erased register is
+`B` bits — R140's fold-class exponent, the anti-invariant sector, whose erasure the corpus already
+prices by **Landauer** (measured: class sizes 1, 4, 16 with erased bits 0, 2, 4) — so **the fold is the
+model's own decoherence channel and its decoherence is exactly the banked Landauer erasure**. The layer
+reading banks as a **pure renaming** with zero new assumptions (layer sizes `n/2^{j+1}` measured
+`{8,4,2,1}`, `{16,8,4,2,1}`, `{32,16,8,4,2,1}`; the fold peels layer 0 and relabels `j ↦ j−1`, checked
+on index sets; the 13 dyadic rows are one marker per accessible layer since `q = 2^12`; R15.3's binding
+constraint is layer 0, half the spectrum in one layer), and it pays a sentence back to R140 — *a
+fold-only verifier sees only the buried bulk, never the surface, and the surface is half the stack*.
+The **join is declined**: band-darkness is a *diagonal, per-configuration* property, so the AR-coating
+story needs within-configuration Fourier cancellation, while the extension supplies
+*between-configuration* coherence — not the coherence that story needs — and by the same test R135's
+dark-state gap does not close but **moves** to a new candidate object requiring its own coupling and
+its own round.
+
+---
