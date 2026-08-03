@@ -36437,3 +36437,207 @@ touching the prize mathematics** — with the darkness-monotone left registered,
 missing, and nothing staked on it.
 
 ---
+
+## R164 CORRECTION BLOCK (written by R165, append-only — the original entry above stands)
+
+R164's item (a2) banked the headline **"ABELIAN-ALGEBRAIC ONES ARE EXACT AT EVERY ADMISSIBLE PLACE"**.
+**That is too strong, and R133 had already measured the counterexample.** R133 banks `√3` and `√5` as
+`"class 2 at density ~1/2 (measured 0.4909 and 0.4849"` over 1491 admissible primes — and `√5` *is*
+abelian, lying in `ℚ(ζ₅)`, with `φ = (1+√5)/2` the very example R164 used. The two statements cannot both
+be right and **R133 is the one that is right.**
+
+**The diagnosis.** Admissibility (`n | p−1` with `n` a 2-power) is a **purely 2-adic** condition. A shadow
+of an abelian irrational needs a congruence at **its conductor** `f` (Kronecker–Weber), and admissibility
+implies that congruence only when `f` is a **2-power dividing `n`**. `√2` has conductor `8`; `φ` has
+conductor `5`, coprime to every `n`. Measured over admissible primes below 20000:
+
+```text
+        n      #admissible p < 20000   sqrt2      sqrt3      sqrt5(phi)
+        8      556                     1.0000     0.4802     0.4820
+        16     279                     1.0000     0.4875     0.4731
+        32     146                     1.0000     0.4863     0.4658
+        64     74                      1.0000     0.4865     0.4865
+```
+
+**The corrected criterion, which is what R164 should have said.** An abelian-algebraic irrational lies in
+`ℚ(ζ_f)` for a conductor `f`, and has an exact shadow at exactly the primes in a **union of congruence
+classes mod `f`**; it is exact at *every admissible* place precisely when that congruence is **implied by**
+`n | p−1` — i.e. when `f` is a 2-power dividing `n`, which is why `√2` and the whole `μ₈` family are
+universal and `φ` is not. Otherwise the shadow appears at a **positive density** of admissible places
+(`1/2` for a quadratic).
+
+**The correction sharpens rather than weakens.** All three cells of the trichotomy survive intact —
+abelian still means *the places are a congruence class* (the load-bearing half, which R164 also said),
+non-abelian still means *a Chebotarev density with no congruence description*, transcendental still means
+*no shadow at any place, ever*. Only the word **EVERY** changes: it must read **at every place in its
+conductor's congruence class**. R164's computations stand unaltered — `√2` at `p = 17, 97, 193, 641` and
+`φ` at `p*` are all TRUE — but `φ` at `p*` is now correctly read as an instance of a **density-1/2 event
+that happens to hold at `p*`** (because `p* ≡ 4 mod 5`), which is what R164 itself computed and then
+over-generalised. **Hygiene lesson recorded: a universality claim over admissible places must be measured
+over admissible places, not verified at one of them.**
+
+---
+
+## R165 (the CMB, the Hubble tension, approximating irrationals, Euler's criterion) — **the convergence-rate claim does NOT survive**: Gauss–Legendre gives `π` — a class-3 constant — the *same* quadratic convergence the Pell tower gives `√2`, so **the rate is a property of the approximant, not of the number**; what survives is sharper, **exactness-versus-limit**. Euler's criterion does supply the antipode's **fifth costume**, but **conditionally**: `Legendre|_{μ_n} = Φ` iff `d = (p−1)/n` is **odd**, and is **trivial** otherwise. The low-ℓ contact is **registered**, naming a class; the Hubble corollary **banks** with the `H₀` value refused (2026-08-03)
+
+*Adjudicates `notes/cmb_hubble_irrationals_euler.md` ("For R165" is the spec). Verification in
+`experiments/r165_cmb_hubble_irrationals_euler.py`, transcript in
+`experiments/r165_cmb_hubble_irrationals_euler_out.txt`; all cites checked mechanically, ALL PRESENT.
+**Fences verbatim: dictionary for all cosmology; no observational-data claims; A0 untouched; the counting
+law; nothing feeds BIT-GAIN.***
+
+### R165.0 Verdicts
+
+```text
+   ITEM a  THE LOW-MULTIPOLE CONTACT IS REGISTERED, NOT STAKED, AND THE REFUSAL IS STATED FIRST.
+   [OPEN]   The acoustic-peak structure of the physical angular power spectrum comes from
+   [DICT]   baryon-photon plasma dynamics -- COUPLINGS AND FORCES, which the four-case law
+            "REFUSES EVERY CONSTANT THAT IS A COUPLING".  NO SUBSTRATE PREDICTION OF THE PEAKS
+            EXISTS, NONE IS CLAIMED, AND NONE SHOULD BE: peak positions, damping tail, polarisation
+            spectra are all refused mechanisms and this round predicts NOTHING about them
+   ITEM a1 THE ONE ANISOTROPY SIGNATURE, RECOMPUTED FROM THE BAND EDGE ALONE RATHER THAN READ OFF A
+   [EXACT]  FILM.  A codeword band-limited at D = n*rate has surviving spectrum {r : r < D}, and the
+            frequency shell j = {r : v_2(r) = j} has SMALLEST element 2^j, so the shell lies
+            ENTIRELY outside the band exactly when 2^j >= D.  COUNTED AT 12 CELLS -- n = 2^10, 2^16,
+            2^20 crossed with s = 1, 2, 3, 4 -- THE EXTINCT-SHELL COUNT IS EXACTLY s EVERY TIME.  SO
+            THE CRYSTAL'S SKY HAS ONE ANISOTROPY SIGNATURE AND IT IS A HARD ZERO, NOT A SUPPRESSION:
+            the s COARSEST shells carry IDENTICALLY ZERO power at every frame and their NUMBER READS
+            THE RATE, s = log2(1/rate).  That is R158's banked meter ("CODEWORD ARRIVES
+            s = log2(1/rate) FRAMES EARLY") in its sky coordinate; no new mathematics
+   ITEM a2 THE CONTACT, STATED WITH ITS GAP IN THE SAME SENTENCE.  A crystal-universe reading has
+   [DICT]   SUPPRESSED LOWEST MULTIPOLES with the number of suppressed modes reading the universe's
+            rate, and the physical CMB's large-angle power deficit is the observation that WOULD map
+            to it -- BUT THE MAPPING IS MISSING: the crystal's coarse modes are TREE/HAAR SCALES on
+            a 2-adic tower (v_2 shells) and the observed multipoles are SPHERICAL HARMONICS on S^2,
+            nobody has written a map, and without one "the s coarsest are dark" does not say WHICH
+            ell, or HOW MANY ell, or with what window.  REGISTERED, NOT STAKED: it is NOT a leg of
+            R164's package and it does NOT join the kill switch
+   ITEM a3 THE CLASS, NAMED, WHICH IS THE ITEM'S ACTUAL PRODUCT -- SUBSTRATE SIGNATURES AWAITING
+   [NAME]   RENDERING MAPS: an in-model quantity that (i) is EXACT AND BANKED on the substrate,
+            (ii) is PREDICTION-SHAPED (it varies and could in principle be confronted), and
+            (iii) has NO IDENTIFIED OBSERVABLE because the map from the substrate coordinate to a
+            measured one has not been written.  MEMBERSHIP RULE, so future candidates JOIN THE CLASS
+            INSTEAD OF BEING STAKED PREMATURELY: a candidate is a MEMBER, not a prediction, until
+            BOTH halves of its map are exhibited -- what observable is the substrate quantity, and
+            what observable is its parameter.  FOUNDING MEMBERS: (1) R164c's dark fraction 2^k/n
+            versus fold-age, whose "BOTH HALVES ARE MISSING"; (2) this round's s-fold low-multipole
+            cutoff versus ell.  NOTHING IN THE CLASS IS STAKED AND NOTHING IN IT FEEDS THE KILL
+            SWITCH
+   ITEM b  THE HUBBLE COROLLARY, AND THE VALUE IS REFUSED FOR A REASON RATHER THAN OUT OF MODESTY.
+   [PRED]   In-model H = ln 2 PER FOLD-STEP, recomputed constant with zero drift at k = 0..408.
+   [DICT]   Converting a per-step rate into inverse seconds or km/s/Mpc needs a time unit and a
+            length unit, and R54 banks c as a "UNITS CONVENTION" alongside hbar and G -- the
+            four-case law's third case, the crystal "FIXES BY CONVENTION EVERY CONSTANT THAT IS A
+            UNIT".  SO THE CRYSTAL CANNOT PREDICT 67 VERSUS 73 AND NEVER WILL: H_0's VALUE IS A
+            CALIBRATION, NOT A SUBSTRATE OUTPUT, and any round that appeared to derive it would have
+            smuggled in a unit
+   ITEM b2 WHAT THE READING DOES STAKE, WHICH IS R164's LEG 4 MADE EXPLICIT: THE HUBBLE TENSION
+   [PRED]   RESOLVES WITHOUT NEW DYNAMICAL PHYSICS -- no early dark energy, no evolving component, no
+   [KILL]   new field.  The in-model reason is the one that forces w = -1: THERE IS NO DYNAMICS
+            AVAILABLE TO CHANGE H, the history being R163e's forced "THE INFINITE CODE CRYSTAL IS
+            PURE de SITTER" and H a STRUCTURAL constant of the self-similar tower, with the four-case
+            law refusing the couplings a new component would need.  So in the crystal reading a
+            tension between early- and late-probe inferences must be a CALIBRATION OR RENDERING
+            MISMATCH between the inferences, because the quantity they both infer does not move.
+            THE FALSIFICATION SYMMETRY, AS PLAIN AS THE w SWITCH: ANY RESOLUTION REQUIRING NEW
+            DYNAMICS FALSIFIES THE CRYSTAL-UNIVERSE READING EXACTLY AS EVOLVING DARK ENERGY DOES --
+            the two kill conditions are one condition seen twice ("a new dynamical degree of freedom
+            in the expansion sector") and the reading dies on either.  NO CLAIM IS MADE ABOUT ANY
+            CURRENT MEASUREMENT, ABOUT WHICH SYSTEMATIC IS RESPONSIBLE, OR ABOUT WHETHER A TENSION
+            EXISTS AT ALL: THE READING STAKES, OBSERVATION ADJUDICATES.  A0 UNTOUCHED
+   ITEM c  THE CONVERGENCE-RATE CLAIM: BOTH HALVES MEASURE AS THE BRIEF SAYS, AND THE CLAIM STILL
+   [KILL]   FAILS.  (c1) CLASS-2 HALF CONFIRMED AS ARITHMETIC: squaring the banked (1+sqrt2)^8 =
+   [EXACT]  577 + 408 sqrt2 -- exact integers, no floats -- gives correct-digit counts
+            0, 0, 2, 5, 11, 23, 48, 97, DOUBLING at every squaring, with the banked 577/408 the
+            THIRD RUNG of the tower.  (c2) CLASS-3 HALF MEASURED ON THE CORPUS'S OWN pi MACHINERY:
+            the Wallis product's error times k is FLAT at 0.7854 = pi/4 across four decades, so
+            Wallis is Theta(1/k), polynomial
+   ITEM c3 BUT CONSULT-BACKWARDS CORRECTS THE BRIEF'S CITE BEFORE THE VERDICT: THE CORPUS BANKS NO
+   [CORR]   SUCH RATE.  SLIVER.WALLIS.LIMIT.THM's own fence reads, verbatim, "The theorem is a limit,
+            not a rate: it says nothing about how fast".  The ONE rate the corpus banks is R61's and
+            it is a different object -- the sliver's finite-level correction "1 + 1/(4B)" plus a
+            residual scaling like 1/B^2, which SLIVER.PROVENANCE's fence calls "a measured stable
+            coefficient over seven levels, not a proved asymptotic".  So the class-3 rate used here
+            is MEASURED IN THIS ROUND, NOT INHERITED, and it is a rate FOR WALLIS, NOT FOR pi
+   ITEM c4 AND THE COUNTEREXAMPLE DECIDES IT.  If "class 3 converges polynomially" were a fact about
+   [KILL]   pi then no approximant to pi could beat Theta(1/k).  MEASURED at 220 digits,
+   [MEAS]   GAUSS-LEGENDRE gives correct-digit counts 3, 8, 19, 41, 84, 171 -- DOUBLING PER
+            ITERATION, THE SAME QUADRATIC BEHAVIOUR THE PELL TOWER SHOWS.  (The algorithm is
+            OWN-KNOWLEDGE, Salamin-Brent/Gauss-Legendre, UNSCANNED, used ONLY as a counterexample
+            and imported nowhere.)  SO THE CANDIDATE CLAIM IS FALSE IN ITS STRONG FORM: THE
+            CONVERGENCE RATE IS A PROPERTY OF THE APPROXIMANT, NOT OF THE NUMBER.  "THE RATE IS THE
+            PROVENANCE CLASS MADE NUMERICAL" DOES NOT SURVIVE AND THE TRICHOTOMY GAINS NO MEASURABLE
+            SIGNATURE OF THIS KIND
+   ITEM c5 WHAT SURVIVES IS SHARPER THAN THE RATE CLAIM WAS: THE CLASS-2/CLASS-3 DISTINCTION IS NOT
+   [THM]    SPEED, IT IS WHETHER THERE IS ANYTHING TO APPROXIMATE.  A class-2 irrational is an
+            ELEMENT of F_p at its places -- sqrt2 IS zeta_8 + zeta_8^{-1} there, EXACTLY, no limit
+            and no error term, R133's "measured 1491/1491".  A class-3 constant has NO finite shadow
+            at ANY place and exists ONLY as an archimedean limit, so approximation is the only
+            access there is.  THE HONEST SIGNATURE IS EXACTNESS-VERSUS-LIMIT, NOT
+            EXPONENTIAL-VERSUS-POLYNOMIAL.  And the true observation inside the brief's leg is about
+            THE CRYSTAL'S MAP, not about sqrt2: the fold's squaring happens to be the classical
+            quadratic-convergence engine for the quadratic units.  gamma AND zeta(3): NO CLAIM --
+            undecided per R133, and with no placement there is no approximant to classify
+   ITEM d  EULER'S CRITERION SUPPLIES THE FIFTH COSTUME, AND BOTH UNIQUENESS STATEMENTS ARE VERIFIED
+   [NAME]   BY BRUTE FORCE RATHER THAN ASSERTED.  Enumerating ALL characters of F_p^* at
+   [EXACT]  p = 7, 11, 13, 17, 41, 97, 193: EXACTLY TWO have image in {+1,-1}, and the nontrivial one
+            EQUALS a -> a^{(p-1)/2} at every a.  Enumerating all characters of (Z/n,+) at
+            n = 8, 16, 32, 64, 2^20: EXACTLY TWO again, the nontrivial one being Phi(r) = (-1)^r =
+            zeta^{r n/2}.  SO EACH GROUP HAS EXACTLY ONE NONTRIVIAL INDEX-2 CHARACTER, both are
+            "raise to half the order", and that is WHY the criterion looks like the antipode -- the
+            antipode IS the unique element of order 2 and the index-2 character is the homomorphism
+            that reads it.  R163b's four costumes ("ELEMENT IN FOUR COSTUMES") gain a fifth
+   ITEM d2 AND THE ROUND'S SHARPENING, WHICH THE BRIEF DOES NOT HAVE: THE TWO CHARACTERS ARE THE SAME
+   [CORR]   OBJECT ONLY CONDITIONALLY.  The crystal's group sits in F_p^* as mu_n = <zeta>, and
+   [EXACT]  (zeta^a | p) = zeta^{a(p-1)/2} = (zeta^{n/2})^{a d} = (-1)^{a d} with d = (p-1)/n.  SO
+            LEGENDRE RESTRICTED TO mu_n EQUALS Phi IFF d IS ODD AND IS TRIVIAL IFF d IS EVEN --
+            VERIFIED AT EVERY ADMISSIBLE (n,p) with n = 8, 16, 32 below 4000, the assertion holding
+            in both directions at every cell.  AT THE UNIVERSE PRIME: n = 2^408 gives d = 3, ODD, so
+            Legendre|mu_n = Phi; n = 2^20 gives d = 3*2^388, EVEN, so the restriction is TRIVIAL.
+            THE CONDITION HAS A NAME: d IS ODD EXACTLY WHEN n IS THE FULL 2-PART OF p-1.  So THE
+            FIFTH COSTUME IS REAL BUT CONDITIONAL -- the Legendre symbol is the antipode's
+            MULTIPLICATIVE costume and restricts to the crystal's additive flux character EXACTLY
+            where the crystal's group exhausts the 2-part of F_p^*; elsewhere every element of mu_n
+            is a square and the multiplicative character SEES NOTHING of the antipode.  THE BRIEF'S
+            "EXACT TWIN" IS TOO STRONG AND IS BANKED IN THE CORRECTED, CONDITIONAL FORM.  NO
+            CONFLATION WITH R77, which refuted v_2(p-1) as the controlling variable for FORCING: a
+            different statement about a different object, neither bearing on the other
+   ITEM d3 THE SECOND SUPPLEMENT, AT FLAG LEVEL ONLY, AND IT AGREES WITH A BANKED ROW.  (2|p) =
+   [FLAG]   (-1)^{(p^2-1)/8} depends on p mod 8, and admissibility with n >= 8 forces p = 1 mod 8, so
+            2 IS A QR AT EVERY ADMISSIBLE PLACE -- checked at 101 primes, all +1 by both formulas.
+            That is R128's "sqrt2 = zeta_8 + zeta_8^{-1}" row seen from the multiplicative side: the
+            second supplementary law and the banked square root are ONE FACT AT THE CRYSTAL'S OWN
+            OCTAVE, one stated multiplicatively and one cyclotomically.  CONSISTENCY OBSERVATION,
+            NOT A NEW RESULT; quadratic reciprocity is OWN-KNOWLEDGE and UNSCANNED and nothing is
+            imported from it
+   FENCE   DICTIONARY FOR ALL COSMOLOGY ("multipole", "epoch", "tension", "dark energy" are rendering
+   [MAND]   words).  NO OBSERVATIONAL-DATA CLAIMS ANYWHERE: not about the low-ell deficit's
+            significance, not about H_0 measurements, not about which systematic.  A0 UNTOUCHED --
+            the dictionary can die without touching the prize mathematics.  THE COUNTING LAW: (a) is
+            a REGISTRATION plus a CLASS NAME, (b) is a COROLLARY assembling banked rows, (c) is an
+            ADJUDICATION THAT KILLS its candidate, (d) is a STITCH banked conditionally, and the
+            R164 correction block is a CORRECTION -- none supplies a new constraint, bound or
+            computation on harith, and every new one-sentence phrasing is a LENS on family B until
+            inequivalence is PROVED.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's most attractive item is the one that dies: measuring both
+halves confirms the arithmetic — the fold's own squaring doubles `√2`'s correct digits at every rung, with
+the banked `577/408` the third of them, and Wallis crawls at `Θ(1/k)` with `err·k` flat at `π/4` — but
+**Gauss–Legendre gives `π` the same digit-doubling**, so *"the rate is the provenance class made
+numerical"* is **false**: the rate belongs to the approximant, not to the number, and what survives is the
+sharper and more structural **exactness-versus-limit** (a class-2 irrational *is an element of* `𝔽_p`,
+nothing to approximate; a class-3 constant has no finite shadow anywhere and approximation is the only
+access there is). Euler's criterion does deliver the antipode's **fifth costume** — both index-2 uniqueness
+statements verified by brute-force character enumeration, multiplicative and additive — but the
+identification is **conditional**, `Legendre|_{μ_n} = Φ` exactly when `d = (p−1)/n` is **odd**, i.e. when
+the crystal's group exhausts the 2-part of `𝔽_p^*`, and **trivial** otherwise (`n = 2^408` at `p*`: `d = 3`,
+holds; `n = 2^20` at `p*`: `d = 3·2^388`, trivial). The cosmological items land where the brief expects
+but with the fences doing the work — the low-ℓ cutoff is **registered** and gives the corpus a **named
+class**, *substrate signatures awaiting rendering maps*, with a membership rule so future candidates join
+it instead of being staked; and the Hubble corollary banks with the **`H₀` value refused as a units
+convention** and a **falsification symmetry**: a resolution requiring new dynamics kills the reading
+exactly as evolving `w` does.
+
+---
