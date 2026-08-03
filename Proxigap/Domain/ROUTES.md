@@ -36311,3 +36311,129 @@ crystal reading, why dark energy and dark matter present as two mysteries instea
 one filter. `Ω = 1` remains a fit-or-tautology, never evidence.
 
 ---
+
+---
+
+## R164 (how the crystal explains constants; the dark-energy stake) — the explanation pattern is **provenance, never digit-generation**: the crystal locates a constant, and the placement *is* the explanation. The irrationals leg **sharpens** the brief's "split-place cyclotomy" into a **trichotomy** — abelian-algebraic irrationals have exact shadows at *every* admissible place (Kronecker–Weber; `√2 ∈ ℚ(ζ₈)`, `φ ∈ ℚ(ζ₅)`, both verified, `φ` at `p*` itself), transcendentals have **none ever**, and the **non-abelian middle is an open cell** (measured Chebotarev density ≈ 1/3, no congruence description) **registered, not filled**. The dark-energy package banks as **one row with the kill switch inside** (2026-08-03)
+
+*Adjudicates `notes/constants_explained_de_prediction.md` ("For R164" is the spec). Verification in
+`experiments/r164_constants_explained_prediction.py`, transcript in
+`experiments/r164_constants_explained_prediction_out.txt`; all cites checked mechanically, ALL PRESENT.
+**Fences verbatim: dictionary throughout; A0 untouched; no claim about any current observational result;
+the counting law; nothing feeds BIT-GAIN.***
+
+### R164.0 Verdicts
+
+```text
+   ITEM a  THE EXPLANATION PATTERN IS PROVENANCE, AND THE MECHANISM IS R163's FOUR-CASE LAW QUOTED
+   [NAME]   RATHER THAN PARAPHRASED: THE CRYSTAL DERIVES EVERY CONSTANT THAT IS A COUNT OR AN
+   [SUM]    EXCHANGE RATE, PRICES EVERY CONSTANT THAT IS A RENDERING, "FIXES BY CONVENTION EVERY
+            CONSTANT THAT IS A UNIT", AND "REFUSES EVERY CONSTANT THAT IS A COUPLING".  THE CRYSTAL
+            NEVER COMPUTES A DECIMAL EXPANSION -- IT LOCATES WHERE THE CONSTANT COMES FROM, AND THAT
+            PLACEMENT IS THE EXPLANATION.  SO THE EXPLANATION OF ANY CONSTANT = ITS CASE + ITS CITE
+   ITEM a1 THE FOUR OMEGAS ARE THE WORKED CASE, WITH BOTH EARNED FENCES INHERITED VERBATIM.
+   [LENS]   Omega(B) and the vacuum Omega are DERIVED combinatorics -- counts, case 1.  Omega_density
+            = 1 is FIT-OR-TAUTOLOGY, NEVER EVIDENCE (R162's earned fence; R163e's forced pure-de
+            Sitter decomposition makes the value exact BY CONSTRUCTION of the self-similar tower, so
+            it is the CONTRAST and not a match).  Chaitin's Omega is a CONTRAST ROW: CHAITIN-SHAPED,
+            NOT CHAITIN-TYPED.  NEITHER FENCE IS RE-EARNED HERE AND NEITHER IS WEAKENED
+   ITEM a2 THE IRRATIONALS LEG, AND THIS ROUND'S SUBSTANTIVE ADDITION: THE BRIEF'S CRITERION IS
+   [CORR]   RIGHT BUT NOT SHARP, AND SHARPENING IT PRODUCES A TRICHOTOMY WITH AN OPEN MIDDLE.  The
+   [EXACT]  substrate contains NO irrationals -- everything is finite, values in F_p -- so
+            irrationality is a BOUNDARY phenomenon: the reals are the tower's boundary data (R89,
+            banked, "Eudoxus is literal and produces exactly"), and an irrational is an infinite
+            branch that never stabilizes.  THE QUESTION IS WHICH IRRATIONALS CAST EXACT SUBSTRATE
+            SHADOWS, and the answer is NOT "the ones at split places" but the following:
+              (1) ABELIAN-ALGEBRAIC -- lies in a cyclotomic field, which by KRONECKER-WEBER is
+                  exactly the abelian case.  EXACT shadow at EVERY admissible place, and the places
+                  form a CONGRUENCE CLASS.  This is the banked CLASS 2.  VERIFIED: sqrt2 =
+                  zeta_8 + zeta_8^{-1} exactly in F_p at p = 17, 97, 193, 641 (each p = 1 mod 8, each
+                  square equal to 2 on the nose); and phi CHECKED AT THE UNIVERSE PRIME ITSELF --
+                  5^((p*-1)/2) = 1 mod p* = 3*2^408+1, so sqrt5 exists there and phi^2 - phi - 1 = 0
+                  EXACTLY in F_{p*}, with p* = 4 mod 5 explaining WHY (5 is a QR iff p = +/-1 mod 5).
+                  THE POINT OF THE VERIFICATION IS THAT THE SHADOWS ARE GUARANTEED, NOT LUCKY
+              (2) NON-ABELIAN ALGEBRAIC -- shadows at a POSITIVE-DENSITY set of places with NO
+                  CONGRUENCE DESCRIPTION.  MEASURED over the 301 primes below 2000, the fraction with
+                  a root: x^2 - 2 gives 0.485, x^2 - x - 1 gives 0.488, and the S_3 cubic x^3 - x - 1
+                  gives 0.678 -- the abelian pair at ~1/2 by congruence, the cubic at a CHEBOTAREV
+                  density.  THIS CELL IS NEITHER CLASS 2 NOR CLASS 3 AS BANKED, AND THIS ROUND
+                  REGISTERS THE GAP RATHER THAN FILLING IT
+              (3) TRANSCENDENTAL -- NO shadow at ANY place, EVER, for a STRUCTURAL reason: a shadow
+                  is a root of a rational polynomial and a transcendental has none.  So pi and e are
+                  CLASS 3 ("archimedean-limit-only") BECAUSE of transcendence, not by fiat.
+                  TRANSCENDENCE OF pi AND e IS OWN-KNOWLEDGE (Lindemann/Hermite) AND IS NOT
+                  RE-DERIVED HERE
+            gamma AND zeta(3) STAY UNDECIDED exactly as R133 banked them -- gamma is not known
+            irrational at all, zeta(3) is irrational (Apery) with no known abelian home -- so neither
+            is placed here, and the trichotomy is a criterion, not a census
+   ITEM a3 THE ONE SENTENCE, AS BANKED: AN IRRATIONAL NUMBER IS AN INFINITE BOUNDARY BRANCH, AND THE
+   [SUM]    CRYSTAL EXPLAINS IT BY SAYING WHICH OF ITS SHADOWS ARE FINITE -- ABELIAN-ALGEBRAIC ONES
+            ARE EXACT AT EVERY ADMISSIBLE PLACE, TRANSCENDENTAL ONES ARE PURE RENDERING, AND THE
+            NON-ABELIAN MIDDLE IS AN OPEN CELL OF THE TRICHOTOMY
+   ITEM b  THE PREDICTION PACKAGE BANKS AS ONE ROW, FOUR LEGS, EACH LEG A CITE AND NOT A NEW RESULT.
+   [PRED]   (1) w = -1 EXACTLY WITH dw/dz = 0 AT EVERY EPOCH -- no thawing, no freezing, no phantom
+   [DICT]   crossing, ever: R153/R154's banked falsifiable shape ("ANY MEASURED EVOLUTION OF w(z)
+            BREAKS") plus R163e's FORCED decomposition ("THE INFINITE CODE CRYSTAL IS PURE de
+            SITTER"), forced because a constant H admits no diluting term.  (2) Omega_k = 0 EXACTLY
+            AT ANY PRECISION, and the reason is NOT "measured flat" but R160's three-curvatures row
+            -- the substrate has no curvature number to contribute, being "UNDEFINED, EXTREMAL, OR"
+            domainless.  (3) EARLY MASSIVE STRUCTURE PERSISTS -- improved modelling will not remove
+            it, because there is no assembly clock to violate: "THE TOWER IS MEMORYLESS" (R154).
+            (4) THE DARK SECTOR NEVER SHOWS DYNAMICS -- no quanta, no fifth force, no dark-sector
+            couplings, no equation-of-state evolution -- because the acceleration is STRUCTURAL
+            (self-similarity) and not a field: the four-case law "REFUSES EVERY CONSTANT THAT IS A
+            COUPLING", and the banked no-CC-problem row says nothing is fine-tuned
+   ITEM b2 THE POSITIONING IS THE PACKAGE'S DISTINCTIVE CONTENT: IT MATCHES LambdaCDM's EXPANSION
+   [DICT]   SECTOR EXACTLY WHILE DISSOLVING THE CC PROBLEM.  Quintessence ALLOWS evolution and would
+            SURVIVE a w(z) detection; LambdaCDM predicts w = -1 but OWES the fine-tuning debt; THE
+            CRYSTAL PREDICTS w = -1 WITH THE DEBT CANCELLED RATHER THAN PAID, acceleration needing no
+            fuel so that there is nothing to tune.  The three readings are therefore distinguishable
+            IN PRINCIPLE: on a w(z) detection the crystal and LambdaCDM both lose while quintessence
+            survives; absent one, the crystal and LambdaCDM agree observationally and differ only in
+            what they owe
+   ITEM b3 THE KILL SWITCH, STATED PLAINLY AND CARRIED INSIDE THE CLAIM: A ROBUST OBSERVATIONAL
+   [KILL]   DISCOVERY OF EVOLVING DARK ENERGY (w != -1 OR dw/dz != 0) FALSIFIES THE CRYSTAL-UNIVERSE
+   [MAND]   READING.  THE STAKE IS LIVE -- survey programmes are testing exactly this -- AND NO CLAIM
+            ABOUT CURRENT DATA IS MADE: THE READING STAKES, OBSERVATION ADJUDICATES.  AND THE SCOPE
+            SENTENCE, MANDATORY: A0 IS UNTOUCHED -- THE DICTIONARY CAN DIE WITHOUT TOUCHING THE PRIZE
+            MATHEMATICS.  harith, the census, the walls and every banked theorem are independent of
+            whether this cosmological reading survives, BECAUSE THE READING IS A DICTIONARY AND NEVER
+            AN INPUT TO THE MATHEMATICS
+   ITEM c  THE DARKNESS-MAPPING QUESTION IS REGISTERED AND NOTHING IS STAKED ON IT.  R162's dark
+   [OPEN]   fraction 2^k/n is "MONOTONE NON-DECREASING at every tower" and therefore
+            PREDICTION-SHAPED -- but it is a SPECTRAL BOOKKEEPING QUANTITY, the share of the
+            surviving spectrum carried by r = 0, and NOTHING IN THE CORPUS SAYS WHAT OBSERVABLE
+            MEASURES IT.  THE QUESTION, PRECISELY: WHAT OBSERVABLE IS THE DARK FRACTION, AND WHAT
+            OBSERVABLE IS FOLD-AGE?  BOTH HALVES ARE MISSING AND WITHOUT BOTH THERE IS NO
+            CONFRONTATION.  THE NAIVE PROXY IS NAMED AS THE DANGER AND NOT ENGAGED: the
+            dark-to-baryon ratio versus redshift is NOT known to be the dark fraction versus
+            fold-age, the two would have to be related by a mapping nobody has written, and a
+            confrontation run through the naive proxy would be TESTING THE PROXY, NOT THE MODEL.  SO
+            THE MONOTONE STAYS A DICTIONARY-BAR STATEMENT ABOUT VISIBILITY, exactly as R162 banked it
+   FENCE   DICTIONARY THROUGHOUT for every cosmological word ("epoch", "redshift", "dark energy" are
+   [MAND]   rendering words).  NO CLAIM IS MADE ABOUT ANY CURRENT OBSERVATIONAL RESULT, in either
+            direction -- the package stakes, observation adjudicates.  A0 UNTOUCHED.  THE COUNTING
+            LAW: item a is a PLACEMENT PATTERN over banked cites, item b is an ASSEMBLY of four
+            already-banked legs, item c is a REGISTRATION of a missing map; none supplies a new
+            constraint, bound or computation on harith, and the non-abelian cell is registered as
+            OPEN rather than banked as a result.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The crystal explains a constant by **provenance**, never by
+generating digits: the four-case law places it, and the placement is the explanation — worked on the four
+`Ω`s, where two are derived counts, `Ω_density = 1` is a **fit-or-tautology and never evidence**, and
+Chaitin's is Chaitin-*shaped*, not Chaitin-*typed*. The irrationals leg is where the round adds something:
+the brief's "exact shadows at split places" is correct but not sharp, and the sharp criterion is
+**Kronecker–Weber** — an algebraic irrational has an exact shadow at *every* admissible place **iff it is
+abelian**, which is why `√2 = ζ₈+ζ₈⁻¹` and `φ` (verified at `p*` itself, `5` being a QR there because
+`p* ≡ 4 mod 5`) are *guaranteed* rather than lucky, while the `S₃` cubic `x³−x−1` has roots at a measured
+**Chebotarev density ≈ 0.68 with no congruence description**, an **open cell registered and not filled**,
+and transcendentals have no shadow at any place ever for the structural reason that a shadow is a root of
+a rational polynomial. The dark-energy package banks as **one row with the kill switch inside it** — four
+legs, each a cite; `ΛCDM`-exact-but-debt-free positioning; and the two mandatory sentences, that **the
+reading stakes and observation adjudicates**, and that **A0 is untouched — the dictionary can die without
+touching the prize mathematics** — with the darkness-monotone left registered, both halves of its mapping
+missing, and nothing staked on it.
+
+---
