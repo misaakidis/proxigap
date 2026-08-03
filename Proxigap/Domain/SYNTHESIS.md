@@ -994,3 +994,78 @@ inherited from prose is not banked* — `no-hair = harith` had **no** ledger row
 came from a brainstorm section. Both failure modes are invisible to a reader who trusts
 the tags, which is why the corrections are appended rather than merged: **the original
 stands with its errors visible.**
+
+---
+
+## §17 — THE NUMBERED PROBLEMS (Hilbert chore from R138, 2026-08-03)
+
+The frontier in citable form. Discipline: every problem carries its
+banked anchor and its status; nothing here is new content — this is the
+open surface of the corpus as of R139 (ledger 538). Append-only: solved
+problems get a dated strike-note, not deletion.
+
+**The wall (the prize track).**
+- **P1. The one missing lemma**: 13-row spinorial-divisibility
+  sufficiency. Everything else in the reduction is banked; this is the
+  single unproved step. Status: open, no route; the three no-shortcut
+  walls (R111 symmetry, R124 second-moment/FPRAS inversion, R126
+  no-index) price every known shortcut.
+- **P2. #139 — the decisive measurement** (laptop job): count/E[count]
+  concentration, the empirical I(0) > 0. §15 calls it the one
+  experiment that would tell us the wall is where the theory says.
+  Status: queued, laptop-ready spec exists.
+- **P3. The compression question**: the ~2^1048519.5-line proof exists;
+  harith is provable in Robinson Q; the demand is ~10^6 orders of
+  compression (R92/R109). Status: the honest statement of difficulty,
+  not a work item.
+
+**Open measurables (builder track).**
+- **P4. #56** adversarial max-over-M search; **#64** clean-prime
+  auditor; **#79** boson generating-function factorization (its native
+  vocabulary is hypergeometric, per R139's Eberlein-₃F₂ derivation);
+  **#112** formalizer bank (powFibre, mass-ramification,
+  symplectic-reduction); **#150** remainder (the three-way
+  discriminator after the geometric-D(l) refutation); the K > 1 curve
+  continuation and the bimodality-window edges (melting band); #43 and
+  #128 remaining items per tracker.
+
+**Named structural questions (adjudication track).**
+- **P5. The automaton** (R124 registered, Wolfram item): a minimal
+  local update rule whose fixed points are exactly the crystals;
+  binding constraints recorded at R138.
+- **P6. The covariance audit** (Einstein item): classify every census
+  observable AGL-covariant vs generator-dependent; B6's method is the
+  template — half done, registered.
+- **P7. The droplet-shadow question** (R136-registered): is the
+  proximity gap the code-side shadow of domain ultrametricity? The
+  naive version must survive Hamming's non-ultrametricity.
+- **P8. The B7 fold-only obstruction** (notes/np_problems 46b1789):
+  formalize that fold-only membership proofs are blind to the odd
+  rows where the binding constraint lives — the leak-requirement as a
+  theorem. Best content-per-cost of the applications items.
+- **P9. The structured-SIS question** (same note, scan-first): does
+  Vandermonde structure weaken the crystal's binary-SIS instance?
+  Stern/SDitH exact statements needed; outcome is a hardness
+  question, not a scheme.
+- **P10. Greene hypergeometrics** (R139 residue): the classical
+  language for any future pair-level point-count round; scan pays
+  only when such a round exists.
+- **P11. Graph/statistical residue**: percolation on the binary tree
+  (parallel session opened); aperiodic diffraction / Baake–Grimm.
+- **P12. The UHF naming** (R138 item 3 residue): the operator tower
+  is the 2^∞ UHF/CAR pattern (algebra yes); the unique trace is the
+  UNIFORM average, not the powder — scan the unique-trace theorem
+  only if the identification becomes load-bearing.
+
+**Resolved this window (strike-notes, 2026-08-03):** transpose
+reciprocity — theorem-grade NO, admissibility is anti-symmetric in the
+two roles (R138.2); zero-error/Lovász ϑ — the confusability graph is a
+disjoint union of cliques, hence perfect; ϑ inapplicable for a reason
+(R138.6); EKR — non-binding by 2^1048392, precondition-dead (R138.4);
+F-total-by-Dirichlet — banked with the corrected progression
+1 + 2^v mod 2^{v+1} (R138.7); holography-is-hyperbolicity — corrected
+to SUPPORT, not root (R139.b: R113's holographic bulk is the tree's
+boundary; the pairs are misaligned); the IR-cutoff inversion —
+declined on its own loss list; replacement banked: finiteness closes
+routes and supplies decidability; it is not the source of the
+difficulty (R139.c).
