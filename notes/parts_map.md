@@ -124,6 +124,70 @@ extension (gated, and its gauge reading killed — part 9's fence).
 **17. THE FRONTIER.** Nonabelian/E-type; SU(3): "the crystal does
 not currently reach SU(3)" — the honest edge (R161/R133).
 
+## ADDENDUM: five more parts (user: "add more parts, e.g. observer")
+
+**18. THE OBSERVER (the conditional description).**
+Phenomena: measurement = conditioning (R118 — collapse without a
+process); perception = the accessible description's evolution
+(R157's fixed meaning); the observer-budget wall (R109); the quorum
+deficit (the verifier/tomographer instruments are observer MODELS —
+the budget boundary is theirs). One universal configuration, many
+observers = many conditionals (R122). Absences: no consciousness
+claims; no observer-induced dynamics — conditioning is not a
+process; the observer adds no physics, only a restriction.
+
+**19. THE POWDER / GALOIS AVERAGE.**
+Phenomena: decoherence-by-averaging (R106); powder diffraction and
+its rationality (#158); the racemic mixture (combinatorial
+enantiomers averaged); NOT the unique trace (R138.3's correction —
+the uniform average is; the two averages never conflated).
+
+**20. THE ε-FAMILY / THE DRIVES (the thermal part).**
+Phenomena: the measured transition (ε_c, the exponent); the melting
+band and coexistence; diffuse scattering (the near-flip ensemble —
+L3's observable); quasi-static no-hysteresis (R107); the added
+Glauber layer with its design law. Absences: auxiliary, never
+intrinsic (the standing frame); no Bianchi structure (R138.5).
+
+**21. THE SPORADIC / DEFECT SECTOR.**
+Phenomena: hole mouths (Λ − 1); homometric pairs (the phase
+problem's witnesses); the W_p(m) excess weights (the 1996 pedigree —
+level-0 valuation constant 1, R159); the near-flip family (the
+wall's defeat mechanism, R75/R84). Absences: invisible to every
+deformation-invariant index (R126); not reachable by symmetry
+(R111).
+
+**22. THE KNIFE-EDGE / CAPACITY (the tuning itself).**
+Phenomena: Ω_density = 1 (fit-or-tautology — the earned fence);
+condensation's location (the two Ωs' meeting point); admissibility;
+the A0 hinge; the two-selection-principles split (prize TUNED,
+universe MINIMAL — R131). Absences: never evidence; the tuning is
+the hypothesis, not a result.
+
+## ADDENDUM: the strong force and quark confinement
+
+- **The strong FORCE (the coupling g_s) is refused** with all
+  couplings (the four-case law), and **color/SU(3) is the frontier**
+  (part 17 — the crystal does not currently reach it). Asymptotic
+  freedom: not posable (no scale-dependent coupling because no
+  coupling). Honest and short.
+- **But CONFINEMENT-AS-PHENOMENON is PRESENT, freshly banked, and
+  lands on part 9**: R156(c) proved the parity constraint B ≡ t
+  (mod 2) — a SINGLE broken bond is unrealizable at even t; the
+  realizable excitation is TWO bonds at cost n. That is the
+  confinement shape exactly: **the isolated defect cannot exist —
+  only paired states are physical** (the meson shape; the
+  "singlet rule" = the parity constraint). And the mechanism
+  comparison is the content: QCD confines by STRING TENSION (energy
+  growing with separation — a flux tube); the crystal CANNOT confine
+  that way (flat bond energy n/2; no distance for a potential to
+  grow along — no metric). **The crystal confines BY CONSERVATION,
+  not by tension**: a parity/superselection rule, not an energy
+  barrier. Phenomena-over-mechanisms verdict: confinement
+  crystal-native (with a different mechanism — the honest
+  difference stated); string tension absent-with-reason (no
+  metric); color at the frontier.
+
 ## For R167 (after R166)
 
 (a) Bank the ROUTING LAW + the map as a reference claim (the
