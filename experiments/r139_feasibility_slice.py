@@ -186,14 +186,25 @@ def sweep_n(n, t, q, n_primes, state, prime_start=None):
     print(f"\n{'='*100}\nn={n} t={t} q={q} D={D} (C(n,t)={comb(n,t):,})\n{'='*100}")
     if prime_start is None:
         # start where E_sporadic is near the cap, sweep upward (toward threshold)
+        # PERFORMANCE FIX (found mid-#204-followup, job 1 of the #139
+        # decisive-measurement batch): this loop used to start at
+        # n+1 and increment by 1, checking BOTH is_prime AND ≡1-mod-n
+        # together -- for large n (e.g. n=128) the target prime_start
+        # can be > 10^10, needing tens of MILLIONS of ≡1-mod-n
+        # candidates (and n times that many raw integers) to be
+        # walked one at a time. Confirmed live: n=64,t=6 needs
+        # prime_start ~ 2.9e9, i.e. ~45 MILLION candidates at old
+        # increment-by-1 -- would have taken hours to days. FIXED by
+        # computing the target directly from nonblock_pairs/CAP and
+        # jumping straight there via _round_up_to_1_mod_n, then
+        # incrementing by n (not 1) -- matches gen_valid_primes' own
+        # already-correct approach, reused here instead of duplicated
+        # incorrectly.
         nonblock_pairs = comb(n, t) * comb(n - t, t) - crystal_term(n, t, q)
-        prime_start = n + 1
-        while True:
-            if is_prime(prime_start) and (prime_start - 1) % n == 0:
-                E = Fraction(nonblock_pairs, prime_start ** q)
-                if E <= E_SPORADIC_CAP:
-                    break
-            prime_start += 1
+        target = max(n + 1, nonblock_pairs // E_SPORADIC_CAP)
+        prime_start = _round_up_to_1_mod_n(target, n)
+        while not is_prime(prime_start):
+            prime_start += n
     primes = gen_valid_primes(n, prime_start, n_primes, step_mult=2.2)
     results = []
     for p in primes:
