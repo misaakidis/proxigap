@@ -33760,3 +33760,177 @@ every member — which gives B7's arrow epigram its mechanism and the evaporatio
 referent for its radiation.
 
 ---
+
+## R145 (phase space + configuration space (mathematics)) — **the naming is an equality and the topological cause is real but CONDITIONAL**: our states *are* the points of `UConf_t(ℤ/n)`, whose `π₁` is trivial so the exchange mechanism is **undefined rather than absent** — but the same computation shows the claim **fails under the cycle-graph reading** (`χ = 0`, `π₁ = ℤ`, measured at six cells), so it banks with the reading attached. Phase space stitches as `G × Ĝ` and is verified to be a **quorum** for the domain space — the exact complement of R144's band-is-not-a-quorum (2026-08-03)
+
+*Adjudicates `notes/phase_configuration_space.md` ("For R145" is the spec) plus the user's mid-round
+addendum, consuming the scanner's transcription at `notes/phase_configspace_scan.md`. Verification in
+`experiments/r145_phase_and_configuration_space.py`, transcript in
+`experiments/r145_phase_and_configuration_space_out.txt`. **Fences verbatim: the mechanics-vs-mathematics
+disambiguation is stated wherever "configuration space" enters the ledger; the symplectic FORM survives
+and the FLOW does not (no derivatives); no dynamics claims on the base object; nothing feeds BIT-GAIN.***
+
+### R145.0 Verdicts
+
+```text
+   ITEM a  THE CONFIGURATION-SPACE NAMING IS AN EQUALITY, NOT AN ANALOGY, AND IT COSTS ONE CLAIM.
+   [NAME]   The scanned definitions are used verbatim -- Conf_n(X) := X^n minus the diagonals with
+   [EXACT]  the subspace topology, UConf_n(X) := Conf_n(X)/S_n "the orbit space of that action" --
+            and the page RELATES rather than separates the two senses ("configuration spaces in
+            mathematics are particular examples of configuration spaces in physics in the
+            particular case of several non-colliding particles"), which is why the mandated
+            disambiguation is a PRECISION and not a wall.  A weight-t 0/1 configuration IS an
+            unordered t-tuple of distinct points of Z/n.  VERIFIED at six cells: |Conf_t| / t! =
+            C(n,t) with NO correction term, because the S_t action is FREE by construction (the
+            coordinates are distinct, so no nonidentity permutation fixes a point).  SO THE CENSUS
+            HAS BEEN COMPUTING IN UNORDERED CONFIGURATION SPACES ALL ALONG -- the same
+            compute-first-name-later shape as R135's Kneser recognition
+   ITEM a2 AND THE FREENESS IS THE ROUND'S FIRST CONSULT-BACKWARDS PAYOFF, BECAUSE THE CORPUS NOW
+   [PREC]   HAS BOTH KINDS OF ACTION AND THEY MUST NOT BE CONFUSED.  The S_t action defining
+            UConf is FREE and its quotient IS the census; the sigma action of R135 (translation by
+            n/2) is NOT free and its fixed set IS R132's Q-vacuum of size C(n/2, t/2) -- which is
+            exactly why Borsuk-Ulam died there.  Two Z/2-flavoured group actions, opposite
+            freeness verdicts, opposite consequences
+   ITEM b  THE TOPOLOGICAL-CAUSE CLAIM LANDS -- AND THE SOURCE IS STRONGER THAN THE NOTE ASSUMED.
+   [THM]    Per the scan the page defines B_n(X) := pi_1(UConf_n(X)) FOR ANY X, with the plane as
+   [SRC]    the special case, so exchange statistics is pi_1(UConf)-representation theory AT THE
+            DEFINITION LEVEL and evaluating it at our domain is the general definition applied,
+            not an analogy pushed to an edge case.  ATTRIBUTION CORRECTED AND CARRIED: ADOLF
+            HURWITZ implicitly defined the Artin braid groups as fundamental groups of
+            configuration spaces IN 1891, "considerably before Artin's definition" -- use
+            Hurwitz-before-Artin, never "Artin defined".  READING 1, THE BASE OBJECT AS BANKED:
+            Conf_t inherits the DISCRETE topology from X^t, the quotient of a discrete space is
+            discrete, every path into a discrete space is constant, so UConf_t(Z/n) is C(n,t)
+            isolated points with trivial pi_1 and NO EXCHANGE LOOPS AT ALL
+   ITEM b2 AND THE MODALITY IS THE CLAIM'S WHOLE CONTENT, SO IT IS STATED EXACTLY: with no loops
+   [PREC]   the exchange mechanism does not return "the trivial phase" -- IT IS NOT DEFINED.  That
+            is UNDEFINED RATHER THAN ABSENT, the third instance of a shape the corpus already
+            carries twice (R121's chirality, R123 item (7)'s determinantal positivity).  R123's
+            BANKED EXPLANATION IS UNTOUCHED AND ANSWERS A DIFFERENT QUESTION: the spin-statistics
+            theorem's hypotheses -- Lorentz invariance, locality, dynamics -- are three banked
+            absences, so the model sits BELOW the theorem's floor and is PERMITTED to lack
+            statistics.  This item says why the MECHANISM cannot run.  PERMITTED-ABSENT IS
+            UPGRADED TO MECHANISM-UNDEFINED, and R123's three-fold spin fence is quoted whole and
+            unchanged: DOUBLE COVER YES, SPIN STRUCTURE ON A RIEMANNIAN MANIFOLD NO, CHIRALITY NOT
+            DEFINABLE, with the Fermi negative about STATISTICS ONLY
+   ITEM b3 THE ANTI-OVERFIT TEST IS THE ROUND'S SHARPEST RESULT, AND IT LIMITS THE CLAIM: READING
+   [CORR]   2, Z/n AS THE CYCLE GRAPH C_n, CHANGES THE ANSWER.  Give the domain edges {i, i+1} and
+   [EXACT]  the configuration space stops being discrete.  COMPUTED in an Abrams-style discretized
+            model (cells = t pairwise-disjoint closed cells of the graph, k of them edges) at
+            (n,t) = (6,2), (8,2), (8,3), (10,3), (12,4), (16,4) with face vectors [15,24,9],
+            [28,48,20], [56,120,80,16], [120,280,210,50], [495,1440,1512,672,105] and
+            [1820,5824,6864,3520,660]: EVERY CELL GIVES chi = 0, the Euler characteristic of a
+            circle, i.e. pi_1 = Z -- CYCLIC exchange statistics.  SO THE PATHLESSNESS CLAIM IS
+            TRUE OF THE DISCRETE-SET READING AND FALSE OF THE CYCLE-GRAPH READING, and it banks
+            with that conditional attached rather than as an unqualified explanation.  (The scan
+            reports Abrams-style discretization CONFIRMED ABSENT from the page, so the model is
+            constructed here and the own-knowledge flag on Abrams stands)
+   ITEM b4 WHICH READING IS THE MODEL'S, AND WHY THE RIVAL IS NOT IDLE.  THE BASE OBJECT HAS NO
+   [TYPE]   EDGES: R91 banked that the finite place has neither order nor angle, R110 that there
+            are no scales, and nothing in the corpus equips Z/n with an adjacency relation -- so
+            READING 1 IS THE BANKED ONE.  BUT R124's ADDED DYNAMICS LAYER SUPPLIES EXACTLY THE
+            MISSING EDGES, since a single-flip move IS an edge on configurations, and under that
+            layer the configuration space acquires a large fundamental group -- MEASURED on the
+            single-swap (Johnson) graph, b1 = E - V + 1 = 491, 7426, 41861, 232233 at (8,4),
+            (12,4), (16,4), (16,6).  SO PATHLESSNESS IS A PROPERTY OF THE BASE OBJECT AND ADDING
+            DYNAMICS IS PRECISELY WHAT WOULD SUPPLY THE PATHS: R124's typing seen from topology,
+            and the reason "no dynamics claims on the base object" is a load-bearing fence here
+            rather than a slogan
+   ITEM c  THE PHASE-SPACE STITCHING BANKS, AND IT COMES WITH A MEASURED COMPLEMENT TO R144.  The
+   [NAME]   crystal's phase space is the DOUBLED object G x Ghat of n^2 cells, and the banked
+   [EXACT]  phase-plane apparatus is its standard structure: PhasePlane.lean, the S/T Stone-von
+            Neumann pair (#53), the Weyl-Heisenberg/metaplectic material, and R106's Kirillov
+            orbits, which ARE (co)adjoint phase-space orbits.  TESTED RATHER THAN ASSERTED: at
+            n = 4, 8, 16 the Weyl-Heisenberg relation TS = omega ST holds to 2.4e-16, 7.7e-16,
+            8.0e-16 and the n^2 operators S^a T^b have RANK EXACTLY n^2 = 16, 64, 256 as vectors
+            in the matrix space.  SO G x Ghat IS A QUORUM IN R144's SCANNED SENSE -- an operator
+            basis, informationally complete -- FOR THE DOMAIN'S FUNCTION SPACE
+   ITEM c2 AND THE CONTRAST IS THE PAYOFF, BECAUSE THE TWO ROUNDS ANSWER THE SAME QUESTION ON THE
+   [UNIFY]  TWO HILBERT SPACES AND GET OPPOSITE ANSWERS.  R144: THE BAND IS NEVER A QUORUM FOR THE
+            CONFIGURATION SPACE H, since every band observable is diagonal and spans at most N of
+            N^2 dimensions.  R145: THE PHASE PLANE IS A QUORUM FOR THE DOMAIN SPACE C^{Z/n}.  That
+            is R142's type distinction (the corpus's non-diagonal operators live on the domain
+            space, not on H) with the completeness question now answered on BOTH sides, and it
+            explains structurally why the corpus's quantum-flavoured machinery all sits on the
+            n-dimensional space while its census sits on the C(n,t)-dimensional one
+   ITEM d  NO LIOUVILLE: BANKED AS A NAMED ABSENCE WITH THREE MEASURED RATES, AND THE CITATION IS
+   [ABS]    CONSTRAINED BY THE SCAN.  The page states only the CONSEQUENCE form ("The local
+   [EXACT]  density of points in such systems obeys Liouville's theorem, and so can be taken as
+            constant"); the full volume-preservation statement is NOT on the page and the
+            DISSIPATIVE side is CONFIRMED ABSENT (the page is Hamiltonian-only; the word
+            "attractor" appears in the generic sense without the volume-contraction concept).  SO
+            THE ROW IS AN IN-MODEL STATEMENT with an own-knowledge flag on the full theorem and NO
+            Wikipedia warrant for the dissipative half.  MEASURED, per fold step: the DOMAIN
+            halves (n -> n/2, R119/R124's co-isometry); the PHASE PLANE QUARTERS (n^2 -> (n/2)^2,
+            since both faces halve); and the CONFIGURATION SPACE contracts 70 -> 19, 495 -> 90,
+            1820 -> 266, 8008 -> 784, 12870 -> 1107 at (8,4), (12,4), (16,4), (16,6), (16,8),
+            i.e. by log2 of the ratio 1.8814, 2.4594, 2.7744, 3.3525, 3.5393 bits IN AGGREGATE,
+            whose PER-CONFIGURATION form is R140's B and whose price is R142's Landauer ledger.
+            THERE IS NO LIOUVILLE THEOREM TO VIOLATE BECAUSE THERE IS NO HAMILTONIAN FLOW: the
+            model's own time evolution is volume-CONTRACTING at the kinematic level.  AND THE
+            MANDATED FENCE IS EXACTLY WHAT MAKES THIS SAYABLE: the symplectic FORM survives (the
+            banked R59/R67 material), the FLOW does not, because a flow needs derivatives and
+            Melzer banked no-partial; phase portraits belong to R124's added layer, not the base
+   ITEM e  MINIMUM PHASE-SPACE AREA: THE REREAD BANKS IN A CORRECTED FORM, AND THE CORRECTION IS
+   [CORR]   CONSULT-BACKWARDS AGAIN.  The note's parenthesis said "the Donoho-Stark equality cases
+   [EXACT]  (combs)"; R119 MEASURED the equality set exhaustively as 15 at n = 8 and 31 at n = 16,
+            which is NOT just the combs since the n SINGLETONS saturate too.  RE-DERIVED
+            INDEPENDENTLY HERE over all 2^n configurations: the equality set is EXACTLY the set of
+            COSETS OF SUBGROUPS, of size sum_{d | n} n/d = 15 and 31, with set equality True at
+            both n.  SO THE MINIMUM PHASE-SPACE AREA IS EXACTLY n OF THE n^2 CELLS OF G x Ghat,
+            attained exactly on the subgroup cosets -- the combs AND the singletons AND the whole
+            space -- and the area quantum is 1 cell in n^2.  R119's own warning travels with it:
+            minimum-uncertainty and zero-energy are INDEPENDENT properties whose sets merely
+            cross.  NO h-BAR IS CLAIMED; "area quantum" names a counting floor, not a constant
+   ADDENDUM "PHASE IS THE ANGULAR" (USER, MID-ROUND): ACCEPTED WITH A DISAMBIGUATION THAT MUST
+   [PREC]   TRAVEL WITH EVERY USE.  R91 banked that THE FINITE PLACE HAS NEITHER ORDER NOR ANGLE,
+            so "angular" here CANNOT mean an angle; what it means is the DUAL-GROUP COORDINATE,
+            the label of a character -- a group-theoretic face present at every place, as against
+            a metric angle present only at the archimedean one.  CHECKED: the domain points are
+            the n-th roots of unity in F_p, every element of multiplicative order dividing n
+            (orders {1,2,4,8} at n=8 p=17 and {1,2,4,8,16} at n=16 p=97, 193), with no absolute
+            value available to separate a radial part.  SO THE FINITE PLACE IS ALL ANGULAR FACE
+            AND NO RADIAL ONE, and R91's "no angle" and the addendum are consistent because they
+            deny and name DIFFERENT objects
+   ADD-2   THE THREE CONSEQUENCES, TYPED AS THE USER ASKED.  (i) THE PHASE PROBLEM BECOMES A
+   [NAME]   PHASE-SPACE STATEMENT: the probe reads a functional of the G face and the fibre's free
+            data lives on the Ghat face -- a NAMING, composing with R144's localization of the
+            tomography deficit to the untomographable sector.  (ii) R143's CHARACTER DESIGN LAW
+            READS AS QUANTIZATION OF THE ANGULAR FACE, since the canonically selected phases are
+            n-th roots of unity -- A RESTATEMENT OF R143, explicitly not a new result, and the
+            counting law applies: no new measurement is claimed from it.  (iii) THE WIGNER /
+            PHASE-SPACE FORMULATION (CONFIRMED PRESENT in the scan, "a complete and logically
+            autonomous reformulation of quantum mechanics", with the Wigner quasi-probability
+            "effectively serving as a measure") IS THE ARCHIMEDEAN RENDERING OF THE PHASE PLANE --
+            FLAG ONLY, and the reason it can only be a flag is banked: a quasi-probability needs
+            an ORDER on its values and R89 banked that the finite place has none
+   FENCE   VERBATIM.  THE MECHANICS-VS-MATHEMATICS DISAMBIGUATION IS STATED WHEREVER
+   [MAND]   "CONFIGURATION SPACE" ENTERS THE LEDGER: our object is UConf_t(Z/n), the mathematics
+            page's object, and the page itself relates the two senses rather than separating them.
+            THE SYMPLECTIC FORM SURVIVES AND THE FLOW DOES NOT (no derivatives -- Melzer).  NO
+            DYNAMICS CLAIMS ON THE BASE OBJECT: item b4 is the sharp version of this fence, since
+            the added layer is exactly what supplies the paths the base lacks.  THE PATHLESSNESS
+            EXPLANATION IS CONDITIONAL ON THE DISCRETE-SET READING and is measured FALSE under the
+            cycle-graph reading.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The configuration-space naming is an **equality** — our states are
+literally the points of `UConf_t(ℤ/n)`, the `S_t` action being free so that `|Conf_t|/t! = C(n,t)` with no
+correction term at six cells — and the corpus now carries a matched pair of actions whose freeness
+verdicts are opposite (free `S_t`, whose quotient *is* the census; non-free `σ`, whose fixed set *is* the
+vacuum). The topological-cause claim lands with the scan supplying a stronger source than the note
+assumed (`B_n(X) := π₁(UConf_n(X))` for **any** `X`, Hurwitz-1891-before-Artin), and it upgrades R123's
+banked absence from **permitted** to **mechanism-undefined** — the third instance of "undefined rather
+than absent" — **but it is conditional**: giving `ℤ/n` the cycle-graph structure yields `χ = 0` at all six
+computed cells, i.e. `π₁ = ℤ` and cyclic exchange statistics, and R124's added dynamics layer supplies
+exactly those missing edges (Johnson-graph `b₁` = 491, 7426, 41861, 232233), so pathlessness is a property
+of the **base object** and adding dynamics is precisely what would destroy it. Phase space stitches to
+`G × Ĝ` with the Weyl–Heisenberg relation verified to `8e−16` and the `n²` translations of **rank exactly
+`n²`** — a **quorum** for the domain space, the exact complement of R144's band-is-never-a-quorum for the
+configuration space — the no-Liouville row banks as a named absence with three measured contraction rates
+(domain halves, phase plane quarters, configuration space by the Landauer ledger), and the minimum-area
+reread banks **corrected**: the equality set is exactly the subgroup cosets, `Σ_{d|n} n/d` = 15 and 31,
+reproducing R119 independently and not "the combs" alone.
+
+---
