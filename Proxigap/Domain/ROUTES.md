@@ -34900,3 +34900,162 @@ from the melt, and that flatness is Weil-equidistribution of low-degree values o
 arithmetic, not leftover heat**.
 
 ---
+
+## R153 (accelerating expansion, `e`, and the Higgs question) — **the brief's Higgs polarity is inverted and R50 stands**: R50 already KILLED "Higgs = amplitude mode" triply and banked "a Higgs mechanism without a Higgs boson", and its kill 1 explicitly kills the Goldstones too — so "Goldstone without eating" is not a gap to name but a banked negative, and the particle-physics mechanism is absent **twice over**. Expansion banks: doubling ⟹ `q = w = −1` with zero drift, `H = ln 2`, and `e` only as R129's **removable** rendering base. "Infall" is **re-earned** on a new warrant chain — universal and scheduled (2026-08-03)
+
+*Adjudicates `notes/accelerating_expansion_higgs.md` ("For R153" is the spec) including the user's
+mid-round addendum. Verification in `experiments/r153_expansion_higgs.py`, transcript in
+`experiments/r153_expansion_higgs_out.txt`. **Fences verbatim: condensed-matter amplitude-mode language
+is own-knowledge until scanned; no electroweak numerology and no coupling constants; per R151's
+correction "gravity" is the ARROW — the user's "use gravity/mass" is honored as "use the arrow's
+conserved total and the vacuum geometry", said here explicitly; A0 untouched (R53/R54; R131's split);
+nothing feeds BIT-GAIN.***
+
+### R153.0 Verdicts
+
+```text
+   ITEM a  THE DOUBLING-EXPANSION CLAIM BANKS, AND ITS ACCELERATION IS FORCED RATHER THAN TUNED.
+   [THM]    In-model expansion is the UNFOLD direction (R142d as landed), each step doubles the
+   [EXACT]  domain, so a(k) = 2^k.  MEASURED WITH ITS DRIFT: the tower's domain ladder has ratio
+            EXACTLY 2 at every step at v = 4, 6, 10, 20, max drift 0.0e+00 -- zero drift at every
+            epoch, by construction and not by fit.  Exponential growth IS accelerating growth: for
+            the continuous rendering a(t) = e^{Ht} the deceleration parameter is q = -a''a/(a')^2 =
+            -1 identically and w = (2q-1)/3 = -1, checked by finite difference at t = 0.5, 3, 17
+            (q = -1.0000032, -1.0000125, -1.0000009 to finite-difference error).  THE DE SITTER
+            SHAPE HOLDS FOR ANY H > 0, so the acceleration needs no cosmological-constant
+            mechanism: MULTIPLICATIVE GROWTH IS THE ONLY GROWTH THE TOWER HAS, with R120's banked
+            no-CC-problem behind it -- there is nothing to fine-tune because no additive energy
+            budget competes with the doubling
+   ITEM a2 IS THE ACCELERATION e?  R129 IS THE BINDING PRECEDENT AND IT CARRIES A FENCE THE BRIEF
+   [PREC]   DID NOT REPEAT.  Verified present: R129's headline (THE CRYSTAL BASE IS TWO), its units
+            finding (e IS A UNITS CHOICE AND NOT A STRUCTURAL CONSTANT), its exchange rate (ln 2 IS
+            THE EXCHANGE RATE) -- and crucially ITS TWO-e FENCE, "TWO DIFFERENT e's AND MUST NOT BE
+            MERGED".  THE ANSWER: the acceleration is the DOUBLING, and e enters only as the
+            archimedean rendering's base, H = ln 2 per fold-time -- e is the continuum's spelling
+            of 2.  AND THE FENCE IS MANDATORY HERE: the NATS-CONVENTION e is REMOVABLE (T_nats /
+            T_bits = 1/ln 2 = 1.4426950409 exactly, and in bits the formula has no e anywhere)
+            while STIRLING's e is base-independent and is NOT.  H = ln 2 is the removable kind: a
+            statement about the rendering, and NOTHING HERE SAYS THE CRYSTAL CONTAINS e
+   ITEM b  THE SSB INVENTORY: THE BRIEF'S POLARITY IS INVERTED, AND CONSULTING R50 FIRST IS WHAT
+   [CORR]   CATCHES IT.  The brief proposes amplitude/Higgs MODE crystal-native, Higgs MECHANISM
+   [KILL]   absent, "Goldstone without eating".  R50 ALREADY RAN THIS AND LANDED THE OTHER WAY:
+            "Higgs = amplitude mode  KILLED", three independent reasons any one fatal, with the
+            survivor banked as "A HIGGS MECHANISM WITHOUT A HIGGS BOSON".  AND R50's KILL 1
+            EXPLICITLY INCLUDES THE GOLDSTONES -- "no circle of minima, hence no radial direction,
+            hence no amplitude/phase split, hence also NO GOLDSTONE MODE" -- so "Goldstone without
+            eating" IS NOT A GAP TO NAME BUT A BANKED NEGATIVE.  The round's job is therefore to
+            RE-TEST R50's three kills against everything banked since, not to overwrite them
+   ITEM b2 ALL THREE KILLS SURVIVE RE-TESTING, AND TWO ARE NOW DOUBLY SUPPORTED.  KILL 1, THE
+   [CONF]   DISCRETE VACUUM MANIFOLD: now identified exactly and CONSTRUCTED rather than filtered
+   [EXACT]  -- the sigma-invariant vacua number C(n/2, t/2) at (8,4), (16,8), (16,4), (32,16) =
+            6, 70, 28, 12870, every constructed member verified invariant -- and the symmetry group
+            acting is FINITE, |AGL| = n*phi(n) = 32, 128, 512 and 549755813888 = 2^39 at the prize.
+            GOLDSTONE'S THEOREM NEEDS A CONTINUOUS BROKEN SYMMETRY AND THE FULL GROUP IS FINITE, so
+            its hypothesis fails at the first word -- and R145 re-derived the same fact from the
+            other side (the configuration space is DISCRETE, pi_1 trivial, NO PATHS).  KILL 2, THE
+            CONSERVED ORDER PARAMETER: sharpened by R138.1, the weight t being the ALWAYS-IMPOSED
+            TOTAL and the tower bottom, conserved by the dynamics itself.  KILL 3, NO REPRESENTABLE
+            NON-UNIFORM AMPLITUDE: the one round that could have overturned it does not -- R142's
+            quantum layer supplies BETWEEN-CONFIGURATION amplitudes, while an amplitude MODE needs
+            a spatially varying |Phi(x)| WITHIN a configuration, which integrality forbids; R142's
+            own quantifier says it from the other side, NO BANKED OBJECT IS A NON-DIAGONAL
+            OBSERVABLE ON H.  The extension supplies a different object, not the missing one
+   ITEM b3 THE CORRECTED INVENTORY, WHICH IS WHAT BANKS.  (i) SYMMETRY: YES, BUT DISCRETE.  (ii)
+   [THM]    DEGENERATE VACUUM MANIFOLD: YES, finite, the Johnson graph J(n/2, t/2) with
+   [SUM]    Omega = C(n/2, t/2) vacua.  (iii) VACUUM CHOICE BREAKS AGL TO ITS STABILIZER: verified
+            in item c.  GOLDSTONES: NONE, by Goldstone's own hypothesis.  AMPLITUDE/HIGGS MODE:
+            KILLED, triply, per R50 re-tested.  HIGGS MECHANISM IN THE CONDENSED-MATTER SENSE (the
+            gap exists BECAUSE the condensate does): SURVIVES, and R50's sentence is the banked
+            one.  AND THE PARTICLE-PHYSICS MECHANISM IS ABSENT TWICE OVER RATHER THAN ONCE: THERE
+            ARE NO GOLDSTONES TO EAT (discrete breaking) AND NO GAUGE SECTOR TO EAT THEM (R146's
+            not-posable finding).  Either alone is fatal, which is worth recording because the
+            brief rested the absence on the second reason only
+   ITEM c  THE TWO SMALL COMPUTATIONS THE BRIEF ASKED FOR, BOTH POSITIVE.  (c1) AGL PRESERVES THE
+   [EXACT]  VACUUM MANIFOLD (True at (8,4), (16,8), (16,4)) and acts with NONTRIVIAL PROPER
+            STABILIZERS: orbits (size, |stabilizer|) are (4,8) and (2,16) at (8,4); (16,8), (32,4),
+            (8,16), (8,16), (4,32), (2,64) at (16,8); (16,8), (8,16), (4,32) at (16,4) -- with
+            orbit-stabilizer holding at every orbit.  SO "CHOOSING A VACUUM BREAKS AGL TO ITS
+            STABILIZER" IS EXACT: a chosen vacuum keeps some symmetry and loses the rest.  WHAT IT
+            DOES NOT PRODUCE IS A GOLDSTONE, because the broken quotient is a FINITE SET rather
+            than a manifold.  (c2) THE ZERO-COST MOVES ARE EXACTLY THE MANIFOLD'S OWN ADJACENCY:
+            24, 1120 and 336 in-manifold pair-moves at the three cells, ALL weight-preserving with
+            Q = 0, and they move a WHOLE ANTIPODAL PAIR -- i.e. single-vertex moves of the FOLDED
+            configuration, which is precisely Johnson adjacency in J(n/2, t/2).  READ THE COST
+            COLUMN EXACTLY: a WEIGHT-PRESERVING departure must break TWO pairs, so it costs
+            2*(n/2) = n (measured 8 at n = 8, 16 at n = 16) while the PER-BOND quantum is n/2.  SO
+            THE FLAT DIRECTIONS ARE REAL AND THEY ARE COMBINATORIAL, NOT MODES: a finite set of
+            zero-cost moves between isolated vacua, with no dispersion relation and no k -> 0 limit
+            to take.  THE HONEST NAME IS DEGENERACY, NOT GOLDSTONE
+   ITEM d  THE TWO-MASSES QUESTION IS REGISTERED WITHOUT A CLAIM, AS BRIEFED: MASS-AS-TRANSVERSE-
+   [REG]    RIGIDITY (the cost of leaving J(n/2, t/2), uniformly n/2 per bond) versus
+            MASS-AS-CONSERVED-TOTAL (the weight t, R138.1's tower bottom).  Whether these two
+            in-model mass-shaped objects are related is an EQUIVALENCE-PRINCIPLE-SHAPED QUESTION
+            and it is stated with no answer attached.  AND THE USER'S PHRASE IS HONORED EXPLICITLY
+            IN R151's CORRECTED VOCABULARY: "use gravity/mass" is read as USE THE ARROW'S CONSERVED
+            TOTAL AND THE VACUUM GEOMETRY, since "gravity" is not a banked object and the radial
+            face's noun is ARROW
+   ITEM e1 DIRECTION-INDEPENDENCE BANKS, AND IT IS THE ADDENDUM'S REAL CONTENT.  The redshift
+   [THM]    ladder is B7-exact -- DFT(fold c)(r) = c_hat(2r) -- so frequencies scale by 2 downward
+            and by 1/2 upward: ONE RELATION BETWEEN TWO LAYERS, READ EITHER WAY.  Checked at
+            v = 4, 8, 16: downward ratios {2.0}, upward {0.5}, identical |log| shifts.  SO
+            EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA and the two cosmologies differ
+            ONLY in which way the arrow is read -- they are observationally indistinguishable
+            in-model.  AND THE MODEL BREAKS THE TIE BECAUSE IT HAS A FUNDAMENTAL ARROW: the fold.
+            THE FORWARD-COMPUTED STORY IS THE FALLING ONE AND THE EXPANSION NARRATIVE IS ITS PETZ
+            RETRODICTION -- R152's "a crunch computed forward, a bang remembered backward" answering
+            "are we falling" with no new object
+   ITEM e2 THE "INFALL" RE-EARNING TEST PASSES, WITH A WARRANT CHAIN THAT NEVER TOUCHES R127.  The
+   [NAME]   word was withdrawn in R147 with the phantom warrant; the question is whether "falling
+   [EXACT]  toward the singularity along the arrow" composes from R148's banked rows alone.  The
+            three rows are present (THE NO-RETURN IS ALGEBRAIC; the horizon is a boundary IN TIME;
+            THE SINGULARITY IS A TOTAL-TYPE OBJECT), and the composition needs one more thing --
+            that the dynamics actually REACHES the singularity.  IT DOES, AND THE HITTING TIME IS
+            IDENTICAL FOR EVERY CONFIGURATION: measured {3}, {4}, {5} over 300 configurations at
+            n = 8, 16, 32, i.e. exactly v with no spread.  SO THE WORD IS RE-EARNED ON R148 + R138.1
+            + THE STANDING FRAME, AND IT IS RE-EARNED WITH A PRECISION THE PHYSICAL WORD LACKS:
+            IN-MODEL INFALL IS UNIVERSAL AND SCHEDULED -- every configuration reaches the terminal
+            object in exactly v steps regardless of where it started, where physical infall time
+            depends on the initial radius.  "WE ARE FALLING" IS SAYABLE; "WE ARE FALLING FROM A
+            DISTANCE" IS NOT
+   ITEM e3 THE ACCELERATION TEST BANKS AS A FALSIFIABLE DICTIONARY SHAPE AND NOTHING MORE.  The
+   [SHAPE]  in-model measurement already ran (item a): the ladder is exactly geometric with ZERO
+            drift at every epoch, so A CRYSTAL-UNIVERSE READING REQUIRES EXACTLY-CONSTANT
+            ACCELERATION -- H = ln 2 per step, q = -1, w = -1, no evolution at any epoch -- AND ANY
+            MEASURED EVOLUTION OF w(z) BREAKS THE READING.  A0 FENCES IN FULL: this states what the
+            dictionary would require, NOT anything about actual cosmological data, and H is NOT
+            identified with any measured rate.  Falsifiable in principle and untested here
+   ITEM e4 THE TIDAL FLAG, REGISTERED AND NOT DEVELOPED: one fold step HALVES the radial extent
+   [FLAG]   (n -> n/2) while DOUBLING the angular frequencies (r -> 2r) -- a compress/stretch split
+            along exactly the banked radial/angular axes (R151), which is the spaghettification
+            shape.  FLAG ONLY: no tidal tensor exists in-model, there is no metric (R91), nothing
+            is claimed
+   FENCE   VERBATIM.  CONDENSED-MATTER AMPLITUDE-MODE LANGUAGE IS OWN-KNOWLEDGE UNTIL SCANNED --
+   [MAND]   and it is moot here, since the mode is killed.  NO ELECTROWEAK NUMEROLOGY AND NO
+            COUPLING CONSTANTS.  "GRAVITY" IS THE ARROW (R151), and the user's phrase is honored as
+            the arrow's conserved total plus the vacuum geometry.  A0 UNTOUCHED: R53/R54's fences
+            stand, R131's two-selection-principles split stands, and no claim is made about actual
+            cosmological data.  R129's TWO-e FENCE TRAVELS WITH EVERY USE OF H = ln 2.  R50's KILL
+            IS NOT WEAKENED BY THIS ROUND -- it is re-tested and upheld.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's centrepiece asked for a naming and got an
+**adjudication instead**, because R50 had already run it and landed with the **opposite polarity**: it
+killed "Higgs = amplitude mode" on three independent grounds and banked *a Higgs mechanism without a
+Higgs boson*, and its first kill explicitly disposes of the Goldstones too ("no circle of minima …
+hence also NO GOLDSTONE MODE"), so "Goldstone without eating" is a banked negative rather than a gap —
+and all three kills **survive re-testing**, two of them now doubly supported (the finite symmetry group
+and R145's pathless configuration space; R138.1's conserved total; R142's diagonality quantifier). What
+does bank on the SSB side is the skeleton and its limits: the vacuum manifold is `C(n/2,t/2)` vacua
+constructed exactly, AGL preserves it and breaks to **proper nontrivial stabilizers** at every orbit
+(orbit-stabilizer verified), and the zero-cost moves are exactly Johnson adjacency — **degeneracy, not
+Goldstone**, since a finite set of moves has no dispersion relation and no `k → 0` limit; the
+particle-physics mechanism is therefore absent **twice over**, no Goldstones to eat *and* no gauge sector
+(R146). On the cosmology side the doubling claim banks with zero measured drift, `q = w = −1` for any
+`H > 0`, and `e` confined to R129's **removable** rendering role under its two-`e` fence; the addendum's
+direction-independence banks (one relation read two ways, so the model's own arrow makes falling the
+forward story and expansion its Petz retrodiction); **"infall" is re-earned** on a warrant chain that
+never touches R127, with the precision that in-model infall is **universal and scheduled** — hitting time
+exactly `v` for every configuration; and the acceleration test banks as a falsifiable *shape* only.
+
+---
