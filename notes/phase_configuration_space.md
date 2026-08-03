@@ -67,6 +67,26 @@ configuration space C(X,t) = F(X,t)/S_t. Two exact contacts:
   R59/R67 material) but the FLOW does not; phase portraits belong to
   the added dynamics layer (R124), not the base.
 
+## Addendum (user, mid-round): "phase is the angular"
+
+Confirmed and sharpened — this stitches the phase-space seed to the
+radial/angular frame (5f205e5) in one line: **the phase-space
+doubling G × Ĝ pairs the positional/radial face with the
+phase/angular face; "momentum" in the crystal IS the angular
+coordinate.** Consequences to fold into R145:
+- The phase problem (radial magnitude measured, angular phase lost —
+  5f205e5 row 4) is now a PHASE-SPACE statement: the probe measures
+  the radial half of phase space and is blind to the angular half —
+  the tomography deficit (f49a391) localized to the momentum side.
+- R143's character design law (canonical phases = roots of unity, in
+  flight) reads: the angular face is QUANTIZED — the crystal's
+  momentum coordinate takes character values, integrality on the
+  angular side.
+- The Wigner/phase-space formulation (sourced present, §1d of the
+  scan) is the archimedean rendering of the phase plane — the
+  standard home for "quasi-probability on G × Ĝ," adjacent to the
+  banked Born-form material (R48); flag, not claim.
+
 ## For R145 (the corpus-update round)
 
 (a) Bank the configuration-space naming: states = C(ℤ/n,t), with the
