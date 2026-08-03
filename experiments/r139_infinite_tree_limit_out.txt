@@ -1,0 +1,131 @@
+==============================================================================
+A. delta = 0 FOR TREES -- PROVED, NOT CITED
+==============================================================================
+  PROOF (one line).  In a tree the geodesic between two vertices is the
+  UNIQUE path.  For any three vertices the three paths meet in a single
+  MEDIAN vertex and the union is a TRIPOD, so every point of one side
+  lies ON the union of the other two.  Hence every geodesic triangle is
+  0-thin and the Gromov constant is delta = 0 -- the minimum possible.
+  CHECKED EXHAUSTIVELY on random trees (every triangle 0-thin):
+    N =   8, 30 random trees, all triples: 0-thin failures = 0
+    N =  12, 30 random trees, all triples: 0-thin failures = 0
+    N =  16, 30 random trees, all triples: 0-thin failures = 0
+
+==============================================================================
+B. THE HYPERBOLICITY RATIO -- BOUNDARY IS A CONSTANT FRACTION OF BULK
+==============================================================================
+  In the 3-regular tree, a ball of radius r about a vertex has
+    |sphere_r| = 3 * 2^{r-1}   and   |ball_r| = 3 * 2^r - 2 .
+     r   |sphere_r|     |ball_r|      ratio   || Euclidean Z^3 ratio ~ 3/r
+     1            3            4   0.750000   ||   3.000000
+     2            6           10   0.600000   ||   1.500000
+     3           12           22   0.545455   ||   1.000000
+     4           24           46   0.521739   ||   0.750000
+     5           48           94   0.510638   ||   0.600000
+     6           96          190   0.505263   ||   0.500000
+     7          192          382   0.502618   ||   0.428571
+     8          384          766   0.501305   ||   0.375000
+     9          768         1534   0.500652   ||   0.333333
+    10         1536         3070   0.500326   ||   0.300000
+    11         3072         6142   0.500163   ||   0.272727
+    12         6144        12286   0.500081   ||   0.250000
+  TREE RATIO -> 1/2, A CONSTANT.  EUCLIDEAN RATIO -> 0.
+  SO IN A TREE 'AREA LAW' AND 'VOLUME LAW' ARE THE SAME STATEMENT, and
+  a holographic bound there carries NO information -- it is satisfied by
+  the geometry before any physics is put in.  THAT IS A THEOREM, and it
+  is the honest content of the note's observation.
+
+  AND FOR OUR OWN FINITE TOWER (root mu_1, leaves mu_n, R116's subtree):
+    v = 2: leaves =    4, vertices =    7, leaves/vertices = 0.571429 -> 1/2
+    v = 3: leaves =    8, vertices =   15, leaves/vertices = 0.533333 -> 1/2
+    v = 4: leaves =   16, vertices =   31, leaves/vertices = 0.516129 -> 1/2
+    v = 5: leaves =   32, vertices =   63, leaves/vertices = 0.507937 -> 1/2
+    v = 6: leaves =   64, vertices =  127, leaves/vertices = 0.503937 -> 1/2
+    v = 7: leaves =  128, vertices =  255, leaves/vertices = 0.501961 -> 1/2
+    v = 8: leaves =  256, vertices =  511, leaves/vertices = 0.500978 -> 1/2
+
+==============================================================================
+C. BUT WHICH BOUNDARY?  THE TWO PAIRS ARE MISALIGNED -- THIS DECIDES (b)
+==============================================================================
+  R116 banked the tower's geometry EXACTLY: 'our fold tower
+  mu_n -> mu_{n/2} -> ... -> mu_1, read by preimages, is a FINITE ROOTED
+  BINARY SUBTREE of the Bruhat-Tits tree T_2: root at mu_1 ... truncated
+  at depth k = log2 n.'  SO THE TREE'S BOUNDARY IS THE LEAVES = mu_n =
+  THE DOMAIN, and the tree's BULK is the tower above it.
+
+  R113's HOLOGRAPHY pairs THE BAND against THE CONFIGURATION SPACE:
+    band capacity      = q * log2 p = 4096 * 256 = 1048576
+    bulk capacity      = n * 1 bit  = 1048576
+    equal: True   (R113's capacity saturation, exact)
+  THE 'BULK' IN THAT IDENTITY IS THE n DOMAIN SITES, ONE BIT EACH --
+  I.E. IT IS THE TREE'S *BOUNDARY*, NOT THE TREE'S BULK.  And the 'band'
+  is a set of q CHARACTERS, living on the DUAL side, which is neither.
+  SO THE TWO BOUNDARY/BULK PAIRS ARE NOT MERELY DIFFERENT, THEY ARE
+  MISALIGNED: R113's bulk IS the tree's boundary.
+
+  AND THE OBJECT RATIOS DISAGREE TOO, which is the quantitative tell:
+    tree leaves / tree vertices  -> 1/2 = 0.500000
+    band rows / domain sites      = q/n = 4096/1048576 = 0.003906 = n^0.600000
+  1/2 against 2^-8.  The geometric ratio is Theta(1); the crystal's
+  object ratio is n^{-0.4}, exactly as R113 banked when it refused the
+  area-law reading ('q = n^0.6 is not an L^{d-1}/L^d ratio for any
+  sensible d').  THE HYPERBOLICITY OBSERVATION CANNOT BE THE GEOMETRIC
+  ROOT OF THE HOLOGRAPHIC LAYER, BECAUSE IT IS ABOUT A DIFFERENT PAIR.
+
+  WHAT SURVIVES, AND IT IS WORTH BANKING: the tower's own area/volume
+  ratio is Theta(1), so AN AREA LAW READ OFF THE TOWER WOULD CARRY NO
+  INFORMATION.  That is an INDEPENDENT geometric reason for R113's
+  banked narrowing (capacity repackaging, NOT an area law) -- support
+  from a second direction, not a derivation of it.
+
+==============================================================================
+D. THE EBERLEIN POLYNOMIAL IS A TERMINATING 3F2 -- DERIVED AND CHECKED
+==============================================================================
+  E_k(i) = sum_j (-1)^j C(i,j) C(m-i, k-j) C(n-m-i, k-j).
+  TERM RATIO, computed directly:
+    t_{j+1}/t_j = (j-i)(j-k)(j-k) / [ (j+1)(j+m-i-k+1)(j+n-m-i-k+1) ].
+  A hypergeometric series has t_{j+1}/t_j = (j+a)(j+b)(j+c) z /
+  [(j+d)(j+e)(j+1)], so MATCHING GIVES a = -i, b = c = -k, z = 1,
+  d = m-i-k+1, e = n-m-i-k+1, and t_0 = C(m-i,k) C(n-m-i,k).  HENCE
+    E_k(i) = C(m-i,k) C(n-m-i,k) * 3F2(-i, -k, -k ; m-i-k+1, n-m-i-k+1 ; 1)
+  TERMINATING (the -i and -k upper parameters cut the series).  VERIFIED
+  against the direct sum in exact rational arithmetic:
+  cells tested (lower parameters positive): 185, mismatches: 0
+  SO THE DELSARTE APPARATUS AUDIT-199 VERIFIED IS LITERALLY DISCRETE
+  HYPERGEOMETRIC ORTHOGONAL-POLYNOMIAL THEORY, and the identity is
+  DERIVED HERE rather than cited.  The NAME (dual Hahn, Askey scheme)
+  remains OWN-KNOWLEDGE and is flagged; the IDENTITY does not need it.
+
+==============================================================================
+E. THE IR-CUTOFF INVERSION -- THE INTERNAL TENSION THAT DECIDES IT
+==============================================================================
+  THE FRAMING CLAIM: 'the crystal's rigidity is an IR-cutoff phenomenon
+  -- the prize is hard BECAUSE the tree is finite.'
+
+  WHAT IS SUPPORTABLE (and banks): several ROUTE-CLOSING no-gos are
+  finiteness-scoped and would not survive v = infinity --
+    R109 rank leg          : 'the fold filtration closes at FINITE
+                             height v = log2 n' (machine-checked)
+    R110 reason two        : 'convex integration needs unboundedly many
+                             scales ... the filtration CLOSES AT FINITE
+                             HEIGHT v = log2 n ... no room to run'
+    R117 trans-Planckian   : 'THE MISSING STRUCTURE IS AN UNBOUNDED
+                             SCALE HIERARCHY, i.e. a continuum'
+    R116 leaf defect       : the tree is 'truncated at depth k = log2 n',
+                             and the defect lives at the LEAVES
+
+  WHAT IS NOT SUPPORTABLE: the CAUSAL claim.  R110 has a SECOND leg that
+  is not about finiteness at all (integrality is POINTWISE while holonomy
+  is a GLOBAL integrability condition), and the corpus's actual account
+  of why the prize is hard is nowhere a finiteness artifact: R109's
+  probe-faithfulness at one instance, R97/R98's totals/split obstruction
+  (a TYPE-level statement), R111's ~10^6-order compression deficit, and
+  R126's no-protected-index.  None dissolves at v = infinity.
+
+  AND THE FRAMING CONTRADICTS THE NOTE'S OWN LOSS LIST, WHICH IS THE
+  DECIDING POINT.  The note lists among the LOSSES at v = infinity:
+  rank-completeness, Robinson-Q DECIDABILITY, and the 2^1048519.5-line
+  proof-that-exists.  SO FINITENESS IS EXACTLY WHAT MAKES harith
+  DECIDABLE AT ALL.  One cannot simultaneously hold that finiteness is
+  what makes the problem HARD and that finiteness is what makes it
+  DECIDABLE.  DECLINED AS A CAUSAL CLAIM; the scope observation banks.

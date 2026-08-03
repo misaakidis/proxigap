@@ -32860,3 +32860,132 @@ corrected progression `1 + 2^v (mod 2^{v+1})`, checked against all twenty banked
 `R53/R54` fence unchanged.
 
 ---
+
+## R139 (the infinite-tree limit) — **the scope stamps go on, and both banking candidates are corrected rather than confirmed.** `δ = 0` is *proved* (tripods) and the tree-ball ratio `→ 1/2` computed — but the hyperbolicity observation cannot be the geometric root of the holographic layer, because **R113's holographic *bulk* IS the tree's *boundary***: the two pairs are misaligned, and the object ratios disagree (`1/2` against `2^{−8}`). The IR-cutoff inversion is **declined as a causal claim** on the note's own loss list — finiteness is exactly what makes `harith` decidable, so it cannot also be what makes it hard. Bonus: the Eberlein polynomial is a terminating `₃F₂`, **derived and verified at 185 cells** (2026-08-03)
+
+*Adjudicates `notes/infinite_tree_limit.md`, whose "For R139" section is the spec. Verification in
+`experiments/r139_infinite_tree_limit.py`. **Two items the brief listed as scan requests are instead
+DERIVED here**, which removes two own-knowledge dependencies: `δ = 0` for trees is proved from the
+tripod property (and checked exhaustively on random trees), and the Eberlein-`₃F₂` identity is derived
+from the term ratio and verified in exact rationals. **Own-knowledge, flagged, not load-bearing:** the
+*names* dual Hahn / Askey scheme, Benjamini–Schramm, and the disk embedding. **No `TT̄` development.**
+Every claim text was read before stamping.*
+
+### R139.0 Verdicts
+
+```text
+   ITEM A  THE SCOPE STAMPS GO ON, AND ALL FOUR CLAIM TEXTS WERE VERIFIED FIRST.  The stamp is
+   [SCOPE]  "TRUE AT FINITE v; REVERSES OR DISSOLVES AT v = infinity", and it PROTECTS the
+            finite-v results in their scope rather than weakening them.  QUOTED, so the stamp
+            attaches to real text: R109's rank leg -- "the fold filtration closes at FINITE
+            height v = log2 n, machine-checked"; R110's reason two -- "convex integration needs
+            unboundedly many scales to oscillate at, and the fold filtration CLOSES AT FINITE
+            HEIGHT v = log2 n ... THE CONSTRUCTION HAS NO ROOM TO RUN"; R117 -- "THE MISSING
+            STRUCTURE IS AN UNBOUNDED SCALE HIERARCHY, i.e. a continuum"; R116 -- the tower is "a
+            FINITE ROOTED BINARY SUBTREE ... truncated at depth k = log2 n", with the defect at
+            the LEAVES.  ALL FOUR ARE GENUINELY FINITENESS-SCOPED AND THE STAMPS ARE APPLIED
+   ITEM A2 ONE PRECISION THE BRIEF DID NOT ANTICIPATE, AND IT MATTERS FOR HOW THE STAMP IS READ:
+   [PREC]   R110 HAS TWO LEGS AND ONLY ONE IS FINITENESS.  Reason two is the scales argument and
+            IS finiteness-scoped; REASON ONE IS NOT -- integrality is a POINTWISE condition while
+            holonomy is a GLOBAL INTEGRABILITY condition, and that mismatch is a statement of
+            LOGICAL TYPE that survives any limit.  SO R110's KILL DOES NOT DISSOLVE AT
+            v = infinity; only half of its support does.  Whoever uses the stamp must not read
+            it as "R110 reverses"
+   ITEM B  delta = 0 IS PROVED, NOT SCANNED, WHICH REMOVES AN OWN-KNOWLEDGE DEPENDENCY.  In a
+   [THM]    tree the geodesic between two vertices is the UNIQUE path; for any three vertices the
+   [EXACT]  three paths meet at a single MEDIAN and their union is a TRIPOD, so every point of
+            one side lies ON the union of the other two.  Every geodesic triangle is 0-thin, so
+            delta = 0, the minimum possible.  CHECKED EXHAUSTIVELY over all triples on 30 random
+            trees at each of N = 8, 12, 16: ZERO failures
+   ITEM B2 AND THE RATIO IS COMPUTED, WHICH MAKES THE OBSERVATION QUANTITATIVE.  In the 3-regular
+   [MEAS]   tree |sphere_r| = 3*2^{r-1} and |ball_r| = 3*2^r - 2, so the boundary/volume ratio
+   [EXACT]  runs 0.750, 0.600, 0.545, 0.522 ... -> 1/2, A CONSTANT, against the Euclidean Z^3
+            ratio ~ 3/r -> 0.  SO IN A TREE "AREA LAW" AND "VOLUME LAW" ARE THE SAME STATEMENT,
+            and A HOLOGRAPHIC BOUND READ OFF A TREE CARRIES NO INFORMATION -- it is satisfied by
+            the geometry before any physics is inserted.  Our own finite tower has leaves/vertices
+            = n/(2n-1) -> 1/2 at every v.  THAT MUCH IS A THEOREM AND IT BANKS
+   ITEM C  BUT THE PROPOSED UPGRADE FAILS, AND THE REASON IS THE ROUND'S SHARPEST FINDING:
+   [KILL]   R113's HOLOGRAPHIC *BULK* IS THE TREE'S *BOUNDARY*.  R116 banked the tower's geometry
+   [EXACT]  exactly -- root at mu_1, LEAVES AT mu_n, truncated at depth log2 n -- so THE TREE'S
+            BOUNDARY IS THE DOMAIN.  R113's capacity holography pairs the BAND (q characters, on
+            the DUAL side) against the CONFIGURATION SPACE (n sites, one bit each), and that
+            second object IS the domain, i.e. the tree's boundary.  SO THE TWO BOUNDARY/BULK
+            PAIRS ARE NOT MERELY DIFFERENT, THEY ARE MISALIGNED -- one theory's bulk is the
+            other's boundary, and the band is on neither side of the tree at all
+   ITEM C2 AND THE OBJECT RATIOS DISAGREE, WHICH IS THE QUANTITATIVE TELL.  Tree leaves/vertices
+   [EXACT]  -> 1/2 = Theta(1); band rows / domain sites = q/n = 4096/2^20 = 2^-8 = n^{-0.4}.
+            HALF AGAINST A 256TH.  That is EXACTLY the ratio R113 pointed at when it refused the
+            area-law reading ("q = n^0.6 is not an L^{d-1}/L^d ratio for any sensible d"), so the
+            geometry and the arithmetic are measuring different things.  DECLINED: the
+            hyperbolicity observation is NOT the geometric root of the holographic layer
+   ITEM C3 WHAT SURVIVES IS WEAKER, TRUE, AND WORTH HAVING: THE TOWER'S OWN AREA/VOLUME RATIO IS
+   [CONF]   Theta(1), SO AN AREA LAW READ OFF THE TOWER WOULD CARRY NO INFORMATION.  That is an
+            INDEPENDENT GEOMETRIC REASON for R113's banked narrowing -- capacity repackaging and
+            NOT an area law -- arriving from a second direction rather than deriving it.  Support,
+            not root.  The note's instinct was sound and its identification was one step too far
+   ITEM D  THE IR-CUTOFF INVERSION: DECLINED AS A CAUSAL CLAIM, AND THE NOTE'S OWN LOSS LIST IS
+   [DECL]   WHAT DECIDES IT.  WHAT IS SUPPORTABLE AND BANKS: several ROUTE-CLOSING no-gos are
+   [SPLIT]  finiteness-scoped and would not survive v = infinity -- item A's four, with item A2's
+            correction.  WHAT IS NOT SUPPORTABLE: "the prize is hard BECAUSE the tree is finite".
+            The corpus's actual account of the difficulty is nowhere a finiteness artifact --
+            R109's probe-faithfulness at one instance, R97/R98's totals/split obstruction (a
+            TYPE-level statement), R111's ~10^6-order compression deficit, R126's
+            no-protected-index -- and none of those dissolves in the limit
+   ITEM D2 AND THE FRAMING CONTRADICTS THE NOTE'S OWN SECTION 3, WHICH IS THE DECIDING POINT.
+   [KILL]   That section lists among the LOSSES at v = infinity: rank-completeness, harith's
+            ROBINSON-Q DECIDABILITY, and the 2^1048519.5-line proof-that-exists.  SO FINITENESS
+            IS EXACTLY WHAT MAKES harith DECIDABLE AT ALL.  ONE CANNOT SIMULTANEOUSLY HOLD THAT
+            FINITENESS IS WHAT MAKES THE PROBLEM HARD AND THAT FINITENESS IS WHAT MAKES IT
+            DECIDABLE.  The honest replacement, which is what the round banks: FINITENESS CLOSES
+            ROUTES AND SUPPLIES DECIDABILITY; IT IS NOT THE SOURCE OF THE DIFFICULTY
+   ITEM E  THE BONUS, AND IT UPGRADES THE AUDITED TOOLBOX BY A DERIVATION RATHER THAN A CITATION:
+   [THM]    THE EBERLEIN POLYNOMIAL IS A TERMINATING 3F2 AT UNIT ARGUMENT.  From the term ratio
+   [EXACT]  of E_k(i) = sum_j (-1)^j C(i,j) C(m-i,k-j) C(n-m-i,k-j), computed directly,
+                 t_{j+1}/t_j = (j-i)(j-k)(j-k) / [(j+1)(j+m-i-k+1)(j+n-m-i-k+1)],
+            and matching the hypergeometric form (j+a)(j+b)(j+c)z / [(j+d)(j+e)(j+1)] gives
+                 E_k(i) = C(m-i,k) C(n-m-i,k) * 3F2(-i, -k, -k ; m-i-k+1, n-m-i-k+1 ; 1).
+            VERIFIED IN EXACT RATIONALS AT 185 CELLS ACROSS J(8,3), J(12,5), J(16,6), J(16,8),
+            J(24,7), J(32,8): ZERO MISMATCHES.  SO THE DELSARTE APPARATUS AUDIT-199 VERIFIED IS
+            LITERALLY DISCRETE HYPERGEOMETRIC ORTHOGONAL-POLYNOMIAL THEORY.  THE NAME (dual Hahn,
+            Askey scheme) STAYS OWN-KNOWLEDGE AND FLAGGED; THE IDENTITY DOES NOT NEED IT, and the
+            scan the brief offered is no longer required for this item
+   FENCE   SCOPE AND ATTRIBUTION.  THE STAMPS PROTECT, THEY DO NOT WEAKEN: every stamped claim is
+   [MAND]   TRUE AT FINITE v and the corpus works at finite v, so nothing banked is downgraded --
+            the stamp exists so that no future round quotes a finiteness result in a limit where
+            it does not apply.  R110's stamp carries item A2's correction and must not be read as
+            "R110 reverses".  OWN-KNOWLEDGE, FLAGGED, NOT LOAD-BEARING: the names dual Hahn and
+            Askey scheme, Benjamini-Schramm convergence, the tree-in-the-disk embedding.  NO TT-bar
+            DEVELOPMENT, as instructed.  NO ROUTE CLAIMS: item B's theorem CLOSES a reading (an
+            area law on a tree is vacuous) rather than opening one, and item E is a toolbox
+            identity with no consequence for harith.  BIT-GAIN ZERO
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The scope stamps go on and all four claim texts were verified
+first — R109's *"closes at FINITE height v = log₂ n"*, R110's *"no room to run"*, R117's *"the missing
+structure is an unbounded scale hierarchy"* and R116's *"truncated at depth k = log₂ n"* are genuinely
+finiteness-scoped — with one precision the brief did not anticipate: **R110 has two legs and only one
+is finiteness**, since integrality-is-pointwise against holonomy-is-global is a statement of logical
+type that survives any limit, so R110's kill does not reverse at `v = ∞`. Both banking candidates are
+then **corrected rather than confirmed**. `δ = 0` is *proved* here from the tripod property rather than
+scanned, and the tree-ball ratio is computed (`0.750, 0.600, 0.545, 0.522 → 1/2`, against Euclidean
+`3/r → 0`), so *area law = volume law on a tree* is a theorem and **a holographic bound read off a tree
+carries no information** — but the proposed upgrade fails on the round's sharpest finding: **R113's
+holographic *bulk* is the tree's *boundary***. R116 banked leaves at `μ_n`, so the tree's boundary is
+the domain, and R113's capacity identity pairs the band (`q` characters, dual side) against those same
+`n` sites — the two pairs are *misaligned*, one theory's bulk being the other's boundary, with the
+object ratios disagreeing `1/2` against `2^{−8} = n^{−0.4}`, which is exactly the ratio R113 cited when
+it refused the area-law reading. What survives is weaker and worth having: the tower's `Θ(1)`
+area/volume ratio is an **independent geometric reason** for R113's narrowing, support rather than
+root. The IR-cutoff inversion is likewise split — the scope observation banks, the causal claim is
+**declined on the note's own loss list**, since `v = ∞` costs rank-completeness, Robinson-Q
+decidability and the finite proof-that-exists, so **finiteness is exactly what makes `harith` decidable
+and cannot also be what makes it hard**; the honest replacement is *finiteness closes routes and
+supplies decidability; it is not the source of the difficulty*. And the round's bonus removes a second
+scan dependency: the Eberlein polynomial is a **terminating `₃F₂` at unit argument**,
+`E_k(i) = C(m−i,k)C(n−m−i,k)·₃F₂(−i,−k,−k; m−i−k+1, n−m−i−k+1; 1)`, derived from the term ratio and
+verified in exact rationals at **185 cells with zero mismatches** — so AUDIT-199's verified Delsarte
+apparatus is literally discrete hypergeometric orthogonal-polynomial theory, with only the *name*
+(dual Hahn, Askey) left as an own-knowledge flag.
+
+---
