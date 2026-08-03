@@ -31590,3 +31590,309 @@ line — it would have been the **fourth `χ`-pun** — leaving the sharper stat
 solids are the spherical leg and the crystal has none**.
 
 ---
+
+## AUDIT-199 (task #199, the parallel session's handoff) — **the bound chain is SOUND and the audit finds one further overstatement, one incomplete retraction, and no evasion of the walls.** Every step re-derived and re-computed independently: the packing bound *is* the Johnson bound, the `Q`-matrix passes exact orthogonality, weak duality is valid, and all **98/98** dual certificates reproduce with **zero soundness violations**. But the corrected win count is **28, not 35** — a *third* instance of the session's own error #4 — the retraction is complete at claim level and **incomplete at artifact level** (a live THM still quotes the withdrawn `1457`), and the technique **instantiates the totals/split diagnostic rather than evading it**: plain Delsarte is blind to `p`, every gain comes from the arithmetic (SPLIT) input, and exactness is **0 of 13** in the `w/m ≤ 0.25` bucket while the prize sits at `w/m = 1/127` (2026-08-03)
+
+*Audits `notes/HANDOFF_2026-08-03_bounds_and_crystallography.md` (`3bf53d6`) and the nineteen
+commits `4ab0c23…2388954` from a parallel session, on the user's warning that the body may contain
+both correct and wrong statements. **Nothing in this audit reuses the parallel session's code**:
+every formula is re-derived and every number re-computed from scratch in
+`experiments/r134_audit_bound_chain.py`, then compared cell by cell against the committed
+artifacts. Quarantine filed at `experiments/RETRACTED_circular_recursion.md`. Numbered as an AUDIT
+rather than a round so that R134 stays assigned to task #198.*
+
+### AUDIT-199.0 Verdicts
+
+```text
+   A       THE OPENING CLAIM IS CORRECT AND IT IS THE BEST THING IN THE HANDOFF.  "The fibre is a
+   [CONF]   constant-weight code and our packing bound IS its Johnson bound" -- VERIFIED.  The
+   [EXACT]  agreement lemma gives |M cap M'| <= m-w-1, hence |M \ M'| >= w+1, hence Hamming
+            distance >= 2(w+1); the constant-weight Johnson bound at delta = w+1 is
+            C(n, m-delta+1)/C(m, m-delta+1) = C(n,m-w)/C(m,m-w), which is
+            lambdaMax_mul_choose_le' VERBATIM.  Checked as formulas AND numerically over every
+            (n,m,w) cell with n = 8, 16, 32: ZERO MISMATCHES.  The corpus had been calling its
+            bound "a packing bound" for rounds without noticing it is a NAMED bound with a
+            developed family above it.  THAT IS A GENUINE FINDING AND IT SURVIVES THE AUDIT
+   B       THE JOHNSON-SCHEME MACHINERY IS CORRECT.  Eberlein polynomials, valencies
+   [CONF]   v_i = C(m,i)C(n-m,i), multiplicities mu_k = C(n,k) - C(n,k-1), and the dual
+   [EXACT]  eigenvalues Q_k(i) = mu_k P_i(k)/v_i -- verified by the DELSARTE ORTHOGONALITY
+            RELATION sum_k P_i(k) Q_k(j) = |X| delta_ij in EXACT rational arithmetic at
+            J(8,3), J(16,6), J(16,8), J(32,8), J(24,7).  ALL TRUE.  AUDITOR'S OWN ERROR
+            RECORDED: the first pass of this check reported FALSE at every cell; the fault was
+            the auditor's index convention, not the parallel session's matrix.  Recorded because
+            an audit that hides its own false positives is not an audit
+   C       WEAK DUALITY IS VALID AND THE CERTIFICATES REPRODUCE.  Re-derived from scratch: for
+   [CONF]   z >= 0, sum_k z_k (mu_k + sum_i a_i Q_k(i)) >= 0 gives mu^T z >= sum_i a_i whenever
+   [EXACT]  -sum_k z_k Q_k(i) >= 1 on [d, imax], so 1 + mu^T z bounds the primal and FEASIBILITY
+            ALONE certifies -- the Cohn-Elkies pattern, correctly invoked.  INDEPENDENTLY
+            RE-CERTIFIED ALL 98 CELLS with the auditor's own solver, rationalisation and exact
+            verification: 98/98 succeed and floor(my certificate) EQUALS the committed
+            certificate at 98 OF 98 CELLS, zero disagreements.  THE THEOREM CLAIM STANDS
+   D       SOUNDNESS: NO VIOLATIONS ANYWHERE.  certified >= measured Lambda_max at 98/98 cells,
+   [CONF]   and the float LP value >= measured Lambda_max at 98/98.  In the arithmetic-restricted
+            chain, arith >= truth at 50/50.  A single violation would have been fatal; there are
+            none.  The 141x maximum gain, the median 4.00, the 22 strict improvements, and
+            EXACT AT 18 OF 50 AGAINST 6 FOR PLAIN DELSARTE all reproduce EXACTLY from the
+            committed JSON
+   E       THE ARITHMETIC RESTRICTION'S CRITERION IS CORRECT, AND IT IS THE ONE PIECE THE
+   [CONF]   OUTSIDE LITERATURE CANNOT HAVE.  Re-derived both directions.  NECESSITY: M, M' in one
+   [THM]    fibre at distance i give disjoint i-sets A = M\M', B = M'\M with E_w additive, so
+            E_w(A) = E_w(B).  SUFFICIENCY: given such A, B choose K of size m-i disjoint from
+            A u B, possible iff m-i <= n-2i iff m+i <= n; then K u A and K u B share a syndrome
+            and sit at distance i.  SO relation i is achievable IFF m+i <= n and two disjoint
+            i-subsets share a syndrome -- EXACTLY as stated.  The conservative-inclusion policy
+            is correct (over budget the relation is INCLUDED, so exclusions are certain) and is
+            used at exactly ONE cell, (32,8,4), which is flagged
+   F       THE CORRECTED WIN COUNT IS 28, NOT 35 -- A THIRD INSTANCE OF THE SESSION'S OWN
+   [CORR]   ERROR #4, ONE LEVEL DEEPER.  The handoff already corrected 52 -> 38 (complementation)
+   [EXACT]  and 57 -> 35 (free integrality flooring).  BUT THE `pack` FIELD IT FLOORS IS
+            min(direct, complement) AT ONLY 91 OF 98 CELLS.  At SEVEN cells -- (8,5,3), (8,6,2),
+            (8,7,1), (16,12,4), (16,13,3), (16,14,2), (16,15,1) -- it uses the DIRECT bound while
+            the complement bound is 1, because there weight n-m is below the minimum distance so
+            no two distinct codewords exist and A(n,2d,m) = 1 WITH NO LP AT ALL.  The certified
+            value at each of those seven is exactly 1, so each is counted as a "win" over a
+            bound that was never the best free one.  RECOMPUTED AGAINST
+            floor(min(Johnson(n,m,w), Johnson(n,n-m,w))): 28 GENUINE WINS OF 98.  The session's
+            own rule -- compare only against the best FREE incumbent -- is right, and applying
+            it completely costs another seven cells
+   G       THE RETRACTION IS COMPLETE AT CLAIM LEVEL AND INCOMPLETE AT ARTIFACT LEVEL, AND ONE
+   [QUAR]   LIVE THM STILL QUOTES A WITHDRAWN NUMBER.  CLAIM LEVEL: the circular recursion is
+            REFUTED with a full why_closed, the non-circular replacement is stated, and there are
+            ZERO inbound edges -- clean.  ARTIFACT LEVEL: the withdrawn values survive in
+            arithmetic_triples_and_recursion.json (the `recursion` and `best` fields),
+            in two committed _out.txt files where 1457 and 841 appear as "BEST" and as
+            "max_z bound", and -- the one that matters -- INSIDE THE LIVE DILATION CLOSURE THM,
+            whose item (4) reads "far worse than the LP-plus-recursion chain (107893 and 1457)".
+            Both of those numbers are withdrawn.  AND dilation_closure_bound.py READS THAT JSON
+            AT RUNTIME, so a re-run reproduces them.  QUARANTINED at
+            experiments/RETRACTED_circular_recursion.md, with the dilation claim's fence amended
+            to point at it.  THE DILATION BOUND ITSELF IS UNAFFECTED -- it is computed from
+            `allowed` (arithmetic, not circular) plus an exhaustive enumeration with its own
+            assertion -- so this is a citation repair, not a result withdrawal
+   H       THE OTHER FOUR ERRORS ARE CORRECTLY DIAGNOSED AND CORRECTLY FIXED.  (2) The
+   [CONF]   p-specific-versus-multi-prime comparison now carries hard per-cell assertions against
+            the exact Lambda_max AT THE MATCHING PRIME (arithmetic_restricted_lp.py:200,
+            uniform_recursion_and_ramsey.py:183 and :222) -- present and correct.  (3) The
+            min(max_z, condensate) conflation is fixed with the guard IN THE CODE and the two
+            quantities are never combined; the fence states it.  (5) The telescoping statistic is
+            correctly diagnosed: prod_j o_{j+1}/o_j = o_v/o_0 identically, so its geometric mean
+            is a function of the ENDPOINTS ONLY and carries zero shape content -- verified.  The
+            transferable lessons are all sound, and the fourth needed the extra turn F supplies
+   I       DOES THE LIVE TECHNIQUE EVADE THE WALLS?  NO -- IT INSTANTIATES THE TOTALS/SPLIT
+   [TRIAGE] DIAGNOSTIC WITH UNUSUAL CLARITY, AND THAT IS THE AUDIT'S MAIN STRUCTURAL PRODUCT.
+   [EXACT]  PLAIN DELSARTE IS BLIND TO p: its inputs are (n, m, w) and nothing else, no prime and
+            no arithmetic.  That is TOTAL-type in the R97/R98/R125 sense EXACTLY -- provable and
+            blind -- and it behaves like one, missing the truth by factors of 36 at (32,8,1) and
+            539 at (32,8,2).  EVERY GENUINE GAIN COMES FROM THE ARITHMETIC RESTRICTION, which is
+            p-SPECIFIC, i.e. SPLIT-type information injected into the LP as a support
+            restriction.  AND THE EXACTNESS IS CONCENTRATED AWAY FROM THE PRIZE, measured:
+            exact at 0 OF 13 cells with w/m <= 0.25, 7 of 23 with 0.25 < w/m <= 0.5, and 11 of 14
+            with w/m > 0.5, with median slack 8.2 / 5.0 / 1.0 across the three buckets.  THE
+            PRIZE SITS AT w/m = 4096/520192 = 1/127 = 0.00787, while the SMALLEST w/m among the
+            fifty tested cells is 1/8 -- SIXTEEN TIMES FURTHER OUT, inside the bucket where the
+            chain is exact at ZERO of thirteen.  So the instrument is exact precisely in the
+            corner the prize is not in, which is the same shape the session's own extremal
+            family reports ("k = 1, rate -> 0, the opposite corner from the prize")
+   I2      AND R99's LASSERRE KILLS ARE NOT CONTRADICTED, BECAUSE IT IS A DIFFERENT LP.  The
+   [CONF]   corpus already banked P2.TENSOR.CLOSED.EXTREME.RAY: Lasserre dead in both readings,
+            with the surviving payoff "THE CRYSTAL NAMED AS THE DELSARTE LP'S EXTREME RAY".  But
+            THAT is the character/Gram LP on the configuration space at the extremal simplex;
+            THIS is the Delsarte LP in the JOHNSON SCHEME J(n,m) on the distance distribution of
+            the fibre.  DIFFERENT LPs, DIFFERENT VARIABLES, NO COLLISION -- and the pair is
+            complementary rather than duplicative.  P2's live Lean target (spread_moment_ge) is
+            untouched
+   I3      FPRAS INVERSION CHECK (R124): NO RISK OF THAT KIND, AND THE REASON IS TYPE-LEVEL.
+   [CONF]   R124's inversion is specific to MIXING/CONCENTRATION arguments -- rapid mixing would
+            assert concentration and harith is CONDENSATION, so a proof there would DISPROVE it.
+            An LP dual certificate asserts NO distributional property whatever: it is a witness
+            for an upper bound on the maximum, which is the direction harith needs.  CERTIFICATE
+            METHODS CARRY NO INVERSION RISK.  What they carry instead is the wall in I: a
+            certificate built only from totals is blind, and this one buys its sight from the
+            arithmetic
+   J       R111's WALL IS ALSO NOT EVADED, AND THE ARITHMETIC BUYS DIFFERENT of them THAN THE
+   [SIZE]   HEADLINE SUGGESTS.  R111 banked that every symmetry compressor totals TENS OF BITS
+            against a deficit of ~10^6 orders of magnitude, i.e. quotient-by-symmetry is THE
+            WRONG TYPE of compressor.  The dilation closure is exactly a symmetry compressor (G3's
+            dilation group of order n), and it lands where R111 predicts: EXACT at large w and
+            USELESS at small w by up to 2,490,496x.  The 141x and 110x cumulative gains are
+            constant-factor improvements to an EXPONENTIAL bound at n <= 32, which is what the
+            session says.  NOT A QUANTITATIVE POSITIVE ON harith, and the session never claims
+            one -- BIT-GAIN ZERO is stated in its own headline and is correct
+   VERDICT THE INTEGRATION CALL, STATED PLAINLY.  THIS IS NOT THE FIRST QUANTITATIVE POSITIVE IN
+   [RANK]   FIFTY ROUNDS AND IT SHOULD NOT BE INTEGRATED AS ONE.  It IS the corpus's first
+            CERTIFIED improvement to its own best proved bound on Lambda_max, which had not
+            happened before and is worth having; it is sound; and its opening identification --
+            our packing bound is a Johnson bound, so a whole developed family applies -- is a
+            real structural gain that outlives the numbers.  But it improves an exponential
+            bound by constant-to-small factors at n <= 32, in the corner opposite the prize, with
+            every genuine gain bought from p-specific arithmetic that does not generalise, and
+            the one uniform-in-p member of the chain LOSES AT 0/50 CELLS.  Integrate as a
+            BOUND-LEDGER upgrade with the corrected count of 28, not as a route
+   NOTES   THE THREE ARRIVING NOTES, TRIAGED BRIEFLY AS INSTRUCTED, ALL UNADJUDICATED AND ALL
+   [TRIAGE] CORRECTLY SELF-TAGGED.  (i) notes/physics_positioning_sweep.md -- a PRIOR-ART sweep
+            whose own headline is that the claim rated highest turned out to be published in 2014;
+            it carries "a citation is not an audit (R108)" itself and marks everything LOCATED
+            rather than verified.  Correct discipline; the co-isometry positioning bears on
+            R128's B1, which builder #197 has since banked IN FULL, so any future round must
+            check the positioning against that claim rather than against B1's older partial form.
+            (ii) notes/signal_crystal_reality_and_qm_utility.md -- a 1232-line working brainstorm,
+            self-marked "not a ledger claim", vision-level; NOT adjudicable as written and must
+            not be cited as if banked.  (iii) notes/two_axis_theory.md -- self-marked "PROPOSAL,
+            unadjudicated", resting on FOLD.IS.CLASSICAL.INDIVISIBILITY.IS.METAPLECTIC (DERIV);
+            it proposes taking a banked SPLIT as a founding AXIOM, which is a legitimate move to
+            register but is a re-axiomatization and therefore collides with
+            AXIOM.SET.CONSISTENT.NOT.MINIMAL if ever banked.  ALL THREE: no action, no
+            contradiction with banked material, and none is quarantined
+   HYGIENE ONE PROCESS OBSERVATION, RELAYED NOT ENFORCED: commit c3d4df8 carries a MODEL-ID
+   [FLAG]   STRING in its trailer.  Commit messages are immutable and no attempt is made to
+            rewrite history; the FILES are clean of any model-ID introduced by this session
+            (checked across Proxigap/, corpus/, notes/, experiments/).  Flagged for the
+            orchestrator only
+   BIT-GAIN      0.0000
+```
+
+### AUDIT-199.1 The finding, and its fences
+
+**The chain is sound, and the audit says so from independent code.** Every step was re-derived
+rather than read: the agreement lemma's consequence (`|M \ M'| ≥ w+1`, so the fibre is a binary
+constant-weight code of length `n`, weight `m`, minimum distance `2(w+1)`), the identity between
+the corpus's packing bound and the constant-weight Johnson bound (checked as formulas *and*
+numerically at every cell, zero mismatches), the Johnson-scheme eigenvalue machinery (verified by
+the exact orthogonality relation `Σ_k P_i(k)Q_k(j) = |X|δ_{ij}` at five schemes), weak duality
+(re-derived in three lines), and then all **98 dual certificates re-produced with the auditor's own
+solver and exact verification** — `98/98` succeed and every floor agrees with the committed value.
+There are **no soundness violations anywhere**: `certified ≥ truth` at `98/98`, `arith ≥ truth` at
+`50/50`, and the `141×`, median `4.00`, `22` strict improvements and **exact at `18/50` against `6`
+for plain Delsarte** all reproduce exactly. The achievability criterion behind the arithmetic
+restriction is correct in both directions, and its conservative-inclusion policy is the right way
+round. One auditor error is recorded rather than hidden: the first pass of the orthogonality check
+returned FALSE at every cell, and the fault was the auditor's index convention.
+
+**The audit's own product is a third correction to the same error the session had already caught
+twice.** Their rule is right — *a bound comparison is only honest against the best FREE version of
+the incumbent* — and they applied it twice, `52 → 38` for complementation and `57 → 35` for free
+integrality. But the `pack` field they floor is `min(direct, complement)` at only **91 of 98
+cells**. At seven cells — `(8,5,3)`, `(8,6,2)`, `(8,7,1)`, `(16,12,4)`, `(16,13,3)`, `(16,14,2)`,
+`(16,15,1)` — it carries the *direct* bound while the complement bound is `1`, because there the
+complementary weight `n−m` is below the minimum distance, so **no two distinct codewords exist and
+`A(n,2d,m) = 1` with no LP at all**. The certified value at each is exactly `1`. Recomputed against
+`floor(min(Johnson(n,m,w), Johnson(n,n−m,w)))`, the honest figure is **28 genuine wins of 98**.
+
+**The retraction is complete where it is checked and incomplete where it is not.** At claim level it
+is exemplary: REFUTED with a full `why_closed`, the non-circular replacement stated and honestly
+scored (valid, uniform in `p`, loses at `0/50`), and **zero inbound edges**. At artifact level the
+withdrawn numbers survive — in the JSON's `recursion` and `best` fields, in two committed output
+files where `1457` and `841` appear as "BEST" and as "max_z bound", and, the one that matters,
+**inside the live dilation-closure THM**, whose item (4) compares against *"the LP-plus-recursion
+chain (107893 and 1457)"* — both withdrawn. `dilation_closure_bound.py` reads that JSON at runtime,
+so the contamination is live rather than historical. Quarantined at
+`experiments/RETRACTED_circular_recursion.md` with the dilation claim's fence amended to point at
+it. **The dilation bound itself is unaffected** — it is computed from the arithmetic `allowed` set
+plus an exhaustive enumeration with its own assertion — so this is a citation repair, not a result
+withdrawal. The lesson has a second half worth banking: *retracting a claim does not retract the
+files, or the ledger prose, that quote it.*
+
+**And on the question the orchestrator flagged as decisive — does the live technique evade the walls
+— the answer is no, and the measurement is clean.** Plain Delsarte takes `(n, m, w)` and nothing
+else: **no prime, no arithmetic**. That is TOTAL-type in the R97/R98/R125 sense exactly — provable
+and blind — and it behaves like one, missing the truth by `36×` at `(32,8,1)` and `539×` at
+`(32,8,2)`. Every genuine gain comes from the **arithmetic restriction**, which is `p`-specific,
+i.e. SPLIT-type information smuggled into the LP as a support restriction. And the exactness is
+concentrated away from the prize: **`0 of 13` cells with `w/m ≤ 0.25`**, `7 of 23` with
+`0.25 < w/m ≤ 0.5`, `11 of 14` with `w/m > 0.5`, median slack `8.2 / 5.0 / 1.0`. **The prize sits at
+`w/m = 4096/520192 = 1/127`**, while the smallest `w/m` among the fifty tested cells is `1/8` —
+sixteen times further out, inside the bucket where the chain is exact at zero of thirteen. R99's
+Lasserre kills are not contradicted, because P2's Delsarte is the *character/Gram* LP at the
+extremal simplex while this is the *Johnson-scheme* LP on the fibre's distance distribution:
+different LPs, no collision, and complementary rather than duplicative. R124's FPRAS inversion does
+not apply either, and the reason is type-level — that inversion is specific to mixing/concentration
+arguments, and **a dual certificate asserts no distributional property at all**, only an upper bound
+on the maximum, which is the direction `harith` needs. R111's wall is likewise instantiated rather
+than evaded: the dilation closure *is* a symmetry compressor, and it lands exactly where R111
+predicts, exact at large `w` and useless at small `w` by up to `2,490,496×`.
+
+**The integration call, stated plainly.** This is **not** the first quantitative positive in fifty
+rounds and should not be integrated as one. It *is* the corpus's first **certified** improvement to
+its own best proved bound on `Λ_max`, which had not happened before; it is sound; and its opening
+identification — our packing bound is a **Johnson** bound, so a developed family applies — is a
+structural gain that outlives the numbers. But it improves an exponential bound by
+constant-to-small factors at `n ≤ 32`, in the corner opposite the prize, with every genuine gain
+bought from `p`-specific arithmetic that does not generalise, and the one uniform-in-`p` member of
+the chain loses at `0/50` cells. **Integrate as a bound-ledger upgrade with the corrected count of
+28, not as a route.** The session's own `BIT-GAIN ON harith: ZERO` is correct and should travel with
+every quotation.
+
+**The three arriving notes are triaged and none is quarantined.** `physics_positioning_sweep.md` is
+a prior-art sweep with correct discipline (it carries R108's *a citation is not an audit* itself,
+and marks everything located rather than verified); its co-isometry positioning bears on R128's B1,
+which builder `#197` has since banked in full, so any future round must check it against that claim
+rather than B1's older partial form. `signal_crystal_reality_and_qm_utility.md` is a 1232-line
+working brainstorm, self-marked *not a ledger claim*, and is not adjudicable as written.
+`two_axis_theory.md` is self-marked *PROPOSAL, unadjudicated*; it proposes taking a banked split as a
+**founding axiom**, which is a re-axiomatization and would collide with
+`AXIOM.SET.CONSISTENT.NOT.MINIMAL` if ever banked. No action on any of the three.
+
+### AUDIT-199.2 What changed
+
+```text
+   CONFIRMED     THE WHOLE BOUND CHAIN, FROM INDEPENDENT CODE.  Johnson = packing (formulas and
+   [SOUND]       numerics, zero mismatches); Q-matrix exact by Delsarte orthogonality at five
+                 schemes; weak duality re-derived; 98/98 dual certificates re-produced with
+                 floors agreeing at 98/98; ZERO soundness violations (98/98 and 50/50); the
+                 141x, median 4.00, 22 improvements and exact-18/50-against-6 all reproduce
+   CONFIRMED     THE ARITHMETIC ACHIEVABILITY CRITERION, both directions, with the conservative
+   [THM]         inclusion policy the right way round and used at exactly one flagged cell
+   CORRECTED     THE WIN COUNT IS 28, NOT 35.  The `pack` field is min(direct, complement) at
+   [EXACT]       only 91/98 cells; at seven cells the complement bound is 1 (weight n-m below
+                 the minimum distance) and the certified value is also 1, so those are not wins.
+                 A THIRD instance of the session's own error #4, applied one level deeper
+   QUARANTINED   THE CIRCULAR RECURSION'S ARTIFACT-LEVEL RESIDUE.  Claim level is clean (REFUTED,
+   [ARTIFACT]    full why_closed, zero inbound edges); artifact level is not -- the withdrawn
+                 107893 / 1457 / 841 survive in the JSON, in two _out.txt files, and INSIDE THE
+                 LIVE DILATION THM's item (4).  Filed at experiments/RETRACTED_circular_
+                 recursion.md; the dilation claim's fence amended to point at it.  THE DILATION
+                 BOUND ITSELF IS UNAFFECTED -- a citation repair, not a withdrawal
+   CONFIRMED     THE OTHER FOUR ERRORS: correctly diagnosed and correctly fixed.  The
+                 matching-prime assertions are present in the code; the min(max_z, condensate)
+                 conflation is guarded and fenced; the telescoping statistic verifiably has zero
+                 shape content (prod of ratios = endpoints only)
+   TRIAGE        THE TECHNIQUE INSTANTIATES THE TOTALS/SPLIT DIAGNOSTIC, IT DOES NOT EVADE IT.
+   [EXACT]       Plain Delsarte is BLIND TO p -- a pure TOTAL -- and is loose by 36x and 539x in
+                 the working column; every gain is bought from the p-specific ARITHMETIC, i.e.
+                 SPLIT-type input.  Exact at 0/13 for w/m <= 0.25, 7/23 for 0.25-0.5, 11/14 for
+                 > 0.5.  THE PRIZE IS AT w/m = 1/127, sixteen times further out than the
+                 smallest tested cell, inside the 0-of-13 bucket
+   CONFIRMED     NO COLLISION WITH R99/P2 (different LP: character/Gram at the extremal simplex
+                 vs Johnson-scheme on the fibre's distance distribution).  NO R124 INVERSION RISK
+                 (a certificate asserts no distributional property).  R111's wall INSTANTIATED --
+                 the dilation closure IS a symmetry compressor and behaves exactly as R111 says
+   RANKED        INTEGRATE AS A BOUND-LEDGER UPGRADE WITH THE CORRECTED COUNT, NOT AS A ROUTE.
+   [CALL]        First CERTIFIED improvement to the corpus's own best proved bound -- real and
+                 new -- but a constant-factor improvement to an exponential bound at n <= 32, in
+                 the corner opposite the prize, with the uniform-in-p member losing at 0/50.
+                 BIT-GAIN ZERO, as the session itself states
+   NOTES         THREE ARRIVING NOTES TRIAGED, all correctly self-tagged, none quarantined, none
+                 contradicting banked material.  two_axis_theory.md would collide with
+                 AXIOM.SET.CONSISTENT.NOT.MINIMAL if ever banked as a re-axiomatization
+   HYGIENE       One model-ID string in a commit trailer (c3d4df8).  History not rewritten; the
+   [FLAG]        FILES are clean of any model-ID introduced by that session.  Relayed only
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The parallel session's bound chain **survives an independent
+re-derivation in full** — the fibre really is a constant-weight code, the corpus's packing bound
+really is its Johnson bound, the Johnson-scheme machinery passes exact orthogonality, weak duality
+is valid, all **98/98** dual certificates reproduce with floors agreeing everywhere, and there are
+**zero soundness violations** across `98` plain and `50` arithmetic-restricted cells — so the
+theorem claims stand and the opening identification is a genuine structural gain. What the audit
+adds is three corrections: the honest win count is **28, not 35** (the `pack` field omits
+complementation at seven cells where the complement bound is `1` with no LP needed — a third
+instance of the session's own error #4), the retraction of the circular recursion is **complete at
+claim level and incomplete at artifact level** (withdrawn numbers `107893 / 1457 / 841` survive in
+two output files, in a JSON read at runtime, and inside a *live* THM's prose — now quarantined), and
+the technique **instantiates rather than evades the walls**: plain Delsarte is blind to `p` and
+therefore a pure TOTAL, every gain is bought from `p`-specific arithmetic, and exactness runs
+`0/13 → 7/23 → 11/14` across the `w/m` buckets while **the prize sits at `w/m = 1/127`, sixteen
+times further into the corner where the chain is exact at zero of thirteen.**
+
+---
