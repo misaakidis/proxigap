@@ -101,6 +101,49 @@ brainstorm's two products:
   being Chaitin-TYPED (uncomputability) — the row exists to prevent
   the conflation.
 
+## Addendum (user, mid-round): compute the Friedmann decomposition
+## for the infinite code crystal
+
+The Friedmann budget H²/H₀² = Ω_R·a⁻⁴ + Ω_M·a⁻³ + Ω_k·a⁻² + Ω_Λ
+distinguishes components by their SCALING with the scale factor. The
+crystal's expansion history is banked and exact: a(k) = 2^k, H = ln 2
+per step, CONSTANT — zero drift at every epoch (R153; the geometric
+layer ladder measured, R142d). A constant H forces the decomposition
+uniquely:
+
+    **Ω_Λ = 1;  Ω_R = Ω_M = Ω_k = 0  — exactly, at every epoch.**
+
+The infinite code crystal is a PURE-Λ (de Sitter) universe: no
+radiation term (nothing dilutes as a⁻⁴), no matter term (nothing
+dilutes as a⁻³ — the conserved total does not thin into the new
+layers; each level's content is fresh surface data, R154's
+no-assembly result), no curvature term (the rendered spatial
+geometry is flat; in-model the three-curvatures row R160 says the
+substrate has no curvature number to contribute). MANDATORY FENCE
+(R162's earned row, quoted): **Ω_total = 1 here is a fit-or-tautology,
+never evidence** — the decomposition is exact BY CONSTRUCTION of the
+self-similar tower, and its value is the CONTRAST, not a match.
+
+The contrast with the measured universe (Planck: 69.1% Λ, 25.9% dark
+matter, 4.9% baryonic) is the computation's actual content: the
+crystal SEPARATES two budgets that ΛCDM mixes —
+- the EXPANSION budget: 100% Λ-like (self-similarity — the doubling
+  needs no fuel and never decelerates);
+- the CONTENT/VISIBILITY budget: the dark fraction 2^k/n (R162's
+  banked monotone), rising from ~0 to exactly 1 at the terminus —
+  matter appears in THIS budget (as weight, the conserved total),
+  not in the expansion budget.
+In ΛCDM, matter density decelerates expansion (Ω_M enters H²); in
+the crystal it cannot — the arrow's rate is structural. A
+crystal-universe reading therefore requires: expansion history
+EXACTLY de Sitter (the banked w = −1 falsifiable shape, R153/R154)
+AND a content budget whose dark share grows with age (R162). The
+Planck 69/26/5 numbers live at one epoch of the second budget and do
+not decompose the first — the two budgets' conflation is, in the
+crystal reading, why dark energy and dark matter look like two
+mysteries instead of one structure and one filter. Dictionary
+throughout; A0 untouched.
+
 ## For R163 (after R162)
 
 (a) Bank the constants-inventory line (counts/exchange rates vs
