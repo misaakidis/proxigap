@@ -1,0 +1,130 @@
+==============================================================================
+A. THE ANCHORS
+==============================================================================
+    [PRESENT] R142 -- the fold is the model's own decoherence channel: "IT IS THE MODEL'S OWN DECOHERENCE CHANNEL"
+    [PRESENT] R142 -- the erasure is Landauer-priced: "erased bits 0, 2, 4 exactly"
+    [PRESENT] R138.1 -- the tower bottom: "THE TOWER BOTTOM IS THE WEIGHT, EXACTLY"
+    [PRESENT] R148 -- the singularity naming, as landed: "THE SINGULARITY IS A TOTAL-TYPE OBJECT"
+    [PRESENT] R148 -- type degeneration, not divergence: "THE OBJECT STOPS BEING OF THE KIND THAT COULD HAVE STRUCTURE"
+    [PRESENT] R144 -- retrodiction fidelity: "recovery fidelity 2^{-(B-k)}"
+    [PRESENT] R152 -- genesis branching, counted: "THE BRANCHING IS EXACTLY 2^B"
+    [PRESENT] R122 -- one configuration, conditional descriptions: "sharing the band data an observer can afford"
+  ALL ANCHORS PRESENT: True
+
+==============================================================================
+B. THE CONSERVATION LAW -- THE TWO LEGS ARE ONE IDENTITY
+==============================================================================
+  DEFINITIONS, both in bits and both computable from the tower alone.
+  At depth k, an observer who has fallen k steps holds the level-k
+  object and nothing else.  So:
+      ACCESSIBLE(k) := log2 (number of DISTINCT level-k objects)
+      LEDGER(k)     := log2 C(n,t) - ACCESSIBLE(k)
+  ACCESSIBLE is what the surviving description can still distinguish;
+  LEDGER is what the fall has erased.  THE CLAIM TO TEST IS THAT THEIR
+  SUM IS CONSTANT, i.e. that 'accessible shrinks' and 'ledger grows'
+  are the SAME statement rather than two.
+    n=  8 t= 4: level counts [70, 19, 5, 1]
+              accessible [6.129, 4.248, 2.322, 0.0]
+              ledger     [0.0, 1.881, 3.807, 6.129]
+              sum constant at log2 C(n,t) = 6.1293: True; accessible monotone down: True; ledger monotone up: True
+    n= 16 t= 4: level counts [1820, 266, 35, 5, 1]
+              accessible [10.83, 8.055, 5.129, 2.322, 0.0]
+              ledger     [0.0, 2.774, 5.7, 8.508, 10.83]
+              sum constant at log2 C(n,t) = 10.8297: True; accessible monotone down: True; ledger monotone up: True
+    n= 16 t= 8: level counts [12870, 1107, 85, 9, 1]
+              accessible [13.652, 10.112, 6.409, 3.17, 0.0]
+              ledger     [0.0, 3.539, 7.242, 10.482, 13.652]
+              sum constant at log2 C(n,t) = 13.6517: True; accessible monotone down: True; ledger monotone up: True
+    n= 12 t= 6: level counts [924, 141, 19, 5]
+              accessible [9.852, 7.14, 4.248, 2.322]
+              ledger     [0.0, 2.712, 5.604, 7.53]
+              sum constant at log2 C(n,t) = 9.8517: True; accessible monotone down: True; ledger monotone up: True
+  SO THE RESOLUTION IS A CONSERVATION LAW: ACCESSIBLE + LEDGER IS
+  CONSTANT AT EVERY DEPTH, EQUAL TO log2 C(n,t).  The fall does not
+  create or destroy information; IT MOVES THE PARTITION.  'We fall
+  toward the singularity' and 'entropy increases' are therefore not two
+  facts to reconcile -- they are one identity read on its two sides,
+  and the user's apparent paradox dissolves at the definition rather
+  than at any mechanism.
+
+==============================================================================
+C. CRUNCH = HEAT DEATH -- READ OFF THE SAME TABLE
+==============================================================================
+  THE ENDPOINT ROW IS THE WHOLE CLAIM.  At the bottom the level count
+  is 1, so ACCESSIBLE = 0 and LEDGER = log2 C(n,t), THE MAXIMUM.  A
+  state with zero accessible structure and maximal erased ledger is
+  BOTH descriptions at once: the CRUNCH (the terminal object, R138.1's
+  number and R148's type degeneration) and the HEAT DEATH (maximal
+  entropy, nothing left to distinguish).  MEASURED, endpoint by cell:
+    n=  8 t= 4: terminal objects = 1 (value [(4,)]); accessible = 0.0 bits; ledger = 6.1293 bits = log2 C(n,t) = maximum
+    n= 16 t= 4: terminal objects = 1 (value [(4,)]); accessible = 0.0 bits; ledger = 10.8297 bits = log2 C(n,t) = maximum
+    n= 16 t= 8: terminal objects = 1 (value [(8,)]); accessible = 0.0 bits; ledger = 13.6517 bits = log2 C(n,t) = maximum
+    n= 12 t= 6: terminal objects = 5 (value [(2,), (3,), (4,), (5,), (6,)]); accessible = 2.3 bits; ledger = 9.8517 bits = log2 C(n,t) = maximum
+  AND THE (12,6) ROW IS A SCOPE CONDITION, NOT NOISE -- IT IS WHY THE
+  CLAIM CARRIES A HYPOTHESIS.  At n = 12 the tower runs 12 -> 6 -> 3 and
+  STOPS: Z/3 has no half-shift, so the fall terminates on FIVE objects
+  with 2.3 bits still accessible.  THE FULLY-ERASED ENDPOINT REQUIRES
+  n A POWER OF TWO, which every admissible instance is (n = 2^v by the
+  type) -- so the identity holds AT THE PRIZE and at every cell the
+  corpus cares about, but it is a THEOREM WITH A HYPOTHESIS rather than
+  a universal one, and the hypothesis is exactly 2-power n.  THE
+  CONSERVATION LAW OF ITEM B IS UNAFFECTED: it holds at (12,6) too --
+  only the ENDPOINT changes.
+  SO THE TWO SUPPOSEDLY OPPOSITE COSMOLOGICAL FATES ARE ONE EVENT
+  IN-MODEL: THE SINGULARITY IS THE FULLY-ERASED STATE.  And the
+  intuition the brief flags is correctly diagnosed -- 'a crunch should
+  decrease entropy' imports gravitational collapse INTO ORDER, whereas
+  in-model THE FALL IS THE COARSE-GRAINING.  DICTIONARY LANGUAGE: no
+  claim is made about any physical universe's fate.
+
+==============================================================================
+D. THE TIME SIGNATURE -- DETERMINED FUTURE, AMBIGUOUS PAST
+==============================================================================
+  THE THREE INGREDIENTS, EACH BANKED AND EACH RE-MEASURED HERE.
+  (i) FORWARD IS A FUNCTION: the fold is deterministic, so the next
+      state is fixed with branching 1.  (ii) BACKWARD BRANCHES: the
+      number of preimages is 2^B per step (R152).  (iii) RETRODICTION
+      IS LOSSY AT EXACTLY 2^{-B} (R144).  THE AGGREGATE FORM, which is
+      what the ledger table already contains:
+    n=  8 t= 4: forward branching per step [1, 1, 1]; aggregate backward branching [3.684, 3.8, 5.0]; ledger increment (bits) [1.881, 1.926, 2.322]
+    n= 16 t= 8: forward branching per step [1, 1, 1, 1]; aggregate backward branching [11.626, 13.024, 9.444, 9.0]; ledger increment (bits) [3.539, 3.703, 3.239, 3.17]
+      THE BACKWARD BRANCHING AND THE LEDGER INCREMENT ARE THE SAME
+      NUMBER BY CONSTRUCTION -- log2 of one is the other -- so THE
+      AMBIGUITY OF THE PAST IS EXACTLY THE ENTROPY PRODUCED.  That is
+      the sharp form of the signature, and it is a restatement of the
+      conservation law in item B rather than a new fact.
+
+  D2. THE TWO MANDATED CAVEATS, BOTH IN THE CLAIM.  (1) IT INVERTS THE
+      FOLK PICTURE, and saying so is the point: the everyday intuition
+      is an OPEN future and a FIXED past, while the crystal has a
+      DETERMINED future and an AMBIGUOUS past.  (2) AND THE INVERSION
+      MUST BE READ THROUGH R122's ONE-CONFIGURATION FRAME: there is ONE
+      universal configuration with conditional descriptions, so
+      'future' here is DESCENT DEPTH -- how far the description has
+      been coarsened -- and NOT a space of branching possibilities.
+      Nothing here says the future is metaphysically fixed; it says the
+      MAP is a function and its inverse is not.  BOTH CAVEATS TRAVEL
+      WITH THE CLAIM.
+
+==============================================================================
+E. THE FALL FILM -- CITED DESCRIPTIVELY, AND ITS CLOSED FORM CHECKED
+==============================================================================
+  The instrument is not this round's product and is cited descriptively
+  only; what IS checked is that its headline closed form holds in the
+  committed data, since the brief leans on it:
+       babybear/fri: 14 frames; m 65536 -> 8; scales 16 -> 3; erased_cells = n - m at every frame: True; ledger monotone: True
+     goldilocks/fri: 14 frames; m 65536 -> 8; scales 16 -> 3; erased_cells = n - m at every frame: True; ledger monotone: True
+  SO THE FILM'S LEDGER IS THE SAME MONOTONE OBJECT ITEM B COMPUTES FROM
+  THE TOWER, ARRIVED AT INDEPENDENTLY: erased = n - m exactly, rising
+  from 0 to n while the accessible sky loses one scale per frame.  THE
+  FILM IS SUPPORT, NOT WARRANT -- the claim rests on item B, which is
+  computed from the banked fold and not from any instrument.
+
+  FENCES RESTATED.  'PERCEIVE' MEANS 'AN OBSERVER'S ACCESSIBLE
+  DESCRIPTION EVOLVES AS' -- NO CONSCIOUSNESS CLAIM IS MADE OR NEEDED,
+  and item B's accessible/ledger split is the entire content of the
+  word.  COSMOLOGICAL-FATE LANGUAGE IS DICTIONARY: 'crunch' and 'heat
+  death' name in-model objects (the terminal object; maximal ledger)
+  and say nothing about any physical universe.  A0 IS UNTOUCHED.
+  COUNTING LAW: every phrasing here re-describes banked objects and
+  supplies no new constraint on harith -- LENSES, BIT-GAIN 0.
