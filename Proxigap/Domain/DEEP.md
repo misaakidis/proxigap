@@ -8450,3 +8450,22 @@ state the extension frontier precisely and file it beside R124's
 layer. (d) FENCES: no sacred-geometry numerology — the face/vertex
 counts (4, 6, 8, 12, 20) receive NO mapping; the φ-split of p* is a
 verified curiosity, not a cosmological claim (A0 untouched, R53/R54).
+
+---
+
+## CORRECTION (2026-08-03, from ROUTES §R140): the factor 2 in Q
+
+R140 caught and corrected a factor-2 error propagating from THE
+CRYSTAL'S TEMPERATURE section above: R107's strain formula is
+HALF-RANGE, so the energy is **Q = (n/2)·B, not nB**, decided
+exhaustively against the alternative Q = Σ_{m odd}|ĉ(m)|² (n=8: 0
+failures vs 240; n=16 prime stride: 0 vs 260). Only the B-to-energy
+conversion moves: the temperature scale halves,
+**T(B) = (n/2)/ln((n/2−B)/B)**. Unaffected and standing: Ω(B), dS/dB,
+the 0.49999555 ratio, the T = 0 crystal headline, the Landauer
+addendum's qualitative content, R132's vacuum results (checked
+in-round). Every appearance of "Q = nB" or "T(B) = n/ln(...)" in the
+sections above and in pre-R140 ROUTES/PREDICTIONS entries should be
+read with this correction; per append-only discipline the originals
+stand with the error visible. Authority: ROUTES §R140's correction
+block + the amended claim note.

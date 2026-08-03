@@ -142,3 +142,7 @@ bases, three graphs and a scheme, an exact integral calculus, a
 one-parameter thermodynamics with two vacua, a zero-error channel, a
 provable critical line, and a physics dictionary whose strongest
 entries are its honest absences.**
+
+CORRECTION (2026-08-03, ROUTES §R140): the thermodynamics row's
+temperature formula is half-scale — Q = (n/2)B, T(B) =
+(n/2)/ln((n/2−B)/B). T = 0 crystal, Ω(B), two-vacua all stand.
