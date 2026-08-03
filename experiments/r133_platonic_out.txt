@@ -1,0 +1,148 @@
+==============================================================================
+(1) THE ONE-LINERS, RE-VERIFIED
+==============================================================================
+  ord_5(2) = 4; 408 mod 4 = 0; 2^408 mod 5 = 1
+  p* mod 5  = 4  (== 4 == -1 mod 5)
+  p* mod 8  = 1
+  p* mod 12 = 1
+  p* mod 4  = 1   (so quadratic reciprocity is the easy case)
+  Euler criterion: 2^((p*-1)/2) mod p* = 1 -> QR
+  Euler criterion: 3^((p*-1)/2) mod p* = 1 -> QR
+  Euler criterion: 5^((p*-1)/2) mod p* = 1 -> QR
+  sqrt(5) in F_p*: found, and (sqrt5)^2 == 5 mod p* -> True
+  phi = (1+sqrt5)/2 in F_p*: phi^2 - phi - 1 == 0 mod p* -> True
+  sqrt(2) in F_p*: (sqrt2)^2 == 2 -> True
+  sqrt(3) in F_p*: (sqrt3)^2 == 3 -> True
+
+  zeta_8 => i and sqrt2 AT EVERY ADMISSIBLE PLACE (v >= 3), checked:
+    p =     17: zeta_8 =      9, zeta_8^2 squares to     16 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =     41: zeta_8 =     38, zeta_8^2 squares to     40 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =     97: zeta_8 =     64, zeta_8^2 squares to     96 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =    193: zeta_8 =     43, zeta_8^2 squares to    192 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =    257: zeta_8 =     64, zeta_8^2 squares to    256 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =    641: zeta_8 =    318, zeta_8^2 squares to    640 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =  12289: zeta_8 =   8246, zeta_8^2 squares to  12288 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+    p =  65537: zeta_8 =   4096, zeta_8^2 squares to  65536 (== p-1 == -1: True), (zeta_8 + zeta_8^-1)^2 = 2 (== 2: True)
+
+==============================================================================
+(2) THE PROVENANCE TRICHOTOMY ON ONE OBJECT -- PLATONIC METRIC DATA
+==============================================================================
+  CLASS 1 (finite place, Galois-fixed -- integers and rationals):
+    tetrahedron   {p,q}={3,3}  V,E,F =  4, 6, 4  chi = 2  1/p+1/q = 0.666667 > 1/2 (True)
+    cube          {p,q}={4,3}  V,E,F =  8,12, 6  chi = 2  1/p+1/q = 0.583333 > 1/2 (True)
+    octahedron    {p,q}={3,4}  V,E,F =  6,12, 8  chi = 2  1/p+1/q = 0.583333 > 1/2 (True)
+    dodecahedron  {p,q}={5,3}  V,E,F = 20,30,12  chi = 2  1/p+1/q = 0.533333 > 1/2 (True)
+    icosahedron   {p,q}={3,5}  V,E,F = 12,30,20  chi = 2  1/p+1/q = 0.533333 > 1/2 (True)
+    -- and the classification's EULER route is entirely class 1:
+       pF = 2E = qV with V - E + F = 2 gives 1/p + 1/q = 1/2 + 1/E,
+       a RATIONAL identity; > 1/2 forces E finite.  Exactly five:
+       enumerated {p,q} with 1/p+1/q > 1/2, p,q >= 3: [(3, 3), (3, 4), (3, 5), (4, 3), (5, 3)]
+       equality case 1/p + 1/q = 1/2 (the Euclidean tilings): [(3, 6), (4, 4), (6, 3)]
+
+  CLASS 2 (substrate cyclotomy at split places -- algebraic radicals):
+    tetrahedron   volume(a=1) =   0.11785113   radicand: sqrt2
+    cube          volume(a=1) =   1.00000000   radicand: none (rational)
+    octahedron    volume(a=1) =   0.47140452   radicand: sqrt2
+    dodecahedron  volume(a=1) =   7.66311896   radicand: sqrt5 (phi)
+    icosahedron   volume(a=1) =   2.18169499   radicand: sqrt5 (phi)
+    sqrt2 lives INSIDE the fold tower (zeta_8, every admissible v >= 3);
+    sqrt5/phi needs p = +-1 mod 5 (density 1/2); sqrt3 needs p = +-1 mod 12.
+
+  CLASS 3 (produced only as an ARCHIMEDEAN LIMIT -- and note that under
+  R130's repair the class is decided by PROVENANCE, so the algebraic
+  nature never has to be settled):
+    the circumscribed sphere's volume (4/3)pi R^3 and area 4 pi R^2;
+    the per-vertex defect and the face angle WHEN STATED IN RADIANS;
+    the DIHEDRAL ANGLES, for four of the five solids -- see the test below.
+
+  A DISCIPLINE NOTE THE CLASSIFICATION NEEDS: PROVENANCE IS ABOUT THE
+  OBJECT, NOT THE NOTATION.  cot(pi/5) LOOKS archimedean and IS cyclotomic
+  (a rational multiple of pi), hence class 2; arccos(1/3) is not.  The
+  decidable test: theta is cyclotomic iff 2 cos theta is an ALGEBRAIC
+  INTEGER (own-knowledge, flagged).  Applied to the dihedral angles:
+    tetrahedron   cos(dihedral) = 1/3         2cos = 2/3          algebraic integer: False  -> class 3
+    cube          cos(dihedral) = 0           2cos = 0            algebraic integer: True  -> class 2
+    octahedron    cos(dihedral) = -1/3        2cos = -2/3         algebraic integer: False  -> class 3
+    dodecahedron  cos(dihedral) = -1/sqrt5    2cos = -2/sqrt5     algebraic integer: False  -> class 3
+    icosahedron   cos(dihedral) = -sqrt5/3    2cos = -2 sqrt5/3   algebraic integer: False  -> class 3
+    EXACTLY ONE of the five (the cube, at 90 deg) has a CYCLOTOMIC
+    dihedral angle; the other four are class 3 by provenance, and their
+    transcendence never has to be decided -- which is R130's repair doing
+    real work on a case where algebraic type would not have settled it.
+
+  AND THE CLASSIFICATION HAS A CLASS-1 PROOF AND A CLASS-3 PROOF:
+    Euler route (pF = 2E = qV, V-E+F = 2, 1/p + 1/q = 1/2 + 1/E): CLASS 1,
+      rational throughout, available at every finite place.
+    Angle-defect route (a vertex needs >= 3 faces and a positive defect):
+      CLASS 3, since it quantifies over ANGLES -- and R91 banked that
+      Q_p has NO INNER PRODUCT and hence NO ANGLES.  SO THE ANGLE-DEFECT
+      PROOF IS NOT AVAILABLE AT THE FINITE PLACE AND THE EULER PROOF IS.
+    One theorem, two proofs, provenance-INEQUIVALENT -- which is why the
+    items-1-and-4 merge is more than bookkeeping.
+
+==============================================================================
+(3) DESCARTES: 4 pi IN RADIANS, THE INTEGER chi = 2 IN TURNS
+==============================================================================
+    tetrahedron   V =  4, per-vertex defect = 3.14159265 rad, total = 12.56637061 = 4 pi (True); IN TURNS = 2
+    octahedron    V =  6, per-vertex defect = 2.09439510 rad, total = 12.56637061 = 4 pi (True); IN TURNS = 2
+    cube          V =  8, per-vertex defect = 1.57079633 rad, total = 12.56637061 = 4 pi (True); IN TURNS = 2
+    icosahedron   V = 12, per-vertex defect = 1.04719755 rad, total = 12.56637061 = 4 pi (True); IN TURNS = 2
+    dodecahedron  V = 20, per-vertex defect = 0.62831853 rad, total = 12.56637061 = 4 pi (True); IN TURNS = 2
+    TOTAL DEFECT IN TURNS IS THE INTEGER 2 = chi AT EVERY SOLID.
+    So the 2 pi is the RADIAN CONVENTION and nothing else -- exactly
+    R129's finding for e (T_nats/T_bits = ln 2; the crystal's base is 2).
+    Descartes' theorem is therefore CLASS 1 once the units are fixed.
+    And it is BLIND to which solid: a total, provable, shape-independent.
+
+==============================================================================
+(4) THE DUALITY INVOLUTION'S PARITY -- ONE MECHANISM, NOT A DISANALOGY
+==============================================================================
+  Platonic duality is an involution on a set of FIVE solids:
+    cube <-> octahedron, dodecahedron <-> icosahedron, tetra FIXED.
+    |set| = 5 is ODD, so an involution MUST have an odd number of
+    fixed points -- at least one.  The tetrahedron always exists.
+  R125's shell duality is the involution j <-> v - j on {0,...,v}:
+    v = 3: |{0..v}| = 4 (even), fixed points = []  -> self-dual shell DOES NOT EXIST
+    v = 4: |{0..v}| = 5 (odd), fixed points = [2]  -> self-dual shell EXISTS
+    v = 5: |{0..v}| = 6 (even), fixed points = []  -> self-dual shell DOES NOT EXIST
+    v = 6: |{0..v}| = 7 (odd), fixed points = [3]  -> self-dual shell EXISTS
+    v = 7: |{0..v}| = 8 (even), fixed points = []  -> self-dual shell DOES NOT EXIST
+    v = 8: |{0..v}| = 9 (odd), fixed points = [4]  -> self-dual shell EXISTS
+  SAME MECHANISM: a fixed point exists iff v+1 is ODD iff v is EVEN,
+  which reproduces R125's MEASURED fence (v=3,5 none; v=4,6 one) as a
+  ONE-LINE PARITY PROOF.  At the prize v = 20 is even.  So the registered
+  'parity disanalogy' is not a disanalogy: both are the fixed-point
+  parity of an involution on a finite set.
+
+==============================================================================
+(5) SPLITTING DENSITIES OVER ADMISSIBLE PRIMES
+==============================================================================
+  sqrt(2) exists at  1491 / 1491 admissible primes (p = 1 mod 8, p < 60000) = 1.0000
+  sqrt(3) exists at   732 / 1491 admissible primes (p = 1 mod 8, p < 60000) = 0.4909
+  sqrt(5) exists at   723 / 1491 admissible primes (p = 1 mod 8, p < 60000) = 0.4849
+  sqrt2 is UNIVERSAL over admissible places (it is inside the 2-tower);
+  sqrt3 and sqrt5 both sit at density ~1/2, as Chebotarev demands.
+  AT THE UNIVERSE PRIME: sqrt2 yes, sqrt3 yes (p* = 1 mod 12), sqrt5 yes (p* = -1 mod 5).
+  => ALL FIVE SOLIDS' metric data embeds in F_{p*}.  VERIFIED CURIOSITY,
+     NOT COSMOLOGY (R53/R54; A0 untouched).
+
+==============================================================================
+(6) TRANSMUTATION ARITHMETIC AND THE TWO-TRIANGLE PARTITION
+==============================================================================
+  icosahedron faces = 20; 2*octahedron + 1*tetrahedron = 2*8 + 4 = 20; equal: True
+  Plato's constituent-triangle partition is 3 + 1 + 1, NOT 2 classes:
+    half-equilateral: tetra(fire), octa(air), icosa(water)
+    half-square:      cube(earth)
+    neither:          dodecahedron(the whole) -- omitted by the
+                      'two-triangle' framing
+
+==============================================================================
+(7) THE ADE PRECONDITION: G IS ABELIAN BY AXIOM
+==============================================================================
+  Proxigap/Domain/CodeCrystal.lean:87-93 --
+    variable (G : Type*) [AddCommGroup G] [Fintype G] (R : Type*) [CommRing R]
+    structure CodeCrystal where ...
+  So (G,R,H) as MACHINE-CHECKED restricts G to an ABELIAN group.
+  E-type (A_4, S_4, A_5) is nonabelian, hence OUTSIDE the axiomatization:
+  an EXTENSION FRONTIER, like R124's dynamics layer -- an addition, not
+  an import.  FLAG ONLY.
