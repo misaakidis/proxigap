@@ -35059,3 +35059,96 @@ never touches R127, with the precision that in-model infall is **universal and s
 exactly `v` for every configuration; and the acceleration test banks as a falsifiable *shape* only.
 
 ---
+
+## R154 (galaxies older than the big bang) — **the model has no assembly clock to violate**, and both halves of the premise fail measurably: the tower is **memoryless** (the deeper layer does not determine how much structure the next one carries — up to 5 distinct continuation counts share one deeper object) and the conserved total is **fixed at the bottom** while structure varies freely above it. "Older than the bang" **parses**: the bang belongs to the observer's reconstruction. Banked with R153's `w = −1` as the **falsifiable-shapes pair** (2026-08-03)
+
+*Adjudicates `notes/early_galaxies_and_wishlist.md` §1 ("For R154" is the spec), inheriting R152 and
+R153 AS LANDED. Verification in `experiments/r154_no_assembly_clock.py`, transcript in
+`experiments/r154_no_assembly_clock_out.txt`; all seven anchors checked mechanically, ALL PRESENT.
+**Fences verbatim: A0 untouched (R53/R54; R131's split); no claims about actual JWST measurements or any
+observation; "galaxy", "mass" and "epoch" are DICTIONARY words, and "mass at depth" is routed through
+R153's registered two-masses question rather than resolved; nothing feeds BIT-GAIN.***
+
+### R154.0 Verdicts
+
+```text
+   ITEM a  THE NO-ASSEMBLY-CLOCK CLAIM BANKS, AND ITS TWO HALVES ARE MEASURED RATHER THAN ASSERTED.
+   [THM]    THE PHYSICAL CONSTRAINT BEING DISSOLVED: hierarchical assembly bounds how much structure
+   [EXACT]  can exist by a given time BECAUSE structure is built from earlier structure.  IN-MODEL
+            THAT PREMISE FAILS TWICE.  (a1) THE TOWER IS MEMORYLESS: the number of continuations of
+            a layer is a function of the CURRENT object alone -- verified as 2^(sites of folded
+            value 1) at every image of (8,4), (16,4), (16,6), (16,8) -- and it is NOT a function of
+            the deeper object, since up to 3, 3, 4 and 5 DISTINCT continuation counts share a single
+            level-2 object at those cells.  SO THE EARLIER LAYER DOES NOT FIX HOW MUCH STRUCTURE THE
+            NEXT ONE CARRIES.  (a2) THE CONSERVED TOTAL IS FIXED AT THE BOTTOM AND THE STRUCTURE IS
+            NOT: every weight-t configuration has the SAME tower bottom -- distinct bottoms = [4],
+            [4], [8] over all 70, 1820 and 12870 configurations -- while B ranges over {0,2,4},
+            {0,2,4} and {0,2,4,6,8}.  ONE CONSERVED TOTAL, MANY STRUCTURES: the mass-analogue is an
+            invariant of the whole history rather than something accumulated over epochs
+   ITEM a2 AND THERE IS NO DEPTH-DEPENDENT CEILING, WHICH IS THE THIRD WAY THE CLOCK FAILS: the
+   [EXACT]  maximum free content at a step scales with the LAYER'S OWN SIZE and not with elapsed
+            depth -- max B = 8, 12, 16 at level sizes 8, 12, 16 for (16,8), (24,12), (32,16), a
+            fraction of 1.000 at all three.  THE TOWER IS SELF-SIMILAR, SO "LATER" NEVER MEANS "MORE
+            CONSTRAINED".  This is where the assembly clock would have to live and it is not there
+   ITEM a3 THE COMPOSITION'S ANCHORS ARE ALL PRESENT, CHECKED BEFORE THE PROSE WAS WRITTEN: R122's
+   [CONF]   fibre-over-affordable-band-data (one object, conditional descriptions), R142d's layers as
+            FREQUENCY SHELLS NOT SPATIAL STACKING and its GROWTH IS UNFOLDING leg, R152's
+            retrodiction-terminus sentence, R139's stamp text, R153's zero-drift w(z) row, and
+            R153's registered EQUIVALENCE-PRINCIPLE-SHAPED QUESTION.  Seven anchors, all PRESENT
+   ITEM b  "OLDER THAN THE BANG" IS WELL-FORMED RATHER THAN PARADOXICAL, AND THE REASON IS BANKED
+   [THM]    TWICE.  R152 AS LANDED: the bang is where RETRODICTION TERMINATES -- a feature of the
+            OBSERVER'S RECONSTRUCTION, not a global first moment.  R139's STAMPS: at v = infinity
+            the tower does not close, so there is NO BANG MOMENT AT ALL and genesis joins Hawking's
+            endpoint as ill-posed.  THEREFORE "structure older than the bang" PARSES: it is
+            structure at depths beyond the observer's retrodiction ladder, and nothing obligates
+            structure to respect a boundary that belongs to the reconstruction.  AND THE SHARPEST
+            FORM USES R148: THE LADDER'S LENGTH IS THE EXPANDABLE BUDGET, WHILE "HOW MUCH STRUCTURE
+            IS THERE" IS NOT BOUNDED BY IT AT ALL -- two different quantities, and the anomaly comes
+            from identifying them
+   ITEM c  THE VERDICT LINE, IN PHENOMENA-OVER-MECHANISMS FORM: THE EARLY-MASSIVE-STRUCTURE
+   [SUM]    PHENOMENON IS CRYSTAL-NATIVE (free layer data, no assembly clock) AND THE PROBLEM IS A
+            MECHANISM ARTIFACT (hierarchical assembly), WHICH THE MODEL LACKS.  So the model
+            "predicts" early massive structure in exactly one precise sense: IT PREDICTS THE ABSENCE
+            OF THE CONSTRAINT SUCH STRUCTURE VIOLATES.  An absence, not a mechanism -- and
+            phenomena-over-mechanisms is what licenses saying even that much
+   ITEM d  THE FALSIFIABLE-SHAPES PAIR BANKS AS ONE ROW, AND THE PAIRING IS THE POINT.  SHAPE 1
+   [SHAPE]  (R153 as landed): EXACTLY-CONSTANT ACCELERATION -- H = ln 2 per step, q = -1, w = -1,
+            ZERO drift at every epoch -- so any measured evolution of w(z) breaks the reading.
+            SHAPE 2 (this round): NO EARLY-STRUCTURE BOUND -- the model contains no assembly clock,
+            so a confirmed hard bound tying structure size to time-since-the-bang would break the
+            reading from the other side.  THE CRYSTAL READING IS THEREFORE FALSIFIABLE IN TWO
+            INDEPENDENT DIRECTIONS, one about expansion history and one about structure formation,
+            AND NEITHER IS A PREDICTION OF A NUMBER.  Stated as shapes only
+   ITEM e  THE TWO-MASSES QUESTION IS TOUCHED AND NOT ANSWERED, AS R153 REQUIRED -- and item a2
+   [REG]    sharpens WHY it matters: the CONSERVED TOTAL is fixed for all time while the
+            TRANSVERSE-RIGIDITY mass (the B-dependent cost) varies freely across configurations
+            sharing that total, so the two mass-shaped objects separate exactly at the point this
+            round is about.  "MASS AT DEPTH" IS ROUTED THROUGH THE REGISTERED QUESTION and no
+            identification is made
+   FENCE   VERBATIM.  A0 UNTOUCHED: R53/R54's fences stand and R131's two-selection-principles split
+   [MAND]   stands.  NO CLAIM IS MADE ABOUT ACTUAL JWST MEASUREMENTS OR ANY OBSERVATION -- the
+            established-physics anomaly is named as a DICTIONARY REFERENCE only.  "GALAXY", "MASS"
+            and "EPOCH" ARE DICTIONARY WORDS.  "MASS AT DEPTH" IS ROUTED THROUGH R153's REGISTERED
+            TWO-MASSES QUESTION.  THE CLAIM IS AN ABSENCE, NOT A MECHANISM: nothing here predicts a
+            number, and "predicts early structure" means only "predicts the absence of the
+            constraint".  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The question "can the model predict galaxies older than the big
+bang" resolves into a cleaner statement than either a yes or a no: **there is no assembly clock to
+violate**, and the premise fails in three measurable places — the tower is memoryless (continuation count
+is a function of the current object, and up to 5 distinct counts share one deeper object), the conserved
+total is identical for every configuration of a given weight while `B` ranges over the whole even ladder
+(one total, many structures), and the ceiling on free content per step is set by the layer's **own** size
+(fraction `1.000` at three cells), so "later" never means "more constrained". "Older than the bang"
+therefore **parses rather than paradoxes**: R152 landed the bang as the point where *retrodiction*
+terminates and R139's stamps remove the bang moment entirely at `v = ∞`, so the bang belongs to the
+observer's reconstruction — and R148's expandable budget is the ladder's length, a different quantity
+from how much structure exists, the anomaly arising precisely from identifying the two. The verdict line
+is phenomena-over-mechanisms: **the phenomenon is crystal-native and the problem is a mechanism artifact
+the model lacks**, so the model "predicts" early massive structure only in the sense that it predicts the
+**absence of the constraint** — which, paired with R153's exactly-constant `w = −1`, gives the crystal
+reading two independent directions in which it could break, neither of them a predicted number.
+
+---

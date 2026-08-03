@@ -1,0 +1,100 @@
+==============================================================================
+A. THE ANCHORS, CHECKED BEFORE THE COMPOSITION IS WRITTEN
+==============================================================================
+    [PRESENT] one object, conditional descriptions (R122): "sharing the band data an observer can afford"
+    [PRESENT] history is the layer decomposition (R142d): "THESE ARE FREQUENCY SHELLS, NOT SPATIAL STACKING"
+    [PRESENT] each layer's content is free (R142d's growth leg): "GROWTH IS UNFOLDING"
+    [PRESENT] R152 as landed -- the bang is the retrodiction terminus: "RETRODICTION UNFOLDS, AND THE BANG IS"
+    [PRESENT] R139 stamp -- no bang moment at v = infinity: "TRUE AT FINITE v; REVERSES OR DISSOLVES AT v = INFINITY"
+    [PRESENT] R153 as landed -- zero drift, w = -1: "ANY MEASURED EVOLUTION OF w(z) BREAKS"
+    [PRESENT] R153's registered two-masses question: "EQUIVALENCE-PRINCIPLE-SHAPED QUESTION"
+  ALL ANCHORS PRESENT: True
+
+==============================================================================
+B. NO ASSEMBLY CLOCK -- THE TWO HALVES, MEASURED
+==============================================================================
+  THE PHYSICAL CONSTRAINT BEING DISSOLVED: hierarchical assembly bounds
+  how much structure can exist by a given time, because structure is
+  BUILT from earlier structure.  IN-MODEL THAT PREMISE FAILS TWICE, and
+  both failures are checkable.
+
+  B1. THE TOWER IS MEMORYLESS: how much can be added at a step is a
+      function of the CURRENT object alone, never of the history that
+      produced it.  Checked by grouping level-1 objects (fold images) by
+      their OWN fold (the level-2 object) and asking whether the
+      continuation count is determined by the deeper layer:
+    n=  8 t= 4: continuation count is a function of the CURRENT object: True; distinct counts sharing one DEEPER object: up to 3 -> deeper layer does NOT determine it
+    n= 16 t= 4: continuation count is a function of the CURRENT object: True; distinct counts sharing one DEEPER object: up to 3 -> deeper layer does NOT determine it
+    n= 16 t= 6: continuation count is a function of the CURRENT object: True; distinct counts sharing one DEEPER object: up to 4 -> deeper layer does NOT determine it
+    n= 16 t= 8: continuation count is a function of the CURRENT object: True; distinct counts sharing one DEEPER object: up to 5 -> deeper layer does NOT determine it
+      SO THE DEEPER (EARLIER) LAYER DOES NOT FIX HOW MUCH STRUCTURE THE
+      NEXT ONE CARRIES: the branching is set by the present object and
+      the added content is free.  THAT IS THE ASSEMBLY CONSTRAINT'S
+      PREMISE FAILING, MEASURED RATHER THAN ASSERTED.
+
+  B2. THE CONSERVED TOTAL IS FIXED AT THE BOTTOM AND THE STRUCTURE IS
+      NOT: 'mass' does not accumulate.  Every configuration of weight t
+      has the SAME tower bottom, whatever its structure -- so the
+      mass-analogue is an invariant of the whole history, not something
+      built up over epochs.  MEASURED, with structure quantified by the
+      number of distinct fold images the weight-t class realises:
+    n=  8 t= 4: distinct tower bottoms over all 70 configurations = [4]; B ranges over [0, 2, 4] -- one conserved total, many structures
+    n= 16 t= 4: distinct tower bottoms over all 1820 configurations = [4]; B ranges over [0, 2, 4] -- one conserved total, many structures
+    n= 16 t= 8: distinct tower bottoms over all 12870 configurations = [8]; B ranges over [0, 2, 4, 6, 8] -- one conserved total, many structures
+      SO THE TWO MASS-SHAPED OBJECTS SEPARATE EXACTLY HERE, WHICH IS
+      WHY R153's REGISTERED QUESTION MATTERS AND IS NOT ANSWERED: the
+      CONSERVED TOTAL is fixed for all time, while the TRANSVERSE-
+      RIGIDITY mass (the B-dependent cost) varies freely across
+      configurations sharing it.  'Mass at depth' is routed through
+      that registered question and no identification is made.
+
+  B3. AND THERE IS NO DEPTH-DEPENDENT CEILING: the maximum free content
+      at a step scales with the LAYER SIZE, not with elapsed depth --
+      the tower is self-similar, so 'later' never means 'more
+      constrained'.  MEASURED, max B per level as a fraction of the
+      level's own size:
+    n= 16 t= 8: level size n/2 = 8, max B = 8, fraction = 1.000, max free bits at the step = 8
+    n= 24 t=12: level size n/2 = 12, max B = 12, fraction = 1.000, max free bits at the step = 12
+    n= 32 t=16: level size n/2 = 16, max B = 16, fraction = 1.000, max free bits at the step = 16
+      THE FRACTION IS 1.000 AT ALL THREE CELLS: the ceiling is set by
+      the layer's OWN size, never by how deep the layer sits.
+
+==============================================================================
+C. 'OLDER THAN THE BANG' -- WELL-FORMED, NOT PARADOXICAL
+==============================================================================
+  R152 AS LANDED: the bang is where RETRODICTION TERMINATES -- a feature
+  of the observer's reconstruction, not a global first moment.  R139's
+  stamps: at v = infinity the tower does not close, so there is NO BANG
+  MOMENT AT ALL and genesis joins Hawking's endpoint as ill-posed.
+  THEREFORE 'structure older than the bang' PARSES: it is structure at
+  depths beyond the observer's retrodiction ladder, and nothing
+  obligates structure to respect a boundary that belongs to the
+  reconstruction.  THE RETRODICTION LADDER'S OWN LENGTH IS THE BUDGET
+  R148 MEASURED AS EXPANDABLE -- so 'how far back can we see' is a
+  budget question, while 'how much structure is there' is not bounded
+  by it at all.  TWO DIFFERENT QUANTITIES, and the anomaly comes from
+  identifying them.
+
+==============================================================================
+D. THE FALSIFIABLE-SHAPES PAIR
+==============================================================================
+  SHAPE 1 (R153 as landed): EXACTLY-CONSTANT ACCELERATION -- H = ln 2
+  per step, q = -1, w = -1, ZERO drift at every epoch; any measured
+  evolution of w(z) breaks the crystal reading.
+  SHAPE 2 (this round): NO EARLY-STRUCTURE BOUND -- the model contains
+  no assembly clock, so it permits arbitrarily early structure; a
+  confirmed hard bound tying structure size to time-since-the-bang
+  would break the reading from the other side.
+  THE PAIR IS THE POINT: the crystal reading is falsifiable in TWO
+  independent directions, one about the expansion history and one about
+  structure formation, and NEITHER is a prediction of a number.  THE
+  MODEL 'PREDICTS' EARLY MASSIVE STRUCTURE ONLY IN THE PRECISE SENSE
+  THAT IT PREDICTS THE ABSENCE OF THE CONSTRAINT SUCH STRUCTURE
+  VIOLATES -- an absence, not a mechanism, and phenomena-over-mechanisms
+  is what licenses saying even that much.
+
+  FENCES RESTATED: A0 UNTOUCHED (R53/R54; R131's split), NO CLAIM ABOUT
+  ACTUAL JWST MEASUREMENTS OR ANY OBSERVATION, 'galaxy', 'mass' and
+  'epoch' ARE DICTIONARY WORDS, and 'mass at depth' is routed through
+  R153's registered two-masses question rather than resolved.  NOTHING
+  FEEDS BIT-GAIN.
