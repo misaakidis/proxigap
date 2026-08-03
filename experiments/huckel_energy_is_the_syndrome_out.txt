@@ -1,0 +1,88 @@
+
+huckel_energy_is_the_syndrome.py
+================================
+IS THE CODE CRYSTAL AN AROMATIC COMPOUND?  The question is computable, not rhetorical.
+
+THE EXACT IDENTIFICATION.  For a cyclic polyene the Huckel Hamiltonian is H = alpha I +
+beta A with A the adjacency matrix of the n-cycle, i.e. A = D + D^{-1} for D the cyclic
+shift.  Its eigenvectors are the characters chi_k(j) = zeta_n^{jk} and its eigenvalues are
+E_k = alpha + 2 beta cos(2 pi k / n).  SO THE MOLECULAR ORBITALS OF AN n-RING ARE LITERALLY
+OUR CHARACTERS -- the same diagonalisation, not an analogy.  Consequently, for a
+configuration occupying the orbital set M, the total pi-energy relative to alpha is
+
+    E_1(M) = sum_{r in M} 2 beta cos(2 pi r / n) = 2 beta * Re p_1(M),
+
+and more generally, at hopping range j (the operator D^j + D^{-j}),
+
+    E_j(M) = 2 beta * Re p_j(M).
+
+THE SYNDROME'S j-TH COORDINATE IS THE HUCKEL ENERGY AT HOPPING RANGE j.  So the band
+condition p_1 = .. = p_w = 0 says: THE CONFIGURATION HAS EXACTLY ZERO pi-ENERGY AT EVERY
+HOPPING RANGE UP TO w, and zero net momentum (the imaginary part) as well.
+
+WHAT THAT SETTLES.  Aromatic stabilisation means a STRICTLY NEGATIVE energy relative to the
+reference; antiaromatic means positive.  A crystalline configuration -- a union of
+mu_d-cosets, d = d0 = 2w -- has E_j = 0 identically for every j not divisible by d, because
+a full coset is a complete character sum: sum_{l<d} zeta^{a + l n/d} = zeta^a sum_l omega^l
+= 0 for omega a primitive d-th root.  This is psum_block_eq_zero read as an energy.  SO THE
+CRYSTAL SITS AT EXACTLY THE NON-AROMATIC REFERENCE POINT -- neither stabilised nor
+destabilised -- and it cannot be aromatic by construction.
+
+AND A CONSEQUENCE WORTH MORE THAN THE ANSWER.  If the crystal has energy exactly zero while
+some configuration has strictly negative energy, then THE CRYSTAL IS NOT THE GROUND STATE OF
+THE HUCKEL HAMILTONIAN, nor of any operator in the family D^j + D^{-j}.  That would
+foreclose the whole "find a Hamiltonian whose ground state is the crystal" programme for
+one-body translation-invariant operators, which is the natural family to try.
+
+MEASURED HERE, exactly, over all C(n,m) subsets:
+  (1) crystalline  =>  E_j = 0 for every j with d not dividing j                 [assert]
+  (2) min over all m-subsets of E_1, and how many attain it -- is it negative?
+  (3) the degeneracy of the zero level, i.e. how far E_1 = 0 is from characterising
+      the crystal
+  (4) the ADJACENCY quadratic form <1_M, A 1_M> = 2 |M cap rot_1 M|, the other natural
+      reading, and whether IT singles the crystal out
+
+BIT-GAIN ON harith: ZERO -- this is a dictionary entry plus a foreclosure.
+
+================================================================================================================
+   n    m   w  d0  #cryst  cryst E_1    min E_1   #argmin  E_1=0 count  Lam_0  crystal=GS?
+================================================================================================================
+   8    4   1   2       6   0.000000    -4.8284         2           10      6           NO
+   8    4   2   4       2   0.000000    -4.8284         2           10      2           NO
+  16    4   2   4       4   0.000000    -7.1097         2           76      4           NO
+  16    8   2   4       6   0.000000   -10.0547         2          278      6           NO
+  16    8   4   8       2   0.000000   -10.0547         2          278      2           NO
+  32    4   2   4       8   0.000000    -7.7709         2          400      8           NO
+  32    8   2   4      28   0.000000   -14.3588         2        15820     28           NO
+  32    8   4   8       4   0.000000   -14.3588         2        15820      4           NO
+
+  (1) crystalline => E_j = 0 for every j not divisible by d0: ASSERTED, holds
+  (2) min E_1 is STRICTLY NEGATIVE at every cell, so the crystal (E_1 = 0) is
+      NOT the ground state of the Huckel Hamiltonian -- no aromatic stabilisation
+  (3) the zero level is hugely degenerate, so E_1 = 0 does not characterise the
+      crystal either:
+      n= 8 m= 4 w=1: E_1 = 0 holds for       10 subsets, of which only    6 are crystalline (ratio 2x)
+      n= 8 m= 4 w=2: E_1 = 0 holds for       10 subsets, of which only    2 are crystalline (ratio 5x)
+      n=16 m= 4 w=2: E_1 = 0 holds for       76 subsets, of which only    4 are crystalline (ratio 19x)
+      n=16 m= 8 w=2: E_1 = 0 holds for      278 subsets, of which only    6 are crystalline (ratio 46x)
+      n=16 m= 8 w=4: E_1 = 0 holds for      278 subsets, of which only    2 are crystalline (ratio 139x)
+      n=32 m= 4 w=2: E_1 = 0 holds for      400 subsets, of which only    8 are crystalline (ratio 50x)
+      n=32 m= 8 w=2: E_1 = 0 holds for    15820 subsets, of which only   28 are crystalline (ratio 565x)
+      n=32 m= 8 w=4: E_1 = 0 holds for    15820 subsets, of which only    4 are crystalline (ratio 3955x)
+
+  (4) the ADJACENCY form <1_M, A 1_M> = 2|M cap rot_1 M| -- the other reading
+         n    m   w  cryst value   min   #at min  crystal unique?
+         8    4   1       [0, 4]     0         2               NO
+         8    4   2          [0]     0         2              YES
+        16    4   2          [0]     0       660               NO
+        16    8   2       [0, 8]     0         2               NO
+        16    8   4          [0]     0         2              YES
+        32    4   2          [0]     0     23400               NO
+        32    8   2       [0, 8]     0    980628               NO
+        32    8   4          [0]     0    980628               NO
+
+      the adjacency form does NOT single out the crystal either: its minimum is
+      attained by every independent set of size m in the cycle, vastly more than
+      Lambda_0.  So neither reading gives the crystal as a ground state.
+
+wrote huckel_energy_is_the_syndrome.json
