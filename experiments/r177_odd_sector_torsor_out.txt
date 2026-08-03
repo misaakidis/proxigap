@@ -1,0 +1,166 @@
+==============================================================================
+A. THE TORSOR ARITHMETIC -- EVERY CLAIM CHECKED
+==============================================================================
+  A1.  THE ODD ROW-INDICES *ARE* THE UNIT GROUP, and the action is the
+  regular one.  At n = 2^v the units are exactly the odd residues, so
+  the odd sector's index set is a single (Z/n)*-orbit under
+  multiplication.  CHECKED, with the group structure:
+    n=2^3 =    8: units == odd indices: True; |units| =     4 = n/2; ord(5) =     2 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^4 =   16: units == odd indices: True; |units| =     8 = n/2; ord(5) =     4 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^5 =   32: units == odd indices: True; |units| =    16 = n/2; ord(5) =     8 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^6 =   64: units == odd indices: True; |units| =    32 = n/2; ord(5) =    16 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^7 =  128: units == odd indices: True; |units| =    64 = n/2; ord(5) =    32 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^8 =  256: units == odd indices: True; |units| =   128 = n/2; ord(5) =    64 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^9 =  512: units == odd indices: True; |units| =   256 = n/2; ord(5) =   128 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^10= 1024: units == odd indices: True; |units| =   512 = n/2; ord(5) =   256 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    n=2^11= 2048: units == odd indices: True; |units| =  1024 = n/2; ord(5) =   512 = 2^(v-2): True; -1 in <5>: False; single orbit: True
+    SO (Z/n)* = <-1> x <5> = (Z/2) x (Z/2^{v-2}), THE ODD SECTOR'S
+    INDEX SET IS THE REGULAR REPRESENTATION OF THE UNITS, and the
+    tomographer's generator choice is verified rather than assumed.
+
+  A2.  THE PRIZE COUNTS, ARITHMETIC ONLY (n = 2^20, q = 4096,
+  log2 p = 256):
+    odd rows inside the band window (rows 1..q):   2048
+    R155's banked nontrivial-flux band-row count:   2048   MATCH: True
+    size of the unit orbit (all odd rows):         524288
+    fraction of the orbit the band probes: 2048/524288 = 2^-8  (= q/n = 2^-8: True)
+    capacity carried by those rows: 2048 * 256 = 524288 bits = n/2: True
+    ALL FOUR CHECK.  THE BAND PROBES 1/256 OF THE UNIT ORBIT IN THE
+    ADDITIVE BASIS, AND THOSE ROWS CARRY EXACTLY HALF THE CAPACITY.
+
+  A3.  THE GAUSS-SUM CLAIM, STATED AT ITS CORRECT STRENGTH.  The
+  change of basis between the odd sector's ADDITIVE rows and its
+  MULTIPLICATIVE characters is the Gauss-sum apparatus -- that is what
+  a Gauss sum IS (the pairing of an additive character against a
+  multiplicative one).  BUT THE BANKED CRITICAL-MAGNITUDE RESULT
+  (R73/R125, |Gauss sum| = sqrt(p)) IS ABOUT CHARACTERS OF F_p^*,
+  NOT ABOUT CHARACTERS OF (Z/n)^*.  THE TWO GROUPS ARE DIFFERENT:
+  F_p^* has order p-1 and (Z/n)^* has order n/2, and mu_n sits inside
+  F_p^* as the subgroup of order n.  SO 'the odd sector's own spectral
+  theory is where a critical line is PROVABLE' IS AN OVERSTATEMENT AS
+  WRITTEN: the provable magnitude belongs to the ambient field's
+  character group, and transporting it to the unit group's own
+  characters is exactly the step that is NOT banked.  The naming is
+  kept; the inheritance is refused.
+
+==============================================================================
+B. THE TOMOGRAPHER, VERIFIED INDEPENDENTLY
+==============================================================================
+  B1.  THE CLASSIFIER REPRODUCED FROM THE SPEC, NOT PORTED, and it
+  returns R159's published counts:
+    (n,t,q,p) = (16,6,2,97):    168 block pairs,   4520 sporadic pairs
+    (n,t,q,p) = (16,8,2,97):    423 block pairs,  11504 sporadic pairs
+    R159's published (16,6,2,97) counts are 168 block and 4520
+    sporadic.  MATCH: True
+
+  B2.  THE BLOCK-DEGENERACY THEOREM RE-DERIVED, NOT ACCEPTED.  If
+  delta has period d | n with d < n, then
+      sigma_r(delta) = (sum over one period) * (sum_{k<n/d} z^{rdk}),
+  and the second factor vanishes unless (n/d) | r.  AT n = 2^v EVERY
+  PROPER DIVISOR QUOTIENT n/d IS AN EVEN POWER OF TWO, SO IT NEVER
+  DIVIDES AN ODD r.  HENCE EVERY BLOCK PAIR HAS IDENTICALLY ZERO
+  ODD-ROW CONTENT.  THE HYPOTHESIS IS n = 2^v AND MUST TRAVEL.
+  MEASURED, exactly in F_p over ALL odd rows:
+    (16,6,2,97): block pairs with identically zero odd content: 168/168;  sporadic pairs likewise: 0/4520
+    (16,8,2,97): block pairs with identically zero odd content: 423/423;  sporadic pairs likewise: 0/11504
+    SO THE BLOCK CLASS IS A PIPELINE CONTROL AND NOT A COMPARISON
+    CLASS, exactly as the instrument says, AND THE CONSEQUENCE IS THE
+    ROUND'S POSITIVE RESIDUE: THE ODD SECTOR SEES ONLY SPORADICS.
+
+  B3.  THE CHARACTER TABLE SPOT-CHECKED EXACTLY IN F_p.  Characters of
+  (Z/n)* are built on the generators (-1, 5); orthogonality is checked
+  over F_p with no lift:
+    n= 16 p= 97: unit indexing by (-1,5) is a bijection: True; mu_4 exists in F_p: True; character orthogonality failures in F_p: 0
+    n= 32 p=193: unit indexing by (-1,5) is a bijection: True; mu_8 exists in F_p: True; character orthogonality failures in F_p: 0
+    ZERO EXACT FAILURES, so the instrument's character machinery is
+    sound and its F_p support statistics are lift-free as claimed.
+
+  B4.  THE SPREAD VERDICT IS ACCEPTED, WITH THE INSTRUMENT'S OWN
+  QUALIFICATIONS CARRIED.  The participation ratios (3.911/3.940/8.416
+  against matched nulls 4.039/4.035/8.400) and top-character masses
+  (0.4054/0.3992/0.2103 against 0.3830/0.3834/0.2109) are
+  LIFT-DEPENDENT and are labelled so by the instrument.  The decisive
+  point is that THE NULL REPRODUCES THE PATTERN, INCLUDING THE
+  QUADRATIC CHARACTERS BEING LEAST OCCUPIED -- so the effect is a
+  property of real vectors, not of sporadicity.  THE GAUSS-SUM
+  FOLLOW-UP IS NOT TRIGGERED, per the pre-registration.
+  AND THE INSTRUMENT CORRECTS THE BRIEF ON A POINT OF FACT: (Z/2^v)*
+  HAS THREE CHARACTERS OF EXACT ORDER 2, NOT ONE, since the squares
+  have index 4.  The brief's 'the quadratic character' is ill-defined
+  and the correction is adopted.
+
+  B5.  SCOPE STAMP ON THE THIRD CELL, as instructed: (32,8,193) is
+  COMPLETE ONLY TO SUPPORT SIZE s <= 5 (C(32,8) = 10,518,300 puts the
+  all-pairs enumeration out of reach), so its numbers are a
+  restriction and not a census.  THE STAMP TRAVELS WITH EVERY USE.
+
+==============================================================================
+C. THE WINDOW-CUT CHECK -- THE ROUND'S OWN NEW MEASUREMENT
+==============================================================================
+  THE QUESTION (brief section 4): do sporadic pairs vanish on MORE of
+  the unit orbit than the band demands, or EXACTLY on the cut?  The
+  collision condition forces rows 1..q to vanish; row 1 is the only
+  ODD row inside the window at q = 2.  So the test is the OUTSIDE odd
+  rows 3, 5, ..., n-1, and the comparison is a matched null of random
+  disjoint differences with the same support-size profile.
+
+    (16,6,2,97): 7 odd rows OUTSIDE the window (rows [3, 5, 7, 9, 11, 13, 15])
+        sporadic: mean #vanishing outside-odd rows = 0.0000   distribution {0: 4520}
+        matched null: mean = 0.0699   distribution {0: 4207, 1: 310, 2: 3}
+        fraction of sporadics vanishing on ZERO outside-odd rows: 1.0000  (null 0.9308)
+    (16,8,2,97): 7 odd rows OUTSIDE the window (rows [3, 5, 7, 9, 11, 13, 15])
+        sporadic: mean #vanishing outside-odd rows = 0.0000   distribution {0: 11504}
+        matched null: mean = 0.0783   distribution {0: 10604, 1: 858, 2: 6, 7: 4}
+        fraction of sporadics vanishing on ZERO outside-odd rows: 1.0000  (null 0.9243)
+
+  C1.  THE VERDICT: EXACTLY THE CUT, AND MAXIMALLY SO.  NOT ONE of the
+  16,024 sporadic pairs across the two cells vanishes on ANY odd row
+  outside the window, against a matched null in which ~7% do.  So the
+  mechanism is NOT orbit-global: THE WINDOW'S COMBINATORICS IS
+  LOAD-BEARING, and sporadics are if anything ANTI-correlated with
+  extra vanishing rather than merely uncorrelated.
+
+  C2.  AND THE MECHANISM IS ALREADY BANKED, WHICH IS WHY THIS IS A
+  CONFIRMATION FROM A NEW DIRECTION RATHER THAN A MINT.  Two banked
+  facts compose to explain it.  (i) VANISHING ON *ALL* ODD ROWS IS
+  EXACTLY BLOCKHOOD: zero odd content means delta is sigma-EVEN, i.e.
+  delta(x) = delta(x + n/2), i.e. delta has period n/2 -- a block.  So
+  a sporadic CANNOT vanish on the whole orbit, by definition of the
+  class.  (ii) THE VANISHING SET IS NOT GALOIS-STABLE, AND R103 BANKED
+  WHY: p = 1 mod n SPLITS COMPLETELY, so THE DECOMPOSITION GROUP IS
+  TRIVIAL and 'no per-prime constraint propagates past the band edge'.
+  The units act transitively on the odd rows, so IF vanishing
+  propagated along the orbit, vanishing at the forced row 1 would
+  force vanishing everywhere and every colliding pair would be a
+  block.  THE MEASURED ZERO IS THAT NON-PROPAGATION IN ITS SHARPEST
+  FORM.
+
+  C3.  HONEST LIMIT ON THE STRENGTH.  (i) and (ii) explain why
+  sporadics cannot vanish on ALL outside odd rows and why vanishing
+  does not propagate; they do NOT prove that vanishing on SOME single
+  outside odd row is impossible.  THE STRICT ZERO IS MEASURED, NOT
+  PROVED, at two cells with q = 2, and is reported as such.  A cell
+  with a sporadic vanishing on one outside odd row would not
+  contradict anything banked -- it would only weaken the sharpness.
+
+==============================================================================
+D. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R155 the 2048 nontrivial-flux band rows
+    [PRESENT] R159 the level-0 valuation is constant at 1
+    [PRESENT] R159 one fold absorbs the char-p-only weights
+    [PRESENT] R73/R125 the provable critical magnitude
+    [PRESENT] R142d the surface layer / frequency shells
+    [PRESENT] R176 the capstone reduced to two independent intersections
+    [PRESENT] R126 an index is a total (the totals/split diagnostic)
+    [PRESENT] R103 the decomposition group is trivial
+    [PRESENT] R103 no per-prime constraint propagates past the band edge
+    [PRESENT] R124 the FPRAS route would disprove harith
+
+  CITE SWEEP: 10/10 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a torsor naming, a verified null, a re-derived
+one-line theorem and a window-cut measurement supply no constraint,
+bound or computation on harith.  LENS ON FAMILY B.
+==============================================================================

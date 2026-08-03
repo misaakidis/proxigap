@@ -38062,3 +38062,124 @@ relabelled lower bounds, three missing error categories are added, and the sente
 undetected errors* as evidence is withdrawn — this round having found three that had escaped.
 
 ---
+
+## R177 (what the odd sector hides at the prize) — **the torsor naming banks, the multiplicative tomography returns SPREAD against a matched null, and the window-cut check answers EXACTLY THE CUT — maximally**: not one of 16,024 sporadic pairs vanishes on any odd row outside the window, against a null in which ~7% do, and the mechanism is R103's banked trivial decomposition group seen from a new direction. One brief claim is **overstated and corrected** (the provable Gauss-sum magnitude belongs to `𝔽_p^*`'s characters, not to `(ℤ/n)^*`'s), and the tomographer's **block-degeneracy theorem is re-derived and counted** as R176's pending third independent instance (2026-08-03)
+
+*Adjudicates `notes/odd_sector_structure.md` ("For R177" is the spec) and verifies the tomographer's
+instrument report `notes/mult_tomography.md` (`057ff57`). Verification in
+`experiments/r177_odd_sector_torsor.py`, transcript in `experiments/r177_odd_sector_torsor_out.txt`;
+**10 cites checked mechanically, ALL PRESENT**. **Fences verbatim: the counting law is active on every
+phrasing — LENS on family B until something passes the gate; no route claims; the three walls stand; the
+capstone (R176's adjudicand) is NOT assumed and this round rests on its own cites; nothing feeds
+BIT-GAIN.***
+
+### R177.0 Verdicts
+
+```text
+   ITEM a  THE TORSOR STRUCTURE BANKS, AND EVERY ARITHMETIC CLAIM IS CHECKED.  At n = 2^v the units
+   [EXACT]  are exactly the odd residues, so THE ODD SECTOR'S INDEX SET IS THE REGULAR REPRESENTATION
+            OF (Z/n)^* -- verified at v = 3..11 together with the structure (Z/n)^* = <-1> x <5> =
+            (Z/2) x (Z/2^{v-2}), the order of 5 being 2^{v-2} and -1 outside <5> at every size.  The
+            tomographer's generator choice is therefore verified rather than assumed
+   ITEM a2 THE PRIZE COUNTS, ALL FOUR CORRECT.  Odd rows inside the band window = q/2 = 2048, MATCHING
+   [MEAS]   R155's banked nontrivial-flux band-row count; the unit orbit has n/2 = 524288 elements;
+            the band probes 2048/524288 = 2^{-8} = q/n of the orbit IN THE ADDITIVE BASIS; and those
+            rows carry 2048 x 256 = 524288 bits = EXACTLY HALF THE CAPACITY.  The brief's arithmetic
+            stands as written
+   ITEM a3 BUT ONE CLAIM IS OVERSTATED AND IS CORRECTED.  The brief writes that the odd sector's own
+   [CORR]   spectral theory "is the one place in the corpus where a critical line is PROVABLE".  THE
+   [MAND]   CHANGE-OF-BASIS NAMING IS RIGHT -- a Gauss sum IS the pairing of an additive character
+            against a multiplicative one, so the apparatus is the right one.  THE INHERITANCE IS NOT:
+            R73/R125's banked |Gauss sum| = sqrt(p) is about characters of F_p^*, which has order
+            p-1, whereas the torsor's characters are those of (Z/n)^*, which has order n/2, with mu_n
+            sitting inside F_p^* as the subgroup of order n.  TRANSPORTING THE MAGNITUDE FROM ONE
+            CHARACTER GROUP TO THE OTHER IS EXACTLY THE STEP THAT IS NOT BANKED.  THE NAMING IS KEPT
+            AND THE INHERITANCE IS REFUSED
+   ITEM b  THE TOMOGRAPHER IS VERIFIED INDEPENDENTLY BEFORE BEING ADJUDICATED.  The classifier is
+   [MEAS]   RE-IMPLEMENTED FROM R159's SPEC rather than ported, and returns 168 block / 4520 sporadic
+            at (16,6,2,97) -- R159's published counts EXACTLY -- and 423 / 11504 at (16,8,2,97).  The
+            character machinery is spot-checked EXACTLY IN F_p: the unit indexing by (-1, 5) is a
+            bijection, mu_m exists in F_p at both primes, and character orthogonality has ZERO exact
+            failures.  So the instrument's F_p support statistics are lift-free as it claims
+   ITEM b2 THE BLOCK-DEGENERACY THEOREM IS RE-DERIVED, NOT ACCEPTED, AND IT IS THE ROUND'S POSITIVE
+   [THM]    RESIDUE.  If delta has period d | n with d < n then sigma_r(delta) factors as (sum over
+   [MAND]   one period) x (sum_{k<n/d} z^{rdk}), and the second factor vanishes unless (n/d) | r; at
+            n = 2^v every proper divisor quotient n/d is an EVEN power of two, so it never divides an
+            odd r.  HENCE EVERY BLOCK PAIR HAS IDENTICALLY ZERO ODD-ROW CONTENT -- measured exactly
+            in F_p over all odd rows at both cells.  THE HYPOTHESIS IS n = 2^v AND MUST TRAVEL.  THE
+            CONSEQUENCE: THE ODD SECTOR SEES ONLY SPORADICS, and the block class is a PIPELINE
+            CONTROL rather than a comparison class
+   ITEM b3 AND THAT DISCHARGES R176's PENDING ITEM: this is the THIRD genuinely independent instance
+   [SUM]    of the odd-sector convergence, and it is now VERIFIED and may be COUNTED -- with its
+            precise status stated, which R176's classification requires.  IT IS INDEPENDENT OF THE
+            GRADING (nothing about a Z/2 split forces block pairs to be odd-blind) BUT IT IS FORCED
+            BY THE 2-POWER DOMAIN, and it costs one line to prove.  INDEPENDENT AND ELEMENTARY.  The
+            capstone's reduced count therefore reads TWO COMPUTED INTERSECTIONS PLUS ONE ELEMENTARY
+            THEOREM, not "sixteen threads"
+   ITEM b4 THE DICHOTOMY VERDICT IS ACCEPTED: SPREAD.  Participation ratios 3.911 / 3.940 / 8.416
+   [NEG]    against matched nulls 4.039 / 4.035 / 8.400, top-character masses 0.4054 / 0.3992 /
+            0.2103 against 0.3830 / 0.3834 / 0.2109, and mean normalized power per character at
+            n = 32 of 0.0620-0.0630 against a flat 0.0625.  THE DECISIVE POINT IS THAT THE NULL
+            REPRODUCES THE PATTERN -- INCLUDING THE ORDER-2 CHARACTERS BEING *LEAST* OCCUPIED -- so
+            the effect is a property of real vectors and NOT a sporadic signature.  THE GAUSS-SUM
+            FOLLOW-UP IS NOT TRIGGERED, per the pre-registration.  AND THE INSTRUMENT CORRECTS THE
+            BRIEF ON A POINT OF FACT, ADOPTED HERE: (Z/2^v)^* HAS THREE CHARACTERS OF EXACT ORDER 2,
+            NOT ONE, since the squares have index 4 -- "the quadratic character" is ill-defined
+   ITEM b5 SCOPE STAMP, MANDATORY: (32,8,193) IS COMPLETE ONLY TO SUPPORT SIZE s <= 5, since
+   [MAND]   C(32,8) = 10,518,300 puts the all-pairs enumeration out of reach.  Its numbers are a
+            RESTRICTION AND NOT A CENSUS and the stamp travels with every use.  The lift-dependent
+            statistics (participation ratio, top-character mass) are labelled as such by the
+            instrument and that labelling is preserved
+   ITEM c  THE WINDOW-CUT CHECK -- THE ROUND'S OWN NEW MEASUREMENT, UNRUN BEFORE NOW -- ANSWERS
+   [MEAS]   EXACTLY THE CUT, AND MAXIMALLY SO.  At (16,6,2,97) and (16,8,2,97) the odd rows OUTSIDE
+   [EXACT]  the window are 3, 5, ..., 15.  NOT ONE of the 4520 + 11504 = 16,024 sporadic pairs
+            vanishes on ANY of them: mean 0.0000, distribution {0: 4520} and {0: 11504}.  THE MATCHED
+            NULL (random disjoint differences, same support-size profile) VANISHES ON AT LEAST ONE
+            OUTSIDE ODD ROW IN ~7% OF SAMPLES (means 0.0699 and 0.0783).  SO THE MECHANISM IS NOT
+            ORBIT-GLOBAL: THE WINDOW'S COMBINATORICS IS LOAD-BEARING, and sporadics are if anything
+            ANTI-correlated with extra vanishing rather than merely uncorrelated
+   ITEM c2 AND THE MECHANISM IS ALREADY BANKED, WHICH MAKES THIS A CONFIRMATION FROM A NEW DIRECTION
+   [STITCH] RATHER THAN A MINT.  Two banked facts compose.  (i) VANISHING ON *ALL* ODD ROWS IS EXACTLY
+            BLOCKHOOD: zero odd content means delta is sigma-EVEN, i.e. delta(x) = delta(x + n/2),
+            i.e. period n/2 -- a block.  So a sporadic cannot vanish on the whole orbit BY DEFINITION
+            OF THE CLASS.  (ii) THE VANISHING SET IS NOT GALOIS-STABLE, AND R103 BANKED WHY: p = 1
+            mod n splits completely, THE DECOMPOSITION GROUP IS TRIVIAL, and "no per-prime constraint
+            propagates past the band edge".  The units act TRANSITIVELY on the odd rows, so if
+            vanishing propagated along the orbit then vanishing at the forced row 1 would force
+            vanishing everywhere and EVERY colliding pair would be a block.  THE MEASURED ZERO IS
+            THAT NON-PROPAGATION IN ITS SHARPEST FORM
+   ITEM c3 HONEST LIMIT ON THE STRENGTH, STATED INSIDE THE CLAIM.  (i) and (ii) explain why sporadics
+   [MAND]   cannot vanish on ALL outside odd rows and why vanishing does not propagate; THEY DO NOT
+            PROVE that vanishing on SOME single outside odd row is impossible.  THE STRICT ZERO IS
+            MEASURED, NOT PROVED, at two cells with q = 2, and a cell exhibiting one such sporadic
+            would contradict nothing banked -- it would only weaken the sharpness
+   FENCE   VERBATIM.  THE COUNTING LAW IS ACTIVE ON EVERY PHRASING: the torsor naming, the SPREAD
+   [MAND]   null, the block-degeneracy theorem and the window-cut measurement are LENSES ON FAMILY B
+            and supply no constraint, bound or computation on harith; NOTHING PASSED THE GATE AND
+            BIT-GAIN IS 0.  NO ROUTE CLAIMS: the Gauss-sum apparatus is NAMED as the change of basis
+            and its provable magnitude is REFUSED transport to (Z/n)^*'s characters.  THE THREE WALLS
+            STAND UNTOUCHED (R111 symmetry, R124 second-moment/FPRAS with its "proving the route
+            works would disprove harith" polarity, R126 no-index).  THE 2-POWER HYPOTHESIS TRAVELS
+            with the block-degeneracy theorem.  THE s <= 5 SCOPE STAMP TRAVELS with every (32,8,193)
+            number.  THE CAPSTONE IS NOT ASSUMED: this round rests on its own cites and would stand
+            unchanged if R176's adjudicand were withdrawn entirely.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The torsor naming is exact and its prize arithmetic checks in all
+four places — the odd rows *are* the unit group in its regular representation, the band probes `2^{−8}`
+of that orbit in the additive basis, and those `2048` rows carry exactly half the capacity — but the
+brief's boldest sentence is **overstated and corrected**: the provable `√p` magnitude belongs to the
+characters of `𝔽_p^*` and not to those of `(ℤ/n)^*`, so the apparatus is named and the inheritance
+refused. The tomographer's **SPREAD** verdict survives independent verification (classifier
+re-implemented from R159's spec and reproducing its published `168 / 4520`; character orthogonality with
+zero exact failures in `𝔽_p`), and its **block-degeneracy theorem re-derives in one line** — at `n = 2^v`
+every proper divisor quotient is even, so no block pair has any odd-row content — which discharges R176's
+pending item as a **third instance, independent of the grading but forced by the 2-power domain, and
+elementary**. The round's own new measurement is the sharpest thing in it: the window-cut check answers
+**exactly the cut**, with **zero of 16,024** sporadic pairs vanishing on any outside odd row against a
+null of ~7% — and the reason is already banked, since the units act transitively on the odd rows, so
+propagating vanishing would turn every colliding pair into a block, and R103's **trivial decomposition
+group** is precisely the statement that it does not propagate.
+
+---
