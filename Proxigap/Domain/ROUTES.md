@@ -32688,3 +32688,175 @@ the totals/split tally is **closed at saturation**, since an instrument unbeaten
 heterogeneous tests is no longer being tested by new instances.
 
 ---
+
+## R138 (the pantheon shortlist) — **seven items, and the two that were expected to be soft both harden into theorems while the one that was expected to land is corrected.** The tower's terminal object is **the weight, and nothing else** — exactly the always-imposed `r = 0` row. Transpose reciprocity is a **theorem-grade "no"**: the type's admissibility condition `n | p−1` is **anti-symmetric**, so the roles provably cannot be exchanged. The UHF identification **lands** and the "powder = unique trace" upgrade **fails** (the unique trace is the *uniform* average, strictly coarser). And harith's confusability graph is a **disjoint union of cliques**, so it is perfect, `θ = α =` the fibre count, and **zero-error capacity is the wrong invariant, provably** (2026-08-03)
+
+*Adjudicates the shortlist of `notes/pantheon_brainstorm.md`. Precondition test first on every item;
+consult-backwards throughout. Verification in `experiments/r138_pantheon_shortlist.py` — exact integer
+arithmetic in every counting step. **Own-knowledge flags, none load-bearing:** the UHF unique-trace
+theorem, the exact EKR statement, and Lovász `θ` are UNSCANNED; each item's verdict is reached by a
+route that does not depend on them (item 3's correction is a computation, item 4's is a precondition
+test plus a ratio, item 6's is the observation that the graph is a union of cliques). **The pantheon
+frame is scaffolding, not authority** — every verdict stands on the banked corpus.*
+
+### R138.0 Verdicts
+
+```text
+   ITEM 1  THE TOWER BOTTOM IS THE WEIGHT, EXACTLY, AND NOTHING ELSE SURVIVES.  The fold sends f
+   [THM]    on Z/2^k to (fold f)(y) = f(y) + f(y + 2^{k-1}) on Z/2^{k-1}; iterating v times lands
+   [EXACT]  on Z/2^0 = Z/1, a SINGLE POINT, with value sum_x c(x) = t.  VERIFIED on 200 random
+            configurations at each of n = 8, 16, 32: fold^v(c) = [weight(c)], no exceptions.
+            AND B7's INTERTWINING SAYS IT FROM THE SYNDROME SIDE: R128 banked
+            sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}, so iterating gives
+            sigma_{n/2^k}(fold^k c)_r = sigma_n(c)_{2^k r}, and at k = v THE ONLY SURVIVING ROW IS
+            r = 0 -- i.e. sigma_n(c)_0 = t.  Checked directly at n = 8, 16
+   ITEM 1b AND THE PLACEMENT IS THE ANSWER TO HAWKING'S QUESTION IN OUR VOCABULARY: THE TERMINAL
+   [PLACE]  OBJECT IS THE ALWAYS-IMPOSED TOTAL.  The r = 0 row is R97/R98's total, R116's marked
+            point and R133 item 7d's imposed weight row -- so the "evaporation endpoint" is a
+            SINGLE CONSERVED NUMBER, and the erasure of everything else is exactly the
+            Landauer-priced content of the fold (banked).  TWO PRECISIONS THE ITEM ASKED FOR:
+            it is NOT "the trivial crystal" -- at the last rung the domain has ONE point and the
+            crystal condition is VACUOUS, so the endpoint is not a configuration at all but a
+            NUMBER; and what survives of a configuration is its WEIGHT and strictly nothing more
+   ITEM 2  TRANSPOSE RECIPROCITY: A THEOREM-GRADE "NO", WHICH IS BETTER THAN THE CLEAN "NO
+   [THM]    CANDIDATE" THE BRIEF ALLOWED.  A reciprocity law needs BOTH directions defined, as
+   [EXACT]  (p/q) and (q/p) both are.  The type is (G = Z/n, R = F_p) with admissibility
+            n | p - 1; the exchanged statement is p | n - 1.  THESE CANNOT BOTH HOLD: n | p-1
+            forces n <= p-1 and p | n-1 forces p <= n-1, giving n <= p-1 <= n-2, a contradiction.
+            Exhaustive check over [2,400]^2 returns the EMPTY set.  SO THE TYPE'S OWN
+            ADMISSIBILITY CONDITION IS ANTI-SYMMETRIC IN THE TWO ROLES.  AND THE TYPE
+            REQUIREMENTS FAIL INDEPENDENTLY: exchanging roles needs p to be a 2-POWER (it is odd,
+            R136) and n to be PRIME (it is 2^v with v >= 2).  DOUBLY IMPOSSIBLE.  The absence is
+            structural, not evidential
+   ITEM 3  THE TOWER-LIMIT ALGEBRA: THE UHF IDENTIFICATION LANDS AND THE TRACE CLAIM FAILS, AND
+   [SPLIT]  THE NOTE CONFLATES TWO TOWERS.  (i) THE FUNCTION ALGEBRAS C^{Z/2^k} are COMMUTATIVE of
+   [CORR]   dimension 2^k, with inductive limit the commutative AF algebra C(Z_2) -- R43's
+            solenoid picture -- and a commutative algebra has a WHOLE SIMPLEX of traces, every
+            probability measure being one.  NO uniqueness there.  (ii) THE OPERATOR ALGEBRAS
+            M_{2^k}(C) DO form the UHF pattern: the fibres of Z/2^{k+1} -> Z/2^k have size 2, so
+            C^{Z/2^{k+1}} = C^{Z/2^k} tensor C^2 as a space and A -> A tensor I_2 is a UNITAL
+            *-EMBEDDING OF MULTIPLICITY 2 -- exactly the 2^infinity UHF/CAR pattern.  SO THE
+            ALGEBRA IDENTIFICATION IS RIGHT, for the operator tower and not the function tower
+   ITEM 3b BUT THE PROPOSED UPGRADE -- "the powder average is the unique trace" -- IS FALSE, AND
+   [KILL]   THE FAILURE IS EXACT.  The unique trace is tau(A) = 2^{-k} Tr(A), which on a
+            multiplication operator M_f is the UNIFORM (HAAR) AVERAGE of f over Z/2^k.  THE
+            POWDER AVERAGE IS THE GALOIS-ORBIT AVERAGE, and uniform is the ORBIT-SIZE-WEIGHTED
+            COMBINATION of the orbit averages -- so the trace is a SINGLE LINEAR FUNCTIONAL of
+            the powder data and cannot recover it whenever there are two or more orbits, which
+            is always (the v_2 levels, R36/R70, number v+1 at n = 2^v).  Illustrated at
+            n = 8, 16, 32 with f(x) = x: uniform 7/2, 15/2, 31/2 against orbit averages that are
+            NOT all equal.  HONEST VERDICT: ALGEBRA YES, TRACE NO.  What survives is that the
+            trace is BLIND to orbit structure, hence TOTAL-type -- recorded as a PLACEMENT and
+            NOT as a tally increment, per R137's closure
+   ITEM 4  EKR IS NOT BINDING, AND THE PRECONDITION TEST SAYS SO BEFORE THE ARITHMETIC DOES.
+   [KILL]   EKR bounds INTERSECTING families; a fibre is NOT intersecting -- R135 measured
+   [EXACT]  disjoint pairs inside fibres at 27.9%, 7.7%, 0.71%, 0.51% and 0.13% of fibre pairs --
+            so a fibre is not an independent set in K(n,t) and EKR does not bound Lambda_max at
+            all.  AND IT WOULD NOT BITE IF IT DID: C(n-1,t-1) against the measured Lambda_max is
+            35 vs 6, 455 vs 4, 3003 vs 5, 6435 vs 6, 2629575 vs 44 -- factors 5.8x to 59763x --
+            and AT THE PRIZE log2 C(n-1,t-1) = 1048518.5 against harith's 128-bit target, i.e.
+            NON-BINDING BY ROUGHLY 2^1048392.  THE STRUCTURAL REASON IS R135's ITEM 3 IN DUAL
+            FORM: EKR constrains families avoiding ONE relation (disjointness, i = t) while a
+            fibre avoids relations 1..w, a much stronger condition on a much larger index set --
+            which is exactly why R135's Kneser colouring lost at 0 of 50 cells.  NO BANKED TYPE
+            THEOREM RE-DERIVES AS AN EKR COROLLARY
+   ITEM 5  SECOND NOETHER: NOT POSABLE, AND THE "IF YES" BRANCH ALSO DELIVERS WITH ITS MECHANISM
+   [SPLIT]  CORRECTED -- so both branches bank, as the brief allowed.  PRECONDITION TEST:
+   [KILL]   Noether II needs a symmetry parametrised by ARBITRARY FUNCTIONS on the base and
+            returns DIFFERENTIAL IDENTITIES among the field equations.  THE eps-FAMILY IS A
+            ONE-PARAMETER DEFORMATION OF THE DOMAIN (R110), with no symbol (R105) and no state
+            variable (R107) -- a global one-parameter deformation is not a function-valued gauge
+            parameter.  AND R104 ALREADY BANKED THE GAUGE SECTOR ABSENT ("gauge is three
+            quotients, not one symmetry"; the phase torus does not act on the configuration space
+            at all).  SO NOETHER II IS NOT POSABLE and the absence of a gauge sector is ONE MORE
+            NAMED ABSENCE
+   ITEM 5b AND YET THERE ARE IDENTITIES AMONG THE TOTALS -- THEY ARE ORTHOGONALITY, NOT GAUGE.
+   [THM]    Parseval splits by sigma-parity: Q(c) + E_even(c) = n*t identically, with Q the
+   [EXACT]  odd-sector energy (R107's action).  R94's Bochner identity is the same statement with
+            the even half rewritten through the fold; its banked form Q + (n/2)||fold c||^2 = 2nt
+            is for c = 1_A - 1_B (mass 2t), and FOR A 0/1 INDICATOR THE MASS IS t SO IT READS
+            Q + (n/2)||fold c||^2 = n*t -- DERIVED here rather than assumed, from
+            sum_{y<n/2}(c(y) -+ c(y+n/2))^2 = t -+ 2S with the two halves summing to 2t, and
+            VERIFIED with ZERO failures over 300 random configurations at each of n = 8, 16, 32.
+            SO THE TOTALS DO ACQUIRE INTERNAL STRUCTURE, an ORTHOGONAL SECTOR DECOMPOSITION --
+            but calling it BIANCHI would be the pun, because Bianchi identities come from a gauge
+            symmetry and ours come from orthogonality.  A useful scope note fell out: R94's
+            banked constant is mass-dependent and must be quoted with its configuration type
+   ITEM 6  ZERO-ERROR: THE CONFUSABILITY GRAPH IS A DISJOINT UNION OF CLIQUES, AND THAT SETTLES
+   [KILL]   THE WHOLE ITEM IN THREE LINES.  The band channel sends a configuration to its
+   [EXACT]  syndrome, so two inputs are confusable IFF THEY SHARE A SYNDROME -- AN EQUIVALENCE
+            RELATION.  Hence: independent sets pick at most one member per fibre, so
+            alpha(G) = THE NUMBER OF FIBRES; a union of cliques is PERFECT, so the Shannon
+            capacity is log alpha with NO GAP and Lovasz theta = alpha EXACTLY; and Lambda_max is
+            the MAXIMUM CLIQUE SIZE omega(G).  MEASURED exhaustively: (n,t,w,p) = (16,4,2,97)
+            gives alpha = 1609 and omega = 4; (16,6,2,97) gives 4728 and 5; (16,8,3,97) gives
+            12457 and 6; (16,8,2,193) gives 10817 and 6.  ALPHA AND OMEGA MOVE INDEPENDENTLY
+   ITEM 6b VERDICT: ZERO-ERROR CAPACITY IS THE WRONG INVARIANT, PROVABLY.  harith is a statement
+   [PLACE]  about the CLIQUE side of a graph whose INDEPENDENT-SET side is exactly solvable and
+            carries no information about it -- theta computes the fibre count and is BLIND to the
+            fibre sizes.  AND THE ENTIRE LOVASZ-theta APPARATUS IS INAPPLICABLE FOR A REASON, NOT
+            MERELY UNHELPFUL: theta was invented for the gap between alpha and the Shannon
+            capacity on IMPERFECT graphs (C_5), and OUR GRAPH IS PERFECT, so there is no gap to
+            exploit.  This composes exactly with the audited Schrijver level-1 null (AUDIT-199):
+            both say the SDP machinery has no gap available in this geometry, reached from two
+            unrelated directions.  PLACEMENT, NOT ROUTE, as the brief predicted
+   ITEM 7  F IS TOTAL BY DIRICHLET -- BANKED, WITH THE PROGRESSION CORRECTED.  The note's AP
+   [THM]    "1 mod 2^v" gives v_2(p-1) >= v, NOT = v, and F is the EXACT-DEPTH function (R131:
+   [CORR]   depth-exactness is what forces the Proth multiplier odd).  THE CORRECT PROGRESSION IS
+            p = 1 + 2^v (mod 2^{v+1}): gcd(1 + 2^v, 2^{v+1}) = 1 because 1 + 2^v is ODD for
+            v >= 1, so Dirichlet applies and every prime in that class has v_2(p-1) = v EXACTLY.
+            CHECKED against all twenty banked values of F: every one satisfies BOTH v_2(F-1) = v
+            AND F = 1 + 2^v mod 2^{v+1}.  ATTRIBUTION: Dirichlet's theorem on primes in
+            arithmetic progressions (own-knowledge, classical, unscanned but not in dispute).
+            FENCE UNCHANGED: totality says F is DEFINED at every depth and says NOTHING about
+            which depth nature uses -- R53/R54 stand and R131's minimality remains an aesthetic
+   REG     TWO REGISTRATIONS, AS INSTRUCTED, NOT RUN.  (a) R124's AUTOMATON/AIR ENTRY IS PROMOTED
+   [->FUT]  FROM "UNREACHED" TO REGISTERED: a minimal local update rule on configurations whose
+            fixed points are exactly the crystals.  Note for whoever runs it: R124's design law
+            binds (the statics must be the stationary measure), R105's no-symbol forces the
+            generator to be CONFIGURATION-DEPENDENT, and R137's flat/polynomial-growth finding
+            says not to expect rapid mixing -- which R124 already showed would DISPROVE harith
+            anyway.  (b) THE COVARIANCE AUDIT is registered and NOT run: classify every census
+            observable as AGL-covariant (physical) or generator-dependent (artifact), with B6's
+            translation-permutes-cosets proof as the template and R102's 8 = 185^17 as the
+            caught-in-the-act example
+   FENCE   ATTRIBUTION AND SCOPE.  OWN-KNOWLEDGE, UNSCANNED, AND NONE LOAD-BEARING: the UHF
+   [MAND]   unique-trace theorem (item 3's CORRECTION is a computation about weighted averages
+            and stands without it), the exact EKR statement (item 4 dies on the precondition test
+            before EKR's constant is used, and the ratios only make the margin vivid), Lovasz
+            theta (item 6 rests on the graph being a union of cliques, which is proved here), and
+            Dirichlet (classical, not in dispute).  NO ROUTE CLAIMS ANYWHERE.  The pantheon frame
+            is SCAFFOLDING: no verdict above cites a thinker as authority, and the two items that
+            most invited pastiche -- reciprocity and Bianchi -- both resolve into precise
+            statements about what the type does and does not admit.  BIT-GAIN ZERO
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The two items expected to be soft both harden into theorems: the
+**tower bottom** is the weight and strictly nothing else — verified on 200 random configurations at
+three sizes and confirmed from the syndrome side by iterating B7's intertwining, which leaves exactly
+the `r = 0` row, so Hawking's evaporation endpoint is in our vocabulary **the always-imposed total**, a
+single conserved number rather than a configuration; and **transpose reciprocity** is not merely
+uninstantiated but **impossible**, because `n | p−1` and `p | n−1` force `n ≤ p−1 ≤ n−2` (exhaustively
+empty over `[2,400]²`) so the type's own admissibility condition is **anti-symmetric in the two roles**,
+with the type requirements failing independently since exchanging them needs `p` to be a 2-power and
+`n` to be prime. The item expected to land is **corrected**: the operator tower really is the `2^∞`
+UHF/CAR pattern (fibres of size 2 give unital multiplicity-2 embeddings), but *"the powder average is
+the unique trace"* is **false** — the unique trace is the **uniform** average, a single
+orbit-size-weighted functional of the powder data that cannot recover it whenever there are two or more
+Galois orbits, which is always. And the sharpest of the seven is Shannon's: the band channel's
+confusability relation is an **equivalence**, so the confusability graph is a **disjoint union of
+cliques**, hence **perfect** — `α = θ =` the fibre count (measured 1609, 4728, 12457, 10817 against
+`ω = Λ_max` of 4, 5, 6, 6), so **zero-error capacity is provably the wrong invariant**, and the entire
+Lovász-`θ` apparatus is inapplicable *for a reason*: it exists to close a gap that a perfect graph does
+not have — the same verdict AUDIT-199 reached for Schrijver level 1, from an unrelated direction. EKR
+is non-binding by `2^1048392` at the prize and dies on the precondition test first (a fibre is not
+intersecting); Noether II is not posable (the `ε`-family is a global one-parameter deformation, not a
+function-valued gauge parameter, and R104 already banked the gauge sector absent) while its "if yes"
+branch delivers anyway with the mechanism corrected — the totals *do* carry an orthogonal sector
+decomposition, `Q + E_even = n·t`, which is R94's Bochner identity restated for `0/1` mass and verified
+with zero failures, but it is **orthogonality, not Bianchi**; and `F` is **total by Dirichlet** on the
+corrected progression `1 + 2^v (mod 2^{v+1})`, checked against all twenty banked values, with the
+`R53/R54` fence unchanged.
+
+---

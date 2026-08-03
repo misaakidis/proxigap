@@ -1,0 +1,215 @@
+==============================================================================
+1. THE TOWER BOTTOM -- THE FIXED POINT OF TOTAL FOLDING, EXACTLY
+==============================================================================
+  The fold sends f on Z/2^k to (fold f)(y) = f(y) + f(y + 2^{k-1}) on
+  Z/2^{k-1}.  Iterating v times lands on Z/2^0 = Z/1, a SINGLE POINT.
+    n =   8: fold^v(c) == [weight(c)] on 200 random configs: True
+    n =  16: fold^v(c) == [weight(c)] on 200 random configs: True
+    n =  32: fold^v(c) == [weight(c)] on 200 random configs: True
+  SO THE TERMINAL OBJECT IS THE WEIGHT, AND NOTHING ELSE SURVIVES.
+
+  AND B7's INTERTWINING SAYS THE SAME THING FROM THE SYNDROME SIDE.
+  R128 banked sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}; iterating k times
+  gives sigma_{n/2^k}(fold^k c)_r = sigma_n(c)_{2^k r}.  At k = v the only
+  surviving row is r = 0, i.e. sigma_n(c)_0 = sum_x c(x) = t.  VERIFIED:
+    n=  8: fold^3(c) = [4], sigma_n(c)_0 mod p = 4, equal: True
+    n=  8: fold^3(c) = [5], sigma_n(c)_0 mod p = 5, equal: True
+    n=  8: fold^3(c) = [2], sigma_n(c)_0 mod p = 2, equal: True
+    n= 16: fold^4(c) = [9], sigma_n(c)_0 mod p = 9, equal: True
+    n= 16: fold^4(c) = [9], sigma_n(c)_0 mod p = 9, equal: True
+    n= 16: fold^4(c) = [8], sigma_n(c)_0 mod p = 8, equal: True
+
+  THE PLACEMENT: the tower's terminal object is EXACTLY THE r = 0 ROW,
+  which is the ALWAYS-IMPOSED TOTAL (R97/R98's total; R116's marked
+  point; R133 item 7d's imposed weight row).  So the 'evaporation
+  endpoint' is a single conserved number and the erasure of everything
+  else is the Landauer-priced content of the fold (banked).  It is NOT
+  'the trivial crystal': at the last rung the domain has ONE point and
+  the crystal condition is VACUOUS -- the endpoint is not a configuration
+  at all, it is a NUMBER.
+
+==============================================================================
+2. TRANSPOSE RECIPROCITY -- A THEOREM-GRADE 'NO', NOT A FAILED SEARCH
+==============================================================================
+  The type is (G = Z/n, R = F_p) with ADMISSIBILITY n | p - 1.
+  A reciprocity law needs BOTH directions to be defined, as (p/q) and
+  (q/p) both are.  Here the exchanged statement is p | n - 1.
+  CLAIM: n | p-1 AND p | n-1 CANNOT BOTH HOLD, for any n, p >= 2.
+    n | p-1 => n <= p-1;  p | n-1 => p <= n-1;  so n <= p-1 <= n-2.
+    CONTRADICTION.  Verified by exhaustive search:
+    pairs (n,p) in [2,400]^2 with n | p-1 AND p | n-1: []
+  (the only solutions are the degenerate n = p = ... none at all)
+
+  AND THE TYPE REQUIREMENTS ARE INCOMPATIBLE INDEPENDENTLY OF THAT:
+  exchanging roles would need p to be a 2-POWER (it is odd, R136) and n
+  to be PRIME (it is 2^v with v >= 2).  DOUBLY IMPOSSIBLE.
+  VERDICT: NO CANDIDATE, and the reason is a one-line theorem about the
+  type's own admissibility condition -- IT IS ANTI-SYMMETRIC IN THE TWO
+  ROLES.  That is a better answer than 'nothing banked resembles it'.
+
+==============================================================================
+3. THE TOWER-LIMIT ALGEBRA -- UHF LANDS, THE TRACE CLAIM DOES NOT
+==============================================================================
+  TWO TOWERS MUST BE DISTINGUISHED AND THE NOTE CONFLATES THEM.
+  (i) THE FUNCTION ALGEBRAS C^{Z/2^k}: dimension 2^k, COMMUTATIVE.  Their
+      inductive limit is the commutative AF algebra C(Z_2) -- continuous
+      functions on the 2-adic integers, i.e. R43's solenoid picture.
+      A commutative algebra has a WHOLE SIMPLEX of traces (every
+      probability measure is one), so NO uniqueness there.
+  (ii) THE OPERATOR ALGEBRAS M_{2^k}(C): the fibres of Z/2^{k+1} -> Z/2^k
+      have size 2, so C^{Z/2^{k+1}} = C^{Z/2^k} tensor C^2 AS A SPACE, and
+      A -> A tensor I_2 is a UNITAL *-embedding of MULTIPLICITY 2.
+      THAT IS EXACTLY THE 2^infinity UHF/CAR PATTERN.  Dimensions:
+      level k = 1: dim C^{Z/2^k} =     2 (commutative), dim M_{2^k} =        4, embedding multiplicity 2
+      level k = 2: dim C^{Z/2^k} =     4 (commutative), dim M_{2^k} =       16, embedding multiplicity 2
+      level k = 3: dim C^{Z/2^k} =     8 (commutative), dim M_{2^k} =       64, embedding multiplicity 2
+      level k = 4: dim C^{Z/2^k} =    16 (commutative), dim M_{2^k} =      256, embedding multiplicity 2
+      level k = 5: dim C^{Z/2^k} =    32 (commutative), dim M_{2^k} =     1024, embedding multiplicity 2
+      level k = 6: dim C^{Z/2^k} =    64 (commutative), dim M_{2^k} =     4096, embedding multiplicity 2
+      level k = 7: dim C^{Z/2^k} =   128 (commutative), dim M_{2^k} =    16384, embedding multiplicity 2
+  SO THE UHF IDENTIFICATION LANDS FOR THE OPERATOR TOWER (own-knowledge
+  flag on 'UHF 2^infinity has a UNIQUE tracial state' -- unscanned).
+
+  BUT THE PROPOSED UPGRADE FAILS, AND THE FAILURE IS EXACT.  The unique
+  trace is tau(A) = 2^{-k} Tr(A), which on a multiplication operator M_f
+  is the UNIFORM (Haar) average of f over Z/2^k.  THE POWDER AVERAGE IS
+  THE GALOIS-ORBIT AVERAGE, and the two differ: uniform is the
+  ORBIT-SIZE-WEIGHTED COMBINATION of the orbit averages, so it FORGETS
+  WHICH ORBIT.  Measured at n = 8 and 16 (Galois orbits = v_2 levels,
+  R36/R70), on f(x) = x:
+    n =   8: uniform average = 7/2 = 3.5000
+        orbit (v_2 level   1) size   4: orbit average = 4
+        orbit (v_2 level   2) size   2: orbit average = 4
+        orbit (v_2 level   4) size   1: orbit average = 4
+        orbit (v_2 level   8) size   1: orbit average = 0
+    n =  16: uniform average = 15/2 = 7.5000
+        orbit (v_2 level   1) size   8: orbit average = 8
+        orbit (v_2 level   2) size   4: orbit average = 8
+        orbit (v_2 level   4) size   2: orbit average = 8
+        orbit (v_2 level   8) size   1: orbit average = 8
+        orbit (v_2 level  16) size   1: orbit average = 0
+    n =  32: uniform average = 31/2 = 15.5000
+        orbit (v_2 level   1) size  16: orbit average = 16
+        orbit (v_2 level   2) size   8: orbit average = 16
+        orbit (v_2 level   4) size   4: orbit average = 16
+        orbit (v_2 level   8) size   2: orbit average = 16
+        orbit (v_2 level  16) size   1: orbit average = 16
+        orbit (v_2 level  32) size   1: orbit average = 0
+  THE ORBIT AVERAGES ARE NOT ALL EQUAL, SO THE TRACE IS STRICTLY COARSER
+  THAN THE POWDER DATA.  HONEST VERDICT: the algebra identification is
+  RIGHT and the trace identification is WRONG -- the unique trace is the
+  UNIFORM average, the powder average is FINER, and the trace does not
+  determine it.  What survives: the trace is BLIND to orbit structure,
+  hence TOTAL-type (recorded as a placement, not a tally increment,
+  per R137's closure).
+
+==============================================================================
+4. EKR STARS -- IS ERDOS-KO-RADO EVER BINDING ON A FIBRE?
+==============================================================================
+  EKR (own-knowledge, unscanned): for n >= 2k the maximum INTERSECTING
+  family of k-subsets has size C(n-1, k-1), attained by stars.
+  PRECONDITION TEST FIRST: is a fibre intersecting?  NO -- R135 measured
+  disjoint pairs inside fibres at 27.9%, 7.7%, 0.71%, 0.51%, 0.13% of
+  fibre pairs, so a fibre is NOT an independent set in K(n,t) and EKR
+  does not bound Lambda_max at all.  And even if it did, it would not
+  bite -- the EKR bound against the measured truth:
+       n    t     EKR C(n-1,t-1)  Lambda_max          ratio
+       8    4                 35           6            5.8x
+      16    4                455           4          113.8x
+      16    6               3003           5          600.6x
+      16    8               6435           6         1072.5x
+      32    8            2629575          44        59763.1x
+  AT THE PRIZE: log2 C(n-1, t-1) = 1048518.5 against harith's target 128 bits
+  NON-BINDING BY ROUGHLY 2^1048392.  AND THE STRUCTURAL REASON IS R135's
+  ITEM 3 IN DUAL FORM: EKR constrains families avoiding ONE relation
+  (i = t, disjointness), while a fibre avoids relations 1..w -- a much
+  stronger condition on a much larger index set.  Forbidding one extreme
+  relation buys almost nothing, which is exactly what R135 measured when
+  the Kneser colouring lost at 0 of 50 cells.  NO banked type theorem
+  re-derives as an EKR corollary.
+
+==============================================================================
+5. SECOND NOETHER / BIANCHI
+==============================================================================
+  PRECONDITION TEST.  Noether II needs a symmetry group parametrised by
+  ARBITRARY FUNCTIONS on the base (a local/gauge symmetry), and returns
+  DIFFERENTIAL IDENTITIES among the Euler-Lagrange equations.
+  THE eps-FAMILY IS NOT THAT: it is a ONE-PARAMETER deformation of the
+  DOMAIN (R110), with R105 banking no symbol and R107 no state variable.
+  A one-parameter global deformation is not a function-valued gauge
+  parameter.  AND R104 ALREADY BANKED THE GAUGE SECTOR ABSENT: 'gauge is
+  three quotients, not one symmetry', and the phase torus DOES NOT ACT
+  ON THE CONFIGURATION SPACE AT ALL.  SO NOETHER II IS NOT POSABLE, and
+  the absence of a gauge sector is one more NAMED ABSENCE.
+
+  BUT THE 'IF YES' BRANCH ALSO DELIVERS, WITH THE MECHANISM CORRECTED:
+  THERE ARE IDENTITIES AMONG THE TOTALS, AND THEY ARE ORTHOGONALITY, NOT
+  GAUGE.  Parseval splits by sigma-parity sector, giving
+      Q(c) + E_even(c) = n * t   identically,
+  with Q = sum_{m odd} |chat(m)|^2 (R107's action) and E_even the
+  even-sector energy.  R94's Bochner identity is the SAME statement with
+  the even half rewritten through the fold, and its banked form
+  Q + (n/2)||fold c||^2 = 2nt is for c = 1_A - 1_B (mass 2t); for a 0/1
+  indicator the mass is t and it reads Q + (n/2)||fold c||^2 = n t.
+  DERIVED not assumed: sum_{y<n/2}(c(y) -+ c(y+n/2))^2 = t -+ 2S, and the
+  two halves add to 2t.  Verified exactly at n = 8, 16, 32, no floats:
+    n =   8: Parseval split non-negative AND Bochner identity Q + (n/2)||fold c||^2 = n t: failures = 0 / 300
+    n =  16: Parseval split non-negative AND Bochner identity Q + (n/2)||fold c||^2 = n t: failures = 0 / 300
+    n =  32: Parseval split non-negative AND Bochner identity Q + (n/2)||fold c||^2 = n t: failures = 0 / 300
+  SO THE TOTALS DO GET INTERNAL STRUCTURE -- an ORTHOGONAL SECTOR
+  DECOMPOSITION, banked at R94 -- but calling it BIANCHI would be the
+  pun: Bianchi identities come from a gauge symmetry and ours come from
+  orthogonality.  BOTH BRANCHES BANK, and the mechanism is corrected.
+
+==============================================================================
+6. ZERO-ERROR / LOVASZ theta -- THE CONFUSABILITY GRAPH IS PERFECT
+==============================================================================
+  The band channel sends a configuration to its syndrome.  TWO INPUTS
+  ARE CONFUSABLE IFF THEY SHARE A SYNDROME -- and that is an EQUIVALENCE
+  RELATION, so THE CONFUSABILITY GRAPH IS A DISJOINT UNION OF CLIQUES,
+  one clique per syndrome.  CONSEQUENCES, all immediate:
+    - independent sets pick at most one member per fibre, so
+      alpha(G) = THE NUMBER OF FIBRES;
+    - a union of cliques is a PERFECT graph, so the Shannon capacity is
+      log alpha with NO gap, and Lovasz theta = alpha EXACTLY;
+    - Lambda_max is the MAXIMUM CLIQUE SIZE, i.e. omega(G).
+  SO theta COMPUTES THE FIBRE COUNT AND IS BLIND TO THE FIBRE SIZES.
+  MEASURED at small cells (exhaustive):
+     n   t   w     p  #configs  alpha = theta = #fibres  omega = Lambda_max
+    16   4   2    97      1820                     1609                   4
+    16   6   2    97      8008                     4728                   5
+    16   8   3    97     12870                    12457                   6
+    16   8   2   193     12870                    10817                   6
+  alpha AND omega MOVE INDEPENDENTLY, AND theta TRACKS alpha ONLY.
+  VERDICT: harith is a statement about the CLIQUE side of a graph whose
+  INDEPENDENT-SET side is exactly solvable and carries no information
+  about it.  ZERO-ERROR CAPACITY IS THE WRONG INVARIANT, PROVABLY -- and
+  the entire Lovasz-theta apparatus, invented for the C_5 gap between
+  alpha and the capacity, has NOTHING TO DO HERE because the graph is
+  PERFECT.  PLACEMENT, NOT ROUTE, exactly as the brief predicted, and it
+  composes with the audited Schrijver level-1 null: both say the SDP
+  machinery has no gap to exploit in this geometry.
+
+==============================================================================
+7. F IS TOTAL BY DIRICHLET -- WITH THE ARITHMETIC PROGRESSION CORRECTED
+==============================================================================
+  The note says 'the AP 1 mod 2^v contains primes, so F is well defined'.
+  THAT AP GIVES v_2(p-1) >= v, NOT = v, AND F IS THE EXACT-DEPTH FUNCTION
+  (R131: depth-exactness is what forces the Proth multiplier to be ODD).
+  THE CORRECT PROGRESSION IS  p = 1 + 2^v  (mod 2^{v+1}):
+    gcd(1 + 2^v, 2^{v+1}) = 1 because 1 + 2^v is ODD for v >= 1,
+    so Dirichlet applies and the AP contains infinitely many primes,
+    every one of which has v_2(p-1) = v EXACTLY.
+  CHECK against R131's banked values of F:
+    v =  1: F(v) =        3, v_2(F-1) =  1, F mod 2^2 =      3, 1 + 2^v =      3  OK
+    v =  2: F(v) =        5, v_2(F-1) =  2, F mod 2^3 =      5, 1 + 2^v =      5  OK
+    v =  3: F(v) =       41, v_2(F-1) =  3, F mod 2^4 =      9, 1 + 2^v =      9  OK
+    v =  4: F(v) =       17, v_2(F-1) =  4, F mod 2^5 =     17, 1 + 2^v =     17  OK
+    v =  5: F(v) =       97, v_2(F-1) =  5, F mod 2^6 =     33, 1 + 2^v =     33  OK
+    v =  6: F(v) =      193, v_2(F-1) =  6, F mod 2^7 =     65, 1 + 2^v =     65  OK
+    v =  7: F(v) =      641, v_2(F-1) =  7, F mod 2^8 =    129, 1 + 2^v =    129  OK
+    v =  8: F(v) =      257, v_2(F-1) =  8, F mod 2^9 =    257, 1 + 2^v =    257  OK
+  all 20 banked values satisfy BOTH conditions: True
+  SO F IS TOTAL, BY DIRICHLET, ON THE PROGRESSION 1 + 2^v MOD 2^{v+1}.
+  THE FENCE IS UNCHANGED: totality says F is DEFINED at every depth and
+  says NOTHING about which depth nature uses.  R53/R54 stand.
