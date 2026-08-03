@@ -69,6 +69,13 @@ banked.
   structured-SIS attacks; dual Hahn/Askey scheme (name confirmation
   only); percolation on trees; Baake–Grimm aperiodic diffraction.
 
+## Hygiene flag
+
+Commit 2c6627a (this note's initial commit) carries a mistyped
+session-URL domain in its trailer ("claude.ac.com"). Pushed before
+caught; history NOT rewritten per standing rule (c3d4df8 precedent).
+Correct trailer resumes from the next commit.
+
 ## Fences
 
 The perfect-graph unification is a NAMING candidate until the
