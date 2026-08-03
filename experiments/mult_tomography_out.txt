@@ -1,0 +1,142 @@
+==============================================================================
+0.  SANITY -- the character tables
+==============================================================================
+  n= 16: (Z/n)* = Z/2 x Z/2^2, order 8, 8 characters; generators verified (5 has order 4, -1 outside <5>); orthogonality residual 9.55e-16
+  n= 32: (Z/n)* = Z/2 x Z/2^3, order 16, 16 characters; generators verified (5 has order 8, -1 outside <5>); orthogonality residual 1.18e-14
+  n= 16 over F_97: zeta = 22 of order 4; exact orthogonality failures 0
+        character orders: {1: 1, 2: 3, 4: 4}  (order-2 characters: [(0, 2), (1, 0), (1, 2)])
+  n= 32 over F_193: zeta = 43 of order 8; exact orthogonality failures 0
+        character orders: {1: 1, 2: 3, 4: 4, 8: 8}  (order-2 characters: [(0, 4), (1, 0), (1, 4)])
+
+==============================================================================
+1.  A STRUCTURAL FACT ABOUT THE CONTROL, BEFORE ANY MEASUREMENT
+==============================================================================
+  A BLOCK pair has delta with a proper period d | n, d < n.  Then
+  sigma_r(delta) = (sum over one period) * (sum_{k<n/d} z^{r d k}), and the second
+  factor vanishes unless (n/d) | r.  Since n/d is an even power of two and r is odd,
+  it never divides r: EVERY BLOCK PAIR HAS IDENTICALLY ZERO ODD-ROW CONTENT.
+  So the block class is not a comparison class on the odd sector -- it is zero there
+  by a one-line argument, and the run below uses it as a PIPELINE CONTROL (any
+  nonzero block component would be a bug).  The dichotomy is therefore entirely a
+  statement about the shape of the SPORADIC spectra.
+
+==============================================================================
+2.  CELL n=16 t=6 q=2 p=97  --  full pair enumeration (R159 protocol)
+==============================================================================
+  BLOCK: 168 pairs, 6 distinct differences; odd-row content identically zero for 168 of them
+        -> nothing to project: the class is zero on the odd sector (control behaves exactly as the argument above requires)
+  SPORADIC: 4520 pairs, 264 distinct differences; odd-row content identically zero for 0 of them
+        exact structure: row 1 of the window vanishes in 4520/4520 (it is a window row, so this is forced); content invariant under u -> u^-1 in 0/4520
+        exact F_p spectra of the 4520 with nonzero content:
+          support size (number of characters with S(chi) != 0): {5: 1096, 6: 1832, 7: 556, 8: 1036}   [out of 8 characters]
+          per-character nonzero rate: {'(0, 0)': '62.9%', '(0, 1)': '96.7%', '(0, 2)': '60.7%', '(0, 3)': '96.7%', '(1, 0)': '62.9%', '(1, 1)': '96.7%', '(1, 2)': '60.7%', '(1, 3)': '96.7%'}
+        centered-lift power spectrum (LIFT-DEPENDENT):
+          mean participation ratio 3.911 of 8 (=48.9% of the maximum: 1 = one character, 8 = flat)
+          mean top-character mass fraction 0.4054 (flat would be 0.1250)
+          mean normalized power per character (a, b) [order]:
+            (0, 0) order  1: 0.1128
+            (0, 1) order  4: 0.1062
+            (0, 2) order  2: 0.1599
+            (0, 3) order  4: 0.1062
+            (1, 0) order  2: 0.1285
+            (1, 1) order  4: 0.1161
+            (1, 2) order  2: 0.1542
+            (1, 3) order  4: 0.1161
+          max asymmetry between chi and its conjugate: 4.16e-17 (integrality of delta forces |S(chi)| = |S(chi-bar)| per pair)
+  NULL CONTROL: 3999 random disjoint differences, same support-size profile,
+        no collision condition imposed.
+          support size: {1: 6, 2: 25, 3: 83, 4: 109, 5: 586, 6: 1063, 7: 1258, 8: 869}
+          row 1 vanishes in 40/3999; inversion-symmetric in 56/3999
+          mean participation ratio 4.039 of 8; mean top-character mass 0.3830
+          per-character nonzero rate: {'(0, 0)': '64.0%', '(0, 1)': '93.5%', '(0, 2)': '72.7%', '(0, 3)': '93.5%', '(1, 0)': '64.0%', '(1, 1)': '92.9%', '(1, 2)': '71.7%', '(1, 3)': '92.9%'}
+
+==============================================================================
+2.  CELL n=16 t=8 q=2 p=97  --  full pair enumeration (R159 protocol)
+==============================================================================
+  BLOCK: 423 pairs, 9 distinct differences; odd-row content identically zero for 423 of them
+        -> nothing to project: the class is zero on the odd sector (control behaves exactly as the argument above requires)
+  SPORADIC: 11504 pairs, 288 distinct differences; odd-row content identically zero for 0 of them
+        exact structure: row 1 of the window vanishes in 11504/11504 (it is a window row, so this is forced); content invariant under u -> u^-1 in 0/11504
+        exact F_p spectra of the 11504 with nonzero content:
+          support size (number of characters with S(chi) != 0): {5: 2652, 6: 4472, 7: 1744, 8: 2636}   [out of 8 characters]
+          per-character nonzero rate: {'(0, 0)': '63.9%', '(0, 1)': '96.4%', '(0, 2)': '62.3%', '(0, 3)': '96.4%', '(1, 0)': '63.9%', '(1, 1)': '96.4%', '(1, 2)': '62.3%', '(1, 3)': '96.4%'}
+        centered-lift power spectrum (LIFT-DEPENDENT):
+          mean participation ratio 3.940 of 8 (=49.2% of the maximum: 1 = one character, 8 = flat)
+          mean top-character mass fraction 0.3992 (flat would be 0.1250)
+          mean normalized power per character (a, b) [order]:
+            (0, 0) order  1: 0.1125
+            (0, 1) order  4: 0.1098
+            (0, 2) order  2: 0.1511
+            (0, 3) order  4: 0.1098
+            (1, 0) order  2: 0.1307
+            (1, 1) order  4: 0.1161
+            (1, 2) order  2: 0.1541
+            (1, 3) order  4: 0.1161
+          max asymmetry between chi and its conjugate: 2.78e-17 (integrality of delta forces |S(chi)| = |S(chi-bar)| per pair)
+  NULL CONTROL: 3999 random disjoint differences, same support-size profile,
+        no collision condition imposed.
+          support size: {1: 2, 2: 15, 3: 73, 4: 105, 5: 527, 6: 1072, 7: 1300, 8: 905}
+          row 1 vanishes in 32/3999; inversion-symmetric in 48/3999
+          mean participation ratio 4.035 of 8; mean top-character mass 0.3834
+          per-character nonzero rate: {'(0, 0)': '65.7%', '(0, 1)': '93.7%', '(0, 2)': '73.3%', '(0, 3)': '93.7%', '(1, 0)': '64.9%', '(1, 1)': '93.5%', '(1, 2)': '73.8%', '(1, 3)': '93.5%'}
+
+==============================================================================
+2.  CELL n=32 t=8 q=2 p=193  --  difference enumeration, support s <= 5
+==============================================================================
+  BLOCK: 28 pairs, 28 distinct differences; odd-row content identically zero for 28 of them
+        -> nothing to project: the class is zero on the odd sector (control behaves exactly as the argument above requires)
+  SPORADIC: 228144 pairs, 228144 distinct differences; odd-row content identically zero for 0 of them
+        exact structure: row 1 of the window vanishes in 228144/228144 (it is a window row, so this is forced); content invariant under u -> u^-1 in 0/228144
+        exact F_p spectra of the 228144 with nonzero content:
+          support size (number of characters with S(chi) != 0): {5: 84, 6: 168, 7: 268, 8: 632, 9: 3270, 10: 7082, 11: 10560, 12: 21716, 13: 43748, 14: 60146, 15: 58682, 16: 21788}   [out of 16 characters]
+          per-character nonzero rate: {'(0, 0)': '49.1%', '(0, 1)': '98.6%', '(0, 2)': '88.1%', '(0, 3)': '98.6%', '(0, 4)': '65.1%', '(0, 5)': '98.6%', '(0, 6)': '88.1%', '(0, 7)': '98.6%', '(1, 0)': '49.1%', '(1, 1)': '98.6%', '(1, 2)': '88.1%', '(1, 3)': '98.6%', '(1, 4)': '65.1%', '(1, 5)': '98.6%', '(1, 6)': '88.1%', '(1, 7)': '98.6%'}
+        centered-lift power spectrum (LIFT-DEPENDENT):
+          mean participation ratio 8.416 of 16 (=52.6% of the maximum: 1 = one character, 16 = flat)
+          mean top-character mass fraction 0.2103 (flat would be 0.0625)
+          mean normalized power per character (a, b) [order]:
+            (0, 0) order  1: 0.0625
+            (0, 1) order  8: 0.0626
+            (0, 2) order  4: 0.0630
+            (0, 3) order  8: 0.0624
+            (0, 4) order  2: 0.0625
+            (0, 5) order  8: 0.0624
+            (0, 6) order  4: 0.0630
+            (0, 7) order  8: 0.0626
+            (1, 0) order  2: 0.0628
+            (1, 1) order  8: 0.0625
+            (1, 2) order  4: 0.0620
+            (1, 3) order  8: 0.0624
+            (1, 4) order  2: 0.0623
+            (1, 5) order  8: 0.0624
+            (1, 6) order  4: 0.0620
+            (1, 7) order  8: 0.0625
+          max asymmetry between chi and its conjugate: 6.94e-17 (integrality of delta forces |S(chi)| = |S(chi-bar)| per pair)
+  NULL CONTROL: 4000 random disjoint differences, same support-size profile,
+        no collision condition imposed.
+          support size: {6: 5, 7: 3, 8: 14, 9: 45, 10: 113, 11: 192, 12: 387, 13: 723, 14: 1082, 15: 1056, 16: 380}
+          row 1 vanishes in 23/4000; inversion-symmetric in 0/4000
+          mean participation ratio 8.400 of 16; mean top-character mass 0.2109
+          per-character nonzero rate: {'(0, 0)': '49.5%', '(0, 1)': '99.0%', '(0, 2)': '87.9%', '(0, 3)': '99.0%', '(0, 4)': '64.8%', '(0, 5)': '99.0%', '(0, 6)': '87.9%', '(0, 7)': '99.0%', '(1, 0)': '50.0%', '(1, 1)': '98.9%', '(1, 2)': '88.2%', '(1, 3)': '98.9%', '(1, 4)': '65.1%', '(1, 5)': '98.9%', '(1, 6)': '88.2%', '(1, 7)': '98.9%'}
+
+==============================================================================
+3.  THE DICHOTOMY
+==============================================================================
+  Pre-registered question: does sporadic odd-row content CONCENTRATE on few
+  multiplicative characters (notably an order-2 one) or is it SPREAD?
+
+  n=16 t=6 p=97: 4520 sporadic differences with nonzero odd content
+      support sizes {5: 1096, 6: 1832, 7: 556, 8: 1036}: smallest 5, full-support share 22.9%
+      participation ratio 3.911/8 = 48.9% of flat; top-character mass 0.4054 vs 0.1250 flat
+      matched null (no collision condition): participation 4.039, top mass 0.3830, support sizes {1: 6, 2: 25, 3: 83, 4: 109, 5: 586, 6: 1063, 7: 1258, 8: 869}
+  n=16 t=8 p=97: 11504 sporadic differences with nonzero odd content
+      support sizes {5: 2652, 6: 4472, 7: 1744, 8: 2636}: smallest 5, full-support share 22.9%
+      participation ratio 3.940/8 = 49.2% of flat; top-character mass 0.3992 vs 0.1250 flat
+      matched null (no collision condition): participation 4.035, top mass 0.3834, support sizes {1: 2, 2: 15, 3: 73, 4: 105, 5: 527, 6: 1072, 7: 1300, 8: 905}
+  n=32 t=8 p=193: 228144 sporadic differences with nonzero odd content
+      support sizes {5: 84, 6: 168, 7: 268, 8: 632, 9: 3270, 10: 7082, 11: 10560, 12: 21716, 13: 43748, 14: 60146, 15: 58682, 16: 21788}: smallest 5, full-support share 9.6%
+      participation ratio 8.416/16 = 52.6% of flat; top-character mass 0.2103 vs 0.0625 flat
+      matched null (no collision condition): participation 8.400, top mass 0.2109, support sizes {6: 5, 7: 3, 8: 14, 9: 45, 10: 113, 11: 192, 12: 387, 13: 723, 14: 1082, 15: 1056, 16: 380}
+
+  Read the numbers above; the verdict is stated in notes/mult_tomography.md.
+  Counting law: lens on family B, no route claim, no interpretation beyond the
+  dichotomy.
