@@ -1,0 +1,215 @@
+==============================================================================
+0. CONSULT-BACKWARDS, RUN FIRST
+==============================================================================
+  (i)   R163a banks the mass LADDER as DERIVED and its CALIBRATION as
+        NOT derived (the four-case constants law).  So dimensionless
+        ratios are the ONLY neutrino observable the ladder can speak
+        to -- which is what makes item (a) sharper than briefed.
+  (ii)  R157 banks ACCESSIBLE + LEDGER = log2 C(n,t) and CRUNCH = HEAT
+        DEATH, WITH A SCOPE CONDITION ALREADY FOUND: the fully-erased
+        endpoint requires n = 2^v (measured at (12,6): five terminal
+        objects, 2.322 bits still accessible).
+  (iii) R138 ITEM 1b ALREADY CLOSED THE HAWKING CIRCLE, in the same
+        round that opened it: 'AND THE PLACEMENT IS THE ANSWER TO
+        HAWKING'S QUESTION IN OUR VOCABULARY: THE TERMINAL OBJECT IS
+        THE ALWAYS-IMPOSED TOTAL.'  The brief's instruction to 'say
+        that this closes R138's Hawking-endpoint circle' MISATTRIBUTES
+        the closure to this round.
+  (iv)  R139's STAMP: at v = infinity the tower does not close and
+        'genesis joins Hawking's endpoint as ill-posed'.  So the
+        evaporation claim needs a SECOND hypothesis, finite v.
+  (v)   R169d (this window) found the oscillation observable has no
+        in-model argument, so the ladder placement the stake rests on
+        is conditional twice over.
+
+==============================================================================
+A. THE MASS ORDERING -- STAKE THE SHAPE, AND THEN AUDIT THE SHAPE
+==============================================================================
+  A1.  THE LADDER DOES EXCLUDE INVERTED ORDERING, AND THE ARGUMENT IS
+  ONE INEQUALITY.  Inverted ordering is TWO-HEAVY-ONE-LIGHT: the two
+  heavy states are QUASI-DEGENERATE, their m^2 ratio being
+  1 + Delta m^2_21 / m^2_1.  With the measured splittings the required
+  ratio is at most:
+    Delta m^2_21 = 7.420e-05 eV^2, |Delta m^2_31| = 2.510e-03 eV^2
+    inverted ordering needs m2^2/m1^2 = 1 + 7.420e-05/m1^2 with
+    m1^2 >= |Delta m^2_31| - Delta m^2_21 = 2.436e-03, so
+    m2^2/m1^2 <= 1.0305
+  ON THE LADDER m_l = 2^l THE SMALLEST RATIO BETWEEN DISTINCT LEVELS
+  IS EXACTLY 4 (consecutive levels), since m_l^2 = 4^l:
+    levels 0,1: m^2 ratio = 4/1 = 4
+    levels 1,2: m^2 ratio = 16/4 = 4
+    levels 2,3: m^2 ratio = 64/16 = 4
+    levels 3,4: m^2 ratio = 256/64 = 4
+    levels 4,5: m^2 ratio = 1024/256 = 4
+    4 vs the required <= 1.0305: THE LADDER CANNOT PRODUCE A
+    QUASI-DEGENERATE PAIR, SO INVERTED ORDERING IS EXCLUDED.  THE
+    STAKE HOLDS AND IT IS A ONE-LINE CONSEQUENCE OF 'STRICTLY
+    HIERARCHICAL', not of any fit.
+
+  A2.  BUT THE VALUES REFUSAL IS TOO GENEROUS, AND THIS IS THE ROUND'S
+  FIRST CORRECTION.  With masses on the ladder at levels l1 < l2 < l3,
+      Delta m^2_21 = 4^{l2} - 4^{l1},  Delta m^2_31 = 4^{l3} - 4^{l1},
+  so the RATIO is R(a,b) = (4^a - 1)/(4^b - 1) with a = l3 - l1 and
+  b = l2 - l1 -- INDEPENDENT OF l1, hence independent of the missing
+  calibration.  THE RATIO IS THEREFORE A SHAPE DATUM, NOT A VALUE, AND
+  THE LADDER IS ANSWERABLE FOR IT.  OBSERVED:
+    R_observed = |Delta m^2_31| / Delta m^2_21 = 33.827
+
+  EXHAUSTIVE ENUMERATION over the ENTIRE assignment freedom, a > b >= 1
+  up to 24 (the value depends only on (a,b), so this is every possible
+  placement of three levels on the ladder):
+    the eight achievable ratios closest to the observed value:
+      (a,b) = ( 3, 1)  R =                 21 =     21.00000   relative miss   37.92%
+      (a,b) = ( 4, 2)  R =                 17 =     17.00000   relative miss   49.75%
+      (a,b) = ( 5, 3)  R =             341/21 =     16.23810   relative miss   52.00%
+      (a,b) = ( 6, 4)  R =             273/17 =     16.05882   relative miss   52.53%
+      (a,b) = ( 7, 5)  R =           5461/341 =     16.01466   relative miss   52.66%
+      (a,b) = ( 8, 6)  R =           4369/273 =     16.00366   relative miss   52.69%
+      (a,b) = ( 9, 7)  R =         87381/5461 =     16.00092   relative miss   52.70%
+      (a,b) = (10, 8)  R =         69905/4369 =     16.00023   relative miss   52.70%
+    THE ACHIEVABLE SET HAS A HOLE AROUND THE DATUM: the nearest
+    achievable values are 21.00000 below and 64.00000 above,
+    bracketing 33.827 with NOTHING IN BETWEEN.  Best possible
+    relative miss over the whole freedom: 37.92%
+
+  A3.  AND EXACT REPRESENTABILITY FAILS TOO, BY AN INTEGER ARGUMENT.
+  Is R = 33 (or any integer near the datum) of the form
+  (4^a - 1)/(4^b - 1)?  Solve 4^a = R(4^b - 1) + 1 for b = 1..12:
+    R =  30: 4^a solutions -> NONE for any b in 1..12
+    R =  31: 4^a solutions -> NONE for any b in 1..12
+    R =  32: 4^a solutions -> NONE for any b in 1..12
+    R =  33: 4^a solutions -> NONE for any b in 1..12
+    R =  34: 4^a solutions -> NONE for any b in 1..12
+    R =  35: 4^a solutions -> NONE for any b in 1..12
+    R =  36: 4^a solutions -> NONE for any b in 1..12
+    NO INTEGER IN [30,36] IS REPRESENTABLE.  THE MISS IS NOT A
+    FITTING FAILURE, IT IS AN IMPOSSIBILITY OVER THE WHOLE FREEDOM.
+
+  A4.  THE BRIEF'S OWN ARITHMETIC IS CHECKED AND IS WRONG IN DETAIL.
+  It says 'the nearest level assignments miss it (16, 21, 64 -- none
+  at 33)'.  21 IS ACHIEVABLE -- (a,b) = (3,1) -- but 16 and 64 ARE
+  NOT: they are the LIMITS 4^{a-b} approached as b grows, never
+  attained.  CHECKED:
+    R =  16 exactly achievable: False;  nearest is (a,b) = (24, 22) at 16.00000
+    R =  64 exactly achievable: False;  nearest is (a,b) = (24, 21) at 64.00000
+    The correction does not change the verdict, it sharpens it: the
+    achievable set clusters JUST ABOVE the powers of 4 and thins out
+    exactly where the datum sits.
+
+  A5.  SO THE PATTERN SENTENCE NEEDS AMENDING.  'Shape staked, values
+  refused' (the low-multipole contact's split, R165a) does NOT apply
+  unchanged here, because the Delta-m^2 ratio is CALIBRATION-FREE and
+  therefore belongs to the SHAPE side.  THE HONEST STATEMENT: THE
+  ORDERING SHAPE IS STAKED AND SURVIVES; THE RATIO SHAPE IS STAKED AND
+  ALREADY MISSES; THE VALUES ARE REFUSED FOR WANT OF A CALIBRATION.
+  The absent assignment principle is what keeps the miss from being a
+  KILL -- the placement is conditional on R169's unopened layer, and
+  R169d found its observable has no in-model argument -- but it can no
+  longer be offered as the REASON for the refusal, because the
+  enumeration above ranges over the entire assignment freedom.
+
+==============================================================================
+B. CRUNCH = HEAT DEATH = COMPLETE EVAPORATION
+==============================================================================
+  B1.  R157's TABLE RE-VERIFIED INDEPENDENTLY (it is the claim's spine
+  and is a STITCH, not a mint):
+    n=  8 t= 4: level counts [70, 19, 5, 1]
+              accessible [6.1293, 4.2479, 2.3219, 0.0]  sum constant at log2 C(n,t) = 6.1293: True; accessible monotone down: True
+    n= 16 t= 4: level counts [1820, 266, 35, 5, 1]
+              accessible [10.8297, 8.0553, 5.1293, 2.3219, 0.0]  sum constant at log2 C(n,t) = 10.8297: True; accessible monotone down: True
+    n= 16 t= 8: level counts [12870, 1107, 85, 9, 1]
+              accessible [13.6517, 10.1124, 6.4094, 3.1699, 0.0]  sum constant at log2 C(n,t) = 13.6517: True; accessible monotone down: True
+    n= 12 t= 6: level counts [924, 141, 19]
+              accessible [9.8517, 7.1396, 4.2479]  sum constant at log2 C(n,t) = 9.8517: True; accessible monotone down: True
+
+  B1b.  AND THE RE-VERIFICATION FINDS AN ERROR IN R157's OWN TABLE, AT
+  EXACTLY THE CELL R157 INTRODUCED TO STATE ITS SCOPE CONDITION.
+  R157's prose: 'at (12,6) the tower runs 12 -> 6 -> 3 AND STOPS,
+  because Z/3 has no half-shift, so the fall terminates on FIVE objects
+  with 2.322 bits STILL ACCESSIBLE'.  THE TABULATED SEQUENCE HAS FOUR
+  ENTRIES, [924, 141, 19, 5], WHICH IS ONE STEP MORE THAN THE PROSE
+  ALLOWS.  REPRODUCED BOTH WAYS HERE:
+    taking size //= 2 unconditionally (ILL-DEFINED at size 3, since it
+    pairs y with y+1 and DROPS the site y = 2): [924, 141, 19, 5]
+    stopping when the half-shift does not exist:     [924, 141, 19]
+    THE FOURTH ENTRY IS THE ARTEFACT OF A STEP THAT IS NOT A FOLD.
+    CONSEQUENCE, AND IT STRENGTHENS R157's OWN FENCE RATHER THAN
+    WEAKENING IT: the correct terminal state at (12,6) has NINETEEN
+    objects and 4.2479 bits still accessible, not
+    five objects and 2.322 bits -- SO THE FAILURE OF COMPLETE
+    EVAPORATION AT NON-2-POWER n IS WORSE THAN R157 REPORTED, not
+    better.  R157's CONSERVATION LAW IS UNAFFECTED (the sum is
+    constant at every honest depth, checked above), and its scope
+    condition stands with a larger residue.  APPENDED AS AN R157
+    CORRECTION BLOCK.
+
+  B2.  THE THIRD READING, AND WHAT IT ADDS.  Read on the ENVIRONMENT
+  part (R142d's register, R144's layer 0), the fall is EVAPORATION:
+  every bit the ledger gains is a bit the radiation register RECEIVES,
+  so the total radiated over the whole tower is the total ledger.
+  CHECKED AS AN IDENTITY -- sum of per-step ledger increments equals
+  log2 C(n,t) exactly when the tower runs to a point:
+    n=  8 t= 4: radiated   6.1293 bits, still accessible at the terminus  0.0000 bits, total   6.1293; COMPLETE: True
+    n= 16 t= 4: radiated  10.8297 bits, still accessible at the terminus  0.0000 bits, total  10.8297; COMPLETE: True
+    n= 16 t= 8: radiated  13.6517 bits, still accessible at the terminus  0.0000 bits, total  13.6517; COMPLETE: True
+    n= 12 t= 6: radiated   5.6038 bits, still accessible at the terminus  4.2479 bits, total   9.8517; COMPLETE: False
+
+  B3.  SO THE THREE-WAY IDENTITY HOLDS -- WITH TWO HYPOTHESES, AND THE
+  BRIEF CARRIES NEITHER.  HYPOTHESIS 1 (R157's, re-measured above):
+  the fully-erased endpoint NEEDS n = 2^v; at (12,6) the tower halts
+  at Z/3 with bits still accessible, so the evaporation is INCOMPLETE
+  there -- 'COMPLETE evaporation' is a theorem with a hypothesis.
+  HYPOTHESIS 2 (R139's stamp): at v = infinity the tower does not
+  close, the terminal object recedes, and the endpoint question is
+  ILL-POSED -- so the claim is TRUE AT FINITE v and dissolves in the
+  limit, exactly as R152's genesis corollary was stamped.
+
+  B4.  AND THE REMNANT IS BANKED -- BUT THE CIRCLE WAS CLOSED AT R138,
+  NOT HERE.  R138 item 1b already reads: 'AND THE PLACEMENT IS THE
+  ANSWER TO HAWKING'S QUESTION IN OUR VOCABULARY: THE TERMINAL OBJECT
+  IS THE ALWAYS-IMPOSED TOTAL', with the two precisions that it is not
+  the trivial crystal and that what survives is the WEIGHT and
+  strictly nothing more.  THE BRIEF'S 'say that this closes R138's
+  Hawking-endpoint circle' IS A MISATTRIBUTION: R138 opened and closed
+  it in one round.  WHAT R170 ADDS IS THE THIRD READING -- the same
+  event on the RADIATION register -- and nothing about the endpoint.
+  VERIFIED that the terminal object is the weight at three cells:
+    n=  8 t= 4: terminal objects [(4,)] (count 1) -- the weight t = 4: True
+    n= 16 t= 4: terminal objects [(4,)] (count 1) -- the weight t = 4: True
+    n= 16 t= 8: terminal objects [(8,)] (count 1) -- the weight t = 8: True
+
+  B5.  THE GR CONTRAST, DICTIONARY ONLY.  In GR an evaporating hole is
+  a LOCAL object inside a universe that outlives it.  In-model the
+  erasure boundary consumes the accessible universe itself (R153's
+  universal and scheduled fall; R122's one configuration), so the
+  model's 'black hole' is the universe's own future and its
+  evaporation coincides with the heat death BY CONSTRUCTION rather
+  than by coincidence.  THE INFORMATION PARADOX STAYS DISSOLVED and
+  not merely unresolved: the dilation is explicit, the radiation
+  register contains everything, and the upstairs map is unitary
+  (R142/R148).  NO HORIZON, NO TEMPERATURE CLAIM, NO EMISSION
+  SPECTRUM -- R148's Boulware-style caveat travels.
+
+==============================================================================
+C. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R157 accessible + ledger conserved
+    [PRESENT] R157 crunch = heat death
+    [PRESENT] R157 the 2-power scope condition
+    [PRESENT] R138.1 tower bottom is the weight
+    [PRESENT] R138.1b Hawking's endpoint answered THERE
+    [PRESENT] R139 stamp: ill-posed at v = infinity
+    [PRESENT] R144 the erased register is layer 0
+    [PRESENT] R163a the ladder derived, calibration not
+    [PRESENT] R153 infall universal and scheduled
+    [PRESENT] R148 no horizon / no metric caveat
+    [PRESENT] R169d the oscillation observable has no argument
+    [PRESENT] R165 the shape/value split (low-l registered, H_0 refused)
+
+  CITE SWEEP: 12/12 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- an exhaustive ratio enumeration over a conditional
+placement, a re-verified conservation table and a third reading of one
+banked event supply no constraint, bound or computation on harith.
+==============================================================================

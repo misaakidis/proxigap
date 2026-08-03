@@ -37229,3 +37229,151 @@ coherence is **budgeted** on an exponentially shrinking DFS ladder, and the quan
 a **mint mis-cited as a stitch** — R143 banks that amplitudes are *erased*, not that phases are quantized.
 
 ---
+
+## R157 — CORRECTION BLOCK (appended by R170, 2026-08-03; the original entry stands unaltered) — R157's `(12,6)` level sequence has **one step too many**, and the correction **enlarges** the residue its own scope condition names
+
+*Append-only. R157's entry and its conservation law stand exactly as written; this block corrects one
+tabulated sequence inside it and is cited by `R170`. Verification: `experiments/r170_ordering_evaporation.py`
+section B1b.*
+
+```text
+   WRONG    R157 tabulates the (12,6) level counts as [924, 141, 19, 5] with accessible bits
+            [9.852, 7.140, 4.248, 2.322], and concludes "the fall terminates on FIVE objects with
+            2.322 bits STILL ACCESSIBLE".
+   WHY      R157's OWN PROSE, one sentence earlier, says "the tower runs 12 -> 6 -> 3 AND STOPS,
+            because Z/3 has no half-shift".  A FOUR-ENTRY SEQUENCE IS ONE STEP MORE THAN THAT PROSE
+            ALLOWS.  Reproduced both ways here: taking size //= 2 unconditionally gives exactly
+            [924, 141, 19, 5] -- but at size 3 that operation pairs y with y+1 and DROPS the site
+            y = 2, so it is not the half-shift and not a fold.  Stopping when the half-shift does
+            not exist gives [924, 141, 19].
+   RIGHT    THE CORRECT TERMINAL STATE AT (12,6) HAS NINETEEN OBJECTS AND 4.2479 BITS STILL
+            ACCESSIBLE -- not five objects and 2.322 bits.
+   NET      THE CORRECTION STRENGTHENS R157's FENCE RATHER THAN WEAKENING IT.  The scope condition
+            is "THE FULLY-ERASED ENDPOINT REQUIRES n A POWER OF TWO", and at non-2-power n the
+            failure is now measured to be WORSE than reported: nearly twice as many accessible bits
+            survive the halt.  R157's CONSERVATION LAW IS UNAFFECTED -- ACCESSIBLE + LEDGER is
+            constant at log2 C(n,t) at every HONEST depth of every cell, re-verified at (8,4),
+            (16,4), (16,8) and (12,6) -- and every 2-power cell R157 reports is untouched, since
+            the artefact can only arise where the tower halts on an odd domain.
+   CITE     Any future use of R157's (12,6) numbers must use [924, 141, 19] and 4.2479 bits.
+```
+
+---
+
+## R170 (the neutrino ordering from the ladder; the heat death as evaporation) — **the ordering stake holds on one inequality and the values refusal is too generous**: the ladder cannot make a quasi-degenerate pair (minimum `m²` ratio 4 against the ≤ 1.03 inverted ordering needs), so **inverted ordering is excluded** — but the `Δm²` **ratio is calibration-free, hence a SHAPE datum**, and it misses **over the entire assignment freedom**, the achievable set `(4^a−1)/(4^b−1)` bracketing the observed `33.83` between `21` and `64` **with nothing in between**. The evaporation identity composes — with **two hypotheses the brief carries neither of** — and the Hawking circle was **closed at R138 itself**. Plus an R157 correction: its `(12,6)` sequence has one step too many (2026-08-03)
+
+*Adjudicates `notes/neutrino_ordering_evaporation.md` ("For R170" is the spec). Verification in
+`experiments/r170_ordering_evaporation.py`, transcript in `experiments/r170_ordering_evaporation_out.txt`;
+**12 cites checked mechanically, ALL PRESENT**. **Fences verbatim: the ladder placement is conditional
+(R169's layer is unopened and R169d found its observable has no in-model argument); dictionary; A0
+untouched; no numerology; the counting law; nothing feeds BIT-GAIN.***
+
+### R170.0 Verdicts
+
+```text
+   ITEM a  THE ORDERING STAKE HOLDS, AND IT IS ONE INEQUALITY RATHER THAN A FIT.  Inverted ordering
+   [EXACT]  is TWO-HEAVY-ONE-LIGHT, so its two heavy states are QUASI-DEGENERATE: with the measured
+            splittings, m2^2/m1^2 <= 1 + 7.42e-5/(2.51e-3 - 7.42e-5) = 1.0305.  ON THE LADDER
+            m_l = 2^l THE SMALLEST m^2 RATIO BETWEEN DISTINCT LEVELS IS EXACTLY 4.  4 AGAINST 1.0305:
+            THE LADDER CANNOT PRODUCE A QUASI-DEGENERATE PAIR, SO INVERTED ORDERING IS EXCLUDED AND
+            NORMAL/HIERARCHICAL ORDERING IS WHAT THE PLACEMENT PREDICTS.  A robust inverted-ordering
+            determination would break the placement -- REGISTERED AS A SOFT KILL-SWITCH, conditional
+            twice: on R169's unopened layer, and on R169d's finding that the oscillation observable
+            has no in-model argument
+   ITEM a2 BUT THE VALUES REFUSAL IS TOO GENEROUS, AND THIS IS THE ROUND'S FIRST CORRECTION.  With
+   [CORR]   masses at ladder levels l1 < l2 < l3 the ratio is R(a,b) = (4^a - 1)/(4^b - 1) with
+   [MEAS]   a = l3 - l1, b = l2 - l1 -- INDEPENDENT OF l1, HENCE INDEPENDENT OF THE MISSING
+            CALIBRATION.  THE RATIO IS THEREFORE A SHAPE DATUM, NOT A VALUE, AND THE LADDER IS
+            ANSWERABLE FOR IT.  Observed |Delta m^2_31| / Delta m^2_21 = 33.827.  EXHAUSTIVE
+            ENUMERATION over a > b >= 1 up to 24 -- which is EVERY possible placement, since the
+            value depends only on (a,b): the nearest achievable ratios are 21.00000 (a,b) = (3,1)
+            below and 64.00000 above, BRACKETING THE DATUM WITH NOTHING IN BETWEEN, and the best
+            possible relative miss over the whole freedom is 37.92%
+   ITEM a3 AND EXACT REPRESENTABILITY FAILS BY AN INTEGER ARGUMENT, so the miss is not an artefact
+   [EXACT]  of the enumeration's cutoff: solving 4^a = R(4^b - 1) + 1 for b = 1..12 returns NO
+            SOLUTION for any integer R in [30,36].  THE MISS IS NOT A FITTING FAILURE, IT IS AN
+            IMPOSSIBILITY OVER THE WHOLE ASSIGNMENT FREEDOM
+   ITEM a4 THE BRIEF'S OWN ARITHMETIC IS CHECKED AND IS WRONG IN DETAIL, AND THE CORRECTION SHARPENS
+   [CORR]   RATHER THAN SOFTENS.  The brief writes "the nearest level assignments miss it (16, 21,
+            64 -- none at 33)".  21 IS ACHIEVABLE, at (a,b) = (3,1).  16 AND 64 ARE NOT: they are
+            the LIMITS 4^{a-b} approached from ABOVE as b grows and are never attained (nearest
+            (24,22) at 16.00000... and (24,21) at 64.00000...).  The achievable set clusters just
+            above the powers of 4 and thins out exactly where the datum sits
+   ITEM a5 SO THE PATTERN SENTENCE NEEDS AMENDING, AND THE AMENDMENT IS THE ITEM'S PRODUCT.  "SHAPE
+   [CORR]   STAKED, VALUES REFUSED" -- the low-multipole split, where R165 registered the contact and
+   [MAND]   refused the H_0 value -- DOES NOT APPLY UNCHANGED HERE, because a dimensionless ratio
+            belongs to the SHAPE side.  THE HONEST THREE-WAY STATEMENT: THE ORDERING SHAPE IS STAKED
+            AND SURVIVES; THE RATIO SHAPE IS STAKED AND ALREADY MISSES; THE VALUES ARE REFUSED FOR
+            WANT OF A CALIBRATION (R163a: the ladder is derived, its calibration is not).  AND THE
+            ABSENT ASSIGNMENT PRINCIPLE CHANGES ROLE: it is what keeps the miss from being a KILL
+            (the placement is conditional and unopened), but it can NO LONGER BE OFFERED AS THE
+            REASON FOR THE REFUSAL, because the enumeration ranges over the entire freedom the
+            missing principle would have fixed
+   ITEM b  THE THREE-WAY IDENTITY COMPOSES, AND ITS SPINE IS A STITCH.  R157's table re-verified
+   [STITCH] independently at (8,4), (16,4), (16,8), (12,6): ACCESSIBLE + LEDGER constant at
+   [MEAS]   log2 C(n,t) at every honest depth, accessible monotone down, all True.  THE THIRD
+            READING IS WHAT R170 ADDS: read on the ENVIRONMENT part (R142d's register, R144's layer
+            0), every bit the ledger gains is a bit the radiation register RECEIVES, so the total
+            radiated over the tower IS the total ledger.  CHECKED AS AN IDENTITY: radiated 6.1293 /
+            10.8297 / 13.6517 bits against totals 6.1293 / 10.8297 / 13.6517 at the three 2-power
+            cells, with 0.0000 bits still accessible at the terminus.  SO CRUNCH = HEAT DEATH =
+            COMPLETE EVAPORATION, ONE EVENT ON THREE PARTS -- the object, the entropy budget, the
+            radiation register
+   ITEM b2 WITH TWO HYPOTHESES, AND THE BRIEF CARRIES NEITHER.  HYPOTHESIS 1, R157's, re-measured:
+   [MAND]   THE FULLY-ERASED ENDPOINT REQUIRES n = 2^v -- at (12,6) the radiated total is 5.6038 of
+            9.8517 bits and COMPLETE is FALSE.  HYPOTHESIS 2, R139's stamp: at v = infinity the
+            tower does not close, the terminal object recedes, and "genesis joins Hawking's endpoint
+            as ill-posed" -- so the claim is TRUE AT FINITE v AND DISSOLVES IN THE LIMIT.  "COMPLETE
+            EVAPORATION" IS A THEOREM WITH TWO HYPOTHESES AND MUST NEVER BE QUOTED FLAT
+   ITEM b3 AND THE HAWKING CIRCLE WAS CLOSED AT R138, NOT HERE -- THE BRIEF MISATTRIBUTES ITS OWN
+   [CORR]   CLOSURE.  R138 item 1b reads: "AND THE PLACEMENT IS THE ANSWER TO HAWKING'S QUESTION IN
+            OUR VOCABULARY: THE TERMINAL OBJECT IS THE ALWAYS-IMPOSED TOTAL", with the two precisions
+            that it is NOT the trivial crystal and that what survives is the WEIGHT and strictly
+            nothing more.  R138 OPENED AND CLOSED THE ENDPOINT QUESTION IN ONE ROUND.  WHAT R170 ADDS
+            IS THE THIRD READING AND NOTHING ABOUT THE ENDPOINT.  The remnant is re-verified anyway:
+            terminal objects {(4,)}, {(4,)}, {(8,)} at (8,4), (16,4), (16,8) -- the weight, exactly
+   ITEM b4 THE GR CONTRAST, DICTIONARY ONLY.  In GR an evaporating hole is a LOCAL object inside a
+   [DICT]   universe that outlives it; in-model the erasure boundary consumes the accessible universe
+            itself (R153's universal and scheduled fall, R122's one configuration), so THE MODEL'S
+            BLACK HOLE IS THE UNIVERSE'S OWN FUTURE AND ITS EVAPORATION COINCIDES WITH THE HEAT DEATH
+            BY CONSTRUCTION RATHER THAN BY COINCIDENCE.  The information paradox stays DISSOLVED and
+            not merely unresolved -- the dilation is explicit, the radiation register contains
+            everything, the upstairs map is unitary.  NO HORIZON, NO TEMPERATURE CLAIM, NO EMISSION
+            SPECTRUM: R148's Boulware-style caveat travels verbatim
+   ITEM c  AND THE RE-VERIFICATION FOUND AN ERROR IN R157's OWN TABLE, APPENDED ABOVE AS AN R157
+   [CORR]   CORRECTION BLOCK: the (12,6) sequence [924, 141, 19, 5] has ONE STEP TOO MANY, since at
+            size 3 the "fold" pairs y with y+1 and drops the site y = 2 -- which R157's own prose
+            says cannot happen ("Z/3 has no half-shift").  THE CORRECT TERMINAL STATE HAS NINETEEN
+            OBJECTS AND 4.2479 ACCESSIBLE BITS, not five and 2.322.  THE CORRECTION ENLARGES THE
+            RESIDUE R157's SCOPE CONDITION NAMES, so the fence is strengthened; the conservation law
+            and every 2-power cell are untouched
+   FENCE   VERBATIM.  THE LADDER PLACEMENT IS CONDITIONAL AND UNOPENED -- R169's layer does not
+   [MAND]   exist and R169d found its observable has no in-model argument, so NOTHING here is a
+            prediction about nature that could be scored today.  NO NUMEROLOGY: the ratio
+            enumeration is used to REFUSE a fit, never to propose one, and no level assignment is
+            offered.  "COMPLETE EVAPORATION" CARRIES ITS TWO HYPOTHESES (n = 2^v; finite v).  THE
+            HAWKING ENDPOINT IS R138's AND MUST BE CITED THERE.  COSMOLOGICAL-FATE LANGUAGE IS
+            DICTIONARY (R157's fence verbatim): "crunch", "heat death" and "evaporation" name
+            in-model objects and say nothing about any physical universe; A0 IS UNTOUCHED.  THE
+            COUNTING LAW: an exhaustive ratio enumeration over a conditional placement, a
+            re-verified conservation table and a third reading of one banked event supply no new
+            constraint, bound or computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The ordering stake **holds and is cheap** — inverted ordering needs
+a quasi-degenerate pair (`m₂²/m₁² ≤ 1.0305` at the measured splittings) and the ladder's smallest
+distinct-level `m²` ratio is exactly `4`, so the exclusion is one inequality rather than a fit — but the
+brief's *values refused* is **too generous**, because the `Δm²` **ratio is independent of `l₁` and hence
+of the missing calibration**: it is a shape datum, the ladder is answerable for it, and an **exhaustive**
+enumeration over the entire assignment freedom shows the achievable set `(4^a−1)/(4^b−1)` brackets the
+observed `33.827` between `21` and `64` **with nothing in between**, best possible miss `37.92%`, with no
+integer in `[30,36]` representable at all. The evaporation identity **composes** — total radiated equals
+total ledger exactly at every 2-power cell, terminal object the weight — but it is a theorem with **two
+hypotheses the brief carries neither of** (`n = 2^v`, and finite `v` per R139's stamp), and the Hawking
+endpoint circle was **closed at R138 itself**, so what R170 adds is the third *reading*, not the closure.
+And re-verifying R157's table found **one step too many** in its `(12,6)` sequence — a "fold" on `Z/3`
+that R157's own prose forbids — which **enlarges** the residue its scope condition names and is appended
+as a correction block.
+
+---
