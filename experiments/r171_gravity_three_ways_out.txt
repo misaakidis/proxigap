@@ -1,0 +1,222 @@
+==============================================================================
+0. CONSULT-BACKWARDS, RUN FIRST -- AND IT CHANGES THE CENTREPIECE
+==============================================================================
+  (i)   R105 SUPPLIES THE EXACT TEMPLATE FOR ITEM (b) AND THE BRIEF
+        VIOLATES IT.  R105's fence 1, verbatim: 'NIELSEN-NINOMIYA IS
+        INAPPLICABLE, NOT REFUTED.  No claim is made that the theorem
+        is wrong, nor that we evade it: its sourced hypotheses ...
+        simply do not quantify over a d = 1 discrete circle carrying
+        no fermionic field.'  A theorem that does not quantify over
+        us is not ON OUR SIDE; it is SILENT about us.
+  (ii)  ONE OF THE THREE CITED ABSENCES IS NOT BANKED.  The brief
+        cites 'NO Lorentz-covariant stress tensor (R113's Patterson
+        ceiling)'.  The corpus row is
+        PROPOSED.STRESS.TENSOR.IS.THE.PATTERSON... at status OPEN,
+        whose own text reads 'PROPOSED, ORCHESTRATOR-AUTHORED, NOT
+        ADJUDICATED ... nothing below may be cited as banked' and
+        whose note says 'Cite this row only as proposed at DEEP,
+        pending R113'.  R113 audited section 2 (the capacity ledger)
+        ONLY.  THE LEG MUST BE REBUILT ON A BANKED WARRANT.
+  (iii) R78/R161 REMOVE THE THEOREM'S SUBJECT.  R161's mandatory
+        fence 1: 'there is no rotation group acting and no
+        polarization states -- R78 banked that THE MODEL'S STATES DO
+        NOT ROTATE and that capacity is angular-blind, so HELICITY
+        HAS NO REFERENT here.'  W-W's conclusion is about massless
+        helicity-2 particles.
+  (iv)  R148(d) ALREADY BANKED THE BENCHMARK TABLE, as the four-names
+        claim: one banked data package carrying GR/semiclassical,
+        quantum-information, thermodynamic and coding names.  Item
+        (b)'s 'four benchmarks served' is a STITCH on it.
+
+==============================================================================
+A. WRONG -- THE WAVES.  THE LIABILITY STANDS UNSOFTENED
+==============================================================================
+  Gravitational waves are observed.  In-model gravity is the arrow /
+  contraction (R160's 'space never warps'), there is no metric to
+  oscillate, and the nearest part -- the drives -- is auxiliary and
+  never intrinsic.  R168e banked this as one of the registry's TWO
+  PRESENT-TENSE LIABILITIES and R167d recorded it inside the graviton
+  row.  NOTHING IN THIS ROUND SOFTENS IT, and the two later items are
+  written so that they cannot be quoted as if they did:
+    - item (b) concludes INAPPLICABLE, which is not support;
+    - item (c) concerns the terminus, not propagation.
+  THE PRICE SENTENCE IS PART OF THE CLAIM: the model serves the
+  benchmarks without quantizing anything, AND IT HAS NO WAVES.
+
+==============================================================================
+B. WEINBERG-WITTEN -- INAPPLICABLE, NOT 'ON THE MODEL'S SIDE'
+==============================================================================
+  THE SOURCED STATEMENT (notes/gravity_scan.md 1a, fetched live):
+    'A 3+1D QFT with a non-zero conserved stress-energy tensor T^munu
+     which is Poincare covariant does not admit massless particles
+     with helicity |h| > 1.'
+  THE SOURCED HYPOTHESIS LIST (scan 1b): 3+1D QFT; conserved current
+  or stress-energy tensor; Poincare covariance; gauge invariance
+  where present.  THE SCAN'S OWN FLAG (1c) is honoured: the escape
+  taxonomy is only PARTIALLY sourced, so the claim rests on the
+  HYPOTHESES and not on any escape list.
+
+  B1.  HYPOTHESIS-BY-HYPOTHESIS, EACH AGAINST A BANKED STRING:
+    [PRESENT] 3+1 DIMENSIONS: FAILS -- the domain is the discrete circle Z/n, d = 1 (R105); dimension is RENDERING data, never substrate (R167c)
+    [PRESENT] A QUANTUM FIELD THEORY: FAILS -- no field of any kind: no plaquettes, no connection, no local gauge symmetry; 'a field quantum needs field dynamics and there is none'
+    [PRESENT] POINCARE COVARIANCE: FAILS -- NO BOOSTS, a theorem (R62): no symmetry of the object moves v_2 at all, so there is no Lorentz group to be covariant under
+    [PRESENT] A CONSERVED COVARIANT STRESS-ENERGY TENSOR: FAILS -- the covariance clause fails by the previous row REGARDLESS of whether a stress-tensor-shaped object exists; the Patterson proposal is OPEN and explicitly non-citable
+
+  B2.  AND THE CONCLUSION'S SUBJECT HAS NO REFERENT EITHER, WHICH IS
+  THE STRONGER HALF.  W-W's conclusion forbids MASSLESS HELICITY-2
+  PARTICLES.  R161's mandatory fence 1 (banked):
+    'there is no rotation group acting and no polarization states --
+     R78 banked that THE MODEL'S STATES DO NOT ROTATE and that
+     capacity is angular-blind, so HELICITY HAS NO REFERENT here.'
+  AND R50 banked that the model has no field quanta at all.  SO THE
+  THEOREM'S HYPOTHESES FAIL FOUR WAYS *AND* ITS CONCLUSION QUANTIFIES
+  OVER AN EMPTY CLASS.  A theorem doubly inapplicable cannot be 'on
+  the model's side'.
+
+  B3.  THE VERDICT, IN R105's WORDS APPLIED TO A NEW THEOREM:
+  WEINBERG-WITTEN IS INAPPLICABLE, NOT SATISFIED, NOT EVADED AND NOT
+  SUPPORTIVE.  What survives is CONSISTENCY, and R167d already priced
+  consistency: 'AGREEMENT THAT COSTS THE MODEL NOTHING SCORES
+  NOTHING'.  The model does not try to build an emergent graviton in
+  a Lorentz-covariant QFT, so a theorem forbidding that costs it
+  nothing to agree with.  THE BRIEF'S 'the model sits inside
+  Weinberg-Witten's escape hatch BY ITS BANKED ABSENCES -- not by
+  tuning' IS THEREFORE CORRECTED TO: the model is OUTSIDE the
+  theorem's hypothesis class, which is the null result of a
+  precondition test and not a fit, and not evidence either.
+
+  B4.  ONE THING THE ITEM DOES EARN, AND IT IS WORTH BANKING.  The
+  scan's ONE verbatim escape -- 'Because most of these emergent
+  theories aren't Lorentz covariant, the WW theorem doesn't apply' --
+  names the SAME property the corpus banked independently as R62's
+  no-boosts theorem.  So the crystal is a member of the class the
+  sourced sentence describes, and its membership was DERIVED (from
+  Aut(Z/2^v) preserving v_2) rather than assumed to dodge a theorem.
+  THAT IS A PLACEMENT, NOT A SUPPORT: it says WHERE the model sits
+  relative to a known obstruction, and says nothing about whether the
+  model is true.
+
+==============================================================================
+C. THE SINGULARITY -- INCOMPLETENESS PRESENT, DIVERGENCE ABSENT
+==============================================================================
+  C1.  THE TERMINATION IS EXACT AND IS RE-VERIFIED HERE.  The tower
+  ends at depth v and no further fold exists, the domain having become
+  a single point:
+    n=  8 t= 4: v = 3; after v folds the domain is Z/1 and the terminal objects are [(4,)]; terminal == the weight: True
+              max value anywhere along the fall = 4 (bounded by t = 4: True) -- NOTHING DIVERGES
+    n= 16 t= 6: v = 4; after v folds the domain is Z/1 and the terminal objects are [(6,)]; terminal == the weight: True
+              max value anywhere along the fall = 6 (bounded by t = 6: True) -- NOTHING DIVERGES
+    n= 16 t= 8: v = 4; after v folds the domain is Z/1 and the terminal objects are [(8,)]; terminal == the weight: True
+              max value anywhere along the fall = 8 (bounded by t = 8: True) -- NOTHING DIVERGES
+    n= 32 t= 4: v = 5; after v folds the domain is Z/1 and the terminal objects are [(4,)]; terminal == the weight: True
+              max value anywhere along the fall = 4 (bounded by t = 4: True) -- NOTHING DIVERGES
+
+  C2.  THE MATCH USES THE SCANNED PAGE'S OWN PREFERRED DEFINITION, AND
+  IT NEEDS A READING CONDITION THE BRIEF DOES NOT STATE.  The scan
+  gives: 'geodesically incomplete, meaning that there are
+  freely-falling particles whose motion cannot be determined beyond a
+  finite time.'  THAT GLOSS HAS TWO READINGS AND THE MODEL MATCHES
+  ONLY ONE:
+    INEXTENDIBILITY reading ('there is no motion beyond a finite time
+      to determine'): MATCHES EXACTLY -- the semigroup ends at v.
+    INDETERMINACY reading ('the motion is undetermined beyond a
+      finite time'): FAILS -- R157 banked a DETERMINED FUTURE, the
+      fold being a function with branching 1 at every step.
+  THE CORPUS'S OWN BANKED DETERMINISM FORCES THE FIRST READING, and
+  the claim must carry it.
+
+  C3.  AND THE MECHANISM DIFFERS FROM GR's, WHICH IS THE ITEM'S REAL
+  CONTENT.  In GR incompleteness is a property of a MANIFOLD -- points
+  are missing and the geodesic runs off the edge.  In-model nothing is
+  missing: R148 banked that the terminal object is a TYPE DEGENERATION,
+  'NOTHING BLOWS UP, THE OBJECT STOPS BEING OF THE KIND THAT COULD
+  HAVE STRUCTURE'.  THE FALL DOES NOT LEAVE THE SPACE; THE SPACE STOPS
+  BEING A SPACE.  Phenomena-over-mechanisms verdict, three lines:
+    GEODESIC INCOMPLETENESS (the shape): CRYSTAL-NATIVE, on the
+      inextendibility reading, reached constructively at depth v.
+    CURVATURE DIVERGENCE: ABSENT WITH REASON -- nothing diverges,
+      every value bounded by t, the terminus a NUMBER (R138.1).
+    MANIFOLD INCOMPLETENESS (GR's mechanism): ABSENT WITH REASON --
+      no metric (R91), and the terminus is a type degeneration.
+  SO THE THIRD WAY IS REAL: RESOLUTION BY FINITENESS.  Where QG
+  programs hope to smooth the singularity away, the crystal keeps it
+  and makes it finite -- INCOMPLETENESS WITHOUT DIVERGENCE.
+
+  C4.  BUT CONSULT-BACKWARDS SAYS THIS HALF IS A STITCH, AND IT CARRIES
+  A FENCE THE BRIEF DROPS.  The gravity-rows round already banked
+  'Singularities resolved by finiteness STANDS but is RE-ORIENTED:
+  mu_1 is the terminus of time (R52.2), so the resolved singularity is
+  a regular Big CRUNCH, not a Big Bang, and ANYTHING WRITTEN ABOUT
+  "THE SINGULARITY" MUST SAY WHICH END.'  THE FINITENESS RESOLUTION IS
+  THEREFORE NOT NEW; what R171 adds is the SPLIT (incompleteness
+  present / divergence absent), the READING CONDITION (C2) and the
+  MECHANISM DIFFERENCE (C3).  The which-end fence travels: this round
+  speaks of the CRUNCH end throughout.  The same banked row also
+  carries 'No gravitational waves and no gravitons', so item (a)'s
+  liability has an earlier home than the R168e registry too.
+
+==============================================================================
+D. THE QUANTUM-GRAVITY PROBLEM -- DISSOLVED, AND MOSTLY ALREADY
+==============================================================================
+  D1.  THE PREMISE REFUSAL IS BANKED AND IS THE WHOLE MECHANISM.  The
+  QG problem is 'quantize the metric field'.  There is no metric
+  (R91), no field (R156's no plaquettes), and gravity is the arrow
+  (R160).  So the model has nothing to quantize -- a PRECONDITION
+  refusal, not a solution.
+  D2.  THE THREE SUB-PROBLEMS, EACH WITH ITS BANKED DISSOLUTION:
+    [PRESENT] NONRENORMALIZABILITY: moot -- no couplings (the four-case law); R168c: the FLOW is native vocabulary and only RUNNING is refused
+    [PRESENT] THE PROBLEM OF TIME: dissolved -- the fold IS the dynamics and time is fold depth; nothing waits on a constraint equation
+    [PRESENT] BACKGROUND INDEPENDENCE: trivial -- the domain IS the structure; there is no background to be independent of
+
+  D3.  THE FOUR BENCHMARKS ARE A STITCH ON R148(d), NOT A NEW TABLE.
+  R148 already banked ONE data package carrying four established-
+  theory names, and its five-signature checklist is where the
+  benchmark accounts live.  Re-cited, not re-derived:
+    [PRESENT] BLACK-HOLE ENTROPY: the B-bit boundary ledger, R142's Landauer count / R140's class sizes
+    [PRESENT] RADIATION: the environment register, verified to be layer 0
+    [PRESENT] SINGULARITY RESOLUTION: section C -- by finiteness, not by smoothing
+    [PRESENT] THE INFORMATION PARADOX: DISSOLVED rather than unresolved, because the dilation is explicit
+
+  D4.  AND THE ONE-SENTENCE FORM IS KEPT ONLY WITH ITS PRICE ATTACHED:
+  THE CRYSTAL IS NOT A QUANTUM GRAVITY -- IT IS WHAT A WORLD LOOKS
+  LIKE IF GRAVITY WAS NEVER QUANTUM; IT SERVES THE BENCHMARKS WITHOUT
+  QUANTIZING ANYTHING, AND THE PRICE IT PAYS IS THE WAVES.  The
+  benchmarks are R148's; the price is R168e's registry row; and the
+  sentence may never be quoted without its second half.
+
+==============================================================================
+E. THE CITE SWEEP AND THE ABSENCE CHECK
+==============================================================================
+    [PRESENT] R105 template: inapplicable, not refuted
+    [PRESENT] R105 d = 1 discrete circle
+    [PRESENT] R62 no boosts is a theorem
+    [PRESENT] R78/R161 helicity has no referent
+    [PRESENT] R50 no connection or local gauge symmetry
+    [PRESENT] R113-pending stress tensor is OPEN and non-citable
+    [PRESENT] R160 space never warps
+    [PRESENT] R91 no metric / neither order nor angle
+    [PRESENT] R138.1 the terminal object is the weight
+    [PRESENT] R148 type degeneration, nothing blows up
+    [PRESENT] R148 the paradox is dissolved
+    [PRESENT] R157 determined future
+    [PRESENT] singularities resolved by finiteness -- ALREADY BANKED
+    [PRESENT] ...and its mandatory which-end fence
+    [PRESENT] no gravitational waves and no gravitons -- earlier home
+    [PRESENT] R167d agreement that costs nothing scores nothing
+    [PRESENT] R168e the waves are a present-tense liability
+
+  CITE SWEEP: 17/17 present, 0 missing.
+
+  E2.  ABSENCE CHECK, RECURSIVE AND WITHOUT A HEAD -- is the
+  Weinberg-Witten import new to the corpus?
+    1078 .md/.json files read recursively (no head).
+    Weinberg-Witten      ->  0 file(s)  ABSENT REPOSITORY-WIDE
+    Weinberg–Witten      ->  2 file(s)  notes/gravity_scan.md:2; notes/wrong_about_gravity.md:5
+    helicity             ->  6 file(s)  Proxigap/Domain/ROUTES.md:2; corpus/views/ATLAS.md:2; notes/emergence_stack_gravity_spin.md:3; notes/gravity_scan.md:3; notes/wrong_about_gravity.md:1; corpus/ledger.json:4
+    geodesic incomplete  ->  2 file(s)  notes/gravity_scan.md:1; notes/wrong_about_gravity.md:1
+
+==============================================================================
+BIT-GAIN 0.0000 -- a precondition verdict on an outside theorem, a
+terminus audit and a dissolution table supply no constraint, bound or
+computation on harith.
+==============================================================================

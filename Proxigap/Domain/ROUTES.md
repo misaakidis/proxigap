@@ -37377,3 +37377,146 @@ that R157's own prose forbids — which **enlarges** the residue its scope condi
 as a correction block.
 
 ---
+
+## R171 (are we wrong about gravity? — the wrongness split) — **the centrepiece inverts: Weinberg–Witten is INAPPLICABLE, not "on the model's side"**, and R105 had already fenced exactly this move (*"inapplicable, not refuted"*) — the theorem's hypotheses fail **four ways** *and* its conclusion quantifies over an empty class, since R78/R161 banked that **helicity has no referent**. One of the three cited absences rests on an **OPEN, explicitly non-citable row** and is rebuilt on R62. The singularity split survives but is a **stitch**: *"singularities resolved by finiteness"* is already banked, with a **which-end fence** the brief drops. The waves liability stands **unsoftened** — and that is the round's point (2026-08-03)
+
+*Adjudicates `notes/wrong_about_gravity.md` ("For R171" is the spec) with the scanner's transcription
+`notes/gravity_scan.md` consumed. Verification in `experiments/r171_gravity_three_ways.py`, transcript in
+`experiments/r171_gravity_three_ways_out.txt`; **17 cites checked mechanically, ALL PRESENT**. **Fences
+verbatim: consistency priced as consistency and NEVER as evidence (R167d's pattern); the waves liability
+quoted in full wherever the split is cited; dictionary; A0 untouched; the counting law; nothing feeds
+BIT-GAIN.***
+
+### R171.0 Verdicts
+
+```text
+   ITEM a  WRONG -- THE WAVES.  THE LIABILITY STANDS UNSOFTENED AND THIS ROUND ADDS NOTHING TO IT,
+   [NEG]    WHICH IS THE POINT.  Gravitational waves are observed; in-model gravity is the arrow /
+   [MAND]   contraction (R160's "space never warps"); there is no metric to oscillate; the nearest
+            part, the drives, is auxiliary and never intrinsic.  THE TWO LATER ITEMS ARE WORDED SO
+            THEY CANNOT BE QUOTED AS SOFTENING IT: item (b) concludes INAPPLICABLE, which is not
+            support, and item (c) concerns the TERMINUS, not propagation.  CONSULT-BACKWARDS ADDS AN
+            EARLIER HOME than R168e's registry: the gravity-rows round already banked "No
+            gravitational waves and no gravitons, given R21's empty bulk"
+   ITEM b  WEINBERG-WITTEN IS INAPPLICABLE, NOT "ON THE MODEL'S SIDE", AND R105 ALREADY FENCED THIS
+   [CORR]   EXACT MOVE.  R105's fence 1, verbatim: "NIELSEN-NINOMIYA IS INAPPLICABLE, NOT REFUTED.
+   [PREC]   No claim is made that the theorem is wrong, nor that we evade it: its sourced hypotheses
+            ... simply do not quantify over a d = 1 discrete circle carrying no fermionic field."
+            A THEOREM THAT DOES NOT QUANTIFY OVER US IS NOT ON OUR SIDE; IT IS SILENT ABOUT US
+   ITEM b2 THE HYPOTHESES FAIL FOUR WAYS, EACH AGAINST A BANKED STRING, AND THE SCAN'S OWN FLAG IS
+   [MEAS]   HONOURED (the escape taxonomy is only PARTIALLY sourced, so the claim rests on the
+            HYPOTHESES and on no escape list).  (1) 3+1 DIMENSIONS: our domain is "the discrete
+            circle Z/n, d = 1, ODD" (R105), and dimension is RENDERING data, never substrate
+            (R167c).  (2) A QUANTUM FIELD THEORY: there is "no connection or local gauge symmetry
+            anywhere in the model" (R50), no plaquettes (R156), and a field quantum needs field
+            dynamics.  (3) POINCARE COVARIANCE: "provably NO BOOSTS" (R62), because no symmetry of
+            the object moves v_2 at all.  (4) A CONSERVED COVARIANT STRESS-ENERGY TENSOR: the
+            COVARIANCE clause already fails by (3), regardless of whether a stress-tensor-shaped
+            object exists
+   ITEM b3 AND ONE OF THE BRIEF'S THREE CITED ABSENCES IS NOT BANKED AT ALL -- THE CITE FAILURE THAT
+   [CORR]   THE ROUTING LAW EXISTS TO CATCH.  The brief cites "NO Lorentz-covariant stress tensor
+            (R113's Patterson ceiling -- the 'stress tensor' is totals-blind)".  The corpus row is
+            PROPOSED.STRESS.TENSOR.IS.THE.PATTERSON..., at status OPEN, whose own text reads
+            "PROPOSED, ORCHESTRATOR-AUTHORED, NOT ADJUDICATED ... nothing below may be cited as
+            banked" and whose note says "Cite this row only as proposed at DEEP, pending R113" --
+            and R113 audited section 2, THE CAPACITY LEDGER, only.  THE LEG IS REBUILT ON R62: no
+            boosts means no Lorentz covariance for ANY object, so the hypothesis fails without
+            needing to know whether the model has a stress tensor.  THE LEG SURVIVES ON A DIFFERENT
+            WARRANT, WHICH IS THE R151 PATTERN
+   ITEM b4 AND THE CONCLUSION'S SUBJECT HAS NO REFERENT EITHER, WHICH IS THE STRONGER HALF.  W-W
+   [KILL]   forbids MASSLESS HELICITY-2 PARTICLES.  R161's mandatory fence 1, banked: "there is no
+            rotation group acting and no polarization states -- R78 banked that THE MODEL'S STATES
+            DO NOT ROTATE and that capacity is angular-blind, so HELICITY HAS NO REFERENT here."
+            R50 banks no field quanta of any kind.  SO THE HYPOTHESES FAIL FOUR WAYS *AND* THE
+            CONCLUSION QUANTIFIES OVER AN EMPTY CLASS.  A THEOREM DOUBLY INAPPLICABLE CANNOT BE ON
+            THE MODEL'S SIDE
+   ITEM b5 WHAT SURVIVES, AND ITS PRICE.  CONSISTENCY -- and R167d already priced consistency:
+   [MAND]   "AGREEMENT THAT COSTS THE MODEL NOTHING SCORES NOTHING".  The model never tries to build
+            an emergent graviton inside a Lorentz-covariant QFT, so a theorem forbidding that costs
+            it nothing to agree with.  THE BRIEF'S "the model sits inside Weinberg-Witten's escape
+            hatch BY ITS BANKED ABSENCES -- not by tuning" IS CORRECTED TO: THE MODEL IS OUTSIDE THE
+            THEOREM'S HYPOTHESIS CLASS, which is the null result of a precondition test, not a fit
+            and not evidence.  ONE THING IS EARNED AND IS BANKED AS A PLACEMENT: the scan's ONE
+            verbatim escape sentence -- "Because most of these emergent theories aren't Lorentz
+            covariant, the WW theorem doesn't apply" -- names the SAME property R62 derived
+            independently from Aut(Z/2^v) preserving v_2, so the model's membership in that class
+            was DERIVED rather than adopted to dodge a theorem.  A PLACEMENT, NOT A SUPPORT
+   ITEM c  THE SINGULARITY SPLIT SURVIVES AND IS RE-VERIFIED, AND THE TERMINATION IS EXACT.  At
+   [EXACT]  (8,4), (16,6), (16,8), (32,4) the tower ends at depth v with the domain reduced to Z/1,
+   [MEAS]   the terminal objects are exactly [(t,)] at every cell, and the MAXIMUM VALUE ANYWHERE
+            ALONG THE FALL is bounded by t at every cell -- NOTHING DIVERGES, measured rather than
+            asserted
+   ITEM c2 BUT THE MATCH NEEDS A READING CONDITION THE BRIEF DOES NOT STATE.  The scanned page's own
+   [CORR]   preferred definition glosses incompleteness as "freely-falling particles whose motion
+            CANNOT BE DETERMINED beyond a finite time".  THAT GLOSS HAS TWO READINGS AND THE MODEL
+            MATCHES ONLY ONE.  INEXTENDIBILITY ("there is no motion beyond a finite time to
+            determine"): MATCHES EXACTLY, the semigroup ending at v.  INDETERMINACY ("the motion is
+            undetermined beyond a finite time"): FAILS, because R157 banked a DETERMINED FUTURE, the
+            fold being a function with branching 1 at every step.  THE CORPUS'S OWN DETERMINISM
+            FORCES THE FIRST READING AND THE CLAIM MUST CARRY IT
+   ITEM c3 AND THE MECHANISM DIFFERS FROM GR's, WHICH IS THE ITEM'S REAL CONTENT.  In GR
+   [DICT]   incompleteness is a property of a MANIFOLD -- points are missing and the geodesic runs
+            off the edge.  IN-MODEL NOTHING IS MISSING: R148 banked the terminus as a TYPE
+            DEGENERATION, "NOTHING BLOWS UP, THE OBJECT STOPS BEING OF THE KIND THAT COULD HAVE
+            STRUCTURE".  THE FALL DOES NOT LEAVE THE SPACE; THE SPACE STOPS BEING A SPACE.
+            PHENOMENA-OVER-MECHANISMS, THREE LINES: GEODESIC INCOMPLETENESS (the shape)
+            CRYSTAL-NATIVE on the inextendibility reading, reached constructively at depth v;
+            CURVATURE DIVERGENCE ABSENT WITH REASON (every value bounded by t, the terminus a NUMBER,
+            R138.1); GR's MANIFOLD-INCOMPLETENESS MECHANISM ABSENT WITH REASON (no metric, R91)
+   ITEM c4 AND CONSULT-BACKWARDS SAYS THE FINITENESS HALF IS A STITCH CARRYING A FENCE THE BRIEF
+   [STITCH] DROPS.  The gravity-rows round already banked "Singularities resolved by finiteness
+   [MAND]   STANDS but is RE-ORIENTED: mu_1 is the terminus of time (R52.2), so the resolved
+            singularity is a regular Big CRUNCH, not a Big Bang, and ANYTHING WRITTEN ABOUT 'THE
+            SINGULARITY' MUST SAY WHICH END."  THE RESOLUTION-BY-FINITENESS IS THEREFORE NOT NEW;
+            what R171 adds is the SPLIT (incompleteness present / divergence absent), the READING
+            CONDITION and the MECHANISM DIFFERENCE.  THE WHICH-END FENCE TRAVELS: this round speaks
+            of the CRUNCH end throughout
+   ITEM d  THE QG DISSOLUTION BANKS, AND ITS BENCHMARK HALF IS A STITCH ON R148(d).  THE PREMISE
+   [SUM]    REFUSAL IS THE WHOLE MECHANISM: the problem is "quantize the metric field", and there is
+   [STITCH] no metric (R91), no field (R156), and gravity is the arrow (R160) -- so there is nothing
+            to quantize, which is a PRECONDITION REFUSAL AND NOT A SOLUTION.  THE THREE SUB-PROBLEMS,
+            each with a banked dissolution: NONRENORMALIZABILITY moot (no couplings; R168c's
+            flow/running split); THE PROBLEM OF TIME dissolved ("THE MODEL'S DYNAMICS PROPER IS THE
+            FOLD", time = fold depth, nothing waits on a constraint equation); BACKGROUND
+            INDEPENDENCE trivial (the domain IS the structure).  THE FOUR BENCHMARKS -- entropy,
+            radiation, singularity resolution, the information paradox -- ARE R148(d)'s FOUR-NAMES
+            PACKAGE RE-CITED, NOT A NEW TABLE
+   ITEM d2 AND THE ONE-SENTENCE FORM IS KEPT ONLY WITH ITS PRICE ATTACHED, AS A UNIT: THE CRYSTAL IS
+   [MAND]   NOT A QUANTUM GRAVITY -- IT IS WHAT A WORLD LOOKS LIKE IF GRAVITY WAS NEVER QUANTUM; IT
+            SERVES THE BENCHMARKS WITHOUT QUANTIZING ANYTHING, AND THE PRICE IT PAYS IS THE WAVES.
+            The benchmarks are R148's, the price is R168e's registry row, and THE SENTENCE MAY NEVER
+            BE QUOTED WITHOUT ITS SECOND HALF
+   ITEM e  ABSENCE CHECK, RECURSIVE AND WITHOUT A HEAD, over 1078 .md/.json files: "Weinberg-Witten"
+   [MEAS]   occurs ONLY in the two feed notes, so the import is genuinely new and is being adjudicated
+            on first contact; "geodesic incomplete" likewise; "helicity" occurs in six files, all of
+            them the banked no-referent fence and its feeds
+   FENCE   VERBATIM.  CONSISTENCY IS PRICED AS CONSISTENCY AND IS NEVER EVIDENCE -- R167d's rule
+   [MAND]   applies to Weinberg-Witten exactly as it applied to the unobserved graviton, and no round
+            may cite the theorem's inapplicability as support for the crystal-universe reading.  THE
+            WAVES LIABILITY IS QUOTED IN FULL WHEREVER THE SPLIT IS CITED.  THE OPEN PATTERSON ROW
+            REMAINS NON-CITABLE and its status is unchanged by this round.  THE WHICH-END FENCE
+            TRAVELS with every singularity sentence.  THE INEXTENDIBILITY READING TRAVELS with every
+            incompleteness sentence.  NO PENROSE-HAWKING THEOREM CONTENT IS CLAIMED -- the scan
+            confirmed the statements ABSENT from the fetched page (bibliographic citation only), so
+            only the sourced DEFINITION is used.  DICTIONARY THROUGHOUT; A0 UNTOUCHED.  THE COUNTING
+            LAW: a precondition verdict on an outside theorem, a terminus audit and a dissolution
+            table supply no new constraint, bound or computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's strongest move — *"Weinberg–Witten is on the model's
+side"* — **inverts on consult-backwards**, because R105 had already fenced this exact shape (*a theorem
+whose sourced hypotheses do not quantify over us is inapplicable, not evaded, and not supportive*): here
+the hypotheses fail **four ways** (d = 1, no field, no boosts, no covariance) *and* the conclusion
+quantifies over an **empty class**, since R78/R161 banked that **helicity has no referent** — so what
+survives is consistency, which R167d already priced at **nothing**. One of the three cited absences was
+**not banked at all** — the Patterson stress-tensor row is `OPEN` and says of itself *"nothing below may
+be cited as banked"* — and the leg is rebuilt on R62's no-boosts theorem, which carries it without
+needing a stress tensor to exist. The singularity split survives and is measured (terminal object `[(t,)]`
+at four cells, every value bounded by `t`, nothing diverging), but it needs a **reading condition** the
+brief omits — the page's *"cannot be determined"* gloss matches only on **inextendibility**, since R157
+banked a determined future — and the finiteness resolution itself is a **stitch** on an already-banked
+row whose **which-end fence** must travel; meanwhile the waves liability stands **exactly as it did**,
+which is the honest shape of the answer to *"are we wrong about gravity?"*
+
+---
