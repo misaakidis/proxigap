@@ -1,0 +1,143 @@
+==============================================================================
+A. THE FLUX, MADE EXACT
+==============================================================================
+  THE TWO BANKED INPUTS, CHECKED FIRST:
+    [PRESENT] R146's sector: "THE SIGMA-ODD SECTOR IS THE FLUX-PI"
+    [PRESENT] R15.3's exponent, in its banked derivation: "each ODD r &lt;= q the unit u = r^{-1} gives a DISTINCT prime"
+    [PRESENT] R15.3's home, banked twice: "R15.3's forced divisibility sits on the ODD rows"
+    [PRESENT] R142d(iii), the 13 markers: "THE 13 DYADIC ROWS ARE ONE MARKER PER ACCESSIBLE LAYER"
+    [PRESENT] R142d(iv), the binding constraint's layer: "THE BINDING CONSTRAINT IS THE SURFACE LAYER"
+
+  THE FLUX IS THE HOLONOMY OF THE BASE RING'S FLAT mu_2 BUNDLE, and
+  R146 fixed it by the identity chi_m(x + n/2) = (-1)^m chi_m(x): as a
+  function on the BASE ring Z/(n/2), an odd character is not
+  single-valued, it returns with a sign.  SO THE FLUX OF ROW r IS
+  PHI(r) := (-1)^r, and the first thing to establish is that this is a
+  CHARACTER and not merely a label -- i.e. the flux of a sum is the
+  product of the fluxes, which is what makes it a holonomy at all:
+    n=  8: PHI(r+s) = PHI(r)PHI(s) fails at 0 of 64 pairs; PHI well defined on Z/n (n even): True
+    n= 16: PHI(r+s) = PHI(r)PHI(s) fails at 0 of 256 pairs; PHI well defined on Z/n (n even): True
+    n= 32: PHI(r+s) = PHI(r)PHI(s) fails at 0 of 1024 pairs; PHI well defined on Z/n (n even): True
+  SO PHI IS THE UNIQUE NONTRIVIAL CHARACTER Z/n -> mu_2, i.e. THE
+  PULLBACK OF THE mu_2 FLUX ALONG r.  Its kernel is the even rows and
+  its nontrivial coset is the odd rows.  ONE Z/2, NO FREE PARAMETER --
+  and that last clause is already the answer to one of the round's
+  questions, see item C2.
+
+==============================================================================
+B. THE FLUX CLASSES ARE THE LAYERS -- THE ROUND'S IDENTITY
+==============================================================================
+  THE CONSTRUCTION THAT MAKES THIS NON-TRIVIAL: the flux above is the
+  flux of the TOP ring.  But every level of the tower is its own ring,
+  with its own half-shift and its own mu_2 flux.  B7 gives the
+  translation between levels: sigma_{n/2}(fold c)_r = sigma_n(c)_{2r},
+  so a row r AT LEVEL k is the top-level row 2^k r, and conversely a
+  top-level row R survives to level k iff 2^k | R, where its label is
+  R / 2^k.  ITS FLUX AT LEVEL k IS THEREFORE PHI_k(R) = (-1)^{R/2^k}.
+  THE CLAIM TO TEST: the nontrivial flux class AT LEVEL k is EXACTLY
+  layer k = {R : v_2(R) = k}.
+        n   k  |layer k| = n/2^{k+1}   |nontrivial flux class at level k|  sets equal
+       16   0                      8                                    8        True
+       16   1                      4                                    4        True
+       16   2                      2                                    2        True
+       16   3                      1                                    1        True
+       32   0                     16                                   16        True
+       32   1                      8                                    8        True
+       32   2                      4                                    4        True
+       32   3                      2                                    2        True
+       32   4                      1                                    1        True
+       64   0                     32                                   32        True
+       64   1                     16                                   16        True
+       64   2                      8                                    8        True
+       64   3                      4                                    4        True
+       64   4                      2                                    2        True
+       64   5                      1                                    1        True
+  EQUAL AT EVERY LEVEL OF EVERY TOWER.  SO THE LAYER DECOMPOSITION IS
+  THE FLUX DECOMPOSITION: LAYER k IS THE SET OF ROWS CARRYING
+  NONTRIVIAL FLUX ON THE LEVEL-k RING, and R142d's frequency shells
+  acquire a gauge-theoretic identity rather than an analogy.  This is a
+  genuine composition of R146's sector with R142d's layers -- and it is
+  also why 'the fold peels exactly one layer per step' reads as 'each
+  step discharges exactly one level's flux class'.
+
+==============================================================================
+C. R15.3 IN FLUX LANGUAGE -- WHAT IT BECOMES, AND WHAT IT DOES NOT
+==============================================================================
+  R15.3's BANKED DERIVATION, quoted: p = 1 mod n splits completely, Gal
+  acts simply transitively on the phi(n) primes above p, and 'for each
+  ODD r <= q the unit u = r^{-1} gives a DISTINCT prime dividing x_1',
+  so v_p(N(x_1)) >= #{odd r <= q} = ceil(q/2).
+  IN FLUX LANGUAGE THE COUNT IS EXACTLY THE SIZE OF THE NONTRIVIAL
+  FLUX CLASS AMONG THE BAND ROWS -- item B at k = 0, restricted to
+  r <= q.  MEASURED, including at the prize:
+           q  #odd r <= q   ceil(q/2)  |layer 0 ∩ band|  all equal
+           7            4           4                 4       True
+           8            4           4                 4       True
+          13            7           7                 7       True
+        4096         2048        2048              2048       True
+  SO THE FLUX RESTATEMENT OF R15.3 IS EXACT AND IT IS ONE SENTENCE:
+  THE p-ADIC MULTIPLICITY IS THE NUMBER OF BAND ROWS CARRYING
+  NONTRIVIAL FLUX ON THE TOP RING -- 2048 of them at the prize.
+
+  C2. AND NOW THE QUESTION THE ROUND WAS ASKED: IS THAT A FLUX-
+      QUANTIZATION STATEMENT?  NO, AND THE REASON IS STRUCTURAL RATHER
+      THAN A MATTER OF DEGREE.  Flux quantization says a continuous
+      holonomy parameter is confined to a discrete set -- it has
+      content precisely because there was a continuum to confine.  HERE
+      THE FLUX GROUP IS mu_2, WITH NO FREE PARAMETER AT ALL (item A),
+      so 'the flux is quantized' is CONTENT-FREE: there is nothing that
+      could have been unquantized.  R15.3's statement is a MULTIPLICITY
+      -- a COUNT of rows in a class -- and a count is not a
+      quantization condition.  SO THE TEMPTING POST-R146 CONFLATION
+      'THE BINDING CONSTRAINT IS FLUX QUANTIZATION FOR THE CRYSTAL' IS
+      KILLED, and what survives is the strictly weaker and true
+      sentence above.
+      SAME SHAPE AS THE CORPUS'S OTHER CAUGHT PUNS: R81's chi, R120's
+      category error, R135's antipodal word-match, R146's own Wilson
+      loop.  A NUMBER TRANSPORTS; THE THEOREM DOES NOT.
+
+  C3. THE COUNTING LAW, APPLIED EXPLICITLY AS THE BRIEF REQUIRES.  The
+      surviving sentence re-describes ceil(q/2) -- a banked quantity --
+      in new vocabulary, and supplies NO new constraint, NO new bound
+      and NO new computation on harith.  IT IS THEREFORE A LENS ON
+      FAMILY B, and its BIT-GAIN is 0.  Nothing in this round was
+      offered to the law as new.
+
+==============================================================================
+D. THE 13 MARKERS -- IS THERE A FLUX LADDER?  YES, AND IT IS EXACT
+==============================================================================
+  THE NAIVE READING FAILS FIRST, AND SAYING SO IS THE POINT: measured
+  against the TOP ring's flux, the 13 dyadic markers r = 2^l are ODD
+  only at l = 0, so 12 of the 13 carry trivial flux and there is no
+  ladder to see.  MEASURED:
+    q=4096: markers [1, 2, 4, 8, 16] ... (13 of them); top-ring flux -1 at 1 of them
+
+  BUT THE LEVEL-RELATIVE READING IS THE RIGHT ONE, AND IT IS A CLEAN
+  LADDER: by item B, marker R = 2^l lies in LAYER l, hence carries
+  NONTRIVIAL FLUX EXACTLY ON THE LEVEL-l RING -- and on no other level,
+  since it does not survive past level l and is even-labelled before
+  it.  CHECKED, marker by marker:
+    n= 16: (marker, its layer, levels where its flux is -1) = [(1, 0, [0]), (2, 1, [1]), (4, 2, [2]), (8, 3, [3])]; ONE LEVEL EACH: True
+    n= 32: (marker, its layer, levels where its flux is -1) = [(1, 0, [0]), (2, 1, [1]), (4, 2, [2]), (8, 3, [3]), (16, 4, [4])]; ONE LEVEL EACH: True
+    n= 64: (marker, its layer, levels where its flux is -1) = [(1, 0, [0]), (2, 1, [1]), (4, 2, [2]), (8, 3, [3]), (16, 4, [4]), (32, 5, [5])]; ONE LEVEL EACH: True
+  SO THERE IS A FLUX LADDER AND IT IS EXACTLY R142d(iii)'s MARKER
+  LADDER: ONE FLUX DATUM PER LAYER, THIRTEEN OF THEM AT THE PRIZE
+  (q = 4096, l = 0..12).  The dyadic markers are the flux ladder's
+  rungs, and 'the stack is rigid iff its thirteen markers are' reads
+  as 'iff its thirteen per-level fluxes are'.
+
+  D2. AND THE LADDER IS NOT WHERE THE BINDING CONSTRAINT LIVES, WHICH
+      IS THE HONEST LIMIT OF THE WHOLE LENS.  R15.3's class is the
+      LEVEL-0 nontrivial flux class and it has ceil(q/2) = 2048 members
+      at the prize; the marker ladder has 13 rungs spread one per
+      level, of which exactly ONE (r = 1) lies in R15.3's class.
+      MEASURED:
+    q=4096: |level-0 flux class ∩ band| = 2048, markers = 13, markers inside that class = [1]
+      SO THE TWO OBJECTS ARE NOT THE SAME AND MUST NOT BE MERGED: the
+      binding constraint is a LARGE class at ONE level; the marker
+      ladder is a SINGLE datum at EVERY level.  The flux language
+      relates them -- both are flux classes -- and relates them
+      QUANTITATIVELY (2048 versus 13, meeting in one row), which is
+      exactly the shape of R140's obstruction seen once more: the
+      binding information is half the spectrum in the first layer,
+      while the marker ladder is one bit per layer all the way down.

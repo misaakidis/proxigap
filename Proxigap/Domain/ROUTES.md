@@ -35152,3 +35152,103 @@ the model lacks**, so the model "predicts" early massive structure only in the s
 reading two independent directions in which it could break, neither of them a predicted number.
 
 ---
+
+## R155 (the σ-odd flux-π sector vs the binding rows) — **the layer decomposition IS the flux decomposition**: layer `k` is exactly the nontrivial-flux class of the level-`k` ring (verified at every level of three towers), so R142d's frequency shells acquire a gauge identity and the 13 dyadic markers are a genuine **flux ladder**, one datum per layer. But the tempting conflation is **killed**: R15.3 restates exactly as a *count* of nontrivial-flux band rows (2048 at the prize), and that is a **multiplicity, not a quantization** — `μ₂` has no free parameter to quantize. LENS on family B, BIT-GAIN 0 (2026-08-03)
+
+*Adjudicates the coordinator's top exploration pick. Verification in
+`experiments/r155_flux_sector_binding_rows.py`, transcript in
+`experiments/r155_flux_sector_binding_rows_out.txt`; five banked inputs checked mechanically, all
+PRESENT. **THE COUNTING LAW FENCE IS PRE-ATTACHED AND WAS APPLIED EXPLICITLY: any one-sentence
+re-phrasing of `harith` is a LENS on family B until inequivalence is PROVED. Nothing in this round was
+offered to the law as new; BIT-GAIN 0.0000.***
+
+### R155.0 Verdicts
+
+```text
+   ITEM a  THE FLUX IS MADE EXACT, AND ESTABLISHING THAT IT IS A CHARACTER IS THE STEP THAT MAKES
+   [EXACT]  IT A HOLONOMY RATHER THAN A LABEL.  R146 fixed the sector by chi_m(x + n/2) =
+            (-1)^m chi_m(x): as a function on the BASE ring Z/(n/2) an odd character is not
+            single-valued, returning with a sign, so it is a section of a flat mu_2 bundle with
+            holonomy -1.  THE FLUX OF ROW r IS THEREFORE PHI(r) := (-1)^r, AND IT IS A CHARACTER:
+            PHI(r+s) = PHI(r)PHI(s) fails at 0 of 64, 256 and 1024 pairs at n = 8, 16, 32, and PHI
+            is well defined on Z/n because n is even.  SO PHI IS THE UNIQUE NONTRIVIAL CHARACTER
+            Z/n -> mu_2, its kernel the even rows and its nontrivial coset the odd rows.  ONE Z/2,
+            NO FREE PARAMETER -- and that last clause decides item c2 before it is asked
+   ITEM b  THE ROUND'S IDENTITY, AND IT IS A GENUINE COMPOSITION RATHER THAN A RENAMING: THE FLUX
+   [THM]    CLASSES ARE THE LAYERS.  The construction is what makes it non-trivial -- PHI above is
+   [EXACT]  the TOP ring's flux, but every level of the tower is its own ring with its own
+            half-shift and its own mu_2.  B7 supplies the translation, sigma_{n/2}(fold c)_r =
+            sigma_n(c)_{2r}, so a row r AT LEVEL k is the top-level row 2^k r, a top-level row R
+            survives to level k iff 2^k | R with label R/2^k, and its flux there is
+            PHI_k(R) = (-1)^{R/2^k}.  TESTED: THE NONTRIVIAL FLUX CLASS AT LEVEL k EQUALS LAYER k =
+            {R : v_2(R) = k}, as SETS, at EVERY level of n = 16, 32, 64 -- 15 level-tests, all
+            True, with sizes n/2^{k+1} as banked.  SO R142d's FREQUENCY SHELLS ARE FLUX CLASSES,
+            and "the fold peels exactly one layer per step" reads as "each step discharges exactly
+            one level's flux class"
+   ITEM c  R15.3 IN FLUX LANGUAGE: THE RESTATEMENT IS EXACT AND IT IS ONE SENTENCE.  R15.3's banked
+   [NAME]   derivation -- p = 1 mod n splits completely, Gal acts simply transitively on the phi(n)
+   [EXACT]  primes above p, and "for each ODD r <= q the unit u = r^{-1} gives a DISTINCT prime"
+            dividing x_1, so v_p(N(x_1)) >= #{odd r <= q} = ceil(q/2) -- has its count identified by
+            item b at k = 0: THE p-ADIC MULTIPLICITY IS THE NUMBER OF BAND ROWS CARRYING NONTRIVIAL
+            FLUX ON THE TOP RING.  VERIFIED at q = 7, 8, 13 and 4096 that #odd r <= q, ceil(q/2)
+            and |layer 0 ∩ band| coincide -- 2048 at the prize
+   ITEM c2 AND THE QUESTION THE ROUND WAS ASKED IS ANSWERED NEGATIVELY, FOR A STRUCTURAL REASON:
+   [KILL]   THAT IS NOT A FLUX-QUANTIZATION STATEMENT.  Flux quantization confines a CONTINUOUS
+            holonomy parameter to a discrete set, and it has content precisely because there was a
+            continuum to confine.  HERE THE FLUX GROUP IS mu_2 WITH NO FREE PARAMETER AT ALL (item
+            a), so "the flux is quantized" is CONTENT-FREE -- nothing could have been unquantized.
+            R15.3's statement is a MULTIPLICITY, a COUNT of rows in a class, and a count is not a
+            quantization condition.  SO THE MOST TEMPTING POST-R146 CONFLATION -- "the binding
+            constraint is flux quantization for the crystal" -- IS KILLED, and what survives is the
+            strictly weaker true sentence of item c.  SAME SHAPE AS THE CORPUS'S OTHER CAUGHT PUNS
+            (R81's chi, R120's category error, R135's antipodal word-match, R146's own Wilson
+            loop): A NUMBER TRANSPORTS, THE THEOREM DOES NOT
+   ITEM c3 THE COUNTING LAW, APPLIED EXPLICITLY AS THE BRIEF REQUIRES: the surviving sentence
+   [LENS]   re-describes ceil(q/2) -- a banked quantity -- in new vocabulary and supplies NO new
+            constraint, NO new bound and NO new computation on harith.  IT IS A LENS ON FAMILY B
+            AND ITS BIT-GAIN IS 0.  Nothing here was offered to the law as new
+   ITEM d  THE 13 MARKERS DO CARRY A FLUX LADDER -- AND THE NAIVE READING FAILS FIRST, WHICH IS
+   [THM]    WORTH RECORDING.  Measured against the TOP ring's flux the dyadic markers r = 2^l are
+   [EXACT]  odd only at l = 0, so 12 of 13 carry trivial flux and there is no ladder to see.  THE
+            LEVEL-RELATIVE READING IS THE RIGHT ONE: by item b, marker R = 2^l lies in LAYER l,
+            hence carries nontrivial flux EXACTLY on the level-l ring and on no other -- VERIFIED
+            marker by marker at n = 16, 32, 64, "one level each" True at all three.  SO THERE IS A
+            FLUX LADDER AND IT IS EXACTLY R142d(iii)'s MARKER LADDER: ONE FLUX DATUM PER LAYER,
+            THIRTEEN AT THE PRIZE (q = 4096, l = 0..12), and "the stack is rigid iff its thirteen
+            markers are" reads as "iff its thirteen per-level fluxes are"
+   ITEM d2 AND THE LADDER IS NOT WHERE THE BINDING CONSTRAINT LIVES, WHICH IS THE HONEST LIMIT OF
+   [PREC]   THE WHOLE LENS.  R15.3's class is the LEVEL-0 nontrivial flux class with ceil(q/2) =
+            2048 members at the prize; the marker ladder has 13 rungs spread ONE PER LEVEL, of
+            which EXACTLY ONE (r = 1) lies inside R15.3's class.  MEASURED at q = 4096: 2048 versus
+            13, meeting in {1}.  THE TWO OBJECTS MUST NOT BE MERGED -- the binding constraint is a
+            LARGE class at ONE level while the marker ladder is a SINGLE datum at EVERY level --
+            and the flux language relates them QUANTITATIVELY, which is R140's obstruction seen
+            once more: the binding information is half the spectrum in the first layer, while the
+            marker ladder is one bit per layer all the way down
+   FENCE   THE COUNTING LAW IS THE GOVERNING FENCE AND WAS APPLIED BEFORE ANY MEANING WAS READ:
+   [MAND]   item c's restatement is a LENS ON FAMILY B, not a route, and BIT-GAIN IS 0.  "FLUX
+            QUANTIZATION" MUST NEVER BE WRITTEN OF R15.3 -- item c2 kills it, and the reason is
+            that mu_2 has no free parameter.  THE FLUX LADDER (item d) AND THE BINDING CLASS (item
+            c) ARE DIFFERENT OBJECTS AND MUST NOT BE MERGED (item d2).  R146's own corrections ride
+            along unchanged: characters are Wilson LINES at the moduli identity, and this sigma-odd
+            class is the ONE nontrivial holonomy the corpus owns.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The flux lens delivers one genuine composition and one clean kill.
+The composition: making the flux exact as the character `Φ(r) = (−1)^r` and then asking the question
+**level by level** — every level of the tower is its own ring with its own `μ₂` — shows that **the
+nontrivial flux class at level `k` is exactly layer `k`**, as sets, at every level of three towers, so
+R142d's frequency shells *are* flux classes and each fold step discharges exactly one level's flux; the
+same construction turns the 13 dyadic markers into a real **flux ladder**, one datum per layer, after the
+naive top-ring reading (12 of 13 trivial) fails. The kill: R15.3 restates **exactly** as "the `p`-adic
+multiplicity is the number of band rows carrying nontrivial flux on the top ring" — verified at four `q`
+including the prize's 2048 — but that is a **multiplicity, not a quantization**, because `μ₂` has no free
+parameter and "the flux is quantized" is content-free here, so the most tempting post-R146 conflation is
+retired with the corpus's standard verdict: *a number transports, the theorem does not*. The honest limit
+is stated too: the binding class (2048 rows at one level) and the marker ladder (13 rungs across all
+levels) meet in exactly one row and must not be merged — which is R140's obstruction seen once more, half
+the spectrum in the first layer against one bit per layer all the way down. **LENS on family B; BIT-GAIN
+0.**
+
+---
