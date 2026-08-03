@@ -31223,3 +31223,370 @@ evaluates at the tuned instance only, `S = 524255.0909` bits at the prize, and b
 evaluated at the minimal one.
 
 ---
+
+## R133 (task #196, the Platonic test) — **R130's prediction is confirmed: seven registered items consolidate into one banked object.** The trichotomy banks in its **provenance** form and the solids exhibit all three classes; Descartes and the classification are **one theorem with two provenance-INEQUIVALENT proofs** (the Euler route is class 1 and survives at the finite place; the angle-defect route is class 3 and does not, by R91) and in **turns** the total defect is the integer `χ = 2`, so the `4π` is R129's units point again; the duality row's "parity disanalogy" is **not a disanalogy but one mechanism**, which converts R125's measured fence into a one-line proof; and the R81 composition is **a one-line kill that would have been the fourth `χ`-pun** (2026-07-31)
+
+*Adjudicates DEEP §"THE PLATONIC TEST" (`8363`) + `notes/platonic_scan.md`, with **R130's PROVENANCE
+CORRECTION applied before anything is banked**. The regular-tilings addendum was **never produced** —
+honestly reported by the scanner and not re-dispatched (`f9264a4`) — and is not needed: the solids page
+sources the equality case `1/p + 1/q = 1/2` itself. **R81 was read in full before composing, as R130
+instructed, and reading it is what kills item 5.** Verification in `experiments/r133_platonic.py`:
+exact modular arithmetic, Tonelli–Shanks over `p*`, floats only where a decimal cross-checks a closed
+form. **Fences armed: no sacred-geometry numerology; face/vertex counts get NO mapping; `φ ∈ 𝔽_{p*}` is
+a verified curiosity, not cosmology (R53/R54, A0 untouched).***
+
+### R133.0 Verdicts
+
+```text
+   ITEM 1  THE ONE-LINERS RE-VERIFIED, ALL OF THEM, PLUS ONE EXTENSION.  ord_5(2) = 4 and
+   [CONF]   408 = 0 mod 4, so 2^408 = 1 mod 5 and p* = 4 = -1 mod 5.  Euler's criterion
+   [EXACT]  independently: 5^((p*-1)/2) = 1 mod p*, so 5 IS a QR.  TONELLI-SHANKS RUN OVER p*
+            (Q = 3, S = 408): sqrt(5) found and squares back to 5, and phi = (1+sqrt5)/2
+            satisfies phi^2 - phi - 1 = 0 mod p* EXACTLY.  p* = 1 mod 8 confirmed, so zeta_8, i
+            and sqrt2 are all present -- and the zeta_8 => i, sqrt2 mechanism is checked
+            CONSTRUCTIVELY at eight admissible primes (17, 41, 97, 193, 257, 641, 12289, 65537):
+            zeta_8^2 squares to -1 and (zeta_8 + zeta_8^{-1})^2 = 2 at every one.  THE EXTENSION,
+            which the section did not compute: p* = 1 mod 12, so 3 IS ALSO A QR (verified by
+            criterion and by Tonelli), hence sqrt3 in F_{p*} as well -- SO EVERY RADICAL IN THE
+            FIVE SOLIDS' METRIC DATA (sqrt2, sqrt3, sqrt5, phi) IS PRESENT AT THE UNIVERSE PRIME,
+            not merely the vertex coordinates.  FENCED AS A CURIOSITY, SEE THE FENCE ROW
+   ITEM 2  THE TRICHOTOMY BANKS IN R130's PROVENANCE FORM, AND THE SOLIDS EXHIBIT ALL THREE
+   [THM]    CLASSES ON ONE OBJECT.  CLASS 1 (produced at the finite place, Galois-fixed): V, E,
+   [BANK]   F, chi, the Schlafli symbol, 1/p + 1/q, the per-vertex defect IN TURNS, and Descartes'
+            total IN TURNS.  CLASS 2 (produced by the substrate's own cyclotomy at split places):
+            every volume, area and radius -- tetra and octa carry sqrt2, dodeca and icosa carry
+            sqrt5/phi, the cube is rational; cot(pi/p) for p = 3,4,5 is cyclotomic, so the scan's
+            parametrized forms carry class 2 implicitly, WHICH CLOSES THE GAP THE SCAN FLAGGED
+            BY EVALUATION RATHER THAN RE-FETCH.  CLASS 3 (produced only as an archimedean limit):
+            the circumscribed sphere's volume and area, and the angles.  CHECKED AGAINST EVERY
+            BANKED CONSTANT AND NOTHING CONTRADICTS: rationals and band coefficients class 1;
+            sqrt2 = zeta_8 + zeta_8^{-1} class 2 UNIVERSALLY over admissible places (it is inside
+            the 2-tower -- measured 1491/1491), |G| = sqrt(p) class 2 (R125), sqrt3 and sqrt5
+            class 2 at density ~1/2 (measured 0.4909 and 0.4849 over 1491 admissible primes,
+            exactly Chebotarev); pi (R61's 16 sqrt(pi), R89), e (R129), ln 2 (R129's exchange
+            rate), gamma, zeta(3), pi^2/6 all class 3; AND R100's eps_c ~ 0.154 IS A NEW TEST
+            CASE THE R130 SAMPLE DID NOT HAVE -- an archimedean limit of a measured curve, class
+            3 IMMEDIATELY, with its algebraic nature undecidable and never needing to be decided.
+            THAT IS THE REPAIR EARNING ITS KEEP
+   ITEM 2b A DISCIPLINE NOTE THE CLASSIFICATION NEEDS, FOUND WHILE RUNNING IT: PROVENANCE IS
+   [CORR]   ABOUT THE OBJECT, NOT THE NOTATION.  cot(pi/5) LOOKS archimedean and IS cyclotomic
+   [EXACT]  (rational multiple of pi), hence CLASS 2; arccos(1/3) is not.  THE DECIDABLE TEST,
+            flagged as own-knowledge: theta is cyclotomic iff 2 cos theta is an ALGEBRAIC
+            INTEGER.  Applied to the five dihedral angles: 2cos = 2/3, 0, -2/3, -2/sqrt5,
+            -2sqrt5/3 -- ONLY THE CUBE'S (90 degrees, 2cos = 0) IS AN ALGEBRAIC INTEGER, so
+            EXACTLY ONE OF THE FIVE HAS A CYCLOTOMIC DIHEDRAL ANGLE and the other four are class
+            3 BY PROVENANCE, their transcendence never needing to be settled.  A case where
+            algebraic type would NOT have decided and provenance does
+   ITEM 2c AND THE CLASS-3 SUB-KIND R130 ALREADY DISTINGUISHED IS CARRIED, NOT MULTIPLIED:
+   [NOTE]   removable-by-units (R129's ln 2; the 2 pi in Descartes) versus non-removable (R61's
+            16 sqrt(pi); the e in sum 1/k!, R130 item 5).  THIS IS A NOTE ON CLASS 3, NOT A
+            FOURTH CLASS -- minting one would be accumulation, which the brief forbids
+   ITEM 3  ITEMS 1 AND 4 ARE THE SAME THEOREM AND ARE COUNTED ONCE -- AND THE MERGE TURNS OUT TO
+   [MERGE]  BE MORE THAN BOOKKEEPING, WHICH IS THE ROUND'S BEST FINDING.  The scan sources BOTH
+   [SHARP]  proof routes on the page, so the classification IS the angle-defect argument, exactly
+            as pre-registered.  BUT THE TWO ROUTES ARE PROVENANCE-INEQUIVALENT.  The EULER route
+            -- pF = 2E = qV with V - E + F = 2 giving 1/p + 1/q = 1/2 + 1/E, so 1/p + 1/q > 1/2
+            with exactly five solutions (3,3), (3,4), (3,5), (4,3), (5,3), enumerated -- IS
+            RATIONAL THROUGHOUT AND IS CLASS 1, AVAILABLE AT EVERY FINITE PLACE.  The
+            ANGLE-DEFECT route quantifies over ANGLES and is CLASS 3 -- AND R91 BANKED THAT Q_p
+            HAS NO INNER PRODUCT AND HENCE NO ANGLES.  SO ONE OF THE TWO PROOFS OF THE SAME
+            THEOREM SURVIVES RESTRICTION TO THE FINITE PLACE AND THE OTHER DOES NOT.  The
+            trichotomy therefore classifies PROOFS, not only constants, and that is a consequence
+            the registered item did not anticipate
+   ITEM 3b DESCARTES AS THE SEVENTH TOTALS INSTANCE: CONFIRMED, AND IT IS CLASS 1 ONCE THE UNITS
+   [7/7]    ARE FIXED.  The per-vertex table verifies exactly -- pi, 2pi/3, pi/2, pi/3, pi/5
+   [EXACT]  times 4, 6, 8, 12, 20 gives 4 pi at every solid.  BUT IN TURNS EACH TOTAL IS THE
+            INTEGER 2 = chi, and each per-vertex defect is RATIONAL (1/2, 1/3, 1/4, 1/6, 1/10).
+            SO THE 2 pi IS THE RADIAN CONVENTION AND NOTHING ELSE -- EXACTLY R129's UNITS POINT
+            FOR e (T_nats/T_bits = ln 2; the crystal's base is 2), now seen a second time in a
+            completely unrelated place.  As a totals instance it is textbook: a complete sum over
+            vertices, provable, and BLIND TO WHICH SOLID -- an index seeing only topology and
+            never the shape, which illustrates R126 FROM THE GEOMETRY SIDE exactly as registered.
+            SEVENTH INSTANCE, after R128's C1 closed at six
+   ITEM 4  THE DUALITY ROW: THE REGISTERED "PARITY DISANALOGY" IS NOT A DISANALOGY, IT IS ONE
+   [CORR]   MECHANISM -- a correction to R130's registration and a small upgrade to a banked
+   [THM]    fence.  Platonic duality is an INVOLUTION on a set of FIVE (cube<->octa,
+            dodeca<->icosa, tetra fixed); |set| = 5 is ODD, so the fixed-point count is odd and
+            at least one fixed point is FORCED.  R125's shell duality is the involution
+            j <-> v-j on {0,...,v}, of size v+1; a fixed point exists iff v+1 is ODD iff v is
+            EVEN.  SAME PARITY ARGUMENT, DIFFERENT PARITY OF THE UNDERLYING SET.  Verified at
+            v = 3..8 (none, j=2, none, j=3, none, j=4), reproducing R125's MEASURED fence as a
+            ONE-LINE PROOF and explaining it rather than recording it.  At the prize v = 20 is
+            even.  VERDICT: an EARNED LENS on R125 -- it adds no object, but it converts a
+            measured fence into a proved one, which is a real if small gain
+   ITEM 5  THE DEFECT-SIGN TRICHOTOMY AGAINST R81: A ONE-LINE KILL, AND READING R81 FIRST IS
+   [KILL]   WHAT DELIVERS IT -- R130's instruction was exactly right and the hazard it named was
+   [FENCE]  the smaller of the two.  R81 IS BANKED AS "UNIFORMIZATION.TRICHOTOMY.IS.A.CAUGHT.PUN.
+            WITH.A.REAL.COMMON.CAUSE" AND IT ALREADY KILLED THIS PAIRING, on TWO grounds: (i) NO
+            SPHERICAL LEG -- the CAT(0) finding gives nonpositive curvature everywhere, so chi >
+            0 NEVER OCCURS and the trichotomy is TRUNCATED TO A DICHOTOMY; (ii) CATEGORY
+            MISMATCH -- curvature is a FIXED property of the domain while capacity is a PHASE
+            VARIABLE that moves with the parameters, so "three curvature signs = three capacity
+            regimes" pairs a constant with a variable.  THE PLATONIC DEFECT-SIGN TRICHOTOMY IS
+            THE UNIFORMIZATION TRICHOTOMY IN POLYGON CLOTHING -- the scan sources all three cases
+            (positive = solids, zero = the tilings {4,4}, {3,6}, {6,3} at 1/p + 1/q = 1/2,
+            negative = saddle) -- SO COMPOSING IT WOULD REVIVE BANKED-DEAD MATERIAL.  And the
+            category mismatch transfers VERBATIM: the defect sign is a fixed property of {p,q}
+            while the capacity knife-edge q*log2 p = n moves with (n,q,p).  COUNT: R81 and R96
+            punished chi-puns twice and R107 declined to be the third; THIS WOULD BE THE FOURTH.
+            KILLED
+   ITEM 5b AND THE KILL LEAVES THE ROUND'S SHARPEST PHENOMENON LINE, WHICH IS WORTH MORE THAN THE
+   [ABSENT] COMPOSITION WOULD HAVE BEEN.  THE PLATONIC SOLIDS ARE THE SPHERICAL LEG -- and R81
+            banked that the crystal HAS NO SPHERICAL LEG.  So "a Platonic regime" is ABSENT WITH
+            A NAMED REASON: the crystal's symmetry group is a Bieberbach space group on a CAT(0)
+            space, nonpositively curved everywhere, and the prize sits at the FLAT/parabolic
+            locus.  The five solids are the geometric face of exactly the regime the crystal does
+            not have.  Absent-with-reason, in the standing format
+   ITEM 6  THE ADE PLACEMENT: THE PRECONDITION IS CONFIRMED AT THE AXIOM LEVEL AND THE ITEM IS
+   [FRONT]  FILED AS A FRONTIER, FLAG ONLY, AS INSTRUCTED.  Proxigap/Domain/CodeCrystal.lean:87-93
+   [CORR]   declares "variable (G : Type*) [AddCommGroup G] [Fintype G] (R : Type*) [CommRing R]"
+            immediately above "structure CodeCrystal where", so (G,R,H) AS MACHINE-CHECKED
+            RESTRICTS G TO AN ABELIAN GROUP.  A_4, S_4, A_5 are nonabelian, hence OUTSIDE the
+            axiomatization: an EXTENSION FRONTIER costing nonabelian (Peter-Weyl) Fourier, filed
+            beside R124's dynamics layer as an ADDITION and not an import.  TWO FLAGS, BOTH
+            REQUIRED.  (a) The finite-subgroups-of-SO(3) classification sentence is OWN-KNOWLEDGE
+            -- the scan CONFIRMS IT ABSENT from the page it read.  (b) A PRECISION THE SECTION
+            NEEDS: the McKay/ADE correspondence is about finite subgroups of SU(2), NOT SO(3);
+            the SO(3) subgroups acquire ADE labels only through the BINARY double cover.  "The
+            crystal is the A-series object" survives that precision (G = Z/n cyclic, all irreps
+            1-dimensional, which is why the character calculus is scalar), but the sentence as
+            drafted is loose.  AND THE TEMPTING BRIDGE IS DECLINED IN ADVANCE: the fold IS a
+            canonical double cover (R104), but building "fold : SU(2) :: crystal : SO(3)" adds no
+            consequence and collides with R123's fence, which must be quoted whole -- DOUBLE
+            COVER YES, SPIN STRUCTURE ON A MANIFOLD NO, CHIRALITY NOT DEFINABLE
+   ITEM 7a PLATO 1, MATTER-FROM-DISCRETE-FORM: ANCESTRY ONLY, one line, no new claim, exactly as
+   [NOTE]   R129 registered.  It is a historical note on B6, and B6 is now banked IN FULL by
+            builder #197's species-vs-orbit audit ("a species IS an orbit", R106's shells =
+            orbits), so the note attaches to a settled claim and is CITED, NOT RE-MINTED
+   ITEM 7b PLATO 2, THE TWO-TRIANGLE SUPERSELECTION RULE: KILLED BY A BANKED MEASUREMENT, and
+   [KILL]   this was the sharp one so the kill matters.  Plato's rule FORBIDS cross-family
+   [MEAS]   transformation.  The crystal's candidate Z/2 grading is SIGMA-PARITY -- AND R104
+            MEASURED THAT harith's OBJECTS ARE SECTIONS OF NEITHER PURE SECTOR, 99.997% MIXED.
+            A grading that generic objects do not respect SUPERSELECTS NOTHING, so the analogy
+            fails on its defining property, not on a detail.  A SECOND, INDEPENDENT PRECISION:
+            Plato's partition is 3 + 1 + 1, not two classes -- half-equilateral (tetra, octa,
+            icosa), half-square (cube), and the dodecahedron in NEITHER family, which the
+            "two-triangle" framing omits.  COINCIDENCE, not content
+   ITEM 7c PLATO 3, TRANSMUTATION ARITHMETIC: THE IDENTITY IS EXACT AND THE TOTALS CLAIM IS
+   [DECL]   DECLINED.  20 = 2*8 + 4 holds (one icosahedron = two octahedra + one tetrahedron by
+            face count).  BUT IT IS NOT A TOTALS INSTANCE in the R97/R98 sense: the diagnostic's
+            totals are COMPLETE-SUM MAGNITUDES provable by Parseval-grade identities and blind to
+            sector questions, whereas this is a face count conserved under an EVENT WE CANNOT
+            POSE -- R129 already stated that failure (interconversion needs R124's added layer).
+            Counting it would inflate C1 on a resemblance.  C1 STAYS AT SIX PLUS DESCARTES AS THE
+            SEVENTH; this is not an eighth
+   ITEM 7d PLATO 4, ONE-SOLID-FOR-THE-COSMOS: LENS AT BEST, DECLINED AS AN IDENTIFICATION.  The
+   [DECL]   shared shape -- one distinguished element that is about the WHOLE rather than a part,
+   [FENCE]  against the r = 0 weight row as the always-imposed TOTAL (R97/R98, R116's marked
+            point) -- is real but GENERIC, and it renames banked content without a new
+            consequence, which is precisely what the anti-overfit clause declines.  THE COUNTS
+            GET NO MAPPING: four-for-matter against one-for-the-whole is not four content rows
+            against one total, and the fence forbids the arithmetic.  FLAG ONLY, as registered:
+            the cosmos-solid is a phi-solid, i.e. CLASS 2 of the trichotomy -- a curiosity.  AND
+            THE SOURCED HISTORICAL CORRECTION IS CARRIED because the popular version is wrong:
+            Timaeus is now sourced (earth-cube, air-octa, water-icosa, fire-tetra, and of the
+            dodecahedron "the god used [it] for arranging the constellations on the whole
+            heaven"), AND ARISTOTLE'S AETHER WAS NOT MATCHED BY HIM TO THE FIFTH SOLID -- "he had
+            no interest in matching it with Plato's fifth solid" -- so the dodecahedron = aether
+            conflation is a later invention and must not be repeated
+   ITEM 7e THE TWO FAILURES, RESTATED PLAINLY AS R129 DEMANDED AND NOT SOFTENED: (i) solids as
+   [FENCE]  building blocks ASSEMBLED IN SPACE has no analogue -- there is no space, nothing has
+            faces and nothing packs; (ii) interconversion is an EVENT and there is no dynamics on
+            the base, so it is posable only under R124's added layer, and it has NOT earned
+            registration as an R124-family conversion item
+   FENCE   THE HARD FENCES, ENFORCED.  NO SACRED-GEOMETRY NUMEROLOGY.  THE FACE AND VERTEX COUNTS
+   [MAND]   (4, 6, 8, 12, 20) RECEIVE NO MAPPING OF ANY KIND, and item 7d is declined partly to
+            keep that clean.  phi in F_{p*} -- and now sqrt2, sqrt3 and sqrt5 in F_{p*} -- IS A
+            VERIFIED CURIOSITY AND NOT COSMOLOGY: nothing forced 408 to land in the phi-split
+            class, v = 408 remains UNDERIVED (R53 stands; R131's minimality is an AESTHETIC,
+            not a derivation), and A0 is untouched.  R53/R54 cut any drift on sight
+   SCORE   THE CONSOLIDATION SCORECARD, BECAUSE R130 PREDICTED IT AND THE PREDICTION SHOULD BE
+   [META]   SCORED.  Seven registered items produced: ONE new banked object (the provenance
+            trichotomy); ONE merged theorem counted once (Descartes = the classification,
+            seventh totals instance) WITH an unanticipated consequence (the two proofs are
+            provenance-inequivalent); ONE corrected registration (the duality parity, upgrading
+            a measured fence to a proved one); TWO one-line kills (the R81 composition; the
+            two-triangle superselection); TWO declines (transmutation-as-totals;
+            cosmos-solid-as-identification); TWO flags (the ADE frontier; the phi curiosity).
+            NET NEW OBJECTS: ONE.  R130's "expect to CONSOLIDATE rather than accumulate" is
+            CONFIRMED, and recording the ratio is the point
+   BIT-GAIN      0.0000
+```
+
+### R133.1 The finding, and its fences
+
+**The trichotomy banks in R130's provenance form, and the Platonic solid is the object that exhibits
+all three classes at once.** Combinatorial data — `V`, `E`, `F`, `χ`, the Schläfli symbol, `1/p + 1/q`
+— is class 1. Every volume, area and radius is class 2: `√2` for the tetrahedron and octahedron, `√5`
+and `φ` for the dodecahedron and icosahedron, rational for the cube, with `cot(π/p)` at `p = 3, 4, 5`
+cyclotomic, which **closes by evaluation** the gap the scan flagged rather than requiring a re-fetch.
+Only genuinely spherical quantities and the angles are class 3. Checked against every banked constant,
+nothing contradicts — and the round found a **new test case the R130 sample did not have**: R100's
+`ε_c ≈ 0.154`, an archimedean limit of a measured curve, is class 3 *immediately*, with its algebraic
+nature undecidable and never needing to be decided. That is the repair earning its keep on a case that
+would have stalled the algebraic-type version.
+
+**Running the classification surfaced one discipline note it needs: provenance is about the object, not
+the notation.** `cot(π/5)` *looks* archimedean and is cyclotomic, hence class 2; `arccos(1/3)` is not.
+The decidable test — own-knowledge, flagged — is that `θ` is cyclotomic iff `2cos θ` is an algebraic
+integer, and applied to the five dihedral angles it gives `2/3, 0, −2/3, −2/√5, −2√5/3`: **exactly one
+of the five, the cube's right angle, is cyclotomic**, and the other four are class 3 by provenance with
+their transcendence never settled. Class 3's sub-kind — removable-by-units (R129's `ln 2`; the `2π` in
+Descartes) versus non-removable (R61's `16√π`) — is carried as a note on class 3 and **not** promoted to
+a fourth class.
+
+**The merge of items 1 and 4 is more than bookkeeping, which is the round's best finding.** The scan
+sources both proof routes, so the classification *is* the angle-defect argument — but the two routes are
+**provenance-inequivalent**. The Euler route (`pF = 2E = qV`, `V − E + F = 2`, hence
+`1/p + 1/q = 1/2 + 1/E`, with exactly five solutions enumerated) is rational throughout and **class 1,
+available at every finite place**. The angle-defect route quantifies over **angles** — and R91 banked
+that `ℚ_p` has no inner product and hence **no angles**. So one of the two proofs of the same theorem
+survives restriction to the finite place and the other does not: the trichotomy classifies **proofs**,
+not only constants, which the registered item did not anticipate. And Descartes lands as the **seventh**
+totals instance, with the units point: the per-vertex table verifies exactly (`π, 2π/3, π/2, π/3, π/5`
+against `4, 6, 8, 12, 20` giving `4π` every time), but **in turns each total is the integer `2 = χ`**
+and each per-vertex defect is rational — so the `2π` is the radian convention and nothing else, exactly
+R129's finding for `e`, now seen a second time in a wholly unrelated place.
+
+**The duality row's registered "parity disanalogy" is not a disanalogy.** Platonic duality is an
+involution on a set of **five**, and five is odd, so an odd number of fixed points is forced — the
+tetrahedron always exists. R125's shell duality is the involution `j ↔ v − j` on `{0,…,v}`, of size
+`v + 1`, whose fixed point exists **iff `v + 1` is odd, iff `v` is even**. Same parity argument, applied
+to sets of different parity. Verified at `v = 3…8`, reproducing R125's *measured* fence (`v = 3, 5`
+none; `v = 4, 6` one) as a **one-line proof** that explains it rather than recording it. An earned lens:
+no new object, but a measured fence becomes a proved one.
+
+**The R81 composition is a one-line kill, and reading R81 first is what delivers it.** R130 instructed
+exactly that and named the hazard as "R81's regimes may be about group or tree growth" — the truth is
+worse for the composition. R81 is banked as *"the uniformization trichotomy is a caught pun with a real
+common cause"*, and it already killed this pairing twice over: **no spherical leg** (the CAT(0) finding
+gives nonpositive curvature everywhere, so `χ > 0` never occurs and the trichotomy is truncated to a
+dichotomy) and a **category mismatch** (curvature is a fixed property of the domain; capacity is a phase
+variable). The Platonic defect-sign trichotomy *is* the uniformization trichotomy in polygon clothing —
+the scan sources all three cases — so composing would revive banked-dead material, and the category
+mismatch transfers verbatim, since the defect sign is fixed by `{p,q}` while the knife-edge
+`q·log₂p = n` moves with `(n,q,p)`. R81 and R96 punished `χ`-puns twice and R107 declined to be the
+third; **this would be the fourth**. What the kill leaves is worth more than the composition would have
+been: **the Platonic solids are the spherical leg, and the crystal has no spherical leg** — absent, with
+the reason named.
+
+**Plato's four intuitions consolidate downward, as expected.** Matter-from-discrete-form is ancestry
+only, a one-line note on B6, which builder #197 has now banked in full. The two-triangle superselection
+rule — the sharp one — is **killed by a banked measurement**: Plato's rule *forbids* cross-family
+transformation, while R104 measured that `harith`'s objects are sections of **neither** pure σ-sector,
+99.997% mixed, and a grading generic objects do not respect superselects nothing; independently, Plato's
+partition is `3 + 1 + 1`, not two classes, since the dodecahedron belongs to neither triangle family.
+The transmutation arithmetic `20 = 2·8 + 4` is exact and is **declined as a totals instance**, because
+the diagnostic's totals are complete-sum magnitudes provable by Parseval-grade identities, while this is
+a face count conserved under an event we cannot pose — C1 stays at six plus Descartes as the seventh.
+The cosmos-solid row is **declined as an identification** under the anti-overfit clause (the shape is
+real but generic and adds no consequence) with the counts receiving no mapping, and only the flagged
+curiosity that the cosmos-solid is a `φ`-solid survives. The **sourced historical correction is carried
+because the popular version is wrong**: Timaeus is now sourced, and Aristotle *did not* match his aether
+to the fifth solid — *"he had no interest in matching it with Plato's fifth solid"* — so the
+dodecahedron = aether conflation is a later invention.
+
+**The fences.** The ADE item is filed as a frontier with its precondition confirmed at the axiom level:
+`CodeCrystal.lean` declares `[AddCommGroup G]` immediately above `structure CodeCrystal`, so `(G,R,H)`
+as machine-checked **restricts `G` to abelian**, and the E-type groups are nonabelian, hence outside —
+an addition like R124's layer, flag only. Two flags travel with it: the finite-subgroups-of-SO(3)
+sentence is own-knowledge (the scan confirms it *absent* from the page), and the McKay/ADE
+correspondence is about **SU(2)**, not SO(3), so the section's sentence is loose; the tempting bridge to
+the fold as a double cover is declined in advance, since it adds no consequence and collides with
+R123's fence, which must be quoted whole — **double cover yes, spin structure on a manifold no,
+chirality not definable**. And the hard fence: no sacred-geometry numerology, the face and vertex counts
+`(4, 6, 8, 12, 20)` receive **no mapping of any kind**, and `φ ∈ 𝔽_{p*}` — together with the round's
+extension that `√2, √3, √5` are all there, so *every* radical in the five solids' metric data is present
+at the universe prime — is a **verified curiosity and not cosmology**: nothing forced `408` to land in
+the `φ`-split class, `v = 408` remains underived, and A0 is untouched.
+
+### R133.2 What changed
+
+```text
+   BANKED        THE CONSTANTS TRICHOTOMY, IN R130's PROVENANCE FORM: class 1 produced at the
+   [THM]         finite place and Galois-fixed / class 2 produced by the substrate's own
+                 cyclotomy at split places / class 3 produced only as an archimedean limit.
+                 CHECKED AGAINST EVERY BANKED CONSTANT with no contradiction, and exhibited on
+                 ONE object -- the Platonic solid shows all three in its different aspects
+   NEW TEST      R100's eps_c ~ 0.154 is a case the R130 sample lacked: class 3 IMMEDIATELY by
+   [CONF]        provenance, algebraic nature undecidable and never needing decision
+   CORRECTED     PROVENANCE IS ABOUT THE OBJECT, NOT THE NOTATION.  cot(pi/5) is cyclotomic
+   [DISC]        (class 2) despite looking archimedean; arccos(1/3) is not.  Decidable test
+                 (own-knowledge, flagged): theta cyclotomic iff 2 cos theta is an algebraic
+                 integer.  EXACTLY ONE of the five dihedral angles (the cube's) passes
+   NOTED         Class 3 has a removable-by-units sub-kind (R129's ln 2, Descartes' 2 pi) and a
+                 non-removable one (R61's 16 sqrt(pi)).  A NOTE, NOT A FOURTH CLASS
+   MERGED        DESCARTES AND THE CLASSIFICATION ARE ONE THEOREM, COUNTED ONCE -- AND THE TWO
+   [SHARP]       PROOFS ARE PROVENANCE-INEQUIVALENT: the Euler route is CLASS 1 and survives at
+                 the finite place; the angle-defect route is CLASS 3 and does not, because R91
+                 banked that Q_p has no inner product and hence NO ANGLES.  THE TRICHOTOMY
+                 CLASSIFIES PROOFS, NOT ONLY CONSTANTS
+   CONFIRMED     DESCARTES AS THE SEVENTH TOTALS INSTANCE (after R128's C1 at six): a complete
+   [7/7]         sum over vertices, provable, BLIND TO WHICH SOLID -- R126 from the geometry
+                 side.  AND IN TURNS THE TOTAL IS THE INTEGER chi = 2 with rational per-vertex
+                 defects, so the 4 pi is the RADIAN CONVENTION -- R129's units point, second
+                 sighting, unrelated place
+   CORRECTED     THE DUALITY ROW'S "PARITY DISANALOGY" IS ONE MECHANISM, NOT A DISANALOGY: both
+   [THM]         are the fixed-point parity of an involution on a finite set (five solids, odd,
+                 forces a fixed point; {0..v} has size v+1, fixed point iff v even).  This
+                 UPGRADES R125's MEASURED fence to a ONE-LINE PROOF.  Earned lens, no new object
+   KILLED        THE R81 COMPOSITION, IN ONE LINE, BY READING R81 FIRST.  R81 banked the
+   [4th PUN]     uniformization trichotomy as a CAUGHT PUN with (i) no spherical leg (CAT(0),
+                 nonpositive curvature everywhere) and (ii) a category mismatch (curvature fixed,
+                 capacity a phase variable).  The defect-sign trichotomy IS that trichotomy, so
+                 composing revives banked-dead material -- and it would be the FOURTH chi-pun
+                 after R81, R96 and R107's refusal
+   PHENOM        A PLATONIC REGIME: ABSENT WITH A NAMED REASON.  The solids are the SPHERICAL
+   [ABSENT]      leg, and the crystal has NO spherical leg -- Bieberbach group on a CAT(0) space,
+                 nonpositively curved everywhere, prize at the flat/parabolic locus
+   KILLED        THE TWO-TRIANGLE SUPERSELECTION RULE, BY A BANKED MEASUREMENT: R104 measured
+   [MEAS]        harith's objects 99.997% MIXED under sigma-parity, so the grading superselects
+                 nothing and the analogy fails on its defining property.  Plus a precision --
+                 Plato's partition is 3 + 1 + 1, the dodecahedron in neither triangle family
+   DECLINED      TRANSMUTATION ARITHMETIC (20 = 2*8 + 4) AS A TOTALS INSTANCE: exact as
+                 arithmetic, but a face count under an EVENT we cannot pose, not a complete-sum
+                 magnitude.  C1 stays at six plus Descartes; this is not an eighth
+   DECLINED      ONE-SOLID-FOR-THE-COSMOS AS AN IDENTIFICATION: the shape is real but generic and
+   [FENCE]       renames banked content without a consequence.  COUNTS GET NO MAPPING.  Flag only
+                 that the cosmos-solid is a phi-solid (class 2)
+   SOURCED       TIMAEUS now sourced (earth-cube, air-octa, water-icosa, fire-tetra, dodecahedron
+   [CORR]        "for arranging the constellations"), AND THE POPULAR CONFLATION CORRECTED:
+                 Aristotle did NOT match aether to the fifth solid
+   FRONTIER      ADE: (G,R,H) RESTRICTS G TO ABELIAN AT THE AXIOM LEVEL (CodeCrystal.lean,
+   [FLAG]        [AddCommGroup G] above structure CodeCrystal), so E-type is an EXTENSION
+                 FRONTIER costing nonabelian Fourier -- an addition, beside R124's layer.  TWO
+                 FLAGS: the SO(3) classification sentence is own-knowledge (scan confirms ABSENT);
+                 and McKay/ADE is about SU(2), not SO(3) -- the section's sentence is loose.  The
+                 fold-as-double-cover bridge is DECLINED IN ADVANCE (R123's fence, quoted whole)
+   VERIFIED      phi in F_{p*} re-verified three ways (order of 2 mod 5; Euler criterion;
+   [CURIO]       Tonelli-Shanks with phi^2 - phi - 1 = 0 exactly), zeta_8 => i, sqrt2 checked
+                 CONSTRUCTIVELY at eight admissible primes, AND EXTENDED: p* = 1 mod 12 so sqrt3
+                 is there too, hence EVERY radical in the five solids' metric data lives in
+                 F_{p*}.  Densities measured over 1491 admissible primes: sqrt2 at 1.0000
+                 (inside the 2-tower), sqrt3 at 0.4909, sqrt5 at 0.4849.  CURIOSITY, NOT
+                 COSMOLOGY; v = 408 remains UNDERIVED and A0 untouched
+   META          R130's "EXPECT TO CONSOLIDATE RATHER THAN ACCUMULATE" IS CONFIRMED AND SCORED:
+                 seven registered items -> ONE new banked object, one merged theorem, one
+                 corrected registration, two kills, two declines, two flags
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The constants trichotomy banks in **R130's provenance form** —
+finite-place-and-Galois-fixed / substrate-cyclotomy-at-split-places / archimedean-limit-only — checked
+against every banked constant with no contradiction, exhibited on **one object** (the Platonic solid's
+combinatorics, metrics and angles are class 1, 2 and 3 respectively), extended by a new test case the
+R130 sample lacked (R100's `ε_c`, class 3 immediately, algebraic nature never needing decision), and
+sharpened by a discipline note found while running it: **provenance is about the object, not the
+notation** — `cot(π/5)` is cyclotomic, `arccos(1/3)` is not, and exactly one of the five dihedral angles
+passes the `2cos θ`-an-algebraic-integer test. Everything else **consolidates exactly as R130 predicted**:
+Descartes and the classification are one theorem counted once, but with an unanticipated consequence —
+their two proofs are **provenance-inequivalent**, the Euler route class 1 and available at the finite
+place, the angle-defect route class 3 and unavailable because R91 banked that `ℚ_p` has no angles, so
+**the trichotomy classifies proofs, not only constants**; Descartes is the seventh totals instance and
+its `4π` is the **radian convention** (in turns the total is the integer `χ = 2`, R129's units point in a
+wholly unrelated place); the duality row's registered "parity disanalogy" turns out to be **one
+mechanism**, upgrading R125's measured fence to a one-line proof; and the R81 composition dies in one
+line — it would have been the **fourth `χ`-pun** — leaving the sharper statement that **the Platonic
+solids are the spherical leg and the crystal has none**.
+
+---
