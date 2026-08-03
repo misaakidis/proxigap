@@ -1,0 +1,136 @@
+==============================================================================
+A. NAMING 1 -- CONTRACTION, NOT CURVATURE
+==============================================================================
+  THE CLAIM HAS THREE LEGS AND EACH IS CHECKED SEPARATELY: the fold acts
+  POSITION-UNIFORMLY, the space is SELF-SIMILAR, and what actually
+  changes is a CONTRACTION IN TIME.
+
+  A1. POSITION-UNIFORMITY, RE-VERIFIED: the fold intertwines the two
+      AGLs (R147's computation), so nothing position-dependent can
+      distort -- a warp needs a position-dependent distortion and there
+      is none.
+    n=  8 t= 4: fold equivariant under every translation AND every unit: True
+    n= 16 t= 6: fold equivariant under every translation AND every unit: True
+
+  A2. SELF-SIMILARITY: the tower's level k is the SAME OBJECT TYPE as
+      level 0, halved -- same group type Z/2^j, same branching 2, same
+      structure at every level.  There is no level at which the geometry
+      differs, which is what 'the space does not bend' means here:
+    v=  4: level sizes [16, 8, 4, 2, 1]; branching factors between consecutive levels {2} -- constant
+    v=  8: level sizes [256, 128, 64, 32, 16] ...; branching factors between consecutive levels {2} -- constant
+    v= 20: level sizes [1048576, 524288, 262144, 131072, 65536] ...; branching factors between consecutive levels {2} -- constant
+
+  A3. WHAT DOES CHANGE IS A CONTRACTION, AND IT IS TIME-DIRECTIONAL.
+      R145 measured three rates and R157 the ledger; the point here is
+      only that ALL of them are indexed by the STEP and none by the
+      POSITION.  The tidal flag fits inside as a SCALE SHEAR: radial
+      extent halves while frequencies double, both uniformly:
+    v=  4: radial n -> n/2 = 16 -> 8 (factor 1/2, position-independent); angular r -> 2r (factor 2, uniform in r); product 1 -- a SHEAR of the scale pair, not a bend of the space
+    v= 10: radial n -> n/2 = 1024 -> 512 (factor 1/2, position-independent); angular r -> 2r (factor 2, uniform in r); product 1 -- a SHEAR of the scale pair, not a bend of the space
+    v= 20: radial n -> n/2 = 1048576 -> 524288 (factor 1/2, position-independent); angular r -> 2r (factor 2, uniform in r); product 1 -- a SHEAR of the scale pair, not a bend of the space
+    [PRESENT] R91 -- no angle at the finite place: "THE FINITE PLACE HAS NEITHER ORDER NOR ANGLE"
+    [PRESENT] R145 -- the no-Liouville contraction: "the model's own time evolution is volume-CONTRACTING"
+    [PRESENT] R147 -- the semigroup deficit as the split: "GROUP-VERSUS-SEMIGROUP"
+  VERDICT ON NAMING 1: STRICT.  Every leg is banked or re-verified, and
+  the naming adds no object: GR ANSWERS 'WHAT DOES GRAVITY DO' WITH
+  CURVATURE; THE CRYSTAL ANSWERS WITH CONTRACTION -- the semigroup
+  deficit IS the geometry of the fall, and there is no spatial
+  component to it.  R147's withdrawal stands: the radial face's noun is
+  the ARROW, so this is a statement about the arrow and not about a
+  banked gravity.
+
+==============================================================================
+B. THE THREE CURVATURES -- THREE CITES, NO NEW CONTENT
+==============================================================================
+    [PRESENT] (1) METRIC curvature UNDEFINED -- no inner product, hence no angles: "Q_p HAS NO INNER PRODUCT AND HENCE NO ANGLES"
+    [PRESENT] (2) COARSE curvature EXTREMAL -- delta = 0 proved in-round: "delta = 0 FOR TREES IS PROVED HERE"
+    [PRESENT] (2b) and its consequence, boundary comparable to bulk: "IN A TREE "AREA LAW" AND "VOLUME LAW" ARE THE SAME STATEMENT"
+    [PRESENT] (3) GAUGE curvature NO DOMAIN -- no face to live on: "no such term CAN BE WRITTEN"
+    [PRESENT] (3b) and the one holonomy sector is FLAT: "THE SIGMA-ODD SECTOR IS THE FLUX-PI"
+  ALL FIVE CITES PRESENT: True
+  SO CURVATURE IS NEVER ZERO IN-MODEL -- IT IS UNDEFINED, EXTREMAL, OR
+  DOMAINLESS, EACH FOR A BANKED REASON.  The three answers are about
+  THREE DIFFERENT OBJECTS and must never be merged into one number: a
+  metric curvature at the finite place, a coarse curvature on the tree,
+  and a gauge curvature on the matching.  'The crystal is flat' is
+  FALSE IN ALL THREE SENSES and is the sentence this claim exists to
+  prevent.
+
+==============================================================================
+C. NAMING 2 -- THE INVERSE IS MEMORY
+==============================================================================
+    [PRESENT] R144's second leg: "PETZ = CONDITIONING"
+    [PRESENT] R144's fidelity, pre-registered and hit: "recovery fidelity 2^{-(B-k)}"
+    [PRESENT] R147's dilation caveat -- reversibility only upstairs: "THE BLOCK UNIVERSE EXISTS ONLY ON THE DILATED SPACE"
+    [PRESENT] R152 -- the bang is where retrodiction terminates: "RETRODICTION UNFOLDS, AND THE BANG IS"
+  ALL CITES PRESENT: True
+  THE NAMING: on R144's trichotomy the 'in reality' leg is the SECOND
+  one, and its name is MEMORY -- the Petz inverse of the fold IS
+  Bayesian retrodiction, i.e. records plus inference, at fidelity
+  2^{-B} per step.  THE FENCE IS THE SENTENCE ITSELF: THE UNFOLD AS A
+  PHYSICAL PROCESS EXISTS ONLY ON THE DILATION, so FOR IN-MODEL
+  OBSERVERS THE INVERSE IS ONLY EVER EPISTEMIC.  R152 closes it: the
+  bang is the deepest memory, not an event witnessed.
+  VERDICT: STRICT, AND IT ADDS NO OBJECT -- it names a banked leg.
+
+==============================================================================
+D. THE PERCEPTION STITCHING -- CITES ONLY
+==============================================================================
+    [PRESENT] R157's conservation law: "IT MOVES THE PARTITION"
+    [PRESENT] R157's fixed meaning of 'perceive': "AN OBSERVER'S ACCESSIBLE DESCRIPTION EVOLVES AS"
+    [PRESENT] R152's counted branching: "THE BRANCHING IS EXACTLY 2^B"
+    [PRESENT] R154's direction-independent redshift: "EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA"
+  ALL CITES PRESENT: True
+  THE COMPOSITION, WITH NOTHING ADDED: falling, the accessible
+  description shrinks one scale per step while the ledger grows, so
+  PERCEPTION OF TIME PASSING IS THE LEDGER'S GROWTH; PERCEPTION OF THE
+  PAST IS PETZ RECONSTRUCTION of a larger, AMBIGUOUS upper tower (many
+  pasts per present, counted); PERCEPTION OF THE FUTURE IS THE
+  DETERMINED DESCENT, the fold being a function; and because the
+  redshift ladder is DIRECTION-INDEPENDENT, THE FALLING OBSERVER'S SKY
+  READS AS AN EXPANSION HISTORY.  STITCHING ONLY -- every leg is banked
+  and this claim asserts nothing beyond their conjunction.
+
+==============================================================================
+E. NAMING 3 -- FLUX CONSUMED PER STEP
+==============================================================================
+  THE COMPOSITION: R155 banked LAYERS = FLUX CLASSES (layer j is the
+  nontrivial flux class of the level-j ring) and R140/B7 bank that THE
+  FOLD PEELS EXACTLY LAYER 0 PER STEP.  Composing: THE FOLD CONSUMES
+  EXACTLY ONE FLUX SECTOR PER STEP.  THE COUNT IS THE CHECK -- flux
+  sectors remaining at level k must be v - k, dropping by exactly one:
+    v=  4: flux sectors remaining by level [4, 3, 2, 1, 0]; drop per step {1}; terminal count 0
+    v=  6: flux sectors remaining by level [6, 5, 4, 3, 2, 1, 0]; drop per step {1}; terminal count 0
+    v= 10: flux sectors remaining by level [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]; drop per step {1}; terminal count 0
+  EXACTLY ONE PER STEP AT EVERY LEVEL OF EVERY TOWER, AND ZERO AT THE
+  BOTTOM.  'A POINT HAS NO RINGS' IS THAT LAST ENTRY: at level v the
+  ring is Z/1, there is no cycle to carry a holonomy, and the gauge
+  content is not merely trivial but ABSENT -- which is R156's
+  no-domain verdict arriving at the terminus.
+    [PRESENT] R155's identity: "ONE FLUX DATUM PER LAYER,"
+    [PRESENT] R140/R142d -- the fold peels layer 0: "THE BINDING CONSTRAINT IS THE SURFACE LAYER"
+    [PRESENT] R156 -- no Gauss law, because no cycles: "no gauge-invariant observables"
+    [PRESENT] B7's epigram: "THE THERMODYNAMIC ARROW ERASES EXACTLY WHAT THE EPISTEMIC ARROW NEEDS"
+  ALL CITES PRESENT: True
+
+  E2. FLUX IS NOT A CONSERVED CHARGE HERE, AND THE REASON IS R156's:
+      a conserved flux needs a Gauss law, a Gauss law needs closed
+      surfaces, and the matching has no cycles -- so there is nothing
+      for a flux to be conserved THROUGH.  The count above is the
+      positive form of the same fact: the sector count DECREASES
+      monotonically by one per step, which is exactly what a
+      non-conserved charge does.
+
+  E3. THE COROLLARY AND ITS COUNTING-LAW VERDICT, STATED IN THE CLAIM.
+      B7's epigram gains a gauge reading: WHAT TIME DESTROYS FIRST IS
+      THE HOLONOMY, since layer 0 -- the first casualty of every step --
+      is the level-0 nontrivial flux class, and R15.3's binding
+      constraint lives exactly there.  SO THE BINDING CONSTRAINT IS
+      FLUX-TYPE DATA AND THE ARROW CONSUMES PRECISELY IT.
+      COUNTING LAW, APPLIED EXPLICITLY TO THAT PRIZE-ADJACENT SENTENCE:
+      it re-describes R15.3's odd-row content in gauge vocabulary and
+      supplies NO new constraint, bound or computation on harith -- and
+      R159 measured the consequence of exactly this shape, finding the
+      valuation already concentrated in that one level with nothing to
+      concentrate.  IT IS A LENS ON FAMILY B UNTIL INEQUIVALENCE IS
+      PROVED, AND ITS BIT-GAIN IS 0.  Said in the claim, not only here.

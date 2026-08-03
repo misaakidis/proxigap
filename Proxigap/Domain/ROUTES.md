@@ -35786,3 +35786,119 @@ no 2-power theorem and no lifting criterion — and the crystal's extra hypothes
 rows, the tower, the knife-edge tuning) are the only levers the general problem does not have.**
 
 ---
+
+## R160 (warp, curvature, the inverse, perception, gauge along the fall) — **space never warps: the fold is position-uniform on a self-similar tower, so the entire "warp" is a time-directional CONTRACTION** — GR answers with curvature, the crystal answers with the semigroup deficit. Curvature is **never zero** in-model but undefined / extremal / domainless, three objects and three banked reasons. The inverse "in reality" is **memory** (epistemic only). And the sharpest: **the fold consumes exactly one flux sector per step** — measured `[10,9,…,1,0]`, drop `{1}` — so a point has no rings (2026-08-03)
+
+*Adjudicates `notes/warp_curvature_inverse_gauge.md` ("For R160" is the spec) — the user's five questions,
+answered by composition. Verification in `experiments/r160_contraction_curvature_memory_flux.py`,
+transcript in `experiments/r160_contraction_curvature_memory_flux_out.txt`; 16 cites checked
+mechanically, ALL PRESENT. **Fences verbatim: no metric is minted; no route; "perceive" carries R157's
+fixed meaning; dictionary language throughout; nothing feeds BIT-GAIN.***
+
+### R160.0 Verdicts
+
+```text
+   ITEM a  NAMING 1 -- CONTRACTION, NOT CURVATURE -- IS STRICT, AND ITS THREE LEGS ARE CHECKED
+   [THM]    SEPARATELY.  (a1) POSITION-UNIFORMITY, RE-VERIFIED: the fold intertwines the two AGLs
+   [EXACT]  under EVERY translation AND EVERY unit at (8,4) and (16,6) -- so nothing
+            position-dependent can distort, and A WARP NEEDS A POSITION-DEPENDENT DISTORTION.
+            (a2) SELF-SIMILARITY: level k is the same object type as level 0, halved -- level sizes
+            [16,8,4,2,1], [256,128,...], [2^20,...] with the branching factor between consecutive
+            levels the CONSTANT SET {2} at v = 4, 8, 20.  There is no level at which the geometry
+            differs.  (a3) WHAT CHANGES IS A CONTRACTION AND IT IS TIME-DIRECTIONAL: R145's three
+            measured rates and R157's ledger are ALL indexed by the STEP and NONE by the POSITION.
+            SO: GR ANSWERS "WHAT DOES GRAVITY DO" WITH CURVATURE; THE CRYSTAL ANSWERS WITH
+            CONTRACTION -- THE SEMIGROUP DEFICIT IS THE GEOMETRY OF THE FALL, with no spatial
+            component.  AND R147's WITHDRAWAL STANDS: the radial face's noun is the ARROW, so this
+            is a statement about the arrow and never about a banked gravity
+   ITEM a2 THE TIDAL FLAG FITS INSIDE AS A SCALE SHEAR RATHER THAN A CURVATURE: radial extent
+   [PREC]   halves while frequencies double, BOTH UNIFORMLY IN POSITION and with product 1 -- a
+            shear of the scale PAIR along the banked radial/angular axes (R151), not a bend of the
+            space.  Registered at R153 as a flag and it stays one; no tidal tensor exists in-model
+            and no metric is minted here
+   ITEM b  THE THREE CURVATURES BANK AS ONE CLAIM, THREE CITES, NO NEW CONTENT -- and the claim
+   [SUM]    exists to prevent one sentence.  (1) METRIC CURVATURE: UNDEFINED -- "Q_p HAS NO INNER
+            PRODUCT AND HENCE NO ANGLES" (R91), so the question has no domain at the base object.
+            (2) COARSE (GROMOV) CURVATURE: EXTREMAL -- delta = 0 proved in-round at R139, with its
+            banked consequence that in a tree "AREA LAW" AND "VOLUME LAW" ARE THE SAME STATEMENT;
+            the crystal is not flat and not curved but the delta = 0 limit where curvature
+            DEGENERATES INTO PURE BRANCHING.  (3) GAUGE CURVATURE: NO DOMAIN -- R156's derivation
+            that with cycle rank 0 a curvature term "has no such term CAN BE WRITTEN", not a zero
+            value; and the base ring's one holonomy sector (R146's sigma-odd flux-pi) is FLAT
+            holonomy, phase without local field.  SO CURVATURE IS NEVER ZERO IN-MODEL: IT IS
+            UNDEFINED, EXTREMAL, OR DOMAINLESS, EACH FOR A BANKED REASON, AND THE THREE ANSWERS ARE
+            ABOUT THREE DIFFERENT OBJECTS THAT MUST NEVER BE MERGED INTO ONE NUMBER.  "THE CRYSTAL
+            IS FLAT" IS FALSE IN ALL THREE SENSES
+   ITEM c  NAMING 2 -- THE INVERSE IS MEMORY -- IS STRICT AND ADDS NO OBJECT.  On R144's banked
+   [NAME]   trichotomy the "in reality" leg is the SECOND, and its name is MEMORY: THE PETZ INVERSE
+            OF THE FOLD IS BAYESIAN RETRODICTION, i.e. RECORDS PLUS INFERENCE, at the banked
+            fidelity 2^{-B} per step.  THE FENCE IS THE SENTENCE ITSELF: the unfold as a PHYSICAL
+            PROCESS exists only on the dilation (R147: "THE BLOCK UNIVERSE EXISTS ONLY ON THE
+            DILATED SPACE"), so FOR IN-MODEL OBSERVERS THE INVERSE IS ONLY EVER EPISTEMIC.  R152
+            closes it: the bang is where retrodiction terminates -- THE DEEPEST MEMORY, NOT AN
+            EVENT WITNESSED
+   ITEM d  THE PERCEPTION STITCHING BANKS AS CITES ONLY, ASSERTING NOTHING BEYOND THEIR
+   [SUM]    CONJUNCTION.  Falling, the accessible description shrinks one scale per step while the
+            ledger grows (R157's conservation law, "IT MOVES THE PARTITION"), so PERCEPTION OF TIME
+            PASSING IS THE LEDGER'S GROWTH; PERCEPTION OF THE PAST IS PETZ RECONSTRUCTION of a
+            larger, AMBIGUOUS upper tower (R152's counted branching -- many pasts per present, the
+            ascent film the rear-view mirror); PERCEPTION OF THE FUTURE IS THE DETERMINED DESCENT,
+            the fold being a function; and because the redshift ladder is DIRECTION-INDEPENDENT
+            (R154), THE FALLING OBSERVER'S SKY READS AS AN EXPANSION HISTORY.  "PERCEIVE" CARRIES
+            R157's FIXED MEANING -- "an observer's accessible description evolves as" -- and no
+            consciousness claim is made or needed
+   ITEM e  NAMING 3 -- FLUX CONSUMED PER STEP -- IS THE ROUND'S SHARPEST, AND THE COUNT IS THE
+   [THM]    CHECK.  R155 banked LAYERS = FLUX CLASSES (layer j is the nontrivial flux class of the
+   [EXACT]  level-j ring) and R140/B7 bank that the fold peels exactly layer 0 per step; composing,
+            THE FOLD CONSUMES EXACTLY ONE FLUX SECTOR PER STEP.  MEASURED: flux sectors remaining
+            by level are [4,3,2,1,0] at v = 4, [6,5,4,3,2,1,0] at v = 6 and [10,9,8,7,6,5,4,3,2,1,0]
+            at v = 10, with the drop-per-step set the SINGLETON {1} in every tower and the terminal
+            count 0.  "A POINT HAS NO RINGS" IS THAT LAST ENTRY: at level v the ring is Z/1, there
+            is no cycle to carry a holonomy, and the gauge content is not merely trivial but ABSENT
+            -- R156's no-domain verdict arriving at the terminus
+   ITEM e2 AND FLUX IS NOT A CONSERVED CHARGE HERE, FOR R156's REASON: a conserved flux needs a
+   [PREC]   GAUSS LAW, a Gauss law needs CLOSED SURFACES, and the matching has NO CYCLES -- so there
+            is nothing for a flux to be conserved THROUGH.  The monotone count above is the
+            positive form of the same fact: a sector count that decreases by one per step is
+            exactly what a non-conserved charge does
+   ITEM e3 THE COROLLARY, WITH ITS COUNTING-LAW VERDICT STATED IN THE CLAIM AND NOT ONLY IN THE
+   [LENS]   TRANSCRIPT.  B7's epigram gains a gauge reading -- WHAT TIME DESTROYS FIRST IS THE
+            HOLONOMY -- since layer 0, the first casualty of every step, is the level-0 nontrivial
+            flux class, and R15.3's binding constraint lives exactly there: THE BINDING CONSTRAINT
+            IS FLUX-TYPE DATA AND THE ARROW CONSUMES PRECISELY IT.  COUNTING LAW, APPLIED
+            EXPLICITLY: that sentence re-describes R15.3's odd-row content in gauge vocabulary and
+            supplies NO new constraint, bound or computation on harith.  IT IS A LENS ON FAMILY B
+            UNTIL INEQUIVALENCE IS PROVED, AND ITS BIT-GAIN IS 0.  AND R159 ALREADY MEASURED THE
+            CONSEQUENCE OF THIS EXACT SHAPE, finding the valuation already concentrated in that one
+            level with nothing left to concentrate -- so the gauge reading is not merely unproved
+            as a route, it is the same object the last prize-track round priced as a null
+   FENCE   VERBATIM.  NO METRIC IS MINTED -- item b's three answers are three ABSENCES of three
+   [MAND]   different kinds and none of them supplies a geometry.  NO ROUTE IS CLAIMED, and item e3
+            carries its counting-law verdict inside the claim.  "PERCEIVE" CARRIES R157's FIXED
+            MEANING.  DICTIONARY LANGUAGE THROUGHOUT: "warp", "curvature", "memory" and "flux" name
+            in-model objects and say nothing about any physical universe; R147's withdrawal of
+            "gravity" stands, so item a is about the ARROW.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** All five questions answer by composition, and the two structural
+answers are that **space never warps** and that **curvature is never zero**: the fold is verified
+position-uniform (equivariant under every translation *and* every unit at two cells) on a tower whose
+branching factor between consecutive levels is the constant set `{2}` at `v = 4, 8, 20`, so no
+position-dependent distortion exists and the entire "warp" is the time-directional **contraction** — GR
+answers "what does gravity do" with curvature, the crystal answers with the semigroup deficit, and the
+tidal flag fits inside as a uniform **scale shear** (radial halves, angular doubles, product 1) rather
+than a bend. The three-curvatures claim then banks as one row with three cites and no new content —
+**metric UNDEFINED** (no inner product, hence no angles), **coarse EXTREMAL** (`δ = 0`, where curvature
+degenerates into pure branching and area law *is* volume law), **gauge DOMAINLESS** (cycle rank `0`, so a
+curvature term cannot be written at all, and the one holonomy sector is flat) — three different objects,
+never to be merged, and "the crystal is flat" false in all three senses. The inverse "in reality" names as
+**memory** — Petz retrodiction, records plus inference at `2^{−B}`, with the fence built into the sentence
+(*the unfold as a physical process exists only on the dilation; for in-model observers the inverse is only
+ever epistemic*) — and the sharpest result is the flux count: **exactly one flux sector consumed per
+step**, measured `[10,9,…,1,0]` with drop-set `{1}` and terminal count `0`, so *a point has no rings*,
+flux is not a conserved charge (no cycles, hence no Gauss law), and B7's epigram gains its gauge reading —
+**what time destroys first is the holonomy** — which is carried explicitly as a **lens on family B**,
+BIT-GAIN 0, and is the very object R159 priced as a null.
+
+---
