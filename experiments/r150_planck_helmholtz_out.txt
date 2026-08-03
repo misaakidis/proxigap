@@ -1,0 +1,154 @@
+==============================================================================
+A. THE FERMI-DIRAC THEOREM -- THE REARRANGEMENT, DONE EXACTLY
+==============================================================================
+  THE BANKED INPUT, at the R140-corrected scale: the Boltzmann
+  inversion reads  B / (n/2 - B) = exp(-(n/2)/T).  Solve for B/(n/2):
+      B = (n/2 - B) e^{-x} with x = (n/2)/T
+      B (1 + e^{-x}) = (n/2) e^{-x}
+      B/(n/2) = e^{-x} / (1 + e^{-x}) = 1 / (e^{x} + 1).
+  THAT IS THE FERMI-DIRAC OCCUPATION, exactly, with no approximation
+  and no new object.  CHECKED NUMERICALLY at three points, both
+  directions (from the banked form to the FD form and back):
+         n          T    x=(n/2)/T   B/(n/2) via banked      1/(e^x+1)     |diff|
+        64        8.0     4.000000       0.017986209962 0.017986209962   3.47e-18
+       256       40.0     3.200000       0.039165722797 0.039165722797   0.00e+00
+    1048576   100000.0     5.242880       0.005257229524 0.005257229524   8.67e-19
+  AND THE INVERSE CHECK: starting from B/(n/2) = 1/(e^x + 1), the
+  banked ratio B/(n/2 - B) must return exp(-x):
+    n=      64 T=      8.0: B/(m-B) = 1.831563888873e-02  vs  exp(-x) = 1.831563888873e-02
+    n=     256 T=     40.0: B/(m-B) = 4.076220397837e-02  vs  exp(-x) = 4.076220397837e-02
+    n= 1048576 T= 100000.0: B/(m-B) = 5.285014056321e-03  vs  exp(-x) = 5.285014056321e-03
+
+  THE CAUSE IS BANKED AND IS NOW SOURCED ON THE SEEDED PAGE ITSELF.
+  The scan CORRECTS the brief's expectation: Fermi-Dirac is PRESENT on
+  the Planck's-law page -- 'There is another fundamental equilibrium
+  energy distribution: the Fermi-Dirac distribution, which describes
+  fermions ... The two distributions differ because multiple bosons can
+  occupy the same quantum state, while multiple fermions cannot.'  SO
+  THE CAUSE SENTENCE (hard-core exclusion implies FD) HAS A SAME-PAGE
+  SOURCE.  In-model the exclusion is INTEGRALITY: occupancies are 0/1,
+  a bond is broken or not, and no double occupation is definable.
+  THE R123 IRONY, WORTH ONE SENTENCE AND NO MORE: spin-statistics is
+  DECOUPLED here -- R123's fence quoted whole, DOUBLE COVER YES, SPIN
+  STRUCTURE ON A RIEMANNIAN MANIFOLD NO, CHIRALITY NOT DEFINABLE, the
+  Fermi negative being about STATISTICS ONLY -- and yet the THERMAL
+  statistics is Fermi-Dirac purely from hard-core counting.
+  STATISTICS-FROM-EXCLUSION WITHOUT STATISTICS-FROM-SPIN.  This does
+  NOT reopen R123: FD here is the statistics of the BOND/DEFECT
+  occupation numbers, not of particles with exchange phases.
+
+==============================================================================
+B. THE FLAT QUANTUM, AND THE MODE COUNT
+==============================================================================
+  Every broken antipodal pair costs the same n/2 (R107/R140), so the
+  dispersion is FLAT: all modes at one frequency.  The historical
+  sibling of Planck's law with a constant quantum is Einstein's 1907
+  solid.  THE SCAN FENCES THIS: Einstein solid / phonons CONFIRMED
+  ABSENT from the Planck page, so THE EINSTEIN-SOLID NAMING KEEPS ITS
+  OWN-KNOWLEDGE FLAG and is banked as a flagged naming, not a sourced
+  one.  THE MODE COUNT is geometric rather than quadratic: the layer
+  decomposition gives n/2^{j+1} rows in layer j, so the density of
+  states halves per scale where 3D Rayleigh-Jeans grows as nu^2.
+    v=  4 n=     16: layer sizes [8, 4, 2, 1]  sum = 15 = n - 1 = 15
+    v=  8 n=    256: layer sizes [128, 64, 32, 16, 8, 4, 2, 1]  sum = 255 = n - 1 = 255
+    v= 16 n=  65536: layer sizes [32768, 16384, 8192, 4096, 2048, 1024, 512, 256] ...  sum = 65535 = n - 1 = 65535
+
+==============================================================================
+C. THE PRE-REGISTERED MELT-SPECTRUM PREDICTION, SCORED
+==============================================================================
+  PRE-REGISTERED (notes/planck_helmholtz.md, before the instrument
+  landed): 'the melt's per-scale Haar power should be (modes per scale)
+  x (flat FD occupation) -- i.e. per-MODE flat, per-SCALE geometric.'
+  THE INSTRUMENT HAS LANDED (experiments/stark_cmb_*_wavelet.csv), so
+  the prediction is scored rather than left standing.
+                babybear_corrupt: scales 1..16; per-cell power over scales 1-13: min 0.0794 max 0.1015 mean 0.0851
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+                  babybear_coset: scales 1..16; per-cell power over scales 1-13: min 0.0780 max 0.0989 mean 0.0840
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+                 babybear_honest: scales 1..16; per-cell power over scales 1-13: min 0.0780 max 0.0989 mean 0.0840
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+              goldilocks_corrupt: scales 1..16; per-cell power over scales 1-13: min 0.0406 max 0.1005 mean 0.0804
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+                goldilocks_coset: scales 1..16; per-cell power over scales 1-13: min 0.0593 max 0.1163 mean 0.0835
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+               goldilocks_honest: scales 1..16; per-cell power over scales 1-13: min 0.0593 max 0.1163 mean 0.0835
+                                  cells per scale halve exactly (geometric): True; cells = [32768, 16384, 8192, 4096, 2048, 1024] ...
+  VERDICT ON THE PRE-REGISTRATION: THE SHAPE IS A HIT AND THE CAUSE IS
+  NOT TESTED, AND BOTH HALVES MUST BE SAID.  HIT: per-MODE (per-cell)
+  power is FLAT across the fine scales and the mode count per scale is
+  EXACTLY geometric (cells halve, verified above), so the predicted
+  factorization (modes per scale) x (flat per mode) is the measured
+  shape.  NOT TESTED: the flat level is 1/12 = 0.0833, which is the
+  VARIANCE OF A UNIFORM DISTRIBUTION -- the equidistribution level a
+  low-degree polynomial's values give over F_p -- and it is the same
+  for crystal and melt alike.  SO THE MEASURED FLATNESS IS EXPLAINED BY
+  EQUIDISTRIBUTION AND DOES NOT EVIDENCE AN FD OCCUPATION NUMBER.  The
+  prediction's geometry lands; its thermodynamic attribution does not,
+  and claiming otherwise would be reading a banked counting identity
+  into a measurement that cannot see it.
+
+==============================================================================
+D. STOKES-HELMHOLTZ RECIPROCITY -- KERNEL YES, DYNAMICS NO
+==============================================================================
+  ATTRIBUTION, CORRECTED BY THE SCAN: Stokes (1849, partial) plus
+  Helmholtz (1856, Handbuch der physiologischen Optik) -- use
+  STOKES-HELMHOLTZ, never Helmholtz alone.
+  THE KERNEL HALF, CHECKED: the pairing omega^{rx} is symmetric under
+  r <-> x, i.e. the DFT matrix is its own transpose.  VERIFIED exactly
+  in the exponent lattice (r x = x r mod n), which is the statement
+  without floating point:
+    n=   8: exponent mismatches over all 64 (r,x) pairs = 0
+    n=  16: exponent mismatches over all 256 (r,x) pairs = 0
+    n=  64: exponent mismatches over all 4096 (r,x) pairs = 0
+  AND THE SCAN SOURCES THE NAMING AT ITS STANDARD HOME: reciprocity is
+  derived there from GREEN'S-FUNCTION SYMMETRY -- 'switching r_A and
+  r_O ... will not change the result; that is to say, Psi(r_A,r_O) =
+  Psi(r_O,r_A) ... which is the mathematical statement of the
+  reciprocity theorem'.  Our omega^{rx} symmetry is the finite-abelian
+  instance, and the corpus already banked its structural content as the
+  S/T Stone-von Neumann pair (#53) and R125's functional equation.
+
+  THE DYNAMICS HALF, AND THE SPLIT IS THE CONTENT.  Ray reversal is a
+  TIME-REVERSAL statement, and the fold is a semigroup, so dynamical
+  reciprocity FAILS in-model.  THE SCAN GIVES THE OPTICS-SIDE TWIN
+  EXACTLY: reciprocity 'only truly applies in situations of elastic
+  scattering ... where electrons lose energy ... there is not
+  time-reversal symmetry'.  AND THE SCAN ALSO CORRECTS THE BRIEF'S
+  ONE-CONDITION PICTURE: there are THREE breaking conditions on the
+  page -- magnetic fields in the path, nonlinearity of the medium, and
+  moving objects -- so 'non-reciprocal media' must not be reduced to
+  the magnetic case, and Faraday rotation is NOT confirmed as a term.
+  THE ADDED LAYER GOES THE OTHER WAY: Glauber has detailed balance BY
+  DESIGN (R124's design law), so the ADDED drive is reciprocal while
+  the INTRINSIC dynamics is not.  NOTE THE SCAN'S GAP: detailed balance
+  is CONFIRMED ABSENT from the reciprocity page, so that half is stated
+  in-model with no external warrant.
+
+==============================================================================
+E. THE KIRCHHOFF CANDIDATE -- BOOKKEEPING IDENTITY OR ASSUMPTION?
+==============================================================================
+  THE BRIDGE IS ON THE PAGE ITSELF, which is the round's nicest scan
+  result: 'In his magisterial proof of the validity of Kirchhoff's law
+  of equality of radiative emissivity and absorptivity, PLANCK makes
+  repeated and essential use of the Stokes-Helmholtz reciprocity
+  principle.'  The user's two seeds meet there.
+  THE IN-MODEL CANDIDATE: the fold's EMISSION (the bits pushed into the
+  environment register) and the unfold's ABSORPTION (the bits restored
+  from it) are the SAME B bits, so Kirchhoff's balance would be an
+  EXACT BOOKKEEPING IDENTITY rather than an equilibrium assumption.
+  ADJUDICATED: THE IDENTITY IS TRUE AND IT IS TRIVIAL, AND THE HONEST
+  VERDICT SAYS BOTH.  It is true because the dilation is unitary --
+  R142's U|c>|0> = |fold c>|d(c)> with (fold c, d) determining c -- so
+  the register's size on the way out equals its size on the way back:
+    n=  8 t= 4: class sizes [1, 4, 16] -> emitted bits [0, 2, 4] = absorbed bits [0, 2, 4] (the same register, read twice)
+    n= 16 t= 4: class sizes [1, 4, 16] -> emitted bits [0, 2, 4] = absorbed bits [0, 2, 4] (the same register, read twice)
+    n= 16 t= 6: class sizes [1, 4, 16, 64] -> emitted bits [0, 2, 4, 6] = absorbed bits [0, 2, 4, 6] (the same register, read twice)
+  IT IS TRIVIAL BECAUSE THE EQUALITY IS DEFINITIONAL: the same register
+  appears on both sides of one unitary, so no balance is being derived
+  and no equilibrium is being assumed -- there is nothing that could
+  have come out unequal.  SO THE CANDIDATE BANKS AS A NAMING WITH THE
+  MODALITY STATED: in-model, KIRCHHOFF'S EQUALITY IS AN IDENTITY RATHER
+  THAN A LAW, and what that buys is not a new result but a precise
+  statement of WHY the physical version needs an equilibrium hypothesis
+  and ours does not -- the dilation is explicit here and implicit
+  there.  Naming bar met; no mechanism claimed.

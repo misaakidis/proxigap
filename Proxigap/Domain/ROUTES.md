@@ -34508,3 +34508,145 @@ verified instrument (the 3F₂ evaluator, 785 cells, 0 mismatches); and the cova
 with the census's aggregate fields directly confirmed generator-independent for the first time.
 
 ---
+
+## R150 (Planck + Stokes–Helmholtz) — **the crystal's radiation law is Planck's fermionic sibling**: the banked Boltzmann inversion rearranges *exactly* into `B/(n/2) = 1/(e^{(n/2)/T} + 1)`, Fermi–Dirac occupation from hard-core integrality alone — statistics-from-exclusion without statistics-from-spin. The pre-registered melt spectrum scores **shape HIT, cause NOT TESTED** (the flat level is equidistribution's `1/12`, not an occupation number). Kirchhoff banks as an **identity rather than a law** (2026-08-03)
+
+*Adjudicates `notes/planck_helmholtz.md` ("For R150" is the spec) with the scanner's transcription
+`notes/planck_helmholtz_scan.md` consumed and the CMB instrument's committed data
+(`experiments/stark_cmb_*_wavelet.csv`) scored. Verification in `experiments/r150_planck_helmholtz.py`,
+transcript in `experiments/r150_planck_helmholtz_out.txt`. **Fences verbatim: no continuous-spectrum
+claims; the `h` placement stays a FLAG; the FD form is about the BOND/DEFECT statistics and not about
+fermionic particles, with R123's fences quoted whole where touched; nothing feeds BIT-GAIN.***
+
+### R150.0 Verdicts
+
+```text
+   ITEM a  THE FERMI-DIRAC THEOREM IS A REARRANGEMENT AND IT IS EXACT.  From the banked Boltzmann
+   [THM]    inversion at the R140-corrected scale, B/(n/2 - B) = e^{-x} with x = (n/2)/T, one line
+   [EXACT]  gives B(1 + e^{-x}) = (n/2) e^{-x}, hence B/(n/2) = 1/(e^{x} + 1) -- EXACTLY THE
+            FERMI-DIRAC OCCUPATION, with no approximation and no new object.  CHECKED NUMERICALLY
+            IN BOTH DIRECTIONS at (n,T) = (64, 8), (256, 40) and (2^20, 100000): the banked form
+            and the FD form agree to 1e-17 or better, and starting from the FD form returns
+            B/(m - B) = e^{-x} exactly.  SO THE CRYSTAL'S RADIATION LAW IS NOT PLANCK'S BUT ITS
+            FERMIONIC SIBLING, and banking it costs a rearrangement rather than a computation
+   ITEM a2 THE CAUSE IS BANKED AND -- CORRECTING THE BRIEF'S EXPECTATION -- IS SOURCED ON THE
+   [SRC]    SEEDED PAGE ITSELF.  The scan reports FERMI-DIRAC PRESENT on the Planck's-law page:
+            "There is another fundamental equilibrium energy distribution: the Fermi-Dirac
+            distribution, which describes fermions ... The two distributions differ because
+            multiple bosons can occupy the same quantum state, while multiple fermions cannot."
+            In-model the exclusion is INTEGRALITY: occupancies are 0/1, a bond is broken or not,
+            and no double occupation is definable.  THE R123 IRONY, ONE SENTENCE AND NO MORE:
+            spin-statistics is DECOUPLED here -- R123's fence quoted whole, DOUBLE COVER YES, SPIN
+            STRUCTURE ON A RIEMANNIAN MANIFOLD NO, CHIRALITY NOT DEFINABLE, the Fermi negative
+            being about STATISTICS ONLY -- and yet the THERMAL statistics is Fermi-Dirac purely
+            from hard-core counting: STATISTICS-FROM-EXCLUSION WITHOUT STATISTICS-FROM-SPIN.  THIS
+            DOES NOT REOPEN R123, because the FD form here is the statistics of BOND/DEFECT
+            OCCUPATION NUMBERS and not of particles carrying exchange phases
+   ITEM b  THE FLAT QUANTUM BANKS AS A FLAGGED NAMING.  Every broken antipodal pair costs the same
+   [NAME]   n/2 (R107/R140), so the dispersion is FLAT -- all modes at one frequency -- which is
+            the shape of Einstein's 1907 solid rather than Planck's spectrum.  THE SCAN FENCES IT:
+            Einstein solid and phonons are CONFIRMED ABSENT from the page, so THE NAMING KEEPS ITS
+            OWN-KNOWLEDGE FLAG.  THE MODE COUNT IS GEOMETRIC RATHER THAN QUADRATIC: layer sizes
+            n/2^{j+1} summing to n - 1 (verified at v = 4, 8, 16), against 3D Rayleigh-Jeans'
+            nu^2 growth -- the density of states reflects the 0-hyperbolic geometry
+   ITEM c  THE NO-UV-CATASTROPHE ROW BANKS AS A NAMED ABSENCE, AND THE SCAN CONSTRAINS ITS
+   [ABS]    CITATION.  Sourced exactly: the Rayleigh-Jeans form B_nu ~ (2 nu^2/c^2) k_B T, and
+            "The radiance increases as the square of the frequency, illustrating the ultraviolet
+            catastrophe."  NOT SOURCED: the crisp "quantization resolves it" sentence, CONFIRMED
+            ABSENT (implicit only) -- so the resolution half is stated in-model.  THE CRYSTAL
+            RESOLVES IT THE THIRD WAY: it has n modes and a top frequency, so THERE IS NO
+            ULTRAVIOLET TO CATASTROPHIZE -- finiteness, not quantization, and the banked
+            no-trans-Planckian result carries R139's finite-v SCOPE STAMP unchanged.  ONE
+            OBSERVATION WORTH THE SENTENCE: Planck's OTHER move, quantization itself, is the
+            integrality axiom -- the crystal did it at the substrate, before any spectrum
+   ITEM d  THE PRE-REGISTERED MELT SPECTRUM IS SCORED, AND THE SCORE IS SPLIT: SHAPE HIT, CAUSE NOT
+   [CONF]   TESTED.  The prediction, stated in the note before the instrument landed: "the melt's
+   [CORR]   per-scale Haar power should be (modes per scale) x (flat FD occupation) -- i.e.
+            per-MODE flat, per-SCALE geometric."  MEASURED over all six committed runs
+            (babybear/goldilocks x honest/corrupt/coset): per-cell power across scales 1-13 has
+            mean 0.0840, 0.0851, 0.0840, 0.0835, 0.0804, 0.0835 with min 0.0406 and max 0.1163,
+            and the cells per scale halve EXACTLY (32768, 16384, 8192, 4096, 2048, 1024, ...,
+            geometric = True in every run).  SO THE PREDICTED FACTORIZATION IS THE MEASURED SHAPE.
+            BUT THE CAUSE IS NOT TESTED AND MUST NOT BE CLAIMED: the flat level is 1/12 = 0.0833,
+            THE VARIANCE OF A UNIFORM DISTRIBUTION -- the equidistribution level a low-degree
+            polynomial's values give over F_p -- and it is the SAME for crystal and melt alike, so
+            the measured flatness is explained by equidistribution and evidences no occupation
+            number.  THE PREDICTION'S GEOMETRY LANDS; ITS THERMODYNAMIC ATTRIBUTION DOES NOT
+   ITEM e  STOKES-HELMHOLTZ: THE KERNEL HALF BANKS AT THE NAMING BAR, WITH THE ATTRIBUTION
+   [NAME]   CORRECTED.  Use STOKES-HELMHOLTZ, never Helmholtz alone: Stokes 1849 (partial) plus
+   [SRC]    Helmholtz 1856 (Handbuch der physiologischen Optik).  THE KERNEL IS EXACTLY
+            RECIPROCAL: the pairing omega^{rx} is symmetric under r <-> x, verified in the exponent
+            lattice with 0 mismatches over all (r,x) at n = 8, 16, 64 -- the statement without
+            floating point.  AND THE SCAN SOURCES THE NAMING AT ITS STANDARD HOME, reciprocity
+            being derived there from GREEN'S-FUNCTION SYMMETRY: "switching r_A and r_O ... will not
+            change the result; that is to say, Psi(r_A,r_O) = Psi(r_O,r_A) ... which is the
+            mathematical statement of the reciprocity theorem."  Ours is the finite-abelian
+            instance, already banked structurally as the S/T Stone-von Neumann pair (#53) and
+            R125's functional equation
+   ITEM e2 AND THE SPLIT IS THE CONTENT: THE OPTICS IS RECIPROCAL, THE TIME IS NOT.  Ray reversal
+   [THM]    is a TIME-REVERSAL statement and the fold is a semigroup (the standing frame), so
+            dynamical reciprocity FAILS in-model -- and the scan supplies the optics-side twin
+            verbatim: reciprocity "only truly applies in situations of elastic scattering ... where
+            electrons lose energy ... there is not time-reversal symmetry."  THE SCAN ALSO
+            CORRECTS THE BRIEF'S ONE-CONDITION PICTURE: the page gives THREE breaking conditions --
+            magnetic fields in the path, nonlinearity of the medium, and moving objects -- so
+            "non-reciprocal media" must not be reduced to the magnetic case, and Faraday rotation
+            is NOT confirmed as a term on the page.  THE ADDED LAYER GOES THE OTHER WAY: Glauber
+            has DETAILED BALANCE BY DESIGN (R124's design law), so the ADDED drive is reciprocal
+            while the INTRINSIC dynamics is not -- and the scan's gap travels with it, detailed
+            balance being CONFIRMED ABSENT from the page, so that half is in-model with no external
+            warrant.  ONE SENTENCE: HELMHOLTZ HOLDS FOR THE PROBE AND FAILS FOR THE ARROW, and the
+            model separates cleanly what optics must carefully distinguish
+   ITEM e3 THE KIRCHHOFF CANDIDATE BANKS AS A NAMING WITH ITS MODALITY STATED, AND THE HONEST
+   [NAME]   VERDICT IS THAT THE IDENTITY IS TRUE AND TRIVIAL.  THE BRIDGE IS ON THE PAGE ITSELF,
+   [PREC]   which is the round's nicest scan result and joins the user's two seeds: "In his
+            magisterial proof of the validity of Kirchhoff's law of equality of radiative
+            emissivity and absorptivity, PLANCK makes repeated and essential use of the
+            Stokes-Helmholtz reciprocity principle."  IN-MODEL: the fold's EMISSION (bits pushed
+            into the environment register) and the unfold's ABSORPTION (bits restored from it) are
+            the SAME B bits -- checked at (8,4), (16,4), (16,6) where class sizes {1,4,16},
+            {1,4,16} and {1,4,16,64} give emitted bits {0,2,4}, {0,2,4} and {0,2,4,6} equal to the
+            absorbed bits, the same register read twice.  IT IS TRUE BECAUSE THE DILATION IS
+            UNITARY; IT IS TRIVIAL BECAUSE THE EQUALITY IS DEFINITIONAL -- the same register sits
+            on both sides of one unitary, so nothing could have come out unequal, no balance is
+            derived and no equilibrium is assumed.  SO: IN-MODEL, KIRCHHOFF'S EQUALITY IS AN
+            IDENTITY RATHER THAN A LAW, and what that buys is not a new result but a precise
+            statement of WHY the physical version needs an equilibrium hypothesis and ours does
+            not -- the dilation is explicit here and implicit there
+   FLAG    h PLACEMENT STAYS A FLAG, AS BRIEFED AND NOT MORE: the quantum of action has two
+   [REG]    candidate in-model seats -- INTEGRALITY (the quantization axiom) for state-counting and
+            n/2 (the uniform bond quantum) for energy -- and no single identification is forced.
+            REGISTERED.  Planck's own view of the device is worth carrying because it is the
+            model's situation exactly, and is sourced: "While Planck originally regarded the
+            hypothesis of dividing energy into increments as a mathematical artifice, introduced
+            merely to get the correct answer, other physicists including Albert Einstein built on
+            his work, and Planck's insight is now recognized to be of fundamental importance"
+   FENCE   VERBATIM.  NO CONTINUOUS-SPECTRUM CLAIMS: the dispersion is flat and the mode count
+   [MAND]   finite and geometric.  THE h PLACEMENT STAYS A FLAG.  THE FD FORM IS ABOUT THE
+            BOND/DEFECT STATISTICS, NOT ABOUT FERMIONIC PARTICLES, and R123's three-fold spin fence
+            is quoted whole where touched.  THE MELT-SPECTRUM PREDICTION'S CAUSE HALF IS SCORED
+            NOT-TESTED AND MUST NOT BE UPGRADED.  THE EINSTEIN-SOLID NAMING KEEPS ITS OWN-KNOWLEDGE
+            FLAG.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's centrepiece costs a rearrangement and is exact: the
+banked Boltzmann inversion at the R140-corrected scale *is* the Fermi–Dirac occupation,
+`B/(n/2) = 1/(e^{(n/2)/T} + 1)`, verified in both directions at three widely separated `(n,T)`, with the
+cause — hard-core `0/1` occupancy, i.e. integrality — now **sourced on the seeded page itself** (the scan
+corrects the brief: Fermi–Dirac is present there), so **the crystal's radiation law is Planck's fermionic
+sibling**, and the irony worth exactly one sentence is that this is *statistics-from-exclusion without
+statistics-from-spin*, R123's decoupling untouched because the occupation numbers are bonds, not
+particles. The pre-registered melt spectrum is **scored split** — the predicted factorization (per-mode
+flat × per-scale geometric) is the measured shape across all six committed runs, cells halving exactly
+and per-cell power flat at ≈`0.084`, but that flat level **is** `1/12`, the variance of a uniform
+distribution, identical for crystal and melt, so it is equidistribution and not an occupation number:
+geometry lands, thermodynamic attribution does not. On the reciprocity side the kernel half banks (the
+`ω^{rx}` symmetry, `0` exponent mismatches at three `n`, sourced at its standard home via Green's-function
+symmetry, attribution corrected to **Stokes–Helmholtz**) while the dynamics half fails by semigroup — the
+scan supplying the optics-side twin and *three* breaking conditions rather than one — and the Kirchhoff
+candidate banks with its modality stated: in-model, emissivity = absorptivity is **an identity rather than
+a law**, true because the dilation is unitary and trivial because the same register sits on both sides of
+it, which is precisely why the physical version needs an equilibrium hypothesis and ours does not.
+
+---
