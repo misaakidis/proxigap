@@ -42125,3 +42125,104 @@ usefully, **out of the sporadic sector and into a question about codes**: does t
 of an MDS code already span it?
 
 ---
+
+## R210 (the syndrome-probe audit adjudicated) — **the builder's both-halves verdict banks exactly as written, and the two halves turn out to be ONE arithmetic fact**: the same 111 forced zeros that give the filter its reach are the 111 linear conditions an adaptive adversary must satisfy, so *a filter whose defeat costs exactly what the filter measures is not a soundness improvement* — while the **engineering** half is real and separable, 10 of 12 cells having `verify` accept at a positive rate (a **single flipped position** accepted essentially always) with the audit firing at **1.000** and localising to the **exact layer**, against a query phase that returns **one bit for the whole tower** (2026-08-04)
+
+*Adjudicates `notes/syndrome_probe_audit.md` and `experiments/syndrome_probe_audit.*` (instrument commit
+`0355dad`), which is **measurement, not claim**. Re-derivation in
+`experiments/r210_probe_audit_adjudication.py`, transcript
+`experiments/r210_probe_audit_adjudication_out.txt` — every headline figure reproduced from parameters:
+14 layers, 131 064 committed values, 111 × 32 = 3552 probes, 8 × 32 = 256 = 0.0721, 111/131 064 =
+0.0847%. **NO SECURITY CLAIM IS MADE ANYWHERE. Engineering-facing; zero bits.***
+
+### R210.0 Verdicts
+
+```text
+   ITEM 1  THE BUILDER'S VERDICT BANKS IN BOTH HALVES, VERBATIM, AND NEITHER HALF MAY TRAVEL ALONE:
+   [MAND]   "a zero-cost filter that catches every non-adaptive adversary in this run at rate 1.000 and
+   [THM]    localises it to the exact layer, including cases the protocol as written accepts at rate
+            1.000 -- and they are defeated completely by an adaptive adversary at a cost of 8 linear
+            conditions per layer.  Worth having as a cheap sanity filter.  NOT a soundness improvement,
+            and this run does not argue that they are."
+   ITEM 1b AND THE DISCIPLINE OF SHIPPING THE DEFEAT WITH THE DETECTION IS ITSELF THE FINDING TO
+   [MAND]   RECORD.  The builder says so in its own words -- "the detection table alone would have read
+            as a protocol improvement, and it is not one" -- and that is exactly right: a table of
+            twelve cells with ten at 1.000 is a publishable-looking artefact, and the run that produced
+            it also built the adversary that destroys it.  FOR THE PATTERN FILE: AN INSTRUMENT THAT
+            MEASURES ITS OWN DEFEAT IN THE SAME RUN IS THE FORM A CAPABILITY CLAIM SHOULD TAKE
+   ITEM 2  AND THE ADJUDICATION ADDS ONE THING THE RUN DID NOT SAY: THE TWO HALVES ARE NOT INDEPENDENT
+   [THM]    FINDINGS, THEY ARE ONE ARITHMETIC FACT READ TWICE.  The filter is defined by 111 forced
+   [EXACT]  equalities.  An adversary defeats it by satisfying 111 linear conditions -- 8 per layer, an
+            8x8 Vandermonde solve on freely chosen positions.  THE SAME NUMBER IS THE FILTER'S REACH
+            AND ITS PRICE.  So the verdict is not a coincidence of this parameter point: A TEST
+            CONSISTING OF k FORCED LINEAR EQUALITIES COSTS AN ADAPTIVE ADVERSARY EXACTLY k DEGREES OF
+            FREEDOM, and a filter whose defeat costs precisely what the filter measures cannot be a
+            soundness improvement.  THAT IS WHY THE SECOND HALF WAS ALWAYS GOING TO BE TRUE, and it
+            makes the run's honesty structural rather than lucky
+   ITEM 3  THE ENGINEERING HALF IS REAL, SEPARABLE, AND ROUTED -- AND IT IS NOT A SECURITY CLAIM.  Ten
+   [MEAS]   of twelve (field, adversary) cells have `verify` accepting at a positive rate while the
+   [MAND]   audit fires at 1.000, INCLUDING A SINGLE FLIPPED POSITION spliced at layer 0, 3 or 6 which
+            the query phase accepts essentially always.  And the audit LOCALISES: the first violated
+            layer is exactly the spliced layer, in every seed, because a splice at layer L violates
+            EXACTLY the 8 probes that layer commits (F4's mechanism sentence, 256/3552 = 0.0721 all at
+            one layer).  THE QUERY PHASE RETURNS ONE BIT FOR THE WHOLE TOWER.  LOCALIZATION AGAINST ONE
+            BIT IS AN ENGINEERING OBSERVATION WITH REAL VALUE -- debugging, provenance, failure
+            triage -- AND IT IS NOT SOUNDNESS.  ROUTED TO THE NP/SUCCINCT PART under the routing law;
+            NO SECURITY CLAIM ATTACHES
+   ITEM 4  THE COST ASYMMETRY IS BANKED AS THE FILTER'S PRACTICAL CASE AND NOTHING MORE: the audit adds
+   [MEAS]   111 FIELD-EQUALITY COMPARISONS AND ZERO BYTES -- the syndromes are already bound into the
+            transcript and already absorbed -- against roughly 5632 Merkle path digests for the query
+            phase at s = 32.  ZERO PROOF-SIZE COST IS WHY "WORTH HAVING" SURVIVES THE SECOND HALF
+   ITEM 5  THE EVADE ADVERSARY BANKS AS THE FILTER'S EXACT ADVERSARIAL BOUNDARY.  At every layer it
+   [MEAS]   solves the 8 forced conditions on 8 freely chosen positions and adds the solution to the
+            committed vector: audit fires 0/32 in both fields, 0 of 3552 probes violated, at a cost of
+            111 patched positions out of 131 064 = 0.0847% OF THE TOWER.  THE BOUNDARY IS SHARP AND
+            CHEAP, and it is measured rather than conceded in prose
+   ITEM 6  VALIDATION QUALITY IS HIGH AND IS RECORDED AS PART OF THE ROW'S WARRANT: 111 REGENERATED
+   [MEAS]   FROM PARAMETERS ALONE and matching the banked figure; Rust/Python agreement at 14/14 layers;
+            7104 honest probes with 0 violations, which is THE BAND-LIMIT THEOREM BEING OBSERVED rather
+            than a statistical result; 768 real proofs from the REAL prover checked by the REAL
+            verifier, accepting 64/64 honest.  Forward-validation 31/31 with F4 as the mechanism
+            sentence -- the hook rewrites only what layer L commits, so exactly its 8 probes fail.  I
+            re-derived every headline figure from the parameters independently and all reproduce
+   ITEM 7  THE BUILDER'S NAMED NEXT QUESTION IS REGISTERED AND NOT COMMISSIONED: "CAN THE PROBES BE
+   [OPEN]   ZEROED WHILE ALSO PASSING THE TERMINAL CHECK?"  The adaptive adversary built here is the
+   [MAND]   SIMPLEST one -- it zeroes the probes and does nothing else, and is STILL REJECTED by the
+            terminal-constancy check.  So the filter's adversarial value is UNDECIDED, not zero, and
+            the question that decides it is stated precisely.  REGISTERED AS AN OPEN QUESTION WITH NO
+            EXPECTED ANSWER; no round may cite the current evade result as showing the filter is
+            worthless against all adaptive adversaries
+   FENCE   VERBATIM.  BOTH HALVES OF THE VERDICT TRAVEL TOGETHER ALWAYS; the detection table may NEVER
+   [MAND]   be quoted without the evade result, and "NOT A SOUNDNESS IMPROVEMENT" is part of the claim
+            rather than a caveat on it.  NO SECURITY CLAIM IS MADE OR IMPLIED, here or in any citation:
+            the rates are against CONSTRUCTED adversaries and a rate of 1.000 is a rate against those
+            constructions and nothing more.  THE LOCALIZATION RESULT IS ENGINEERING-FACING ONLY and is
+            routed to the NP/succinct part; it is not evidence about soundness in any direction.  THE
+            OPEN QUESTION IS OPEN: the terminal-check interaction is UNANSWERED and the filter's
+            adversarial value is UNDECIDED.  SCALE, STAMPED: ONE PARAMETER POINT (log n = 16, rate 1/8,
+            s = 32, 8 entries; 111 probes there, 95 at log n = 14) with NO sweep over rate or syndrome
+            length and NO parameter-independence claimed; THE SIMPLEST ADAPTIVE ADVERSARY ONLY; TWO
+            FIELDS with the SAME 2-adicity (BabyBear, Goldilocks) and no claim about different
+            2-adicity; DETECTION RATES ARE SAMPLED at 32 seeds, so 1.000 carries an exact one-sided 95%
+            lower bound of 0.909 and 0.000 an upper bound of 0.091.  Dictionary throughout; A0
+            untouched.  THE COUNTING LAW: an audit of a proof system's transcript supplies no
+            constraint, bound or computation on harith -- this is engineering-facing and BIT-GAIN 0
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The builder's verdict banks exactly as written, and the adjudication
+adds one structural observation it did not make: **the two halves are not independent findings but one
+arithmetic fact read twice** — the filter is defined by 111 forced equalities, an adversary defeats it by
+satisfying 111 linear conditions, so *the same number is the filter's reach and its price*, and a test of
+`k` forced linear equalities costs an adaptive adversary exactly `k` degrees of freedom. That makes the
+second half structural rather than incidental to this parameter point, and it is why *"not a soundness
+improvement"* is part of the claim rather than a caveat on it. What survives as genuinely valuable is the
+**engineering** half, cleanly separated: ten of twelve cells have `verify` accepting while the audit
+fires at 1.000 — a *single flipped position* accepted essentially always by the query phase — and the
+audit names the **exact layer** every time, against a query phase that returns **one bit for the whole
+tower**, at zero proof-size cost; that is worth having for debugging and triage and is **not** a security
+claim, and the question that would decide whether the filter has any adversarial value — *can the probes
+be zeroed while also passing the terminal check?* — is registered open, with the current evade adversary
+noted as the simplest one and still rejected by terminal constancy.
+
+---

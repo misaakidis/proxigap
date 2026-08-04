@@ -1,0 +1,35 @@
+==========================================================================
+R210 -- INDEPENDENT RE-DERIVATION OF THE AUDIT'S ARITHMETIC
+==========================================================================
+
+  layer sizes (m):        [65536, 32768, 16384, 8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8]
+  layer count:            14   (builder: 14/14 Rust/Python)
+  committed values total: 131064   (builder: 131 064)  -> True
+
+  probes (banked):        111
+  probes x seeds:         3552   (builder: 3552)  -> True
+  one layer's probes x seeds: 256 (builder: 256)  -> True
+  splice violation fraction:  0.0721   (builder: 0.0721)
+  evade patch fraction:       0.0847%   (builder: 0.0847%)
+
+  THE TWO HALVES, AND WHY THEY MUST TRAVEL TOGETHER.
+
+  DETECTION SIDE.  A splice at layer L violates EXACTLY the 8 probes
+  that layer commits -- 256/3552 = 0.0721 of the probe set, ALL of it at
+  one layer.  That is F4's mechanism sentence and it is what gives the
+  LOCALIZATION: the first violated layer IS the spliced layer, every seed.
+  The query phase returns ONE BIT for the whole tower.
+
+  COST SIDE.  The same 111 numbers are 111 linear conditions, 8 per
+  layer, solvable by an 8x8 Vandermonde system on freely chosen
+  positions.  Patching 111 of 131064 committed values = 0.0847% of the
+  tower drives the audit to 0/3552.
+
+  SO THE SAME NUMBER 111 IS THE FILTER'S REACH AND ITS PRICE, and that
+  identity is the verdict: a test defined by 111 forced equalities costs
+  an adversary exactly 111 degrees of freedom to satisfy.  A FILTER WHOSE
+  DEFEAT COSTS EXACTLY WHAT THE FILTER MEASURES IS NOT A SOUNDNESS
+  IMPROVEMENT -- it is a sanity check.  The builder's verdict is correct
+  and its two halves are not independent findings; they are one arithmetic
+  fact read twice.
+
