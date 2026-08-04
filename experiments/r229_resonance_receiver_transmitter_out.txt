@@ -1,0 +1,132 @@
+
+==============================================================================
+1. RESONANCE -- THE FOLD IS DECIMATION, NOT A SUBHARMONIC RESPONSE
+==============================================================================
+CONSULT-BACKWARDS FIRST, AND IT REVERSES THE BRIEF.
+  NEG.TIME.CRYSTAL is REFUTED and DO-NOT-RETRY.  Its KILL 2 audits the
+  period-doubling pun on four counts, one of which is verbatim
+  'coarsening versus adding a mode' and another 'dyadic hierarchy
+  versus bifurcation cascade'.  Its KILL 1: our transition rule is
+  UNIFORM -- discrete time-translation symmetry is UNBROKEN -- so the
+  crystal is a TEMPORAL LATTICE, not a time crystal, and the note
+  assigns the uniform substrate the role of the FLOQUET DRIVE, NEVER
+  the symmetry-broken response.
+  PREDICTIONS.md F2: H1's divisor-ladder subharmonic prediction is
+  FIRED -- Pizzi-Knolle-Nunnenkamp show period-3 and fractional-n
+  subharmonics INSIDE a Z2 spin-1/2 chain, so a 2-power microscopic
+  group does NOT bound the response ladder.  THE 'DTC ROUNDS' ARE THE
+  CORPUS'S FALSIFIER, NOT ITS EXHIBIT.
+
+THE IN-MODEL FACT THAT DOES SURVIVE, MEASURED (B7's intertwining):
+  the folded configuration's row r is the original's row 2r, so the
+  fold KEEPS the even rows (relabeled) and DELETES the odd rows.
+
+  n=  8: live rows before fold =  7, after one fold =  3  (odd rows deleted =  4 = the chroma, R227)
+  n= 16: live rows before fold = 15, after one fold =  7  (odd rows deleted =  8 = the chroma, R227)
+  n= 32: live rows before fold = 31, after one fold = 15  (odd rows deleted = 16 = the chroma, R227)
+
+  SO ONE FOLD REMOVES n/2 ROWS.  A subharmonic RESPONSE would ADD a
+  mode at half frequency; the fold DELETES half the modes.  These are
+  opposite operations, which is exactly NEG.TIME.CRYSTAL's KILL 2.
+
+THE 'SUBHARMONIC LADDER' PHRASE IS A LIFETIME, NOT A RESONANCE.
+  DEEP's H1-origin quote (tagged [CANDIDATE, vocabulary-risk]): 'mode r
+  survives exactly v_2(r) halvings ... each shell responding at 2^l
+  times the fundamental tick.'  MEASURED -- the lifetime of row r under
+  repeated folding is v_2(r):
+
+  n=16:  r -> lifetime v_2(r)
+     v_2 = 0:  8 rows live 0 tick(s) (e.g. r = [1, 3, 5, 7])
+     v_2 = 1:  4 rows live 1 tick(s) (e.g. r = [2, 6, 10, 14])
+     v_2 = 2:  2 rows live 2 tick(s) (e.g. r = [4, 12])
+     v_2 = 3:  1 rows live 3 tick(s) (e.g. r = [8])
+  n=32:  r -> lifetime v_2(r)
+     v_2 = 0: 16 rows live 0 tick(s) (e.g. r = [1, 3, 5, 7])
+     v_2 = 1:  8 rows live 1 tick(s) (e.g. r = [2, 6, 10, 14])
+     v_2 = 2:  4 rows live 2 tick(s) (e.g. r = [4, 12, 20, 28])
+     v_2 = 3:  2 rows live 3 tick(s) (e.g. r = [8, 24])
+     v_2 = 4:  1 rows live 4 tick(s) (e.g. r = [16])
+
+  A LIFETIME IS A DECAY SCHEDULE, NOT A RESONANT AMPLIFICATION.  The
+  hierarchy is real and banked (B7); calling it 'resonance' imports a
+  driven-amplification phenomenon the fold does not have.  Lorentzian
+  resonance needs the layer (T<->V coupling, R218/R220) and is the
+  layer's debt; the substrate has no resonance at all.
+
+==============================================================================
+2. THE BAND AS TUNED RECEIVER -- ACCEPT-SILENCE IS THE VERIFIER
+==============================================================================
+The naming: the band rows 1..q are a low window; a member is SILENT
+there (syndrome 0) and any nonzero syndrome is a REJECTION.  MEASURED
+as a restatement of the deployed verifier (evaluation code C = degree
+< rho*n polynomials on mu_n over F_p; a codeword's syndrome vanishes
+on the band by construction):
+
+  honest codeword (deg < 4) band syndrome rows 1..4: [72, 80, 43, 0]  -> SILENT
+  one-error word                    band syndrome rows 1..4: [32, 12, 5, 13]  -> SIGNAL = REJECTION
+
+  SO 'TUNE TO THE LOW BAND; ANY SIGNAL IS A REJECTION' RESTATES THE
+  VERIFIER.  R220a already banked the two readers: the SYNDROME phase
+  reads spectral coordinates, the QUERY/MERKLE phase positional ones,
+  'FOURIER-CONJUGATE COORDINATE SYSTEMS OF ONE OBJECT' -- a duality
+  instance, NOT a discovery.  Calling them 'conjugate antennas' is
+  licensed as that naming; R220a3's fence forbids attaching any
+  capacity or channel claim ('NAMED, NOT CLAIMED').
+
+==============================================================================
+3. THE TRANSMITTER, UNDER THE R225 FENCE
+==============================================================================
+THE BRIEF'S TRANSMIT SENTENCE IS THE ONE R225 REFUTED.  R225 item c:
+  'The brief composes "the odd sector is the radiation channel" with
+   "blocks are identically zero on the odd sector" to conclude that a
+   block emits nothing.  THOSE TWO STATEMENTS LIVE ON DIFFERENT
+   EQUIVALENCE RELATIONS.'  Block-silence is a TAUTOLOGY on a
+   complementary relation and MAY NOT BE RE-CITED as a finding.
+
+WHAT TRANSMITS, TYPED CORRECTLY: emission strength is B, the broken
+antipodal-pair count -- R172e4's 'the crystal's radiation is made of
+angular momentum' and R225's 'B is at once the emission count and the
+erasure count'.  B IS PURELY COMBINATORIAL AND CARRIES NO PRIME p.
+
+THE RE-TYPING OF 'SPORADICS ARE FAINT TRANSMITTERS', MEASURED: emission
+(B) is p-INDEPENDENT; sporadic accidental-zero-ness is p-DEPENDENT.  So
+the naming attaches a p-dependent band object to a p-independent
+emission concept -- a category error.  Demonstration that B ignores p:
+
+  config (t=6, n=16)                     B (emission, p-free)
+    (1, 4, 9, 12, 13, 15)   B = 2
+    (3, 7, 10, 12, 13, 14)   B = 6
+    (0, 1, 3, 7, 12, 15)   B = 4
+    (0, 6, 7, 9, 12, 15)   B = 4
+    (1, 3, 8, 9, 11, 12)   B = 2
+
+  B is computed with NO prime in scope -- it is antipodal combinatorics.
+  A 'sporadic' is an accidental zero of a degree-<rho*n polynomial over
+  F_p and EXISTS ONLY RELATIVE TO p (R213/R222).  R225 c9 already banked
+  the same split from the row-set side: band-darkness is zero syndrome
+  on PROBE rows 1..q, spectral/emission darkness is zero on the ODD
+  sector -- 'DIFFERENT ROW SETS'.  So transmit-strength (B, odd sector,
+  p-free) and sporadic-ness (band, p-dependent) are DIFFERENT AXES, and
+  'sporadic = faint transmitter' is DROPPED.
+
+THE DARK OBJECT (TRANSMITS NOTHING) IS B = 0, NOT BLOCKS.  R225: {B = 0}
+= {odd-null} = {(n/2)-periodic} = {pullback images}, |dark| = C(n/2,t/2),
+zero when t is odd.  Re-confirmed here that B = 0 iff the configuration
+is (n/2)-periodic:
+
+  (n=8,t=4): B=0 count 6, (n/2)-periodic count 6, both 6, C(n/2,t/2) = 6  -> identical ? True
+  (n=16,t=6): B=0 count 56, (n/2)-periodic count 56, both 56, C(n/2,t/2) = 56  -> identical ? True
+
+THE WEIL RECEIVE-PORT STITCH, FENCED PER R180.  R180 permits 'the
+crystal is the universal receiver' ONLY as a statement about WHERE
+PAIRINGS LAND -- non-degeneracy, the pairing surjective onto mu_n when
+full level structure exists, 'the target group plus surjectivity, NOT a
+transfer of information; the curve learns nothing it did not have' --
+and the EVALUATION-PART proposal is DECLINED.  So 'the Weil pairing is
+the inter-object receive port' banks ONLY in that weakened form: it
+names the landing target, and NO information-transfer or channel-
+capacity reading is available.
+
+==============================================================================
+BIT-GAIN 0.0000 -- naming throughout; no constraint on harith
+==============================================================================

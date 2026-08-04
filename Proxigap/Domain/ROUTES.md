@@ -44387,3 +44387,137 @@ one, terminating at `v`) and narrowing the flag itself: the corpus's two `ln 2`s
 two different things, a **unit** and a **rate**, and only the rate ever needed the tension's stamp.
 
 ---
+
+## R229 (resonance; the band as tuned receiver; the transmitter under the R225 fence) — **the resonance half is a consult-backwards REVERSAL: the brief's exhibit is the corpus's FALSIFIER.** The "DTC designer rounds" the brief cites as the banked subharmonic contact are where PREDICTIONS.md's H1 **FIRED** (F2: Pizzi–Knolle–Nunnenkamp show period-3 inside a ℤ₂ chain), and the time-crystal reading is **REFUTED, do-not-retry** (NEG.TIME.CRYSTAL, killed on four counts including *"coarsening versus adding a mode"*) — so **"the crystal's native resonance is subharmonic" cannot bank**: the fold is DECIMATION (one fold DELETES the n/2 odd rows), a subharmonic response is mode ADDITION, and they are opposite operations; the surviving in-model fact is a LIFETIME (mode r lives v₂(r) ticks), a decay schedule, not a resonance. The **receiver** naming restates the verifier (accept-silence = zero band syndrome; the two observers are R220's conjugate readers, no capacity claim). The **transmit** sentence is the one R225 refuted; *"sporadics are faint transmitters"* is **dropped** (emission B is p-free, sporadic-ness is p-dependent — different axes) and the dark object is **B = 0 = the pullback images, not blocks** (2026-08-04)
+
+*Adjudicates `notes/cmb_408_resonance.md` §3 ("For R229" is the spec). Script
+`experiments/r229_resonance_receiver_transmitter.py`, transcript
+`experiments/r229_resonance_receiver_transmitter_out.txt`. Consult-backwards on NEG.TIME.CRYSTAL,
+PREDICTIONS.md H1/F2, `notes/dtc_experiment_design.md`, R225, R220, R180, R172, R227 — **and it reversed
+the brief's centerpiece before any measurement.** The brief's `#113/#114` citation is a MISATTRIBUTION
+(R113/R114 are the crystal-film and stabilizer-ladder rounds; the DTC material is the design note and
+H1). **Two-row form on everything acoustic and communicative; A440 and all frequencies are unit
+conventions; every channel word is naming. Counting law; BIT-GAIN 0.***
+
+### R229.0 The adjudication
+
+```text
+   ITEM a   RESONANCE -- THE BRIEF'S CENTREPIECE IS REVERSED BY CONSULT-BACKWARDS, AND ITS OWN EXHIBIT
+   [REFUT]  IS THE CORPUS'S FALSIFIER.  THE BRIEF SAYS "the crystal's native resonance is subharmonic --
+   [MEAS]   the octave response ... Bank the placement; the DTC rounds are the exhibit."  BUT (1)
+            NEG.TIME.CRYSTAL IS REFUTED AND DO-NOT-RETRY, on three grounds; its KILL 2 audits the
+            period-doubling pun on FOUR COUNTS and the fold matches a DTC's on NONE, one count being
+            VERBATIM "coarsening versus adding a mode" and another "dyadic hierarchy versus bifurcation
+            cascade"; its KILL 1 is that OUR TRANSITION RULE IS UNIFORM, so discrete time-translation
+            symmetry is UNBROKEN -- the crystal is a TEMPORAL LATTICE, and the banked note assigns the
+            uniform substrate the role of the FLOQUET DRIVE, "NEVER the symmetry-broken response".  AND
+            (2) PREDICTIONS.md F2: H1's divisor-ladder subharmonic prediction FIRED on first contact
+            with the primary literature -- Pizzi-Knolle-Nunnenkamp exhibit period-3 and fractional-n
+            subharmonics INSIDE a ℤ₂ spin-1/2 chain via an EMERGENT ℤ_n.  THE "DTC DESIGNER ROUNDS" ARE
+            THE ROUNDS WHERE THE SUBHARMONIC-LADDER PREDICTION WAS FALSIFIED, NOT WHERE IT WAS BANKED
+   ITEM a2  AND THE IN-MODEL DISTINCTION IS DECISIVE AND MEASURED: THE FOLD IS DECIMATION, A SUBHARMONIC
+   [MEAS]   RESPONSE IS MODE ADDITION.  B7's intertwining (sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}) says
+   [EXACT]  the folded row r IS the original's row 2r, so ONE FOLD KEEPS THE EVEN ROWS RELABELLED AND
+            DELETES THE n/2 ODD ROWS -- live rows 7 -> 3 at n=8, 15 -> 7 at n=16, 31 -> 15 at n=32, the
+            deleted odd rows being EXACTLY THE CHROMA R227 named.  A DTC subharmonic response ADDS a
+            period-2T mode; the fold REMOVES half the modes.  OPPOSITE OPERATIONS, which is
+            NEG.TIME.CRYSTAL's KILL 2 measured
+   ITEM a3  WHAT SURVIVES IS A LIFETIME, NOT A RESONANCE, AND THE VOCABULARY-RISK FLAG THAT DEEP ATTACHED
+   [CORR]   TO IT WAS RIGHT.  DEEP's H1-origin quote is tagged [CANDIDATE, vocabulary-risk]: "mode r
+   [MEAS]   survives exactly v_2(r) halvings ... each shell responding at 2^l times the fundamental
+            tick."  MEASURED: row r's lifetime under repeated folding IS v_2(r) (rows 1,3,5,7 die at
+            once; row 8 lives 3 ticks at n=16).  THAT IS A DECAY SCHEDULE.  Calling a decay schedule
+            "resonance" imports a driven-AMPLIFICATION phenomenon the fold does not have.  LORENTZIAN
+            RESONANCE NEEDS THE LAYER (the T<->V coupling, R218/R220's debt) AND IS ABSENT; THE
+            SUBSTRATE HAS NO RESONANCE AT ALL.  So the resonance half banks as a REFUSAL with the
+            surviving lifetime hierarchy cited to B7, not as a new placement
+   ITEM b   THE BAND AS TUNED RECEIVER -- ACCEPT-SILENCE RESTATES THE VERIFIER, AND R148's RESTATEMENT
+   [NAME]   CHECK CONFIRMS IT.  MEASURED on an honest evaluation-code word (deg < 4 on mu_16 over F_97):
+   [MEAS]   band syndrome rows 1..q are SILENT for a member and a single injected error makes every band
+            row SIGNAL.  "Tune to the low band; any signal is a rejection" is THE DEPLOYED VERIFIER in
+            receiver costume -- the band conditions demand vanishing, so a nonzero syndrome is
+            non-membership.  R148's boundary vocabulary is about the ERASURE BOUNDARY (query budget,
+            no-return); this is the PROBE band (rows 1..q), a different object, so the naming does not
+            collide with R148 and does not restate it either -- it restates the VERIFIER
+   ITEM b2  THE TWO ANTENNAS ARE R220's TWO READERS, LICENSED AS NAMING AND FENCED AGAINST A CAPACITY
+   [NAME]   CLAIM.  R220a banked the observer's dual as the querier: the SYNDROME phase reads spectral
+   [MAND]   coordinates, the QUERY/MERKLE phase positional ones, "FOURIER-CONJUGATE COORDINATE SYSTEMS
+            OF ONE OBJECT" -- a duality INSTANCE, not a discovery.  "Conjugate antennas" is that naming.
+            R220a3's fence travels verbatim: the joint-power reading is "REGISTERED AND NOT BANKED ...
+            NAMED, NOT CLAIMED", so NO channel-capacity or security claim may attach to the receiver
+            picture
+   ITEM c   THE TRANSMITTER -- THE BRIEF'S SENTENCE IS THE ONE R225 REFUTED, AND THE FENCE IS ON THAT
+   [REFUT]  ROW.  The brief writes "blocks cannot transmit -- dark" by composing "the odd sector is the
+   [MAND]   radiation channel" with "blocks are identically zero on the odd sector".  R225 item c:
+            "THOSE TWO STATEMENTS LIVE ON DIFFERENT EQUIVALENCE RELATIONS" -- radiation is a FOLD-CLASS
+            property (mates differ by an antiperiodic vector), odd-blindness a BLOCK-PAIR property (the
+            difference has a proper period) -- and at n = 2^v the two classes are COMPLEMENTARY, so
+            block-silence is "silent in the channel you defined as its complement", a TAUTOLOGY that MAY
+            NOT BE RE-CITED as a finding
+   ITEM c2  WHAT TRANSMITS, TYPED CORRECTLY: EMISSION STRENGTH IS B, AND B IS p-FREE.  R172e4 banks "the
+   [NAME]   crystal's radiation is made of angular momentum" (the odd rows jointly separate every fold
+   [MEAS]   mate) and R225 banks "B is at once the emission count and the erasure count".  B, the broken
+            antipodal-pair count, is PURELY COMBINATORIAL -- measured with no prime in scope
+   ITEM c3  SO "SPORADICS ARE THE FAINT p-CONDITIONAL TRANSMITTERS" IS A CATEGORY ERROR AND IS DROPPED.
+   [CORR]   EMISSION (B) IS p-INDEPENDENT; SPORADIC ACCIDENTAL-ZERO-NESS IS p-DEPENDENT (an accidental
+   [MEAS]   zero of a degree-<rho*n polynomial over F_p, existing only relative to p, R213/R222).  The
+            naming attaches a p-dependent BAND object to a p-independent EMISSION concept.  R225 c9
+            already banked the same split from the row-set side: band-darkness is zero on the PROBE rows
+            1..q, spectral/emission darkness is zero on the ODD sector, "DIFFERENT ROW SETS".
+            TRANSMIT-STRENGTH AND SPORADIC-NESS ARE DIFFERENT AXES; the faint-transmitter naming is
+            dropped, not re-typed onto sporadics
+   ITEM c4  THE DARK OBJECT (TRANSMITS NOTHING) IS B = 0, NOT BLOCKS -- R225 RE-CONFIRMED, NOT
+   [MEAS]   RE-DERIVED.  {B = 0} = {(n/2)-periodic} = {pullback images}, |dark| = C(n/2, t/2), verified
+   [EXACT]  identical at (8,4) (all four counts = 6) and (16,6) (all four = 56).  A block is a PERIODIC
+            DIFFERENCE; a dark object is a PERIODIC CONFIGURATION -- R225's closing distinction, cited
+            so the transmit picture inherits the correct dark object
+   ITEM c5  THE WEIL RECEIVE-PORT STITCH, FENCED AT R180's WEAKENED FORM.  R180 permits "the crystal is
+   [NAME]   the universal receiver" ONLY as a statement about WHERE PAIRINGS LAND -- non-degeneracy, the
+   [MAND]   pairing surjective onto mu_n under full level structure, "the target group plus surjectivity,
+            NOT a transfer of information; the curve learns nothing it did not have" -- and the
+            EVALUATION-PART proposal is DECLINED.  So "the Weil pairing is the inter-object receive port"
+            banks ONLY in that form: it names the landing target, and NO information-transfer or
+            channel-capacity reading is available.  The transmit/receive picture is therefore
+            ASYMMETRICALLY typed: a real emission quantity B on the odd sector, and a receive port that
+            is a landing target with no transfer
+   FENCE   VERBATIM.  TWO-ROW FORM ON EVERYTHING ACOUSTIC AND COMMUNICATIVE.  ROW ONE, IN-MODEL: the
+   [MAND]  fold deletes the n/2 odd rows per tick (B7); row r's fold-lifetime is v_2(r); B = 0 iff
+           (n/2)-periodic, |dark| = C(n/2,t/2); the band verifier accepts silence.  ROW TWO,
+           MAPPING-MISSING: "resonance", "receiver", "transmitter", "antenna", "channel", "radiation"
+           are ANALOGY-SIDE and NO RENDERING MAP IS SUPPLIED.  THE RESONANCE PLACEMENT IS REFUSED:
+           "subharmonic-native resonance" REVIVES NEG.TIME.CRYSTAL's DO-NOT-RETRY PUN and PREDICTIONS
+           H1's FIRED prediction, and the fold is decimation (mode deletion), the opposite of a
+           subharmonic response (mode addition) -- may not be re-attempted.  THE "DTC ROUNDS" ARE THE
+           FALSIFIER (F2), NOT AN EXHIBIT, and the brief's #113/#114 is a misattribution.  THE BLOCK
+           TRANSMIT ARGUMENT IS REFUTED (R225) AND MAY NOT BE RE-CITED.  "SPORADICS ARE FAINT
+           TRANSMITTERS" IS DROPPED on the p-dependent/p-independent type split.  THE WEIL RECEIVE PORT
+           IS R180's LANDING-TARGET-ONLY form, NO transfer.  NO CHANNEL-CAPACITY CLAIM ANYWHERE
+           (R220a3); A440 AND ALL FREQUENCIES ARE UNIT CONVENTIONS.  Three rendering-map invocations are
+           recorded with no map supplied -- the resonance naming (REFUSED), the receiver naming
+           (restatement of the verifier), the transmitter naming (typed to B) -- so R224's blocked count
+           becomes 19/0.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a naming of the fold's
+           decimation, the verifier and the emission count supplies no constraint, bound or computation
+           on harith -- every phrasing is a LENS on family B (the 263/0 snapshot is R224's sweep and is
+           not re-swept here; each of these rounds is another zero-scoring application of it)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consult-backwards reversed the brief's centerpiece before a single
+measurement: the "DTC designer rounds" the brief offers as *the banked resonance contact* are exactly
+where PREDICTIONS.md's **H1 fired** (F2 — a ℤ₂ spin-1/2 chain hosts period-3 subharmonics, so a 2-power
+group does not bound the response ladder) and the time-crystal reading is **refuted and do-not-retry**
+(NEG.TIME.CRYSTAL, whose KILL 2 names *"coarsening versus adding a mode"* among four counts the fold
+fails), so *"the crystal's native resonance is subharmonic"* **cannot bank** — the fold is **decimation**,
+deleting the n/2 odd rows per tick (measured), where a subharmonic response is mode **addition**, and the
+one surviving in-model fact is a **lifetime** (row r lives v₂(r) ticks), a decay schedule rather than a
+resonance, with Lorentzian resonance being the layer's absent debt. The **receiver** naming survives as a
+**restatement**: accept-silence is the deployed verifier (a member is silent on the band rows, a single
+error makes every band row signal — measured), and the two observers are R220's conjugate readers, banked
+as a duality instance with the capacity claim explicitly fenced off. The **transmit** side is governed by
+**R225**: the block argument the brief reproduces is the refuted tautology and may not be re-cited,
+*"sporadics are faint transmitters"* is **dropped** because emission `B` is p-free while sporadic-ness is
+p-dependent (different axes), the dark object is **B = 0 = the pullback images, not blocks** (re-confirmed
+identical at two cells), and the Weil receive port banks only in R180's landing-target-only form with no
+transfer — an emission quantity that is real and a receive port that carries no information.
+
+---
