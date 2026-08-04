@@ -42226,3 +42226,132 @@ be zeroed while also passing the terminal check?* — is registered open, with t
 noted as the simplest one and still rejected by terminal constancy.
 
 ---
+
+## R211 (the ergodic round) — **the Ornstein centrepiece is refused on three preconditions, the third decisive and independent of the other two**: the Bernoulli status is R174's *own-knowledge, unscanned, fenced*; the scan is **silent on invertibility** while R174's conjugacy is to the **one-sided** shift; and — surviving even if both are granted — **Ornstein would be redundant**, since its power is for systems Bernoulli *abstractly* while the doubling map's conjugacy **is** the binary expansion, so the theorem inputs the conjugacy and outputs it; the places-hyperbolicity candidate is **exact arithmetic and a naming** (tangent subspaces and absolute values are different types); and Birkhoff at finite `v` fails **trivially**, the orbit being absorbing in ≤ `v` steps (2026-08-04)
+
+*Adjudicates `notes/ergodic_round.md` with `notes/ergodic_scan.md` consumed first. Verification in
+`experiments/r211_ergodic.py`, transcript `experiments/r211_ergodic_out.txt`. **The scan's own gaps are
+carried unsmoothed: KS-entropy = log 2 and the Lyapunov statements are ENCYCLOPEDIA-THIN and stay
+own-knowledge-fenced; Ornstein is fully sourced INCLUDING its sharpness caveat, which travels. Counting
+law; two-limits and two-level fences; no continuous-flow claims; BIT-GAIN 0.***
+
+### R211.0 Verdicts
+
+```text
+   ITEM d  THE CENTREPIECE IS REFUSED ON THREE PRECONDITIONS, AND THE THIRD IS DECISIVE BECAUSE IT
+   [PREC]   SURVIVES EVEN IF THE FIRST TWO ARE GRANTED
+   [MAND]
+   ITEM d1 PRECONDITION ONE -- THE BERNOULLI STATUS IS NOT BANKED.  R174a's exact words: "conjugate to
+            the one-sided Bernoulli shift on binary expansions, Lyapunov exponent and KS entropy ln 2.
+            ALL THREE NAMES ARE OWN-KNOWLEDGE, UNSCANNED, AND FENCED."  The input Ornstein needs is
+            FENCED OWN-KNOWLEDGE, not a banked fact.  This was the load-bearing consult and it answers
+            the question the spec asked: R174 banks CONJUGACY, but under a fence that forbids using it
+            as established
+   ITEM d2 PRECONDITION TWO -- THE SCAN IS SILENT ON INVERTIBILITY.  The sourced statement is about
+   [MAND]   "Bernoulli schemes" and "Bernoulli shifts"; R174's conjugacy is to the ONE-SIDED shift; and
+            the scan says NOTHING about whether the theorem covers one-sided, non-invertible systems.
+            THE ROUND CANNOT DISCHARGE THIS AND DOES NOT PRETEND TO -- it is recorded as an UNRESOLVED
+            precondition rather than assumed either way, and no round may assert that Ornstein applies
+            to a non-invertible system on this scan's authority
+   ITEM d3 PRECONDITION THREE, DECISIVE: ORNSTEIN WOULD BE REDUNDANT HERE.  The theorem's power is for
+   [THM]    systems whose Bernoulli-ness is known ABSTRACTLY while an explicit conjugacy is not
+   [MAND]   available -- and the scan's own scope list is exactly of that kind: Anosov flows, Sinai's
+            billiards, ergodic automorphisms of the n-torus, the continued-fraction transform.  FOR THE
+            DOUBLING MAP THE CONJUGACY IS THE BINARY EXPANSION, EXPLICIT AND ELEMENTARY.  ONE DOES NOT
+            NEED A CLASSIFICATION THEOREM TO IDENTIFY A SYSTEM ONE HAS ALREADY WRITTEN AN ISOMORPHISM
+            FOR.  ORNSTEIN INPUTS THE CONJUGACY AND OUTPUTS THE CONJUGACY
+   ITEM d4 AND R174c ALREADY PRICED THE NUMBER THE CLASSIFICATION WOULD USE.  The ln 2 identity is
+   [MAND]   banked as "A TAUTOLOGY": Lyapunov exponent, KS entropy, R153's rate and the per-branch
+            ledger are "NOT FOUR MEASUREMENTS THAT AGREE -- THEY ARE ONE STATEMENT, 'THE MAP DOUBLES',
+            IN FOUR VOCABULARIES."  So "the rendering is classified by the single number ln 2"
+            classifies by a quantity that is ln 2 BY CONSTRUCTION, from the derivative 2
+   ITEM d5 THE PRICING THE SPEC REQUIRED, ANSWERED: NOT A FIFTH INSTANCE OF R209's ONE-NULL, AND NOT AN
+   [MAND]   AMBIENT ANCHOR FOR IT -- A DIFFERENT STATEMENT, AND VACUOUS HERE.  Ornstein would classify
+            THE RENDERED SYSTEM AT v = INFINITY; R209's four nulls concern THE SPORADIC SECTOR'S
+            INVARIANTS AT FINITE v.  DIFFERENT OBJECTS, so the type check decides it exactly as the
+            spec anticipated, and the answer is that it does not join the family in either role
+   ITEM d6 THE SHARPNESS FENCE IS CARRIED VERBATIM AND IS PART OF THE ROW: completeness holds WITHIN
+   [MAND]   BERNOULLI SCOPE ONLY, and the sourced caveat marks where it fails -- "there exist Kolmogorov
+            systems with the same entropy that are not isomorphic."  The scan's own LIMITATION GAP
+            travels too: NO concrete named Kolmogorov-not-Bernoulli counterexample pair is given
+   ITEM b  THE PLACES-HYPERBOLICITY CANDIDATE: THE ARITHMETIC IS EXACT AND THE TYPING IS THE VERDICT.
+   [EXACT]  Verified: |2|_infinity = 2 (log 0.693147), |2|_2 = 1/2 (log -0.693147), |2|_l = 1 at every
+   [NAME]   odd l, and the PRODUCT FORMULA sums the logs to EXACTLY 0.  So one map expands
+            archimedean and contracts 2-adically, in exact balance
+   ITEM b2 BUT THE TYPE CHECK DECIDES WHAT IT IS, AND IT IS A NAMING.  A hyperbolic splitting decomposes
+   [MAND]   a TANGENT SPACE at a point into stable and unstable SUBSPACES -- linear-algebraic data
+            attached to a manifold point.  The places of Q are ABSOLUTE VALUES ON A FIELD --
+            valuation-theoretic data attached to no point at all.  DIFFERENT TYPES, AND NO MAP BETWEEN
+            THEM IS EXHIBITED OR AVAILABLE.  NAMED, NOT IDENTIFIED.  This is COLLECT-BY-RESEMBLANCE,
+            the sibling of R208's collect-by-numeral and R180's collect-by-order, and R192's rule
+            governs: A SHARED WORD IS NOT A SHARED DECOMPOSITION
+   ITEM b3 WHAT SURVIVES IS ONE SENTENCE AND IT IS WORTH HAVING: THE PRODUCT FORMULA GIVES R174's
+   [NAME]   "CHAOS IS HOW DESCENT LOOKS WHEN RENDERED" A CONSERVATION FORM -- what is gained
+            archimedeanly is lost 2-adically, exactly.  A NAMING OF A BANKED ROW, ZERO BITS, AND NOT A
+            HYPERBOLIC SPLITTING.  The nonwandering contrast (finite = absorbing terminal only;
+            rendered = everywhere-nonwandering) sits under the TWO-LIMITS FENCE and is not a bridge
+   ITEM c  BIRKHOFF AT FINITE v FAILS, AND THE FAILURE IS TRIVIAL RATHER THAN INFORMATIVE -- WHICH IS
+   [MEAS]   THE ADJUDICATION.  Measured: under a -> 2a every orbit reaches 0 within v steps and stays
+   [MAND]   ([1,2,4,0,...] at n = 8; [1,2,4,8,0,...] at n = 16; [1,2,4,8,16,0,...] at n = 32).  So the
+            time average of any f is f(0) FOR EVERY STARTING POINT while the space average is f's mean
+            over mu_n, and they agree only by accident.  TIME-AVERAGE = SPACE-AVERAGE FAILS BECAUSE THE
+            SYSTEM IS ABSORBING, not because it is non-ergodic in any informative sense.  A THEOREM
+            WHOSE HYPOTHESES ARE VIOLATED THIS CRUDELY IS NOT EVIDENCE ABOUT THE SYSTEM
+   ITEM c2 SO IT IS NOT A NEW MEMBER OF THE REVERSED-SCOPE-STAMP FAMILY, AND THE DISTINCTION MATTERS.
+   [CORR]   R174 (chaos), R175 (wild solutions) and R178 (genus 1) each have a phenomenon that is
+   [MAND]   ABSENT AT FINITE v AND AVAILABLE AT v = INFINITY, with a REASON at each end.  Birkhoff's
+            finite-v failure has no such structure: the hypothesis is simply not met, and a
+            precondition failure is not a scope stamp.  ADMITTING IT WOULD BE MEMBERSHIP BY
+            RESEMBLANCE for the third time this window
+   ITEM c3 MEASURE PRESERVATION, THE TWO STATEMENTS TYPED SEPARATELY AND EXACTLY AS THE SPEC REQUIRED.
+   [EXACT]  (i) PUSHFORWARD THROUGH THE 2-TO-1 FOLD: uniform on mu_n pushes to uniform on mu_{n/2},
+            every fibre having exactly 2 points -- TRUE, and a statement about TWO DIFFERENT SPACES.
+            (ii) ALONG-TIME PRESERVATION ON ONE SPACE: a -> 2a on mu_n is NOT measure preserving --
+            verified at n = 16, image size 8 of 16, mass piling at 0 -- FALSE.  THE TWO ARE NOT THE
+            SAME STATEMENT AND MAY NOT BE SUBSTITUTED
+   ITEM c4 MIXING = WHITENESS IS RE-CITED FROM R152/R174 AND NOT RE-MINTED.  FLOWS ARE ABSENT WITH
+   [MAND]   REASON: the causal tick is DISCRETE (R206's banked one-layer-per-step), so a continuous-time
+            flow has no in-model referent.  THE CEILING-FUNCTION SUSPENSION IS REGISTERED AS THE
+            STANDARD MAP-TO-FLOW BRIDGE AND NOT RUN: NOTHING BANKED PLAYS A ROOF FUNCTION, and that
+            absence is recorded as the precondition a suspension would need.  NO CONTINUOUS-FLOW CLAIM
+            IS MADE ANYWHERE
+   ITEM e  A CORRECTION FOUND IN PASSING, INSIDE A BANKED ROW RATHER THAN A BRIEF.  R178b4 reads "at
+   [CORR]   v = infinity the shift IS invertible on the inverse limit -- R43's banked 2-adic SOLENOID".
+   [MAND]   R43 BANKED THE SOLENOID AS THE WRONG COMPLETION: "THE SOLENOID IS THE WRONG COMPLETION ...
+            the inverse limit of OUR tower is Z_2", the solenoid being "the ARCHIMEDEAN SIBLING of our
+            completion".  R180 caught this same inversion in a brief; HERE IT IS IN THE LEDGER.  R178's
+            mathematical point is UNAFFECTED -- the shift is invertible on the inverse limit, which is
+            Z_2 -- and only the NAME is wrong.  CORRECTED HERE, APPEND-ONLY: the object is Z_2 and no
+            round may call R43 "the solenoid round"
+   FENCE   VERBATIM.  ORNSTEIN IS NOT APPLIED AND MAY NOT BE CITED AS CLASSIFYING ANYTHING HERE: three
+   [MAND]   preconditions stand, the Bernoulli status is FENCED OWN-KNOWLEDGE (R174), the scan is SILENT
+            ON INVERTIBILITY, and the theorem is REDUNDANT for a system with an explicit conjugacy.  THE
+            SHARPNESS CAVEAT TRAVELS WITH EVERY MENTION -- Kolmogorov systems of equal entropy need not
+            be isomorphic -- as does the scan's own gap that NO concrete counterexample pair is named.
+            KS-ENTROPY = log 2 AND THE LYAPUNOV STATEMENTS REMAIN OWN-KNOWLEDGE AND UNSOURCED; the scan
+            located that gap precisely and it is not smoothed.  THE PLACES READING IS A NAMING: tangent
+            subspaces and absolute values are DIFFERENT TYPES and no round may present the product
+            formula as a hyperbolic splitting.  BIRKHOFF'S FINITE-v FAILURE IS A PRECONDITION FAILURE
+            AND NOT A SCOPE STAMP; it does NOT join the R174/R175/R178 family.  THE TWO MEASURE-
+            PRESERVATION STATEMENTS STAY TYPED APART.  FLOWS ARE ABSENT WITH REASON AND NO SUSPENSION
+            IS RUN.  R178's SOLENOID NAMING IS CORRECTED, its mathematics untouched.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: a refused classification, a naming and a
+            precondition failure supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The centrepiece fails on three preconditions and the third is the
+one that matters, because it survives granting the other two: **Ornstein's theorem is redundant for this
+system**. Its power is reserved for systems known Bernoulli *abstractly* — the scan's own scope list is
+exactly that kind — whereas the doubling map's conjugacy to the Bernoulli shift **is** the binary
+expansion, explicit and elementary, so the theorem inputs the conjugacy and returns it; and R174c had
+already priced the classifying number as **a tautology**, ln 2 being the derivative's logarithm by
+construction. The other two items land as namings rather than results: the places reading is **exact
+arithmetic** — `|2|_∞ = 2`, `|2|_2 = ½`, product formula summing to zero — but a hyperbolic splitting
+decomposes a **tangent space** while places are **absolute values on a field**, different types with no
+map between them, so what survives is one good sentence (the product formula gives *chaos is how descent
+looks when rendered* a **conservation form**) and nothing more; and Birkhoff's finite-`v` failure is
+**trivial**, every orbit absorbing at 0 within `v` steps, which makes it a precondition failure and
+explicitly **not** a fourth member of the reversed-scope-stamp family.
+
+---
