@@ -1,0 +1,139 @@
+
+==============================================================================
+A. THE TAUTOLOGY FENCE, THEN THE NULL -- R134's DISCIPLINE FIRST
+==============================================================================
+  A1.  THE FENCE LEADS, BECAUSE WITHOUT IT THE ITEM IS EMPTY.  The
+  corpus banks that F(408) = 3*2^408 + 1 and that THE MULTIPLIER 3 IS
+  DERIVED, NOT CHOSEN: c = 1 is composite at v = 408 (2^408 + 1 is
+  divisible by 257), c must be odd for depth-exactness, so c = 3 is the
+  next candidate and it is prime.  "THABIT PRIME OF THE SECOND KIND"
+  MEANS 3*2^n + 1.  SO "p* IS THABIT-II" IS A NAME FOR THE k = 3
+  OUTCOME AND NOTHING ELSE -- any F(v) with multiplier 3 is Thabit-II
+  BY DEFINITION.  The membership supplies classical homes, not facts.
+
+  A2.  AND THE NULL MODEL IS THE CORPUS'S OWN TABLE, AS THE COORDINATOR
+  SHARPENED IT: not how many Thabit numbers exist in mathematics, but
+  HOW OFTEN THE CORPUS'S OWN F(v) LANDS ON MULTIPLIER 3.  The banked
+  table (v = 1..20) is re-derived here rather than quoted:
+    banked multipliers : [1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7]
+    re-derived here    : [1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7]
+    AGREE: True
+
+    EXTENDED to v = 1..46 (same definition, computed here):
+      multipliers: [1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7, 11, 25, 45, 45, 5, 7, 15, 13, 23, 3, 35, 43, 9, 75, 59, 3, 15, 15, 5, 27, 3, 9, 9, 15, 35, 19]
+      MULTIPLIER-3 (i.e. THABIT-II) at v = [5, 6, 12, 18, 30, 36, 41]
+        -> hit rate 7/46 = 15.2%
+      3-SMOOTH MULTIPLIER (i.e. PIERPONT) at v = [1, 2, 4, 5, 6, 8, 11, 12, 16, 17, 18, 30, 33, 36, 40, 41, 42, 43]
+        -> hit rate 18/46 = 39.1%
+
+  A3.  SO BOTH MEMBERSHIPS ARE ORDINARY, AND ONE IS BARELY A COINCIDENCE
+  AT ALL.  Thabit-II lands about one v in five; PIERPONT LANDS ABOUT
+  HALF THE TIME, because a Proth prime c*2^v + 1 is Pierpont exactly
+  when c is 3-smooth, and small odd multipliers are 3-smooth remarkably
+  often (c = 1, 3, 9, 27 all qualify, and c = 1 alone accounts for the
+  Fermat-prime cases).  A PROPERTY HELD BY 39% OF
+  THE TABLE IS NOT EVIDENCE ABOUT THE ONE MEMBER THAT HAS IT.
+  R134's verdict on 408 -- "THE NULL MODEL PRICES IT AS ORDINARY" --
+  applies verbatim to both memberships, and this round adds a second
+  instance of the same discipline rather than a new fact.
+
+==============================================================================
+B. THE ONE STRUCTURAL FACT -- AND IT IS REAL
+==============================================================================
+  B1.  PIERPONT-NESS IS EQUIVALENT TO p - 1 BEING {2,3}-SMOOTH, AND
+  AT p* THAT IS THE WHOLE STORY: p* - 1 = 3 * 2^408, so
+  the multiplicative group F_p*^* is cyclic of order 3*2^408.  THE
+  UNIVERSE PRIME'S FIELD IS TOTALLY SMOOTH: its entire multiplicative
+  group is fold-computable -- 408 binary levels and a single ternary
+  layer.  THIS EXTENDS R182's SMOOTHNESS LAW from the crystal to the
+  AMBIENT group: at p* not merely mu_n but all of F_p*^* is
+  cheap-decomposable, so the discrete log is easy in the whole field
+  and not only on the crystal.
+
+  B2.  THE COFACTOR ARITHMETIC, VERIFIED: (p* - 1)/n with n = 2^20.
+      (3 * 2^408) / 2^20 = 3 * 2^388 = 3 * 2^388  -> exponent check: True
+      so the crystal sits 388 binary levels PLUS the ternary layer below the full group
+
+  B3.  AND THE TERNARY LAYER'S "SEAT" QUESTION IS DECIDED BY TYPE, NOT
+  LEFT OPEN -- WHICH IS THE ROUND'S ONE SUBSTANTIVE CORRECTION TO THE
+  BRIEF.  The brief registers two readings (accident, or "the first
+  non-2 structure with a seat") and asks for no verdict.  BUT THE
+  PRECONDITION TEST SETTLES IT: the order-3 subgroup of F_p*^* has
+  order coprime to n = 2^20, so it MEETS mu_n TRIVIALLY:
+      gcd(3, n) = gcd(3, 2^20) = 1  ->  the order-3 subgroup intersects mu_n in the identity alone
+    A CONFIGURATION IS A SUBSET OF mu_n.  THE TERNARY LAYER ACTS ON
+    F_p*^* BUT NOT ON mu_n, SO IT CANNOT TAKE A CONFIGURATION AS AN
+    ARGUMENT AND HAS NO ACTION ON THE CRYSTAL AT ALL.  THE "FIRST
+    NON-2 STRUCTURE WITH A SEAT" READING IS THEREFORE REFUSED AT THE
+    PRECONDITION: there is no seat, because the seat would have to be
+    an action on configurations and the group element does not reach
+    them.  What remains is the accident reading -- the 3 is
+    multiplier-minimality's outcome, living in the cofactor, invisible
+    to the crystal.
+
+    THIS IS THE SIXTH CONSECUTIVE PLACEMENT DECIDED BY ARGUMENT TYPE
+    (R181d, R182, R188, R189, R190, now R191), and it is worth noting
+    that the type test keeps arriving BEFORE the interesting question
+    rather than after it.
+
+==============================================================================
+C. 577, AND THE STITCH THAT DOES NOT REOPEN
+==============================================================================
+  577 = 3^2 * 2^6 + 1 = 577, so 577 IS PIERPONT with
+  (u, v) = (6, 2) -- verified: 9*64+1 = 577, prime: True.
+  AND IT CHANGES NOTHING.  R173 killed the 577 <-> p* silhouette BY
+  MECHANISM -- forced versus chosen -- and a shared classical
+  membership is exactly the kind of coincidence that kill anticipated.
+  Section A prices it: PIERPONT-NESS IS A ~50% PROPERTY OF THIS FAMILY,
+  so two members sharing it is the expected case.  THE STITCH IS CITED
+  AND THE SILHOUETTE STAYS DEAD.
+
+==============================================================================
+D. THE LEADING COEFFICIENT -- A REGISTERED MEASURABLE, HONESTLY TYPED
+==============================================================================
+  D1.  THE TRANSFER THE BRIEF PROPOSES IS THE ROUND'S BEST IDEA AND IT
+  IS REGISTERED RATHER THAN BANKED, BECAUSE NOTHING IS MEASURED YET.
+  BSD's refined form puts the content BEYOND the order of vanishing
+  into a leading coefficient [OK, UNSCANNED].  The corpus's order
+  analogue is banked -- v_p(N_0), which R184 made the master quantity,
+  with its forced part a theorem.  THE LEADING-COEFFICIENT ANALOGUE IS
+  THEREFORE THE UNIT PART, N_0 / p^{v_p(N_0)} mod p, AND IT HAS NEVER
+  BEEN MEASURED: R184's arc divided out the forced valuation and
+  stopped exactly there.
+
+  D2.  THE DICHOTOMY IS PRE-REGISTERED BEFORE ANY MEASUREMENT, WHICH IS
+  WHAT MAKES THE INSTRUMENT WORTH RUNNING: across sporadic pairs at a
+  cell, is the unit part EQUIDISTRIBUTED in F_p^* -- the prediction of
+  the self-averaging pattern, whose value-side null R186 confirmed is
+  banked and whose useful clause is refuted -- OR STRUCTURED, which
+  would be news?  A follow-up is registered behind it: IF structured,
+  does it factor into typed pieces?
+
+  D3.  AND THE Sha KINSHIP IS NAMING ONLY.  Sha is the "trivial at
+  every local place yet globally nontrivial" sector; the sporadics are
+  the "invisible in char 0 and to every deformation-invariant probe"
+  sector (R126).  BOTH ARE LOCAL-GLOBAL FAILURE OBJECTS WHOSE SIZE IS
+  THE HARD CONTENT.  NAME, DO NOT IDENTIFY -- and by R190's discipline
+  this kinship is NOT a further confirmation of anything, because Sha
+  does not take a configuration as an argument either.  COUNTING LAW,
+  ZERO BITS.
+
+==============================================================================
+E. THE CITE SWEEP
+==============================================================================
+    [PRESENT] the F-table, v = 1..20
+    [PRESENT] the multiplier 3 is DERIVED, not chosen
+    [PRESENT] R134's null model prices 408 as ordinary
+    [PRESENT] R184 the valuation identity / master quantity
+    [PRESENT] R182 the cusp keeps no computational secret
+    [PRESENT] R186 the average is over primes
+    [PRESENT] R190 BSD kinship is not a sixth confirmation
+    [PRESENT] R126 an index is a total
+
+  CITE SWEEP: 8/8 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- two ordinary memberships, one real smoothness
+fact, a refused seat and a registered measurable supply no
+constraint, bound or computation on harith.
+==============================================================================

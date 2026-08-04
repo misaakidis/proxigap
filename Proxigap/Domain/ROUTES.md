@@ -39937,3 +39937,155 @@ free starting line*) and its second collapses under R189's one-fact-three-faces 
 well-known feature of arithmetic geometry that points, if anywhere, at the place we do *not* resemble.
 
 ---
+
+## R191 (the leading coefficient of L; the universe prime's Thabit/Pierpont memberships) — **the null prices both memberships as ordinary**: re-deriving the F-table and extending it to `v = 46` gives multiplier-3 (Thabit-II) at **15.2%** and Pierpont at **39.1%** — a property held by two-fifths of the family is not evidence about the one member that has it. The one real content is that **`p*`'s whole multiplicative group is fold-computable** — 408 binary levels and a single ternary layer — extending R182's smoothness law from the crystal to the ambient field. And the ternary layer's "seat" question is **decided rather than registered**: `gcd(3, 2^20) = 1`, so the order-3 subgroup meets `μ_n` trivially, cannot take a configuration as an argument, and **has no seat** (2026-08-04)
+
+*Adjudicates `notes/leading_coefficient_thabit_pierpont.md`. Verification in
+`experiments/r191_leading_coeff_thabit_pierpont.py`, transcript
+`experiments/r191_leading_coeff_thabit_pierpont_out.txt`; **8 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: the tautology fence leads — "Thabit-II" is a NAME for the banked `k = 3` outcome; BSD's
+refined form and the constructibility facts are `[OK]`; the unit-part measurable is REGISTERED, not
+measured; the Sha kinship is naming only and is not a further confirmation; nothing feeds BIT-GAIN.***
+
+### R191.0 Verdicts
+
+```text
+   ITEM a  THE TAUTOLOGY FENCE LEADS, BECAUSE WITHOUT IT THE ITEM IS EMPTY.  The corpus banks
+   [MAND]   F(408) = 3*2^408 + 1 and that "THE MULTIPLIER 3 IS DERIVED, NOT CHOSEN": c = 1 is composite
+            at v = 408 (2^408 + 1 is divisible by 257), c must be ODD for depth-exactness, so c = 3 is
+            the next candidate and is prime.  "THABIT PRIME OF THE SECOND KIND" MEANS 3*2^n + 1, SO
+            "p* IS THABIT-II" IS A NAME FOR THE k = 3 OUTCOME AND NOTHING ELSE -- any F(v) with
+            multiplier 3 is Thabit-II BY DEFINITION.  The membership supplies classical homes, not
+            facts
+   ITEM a2 THE NULL MODEL IS THE CORPUS'S OWN TABLE, AND IT PRICES BOTH MEMBERSHIPS AS ORDINARY.  The
+   [MEAS]   banked multipliers for v = 1..20 were RE-DERIVED here rather than quoted and AGREE EXACTLY
+            (1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7), which independently
+            confirms the banked F-table.  EXTENDED TO v = 1..46: MULTIPLIER-3 OCCURS AT
+            v = 5, 6, 12, 18, 30, 36, 41 -- 7 of 46, A 15.2% HIT RATE -- and 3-SMOOTH MULTIPLIER
+            (i.e. PIERPONT) AT 18 of 46, A 39.1% HIT RATE.  A PROPERTY HELD BY TWO-FIFTHS OF THE FAMILY
+            IS NOT EVIDENCE ABOUT THE ONE MEMBER THAT HAS IT.  R134's verdict on 408 -- "THE NULL MODEL
+            PRICES IT AS ORDINARY" -- applies verbatim to both memberships
+   ITEM a3 AND A CROSS-CHECK FALLS OUT THAT VALIDATES BOTH SIDES: the computed multiplier-3 positions
+   [CONF]   {5, 6, 12, 18, 30, 36, 41} ARE ALL PRESENT in the scanner's primary-fetched Thabit-II prime
+            list ("1, 2, 5, 6, 8, 12, 18, 30, 36, 41, 66, 189, 201, 209, 276, 353, 408, 438, 534..."),
+            as they must be, since least-multiplier-3 implies 3*2^v + 1 prime.  THE SCAN AND THE
+            IN-REPO COMPUTATION AGREE, and n = 408's presence in a published table is confirmed from
+            the other direction.  Consistency check, not a result
+   ITEM b  THE ONE STRUCTURAL FACT IS REAL AND IT EXTENDS A BANKED LAW.  Pierpont-ness is equivalent to
+   [PLACE]  p - 1 being {2,3}-SMOOTH, and at p* that is the whole story: p* - 1 = 3*2^408, so F_p*^* is
+   [EXACT]  cyclic of order 3*2^408.  THE UNIVERSE PRIME'S FIELD IS TOTALLY SMOOTH -- its ENTIRE
+            multiplicative group is fold-computable, 408 binary levels plus a single ternary layer.
+            THIS EXTENDS R182's SMOOTHNESS LAW FROM THE CRYSTAL TO THE AMBIENT GROUP: at p* the
+            discrete log is easy in the whole field, not merely on mu_n.  THE COFACTOR ARITHMETIC
+            VERIFIED: (p* - 1)/n = 3*2^408 / 2^20 = 3*2^388, so the crystal sits 388 binary levels plus
+            the ternary layer below the full group
+   ITEM b2 AND THE TERNARY LAYER'S "SEAT" QUESTION IS DECIDED BY TYPE RATHER THAN REGISTERED, WHICH IS
+   [KILL]   THIS ROUND'S ONE SUBSTANTIVE CORRECTION TO THE BRIEF.  The brief offers two readings
+   [PREC]   (accident, or "the first non-2 structure with a seat") and asks for no verdict.  THE
+            PRECONDITION TEST SETTLES IT: gcd(3, 2^20) = 1, so the order-3 subgroup of F_p*^* MEETS
+            mu_n IN THE IDENTITY ALONE.  A CONFIGURATION IS A SUBSET OF mu_n, SO THE TERNARY LAYER ACTS
+            ON F_p*^* BUT NOT ON mu_n, CANNOT TAKE A CONFIGURATION AS AN ARGUMENT, AND HAS NO ACTION ON
+            THE CRYSTAL AT ALL.  THE "FIRST NON-2 STRUCTURE WITH A SEAT" READING IS REFUSED AT THE
+            PRECONDITION -- there is no seat, because a seat would be an action on configurations and
+            the group element does not reach them.  WHAT REMAINS IS THE ACCIDENT READING: the 3 is
+            multiplier-minimality's outcome, living in the cofactor, invisible to the crystal.  SIXTH
+            CONSECUTIVE PLACEMENT DECIDED BY ARGUMENT TYPE, and the type test again arrived BEFORE the
+            interesting question rather than after it
+   ITEM c  577 IS PIERPONT AND THE SILHOUETTE STAYS DEAD.  577 = 3^2 * 2^6 + 1, verified, with
+   [STITCH] (u, v) = (6, 2).  R173 killed the 577 <-> p* silhouette BY MECHANISM -- forced versus
+            chosen -- and a shared classical membership is exactly the coincidence that kill
+            anticipated.  Item (a2) prices it: PIERPONT-NESS IS A ~39% PROPERTY OF THIS FAMILY, so two
+            members sharing it is the expected case and not a rhyme.  CITED, NOT REOPENED
+   ITEM d  THE LEADING COEFFICIENT IS THE ROUND'S BEST IDEA AND IT IS REGISTERED, NOT BANKED, BECAUSE
+   [PLACE]  NOTHING IS MEASURED YET.  BSD's refined form puts the content BEYOND the order of vanishing
+            into a leading coefficient [OK, UNSCANNED].  The corpus's ORDER analogue is banked --
+            v_p(N_0), which R184 made the master quantity with its forced part a theorem -- SO THE
+            LEADING-COEFFICIENT ANALOGUE IS THE UNIT PART, N_0 / p^{v_p(N_0)} mod p, AND IT HAS NEVER
+            BEEN MEASURED: R184's arc divided out the forced valuation and stopped exactly there.  THE
+            DICHOTOMY IS PRE-REGISTERED BEFORE ANY MEASUREMENT, which is what makes the instrument
+            worth running: across sporadic pairs at a cell, is the unit part EQUIDISTRIBUTED in F_p^*
+            (the self-averaging pattern's prediction, whose value-side null R186 confirmed is banked
+            and whose useful clause is refuted) OR STRUCTURED (news)?  A follow-up is registered behind
+            it: if structured, does it factor into typed pieces?
+   ITEM d2 AND THE Sha KINSHIP IS NAMING ONLY, WITH R190's DISCIPLINE APPLIED.  Sha is the "trivial at
+   [MAND]   every local place yet globally nontrivial" sector; the sporadics are the "invisible in
+            char 0 and to every deformation-invariant probe" sector (R126).  BOTH ARE LOCAL-GLOBAL
+            FAILURE OBJECTS WHOSE SIZE IS THE HARD CONTENT.  NAME, DO NOT IDENTIFY -- and this kinship
+            is NOT a further confirmation of anything, because Sha does not take a configuration as an
+            argument either, exactly as R190 ruled for BSD's rank.  COUNTING LAW, ZERO BITS
+   FENCE   VERBATIM.  THE TAUTOLOGY FENCE IS LOAD-BEARING AND LEADS EVERY CITATION: "Thabit-II" and
+   [MAND]   "Pierpont" are NAMES for the banked k = 3 outcome and its smoothness, not new facts, and
+            the null rates (15.2% and 39.1% over v = 1..46) must travel with any use of either
+            membership.  THE MULTIPLIER 3 IS DERIVED, NOT CHOSEN -- no round may read the 3 as a chosen
+            parameter or as numerology; R53's Lambda-numerology stays DEAD and DO-NOT-RETRY stands.
+            THE TERNARY LAYER HAS NO SEAT and may not be cited as a candidate Z/3 grading of the model;
+            what is refused is an ACTION ON CONFIGURATIONS, and nothing here says the cofactor is
+            uninteresting arithmetic.  THE UNIT-PART MEASURABLE IS REGISTERED AND UNMEASURED; its
+            dichotomy is pre-stated so that either outcome is reportable, and no round may cite it as
+            though it had run.  BSD's REFINED FORM AND THE CONSTRUCTIBILITY FACTS ARE [OK] AND
+            UNSCANNED.  THE Sha KINSHIP IS NAMING ONLY AND ADDS NOTHING TO ANY RECORD.  R173d's kill of
+            the 577 silhouette is untouched.  Dictionary throughout; A0 untouched.  THE COUNTING LAW:
+            two ordinary memberships, one smoothness fact, a refused seat and a registered measurable
+            supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The null model was the round, exactly as the coordinator's sharpening
+required: re-deriving the corpus's own F-table (and confirming the banked `v = 1..20` row exactly) and
+extending it to `v = 46` shows that **multiplier-3 lands 15.2% of the time and Pierpont 39.1% of the time**
+— so "the universe prime is Thabit-II" is a one-in-seven event and "it is Pierpont" is nearly two-in-five,
+and a property held by two-fifths of a family is not evidence about the member that has it; the computed
+multiplier-3 positions `{5, 6, 12, 18, 30, 36, 41}` also all appear in the scanner's published Thabit-II
+list, which cross-validates scan and computation in both directions. What survives is one real fact —
+`p* − 1 = 3·2^408` makes the **entire** multiplicative group fold-computable, extending R182's smoothness
+law from the crystal to the ambient field, with the crystal sitting `3·2^388` below the whole group. And
+the brief's one open question is **decided rather than registered**: `gcd(3, 2^20) = 1` means the order-3
+subgroup meets `μ_n` in the identity alone, so the ternary layer acts on `𝔽_{p*}^*` but never on a
+configuration — **the "first non-2 structure with a seat" reading is refused at the precondition, because a
+seat would have to be an action on configurations and this one cannot reach them**, leaving the accident
+reading and making this the sixth consecutive placement settled by argument type.
+
+---
+
+## R190 correction block (appended 2026-08-04, on the scan `notes/scan_tate_components_ffbsd.md`, commit `a788ce9`)
+
+*ROUTES is append-only; the R190 entry above stands as written and is corrected here.*
+
+```text
+   CORR 1  "NEARLY THE WHOLE THEOREM" IS WITHDRAWN, AND THE SCAN'S FORM IS SHARPER THAN MINE WAS.  R190
+   [SCAN]   wrote that in the tree's own geometric world BSD is "nearly the whole theorem".  THE SCAN
+   [MAND]   GIVES THE EXACT SHAPE AND IT IS DIFFERENT: over function fields the RANK INEQUALITY
+            rank E(K) <= ord_{s=1} L(E,s) is UNCONDITIONAL; EQUALITY HOLDS IFF SHA IS FINITE, and THAT
+            IFF IS ITSELF AN UNCONDITIONAL THEOREM; and the Artin-Tate four-way circle (Tate conjecture
+            for divisors <=> Brauer group finite <=> Sha finite <=> BSD for the Jacobian) is PROVEN AS
+            AN EQUIVALENCE WITH NONE OF THE FOUR KNOWN OUTRIGHT.  SO FUNCTION-FIELD BSD IS OPEN, AND
+            WHAT THE GEOMETRIC WORLD SUPPLIES IS A CLOSED CIRCLE OF EQUIVALENCES, NOT A THEOREM.  The
+            corrected sentence is exactly that
+   CORR 2  AND THE TWO-WORLDS PATTERN IS WEAKER THAN R190 ALREADY DEMOTED IT TO -- THE CORRECTION CUTS
+   [SCAN]   ITS OWN WAY.  R190 called the pattern "a description, not evidence".  THE SCAN SHOWS THE
+   [CORR]   THIRD INSTANCE IS NOT AN INSTANCE OF "SOLVED GEOMETRICALLY, OPEN AT INFINITY" AT ALL: BSD
+            IS OPEN ON BOTH SIDES.  With instance 2 (RR exactness) already collapsed by R189 into one
+            invariant seen three ways, and instance 1 (critical lines) carrying R89's inversion, THE
+            PATTERN IS DOWN TO ONE HEAVILY-FENCED INSTANCE.  It should not be cited as a pattern at all
+            until a genuine third case is found
+   CORR 3  THE HEADLINE SENTENCE IS TIGHTENED, AND ITS LOGICAL FORM SURVIVES INTACT.  "The tree is
+   [CORR]   where BSD is EASY" becomes "THE TREE IS WHERE BSD IS EASIER" -- it supplies the local
+            factors, the unconditional rank INEQUALITY, and the closed circle of EQUIVALENCES.  THE
+            INFERENCE IS UNAFFECTED AND IS ARGUABLY STRENGTHENED: a structure supplying the computable
+            local data and the proved equivalences is, by that very fact, not the structure carrying
+            the open content -- and now the open content is open on the geometric side too, so the
+            tree's reach stops even earlier than R190 claimed
+   CORR 4  THE TATE-COMPONENT FACT IS UPGRADED FROM [OK] TO SECONDARY-CONFIRMED-WITH-FLAGGED-INFERENCE,
+   [SCAN]   AND A CAVEAT NOW TRAVELS WITH IT.  CONFIRMED (secondary): the component group E(K)/E_0(K)
+   [MAND]   is finite and CYCLIC for multiplicative reduction, SPLIT AND NON-SPLIT ALIKE.  FLAGGED: the
+            order-v_p(q_E) sentence is the SCANNER'S OWN INFERENCE from the quoted Tate-parametrization
+            mechanism, not a retrieved verbatim quote, and IT IS THE SPLIT CASE; the NON-SPLIT ORDER
+            FORMULA IS UNCONFIRMED; the Tamagawa-equals-order sentence is definitional but UNQUOTED;
+            and the Silverman volume (GTM 106 vs GTM 151) is unconfirmed, neither having been fetched.
+            SO "A DEPTH READ AS A COMPONENT ORDER" KEEPS ITS SPLIT-CASE RESTRICTION AT EVERY CITATION,
+            with primary-verbatim still PENDING.  R190's own fence anticipated this split -- "the
+            routing survives a failed attribution because it is a type statement, but the specific
+            valuation-equals-component-order fact does not" -- and that is exactly how it lands
+```
+
+---
