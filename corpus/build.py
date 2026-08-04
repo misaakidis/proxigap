@@ -302,7 +302,6 @@ def build_atlas(data):
             link = "; ".join(
                 f'{LINK_KIND.get(e["kind"], e["kind"])} `{e["to"]}`'
                 for e in c.get("edges", [])
-                if e["kind"] in ("identity", "definition", "equivalence", "analogy")
             ) or "—"
             _, glyph = STATUS[c["status"]]
             if c["status"] == "REFUTED":
