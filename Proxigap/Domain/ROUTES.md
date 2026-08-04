@@ -44050,3 +44050,125 @@ parked, with `syndrome` registrable on the strength of `h_max` already depending
 registrable on a type distinction (row set versus value) that R225 has just put under load.
 
 ---
+
+## R227 (harmonics, octaves, universal primes) — **the naming splits in two and only the static half survives: the odd sector IS a transversal for octave equivalence (measured at three sizes), but "the shell partition IS octave equivalence" is BACKWARDS — the shells are the octave GRADING and the equivalence is the doubling orbit, and they are literally different partitions ([8,4,2,1] against [1,2,3,4] at v = 4).** The 2-limit claim is **inverted by measurement**: every odd ratio acts by a UNIT, so the crystal owns *every* odd interval and they are all **gauge** — **the octave is the only interval that is not a relabeling**, and in-model **the circle of fifths CLOSES exactly**, after `2^{v−2}` fifths. The universal-prime naming is **priced at 1.89 bits by its class, not 4.47 by its point** (2026-08-04)
+
+*Adjudicates `notes/quantization_harmonics.md` §2. Script `experiments/r227_harmonics.py`, transcript
+`experiments/r227_harmonics_out.txt`. R131's multiplier list recomputed and **matches banked exactly**.
+**Two-row form on everything acoustic; A440 is a unit convention. Counting law; BIT-GAIN 0.***
+
+### R227.0 The adjudication
+
+```text
+   ITEM a   THE OCTAVE NAMING SPLITS, AND THE HALF THE BRIEF LEANED ON IS THE HALF THAT FAILS.
+   [MEAS]   WHAT SURVIVES: "THE ODD SECTOR IS CHROMA" IS EXACT.  Octave equivalence is the doubling
+            orbit r ~ 2r, and the odd rows are a TRANSVERSAL -- one representative per orbit, measured
+            at v = 4, 6, 10 with orbit count equal to odd-row count every time (8/8, 32/32, 512/512).
+            The quotient map is r -> odd part.  THAT MUCH IS A CLEAN NAMING AND IT BANKS
+   ITEM a2  WHAT FAILS: "THE SHELL PARTITION IS OCTAVE EQUIVALENCE" IS EXACTLY BACKWARDS, AND IT IS
+   [REFUT]  THE CORPUS'S OWN RECURRING ERROR -- R126's "AN INDEX IS A TOTAL" IN ITS GRADING/QUOTIENT
+   [MEAS]   FORM.  THE SHELLS INDEX THE OCTAVE; THE EQUIVALENCE QUOTIENTS BY IT.  These are not two
+            descriptions of one partition, they are TWO DIFFERENT PARTITIONS of the same 15 nonzero
+            rows: shell sizes [8,4,2,1] against orbit sizes [1,2,3,4] at v = 4, and [32,16,8,4,2,1]
+            against [1..6] at v = 6.  A GRADING SEPARATES WHAT AN EQUIVALENCE MERGES
+   ITEM a3  AND "THE SAME QUOTIENT, EXACTLY" FAILS ON THE FIBRES, WHICH IS WHERE THE WORD "EXACTLY"
+   [MEAS]   WAS DOING ITS WORK.  Music's pitch-class space has classes of one size; the crystal's
+            octave classes have sizes 1..v and the shells HALVE (2^{v-k-1}), so there is no size at
+            which the two structures agree.  THE TRANSVERSAL STATEMENT SURVIVES; THE "EXACTLY" DOES
+            NOT, and the naming is licensed for the STATIC DECOMPOSITION ONLY
+   ITEM a4  THE DECISIVE DISANALOGY IS IN THE DYNAMICS AND IT IS THE ROUND'S SHARPEST LINE.  MUSICAL
+   [REFUT]  OCTAVE TRANSPOSITION IS INVERTIBLE AND LOSES NOTHING.  THE CRYSTAL'S OCTAVE MAP IS PARTIAL
+   [MEAS]   AND ANNIHILATING: it is defined on the n/2 even rows, it kills all n/2 odd rows, and WHAT
+            IT KILLS IS EXACTLY THE CHROMA -- the very thing the naming calls pitch class.  THE
+            CRYSTAL'S OCTAVE DESTROYS PITCH CLASS.  So the naming may NEVER be carried into the
+            dynamics, and R225's row says what the destroyed content is: the annihilated odd part is
+            the emitted content, counted by B
+   ITEM b   THE "2-LIMIT NATIVE" CLAIM IS INVERTED BY MEASUREMENT, AND THE INVERSION IS BETTER THAN
+   [CORR]   THE CLAIM.  The brief says the only interval the crystal owns internally is the octave.
+   [MEAS]   MEASURED AT v = 4, 6, 10: multiplication by 3, 5, 7, 9 and 15 is a BIJECTION of the row
+            group every time, and multiplication by 2 is NOT.  THE CRYSTAL OWNS EVERY ODD INTERVAL.
+            What is true is the reason: an odd ratio is a UNIT of Z/2^v, so it acts as a RELABELING
+   ITEM b2  SO THE EXACT STATEMENT IS A TYPE STATEMENT, AND IT LANDS ON TWO BANKED ROWS RATHER THAN
+   [NAME]   ON A NEW OBJECT.  EVERY ODD-RATIO INTERVAL IS THE UNIT ACTION -- R177a's (Z/n)^* torsor --
+            AND IS THEREFORE GAUGE, WHICH IS R221's "THE TWIST IS A UNIT".  ONLY 2 IS NOT A UNIT, AND
+            IT IS THE ARROW.  "THE OCTAVE IS THE ONLY INTERVAL THAT IS NOT A RELABELING" is the
+            sentence, and it says the 2-limit thing correctly: not that other intervals are absent,
+            but that they are ALL GAUGE and change nothing
+   ITEM c   TEMPERAMENT IS A RENDERING-SIDE PROBLEM WITH NO IN-MODEL COUNTERPART, AND THIS IS THE
+   [EXACT]  ROUND'S ONE CLEAN POSITIVE.  IN-MODEL THE CIRCLE OF FIFTHS CLOSES EXACTLY: ord(3) in
+   [MEAS]   (Z/2^v)^* = 2^{v-2}, verified at EVERY v = 3..20 with no exception, so 2^{v-2} fifths
+            return to the unison -- 262144 at the prize, 2^406 at the universe crystal.  THERE IS NO
+            COMMA IN THE MODEL.  In R, 3^12/2^19 = 1.0136432648 and log2(3) is irrational, so no
+            power of 3 is ever a power of 2 and the comma is permanent.  THE DIOPHANTINE PRICE IS PAID
+            BY THE ARCHIMEDEAN RENDERING AND NOT BY THE FINITE ROW GROUP
+   ITEM c2  AND THE NARROW FORM IS USED DELIBERATELY, BECAUSE R215's FENCE FORBIDS THE WIDE ONE.  The
+   [MAND]   argument here is that THE ROW GROUP IS FINITE, so every odd ratio has finite order and all
+            multiplicative relations close.  IT IS NOT "the model has no irrationals", WHICH R215
+            REFUTED (model-side cyclotomic irrationals exist; H = 4 +- 2 sqrt2).  The wide form would
+            have been false and the narrow one is exact
+   ITEM c3  THE CONVERGENT STITCH IS GRANTED AS METHOD AND REFUSED AS OBJECT, WHICH IS THE BRIEF'S
+   [CORR]   OWN QUESTION ANSWERED AGAINST IT.  CF(log2 3) = [1,1,1,2,2,3,1,5,2,23] with convergents
+   [MEAS]   1, 2, 3/2, 8/5, 19/12, 65/41 -- 19/12 IS 12-TET's fifth.  CF(sqrt2) = [1,2,2,2,...] is the
+            Pell input.  SAME ALGORITHM, UNRELATED INPUTS.  COLLECT-BY-MACHINERY IS LEGITIMATE AS A
+            METHOD STATEMENT AND ILLEGITIMATE AS AN OBJECT STATEMENT: running Euclid on two different
+            reals relates the ALGORITHMS, not the REALS, and treating the shared continued fraction as
+            a shared structure is R211's collect-by-resemblance with a better disguise
+   ITEM d   THE UNIVERSAL-PRIME NAMING IS PRICED, AND THE PRICING ITEM IS WHERE THIS ROUND ALMOST WENT
+   [NULL]   WRONG.  R131 IS RE-VERIFIED RATHER THAN CITED: the multipliers for v = 1..20 recomputed
+   [MEAS]   INDEPENDENTLY MATCH THE BANKED LIST EXACTLY, (2^408 + 1) mod 257 = 0 so c = 1 is composite,
+            and 3*2^408 + 1 is prime -- SO c = 3 IS DERIVED, NOT CHOSEN, AND THAT IS NOT DISPUTED.
+            ONLY THE MUSICAL NAMING BUILT ON TOP OF IT IS PRICED
+   ITEM d2  AND THE FIRST PRICE COMPUTED WAS THE WRONG ONE.  Over v = 1..200 the least-multiplier
+   [NULL]   distribution is FLAT AND SPREAD: c = 9 appears 11 times, c = 5 and c = 7 ten times, c = 3
+   [MAND]   and c = 15 nine times.  P(c = 3) = 0.045 gives 4.47 bits FOR THE POINT -- AND PRICING THE
+            POINT IS THE WRONG NULL, because the flag is not "c = 3" but "c is a number with a
+            musical name", and a naming of equal charm was available at every small odd c (1 unison,
+            5 major third, 7 harmonic seventh, 9 major ninth, 15 major seventh).  P(class) = 54/200 =
+            0.27, SO THE HONEST PRICE IS 1.89 BITS.  A FLAG THAT WOULD HAVE FIRED ON ANY OUTCOME IS
+            PRICED BY ITS CLASS, NOT BY ITS POINT
+   ITEM d3  AND c = 3 IS NOT EVEN ELEVATED WITHIN THAT CLASS: the counts for c in {3,5,7,9,15} are
+   [NULL]   {9,10,10,11,9}, STATISTICALLY TIED, WITH c = 9 THE MOST COMMON.  So "the universe prime
+            sits one perfect fifth above the 408th octave" is TRUE, DERIVED AND UNREMARKABLE.  IT
+            SURVIVES AS VOCABULARY WITH ITS SIGNIFICANCE NULLED -- the R134 pattern, and the second
+            time a Proth-shaped flag has been priced to nothing (R173 was the first)
+   FENCE   VERBATIM.  ONLY THE STATIC HALF OF THE OCTAVE NAMING IS BANKED: the odd sector is a
+   [MAND]  TRANSVERSAL for octave equivalence, the shells are the octave GRADING, and the two are
+           DIFFERENT PARTITIONS -- "the shell partition is octave equivalence" is REFUTED and may not
+           be re-cited.  THE NAMING MAY NEVER BE CARRIED INTO THE DYNAMICS: the crystal's octave map
+           is PARTIAL AND ANNIHILATES THE CHROMA, where musical transposition is invertible.  "2-LIMIT
+           NATIVE" IS REFUTED AS STATED AND REPLACED: every odd ratio is a UNIT and therefore GAUGE
+           (R177a's torsor, R221's twist), and the octave is the only interval that is not a
+           relabeling.  THE CLOSING OF THE CIRCLE OF FIFTHS IS AN IN-MODEL FACT ABOUT A FINITE GROUP
+           AND IS NOT A CLAIM THAT THE MODEL LACKS IRRATIONALS -- R215's refutation of that wide form
+           stands and the narrow form is used deliberately.  THE CONVERGENT STITCH IS METHOD-ONLY;
+           SHARED MACHINERY IS NOT SHARED STRUCTURE.  THE MULTIPLIER c = 3 IS DERIVED (R131,
+           re-verified here) AND THE MUSICAL NAMING ON TOP OF IT IS PRICED AT 1.89 BITS BY ITS CLASS,
+           NOT 4.47 BY ITS POINT; c = 3 IS TIED WITH FOUR OTHER MULTIPLIERS AND c = 9 IS COMMONER.
+           NOTHING HERE DERIVES v, TOUCHES THE HINGE, OR REVIVES THE LAMBDA EXCESS -- R53's
+           do-not-retry stands.  A440 AND ALL REAL-WORLD FREQUENCIES ARE UNIT CONVENTIONS, the
+           constants law's c-row pattern, and NO ACOUSTIC OR PERCEPTUAL CLAIM IS MADE ANYWHERE; no
+           rendering map exists for any musical vocabulary here and none is supplied, so R224's
+           blocked-invocation count becomes 14/0.  Dictionary throughout; A0 untouched.  THE COUNTING
+           LAW: a naming of the 2-adic decomposition supplies no constraint, bound or computation on
+           harith -- every phrasing is a LENS on family B
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The octave naming **splits**, and the half the brief leaned on is
+the half that fails: the odd sector really is a **transversal** for octave equivalence (measured at
+three sizes), but the shell partition is the octave **grading** and not the equivalence — they are
+literally different partitions, `[8,4,2,1]` against `[1,2,3,4]` at `v = 4` — and the decisive
+disanalogy is dynamical, since the crystal's octave map is **partial and annihilates exactly the
+chroma** where musical transposition is invertible, so the naming is licensed for the static
+decomposition and forbidden in the dynamics. The **2-limit claim inverts under measurement into
+something better**: multiplication by every odd ratio is a **bijection** and only 2 is not, so the
+crystal owns *all* the intervals and every one of them is a **unit action** — R177a's torsor, R221's
+twist, i.e. **gauge** — leaving "the octave is the only interval that is not a relabeling" as the exact
+statement, and in-model the **circle of fifths closes exactly** after `2^{v−2}` fifths (verified at
+every `v = 3..20`), so **temperament is a price the archimedean rendering pays and the finite row group
+does not**. The universal-prime charm survives only as vocabulary: `c = 3` is genuinely **derived**
+(R131 recomputed and matching), but the musical naming would have fired on any small odd multiplier, so
+its honest price is the **class price of 1.89 bits rather than the point price of 4.47** — and `c = 3`
+is not even elevated within that class, being tied with four others while `c = 9` is commoner.
+
+---

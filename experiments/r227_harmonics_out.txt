@@ -1,0 +1,83 @@
+T1/T2/T3  octave grading vs octave quotient
+  v= 4 n=   16: shell sizes [8, 4, 2, 1]  (EQUINUMEROUS? False)
+        doubling orbits = 8; odd rows = 8; odd sector is a transversal: True
+        orbit sizes present = [1, 2, 3, 4]  (CONSTANT? False)
+  v= 6 n=   64: shell sizes [32, 16, 8, 4, 2, 1]  (EQUINUMEROUS? False)
+        doubling orbits = 32; odd rows = 32; odd sector is a transversal: True
+        orbit sizes present = [1, 2, 3, 4, 5, 6]  (CONSTANT? False)
+  v=10 n= 1024: shell sizes [512, 256, 128, 64, 32, 16, 8, 4, 2, 1]  (EQUINUMEROUS? False)
+        doubling orbits = 512; odd rows = 512; odd sector is a transversal: True
+        orbit sizes present = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  (CONSTANT? False)
+
+T4  is the crystal's octave map invertible?
+  v=4: defined on 8 of 16 rows; annihilates 8 odd rows; image size 8  -> INVERTIBLE: False, and it is not merely non-injective, it is PARTIAL
+  v=6: defined on 32 of 64 rows; annihilates 32 odd rows; image size 32  -> INVERTIBLE: False, and it is not merely non-injective, it is PARTIAL
+
+T5  which interval multiplications are invertible on Z/2^v?
+  v= 4: |units| = 8 = n/2; multiplication bijective? {2: False, 3: True, 5: True, 7: True, 9: True, 15: True}
+  v= 6: |units| = 32 = n/2; multiplication bijective? {2: False, 3: True, 5: True, 7: True, 9: True, 15: True}
+  v=10: |units| = 512 = n/2; multiplication bijective? {2: False, 3: True, 5: True, 7: True, 9: True, 15: True}
+  => EVERY ODD RATIO ACTS BY A UNIT (a relabeling); ONLY 2 IS NOT A UNIT
+
+T6  does the circle of fifths close in-model?  ord(3) mod 2^v
+  v= 3: ord(3) =        2   2^(v-2) =        2   equal: True
+  v= 4: ord(3) =        4   2^(v-2) =        4   equal: True
+  v= 5: ord(3) =        8   2^(v-2) =        8   equal: True
+  v= 6: ord(3) =       16   2^(v-2) =       16   equal: True
+  v= 7: ord(3) =       32   2^(v-2) =       32   equal: True
+  v= 8: ord(3) =       64   2^(v-2) =       64   equal: True
+  v= 9: ord(3) =      128   2^(v-2) =      128   equal: True
+  v=10: ord(3) =      256   2^(v-2) =      256   equal: True
+  v=11: ord(3) =      512   2^(v-2) =      512   equal: True
+  v=12: ord(3) =     1024   2^(v-2) =     1024   equal: True
+  v=13: ord(3) =     2048   2^(v-2) =     2048   equal: True
+  v=14: ord(3) =     4096   2^(v-2) =     4096   equal: True
+  v=15: ord(3) =     8192   2^(v-2) =     8192   equal: True
+  v=16: ord(3) =    16384   2^(v-2) =    16384   equal: True
+  v=17: ord(3) =    32768   2^(v-2) =    32768   equal: True
+  v=18: ord(3) =    65536   2^(v-2) =    65536   equal: True
+  v=19: ord(3) =   131072   2^(v-2) =   131072   equal: True
+  v=20: ord(3) =   262144   2^(v-2) =   262144   equal: True
+  => the circle of fifths CLOSES EXACTLY after 2^(v-2) fifths:
+     262144 at the prize (v=20); 2^406 at the universe (v=408)
+
+T7  the Pythagorean comma is RENDERING-SIDE
+  in R: 3^12 / 2^19 = 1.0136432648  (the comma; != 1, and log2(3) is irrational so NO power of 3 is a power of 2)
+  in Z/2^v: 3^(2^(v-2)) = 1 EXACTLY -- verified above.  The archimedean rendering pays a Diophantine price the finite row group does not.
+  CF(log2 3)  = [1, 1, 1, 2, 2, 3, 1, 5, 2, 23]
+  convergents = [(1, 1), (2, 1), (3, 2), (8, 5), (19, 12), (65, 41), (84, 53)]   <- 19/12 is the 12-TET fifth
+  CF(sqrt 2)  = [1, 2, 2, 2, 2, 2, 2, 2, 2, 2]  (the Pell input)
+  SAME ALGORITHM, UNRELATED INPUTS: Euclid on two different reals relates
+  the ALGORITHMS, not the REALS -- a method resemblance, not an object one.
+
+T8  the least-multiplier null: is c = 3 surprising?
+  least odd c with c*2^v + 1 prime, v = 1..200:
+     c =   9:  11 / 200  (  5.5%)   surprise = 4.18 bits
+     c =   5:  10 / 200  (  5.0%)   surprise = 4.32 bits
+     c =   7:  10 / 200  (  5.0%)   surprise = 4.32 bits
+     c =   3:   9 / 200  (  4.5%)   surprise = 4.47 bits
+     c =  15:   9 / 200  (  4.5%)   surprise = 4.47 bits
+     c =  43:   6 / 200  (  3.0%)   surprise = 5.06 bits
+     c =  29:   6 / 200  (  3.0%)   surprise = 5.06 bits
+     c =   1:   5 / 200  (  2.5%)   surprise = 5.32 bits
+     c =  27:   5 / 200  (  2.5%)   surprise = 5.32 bits
+     c =  93:   5 / 200  (  2.5%)   surprise = 5.32 bits
+  => P(least c = 3) = 0.045, i.e. 4.47 bits for the POINT
+  BUT PRICING THE POINT IS THE WRONG NULL, AND THIS IS THE ITEM'S REAL
+  ADJUDICATION.  The flag is 'c = 3, which is musically the FIFTH'.  A
+  naming of the same charm was available for every small odd c:
+     c=1 -> unison (5/200); c=3 -> fifth (9/200); c=5 -> major third (10/200); c=7 -> harmonic seventh (10/200); c=9 -> major ninth (11/200); c=15 -> major seventh (9/200)
+  P(c lands anywhere in that naming class) = 54/200 = 0.270  ->  1.89 BITS
+  and c = 3 is NOT elevated: counts for c in [3, 5, 7, 9, 15] are [9, 10, 10, 11, 9] -- statistically TIED, with c = 9 the
+  most common.  THE HONEST PRICE IS THE CLASS PRICE, 1.89 BITS, NOT 4.47:
+  a flag that would have fired on any outcome is priced by its class.
+  R131's own v = 1..20 multipliers give 4/20 with c = 3
+  cross-check against R131's banked list [1,1,5,1,3,3,5,1,15,13,9,3,5,7,5,1,9,3,11,7]:
+     recomputed [1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7]
+     MATCHES BANKED: True
+
+  the universe instance, re-verified rather than cited:
+     (2^408 + 1) mod 257 = 0  -> c = 1 is COMPOSITE at v = 408
+     3*2^408 + 1 is prime (Miller-Rabin): True
+     so c = 3 is the LEAST admissible multiplier at v = 408, which is R131's derivation, RE-VERIFIED HERE AND NOT DISPUTED.
+     WHAT IS PRICED IS ONLY THE MUSICAL NAMING BUILT ON TOP OF IT, and its honest price is the CLASS price, 1.89 bits.
