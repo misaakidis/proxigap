@@ -40089,3 +40089,111 @@ reading and making this the sixth consecutive placement settled by argument type
 ```
 
 ---
+
+## R192 (primes, rings, places) — **the UFD loss is dated to `v = 6`, fourteen levels below the prize**, primary via OEIS A005848 (2-power conductors 4, 8, 16, 32 present; **64 absent**). And the h⁻ rhyme is **refused at its precondition**: `h⁺/h⁻` splits by *complex conjugation* (the −1 eigenspace) while the fold splits by *row parity*, and conjugation **preserves row parity at every level** — verified at `v = 4, 6, 10, 20` — so the minus eigenspace is not the odd sector and does not sit inside it. What survives without the rhyme is a real asymmetry: the **real subfield keeps unique factorization** (Weber, unconditional through `v = 7`) while the full ring loses it at `v = 6`. The class-group-blindness question is registered with **its answer constrained in advance** — `h` is a *total*, so even the h-sensitive branch cannot supply the split (2026-08-04)
+
+*Adjudicates `notes/primes_rings_places.md` with `notes/scan_class_numbers_weber.md` as the (c) input.
+Verification in `experiments/r192_primes_rings_places.py`, transcript
+`experiments/r192_primes_rings_places_out.txt`; **6 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: no claim that sporadics ARE failures of unique factorization; the scan's own sourcing
+tensions are carried unsmoothed (h(ζ₆₄)'s VALUE unresolved, Weber's `v = 8` status internally
+contradictory); the second classical address is a NAMING at zero bits; nothing feeds BIT-GAIN.***
+A CONSOLIDATION round.
+
+### R192.0 Verdicts
+
+```text
+   ITEM a  THE UFD THRESHOLD IS DATED, PRIMARY, AND THE DISTANCE IS ENORMOUS.  OEIS A005848
+   [CONF]   ("Cyclotomic fields with class number 1") lists 2-power conductors 4, 8, 16, 32 and 64 IS
+   [MAND]   ABSENT, so THE FIRST 2-POWER CONDUCTOR WITH h > 1 IS n = 64, v = 6 -- attributed on the
+            page to Masley-Montgomery (1976) and Washington p. 353.  THE SCAN'S OWN GAP IS CARRIED
+            UNSMOOTHED: the numeric VALUE of h(Q(zeta_64)) is UNRESOLVED, confirmed > 1 by ABSENCE FROM
+            A LIST only, with no candidate value asserted and LMFDB captcha-blocked.  SO THE CRYSTAL'S
+            COEFFICIENT RING LOSES UNIQUE FACTORIZATION AT v = 6 AND THE PRIZE SITS AT v = 20 --
+            FOURTEEN LEVELS ABOVE THE LOSS.  From v = 6 upward "irreducible" no longer implies "prime"
+            in Z[zeta_n]; Kummer's ideal theory is the classical repair for exactly these rings; and
+            every layer ring Z[zeta_{n/2^l}] with l <= v - 6 is likewise a non-UFD.  THE LOSS HAPPENS
+            INSIDE THE TOWER
+   ITEM b  THE h-MINUS RHYME IS REFUSED AT ITS PRECONDITION, AND THE REASON IS THAT "ODD" NAMES TWO
+   [KILL]   DIFFERENT INVOLUTIONS.  The tempting reading: h- is "the odd part", the crystal's odd sector
+   [PREC]   is where sporadics live, so the failure sits in the odd half of both.  BUT h+/h- SPLITS BY
+            COMPLEX CONJUGATION sigma: zeta -> zeta^{-1}, and h- is its MINUS EIGENSPACE -- "odd" in
+            the EIGENVALUE sense -- WHILE THE FOLD'S EVEN/ODD IS THE PARITY OF AN INTEGER ROW INDEX,
+            the pushforward annihilating chi_r for r odd.  THE DECISIVE CHECK: does conjugation even
+            mix the parity classes?  MEASURED AT v = 4, 6, 10 AND 20 (the prize included): the number
+            of rows r with parity(r) != parity(-r mod n) is ZERO AT EVERY LEVEL, because n is even so
+            -r has the same parity as r.  CONJUGATION ACTS *WITHIN* EACH PARITY CLASS, SO THE TWO
+            GRADINGS ARE INDEPENDENT AND THE MINUS EIGENSPACE IS NOT THE ODD SECTOR AND DOES NOT SIT
+            INSIDE IT.  A SHARED ENGLISH WORD IS NOT A SHARED DECOMPOSITION.  R174's angle-vs-label
+            discipline, and the second time this round-sequence has caught a rhyme resting on a word
+            rather than a structure
+   ITEM b2 AND WHAT SURVIVES IS WORTH KEEPING, STATED WITHOUT THE RHYME: THE REAL SUBFIELD KEEPS UFD
+   [PLACE]  WHILE THE FULL RING LOSES IT.  Weber's problem asserts h+(Q(zeta_{2^v})) = 1 for ALL v; the
+   [MAND]   scan reports it UNCONDITIONAL THROUGH v = 7 (van der Linden), with v = 8 carrying an
+            INTERNAL SOURCING TENSION the scanner flagged and did not smooth (one returned sentence
+            GRH-conditional, another flat), v = 9 conditional, and all v conjectured.  Combined with
+            item (a): h = h+ * h- with h+(zeta_64) = 1 and h(zeta_64) > 1 FORCES h-(zeta_64) > 1, so
+            THE RELATIVE PART IS WHAT FAILS FIRST.  That is a genuine asymmetry of the coefficient ring
+            UNDER CONJUGATION.  IT IS NOT THE CRYSTAL'S EVEN/ODD ASYMMETRY and neither may be cited as
+            evidence for the other.  The combination is the SCANNER'S OWN, flagged as not found as a
+            single sentence in any one source
+   ITEM c  THE CLASS-GROUP-BLINDNESS QUESTION IS REGISTERED, AND ITS ANSWER IS CONSTRAINED IN ADVANCE
+   [PLACE]  IN A WAY THAT NARROWS BOTH BRANCHES.  The question: does the class group of the layer rings
+            enter any banked structure -- is some measured quantity secretly h-sensitive -- or is the
+            model CLASS-GROUP-BLIND?  REGISTERED, NOT ANSWERED, as instructed.  BUT h IS A GLOBAL CLASS
+            INVARIANT, A SINGLE NUMBER ATTACHED TO A FIELD, WHICH IS A TOTAL IN R126's SENSE, AND R126
+            BANKS THAT TOTALS NEVER SUPPLY THE SPLIT.  SO EVEN ON THE h-SENSITIVE BRANCH, h CANNOT
+            SUPPLY THE COLLISION SPLIT and the discovery would be a structural curiosity rather than a
+            route.  THE BLINDNESS BRANCH IS THE MORE INFORMATIVE ONE and would match the totals/split
+            pattern exactly: everything banked is valuation-level and character-level, BELOW where h
+            lives
+   ITEM d  THE LOCAL-NOT-GLOBAL NAMING IS CLEAN BECAUSE EVERY WORD IS ALREADY BANKED.  W_p strictly
+   [PLACE]  containing W says there are vanishing sums AT the place p that do not come from char-0
+   [SUM]    solutions, so THE SPORADIC SECTOR IS LOCAL-NOT-GLOBAL CONTENT -- the failure shape the
+            local-global principle's obstructions measure.  R189 reached the same separation from the
+            geometry side ("the geometry produces only relations valid in EVERY characteristic, and the
+            sporadics are not universal"), so THIS IS ONE FACT WITH A SECOND VOCABULARY rather than a
+            new one.  THE ONE USEFUL CONSEQUENCE, IN A SENTENCE WHOSE EVERY WORD IS BANKED: "BOUND THE
+            LOCAL-NOT-GLOBAL CONTENT AT A COMPLETELY SPLIT PLACE OF A 2-POWER CYCLOTOMIC FIELD AT
+            KNIFE-EDGE WEIGHTS."  Admissibility n | p - 1 IS complete splitting in Q(zeta_n); the field
+            is the 2-power cyclotomic whose UFD failure item (a) dates at v = 6; the weights are the
+            knife-edge the census measures.  PLACEABLE NEXT TO THE LAM-LEUNG PEDIGREE AS THE PROBLEM'S
+            SECOND CLASSICAL ADDRESS
+   ITEM d2 AND THE COUNTING LAW IS EXPLICIT: A SECOND ADDRESS IS A SECOND ADDRESS.  It supplies no
+   [MAND]   constraint, bound or computation; it makes the problem FINDABLE BY A SECOND COMMUNITY,
+            which is worth something and is worth exactly ZERO BITS.  R191's Sha kinship is GROUNDED by
+            this vocabulary and remains NAMING ONLY for the same reason
+   FENCE   VERBATIM.  NO CLAIM THAT SPORADICS "ARE" FAILURES OF UNIQUE FACTORIZATION -- the shapes
+   [MAND]   rhyme (both invisible to naive element-level reasoning) but the objects differ, and the one
+            proposed bridge between them FAILED AT ITS PRECONDITION in item (b).  THE SCAN'S OWN GAPS
+            AND TENSIONS ARE CARRIED UNSMOOTHED AT EVERY CITATION: h(Q(zeta_64))'s VALUE is UNRESOLVED
+            (h > 1 is known by absence from a list), Weber's v = 8 status is INTERNALLY CONTRADICTORY
+            in the returned sources, v = 9 is GRH-conditional, and the h = h+ * h- combination is the
+            SCANNER'S OWN synthesis rather than a sourced sentence.  h- IS NOT "THE ODD PART" IN THE
+            CRYSTAL'S SENSE and the two gradings are independent -- measured, not argued.  THE
+            CLASS-GROUP QUESTION IS REGISTERED, NOT ANSWERED, and the constraint stated on it (h is a
+            total) is a limit on what either answer could buy, not an answer.  THE SECOND ADDRESS IS A
+            NAMING AT ZERO BITS and may not be cited as progress.  Dictionary throughout; A0 untouched.
+            THE COUNTING LAW: a dated threshold, a refused rhyme, a registered question and a second
+            address supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The scan dates the crystal's own ring failure exactly: OEIS A005848
+lists 2-power conductors `4, 8, 16, 32` with **64 absent**, so unique factorization fails at `v = 6` and
+the prize sits **fourteen levels above the loss** — from there upward "irreducible" no longer implies
+"prime" in `ℤ[ζ_n]`, and every layer ring down to `v = 6` is likewise a non-UFD, which is a real and
+previously undated structural fact about the tower's interior. The rhyme the scan's own combination
+invites — `h⁻` fails first, the odd sector is where sporadics live — is **refused at its precondition**,
+because `h⁺/h⁻` splits by *complex conjugation* (a −1 eigenspace) while the fold splits by *row parity*,
+and conjugation **preserves row parity at every level including the prize** (zero mixing rows at
+`v = 4, 6, 10, 20`), so the minus eigenspace neither equals the odd sector nor sits inside it — a shared
+English word is not a shared decomposition. What survives is stated without the rhyme and is worth
+keeping — the **real subfield keeps unique factorization while the full ring loses it**, a genuine
+conjugation asymmetry of the coefficient ring, carried with every one of the scanner's flagged gaps
+intact — and the class-group question is registered with its answer pre-constrained: `h` is a **total**, so
+by R126 even the h-sensitive branch could not supply the collision split, which makes the *blindness*
+branch the informative one and would place the whole class-group apparatus exactly where the totals/split
+pattern predicts.
+
+---
