@@ -40530,3 +40530,120 @@ threshold and "ionization at the knife edge" cannot be written as a clean onset 
 `#139` names one object four times and advances it not at all.
 
 ---
+
+## R197 (Dirac/spinors, the incompleteness question, the mod-8 triangle) — **"spinorial" is a corpus coinage with no external pedigree**: the 1996 paper contains no "spinor" and (the scan's own words) *no "antipodal" language* either, and "symplectic spinor" is Kostant's real/archimedean term that the finite Weil literature never uses — so the provenance check settles the item one level earlier than mechanism-vs-vocabulary. **The mod-8 triangle is not a triangle**: the corpus-internal null is `28/631 = 4.4%` of claims already carrying a mod-8, and the corpus has already banked that *"both mod-8 facts are instances of ONE theorem"* — two vertices are one theorem applied to two forms, and the evaluations **disagree**. And incompleteness gets no purchase: the instance is **decidable by exhaustion**, so the wall is **computational, not logical** (2026-08-04)
+
+*Adjudicates `notes/dirac_spinors_incompleteness.md`, with `notes/vanishing_sums_scan.md` and
+`notes/cs_anomaly_and_spinor_attribution.md` as provenance inputs. Verification in
+`experiments/r197_dirac_spinors_incompleteness.py`, transcript
+`experiments/r197_dirac_spinors_incompleteness_out.txt`; **7 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: dictionary layer throughout; the spinor placement is VOCABULARY and R62's
+"acting elsewhere" is binding; the mod-8 verdict is COINCIDENCE priced at the corpus's own base rate; the
+family's independence status is CONCEIVABLE-BUT-UNINDICATED, which is neither a claim of independence nor
+of provability; nothing feeds BIT-GAIN.***
+
+### R197.0 Verdicts
+
+```text
+   ITEM a  THE NAMING CHECK IS SETTLED ONE LEVEL EARLIER THAN POSED -- BY PROVENANCE, NOT BY
+   [CORR]   MECHANISM-VS-VOCABULARY.  The corpus calls its 13-row result the "SPINORIAL divisibility
+   [PREC]   lemma" and R159 banks that the lemma has a 1996 pedigree (arXiv:math/9605216).  SO THE
+            QUESTION IS WHETHER "SPINORIAL" COMES FROM THAT PAPER.  CHECKED AGAINST THE SCANNED PRIMARY
+            MATERIAL: "spinor" does NOT occur anywhere in the 9605216 scan note, whose verbatim
+            theorems are about WEIGHT SETS W(m) and W_p(m); and the scan records in its own words that
+            there is "no 'antipodal' language (CONFIRMED ABSENT)" and NO DEDICATED 2-POWER THEOREM AT
+            ALL.  "SPINORIAL" IS NOT IN THE SOURCE
+   ITEM a2 AND THE SECOND SPINOR WORD HAS THE SAME PROBLEM, WITH A SCAN ALREADY ON FILE.  Task #116
+   [SCAN]   resolved "symplectic spinor": the term is KOSTANT's (Symposia Mathematica XIV, 1974), whose
+            standard usage is the Segal-Shale-Weil metaplectic representation of Mp(2n,R) -- AN
+            EXCLUSIVELY REAL/ARCHIMEDEAN CONSTRUCTION -- and the FINITE Weil-representation literature
+            NEVER USES THE PHRASE.  So the finite-case usage is the corpus's OWN EXTENSION of a real
+            term
+   ITEM a3 THE VERDICT: "SPINORIAL" IS A CORPUS COINAGE WITH NO EXTERNAL PEDIGREE AND MUST NOT BE READ
+   [MAND]   AS INHERITED.  That is stronger and cheaper than the mechanism-vs-vocabulary question,
+            because it disposes of the item WITHOUT needing the spin placement to succeed or fail: A
+            NAME COINED INTERNALLY CANNOT LEND THE LEMMA A CLASSICAL ANCESTRY IT DOES NOT HAVE.  THE
+            LEMMA'S REAL PEDIGREE IS THE 1996 WEIGHT-SET WORK, WHICH IS GENUINE AND UNAFFECTED -- what
+            is refused is the suggestion that the SPINOR word travels with it.  R192's rule applies one
+            level down: a shared word is not a shared decomposition, AND HERE THE WORD IS NOT EVEN
+            SHARED -- IT WAS COINED HERE AND RISKED BEING READ AS BORROWED
+   ITEM b  THE ODD-SECTOR-AS-SPINOR PLACEMENT IS A STITCH, NOT A MINT, AND R62 SUPPLIES ITS BINDING
+   [STITCH] CONSTRAINT.  Both antecedents are banked and were consulted first: R123 banks that HALF-SPIN
+   [MAND]   IS PRESENT AND THE COMPUTATION IS EXACT, and R62 banks that the model HAS THE SPIN GROUP
+            BUT IT ACTS ELSEWHERE.  The deck-odd = sigma-odd = antiperiodic identification is the
+            parity grading the corpus already carries (R155/R156's partition), so the placement adds a
+            NAME to a banked partition.  AND "ACTING ELSEWHERE" IS BINDING: the spin group's action is
+            not on configurations, so the odd sector may be CALLED the spinor sector as vocabulary and
+            NO DYNAMICAL CONSEQUENCE FOLLOWS.  DICTIONARY, ZERO BITS
+   ITEM c  THE MOD-8 NULL IS CORPUS-INTERNAL AND EMPHATIC.  Built as instructed -- not how many mod-8
+   [MEAS]   structures exist in mathematics, but HOW MANY THE CORPUS ALREADY CONTAINS: 28 of 631 claims
+            mention a mod-8 structure, A BASE RATE OF 4.4%, roughly one claim in twenty-two.  A THIRD
+            MOD-8 STRUCTURE IN SUCH A CORPUS IS NOT A PEDIGREE; IT IS THE EXPECTED CASE
+   ITEM c2 AND THE CORPUS HAS ALREADY ADJUDICATED THE RELATION BETWEEN ITS OWN MOD-8 FACTS, WHICH
+   [CORR]   SETTLES THE FIGURE'S SHAPE.  CRYSTAL.OWNS.MILGRAM.BUT.SITS.AT.THE.WRONG.RESIDUE banks
+            verbatim: "Both mod-8 facts are instances of ONE theorem (Milgram's signature formula: the
+            Gauss sum of a finite quadratic form is sqrt(|A|) times e^(2 pi i sigma/8)), applied to
+            DIFFERENT forms, and the evaluations DISAGREE."  The task-#116 scan confirms the same from
+            the other side, recording that the Gauss-Milgram anyon formula is "mathematically THE SAME
+            Gauss sum as Milgram's sigma mod 8", converting "BY THE THEOREM ITSELF -- not by analogy".
+            SO TWO OF THE THREE VERTICES ARE ONE THEOREM SEEN TWICE.  THE TRIANGLE IS AN EDGE PLUS A
+            POINT
+   ITEM c3 AND THE BANKED ROW ADDS THE SHARPEST PART, WHICH THE TRIANGLE FRAMING OBSCURES: THE TWO
+   [MAND]   EVALUATIONS DISAGREE.  Our form has sigma = 1 while anomaly cancellation requires
+            sigma = 0 mod 8, and sigma is ODD AT EVERY ONE OF 128 MEASURED CELLS -- so the crystal OWNS
+            the theorem and is STRUCTURALLY EXCLUDED from its distinguished class.  A DISAGREEMENT IS
+            NOT A RHYME, and a framing that presents three mod-8 facts as mutually corroborating hides
+            the one relation between them that has content
+   ITEM d  INCOMPLETENESS GETS NO PURCHASE ON THE INSTANCE, AND THAT IS THE WHOLE ANSWER FOR IT.  At
+   [PREC]   fixed (n,t,q,p) the question "does a sporadic pair exist?" ranges over a FINITE set --
+   [MAND]   C(n,t) configurations, each with a finite syndrome -- SO IT IS DECIDABLE BY EXHAUSTION, and
+            a decidable question offers nothing for a Goedel sentence to be about.  What makes it hard
+            is that exhaustion is INFEASIBLE, and R92 banks the precise form: DECIDABLE BUT TOWER.  THE
+            WALL IS COMPUTATIONAL, NOT LOGICAL, and conflating the two is the error this item exists to
+            prevent
+   ITEM d2 THE FAMILY IS A DIFFERENT OBJECT AND ITS STATUS IS CONCEIVABLE-BUT-UNINDICATED.  Quantified
+   [MAND]   over all admissible (n,p) at knife-edge weights, harith is a Pi_1-shaped arithmetic
+            statement, and Pi_1 statements CAN be independent of a given axiom system.  BUT NOTHING IN
+            THE RECORD INDICATES IT: no independence phenomenon has been observed, no proof attempt has
+            stalled in a way that suggests one, and the three walls are all COMPUTATIONAL/METHOD-CLASS
+            obstructions rather than logical ones.  CONCEIVABLE, UNINDICATED, AND RECORDED AS SUCH --
+            WHICH IS NEITHER A CLAIM OF INDEPENDENCE NOR A CLAIM OF PROVABILITY.  AND R109's SEPARATOR
+            GOVERNS THE PHRASING: MANY-FACED IS NOT LOGICALLY STRONGER, so no round may argue from the
+            number of a statement's classical costumes to the difficulty of its proof
+   FENCE   VERBATIM.  DICTIONARY LAYER THROUGHOUT AND ZERO BITS.  "SPINORIAL" IS A CORPUS COINAGE: it
+   [MAND]   carries NO external pedigree, must never be cited as inherited vocabulary, and the 1996
+            paper's genuine weight-set pedigree is UNAFFECTED by this refusal -- what is refused is the
+            spinor word travelling with it.  "SYMPLECTIC SPINOR" IS KOSTANT'S REAL/ARCHIMEDEAN TERM and
+            our finite usage is an EXTENSION, flagged at every use.  THE SPIN PLACEMENT IS VOCABULARY
+            AND R62's "ACTING ELSEWHERE" IS BINDING -- no dynamical consequence follows from calling
+            the odd sector the spinor sector.  THE MOD-8 VERDICT IS COINCIDENCE, PRICED AT THE CORPUS'S
+            OWN 4.4% BASE RATE, and the two banked mod-8 facts are ONE THEOREM applied to two forms
+            whose evaluations DISAGREE -- no round may present them as mutually corroborating.  THE
+            INSTANCE IS DECIDABLE AND THE WALL IS COMPUTATIONAL, NOT LOGICAL.  THE FAMILY'S
+            INDEPENDENCE IS CONCEIVABLE-BUT-UNINDICATED and may not be quoted as either a claim of
+            independence or a claim of provability.  R109's SEPARATOR GOVERNS: many-faced is not
+            logically stronger.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a coinage
+            identified, a stitch, a coincidence priced at base rate and a decidability observation
+            supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The naming question was posed as mechanism-versus-vocabulary and is
+settled one level earlier, by **provenance**: the 1996 paper contains no "spinor" at all — its verbatim
+theorems are about weight sets — and the scan records in its own words that there is *no "antipodal"
+language* and no dedicated 2-power theorem either, while "symplectic spinor" turns out to be Kostant's
+**real/archimedean** term that the finite Weil literature never uses, so **"spinorial" is a corpus coinage
+with no external pedigree** and cannot lend the lemma an ancestry it does not have (the lemma's genuine
+1996 weight-set pedigree is untouched — what is refused is the spinor word travelling with it). The mod-8
+triangle dissolves twice over: the corpus-internal null is **4.4%** of claims already carrying a mod-8, so
+a third is the expected case rather than a pedigree, and the corpus has already banked that *"both mod-8
+facts are instances of ONE theorem"* applied to different forms — **two vertices are one theorem seen
+twice, and the figure is an edge plus a point** — with the banked row adding the part the triangle framing
+hides, that the two evaluations **disagree** (`σ = 1` against the `σ = 0` anomaly cancellation requires,
+odd at every one of 128 cells), so the crystal owns Milgram's theorem and is *structurally excluded* from
+its distinguished class. And incompleteness gets no purchase on the instance, which is **decidable by
+exhaustion** — the wall is computational, not logical (R92: decidable but TOWER) — while the family's
+`Π₁` independence stays **conceivable-but-unindicated**, which is neither a claim of independence nor of
+provability.
+
+---
