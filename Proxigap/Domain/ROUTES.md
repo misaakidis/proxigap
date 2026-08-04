@@ -40990,3 +40990,115 @@ shapes and a shape is not an agreement**; reading the theorem as support for the
 the error that law exists to prevent.
 
 ---
+
+## R201 (the one-precondition family, and the price) — **largely a consolidation, said plainly**: R49 already banked the measurement problem as *not statable in the model*, on an **evolution-count** ground, while R198/R199 reached the same disposition on an **algebra** ground — two independent reasons, so the disposition is **over-determined**. Bell, Kochen–Specker, GHZ and Hardy all fail at the *same* missing precondition and bank as **one dissolution in four costumes**. The price is stated two-sided and unsoftened: **nature violates Bell and the crystal cannot**, but no rendering map makes the two commensurable — so it is **not a live refutation now** and **the sharpest falsifier in the quantum sector the moment a map exists**. And my own flagged new-debt-category claim was tested and **fails as stated**: the layer already held a bilinear debt (2026-08-04)
+
+*Adjudicates `notes/bell_and_paradoxes.md`. Verification in `experiments/r201_bell_family_and_price.py`,
+transcript `experiments/r201_bell_family_and_price_out.txt`; **7 cites checked mechanically, ALL
+PRESENT**. **Fences verbatim: R49's fence is adopted whole — these are STATEMENTS MADE TRUE BY STRUCTURE,
+NOT PARADOXES RESOLVED; the family is ONE dissolution and counting four would be the restatement-family
+error; the price is OWED, neither paid nor forgiven; nothing feeds BIT-GAIN.***
+
+### R201.0 Verdicts
+
+```text
+   ITEM a  THE CONSULT, AND THE ANSWER IS SAID PLAINLY AS THE BRIEF ASKS: THIS ROUND IS LARGELY A
+   [STITCH] CONSOLIDATION OF R49 PLUS THE NEW COMMUTATIVITY SPINE.
+   [MAND]   OPEN.PROBLEMS.SURVEY.REVISED.THREE.CATEGORIES already banks the measurement problem as moved
+            "DISSOLVED -> NOT STATABLE IN THE MODEL", with its reason verbatim: "a paradox needs two
+            conflicting evolutions and this model has one, which is a property of our definition rather
+            than a resolution of anyone's conflict"
+   ITEM a2 AND THE TWO GROUNDS ARE INDEPENDENT, WHICH IS WORTH RECORDING RATHER THAN COLLAPSING.  R49's
+   [PREC]   ground is an EVOLUTION COUNT -- one evolution, so no conflict to resolve.  R198/R199's
+            ground is an ALGEBRA FACT -- the observable algebra is commutative, measured at zero, so
+            every observable has a definite value and nothing selects.  NEITHER IMPLIES THE OTHER: a
+            model could have one evolution and a noncommutative algebra, or two evolutions and a
+            commutative one.  THE DISPOSITION IS OVER-DETERMINED WITH TWO INDEPENDENT BANKED GROUNDS,
+            AND THAT IS STRONGER THAN EITHER ALONE
+   ITEM a3 AND R49's FENCE IS THE ONE THIS ROUND MOST NEEDS, ADOPTED VERBATIM: the row "belongs with
+   [MAND]   'quasicrystals are impossible': STATEMENTS MADE TRUE BY STRUCTURE, NOT PARADOXES RESOLVED."
+            SO THE WHOLE FAMILY BELOW IS A FAMILY OF NON-STATEMENTS, NOT OF SOLUTIONS, and no round may
+            present the crystal as having RESOLVED anything
+   ITEM b  THE ONE-PRECONDITION FAMILY: ONE DISSOLUTION IN FOUR COSTUMES, AND THE COUNTING LAW IS
+   [SUM]    EXPLICIT.  BELL needs incompatible settings, i.e. a NONCOMMUTATIVE algebra, and with a joint
+   [MAND]   distribution every inequality is satisfied.  KOCHEN-SPECKER needs CONTEXTUALITY -- a value
+            depending on which commuting set it is measured with -- and IN A COMMUTATIVE ALGEBRA THERE
+            IS ONLY ONE CONTEXT, so there is nothing for a value to depend on.  GHZ needs a
+            deterministic contradiction among incompatible observables, and with all observables
+            simultaneously definite there is no contradiction to derive.  HARDY needs a
+            nonzero-probability event forbidden by a local-realist model, and a commutative algebra IS
+            such a model.  FOUR COSTUMES, ONE PRECONDITION, ONE DISSOLUTION -- banked as ONE ROW and
+            coordinated with R198, WHICH OWNS THE BELL ROW AND ITS MEASUREMENT while this row owns the
+            FAMILY and cites rather than re-derives.  Counting the four separately would be the
+            restatement-family error R176 catalogued and R195 caught in the chronology item
+   ITEM c  THE PRICE -- THE ROUND'S REAL CONTENT, STATED TWO-SIDED WITH NOTHING SOFTENED IN EITHER
+   [MAND]   DIRECTION.  THE HARD HALF FIRST: NATURE VIOLATES BELL INEQUALITIES AND THE CRYSTAL CANNOT.
+            That is not a gap in the model's development but a STRUCTURAL IMPOSSIBILITY -- R198 measured
+            the commutativity and a commutative algebra satisfies every Bell inequality identically --
+            and IF THE CRYSTAL IS OFFERED AS A MODEL OF NATURE THIS IS THE SHARPEST DISAGREEMENT IN THE
+            QUANTUM SECTOR, sharper than any unexplained value because it is A PROHIBITION
+   ITEM c2 AND THE SECOND HALF IS A PRECONDITION, NOT A SOFTENING, WHICH R199's ROW TWO ALREADY SETTLED
+   [PREC]   IN GENERAL FORM.  A Bell violation is a statement about correlations between OUTCOMES OF
+            LABORATORY MEASUREMENTS ON SPATIALLY SEPARATED SYSTEMS; the crystal's observables are
+            FUNCTIONS ON CONFIGURATIONS; and NO RENDERING MAP SENDS ONE TO THE OTHER -- R165a banks the
+            missing map, R188 makes it a law.  SO THE DISAGREEMENT IS NOT COMMENSURABLE TODAY: IT
+            CANNOT BE SCORED, BECAUSE THE TWO SIDES ARE NOT STATEMENTS ABOUT ONE OBJECT
+   ITEM c3 THE DISPOSITION, REGISTERED IN BOTH TENSES.  NOW: NOT A LIVE REFUTATION, because the
+   [MAND]   comparison cannot be made, and registering it as one would claim exactly the
+            commensurability R188's law denies.  WHEN A MAP EXISTS: THE SHARPEST FALSIFIER IN THE
+            QUANTUM SECTOR, firing immediately with no fitting, no parameter and no regime -- a single
+            confirmed violation by an observable the map covers would kill the crystal-as-nature
+            reading outright.  THAT IS THE PRICE: IT IS NOT PAID AND IT IS NOT FORGIVEN, IT IS OWED,
+            AND THE MAP IS WHAT WOULD PRESENT THE BILL
+   ITEM d  THE NEW-DEBT-CATEGORY CLAIM WAS MINE, IT WAS TESTED AS THE COORDINATOR ASKED, AND IT FAILS
+   [CORR]   AS STATED.  I flagged that routing noncommutativity to the layer would open a NEW DEBT
+   [MAND]   CATEGORY because "noncommutativity is BILINEAR, not nonlinear", so R175's one-debt
+            consolidation would need AMENDING rather than extending.  THE BILINEARITY HALF IS CORRECT:
+            a commutator [A,B] = AB - BA is bilinear, and R175's listed debts -- oscillation baselines,
+            the -5/3 exponent, strong-force flesh, GW propagation, activations -- are NONLINEAR.  BUT
+            THE LAYER ALREADY CONTAINS A BILINEAR DEBT, WHICH MY FRAMING MISSED: R168d banks the
+            interaction energy as the INTERFERENCE TERM, H(A u B) - H(A) - H(B) = sum_r 2 Re(p_r(A)
+            conj(p_r(B))), WHICH IS BILINEAR IN THE TWO CONFIGURATIONS' SPECTRA -- VERIFIED HERE TO
+            MACHINE PRECISION (max bilinearity defect 7.1e-14 at (8,3) and 2.3e-13 at (16,4) over 200
+            random integer trials each)
+   ITEM d2 SO THE CORRECTED FINDING IS SMALLER AND OLDER THAN I CLAIMED: NONCOMMUTATIVITY WOULD NOT
+   [CORR]   OPEN A NEW DEBT CATEGORY -- IT WOULD JOIN AN IMPRECISION THAT WAS ALREADY THERE.  R175's
+            "every debt is a nonlinearity" IS ALREADY INEXACT, because R168d's interaction energy is
+            bilinear and sits in the same layer.  The amendment owed is therefore NOT "add a category
+            for noncommutativity" but "the consolidation's word NONLINEARITY was always doing duty for
+            SOMETHING-BEYOND-THE-FREE-OBJECT, and the layer has held a bilinear member since R168d".
+            MY FRAMING WAS TOO GLIB AND THE TEST IS WHAT CAUGHT IT
+   FENCE   VERBATIM.  R49's FENCE IS ADOPTED WHOLE: these are STATEMENTS MADE TRUE BY STRUCTURE, NOT
+   [MAND]   PARADOXES RESOLVED, and no round may present the crystal as having resolved Bell, KS, GHZ,
+            Hardy or the measurement problem.  THE FAMILY IS ONE DISSOLUTION IN FOUR COSTUMES and
+            counting them separately is forbidden; R198 owns the Bell row and this row owns the family.
+            THE PRICE IS OWED, NEITHER PAID NOR FORGIVEN: "not a live refutation" is a statement about
+            COMMENSURABILITY and NOT a defence, and no round may cite it as though the disagreement had
+            been answered.  THE RENDERING-MAP LAW IS BINDING and R199's row-two split governs the
+            form: a shape is not an agreement, and a prohibition is not a refutation until a map makes
+            it one.  THE NEW-DEBT-CATEGORY CLAIM IS WITHDRAWN AS STATED and replaced by the older and
+            smaller correction to R175's wording.  THE LAYER REMAINS UNOPENED (R169) with L0 and L5
+            untested.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a consolidation, one
+            dissolution and an owed price supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round is **largely a consolidation and says so**: R49 already
+banked the measurement problem as *not statable in the model* — on an **evolution-count** ground ("a
+paradox needs two conflicting evolutions and this model has one") — while R198/R199 reached the same
+disposition on an **algebra** ground, and since neither implies the other the disposition is
+**over-determined by two independent banked reasons**, with R49's fence adopted whole: these are
+*statements made true by structure, not paradoxes resolved*. Bell, Kochen–Specker, GHZ and Hardy then
+collapse into **one dissolution in four costumes** — each needs incompatible settings, contextuality, a
+contradiction among incompatible observables, or a locally-forbidden event, and a commutative algebra
+denies all four at the same single precondition — so counting them separately would be the
+restatement-family error caught twice already this window. And the price is stated in both tenses without
+softening: **nature violates Bell and the crystal cannot**, which is a *prohibition* rather than an
+unexplained value and therefore the sharpest disagreement in the quantum sector — but the two sides are
+not statements about one object, so it is **not a live refutation now** and becomes **the sharpest
+falsifier available the moment a rendering map exists**, firing with no fitting and no free parameter;
+meanwhile my own flagged claim that noncommutativity would open a *new* debt category was tested and
+**fails as stated**, because R168d's interaction energy is bilinear to machine precision and the layer has
+therefore held a bilinear member since long before noncommutativity was proposed.
+
+---
