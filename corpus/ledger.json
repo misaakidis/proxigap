@@ -11582,6 +11582,11 @@
           "to": "THE.LAYER.DECOMPOSITION.IS.THE.FLUX.DECOMPOSITION.AND.R15.3.IS.A.MULTIPLICITY.NOT.A.FLUX.QUANTIZATION",
           "kind": "bounds",
           "under": "R178 BOUNDS how R155 may be read rather than resting on it. R155 banked that layer k IS the nontrivial-flux class of the level-k ring, so the LABEL recurs at every level unchanged -- R178b3 names this \"the one thing that looks periodic and is not\", because the labelled OBJECTS have strictly decreasing cardinality n/2^k (checked independently at v = 4, 6, 10, 20, no repeats). A constant name across levels does not close time. Typed `bounds` not `needs`: R178's kill is established by its own cardinality and nilpotency checks, so it does not rest on R155's measurement."
+        },
+        {
+          "to": "COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES",
+          "kind": "needs",
+          "under": "R178 CITES R43 FOR THE v = infinity HOME AND MUST CITE IT UNDER ITS ACTUAL VERDICT: R43 REFUSED the solenoid. The inverse limit of THIS tower is Z_2 -- compact, TOTALLY DISCONNECTED -- and the solenoid is its ARCHIMEDEAN SIBLING, wrong by one functor. So \"time cannot close at finite v, with the solenoid the v = infinity home\" is admissible only as a statement about where the ARCHIMEDEAN sibling lives, never as a claim that this tower completes to a solenoid. THE NAME \"the solenoid round\" IS FORBIDDEN FOR R43 (R211 item 3). No step is added to R43 and its character-theoretic scope travels unchanged."
         }
       ]
     },
@@ -12867,6 +12872,11 @@
           "to": "WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE",
           "kind": "bounds",
           "under": "SECTION 5's TWO-TORSORS STITCH IS PRICED AGAINST THIS NULL AND COMES OUT NEGATIVE, as instructed. R134 measured 408's idoneal membership as ORDINARY under its mandatory null model, so the idoneal loop cannot be read as a coincidence worth banking. And the loop is weaker still than it appears: \"every rim step is an involution\" is EQUIVALENT TO the idoneal condition by definition (class group elementary 2-torsion), so it RESTATES the membership rather than corroborating it. Registered, priced negative, not banked."
+        },
+        {
+          "to": "COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES",
+          "kind": "needs",
+          "under": "R180's TITLE CARRIES THE CORRECTION AND THIS EDGE MAKES IT MACHINE-VISIBLE. The Tate-module contrast (T_2(G_m) rank one against T_2(E) rank two) is correct mathematics, but the brief attributed it to \"the banked solenoid round\", and R43 BANKED THE OPPOSITE -- the solenoid is the WRONG completion, the object is Z_2, and R43 is the round that REFUSED the solenoid. THE EDGE EXISTS SO THAT A CITATION CHASE LANDS ON THE REFUSAL RATHER THAN ON THE MISNAMING; it is a provenance repair in R176e's sense and adds nothing to either row."
         }
       ],
       "volatility": 1,
@@ -12992,6 +13002,11 @@
           "to": "COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES",
           "kind": "bounds",
           "under": "CORRECTION TO A CITATION OF THIS ROW FOUND INSIDE THE LEDGER. R178b4 reads \"at v = infinity the shift IS invertible on the inverse limit -- R43's banked 2-adic SOLENOID\", but this row banked \"THE SOLENOID IS THE WRONG COMPLETION ... the inverse limit of OUR tower is Z_2\", with the solenoid as \"the ARCHIMEDEAN SIBLING of our completion\". R180 caught the same inversion in a brief; this instance is in a banked row, which is why R211 corrects it explicitly. R178's MATHEMATICS IS UNAFFECTED -- the shift is invertible on the inverse limit, and that limit is Z_2 -- only the name is wrong, and no round may call R43 \"the solenoid round\"."
+        },
+        {
+          "to": "COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES",
+          "kind": "needs",
+          "under": "R211 IS WHERE THE MISNAMING WAS CAUGHT AND THE EDGE RECORDS THE CORRECTION AT ITS SOURCE. R211 item 3 found a PROVENANCE INVERSION inside a banked row -- a brief calling R43 \"the banked solenoid round\" when R43 banked \"THE SOLENOID IS THE WRONG COMPLETION\", the inverse limit of this tower being Z_2, compact and TOTALLY DISCONNECTED, with the solenoid its ARCHIMEDEAN SIBLING. THE RULING TRAVELS WITH EVERY FUTURE CITATION: the object is Z_2, R43 is the round that REFUSED the solenoid, and \"the solenoid round\" is forbidden as a name for it. Nothing is added to R43's content."
         }
       ],
       "note": "Round R211, the ergodic round, adjudicating notes/ergodic_round.md with notes/ergodic_scan.md consumed FIRST as instructed. Script experiments/r211_ergodic.py, transcript experiments/r211_ergodic_out.txt. THE LOAD-BEARING CONSULT WAS R174 AND IT DECIDED THE CENTREPIECE: R174a banks the Bernoulli conjugacy but stamps all three names OWN-KNOWLEDGE, UNSCANNED AND FENCED, and R174c banks the ln 2 identity as A TAUTOLOGY. Between them the round's proposed classification loses both its input and its content before the redundancy argument is even reached. THE THIRD PRECONDITION IS THE ONE WORTH KEEPING because it is independent of scan quality and of R174's fence: a classification theorem applied to a system with an explicit conjugacy returns its own input. That is a general methodological point and it is banked as the row's technique. A CORRECTION FOUND IN PASSING is recorded at item (e): R178b4 cites R43 as \"R43's banked 2-adic SOLENOID\" when R43 banked the solenoid as the WRONG completion. R180 caught this inversion in a BRIEF; this instance is IN THE LEDGER, which is worse and is why it is corrected explicitly rather than noted. R178's mathematics is unaffected -- only the name. FENCE, VERBATIM: ORNSTEIN IS NOT APPLIED and may not be cited as classifying anything here; the SHARPNESS CAVEAT travels with every mention (Kolmogorov systems of equal entropy need not be isomorphic), as does the scan's own gap that no concrete counterexample pair is named. KS-ENTROPY = log 2 AND THE LYAPUNOV STATEMENTS REMAIN OWN-KNOWLEDGE AND UNSOURCED -- the scan located that gap precisely and it is not smoothed. THE PLACES READING IS A NAMING and no round may present the product formula as a hyperbolic splitting. BIRKHOFF'S FINITE-v FAILURE IS A PRECONDITION FAILURE AND NOT A SCOPE STAMP; it does NOT join the R174/R175/R178 reversed-stamp family. THE TWO MEASURE-PRESERVATION STATEMENTS STAY TYPED APART. FLOWS ARE ABSENT WITH REASON and NO SUSPENSION IS RUN. Dictionary throughout; A0 untouched. THE COUNTING LAW: a refused classification, a naming and a precondition failure supply no constraint, bound or computation on harith -- BIT-GAIN 0. CODE: experiments/r211_ergodic.py.",

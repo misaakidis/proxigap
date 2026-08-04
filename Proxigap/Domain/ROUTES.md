@@ -43982,3 +43982,71 @@ exhaustiveness explicitly **not** established) and ends where it must, on the **
 strength**: the model derives a dyadic probability exactly and does not derive the Born probability.
 
 ---
+
+## R226-lite (curator hygiene) — **the first item was already banked and consult-backwards caught it: R43's solenoid verdict has been a claim since R43 (`COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES`), and the real defect was that it carried ZERO EDGES — three added.** The second item is **BLOCKED, not deferred**: the object registry has **no MCP write path**, so `syndrome` and `band` are adjudicated here and cannot be written (2026-08-04)
+
+*Discharges the two hygiene items from curator sweep 4 (`e0925c3`, view fix `3899a3b`). No experiment;
+no new measurement. **Counting law; BIT-GAIN 0.***
+
+### R226-lite.0 The two items
+
+```text
+   ITEM 1  "BANK R43's SOLENOID VERDICT AS A CLAIM" -- ALREADY DONE, SINCE R43, AND THE DUPLICATE
+   [CORR]   WAS CAUGHT BY RUNNING THE CONSULT BEFORE THE WRITE.  The row is
+            COMPLETION.IS.Z2.NOT.SOLENOID.AND.ADDS.NO.MODES, status DERIV, home anchor "The solenoid
+            is the wrong completion", carrying all three of R43's parts: the inverse limit of THIS
+            tower is Z_2 (compact, TOTALLY DISCONNECTED), the completion ADDS NO FOURIER MODES, and
+            the two ends of the tower are Pontryagin duals.  BANKING A SECOND ROW WOULD HAVE CREATED A
+            DUPLICATE, which is the failure the consult exists to prevent
+   ITEM 1b  BUT THE ITEM WAS NOT SPURIOUS -- IT POINTED AT A REAL DEFECT, JUST NOT THE ONE IT NAMED.
+   [FIX]    THE ROW HAD ZERO EDGES.  A row with no edges is invisible to every citation chase, which
+            is almost certainly why the sweep read it as unbanked.  THREE `needs` EDGES ADDED, all
+            pointing INTO it: from R178's genus-one row (which cites R43 for the v = infinity home),
+            from R180's isogeny row (whose brief called R43 "the banked solenoid round"), and from
+            R211's row (which CAUGHT that misnaming as a provenance inversion).  EACH EDGE CARRIES THE
+            RULING VERBATIM: the object is Z_2, R43 is the round that REFUSED the solenoid, the
+            solenoid is its ARCHIMEDEAN SIBLING, and "the solenoid round" IS FORBIDDEN as a name for
+            R43.  A CITATION CHASE NOW LANDS ON THE REFUSAL INSTEAD OF ON THE MISNAMING
+   ITEM 2  "REGISTER THE SYNDROME OBJECT" -- BLOCKED AT THE WRITE PATH, AND THE BLOCK IS REPORTED
+   [BLOCK]  RATHER THAN WORKED AROUND.  The objects registry lives in corpus/ledger.json, but the MCP
+   [MAND]   server exposes NO tool that writes it: the fourteen tools read objects (object_forms) and
+            write only claims and edges.  THE STANDING RULE IS THAT LEDGER EDITS GO ONLY THROUGH THE
+            CORPUS TOOLS, so hand-editing the registry is REFUSED.  This is the same class of
+            limitation as the emp_flag gap (ticket #263) and is recorded the same way -- NAMED, NOT
+            ROUTED AROUND
+   ITEM 2b  THE ADJUDICATION IS DELIVERED ANYWAY, SO THAT THE WRITE IS MECHANICAL WHEN A PATH EXISTS.
+   [NAME]   `syndrome` (31 claims): REGISTER.  It is the corpus's central observable and is already
+            presupposed by a registered object -- h_max's gloss reads "maximum fibre size of THE
+            SYNDROME MAP", so the registry already depends on a key it does not contain.  PROPOSED
+            GLOSS: the evaluation of a configuration on the probe rows 1..q; the map whose fibres
+            h_max counts and whose collisions the block/sporadic classifier types
+   ITEM 2c  AND THE OVERLOAD IS JUDGED HONESTLY RATHER THAN INFLATED INTO A COLLISION.  "Syndrome" is
+   [NAME]   used for BOTH the map and its value.  THAT IS AN ORDINARY APPLICATION OVERLOAD AND NOT A
+            `condensate`-CLASS COLLISION: the map and the value are linked by evaluation, not two
+            unrelated objects sharing a name, so it belongs in the gloss and NOT in the collisions
+            list.  Inflating it would have cost the collisions list its meaning
+   ITEM 2d  `band` (5 claims): REGISTER, AND THE REASON IS A TYPE DISTINCTION THAT IS ABOUT TO CARRY
+   [NAME]   LOAD.  THE BAND IS THE ROW SET -- the window of probe rows 1..q -- WHILE THE SYNDROME IS
+            THE VALUE ON IT.  Different types, and the distinction is live: R225 just used the band
+            window's ODD HALF (q/2 = 2048 rows at the prize, R177a's count) to type spectral darkness
+            apart from band-darkness, and a receiver round would lean on the window directly.  FIVE
+            CLAIMS IS THIN AND IS SAID TO BE; the case for registering rests on the type risk, not on
+            the count
+   FENCE   VERBATIM.  NO NEW CLAIM IS BANKED THIS ROUND AND NO MEASUREMENT IS MADE.  THE SOLENOID
+   [MAND]  ITEM WAS A DUPLICATE and the fix was three edges, not a row.  THE REGISTRY ITEM IS BLOCKED
+           AT THE WRITE PATH, NOT DEFERRED BY CHOICE -- the registry was NOT hand-edited, and the two
+           proposed glosses are ADJUDICATIONS AWAITING A WRITE PATH, carrying no authority until
+           written.  THE OVERLOAD IS NOT A COLLISION.  Dictionary throughout; A0 untouched.
+           THE COUNTING LAW: hygiene supplies no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in one sentence.** Both hygiene items came back different from how they were specced —
+the first was **already banked** and its real defect was an **edgeless row** (fixed with three edges
+that carry the never-call-it-the-solenoid-round ruling verbatim), and the second is **blocked at the
+write path** rather than merely undone, since the object registry has no MCP mutator and the
+edit-only-through-the-tools rule forbids reaching around it — so the two glosses are adjudicated and
+parked, with `syndrome` registrable on the strength of `h_max` already depending on it and `band`
+registrable on a type distinction (row set versus value) that R225 has just put under load.
+
+---
