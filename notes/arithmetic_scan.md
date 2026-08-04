@@ -120,3 +120,65 @@ absent from the page's proof discussion; neither "density of
 p≡1 mod 2^k" nor Linnik's theorem turned up anywhere across the
 four pages in this pass, reported as not-found-in-this-pass
 rather than adjudicated as confirmed-absent.
+
+## ADDENDUM (2026-08-04, refetch): the three GAP-PENDING sections
+## closed — full page captured, no truncation
+
+Transcribed from the scanner's targeted refetch (raw curl +
+HTML-strip; 83,660 bytes of stripped text; all three sections
+read in full).
+
+### §Conductor; Primitive and induced characters — CLOSED
+- Quasiperiod: "We say that a character χ of modulus q has a
+  quasiperiod of d if χ(m)=χ(n) for all m,n coprime to q
+  satisfying m≡n mod d."
+- Conductor: "The smallest positive integer for which χ is
+  quasiperiodic is the conductor of χ."
+- Primitive/imprimitive: "If the modulus and conductor are equal
+  the character is primitive, otherwise imprimitive. An
+  imprimitive character is induced by the character for the
+  smallest modulus: χ_{16,9} is induced from χ_{8,5} and
+  χ_{16,15} and χ_{8,7} are induced from χ_{4,3}." (Worked
+  conductors: χ_{16,3} → 16, χ_{16,9} → 8, χ_{16,15}/χ_{8,7} → 4.)
+
+### §Real characters — CLOSED, with one CORRECTION
+- Classification: "χ(a) is real or quadratic if all of its
+  values are real (they must be 0, ±1); otherwise it is complex
+  or imaginary."
+- Criterion: "χ is real if and only if χ² = χ₀; χ_{m,k} is real
+  if and only if k² ≡ 1 (mod m); in particular, χ_{m,−1} is real
+  and non-principal."
+- Symbol connection: "Real characters are Kronecker symbols; for
+  example, the principal character can be written
+  χ_{m,1} = (m²/•)."
+- CORRECTION to the prior report: the connection is to the
+  KRONECKER symbol; "Jacobi symbol" is CONFIRMED ABSENT from the
+  page in this role ("Jacobi" appears only in the separate
+  Jacobi-sum section, a different object).
+- Fundamental-discriminant note: "If the modulus is the absolute
+  value of a fundamental discriminant there is a real primitive
+  character (there are two if the modulus is a multiple of 8);
+  otherwise if there are any primitive characters they are
+  imaginary."
+
+### §L-functions — CLOSED
+- Definition: "The Dirichlet L-series for a character χ is
+  L(s,χ) = ∑_{n=1}^∞ χ(n)/n^s."
+- Convergence/continuation verbatim captured (absolute for
+  ℜ(s)>1; non-principal: conditional for ℜ(s)>0 and entire;
+  principal: meromorphic with simple pole at s=1); attribution
+  to Dirichlet 1837. The page states no further "role" beyond
+  the analytic facts (density-theorem link left to the
+  cross-referenced main article).
+
+### BONUS — the page's own Gauss-sum section
+"The Gauss sum of a Dirichlet character modulo N is
+G(χ) = ∑_{a=1}^N χ(a)e^{2πia/N}. It appears in the functional
+equation of the Dirichlet L-function." Supplements the earlier
+batch: Gauss sums appear on this page in the FUNCTIONAL-EQUATION
+context (not the QR sign context); the sign subtlety remains
+unaddressed here too — the same encyclopedia gap as before.
+
+Status: all three GAP-PENDING items CLOSED; one correction
+(Kronecker, not Jacobi); one supplemental finding (functional-
+equation Gauss sums).
