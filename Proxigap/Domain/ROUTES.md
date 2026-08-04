@@ -41900,3 +41900,116 @@ norms are *smaller* (new, and unreported by the instrument) and that at equal si
 more often powers of two.
 
 ---
+
+## R208 (the Hubble sharpening and the squares conjecture) — **the sharpening is refused at R165b's own fence**, which forbids naming *which* systematic is responsible — the exact content of the proposed FOR side — with two further bars: R205's theorem does not transport to external pipelines without a rendering map, and **a negative prediction has no informative FOR side** because every rival shares the confirmation, so the switch stays **one-sided**; and the squares conjecture's **family A is its true core**, admitting **6 of 7** candidates under a type audit — the ½-exponent **rejected on R89's own category check**, and one member's name corrected from `Q` to `H` per R206 — so **"all squares" is false**: four types, one native family (2026-08-04)
+
+*Adjudicates `notes/hubble_squares_directions.md`. Verification in `experiments/r208_hubble_squares.py`,
+transcript `experiments/r208_hubble_squares_out.txt`; **5 cites checked against both banked surfaces, ALL
+PRESENT**. **R165b was consulted FIRST, as instructed, and it decided item (a). Fences verbatim: the
+rendering-map law governs every observational contact; R165b's no-observational-claim fence is quoted and
+extended to nothing; R168a's hole travels with the Born member; counting law; A0 untouched; no H₀ number
+is computed anywhere.***
+
+### R208.0 Verdicts
+
+```text
+   ITEM a  THE HUBBLE SHARPENING IS REFUSED AT ITS PRECONDITION, AND THE CONSULT DECIDED IT.  R165b's
+   [PREC]   fence reads verbatim: "NO OBSERVATIONAL-DATA CLAIM IN EITHER DIRECTION -- nothing is
+   [MAND]   asserted about the existence, size or significance of any measured discrepancy, about any
+            particular measurement, or about WHICH systematic or calibration would be responsible".
+            THE BRIEF'S PROPOSED **FOR** SIDE IS "resolution AGAINST the absolute channel (ladder
+            systematics)".  THAT IS THE FORBIDDEN SENTENCE, word for word: it names which systematic
+            would be responsible.  REFUSED, NOT WEAKENED
+   ITEM a2 AND R205's THEOREM DOES NOT TRANSPORT, WHICH IS A SECOND INDEPENDENT BAR.  The
+   [MAND]   absolutes-vs-ratios result is about THE CRYSTAL'S OWN INSTRUMENTS -- fold-invariant meters,
+            and the total R126 banks as blind.  The CMB pipeline and the distance ladder are EXTERNAL
+            pipelines, and routing a model-internal theorem onto them requires a RENDERING MAP that
+            does not exist, so R188's law DECLINES THE PLACEMENT.  The brief correctly calls the
+            channel typing a mapping HYPOTHESIS -- and a hypothesis about someone else's pipeline is
+            not a model output and cannot be registered as one
+   ITEM a3 AND THE DEEPER REASON, WHICH IS THE ROUND'S CONTRIBUTION TO THE REGISTRY: A NEGATIVE
+   [THM]    PREDICTION HAS NO INFORMATIVE FOR SIDE.  The model's entire Hubble content is a negative --
+   [MAND]   "the tension resolves WITHOUT NEW DYNAMICS", because "THERE IS NO DYNAMICS AVAILABLE TO
+            CHANGE H".  A negative has an AGAINST side by construction (new dynamics kills it) and no
+            FOR side that discriminates, BECAUSE EVERY NON-EXOTIC COSMOLOGY PREDICTS THE SAME
+            NEGATIVE.  A CONFIRMATION SHARED WITH EVERY RIVAL IS NOT EVIDENCE FOR THIS READING.  So a
+            FOR side could only be earned by naming which rival explanation wins -- which is exactly
+            what R165b forbids and what the model cannot derive.  THE SWITCH STAYS ONE-SIDED and
+            R168e's registry entry is UNCHANGED
+   ITEM a4 WHAT SURVIVES IS SMALL AND IS RECORDED AS SUCH: the absolutes-vs-ratios structure RHYMES
+   [NAME]   with a two-channel description of any measurement programme.  NAMED, NOT IDENTIFIED, AND
+            NOT REGISTERED AS A SHAPE.  R165b's staking sentence stands unchanged and unextended --
+            THE READING STAKES, OBSERVATION ADJUDICATES -- and nothing here asserts that a tension
+            exists, or its size, or its cause
+   ITEM b  THE SQUARES CONJECTURE: FAMILY A IS THE TRUE CORE AND ADMITS 6 OF 7 UNDER A TYPE AUDIT.
+   [THM]    R180's discipline applied -- classify what the "2" IS before admitting anything, and admit
+   [MEAS]   only where the 2 is AN EXPONENT ON A PAIRING of an element with its conjugate.  ADMITTED:
+            |z|^2 = z zbar (the defining type); G * Gbar (R73/R125); the intensity |deltahat|^2 (R203,
+            sigma-even by its parity grading); H(M) = sum_{r<=q}|p_r(M)|^2; Parseval, as an identity
+            OF the family rather than a new member; and the Born rule (R168a) WITH ITS HOLE CARRIED
+   ITEM b2 THE ONE REJECTION IS THE CANDIDATE THE BRIEF WAS PROUDEST OF, AND R89 ALREADY RAN THE CHECK
+   [CORR]   THAT REFUSES IT.  The 1/2-exponent in p^{q/2} is proposed as "the family's inverse --
+   [MAND]   pairing doubles, cancellation halves".  BUT R89 BANKED ITS PROVENANCE AS A COUNT: "q/2 is
+            exactly the number of odd rows", the DENSITY OF ODD INTEGERS in {1..q}, and R89's own
+            category check reads that "q/2 is a VALUATION v_P(x), an integer measuring divisibility,
+            while Re(s) = 1/2 is a CONTINUOUS PARAMETER".  ITS 2 IS A DENOMINATOR IN A COUNT, NOT AN
+            EXPONENT ON A PAIRING.  ADMITTING IT WOULD BE MEMBERSHIP BY RESEMBLANCE, WHICH THE BRIEF'S
+            OWN INSTRUCTION FORBIDS.  REJECTED
+   ITEM b3 AND ONE ADMITTED MEMBER CARRIES A NAMING CORRECTION.  The brief writes "Q = sum |p_r|^2".
+   [CORR]   THAT IS H, NOT Q.  R206 banked the three-way separation one round ago -- Q = (n/2)B is the
+   [MAND]   R140-corrected ENERGY, H = sum_{r<=q}|p_r|^2 is the LOCALIZATION MASS ("A POINT WEIGHS
+            EXACTLY q"), m_l = 2^l is the uncalibrated ladder -- with the fence that the three "must
+            be kept apart by name" and no two substituted.  The member is admitted UNDER ITS RIGHT
+            NAME
+   ITEM b4 FAMILIES B, C AND D ARE DISPOSED BY CITE, EACH TO A DIFFERENT TYPE.  B, GEOMETRIC SQUARES
+   [MAND]   (4 pi r^2, r^-2): ABSENT WITH REASON, and the 2 is a DIMENSION COUNT forced by d = 3 --
+            which is UNDERIVED, with the tree -> S^2 step a STAKE and not a theorem, and Coulomb's
+            1/r^2 routed to the RENDERING part where it is PRICED rather than derived.  C, METRIC
+            SQUARES: REFUSED, one cause -- R193/R194's stitch failed and R62 banks NO METRIC, so there
+            is no ds^2 to have a square in.  D, DYNAMICAL SQUARES: LAYER DEBTS, every one needing the
+            unopened layer with L0/L5 still untested
+   ITEM b5 THE VERDICT SENTENCE.  "ALL SQUARES" IS FALSE.  The 2s in this model are of FOUR DIFFERENT
+   [THM]    TYPES -- A PAIRING EXPONENT, A DIMENSION COUNT, A METRIC FORM AND A DYNAMICAL DEBT -- and
+   [MAND]   ONLY THE FIRST IS CRYSTAL-NATIVE WALL TO WALL.  THE INTENSITY/PAIRING FAMILY IS EXACTLY
+            RIGHT AND IT IS THE ONE THAT CONTAINS THE MODEL'S ONE PROVABLE CRITICAL MAGNITUDE.  THE
+            CONJECTURE'S ERROR IS THE ONE R180 CAUGHT IN THE ORDER-2 COSTUME FAMILY, ONE ROUND AGO AND
+            IN THE SAME SHAPE: COLLECTING BY THE NUMERAL RATHER THAN BY THE TYPE
+   ITEM c  THE DIRECTIONS DECISION IS NOTED AS PROCESS AND NOT AS A CLAIM, exactly as the brief asks.
+   [NOTE]   It records where effort will go; it asserts nothing about the crystal and nothing about
+            harith, and no future round may cite it as a result
+   FENCE   VERBATIM.  R165b's FENCE IS QUOTED AND EXTENDED TO NOTHING: no observational-data claim in
+   [MAND]   either direction, and NO ROUND MAY NAME WHICH SYSTEMATIC OR CALIBRATION WOULD RESOLVE THE
+            TENSION -- the proposed ladder-systematics FOR side is refused permanently, not pending
+            work.  THE HUBBLE SWITCH IS ONE-SIDED and R168e's entry is unchanged; the general reason
+            travels with it -- A NEGATIVE PREDICTION CANNOT ACQUIRE A FOR SIDE BY NAMING WHICH RIVAL
+            WINS.  THE CHANNEL TYPING IS A HYPOTHESIS ABOUT AN EXTERNAL PIPELINE and is not a model
+            output; R205's absolutes-vs-ratios theorem is MODEL-INTERNAL and does not transport
+            without a rendering map.  H_0's VALUE REMAINS REFUSED PERMANENTLY as a units convention.
+            FAMILY A ADMITS BY TYPE ONLY -- the 2 must be an exponent on a conjugate pairing -- and
+            THE 1/2-EXPONENT IS NOT A MEMBER, R89's category check being binding; no round may call it
+            "the family's inverse".  THE THREE QUANTITIES STAY APART BY NAME (Q, H, m_l), per R206.
+            R168a's HOLE TRAVELS with the Born member at every citation.  d = 3 IS UNDERIVED and the
+            tree -> S^2 step is a STAKE.  R62's NO-METRIC is the single cause of family C.  Dictionary
+            throughout; A0 untouched; the interaction layer remains UNOPENED.  THE COUNTING LAW: a
+            refused sharpening, a type audit and three cited dispositions supply no constraint, bound
+            or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consulting R165b first was decisive and it settled item (a) without
+a computation: the corollary's fence forbids asserting *"WHICH systematic or calibration would be
+responsible"*, and the brief's proposed FOR side — resolution against the ladder — **is that sentence**,
+so the sharpening is refused at its precondition rather than trimmed. Two further bars stand behind it,
+and the second is general enough to keep: R205's theorem is about the crystal's **own** instruments and
+cannot be routed onto external pipelines without a rendering map, and — the round's contribution to the
+registry — **a negative prediction has no informative FOR side at all**, because "no new dynamics" is a
+confirmation every non-exotic cosmology shares, so the only way to earn one would be to name the winning
+rival, which is precisely what the model cannot derive. Item (b) lands better: **family A is the
+conjecture's true core**, admitting six of seven candidates under a type audit — with the ½-exponent
+**rejected on R89's own banked category check** (its 2 is a denominator in a count of odd rows, not an
+exponent on a pairing) and one member's name corrected from `Q` to `H` per R206 — so **"all squares" is
+false**, the model's 2s being four distinct types of which only the pairing family is native, and the
+conjecture's error is exactly the one R180 caught one round ago: **collecting by the numeral rather than
+by the type**.
+
+---
