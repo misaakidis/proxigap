@@ -398,7 +398,18 @@ TOOLS = [
             "why_closed": {"type": "string"}, "scale": {"type": "string"},
             "null": {"type": "string"}, "technique": {"type": "string"},
             "payoff": {"type": "string"}, "note": {"type": "string"},
-            "volatility": {"type": "integer"}},
+            "volatility": {"type": "integer"},
+            # The handler patches whatever it is given and reverts if lint fails, so the
+            # settable set is a schema question only.  These were add_claim-only, which
+            # forced wrong-shaped repairs twice (a row filed DERIV because emp_flag could
+            # not be set after the fact; earlier, `code`).  Kept in step with add_claim:
+            "object": {"type": "string"}, "form": {"type": "string"},
+            "form_kind": {"type": "string"}, "track": {"type": "string"},
+            "cluster": {"type": "string"}, "terminal": {"type": "boolean"},
+            "code": {"type": "array", "items": {"type": "string"}},
+            "spine": {"type": "boolean"}, "rank": {"type": "integer"},
+            "emp_flag": {"type": "boolean"}, "fence": {"type": "string"},
+            "used_by": {"type": "array", "items": {"type": "string"}}},
         "required": ["id"]}, t_update_claim),
     ("remove_link", "Drop an edge. Needed after a refutation orphans its dependents.", {
         "type": "object", "properties": {
