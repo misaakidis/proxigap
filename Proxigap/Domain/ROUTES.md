@@ -39826,3 +39826,114 @@ number `2t` into a *pair* (`t` sufficient, onset cell-dependent and strictly low
 because a modulus that is not a number is exactly what an elastic analogy is apt to hide.
 
 ---
+
+## R190 (Birch–Swinnerton-Dyer and the underlying tree) — **the answer is no, and the shape of the no is the product**: the tree supplies BSD's *local* ingredients and, in the tree's own geometric world, nearly the whole theorem — so **the tree is where BSD is easy, which is why the tree cannot be where BSD is hard.** R103 had already recorded BSD as `NO CONTACT`, but that was *absence-of-mention*, not a structural kill, so this round is the placement and it enters as **SHAPE**, not as an instrument. And the totals/split reading is a **shape kinship that is explicitly not a sixth confirmation** — R126's diagnostic takes quantities on configurations as arguments and BSD's rank takes a curve over ℚ, so R181d's precedent binds: the record stays 5-for-5 (2026-08-04)
+
+*Adjudicates `notes/bsd_and_the_tree.md`. Verification in `experiments/r190_bsd_and_the_tree.py`,
+transcript `experiments/r190_bsd_and_the_tree_out.txt`; **8 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: every elliptic-curve fact is `[OK]` and UNSCANNED — the scan batch resolved isogeny
+volcanoes and Pizer but did NOT cover Tate-curve component groups or function-field BSD; the totals/split
+kinship is a SHAPE and adds nothing to the 5-for-5 record; nothing about harith gains or loses probability
+from BSD's status; no route claims; nothing feeds BIT-GAIN.***
+
+### R190.0 Verdicts
+
+```text
+   ITEM a  THE CONSULT THE BRIEF ORDERED, AND R103 DID REACH BSD.  R103 item 5 banks a 5-OF-7
+   [PREC]   MILLENNIUM DIAGNOSTIC whose BSD row reads verbatim "Birch-S-D | zero occurrences in Domain/
+   [MAND]   | NO CONTACT".  THE DISTINCTION SETS THIS ROUND'S BAR: "zero occurrences" IS
+            ABSENCE-OF-MENTION, NOT A STRUCTURAL KILL -- R103 did not argue that no contact could
+            exist, it recorded that nobody had made one.  So this round is ENTITLED to attempt the
+            placement, but MUST NOT PRESENT A CONTACT AS SURPRISING WHEN THE PRIOR ROUND SIMPLY HAD NOT
+            LOOKED.  AND THE TABLE'S OWN VERDICT CONSTRAINS THE RESULT: R103 banks "THE PATTERN IS
+            NEGATIVE AND UNIFORM: exactly ONE of the five supplies an instrument, and it is the one
+            whose content is a BARRIER.  The other four supply shape only."  A BSD CONTACT THEREFORE
+            ENTERS AS SHAPE UNLESS IT SUPPLIES AN INSTRUMENT, AND THIS ROUND SUPPLIES NONE.  THE TABLE
+            ROW UPDATES FROM "NO CONTACT" TO "SHAPE, fenced" -- appended, not rewritten
+   ITEM b  THE INGREDIENT ROUTING IS 1 OF 3 TREE-NATIVE, AND THE TWO THAT ARE NOT ARE THE TWO THE
+   [PLACE]  CONJECTURE IS ABOUT.  TREE-NATIVE: at a prime of multiplicative reduction E is a Tate curve
+   [MAND]   G_m/q_E^Z, the component group is cyclic of order v_p(q_E), and the Tamagawa number c_p
+            reads that valuation off [OK, UNSCANNED] -- so the tree supplies BSD's local factors at
+            exactly the places where the curve degenerates toward the crystal, A DEPTH READ AS A
+            COMPONENT ORDER.  THE SCAN BATCH DOES NOT COVER THIS: it resolved the isogeny-volcano
+            structure theorem ("level = valuation of the conductor f") and Pizer's Ramanujan graphs,
+            and Tate-curve component groups were not in it.  INTERIOR-GLOBAL: the rank is a
+            Mordell-Weil object over Q and the regulator an archimedean height pairing -- NEITHER LIVES
+            ON ANY ONE TREE.  ANALYTIC: the a_p are the Frobenius freedom the interior keeps and the
+            crystal FREEZES, which is R182's secrecy law seen from the other side
+   ITEM c  THE TOTALS/SPLIT READING IS A SHAPE KINSHIP, AND THE PRECONDITION TEST FIRES.  The reading
+   [CORR]   itself is right: an L-function's order of vanishing is an ANALYTIC TOTAL assembled from
+   [MAND]   counting data, a rank is a SPLIT-type object (which points, not how many local counts), and
+            R126 banks that identities and totals NEVER supply the split -- so BSD is a conjectured
+            bridge across the totals/split divide.  BUT R126's DIAGNOSTIC IS A STATEMENT ABOUT
+            QUANTITIES DEFINED ON CONFIGURATIONS, discriminating among things that take a t-subset of
+            mu_n as an argument, WHILE BSD's RANK TAKES AN ELLIPTIC CURVE OVER Q.  THE DIAGNOSTIC
+            CANNOT BE APPLIED TO BSD AT ALL; what is happening is that TWO STATEMENTS HAVE THE SAME
+            SHAPE
+   ITEM c2 SO THE RECORD MUST NOT MOVE, AND R181d SET THE PRECEDENT IN THIS EXACT SITUATION: "5-for-5
+   [MAND]   record and must not be counted as a sixth confirmation".  THE TOTALS/SPLIT DIAGNOSTIC
+            REMAINS 5-FOR-5.  BSD is a SHAPE KINSHIP and is not a test of it, because A STATEMENT THE
+            DIAGNOSTIC CANNOT TAKE AS AN ARGUMENT CANNOT CONFIRM IT.  This is the fifth instance in the
+            sequence of a placement decided by argument type rather than content (R181d pairing, R182's
+            sixteen inventions, R188's n_s, R189's Serre scope, now BSD).  NAMING, COUNTING LAW, ZERO
+            BITS
+   ITEM d  THE TWO-WORLDS PATTERN IS REAL AS A DESCRIPTION AND IS NOT EVIDENCE, AND BOTH EARLIER
+   [CORR]   INSTANCES CARRY BANKED RIDERS THE BRIEF OMITS.  INSTANCE 1, CRITICAL LINES: R89 banks "THE
+   [MAND]   WEIL PRECEDENT INVERTS ... Weil's |alpha| = sqrt(q) is the hard-won CONCLUSION of the
+            function-field RH; our analogue of it is the FREE STARTING LINE", so the geometric side
+            being solved does not hand the programme a solved problem -- it means the geometric side's
+            prize is our starting point and our difficulty is elsewhere.  INSTANCE 2, RR EXACTNESS:
+            R189 banks that g = 0's three consequences are ONE FACT WITH THREE FACES and that the genus
+            grading is A COMMON INDEX, NOT A SHARED MECHANISM, so "exact bookkeeping at g = 0" is not
+            an independent instance -- it is the same vanishing invariant again.  INSTANCE 3, BSD:
+            function-field BSD is theorem-adjacent via Tate/Artin-Tate [OK, UNSCANNED].  VERDICT: three
+            statements being easier on the geometric side than at the archimedean place is A WELL-KNOWN
+            FEATURE OF ARITHMETIC GEOMETRY, NOT A DISCOVERY OF THIS PROGRAMME, and with R89's inversion
+            attached the pattern does not even point in a helpful direction -- IT SAYS THE SIDE WE
+            RESEMBLE IS THE SIDE WHERE THE PROBLEMS ARE ALREADY SOLVED, AND THAT OUR CONTENT SITS AT
+            THE PLACE WE DO NOT RESEMBLE
+   ITEM e  THE ANSWER TO THE QUESTION ASKED, AND THE ONE SENTENCE THAT MAKES IT MORE THAN A
+   [SUM]    RESTATEMENT.  Is BSD a property arising from the underlying tree?  NO.  The tree supplies
+            BSD's LOCAL ingredients [OK, unscanned] and in the tree's own geometric world nearly the
+            whole theorem; WHAT DOES NOT ARISE FROM THE TREE IS EXACTLY THE CONJECTURE'S OPEN CONTENT,
+            the archimedean/global bridge from counting totals to a rational basis.  THE MYSTERY IS NOT
+            IN THE TREE; IT IS IN THE RENDERING.  AND THE SHARPENING: THE TREE IS WHERE BSD IS EASY,
+            WHICH IS WHY THE TREE CANNOT BE WHERE BSD IS HARD -- a structure supplying the computable
+            local factors and the solved geometric case is, by that very fact, not the structure
+            carrying the open content.  THE SAME SENTENCE IS TRUE OF harith WITH THE SIDES SWAPPED, AND
+            THAT ASYMMETRY IS WHY THE KINSHIP IS A SHAPE AND NOT A TRANSFER
+   FENCE   VERBATIM.  EVERY ELLIPTIC-CURVE FACT IS [OK] AND UNSCANNED and is flagged at every use --
+   [MAND]   Tate curves, component groups, Tamagawa numbers, function-field BSD via Tate/Artin-Tate;
+            THE SCAN BATCH DID NOT COVER ANY OF THEM (it resolved isogeny volcanoes and Pizer), and a
+            scan is REQUESTED before any of them is cited as sourced.  THE TOTALS/SPLIT KINSHIP IS A
+            SHAPE AND ADDS NOTHING TO THE 5-FOR-5 RECORD -- R181d's precedent is binding and this round
+            is NOT a sixth confirmation.  THE MILLENNIUM TABLE ROW MOVES FROM "NO CONTACT" TO "SHAPE,
+            fenced", and R103's uniform-negative pattern is untouched: no instrument is supplied here.
+            R89's WEIL INVERSION TRAVELS with any use of the two-worlds pattern, and R189's one-fact-
+            three-faces finding collapses its second instance.  NOTHING ABOUT harith GAINS OR LOSES
+            PROBABILITY FROM BSD's STATUS, in either direction, and no round may cite BSD's difficulty
+            as evidence for harith's or vice versa.  Dictionary throughout; A0 untouched.  THE COUNTING
+            LAW: a routing, a shape kinship and a description supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The consult the brief ordered found that R103 *had* reached BSD and
+recorded it as `NO CONTACT` — but on inspection that was **absence-of-mention rather than a structural
+kill**, so this round is the placement, and R103's own banked pattern (*"exactly ONE of the five supplies
+an instrument … the other four supply shape only"*) fixes what it can be: BSD enters as **shape**, and the
+diagnostic table's row moves from `NO CONTACT` to `SHAPE, fenced`. The routing is **1 of 3 tree-native** —
+the tree supplies the multiplicative-reduction local factors, where a valuation is read as a component
+order, while the rank and regulator are global Mordell–Weil and archimedean objects living on no tree, and
+the `a_p` are exactly the Frobenius freedom the crystal freezes — which answers the question asked: **the
+tree is where BSD is easy, which is why the tree cannot be where BSD is hard**, a structure supplying the
+computable local factors and the solved geometric case being by that very fact not the structure carrying
+the open content. Two things are refused along the way: the totals/split reading is a **shape kinship and
+not a sixth confirmation**, because R126's diagnostic takes configurations as arguments and BSD's rank
+takes a curve over ℚ — R181d's precedent binds and the record stays 5-for-5, the fifth placement in this
+sequence decided by argument type rather than content — and the two-worlds pattern is a **description, not
+evidence**, since its first instance carries R89's inversion (*our analogue of Weil's conclusion is the
+free starting line*) and its second collapses under R189's one-fact-three-faces finding, leaving a
+well-known feature of arithmetic geometry that points, if anywhere, at the place we do *not* resemble.
+
+---
