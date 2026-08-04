@@ -1,0 +1,101 @@
+
+==============================================================================
+A. FOUR CONSULT-BACKWARDS CATCHES -- THE BRIEF'S SEATS, RE-READ
+==============================================================================
+  CATCH 1 -- THE RED BLOCK IS **NOT** A BANKED SEAT.  The brief:
+    'RED / LAPSE -> BANKED SEAT: lapse = REMAINING BUDGET v - k
+     (R194 section 3)'.
+  R194 ITEM (6), VERBATIM:
+    'THE RENDERING-MAP LAW APPLIED, AND BOTH OBSERVATION-TOUCHING
+     PLACEMENTS DECLINED.  LAPSE <-> BUDGET: the lapse is a metric
+     component of a spacetime RENDERING and the budget is an in-model
+     quantity, with NO RENDERING MAP between them ... so the placement
+     is DECLINED AS A PHYSICAL IDENTIFICATION and kept only as the
+     in-model statement that the budget is exhausted at the boundary.'
+  -> DECLINED, NOT BANKED.  What survives is the IN-MODEL sentence
+     alone: the budget is exhausted at the boundary.
+
+  CATCH 2 -- THE SIGNATURE HAS **TWO** INDEPENDENT CAUSES, NOT ONE.
+  The brief: 'banked absent-with-reason (R194: no indefinite form,
+  "lightlike has NO REFERENT," ONE CAUSE R62)'.
+  R194 ITEM (5), VERBATIM:
+    'SO THE SIGNATURE IS NOT MERELY ABSENT -- IT IS NOT DEFINABLE, FOR
+     TWO INDEPENDENT REASONS: no canonical self-pairing, and no
+     ordering on the value group.  THAT IS SHARPER THAN R62's ABSENCE,
+     WHICH IS ABOUT THE GROUP; THIS ONE IS ABOUT THE PAIRING, AND THE
+     TWO ARE INDEPENDENT.'
+  -> NOT-DEFINABLE (stronger than absent), and the PAIRING-side cause
+     is SHARPER than R62.  'One cause R62' understates the banked row.
+
+  CATCH 3 -- THE NO-HAIR INVENTORY IS **DECLINED**, NOT KEPT.
+  The brief: 'the banked Kerr-shaped no-hair inventory (R194 section 4:
+  mass + spin, no charge)' and 'the model keeps Kerr's INVENTORY'.
+  R194 ITEM (6), VERBATIM:
+    'THE NO-HAIR INVENTORY: "mass = weight" and "spin = filtered
+     residue" place OBSERVED quantities onto in-model ones with no map
+     exhibited, so BOTH ARE DECLINED and kept as VOCABULARY; THE CHARGE
+     SLOT BEING STRUCTURALLY EMPTY SURVIVES, being an in-model
+     statement that needs no map.'
+  -> ONLY THE CHARGE-SLOT-EMPTY SURVIVES.  Mass and spin are
+     VOCABULARY.  So 'the model keeps Kerr's inventory while refusing
+     Kerr's mixing' overstates by two thirds of the inventory.
+
+  CATCH 4 -- R172 DID **NOT** RE-ATTACH GW.  The brief's blue-block
+  consistency check: 'R172 re-attached GW as RADIATED ANGULAR CONTENT
+  -- the one dynamical claim the model makes about this block lands in
+  the right block'.
+  R172's BANKED ROW IS TITLED:
+    'THE.GW.RE.ATTACHMENT.FAILS.ON.DIRECTION.THE.FOLD.HALVES.WHERE.THE
+     .WAVE.DOUBLES.SO.THE.LIABILITY.STANDS'
+  and R172's own verdict rule: 'ANY LEG FAILS => the liability stands
+  unsoftened and the failure is the result'.  What banked is the
+  SEPARATE row 'the radiation is made of angular momentum', which
+  R172's companion states 'BANKS INDEPENDENTLY OF THE FAILED
+  GRAVITATIONAL-WAVE RE-ATTACHMENT'.
+  -> THE GW LIABILITY STANDS UNSOFTENED; there is no re-attachment to
+     use as a consistency check for the blue block.
+
+==============================================================================
+B. SECTION 4's SIGNATURE-SUBSTITUTE CANDIDATE -- TYPE-CHECKED
+==============================================================================
+  THE CANDIDATE: 'the crystal's substitute for the signature is
+  CANCELLATION BETWEEN PLACES (the product formula), not between
+  DIRECTIONS (a quadratic form)'.
+
+  THE DECISIVE TEST IS SELECTION.  A signature's FUNCTION is to SELECT
+  a null cone: given a quadratic form, SOME vectors have Q(x) = 0 and
+  most do not -- the null set is special and measure-zero.  If the
+  product formula is to play that function it must likewise SELECT.
+
+  IT DOES NOT.  The product formula sum_v log|x|_v = 0 holds for EVERY
+  nonzero rational, not for a special subset.  Verified:
+
+    x = 3           sum_v log|x|_v = +0.000000000000
+    x = 6           sum_v log|x|_v = -0.000000000000
+    x = 7/5         sum_v log|x|_v = +0.000000000000
+    x = 2/3         sum_v log|x|_v = +0.000000000000
+    x = 360/49      sum_v log|x|_v = -0.000000000000
+    x = 1           sum_v log|x|_v = +0.000000000000
+
+  EVERY x GIVES ZERO.  A universal identity cannot perform a SELECTING
+  function: if all elements are 'null' then none is.  THE CANDIDATE
+  MISTYPES -- the product formula is a NORMALISATION (it says the
+  places are calibrated against each other), not a CAUSAL SELECTOR.
+
+  AND R194 ALREADY BLOCKS THE STRONGER READING: the signature is NOT
+  DEFINABLE here (no canonical self-pairing, no ordering on the value
+  group), so there is no FUNCTION left needing a substitute -- one
+  cannot relocate the role of a structure that has no referent.  The
+  brief's own fence ('it must not re-mint a null direction') is
+  therefore satisfied only by DROPPING the candidate, not by moving it
+  to the places axis.
+
+  WHAT SURVIVES, SMALLER: the two-places opposition is REAL and banked
+  (R174 expansive archimedeanly / contractive 2-adically; R211's
+  product formula), and it is a genuine structural feature -- it is
+  simply NOT the signature's substitute.  It is a normalisation across
+  places, and the signature's absence has its own two banked causes.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a per-block table, three fences, one refused candidate
+==============================================================================
