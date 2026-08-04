@@ -38589,3 +38589,123 @@ correct at write time; the batch landed afterwards.*
 ```
 
 ---
+
+## R181 (the Weil pairing on the sporadics; computation's seat) — **the rationality receipt banks and the mechanism claim is refused, because the brief proposes exactly the step R178 fenced**: admissibility `n | p−1` IS the pairing's necessary condition for full `n`-level structure over `𝔽_p`, but linking *volcano depth* (a conductor-side quantity) to *full level structure* (a torsion-side quantity) is the unscanned isogeny fact, so the film's step keeps its **measured alignment and loses its proposed mechanism**. The inheritance re-typing is **non-degeneracy restated** and the field-level typing was already R159's. And the two-clocks placement banks **with a correction**: R39 banks the AIR-band contact **FALSE**, so *"the band checks the trace"* may not be said (2026-08-04)
+
+*Adjudicates `notes/pairing_computation_inventions.md` §§1–2 ("For R181"). Verification in
+`experiments/r181_pairing_two_clocks.py`, transcript in `experiments/r181_pairing_two_clocks_out.txt`;
+**11 cites checked mechanically, ALL PRESENT**. **Fences verbatim: the pairing facts are OWN-KNOWLEDGE
+and UNSCANNED and are flagged at every use; R177's character-group correction constrains §1 (no `√p`
+transport — the claims used here are rationality/level-structure facts, which are unaffected); no route
+claims; the counting law is explicit; nothing feeds BIT-GAIN.***
+
+### R181.0 Verdicts
+
+```text
+   ITEM a  THE RATIONALITY COROLLARY BANKS AND IT IS A CLEAN RECEIPT.  The Weil pairing is bilinear,
+   [PLACE]  alternating, non-degenerate and Galois-equivariant, so full rational m-torsion forces its
+   [EXACT]  pairing values to be Galois-fixed and hence mu_m contained in F_p, i.e. m | p-1
+            [OWN-KNOWLEDGE, UNSCANNED].  THE CRYSTAL'S ADMISSIBILITY IS n | p-1.  SO ADMISSIBILITY IS
+            EXACTLY THE PAIRING'S NECESSARY CONDITION FOR FULL n-LEVEL STRUCTURE TO EXIST OVER F_p --
+            the defining congruence of the cusp is the arithmetic receipt of the interior's level
+            structure.  THE ARITHMETIC HALF IS CHECKED HERE (the pairing half is the import): "n | p-1"
+            and "mu_n exists in F_p" agree at every prime below 4000 at n = 8, 16, 32, 64.  NECESSARY,
+            NOT SUFFICIENT -- a curve must also actually carry that torsion rationally, which the
+            congruence does not supply, and the claim is worded so it cannot be read as sufficiency
+   ITEM b  THE FILM'S STEP: THE ALIGNMENT IS MEASURED AND THE MECHANISM IS REFUSED.  Re-derived from
+   [CORR]   the CSV, "mu_4 in F_p" and "curve-side max depth >= 2" agree at 13/13 primes -- the same
+   [MAND]   figure R178 measured, and it is not in dispute.  BUT THE BRIEF'S MECHANISM CLAIM LINKS TWO
+            DIFFERENT QUANTITIES: VOLCANO DEPTH is indexed by the 2-adic valuation of the CONDUCTOR of
+            the endomorphism ring, an ENDOMORPHISM-side quantity, while FULL LEVEL STRUCTURE is
+            rationality of the TORSION POINTS, a TORSION-side quantity.  IDENTIFYING THEM IS EXACTLY
+            THE ISOGENY-VOLCANO FACT R178 DECLINED TO ASSERT, having recorded the vocabulary as
+            OWN-KNOWLEDGE AND UNSCANNED AND HAVING REQUESTED A SCAN BEFORE ANY MECHANISM IS BANKED.
+            THAT SCAN HAS NOT RUN, so the brief proposes precisely the step the previous round fenced,
+            AND THE FENCE HOLDS
+   ITEM b2 WHAT CAN BE SAID WITHOUT THE SCAN, AND IT IS WORTH SAYING: A NECESSARY CONDITION PREDICTS A
+   [SUM]    THRESHOLD AND NOTHING ABOVE IT, which is exactly the shape the film measured -- a
+            two-valued step with NO residual gradient (corr(depth, v_2) = +0.608 against plain size's
+            +0.643, rim -0.089).  SO THE PAIRING IS CONSISTENT WITH THE FILM'S SHAPE AND IS NOT SHOWN
+            TO CAUSE IT.  Consistency priced as consistency (R167d): AGREEMENT THAT COSTS NOTHING
+            SCORES NOTHING
+   ITEM c  THE INHERITANCE RE-TYPING IS GRANTED IN A WEAKENED FORM, AND THE WEAKENING IS THE ITEM.  The
+   [STITCH] claim is that a sporadic coincidence in mu_n is "broadcast to the entire interior" because
+            every fully-leveled curve's torsion pairs into those same roots.  ITS TRUE CONTENT IS
+            NON-DEGENERACY: when full level structure exists the pairing is SURJECTIVE onto mu_n, so
+            every element of mu_n is realized as a pairing value, and a relation among elements of
+            mu_n is a relation among realized values -- WHICH IS THE TARGET GROUP PLUS SURJECTIVITY,
+            NOT A TRANSFER OF INFORMATION.  The curve learns nothing it did not have.  AND THE
+            FIELD-LEVEL TYPING WAS ALREADY BANKED: R159 banks that "the sporadic sector IS the
+            char-p-only weights", i.e. sporadicity is ALREADY a statement about the embedding of mu_n
+            into F_p^*, a property of THE FIELD and not of one configuration.  THE PAIRING ADDS A
+            SECOND AUDIENCE FOR AN ALREADY-FIELD-LEVEL FACT.  "Not the cusp's private pathology" is
+            correct, and was correct before the pairing.  LENS, ZERO BITS
+   ITEM d  THE PRE-REGISTERED EXPECTATION IS CONFIRMED AND THE DIAGNOSTIC IS NOT TESTED, AND SAYING SO
+   [PREC]   IS THE ITEM'S POINT.  The expectation was that the pairing, being bilinear/identity-type,
+   [MAND]   is BLIND to the split by R126's totals diagnostic, with a violation counting as the first
+            counterexample in five.  THE PRECONDITION TEST FIRES FIRST AND IS DECISIVE: the pairing's
+            DOMAIN is E[n] x E[n], a pair of TORSION POINTS ON A CURVE, while a crystal configuration
+            is a t-SUBSET OF mu_n, and no banked map sends one to the other.  THE PAIRING CANNOT SEE
+            THE SPLIT BECAUSE IT CANNOT TAKE A CONFIGURATION AS AN ARGUMENT AT ALL.  So the blindness
+            is a TYPE ERROR, not a totals argument, and R126's diagnostic -- which discriminates among
+            quantities that ARE defined on configurations -- IS NOT EXERCISED.  THIS ROUND ADDS
+            NOTHING TO THE 5-FOR-5 RECORD AND MUST NOT BE COUNTED AS A SIXTH CONFIRMATION
+   ITEM e  THE TWO-CLOCKS PLACEMENT BANKS, WITH THE ANGULAR MOTION GIVEN ITS OWN NAME.  The model has
+   [PLACE]  two motions -- ROTATION x -> gx around the circle (AGL's translation part) and the FOLD
+   [MAND]   down the tower -- and deployed STARK practice lays an execution trace along the DOMAIN,
+            step i at g^i, with transition constraints relating x and gx [own-knowledge, unscanned].
+            SO COMPUTATION SITS ON THE CONFIGURATION, LAID ALONG THE ANGULAR DIRECTION, AND
+            CERTIFICATION RUNS ALONG THE RADIAL DIRECTION.  THE NAMING DISCIPLINE IS MANDATORY:
+            R147's split theorem places THE FOLD AS TIME and that identity is banked, so the angular
+            motion is named THE MACHINE INDEX -- the position of a computation step around the circle.
+            IT IS AN INDEX, NOT A TIME; the model's time remains fold depth.  This is R174's
+            angle-vs-label discipline applied to MOTIONS instead of frequencies: two things move, on
+            different objects, and neither sentence may be quoted for the other
+   ITEM e2 AND THE CORRECTION, WHICH IS THE ITEM'S REAL WORK.  The brief paraphrases R39 as banking an
+   [KILL]   AIR link and proposes that "the band checks the trace radially".  PULLED VERBATIM, R39
+   [CORR]   BANKS THE OPPOSITE: "R39's pre-registered contact 'AIR constraints as band conditions' is
+            FALSE, and the failure is exact and measurable."  The banked mechanism is that vanishing
+            on the trace domain puts the spectrum in the KERNEL OF THE PUSHFORWARD Ghat -> Hhat, i.e.
+            B-TERM SUMS of Fourier coefficients vanish, whereas a band condition DELETES INDIVIDUAL
+            ROWS.  SUMS ARE NOT ROWS.  "THE BAND CHECKS THE TRACE" IS THE REFUTED SENTENCE AND MAY NOT
+            BE BANKED
+   ITEM e3 WHAT SURVIVES OF THE VERIFICATION HALF IS ALREADY BANKED, WITH ITS PRICE ATTACHED: R39 banks
+   [SUM]    that THE AIR TRACE DOMAIN IS A SECOND (G,R,H) INSTANCE with an exact dictionary, and that
+            it is "worth ZERO as a test of the universal theory, because it is the SAME SPECIES", T
+            being a 2-power by design.  SO THE TWO-CLOCKS PICTURE IS: the machine index runs angularly
+            on one instance, the fold runs radially on it, and the AIR trace domain is a SECOND
+            INSTANCE OF THE SAME SPECIES -- which is WHY the picture composes and ALSO why it buys no
+            evidence
+   FENCE   VERBATIM.  THE PAIRING FACTS ARE OWN-KNOWLEDGE AND UNSCANNED and are flagged at every use;
+   [MAND]   a scan is required before any of them is cited as sourced.  R177's CHARACTER-GROUP
+            CORRECTION CONSTRAINS THIS ROUND: no |Gauss sum| = sqrt(p) magnitude is transported to
+            (Z/n)^*'s characters, and the facts used here are rationality/level-structure facts, which
+            are unaffected.  THE MECHANISM OF THE FILM'S STEP IS REFUSED PENDING R178's REQUESTED
+            SCAN; only the ALIGNMENT is banked, and consistency is priced as consistency.  THE
+            INHERITANCE RE-TYPING IS A LENS AND MUST NOT BE CITED AS A REVEAL ABOUT SPORADICS.  THE
+            PAIRING'S BLINDNESS IS A TYPE ERROR AND DOES NOT COUNT TOWARD R126's RECORD.  "THE BAND
+            CHECKS THE TRACE" IS REFUTED AND IS NOT SAYABLE.  THE MACHINE INDEX IS NOT TIME -- R147's
+            fold-is-time identity is untouched.  THE COUNTING LAW: a receipt, a refused mechanism, a
+            weakened re-typing, an untested expectation and a placement supply no new constraint,
+            bound or computation on harith.  NOTHING FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The clean half banks: admissibility `n | p−1` **is** the Weil
+pairing's necessary condition for full `n`-level structure over `𝔽_p`, so the crystal's defining
+congruence is the arithmetic receipt of the interior's level structure — verified on the arithmetic side
+at four `n` across every prime below 4000, with the pairing side flagged own-knowledge and the
+necessary-not-sufficient reading built into the wording. The two proposed *reveals* both shrink under
+consult-backwards: the film's step keeps its 13/13 **alignment** but loses its **mechanism**, because
+linking volcano depth (conductor-side) to full level structure (torsion-side) is exactly the unscanned
+isogeny fact R178 fenced and requested a scan for; and the inheritance claim is **non-degeneracy
+restated**, since R159 had already typed sporadicity as a fact about the embedding `μ_n ⊂ 𝔽_p^*` — a
+property of the field, which every object valued in `μ_n` "inherits" trivially. The two-clocks placement
+banks with the angular motion renamed **the machine index** (an index, not a time — R147's identity is
+untouched), and with the round's real work being a correction: R39 banks *"AIR constraints as band
+conditions is FALSE"*, the trace condition putting the spectrum in the **kernel of the pushforward** —
+**sums, not rows** — so *"the band checks the trace"* is the refuted sentence and cannot be banked; what
+survives is R39's own second-instance reading, which composes the picture and simultaneously prices it
+at zero.
+
+---
