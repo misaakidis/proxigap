@@ -1,0 +1,120 @@
+
+==============================================================================
+A. DOES THE COLLAPSE LEVEL MOVE WITH THE WEIGHT?  R148's OWN DATA
+==============================================================================
+  R148 banked TWO cells, verbatim:
+    (16,4,97): Lambda_max by w = 44, 4, 4, 1, 1, 1 for w = 1..6
+               (hidden bits 5.46, 2.00, 2.00, 0.00, 0.00, 0.00)
+    (16,6,97): 136, 5, 3, 1, 1, 1  (7.09, 2.32, 1.58, 0.00, 0.00, 0.00)
+
+      t    Lambda_max(w=1..6)          min{w : Lambda_max = 1}
+      4    [44, 4, 4, 1, 1, 1]         4
+      6    [136, 5, 3, 1, 1, 1]        4
+
+  -> the collapse level is 4 at t = 4 and 4 at t = 6: IDENTICAL.
+  THE HORIZON LEVEL DOES NOT MOVE WITH THE WEIGHT in the banked data,
+  so THE CANDIDATE MISTYPES -- and mistype-is-the-result.
+
+  WHAT DOES MOVE WITH t is Lambda_max AT SMALL w -- 44 vs 136, i.e.
+  hidden bits 5.46 vs 7.09 -- the DEPTH OF THE AMBIGUITY, not the
+  BUDGET AT WHICH IT CLOSES.  So the weight sets HOW MUCH is hidden
+  from an under-budgeted observer, NOT WHERE the horizon sits.
+  GR's r_s = 2GM has the mass setting the LOCATION; in-model the
+  weight sets the DEPTH.  DIFFERENT ROLES, so the analogy fails at
+  the very feature it was built on.
+
+  AND THE CANDIDATE WAS DOUBLY BLOCKED ANYWAY: it rests on
+  'mass = the weight t', which R194 item (6) DECLINED to VOCABULARY
+  ('place OBSERVED quantities onto in-model ones with no map
+  exhibited, so BOTH ARE DECLINED and kept as VOCABULARY') -- so even
+  a t-dependent level would have inherited vocabulary grade.
+
+==============================================================================
+B. THE TWO-CALIBRATIONS CROSS-CHECK -- MAPPING FIXED, RUN ONCE
+==============================================================================
+  THE PRIOR FRAME, stated plainly before any arithmetic:
+   * internal meters cannot read depth: I(meter;k) = 0 (R205);
+   * the coherence curve is depth-blind (R231);
+   * the entropy clock hit TWO walls (R230): a growth law the model
+     CANNOT POSE at the universe instance, and a MISSING rendering map;
+   * and the 2^408 <-> de Sitter match is a CALIBRATION, not a
+     prediction (R228) -- so 'the entropy given by the universal prime
+     EXPLAINS the age' is CIRCULAR AS STATED: the entropy number is an
+     INPUT, and an input cannot explain what it was fitted to.
+
+  THE MAPPING, FIXED EXPLICITLY FROM BANKED ROWS BEFORE RUNNING.
+  R230 warned that 'what doubles per fold' is not one quantity, so the
+  two candidates are separated and named:
+    MAPPING (i)  SCALE: one fold = one DOUBLING of the scale factor
+                 (R153's expansion reading; H = ln 2 per fold-step).
+    MAPPING (ii) LEDGER: one fold adds the per-step branch bits
+                 (R157's ACCESSIBLE/LEDGER split).
+  THESE ARE DIFFERENT QUANTITIES AND ARE NOT MULTIPLIED TOGETHER.
+
+  CALIBRATION B (expansion rate -> step duration):
+    H0 = 70.0 km/s/Mpc  [OK]  ->  1/H0 = 13.969 Gyr
+    H = ln 2 per fold-step (R153/R165b)  ->  tau_step = ln2 / H0
+    tau_step = 0.693147 x 13.969 = 9.6824 Gyr per fold
+
+  CALIBRATION A via MAPPING (i) (elapsed folds from the scale):
+    DEEP's own recipe input: 'scale-factor doublings since the Planck
+    epoch = 202'  ->  k_S = 202 folds elapsed
+
+  THE CROSS-CHECK, RUN ONCE:
+    predicted age = k_S x tau_step = 202 x 9.6824 = 1955.8 Gyr
+    measured age  = 13.8 Gyr  [OK]
+    RATIO         = 141.7
+
+  AND THE SAME CONTRADICTION READ THE OTHER WAY, which is the sharper
+  form because it needs no age input at all:
+    doublings implied by H0 over the measured age = 13.8 / 9.6824 = 1.425
+    doublings required by the expansion history      = 202
+    THE SAME QUANTITY -- 'doublings' -- READ TWO WAYS DIFFERS BY 142x
+
+  VERDICT ON MAPPING (i): **INCONSISTENT**, by a factor of about 142.
+  THE NAIVE FOLD-PER-HUBBLE-TIME MAPPING IS DEAD.
+
+  AND THE CAUSE IS BANKED, SO THIS IS NOT A NEW LIABILITY: the model's
+  H is CONSTANT with ZERO DRIFT -- 'THE INFINITE CODE CRYSTAL IS PURE
+  de SITTER' (R163e) -- and a constant-H history cannot deliver 202
+  doublings within one Hubble time, because at constant H the number
+  of doublings in one Hubble time is exactly 1/ln2 = 1.443.
+  A universe with 202 doublings and an age of ~1 Hubble time REQUIRES
+  H to have been far larger in the past.  THE DISCREPANCY IS THE
+  PURE-de-SITTER SHAPE MEETING A NON-de-SITTER EXPANSION HISTORY, which
+  the corpus already carries as a registered falsifiable shape.
+
+  MAPPING (ii) DOES NOT EVEN RUN: the ledger's per-step increment needs
+  (n,t), and R230 (following R132) established that (n,t) is NOT POSABLE
+  at the cosmological instance -- about 2^407 free pairs.  SO THE
+  SECOND NATURAL MAPPING IS NOT EVALUABLE AT ALL.
+
+  THE ROUND'S PRODUCT: BOTH NATURAL MAPPINGS FAIL, FOR TWO DIFFERENT
+  REASONS -- one runs and self-contradicts by ~142x, the other cannot
+  be posed -- SO R230's WALL IS CONFIRMED QUANTITATIVELY.  The rendering
+  gate does NOT move: both calibrations are INPUTS, and an inconsistency
+  between two inputs kills a MAPPING, not a model.
+
+==============================================================================
+C. THE CLOCK TABLE -- SIX ROWS, EACH CITE CHECKED
+==============================================================================
+  row                      cite as briefed                    stands?
+  --------------------------------------------------------------------------
+  THE FOLD TICK            R231 (layer = global now) + the arrow YES
+  THE MACHINE INDEX        R181, as corrected and re-verified in R231 YES
+  REMAINING BUDGET v - k   R233 section 3 (I(meter;k)=0, R205) YES
+  THE ENTROPY CLOCK        R230                               YES
+  THE RATE METER           R158                               YES
+  THE REDSHIFT LADDER      brief cites R154                   NO
+
+  CORRECTION -- THE REDSHIFT LADDER: MISATTRIBUTED: R154 is the no-assembly-clock round; the direction-independence is R153 item e1 ('THE REDSHIFT LADDER IS B7-EXACT ... EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA'), checked at v = 4, 8, 16
+
+  THE BRIEF'S OWN RULE: 'the synthesis banks only if all six rows stand
+  as cited'.  FIVE STAND; ONE IS MISATTRIBUTED.  So the synthesis banks
+  ONLY AFTER THE SIXTH CITE IS CORRECTED to R153e1 -- a correction, not
+  a refusal, since the CONTENT is banked and only the round number was
+  wrong.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a mistype, a dead mapping, and a corrected table
+==============================================================================

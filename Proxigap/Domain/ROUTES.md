@@ -45975,3 +45975,150 @@ three-way — dynamic decoherence, static cancellation-not-trapping with R127 un
 leg **capped at exactly R233's surviving naming**.
 
 ---
+
+## R240 (Schwarzschild cells; age/expansion; relativity under a global fold; the clock table) — **the two-calibrations cross-check lands INCONSISTENT by a factor of ~142 and the naive fold-per-Hubble-time mapping is DEAD, which is R230's wall given a quantitative face: at constant `H` one Hubble time buys exactly `1/ln2 = 1.443` doublings, and the expansion history needs 202.** The second natural mapping does not even run — the ledger increment needs the unposable `(n,t)`. The horizon-level-vs-weight candidate **MISTYPES on R148's own two cells**: the collapse level is `w = 4` at both `t = 4` and `t = 6`, so **the weight sets how much is hidden, not where the horizon sits** — and it was vocabulary-grade anyway. Reciprocity banks as the divergence row (**SR reciprocal / crystal absolute**), and the clock table banks with **one cite corrected** (2026-08-04)
+
+*Adjudicates `notes/schwarzschild_age_clocks.md` ("For R240" is the spec). Verification in
+`experiments/r240_schwarzschild_age_clocks.py`, transcript `..._out.txt`. Consult-backwards on R148 (its
+two banked cells decide §1), R228/R230/R205/R231 (the depth-reading frame), R163e (pure de Sitter), R153e1
+(the redshift ladder — the corrected cite), R158, R181/R231, R233 §3, R169/R62. **The R237/R238
+corrections are inherited: `mass = weight` is VOCABULARY-grade and the lapse↔budget identification is
+DECLINED, so the Schwarzschild re-cites use in-model size only. Rendering-map law LOUD on §2 — both
+calibrations are INPUTS. BIT-GAIN 0.***
+
+### R240.0 The adjudication
+
+```text
+   ITEM a   THE THREE RE-CITES, AT THE GRADES R237/R238 ESTABLISHED AND NOT THE BRIEF'S.  g_tt: the
+   [MAND]   brief says "BANKED -- the lapse is the remaining budget"; R194 item (6) DECLINED that as a
+            PHYSICAL IDENTIFICATION and kept only the in-model sentence THE BUDGET IS EXHAUSTED AT THE
+            BOUNDARY, which is what is re-cited here.  g_rr: the one-budget-two-cells reciprocity is
+            R238 item (f)'s, DICTIONARY-GRADE with BOTH the coordinate fence and the declined-lapse
+            grade stated; consumed, not duplicated.  THE ANGULAR CELLS: the angular sphere rides along
+            and the angular sector is what descent SHEDS rather than deforms (R172a) -- re-cited
+   ITEM a2  THE NEW CANDIDATE MISTYPES, AND R148's OWN DATA DECIDES IT WITHOUT A NEW COMPUTATION.  The
+   [REFUT]  candidate: the Schwarzschild radius' analogue is the horizon LEVEL AS A FUNCTION OF THE
+   [MEAS]   WEIGHT, matching r_s = 2GM being set by M alone [OK].  R148 banked TWO cells: (16,4,97)
+            gives Lambda_max = 44, 4, 4, 1, 1, 1 and (16,6,97) gives 136, 5, 3, 1, 1, 1.  SO
+            min{w : Lambda_max(w) = 1} IS w = 4 AT BOTH t = 4 AND t = 6 -- THE COLLAPSE LEVEL DOES NOT
+            MOVE WITH THE WEIGHT.  MISTYPE, and mistype-is-the-result
+   ITEM a3  AND THE MISTYPE IS INFORMATIVE ABOUT WHICH ROLE THE WEIGHT PLAYS.  What DOES move with t is
+   [MEAS]   Lambda_max AT SMALL w -- 44 against 136, hidden bits 5.46 against 7.09 -- so THE WEIGHT SETS
+            HOW MUCH IS HIDDEN FROM AN UNDER-BUDGETED OBSERVER, NOT WHERE THE HORIZON SITS.  GR's mass
+            sets the LOCATION; the in-model weight sets the DEPTH.  DIFFERENT ROLES, and the analogy
+            fails at exactly the feature it was built on.  DOUBLY BLOCKED IN ANY CASE: the candidate
+            rests on "mass = the weight t", which R194 item (6) DECLINED to VOCABULARY, so even a
+            t-dependent level would have inherited vocabulary grade
+   ITEM b   THE HONEST FRAME FOR THE AGE QUESTION, STATED PLAINLY BEFORE ANY ARITHMETIC.  The
+   [MAND]   depth-reading question has a banked TRIPLE NEGATIVE: internal meters cannot read depth
+            (I(meter;k) = 0 exactly, R205); the coherence curve is depth-blind (R231); and the external
+            entropy clock hit TWO WALLS (R230 -- a growth law the model CANNOT POSE at the universe
+            instance, plus a MISSING rendering map).  AND THE CIRCULARITY IS NAMED: the 2^408 <-> de
+            Sitter match is a CALIBRATION, not a prediction (R228), so "the entropy given by the
+            universal prime EXPLAINS the age" IS CIRCULAR AS STATED -- THE ENTROPY NUMBER IS AN INPUT,
+            AND AN INPUT CANNOT EXPLAIN WHAT IT WAS FITTED TO
+   ITEM b2  THE MAPPING IS FIXED EXPLICITLY BEFORE RUNNING, BECAUSE R230's WARNING IS THAT "WHAT DOUBLES
+   [MAND]   PER FOLD" IS NOT ONE QUANTITY.  MAPPING (i) SCALE: one fold = one DOUBLING of the scale
+            factor (R153's expansion reading, H = ln 2 per fold-step).  MAPPING (ii) LEDGER: one fold
+            adds the per-step branch bits (R157's ACCESSIBLE/LEDGER split).  THESE ARE DIFFERENT
+            QUANTITIES AND ARE NOT MULTIPLIED TOGETHER
+   ITEM b3  THE CROSS-CHECK, RUN ONCE, ARITHMETIC SHOWN.  CALIBRATION B: H_0 = 70 km/s/Mpc [OK] gives
+   [MEAS]   1/H_0 = 13.969 Gyr, and H = ln 2 per fold-step gives tau_step = ln2/H_0 = 9.6824 Gyr per
+            fold.  CALIBRATION A via mapping (i): DEEP's own recipe input, "scale-factor doublings since
+            the Planck epoch = 202", gives k_S = 202.  PREDICTED AGE = 202 x 9.6824 = 1955.8 Gyr against
+            a measured 13.8 Gyr [OK] -- A RATIO OF 141.7.  AND THE SHARPER FORM, WHICH NEEDS NO AGE
+            INPUT AT ALL: the doublings implied by H_0 over the measured age are 13.8/9.6824 = 1.425,
+            while the expansion history requires 202 -- THE SAME QUANTITY READ TWO WAYS DIFFERS BY 142x
+   ITEM b4  VERDICT: MAPPING (i) IS INCONSISTENT AND THE NAIVE FOLD-PER-HUBBLE-TIME MAPPING IS DEAD; AND
+   [CORR]   THE CAUSE IS BANKED, SO THIS IS NOT A NEW LIABILITY.  The model's H is CONSTANT WITH ZERO
+   [MAND]   DRIFT -- R163e's "THE INFINITE CODE CRYSTAL IS PURE de SITTER" -- and at constant H one
+            Hubble time buys EXACTLY 1/ln2 = 1.443 doublings, so a constant-H history cannot deliver 202
+            of them within one Hubble time; a universe with 202 doublings and an age of about one Hubble
+            time REQUIRES H to have been far larger in the past.  THE DISCREPANCY IS THE PURE-de-SITTER
+            SHAPE MEETING A NON-de-SITTER EXPANSION HISTORY, which the corpus already carries as a
+            registered falsifiable shape -- so nothing new is charged to the model here
+   ITEM b5  MAPPING (ii) DOES NOT EVEN RUN, WHICH COMPLETES THE ANSWER.  The ledger's per-step increment
+   [MAND]   needs (n,t), and R230 (following R132) established (n,t) is NOT POSABLE at the cosmological
+            instance -- about 2^407 free pairs with no principle selecting one.  SO BOTH NATURAL
+            MAPPINGS FAIL, FOR TWO DIFFERENT REASONS: one runs and self-contradicts by ~142x, the other
+            cannot be posed at all.  R230's WALL IS THEREBY CONFIRMED QUANTITATIVELY, WHICH IS THE
+            ROUND'S PRODUCT.  THE RENDERING GATE DOES NOT MOVE: both calibrations are INPUTS, and an
+            inconsistency between two inputs kills a MAPPING, not a model -- nor does it earn anything,
+            since agreement between two fitted inputs would not have been a prediction either
+   ITEM c   THE RECIPROCITY CONTRAST BANKS AS A DIVERGENCE ROW, TWO-ROW AND UNSOFTENED.  SR's time
+   [NAME]   dilation is RECIPROCAL -- each inertial observer sees the other's clock slow, which is the
+   [MAND]   boost symmetry [OK].  THE CRYSTAL'S DILATION IS ABSOLUTE: R169 banks "THE CRYSTAL'S FREEZE
+            IS FRAME-ABSOLUTE: everyone loses the same layer at the same step, and the loss is A FACT
+            ABOUT THE OBJECT rather than a disagreement between observers".  RECIPROCITY IS THE
+            SIGNATURE OF BOOSTS, AND ITS ABSENCE IS R62 WEARING A CLOCK -- a seventh face of R236c's
+            single root, after R237's green block (fifth) and R238's tensor unity (sixth).  THIS IS A
+            STATED DIVERGENCE, NOT A SOFTENING: the model and SR disagree about the STRUCTURE of the
+            phenomenology, and the disagreement is the content
+   ITEM c2  PART-RELATIVITY IS A COMPOSITION OF CITES AND MINTS NOTHING.  Phenomena live on PARTS
+   [SUM]    (R167), so "what time it is" depends on WHICH PART carries the phenomenon: configurations
+            fold on the RADIAL axis; computation ticks the MACHINE INDEX on the angular axis, an INDEX
+            AND NOT A TIME (R181, as corrected in R231); the observer holds a BUDGET that is UNREADABLE
+            (R233 §3).  NOT OBSERVER-DEPENDENCE BUT PART-DEPENDENCE, and a global fold is therefore not
+            in tension with relativity IN-MODEL -- the crystal simply has the preferred frame relativity
+            forbids (R231's layer = global now, R62's no boosts)
+   ITEM d   THE CLOCK TABLE, SIX ROWS, EACH CITE CHECKED -- AND ONE IS MISATTRIBUTED.  FIVE STAND AS
+   [CORR]   CITED: the FOLD TICK (R231 + the arrow), the MACHINE INDEX (R181 as corrected in R231), the
+   [MAND]   REMAINING BUDGET v - k (R233 §3, REFUSED as a clock -- "an unreadable quantity is not a
+            clock"), the ENTROPY CLOCK (R230's two walls), and the RATE METER (R158, whose own words are
+            "the three appearances are ONE NUMBER IN THREE INSTRUMENT COORDINATES" -- a meter of RATE,
+            not a clock of elapsed time).  THE SIXTH IS MISATTRIBUTED: the brief cites R154 for the
+            redshift ladder's DIRECTION-INDEPENDENCE, but R154 is the NO-ASSEMBLY-CLOCK round; the
+            direction-independence is R153 ITEM e1 -- "THE REDSHIFT LADDER IS B7-EXACT ... SO
+            EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA", checked at v = 4, 8, 16
+   ITEM d2  SO THE SYNTHESIS BANKS ONLY WITH THE CITE CORRECTED, PER THE BRIEF'S OWN RULE ("the synthesis
+   [NAME]   banks only if all six rows stand as cited").  A CORRECTION, NOT A REFUSAL, since the CONTENT
+   [MAND]   is banked and only the round number was wrong.  THE SYNTHESIS: THE CRYSTAL HAS EXACTLY ONE
+            CLOCK -- THE GLOBAL FOLD TICK -- AND MANY METERS, every proposed second clock having been
+            banked as an INDEX (machine), a BUDGET (unreadable), or an EXTERNAL CALIBRATION (entropy);
+            GR's many-clocks structure (proper time per worldline) is refused WITH THE BOOSTS, so what
+            remains is ONE TIME AND MANY READINGS OF IT, each tied to the part doing the reading.
+            R214: RESTATEMENT -- no single row says this, it composes six; SCOPE -- it is a statement
+            about IN-MODEL clocks and does not claim the readings are interconvertible, three of them
+            being explicitly blocked
+   FENCE   VERBATIM.  THE HORIZON-LEVEL-vs-WEIGHT CANDIDATE MISTYPES on R148's own two cells (collapse
+   [MAND]  level w = 4 at both t = 4 and t = 6) and may not be re-cited; the weight sets the DEPTH of
+           the ambiguity, not the LOCATION of the horizon, and the candidate was VOCABULARY-GRADE
+           regardless (R194 item 6 declined mass = weight).  THE SCHWARZSCHILD RE-CITES USE IN-MODEL SIZE
+           ONLY: the lapse<->budget identification is DECLINED (R237/R238) and only "the budget is
+           exhausted at the boundary" is available; the reciprocity rhyme stays DICTIONARY-GRADE with
+           both fences.  THE CROSS-CHECK'S BOTH INPUTS ARE CALIBRATIONS: an inconsistency kills A MAPPING
+           and not a model, and a consistency would NOT have moved the rendering gate -- which stays at
+           20/0.  THE ~142x FIGURE IS THE NAIVE MAPPING'S DEATH, NOT A NEW MISFIT: its cause is R163e's
+           banked pure-de-Sitter constancy meeting a non-de-Sitter history, already a registered
+           falsifiable shape.  NO DEPTH NUMBER AND NO AGE NUMBER IS BANKED; the arithmetic is displayed
+           to show the mapping's failure and may not be quoted as a model output.  H_0 = 70, the 202
+           doublings, and 13.8 Gyr are [OK] OWN-KNOWLEDGE order-of-magnitude inputs.  THE CLOCK TABLE
+           BANKS WITH THE SIXTH CITE CORRECTED TO R153e1.  RECIPROCITY'S ABSENCE IS A SEVENTH FACE OF
+           R62.  Dictionary layer; two-row on every physical contact; A0 untouched.  THE COUNTING LAW: a
+           mistyped candidate, a dead mapping and a clock table supply no constraint, bound or
+           computation on harith -- every phrasing is a LENS on family B (the 263/0 counting-law
+           snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The centrepiece cross-check runs once and lands **inconsistent by a
+factor of ~142**: with `H = ln 2` per fold-step and `H₀ = 70 km/s/Mpc` [OK] the step duration is
+`τ = ln2/H₀ = 9.68 Gyr`, so DEEP's own recipe input of **202 scale-doublings** predicts an age of
+`1955.8 Gyr` against `13.8` — and in the sharper form that needs no age input at all, the *same quantity*
+"doublings" reads `1.425` from `H₀` and `202` from the expansion history. **The naive fold-per-Hubble-time
+mapping is dead**, its cause is banked (R163e's *pure de Sitter* constancy buys exactly `1/ln2 = 1.443`
+doublings per Hubble time, so a constant-`H` history cannot deliver 202), and the **second** natural
+mapping does not even run because the ledger increment needs the unposable `(n,t)` — so **both natural
+mappings fail for two different reasons and R230's wall is confirmed quantitatively**, with the rendering
+gate unmoved since both calibrations are *inputs* and an inconsistency between inputs kills a mapping
+rather than a model. The Schwarzschild half is decided by R148's **own** two banked cells: the collapse
+level `min{w : Λ_max(w)=1}` is `w = 4` at both `t = 4` and `t = 6`, so the horizon-level-vs-weight
+candidate **mistypes** — what moves with the weight is `Λ_max` at small `w` (44 against 136), meaning **the
+weight sets how much is hidden from an under-budgeted observer, not where the horizon sits**, the exact
+opposite role from GR's mass — and it was vocabulary-grade in any case. What banks positively is the
+**reciprocity divergence row** (SR's dilation is reciprocal by boost symmetry; the crystal's freeze is
+*frame-absolute*, so **reciprocity is the signature of boosts and its absence is R62 wearing a clock** — a
+seventh face of the single root) and the **one-clock-many-meters** synthesis, with its sixth cite corrected
+from R154 to **R153 item e1**, since the brief's own rule required all six rows to stand as cited.
+
+---
