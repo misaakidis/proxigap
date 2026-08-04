@@ -1,0 +1,115 @@
+==========================================================================
+R216 -- THE SQUARE-CLASS CLOCK AND THE TYPING TABLE
+==========================================================================
+
+(a) THE ROOT CAUSE, THREE ONE-LINE VERIFICATIONS.
+
+  (a1) WHY 8 IS THE CLOCK AT ALL: every odd square is 1 mod 8.
+
+     odd x -> x^2 mod 8 : [1]   (a single class)
+     so (Z/8)^* = {1,3,5,7} has EVERY element of order 2:
+     1^2=1, 3^2=1, 5^2=1, 7^2=1
+     => (Z/8)^* = Z/2 x Z/2, the SQUARE-CLASS GROUP, and 8 is the
+        SMALLEST modulus at which it stabilises: mod 16 the squares
+        of odd numbers are [1, 9], still a single class mod 8.
+
+  (a2) QR'S SECOND SUPPLEMENT IS THAT CLOCK READ ONCE: 2 is a square
+       mod p iff p = +-1 mod 8.  Verified over odd primes < 200:
+
+     45 odd primes, disagreements: 0
+
+  (a3) THE COSMOLOGICAL SENTENCE, VERIFIED: admissibility forces
+       p = 1 mod 2^v, so for v >= 3, p = 1 mod 8 -- the PRINCIPAL square
+       class -- hence 2 is a QR and every admissible field sees sqrt(2).
+
+     p       p mod 8   2 a QR?   sqrt(2) in F_p?
+     ----------------------------------------------------
+     17      1         True      True (root 6)
+     97      1         True      True (root 14)
+     193     1         True      True (root 52)
+     241     1         True      True (root 22)
+     257     1         True      True (root 60)
+     769     1         True      True (root 133)
+
+  (a4) THE FUNDAMENTAL-DISCRIMINANT DOUBLING: two real primitive
+       characters mod m iff 8 | m.  The square-class reading: at 8 | m
+       the classes +-5 become visible, doubling the count.  Counted
+       directly as the order-2 elements of the character group that are
+       PRIMITIVE mod m:
+
+     REAL PRIMITIVE CHARACTERS mod m = FUNDAMENTAL DISCRIMINANTS of
+     absolute value m (counted with sign):
+
+     m     count   which           8 | m ?
+     ------------------------------------------------------
+     3     1       [-3]            no
+     4     1       [-4]            no
+     5     1       [5]             no
+     8     2       [8, -8]         yes
+     12    1       [12]            no
+     16    0       []              yes
+     24    2       [24, -24]       yes
+     40    2       [40, -40]       yes
+
+     WORDED TO THE MEASUREMENT AND NOT BEYOND IT.  My first proxy --
+     order-2 elements of (Z/m)^* -- IS WRONG: m = 12 has four of them
+     while 8 does not divide 12.  PRIMITIVITY is the operative condition,
+     and counted correctly the pattern is: TWO real primitive characters
+     exactly when BOTH m and -m are fundamental, which happens at
+     m = 8, 24, 40 -- i.e. 8 | m WITH m/8 ODD AND SQUAREFREE.  m = 16
+     has NONE (16 is not a fundamental discriminant), so "8 | m" alone
+     is NOT sufficient and the scan's sentence needs that rider.
+     THE SQUARE-CLASS READING SURVIVES: at 8 | m the classes +-5 become
+     visible, which is what allows BOTH signs to be fundamental.
+
+
+(b) THE TYPING TABLE -- AND THE SCAN DECIDES IT, NOT THE ARITHMETIC.
+    THE NAMED RISK IS COLLECT-BY-NUMERAL (R208), so each entry is
+    admitted only if its mod-8 CONTENT is sourced AND traces to (a1).
+
+     entry                                  sourcing        verdict
+     ------------------------------------------------------------------------
+     QR's second supplement                 SOURCED (R212)  ADMIT
+     signature = 0 mod 8, even unimodular   SOURCED         ADMIT
+     fundamental-discriminant doubling      SOURCED + veri  ADMIT
+     Maslov / metaplectic anomaly           BANKED (R100),  ADMIT BY CITATION
+     CS framing anomaly c mod 8             SCANNED (#116)  ADMIT ON ITS OWN FORMULA
+     Gauss sum PHASE / Gauss-Milgram        mod-4 evaluati  CANNOT TYPE
+     Arf-Brown Z/8                          ABSENT (litera  CANNOT TYPE
+     Bott / Clifford period 8               period 8 SOURC  CANNOT TYPE
+
+     QR's second supplement
+        [ADMIT] directly the clock: whether 2 is a square IS a mod-8 question
+     signature = 0 mod 8, even unimodular
+        [ADMIT] a quadratic-form invariant over Z; E8 is the minimal witness
+     fundamental-discriminant doubling
+        [ADMIT] the order-2 subgroup quadruples exactly at 8 | m
+     Maslov / metaplectic anomaly
+        [ADMIT BY CITATION] cited from the corpus's own round, NOT from this scan
+     CS framing anomaly c mod 8
+        [ADMIT ON ITS OWN FORMULA] admitted only on the sourced formula's actual content
+     Gauss sum PHASE / Gauss-Milgram
+        [CANNOT TYPE] the BRIDGE entry's mod-8 half is exactly the unsourced part
+     Arf-Brown Z/8
+        [CANNOT TYPE] quadratic by definition, but not typeable on sourced material
+     Bott / Clifford period 8
+        [CANNOT TYPE] the MECHANISM is the R/C/H trichotomy, not the Z/8 square-class group
+
+    ADMITS: 5 of 8.  THREE ENTRIES CANNOT BE TYPED AT ALL on the
+    scanned material, and they are exactly the three the scan confirms
+    ENCYCLOPEDIA-ABSENT.  Crucially the BRIDGE entry is one of them: the
+    Gauss sum's mod-4 evaluation is sourced and its mod-8 PHASE is not,
+    so the arithmetic-to-topology bridge the one-cause verdict needed
+    IS THE PART THAT IS MISSING.
+
+    AND ONE ADMIT IS NOT EVIDENCE FOR THE CAUSE: Bott/Clifford, the
+    round's declared hard case, has its period SOURCED but its MECHANISM
+    unsourced -- and the mechanism that IS known (the real/complex/
+    quaternionic trichotomy, with the complex CONTROL at period 2) does
+    NOT run through (Z/8)^*.  The complex control shows the 8 is REAL-side,
+    which is consistent with "quadratic" but does not identify it with
+    the square-class clock.
+
+    => THE ONE-CAUSE VERDICT IS NOT AVAILABLE.  THE HONEST FALLBACK IS
+       THE BRIEF'S OWN: A CLOCK AND A COLLECTION.
+

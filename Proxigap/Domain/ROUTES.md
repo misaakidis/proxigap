@@ -42834,3 +42834,128 @@ half is untouched and stands on its own: every in-model frequency is a row index
 absent at its precondition and KAM's small-divisor difficulty is the zero-difficulty case, a naming only.
 
 ---
+
+## R216 (the mod-8 round) — **the one-cause verdict is NOT available and the honest fallback is the verdict: A CLOCK AND A COLLECTION**: five of eight famous 8s admit, three **cannot be typed at all** on the scanned material — and they are exactly the three the scan confirms encyclopedia-absent, **including the bridge entry**, so the arithmetic-to-topology link the consolidation needed *is the missing part*; the square-class root cause is verified three ways (`x² ≡ 1 mod 8` for all odd x; QR's supplement 0 disagreements over 45 primes; every admissible prime in the principal class with √2 present), and the discriminant-doubling verification **turned up a rider the scan's sentence needs** — `8 | m` alone is not sufficient, `m = 16` has none (2026-08-04)
+
+*Adjudicates `notes/mod8_round.md` with `notes/mod8_scan.md` consumed first. Verification in
+`experiments/r216_mod8.py`, transcript `experiments/r216_mod8_out.txt`. **Collect-by-numeral (R208) is
+the round's NAMED risk and is what the typing table exists to police. Three gaps stay own-knowledge-
+fenced. Counting law; BIT-GAIN 0.***
+
+### R216.0 Verdicts
+
+```text
+   ITEM a  THE SQUARE-CLASS ROOT CAUSE IS EXACT AND CHEAP, VERIFIED THREE WAYS.  (a1) EVERY ODD SQUARE
+   [EXACT]  IS 1 MOD 8 -- the odd squares mod 8 are the single class {1} -- so (Z/8)^* = {1,3,5,7} has
+            EVERY element of order 2, i.e. it IS Z/2 x Z/2, THE SQUARE-CLASS GROUP, and 8 is the
+            smallest modulus at which this stabilises.  (a2) QR's SECOND SUPPLEMENT IS THAT CLOCK READ
+            ONCE: 2 is a square mod p iff p = +-1 mod 8, verified over 45 odd primes below 200 with
+            ZERO disagreements.  (a3) THE COSMOLOGICAL SENTENCE HOLDS: admissibility forces
+            p = 1 mod 2^v, so for v >= 3 EVERY admissible prime lies in the PRINCIPAL square class and
+            2 is a QR -- checked at p = 17, 97, 193, 241, 257, 769, with an explicit square root of 2
+            exhibited at each.  THE CRYSTAL'S ADMISSIBILITY CONDITION IS "THE FIELD SEES THE
+            SQUARE-CLASS CLOCK TRIVIALLY", and all its fields see sqrt(2)
+   ITEM a4 AND THE DISCRIMINANT-DOUBLING VERIFICATION TURNED UP A RIDER THE SCAN'S SENTENCE NEEDS.
+   [CORR]   MY FIRST PROXY WAS WRONG AND I SAY SO: counting order-2 elements of (Z/m)^* gives FOUR at
+   [MAND]   m = 12, where 8 does not divide 12, so that proxy does not track the claim.  PRIMITIVITY is
+            the operative condition.  Counted correctly -- real primitive characters mod m are the
+            fundamental discriminants of absolute value m -- the pattern is TWO exactly when BOTH m and
+            -m are fundamental: m = 8, 24, 40 give 2, while m = 16 GIVES NONE because 16 is not a
+            fundamental discriminant.  SO "TWO REAL PRIMITIVE CHARACTERS IFF 8 | m" IS NOT SUFFICIENT
+            AS STATED and needs the rider m/8 ODD AND SQUAREFREE.  The square-class reading survives
+            intact: at 8 | m the classes +-5 become visible, which is what lets BOTH signs be
+            fundamental
+   ITEM b  THE TYPING TABLE IS THE ROUND'S CENTRE, AND THE SCAN DECIDES IT RATHER THAN THE ARITHMETIC.
+   [MEAS]   Each entry is admitted only if its mod-8 CONTENT is sourced AND traces to (a1), because
+   [MAND]   COLLECT-BY-NUMERAL IS THE NAMED RISK.  ADMITS, five: QR's SECOND SUPPLEMENT (directly the
+            clock -- whether 2 is a square IS a mod-8 question); SIGNATURE = 0 MOD 8 for even unimodular
+            lattices (a quadratic-form invariant over Z, E8 the minimal witness); THE
+            FUNDAMENTAL-DISCRIMINANT DOUBLING (sourced and verified above, with its rider); MASLOV /
+            METAPLECTIC (admitted BY CITATION from R100, and the scan confirms it is on NONE of the five
+            pages, so the corpus is its own source here and that is stated); CS FRAMING ANOMALY c mod 8
+            (admitted only on #116's sourced formula's actual content)
+   ITEM b2 THREE ENTRIES CANNOT BE TYPED AT ALL, AND THEY ARE EXACTLY THE THREE THE SCAN CONFIRMS
+   [PREC]   ENCYCLOPEDIA-ABSENT: the GAUSS-MILGRAM PHASE, ARF-BROWN Z/8, and the Cl_{n+8} TENSOR
+   [MAND]   FORMULA.  All three stay OWN-KNOWLEDGE-FENCED and none is admitted
+   ITEM b3 AND THE DECISIVE FACT IS WHICH ONE IS MISSING: THE BRIDGE ENTRY.  The quadratic Gauss sum's
+   [CORR]   mod-4 evaluation IS sourced (1+i, sqrt(p), 0, i sqrt(p)) and the mod-8 signature theorem IS
+   [MAND]   sourced -- but the GAUSS-SUM-PHASE EXPRESSION LINKING THEM IS NOT.  So the
+            arithmetic-to-topology bridge on which the one-cause consolidation depended IS PRECISELY
+            THE PART THE SCAN COULD NOT SUPPLY, and typing it would mean typing on own knowledge at the
+            exact joint where the claim's weight sits.  REFUSED
+   ITEM b4 AND THE HARD CASE FAILS ON MECHANISM RATHER THAN ON SOURCING, WHICH IS WORSE FOR THE
+   [CORR]   CONSOLIDATION.  BOTT/CLIFFORD PERIOD 8 has its PERIOD sourced and its MECHANISM absent --
+   [MAND]   and the mechanism that IS known is the REAL/COMPLEX/QUATERNIONIC TRICHOTOMY, which DOES NOT
+            RUN THROUGH (Z/8)^*.  The sourced COMPLEX CONTROL (period 2) shows the 8 is a REAL-SIDE
+            phenomenon, which is CONSISTENT WITH "quadratic" but DOES NOT IDENTIFY IT WITH THE
+            SQUARE-CLASS CLOCK.  A consistent typing is not a derivation
+   ITEM b5 VERDICT: THE ONE-CAUSE CONSOLIDATION IS NOT AVAILABLE, AND THE BRIEF'S OWN FALLBACK IS THE
+   [THM]    ANSWER -- A CLOCK AND A COLLECTION.  There IS a clock: (Z/8)^* = Z/2 x Z/2, and several
+   [MAND]   famous 8s are that clock read in different theories.  There is ALSO a collection: entries
+            whose 8 is sourced but whose mechanism is not, and entries whose mechanism is known to be
+            something else.  "THE FAMOUS 8s ARE THE SQUARE-CLASS CLOCK READ IN DIFFERENT THEORIES" IS
+            FORBIDDEN; the permitted form names WHICH 8s and says the rest are separated
+   ITEM b6 AND R214's TWO TESTS WERE RUN ON THE CONSOLIDATION BEFORE IT WAS REFUSED, so the refusal is
+   [MAND]   not merely procedural.  RESTATEMENT: against R65/R100/R197's existing mod-8 rows it LARGELY
+            STITCHES -- R197 already banks that the two banked mod-8 facts are ONE THEOREM SEEN TWICE
+            with evaluations that DISAGREE, and that the corpus's mod-8 null rate is 4.4% -- so even a
+            successful consolidation would have been mostly a stitch.  SCOPE: it fails, three entries
+            lying outside.  THE CONSOLIDATION WOULD HAVE FAILED BOTH TESTS, WHICH IS THE FIRST TIME
+            THIS WINDOW BOTH HAVE FIRED ON ONE SENTENCE
+   ITEM c  THE COMPLEMENTS.  (c1) THE R100 UPGRADE QUESTION IS ANSWERED NO: item (a) would give the
+   [MAND]   Maslov anomaly an ARITHMETIC ORIGIN only through the Gauss-sum phase, which is the
+            unsourced bridge -- so R100 keeps its banked status and gains NO cause.  THE ROUND'S
+            CANDIDATE GENUINE UPGRADE IS THE ONE THING IT COULD NOT DELIVER.  (c2) THE COSMOLOGICAL
+            SENTENCE IS VERIFIED AND BANKS as stated in (a3), consistent with the banked 577 thread.
+            (c3) THE QUASICRYSTAL ROW BANKS BY CONTRAST on the Heath-Brown pattern: the
+            crystallographic restriction forbids 8-fold rotation in periodic crystals (orders 1, 2, 3,
+            4, 6 only; the shrinking-octagon argument), and octagonal symmetry is physically realized
+            only in QUASICRYSTALS, under the sourced name AMMANN-BEENKER.  THE CODE CRYSTAL'S SYMMETRY
+            CLASS IS EXACTLY THE ONE PHYSICAL PERIODICITY CANNOT HOST.  A CONTRAST, NOT A PLACEMENT --
+            and 408's octagonal-number membership stays NULL-PRICED and is NOT evidence
+   ITEM c4 A DETAIL FROM THE SCAN WORTH RECORDING WITHOUT READING ANYTHING INTO IT: the trace that
+   [MAND]   forbids 8-fold symmetry is 2/sqrt(2) = sqrt(2), the tower's balance number appearing
+            NUMERICALLY AND UNNAMED inside the crystallographic restriction's proof.  NOTED AS A
+            COINCIDENCE AND PRICED AT R197's 4.4% CORPUS BASE RATE; NO ROUND MAY CITE IT AS A LINK
+   ITEM d  A SCOPE CORRECTION TO R212, APPENDED IN PASSING.  R212 recorded the Gauss-sum SIGN subtlety
+   [CORR]   as ENCYCLOPEDIA-ABSENT, having checked only the QR page.  THIS SCAN FINDS IT PRESENT ON THE
+   [MAND]   QUADRATIC GAUSS SUM PAGE, with Gauss's multi-year struggle quoted verbatim.  THE R212 FLAG
+            IS SCOPE-CORRECTED TO "ABSENT FROM THE QR PAGE, PRESENT ON THE GAUSS-SUM PAGE".  R212's
+            CONCLUSION IS UNAFFECTED -- its Gauss-sum placement was trimmed to a NAMING for a reason
+            that still holds, since what remains unsourced is the mod-8 PHASE and not the sign
+            discussion -- but the absence flag itself was over-broad and is corrected
+   FENCE   VERBATIM.  "THE FAMOUS 8s ARE THE SQUARE-CLASS CLOCK READ IN DIFFERENT THEORIES" IS
+   [MAND]   FORBIDDEN; the permitted form names the five admits and states that the other three are
+            SEPARATED.  THE THREE ABSENT ITEMS -- GAUSS-MILGRAM PHASE, ARF-BROWN Z/8, Cl_{n+8} TENSOR
+            FORMULA -- STAY OWN-KNOWLEDGE-FENCED and may not be typed.  THE BRIDGE IS MISSING AND NO
+            ROUND MAY SUPPLY IT FROM OWN KNOWLEDGE.  BOTT/CLIFFORD'S 8 IS REAL-SIDE (the complex
+            period-2 control is sourced) BUT IS NOT SHOWN TO BE THE SQUARE-CLASS CLOCK; a consistent
+            typing is not a derivation.  MASLOV IS ADMITTED BY CITATION FROM R100 AND THE CORPUS IS ITS
+            OWN SOURCE, stated at every use.  THE zeta_8-EXPRESSIBILITY OF THE GAUSS-SUM VALUES IS
+            OWN-KNOWLEDGE and marked as such.  "TWO REAL PRIMITIVE CHARACTERS IFF 8 | m" CARRIES ITS
+            RIDER (m/8 odd and squarefree; m = 16 has none).  THE E8 NUMERAL RISK IS TYPED APART: the
+            LIE-theoretic E8, the LATTICE E8 and the numeral 8 are THREE DIFFERENT OBJECTS.  THE
+            QUASICRYSTAL ROW IS A CONTRAST and 408's octagonal membership stays NULL-PRICED.  THE
+            sqrt(2) TRACE IS A COINCIDENCE AT THE 4.4% BASE RATE.  Dictionary throughout; A0 untouched.
+            THE COUNTING LAW: a clock, five readings of it and three separations supply no constraint,
+            bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The root cause is real and cheap — `(ℤ/8)* = ℤ/2 × ℤ/2` is the
+square-class group because every odd square is `1 mod 8`, and QR's second supplement is that clock read
+once (0 disagreements over 45 primes), with the cosmological corollary verified: every admissible prime
+sits in the **principal** square class and every crystal field sees `√2`. But the consolidation the round
+was built toward **is not available**, and the reason is precise rather than cautious: three of the eight
+famous 8s cannot be typed at all on the scanned material, they are exactly the three the scan confirms
+encyclopedia-absent, and **one of them is the bridge** — the Gauss sum's mod-4 evaluation is sourced and
+the mod-8 signature theorem is sourced, but the phase expression joining them is not, so the
+arithmetic-to-topology link carrying the claim's whole weight is the missing piece; worse for the
+consolidation, the declared hard case fails on **mechanism** rather than sourcing, since Clifford
+periodicity runs through the real/complex/quaternionic trichotomy and not through `(ℤ/8)*`, and the
+sourced complex control shows only that the 8 is real-side — *consistent with quadratic, not identified
+with the clock*. So the verdict is the brief's own fallback, **a clock and a collection**, and R214's two
+tests both fired on the same sentence for the first time this window: it would have been **largely a
+restatement** of R197's existing mod-8 rows even had it passed scope, which it does not.
+
+---
