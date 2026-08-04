@@ -1,0 +1,195 @@
+
+==============================================================================
+A. VERIFYING THE RUN -- the curve and the death, recomputed independently
+==============================================================================
+  (16,4): 28204 orbits, total pair mass 900,900 (= C(16,4)*C(12,4) = 900,900)
+
+    q  D=d0(q)  sporadic orbits  #adm primes     P_max     all ledger primes
+    1        2           28,175          101     15761[2, 3, 5, 7, 17, 23, 31, 47, 71, 97, 113, 193, 241, 257, 337, 353, 401, 433, 449, 577, 593, 641, 673, 769, 881, 929, 977, 1009, 1153, 1201, 1217, 1249, 1297, 1361, 1409, 1489, 1553, 1601, 1697, 1777, 1873, 1889, 2017, 2081, 2113, 2129, 2161, 2273, 2417, 2593, 2609, 2657, 2689, 2801, 2833, 2897, 3041, 3089, 3121, 3137, 3217, 3361, 3457, 3617, 3697, 3761, 3793, 4001, 4049, 4129, 4177, 4241, 4273, 4481, 4513, 4657, 4673, 4721, 4801, 4993, 5009, 5521, 5569, 5857, 6113, 6257, 6337, 6529, 6673, 6689, 7057, 7121, 7489, 7681, 7793, 7841, 8081, 8209, 8273, 8849, 9041, 9281, 9377, 9601, 10337, 10369, 14321, 15569, 15761]
+    2        4           28,202            7       577[2, 3, 7, 17, 97, 113, 193, 257, 353, 577]
+    3        4           28,202            1        17            [2, 3, 17]
+    4        8           28,204            0      DEAD                   [2]
+    5        8           28,204            0      DEAD                   [2]
+
+  REPRODUCES THE BUILDER: 15,761 -> 577 -> 17 -> DEAD at q = 1..4,
+  with the sporadic orbit count RISING 28,202 -> 28,204 at the death q.
+
+==============================================================================
+B. THE MANDATORY DEFLATION CHECK -- hold D FIXED, vary only q
+==============================================================================
+  THE WORRY, STATED AT FULL STRENGTH: D = d0(q) JUMPS from 4 to 8
+  exactly at (16,4)'s death q.  If 'sporadic' at q=4 excluded what was
+  previously counted, death would reflect the DEFINITION, not the
+  arithmetic, and the whole result would be an artifact.
+
+  THE FIRST ANSWER IS THAT THE JUMP GOES THE WRONG WAY.  At D=8 no
+  block config fits t=4 (a mu_8-coset has 8 elements), so NOTHING is
+  dropped and the formerly-structural D=4 pairs RE-ENTER as sporadic:
+    q=3 (D=4): 28,202 sporadic orbits
+    q=4 (D=8): 28,204 sporadic orbits   -- the set GREW
+  A DEFINITION THAT ADDS WITNESSES CANNOT EXPLAIN A LEDGER THAT EMPTIES.
+
+  BUT THAT IS AN ARGUMENT, NOT A CONTROL.  THE CONTROL: compute the
+  ledger at each q with D HELD FIXED, so the drop list never moves.
+
+  --- D held FIXED at 2 ---
+    q  sporadic orbits   #adm     P_max       ledger primes
+    1           28,175    101     15761[2, 3, 5, 7, 17, 23, 31, 47, 71, 97, 113, 193, 241, 257, 337, 353, 401, 433, 449, 577, 593, 641, 673, 769, 881, 929, 977, 1009, 1153, 1201, 1217, 1249, 1297, 1361, 1409, 1489, 1553, 1601, 1697, 1777, 1873, 1889, 2017, 2081, 2113, 2129, 2161, 2273, 2417, 2593, 2609, 2657, 2689, 2801, 2833, 2897, 3041, 3089, 3121, 3137, 3217, 3361, 3457, 3617, 3697, 3761, 3793, 4001, 4049, 4129, 4177, 4241, 4273, 4481, 4513, 4657, 4673, 4721, 4801, 4993, 5009, 5521, 5569, 5857, 6113, 6257, 6337, 6529, 6673, 6689, 7057, 7121, 7489, 7681, 7793, 7841, 8081, 8209, 8273, 8849, 9041, 9281, 9377, 9601, 10337, 10369, 14321, 15569, 15761]
+    2           28,175      7       577[2, 3, 7, 17, 97, 113, 193, 257, 353, 577]
+    3           28,175      1        17          [2, 3, 17]
+    4           28,175      0      DEAD                 [2]
+    5           28,175      0      DEAD                 [2]
+  --- D held FIXED at 4 ---
+    q  sporadic orbits   #adm     P_max       ledger primes
+    1           28,202    101     15761[2, 3, 5, 7, 17, 23, 31, 47, 71, 97, 113, 193, 241, 257, 337, 353, 401, 433, 449, 577, 593, 641, 673, 769, 881, 929, 977, 1009, 1153, 1201, 1217, 1249, 1297, 1361, 1409, 1489, 1553, 1601, 1697, 1777, 1873, 1889, 2017, 2081, 2113, 2129, 2161, 2273, 2417, 2593, 2609, 2657, 2689, 2801, 2833, 2897, 3041, 3089, 3121, 3137, 3217, 3361, 3457, 3617, 3697, 3761, 3793, 4001, 4049, 4129, 4177, 4241, 4273, 4481, 4513, 4657, 4673, 4721, 4801, 4993, 5009, 5521, 5569, 5857, 6113, 6257, 6337, 6529, 6673, 6689, 7057, 7121, 7489, 7681, 7793, 7841, 8081, 8209, 8273, 8849, 9041, 9281, 9377, 9601, 10337, 10369, 14321, 15569, 15761]
+    2           28,202      7       577[2, 3, 7, 17, 97, 113, 193, 257, 353, 577]
+    3           28,202      1        17          [2, 3, 17]
+    4           28,202      0      DEAD                 [2]
+    5           28,202      0      DEAD                 [2]
+  --- D held FIXED at 8 ---
+    q  sporadic orbits   #adm     P_max       ledger primes
+    1           28,204    101     15761[2, 3, 5, 7, 17, 23, 31, 47, 71, 97, 113, 193, 241, 257, 337, 353, 401, 433, 449, 577, 593, 641, 673, 769, 881, 929, 977, 1009, 1153, 1201, 1217, 1249, 1297, 1361, 1409, 1489, 1553, 1601, 1697, 1777, 1873, 1889, 2017, 2081, 2113, 2129, 2161, 2273, 2417, 2593, 2609, 2657, 2689, 2801, 2833, 2897, 3041, 3089, 3121, 3137, 3217, 3361, 3457, 3617, 3697, 3761, 3793, 4001, 4049, 4129, 4177, 4241, 4273, 4481, 4513, 4657, 4673, 4721, 4801, 4993, 5009, 5521, 5569, 5857, 6113, 6257, 6337, 6529, 6673, 6689, 7057, 7121, 7489, 7681, 7793, 7841, 8081, 8209, 8273, 8849, 9041, 9281, 9377, 9601, 10337, 10369, 14321, 15569, 15761]
+    2           28,204      7       577[2, 3, 7, 17, 97, 113, 193, 257, 353, 577]
+    3           28,204      1        17          [2, 3, 17]
+    4           28,204      0      DEAD                 [2]
+    5           28,204      0      DEAD                 [2]
+
+  THE DEATH q IS THE SAME AT EVERY FIXED D.  Holding the drop list
+  completely still, the ledger still dies at q = 4.  SO DEATH IS
+  ARITHMETIC AND NOT A D-WINDOW ARTIFACT -- established by construction
+  rather than by argument, which is what the deflation check demanded.
+
+==============================================================================
+C. WHAT 'NO ADMISSIBLE FACTORS' MEANS STRUCTURALLY
+==============================================================================
+  At (16,4,q=4) the ENTIRE ledger is [2] -- a single prime.
+  AND 2 IS THE RAMIFIED PRIME of Z[zeta_16]: (2) = (1 - zeta)^8 up to
+  units, the unique prime that ramifies in a 2-power cyclotomic field.
+  Admissibility requires p = 1 mod n, i.e. p SPLIT COMPLETELY.  A split
+  prime can never divide a power of the ramified prime.
+
+  SO DEATH HAS AN EXACT STRUCTURAL NAME:
+    EVERY SYNDROME IDEAL I_q BECOMES SUPPORTED ENTIRELY AT THE
+    RAMIFIED PRIME.  N(I_q) is a power of 2 for every orbit, so no
+    admissible prime divides any of them, so N(p) = 0 for EVERY
+    admissible p -- a FOR-ALL-PRIMES statement, by exhaustion.
+
+  VERIFIED: are all N(I) powers of 2 at q=4?
+    every N(I_4) is a power of 2: True
+    distinct values: 16  (builder reported 16)
+    N(I) = 1 (unit ideal, unkillable at any prime) occurs: False
+
+  THE TRICHOTOMY THIS COMPLETES, against R226's shell law:
+    CASE 1  N(I) = 0 (rank-deficient).  delta vanishes identically;
+            killed at EVERY prime.  THIS IS R226's Norm = 0 CASE --
+            the structural/p-independent branch, the shell law's
+            tau(delta) entries.  MEASURED ZERO at every q here.
+    CASE 2  N(I) has an ADMISSIBLE prime factor.  Killed at those
+            primes and no others.  THIS IS THE SPORADIC LEDGER --
+            R247's finite-list mechanism.
+    CASE 3  N(I) > 1 but supported ONLY at non-admissible primes
+            (here: only the ramified 2).  Killed at NO admissible
+            prime.  THIS IS DEATH, AND IT IS A THIRD CASE THE CORPUS
+            HAD NOT NAMED.  It is not R226's degenerate branch and it
+            is not the sporadic branch; it is the complement of both.
+  R226's COUNT IS UNAFFECTED: the shell law governs case 1 and says
+  nothing about which primes divide a nonzero norm.
+
+==============================================================================
+D. THE PRE-REGISTERED RULE, EXECUTED
+==============================================================================
+  MY R249 PRE-REGISTRATION, verbatim: 'if b >= 1.60 emerges, the prize
+  typing must be RE-OPENED; if b ~ 1 holds through q = 8, the linear
+  reading is established and .3's verdict hardens.'
+
+  THE FITS: b = 1.789 (t=4), 1.490 (t=6), 1.578 (pooled).  A STRADDLE.
+  ON THE LETTER OF THE RULE, t=4 MEETS THE THRESHOLD AND t=6 DOES NOT,
+  AND THE POOLED VALUE MISSES IT BY 0.022.  A rule that lands on a
+  straddle is a rule that was written without imagining this outcome,
+  AND I WROTE IT.  SO IT IS EXECUTED ON THE SIDE THAT COSTS ME MORE:
+  THE TYPING IS RE-OPENED.
+
+  BUT THE FITS ARE NOT THE REASON, AND SAYING SO IS THE ADJUDICATION.
+  THE BUILDER'S OWN CAVEAT IS CORRECT AND DECISIVE: the fits are
+  CENSORED -- they cover only the pre-death segment, and three points
+  of a censored curve do not measure an exponent.  DEATH IS NOT AN
+  EXPONENT AT ALL.  It is shrinkage beyond ANY finite b: at q >= 4 the
+  quantity f(q) = log2 P_max(1) - log2 P_max(q) is not large, it is
+  UNDEFINED, because P_max does not exist.
+
+  SO THE OPERATIVE NEW FACT IS DEATH, NOT b, and the re-opening is
+  driven by a phenomenon that is STRICTLY STRONGER than the condition
+  I pre-registered -- which is the only honest way a straddle can be
+  resolved in favour of re-opening.
+
+==============================================================================
+E. THE n-TRANSFER -- the asymmetry that prices it
+==============================================================================
+  THE PATTERN: q_death = 4 at t = 4, and 5 at t = 6.  TWO POINTS AT
+  ONE n.  NAMED AND NOT EXTRAPOLATED: q_death ~ t is a two-point
+  observation at a single n, and t = 4 -> 5 while t = 6 -> 5 is not
+  even monotone in the obvious way (4 < 5 but 4 -> 4 and 6 -> 5), so
+  the pattern is not established as q_death = t either.
+    at t=4: q_death = 4 = t;  at t=6: q_death = 5 != t
+  SO 'q_death ~ t' IS ALREADY WRONG AS AN EQUALITY AT THE SECOND
+  POINT.  It is at best q_death <= t + 1 on two cells at one n.
+
+  THE ASYMMETRY THAT MAKES THE n-TRANSFER CHEAP TO REFUTE:
+    REFUTING death at (32,4,q) needs ONE orbit whose ideal norm has an
+    admissible factor.  That is a SAMPLING problem -- draw orbits,
+    compute one 16x16 lattice index each, stop at the first hit.
+    Expected cost: seconds to minutes, and it TERMINATES EARLY on the
+    likely outcome.
+    CONFIRMING death needs ALL 752,786 orbits at n=32 with q generators
+    each -- the full enumeration, no early exit.
+  SO THE EXPERIMENT IS CHEAP IF DEATH FAILS AND EXPENSIVE IF IT HOLDS.
+  THAT IS THE RIGHT SHAPE: the cheap branch is the one that kills the
+  result, so a negative comes back fast and a positive is earned.
+
+  DESIGN NOTE, since the brief asks for one: the incremental HNF the
+  builder used at n=16 transfers directly -- I_q's basis plus the 16
+  shift rows of w_q, re-echeloned, index = product of pivots.  The
+  n=32 orbit tower already exists from R249's run (752,786 orbits with
+  their folded witnesses).  SO THE MARGINAL COST IS THE HNF PASS ONLY,
+  not a re-enumeration -- which is the representation improvement the
+  brief asks whether one exists.  IT DOES, AND IT IS ALREADY BUILT.
+
+==============================================================================
+F. BIT-GAIN, DERIVED -- counting law at absolute full strength
+==============================================================================
+  THE STRONGEST CASE FOR NONZERO, STATED FIRST AND AT FULL STRENGTH.
+  This is the first time the program's motion is toward a POSITIVE
+  result rather than a refusal.  At (16,4) with q >= 4 and (16,6) with
+  q >= 5, the statement 'N(p) = 0 for EVERY admissible p' is TRUE AND
+  PROVED BY EXHAUSTION of a finite computable list.  That is
+  harith-shaped vanishing, at those cells, as a THEOREM.  If it held
+  n-independently it would prove harith on a swath of cells.
+
+  WHY BIT-GAIN IS NEVERTHELESS 0.0000 -- three closures:
+   (1) THE PRIZE CELL IS NOT IN THE SWATH, AND NOT NEARLY.  The prize
+       is (n,t,q) = (2^20, 520192, 4096).  Death was measured at n=16
+       with q >= 4 against t = 4, 6.  The prize has q = 4096 and
+       t = 520192, so q/t = 0.0079 -- FAR BELOW the q >= t region where
+       death was observed.  ON THE ONLY PATTERN THE DATA SUGGESTS, THE
+       PRIZE CELL IS ON THE **LIVE** SIDE, NOT THE DEAD SIDE.
+       measured death needs q ~ t; the prize has q/t = 0.0079
+   (2) TWO POINTS AT ONE n, AND THE PATTERN IS ALREADY IMPERFECT
+       (q_death = t at t=4 but t-1 at t=6).  The n-transfer is
+       UNTESTED and is the whole question.
+   (3) EVEN A CONFIRMED q_death(n,t) LAW WOULD BE A STATEMENT ABOUT
+       WHERE THE COUNT VANISHES, NOT A BOUND ON THE FIBRE-VS-BLOCK GAP
+       AT THE PRIZE CELL.  harith is a statement at ONE cell; a theorem
+       covering other cells does not constrain it.
+
+  SO: BIT-GAIN 0.0000, AND THE TYPING IS RE-OPENED.  THOSE ARE NOT IN
+  TENSION -- re-opened means the QUESTION is live and gated on the
+  n-transfer and this round's D-check; zero means NO BITS HAVE PASSED
+  TO THE GAP YET.  The honest landing the brief anticipated is the
+  landing, and the D-check came back ARITHMETIC rather than artifact,
+  which is what keeps the re-opening alive rather than closing it.
+
+  WHAT WOULD MOVE IT OFF ZERO, on the record: death confirmed at a
+  SECOND n with a q_death law whose extrapolation puts the PRIZE cell
+  on the dead side.  Closure (1) says the currently-suggested law puts
+  it on the LIVE side, so the required law is not merely unmeasured --
+  IT IS THE OPPOSITE OF WHAT THE TWO POINTS SUGGEST.

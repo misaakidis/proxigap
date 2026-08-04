@@ -48481,3 +48481,204 @@ invariant).
          and .3's caveat (ii) says a second t at n=32 is what the growth model
          most needs, so this is the item whose cost is worth paying next
 ```
+
+## R251 (the P_max(q) curve; ledger death; my pre-registered rule executed) — **THE DEFLATION CHECK COMES BACK ARITHMETIC, AND IT IS DECIDED BY A CONTROL RATHER THAN AN ARGUMENT: holding the D-window FROZEN at 2 (28,175 sporadic orbits at every q, drop list never moving), the ledger STILL dies at q = 4 — and the same at D frozen to 4 and to 8. Death is not a D-window artifact.** The first answer was already that the jump goes the *wrong way* — at D = 8 nothing is dropped, so the formerly-structural D = 4 pairs RE-ENTER and the witness set GROWS 28,202 → 28,204 at the death q, and a definition that ADDS witnesses cannot empty a ledger — but that is an argument, and the frozen-D control is a control. **My pre-registered rule lands on a STRADDLE (b = 1.789 at t=4, 1.490 at t=6, 1.578 pooled — missing the 1.60 threshold by 0.022), a case I did not imagine when I wrote it, so it is executed on the side that costs me more: THE TYPING IS RE-OPENED. But the fits are not the reason and saying so is the adjudication — the fits are CENSORED, and DEATH IS NOT AN EXPONENT AT ALL: beyond q_death, `f(q)` is not large but UNDEFINED, which is strictly stronger than any finite `b`.** Death gets an exact structural name — **every `N(I_q)` becomes supported only at NON-ADMISSIBLE primes, at (16,4) only the RAMIFIED 2 (all 16 distinct values are powers of 2, verified; none is the unit ideal)** — completing a **trichotomy** whose third case the corpus had not named. **BIT-GAIN 0.0000 and re-opened are not in tension**, and the decisive closure is the one that cuts against the excitement: **death was measured where `q ≈ t`, and the prize has `q/t = 0.0079` — on the only pattern the data suggests, THE PRIZE CELL IS ON THE LIVE SIDE, NOT THE DEAD SIDE** (2026-08-04)
+
+*Adjudicates `experiments/pmax_q_curve_16.py` / `_out.txt` (d7061cb). Independent checking in `experiments/r251_death_typing.py`, transcript `..._out.txt` — the curve, the death and the frozen-D control are recomputed from scratch with an independent lattice-index routine. **Counting law at absolute full strength; BIT-GAIN 0; A0 untouched.***
+
+### R251.0 (a) VERIFYING THE RUN
+
+```text
+   ITEM v1  THE CURVE REPRODUCES INDEPENDENTLY at (16,4): 28,204 orbits over
+   [OK]     900,900 pairs, and P_max = 15,761 -> 577 -> 17 -> DEAD at q = 1..4,
+            with the full ledger prime sets matching (101 admissible at q=1,
+            7 at q=2, 1 at q=3, 0 at q=4)
+
+   ITEM v2  AND THE BUILDER'S GATES ARE THE RIGHT ONES AND PASSED: q=1 must
+   [OK]     reproduce P_max = 15,761 / 104,593 and R246's census cells; q=2
+            must reproduce 577 / 4,049, the banked admissible sets, the 12
+            dropped D=4 pairs and the banked predictor at p=17.  The
+            divisibility chain N(I_q) | N(I_{q-1}) is asserted per orbit per q
+            (187,279 + 353,408 times) -- the direction R249 called a theorem,
+            here also a runtime check.  Zero rank-deficient AND zero
+            unit-ideal orbits at every q, which is the check that keeps P_max
+            undefined-by-exhaustion rather than undefined-by-non-vanishing
+```
+
+### R251.1 (d) THE MANDATORY DEFLATION CHECK — decided by a control
+
+```text
+   THE WORRY AT FULL STRENGTH: D = d0(q) jumps 4 -> 8 exactly at (16,4)'s
+   death q.  If "sporadic" at q=4 excluded what was previously counted, death
+   would reflect the DEFINITION and the whole result would be an artifact.
+
+   FIRST ANSWER -- THE JUMP GOES THE WRONG WAY.  No D=8 block config fits
+   t = 4 (a mu_8-coset has 8 elements), so at q >= 4 NOTHING is dropped and
+   the formerly-structural D=4 pairs RE-ENTER as sporadic:
+       q=3 (D=4): 28,202 sporadic orbits
+       q=4 (D=8): 28,204 sporadic orbits    -- THE SET GREW
+   A DEFINITION THAT ADDS WITNESSES CANNOT EXPLAIN A LEDGER THAT EMPTIES.
+
+   BUT THAT IS AN ARGUMENT, NOT A CONTROL.  THE CONTROL: recompute the whole
+   curve with D HELD FIXED, so the drop list never moves at all.
+       D FROZEN AT 2 : 28,175 orbits at every q; ledger [2,3,17] at q=3
+                       -> [2] at q=4.  DEAD AT q = 4.
+       D FROZEN AT 4 : 28,202 orbits at every q.  DEAD AT q = 4.
+       D FROZEN AT 8 : 28,204 orbits at every q.  DEAD AT q = 4.
+   THE DEATH q IS IDENTICAL AT EVERY FIXED D.  SO DEATH IS ARITHMETIC AND
+   NOT A D-WINDOW ARTIFACT -- ESTABLISHED BY CONSTRUCTION RATHER THAN BY
+   ARGUMENT, which is what the deflation check demanded.  MISTYPE-IS-THE-
+   RESULT WAS ARMED AND DID NOT FIRE.
+```
+
+### R251.2 (c)+(d) TYPING THE DEATH, AND THE THIRD CASE
+
+```text
+   ITEM c1  THE STRUCTURAL NAME, AT (16,4).  The entire q=4 ledger is the
+   [MEAS]   single prime 2, and 2 is the RAMIFIED prime of Z[zeta_16]
+   [OK]     ((2) = (1 - zeta)^8 up to units, the unique ramified prime in a
+            2-power cyclotomic field).  Admissibility requires p = 1 mod n,
+            i.e. SPLIT COMPLETELY, and a split prime can never divide a power
+            of the ramified prime.  VERIFIED: every N(I_4) is a power of 2
+            (all 16 distinct values), and NONE is the unit ideal -- so the
+            ideals are nontrivial and simply carry no admissible support
+
+   ITEM c2  ⚠ AND THAT SHARPER FORM DOES NOT GENERALISE -- a correction to my
+   [CORR]   own script's framing, caught by reading the builder's t=6 table
+            against it.  At (16,6, q=5) the ledger is {2, 3}, not {2}: the
+            non-admissible support includes an UNRAMIFIED inert/split-partial
+            prime as well.  SO THE GENERAL NAME IS "SUPPORTED ENTIRELY AT
+            NON-ADMISSIBLE PRIMES", and "supported at the ramified prime
+            alone" is the (16,4) SPECIAL CASE.  My section C stated the
+            special case as the general one, verified it at (16,4) only, and
+            would have shipped an over-generalisation had the t=6 table not
+            been read against it
+
+   ITEM c3  THE TRICHOTOMY THIS COMPLETES, against R226's shell law:
+   [ADJ]      CASE 1  N(I) = 0 (rank-deficient): delta vanishes identically,
+                      killed at EVERY prime.  THIS IS R226's Norm = 0 CASE --
+                      the p-independent branch, the shell law's tau entries.
+                      MEASURED ZERO at every q here.
+              CASE 2  N(I) has an ADMISSIBLE prime factor: killed at those
+                      primes only.  THIS IS THE SPORADIC LEDGER, R247's
+                      finite-list mechanism.
+              CASE 3  N(I) > 1 but supported ONLY at non-admissible primes:
+                      killed at NO admissible prime.  THIS IS DEATH, AND THE
+                      CORPUS HAD NOT NAMED IT.  It is neither R226's
+                      degenerate branch nor the sporadic branch -- it is the
+                      complement of both.
+            R226's COUNT IS UNAFFECTED: the shell law governs case 1 and says
+            nothing about which primes divide a NONZERO norm
+
+   ITEM c4  WHAT IS TRUE AT THOSE CELLS, STATED AS THE THEOREM IT IS: at
+   [THM]    (16,4) with q >= 4 and (16,6) with q >= 5, N(p) = 0 FOR EVERY
+            ADMISSIBLE p -- a for-all-primes statement, proved by exhaustion
+            of a finite computable list.  THAT IS HARITH-SHAPED VANISHING AT
+            THOSE CELLS.  It is a theorem about those cells and nothing else
+```
+
+### R251.3 (b) THE PRE-REGISTERED RULE, EXECUTED
+
+```text
+   MY R249 PRE-REGISTRATION, verbatim: "if b >= 1.60 emerges, the prize typing
+   must be RE-OPENED; if b ~ 1 holds through q = 8, the linear reading is
+   established and .3's verdict hardens."
+
+   THE FITS STRADDLE IT: b = 1.789 (t=4) MEETS the threshold, b = 1.490 (t=6)
+   does not, and the pooled 1.578 MISSES BY 0.022.  A RULE THAT LANDS ON A
+   STRADDLE IS A RULE WRITTEN WITHOUT IMAGINING THIS OUTCOME, AND I WROTE IT.
+   IT IS THEREFORE EXECUTED ON THE SIDE THAT COSTS ME MORE: THE TYPING IS
+   RE-OPENED.
+
+   BUT THE FITS ARE NOT THE REASON, AND SAYING SO IS THE ADJUDICATION.  The
+   builder's own caveat is correct and decisive: THE FITS ARE CENSORED --
+   they cover only the pre-death segment, and three points of a censored
+   curve do not measure an exponent.  DEATH IS NOT AN EXPONENT AT ALL: beyond
+   q_death the quantity f(q) = log2 P_max(1) - log2 P_max(q) is not large, it
+   is UNDEFINED, because P_max does not exist.  SO THE OPERATIVE NEW FACT IS
+   DEATH, NOT b, and the re-opening rests on a phenomenon STRICTLY STRONGER
+   than the condition I pre-registered -- which is the only honest way a
+   straddle resolves in favour of re-opening.
+
+   WHAT RE-OPENING CONCRETELY MEANS, since a word is not an action:
+     (1) R249's section-3 verdict ("q-shrinkage loses to n-growth by 48x") is
+         SUPERSEDED IN ITS MECHANISM: it modelled shrinkage as a finite
+         exponent and death is not one.  Its CONCLUSION survives for a
+         different reason -- see .4 closure (1) -- and it must no longer be
+         cited via the exponent argument.
+     (2) The q > 1 axis moves from "priced and closed" to "live and gated",
+         gated on exactly two things: the n-transfer of death, and this
+         round's D-check (which passed).
+     (3) A pre-registration is owed for the next gate, and is given in .5.
+```
+
+### R251.4 (f) BIT-GAIN, DERIVED — and the closure that cuts against the excitement
+
+```text
+   THE STRONGEST CASE FOR NONZERO, STATED FIRST.  This is the first time the
+   program's motion is toward a POSITIVE result rather than a refusal.  At the
+   dead cells "N(p) = 0 for every admissible p" is TRUE AND PROVED.  If that
+   held n-independently it would prove harith on a swath of cells.
+
+   THREE CLOSURES:
+    (1) THE PRIZE CELL IS ON THE **LIVE** SIDE, NOT THE DEAD SIDE, AND THIS IS
+        THE DECISIVE ONE BECAUSE IT USES THE DATA'S OWN PATTERN AGAINST THE
+        HOPE.  Death was measured where q is COMPARABLE TO t (q_death = 4 at
+        t = 4, 5 at t = 6).  The prize is (n,t,q) = (2^20, 520192, 4096), so
+        q/t = 0.0079 -- FAR BELOW the q ~ t region where death occurs.  ON THE
+        ONLY PATTERN THE DATA SUGGESTS, THE PRIZE IS NOWHERE NEAR DEAD.
+    (2) TWO POINTS AT ONE n, AND THE PATTERN IS ALREADY IMPERFECT: q_death = t
+        at t = 4 but t - 1 at t = 6, so "q_death = t" is FALSE at the second
+        point and the honest form is q_death <= t on two cells at one n.  The
+        n-transfer is untested and is the whole question.
+    (3) EVEN A CONFIRMED q_death(n,t) LAW WOULD LOCATE WHERE THE COUNT
+        VANISHES, NOT BOUND THE FIBRE-VS-BLOCK GAP AT THE PRIZE CELL.  harith
+        is a statement at ONE cell; theorems covering other cells do not
+        constrain it.
+
+   BIT-GAIN 0.0000, AND THE TYPING IS RE-OPENED.  THOSE ARE NOT IN TENSION:
+   re-opened means the QUESTION is live and gated; zero means NO BITS HAVE
+   PASSED TO THE GAP.  The D-check returning ARITHMETIC is what keeps the
+   re-opening alive rather than closing it on the spot.
+
+   WHAT WOULD MOVE IT OFF ZERO, ON THE RECORD: death confirmed at a SECOND n
+   with a q_death law whose extrapolation puts the PRIZE cell on the dead
+   side.  CLOSURE (1) SAYS THE CURRENTLY-SUGGESTED LAW PUTS IT ON THE LIVE
+   SIDE -- so the required law is not merely unmeasured, IT IS THE OPPOSITE OF
+   WHAT THE TWO POINTS SUGGEST.  That is the sharpest honest statement
+   available and it is deliberately uncomfortable.
+```
+
+### R251.5 (e) THE n-TRANSFER — cost, design, and the next pre-registration
+
+```text
+   THE ASYMMETRY IS THE PRICE.  REFUTING death at (32,4,q) needs ONE orbit
+   whose ideal norm carries an admissible factor -- a SAMPLING problem with
+   EARLY EXIT: draw orbits, compute one 16x16 lattice index each, stop at the
+   first hit.  SECONDS TO MINUTES.  CONFIRMING death needs ALL 752,786 orbits
+   with q generators each, no early exit.  SO THE CHEAP BRANCH IS THE ONE THAT
+   KILLS THE RESULT -- a negative returns fast and a positive is earned, which
+   is the right shape for a result this tempting.
+
+   THE DESIGN, since the brief asks whether a smarter representation exists:
+   IT DOES AND IT IS ALREADY BUILT.  R249's n=32 run produced the orbit tower
+   (752,786 orbits with their folded witnesses) and the builder's incremental
+   HNF transfers verbatim -- I_q's basis plus the 16 shift rows of w_q,
+   re-echeloned, index = product of pivots.  THE MARGINAL COST IS THE HNF PASS
+   ONLY, NOT A RE-ENUMERATION.  The 40-90 minute price quoted for q=2 alone
+   was for a from-scratch pass; incrementally, q = 3..5 is a continuation of a
+   tower already standing.
+
+   PRE-REGISTERED, BEFORE THE DATA EXISTS, AND CHOSEN SO EITHER OUTCOME IS
+   INFORMATIVE:
+     IF (32,4) shows NO death at q <= 8, then death is n-DEPENDENT, the
+       q_death <= t reading is refuted at the second n, and the q axis returns
+       to closed -- I will say so and re-close it.
+     IF (32,4) dies at some q_death <= 8, then q_death is measured at a second
+       n and the LAW becomes fittable; the typing stays open and the next
+       question is whether q_death grows with n fast enough to ever reach a
+       cell with q << t.
+     EITHER WAY, closure (1) of .4 stands unless the fitted law puts the prize
+       on the dead side, and I commit now to reporting that comparison
+       explicitly rather than reporting only the death.
+```
