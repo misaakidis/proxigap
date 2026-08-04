@@ -42355,3 +42355,126 @@ looks when rendered* a **conservation form**) and nothing more; and Birkhoff's f
 explicitly **not** a fourth member of the reversed-scope-stamp family.
 
 ---
+
+## R212 (the arithmetic round) — **three namings bank and the fourth is trimmed by its own scan**: admissibility's rarity becomes a **theorem** (density `1/φ(2^v) = 2^{−(v−1)}`, so `2^{−19}` at the prize and `2^{−407}` at the universe prime), R207's uncited step is **attributed to QR's second supplement** with the source verbatim, and the Dirichlet consolidation banks **only its verified half** — conductor theory and the L-function role are *gap-pending-refetch*, so the brief's three-part claim ships as one part plus two registered follow-ups; the Siegel rhyme is priced **named-not-identified**, and Heath-Brown's dichotomy earns its place by **contrast**: its horns are both good where R124's inversion has both bad (2026-08-04)
+
+*Adjudicates `notes/arithmetic_round.md` with `notes/arithmetic_scan.md` consumed first. Verification in
+`experiments/r212_arithmetic.py`, transcript `experiments/r212_arithmetic_out.txt`. **The scan's own gaps
+are carried unsmoothed and are load-bearing in item (b). Counting law; the window's three collect-by-*
+instances stand as the type warning; BIT-GAIN 0.***
+
+### R212.0 Verdicts
+
+```text
+   ITEM d  ADMISSIBILITY'S RARITY IS A THEOREM, AND THIS IS THE ROUND'S BEST ROW.  The admissible primes
+   [THM]    p = 1 mod n with n = 2^v are exactly those with TRIVIAL FROBENIUS in Q(zeta_n)/Q -- R180's
+   [EXACT]  banked Frobenius-frozen locus -- and Dirichlet's theorem gives their density as 1/phi(n),
+            SOURCED EXACTLY.  THE 2-POWER SPECIALIZATION IS ARITHMETIC DONE HERE AND STATED AS A
+            COMPOSITION, since the page does not write it out: phi(2^v) = 2^{v-1}, so THE DENSITY IS
+            2^{-(v-1)}.  AT THE PRIZE, 2^{-19}; AT THE UNIVERSE PRIME, 2^{-407}.  ADMISSIBILITY IS
+            EXPONENTIALLY RARE AND THE RARITY IS QUANTIFIED BY A CLASSICAL THEOREM
+   ITEM d2 AND THE TYPE OF THE STATEMENT IS STAMPED, BECAUSE IT IS EASY TO MISREAD: THIS IS A DENSITY
+   [MAND]   AMONG PRIMES, NOT A PROBABILITY THAT ANY GIVEN INSTANCE IS ADMISSIBLE, and it says NOTHING
+            about WHERE the least admissible prime sits.  F(v)'s EXISTENCE is Dirichlet's theorem;
+            F(v)'s SIZE is the least-prime-in-AP problem, LINNIK-SHAPED, NOT FOUND IN THIS SCAN PASS
+            AND [OK]-FENCED exactly as the brief anticipated.  THE EXISTENCE/SIZE SPLIT IS THE ROW
+   ITEM d3 R131's TWO-SELECTION-PRINCIPLES SPLIT GAINS ONE SENTENCE: the selection runs over an
+   [NAME]   EXPONENTIALLY THINNING SET whose thinning rate is exactly the crystal's own 2^{-(v-1)}.
+            A NAMING OF A BANKED ROW, ZERO BITS -- and it does NOT bear on which selection principle is
+            right, only on the size of the set both range over
+   ITEM d4 THE F(v)-SMALLNESS MEASURABLE IS REGISTERED AND NOT RUN, WITH THE NULL DISCIPLINE NAMED IN
+   [OPEN]   ADVANCE: is F(v) = 3*2^408 + 1 anomalously SMALL against the least-prime heuristic for its
+   [MAND]   progression?  R134/R173's PRECEDENT IS BINDING -- the Proth flag was killed by mechanism
+            once already, and R191 banked the memberships as NULL-ORDINARY -- so no run may report a
+            smallness finding without its matched null, and no round may cite this registration as
+            though it had run
+   ITEM c  R207's UNCITED STEP IS ATTRIBUTED, AND THE SOURCE IS VERBATIM.  QR's SECOND SUPPLEMENTARY
+   [NAME]   LAW is sourced in the "+-1 mod 8" form: (2|p) = +1 iff p = +-1 mod 8.  R207's downstream
+   [EXACT]  step -- admissibility forces p = 1 mod 16, hence p = 1 mod 8, hence 2 is a quadratic
+            residue, hence a power-of-2 cofactor lands in the residues automatically -- IS THAT
+            SUPPLEMENT IN ACTION, and it was uncited.  Verified at six admissible primes (17, 97, 113,
+            193, 241, 257), 6/6.  THE ATTRIBUTION IS APPENDED TO R207's ROW.  A BANKED ROW ACQUIRING
+            ITS CLASSICAL NAME IS HYGIENE, NOT CONTENT -- ZERO BITS, AND THE CITE MATTERS
+   ITEM c2 BUT THE GAUSS-SUM-PROOF PLACEMENT IS TRIMMED TO A NAMING, AND THE SCAN IS WHAT TRIMS IT.
+   [CORR]   The brief proposes "a consolidation of the Gauss-sum cluster, typed not collected" --
+   [MAND]   reciprocity as what the provable-magnitude apparatus proves when pointed at arithmetic.  THE
+            PROOF LINEAGE IS SOURCED, BUT THE SIGN SUBTLETY IS CONFIRMED ENCYCLOPEDIA-ABSENT.  AND THE
+            SIGN IS EXACTLY WHERE THE CONTENT WOULD LIVE: the magnitude of the Gauss sum is the easy
+            half and is what the corpus already banks; the SIGN is the famously hard half and is the
+            part a genuine consolidation would have to type.  SO THE PLACEMENT BANKS AS A NAMING ONLY,
+            with any sign-touching claim OWN-KNOWLEDGE-FENCED.  R138's transpose-reciprocity row and
+            R45's Langlands framing are CONSULTED AND NOT COMPOSED WITH -- no reciprocity composition
+            is attempted, and the counting law applies to every prize-adjacent phrasing of the
+            magnitude
+   ITEM b  THE DIRICHLET NAMING CONSOLIDATION BANKS ONLY ITS VERIFIED HALF, AND THE SCAN'S GAP IS
+   [CORR]   LOAD-BEARING RATHER THAN COSMETIC.  A Dirichlet character mod m IS a character of (Z/m)^*,
+   [MAND]   so the odd sector's own basis has a classical name -- and the DEFINITION and ORTHOGONALITY
+            are sourced EXACT, which is the half that banks.  BUT CONDUCTOR/PRIMITIVITY, THE
+            REAL-CHARACTER CLASSIFICATION AND THE L-FUNCTION ROLE ARE GAP-PENDING-REFETCH:
+            TOC-present, body not captured.  THEY ARE UNVERIFIED, NOT ABSENT, and the distinction is
+            kept.  SO THE BRIEF'S THREE-PART CLAIM SHIPS AS ONE PART PLUS TWO REGISTERED FOLLOW-UPS,
+            and no round may lean on conductor theory here until the refetch lands
+   ITEM b2 AND R177's (a3) FENCE TRAVELS VERBATIM, WHICH IS THE WHOLE POINT OF THE ITEM: these are
+   [MAND]   (Z/n)^* CHARACTERS, THE PROVABLE sqrt(p) MAGNITUDE BELONGS TO F_p^* CHARACTERS, AND THE
+            INHERITANCE BETWEEN THE TWO GROUPS REMAINS THE UNBANKED STEP.  DIRICHLET VOCABULARY MUST
+            NOT BE ALLOWED TO SMUGGLE IT.  A classical name for a basis is a name for that basis and
+            transports nothing across the gap
+   ITEM e  THE SIEGEL RHYME IS PRICED AND BANKS AS CALIBRATION, NAMED AND NOT IDENTIFIED.  The shape
+   [NAME]   match is exact and worth stating once: AN EXCEPTIONAL OBJECT WHOSE ABSENCE IS CONJECTURED,
+   [MAND]   UNPROVEN BY CURRENT METHODS, AND WHOSE POSSIBLE PRESENCE BLOCKS EFFECTIVITY -- with the
+            ineffectivity sourced verbatim ("no explicit way to calculate C(epsilon)").  BUT A ZERO OF
+            AN L-FUNCTION AND A COLLIDING PAIR ARE DIFFERENT TYPES AND NO MAP EXISTS.  THE VALUE IS
+            CALIBRATIONAL: analytic number theory has lived with its own believed-absent exception for
+            ninety years, which is a fact about how such programmes age and not evidence about harith.
+            ZERO BITS
+   ITEM e2 STARK'S "QUADRATIC PHENOMENA" SENTENCE STRENGTHENS THE LEGENDRE LINK AND IS WEIGHED AGAINST
+   [MAND]   R165 EXACTLY, WHICH MEANS IT DOES NOT BECOME A CLAIM.  That Siegel zeros are a REAL/
+            QUADRATIC phenomenon is sourced, and the corpus's Legendre costume is likewise quadratic --
+            but R180 banked that the Legendre symbol's "2" sits on the IMAGE side and that it is NOT a
+            degree-2 kernel, so the shared word "quadratic" names two different structures.  THE LINK
+            IS REGISTERED AS A SECOND NAMING, NOT AS A STRENGTHENING OF THE FIRST.  Deuring-Heilbronn
+            is registered as SHAPE ONLY
+   ITEM e3 AND HEATH-BROWN'S DICHOTOMY EARNS ITS PLACE -- BY CONTRAST RATHER THAN BY RESEMBLANCE, WHICH
+   [MEAS]   IS THE ROUND'S ONE GENUINELY NEW OBSERVATION.  Sourced: EITHER there are no Siegel zeros OR
+   [MAND]   there are infinitely many twin primes -- an exceptional object's absence having POSITIVE
+            consequences, and a theorem that extracts value from EITHER horn.  THE CORPUS'S NEAREST
+            STRUCTURE HAS THE OPPOSITE POLARITY: R124's banked inversion says PROVING THE ROUTE WORKS
+            WOULD DISPROVE HARITH -- both horns bad, a self-undermining fork rather than a
+            value-extracting one.  SO THE RIGHT USE OF THE BONUS IS AS A CONTRAST: analytic number
+            theory has a dichotomy that pays either way and this programme has one that pays neither,
+            which is a real difference in the two situations and NOT a further point of similarity.
+            REGISTERED AS A CONTRAST; NO ANALOGUE IS CLAIMED OR SOUGHT
+   FENCE   VERBATIM.  R177's (a3) FENCE TRAVELS WITH EVERY USE OF DIRICHLET VOCABULARY -- (Z/n)^*
+   [MAND]   characters versus F_p^* characters, the inheritance UNBANKED, and no naming may smuggle it.
+            CONDUCTOR THEORY, THE REAL-CHARACTER CLASSIFICATION AND THE L-FUNCTION ROLE ARE UNVERIFIED
+            AND PENDING REFETCH -- unverified is NOT absent, and neither may be cited until the refetch
+            lands.  THE GAUSS-SUM SIGN IS ENCYCLOPEDIA-ABSENT AND EVERY SIGN-TOUCHING CLAIM STAYS
+            OWN-KNOWLEDGE-FENCED; the Gauss-sum placement is A NAMING and NOT a typed consolidation.
+            NO RECIPROCITY COMPOSITION IS ATTEMPTED with R138 or R45.  THE DENSITY IS A DENSITY AMONG
+            PRIMES and is not a probability about any instance; F(v)'s SIZE is Linnik-shaped, [OK]-
+            FENCED and NOT FOUND IN THIS PASS.  THE SMALLNESS MEASURABLE IS REGISTERED AND UNRUN, with
+            R134/R173's null discipline binding and R191's null-ordinary verdict standing.  THE SIEGEL
+            RHYME IS NAMED, NEVER IDENTIFIED, and is CALIBRATION rather than evidence; the "quadratic"
+            link is a SECOND NAMING and R180's Legendre typing governs; Deuring-Heilbronn is SHAPE
+            ONLY; HEATH-BROWN IS A CONTRAST AND NO ANALOGUE IS CLAIMED.  Dictionary throughout; A0
+            untouched.  THE COUNTING LAW: three namings, one theorem-anchored density and a priced
+            rhyme supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's best row is the one the brief was most confident about
+and it survives intact: admissibility's rarity is a **theorem**, the admissible primes being exactly those
+with trivial Frobenius and their density exactly `1/φ(2^v) = 2^{−(v−1)}` — `2^{−19}` at the prize,
+`2^{−407}` at the universe prime — with the existence/size split kept sharp, since Dirichlet gives `F(v)`
+existence while its *size* is a Linnik-shaped problem this scan pass did not reach. Two of the remaining
+three items are **trimmed by the scan rather than by argument**: the Dirichlet consolidation banks only
+its verified half, conductor theory and the L-function role being *gap-pending-refetch* and therefore
+**unverified rather than absent**; and the Gauss-sum placement drops from a typed consolidation to a
+**naming**, because the sign is exactly where a consolidation's content would live and the sign is
+confirmed encyclopedia-absent. The Siegel rhyme prices as calibration — a zero of an L-function and a
+colliding pair are different types — and the bonus the brief did not anticipate earns its place by
+**contrast rather than resemblance**: Heath-Brown's dichotomy pays out on **either** horn, where R124's
+banked inversion pays on **neither**, which is a real difference between the two situations rather than
+one more similarity.
+
+---
