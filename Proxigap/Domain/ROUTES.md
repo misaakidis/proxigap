@@ -39694,3 +39694,135 @@ validity is not a parameter-range condition at all, since admissibility `n | p�
 than a policy, the sharpest available form of the family-B discipline.
 
 ---
+
+## R189 (Riemann–Roch on the crystal; the band's elasticity) — **the RR upgrade banks as ONE fact with three faces**: `g = 0` gives *time cannot close* (R178), *dimension counts exact* (RR with no correction term), and *distance optimal* (MDS, zero Singleton deficit) — three consequences of one invariant, banked as a stitch family rather than three mints. **Two identifications are refused on statement mismatch**: Serre duality is unconditional while R125's self-duality holds *only at even v*, and "the block family IS residue territory" identifies two classifications without a proof they agree. The residue placement's *direction* is right and its *reason* is wrong — RR is **not** mod-`p`-blind, it is characteristic-**independent**, which is a different and sharper thing. And the q-axis modulus is corrected from the brief's `2t` to R185's sufficiency form, where it turns out **not to be a single number at all** (2026-08-04)
+
+*Adjudicates `notes/riemann_roch_band_elasticity.md`. Verification in
+`experiments/r189_riemann_roch_elasticity.py`, transcript
+`experiments/r189_riemann_roch_elasticity_out.txt`; **8 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: the gravity premise is NOT endorsed — in-model gravity is contraction-not-curvature
+(R160) and "elasticity" here means only a measured census response; the AG facts are `[OK]` and unscanned;
+two identifications are refused pending exact statement matches; the cross-response instrument is
+REGISTERED, not commissioned; nothing feeds BIT-GAIN.***
+
+### R189.0 Verdicts
+
+```text
+   ITEM a  THE RIEMANN-ROCH UPGRADE IS REAL, AND IT IS ONE FACT WITH THREE FACES.  RS(n,k) is the
+   [PLACE]  evaluation code of L(D), D = (k-1)*infinity, at the n points of mu_n on P^1 [OK, unscanned].
+   [EXACT]  P^1 HAS GENUS 0, so l(D) - l(K-D) = deg D + 1 - g = deg D + 1, and l(K-D) = 0 since
+            deg K = -2 < 0 -- giving l(D) = k EXACTLY, with no correction and no special divisors in
+            range.  VERIFIED RATHER THAN QUOTED at RS(4,2,5), RS(6,2,7), RS(4,3,13), RS(8,2,17): |C| =
+            p^k at every cell (so dim = k) and d = n-k+1 at every cell (so MDS holds with equality).  On
+            a general AG code the bound is d >= n-k+1-g, SO THE GENUS IS PRECISELY THE DEFICIT FROM
+            MAXIMAL DISTANCE SEPARABILITY: THE CRYSTAL IS MDS BECAUSE ITS CURVE HAS NO LOOP
+   ITEM a2 AND THE BRIEF'S OWN "ONE STITCH FAMILY, NOT THREE MINTS" DISCIPLINE IS CORRECT AND IS
+   [STITCH] ADOPTED.  Three statements follow from g = 0 ALONE: TIME CANNOT CLOSE (R178's periodization
+            kill, cycle rank 0), DIMENSION COUNTS ARE EXACT (RR with no correction term), DISTANCE IS
+            OPTIMAL (MDS, zero Singleton deficit).  ONE FACT, THREE FACES.  Banking them as three
+            results would be exactly the restatement-family error R176 catalogued, and the brief
+            deserves credit for pre-empting it
+   ITEM b  THE DUALITY STITCH IS REFUSED ON STATEMENT MISMATCH, AND THE BRIEF SET THE TEST ITSELF.  The
+   [KILL]   proposal is that evaluation/residue duality (= Serre duality on the curve) is the
+   [PREC]   algebraic-geometry HOME of the corpus's self-duality apparatus.  THE MATCH FAILS ON SCOPE:
+            SERRE DUALITY IS UNCONDITIONAL -- for every divisor D the dual of the evaluation code is
+            the residue code, with no parity condition -- while R125's banked row is
+            "CRYSTAL.XI.IS.A.COMPOSITION.SELF.DUAL.SHELL.ONLY.AT.EVEN.V", where the xi is a COMPOSITION
+            and the self-dual shell exists ONLY AT EVEN v.  A STATEMENT HOLDING ONLY AT EVEN v CANNOT
+            BE AN INSTANCE OF ONE HOLDING UNCONDITIONALLY.  THE HONEST FORM: the crystal's code has a
+            Serre dual in the AG sense, AND SEPARATELY R125's xi is self-dual at even v, and no
+            derivation connects them.  Refusing costs nothing and prevents a scope condition from being
+            laundered away by a rename
+   ITEM c  THE RESIDUE PLACEMENT: THE DIRECTION IS RIGHT AND THE REASON IS WRONG, AND THE WRONG REASON
+   [CORR]   WOULD LICENSE WRONG INFERENCES.  The brief writes "the sporadics live where Riemann-Roch's
+   [MAND]   exact bookkeeping is MOD-p-BLIND".  RIEMANN-ROCH IS NOT MOD-p-BLIND: it holds over every
+            field and l(D) = deg D + 1 - g is CHARACTERISTIC-INDEPENDENT, computing the same dimension
+            in char 0 and char p; the residue theorem is likewise characteristic-independent.  THE
+            SHARPENED STATEMENT: the geometry generates only relations VALID IN EVERY CHARACTERISTIC,
+            and the sporadics are vanishing sums valid ONLY MOD p -- so the geometry cannot account for
+            them not because it fails to SEE char p but because IT ONLY EVER PRODUCES UNIVERSAL
+            RELATIONS AND THE SPORADICS ARE NOT UNIVERSAL.  That is W_p strictly containing W in
+            algebraic-geometry costume, and it is R159's separation renamed.  NAMING ONLY, ZERO BITS
+   ITEM c2 AND THE STRONGER SUB-CLAIM IS REFUSED PENDING A MATCH.  "The char-0 side (the vacuum/
+   [PREC]   antipodal theory) IS residue-theorem territory" IDENTIFIES the block family with the
+            residue family, and no derivation is offered.  What is banked instead is
+            PTE.TWOPOWER.RIGIDITY -- every char-0 move on a 2-power domain is a swap of unions of full
+            blocks -- whose proof is CYCLOTOMIC TELESCOPING, not a residue computation.  TWO
+            CLASSIFICATIONS OF THE SAME SET NEED A PROOF THAT THEY AGREE, AND NAMING IS NOT THAT PROOF
+   ITEM d  THE GENUS GRADING IS A COMMON INDEX, NOT A SHARED MECHANISM -- AND R89 MAKES THE MAGNITUDE
+   [CORR]   SIDE WORSE THAN A COINCIDENCE OF INDEX.  Two ladders indexed by the same integer are not
+   [MAND]   thereby the same ladder: that is R174's angle-vs-label discipline, and R187 met the same
+            shape ("two routes to one extremality, and the agreement is a consistency check, not a
+            result").  g is ONE INVARIANT with two different consequences -- a DIMENSION deficit
+            (Singleton) and a MAGNITUDE bound (Hasse-Weil).  AND R89 IS BANKED AND INVERTS THE
+            MAGNITUDE SIDE, verbatim: "THE WEIL PRECEDENT INVERTS, and this is the round's sharpest
+            output [EXACT].  Square-root cancellation is not what harith needs; it is what we ALREADY
+            HAVE, as an IDENTITY ... Weil's |alpha| = sqrt(q) is the hard-won CONCLUSION of the
+            function-field RH; our analogue of it is the free starting line."  R89 ALSO KILLED the
+            self-dual-axis reading of the critical line as "COUNTING NUMEROLOGY", on a category error
+            (a valuation is an integer; Re(s) = 1/2 is a continuous parameter).  VERDICT: THE
+            IDENTIFICATION IS REFUSED, THE COMMON INDEX IS GRANTED as a bookkeeping convenience with no
+            content, and anyone quoting "the same grading" must carry R89's inversion -- without which
+            the sentence suggests a ladder to climb where the programme has none
+   ITEM e  THE BAND'S ELASTICITY: THE ORGANIZATION BANKS, THE GRAVITY PREMISE IS FENCED, AND ONE
+   [CORR]   MODULUS IS CORRECTED.  FENCE FIRST: "the gravity fabric is elastic" is a rendering-side
+   [MAND]   premise; in-model gravity is CONTRACTION-NOT-CURVATURE (R160) with the GW row a standing
+            liability, THE PREMISE IS NOT ENDORSED, and "elasticity" here means ONLY a measured
+            response of the collision census to deformation.  THE THREE AXES: the eps-AXIS (strain) --
+            the sporadic count crashes to EXACTLY ZERO, banked at R103.4/#163 with eps_c and an
+            exponent located, the one axis with a genuine critical value; the q-AXIS (constraint count)
+            -- CORRECTED BELOW; the p-AXIS (field) -- the threshold-approach curve #139, still the
+            standing frontier measurable, with R112/R149's condensation data its first points, OPEN
+   ITEM e2 THE q-AXIS CORRECTION, AND IT DAMAGES THE ELASTIC FRAMING ITSELF.  The brief says "the
+   [CORR]   rigidity edge is the PRONY BOUNDARY q = 2t".  THAT IS THE SUPERSEDED FORM.  R185 banked:
+            q >= t is SUFFICIENT for injectivity (the factor 2 was the unknown AMPLITUDES, and a
+            configuration is a SET whose amplitudes are known); THE CONVERSE IS FALSE; and the measured
+            onset is q = 4 at t = 5, 6 and 7 -- STRICTLY BELOW t AND CELL-DEPENDENT.  SO THIS AXIS HAS
+            NO SINGLE MODULUS: it has a PROVED SUFFICIENT THRESHOLD (t) and a CELL-DEPENDENT ONSET
+            (<= t), and the gap between them is exactly where sporadics live.  THE MODULI LIST IS
+            THEREFORE CORRECTED FROM (eps_c, 2t, p-threshold) TO (eps_c with its exponent -- MEASURED;
+            the PAIR [t sufficient, onset cell-dependent] -- NOT a single number; the p-threshold --
+            OPEN).  A MODULUS THAT IS NOT A SINGLE NUMBER IS A WEAK MODULUS, and the q-axis's
+            cell-dependence is precisely the kind of thing an elastic analogy hides
+   ITEM e3 THE CROSS-RESPONSE INSTRUMENT IS REGISTERED, NOT COMMISSIONED, WITH ITS NULL PRE-STATED.
+   [PLACE]  All banked measurements sweep ONE axis at fixed others; the off-diagonal questions (does
+            eps_c depend on q?  does the eps-response steepen as p -> threshold?) are natural and
+            un-asked.  NULL EXPECTATION FROM THE WALLS, STATED IN ADVANCE: NO COUPLING -- the three
+            deformations act on different structures, so the sporadic-count surface should factorize.
+            A MEASURED COUPLING WOULD BE NEWS; A MEASURED NULL PRICES THE ELASTIC LENS HONESTLY AND IS
+            THE MORE LIKELY OUTCOME.  Pre-registering the null is what makes the instrument worth
+            running either way
+   FENCE   VERBATIM.  THE GRAVITY PREMISE IS NOT ENDORSED: R160's contraction-not-curvature stands and
+   [MAND]   the GW liability is unchanged; "elastic" is a census-response word here and carries no
+            physical claim.  THE AG FACTS ARE [OK] AND UNSCANNED (RS as L(D)-evaluation, Serre duality,
+            the residue theorem) and are flagged at every use; the dimension and MDS statements are
+            VERIFIED IN-REPO at four small cells, which is what this round contributes.  TWO
+            IDENTIFICATIONS ARE REFUSED PENDING EXACT STATEMENT MATCHES -- Serre duality vs R125's
+            even-v self-duality, and the residue family vs the block family -- and neither may be
+            quoted as made.  RIEMANN-ROCH IS CHARACTERISTIC-INDEPENDENT, NOT MOD-p-BLIND, and the
+            wrong reason may not be repeated.  THE GENUS GRADING IS A COMMON INDEX ONLY, and R89's
+            INVERSION travels with every use of it.  THE q-AXIS CARRIES R185's SUFFICIENCY FORM and the
+            superseded 2t may not be quoted.  THE CROSS-RESPONSE INSTRUMENT IS REGISTERED, NOT
+            COMMISSIONED, and its null is pre-stated so a null result is reportable.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: an exact count that was already exact, two
+            refusals, a corrected modulus and a registered instrument supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The Riemann–Roch upgrade is real and banks as **one fact with three
+faces**: `g = 0` on `P¹` makes `ℓ(D) = k` exact with no correction term, which is simultaneously why time
+cannot close (R178's cycle-rank-0 kill), why the dimension bookkeeping is exact, and why the code is MDS —
+the genus being *precisely* the Singleton deficit — and all four small cells confirm `|C| = p^k` and
+`d = n−k+1` exactly. Two identifications the brief offered are **refused on statement mismatch**, both on
+tests the brief itself set: Serre duality is unconditional while R125's self-duality holds *only at even
+v*, so the scoped statement cannot be an instance of the unscoped one; and "the block family is residue
+territory" identifies two classifications of one set when the banked classification (PTE.TWOPOWER.RIGIDITY)
+is proved by cyclotomic telescoping rather than residues — naming is not a proof of agreement. The residue
+placement's direction survives with its reason replaced, because **Riemann–Roch is not mod-`p`-blind but
+characteristic-independent** — the geometry produces only universal relations and the sporadics are not
+universal — and on the elasticity side the q-axis modulus dissolves under R185's correction from a single
+number `2t` into a *pair* (`t` sufficient, onset cell-dependent and strictly lower), which is worth saying
+because a modulus that is not a number is exactly what an elastic analogy is apt to hide.
+
+---
