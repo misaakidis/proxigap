@@ -1,0 +1,261 @@
+{
+ "instrument": "figures/src/fig7_invariance_grid.py",
+ "cell": {
+  "n": 16,
+  "t": 6,
+  "q": 2,
+  "p": 97,
+  "window": [
+   1,
+   2
+  ],
+  "D_band": 4
+ },
+ "objects": {
+  "configs": "all C(16,6) = 8008 weight-6 0/1 configurations",
+  "codewords": "50 honest codewords: degree-<4 coefficient vectors evaluated on mu_16 over C (r166 B1's object; spectral support exactly the band)",
+  "sporadic_differences": "the 264 distinct sporadic colliding differences at (16,6,2,97), window {1,2} (R159 fibre protocol)"
+ },
+ "actions": {
+  "fold": "v(y) -> v(y) + v(y+8), domain 16 -> 8 (R159's fold)",
+  "unit_twist": "v(x) -> v(u^{-1}x) for the 7 nontrivial units u of (Z/16)^*",
+  "negation": "v -> -v",
+  "rotation": "v(x) -> v(x-a), cyclic translations"
+ },
+ "grading": {
+  "invariant": "quantity changed in 0 tests",
+  "conditional": "quantity changes, but a named invariant substatistic of it verified at 100% under the action",
+  "changes": "quantity changes; any exact transport law found is recorded under covariances (equivariance, not invariance)"
+ },
+ "grid": [
+  {
+   "quantity": "energy_spectrum",
+   "action": "fold",
+   "changed": 8008,
+   "tests": 8008,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "multiset shrinks with the domain (16 values -> 8); no invariant substatistic found (total energy is not preserved)",
+   "covariances": [
+    {
+     "law": "spectrum of fold(v) at r = spectrum of v at 2r (B7: row 2r of v is row r of fold(v))",
+     "verified": "500/500"
+    }
+   ]
+  },
+  {
+   "quantity": "energy_spectrum",
+   "action": "unit_twist",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "rows permuted r -> ur; the multiset is untouched (R166c2's energy half)",
+   "covariances": []
+  },
+  {
+   "quantity": "energy_spectrum",
+   "action": "negation",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "|(-v)^| = |v^| row by row",
+   "covariances": []
+  },
+  {
+   "quantity": "energy_spectrum",
+   "action": "rotation",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "each row multiplied by a phase z^{ra}; |.|^2 fixed row by row (rotations a = 1,3,7 tested)",
+   "covariances": []
+  },
+  {
+   "quantity": "weight",
+   "action": "fold",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "sum(fold(v)) = sum(v): the fold is column-sum-preserving; the tower bottom IS the weight (R138.1/R148B)",
+   "covariances": []
+  },
+  {
+   "quantity": "weight",
+   "action": "unit_twist",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "relabelling",
+   "covariances": []
+  },
+  {
+   "quantity": "weight",
+   "action": "negation",
+   "changed": 8008,
+   "tests": 8008,
+   "changed_fraction": 1.0,
+   "grade": "conditional",
+   "note": "on 0/1 configurations the sum negates (changed 8008/8008; -v leaves configuration space); on the sign action's own domain -- pair differences, sign = swapping A and B (r226 sec 2b) -- the weight Sigma delta = 0 is preserved: changed 0/264; |supp| preserved too",
+   "covariances": [
+    {
+     "law": "|supp(-d)| = |supp(d)| and Sigma(-d) = Sigma(d) = 0 on colliding differences",
+     "verified": "264/264"
+    }
+   ]
+  },
+  {
+   "quantity": "weight",
+   "action": "rotation",
+   "changed": 0,
+   "tests": 8008,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "relabelling",
+   "covariances": []
+  },
+  {
+   "quantity": "band_indicator",
+   "action": "fold",
+   "changed": 50,
+   "tests": 50,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "support of fold(w) = {r : 2r in supp(w)} (B7); in-band hit count drops from 4 -- not preserved",
+   "covariances": []
+  },
+  {
+   "quantity": "band_indicator",
+   "action": "unit_twist",
+   "changed": 350,
+   "tests": 350,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "support -> u^{-1}*supp: an in-band index is carried out of the band for EVERY nontrivial unit (R166c2 verbatim: the band {r<D} is NOT relabelling-invariant); in-band hit counts by unit: [(3, 2), (5, 1), (7, 1), (9, 2), (11, 2), (13, 1), (15, 1)]",
+   "covariances": []
+  },
+  {
+   "quantity": "band_indicator",
+   "action": "negation",
+   "changed": 0,
+   "tests": 50,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "support unchanged",
+   "covariances": []
+  },
+  {
+   "quantity": "band_indicator",
+   "action": "rotation",
+   "changed": 0,
+   "tests": 50,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "translations only multiply sigma_r by a phase; the band is preserved (R166c2's translation half)",
+   "covariances": []
+  },
+  {
+   "quantity": "sporadic_membership",
+   "action": "fold",
+   "changed": 264,
+   "tests": 264,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "fold(delta) is generally not a balanced-ternary aperiodic colliding difference at n = 8 (entries can leave {-1,0,1}; aperiodicity and collision are not inherited)",
+   "covariances": []
+  },
+  {
+   "quantity": "sporadic_membership",
+   "action": "unit_twist",
+   "changed": 1848,
+   "tests": 1848,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "the twist moves the window: membership is defined relative to the fixed window {1,2} and every nontrivial twist loses it (r226 sec 2: 'THE TWIST DOES NOT ACT ON A FIXED CELL'S SPORADIC SET')",
+   "covariances": [
+    {
+     "law": "twisted delta collides on the window u^{-1}{1,2} with the same accidental-zero count (r226 2(c') twist-window covariance)",
+     "verified": "1848/1848"
+    }
+   ]
+  },
+  {
+   "quantity": "sporadic_membership",
+   "action": "negation",
+   "changed": 0,
+   "tests": 264,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "-delta is the same pair with A and B swapped; S_r(-d) = -S_r(d)",
+   "covariances": []
+  },
+  {
+   "quantity": "sporadic_membership",
+   "action": "rotation",
+   "changed": 0,
+   "tests": 264,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "S_r(d') = z^{ra} S_r(d): zero rows fixed row by row (r226 sec 2a)",
+   "covariances": []
+  },
+  {
+   "quantity": "syndrome_level_set",
+   "action": "fold",
+   "changed": 264,
+   "tests": 264,
+   "changed_fraction": 1.0,
+   "grade": "changes",
+   "note": "the folded object lives on 8 rows; the set is not preserved",
+   "covariances": [
+    {
+     "law": "S^(8)_r(fold d) = S^(16)_{2r}(d): zero rows of the fold = preimage of the even zero rows (B7)",
+     "verified": "264/264"
+    }
+   ]
+  },
+  {
+   "quantity": "syndrome_level_set",
+   "action": "unit_twist",
+   "changed": 1848,
+   "tests": 1848,
+   "changed_fraction": 1.0,
+   "grade": "conditional",
+   "note": "the SET moves (rows permuted r -> u^{-1}r) but its CARDINALITY -- the total zero count -- is invariant (r226 sec 2c)",
+   "covariances": [
+    {
+     "law": "Z(twist_u d) = u^{-1} * Z(d)",
+     "verified": "1848/1848"
+    },
+    {
+     "law": "|Z| invariant",
+     "verified": "1848/1848"
+    }
+   ]
+  },
+  {
+   "quantity": "syndrome_level_set",
+   "action": "negation",
+   "changed": 0,
+   "tests": 264,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "S_r(-d) = -S_r(d): zero rows fixed row by row (r226 sec 2b)",
+   "covariances": []
+  },
+  {
+   "quantity": "syndrome_level_set",
+   "action": "rotation",
+   "changed": 0,
+   "tests": 264,
+   "changed_fraction": 0.0,
+   "grade": "invariant",
+   "note": "S_r(d') = z^{ra} S_r(d) (r226 sec 2a)",
+   "covariances": []
+  }
+ ]
+}
