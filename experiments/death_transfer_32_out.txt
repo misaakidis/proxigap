@@ -1,0 +1,208 @@
+THE n-TRANSFER DEATH TEST AT (32,4) -- does the ledger die at small q?
+
+Direct continuation of experiments/pmax_q_curve_16.py (the q-ladder at n=16:
+ledger DEATH at q=4 for t=4 and q=5 for t=6 -- from those q on NO admissible
+prime divides any syndrome-ideal norm N(I_q)) and of
+experiments/r251_death_typing.py (the D-frozen control showing death is
+D-window-invariant, the death trichotomy, and the PRE-REGISTERED two-sided
+gate for this test).
+
+THE QUESTION: at (n,t) = (32,4), rows 1..q (declared convention, same as
+pmax_q_curve_16), does the joint-syndrome ideal ledger die at small q as it
+does at n=16?  Per orbit the ideal is
+    I_q(delta) = (s_1, ..., s_q)  in  Z[zeta_32]  (degree phi(32) = 16),
+    s_r = sum_A zeta^{rx} - sum_B zeta^{rx},
+with ideal norm N(I_q) = [Z[zeta_32] : I_q] computed exactly as the HNF
+lattice index of the Z-span of {s_r zeta^i : r <= q, i = 0..15} in Z^16.
+Admissible primes are p = 1 mod 32 (fully split).  D-window convention as
+banked: D = d0(q), block-block pairs (both sides unions of full mu_D-cosets)
+are structural and excluded; at n=32, t=4 the D=4 window drops the 56
+coset-vs-coset ordered pairs, and no D=8 block fits t=4.
+
+R251's PRE-REGISTERED ASYMMETRY, executed here:
+  REFUTING death at a given q needs ONE orbit whose N(I_q) has an admissible
+  factor -- a sampling problem with early exit (a witness is a proof).
+  CONFIRMING death needs the full orbit pass, no early exit.
+
+REPRESENTATION, stated factually: R251 section E claimed the n=32
+representation for this test "is already built" (752,786 orbits with folded
+witnesses, marginal cost = the HNF pass only).  CHECKED: no persisted n=32
+artifact exists in the repo (ledger_n32_and_q2.py computed its w-class tower
+in memory and wrote only text), and that tower folds ROW 1 ONLY -- its
+24,089,152 w-classes / 752,786 w-orbits do NOT determine s_2 (pmax_q_curve_16
+section 8; only s_r for ODD r is Galois-determined by s_1, via
+s_r = sigma_m(s_{2^a}) for r = 2^a m, m odd).  The joint-syndrome full-pass
+unit is therefore the PAIR-orbit: C(32,4)*C(28,4)/64 = 11,504,391 orbits
+(the group <translation> x <swap> has order 64), not 752,786.  The full
+joint enumeration + per-orbit 16-dim HNF was costed at 40-90+ min
+(pmax_q_curve_16 section 8) -- outside this run's ~30-min budget.  SO THIS
+RUN EXECUTES THE SAMPLING/REFUTE BRANCH ONLY, and says so: a per-q verdict
+below is either "death REFUTED, witness in hand" (conclusive) or "no
+admissible factor in the sample, full pass not run" (NOT a confirmation).
+
+PROTOCOL:
+  1. GATE: the joint-syndrome machinery here must reproduce the banked
+     (16,4) tower exactly -- P_max = 15,761 / 577 / 17 at q = 1/2/3, the
+     banked q=2 admissible ledger, DEATH at q = 4 and 5 with the entire
+     ledger = {2} (the ramified prime), and the banked drop counts
+     420 / 12 / 0 pairs -- before n=32 is trusted.
+  2. At (32,4): deterministic sample (seed stated below) of >= 10,000
+     DISTINCT pair-orbits; per orbit the incremental HNF tower N(I_q),
+     q = 1..5, with the divisibility chain N(I_q) | N(I_{q-1}) asserted per
+     orbit, Galois checks w_3 = sigma_3(w_1), w_5 = sigma_5(w_1) asserted
+     per orbit, and one-shot from-scratch lattice-index cross-checks on a
+     deterministic subsample.
+  3. Per q in {2,3,4,5}: first witness (early-exit point) recorded, then
+     the sample is completed anyway for the lower-bound quality: the
+     largest admissible factor seen is a LOWER BOUND on P_max(32,4,q)
+     (that prime divides some N(I_q), hence sits in the full ledger).
+  3b. ESCALATION WITHIN BUDGET (still NOT a full pass, and labeled so):
+     an EXTENDED deterministic scan of NEXT2 = 600,000 further distinct
+     orbits (seed SEED+1), pruned by the PROVED divisibility chain
+     N(I_5) | N(I_4) | N(I_3) | N(I_2) (asserted per orbit in step 2):
+     an admissible factor at q >= 3 requires one at q = 2, so each scanned
+     orbit costs only the q<=2 HNF unless N(I_2) already has an admissible
+     factor (~0.3% of orbits), in which case the full tower is run.  The
+     56 D=4 block-block pairs (s_1 = s_2 = 0, sporadic at the q>=4 window)
+     are handled by the full tower if sampled.
+  4. The death-pattern report line and the prize-cell coordinates, numbers
+     only, no adjudication.
+
+Deterministic throughout: fixed seeds SEED = 20260804 (phase 2) and
+SEED+1 (phase 3b, random.Random), fixed NSAMP = 10,000 and
+NEXT2 = 600,000; exact integer arithmetic (HNF over Z, deterministic
+factorization from ledger_n32_and_q2: trial division + Pollard rho, every
+factor re-verified prime and re-multiplied).
+
+==============================================================================
+1. GATE -- the joint-syndrome machinery at (16,4) vs the banked tower
+==============================================================================
+  (16,4): 28,204 orbits / 900,900 ordered disjoint pairs (closed form asserted)  [t=3s]
+    q   D  dropped pairs  sporadic orbits              ledger primes    P_max   banked
+    1   2            420           28,175 [2, 3, 5, 7, 17, 23, 31, 4    15761    15761  MATCH
+    2   4             12           28,202 [2, 3, 7, 17, 97, 113, 193      577      577  MATCH
+    3   4             12           28,202                 [2, 3, 17]       17       17  MATCH
+    4   8              0           28,204                        [2]     DEAD     DEAD  MATCH
+    5   8              0           28,204                        [2]     DEAD     DEAD  MATCH
+  GATE PASSED: P_max(16,4,q=1..3) = 15,761 / 577 / 17; DEATH at q = 4 and 5 with ledger = {2} (the ramified prime);
+  drop counts 420 / 12 / 0 pairs reproduce the banked D-window.  [t=13s]
+
+==============================================================================
+2. (32,4) SAMPLING/REFUTE BRANCH -- deterministic sample, seed = 20260804, NSAMP = 10,000 distinct pair-orbits
+==============================================================================
+  population: 736,281,000 ordered disjoint pairs; pair-orbit group <translation> x <swap>, order 64;
+  736,281,000 / 64 = 11,504,390 (upper bound on pair-orbits; orbits sampled by pair mass, deduped by canonical rep)
+  NOTE the 752,786 figure banked at q=1 counts ROW-1 w-orbits -- a coarser object that does not determine s_2; the joint full-pass unit is the pair-orbit.
+  sampled 10,000 distinct orbits (10000 draws deduped)  [0s]
+  tower pass complete: 10,000 orbits x q=1..5 incremental HNF in 12s (1.2 ms/orbit);
+  divisibility chain asserted per orbit per q; Galois checks w_3 = sigma_3(w_1), w_5 = sigma_5(w_1): 20,000 passed;
+  from-scratch lattice-index cross-checks (every 500th orbit, q = 2 and 5): 40 passed.  [t=26s]
+
+==============================================================================
+3. PER-q VERDICTS AT (32,4) -- rows 1..q, window D = d0(q)
+==============================================================================
+
+  ---- q = 1 (D = 2) ----
+    orbits evaluated 9,999 (structural block-block skipped: 1; rank-deficient: 0; unit-ideal: 0)
+    orbits with an ADMISSIBLE factor (p = 1 mod 32) in N(I_1): 9,749 / 9,999 (97.5%); distinct admissible primes seen: 2,589
+    FIRST WITNESS at sample #0 (early exit available at t = 0.0s into the pass):
+      orbit rep A = (0, 3, 11, 18), B = (4, 15, 21, 29)
+      N(I_1) = 3,229,826 = 2 * 1614913
+      admissible factor(s): [1614913]
+    max admissible factor in the sample: 171,722,849 = 2^27.36
+      (q=1 consistency: <= banked P_max(32,4,q=1) = 473,384,129 -- OK)
+
+  ---- q = 2 (D = 4) ----
+    orbits evaluated 10,000 (structural block-block skipped: 0; rank-deficient: 0; unit-ideal: 0)
+    orbits with an ADMISSIBLE factor (p = 1 mod 32) in N(I_2): 35 / 10,000 (0.3%); distinct admissible primes seen: 11
+    FIRST WITNESS at sample #61 (early exit available at t = 0.1s into the pass):
+      orbit rep A = (0, 1, 2, 16), B = (3, 7, 8, 20)
+      N(I_2) = 386 = 2 * 193
+      admissible factor(s): [193]
+    max admissible factor in the sample: 51,521 = 2^15.65
+    VERDICT: death REFUTED at (32,4,q=2) -- a witness is a proof; P_max(32,4,q=2) >= 51,521 (lower bound; full ledger not computed).
+
+  ---- q = 3 (D = 4) ----
+    orbits evaluated 10,000 (structural block-block skipped: 0; rank-deficient: 0; unit-ideal: 0)
+    orbits with an ADMISSIBLE factor (p = 1 mod 32) in N(I_3): 1 / 10,000 (0.0%); distinct admissible primes seen: 1
+    FIRST WITNESS at sample #4124 (early exit available at t = 5.2s into the pass):
+      orbit rep A = (0, 1, 5, 10), B = (6, 20, 24, 27)
+      N(I_3) = 194 = 2 * 97
+      admissible factor(s): [97]
+    max admissible factor in the sample: 97 = 2^6.60
+    VERDICT: death REFUTED at (32,4,q=3) -- a witness is a proof; P_max(32,4,q=3) >= 97 (lower bound; full ledger not computed).
+
+  ---- q = 4 (D = 8) ----
+    orbits evaluated 10,000 (structural block-block skipped: 0; rank-deficient: 0; unit-ideal: 0)
+    orbits with an ADMISSIBLE factor (p = 1 mod 32) in N(I_4): 0 / 10,000 (0.0%); distinct admissible primes seen: 0
+    NO admissible factor in 10,000 sampled orbits.  FULL PASS NOT RUN (11,504,391 pair-orbits, outside budget) -- this is NOT a confirmation of death.
+
+  ---- q = 5 (D = 8) ----
+    orbits evaluated 10,000 (structural block-block skipped: 0; rank-deficient: 0; unit-ideal: 0)
+    orbits with an ADMISSIBLE factor (p = 1 mod 32) in N(I_5): 0 / 10,000 (0.0%); distinct admissible primes seen: 0
+    NO admissible factor in 10,000 sampled orbits.  FULL PASS NOT RUN (11,504,391 pair-orbits, outside budget) -- this is NOT a confirmation of death.
+
+==============================================================================
+3b. ESCALATION WITHIN BUDGET -- extended deterministic scan, seed = 20260805, NEXT2 = 600,000 distinct orbits
+==============================================================================
+  Still NOT a full pass (11,504,391 pair-orbits; the full joint pass remains outside the ~30-min budget at ~0.6-1.3 ms/orbit).
+  PRUNE (proved chain, asserted per orbit in section 2): N(I_5) | N(I_4) | N(I_3) | N(I_2), so an admissible factor at q >= 3 requires one at q = 2;
+  each orbit costs the q<=2 HNF only, and the full tower runs on the q=2 admissible candidates (and on any s_1 = s_2 = 0 orbit).
+    ... 200,000 orbits scanned, candidates so far 582  [128s]
+    ... 400,000 orbits scanned, candidates so far 1,211  [258s]
+  scanned 600,000 distinct orbits in 385s (0.64 ms/orbit); N(I_2) a power of 2 (pruned): 597,250; unit: 0; s_1 = s_2 = 0: 0
+  q=2 admissible candidates (full tower run): 1,783 (0.297%)
+
+  ---- extended scan, q = 2 ----
+    orbits with an admissible factor in N(I_2): 1,783 / 600,000
+    FIRST WITNESS at scan #34 (t = 0.0s):
+      orbit rep A = (1, 9, 11, 15), B = (14, 17, 29, 31)
+      N(I_2) = 194 = 2 * 97
+      admissible factor(s): [97]
+    max admissible factor seen: 396,001
+
+  ---- extended scan, q = 3 ----
+    orbits with an admissible factor in N(I_3): 9 / 600,000
+    FIRST WITNESS at scan #67153 (t = 43.0s):
+      orbit rep A = (2, 6, 9, 20), B = (14, 15, 19, 24)
+      N(I_3) = 194 = 2 * 97
+      admissible factor(s): [97]
+    max admissible factor seen: 193
+
+  ---- extended scan, q = 4 ----
+    orbits with an admissible factor in N(I_4): 0 / 600,000
+    none found in the extended scan.
+
+  ---- extended scan, q = 5 ----
+    orbits with an admissible factor in N(I_5): 0 / 600,000
+    none found in the extended scan.
+  (phases deduped internally; cross-phase orbit overlap is possible, expected < 0.1% of draws.)  [t=412s]
+
+==============================================================================
+4. THE DEATH PATTERN AND THE PRIZE CELL -- numbers only
+==============================================================================
+  q_death(16,4) = 4   [= t;   banked, full pass, D-frozen control passed]
+  q_death(16,6) = 5   [= t-1; banked, full pass]
+  q_death(32,4) = refuted at q = [2, 3]; q = [4, 5] sampled clean (610,000 orbits) but unconfirmed (no full pass)
+
+    P_max(32,4,q=2) >= 396,001 = 2^18.60  (LOWER BOUND from the sample; full ledger not computed)
+    P_max(32,4,q=3) >= 193 = 2^7.59  (LOWER BOUND from the sample; full ledger not computed)
+    P_max(32,4,q=4): no admissible factor in 610,000 sampled orbits (both phases); NOT confirmed dead
+    P_max(32,4,q=5): no admissible factor in 610,000 sampled orbits (both phases); NOT confirmed dead
+    P_max(32,4,q=1) = 473,384,129 = 2^28.82  (banked, exact, full w-class pass)
+
+  THE PRIZE CELL: (n, t, q) = (2^20, 520192, 4096); q/t = 0.0079 (q << t).
+  measured death region so far: q >= t = 4 at (16,4); q >= t-1 = 5 at (16,6); at (32,4) death is refuted at q in [2, 3], open at q in [4, 5].
+  the prize cell sits at q/t = 0.0079, i.e. on the q << t side -- the side where every measured cell has a LIVE ledger; no measured cell with q < t has died.  (Numbers only; adjudication is the reasoner's.)
+
+==============================================================================
+5. SUMMARY
+==============================================================================
+  (32,4,q=2): REFUTED -- witness(es) in hand, P_max(32,4,q=2) >= 396,001 (sample lower bound)
+  (32,4,q=3): REFUTED -- witness(es) in hand, P_max(32,4,q=3) >= 193 (sample lower bound)
+  (32,4,q=4): UNCONFIRMED -- 0 admissible factors in 610,000 sampled orbits (~5.3% of the 11,504,391 pair-orbits), full pass not run: NOT a confirmation
+  (32,4,q=5): UNCONFIRMED -- 0 admissible factors in 610,000 sampled orbits (~5.3% of the 11,504,391 pair-orbits), full pass not run: NOT a confirmation
+  gate: (16,4) tower reproduced exactly (15,761 / 577 / 17 / DEAD / DEAD, ledger {2} at death).
+  seeds = 20260804 (phase 2) / 20260805 (phase 3b); NSAMP = 10,000; NEXT2 = 600,000; deterministic.
+
+TOTAL WALL-CLOCK: 412s
