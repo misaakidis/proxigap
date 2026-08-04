@@ -1,0 +1,238 @@
+
+==============================================================================
+1. THE COMPARAND TABLE AT v = 408, TYPED BITS-TO-BITS
+==============================================================================
+v                      = 408
+n = 2^v                : log10 = 122.8202   (122.82)
+n/2 = 2^(v-1)          : log10 = 122.5192
+p* = 3*2^408+1         : log10 = 123.2974   digits = 124
+n*log2(p*)             : log10 = 125.4326
+sqrt(n) = 2^204        : log10 = 61.4101
+
+TYPE OF EACH COMPARAND (this is the load-bearing step):
+  n            = the boundary register in BITS.  Banked, not invented:
+                 R52's Landauer row cites 'the boundary register being
+                 n BITS (because every configuration is a SUBSET --
+                 R48.5's audit)', and states that the OTHER convention
+                 (n*log2 p bits of F_p-symbols) makes the identity fail.
+                 So the register convention was FIXED BEFORE this round.
+  n*log2 p     = the F_p-symbol register.  R52 says this convention
+                 'would give total cost n with the identity playing no
+                 role' -- it is the convention the corpus already
+                 declined.  It is NOT an available comparand.
+  S_dS         = a dimensionless entropy, i.e. a count of NATS.
+                 Bits = nats / ln 2.  A nats-count compared to a
+                 bits-count without dividing is a UNITS ERROR of
+                 log2(1/ln2) = 0.5288 bits of v.
+
+  S_dS low  2.6e122 nats -> 3.7510e+122 bits  log10 = 122.5741   log2 = 407.1825
+  S_dS mid  2.9e122 nats -> 4.1838e+122 bits  log10 = 122.6216   log2 = 407.3400
+  S_dS high 3.1e122 nats -> 4.4724e+122 bits  log10 = 122.6505   log2 = 407.4363
+
+THE BRIEF'S HEADLINE, RECOMPUTED:
+  2^408      = 10^122.82 bits
+  S_dS(bits) = 10^122.62 bits
+  ratio      = 1.5800   = 2^0.6600
+  -> the '~1.6 across 122 orders' figure REPRODUCES: 1.580
+
+BUT THE BRIEF'S 'n/2 SITS EQUALLY CLOSE' IS WRONG -- IT SITS CLOSER,
+AND THAT MATTERS FOR THE PRICING:
+   n   = 2^408    / S_dS(bits) =  1.5800   |log2 error| = 0.6600
+   n/2 = 2^407    / S_dS(bits) =  0.7900   |log2 error| = 0.3400
+   p*  ~ 3*2^408  / S_dS(bits) =  4.7401   |log2 error| = 2.2449
+   -> n/2 is off by a factor 1.26, n by 1.58.  THE SURFACE-MODE
+      COUNT IS THE BETTER MATCH, so the flag would have fired at
+      least as loudly on a DIFFERENT comparand -- which is exactly
+      the condition R227's class-pricing law was written for.
+
+SENSITIVITY OF THE HEADLINE RATIO TO THE INPUT:
+   S_dS = 2.6e122 nats -> n/S_dS(bits) = 1.7623  (residual 0.8175 in v)
+   S_dS = 2.9e122 nats -> n/S_dS(bits) = 1.5800  (residual 0.6600 in v)
+   S_dS = 3.1e122 nats -> n/S_dS(bits) = 1.4781  (residual 0.5637 in v)
+   -> the '1.6' is really 1.48-1.76 and the residual 0.56-0.82 in v;
+      it may never be quoted as a single figure.
+
+==============================================================================
+2. THE PROVENANCE CHAIN -- IS v = 408 DOWNSTREAM OF THIS NUMBER?
+==============================================================================
+STEP ONE (banked, DEEP 'Instantiating a code crystal over the
+cosmological constants'):  the recipe's stated INPUTS are, verbatim,
+  'Cosmological inputs (standard order-of-magnitude): scale-factor
+   doublings since the Planck epoch = 202; de Sitter entropy
+   log2 S = 405; log2(1/Lambda) = 405.'
+and the constants map's row reads, verbatim,
+  '| de Sitter entropy S_dS ~ 2^405 | boundary dimension n | RECIPE |'
+with R54's price on that very row, verbatim,
+  'de Sitter entropy S_dS <-> n    RECIPE    an INPUT. 0 bits'.
+
+CHECK: does log2 of the order-of-magnitude entropy give 405?
+   log2(1.0e+122 as if BITS) = 405.275      log2(1.0e+122/ln2 = true bits) = 405.804
+   log2(2.6e+122 as if BITS) = 406.654      log2(2.6e+122/ln2 = true bits) = 407.183
+   log2(2.9e+122 as if BITS) = 406.811      log2(2.9e+122/ln2 = true bits) = 407.340
+   -> log2(1e122) = 405.28.  THE RECIPE'S 405 IS log2(1e122), i.e. the
+      one-significant-digit entropy read AS IF IT WERE A BIT COUNT.
+
+STEP TWO (banked, R53/R131): the least prime = 1 mod 2^405 has a
+2-part that OVERSHOOTS to 408.  DEEP, verbatim:
+  'the least admissible prime for the entropy-scale domain is a Proth
+   prime whose 2-part overshoots to 408, giving three spare shells.'
+and R53 item (6), verbatim:
+  'by the model's own selection principle (least admissible prime,
+   maximal domain) the canonical instance is v = 408, not 405 ... THE
+   CHOICE v = 405 IS AN EXTERNAL PHYSICAL INPUT, which is exactly why
+   the leftover three shells looked like a discovery.'
+
+CHECK the overshoot arithmetic independently (R131's one-liner):
+   408 = 8*51 with 51 odd  ->  257 | 2^408+1 ?   (2^408+1) mod 257 = 0
+   so c = 1 is composite; c must be odd; next candidate c = 3.
+   Proth test on p* = 3*2^408+1 with a = 11: a^((p-1)/2) mod p == p-1 ?  True
+   v_2(p*-1) = 408  odd part = 3
+
+SO THE CHAIN IS:  S_dS ~ 10^122  ->  (log2, nats-read-as-bits, one
+significant digit)  ->  v = 405  ->  (least prime at that depth
+overshoots)  ->  v = 408.  BOTH ARROWS ARE BANKED.
+
+VERDICT: **CALIBRATION**.  v = 408 is not independent of the
+holographic number; it is TWO BANKED STEPS DOWNSTREAM of it.
+
+==============================================================================
+3. WHAT THE FACTOR ~1.6 ACTUALLY IS
+==============================================================================
+  v as the recipe computed it (log2 of 1e122, nats-as-bits) = 405.2752  -> taken as 405
+  v from a CORRECT conversion of 2.9e122 nats to bits         = 407.3400
+  banked v                                                    = 408
+
+  DECOMPOSITION OF (banked v) - (correctly converted v):
+    order-of-magnitude truncation (1e122 vs 2.9e122): -1.5361 in v
+    nats-read-as-bits slip           (÷ ln 2 omitted): -0.5288 in v
+    floor 405.28 -> 405                              : -0.2752 in v
+    least-prime overshoot            (405 -> 408)    : +3.0000 in v
+    ---------------------------------------------------------
+    net                                               +0.6600 in v
+    check: 408 - 407.3400 = +0.6600
+    2^(0.6600) = 1.5800  <-- THE FACTOR ~1.6
+
+  SO THE RESIDUAL HAS NO PHYSICAL CONTENT.  It is the sum of an
+  order-of-magnitude truncation, a nats-as-bits units slip, a floor,
+  and a purely arithmetic least-prime overshoot -- three errors and
+  one number-theoretic accident that happen to nearly cancel.
+
+==============================================================================
+4. THE COUNTERFACTUAL NULL -- PRICED BY CLASS AND BY POINT, THEN MOOT
+==============================================================================
+  window = factor 2   v a priori uniform on 1..500
+     CLASS (any of 4 comparands fires):   7/500 = 0.0140  ->  6.16 bits
+     POINT (only n = 2^v fires)       :   2/500 = 0.0040  ->  7.97 bits
+  window = factor 10  v a priori uniform on 1..500
+     CLASS (any of 4 comparands fires):  16/500 = 0.0320  ->  4.97 bits
+     POINT (only n = 2^v fires)       :   6/500 = 0.0120  ->  6.38 bits
+
+  R227's LAW APPLIED: the flag is not 'n matches S_dS' but 'SOME
+  simple crystal quantity matches S_dS', and a naming of equal charm
+  was available at n, n/2 and p*.  THE CLASS PRICE IS THE HONEST ONE
+  and it is roughly HALF the point price the brief anticipated.
+
+  AND IT IS MOOT.  Section 2 shows the observation is not a
+  coincidence at all -- it is a ROUND TRIP through the model's own
+  input -- so pricing it as a coincidence would REPORT A SIGNIFICANCE
+  THAT DOES NOT EXIST.  The number above is a counterfactual, computed
+  because the brief asked for it, and it may never be quoted as the
+  price of the actual observation.  The actual price is ZERO BITS by
+  R54's own row: an INPUT.
+
+==============================================================================
+5. R53'S SENSITIVITY METHOD, RE-RUN ON THE MODERN INPUT
+==============================================================================
+R53's reusable method, verbatim: 'before pricing a numerical
+coincidence, vary the least-pinned input by one unit and measure the
+swing.'  R53 applied it and found the input uncertainty EXCEEDS the
+effect explained.  Re-running with the tighter modern input:
+
+   S_dS = 2.6e+122 nats -> implied v = 407.1825
+   S_dS = 2.9e+122 nats -> implied v = 407.3400
+   S_dS = 3.1e+122 nats -> implied v = 407.4363
+   SPAN over the quoted range          = 0.2538 in v   (a factor 1.192)
+   SPAN of R53's own one-sig-fig input = 1.5850 in v   (S in [0.5,1.5]e122)
+   RESIDUAL being 'explained'          = 0.6600 in v   (a factor 1.580)
+
+   THE HONEST READING, AGAINST THIS ROUND'S OWN CONVENIENCE:
+     R53's sensitivity argument worked because ITS input span
+     (1.58 in v) EXCEEDED the effect.  At the tighter modern
+     input the span is only 0.25 in v, which is 0.38x the 0.66
+     residual -- SMALLER, not larger.  SO R53'S SENSITIVITY LEG DOES
+     NOT SURVIVE THE TIGHTER INPUT and must not be re-cited for this
+     comparison.  The kill in this round rests on PROVENANCE
+     (section 2) and on the RESIDUAL DECOMPOSITION (section 3), not
+     on input uncertainty.  Recording this is a correction to the
+     brief's expectation that R53's argument would simply carry over.
+
+==============================================================================
+6. THE LOW-ell INVENTORY ARITHMETIC (R165a1 / R166a4 RECOMPUTED)
+==============================================================================
+R165a1's extinct-shell count, re-derived: shell j = {r : v_2(r) = j}
+has smallest element 2^j, so the shell is entirely outside the band
+{r < D} exactly when 2^j >= D.  Count = v - ceil(log2 D).
+
+   v=10 D=    128 (2-power): count=3 formula=3  rate=0.125000  in (0.062500,0.125000] ? True
+   v=16 D=   8192 (2-power): count=3 formula=3  rate=0.125000  in (0.062500,0.125000] ? True
+   v=20 D= 131072 (2-power): count=3 formula=3  rate=0.125000  in (0.062500,0.125000] ? True
+   v=20 D= 262144 (2-power): count=2 formula=2  rate=0.250000  in (0.125000,0.250000] ? True
+   v=10 D=    100 (not 2-pow): count=3 formula=3  rate=0.097656  in (0.062500,0.125000] ? True
+   v=16 D=   5000 (not 2-pow): count=3 formula=3  rate=0.076294  in (0.062500,0.125000] ? True
+   v=20 D= 300000 (not 2-pow): count=1 formula=1  rate=0.286102  in (0.250000,0.500000] ? True
+
+  R166a4's correction confirmed at non-2-power band edges: the count
+  PINS THE RATE ONLY TO A DYADIC INTERVAL.  Exact 2^-s needs the
+  2-power hypothesis, which is a design condition of the protocol.
+
+  AND R166a's NEGATIVE governs the brief's 's = 3': there is NO
+  banked (n,t) at the cosmological instance, hence no D and no rate,
+  so s CANNOT BE READ FORWARD.  The meter runs backward only.
+
+==============================================================================
+7. THE LANDAUER SCHEDULE -- R224 ITEM vi'S CORRECTION-GRADE FLAG
+==============================================================================
+THE FLAGGED ROW is PAST.CONE.ULTRAMETRIC.NO.COMMON.PAST.AND.LANDAUER
+.EQUALS.Q, whose item (5) reads, verbatim:
+  'the Landauer energy per bit erased is k_B T ln 2 = ln2/ln p =
+   1/log2 p = 1/256, and with the boundary register being n BITS ...
+   the total cost of erasing it is n/log2 p = 4096 = q EXACTLY.'
+R224 item vi: 'THE ONE GENUINE FLAG IS THE PAST-CONE/LANDAUER ROW,
+which quotes the rate in a context where the finite schedule is
+relevant and does not stamp it.  A CORRECTION-GRADE FLAG.'
+
+THE REPAIR, COMPUTED.  The fold halves the dimension each tick, so
+the erasure schedule is GEOMETRIC and the tower is FINITE:
+
+   v= 4 n=     16: per-tick erased = [8, 4, 2, 1]   sum = 15 = n-1 ? True
+   v= 6 n=     64: per-tick erased = [32, 16, 8, 4, 2, 1]   sum = 63 = n-1 ? True
+   v= 8 n=    256: per-tick erased = [128, 64, 32, 16, 8, 4, 2, 1]   sum = 255 = n-1 ? True
+   v=20 n=1048576: per-tick erased = [524288, 262144, 131072, 65536, 32768, 16384, 8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]   sum = 1048575 = n-1 ? True
+
+   AT THE PRIZE CELL n = 2^20, log2 p = 256, q = 4096:
+     total bits erased        = n - 1 = 1048575
+     total Landauer cost      = (n-1)/log2 p = 4095.996094 = q - 1/256  (4095.996094)
+     cost at tick 1           = (n/2)/log2 p = 2048.0000  (50.00% of the total)
+     cost at tick v = 20       = 1/log2 p = 0.003906
+     ratio first tick : last  = 524288 : 1
+
+  SO THE MISSING STAMP IS THIS: ln 2 in that row is a PER-BIT PRICE
+  (nats per bit erased, a units constant), NOT A PER-TICK RATE.  The
+  per-tick Landauer cost is (n/2^k)/log2 p, which HALVES EVERY TICK,
+  and the schedule TERMINATES at tick v.  Half the total is spent on
+  the first tick alone.  The row's own residue -- 'the tower actually
+  erases n-1 dimensions, giving q - 1/256' -- is the finite-schedule
+  fact ALREADY PRESENT in the row; what was missing is the statement
+  that the rate is NOT constant and that the process STOPS.
+
+  AND THE COLLECT-BY-NUMERAL PRE-CHECK (R217) FIRES: the corpus's two
+  ln 2's are the SAME NUMERAL COUNTING DIFFERENT THINGS --
+    (i)  Landauer's ln 2 = nats per BIT erased          [a unit]
+    (ii) R165b's H = ln 2 per FOLD-STEP                 [a rate]
+  Only (ii) is a rate, and only (ii) needs the constant-rate-vs-
+  termination stamp in the sense R224 meant.  (i) needed the SCHEDULE
+  stamp, which is what is supplied above.
+
+==============================================================================
+BIT-GAIN 0.0000 -- nothing here constrains, bounds or computes harith
+==============================================================================

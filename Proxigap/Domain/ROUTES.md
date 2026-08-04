@@ -44172,3 +44172,218 @@ its honest price is the **class price of 1.89 bits rather than the point price o
 is not even elevated within that class, being tied with four others while `c = 9` is commoner.
 
 ---
+
+## R228 (the holographic adjudication; the CMB inventory; the Landauer schedule) — **the verdict is CALIBRATION, and the provenance is not merely plausible but WRITTEN DOWN IN TWO BANKED ARROWS: `S_dS ~ 10^122` → (log₂, one significant digit, nats-read-as-bits) → `v = 405` → (the least prime at that depth overshoots) → `v = 408`.** The constants map already carries the row `de Sitter entropy S_dS ≈ 2^405 | boundary dimension n | RECIPE` and R54 already priced it `an INPUT. 0 bits`, so **the "match across 122 orders" is a ROUND TRIP THROUGH THE MODEL'S OWN INPUT**, not a prediction — and the residual factor is decomposed exactly into **a units slip, an order-of-magnitude truncation, a floor and an arithmetic overshoot** (`−0.529 − 1.536 − 0.275 + 3.000 = +0.660` in `v`). The low-ℓ step test is **specifiable and NOT runnable**; the brief's `s = 3` is **refused at R166's own negative** (2026-08-04)
+
+*Adjudicates `notes/cmb_408_resonance.md` §1–§2 ("For R228" is the spec). Script
+`experiments/r228_holographic_adjudication.py`, transcript
+`experiments/r228_holographic_adjudication_out.txt`. Consult-backwards on R131, R53, R54, R122, R165,
+R166, R152, R205 — **and it decided the round before any arithmetic was run**. Carries R224 item vi's
+past-cone/Landauer correction-grade flag as a rider. **Two-row form throughout; every cosmological word is
+dictionary (R152/R165 fences); the de Sitter figure is OWN-KNOWLEDGE and UNSCANNED, used only as an
+order-of-magnitude input. Counting law; BIT-GAIN 0.***
+
+### R228.0 The adjudication
+
+```text
+   ITEM a   THE PROVENANCE, FOUND BEFORE THE ARITHMETIC, AND IT DECIDES THE ROUND.  THE BRIEF ASKS
+   [CORR]   "WAS v = 408 SELECTED TO MATCH THIS NUMBER?" AND THE BANKED RECORD ANSWERS YES, IN TWO
+   [EXACT]  ARROWS THAT ARE EACH ALREADY WRITTEN DOWN.  ARROW ONE, DEEP's recipe, VERBATIM:
+            "Cosmological inputs (standard order-of-magnitude): scale-factor doublings since the
+            Planck epoch = 202; DE SITTER ENTROPY log2 S = 405; log2(1/Lambda) = 405", with the
+            constants map's row "| de Sitter entropy S_dS ~ 2^405 | BOUNDARY DIMENSION n | RECIPE |"
+            and R54's price ON THAT VERY ROW, verbatim: "de Sitter entropy S_dS <-> n   RECIPE   an
+            INPUT.  0 bits".  ARROW TWO, DEEP again, VERBATIM: "the least admissible prime for the
+            entropy-scale domain is a Proth prime WHOSE 2-PART OVERSHOOTS TO 408, giving three spare
+            shells", and R53 item (6), verbatim: "the canonical instance is v = 408, not 405 ... THE
+            CHOICE v = 405 IS AN EXTERNAL PHYSICAL INPUT, which is exactly why the leftover three
+            shells looked like a discovery"
+   ITEM a2  SO THE VERDICT IS CALIBRATION AND IT IS NOT A JUDGEMENT CALL.  v = 408 IS TWO BANKED
+   [NAME]   STEPS DOWNSTREAM OF THE HOLOGRAPHIC NUMBER.  Comparing 2^408 to S_dS is therefore a ROUND
+   [MAND]   TRIP THROUGH THE MODEL'S OWN INPUT, and the R54 fit-or-tautology discipline applies in
+            its sharpest form: this is not even a fit with free parameters, because the parameter was
+            SET FROM THE COMPARAND.  THE CALIBRATION ROW IS BANKED SO THAT NO FUTURE ROUND QUOTES THE
+            MATCH AS EVIDENCE, WHICH IS THE ROUND'S ACTUAL DELIVERABLE
+   ITEM a3  AND THE ROUND SAYS PLAINLY WHAT IT DID AND DID NOT DO, PER R214's RESTATEMENT TEST.  BOTH
+   [MAND]   ARROWS WERE ALREADY BANKED SEPARATELY; NEITHER IS DISCOVERED HERE.  WHAT IS NEW IS THE
+            CONJUNCTION AS AN ANSWER TO THE PROVENANCE QUESTION, PLUS THE FENCE.  THE VALUE OF THIS
+            ITEM IS A FENCE, NOT A FINDING, AND IT IS TYPED AS ONE.  AND THE SCOPE TEST: "CALIBRATED"
+            DOES NOT CONTRADICT "UNDERIVED".  R131 banks "v = 408 remains UNDERIVED" and R122 banks
+            the UNSUPPORTED HINGE; a number SET FROM DATA is exactly a number the theory does not
+            DERIVE.  The two statements are the same joint seen from two sides, and this round adds
+            only WHICH DATUM
+   ITEM a4  AND R134 IS THE CONSULT THAT CLOSES IT, BECAUSE IT ALREADY PRICED THE OTHER 408 FACTS AND
+   [CONF]   ALREADY SUPPLIED THE TYPE.  R134's null model priced the idoneal/Pell/octagonal
+   [MAND]   conjunction as AN ORDINARY EVENT (408 scores 3 of 29 lists, 60 numbers score >= 3, 408
+            ranks 52nd of 1000, and 416 of 3654 triples have singleton intersections singling out 36
+            distinct integers), with the fence "NOT SAYABLE: that any of this DERIVES, EXPLAINS,
+            PREDICTS or CONSTRAINS v = 408".  THIS ROUND SUPPLIES WHAT THAT VERDICT WAS MISSING --
+            THE POSITIVE ACCOUNT.  The memberships are not merely unpriced coincidences; they are
+            POST-SELECTION OBSERVATIONS ON A NUMBER THAT WAS SET FROM A DATUM, exactly as the brief
+            anticipated the calibration branch would require.  AND R134's TYPE STATEMENT IS THE
+            PRECONDITION THAT KEEPS THIS HONEST: "v IS AN EXPONENT: a count of levels in the fold
+            tower, the LOGARITHM of the object", defined as v_2(p*-1).  So the calibration ran
+            through the SEARCH DEPTH (405, set from S_dS) and v was then READ OFF the prime the
+            search returned -- which is why the overshoot is arithmetic and not physical
+   ITEM b   WHAT THE FACTOR ~1.6 ACTUALLY IS, DECOMPOSED EXACTLY -- AND IT IS BOOKKEEPING ALL THE WAY
+   [EXACT]  DOWN.  Correctly converting the modern figure (2.9e122 NATS / ln 2 = 4.18e122 BITS) gives
+   [MEAS]   an implied v = 407.340 against the banked 408, a residual of +0.660.  DECOMPOSITION,
+            EVERY TERM COMPUTED: order-of-magnitude truncation (1e122 against 2.9e122) -1.536;
+            NATS-READ-AS-BITS SLIP (the recipe's log2 S omitted the division by ln 2) -0.529; floor
+            405.28 -> 405, -0.275; LEAST-PRIME OVERSHOOT 405 -> 408, +3.000.  SUM +0.660, WHICH IS
+            THE RESIDUAL EXACTLY.  2^0.660 = 1.580 = THE HEADLINE FACTOR.  SO THE "~1.6 ACROSS 122
+            ORDERS" IS THREE BOOKKEEPING ERRORS AND ONE NUMBER-THEORETIC ACCIDENT THAT NEARLY CANCEL,
+            AND IT HAS NO PHYSICAL CONTENT WHATEVER
+   ITEM b2  AND THE FIGURE MAY NEVER BE QUOTED AS A SINGLE NUMBER.  Over the quoted input range
+   [MAND]   2.6-3.1e122 nats the ratio runs 1.762 / 1.580 / 1.478 and the residual 0.818 / 0.660 /
+            0.564 in v.  THE HONEST FORM IS A RANGE: a factor 1.48-1.76, a residual 0.56-0.82 in v
+   ITEM b3  THE BRIEF'S OWN ARITHMETIC IS CORRECTED, AND THE CORRECTION CUTS AGAINST THE BRIEF.  IT
+   [CORR]   SAYS THE SURFACE-MODE COUNT n/2 = 2^407 "SITS EQUALLY CLOSE".  IT SITS CLOSER: n/2 is off
+   [MEAS]   by a factor 1.26 (|log2| = 0.34) against n's 1.58 (0.66).  THE BETTER MATCH IS A
+            DIFFERENT COMPARAND, which is precisely the condition R227's class-pricing law exists
+            for -- a flag that fires at least as loudly somewhere else is priced by its class
+   ITEM c   THE COMPARAND TYPING, AND THE CORPUS HAD ALREADY FIXED IT.  The brief argues bits-to-bits
+   [CONF]   from first principles; it did not need to, because R52's Landauer row ALREADY chose the
+            register convention, verbatim: "the boundary register being n BITS (because every
+            configuration is a SUBSET -- R48.5's audit)", and states that the rival convention
+            "n*log2 p bits (F_p-symbols) WOULD GIVE TOTAL COST n WITH THE IDENTITY PLAYING NO ROLE".
+            SO n*log2 p = 10^125.43 IS NOT AN AVAILABLE COMPARAND -- IT IS A CONVENTION THE CORPUS
+            DECLINED IN R52 -- and the brief's typing is CONFIRMED BY CITE rather than argued.  AND
+            THE OTHER HALF OF THE TYPING IS A UNIT: S_dS ~ 10^122 IS A NATS COUNT, so comparing it to
+            a bit count without dividing by ln 2 IS A UNITS ERROR WORTH 0.529 IN v -- AND THE RECIPE
+            MADE EXACTLY THAT ERROR, which is item b's second term
+   ITEM d   THE COUNTERFACTUAL NULL, COMPUTED AS THE BRIEF ASKED AND THEN STAMPED MOOT.  Over v
+   [NULL]   uniform on 1..500 with comparands {n, n/2, p*, n*log2 p}: a factor-2 window fires for
+   [MEAS]   7/500 by CLASS (6.16 bits) against 2/500 by POINT (7.97 bits); a factor-10 window
+            16/500 (4.97 bits) against 6/500 (6.38 bits).  THE BRIEF ANTICIPATED "~9 BITS" AND THAT
+            IS THE POINT PRICE OVERSTATED; THE CLASS PRICE IS ROUGHLY HALF IT.  R227's law fires for
+            the second consecutive round
+   ITEM d2  AND THE MOOTNESS IS THE ITEM, NOT A FOOTNOTE.  A NULL MODEL PRICES A COINCIDENCE, AND
+   [MAND]   ITEM a SHOWS THIS IS NOT ONE.  Pricing a calibrated quantity as though it were a
+            coincidence REPORTS A SIGNIFICANCE THAT DOES NOT EXIST, and would be a worse error than
+            quoting the wrong number of bits.  THE ACTUAL PRICE IS R54's: AN INPUT, 0 BITS.  The
+            5-6 bit figures above are counterfactual arithmetic and MAY NEVER BE QUOTED as the price
+            of the actual observation
+   ITEM d3  A LEG OF THE EXPECTED ARGUMENT IS WITHDRAWN, AGAINST THIS ROUND'S CONVENIENCE.  R53's
+   [CORR]   sensitivity method ("vary the least-pinned input by one unit and measure the swing")
+   [MEAS]   worked in R53 because ITS one-significant-digit input spanned 1.58 in v, EXCEEDING the
+            effect.  AT THE TIGHTER MODERN INPUT THE SPAN IS 0.254 IN v -- 0.38x the 0.660 residual,
+            SMALLER NOT LARGER.  SO R53's SENSITIVITY LEG DOES NOT SURVIVE FOR THIS COMPARISON AND IS
+            NOT RE-CITED HERE.  THE KILL RESTS ON PROVENANCE (item a) AND DECOMPOSITION (item b),
+            AND ON NOTHING ELSE
+   ITEM e   THE CMB INVENTORY, WITH R165/R166 CONSULTED FIRST, AND THE BRIEF LOSES THREE WORDS.
+   [CORR]   (i) "SUPPRESSION" IS WRONG: R165a1 reads "THE CRYSTAL'S SKY HAS ONE ANISOTROPY SIGNATURE
+   [MAND]   AND IT IS A HARD ZERO, NOT A SUPPRESSION", and R166b measured "the top s shells
+            IDENTICALLY ZERO, not small ... A STEP, NOT A RAMP".  (ii) "THE RATE METER READS s = 3"
+            IS REFUSED AT R166a's OWN NEGATIVE: there is no banked (n,t) at the cosmological
+            instance, hence no D and no rate, so THE METER CANNOT RUN FORWARD AND s CANNOT BE READ.
+            R166a3 goes further and distrusts the value out loud -- an s = 3 reading "would be
+            agreement with A SOFTWARE DEFAULT and evidence of nothing".  (iii) "THE
+            MAPPING-INDEPENDENT FRAGMENT IS THE COUNT" IS BACKWARDS: R165a2 says that without the map
+            "the s coarsest are dark" does not say "WHICH ell, or HOW MANY ell, or with what window",
+            SO THE COUNT IS EXACTLY WHAT THE MISSING MAP WOULD SUPPLY.  R166b2 names what does
+            survive: the signatures' "value is that they are SHAPE signatures rather than VALUE
+            signatures".  SHAPES SURVIVE THE MISSING MAP; COUNTS DO NOT
+   ITEM e2  THE STEP TEST IS SPECIFIABLE AND NOT RUNNABLE, AND THAT IS THE HONEST ANSWER TO "THE DATA
+   [OPEN]   EXPERIMENT".  THE SPEC, REGISTERED: data = a public low-ell TT angular power spectrum
+   [MAND]   with its published covariance; H0 = the smooth LCDM spectrum with cosmic-variance
+            scatter; H1 = the same with the extinct modes set IDENTICALLY ZERO (a hard zero, per
+            (i)); statistic = a likelihood ratio over the low-ell block profiled over nuisance.
+            THE BLOCKER, NAMED: H1 CANNOT BE WRITTEN DOWN.  The substrate's extinct objects are
+            v_2-shells (tree/Haar scales on a 2-adic tower) and the data's modes are spherical
+            harmonics on S^2; with no map, H1 HAS NO ell-SUPPORT and the likelihood has no argument.
+            SO NO FRAGMENT OF THIS TEST IS RUNNABLE TODAY -- not the shape half either, because a
+            shape test still needs to know WHICH ell to test the shape ON.  UNBLOCKING CONDITION IS
+            R165a3's MEMBERSHIP RULE VERBATIM: both halves of the map exhibited -- "what observable
+            is the substrate quantity, and what observable is its parameter"
+   ITEM e3  AND THE REGISTRATION IS SMALLER THAN THE BRIEF THINKS, WHICH R214's RESTATEMENT TEST
+   [CORR]   CATCHES: BOTH SIGNATURES WERE ALREADY REGISTERED.  R166b2, verbatim: "BOTH SIGNATURES
+            JOIN R165a's CLASS -- SUBSTRATE SIGNATURES AWAITING RENDERING MAPS -- AND NEITHER IS
+            STAKED".  What R228 adds is the EXPERIMENT SPEC AND ITS BLOCKER, not the registration
+   ITEM f   THE BETTER-CONCEPT TRIAGE, EACH ROW A CITE AND EACH REFUSAL A REASON.  TEMPERATURE:
+   [SUM]    REFUSED, and doubly -- R152c banks residual temperature "zero doubly" and R152d banks
+            "THE SKY IS HOT IN VALUES AND COLD IN STRUCTURE ... WHAT LOOKS LIKE LEFTOVER HEAT IS
+            LEFTOVER ARITHMETIC", so the model's sky IS NOT THERMAL and any 2.7 K comparison dies at
+            the constants law before it is posed.  HUBBLE TENSION: CLOSED ONE-SIDED (R208 at R165b's
+            fence; a negative prediction has no informative FOR side).  PLANCK LENGTH/TIME: tagged
+            FRAME in the constants map, 0 bits, correctly.  PHOTON/PROTON/HIGGS MASSES: the worst
+            class -- R170a's values refusal, the ladder uncalibrated.  DEPTH k: UNREADABLE BY
+            THEOREM (R205, I(meter;k) = 0 exactly).  VERDICT: THE LOW-ell STEP REMAINS THE BEST
+            REGISTERED CONTACT AND NOTHING IN THE LIST BEATS IT -- AND THE ONE GENUINELY NEW
+            COMPARAND, THE HOLOGRAPHIC NUMBER, TURNS OUT TO BE AN INPUT.  THE INVENTORY'S HONEST
+            TOTAL IS THEREFORE ONE REGISTERED, MAPPING-BLOCKED SHAPE AND NOTHING ELSE
+   ITEM g   THE RIDER: R224 ITEM vi's PAST-CONE/LANDAUER FLAG, REPAIRED RATHER THAN RE-RAISED.  The
+   [CORR]   flagged row quotes "the Landauer energy per bit erased is k_B T ln 2 = ln2/ln p =
+   [MEAS]   1/log2 p = 1/256" and concludes "the total cost of erasing it is n/log2 p = 4096 = q
+            EXACTLY", in a context where the finite schedule is relevant, without stamping it.  THE
+            REPAIR HAS TWO HALVES.  (1) THE SCHEDULE IS GEOMETRIC AND FINITE, MEASURED: the fold
+            halves the dimension each tick, so tick k erases n/2^k bits, the per-tick Landauer cost
+            HALVES EVERY TICK, HALF THE TOTAL IS SPENT ON THE FIRST TICK ALONE (2048 of 4095.996 at
+            the prize), the first:last ratio is 524288:1, AND THE PROCESS STOPS AT TICK v.  Verified
+            at v = 4, 6, 8, 20: the per-tick counts sum to n-1 every time.  THE ROW'S OWN RESIDUE
+            ("the tower actually erases n-1 dimensions, giving q - 1/256") WAS ALREADY THE
+            FINITE-SCHEDULE FACT; WHAT WAS MISSING IS THAT THE RATE IS NOT CONSTANT AND THAT THE
+            PROCESS TERMINATES
+   ITEM g2  (2) AND THE COLLECT-BY-NUMERAL PRE-CHECK (R217) FIRES ON THE FLAG ITSELF, WHICH NARROWS
+   [CORR]   IT: THE CORPUS'S TWO ln 2's ARE THE SAME NUMERAL COUNTING DIFFERENT THINGS.  Landauer's
+            ln 2 is NATS PER BIT ERASED -- A UNIT, not a rate.  R165b's H = ln 2 PER FOLD-STEP is A
+            RATE.  ONLY THE SECOND IS THE OBJECT R224's "CONSTANT RATE vs TERMINATION" TENSION IS
+            ABOUT.  SO THE FLAG IS CORRECT THAT THE ROW NEEDED A STAMP, AND WRONG ABOUT WHICH ONE:
+            THE LANDAUER ROW NEEDED A SCHEDULE STAMP, NOT A RATE STAMP, AND THE SCHEDULE STAMP IS
+            SUPPLIED ABOVE.  R224's ITEM vi IS DISCHARGED
+   FENCE   VERBATIM.  TWO-ROW FORM ON THE WHOLE ROUND.  ROW ONE, IN-MODEL AND THEOREM-GRADE: 2^408 =
+   [MAND]  10^122.82; 257 | 2^408+1 so c = 1 dies and c = 3 is forced; v_2(p*-1) = 408 with odd part
+           3 (Proth witness a = 11 re-verified); the extinct-shell count is v - ceil(log2 D) and pins
+           the rate only to the dyadic interval (2^-(s+1), 2^-s]; the fold's per-tick erasure is
+           n/2^k summing to n-1.  ROW TWO, MAPPING-MISSING: EVERY COSMOLOGICAL IDENTIFICATION IN THIS
+           ROUND.  THE TWO ROWS ARE NEVER CITED TOGETHER.  THE HOLOGRAPHIC MATCH IS A CALIBRATION AND
+           MAY NEVER BE QUOTED AS EVIDENCE, A PREDICTION, OR A CONFIRMATION -- v = 408 IS TWO BANKED
+           STEPS DOWNSTREAM OF S_dS AND THE COMPARISON IS A ROUND TRIP.  THE COUNTERFACTUAL NULL
+           (4.97-6.16 BITS BY CLASS) IS COUNTERFACTUAL AND MAY NEVER BE QUOTED AS THE PRICE OF THE
+           OBSERVATION; THE ACTUAL PRICE IS R54's "an INPUT.  0 bits".  THE FACTOR IS A RANGE
+           (1.48-1.76), NEVER A SINGLE FIGURE.  R53's SENSITIVITY LEG IS WITHDRAWN FOR THIS
+           COMPARISON -- the modern input is TIGHTER than the residual.  "CALIBRATED" DOES NOT
+           OVERTURN "UNDERIVED": R131's and R122's verdicts stand untouched and this round names only
+           WHICH DATUM, and R134's fence ("NOT SAYABLE: that any of this DERIVES, EXPLAINS, PREDICTS
+           or CONSTRAINS v = 408") is EXTENDED rather than relaxed -- the 408 list-memberships are
+           now typed as POST-SELECTION OBSERVATIONS and may not be cited as evidence for anything.  A0 IS UNTOUCHED -- nothing here connects the instance to our cosmos, and
+           R131's two-selection-principles split (TUNED prize, MINIMAL universe) is not disturbed;
+           note that the minimal principle picks c GIVEN v, and v itself is what item a shows was
+           calibrated, so the split is SHARPENED rather than softened.  THE DE SITTER FIGURE IS
+           OWN-KNOWLEDGE AND UNSCANNED and is used ONLY as an order-of-magnitude input; NO
+           OBSERVATIONAL-DATA CLAIM IS MADE ANYWHERE -- not about the low-ell deficit's significance,
+           not about any measured entropy.  THE STEP TEST IS REGISTERED AND EXPLICITLY NOT RUN, AND
+           NO FRAGMENT OF IT IS RUNNABLE while the tree/Haar-to-spherical-harmonic map is missing;
+           it is NOT staked and joins no kill switch.  TEMPERATURE IS REFUSED AT R152, NOT DEFERRED.
+           TWO RENDERING-MAP INVOCATIONS ARE RECORDED HERE WITH NO MAP SUPPLIED -- the holographic
+           placement (DECLINED: it is an input, not a placement) and the step test's ell-support
+           (MISSING) -- so R224's count becomes 16/0.  Dictionary throughout.  THE COUNTING LAW: a
+           provenance fence on a cosmological calibration supplies no constraint, bound or
+           computation on harith; every phrasing here is a LENS on family B, and R224's counting-law
+           tally becomes 264/0
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Consult-backwards decided this round before a single digit was
+computed: the corpus already contains **both arrows** of the provenance chain — DEEP's recipe lists *"de
+Sitter entropy log₂ S = 405"* among its **inputs**, the constants map carries the row *"de Sitter entropy
+S_dS ≈ 2^405 | boundary dimension n | RECIPE"*, R54 already priced that row *"an INPUT. 0 bits"*, and R53
+item (6) says in as many words that *"the choice v = 405 is an external physical input"* with the least
+prime at that depth **overshooting to 408** — so **v = 408 is two banked steps downstream of the
+holographic number and the celebrated "match to a factor 1.6 across 122 orders" is a round trip through
+the model's own input.** The residual is then decomposed exactly and is **bookkeeping all the way down**:
+`−1.536` for reading `10^122` at one significant digit, `−0.529` for reading a **nats** count as a **bits**
+count, `−0.275` for the floor, and `+3.000` for a purely arithmetic least-prime overshoot, summing to the
+observed `+0.660` in `v`, i.e. the factor `1.580` — three bookkeeping errors and one number-theoretic
+accident that nearly cancel, with the brief's own arithmetic corrected against it (`n/2` is not *"equally
+close"*, it is **closer**, 1.26 against 1.58, which is exactly the condition R227's class-pricing law
+exists for). The CMB half loses three of the brief's words to R165/R166 — it is a **hard zero, not a
+suppression**; `s = 3` **cannot be read** because there is no banked rate at the cosmological instance and
+R166a3 already distrusted that very value as *"agreement with a software default"*; and the **count**, not
+the shape, is precisely what the missing tree→S² map would supply — leaving the step test **specifiable
+and not runnable in any fragment**, while the rider discharges R224 item vi by supplying the missing
+**schedule** stamp (erasure is geometric, `n/2^k` per tick, summing to `n−1`, half of it spent on tick
+one, terminating at `v`) and narrowing the flag itself: the corpus's two `ln 2`s are one numeral counting
+two different things, a **unit** and a **rate**, and only the rate ever needed the tension's stamp.
+
+---
