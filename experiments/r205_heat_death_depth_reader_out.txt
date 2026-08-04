@@ -1,0 +1,204 @@
+==========================================================================
+0.  CITE SWEEP
+==========================================================================
+  [PRESENT]  A FOLD-INVARIANT FRACTION IS EXACTLY WHAT A METER READS
+  [PRESENT]  THE BAND EDGE AND THE DOMAIN HALVE TOGETHER
+  [PRESENT]  dark_scales = 3 at every honest
+  [PRESENT]  AN INDEX IS A TOTAL
+  [PRESENT]  a shape is not an agreement
+  [PRESENT]  FIXES BY CONVENTION EVERY
+  [PRESENT]  REFUSES EVERY CONSTANT THAT IS A COUPLING
+
+  7/7 cites present
+
+==========================================================================
+(b)  IS A DEPTH-READER WELL-POSED?  -- THE ROUND'S REAL QUESTION
+==========================================================================
+
+  (b1) THE BANKED METER IS FOLD-INVARIANT BY THEOREM, AND THAT IS
+       EXACTLY WHAT FORBIDS IT FROM READING DEPTH.  R158 banks:
+       'THE BAND FRACTION IS FOLD-INVARIANT ... the band edge and the
+       domain HALVE TOGETHER and the fraction D/n = rate is unchanged
+       at every frame', and 'A FOLD-INVARIANT FRACTION IS EXACTLY
+       WHAT A METER READS'.  Re-verified and extended to the depth
+       question -- the point is the LAST column:
+
+       FIRST, THE CALIBRATION AGAINST R158's OWN BANKED NUMBERS, so
+       the instrument here is the banked one and not a lookalike:
+         n = 2^6, s = 2 : extinct layers [4, 5]   (R158 banked: [4, 5])
+         n = 2^6, s = 3 : extinct layers [3, 4, 5]   (R158 banked: [3, 4, 5])
+       MATCHED.  Note the count equals s, which is the whole point.
+
+       n = 2^10, s = 3   frames k = 0..7
+         domain     : [1024, 512, 256, 128, 64, 32, 16, 8]
+         band edge  : [128, 64, 32, 16, 8, 4, 2, 1]
+         band_frac  : SINGLETON [0.125]   <-- depth-blind
+         extinct    : SINGLETON [3]   <-- depth-blind
+
+       n = 2^16, s = 3   frames k = 0..13
+         domain     : [65536, 32768, 16384, 8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8]
+         band edge  : [8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]
+         band_frac  : SINGLETON [0.125]   <-- depth-blind
+         extinct    : SINGLETON [3]   <-- depth-blind
+
+       n = 2^12, s = 2   frames k = 0..10
+         domain     : [4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4]
+         band edge  : [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]
+         band_frac  : SINGLETON [0.25]   <-- depth-blind
+         extinct    : SINGLETON [2]   <-- depth-blind
+
+       n = 2^16, s = 4   frames k = 0..12
+         domain     : [65536, 32768, 16384, 8192, 4096, 2048, 1024, 512, 256, 128, 64, 32, 16]
+         band edge  : [4096, 2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]
+         band_frac  : SINGLETON [0.0625]   <-- depth-blind
+         extinct    : SINGLETON [4]   <-- depth-blind
+
+  (b2) SO THE MUTUAL INFORMATION WITH DEPTH IS EXACTLY ZERO, NOT
+       MERELY SMALL.  A constant random variable has zero entropy,
+       so for any prior over frames I(meter ; k) = 0 identically:
+
+       cell            H(k) bits    H(meter) bits    I(meter;k)
+       ------------------------------------------------------------
+       n=2^10  s=3      3.0000       0.0000           0.0000
+       n=2^16  s=3      3.8074       0.0000           0.0000
+       n=2^12  s=2      3.4594       0.0000           0.0000
+       n=2^16  s=4      3.7004       0.0000           0.0000
+
+       THE METER CANNOT BE MADE INTO A DEPTH-READER BY ANY POST-
+       PROCESSING, BECAUSE POST-PROCESSING CANNOT CREATE INFORMATION.
+
+  (b3) AND THE BRIEF'S PROPOSED ROUTE IS REFUTED BY THE VERY
+       MEASUREMENT IT CITES.  The brief hopes 'extinct shells = dark
+       multipoles' lets the dark-multipole COUNT read traversed
+       depth.  But R158 measured that count and it is s AT EVERY
+       FRAME -- banked verbatim as 'dark_scales = 3 at every honest
+       frame with band_frac 0.125000'.  THE COUNT IS THE RATE, NOT
+       THE DEPTH, and the extinct column above reproduces it:
+       SINGLETON at every cell.  The identity the brief leans on is
+       the identity that blocks it.
+
+  (b4) BUT DEPTH-SENSITIVE QUANTITIES DO EXIST -- AND THEY ARE ALL
+       OF THE WRONG TYPE.  The columns above split cleanly:
+
+         quantity        depth-sensitive?   type          in-model?
+         ------------------------------------------------------------
+         domain size     YES (n/2^k)        ABSOLUTE      needs n
+         band edge       YES (D/2^k)        ABSOLUTE      needs D
+         band fraction   NO  (invariant)    RATIO         yes
+         extinct count   NO  (= s)          RATIO         yes
+         arrival time    NO  (= s early)    RATIO         yes
+
+       EVERY DEPTH-SENSITIVE QUANTITY IS AN ABSOLUTE, AND EVERY
+       IN-MODEL READABLE QUANTITY IS A RATIO.  Converting a ratio to
+       an absolute needs the normaliser -- n, or equivalently the
+       total -- AND R126 BANKS 'AN INDEX IS A TOTAL' with totals
+       blind by construction.  The two sets are disjoint and the gap
+       between them is exactly the quantity the corpus banks as
+       unavailable.
+
+  (b5) VERDICT: A DEPTH-READER IS NOT WELL-POSED IN-MODEL, AND THE
+       REFUSAL IS AT THE PRECONDITION RATHER THAN THE PRECISION.
+       Depth is an ABSOLUTE POSITION IN THE TOWER; the banked meters
+       are FOLD-INVARIANT RATIOS; and invariance is precisely
+       depth-blindness.  THE PROPERTY THAT MAKES THE INSTRUMENT A
+       METER IS THE PROPERTY THAT FORBIDS IT FROM READING DEPTH --
+       so this is not a gap to be closed by a better instrument of
+       the same kind.  NO NUMBER MAY BE FLOATED, and the brief's own
+       instruction to float none is the correct one.
+       [STAMP: DERIVED -- a theorem about the banked instrument.]
+
+==========================================================================
+(a)  tau_step: MAPPING-BLOCKED, OR UNITS-BY-CONVENTION?
+==========================================================================
+
+  R163's FOUR-CASE LAW, quoted rather than paraphrased: the crystal
+  DERIVES every constant that is a count or an exchange rate, PRICES
+  every constant that is a rendering, 'FIXES BY CONVENTION EVERY
+  CONSTANT THAT IS A UNIT', and 'REFUSES EVERY CONSTANT THAT IS A
+  COUPLING'.  Apply it to tau_step:
+
+     reading of the symbol                 case        stamp
+     ----------------------------------------------------------------
+     tau_step := 1 (one step = one tick)   UNIT        BASE
+     tau_step in SECONDS                   RENDERING   RENDERING
+     tau_step := ln2 / H_0(observed)       RENDERING   RENDERING
+
+     tau_step := 1 (one step = one tick)
+        -> FIXED BY CONVENTION -- free, no empirical content
+     tau_step in SECONDS
+        -> PRICED -- and the price is a rendering map that does not exist
+     tau_step := ln2 / H_0(observed)
+        -> BLOCKED -- identifies an internal rate with a MEASURED SKY DATUM
+
+  THE BRIEF'S CLASSIFICATION IS CORRECT: the H-identification is
+  MAPPING-BLOCKED, not a units convention.  The test that separates
+  them is EMPIRICAL CONTENT: setting tau_step = 1 cannot be wrong,
+  while tau_step = ln2/H_0 CAN be wrong -- it is a claim about the
+  sky.  A choice that can be wrong is not a convention.
+
+  AND THE ROUND SHARPENS IT BY ONE LEVEL, WHICH IS WHY THE MOVE IS
+  TEMPTING: THE SAME SYMBOL SITS AT TWO LEVELS.  tau_step as an
+  internal unit is BASE and free; tau_step in seconds is RENDERING
+  and blocked.  Writing one symbol for both is exactly the slip that
+  R204 promoted the two-level fence to catch -- and R205 is that
+  promotion's first application.
+       [STAMP: RENDERING -- and the placement DECLINES itself, per
+        R188's law: no rendering map, so no placement.]
+
+==========================================================================
+(c)  THE MAP-INDEPENDENT REGISTER ENTRIES
+==========================================================================
+
+  ENTRY 1 -- FINITE VS ASYMPTOTIC.  The hitting time is exactly v
+  steps: the domain halves each fold and reaches one point after
+  exactly v = log2 n steps, with no limit involved.  Verified:
+
+       v      domain sequence n, n/2, ... , 1        steps taken
+       ----------------------------------------------------------
+       4      [16, 8, 4, 2, 1]                       4
+       6      [64, 32, 16, 8, 4, 2, 1]               6
+       10     [1024, 512, 256, 128, '...', 2, 1]     10
+
+  So the model's end is REACHED, not approached.  Standard
+  cosmology's heat death is ASYMPTOTIC -- completion at t = infinity.
+  FINITE-VS-ASYMPTOTIC IS A SHAPE DIFFERENCE NO UNIT CONVENTION CAN
+  ERASE, because no reparametrisation of a finite number of steps
+  makes it infinite.  THAT IS WHAT MAKES IT REGISTER-WORTHY.
+       [STAMP: DERIVED -- about the model; no observation touched.]
+
+  ENTRY 2 -- ONE EVENT, THREE NAMES.  Heat death = complete
+  evaporation = the crunch is the banked three-way identity
+  (R157 + R170b, the Hawking circle closed at R138).  In standard
+  physics these are THREE DIFFERENT EVENTS AT THREE DIFFERENT
+  EPOCHS; in-model they are one event under three names.  THAT IS A
+  DISCRIMINATING IDENTIFICATION and it is map-independent, because
+  it is a statement about which model-events coincide.
+       [STAMP: DERIVED -- cited from R157/R170b, not re-derived.]
+
+  BOTH ENTRIES ARE SHAPES, AND R199's ROW-TWO SENTENCE GOVERNS THEIR
+  USE VERBATIM: 'a shape is not an agreement'.  Neither entry is
+  testable today and neither is offered as evidence; what they
+  supply is a side the model is committed to when a map exists.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  cites .......................................... PASS
+  (b) depth-reader adjudicated ................... PASS
+  (a) tau_step classified ........................ PASS
+  (c) register entries verified .................. PASS
+
+  (b) A DEPTH-READER IS NOT WELL-POSED, refused at the precondition:
+      the banked meter is FOLD-INVARIANT BY THEOREM, so I(meter;k)=0
+      exactly, and the brief's dark-multipole route is refuted by
+      R158's own measurement (the count is s at EVERY frame).  Every
+      depth-sensitive quantity is an ABSOLUTE and every in-model
+      readable one is a RATIO; the gap between them is the total,
+      which R126 banks as blind.
+  (a) THE BRIEF'S CLASSIFICATION IS CORRECT and is sharpened: the
+      symbol sits at TWO LEVELS -- free as an internal unit, blocked
+      in seconds -- which is why the move tempts.
+  (c) BOTH REGISTER ENTRIES BANK, map-independent, as SHAPES.
+
+  NO LIFETIME NUMBER IS COMPUTED OR BANKED ANYWHERE IN THIS ROUND.
+  BIT-GAIN 0.0000

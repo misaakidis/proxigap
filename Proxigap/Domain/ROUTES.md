@@ -41377,3 +41377,131 @@ and the shadow sentence (`56/56, 70/70, 495/495, 4368/4368`) is exact **because 
 an index set**, which is precisely why it manufactures no fermionic sector.
 
 ---
+
+## R205 (heat death = evaporation: can we measure or predict it for our own universe?) — **the depth-reader is NOT WELL-POSED, and the refusal is at the precondition**: the banked meter is *fold-invariant by theorem*, so `I(meter; k) = 0` exactly and no post-processing can recover depth — **the property that makes the instrument a meter is the property that forbids it from reading depth**; the brief's dark-multipole route is refuted by **R158's own measurement** (the count is `s` at *every* frame); every depth-sensitive quantity is an **absolute** and every in-model readable one is a **ratio**, with the gap between them exactly the total R126 banks as blind; `τ_step`'s classification is **confirmed blocked** and sharpened to a two-level slip; and both map-independent register entries bank as **shapes** (2026-08-04)
+
+*Adjudicates `notes/heat_death_prediction.md`. Verification in
+`experiments/r205_heat_death_depth_reader.py`, transcript
+`experiments/r205_heat_death_depth_reader_out.txt`; **7 cites checked mechanically, ALL PRESENT**, and the
+instrument **calibrated against R158's own banked layer lists** before use. **Level stamps on every claim
+(R204's promoted two-level fence, first application). Fences verbatim: the rendering-map law governs every
+observational contact; NO LIFETIME NUMBER IS COMPUTED OR BANKED ANYWHERE — the brief's illustrative
+figure is deliberately absent from this entry and from the ledger; R199's row-two sentence governs the
+register entries; counting law; A0 untouched.***
+
+### R205.0 Verdicts
+
+```text
+   ITEM b  A DEPTH-READER IS NOT WELL-POSED IN-MODEL -- THE ROUND'S REAL QUESTION, AND IT IS REFUSED
+   [THM]    AT ITS PRECONDITION RATHER THAN AT ITS PRECISION
+   [MAND]
+   ITEM b0 THE INSTRUMENT IS CALIBRATED BEFORE IT IS USED, so what is measured here is the BANKED
+   [MEAS]   meter and not a lookalike: extinct v_2-shells computed as {j : 2^j >= D_k} reproduce
+            R158's banked lists EXACTLY -- [4, 5] at n = 2^6 for s = 2 and [3, 4, 5] for s = 3.
+            MATCHED, and the count equals s, which is the whole point
+   ITEM b1 THE BANKED METER IS FOLD-INVARIANT BY THEOREM, AND THAT IS PRECISELY WHAT FORBIDS IT FROM
+   [THM]    READING DEPTH.  R158 banks "THE BAND EDGE AND THE DOMAIN HALVE TOGETHER and the fraction
+            D/n = rate is unchanged at every frame", with the verdict sentence "A FOLD-INVARIANT
+            FRACTION IS EXACTLY WHAT A METER READS".  Re-verified across the honest frames at
+            (v, s) = (10,3), (16,3), (12,2), (16,4): band_frac is a SINGLETON {0.125}, {0.125},
+            {0.25}, {0.0625} and the extinct count is a SINGLETON {3}, {3}, {2}, {4} = s, while the
+            domain and band edge march down by halves.  INVARIANCE AND DEPTH-SENSITIVITY ARE
+            CONTRADICTORY REQUIREMENTS, AND THE METER SATISFIES THE FIRST BY CONSTRUCTION
+   ITEM b2 SO THE MUTUAL INFORMATION WITH DEPTH IS EXACTLY ZERO, NOT MERELY SMALL.  A constant random
+   [EXACT]  variable has zero entropy, so for ANY prior over frames I(meter ; k) = 0 identically --
+            tabulated against H(k) = 3.0000, 3.8074, 3.4594, 3.7004 bits at the four cells, with
+            H(meter) = 0.0000 at all four.  THE METER CANNOT BE TURNED INTO A DEPTH-READER BY ANY
+            POST-PROCESSING, BECAUSE POST-PROCESSING CANNOT CREATE INFORMATION.  This is what makes
+            the refusal a precondition refusal: it is not that the reading is coarse, it is that the
+            reading is CONSTANT
+   ITEM b3 AND THE BRIEF'S PROPOSED ROUTE IS REFUTED BY THE VERY MEASUREMENT IT CITES.  The brief
+   [CORR]   hopes that "extinct shells = dark multipoles" lets the dark-multipole COUNT read traversed
+   [MAND]   depth.  R158 measured that count and banked it verbatim as "dark_scales = 3 at every
+            honest frame with band_frac 0.125000".  AT EVERY HONEST FRAME.  THE COUNT READS THE RATE,
+            NOT THE DEPTH -- and the extinct column re-derived here is a singleton at every cell.  THE
+            IDENTITY THE BRIEF LEANS ON IS THE IDENTITY THAT BLOCKS IT
+   ITEM b4 THE STRUCTURAL REASON, WHICH IS THE ROW'S KEEPER SENTENCE.  Depth-sensitive quantities DO
+   [THM]    exist -- the domain size n/2^k and the band edge D/2^k -- and every one of them is an
+   [MAND]   ABSOLUTE.  Every in-model readable quantity is a RATIO: the band fraction (invariant), the
+            extinct count (= s), the arrival time (= s frames early).  CONVERTING A RATIO INTO AN
+            ABSOLUTE REQUIRES THE NORMALISER n, i.e. THE TOTAL -- AND R126 BANKS "AN INDEX IS A TOTAL"
+            with totals blind by construction.  THE TWO SETS ARE DISJOINT AND THE GAP BETWEEN THEM IS
+            EXACTLY THE QUANTITY THE CORPUS ALREADY BANKS AS UNAVAILABLE.  So the refusal is not an
+            accident of which instruments have been built; it is the same wall in a new costume
+   ITEM b5 CONSEQUENCE FOR THE ROUND AND FOR EVERY FUTURE ONE: NO DEPTH NUMBER MAY BE FLOATED, and the
+   [MAND]   brief's own instruction to float none is CORRECT and is upheld.  A better instrument OF
+            THE SAME KIND cannot close this -- only an absolute would, and an absolute is a total
+   ITEM a  THE tau_step CLASSIFICATION IS CONFIRMED AS THE BRIEF STATES IT -- MAPPING-BLOCKED, NOT
+   [PREC]   UNITS-BY-CONVENTION -- AND THE ROUND SHARPENS IT BY ONE LEVEL.  R163's FOUR-CASE LAW
+   [MAND]   quoted rather than paraphrased: the crystal DERIVES every constant that is a count or an
+            exchange rate, PRICES every constant that is a rendering, "FIXES BY CONVENTION EVERY
+            CONSTANT THAT IS A UNIT", and "REFUSES EVERY CONSTANT THAT IS A COUPLING"
+   ITEM a1 THE SEPARATING TEST IS EMPIRICAL CONTENT, AND IT IS ONE LINE.  Setting tau_step = 1 (one
+   [EXACT]  step = one tick) CANNOT BE WRONG -- it is a unit, case 3, free.  Setting tau_step =
+            ln2 / H_0(observed) CAN BE WRONG, because it is a claim about the sky: it identifies an
+            internal rate with a MEASURED DATUM.  A CHOICE THAT CAN BE WRONG IS NOT A CONVENTION.  So
+            the H-identification is a RENDERING (case 2, priced) and the price is a rendering map that
+            does not exist -- BLOCKED, exactly as the brief says.  This is NOT the hbar/c case, which
+            fixes internal units with no empirical content
+   ITEM a2 AND THE SHARPENING EXPLAINS THE TEMPTATION: THE SAME SYMBOL SITS AT TWO LEVELS.  tau_step
+   [CORR]   as an internal unit is BASE-stamped and free; tau_step in seconds is RENDERING-stamped and
+            blocked.  Writing one symbol for both is exactly the slip R204 promoted the two-level
+            fence to catch, and R205 IS THAT PROMOTION'S FIRST APPLICATION -- which is also the
+            honest test of whether the promotion was worth making.  It caught something
+   ITEM c  BOTH MAP-INDEPENDENT REGISTER ENTRIES BANK, AS SHAPES AND NOT AS AGREEMENTS
+   [THM]
+   ITEM c1 FINITE VS ASYMPTOTIC.  The domain halves each fold and reaches one point after EXACTLY
+   [EXACT]  v = log2 n steps -- verified at v = 4, 6, 10 -- with no limit taken anywhere.  The model's
+            end is REACHED; standard cosmology's heat death is APPROACHED, completed only at
+            t = infinity.  NO REPARAMETRISATION OF A FINITE NUMBER OF STEPS MAKES IT INFINITE, so this
+            is a shape difference no unit convention can erase, which is what earns it the register
+   ITEM c2 ONE EVENT, THREE NAMES.  Heat death = complete evaporation = the crunch is the banked
+   [NAME]   three-way identity (R157 + R170b; the Hawking circle closed at R138), CITED AND NOT
+            RE-DERIVED.  In standard physics these are three different events at three different
+            epochs; in-model they are one event under three names.  A DISCRIMINATING IDENTIFICATION,
+            map-independent because it says which MODEL-events coincide and touches no observation
+   ITEM d  THE ANSWER TO THE USER, IN R199's TWO-ROW FORM, THE ROWS STRUCTURALLY SEPARATE AND NEVER
+   [MAND]   CITED TOGETHER.  ROW ONE [theorem-grade]: YES, THE MODEL PREDICTS IT -- heat death is
+            complete evaporation is the crunch, FINITE and scheduled, arriving in exactly v steps by
+            the hitting-time theorem, with the remnant equal to the weight.  True independent of any
+            observation.  ROW TWO [mapping-missing]: NO, IT CANNOT BE MEASURED FOR OUR UNIVERSE, and
+            after this round the two blocks are of DIFFERENT KINDS, which the brief did not
+            distinguish -- the step duration is blocked at a MISSING MAP (contingent: a map could
+            arrive), while our current depth is blocked at a THEOREM (structural: the meters are
+            invariant, so no instrument of that kind can ever read it).  ONE BLOCK IS A DEBT AND THE
+            OTHER IS A WALL, AND CONFLATING THEM WOULD OVERSTATE THE PROSPECTS
+   FENCE   VERBATIM.  NO LIFETIME NUMBER APPEARS IN THIS ENTRY, IN THE LEDGER, OR IN ANY FUTURE
+   [MAND]   CITATION OF IT -- the brief's illustrative figure is an ILLUSTRATION OF A BLOCKED SHAPE and
+            must never survive into a banked row; no round may compute a remaining lifetime from
+            banked quantities.  THE DEPTH-READER IS REFUSED AT ITS PRECONDITION AND THE REFUSAL IS
+            STRUCTURAL: no round may propose reading depth from the rate meter, the extinct-shell
+            count, the dark-multipole count or the arrival time, all four being ONE fold-invariant
+            number.  THE tau_step IDENTIFICATION IS BLOCKED and "tau_step = ln2/H_0" may not be
+            written in any banked row; the unit reading tau_step = 1 remains free and carries no
+            empirical content.  R199's ROW-TWO SENTENCE GOVERNS BOTH REGISTER ENTRIES: "a shape is not
+            an agreement", and neither entry is evidence for anything.  THE TWO ROW-TWO BLOCKS ARE OF
+            DIFFERENT KINDS -- a missing map versus a theorem -- and may not be quoted as one.  R158's
+            HYPOTHESES TRAVEL WHEREVER ITS METER IS CITED: plain corpus fold, rate an exact negative
+            power of two, n = 2^v.  R157/R170b/R138 ARE CITED, NOT RE-DERIVED.  Dictionary throughout;
+            A0 untouched; the interaction layer remains UNOPENED.  THE COUNTING LAW: a refused
+            instrument, a confirmed classification and two register shapes supply no constraint, bound
+            or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The coordinator was right that the depth-reader is the round's real
+question, and it settles harder than the brief expected: the banked meter is **fold-invariant by
+theorem** — R158's own verdict sentence is *"a fold-invariant fraction is exactly what a meter reads"* —
+so its value is the *same at every frame*, `H(meter) = 0`, and `I(meter; k) = 0` **exactly**, which means
+no post-processing can ever recover depth from it because post-processing cannot create information. The
+brief's proposed route dies on the measurement it cites: R158 banked *"dark_scales = 3 at every honest
+frame"*, so the dark-multipole count reads the **rate**, not the depth — the identity the brief leans on
+is the identity that blocks it — and the structural reason generalises past this one instrument, since
+every depth-sensitive quantity in the tower is an **absolute** (domain size, band edge) while every
+in-model readable one is a **ratio**, and the normaliser converting between them is the **total** that
+R126 already banks as blind. So the honest two-row answer separates further than briefed: row one stands
+(the model **predicts** a finite, scheduled end at step `v`, remnant the weight), but row two's two
+blocks are **of different kinds** — the step duration is blocked at a *missing map*, which a map could
+one day supply, while our current depth is blocked at a *theorem*, which nothing of that kind ever will.
+
+---
