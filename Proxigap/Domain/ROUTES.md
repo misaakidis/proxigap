@@ -41250,3 +41250,130 @@ but a **refusal already banked** — R121: *chirality is not definable here*, th
 elements apart.
 
 ---
+
+## R204 (the exterior algebra at two levels, and the level-stamp law) — **the proposed sixth law is refused and a scope-promotion banks in its place**: three of its six strata *name parts of the banked map* (12, 14, 16) and a fourth **is** the routing law's own axis, so only BASE and DERIVED are levels the corpus does not already carry — and those two are **already banked as THE TWO-LEVEL FENCE**, which has **already been generalized once**, making the proposal the fence's *third* application rather than a new law; the common-cause claim is **false as stated**, the brief's own seven-item family spanning **four** distinct banked categories; and §1's exterior placement **banks as briefed, as a naming** — `e_j = tr Λ^j` exact in rationals, the state level refused on R198's three grounds, and the shadow sentence exact **because it is a statement about an index set** (2026-08-04)
+
+*Adjudicates `notes/exterior_algebra_levels.md`. Verification in
+`experiments/r204_exterior_levels.py`, transcript `experiments/r204_exterior_levels_out.txt`;
+**7 cites checked mechanically, ALL PRESENT**. **Level stamps carried on every claim, per the brief's own
+instruction to eat the dog food. Fences verbatim: R198's three grounds are quoted and not re-derived;
+the two-level fence keeps its banked name; R176e's eight categories are NOT collapsed; the unit-part
+measurable is REGISTERED AND UNMEASURED and nothing here consumes it; dictionary throughout; nothing
+feeds BIT-GAIN.***
+
+### R204.0 Verdicts
+
+```text
+   ITEM a  THE SIX-STRATUM LEVEL-STAMP LAW IS REFUSED AS A SIXTH LAW, AND WHAT SURVIVES IS A SCOPE
+   [CORR]   PROMOTION OF SOMETHING ALREADY BANKED.  Tested rather than assumed, in two directions
+   [MAND]   the brief did not run
+   ITEM a1 THE STRATIFICATION IS NOT ORTHOGONAL TO THE ROUTING LAW -- IT OVERLAPS IT THREE WAYS.
+   [MEAS]   R167a already legislates one axis: "AN IMPORT LANDS ON A PART, NOT ON THE CRYSTAL ...
+            NAME THE PART, CHECK THE PART'S BANKED ABSENCES, THEN TEST."  Checked stratum by stratum
+            against the banked 22-part map: ENSEMBLE DUPLICATES PART 12 ("the census/ensemble
+            level"), RENDERING DUPLICATES PART 14 ("the rendering"), LAYER DUPLICATES PART 16 ("the
+            extensions shelf"), AND "PART" IS THE ROUTING LAW'S OWN AXIS.  SO OF SIX PROPOSED STRATA,
+            FOUR ARE NOT NEW LEVELS AT ALL, AND ONLY BASE AND DERIVED REMAIN
+   ITEM a2 AND THE REASON IS ITSELF WORTH RECORDING, BECAUSE IT IS THE BRIEF'S OWN ERROR COMMITTED BY
+   [MEAS]   THE MAP THE LAW WOULD ROUTE THROUGH.  THE 22-PART MAP IS NOT HOMOGENEOUS: most entries are
+            STRUCTURAL LOCI (the domain, the fold, the antipode, the matching) but three are LEVELS
+            wearing the word "part" -- and the map says so in its own words, calling part 12 "the
+            census/ensemble LEVEL" and attaching THE TWO-LEVEL FENCE to it.  THE CONFLATION THE LAW
+            LEGISLATES AGAINST IS PRESENT IN THE REFERENCE ROW THAT WOULD ENFORCE IT
+   ITEM a3 THE DECISIVE PRIOR ART IS NOT THE ROUTING LAW BUT THE TWO-LEVEL FENCE, AND IT ALREADY
+   [PREC]   COVERS THE SURVIVING DISTINCTION.  R162 banks it verbatim: "SO THE TWO-LEVEL FENCE IS NOT
+   [MAND]   A PRECAUTION BUT A LIVE HAZARD THE REPOSITORY'S OWN NAMING CREATES, and it must be stated
+            in exactly that form: CONFIGURATION MOMENTS ARE THE SYNDROME (power sums of the lit
+            points) WHILE Moments.lean IS THE ENSEMBLE SECOND-MOMENT MACHINERY (Paley-Zygmund on the
+            count)."  THAT IS BASE-vs-DERIVED UNDER ITS BANKED NAME.  AND IT HAS ALREADY BEEN
+            GENERALIZED ONCE, WHICH SETTLES THE MATTER: a later round re-applied it to a different
+            pair -- "THE SAME TWO-LEVEL FENCE R162/R167 BANKED FOR THE MOMENTS (census level vs
+            configuration level), HERE BETWEEN BRANCH LEVEL AND CONFIGURATION LEVEL."  THE FENCE IS
+            ALREADY A SCHEMA APPLIED TO TWO PAIRS, NOT A FACT ABOUT Moments.lean
+   ITEM a4 SO THE PROPOSAL'S REAL CONTENT IS A SCOPE PROMOTION AND IT BANKS AS ONE: THE TWO-LEVEL
+   [THM]    FENCE IS PROMOTED FROM "THESE NAMED PAIRS" TO "EVERY CLAIM" -- its third application and
+   [MAND]   its first general statement.  THE PERMITTED FORM IS THEREFORE NARROW: EVERY CLAIM MUST
+            DECLARE WHETHER IT IS ABOUT THE OBJECT AS GIVEN OR ABOUT WHAT EMERGES FROM COUNTING OVER
+            IT, AND A CLAIM THAT CANNOT SAY WHICH IS NOT READY.  That is the user's criticism in the
+            user's own terms -- the code crystal versus emergent phenomena from its parts -- and it is
+            ONE distinction, not six.  NO SIXTH LAW IS CREATED; the existing five stand unchanged
+   ITEM a5 AND THE COMMON-CAUSE CLAIM IS FALSE AS STATED, MEASURED AGAINST R176e's OWN TAXONOMY.  The
+   [CORR]   brief collects seven errors as sharing "level conflation" as their common cause.  Scored
+   [MAND]   item by item against the banked classifications, THE FAMILY SPANS FOUR DISTINCT CATEGORIES:
+            PART 3 (lattice-gauge, powder-as-decoherence, moment-map), SHAPE-VS-MECHANISM 2
+            (hard-core/Fermi, cascade-vs-relabelling), OVER-STRONG QUANTIFIER 1 (saturation),
+            PROVENANCE 1 (spinor coinage).  AND R176e's OWN DROP-LIST -- "polarity, fence, status,
+            hypothesis, part, direction or provenance" -- DOES NOT CONTAIN LEVEL.  So collecting them
+            under one heading LOSES the distinctions R176e paid for rather than explaining them
+   ITEM a6 EXACTLY ONE OF THE SEVEN IS A GENUINE LEVEL SLIP, AND THE RECORD ALREADY STATES IT IN THOSE
+   [MEAS]   WORDS: R167a's part error 3, the moment-map import that "landed on the CONFIGURATION level
+            when every *Moment*.lean file lives at the CENSUS level -- FOUR OBJECTS, ONE WORD, NO TWO
+            SUBSTITUTABLE."  ONE INSTANCE IS ENOUGH TO EARN A GENERAL FENCE AND NOT ENOUGH TO EARN A
+            COMMON CAUSE, and the round says both
+   ITEM b  THE TWO-LEVEL EXTERIOR PLACEMENT BANKS AS BRIEFED, AS A NAMING, AND IT IS THE LAW'S FIRST
+   [THM]    CLEAN EXHIBIT PRECISELY BECAUSE ITS TWO HALVES SIT AT DIFFERENT LEVELS
+   ITEM b1 COORDINATE LEVEL [STAMP: DERIVED] -- EXACTLY PRESENT, VERIFIED IN EXACT RATIONALS.  e_j =
+   [EXACT]  tr Lambda^j diag(x) checked for j = 0..7 at n = 7 on x = [3,-2,5,1,-7,11,4]: 1, 15, 0,
+            -726, -2739, 111, 11378, 9240 on both sides, 8/8 EQUAL with no floating point anywhere.
+            So the band's subset-side coordinates ARE the characters of the exterior powers, and the
+            Newton exchange swaps the SYMMETRIC face (power sums = traces of powers) for the EXTERIOR
+            face (e_j = exterior characters) of ONE spectrum.  THE NAMING IS CORRECT AND IT IS A
+            NAMING: e_j = tr Lambda^j is standard, R188's partition-equality theorem gains a
+            representation-theoretic name and not a step, and no side-switch becomes a route
+   ITEM b2 STATE LEVEL [STAMP: BASE] -- REFUSED, ON R198's THREE GROUNDS RE-VERIFIED AND NOT
+   [MAND]   RE-DERIVED.  (i) a configuration's state 1_M/sqrt(|M|) has NON-NEGATIVE entries and unit
+            norm, and a non-negative nonzero vector CANNOT BE ANTISYMMETRIC.  (ii) -1 lies in mu_n for
+            n even, so a -> -a is an involution of the domain with fixed points exactly {0, n/2}
+            (checked at n = 8, 16, 32) and the odd component vanishes identically.  (iii) composites
+            are EXACT BOSONS, (-1)^D = +1 for D = 2, 4, 6, 8.  R198's verdict sentence stands verbatim:
+            "The model is hard-core BOSONIC throughout"
+   ITEM b3 AND THE SHADOW SENTENCE IS EXACT, WITH THE REASON THAT MAKES IT SAFE.  t-subsets index BOTH
+   [EXACT]  the configuration space AND the basis of Lambda^t(C^n): 56/56, 70/70, 495/495, 4368/4368 at
+            (n,t) = (8,3), (8,4), (12,4), (16,5).  "THE CONFIGURATION SPACE IS THE EXTERIOR POWER'S
+            BASIS WITH ITS SIGNS FORGOTTEN" IS THEREFORE EXACT -- SAME INDEX SET, OPPOSITE ALGEBRAS.
+            THE SAFETY IS IN THE TYPE: IT IS A STATEMENT ABOUT AN INDEX SET, WHICH IS EXACTLY WHY IT
+            MANUFACTURES NO FERMIONIC SECTOR.  Conflating the two levels would mint one out of a
+            change of basis, which is the error the round legislates against
+   ITEM c  THE UNIT-PART DICHOTOMY'S PRE-REGISTRATION IS CONFIRMED INTACT AND VERBATIM, AND NOTHING
+   [MAND]   HERE CONSUMES IT.  R191 banks: "THE DICHOTOMY IS PRE-REGISTERED BEFORE ANY MEASUREMENT ...
+            across sporadic pairs at a cell, is the unit part EQUIDISTRIBUTED in F_p^* ... OR
+            STRUCTURED (news)?", with the follow-up "if structured, does it factor into typed pieces?"
+            and the fence "THE UNIT-PART MEASURABLE IS REGISTERED AND UNMEASURED ... no round may cite
+            it as though it had run."  THE BUILDER'S FILES ARE IN FLIGHT AND WERE NOT READ, NOT
+            CONSUMED AS EVIDENCE, AND NOT ANTICIPATED.  The item waits for the instrument
+   FENCE   VERBATIM.  NO SIXTH LAW EXISTS: the five method laws stand unchanged, and what banks is a
+   [MAND]   SCOPE PROMOTION of the banked TWO-LEVEL FENCE, which keeps its name.  THE SIX-STRATUM
+            STRATIFICATION IS REFUSED and no round may cite BASE/PART/DERIVED/ENSEMBLE/RENDERING/LAYER
+            as a banked list -- three of its members are PARTS 12, 14 and 16 of R167's map and must be
+            routed as parts.  "LEVEL CONFLATION IS THE COMMON CAUSE" IS FORBIDDEN; R176e's EIGHT
+            CATEGORIES ARE NOT COLLAPSED, and its drop-list does not contain LEVEL.  R167's MAP IS
+            REFERENCE ONLY and the observation that it is non-homogeneous is a note on the map, NOT a
+            correction to any row it points at.  R198's THREE GROUNDS ARE CITED, NOT RE-DERIVED, and
+            "the model is hard-core BOSONIC throughout" travels with every use.  THE SHADOW SENTENCE
+            IS AN INDEX-SET STATEMENT AND MUST BE QUOTED AS ONE -- no round may read it as giving the
+            crystal an exterior or fermionic sector.  ITEM b1 IS A NAMING OF R188's THEOREM AND ADDS NO
+            STEP TO IT.  THE UNIT-PART MEASURABLE REMAINS REGISTERED AND UNMEASURED.  Dictionary
+            throughout; A0 untouched; the interaction layer remains UNOPENED.  THE COUNTING LAW: a
+            method stamp, a refused stratification and a renaming of a banked theorem supply no
+            constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The proposed sixth law does not survive its own first application:
+three of its six strata **name parts of the banked 22-part map** (`ENSEMBLE` = part 12, `RENDERING` =
+part 14, `LAYER` = part 16) and a fourth **is** the routing law's axis, so only `BASE` and `DERIVED` are
+levels the corpus does not already carry — and *those* turn out to be **THE TWO-LEVEL FENCE**, banked at
+R162 in exactly this form and **already generalized once** from the moments pair to the
+branch/configuration pair, which makes the proposal the fence's **third** application and its promotion
+to general scope rather than a new law. The brief's stronger claim — that level conflation is the
+**common cause** of a seven-item error family — is **false as stated**: scored against R176e's banked
+taxonomy the family spans **four** distinct categories, R176e's own drop-list (*polarity, fence, status,
+hypothesis, part, direction or provenance*) **does not contain level**, and exactly **one** of the seven
+is a genuine level slip — which is enough to earn a general fence and not enough to earn a common cause.
+What does bank cleanly is §1: `e_j = tr Λ^j diag(x)` verified exact in rationals at eight values, so the
+Newton exchange's two faces are the symmetric and exterior character systems of one spectrum — a
+**naming** of R188's theorem — while the state level stays refused on R198's three re-verified grounds,
+and the shadow sentence (`56/56, 70/70, 495/495, 4368/4368`) is exact **because it is a statement about
+an index set**, which is precisely why it manufactures no fermionic sector.
+
+---

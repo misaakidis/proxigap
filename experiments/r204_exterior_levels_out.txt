@@ -1,0 +1,224 @@
+==========================================================================
+0.  CITE SWEEP
+==========================================================================
+  [PRESENT]  AN IMPORT LANDS ON A PART
+  [PRESENT]  SO THE TWO-LEVEL FENCE IS NOT A PRECAUTION BUT A LIVE HAZARD
+  [PRESENT]  THE SAME TWO-LEVEL FENCE R162/R167 BANKED FOR THE MOMENTS
+  [PRESENT]  CONFIGURATION MOMENTS ARE
+  [PRESENT]  THE ERRORS SIT IN THE INTERFACE WITH THE PAST
+  [PRESENT]  The model is hard-core BOSONIC throughout
+  [PRESENT]  CANNOT BE ANTISYMMETRIC
+
+  7/7 cites present
+
+==========================================================================
+A1.  IS THE PROPOSED STRATIFICATION ORTHOGONAL TO THE PART AXIS?
+==========================================================================
+
+  The routing law (R167a) already legislates ONE axis: 'AN IMPORT
+  LANDS ON A PART, NOT ON THE CRYSTAL ... NAME THE PART, CHECK THE
+  PART'S BANKED ABSENCES, THEN TEST.'  So a sixth law must add an
+  axis the routing law does not already carry.  Check each stratum
+  against the banked 22-part map:
+
+     stratum      status against the banked map
+     --------------------------------------------------------------
+     BASE         genuinely a level: no part of the map names it
+     PART         IS the routing law's own axis -- not a new level
+     DERIVED      genuinely a level: no part of the map names it
+     ENSEMBLE     DUPLICATES PART 12, 'the census/ensemble level'
+     RENDERING    DUPLICATES PART 14, 'the rendering'
+     LAYER        DUPLICATES PART 16, 'the extensions shelf'
+
+  RESULT: of 6 proposed strata, 3 NAME PARTS OF THE
+  BANKED MAP (12, 14, 16) and 1 IS the part axis itself.  ONLY TWO --
+  BASE and DERIVED -- are levels that the routing law does not
+  already carry.
+
+  AND THE REASON IS WORTH BANKING: THE 22-PART MAP IS NOT
+  HOMOGENEOUS.  Most of its entries are STRUCTURAL LOCI (the domain,
+  the fold, the antipode, the matching), but three of them are
+  LEVELS wearing the word 'part' -- and the map says so in its own
+  words, calling part 12 'the census/ensemble LEVEL' and attaching
+  to it 'THE TWO-LEVEL FENCE'.  So the conflation the brief wants to
+  legislate against is present IN THE MAP THAT ROUTES THE LAW.
+
+
+  AND THE DECISIVE PRIOR ART IS NOT THE ROUTING LAW AT ALL -- IT IS
+  THE TWO-LEVEL FENCE, WHICH IS THE SURVIVING DISTINCTION ALREADY
+  BANKED.  R162 banked it verbatim: 'SO THE TWO-LEVEL FENCE IS NOT A
+  PRECAUTION BUT A LIVE HAZARD THE REPOSITORY'S OWN NAMING CREATES,
+  and it must be stated in exactly that form: CONFIGURATION MOMENTS
+  ARE THE SYNDROME ... WHILE Moments.lean IS THE ENSEMBLE SECOND-
+  MOMENT MACHINERY'.  THAT IS BASE-vs-DERIVED, under its banked name.
+
+  AND IT HAS ALREADY BEEN GENERALIZED ONCE, WHICH SETTLES THE LAW'S
+  REAL STATUS.  A later round re-applied it to a different pair:
+  'THE SAME TWO-LEVEL FENCE R162/R167 BANKED FOR THE MOMENTS (census
+  level vs configuration level), HERE BETWEEN BRANCH LEVEL AND
+  CONFIGURATION LEVEL.'  So the fence is ALREADY a schema applied to
+  two different pairs, not a fact about Moments.lean.
+
+  => THE PROPOSED LAW IS NOT A SIXTH LAW.  IT IS THE TWO-LEVEL
+     FENCE'S THIRD APPLICATION AND ITS PROMOTION TO GENERAL SCOPE:
+     from 'these two named pairs' to 'every claim'.  THAT IS A REAL
+     AND MODEST CONTRIBUTION, and it is smaller than briefed.
+
+  [STAMP: DERIVED -- a theorem about the corpus's own reference row,
+   not about the crystal.]
+
+==========================================================================
+A2.  IS 'LEVEL CONFLATION' THE COMMON CAUSE OF THE NAMED FAMILY?
+==========================================================================
+
+  The brief asserts one common cause for seven errors.  R176e's
+  banked taxonomy is EIGHT CATEGORIES, and its finding (e5) lists
+  what gets dropped: 'polarity, fence, status, hypothesis, part,
+  direction or provenance'.  LEVEL IS NOT ON THAT LIST.  Test the
+  common-cause claim item by item:
+
+    hard-core / Fermi (R198)
+       banked category : SHAPE-VS-MECHANISM
+       R198's own null reads 'a numerical coincidence read as a structural identity'; occupation numbers in {0,1} MATCH Fermi statistics numerically and differ structurally.  Both sides are BASE-level.
+
+    saturation (R199)
+       banked category : OVER-STRONG QUANTIFIER
+       R199 banked the saturation sentence as carrying a banked falsification, i.e. a quantifier defect, not a level slip.
+
+    cascade vs relabelling (R175)
+       banked category : SHAPE-VS-MECHANISM
+       R176e classifies it verbatim: '"the arrow is a cascade" matched the shape while the mechanism did not (fan-in exactly one)'.
+
+    spinor coinage (R197)
+       banked category : PROVENANCE
+       R197's verdict is that 'spinorial' is a CORPUS COINAGE with no external pedigree -- a claim about where a word came from.
+
+    lattice-gauge (R167)
+       banked category : PART
+       R167a lists it as part error 2: the naming 'landed on the MATCHING when the variables live on SITES'.
+
+    powder as decoherence (R106/R167)
+       banked category : PART
+       R167a/b's part-19 correction; R122's fence forbids the merge.
+
+    trace vs rows
+       banked category : PART
+       R167a lists the moment-map import as part error 3: it 'landed on the CONFIGURATION level when every *Moment*.lean file lives at the CENSUS level'.  THIS ONE IS A GENUINE LEVEL SLIP -- and the map already routes it, because CENSUS is part 12.
+
+  DISTRIBUTION OF THE BRIEF'S OWN FAMILY OVER BANKED CATEGORIES:
+       PART                   3
+       SHAPE-VS-MECHANISM     2
+       OVER-STRONG QUANTIFIER 1
+       PROVENANCE             1
+
+  4 DISTINCT BANKED CATEGORIES, NOT ONE.  So 'level conflation
+  is the common cause' is FALSE AS STATED: the family the brief
+  collects is already resolved, and re-describing it under one
+  heading LOSES the distinctions R176e paid for.
+
+  BUT ONE ITEM IS A GENUINE LEVEL SLIP -- the trace-vs-rows /
+  moment-map error, which R167a states in exactly those words:
+  it 'landed on the CONFIGURATION level when every *Moment*.lean
+  file lives at the CENSUS level'.  THAT IS THE USER'S CRITICISM,
+  AND IT IS REAL: the crystal as given versus what emerges from
+  counting over it.  It is ONE distinction, not six.
+
+  [STAMP: DERIVED -- about the corpus's error record, not the crystal.]
+
+==========================================================================
+B1.  COORDINATE LEVEL -- e_j IS THE EXTERIOR CHARACTER, EXACTLY
+==========================================================================
+
+  x = [3, -2, 5, 1, -7, 11, 4]
+     j    e_j (Newton side)     tr Lambda^j diag(x)     equal
+     ----------------------------------------------------------
+     0    1                     1                       True
+     1    15                    15                      True
+     2    0                     0                       True
+     3    -726                  -726                    True
+     4    -2739                 -2739                   True
+     5    111                   111                     True
+     6    11378                 11378                   True
+     7    9240                  9240                    True
+
+  ALL EXACT (rational arithmetic, no floats): True
+  So the band's subset-side coordinates ARE the characters of the
+  exterior powers.  THE NAMING IS CORRECT AND IT IS A NAMING:
+  e_j = tr Lambda^j is a standard identity, and calling the Newton
+  exchange 'symmetric-algebra face vs exterior-algebra face' renames
+  a banked theorem without adding a step to it.
+  [STAMP: DERIVED -- a theorem about the base object's coordinates.]
+
+==========================================================================
+B2.  STATE LEVEL -- REFUSED, AND R198's GROUNDS RE-VERIFIED
+==========================================================================
+
+  GROUND 1: a non-negative vector cannot be antisymmetric.
+  A configuration's state is 1_M/sqrt(|M|), entries >= 0.  An
+  antisymmetric vector must change sign under a transposition, so
+  it must have an entry of each sign OR be zero.  Check the only
+  escape -- the zero vector -- is excluded because the state is a
+  UNIT vector:
+    ||1_M/sqrt(|M|)|| = 1.0 != 0, so no antisymmetric state. TRUE
+
+  GROUND 2: the odd component vanishes because -1 lies in mu_n.
+  For n even, -1 is in mu_n, so the map a -> -a is an involution of
+  the domain and the odd part of any symmetric sum cancels.  Verify
+  the involution is well-defined and free away from its fixed set:
+    n =  8 : a -> -a is an involution of Z/n, fixed points [0, 4] (0 and n/2)
+    n = 16 : a -> -a is an involution of Z/n, fixed points [0, 8] (0 and n/2)
+    n = 32 : a -> -a is an involution of Z/n, fixed points [0, 16] (0 and n/2)
+
+  GROUND 3: composites are exact bosons, (-1)^D = +1.
+    D = 2 : (-1)^D = 1
+    D = 4 : (-1)^D = 1
+    D = 6 : (-1)^D = 1
+    D = 8 : (-1)^D = 1
+    (D is the block size, always even where composites form.)
+
+  AND THE SHADOW SENTENCE, WHICH IS THE TWO-LEVEL FACT IN ONE LINE.
+  t-subsets index BOTH the configuration space AND the basis of
+  Lambda^t(C^n).  Same index set, opposite algebras:
+     n    t    #configurations = C(n,t)    dim Lambda^t(C^n)
+     ------------------------------------------------------
+      8   3    56                        56
+      8   4    70                        70
+     12   4    495                       495
+     16   5    4368                      4368
+
+  THE COUNTS AGREE BY CONSTRUCTION AND THAT IS THE WHOLE POINT: the
+  agreement is an INDEX-SET agreement, and the signs are exactly
+  what the crystal does not carry.  'THE CONFIGURATION SPACE IS THE
+  EXTERIOR POWER'S BASIS WITH ITS SIGNS FORGOTTEN' is therefore
+  EXACT -- and it is a statement about an INDEX SET, which is why it
+  manufactures no fermionic sector.
+  [STAMP: BASE -- refused at the state level, R198's three grounds.]
+
+==========================================================================
+SUMMARY
+==========================================================================
+  cites ............................................ PASS
+  strata duplicating banked parts .................. 3 of 6
+  banked categories the brief's family spans ....... 4
+  e_j = tr Lambda^j exact .......................... PASS
+  state level refused, grounds re-verified ......... PASS
+
+  ITEM (a)  THE SIX-STRATUM LAW IS REFUSED AND A TWO-VALUE STAMP
+            BANKS IN ITS PLACE.  Three of six strata NAME PARTS of
+            the banked map (12, 14, 16) and a fourth IS the part
+            axis, so only BASE and DERIVED are levels the routing
+            law does not already carry.  And the common-cause claim
+            is FALSE AS STATED: the brief's own family spans FOUR
+            banked categories, so one heading LOSES information.
+            WHAT SURVIVES IS THE USER'S ACTUAL CRITICISM, narrower
+            and real: the crystal AS GIVEN vs what EMERGES from
+            counting over it -- ONE distinction, already exhibited
+            in the record as the moment-map/census error.
+  ITEM (b)  BANKS AS BRIEFED, AS A NAMING.  The coordinate level is
+            exact (e_j = tr Lambda^j, verified in exact rationals);
+            the state level is refused on R198's three grounds; and
+            the shadow sentence is an INDEX-SET statement, which is
+            precisely why it creates no fermionic sector.
+
+  BIT-GAIN 0.0000 -- a method stamp and a renaming of a banked
+  theorem supply no constraint, bound or computation on harith.
