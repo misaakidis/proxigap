@@ -1,0 +1,38 @@
+========================================================================
+A. ANTI-STEADY-STATE CENSUS
+========================================================================
+(n,t)=(8,4): sizes=[70, 19, 5, 1]  banked=[70, 19, 5, 1]  MATCH=True
+   LEDGER(k)=['0.0000', '1.8814', '3.8074', '6.1293']  strictly-increasing=True
+   dims=[8, 4, 2, 1] (halve by construction)   distinct-images strictly-decreasing=True
+   weight per level=[[4], [4], [4], [4]]  constant=t everywhere: True
+(n,t)=(16,4): sizes=[1820, 266, 35, 5, 1]  banked=[1820, 266, 35, 5, 1]  MATCH=True
+   LEDGER(k)=['0.0000', '2.7744', '5.7004', '8.5078', '10.8297']  strictly-increasing=True
+   dims=[16, 8, 4, 2, 1] (halve by construction)   distinct-images strictly-decreasing=True
+   weight per level=[[4], [4], [4], [4], [4]]  constant=t everywhere: True
+(n,t)=(16,8): sizes=[12870, 1107, 85, 9, 1]  banked=[12870, 1107, 85, 9, 1]  MATCH=True
+   LEDGER(k)=['0.0000', '3.5393', '7.2423', '10.4818', '13.6517']  strictly-increasing=True
+   dims=[16, 8, 4, 2, 1] (halve by construction)   distinct-images strictly-decreasing=True
+   weight per level=[[8], [8], [8], [8], [8]]  constant=t everywhere: True
+(n,t)=(16,6): sizes=[8008, 784, 68, 7, 1]  R148 anchor: level-1 fold classes = 784  MATCH=True
+   LEDGER(k)=['0.0000', '3.3525', '6.8798', '10.1599', '12.9672']  strictly-increasing=True
+   dims=[16, 8, 4, 2, 1] (halve by construction)   distinct-images strictly-decreasing=True
+   weight per level=[[6], [6], [6], [6], [6]]  constant=t everywhere: True
+A verdict: every non-invariant census column strictly monotone, invariant column constant.  ALL CHECKS PASS: True
+
+========================================================================
+B. TWO-FACES IDENTITY + PRODUCT FORMULA
+========================================================================
+n=2^4: v2(2x)=v2(x)+1 violations: 0
+n=2^6: v2(2x)=v2(x)+1 violations: 0
+n=2^10: v2(2x)=v2(x)+1 violations: 0
+product formula: log|2|_inf + log|2|_2 = 0.0 (exactly 0: True)
+B verdict: True
+
+========================================================================
+C. KAPPA-SLOT: NO TWO-SIDED FLOW (fan-out 1, fan-in != 1)
+========================================================================
+(n,t)=(8,4): backward preimage-count values [1, 4, 16]; images with >1 preimage: 13 of 19  (fan-out is 1: fold is a map)
+(n,t)=(16,4): backward preimage-count values [1, 4, 16]; images with >1 preimage: 238 of 266  (fan-out is 1: fold is a map)
+C verdict (no inverse, so no two-sided extension): True
+
+ALL SECTIONS PASS: True

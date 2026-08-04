@@ -14390,6 +14390,100 @@
       "volatility": 1,
       "edges": [],
       "form_kind": "audit"
+    },
+    "HORIZON.THERMODYNAMICS.WITHOUT.KILLING.STRUCTURE.AND.BOOKKEEPING.REPLACES.SYMMETRY.AT.TWO.INSTANCES.NOT.THREE": {
+      "id": "HORIZON.THERMODYNAMICS.WITHOUT.KILLING.STRUCTURE.AND.BOOKKEEPING.REPLACES.SYMMETRY.AT.TWO.INSTANCES.NOT.THREE",
+      "statement": "R254a/a2/a3/a4/a5, THE KILLING-HORIZON ROUND. (a) THE FUNCTION/STRUCTURE SPLIT: the crystal HAS the horizon FUNCTION -- R148's five signatures PRESENT AT THE DYNAMICS LEVEL (and absent at the static level; R71's static-face verdicts not re-read), the frame-ABSOLUTE freeze COMPLETING at depth v (R169), and a temperature SCALE T(B) -- and LACKS the Killing STRUCTURE entirely: the fold is a SEMIGROUP not a group, no Killing fields (Noether I declined R35, Noether II not posable R138.5, via R238 item c3), the metric REFUSED on four grounds and the SIGNATURE NOT DEFINABLE (R193/R194 -- two DIFFERENT grades, refused vs not-definable, which the brief blended and this round keeps apart). (b) CATCH: THE PATTERN'S INSTANCE COUNT IS TWO, NOT THE BRIEF'S THREE. The brief's instances (i) \"conservation without Noether (R240)\" and (ii) \"unconditional conservation where GR needs a Killing vector (R238)\" are ONE BANKED ROW CITED TWICE: R240's two banked rows contain NO Noether or conservation content, and both (i) and (ii) live in R238's single row (items c2+c3) about ONE in-model fact -- R193 row 5's arithmetic identity, the conserved NUMBER log2 C(n,t) obtained WITH NO SYMMETRY and with NEITHER Noether theorem available, bookkeeping not a charge -- with two GR-side contrasts. R217's numerals-distinct pre-check fires on instances. THE HONEST PATTERN: BOOKKEEPING-REPLACES-SYMMETRY AT TWO INSTANCES -- (1) the conserved number without a symmetry (R238's row), (2) horizon thermodynamics without a Killing horizon (R148's five signatures + this round's split) -- AND IT MAY NOT BE QUOTED AT THREE. (c) T(B)'s GRADE TRAVELS: the closed form is the STIRLING LIMIT of the exact dE/dS and MUST BE QUOTED AS AN ASYMPTOTIC (R148 item c), a COUNTING temperature off a density of states -- no metric, no surface gravity, no asymptotic region, NO EMISSION SPECTRUM. (d) THE KAPPA-SLOT IS EMPTY WITH REASON: T(B) is read off the density of states DIRECTLY, no surface-gravity intermediary exists (R148's \"no surface gravity\", already banked verbatim); and the BIFURCATION SPHERE is refused at the algebra level -- a bifurcate Killing horizon needs the generator's flow TWO-SIDED [OK] and the fold has no inverse: backward preimage counts {1,4,16} with 13/19 and 238/266 multi-member images at (8,4), (16,4), matching R148 item a2's banked class sizes EXACTLY. (e) THE GR EXPORT, TWO-ROWED: ROW 1 in-model exact -- all five signatures plus the scale exist with no symmetry anywhere in the mechanism; ROW 2 [OK] own-knowledge -- Killing structure scaffolds GR's horizon thermodynamics, and the honest export is ONLY that the Killing structure is not LOGICALLY prerequisite to horizon-thermodynamic PHENOMENA as a class, one system exhibiting them without it, the crystal-side referents being dictionary-layer. THE TWO ROWS AGREE FOR DIFFERENT REASONS AND ARE NOT EVIDENCE FOR EACH OTHER.",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "BOOKKEEPING-REPLACES-SYMMETRY AT TWO INSTANCES",
+      "object": "crystal",
+      "track": "physics",
+      "form": "horizon function present at dynamics level with no Killing structure; the pattern at TWO instances (conserved number; horizon thermodynamics); kappa-slot empty, bifurcation sphere algebraically refused",
+      "form_kind": "LENS",
+      "null": "a pattern counted at three instances when two of them are one row cited twice with a false round attribution; and an asymptotic counting scale quoted as an exact temperature",
+      "scale": "Every crystal-side leg is a banked re-cite at its banked grade: R148 items b/c/a2, R169, R238 items c2/c3, R193/R194, R35/R138.5. The preimage-count measurement is at (8,4) and (16,4) and reproduces R148's banked figures exactly. GR-side statements (Killing horizons, surface gravity, bifurcate structure, Wald entropy) are OWN-KNOWLEDGE and UNSCANNED.",
+      "fence": "THE PATTERN IS TWO INSTANCES AND MAY NOT BE QUOTED AT THREE; its first instance is ONE row (R238's) -- R240's rows contain no Noether content and the brief's (i) attribution is FALSE. T(B) IS AN ASYMPTOTIC and names a SCALE, not an emission spectrum (R148 item c's caveats travel entire). The kappa-slot statement adds only the bifurcation-sphere absence; everything else is R148's. THE GR EXPORT IS ROW-2 ONLY and says nothing about GR's internals. Two-row on every physical contact; [OK] on all GR-side physics. A0 untouched. THE COUNTING LAW: a corrected instance count and a re-cited split supply no constraint, bound or computation on harith -- every phrasing is a LENS on family B. BIT-GAIN 0.0000.",
+      "payoff": "NAMES THE PATTERN AT ITS TRUE COUNT (two instances, not three) so it cannot inflate; adds the horizon-thermodynamics instance cleanly (function without structure); empties the kappa-slot with an algebraic reason (no inverse, so no bifurcate structure) rather than a shrug; and states the one honest GR export in two-row form.",
+      "note": "R254 items a, a2, a3, a4, a5. Verification in experiments/r254_killing_ryle_twofaces.py section C. Catches 1-2 of the round's six.",
+      "edges": [
+        {
+          "to": "THE.STRESS.TENSORS.UNITY.IS.THE.R62.ABSENCE.ON.THE.MATTER.SIDE.BUT.THE.PACKAGING.ROW.IS.OPEN.NOT.BANKED",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.HORIZON.IS.ONE.BOUNDARY.WITH.TWO.FACES.PLUS.AN.EXPANDABLE.BUDGET.RESIDUE.AND.THE.SINGULARITY.IS.THE.TOWER.BOTTOM",
+          "kind": "needs"
+        }
+      ]
+    },
+    "ANTI.STEADY.STATE.IS.A.THEOREM.OVER.TWO.MONOTONE.BOOKS.KEPT.APART.AND.RYLE.CONTACT.IS.SIGN.OF.SHAPE.ONLY": {
+      "id": "ANTI.STEADY.STATE.IS.A.THEOREM.OVER.TWO.MONOTONE.BOOKS.KEPT.APART.AND.RYLE.CONTACT.IS.SIGN.OF.SHAPE.ONLY",
+      "statement": "R254b/b2, THE RYLE ROUND. (a) THE THEOREM, COMPOSED FROM BANKED ROWS AND MEASURED: a steady state needs a depth-invariant census; in-model the census's own domain changes cardinality at every tick (distinct images 12870 -> 1107 -> 85 -> 9 -> 1 at (16,8), re-verified, R248/R170's banked level sizes reproduced EXACTLY at four cells), R157/R248's ledger book is STRICTLY INCREASING (LEDGER(k), verified at all four cells), R228g's dimension book is GEOMETRIC AND TERMINATING (the DIMENSION halves per tick), and no time symmetry exists to enforce stationarity (the fold is a semigroup; neither Noether theorem available, R238). SO NO CENSUS IS DEPTH-INVARIANT EXCEPT THE BANKED FOLD-INVARIANTS: C(k) (R231), the weight (R241, measured), the budget identity (R157, an identity). R214: RESTATEMENT -- no single row says it, the composition is new; SCOPE -- in-model ONLY, and the exceptions clause is what keeps it honest. (b) CATCH: THE BRIEF RECOMMITS R248's OWN CORRECTED CONFLATION -- \"the ledger is STRICTLY increasing ... while the accessible state space HALVES per tick\" puts TWO BOOKS IN ONE CLAUSE: the ledger book's increments are NEAR-UNIFORM (max/min ~ 1.2), and the HALVING belongs to R228g's dimension book; R248 banked that these are DIFFERENT OBJECTS with different totals and shapes. The theorem uses STRICT MONOTONICITY ONLY, one fact per book, never blended. (c) THE THIRD FALSIFIABLE SHAPE, JOINING R154's BANKED PAIR: Shape 1 = exactly-constant w = -1 (drift breaks it), Shape 2 = no early-structure bound (a hard bound breaks it), SHAPE 3 (this round) = the census MUST evolve with depth, so a confirmed depth-INVARIANT census (a steady-state sky) would break the crystal reading from a third independent direction. Ryle's log N-log S excess [OK] sits on the model's SURVIVING side of that historical test AT SIGN-OF-SHAPE GRADE ONLY. (d) THE FENCE IS THE CONTENT'S OTHER HALF: the rendering map is MISSING AND DECLINED for any quantitative log N-log S contact (the sky's source physics is dressing-side), and even \"looking farther = larger Delta-k\" carries R250's leg-2 CANDIDATE grade (1+z = a_obs/a_emit is a GR import with no rendering map). What is in-model is only: earlier ticks have richer state spaces, in BOTH books separately.",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "depth-invariant EXCEPT the banked fold-invariants",
+      "object": "crystal",
+      "track": "physics",
+      "form": "no depth-invariant census except the fold-invariants (ledger strictly up, dimension strictly down and terminating, domain collapsing); third falsifiable shape; Ryle at sign-of-shape only",
+      "form_kind": "LENS",
+      "null": "two monotone books blended into one rate-like clause (R248's corrected conflation, recommitted); and a historical refutation of steady state read as quantitative support instead of a surviving shape",
+      "scale": "Measured at (8,4), (16,4), (16,8), (16,6): banked level-size vectors [70,19,5,1], [1820,266,35,5,1], [12870,1107,85,9,1] reproduced exactly, plus R148's 784 fold classes at (16,6); LEDGER(k) strictly increasing and the weight constant at every level of all four cells. The no-symmetry leg is R238's banked row. Ryle/log N-log S history is OWN-KNOWLEDGE and UNSCANNED.",
+      "fence": "IN-MODEL ONLY. THE TWO BOOKS STAY SEPARATE: near-uniform ledger increments (R157/R248) vs halving dimension schedule (R228g) -- no sentence may put one book's rate on the other book's object, and no division of one by the other is licensed (R248's kill stands). THE RENDERING MAP IS MISSING AND DECLINED for any quantitative log N-log S contact -- a fresh declination; the gate count stays DERIVED, never carried. R250's leg-2 candidate grade travels with every \"looking farther\" sentence. Shape 3 is a FALSIFIABLE SHAPE, not a prediction of any number. Two-row throughout; A0 untouched. THE COUNTING LAW: a composed monotonicity theorem supplies no constraint, bound or computation on harith -- every phrasing is a LENS on family B. BIT-GAIN 0.0000.",
+      "payoff": "TURNS THE STEADY-STATE QUESTION INTO A ONE-LINE IN-MODEL THEOREM with its exceptions named, adds a third independent falsifiable shape to R154's pair (expansion history, structure formation, and now census evolution), and prices the Ryle contact honestly: the model survives the historical test in SHAPE and earns nothing quantitative from it.",
+      "note": "R254 items b, b2. Verification in experiments/r254_killing_ryle_twofaces.py section A. Catch 3 of the round's six.",
+      "edges": [
+        {
+          "to": "THE.LEDGER.CLOCK.IS.READ.BY.INVERSION.NOT.DIVISION.AND.THE.BRIEF.TOOK.ITS.RATE.FROM.THE.WRONG.BOOK",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.LANDAUER.LN2.IS.A.PER.BIT.UNIT.AND.THE.ERASURE.SCHEDULE.IS.GEOMETRIC.AND.TERMINATES",
+          "kind": "needs"
+        },
+        {
+          "to": "THERE.IS.NO.ASSEMBLY.CLOCK.TO.VIOLATE.AND.THE.CRYSTAL.READING.HAS.TWO.FALSIFIABLE.SHAPES",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.TWO.HALVES.COHERENCE.IS.A.FOLD.INVARIANT.SO.THE.FOLD.CONSERVES.BETWEEN.HALVES.MI.WHILE.ERASING.WITHIN.PAIR",
+          "kind": "needs"
+        }
+      ]
+    },
+    "THE.DOUBLE.FACET.RELOCATES.TO.THE.TWO.COMPLETIONS.AT.ONE.EXACT.INSTANCE.AND.THE.UNIVERSAL.ABSORPTION.FAILS.SCOPE": {
+      "id": "THE.DOUBLE.FACET.RELOCATES.TO.THE.TWO.COMPLETIONS.AT.ONE.EXACT.INSTANCE.AND.THE.UNIVERSAL.ABSORPTION.FAILS.SCOPE",
+      "statement": "R254c/c2/c3/c4, THE DOUBLE-FACETED-SPACE ROUND, answering \"is our riemann space double-faceted (one pointing inward, the other outward)?\". (a) THE CORRECTION BANKS: the crystal is not a Riemannian manifold with two sides -- the metric is REFUSED on four grounds and the SIGNATURE NOT DEFINABLE (R193/R194) -- and the honest home for inward/outward is ONE rational skeleton with TWO COMPLETIONS: inward = 2-adic (contraction, the fold's native direction), outward = archimedean (the rendered, stretching face), glued by the product formula. THE ONE EXACT INSTANCE: R174 item b's two-faces identity v2(2x) = v2(x)+1 (re-verified, 0 violations at n = 2^4, 2^6, 2^10), with R211's glue exact (the logs sum to exactly 0) AND R211's fence attached: the places reading is a NAMING, collect-by-resemblance, and no round may present the product formula as a hyperbolic splitting. (b) THE MANDATED SCOPE AUDIT RETURNS THREE FAMILIES, NOT ONE, AND THE SORT IS THE CONTENT. FAMILY P (places-duality, the (2,infinity) pair): R174's split -- THE ONLY EXACT MEMBER -- plus R211's glue. FAMILY T (time-asymmetry, forward/backward of ONE dynamics with both faces at the same places): ray-forward/tree-backward (R157's fact, adjudicated once at R195+R196), and the horizon's inside/outside faces -- R148's unification is one boundary IN TIME with two faces PLUS AN EXPANDABLE-BUDGET RESIDUE that already refuses total merging within R148 itself; no-return is semigroup irreversibility and cannot-know is observer budget, NEITHER FACE A COMPLETION. FAMILY D (duality-siblings): the brief lists \"the two observers (R220)\" as a costume of the split, and R220's OWN BANKED ROW REFUSES EXACTLY THIS -- (H,P) carries \"the data of its TWO REAL PLACES -- BOTH ARCHIMEDEAN -- while radial/angular is Q's (place 2, place infinity) pair ... THE PLACE SETS DIFFER IN KIND and no map is available. SIBLING, NOT SAME.\" (c) THE BORDER CASE, WITH A MISATTRIBUTION THE CORPUS ALREADY CORRECTED ONCE: the brief cites \"R154's fall-reads-as-expansion\", and R240 item d banked this exact correction -- the direction-independence is R153 ITEM e1 (\"EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA\"), R154 being the no-assembly-clock round; the same wrong cite, recommitted. The pair itself sorts to NEITHER family: what is banked is a DATA-IDENTITY (B7-exactness), and reading infall/expansion as the 2-adic/archimedean faces is an overlay consistent with family P but banked nowhere -- a naming, listed, not absorbed. (d) THE ANSWER AT FULL PRECISION: YES with a relocation and at ONE exact instance -- the two facets are the two completions of one arithmetic, exact exactly where R174 banked it -- and NO to \"every banked inside/outside pair is this split in costume\": the blockers are the corpus's own rows (R220's SIBLING-NOT-SAME, R148's residue, R211's type check). The two-places engine stays the session's most productive FRAME, and precisely because it is productive its scope stays measured: one exact instance, one exact glue, everything else a sibling or a different asymmetry.",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "the sort returns THREE FAMILIES",
+      "object": "crystal",
+      "track": "physics",
+      "form": "inward/outward = the 2-adic and archimedean completions, exact at R174's identity only; the cited pairs sort into places-duality, time-asymmetry, and duality-siblings; universal absorption refused",
+      "form_kind": "LENS",
+      "null": "a productive frame promoted to a universal by absorbing pairs its own cited rows refuse: a banked SIBLING-NOT-SAME read as SAME, a time-asymmetry read as a place-duality, and a data-identity read as a banked places statement",
+      "scale": "The exact instance is R174's identity, re-verified exhaustively at n = 2^4, 2^6, 2^10; the glue is R211's exact arithmetic. The sort is over the brief's own cited pairs only (R174/R211, R157-via-R195+R196, R148, R220, R153e1) and claims nothing about pairs not cited. The Riemannian-side vocabulary is OWN-KNOWLEDGE and UNSCANNED.",
+      "fence": "THE RELOCATION IS ONE EXACT INSTANCE PLUS ONE EXACT GLUE, WITH R211's NAMING FENCE ATTACHED (no hyperbolic-splitting reading, no tangent-space vocabulary). THE UNIVERSAL ABSORPTION IS REFUSED: ray/tree and the horizon faces stay in the time-asymmetry family (R148's residue is part of the record and refuses even the internal merge), and (H,P) stays SIBLING-NOT-SAME per R220's banked row. FALL/EXPANSION IS R153 ITEM e1's DATA-IDENTITY, NOT R154's, and its places reading stays an UNBANKED OVERLAY. Dictionary layer; two-row on every physical contact; A0 untouched. THE COUNTING LAW: a relocation and a three-family sort supply no constraint, bound or computation on harith -- every phrasing is a LENS on family B. BIT-GAIN 0.0000.",
+      "payoff": "ANSWERS THE USER'S QUESTION AT FULL PRECISION (yes, relocated to the completions, at exactly one exact instance) while stopping the session's most productive frame from inflating into a false universal -- the three-family sort is the reusable object, and the blockers are all citations to the corpus's own rows rather than new judgments.",
+      "note": "R254 items c, c2, c3, c4. Verification in experiments/r254_killing_ryle_twofaces.py section B. Catches 4-5 of the round's six; catch 6 (the reasoner's own cell-label slip, caught by the script's consistency column) is logged in item d.",
+      "edges": [
+        {
+          "to": "CHAOS.IS.THE.RENDERED.FACE.OF.ULTRAMETRIC.DESCENT.BUT.IT.IS.ABSENT.AT.FINITE.V",
+          "kind": "needs"
+        },
+        {
+          "to": "ORNSTEIN.IS.REDUNDANT.HERE.THE.PLACES.SPLITTING.IS.A.NAMING.AND.BIRKHOFF.FAILS.TRIVIALLY.AT.FINITE.V",
+          "kind": "needs"
+        },
+        {
+          "to": "H.IS.NOT.KINETIC.BECAUSE.THE.BAND.WEIGHT.IS.FLAT.AND.THE.OBSERVERS.DUAL.IS.THE.QUERIER",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.HORIZON.IS.ONE.BOUNDARY.WITH.TWO.FACES.PLUS.AN.EXPANDABLE.BUDGET.RESIDUE.AND.THE.SINGULARITY.IS.THE.TOWER.BOTTOM",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
