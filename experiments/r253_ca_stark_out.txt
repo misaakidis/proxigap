@@ -1,0 +1,143 @@
+
+==============================================================================
+A. GARDEN-OF-EDEN -- does the fold have states with no preimage?
+==============================================================================
+  THE BRIEF CLAIMS: 'The crystal HAS them with a banked mechanism:
+  brightness expires (R243) -- below n = 2t the bright sector is
+  empty, so GoE existence is a banked theorem wearing a CA name.'
+
+  THE BANKED ROW SAYS THE OPPOSITE.  R243, verbatim: the fold
+  restricted to the bright sector is 'ONTO the FULL weight-t
+  configuration space of mu_{n/2} with EVERY fibre of size exactly
+  2^t'.  SURJECTIVITY IS THE ANTI-GoE PROPERTY.  Decided here by
+  enumeration, in both natural categories.
+
+  (i) THE SUBSET CATEGORY: does every weight-t subset of mu_{n/2}
+      have a 0/1 (subset) preimage among t-subsets of mu_n?
+      (n,t)=(8,2): weight-t subsets downstairs     6, reached     6, GARDEN-OF-EDEN STATES: 0
+      (n,t)=(8,4): weight-t subsets downstairs     1, reached     1, GARDEN-OF-EDEN STATES: 0
+      (n,t)=(16,4): weight-t subsets downstairs    70, reached    70, GARDEN-OF-EDEN STATES: 0
+      (n,t)=(16,6): weight-t subsets downstairs    28, reached    28, GARDEN-OF-EDEN STATES: 0
+      (n,t)=(16,8): weight-t subsets downstairs     1, reached     1, GARDEN-OF-EDEN STATES: 0
+
+  (ii) THE MULTISET CATEGORY: does every {0,1,2}-multiset of total t
+       on mu_{n/2} have a subset preimage?  (Construction: put both
+       points of the pair at a value-2 site, one at a value-1 site.)
+      (n,t)=(16,4): multisets    266, construction fails (GoE): 0
+      (n,t)=(16,6): multisets    784, construction fails (GoE): 0
+
+  VERDICT: THE FOLD HAS NO GARDEN-OF-EDEN STATES IN EITHER CATEGORY.
+  The brief's GoE claim is REFUTED, and the refuting row is the very
+  one it cited: R243's surjectivity.  WHAT BRIGHTNESS EXPIRY ACTUALLY
+  GIVES, retyped: the bright sector is a TRANSIENT SET -- a bright
+  configuration's IMAGE stops being bright within floor(log2(n/t))
+  steps -- which concerns downward type-preservation, not upward
+  preimage existence.  The correct CA word is TRANSIENT, not
+  Garden-of-Eden.  (And below n = 2t the SUBSET SPACE ITSELF is empty
+  downstairs, so there is no state there to lack a preimage.)
+
+==============================================================================
+B. TWINS vs COLLIDING PAIRS -- two relations, measured
+==============================================================================
+  CELL (16,6), q = 2, p = 97.
+
+  RELATION 1 -- FOLD-TWINS (Moore-Myhill twins OF THE FOLD): distinct
+  configurations with the same fold image.
+    fold classes 784;  UNORDERED twin pairs 92,568
+    R225 banked '92568 fold-mate differences' -- my unordered count is 92,568:  MATCH = True
+    DISJOINT twin pairs (unordered): 896   = #bright/2 = 896  MATCH = True
+    (a disjoint fold-twin exists iff the configuration is BRIGHT and
+     the twin is its total antipodal flip -- R243's sector again)
+
+  RELATION 2 -- THE PRIZE'S COLLIDING PAIRS: disjoint pairs with
+  equal syndrome on the window rows 1..2 mod 97.
+    unordered disjoint colliding pairs: 24
+
+  THE INTERSECTION, and the structural reason for its size:
+    twins AND colliding: 8  of 896 twins and 24 colliding
+    STRUCTURE: a fold-twin difference is ANTIPERIODIC (R225), so its
+    EVEN syndrome rows vanish identically -- row 2 collides for FREE
+    -- while row 1 (odd) vanishes only mod-p-sporadically.  The two
+    relations meet only where an antiperiodic difference happens to
+    die on the odd window rows at this particular p.
+
+  VERDICT ON THE CENTERPIECE.  'Twins ARE colliding pairs' is FALSE
+  for the twins of the FOLD -- the two relations have measured sizes
+  896 and 24 with intersection 8, and
+  crossing them is EXACTLY the two-relations error R225 banked
+  ('radiation is a property of a FOLD CLASS ... odd-blindness of a
+  BLOCK PAIR ... THE BLOCK ARGUMENT FOR IT CROSSES TWO RELATIONS').
+  The charitable reading -- twins of the WINDOW-SYNDROME map -- makes
+  the identification TRUE BY DEFINITION and empty: that map is not a
+  cellular automaton (it lands in F_p^q, not in a configuration
+  space), so no CA theorem attaches to it.
+
+  AND THE MOORE-MYHILL PAIRING CLAIM IS DOUBLY REFUTED BY THE DATA:
+  the brief says 'the fold has twins <=> it has GoE states' with the
+  two banked rows as the two halves.  MEASURED: the fold HAS twins
+  (92,568 pairs) and has NO GoE states (section A).
+  The biconditional's two sides have OPPOSITE truth values here,
+  because Moore-Myhill is a theorem about ENDOMORPHISMS of a fixed
+  configuration space over a group, and the fold is NOT an
+  endomorphism -- it maps level n to level n/2, a smaller space, where
+  surjectivity and massive non-injectivity coexist by pigeonhole.
+  ON THE FINITE CASE THE BRIEF'S OWN HONESTY CHECK FIRES: nothing of
+  the deep theorem survives; what remains is counting.
+
+==============================================================================
+C. THE gamma TYPING -- twist, or richer?  The symmetry action on the pencil, computed
+==============================================================================
+  (i) THE CANONICAL FOLD IS THE gamma = 0 MEMBER OF THE PENCIL,
+      exactly: T f = 2 * fold_0 f.  (R35: T kills the odd sector;
+      fold_0 = foldE reads only P_e.)
+      verified at n=16, p=97, random f: True
+
+  (ii) THE ANTIPODAL TRANSLATION FLIPS gamma -> -gamma:
+      fold_g(sigma f) == fold_(-g)(f) at three gammas: True
+
+  (iii) A GENERAL TRANSLATION BY c ACTS ON gamma BY MULTIPLICATION
+        BY zeta^c (composed with a base translation):
+      fold_g(tau_c f)(y) == fold_(g*zeta^c)(f)(zeta^2c * y): True
+      SO THE TRANSLATION GROUP ACTS ON THE gamma-LINE THROUGH mu_n:
+      gamma -> zeta^c * gamma.  gamma = 0 IS THE UNIQUE FINITE FIXED
+      POINT of that action -- THE CANONICAL FOLD IS THE SYMMETRY-
+      INVARIANT MEMBER OF THE PENCIL.
+
+  (iv) A UNIT TWIST DOES NOT ACT BY ANY CONSTANT gamma AT ALL:
+      unit u = 3: the 'gamma required' per base point takes 8 DISTINCT values
+      -- POSITION-DEPENDENT, so a unit twist is NOT a member of the
+      constant-gamma pencil at all (the algebra: fold_g(f circ u) =
+      P_e(y^u) + g*y^((u-1)/2)*P_o(y^u), and the factor y^((u-1)/2)
+      moves with the base point).
+
+  (v) THE KERNEL PENCIL -- the LINEKERNEL object, verified: for each
+      gamma, ker(fold_gamma) = {f : P_e = -gamma*P_o} has dimension
+      n/2, and two distinct gammas intersect only in 0:
+      P_e = -g1*P_o = -g2*P_o with g1 != g2 forces P_o = 0 then
+      P_e = 0.  One-line algebra; gamma = 0 gives ker = THE ODD
+      SECTOR, which is R35's banked ker T.  THE PENCIL OF
+      HALF-DIMENSIONAL KERNELS PARAMETRIZED BY gamma IS THE OBJECT
+      MCA.LINEKERNEL.ONLY.ROUTE IS NAMED FOR.
+
+  THE TYPING, ANSWERED AS THE BRIEF ASKS ('is gamma literally a
+  twist, or a richer affine parameter? say which'):
+    gamma IS RICHER THAN A TWIST, MEASURABLY.  The crystal's own
+    symmetry group touches the pencil only through the finite orbit
+    gamma -> zeta^c * gamma (size <= n = 2^20 at the prize), units do
+    not act by constant gamma at all, and FRI draws gamma uniformly
+    from the FIELD (~2^256 at the prize).  THE VERIFIER'S FREEDOM IS
+    AN AFFINE-LINE PARAMETER OF WHICH THE SYMMETRY ORBIT IS A
+    VANISHING FRACTION, AND THE CANONICAL FOLD IS ITS UNIQUE
+    SYMMETRY-FIXED POINT (gamma = 0, the odd-sector kill).
+
+==============================================================================
+D. THE FORWARD CLOSED FORM, AND THE CITES
+==============================================================================
+  fold^k on the domain is x -> x^(2^k) -- one exponentiation, no
+  simulation.  Verified in exponent coordinates:
+    x^(2^3) == ((x^2)^2)^2 for all of mu_16 in F_97: True
+
+  The rest of section 3 is cite-grade and is placed in the entry:
+  backward TOWER (R92), the ledger's exponential preprocessing
+  (R246-R252), multiway-backward-only (R152/R157), ray/tree (R194),
+  and R29's ACTUAL verdicts -- which are not what the brief says.

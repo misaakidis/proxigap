@@ -48876,3 +48876,174 @@ invariant).
    COUNTING LAW, ONE LAST TIME AT FULL STRENGTH: nothing in the arc passed a
    single bit to the fibre-vs-block gap.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
 ```
+
+## R253 (CA graphs; the STARK stack as steersman; irreducibility inverted) — **the brief's centerpiece is refuted twice by measurement, and the second refutation is by the very row the brief cited: the fold has NO Garden-of-Eden states — zero at five cells in the subset category and zero at two cells in the multiset category — because R243's surjectivity ("ONTO the FULL weight-t configuration space") IS the anti-GoE property; what brightness expiry actually gives is that the bright sector is TRANSIENT, a downward type-preservation fact, not an upward preimage fact. And "twins ARE colliding pairs" is FALSE for the twins of the fold: measured at (16,6,2,97), disjoint fold-twins number 896 (= #bright/2, each bright configuration paired with its total antipodal flip), window-colliding pairs number 24, intersection 8 — crossing the two relations is EXACTLY the error R225 banked, re-dressed in CA vocabulary. The Moore–Myhill pairing claim is doubly dead: the fold HAS twins (92,568, matching R225's banked figure) and has NO GoE states, so the biconditional's two sides carry opposite truth values — because M-M is about ENDOMORPHISMS over a group and the fold maps level n to a smaller space, where pigeonhole lets surjectivity and non-injectivity coexist.** What survives is §2, and it sharpens into the round's product: **the γ typing is answered — γ IS RICHER THAN A TWIST, measurably. The canonical fold is the γ = 0 member of the pencil exactly (`T = 2·fold₀`, verified), the translation group acts on the γ-line through `γ ↦ ζ^c·γ` (verified) making γ = 0 the UNIQUE symmetry-fixed finite point, unit twists do not act by constant γ at all (8 distinct position-dependent values at u = 3), and FRI draws γ from the FIELD (~2^256 at the prize) against a symmetry orbit of ≤ n (~2^20). The verifier steers WITHIN a pencil whose symmetry-invariant point is the crystal's own fold — and the pencil of half-dimensional kernels is the object `MCA.LINEKERNEL.ONLY.ROUTE` is named for** (2026-08-04)
+
+*Adjudicates `notes/ca_stark_irreducibility.md`. Verification in `experiments/r253_ca_stark.py`, transcript `..._out.txt`. Consults read verbatim FIRST per the window's standing lesson: `notes/fri_is_the_fold_adjoint.md` (M7), R39, R179, R29. **Counting law LOUD on §1's twins and all of §2; nothing feeds BIT-GAIN; `[OK]` marks own-knowledge; A0 untouched.***
+
+### R253.0 (b) §1 — THE CA-GRAPH VOCABULARY: one naming lands, two claims refuted
+
+```text
+   ITEM a1  BASINS -- BANKS AS A NAMING.  One attractor (the terminal object),
+   [NAME]   transients of length <= v: this is R174's absorbing verdict
+            ("the squaring map absorbs EVERY orbit into the fixed point in
+            exactly v steps", re-run at R250) in CA words.  Cite-grade,
+            nothing new
+
+   ITEM a2  GARDEN-OF-EDEN -- REFUTED, BY THE ROW THE BRIEF CITED.  The brief:
+   [REF]    "brightness expires (R243) -- below n = 2t the bright sector is
+   [MEAS]   empty, so GoE existence is a banked theorem wearing a CA name."
+            R243's banked content is the OPPOSITE: the fold restricted to the
+            bright sector is "ONTO the FULL weight-t configuration space of
+            mu_{n/2}" -- surjectivity, the ANTI-GoE property.  MEASURED:
+              subset category, (8,2),(8,4),(16,4),(16,6),(16,8):
+                GoE states = 0, 0, 0, 0, 0  (every downstairs subset reached)
+              multiset category, (16,4),(16,6): 266 and 784 multisets,
+                constructive preimage succeeds at every one -- GoE = 0
+            RETYPED: brightness expiry says the bright sector is a TRANSIENT
+            SET (a bright image stops being bright within floor(log2(n/t))
+            steps) -- a DOWNWARD type-preservation fact, not an UPWARD
+            preimage fact.  The correct CA word is TRANSIENT.  And below
+            n = 2t the downstairs subset space is itself EMPTY -- there is no
+            state there to lack a preimage
+
+   ITEM a3  TWINS -- THE CENTERPIECE CROSSES R225's TWO RELATIONS.  Measured
+   [REF]    at (16,6), q = 2, p = 97:
+   [MEAS]     fold classes 784; unordered fold-twin pairs 92,568
+                -- MATCHING R225's banked figure exactly
+              DISJOINT fold-twins: 896 = #bright/2 -- a disjoint twin exists
+                iff the configuration is BRIGHT, its twin the total antipodal
+                flip (R243's sector, in its third role this window)
+              window-colliding disjoint pairs: 24
+              INTERSECTION: 8
+            A fold-twin difference is ANTIPERIODIC (R225), so its EVEN rows
+            vanish identically -- row 2 collides for free -- while row 1 dies
+            only mod-p-sporadically.  TWINS AND PRIZE PAIRS ARE DIFFERENT
+            RELATIONS, and identifying them is R225's banked two-relations
+            error ("THE BLOCK ARGUMENT ... CROSSES TWO RELATIONS") in CA
+            clothing.  THE CHARITABLE READING -- twins of the WINDOW-SYNDROME
+            map -- is TRUE BY DEFINITION AND EMPTY: that map lands in F_p^q,
+            is not a cellular automaton, and no CA theorem attaches
+
+   ITEM a4  AND THE MOORE-MYHILL PAIRING IS DOUBLY REFUTED.  The brief: "the
+   [REF]    fold has twins <=> it has GoE states -- the banked brightness-
+            expiry and the banked pair space are the two halves of one
+            CA-theoretic biconditional."  MEASURED: the fold HAS twins
+            (92,568) and has NO GoE states (a2).  OPPOSITE TRUTH VALUES.
+            The reason is typing: M-M is a theorem about ENDOMORPHISMS of one
+            configuration space over an amenable group; the fold maps level n
+            to level n/2 -- A SMALLER SPACE -- where surjectivity and massive
+            non-injectivity coexist by pigeonhole.  THE BRIEF'S OWN HONESTY
+            CHECK FIRES AT FULL STRENGTH: on the finite case nothing of the
+            deep theorem survives, and what remains is counting
+
+   ITEM a5  R179's automata rows are the LANGUAGE face (Myhill-Nerode
+   [CITE]   quotient, safety automaton, determinization split) and are cited,
+            not duplicated.  COUNTING LAW on all of §1: vocabulary on family
+            B, ZERO BITS, no route
+```
+
+### R253.1 (c) §2 — NO ON THE FORM, YES ON THE FRAME, AND THE γ TYPED
+
+```text
+   ITEM b1  NO ON THE FORM, TWO-ROWED AS INSTRUCTED.
+   [CITE]     ROW 1 (in-model, THEOREM): the fold is CONTENT-BLIND -- R193
+              row 1 verbatim: "the fold is CONTENT-BLIND, acting on positions
+              and not on what occupies them" -- and computation is layer-side
+              (R250: EXECUTES, not computes; the machine index is an INDEX).
+              NOTHING ABOUT ANY PROGRAM CHANGES WHAT THE FOLD DOES.
+            ROW 2 (protocol side, [OK]): in FRI the verifier's challenge
+              genuinely parametrizes the round map -- true, and about the
+              PROTOCOL, not the crystal.  The rows agree the "trigger"
+              reading is wrong and are not evidence for each other
+
+   ITEM b2  YES ON THE FRAME -- M7's ROW IS THE LOAD-BEARING CONSULT AND IT
+   [CITE]   HOLDS VERBATIM: "FRI's round map is literally foldGamma =
+            foldE + gamma*foldO with gamma the verifier's random challenge,"
+            machine-checked (foldGamma_mem_RSCode, relDist_foldPair_le,
+            card_both_le_card_agr_foldGamma), definitional on our smooth
+            multiplicative domain, with fold/unfold ADJOINTS NOT INVERSES
+            (T*T = 2P_even, TT* = 2I, ker T = odd) and the converse being
+            MCA = THE PROXIMITY-GAP CONJECTURE, harith-adjacent.  M7's own
+            fence travels: STRUCTURE IS BANKED, SOUNDNESS IS NOT
+
+   ITEM b3  THE γ TYPING -- THE BRIEF ASKED "twist, or richer affine
+   [MEAS]   parameter? say which" AND THE ANSWER IS MEASURED: RICHER.
+   [EXACT]    (i)   THE CANONICAL FOLD IS THE gamma = 0 MEMBER, EXACTLY:
+                    T = 2*fold_0, verified -- the odd-sector kill (ker T =
+                    odd, R35) is the gamma = 0 degeneration of the pencil.
+              (ii)  the ANTIPODAL translation flips gamma -> -gamma, verified.
+              (iii) a GENERAL translation by c acts by gamma -> zeta^c*gamma
+                    (with a base translation), verified -- so the symmetry
+                    group touches the gamma-line only through the FINITE
+                    orbit mu_n, and gamma = 0 IS THE UNIQUE FINITE FIXED
+                    POINT: the crystal's fold is the SYMMETRY-INVARIANT
+                    member of the pencil.
+              (iv)  a UNIT TWIST does not act by constant gamma AT ALL: at
+                    u = 3 the required gamma' takes 8 distinct position-
+                    dependent values (the algebra: the factor y^((u-1)/2)
+                    moves with the base point).
+            SO: FRI's gamma ranges over the FIELD (~2^256 at the prize); the
+            symmetry orbit of any gamma has size <= n (~2^20); and no twist
+            reproduces a generic pencil member.  THE VERIFIER'S FREEDOM IS AN
+            AFFINE-LINE PARAMETER OF WHICH THE SYMMETRY ORBIT IS A VANISHING
+            FRACTION.  The steering candidate banks in this corrected form:
+            computation cannot trigger the fold (b1), and it EXERCISES a
+            per-round freedom whose symmetry-fixed point is the crystal's own
+            fold -- STEERING WITHIN THE PENCIL, never causation
+
+   ITEM b4  THE KERNEL PENCIL IS THE LINEKERNEL OBJECT.  ker(fold_gamma) =
+   [NAME]   {f : P_e = -gamma*P_o}, dimension n/2 for every gamma, pairwise
+            trivial intersection (one-line algebra), gamma = 0 giving R35's
+            banked odd sector.  THE PENCIL OF HALF-DIMENSIONAL KERNELS IS
+            WHAT MCA.LINEKERNEL.ONLY.ROUTE IS NAMED FOR -- a naming that
+            connects two banked objects and mints nothing
+
+   ITEM b5  THE MERGE QUESTION IS THE PRIZE QUESTION, AS A LENS, ZERO BITS.
+   [LENS]   Which pairs merge under fold_gamma DOES depend on gamma (each
+            gamma has its own kernel), and whether gamma-generic merging
+            behaves as chance is EXACTLY the un-machine-checked converse --
+            MCA, the proximity gap, harith-adjacent (M7's note, verbatim).
+            THE USER'S QUESTION "does computation determine the merging?" IS,
+            AT FULL PRECISION, THE PRIZE QUESTION IN PROTOCOL CLOTHING.
+            COUNTING LAW AT ABSOLUTE FULL STRENGTH: identifying a question is
+            ZERO BITS toward answering it.  BIT-GAIN 0.0000.  And R29's ONE
+            REAL HAZARD travels here verbatim: "a STARK whose soundness rests
+            on the proximity gap conjecture must not be used to certify a
+            proof of that conjecture"
+```
+
+### R253.2 (d) §3 — THE INVERSION BANKS, WITH ONE ATTRIBUTION CORRECTED
+
+```text
+   ITEM c1  RUN-REDUCIBLE: fold^k(x) = x^(2^k), one exponentiation, verified.
+   [BANK]   This explicitness is what powers the vacuity row (R236) and the
+            closed-form lattice facts.  QUESTIONS-IRREDUCIBLE, with the arc
+            as fresh evidence: (i) BACKWARD -- retrodiction is the sign tree,
+            decidable-but-TOWER (R92); (ii) AT THE ENSEMBLE -- the norm-ledger
+            arc R246-R252 measured that N(p) has a cheap per-p shortcut ONLY
+            through a ledger whose CONSTRUCTION is exponential in n (R247
+            closure (4): "relocates a hard problem into an equally hard one";
+            at the prize the preprocessing is the wall).  THE CRYSTAL INVERTS
+            THE WOLFRAM PICTURE: THE RUN IS REDUCIBLE, THE QUESTIONS ARE NOT
+            -- irreducibility is a property of the INVERSE and ENSEMBLE
+            problems, never of the forward dynamics.  Banks as a framing on
+            cited rows; "computational irreducibility" is [OK] Wolfram
+            vocabulary, rendering-level, minting nothing
+
+   ITEM c2  THE ONE-LINERS, at cite grade with ONE ATTRIBUTION CORRECTED:
+   [CORR]     MULTIWAY BACKWARD ONLY -- the sign tree (R152's counted
+              branching); forward is a ray.  CAUSAL GRAPH = the banked
+              ray/tree (R194).  Both are namings.
+            PCE/UNIVERSALITY: THE BRIEF ATTRIBUTES "universality routes to
+              the LAYER" TO R29, AND THAT IS NOT R29's VERDICT.  R29's actual
+              verdicts: NO COMPLEXITY FLOOR (two quantifier failures -- the
+              single-instance quantifier and decide-vs-bound); self-
+              applicability DECORATIVE ("our self-reference is quantitative,
+              not logical ... there is no diagonal lever here"); plus the one
+              real hazard quoted in b5.  The claim "the fold itself is not
+              universal" is true and elementary (an abelian endomorphism
+              absorbing in v steps computes nothing universal -- R174), but
+              R29 IS NOT ITS HOME and the layer-routing claim is UNBANKED.
+              Corrected here rather than inherited into the record
+```
