@@ -46122,3 +46122,114 @@ seventh face of the single root) and the **one-clock-many-meters** synthesis, wi
 from R154 to **R153 item e1**, since the brief's own rule required all six rows to stand as cited.
 
 ---
+
+## R241 (the invariance matrix) — **the sporadic-indicator row is empty of every non-trivial invariance, and the two halves of that emptiness are DIFFERENT KINDS OF STATEMENT which this round refuses to merge: R126 PROVED that no ε-invariant quantity can be sensitive to the sporadic sector ("not 'none has been found' but NONE CAN EXIST"), while the twist and rendering columns are MEASURED facts about the indicator itself (224/224 twisted images leave the sporadic set here, reproducing R226's 1848/1848).** So "what the invariances see" and "what the prize asks about" are disjoint — but by a theorem on one column and a measurement on two others. The matrix fills with **no correction to the pre-registered structure**, and one unregistered row is the sharpest: **the shells τ are twist-INVARIANT while the band is not**, which is exactly why R226's accidental-zero count moves under a twist though its mechanism does not — **the variance is entirely in the window, never in the shell law** (2026-08-04)
+
+*Adjudicates `notes/invariances_round.md` ("For R241" is the spec). The tomographer's
+`figures/invariance_grid.json` had **not landed at run time**, so the measurable cells are measured
+inline: `experiments/r241_invariance_matrix.py`, transcript `..._out.txt`, at (n,t,p) = (16,6,97).
+Consult-backwards on R126 (its ACTUAL verdict, consulted first and re-cited not re-derived), R166c2 (the
+anchor, verbatim), R226 (the twist sweep), R233 §1, R231, R161, R157, R148, R185. **Counting law LOUD on
+the sporadic row. BIT-GAIN 0.***
+
+### R241.0 The adjudication
+
+```text
+   ITEM a   THE MATRIX IS FILLED WITH EVERY GRADED CELL CITED OR MEASURED, AND NO CELL GRADED BY SHAPE.
+   [MEAS]   MEASURED HERE at (16,6,97), exhaustively: ENERGY Q = (n/2)B is INVARIANT under TRANSLATE
+            (0 violations / 128128) and under TWIST (0 / 64064); the WEIGHT is invariant under translate,
+            twist and FOLD (the fold sums antipodal pairs, so the total is preserved, 6 -> 6); THE BAND
+            {r < D} IS BROKEN UNDER TWIST -- 7 of 8 units carry an in-band index OUT (u = 3 sends
+            {1,2,3} to {3,6,9}) -- while TRANSLATE leaves it INVARIANT, verified on the syndrome moduli
+            (|sigma_r| unchanged).  THAT IS R166c2 VERBATIM: "the BAND {r < D} is NOT relabelling-
+            invariant, since r -> u*r can carry an in-band index OUT of the band; translations preserve
+            everything including the band"
+   ITEM a2  THE PRE-REGISTERED EXPECTATIONS ALL HOLD AND NO CORRECTION WAS NEEDED: energy invariant under
+   [CONF]   twists (confirmed, measured); the band NOT (confirmed, measured); C(k) fold-invariant
+            (confirmed, R231's own measurement); the weight fold-invariant (confirmed, measured); the
+            rotation number only CONDITIONALLY (confirmed, R161's filter); the budget identity invariant
+            under everything (confirmed, R157 -- it is an IDENTITY, so nothing can move it).  A clean
+            pre-registration, recorded as such rather than as a discovery
+   ITEM a3  AND ONE ROW THE BRIEF DID NOT PRE-REGISTER IS THE MATRIX'S SHARPEST ENTRY: THE SHELLS tau ARE
+   [MEAS]   TWIST-INVARIANT WHILE THE BAND IS NOT.  A unit preserves the exact order e of a row, so it
+   [NAME]   permutes rows WITHIN each shell and fixes tau setwise; the WINDOW, by contrast, moves.  THIS
+            IS EXACTLY WHY R226's ACCIDENTAL-ZERO COUNT MOVES UNDER A TWIST THOUGH ITS MECHANISM DOES
+            NOT: the count is sum_{e in tau} |shell(e) \ window|, the shell law is twist-stable and the
+            window is not.  THE VARIANCE IS ENTIRELY IN THE WINDOW, NEVER IN THE SHELL LAW -- which
+            retro-explains R226's 1848/1848 and R233's addend-invariance table in one sentence
+   ITEM b   THE SPORADIC-INDICATOR ROW, MEASURED UNDER TWIST AND EMPTY.  A difference is SPORADIC when it
+   [MEAS]   vanishes on the window mod p; under a twist the condition is evaluated on a DIFFERENT window.
+            MEASURED over all balanced ternary differences of support <= 6 at (16,·,2,97): 32 colliding
+            differences found, and of their 224 non-trivial twisted images, ZERO still collide and ALL
+            224 LEAVE THE SPORADIC SET.  Consistent with R226's sweep ("1848 of 1848 twisted images of
+            the 264 sporadic delta leave the sporadic set entirely")
+   ITEM b2  BUT THE ROW'S EMPTINESS IS **TWO DIFFERENT KINDS OF STATEMENT** AND THIS ROUND REFUSES TO
+   [CORR]   MERGE THEM -- THE ROUND'S LOAD-BEARING TYPE DISCIPLINE.  (i) THE DEFORMATION COLUMN IS A
+   [MAND]   THEOREM ABOUT THE SPACE OF INVARIANTS: R126, consulted first as instructed, proves that "NO
+            eps-INVARIANT QUANTITY IS SENSITIVE TO THE SPORADIC SECTOR: not 'none has been found' but
+            NONE CAN EXIST", because the eps-family MEASURABLY connects sporadic-rich to sporadic-free
+            cells (the count decays to EXACTLY ZERO) so invariance forces constancy along that path --
+            "PROTECTION IS EXACTLY WHAT MAKES IT BLIND".  (ii) THE TWIST AND RENDERING COLUMNS ARE
+            MEASURED FACTS ABOUT THE INDICATOR ITSELF: sporadic-ness is not twist-invariant (224/224
+            here) and not rendering-invariant (R233 §1 via R166c2).  A STATEMENT THAT NO INVARIANT SEES X
+            AND A STATEMENT THAT X IS NOT ITSELF INVARIANT ARE DIFFERENT CLAIMS, and conflating them
+            would manufacture a theorem out of two measurements
+   ITEM b3  SO THE CONSOLIDATION BANKS IN ITS ASSEMBLED FORM, WITH ITS TWO GRADES VISIBLE: WHAT THE
+   [NAME]   INVARIANCES SEE AND WHAT THE PRIZE ASKS ABOUT ARE DISJOINT -- proved for the deformation
+   [MAND]   column (R126) and measured for the twist and rendering columns.  R126's ANSWER IS
+            CONSOLIDATED INTO THE MATRIX AS ONE ROW AND IS NOT REOPENED, exactly as the brief directs.
+            AND THE COUNTING LAW IS LOUD AND EXPLICIT: AN INVARIANT THAT DID SEE THE SPORADICS WOULD BE
+            ROUTE-SHAPED -- which is precisely why R126 asked and answered the question -- so this round
+            MINTS NO ROUTE, adds no constraint, and is ZERO BITS.  Conversely the row's emptiness is
+            FAMILY-B content: the sporadics are configuration-tied (R185) PRECISELY BECAUSE nothing
+            invariant carries them, which re-describes the banked situation and does not improve it
+   ITEM c   THE NOETHER CROSS-TABLE, TYPED AGAINST R240's LANDED VERDICT.  R240 banked that conservation
+   [NAME]   here holds with NEITHER Noether theorem available -- Noether I declined (finite groups have
+   [MAND]   no infinitesimal generators, R35) and Noether II NOT POSABLE (R138.5) -- so it is BOOKKEEPING,
+            NOT A CHARGE.  THE MATRIX SUPPLIES THE INVENTORY FACE: the conserved quantities and the
+            invariances DO NOT PAIR.  The budget identity is conserved and pairs with NOTHING (it is an
+            identity, invariant under every column by construction); the weight is conserved and is
+            invariant under every column, so its "pairing" is vacuous rather than Noether-like; the
+            rotation number is only CONDITIONALLY conserved (R161's filter) and its column is
+            EQUIVARIANT rather than invariant.  SO THE DECOUPLING BANKS: WHERE NOETHER'S THEOREM WOULD
+            DEMAND A PAIRING BETWEEN SYMMETRIES AND CONSERVED CHARGES, THE CRYSTAL HAS CONSERVED
+            BOOKKEEPING IDENTITIES ON ONE SIDE AND RELABELLING FREEDOMS ON THE OTHER, WITH NO MAP
+            BETWEEN THEM -- and the reason is R240's: there is no theorem here to demand it
+   FENCE   VERBATIM.  THE SPORADIC ROW'S EMPTINESS IS TWO KINDS OF STATEMENT AND MAY NOT BE QUOTED AS
+   [MAND]  ONE: R126 PROVES no eps-invariant quantity can see the sporadics (a theorem about the space of
+           invariants), while the twist and rendering columns are MEASURED facts about the indicator
+           itself.  R126 IS CONSOLIDATED, NOT REOPENED.  THE COUNTING LAW IS LOUD: an invariant that saw
+           the sporadics would be ROUTE-SHAPED, so the row's emptiness MINTS NO ROUTE and is ZERO BITS;
+           the emptiness is FAMILY-B content re-describing R185's configuration-tie, and improves
+           nothing.  THE MEASUREMENTS ARE AT (16,6,97) AND (16,·,2,97) WITH SUPPORT <= 6 -- exhaustive
+           at that cell and NOT a general theorem; the twist column's generality rests on R226's larger
+           sweep, cited.  THE SHELL-vs-WINDOW ROW IS THE ROUND'S ONE NEW NAMING and is stated at its
+           size: shells are twist-stable because a unit preserves the exact order, the window is not, and
+           that single asymmetry accounts for R226's count-variance.  THE NOETHER DECOUPLING IS THE
+           INVENTORY FACE OF R240's VERDICT and adds no new theorem.  THE TOMOGRAPHER'S GRID WAS ABSENT
+           AT RUN TIME and its cells, when it lands, should be checked AGAINST this table rather than
+           merged into it.  A0 untouched; two-row on anything physical.  Every phrasing is a LENS on
+           family B (the 263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The matrix fills with **every graded cell cited or measured and none
+graded by shape** — energy invariant under translate and twist (0 violations in 128128 and 64064), the
+weight invariant under all three including the fold, the band **broken** under twist (7 of 8 units carry an
+in-band index out) but invariant under translation, exactly as R166c2 states verbatim — and **no correction
+to the pre-registered structure was needed**, which is recorded as a clean pre-registration rather than a
+discovery. The sporadic-indicator row is **empty of every non-trivial invariance** (224 of 224 twisted
+images leave the sporadic set here, reproducing R226's 1848/1848), but the round's load-bearing move is to
+**refuse to merge the two halves of that emptiness**: the deformation column is a **theorem about the space
+of invariants** — R126's *"not 'none has been found' but NONE CAN EXIST"*, since the ε-family measurably
+connects sporadic-rich to sporadic-free cells so protection *is* blindness — while the twist and rendering
+columns are **measured facts about the indicator itself**, and a claim that no invariant sees X is simply
+not the same claim as that X is not invariant. So *what the invariances see and what the prize asks about
+are disjoint*, banked with both grades visible and the counting law loud (an invariant that **did** see the
+sporadics would be route-shaped, which is why R126 asked; this round mints no route and is zero bits) —
+and the matrix's sharpest entry is one the brief never pre-registered: **the shells τ are twist-invariant
+while the band is not**, because a unit preserves a row's exact order but moves the window, which
+retro-explains in one sentence why R226's accidental-zero *count* moves under a twist while its *mechanism*
+does not.
+
+---

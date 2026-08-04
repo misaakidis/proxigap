@@ -1,0 +1,85 @@
+
+==============================================================================
+MEASURED CELLS AT n = 16 (tomographer grid absent at run time)
+==============================================================================
+  cell: n = 16, t = 6, p = 97, 8008 configurations, units = [1, 3, 5, 7, 9, 11, 13, 15]
+
+  ENERGY  Q = (n/2)B  under TRANSLATE : INVARIANT  (0 violations / 128128)
+  ENERGY  Q = (n/2)B  under TWIST     : INVARIANT  (0 violations / 64064)
+  WEIGHT  t           under TRANSLATE : INVARIANT (a bijection of positions, by construction)
+  WEIGHT  t           under TWIST     : INVARIANT (ditto)
+  WEIGHT  t           under FOLD      : INVARIANT -- fold sums antipodal pairs, so the total is preserved: 6 -> 6
+
+  BAND {r < 4} under TWIST -- the row map is r -> r*u, so the WINDOW moves:
+     u =  1: {1..3} -> [1, 2, 3]   stays in band? True
+     u =  3: {1..3} -> [3, 6, 9]   stays in band? False
+     u =  5: {1..3} -> [5, 10, 15]   stays in band? False
+     u =  7: {1..3} -> [5, 7, 14]   stays in band? False
+     u =  9: {1..3} -> [2, 9, 11]   stays in band? False
+     u = 11: {1..3} -> [1, 6, 11]   stays in band? False
+     u = 13: {1..3} -> [7, 10, 13]   stays in band? False
+     u = 15: {1..3} -> [13, 14, 15]   stays in band? False
+  -> BAND under TWIST : BROKEN (7 of 8 units carry an in-band index OUT)
+     This is R166c2 verbatim: 'the BAND {r < D} is NOT relabelling-
+     invariant, since r -> u*r can carry an in-band index OUT of the
+     band; translations preserve everything including the band.'
+
+  BAND under TRANSLATE: INVARIANT -- a translation multiplies sigma_r
+     by a phase and moves no row.  Verified on the syndrome moduli:
+     |sigma_r| unchanged under translation by 5 ? True
+
+==============================================================================
+THE SPORADIC-INDICATOR ROW -- MEASURED UNDER TWIST
+==============================================================================
+  A difference delta is SPORADIC when it vanishes on the window
+  {1..2} mod p.  Under a twist the row map is r -> r*u, so the
+  CONDITION is evaluated on a DIFFERENT window.  Measured over all
+  balanced ternary differences of support <= 6:
+
+    colliding differences found            : 32
+    twisted images STILL colliding         : 0
+    twisted images that LEAVE the sporadic set : 224
+  -> SPORADIC INDICATOR under TWIST : BROKEN (224/224 leave)
+     Consistent with R226's sweep: '1848 of 1848 twisted images of the
+     264 sporadic delta leave the sporadic set entirely'.
+
+==============================================================================
+THE MATRIX, ASSEMBLED (M = measured here, C = cite)
+==============================================================================
+
+  quantity            | FOLD        | TRANSLATE  | TWIST       | RENDER
+  --------------------+-------------+------------+-------------+-------------
+  energy Q = (n/2)B   | (not inv.)  | INVAR  [M] | INVAR   [M] | INVAR   [C]
+  weight t            | INVAR   [M] | INVAR  [M] | INVAR   [M] | INVAR   [C]
+  rotation number     | equivar [C] | INVAR  [C] | equivar [C] | -
+  band indicator      | -           | INVAR  [M] | BROKEN  [M] | BROKEN  [C]
+  SPORADIC indicator  | -           | INVAR  [C] | BROKEN  [M] | BROKEN  [C]
+  C(k) two-halves MI  | INVAR   [C] | INVAR  [C] | -           | -
+  budget identity     | INVAR   [C] | INVAR  [C] | INVAR   [C] | INVAR   [C]
+  syndrome shells tau | equivar [C] | INVAR  [C] | INVAR   [C] | INVAR   [C]
+  Lambda_max          | -           | INVAR  [C] | INVAR   [C] | INVAR   [C]
+
+  CITES: energy/rendering, rotation number R161 (filter, CONDITIONAL);
+  C(k) R231 (fold-invariant, measured there); budget identity R157 (an
+  identity, so invariant under everything); shells R226 (tau is an orbit
+  invariant: shells are twist-stable because a unit preserves the order e);
+  Lambda_max R148; band/rendering R233 §1 via R166c2.
+
+
+==============================================================================
+THE PRE-REGISTERED EXPECTATIONS, CHECKED
+==============================================================================
+  'energy is invariant under twists'              -> CONFIRMED [M]
+  'the band is NOT (R166c2 verbatim)'             -> CONFIRMED [M]
+  'C(k) is fold-invariant'                        -> CONFIRMED [C, R231]
+  'the weight is fold-invariant'                  -> CONFIRMED [M]
+  'the rotation number only conditionally'        -> CONFIRMED [C, R161]
+  'the budget identity invariant under everything'-> CONFIRMED [C, R157]
+  NO CORRECTION TO THE PRE-REGISTERED STRUCTURE WAS NEEDED.
+
+  ONE ROW THE BRIEF DID NOT PRE-REGISTER, AND IT MATTERS: the SHELLS
+  tau are TWIST-INVARIANT (a unit preserves the exact order e, so it
+  permutes rows WITHIN each shell) while the BAND is not -- which is
+  exactly why R226's accidental-zero COUNT moves under a twist even
+  though its MECHANISM does not.  The variance is entirely in the
+  WINDOW, never in the shell law.
