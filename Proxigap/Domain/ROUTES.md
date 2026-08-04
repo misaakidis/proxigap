@@ -39563,3 +39563,134 @@ rewritten.*
 ```
 
 ---
+
+## R188 (quantized relevance vs anomalous scaling; the mathematics of the configuration) — **`n_s` is unplaced but NOT routable, and the difference is the round**: routing an observed exponent presupposes commensurability, and R165a already banks that *"THE MAPPING IS MISSING"* — the crystal's coarse modes are tree/Haar scales on a 2-adic tower, so "flat vs tilted" compares two indexings with no morphism between them. The item earns a **general law instead of a registry row**: no observed exponent may be routed until a rendering map exists for the quantity it is an exponent of. And §2's Newton exchange banks as the sharpest possible form of the family-B discipline — **partition equality at all three cells**, valid at *every* admissible cell because `n | p−1` forces `p > n > q` (2026-08-04)
+
+*Adjudicates `notes/quantized_relevance_configuration_math.md`. Verification in
+`experiments/r188_relevance_configuration_math.py`, transcript
+`experiments/r188_relevance_configuration_math_out.txt`; **9 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: R165a's missing-map fence is load-bearing and travels; R116's "EARNED VOCABULARY …
+MUST NOT BE CITED AS A RESULT" covers every RG-flavored phrase; the rational-exponent rhyme is
+frontier-flagged and priced at zero; the Newton exchange is an isomorphism of DESCRIPTIONS and mints
+nothing; no route claims; nothing feeds BIT-GAIN.*** A CONSOLIDATION round — the deliverable is edges
+and stitches.
+
+### R188.0 Verdicts
+
+```text
+   ITEM a  THE ABSENCE CHECK CONFIRMS THE BRIEF'S PREMISE AND THE PRECONDITION TEST REVERSES ITS
+   [CORR]   CONCLUSION.  SEARCHED ACROSS ALL SURFACES -- ledger statements, ROUTES, the Domain files --
+   [MAND]   for n_s, "spectral index", "spectral tilt", "scalar tilt" and 0.965: ZERO hits in the
+            ledger, ZERO in ROUTES (the only numeric near-matches being an unrelated census ratio 0.964
+            and a Johnson fraction 0.960 x J), ZERO in the Domain files.  SO n_s IS GENUINELY UNPLACED.
+            BUT "UNPLACED" DOES NOT MEAN "ROUTABLE".  Routing an observed exponent to LAYER CONTENT or
+            to a REGISTRY LIABILITY presupposes that the crystal's spectrum and the observed spectrum
+            ARE THE SAME OBJECT MEASURED TWO WAYS, and R165a is banked and says they are not: "BUT THE
+            MAPPING IS MISSING, the crystal's coarse modes being TREE/HAAR SCALES on a 2-adic tower",
+            with the fence that the contact "CANNOT falsify or confirm the crystal-universe reading
+            until the tree/Haar-to-spherical-harmonic map is exhibited"
+   ITEM a2 SO THE VERDICT IS ABSENT-WITH-REASON AT THE PRECONDITION, NOT A NEW REGISTRY ROW.  The
+   [KILL]   crystal's spectrum is graded by v_2 SHELLS -- tree/Haar scales on a 2-adic tower.  n_s is
+   [PREC]   defined on the primordial power spectrum P(k) ~ k^{n_s - 1}, indexed by wavenumber and
+            rendered through spherical harmonics.  WITHOUT THE MISSING MAP, "the crystal's spectrum is
+            flat and the observed one is tilted" IS NOT A COMPARISON OF ONE OBJECT -- IT IS TWO NUMBERS
+            FROM TWO INDEXINGS WITH NO MORPHISM BETWEEN THEM.  A TILT CANNOT BE A MISMATCH WITH
+            SOMETHING IT WAS NEVER COMMENSURABLE WITH.  THIS IS R181d's TYPE ERROR IN THE OBSERVATIONAL
+            REGISTER, the fourth instance in the sequence: the observable cannot take the crystal's
+            spectrum as an argument without a map nobody has
+   ITEM a3 AND THE ITEM EARNS A GENERAL LAW INSTEAD OF THE ROW IT PROPOSED, WHICH IS WORTH MORE: NO
+   [PLACE]  OBSERVED EXPONENT MAY BE ROUTED -- TO THE LAYER, TO A LIABILITY, OR TO ANYTHING -- UNTIL A
+   [MAND]   RENDERING MAP EXISTS FOR THE QUANTITY IT IS AN EXPONENT OF.  Routing is not a cheap
+            operation; it presupposes commensurability, and the corpus's habit of routing debts to the
+            unopened layer has been trading on that presupposition without stating it.  R165a
+            established the point for the low-multipole deficit and it generalizes verbatim
+   ITEM b  THE OTHER TWO ROUTINGS: ONE STANDS AS A CITE, ONE NEEDS LAST ROUND'S CORRECTION.
+   [CORR]   TURBULENCE INTERMITTENCY -- R175 typed the anomalous corrections to K41 as LAYER CONTENT
+            and there is nothing to mint; CITED, NOT RE-DERIVED.  CRITICAL EXPONENTS -- the verdict
+            stands but the brief's REASON is the sentence R187 corrected one round ago.  The brief
+            writes "Wilson-Fisher-shaped flow needs couplings; beta = 0 in the free object"; R168c
+            refuses "at the precondition, not at the computation", and A FUNCTION WITH NO ARGUMENTS IS
+            NOT THE ZERO FUNCTION.  THE CORRECTED REASON: there is NO beta function because there are
+            NO couplings, so the derivation is refused at its precondition and never reaches a
+            computation.  Same verdict; the reason may not be quoted in the brief's form
+   ITEM b2 AND THE FRAMING WORD INHERITS R187's OTHER CORRECTION.  "Quantized relevance" is RG
+   [MAND]   vocabulary, so R116's fence travels: the naming is EARNED VOCABULARY, it adds nothing to
+            the banked fold filtration, and IT MAY NOT BE CITED AS A RESULT.  THE CONTENT IS THE
+            INTEGER SHELL GRADING, which is banked independently of any RG word; the RG dressing is
+            optional and carries no weight.  This is the brief's own conditional-chain clause honoured
+            in the direction it did not anticipate -- R187 did not fall back, but it did correct
+   ITEM c  THE RATIONAL-EXPONENT RHYME: FRONTIER-FLAGGED AND PRICED AT ZERO.  "Where physics is exactly
+   [LENS]   solvable the exponents go rational" [OK, unscanned] rhymes with "quantization is the
+            signature of exactness".  PRICED HONESTLY AND THE PRICE IS THE ITEM: it is a rhyme between
+            two statements and not a derivation -- nothing in the crystal predicts 2D Ising's eta and
+            nothing about 2D Ising bears on the crystal; the useful direction ("exact => rational") is
+            exactly the one the crystal supplies only an INSTANCE of rather than an ARGUMENT for; and
+            by item (a) it inherits the same precondition problem the moment it is pointed at any
+            OBSERVED exponent.  R167d's rule applies -- consistency is priced as consistency.  NOT
+            CITABLE AS SUPPORT FOR ANYTHING
+   ITEM d  THE FALSIFIABLE SHAPE IS SOUND, IS A STITCH, AND IS THEN SCOPED SHARPLY BY ITEM (a).  "No
+   [PREC]   anomalous dimension wherever the free crystal governs directly" joins the existing register
+   [MAND]   (w = -1, Omega_k = 0, the low-ell STEP) as a stitch rather than a mint.  BUT ITS ANTECEDENT
+            REQUIRES A PART "MAPPED TO THE FREE OBJECT", AND MAPPING IS PRECISELY WHAT R165a BANKS AS
+            MISSING ON THE SPECTRAL SIDE.  SO THE SHAPE CAN ONLY FIRE WHERE A RENDERING MAP ALREADY
+            EXISTS, AND TODAY THAT SET IS EMPTY THERE.  Recorded as a CONDITIONAL falsifier with its
+            condition named -- more honest than adding it to the register as though it could fire
+            tomorrow
+   ITEM e  THE NEWTON EXCHANGE: THE MOD-p CLAIM IS NOT A PARAMETER CAVEAT AT ALL, AND THAT IS BETTER
+   [EXACT]  THAN THE BRIEF'S VERSION.  Newton recovers e_1..e_k from p_1..p_k by dividing by the
+            integers 1..k, so validity mod p needs p > q.  CHECKED at census (16,6) and (32,8), at the
+            record family and at the PRIZE (q = 4096 against p ~ 2^256).  AND THE GENERAL ARGUMENT
+            SUPERSEDES THE TABLE: ADMISSIBILITY FORCES IT -- n | p-1 gives p > n, and the band always
+            has q < n, so p > n > q AT EVERY ADMISSIBLE CELL WITHOUT EXCEPTION.  THE EXCHANGE IS VALID
+            EVERYWHERE THE CRYSTAL IS DEFINED
+   ITEM e2 AND IT IS VERIFIED AS A PARTITION EQUALITY RATHER THAN ASSERTED, following R179's standard:
+   [EXACT]  do equal first-q POWER SUMS and equal first-q ELEMENTARY SYMMETRIC functions induce the
+            SAME partition of configurations?  COMPUTED at (16,4,3,97), (16,5,3,97) and (16,4,4,17):
+            1817 = 1817, 4336 = 4336, 1820 = 1820 classes, PARTITIONS EQUAL at all three.  SO THE
+            SPECTRUM-SIDE DESCRIPTION (power sums; family B lives here) AND THE SUBSET-SIDE DESCRIPTION
+            (e_j; the sporadic VARIETY literally is e_j-conditions) ARE THE SAME PARTITION, AND THE
+            EXCHANGE IS AN ISOMORPHISM OF DESCRIPTIONS RATHER THAN NEW CONTENT.  THIS IS THE SHARPEST
+            AVAILABLE FORM OF THE FAMILY-B DISCIPLINE, because it says A SIDE-SWITCH CANNOT BE A ROUTE
+            AS A THEOREM RATHER THAN AS A POLICY.  ZERO BITS
+   ITEM e3 THE FOUR HOMES, CITED TO THEIR ROWS RATHER THAN RE-DERIVED, WHICH IS WHAT A CONSOLIDATION
+   [SUM]    ROUND OWES: SYMMETRIC FUNCTIONS (the exchange above); THE JOHNSON SCHEME (the configuration
+            space is J(n,t), the corpus's packing bound is the constant-weight Johnson bound with the
+            Delsarte LP above it, and JOHNSON.THREE.CONSTRAINTS banks what any Johnson-cracking method
+            must be -- "ARITHMETIC not metric ... NOT a bounded moment ... NOT the Delsarte LP as used,
+            which is circular"); THE VARIETY (the sporadic locus as e_j-conditions, whose
+            dimension/irreducibility are the Lang-Weil inputs -- REGISTERED TARGETS and not results,
+            per R187 item (d)); THE DIVISOR READING (a configuration as an effective degree-t divisor
+            on P^1) -- LENS ONLY, flagged, nothing gated
+   FENCE   VERBATIM.  R165a's MISSING-MAP FENCE IS LOAD-BEARING AND TRAVELS WITH EVERY SPECTRAL
+   [MAND]   SENTENCE: the acoustic peaks are REFUSED not deferred, no observational-data claim is made
+            anywhere here, and n_s is NOT registered, NOT routed and NOT a liability -- it is
+            absent-with-reason at the precondition.  NO OBSERVED EXPONENT MAY BE ROUTED WITHOUT A
+            RENDERING MAP, and that law binds this corpus's own habit of routing debts to the layer.
+            R116's FENCE COVERS EVERY RG-FLAVORED PHRASE including "quantized relevance"; the content
+            is the integer shell grading and the RG dressing carries no weight.  THERE IS NO BETA
+            FUNCTION, NOT A ZERO ONE (R187).  THE RATIONAL-EXPONENT RHYME IS FRONTIER-FLAGGED, PRICED
+            AT ZERO AND NOT CITABLE AS SUPPORT.  THE FALSIFIABLE SHAPE IS CONDITIONAL ON A MAP THAT
+            DOES NOT EXIST.  THE NEWTON EXCHANGE MINTS NOTHING -- it is an isomorphism of descriptions
+            and its whole content is that changing sides buys nothing.  Dictionary throughout; A0
+            untouched.  THE COUNTING LAW: a refused routing, a corrected reason and an isomorphism of
+            descriptions supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief ordered a consult-backwards on `n_s` and it confirmed the
+premise while reversing the conclusion: `n_s` really is unplaced — zero hits across the ledger, ROUTES and
+the Domain files — but **unplaced is not routable**, because routing an observed exponent to the layer or
+to a liability presupposes that the crystal's spectrum and the observed one are the same object measured
+two ways, and R165a already banks that *"THE MAPPING IS MISSING"*, the crystal's coarse modes being
+tree/Haar scales on a 2-adic tower rather than spherical-harmonic multipoles. So `n_s` is
+**absent-with-reason at the precondition** rather than a new registry row — R181d's type error in the
+observational register, the fourth instance — and the item earns a general law worth more than the row it
+proposed: **no observed exponent may be routed until a rendering map exists for the quantity it is an
+exponent of**, which binds the corpus's own habit of routing debts to the unopened layer. On the
+mathematics side the consolidation banks cleanly and one caveat dissolves: the Newton exchange's mod-`p`
+validity is not a parameter-range condition at all, since admissibility `n | p−1` forces `p > n > q` at
+*every* cell the crystal is defined on, and the exchange itself is verified as a **partition equality**
+(1817 = 1817, 4336 = 4336, 1820 = 1820) — which makes "a side-switch cannot be a route" a theorem rather
+than a policy, the sharpest available form of the family-B discipline.
+
+---
