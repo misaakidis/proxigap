@@ -43400,3 +43400,105 @@ momentum-indexed coordinates is necessary for a kinetic energy and is not suffic
 makes it kinetic, and ours is absent.**
 
 ---
+
+## R221 (what is the twist; and the four-concept status) — **the twist is exact in three lines and "the gauge is the twist" fires BOTH R214 tests**: the self-duality identifications form a torsor under `(ℤ/n)*` (verified exactly, defect 0.000e+00), so the twist **is** the unit-group relabelling freedom — but that is one of the corpus's **three** gauges, it is **not** the connection gauge or the superposition gauge, and where it *is* true it is an **identity of two descriptions rather than a cause**; the completing contrast survives intact and is the better sentence — **gauge freedom without gauge fields** (2026-08-04)
+
+*Adjudicates `notes/twist_gauge_synthesis.md`. Verification in `experiments/r221_twist.py`, transcript
+`experiments/r221_twist_out.txt`. **R220's flag arrives resolved NEGATIVE and the matter item is written
+without it. Counting law; BIT-GAIN 0.***
+
+### R221.0 Verdicts
+
+```text
+   ITEM a  THE TWIST IS EXACT AND CHEAP, IN THE THREE LINES THE BRIEF PROMISED.  The pairing is
+   [EXACT]  <x,y> = zeta^{xy}; choosing zeta^u for a UNIT u gives zeta^{uxy} = <x, uy>, THE SAME
+            PAIRING PRECOMPOSED WITH THE DILATION y -> uy; so the self-duality identifications form a
+            TORSOR UNDER (Z/n)^*.  Verified at n = 16: max |zeta^{uxy} - zeta^{x(uy)}| over all u, x, y
+            is 0.000e+00 EXACTLY, and the 8 units act freely and transitively on the 8 primitive roots.
+            THE TWIST IS A UNIT AND CHANGING IT IS A DILATION
+   ITEM a2 BUT "THE GAUGE IS THE TWIST" COLLECTS AT LEAST THREE DIFFERENT GAUGES, AND THE TWIST IS ONLY
+   [CORR]   ONE OF THEM.  GAUGE 1, THE CONNECTION GAUGE (R146/R156): edge variables, transport,
+   [MAND]   holonomy, with CYCLE RANK 0 so "NO FACE FOR A FIELD STRENGTH" and gauge-invariant content A
+            SINGLE POINT.  ITS GROUP ACTS ON EDGE VARIABLES; THE TWIST ACTS ON AN IDENTIFICATION OF A
+            GROUP WITH ITS DUAL -- different objects, different groups, no map offered.  GAUGE 3,
+            SUPERPOSITION-IS-GAUGE (R142): an ambiguity over WHICH DESCRIPTION of a state is used, not
+            over which isomorphism to the dual is chosen.  NEITHER IS THE TWIST
+   ITEM a3 AND WHERE THE CLAIM IS TRUE IT IS A RESTATEMENT, WHICH IS THE ROUND'S FINDING.  GAUGE 2, THE
+   [CORR]   RELABELLING/UNIT GAUGE -- the AGL H-part and R177's odd-sector torsor under (Z/2^v)^* -- IS
+   [MAND]   the twist: the same group (Z/n)^* acting the same way, by dilation.  SO ON ITS ONE TRUE
+            REFERENT "THE GAUGE IS THE TWIST" IS AN IDENTITY OF TWO DESCRIPTIONS, NOT A CAUSE
+            ASSIGNMENT.  A CAUSE MUST EXPLAIN SOMETHING THE EXPLANANDUM DID NOT ALREADY CONTAIN, and
+            renaming a dilation "a re-twist" does not
+   ITEM a4 SO BOTH R214 TESTS FIRE, AS AT R216, AND THE SOUGHT UPGRADE IS NOT DELIVERED.  RESTATEMENT
+   [MAND]   FAILS where the claim is true (gauge 2); SCOPE FAILS where it is broad (gauges 1 and 3 are
+            not the twist, so the unrestricted sentence is false of two of its three intended
+            referents).  THE BRIEF HOPED THIS WOULD BE THE CAUSE-ASSIGNMENT R216 SOUGHT FOR MOD-8 AND
+            COULD NOT DELIVER; IT IS NOT, AND FOR A DIFFERENT REASON -- R216's bridge was UNSOURCED,
+            while here the bridge is exact and the trouble is that it connects a thing to itself.  THE
+            PERMITTED FORM IS NARROW AND TRUE: THE TWIST IS THE UNIT-GROUP RELABELLING FREEDOM, ONE OF
+            THE CORPUS'S THREE GAUGES AND NOT THE OTHER TWO
+   ITEM a5 THE COMPLETING CONTRAST SURVIVES INTACT AND IS THE BETTER SENTENCE: GAUGE FREEDOM WITHOUT
+   [THM]    GAUGE FIELDS.  R156 -- cycle rank 0, no face for a field strength, invariant content a
+   [MAND]   SINGLE POINT.  R146 -- Wilson LINES only, all at the moduli identity, a character
+            evaluation NOT a Wilson loop.  THE FREEDOM IS REAL AND THERE IS NOTHING FOR IT TO PROPAGATE
+            ON.  BOTH R214 TESTS PASS: it is NOT a restatement, since it JOINS two banked rows into a
+            statement neither makes alone, and its SCOPE is exactly the gauge sector.  BANKED
+   ITEM b  THE FOUR-CONCEPT STATUS, ASSEMBLED FROM BANKED VERDICTS AND DECLARED A CONSOLIDATION
+   [NAME]   THROUGHOUT
+   [MAND]
+   ITEM b1 MATTER -- AND THE GATED FLAG IS DEAD, WHICH MUST BE SAID FIRST.  R220 REFUSED the kinetic
+   [MAND]   role assignment: H's band weight is FLAT and the unrestricted flat sum is CONSTANT at n*t
+            by Parseval, so H is a LOCALIZATION MEASURE and not a kinetic-shaped quantity.  THEREFORE
+            "MASS = THE SPECTRAL ENERGY OF LOCALIZATION = E = m AT THE QUANTITY LEVEL" IS NOT WRITTEN;
+            THE FLAG DIES WITH THE ROLE ASSIGNMENT and R206's E = m verdict stands as banked -- two
+            ledgers, identity unproven, units statement only.  WHAT MATTER IS, ASSEMBLED: the WEIGHT
+            (the remnant), the MASS ROW ("mass is the energetic price of localization"), the
+            PERSISTENCE GRADING (R206's layer-l content persists exactly l steps), and the
+            DISASSEMBLED FERMION STRUCTURE (R123; R197/R198 -- no antisymmetric sector, hard-core is
+            not Pauli)
+   ITEM b2 DARK ENERGY -- TWO-ROW FORM, NO NUMBERS.  ROW ONE: the arrow's constant rate rendered, with
+   [MAND]   w = -1 and zero drift as the REGISTERED SHAPE and dark dominance as its consequence.  ROW
+            TWO: no value is computed, H_0 remains refused as a units convention (R165b), and the
+            registered shape is a SHAPE -- "a shape is not an agreement".  NOTHING HERE IS AN
+            OBSERVATIONAL CLAIM
+   ITEM b3 FIELDS -- NO CRYSTAL SEAT FOR THE CONTINUUM FIELD CONCEPT, and the reason is two banked
+   [MAND]   absences: R50's NO QUANTA and R156's NO CONNECTION.  THE NATIVES ARE CONFIGURATIONS,
+            SYNDROMES AND THE PAIRING, and field-like imports LAND ON PARTS under the routing law
+            rather than on "the crystal".  There is no field to quantize, which is R156's stronger form
+            ("there is nothing for it to propagate on") reached from the other side
+   ITEM b4 GAUGE -- ANSWERED BY (a) IN ITS NARROW FORM ONLY: the twist is the unit-group relabelling
+   [MAND]   freedom.  R146 AND R156 REMAIN THE STANDING FENCES EITHER WAY, and the connection gauge's
+            invariant content remains A SINGLE POINT
+   FENCE   VERBATIM.  "THE GAUGE IS THE TWIST" IS FORBIDDEN UNRESTRICTED: the permitted form is THE
+   [MAND]   TWIST IS THE UNIT-GROUP RELABELLING FREEDOM, which is ONE of the corpus's three gauges.  THE
+            THREE GAUGES STAY TYPED APART -- the CONNECTION gauge (R146/R156, edge variables, cycle
+            rank 0, invariant content a single point), the RELABELLING/UNIT gauge (AGL H-part, R177's
+            torsor), and SUPERPOSITION-AS-GAUGE (R142, descriptions) -- and no round may substitute one
+            for another or claim a cause where there is an identity.  R146's WILSON-LINES-NOT-LOOPS
+            CORRECTION TRAVELS: a character evaluation is NOT a Wilson loop, and the banked characters
+            sit at the moduli IDENTITY.  THE R220 FLAG IS DEAD: no round may write "mass = the spectral
+            energy of localization" or read E = m at the quantity level; R206's verdict stands.  THE
+            DARK-ENERGY ROW IS TWO-ROW WITH NO NUMBERS and H_0 remains refused as a units convention.
+            FIELDS HAVE NO SEAT and imports route to PARTS.  THE FOUR-CONCEPT STATUS IS A
+            CONSOLIDATION, declared as one, adding no verdict its sources do not carry.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: an exact torsor arithmetic, a refused cause
+            assignment and a four-slot consolidation supply no constraint, bound or computation on
+            harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The twist is exactly what the brief said and the arithmetic is
+three lines with a zero defect: the self-duality identifications form a **torsor under `(ℤ/n)*`**, so the
+twist **is** a unit and changing it **is** a dilation. But the sought cause-assignment does not arrive,
+and it fails on **both** R214 tests at once: *"the gauge is the twist"* **over-collects**, since the
+connection gauge (edge variables, cycle rank 0) and the superposition gauge (descriptions) are **not**
+the twist and no map is offered — while on the one referent where it *is* true, the relabelling gauge,
+the twist and the gauge are **the same group acting the same way**, so the sentence is an identity of two
+descriptions rather than an explanation. Worth contrasting with R216: there the bridge was **unsourced**,
+here the bridge is **exact and connects a thing to itself** — two different ways a cause-assignment can
+fail. What survives is better than what was sought: **gauge freedom without gauge fields** — R156's cycle
+rank 0 leaving no face for a field strength and R146's Wilson lines all at the moduli identity — which
+passes both tests, since it joins two banked rows into a statement neither makes alone and its scope is
+exactly the gauge sector.
+
+---
