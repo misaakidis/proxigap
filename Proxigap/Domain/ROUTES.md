@@ -39055,3 +39055,173 @@ the round's own method lesson is that my first draft of the minisketch item asse
 on three cells that all happened to agree — measure before wording, especially when the sign is known.
 
 ---
+
+## R185 (how the instrument arsenal informs cryptography; "sporadics come from the configuration, therefore not safe") — **the Prony threshold is `t`, not `2t`, and the factor 2 is exactly the amplitudes**: a configuration is a *set*, so its amplitudes are known and only its `t` locations are unknown. `q ≥ t` is **sufficient** for injectivity — and the converse is **false**, which corrects my own R182 wording: injectivity already holds at `q = 4` for `t = 5, 6, 7`, so the gap between the proved threshold and the actual onset is where sporadics live. The walls **bind the prover, not the attacker** — no invention may cite a wall as hardness. And the user's claim inverts: **"from the configuration" is right, "therefore not safe" is backwards** — if harith holds the hash is collision-free *by emptiness*, which is stronger than any hardness assumption, though it is conditional, zero-bit, and false at census cells where sporadics are enumerable (2026-08-04)
+
+*Adjudicates `notes/physics_informs_crypto.md`. Verification in `experiments/r185_physics_informs_crypto.py`,
+transcript in `experiments/r185_physics_informs_crypto_out.txt`; **10 cites checked mechanically, ALL
+PRESENT**. **Fences verbatim: no unconditional security claim anywhere; harith is UNPROVEN and
+safety-by-emptiness is conditional; the counting law is explicit — reading harith as a security statement
+does not make harith more likely; the quantum tension is RECORDED, not resolved; nothing feeds BIT-GAIN.***
+
+### R185.0 Verdicts
+
+```text
+   ITEM a  THE PRONY BOUNDARY: THE BRIEF'S CONSTANT IS WRONG AND THE CORRECTION IS THREE LINES.  Let
+   [CORR]   A != B be weight-t configurations with syn(A) = syn(B).  Put A' = A\B, B' = B\A: disjoint,
+   [EXACT]  equal size m >= 1, and the common part cancels because the syndrome is linear on
+            indicators, so p_r(A') = p_r(B') for r = 1..q.  NEWTON'S IDENTITIES: if m <= q then equal
+            power sums force equal e_1..e_m, hence the same locator polynomial, hence A' = B' --
+            contradicting disjointness.  SO A COLLISION REQUIRES m >= q+1, AND SINCE m <= t IT REQUIRES
+            t >= q+1.  THEREFORE q >= t IS SUFFICIENT FOR INJECTIVITY ON WEIGHT-t CONFIGURATIONS.  THE
+            BRIEF SAYS 2t.  THE CLASSICAL PRONY/BEN-OR-TIWARI STATEMENT SOLVES FOR t UNKNOWN AMPLITUDES
+            *AND* t UNKNOWN LOCATIONS -- 2t unknowns -- WHEREAS A CONFIGURATION IS A SET WHOSE
+            AMPLITUDES ARE ALL 1 AND KNOWN.  THE FACTOR 2 IS EXACTLY THE AMPLITUDES.  The brief did not
+            misread the literature; it applied the general theorem to a special case where a better
+            constant holds.  (Newton needs char > m: at the prize p ~ 2^256 against t = 520192)
+   ITEM a2 AND THE CONVERSE IS FALSE, WHICH CORRECTS MY OWN R182 WORDING -- THE ROUND'S FIRST
+   [CORR]   SELF-CORRECTION.  R182 banked "THE EDGE IS q = t" on cells with t = 4 and t = 5.  THAT
+   [MAND]   OVER-READ THE TABLE.  Newton gives a NECESSARY condition for a collision, not a sufficient
+            one, so q < t does NOT imply a collision exists.  MEASURED: at (16,5,97), (16,6,97) and
+            (16,7,97) the ONSET of injectivity is q = 4 in all three -- STRICTLY BELOW q = t.  SO THE
+            ONSET IS <= t AND IS CELL-DEPENDENT, AND THE GAP BETWEEN THE PROVED SUFFICIENT THRESHOLD
+            AND THE ACTUAL ONSET IS EXACTLY WHERE SPORADICS LIVE.  Locating that onset IS the prize
+            question in miniature.  "The sporadic sector is the sub-threshold regime" is therefore A
+            CONTAINMENT AND NOT AN IDENTIFICATION
+   ITEM a3 THE NEWTON BOUND IS TIGHT IN CHARACTERISTIC p AND NOT TIGHT OVER Z.  The derivation predicts
+   [MEAS]   the smallest colliding symmetric difference to be exactly 2(q+1), and in char p it is
+            ACHIEVED at every q below the onset -- 4, 6, 8 at q = 1, 2, 3, at all of (16,5,97),
+            (16,6,97), (16,7,97).  OVER Z IT IS NOT ACHIEVED: char-0's smallest is 4, 8, 8 at the same
+            q, because PTE.TWOPOWER.RIGIDITY forces char-0 moves to be swaps of unions of FULL BLOCKS,
+            a strictly stronger constraint than Newton's.  SO "THE NEWTON BOUND IS TIGHT" IS ITSELF A
+            CHARACTERISTIC-p STATEMENT AND IS ONE MORE FACE OF W_p STRICTLY CONTAINING W
+   ITEM a4 THE CELL TABLE, WITH BOTH CONSTANTS SHOWN SO THE CORRECTION'S EFFECT IS VISIBLE.  census
+   [SUM]    (16,6): q=4, q/t = 0.667.  census (16,8): q=4, 0.500.  census (32,8): q=4, 0.500.  record
+            family (8192,4096): q=4095, 0.9998.  PRIZE (2^20, 520192): q=4096, q/t = 1/127 EXACTLY.
+            EVERY CELL HAS q < t, HENCE A FORTIORI q < 2t, SO THE CORRECTION MOVES NO CELL ACROSS THE
+            BOUNDARY AND THE BRIEF'S QUALITATIVE CONCLUSION SURVIVES ITS QUANTITATIVE ERROR.  What the
+            correction changes is the size of the region the conjecture governs: the classical theorem
+            takes over at q = t, so THE SUB-THRESHOLD REGION IS HALF AS WIDE AS THE BRIEF STATES
+   ITEM a5 ONE PLACEMENT FALLS OUT OF THE TABLE: THE RECORD FAMILY SITS AT q = t - 1 EXACTLY (4095 =
+   [STITCH] 4096 - 1).  Newton then forces any collision at those parameters to have m >= q+1 = t and
+            m <= t, hence m = t EXACTLY: THE ONLY POSSIBLE COLLISIONS THERE ARE FULLY DISJOINT PAIRS,
+            and the family sits at the LAST parameter value at which a collision can exist at all.
+            That is the extremality PTE.TWOPOWER.RIGIDITY records from the algebraic side ("at q = 4095,
+            E = 4096 = q+1: the record family sits at the unique q in its E-block where the PTE floor
+            is tight and met by the crystal"), reached here from the decoding side.  TWO ROUTES TO ONE
+            EXTREMALITY, AND THE AGREEMENT IS A CONSISTENCY CHECK, NOT A RESULT
+   ITEM b  THE SIX INFORMANTS, EACH TYPED.  (1) HAMILTONIANS -> A HEURISTIC, EXPLICITLY LABELLED.  H is
+   [PLACE]  diagonal (R119/R124), so "checking = measuring energy" RESTATES diagonality and adds
+            nothing; the attack-side half (R85: the second-moment route is circular, harith IS
+            condensation, so an annealer faces that landscape) is a landscape barrier against one
+            algorithm family, NOT a hardness result, and "security from condensation" is priced as the
+            heuristic the brief already called it.  (2) HARMONICS -> item (a), corrected.  (3)
+            CRYSTALLOGRAPHY -> A DESIGN CONSTRAINT, with a banked kill attached: R99 banks "SAYRE
+            REMOVES NO 0/1 POINT [EXACT]" and that the equivariant certificate space EXCEEDS BRUTE
+            FORCE, so direct methods supply VOCABULARY for what is leaked, not an attack.  (4)
+            SPECTROGRAPHY -> A DESIGN CONSTRAINT, and the sharpest: a spectral leak reveals SHELL
+            OCCUPANCY, and the shells are a significance ordering, so a side channel leaks the most
+            significant content FIRST.  (5) QUANTUM -> A REGISTRY CROSS-REFERENCE: the QFT over Z/2^v
+            is the radix-2 structure the fold tower already is [OK], so the crystal's own transform is
+            the weapon against the INTERIOR's secrets while the cusp never had a secret to lose --
+            which is R182's 2-smoothness law from the other side.  THE TENSION IS RECORDED AND NOT
+            RESOLVED: the misfit registry carries scalable QC as a soft future switch, i.e. the model
+            soft-DOUBTS what deployed post-quantum threat models ASSUME; both postures stand
+   ITEM c  THE WALLS' DIRECTION -- THE LOAD-BEARING SENTENCE OF THE WHOLE INVENTION SEQUENCE, AND IT
+   [KILL]   BANKS.  Checked against the three walls' own text: R111 bounds what a SYMMETRY COMPRESSION
+   [MAND]   can buy; R124 bounds a SECOND-MOMENT/FPRAS ROUTE (with the inversion that proving it works
+            would DISPROVE harith); R126 bounds an INDEX-VS-TOTAL diagnostic.  ALL THREE BOUND WHAT AN
+            ANALYSIS OR A PROOF CAN ESTABLISH.  NONE SAYS ANYTHING ABOUT THE COST OF FINDING OR
+            SAMPLING A COLLISION.  THE WALLS BIND THE PROVER, NOT THE ATTACKER.  Mandatory in every
+            security sentence the invention sequence produces, and the reason NO invention may cite a
+            wall as evidence of hardness
+   ITEM d  THE CENTREPIECE: THE PREMISE IS TRUE, THE CONCLUSION INVERTS TWICE.  PREMISE GRANTED WITHOUT
+   [CORR]   ARGUMENT: sporadics are points of an explicit algebraic system determined by the
+   [MAND]   configuration algebra.  FIRST INVERSION -- DETERMINISM IS NOT INSECURITY: every
+            cryptographic object is deterministic given its inputs, and security is COMPUTATIONAL
+            INACCESSIBILITY rather than ontological randomness.  The precise form of "not safe" is that
+            the hash is unsafe IFF the sporadic variety at the prize cell is EFFICIENTLY SAMPLEABLE; no
+            parametrization is known, and by item (c) the walls neither supply nor preclude one.
+            SECOND INVERSION, AND IT IS THE ROUND'S BEST OBSERVATION: harith asserts that the
+            classified family is everything, SO IF HARITH IS TRUE THE HASH IS COLLISION-FREE BY
+            EMPTINESS, NOT BY HARDNESS -- a stronger form of security than any assumption delivers, and
+            needing no assumption at all.  "The sporadics are determined, therefore not safe" IS
+            EXACTLY BACKWARDS: on the conjecture's true branch the determinism is what makes the
+            classification COMPLETE, and completeness is the security
+   ITEM d2 AND THE INVERSION IS FENCED FOUR WAYS, WITHOUT WHICH IT MUST NOT BE QUOTED.  (i) HARITH IS
+   [MAND]   UNPROVEN: safety-by-emptiness is CONDITIONAL and may never be stated flatly.  (ii) THE
+            COUNTING LAW: this is family B's application face at ZERO bits -- reading harith as a
+            security statement does not make harith more likely, and the implication runs one way only.
+            (iii) THE CERTIFIED CIRCULARITY IS LIVE HERE: a deployed system whose security IS the
+            conjecture cannot then be evidence FOR the conjecture, escape priced at 2x.  (iv) THE
+            DEPLOYMENT FENCE, CONCRETE AND MEASURED: AT CENSUS CELLS SPORADICS EXIST AND ARE
+            ENUMERABLE -- mod-p-only collisions counted at (16,4,3,17) = 104, (16,6,4,17) = 40,
+            (32,4,3,193) = 32.  ANY DEPLOYED USE BELOW KNIFE-EDGE PARAMETERS MUST STATE ITS CELL'S
+            CENSUS STATUS.  "Safety by emptiness" is a statement about the PRIZE cell under the
+            conjecture and is FALSE at small cells.  A SCHEME IS ONLY AS SAFE AS ITS OWN CELL
+   FENCE   VERBATIM.  NO UNCONDITIONAL SECURITY CLAIM IS MADE ANYWHERE.  HARITH IS UNPROVEN and
+   [MAND]   safety-by-emptiness is conditional on it; the counting law is explicit and the implication
+            runs one way -- reading harith as a security statement supplies no evidence for harith.
+            THE WALLS BIND THE PROVER, NOT THE ATTACKER, and no invention may cite a wall as hardness.
+            THE PRONY THRESHOLD q >= t IS SUFFICIENT ONLY; the converse is FALSE and the sub-threshold
+            region is NOT identified with the sporadic sector, only shown to contain it.  THE
+            TIGHTNESS OF THE NEWTON BOUND IS A CHARACTERISTIC-p STATEMENT.  THE QUANTUM POSTURES ARE
+            BOTH RECORDED AND NEITHER IS ADOPTED.  R85's condensation reading is cited as a HEURISTIC
+            and never as hardness; R99's kill travels with the crystallography row.  Deployed-system
+            facts are [OK]-fenced per the scan batch.  Dictionary throughout; A0 untouched.  THE
+            COUNTING LAW: a corrected classical threshold, six placements and one inverted conclusion
+            supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's centrepiece constant was wrong in a way that is worth
+the round on its own: the classical Prony/Ben-Or–Tiwari threshold `2t` solves for `t` unknown *amplitudes*
+as well as `t` unknown locations, but a configuration is a **set** whose amplitudes are all `1` and known,
+so `q ≥ t` already forces injectivity — **the factor 2 is exactly the amplitudes** — and the sub-threshold
+region the conjecture governs is half as wide as briefed, though every cell of interest (census, record,
+prize) sits below `t` anyway, the prize at `q/t = 1/127` exactly. The measurement then corrected *me*:
+R182's "the edge is `q = t`" over-read a two-cell table, because Newton gives only a **necessary**
+condition for a collision — injectivity already onsets at `q = 4` for `t = 5, 6, 7`, so `q ≥ t` is
+sufficient and nothing below it is settled either way, and the gap between the proved threshold and the
+true onset is precisely where sporadics live. The user's claim inverts twice: determinism is not
+insecurity (every cipher is deterministic; security is inaccessibility), and if harith holds the hash is
+collision-free **by emptiness rather than by hardness** — the strongest security statement available and
+one needing no assumption — but it is conditional on an unproven conjecture, worth zero bits toward it,
+barred from self-certification by the certified circularity, and flatly **false at census cells**, where
+this round counted the sporadics one by one.
+
+---
+
+## R182+R183 correction block (appended 2026-08-04, on the scan batch `31f2110` and R185's measurement)
+
+*ROUTES is append-only; the R182+R183 entry above stands as written and is corrected here.*
+
+```text
+   CORR 1  "DEPLOYED" IS THE WRONG WORD FOR THE SKETCH TWIN, AND THE SCAN OWNS THE FIX.  The R182 entry
+   [SCAN]   and its banked row describe minisketch/PinSketch as a "deployed" sketching primitive.  THE
+            SCAN BATCH RESOLVES THE ATTRIBUTION AND NARROWS THE STATUS: PinSketch is PRIMARY-attributed
+            to Dodis-Ostrovsky-Reyzin-Smith 2008 and the GF(2)-linear BCH-syndrome = power-sums
+            identification is CONFIRMED, but ERLAY IS NOT YET DEPLOYED IN BITCOIN CORE.  THE CORRECT
+            PHRASING IS "IMPLEMENTED IN THE MINISKETCH LIBRARY; ERLAY UNDER REVIEW", and every
+            "deployed" in the R182 sketch material is to be read that way.  NOTHING ELSE IN THE ROW
+            CHANGES: the power-sum identification, the char-0/char-p correction, the knife-edge
+            condition and the MILE.SEED.SANDWICH blindness result are all internal and were never
+            resting on the deployment status
+   CORR 2  THE DAS SOUNDNESS SENTENCE IS WEAKENED TO WHAT THE SCAN SUPPORTS.  R182's antecedent edge
+   [SCAN]   onto the certified circularity asserted that the brief's sentence "the proximity-gap
+            constant IS the protocol's soundness constant" is CORRECT.  THE SCAN RETURNS
+            UNRESOLVED-NOT-ABSENT: the DAS design is confirmed (RS 2D erasure coding plus sampling),
+            but an explicit proximity-gaps citation in Ethereum's own specifications was NOT found and
+            NOT ruled out.  THE SUPPORTABLE SENTENCE IS "DAS SOUNDNESS RESTS ON DISTANCE/PROXIMITY
+            PROPERTIES OF THE CODE", with no claim about what the specs cite.  THE CIRCULARITY HAZARD
+            IS UNAFFECTED AND STILL TRAVELS: it is a statement about any protocol whose soundness rests
+            on the conjecture, and does not depend on which document cites which paper
+   CORR 3  R182's PRONY EDGE IS RESTATED AS SUFFICIENCY.  R182 banked "THE EDGE IS q = t"; R185 item
+   [SELF]   (a2) measures the onset of injectivity at q = 4 for t = 5, 6 and 7, STRICTLY BELOW t.  THE
+            CORRECTED STATEMENT: q >= t IS SUFFICIENT FOR INJECTIVITY (Newton, proved); the converse is
+            FALSE; the actual onset is <= t and cell-dependent.  R182's own numbers were right and its
+            summary sentence was not -- the table showed q = 4 injective at t = 5 and the sentence said
+            the edge was at t.  R189's q-axis must use the SUFFICIENCY form
+```
+
+---
