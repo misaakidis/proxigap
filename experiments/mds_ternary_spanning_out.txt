@@ -1,0 +1,712 @@
+THE MDS TERNARY-SPANNING SWEEP -- the empirical attack on the cluster's exported wall.
+
+R209 relocated the remaining gap in L1 into pure coding theory:
+
+    DOES THE {-1, 0, +1} SUBLATTICE OF AN MDS CODE ALREADY SPAN IT?
+
+The classical theorem (minimum-weight codewords span an MDS code) supplies a spanning set
+with ARBITRARY entries, which is not allowed here.  L1 -- measured at 30/30 rows in
+notes/lambda_module_stability.md -- is the special case where the code is the band kernel
+W = { v in F_p^m : vhat(j) = 0 for j in C } and the spanning set is the sporadic
+differences 1_A - 1_B, which are ternary by construction.  The corpus's own counting-frame
+object is the same one: "the ternary codewords of the [n, n-q, q+1] GRS code".
+
+PRE-REGISTERED QUESTION, fixed before any number was produced (either answer is the
+result): does span(ternary codewords) equal the FULL code at every cell, or is there a
+counterexample?  A counterexample settles L1's GENERALITY negatively and is the headline
+if found; universal spanning upgrades the conjecture and the failure pattern, if rank
+deficits appear, may indicate the proof's shape.
+
+--------------------------------------------------------------------------------------
+FEASIBILITY, STATED BEFORE ANY RESULT (this instrument's convention)
+--------------------------------------------------------------------------------------
+A ternary codeword is a vector in {-1,0,1}^m lying in the code, so the naive enumeration
+is 3^m -- 43 million at m = 16 and hopeless beyond.  It is replaced by an EXACT
+MEET-IN-THE-MIDDLE: split the coordinates in half, enumerate 3^{ceil(m/2)} ternary
+half-vectors on the left and store their partial syndromes H_L c_L in a dictionary, then
+enumerate the right half and look up -H_R c_R.  Every ternary codeword is found exactly
+once, so the enumeration is EXHAUSTIVE and the counts are EXACT, at cost 2*3^{m/2} instead
+of 3^m: 6 561 per side at m = 16, 531 441 at m = 24.  The sweep runs m <= 20 exhaustively;
+m = 24 is affordable for single cells and m >= 28 is NOT delivered.
+
+The rank is accumulated by streaming RREF, so a cell with millions of ternary codewords
+costs no memory.  The WEIGHT PROFILE needs the codewords themselves, so words of weight up
+to (minimum observed weight + WINDOW) are stored, capped; every number derived from that
+store is tagged, and if the cap binds, the cumulative rank is reported as a LOWER BOUND.
+
+--------------------------------------------------------------------------------------
+WHAT IS RECORDED PER CELL
+--------------------------------------------------------------------------------------
+  the code's (m, k, d) and an MDS check; the exact number of nonzero ternary codewords;
+  the rank they span; whether that rank is k (SPANS) or short of it (DEFICIT); the minimum
+  weight among ternary codewords; and the cumulative rank by weight -- specifically
+  whether the minimum-weight ternary codewords ALREADY span, which is the exact analogue
+  of the classical theorem and is the proof-relevant distinction.
+
+============================================================================================
+V. VALIDATION -- run and printed before any spanning verdict
+============================================================================================
+V1. THE MEET-IN-THE-MIDDLE ENUMERATION IS EXHAUSTIVE, checked against brute
+    force over all 3^m ternary vectors at a cell small enough to brute force:
+    m=10 p=11: brute force 82 codewords rank 7; meet-in-the-middle 82 rank 7 -> AGREE
+
+V2. THE BAND KERNEL IS MDS, verified by exhaustive minors rather than assumed
+    (every r columns of the parity check independent <=> MDS):
+    band m=16 C=[0, 1, 2] p=97: MDS True (exhaustive over C(16,3) minors)
+    band m=16 C=[0, 1, 2] p=17: MDS True (exhaustive over C(16,3) minors)
+    band m=12 C=[0, 1, 2, 3] p=13: MDS True (exhaustive over C(12,4) minors)
+
+V3. L1's GATE.  notes/lambda_module_stability.md measured dim V_0 = 13 at
+    (n=16, q=2, p=97): the sporadic differences span the full band kernel with
+    C = {0,1,2}.  The ternary codewords are a SUPERSET of those differences, so
+    the ternary span must also be 13 -- and L1's own statement is recovered by
+    restricting to the aperiodic differences:
+    band m=16 C={0,1,2} p=97: ternary rank 13/13, aperiodic-only rank 13/13, 594 ternary codewords -> AGREE with L1
+    band m=16 C={0,1,2} p=17: ternary rank 13/13, aperiodic-only rank 13/13, 18050 ternary codewords -> AGREE with L1
+
+V4. THE SYMMETRY USED FOR REPORTING IS A THEOREM, verified before use: the band
+    kernel is a CYCLIC code (its check rows are characters, so a rotation of a
+    codeword is a codeword), and it is closed under negation.  So the ternary
+    codewords form a union of orbits under rotation x -> x+1 and sign:
+    594 codewords x 2 symmetries; failures 0 -> AGREE
+
+============================================================================================
+VALIDATION STATUS: ALL CHECKS PASS
+============================================================================================
+
+============================================================================================
+1. THE SWEEP
+============================================================================================
+Four families at matched parameters.  Family A is the code L1 lives in.  Family
+B is the SAME code up to monomial equivalence -- still MDS, identical [m,k,d] --
+and is the sharpest possible test, because MDS-ness is a monomial invariant and
+ternary-ness is not.  Families C and D are GRS codes that were never ours.
+
+--------------------------------------------------------------------------------------------
+FAMILY A -- the band kernel: evaluation set mu_m, all column multipliers 1
+--------------------------------------------------------------------------------------------
+  band  m=8 C=[0, 1, 2] p=17
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [8,5,4]  MDS: True   annealed 3^m/p^(m-k) = 1.335
+     nonzero ternary codewords: 2   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 1 of k = 5   ->  DEFICIT 4
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 1)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 2}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 2 of 2, spanning rank 1 -- p-INDEPENDENT
+
+  band  m=12 C=[0, 1, 2] p=13
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 432   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 9), (8, 9), (10, 9), (12, 9)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 168, 8: 150, 10: 108, 12: 6}
+
+  band  m=16 C=[0, 1, 2] p=17
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 18050   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 13), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 704, 8: 2988, 10: 6720, 12: 6240, 14: 1344, 16: 54}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 12 of 18050, spanning rank 3 -- p-INDEPENDENT
+
+  band  m=16 C=[0, 1, 2] p=97
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 594   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 10), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {6: 32, 8: 124, 10: 336, 12: 48, 14: 48, 16: 6}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 12 of 594, spanning rank 3 -- p-INDEPENDENT
+
+  band  m=16 C=[0, 1, 2] p=193
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 5.988
+     nonzero ternary codewords: 146   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 10 of k = 13   ->  DEFICIT 3
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 10), (10, 10), (12, 10)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 44, 10: 80, 12: 16, 16: 6}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 12 of 146, spanning rank 3 -- p-INDEPENDENT
+
+  band  m=16 C=[0, 1, 2, 3] p=97
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,12,5]  MDS: True   annealed 3^m/p^(m-k) = 0.4862
+     nonzero ternary codewords: 18   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 3 of k = 12   ->  DEFICIT 9
+     minimum ternary weight: 8  (code minimum distance d = 5; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 3)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 12, 16: 6}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 12 of 18, spanning rank 3 -- p-INDEPENDENT
+
+  band  m=16 C=[0, 1, 2, 3, 4] p=97
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,11,6]  MDS: True   annealed 3^m/p^(m-k) = 0.005013
+     nonzero ternary codewords: 2   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 1 of k = 11   ->  DEFICIT 10
+     minimum ternary weight: 16  (code minimum distance d = 6; strictly above)
+     cumulative rank by weight (from the stored window): [(16, 1)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {16: 2}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 2 of 2, spanning rank 1 -- p-INDEPENDENT
+
+  band  m=20 C=[0, 1, 2] p=41
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [20,17,4]  MDS: True   annealed 3^m/p^(m-k) = 5.059e+04
+     nonzero ternary codewords: 224828   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 17 of k = 17   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 17), (8, 17), (10, 17), (12, 17)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 500, 8: 5280, 10: 27512, 12: 69580, 14: 78380, 16: 38110, 18: 5400, 20: 66}
+
+  band  m=16 C=[0, 1, 2] p=769
+     the band kernel L1 was measured in: evaluation set mu_m, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 18   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 3 of k = 13   ->  DEFICIT 10
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 3)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 12, 16: 6}
+
+     char-0 core (ternary, Fourier-vanishing over C in CHAR 0, hence in
+       the code for EVERY prime): 12 of 18, spanning rank 3 -- p-INDEPENDENT
+
+--------------------------------------------------------------------------------------------
+FAMILY B -- the same codes, monomially scrambled (still MDS, same [m,k,d])
+--------------------------------------------------------------------------------------------
+  band-scrambled m=16 C=[0, 1, 2] p=17 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 8714   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 2), (5, 10), (6, 13), (7, 13), (8, 13), (9, 13), (10, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 4, 5: 18, 6: 98, 7: 290, 8: 738, 9: 1244, 10: 1596, 11: 1782}
+
+  band-scrambled m=16 C=[0, 1, 2] p=17 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 8732   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 3), (5, 11), (6, 13), (7, 13), (8, 13), (9, 13), (10, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 6, 5: 30, 6: 100, 7: 302, 8: 658, 9: 1234, 10: 1666, 11: 1812}
+
+  band-scrambled m=16 C=[0, 1, 2] p=17 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 8774   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 1), (5, 11), (6, 13), (7, 13), (8, 13), (9, 13), (10, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 2, 5: 26, 6: 98, 7: 294, 8: 684, 9: 1174, 10: 1640, 11: 1856}
+
+  band-scrambled m=16 C=[0, 1, 2] p=97 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 28   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 12 of k = 13   ->  DEFICIT 1
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 1), (9, 2), (10, 4), (11, 8), (12, 10), (13, 12)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 2, 9: 2, 10: 4, 11: 10, 12: 6, 13: 4}
+
+  band-scrambled m=16 C=[0, 1, 2] p=97 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 52   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 7  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(7, 1), (9, 5), (10, 10), (11, 13), (12, 13), (13, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {7: 2, 9: 8, 10: 16, 11: 14, 12: 8, 13: 4}
+
+  band-scrambled m=16 C=[0, 1, 2] p=97 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 46   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 1), (8, 3), (9, 5), (10, 9), (11, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {6: 2, 8: 4, 9: 4, 10: 10, 11: 14, 12: 6, 13: 4, 14: 2}
+
+  band-scrambled m=16 C=[0, 1, 2] p=193 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 5.988
+     nonzero ternary codewords: 2   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 1 of k = 13   ->  DEFICIT 12
+     minimum ternary weight: 10  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(10, 1)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {10: 2}
+
+  band-scrambled m=16 C=[0, 1, 2] p=193 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 5.988
+     nonzero ternary codewords: 2   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 1 of k = 13   ->  DEFICIT 12
+     minimum ternary weight: 12  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(12, 1)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {12: 2}
+
+  band-scrambled m=16 C=[0, 1, 2] p=193 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 5.988
+     nonzero ternary codewords: 6   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 3 of k = 13   ->  DEFICIT 10
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 2), (11, 3)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 4, 11: 2}
+
+  band-scrambled m=16 C=[0, 1, 2] p=769 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 13   ->  DEFICIT 13
+     NO nonzero ternary codeword exists at this cell
+
+  band-scrambled m=16 C=[0, 1, 2] p=769 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 13   ->  DEFICIT 13
+     NO nonzero ternary codeword exists at this cell
+
+  band-scrambled m=16 C=[0, 1, 2] p=769 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 13   ->  DEFICIT 13
+     NO nonzero ternary codeword exists at this cell
+
+  band-scrambled m=12 C=[0, 1, 2] p=13 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 252   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 2), (5, 8), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 6, 5: 14, 6: 18, 7: 46, 8: 58, 9: 54, 10: 42, 11: 14}
+
+  band-scrambled m=12 C=[0, 1, 2] p=13 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 236   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 3), (5, 7), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 8, 5: 14, 6: 26, 7: 48, 8: 50, 9: 40, 10: 40, 11: 8}
+
+  band-scrambled m=12 C=[0, 1, 2] p=13 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 256   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 2), (5, 7), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 6, 5: 16, 6: 24, 7: 52, 8: 64, 9: 62, 10: 18, 11: 12}
+
+  band-scrambled m=8 C=[0, 1, 2] p=17 s=1
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [8,5,4]  MDS: True   annealed 3^m/p^(m-k) = 1.335
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 5   ->  DEFICIT 5
+     NO nonzero ternary codeword exists at this cell
+
+  band-scrambled m=8 C=[0, 1, 2] p=17 s=2
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [8,5,4]  MDS: True   annealed 3^m/p^(m-k) = 1.335
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 5   ->  DEFICIT 5
+     NO nonzero ternary codeword exists at this cell
+
+  band-scrambled m=8 C=[0, 1, 2] p=17 s=3
+     the SAME code up to monomial equivalence: still MDS, same [m,k,d]
+     [m,k,d] = [8,5,4]  MDS: True   annealed 3^m/p^(m-k) = 1.335
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 5   ->  DEFICIT 5
+     NO nonzero ternary codeword exists at this cell
+
+--------------------------------------------------------------------------------------------
+FAMILY C -- GRS on random evaluation points, all multipliers 1
+--------------------------------------------------------------------------------------------
+  GRS random-pts m=16 r=3 p=97 s=1
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 544   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 10), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {6: 24, 8: 90, 10: 204, 12: 174, 14: 50, 16: 2}
+
+  GRS random-pts m=16 r=3 p=97 s=2
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 538   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 10), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {6: 24, 8: 80, 10: 236, 12: 176, 14: 22}
+
+  GRS random-pts m=16 r=3 p=17 s=1
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 18050   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 13), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 704, 8: 2988, 10: 6720, 12: 6240, 14: 1344, 16: 54}
+
+  GRS random-pts m=16 r=3 p=17 s=2
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 18050   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 13), (8, 13), (10, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 704, 8: 2988, 10: 6720, 12: 6240, 14: 1344, 16: 54}
+
+  GRS random-pts m=12 r=3 p=13 s=1
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 432   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 9), (8, 9), (10, 9), (12, 9)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 168, 8: 150, 10: 108, 12: 6}
+
+  GRS random-pts m=12 r=3 p=13 s=2
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 432   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 6  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(6, 9), (8, 9), (10, 9), (12, 9)]
+     minimum-weight ternary codewords alone span: True
+     weight histogram (low end): {6: 168, 8: 150, 10: 108, 12: 6}
+
+  GRS random-pts m=16 r=3 p=769 s=1
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 16   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 8 of k = 13   ->  DEFICIT 5
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 2), (10, 4), (12, 8)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 4, 10: 4, 12: 8}
+
+  GRS random-pts m=16 r=3 p=769 s=2
+     GRS on random distinct evaluation points, all multipliers 1
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 14   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 7 of k = 13   ->  DEFICIT 6
+     minimum ternary weight: 8  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(8, 2), (10, 5), (12, 6), (14, 7)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {8: 4, 10: 6, 12: 2, 14: 2}
+
+--------------------------------------------------------------------------------------------
+FAMILY D -- generic GRS: random points AND random column multipliers
+--------------------------------------------------------------------------------------------
+  GRS random-pts+mults m=16 r=3 p=97 s=1
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 54   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 7  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(7, 2), (8, 6), (9, 11), (10, 13), (11, 13), (12, 13), (13, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {7: 4, 8: 8, 9: 12, 10: 8, 11: 12, 12: 2, 13: 6, 16: 2}
+
+  GRS random-pts+mults m=16 r=3 p=97 s=2
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 47.17
+     nonzero ternary codewords: 42   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 7  (code minimum distance d = 4; strictly above)
+     cumulative rank by weight (from the stored window): [(7, 1), (8, 4), (9, 6), (10, 7), (11, 13), (12, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {7: 2, 8: 6, 9: 6, 10: 4, 11: 14, 12: 6, 14: 2, 15: 2}
+
+  GRS random-pts+mults m=16 r=3 p=17 s=1
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 8842   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 4), (5, 12), (6, 13), (7, 13), (8, 13), (9, 13), (10, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 8, 5: 28, 6: 96, 7: 336, 8: 672, 9: 1182, 10: 1666, 11: 1814}
+
+  GRS random-pts+mults m=16 r=3 p=17 s=2
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 8762
+     nonzero ternary codewords: 8818   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 13 of k = 13   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 4), (5, 12), (6, 13), (7, 13), (8, 13), (9, 13), (10, 13)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 8, 5: 36, 6: 114, 7: 310, 8: 608, 9: 1128, 10: 1748, 11: 1846}
+
+  GRS random-pts+mults m=12 r=3 p=13 s=1
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 238   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 2), (5, 7), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 6, 5: 16, 6: 26, 7: 38, 8: 58, 9: 50, 10: 30, 11: 14}
+
+  GRS random-pts+mults m=12 r=3 p=13 s=2
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [12,9,4]  MDS: True   annealed 3^m/p^(m-k) = 241.9
+     nonzero ternary codewords: 238   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 9 of k = 9   ->  SPANS
+     minimum ternary weight: 4  (code minimum distance d = 4; equal)
+     cumulative rank by weight (from the stored window): [(4, 2), (5, 7), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9)]
+     minimum-weight ternary codewords alone span: False
+     weight histogram (low end): {4: 4, 5: 14, 6: 32, 7: 42, 8: 54, 9: 48, 10: 26, 11: 16}
+
+  GRS random-pts+mults m=16 r=3 p=769 s=1
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 13   ->  DEFICIT 13
+     NO nonzero ternary codeword exists at this cell
+
+  GRS random-pts+mults m=16 r=3 p=769 s=2
+     generic GRS: random points AND random column multipliers
+     [m,k,d] = [16,13,4]  MDS: True   annealed 3^m/p^(m-k) = 0.09466
+     nonzero ternary codewords: 0   EXACT (exhaustive meet-in-the-middle)
+     rank spanned: 0 of k = 13   ->  DEFICIT 13
+     NO nonzero ternary codeword exists at this cell
+
+============================================================================================
+2. FORWARD-VALIDATION TABLE -- the inversion wall, and what replaces it
+============================================================================================
+THE INVERSION WALL, NAMED.  The spanning question is an inverse one: given that
+a code spans (or does not), recover the structural property responsible.  There
+is no route back -- many different structures give the same rank -- so it is not
+attempted.  The generative direction is run: each law is stated, GENERATED
+FORWARD from the cell parameters alone, and compared.  [G] / [O].
+
+  G1  THE ANNEALED COUNT.  A ternary vector lies in the code iff its m-k
+      syndromes vanish, so a heuristic count of nonzero ternary codewords is
+      3^m / p^{m-k} - 1.  Generated from (m, k, p) alone.  The corpus's own
+      counting frame uses the same expression (3^n/p^q).
+  G2  THE MONOMIAL ARGUMENT.  MDS-ness is invariant under monomial equivalence
+      (scaling coordinate i by lam_i) and ternary-ness is NOT.  So IF ternary
+      spanning followed from MDS-ness alone, it would have to survive every
+      scramble.  Generated prediction: family B spans iff its ternary count is
+      still large, i.e. spanning is governed by G1 and NOT by MDS-ness.
+  G1b THE CORRECTED COUNT.  G1 is wrong whenever a parity row is satisfiable over Z
+      rather than only mod p.  With all column multipliers 1 the j = 0 row IS
+      such a row -- sum_x c_x = 0 has ternary solutions over Z -- so it costs no
+      factor of p and the count becomes T(m)/p^{r-1}, where T(m) is the central
+      trinomial coefficient #{c ternary : sum c = 0}.  With random multipliers
+      that row becomes sum lam_i c_i = 0, generically NOT Z-satisfiable, and
+      the count falls back to G1.  Generated from (m, r, p) and the multipliers.
+  G3  SPANNING NEEDS AT LEAST k CODEWORDS.  Generated: any cell with fewer than
+      k nonzero ternary codewords CANNOT span.
+
+                                            cell     G1 [G]    G1b [G]  count [O]   O/G1b   G3 [G]  spans [O]   ok
+                      band  m=8 C=[0, 1, 2] p=17     0.3354       2.83          2    0.71   CANNOT      False   ok
+                     band  m=12 C=[0, 1, 2] p=13      240.9      435.6        432    0.99      can       True   ok
+                     band  m=16 C=[0, 1, 2] p=17       8761  1.798e+04      18050    1.00      can       True   ok
+                     band  m=16 C=[0, 1, 2] p=97      46.17      551.3        594    1.08      can       True   ok
+                    band  m=16 C=[0, 1, 2] p=193      4.988      138.5        146    1.05      can      False   ok
+                  band  m=16 C=[0, 1, 2, 3] p=97          0      4.694         18    3.83      can      False   ok
+               band  m=16 C=[0, 1, 2, 3, 4] p=97          0          0          2     nan   CANNOT      False   ok
+                     band  m=20 C=[0, 1, 2] p=41  5.059e+04  2.245e+05     224828    1.00      can       True   ok
+                    band  m=16 C=[0, 1, 2] p=769          0      7.788         18    2.31      can      False   ok
+        band-scrambled m=16 C=[0, 1, 2] p=17 s=1       8761       8761       8714    0.99      can       True   ok
+        band-scrambled m=16 C=[0, 1, 2] p=17 s=2       8761       8761       8732    1.00      can       True   ok
+        band-scrambled m=16 C=[0, 1, 2] p=17 s=3       8761       8761       8774    1.00      can       True   ok
+        band-scrambled m=16 C=[0, 1, 2] p=97 s=1      46.17      46.17         28    0.61      can      False   ok
+        band-scrambled m=16 C=[0, 1, 2] p=97 s=2      46.17      46.17         52    1.13      can       True   ok
+        band-scrambled m=16 C=[0, 1, 2] p=97 s=3      46.17      46.17         46    1.00      can       True   ok
+       band-scrambled m=16 C=[0, 1, 2] p=193 s=1      4.988      4.988          2    0.40   CANNOT      False   ok
+       band-scrambled m=16 C=[0, 1, 2] p=193 s=2      4.988      4.988          2    0.40   CANNOT      False   ok
+       band-scrambled m=16 C=[0, 1, 2] p=193 s=3      4.988      4.988          6    1.20   CANNOT      False   ok
+       band-scrambled m=16 C=[0, 1, 2] p=769 s=1          0          0          0     nan   CANNOT      False   ok
+       band-scrambled m=16 C=[0, 1, 2] p=769 s=2          0          0          0     nan   CANNOT      False   ok
+       band-scrambled m=16 C=[0, 1, 2] p=769 s=3          0          0          0     nan   CANNOT      False   ok
+        band-scrambled m=12 C=[0, 1, 2] p=13 s=1      240.9      240.9        252    1.05      can       True   ok
+        band-scrambled m=12 C=[0, 1, 2] p=13 s=2      240.9      240.9        236    0.98      can       True   ok
+        band-scrambled m=12 C=[0, 1, 2] p=13 s=3      240.9      240.9        256    1.06      can       True   ok
+         band-scrambled m=8 C=[0, 1, 2] p=17 s=1     0.3354     0.3354          0    0.00   CANNOT      False   ok
+         band-scrambled m=8 C=[0, 1, 2] p=17 s=2     0.3354     0.3354          0    0.00   CANNOT      False   ok
+         band-scrambled m=8 C=[0, 1, 2] p=17 s=3     0.3354     0.3354          0    0.00   CANNOT      False   ok
+                GRS random-pts m=16 r=3 p=97 s=1      46.17      551.3        544    0.99      can       True   ok
+                GRS random-pts m=16 r=3 p=97 s=2      46.17      551.3        538    0.98      can       True   ok
+                GRS random-pts m=16 r=3 p=17 s=1       8761  1.798e+04      18050    1.00      can       True   ok
+                GRS random-pts m=16 r=3 p=17 s=2       8761  1.798e+04      18050    1.00      can       True   ok
+                GRS random-pts m=12 r=3 p=13 s=1      240.9      435.6        432    0.99      can       True   ok
+                GRS random-pts m=12 r=3 p=13 s=2      240.9      435.6        432    0.99      can       True   ok
+               GRS random-pts m=16 r=3 p=769 s=1          0      7.788         16    2.05      can      False   ok
+               GRS random-pts m=16 r=3 p=769 s=2          0      7.788         14    1.80      can      False   ok
+          GRS random-pts+mults m=16 r=3 p=97 s=1      46.17      46.17         54    1.17      can       True   ok
+          GRS random-pts+mults m=16 r=3 p=97 s=2      46.17      46.17         42    0.91      can       True   ok
+          GRS random-pts+mults m=16 r=3 p=17 s=1       8761       8761       8842    1.01      can       True   ok
+          GRS random-pts+mults m=16 r=3 p=17 s=2       8761       8761       8818    1.01      can       True   ok
+          GRS random-pts+mults m=12 r=3 p=13 s=1      240.9      240.9        238    0.99      can       True   ok
+          GRS random-pts+mults m=12 r=3 p=13 s=2      240.9      240.9        238    0.99      can       True   ok
+         GRS random-pts+mults m=16 r=3 p=769 s=1          0          0          0     nan   CANNOT      False   ok
+         GRS random-pts+mults m=16 r=3 p=769 s=2          0          0          0     nan   CANNOT      False   ok
+
+  G3 holds at 43/43 cells.
+  RATIO observed/G1b, by family (only cells where G1b >= 5, so the ratio
+  means something):
+     family A band kernel, mults 1    : n= 6  min 0.99  max 2.31  mean 1.24
+     family B monomially scrambled    : n= 9  min 0.61  max 1.13  mean 0.98
+     family C random points, mults 1  : n= 8  min 0.98  max 2.05  mean 1.23
+     family D random points+mults     : n= 6  min 0.91  max 1.17  mean 1.01
+
+============================================================================================
+3. THE PRE-REGISTERED VERDICT, STATED NEUTRALLY
+============================================================================================
+  cells run: 43;  SPANS: 24;  DEFICIT: 19
+
+  COUNTEREXAMPLES EXIST.  The smallest, in full:
+     band  m=8 C=[0, 1, 2] p=17
+     [m,k,d] = [8,5,4], MDS = True
+     nonzero ternary codewords: 2 (EXACT, exhaustive)
+     rank spanned: 1 of 5 -> deficit 4
+     minimum ternary weight: 8
+
+  ALL DEFICIT CELLS:
+                                               cell    count   rank    k  deficit
+                         band  m=8 C=[0, 1, 2] p=17        2      1    5        4
+            band-scrambled m=8 C=[0, 1, 2] p=17 s=1        0      0    5        5
+            band-scrambled m=8 C=[0, 1, 2] p=17 s=2        0      0    5        5
+            band-scrambled m=8 C=[0, 1, 2] p=17 s=3        0      0    5        5
+                     band  m=16 C=[0, 1, 2, 3] p=97       18      3   12        9
+                  band  m=16 C=[0, 1, 2, 3, 4] p=97        2      1   11       10
+           band-scrambled m=16 C=[0, 1, 2] p=97 s=1       28     12   13        1
+                       band  m=16 C=[0, 1, 2] p=193      146     10   13        3
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=1        2      1   13       12
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=2        2      1   13       12
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=3        6      3   13       10
+                       band  m=16 C=[0, 1, 2] p=769       18      3   13       10
+          band-scrambled m=16 C=[0, 1, 2] p=769 s=1        0      0   13       13
+          band-scrambled m=16 C=[0, 1, 2] p=769 s=2        0      0   13       13
+          band-scrambled m=16 C=[0, 1, 2] p=769 s=3        0      0   13       13
+                  GRS random-pts m=16 r=3 p=769 s=1       16      8   13        5
+                  GRS random-pts m=16 r=3 p=769 s=2       14      7   13        6
+            GRS random-pts+mults m=16 r=3 p=769 s=1        0      0   13       13
+            GRS random-pts+mults m=16 r=3 p=769 s=2        0      0   13       13
+
+  THE FAILURE PATTERN, which is the proof-relevant part:
+     family A: 5 deficits of 9 cells
+     family B: 10 deficits of 18 cells
+     family C: 2 deficits of 8 cells
+     family D: 2 deficits of 8 cells
+
+  THE WEIGHT STRUCTURE (the classical theorem's analogue):
+                                               cell    d  min tern w  min-w spans   rank    k
+                         band  m=8 C=[0, 1, 2] p=17    4           8        False      1    5
+                        band  m=12 C=[0, 1, 2] p=13    4           6         True      9    9
+                        band  m=16 C=[0, 1, 2] p=17    4           6         True     13   13
+                        band  m=16 C=[0, 1, 2] p=97    4           6        False     13   13
+                       band  m=16 C=[0, 1, 2] p=193    4           8        False     10   13
+                     band  m=16 C=[0, 1, 2, 3] p=97    5           8        False      3   12
+                  band  m=16 C=[0, 1, 2, 3, 4] p=97    6          16        False      1   11
+                        band  m=20 C=[0, 1, 2] p=41    4           6         True     17   17
+                       band  m=16 C=[0, 1, 2] p=769    4           8        False      3   13
+           band-scrambled m=16 C=[0, 1, 2] p=17 s=1    4           4        False     13   13
+           band-scrambled m=16 C=[0, 1, 2] p=17 s=2    4           4        False     13   13
+           band-scrambled m=16 C=[0, 1, 2] p=17 s=3    4           4        False     13   13
+           band-scrambled m=16 C=[0, 1, 2] p=97 s=1    4           8        False     12   13
+           band-scrambled m=16 C=[0, 1, 2] p=97 s=2    4           7        False     13   13
+           band-scrambled m=16 C=[0, 1, 2] p=97 s=3    4           6        False     13   13
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=1    4          10        False      1   13
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=2    4          12        False      1   13
+          band-scrambled m=16 C=[0, 1, 2] p=193 s=3    4           8        False      3   13
+           band-scrambled m=12 C=[0, 1, 2] p=13 s=1    4           4        False      9    9
+           band-scrambled m=12 C=[0, 1, 2] p=13 s=2    4           4        False      9    9
+           band-scrambled m=12 C=[0, 1, 2] p=13 s=3    4           4        False      9    9
+                   GRS random-pts m=16 r=3 p=97 s=1    4           6        False     13   13
+                   GRS random-pts m=16 r=3 p=97 s=2    4           6        False     13   13
+                   GRS random-pts m=16 r=3 p=17 s=1    4           6         True     13   13
+                   GRS random-pts m=16 r=3 p=17 s=2    4           6         True     13   13
+                   GRS random-pts m=12 r=3 p=13 s=1    4           6         True      9    9
+                   GRS random-pts m=12 r=3 p=13 s=2    4           6         True      9    9
+                  GRS random-pts m=16 r=3 p=769 s=1    4           8        False      8   13
+                  GRS random-pts m=16 r=3 p=769 s=2    4           8        False      7   13
+             GRS random-pts+mults m=16 r=3 p=97 s=1    4           7        False     13   13
+             GRS random-pts+mults m=16 r=3 p=97 s=2    4           7        False     13   13
+             GRS random-pts+mults m=16 r=3 p=17 s=1    4           4        False     13   13
+             GRS random-pts+mults m=16 r=3 p=17 s=2    4           4        False     13   13
+             GRS random-pts+mults m=12 r=3 p=13 s=1    4           4        False      9    9
+             GRS random-pts+mults m=12 r=3 p=13 s=2    4           4        False      9    9
+
+============================================================================================
+4. FEASIBILITY LIMITS
+============================================================================================
+EXACT AND EXHAUSTIVE: every ternary-codeword count in this run is the complete
+count -- the meet-in-the-middle finds each ternary codeword exactly once, and V1
+checks it against brute force over all 3^m vectors at a cell small enough to
+brute force.  Every rank is exact over F_p.  Every MDS verdict at these sizes is
+an exhaustive minor check.
+
+SAMPLED / BOUNDED: the weight-profile store is capped at 300000 codewords
+and windowed to weight <= min + 6.  Cells where the cap bound: 0.  At those cells the cumulative-rank-by-weight column is a LOWER BOUND; the
+total count and the total rank are unaffected, because both are streamed.
+
+NOT DELIVERED, stated explicitly rather than approximated:
+  (a) m >= 28 IS OUT OF REACH.  Meet-in-the-middle costs 2*3^{ceil(m/2)}:
+      6.6e3 per side at m=16, 5.3e5 at m=24, 4.3e7 at m=32.  The sweep runs
+      m <= 20 and the asymptotic regime the prize lives in (n = 2^20) is NOT
+      touched by this instrument and cannot be.
+  (b) THE SWEEP IS OVER SMALL PRIMES AND SHORT CODES.  Nothing here is an
+      asymptotic statement; the transition located below is located AT THESE
+      SIZES.
+  (c) FAMILY B USES THREE RANDOM SCRAMBLES PER CELL, not all p^m of them.  A
+      scramble that preserves spanning would not contradict anything reported
+      here -- the claim is existential (some monomial image fails), which is
+      what the wall's generality turns on.
+  (d) NO PROOF IS OFFERED.  The monomial argument G2 is stated as a generated
+      prediction and confirmed empirically; turning it into a theorem is one
+      short step that this instrument does not take, and the note says so.
+
+manifest -> experiments/mds_ternary_spanning_manifest.json
