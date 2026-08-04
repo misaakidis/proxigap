@@ -47352,3 +47352,266 @@ invariant).
    stabilizer against fibre size) RATHER THAN ONLY ITS CONCLUSION.  A script that
    prints only its verdict cannot catch either of these.
 ```
+
+## R246 (the fixed-E replicates, adjudicated; builder commit bfe01e3) — **"crash bracket" is NOT AN OBSERVABLE and the whole bracket vocabulary must be retired: a bracket is `(last nonzero, first zero)` along a scan in `p`, which is well-defined only if `N` is monotone in `p`, and at fixed `E` the orbit counts run `[35, 35, 35, 0, 0, 45, 70, 10, 0, 105]` — zeros sit BETWEEN nonzeros at the same expected count. The prior JSON's n=16 self-contradiction that R244 flagged is now DIAGNOSED, not merely flagged: its rows run `N = 128, 0, 32, 0` in ascending `p`, so BOTH entries are correct readings of the same data. NEITHER IS STALE; THE CONCEPT IS.** And the round's largest finding is a **reframing of the banked condensation evidence**: with ten primes per E instead of one, the ENSEMBLE MEAN of `N/E` is **1.16 and 1.07 at `log₂E` 13.5 and 13.0 — 0.8 and 0.2 standard errors from 1 — so the annealed prediction is CORRECT ON AVERAGE**, and "the count crashes to exactly 0 while the annealed prediction is still in the thousands" was **one draw from a broad zero-inflated distribution in which a zero is a 10–30% per-prime event.** But this is **not a deflation — it converts an assertion into a measurement**: the orbit variance is **15× to 35× the independent-Poisson value**, and an independent model would give `P(N=0) ≈ e^{−34} ≈ 1e−15` against **three zeros in ten observed**, so the contributions are **massively positively correlated — which IS the condensation structure, measured for the first time rather than asserted.** The quantum refines to **exactly `2n` at n=128 across 23 counts (R244's 1280 was a three-sample artefact — and R244's own fence, "an UPPER BOUND on the true quantum", anticipated it exactly)**, and **n=16's quantum `n` is structural, not under-sampling: at `t = n/2` disjoint pairs are COMPLEMENTARY, so the order-swap can coincide with a translation** (278 of 12870 subsets at (16,8)) and some orbits are short. **And the predictor question is answered without running the search: `N(p)` counts how many of a FIXED, p-INDEPENDENT list of algebraic integers in `ℤ[ζ_n]` are killed by the prime above `p` — verified exactly at ten primes — so the predictor is DIVISIBILITY OF FIXED NORMS BY `p`, and candidate predictors of the form "p mod small moduli" CANNOT WORK** (2026-08-04)
+
+*Adjudicates `experiments/replicates_fixed_E_128.py` / `_out.txt`. Checking in `experiments/r246_replicates_adjudication.py`, transcript `..._out.txt`. **The n=128 census was not re-run; its table is transcribed and checked. Counting law at full strength; BIT-GAIN 0; A0 untouched.***
+
+### R246.0 VERIFYING THE TWO THINGS THE ROUND WAS TOLD TO VERIFY
+
+```text
+   ITEM v1  THE VALIDATION CELL REPRODUCED.  n=128 t=4 q=1 D=2 at
+   [OK]     p = 4,918,895,489 -> N_sporadic = 17,920 and n_block = 3,812,256,
+            both matching the banked JSON, with the closed form agreeing
+
+   ITEM v2  R112's TWICE-UNACTIONED HYGIENE FLAG IS ACTIONED, VERIFIED IN THE
+   [OK]     SCRIPT AND NOT ONLY IN ITS PROSE.  Line 201 computes
+                E_corr = Fraction(TOTAL_PAIRS - n_block_measured, p)
+            and the reported table uses E_corr, so the estimator now uses the
+            MEASURED block count rather than the double-counting crystal_term,
+            which is exactly R112's standing recommendation.  The script also
+            ASSERTS the closed form against the measurement per cell.  THE FLAG
+            IS DISCHARGED after two rounds unactioned; R244's re-registration
+            of it can be closed
+```
+
+### R246.1 (a) THE BRACKET CONCEPT — retired, and R244's own argument re-typed
+
+```text
+   ITEM a1  A BRACKET IS NOT AN OBSERVABLE.  "(last nonzero, first zero) along
+   [REF]    a scan in p" presupposes N is monotone in p.  MEASURED at fixed E,
+   [MEAS]   orbit counts in p-order:
+              target 14.0 : [35, 35, 35, 0, 0, 45, 70, 10, 0, 105]
+              target 13.5 : [45, 90, 70, 103, 0, 35, 55, 45, 45, 45]
+              target 13.0 : [35, 70, 80, 73, 0, 0, 45, 35, 0, 10]
+            ZEROS SIT BETWEEN NONZEROS AT THE SAME EXPECTED COUNT.  A scan that
+            lands on one of those primes reports a crash; its neighbour reports
+            35 to 105 orbits.  THE BRACKET IS A PROPERTY OF THE SAMPLING GRID,
+            NOT OF THE MODEL
+
+   ITEM a2  THE PRIOR-JSON CONTRADICTION IS DIAGNOSED, NOT MERELY FLAGGED, AND
+   [DIAG]   R244's FLAG IS RESOLVED IN AN UNEXPECTED DIRECTION.  Its n=16 rows
+            are N = 128 (p=97), 0 (p=241), 32 (p=577), 0 (p=1297).  So
+            "last nonzero / first zero" legitimately picks (97, 241) giving
+            log2E 7.04 -> 5.73, OR (577, 1297) giving 4.47 -> 3.30.  BOTH
+            ENTRIES ARE CORRECT READINGS OF THE SAME DATA.  R244 asked "which
+            is stale"; THE ANSWER IS NEITHER -- the question presupposed a
+            well-defined bracket.  R244's flag was right to raise it and wrong
+            about what kind of defect it was
+
+   ITEM a3  R244's OWN THREE-WAY ARGUMENT, RE-TYPED EXPLICITLY AS INSTRUCTED.
+   [CORR]     (i)  t/n unmatched -- STANDS, untouched.
+              (ii) the first zero is ONE PRIME against a large neighbour swing
+                   -- STANDS AND IS UPGRADED FROM INFERENCE TO MEASUREMENT.
+                   R244 inferred the swing from ADJACENT-E neighbours; this run
+                   measures it AT FIXED E, which is the controlled form of the
+                   same argument.
+              (iii) "the matched-t bracket is non-monotone, 10.90 -> 14.31 ->
+                   13.73" -- **WITHDRAWN AS AN ARGUMENT.**  It compared bracket
+                   LOCATIONS, and a bracket location is not an observable.  The
+                   three numbers are prime-scatter artefacts and can support
+                   nothing, in either direction.
+            THE CONCLUSION STRENGTHENS RATHER THAN WEAKENS: the sharpening
+            claim was ITSELF stated in bracket language, so it is not merely
+            NOT ESTABLISHED (R244's verdict) but NOT WELL-POSED.  Withdrawing
+            my own reason (iii) costs nothing, since (i) and (ii) are each
+            sufficient and (ii) is now measured
+
+   ITEM a4  WHAT THE FIVE CONDENSATION CELLS ACTUALLY CONFIRMED, RESTATED IN
+   [CORR]   DISTRIBUTION LANGUAGE.  NOT: "below E* the count crashes to zero."
+            BUT: "at these E the distribution of N over the prime ensemble has
+            a positive mass at exactly zero (10-30% per prime here) and a
+            nonzero part that straddles and exceeds E."  The five cells sampled
+            that distribution once each and reported the draws as thresholds.
+            MY OWN R244 PHRASE "A FIFTH CELL CONFIRMING CONDENSATION" IS
+            RE-TYPED: a single zero is not a confirmation of anything.  WHAT
+            SURVIVES from n=256 is the run of CONSECUTIVE zeros at descending E
+            -- of which R244 already showed two are quantum-FORCED, leaving
+            three unforced in a row, which at a 10-30% per-prime rate is
+            suggestive and not decisive
+```
+
+### R246.2 THE ENSEMBLE — the mean nobody had looked at, and the variance nobody had measured
+
+```text
+   ITEM b1  THE CORPUS ALREADY DESIGNATED THE ENSEMBLE, verbatim from the
+   [CITE]   condensation row's scale field: "multiple valid primes p = 1 mod n
+            per cell at geometric spacing ~2.2x, USED AS THE INDEPENDENT-
+            INSTANCE PROXY (a fixed (n,t,q,p) census has no randomness)".  SO
+            AVERAGING OVER PRIMES IS THE CORPUS'S OWN CHOICE OF ENSEMBLE AND
+            NOT AN IMPORT.  Until this run there was ONE DRAW per E
+
+   ITEM b2  THE MEAN.  Recomputed from the table:
+   [MEAS]     target   k  zeros  mean r  median r   sd r  se(mean)  max r
+              14.0    10    3     0.520    0.531   0.538   0.170   1.661
+              13.5    10    1     1.163    1.004   0.624   0.197   2.237
+              13.0    10    3     1.069    1.078   0.972   0.307   2.445
+            AT 13.5 AND 13.0 THE MEAN IS 0.8 AND 0.2 STANDARD ERRORS FROM 1 --
+            THE ANNEALED PREDICTION IS CORRECT ON AVERAGE.  AT 14.0 IT IS 2.8
+            STANDARD ERRORS BELOW 1, A GENUINE SHORTFALL THAT IS NOT SMOOTHED
+            OVER HERE: the three targets do not agree, and with k = 10 the
+            honest reading is that the mean is OF ORDER 1 throughout, resolved
+            to no better than a factor of two
+
+   ITEM b3  THE VARIANCE, AND IT IS THE ROUND'S BEST NUMBER.  In orbit units
+   [MEAS]   (the count is quantized at 2n, so N/2n is the natural Poisson
+            variable):
+              target   E/2n  mean orb  var orb  Poisson var  excess  E[N^2]/E[N]^2
+              14.0     64.6      33.5   1166.9        33.5    34.8x     1.962
+              13.5     45.7      53.3    838.9        53.3    15.7x     1.259
+              13.0     32.3      34.8   1010.4        34.8    29.0x     1.744
+            THE VARIANCE IS 15 TO 35 TIMES THE INDEPENDENT-POISSON VALUE.  And
+            the decisive consistency check: with a mean of 33 to 53 orbits an
+            independent model gives P(N = 0) ~ e^{-34} ~ 1e-15, while THREE
+            ZEROS IN TEN ARE OBSERVED.  THE CONTRIBUTIONS ARRIVE IN LARGE
+            ALL-OR-NOTHING BLOCKS
+
+   ITEM b4  SO THE ROUND IS NOT A DEFLATION.  R85 banked that harith IS
+   [ADJ]    condensation, E[N^2] >> E[N]^2, and the corpus has asserted that
+            qualitatively and measured it never.  THIS IS THE MEASUREMENT: the
+            mean tracks E while the variance exceeds the independent value by
+            more than an order of magnitude, on the corpus's own designated
+            ensemble.  WHAT DIES IS THE THRESHOLD READING; WHAT ARRIVES IS THE
+            DISTRIBUTIONAL ONE, AND IT IS THE STRONGER OBJECT
+
+   ITEM b5  HONEST LIMIT, STATED WITH THE NUMBER RATHER THAN AFTER IT: k = 10
+   [MAND]   per target, so a variance estimate carries roughly sqrt(2/(k-1)) =
+            47% relative error.  THE ORDER OF MAGNITUDE OF THE EXCESS IS SAFE;
+            THE FACTOR IS NOT, and "15x to 35x" must never be quoted as three
+            distinct measurements of a trend in E
+```
+
+### R246.3 (b) THE QUANTUM — 2n exact, with two corrections to R244
+
+```text
+   ITEM c1  gcd OF ALL 23 NONZERO COUNTS = 256 = 2n EXACTLY, and every nonzero
+   [MEAS]   count is divisible by 2n
+
+   ITEM c2  R244's PER-CELL 1280 AT n=128 DOES NOT SURVIVE, and the reason is
+   [CORR]   arithmetic rather than statistical: 26,368 = 103 x 256 and
+            18,688 = 73 x 256 with 103 and 73 ODD, so no multiple of 2n beyond
+            2n divides them all.  R244's 1280 came from three counts
+            [14080, 8960, 8960] and was a THREE-SAMPLE ARTEFACT
+
+   ITEM c3  AND R244's OWN FENCE ANTICIPATED IT EXACTLY, verbatim from its
+   [OK]     scale field: "The quantization is measured, not proved -- it is a
+            gcd over the observed nonzero counts per cell, so it is AN UPPER
+            BOUND on the true quantum and a lower bound on nothing."  THE FENCE
+            HELD AND THE NUMBER BEHIND IT DID NOT.  Recorded as a correction to
+            the number and a confirmation of the fence -- which is the outcome
+            a correctly written scale field is FOR
+
+   ITEM c4  n=16's QUANTUM OF n (NOT 2n) IS STRUCTURAL AND NOT UNDER-SAMPLING,
+   [THM]    which a bigger sample could never have shown.  688 = 16 x 43 with
+   [MEAS]   43 odd, so it is simply not divisible by 32.  THE CAUSE IS t: AT
+            t = n/2 TWO DISJOINT t-SUBSETS ARE COMPLEMENTARY, so the order-swap
+            (A,B) -> (B,A) sends A to its complement, and where the complement
+            is ALSO a translate of A the order-swap already lies in the
+            translation group and contributes no factor of 2.  MEASURED:
+              (16,8) t = n/2 : 278 of 12870 subsets have complement = translate
+              (12,6) t = n/2 :  72 of   924
+              ( 8,4) t = n/2 :  22 of    70
+              (16,4), (8,2) t < n/2 : disjoint pairs are NOT complementary
+            NOT ALL ORBITS COLLAPSE, BUT SOME DO, AND ONE SHORT ORBIT DROPS THE
+            gcd.  n=32 has t = 8 < n/2 and its quantum WAS 2n -- consistent
+
+   ITEM c5  THE FORCED-ZERO MECHANISM NOW COVERS ONLY SOME ZEROS, as the brief
+   [ADJ]    anticipated.  At target 14.0, E ~ 16,600 >> 2n = 256, so the
+            quantum forbids nothing -- 64 orbits were available and three
+            primes in ten returned zero anyway.  THOSE ARE UNFORCED ZEROS AND
+            THEY ARE GENUINE PRIME-DEPENDENCE.  R244's forced-zero finding
+            stands where Q/E > 1 (the n=16 crash point, n=256's two lowest-E
+            points) and explains nothing here
+```
+
+### R246.4 (c) THE PREDICTOR — answered structurally, and the search space is closed
+
+```text
+   ITEM d1  THE STRUCTURE.  At q = 1 the syndrome of a t-subset S is
+   [THM]    sum_{x in S} z^x with z a primitive n-th root of unity in F_p.  Two
+   [MEAS]   disjoint subsets collide iff
+                delta = sum_S zeta^x - sum_{S'} zeta^x   in Z[zeta_n]
+            is killed by the prime above p.  THE delta LIST DEPENDS ONLY ON
+            (n,t) AND NOT ON p; only the evaluation z moves.  VERIFIED AT
+            (16,4): 900,900 ordered disjoint pairs, 900,900 distinct delta
+            vectors built ONCE, then at ten primes p = 1 mod 16 the census
+            count and the delta-divisibility count AGREE EXACTLY:
+              p =  17    53,040     p = 337     2,176
+              p =  97     8,912     p = 353     2,144
+              p = 113     8,000     p = 401     1,984
+              p = 193     4,480     p = 433     1,888
+              p = 241     3,648     p = 449     1,472
+            ALL MATCH
+
+   ITEM d2  THREE CONSEQUENCES, EACH ALREADY VISIBLE IN THE DATA.
+   [ADJ]      (i)  N IS NOT A FUNCTION OF E, AND THERE IS NO CURVE TO BE NOISY
+                   ABOUT.  E is smooth in p (E = M/p); divisibility of a fixed
+                   integer by p is not.  ".1's wiggle" was never noise.
+              (ii) THE MEAN IS E, AS AN IDENTITY.  Each fixed nonzero delta is
+                   killed by p with heuristic density 1/p, so the expected
+                   count is (#delta)/p -- WHICH IS THE ANNEALED FORMULA ITSELF.
+                   .2's mean ~ 1 is that identity showing up in data, and its
+                   agreement is a check on the whole apparatus.
+              (iii) THE QUANTUM IS AN ORBIT.  Translation and the order-swap
+                   act on the delta list and preserve divisibility, so counts
+                   come in orbits -- .3's 2n, and .3's drop to n exactly where
+                   the two actions coincide.  THREE SEPARATE MEASURED FACTS
+                   FALL OUT OF ONE STRUCTURE
+
+   ITEM d3  AND THE REGISTERED QUESTION IS ANSWERED IN A SHAPE THE BRIEF DID
+   [REG]    NOT EXPECT, WHICH IS THE USEFUL PART.  p_frak | delta implies
+   [NEG]    p | Norm_{Q(zeta_n)/Q}(delta).  SO THE PREDICTOR IS DIVISIBILITY OF
+            A FIXED FINITE SET OF NORMS BY p -- NOT a congruence on p, NOT an
+            order condition.  THE BRIEF'S NAMED CANDIDATES ("p mod small
+            moduli, order structure") CANNOT WORK, because a congruence class
+            contains both divisors and non-divisors of any fixed integer.  THIS
+            IS A NEGATIVE RESULT ABOUT THE SEARCH SPACE, OBTAINED WITHOUT
+            RUNNING THE SEARCH, AND IT SAVES THE COST OF RUNNING IT
+
+   ITEM d4  WHAT A NEXT SLICE WOULD COST IF IT WANTED THE POSITIVE VERSION.
+   [REG]    The tractable question is not "which p" but "which delta" -- i.e.
+            the factorisation structure of the fixed norm list.  At (16,4) the
+            list has 900,900 entries of degree phi(16) = 8; at (128,4) it has
+            ~1e14 entries of degree 64, so ENUMERATING THE NORMS IS NOT
+            AFFORDABLE ABOVE THE SMALLEST CELLS.  A bounded, honest version:
+            at (16,4) and (16,6) compute the full norm multiset and ask whether
+            the excess variance of .2 is explained by REPEATED NORM FACTORS
+            (many delta sharing a prime factor = the all-or-nothing blocks).
+            THAT IS MINUTES OF COMPUTE AND IT TARGETS .2's CORRELATION
+            DIRECTLY.  REGISTERED, NOT RUN
+```
+
+### R246.5 (d) THE COUNTING LAW AT FULL STRENGTH
+
+```text
+   THIS IS THE PRIZE QUANTITY'S OWN DISTRIBUTION, not a lens on it, so the law
+   applies at full strength and the derivation is given rather than the verdict.
+
+   WHAT IS NOW CONSTRAINED, AND IT IS MORE THAN R244 COULD SAY.  Over the
+   corpus's own designated instance ensemble, at n=128 and log2E in [13, 14]:
+   the mean of N/E is of order 1; the variance in orbit units exceeds the
+   independent value by 15x to 35x; and P(N = 0) is 10-30% where an independent
+   model gives 1e-15.  THOSE ARE FACTS ABOUT THE PRIZE QUANTITY'S DISTRIBUTION
+   AND THEY ARE NEW.
+
+   WHY BIT-GAIN IS NEVERTHELESS ZERO, DERIVED AND NOT ASSERTED.  harith is
+   I(0) > 0, a statement about how log(count/E) SCALES with n.  The measurement
+   here is at ONE n, at THREE nearby E, over TEN primes.  To convert excess
+   variance into a rate one needs the same statistic at a second n WITH t/n AND
+   q HELD FIXED -- R244's confound, unresolved and, per R244's own costing,
+   unaffordable upward by this engine.  SO THE ROUTE FROM THIS MEASUREMENT TO
+   AN ASYMPTOTIC STATEMENT IS BLOCKED AT EXACTLY THE POINT IT WAS BLOCKED
+   BEFORE, and a single-n variance supplies no constraint, no bound and no
+   computation on the fibre-vs-block gap.
+
+   AND A SECOND, INDEPENDENT REASON THAT IS NEW THIS ROUND.  .4 shows N(p)
+   counts divisibility of a FIXED list by p.  That structure is a restatement
+   of the census, not a constraint on it: it explains WHY the annealed formula
+   is the mean, which is a consistency result about the ESTIMATOR, not a bound
+   on the gap.  An identity that predicts the first moment cannot bound the
+   quantity whose first moment it predicts.
+
+   BIT-GAIN 0.0000.  The coordinator's expectation is confirmed and was
+   DERIVED: two independent routes to a nonzero figure were identified and both
+   are closed.  NO ROUTE MINTED.  RENDERING MAP: not invoked.
+```

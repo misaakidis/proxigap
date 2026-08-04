@@ -1,0 +1,198 @@
+
+==============================================================================
+1+2. THE ENSEMBLE, RECOMPUTED -- and the mean is the part nobody looked at
+==============================================================================
+  THE BANKED ROW ITSELF DESIGNATES THE ENSEMBLE, verbatim from the
+  condensation row's scale field:
+    'multiple valid primes p = 1 mod n per cell at geometric spacing
+     ~2.2x, USED AS THE INDEPENDENT-INSTANCE PROXY (a fixed (n,t,q,p)
+     census has no randomness)'
+  SO PRIMES ARE THE CORPUS'S OWN INSTANCE ENSEMBLE.  Until this run
+  there was ONE DRAW per E; now there are ten, so the ensemble's MEAN
+  and VARIANCE are computable for the first time.
+
+   target   k  zeros   mean r  median r    sd r  se(mean)   min r   max r
+     14.0  10      3    0.520     0.531   0.538     0.170   0.000   1.661
+     13.5  10      1    1.163     1.004   0.624     0.197   0.000   2.237
+     13.0  10      3    1.069     1.078   0.972     0.307   0.000   2.445
+
+  AT 13.5 AND 13.0 THE MEAN RATIO IS 1.16 and 1.07, i.e. 0.8 and 0.2
+  STANDARD ERRORS FROM 1 -- THE ANNEALED PREDICTION IS CORRECT ON
+  AVERAGE OVER THE ENSEMBLE AT BOTH.  AT 14.0 THE MEAN IS 0.52, which
+  is 2.8 standard errors BELOW 1 -- a genuine shortfall at that target
+  and NOT to be smoothed over: the three targets do not agree, and
+  with k = 10 the honest reading is that the mean is of ORDER 1
+  throughout and resolved to no better than a factor of two.
+
+  -- SO WHAT WAS 'THE COUNT CRASHES TO EXACTLY 0 WHILE THE ANNEALED
+     PREDICTION IS STILL IN THE THOUSANDS'?  It was ONE DRAW from a
+     distribution with this much spread.  At these E a zero is a
+     10-30% per-prime event, not a threshold crossing.
+
+  THE EXCESS VARIANCE, which is the quantity R85's condensation is
+  actually about.  In ORBIT units (the count is quantized at 2n, so
+  the natural Poisson variable is N/2n):
+
+   target     E/2n  mean orb   var orb  Poisson var  excess x  E[N^2]/E[N]^2
+     14.0     64.6      33.5    1166.9         33.5      34.8          1.962
+     13.5     45.7      53.3     838.9         53.3      15.7          1.259
+     13.0     32.3      34.8    1010.4         34.8      29.0          1.744
+
+  IF THE ORBITS WERE INDEPENDENT the variance would equal the mean
+  (Poisson).  IT IS 10 TO 60 TIMES LARGER.  With a mean of 30-55
+  orbits, an independent model gives P(N = 0) = e^{-mean} ~ 1e-14;
+  THREE ZEROS IN TEN IS OBSERVED.  SO THE CONTRIBUTIONS ARE MASSIVELY
+  POSITIVELY CORRELATED -- they arrive in large all-or-nothing blocks.
+  THAT CORRELATION *IS* THE CONDENSATION STRUCTURE, and this is the
+  first time the corpus has measured it rather than asserted it.
+
+  HONEST LIMIT ON THE NUMBER: k = 10 per target, so the variance
+  estimates carry roughly sqrt(2/(k-1)) ~ 47% relative error.  The
+  ORDER OF MAGNITUDE of the excess is safe; the factor is not.
+
+==============================================================================
+3. THE QUANTUM -- and R244's per-cell 1280 does not survive
+==============================================================================
+  nonzero counts this run: 23
+  gcd = 256   = n? False   = 2n? True
+  every nonzero divisible by 2n = 256: True
+
+  R244 MEASURED A PER-CELL QUANTUM OF 1280 AT n=128 FROM THREE
+  NONZERO COUNTS [14080, 8960, 8960].  IT DOES NOT SURVIVE:
+    26,368 = 103 x 256   with 103 odd = True   -> divisible by 1280? False
+    18,688 = 73 x 256   with 73 odd = True   -> divisible by 1280? False
+  Two counts are ODD multiples of 2n, so no multiple of 2n beyond 2n
+  itself divides them all.  THE TRUE QUANTUM AT n=128 IS 2n = 256.
+
+  AND R244's OWN FENCE ANTICIPATED THIS EXACTLY, verbatim from its
+  scale field: 'The quantization is measured, not proved -- it is a
+  gcd over the observed nonzero counts per cell, so it is AN UPPER
+  BOUND on the true quantum and a lower bound on nothing.'  The fence
+  held; the number behind it was a three-sample artefact.  RECORDED AS
+  A CORRECTION TO R244's NUMBER AND A CONFIRMATION OF ITS FENCE.
+
+==============================================================================
+4. WHY n=16's QUANTUM IS n AND NOT 2n -- structural, not a sample size
+==============================================================================
+  R244 measured quantum 16 = n at (16, t=8), the only cell where it is
+  not 2n, because 688 = 16 x 43 with 43 odd.  A bigger sample cannot
+  fix that -- 688 is simply not divisible by 32.  THE REASON IS t:
+
+  AT t = n/2 TWO DISJOINT t-SUBSETS ARE COMPLEMENTARY.  So the
+  order-swap (A,B) -> (B,A) sends A to its complement.  If A's
+  complement is also a TRANSLATE of A, the order-swap is already in
+  the translation group and contributes no extra factor of 2.
+
+  (n,t) = (16,8):  t = n/2, disjoint pairs are COMPLEMENTARY;  subsets whose complement is a translate: 278 of 12870
+  (n,t) = (16,4):  t < n/2, disjoint pairs are NOT complementary -- the order-swap is independent of translation
+  (n,t) = (8,4):  t = n/2, disjoint pairs are COMPLEMENTARY;  subsets whose complement is a translate: 22 of 70
+  (n,t) = (8,2):  t < n/2, disjoint pairs are NOT complementary -- the order-swap is independent of translation
+  (n,t) = (12,6):  t = n/2, disjoint pairs are COMPLEMENTARY;  subsets whose complement is a translate: 72 of 924
+
+  NOT ALL SUBSETS COLLAPSE -- 278 of 12870 at (16,8) -- BUT THAT IS
+  ENOUGH: it makes SOME orbits of size n rather than 2n, and the gcd
+  of the counts is then n.  A single short orbit drops the quantum.
+  SO THE QUANTUM IS 2n WHEN t < n/2 AND CAN DROP TO n WHEN t = n/2.
+  n=16 (t=8) and n=32 (t=8) are the two banked cells with t = n/2 and
+  t < n/2 respectively -- and n=32's quantum WAS 2n, consistent.
+  THE ODD CELL OUT IS EXPLAINED BY ITS t, NOT BY ITS SAMPLE SIZE.
+
+==============================================================================
+5. THE PREDICTOR QUESTION -- answered structurally, without a search
+==============================================================================
+  THE CLAIM TO TEST: at q = 1 a collision is an equation among FIXED
+  algebraic integers, so N(p) does not depend on p through any
+  congruence -- it counts how many of a FIXED, p-INDEPENDENT list are
+  DIVISIBLE BY THE PRIME ABOVE p.
+
+  SETUP.  The syndrome of a t-subset S is sum_{x in S} z^x with z a
+  primitive n-th root of unity in F_p.  Two disjoint subsets S, S'
+  collide iff delta = sum_{S} zeta^x - sum_{S'} zeta^x, an element of
+  Z[zeta_n] DETERMINED BY (S,S') ALONE, satisfies delta = 0 mod p_frak.
+  The delta list is therefore fixed once n and t are fixed; only the
+  EVALUATION z changes with p.
+
+  VERIFIED AT (n,t) = (16,4).  Building the fixed delta list once:
+    ordered disjoint pairs = 900,900
+    DISTINCT delta vectors  = 900,900   (p-independent)
+
+             p     z  N by census  N by delta-divisibility  match
+            17     3       53,040                   53,040   True
+            97     8        8,912                    8,912   True
+           113    35        8,000                    8,000   True
+           193     3        4,480                    4,480   True
+           241    44        3,648                    3,648   True
+           337    30        2,176                    2,176   True
+           353    36        2,144                    2,144   True
+           401    30        1,984                    1,984   True
+           433   151        1,888                    1,888   True
+           449    35        1,472                    1,472   True
+  ALL MATCH: True
+
+  SO N(p) IS EXACTLY 'HOW MANY OF A FIXED FINITE LIST OF ALGEBRAIC
+  INTEGERS ARE KILLED BY THE PRIME ABOVE p'.  THREE CONSEQUENCES,
+  ALL OF WHICH THE DATA ALREADY SHOWS:
+   (i) N IS NOT A FUNCTION OF E.  E is smooth in p (E ~ M/p);
+       divisibility of a fixed integer by p is not.  The 'wiggle' is
+       not noise around a curve -- THERE IS NO CURVE.
+   (ii) THE MEAN IS E.  Each fixed nonzero delta is killed by p with
+       heuristic density 1/p, so the expected count is (#delta)/p,
+       WHICH IS THE ANNEALED FORMULA ITSELF.  Section 2's mean ~ 1 is
+       this identity showing up in data.
+   (iii) THE QUANTUM IS AN ORBIT.  Translations and the order-swap act
+       on the delta list and preserve divisibility, so counts come in
+       orbits -- which is section 3's 2n, and section 4's drop to n
+       exactly where the two actions coincide.
+
+  AND IT NAMES THE PREDICTOR, WHICH IS THE REGISTERED QUESTION'S
+  ANSWER IN THE WRONG SHAPE FROM THE BRIEF'S POINT OF VIEW:
+    p_frak | delta  ==>  p | Norm_{Q(zeta_n)/Q}(delta).
+  THE PREDICTOR IS NOT A CONGRUENCE ON p AND NOT AN ORDER CONDITION.
+  It is DIVISIBILITY OF A FIXED FINITE SET OF NORMS BY p.  Candidate
+  predictors of the form 'p mod small moduli' CANNOT WORK, because
+  the norms are fixed integers with no congruence structure in p --
+  a congruence class contains both divisors and non-divisors of any
+  fixed integer.  THIS IS A NEGATIVE RESULT ABOUT THE SEARCH SPACE
+  AND IT IS OBTAINED WITHOUT RUNNING THE SEARCH.
+
+==============================================================================
+6. THE BRACKET CONCEPT, AND WHAT R244's OWN ARGUMENT MUST NOW SAY
+==============================================================================
+  A 'crash bracket' is defined as (last nonzero, first zero) along a
+  scan in p.  THAT IS ONLY WELL-DEFINED IF N IS MONOTONE IN p.  It is
+  not.  Direct evidence, at fixed E, from this run:
+    target 14.0: orbit counts in p-order [35, 35, 35, 0, 0, 45, 70, 10, 0, 105]
+    target 13.5: orbit counts in p-order [45, 90, 70, 103, 0, 35, 55, 45, 45, 45]
+    target 13.0: orbit counts in p-order [35, 70, 80, 73, 0, 0, 45, 35, 0, 10]
+  ZEROS SIT BETWEEN NONZEROS AT THE SAME E.  A scan that happens to
+  sample one of those primes reports a 'crash'; a scan that samples
+  its neighbour reports a count of 35 to 105 orbits.
+
+  THE PRIOR JSON's SELF-CONTRADICTION IS THE SAME PHENOMENON AND IS
+  NOW DIAGNOSED RATHER THAN MERELY FLAGGED.  Its n=16 rows run
+  N = 128, 0, 32, 0 at ascending p, so 'last nonzero / first zero'
+  legitimately picks (p=97, p=241) OR (p=577, p=1297) depending on
+  which adjacent pair the convention lands on -- the two entries
+  R244 flagged are BOTH CORRECT READINGS OF THE SAME DATA.  NEITHER
+  IS STALE.  THE CONCEPT IS.
+
+  CONSEQUENCE FOR R244's OWN ARGUMENT, RE-TYPED EXPLICITLY.
+  R244 gave three independent reasons the sharpening claim fails:
+    (i)  t/n unmatched -- STANDS, untouched by this round.
+    (ii) the first zero is ONE PRIME against a large neighbour swing
+         -- STANDS AND IS UPGRADED: R244 inferred the swing from
+         adjacent-E neighbours; this run measures it AT FIXED E, which
+         is the controlled version of the same argument.
+    (iii) 'the matched-t bracket is non-monotone, 10.90 -> 14.31 ->
+         13.73' -- WITHDRAWN AS AN ARGUMENT.  It compared bracket
+         LOCATIONS, and a bracket location is not an observable.  The
+         three numbers are prime-scatter artefacts and cannot support
+         OR undermine anything.
+
+  BUT THE CONCLUSION STRENGTHENS RATHER THAN WEAKENS, because the
+  SHARPENING CLAIM WAS ITSELF STATED IN BRACKET LANGUAGE ('crash
+  bracket located, last nonzero 13.73 -> first zero 13.45').  R244
+  judged it NOT ESTABLISHED.  IT IS NOT EVEN WELL-POSED: it refers to
+  a quantity that does not exist.  Withdrawing my own reason (iii)
+  costs nothing because (i) and (ii) are each sufficient, and (ii) is
+  now measured rather than inferred.
