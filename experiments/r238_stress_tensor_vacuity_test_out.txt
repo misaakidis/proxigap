@@ -1,0 +1,142 @@
+
+==============================================================================
+5. THE VACUITY ROW'S FIRST PROSPECTIVE TEST -- RUN AS A DECISION PROCEDURE
+==============================================================================
+  R236's ROW, AS BANKED: 'a tool that computes what the crystal
+  already exhibits IN CLOSED FORM is VACUOUS on the crystal', i.e.
+    IF a theorem's HYPOTHESIS is a structure the crystal exhibits in
+    closed form, THEN its CONCLUSION is already available.
+
+  R236's SCOPE CLAUSES, AS BANKED (the test's instrument):
+   (S1) applies to CLASSIFICATION-TYPE results (output = an invariant,
+        a conjugacy, a subgroup, a normal form);
+   (S2) does NOT apply to theorems outputting a BOUND or INEQUALITY on
+        a quantity the crystal does not already know;
+   (S3) predicts VACUITY (no new content), NOT falsity;
+   (S4) REFUTATION CONDITION: an external classification theorem whose
+        input the crystal exhibits in closed form which NEVERTHELESS
+        yields a constraint the corpus did not already have.
+
+  THE DECISION PROCEDURE, applied to each candidate:
+
+  --- Einstein manifolds
+      hypothesis (input) : a metric g and its Ricci tensor R_mu_nu
+      output type        : the condition R_mu_nu = Lambda g_mu_nu (a classification of metrics)
+      classification-type (S1)?           YES
+      crystal EXHIBITS the input in closed form?  NO
+      why: R193/R194 REFUSE the metric on four grounds; R160 banks 'SPACE NEVER WARPS -- contraction, not curvature'; R239's own consult has the Ricci TENSOR undefined with only the FUNCTION (expansion) seated.
+      -> **OUT OF SCOPE**.  The row's antecedent is FALSE:
+         the crystal does not exhibit the input, it LACKS it.
+         Failure mode is NO-REFERENT (a precondition failure),
+         NOT vacuity.
+
+  --- Osserman manifolds
+      hypothesis (input) : a metric g and its Jacobi/curvature operator
+      output type        : constancy of the curvature operator's eigenvalues (a classification)
+      classification-type (S1)?           YES
+      crystal EXHIBITS the input in closed form?  NO
+      why: Same missing input: no metric, no curvature operator.  Q has an integer spectrum (R119) but Q is not a curvature operator and no map is exhibited.
+      -> **OUT OF SCOPE**.  The row's antecedent is FALSE:
+         the crystal does not exhibit the input, it LACKS it.
+         Failure mode is NO-REFERENT (a precondition failure),
+         NOT vacuity.
+
+  --- Ornstein (R211, retrospective control)
+      hypothesis (input) : a measure-preserving system's conjugacy class
+      output type        : Bernoulli classification up to conjugacy
+      classification-type (S1)?           YES
+      crystal EXHIBITS the input in closed form?  YES
+      why: R211: 'the doubling map's conjugacy IS the binary expansion' -- the crystal EXHIBITS the input in closed form.
+      -> IN SCOPE.  Row predicts VACUITY.
+
+  --- Abelian HSP (R235, retrospective control)
+      hypothesis (input) : a hidden subgroup of an abelian group
+      output type        : the subgroup
+      classification-type (S1)?           YES
+      crystal EXHIBITS the input in closed form?  YES
+      why: The subgroup lattice is a chain, every member mu_{2^j} = <2^{v-j}>, written down by formula -- EXHIBITED in closed form.
+      -> IN SCOPE.  Row predicts VACUITY.
+
+
+==============================================================================
+5b. THE VERDICT, AND WHY IT IS INFORMATIVE RATHER THAN A NULL RESULT
+==============================================================================
+  THE PRE-REGISTERED PREDICTION (brief section 5) was that the row
+  'predicts these classifications are no-referent/VACUOUS on the
+  crystal'.  THAT SENTENCE CONFLATES TWO DIFFERENT FAILURE MODES, and
+  R236's scope statement -- written before these pages were read --
+  separates them:
+
+    VACUITY      : the crystal HAS the structure, in closed form, so
+                   the tool returns its own input.  (R211, R235)
+    NO-REFERENT  : the crystal LACKS the structure entirely, so the
+                   tool's hypothesis has no instance and the tool
+                   cannot be applied at all.  (Einstein, Osserman)
+
+  EINSTEIN AND OSSERMAN ARE NO-REFERENT, NOT VACUOUS: both take a
+  METRIC and a CURVATURE tensor as input, and the crystal has neither
+  (R193/R194 refuse the metric on four grounds; R160: 'SPACE NEVER
+  WARPS -- contraction, not curvature').  A tool cannot return its own
+  input when its input does not exist.
+
+  SO THE TEST RETURNS **NOT-APPLICABLE**, AND THAT IS THE RESULT:
+   * the vacuity row gets NO prospective confirmation and REMAINS AT
+     TWO RETROSPECTIVE INSTANCES (R211, R235);
+   * the row's SCOPE IS CONFIRMED TIGHT ENOUGH -- it correctly EXCLUDES
+     the adjacent failure mode it could easily have absorbed;
+   * and had the row been stated loosely ('powerful theorems give
+     nothing here'), it would have claimed these two as confirmations
+     and been UNFALSIFIABLE.  The scope clauses did the work they were
+     written for.
+
+  THE HONEST LEDGER ENTRY: prospective test ATTEMPTED, returned
+  OUT-OF-SCOPE; no confirmation, no refutation; the distinction
+  between VACUITY and NO-REFERENT is added to the row as a fifth
+  clause so the next prospective test is cleaner.
+
+==============================================================================
+CONSULT CATCHES AGAINST THE BRIEF (carried into the entry)
+==============================================================================
+  CATCH 1 (inherited from R237, applied here): the brief's section 1
+  calls 'mass = the weight t (R194 section 4, BANKED)' the strongest
+  seat in the dictionary.  R194 item (6) DECLINED it: 'mass = weight'
+  and 'spin = filtered residue' 'place OBSERVED quantities onto
+  in-model ones with no map exhibited, so BOTH ARE DECLINED and kept
+  as VOCABULARY'.  THE RED T-BLOCK ROW IS VOCABULARY-GRADE.
+
+  CATCH 2: the brief says 'R171b banked the absence of a
+  Lorentz-covariant stress tensor'.  R171b BANKED NO SUCH THING -- it
+  found the CITE ITSELF was a failure: 'ONE OF THE BRIEF'S THREE CITED
+  ABSENCES WAS NOT BANKED AT ALL ... The corpus row is
+  PROPOSED.STRESS.TENSOR...UNADJUDICATED, at status OPEN, whose own
+  text reads "nothing below may be cited as banked"'.  R171b then
+  REBUILT the leg on R62: 'no boosts means no Lorentz covariance for
+  ANY object, so the hypothesis fails WITHOUT NEEDING TO KNOW WHETHER
+  THE MODEL HAS A STRESS TENSOR'.
+  -> The flagship's CAUSE (R62) is right and is exactly the leg R171b
+     rebuilt; but WHETHER A STRESS-TENSOR-SHAPED OBJECT EXISTS REMAINS
+     OPEN, so 'the crystal keeps separate ledgers' may not assert the
+     packaging's absence as banked.
+
+  CATCH 3: section 3's 'the crystal's conservation is STRONGER than
+  GR's -- unconditional where GR's is Killing-conditional'.  MISTYPES:
+  GR's Bianchi-derived div T = 0 is ALSO unconditional; what needs a
+  Killing vector is extracting a conserved SCALAR CHARGE.  The precise
+  contrast: BOTH have unconditional identities, and the crystal
+  additionally yields a conserved NUMBER (log2 C(n,t)) with NO
+  symmetry, where GR needs a Killing vector to get a number.  'Stronger'
+  compares a global bookkeeping identity to a local current and is
+  dropped; the charge-side contrast is what types.
+
+  CATCH 4: section 3 proposes wiring 'Bianchi = the Noether-II identity
+  of diffeo invariance'.  R138.5 banked NOETHER II AS NOT POSABLE -- 
+  'Noether II needs a symmetry parametrised by ARBITRARY FUNCTIONS on
+  the base ... the eps-family is a ONE-PARAMETER DEFORMATION' -- and a
+  companion row records 'the SECOND theorem CONFIRMED ABSENT'.  So the
+  correspondence cannot be wired IN-MODEL: there is no Noether II here
+  to identify Bianchi's role with.  The GR-side statement is [OK]
+  own-knowledge and stays on the GR side of the two-row.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a matter-side table, four catches, one scope result
+==============================================================================

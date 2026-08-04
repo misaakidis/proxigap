@@ -45653,3 +45653,161 @@ R194's not-definable row blocking the stronger reading independently, since one 
 of a structure that has no referent.
 
 ---
+
+## R238 (the matter side; and the vacuity row's first prospective test) — **the prospective test returns OUT-OF-SCOPE, and that is the result: Einstein and Osserman manifolds are NO-REFERENT, not VACUOUS — they take a metric and a curvature tensor as input and the crystal has neither, so the row's antecedent is FALSE and the tools cannot return an input that does not exist.** The row therefore gains **no prospective confirmation and stays at two retrospective instances**, while its scope is confirmed **tight enough to exclude the adjacent failure mode it could have absorbed** — had it been stated loosely it would have claimed both as confirmations and been unfalsifiable. The flagship (T's unity = the R62 absence) banks with its cause intact but its cited support corrected: **R171b banked no stress-tensor absence — it found that cite was itself a failure and rebuilt the leg on R62** — so whether a stress-tensor-shaped object exists remains **OPEN** (2026-08-04)
+
+*Adjudicates `notes/stress_tensor_efe_machinery.md` ("For R238" is the spec). Verification in
+`experiments/r238_stress_tensor_vacuity_test.py`, transcript `..._out.txt` — the vacuity test is run as an
+explicit decision procedure over R236's own banked scope clauses. Consult-backwards on R236 (the row and
+its scope), R171b (decisive — the cite failure), R193 row 5 (Bianchi), R138.5 (Noether II not posable),
+R194 items (5)/(6) via R237's corrections, R160, R230, R21. **The R237 corrections are carried at their
+corrected grades throughout. Dictionary layer; two-row on every physical contact; [OK] marks own-knowledge
+physics. BIT-GAIN 0.***
+
+### R238.0 The adjudication
+
+```text
+   ITEM e   THE PROSPECTIVE TEST, RUN AS A DECISION PROCEDURE OVER R236's BANKED SCOPE CLAUSES, AND IT
+   [MEAS]   RETURNS OUT-OF-SCOPE.  THE ROW: "IF a theorem's HYPOTHESIS is a structure the crystal
+   [MAND]   exhibits IN CLOSED FORM, THEN its CONCLUSION is already available."  THE TEST: Einstein
+            manifolds (input: a metric g and its Ricci tensor; output: the classification R_uv = Lambda
+            g_uv) and Osserman manifolds (input: a metric and its Jacobi/curvature operator; output:
+            constancy of eigenvalues).  BOTH ARE CLASSIFICATION-TYPE, SO CLAUSE (S1) ADMITS THEM.  BUT
+            THE ANTECEDENT IS FALSE: THE CRYSTAL DOES NOT EXHIBIT THEIR INPUT IN CLOSED FORM -- IT LACKS
+            IT.  R193/R194 REFUSE THE METRIC ON FOUR GROUNDS and R160 banks "SPACE NEVER WARPS --
+            CONTRACTION, NOT CURVATURE"; Q has an integer spectrum (R119) but Q is not a curvature
+            operator and no map is exhibited
+   ITEM e2  SO THE BRIEF'S PRE-REGISTERED PREDICTION CONFLATED TWO FAILURE MODES, AND R236's SCOPE --
+   [CORR]   WRITTEN BEFORE THESE PAGES WERE READ -- SEPARATES THEM.  The brief predicted the row makes
+   [MAND]   these "no-referent/VACUOUS".  THOSE ARE NOT THE SAME THING.  VACUITY: the crystal HAS the
+            structure in closed form, so the tool RETURNS ITS OWN INPUT (R211's conjugacy, R235's
+            subgroup lattice).  NO-REFERENT: the crystal LACKS the structure entirely, so the tool's
+            hypothesis has NO INSTANCE and the tool cannot be applied at all (Einstein, Osserman).  A
+            TOOL CANNOT RETURN ITS OWN INPUT WHEN ITS INPUT DOES NOT EXIST
+   ITEM e3  THE VERDICT AND WHY IT IS INFORMATIVE RATHER THAN A NULL RESULT.  (i) THE VACUITY ROW GAINS
+   [MAND]   NO PROSPECTIVE CONFIRMATION AND REMAINS AT TWO RETROSPECTIVE INSTANCES (R211, R235).  (ii)
+            ITS SCOPE IS CONFIRMED TIGHT ENOUGH: it correctly EXCLUDES the adjacent failure mode it
+            could easily have absorbed.  (iii) AND THAT IS THE POINT OF HAVING STATED IT -- had the row
+            been written loosely ("powerful theorems give nothing here") it would have CLAIMED BOTH AS
+            CONFIRMATIONS AND BEEN UNFALSIFIABLE.  THE SCOPE CLAUSES DID THE WORK THEY WERE WRITTEN FOR.
+            (iv) A FIFTH CLAUSE IS ADDED so the next prospective test is cleaner: THE ROW DOES NOT COVER
+            NO-REFERENT CASES, WHICH ARE PRECONDITION FAILURES (R113's test) AND A DIFFERENT CATEGORY
+   ITEM a   THE T-BLOCK TABLE, AT THE GRADES R237 ESTABLISHED.  RED T_tt (energy including mass): the
+   [CORR]   brief calls "mass = the weight t (R194 §4, BANKED)" the STRONGEST SEAT IN THE DICTIONARY.
+   [MAND]   IT IS NOT BANKED: R194 item (6) reads "'mass = weight' and 'spin = filtered residue' place
+            OBSERVED quantities onto in-model ones with NO MAP EXHIBITED, so BOTH ARE DECLINED and kept
+            as VOCABULARY".  THE RED ROW IS VOCABULARY-GRADE, and every downstream candidate resting on
+            it inherits that grade.  BLUE T_ti and off-diagonals: the CONTENTS have banked seats
+            individually and their ROUTING is the content -- the erasure flux runs RADIALLY to the
+            ledger (R142's Landauer rows; R193 skeleton row 3's dQ = TdS as bookkeeping) and the
+            rotation-number current runs ANGULARLY (R103/R161) -- two different axes, which is why no
+            single object carries both
+   ITEM a2  THE FLAGSHIP BANKS WITH ITS CAUSE INTACT AND ITS SUPPORT CORRECTED -- THE ROUND'S SECOND
+   [CORR]   CATCH.  The brief: "R171b banked the absence of a Lorentz-covariant stress tensor".  R171b
+   [MAND]   BANKED NO SUCH THING; it found THE CITE ITSELF WAS A FAILURE: "ONE OF THE BRIEF'S THREE
+            CITED ABSENCES WAS NOT BANKED AT ALL ... The corpus row is PROPOSED.STRESS.TENSOR ...
+            UNADJUDICATED, at status OPEN, whose own text reads 'nothing below may be cited as banked'".
+            R171b then REBUILT the leg on R62: "no boosts means no Lorentz covariance for ANY object, so
+            the hypothesis fails WITHOUT NEEDING TO KNOW WHETHER THE MODEL HAS A STRESS TENSOR".  SO THE
+            FLAGSHIP'S CAUSE IS EXACTLY THE LEG R171b REBUILT, AND IT STANDS: in SR/GR T is ONE tensor
+            because BOOSTS rotate its blocks into each other [OK], and the crystal has no boosts (R62),
+            so the crystal keeps SEPARATE accounts -- energy, radial erasure flux, angular current --
+            that boost symmetry would weld.  BUT WHETHER A STRESS-TENSOR-SHAPED OBJECT EXISTS AT ALL
+            REMAINS OPEN, so the packaging's ABSENCE may not be asserted as banked; what is banked is
+            that NO object here can be Lorentz-covariant
+   ITEM a3  AND IT EXTENDS ANTI-RELATIVITY-BY-ONE-ABSENCE TO THE MATTER SIDE, STITCHED TO R236c's ROOT.
+   [NAME]   R236c banked R62 as the single root with four faces (no signature, no light cone, absolute
+   [MAND]   simultaneity, preferred foliation).  R237 added the metric's GREEN BLOCK as a fifth face.
+            THIS ROUND ADDS A SIXTH: THE STRESS-ENERGY TENSOR'S UNITY.  R214's tests: RESTATEMENT --
+            it is a new face, not a re-description of the others (it concerns the MATTER side's
+            packaging where the green block concerns the METRIC's); SCOPE -- it is a statement about
+            what boost symmetry would WELD, not a claim that the crystal has the pieces in
+            tensor-shaped form
+   ITEM b   THE GREEN DIAGONAL: DUST AT THE FREE LEVEL, WITH THE PRESSURE BUDGET IN THE LAMBDA TERM.
+   [NAME]   The fold is CONTENT-BLIND (R193 skeleton row 1) and interactions are layer debts, so free
+   [MAND]   configurations do not push on each other: the free matter is PRESSURELESS DUST (w = 0).  The
+            only pressure in the model's cosmological seats is the vacuum term (w = -1), which is where
+            R230's triage already put the dark component -- and R230's grades travel: w = -1 is
+            SHAPE-CONSISTENT and EARNS NOTHING (no informative FOR side, R208), while every NUMBER is
+            REFUSED.  COHERENCE CHECK, STATED: the trace-reversed EFE makes the weak-field source
+            rho + 3p [OK], which for dust is rho alone -- consistent with the red row, though that row
+            is VOCABULARY-GRADE per item (a), so the coherence is between a vocabulary placement and a
+            shape, not between two banked numbers
+   ITEM c   BIANCHI IS ALREADY BANKED AND IS RE-CITED, NOT RE-DERIVED: R193 skeleton row 5,
+   [CONF]   "CONSERVATION/BIANCHI = ACCESSIBLE + LEDGER = log2 C(n,t) (R157) -- the Bianchi role played
+            by an ARITHMETIC IDENTITY".  Nothing is added
+   ITEM c2  THE KILLING CONTRAST MISTYPES AS BRIEFED AND IS CORRECTED INTO SOMETHING TRUE -- THE THIRD
+   [CORR]   CATCH.  The brief: "the crystal's conservation is STRONGER than GR's -- unconditional where
+            GR's is Killing-conditional".  GR's Bianchi-derived div T = 0 IS ALSO UNCONDITIONAL; what
+            needs a Killing vector is extracting a conserved SCALAR CHARGE [OK].  THE PRECISE CONTRAST:
+            BOTH SIDES HAVE UNCONDITIONAL IDENTITIES, AND THE CRYSTAL ADDITIONALLY YIELDS A CONSERVED
+            NUMBER -- log2 C(n,t) -- WITH NO SYMMETRY, WHERE GR NEEDS A KILLING VECTOR TO GET A NUMBER.
+            "Stronger" compares a global bookkeeping identity to a local current and is DROPPED; the
+            charge-side contrast is what types
+   ITEM c3  AND THE NOETHER-II CORRESPONDENCE CANNOT BE WIRED IN-MODEL -- THE FOURTH CATCH.  The brief
+   [CORR]   proposes "Bianchi = the Noether-II identity of diffeo invariance".  R138.5 banked NOETHER II
+   [MAND]   AS NOT POSABLE -- "Noether II needs a symmetry parametrised by ARBITRARY FUNCTIONS on the
+            base and returns DIFFERENTIAL IDENTITIES among the field equations; the eps-family is a
+            ONE-PARAMETER DEFORMATION OF THE DOMAIN" -- with a companion row recording "the SECOND
+            theorem CONFIRMED ABSENT".  THERE IS NO NOETHER II HERE TO IDENTIFY BIANCHI'S ROLE WITH.
+            The GR-side statement is [OK] own-knowledge and stays on the GR side of the two-row; and
+            Noether I is separately declined (finite groups have no infinitesimal generators, R35's
+            standing decline).  SO CONSERVATION HOLDS WITH NEITHER NOETHER THEOREM AVAILABLE, which is
+            the honest and stronger-sounding fact: IT IS BOOKKEEPING, NOT A CHARGE
+   ITEM d   THE DRESSING FENCES, ONE LINE EACH.  10 COMPONENTS -> 6 + 4 GAUGE: the four are
+   [MAND]   DIFFEOMORPHISM choices and the crystal has no diffeomorphisms to choose, so there is no map
+            to R221's gauge -- a different object (and R237 already fenced the "twisting" word
+            collision).  SIGN CONVENTIONS: doubly empty -- a convention on a sign that has no referent,
+            since R194 item (5) makes the signature NOT DEFINABLE rather than merely absent.  "TEN
+            COUPLED NONLINEAR PDEs": the DRESSING's difficulty, not the skeleton's; the model's
+            counterpart is R193 §3's five-line table (theta = -ln 2; dQ = TdS; the budget identity; the
+            area law; content-blindness), re-cited
+   ITEM f   THE SCHWARZSCHILD RECIPROCITY RHYME IS DICTIONARY-GRADE AT BEST, AND ITS IN-MODEL LEG IS
+   [CORR]   SMALLER THAN THE BRIEF SAYS.  The pasted matrix has ONE free function appearing twice,
+   [MAND]   reciprocally [OK, and COORDINATE-DEPENDENT -- areal/Schwarzschild coordinates, R194's zoo
+            fence].  The brief's in-model leg cites "the remaining budget v - k -- already banked as the
+            lapse (R194 §3)", but R237 established that placement is DECLINED AS A PHYSICAL
+            IDENTIFICATION, leaving only "the budget is exhausted at the boundary".  SO THE RHYME PAIRS
+            A COORDINATE-DEPENDENT GR FACT WITH AN IN-MODEL SENTENCE WHOSE PHYSICAL IDENTIFICATION IS
+            DECLINED -- it banks ONLY as a dictionary rhyme with both fences stated, and carries no
+            weight in any argument.  R240 inherits this size for its Schwarzschild re-cites
+   FENCE   VERBATIM.  THE PROSPECTIVE TEST RETURNED OUT-OF-SCOPE: NO CONFIRMATION AND NO REFUTATION, and
+   [MAND]  the vacuity row REMAINS AT TWO RETROSPECTIVE INSTANCES.  Einstein and Osserman are
+           NO-REFERENT (a precondition failure, R113's test) and NOT vacuity instances; A FIFTH SCOPE
+           CLAUSE IS ADDED to the row recording that distinction.  THE RED T-BLOCK ROW IS
+           VOCABULARY-GRADE (R194 item 6 declined mass = weight), and every candidate resting on it
+           inherits that grade -- R240's horizon-level-vs-weight candidate is put on notice.  R171b
+           BANKED NO STRESS-TENSOR ABSENCE: it found the cite was a failure against an OPEN row and
+           REBUILT the leg on R62, so WHETHER A STRESS-TENSOR-SHAPED OBJECT EXISTS REMAINS OPEN and the
+           flagship asserts only that NO object here can be Lorentz-covariant.  "THE CRYSTAL'S
+           CONSERVATION IS STRONGER THAN GR's" IS DROPPED; the charge-side contrast is the true form.
+           NOETHER II IS NOT POSABLE (R138.5) so the Bianchi=Noether-II correspondence stays on the GR
+           side of the two-row.  THE SCHWARZSCHILD RHYME IS DICTIONARY-GRADE with the coordinate fence
+           AND the declined-lapse grade both stated.  w = -1 EARNS NOTHING and every number stays
+           REFUSED (R230).  ADM/weak-field/EFE/Killing/trace-reversed physics is OWN-KNOWLEDGE and
+           UNSCANNED.  A0 untouched.  THE COUNTING LAW: a matter-side table, four catches and a scope
+           result supply no constraint, bound or computation on harith -- every phrasing is a LENS on
+           family B (the 263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The vacuity row's first prospective test — pre-registered in this
+brief *before* R236 banked the row, and run here as an explicit decision procedure over R236's own scope
+clauses — returns **OUT-OF-SCOPE**, because Einstein and Osserman manifolds take a **metric and a curvature
+tensor** as input and the crystal has neither (R193/R194 refuse the metric on four grounds; R160: *"space
+never warps — contraction, not curvature"*), so the row's antecedent is **false** and these are
+**NO-REFERENT** rather than **VACUOUS**: a tool cannot return its own input when its input does not exist.
+That is informative rather than null — the row gains **no prospective confirmation and stays at two
+retrospective instances**, but its scope is confirmed **tight enough to exclude the adjacent failure mode**,
+and a loosely stated version would have claimed both as confirmations and been unfalsifiable, so the scope
+clauses did exactly the work they were written for (a fifth clause is added recording the
+vacuity/no-referent distinction). The matter side banks at corrected grades throughout: the red `T_tt` row
+is **vocabulary-grade** (R194 declined *mass = weight*), the flagship's cause survives because **R171b had
+already rebuilt that very leg on R62 after finding the stress-tensor cite was itself a failure against an
+OPEN row** — leaving whether a stress-tensor-shaped object exists **open**, so only "no object here can be
+Lorentz-covariant" is asserted — the Killing contrast is corrected from *"stronger than GR"* to the true
+charge-side form (both sides have unconditional identities; the crystal alone gets a conserved **number**
+without a symmetry), and **Noether II is not posable** (R138.5), so conservation here holds with *neither*
+Noether theorem available, being bookkeeping rather than a charge.
+
+---
