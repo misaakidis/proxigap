@@ -42478,3 +42478,133 @@ banked inversion pays on **neither**, which is a real difference between the two
 one more similarity.
 
 ---
+
+## R213 (the ternary-spanning sweep adjudicated) — **the exported open problem is answered NO, the wall's relocation is resolved, and the char-0 core is CONFIRMED to be the block family** (every one of its members block-periodic, 0 of 18 with full period) — but the core is **18 words, not 12**: exact integer arithmetic splits it 12 of support 8 plus **6 of support 16 that are also char-0 dark**, so at `p = 769` the annealed population is **zero, not six**, which *strengthens* the mechanism; and **my own R209 pricing is corrected** — L1's spanning is `p`-dependent while the Λ null is measured `p`-independent, so the family is **THREE nulls of one shape and one expelled member**, on the first inequivalence the family has actually seen (2026-08-04)
+
+*Adjudicates `notes/mds_ternary_spanning.md` and `experiments/mds_ternary_spanning.*` (instrument commit
+`ed9b549`), which is **measurement, not claim**. Verification in
+`experiments/r213_core_identification.py`, transcript `experiments/r213_core_identification_out.txt` —
+darkness tested in **exact integer arithmetic** in `ℤ[ζ_16]` (using `ζ^8 = −1`, so `1..ζ^7` is a ℤ-basis),
+not in floating point. **Counting law throughout; the prize regime is projected, not measured, and is
+stamped as such.***
+
+### R213.0 Verdicts
+
+```text
+   ITEM 1  THE EXPORTED OPEN PROBLEM IS ANSWERED IN THE NEGATIVE, AND THE WALL R209 RELOCATED IS NOW
+   [THM]    RESOLVED.  R209 asked, having pushed the question out of the sporadic sector: DOES THE
+   [MAND]   {-1,0,1} SUBLATTICE OF AN MDS CODE ALREADY SPAN IT?  THE ANSWER IS NO.  43 cells, 24 span
+            and 19 deficit, with the smallest counterexample IN THE CORPUS'S OWN FAMILY -- band m = 8,
+            C = {0,1,2}, p = 17: two ternary codewords, rank 1 of 5, MDS verified by exhaustive minors.
+            THE RELOCATION WAS THE RIGHT MOVE AND IT PAID: stated as a coding-theory question the wall
+            fell in one sweep
+   ITEM 2  L1's GENERALITY FALLS ON p-DEPENDENCE, AND L1 ITSELF IS UNTOUCHED -- THE DISTINCTION IS THE
+   [CORR]   BUILDER'S AND IT IS EXACTLY RIGHT.  The same [16,13,4] band kernel SPANS at p = 17 and
+   [MAND]   p = 97 -- L1's own cells, its gate reproduced 13/13 -- and DROPS TO RANK 10 AT p = 193 AND
+            RANK 3 AT p = 769.  So spanning is NOT a property of the band kernel and a fortiori not of
+            MDS-ness.  L1 STANDS AT ITS CELLS; WHAT FALLS IS THE CLAIM THAT IT HOLDS GENERALLY
+   ITEM 3  THE CHAR-0 CORE'S IDENTIFICATION IS CONFIRMED, WHICH THE COMMISSION ASKED ME TO VERIFY:
+   [MEAS]   THE CORE IS THE BLOCK FAMILY.  Enumerated exhaustively at n = 16, C = {0,1,2} in exact
+   [EXACT]  integer arithmetic: EVERY char-0 dark ternary vector is BLOCK-PERIODIC, periods 2 and 4
+            only, and 0 OF THEM HAS FULL PERIOD n.  So the p-independent floor is exactly the
+            block/sigma-invariant family, as the brief conjectured, and the identification is now
+            measured rather than presumed
+   ITEM 3b BUT THE CORE IS EIGHTEEN WORDS, NOT TWELVE, AND THE CORRECTION STRENGTHENS THE MECHANISM
+   [CORR]   RATHER THAN WEAKENING IT.  Exact enumeration returns 18 char-0 dark ternary vectors,
+   [MAND]   splitting by support as TWELVE OF SUPPORT 8 AND SIX OF SUPPORT 16.  The note's "12" is the
+            support-8 half; the six full-support words are ALSO char-0 dark, hence in the code at
+            EVERY admissible prime.  CONSEQUENCE FOR THE BOOKKEEPING: the note reads "at p = 769 the
+            total is 18 = the 12-word core plus 6 accidental ones", and THE SIX ARE NOT ACCIDENTAL --
+            THEY ARE CORE.  SO AT p = 769 THE ANNEALED POPULATION IS ZERO, NOT SIX, and the annealed
+            part has died COMPLETELY by that prime rather than leaving a residue.  The conclusion is
+            unchanged and cleaner
+   ITEM 3c AND THE RANK CONCLUSION IS UNAFFECTED, VERIFIED SEPARATELY: rank over Q of the twelve is 3,
+   [EXACT]  of the six is 3, and of all eighteen is 3.  THE SIX ADD NO RANK -- they lie in the span of
+            the twelve.  So "the core spans 3 of 13" stands exactly as the note states it
+   ITEM 4  THE TWO-INFINITIES STITCH IS REFUSED AT THE TYPE CHECK, AS THE COMMISSION REQUIRED BEFORE
+   [PREC]   ANY STITCHING.  The annealed part dying as p grows IS the vertical/arithmetic shape of
+   [MAND]   R187's limit one -- p -> infinity at fixed n.  BUT R187's ROW ALREADY FENCES THIS: its
+            two-infinity families are ENSEMBLE limits, and it banks that the reversed-scope-stamp
+            family consists of TOWER limits, with "NO BRIDGE IS CLAIMED".  Here the object is a
+            population of TERNARY CODEWORDS, not a sporadic count, so a third kind of limit is in play
+            and NO ROUND MAY MERGE THEM.  WHAT IS PERMITTED IS THE OBSERVATION THAT THE SHAPE RECURS --
+            named, not identified, zero bits -- and R187's searched-and-not-found record for a bridge
+            stands unamended
+   ITEM 5  THE MONOMIAL ARGUMENT STAYS ONE STEP SHORT, AND IT CANNOT BE COMPLETED CHEAPLY -- WHICH IS
+   [PREC]   WORTH SAYING RATHER THAN LEAVING OPEN.  Its logic is exact: MDS-ness IS a monomial
+   [MAND]   invariant, ternary-ness IS NOT, so if ternary spanning followed from MDS-ness it would
+            survive every scramble; three scrambles at p = 769 give 0, 0, 0 ternary codewords.  THAT
+            SETTLES THE EXISTENTIAL STATEMENT, WHICH IS ALL THE WALL'S GENERALITY TURNED ON, AND THE
+            BUILDER SAYS SO WITHOUT OVERCLAIMING.  Completing it to a THEOREM would require a
+            statement about ALL monomial images or a constructive scramble, and the sweep supplies
+            neither; the gap is not arithmetic but quantificational, so no cheap completion exists.
+            EXISTENTIAL, NOT PROVED, AND THE DISTINCTION IS PART OF THE ROW
+   ITEM 6  THE WEIGHT STRUCTURE KILLS THE CLASSICAL MECHANISM'S ANALOGUE, WHICH IS THE PROOF-RELEVANT
+   [MEAS]   FINDING.  Minimum-weight ternary codewords span at ONLY 7 OF 35 cells, and the minimum
+            ternary weight is STRICTLY ABOVE the code's d at 25 OF 35 (d = 4 against minimum ternary
+            weights 6, 8, 10, 12, even 16).  So the MDS theorem's route -- minimum-weight codewords
+            span -- HAS NO TERNARY ANALOGUE HERE, and heavier words are needed.  This is exactly why
+            R209's "the classical neighbour supplies a spanning set we are not allowed to use" was the
+            right diagnosis, and the sweep now measures the size of the disallowance
+   ITEM 7  AND THE ROUND CORRECTS MY OWN R209 PRICING, WHICH IS THE ADJUDICATION THAT MATTERS MOST.
+   [CORR]   R209 banked FOUR NULLS OF ONE SHAPE counted as ONE, admitting L1's spanning as the fourth
+   [MAND]   on the reading "the sporadic restriction costs nothing", and said the four must be counted
+            as one UNTIL INEQUIVALENCE IS PROVED.  THIS SWEEP PROVES AN INEQUIVALENCE -- THE FIRST THE
+            FAMILY HAS SEEN -- AND IT PROVES THE FOURTH MEMBER OUT.  The Lambda-module null is measured
+            INDEPENDENT OF t AND p, four cells identical; L1's spanning is p-DEPENDENT, holding at
+            p = 17, 97 and failing at p = 193, 769.  A p-INDEPENDENT FACT AND A p-DEPENDENT ONE CANNOT
+            BE THE SAME FACT IN TWO COSTUMES
+   ITEM 7b SO THE CONSOLIDATION IS AMENDED: THE FAMILY IS THREE NULLS OF ONE SHAPE, PLUS ONE EXPELLED
+   [MAND]   MEMBER.  R159's valuation null, the tomography SPREAD and the Lambda-module null remain
+            counted as ONE pending an inequivalence among them, which still has not been shown.  L1's
+            SPANNING IS NO LONGER A MEMBER: at its own cells it is true and at larger p it is false, so
+            "the sporadic restriction costs nothing" IS A SMALL-p STATEMENT AND NOT A STRUCTURAL NULL.
+            NO ROUND MAY CITE R209's FOUR-COUNT; THE COUNT IS THREE, AND THE EXPULSION IS RECORDED AS
+            A CORRECTION TO R209 RATHER THAN A REVISION OF IT
+   ITEM 7c AND THE METHOD LESSON IS THE ONE R209 ITSELF NAMED, NOW WITH TEETH: a programme that keeps
+   [MAND]   finding the same null in new vocabulary should expect that SOME OF THE INSTANCES ARE NOT
+            THE SAME NULL, and the way to find out is to vary a parameter none of them was stated
+            over.  THE SWEEP VARIED p AND ONE MEMBER BROKE.  The conservative count was right to be
+            conservative and was wrong about WHICH WAY the correction would go -- it protected against
+            over-counting confirmations and the actual error was admitting a non-member
+   ITEM 8  THE PRIZE-REGIME EXTRAPOLATION IS STAMPED AND IS NOT A MEASUREMENT.  "In the prize's regime
+   [MAND]   only the core survives, and it spans 3 of 13" is PROJECTED from the G1b forward law
+            (T(m)/p^{r-1}, observed within ~25% across families) plus the char-0 core's p-independence.
+            IT IS MEASURED AT m <= 26 AND SMALL PRIMES AND IS NOT MEASURED AT n = 2^20.  m >= 28 IS OUT
+            OF REACH and the prize instance is UNTOUCHED.  The projection is stated as a projection
+            wherever it is cited
+   FENCE   VERBATIM.  THE OPEN PROBLEM IS ANSWERED NO, EXISTENTIALLY AND NOT BY PROOF; the monomial
+   [MAND]   argument settles the existential statement and no round may present it as a theorem about
+            all monomial images.  L1 IS UNTOUCHED AT ITS OWN CELLS and only its GENERALITY falls; the
+            13/13 gate reproduction is part of that statement.  THE CHAR-0 CORE IS THE BLOCK FAMILY --
+            measured, 0 of 18 with full period -- AND IT HAS EIGHTEEN MEMBERS, NOT TWELVE, with the six
+            full-support words CORE rather than accidental, so the annealed count at p = 769 IS ZERO;
+            the rank-3 conclusion is unaffected.  THE TWO-INFINITIES STITCH IS REFUSED AT THE TYPE
+            CHECK and R187's no-bridge record stands unamended; the recurring shape is NAMED, NEVER
+            IDENTIFIED.  THE PRIZE-REGIME STATEMENT IS A PROJECTION FROM SMALL m AND SMALL p, NEVER A
+            MEASUREMENT, and n = 2^20 is untouched.  R209's FOUR-COUNT IS SUPERSEDED BY THREE; L1's
+            spanning is EXPELLED from the one-null family as a small-p statement, and the remaining
+            three stay counted as ONE pending an inequivalence among them.  All five of the sweep's own
+            caveats travel: m >= 28 out of reach, small cells, family B existential via scrambles, no
+            proof, L1 untouched at its cells.  Dictionary throughout; A0 untouched.  THE COUNTING LAW:
+            a negative answer to a coding-theory question, a confirmed identification and a corrected
+            count supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The wall R209 pushed out of the sporadic sector and into coding
+theory **fell in one sweep, and in the negative**: the `{−1,0,1}` sublattice of an MDS code does *not*
+generally span it, with the smallest counterexample sitting in the corpus's own band family, and L1's
+generality falls specifically on **`p`-dependence** while L1 itself stands untouched at its own cells.
+The mechanism checks out and sharpens under exact arithmetic: the `p`-independent floor **is** the block
+family — every char-0 dark ternary vector is block-periodic, none has full period — but it has
+**eighteen** members rather than twelve, the six full-support words being core rather than accidental,
+so the annealed population at `p = 769` is **zero**, the annealed part having died completely rather
+than leaving a residue, and the rank-3 conclusion survives verbatim. And the round corrects **my own
+R209 pricing**: the Λ-module null is measured `p`-independent while L1's spanning is `p`-dependent, so
+they cannot be one fact in two costumes — **this is the first inequivalence the family has actually
+seen, and it proves the fourth member out**, leaving three nulls counted as one and one expelled, with
+the method lesson sharpened: the way to test a suspiciously repeating null is to vary a parameter none
+of its instances was stated over.
+
+---

@@ -1,0 +1,12 @@
+EXACT char-0 dark (rows 0,1,2), n=16: 18
+periods: Counter({4: 16, 2: 2})
+supports: Counter({8: 12, 16: 6})
+non-block members: 0
+
+rank(support-8 twelve) = 3
+rank(support-16 six)   = 3
+rank(all eighteen)     = 3
+
+=> the 6 full-support words add NO rank: they lie in the span of the 12.
+=> and being char-0 dark they are in the code at EVERY admissible p,
+   so they are CORE, not accidental.
