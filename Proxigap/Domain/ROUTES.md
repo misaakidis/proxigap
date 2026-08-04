@@ -46642,3 +46642,252 @@ invariant).
    constraint, bound or computation on the fibre-vs-block gap. BIT-GAIN 0.
    RENDERING MAP: not invoked -- this round places nothing.
 ```
+
+## R243 (the single-stage scope fence; the bright end as the lift torsor; the window as the sole seat of gauge-variance) — **§2's flagship is REFUTED by a row the corpus already owns: the full zero pattern is unit-VARIANT and contains no window whatever, and R241-PS banked the very law that moves it (`Z ↦ u⁻¹Z`) — so "gauge-variant ONLY through the window" is FALSE. What replaces it is sharper than what it kills: the gauge acts on the spectrum by RELABELLING WITHIN SHELLS, so every cardinality is invariant (`|Z|` changed 0 times in 10500 twists) while `|Z ∩ window|` changed 226 — THE WINDOW IS THE ONE OBJECT THAT DOES NOT MOVE WITH THE RELABELLING, so it is the only place a relabelling becomes a NUMBER, and the observer-dependence is not IN the window but in the MISMATCH between a moving spectrum and a fixed read.** §1's torsor arithmetic verifies exactly at seven cells (surjective, all fibres `2^t`, `C(8,6)·2⁶ = 1792` re-derived) but **"torsor" is the wrong word for the total space: a canonical lower-half section exists, so it is a TRIVIAL principal `(Z/2)^t`-bundle with no obstruction and no holonomy** — consonant with the banked cycle rank 0. And **candidate A is refuted by a check the brief skipped: brightness EXPIRES. It requires `t ≤ n/2`, so it survives only `⌊log₂(n/t)⌋` steps — ONE at (16,6) — and below `n = 2t` the bright sector is EMPTY**, so the bright end cannot be "matter-level self-similarity": R160's self-similarity is a property OF THE SPACE and is tower-wide, brightness is a property OF A CONFIGURATION and is not. The scope fence banks with **three cite corrections and one strain stated** (2026-08-04)
+
+*Adjudicates `notes/bright_end_window_scope.md`. Verification in `experiments/r243_scope_torsor_window.py`, transcript `..._out.txt`. **Two-row form on §1C; the counting law LOUD on §2; BIT-GAIN 0; no route minted.***
+
+### R243.0 (a) THE SINGLE-STAGE SCOPE FENCE — banked, with its legs corrected and one strain stated
+
+```text
+   THE FENCE, as it banks:
+     The model treats ONE stage.  The perception arrow runs INITIAL
+     CONFIGURATION -> FOLD -> SINGULARITY, and the model's claims live inside
+     that interval.  No pre-initial and no post-terminal structure may be
+     postulated.  Three non-postulates:
+       NO MANY-WORLDS  -- the past tree is RETRODICTIVE AMBIGUITY, not ontic
+                          worlds.  Forward the fold is a function.
+       NO BOUNCE/CYCLE -- R242's fresh verdict: NESTED, not CYCLIC.
+       NO BANG POSTULATE -- the bang is where retrodiction terminates; the
+                          initial configuration is GIVEN, not generated.
+
+   LEG 1 VERIFIED, R152 verbatim: "RETRODICTION UNFOLDS, AND THE BANG IS
+   WHERE RETRODICTION TERMINATES", and "ONE TOWER, TWO READINGS -- A CRUNCH
+   COMPUTED FORWARD, A BANG REMEMBERED BACKWARD".  The branching is banked
+   as counted, not ontic: "THE BRANCHING IS EXACTLY 2^B".
+
+   LEG 2 VERIFIED, R242 as banked this session: "THE HONEST WORD IS NESTED,
+   NOT CYCLIC", with eon-chaining already fenced REGISTER-ONLY there.
+
+   CITE CORRECTION 1.  The brief attributes to R152 the phrase "the deepest
+   memory, not an event witnessed".  THAT PHRASE IS R160's, glossing R152:
+   "R152 closes it: the bang is where retrodiction terminates, THE DEEPEST
+   MEMORY AND NOT AN EVENT WITNESSED."  The content is R152's, the wording is
+   R160's, and the cite must name R160 for the phrase.
+
+   CITE CORRECTION 2, AND IT IS THE SUBSTANTIVE ONE.  The brief warrants
+   "questions about its statistics (genesis sporadics, R223) are in scope" on
+   R223.  R223's genesis item says something DIFFERENT and nearly opposite:
+   "GENESIS: SPORADICS ARE NOT IN THE INITIAL CONFIGURATION, AND THE EXOTIC
+   GLUING IS TRANSIENT ... sporadics are SURFACE-EMERGENT".  And R223 fenced
+   its own item: "GENESIS IS CITED, NOT RE-DERIVED".  So R223 is NOT a
+   warrant that the initial configuration's statistics are in scope; it is
+   ONE ASSEMBLED ABSENCE about that configuration.  It supports the fence BY
+   EXAMPLE (a statement about the initial configuration is posable) and not
+   by the general licence the brief claims.
+
+   CITE CORRECTION 3, the replacement warrant.  What actually banks "the
+   statistics are in scope" is R225(b)(i) -- probability enters by COUNTING,
+   "the uniform measure on configurations" -- together with R152(a2)(ii),
+   "THE TOTAL CREATED INFORMATION IS log2 C(n,t) BITS".  Those are the legs
+   the fence should carry, and they are stronger than the one it was given.
+
+   THE STRAIN, STATED RATHER THAN ABSORBED.  THE FENCE IS A FINITE-v FENCE
+   AND DISSOLVES AT v = INFINITY, and R152 banked exactly that: "NO BANG
+   MOMENT AND NO SINGULARITY AT v = INFINITY ... at infinity the tower no
+   longer closes and the terminal object recedes -- THE GENESIS QUESTION
+   JOINS HAWKING'S ENDPOINT QUESTION as ill-posed".  So "initial
+   configuration -> singularity" names a real interval only while v is
+   finite.  This is not a conflict -- it is R139's stamp doing its job -- but
+   the fence must be quoted WITH the finite-v condition, never without it.
+
+   A SECOND THING THE FENCE MUST NOT BE USED FOR.  R160(d) banks that "THE
+   FALLING OBSERVER'S SKY READS AS AN EXPANSION HISTORY" and that
+   "PERCEPTION OF THE PAST IS PETZ RECONSTRUCTION of a larger, AMBIGUOUS
+   upper tower".  The fence names the FORWARD arrow; it does not delete the
+   epistemic one, and it may not be cited to deny either.
+
+   NO OTHER BANKED ROW STRAINS THE FENCE: R157 (crunch = heat death, the
+   conservation identity), R160 (perception), R242 (nested) all sit inside it.
+```
+
+### R243.1 (b) THE TORSOR ARITHMETIC — exact, and the word is wrong
+
+```text
+   ITEM 1a  THE COVERING IS EXACT AND SURJECTIVE, AT SEVEN CELLS.
+   [MEAS]   Bright = {B = t} = {no antipodal pair doubly occupied}.
+   [EXACT]    cell    bright   C(n/2,t)*2^t   base hit   C(n/2,t)
+              (8,2)       24             24          6          6
+              (8,3)       32             32          4          4
+              (8,4)       16             16          1          1
+              (16,4)    1120           1120         70         70
+              (16,6)    1792           1792         28         28
+              (16,8)     256            256          1          1
+              (32,6)  512512         512512       8008       8008
+            SURJECTIVE onto the FULL weight-t space at every cell; EVERY
+            fibre exactly 2^t; the sign action closed, FREE and TRANSITIVE
+            on every fibre.  R242's 1792 = C(8,6)*2^6 re-derived independently
+
+   ITEM 1b  BUT "TORSOR" IS THE WRONG WORD FOR THE TOTAL SPACE, AND THE
+   [CORR]   CORRECTION MATTERS.  A torsor has NO preferred point.  Here there
+   [EXACT]  is a CANONICAL GLOBAL SECTION -- at every base point take the
+            preimage supported in the lower half [0, n/2) -- verified to land
+            in the fibre at all 28 base points at (16,6).  So
+                 bright(n,t)  =  Conf(n/2,t)  x  (Z/2)^t     as a PRODUCT
+            and the object is a TRIVIAL principal (Z/2)^t-bundle.  Each FIBRE
+            is a torsor; the TOTAL SPACE is not.  NOT PEDANTRY: a nontrivial
+            torsor carries a cohomological obstruction and can support a
+            holonomy, and this one carries none -- which is CONSONANT with
+            R160's banked cycle rank 0 and R156's "no curvature term CAN be
+            written".  Had the brief's word been right, it would have been in
+            tension with a banked absence
+
+   ITEM 1c  CANDIDATE A IS REFUTED BY A CHECK THE BRIEF SKIPPED: BRIGHTNESS
+   [REF]    EXPIRES.  The fold preserves weight.  Brightness at level m needs
+   [EXACT]  t <= m/2 (t broken pairs need t distinct pairs, and there are m/2
+            of them), so a bright configuration's IMAGE is bright only if
+            t <= m/4.  SUSTAINED BRIGHTNESS FOR k STEPS REQUIRES t <= n/2^k.
+              cell     predicted steps   measured   value sets down the tower
+              (16,6)          1              1      [0,1], [1,2]
+              (16,4)          2              1      [0,1], [1]
+              (16,2)          3              2      [0,1], [0,1], [1]
+              (32,6)          2              2      [0,1], [0,1], [1,2]
+              (32,2)          4              3      [0,1], [0,1], [0,1], [1]
+            (the measured value is the number of steps that stay 0/1 for one
+            exhibited bright configuration and is <= the bound, as it must be)
+            SO AT THE PRIZE-SHAPED CELL TYPE-PRESERVATION LASTS EXACTLY ONE
+            STEP, and below n = 2t the bright sector is EMPTY
+
+   ITEM 1c2 R242 IS NOT WRONG -- THE BRIEF IS.  R242 measured exactly one
+   [OK]     step ("does level 1 stay 0/1?") and its banked claim is scoped to
+            that step.  What overreaches is candidate A's "MATTER is
+            self-similar exactly on the bright end", which needs the bright
+            end to REPRODUCE ITSELF and it does not.  AND THE CONTRAST IS THE
+            POINT: R160's self-similarity is TOWER-WIDE ("there is no level at
+            which the geometry differs") because it is a property OF THE
+            SPACE; brightness is a property OF A CONFIGURATION and is
+            consumed one halving per step.  "Matter-level self-similarity"
+            MERGES A SPACE PROPERTY WITH A CONFIGURATION PROPERTY and the two
+            must not be merged
+
+   ITEM 1d  CANDIDATE B BANKS AS A LOCAL LAW AND NOT A GLOBAL CENSUS.  The
+   [MEAS]   bright-ancestor tree IS the full binary sign tree: measured
+            2^(t*k) ancestors after k upward steps at t = 2 and t = 3 over
+            three steps, every ancestor itself bright, every one folding back
+            correctly.  BUT THE SCOPE FENCE BOUNDS IT: retrodiction stops at
+            the GIVEN initial configuration, so k is bounded by the level
+            index, and R152's "TOTAL CREATED INFORMATION IS log2 C(n,t) BITS"
+            remains the total.  Quoted unbounded, 2^{tk} would contradict a
+            banked conservation.  AND ITEM 1c BITES HERE TOO: the ancestors
+            of a bright configuration are bright, but its DESCENDANTS stop
+            being bright, so the tree is bright upward and not downward
+```
+
+### R243.2 (b) CANDIDATE C — the two-row, exact, and an anti-correlation neither predecessor stated
+
+```text
+   ROW 1  KEEP TYPE, PAY EVERYTHING.  B = t: t bits erased per step (the
+   [THEOREM-GRADE ARITHMETIC]  maximum, since B <= t always and max B over
+          all 8008 configurations at (16,6) measured = 6 = t), fold class of
+          size 2^t = 64 (all of them, verified), R144's recovery fidelity
+          2^-t, and the image is a full 0/1 configuration OF THE SAME KIND on
+          the half crystal.
+
+   ROW 2  PAY NOTHING, LOSE TYPE.  B = 0: zero bits erased, fold class a
+   [MAPPING-MISSING ON THE PHYSICS WORD]  SINGLETON (re-verified; R225 banked
+          "ALL 56 ARE FOLD-CLASS SINGLETONS"), recovery fidelity 1, and the
+          image is 2 x (a subset) -- NOT a configuration of the same kind.
+
+   THE TWO ROWS ARE NEVER CITED TOGETHER AS ONE PHYSICAL LAW.  What is
+   exact is the ARITHMETIC ANTI-CORRELATION: on this pair of extremes,
+   type-persistence and dissipation move together, maximally.  What is NOT
+   licensed is the sentence "persistence of kind COSTS dissipation" read as a
+   physical principle -- it is measured at two points of a one-parameter
+   family and no rendering map exists for "cost".  RENDERING MAP: MISSING,
+   DECLINED.
+
+   WHAT IS NEW AND WHAT IS NOT, checked against the actual texts: R225 banked
+   the dark row's count, its singleton property and its "pullback image"
+   characterisation; R242 banked the bright row's count and its
+   type-preservation.  NEITHER banked the two as one anti-correlation and
+   neither priced type-persistence in bits.  THE PAIRING AND THE PRICE ARE
+   THE NEW PART; both counts are re-derivations and must be cited as such.
+```
+
+### R243.3 (c) THE WINDOW — the flagship REFUTED, and the mechanism that replaces it
+
+```text
+   THE ENUMERATION, over both halves of the gauge group:
+
+     object                  translations       units    window content?
+     band indicator             INVARIANT     VARIANT    YES -- it IS a window read
+     in-band zero count         INVARIANT     VARIANT    YES -- it IS a window read
+     sporadic membership        INVARIANT     VARIANT    YES -- the collision condition
+     syndrome shells tau        INVARIANT   INVARIANT    none -- mechanism side
+     energy B                   INVARIANT   INVARIANT    none -- mechanism side
+     full zero pattern          INVARIANT     VARIANT    NONE  <-- COUNTEREXAMPLE
+     raw syndrome sigma_r         VARIANT     VARIANT    none -- see below
+
+   ITEM 2a  "ONLY" IS REFUTED, AND BY A ROW THE CORPUS ALREADY OWNS.  The
+   [REF]    FULL ZERO PATTERN is unit-VARIANT and contains NO WINDOW WHATEVER.
+            It is not a contrived object: it is exactly R241-PS's banked
+            covariance law Z -> u^-1 Z.  So "every gauge-variant object is
+            gauge-variant through the window and ONLY through it" is FALSE
+            and must not be banked in that form.
+
+   ITEM 2b  AND THE REFUTATION POINTS AT THE TRUE STATEMENT, WHICH IS SHARPER
+   [MEAS]   THAN THE ONE IT KILLS.  A twist moves the zero set by a
+   [EXACT]  RELABELLING -- it permutes row indices within shells and preserves
+            cardinality.  The WINDOW is a FIXED index set {1..q} and does NOT
+            move with the relabelling.  MEASURED over 1500 configurations x 7
+            nontrivial twists:
+                  |Z|             changed     0 times
+                  |Z & window|    changed   226 times
+            SO EVERY CARDINALITY BUILT FROM THE WHOLE SPECTRUM IS INVARIANT,
+            AND THE WINDOW IS THE ONE PLACE A RELABELLING BECOMES A NUMBER.
+            THE OBSERVER-DEPENDENCE IS NOT *IN* THE WINDOW -- IT IS IN THE
+            MISMATCH BETWEEN A MOVING SPECTRUM AND A FIXED READ.
+
+   ITEM 2c  A SECOND SELF-REFUTATION, RECORDED.  I set out to write
+   [CORR]   "translations contribute no variance at all".  THE RAW SYNDROME
+            VECTOR CAME BACK TRANSLATION-VARIANT, with no window involved.
+            R166c2 says why and it is not a gauge failure -- translations
+            "only multiply sigma_r by a phase" -- and the zero pattern is
+            measured invariant under every translation.  THE CORRECT FORM IS
+            NARROWER: translations are invariances of every ZERO-VALUED
+            object, which is every object the prize apparatus reads.  Stated
+            unqualified it is FALSE, and the qualifier was found by
+            measurement, not by care.
+
+   ITEM 2d  THE SPORADIC LEG RE-MEASURED EXHAUSTIVELY RATHER THAN SAMPLED:
+   [MEAS]   8008 configurations, 4728 window-syndrome fibres, 4688
+   [EXACT]  window-colliding pairs, of which 4520 (96.4%) are moved OUT of the
+            colliding set by some twist.  The mechanism is that the collision
+            CONDITION is a read of rows 1..q
+
+   ITEM 2e  R214 TEST 1 (RESTATEMENT): R241 banked "the shells tau are
+   [SCOPE]  twist-INVARIANT while the band is not ... the variance is entirely
+            in the window, never in the shell law" -- FOR THE ACCIDENTAL-ZERO
+            COUNT.  R214 TEST 2 (SCOPE): this round widens the object set from
+            one to six, adds the translation half of the group, REFUTES the
+            universal form, and REPLACES a location claim with a MECHANISM
+            claim (relabelling versus fixed read) that R241 did not state.
+            The mechanism is the new content; the band-moves/shells-don't
+            observation is R241's and is cited, not re-minted
+
+   ITEM 2f  ONE NEAR-COUNTEREXAMPLE NAMED SO IT IS NOT LATER "DISCOVERED":
+   [NOTE]   R166c3 banked that under R156's HYPOTHETICAL Z/2 link gauge the
+            ENERGY Q is gauge-VARIANT, an object with no window content.  It
+            does not bear on the verdict, because the corpus banked that same
+            fact as the REASON that action is not a gauge ("Q could never have
+            been a gauge action").  Every statement here is relative to the
+            ACTUAL gauge group and the relativisation travels with it
+
+   COUNTING LAW, LOUD, AS INSTRUCTED.  The band and the sporadics ARE FAMILY
+   B.  Localizing their observer-dependence -- even in the sharpened
+   relabelling form -- supplies NO constraint, NO bound and NO computation on
+   the fibre-vs-block gap.  It says WHERE THE OBSERVER'S FREEDOM SITS, not
+   what the gap is.  A reader who takes "the variance is all in the window"
+   as progress toward harith has read a statement about READS as a statement
+   about the OBJECT.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
+```

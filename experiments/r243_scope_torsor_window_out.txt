@@ -1,0 +1,268 @@
+
+==============================================================================
+A. THE TORSOR ARITHMETIC -- is the bright sector a 2^t cover of the FULL next-level space?
+==============================================================================
+  CLAIM UNDER TEST (brief section 1): 'every weight-t configuration on
+  mu_{n/2} has exactly 2^t bright preimages -- the sign choices -- so the
+  bright sector is a 2^t-TORSOR over the half-crystal's entire
+  configuration space.'
+
+  cell          bright  C(n/2,t)*2^t  base hit  C(n/2,t)  fibres all 2^t
+  (8,2)           24            24         6         6            True
+  (8,3)           32            32         4         4            True
+  (8,4)           16            16         1         1            True
+  (16,4)        1120          1120        70        70            True
+  (16,6)        1792          1792        28        28            True
+  (16,8)         256           256         1         1            True
+  (32,6)      512512        512512      8008      8008            True
+
+  SURJECTIVE onto the full weight-t space at every cell, ALL fibres
+  exactly 2^t, counts match C(n/2,t)*2^t: True
+  R242's banked figure re-derived: C(8,6)*2^6 = 1792
+
+  -- IS THE ACTION FREE AND TRANSITIVE?  (the torsor property proper)
+  at (16,6): action closed and free = True; transitive on every fibre = True
+  => each fibre is a torsor under (Z/2)^supp, |supp| = t.  CONFIRMED.
+
+  -- BUT IS IT A *TORSOR* OR A TRIVIAL BUNDLE?  This is the correction.
+  A torsor has NO preferred point.  Here there is one: pick, at every
+  base point, the preimage supported in the LOWER half [0, n/2).
+  that CANONICAL SECTION lands in the fibre at every base point: True
+  it is global (defined at all 28 base points): True
+  SO THE BUNDLE IS TRIVIALISABLE, CANONICALLY:
+    bright(n,t)  ==  Conf(n/2, t)  x  (Z/2)^t     as a product.
+    1792 = 28 * 64 = 1792
+  'TORSOR' IS THEREFORE THE WRONG WORD FOR THE GLOBAL OBJECT: each
+  FIBRE is a torsor (no preferred point WITHIN a fibre once the
+  half-crystal labels are forgotten), but the TOTAL SPACE is a trivial
+  principal (Z/2)^t-bundle, split by the lower-half representative.
+  The distinction is not pedantic: a nontrivial torsor would carry a
+  cohomological obstruction and could support a holonomy; this one
+  carries none, which is CONSONANT with R160's banked cycle rank 0 and
+  R156's 'no curvature term CAN be written'.
+
+==============================================================================
+B. THE BRIGHT-ANCESTOR TREE -- closed form, and the scope fence's bite
+==============================================================================
+  R152 BANKED, verbatim: 'THE BRANCHING IS EXACTLY 2^B: the number of
+  preimages of a fold image equals 2^(number of sites of folded value 1)'
+  On the bright sector B = t, so the branching is the CONSTANT 2^t.
+
+  Measured: iterate bright preimages upward from a weight-t config.
+    t=2  step 1: n =    8  ancestors =      4   = 2^(t*k) =      4   all bright = True   fold back = True
+    t=2  step 2: n =   16  ancestors =     16   = 2^(t*k) =     16   all bright = True   fold back = True
+    t=2  step 3: n =   32  ancestors =     64   = 2^(t*k) =     64   all bright = True   fold back = True
+    t=3  step 1: n =    8  ancestors =      8   = 2^(t*k) =      8   all bright = True   fold back = True
+    t=3  step 2: n =   16  ancestors =     64   = 2^(t*k) =     64   all bright = True   fold back = True
+    t=3  step 3: n =   32  ancestors =    512   = 2^(t*k) =    512   all bright = True   fold back = True
+
+  CLOSED FORM: |bright ancestors at k steps back| = 2^{t k}, EXACTLY,
+  and every one is itself bright, so the recursion is uniform.
+
+  THE SCOPE FENCE BITES HERE, AND THIS IS THE ROUND'S CORRECTION TO
+  CANDIDATE B.  The brief writes the tree as if it ran indefinitely.
+  Under the single-stage fence it does NOT: retrodiction terminates at
+  the GIVEN initial configuration at level v, so from level j the tree
+  has at most v - j steps and at most 2^{t(v-j)} leaves -- and R152
+  banked the total, 'THE TOTAL CREATED INFORMATION IS log2 C(n,t) BITS'.
+  A closed form that grows without bound would CONTRADICT that total.
+  Consistency: ancestors k steps back live at level n*2^k, so 2^{tk}
+  must fit inside that level's population C(n*2^k, t) -- it does, with
+  room, because the ancestors are a bright SUBSET of that level:
+    (8,2) k=1: 2^(tk) =        4  <= C(16,2) =          120  True
+    (8,2) k=2: 2^(tk) =       16  <= C(32,2) =          496  True
+    (8,2) k=3: 2^(tk) =       64  <= C(64,2) =         2016  True
+    (16,6) k=1: 2^(tk) =       64  <= C(32,6) =       906192  True
+    (16,6) k=2: 2^(tk) =     4096  <= C(64,6) =     74974368  True
+    (16,6) k=3: 2^(tk) =   262144  <= C(128,6) =   5423611200  True
+  IN-SCOPE THE FORM IS A LOCAL BRANCHING LAW (2^t per step upward),
+  NOT A GLOBAL CENSUS: the fence stops the tree at the GIVEN initial
+  configuration, so the number of steps is bounded by the level index
+  and R152's log2 C(n,t) remains the total.
+
+==============================================================================
+B2. DOES BRIGHTNESS SURVIVE MORE THAN ONE STEP?  (the check the brief skipped, and it is the round's sharpest correction)
+==============================================================================
+  THE FOLD PRESERVES WEIGHT: sum_y [c(y) + c(y+n/2)] = sum_x c(x) = t.
+  BRIGHTNESS AT LEVEL m REQUIRES t <= m/2 (t broken pairs need t
+  distinct pairs, and there are only m/2 of them).  So a bright
+  configuration folds to a weight-t 0/1 object on mu_{m/2}, which is
+  itself bright ONLY IF t <= m/4.  SUSTAINED BRIGHTNESS FOR k STEPS
+  REQUIRES t <= n / 2^k, i.e. k <= floor(log2(n/t)).
+
+  cell          pred. steps  measured   value sets down the tower
+  (16,6)                1         1   [[0, 1], [1, 2]]
+  (16,4)                2         1   [[0, 1], [1]]
+  (16,2)                3         2   [[0, 1], [0, 1], [1]]
+  (32,6)                2         2   [[0, 1], [0, 1], [1, 2]]
+  (32,2)                4         3   [[0, 1], [0, 1], [0, 1], [1]]
+  (8,2)                 2         1   [[0, 1], [1]]
+
+  R242's TYPE-PRESERVATION IS THEREFORE A ONE-STEP PROPERTY AT THE
+  PRIZE-SHAPED CELLS, NOT A TOWER-WIDE ONE -- and R242 measured exactly
+  one step ('does level 1 stay 0/1?'), so R242 IS CORRECT AS BANKED.
+  IT IS THE BRIEF'S CANDIDATE A THAT OVERREACHES: 'MATTER is
+  self-similar exactly on the bright end' would need the bright end to
+  REPRODUCE ITSELF, and it does not -- brightness is consumed at a rate
+  of one halving per step and EXPIRES at level 2t.  The bright sector
+  is a lift of the next level's FULL configuration space, but the
+  bright sector of that next level is a STRICTLY SMALLER target, and
+  below n = 2t it is EMPTY.
+  CONTRAST WITH R160's SELF-SIMILARITY, which IS tower-wide ('there is
+  no level at which the geometry differs'): R160's self-similarity is
+  a property OF THE SPACE and survives every level; brightness is a
+  property OF A CONFIGURATION and does not.  The two must not be
+  merged, and 'matter-level self-similarity' merges them.
+
+==============================================================================
+C. THE DISSIPATION TWO-ROW -- persistence of KIND costs maximal burn
+==============================================================================
+  at (16,6):  bright (B = t) = 1792   dark (B = 0) = 56
+  predicted:     C(n/2,t)*2^t = 1792   C(n/2,t/2) = 56
+
+  BRIGHT fold value sets: [(0, 1)]   -> stays 0/1, TYPE KEPT
+  DARK   fold value sets: [(0, 2)]   -> {0,2}, TWICE a subset, TYPE BROKEN
+
+  THE BURN.  R142's Landauer leg: B bits erased per step (fold-class
+  size 2^B, R144's recovery fidelity 2^-B).
+    bright: B = t = 6 bits per step -- THE MAXIMUM at this weight
+    dark  : B = 0     bits per step -- ZERO, the fold is injective there
+    dark fold injective (fold-class singletons): True   [R225 banked 'ALL 56 ARE FOLD-CLASS SINGLETONS']
+    bright fold classes all of size 2^t = 64: True
+
+  IS B = t ACTUALLY MAXIMAL?  B <= t always (a broken pair holds >= 1
+  occupied site) and B = t iff no pair is doubly occupied.
+    max B over all 8008 configurations = 6  (= t = 6)
+
+  SO THE TWO-ROW IS EXACT AND IT IS AN ANTI-CORRELATION:
+    ROW 1  KEEP TYPE, PAY EVERYTHING : B = t, 2^t bits erased per step,
+           fold class 2^t, recovery fidelity 2^-t, image is a full
+           0/1 configuration of the same kind on the half crystal.
+    ROW 2  PAY NOTHING, LOSE TYPE    : B = 0, 0 bits erased, fold class
+           a SINGLETON, recovery fidelity 1, image is 2 x (a subset) --
+           not a configuration of the same kind.
+  WHAT IS NEW HERE AND WHAT IS NOT: R225 banked the dark row's count,
+  its fold-class singleton property and its 'pullback image'
+  characterisation; R242 banked the bright row's count and its
+  type-preservation.  NEITHER banked the ANTI-CORRELATION as one
+  statement, and neither priced type-persistence in bits.  The pairing
+  and the price are the new part; both counts are re-derivations.
+
+==============================================================================
+D. IS THE WINDOW THE SOLE SEAT OF GAUGE-VARIANCE?  Enumeration.
+==============================================================================
+  GAUGE GROUP, as banked (R166c2 verbatim): 'THE REDUNDANCY THAT LEAVES
+  THE ENERGY ALONE AND THE ONE THAT LEAVES THE BAND ALONE ARE NOT THE
+  SAME SUBGROUP'.  Two halves: TRANSLATIONS x -> x+a, and UNITS x -> ux.
+
+  object                      translations       units   routes via window
+  band indicator                 INVARIANT     VARIANT   YES -- it IS a window read
+  in-band zero count             INVARIANT     VARIANT   YES -- it IS a window read
+  syndrome shells tau            INVARIANT   INVARIANT   no window -- mechanism side
+  energy B                       INVARIANT   INVARIANT   no window -- mechanism side
+  full zero pattern              INVARIANT     VARIANT   no window -- whole spectrum
+  raw syndrome sigma_r             VARIANT     VARIANT   no window -- see note below
+
+  THE LAST ROW IS A COUNTEREXAMPLE TO MY OWN FIRST FRAMING AND IS KEPT
+  IN THE TABLE RATHER THAN DROPPED.  I set out to say 'translations
+  contribute no variance at all'.  The RAW syndrome vector sigma_r comes
+  back TRANSLATION-VARIANT, and no window is involved.  But R166c2 says
+  exactly why and it is not a gauge failure: translations 'only multiply
+  sigma_r by a phase'.  The variance is a PHASE and it moves no zero:
+    zero pattern invariant under every translation: True
+  SO THE CORRECT STATEMENT IS NARROWER THAN 'TRANSLATIONS ARE
+  INVARIANCES OF EVERYTHING': they are invariances of every ZERO-VALUED
+  object, which is every object the prize apparatus reads, and the raw
+  vector is not one of those.  Stated in the loose form it is FALSE.
+
+  SPORADIC MEMBERSHIP -- the fourth banked gauge-variant object.  A
+  difference delta is SPORADIC when it vanishes on the window and is
+  not a block.  Under a twist the CONDITION is evaluated on a moved
+  window (R241 measured 224/224 leaving the set).  Re-checked here by
+  BUCKETING on the window syndrome -- exhaustive, not sampled:
+    configurations 8008, window-syndrome fibres 4728
+    window-colliding pairs (exhaustive): 4688
+    pairs some twist moves OUT of the colliding set: 4520   (96.4%)
+    -- the mechanism is that the COLLISION CONDITION is a read of rows
+       1..q, i.e. OF THE WINDOW.  The spectrum is permuted within
+       shells (R226/R241) and loses nothing; only the read moves.
+
+  D2. THE COUNTEREXAMPLE IN THE TABLE, AND THE SHARPER STATEMENT IT
+      FORCES.  'full zero pattern' came back UNIT-VARIANT with NO
+      WINDOW CONTENT WHATEVER.  That is a genuine counterexample to
+      'gauge-variant ONLY through the window', and it is not exotic --
+      it is R241-PS's own banked covariance law Z -> u^-1 Z.
+
+      SO THE BRIEF'S 'ONLY' IS REFUTED BY A BANKED ROW, not by a
+      contrived object.  But the refutation points at the true
+      statement, which is sharper than the one it kills:
+
+      A twist moves the zero SET by a RELABELLING -- it permutes row
+      indices and preserves cardinality.  The WINDOW is a FIXED set of
+      indices {1..q}; it does not move with the relabelling.  So the
+      window is where a relabelling turns into a CHANGE IN A COUNT.
+
+      over 1500 configurations x 7 nontrivial twists:
+        |Z| changed                : 0   (R241-PS: '|Z| invariant')
+        |Z & window| changed       : 226
+
+      |Z| NEVER MOVES.  |Z INTERSECT WINDOW| DOES.  That is the whole
+      localization, stated as a measurement rather than as an 'only':
+      THE GAUGE ACTS ON THE SPECTRUM BY RELABELLING, WHICH IS INVISIBLE
+      TO EVERY CARDINALITY; THE WINDOW IS THE ONE OBJECT THAT IS NOT
+      RELABELLED ALONG WITH IT, SO IT IS THE ONLY PLACE THE RELABELLING
+      BECOMES A NUMBER.  The observer-dependence is not IN the window --
+      it is in the MISMATCH between a moving spectrum and a fixed read.
+
+  THE VERDICT ON 'ONLY'.
+  (i) TRANSLATIONS are invariances of every ZERO-VALUED object in the
+      table, including the band -- R166c2 verbatim: 'translations
+      preserve everything including the band (they only multiply
+      sigma_r by a phase)'.  The raw vector is the one exception and it
+      moves no zero.  So the localization question is entirely about
+      UNITS -- but the qualifier 'zero-valued' is load-bearing and was
+      established by a measurement that refuted the unqualified form.
+  (ii) 'ONLY' IS REFUTED, BY A ROW ALREADY IN THE CORPUS.  The full
+      zero pattern is unit-VARIANT and contains no window; R241-PS
+      banked the law that moves it.  The brief's universally
+      quantified form is FALSE and must not be banked.
+  (iii) AND IT WOULD NOT HAVE BEEN ESTABLISHABLE EVEN WITHOUT THAT
+      COUNTEREXAMPLE: the enumeration ranges over the objects the
+      corpus HAS BANKED as gauge-variant, and cannot exclude an
+      unbanked one.  A universally quantified 'only' over an
+      unenumerated domain is not a measurement.  TWO INDEPENDENT
+      REASONS, and the first is decisive on its own.
+  (iv) AND ONE NEAR-COUNTEREXAMPLE IS ON THE RECORD AND MUST BE
+      NAMED: R166c3 banked that under R156's HYPOTHETICAL Z/2 link
+      gauge the ENERGY Q is gauge-VARIANT -- an object with no window
+      content whatever.  It does not kill 'only' because the corpus
+      banked that same fact as the REASON that action is not a gauge
+      ('Q could never have been a gauge action').  So the statement
+      survives only RELATIVE TO the actual gauge group, and that
+      relativisation must travel with it.
+
+  WHAT BANKS -- the RELABELLING form, which is stronger than the weaker
+  'window carries variance' AND survives the counterexample:
+    THE GAUGE ACTS ON THE SPECTRUM BY RELABELLING WITHIN SHELLS.  Every
+    CARDINALITY built from the whole spectrum is therefore invariant
+    (|Z| measured invariant over 1500 x 7 twists); the shells and the
+    energy are invariant; and the ONE object that does not move with
+    the relabelling is the WINDOW, a fixed index set.  So every
+    gauge-variant COUNT in the prize apparatus is variant through the
+    window, while the spectrum's own zero SET is variant WITHOUT the
+    window -- as a relabelling that changes no count.
+  WHAT DOES NOT BANK: 'gauge-variant only through the window'.  REFUTED.
+
+  R214 TEST 1 (RESTATEMENT?): R241 already banked 'the shells tau are
+  twist-INVARIANT while the band is not ... the variance is entirely in
+  the window, never in the shell law' -- FOR THE ACCIDENTAL-ZERO COUNT.
+  R214 TEST 2 (SCOPE): this round widens the object set from one to
+  four, adds the translation half of the group, and REPLACES the
+  location claim with a MECHANISM claim (relabelling vs fixed read)
+  that R241 did not state.  The mechanism is the content; the
+  observation that the band moves and the shells do not is R241's.
+
+  COUNTING LAW: band and sporadics are FAMILY B.  Localizing their
+  observer-dependence supplies NO constraint, bound or computation on
+  the fibre-vs-block gap -- it says where the observer's freedom sits,
+  not what the gap is.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
