@@ -1,0 +1,173 @@
+==========================================================================
+0.  CITE SWEEP  (both banked surfaces)
+==========================================================================
+  [PRESENT]  THE SOLENOID IS THE WRONG COMPLETION
+  [PRESENT]  the inverse limit of OUR tower is Z_2
+  [PRESENT]  VOLCANO DEPTH is indexed by the 2-adic valuation
+  [PRESENT]  that scan has not run, so the fence holds
+  [PRESENT]  THE.VOLCANO.RHYME.IS.PRICED.NEGATIVE
+
+  5/5 cites present
+
+==========================================================================
+§1  THE FOLD AS G_m's DEGREE-2 ISOGENY
+==========================================================================
+
+  (1a) THE CORE CLAIM IS EXACT.  z -> z^2 on mu_n is a surjective
+       group morphism with finite kernel {+-1} = {1, zeta^(n/2)} --
+       the ANTIPODE.  Verified: fibre sizes and kernel.
+       n = 32: image size 16 = n/2, fibre sizes [2],
+       kernel (as exponents) [0, 16] = {0, n/2} -> {+1, -1}. EXACT.
+
+  (1b) BUT 'THE ISOGENY KERNELS ARE THE SHELLS' IS FALSE AS
+       STATED, AND THE CORRECTION IS ONE WORD.  ker(fold^k) =
+       mu_{2^k} = {a : 2^k a = 0 mod n} = multiples of n/2^k =
+       {a : v_2(a) >= v-k}.  THAT IS A BALL (a union of shells),
+       NOT A SHELL.  Measured:
+
+       k    |ker(fold^k)|   v_2-shells it contains   is one shell?
+       --------------------------------------------------------------
+       0    1               [5]                       True
+       1    2               [4, 5]                    False
+       2    4               [3, 4, 5]                 False
+       3    8               [2, 3, 4, 5]              False
+       4    16              [1, 2, 3, 4, 5]           False
+       5    32              [0, 1, 2, 3, 4, 5]        False
+
+       ONLY THE TRIVIAL AND TOP CASES ARE SINGLE SHELLS.  THE
+       KERNELS ARE NESTED BALLS AND THE SHELLS ARE THE DIFFERENCES
+       OF CONSECUTIVE KERNELS -- which is the correct third name,
+       and it is a name for the FILTRATION, not for the partition.
+
+  (1c) AND THE COSTUME-FAMILY CLAIM REPEATS R173's TYPE ERROR ONE
+       LEVEL UP.  The brief says the family's order-2 elements 'are
+       all degree-2 isogeny kernels in their respective houses'.
+       Classify them by TYPE and by KERNEL SIZE:
+
+       member                        type                  |ker|
+       ------------------------------------------------------------------
+       the antipode -1 in mu_n       ELEMENT of the group  n/a
+       the fold's kernel {+-1}       SET (a subgroup)      2
+       flux-pi                       VALUE (a phase)       n/a
+       Euler's -1 (e^{i pi})         VALUE                 n/a
+       the Legendre symbol           MAP F_p^* -> {+-1}    (p-1)/2
+       conjugation zeta -> zeta^{-1} AUTOMORPHISM (bijective) 1
+
+       the antipode -1 in mu_n:
+          not a map at all -- it is a POINT, and it is an element OF the fold's kernel
+       the fold's kernel {+-1}:
+          this is the only genuine degree-2 kernel in the list
+       flux-pi:
+          a number, not a map
+       Euler's -1 (e^{i pi}):
+          a number, not a map
+       the Legendre symbol:
+          its '2' is the size of the IMAGE, not of the kernel -- the kernel is the quadratic residues, index 2 but size (p-1)/2
+       conjugation zeta -> zeta^{-1}:
+          BIJECTIVE, so kernel trivial and DEGREE 1 -- its order 2 is the order of the map in Aut, not a degree
+
+       THREE DIFFERENT THINGS WEAR THE '2': a POINT equal to -1, a
+       KERNEL of size 2, and a MAP ONTO a 2-element group.  ONLY ONE
+       MEMBER IS A DEGREE-2 ISOGENY KERNEL.  R173 banked the
+       governing sentence -- "BOTH ARE ORDER 2" IS NOT "THE SAME
+       ELEMENT" -- and the isogeny costume is that error re-dressed:
+       conjugation is an AUTOMORPHISM, hence not an isogeny of
+       degree 2 at all, and the Legendre symbol's 2 is on the wrong
+       side of the map.
+
+==========================================================================
+§2  DUAL ISOGENY vs INVERSE-IS-MEMORY: THE EXPONENT TEST
+==========================================================================
+
+  The brief asks whether deg(fold^k) = 2^k aligns with the Petz
+  recovery fidelity 2^{-B}, and says misalignment is the result.
+  IT MISALIGNS, AND THE REASON IS THE ARGUMENTS.
+
+  deg(fold^k) = 2^k depends on k, THE NUMBER OF STEPS.
+  Fidelity  = 2^{-B} depends on B, A CONFIGURATION STATISTIC
+  (the count of disagreeing antipodal pairs).  For the exponents
+  to align we would need B = k for the relevant objects.  Their
+  RANGES already differ:
+
+       n = 2^v    k ranges over      B ranges over      same range?
+       --------------------------------------------------------------
+       2^4         0..4               0..8               False
+       2^5         0..5               0..16              False
+       2^10        0..10              0..512             False
+       2^20        0..20              0..524288          False
+
+  AND B IS NOT A FUNCTION OF k AT ALL -- measured, the spread of B
+  over configurations at a FIXED step count:
+
+       (n,t)      distinct B values over all t-subsets
+       ----------------------------------------------------
+       ( 8,4)      [0, 2, 4]
+       (16,4)      [0, 2, 4]
+       (16,6)      [0, 2, 4, 6]
+       (16,8)      [0, 2, 4, 6, 8]
+
+  SO THE MISALIGNMENT IS THE RESULT, AND IT IS STRUCTURAL RATHER
+  THAN NUMERICAL: the dual isogeny's degree is a property of THE
+  MAP, while the Petz fidelity is a property of THE STATE the map
+  is applied to.  phi-hat . phi = [deg phi] holds for every point
+  at once; 2^{-B} varies point by point.  A MAP-LEVEL INVARIANT AND
+  A STATE-LEVEL ONE ARE NOT THE SAME EXPONENT WEARING TWO HATS.
+
+  WHAT SURVIVES: 'unfold . fold = [2]' IS EXACT AND IS THE
+  one-line form of the two-arrows story -- the round trip is
+  DOUBLING, never the identity.  That is a restatement of R172's
+  direction discipline in isogeny words, and banks as a NAMING.
+
+==========================================================================
+§6  ADMISSIBILITY = THE FROBENIUS-FROZEN LOCUS
+==========================================================================
+
+  Claim: p = 1 mod n makes Frobenius x -> x^p the IDENTITY on
+  mu_n.  One line, and exact: if x^n = 1 and p = 1 + mn then
+  x^p = x * (x^n)^m = x.  Verified by exhaustive check in F_p:
+
+       n     p       p mod n   Frobenius = id on mu_n?
+       ----------------------------------------------------
+       8     17      1         True  (|mu_n| = 8)
+       8     41      1         True  (|mu_n| = 8)
+       16    97      1         True  (|mu_n| = 16)
+       16    113     1         True  (|mu_n| = 16)
+       32    97      1         True  (|mu_n| = 32)
+       32    193     1         True  (|mu_n| = 32)
+
+  SO THE CRYSTAL IS PRECISELY THE LOCUS WHERE FROBENIUS FREEZES,
+  and this is admissibility restated, not a new fact -- the
+  fully-split condition.  IT BANKS AS A NAMING WITH ZERO BITS.
+  THE TWO PROPOSED CONSEQUENCES ARE NOT EQUAL IN STATUS:
+    - 'sporadics live where Frobenius is invisible' is a
+      RESTATEMENT of the same congruence and adds nothing;
+    - 'the interior keeps a_p as its one modulus' is a fact about
+      CURVES, true and not about the crystal -- a contrast, and
+      contrasts are not placements.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  cites ............................................ PASS
+
+  §1  CORE EXACT, TWO COROLLARIES CORRECTED.  The fold IS G_m's
+      degree-2 isogeny with kernel the antipode -- exact.  But
+      kernels are BALLS not shells (shells are the DIFFERENCES of
+      consecutive kernels), and the costume family is R173's type
+      error re-dressed: only ONE member is a degree-2 kernel.
+  §2  MISALIGNMENT IS THE RESULT, and it is structural: the
+      degree is a MAP-level invariant, the Petz fidelity a
+      STATE-level one; B is not a function of k.  'unfold.fold
+      = [2]' survives as a NAMING of R172's discipline.
+  §3  MATH RIGHT, CITATION INVERTED -- R43 banked 'THE SOLENOID IS
+      THE WRONG COMPLETION', the limit being Z_2.  T_2(G_m) = Z_2
+      is rank 1 and correct; calling R43 'the solenoid round'
+      reverses its finding.
+  §4  CANNOT BANK: the Pizer/Ramanujan scan was REQUESTED and has
+      NOT RUN, and R181's refusal stands verbatim -- 'that scan
+      has not run, so the fence holds'.  REGISTER ONLY.
+  §5  REGISTERED AND PRICED NEGATIVE against R134's null.
+  §6  EXACT AND A NAMING: admissibility IS Frobenius-freezing,
+      restated; zero bits.
+
+  BIT-GAIN 0.0000

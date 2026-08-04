@@ -41650,3 +41650,139 @@ slower-than-*c*, so the explanation is not wrong but **unneeded**, its phenomeno
 model.
 
 ---
+
+## R180 (isogenies on the crystal and its parts, deeper cuts) — **the core placement is exact and four of the six sections need correcting**: the fold IS `𝔾_m`'s degree-2 isogeny with kernel the antipode, but *"kernels are the shells"* is false (kernels are **balls**; shells are their **differences**) and the costume family is **R173's type error re-dressed** — only **one of six** members is a degree-2 kernel, conjugation being a *bijection* of degree 1 and the Legendre symbol's 2 sitting on the *image* side; §2's exponent alignment **misaligns structurally** (a map-level invariant against a state-level one); §3's mathematics is right and its **citation is inverted** — R43 banked *"THE SOLENOID IS THE WRONG COMPLETION"*; §4 **cannot bank**, its scan still unrun and R181's refusal standing verbatim (2026-08-04)
+
+*Adjudicates `notes/isogenies_deeper.md`. Verification in `experiments/r180_isogenies_deeper.py`,
+transcript `experiments/r180_isogenies_deeper_out.txt`; **5 cites checked against both banked surfaces,
+ALL PRESENT**. **Fences verbatim: R181's mechanism refusal STANDS; the Pizer/Ramanujan scan is REQUESTED
+and UNRUN so nothing in §4 banks as sourced; `[OK]` marks stay own-knowledge-fenced; R134's null prices
+§5; counting law on every prize-adjacent phrasing; A0 untouched.***
+
+### R180.0 Verdicts
+
+```text
+   ITEM 1a THE CORE PLACEMENT IS EXACT AND IS THE ROUND'S KEEPER.  z -> z^2 on mu_n IS a surjective
+   [EXACT]  group morphism with finite kernel -- verified at n = 32: image size 16 = n/2, every fibre
+   [THM]    of size exactly 2, kernel {0, n/2} as exponents, i.e. {+1, -1}, THE ANTIPODE.  So "isogeny"
+            is NOT imported vocabulary here: the crystal's own dynamics is a degree-2 isogeny of G_m and
+            the composite fold^k is the 2^k-isogeny.  BANKS AS AN EXACT STATEMENT, NOT A COSTUME
+   ITEM 1b BUT "THE ISOGENY KERNELS ARE THE SHELLS" IS FALSE AS STATED, AND THE CORRECTION IS ONE
+   [CORR]   WORD.  ker(fold^k) = mu_{2^k} = {a : v_2(a) >= v-k} IS A BALL, a UNION of shells.  Measured
+   [MAND]   at n = 2^5: the shells contained are [5], [4,5], [3,4,5], [2,3,4,5], [1,..,5], [0,..,5] for
+            k = 0..5 -- A SINGLE SHELL ONLY IN THE TRIVIAL CASE.  THE KERNELS ARE NESTED BALLS AND THE
+            SHELLS ARE THE DIFFERENCES OF CONSECUTIVE KERNELS.  So the "third name" is a name for THE
+            FILTRATION, not for the partition, and R155/R156's shells are recovered by subtraction
+            rather than by identification
+   ITEM 1c AND THE COSTUME-FAMILY CLAIM IS R173's TYPE ERROR RE-DRESSED, WHICH THE CARRY-FORWARD
+   [CORR]   PREDICTED AND THE MEASUREMENT CONFIRMS.  The brief calls the family's order-2 elements "all
+   [MAND]   degree-2 isogeny kernels in their respective houses".  Classified by TYPE and kernel size:
+            the ANTIPODE -1 is an ELEMENT of the group, not a map at all; the FOLD'S KERNEL {+-1} is a
+            SET of size 2 -- THE ONLY GENUINE DEGREE-2 KERNEL IN THE LIST; FLUX-PI and EULER'S -1 are
+            VALUES, numbers rather than maps; THE LEGENDRE SYMBOL is a map F_p^* -> {+-1} whose kernel
+            is the quadratic residues, of size (p-1)/2 -- ITS "2" IS THE SIZE OF THE IMAGE, ON THE
+            WRONG SIDE OF THE MAP; and CONJUGATION zeta -> zeta^{-1} IS BIJECTIVE, so its kernel is
+            trivial and ITS DEGREE IS 1, its order 2 being the order of the map in Aut and not a
+            degree.  THREE DIFFERENT THINGS WEAR THE "2" -- A POINT EQUAL TO -1, A KERNEL OF SIZE 2,
+            AND A MAP ONTO A 2-ELEMENT GROUP -- AND ONLY ONE MEMBER OF SIX IS A DEGREE-2 ISOGENY
+            KERNEL.  R173's governing sentence applies verbatim: "BOTH ARE ORDER 2" IS NOT "THE SAME
+            ELEMENT"
+   ITEM 2  THE EXPONENT ALIGNMENT MISALIGNS, AND THE MISALIGNMENT IS THE RESULT -- exactly the outcome
+   [CORR]   the brief pre-named as the standing R170 pattern.  deg(fold^k) = 2^k depends on k, THE
+   [MEAS]   NUMBER OF STEPS; the Petz fidelity 2^{-B} depends on B, A CONFIGURATION STATISTIC.  Their
+            RANGES differ at every level -- k in 0..v against B in 0..n/2, i.e. 0..20 against 0..524288
+            at the prize -- and B IS NOT A FUNCTION OF k AT ALL: measured, B takes [0,2,4], [0,2,4],
+            [0,2,4,6] and [0,2,4,6,8] over all t-subsets at (8,4), (16,4), (16,6), (16,8), i.e. many
+            values at one and the same step count
+   ITEM 2b AND THE REASON IS STRUCTURAL RATHER THAN NUMERICAL, WHICH IS WHAT MAKES IT WORTH BANKING:
+   [THM]    THE DUAL ISOGENY'S DEGREE IS A PROPERTY OF THE MAP, THE PETZ FIDELITY A PROPERTY OF THE
+   [MAND]   STATE.  phi-hat . phi = [deg phi] holds at every point simultaneously; 2^{-B} varies point
+            by point.  A MAP-LEVEL INVARIANT AND A STATE-LEVEL INVARIANT ARE NOT ONE EXPONENT WEARING
+            TWO HATS, and no calibration closes that gap.  This is R204's promoted two-level fence in
+            its second application
+   ITEM 2c WHAT SURVIVES IS THE ONE-LINER: "unfold . fold = [2]" IS EXACT -- the round trip is
+   [NAME]    DOUBLING, never the identity -- and it BANKS AS A NAMING of R172's direction discipline in
+            isogeny words, adding no step to it
+   ITEM 3  THE MATHEMATICS IS RIGHT AND THE CITATION IS INVERTED, WHICH IS A PROVENANCE ERROR IN
+   [CORR]   R176e's SENSE.  T_2(G_m) = lim mu_{2^k} is rank ONE and an elliptic curve's T_2(E) is rank
+   [MAND]   TWO -- correct, and the "twice the tower data" contrast is fair.  BUT THE BRIEF CALLS THIS
+            "the banked solenoid round (R43)", AND R43 BANKED THE OPPOSITE: "THE SOLENOID IS THE WRONG
+            COMPLETION", with "the inverse limit of OUR tower is Z_2 -- compact, TOTALLY DISCONNECTED",
+            the solenoid being "the ARCHIMEDEAN SIBLING of our completion".  THE OBJECT IS Z_2 AND THE
+            ROUND IS THE ROUND THAT REFUSED THE SOLENOID.  Every future citation must say so; "the
+            solenoid round" is forbidden as a name for R43
+   ITEM 3b THE WEIL-PAIRING PLACEMENT IS GRANTED IN R181's WEAKENED FORM AND NOT BEYOND IT.  That
+   [MAND]   curve torsion pairs INTO mu_n is standard and already banked as a RECEIPT, with R181c's
+            correction attached: its content is NON-DEGENERACY -- when full level structure exists the
+            pairing is SURJECTIVE onto mu_n -- which is "the target group plus surjectivity, NOT a
+            transfer of information; the curve learns nothing it did not have".  So "THE CRYSTAL IS THE
+            UNIVERSAL RECEIVER" is permitted ONLY as a statement about where pairings LAND, never as a
+            claim that anything is transmitted.  THE EVALUATION-PART PROPOSAL IS DECLINED FOR NOW: the
+            routing law wants a part to carry PHENOMENA AND ABSENCES, and "where other objects' pairings
+            land" supplies neither -- it is a property of the target group, which part 2 already holds
+   ITEM 4  CANNOT BANK, AND THE CARRY-FORWARD IS WHY.  The supersingular-graph section rests on
+   [PREC]   Pizer/Ramanujan sourcing that the brief itself marks [OK] and REQUESTS A SCAN FOR; THE SCAN
+   [MAND]   HAS NOT RUN.  R181b's fence is quoted verbatim and STANDS: volcano depth is indexed by the
+            2-adic valuation of the CONDUCTOR, an endomorphism-side quantity, while level structure is
+            rationality of the TORSION POINTS, a torsion-side quantity, and "that scan has not run, so
+            the fence holds".  The volcano scan resolved the CONDUCTOR side only and did NOT supply the
+            torsion-side link.  SO §4 REGISTERS AND DOES NOT BANK: the two-phases reading, the
+            path-finding rhyme and the Ramanujan property are all held pending the scan.  THE
+            PATH-FINDING RHYME IS NAMED AND NOT IDENTIFIED IN ANY CASE (different objects, different
+            adversaries).  "2-smoothness = computability" is stated once as a descriptive observation
+            and carries no soundness content
+   ITEM 5  REGISTERED AND PRICED NEGATIVE, AS INSTRUCTED.  The two-torsors observation (odd sector
+   [MAND]   under the units, volcano rim under the class group) is a resemblance between a LOCAL and a
+            GLOBAL arithmetic action with no map between them, and the idoneal loop must be priced
+            against R134's banked null before anything is read in -- R134 measured 408's idoneal
+            membership as ORDINARY under its mandatory null model.  "EVERYTHING ORDER 2 AT THE
+            CLASS-GROUP LEVEL" IS A RESTATEMENT OF THE IDONEAL DEFINITION, not an independent
+            coincidence, so it cannot corroborate the family it belongs to.  REGISTERED, PRICED
+            NEGATIVE, NOT BANKED
+   ITEM 6  EXACT, AND A NAMING WITH ZERO BITS.  p = 1 mod n makes Frobenius x -> x^p the IDENTITY on
+   [EXACT]  mu_n -- one line (x^p = x (x^n)^m = x) and verified exhaustively in F_p at (n,p) = (8,17),
+   [NAME]   (8,41), (16,97), (16,113), (32,97), (32,193), all True with |mu_n| = n.  SO THE CRYSTAL IS
+            PRECISELY THE LOCUS WHERE FROBENIUS FREEZES.  But this IS admissibility restated -- the
+            fully-split condition -- so it banks as a NAME for a banked congruence and nothing more
+   ITEM 6b AND THE TWO PROPOSED CONSEQUENCES ARE NOT EQUAL IN STATUS, WHICH THE BRIEF DOES NOT
+   [CORR]   DISTINGUISH.  "Sporadics live where Frobenius is invisible" is THE SAME CONGRUENCE
+            RESTATED and adds nothing to R126's account of the sector.  "The interior keeps a_p as its
+            one modulus" is a fact about CURVES -- true, and NOT ABOUT THE CRYSTAL.  A CONTRAST IS NOT
+            A PLACEMENT, and the round records it as the former
+   FENCE   VERBATIM.  THE FOLD-AS-ISOGENY STATEMENT IS EXACT AND ITS TWO COROLLARIES ARE NOT: no round
+   [MAND]   may write "the isogeny kernels are the shells" (they are BALLS; shells are the DIFFERENCES
+            of consecutive kernels), and no round may call the costume family "degree-2 isogeny
+            kernels" -- ONLY THE FOLD'S KERNEL IS ONE, conjugation being a DEGREE-1 BIJECTION and the
+            Legendre symbol's 2 being the image size.  R173's "BOTH ARE ORDER 2" IS NOT "THE SAME
+            ELEMENT" GOVERNS.  THE DUAL-ISOGENY/PETZ STITCH IS REFUSED: a map-level degree and a
+            state-level fidelity are not one exponent, and "unfold . fold = [2]" survives only as a
+            NAMING of R172.  R43 IS THE ROUND THAT REFUSED THE SOLENOID and may never be cited as "the
+            solenoid round"; the object is Z_2.  THE WEIL-PAIRING PLACEMENT CARRIES R181c's
+            NON-DEGENERACY CORRECTION -- surjectivity onto the target, NOT a transfer of information --
+            and the EVALUATION-PART PROPOSAL IS DECLINED under the routing law's own requirement.
+            SECTION 4 IS REGISTERED AND UNBANKED PENDING THE PIZER/RAMANUJAN SCAN, and R181b's
+            conductor-vs-torsion refusal STANDS: "that scan has not run, so the fence holds".  SECTION
+            5 IS PRICED NEGATIVE AGAINST R134's NULL and the idoneal loop is a restatement of a
+            definition, never corroboration.  ADMISSIBILITY-AS-FROBENIUS-FREEZING IS A NAME FOR A
+            BANKED CONGRUENCE; the a_p contrast is about curves and is not a placement.  ALL [OK] MARKS
+            REMAIN OWN-KNOWLEDGE-FENCED AND UNSCANNED.  Dictionary throughout; A0 untouched; the
+            interaction layer remains UNOPENED.  THE COUNTING LAW: an exact renaming of the fold, a
+            refused stitch, a corrected citation and a registered resemblance supply no constraint,
+            bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's keeper is real and cheap: the fold **is** `𝔾_m`'s
+degree-2 isogeny, kernel the antipode, verified exactly — so "isogeny" is the crystal's own vocabulary
+rather than an import, and the elliptic story is the same concept one genus up. But four of the six
+sections needed correcting, and three of the corrections are the *same shape*: **a claim written from
+the resemblance rather than the type** — kernels called shells when they are balls, six order-2 objects
+called degree-2 kernels when only one is (conjugation is a **bijection**, degree 1; the Legendre
+symbol's 2 is its *image* size), and a map-level degree stitched to a state-level fidelity whose
+argument it does not share. The fourth is a **provenance inversion**: §3 cites R43 as "the banked
+solenoid round" when R43's banked finding is *"the solenoid is the wrong completion"* — the mathematics
+(rank 1, `T₂(𝔾_m) = ℤ₂`) is right and the name reverses the round it rests on; and §4, the section with
+the most attractive claim in it, **cannot bank at all**, because the scan it depends on has not run and
+R181's conductor-versus-torsion refusal still holds in its own words.
+
+---
