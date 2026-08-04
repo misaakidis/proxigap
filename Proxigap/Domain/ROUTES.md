@@ -42959,3 +42959,121 @@ tests both fired on the same sentence for the first time this window: it would h
 restatement** of R197's existing mod-8 rows even had it passed scope, which it does not.
 
 ---
+
+## R217 (the aperiodic composition) — **the three 8s collapse to two, and the two are different types with no map between them**: the power index and the Pell index are the *same* 8 by the identity `(1+√2)^n = H_n + P_n√2`, while the symmetry order is a **rotational order** and the surviving index is an **index into a sequence** — so the sourced chain runs *8-fold → √2 → silver ratio → Pell numbers* and **stops before 408**, whose attachment is the corpus's own and already priced null-ordinary at R134; and R216's by-contrast row is **tightened**, since the crystal's rotational order is `n = 2^v`, not 8 (2026-08-04)
+
+*Adjudicates `notes/aperiodic_energy_rounds.md` §R217 with `notes/aperiodic_scan.md` consumed first.
+Verification in `experiments/r217_aperiodic.py`, transcript `experiments/r217_aperiodic_out.txt`.
+**Collect-by-numeral is the standing risk and it fires here. The scan's own gaps carried: 408/577 appear
+on NO tiling/silver/quasicrystal page. Counting law; BIT-GAIN 0.***
+
+### R217.0 Verdicts
+
+```text
+   ITEM a  THE COMPOSITION IS TYPED, AND THE FIRST RESULT IS ARITHMETIC RATHER THAN JUDGEMENT: THE
+   [CORR]   THREE 8s ARE TWO.  The POWER INDEX in (1+sqrt2)^8 and the PELL INDEX in P_8 = 408 ARE THE
+   [EXACT]  SAME 8 BY DEFINITION, since (1+sqrt2)^n = H_n + P_n sqrt2 is an IDENTITY -- verified
+            exactly in Z[sqrt2], (1+sqrt2)^8 = 577 + 408 sqrt2, matching H_8 = 577 and P_8 = 408.  A
+            brief that counts them separately has counted one fact twice
+   ITEM a2 THE SOURCED CHAIN IS REAL AND ITS FIRST ARROW IS STRUCTURAL.  An 8-fold rotational symmetry
+   [THM]    FORCES sqrt(2) into the relevant ring, because zeta_8 + zeta_8^{-1} = sqrt(2) EXACTLY
+            (R173's banked identity, re-verified to 1e-12) -- hence the silver ratio 1 + sqrt(2) as the
+            fundamental unit, hence Pell numbers as its power coefficients.  The scan sources every
+            link: the Ammann-Beenker substitution matrix IS the Pell matrix with eigenvalues 1 +- sqrt2
+            (verified: [[1,2],[1,1]] has trace 2, det -1, so eigenvalues 1 +- sqrt2), the A5 inflation
+            is sigma^2 with [[3,2],[4,3]] giving 3 +- 2 sqrt2 = (1 +- sqrt2)^2 (verified), and the
+            substitution words' letter counts are successive Pell numbers.  8-FOLD -> sqrt2 -> SILVER
+            RATIO -> PELL NUMBERS IS SOURCED AT EVERY STEP
+   ITEM a3 AND THE CHAIN STOPS EXACTLY BEFORE 408, WHICH IS THE ROUND'S FINDING.  NOTHING ABOUT 8-FOLD
+   [CORR]   SYMMETRY SELECTS THE EIGHTH POWER.  A 12-fold tiling would still have an inflation power,
+   [MAND]   and 408 would still sit at Pell index 8; the two surviving 8s are OF DIFFERENT TYPES --
+            #1 is THE ORDER OF A ROTATION in a point group, #2 is WHICH POWER ONE HAPPENS TO TAKE --
+            AND NO MAP BETWEEN THEM IS EXHIBITED OR AVAILABLE.  THE NUMERAL AGREEMENT IS A COINCIDENCE
+            OF INDEXING, which is COLLECT-BY-NUMERAL (R208) firing on the round's own centrepiece
+   ITEM a4 THE SCAN'S OWN GAP CONFIRMS THIS INDEPENDENTLY AND IS CARRIED VERBATIM: 408 AND 577 APPEAR
+   [MAND]   ON NO TILING, SILVER-RATIO OR QUASICRYSTAL PAGE.  They are sourced only on the PELL page,
+            as P_8 and H_8.  So the attachment of the corpus's v = 408 to the aperiodic chain is THE
+            CORPUS'S OWN and is not an external link
+   ITEM a5 SO WHAT DOES THE SOURCED INFLATION ARITHMETIC ADD BEYOND R134's PRICED MEMBERSHIP?  ALMOST
+   [MAND]   NOTHING, AND THE "ALMOST" IS NAMED.  R134 priced 408's Pell membership as NULL-ORDINARY
+            under a mandatory null model.  What is NEW is that the Pell numbers now have a SOURCED
+            geometric provenance (they are the letter counts of a substitution with silver-ratio
+            eigenvalues) rather than being a bare integer sequence.  THAT UPGRADES THE VOCABULARY, NOT
+            THE EVIDENCE: a membership priced ordinary against a null does not become extraordinary
+            because the sequence acquires a geometric origin story.  R134's NULL STANDS AND 408's
+            MEMBERSHIP REMAINS NULL-ORDINARY
+   ITEM a6 THE EIGENVALUE PAIR IS TYPED PRECISELY, AS THE CALIBRATION REQUIRED, AND IT IS THE ROUND'S
+   [NAME]   ONE GENUINE MEETING.  The substitution matrix's spectrum is 1 +- sqrt(2) -- EXACTLY the
+   [MAND]   Galois pair of R173's banked identity, whose trace half is 577 and anti-trace half 408.  SO
+            SOURCED ARITHMETIC AND BANKED ARITHMETIC MEET AT THE SAME QUADRATIC PAIR.  BUT THE MEETING
+            IS AT THE UNIT, NOT AT THE INDEX: both sides use 1 + sqrt(2) and its conjugate, and neither
+            side supplies a reason for the eighth power.  NAMED, NOT IDENTIFIED, AND IT ADDS NO BITS
+   ITEM b  THE APERIODIC-ORDER PLACEMENT, TYPED, WITH THE TWO LEVELS KEPT APART -- WHICH IS WHAT THE
+   [MAND]   ITEM TURNS ON.  THE CRYSTAL'S DOMAIN IS mu_n, A CYCLIC GROUP: PERIODIC BY CONSTRUCTION, and
+   [CORR]   as periodic as an object can be.  ANY APERIODICITY IS THEREFORE RENDERED, NOT BASE-LEVEL,
+            and the two must never be quoted for each other.  "Ordered but not periodic" is the
+            quasicrystal page's verbatim phrase and it describes THE TILING, not the crystal
+   ITEM b2 AND R216's BY-CONTRAST ROW IS TIGHTENED HERE, IN THE DIRECTION THAT STRENGTHENS IT.  R216
+   [CORR]   banked "the code crystal's symmetry class is exactly the one physical periodicity cannot
+   [MAND]   host", reading the class as 8-fold.  BUT THE CRYSTAL'S ROTATIONAL ORDER IS n = 2^v -- 2^20
+            AT THE PRIZE -- NOT 8.  The crystallographic restriction allows only orders 1, 2, 3, 4, 6,
+            so it forbids EVERY 2-power order from 8 upward: THE ROW HOLDS FOR A STRONGER REASON THAN
+            R216 GAVE, and the specific tie to OCTAGONAL tilings is numeral-level rather than
+            structural.  THE PRECONDITION IS ALSO ABSENT: the restriction theorem is about periodic
+            point sets in Euclidean space, and mu_n is a cyclic group, so no contradiction arises and
+            none is resolved
+   ITEM b3 THE PURE-POINT SPECTRUM ITEM IS FENCED ON VOCABULARY BEFORE IT IS PLACED.  The page's phrase
+   [MAND]   is "FOURIER POINT SPECTRUM"; "pure point spectrum" is ENCYCLOPEDIA-ABSENT and is the
+            literature term per the cited Baake-Grimm textbook.  THE PAGE'S PHRASE IS USED, OR THE
+            LITERATURE TERM IS FENCED -- and #208's Baake-Grimm scan note remains the banked anchor,
+            consulted before any cut-and-project rhyme
+   ITEM b4 THE CUT-AND-PROJECT RHYME IS NAMED AND NOT IDENTIFIED, AND R214's TWO TESTS BOTH RUN.
+   [NAME]   RESTATEMENT: against #158's banked diffraction rows the placement largely RE-CITES rather
+   [MAND]   than adds -- the diffraction vocabulary is already banked and this round supplies a
+            sourced NAME (Ammann-Beenker) for a tiling, not a new diffraction fact.  SCOPE: the
+            cut-and-project construction produces an APERIODIC point set in Euclidean space from a
+            higher-dimensional LATTICE, and the crystal has neither a Euclidean embedding nor a lattice
+            to project from -- so the construction has no in-model referent.  BOTH TESTS DECLINE IT
+   ITEM b5 WHAT THE SCAN GENUINELY ADDS IS ON THE PHYSICS SIDE AND IT IS WORTH ONE LINE: 8-FOLD
+   [MAND]   QUASICRYSTALS ARE PHYSICALLY REALIZED -- V-Ni-Si and Cr-Ni-Si alloys, Wang-Chen-Kuo 1987 --
+            so R216's by-contrast row now has LABORATORY REALIZATIONS to cite rather than a
+            theoretical possibility.  THAT IS A STRENGTHENING OF THE CONTRAST AND NOT A CONNECTION:
+            no round may read a physical quasicrystal as an instance of anything in the model
+   ITEM c  A COMMISSION CORRECTION CARRIED, AS INSTRUCTED: 577 IS NOT AN NSW NUMBER.  NSW is the
+   [CORR]   distinct sequence P_{2n} + P_{2n+1} = 1, 7, 41, 239, ...; 577 is the HALF-COMPANION H_8 and
+            separately a Pell-Lucas prime.  THE H_n NOTATION IS USED THROUGHOUT, as the page does, and
+            no round may call 577 an NSW number
+   FENCE   VERBATIM.  THE CHAIN 8-FOLD -> sqrt2 -> SILVER RATIO -> PELL NUMBERS IS SOURCED AND MAY BE
+   [MAND]   CITED; THE STEP TO 408 IS NOT PART OF IT and 408/577 appear on NO tiling, silver-ratio or
+            quasicrystal page.  THE THREE 8s ARE TWO, and the two are A ROTATIONAL ORDER and AN INDEX
+            INTO A SEQUENCE, with NO map between them -- no round may present the numeral agreement as
+            a link.  R134's NULL STANDS: 408's Pell membership is NULL-ORDINARY, and a geometric
+            provenance for the sequence does not re-price it.  THE EIGENVALUE MEETING IS AT THE UNIT
+            1 + sqrt(2), NOT AT THE INDEX, and is NAMED not identified.  THE CRYSTAL'S DOMAIN IS
+            CYCLIC AND THEREFORE PERIODIC; any aperiodicity is RENDERED, and the levels may not be
+            quoted for each other.  R216's BY-CONTRAST ROW IS TIGHTENED -- the crystal's order is
+            n = 2^v, not 8 -- AND THE RESTRICTION THEOREM'S PRECONDITION (a periodic point set in
+            Euclidean space) IS ABSENT IN-MODEL.  "PURE POINT SPECTRUM" IS ENCYCLOPEDIA-ABSENT; the
+            page's phrase is FOURIER POINT SPECTRUM and the literature term is fenced.  THE
+            CUT-AND-PROJECT RHYME IS DECLINED ON BOTH TESTS.  PHYSICAL 8-FOLD QUASICRYSTALS STRENGTHEN
+            A CONTRAST AND ARE NOT AN INSTANCE OF ANYTHING IN THE MODEL.  577 IS H_8, NOT AN NSW
+            NUMBER.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a sourced naming chain, a
+            priced coincidence and a declined rhyme supply no constraint, bound or computation on
+            harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The arithmetic decides the round before any judgement is needed:
+the **power index and the Pell index are the same 8**, since `(1+√2)^n = H_n + P_n√2` is an identity, so
+the brief's three 8s are two — and the two that remain are a **rotational order** and **an index into a
+sequence**, with no map between them, which is collect-by-numeral firing on the composition's own
+centrepiece. What *is* sourced and real is the chain **8-fold → √2 → silver ratio → Pell numbers**, whose
+first arrow is structural (`ζ₈ + ζ₈⁻¹ = √2` exactly, R173's banked identity) and whose every link the
+scan supplies — but it **stops before 408**, nothing about 8-fold symmetry selecting the eighth power,
+and the scan confirms it independently: `408` and `577` appear on **no** tiling, silver-ratio or
+quasicrystal page. So the sourced inflation arithmetic upgrades the **vocabulary** and not the
+**evidence** — R134's null stands, a membership priced ordinary does not become extraordinary because
+its sequence acquires an origin story — while the one genuine meeting is at the **unit** `1 + √2`, where
+sourced and banked arithmetic share a Galois pair and neither supplies the index.
+
+---

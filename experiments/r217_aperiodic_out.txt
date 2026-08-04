@@ -1,0 +1,62 @@
+==========================================================================
+R217 -- TYPING THE COMPOSITION
+==========================================================================
+
+  n :  P_n     H_n      (1+sqrt2)^n = H_n + P_n sqrt2
+  1    1       1
+  2    2       3
+  3    5       7
+  4    12      17
+  5    29      41
+  6    70      99
+  7    169     239
+  8    408     577
+  9    985     1393
+  10   2378    3363
+
+  P_8 = 408, H_8 = 577  -> 408 and 577.  SOURCED on the Pell page.
+  (1+sqrt2)^8 computed in Z[sqrt2]: 577 + 408 sqrt2  -> matches: True
+
+  Pell/silver substitution [[1,2],[1,1]]: trace 2, det -1, disc 8
+     eigenvalues = (2 +- sqrt(8))/2
+
+  A5 inflation sigma^2  [[3,2],[4,3]]: trace 6, det 1, disc 32
+     eigenvalues = (6 +- sqrt(32))/2
+     -> 1 +- sqrt2 and 3 +- 2 sqrt2 = (1 +- sqrt2)^2.  CONSISTENT.
+
+  zeta_8 + zeta_8^-1 = 1.4142135624  = sqrt2 (True)   [R173's banked identity]
+
+==============================================================================
+THE TYPING -- AND THE THREE 8s COLLAPSE TO TWO
+==============================================================================
+
+  8 #1  THE SYMMETRY ORDER.  Ammann-Beenker has 8-FOLD rotational symmetry.
+        TYPE: the order of a rotation, i.e. an element of a point group.
+        ITS LINK TO sqrt2 IS STRUCTURAL AND SOURCED-ADJACENT: zeta_8 +
+        zeta_8^{-1} = sqrt2 exactly (R173), so an 8-fold symmetry FORCES
+        sqrt2 into the relevant ring, hence the silver ratio 1+sqrt2 as the
+        fundamental unit, hence Pell numbers as its power coefficients.
+        THIS ARROW IS REAL.
+
+  8 #2  THE POWER INDEX in (1+sqrt2)^8.
+  8 #3  THE PELL INDEX in P_8 = 408.
+        THESE TWO ARE THE SAME 8 BY DEFINITION, not two facts:
+        (1+sqrt2)^n = H_n + P_n sqrt2 is an IDENTITY, so the n-th power and
+        the n-th Pell number carry the same index necessarily.  THE BRIEF'S
+        "THREE 8s" ARE TWO.
+
+  AND THE TWO SURVIVORS ARE OF DIFFERENT TYPES WITH NO MAP BETWEEN THEM:
+        #1 is A ROTATIONAL ORDER (an element's order in a point group);
+        #2/#3 is AN INDEX INTO A SEQUENCE (which power one happens to take).
+  NOTHING about 8-fold symmetry selects the EIGHTH power.  A 12-fold tiling
+  would still have SOME inflation power, and the corpus's 408 would still sit
+  at Pell index 8.  THE NUMERAL AGREEMENT IS A COINCIDENCE OF INDEXING.
+
+  => THE CHAIN THAT IS SOURCED AND REAL:
+        8-fold symmetry -> sqrt2 -> silver ratio -> Pell numbers.
+     => THE STEP THAT IS NOT:
+        ... -> WHY INDEX 8?  Nothing supplies it, and 408/577 appear on
+        NONE of the tiling/silver/quasicrystal pages.  The attachment is the
+        corpus's own, and R134 already priced 408's Pell membership as
+        NULL-ORDINARY.
+
