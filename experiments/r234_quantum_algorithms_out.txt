@@ -1,0 +1,129 @@
+
+==============================================================================
+A. PHASE ESTIMATION -- Q's SPECTRUM IS INTEGER, AND R215 SCOPES IT
+==============================================================================
+  R119/R113: Q(c) = (n/2) * B(c), B = number of broken antipodal
+  pairs.  So Q's spectrum is (n/2) * {0, 1, ..., n/2} -- INTEGERS.
+  Verified by enumeration:
+
+    (n= 8,t=4): Q values = [0, 8, 16]   all integers? True
+    (n=16,t=6): Q values = [0, 16, 32, 48]   all integers? True
+    (n=16,t=8): Q values = [0, 16, 32, 48, 64]   all integers? True
+
+  CONSEQUENCE FOR PHASE ESTIMATION.  Phase estimation reads the
+  eigenphases of U = exp(2*pi*i*H_op/M).  With an INTEGER spectrum the
+  phases are RATIONAL with denominator M; choosing M a power of two
+  makes every phase EXACTLY representable in log2(M) bits, so the
+  algorithm's hard step -- Diophantine approximation of an irrational
+  phase -- IS VACUOUS.  Exact, no error budget.
+
+  BUT THE SCOPE TEST IS THE POINT, AND R215 ALREADY RAN IT AGAINST
+  EXACTLY THIS CLAIM.  R215 banked, verbatim: 'H takes the values
+  4 +- 2 sqrt2 at (8,3,2), so "in-model spectra are integer/rational"
+  is FALSE AS STATED and survives only SCOPED TO THE ENERGY -- R206's
+  three-quantity separation doing real work for the third time'.
+
+    H values at (8,3,2): 4 + 2*sqrt2 = 6.8284271247
+                         4 - 2*sqrt2 = 1.1715728753
+    integer? False / False
+    (they satisfy x^2 - 8x + 8 = 0: True / True)
+
+  SO THE PLACEMENT IS SCOPED TO Q AND IS FALSE FOR H.  Phase
+  estimation is exact/vacuous on the ENERGY Q; on H it would need
+  genuine irrational-phase approximation, because H takes CYCLOTOMIC
+  IRRATIONAL values.  THE CORPUS'S OWN sqrt2 IS THE KILLER AGAIN --
+  the same counterexample that scoped R215's commensurability round.
+
+==============================================================================
+B. GROVER -- SPARSITY VERSUS SIZE, AND THE COUNT IS ZERO
+==============================================================================
+  Grover gives O(sqrt(N)) over a search space of size N.  The
+  crystal's natural oracle is the BAND CHECK (marks colliding pairs),
+  so 'Grover over configurations' searches for a sporadic collision.
+
+  THE DECISIVE FACT IS NOT THE SPEEDUP BUT THE SOLUTION COUNT.  R112,
+  banked verbatim: at (n,t) = (16,8), (32,8) and (64,4), sweeping
+  valid primes toward the forcing threshold, 'the TRUE sporadic count
+  crashes to EXACTLY ZERO while the annealed prediction is still 866
+  to 9250 -- not decaying toward 1'.
+
+  Grover's runtime with M solutions in a space of size N is
+  O(sqrt(N/M)) -- and it is UNDEFINED / non-terminating for M = 0:
+    N = 2^20, M =  9250 -> ~sqrt(N/M) =       10.6 queries
+    N = 2^20, M =     1 -> ~sqrt(N/M) =     1024.0 queries
+    N = 2^20, M =     0 -> NO SOLUTION EXISTS; no speedup is defined
+
+  SO THE SPEEDUP IS OVER THE SIZE OF THE SPACE, NOT THE SPARSITY OF
+  SOLUTIONS.  In the prize regime the solution set is EMPTY at the
+  knife-edge, and a quadratic speedup on an empty search finds
+  nothing faster.  GROVER DOES NOT TOUCH THE CONDENSATION THAT *IS*
+  THE DIFFICULTY.
+
+  AND R124's INVERSION IS THE FENCE, verbatim: 'PROVING THE ROUTE
+  WORKS WOULD DISPROVE HARITH', i.e. rapid-mixing-plus-concentration
+  implies NOT-harith, and 'ANY DESIGN WHOSE ENGINE IS AN ESTIMATE IS
+  DEAD BY THIS CONSTRAINT'.  A quantum sampler/finder is such an
+  engine, so quantum search for a sporadic is THE FPRAS INVERSION IN
+  QUANTUM COSTUME: its SUCCESS would be a REFUTATION, not a proof.
+
+==============================================================================
+C. THE HSP CO-MEMBERSHIP, PRICED (R217's null discipline)
+==============================================================================
+  THE SCAN'S SOURCED SENTENCE (this is what makes the placement
+  sourced rather than own-knowledge):
+    'The abelian hidden subgroup problem is a generalization of many
+     problems that can be solved by a quantum computer, such as
+     Simon's problem, solving Pell's equation, testing the principal
+     ideal of a ring R and factoring.'
+
+  SO FACTORING/SHOR IS PLACED AS AN ABELIAN-HSP INSTANCE ALONGSIDE
+  PELL AND PRINCIPAL-IDEAL TESTING -- two objects the corpus banks
+  independently (R217's Pell/silver chain; the ring/UFD material).
+
+  NOW PRICE THE CO-MEMBERSHIP, AGAINST ITS OWN INTEREST.  The abelian
+  HSP is a GENERAL class: it subsumes every problem reducible to
+  finding a hidden subgroup of an abelian group, which is a large and
+  deliberately broad family.  The scan's own sentence says
+  'a generalization of MANY problems'.  So the question 'is Pell on
+  the list?' has a high prior YES for any number-theoretic problem
+  with a hidden periodicity -- and Pell's equation is EXACTLY a
+  periodicity problem (the fundamental unit's continued fraction).
+  THE CO-MEMBERSHIP IS THEREFORE CHEAP: it is explained by the class
+  being general plus Pell being periodic, with no crystal input.
+
+  WHAT IS NOT CHEAP, AND IS A DIFFERENT STATEMENT: that the CRYSTAL'S
+  OWN TOWER is an abelian-HSP structure.  That rests on R185's banked
+  reading (the QFT over Z/2^v IS the crystal's transform) and on the
+  subgroup lattice being the fold tower -- NOT on the encyclopedia's
+  list.  The two must not be merged: ONE IS A LIST MEMBERSHIP PRICED
+  AT ~0, THE OTHER IS A STRUCTURAL IDENTIFICATION CITED TO R185.
+
+==============================================================================
+D. GAUSS SUMS -- THE TYPE SPLIT, AND THE ROUTING
+==============================================================================
+  THE SCAN'S SENTENCE: 'Since the discrete logarithm problem reduces
+  to Gauss sum estimation... quantum computers can estimate Gauss
+  sums to polynomial precision in polynomial time.'
+
+  THE CORPUS BANKS (R73/R125): the Gauss sum's MAGNITUDE is PROVABLY
+  sqrt(p).  THESE ARE DIFFERENT STATEMENTS AND MERGING THEM WOULD BE
+  A SHAPE-NOT-TEXT ERROR:
+    quantum result : ESTIMATES THE VALUE (phase included) to
+                     polynomial precision -- an ALGORITHM about a
+                     computational cost
+    corpus result  : the MAGNITUDE IS EXACTLY sqrt(p), PROVED -- a
+                     THEOREM about the object
+  A magnitude that is provable needs no estimation; what the quantum
+  algorithm estimates is the PHASE, which is precisely the part the
+  sqrt(p) theorem does NOT give.  NO WIN IS AVAILABLE HERE.
+
+  AND THE ROUTING FOLLOWS THE DLOG REDUCTION: Gauss-sum estimation
+  reduces FROM discrete log, so this sits in the INTERIOR-CRYPTO
+  stake -- the Frobenius-freedom family Shor already kills (R185) --
+  NOT in the native-family win column.  It belongs to the deployed
+  stake, and it changes nothing there: the interior was already dead
+  and the cusp was already transparent.
+
+==============================================================================
+BIT-GAIN 0.0000 -- placements and a refutation-lane re-description
+==============================================================================

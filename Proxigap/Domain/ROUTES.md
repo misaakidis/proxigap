@@ -45129,3 +45129,140 @@ not earned, and it **selects** the sporadic set without **supplying** its struct
 to be characteristic-zero at n = 16 and chance at n = 32.
 
 ---
+
+## R234 (quantum algorithms on the crystal) — **the native family banks with the HSP placement now SOURCED, but its centrepiece is SCOPED by the corpus's own √2: phase estimation is exact-and-vacuous on `Q` (integer spectrum, verified) and FALSE for `H`, which takes `4 ± 2√2`** — R215's counterexample scoping this claim for the second time. Grover is **the refutation lane in quantum costume** and the decisive fact is not the speedup but the solution count: R112's true count **crashes to exactly zero**, so a `√(N/M)` speedup is *undefined* where `M = 0` — **Grover speeds the SIZE of the space, not the SPARSITY of solutions**, and R124's inversion governs (*"proving the route works would disprove harith"*). The HSP co-membership with Pell and principal-ideal testing is **priced cheap** (a general class plus a periodicity problem); the Gauss-sum bonus is **routed to the deployed stake and wins nothing** (estimation-of-value ≠ magnitude-is-provable) (2026-08-04)
+
+*Adjudicates `notes/quantum_algorithms_round.md` against the landed scan `notes/quantum_algorithms_scan.md`.
+Verification in `experiments/r234_quantum_algorithms.py`, transcript `..._out.txt`. Consult-backwards on
+R185 (the load-bearing cite), R124 (the inversion, verbatim), R112 (the count), R119/R113 (Q's spectrum),
+R215 (the scope kill), R73/R125 (Gauss sums), R217 (the null discipline), R137/R229 (the walk).
+**Three encyclopedia-absent items are fenced as OWN-KNOWLEDGE and NOT attributed to the page:
+period-finding / QFT-mechanism-inside-Shor, cyclic-ℤ/2^k language, Grover-optimality/BBBV. Counting law
+LOUD on §3; two-row on the deployed stake; BIT-GAIN 0.***
+
+### R234.0 The adjudication
+
+```text
+   ITEM a   THE NATIVE FAMILY BANKS, AND ONE LEG IS NOW SOURCED RATHER THAN OWN-KNOWLEDGE.  The scan
+   [CONF]   supplies, VERBATIM: "The abelian hidden subgroup problem is a generalization of many
+   [MAND]   problems that can be solved by a quantum computer, such as Simon's problem, SOLVING PELL'S
+            EQUATION, TESTING THE PRINCIPAL IDEAL OF A RING R and factoring."  So the page itself places
+            FACTORING = SHOR as an abelian-HSP instance ALONGSIDE two objects the corpus banks
+            independently.  AND ONE SOURCED POSITIVE FOR THE QFT: "The Hadamard transform is also an
+            example of a quantum Fourier transform over an n-dimensional vector space over the field
+            F_2" -- the place-2 face, sourced, anchoring QFT-nativeness at the crystal's own prime
+   ITEM a2  BUT THREE FENCES ARE TIGHTENED BY CONFIRMED ABSENCES, AND THE ATTRIBUTION MUST BE THE
+   [MAND]   CORPUS'S, NOT THE PAGE'S.  Scan-confirmed ABSENT: "period-finding" and any QFT-mechanism
+            sentence inside Shor's entry (grep zero); cyclic-group / Z/2^k language anywhere (grep
+            zero); Grover-optimality / BBBV.  SO the tower-as-subgroup-period reading and the
+            Z/2^v-nativeness of the QFT are OWN-KNOWLEDGE, cited to R35/R185, and the sqrt(N) lower
+            bound is own-knowledge if invoked.  ENCYCLOPEDIA-ABSENT IS NOT LITERATURE-ABSENT and is not
+            claimed to be
+   ITEM a3  THE CO-MEMBERSHIP IS PRICED UNDER R217's NULL DISCIPLINE, AGAINST THE ROUND'S OWN INTEREST.
+   [NULL]   The abelian HSP is a GENERAL class -- the scan's own words are "a generalization of MANY
+   [MAND]   problems" -- and Pell's equation is EXACTLY a periodicity problem (the fundamental unit's
+            continued fraction), so the prior on "Pell is on the list" is high for any number-theoretic
+            problem with a hidden periodicity.  THE CO-MEMBERSHIP IS THEREFORE CHEAP, explained by the
+            class being general plus Pell being periodic, with NO crystal input.  WHAT IS NOT CHEAP IS A
+            DIFFERENT STATEMENT: that the CRYSTAL'S OWN TOWER is an abelian-HSP structure with the fold
+            as its sieve, which rests on R185's banked reading and the subgroup lattice being the fold
+            tower.  THE TWO MAY NOT BE MERGED -- one is a list membership priced at ~0, the other is a
+            structural identification cited to R185
+   ITEM b   PHASE ESTIMATION IS EXACT AND VACUOUS -- AND THE SCOPE TEST IS THE ROUND'S REAL WORK.  Q is
+   [THM]    diagonal with Q(c) = (n/2)*B(c) (R119/R113), so its spectrum is (n/2)*{0..n/2}: VERIFIED by
+   [MEAS]   enumeration, Q values [0,8,16] at (8,4), [0,16,32,48] at (16,6), [0,16,32,48,64] at (16,8),
+            ALL INTEGERS.  With an integer spectrum the eigenphases of exp(2*pi*i*Q/M) are RATIONAL with
+            denominator M, exactly representable in log2(M) bits for M a 2-power, so PHASE ESTIMATION'S
+            HARD STEP -- Diophantine approximation of an irrational phase -- IS VACUOUS
+   ITEM b2  AND R215's COUNTEREXAMPLE SCOPES IT, FOR THE SECOND TIME ON THE SAME CLAIM SHAPE.  R215
+   [CORR]   banked verbatim: "H takes the values 4 +- 2 sqrt2 at (8,3,2), so 'in-model spectra are
+   [MEAS]   integer/rational' is FALSE AS STATED and survives only SCOPED TO THE ENERGY".  VERIFIED:
+            4 +- 2sqrt2 = 6.8284.../1.1716..., non-integer, roots of x^2 - 8x + 8.  SO THE PLACEMENT IS
+            SCOPED TO Q AND IS FALSE FOR H: phase estimation is exact on the ENERGY and would need
+            genuine irrational-phase approximation on H, whose values are CYCLOTOMIC IRRATIONALS.  THE
+            CORPUS'S OWN sqrt2 IS THE KILLER AGAIN, and the brief's unscoped sentence would have
+            over-claimed exactly where R215 already ruled
+   ITEM c   GROVER IS THE REFUTATION LANE IN QUANTUM COSTUME, AND THE DECISIVE FACT IS THE SOLUTION
+   [NULL]   COUNT RATHER THAN THE SPEEDUP.  The crystal's natural oracle is the BAND CHECK, so "Grover
+   [MAND]   over configurations" searches for a sporadic collision.  R112 banked: at (16,8), (32,8),
+   [MEAS]   (64,4), sweeping primes toward the forcing threshold, "the TRUE sporadic count crashes to
+            EXACTLY ZERO while the annealed prediction is still 866 to 9250 -- not decaying toward 1".
+            Grover's runtime with M solutions in a space of size N is O(sqrt(N/M)) and is UNDEFINED at
+            M = 0.  SO THE SPEEDUP IS OVER THE SIZE OF THE SPACE, NOT THE SPARSITY OF THE SOLUTIONS, and
+            a quadratic speedup on an EMPTY search finds nothing faster: GROVER DOES NOT TOUCH THE
+            CONDENSATION THAT IS THE DIFFICULTY
+   ITEM c2  AND R124's INVERSION IS THE FENCE, QUOTED RATHER THAN PARAPHRASED: "PROVING THE ROUTE WORKS
+   [MAND]   WOULD DISPROVE HARITH", i.e. rapid-mixing-plus-concentration implies NOT-harith, and "ANY
+            DESIGN WHOSE ENGINE IS AN ESTIMATE IS DEAD BY THIS CONSTRAINT".  A quantum sampler or finder
+            is exactly such an engine.  SO A QUANTUM SEARCH THAT FOUND SPORADICS QUADRATICALLY FASTER
+            WOULD BEAR ON THE PRIZE IN THE DIRECTION R124 IDENTIFIED -- ITS SUCCESS WOULD BE A
+            REFUTATION, NOT A PROOF.  THE COUNTING LAW, LOUD AND NON-NEGOTIABLE: this is a
+            RE-DESCRIPTION of the banked sampling wall in Grover vocabulary, ZERO BITS, NO ROUTE, and no
+            round may cite it as a quantum attack on harith
+   ITEM d   QUANTUM WALK IS ABSENT-WITH-REASON, ON A BANKED STRUCTURAL PROPERTY.  The fold is the
+   [NAME]   crystal's natural walk on the tree (R137) BUT IT IS CO-ISOMETRIC AND ABSORBING (R119; R229's
+            decimation; R211's absorption in <= v steps), NOT UNITARY -- and a quantum walk is by
+            definition unitary.  So the crystal's own dynamics is a classical IRREVERSIBLE walk; a
+            unitary quantum walk would be an ADDED structure in R124's sense (the layer), not the fold.
+            ABSENT-WITH-REASON, the reason being the co-isometry, not an omission
+   ITEM e   THE GAUSS-SUM BONUS IS ROUTED TO THE DEPLOYED STAKE AND WINS NOTHING -- AND THE TYPE SPLIT
+   [CORR]   IS EXACTLY A SHAPE-NOT-TEXT TRAP AVOIDED.  The scan: "Since the discrete logarithm problem
+   [MAND]   reduces to Gauss sum estimation... quantum computers can estimate Gauss sums to polynomial
+            precision in polynomial time."  The corpus banks (R73/R125) that the Gauss sum's MAGNITUDE
+            is PROVABLY sqrt(p).  THESE ARE DIFFERENT STATEMENTS: the quantum result ESTIMATES THE VALUE
+            (phase included) and is a claim about COMPUTATIONAL COST; the corpus result is a THEOREM
+            about the OBJECT's magnitude.  A provable magnitude needs no estimation, and what the
+            algorithm estimates is precisely the PHASE the sqrt(p) theorem does not give.  NO NATIVE-
+            FAMILY WIN IS AVAILABLE.  AND THE DLOG REDUCTION ROUTES IT: Gauss-sum estimation sits in the
+            INTERIOR-CRYPTO stake, the Frobenius-freedom family Shor already kills, where it changes
+            nothing -- the interior was already dead and the cusp already transparent
+   ITEM f   THE DEPLOYED STAKE, TWO-ROW, R185 RE-CITED AND NOT RE-DERIVED.  ROW ONE (in-model): the
+   [MAND]   crystal's transform IS the QFT over Z/2^v, so the QFT-based algorithms run on the crystal's
+            native spectral map.  ROW TWO (deployed, mapping-side): SHOR KILLS THE INTERIOR (factoring,
+            discrete log -- the crypto needing Frobenius freedom) AND THE CUSP SURVIVES (STARK/hash/FRI
+            is transparent; there is nothing to factor), because the transparent object was never
+            keeping the secret Shor breaks.  This is the misfit registry's scalable-QC row seen from the
+            algorithm side: the model soft-doubts scalable QC, and IF it scales the cusp is exactly the
+            part that does not care.  CROSS-REFERENCE, NOT A NEW CLAIM.  Triage of the remainder on the
+            scan's own list: SIMON'S is abelian-HSP (native family, sourced); DEUTSCH-JOZSA and
+            BERNSTEIN-VAZIRANI are grouped under the QFT header on the page (native family, oracle
+            separations, no crystal content); HHL is not adjudicated here for want of a banked linear-
+            system object
+   FENCE   VERBATIM.  THE COUNTING LAW IS LOUD ON ITEM c AND NON-NEGOTIABLE: Grover-for-sporadics is a
+   [MAND]  RE-DESCRIPTION of the banked sampling wall, ZERO BITS, NO ROUTE, and its success would be a
+           REFUTATION per R124's inversion -- no round may read it as an attack.  PHASE ESTIMATION IS
+           SCOPED TO Q AND IS FALSE FOR H (R215's 4 +- 2 sqrt2); the unscoped form "the crystal's
+           spectra are integer" is REFUTED and may not be used.  THREE ENCYCLOPEDIA-ABSENT ITEMS ARE
+           OWN-KNOWLEDGE AND ARE NOT ATTRIBUTED TO THE PAGE: period-finding / QFT-mechanism-in-Shor,
+           cyclic-Z/2^k language, Grover-optimality/BBBV; encyclopedia-absent is NOT literature-absent.
+           THE HSP CO-MEMBERSHIP WITH PELL AND PRINCIPAL-IDEAL TESTING IS PRICED CHEAP and may not be
+           quoted as a structural meeting; the tower-is-abelian-HSP claim is SEPARATE and rests on R185.
+           THE GAUSS-SUM SECTION WINS NOTHING: estimation-of-VALUE and magnitude-is-PROVABLE are
+           different statements, and the DLOG reduction routes it to the already-dead interior.
+           QUANTUM WALK IS ABSENT-WITH-REASON (co-isometric, absorbing).  THE DEPLOYED STAKE IS TWO-ROW
+           AND IS R185 RE-CITED.  A0 untouched; the interaction layer stays UNOPENED.  THE COUNTING LAW:
+           four algorithm placements and a re-described wall supply no constraint, bound or computation
+           on harith -- every phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's,
+           un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The native family banks with one leg **upgraded from own-knowledge to
+sourced** — the page's own HSP section places factoring alongside *"solving Pell's equation, testing the
+principal ideal of a ring R"*, and the Hadamard-is-QFT-over-`F₂` sentence anchors QFT-nativeness at the
+crystal's own prime — but the co-membership itself is **priced cheap** under R217's discipline (a
+deliberately general class plus a periodicity problem, no crystal input), and it must never be merged with
+the separate, R185-backed claim that the crystal's *tower* is the abelian-HSP structure. The round's real
+work is a **scope test**: phase estimation is genuinely exact-and-vacuous because `Q`'s spectrum is
+integer (verified, `(n/2)·{0..n/2}`), but R215's banked counterexample — `H` takes `4 ± 2√2` — makes the
+unscoped form false, so the placement is **scoped to the energy and refused for `H`**, the corpus's own
+`√2` killing an over-claim for the second time on this claim shape. Grover is the **refutation lane in
+quantum costume**, and the decisive fact is not the `√N` but the **solution count**: R112's true count
+crashes to *exactly zero* while the annealed prediction is still 866–9250, so `√(N/M)` is undefined where
+it matters — **the speedup is over the size of the space, not the sparsity of the solutions** — and
+R124's inversion governs verbatim, *"proving the route works would disprove harith"*, making a successful
+quantum search a **refutation rather than a proof**; the Gauss-sum bonus, routed by its DLOG reduction to
+the already-dead interior, wins nothing, since estimating a **value** is not the theorem that its
+**magnitude** is `√p`.
+
+---
