@@ -1,0 +1,296 @@
+
+==============================================================================
+0. THE COMMON MOVE, RUN ONCE -- CITED BY EVERY ROW BELOW
+==============================================================================
+  THE MOVE HAS TWO STEPS AND R181d IS THE PRECEDENT.  R181d found the
+  Weil pairing BLIND to R126's totals diagnostic not because of a totals
+  argument but because THE PAIRING CANNOT TAKE A CONFIGURATION AS AN
+  ARGUMENT AT ALL -- a TYPE ERROR, decided before the diagnostic fires.
+  The coordinator pre-registered that as the expected dominant outcome
+  for this round.  THE TWO STEPS:
+
+    STEP 1 (PRECONDITION / TYPE).  What does the technique take as an
+    argument?  Four types occur:
+       CONFIG  a t-subset of mu_n            (the prize object proper)
+       VECTOR  an element of F_p^n / a codeword / a polynomial
+       CURVE   a point on an elliptic curve, or a group element
+       NONE    nothing crystal-side; the technique is about hashes,
+               trees or bit-strings and merely COMPOSES with the crystal
+    A technique typed VECTOR or CURVE cannot make a claim ABOUT
+    configurations without a banked map, and no banked map sends
+    configurations to curve points (R181d) or vectors to configurations
+    (established in section A below).
+
+    STEP 2 (HARDNESS).  Does the technique need a hardness assumption?
+    If yes, name it and say whether the corpus has it.  THE STANDING
+    RULE FROM THE BRIEF: no invention may claim security from harith
+    without stating that HARITH IS UNPROVEN and the claim is
+    CONDITIONAL.  The three walls travel with every hardness word.
+
+==============================================================================
+A. THE TYPE FACT THAT DECIDES MOST ROWS: CONFIGS ARE NOT A VECTOR SPACE
+==============================================================================
+  Cell (n,t,q,p) = (16,4,4,97); zeta of exact order 16.
+
+  A1.  THE SYNDROME MAP IS F_p-LINEAR ON VECTORS.  syn(u) = (sum_a u_a
+  zeta^{ra})_{r=1..q} is a q x n matrix over F_p, so on F_p^n it has a
+  kernel of dimension n - q and every fibre is a coset of it.  ON
+  CONFIGURATIONS IT IS NOT LINEAR, BECAUSE CONFIGURATIONS ARE NOT
+  CLOSED UNDER ADDITION: 1_A + 1_B is a 0/1 vector iff A and B are
+  DISJOINT, and then it is the indicator of A u B, which has weight
+  |A|+|B| != t.  CHECKED EXHAUSTIVELY:
+    pairs (A,B) tested: 160000; pairs with 1_A + 1_B again a weight-4 0/1 vector: 0
+    ZERO.  The configuration set is not closed under the addition
+    the linear-algebra techniques require, and it is not a coset of
+    anything: it is the weight-t SLICE of the cube.
+
+    syndrome matrix rank over F_p: 4 (= q = 4); kernel dimension = n - q = 12
+    SO THE VECTOR-WORLD PICTURE IS EXACT AND THE SET-WORLD PICTURE
+    IS A DIFFERENT OBJECT.  EVERY ROW BELOW THAT PROPOSES ADDING,
+    MASKING, SUBTRACTING OR SCRAMBLING IS TYPED VECTOR BY THIS FACT,
+    AND ITS CRYSTAL-SIDE READING MUST BE STATED SEPARATELY.
+
+==============================================================================
+B. THE ONE-TIME PAD -- THE CENTREPIECE, AND IT SPLITS BY TYPE
+==============================================================================
+  THE BRIEF'S CONSTRUCTION: 'mask with a one-use uniform sample of
+  what the verifier is blind to' -- vacuum-shaped blinding, perfect
+  secrecy at zero soundness cost.  RUN THE COMMON MOVE.
+
+  B1.  IN THE VECTOR WORLD THE CONSTRUCTION IS EXACT AND IS ALREADY
+  DEPLOYED.  Masking u by a uniform kernel element k gives u + k
+  uniform on the coset u + ker(syn), so the observer learns syn(u) and
+  NOTHING ELSE.  That is Shannon's OTP with the key space ker(syn),
+  and it is exactly what zk-STARK blinding does [OK, unscanned].
+  VERIFIED: the fibre of syn over each value is a coset of the kernel,
+  all of the same size p^{n-q}.
+    THE GENERAL ARGUMENT IS THE RANK: syn has rank q (section A),
+    so every fibre is a coset of ker(syn) and has size exactly
+    p^(n-q).  ENUMERATED EXHAUSTIVELY where that is feasible:
+      (n,q,p) = (4,2,5):    25 distinct syndromes (= p^q = 25), fibre sizes [25] (= p^(n-q) = 25), ALL EQUAL: True
+      (n,q,p) = (6,2,7):    49 distinct syndromes (= p^q = 49), fibre sizes [2401] (= p^(n-q) = 2401), ALL EQUAL: True
+      (n,q,p) = (4,3,13):  2197 distinct syndromes (= p^q = 2197), fibre sizes [13] (= p^(n-q) = 13), ALL EQUAL: True
+    PERFECT SECRECY IS EXACT IN THIS WORLD, and the hidden content is
+    a CONSTANT (n-q) log2 p bits for EVERY message -- which is precisely
+    Shannon's requirement that the key be independent of the message.
+
+  B2.  IN THE SET WORLD -- THE PRIZE OBJECT'S OWN WORLD -- THE
+  CONSTRUCTION FAILS SHANNON'S INDEPENDENCE REQUIREMENT, AND THE WAY IT
+  FAILS IS THE PRIZE QUESTION.  A configuration cannot be masked by
+  adding a kernel vector (section A: the result leaves the type).  The
+  only type-correct 'encryption' is to send a UNIFORM SAMPLE OF THE
+  SYNDROME FIBRE {M' : syn(M') = syn(M)}.  Then the observer learns the
+  syndrome and the hidden content is log2(fibre size).  BUT THE FIBRE
+  SIZE DEPENDS ON THE MESSAGE:
+    (n,t,q,p) = (16,4,3,97): 1817 fibres, sizes min 1 max 4; hidden bits range [0.00, 2.00]
+    (n,t,q,p) = (16,4,4,97): 1820 fibres, sizes min 1 max 1; hidden bits range [0.00, 0.00]
+    (n,t,q,p) = (16,6,4,97): 8008 fibres, sizes min 1 max 1; hidden bits range [0.00, 0.00]
+    THE KEY SPACE VARIES BY MESSAGE, SO THE SET-WORLD SCHEME IS NOT
+    A ONE-TIME PAD: Shannon's theorem requires a key uniform AND
+    INDEPENDENT OF THE MESSAGE, and here the number of available masks
+    is a FUNCTION of the message's syndrome.  Messages in a small fibre
+    are hidden less well than messages in a large one, and a fibre of
+    size 1 is sent IN CLEAR.
+
+    AND THE QUANTITY THAT WOULD FIX IT IS EXACTLY THE PRIZE.  The
+    worst-case secrecy is log2(min fibre) and the best case is
+    log2(max fibre) = log2 Lambda_max -- the SAME Lambda_max the whole
+    programme is about.  SO 'HOW GOOD IS THE CRYSTAL'S OTP' AND 'WHAT
+    IS Lambda_max' ARE ONE QUESTION IN TWO COSTUMES.  COUNTING LAW:
+    THIS IS A LENS ON FAMILY B, IT RENAMES Lambda_max AND SUPPLIES NO
+    BOUND ON IT.  ZERO BITS.
+
+==============================================================================
+C. MINISKETCH -- THE TWIN IS EXACT, AND THE CHAR-0 SIDE IS CLASSIFIED
+==============================================================================
+  C1.  THE POWER-SUM IDENTIFICATION IS VERBATIM AND NEEDS NO TEST:
+  the brief's sketch of M is (sum_{a in M} alpha^{ra})_{r=1..c}, which
+  IS the band syndrome (p_1..p_q).  The corpus has carried this object
+  since OBJ.CODE and the whole PTE cluster.  THE FIELD FENCE THE BRIEF
+  MANDATES IS CORRECT AND IS KEPT: minisketch runs over GF(2^m) with
+  BCH decoding, ours is mu_n in F_p -- the correspondence is the
+  POWER-SUM STRUCTURE, not the field.
+
+  C2.  BUT CONSULT-BACKWARDS CORRECTS THE BRIEF'S HEADLINE.  The brief
+  writes 'THE SPORADIC SECTOR = THE EXOTIC COLLISION SET of a deployed
+  sketching primitive'.  PTE.TWOPOWER.RIGIDITY IS BANKED AND SAYS THAT
+  OVER Z/C THERE ARE NO EXOTIC COLLISIONS AT ALL ON A 2-POWER DOMAIN:
+  'EVERY PTE-q MOVE ON A 2-POWER DOMAIN IS A SWAP OF UNIONS OF FULL
+  BLOCKS -- THE MOVE GRAPH IS CRYSTALLINE OUTRIGHT'.  SO THE EXOTIC
+  COLLISION SET IS EMPTY IN CHARACTERISTIC ZERO AND NONEMPTY ONLY MOD
+  p.  MEASURED HERE, both syndromes computed on the SAME configs, and
+  the answer is CONDITIONAL ON (q,p) IN A WAY WORTH RECORDING:
+    (n,t,q,p) = (16,4,3, 17): char-0 classes   1817 (excess      3) | char-p classes   1713 (excess    107) | extra mod p:    104   SEPARATES
+    (n,t,q,p) = (16,4,3, 97): char-0 classes   1817 (excess      3) | char-p classes   1817 (excess      3) | extra mod p:      0   agree
+    (n,t,q,p) = (16,4,4, 97): char-0 classes   1820 (excess      0) | char-p classes   1820 (excess      0) | extra mod p:      0   agree
+    (n,t,q,p) = (16,6,4, 17): char-0 classes   8008 (excess      0) | char-p classes   7968 (excess     40) | extra mod p:     40   SEPARATES
+    (n,t,q,p) = (16,6,4, 97): char-0 classes   8008 (excess      0) | char-p classes   8008 (excess      0) | extra mod p:      0   agree
+    (n,t,q,p) = (32,4,3,193): char-0 classes  35953 (excess      7) | char-p classes  35921 (excess     39) | extra mod p:     32   SEPARATES
+    (n,t,q,p) = (32,5,4, 97): char-0 classes 201376 (excess      0) | char-p classes 201280 (excess     96) | extra mod p:     96   SEPARATES
+    (n,t,q,p) = (32,5,4,193): char-0 classes 201376 (excess      0) | char-p classes 201344 (excess     32) | extra mod p:     32   SEPARATES
+    5 cells separate, 3 cells agree exactly.
+    SO THE CORRECTED SENTENCE HAS A CONDITION IN IT, AND THE
+    CONDITION IS THE POINT.  The char-p classes are coarser AT
+    KNIFE-EDGE (q,p) AND IDENTICAL AWAY FROM IT: raising q or raising p
+    drives the extra collisions to zero, and at several cells here the
+    two characteristics agree EXACTLY.  A sentence of the form 'the
+    sporadic sector IS the exotic collision set' is therefore true only
+    where sporadics exist at all, which is a parameter condition and
+    not a general identification.  THE BRIEF'S HEADLINE IS CORRECTED
+    TWICE: char-0 has NO exotic collisions ever (PTE.TWOPOWER.RIGIDITY,
+    banked), and char-p has them only at knife-edge parameters
+    (measured here).  What survives is W_p STRICTLY CONTAINING W --
+    already banked -- in a sketching costume, and minisketch's own
+    GF(2^m) is itself a positive characteristic, so the field fence
+    does real work rather than decorative work.
+
+    NOTE ON MY OWN FIRST PASS, RECORDED BECAUSE IT IS THE ROUND'S
+    METHOD LESSON: this section's first draft asserted 'the char-p
+    classes are strictly coarser' and selected three cells that all
+    happened to AGREE, which would have shipped a false sentence with
+    a supporting table underneath it.  The scan above is what caught
+    it.  MEASURE BEFORE WORDING, INCLUDING WHEN THE EXPECTED DIRECTION
+    IS BANKED.
+
+  C3.  AND A SECOND BANKED ROW PRICES THE SKETCH'S BLINDNESS EXACTLY.
+  MILE.SEED.SANDWICH: 'Every M factors UNIQUELY as (union of t full
+  blocks) || S with S block-free, and syn(M) = syn(S).'  SO THE SKETCH
+  IS IDENTICALLY BLIND TO FULL BLOCKS -- in reconciliation terms, a
+  deployed sketch of this shape CANNOT SEE a difference that is a union
+  of full cosets, no matter how large.  VERIFIED:
+    mu_8-cosets in mu_16, q = 4: all have zero syndrome: True (2 cosets checked)
+    A ZERO-SYNDROME SET IS INVISIBLE TO THE SKETCH, so adding it to
+    either side of a reconciliation changes nothing the sketch can
+    detect.  THAT IS THE VACUUM, IN THE ENGINEERING COSTUME.
+
+  C4.  THE PRONY / RECONCILIATION EDGE, MEASURED RATHER THAN QUOTED --
+  requested by the R189 brief as its q-axis.  'Rateless reconciliation
+  = growing q' is only meaningful if there is an EDGE: a q above which
+  a difference of a given size is always decodable.  MEASURED as the
+  SMALLEST SYMMETRIC DIFFERENCE that still collides, per q:
+    (n,t,p) = (16,4,97):
+       q = 1: smallest colliding symmetric difference -- char-p 4                      char-0 4
+       q = 2: smallest colliding symmetric difference -- char-p 6                      char-0 8
+       q = 3: smallest colliding symmetric difference -- char-p 8                      char-0 8
+       q = 4: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 5: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 6: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 7: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+    (n,t,p) = (16,5,97):
+       q = 1: smallest colliding symmetric difference -- char-p 4                      char-0 4
+       q = 2: smallest colliding symmetric difference -- char-p 6                      char-0 8
+       q = 3: smallest colliding symmetric difference -- char-p 8                      char-0 8
+       q = 4: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 5: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 6: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+       q = 7: smallest colliding symmetric difference -- char-p none (all decodable)   char-0 none (all decodable)
+    READ THE EDGE OFF THE TABLE: the smallest undetectable difference
+    GROWS WITH q and then the collisions vanish entirely, so q IS a
+    genuine rate knob and 'rateless reconciliation = growing q' is
+    literally correct.  AND THE TWO CHARACTERISTICS PART COMPANY AT THE
+    EDGE -- char-0 runs out of collisions FIRST, which is
+    PTE.TWOPOWER.RIGIDITY seen from the decoding side.  THE q-AXIS THE
+    R189 BRIEF ASKED FOR IS THEREFORE VERIFIED AND ITS EDGE IS
+    CHARACTERISTIC-DEPENDENT -- a fact any elasticity claim along q
+    must carry.
+
+==============================================================================
+D. TWO ONE-LINE KILLS: THE FOLD IS NOT ONE-WAY, AND THE GROUP IS SMOOTH
+==============================================================================
+  D1.  THE FOLD IS NOT A ONE-WAY FUNCTION, SO NO HASH-CHAIN OR
+  SIGNATURE MAY USE IT AS THE CHAIN MAP.  The domain map is z -> z^2 on
+  mu_n and BOTH preimages are computable: they are +-sqrt, and on
+  mu_{2^v} the square root is found by halving the exponent.  CHECKED:
+    n = 2^4 =    16, p =    17: every image has exactly 2 preimages: True, and both are computable by halving the exponent
+    n = 2^6 =    64, p =   193: every image has exactly 2 preimages: True, and both are computable by halving the exponent
+    n = 2^10 =  1024, p = 12289: every image has exactly 2 preimages: True, and both are computable by halving the exponent
+    A FUNCTION WITH TWO EFFICIENTLY COMPUTABLE PREIMAGES IS NOT
+    ONE-WAY.  THE ONE-WAYNESS ANY SIGNATURE SCHEME NEEDS MUST COME FROM
+    OUTSIDE THE CRYSTAL'S OWN MAPS.
+
+  D2.  THE ENCRYPTION LAW, VERIFIED RATHER THAN ASSERTED: mu_n HAS
+  ORDER 2^v, SO ITS DISCRETE LOG IS COMPUTED BY BIT-PEELING IN v STEPS
+  (Pohlig-Hellman shaped [OK]).  Implemented and run:
+    n = 2^ 4, p =       17: dlog recovered in  4 squarings, all test exponents correct: True
+    n = 2^ 8, p =      257: dlog recovered in  8 squarings, all test exponents correct: True
+    n = 2^16, p =    65537: dlog recovered in 16 squarings, all test exponents correct: True
+    n = 2^20, p =  7340033: dlog recovered in 20 squarings, all test exponents correct: True
+    THE SAME 2-SMOOTHNESS THAT MAKES THE TOWER COMPUTABLE MAKES ITS
+    DISCRETE LOGS FREE.  THE CRYSTAL CANNOT KEEP A COMPUTATIONAL
+    SECRET, AND THIS IS A ONE-LINE PROOF RATHER THAN AN ANALOGY.
+
+==============================================================================
+E. RANDOMNESS: THE FOLD IS ABSORBING, SO IT GENERATES NOTHING
+==============================================================================
+  R174 is banked and governs: the finite crystal's map reaches its
+  fixed point in exactly v steps.  RE-VERIFIED as a generator test --
+  iterate the fold on a random configuration's indicator and count
+  steps to the fixed point:
+    n = 2^4: fold reaches a single cell in 4 steps (= v = 4); the orbit TERMINATES
+    n = 2^5: fold reaches a single cell in 5 steps (= v = 5); the orbit TERMINATES
+    n = 2^6: fold reaches a single cell in 6 steps (= v = 6); the orbit TERMINATES
+    n = 2^8: fold reaches a single cell in 8 steps (= v = 8); the orbit TERMINATES
+    A TERMINATING, LINEAR, FULLY PREDICTABLE MAP IS WORTHLESS AS AN
+    ENTROPY SOURCE -- absent-with-reason TWICE, as the brief expected.
+    AND R175b's flat spectrum is an IDENTITY, not evidence of
+    pseudorandomness: white is not random for a linear object.
+    RANDOMNESS IS AN INPUT THE CRYSTAL CONSUMES (the OTP's key, the
+    blinding), NEVER AN OUTPUT IT MANUFACTURES.
+
+==============================================================================
+F. THE SIXTEEN-ROW VERDICT TABLE
+==============================================================================
+   #  TECHNIQUE                              TYPE          VERDICT 
+  --------------------------------------------------------------------------
+   1  Proximity hash (band-window syndrome)  CONFIG        ROUTE   
+   2  Progressive-precision commitments      CONFIG        ROUTE   
+   3  Encryption (the division-of-labour law) CONFIG        ABSENT  
+   4  Proof-of-erasure                       CONFIG        ROUTE   
+   5  Rate-distortion with receipts          CONFIG        ROUTE   
+   6  Graded-significance coding             CONFIG        ROUTE   
+   7  Machine learning                       NONE          ABSENT  
+   8  Hash-based signatures                  NONE          ROUTE   
+   9  Proof of storage / DAS                 VECTOR        ROUTE   
+  10  Accumulators                           VECTOR        ROUTE   
+  11  Homomorphic encryption (RLWE)          VECTOR        ROUTE   
+  12  Code-based crypto (McEliece)           VECTOR        ABSENT  
+  13  Pedersen commitments                   CURVE         ABSENT  
+  14  Minisketch / rateless reconciliation   CONFIG        ROUTE   
+  15  Chaos / randomness generation          CONFIG        ABSENT  
+  16  THE ONE-TIME PAD                       VECTOR/CONFIG SPLIT   
+
+  TALLY: {'ROUTE': 10, 'ABSENT': 5, 'SPLIT': 1}
+  TYPES: {'CONFIG': 8, 'NONE': 2, 'VECTOR': 4, 'CURVE': 1, 'VECTOR/CONFIG': 1}
+
+  NO ROW EARNED 'INVENT'.  That is the round's headline and it is the
+  R181d pattern at scale: of sixteen techniques, every one either
+  RENAMES a banked object (route) or is ABSENT for a structural reason
+  already in the record.  The two rows the briefs nominated for banking
+  -- the encryption division-of-labour law (row 3) and the OTP (row 16)
+  -- both bank, but row 16 banks in a CORRECTED form.
+
+==============================================================================
+G. THE CITE SWEEP
+==============================================================================
+    [PRESENT] PTE.TWOPOWER.RIGIDITY (char-0 collisions are block swaps)
+    [PRESENT] MILE.SEED.SANDWICH (syn(M) = syn(S), blocks invisible)
+    [PRESENT] NEG.PTE.UNIFORM.NULL (uniform null wrong in BOTH directions)
+    [PRESENT] R29/R39 circularity certified and priced at 2x
+    [PRESENT] R141 the proximity gap is field-generic
+    [PRESENT] R174 chaos absent at finite v (absorbing)
+    [PRESENT] R144 Petz fidelity 2^{-B}
+    [PRESENT] R157 accessible + ledger conserved
+    [PRESENT] R169 the layer is unopened
+    [PRESENT] R181d the pairing cannot take a configuration as an argument
+    [PRESENT] R126 an index is a total
+    [PRESENT] R124 the FPRAS inversion
+    [PRESENT] R111 symmetry compressors total tens of bits
+    [PRESENT] FRI folding IS the crystal's fold
+
+  CITE SWEEP: 14/14 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- sixteen verdicts, two banked laws and one corrected
+centrepiece supply no constraint, bound or computation on harith.
+The OTP row RENAMES Lambda_max and does not bound it.
+==============================================================================

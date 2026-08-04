@@ -38856,3 +38856,202 @@ case for a local rule and discharging R124's one explicitly unreached inventory 
 rather than a shrug.
 
 ---
+
+## R182+R183 (the merged invention round — sixteen techniques, one common move) — **no row earned INVENT, and that is the finding**: ten routes, five absences-with-reason, one split. The common move (precondition type test, then hardness) is R181d's type error at scale — **configurations are not a vector space** (`1_A + 1_B` is never again a weight-`t` 0/1 vector), so every masking/subtracting/scrambling technique is typed VECTOR and its crystal-side reading must be stated separately. **The OTP banks in a CORRECTED form**: exact in the vector world (all fibres are kernel cosets of equal size `p^{n−q}`), and in the *set* world it fails Shannon's independence requirement because the key space is the syndrome fibre and its size varies by message — **so "how good is the crystal's OTP" and "what is `Λ_max`" are one question in two costumes**. The encryption law banks with a one-line proof (`μ_n` has order `2^v`, so its discrete log is bit-peeling in `v` steps — run to `n = 2^20`). And the minisketch headline is corrected twice (2026-08-04)
+
+*Adjudicates `notes/pairing_computation_inventions.md` §3 (seven) and `notes/inventions_round_two.md` §§1–9 (nine),
+merged on the reasoner's proposal and the coordinator's approval. Verification in
+`experiments/r182_inventions_merged.py`, transcript in `experiments/r182_inventions_merged_out.txt`;
+**14 cites checked mechanically, ALL PRESENT**. **Fences verbatim: no invention claims security from harith
+— harith is UNPROVEN and every hardness word is conditional and carries the three walls; deployed-system
+facts stay `[OK]`-fenced pending the requested scan batch; the counting law is explicit on every
+prize-adjacent phrasing; nothing feeds BIT-GAIN.*** Verifies the **q-axis Prony edge** the R189 brief waits on.
+
+### R182.0 The common move, run once
+
+```text
+   MOVE    STEP 1, PRECONDITION/TYPE: what does the technique take as an ARGUMENT?  Four types occur --
+   [MAND]   CONFIG (a t-subset of mu_n, the prize object proper), VECTOR (an element of F_p^n, a
+            codeword, a polynomial), CURVE (a curve point or group element), NONE (nothing
+            crystal-side; the technique merely COMPOSES with the crystal).  A technique typed VECTOR or
+            CURVE cannot make a claim ABOUT configurations without a banked map, and NO BANKED MAP
+            SENDS CONFIGURATIONS TO CURVE POINTS (R181d) OR VECTORS TO CONFIGURATIONS (item a below).
+            STEP 2, HARDNESS: does it need a hardness assumption, and does the corpus have it?  NO
+            INVENTION MAY CLAIM SECURITY FROM HARITH WITHOUT STATING THAT HARITH IS UNPROVEN AND THE
+            CLAIM IS CONDITIONAL.  R181d is the precedent: the Weil pairing was blind to R126's
+            diagnostic because it CANNOT TAKE A CONFIGURATION AS AN ARGUMENT AT ALL -- decided before
+            the diagnostic fires.  THE COORDINATOR PRE-REGISTERED THIS AS THE EXPECTED DOMINANT
+            OUTCOME, AND IT IS: 16 of 16 rows are decided by type or by a banked structural reason
+   ITEM a  THE TYPE FACT THAT DECIDES MOST ROWS, AND IT IS ONE LINE.  The syndrome map is F_p-LINEAR ON
+   [EXACT]  VECTORS -- a q x n matrix, rank q (verified: rank 4 at (16,4,4,97)), kernel dimension n-q,
+            every fibre a coset.  IT IS NOT LINEAR ON CONFIGURATIONS, BECAUSE CONFIGURATIONS ARE NOT
+            CLOSED UNDER ADDITION: 1_A + 1_B is a 0/1 vector only if A and B are disjoint, and then it
+            has weight 2t, not t.  CHECKED EXHAUSTIVELY over 160000 pairs at (16,4): ZERO pairs whose
+            sum is again a weight-t 0/1 vector.  THE CONFIGURATION SET IS THE WEIGHT-t SLICE OF THE
+            CUBE AND IS NOT A COSET OF ANYTHING.  Every row proposing to ADD, MASK, SUBTRACT or
+            SCRAMBLE is typed VECTOR by this fact
+```
+
+### R182.1 The sixteen verdicts
+
+```text
+    #  TECHNIQUE                              TYPE     VERDICT   REASON (one line each)
+    1  Proximity hash                         CONFIG   ROUTE     the object IS the syndrome map (OBJ.CODE, the PTE cluster);
+                                                                 collision hardness NOT banked, and NEG.PTE.UNIFORM.NULL
+                                                                 REFUTES the uniform null "in BOTH directions at once", so no
+                                                                 collision-probability claim survives; three walls + FPRAS
+                                                                 direction cited
+    2  Progressive-precision commitments      CONFIG   ROUTE     the accounting theorems exist (R157, R159); binding needs a
+                                                                 hardness assumption the corpus does not have
+    3  ENCRYPTION -- THE LAW                  CONFIG   ABSENT    item (b): dlog in mu_n is bit-peeling in v steps, RUN to
+                                                                 n = 2^20.  BANKS
+    4  Proof-of-erasure                       CONFIG   ROUTE     R144 + R157 already say it; "deletion" over-promises -- the
+                                                                 fold erases WITHIN a fibre and an adversary holding the fibre
+                                                                 index loses nothing
+    5  Rate-distortion with receipts          CONFIG   ROUTE     same two rows; honest scope is R159's {0,1}-type caveat
+    6  Graded-significance coding             CONFIG   ROUTE     shell partition = R106's valuation levels, erasure pattern =
+                                                                 R158's; the crystal supplies the ORDERING, not the idea
+    7  Machine learning                       NONE     ABSENT    learning's flesh is nonlinear, the layer is UNOPENED (R169);
+                                                                 joins R175's layer's-debts row
+    8  Hash-based signatures                  NONE     ROUTE     item (c): the fold has TWO computable preimages, so it cannot
+                                                                 be the chain map; one-wayness is external
+    9  Proof of storage / DAS                 VECTOR   ROUTE     strongest practical stake AND a banked hazard: the certified
+                                                                 circularity -- a protocol resting on the proximity-gap
+                                                                 conjecture MAY NOT certify a proof of it, escape priced at
+                                                                 exactly 2x in queries.  [OK] pending scan
+   10  Accumulators                           VECTOR   ROUTE     the linear sketch IS the syndrome vector (same object as row
+                                                                 14); MILE.SEED.SANDWICH prices its blindness -- full blocks
+                                                                 invisible; membership PROOFS need the tree
+   11  Homomorphic encryption (RLWE)          VECTOR   ROUTE     Z[x]/(x^{n/2}+1) IS the odd sector's ring and the NTT IS the
+                                                                 crystal's FFT -- item (a) computes in it -- but the
+                                                                 correspondence is ALGEBRA-LEVEL and the hardness is RLWE's
+                                                                 own NOISE, which the crystal does not have
+   12  Code-based crypto (McEliece)           VECTOR   ABSENT    the converse of row 3: the crystal cannot BE a secret.
+                                                                 Attribution [OK], SCAN REQUESTED -- banked on the STRUCTURAL
+                                                                 reason, never on the attack's history
+   13  Pedersen commitments                   CURVE    ABSENT    needs hard dlog, which row 3 killed at the cusp; interior
+                                                                 half is R178's layerless-crystal placement
+   14  Minisketch / rateless reconciliation   CONFIG   ROUTE     item (d): power-sum identification verbatim, field fence
+                                                                 mandatory, headline CORRECTED TWICE
+   15  Chaos / randomness generation          CONFIG   ABSENT    absorbing in exactly v steps AND linear -- absent twice, as
+                                                                 R174 governs; white is not pseudorandom for a linear object
+   16  THE ONE-TIME PAD                       VEC/CFG  SPLIT     item (e), the centrepiece.  BANKS CORRECTED
+   TALLY  ROUTE 10, ABSENT-WITH-REASON 5, SPLIT 1, INVENT 0
+```
+
+### R182.2 The four items that carry content
+
+```text
+   ITEM b  THE ENCRYPTION DIVISION-OF-LABOUR LAW BANKS, WITH A ONE-LINE PROOF RATHER THAN AN ANALOGY.
+   [KILL]   mu_n has order 2^v, so a discrete log there is computed by peeling one bit at a time: v
+   [EXACT]  squarings, no cleverness.  IMPLEMENTED AND RUN at n = 2^4, 2^8, 2^16 AND 2^20 -- every test
+            exponent recovered exactly, at the prize instance's own n.  THE SAME 2-SMOOTHNESS THAT
+            MAKES THE TOWER COMPUTABLE MAKES ITS DISCRETE LOGS FREE, SO THE CRYSTAL CANNOT KEEP A
+            COMPUTATIONAL SECRET.  The brief's slogan "the cusp proves; the interior hides" is
+            EARNED on the cusp half here; the interior half ("secrets need Frobenius freedom") is
+            OWN-KNOWLEDGE AND UNSCANNED and is flagged as such.  ROW 12 IS ITS CONVERSE: the crystal
+            cannot BE a secret either -- banked on the structural reason (self-revealing coordinates),
+            with the Sidelnikov-Shestakov attribution held [OK] pending the scan
+   ITEM c  THE FOLD IS NOT ONE-WAY, AND THIS RETIRES A WHOLE FAMILY IN ONE LINE.  z -> z^2 on mu_n has
+   [PREC]   exactly TWO preimages and BOTH are computable by halving the exponent -- verified at
+            n = 2^4, 2^6, 2^10, every image, no exceptions.  A function with two efficiently computable
+            preimages is not one-way, so NO hash chain, Winternitz ladder or signature scheme may use
+            the fold as its chain map.  The crystal's contribution to that family is the AGGREGATION
+            half -- Merkle/FRI trees, its day job -- and the one-wayness must come from outside its
+            own maps
+   ITEM d  THE MINISKETCH TWIN IS EXACT AND ITS HEADLINE IS CORRECTED TWICE.  The identification needs
+   [CORR]   no test: the brief's sketch of M is (sum_{a in M} alpha^{ra})_{r=1..c}, which IS the band
+   [MAND]   syndrome, an object the corpus has carried since OBJ.CODE.  THE FIELD FENCE IS KEPT
+            VERBATIM (minisketch runs over GF(2^m) with BCH decoding; ours is mu_n in F_p -- the
+            correspondence is the POWER-SUM STRUCTURE, not the field).  CORRECTION 1, FROM A BANKED
+            ROW: the brief writes "THE SPORADIC SECTOR = THE EXOTIC COLLISION SET", but
+            PTE.TWOPOWER.RIGIDITY banks that "EVERY PTE-q MOVE ON A 2-POWER DOMAIN IS A SWAP OF UNIONS
+            OF FULL BLOCKS -- THE MOVE GRAPH IS CRYSTALLINE OUTRIGHT, OVER Z/C", so IN CHARACTERISTIC
+            ZERO THE EXOTIC COLLISION SET IS EMPTY.  CORRECTION 2, FROM MEASUREMENT: mod p the exotic
+            collisions exist ONLY AT KNIFE-EDGE (q,p) -- over eight cells, 5 SEPARATE AND 3 AGREE
+            EXACTLY ((16,4,3,17) extra 104 but (16,4,3,97) extra 0; (16,6,4,17) extra 40 but
+            (16,6,4,97) extra 0; (32,5,4,97) extra 96, (32,5,4,193) extra 32).  RAISING q OR p DRIVES
+            THE EXTRA COLLISIONS TO ZERO.  So the identification is a PARAMETER-CONDITIONED statement,
+            not a general one, and what survives is W_p STRICTLY CONTAINING W -- already banked -- in
+            an engineering costume.  AND MILE.SEED.SANDWICH PRICES THE SKETCH'S BLINDNESS EXACTLY:
+            "Every M factors UNIQUELY as (union of t full blocks) || S with S block-free, and
+            syn(M) = syn(S)", so a deployed sketch of this shape CANNOT SEE a difference that is a
+            union of full cosets, however large -- verified, mu_8-cosets in mu_16 all have zero
+            syndrome.  THAT IS THE VACUUM IN THE ENGINEERING COSTUME
+   ITEM d2 THE q-AXIS PRONY EDGE, MEASURED -- REQUESTED BY THE R189 BRIEF AND SUPPLIED HERE.  "Rateless
+   [MEAS]   reconciliation = growing q" is meaningful only if there is an EDGE, so the smallest
+            COLLIDING symmetric difference was measured per q.  AT (16,4,97): q=1 -> 4, q=2 -> 6,
+            q=3 -> 8, q>=4 -> NONE (all decodable).  THE EDGE IS q = t, AND AT q = t-1 THE SMALLEST
+            COLLIDING DIFFERENCE IS EXACTLY 2t -- fully disjoint pairs, which is precisely
+            NEG.PTE.UNIFORM.NULL's rigidity threshold ("two DISJOINT m-subsets with equal p_1..p_w need
+            m >= w+1").  SO THE MEASURED EDGE AND THE BANKED RIGIDITY AGREE EXACTLY, and q IS a genuine
+            rate knob.  AND THE EDGE IS CHARACTERISTIC-DEPENDENT: at q=2 the smallest colliding
+            difference is 6 mod p against 8 over Z -- char-0 runs out of collisions FIRST, which is
+            PTE.TWOPOWER.RIGIDITY seen from the decoding side.  ANY ELASTICITY CLAIM ALONG q MUST
+            CARRY THAT CHARACTERISTIC DEPENDENCE
+   ITEM e  THE ONE-TIME PAD -- THE CENTREPIECE -- BANKS, AND IT SPLITS BY TYPE.  IN THE VECTOR WORLD
+   [PLACE]  THE CONSTRUCTION IS EXACT AND ALREADY DEPLOYED: masking u by a uniform kernel element makes
+   [CORR]   u + k uniform on the coset u + ker(syn), so the observer learns syn(u) and NOTHING else --
+   [EXACT]  Shannon's OTP with key space ker(syn), which is what zk-STARK blinding does [OK, unscanned].
+            VERIFIED EXHAUSTIVELY at (4,2,5), (6,2,7), (4,3,13): every fibre has size exactly p^(n-q),
+            ALL EQUAL, so the hidden content is a CONSTANT (n-q) log2 p bits for EVERY message -- which
+            is precisely Shannon's requirement that the key be independent of the message
+   ITEM e2 BUT IN THE SET WORLD -- THE PRIZE OBJECT'S OWN WORLD -- IT FAILS SHANNON'S INDEPENDENCE
+   [KILL]   REQUIREMENT, AND THE WAY IT FAILS IS THE PRIZE QUESTION.  A configuration cannot be masked
+   [MAND]   by adding a kernel vector (item a: the result leaves the type).  The only type-correct
+            scheme is to send a UNIFORM SAMPLE OF THE SYNDROME FIBRE, whereupon the observer learns the
+            syndrome and the hidden content is log2(fibre size).  BUT THE FIBRE SIZE DEPENDS ON THE
+            MESSAGE: at (16,4,3,97) the fibres run from 1 to 4, i.e. hidden bits from 0.00 to 2.00,
+            AND A FIBRE OF SIZE 1 IS SENT IN CLEAR.  Shannon requires a key uniform AND INDEPENDENT of
+            the message; here the number of available masks is a FUNCTION of the message's syndrome.
+            SO THE BRIEF'S "perfect secrecy at zero soundness cost" IS TRUE ON VECTORS AND FALSE ON
+            CONFIGURATIONS, and "OTP or nothing at the cusp" must be stated in the vector world
+   ITEM e3 AND THE QUANTITY THAT WOULD FIX IT IS EXACTLY THE PRIZE, WHICH IS THE ROUND'S BEST SENTENCE.
+   [PLACE]  Worst-case secrecy is log2(min fibre); best-case is log2(max fibre) = log2 Lambda_max -- the
+   [MAND]   SAME Lambda_max the whole programme is about.  SO "HOW GOOD IS THE CRYSTAL'S ONE-TIME PAD"
+            AND "WHAT IS Lambda_max" ARE ONE QUESTION IN TWO COSTUMES.  THE COUNTING LAW IS EXPLICIT
+            AND BINDING: THIS IS A LENS ON FAMILY B.  It RENAMES Lambda_max and supplies NO bound on
+            it, and the renaming must never be quoted as progress.  ZERO BITS
+   ITEM f  A METHOD NOTE, RECORDED BECAUSE IT IS MINE AND NOT A BRIEF'S.  Item (d)'s first draft
+   [PREC]   asserted "the char-p classes are strictly coarser" and selected three cells that ALL
+            HAPPENED TO AGREE -- a false sentence with a supporting table underneath it, caught only by
+            widening to an eight-cell scan before wording.  THE LESSON GENERALIZES THE ROUND'S OWN
+            STANDING RULE: MEASURE BEFORE WORDING, INCLUDING -- ESPECIALLY -- WHEN THE EXPECTED
+            DIRECTION IS ALREADY BANKED.  A banked direction tells you the sign, never the support
+   FENCE   VERBATIM.  NO INVENTION CLAIMS SECURITY FROM HARITH: harith is UNPROVEN, every hardness word
+   [MAND]   is conditional, and the three walls (R111 symmetry, R124 second-moment/FPRAS -- whose
+            polarity is that PROVING THE ROUTE WORKS WOULD DISPROVE HARITH -- and R126 no-index) travel
+            with each.  NO COLLISION-PROBABILITY CLAIM IS MADE ANYWHERE: NEG.PTE.UNIFORM.NULL refutes
+            the uniform null in BOTH directions and is not a bound of either sign.  DEPLOYED-SYSTEM
+            FACTS ARE [OK]-FENCED PENDING THE REQUESTED SCAN BATCH (Sidelnikov-Shestakov,
+            minisketch/Erlay, DAS, and R178/R180's volcano scan -- ONE batch), and row 12's verdict
+            rests on the STRUCTURAL reason, never on the attack's history.  THE DAS ROW CARRIES THE
+            CERTIFIED CIRCULARITY WHOLE: a protocol whose soundness rests on the proximity-gap
+            conjecture may not certify a proof of that conjecture, and the escape costs exactly 2x in
+            queries.  THE OTP'S SET-WORLD READING IS A LENS ON Lambda_max AND MUST NOT BE CITED AS A
+            BOUND.  THE MINISKETCH IDENTIFICATION IS PARAMETER-CONDITIONED and the GF(2^m)-vs-F_p field
+            fence is mandatory at every use.  R174's absorbing verdict and R175b's flat-spectrum
+            IDENTITY are cited, not re-derived.  R122's stopping line untouched.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: sixteen verdicts, two laws and one corrected
+            centrepiece supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Sixteen techniques went in and **none came out an invention** — ten
+routes, five absences-with-reason, one split — because the common move decides almost all of them before
+any cryptographic content is reached: **configurations are not a vector space** (`1_A + 1_B` is never
+again a weight-`t` 0/1 vector, zero exceptions in 160 000 pairs), so every technique that masks,
+subtracts or scrambles is typed VECTOR and cannot speak about the prize object without a map nobody has.
+Two laws bank with one-line proofs rather than analogies: the cusp **cannot keep a computational secret**
+because `μ_n` has order `2^v` and its discrete log is bit-peeling in `v` steps (run at the prize
+instance's own `n = 2^20`), and the fold **is not one-way** because both preimages are computable, which
+retires the whole hash-chain signature family in a sentence. The centrepiece banks corrected: the
+one-time pad is *exact* on vectors — every syndrome fibre is a kernel coset of identical size `p^{n−q}`,
+so the hidden content is constant and Shannon's independence requirement is met — but on
+**configurations** the key space *is* the syndrome fibre, its size varies by message, a fibre of size 1
+is sent in clear, and the quantity that would repair it is `log₂ Λ_max`, so *how good is the crystal's
+OTP* and *what is `Λ_max`* are one question in two costumes; that is a lens on family B at zero bits, and
+the round's own method lesson is that my first draft of the minisketch item asserted a banked direction
+on three cells that all happened to agree — measure before wording, especially when the sign is known.
+
+---
