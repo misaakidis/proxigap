@@ -41786,3 +41786,117 @@ the most attractive claim in it, **cannot bank at all**, because the scan it dep
 R181's conductor-versus-torsion refusal still holds in its own words.
 
 ---
+
+## R207 (adjudicating the unit-part measurable, instrument at `c694ccb`) — **H1 and H4 are theorems, not tables, and H4 turns out to be a PRICE LIST**: every odd prime must enter `N_0` to the power `ord_n(ℓ)`, so at `n = 16` the cheapest odd contributions are `17, 49, 81` — whence the **corollary the run did not draw**, that a norm cofactor `Q < 17` is *forced* to be a pure power of 2; that corollary **disqualifies the lowest magnitude band as evidence** (100% on both sides at all three cells, Fisher p = 1.00, the theorem being observed rather than a finding) — but the headline **survives the size control where it counts**, the sporadic rate staying `75%, 75%, 54%` against a null of `0.4%, 0.7%, 1.9%` in band `[8,12)` (Fisher p to `6.2e−8`); and the control surfaces a **second finding the instrument did not report** — sporadic norms are *much smaller* than matched non-colliding ones, median `log₂Q` `5.09 / 5.09 / 2.00` against `10.32 / 10.17 / 8.59` (2026-08-04)
+
+*Adjudicates `notes/unit_part_distribution.md` and `experiments/unit_part_distribution.*` (instrument
+commit `c694ccb`), which is **measurement, not claim**, and whose validation V1–V5 I did not re-run —
+it reproduces R186's and R184.1's published histograms on their own protocols and is taken as passing.
+Adjudication in `experiments/r207_unit_part_adjudication.py`, transcript
+`experiments/r207_unit_part_adjudication_out.txt`, run **against the instrument's own machinery** rather
+than a re-implementation. **Every verdict is taken AGAINST THE MATCHED NULL and never against uniform,
+per the instrument's own binding sentence; the counting law is loudest here because a power-of-2 answer
+is maximally on-brand.***
+
+### R207.0 Verdicts
+
+```text
+   ITEM 1  H1 IS A THEOREM AND BANKS AS DERIVED, NOT AS A TABLE ROW.  PROOF: a colliding difference is
+   [THM]    BALANCED, so delta(1) = 0 and (x-1) | delta(x) over Z; write delta = (x-1)B.  The norm is
+   [EXACT]  multiplicative, so N_0 = N(zeta-1) * N(B), and N(zeta-1) = +-Phi_n(1).  FOR n = 2^v,
+            Phi_n(x) = x^{n/2} + 1, SO Phi_n(1) = 2 EXACTLY.  Hence N_0 = 2 N(B).  QED -- the factor 2
+            is forced by BALANCE plus n BEING A 2-POWER and needs no measurement.  Verified on the
+            instrument's own deltas: 336/336 exact at (16,4,2,97) and (16,6,2,97), 0 failures
+   ITEM 1b AND THE DISTINCTION THAT ORGANISES THE ROUND: H1 FORCES ONE FACTOR OF 2 AND EXPLAINS
+   [MAND]   NOTHING ELSE.  It says 2 | N_0.  It says nothing about whether N_0/2^k carries an odd
+            prime, which is what H2/H3's concentration is about.  NO ROUND MAY CITE H1 AS THE
+            EXPLANATION OF THE POWER-OF-2 FINDING
+   ITEM 2  H4 IS ALSO A THEOREM, AND IT IS MORE THAN THE RUN CLAIMED FOR IT.  PROOF: for odd l (so
+   [THM]    l does not divide n = 2^v), l is UNRAMIFIED in Z[zeta_n] and every prime above it has the
+   [EXACT]  same residue degree d = ord_n(l), Frobenius generating the decomposition group inside
+            Gal = (Z/n)^*.  Hence v_l(N_0) = sum_P f(P) v_P(delta) = d * sum_P v_P(delta), so
+            ORD_n(l) DIVIDES v_l(N_0).  QED
+   ITEM 2b THE CONSEQUENCE THE RUN DID NOT DRAW, AND IT IS THE ROUND'S BEST OBJECT: H4 IS A PRICE
+   [THM]    LIST.  An odd prime cannot enter cheaply -- its MINIMUM contribution is l^{ord_n(l)}.  At
+            n = 16 the list begins 17 (l=17, ord 1), 49 (l=7, ord 2), 81 (l=3, ord 4), then 529, 625,
+            961, ...  SO H4 SAYS WHICH ODD PRIMES ARE AFFORDABLE INSIDE A BOUNDED NORM, not merely
+            that exponents are divisible
+   ITEM 2c AND IT PARTLY LIFTS THE INSTRUMENT'S CAVEAT (f).  The run names H3's misses descriptively
+   [MEAS]   -- 162 = 2*3^4, 34 = 2*17, 544 = 2^5*17, 4352 = 2^8*17 -- and says it cannot explain them.
+            EVERY MISS CARRIES 17 OR 3^4, i.e. ONLY THE TWO CHEAPEST ODD OPTIONS ON THE LIST.  So H4
+            predicts WHICH PRIMES CAN APPEAR AT ALL and the observed misses obey it.  WHAT REMAINS
+            UNEXPLAINED IS NARROWER THAN BRIEFED: not "which extra prime" but "which delta carries
+            one".  Caveat (f) is narrowed, NOT discharged
+   ITEM 3  THE ROUND'S REAL ADJUDICATION, WHICH THE INSTRUMENT DID NOT RUN: IS THE POWER-OF-2
+   [CORR]   HEADLINE A SPORADICITY EFFECT OR A SIZE EFFECT?  H4's price list makes the question
+   [MEAS]   unavoidable -- if sporadic norms are merely SMALLER, a power-of-2 cofactor follows from
+            magnitude and not from sporadicity.  TESTED BY CONDITIONING ON MAGNITUDE
+   ITEM 3a THE SIZE EFFECT IS REAL AND LARGE, AND IT IS A SECOND FINDING THE INSTRUMENT DID NOT
+   [MEAS]   REPORT.  Median log2 Q, sporadic against matched null: 5.09 vs 10.32 at (16,6,2,97),
+            5.09 vs 10.17 at (16,8,2,97), 2.00 vs 8.59 at (16,4,2,17).  SPORADIC NORMS ARE ROUGHLY
+            2^5 TO 2^6.6 SMALLER THAN MATCHED NON-COLLIDING ONES.  That is a HEIGHT statement about
+            the sporadic sector and it is worth its own row
+   ITEM 3b AND THE LOWEST BAND IS A THEOREM, NOT EVIDENCE -- the sharpest thing in the round.
+   [THM]    COROLLARY OF H4: at n = 16 every odd prime costs at least 17, so A NORM COFACTOR Q < 17
+   [MAND]   HAS NO ODD PRIME FACTOR AND IS FORCED TO BE A PURE POWER OF 2.  Band [0,4) is exactly
+            Q <= 16 < 17.  MEASURED: 6/6 vs 43/43, 6/6 vs 45/45, 74/74 vs 163/163 -- 100% ON BOTH
+            SIDES AT ALL THREE CELLS, Fisher p = 1.00 throughout, and 0 sporadic orbits with Q < 17
+            failing to be a power of 2.  THAT BAND CARRIES ZERO INFORMATION ABOUT SPORADICITY: it is
+            the theorem being observed.  AND THE SPORADIC SAMPLE IS HEAVILY ENRICHED THERE -- 6/18,
+            6/20, 74/115 (33%, 30%, 64%) against 43/600, 45/600, 163/600 (7%, 7.5%, 27%) -- SO A
+            LARGE PART OF THE UNCONDITIONAL FISHER SIGNIFICANCE IS THE SIZE EFFECT WEARING THE
+            POWER-OF-2 LABEL
+   ITEM 3c BUT THE HEADLINE SURVIVES WHERE IT COUNTS, AND THIS IS THE FINDING.  In band [8,12), where
+   [MEAS]   there is ample room for an odd prime, the sporadic rate is 3/4, 3/4 and 7/13 (75%, 75%,
+            54%) against nulls of 1/267, 2/273 and 5/258 (0.4%, 0.7%, 1.9%) -- Fisher p = 4.9e-06,
+            1.1e-05 and 6.2e-08.  Band [4,8) is mixed: 5/8 vs 14/117 (p = 2.0e-03), 5/9 vs 22/98
+            (p = 4.3e-02), 14/28 vs 49/125 (p = 0.30, NOT significant at the powered cell).  SO AT
+            MATCHED MAGNITUDE THE SPORADIC ADVANTAGE IS STILL THERE AND IS LARGE
+   ITEM 3d THE CORRECTED HEADLINE, WHICH IS TWO STATEMENTS AND NOT ONE.  (i) SPORADIC NORMS ARE
+   [MAND]   SMALLER than matched non-colliding ones -- new, measured, unreported by the run.  (ii) AT
+            MATCHED MAGNITUDE they are still far more often pure powers of 2 -- the run's headline,
+            SURVIVING but with its unconditional p-values (1.5e-19 etc.) OVERSTATING the case,
+            because they pool a forced band with an informative one.  NO ROUND MAY QUOTE THE
+            UNCONDITIONAL FISHER FIGURES WITHOUT THE STRATIFICATION
+   ITEM 4  THE INSTRUMENT'S OWN DISCIPLINE IS ENDORSED AND NOT WEAKENED.  Its binding sentence --
+   [MAND]   "the matched null is itself structured ... so 'not uniform' is by itself no evidence at
+            all about sporadicity" -- is CORRECT and is adopted as the governing rule for this row.
+            Its orbit-level sampling is the right unit and the invariance theorem behind it (N_0
+            constant under translation, unit twist and sign) is verified rather than assumed.  ITS
+            MOD-p VERDICT IS ALSO ENDORSED: the generated subgroup is the WHOLE of F_p^* at every
+            multi-orbit cell, so there is NO strict subgroup containment, and the QR concentration is
+            DOWNSTREAM of the integer fact since 2 is a quadratic residue at every admissible prime
+   FENCE   VERBATIM.  H1 AND H4 ARE DERIVED, NOT MEASURED, and must be cited as theorems; H1 EXPLAINS
+   [MAND]   ONLY THAT 2 | N_0 and may never be cited as explaining the power-of-2 concentration.  THE
+            Q < 17 COROLLARY IS BINDING: the lowest magnitude band is FORCED and no round may count it
+            as evidence of sporadicity.  THE UNCONDITIONAL FISHER P-VALUES MAY NOT TRAVEL ALONE -- the
+            band-stratified figures must accompany them, and the honest headline is TWO statements
+            (smaller norms; and, at matched magnitude, more often powers of 2).  EVERY VERDICT IS
+            AGAINST THE MATCHED NULL, NEVER AGAINST UNIFORM.  ALL THE INSTRUMENT'S OWN CAVEATS TRAVEL
+            UNWEAKENED AND ARE STAMPED INTO SCALE: the p = 97 cells are NESTED (5 of 18 of 20, one
+            family, never three samples); (16,4,2,193) is ONE orbit and carries no test; n = 32 is
+            NOT ATTEMPTED; p = 17 is the DEGENERATE cell n = p-1 where mu_n is all of F_p^* and it
+            carries most of the statistical weight; <2> AND THE QUADRATIC RESIDUES ARE NOT SEPARABLE
+            at any admissible prime, since p = 1 mod 16 forces 2 to be a QR; and H3's misses remain
+            UNPREDICTED as to WHICH delta carries them.  THE COUNTING LAW IS LOUDEST HERE: a
+            power-of-2 answer is maximally on-brand, the finding is a DISTRIBUTIONAL fact about a
+            derived quantity at n = 16 only, and it supplies NO constraint, bound or computation on
+            harith -- BIT-GAIN 0
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Both hypotheses the instrument shipped as forward-validation rows
+are **theorems**, and proving them changes what the run is worth: H1 (`N_0 = 2N(B)`) follows from balance
+plus `Φ_{2^v}(1) = 2` and forces exactly *one* factor of 2 — so it must never be cited as explaining the
+power-of-2 concentration — while H4 (`ord_n(ℓ) | v_ℓ(N_0)`) is really a **price list**, since an odd
+prime's minimum contribution is `ℓ^{ord_n(ℓ)}`, which at `n = 16` begins `17, 49, 81`. That price list
+yields the corollary the run did not draw — **a norm cofactor below 17 is *forced* to be a pure power of
+2** — which disqualifies the entire lowest magnitude band as evidence (100% on both sides, `p = 1.00`,
+zero violations), and since the sporadic sample is 3–5× enriched in that band, a large part of the
+headline's unconditional significance is a **size effect wearing a power-of-2 label**. But the finding
+survives where it can be tested: at matched magnitude in band `[8,12)` the sporadic rate is `75%, 75%,
+54%` against nulls of `0.4%, 0.7%, 1.9%` — so the honest headline is **two statements**, that sporadic
+norms are *smaller* (new, and unreported by the instrument) and that at equal size they are *still* far
+more often powers of two.
+
+---
