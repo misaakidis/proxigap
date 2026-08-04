@@ -1,0 +1,194 @@
+==============================================================================
+A. THE PERIODIZATION CHECK -- IS THERE ANY PERIOD IN THE MODEL?
+==============================================================================
+  THE QUESTION (brief 6.3): does ANY banked structure identify layer k
+  with layer k+c?  A Tate curve is G_m / q^Z -- the multiplicative
+  group quotiented by a TRANSLATION -- so genus 1 needs exactly such a
+  periodic identification along the tower.  EXPECTED NO; either answer
+  banks.
+
+  A1.  KILL ONE: THE LEVELS HAVE STRICTLY DECREASING CARDINALITY, so
+  no identification of layer k with layer k+c can be a bijection for
+  any c >= 1.  CHECKED at prize scale and below:
+    n=2^4 : level sizes [16, 8, 4, 2, 1] -> terminal 1; strictly decreasing: True; any repeat: False
+    n=2^6 : level sizes [64, 32, 16, 8, 4, 2]... -> terminal 1; strictly decreasing: True; any repeat: False
+    n=2^10: level sizes [1024, 512, 256, 128, 64, 32]... -> terminal 1; strictly decreasing: True; any repeat: False
+    n=2^20: level sizes [1048576, 524288, 262144, 131072, 65536, 32768]... -> terminal 1; strictly decreasing: True; any repeat: False
+
+  A2.  KILL TWO, AND IT IS THE STRUCTURAL ONE: THE SHIFT IS NILPOTENT,
+  NOT INVERTIBLE.  A quotient by q^Z needs a Z-ACTION -- an invertible
+  translation with infinite orbits.  In-model, shifting depth by c
+  reaches the TERMINAL OBJECT in ceil(v/c) applications and stops:
+    n=2^10, shift by c=1: terminal object reached in 10 applications (ceil(v/c) = 10); orbit is FINITE, so there is no Z-action to quotient by
+    n=2^10, shift by c=2: terminal object reached in 5 applications (ceil(v/c) = 5); orbit is FINITE, so there is no Z-action to quotient by
+    n=2^10, shift by c=5: terminal object reached in 2 applications (ceil(v/c) = 2); orbit is FINITE, so there is no Z-action to quotient by
+    n=2^20, shift by c=1: terminal object reached in 20 applications (ceil(v/c) = 20); orbit is FINITE, so there is no Z-action to quotient by
+    n=2^20, shift by c=2: terminal object reached in 10 applications (ceil(v/c) = 10); orbit is FINITE, so there is no Z-action to quotient by
+    n=2^20, shift by c=5: terminal object reached in 4 applications (ceil(v/c) = 4); orbit is FINITE, so there is no Z-action to quotient by
+    SO THE PERIODIZATION FAILS TWICE OVER AND FOR INDEPENDENT REASONS:
+    the levels are not isomorphic, AND the shift is not invertible.
+    GENUS 1 IS ABSENT-WITH-REASON AT FINITE v -- TIME HAS AN ENDPOINT
+    AND CANNOT CLOSE.
+
+  A3.  AND THE BANKED LEVEL-INDEXED LADDERS ARE SCANNED FOR ANY VALUE
+  RECURRENCE, since a repeated value is where a hidden period would
+  show.  ALL STRICTLY MONOTONE, NO REPEATS:
+    layer size n/2^k                  : repeats = False; strictly monotone = True
+    surviving modes {r : 2^k | r}     : repeats = False; strictly monotone = True
+    mass ladder m_l = 2^l             : repeats = False; strictly monotone = True
+    log2 |DFS_k| (prize)              : repeats = False; strictly monotone = True
+
+  A4.  THE ONE THING THAT LOOKS PERIODIC AND IS NOT, RECORDED SO IT IS
+  NOT MISTAKEN LATER.  R155 banked that layer k IS the NONTRIVIAL-FLUX
+  class of the level-k ring -- so the LABEL 'nontrivial flux' recurs at
+  every level, unchanged.  THAT IS A LABEL RECURRENCE AND NOT A
+  PERIODIZATION: the labelled OBJECTS have strictly decreasing size
+  (item A1), so nothing is identified with anything.  A CONSTANT NAME
+  ACROSS LEVELS DOES NOT CLOSE TIME.
+
+  A5.  AND THE SCOPE STAMP RUNS THE REVERSED WAY AGAIN -- THE THIRD
+  INSTANCE IN THIS WINDOW.  At v = infinity the shift IS invertible on
+  the inverse limit, which is R43's banked 2-adic SOLENOID, and the
+  quotient becomes available.  So genus 1 is ABSENT AT FINITE v AND
+  AVAILABLE AT v = INFINITY -- the same reversed stamp R174 earned for
+  chaos and R175 for wild solutions.  THREE INDEPENDENT PHENOMENA, ONE
+  STAMP DIRECTION: the flexible side of the corpus opens only in the
+  limit, and the corpus works at finite v.
+
+==============================================================================
+B. THE VOLCANO RESEMBLANCE, PRICED BY THE FILM
+==============================================================================
+  13 primes in the film's sweep (97..769, degree-2 only).
+
+  B1.  THE TWO-VALUED STEP, RE-DERIVED FROM THE CSV RATHER THAN QUOTED:
+    p = 1 mod 4 (10 primes): max depth [2, 3, 3, 3, 4, 4, 4, 4, 4, 5], max rim [1, 1, 1, 1, 1, 1, 2, 2, 3, 3]
+    p = 3 mod 4 ( 3 primes): max depth [1, 1, 1], max rim [6, 8, 9]
+    PERFECT TWO-VALUED SEPARATION ON DEPTH: True  (every p = 1 mod 4 has depth >= 2; every p = 3 mod 4 has depth 1)
+
+  B2.  AND THE STEP SITS EXACTLY AT THE CRYSTAL'S OWN ADMISSIBILITY
+  THRESHOLD, WHICH IS THE PRICING'S ONE POSITIVE.  p = 1 mod 4 is
+  equivalent to mu_4 being contained in F_p, and the crystal's
+  admissibility n | p-1 at n = 2^v with v >= 2 REQUIRES exactly that.
+  CHECKED on the sweep -- 'mu_4 in F_p' and 'curve-side depth >= 2'
+  agree at every prime:
+    agreement: 13/13 primes
+    SO THE TWO SIDES SHARE A THRESHOLD.  THEY DO NOT SHARE A LADDER:
+
+  B3.  THE PRICE, AND IT IS A MEASURED NEGATIVE.  The crystal's depth
+  IS a gradient in v_2(p-1): admissibility at n = 2^v needs
+  v_2(p-1) >= v, so each extra factor of 2 buys exactly one more shell.
+  THE CURVE SIDE SHOWS NO SUCH GRADIENT.  The film's own deconfounded
+  numbers, stratified to p = 1 mod 4 (10 primes, v_2 in {2,3,4,5,6,8}):
+      corr(max depth, v_2)  = +0.608
+      corr(max depth, log2 p) = +0.643   <-- plain SIZE does better
+      corr(max rim,   v_2)  = -0.089   <-- nothing
+  THE HEADLINE +0.971 OVER THE COMMISSIONED EIGHT IS CONFOUNDED (every
+  control had v_2 = 1, i.e. p = 3 mod 4, so v_2 and p mod 4 moved
+  together) AND IS NOT USED.  The instrument found and stated the
+  confound itself, which is why its table is usable at all.
+    VERDICT: THE VOLCANO RESEMBLANCE IS A RHYME, NOT AN IDENTIFICATION,
+    AND IT IS NOW A *MEASURED* RHYME.  The two ladders share a
+    THRESHOLD (mu_4 in F_p) and NOT a gradient: the crystal's depth
+    tracks v_2(p-1) by construction, the curve side's does not track it
+    at all beyond the step, and what residual depth trend exists is
+    matched or beaten by plain size.  Conductor-valuation and
+    index-valuation are different ladders that happen to start at the
+    same door.
+
+  B4.  MECHANISM WITHHELD, DELIBERATELY.  Why the step sits at p mod 4
+  is an isogeny-volcano fact whose vocabulary (Kohel-level: conductor,
+  crater, floor) is OWN-KNOWLEDGE AND UNSCANNED -- the tomographer says
+  so and this round does not repair it by asserting a mechanism.  A
+  SCAN IS REQUESTED for the volcano vocabulary before any mechanism is
+  banked.  The MEASUREMENT stands on its own and needs no mechanism.
+
+==============================================================================
+C. THE CRITICAL-LINE GRADING, AND THE IDONEAL STITCH PRICED
+==============================================================================
+  C1.  THE GRADING IS A NAMING OF TWO KNOWN THEOREMS, AND ITS CONTENT
+  IS A NEGATIVE PLACEMENT.  |Gauss sum| = sqrt(p) (R73/R125) is the
+  Riemann hypothesis for genus-0 objects over F_p; |a_p| <= 2 sqrt(p)
+  (Hasse) is the same statement at genus 1.  BOTH ARE PROVED.  THE
+  USEFUL CONTENT IS THEREFORE WHERE THE MODEL'S WALL IS *NOT*: it is
+  not an archimedean-magnitude question at either genus, because both
+  magnitudes are theorems.  THE WALL IS THE MOD-p SPORADIC EXCESS,
+  W_p strictly containing W, and the three walls stand untouched.
+
+  C2.  AND R177's CORRECTION CONSTRAINS THIS ITEM TOO, VERBATIM: the
+  provable magnitude belongs to the characters of F_p^* and NOT to
+  those of (Z/n)^*, and transporting it between character groups is
+  the unbanked step.  THE GENUS LADDER IS A LADDER OF *AMBIENT-FIELD*
+  THEOREMS.  Nothing here gives the odd sector's own spectral theory a
+  critical line, and no round may read one in.
+
+  C3.  SATO-TATE: FRONTIER FLAG ONLY.  The distribution of the
+  Frobenius angle across p is the angular statistic of the elliptic
+  level -- the magnitude pinned, the content in the angle -- which is
+  the radial/angular vocabulary the corpus already owns.  NO CLAIM;
+  registered as a frontier name.
+
+  C4.  THE IDONEAL STITCH IS REGISTERED AND PRICED NEGATIVE, AND THE
+  PRICING IS SHARPER THAN THE BRIEF ASKS FOR.  'Idoneal' and 'class
+  group is elementary 2-torsion (one class per genus)' are CLASSICALLY
+  EQUIVALENT -- so the proposed stitch RESTATES idoneality rather than
+  adding an independent name that happens to land.  That is the R176
+  pattern exactly: one property in two costumes counted as two
+  witnesses.  AND R134 ALREADY PRICED THE UNDERLYING MEMBERSHIP: its
+  29-list null model 'prices the conjunction as an ORDINARY event',
+  with the NOT-SAYABLE list explicit -- that any of it DERIVES,
+  EXPLAINS, PREDICTS or CONSTRAINS v = 408.  ADDING AN EQUIVALENT
+  CHARACTERIZATION CANNOT RAISE THE SCORE; if anything it lowers it,
+  since a list with several equivalent descriptions is easier to land
+  on for reasons unrelated to the crystal.  REGISTERED, PRICED
+  NEGATIVE, NOTHING READ IN.
+
+==============================================================================
+D. THE CRYPTO ROUTING
+==============================================================================
+  D1.  THE PLACEMENT, under R167's routing law: this lands on the
+  NP/succinct-proofs part and on no substrate part.  A PRIME-ORDER
+  elliptic-curve group is, in model terms, A CRYSTAL WITH NO LAYERS --
+  a single shell, no 2-power ladder, no fold, no internal time -- and
+  crypto chooses prime order DELIBERATELY, to kill every subgroup.
+  SO THE SECURITY ASSET IS EXACTLY THE ABSENCE OF THE CRYSTAL'S
+  STRUCTURE.  That is a placement and a contrast, not a security
+  claim: nothing here asserts hardness of anything.
+
+  D2.  THE COUPLING FACT, WHICH IS THE ITEM'S REAL CONTENT AND IS
+  CHECKABLE ARITHMETIC.  SNARK-friendly curves are selected so that
+  the SCALAR field has high 2-adicity, precisely to run radix-2 FFTs.
+  In model terms that is A CRYSTAL EMBEDDED INSIDE THE CURVE'S SCALAR
+  FIELD.  The admissibility condition is the same one the corpus uses:
+    BLS12-381 scalar field    : 2^32 | p-1 claimed  ->  supports a tower of depth v <= 32, i.e. n = 2^v up to 2^32
+    BN254 scalar field        : 2^28 | p-1 claimed  ->  supports a tower of depth v <= 28, i.e. n = 2^v up to 2^28
+    THE TWO PROOF FAMILIES ARE THEREFORE ONE SYSTEM'S TWO PARTS:
+    FRI/STARKs live ON the crystal (the tower IS the protocol);
+    pairing/KZG SNARKs live on fold-less curve groups AND CARRY a
+    crystal in their scalar field to compute with.  NAMED AS A
+    DEPLOYED-PRACTICE FACT, own-knowledge, and flagged: the specific
+    2-adicity figures are cited from memory and are NOT scanned.
+
+==============================================================================
+E. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R156 the matching has cycle rank 0
+    [PRESENT] R137 the tree (Bruhat-Tits at q = 2)
+    [PRESENT] R157 the crunch = heat death (the arrow terminates)
+    [PRESENT] R139 the scope stamp
+    [PRESENT] R43 the 2-adic solenoid
+    [PRESENT] R129 the spectral fold is squaring on roots of unity
+    [PRESENT] R165 the rate belongs to the approximant
+    [PRESENT] R155 layer k is the nontrivial-flux class
+    [PRESENT] R73/R125 the provable critical magnitude sqrt(p)
+    [PRESENT] R177 the Gauss magnitude does not transport between character groups
+    [PRESENT] R134 the null model prices 408 as an ordinary event
+    [PRESENT] R167 the routing law
+    [PRESENT] R174 the reversed scope stamp
+
+  CITE SWEEP: 13/13 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a classification placement, a doubly-forced
+periodization NO, a measured rhyme priced negative, and a routing
+supply no constraint, bound or computation on harith.
+==============================================================================

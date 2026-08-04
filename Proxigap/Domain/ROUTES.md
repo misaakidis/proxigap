@@ -38183,3 +38183,154 @@ propagating vanishing would turn every colliding pair into a block, and R103's *
 group** is precisely the statement that it does not propagate.
 
 ---
+
+## R178 (elliptic curves — where they fit) — **the periodization check answers NO twice over, and the volcano rhyme is priced NEGATIVE by the film's own deconfounded table**: genus 1 needs a `ℤ`-action to quotient by, and the tower supplies neither (levels have strictly decreasing cardinality; the depth shift is **nilpotent**, reaching the terminal object in `⌈v/c⌉` steps) — so **time cannot close at finite v**, with R43's solenoid the `v = ∞` home and the **reversed scope stamp firing for the third time this window**. The curve side's depth is a **two-valued step at `p mod 4`** (perfect separation on 13 primes), which sits exactly at the crystal's own `μ₄ ⊂ 𝔽_p` admissibility threshold — **the two ladders share a door and not a gradient**, `corr = +0.608` against plain size's `+0.643` and rim `−0.089` (2026-08-03)
+
+*Adjudicates `notes/elliptic_curves.md` ("For R178" is the spec), consuming the tomographer's curve film
+(`experiments/curve_film_metrics.csv`, `notes/curve_film.md`, `2477fcc`) as data. Verification in
+`experiments/r178_elliptic_curves.py`, transcript in `experiments/r178_elliptic_curves_out.txt`; **13
+cites checked mechanically, ALL PRESENT**. **Fences verbatim: verdict lines on every item; no route
+claims; the walls cited; the Tate CURVE is not Tate's THESIS (R44's banked round is the thesis — a
+name-collision fence); volcano vocabulary stays OWN-KNOWLEDGE AND UNSCANNED; nothing feeds BIT-GAIN.***
+
+### R178.0 Verdicts
+
+```text
+   ITEM a  THE CLASSIFICATION PLACEMENT BANKS, AND IT IS CLASSIFICATION-GRADE.  The one-dimensional
+   [PLACE]  connected algebraic groups are exactly three -- G_a, G_m and the elliptic curves -- and
+            the crystal lives ENTIRELY ON G_m: the domain is mu_n inside F_p^*, the characters are
+            G_m-characters, and the Gauss sums bridge the additive and multiplicative faces.  SO THE
+            MODEL ALREADY USES TWO OF THE THREE, AND E IS THE THIRD AND LAST: the complete
+            (projective) one, where the two faces fuse.  NAME-COLLISION FENCE, MANDATORY: this is the
+            TATE CURVE (Tate uniformization, E = G_m/q^Z for multiplicative reduction), NOT Tate's
+            THESIS, which is R44's banked round and a different object
+   ITEM b  THE PERIODIZATION CHECK -- THE ROUND'S OWN COMPUTATION -- ANSWERS NO, AND THE NO IS DOUBLY
+   [EXACT]  FORCED.  A Tate curve is G_m quotiented by a TRANSLATION, so genus 1 needs a periodic
+   [MEAS]   identification of layer k with layer k+c.  KILL ONE: THE LEVELS HAVE STRICTLY DECREASING
+            CARDINALITY (n/2^k, checked at v = 4, 6, 10, 20 with no repeats), so no such
+            identification can be a bijection for any c >= 1.  KILL TWO, THE STRUCTURAL ONE: THE
+            SHIFT IS NILPOTENT, NOT INVERTIBLE -- shifting depth by c reaches the terminal object in
+            ceil(v/c) applications (measured at v = 10, 20 for c = 1, 2, 5) -- so THERE IS NO
+            Z-ACTION TO QUOTIENT BY.  GENUS 1 IS ABSENT-WITH-REASON AT FINITE v: TIME HAS AN ENDPOINT
+            AND CANNOT CLOSE
+   ITEM b2 AND THE BANKED LEVEL-INDEXED LADDERS ARE SCANNED FOR VALUE RECURRENCE, since a repeat is
+   [MEAS]   where a hidden period would show: layer size, surviving-mode count, the mass ladder 2^l
+            and log2|DFS_k| at the prize are ALL strictly monotone with NO repeats.  Nothing
+            periodizes
+   ITEM b3 THE ONE THING THAT LOOKS PERIODIC AND IS NOT, RECORDED SO IT IS NOT MISTAKEN LATER: R155
+   [MAND]   banked that layer k IS the nontrivial-flux class of the level-k ring, so the LABEL
+            "nontrivial flux" recurs at every level unchanged.  THAT IS A LABEL RECURRENCE, NOT A
+            PERIODIZATION -- the labelled objects have strictly decreasing size, so nothing is
+            identified with anything.  A CONSTANT NAME ACROSS LEVELS DOES NOT CLOSE TIME
+   ITEM b4 AND THE SCOPE STAMP RUNS THE REVERSED WAY FOR THE THIRD TIME THIS WINDOW.  At v = infinity
+   [SUM]    the shift IS invertible on the inverse limit -- R43's banked 2-adic SOLENOID -- and the
+            quotient becomes available, so GENUS 1 IS ABSENT AT FINITE v AND AVAILABLE AT
+            v = INFINITY.  That is R174's reversed stamp (chaos) and R175's (wild solutions) a third
+            time, on an independent phenomenon: THE FLEXIBLE SIDE OF THE CORPUS OPENS ONLY IN THE
+            LIMIT, AND THE CORPUS WORKS AT FINITE v
+   ITEM c  THE CUSP READING BANKS, AND IT RE-TYPES A BANKED ROUND RATHER THAN ADDING AN OBJECT.
+   [PLACE]  Degenerating an elliptic curve maximally (j -> infinity, the nodal limit) yields G_m, so
+            ON THE MODULI OF ELLIPTIC CURVES THE CRYSTAL SITS AT THE CUSP -- and R46's banked
+            theta/modular round already lives on exactly that moduli space, with q-expansions being
+            expansions AT the cusp.  SO THE ADJUDICAND LINE IS GRANTED IN A WEAKENED FORM: everything
+            the corpus has done with theta functions and modular forms IS boundary-of-moduli
+            mathematics, and "modular forms see the crystal because the crystal is the cusp they
+            expand around" is SAYABLE AS A PLACEMENT and NOT as an explanation -- it says WHERE the
+            corpus's modular material lives, and supplies no mechanism and no transfer
+   ITEM d  THE FOLD'S ELLIPTIC COSTUME BANKS AS A NAMING WITH TWO FENCES.  The elliptic sibling of
+   [STITCH] z -> z^2 is the 2-ISOGENY E -> E/<T> (degree 2), and chains of 2-isogenies are the
+            elliptic squaring tower.  GAUSS'S AGM computes elliptic periods by a digit-DOUBLING
+            iteration that is such a chain -- STITCHED to R129/R161/R165's squaring tower WITH R165's
+            RATE FENCE VERBATIM: the convergence rate is a property of the APPROXIMANT, not of the
+            number, so the shared digit-doubling is not evidence of a shared object.  DESCENT's
+            elliptic pedigree (Fermat, 2-descent) is NAMING ONLY and transfers nothing
+   ITEM e  THE VOLCANO RESEMBLANCE IS PRICED, AND THE PRICE IS A MEASURED NEGATIVE.  THE FILM'S
+   [MEAS]   RESULT, RE-DERIVED FROM THE CSV RATHER THAN QUOTED: the curve-side depth is a TWO-VALUED
+   [NEG]    STEP AT p mod 4 with PERFECT separation on 13 primes -- every p = 1 mod 4 has max depth
+            >= 2 (values 2,3,3,3,4,4,4,4,4,5) and short rims (1-3); every p = 3 mod 4 has max depth
+            exactly 1 and long rims (6, 8, 9).  THE HEADLINE +0.971 IS CONFOUNDED AND IS NOT USED
+            (every control had v_2 = 1, so v_2 and p mod 4 moved together); the instrument found and
+            stated the confound itself, which is why its table is usable.  DECONFOUNDED, STRATIFIED
+            TO p = 1 mod 4 (10 primes, v_2 in {2,3,4,5,6,8}): corr(max depth, v_2) = +0.608 against
+            corr(max depth, log2 p) = +0.643 -- PLAIN SIZE DOES BETTER -- and corr(max rim, v_2) =
+            -0.089, i.e. NOTHING
+   ITEM e2 AND THE ONE POSITIVE IS A SHARED THRESHOLD, NOT A SHARED LADDER.  p = 1 mod 4 is exactly
+   [EXACT]  mu_4 contained in F_p, which is exactly what the crystal's admissibility n | p-1 requires
+            at n = 2^v with v >= 2.  CHECKED: "mu_4 in F_p" and "curve-side depth >= 2" agree at
+            13/13 primes.  SO THE TWO SIDES START AT THE SAME DOOR.  THEY DO NOT CLIMB TOGETHER: the
+            crystal's depth IS a gradient in v_2(p-1) by construction (each extra factor of 2 buys
+            exactly one more shell), and the curve side shows no residual gradient at all.
+            CONDUCTOR-VALUATION AND INDEX-VALUATION ARE DIFFERENT LADDERS THAT HAPPEN TO SHARE A
+            THRESHOLD.  THE RESEMBLANCE IS A RHYME, NOW A *MEASURED* RHYME, AND IS NOT IDENTIFIED
+   ITEM e3 MECHANISM WITHHELD DELIBERATELY, AND A SCAN IS REQUESTED.  Why the step sits at p mod 4 is
+   [MAND]   an isogeny-volcano fact whose vocabulary (conductor, crater, floor, Kohel-level names) is
+            OWN-KNOWLEDGE AND UNSCANNED -- the tomographer says so and this round does not repair it
+            by asserting a mechanism.  THE MEASUREMENT STANDS WITHOUT ONE.  A focused scan on
+            2-isogeny volcanoes is REQUESTED before any mechanism is banked
+   ITEM f  THE CRITICAL-LINE GRADING IS A NAMING OF TWO KNOWN THEOREMS AND ITS CONTENT IS A NEGATIVE
+   [SUM]    PLACEMENT.  |Gauss sum| = sqrt(p) (R73/R125) is RH for genus-0 objects over F_p;
+   [MAND]   |a_p| <= 2 sqrt(p) (Hasse) is the same statement at genus 1; BOTH ARE PROVED.  THE USEFUL
+            CONTENT IS THEREFORE WHERE THE WALL IS *NOT*: not an archimedean-magnitude question at
+            either genus.  THE WALL IS THE MOD-p SPORADIC EXCESS, W_p strictly containing W, and the
+            three walls stand untouched.  AND R177's CORRECTION CONSTRAINS THIS ITEM VERBATIM: the
+            provable magnitude belongs to the characters of F_p^* and NOT to those of (Z/n)^*, so
+            THE GENUS LADDER IS A LADDER OF AMBIENT-FIELD THEOREMS and gives the odd sector's own
+            spectral theory no critical line.  SATO-TATE: FRONTIER FLAG ONLY -- the Frobenius angle's
+            distribution is the angular statistic of the elliptic level, magnitude pinned and content
+            in the angle, registered as a name with no claim
+   ITEM f2 THE IDONEAL STITCH IS REGISTERED AND PRICED NEGATIVE, AND THE PRICING IS SHARPER THAN THE
+   [NEG]    BRIEF ASKS.  "Idoneal" and "the class group is elementary 2-torsion (one class per
+            genus)" are CLASSICALLY EQUIVALENT, so the proposed stitch RESTATES idoneality rather
+            than adding an independent name that lands -- THE R176 PATTERN EXACTLY, one property in
+            two costumes counted as two witnesses.  AND R134 ALREADY PRICED THE MEMBERSHIP: its
+            29-list null model "prices the conjunction as an ordinary event", with the NOT-SAYABLE
+            list explicit (that any of it DERIVES, EXPLAINS, PREDICTS or CONSTRAINS v = 408).  ADDING
+            AN EQUIVALENT CHARACTERIZATION CANNOT RAISE THE SCORE and if anything lowers it, since a
+            list with several equivalent descriptions is easier to land on for unrelated reasons.
+            REGISTERED, PRICED NEGATIVE, NOTHING READ IN
+   ITEM g  THE CRYPTO ROUTING BANKS ONTO THE NP/SUCCINCT-PROOFS PART (R167's routing law) AND ONTO NO
+   [PLACE]  SUBSTRATE PART.  A PRIME-ORDER elliptic-curve group is, in model terms, A CRYSTAL WITH NO
+            LAYERS -- a single shell, no 2-power ladder, no fold, no internal time -- and crypto
+            chooses prime order DELIBERATELY, to kill every subgroup, SO THE SECURITY ASSET IS
+            EXACTLY THE ABSENCE OF THE CRYSTAL'S STRUCTURE.  A placement and a contrast, NOT a
+            security claim: nothing here asserts the hardness of anything.  THE COUPLING FACT IS THE
+            ITEM'S REAL CONTENT: SNARK-friendly curves are selected so the SCALAR FIELD has high
+            2-adicity, precisely to run radix-2 FFTs -- A CRYSTAL EMBEDDED INSIDE THE CURVE'S SCALAR
+            FIELD, under the corpus's own admissibility condition.  So FRI/STARKs (on the crystal)
+            and pairing/KZG SNARKs (on fold-less groups that CARRY a crystal to compute with) are ONE
+            SYSTEM'S TWO PARTS, not rivals.  THE SPECIFIC 2-ADICITY FIGURES ARE OWN-KNOWLEDGE AND
+            FLAGGED AS UNSCANNED
+   FENCE   VERBATIM.  THE TATE CURVE IS NOT TATE'S THESIS.  GENUS 1 IS ABSENT-WITH-REASON AT FINITE v
+   [MAND]   AND ITS REVERSED SCOPE STAMP TRAVELS.  THE VOLCANO RESEMBLANCE IS A RHYME AND IS PRICED
+            NEGATIVE -- no round may cite it as a structural identification, and the confounded
+            +0.971 may never be quoted.  VOLCANO VOCABULARY IS OWN-KNOWLEDGE AND UNSCANNED; A SCAN IS
+            REQUESTED.  THE CUSP LINE IS A PLACEMENT, NOT AN EXPLANATION.  R165's RATE FENCE TRAVELS
+            with the AGM stitch.  R177's CHARACTER-GROUP CORRECTION TRAVELS with the genus ladder.
+            R134's NULL AND ITS NOT-SAYABLE LIST TRAVEL with the idoneal registration.  THE CRYPTO
+            ROUTING ASSERTS NO HARDNESS.  DICTIONARY; A0 UNTOUCHED.  THE COUNTING LAW: a
+            classification placement, a doubly-forced periodization NO, a measured rhyme priced
+            negative and a routing supply no new constraint, bound or computation on harith.  NOTHING
+            FEEDS BIT-GAIN
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's own computation settles the brief's own centrepiece
+question and settles it **twice**: a Tate curve is `𝔾_m` quotiented by a **translation**, and the tower
+supplies no such thing — the levels have strictly decreasing cardinality, so no layer-`k`-to-layer-`k+c`
+identification can be a bijection, and the depth shift is **nilpotent**, reaching the terminal object in
+`⌈v/c⌉` steps, so there is no `ℤ`-action to quotient by at all; **genus 1 is absent-with-reason at finite
+`v` because time has an endpoint and cannot close**, with R43's solenoid the `v = ∞` home and the
+**reversed scope stamp firing a third time this window**. The volcano resemblance is the first thing in
+this arc to be priced by an instrument rather than argued, and the price is **negative**: the curve side's
+depth is a **two-valued step at `p mod 4`** with perfect separation on 13 primes, sitting exactly at the
+crystal's own `μ₄ ⊂ 𝔽_p` admissibility door (13/13 agreement) — but **no gradient survives** the
+deconfounding (`+0.608` for `v₂` against `+0.643` for plain size; `−0.089` for the rim), so
+conductor-valuation and index-valuation are **different ladders that share a threshold**, and the
+confounded `+0.971` is discarded. Everything else places rather than proves: the crystal is the **cusp**
+of the elliptic moduli (which re-types R46's theta/modular material as boundary-of-moduli mathematics, a
+placement and not an explanation), the genus ladder of provable critical magnitudes is a ladder of
+**ambient-field** theorems that R177's correction forbids transporting to `(ℤ/n)^*`, the idoneal stitch
+**restates** idoneality and is priced negative against R134's null, and prime-order curve groups are
+**layerless crystals** whose scalar fields carry a crystal inside them.
+
+---
