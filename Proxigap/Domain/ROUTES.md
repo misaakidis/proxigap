@@ -41102,3 +41102,151 @@ meanwhile my own flagged claim that noncommutativity would open a *new* debt cat
 therefore held a bilinear member since long before noncommutativity was proposed.
 
 ---
+
+## R203 (Clebsch–Gordan on the crystal) — **the skeleton is exact and cheap, the consolidation is refused, and consult-backwards changed three items of four**: parity-CG is *character multiplication*, a grading and not a spinor; the phase-problem stitch fails its **scope match** — R99's kills are about a **route** and a decomposition proposes none, so there is **no kill to match in either direction**, and the loss the two literatures share is the **trivial** one (a modulus loses one phase, dimension **1**, against the phase torus's **n/2−1 = 524287** at the prize); the Klein four-group **exists but is not made of characters** and its null price is **higher** than briefed (**C(6,2) = 15** such subgroups already exist by counting); and the half-spin seat is **not a question to register** — R121 banked that **chirality is not definable and the fold's ℤ/2 is a parity** (2026-08-04)
+
+*Adjudicates `notes/sweep_adjudication_cg_spinors.md` section B. Verification in
+`experiments/r203_clebsch_gordan.py`, transcript `experiments/r203_clebsch_gordan_out.txt`;
+**8 cites checked mechanically, ALL PRESENT**. **Fences verbatim: R197's coinage disposition is quoted
+wherever "spinor" is written and NOTHING may be read as inherited; the crystallography family STAYS
+CLOSED; R103's incomparability is binding; R121's chirality refusal is binding; dictionary layer
+throughout; nothing feeds BIT-GAIN.***
+
+### R203.0 Verdicts
+
+```text
+   ITEM 1  THE PARITY-CG SKELETON IS EXACT, CHEAP, AND SMALLER THAN ITS NAME.  chi_r * chi_s =
+   [THM]    chi_{r+s} (max defect 1.192e-15 over all r, s, a at n = 16), and parity is a Z/2 GRADING
+   [MAND]   with 0 violations out of 256 -- valid because n is even, which admissibility forces.  SO
+            "SPINOR BILINEARS LAND IN THE TENSOR SECTOR" IS THE STATEMENT THAT PARITY ADDS: odd x odd
+            = even, even x odd = odd.  ONE LINE, NO REPRESENTATION THEORY CONSUMED.  And the grading
+            is the fold's own: the pushforward annihilates chi_r exactly for r ODD (8 killed, 8 kept
+            at n = 16, the split exactly by parity), because chi_r(y) + chi_r(y + n/2) =
+            zeta^{ry}(1 + (-1)^r).  BANKS AS A GRADING FACT
+   ITEM 1b AND THE NAME IS NOT THE FACT, WHICH R197 SETTLED ONE ROUND AGO AND THIS ROUND MUST NOT
+   [MAND]   LOOSEN.  "SPINORIAL" IS A CORPUS COINAGE WITH NO EXTERNAL PEDIGREE; the spin placement is
+            VOCABULARY and R62's "acting elsewhere" is binding.  So the skeleton is a Z/2-GRADED
+            ALGEBRA OF CHARACTERS, and calling its odd part the spinor sector adds a word and no
+            content.  R198's grounds carry unchanged: THERE IS NO ANTISYMMETRIC SECTOR
+   ITEM 2  THE BILINEAR-IS-INTENSITY CONSOLIDATION IS REFUSED AS A STITCH AND BANKS AS A NAMING --
+   [CORR]   THE ROUND'S REAL CONTENT, AND THE SCOPE MATCH IS WHAT DECIDES IT.  The brief proposes
+   [MAND]   "the crystallography phase problem IS the CG bilinear story in diffraction costume -- one
+            fact, two literatures."  TESTED AGAINST R99's KILLS AS FLAGGED, AND IT FAILS THREE
+            SEPARATE WAYS
+   ITEM 2a FIRST, THE LOSSES ARE DIFFERENT SIZES.  The CG bilinear map Delta -> Delta (x) Delta* has
+   [PREC]   fibre exactly ONE U(1) -- psi and e^{i theta} psi have the same bilinears -- so its loss
+            dimension is 1, at every n and forever.  The crystal's intensity map loses R99's own
+            PHASE TORUS, and for a real configuration vector the free arguments number n/2 - 1: that
+            is 3, 7, 15 at n = 8, 16, 32 and 524287 AT THE PRIZE.  A ONE-DIMENSIONAL LOSS AND A
+            HALF-MILLION-DIMENSIONAL LOSS ARE NOT ONE FACT IN TWO COSTUMES
+   ITEM 2b SECOND, THE ONLY COMPARISON THAT IS FAIR IS THE ONE THAT IS TRIVIAL.  Per frequency,
+   [MEAS]   |chat(r)|^2 loses exactly arg chat(r) -- one U(1), matching CG exactly.  BUT THAT SHARED
+            CONTENT IS "A MODULUS LOSES A PHASE", TRUE OF EVERY |.|^2 EVER WRITTEN AND CARRYING NO
+            THEOREM.  The phase problem's content is the JOINT loss, and the joint constraint is
+            strictly stronger at every cell measured -- max fibre single-frequency vs all-frequencies:
+            24/16, 30/20, 72/48, 210/56, 336/64 at (n,t) = (8,3), (10,4), (12,4), (14,5), (16,5),
+            ratio 1.50 -> 5.25.  WORDED TO THE MEASUREMENT: five tiny cells (n <= 16), tens to
+            hundreds, so what is measured is a CONSISTENT AND GROWING SEPARATION AND NOT ITS
+            ASYMPTOTIC SIZE.  THE DIRECTION IS WHAT THE ARGUMENT NEEDS, AND THE DIRECTION IS CLEAN
+   ITEM 2c THIRD AND DECISIVELY, THE SCOPE MATCH THE COORDINATOR ASKED FOR RETURNS EMPTY IN BOTH
+   [PREC]   DIRECTIONS.  R99's kills are K1 "SAYRE REMOVES NO 0/1 POINT" -- the quadrics vacuous on
+   [MAND]   the integer locus because c_y^2 = c_y identically -- and K2 the equivariant certificate
+            space at 2^{1048537}, "larger by 2^{17.5} than R31.2's brute enumeration 2^{1048519.5}";
+            the family closure adds K3, direct methods have NO COUNTING THEOREM, confirmed absent.
+            EVERY ONE OF THE THREE IS A STATEMENT ABOUT A ROUTE: a procedure priced and found dearer
+            than what it replaces.  THE CG DECOMPOSITION PROPOSES NO ROUTE.  It says a tensor product
+            decomposes into irreducibles -- there is no procedure to price, no certificate space to
+            count, no enumeration to beat.  SO THERE IS NOTHING FOR R99's KILLS TO BITE ON, AND
+            EQUALLY NOTHING CG SUPPLIES THAT WOULD BEAR ON R99.  THE HONEST VERDICT IS THE ONE THE
+            RISK FLAG NAMED IN ADVANCE: TWO LITERATURES, ONE LOSS -- A NAMING
+   ITEM 2d AND CONSULT-BACKWARDS ADDS TWO BARS THE BRIEF DID NOT REACH.  R103 banks HOMOMETRY AND
+   [MAND]   FIBRE-EQUIVALENCE ARE INCOMPARABLE, NEITHER REFINING THE OTHER, because homometry is
+            INVARIANT under translation and reflection while the syndrome is only EQUIVARIANT under
+            them -- the two relations live on different quotients.  SO THE INTENSITY LEVEL IS NOT
+            EVEN THE CRYSTAL'S OWN EQUIVALENCE, and consolidating onto it would import a quotient the
+            crystal does not use.  Second, THE CRYSTALLOGRAPHY SEAM WAS CLOSED AS A FAMILY after five
+            scans; RE-OPENING IT REQUIRES A TECHNIQUE AND A NAMING IS NOT ONE.  THE FAMILY STAYS
+            CLOSED
+   ITEM 3  THE THREE-CHARACTERS MATCH: THE GROUP EXISTS, THE TYPE DOES NOT, AND THE NULL PRICE IS
+   [CORR]   HIGHER THAN BRIEFED.  ROW-PARITY IS A CHARACTER AND IT IS THE ANTIPODE: (-1)^r =
+   [MAND]   zeta_n^{r * n/2} for all r (max defect 5.390e-15), so it is the character dual to n/2, an
+            element of N, THE TRANSLATIONS.  COMPLEX CONJUGATION IS NOT A CHARACTER: zeta -> zeta^{-1}
+            is r -> -r, an AUTOMORPHISM of Z/n, the element -1 of H = (Z/n)^*.  SO THE BRIEF'S PHRASE
+            "A NATURAL KLEIN FOUR-GROUP OF ORDER-2 CHARACTERS" IS A TYPE MIX -- one factor is a
+            character, the other an automorphism -- AND IT IS R173's BANKED ERROR ONE LEVEL OVER:
+            "BOTH ARE ORDER 2" IS NOT "THE SAME ELEMENT", and N and H are DIFFERENT FACTORS OF AGL
+   ITEM 3b THE GROUP ITSELF DOES EXIST, WHICH IS WORTH SAYING BECAUSE IT IS THE HALF THAT SURVIVES.
+   [MEAS]   Inside AGL(1, Z/n) the pair <antipode, conjugation> generates a group of order 4 with
+            element orders [1,2,2,2], abelian -- A KLEIN FOUR-GROUP, verified -- and they commute
+            because conjugation FIXES the antipode, -(n/2) = n/2 mod n.  BUT THE MATCH IS AT THE
+            LEVEL OF ABSTRACT GROUP ISOMORPHISM (Z/2 x Z/2), WHICH IS THE CHEAPEST MATCH AVAILABLE
+   ITEM 3c AND THE CORPUS-INTERNAL NULL, PRICED BY R197's DISCIPLINE, IS OVERWHELMING RATHER THAN
+   [MEAS]   SMALL.  Six commuting order-2 objects are already named in the corpus -- the antipode
+   [MAND]   (n/2 in N), complex conjugation (-1 in H), R173's Galois unit u = 1 + n/2, R121's fold
+            parity, reflection y -> -y, and the deck involution of the double cover -- so the corpus
+            contains C(6,2) = 15 KLEIN FOUR-SUBGROUPS BY COUNTING ALONE.  EXHIBITING ONE IS THEREFORE
+            WORTH NOTHING.  R197 priced a mod-8 coincidence at the corpus's 4.4% base rate; THIS ONE
+            DOES NOT CLEAR EVEN THAT BAR.  NAMED, NULL-PRICED, NOT IDENTIFIED -- as the brief asked,
+            but at a price the brief underestimated
+   ITEM 3d THE ROLE-LEVEL DATUM SURVIVES, NARROWED TO A ROLE.  R192 re-verified here: the number of
+   [MEAS]   rows r with parity(r) != parity(-r) is ZERO at v = 4, 6, 10 and 20 (the prize included),
+            so CONJUGATION ACTS WITHIN EACH PARITY CLASS and commutes with the fold's grading -- THE
+            FOLD CANNOT SEE IT.  That is a genuine shared ROLE with the paste's sigma_- twist of
+            conjugation by the temporal character.  IT IS A ROLE AND NOTHING MORE: R192 also banks
+            that the two gradings are INDEPENDENT, so no decomposition transports
+   ITEM 4  THE HALF-SPIN SEAT IS NOT A QUESTION TO REGISTER -- R121 ANSWERED IT, AND REGISTERING IT
+   [CORR]   WOULD RE-OPEN A CLOSED ITEM.  The fold's backward branching is a free involution: each
+   [MAND]   block y in Z/(n/2) has preimages {y, y + n/2}, 0 fixed points, involutive -- verified.  SO
+            THE SEAT IS A Z/2, AND THAT IS EXACTLY WHAT R121 REFUSED, verbatim: "CHIRALITY IS NOT
+            DEFINABLE HERE rather than absent on inspection", because a chirality distinguishes
+            self-dual from anti-self-dual and needs an ORIENTATION and a HODGE STAR, hence a METRIC;
+            "what we have is the fold's Z/2, and that is a PARITY, not a chirality", with R117 having
+            fenced this exact distinction for Witten's spinor engine.  DELTA_+ AND DELTA_- ARE
+            DISTINGUISHED BY CHIRALITY -- that is what makes them two INEQUIVALENT half-spin
+            representations rather than one representation with a labelling.  A PARITY SUPPLIES A
+            TWO-ELEMENT SET; IT DOES NOT SUPPLY THE DATUM THAT TELLS THE TWO ELEMENTS APART
+            INVARIANTLY.  THE SEAT FAILS AT ITS PRECONDITION
+   ITEM 4b AND R104 SUPPLIES THE POSITIVE HALF, WHICH MAKES THE REFUSAL BETTER THAN A SILENCE.
+   [MAND]   Harith lives in NEITHER PURE SIGMA SECTOR, so BOTH parity sectors are load-bearing -- there
+            is no one-sided half here for a Delta_+ to be.  The Dirac operator and the current
+            consequence STAY LAYER-ITEMIZED under R197's kinematics/dynamics split; R160's flux row
+            remains the current vocabulary's only banked neighbour and is NOT extended here
+   FENCE   VERBATIM.  R197's COINAGE DISPOSITION IS QUOTED WHEREVER "SPINOR" IS WRITTEN: "SPINORIAL"
+   [MAND]   IS A CORPUS COINAGE WITH NO EXTERNAL PEDIGREE and must never be cited as inherited; the
+            spin placement is VOCABULARY and R62's "acting elsewhere" binds.  THE CG SKELETON IS A
+            GRADING, NOT A SPINOR SECTOR, and no round may derive a dynamical consequence from the
+            name.  THE PHASE-PROBLEM CONSOLIDATION IS REFUSED AS A STITCH AND BANKED AS A NAMING;
+            "one fact, two literatures" is FORBIDDEN and "TWO LITERATURES, ONE LOSS -- AND THE LOSS
+            IS THE TRIVIAL ONE" is the permitted form.  THE CRYSTALLOGRAPHY FAMILY STAYS CLOSED and
+            R103's INCOMPARABILITY is binding: homometry is not the crystal's equivalence.  THE KLEIN
+            FOUR-GROUP IS NAMED AND NULL-PRICED AT C(6,2) = 15, NEVER IDENTIFIED, and no round may
+            cite it as evidence of anything.  R121's CHIRALITY REFUSAL IS BINDING: the fold's Z/2 is a
+            PARITY, and no round may seat Delta_pm on it.  SCALE: the fibre table is five cells
+            n <= 16, exhaustive within each, and its ASYMPTOTICS ARE NOT CLAIMED.  Dictionary
+            throughout; A0 untouched; the interaction layer remains UNOPENED.  THE COUNTING LAW: a
+            grading, a naming, a null-priced coincidence and a refusal supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in four sentences.** The cheap item is genuinely cheap and genuinely exact: parity-CG is
+**character multiplication**, `χ_r · χ_s = χ_{r+s}` with parity adding mod 2, and the grading it
+produces is the fold's own kernel — so *"spinor bilinears land in the tensor sector"* is the statement
+that **odd + odd = even**, a grading and not a spinor, with R197's coinage disposition governing the
+word. The round's real question — whether the crystallography **phase problem** and the **CG bilinear**
+story are one fact in two costumes — **fails its scope match** on the coordinator's own test: R99's
+kills are all statements about a **route** priced against brute force, a decomposition proposes no
+route, so **there is no kill to match in either direction**; the losses are different sizes (**1** versus
+`n/2 − 1 = 524287` at the prize); and the only comparison that is fair is the one that is **trivial**,
+since per frequency *every* modulus loses one phase while the phase problem's content is the **joint**
+constraint, measured strictly stronger at all five cells (ratio 1.50 → 5.25). The Klein four-group
+**does exist** inside `AGL(1, ℤ/n)` — verified, order 4, orders `[1,2,2,2]`, abelian because conjugation
+fixes the antipode — but it is **not a group of characters** (one factor is a character dual to the
+antipode in `N`, the other an automorphism in `H`, which is R173's banked type error one level over),
+and its null price is not small but **overwhelming**: six commuting involutions are already named, so
+**fifteen** such subgroups exist by counting alone. And the half-spin seat is not a question to register
+but a **refusal already banked** — R121: *chirality is not definable here*, the fold's ℤ/2 is a
+**parity**, and a parity gives you a two-element set without giving you the datum that tells the two
+elements apart.
+
+---
