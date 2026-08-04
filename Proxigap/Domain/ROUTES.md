@@ -44761,3 +44761,104 @@ absorbed**: it is ordinary chance at the annealed rate (`14265` predicted vs `85
 7315 of them on the odd shell), the boundary where the shell law stops being exact, not a new object.
 
 ---
+
+## R231 (synchronization; and the five as facets of the rendering map) — **the one prize-adjacent measurable LANDS on its negative branch and that is the result: the two-halves coherence `C(k) = I(left ; right)` is a FOLD-INVARIANT — it does NOT decay under folding (exact at every level for 2-power n, measured at four cells), which REFUTES the brief's "desynchronization = decoherence" hypothesis and separates two coherences the brief conflated — the fold decoheres WITHIN antipodal pairs (R142's B bits, erased) but CONSERVES the between-halves mutual information.** Absolute simultaneity banks as a STITCH of R157 (layers = the global time slice) and R169 (freeze frame-absolute), in synchronization costume; the "two observers synchronize only at `d = √n`" candidate is CORRECTED (R181: the machine index is an INDEX, not a time, so there are not two clocks — the `d = √n` comb is BUDGET-agreement, not clock-synchronization); brane/hyperspace is absent-with-reason via R21's empty bulk (2026-08-04)
+
+*Adjudicates `notes/synchronization_rendering_brane.md` ("For R231" is the spec). Coherence curve computed
+inline: `experiments/r231_synchronization_coherence.py`, transcript `..._out.txt`. Consult-backwards on
+R142 (the decoherence channel — the load-bearing consult), R169 (frame-absolute), R157 (layers = time),
+R181 (two motions, one a time and one an index), R205 (fold-invariants are depth-blind), R220 (the two
+readers), R148 (budget boundary), R21 (empty bulk), R217 (cut-and-project declension), R63 (ER=EPR).
+**Two-row form; collect-by-* fence on §4; R214's two tests on every stitch. Counting law; BIT-GAIN 0.***
+
+### R231.0 The adjudication
+
+```text
+   ITEM a   ABSOLUTE SIMULTANEITY IS A STITCH OF R157 AND R169, AND R214's RESTATEMENT TEST SAYS SO.
+   [NAME]   The layer index is a GLOBAL time slice -- every point at depth k is "now" simultaneously
+   [MAND]   (R157: layers = time) -- so the crystal has a PREFERRED FOLIATION and ABSOLUTE simultaneity,
+            exactly what relativity of simultaneity forbids.  BUT THIS IS R169 IN SYNCHRONIZATION
+            COSTUME: R169 banked "THE CRYSTAL'S FREEZE IS FRAME-ABSOLUTE: everyone loses the same layer
+            at the same step, and the loss is a FACT ABOUT THE OBJECT rather than a disagreement between
+            observers".  Frame-absoluteness of the layer IS absolute simultaneity of the layer.  BANKS
+            AS A NAMING, flagged as the R157+R169 stitch, adding no new content -- restatement test: it
+            restates; scope test: it holds wherever the layer foliation is global, i.e. 2-power n
+   ITEM b   THE COHERENCE MEASURABLE C(k) LANDS ON THE THIRD PRE-REGISTERED BRANCH -- DOES-NOT-DECAY --
+   [MEAS]   AND THE INVARIANCE IS THE RESULT.  Definition stated before the number: uniform ensemble on
+   [EXACT]  t-subsets of Z/n; at level k split fold^k(c) into its two antipodal halves and set C(k) =
+            I(L_k ; R_k) = H(L_k) + H(R_k) - H(L_k, R_k).  MEASURED EXACTLY: C(k) is CONSTANT across
+            every level at 2-power n -- 1.6419 at (8,4) for k = 0,1,2; 2.0932 at (16,8) for k = 0..3;
+            2.0462 at (16,6); per-step drop identically 0.  At the non-2-power (12,6) it is constant
+            1.9016 then drops only at the tower HALT (Z/3 has no half-shift), which is the R157 endpoint
+            scope condition, not a decay.  THE FOLD DOES NOT DESYNCHRONIZE THE TWO HALVES
+   ITEM b2  AND THE MEASUREMENT SEPARATES TWO COHERENCES THE BRIEF CONFLATED, WHICH IS WHY R142 IS NOT
+   [CORR]   CONTRADICTED.  R142's decoherence channel erases the WITHIN-antipodal-pair information -- for
+   [MEAS]   a broken pair {x, x+n/2}, which member holds the 1 -- priced at B bits per fold and moved
+            "wholly into the erased register" (R140/R144's 2^{-B}).  C(k) is the BETWEEN-halves mutual
+            information, a different decomposition, and it is CONSERVED.  So "synchronization = coherence
+            = the thing the fold destroys" is HALF right: the fold destroys within-pair coherence (B)
+            and conserves between-halves coherence (C).  The brief's single word "coherence" was two
+            objects
+   ITEM b3  AND C(k) JOINS R205's FOLD-INVARIANT CLASS, HENCE IS DEPTH-BLIND BY THE SAME THEOREM.  A
+   [THM]    fold-invariant quantity has I(quantity ; k) = 0 (R205), so C(k) -- like the rate meter --
+            CANNOT READ DEPTH.  The synchronization facet therefore does NOT give rendering its first
+            internal handle on the map: the one in-model coherence quantity is invariant, so it is one
+            more depth-blind ratio, not a clock.  The brief's hope (§3, "rendering gains its first
+            internal handle") is answered NO by its own measurable
+   ITEM c   THE TWO-OBSERVERS-SYNCHRONIZE-AT-d=√n CANDIDATE IS CORRECTED: THERE ARE NOT TWO CLOCKS.
+   [CORR]   R181 banked the two motions with a MANDATORY naming discipline -- computation runs along the
+   [MAND]   ANGULAR direction as THE MACHINE INDEX, "AN INDEX, NOT A TIME; the model's time remains fold
+            depth", while certification runs radially (the fold, which IS time).  SO THE SYNDROME READER
+            AND THE QUERIER DO NOT HAVE TWO CLOCKS TO SYNCHRONIZE: one axis is a time and the other is an
+            index.  The d = √n self-dual comb is where the two observer BUDGETS agree (R219/comb suite),
+            which is BUDGET-AGREEMENT, not clock-synchronization.  The stitch survives only in the
+            corrected form: the two conjugate readers' BUDGETS are equal at the self-dual comb d = √n
+            (R220 + comb suite); the "synchronization of two clocks" framing FAILS R181's index/time
+            distinction and is dropped
+   ITEM d   ACROSS-THE-HORIZON SYNCHRONIZATION IS A RESTATEMENT OF R148 + R169 AND DOES NOT BANK AS NEW.
+   [NAME]   Two observers on opposite sides of a budget boundary "cannot synchronize" because the
+            boundary is where access is lost -- but that is exactly R148's budget boundary and R169's
+            frame-absolute loss, in synchronization language.  R214's restatement test fires: it adds no
+            content, so it is cited, not banked
+   ITEM e   BRANE / HYPERSPACE IS ABSENT-WITH-REASON, THE COLLECT-BY-* FENCE AT MAXIMUM.  R21's EMPTY
+   [NAME]   BULK -- "no local degrees of freedom, a framing anomaly instead of gravitons ... empty as
+   [MAND]   geometry" -- is the crystal's verdict on a bulk/brane split: THE CRYSTAL IS BOUNDARY-ONLY,
+            the surface is the whole object, and THERE IS NO HYPERSPACE FOR A BRANE TO SIT IN.  The
+            cut-and-project picture (R217) is the one place "hyperspace" had sourced content, and R217
+            DECLINED that rhyme on both R214 tests -- that declension governs here.  No brane vocabulary
+            is admitted; the ER=EPR verdict (R63) fences any wormhole-adjacent phrasing
+   FENCE   VERBATIM.  TWO-ROW FORM.  ROW ONE, IN-MODEL AND MEASURED: C(k) = I(two halves) is
+   [MAND]  fold-INVARIANT at 2-power n (constant at every level, four cells), dropping only at the
+           non-2-power tower halt.  ROW TWO, MAPPING-MISSING: "synchronization", "clock", "coherence",
+           "brane", "hyperspace" are analogy-side and no rendering map is supplied.  THE MEASURABLE'S
+           VERDICT IS DOES-NOT-DECAY and it REFUTES the desynchronization hypothesis; C(k) is a NEW
+           fold-invariant and, being invariant, is DEPTH-BLIND by R205 -- rendering gains NO internal
+           handle.  R142 IS NOT CONTRADICTED: it decoheres WITHIN pairs (B bits), while C is the
+           conserved BETWEEN-halves MI -- two coherences, named apart.  ABSOLUTE SIMULTANEITY IS THE
+           R157+R169 STITCH, not new.  THE TWO-CLOCKS SYNCHRONIZATION IS CORRECTED TO BUDGET-AGREEMENT
+           (R181: the machine index is not a time).  ACROSS-HORIZON SYNC IS R148+R169 RESTATED.
+           BRANE/HYPERSPACE IS ABSENT-WITH-REASON (R21 empty bulk; R217 declension; R63 fences
+           wormholes); no brane vocabulary admitted.  A0 untouched.  THE COUNTING LAW: a conserved
+           spatial MI and four interpretive placements supply no constraint, bound or computation on
+           harith -- every phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's,
+           un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's one prize-adjacent measurable — a coherence curve
+`C(k) = I(left half ; right half)` under successive folds — **lands on its negative branch, and that is
+the product**: `C(k)` is a **fold-invariant**, constant at every level for 2-power `n` (measured exactly
+at four cells, dropping only at the non-2-power tower halt), so the fold **does not desynchronize** the
+two spatial halves and the brief's "desynchronization = decoherence" hypothesis is refuted for the MI
+reading. The measurement **separates two coherences the brief wrote as one**: R142's decoherence channel
+erases the *within*-antipodal-pair information (`B` bits, moved into the erased register), while the
+*between*-halves mutual information is **conserved** — so R142 is not contradicted, and "the thing the
+fold destroys" is `B`, not `C`; moreover, being fold-invariant, `C(k)` joins R205's class and is
+therefore **depth-blind**, which answers *no* to the brief's hope that synchronization would hand
+rendering its first internal handle on the map. The four interpretive facets resolve to citations: absolute
+simultaneity is the **R157+R169 stitch** in synchronization costume, the "two observers synchronize at
+`d = √n`" candidate is **corrected to budget-agreement** because R181 makes the machine index an index
+and not a time (there are not two clocks), across-horizon synchronization is R148+R169 restated, and
+brane/hyperspace is **absent-with-reason** via R21's empty bulk with the cut-and-project declension carried.
+
+---

@@ -1,0 +1,65 @@
+
+==============================================================================
+THE COHERENCE CURVE C(k) = I(left half ; right half) UNDER FOLDING
+==============================================================================
+
+  cell (n=8, t=4), 70 subsets, mean B (top fold) = 2.2857
+    k  domain  C(k)=I(L;R)   H(L)    H(R)    H(L,R)
+    0      8      1.6419    3.886   3.886   6.129
+    1      4      1.6419    2.743   2.743   3.844
+    2      2      1.6419    1.642   1.642   1.642
+    per-step DROP in C: [-0.0, 0.0]
+    ln2 = 1.0000 (i.e. 1.0 bit); mean B = 2.2857
+
+  cell (n=16, t=8), 12870 subsets, mean B (top fold) = 4.2667
+    k  domain  C(k)=I(L;R)   H(L)    H(R)    H(L,R)
+    0     16      2.0932    7.872   7.872  13.652
+    1      8      2.0932    5.739   5.739   9.385
+    2      4      2.0932    3.676   3.676   5.259
+    3      2      2.0932    2.093   2.093   2.093
+    per-step DROP in C: [0.0, -0.0, 0.0]
+    ln2 = 1.0000 (i.e. 1.0 bit); mean B = 4.2667
+
+  cell (n=16, t=6), 8008 subsets, mean B (top fold) = 4.0000
+    k  domain  C(k)=I(L;R)   H(L)    H(R)    H(L,R)
+    0     16      2.0462    7.507   7.507  12.967
+    1      8      2.0462    5.507   5.507   8.967
+    2      4      2.0462    3.567   3.567   5.088
+    3      2      2.0462    2.046   2.046   2.046
+    per-step DROP in C: [0.0, 0.0, -0.0]
+    ln2 = 1.0000 (i.e. 1.0 bit); mean B = 4.0000
+
+  cell (n=12, t=6), 924 subsets, mean B (top fold) = 3.2727
+    k  domain  C(k)=I(L;R)   H(L)    H(R)    H(L,R)
+    0     12      1.9016    5.877   5.877   9.852
+    1      6      1.9016    4.240   4.240   6.579
+    2      3      1.8140    1.814   3.418   3.418
+    per-step DROP in C: [-0.0, 0.0876]
+    ln2 = 1.0000 (i.e. 1.0 bit); mean B = 3.2727
+
+==============================================================================
+COMPARISON TO THE R157 LEDGER (is C(k) the ledger in disguise?)
+==============================================================================
+
+  cell (n=8,t=4):
+    C(k)            = [1.642, 1.642, 1.642]
+    LEDGER(k)       = [0.0, 1.881, 3.807, 6.129]
+    ledger incs     = [1.881, 1.926, 2.322]
+    C(k) drops      = [-0.0, 0.0]
+    -> C(k) is the MI between spatial halves; LEDGER(k) is the
+       whole-config erased information.  Compare shapes above.
+
+  cell (n=16,t=8):
+    C(k)            = [2.093, 2.093, 2.093, 2.093]
+    LEDGER(k)       = [0.0, 3.539, 7.242, 10.482, 13.652]
+    ledger incs     = [3.539, 3.703, 3.239, 3.17]
+    C(k) drops      = [0.0, -0.0, 0.0]
+    -> C(k) is the MI between spatial halves; LEDGER(k) is the
+       whole-config erased information.  Compare shapes above.
+
+==============================================================================
+VERDICT INPUTS: does C(k) decay, and does it match ln2 / B / ledger?
+==============================================================================
+  Read the tables: report whether C(k) is monotone, whether its
+  per-step drop is ln2 (1.0), the mean B, or the ledger increment,
+  and therefore whether it is a NEW object or DEFLATES.
