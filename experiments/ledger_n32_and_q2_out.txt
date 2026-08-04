@@ -1,0 +1,512 @@
+THE n=32 NORM LEDGER AT q=1, AND THE q=2 IDEAL LEDGER AT n=16.
+
+Two missions, both direct continuations of experiments/norm_repetition_16.py
+(the n=16, q=1 norm-ledger machinery: fixed orbit list of sporadic-difference
+witnesses delta(A,B) = sum_A zeta^x - sum_B zeta^x, exact norms, finite prime
+ledger, exact predictor N(p) = (1/deg) * sum |O| * J(O,p)) and of
+experiments/r247_norm_ledger_adjudication.py (which banked the bound
+log2 P_max <= (n/2) * log2(2t) and registered the q>1 ledger as OPEN).
+
+MISSION 1 -- the (n,t) = (32,4), q=1 ledger: the P_max growth curve's second
+point.  The machinery generalizes verbatim: witnesses live in Z[zeta_32] =
+Z[x]/(x^16+1) (degree phi(32) = 16), a q=1 collision at admissible p
+(p = 1 mod 32, fully split) is the vanishing of delta mod the census prime
+p_frak = (p, zeta - z), and N(p) = (1/16) * sum over sporadic delta-classes of
+(pair mass) * J(delta,p), J = #{j odd: delta(z^j) = 0 mod p}.
+
+  SCALE CHANGE FORCES A REPRESENTATION CHANGE, stated explicitly: at n=32,
+  t=4 there are C(32,4)*C(28,4) = 736,281,000 ordered disjoint pairs -- too
+  many to enumerate as pairs.  But the norm, the kill condition and the
+  predictor depend only on the FOLDED WITNESS w in Z^16 (delta's coordinate
+  vector on 1..zeta^15 with zeta^16 = -1), and folding collapses 736M pairs
+  onto 24,089,152 distinct sporadic w-values.  So this script's unit of
+  account is the w-CLASS with its PAIR MASS (number of ordered disjoint
+  pairs folding to it), and the orbit group is <delta -> zeta^a delta>
+  (order n = 32 signed negacyclic shifts; the pair-level translation x->x+a
+  and swap (A,B)->(B,A) both act through it).  Consequently m(l) below
+  counts w-ORBITS, not pair-orbits as at n=16 -- S(l) and V(l) (pair-mass
+  sums) are granularity-independent and are the cross-checked invariants.
+  delta = 0 exactly for the D=2 block-block pairs (proved by the folding
+  identity: w = 0 <=> both A and B are unions of antipodal cosets {i,i+16});
+  their count is asserted against the closed form C(16,2)*C(14,2) = 10,920.
+
+  EXACTNESS: w-enumeration is exact integer hashing (injective signed base-9
+  encoding); norms are computed as the conjugate product prod_{j odd}
+  delta(z^j) via 2-prime CRT (norm bound (2t)^16 = 2^48 < p1*p2 ~ 2^58),
+  validated against a THIRD independent prime for every w-class AND against
+  the exact fraction-free Bareiss negacyclic determinant on a deterministic
+  201-sample; factorizations are exact (deterministic Miller-Rabin +
+  Pollard-rho, every factor re-verified prime and re-multiplied).
+  GATE: the whole pipeline is first run at (16,4) and required to reproduce
+  the banked norm_repetition_16 cell exactly (sporadic mass 900,480,
+  283 distinct norms, per-prime S and V ledgers, P_max = 15,761, R246's
+  census values, and the exact predictor) before n=32 is trusted.
+
+  (32,6) IS NOT AFFORDABLE in this run and is skipped with its cost stated:
+  C(32,6)*C(26,6) = 208,632,483,360 ordered pairs (~283x the t=4 mass, and
+  the folded-witness space grows to the l1-ball of radius 12 in Z^16,
+  ~1.6e9 lattice points) -- hours, not minutes, at this machinery's rate.
+
+MISSION 2 -- the q=2 IDEAL ledger at (16, t=4 and t=6), R247's registered
+OPEN item ("the ledger as built does not exist at q > 1").  Repo convention
+followed (pte_pair_census / q2_third_type_test): the q=2 syndrome is rows
+(1,2), i.e. the two power sums p_r(A) - p_r(B) for r = 1, 2, and the
+crystal/block window is D = d0(2) = 4 (block config = union of full
+mu_4-cosets; at t=4 the 12 ordered disjoint block-block pairs are dropped as
+structural, at t=6 there are none since 4 does not divide 6).  A sporadic
+pair is killed at p iff BOTH syndrome elements
+    s_1(delta) = sum_A zeta^x   - sum_B zeta^x    in Z[zeta_16]
+    s_2(delta) = sum_A zeta^2x  - sum_B zeta^2x   in Z[zeta_16]
+lie in the census prime P = (p, zeta - z), i.e. iff P contains the IDEAL
+I(delta) = (s_1, s_2).  The candidate fixed ledger: the absolute ideal norm
+N(I) = [Z[zeta_16] : I], computed EXACTLY as the index of the Z-lattice
+spanned by {s_1 zeta^i, s_2 zeta^i : i = 0..7} in Z[zeta_16] = Z^8 --
+integer row-echelon (HNF) via unimodular row operations, index = product of
+pivots (equal to the product of Smith elementary divisors); rank < 8 would
+mean I = 0 (recorded, not assumed away).  Validations: N(I) must divide
+|Norm(s_1)| and |Norm(s_2)| (Bareiss) whenever nonzero, with equality
+asserted when the other generator vanishes (principal case).
+  THE SPLITTING LOGIC, stated then MEASURED: for split p (unramified,
+  p = 1 mod 16), p | N(I)  <=>  some prime above p contains I  <=>
+  J_2(delta,p) := #{j odd : s_1(z^j) = s_2(z^j) = 0 mod p} >= 1.  The census
+  sees ONE of the 8 primes above p, so by Galois stability of the pair list
+  the exact predictor is the J-correction analogue
+        N(p) = (1/8) * sum_O |O| * J_2(O,p),
+  and the ledger-only predictors are N_val = (1/8) sum |O| v_p(N(I)) and
+  N_supp = (1/8) sum_{p | N(I)} |O|.  Both directions of the support
+  equivalence (p | N(I) with J_2 = 0, and J_2 >= 1 without p | N(I)) are
+  counted per prime rather than assumed.  GATE: the q=2 census must
+  reproduce the banked (16,4,q=2,p=97) sporadic count 112 (block 12) from
+  experiments/results_q2_third_type_test.json.
+
+Exact integer arithmetic throughout (numpy int64 stages carry explicit
+overflow-margin comments and independent-prime validation); no randomness.
+
+==============================================================================
+0. GATE -- the w-class pipeline at (16,4) vs the banked norm_repetition_16 cell
+==============================================================================
+  (16,4): ordered pairs 900,900; block-block (w=0) 420 = C(8,2)*C(6,2) [asserted]; sporadic pair mass 900,480
+  distinct sporadic w-classes 73,504; w-orbits 4,594 (group = signed negacyclic shifts, order 16); orbit sizes {16: 4594}
+  distinct |Norm| values 283; max 50,176; CRT primes (1073741857, 134218081, 536871233), Bareiss spot-checks 201
+  vs Cell(4) [norm_repetition_16]: pair mass 900,480 MATCH; 283-value norm set MATCH; S(l) and V(l) MATCH for all 109 ledger primes; P_max = 15761 MATCH  ==> GATE PASSED
+  (m(l) granularity differs by construction -- w-orbits here vs
+   ordered-pair orbits there -- so m is not compared; S, V are.)
+  census gate p=  17: N=53040 (R246: 53040) MATCH
+  census gate p=  97: N=8912 (R246: 8912) MATCH
+  census gate p= 449: N=1472 (R246: 1472) MATCH
+  predictor gate p=    97: census  8,912  N_J  8,912  MATCH
+  predictor gate p= 15761: census     32  N_J     32  MATCH
+  predictor gate p= 15809: census      0  N_J      0  MATCH   (first admissible past P_max: must be 0)
+  gate complete [t=2s]
+
+==============================================================================
+1. MISSION 1 -- THE (n,t) = (32,4), q=1 LEDGER
+==============================================================================
+  ordered disjoint pairs C(32,4)*C(28,4) = 736,281,000
+  block-block (delta = 0, dropped) = C(16,2)*C(14,2) = 10,920 [asserted against the w=0 hash mass]
+  sporadic pair mass 736,270,080
+  distinct sporadic w-classes 24,089,152  [enum 55s]
+  exact norms: CRT primes (1073741857, 134218081, 536871233); third-prime check passed on all 24,089,152; Bareiss 16x16 spot-check passed on 201 deterministic samples  [64s]
+  w-orbits 752,786 (group order 32); orbit size histogram {32: 752786}  [16s]
+  distinct |Norm| values 27,736 (the 752,786-orbit norm list collapses this far); max |Norm| = 2,517,630,976 = 2^31.23
+    max-norm factorization: 2^20 * 7^4
+    vs the archimedean bound (2t)^(n/2) = 8^16 = 2^48: the largest norm is 16.8 bits below it
+  [ledger build 2s]  [t=139s]
+
+==============================================================================
+2. THE (32,4) LEDGER -- prime factors, multiplicities, P_max
+==============================================================================
+  distinct primes in the ledger: 13,465
+  admissible (l = 1 mod 32):     13,365
+  non-admissible:                100 (classes mod 32: {2: 1, 3: 1, 5: 1, 7: 2, 15: 29, 17: 51, 23: 1, 31: 14})
+  m(l) histogram over admissible l (m = # w-orbits l divides):
+    {16: 9675, 32: 1675, 48: 660, 64: 300, 80: 212, 96: 128, 112: 104, 128: 63, 144: 58, 160: 34, 176: 38, 192: 37, 208: 27, 224: 25, 240: 21, 256: 14, 272: 10, 288: 11, 304: 10, 320: 17, 336: 8, 352: 6, 368: 10, 384: 9, 400: 8, 416: 13, 432: 8, 448: 7, 464: 4, 480: 7, 496: 3, 512: 1, 528: 9, 544: 1, 560: 5, 576: 1, 592: 6, 608: 3, 624: 5, 640: 1, 672: 3, 688: 2, 704: 3, 720: 2, 736: 2, 752: 2, 768: 3, 784: 7, 800: 1, 816: 1, 832: 2, 848: 4, 864: 1, 880: 4, 896: 1, 920: 1, 928: 1, 944: 2, 976: 2, 992: 1, 1024: 1, 1064: 1, 1072: 3, 1088: 1, 1104: 2, 1112: 1, 1120: 1, 1152: 1, 1184: 2, 1200: 1, 1248: 1, 1280: 1, 1288: 1, 1328: 1, 1360: 1, 1368: 1, 1376: 1, 1408: 2, 1440: 2, 1448: 1, 1456: 1, 1488: 1, 1504: 1, 1536: 1, 1552: 1, 1568: 1, 1624: 1, 1688: 1, 1712: 2, 1832: 1, 1880: 1, 1904: 1, 1960: 1, 1984: 1, 2048: 1, 2080: 1, 2088: 1, 2104: 1, 2192: 1, 2240: 1, 2464: 1, 2568: 1, 2656: 2, 2680: 1, 2832: 1, 2912: 1, 3328: 1, 3496: 1, 3608: 2, 3632: 1, 3744: 1, 3824: 1, 4320: 1, 4480: 1, 4488: 1, 4848: 1, 5208: 1, 5864: 1, 5880: 1, 5960: 1, 6088: 1, 6752: 1, 7432: 1, 8480: 1, 9688: 1, 10088: 1, 10720: 1, 12648: 1, 15184: 1, 17944: 1, 18528: 1, 20696: 1, 26408: 1, 33608: 1, 45000: 1, 59656: 1, 114548: 1}
+
+  P_max(32,4) = 473,384,129 = 2^28.82
+    banked upper bound: log2 P_max <= (n/2)*log2(2t) = 48 bits
+    observed: 28.82 bits  (slack 19.18 bits)
+    n=16 comparison points (norm_repetition_16): P_max = 15,761 = 2^13.94 at (16,4) vs bound 24 bits (slack 10.06)
+    ==> the P_max growth curve now has two q=1, t=4 points: (n=16, 13.94 bits/24) and (n=32, 28.82 bits/48)
+    P_max divides 1 distinct norm value(s): 946,768,258 = 2 * 473384129
+    m(P_max) = 16 w-orbits, S = 1,024 pairs
+
+  the 13k-row admissible table is summarized, not dumped: the 40
+  smallest and 20 largest admissible ledger primes, with m(l) =
+  # w-orbits divided, S(l) = pair mass, V(l) = valuation mass:
+             l     m(l)       S=mass            V
+            97  114,548  112,241,408  122,367,488
+           193   59,656   58,575,360   61,177,856
+           257   45,000   44,145,152   46,195,200
+           353   33,608   32,184,832   33,304,064
+           449   26,408   25,655,808   26,120,704
+           577   20,696   19,630,080   20,250,112
+           641   18,528   18,025,984   18,187,776
+           673   17,944   17,209,856   17,397,760
+           769   15,184   14,984,704   15,161,344
+           929   12,648   12,370,944   12,479,488
+         1,153   10,720   10,063,872   10,114,560
+         1,217   10,088    9,661,952    9,721,856
+         1,249    9,688    9,201,664    9,243,136
+         1,409    8,480    8,130,560    8,196,608
+         1,601    7,432    7,268,864    7,279,616
+         1,697    6,752    6,793,216    6,800,384
+         1,889    6,088    6,024,704    6,076,416
+         2,017    5,960    5,694,976    5,698,560
+         2,081    5,864    5,493,248    5,505,024
+         2,113    5,880    5,417,984    5,430,784
+         2,273    5,208    5,086,720    5,097,984
+         2,593    4,488    4,354,560    4,362,752
+         2,657    4,848    4,409,344    4,411,392
+         2,689    4,320    4,224,512    4,237,824
+         2,753    4,480    4,132,864    4,132,864
+         3,041    3,824    3,705,856    3,708,928
+         3,137    3,608    4,146,176    4,149,760
+         3,169    3,632    3,543,040    3,553,280
+         3,329    3,744    3,427,328    3,427,328
+         3,361    3,608    3,353,088    3,364,864
+         3,457    3,328    3,784,192    3,787,264
+         3,617    3,496    3,167,744    3,172,352
+         4,001    2,656    3,051,008    3,062,272
+         4,129    2,656    3,165,696    3,168,768
+         4,289    2,832    2,614,272    2,614,272
+         4,481    2,912    2,586,624    2,588,672
+         4,513    2,680    2,424,320    2,424,832
+         4,673    2,568    2,351,616    2,353,152
+         4,801    2,464    2,328,576    2,339,840
+         4,993    2,088    2,538,496    2,542,080
+  ...
+   233,689,697       16        1,024        1,024
+   236,062,721       16        1,024        1,024
+   237,778,817       16        1,024        1,024
+   240,867,073       16        1,024        1,024
+   245,038,049       16        1,024        1,024
+   249,867,809       16        1,024        1,024
+   253,782,241       16        1,024        1,024
+   254,449,313       16        1,024        1,024
+   261,759,521       16        1,024        1,024
+   270,696,961       16        1,024        1,024
+   277,723,553       16        1,024        1,024
+   280,298,593       16        1,024        1,024
+   298,304,417       16        1,024        1,024
+   322,385,377       16        1,024        1,024
+   324,825,217       16        1,024        1,024
+   365,970,881       16        1,024        1,024
+   432,184,769       16        1,024        1,024
+   433,455,521       16        1,024        1,024
+   434,191,649       16        1,024        1,024
+   473,384,129       16        1,024        1,024
+
+  non-admissible ledger primes (all of them -- these divide norms
+  but cannot be census primes; the census-relevant ledger is the
+  admissible part):
+             l  l%32     m(l)       S=mass            V
+             2     2  752,786  736,270,080 1,474,739,456
+             3     3      390      359,424    2,875,392
+             5     5       28       21,504      172,032
+             7     7    1,234    1,434,496    5,763,584
+            17    17   19,852   19,512,320   40,421,888
+            23    23       28       25,856      103,424
+            31    31    6,036    6,074,112   12,232,704
+            47    15    2,848    3,064,320    6,157,824
+            71     7        4          768        3,072
+            79    15      992    1,001,728    2,003,456
+           113    17      568      466,944      935,936
+           127    31      344      387,584      775,168
+           191    31      152      167,936      335,872
+           223    31      136       83,456      166,912
+           239    15      144      151,552      303,104
+           241    17      152      144,384      288,768
+           271    15       96      151,552      303,104
+           337    17      176      137,216      274,432
+           367    15       48      104,448      208,896
+           383    31       64       18,432       36,864
+           401    17       96       80,896      161,792
+           431    15       24       45,568       91,136
+           433    17       80       67,072      134,144
+           463    15       56       64,512      129,024
+           479    31       24       24,576       49,152
+           593    17       80       39,424       78,848
+           719    15       16       23,040       46,080
+           751    15       16       10,240       20,480
+           863    31       32        9,728       19,456
+           881    17       40       20,480       40,960
+  ... (70 more)
+
+  (32,6) NOT RUN -- cost statement: C(32,6)*C(26,6) = 208,632,584,160 ordered pairs
+  (~283x the t=4 mass; folded-witness space is the l1-ball of
+  radius 12 in Z^16) -- hours at this rate, outside this run's
+  ~25-minute budget.  Skipped, not attempted-and-truncated.
+
+==============================================================================
+3. MISSION 1 VALIDATION -- predictor vs direct census at (32,4)
+==============================================================================
+  8 admissible primes: 5 spanning the ledger (quartiles incl. P_max), the smallest admissible NON-ledger prime 265,249,
+  and the first two admissible primes past P_max (473,384,641, 473,384,801) where N must be 0.
+  E = sporadic mass / p;  N_J = (1/16) sum mass*J  [exact predictor];  N_val, N_supp ledger-only.
+
+             p           E   N_census        N_J      N_val     N_supp    m(p)        J-hist(w)  match
+            97   7590413.2  7,574,752  7,574,752  7,647,968  7,015,088 114,548 {1: 3396096, 2: 257280, 3: 11264, 4: 896}      J   [3s]
+       265,249      2775.8          0          0          0          0       0               {}    ALL   [0s]
+       711,041      1035.5        640        640        640        640      16         {1: 512}    ALL   [0s]
+     2,276,513       323.4        640        640        640        640      16         {1: 512}    ALL   [0s]
+     7,378,849        99.8        192        192        192        192      16         {1: 512}    ALL   [0s]
+   473,384,129         1.6         64         64         64         64      16         {1: 512}    ALL   [0s]
+   473,384,641         1.6          0          0          0          0       0               {}    ALL   [0s]
+   473,384,801         1.6          0          0          0          0       0               {}    ALL   [0s]
+
+  EXACT-PREDICTOR (N_J) MISMATCHES: 0 of 8 -- NONE, predictor exact at every tested prime
+  ('match': J = the exact Galois-averaged predictor; val adds
+   no-valuation>=2; ALL adds N_supp -- i.e. every J = 1 and v = 1.)
+  J-histograms: the generic killed w has J = 1, exactly as at n=16 -- one of the 16 primes above p divides delta, not all.
+  [t=144s]
+
+==============================================================================
+4. MISSION 2 -- THE q=2 IDEAL LEDGER AT n=16: construction
+==============================================================================
+  Syndrome convention (stated per the brief): rows (1,2) -- the
+  power sums r = 1..q of pte_pair_census.census_with_witnesses;
+  s_1 = delta-hat at zeta, s_2 = delta-hat at zeta^2, both taken
+  in Z[zeta_16].  Crystal window D = d0(2) = 4 (q2_third_type_
+  test convention): D=4 block-block pairs are structural
+  (s_1 = s_2 = 0 identically) and are dropped; NOTE the q=1
+  structural class (D=2 block-block) is NOT structural at q=2 --
+  s_1 = 0 identically but s_2 != 0, so those pairs are sporadic
+  here and carry principal ideals I = (s_2).
+
+  (16,4,q=2): ordered pairs 900,900; D=4 block-block dropped 12; sporadic pairs 900,888
+    orbits 28,202; sizes {8: 3, 16: 94, 32: 28105}; sum 900,888 (= sporadic pairs: True)
+    s_1 = 0 orbits (q=1-structural, principal I=(s_2)): 27;  s_2 = 0 orbits (principal I=(s_1)): 274
+    RANK-DEFICIENT (I = 0) ORBITS: 0 -- every sporadic ideal is FULL RANK, N(I) is a nonzero integer
+    divisibility checks N(I) | |Norm(s_i)| passed: 56,103 (incl. principal-case equality)
+    N(I): min 2, max 1,048,576, distinct values 49    [6s]
+
+  (16,6,q=2): ordered pairs 1,681,680; D=4 block-block dropped 0; sporadic pairs 1,681,680
+    orbits 52,628; sizes {8: 4, 16: 145, 32: 52479}; sum 1,681,680 (= sporadic pairs: True)
+    s_1 = 0 orbits (q=1-structural, principal I=(s_2)): 37;  s_2 = 0 orbits (principal I=(s_1)): 277
+    RANK-DEFICIENT (I = 0) ORBITS: 0 -- every sporadic ideal is FULL RANK, N(I) is a nonzero integer
+    divisibility checks N(I) | |Norm(s_i)| passed: 104,942 (incl. principal-case equality)
+    N(I): min 2, max 5,308,416, distinct values 60    [11s]
+
+==============================================================================
+5. THE q=2 IDEAL LEDGER -- existence verdict, tables, P_max
+==============================================================================
+  VERDICT ON EXISTENCE: at both cells every sporadic orbit's
+  syndrome ideal I(delta) = (s_1, s_2) is full-rank with a
+  nonzero integer norm N(I) = [Z[zeta_16] : I].  The q=2 ledger
+  EXISTS IN USABLE FORM: a fixed finite list of nonzero
+  integers, one per orbit, p-independent.
+
+  (16,4,q=2) -- 49 distinct N(I) values over 28,202 orbits:
+        N(I)  #orbits    pairs   factorization
+           2    13560   433920   2
+           4     6796   217472   2^2
+           8     3272   104704   2^3
+          16     1804    57728   2^4
+          32      756    24192   2^5
+          34      336    10752   2 * 17
+          64      376    12032   2^6
+          68      160     5120   2^2 * 17
+          98       16      512   2 * 7^2
+         128      536    17152   2^7
+         136       88     2816   2^3 * 17
+         162       56     1792   2 * 3^4
+         194       16      512   2 * 97
+         196        8      256   2^2 * 7^2
+         226        8      256   2 * 113
+         272        8      256   2^4 * 17
+         324       24      768   2^2 * 3^4
+         512       60     1920   2^9
+         578        8      256   2 * 17^2
+       1,024       46     1344   2^10
+       1,088       16      512   2^6 * 17
+       1,156       12      384   2^2 * 17^2
+       1,296        8      256   2^4 * 3^4
+       1,568       16      512   2^5 * 7^2
+       2,048        8      128   2^11
+       2,176       24      768   2^7 * 17
+       2,592        8      256   2^5 * 3^4
+       3,616       16      512   2^5 * 113
+       4,096       11      288   2^12
+       6,208        8      256   2^6 * 97
+       7,232        8      256   2^6 * 113
+       8,192        4       64   2^13
+       8,224        8      256   2^5 * 257
+       8,704       24      384   2^9 * 17
+       9,248       20      640   2^5 * 17^2
+      11,296        8      256   2^5 * 353
+      12,352        8      256   2^6 * 193
+      16,384        8      128   2^14
+      17,408        8      128   2^10 * 17
+      18,464        8      256   2^5 * 577
+      18,496        4      128   2^6 * 17^2
+      34,816        8      128   2^11 * 17
+      49,664        8      128   2^9 * 97
+      50,176        4       64   2^10 * 7^2
+      82,944        4       64   2^10 * 3^4
+     262,144        2       16   2^18
+     295,936        4       64   2^10 * 17^2
+     331,776        2       32   2^12 * 3^4
+   1,048,576        1        8   2^20
+
+  (16,4,q=2) ledger: 10 distinct primes, 7 admissible (l = 1 mod 16):
+         l  l%16  adm    m(l)  S=sum|O|         V
+         2     2        28202    900888   1840256
+         3     3          102      3168     12672
+         7     7           44      1344      2688
+        17     1  yes     720     22336     23808
+        97     1  yes      32       896       896
+       113     1  yes      32      1024      1024
+       193     1  yes       8       256       256
+       257     1  yes       8       256       256
+       353     1  yes       8       256       256
+       577     1  yes       8       256       256
+  P_max(16,4,q=2) = 577
+
+  (16,6,q=2) -- 60 distinct N(I) values over 52,628 orbits:
+        N(I)  #orbits    pairs   factorization
+           2    24968   798976   2
+           4    12476   399232   2^2
+           8     7192   230144   2^3
+          16     2726    87232   2^4
+          32     1748    55936   2^5
+          34      768    24576   2 * 17
+          64      872    27904   2^6
+          68      400    12800   2^2 * 17
+          98       48     1536   2 * 7^2
+         136      176     5632   2^3 * 17
+         162       72     2304   2 * 3^4
+         196       12      384   2^2 * 7^2
+         272       40     1280   2^4 * 17
+         324       44     1408   2^2 * 3^4
+         392        8      256   2^3 * 7^2
+         512      384    12096   2^9
+         544        8      256   2^5 * 17
+         578       16      512   2 * 17^2
+         648       16      512   2^3 * 3^4
+       1,024      296     9376   2^10
+       1,088        8      256   2^6 * 17
+       1,156        4      128   2^2 * 17^2
+       1,296        6      192   2^4 * 3^4
+       1,568        8      256   2^5 * 7^2
+       2,048       32     1024   2^11
+       3,616        8      256   2^5 * 113
+       4,096       37     1056   2^12
+       7,232        8      256   2^6 * 113
+       8,192        8      256   2^13
+       8,224        8      256   2^5 * 257
+       9,248       28      896   2^5 * 17^2
+      16,384        4      128   2^14
+      16,448       16      512   2^6 * 257
+      17,408       16      256   2^10 * 17
+      18,496       12      384   2^6 * 17^2
+      25,088        8      128   2^9 * 7^2
+      28,192        8      256   2^5 * 881
+      30,752        4      128   2^5 * 31^2
+      41,472        8      128   2^9 * 3^4
+      52,768        8      256   2^5 * 17 * 97
+      57,856        8      128   2^9 * 113
+      65,536        5       64   2^16
+      68,128        8      256   2^5 * 2129
+      69,632        8      128   2^12 * 17
+      70,688        4      128   2^5 * 47^2
+      79,936        8      256   2^6 * 1249
+      82,944        4       64   2^10 * 3^4
+      99,328        8      128   2^10 * 97
+     129,568        8      256   2^5 * 4049
+     147,968       12      192   2^9 * 17^2
+     180,736        8      128   2^9 * 353
+     197,632        8      128   2^10 * 193
+     200,704        4       64   2^12 * 7^2
+     295,424        8      128   2^9 * 577
+     295,936        4       64   2^10 * 17^2
+     331,776        2       32   2^12 * 3^4
+     640,000        4       64   2^10 * 5^4
+   1,183,744        4       64   2^12 * 17^2
+   2,458,624        2       32   2^10 * 7^4
+   5,308,416        2       16   2^16 * 3^4
+
+  (16,6,q=2) ledger: 17 distinct primes, 11 admissible (l = 1 mod 16):
+         l  l%16  adm    m(l)  S=sum|O|         V
+         2     2        52628   1681680   3444608
+         3     3          154      4656     18624
+         5     5            4        64       256
+         7     7           90      2656      5376
+        17     1  yes    1512     47680     49920
+        31    15            4       128       256
+        47    15            4       128       256
+        97     1  yes      16       384       384
+       113     1  yes      24       640       640
+       193     1  yes       8       128       128
+       257     1  yes      24       768       768
+       353     1  yes       8       128       128
+       577     1  yes       8       128       128
+       881     1  yes       8       256       256
+      1249     1  yes       8       256       256
+      2129     1  yes       8       256       256
+      4049     1  yes       8       256       256
+  P_max(16,6,q=2) = 4049
+
+  AGAINST q=1 (norm_repetition_16): P_max(16,4) fell from 15,761
+  (q=1) to 577 (q=2), and P_max(16,6) from 104,593 to 4,049 --
+  the second syndrome row shrinks the ledger by construction
+  (N(I) divides gcd-type data of both generators' norms).
+  [t=161s]
+
+==============================================================================
+6. MISSION 2 VERIFICATION -- census vs ideal-ledger predictors
+==============================================================================
+  Predictors per admissible p (p = 1 mod 16, split):
+    N_J2   = (1/8) sum |O| J_2,  J_2 = #{j odd: s_1(z^j) = 
+             s_2(z^j) = 0 mod p}   [the J-correction analogue]
+    N_val  = (1/8) sum |O| v_p(N(I))     [ledger-only]
+    N_supp = (1/8) sum_{p | N(I)} |O|    [ledger-only support]
+  Split-support equivalence measured both ways per prime:
+    a = # orbits with p | N(I) but J_2 = 0   (necessity check)
+    b = # orbits with J_2 >= 1 but p ~| N(I) (sufficiency check)
+
+  (16,4,q=2): 10 admissible primes (7 from the ledger incl. P_max = 577, non-ledger 241, and 593, 641 past P_max):
+        p  E=mass/p^2  N_census      N_J2     N_val    N_supp   m(p)   a   b  v>J2       J2-hist  match
+       17    3117.260     2,976     2,976     2,976      2792    720   0   0     0 {1: 672, 2: 48}  J,val
+       97      95.747       112       112       112       112     32   0   0     0       {1: 32}    ALL
+      113      70.553       128       128       128       128     32   0   0     0       {1: 32}    ALL
+      193      24.186        32        32        32        32      8   0   0     0        {1: 8}    ALL
+      241      15.511         0         0         0         0      0   0   0     0            {}    ALL
+      257      13.640        32        32        32        32      8   0   0     0        {1: 8}    ALL
+      353       7.230        32        32        32        32      8   0   0     0        {1: 8}    ALL
+      577       2.706        32        32        32        32      8   0   0     0        {1: 8}    ALL
+      593       2.562         0         0         0         0      0   0   0     0            {}    ALL
+      641       2.193         0         0         0         0      0   0   0     0            {}    ALL
+
+  (16,6,q=2): 8 admissible primes (5 from the ledger incl. P_max = 4049, non-ledger 241, and 4129, 4177 past P_max):
+        p  E=mass/p^2  N_census      N_J2     N_val    N_supp   m(p)   a   b  v>J2       J2-hist  match
+       17    5818.962     6,240     6,240     6,240      5960   1512   0   0     0 {1: 1432, 2: 80}  J,val
+      113     131.700        80        80        80        80     24   0   0     0       {1: 24}    ALL
+      241      28.954         0         0         0         0      0   0   0     0            {}    ALL
+      353      13.496        16        16        16        16      8   0   0     0        {1: 8}    ALL
+     1249       1.078        32        32        32        32      8   0   0     0        {1: 8}    ALL
+     4049       0.103        32        32        32        32      8   0   0     0        {1: 8}    ALL
+     4129       0.099         0         0         0         0      0   0   0     0            {}    ALL
+     4177       0.096         0         0         0         0      0   0   0     0            {}    ALL
+
+  EXACT-PREDICTOR (N_J2) MISMATCHES: 0 -- NONE: N(p) = (1/8) sum |O| J_2 is exact at every tested prime
+  SPLIT-SUPPORT EQUIVALENCE: columns a and b -- p | N(I) <=> 
+  J_2 >= 1 held orbit-by-orbit at every tested prime iff both
+  are 0 everywhere above (measured, not assumed).
+  The ideal-norm support criterion is therefore necessary AND
+  sufficient for 'SOME prime above p kills delta'; what the
+  census sees is the 1/8-Galois average, exactly as at q=1 --
+  the J_2-histogram column shows the generic killed orbit has
+  J_2 = 1 (the deviations are where N_supp != N).
+
+==============================================================================
+7. SUMMARY
+==============================================================================
+  MISSION 1 (32,4,q=1): 24,089,152 sporadic w-classes (736,270,080 pairs) in 752,786 orbits;
+    27,736 distinct norms, max 2^31.23; ledger: 13,465 primes, 13,365 admissible;
+    P_max = 473,384,129 = 2^28.82 vs banked bound 48 bits (slack 19.18);
+    predictor N_J vs census (section 3): 0 mismatches across the 8 tested primes.
+  MISSION 2 (16,t,q=2): ideal ledger EXISTS (0 rank-deficient
+    orbits at t=4 and t=6); P_max(16,4,q=2) = 577, P_max(16,6,q=2) = 4049;
+    exact predictor N = (1/8) sum |O| J_2: 0 mismatches; support equivalence measured per prime above.
+
+TOTAL WALL-CLOCK: 161s
