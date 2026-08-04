@@ -42013,3 +42013,115 @@ conjecture's error is exactly the one R180 caught one round ago: **collecting by
 by the type**.
 
 ---
+
+## R209 (the Sporadic–Iwasawa cluster consolidated) — **the cluster's status is FOUR NULLS OF ONE SHAPE, and the counting law says count ONE**: the Λ-module null, R159's valuation null, the tomography SPREAD and — added here — L1's spanning result all say *there is no residual object*, and **nobody has proved they are independent**, so the corpus may not bank them as four confirmations; the eigenspace pre-registration is **negative with a mechanism** (the sporadic locus is a Γ-object, not a J-object, because the window is not closed under negation); the unit-part law stands as **two statements with a forced band**; H1/H4 are **derived**, H4 being a price list; and L1's spanning clause is **verified independently at four cells but proved only in its trivial third**, with the wall named exactly (2026-08-04)
+
+*Consolidates the cluster after the Λ-module instrument (`20cc734`), the unit-part instrument
+(`c694ccb`), R200's frame, R207 and R191. New work in `experiments/r209_consolidation.py`, transcript
+`experiments/r209_consolidation_out.txt`. **This is a STATUS ROW: it asserts nothing the cited rows do
+not already carry, except L1's independent verification and the four-nulls pricing. The counting law is
+the governing instrument throughout, because a tidy Sporadic–Iwasawa summary is exactly the shape that
+overstates.***
+
+### R209.0 The cluster, as it stands
+
+```text
+   ITEM 1  THE HEADLINE FINDING OF THE CONSOLIDATION IS A PRICING, NOT A RESULT: THE CLUSTER NOW HOLDS
+   [MAND]   FOUR NULLS OF ONE SHAPE, AND THE COUNTING LAW SAYS COUNT ONE.  (i) R159's VALUATION NULL;
+   [CORR]   (ii) the tomography SPREAD; (iii) the Λ-MODULE NULL just landed -- rank M_l = m_l - 1, Smith
+            divisors all 1 but for |C_l| - 1 copies of p, the μ-shaped quantity [2,1,0,0,0] being
+            WINDOW-SURVIVAL BOOKKEEPING with 2-part 0 at every level of every cell and the whole profile
+            INDEPENDENT OF t AND p; and (iv) L1's SPANNING RESULT, added here -- the sporadic
+            differences span the ENTIRE allowed space, so the sporadic restriction costs nothing.  ALL
+            FOUR SAY THE SAME THING: THERE IS NO RESIDUAL OBJECT TO CARRY STRUCTURE.  The builder names
+            the resemblance itself and is right to
+   ITEM 1b AND THAT IS EXACTLY WHERE THE COUNTING LAW BITES HARDEST, SO IT IS APPLIED AGAINST THE
+   [MAND]   CLUSTER'S OWN INTEREST.  FOUR NULLS OF ONE SHAPE ARE NOT FOUR CONFIRMATIONS UNLESS
+            INEQUIVALENCE IS PROVED, AND IT HAS NOT BEEN.  They may be ONE FACT IN FOUR COSTUMES -- each
+            is "the sporadic set carries no invariant its ambient class lacks", asked of a valuation, a
+            spread, a module and a span.  NO ROUND MAY CITE THE REPETITION AS ACCUMULATING EVIDENCE, and
+            the honest ledger entry is ONE null with four instances until an inequivalence argument
+            exists.  A programme that keeps finding the same null in new vocabulary is learning that the
+            vocabulary is interchangeable, not that the null is better supported
+   ITEM 2  THE EIGENSPACE PRE-REGISTRATION (R200) IS ANSWERED: NEGATIVE, WITH A MECHANISM, AT ITS
+   [THM]    PRECONDITION.  The sporadic locus is NOT conjugation-stable where it matters -- dim V =
+            dim JV = 13, V ∩ JV = 11, V + JV = 15 -- and the mechanism is exact: J sends row j to -j
+            while the window {1..q} IS NOT CLOSED UNDER NEGATION, so J-stability appears only after the
+            condition set collapses.  THE SPORADIC LOCUS IS A Γ-OBJECT, NOT A J-OBJECT.  The constructed
+            control confirms the mechanism rather than the conclusion: the SYMMETRIZED window {1,15} IS
+            J-stable at every level, with the ± split exactly as L4 predicts.  SO R200's PLUS/MINUS
+            FRAME DIES AT ITS PRECONDITION, WHICH IS A BETTER OUTCOME THAN A NUMERICAL MISS -- the
+            eigenspace decomposition was never available, rather than available and wrong
+   ITEM 3  R200's FRAME SCORED, WHICH IS WHAT A CONSOLIDATION OWES.  DESIGN ONE's tower-group step:
+   [MAND]   the corrected group ℤ/2 × ℤ₂ stands, and the Λ-module step commissioned on it RETURNS A
+            NULL -- so the design is not refuted, it is EXHAUSTED at this level: it asked for a module
+            and the module is trivial.  DESIGN TWO was already decided against at R200 on its own test.
+            THE EIGENSPACE TRACKING R200 REQUIRED ("conjugation eigenspaces tracked separately") WAS
+            RUN AND IS WHAT PRODUCED ITEM 2's mechanism -- the instruction earned its keep by killing
+            the frame cleanly instead of leaving it ambiguous.  NET: R200's prize-track designs are now
+            BOTH CLOSED at this level, one by test and one by nullity
+   ITEM 4  THE UNIT-PART LAW CARRIES IN ITS TWO-STATEMENT FORM AND NEVER OTHERWISE (R207).  (i)
+   [MAND]   SPORADIC NORMS ARE SMALLER than matched non-colliding ones -- median log2 Q 5.09 / 5.09 /
+            2.00 against 10.32 / 10.17 / 8.59.  (ii) AT MATCHED MAGNITUDE they are still far more often
+            pure powers of 2 -- 75%, 75%, 54% against 0.4%, 0.7%, 1.9% in band [8,12), Fisher p to
+            6.2e-08.  THE FORCED-BAND CAVEAT IS PART OF THE LAW: band [0,4) is Q < 17, where H4 FORCES
+            a pure power of 2, so its 100%-on-both-sides is the theorem being observed and carries ZERO
+            information; the unconditional Fisher figures may never travel alone
+   ITEM 5  H1 AND H4 ARE DERIVED, NOT MEASURED (R207).  H1: balance gives (x-1) | δ and Φ_{2^v}(1) = 2,
+   [THM]    so N_0 = 2N(B) -- AND ITS SCOPE FENCE TRAVELS: IT FORCES ONE FACTOR OF 2 AND EXPLAINS
+   [MAND]   NOTHING ELSE.  H4: ord_n(ℓ) | v_ℓ(N_0), and read correctly IT IS A PRICE LIST -- an odd
+            prime's minimum contribution is ℓ^{ord_n(ℓ)}, beginning 17, 49, 81 at n = 16, which is what
+            forces the low band and explains why every observed miss carries 17 or 3^4
+   ITEM 6  L1's SPANNING CLAUSE: VERIFIED INDEPENDENTLY HERE, AND PROVED ONLY IN ITS TRIVIAL THIRD.
+   [MEAS]   Re-measured off the builder's cells with my own rank computation: rank(sporadic) = 13 =
+   [PREC]   dim W = m - |C_l| at (16,6,2,97), (16,8,2,97), (16,6,2,17) and the symmetrized-window cell
+            -- L1 HOLDS AT ALL FOUR, independently of the instrument.  THE CLAIM DECOMPOSES IN THREE:
+            (i) dim W = m - |C| is TRIVIAL, the kernel of |C| independent conditions, independent by the
+            Vandermonde minor that is the band's banked MDS property -- PROVED; (ii) THE ±1 VECTORS IN
+            W SPAN W -- NOT PROVED; (iii) THE SPORADIC ONES ALONE SPAN W -- NOT PROVED, and strictly
+            stronger than (ii)
+   ITEM 6b AND THE WALL IS NAMED EXACTLY, WHICH IS THE ROUND'S CONTRIBUTION TO IT.  Step (ii) has a
+   [MAND]   classical neighbour that DOES NOT CLOSE IT: W is a GRS code, hence MDS, and the
+            minimum-weight codewords of an MDS code SPAN it -- but those codewords have ARBITRARY
+            nonzero entries in F_p while ours are confined to {-1,0,+1}.  THE THEOREM SUPPLIES A
+            SPANNING SET WE ARE NOT ALLOWED TO USE.  SO THE WALL IS: DOES THE {-1,0,1} SUBLATTICE OF AN
+            MDS CODE ALREADY SPAN IT?  THAT IS A QUESTION ABOUT A CODE AND NOT ABOUT SPORADICITY, which
+            is itself informative -- it relocates the open problem out of the sporadic sector.  NOT
+            CROSSED
+   ITEM 7  THE INCREMENT LEMMA IS NOT LOCALIZED BY ANYTHING HERE, AND THAT IS RECORDED RATHER THAN
+   [MAND]   GLOSSED.  The Λ-step returns a trivial module, so it supplies no module-theoretic scope
+            condition; nothing in this round narrows the lemma's hypotheses.  ITS STATUS IS UNCHANGED
+   FENCE   VERBATIM.  THIS IS A STATUS ROW AND ASSERTS NOTHING ITS SOURCES DO NOT, except L1's
+   [MAND]   independent verification and the four-nulls pricing.  THE FOUR NULLS COUNT AS ONE until
+            inequivalence is PROVED; no round may cite the repetition as accumulating evidence.  THE
+            UNIT-PART LAW TRAVELS ONLY IN ITS TWO-STATEMENT FORM WITH THE FORCED-BAND CAVEAT ATTACHED.
+            H1 EXPLAINS ONLY THAT 2 | N_0.  THE Λ PROFILE IS WINDOW BOOKKEEPING AND IS NOT A PROPERTY
+            OF THE SPORADIC SET -- no round may read a μ or λ invariant into it, the 2-part being 0
+            everywhere.  "THE SPORADIC LOCUS IS A Γ-OBJECT, NOT A J-OBJECT" is the permitted form of
+            item 2.  L1 IS MEASURED, NOT PROVED, in its load-bearing steps (ii) and (iii).  ALL SOURCE
+            CAVEATS TRAVEL UNWEAKENED: the unit-part cells are NESTED and n = 32 is unattempted, p = 17
+            is the degenerate n = p-1 cell carrying most of the weight, ⟨2⟩ and the quadratic residues
+            are inseparable at every admissible prime; the Λ cells are n = 16 only; ascent is
+            UNANSWERED and 557 is a RATIO, never a law.  Dictionary throughout; A0 untouched.  THE
+            COUNTING LAW, LOUDEST HERE: a consolidation of nulls supplies no constraint, bound or
+            computation on harith, and every new phrasing in it is a LENS on family B
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The cluster's honest status is that it now contains **four nulls of
+one shape** — R159's valuation null, the tomography spread, the new Λ-module null, and L1's spanning
+result — every one of them saying *the sporadic set carries no invariant its ambient class lacks*, and
+the counting law's job is precisely to stop that repetition from reading as accumulation: **nobody has
+proved the four are independent**, so the ledger counts **one null with four instances** until someone
+does, and a programme that keeps finding the same null in new vocabulary is learning that its vocabulary
+is interchangeable. The eigenspace pre-registration dies **at its precondition rather than numerically**,
+which is the better failure: `J` sends row `j` to `−j`, the window is not closed under negation, so the
+decomposition was never available — *the sporadic locus is a Γ-object, not a J-object* — and the
+symmetrized-window control confirms the mechanism rather than the conclusion. What is genuinely load-
+bearing survives intact and small: the unit-part law in its **two-statement form with the forced band**,
+H1 and H4 as **theorems** with H1's one-factor scope fence and H4's price list, and L1 **verified
+independently at four cells** but proved only in its trivial third — with the remaining wall relocated,
+usefully, **out of the sporadic sector and into a question about codes**: does the `{−1,0,1}` sublattice
+of an MDS code already span it?
+
+---

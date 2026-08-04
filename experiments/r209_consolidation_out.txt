@@ -1,0 +1,49 @@
+==========================================================================
+L1's SPANNING CLAUSE -- ATTEMPTED, AND THE GAP LOCALIZED
+==========================================================================
+
+  THE CLAIM DECOMPOSES INTO THREE STEPS, OF VERY DIFFERENT DIFFICULTY:
+
+   (i)  dim W = m - |C| for W = {v : p_j(v) = 0, j in C}.  TRIVIAL -- W is
+        the kernel of |C| linear conditions, independent because the
+        Vandermonde minor on distinct powers of a primitive root is
+        invertible (this is the band's MDS property, already banked).
+
+   (ii) THE +-1 VECTORS IN W SPAN W.  This is the step with a classical
+        neighbour: W is a GRS code, hence MDS, and the minimum-weight
+        codewords of an MDS code SPAN it.  BUT THE NEIGHBOUR DOES NOT
+        CLOSE IT -- MDS minimum-weight codewords have ARBITRARY nonzero
+        entries in F_p, while ours are constrained to {-1,0,+1}.  The
+        classical theorem gives a spanning set we are not allowed to use.
+
+   (iii) THE SPORADIC ONES ALONE SPAN W.  Strictly stronger than (ii),
+        since it additionally DISCARDS every block-periodic vector.
+
+  MEASURING (ii) AND (iii) SEPARATELY LOCALIZES THE WALL.
+
+     cell (n,t,q,p)  |C|  dim W   rank(sporadic)  rank(all +-1)
+     ------------------------------------------------------------------
+     (16,6,2,97)          3    13      13              13
+     (16,8,2,97)          3    13      13              13
+     (16,6,2,17)          3    13      13              13
+     (16,6,2,97) win=(1, 15) 3    13      13              13
+
+  NOTE ON THE LAST COLUMN: the all-+-1 enumeration is capped at support
+  <= 10 for cost, so it is a LOWER BOUND on rank(all +-1) and a shortfall
+  there is a cap artefact, not a finding.  Only the sporadic column is
+  exhaustive.
+
+  READING.  Where rank(sporadic) = dim W, steps (ii) and
+  (iii) BOTH hold at that cell and the sporadic restriction costs nothing
+  -- which is itself a NULL, and of the same shape as the round's other
+  three: the sporadic set is not doing any work its ambient class does not
+  already do.
+
+  WHAT IS PROVED HERE: (i), completely.
+  WHAT IS NOT: (ii) and (iii) in general.  The obstruction is EXACT and
+  worth recording -- the MDS spanning theorem supplies a spanning set of
+  UNRESTRICTED-ENTRY codewords, and the whole question is whether the
+  {-1,0,1} sublattice already spans.  THAT IS THE WALL, and it is a
+  question about a CODE, not about sporadicity.  NAMING IT PRECISELY IS
+  THE ROUND'S CONTRIBUTION; CROSSING IT IS NOT ATTEMPTED.
+
