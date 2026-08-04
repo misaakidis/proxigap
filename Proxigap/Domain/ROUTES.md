@@ -40888,3 +40888,105 @@ a matched random domain, deficits to 41 SEM) is banked as a **direction and not 
 sweep's own "it is uncounted and I have not tried to explain it" adopted verbatim.
 
 ---
+
+## R199 (uncertainty, measurement, and what falling is) — **the saturation sentence carries a banked falsification**: `UNCERTAINTY.EQUALITY.THM` proves the Donoho–Stark bound in Lean *and* records that its equality case **falsifies R48's anchor** — the crystal is **not** the set of minimum-uncertainty states, the single **blocks** are — so "the crystal saturates" is a refuted sentence. The measurement problem **fails to arise rather than being solved**, because R198 measured leg one (a noncommutative algebra) absent at zero. And falling banks as **two rows that must not blur**: a theorem-grade structural row (universal infall, content-blind, exact in `v` steps) and an observational row where the rendering-map law forbids answering "does it agree?" at all — **the model's answer is its falsifiable shapes, and a shape is not an agreement** (2026-08-04)
+
+*Adjudicates `notes/uncertainty_measurement_falling.md`. Verification in
+`experiments/r199_uncertainty_falling.py`, transcript `experiments/r199_uncertainty_falling_out.txt`;
+**8 cites checked mechanically, ALL PRESENT**. **Fences verbatim: "the crystal saturates the uncertainty
+bound" is REFUTED and unsayable; the crystal does not solve the measurement problem, it fails to pose it;
+the powder fence travels (powder is not decoherence) and R198's classical-correlation fence travels with
+it; the rendering-map law is quoted verbatim where observations are touched; nothing feeds BIT-GAIN.***
+
+### R199.0 Verdicts
+
+```text
+   ITEM a  THE UNCERTAINTY STITCH BANKS, AND THE SATURATION SENTENCE CARRIES THE HALF A BRIEF IS
+   [STITCH] LIKELIEST TO DROP.  UNCERTAINTY.EQUALITY.THM banks the Donoho-Stark / Matolcsi-Szucs bound
+   [MAND]   machine-checked in Lean over ZMod N for any N != 0 -- for f != 0,
+            N <= |supp f| * |supp (dft f)|, "the finite abelian shadow of dx * dp >= hbar/2" -- with a
+            proof needing ONLY Fourier inversion and |psi a| = 1, not Parseval.  BUT THE SAME ROW
+            READS: "ITS EQUALITY CASE FALSIFIES R48's ANCHOR: THE CRYSTAL IS NOT THE SET OF
+            MINIMUM-UNCERTAINTY STATES -- THE SINGLE BLOCKS ARE, AND THE CRYSTAL IS THE SET OF THEIR
+            UNIONS."  SO "THE CRYSTAL SATURATES THE UNCERTAINTY BOUND" IS A REFUTED SENTENCE AND MAY
+            NOT BE WRITTEN.  What saturates is the SINGLE BLOCK; the crystal is the set of UNIONS of
+            saturating states, which is a different and weaker statement
+   ITEM a2 AND THE COMMUTATOR FORM IS ABSENT FOR A REASON MEASURED ONE ROUND AGO.  The
+   [PREC]   Robertson-Schroedinger form is a statement about a COMMUTATOR, [A,B] != 0.  R198 banked
+            that the crystal's observables are functions of the configuration, hence DIAGONAL, hence
+            COMMUTING -- maximum commutator measured at ZERO over all pairs and all basis states at
+            three cells.  SO THE COMMUTATOR FORM HAS NO REFERENT AND THE SUPPORT-SIZE FORM IS WHAT
+            SURVIVES, NEEDING NO COMMUTATOR.  TWO FORMS OF ONE CLASSICAL PRINCIPLE, ONE NATIVE AND ONE
+            ABSENT-WITH-REASON, AND THE REASON IS MEASURED RATHER THAN ARGUED
+   ITEM b  THE MEASUREMENT PROBLEM DISSOLVES AT ITS PRECONDITION, AND THE DISTINCTION IS THE ITEM.  The
+   [KILL]   problem needs three legs: (i) a NONCOMMUTATIVE observable algebra so measurements can
+   [MAND]   disturb one another; (ii) SUPERPOSITION with interference; (iii) a COLLAPSE rule or an
+            interpretation replacing one.  LEG (i) IS ABSENT BY MEASUREMENT, NOT BY ASSUMPTION -- it is
+            exactly R198's commutativity result.  A commutative algebra admits a joint distribution over
+            all observables at once, every observable has a definite value in every state, and there is
+            NOTHING FOR A MEASUREMENT TO SELECT.  SO THE CRYSTAL DOES NOT SOLVE THE MEASUREMENT PROBLEM
+            -- IT FAILS TO POSE IT, and no round may cite this as an interpretation of quantum
+            mechanics, because an object without leg (i) IS NOT A QUANTUM MECHANICS
+   ITEM b2 R142 IS THE DYNAMICAL HALF AND IS CITED WITH ITS OWN FENCE: the fold is a MEASURED ERASURE
+   [STITCH] CHANNEL with exact Landauer accounting, so what the model has where measurement would sit is
+            IRREVERSIBLE INFORMATION LOSS WITH A RECEIPT -- not a collapse and not a selection.  THE
+            POWDER FENCE TRAVELS (powder is not decoherence) AND SO DOES R198's: constraint correlations
+            are CLASSICAL and may never be called entanglement
+   ITEM c  WHAT FALLING IS -- ROW ONE, THE STRUCTURAL ROW, THEOREM-GRADE AND WITH ZERO NEW MECHANISM.
+   [STITCH] FALLING IS THE FOLD'S UNIVERSAL INFALL.  The fold is CONTENT-BLIND -- it acts on positions,
+            not on what occupies them -- so every configuration falls identically and reaches the
+            terminal object in EXACTLY v STEPS.  That is R193's equivalence-principle theorem and it is
+            EXACT rather than approximate, BECAUSE THERE IS NO COUPLING TO DIFFER BETWEEN TEST BODIES.
+            The generic-black-hole-interior reading and the conservation law as cosmology stitch to
+            R195 (the cones), R157 (ACCESSIBLE + LEDGER conserved) and R148 (the budget) AND ADD NO
+            MECHANISM: every component is banked and this row assembles them.  IT IS A STITCH AND ITS
+            STATUS IS THE STATUS OF ITS PARTS
+   ITEM c2 ROW TWO, THE OBSERVATIONAL ROW, AND THE RENDERING-MAP LAW GOVERNS IT.  The films' meter
+   [MAND]   reading is the quantitative face, and "does the model AGREE with what is observed?" is
+   [PREC]   exactly the question R188's law forbids answering without a map.  R165a banks that for the
+            spectral observables "THE MAPPING IS MISSING, the crystal's coarse modes being TREE/HAAR
+            SCALES on a 2-adic tower", and R188 generalized it: NO OBSERVED QUANTITY MAY BE ROUTED
+            UNTIL A RENDERING MAP EXISTS FOR WHAT IT IS A QUANTITY OF.  SO THE MODEL'S ANSWER TO "DOES
+            IT AGREE?" IS NEITHER YES NOR NO: THE MODEL OFFERS FALSIFIABLE SHAPES, AND A SHAPE IS NOT
+            AN AGREEMENT.  The shapes are real and banked elsewhere -- the ordering stake, the low-ell
+            STEP, w = -1, Omega_k = 0, the no-anomalous-dimension commitment -- and what is refused is
+            converting any of them into a claim of observational agreement while the map is missing.  A
+            ROW SAYING "THE MODEL AGREES" WOULD BE CLAIMING COMMENSURABILITY THAT DOES NOT EXIST
+   ITEM c3 AND THE TWO ROWS MUST NOT BLUR, WHICH IS WHY THEY ARE BANKED AS SEPARATE CLAIMS.  ROW ONE IS
+   [MAND]   A THEOREM ABOUT THE MODEL AND ITS TRUTH DOES NOT DEPEND ON ANY OBSERVATION.  ROW TWO IS A
+            STATEMENT ABOUT WHAT CANNOT YET BE COMPARED.  READING ROW ONE AS SUPPORT FOR ROW TWO WOULD
+            BE THE PRECISE ERROR THE RENDERING-MAP LAW EXISTS TO PREVENT -- a theorem about infall
+            inside the model is not evidence that anything outside the model falls that way
+   FENCE   VERBATIM.  "THE CRYSTAL SATURATES THE UNCERTAINTY BOUND" IS REFUTED AND UNSAYABLE: the
+   [MAND]   SINGLE BLOCKS saturate and the crystal is the set of their UNIONS, per the banked equality
+            case.  THE COMMUTATOR FORM IS ABSENT-WITH-REASON and the reason is R198's MEASURED
+            commutativity, not an assumption.  THE CRYSTAL DOES NOT SOLVE THE MEASUREMENT PROBLEM -- IT
+            FAILS TO POSE IT -- and this row may never be cited as an interpretation of quantum
+            mechanics.  THE POWDER FENCE TRAVELS: powder is not decoherence.  R198's FENCE TRAVELS:
+            constraint correlations are classical and are not entanglement.  THE RENDERING-MAP LAW IS
+            BINDING ON ROW TWO: no observational agreement may be claimed while the map is missing, and
+            the model's falsifiable shapes are shapes, not agreements.  THE TWO ROWS ARE DIFFERENT
+            EPISTEMIC OBJECTS AND MUST NOT BE CITED TOGETHER AS ONE RESULT.  R142's Landauer accounting
+            is cited, not re-derived.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a stitch
+            carrying its own falsification, a problem that fails to arise and two rows kept apart supply
+            no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The uncertainty stitch banks with the half a brief is likeliest to
+drop written into it: the Donoho–Stark bound is machine-checked in Lean, but the *same* banked row records
+that its equality case **falsifies R48's anchor** — the crystal is **not** the set of minimum-uncertainty
+states, the single blocks are, and the crystal is the set of their *unions* — so "the crystal saturates"
+is a refuted sentence, while the commutator form of the principle is absent for a reason R198 *measured*
+rather than argued. The measurement problem then **fails to arise rather than being solved**: it needs a
+noncommutative observable algebra as its first leg, and that leg is absent at zero, so every observable
+has a definite value in every state and there is nothing for a measurement to select — which is why this
+must never be cited as an *interpretation* of quantum mechanics, an object without leg one not being a
+quantum mechanics at all. And falling banks as **two rows that must not blur**: structurally, falling is
+the fold's universal infall — content-blind, identical for every configuration, terminating in exactly `v`
+steps, exact because there is no coupling to differ between test bodies — while observationally the
+rendering-map law forbids answering "does it agree?" at all, since **the model's answer is its falsifiable
+shapes and a shape is not an agreement**; reading the theorem as support for the comparison is precisely
+the error that law exists to prevent.
+
+---
