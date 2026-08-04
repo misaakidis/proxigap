@@ -1,0 +1,874 @@
+THE P_max(q) CURVE AT n=16 -- the ideal ledger at q = 1..8, t = 4 and 6.
+
+Direct continuation of experiments/ledger_n32_and_q2.py (Mission 2: the q=2
+ideal ledger at n=16 -- syndrome ideal I(delta) = (s_1, s_2) in Z[zeta_16],
+ideal norm N(I) = [Z[zeta_16] : I] via the Smith-normal-form lattice index in
+Z^8, P_max(16,4,q=2) = 577, P_max(16,6,q=2) = 4049, exact predictor
+N(p) = (1/8) sum |O| J_2 with 0 mismatches) and the execution of R249's
+PRE-REGISTERED DECISION RULE (r249_n32_q2_adjudication.py, section 3/5): fit
+the per-row shrinkage exponent b from the P_max(q) curve at n=16 -- if
+b >= 1.60 emerges the prize typing must be re-opened; if b ~ 1.00 holds
+through q=8 the verdict hardens; anything in between is reported as-is.
+
+THE CURVE: for q = 1..8 the syndrome ideal is I_q(delta) = (s_1, ..., s_q),
+    s_r(delta) = sum_A zeta^{rx} - sum_B zeta^{rx}   in Z[zeta_16].
+
+ROW CONVENTION, DECLARED: rows 1..q -- consecutive power-sum rows starting
+at row 1, exactly extending the q=2 mission's rows (1,2) (which are rows
+1..2 of pte_pair_census.census_with_witnesses).  The repo convention for
+WHICH rows enter at higher q is nowhere pinned beyond q=2, so rows 1..q is
+the declared convention here (per the brief).
+
+D-WINDOW / BLOCK-DROP CONVENTION, kept consistent with the q=2 mission:
+D = d0(q) = least power of 2 exceeding q (pte_pair_census.d0, mirrored from
+Domain/Basic.lean).  Pairs where BOTH sides are unions of full mu_D-cosets
+are structural (s_r = 0 identically for all r <= q < D, since D | r fails)
+and are dropped.  Concretely at n=16:
+    q = 1        : D = 2  -> t=4 drops C(8,2)C(6,2) = 420 pairs, t=6 drops
+                             C(8,3)C(5,3) = 560 pairs  (the q=1 convention
+                             of norm_repetition_16)
+    q = 2, 3     : D = 4  -> t=4 drops the 12 block-block pairs, t=6 none
+                             (4 does not divide 6)  (the q=2 convention)
+    q = 4..7     : D = 8  -> no D=8 block config fits t = 4 or 6: NOTHING
+                             is dropped; the formerly-structural D=4 pairs
+                             re-enter as sporadic (s_4 != 0 for them)
+    q = 8        : D = 16 -> nothing dropped
+Rank-deficient orbits (I = 0, i.e. every s_r identically zero yet not
+dropped as block-block) are RECORDED, not skipped: they would be killed at
+every prime and P_max would be undefined by non-vanishing rather than by
+ledger exhaustion.  (None occur: measured below.)
+
+MACHINERY: orbits of ordered disjoint pairs under <translation> x <swap>
+(order 32) are built ONCE per t with NO drops and per-orbit block flags;
+each orbit carries the folded coordinate vectors w_r in Z^8 of s_r for
+r = 1..8.  N(I_q) is computed INCREMENTALLY: the HNF basis (8x8, canonical,
+back-reduced) of I_{q-1}'s row lattice plus the 8 shift rows of w_q is
+re-echeloned (unimodular row ops only; index = product of pivots = product
+of the Smith elementary divisors).  Exactness safeguards:
+  - divisibility chain N(I_q) | N(I_{q-1}) asserted for every orbit, every q
+    (adding a generator can only shrink the index -- the direction R249
+    called a theorem; here it is also a per-orbit runtime check);
+  - from-scratch cross-check: on a deterministic orbit sample the one-shot
+    lattice index of ALL 8q shift rows must equal the incremental value;
+  - generator-norm divisibility N(I_q) | |Norm(s_r)| (Bareiss negacyclic
+    determinant) for every nonzero generator on the sample;
+  - q=1 GATE: the machinery must reproduce the banked q=1 ledger points
+    P_max(16,4) = 15,761 and P_max(16,6) = 104,593 and R246's census values;
+  - q=2 GATE: must reproduce P_max = 577 / 4049, the banked admissible
+    ledger sets, the 12 dropped block-block pairs at t=4, the banked census
+    N(97) = 112 at t=4, and the banked predictor values at p=17.
+
+VALIDATION per q: exact predictor N(p) = (1/8) sum_O |O| J_q(O,p), with
+J_q = #{j odd: s_r(z^j) = 0 mod p for all r = 1..q}, against the direct
+census (pairs with all q syndrome rows matching mod p, minus block-block
+per the same D-window) at ledger primes (incl. P_max), an admissible
+non-ledger prime below P_max when one exists, and the first two admissible
+primes past P_max forced to 0.  Full census validation at EVERY q (the
+census is cheap at n=16), exceeding the brief's q=3/q=4 minimum.
+
+THE FIT (R249's parameterization, matched so the numbers compose): the
+shrinkage function is f(q) = log2 P_max(q=1) - log2 P_max(q), modeled as
+f(q) = a * q^b (R249 section 3 calibrated the one measured drop f(2) = 4.73
+bits and derived that closing the prize gap needs b = 1.60 -- hence the
+pre-registered re-open threshold).  b is fitted by least squares on
+log2 f(q) vs log2 q over q = 2..8, per t and pooled.
+
+Exact integer arithmetic throughout; no randomness; deterministic.
+
+==============================================================================
+1. CONSTRUCTION -- orbit towers and incremental ideal norms
+==============================================================================
+
+  (16,4): ordered disjoint pairs 900,900 (= C(16,4)*C(12,4) asserted); orbits 28,204 (group order 32)  [2s]
+    block-pair orbits: D=2 29, D=4 2, D=8 0, D=16 0 (no D>=8 block fits t=4: asserted by the flags)
+    incremental N(I_q), q=1..8: divisibility chain N(I_q) | N(I_(q-1)) asserted 187,279 times [16s]
+    from-scratch lattice-index cross-checks (q in {1,3,5,8}, deterministic sample): 244 orbits; generator-norm divisibility N(I) | |Norm(s_r)| (Bareiss): 1008 checks  [0s]
+
+  (16,6): ordered disjoint pairs 1,681,680 (= C(16,6)*C(10,6) asserted); orbits 52,628 (group order 32)  [5s]
+    block-pair orbits: D=2 37, D=4 0, D=8 0, D=16 0 (no D>=8 block fits t=6: asserted by the flags)
+    incremental N(I_q), q=1..8: divisibility chain N(I_q) | N(I_(q-1)) asserted 353,408 times [31s]
+    from-scratch lattice-index cross-checks (q in {1,3,5,8}, deterministic sample): 244 orbits; generator-norm divisibility N(I) | |Norm(s_r)| (Bareiss): 1007 checks  [0s]
+  [t=54s]
+
+==============================================================================
+2. GATES -- q=1 and q=2 must reproduce the banked cells
+==============================================================================
+  (16,4) q=1: P_max = 15,761 (banked 15,761) MATCH; dropped D=2 block-block pairs 420 (closed form 420)
+  (16,4) q=2: P_max = 577 (banked 577) MATCH; dropped D=4 block-block pairs 12 (banked 12); admissible ledger MATCH (7 primes)
+  (16,6) q=1: P_max = 104,593 (banked 104,593) MATCH; dropped D=2 block-block pairs 560 (closed form 560)
+  (16,6) q=2: P_max = 4,049 (banked 4,049) MATCH; dropped D=4 block-block pairs 0 (banked 0); admissible ledger MATCH (11 primes)
+  census gate (16,4,q=1) p=  17: N=53040 (R246: 53040) MATCH
+  census gate (16,4,q=1) p=  97: N=8912 (R246: 8912) MATCH
+  census gate (16,4,q=1) p= 449: N=1472 (R246: 1472) MATCH
+  census gate (16,4,q=2) p= 97: N=112 (banked 112) MATCH
+  census gate (16,4,q=2) p= 17: N=2976 (banked 2976) MATCH
+  census gate (16,6,q=2) p= 17: N=6240 (banked 6240) MATCH
+  ALL GATES PASSED  [t=54s]
+
+==============================================================================
+3. THE LEDGER TOWER -- per-q tables at both t
+==============================================================================
+
+  ---- (16,4, q=1) rows 1..1, window D=d0(1)=2 ----
+    dropped block-block: 29 orbits / 420 pairs; sporadic 28,175 orbits / 900,480 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 283; ledger: 109 distinct primes, 101 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28175    900480   1835904
+           3     3          720     23040     92160
+           5     5           48      1536      6144
+           7     7         2192     70080    143488
+          17     1  yes   10980    350720    448128
+          23     7          212      6784     13568
+          31    15           68      2176      4352
+          47    15           28       896      1792
+          71     7           12       384       768
+          97     1  yes    2228     71168     71552
+         113     1  yes    1984     63488     64000
+         193     1  yes    1120     35840     35840
+         241     1  yes     912     29184     29184
+         257     1  yes     712     22784     22784
+         337     1  yes     544     17408     17408
+         353     1  yes     536     17152     17152
+         401     1  yes     496     15872     15872
+         433     1  yes     472     15104     15104
+         449     1  yes     368     11776     11776
+         577     1  yes     400     12800     12800
+         593     1  yes     360     11520     11520
+         641     1  yes     256      8192      8192
+         673     1  yes     288      9216      9216
+         769     1  yes     176      5632      5632
+         881     1  yes     128      4096      4096
+         929     1  yes     184      5888      5888
+         977     1  yes     208      6656      6656
+        1009     1  yes     192      6144      6144
+        1153     1  yes     144      4608      4608
+        1201     1  yes     152      4864      4864
+        1217     1  yes     152      4864      4864
+        1249     1  yes     120      3840      3840
+        1297     1  yes     120      3840      3840
+        1361     1  yes     120      3840      3840
+        1409     1  yes     120      3840      3840
+        1489     1  yes      96      3072      3072
+        1553     1  yes     136      4352      4352
+        1601     1  yes      88      2816      2816
+        1697     1  yes      48      1536      1536
+        1777     1  yes      40      1280      1280
+        1873     1  yes      72      2304      2304
+        1889     1  yes     112      3584      3584
+        2017     1  yes      56      1792      1792
+        2081     1  yes      80      2560      2560
+        2113     1  yes      88      2816      2816
+        2129     1  yes      32      1024      1024
+        2161     1  yes      48      1536      1536
+        2273     1  yes      48      1536      1536
+        2417     1  yes      48      1536      1536
+        2593     1  yes      80      2560      2560
+        2609     1  yes      48      1536      1536
+        2657     1  yes      32      1024      1024
+        2689     1  yes      40      1280      1280
+        2801     1  yes      48      1536      1536
+        2833     1  yes      40      1280      1280
+        2897     1  yes      24       768       768
+        3041     1  yes      48      1536      1536
+        3089     1  yes      40      1280      1280
+        3121     1  yes      80      2560      2560
+        3137     1  yes       8       256       256
+        3217     1  yes      32      1024      1024
+        3361     1  yes       8       256       256
+        3457     1  yes      24       768       768
+        3617     1  yes      24       768       768
+        3697     1  yes      24       768       768
+        3761     1  yes       8       256       256
+        3793     1  yes      24       768       768
+        4001     1  yes      32      1024      1024
+        4049     1  yes      32      1024      1024
+        4129     1  yes      24       768       768
+        4177     1  yes       8       256       256
+        4241     1  yes      24       768       768
+        4273     1  yes       8       256       256
+        4481     1  yes      16       512       512
+        4513     1  yes       8       256       256
+        4657     1  yes       8       256       256
+        4673     1  yes      24       768       768
+        4721     1  yes       8       256       256
+        4801     1  yes      80      2560      2560
+        4993     1  yes       8       256       256
+        5009     1  yes      24       768       768
+        5521     1  yes      24       768       768
+        5569     1  yes       8       256       256
+        5857     1  yes      24       768       768
+        6113     1  yes      24       768       768
+        6257     1  yes      24       768       768
+        6337     1  yes      24       768       768
+        6529     1  yes       8       256       256
+        6673     1  yes      24       768       768
+        6689     1  yes       8       256       256
+        7057     1  yes      24       768       768
+        7121     1  yes       8       256       256
+        7489     1  yes       8       256       256
+        7681     1  yes      24       768       768
+        7793     1  yes       8       256       256
+        7841     1  yes       8       256       256
+        8081     1  yes       8       256       256
+        8209     1  yes       8       256       256
+        8273     1  yes       8       256       256
+        8849     1  yes      24       768       768
+        9041     1  yes      24       768       768
+        9281     1  yes       8       256       256
+        9377     1  yes       8       256       256
+        9601     1  yes       8       256       256
+       10337     1  yes       8       256       256
+       10369     1  yes       8       256       256
+       14321     1  yes       8       256       256
+       15569     1  yes       8       256       256
+       15761     1  yes       8       256       256
+    P_max(16,4,q=1) = 15,761 = 2^13.94
+
+  ---- (16,4, q=2) rows 1..2, window D=d0(2)=4 ----
+    dropped block-block: 2 orbits / 12 pairs; sporadic 28,202 orbits / 900,888 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 49; ledger: 10 distinct primes, 7 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28202    900888   1840256
+           3     3          102      3168     12672
+           7     7           44      1344      2688
+          17     1  yes     720     22336     23808
+          97     1  yes      32       896       896
+         113     1  yes      32      1024      1024
+         193     1  yes       8       256       256
+         257     1  yes       8       256       256
+         353     1  yes       8       256       256
+         577     1  yes       8       256       256
+    P_max(16,4,q=2) = 577 = 2^9.17
+
+  ---- (16,4, q=3) rows 1..3, window D=d0(3)=4 ----
+    dropped block-block: 2 orbits / 12 pairs; sporadic 28,202 orbits / 900,888 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 26; ledger: 3 distinct primes, 1 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28202    900888   1840256
+           3     3          102      3168     12672
+          17     1  yes      60      1856      1920
+    P_max(16,4,q=3) = 17 = 2^4.09
+
+  ---- (16,4, q=4) rows 1..4, window D=d0(4)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 28,204 orbits / 900,900 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 16; ledger: 1 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28204    900900   1840512
+    P_max(16,4,q=4) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,4, q=5) rows 1..5, window D=d0(5)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 28,204 orbits / 900,900 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 16; ledger: 1 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28204    900900   1840512
+    P_max(16,4,q=5) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,4, q=6) rows 1..6, window D=d0(6)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 28,204 orbits / 900,900 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 16; ledger: 1 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28204    900900   1840512
+    P_max(16,4,q=6) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,4, q=7) rows 1..7, window D=d0(7)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 28,204 orbits / 900,900 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 16; ledger: 1 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28204    900900   1840512
+    P_max(16,4,q=7) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,4, q=8) rows 1..8, window D=d0(8)=16 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 28,204 orbits / 900,900 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 16; ledger: 1 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        28204    900900   1840512
+    P_max(16,4,q=8) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,6, q=1) rows 1..1, window D=d0(1)=2 ----
+    dropped block-block: 37 orbits / 560 pairs; sporadic 52,591 orbits / 1,681,120 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 684; ledger: 271 distinct primes, 257 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52591   1681120   3443840
+           3     3         1268     40448    163840
+           5     5          240      7680     30720
+           7     7         3988    127424    274560
+          17     1  yes   19856    634816    837888
+          23     7          312      9984     19968
+          31    15          308      9856     19712
+          41     9           96      3072      6144
+          47    15          112      3584      7168
+          71     7           28       896      1792
+          73     9           32      1024      2048
+          79    15           12       384       768
+          97     1  yes    4160    132992    137088
+         103     7           16       512      1024
+         113     1  yes    3572    114176    118144
+         127    15            8       256       512
+         193     1  yes    2100     67072     67712
+         223    15            4       128       256
+         241     1  yes    1620     51840     52224
+         257     1  yes    1752     56064     56064
+         337     1  yes    1320     42240     42240
+         353     1  yes    1160     36992     36992
+         401     1  yes    1024     32768     32768
+         433     1  yes     856     27392     27392
+         449     1  yes     904     28928     28928
+         577     1  yes     688     21888     21888
+         593     1  yes     640     20480     20480
+         641     1  yes     632     20224     20224
+         673     1  yes     608     19456     19456
+         769     1  yes     512     16384     16384
+         881     1  yes     632     20224     20224
+         929     1  yes     360     11520     11520
+         977     1  yes     344     11008     11008
+        1009     1  yes     376     12032     12032
+        1153     1  yes     280      8960      8960
+        1201     1  yes     328     10496     10496
+        1217     1  yes     368     11776     11776
+        1249     1  yes     264      8448      8448
+        1297     1  yes     288      9216      9216
+        1361     1  yes     256      8192      8192
+        1409     1  yes     264      8448      8448
+        1489     1  yes     216      6912      6912
+        1553     1  yes     192      6144      6144
+        1601     1  yes     152      4864      4864
+        1697     1  yes     208      6656      6656
+        1777     1  yes     216      6912      6912
+        1873     1  yes     216      6912      6912
+        1889     1  yes     144      4608      4608
+        2017     1  yes     216      6912      6912
+        2081     1  yes      88      2816      2816
+        2113     1  yes     128      4096      4096
+        2129     1  yes     144      4608      4608
+        2161     1  yes     176      5632      5632
+        2273     1  yes     264      8448      8448
+        2417     1  yes     144      4608      4608
+        2593     1  yes      96      3072      3072
+        2609     1  yes     160      5120      5120
+        2657     1  yes     128      4096      4096
+        2689     1  yes     216      6912      6912
+        2753     1  yes     112      3584      3584
+        2801     1  yes     160      5120      5120
+        2833     1  yes     184      5888      5888
+        2897     1  yes     128      4096      4096
+        3041     1  yes     120      3840      3840
+        3089     1  yes     200      6400      6400
+        3121     1  yes      40      1280      1280
+        3137     1  yes      96      3072      3072
+        3169     1  yes      80      2560      2560
+        3217     1  yes     152      4864      4864
+        3313     1  yes      32      1024      1024
+        3329     1  yes      56      1792      1792
+        3361     1  yes      96      3072      3072
+        3457     1  yes      88      2816      2816
+        3617     1  yes     112      3584      3584
+        3697     1  yes      64      2048      2048
+        3761     1  yes      80      2560      2560
+        3793     1  yes     104      3328      3328
+        3889     1  yes      96      3072      3072
+        4001     1  yes     144      4608      4608
+        4049     1  yes     152      4864      4864
+        4129     1  yes      88      2816      2816
+        4177     1  yes     128      4096      4096
+        4241     1  yes     120      3840      3840
+        4273     1  yes      72      2304      2304
+        4289     1  yes      32      1024      1024
+        4337     1  yes      80      2560      2560
+        4481     1  yes     120      3840      3840
+        4513     1  yes      56      1792      1792
+        4561     1  yes      88      2816      2816
+        4657     1  yes      80      2560      2560
+        4673     1  yes      56      1792      1792
+        4721     1  yes      96      3072      3072
+        4801     1  yes      16       512       512
+        4817     1  yes      32      1024      1024
+        4993     1  yes      80      2560      2560
+        5009     1  yes      88      2816      2816
+        5153     1  yes       8       256       256
+        5233     1  yes      32      1024      1024
+        5297     1  yes      32      1024      1024
+        5393     1  yes      56      1792      1792
+        5441     1  yes      56      1792      1792
+        5521     1  yes      80      2560      2560
+        5569     1  yes      48      1536      1536
+        5857     1  yes      56      1792      1792
+        5953     1  yes      48      1536      1536
+        6113     1  yes      88      2816      2816
+        6257     1  yes      56      1792      1792
+        6337     1  yes      88      2816      2816
+        6353     1  yes      48      1536      1536
+        6529     1  yes      48      1536      1536
+        6577     1  yes      24       768       768
+        6673     1  yes      56      1792      1792
+        6689     1  yes      64      2048      2048
+        6737     1  yes      56      1792      1792
+        6833     1  yes      32      1024      1024
+        6961     1  yes      64      2048      2048
+        7057     1  yes      56      1792      1792
+        7121     1  yes      56      1792      1792
+        7297     1  yes      40      1280      1280
+        7393     1  yes      32      1024      1024
+        7489     1  yes      80      2560      2560
+        7649     1  yes      40      1280      1280
+        7681     1  yes      80      2560      2560
+        7793     1  yes      72      2304      2304
+        7841     1  yes      72      2304      2304
+        8017     1  yes      24       768       768
+        8081     1  yes      56      1792      1792
+        8161     1  yes       8       256       256
+        8209     1  yes      48      1536      1536
+        8273     1  yes      48      1536      1536
+        8353     1  yes      32      1024      1024
+        8641     1  yes      32      1024      1024
+        8689     1  yes      32      1024      1024
+        8849     1  yes      56      1792      1792
+        9041     1  yes      56      1792      1792
+        9137     1  yes      16       512       512
+        9281     1  yes      72      2304      2304
+        9377     1  yes      56      1792      1792
+        9473     1  yes      48      1536      1536
+        9601     1  yes      48      1536      1536
+        9649     1  yes      40      1280      1280
+        9857     1  yes      32      1024      1024
+       10177     1  yes      16       512       512
+       10289     1  yes      24       768       768
+       10321     1  yes      32      1024      1024
+       10337     1  yes      48      1536      1536
+       10369     1  yes      48      1536      1536
+       10433     1  yes      16       512       512
+       10529     1  yes      32      1024      1024
+       10657     1  yes      24       768       768
+       11057     1  yes      16       512       512
+       11329     1  yes      16       512       512
+       11393     1  yes       8       256       256
+       11489     1  yes      32      1024      1024
+       11633     1  yes       8       256       256
+       11681     1  yes      32      1024      1024
+       11777     1  yes      16       512       512
+       11969     1  yes      16       512       512
+       12161     1  yes      24       768       768
+       12241     1  yes       8       256       256
+       12497     1  yes       8       256       256
+       13121     1  yes       8       256       256
+       13249     1  yes      48      1536      1536
+       13457     1  yes      32      1024      1024
+       13537     1  yes      32      1024      1024
+       13553     1  yes      32      1024      1024
+       13633     1  yes       8       256       256
+       13697     1  yes      32      1024      1024
+       13841     1  yes      32      1024      1024
+       13921     1  yes      16       512       512
+       14033     1  yes      32      1024      1024
+       14081     1  yes      32      1024      1024
+       14321     1  yes      48      1536      1536
+       14369     1  yes      16       512       512
+       14561     1  yes      32      1024      1024
+       14593     1  yes      16       512       512
+       14737     1  yes      16       512       512
+       14753     1  yes      16       512       512
+       14897     1  yes      16       512       512
+       14929     1  yes      16       512       512
+       15073     1  yes      16       512       512
+       15217     1  yes      16       512       512
+       15233     1  yes      32      1024      1024
+       15313     1  yes      24       768       768
+       15361     1  yes      16       512       512
+       15377     1  yes      24       768       768
+       15473     1  yes      32      1024      1024
+       15569     1  yes      48      1536      1536
+       15761     1  yes      48      1536      1536
+       15809     1  yes      16       512       512
+       15889     1  yes      32      1024      1024
+       15937     1  yes      24       768       768
+       16033     1  yes      32      1024      1024
+       16433     1  yes       8       256       256
+       16657     1  yes      32      1024      1024
+       16993     1  yes      32      1024      1024
+       17137     1  yes       8       256       256
+       17489     1  yes      24       768       768
+       17713     1  yes      32      1024      1024
+       18913     1  yes      32      1024      1024
+       19489     1  yes      24       768       768
+       19681     1  yes      32      1024      1024
+       19793     1  yes      16       512       512
+       20177     1  yes      16       512       512
+       20353     1  yes      16       512       512
+       20369     1  yes      16       512       512
+       20593     1  yes      32      1024      1024
+       21377     1  yes      32      1024      1024
+       21569     1  yes      16       512       512
+       21601     1  yes      16       512       512
+       21713     1  yes       8       256       256
+       21841     1  yes      16       512       512
+       22817     1  yes      24       768       768
+       23041     1  yes       8       256       256
+       23057     1  yes      16       512       512
+       23201     1  yes      32      1024      1024
+       23473     1  yes       8       256       256
+       24113     1  yes      32      1024      1024
+       25073     1  yes      32      1024      1024
+       25169     1  yes       8       256       256
+       25537     1  yes       8       256       256
+       25793     1  yes      24       768       768
+       25873     1  yes      24       768       768
+       25889     1  yes       8       256       256
+       25969     1  yes       8       256       256
+       26017     1  yes      24       768       768
+       26113     1  yes      32      1024      1024
+       26161     1  yes      32      1024      1024
+       26177     1  yes       8       256       256
+       26209     1  yes      16       512       512
+       26849     1  yes      16       512       512
+       27073     1  yes       8       256       256
+       27409     1  yes      16       512       512
+       28001     1  yes       8       256       256
+       28753     1  yes       8       256       256
+       29009     1  yes      32      1024      1024
+       29153     1  yes      16       512       512
+       29569     1  yes      16       512       512
+       30097     1  yes      32      1024      1024
+       30161     1  yes       8       256       256
+       30241     1  yes       8       256       256
+       30449     1  yes      24       768       768
+       30817     1  yes      16       512       512
+       31489     1  yes      24       768       768
+       33073     1  yes      16       512       512
+       34129     1  yes      24       768       768
+       34913     1  yes      24       768       768
+       35089     1  yes       8       256       256
+       35153     1  yes       8       256       256
+       37057     1  yes      16       512       512
+       37889     1  yes      24       768       768
+       38321     1  yes      16       512       512
+       38737     1  yes      24       768       768
+       39089     1  yes      24       768       768
+       39937     1  yes      24       768       768
+       42193     1  yes       8       256       256
+       42929     1  yes      24       768       768
+       43793     1  yes      16       512       512
+       44017     1  yes      24       768       768
+       48337     1  yes       8       256       256
+       48497     1  yes       8       256       256
+       51361     1  yes       8       256       256
+       54673     1  yes      24       768       768
+       61297     1  yes       8       256       256
+       66449     1  yes      24       768       768
+       66529     1  yes      24       768       768
+       66593     1  yes       8       256       256
+       75041     1  yes       8       256       256
+       95857     1  yes       8       256       256
+       98321     1  yes       8       256       256
+      104593     1  yes       8       256       256
+    P_max(16,6,q=1) = 104,593 = 2^16.67
+
+  ---- (16,6, q=2) rows 1..2, window D=d0(2)=4 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 60; ledger: 17 distinct primes, 11 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3          154      4656     18624
+           5     5            4        64       256
+           7     7           90      2656      5376
+          17     1  yes    1512     47680     49920
+          31    15            4       128       256
+          47    15            4       128       256
+          97     1  yes      16       384       384
+         113     1  yes      24       640       640
+         193     1  yes       8       128       128
+         257     1  yes      24       768       768
+         353     1  yes       8       128       128
+         577     1  yes       8       128       128
+         881     1  yes       8       256       256
+        1249     1  yes       8       256       256
+        2129     1  yes       8       256       256
+        4049     1  yes       8       256       256
+    P_max(16,6,q=2) = 4,049 = 2^11.98
+
+  ---- (16,6, q=3) rows 1..3, window D=d0(3)=4 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 32; ledger: 5 distinct primes, 1 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3          154      4656     18624
+           5     5            4        64       256
+           7     7            6       160       384
+          17     1  yes     144      4352      4480
+    P_max(16,6,q=3) = 17 = 2^4.09
+
+  ---- (16,6, q=4) rows 1..4, window D=d0(4)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 20; ledger: 3 distinct primes, 1 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3           20       464      1856
+          17     1  yes      24       640       640
+    P_max(16,6,q=4) = 17 = 2^4.09
+
+  ---- (16,6, q=5) rows 1..5, window D=d0(5)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 14; ledger: 2 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3            2        16        64
+    P_max(16,6,q=5) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,6, q=6) rows 1..6, window D=d0(6)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 14; ledger: 2 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3            2        16        64
+    P_max(16,6,q=6) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,6, q=7) rows 1..7, window D=d0(7)=8 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 14; ledger: 2 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3            2        16        64
+    P_max(16,6,q=7) = UNDEFINED -- NO admissible prime divides any N(I)
+
+  ---- (16,6, q=8) rows 1..8, window D=d0(8)=16 ----
+    dropped block-block: 0 orbits / 0 pairs; sporadic 52,628 orbits / 1,681,680 pairs
+    rank-deficient (I=0) orbits: 0; UNIT-IDEAL (N(I)=1) orbits: 0 (0 pairs -- unkillable at ANY prime)
+    distinct N(I) values: 14; ledger: 2 distinct primes, 0 admissible (l = 1 mod 16)
+           l  l%16  adm    m(l)  S=sum|O|         V
+           2     2        52628   1681680   3444608
+           3     3            2        16        64
+    P_max(16,6,q=8) = UNDEFINED -- NO admissible prime divides any N(I)
+  [t=54s]
+
+==============================================================================
+4. VALIDATION -- census vs exact predictor at every q
+==============================================================================
+  N_Jq = (1/8) sum |O| J_q, J_q = #{j odd: s_r(z^j) = 0 mod p,
+  all r <= q}; N_val, N_supp ledger-only; a = # orbits with
+  p | N(I) but J_q = 0; b = # orbits with J_q >= 1, p ~| N(I).
+
+  (16,4,q=1) P_max = 15,761: primes ledger+2753 (non-ledger), 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17    53,040    53,040    56,016     43840  10980   0   0 {1: 8800, 2: 2060, 3: 120}      J
+       1361       480       480       480       480    120   0   0        {1: 120}    ALL
+       2753         0         0         0         0      0   0   0              {}    ALL  <- non-ledger [ZERO OK]
+       3121       320       320       320       320     80   0   0         {1: 80}    ALL
+      15761        32        32        32        32      8   0   0          {1: 8}    ALL
+      15809         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+      15889         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,4,q=2) P_max = 577: primes ledger+241 (non-ledger), 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17     2,976     2,976     2,976      2792    720   0   0 {1: 672, 2: 48}  J,val
+         97       112       112       112       112     32   0   0         {1: 32}    ALL
+        193        32        32        32        32      8   0   0          {1: 8}    ALL
+        241         0         0         0         0      0   0   0              {}    ALL  <- non-ledger [ZERO OK]
+        577        32        32        32        32      8   0   0          {1: 8}    ALL
+        593         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+        641         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,4,q=3) P_max = 17: primes ledger, 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17       240       240       240       232     60   0   0   {1: 56, 2: 4}  J,val
+         97         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+        113         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,4,q=4) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,4,q=5) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,4,q=6) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,4,q=7) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,4,q=8) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,6,q=1) P_max = 104,593: primes ledger+5281 (non-ledger), 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17    98,560    98,560   104,736     79352  19856   0   0 {1: 15496, 2: 3912, 3: 448}      J
+       4001       576       576       576       576    144   0   0        {1: 144}    ALL
+       5281         0         0         0         0      0   0   0              {}    ALL  <- non-ledger [ZERO OK]
+      10177        64        64        64        64     16   0   0         {1: 16}    ALL
+     104593        32        32        32        32      8   0   0          {1: 8}    ALL
+     104801         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+     104849         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,6,q=2) P_max = 4,049: primes ledger+241 (non-ledger), 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17     6,240     6,240     6,240      5960   1512   0   0 {1: 1432, 2: 80}  J,val
+        113        80        80        80        80     24   0   0         {1: 24}    ALL
+        241         0         0         0         0      0   0   0              {}    ALL  <- non-ledger [ZERO OK]
+        353        16        16        16        16      8   0   0          {1: 8}    ALL
+       4049        32        32        32        32      8   0   0          {1: 8}    ALL
+       4129         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+       4177         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,6,q=3) P_max = 17: primes ledger, 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17       560       560       560       544    144   0   0  {1: 136, 2: 8}  J,val
+         97         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+        113         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,6,q=4) P_max = 17: primes ledger, 2 past P_max forced 0
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17        80        80        80        80     24   0   0         {1: 24}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+        113         0         0         0         0      0   0   0              {}    ALL  <- past P_max [ZERO OK]
+
+  (16,6,q=5) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,6,q=6) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,6,q=7) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  (16,6,q=8) P_max = UNDEFINED: primes ledger -- ledger EMPTY, census must be 0 everywhere
+          p  N_census      N_Jq     N_val    N_supp   m(p)   a   b         Jq-hist  match
+         17         0         0         0         0      0   0   0              {}    ALL
+         97         0         0         0         0      0   0   0              {}    ALL
+
+  EXACT-PREDICTOR MISMATCHES over all (t, q, p) tested: 0 -- NONE: N(p) = (1/8) sum |O| J_q is exact at every tested prime, every q
+  [t=55s]
+
+==============================================================================
+5. THE P_max(q) CURVE AND R249'S PRE-REGISTERED FIT
+==============================================================================
+    q   D |  P_max(16,4,q)    bits    step |  P_max(16,6,q)    bits    step
+    1   2 |         15,761   13.94         |        104,593   16.67        
+    2   4 |            577    9.17   -4.77 |          4,049   11.98   -4.69
+    3   4 |             17    4.09   -5.08 |             17    4.09   -7.90
+    4   8 |             --      --      -- |             17    4.09   +0.00
+    5   8 |             --      --      -- |             --      --      --
+    6   8 |             --      --      -- |             --      --      --
+    7   8 |             --      --      -- |             --      --      --
+    8  16 |             --      --      -- |             --      --      --
+  (step = log2 P_max(q) - log2 P_max(q-1); D = d0(q) window)
+
+  THE FIT -- R249's parameterization (r249 section 3): the
+  shrinkage function is f(q) = log2 P_max(1) - log2 P_max(q),
+  modeled f(q) = a * q^b; R249 calibrated the one measured drop
+  f(2) = 4.73 bits (t=4: 4.77, t=6: 4.69) and pre-registered:
+  closing the prize gap needs b = 1.60, so b >= 1.60 re-opens
+  the typing; b ~ 1.00 through q=8 hardens the verdict.
+
+  (16,4): f(q) at q=[2, 3] = ['4.77', '9.86']  (2 defined points -- the curve ENDS where the ledger dies)
+    least-squares log2 f vs log2 q: b = 1.789, a = 1.38  [f(q) ~ 1.38 * q^1.789]
+  (16,6): f(q) at q=[2, 3, 4] = ['4.69', '12.59', '12.59']  (3 defined points -- the curve ENDS where the ledger dies)
+    least-squares log2 f vs log2 q: b = 1.490, a = 1.87  [f(q) ~ 1.87 * q^1.490]
+  POOLED (both t, 5 points): b = 1.578, a = 1.69
+
+  CENSORING, stated with the numbers: the last defined f(q) at
+  each t sits at the ADMISSIBLE FLOOR P_max = 17 (no smaller
+  admissible prime exists), and one q later the ledger is EMPTY,
+  so f(q) is undefined there rather than large -- the a*q^b
+  model has no value that represents 'no admissible prime
+  divides any N(I)'.  Every fitted b above is therefore a fit
+  to the pre-death segment only (2 points at t=4, 3 at t=6),
+  and UNDERSTATES the shrinkage: the true f(q) leaves the model
+  entirely at q = 4 (t=4) / q = 5 (t=6).
+
+==============================================================================
+6. LEDGER DEATH -- where sporadic-supporting primes cease
+==============================================================================
+  (16,4): LEDGER DIES at q = 4 -- no admissible prime divides any N(I).
+    unit-ideal pair mass by q (unkillable pairs): [0, 0, 0, 0, 0, 0, 0, 0]
+  (16,6): LEDGER DIES at q = 5 -- no admissible prime divides any N(I).
+    unit-ideal pair mass by q (unkillable pairs): [0, 0, 0, 0, 0, 0, 0, 0]
+
+==============================================================================
+7. VERDICT -- against R249's pre-registered thresholds
+==============================================================================
+  fitted per-row shrinkage exponent b (f(q) = a*q^b, R249's
+  section-3 form): t=4: b = 1.789; t=6: b = 1.490; pooled: b = 1.578.
+  pre-registered thresholds: b >= 1.60 -> RE-OPEN the prize
+  typing; b ~ 1.00 through q=8 -> verdict HARDENS.
+
+    t=4     b = 1.789  vs 1.60: >= threshold MET; vs 1.00: NOT ~ 1.00
+    t=6     b = 1.490  vs 1.60: below threshold; vs 1.00: NOT ~ 1.00
+    pooled  b = 1.578  vs 1.60: below threshold; vs 1.00: NOT ~ 1.00
+
+  READ MECHANICALLY: the b ~ 1.00 HARDENING condition FAILS at
+  every fit (all b are super-linear).  The b >= 1.60 RE-OPEN
+  condition is MET on the t=4 fit (1.789), NOT met on the
+  t=6 (1.490) and pooled (1.578) fits -- and both of
+  the latter sit within 0.11 of the threshold.  Per the rule's
+  third branch this straddle is reported as-is, WITH the
+  censoring fact that dominates it: the fits stop at the
+  admissible floor because the LEDGER ITSELF DIES at q = 4
+  (t=4) and q = 5 (t=6) -- from there on NO admissible prime
+  divides any N(I), i.e. the measured shrinkage at the death
+  point exceeds what ANY finite exponent b in f(q) = a*q^b can
+  express.  The pre-registered rule's own escalation direction
+  (larger b = stronger shrinkage = re-open) puts ledger death
+  strictly beyond its b >= 1.60 branch.
+
+  WHAT THIS DOES AND DOES NOT SAY (builder's lane): these are
+  n=16 measurements.  The rule's consequence ('the prize typing
+  must be re-opened') is R249's registered commitment, quoted,
+  not a new claim made here; the adjudication of what the
+  re-open means at the prize cell belongs to the reasoner.
+
+==============================================================================
+8. STRETCH -- (32,4,q=2) additivity check: NOT AFFORDABLE, cost
+==============================================================================
+  Mission 1's w-class machinery folds ROW 1 ONLY: its 24,089,152
+  w-classes do not determine s_2 (row-2 folding is a different
+  linear map on the pair).  A q=2 ledger at (32,4) needs the
+  JOINT (w_1, w_2) classes: re-enumerating all 736,281,000
+  ordered pairs carrying TWO Z^16 folded vectors (the base-9
+  hash no longer fits one int64 -- two-key hashing, roughly
+  doubling the enumeration cost that took ~100s for row 1
+  alone), a strictly larger class count (>= 24.1M, likely
+  several x more), orbit reduction on those classes, and one
+  16-dim lattice index (32 rows x 16 cols integer echelon,
+  pure-Python ~1-3 ms each) per orbit -- at >= 1.5M orbits that
+  stage alone is 25-75 minutes.  Total estimate: 40-90 min,
+  outside the ~25-min budget with the 8-q tower above already
+  run.  Skipped, not attempted-and-truncated.
+
+==============================================================================
+9. SUMMARY
+==============================================================================
+  (16,4): P_max(q) = q1:15,761, q2:577, q3:17, q4:--, q5:--, q6:--, q7:--, q8:--
+  (16,6): P_max(q) = q1:104,593, q2:4,049, q3:17, q4:17, q5:--, q6:--, q7:--, q8:--
+  fit f(q) = a*q^b: b = 1.789 (t=4), 1.490 (t=6), 1.578 (pooled); re-open threshold 1.60 MET (t=4 fit; t=6/pooled below).
+  LEDGER DEATH: (16,4) at q=4, (16,6) at q=5 -- from those q on NO admissible prime divides any N(I); census 0 at every tested admissible p (measured).
+  exact predictor N = (1/8) sum |O| J_q: 0 mismatches over all tested (t, q, p).
+
+TOTAL WALL-CLOCK: 55s
