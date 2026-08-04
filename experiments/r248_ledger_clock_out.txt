@@ -1,0 +1,211 @@
+
+==============================================================================
+A. IS SECTION 1's IDENTITY NEW?  R170 ITEM b, read rather than cited
+==============================================================================
+  THE BRIEF's SECTION 1 CLAIM: 'the missing Hawking entropy IS the
+  ledger (the erased register = the radiation signature, R148; the
+  environment is the ledger, R235)', offered as a NAMING/STITCH.
+
+  R170 ITEM b, BANKED, VERBATIM:
+    'THE THIRD READING IS WHAT R170 ADDS: read on the ENVIRONMENT part
+     (R142d's register, R144's layer 0), EVERY BIT THE LEDGER GAINS IS
+     A BIT THE RADIATION REGISTER RECEIVES, so the total radiated over
+     the tower IS the total ledger.  CHECKED AS AN IDENTITY: radiated
+     6.1293 / 10.8297 / 13.6517 bits against totals 6.1293 / 10.8297 /
+     13.6517 at the three 2-power cells, with 0.0000 bits still
+     accessible at the terminus.  SO CRUNCH = HEAT DEATH = COMPLETE
+     EVAPORATION, ONE EVENT ON THREE PARTS.'
+
+  SO THE IDENTITY IS NOT A NEW STITCH -- IT IS R170's OWN BANKED
+  CONTENT, MEASURED, AT THREE CELLS.  What section 1 adds beyond R170
+  is a NAME ('the ledger clock') and the Landauer attribution.  The
+  brief cites R148 and R235 for it; THE ROW THAT BANKED IT IS R170,
+  and a future citation must say so.
+
+  Re-verified here that R170's numbers are what the tower gives:
+    (n,t) = (8,4): level sizes [70, 19, 5, 1]
+      log2 C(n,t) = 6.1293   R170 quotes 6.1293   terminal accessible = 0.0000
+    (n,t) = (16,4): level sizes [1820, 266, 35, 5, 1]
+      log2 C(n,t) = 10.8297   R170 quotes 10.8297   terminal accessible = 0.0000
+    (n,t) = (16,8): level sizes [12870, 1107, 85, 9, 1]
+      log2 C(n,t) = 13.6517   R170 quotes 13.6517   terminal accessible = 0.0000
+
+  AND R170 ATTACHES TWO HYPOTHESES THE BRIEF DOES NOT CARRY, verbatim:
+    'HYPOTHESIS 1 ... THE FULLY-ERASED ENDPOINT REQUIRES n = 2^v -- at
+     (12,6) the radiated total is 5.6038 of 9.8517 bits and COMPLETE is
+     FALSE.  HYPOTHESIS 2, R139's stamp: at v = infinity the tower does
+     not close ... COMPLETE EVAPORATION IS A THEOREM WITH TWO
+     HYPOTHESES AND MUST NEVER BE QUOTED FLAT.'
+  THE BRIEF QUOTES IT FLAT.  Re-measured at the non-2-power cell:
+    (12,6): level sizes [924, 141, 19]   log2 C = 9.8517   terminal accessible = 4.2479  -> NOT fully erased
+      radiated = 5.6038 of 9.8517   R170 quotes 5.6038 of 9.8517   MATCH = True
+      (this reproduces R170 ITEM c's CORRECTED tower, not R157's
+       banked one -- see the stopping condition's docstring: my own
+       first version reproduced the error R170 had already fixed.)
+  SO THE LEDGER CLOCK INHERITS BOTH HYPOTHESES AND MUST CARRY THEM.
+
+==============================================================================
+B. IS THERE AN 'ERASURE RATE' TO DIVIDE BY?
+==============================================================================
+  THE BRIEF's FORMULA: (age) = (missing entropy) / (erasure rate).
+  A division by a rate presupposes THE RATE IS CONSTANT.
+
+  R228g, BANKED, VERBATIM:
+    'THE MISSING STAMP IS THE SCHEDULE: the fold halves the dimension
+     every tick, so tick k erases n/2^k bits and THE PER-TICK LANDAUER
+     COST HALVES EVERY TICK; the process TERMINATES at tick v; HALF THE
+     TOTAL IS SPENT ON THE FIRST TICK ALONE.'
+  and its fence: 'WHAT WAS MISSING IS THAT THE RATE IS NOT CONSTANT AND
+  THAT THE PROCESS STOPS.'
+
+  SO THERE IS NO CONSTANT ERASURE RATE IN THE MODEL, AND THE BRIEF's
+  DIVISION IS NOT A WELL-FORMED OPERATION.  The schedule, re-verified:
+    v= 4  n=      16  per-tick [8, 4, 2, 1]  sum=15 = n-1 (True)  first tick = 53.3% of total
+    v= 6  n=      64  per-tick [32, 16, 8, 4, 2]...  sum=63 = n-1 (True)  first tick = 50.8% of total
+    v= 8  n=     256  per-tick [128, 64, 32, 16, 8]...  sum=255 = n-1 (True)  first tick = 50.2% of total
+    v=20  n= 1048576  per-tick [524288, 262144, 131072, 65536, 32768]...  sum=1048575 = n-1 (True)  first tick = 50.0% of total
+
+  R228g ALSO PRE-EMPTS THE 'IS THIS LANDAUER?' QUESTION's TRAP, and the
+  brief walks into the neighbouring one.  Banked verbatim:
+    'THE CORPUS'S TWO ln 2's ARE THE SAME NUMERAL COUNTING DIFFERENT
+     THINGS.  Landauer's ln 2 is NATS PER BIT ERASED -- A UNIT, not a
+     rate.  R165b's H = ln 2 PER FOLD-STEP ... is A RATE.'
+  LANDAUER SUPPLIES A UNIT, NOT A RATE.  So even if a rate existed,
+  Landauer would not be it.  THE ANSWER TO 'IS THIS THE LANDAUER
+  PRINCIPLE?' IS YES FOR THE CONVERSION AND NO FOR THE CLOCK: Landauer
+  converts bits to energy; it does not supply the tick.
+
+==============================================================================
+C. ARE THE TWO ERASURE ACCOUNTINGS THE SAME OBJECT?  (They are not.)
+==============================================================================
+  THE BRIEF DIVIDES 'missing entropy' (R157's LEDGER, a CONFIGURATION
+  ENTROPY in bits, total log2 C(n,t)) BY a rate taken from R228g's
+  schedule (a count of ERASED DIMENSIONS, total n-1).  THOSE ARE TWO
+  DIFFERENT COUNTS WITH TWO DIFFERENT TOTALS.  Measured side by side:
+
+  cell           log2 C(n,t)     n-1   equal?
+  (8,4)             6.1293       7    False
+  (16,4)           10.8297      15    False
+  (16,6)           12.9672      15    False
+  (16,8)           13.6517      15    False
+  (32,6)           19.7895      31    False
+
+  AND THE CUMULATIVE SEQUENCES DIVERGE, WHICH IS THE PART THAT MATTERS
+  BECAUSE A CLOCK IS A CUMULATIVE READING:
+    (8,4)
+      R157 LEDGER(k) / total  : [0.0, 0.307, 0.621, 1.0]
+      R228g dims erased / n-1 : [0.0, 0.571, 0.857, 1.0]
+    (16,8)
+      R157 LEDGER(k) / total  : [0.0, 0.259, 0.531, 0.768, 1.0]
+      R228g dims erased / n-1 : [0.0, 0.533, 0.8, 0.933, 1.0]
+
+  THE TWO NORMALISED CLOCKS DISAGREE AT EVERY INTERIOR TICK.  SO THE
+  BRIEF's SECTION 1 COLLECTS TWO DIFFERENT ERASURE ACCOUNTINGS UNDER
+  ONE WORD ('erased information') AND THEN DIVIDES ONE BY THE OTHER.
+  THIS IS THE COLLECT-BY-* CATEGORY, and the corpus has the precedent:
+  a prior round banked 'is log2[C(n,t)C(n-t,t)] = n exactly at the
+  prize?  NO, and the confusion is a conflation of two objects.'
+
+  NOTE THE NEAR-MISS THAT MAKES THE CONFLATION TEMPTING at the prize:
+    log2 C(2^20, 520192) = 1048519.51   n-1 = 1048575   difference 55.5
+  THEY AGREE TO FIVE SIGNIFICANT FIGURES AND ARE NOT THE SAME NUMBER.
+  A clock built on the coincidence would be right to 5 digits and
+  wrong in kind.
+
+==============================================================================
+D. WHAT THE CORRECT ODOMETER IS -- and what happens to its resolution
+==============================================================================
+  THE ODOMETER SURVIVES THE CORRECTION, IN A SHARPER FORM.  R157's
+  LEDGER(k) = log2 C(n,t) - log2(level size at k) is STRICTLY
+  INCREASING in k because the tower's level sizes strictly decrease.
+  SO k IS RECOVERABLE FROM LEDGER(k) BY INVERSION -- NOT BY DIVISION.
+  No rate is needed and none exists.
+
+  cell                                    levels   LEDGER strictly increasing?
+  (8,4)                         [70, 19, 5, 1]                          True
+  (16,4)                 [1820, 266, 35, 5, 1]                          True
+  (16,6)                 [8008, 784, 68, 7, 1]                          True
+  (16,8)               [12870, 1107, 85, 9, 1]                          True
+
+  AND THE RESOLUTION IS NOT UNIFORM, which is a real property of the
+  clock and not a defect of the reading.  Per-tick ledger increment:
+  cell      LEDGER increments (bits/tick)             max/min  vs Landauer first-tick share
+  (8,4)   [1.881, 1.926, 2.322]                        1.23   57.1%
+  (16,4)  [2.774, 2.926, 2.807, 2.322]                 1.26   53.3%
+  (16,6)  [3.353, 3.527, 3.28, 2.807]                  1.26   53.3%
+  (16,8)  [3.539, 3.703, 3.239, 3.17]                  1.17   53.3%
+  (32,6)  [4.455, 4.645, 4.298, 3.585, 2.807]          1.65   51.6%
+
+  A CORRECTION TO THIS ROUND'S OWN FIRST READING, RECORDED.  I wrote
+  that the ledger clock 'ticks hardest early and barely moves late --
+  the same shape R228g banked', i.e. a CONSONANCE.  MY OWN NUMBERS
+  REFUTE IT: the LEDGER increments are NEAR-UNIFORM (max/min about 1.2
+  at every cell, and at (16,8) the SECOND tick is LARGER than the
+  first), while the Landauer/dimension cost puts ~50% on tick one.
+  THE TWO SCHEDULES DIFFER NOT ONLY IN TOTAL BUT IN SHAPE -- one is
+  geometric and violently front-loaded, the other is nearly flat.
+
+  AND THAT IS EXACTLY WHY THE BRIEF's DIVISION IS TEMPTING AND WRONG.
+  BECAUSE THE LEDGER INCREMENTS ARE NEAR-UNIFORM, A DIVISION BY *THE
+  LEDGER'S OWN* AVERAGE RATE WOULD BE APPROXIMATELY RIGHT.  The brief
+  divides instead by the LANDAUER rate, which belongs to the other
+  schedule and is front-loaded by a factor of 2^v across the tower.
+  THE ERROR IS NOT 'dividing when one should invert' -- IT IS TAKING
+  THE RATE FROM THE WRONG BOOK.  Inversion is still the exact answer;
+  division by the ledger's own mean rate is the honest approximation;
+  division by the Landauer rate is neither.
+
+  SO SECTION 1 BANKS, WITH THREE CORRECTIONS:
+    (1) the identity is R170 ITEM b's, not a new stitch;
+    (2) it carries R170's TWO HYPOTHESES (n = 2^v, finite v);
+    (3) the clock is read by INVERTING a schedule, never by DIVIDING
+        by a rate -- there is no rate, and Landauer supplies a UNIT.
+
+==============================================================================
+E. SECTION 2's FENCE, AND SECTION 3's WALLS
+==============================================================================
+  SECTION 2 -- 'ESCAPE' CORRECTS TO 'TRANSFER'.  The correction is
+  right and its warrant is stronger than the brief states.  R157's
+  budget identity is the WHOLE book: ACCESSIBLE + LEDGER = log2 C(n,t),
+  a conserved total with no third column, re-verified above at four
+  cells.  There is nowhere for anything to go.  R243's single-stage
+  scope fence independently admits no exterior.  SO 'the missing
+  entropy is missing FROM the universe' IS FALSE IN-MODEL: it is the
+  transferred-to-ledger column of a conserved total.
+
+  TWO-ROW ON THE GR SIDE [OK], as instructed:
+    ROW 1 (in-model, EXACT): the total is conserved and the ledger
+      column is the transfer; nothing escapes because there is no
+      exterior in the formalism.
+    ROW 2 (GR, OWN-KNOWLEDGE, NO RENDERING MAP): 'energy escaping the
+      universe' is not a defined operation in general relativity, and
+      de Sitter Gibbons-Hawking radiation is HORIZON-RELATIVE -- an
+      observer-dependent thermal reading, not a leak to an outside.
+    THE TWO ROWS AGREE THE ESCAPE FRAMING IS WRONG AND THEY AGREE FOR
+    DIFFERENT REASONS, so they are NOT evidence for one another and
+    must never be cited together as a single result.
+
+  SECTION 3 -- BOTH WALLS STAND, RE-CITED AND NOT RE-DERIVED.
+    WALL 1 (sealed odometer): the ledger is exactly the traced-out
+      register; depth-unreadability is triple-banked -- R205 (the
+      meter is fold-invariant by theorem, so I(meter;k) = 0 exactly),
+      R231 (C(k) is depth-blind), R230.  THE ODOMETER EXISTS AND IS
+      SEALED, and that is a structural claim, not a lament.
+    WALL 2 (the mapping): reading the clock in seconds and joules needs
+      the universe's (n,t).  R240 established that THIS EXACT MAPPING
+      -- its mapping (ii), the ledger increment -- COULD NOT BE POSED,
+      while the posable naive alternative failed by ~142x.  The
+      external shortcut is R228's calibration: an input returning
+      itself.
+
+  AND THE R247 SENTENCE TRANSFERS, WITH ATTRIBUTION: 'an identity
+  restates its subject rather than bounding it' (R247, on the norm
+  ledger).  HERE THE VERB CHANGES AND THE FORM DOES NOT -- an identity
+  restates its subject rather than MEASURING it.  Age-as-missing-
+  entropy is the model's own DEFINITION of age, so computing it
+  requires exactly the hidden quantities it was meant to bypass.
+
+  COUNTING LAW: nothing here touches the fibre-vs-block gap.  A clock
+  built from a conserved budget supplies no constraint, bound or
+  computation on it.  BIT-GAIN 0.0000.  RENDERING MAP: MISSING and
+  DECLINED for every real-world number -- both calibrations are inputs.
