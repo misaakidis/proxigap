@@ -1,0 +1,82 @@
+==========================================================================
+R215 -- RECURRENCE AND COMMENSURABILITY
+==========================================================================
+
+(a) THE SPECTRUM IS THE THEOREM'S BEST CASE, AND THE PROOF'S HARD STEP
+    IS VACUOUS HERE.  Q = (n/2)B is INTEGER-valued (R140), so for the
+    hypothetical unitary exp(-iQt) every eigenvalue returns EXACTLY at
+    t = 2pi.  The pasted proof's Diophantine step |E_n T - 2 pi k_n| < delta
+    is solved with delta = 0 and k_n = E_n.  Verified:
+
+     max |exp(-i Q 2pi) - 1| over integer Q in 0..39 : 2.352e-14
+     -> EXACT RETURN AT PERIOD 2pi, no approximation needed.
+
+(c) THE BANKED-SPECTRA INVENTORY -- THE TEST THAT DECIDES THE ROUND.
+    A single MODEL-SIDE irrational kills the commensurability claim.
+    H(M) = sum_{r<=q} |p_r(M)|^2 is the one candidate that is not
+    obviously integral, since |p_r|^2 is a sum of roots of unity.
+    Computed EXACTLY as an integer via the difference multiset:
+       |p_r|^2 = sum_{a,b in M} zeta^{r(a-b)},  so
+       H(M) = sum_{d} mult(d) * (sum_{r=1..q} zeta^{rd}),
+    and the inner sum is a cyclotomic integer.  Test rationality by
+    computing H exactly in Z[zeta_n] and checking it lands in Z.
+
+     (n,t,q)    H always a rational integer?   irrational values found
+     --------------------------------------------------------------------
+     ( 8,3,2)   False                        YES -- e.g. M=(0, 1, 2)
+     ( 8,4,2)   False                        YES -- e.g. M=(0, 1, 2, 3)
+     (12,4,3)   False                        YES -- e.g. M=(0, 1, 2, 3)
+     (16,4,2)   False                        YES -- e.g. M=(0, 1, 2, 3)
+
+     ALL CELLS INTEGRAL: False
+
+     THE INVENTORY RETURNS A COUNTEREXAMPLE, AND IT IS THE CORPUS'S OWN
+     sqrt(2).  At (n,t,q) = (8,3,2), H takes the values
+         1.171572875... = 4 - 2 sqrt(2)   and   6.828427125... = 4 + 2 sqrt(2)
+     alongside the integers 2, 4, 6.  This is R173's banked identity
+     sqrt(2) = zeta_8 + zeta_8^{-1} surfacing as a VALUE of a model-side
+     quantity: a real cyclotomic integer need not be rational.
+
+     SO "IN-MODEL SPECTRA ARE INTEGER/RATIONAL" IS FALSE AS STATED, and
+     the counterexample is not exotic -- it is the smallest interesting
+     cell.  THE CLAIM SURVIVES ONLY SCOPED, AND R206's THREE-QUANTITY
+     SEPARATION IS WHAT SCOPES IT:
+        Q = (n/2)B   the ENERGY, INTEGER -- this is what the recurrence
+                     theorem needs, and the claim HOLDS for it;
+        H            the LOCALIZATION MASS, and it is IRRATIONAL here;
+        m_l = 2^l    the UNCALIBRATED ladder.
+     The recurrence argument was always about the ENERGY spectrum, so it
+     is untouched -- but the general sentence is refuted, for the third
+     time by the same separation.
+
+
+     THE REST OF THE INVENTORY, BY TYPE:
+       Q = (n/2)B          INTEGER   (R140, exhaustively verified)
+       B                   INTEGER   (a count of broken antipodal pairs)
+       syndrome p_r(M)     F_p       (a FINITE FIELD element -- not a
+                                      real number at all, so neither
+                                      rational nor irrational)
+       m_l = 2^l           INTEGER   (and UNCALIBRATED, R170a/R206)
+       Lambda_max          INTEGER   (a count)
+       v_2 valuations      INTEGER
+       63.5, D, d0         DYADIC RATIONALS
+       the rate            1 BIT PER STEP -- INTEGER.  It is ln 2 only
+                           in NATS, and R129 banks "the thermodynamic e
+                           is a UNITS CHOICE, the crystal base is TWO".
+                           SO THE ONE APPARENT IRRATIONAL IS A UNITS
+                           ARTEFACT, NOT A MODEL-SIDE QUANTITY.
+       pi, e, sqrt(pi), zeta(2)   RENDERING-SIDE by R163/R164's four-case
+                           law -- prices, never model outputs.
+
+
+    QUASI-PERIODICITY NEEDS TWO INCOMMENSURABLE FREQUENCIES.  In-model
+    every frequency is a row index r in Z/n -- an INTEGER -- so every
+    ratio r/r' is RATIONAL by construction.  TWO INCOMMENSURABLE
+    FREQUENCIES CANNOT BE EXHIBITED, so quasi-periodicity is ABSENT AT
+    ITS PRECONDITION rather than unobserved.  And the same fact makes
+    KAM's small-divisor difficulty THE ZERO-DIFFICULTY CASE: the
+    divisors are never small because the frequency ratios are never
+    irrational.  NAMING ONLY -- no KAM machinery transports, and the
+    KAM naming is scan-fenced.
+
+==========================================================================
