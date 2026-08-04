@@ -1,0 +1,107 @@
+==============================================================================
+E1.  FIXED POINT AND INVARIANCE AT SCALE
+==============================================================================
+  THE THREE STATEMENTS, PROVED FIRST, THEN CHECKED NUMERICALLY.
+  (a) FOURIER.  C_d is the multiples of n/d; its DFT at r is sum_k e^{-2pi i r k/d}
+      = d if d | r, else 0.  So DFT(C_d) = d * C_{n/d}: comb -> comb, d -> n/d, and
+      the self-dual fixed point is d^2 = n.
+  (b) DILATION.  For a unit u mod n, x -> ux permutes the multiples of n/d (u is
+      invertible), so u * C_d = C_d for EVERY unit and EVERY d: every comb is
+      gauge-invariant, not just some.
+  (c) FOLD.  Squaring is x -> 2x in index space, sending multiples of n/d to
+      multiples of 2n/d, i.e. mu_d -> mu_{d/2} when d is even.  For ODD d, 2 is
+      invertible mod d, so x -> 2x permutes mu_d and the image is mu_d itself.
+
+  Numerical check, n = 8 .. 1024 (powers of two) plus 12, 24, 36, 40 to exercise
+  odd divisors; ALL divisors d of each n.  DFT checked exactly for n <= 256 and by
+  the support/height identity beyond (the O(n^2) DFT is the only cost).
+  (a) comb -> comb under Fourier: 91/91 (d -> n/d);  self-dual combs d^2 = n at [(16, 4), (64, 8), (256, 16), (1024, 32), (36, 6)]
+  (b) dilation invariance u * C_d = C_d: 10556/10556 (comb, unit) pairs
+  (c) fold image law (mu_{d/2} for even d, mu_d for odd d): 91/91
+
+==============================================================================
+E2.  THE UNCERTAINTY LANDSCAPE
+==============================================================================
+  PRE-REGISTERED DICHOTOMY: do sporadic-pair differences sit near the saturation
+  floor |supp f| * |supp f_hat| = n (structured) or at the matched null's generic
+  heights?  Either answer is the result.  My prediction, written before running:
+  NEAR THE NULL -- the sporadic sector has looked generic in every basis so far
+  (R159 valuations, R177 surplus, my multiplicative tomography).
+
+  CONVENTION, STATED.  (i) and (ii) use the complex DFT, where Donoho-Stark gives
+  the >= n bound.  (iii) uses the F_p syndrome over ALL n rows, as the commission
+  specifies; the >= n bound is a characteristic-zero theorem and need NOT hold mod
+  p, so a product below n there is a measurement, not an error.
+
+  (i) COMBS -- the calibration gate:
+      |supp f| * |supp f_hat| = n exactly for 39/39 combs (n = 8..256, all d) -- the floor, and the gate is green
+  (ii) COMB PERTURBATIONS at n = 64 (all d, every single-site perturbation):
+         move: 152 perturbations, product/n min 1.00 median 8.00 max 32.00; fraction still at the floor 0.053
+          add: 321 perturbations, product/n min 1.00 median 5.00 max 33.00; fraction still at the floor 0.003
+       remove: 126 perturbations, product/n min 1.00 median 63.00 max 63.00; fraction still at the floor 0.016
+  (iii) SPORADIC DIFFERENCES vs MATCHED NULL (F_p syndrome, all n rows):
+      cell n=16 t=6 p=97: 264 distinct sporadic differences, 6 block
+        sporadic product/n : min 3.50  mean 6.65  max 8.12   at the floor (=n): 0/264
+        matched null       : min 3.75  mean 8.66  max 11.25   at the floor: 0/4000
+        block (control)    : min 1.00  mean 1.33  max 1.50
+      cell n=16 t=8 p=97: 288 distinct sporadic differences, 9 block
+        sporadic product/n : min 3.50  mean 6.90  max 11.38   at the floor (=n): 0/288
+        matched null       : min 3.00  mean 9.00  max 13.12   at the floor: 0/4000
+        block (control)    : min 1.00  mean 1.44  max 2.00
+
+==============================================================================
+E3.  THE TWO-OBSERVER BUDGET SPLIT
+==============================================================================
+  The comb C_d has d nonzero positions and n/d nonzero spectral rows.  A probing
+  observer that samples coordinates uniformly WITHOUT replacement first hits the
+  support after (n+1)/(k+1) draws in expectation, k = the support size.  So the
+  positional observer pays (n+1)/(d+1) ~ n/d and the spectral observer pays
+  (n+1)/(n/d+1) ~ d.  The product of the two budgets is ~ n, and they are EQUAL
+  exactly at the self-dual comb d^2 = n.  Measured (exact expectations, and a
+  simulation as a cross-check) at n = 64:
+       d  |supp f|  |supp f_hat|  pos cost  spec cost  product  sim pos  sim spec
+       1         1            64     32.50       1.00    32.50    32.30      1.00
+       2         2            32     21.67       1.97    42.68    21.02      1.93
+       4         4            16     13.00       3.82    49.71    13.26      3.83
+       8         8             8      7.22       7.22    52.16     7.60      7.38
+      16        16             4      3.82      13.00    49.71     3.82     13.55
+      32        32             2      1.97      21.67    42.68     2.03     21.84
+      64        64             1      1.00      32.50    32.50     1.00     32.98
+    -> the two budgets cross exactly at d = 8 = sqrt(64), the self-dual comb; the
+       equal-budget claim holds THERE and only there, and the product of the two
+       expectations is (n+1)^2/((d+1)(n/d+1)), which is ~ n away from the ends.
+
+==============================================================================
+E4.  GAUGE ORBITS UNDER THE UNIT ACTION
+==============================================================================
+  THE FIXED-POINT QUESTION, ANSWERED STRUCTURALLY FIRST.  The unit action x -> ux
+  partitions Z/n into SHELLS by gcd: shell_e = {x : gcd(x, n) = e}, one per divisor
+  e of n, and each shell is a single orbit.  So a SET is dilation-invariant iff it
+  is a UNION OF SHELLS -- there are 2^{#divisors} of those.  The combs are the
+  unions that are DOWNWARD CLOSED (C_d = union of shells e with (n/d) | e), of which
+  there are only #divisors + 1.  PREDICTION: size-1 orbits are strictly MORE than
+  the combs whenever n has at least 3 divisors.  Measured exhaustively:
+    n = 8: 4 shells {1: 4, 2: 2, 4: 1, 8: 1}
+      orbit-size spectrum over all 2^8 subsets: {1: 16, 2: 80, 4: 160}
+      size-1 orbits (dilation-invariant sets): 16 measured, 2^4 = 16 predicted (unions of shells) -> MATCH
+      of which combs: 4  -> the fixed points are a STRICTLY LARGER family than the combs (16 vs 4)
+      every comb is a fixed point: yes
+    n = 16: 5 shells {1: 8, 2: 4, 4: 2, 8: 1, 16: 1}
+      orbit-size spectrum over all 2^16 subsets: {1: 32, 2: 416, 4: 4416, 8: 60672}
+      size-1 orbits (dilation-invariant sets): 32 measured, 2^5 = 32 predicted (unions of shells) -> MATCH
+      of which combs: 5  -> the fixed points are a STRICTLY LARGER family than the combs (32 vs 5)
+      every comb is a fixed point: yes
+  BLOCK vs SPORADIC differences tagged (n=16, t=6, q=2, p=97), orbit size of the
+  SUPPORT SET under dilation:
+         BLOCK: orbit sizes {1: 2, 2: 4}
+      SPORADIC: orbit sizes {2: 12, 4: 28, 8: 224}
+
+==============================================================================
+SUMMARY
+==============================================================================
+  E1: all three statements proved and verified at scale (counts above).
+  E2: the dichotomy verdict is in the (iii) table -- read sporadic against null.
+  E3: budgets (n+1)/(d+1) and (n+1)/(n/d+1); equal exactly at the self-dual comb.
+  E4: size-1 orbits are the UNIONS OF SHELLS, strictly more than the combs.
+  Counting law: lens on family B; R222 adjudicates.
+  manifest written to comb_suite_manifest.json

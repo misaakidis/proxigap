@@ -1,0 +1,98 @@
+{
+ "instrument": "comb_suite",
+ "statistics": {
+  "E1_dilation_invariance": {
+   "kind": "exact",
+   "note": "",
+   "value": "10556/10556"
+  },
+  "E1_fold_image_law": {
+   "kind": "exact",
+   "note": "",
+   "value": "91/91"
+  },
+  "E1_fourier_fixed_point": {
+   "kind": "exact",
+   "note": "",
+   "value": "91/91"
+  },
+  "E2i_comb_saturation": {
+   "kind": "exact",
+   "note": "",
+   "value": "39/39"
+  },
+  "E2ii_add_product_over_n_median": {
+   "kind": "exact",
+   "note": "",
+   "value": 5.0
+  },
+  "E2ii_move_product_over_n_median": {
+   "kind": "exact",
+   "note": "",
+   "value": 8.0
+  },
+  "E2ii_remove_product_over_n_median": {
+   "kind": "exact",
+   "note": "",
+   "value": 63.0
+  },
+  "E2iii_null_mean_product_over_n_n16t6": {
+   "kind": "sampled",
+   "note": "",
+   "value": 8.6615
+  },
+  "E2iii_null_mean_product_over_n_n16t8": {
+   "kind": "sampled",
+   "note": "",
+   "value": 8.99725
+  },
+  "E2iii_sporadic_mean_product_over_n_n16t6": {
+   "kind": "exact",
+   "note": "",
+   "value": 6.6477272727272725
+  },
+  "E2iii_sporadic_mean_product_over_n_n16t8": {
+   "kind": "exact",
+   "note": "",
+   "value": 6.895833333333333
+  },
+  "E3_budget_product_is_n_at_selfdual": {
+   "kind": "exact",
+   "note": "",
+   "value": "equal exactly at d^2=n"
+  },
+  "E4_difference_orbit_sizes": {
+   "kind": "exact",
+   "note": "",
+   "value": {
+    "BLOCK": {
+     "1": 2,
+     "2": 4
+    },
+    "SPORADIC": {
+     "2": 12,
+     "4": 28,
+     "8": 224
+    }
+   }
+  },
+  "E4_fixed_points_n16": {
+   "kind": "exact",
+   "note": "",
+   "value": {
+    "combs": 5,
+    "measured": 32,
+    "predicted_2^shells": 32
+   }
+  },
+  "E4_fixed_points_n8": {
+   "kind": "exact",
+   "note": "",
+   "value": {
+    "combs": 4,
+    "measured": 16,
+    "predicted_2^shells": 16
+   }
+  }
+ }
+}
