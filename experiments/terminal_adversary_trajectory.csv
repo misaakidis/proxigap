@@ -1,0 +1,7 @@
+statistic,value
+n,65536
+band,8192
+frequencies_evading_all_probes,8192
+frequencies_evading_all_probes_out_of_band,0
+frequencies_evading_nonfinal_probes,32768
+frequencies_evading_nonfinal_probes_out_of_band,24576

@@ -1,0 +1,909 @@
+{
+ "detection": {
+  "babybear|corrupt_k4096": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3552
+  },
+  "babybear|honest": {
+   "audit": 0,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 32,
+   "viol": 0
+  },
+  "babybear|patchall_k4096": {
+   "audit": 0,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2653,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3552,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 0
+  },
+  "babybear|patchdown_k4096_L0": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 256,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3296
+  },
+  "babybear|patchdown_k4096_L1": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 512,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3040
+  },
+  "babybear|patchdown_k4096_L10": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 699,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2816,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 736
+  },
+  "babybear|patchdown_k4096_L11": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 1411,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3072,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 480
+  },
+  "babybear|patchdown_k4096_L12": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2453,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3328,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 224
+  },
+  "babybear|patchdown_k4096_L13": {
+   "audit": 0,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2653,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3552,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 0
+  },
+  "babybear|patchdown_k4096_L2": {
+   "audit": 32,
+   "fold_fail_inst": 1,
+   "foldc": 13312,
+   "foldf": 1,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 768,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2784
+  },
+  "babybear|patchdown_k4096_L3": {
+   "audit": 32,
+   "fold_fail_inst": 7,
+   "foldc": 13312,
+   "foldf": 12,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1024,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2528
+  },
+  "babybear|patchdown_k4096_L4": {
+   "audit": 32,
+   "fold_fail_inst": 4,
+   "foldc": 13312,
+   "foldf": 5,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1280,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2272
+  },
+  "babybear|patchdown_k4096_L5": {
+   "audit": 32,
+   "fold_fail_inst": 14,
+   "foldc": 13312,
+   "foldf": 27,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1536,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2016
+  },
+  "babybear|patchdown_k4096_L6": {
+   "audit": 32,
+   "fold_fail_inst": 19,
+   "foldc": 13312,
+   "foldf": 42,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1792,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1760
+  },
+  "babybear|patchdown_k4096_L7": {
+   "audit": 32,
+   "fold_fail_inst": 29,
+   "foldc": 13312,
+   "foldf": 82,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2048,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1504
+  },
+  "babybear|patchdown_k4096_L8": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 194,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2304,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1248
+  },
+  "babybear|patchdown_k4096_L9": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 346,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2560,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 992
+  },
+  "babybear|patchfinalonly_k4096": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 896,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 224,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 3328
+  },
+  "babybear|spectral_j8192": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 32,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 32
+  },
+  "goldilocks|corrupt_k4096": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3552
+  },
+  "goldilocks|honest": {
+   "audit": 0,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 32,
+   "viol": 0
+  },
+  "goldilocks|patchall_k4096": {
+   "audit": 0,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2675,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3552,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 0
+  },
+  "goldilocks|patchdown_k4096_L0": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 256,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3296
+  },
+  "goldilocks|patchdown_k4096_L1": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 512,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 3040
+  },
+  "goldilocks|patchdown_k4096_L10": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 713,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2816,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 736
+  },
+  "goldilocks|patchdown_k4096_L11": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 1406,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3072,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 480
+  },
+  "goldilocks|patchdown_k4096_L12": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2448,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3328,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 224
+  },
+  "goldilocks|patchdown_k4096_L13": {
+   "audit": 0,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 2675,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 3552,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 0
+  },
+  "goldilocks|patchdown_k4096_L2": {
+   "audit": 32,
+   "fold_fail_inst": 1,
+   "foldc": 13312,
+   "foldf": 2,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 768,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2784
+  },
+  "goldilocks|patchdown_k4096_L3": {
+   "audit": 32,
+   "fold_fail_inst": 2,
+   "foldc": 13312,
+   "foldf": 3,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1024,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2528
+  },
+  "goldilocks|patchdown_k4096_L4": {
+   "audit": 32,
+   "fold_fail_inst": 9,
+   "foldc": 13312,
+   "foldf": 15,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1280,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2272
+  },
+  "goldilocks|patchdown_k4096_L5": {
+   "audit": 32,
+   "fold_fail_inst": 11,
+   "foldc": 13312,
+   "foldf": 22,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1536,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 2016
+  },
+  "goldilocks|patchdown_k4096_L6": {
+   "audit": 32,
+   "fold_fail_inst": 19,
+   "foldc": 13312,
+   "foldf": 50,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 1792,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1760
+  },
+  "goldilocks|patchdown_k4096_L7": {
+   "audit": 32,
+   "fold_fail_inst": 27,
+   "foldc": 13312,
+   "foldf": 107,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2048,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1504
+  },
+  "goldilocks|patchdown_k4096_L8": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 182,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2304,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 1248
+  },
+  "goldilocks|patchdown_k4096_L9": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 370,
+   "fviol": 224,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 2560,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 992
+  },
+  "goldilocks|patchfinalonly_k4096": {
+   "audit": 32,
+   "fold_fail_inst": 32,
+   "foldc": 13312,
+   "foldf": 894,
+   "fviol": 0,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 224,
+   "term": 32,
+   "term_fail_inst": 0,
+   "verify": 0,
+   "viol": 3328
+  },
+  "goldilocks|spectral_j8192": {
+   "audit": 32,
+   "fold_fail_inst": 0,
+   "foldc": 13312,
+   "foldf": 0,
+   "fviol": 32,
+   "merk": 0,
+   "merk_fail_inst": 0,
+   "n": 32,
+   "patch": 0,
+   "term": 0,
+   "term_fail_inst": 32,
+   "verify": 0,
+   "viol": 32
+  }
+ },
+ "forward_laws": [
+  {
+   "G": 111,
+   "O": 111,
+   "generated_from": "probe total from (log n, blowup, syn len)",
+   "holds": true,
+   "law": "T1"
+  },
+  {
+   "G": 111,
+   "O": 111,
+   "generated_from": "rank(P u T) = rank(P) (terminal in probes)",
+   "holds": true,
+   "law": "T2"
+  },
+  {
+   "G": 111,
+   "O": 111,
+   "generated_from": "same, Goldilocks",
+   "holds": true,
+   "law": "T2b"
+  },
+  {
+   "G": 1,
+   "O": 1,
+   "generated_from": "final-layer solution dim = 1 (the constants)",
+   "holds": true,
+   "law": "T3"
+  },
+  {
+   "G": 0,
+   "O": 0,
+   "generated_from": "faithful fold + all probes <=> in the code",
+   "holds": true,
+   "law": "T4"
+  },
+  {
+   "G": [
+    1,
+    1
+   ],
+   "O": [
+    1,
+    1
+   ],
+   "generated_from": "spectral(j) violates exactly 1 probe, at the final layer",
+   "holds": true,
+   "law": "T5"
+  },
+  {
+   "G": [
+    0,
+    32
+   ],
+   "O": [
+    0,
+    32
+   ],
+   "generated_from": "patchall: 0 probe violations, terminal constant",
+   "holds": true,
+   "law": "T6"
+  },
+  {
+   "G": [
+    7,
+    104
+   ],
+   "O": [
+    7,
+    104
+   ],
+   "generated_from": "patchfinalonly: 7 patched, 104 probes still violated",
+   "holds": true,
+   "law": "T7"
+  },
+  {
+   "G": 28.0,
+   "O": 28.0,
+   "generated_from": "patchfinalonly round-12 fold fails = 32*7/8",
+   "holds": true,
+   "law": "T8"
+  },
+  {
+   "G": 83,
+   "O": 83,
+   "generated_from": "patchall fold failures, from the patch fractions",
+   "holds": true,
+   "law": "T9"
+  },
+  {
+   "G": [
+    64,
+    0,
+    64
+   ],
+   "O": [
+    64,
+    0,
+    64
+   ],
+   "generated_from": "honest: verify accepts, audit silent, terminal ok",
+   "holds": true,
+   "law": "T10"
+  }
+ ],
+ "frontier": [
+  {
+   "L": 0,
+   "audit": 1.0,
+   "fold_fails": 0.0,
+   "patched": 8.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 103.0
+  },
+  {
+   "L": 1,
+   "audit": 1.0,
+   "fold_fails": 0.0,
+   "patched": 16.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 95.0
+  },
+  {
+   "L": 2,
+   "audit": 1.0,
+   "fold_fails": 0.03125,
+   "patched": 24.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 87.0
+  },
+  {
+   "L": 3,
+   "audit": 1.0,
+   "fold_fails": 0.375,
+   "patched": 32.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 79.0
+  },
+  {
+   "L": 4,
+   "audit": 1.0,
+   "fold_fails": 0.15625,
+   "patched": 40.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 71.0
+  },
+  {
+   "L": 5,
+   "audit": 1.0,
+   "fold_fails": 0.84375,
+   "patched": 48.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 63.0
+  },
+  {
+   "L": 6,
+   "audit": 1.0,
+   "fold_fails": 1.3125,
+   "patched": 56.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 55.0
+  },
+  {
+   "L": 7,
+   "audit": 1.0,
+   "fold_fails": 2.5625,
+   "patched": 64.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 47.0
+  },
+  {
+   "L": 8,
+   "audit": 1.0,
+   "fold_fails": 6.0625,
+   "patched": 72.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 39.0
+  },
+  {
+   "L": 9,
+   "audit": 1.0,
+   "fold_fails": 10.8125,
+   "patched": 80.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 31.0
+  },
+  {
+   "L": 10,
+   "audit": 1.0,
+   "fold_fails": 21.84375,
+   "patched": 88.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 23.0
+  },
+  {
+   "L": 11,
+   "audit": 1.0,
+   "fold_fails": 44.09375,
+   "patched": 96.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 15.0
+  },
+  {
+   "L": 12,
+   "audit": 1.0,
+   "fold_fails": 76.65625,
+   "patched": 104.0,
+   "terminal": 0.0,
+   "verify": 0.0,
+   "violated": 7.0
+  },
+  {
+   "L": 13,
+   "audit": 0.0,
+   "fold_fails": 82.90625,
+   "patched": 111.0,
+   "terminal": 1.0,
+   "verify": 0.0,
+   "violated": 0.0
+  }
+ ],
+ "instrument": "terminal_check_adversary",
+ "runtime_seconds": 0.0,
+ "stats": {
+  "R2_survival_probability": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": 1.262177448353619e-29
+  },
+  "R3_grinding_bits_babybear": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": 217
+  },
+  "_epistemic_legend": {
+   "exact": "enumeration, rank over the real field, or closed-form arithmetic",
+   "lift_dependent": "depends on a representative choice (none used here)",
+   "sampled": "estimated from a finite number of seeds"
+  },
+  "forward_laws": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": [
+    11,
+    11
+   ]
+  },
+  "frequencies_evading_all_probes_out_of_band": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "frequencies_evading_nonfinal_out_of_band_fraction": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0.4286
+  },
+  "joint_rank": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 111
+  },
+  "patchall_audit_fires": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    0,
+    32
+   ]
+  },
+  "patchall_fold_failures_observed": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": 82.9
+  },
+  "patchall_fold_failures_predicted": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": 82.8
+  },
+  "patchall_terminal_constant": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    32,
+    32
+   ]
+  },
+  "patchall_verify_accepts": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    0,
+    32
+   ]
+  },
+  "probe_rank": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 111
+  },
+  "terminal_check_is_free_for_adversary": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": true
+  },
+  "terminal_rank": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 7
+  },
+  "validation_all_pass": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": true
+  }
+ },
+ "validation": {
+  "V1_probe_total_111": true,
+  "V2_enumerations_agree": true,
+  "V3_honest_control": true,
+  "V4_full_probe_set": true
+ }
+}

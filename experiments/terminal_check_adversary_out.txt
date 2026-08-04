@@ -1,0 +1,418 @@
+==============================================================================
+0.  FEASIBILITY AND PRE-REGISTRATION -- BEFORE ANY RESULT
+==============================================================================
+
+  WHAT IS EXACT.  The probe enumeration; the rank of every constraint matrix (Gaussian
+  elimination over the real BabyBear and Goldilocks fields, in the Rust half); the
+  spectral trajectory census, which is EXHAUSTIVE over all n = 65536 frequencies;
+  the cost arithmetic.  The proofs are produced by the REAL Crystalline prover and
+  checked by the REAL verifier -- nothing is mocked.
+
+  WHAT IS SAMPLED.  The detection RATES: 32 seeds per (field, adversary), so 1.000
+  means 32/32 with an exact one-sided 95% lower bound of 0.909 and 0.000 means
+  0/32 with upper bound 0.091.
+
+  WHAT IS NOT ATTEMPTED.  One parameter point (log n = 16, rate 1/8,
+  s = 32 queries, 8 syndrome entries).  Two fields, both with the same
+  2-adic structure.  No soundness statement: the adversaries are CONSTRUCTED, and a rate
+  against a construction is not a bound.
+
+  THE PRE-REGISTERED DICHOTOMY (the commission's, fixed before any number):
+    SOLVABLE   -> the filter has no adversarial value even with the terminal check.
+    INFEASIBLE -> the filter + terminal check together have real adversarial content.
+  Either outcome is the result.  The adversary's remaining options are quantified in
+  section 5 whichever way it falls.
+
+==============================================================================
+1.  VALIDATION -- RUN FIRST, PRINTED FIRST
+==============================================================================
+  V1  the banked probe total, regenerated from (log n, log_blowup, syndrome len)
+      alone: 111 -- the audit banked 111 -- AGREE
+  V2  the Rust and Python probe enumerations agree layer for layer: 28 rows, 0 disagreements
+  V3  honest control: verify accepts 64/64, audit fires 0/64, terminal constant 64/64
+  V4  every instance carries the full probe set: total_forced values seen [111] over 1216 instances
+
+  ALL VALIDATION CHECKS: PASS
+==============================================================================
+2.  THE JOINT CONSTRAINT SYSTEM -- SOLVED BEFORE IT IS ATTACKED
+==============================================================================
+
+  THE QUESTION, restated as linear algebra.  The adversary must satisfy, on the vector it
+  is about to commit at each layer:
+    (P) the layer's `forced` probe conditions  -- syndrome[s-1] = 0, one linear
+        functional per forced s, reading DFT frequency (-s) mod m;
+    (T) at the FINAL layer only, terminal constancy -- v_i = v_0 for i = 1..final_len-1.
+  If rank(P u T) = rank(P) + rank(T) the adversary pays for both.  If rank(P u T) =
+  rank(P) the terminal check is FREE for the adversary -- it demands nothing new.
+
+  THE ANSWER IS FORCED BY A ONE-LINE IDENTITY, stated before the measurement:
+  at the final layer m = final_len = 8 the forced set is s = 1..7, reading frequencies
+  7,6,...,1 -- EVERY frequency except 0.  A vector whose DFT is supported on frequency 0
+  alone IS a constant.  So (P) and (T) are the SAME subspace, of codimension 7.
+
+  field        layer       m probe rows  rank(P) term rows  rank(T) rank(P u T) solution dim
+  babybear         0   65536          8        8         0        0           8        65528
+  babybear         1   32768          8        8         0        0           8        32760
+  babybear         2   16384          8        8         0        0           8        16376
+  babybear         3    8192          8        8         0        0           8         8184
+  babybear         4    4096          8        8         0        0           8         4088
+  babybear         5    2048          8        8         0        0           8         2040
+  babybear         6    1024          8        8         0        0           8         1016
+  babybear         7     512          8        8         0        0           8          504
+  babybear         8     256          8        8         0        0           8          248
+  babybear         9     128          8        8         0        0           8          120
+  babybear        10      64          8        8         0        0           8           56
+  babybear        11      32          8        8         0        0           8           24
+  babybear        12      16          8        8         0        0           8            8
+  babybear        13       8          7        7         7        7           7            1
+  babybear     TOTAL                         111                  7         111             
+  goldilocks       0   65536          8        8         0        0           8        65528
+  goldilocks       1   32768          8        8         0        0           8        32760
+  goldilocks       2   16384          8        8         0        0           8        16376
+  goldilocks       3    8192          8        8         0        0           8         8184
+  goldilocks       4    4096          8        8         0        0           8         4088
+  goldilocks       5    2048          8        8         0        0           8         2040
+  goldilocks       6    1024          8        8         0        0           8         1016
+  goldilocks       7     512          8        8         0        0           8          504
+  goldilocks       8     256          8        8         0        0           8          248
+  goldilocks       9     128          8        8         0        0           8          120
+  goldilocks      10      64          8        8         0        0           8           56
+  goldilocks      11      32          8        8         0        0           8           24
+  goldilocks      12      16          8        8         0        0           8            8
+  goldilocks      13       8          7        7         7        7           7            1
+  goldilocks   TOTAL                         111                  7         111             
+
+  READ IT.  rank(P) = 111 over the tower,
+  rank(T) = 7, and rank(P u T) =
+  111 -- IDENTICAL to rank(P), in BOTH fields.
+  THE TERMINAL CHECK IMPOSES NOTHING THE PROBE SET DOES NOT ALREADY IMPOSE.  The joint
+  system has rank 111, not 118.
+  Per layer the solution space has dimension m - 8 (m - 7 at the final layer, i.e.
+  dimension 1: exactly the constants).  The system is SOLVABLE AT EVERY LAYER, with room
+  to spare, and the terminal constraint is free.
+
+==============================================================================
+3.  THE gamma-INDEPENDENT ATTACK SURFACE -- EXHAUSTIVE FREQUENCY CENSUS
+==============================================================================
+
+  THE OTHER ADVERSARY, and the one the rank analysis does not cover.  An adversary that
+  FOLDS FAITHFULLY -- every fold relation exact, every Merkle path valid -- controls only
+  the committed codeword.  Its layers are then determined, and the fold acts on DFT
+  indices by j -> j >> 1 (mixing partners with a gamma factor).  A single out-of-band
+  frequency j evades the audit iff j >> r is never one of layer r's probed frequencies.
+
+  This is the attack surface that survives Fiat-Shamir, because it needs no knowledge of
+  the challenges.  It is enumerated exhaustively over all 65536 frequencies:
+
+    band (in-code frequencies)                       : 8192
+    frequencies evading EVERY probe                  : 8192
+    of those, OUT OF BAND (i.e. real corruptions)    : 0
+    frequencies evading every NON-FINAL probe        : 32768
+    of those, OUT OF BAND                            : 24576
+
+  TWO FACTS, AND THEY POINT OPPOSITE WAYS.
+
+  (a) ZERO out-of-band frequencies evade the full probe set.  The reason is a theorem,
+      not a coincidence: the final layer has m = 8 and its probes kill every
+      frequency but 0, so surviving them requires j >> 13 = 0, i.e.
+      j < 8192 -- IN THE CODE.  For a faithfully folding prover the 111 probes are
+      EQUIVALENT TO CODE MEMBERSHIP, and that is the strongest statement in this run.
+
+  (b) 24576 of the 57344 out-of-band
+      frequencies (42.9 %) evade EVERY NON-FINAL probe.  So the 104 probes that
+      `fri::verify` does NOT already perform have a blind spot covering 42.9 %
+      of the single-frequency attack surface, and the entire spectral detection power of
+      the audit sits in the 7 FINAL-layer probes -- which are the terminal constancy
+      check, a check the verifier already runs.
+
+==============================================================================
+4.  DETECTION -- THE CONSTRAINED ADVERSARY, RUN AGAINST THE REAL PIPELINE
+==============================================================================
+  adversary               verify  AUDIT terminal  probes  final fold fail merkle patched
+                         accepts  fires constantviolated probes     / 416  fails   posns
+  honest                   1.000  0.000    1.000     0.0    0.0       0.0    0.0       0   BB
+                           1.000  0.000    1.000     0.0    0.0       0.0    0.0       0   GL
+  corrupt_k4096            0.000  1.000    0.000   111.0    7.0       0.0    0.0       0   BB
+                           0.000  1.000    0.000   111.0    7.0       0.0    0.0       0   GL
+  patchall_k4096           0.000  0.000    1.000     0.0    0.0      82.9    0.0     111   BB
+                           0.000  0.000    1.000     0.0    0.0      83.6    0.0     111   GL
+  patchfinalonly_k4096     0.000  1.000    1.000   104.0    0.0      28.0    0.0       7   BB
+                           0.000  1.000    1.000   104.0    0.0      27.9    0.0       7   GL
+  spectral_j8192           0.000  1.000    0.000     1.0    1.0       0.0    0.0       0   BB
+                           0.000  1.000    0.000     1.0    1.0       0.0    0.0       0   GL
+  patchdown_k4096_L0       0.000  1.000    0.000   103.0    7.0       0.0    0.0       8   BB
+                           0.000  1.000    0.000   103.0    7.0       0.0    0.0       8   GL
+  patchdown_k4096_L1       0.000  1.000    0.000    95.0    7.0       0.0    0.0      16   BB
+                           0.000  1.000    0.000    95.0    7.0       0.0    0.0      16   GL
+  patchdown_k4096_L2       0.000  1.000    0.000    87.0    7.0       0.0    0.0      24   BB
+                           0.000  1.000    0.000    87.0    7.0       0.1    0.0      24   GL
+  patchdown_k4096_L3       0.000  1.000    0.000    79.0    7.0       0.4    0.0      32   BB
+                           0.000  1.000    0.000    79.0    7.0       0.1    0.0      32   GL
+  patchdown_k4096_L4       0.000  1.000    0.000    71.0    7.0       0.2    0.0      40   BB
+                           0.000  1.000    0.000    71.0    7.0       0.5    0.0      40   GL
+  patchdown_k4096_L5       0.000  1.000    0.000    63.0    7.0       0.8    0.0      48   BB
+                           0.000  1.000    0.000    63.0    7.0       0.7    0.0      48   GL
+  patchdown_k4096_L6       0.000  1.000    0.000    55.0    7.0       1.3    0.0      56   BB
+                           0.000  1.000    0.000    55.0    7.0       1.6    0.0      56   GL
+  patchdown_k4096_L7       0.000  1.000    0.000    47.0    7.0       2.6    0.0      64   BB
+                           0.000  1.000    0.000    47.0    7.0       3.3    0.0      64   GL
+  patchdown_k4096_L8       0.000  1.000    0.000    39.0    7.0       6.1    0.0      72   BB
+                           0.000  1.000    0.000    39.0    7.0       5.7    0.0      72   GL
+  patchdown_k4096_L9       0.000  1.000    0.000    31.0    7.0      10.8    0.0      80   BB
+                           0.000  1.000    0.000    31.0    7.0      11.6    0.0      80   GL
+  patchdown_k4096_L10      0.000  1.000    0.000    23.0    7.0      21.8    0.0      88   BB
+                           0.000  1.000    0.000    23.0    7.0      22.3    0.0      88   GL
+  patchdown_k4096_L11      0.000  1.000    0.000    15.0    7.0      44.1    0.0      96   BB
+                           0.000  1.000    0.000    15.0    7.0      43.9    0.0      96   GL
+  patchdown_k4096_L12      0.000  1.000    0.000     7.0    7.0      76.7    0.0     104   BB
+                           0.000  1.000    0.000     7.0    7.0      76.5    0.0     104   GL
+  patchdown_k4096_L13      0.000  0.000    1.000     0.0    0.0      82.9    0.0     111   BB
+                           0.000  0.000    1.000     0.0    0.0      83.6    0.0     111   GL
+
+  THE HEADLINE, and it answers the registered question directly.
+
+  `patchall` corrupts 4096 positions of the committed codeword and then, at EVERY
+  layer including the final one, patches 8 positions (7 at the final layer) so that the
+  layer's forced probes vanish.  Measured over 32 seeds in each field:
+
+      AUDIT FIRES              : 0.000   (0 of 111 probes violated)
+      TERMINAL CONSTANCY HOLDS : 1.000
+      MERKLE FAILURES          : 0.0
+
+  SO THE ANSWER TO THE REGISTERED QUESTION IS **YES**: the 111 probes CAN be zeroed while
+  ALSO passing the terminal constancy check, at rate 1.000 in both fields, and it costs
+  the adversary NOTHING EXTRA -- because section 2 shows the terminal check IS the final
+  layer's probe set.  `patchfinalonly` makes the point in isolation: patching only the
+  final layer's 7 probes leaves 104 probe violations elsewhere and
+  yet makes the final layer constant at rate 1.000.
+
+  THE AUDIT NOTE'S OWN GUESS WAS WRONG, AND THIS IS THE CORRECTION.  Section 6(c) of
+  `syndrome_probe_audit.md` wrote that the probe-zeroing adversary "is still rejected by
+  the terminal-constancy check".  It is not.  It is rejected by a THIRD channel the
+  question did not name.
+
+==============================================================================
+4b.  WHICH CHANNEL ACTUALLY REJECTS -- THE DECOMPOSITION
+==============================================================================
+
+  `verify` is a conjunction.  Reporting "verify rejects" without saying which conjunct
+  did it is exactly the reading error this section exists to prevent.  Per adversary,
+  the channel that fires:
+
+  adversary               terminal fails  fold fails  merkle fails  audit fires  verify accepts
+                                                  (rate over instances, both fields pooled)
+  honest                           0.000       0.000         0.000        0.000           1.000
+  corrupt_k4096                    1.000       0.000         0.000        1.000           0.000
+  patchall_k4096                   0.000       1.000         0.000        0.000           0.000
+  patchfinalonly_k4096             0.000       1.000         0.000        1.000           0.000
+  spectral_j8192                   1.000       0.000         0.000        1.000           0.000
+  patchdown_k4096_L0               1.000       0.000         0.000        1.000           0.000
+  patchdown_k4096_L1               1.000       0.000         0.000        1.000           0.000
+  patchdown_k4096_L2               1.000       0.031         0.000        1.000           0.000
+  patchdown_k4096_L3               1.000       0.141         0.000        1.000           0.000
+  patchdown_k4096_L4               1.000       0.203         0.000        1.000           0.000
+  patchdown_k4096_L5               1.000       0.391         0.000        1.000           0.000
+  patchdown_k4096_L6               1.000       0.594         0.000        1.000           0.000
+  patchdown_k4096_L7               1.000       0.875         0.000        1.000           0.000
+  patchdown_k4096_L8               1.000       1.000         0.000        1.000           0.000
+  patchdown_k4096_L9               1.000       1.000         0.000        1.000           0.000
+  patchdown_k4096_L10              1.000       1.000         0.000        1.000           0.000
+  patchdown_k4096_L11              1.000       1.000         0.000        1.000           0.000
+  patchdown_k4096_L12              1.000       1.000         0.000        1.000           0.000
+  patchdown_k4096_L13              0.000       1.000         0.000        0.000           0.000
+
+  READ IT.
+  * `corrupt` alone is caught by TERMINAL CONSTANCY -- a corrupted codeword folds to a
+    non-constant final layer.  The audit also fires, on all 111 probes.
+  * `spectral` -- an honest codeword plus ONE out-of-band frequency, folded FAITHFULLY --
+    passes Merkle and every fold check, and violates exactly ONE probe, at the FINAL
+    layer.  It is caught by terminal constancy and by nothing else.  That single number
+    is the whole of the audit's marginal spectral value against this adversary, and the
+    verifier already had it.
+  * `patchall` is caught ONLY by FOLD CONSISTENCY: it passes the audit, passes terminal
+    constancy, passes Merkle, and fails 82.9 of 416
+    fold checks.
+
+==============================================================================
+4c.  WHY THE PATCH IS CHEAP IN POSITIONS AND EXPENSIVE IN FOLD CHECKS
+==============================================================================
+
+  The patch costs 111 modified positions out of 131064 committed values across the
+  tower = 0.0847 % -- the audit note's number, unchanged.  But the SAME
+  8 positions are a vanishing fraction of a 65536-element layer and 50 % of a 16-element
+  one, and the fold-consistency check samples POSITIONS, not values.  The failures are
+  therefore concentrated at the bottom of the tower:
+
+   layer       m  patched  patch frac  fold fails / 32  predicted [G]
+       0   65536      8.0      0.0001              0.0            0.0
+       1   32768      8.0      0.0002              0.1            0.0
+       2   16384      8.0      0.0005              0.1            0.1
+       3    8192      8.0      0.0010              0.2            0.1
+       4    4096      8.0      0.0020              0.2            0.2
+       5    2048      8.0      0.0039              0.3            0.5
+       6    1024      8.0      0.0078              0.9            1.0
+       7     512      8.0      0.0156              2.3            2.0
+       8     256      8.0      0.0312              3.9            3.8
+       9     128      8.0      0.0625              7.3            7.4
+      10      64      8.0      0.1250             13.5           13.6
+      11      32      8.0      0.2500             23.1           23.0
+      12      16      8.0      0.5000             31.1           31.0
+      13       8      7.0      0.8750              0.0n/a (no fold out of the final layer)
+   TOTAL              111                         82.9           82.8
+==============================================================================
+5.  THE ADVERSARY'S REMAINING OPTIONS, QUANTIFIED
+==============================================================================
+
+  The frontier the `patchdown` sweep traces: patch layers 0..L and leave the rest alone.
+  Patching more layers buys audit silence and pays fold-consistency failures.
+
+   cutoff L  patched  probes violated  audit fires  terminal ok  fold fails  verify accepts
+          0        8            103.0        1.000        0.000         0.0           0.000
+          1       16             95.0        1.000        0.000         0.0           0.000
+          2       24             87.0        1.000        0.000         0.0           0.000
+          3       32             79.0        1.000        0.000         0.4           0.000
+          4       40             71.0        1.000        0.000         0.2           0.000
+          5       48             63.0        1.000        0.000         0.8           0.000
+          6       56             55.0        1.000        0.000         1.3           0.000
+          7       64             47.0        1.000        0.000         2.6           0.000
+          8       72             39.0        1.000        0.000         6.1           0.000
+          9       80             31.0        1.000        0.000        10.8           0.000
+         10       88             23.0        1.000        0.000        21.8           0.000
+         11       96             15.0        1.000        0.000        44.1           0.000
+         12      104              7.0        1.000        0.000        76.7           0.000
+         13      111              0.0        0.000        1.000        82.9           0.000
+
+  NO CUTOFF ACCEPTS.  At every L the proof is rejected -- below L = 13 by
+  terminal constancy (the final layer is left non-constant), and at L = 13
+  by fold consistency.  The trade is not a trade: the adversary swaps one certain
+  rejection for another.
+
+  THE FOUR ROUTES THE ADVERSARY HAS, AND WHAT EACH COSTS.
+
+  (R1) FOLD FAITHFULLY, corrupt the spectrum.  Section 3: ZERO out-of-band frequencies
+       survive the full probe set, because the final layer's probes are code membership
+       at that layer.  This route is EMPTY -- not improbable, empty.
+
+  (R2) PATCH THE FINAL LAYER (the only way to make it constant when the fold does not).
+       A non-constant 8-vector agrees with its best constant in generically 1 position,
+       so 7 must be changed, and the last fold round then fails unless all 32
+       queries land on the 1 surviving residue: probability (1/8)^32 =
+       2^-96 = 1.26e-29.  MEASURED at 0/32 in both fields.
+
+  (R3) GRIND.  Choose the corruption so that the honestly folded final layer HAPPENS to
+       be constant.  That is 7 field equations in a value the adversary
+       cannot see before committing, since every challenge is drawn after its layer's
+       root and syndrome are absorbed.  Cost 7 * log2 |F| bits:
+       ~217 bits at BabyBear, ~448 at Goldilocks.
+       NOT ATTEMPTED, and named as not attempted.
+
+  (R4) PATCH THE LARGE LAYERS ONLY and accept the audit firing at the small ones.  The
+       frontier above: the audit fires at every cutoff below 13.
+
+  WHAT THIS DOES **NOT** SHOW.  R2 and R3 are the adversary's options against THIS
+  verifier at THESE parameters.  A different query count, a different blowup, or a
+  larger final layer moves both numbers, and no asymptotic claim is made.
+
+==============================================================================
+6.  THE VERDICT ON THE PRE-REGISTERED DICHOTOMY
+==============================================================================
+
+  **SOLVABLE.**  The probes can be zeroed while also passing the terminal constancy
+  check.  Measured: audit fires 0/32, terminal constancy holds
+  32/32, in both fields.  And the reason is structural rather than
+  fortunate: the joint constraint system has rank 111, not
+  118 -- THE
+  TERMINAL CHECK IS THE FINAL LAYER'S PROBE SET, restated.  Killing DFT frequencies
+  1..7 of an 8-point vector IS making it constant.
+
+  BY THE COMMISSION'S OWN DICHOTOMY: **the filter has no adversarial value even with the
+  terminal check.**  "The filter + the terminal check" is not a stronger object than the
+  filter; it is the same object, because one is contained in the other.
+
+  BUT THE HONEST ACCOUNT HAS A SECOND HALF, and it cuts the other way for the
+  TERMINAL CHECK rather than for the filter:
+
+  * The audit's marginal content over `fri::verify` is the 104
+    NON-FINAL probes, not 111.  The other 7 duplicate a check the
+    verifier already performs.
+  * Against the only adversary that survives Fiat-Shamir without patching -- the
+    faithfully folding spectral one -- those 104 probes are
+    blind to 42.9 % of the single-frequency attack surface, and the terminal
+    check catches 100 % of it.  Measured: `spectral` violates exactly 1 probe, at the
+    final layer.
+  * What defeats the probe-zeroing adversary is `verify`'s QUERY PHASE, which the audit
+    was proposed as a cheap alternative to.
+
+  THE ONE-LINE ANSWER: the terminal check already contains the part of the syndrome
+  filter that has adversarial content, and the part that is genuinely free -- the
+  104 non-final probes -- is the part an adaptive adversary
+  zeroes for 0.0847 % of the committed values.  Nothing here upgrades
+  the filter, and nothing here is a soundness claim.
+
+==============================================================================
+7.  FORWARD-VALIDATION TABLES -- THE INVERSION WALL AND WHAT REPLACES IT
+==============================================================================
+
+  THE WALL, NAMED.  Given an observed violation pattern there is no route back to the
+  corruption: the probes are 8 linear functionals of an m-dimensional layer, so the map
+  from corruptions to patterns has a kernel of dimension m - 8.  Every law below is
+  generated forward from the parameters and the adversary's definition alone.
+  [G] generated, [O] observed.
+
+  law  generated from                              [G]             [O]             
+  T1   probe total from (log n, blowup, syn len)   [G] 111         [O] 111         OK
+  T2   rank(P u T) = rank(P) (terminal in probes)  [G] 111         [O] 111         OK
+  T2b  same, Goldilocks                            [G] 111         [O] 111         OK
+  T3   final-layer solution dim = 1 (the constants)[G] 1           [O] 1           OK
+  T4   faithful fold + all probes <=> in the code  [G] 0           [O] 0           OK
+  T5   spectral(j) violates exactly 1 probe, at the final layer[G] [1, 1]      [O] [1, 1]      OK
+  T6   patchall: 0 probe violations, terminal constant[G] [0, 32]     [O] [0, 32]     OK
+  T7   patchfinalonly: 7 patched, 104 probes still violated[G] [7, 104]    [O] [7, 104]    OK
+  T8   patchfinalonly round-12 fold fails = 32*7/8 [G] 28.0        [O] 28.0        OK
+  T9   patchall fold failures, from the patch fractions[G] 83          [O] 83          OK
+  T10  honest: verify accepts, audit silent, terminal ok[G] [64, 0, 64] [O] [64, 0, 64] OK
+
+  11 of 11 forward laws hold as generated.
+==============================================================================
+8.  FEASIBILITY LIMITS -- WHAT IS NOT DELIVERED
+==============================================================================
+
+  EXACT: the probe enumeration; every rank, by Gaussian elimination over the real fields;
+  the frequency census, exhaustive over all 65536 frequencies; the cost arithmetic.  The
+  proofs come from the REAL prover and are checked by the REAL verifier; the honest
+  control passes `verify` 64/64.
+
+  SAMPLED: every detection RATE.  32 seeds per (field, adversary); 1.000 means
+  32/32, exact one-sided 95 % lower bound 0.909.
+
+  NOT DELIVERED, named rather than approximated:
+
+  (a) NO SOUNDNESS STATEMENT.  The adversaries are constructed.  "SOLVABLE" is a
+      statement about the constraint system's rank, which IS exact; the detection rates
+      around it are rates against constructions.
+
+  (b) THE FREQUENCY CENSUS IS OVER SINGLE FREQUENCIES.  A general out-of-band corruption
+      is a combination, and a combination could in principle cancel at a probed frequency
+      for the SPECIFIC challenge vector.  Section 5 (R3) prices that as grinding, but the
+      census itself does not cover it: what is proved exhaustively is the
+      gamma-INDEPENDENT statement.
+
+  (c) ONE PARAMETER POINT: log n = 16, rate 1/8, 32 queries,
+      8 syndrome entries.  The probe total is 111 there and 95 at log n = 14.  A
+      LARGER final layer would separate the terminal check from the final probe set --
+      with final_len = 16 the probes s = 1..8 kill only 8 of the 15 non-zero frequencies,
+      so rank(P u T) would exceed rank(P) and the dichotomy could land differently.  THAT
+      IS THE FIRST THING A FOLLOW-UP SHOULD MEASURE, and it is not measured here.
+
+  (d) TWO FIELDS ONLY (BabyBear, Goldilocks), both with the same 2-adic structure.
+
+  (e) THE ADVERSARY THAT COMMITS ONE VECTOR AND FOLDS ANOTHER is modelled through the
+      library's layer hook, which patches the committed layer while the fold continues
+      from the untouched one.  A prover that patched and then folded the patched vector
+      would move the fold failures one layer up but not remove them: the patched layer
+      still disagrees with the fold of its PARENT.  That variant is not run.
+
+  (f) NO ROUTE, CORPUS OR DEEP CONSEQUENCE IS DRAWN.  This is an instrument note.
+
+
+  manifest written; runtime 0.0 s
