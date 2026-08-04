@@ -42608,3 +42608,122 @@ the method lesson sharpened: the way to test a suspiciously repeating null is to
 of its instances was stated over.
 
 ---
+
+## R214 (the ergodic hypothesis, physics half) — **the consolidation sentence clears the restatement test and fails a scope test instead**: "the crystal is an ensemble theory, not a time theory" is *not* a restatement of the two-level fence (which forbids conflating the levels, never says one carries the content) — but it is **over-scoped**, true of the thermodynamic vocabulary and false of the corpus, since harith itself is a **configuration-level** question; and the substantive item banks as **CONDENSATION WITHOUT VALLEYS**, resting on **two ultrametricities that are both real and different** — the domain's (31 balls, 0 partial overlaps) and the overlaps' *absence* (3-subset violation reproduced), which is precisely the glass signature (2026-08-04)
+
+*Adjudicates `notes/ergodic_hypothesis_physics.md`; the pasted physics text is user-supplied encyclopedia
+material and cited as such; **Palmer's review is REGISTERED, NOT FETCHED, and nothing rests on it**.
+Verification in `experiments/r214_ergodic_physics.py`, transcript `experiments/r214_ergodic_physics_out.txt`.
+**Companion to R211, which supplies the absorption verdict this round re-dresses. Counting law; dictionary
+fence on every physics word; BIT-GAIN 0.***
+
+### R214.0 Verdicts
+
+```text
+   ITEM a  THE MAXIMAL-FAILURE PHRASING BANKS, AND IT IS THE ROUND'S CLEANEST SENTENCE.  The crystal is
+   [THM]    the EXTREME OPPOSITE of ergodic: TIME EXPLORES NOTHING -- R211's absorption verdict, every
+   [MAND]   orbit reaching the terminal point within v steps -- WHILE THE ENSEMBLE CARRIES EQUIPARTITION
+            AS AN IDENTITY (R175b).  So the analyst's working assumption, that simulating long is a
+            substitute for many realizations, IS MAXIMALLY FALSE HERE: one trajectory sees one point.
+            EQUIPARTITION WITHOUT ERGODICITY, and the two halves are banked rows in physics costume
+            rather than new content
+   ITEM a2 BUT THE CONSOLIDATION SENTENCE IS ADJUDICATED SEPARATELY, AND IT CLEARS ONE TEST ONLY TO
+   [CORR]   FAIL ANOTHER.  RESTATEMENT TEST FIRST, per R209's discipline: the corpus has extensive
+   [MAND]   ensemble-vs-configuration material -- R162/R167's TWO-LEVEL FENCE, part 12 "the
+            census/ensemble level", R174c's branch-vs-configuration fence, R204's promotion of the
+            fence to general scope -- but EVERY ONE OF THOSE SAYS "KEEP THE LEVELS APART", WHICH IS A
+            DISCIPLINE, NOT A CLAIM ABOUT WHICH LEVEL CARRIES THE CONTENT.  SO THE SENTENCE IS NOT A
+            RESTATEMENT and clears the R209 bar
+   ITEM a3 IT FAILS ON SCOPE INSTEAD, AND THE FAILURE IS DECISIVE.  "The crystal is an ensemble theory,
+   [CORR]   not a time theory" IS FALSE OF THE CORPUS: harith is a CONFIGURATION-LEVEL question -- does
+   [MAND]   a fibre contain a non-block member -- and the syndrome, the band and the whole prize
+            apparatus live at the configuration level.  THE TWO-LEVEL FENCE EXISTS PRECISELY BECAUSE
+            BOTH LEVELS ARE LIVE, so a sentence declaring one of them the theory contradicts the fence
+            it was composed from.  THE PERMITTED FORM IS SCOPED: IN THE THERMODYNAMIC VOCABULARY --
+            equipartition, ergodicity, temperature, mixing -- THE CONTENT IS ENSEMBLE-LEVEL AND TIME
+            CONTRIBUTES NOTHING.  Unscoped, the sentence is forbidden.  And the trimming is the
+            two-level fence applied to a sentence composed FROM the two-level fence, which is the
+            round's small methodological joke and its real lesson
+   ITEM b  THE LIOUVILLE ITEMS RE-CITE, TYPED, AND THE PRECONDITION FAILS TWICE OVER.  Liouville's
+   [PREC]   theorem needs a FLOW (absent: the causal tick is discrete, R206/R211) and a symplectic
+   [MAND]   structure with a nondegenerate Hamiltonian (absent: H is DIAGONAL, R119).  AND THE
+            TEMPTING SUBSTITUTE IS TYPED OUT EXPLICITLY: the pushforward of uniform through the 2-to-1
+            fold IS uniform, which is LIOUVILLE-SHAPED ON A SHRINKING SPACE AND IS NOT LIOUVILLE --
+            Liouville preserves volume on ONE space under a flow, while this maps one space ONTO A
+            SMALLER ONE.  R211's own typing governs and is re-cited, not re-derived
+   ITEM c  THE FPU INVERSION BANKS AS A BY-CONTRAST ROW, ON THE HEATH-BROWN PATTERN R212 ESTABLISHED
+   [NAME]   ONE ROUND AGO.  FPU is near-linear dynamics FAILING TO THERMALIZE DYNAMICALLY -- time not
+            reaching what the ensemble already has.  The crystal is the inversion: DYNAMICS THAT CANNOT
+            THERMALIZE AT ALL, while the ensemble is EXACTLY equipartitioned.  "PHYSICS' PUZZLE IS WHY
+            TIME SOMETIMES FAILS TO REACH WHAT THE ENSEMBLE HAS; THE CRYSTAL'S ANSWER IS THAT TIME WAS
+            NEVER THE MECHANISM."  A CONTRAST, NOT A RESOLUTION -- the crystal does not explain FPU and
+            no round may suggest it does
+   ITEM d  THE SUBSTANTIVE ITEM: CONDENSATION WITHOUT VALLEYS, AND IT RESTS ON TWO ULTRAMETRICITIES
+   [THM]    THAT ARE BOTH REAL AND MUST NEVER BE SUBSTITUTED.  harith IS condensation (R85), an
+   [MAND]   ensemble-level ergodicity-breaking SHAPE.  YET THE CRYSTAL IS PROVABLY NOT A GLASS, and the
+            banked justification is the OVERLAP structure: the overlap distribution is
+            Johnson-scheme/replica-symmetric, and CRYSTAL OVERLAPS ARE PROVABLY NOT ULTRAMETRIC by
+            explicit 3-subset counterexample, WITH ULTRAMETRICITY IDENTIFIED AS THE GLASS SIGNATURE
+   ITEM d2 BOTH HALVES RE-CHECKED HERE RATHER THAN QUOTED.  (i) THE DOMAIN IS ULTRAMETRIC: 31 balls
+   [MEAS]   mu_{2^a} at n = 16, PARTIALLY-OVERLAPPING PAIRS = 0, nested or disjoint always -- the chain
+   [EXACT]  of subgroups.  (ii) THE OVERLAPS ARE NOT: a triple A = (0,1,2,3), B = (0,1,2,4),
+            C = (0,1,3,5) gives pairwise overlaps 3, 2, 3 -- the two smallest DIFFER, which is exactly
+            the ultrametric failure, reproducing the banked counterexample's shape.  SO THE DOMAIN
+            CARRIES ONE ULTRAMETRICITY AND THE OVERLAP STRUCTURE PROVABLY LACKS ANOTHER
+   ITEM d3 AND THAT PAIR IS THE TWO-LEVEL ERROR IN ITS SHARPEST AVAILABLE FORM, WHICH IS WHY THE
+   [MAND]   DISTINCTION IS FENCED RATHER THAN NOTED: BOTH STATEMENTS ARE TRUE OF THE SAME OBJECT ABOUT
+            DIFFERENT STRUCTURES ON IT.  A round quoting "the crystal is ultrametric" for the glass
+            question would be quoting THE WRONG ULTRAMETRICITY and would reverse a banked theorem.  NO
+            ROUND MAY DO SO
+   ITEM d4 FRUSTRATION-FREENESS IS THE FOURTH NAME AND IS NOT THE JUSTIFICATION, which the corpus
+   [MAND]   already decided and this round does not reopen: the banked row DECLINES the upgrade because
+            "frustration-free implies no RSB" is A PHYSICS HEURISTIC AND NOT A THEOREM, so no-glass
+            keeps its OVERLAP-STRUCTURE justification.  Cited, unchanged
+   ITEM d5 THE GLASS PLATEAUS ARE ABSENT WITH REASON, AS EXPECTED, AND THE REASON IS ALREADY BANKED
+   [PREC]   THREE TIMES OVER.  Solid-short/liquid-long behaviour and multiple relaxation timescales
+            need SEVERAL CLOCKS; R154 banks NO ASSEMBLY CLOCK with three measured failures, and R211
+            banks the single absorbing orbit.  ONE CLOCK, ABSORBING, NO PLATEAUS -- the phenomenon
+            cannot be stated, let alone exhibited.  ABSENT-WITH-REASON
+   ITEM d6 PALMER'S COMPONENTS-FORMALIZATION IS REGISTERED FOR A POSSIBLE SCAN AND NOT FETCHED.
+   [OPEN]   NOTHING IN THIS ROW RESTS ON IT, and no round may cite it until a scan lands
+   ITEM e  THE PM2 CONTRAST BANKS AS A FOUNDATIONS ROW ONLY, WITH THE DICTIONARY FENCE LOUD.  Physics
+   [NAME]   derives the impossibility of perpetual motion of the second kind partly from the ERGODIC
+   [MAND]   HYPOTHESIS, which is UNPROVEN.  The crystal prohibits it BY ACCOUNTING -- Landauer (R142),
+            ledger monotonicity, heat death (R157) -- so THE SAME PROHIBITION RESTS ON AN IDENTITY
+            RATHER THAN A HYPOTHESIS, which is the stronger kind of foundation.  BUT THE ROW CONTRASTS
+            FOUNDATIONS AND NOTHING ELSE: the model's second law is ALREADY BANKED as the ledger, this
+            adds no new prohibition, and "stronger foundation" is a statement about the two DERIVATIONS
+            and NOT a claim that the crystal describes any physical system
+   FENCE   VERBATIM.  "THE CRYSTAL IS AN ENSEMBLE THEORY, NOT A TIME THEORY" IS FORBIDDEN UNSCOPED and
+   [MAND]   permitted ONLY as a statement about the THERMODYNAMIC VOCABULARY; harith is a
+            configuration-level question and the two-level fence stands.  THE TWO ULTRAMETRICITIES MAY
+            NEVER BE SUBSTITUTED: the DOMAIN has one, the OVERLAPS provably lack one, and the lack IS
+            the no-glass theorem.  NO-GLASS KEEPS ITS OVERLAP-STRUCTURE JUSTIFICATION; frustration-
+            freeness is a fourth NAME and the "no RSB" implication is a PHYSICS HEURISTIC, not a
+            theorem.  THE FPU ROW IS A CONTRAST AND NOT A RESOLUTION -- the crystal explains nothing
+            about FPU.  LIOUVILLE FAILS AT TWO PRECONDITIONS and the pushforward fact is
+            LIOUVILLE-SHAPED ON A SHRINKING SPACE, never Liouville.  THE PM2 ROW CONTRASTS FOUNDATIONS
+            ONLY and asserts nothing about any physical system; the second law is already banked as the
+            ledger.  PALMER IS REGISTERED, NOT FETCHED, AND NOTHING RESTS ON IT.  THE PASTED PHYSICS
+            TEXT IS USER-SUPPLIED ENCYCLOPEDIA MATERIAL, cited as such and not independently sourced.
+            DICTIONARY THROUGHOUT -- "ergodic", "glass", "thermalize", "equipartition", "perpetual
+            motion" are RENDERING WORDS; A0 untouched.  THE COUNTING LAW: a costume change, two
+            contrasts and an absence supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's headline phrasing banks cleanly — the crystal is the
+**extreme opposite** of ergodic, time exploring nothing while the ensemble carries equipartition as an
+identity, so the analyst's simulate-long-instead-of-many-realizations assumption is *maximally* false
+here — but the consolidation sentence built on it needed two tests and passed only one: it is **not** a
+restatement of the two-level fence, since that fence forbids conflating levels and never says which one
+carries the content, yet it is **over-scoped**, because harith is a configuration-level question and the
+fence exists precisely because both levels are live, so the sentence contradicts the material it was
+composed from unless scoped to the thermodynamic vocabulary. The substantive item is **condensation
+without valleys**, and it rests on a pair worth fencing hard: **two ultrametricities that are both real
+and about different structures** — the domain's, re-checked here at 31 balls with zero partial overlaps,
+and the overlaps' *absence*, whose 3-subset counterexample reproduces and **is** the no-glass theorem —
+so a round quoting "the crystal is ultrametric" at the glass question would reverse a banked result while
+saying something true.
+
+---
