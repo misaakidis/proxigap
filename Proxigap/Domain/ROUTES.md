@@ -48067,3 +48067,186 @@ invariant).
    BIT-GAIN 0.0000.  RENDERING MAP: MISSING and DECLINED for every real-world
    number -- both calibrations are inputs, per R228 and R240.
 ```
+
+## R250 (complexity from an erasing map; where the computation sits; redshift) — **three of the brief's four load-bearing citations name rounds that REFUSED what they are cited for, and the consult is the round: R174 is not a bank of chaos, it is a REFUTATION — "chaos needs an infinite state space, and on `μ_n` the squaring map absorbs EVERY orbit into the fixed point in exactly `v` steps" (re-run at `v = 2..11`, max steps `= v` every time) — so "chaos is depth becoming visible" asserts a property OF an object the corpus banked as ABSENT at every admissible instance. R176 is an AUDIT that deflated its capstone "sixteen to two" and banked verbatim that "ROUTING THROUGH THE ODD SECTOR IS NEITHER NECESSARY NOR SUFFICIENT" — which kills §2's composition, since "the execution consumes the odd content as its PROGRAM" IS a routing claim. And "maximal complexity backward" is FALSE as stated: the branching is `2^B` with `B ∈ {0,2,4,6}` at (16,6), so it is often 1 — the honest form is ALL of the complexity is backward, a claim about LOCATION and not amount.** The round's product survives and is typed UP rather than down: **"z reads `Δk` while absolute `k` is sealed" is an INSTANCE of a law R205 already banked — "every depth-sensitive quantity is an ABSOLUTE and every in-model readable one is a RATIO" — and `Δk = log₂(1+z)` is the log of a ratio.** `z = 2^Δk − 1` stays **candidate-grade**: leg 1 (`a(k) = 2^k`) is banked at R153 item a, leg 2 (`1+z = a_obs/a_emit`) is a GR **import** with no rendering map. **And a correction to this reasoner's own R248: R174 already banked the ledger production as "1.88–3.70 bits and NOT ln 2"; R248 re-measured exactly that range (1.88–3.70, match confirmed) and did not cite it** (2026-08-04)
+
+*Adjudicates `notes/complexity_computation_redshift.md`. Verification in `experiments/r250_complexity_computation_redshift.py`, transcript `..._out.txt`. **R153 item e1's home re-verified (R240's earlier correction confirmed). Two-row on all real-world contact; rendering-map law DECLINED on every measured-z contact; nothing feeds BIT-GAIN; A0 untouched.***
+
+### R250.0 (a) §1's THREE MECHANISMS — two bank, one imports an absent object
+
+```text
+   ITEM a1  REVEALED -- THE CITED ROUND IS A REFUTATION.  R174's headline,
+   [CORR]   verbatim: "the placement lands and then FAILS ITS OWN PRECONDITION
+   [MEAS]   TEST AT EVERY ADMISSIBLE INSTANCE: chaos needs an infinite state
+            space, and on mu_n the squaring map absorbs EVERY orbit into the
+            fixed point in exactly v steps ... so CHAOS IS A v = INFINITY
+            PHENOMENON and R139's scope stamp fires in the MIRROR direction."
+            RE-RUN HERE at v = 2..11: max steps to the fixed point equals v at
+            every v, True throughout.  SO "CHAOS HERE IS DEPTH BECOMING
+            VISIBLE" ASSERTS A PROPERTY OF AN OBJECT THAT IS ABSENT AT EVERY
+            ADMISSIBLE INSTANCE.  The sentence is re-typed, not deleted:
+            "chaos" is RENDERING-LEVEL LANGUAGE (R174's own fence) naming a
+            v = infinity limit, and what banks underneath it is the TWO-FACES
+            SPLIT
+
+   ITEM a2  AND THE TWO-FACES SPLIT DOES BANK, verified: v2(2x) = v2(x) + 1 at
+   [OK]     v = 4, 6, 8 for every x with v2(x) < v-1.  ONE MAP, TWO METRICS --
+            archimedeanly expansive (the leading bit promoted), 2-adically
+            contractive.  THAT is the mechanism the user's question is really
+            about, and it survives the refusal intact
+
+   ITEM a3  RECORDED -- BANKS AS CITED.  R157's one bit per branch per step;
+   [CITE]   the ledger grows monotonically while the accessible description
+            shrinks, so the PAST as an object grows while the STATE simplifies.
+            No correction needed
+
+   ITEM a4  RELOCATED -- BANKS, with R245's correction carried: the backward
+   [CITE]   branching is the kernel torsor, and R245 banked that the FREE
+            (Z/2)^t action is the BRIGHT special case while the general fibre
+            is a torsor under (Z/2)^B.  Decidable-but-TOWER (R92) is cited and
+            not re-derived
+
+   ITEM a5  ⚠ AND A CORRECTION TO THIS REASONER'S OWN R248, FOUND BY THIS
+   [CORR]   CONSULT AND LOGGED RATHER THAN LEFT FOR A LATER AUDIT.  R174 banks
+   [MEAS]   verbatim: "the fourth candidate, the per-CONFIGURATION ledger
+            production, is measured at 1.88-3.70 bits and is NOT ln 2".  R248
+            measured the ledger increments and presented the range as a fresh
+            finding WITHOUT CITING R174.  Re-measured here across (8,4),
+            (16,4), (16,6), (16,8): overall range 1.88 - 3.70 bits, MATCHING
+            R174's banked figure exactly.  WHAT R248 ADDED AND R174 DID NOT is
+            the TWO-BOOKS diagnosis (R157's ledger versus R228g's dimension
+            schedule) and the "rate from the wrong book" sentence; THE NUMBERS
+            AND THE "NOT ln 2" CONCLUSION WERE R174's.  R248's verdict stands;
+            its attribution was incomplete
+```
+
+### R250.1 (a) THE FORWARD/BACKWARD ONE-LINER under R214 — a naming, with one word wrong
+
+```text
+   CANDIDATE: "the fold manufactures no complexity forward and MAXIMAL
+   complexity backward -- the same asymmetry as the ray/tree causal structure,
+   in complexity clothing."
+
+   R214 TEST 1, RESTATEMENT?  YES.  The forward half says the fold is a
+   FUNCTION; the backward half says it is MANY-TO-ONE with 2^B preimages
+   (R152).  Those are one sentence about one map, and R157 already banks the
+   pair as a time signature: "determined future, ambiguous past".
+   R214 TEST 2, SCOPE?  NO.  No new object, no new cell, nothing quantified.
+   VERDICT: IT BANKS AS A NAMING AND NEVER AS A COMPLEXITY-THEORETIC FINDING.
+   It is worth having because it answers the user in one line.
+
+   AND ONE WORD MUST BE FIXED BEFORE IT IS QUOTED.  "MAXIMAL" IS UNEARNED AND
+   FALSE.  Measured at (16,6): B takes values {0, 2, 4, 6}, so the fibre is
+   2^B in {1, 4, 16, 64} -- OFTEN A SINGLETON (R225's dark configurations are
+   fold-class singletons).  THE HONEST FORM IS "ALL OF THE COMPLEXITY IS
+   BACKWARD", which is a claim about LOCATION and not about AMOUNT.
+```
+
+### R250.2 (b) §2's COMPOSITION — the routing leg fails on R176's own verdict
+
+```text
+   THE BRIEF CORRECTLY WARNS "consult the audit's actual verdicts, not the
+   slogan" AND THEN USES THE SLOGAN in its own bolded composition:
+   "computation is a layer phenomenon on the angular sector, WHOSE PROGRAM
+   (THE ODD CONTENT) the execution consumes."
+
+   R176 IS AN AUDIT THAT DEFLATED THE CAPSTONE, verbatim: "the collapse-count
+   deflates from SIXTEEN TO TWO, and three of the sixteen have the WRONG SIGN:
+   eight instances are ONE theorem in different coordinates, three are
+   compositions of it, and three are REFUSALS COUNTED AS CONVERGENCES."
+
+   AND ITEM d IS DECISIVE, verbatim: "TWO RE-ATTACHMENTS IN THIS WINDOW ROUTED
+   THROUGH THE ODD SECTOR AND BOTH FAILED -- R168b (matter/antimatter) and
+   R172 (gravitational waves, failed on direction).  SO ROUTING THROUGH THE
+   ODD SECTOR IS NEITHER NECESSARY NOR SUFFICIENT, AND THE PROPOSED
+   EXPECTATION IS NOT A PREDICTION -- IT IS A DESCRIPTION OF WHERE ATTEMPTS
+   HAVE BEEN AIMED."
+
+   SO "THE ODD SECTOR IS THE PROGRAM" MAY BE USED AS A LENS AND NEVER AS A
+   ROUTING PRINCIPLE, and "the execution CONSUMES the odd content as its
+   PROGRAM" IS a routing claim.  THE PROGRAM LEG IS REFUSED.  What may be
+   cited is the TWO SURVIVING INSTANCES -- R15.3's odd-row binding constraint
+   and R159's level-0 valuation null -- both MEASUREMENTS rather than
+   placements, which R176 says is exactly what makes them count.
+
+   WHAT SURVIVES OF §2 AND BANKS: THE EXECUTES-VERSUS-COMPUTES DISTINCTION
+   AND THE TWO-CLOCKS SEPARATION.  The fold is the tick of the dynamics; the
+   machine index is an INDEX AND NOT A TIME (R181 as corrected by R231).
+   "WHERE IS THE COMPUTATION" ANSWERS: IN THE PARTS AN OBSERVER RUNS, NEVER IN
+   THE DYNAMICS -- and that answer needs no odd-sector routing at all, which
+   is why it survives the audit that removed the routing.  R179's band-as-
+   safety-automaton is cited at cite-grade.  R176's own counting-law fence
+   (LENS on family B, BIT-GAIN 0) is UPHELD by the audit and travels with any
+   use of the capstone.
+```
+
+### R250.3 (c) REDSHIFT — the cite verified, the mechanism re-cited, the product typed
+
+```text
+   ITEM c1  THE CITE IS CORRECT AND R240's EARLIER CORRECTION IS CONFIRMED:
+   [OK]     the redshift ladder lives at R153 ITEM e1 and NOT at R154, which
+            is about early massive structure and contains no ladder.  R153 e1
+            VERBATIM: "The redshift ladder is B7-exact -- DFT(fold c)(r) =
+            c_hat(2r) -- so frequencies scale by 2 downward and by 1/2 upward:
+            ONE RELATION BETWEEN TWO LAYERS, READ EITHER WAY ... SO
+            EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE SAME DATA."
+            RE-VERIFIED here: DFT(fold c)(r) = c_hat(2r) at n = 8, 16, 32
+
+   ITEM c2  THE MECHANISM RE-CITES AND ADDS NOTHING: space does not warp
+   [CITE]   (R160's three curvatures), the observer's SCALE flows, and the
+            banked scale shear halves the radial ruler while doubling native
+            frequencies UNIFORMLY IN POSITION with product 1.  No new object
+
+   ITEM c3  IS z = 2^dk - 1 BANKED?  NO, AND ITS TWO LEGS ARE OF DIFFERENT
+   [CAND]   KINDS.  LEG 1 IS BANKED: R153 ITEM a, "each step doubles the
+            domain, so a(k) = 2^k", with max drift 0.0e+00 at v = 4, 6, 10, 20.
+            LEG 2 IS AN IMPORT [OK]: 1 + z = a_obs/a_emit is the GR DEFINITION
+            of redshift and is NOT an in-model row.  Composing gives
+            1 + z = 2^dk.  THE FORM IS DERIVABLE AND ITS SECOND LEG HAS NO
+            RENDERING MAP -- the map from in-model domain-doubling to an
+            observational redshift IS the missing map R228 and R240 keep
+            hitting.  CANDIDATE-GRADE.  RENDERING MAP: MISSING, DECLINED
+
+   ITEM c4  THE PRODUCT SENTENCE, AND IT TYPES UP RATHER THAN DOWN.  "z reads
+   [INST]   dk while absolute k is sealed, which is why expansion is
+            measurable while age is not."  R214 TEST 1: both halves are banked
+            separately AND THE GENERAL LAW IS ALREADY BANKED AT R205, verbatim
+            -- "every depth-sensitive quantity is an ABSOLUTE and every
+            in-model readable one is a RATIO, with the gap between them
+            exactly the total R126 banks as blind".  AND dk IS THE LOG OF A
+            RATIO: dk = log2(1 + z).  SO THE SENTENCE IS AN INSTANCE OF R205's
+            LAW, NOT A NEW LAW -- a stronger typing than the brief's, because
+            it names the principle the sentence instantiates.  R214 TEST 2:
+            it applies that law to a NEW OBSERVABLE and names an asymmetry the
+            corpus has hit three times without naming (R230's two walls,
+            R240's dead mapping, R248's sealed odometer).  BANKS AS AN
+            INSTANCE-AND-EXPLANATION, cite-grade on R205 and R153 e1,
+            MINTING NO NEW OBJECT
+
+   ITEM c5  WHAT dk-FROM-z DOES NOT LICENSE, stated explicitly:
+   [MAND]    (1) NO ABSOLUTE AGE.  k is sealed (R205's theorem, R231, R230),
+                 and a difference of absolutes does not recover an absolute.
+             (2) NO STEP DURATION.  dk is DIMENSIONLESS; converting it to
+                 seconds needs R240's mapping (ii), which COULD NOT BE POSED.
+             (3) NO RESURRECTION OF THE DEAD CALIBRATION.  R240's naive
+                 fold-per-Hubble-time mapping failed by ~142x.  A readable dk
+                 supplies NO RATE, so it does not revive it; composing dk with
+                 a Hubble time REDOES R240's REFUTED STEP.
+             (4) NO EVASION OF R153 e3's OWN CAUTION, banked and falsifiable:
+                 "A CRYSTAL-UNIVERSE READING REQUIRES EXACTLY-CONSTANT
+                 ACCELERATION -- H = ln 2 per step, q = -1, w = -1, no
+                 evolution at any epoch -- AND ANY MEASURED EVOLUTION OF w(z)
+                 BREAKS THE READING."  The relative reading inherits it.
+
+   ITEM c6  AND THE DIRECTION-INDEPENDENCE MUST TRAVEL WITH THE SENTENCE.
+   [MAND]   R153 e1 banks that EXPANSION-REDSHIFT AND INFALL-REDSHIFT ARE THE
+            SAME DATA, so a measured z does NOT distinguish the two
+            cosmologies -- the model breaks the tie by ITS OWN ARROW, not by
+            the observation.  "z MEASURES EXPANSION" WITHOUT THAT CLAUSE
+            OVER-READS A BANKED INDISTINGUISHABILITY
+
+   COUNTING LAW: nothing here touches the fibre-vs-block gap; a statement
+   about which quantities an observer can read supplies no constraint, bound
+   or computation on it.  BIT-GAIN 0.0000.  RENDERING MAP: MISSING and
+   DECLINED on every contact with a measured z.
+```
