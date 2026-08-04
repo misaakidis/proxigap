@@ -40770,3 +40770,121 @@ wall-protected but **not logically stronger** — arguing from five faces to dif
 single fact five times, which is the error R197 caught in the mod-8 framing one round earlier.
 
 ---
+
+## R202 (adjudicating the elastic-tensor sweep — PRIZE-ADJACENT) — **the support-spectrum law banks, and my own pre-registered null is scored two-sided**: `ε_c` *does* move with `q` (8 sporadic cells of 8), so the null is **refuted on the observable** — but the sweep measured *why*, and the response law `Σ_P C(n−s_P,k)/C(n,k)` **knows nothing about `q`**, which enters only by reselecting the population. Where `q` leaves the population unchanged, `ε_half` is identical to four digits with **spread exactly 0.0000 at eight cells** — precisely what the null predicted, at the only place it was about. So "the deformations couple" is the wrong sentence; **`q` reselects the population and the ε-response is population-determined.** And the q-kill's proposed name is **refused** in favour of the sweep's own exact mechanism: row 3 *is* row 1 composed with `x ↦ 3x` (2026-08-04)
+
+*Adjudicates `notes/elastic_tensor_sweep.md` (sweep at `a4c3d65`). Verification in
+`experiments/r202_sweep_adjudication.py`, transcript `experiments/r202_sweep_adjudication_out.txt`;
+**6 cites checked mechanically, ALL PRESENT**. **Fences verbatim: the rigidity datum is CONSISTENT WITH
+the conjecture's direction and is NOT evidence for it; the sporadic-channel null is UNANSWERABLE near
+threshold, neither holding nor failing; feasibility stamps carried (Prony edge undelivered); nothing feeds
+BIT-GAIN.***
+
+### R202.0 Verdicts
+
+```text
+   ITEM a  SCORING MY OWN NULL, AND THE LOSS IS RECORDED FIRST.  R189 pre-registered, verbatim: "NULL
+   [CORR]   EXPECTATION FROM THE WALLS, STATED IN ADVANCE: NO COUPLING -- the three deformations act on
+   [MAND]   different structures, so the sporadic-count surface should factorize."  THE SWEEP REFUTES
+            IT AS STATED: eps_c moves with q at 8 sporadic cells of 8, always downward
+   ITEM a2 BUT THE SWEEP MEASURED *WHY*, AND THE MECHANISM VINDICATES THE REASONING WHILE KILLING THE
+   [EXACT]  STATEMENT.  Its headline: "The eps-response is a function of the difference-support spectrum
+            and of nothing else.  The q-axis couples to the eps-axis precisely by changing which
+            collisions survive, hence by changing that spectrum."  AND THE RESPONSE LAW ITSELF --
+            Sum_P C(n - s_P, k)/C(n, k) -- KNOWS NOTHING ABOUT q.  SO THE SCORING IS TWO-SIDED: THE
+            OBSERVABLE eps_c COUPLES TO q AND THE NULL IS REFUTED THERE; THE RESPONSE LAW DOES NOT, AND
+            q ENTERS ONLY BY SELECTING A DIFFERENT SUB-POPULATION -- IT CHANGES THE SAMPLE, NOT THE LAW
+   ITEM a3 AND THE DECISIVE EVIDENCE IS IN THE SWEEP'S OWN TABLE: WHERE q DOES NOT CHANGE THE
+   [MEAS]   POPULATION, eps_half IS IDENTICAL TO ALL FOUR PRINTED DIGITS -- the 168 block pairs at
+            n = 16 across q = 2,3; 423 at (16,8); 76 and 28 at (32,4); 1824 and 672 at (32,5); 750 at
+            (20,6,61) -- WITH EIGHT CELLS AT SPREAD EXACTLY 0.0000 ACROSS THEIR WHOLE q-LADDER.  THAT
+            IS PRECISELY WHAT THE NULL PREDICTED, MEASURED AT THE ONLY PLACE THE NULL WAS ACTUALLY
+            ABOUT.  THE CORRECTED FRAMING I OWE THE RECORD: "THE DEFORMATIONS COUPLE" IS THE WRONG
+            SENTENCE; "q RESELECTS THE POPULATION AND THE eps-RESPONSE IS POPULATION-DETERMINED" IS THE
+            RIGHT ONE.  A coupling between deformations would be a fact about the dynamics; a change of
+            sample is a fact about the census, and only the second is supported
+   ITEM b  THE PREMISE CORRECTION: THE eps-CRASH IS THE BLOCK CHANNEL.  The crash reproduced to 12
+   [CORR]   decimals at 8 of 8 banked points is the BLOCK-SPIKE (gap_ratio) crash.  THE SPORADIC COUNT
+   [MAND]   DOES NOT CRASH UNDER STRAIN -- IT RELAXES TO THE MATCHED NULL.  SO THE HONEST SPORADIC
+            OBSERVABLE IS THE EXCESS OVER THE NULL, NOT THE COUNT.  R189's own elasticity row said "the
+            eps-family deforms configurations and the sporadic count CRASHES TO EXACTLY ZERO" -- THAT
+            SENTENCE IS CHANNEL-AMBIGUOUS AND IS CORRECTED HERE: true of the block spike, false of the
+            sporadic count.  The correction does not touch #163's numbers, which reproduce exactly; it
+            touches WHICH OBJECT THEY ARE ABOUT
+   ITEM c  THE q-KILL: THE PROPOSED NAME IS REFUSED AND THE SWEEP'S OWN MECHANISM IS EXACT.  The
+   [CORR]   anomaly is real -- sporadics fall 4520 -> 0 between q = 2 and q = 3 at (16,6,97) where
+   [EXACT]  p-dilution predicts about 47, verified against two independent implementations and
+            reproduced at every n = 16 cell and at n = 12.  THE PROPOSED SYNTHESIS WITH R184.1 IS
+            "independent in valuation, ANTI-INDEPENDENT in survival".  I REFUSE THAT NAME, because the
+            sweep supplies something exact where the name is vague: "row 3 is the row-1 condition
+            pulled back by the index automorphism x -> 3x".  VERIFIED HERE at n = 16, 32, 64:
+            gcd(3, n) = 1 so x -> 3x IS an automorphism, and p_3(M) = p_1(3M) with ZERO mismatches over
+            300 sets at each n.  ROW 3 IS NOT AN INDEPENDENT CONDITION -- IT IS ROW 1 COMPOSED WITH AN
+            AUTOMORPHISM OF THE DOMAIN.  That is an exact algebraic dependency, and calling it
+            "anti-independence" would REPLACE A THEOREM WITH A MOOD
+   ITEM c2 AND THE RECONCILIATION WITH R184.1 NEEDS NO NEW CONCEPT ONCE THE DIRECTIONS ARE NAMED.
+   [PREC]   R184.1's forced lower bound is a NEVER-BELOW statement in the VALUATION direction -- each
+            window row contributes at least 1 to v_p(N_0) -- and it stands.  The sweep's fact is a
+            KILL-RATE statement in the SURVIVAL direction -- adding row 3 destroys far more than 1/p of
+            the population, because row 3 is row 1 seen through x -> 3x and the two are strongly
+            dependent ON THESE SMALL-SUPPORT DIFFERENCES.  TWO DIRECTIONS, TWO STATEMENTS, NO
+            CONTRADICTION AND NO SYNTHESIS REQUIRED.  THE APPARENT TENSION CAME FROM READING A
+            VALUATION STATEMENT AS A POPULATION STATEMENT
+   ITEM d  THE RIGIDITY DATUM: mu_n COLLIDES *LESS* THAN A MATCHED RANDOM DOMAIN.  Significant positive
+   [MEAS]   excess at only 5 of 49 rows, with DEFICITS REACHING 41 SEM -- (32,4,97) q = 3 gives 320
+   [MAND]   measured against a null of 435; (24,6,97) q = 2 gives 902748 against 951887 -- with two
+            independent channels of the same run agreeing.  THE CRYSTAL IS MORE RIGID THAN A MATCHED
+            RANDOM DOMAIN OF THE SAME SIZE.  ADJUDICATED AS A MEASURED DIRECTION DATUM WITH THE
+            COUNTING LAW EXPLICIT: CONSISTENT WITH the conjecture's direction and NOT EVIDENCE FOR IT.
+            A deficit against a random null at accessible cells says nothing about the knife-edge at
+            n = 2^20, and R124's inversion is the standing reminder that a concentration-flavoured
+            reading would cut the wrong way.  THE SWEEP'S OWN HONESTY IS ADOPTED VERBATIM: "it is
+            uncounted and I have not tried to explain it"
+   ITEM e  INSTRUMENT FACTS AND SCOPE STAMPS, BOTH DIRECTIONS.  HEAVY-TAILED BLOCK SURVIVAL: a block
+   [SUM]    difference is supported on a union of antipodal index pairs, so a block pair survives only
+            if EVERY antipodal pair in its support is intact and a class dies all at once in a seed --
+            at (32,6,97), k = 16 the law expects 25.7 survivors and six seeds all return exactly 0, and
+            BOTH ARE CORRECT because the distribution is "usually 0, occasionally many".  k = 1 IS
+            DETERMINISTIC in the block channel by the translation symmetry of mu_n.  SCOPE STAMPS: the
+            null HOLDS EXACTLY in the block channel where the population is unchanged (16 primes,
+            spread 0.0000) and is NOT ANSWERABLE in the sporadic channel near threshold, because the
+            population dies before the threshold regime -- NOT "holds", NOT "fails", UNANSWERABLE.
+            FEASIBILITY: the Prony edge was UNDELIVERED; the (32,6,97) q = 2 corner and n = 64 carry
+            their own stamps
+   FENCE   VERBATIM.  THE SUPPORT-SPECTRUM LAW IS AN EXACT COUNTING IDENTITY ABOUT THE eps-RESPONSE AND
+   [MAND]   IS NOT A STATEMENT ABOUT harith: it says the response is population-determined, which is
+            why "the deformations couple" may not be written -- q reselects the sample.  THE
+            eps-CRASH IS THE BLOCK CHANNEL and every banked eps sentence must state its channel; the
+            honest sporadic observable is the EXCESS OVER THE NULL.  "ANTI-INDEPENDENT IN SURVIVAL" IS
+            REFUSED AS A NAME; the exact dependency (row 3 = row 1 composed with x -> 3x) is what may
+            be cited, and R184.1's valuation statement is UNTOUCHED -- the two are about different
+            directions.  THE RIGIDITY DATUM IS A DIRECTION, NOT EVIDENCE: no round may cite "mu_n
+            collides less than random" as support for the conjecture, and R124's inversion warns that
+            a concentration reading cuts the wrong way.  THE SPORADIC-CHANNEL NULL IS UNANSWERABLE NEAR
+            THRESHOLD and may not be reported as either outcome.  INSTRUMENT FACTS ARE INSTRUMENT
+            FACTS.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: an exact response law, a
+            channel correction, a refused name and a rigidity direction supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** My own pre-registered null is scored **two-sided and the loss is
+recorded first**: `ε_c` moves with `q` at eight sporadic cells of eight, so "no coupling" is refuted as
+stated — but the sweep measured the mechanism, and the response law `Σ_P C(n−s_P,k)/C(n,k)` **knows
+nothing about `q`**, which enters only by selecting a different sub-population, so where `q` leaves the
+population unchanged `ε_half` is identical to four digits with **spread exactly 0.0000 at eight cells**,
+which is what the null predicted at the only place it was about; the corrected sentence is therefore not
+"the deformations couple" but **"`q` reselects the population and the ε-response is
+population-determined"** — a fact about the census rather than the dynamics. Two premises are corrected:
+the banked ε-crash is the **block-spike channel** and the sporadic count does *not* crash but **relaxes to
+the matched null**, so the honest sporadic observable is the *excess over the null* and R189's own
+elasticity sentence is channel-ambiguous and is fixed here; and the q-kill's proposed name
+("anti-independent in survival") is **refused**, because the sweep supplies something exact where the name
+is vague — **row 3 *is* row 1 composed with the automorphism `x ↦ 3x`**, verified with zero mismatches at
+`n = 16, 32, 64` — so R184.1's never-below valuation statement and the sweep's kill-rate survival
+statement are about *different directions* and need no synthesis at all, the apparent tension having come
+from reading a valuation statement as a population statement. The rigidity datum (μ_n collides *less* than
+a matched random domain, deficits to 41 SEM) is banked as a **direction and not as evidence**, with the
+sweep's own "it is uncounted and I have not tried to explain it" adopted verbatim.
+
+---
