@@ -47135,3 +47135,220 @@ invariant).
          REGISTERED AS OPEN AND NOT AS A RECOMMENDATION, because this round did
          not estimate the q > 1 cost and will not guess it
 ```
+
+## R245 (the observer and the curve) — **§1's flagship is refused twice over, and the second refusal is new: R180 did not "bank the stitch" the brief's conditional hopes for — its FENCE says verbatim "THE DUAL-ISOGENY/PETZ STITCH IS REFUSED", so the antecedent is FALSE and the candidate is the very identification a standing fence forbids. AND ONE LEVEL DEEPER THAN R180 WENT: the dual isogeny does not exist here in the form assumed. Exhaustive search at six n returns a UNIQUE morphism satisfying `ψ∘φ = [2]` — the INCLUSION `μ_{n/2} ↪ μ_n`, of DEGREE 1, injective, carrying no backward content at all. `𝔾_m` is a TORUS; its Cartier dual is the character lattice `ℤ`, so "the dual isogeny of `z ↦ z²`" as a self-map does not exist and the brief imports elliptic-curve duality onto an object where it degenerates. The surviving one-liner therefore reads `inclusion ∘ fold = [2]`, i.e. `fold = [2]` — THE FORWARD STATEMENT REWRITTEN, emptier even than R180's "adds no step".** §2's fresh stitch **DOES type — and it types without §1, needing only `ker(φ) = ` the antipode (R180 1a, banked).** But it is **less new than the brief thinks**: R152 already banked the count `2^B` in full generality, so the curve vocabulary supplies **the name of the acting group, not the fact**. The **free-action ⟺ brightness equivalence HOLDS and is exact** — the stabilizer is `(Z/2)^m` with `m = (t−B)/2`, so freeness fails **precisely at the doubly-occupied pairs, counted** — and it **cuts against the brief's own framing**: the kernel acts at every step on every configuration, only the FREENESS expires, so R243's expiry bound governs the bright special case and **not** the kernel-torsor reading. The round's one genuine gain is that the curve side supplies **the CAUSE of R243's triviality**: Frobenius is frozen, so `ker(φ) = μ_2` is rational and **every torsor over it is trivial** — on a curve with irrational 2-torsion the same construction would be nontrivial. Of §3's four contacts **one is refused twice, one banks half, two bank as namings** (2026-08-04)
+
+*Adjudicates `notes/observer_curve.md`. Verification in `experiments/r245_observer_curve.py`, transcript `..._out.txt`. **TWO SCRIPT ERRORS WERE CAUGHT BY THE SCRIPT'S OWN CHECKS AND ARE RECORDED IN THE TRANSCRIPT RATHER THAN QUIETLY FIXED** — see .4. **Counting law on the sporadic pairing; BIT-GAIN 0; `[OK]` marks stay own-knowledge-fenced; A0 untouched.***
+
+### R245.0 (a) THE SPLIT / CARRIER CANDIDATE — refused, and the consult is why
+
+```text
+   ITEM a1  THE BRIEF'S CONDITIONAL HAS A FALSE ANTECEDENT.  It writes: "if the
+   [CORR]   stitch dual-isogeny=inverse-is-memory already banked there, this
+            candidate REDUCES to a naming of that row".  R180 DID NOT BANK IT.
+            R180's FENCE, verbatim and MANDATORY:
+              "THE DUAL-ISOGENY/PETZ STITCH IS REFUSED: a map-level degree and
+               a state-level fidelity are not one exponent, and 'unfold . fold
+               = [2]' survives only as a NAMING of R172."
+            And R180 ITEM 2b gave the reason: "THE DUAL ISOGENY'S DEGREE IS A
+            PROPERTY OF THE MAP, THE PETZ FIDELITY A PROPERTY OF THE STATE ...
+            A MAP-LEVEL INVARIANT AND A STATE-LEVEL INVARIANT ARE NOT ONE
+            EXPONENT WEARING TWO HATS, and no calibration closes that gap."
+            SO THE CANDIDATE IS NOT A NAMING OF A BANKED ROW -- IT IS THE
+            IDENTIFICATION A STANDING FENCE FORBIDS, RE-PROPOSED
+
+   ITEM a2  AND THE OBJECT ITSELF IS NOT THERE.  R180 refused an alignment
+   [MEAS]   between two exponents; this round finds that ONE OF THE TWO SIDES
+   [EXACT]  DOES NOT EXIST IN THE ASSUMED FORM.  Exhaustive search over every
+            group morphism psi : mu_{n/2} -> mu_n with psi . phi = [2] on mu_n,
+            at n = 4, 8, 16, 32, 64, 128:
+              UNIQUE SOLUTION at every n, c = 2, deg(psi) = 1 -- THE INCLUSION
+            It is INJECTIVE.  Not 2-to-1, not "the map back", and carrying no
+            retrodictive content: it regards an element of the smaller group as
+            an element of the larger one
+
+   ITEM a3  THE REASON, ONE LINE [OK].  Duality for isogenies is a theorem about
+   [OK]     ABELIAN VARIETIES, where phi-hat is built from the dual variety and
+            the polarisation and has deg(phi-hat) = deg(phi).  G_m IS A TORUS.
+            Its Cartier dual is the CHARACTER LATTICE Z, not itself.  So "the
+            dual isogeny of z -> z^2" AS A SELF-MAP OF G_m DOES NOT EXIST; what
+            exists is multiplication by 2 on Z.  THE BRIEF IMPORTS ELLIPTIC-
+            CURVE DUALITY ONTO A TORUS, WHERE IT DEGENERATES.  There is no
+            "curve's two-way structure" here to split along any axis
+
+   ITEM a4  CONSEQUENCE, AND IT SHARPENS R180 RATHER THAN CONTRADICTING IT.
+   [SHARP]  With psi = inclusion of degree 1, R180's surviving one-liner reads
+                 inclusion . fold = [2]     i.e.     fold = [2]
+            THE FORWARD STATEMENT REWRITTEN.  R180 banked that it "adds no step";
+            it is emptier than that -- it is R180 ITEM 1a's own placement with an
+            identity composed onto it
+
+   ITEM a5  WHAT SURVIVES OF THE BRIEF'S INTUITION, AND IT IS NOT THE CURVE.  The
+   [CITE]   ONTIC/EPISTEMIC SPLIT IS BANKED, but on the inverse inventory and not
+            on any duality: R160 banks "FOR IN-MODEL OBSERVERS THE INVERSE IS
+            ONLY EVER EPISTEMIC", with R147's "THE BLOCK UNIVERSE EXISTS ONLY ON
+            THE DILATED SPACE".  THE SPLIT IS REAL AND THE CURVE IS NOT ITS
+            SOURCE.  "The observer is the carrier of the backward half" adds a
+            WORD to R160's banked row and no step, and it must not be attached
+            to phi-hat, which is an inclusion
+
+   ITEM a6  ⚠ A LETTER COLLISION TO FLAG BEFORE IT CAUSES THE NEXT CONFLATION.
+   [FLAG]   The brief instructs, correctly, to use R235's corrected fidelity
+            2^{-(B-k)} where k is RETAINED ENVIRONMENT BITS (the banked row is
+            named "...RECOVERY FIDELITY IS ONE EXPONENTIAL IN THE RETAINED
+            ENVIRONMENT BITS", and k = B gives fidelity 1).  R180 ITEM 2 compares
+            that against deg(fold^k) = 2^k where k is THE NUMBER OF STEPS.
+            THESE ARE TWO DIFFERENT OBJECTS WEARING ONE LETTER.  R180's verdict
+            is unaffected -- both sides were correct in their own terms -- but
+            any future round writing 2^{-(B-k)} beside 2^k has THREE indices and
+            two of them are called k.  Rename before composing, or repeat R235's
+            conflation in a new costume
+```
+
+### R245.1 (b) THE FRESH STITCH — it types, without §1, and with four corrections
+
+```text
+   ITEM b1  THE KERNEL TORSOR IS REAL AND NEEDS NO DUAL.  ker(phi) = {0, n/2} in
+   [OK]     exponents = {+1,-1} = THE ANTIPODE is R180 ITEM 1a, banked and exact.
+            Lifting one step chooses, at each image point, which square root to
+            occupy -- a per-point ker(phi)-choice.  NOTHING IN THIS NEEDS phi-hat,
+            which is why §2 survives while §1 does not
+
+   ITEM b2  BUT R152 ALREADY BANKED THE COUNT, IN FULL GENERALITY.  Verbatim:
+   [CITE]   "THE BRANCHING IS EXACTLY 2^B: the number of preimages of a fold image
+   [MEAS]   equals 2^(number of sites of folded value 1)".  Re-measured here at
+            (16,6) over all 8008 configurations and 784 distinct images:
+              B=0 m=3   56 images   fibre 1    = 2^0
+              B=2 m=2  420 images   fibre 4    = 2^2
+              B=4 m=1  280 images   fibre 16   = 2^4
+              B=6 m=0   28 images   fibre 64   = 2^6   <- the bright sector
+            SO THE CURVE VOCABULARY SUPPLIES THE NAME OF THE ACTING GROUP,
+            ker(phi)^{support}, AND NOT THE FACT.  That is a real but small gain
+
+   ITEM b3  THE free-action <=> brightness EQUIVALENCE HOLDS, EXACTLY, and the
+   [THM]    brief's "state the equivalence or name the gap" is answered by the
+   [MEAS]   former.  The natural group is (Z/2)^{B+m}, one antipodal flip per
+            occupied image point.  AT A VALUE-1 SITE the flip moves the lift; AT
+            A VALUE-2 SITE both square roots are occupied, so the flip swaps two
+            occupied points and IS THE IDENTITY.  Measured at every fibre:
+              B=0 m=3  |group| 8   |stab| 8   orbit 1    free FALSE
+              B=2 m=2  |group| 16  |stab| 4   orbit 4    free FALSE
+              B=4 m=1  |group| 32  |stab| 2   orbit 16   free FALSE
+              B=6 m=0  |group| 64  |stab| 1   orbit 64   free TRUE   <- BRIGHT
+            STABILIZER = (Z/2)^m EXACTLY, with m = (t-B)/2.  free <=> m = 0 <=>
+            B = t <=> BRIGHT, verified at every fibre
+
+   ITEM b4  AND THE EQUIVALENCE CUTS AGAINST THE BRIEF'S OWN INSTRUCTION.  The
+   [CORR]   brief says the kernel-torsor reading "must inherit that bound" (R243's
+            brightness expiry, t <= n/2^k).  IT MUST NOT, AND OVER-INHERITING IT
+            WOULD BE AN ERROR.  The kernel acts at EVERY step and on EVERY
+            configuration; the fibre is a torsor at every image, under the
+            QUOTIENT (Z/2)^B.  WHAT EXPIRES IS ONLY THE FREENESS OF THE FULL
+            (Z/2)^t ACTION, i.e. R243's special case.  So the expiry bound
+            travels with the BRIGHT reading and does not bound the general one
+
+   ITEM b5  THE BRIEF'S (iii) NEEDS A CORRECTION TOO.  "The fold on configurations
+   [CORR]   is the isogeny applied to the SUPPORT pointwise" is the banked reading
+            ONLY WHERE THE IMAGE IS A SET.  In general the fold ADDS values and
+            the image is a MULTISET (value 2 at doubly-occupied pairs), so the
+            fold is the PUSHFORWARD OF THE INDICATOR ALONG THE ISOGENY -- sum over
+            fibres -- and not the isogeny applied to the support.  The two agree
+            EXACTLY on the bright sector and differ everywhere else, which is the
+            same boundary as b3's equivalence
+
+   ITEM b6  THE CANONICAL SECTION TRANSLATES, AND THE TRANSLATION EXPLAINS R243
+   [OK]     RATHER THAN RESTATING IT -- THIS IS THE ROUND'S ONE GENUINE GAIN.
+   [MEAS]   Re-verified that the lower-half choice lands in the fibre at ALL 784
+            images (not only the bright ones).  Curve-side: the two square roots
+            of exponent 2a are a and a + n/2, and [0, n/2) is a canonical
+            fundamental domain.  THE KERNEL TORSOR IS TRIVIAL, AND THE REASON IS
+            A PROPERTY OF THIS CURVE AND THIS FIELD RATHER THAN OF ISOGENIES:
+            ker(phi) = mu_2 IS RATIONAL over F_p because admissibility n | p-1
+            puts mu_n in F_p -- R180 ITEM 6's banked "p = 1 mod n makes Frobenius
+            the IDENTITY on mu_n".  GALOIS ACTS TRIVIALLY, SO EVERY TORSOR OVER
+            ker(phi) IS TRIVIAL.  R243 measured the triviality and noted it was
+            CONSONANT with cycle rank 0; the curve side supplies the CAUSE, and
+            on an elliptic curve with irrational 2-torsion the same construction
+            would give a NONTRIVIAL torsor.  THAT is the one-object-two-names
+            link -- FROBENIUS-FROZEN AND R243's TRIVIAL BUNDLE ARE ONE FACT
+
+   ITEM b7  WHAT b6 DOES NOT DO, fenced in advance: it supplies NO map back, NO
+   [MAND]   observer and NO dynamics.  A trivial torsor is exactly the case where
+            the ambiguity is a FREE CHOICE with no arithmetic obstruction -- which
+            is R152's counted branching once more, now with a reason why nothing
+            obstructs the count.  It must never be quoted as a retrodiction
+            mechanism
+```
+
+### R245.2 (c) THE FOUR CONTACTS — one refused twice, one half, two namings
+
+```text
+   C1  THE EVALUATION PART -- REFUSED, AND FOR TWO INDEPENDENT REASONS.
+   [REF]  (i) R180's FENCE, verbatim: "the EVALUATION-PART PROPOSAL IS DECLINED
+          under the routing law's own requirement", with ITEM 3b's reason -- "the
+          routing law wants a part to carry PHENOMENA AND ABSENCES, and 'where
+          other objects' pairings land' supplies neither".  THE BRIEF RE-PROPOSES
+          THE DECLINED ITEM.  (ii) AND ITS PHRASING BREAKS THE OTHER HALF OF THE
+          SAME FENCE: "the crystal is the READOUT SCREEN for curve data" is a
+          TRANSMISSION reading, and R180 3b permits "universal receiver" ONLY "as
+          a statement about where pairings LAND, never as a claim that anything is
+          transmitted ... the curve learns nothing it did not have"
+
+   C2  NO ODOMETER ON THE CHAIN -- BANKS, as a naming.  R205's depth-unreadability
+   [NAME] and R231's C(k)-blindness, restated in curve words: the isogeny chain has
+          no internal position meter.  Adds vocabulary and no step
+
+   C3  TWO CLOCKS -- BANKS WITH R181's CORRECTION CARRIED, which the brief does
+   [CORR] not carry.  R181 banked the two-clocks placement "WITH A CORRECTION: R39
+          banks the AIR-band contact FALSE, so 'the band checks the trace' may not
+          be said".  The brief's own R231 correction (an INDEX, not a time) is
+          present and correct; the R39 half is missing and is attached here
+
+   C4  FROBENIUS-FROZEN -- BANKS AS HALF, AND THE SECOND CLAUSE IS REFUSED.  The
+   [CORR] first clause is R180 ITEM 6, banked as "a NAME for a banked congruence
+          and nothing more".  THE SECOND CLAUSE -- "the interior's a_p freedom is
+          exactly what the crystal traded away" -- is what R180 ITEM 6b already
+          corrected: "'The interior keeps a_p as its one modulus' is a fact about
+          CURVES -- true, and NOT ABOUT THE CRYSTAL.  A CONTRAST IS NOT A
+          PLACEMENT."  "TRADED AWAY" IS STRONGER THAN THE CONTRAST R180 ALLOWED,
+          since it asserts the crystal once HAD the modulus.  Refused
+```
+
+### R245.3 THE COUNTING LAW
+
+```text
+   WHAT IS PRIZE-ADJACENT: R181's Weil pairing on the SPORADICS, which §3 touches.
+   R181 banked the rationality RECEIPT and REFUSED the mechanism; R180 3b added
+   that the placement is "the target group plus surjectivity, NOT a transfer of
+   information".  BOTH FENCES ARE CARRIED HERE UNCHANGED.
+
+   THIS ROUND ADDS NO PAIRING CONTENT.  The kernel torsor is a statement about
+   LIFTS OF CONFIGURATIONS -- R152's branching -- and naming its acting group
+   ker(phi) renames a banked count in curve vocabulary.  Even b6, the round's one
+   gain, explains why an already-measured bundle is trivial; it supplies no
+   constraint, no bound and no computation on the fibre-vs-block gap.
+   BIT-GAIN 0.0000.  NO ROUTE MINTED.  RENDERING MAP: not invoked.
+```
+
+### R245.4 TWO SCRIPT ERRORS, CAUGHT BY THE SCRIPT AND RECORDED
+
+```text
+   E1  THE MORPHISM SEARCH RETURNED EMPTY while the prose beside it already
+       asserted "the unique solution is the inclusion".  The parametrisation
+       labelled the image element by (2a mod n/2) instead of by e/2 = a mod n/2,
+       testing a condition no morphism satisfies.  THE PROSE WAS WRONG UNTIL THE
+       CODE WAS -- and had the code returned the expected answer for the wrong
+       reason, nothing would have flagged it
+
+   E2  THE STABILIZER CHECK REPORTED EVERY STABILIZER TRIVIAL and so "REFUTED"
+       the very equivalence it was written to test.  The antipodal flip was
+       written as d = (d - {a,b}) | ({b} if a in d else {a}), which at a DOUBLY
+       OCCUPIED pair deletes a point and leaves the fibre entirely.  The correct
+       flip is the IDENTITY when both square roots are occupied -- which is the
+       whole content of the stabilizer, so the bug destroyed exactly the
+       structure under test
+
+   BOTH WERE CAUGHT BECAUSE THE SCRIPT PRINTED A CONSISTENCY COLUMN (orbit x
+   stabilizer against fibre size) RATHER THAN ONLY ITS CONCLUSION.  A script that
+   prints only its verdict cannot catch either of these.
+```
