@@ -43274,3 +43274,129 @@ only addition, and which says nothing about laboratory measurement, that route s
 map the model does not have.
 
 ---
+
+## R220 (the observer's dual, crystal duality, the kinetic refinement, H and P) — **the kinetic refinement survives the obstacle it was told to check and dies on a different one**: H clears all four of R206's kills — and kill 1 *supports* it — but fails on the **dispersion weight**, since the corpus banks "every band row coefficient exactly 1" and the full flat sum is **constant at n·t = 80 by Parseval**, so H varies only by being band-restricted; **being quadratic in momentum-indexed coordinates is necessary for a kinetic energy and is not sufficient — the weight is what makes it kinetic, and ours is absent** (2026-08-04)
+
+*Adjudicates `notes/observer_dual_kinetic_HP.md`. Verification in `experiments/r220_kinetic_role.py`,
+transcript `experiments/r220_kinetic_role_out.txt`. **Item (c) read first, as instructed. R214's two
+tests on every consolidation sentence; counting law; BIT-GAIN 0.***
+
+### R220.0 Verdicts
+
+```text
+   ITEM c  THE KINETIC REFINEMENT IS TESTED IN TWO STEPS AND FAILS AT THE SECOND, WHICH IS THE ROUND.
+   [CORR]   The candidate: the crystal HAS kinetic energy as a QUANTITY (H, on the dual part) while
+   [MAND]   lacking any kinetic TERM in a generator -- R119/R124 untouched, since they adjudicate
+            generators, and R218 adjudicated only the term.  THE QUANTITY-VS-GENERATOR DISTINCTION IS
+            SOUND AND IS GRANTED: it is a genuinely different type of claim, and R218 did not reach it
+   ITEM c1 STEP ONE -- R206's FOUR KILLS, CHECKED INDIVIDUALLY AS REQUIRED, AND THE ROLE CLAIM SURVIVES
+   [MEAS]   ALL FOUR.  KILL 1, "Q never determines H" (0 of 5 cells), DOES NOT OPPOSE THE ROLE CLAIM
+            AND ACTIVELY SUPPORTS IT: if Q is the potential and H the kinetic quantity they SHOULD be
+            independent functions, so a kill of the IDENTITY is evidence FOR a role split.  KILLS 2, 3
+            AND 4 are all about m_l -- rung values, argument type, missing calibration -- and H shares
+            the configuration argument with Q, so none of them reaches it.  R206 IS NOT THE OBSTACLE,
+            and the claim therefore had to be tested on its own merits
+   ITEM c2 STEP TWO -- AND THE DISPERSION WEIGHT IS DECISIVE.  A kinetic energy is quadratic in the
+   [EXACT]  momenta WITH A DISPERSION WEIGHT, T = sum_k w(k)|c_k|^2 with w NONCONSTANT.  H(M) =
+   [MAND]   sum_{r<=q}|p_r(M)|^2 is quadratic in the spectral amplitudes WITH FLAT WEIGHT, and the
+            corpus banks that verbatim: "H(M) = sum_{r<=q} |1hat_M(r)|^2 gives EVERY BAND ROW
+            COEFFICIENT EXACTLY 1"
+   ITEM c3 AND THE FLATNESS IS NOT A DETAIL -- IT EMPTIES THE QUANTITY OF DYNAMICAL CONTENT, WHICH
+   [EXACT]  PARSEVAL MAKES EXACT.  Measured at (16,5): the FULL flat sum sum_{r=0}^{n-1}|p_r|^2 IS
+            CONSTANT AT 80 = n*t FOR EVERY CONFIGURATION.  So a flat quadratic in the spectral
+            coordinates carries NO configuration dependence at all, and H VARIES ONLY BECAUSE IT IS
+            RESTRICTED TO THE BAND.  H THEREFORE MEASURES HOW MUCH SPECTRAL WEIGHT SITS INSIDE THE
+            BAND -- A LOCALIZATION MEASURE, WHICH IS EXACTLY WHAT THE BANKED ROW ALREADY SAYS: "MASS
+            IS THE ENERGETIC PRICE OF LOCALIZATION"
+   ITEM c4 SO THE ROLE ASSIGNMENT IS REFUSED, AND THE REASON GENERALISES: BEING QUADRATIC IN
+   [THM]    MOMENTUM-INDEXED COORDINATES IS NECESSARY FOR A KINETIC ENERGY AND IS NOT SUFFICIENT.  THE
+   [MAND]   WEIGHT IS WHAT MAKES IT KINETIC, AND THE CRYSTAL'S IS FLAT BY CONSTRUCTION -- no dispersion
+            relation, hence no kinetic content.  THE R218 CORRECTION BLOCK IS NOT WRITTEN: "kinetic
+            energy absent" STANDS, and the proposed refinement to "kinetic TERM absent; a
+            kinetic-shaped QUANTITY exists as H" IS REFUSED.  R218's both-off-diagonal finding is
+            untouched, as are R119 and R124
+   ITEM c5 AND THE DOWNSTREAM FLAG DIES WITH IT, WHICH R221 MUST BE TOLD: the gated claim that "mass =
+   [MAND]   the spectral energy of localization = E = m at the QUANTITY level" DEPENDED on H carrying
+            the kinetic role, and it does not.  THE FLAG IS RESOLVED NEGATIVE.  R206's E = m verdict
+            stands exactly as banked -- two ledgers, identity unproven, units statement only
+   ITEM a  THE OBSERVER'S DUAL IS THE QUERIER, AND IT BANKS AS AN INSTANCE RATHER THAN A DISCOVERY.
+   [NAME]   The deployed verifier already contains the pair: the SYNDROME phase reads SPECTRAL
+   [MAND]   coordinates and the QUERY/MERKLE phase reads POSITIONAL ones, and those are
+            FOURIER-CONJUGATE COORDINATE SYSTEMS OF ONE OBJECT.  So this is R219's item (d2) applied to
+            a deployed artefact -- a NAMING of the duality in engineering costume, not a new pairing
+   ITEM a2 R150's HELMHOLTZ VERDICT WAS CONSULTED FIRST AS REQUIRED, AND IT SEPARATES THE TWO CASES
+   [MAND]   RATHER THAN COVERING THIS ONE.  R219 banked Helmholtz as SEPARATE -- a PHYSICAL
+            role-exchange of source and detector, not a pairing of spaces.  THE OBSERVER/QUERIER PAIR
+            IS NOT OF THAT KIND: it is two READERS of conjugate COORDINATES, which is a genuine duality
+            instance.  SO THE PAIR GETS A SEAT AS A DUALITY INSTANCE AND EXPLICITLY NOT AS A HELMHOLTZ
+            ROLE-EXCHANGE
+   ITEM a3 AND R210's MEASURED CONTRAST IS THE EXHIBIT, CITED WITH ITS OWN FENCES INTACT: 111 spectral
+   [MAND]   probes and zero bytes against roughly 5632 positional Merkle digests, with LOCALIZATION on
+            one side and ONE BIT FOR THE WHOLE TOWER on the other.  THE JOINT-POWER READING IS
+            REGISTERED AND NOT BANKED: that reading both conjugate coordinates is more informative than
+            reading either is intuitive, but R210's row is ENGINEERING-FACING WITH NO SECURITY CLAIM,
+            and tying it to the saturation row would be exactly the kind of joint the counting law
+            exists to price.  NAMED, NOT CLAIMED
+   ITEM b  WHAT CRYSTAL DUALITY MEANS, ITEM BY ITEM.  THE ARROW'S DUAL IS THE ARROW REVERSED, and this
+   [NAME]   is a STITCH on the banked adjoint row plus R172's pushforward-halves/pullback-doubles pair
+   [MAND]   -- the two descriptions are adjoint under the pairing, which is what "reversed" means here.
+            THE COMBS ARE THE DUALITY'S FIXED POINTS, and R219's saturation gives that its content:
+            FIXED UNDER THE EXCHANGE MEANS EQUAL BUDGETS ON BOTH SIDES, WHICH IS SATURATION.  That is a
+            genuine three-way stitch and is banked as one
+   ITEM b2 THE TWIST IS THE ONLY ASYMMETRY, AND THE PROPOSED METHOD NOTE IS ADMITTED **PRICED**:
+   [MAND]   theorems should come in dual pairs, so where only one side is banked the dual is a cheap
+            CONJECTURE GENERATOR.  PRICED BEFORE USE, as the brief requires: a conjecture generator
+            produces CANDIDATES, not results, and every candidate it yields must clear consult-
+            backwards, both R214 tests and the counting law exactly as if it had arrived from a brief.
+            NO ROUND MAY TREAT A DUAL-SIDE CONJECTURE AS PARTIALLY EVIDENCED BY ITS PRIMAL
+   ITEM b3 IS THE ARROW SELF-DUAL?  ADJUDICATED: NOT AS STATED.  Its two descriptions -- odd-row
+   [CORR]   consumption spectral-side, antipode merge position-side -- are ADJOINT under the pairing,
+            which is a relation BETWEEN two descriptions, not an identity of the arrow with its own
+            dual.  Self-duality would require the arrow to equal its adjoint, and it does not: R172
+            banks that the pushforward HALVES while the pullback DOUBLES, so the two differ in
+            direction and in effect.  ADJOINT, NOT SELF-DUAL
+   ITEM d  H AND P DO NOT MANIFEST RADIAL/ANGULAR, AND THE TYPING CANDIDATE'S "NO" IS CORRECT.  (H,P)
+   [THM]    are the eigenbasis coordinates of the GALOIS INVOLUTION of Q(sqrt2), i.e. the data of its
+   [MAND]   TWO REAL PLACES -- BOTH ARCHIMEDEAN.  Radial/angular is Q's (place 2, place infinity) pair
+            -- ONE 2-ADIC AND ONE ARCHIMEDEAN.  SO THE PLACE SETS DIFFER IN KIND, not merely in
+            labelling, and no map is available.  SIBLING, NOT SAME: what is shared is the
+            INVOLUTION-EIGENBASIS PATTERN (the sigma costume family), and what differs is WHICH
+            involution and WHICH places
+   ITEM d2 AND THE TINY-CONJUGATE BALANCE SENTENCE IS TYPED, NOT IDENTIFIED: H_n - P_n sqrt2 -> 0 means
+   [NAME]   ONE PLACE SEES THE UNIT GROW WHILE THE OTHER SEES IT DIE, which is PRODUCT-FORMULA-SHAPED.
+   [MAND]   BUT R211 ALREADY REFUSED THE PRODUCT-FORMULA-AS-SPLITTING READING at the type check, and the
+            same refusal applies: a balance across places is not a decomposition of anything.  NAMED,
+            NOT IDENTIFIED, ZERO BITS
+   FENCE   VERBATIM.  THE KINETIC ROLE ASSIGNMENT IS REFUSED and no round may write that the crystal
+   [MAND]   has a kinetic-shaped quantity: H IS A LOCALIZATION MEASURE, its band weight is FLAT ("every
+            band row coefficient exactly 1"), the full flat sum is CONSTANT by Parseval, and a kinetic
+            quantity requires a DISPERSION RELATION the crystal does not have.  R218's "KINETIC ENERGY
+            ABSENT" STANDS AND NO CORRECTION BLOCK IS WRITTEN; R119, R124 and R218's both-off-diagonal
+            finding are untouched.  THE R221 FLAG IS RESOLVED NEGATIVE: "mass = the spectral energy of
+            localization = E = m at the quantity level" DIES WITH THE ROLE ASSIGNMENT, and R206's E = m
+            verdict stands as banked.  THE OBSERVER/QUERIER PAIR IS A DUALITY INSTANCE AND EXPLICITLY
+            NOT A HELMHOLTZ ROLE-EXCHANGE (R150/R219 govern); its JOINT-POWER reading is REGISTERED,
+            NOT BANKED, and R210's no-security-claim fence travels.  THE ARROW IS ADJOINT, NOT
+            SELF-DUAL.  THE DUAL-PAIR CONJECTURE GENERATOR IS PRICED: it yields CANDIDATES ONLY, and no
+            dual-side conjecture is partially evidenced by its primal.  (H,P) AND RADIAL/ANGULAR ARE
+            SIBLINGS, NOT THE SAME: two archimedean places against a 2-adic-and-archimedean pair.  THE
+            BALANCE SENTENCE IS NAMED, NOT IDENTIFIED, under R211's standing refusal.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: a refused role, a naming, a stitch and a
+            priced method note supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The kinetic refinement was told to clear R206's four kills and it
+**clears all four** — kill 1 (*Q never determines H*) does not merely fail to oppose the role claim, it
+**supports** it, since a potential and a kinetic quantity *should* be independent functions, while kills
+2–4 concern `m_l` and never reach `H` at all. It then fails on an obstacle the brief did not name: **the
+dispersion weight.** A kinetic energy is quadratic in the momenta *with a nonconstant weight*, and the
+corpus banks that the crystal's band weight is flat — *"every band row coefficient exactly 1"* — which
+Parseval renders decisive, since the **full** flat sum is **constant at `n·t = 80`** for every
+configuration, so `H` varies only by being band-restricted and is therefore a **localization measure**,
+exactly as its own banked row already says. So the R218 correction block is **not written**, *"kinetic
+energy absent"* stands, and the general lesson is worth more than the verdict: **being quadratic in
+momentum-indexed coordinates is necessary for a kinetic energy and is not sufficient — the weight is what
+makes it kinetic, and ours is absent.**
+
+---
