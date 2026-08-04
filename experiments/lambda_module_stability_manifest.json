@@ -1,0 +1,1379 @@
+{
+ "instrument": "lambda_module_stability",
+ "tag_legend": {
+  "direction": [
+   "generated",
+   "observed"
+  ],
+  "epistemic": [
+   "exact",
+   "sampled",
+   "lift_dependent"
+  ]
+ },
+ "validation": {
+  "v1": [
+   {
+    "cell": [
+     16,
+     6,
+     2,
+     97
+    ],
+    "block": 168,
+    "spor": 4520,
+    "agree": true
+   },
+   {
+    "cell": [
+     16,
+     4,
+     2,
+     97
+    ],
+    "block": 6,
+    "spor": 216,
+    "agree": true
+   }
+  ],
+  "descent_1": 2952,
+  "commute_failures": 0,
+  "all_passed": true
+ },
+ "cells": [
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 6,
+   "q": 2,
+   "p": 97,
+   "rows": [
+    1,
+    2
+   ],
+   "pairs": 4520,
+   "distinct": 264,
+   "orbits": 18,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 264,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "1": 264
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      97,
+      97
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 8,
+     "dimVminus": 7,
+     "dimJV": 13,
+     "dim_cap": 11,
+     "dim_cup": 15,
+     "J_stable": false
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 102,
+     "zero": 1,
+     "n_norm_zero": 19,
+     "vhist": {
+      "1": 82
+     },
+     "rank": 6,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      97
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 6,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 6,
+     "dim_cap": 5,
+     "dim_cup": 7,
+     "J_stable": false
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 70,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 69
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 7,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 6
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  },
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 8,
+   "q": 2,
+   "p": 97,
+   "rows": [
+    1,
+    2
+   ],
+   "pairs": 11504,
+   "distinct": 288,
+   "orbits": 20,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 288,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "1": 288
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      97,
+      97
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 8,
+     "dimVminus": 7,
+     "dimJV": 13,
+     "dim_cap": 11,
+     "dim_cup": 15,
+     "J_stable": false
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 115,
+     "zero": 1,
+     "n_norm_zero": 19,
+     "vhist": {
+      "1": 95
+     },
+     "rank": 6,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      97
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 6,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 6,
+     "dim_cap": 5,
+     "dim_cup": 7,
+     "J_stable": false
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 78,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 77
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 7,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 6
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  },
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 6,
+   "q": 2,
+   "p": 17,
+   "rows": [
+    1,
+    2
+   ],
+   "pairs": 106944,
+   "distinct": 8296,
+   "orbits": 509,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 8296,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "1": 4840,
+      "2": 2912,
+      "3": 544
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      17,
+      17
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 8,
+     "dimVminus": 7,
+     "dimJV": 13,
+     "dim_cap": 11,
+     "dim_cup": 15,
+     "J_stable": false
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 1350,
+     "zero": 1,
+     "n_norm_zero": 39,
+     "vhist": {
+      "1": 1222,
+      "2": 88
+     },
+     "rank": 6,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      17
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 6,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 6,
+     "dim_cap": 5,
+     "dim_cup": 7,
+     "J_stable": false
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 287,
+     "zero": 1,
+     "n_norm_zero": 4,
+     "vhist": {
+      "0": 261,
+      "1": 21
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 11,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 10
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  },
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 8,
+   "q": 2,
+   "p": 17,
+   "rows": [
+    1,
+    2
+   ],
+   "pairs": 279496,
+   "distinct": 8992,
+   "orbits": 554,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 8992,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "1": 5240,
+      "2": 3192,
+      "3": 544,
+      "4": 16
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      17,
+      17
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 8,
+     "dimVminus": 7,
+     "dimJV": 13,
+     "dim_cap": 11,
+     "dim_cup": 15,
+     "J_stable": false
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 1437,
+     "zero": 1,
+     "n_norm_zero": 45,
+     "vhist": {
+      "1": 1260,
+      "2": 131
+     },
+     "rank": 6,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      17
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 6,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 6,
+     "dim_cap": 5,
+     "dim_cup": 7,
+     "J_stable": false
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 297,
+     "zero": 1,
+     "n_norm_zero": 4,
+     "vhist": {
+      "0": 271,
+      "1": 21
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 11,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 10
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  },
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 6,
+   "q": 2,
+   "p": 97,
+   "rows": [
+    1,
+    15
+   ],
+   "pairs": 960,
+   "distinct": 160,
+   "orbits": 7,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 160,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "2": 160
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      97,
+      97
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 7,
+     "dimVminus": 6,
+     "dimJV": 13,
+     "dim_cap": 13,
+     "dim_cup": 13,
+     "J_stable": true
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 123,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 123
+     },
+     "rank": 7,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 7,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 7,
+     "dim_cap": 7,
+     "dim_cup": 7,
+     "J_stable": true
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 38,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 38
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 4,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 4
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  },
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "n": 16,
+   "t": 6,
+   "q": 2,
+   "p": 17,
+   "rows": [
+    1,
+    15
+   ],
+   "pairs": 92680,
+   "distinct": 7824,
+   "orbits": 304,
+   "levels": [
+    {
+     "l": 0,
+     "m": 16,
+     "images": 7824,
+     "zero": 0,
+     "n_norm_zero": 0,
+     "vhist": {
+      "2": 6576,
+      "3": 1248
+     },
+     "rank": 13,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      17,
+      17
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 13,
+     "dimVplus": 7,
+     "dimVminus": 6,
+     "dimJV": 13,
+     "dim_cap": 13,
+     "dim_cup": 13,
+     "J_stable": true
+    },
+    {
+     "l": 1,
+     "m": 8,
+     "images": 5049,
+     "zero": 1,
+     "n_norm_zero": 12,
+     "vhist": {
+      "0": 4021,
+      "1": 1003,
+      "2": 12
+     },
+     "rank": 7,
+     "smith": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 7,
+     "dimVplus": 4,
+     "dimVminus": 3,
+     "dimJV": 7,
+     "dim_cap": 7,
+     "dim_cup": 7,
+     "J_stable": true
+    },
+    {
+     "l": 2,
+     "m": 4,
+     "images": 248,
+     "zero": 1,
+     "n_norm_zero": 4,
+     "vhist": {
+      "0": 227,
+      "1": 16
+     },
+     "rank": 3,
+     "smith": [
+      1,
+      1,
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 3,
+     "dimVplus": 2,
+     "dimVminus": 1,
+     "dimJV": 3,
+     "dim_cap": 3,
+     "dim_cup": 3,
+     "J_stable": true
+    },
+    {
+     "l": 3,
+     "m": 2,
+     "images": 11,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {
+      "0": 10
+     },
+     "rank": 1,
+     "smith": [
+      1
+     ],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 1,
+     "dimVplus": 1,
+     "dimVminus": 0,
+     "dimJV": 1,
+     "dim_cap": 1,
+     "dim_cup": 1,
+     "J_stable": true
+    },
+    {
+     "l": 4,
+     "m": 1,
+     "images": 1,
+     "zero": 1,
+     "n_norm_zero": 0,
+     "vhist": {},
+     "rank": 0,
+     "smith": [],
+     "index": null,
+     "idx_vp": null,
+     "idx_v2": null,
+     "dimV": 0,
+     "dimVplus": 0,
+     "dimVminus": 0,
+     "dimJV": 0,
+     "dim_cap": 0,
+     "dim_cup": 0,
+     "J_stable": true
+    }
+   ]
+  }
+ ],
+ "forward_tables": [
+  {
+   "cell": "n=16 t=6 p=97 rows=[1, 2]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "n=16 t=8 p=97 rows=[1, 2]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "n=16 t=6 p=17 rows=[1, 2]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "n=16 t=8 p=17 rows=[1, 2]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "n=16 t=6 p=97 rows=[1, 15]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "n=16 t=6 p=17 rows=[1, 15]",
+   "direction": "generated",
+   "epistemic": "exact",
+   "L1": [
+    5,
+    5
+   ],
+   "L2cap": [
+    5,
+    5
+   ],
+   "L2cup": [
+    5,
+    5
+   ],
+   "L3": [
+    5,
+    5
+   ],
+   "L5": [
+    5,
+    5
+   ]
+  }
+ ],
+ "native": [
+  {
+   "direction": "observed",
+   "epistemic": "exact",
+   "p": 97,
+   "q": 2,
+   "smax": 4,
+   "rows": [
+    {
+     "n": 4,
+     "diffs": 0,
+     "sporadic": 0,
+     "block": 0,
+     "log2": NaN,
+     "dimV": 0,
+     "dim_cap": 0
+    },
+    {
+     "n": 8,
+     "diffs": 1,
+     "sporadic": 0,
+     "block": 1,
+     "log2": NaN,
+     "dimV": 0,
+     "dim_cap": 0
+    },
+    {
+     "n": 16,
+     "diffs": 78,
+     "sporadic": 72,
+     "block": 6,
+     "log2": 6.169925001442312,
+     "dimV": 13,
+     "dim_cap": 11
+    },
+    {
+     "n": 32,
+     "diffs": 40188,
+     "sporadic": 40112,
+     "block": 76,
+     "log2": 15.291746280833939,
+     "dimV": 29,
+     "dim_cap": 27
+    }
+   ]
+  }
+ ],
+ "verdict": {
+  "direction": "observed",
+  "epistemic": "exact",
+  "cells": [
+   {
+    "cell": "n=16 t=6 p=97 rows=[1, 2]",
+    "dimV": [
+     13,
+     6,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "cell": "n=16 t=8 p=97 rows=[1, 2]",
+    "dimV": [
+     13,
+     6,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "cell": "n=16 t=6 p=17 rows=[1, 2]",
+    "dimV": [
+     13,
+     6,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "cell": "n=16 t=8 p=17 rows=[1, 2]",
+    "dimV": [
+     13,
+     6,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "cell": "n=16 t=6 p=97 rows=[1, 15]",
+    "dimV": [
+     13,
+     7,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "cell": "n=16 t=6 p=17 rows=[1, 15]",
+    "dimV": [
+     13,
+     7,
+     3,
+     1,
+     0
+    ],
+    "index": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "idx_v2": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "J_stable": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ }
+}
