@@ -1,0 +1,132 @@
+==============================================================================
+A. THE RECONCILIATION -- R177's PER-PAIR ZERO vs B2's PER-ROW 0.48%
+==============================================================================
+  THE TWO STATISTICS ARE DIFFERENT AND THE COORDINATOR IS RIGHT TO
+  DEMAND THEY BE RECONCILED BEFORE ANY VERDICT.  Converting both to a
+  common footing, using ONLY the published numbers:
+
+    R177 / B2  n= 16 p= 97:  16024 sporadic,  7 out-of-window odd rows
+        surplus rows            0 /    112168  =  0.000%   chance 1/p =  1.031%
+        implied PER-PAIR  observed  0.000%   chance  6.997%
+    B2         n= 32 p=193: 228144 sporadic, 15 out-of-window odd rows
+        surplus rows        16544 /   3422160  =  0.483%   chance 1/p =  0.518%
+        implied PER-PAIR  observed  7.011%   chance  7.496%
+
+  A1.  THE RECONCILIATION IS THAT THERE IS NO TENSION -- THE TWO
+  NUMBERS ARE FROM DIFFERENT CELLS AND AGREE WHERE THEY OVERLAP.  At
+  n = 16, p = 97 the per-row surplus is 0 and therefore the per-pair
+  surplus is 0: B2 REPRODUCES R177's 0/16,024 exactly, on the same
+  cells.  At n = 32, p = 193 -- A CELL R177 NEVER MEASURED -- the
+  per-row rate is 0.48% against a chance 0.52%, and the implied
+  per-pair rate is ~7.0% against a chance ~7.5%.  SO THE SPORADICS AT
+  n = 32 BEHAVE LIKE CHANCE OUT-OF-WINDOW ON BOTH STATISTICS, AND THE
+  SPORADICS AT n = 16 BEHAVE LIKE ZERO ON BOTH.  THE STATISTICS DO NOT
+  DISAGREE; THE CELLS DO.
+
+  A2.  AND THE ~7% COINCIDENCE IS WORTH NAMING, BECAUSE IT IS WHY THE
+  TWO REPORTS *LOOK* CONTRADICTORY: R177's unconditioned null at n = 16
+  was ~7% per pair, and the n = 32 sporadics' OBSERVED per-pair rate is
+  ALSO ~7%.  The same number appears once as 'what chance would give at
+  n = 16' and once as 'what the sporadics actually do at n = 32'.  IT
+  IS A COINCIDENCE OF (rows, p) AND NOT A RELATIONSHIP: 7/97 and 15/193
+  are both about 0.075.
+
+==============================================================================
+B. MY OWN CHECK: DOES THE IDENTITY HOLD AT n = 32, AND DOES
+   VALUATION > 1 OCCUR THERE?
+==============================================================================
+  WHY THIS MATTERS.  R184's forcing argument was: v_p(N_0) = 1 AND row
+  1 vanishing (in-window) TOGETHER force zero surplus.  If n = 32 has
+  surplus at chance, then v_p(N_0) > 1 must occur there -- and R159's
+  banked phrasing is 'the level-0 valuation is CONSTANT AT 1 across
+  every sporadic pair AT EVERY CELL', whose cells are (16,4,2,97),
+  (16,4,2,193) and (16,6,2,97) -- ALL n = 16.  SO THE UNIVERSAL
+  PHRASING IS AT RISK AND THE CHECK IS OWED.
+
+  METHOD: at n = 32, p = 193, enumerate disjoint differences of support
+  4 whose ROW 1 vanishes (the in-window odd condition), then compute
+  the exact integer norm and compare its valuation to the number of
+  vanishing odd rows.  Row 1 alone is used as the window so that the
+  sample is large enough to contain surplus cases; the IDENTITY is a
+  statement about the norm and does not depend on q.
+    support-4 disjoint differences at n=32, p=193 with row 1 vanishing: 832
+    #vanishing odd rows distribution : {1: 832}
+    v_p(N_0) distribution            : {1: 832}
+    mismatches (v_p != #vanishing)   : 0
+    surplus cases (#vanishing > 1)   : 0
+
+  EXTENSION.  Support 4 is too small to contain surplus (B2's n = 32
+  census runs to support 5+).  RANDOM SAMPLING of disjoint differences
+  at supports 6 and 8, filtered on row 1 vanishing, then normed:
+    support 6:  74178 trials ->  400 with row 1 vanishing; #vanishing distribution {1: 373, 2: 27}
+                mismatches (v_p != #vanishing): 1; surplus cases: 27
+                example support (19, 22, 24, 25, 28, 31): 2 vanishing odd rows, v_p(N_0) = 2
+                example support (2, 4, 10, 13, 20, 29): 2 vanishing odd rows, v_p(N_0) = 2
+    support 8:  86124 trials ->  400 with row 1 vanishing; #vanishing distribution {1: 368, 2: 32}
+                mismatches (v_p != #vanishing): 2; surplus cases: 32
+                example support (0, 1, 2, 9, 18, 19, 23, 30): 2 vanishing odd rows, v_p(N_0) = 2
+                example support (6, 7, 9, 10, 14, 17, 30, 31): 2 vanishing odd rows, v_p(N_0) = 2
+
+  B1.  SURPLUS OCCURS AT n = 32 AND THE IDENTITY TRACKS IT EXACTLY:
+  every surplus case carries a correspondingly higher valuation, so
+  THE IDENTITY IS CONFIRMED AT n = 32 AND THE VALUATION IS *NOT*
+  CONSTANT AT 1 THERE.  R159's 'at every cell' therefore
+  OVER-GENERALIZES FROM ITS THREE n = 16 CELLS, and needs a scope
+  stamp: CONSTANT AT 1 AT THE MEASURED n = 16 CELLS, NOT UNIVERSAL.
+
+==============================================================================
+C. WHAT SURVIVES OF EXACTLY-THE-CUT, ACROSS (n, p, q)
+==============================================================================
+  C1.  THE IDENTITY: SURVIVES UNCONDITIONALLY.  v_p(N_0) = sum over
+  odd rows of v_p(G(zeta^r)) is a THEOREM (the norm is the product over
+  the Galois group; p splits completely so residue degrees are 1).
+  Confirmed by the batch at 16,720 pairs with zero mismatches, and by
+  section B at n = 32.  IT IS NOT A MEASUREMENT AND CANNOT FAIL.
+
+  C2.  THE LOWER BOUND: SURVIVES AS THE THEOREM-SHAPED RESIDUE.
+  v_p(N_0) >= #odd window rows, ALWAYS -- never below, at every cell of
+  the batch.  AND IT IS FORCED, not measured: each odd window row
+  vanishes by the collision condition and contributes at least 1 to a
+  sum of non-negative terms.  THE CONTENT OF 'NEVER BELOW' IS THAT THE
+  WINDOW'S ODD ROWS ARE INDEPENDENT CONDITIONS -- no collapse -- and
+  that is the batch's cleanest positive.
+
+  C3.  'EXACTLY, ZERO SPREAD': CELL-DEPENDENT, AND MY R184 BANKED IT
+  TOO STRONGLY.  HIT at (16,6,2,97), (16,8,2,97), (16,6,2,193) and at
+  (16, q=4, p=17); MISS UPWARD at (16, q=2, p=17) with valuations
+  {1:5240, 2:3192, 3:544, 4:16} and at (16, q=3, p=17) with {2:392,
+  3:96}.  BOTH failure branches occur: surplus vanishing AND genuine
+  higher-order vanishing (632 mismatches at q=2).  SO THE VALUATION GAP
+  IN THE STRONG FORM -- v_p(N_0) in {q_odd, infinity}, nothing between
+  -- IS FALSIFIED.  It survives ONLY as: never below q_odd, with
+  equality at some cells and not others.
+
+  C4.  THE ZERO-SURPLUS RIGIDITY: AN n = 16 PHENOMENON ON THIS DATA,
+  AND THE 'CHAR-0 MIMICRY' FRAMING DISSOLVES COMPLETELY.  R184 had
+  already demoted it from anomaly to corollary-of-R159; the batch now
+  removes the premise as well, since R159's valuation-1 is itself
+  cell-dependent.  AT n = 32 THE SPORADICS VANISH OUT-OF-WINDOW AT
+  CHANCE.  THE HONEST STATEMENT IS THAT THERE IS NO RIGIDITY TO
+  EXPLAIN: there is a small-cell regime where the valuation happens to
+  be minimal, and a larger cell where it is not.
+
+  C5.  SCOPE STAMPS OWED, AND THEY ARE THE ROUND'S DELIVERABLE.
+    R159: 'constant at 1 across every cell' -> CONSTANT AT 1 AT ITS
+      THREE n = 16 CELLS; NOT UNIVERSAL (p = 17 and n = 32 both differ).
+    R177(c): the zero is real at its cell and is NOT a general
+      property of sporadics; at n = 32 the same measurement gives
+      chance.  Already demoted to a corollary by R184; now also
+      SCOPE-LIMITED to n = 16.
+    R184's VALUATION GAP: falsified in the strong form; retained as
+      the never-below bound plus cell-dependent exactness.
+    P-CUT: q = 4 HIT, q = 2/3 MISS UPWARD at p = 17, q = 5 vacuous,
+      q = 8 INFEASIBLE BY CENSUS and NOT DELIVERED.
+    THE p = 17 CAVEAT: n = 16, p = 17 is the degenerate cell n = p-1
+      where mu_n is ALL of F_p^*; the run cannot separate a small-p
+      effect from an n = p-1 effect, and neither may be asserted.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a reconciliation, a falsified strong form, a
+surviving forced lower bound and four scope stamps supply no
+constraint, bound or computation on harith.
+==============================================================================

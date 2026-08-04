@@ -38506,3 +38506,86 @@ exactly-the-cut provably cannot be the forbidden index), R111's **weakens** to n
 R124's non-conflation holds because this is a locus statement and not a count.
 
 ---
+
+## R184 — ADDENDUM BLOCK (appended by R184.1, 2026-08-04; the R184 entry above stands unaltered) — the builder batch landed after R184 was banked; it **confirms the mechanism from the other side and falsifies the strong valuation gap**, and one check this round adds shows the degenerate-cell explanation is **not sufficient**
+
+*Append-only. R184's entry stands; this block records the batch (`18b4eca`:
+`experiments/pcut_and_values.py`, `notes/pcut_and_values.md`), the reconciliation the coordinator asked
+for first, and four scope stamps. Verification: `experiments/r184b_pcut_adjudication.py`, transcript
+`experiments/r184b_pcut_adjudication_out.txt`. R184's recursive check for the batch returned NONE and was
+correct at write time; the batch landed afterwards.*
+
+```text
+   ITEM 1  THE RECONCILIATION, WHICH THE COORDINATOR CORRECTLY MADE THE FIRST JOB.  R177 reported
+   [MEAS]   0/16,024 PER PAIR; B2 reports 0.48% PER ROW at n = 32.  PUT ON A COMMON FOOTING FROM THE
+            PUBLISHED NUMBERS: at n = 16, p = 97 the per-row surplus is 0 over 112,168 rows, hence the
+            per-pair rate is 0 -- B2 REPRODUCES R177 EXACTLY ON THE SAME CELLS.  At n = 32, p = 193 --
+            A CELL R177 NEVER MEASURED -- the per-row rate is 0.483% against chance 1/p = 0.518%, and
+            the IMPLIED PER-PAIR rate is 7.011% against chance 7.496%.  SO THE SPORADICS MATCH CHANCE
+            AT n = 32 ON *BOTH* STATISTICS AND ARE ZERO AT n = 16 ON *BOTH*.  THE STATISTICS DO NOT
+            DISAGREE; THE CELLS DO
+   ITEM 1b AND THE APPARENT CONTRADICTION HAS A NAMED CAUSE: ~7% APPEARS TWICE FOR UNRELATED REASONS.
+   [CORR]   R177's UNCONDITIONED NULL at n = 16 was ~7% per pair, and the n = 32 sporadics' OBSERVED
+            per-pair rate is ALSO ~7%.  It is a coincidence of (row count, p): 7/97 and 15/193 are both
+            about 0.075.  Reading the second as though it were the first is what makes the two reports
+            look opposed
+   ITEM 2  THE IDENTITY IS CONFIRMED INDEPENDENTLY, WHICH IS THE BATCH'S CLEANEST RESULT: 16,720 pairs
+   [EXACT]  across three q = 2 cells, ZERO mismatches, every histogram exactly {(1,1)}.  TWO
+            IMPLEMENTATIONS AGREE -- the batch's ported pipeline and R184's own exact-determinant norm
+            -- so the bookkeeping is not an artefact of either
+   ITEM 3  P-CUT SPLITS, AND THE SPLIT IS CONSISTENT WITH R184's ALGEBRA RATHER THAN SURPRISING TO IT.
+   [MEAS]   EXACT HIT at q = 4, p = 17 (40/40 at valuation 2, zero spread, zero surplus) and at the
+   [KILL]   p = 97/193 q = 2 cells.  MISS UPWARD at p = 17 for q = 2 (valuations {1:5240, 2:3192,
+            3:544, 4:16}) and q = 3 ({2:392, 3:96}), with BOTH failure branches present: 3,664 surplus
+            rows AND 632 genuine higher-order vanishings.  NEVER BELOW ANYWHERE.  q = 5 has no sporadic
+            differences; q = 8 IS INFEASIBLE BY CENSUS AND IS NOT DELIVERED -- SCOPE-STAMPED.
+            THE STRONG VALUATION GAP -- v_p(N_0) in {q_odd, infinity}, nothing between -- IS THEREFORE
+            FALSIFIED, and R184 banked it too strongly.  IT SURVIVES ONLY AS: NEVER BELOW q_odd, WITH
+            EQUALITY AT SOME CELLS AND NOT OTHERS
+   ITEM 4  WHAT SURVIVES IS THE FORCED LOWER BOUND, AND IT IS FORCED RATHER THAN MEASURED: each odd
+   [THM]    window row vanishes by the collision condition and contributes at least 1 to a sum of
+            NON-NEGATIVE terms, so v_p(N_0) >= #odd window rows ALWAYS.  ITS CONTENT IS THAT THE
+            WINDOW'S ODD ROWS ARE INDEPENDENT CONDITIONS -- NO COLLAPSE -- which is the batch's
+            cleanest positive and is theorem-shaped
+   ITEM 5  ONE CHECK THIS ROUND ADDS, AND IT LIMITS THE DEGENERATE-CELL EXPLANATION.  The batch's scope
+   [CORR]   caveat is that p = 17 at n = 16 is the degenerate cell n = p-1 (mu_n = all of F_p^*), so
+   [MEAS]   small-p and n = p-1 effects cannot be separated there.  TRUE, BUT INSUFFICIENT: sampling
+            disjoint differences at n = 32, p = 193 -- WHERE n IS NOT p-1 -- with a row-1 window,
+            SURPLUS OCCURS (27 of 400 at support 6, 32 of 400 at support 8) AND THE IDENTITY TRACKS IT
+            EXACTLY (v_p = 2 at the surplus cases), AND HIGHER-ORDER VANISHING ALSO OCCURS (1 and 2
+            mismatches respectively).  SO NEITHER SURPLUS NOR HIGHER-ORDER VANISHING IS A DEGENERATE-
+            CELL ARTEFACT.  SCOPE OF THIS CHECK, STATED: the window used is ROW 1 ALONE, a superset of
+            the q = 2 sporadic population; the identity is q-independent so the verification transfers,
+            but the population is not literally B2's
+   ITEM 6  CONSEQUENCE FOR R159, AND IT IS A SCOPE STAMP RATHER THAN A KILL.  R159's banked phrasing is
+   [MAND]   "the level-0 valuation is CONSTANT AT 1 across every sporadic pair AT EVERY CELL", and its
+            cells are (16,4,2,97), (16,4,2,193) and (16,6,2,97) -- ALL n = 16.  THE UNIVERSAL PHRASING
+            OVER-GENERALIZES: p = 17 spreads upward and n = 32 carries surplus, hence valuation > 1.
+            R159 IS CORRECT AT ITS OWN CELLS AND MUST BE QUOTED WITH THEM.  THE MASTER QUANTITY IS THE
+            v_p(N_0) DISTRIBUTION PER CELL, not a constant
+   ITEM 7  AND THE CONSEQUENCE FOR R184's OWN RESIDUE, STATED PLAINLY: FIRST-ORDERNESS IS CELL-
+   [CORR]   DEPENDENT.  R184 banked "v_p(G(zeta^1)) = 1 exactly -- the in-window odd row's vanishing is
+   [MAND]   FIRST-ORDER" as the one surviving non-bookkeeping content and as the place a lever would
+            have to live.  THE BATCH GIVES IT A MEASURED FAILURE LOCUS: at p = 17, q = 2 and q = 3,
+            first-orderness FAILS (632 higher-order vanishings), and section 5 shows it also fails at
+            n = 32.  SO THE LEVER-SHAPED STATEMENT IS NOT UNIVERSAL AND ITS SCOPE CONDITION IS NOW THE
+            OPEN ITEM.  THE INCREMENT LEMMA'S TARGET IS CORRESPONDINGLY NARROWED: it can only be sought
+            CONDITIONALLY, on whatever distinguishes the exact cells from the spreading ones
+   ITEM 8  B2's VALUES RESULT, ADJUDICATED: out-of-window values are UNIFORM at n = 16 once the
+   [NEG]    REPETITION CONFOUND is removed -- 4,520 pairs carry only 264 DISTINCT differences, and the
+            chi-square drops from 688/1301 (all instances, confounded) to 10.86/12.38 (distinct,
+            consistent with uniform).  THE INSTRUMENT FOUND AND STATED ITS OWN CONFOUND, as the curve
+            film did at R178; that is what makes its table usable.  n = 32 reads 38.17 under a
+            DESCRIPTIVE, UNCALIBRATED statistic and is reported as a mild deviation, not a finding.
+            AND B2 CONFIRMS R184a3 EMPIRICALLY: the conditional null IS the enumerated population
+            (block union sporadic = exactly the in-window-vanishing set), so it cannot discriminate --
+            the algebraic argument and the rejection-sampling acceptance rates (31/28/4 of 200k,
+            against the predicted p^{-q}) agree
+   NET     THE ADDENDUM CHANGES THREE THINGS AND CONFIRMS ONE.  CONFIRMED: R184's identity and its a2
+   [SUM]    mechanism, independently and from the other side.  CHANGED: the strong valuation gap is
+            FALSIFIED; first-orderness is CELL-DEPENDENT with a measured failure locus; and R159's
+            universal phrasing is SCOPE-STAMPED to its three n = 16 cells.  THE COUNTING LAW IS
+            UNCHANGED AND NOTHING PASSES THE GATE: BIT-GAIN 0.0000
+```
+
+---
