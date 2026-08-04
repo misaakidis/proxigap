@@ -43692,3 +43692,135 @@ edges** — one structure with two consequences, so the second is not independen
 first did not already contain.
 
 ---
+
+## R224 (adversarial audit) — **the free slot found the strain, and it is structural: BOTH of the corpus's main gates are 100% refusal.** The counting law has **263 applications and 0 passes**; the rendering-map law has **12 invocations and 0 supplied maps**. Neither has a worked positive instance, so the corpus has **no calibration for what passing looks like** — and a gate that has never opened is operationally indistinguishable from a wall. **Summary: 0 contradictions / 3 fenced tensions / 3 holes / 2 clean** (2026-08-04)
+
+*Adjudicates `notes/sqrt408_consistency_audit.md`. Sweeps in `experiments/r224_audit.py`, transcript
+`experiments/r224_audit_out.txt`; the curator's sweep-4 list (`notes/curator_sweep4.md`) was **consumed
+rather than re-derived**. **Success metric this round is strain found; nothing is defended. Counting law;
+BIT-GAIN 0.***
+
+### R224.0 The audit table
+
+```text
+   ITEM viii  THE FREE SLOT, AND IT IS THE ROUND'S FINDING: BOTH GATES ARE DEFINED ENTIRELY BY THEIR
+   [HOLE]     REFUSALS.  THE COUNTING LAW: 263 rows carry an explicit BIT-GAIN figure and EVERY ONE IS
+   [MEAS]     ZERO -- 0 passes in 263 applications.  THE RENDERING-MAP LAW: 12 rows invoke a rendering
+              map and ALL TWELVE record it MISSING, DECLINED OR BLOCKED -- 0 maps supplied.  (The
+              apparent nonzero BIT-GAIN hits on a first pass were REGEX ARTEFACTS -- "BIT-GAIN. (5)" is
+              a sentence end followed by an item number -- and were checked before being reported)
+   ITEM viii2 SO NEITHER GATE HAS A WORKED POSITIVE INSTANCE, AND THAT IS A HOLE RATHER THAN A RESULT.
+   [HOLE]     The corpus states two criteria -- "BIT-GAIN 0 unless explicitly passed" and "state its
+   [MAND]     rendering map or decline the placement" -- and has NEVER EXERCISED EITHER IN THE PASSING
+              DIRECTION.  A CRITERION THAT HAS ONLY EVER REFUSED IS UNCALIBRATED: nobody can say what
+              evidence WOULD constitute a pass, because no pass has been worked.  AND A GATE THAT HAS
+              NEVER OPENED IS OPERATIONALLY INDISTINGUISHABLE FROM A WALL -- the corpus cannot
+              currently tell whether it has made no progress or has set a bar nothing could clear
+   ITEM viii3 THE HONEST QUALIFICATION, WHICH DOES NOT DISSOLVE IT: most rounds are dictionary or method
+   [MAND]     work that CORRECTLY scores zero, so the 263 zeros are not 263 failed attempts.  BUT THAT
+              IS THE POINT SHARPENED RATHER THAN ANSWERED: if the gate is only ever approached by
+              rounds that obviously score zero, it is not functioning as a gate at all, and the prize
+              track's own rounds (R200, the walls) also record zero.  THE RECOMMENDATION IS ONE
+              SENTENCE AND IT IS NOT ACTIONED HERE: the corpus needs a WORKED HYPOTHETICAL -- a
+              statement of what a nonzero BIT-GAIN row would contain -- or the law is unfalsifiable in
+              its own terms
+   ITEM i     THE RENDERING ASYMMETRY -- A HOLE, AND THE COORDINATOR'S SUSPICION IS UPHELD IN A
+   [HOLE]     NARROWED FORM.  THERE IS NO ADVANCE RULE deciding which rendered behaviours count as
+   [MAND]     contact and which as artifact; the policing (R166, R188, the mapping-missing class) is
+              PER-INSTANCE AND POST HOC.  Each new rendered contact is adjudicated when it arrives,
+              with the adjudication's standards set by the adjudicator
+   ITEM i2    BUT THE CHARGE IS NARROWER THAN "KEEP THE WINS, SCOPE THE LOSSES", AND THE AUDIT SAYS SO
+   [MAND]     AGAINST ITS OWN INTEREST IN FINDING STRAIN.  THE CORPUS DOES RECORD FAILURES AS FAILURES:
+              R201's Bell price is banked as THE SHARPEST DISAGREEMENT rather than scoped away; R170a's
+              ratio shape is "STAKED AND ALREADY MISSES"; R202's pre-registered null was REFUTED and
+              scored two-sided.  AND THE SCOPE STAMPS HAVE MECHANISMS -- R174's chaos stamp rests on a
+              precondition test (chaos needs an infinite state space; the crystal is finite), not on
+              convenience.  SO THE HOLE IS THE ABSENCE OF AN ADVANCE CRITERION, NOT A PATTERN OF
+              MOTIVATED SCOPING
+   ITEM i3    AND THE SHARPEST FORM IS AN ASYMMETRY INSIDE THE CORPUS'S OWN DISCIPLINE, WHICH IS
+   [HOLE]     MEASURABLE: PRE-REGISTRATION IS PRACTISED FOR INTERNAL MEASURABLES AND NOT FOR RENDERED
+   [MEAS]     PHYSICS CONTACTS.  Of 59 rows mentioning pre-registration, 34 concern internal
+              measurables (nulls, sweeps, dichotomies) against 13 touching observed or rendered
+              quantities.  THE PROGRAM PRE-REGISTERS WHAT IT CAN COMPUTE AND ADJUDICATES ON ARRIVAL
+              WHAT IT CANNOT -- which is exactly backwards from where pre-registration does the most
+              work
+   ITEM ii    THE BORN HOLE vs DETERMINISM -- TENSION, MANAGED BY FENCE, AND THE FENCE IS NAMED.  The
+   [TENSION]  base is deterministic (R157: forward is a function) and the rendering is probabilistic
+   [MAND]     with no mechanism (R168a's flat-dyadic hole).  THE LOAD-BEARING FENCE IS R168a's OWN: the
+              model derives A probability and not THE probability, and the hole is REGISTERED rather
+              than papered.  IT IS NOT A GHOST OF THE MEASUREMENT PROBLEM, because R49/R201 dissolved
+              that at a different precondition (one evolution, commutative algebra) -- this is a
+              missing DERIVATION, not a conflict between two evolutions.  HONEST REGISTERED HOLE,
+              correctly typed, and R225 will carry it at full strength
+   ITEM iii   FREEZE vs UNIVERSAL RATE -- TENSION, MANAGED, AND THE ROW ASSIGNMENTS ARE NAMED.  R169's
+   [TENSION]  completing freeze is FRAME-ABSOLUTE; R206's no-slower-than-c is a statement about the
+   [MAND]     CAUSAL TICK's universality.  THEY DO NOT COLLIDE BECAUSE THEY SIT ON DIFFERENT ROWS: the
+              freeze is a LAYER-side statement about an added dynamics, the tick is a BASE-side
+              statement about fold-reachability.  ROW ONE carries the tick; ROW TWO carries the freeze.
+              A COLLISION WOULD REQUIRE BOTH ON ONE ROW AND NEITHER ROUND PUTS THEM THERE
+   ITEM iv    ENERGY FRAGMENTATION -- CLEAN, AND THE SWEEP IS THE EVIDENCE.  Swept every row naming two
+   [CLEAN]    or more of Q, H and m_l: THREE such rows, and ZERO containing an equation between any two
+   [MEAS]     of them.  NO ROW QUIETLY ASSUMES THE IDENTIFICATION R206 KILLED.  The fragmentation is a
+              STABLE FRAME, not papered incoherence -- and R215 and R220 both LEANED on the separation
+              to reach their verdicts, which is what a load-bearing distinction looks like
+   ITEM v     ARROW vs TOWER -- CLEAN ON THE SWEEP, WITH THE LIMIT STATED.  Eleven rows concern odd-row
+   [CLEAN]    annihilation; none treats consumed odd content as available downstream.  THE SWEEP IS
+   [MAND]     KEYWORD-BASED AND CANNOT PROVE ABSENCE: what is established is that no use-after-free
+              appears among the rows that discuss consumption, not that none exists anywhere
+   ITEM vi    CONSTANT RATE vs TERMINATION -- TENSION, MANAGED, WITH THREE FLAGS RAISED AND TWO
+   [TENSION]  DISMISSED ON INSPECTION.  Eighteen rows mention ln 2; three carry no finite-schedule word
+   [MEAS]     anywhere.  Of those, R174c's ln-2 row is about the IDENTITY's tautology and does not need
+              a schedule stamp, and SINGLEROW.MULTIPLICITY is not a rate claim at all.  THE ONE
+              GENUINE FLAG IS THE PAST-CONE/LANDAUER ROW, which quotes the rate in a context where the
+              finite schedule is relevant and does not stamp it.  A CORRECTION-GRADE FLAG, NOT A
+              CONTRADICTION, and it is raised here rather than fixed
+   ITEM vii   THE META-ITEM, WITHOUT SELF-CONGRATULATION.  Five consolidation failure modes were found
+   [MAND]     in one window -- over-scope, restatement, unsourced bridge, cited-reversal, self-
+              connecting bridge -- across roughly a dozen consolidation attempts.  THAT IS A NEAR-MISS
+              RATE APPROACHING ONE HALF, AND IT IS THE UNCOMFORTABLE NUMBER: the dictionary's
+              consolidating sentences fail a hostile reading about as often as they survive one.  The
+              favourable reading is that the sentences that DO survive have been through the same mill.
+              THE UNFAVOURABLE ONE IS THAT THE FAILURE MODES WERE FOUND BY THE SAME PROCESS THAT
+              PRODUCES THE SENTENCES, so the true rate against a genuinely external referee is
+              UNKNOWN and is probably higher.  NO ROUND MAY CITE THE FIVE MODES AS EVIDENCE THAT THE
+              PROCESS WORKS
+   ITEM a     THE sqrt(408) ITEM, TYPED AND PRICED.  408 IS A DEPTH; nothing takes a depth's square
+   [MAND]     root, so the question is malformed before it is answered.  R215's SCOPED fence is
+   [NAME]     re-cited: model-side cyclotomic irrationals EXIST (H = 4 +- 2 sqrt2), so "the model has no
+              irrationals" is FALSE and the universal form must not be used.  THE PRETTY FLAG, PRICED
+              AT ONE BIT AND STOPPED: sqrt(n) = 2^{v/2} exists iff v is EVEN, and 408 IS even, so the
+              universe crystal has a SELF-DUAL COMB at d = 2^{204} -- the unique point where the two
+              observer budgets agree exactly (R222's E3).  ONE FAIR FLIP.  COIN-NULL, PRICED, STOPPED
+   FENCE   VERBATIM.  THE SUMMARY IS 0 CONTRADICTIONS / 3 FENCED TENSIONS / 3 HOLES / 2 CLEAN, and NO
+   [MAND]   CONTRADICTION BLOCK IS APPENDED because none was found -- which is a report, NOT a
+            certification: the sweeps are keyword-based and prove no absence.  THE TWO-GATES HOLE IS
+            THE ROUND'S FINDING and is stated at full strength: 263 counting-law applications with 0
+            passes, 12 rendering-map invocations with 0 maps.  THE RENDERING ASYMMETRY IS A HOLE IN ITS
+            NARROWED FORM -- no advance criterion -- AND EXPLICITLY NOT the charge that losses are
+            scoped and wins kept, which the record contradicts.  THE PRE-REGISTRATION ASYMMETRY (34
+            internal against 13 rendered) IS MEASURED AND UNEXPLAINED.  THE PAST-CONE/LANDAUER ln-2
+            FLAG IS RAISED, NOT FIXED.  THE FIVE FAILURE MODES ARE NOT EVIDENCE THAT THE PROCESS WORKS
+            and the true near-miss rate against an external referee is UNKNOWN.  sqrt(408) IS MALFORMED
+            AND THE EVENNESS FLAG IS ONE FAIR FLIP.  Dictionary throughout; A0 untouched.  THE COUNTING
+            LAW: an audit supplies no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The free slot found the strain and it is structural rather than
+local: **both of the corpus's main gates are one hundred per cent refusal** — the counting law has **263
+applications and no pass**, the rendering-map law **12 invocations and no supplied map** — so neither has
+a worked positive instance and the corpus has **no calibration for what passing would look like**, which
+means it cannot presently distinguish "we have made no progress" from "we set a bar nothing could clear."
+The rendering asymmetry is a real hole in its narrowed form — **there is no advance criterion** for
+contact versus artifact, and pre-registration is measurably practised for internal measurables (34) far
+more than for rendered contacts (13), which is backwards from where it would do most work — but the
+sharper charge does **not** stand, since the record does contain failures recorded as failures (Bell's
+price, the ratio miss, the refuted null) and the scope stamps carry mechanisms rather than convenience.
+No contradiction was found, and that is **reported rather than certified**: the sweeps are keyword-based
+and prove no absence, the energy fragmentation is genuinely stable (three rows name two or more of
+`Q/H/m_l`, none equates any two), and the window's five consolidation failure modes across roughly a
+dozen attempts are an **uncomfortable near-miss rate** that must never be cited as evidence the process
+works — they were found by the same process that produced the sentences, so the true rate against an
+external referee is unknown and probably higher.
+
+---

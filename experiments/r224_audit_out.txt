@@ -1,0 +1,17 @@
+==========================================================================
+R224 -- ADVERSARIAL AUDIT
+==========================================================================
+
+GATE 1 -- THE COUNTING LAW: 263 applications, 0 passes.
+GATE 2 -- THE RENDERING-MAP LAW: 12 invocations, 0 maps supplied.
+BOTH GATES ARE 100% REFUSAL.  Neither has a worked positive instance, so
+the corpus has NO CALIBRATION for what passing looks like.  A GATE THAT
+HAS NEVER OPENED IS OPERATIONALLY INDISTINGUISHABLE FROM A WALL.
+
+(vi) ln-2 rows: 18; WITHOUT any finite-schedule word: 3
+      [FLAG] SINGLEROW.MULTIPLICITY.THEOREM
+      [FLAG] PAST.CONE.ULTRAMETRIC.NO.COMMON.PAST.AND.LANDAUER.EQUALS.Q
+      [FLAG] THE.LN2.RATE.IDENTITY.IS.A.TAUTOLOGY.AND.THE.PER.CONFIGURATION.LEDGE
+
+(iv) rows naming >=2 of Q/H/m_l: 3; rows equating any two: 0
+     => NO quiet identification found.  The fragmentation is STABLE, not papered.
