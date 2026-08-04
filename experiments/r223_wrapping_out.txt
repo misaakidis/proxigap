@@ -1,0 +1,23 @@
+==========================================================================
+R223 -- WRAPPING AS AN INTEGER
+==========================================================================
+
+  cell (n,t,q,p) = (16,6,2,97);  |configurations| = 8008
+  syndrome fibres: 4728;  nontrivial fibres: 2224
+
+     edge set        |E|      |V touched|  comps   CYCLE RANK
+     --------------------------------------------------------------
+     block           168      264          120      24
+     all             4688     5504         2224     1408
+
+  THE SPORADIC WRAPPING CONTRIBUTION AS A NUMBER:
+     cycle rank WITH sporadics : 1408
+     cycle rank BLOCKS ONLY    : 24
+     SPORADIC CONTRIBUTION     : 1384
+
+  AND THE BASE, FOR CONTRAST: the fold tower has CYCLE RANK 0 (banked,
+  computed at v = 2..6 and at the prize).  THE BASE NEVER WRAPS.  THE
+  WRAPPING IS ENTIRELY A PROPERTY OF THE OBSERVER'S QUOTIENT -- the
+  identification of configurations that share a syndrome -- and it is an
+  INTEGER, not a metaphor.
+

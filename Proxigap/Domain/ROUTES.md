@@ -43598,3 +43598,97 @@ third instance, a partial dissolution being evidence that the pattern has a boun
 confirmation of it.
 
 ---
+
+## R223 (sporadic wrapping and genesis) — **"wraps" is now an integer: 1408 at (16,6,2,97), of which 1384 is sporadic and 24 is block** — so the observer's quotient wraps **98.3% exotically**, against a base whose cycle rank is **0**; and the typing that makes the number safe is that this is the **first Betti number of a collision graph**, a combinatorial invariant and **not a spatial wrapping** — R63's ER=EPR verdict governs the wormhole vocabulary and nothing here earns it (2026-08-04)
+
+*Adjudicates `notes/sporadic_wrapping_genesis.md`. Verification in `experiments/r223_wrapping.py`,
+transcript `experiments/r223_wrapping_out.txt`. **Two-row form throughout; rendering-map fences on every
+spatial word; counting law; BIT-GAIN 0.***
+
+### R223.0 Verdicts
+
+```text
+   ITEM b  "WRAPS" IS MADE AN INTEGER, WHICH IS THE ROUND'S DELIVERABLE AND ITS DISCIPLINE.  At
+   [MEAS]   (n,t,q,p) = (16,6,2,97): 8008 configurations, 4728 syndrome fibres, 2224 of them
+   [EXACT]  nontrivial.  The COLLISION GRAPH -- vertices configurations, edges colliding pairs -- has
+            CYCLE RANK 1408 (|E| = 4688, touched vertices 5504, components 2224).  RESTRICTED TO BLOCK
+            PAIRS ONLY: CYCLE RANK 24 (|E| = 168, touched 264, components 120).  SO THE SPORADIC
+            WRAPPING CONTRIBUTION IS 1408 - 24 = 1384
+   ITEM b2 AND THE PROPORTION IS THE STRIKING PART: THE WRAPPING IS 98.3% SPORADIC.  Systematic gluing
+   [MEAS]   contributes 24 of 1408; exotic gluing contributes 1384, a factor of 58 more.  IF WRAPPING
+            IS THE OBSERVER'S QUOTIENT'S TOPOLOGY, THAT TOPOLOGY IS ALMOST ENTIRELY MADE OF SPORADICS
+   ITEM b3 THE CONTRAST WITH THE BASE IS EXACT AND IS BANKED: THE FOLD TOWER HAS CYCLE RANK 0, computed
+   [MAND]   at v = 2..6 and at the prize, with the elementary reason that a tree has no cycles.  THE
+            BASE NEVER WRAPS.  SO THE WRAPPING IS ENTIRELY A PROPERTY OF THE OBSERVER'S QUOTIENT -- the
+            identification of configurations sharing a syndrome -- AND NOT OF THE OBJECT
+   ITEM a  BUT THE TYPING IS WHAT MAKES THE NUMBER SAFE, AND IT MUST LEAD EVERY CITATION: 1408 IS THE
+   [MAND]   FIRST BETTI NUMBER OF A GRAPH.  It counts independent cycles in a COMBINATORIAL
+   [CORR]   identification structure.  IT IS NOT A SPATIAL WRAPPING, NOT A GENUS, NOT A HANDLE COUNT
+            AND NOT A WORMHOLE.  A graph's cycle rank and a manifold's topology are different types,
+            and the word "wraps" is doing analogical work that the integer does not license
+   ITEM a2 R63's ER=EPR VERDICT GOVERNS THE WORMHOLE VOCABULARY AND NOTHING HERE EARNS IT.  The
+   [MAND]   collision graph's cycles are identifications made by an OBSERVER WHO CANNOT DISTINGUISH
+            SYNDROME-EQUAL CONFIGURATIONS; they are not connections between regions of anything.  NO
+            ROUND MAY READ A WORMHOLE, A BRIDGE OR A NONTRIVIAL SPATIAL TOPOLOGY OUT OF THIS NUMBER
+   ITEM a3 R127's BOUNDARY-INDISTINGUISHABLE-INTERIORS ROW IS THE RIGHT NEIGHBOUR AND ITS TOPOLOGY IS
+   [NAME]   NOW LITERAL RATHER THAN FIGURATIVE, WHICH IS THE ONE GENUINE UPGRADE: R127 said interiors
+            can be indistinguishable from the boundary, and the collision graph MEASURES exactly that
+            indistinguishability -- two configurations joined by an edge are boundary-identical and
+            interior-distinct.  THE CYCLE RANK IS THEREFORE A QUANTITATIVE FORM OF R127's QUALITATIVE
+            STATEMENT, and that is all it is
+   ITEM a4 AND THE COMPOSITION WITH R222 IS EXACT: THE WINDOW THAT BREAKS THE GAUGE CREATES THE
+   [MAND]   GLUING.  The q window rows are what force syndrome equality, and syndrome equality is what
+            draws the edges; R222 measured that those same forced rows account for 13.8 of the 22.3
+            points of the E2 displacement.  SO THE FORCED ROWS ARE SIMULTANEOUSLY THE BOOKKEEPING
+            ARTEFACT OF R222 AND THE EDGE-DRAWING MECHANISM HERE -- one structure, two consequences,
+            and the second is not evidence for anything the first did not already contain
+   ITEM c  GENESIS: SPORADICS ARE NOT IN THE INITIAL CONFIGURATION, AND THE EXOTIC GLUING IS
+   [MAND]   TRANSIENT.  Assembled by citation, not re-derived: sporadics are SURFACE-EMERGENT
+            (level-0/odd-sector localization), and R159's absorption measured 2952 of 4520 -- so the
+            exotic gluing HEALS INTO THE CLASSIFIED LATTICE as the descent proceeds.  DIRECTION
+            CHECKED: absorption runs DOWNWARD with the arrow, so the wrapping is largest at the surface
+            and decays, which is consistent with the base's cycle rank 0 at the terminus
+   ITEM c2 THE STATISTICS ARE ASSEMBLED BY VERBATIM CITE AND ADD NOTHING: condensation (R85), the
+   [MAND]   height finding (R207's smaller sporadic norms), the self-averaging split (R187's two
+            limits, with its no-bridge fence), and the per-cell v_p bookkeeping (R184).  EACH CARRIES
+            ITS OWN SCOPE AND NONE IS EXTENDED HERE
+   ITEM c3 PARADOXES: NONE STATABLE, AND THE REASON IS BANKED TWICE OVER.  The epistemic doubling --
+   [MAND]   two configurations, one syndrome -- is CONDITIONING, not indeterminacy, with the Petz
+            recovery price EXACTLY 2^{-B} (R144); and determinism is untouched, since the forward map
+            is a function (R157) and only the BACKWARD direction is ambiguous.  R63 was consulted for
+            the one-and-all stitch and it does not license a paradox either.  THE OBSERVER'S
+            AMBIGUITY IS A PROPERTY OF THE OBSERVER, NOT OF THE OBJECT
+   ITEM d  TWO-ROW FORM ON THE WHOLE ROUND.  ROW ONE, in-model: the collision graph's cycle rank is a
+   [MAND]   well-defined integer, 1408 at this cell, 98.3% sporadic, against a base cycle rank of 0.
+            ROW TWO, mapping-missing: NOTHING HERE IS A STATEMENT ABOUT SPACE, TOPOLOGY IN ANY
+            GEOMETRIC SENSE, OR ANY PHYSICAL SYSTEM -- the spatial vocabulary is rendering-side and no
+            rendering map exists.  THE ROWS ARE STRUCTURALLY SEPARATE
+   FENCE   VERBATIM.  1408 IS A GRAPH'S FIRST BETTI NUMBER AND NOTHING ELSE -- not a genus, not a
+   [MAND]   handle count, not a wormhole; no round may read spatial topology out of it, and R63's
+            ER=EPR verdict governs the wormhole vocabulary.  THE BASE HAS CYCLE RANK 0 AND NEVER
+            WRAPS; the wrapping belongs to THE OBSERVER'S QUOTIENT.  THE NUMBER IS ONE CELL --
+            (16,6,2,97) -- and no scaling law is claimed.  THE 98.3% SPORADIC PROPORTION IS MEASURED AT
+            THAT CELL ONLY.  THE R222 COMPOSITION IS A SHARED MECHANISM, NOT CORROBORATION: the forced
+            window rows draw the edges here and inflate the displacement there, one structure with two
+            consequences.  GENESIS IS CITED, NOT RE-DERIVED, and R159's absorption figure carries its
+            own scope.  THE EPISTEMIC DOUBLING IS CONDITIONING AT 2^{-B} AND NOT INDETERMINACY;
+            DETERMINISM IS UNTOUCHED.  NO ASTROPHYSICAL OR SPATIAL CLAIM IS MADE ANYWHERE.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: an integer for an existing qualitative
+            statement supplies no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's deliverable was to make a metaphor into an integer and
+it is done: the collision graph at `(16,6,2,97)` has **cycle rank 1408**, of which **1384 is sporadic and
+24 is block**, so the observer's quotient wraps **98.3% exotically** — exotic gluing outweighing
+systematic gluing by a factor of 58 — against a base whose cycle rank is **0** and which therefore never
+wraps at all. But the typing is what makes the number safe to keep: **1408 is the first Betti number of a
+graph**, counting independent cycles in a combinatorial identification structure, and it is **not** a
+genus, a handle count or a wormhole — R63's ER=EPR verdict governs that vocabulary and nothing here earns
+it, so what the integer actually delivers is a **quantitative form of R127's qualitative statement** that
+boundary-identical interiors can differ. And the composition with R222 is exact and deflationary rather
+than corroborative: **the same forced window rows that inflate the E2 displacement are what draw these
+edges** — one structure with two consequences, so the second is not independent evidence for anything the
+first did not already contain.
+
+---
