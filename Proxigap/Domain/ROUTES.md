@@ -46392,3 +46392,89 @@ invariant power"* — measured constant at `n·t` for every configuration, which
 spectral quantity that **cannot** be the energy.
 
 ---
+
+## R241-PS (the tomographer's invariance grid, CHECKED AGAINST the banked table) — **all five shared cells agree, so the grid is a check PASSED and not a merge — and its one genuine upgrade is that R241's measured totality becomes a THEOREM: a sporadic difference has no zero row on the odd shell (R226's consequence (i)), and `u⁻¹·1` is odd for every unit, so the window's row 1 is nonzero after any nontrivial twist and membership fails BY PROOF rather than at 100%.** The two counts reconcile exactly — 264 × 7 = 1848 complete against my support-capped 32 × 7 = 224 — the `τ = {4}` class is named as the hole-closure **carrier** (R226 said why 2 and 5 were missing; the grid says what fills them), the negation column is an **addition** with no conflict, and the covariance law `Z ↦ u⁻¹Z with |Z| invariant` is **R241's shells-invariant/window-moves by-product measured independently** (2026-08-04)
+
+*Postscript to R241, verifying `figures/invariance_grid.json` (tomographer commit `e5716dd`) against the
+banked table. Check in `experiments/r241ps_grid_check.py`, transcript `..._out.txt`. **CHECKED AGAINST,
+NOT MERGED, per R241's own note. BIT-GAIN 0.***
+
+### R241-PS.0 The verification
+
+```text
+   ITEM 0   THE CHECK PASSES ON EVERY SHARED CELL, AND THE GRID IS RECORDED AS INDEPENDENT
+   [CONF]   CONFIRMATION RATHER THAN ABSORBED.  energy x twist INVARIANT (grid 0/8008, R241 0/64064
+            over its own enumeration); weight x fold and weight x twist INVARIANT; band x twist CHANGES
+            (grid 350/350, R241 7 of 8 units); sporadic x twist CHANGES (grid 1848/1848, R241 224/224).
+            FIVE OF FIVE AGREE.  R241's TABLE STANDS AS BANKED
+   ITEM 1   THE TOTALITY SHARPENING, AND IT UPGRADES A MEASUREMENT TO A PROOF -- THE PS's ONE REAL
+   [THM]    PRODUCT.  RECONCILIATION FIRST, both counts under R226's sign-orbit dedup: R226's V5 gives
+   [MEAS]   264 DISTINCT sporadic differences (my R226 verification counted 528 = 2 x 264 signed and
+            said so); 264 x 7 nontrivial units = 1848, matching the grid exactly; my R241 enumeration
+            CAPPED SUPPORT AT <= 6 and found 32 of those 264, giving 32 x 7 = 224.  SAME FACT, TWO
+            ENUMERATION EXTENTS -- mine a support-capped sub-sample, the grid complete.  THE SHARPENED
+            FORM IS ADOPTED: the change is TOTAL over all 264
+   ITEM 1b  AND THE MECHANISM TYPES AGAINST R226's BANKED CONSEQUENCE (i), TURNING 100% INTO A ONE-LINE
+   [THM]    THEOREM.  R226 banks verbatim: "Phi_n | delta_hat <=> delta has period dividing n/2 <=>
+            delta is BLOCK.  The top shell -- THE ODD ROWS, and the largest -- is available to the block
+            class and FORBIDDEN TO SPORADICS."  SO A SPORADIC HAS NO ZERO ROW ON THE ODD SHELL.
+            Membership in the window {1,2} after a twist by u requires zeros at rows u^-1 and 2u^-1; and
+            since u is a unit of Z/2^v, u^-1 IS ODD -- verified for all seven nontrivial units (3->11,
+            5->13, 7->7, 9->9, 11->3, 13->5, 15->15, every one odd).  A SPORADIC HAS NO ODD ZERO ROW, SO
+            ROW u^-1 IS NONZERO AND MEMBERSHIP FAILS FOR EVERY u != 1.  THE CHANGE IS TOTAL BY THEOREM,
+            NOT MERELY MEASURED AT 100% -- R241 measured it, R226's consequence (i) explains it, and
+            together they are a proof
+   ITEM 2   THE HOLE-CLOSURE CARRIER IS NAMED, AND IT IS CONSISTENT WITH R226's IDENTITY.  R226 item c2
+   [CONF]   established WHY 2 and 5 are missing at n = 16: they are exactly the two subset sums needing
+   [MAND]   Phi_4 WITHOUT Phi_2, which for balanced delta forces c0 = c2 = -c1 = -c3 != 0 -- REALISED BY
+            1 OBJECT OF 297.  The grid's fig-2 data shows the n = 32 count-2 class carried by tau = {4}
+            and GENERIC (81,824 differences).  SO THE HOLE AND ITS CLOSURE ARE THE SAME CLASS SEEN AT
+            TWO POPULATION SIZES: R226 said why they were empty and measured that they close; the grid
+            names WHAT FILLS THEM.  ONE SENTENCE, CROSS-CITED, NO NEW CLAIM -- and it is exactly what
+            R226's small-sample verdict predicts once the carrier is identified
+   ITEM 3   THE weight x negation "CONDITIONAL" GRADE IS AN ADDITION, NOT A CONFLICT.  R241's table had
+   [CONF]   NO negation column (it graded fold, translate, twist, render), so there is nothing to
+            disagree with.  AND THE GRADE IS RIGHT ON THE GRID'S OWN DEFINITION: on 0/1 CONFIGURATIONS
+            the sum negates and -v LEAVES CONFIGURATION SPACE, so the action is not even endomorphic
+            there; on the sign action's OWN domain -- pair DIFFERENCES, where sign = swapping A and B --
+            sum delta = 0 and the support size are preserved.  THE GRADE IS A STATEMENT ABOUT WHICH
+            DOMAIN THE ACTION LIVES ON, the same type discipline R241's sporadic row used, and is
+            ACCEPTED as an addition
+   ITEM 4   THE FOLD-ROW COVARIANCE LAWS ARE R241's BY-PRODUCT MEASURED INDEPENDENTLY.  R241 banked
+   [CONF]   "the shells tau are TWIST-INVARIANT while the band is not ... THE VARIANCE IS ENTIRELY IN
+            THE WINDOW, NEVER IN THE SHELL LAW."  The grid's law Z(twist) = u^-1 Z WITH |Z| INVARIANT
+            (1848/1848) is exactly that: the zero-row SET is permuted by the unit -- so shells, being
+            unions of unit orbits, are fixed -- while its CARDINALITY is untouched, and the accidental
+            COUNT = |Z \ window| moves ONLY because the window does not move with it.  THE BY-PRODUCT IS
+            CONFIRMED INDEPENDENTLY.  The other two laws are B7 in two coordinates and are RE-CITES: the
+            decimation law (500/500) and S^(8)_r(fold d) = S^(16)_{2r}(d) (264/264) are B7's
+            intertwining on the row side, the same identity R226 used to derive the shell law --
+            recorded as confirmation of B7, not as new content
+   FENCE   VERBATIM.  THE GRID IS CHECKED AGAINST THE BANKED TABLE AND NOT MERGED INTO IT: R241's table
+   [MAND]  stands as banked and the grid is INDEPENDENT CONFIRMATION.  THE ONE UPGRADE IS ITEM 1b -- the
+           sporadic x twist totality becomes a THEOREM via R226's consequence (i), and the sharpened
+           form (total over all 264, by proof) SUPERSEDES the measured phrasing in R241's own row while
+           leaving that row's grade unchanged.  THE 224 AND 1848 FIGURES ARE THE SAME FACT AT TWO
+           ENUMERATION EXTENTS and neither is an error; my R241 count was a SUPPORT-CAPPED SUB-SAMPLE
+           and is labelled as such.  THE HOLE-CLOSURE CARRIER IS A CROSS-CITE, NOT A NEW RESULT.  THE
+           NEGATION COLUMN IS AN ADDITION.  THE COVARIANCE LAWS CONFIRM B7 AND R241's by-product and
+           mint nothing.  ALL CELLS ARE AT (16,6,2,97) and none of this generalises without the usual
+           2-power and admissible-prime hypotheses.  A0 untouched.  THE COUNTING LAW: a verification
+           pass and four sharpenings supply no constraint, bound or computation on harith -- every
+           phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The tomographer's grid **agrees with the banked R241 table on all five
+shared cells**, so it is recorded as independent confirmation rather than absorbed, and the two
+sporadic-row counts reconcile exactly — `264 × 7 = 1848` complete against my support-capped `32 × 7 = 224`,
+the same fact at two enumeration extents. Its one genuine upgrade is to turn a measurement into a proof:
+since R226's consequence (i) forbids sporadics any zero row on the **odd shell**, and `u⁻¹` is odd for
+every unit of `ℤ/2^v` (verified for all seven), the window's row `1` maps to an odd row that a sporadic
+cannot zero — so **membership fails after every nontrivial twist by theorem, not merely at 100%** — while
+the remaining three items are a cross-cite (`τ = {4}` is the carrier that fills R226's holes once it goes
+generic at n = 32), an addition (the negation column, graded by which domain the action lives on), and an
+independent measurement of **R241's own shells-invariant/window-moves by-product** (`Z ↦ u⁻¹Z` with `|Z|`
+invariant).
+
+---
