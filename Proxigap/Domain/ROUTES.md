@@ -44650,3 +44650,114 @@ fenced out and exposed as a **346-fold artifact of the growth-law assumption** �
 entropy number, survives into any banked row.
 
 ---
+
+## R226 (the quantization mechanism — the cascade candidate adjudicated three-way) — **the verdict is HOLES EXPLAINED / DEFLATES: the accidental-zero quantization is R159's fold absorption read row-wise, and the mechanism is a derived CYCLOTOMIC-SHELL LAW — `accidental zeros = Σ_{e∈τ(δ)} |shell(e)∖window|` with `τ(δ) = {e | n, e>1 : Φ_e | δ̂ over ℤ}` — verified end-to-end with 0 mismatches against the direct syndrome, regenerating R159's `2952/4520` exactly from `τ` alone.** The cascade candidate is confirmed with two corrections: it is indexed by a **SET of levels, not a depth** (level 1 without 2, level 3 without 1), and the odd-row residual it reserved is **empty at n=16, nonempty at n=32 as ordinary chance**. R222's `{0,1,3,4,6}`-with-holes-at-`{2,5}` is not a spectrum: **the holes DO NOT PERSIST** — they close completely at `(32,8,2,193)` (every value 0–15), shrink monotonically with population, and a matched collision-conditioned null carries holes in 76–100% of windows. The char-p "excess" at n=32 (`15 > 14`) is **chance at the annealed rate**, not a new object (2026-08-04)
+
+*Adjudicates the builder's exhaustive sweep (`notes/accidental_zero_quantization.md`,
+`experiments/accidental_zero_quantization.py`, commit 6353701) and resolves R222's registration.
+Independent verification in `experiments/r226_quantization_mechanism_adjudication.py`, transcript
+`..._out.txt`: the shell law confirmed on 528 signed sporadic differences at (16,6,2,97) with 0
+shell-law-vs-direct mismatches (528 = 2×264, my enumeration counts δ and −δ separately where the builder
+dedups the sign orbit — shape, holes and mechanism identical). **R222's boundary ruling honored:
+mechanism-found is a derived shell law, NOT a bookkeeping instance; but the coarse quantization deflating
+to R159 is a stitch. Counting law; BIT-GAIN 0.***
+
+### R226.0 The adjudication
+
+```text
+   ITEM a   THE MECHANISM, WHICH R222 LACKED, IS A DERIVED CYCLOTOMIC-SHELL LAW.  A syndrome row r
+   [THM]    vanishes iff z^r is a root of the INTEGER polynomial delta_hat(X) = sum delta_x X^x mod p.
+   [MEAS]   The n-th roots of unity partition into SHELLS by exact order, shell(e) = {r : n/gcd(r,n) =
+            e}, size phi(e); if the rational cyclotomic factor Phi_e divides delta_hat OVER Z, every
+            row of shell(e) dies AT ONCE, IN EVERY CHARACTERISTIC.  So with tau(delta) = {e | n, e > 1
+            : Phi_e | delta_hat over Z}, ACCIDENTAL ZEROS = sum_{e in tau} |shell(e) \ window|.  At
+            n = 16 the shells are {8},{4,12},{2,6,10,14},{odd} with window {1,2}, so the sporadic
+            addends are 1, 2, 3 and the odd shell (7) is forbidden to sporadics -- VERIFIED END-TO-END
+            on 528 signed sporadic differences with 0 shell-law-vs-direct-syndrome MISMATCHES
+   ITEM a2  R222's REGISTRATION RESOLVES TO MECHANISM, NAMED IN ADVANCE -- THE FORWARD-VALIDATION LAW IN
+   [CONF]   ITS NATURAL HABITAT.  The cascade candidate ("accidental zeros are the fold-degeneracy
+   [MEAS]   cascade seen through B7") is CONFIRMED: level-l norm = 0 iff Phi_{n/2^l} | delta_hat iff
+            n/2^l in tau, so the fold basis and the shell basis are the same law (builder: 0 failures
+            over 1188 tests).  TWO CORRECTIONS to the candidate as briefed: (1) it is indexed by a SET
+            OF LEVELS, NOT A DEPTH -- degeneracy is not nested downward (level 1 occurs without 2, level
+            3 without 1), so "depth -> count" is not a function while "level-set -> count" is exactly
+            one; (2) the odd-row residual the candidate reserved is EMPTY at n=16 and NONEMPTY at n=32
+   ITEM b   THE QUANTIZATION DEFLATES TO R159, AND THE REGENERATION IS EXACT.  R159's level-1
+   [CONF]   absorption -- one fold absorbs char-p-only weights into char-0 ones, "2952/4520" -- is
+   [MEAS]   REGENERATED FROM tau ALONE: level-1 vanishing is 8 in tau, i.e. accidental count in {3,4,6},
+            and pair-weighted 2128 + 544 + 280 = 2952 EXACTLY.  So the {0,1,3,4,6} quantization IS
+            R159's fold absorption READ ROW-WISE.  The counting law fires against this round's own
+            interest: regenerating a banked number is a STITCH, zero bits -- the deflation adds no
+            constraint on harith
+   ITEM c   THE HOLES DO NOT PERSIST -- R222's "distribution with holes is structure" IS CORRECTED TO A
+   [CORR]   SMALL-SAMPLE SIGNATURE.  {2,5} are present at all four n=16 cells but CLOSE COMPLETELY at
+   [MEAS]   (32,8,2,193): every value 0..15 realised over 3,036,064 differences in 94,933 orbits; the
+            same cell at s<=5 still has one hole at 13, FILLED by the s=6 objects.  THE HOLES SHRINK
+            MONOTONICALLY AS THE POPULATION GROWS -- the signature of a small sample (18-20 orbits at
+            n=16), not of a spectrum -- and an exhaustive matched collision-conditioned null carries
+            holes in 76-100% of windows.  So the coarse quantization is real and mechanistic, but the
+            SPECIFIC HOLES ARE NOT STRUCTURE
+   ITEM c2  {2,5} = THE TWO SUBSET SUMS NEEDING Phi_4 WITHOUT Phi_2, A NEAR-EMPTY CLASS.  For balanced
+   [EXACT]  delta the residue sums c_j = sum_{x = j mod 4} delta_x satisfy: Phi_4 | delta_hat forces
+   [MEAS]   c0 = c2, c1 = c3, sum c_j = 0, hence c1 = -c0 and delta_hat(-1) = 4 c0, so Phi_2 | delta_hat
+            iff c0 = 0.  A count of 2 (shell(4) alone) or 5 (shells 4 and 8) needs Phi_4 WITHOUT Phi_2,
+            i.e. the special residue c0 = c2 = -c1 = -c3 != 0 -- realised by 1 object of 297, a block.
+            With 18-20 orbits as the real sample size, its near-absence carries almost no information
+   ITEM d   THE char-p RESIDUAL AT n=32 IS ORDINARY CHANCE, NOT A NEW OBJECT -- THE ROUND'S ONE
+   [CORR]   POSSIBLY-NEW CANDIDATE, TYPED AND ABSORBED.  The shell law is EXACT at n=16 (every
+   [MEAS]   "accidental" zero is a char-0 vanishing, so "accidental" is a MISNOMER there) and only
+            APPROXIMATE at n=32, where 8097 of 94933 orbits carry a char-p-only zero (8508 rows, 7315
+            of them on the ODD shell).  This is why the n=32 value set REACHES 15 while the char-0
+            ceiling is 14 (the sporadic addends {1,2,4,7} sum to 14; 15 needs one char-p row).  BUT THE
+            ANNEALED PREDICTION 14265 IS WITHIN 2x OF THE OBSERVED 8508, so the excess is ORDINARY
+            CHANCE AT THE ANNEALED RATE, not a spectral object.  Shells 2 and 4 contribute ZERO char-p
+            rows -- the partial height theorem forces it (Res(delta_hat, Phi_2) = delta_hat(-1),
+            |.| <= 16 < p; Res(., Phi_4) <= 128 and 193 is not a small sum of two squares).  So "15 > 14"
+            is the shell law's boundary of exactness, made visible at large population, and it ABSORBS
+            into chance rather than earning its own line
+   ITEM e   THE ORBIT SUB-QUESTION, BOTH HALVES, CITED FROM THE SWEEP AND CONSISTENT.  R222's
+   [CONF]   divisibility-by-8 is ORBIT ARITHMETIC AND NOTHING ELSE (the counts are sums of orbit sizes,
+            each dividing 2n; delta-level {0:128,1:16,3:64,4:32,6:24} -> orbit-level {0:8,1:1,3:4,4:2,
+            6:3}).  But orbit arithmetic CANNOT CREATE OR DESTROY A VALUE -- every orbit member carries
+            the same count -- so the realised value SET is identical at both levels and the holes
+            survive the collapse TRIVIALLY.  What the collapse does is PRICE them: the real sample size
+            is 18-20 orbits, not 264-4520 differences, which is why no distributional test has power and
+            the verdict rests on the MECHANISM being exact, not on a test
+   FENCE   VERBATIM.  R222's BOUNDARY RULING HONORED: mechanism-found is a DERIVED cyclotomic-shell law
+   [MAND]  and is NOT flattened to a bookkeeping instance -- it is the unifying mechanism that B7 (row
+           2r = row r of fold) and R159 (level-l norm = Phi_{n/2^l}) were partial views of.  BUT THE
+           COARSE QUANTIZATION DEFLATES: {0,1,3,4,6} IS R159's ABSORPTION READ ROW-WISE and regenerates
+           2952/4520 exactly, so it adds no invariant -- the counting law fires and this is a STITCH,
+           zero bits.  THE HOLES {2,5} ARE A SMALL-SAMPLE ARTIFACT, NOT STRUCTURE -- R222's "a
+           distribution with holes is structure" is CORRECTED: the holes close at large population,
+           shrink monotonically, and the matched null shows them in 76-100% of windows.  THE char-p
+           EXCESS AT n=32 (15 > 14) IS CHANCE AT THE ANNEALED RATE and may not be cited as a new
+           spectral object; "accidental" is a misnomer at n=16 (all char-0) and accurate at n=32.  THE
+           SHELL LAW IS PROVEN EXACT ONLY AT n=16 and only for primes with all n-th roots of unity in
+           F_p (both admissible primes here are 1 mod 16); at other primes the shells are Frobenius
+           orbits and the picture changes -- the hypothesis travels.  NO SOUNDNESS, ROUTE OR HARITH
+           CONSEQUENCE IS DRAWN.  A0 untouched.  THE COUNTING LAW: a cyclotomic-shell mechanism for the
+           sporadic accidental zeros regenerates a banked number and supplies no NEW constraint, bound
+           or computation on harith -- every phrasing is a LENS on family B (the 263/0 counting-law
+           snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** R222 registered the sporadic accidental-zero quantization
+`{0:128,1:16,3:64,4:32,6:24}` with holes at `{2,5}` and offered **no mechanism**; R226 supplies one and
+it is a **derived cyclotomic-shell law** — a row `r` vanishes iff `z^r` roots the integer `δ̂ mod p`, the
+roots partition into shells by order, and a rational factor `Φ_e | δ̂` over `ℤ` kills the whole shell, so
+`accidental zeros = Σ_{e∈τ(δ)}|shell(e)∖window|` (verified end-to-end, 0 mismatches), which regenerates
+R159's `2952/4520` exactly from `τ` alone and confirms the fold-cascade candidate with two corrections
+(indexed by a **set** of levels not a depth; an odd-row residual empty at n=16 and present at n=32). The
+three-way verdict is **HOLES EXPLAINED / DEFLATES**: the coarse quantization is **R159's fold absorption
+read row-wise** (a stitch, zero bits by the counting law), and R222's *"a distribution with holes is
+structure"* is **corrected to a small-sample signature** — the `{2,5}` holes close completely at
+`(32,8,2,193)` (all of 0–15 realised), shrink monotonically with population, and appear in 76–100% of a
+matched null's windows, with `{2,5}` themselves being exactly the two subset sums needing `Φ_4` without
+`Φ_2`, a class realised by **one** object of 297. The round's one possibly-new candidate — the char-p
+"excess" at n=32, where the value set reaches `15` above the char-0 ceiling of `14` — is **typed and
+absorbed**: it is ordinary chance at the annealed rate (`14265` predicted vs `8508` observed, within 2×,
+7315 of them on the odd shell), the boundary where the shell law stops being exact, not a new object.
+
+---

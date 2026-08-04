@@ -1,0 +1,89 @@
+
+==============================================================================
+A. THE SHELL LAW STRUCTURE AT n = 16 (window {1,2})
+==============================================================================
+  order e : shell rows          size  |shell \ window| (the addend)
+   e= 1   : [0]                     1    1
+   e= 2   : [8]                     1    1
+   e= 4   : [4, 12]                 2    2
+   e= 8   : [2, 6, 10, 14]          4    3
+   e=16   : [1, 3, 5, 7, 9, 11, 13, 15]  8    7  <- odd shell (block only)
+
+  So Phi_2 kills shell(2)={8} -> addend 1; Phi_4 kills {4,12} -> 2;
+  Phi_8 kills {2,6,10,14} -> 3 (window misses it); Phi_16 kills the
+  odd rows -> 7, block only.  The sporadic addends are {1,2,3}.
+
+==============================================================================
+B. END-TO-END ON REAL SPORADIC DIFFERENCES AT (16,6,2,97)
+==============================================================================
+  primitive 16th root z = 8 mod 97
+  distinct sporadic (aperiodic, non-block, colliding) differences: 528
+  shell-law vs direct-syndrome MISMATCHES: 0
+  distribution by SHELL LAW  : {0: 256, 1: 32, 3: 128, 4: 64, 6: 48}
+  distribution by DIRECT     : {0: 256, 1: 32, 3: 128, 4: 64, 6: 48}
+  R222 banked                : {0: 128, 1: 16, 3: 64, 4: 32, 6: 24}
+  holes in 0..6              : [2, 5]   (R222: [2, 5])
+  block accidental counts    : {}   (disjoint from sporadic 0..6)
+
+==============================================================================
+C. R159 REGENERATED FROM tau ALONE (2952 of 4520)
+==============================================================================
+  pair-weighted distribution (builder): {0: 1472, 1: 96, 3: 2128, 4: 544, 6: 280}
+  level-1 norm vanishes <=> 8 in tau <=> count in {3,4,6}
+  regenerated: 2128 + 544 + 280 = 2952
+  R159 published: 2952 of 4520   ->  MATCH = True
+  (and 128+16+64+32+24 = 264 distinct = 264 sporadic)
+
+==============================================================================
+D. THE {2,5} HOLES = THE SUBSET SUMS NEEDING Phi_4 WITHOUT Phi_2
+==============================================================================
+  Reachable sporadic counts are subset sums of the addends {1,2,3}
+  = |shell(2)\W|, |shell(4)\W|, |shell(8)\W|, one each:
+     tau=set()      -> count 0
+     tau={2}        -> count 1
+     tau={4}        -> count 2
+     tau={2, 4}     -> count 3
+     tau={8}        -> count 3
+     tau={8, 2}     -> count 4
+     tau={8, 4}     -> count 5
+     tau={8, 2, 4}  -> count 6
+
+  Count 2 = {4} alone (Phi_4, NOT Phi_2); count 5 = {4,8} (Phi_4 and
+  Phi_8, NOT Phi_2).  BOTH need Phi_4 WITHOUT Phi_2.
+  Balanced-delta identity: with residue sums c_j = sum_{x=j mod 4}
+  delta_x, Phi_4 | delta_hat forces c0=c2, c1=c3, sum c_j = 0, so
+  c1 = -c0 and delta_hat(-1) = 4 c0.  Hence Phi_2 | delta_hat <=> c0=0,
+  and Phi_4-without-Phi_2 needs c0 = c2 = -c1 = -c3 != 0.
+  Demonstration on residue vectors (c0,c1,c2,c3) with sum 0:
+     (c0..c3)=( 1,-1, 1,-1): Phi4|=True, then Phi2| = c0==0 = False
+     (c0..c3)=( 2,-2, 2,-2): Phi4|=True, then Phi2| = c0==0 = False
+     (c0..c3)=( 0, 1, 0,-1): Phi4|=False, then Phi2| = c0==0 = None
+     (c0..c3)=( 1, 0,-1, 0): Phi4|=False, then Phi2| = c0==0 = None
+  So Phi_4-without-Phi_2 requires the SPECIAL residue c0=c2=-c1=-c3!=0
+  -- the builder found 1 such object of 297, a block.  Holes {2,5}
+  are the counts that this near-empty class alone could fill.
+
+==============================================================================
+E. n = 32: char-0 CEILING IS 14, THE OBSERVED 15 NEEDS A char-p ROW
+==============================================================================
+  n=32 shells and window-{1,2} addends (sporadic-reachable, e<32):
+     e= 2: size  1, |shell\W| = 1  (sporadic addend)
+     e= 4: size  2, |shell\W| = 2  (sporadic addend)
+     e= 8: size  4, |shell\W| = 4  (sporadic addend)
+     e=16: size  8, |shell\W| = 7  (sporadic addend)
+     e=32: size 16, |shell\W| = 15  <- odd shell (block only)
+
+  sporadic addends at n=32: [1, 2, 4, 7]  (Phi_2->1, Phi_4->2,
+  Phi_8->4, Phi_16->7)  sum = 14 = char-0 achievable MAX
+  The builder observed value set [0..15]; 15 = 14 + 1 EXCEEDS the
+  char-0 ceiling, so 15 requires ONE char-p-only zero row.  Measured
+  residual: 7315 of 8508 char-p-only rows are ODD (shell 32), and the
+  annealed prediction 14265 is within 2x of the observed 8508 -- so
+  the excess is ORDINARY CHANCE at the annealed rate, NOT a new
+  spectral object.  Shells 2 and 4 contribute ZERO char-p rows, as
+  the height theorem (Res(delta_hat,Phi_2)=delta_hat(-1), |.|<=32<p;
+  Res(.,Phi_4)<=128, 193 not a small sum of two squares) forces.
+
+==============================================================================
+ADJUDICATION: HOLES EXPLAINED BY THE CASCADE -> the quantization DEFLATES to R159's absorption read row-wise; BIT-GAIN 0.0000
+==============================================================================
