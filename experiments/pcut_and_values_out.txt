@@ -1,0 +1,113 @@
+==============================================================================
+A.  THE IDENTITY'S BOOKKEEPING, CHECKED AT q = 2 BEFORE ANYTHING ELSE
+==============================================================================
+  The identity: v_p(N_0) = sum over ODD rows r of v_p(g(zeta^r)), since
+  N_0 = Res(Phi_n, A_0) = prod over r in (Z/n)* of A_0(zeta^r) and (Z/n)* is exactly
+  the odd residues.  Computed two ways per pair and compared:
+    LHS  v_p of the exact integer norm (R159's determinant on Z[x]/(x^{n/2}+1));
+    RHS  the number of odd rows whose F_p value vanishes -- which equals the sum of
+         per-row orders ONLY IF every vanishing row is first order.  Equality of the
+         two columns over the whole census is therefore the first-order test.
+    n=16 t=6 q=2 p=97: sporadic pairs 4520 (+0 with norm 0); (v_p(N_0), #vanishing odd rows) = {(1, 1): 4520}
+      -> identity holds for 4520, fails for 0  [FIRST ORDER CONFIRMED]
+    n=16 t=8 q=2 p=97: sporadic pairs 11504 (+0 with norm 0); (v_p(N_0), #vanishing odd rows) = {(1, 1): 11504}
+      -> identity holds for 11504, fails for 0  [FIRST ORDER CONFIRMED]
+    n=16 t=6 q=2 p=193: sporadic pairs 696 (+0 with norm 0); (v_p(N_0), #vanishing odd rows) = {(1, 1): 696}
+      -> identity holds for 696, fails for 0  [FIRST ORDER CONFIRMED]
+
+==============================================================================
+B1.  P-CUT -- sporadic level-0 valuation against the window
+==============================================================================
+  PRE-REGISTERED PREDICTION (from the identity, before running): the valuation
+  equals the NUMBER OF ODD ROWS IN THE WINDOW, i.e. ceil(q/2) -- q/2 for even q --
+  with zero spread.  Below it would mean the window's odd rows are not independent
+  conditions; above it would mean surplus or higher-order vanishing.
+
+  FEASIBILITY, STATED HONESTLY.  An exhaustive census needs #differences >> p^q.
+  At n = 16 the disjoint differences number ~2.6e6 and the smallest admissible prime
+  is p = 17 (16 | p-1), so p^q is 289, 4913, 83521, 1.4e6, 2.4e7 for q = 2..6:
+  q <= 5 is exhaustively testable, q = 6 is already marginal and q = 8 (p^8 = 7e9)
+  is OUT OF REACH by census at any admissible cell (n = 32 forces p >= 97, giving
+  p^8 = 7.8e15).  So the commissioned q = 8 point is NOT delivered; instead the
+  prediction is tested at q = 2, 3, 4, 5, which varies the odd-row count 1, 2, 2, 3
+  and is the same law under a stronger test than q = 4 alone.
+
+  cell n = 16, p = 17 (admissible: 16 | 16); exhaustive over disjoint
+  differences with |A| = |B| = s, all s.
+    q  odd rows in window  sporadic  block                valuation histogram   verdict
+    2                   1      8992     33  {1: 5240, 2: 3192, 3: 544, 4: 16}      MISS
+    3                   2       488     33                    {2: 392, 3: 96}      MISS
+    4                   2        40      1                            {2: 40}       HIT
+    5                   3         0      1                                 {}   no data
+
+  THE DIAGNOSTIC: (v_p(N_0), number of odd rows that actually vanish) per window --
+  if these two always agree, the identity holds and any spread is SURPLUS VANISHING,
+  not a failure of the bookkeeping:
+    q = 2: {(1, 1): 5240, (2, 1): 392, (2, 2): 2800, (3, 1): 32, (3, 2): 192, (3, 3): 320, (4, 3): 16}   mismatches 632; total surplus vanishing rows 3664
+    q = 3: {(2, 2): 392, (3, 2): 16, (3, 3): 80}   mismatches 16; total surplus vanishing rows 80
+    q = 4: {(2, 2): 40}   mismatches 0; total surplus vanishing rows 0
+
+  (norm-0 sporadic differences excluded from the histogram: [0, 0, 0, 0] at q = 2,3,4,5 -- a zero norm means char-0 vanishing, which
+   is the block condition on the norm side and carries no p-valuation.)
+
+==============================================================================
+B2.  VALUES -- the out-of-window odd rows
+==============================================================================
+  For each sporadic pair, the values g(zeta^r) in F_p at odd rows OUTSIDE the
+  window (r odd, r > q).  Uniformity statistic: chi-square over 16 equal bins of
+  F_p^*, 15 d.o.f., 95% critical value 24.996.  Zero values are counted separately
+  as SURPLUS VANISHING (R177 measured none).
+
+  ON THE CONDITIONAL NULL, STATED HONESTLY.  The conditional null asked for is
+  'random pairs conditioned on in-window vanishing'.  At these cells that set IS
+  the enumerated population: block + sporadic is exactly the set of differences with
+  in-window vanishing, and the census is exhaustive.  So a rejection-sampled
+  conditional null cannot discriminate -- it samples the very population being
+  measured.  The cost is also reported below (acceptance rate p^-q).  The two
+  references that DO discriminate are (i) the unconditioned matched null and
+  (ii) exact uniformity on F_p^*, and both are reported.
+
+  CELL n=16 t=6 q=2 p=97 (full pairs): 4520 sporadic, 168 block
+    out-of-window odd rows per pair: 7; values collected 31640
+    SURPLUS VANISHING (value 0 outside the window): 0 of 31640  [none -- reproduces R177]
+    chi-square vs uniform, ALL pair instances (31640 values): 688.47
+      -- CONFOUNDED: the census repeats differences (only 264 distinct differences among 4520 pairs), so these values are not independent.
+    chi-square vs uniform, DISTINCT differences (1848 values from 264): 10.86 on 15 d.o.f. (95% critical 24.996) -> consistent with uniform   [surplus zeros among them: 0]
+      (even here the 7 values of one difference are not mutually independent, so the statistic is descriptive, not a calibrated test.)
+    unconditioned matched null (27696 values): chi-square 8.16, zeros 304
+    conditional null by rejection: 31 accepted in 200000 trials (acceptance 1.55e-04, expected ~p^-q = 1.06e-04); accepted
+      samples are members of the enumerated population above, so this null coincides with the measurement by construction.
+
+  CELL n=16 t=8 q=2 p=97 (full pairs): 11504 sporadic, 423 block
+    out-of-window odd rows per pair: 7; values collected 80528
+    SURPLUS VANISHING (value 0 outside the window): 0 of 80528  [none -- reproduces R177]
+    chi-square vs uniform, ALL pair instances (80528 values): 1301.11
+      -- CONFOUNDED: the census repeats differences (only 288 distinct differences among 11504 pairs), so these values are not independent.
+    chi-square vs uniform, DISTINCT differences (2016 values from 288): 12.38 on 15 d.o.f. (95% critical 24.996) -> consistent with uniform   [surplus zeros among them: 0]
+      (even here the 7 values of one difference are not mutually independent, so the statistic is descriptive, not a calibrated test.)
+    unconditioned matched null (27716 values): chi-square 10.57, zeros 284
+    conditional null by rejection: 28 accepted in 200000 trials (acceptance 1.40e-04, expected ~p^-q = 1.06e-04); accepted
+      samples are members of the enumerated population above, so this null coincides with the measurement by construction.
+
+  CELL n=32 t=8 q=2 p=193 (differences s<=5): 228144 sporadic, 28 block
+    out-of-window odd rows per pair: 15; values collected 3422160
+    SURPLUS VANISHING (value 0 outside the window): 16544 of 3422160
+    chi-square vs uniform, ALL pair instances (3422160 values): 38.17
+      -- CONFOUNDED: the census repeats differences (only 228144 distinct differences among 228144 pairs), so these values are not independent.
+    chi-square vs uniform, DISTINCT differences (3405616 values from 228144): 38.17 on 15 d.o.f. (95% critical 24.996) -> deviates   [surplus zeros among them: 16544]
+      (even here the 15 values of one difference are not mutually independent, so the statistic is descriptive, not a calibrated test.)
+    unconditioned matched null (59666 values): chi-square 11.41, zeros 334
+    conditional null by rejection: 4 accepted in 200000 trials (acceptance 2.00e-05, expected ~p^-q = 2.68e-05); accepted
+      samples are members of the enumerated population above, so this null coincides with the measurement by construction.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  A. first-order bookkeeping: see the agree/fail columns above.
+  B1 P-CUT verdict per window:
+     q = 2: predicted valuation 1 (odd rows in window), measured {1: 5240, 2: 3192, 3: 544, 4: 16} over 8992 sporadic differences -> MISS
+     q = 3: predicted valuation 2 (odd rows in window), measured {2: 392, 3: 96} over 488 sporadic differences -> MISS
+     q = 4: predicted valuation 2 (odd rows in window), measured {2: 40} over 40 sporadic differences -> HIT
+     q = 5: predicted valuation 3 (odd rows in window), measured {} over 0 sporadic differences -> MISS
+  B2: surplus vanishing and uniformity as tabulated; no interpretation.
+  Counting law: lens on family B; R184 adjudicates.
