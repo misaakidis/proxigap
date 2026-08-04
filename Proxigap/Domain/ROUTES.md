@@ -39370,3 +39370,138 @@ direct norm computation rather than quoted; R177's block-degeneracy theorem is u
 that the lens has content beyond restatement is not.
 
 ---
+
+## R187 (self-averaging toward infinity; the fold's minimization vs RG flow) — **the two infinities disagree and harith lives in the gap**, but the RG half needs three corrections: the typed fence the brief proposes to *create* was banked at R168c, and **the brief's names invert the banked ones** (R168c: "flow" = the fold = earned; the brief: "flow" = the couplings = owed); `β ≡ 0` is the wrong statement, because a function with no argument is not the zero function and R168c refuses **at the precondition, not at the computation**; and the canonical-decimation upgrade is **true but misattributed** — Myhill–Nerode gives minimality *relative to the tests the scheme itself leaves*, which is circular, while what actually forces the scheme is that **exactly one translation-equivariant 2-to-1 blocking exists**, `c = n/2`, against `1.1 × 10^44` unrestricted pairings at `n = 64` (2026-08-04)
+
+*Adjudicates `notes/self_averaging_infinity_rg.md`. Verification in `experiments/r187_two_infinities_rg.py`,
+transcript in `experiments/r187_two_infinities_rg_out.txt`; **11 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: R116's "EARNED VOCABULARY … MUST NOT BE CITED AS A RESULT" travels on every RG-flavored
+sentence here; limit one is a CONDITIONAL expectation with a named missing input, not a theorem; the two
+infinity families stay separate and no bridge is claimed; the counting law is explicit; nothing feeds
+BIT-GAIN.***
+
+### R187.0 Verdicts
+
+```text
+   ITEM a  THE FENCE THE BRIEF PROPOSES TO CREATE ALREADY EXISTS, AND THE BRIEF'S NAMES INVERT IT.  The
+   [CORR]   brief proposes a "fence upgrade ... replacing a blanket prohibition with a typed one".
+   [MAND]   THERE IS NO BLANKET PROHIBITION TO REPLACE: R168c is banked and reads "THE SPLIT IS RIGHT
+            AND IS THE ITEM'S CONTENT: attached to COUPLINGS, renormalization dies (nothing runs);
+            attached to the SCALE-DEPENDENCE OF THE EFFECTIVE DESCRIPTION, the crystal not only has it,
+            THE FOLD IS IT.  THE MISFIT WAS A CONFLATION OF FLOW WITH RUNNING."  THE CUT IS THE SAME
+            CUT THE BRIEF DRAWS.  BUT THE WORD "FLOW" SITS ON OPPOSITE SIDES OF IT: R168c banks FLOW as
+            the EARNED half (the fold), while the brief writes "the FLOW half the crystal OWES" for the
+            REFUSED half.  IF BOTH PHRASINGS ENTER THE CORPUS, "RG FLOW" BECOMES AMBIGUOUS BETWEEN AN
+            EARNED VOCABULARY ENTRY AND A REFUSED ONE.  THE RENAMING IS REFUSED AND R168c's TERMS
+            STAND -- FLOW (earned, = the fold), RUNNING (refused, = couplings).  The brief's "BLOCKING"
+            is a good SYNONYM for R168c's flow and may be used as one; it may not redefine "flow".
+            This is R174's angle-vs-label discipline applied to a fence rather than to a frequency
+   ITEM b  "THE BETA FUNCTION IS IDENTICALLY ZERO" IS THE WRONG STATEMENT, AND THE BANKED FENCE SAYS SO
+   [CORR]   IN ADVANCE.  R168c, verbatim: "any import that needs a beta function, an anomalous
+   [MAND]   dimension or a fixed point IN A COUPLING is REFUSED AT THE PRECONDITION, NOT AT THE
+            COMPUTATION."  A FUNCTION WITH NO ARGUMENTS IS NOT THE ZERO FUNCTION -- IT IS NOT A
+            FUNCTION.  "beta = 0" asserts a fact about a defined object and invites the inference "so
+            the theory is scale-invariant / sits at a fixed point", which is exactly what R116's fence
+            forbids concluding from RG language.  THE CORRECT SENTENCE: THERE IS NO BETA FUNCTION,
+            BECAUSE THERE ARE NO COUPLINGS, and the question is not posable -- R167e's shape quoted,
+            "a running coupling needs a coupling and a scale to run in".  THE SAME CORRECTION APPLIES
+            TO "no nontrivial fixed points": the dynamics IS absorbing and terminates in exactly v
+            steps (R174), and "a terminus, not a fixed point with a basin" is right, but it is a
+            statement about THE FOLD -- the earned half -- and must not be phrased as a statement about
+            a coupling flow that does not exist
+   ITEM c  THE CANONICAL-DECIMATION UPGRADE IS TRUE, AND THE BRIEF CREDITS THE WRONG THEOREM.  R179
+   [CORR]   banked the minimization placement as an exact partition equality, so the gate the brief set
+   [EXACT]  is open.  THE PRECONDITION TEST RUNS ANYWAY AND FAILS AS BRIEFED: Myhill-Nerode gives
+            minimality RELATIVE TO A FIXED TEST SET, and WHICH tests survive is determined BY THE FOLD.
+            So "the fold is the minimal quotient for the observables the fold leaves standing" cannot
+            select the fold from among competing schemes -- each scheme supplies its own surviving-test
+            set and is minimal for it.  THE UNIVERSAL PROPERTY IS THE WRONG WITNESS FOR
+            SCHEME-INDEPENDENCE, and as briefed the upgrade is circular
+   ITEM c2 BUT THE CANONICITY HOLDS FOR A DIFFERENT AND STRONGER REASON: EQUIVARIANCE FORCES THE SCHEME
+   [EXACT]  UNIQUELY.  A blocking commuting with the domain's translation action must merge x with
+            x + c for a single fixed c; 2-to-1 and involutive forces 2c = 0 mod n; c != 0 then leaves
+            EXACTLY ONE solution, c = n/2.  COUNTED DIRECTLY at n = 8, 16, 32, 64: the equivariant
+            involutive pairings are {4}, {8}, {16}, {32} -- ONE AT EVERY LEVEL, AND ALWAYS n/2 --
+            against unrestricted 2-to-1 pairings numbering 105, 2027025, 1.9e17 and 1.1e44.  WHAT
+            FORCES THE SCHEME IS THE UNIQUENESS OF THE ORDER-2 SUBGROUP OF A CYCLIC GROUP, NOT A
+            UNIVERSAL PROPERTY OF THE QUOTIENT
+   ITEM c3 THE CORRECTED CLAIM IS STRONGER THAN THE BRIEF'S BECAUSE IT SURVIVES THE CIRCULARITY
+   [PLACE]  OBJECTION: THE CRYSTAL'S BLOCKING IS CANONICAL BECAUSE IT IS THE UNIQUE EQUIVARIANT 2-TO-1
+            COARSE-GRAINING, AND MYHILL-NERODE THEN CERTIFIES THAT THE FORCED SCHEME IS ALSO MINIMAL
+            FOR THE TESTS IT LEAVES.  TWO INDEPENDENT FACTS IN THAT ORDER -- EQUIVARIANCE SELECTS,
+            MINIMALITY CERTIFIES.  The brief collapsed them and credited the second.  "Textbook
+            real-space RG must choose a scheme and live with the artifacts" is correct, and the reason
+            the crystal need not choose is GROUP THEORY
+   ITEM d  THE TWO INFINITIES DISAGREE, AND THE DISAGREEMENT BANKS WITH ONE STATUS CORRECTION.  LIMIT
+   [PLACE]  ONE, p -> infinity at fixed n: Lang-Weil gives #V(F_p) ~ c p^d with error p^{d-1/2} ONLY
+   [MAND]   ONCE ABSOLUTE IRREDUCIBILITY AND DIMENSION ARE ESTABLISHED, and in this corpus those are
+            REGISTERED TARGETS on an OPEN row, not established results.  SO LIMIT ONE IS A CONDITIONAL
+            EXPECTATION WITH A NAMED MISSING INPUT: the geometry WOULD restore self-averaging IF the
+            irreducibility inputs land, and the conditional travels with every citation.  LIMIT TWO,
+            n -> infinity at the knife-edge: the banked frame says the opposite is the conjecture's
+            content -- R85 banks harith IS condensation and that a concentration result would disprove
+            it, R124's inversion makes it operational.  ARITHMETIC SELF-AVERAGING AT THE KNIFE-EDGE IS
+            THE REFUTATION LANE, NOT A GOAL
+   ITEM d2 THE SENTENCE THE ROUND EARNS: THE TWO INFINITIES DISAGREE, AND HARITH LIVES IN THE GAP.
+   [SUM]    Holding n fixed and letting p run off hands the problem to geometry, where equidistribution
+            is the expected behaviour; the knife-edge holds the system at the exact joint scaling where
+            condensation conjecturally survives.  THE PRIZE PARAMETERS ARE A PATH TO INFINITY CHOSEN SO
+            THAT THE LANG-WEIL REGIME NEVER TAKES OVER.  R186's retyping is applied and is required:
+            "self-averaging" means STABILITY ACROSS PRIMES, which is exactly what runs off in limit
+            one, while in limit two the prime and n move together.  THE EMPIRICAL PROBE REMAINS #139
+   ITEM d3 THE TWO-INFINITY-FAMILIES FENCE IS CHECKED AND KEPT.  The reversed-scope-stamp family (R174
+   [PREC]   chaos, R175 wild solutions, R178 genus 1 -- "TRUE AT v = INFINITY, ABSENT AT FINITE v") is
+            a TOWER limit, v -> infinity at fixed ensemble structure; the two limits adjudicated here
+            are ENSEMBLE limits.  NO BRIDGE IS CLAIMED AND THE DEFAULT SEPARATION STANDS.  A bridge
+            would require a statement true in both a tower limit and an ensemble limit, and this round
+            found none -- recorded as searched-and-not-found rather than as untested
+   ITEM e  WHAT THE MINIMIZATION GENUINELY ADDS: TWO LENSES, ANTECEDENTS CITED, ZERO BITS.  (i)
+   [LENS]   RELEVANCE IS QUANTIZED -- "relevant vs irrelevant operator" becomes the v_2 grading, an
+            observable's survival depth under blocking being exactly its shell index, AN INTEGER.  No
+            continuous scaling dimension and no anomalous part; the anomalous part is a LAYER DEBT
+            (R175c), absent-with-reason rather than zero.  Depth profiles computed at n = 16 and 64 are
+            integer-valued throughout.  (ii) THE IRRELEVANT SET IS THE DISCARDED TEST SET -- R179 banked
+            the odd sector as exactly the discarded distinguishing tests and R177's block-degeneracy
+            theorem banked that block pairs are identically zero there, so in RG language THE SPORADIC
+            SECTOR IS PURE IRRELEVANT-OPERATOR CONTENT, dying at the first blocking step.  This is the
+            R112/R140 descent kill in RG costume and mints nothing
+   ITEM e2 AND ONE FENCE THE BRIEF CANNOT HAVE CARRIED, BECAUSE IT POSTDATES THE BRIEF: R186 FIRED
+   [MAND]   P-ODD, so the odd-sector LENS has no content beyond the tautology.  THAT MAKES ITEM (e)(ii)
+            A RESTATEMENT OF A RESTATEMENT, and it may not be presented as an insight into where
+            sporadics live.  R177's BLOCK-DEGENERACY THEOREM is untouched and is what carries whatever
+            content the sentence has
+   FENCE   VERBATIM.  R116's FENCE TRAVELS ON EVERY RG-FLAVORED SENTENCE HERE: the RG naming is EARNED
+   [MAND]   VOCABULARY, it adds nothing to the banked fold filtration, and IT MAY NOT BE CITED AS A
+            RESULT.  R168c's TERMS ARE BINDING and the brief's inverted renaming is REFUSED: FLOW is
+            the earned half, RUNNING the refused one.  THERE IS NO BETA FUNCTION -- not a zero one --
+            and the refusal is at the precondition.  THE CANONICITY IS CREDITED TO EQUIVARIANCE, NOT TO
+            MYHILL-NERODE, and the Myhill-Nerode half certifies rather than selects.  LIMIT ONE IS
+            CONDITIONAL on irreducibility inputs that are REGISTERED TARGETS on an OPEN row and is
+            never to be quoted as a theorem.  LIMIT TWO IS THE REFUTATION LANE: proving self-averaging
+            there would DISPROVE harith, and this row is not an attempt on it.  THE TWO INFINITY
+            FAMILIES STAY SEPARATE; no bridge is claimed.  R186's P-ODD kill travels with item (e)(ii).
+            Dictionary throughout; A0 untouched.  THE COUNTING LAW: two disagreeing limits, a
+            re-attributed canonicity and a refused renaming supply no constraint, bound or computation
+            on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's best sentence survives and banks — **the two infinities
+disagree and harith lives in the gap**: with `n` fixed and `p` running off, the problem is handed to
+geometry where equidistribution is expected (conditionally — the Lang–Weil inputs are *registered
+targets* on an OPEN row, not results), while at the knife-edge the banked frame says self-averaging is the
+**refutation lane**, so the prize parameters are a path to infinity chosen precisely so that the Lang–Weil
+regime never takes over. The RG half needed three corrections, all from consult-backwards: the typed fence
+the brief proposes to create was banked at R168c a dozen rounds ago, and worse, the brief's names **invert**
+it — R168c's "flow" is the *earned* half (the fold), the brief's "flow" is the *owed* half — so the
+renaming is refused before it can make "RG flow" ambiguous in the corpus; and `β ≡ 0` is the wrong
+statement, since R168c refuses **at the precondition, not at the computation**, and a function with no
+argument is not the zero function but no function at all. The canonical-decimation upgrade is the round's
+one real gain and it is stronger than briefed once re-attributed: Myhill–Nerode cannot select a scheme
+because each scheme is minimal for the tests it *itself* leaves, but **exactly one translation-equivariant
+2-to-1 blocking exists at every level** — `c = n/2`, against `1.1 × 10^44` unrestricted pairings at
+`n = 64` — so equivariance *selects* the fold and minimality *certifies* it, two facts in that order, and
+the reason the crystal need not choose a coarse-graining scheme is group theory rather than category
+theory.
+
+---
