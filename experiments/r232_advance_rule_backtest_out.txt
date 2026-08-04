@@ -1,0 +1,79 @@
+
+==============================================================================
+THE PRE-REGISTERED RULE, APPLIED BLIND (features only)
+==============================================================================
+  RULE: CONTACT iff a banked FINITE statement pulls it back;
+        ARTIFACT iff it exists only in the limit.
+
+  item                           round       RULE SAYS      CORPUS SAYS         
+  ----------------------------------------------------------------------------
+  chaos                          R174        ARTIFACT       ARTIFACT            
+  time closes / genus 1          R178        ARTIFACT       ARTIFACT            
+  Birkhoff / ergodicity          R211        ARTIFACT       ARTIFACT            
+  whiteness / equipartition      R152/R175b  CONTACT        CONTACT             
+  the arrow is a cascade         R175a       UNCLASSIFIED   ABSENT-FINITE       
+  quasi-periodicity              R215        UNCLASSIFIED   ABSENT-FINITE       
+  low-ell step / extinct count   R165/R166   CONTACT        REGISTERED-BLOCKED  
+  dark fraction 2^k/n vs fold-age R164c       CONTACT        REGISTERED-BLOCKED  
+  subharmonic resonance          R229        CONTACT        REFUSED             
+  holographic 2^408 = S_dS       R228        CONTACT        CALIBRATION-0-BITS  
+  flatness Omega = 1             R54         CONTACT        CALIBRATION-0-BITS  
+  E = mc^2 one-ledger            R206        CONTACT        WEAKENED            
+  finite-vs-asymptotic heat death R205c1      CONTACT        CONTACT             
+
+==============================================================================
+THE CONFUSION MATRIX
+==============================================================================
+  HITS   :  5   (rule and corpus agree)
+  MISSES :  6   (rule fires and is wrong)
+  SILENT :  2   (rule returns UNCLASSIFIED)
+  total  : 13
+
+  Agreement where the rule fires: 5/11 = 45.5%
+
+==============================================================================
+WHERE THE RULE FAILS -- THE MISS-CATEGORIES, WHICH ARE THE RESULT
+==============================================================================
+
+  [ABSENT-FINITE]  the phenomenon is ABSENT FOR A FINITE REASON (a structural theorem), so it needs no limit and has no finite pullback -- the rule is SILENT
+     - the arrow is a cascade (R175a): rule said UNCLASSIFIED
+     - quasi-periodicity (R215): rule said UNCLASSIFIED
+
+  [REGISTERED-BLOCKED]  finite and prediction-shaped, but NO RENDERING MAP exists -- the rule says CONTACT, the corpus says registered-not-staked
+     - low-ell step / extinct count (R165/R166): rule said CONTACT
+     - dark fraction 2^k/n vs fold-age (R164c): rule said CONTACT
+
+  [REFUSED]  a finite statement pulls it back but is the WRONG TYPE (deletion vs addition) -- the rule says CONTACT, false positive
+     - subharmonic resonance (R229): rule said CONTACT
+
+  [CALIBRATION-0-BITS]  finite and matching, but the value was an INPUT -- the rule cannot see PROVENANCE
+     - holographic 2^408 = S_dS (R228): rule said CONTACT
+     - flatness Omega = 1 (R54): rule said CONTACT
+
+  [WEAKENED]  finite, but the ladder has NO CALIBRATION, so the identity is not a statement -- the rule cannot see calibration
+     - E = mc^2 one-ledger (R206): rule said CONTACT
+
+==============================================================================
+THE VERDICT ON THE RULE
+==============================================================================
+  THE RULE IS SOUND ON EXACTLY ONE AXIS -- THE LIMIT AXIS -- AND BLIND
+  ON FOUR OTHERS.  Where it fires on limit-vs-finite grounds it is
+  100% correct (the reversed-scope family and the finite contacts).
+  It is SILENT on finite-absence and WRONG on four further axes:
+    (1) TYPE MISMATCH   -- finiteness does not check that the finite
+        object is the SAME phenomenon (R229's decimation-vs-addition)
+    (2) MAPPING         -- a finite prediction-shaped statement with no
+        rendering map is registered, not contact (R165/R166)
+    (3) PROVENANCE      -- a finite match whose value was an INPUT is a
+        calibration worth 0 bits (R228/R54)
+    (4) CALIBRATION     -- a finite ladder with no calibration is not a
+        statement at all (R206)
+
+  SO R224's HOLE NARROWS BUT DOES NOT PATCH: an advance rule EXISTS for
+  the limit axis and is now stated; judgment provably lives in the four
+  named axes above.  THAT IS THE ROUND'S RESULT -- the misses LOCATE
+  the judgment rather than eliminating it.
+
+  AND THIS OPENS NO GATE: it characterises the rendering SIDE (which
+  rendered statements are admissible to discuss), and supplies NO
+  rendering map for any of them.  The rendering-map gate is untouched.

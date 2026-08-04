@@ -44862,3 +44862,137 @@ and not a time (there are not two clocks), across-horizon synchronization is R14
 brane/hyperspace is **absent-with-reason** via R21's empty bulk with the cut-and-project declension carried.
 
 ---
+
+## R232 (the advance rule for rendering; reflexivity; the horizon formula) — **the advance rule was constructed, pre-registered and BLIND-backtested, and it DOES NOT BACKTEST: it is sound on exactly ONE axis — the limit axis, where it is 100% correct — and blind on FOUR others, each exhibited by a worked instance.** So R224's largest hole **NARROWS BUT DOES NOT PATCH**: an advance criterion exists and is now stated for limit-vs-finite, and judgment provably lives in four named places — **TYPE MISMATCH** (R229's decimation-vs-addition, the rule's false positive), **MAPPING** (R165/R166 registered-not-staked), **PROVENANCE** (R228/R54, a match whose value was an input), and **CALIBRATION** (R206, a ladder that is not a statement) — plus a fifth case the rule is simply SILENT on, **ABSENT-FINITE** (R175a's diagonality, R215's precondition). Reflexivity is a **stitch** — R109 already *replaced* the incompleteness framing; the horizon formula is a **re-cite** of R148 with the level set written down; the tower-as-hyperspace is **absent-with-reason** (2026-08-04)
+
+*Adjudicates `notes/advance_rule_reflexivity_horizon.md` ("For R232" is the spec). Backtest in
+`experiments/r232_advance_rule_backtest.py`, transcript `..._out.txt` — the rule is applied by a function
+that sees ONLY the two features and never the verdict. Consult-backwards on R224 (the hole, verbatim),
+R174/R178/R211 (the reversed-scope family), R152/R175b (whiteness), R165/R166 (registered-blocked), R229
+(the refusal), R228/R54 (calibration), R206 (weakened), R109 (the reflexivity consult — decisive),
+R148/R169 (horizon), R21/R217 (the hyperspace fence). **The rule's sentence was written BEFORE the
+classification pass. THIS OPENS NO GATE. Counting law; BIT-GAIN 0.***
+
+### R232.0 The adjudication
+
+```text
+   ITEM a   THE RULE, PRE-REGISTERED VERBATIM BEFORE THE PASS: "A RENDERED STATEMENT IS CONTACT IFF IT
+   [DEF]    IS THE IMAGE OF A BANKED FINITE STATEMENT UNDER THE RENDERING -- IT SURVIVES PULLBACK TO THE
+            FINITE OBJECT; IT IS ARTIFACT IFF IT EXISTS ONLY IN THE LIMIT (needs v = oo, continuity, or
+            completion)."  Applied mechanically to two features (finite_pullback, needs_limit) with the
+            corpus verdict held in a separate field -- the forward-validation discipline turned on
+            adjudication itself
+   ITEM a2  THE BACKTEST DOES NOT VALIDATE THE RULE, AND THE FAILURE IS THE ROUND'S PRODUCT.  Over 13
+   [MEAS]   verdicted rendered statements: 5 HITS, 6 MISSES, 2 SILENT -- agreement where the rule fires
+   [CORR]   is 5/11.  BUT THE SPLIT IS NOT RANDOM, AND THAT IS THE FINDING: EVERY HIT IS A LIMIT-AXIS
+            CALL AND EVERY MISS IS AN OFF-AXIS ONE.  The rule is 100% correct on the reversed-scope
+            family (chaos R174, time-closure R178, Birkhoff R211 -- all ARTIFACT, all needing v = oo)
+            and on the finite contacts (whiteness R152/R175b's exact spectral-flatness identity; R205c1's
+            finite-vs-asymptotic heat death, "no limit taken anywhere").  IT IS WRONG OR SILENT NOWHERE
+            ELSE THAN OFF THAT AXIS
+   ITEM a3  THE FOUR BLIND AXES, NAMED, EACH WITH A WORKED INSTANCE -- THIS IS WHERE JUDGMENT LIVES.
+   [NAME]   (1) TYPE MISMATCH: a finite statement DOES pull the rendered one back but is the WRONG TYPE.
+   [MAND]   R229's subharmonic -- row r lives v_2(r) ticks (finite, real), yet the fold is DECIMATION
+            (mode deletion) where a subharmonic response is mode ADDITION.  The rule says CONTACT; the
+            corpus REFUSED.  FINITENESS DOES NOT CHECK THAT THE FINITE OBJECT IS THE SAME PHENOMENON.
+            (2) MAPPING: finite and prediction-shaped but NO RENDERING MAP -- R165/R166's low-ell extinct
+            count ("REGISTERED, NOT STAKED") and R164c's dark fraction ("BOTH HALVES ARE MISSING").  The
+            rule says CONTACT; the corpus says registered-blocked.  (3) PROVENANCE: a finite match whose
+            value was an INPUT -- R228's holographic 2^408 (calibrated from S_dS) and R54's Omega = 1
+            (fit-or-tautology).  The rule says CONTACT; both are 0 bits.  THE RULE CANNOT SEE WHERE A
+            NUMBER CAME FROM.  (4) CALIBRATION: a finite ladder with no calibration is not a statement --
+            R206's E = mc^2, weakened to the units statement.  The rule says CONTACT; the corpus weakened
+   ITEM a4  AND A FIFTH CASE THE RULE IS SIMPLY SILENT ON: ABSENT-FINITE.  A phenomenon absent for a
+   [CORR]   FINITE STRUCTURAL REASON has neither a finite pullback nor a limit requirement, so the rule
+            returns UNCLASSIFIED -- R175a's cascade (absent because B7 makes the fold DIAGONAL, fan-in
+            exactly one) and R215's quasi-periodicity (absent AT ITS PRECONDITION, every in-model
+            frequency being a row index).  THE BRIEF ASSERTED "the reversed-scope-stamp family are all
+            artifacts under this rule (each needs the limit)"; CHECKING THE TEXT SHOWS AT LEAST TWO
+            NEARBY ABSENCES ARE FINITE, NOT LIMIT -- a shape-not-text reading corrected by consult
+   ITEM a5  THE TEST SET IS ADVERSARIALLY ENRICHED AND THE PERCENTAGE MUST NOT TRAVEL.  Items were chosen
+   [MAND]   to span the categories, INCLUDING the hard ones, so 5/11 IS NOT AN UNBIASED ACCURACY
+            ESTIMATE and may never be quoted as the rule's hit rate on a random rendered claim.  WHAT IS
+            ROBUST IS THE CATEGORY STRUCTURE: the limit axis is real and the rule captures it exactly,
+            and four further axes exist on which it is provably blind, each exhibited
+   ITEM a6  R214's TWO TESTS ON THE RULE'S OWN SENTENCE.  RESTATEMENT: it is NOT a restatement of R139's
+   [MAND]   scope stamp -- R139 stamps a RESULT's validity range, while this classifies a RENDERED
+            STATEMENT's admissibility, and the reversed-stamp family is exactly where the two meet.
+            SCOPE: the rule claims nothing outside the limit axis, and item a3 is the corpus's own
+            demonstration of where it stops -- so the sentence is banked ONLY as "the limit-axis
+            criterion", never as "the advance rule for contact"
+   ITEM a7  THE META-FENCE, STATED AS THE BRIEF REQUIRES: THIS OPENS NO GATE.  The rule CHARACTERISES THE
+   [MAND]   RENDERING SIDE -- which rendered statements are admissible to discuss -- and supplies NO
+            RENDERING MAP for any of them.  The rendering-map gate is untouched at 20/0, and R231's
+            C(k)-is-fold-invariant result independently confirms there is still no internal handle on the
+            map.  A criterion for admitting a discussion is not a map
+   ITEM b   REFLEXIVITY IS A STITCH, AND R109 IS THE CONSULT THAT SETTLES IT BEFORE ANY DIAGONAL IS
+   [NAME]   MINTED.  R109 banks that the domain is complete THREE WAYS and that "harith is NOT a
+   [MAND]   completeness question about the domain at all: it is the FAITHFULNESS OF ONE SMALL PROBE (the
+            band) at one instance, with the full probe always faithful ... and the wall the RESOURCE COST
+            OF THE CHEAP PROBE -- A FACT ABOUT OBSERVERS, NEVER THE DOMAIN.  This REPLACES the
+            incompleteness framing."  SO THE SELF-MODEL CANDIDATE IS ALREADY LOCATED: the wall is
+            observer-side and it is a RESOURCE bound.  Composing with R205 (depth needs an ABSOLUTE, and
+            an absolute is a TOTAL, which R126 banks blind) and R157 (ACCESSIBLE(k) + LEDGER(k) =
+            log2 C(n,t), accessible strictly decreasing for k > 0), "an observer cannot be a complete
+            model of itself" is R205's absolutes wall turned inward on R157's conservation -- A STITCH OF
+            THREE BANKED ROWS, NOT A NEW DIAGONAL.  NO GODEL OR LOB VOCABULARY IS ADMITTED: R109 replaced
+            that framing and the replacement stands
+   ITEM c   THE HORIZON FORMULA IS A RE-CITE OF R148 WITH THE LEVEL SET WRITTEN DOWN.  R148 already
+   [NAME]   measured the budget boundary rather than merely naming it: at (16,4,97), Lambda_max by w =
+            44, 4, 4, 1, 1, 1 for w = 1..6, hidden bits 5.46, 2.00, 2.00, 0.00, 0.00, 0.00.  SO THE
+            BOUNDARY IS ALREADY FORMULA-GRADE IN R148's OWN DATA and the expression is the level set
+            min{w : log2 Lambda_max(w) = 0} -- the least query budget at which no hidden bits remain.
+            Writing the level set down is the round's small contribution; the object is R148's, the
+            freeze (R169) is the crossing, and it is frame-absolute.  RE-CITE, NOT A NEW OBJECT
+   ITEM d   THE TOWER AS HYPERSPACE IS ABSENT-WITH-REASON, AND IT IS THE COLLECT-BY-* ERROR IN ITS
+   [NAME]   SHARPEST FORM.  R21's EMPTY BULK stands (no local degrees of freedom, empty as geometry), so
+   [MAND]   there is no bulk for a brane; and the sharper question -- could the DEPTH AXIS itself be the
+            extra dimension? -- is answered NO on type: R134 already banked that "v IS AN EXPONENT: a
+            count of levels in the fold tower, the LOGARITHM of the object", so A DEPTH INDEX IS NOT A
+            SPATIAL DIMENSION, the same type error as R227's grading-versus-equivalence and R134's
+            exponent-versus-magnitude.  R217's cut-and-project declension (refused on both R214 tests)
+            GOVERNS.  The tower is the ARROW's axis (R157: layers = time), and calling it a hyperspace
+            collects two types under one noun.  No brane vocabulary admitted; R63's ER=EPR verdict fences
+            wormhole-adjacent phrasing
+   FENCE   VERBATIM.  THE ADVANCE RULE IS BANKED ONLY AS THE LIMIT-AXIS CRITERION AND MAY NEVER BE
+   [MAND]  QUOTED AS "the advance rule for contact-vs-artifact": it is 100% correct where it fires on
+           limit-vs-finite and provably blind on FOUR axes (type mismatch, mapping, provenance,
+           calibration) plus SILENT on a fifth (absent-finite), each exhibited.  R224's HOLE NARROWS AND
+           DOES NOT PATCH, and the misses LOCATE the judgment rather than eliminating it.  THE 5/11
+           FIGURE MAY NOT TRAVEL: the test set is adversarially enriched across categories and is NOT a
+           random sample, so it is not an accuracy estimate.  THIS OPENS NO GATE -- the rule
+           characterises the rendering SIDE and supplies NO rendering map; the rendering-map gate stays
+           20/0 and R231's fold-invariant C(k) independently confirms no internal handle.  THE BRIEF'S
+           CONTACT REGISTER IS CORRECTED: it listed the #113/#114 subharmonic signature as a contact, but
+           R229 REFUSED that placement and PREDICTIONS F2 records H1 FIRED -- the same phantom cite the
+           coordinator already flagged, and here it became the test item that exposed the TYPE-MISMATCH
+           axis.  REFLEXIVITY IS A STITCH of R109 + R205 + R157 and NO GODEL/LOB VOCABULARY IS ADMITTED
+           (R109 replaced that framing).  THE HORIZON FORMULA IS A RE-CITE of R148 with the level set
+           min{w : log2 Lambda_max(w) = 0} written down.  THE TOWER IS NOT A HYPERSPACE (R21 empty bulk;
+           R134's exponent-not-magnitude; R217's declension; R63 fences wormholes).  Dictionary
+           throughout; A0 untouched.  THE COUNTING LAW: a criterion for admitting rendered discussion,
+           three stitches and an absence supply no constraint, bound or computation on harith -- every
+           phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The advance rule was constructed, **pre-registered before the
+classification pass**, and applied by a function that never sees the verdict — and it **does not
+backtest**: 5 hits, 6 misses, 2 silences over 13 verdicted rendered statements, with the split entirely
+non-random, because **every hit is a limit-axis call and every miss is an off-axis one**. So the rule is
+**exactly right about one thing** — the reversed-scope family are artifacts because they need `v = ∞`
+(chaos, time-closure, Birkhoff) and the finite contacts are contacts because no limit is taken
+(whiteness's exact flatness identity, the finite-vs-asymptotic heat death) — and **provably blind about
+four others**, each with a worked instance: **type mismatch** (R229's subharmonic has a genuine finite
+pullback and is still refused, because decimation is not mode-addition), **mapping** (R165/R166's finite
+extinct count is registered-not-staked for want of a map), **provenance** (R228's `2^408` and R54's
+`Ω = 1` are finite matches whose values were inputs, 0 bits), and **calibration** (R206's ladder is
+finite but uncalibrated, so the identity is not a statement) — with a fifth case, **absent-finite**
+(R175a's diagonality, R215's precondition), on which the rule is simply silent and which corrects the
+brief's assertion that the reversed-scope family's absences all need the limit. **R224's largest hole
+therefore narrows rather than patches**, which is the honest and more useful outcome: there *is* now a
+stated advance criterion, it covers the limit axis exactly, and the four axes where irreducible judgment
+lives are **named, exhibited and no longer diffuse** — and none of this opens a gate, since a criterion
+for admitting a discussion is not a rendering map.
+
+---
