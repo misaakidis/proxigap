@@ -44996,3 +44996,136 @@ lives are **named, exhibited and no longer diffuse** — and none of this opens 
 for admitting a discussion is not a rendering map.
 
 ---
+
+## R233 (second brainstorm on the five — adjudicated) — **the priority candidate MISTYPES, and the mistype is the result: "the horizon IS the list-decoding radius" identifies the INNER boundary with the OUTER one and crosses two coordinates.** R148's horizon is `min{w : Λ_max(w) = 1}` — the least QUERY BUDGET at which the list collapses to a **singleton**, i.e. the **unique-decoding** condition — while the list-decoding radius is the largest DISTANCE `δ` at which the list is still polynomial; `w` is observer-side and `δ` is domain-side, which is **R109's own separation** ("the wall [is] the RESOURCE COST OF THE CHEAP PROBE — a fact about observers, never the domain"). And the sporadic sector does **not** sit at that radius: it is **band-defined**, no `δ` appearing in its definition. What survives is real and smaller: **a fibre IS a list and `Λ_max` IS a list size**, so the decoder frame is the corpus's own language. §1's implication is answered **NO by a banked witness** — the band itself is not relabelling-invariant (R166c2) — §3 is refused at R205, §4 is granted **half** (2026-08-04)
+
+*Adjudicates `notes/rendering_five_brainstorm2.md` as a brainstorm round (each candidate gets a verdict).
+Type-check in `experiments/r233_decoder_horizon_typecheck.py`, transcript `..._out.txt`, against the
+banked decoding rows (`OCCUPANCY.PAST.JOHNSON`, `CAPACITY.IS.OUR.UPPER.END`, `PRIZE.NO.MAXIMUM`) and
+`notes/rs-list-decoding-smooth-domains-notes.md`'s exact definitions. Consult-backwards on R148, R109,
+R135, R166c2, R221/R177, R169, R205, R226, R159/R177. **Counting law LOUD on §2; two-row; the gate
+disciplines. BIT-GAIN 0.***
+
+### R233.0 The adjudication
+
+```text
+   ITEM b   THE PRIORITY CANDIDATE, TYPE-CHECKED AGAINST THE BANKED TEXT, AND IT MISTYPES TWICE.  The
+   [CORR]   candidate: "the observer's horizon IS the list-decoding radius; beyond the horizon = beyond
+   [MEAS]   resolvability".  WHAT IT GETS RIGHT FIRST, so the correction is not a dismissal: the prize
+            parameter delta* really does live in the LIST-DECODING BAND -- the survey's definition
+            ("delta* = largest delta with worst-case list polynomial in n; Johnson <= delta* <=
+            capacity") brackets it in [0.2929, 0.4961] at rho = 1/2, with the upper end reproducing
+            CAPACITY.IS.OUR.UPPER.END's banked 0.496094 to six decimals, and OCCUPANCY.PAST.JOHNSON is
+            explicitly "A BOUND THAT PASSES THE JOHNSON RADIUS".  The band is real and the prize sits in
+            it, strictly above unique decoding
+   ITEM b2  MISTYPE ONE -- OPPOSITE ENDS OF THAT BAND.  R148's horizon, measured: "Lambda_max by w = 44,
+   [CORR]   4, 4, 1, 1, 1 for w = 1..6 (hidden bits 5.46, 2.00, 2.00, 0.00, 0.00, 0.00)", so the horizon
+   [EXACT]  is min{w : Lambda_max(w) = 1} = w = 4 -- THE LEAST BUDGET AT WHICH THE LIST BECOMES A
+            SINGLETON, which is the UNIQUE-DECODING condition.  The list-decoding radius is the OUTER
+            edge, where the list stops being polynomial.  THE CANDIDATE IDENTIFIES THE INNER BOUNDARY
+            WITH THE OUTER ONE
+   ITEM b3  MISTYPE TWO -- DIFFERENT COORDINATES, AND R109 IS THE ROW THAT SAYS SO.  w is a QUERY BUDGET
+   [CORR]   (observer-side); delta is a DISTANCE (domain-side).  R109 banked exactly this separation:
+   [MAND]   harith "is the FAITHFULNESS OF ONE SMALL PROBE (the band) at one instance ... and the wall
+            the RESOURCE COST OF THE CHEAP PROBE -- A FACT ABOUT OBSERVERS, NEVER THE DOMAIN".  An
+            observer-resource threshold and a metric radius are different types; identifying them is the
+            collect-by-* error on the axis rather than on the numeral
+   ITEM b4  AND THE BRIEF'S OWN VERIFICATION QUESTION IS ANSWERED: THE SPORADIC SECTOR DOES NOT SIT AT
+   [MEAS]   THE LIST-DECODING RADIUS.  It is BAND-DEFINED -- R226's V5 identity, "{aperiodic colliding
+            balanced ternary, supp <= 2t} = {distinct sporadic differences}" -- and NO delta APPEARS IN
+            THAT DEFINITION.  What sits in the Johnson-to-capacity band is the PRIZE PARAMETER delta*, a
+            different object from the sporadic set.  The brief asked the reasoner to verify rather than
+            assume; verified, and it fails
+   ITEM b5  WHAT SURVIVES, STATED AT ITS TRUE SIZE AND PRICED.  A FIBRE (words sharing a band syndrome)
+   [NAME]   IS A LIST, AND Lambda_max IS A LIST SIZE -- the corpus's Lambda really is the decoder's
+   [MAND]   Lambda, so the decoder frame is the corpus's OWN language and not an import.  THAT IS THE
+            WHOLE OF IT: a vocabulary identification between two banked threads.  THE COUNTING LAW,
+            LOUD AND NON-NEGOTIABLE AS THE BRIEF DEMANDS: this is a LENS on family B, a re-description
+            of banked objects in decoding vocabulary, ZERO BITS, NO ROUTE.  The horizon/prize
+            "unification" the brief hoped for does NOT hold, so not even the vocabulary stitch it
+            proposed is available -- only the weaker fibre-is-a-list naming
+   ITEM a   SECTION 1's IMPLICATION IS ANSWERED NO, BY A BANKED WITNESS, AND MY FIRST MECHANISM FOR IT
+   [CORR]   WAS WRONG AND IS RECORDED AS WRONG.  The check: does finite-pullback (R232's limit-axis
+   [MEAS]   criterion) IMPLY rendering-invariance?  MY FIRST PROPOSED MECHANISM -- "the twist moves the
+            window so the ADDENDS move" -- IS REFUTED BY MY OWN TABLE: at n = 16, q = 2 the addend
+            multiset is identical for every unit (each twisted window meets shell(16) once and shell(8)
+            once), so |shell(8) \ W_c| = 3 and |shell(4) \ W_c| = 2 for all eight units.  THE REAL
+            WITNESS IS BANKED, R166c2 VERBATIM: "the BAND {r < D} is NOT relabelling-invariant, since
+            r -> u*r can carry an in-band index OUT of the band ... THE REDUNDANCY THAT LEAVES THE
+            ENERGY ALONE AND THE ONE THAT LEAVES THE BAND ALONE ARE NOT THE SAME SUBGROUP"
+   ITEM a2  SO FINITE-PULLBACK DOES NOT IMPLY RENDERING-INVARIANCE, AND THE CONSEQUENCE CUTS AGAINST THE
+   [CORR]   PROPOSAL.  R226's sweep measures it: 1848 of 1848 twisted images of the sporadic differences
+   [MAND]   LEAVE the sporadic set, the twist being a symmetry of the (difference, WINDOW) PAIR -- it
+            carries a difference colliding on W to one colliding on c^-1 W with the SAME count, 320/320
+            verified -- and NOT a symmetry of a difference at a FIXED band.  RENDERING-INVARIANCE IS
+            THEREFORE A STRICTLY STRONGER, INDEPENDENT CRITERION, NOT A CONSEQUENCE OF R232's RULE --
+            AND IT WOULD DISQUALIFY THE BAND ITSELF, the corpus's most central finite object.  It cannot
+            be adopted as a contact criterion without first deciding whether the band is "physical", so
+            it is REGISTERED as a candidate fifth axis and NOT adopted
+   ITEM a3  THE RENDERING-IS-GAUGE HALF IS A STITCH; THE LOSS HALF IS A RE-CITE.  "The rendering is
+   [NAME]   gauge-dependent" restates R221/R177 (the twist is the unit torsor; every odd ratio acts by a
+            unit, R227) applied to the embedding choice -- a stitch, no new object.  "Rendering is LOSSY
+            and the loss is the odd sector each step" is R142/R159/R225 re-cited: B is the emission AND
+            erasure count, and an observer at depth k has lost the odd history of levels 0..k.  Both
+            band as namings with their sources, neither as new content
+   ITEM c   SECTION 3's PROPER-TIME CANDIDATE IS REFUSED AT R205, NOT MERELY STITCHED.  The candidate:
+   [REFUT]  "proper time = remaining budget v - k; observers at different depths run desynchronized
+   [MAND]   proper clocks".  IT IS DEFINABLE AND UNREADABLE: R205 proved I(meter; k) = 0 EXACTLY, so an
+            observer CANNOT READ ITS OWN k, hence cannot read v - k.  A QUANTITY NO OBSERVER CAN READ IS
+            NOT A CLOCK, and calling it "proper time" imports an operational notion the model forbids.
+            The global/proper reconciliation the brief wanted therefore does not arise: the global layer
+            time is absolute (R231a) and the "proper" one is not a time at all.  R169's freeze is
+            FRAME-ABSOLUTE ("everyone loses the same layer at the same step"), which points the same way
+   ITEM d   SECTION 4 IS GRANTED HALF, AND THE HALF IT LOSES IS THE ONE R226 JUST MEASURED.  GRANTED:
+   [CORR]   the crystal's embedding is ARITHMETIC (F_p), not spatial, and "hyperspace" is NOT earned --
+   [MEAS]   only "arithmetic embedding" -- which the collect-by-* guard requires and R232d already
+            settled on type (a depth index is not a spatial dimension).  GRANTED: the sporadic SET is
+            p-dependent, so the choice of p does select it (R229's p-dependence row).  REFUSED: "the
+            sporadics are the crystal's shadow in its arithmetic embedding" as a claim about their
+            STRUCTURE -- R226 measured that at n = 16 EVERY accidental zero is a CHARACTERISTIC-ZERO
+            vanishing ("the name is a misnomer there"), and the genuine char-p residual appears only at
+            n = 32 where it is ORDINARY CHANCE at the annealed rate.  SO THE EMBEDDING SELECTS THE SET
+            AND DOES NOT SUPPLY THE STRUCTURE, which is the sharpened form
+   FENCE   VERBATIM.  THE HORIZON IS NOT THE LIST-DECODING RADIUS: R148's horizon is min{w : Lambda_max
+   [MAND]  = 1}, the UNIQUE-decoding condition on the QUERY-BUDGET axis, while the list-decoding radius
+           is a DISTANCE -- opposite ends of the band and different coordinates (R109's observer/domain
+           separation).  THE SPORADIC SECTOR IS BAND-DEFINED AND DOES NOT SIT AT THAT RADIUS.  ONLY THE
+           FIBRE-IS-A-LIST NAMING SURVIVES, and THE COUNTING LAW IS LOUD ON IT: a re-description of
+           banked objects in decoding vocabulary, LENS on family B, ZERO BITS, NO ROUTE, and no
+           horizon/prize unification is claimed.  FINITE-PULLBACK DOES NOT IMPLY RENDERING-INVARIANCE
+           (R166c2's band witness); rendering-invariance is REGISTERED as a candidate fifth axis for
+           R232's criterion and is NOT ADOPTED, since it would disqualify the band.  MY OWN FIRST
+           MECHANISM FOR THAT IMPLICATION WAS REFUTED BY MY OWN MEASUREMENT and is recorded as refuted.
+           PROPER-TIME = REMAINING BUDGET IS REFUSED: R205's I(meter;k) = 0 makes it unreadable, and an
+           unreadable quantity is not a clock.  "HYPERSPACE" IS NOT EARNED -- only "arithmetic
+           embedding" -- and the embedding SELECTS the sporadic set without SUPPLYING its structure
+           (R226: char-0 at n = 16, chance at n = 32).  Two-row on everything physical; A0 untouched.
+           THE RENDERING-MAP GATE IS UNMOVED at 20/0 -- R231's fold-invariant C(k) and R232's four axes
+           both stand, and nothing here supplies a map.  THE COUNTING LAW: a vocabulary type-check, two
+           stitches, a refusal and a half-grant supply no constraint, bound or computation on harith --
+           every phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's, un-re-swept)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The priority candidate — *"the observer is a decoder; the horizon IS
+the list-decoding radius"* — **mistypes twice**, and because the brief pre-committed to
+mistype-is-the-result, that is the round's product: R148's horizon is `min{w : Λ_max(w) = 1}`, the least
+**query budget** at which the list collapses to a **singleton** (the *unique*-decoding condition), while
+the list-decoding radius is the largest **distance** at which the list is still polynomial — so the
+candidate identifies the **inner** boundary with the **outer** one, and does so across two coordinates
+that R109 already separated (*"the RESOURCE COST OF THE CHEAP PROBE — a fact about observers, never the
+domain"*). The brief's own verification question then fails as well: **the sporadic sector does not sit at
+the list-decoding radius**, being **band-defined** with no `δ` in its definition (R226's V5 identity), and
+what *does* sit in the Johnson-to-capacity bracket `[0.2929, 0.4961]` is the prize parameter `δ*` — a
+different object — so the horizon/prize *unification* the brief hoped for is unavailable and only the much
+smaller **fibre-is-a-list** naming survives, priced loudly at zero bits as a lens on family B. The
+satellites resolve the same way: §1's implication is answered **no** by a banked witness (**the band
+itself is not relabelling-invariant**, R166c2 — after my first proposed mechanism was refuted by my own
+measurement and is recorded as refuted), so rendering-invariance is a strictly stronger *independent*
+criterion that is **registered but not adopted** because it would disqualify the band; §3's *proper time =
+remaining budget* is **refused at R205**, since `I(meter;k) = 0` makes it unreadable and an unreadable
+quantity is not a clock; and §4 is granted **half** — the embedding is arithmetic and *"hyperspace"* is
+not earned, and it **selects** the sporadic set without **supplying** its structure, which R226 measured
+to be characteristic-zero at n = 16 and chance at n = 32.
+
+---
