@@ -39225,3 +39225,148 @@ this round counted the sporadics one by one.
 ```
 
 ---
+
+## R186 (are we back to arithmetic self-averaging? — the split answer; plus curation appendix) — **the corpus already answered, and the row is REFUTED**: `C1.RESIDUE` is a three-clause conjunction of which exactly one died — the sparseness clause — and the brief's four new measurements are four more instances of the two *descriptive* survivors while the dead one "was the only one that would have been USEFUL". The brief's vocabulary also fails to type-check: there is **no coupling distribution** here, so "quenched vs annealed" must be re-typed as stability across primes. And checking the curator's flagged prose-cites exposed something larger — **the pre-registered prediction P-ODD has fired**, verified independently here: at `p = 17`, a cell R159 never tested, the level-0 valuation spreads (2026-08-04)
+
+*Adjudicates `notes/self_averaging_status.md` and discharges curator sweep 3 items 1 and 2
+(`notes/curator_sweep3.md`). Verification in `experiments/r186_self_averaging_split.py`, transcript in
+`experiments/r186_self_averaging_split_out.txt`; **10 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: this round STITCHES to a banked row rather than minting; the self-averaging verdict is
+scope-limited by the refuted sparseness clause; no phrasing is upgraded and no gate is passed; the
+§17-REFRESH text is PROPOSED, NOT APPLIED — synthesis edits are orchestrator-side; nothing feeds
+BIT-GAIN.***
+
+### R186.0 Verdicts
+
+```text
+   ITEM a  CONSULT-BACKWARDS FIRST, AND IT DECIDES THE ROUND: THE CORPUS HAS A ROW WITH THIS EXACT NAME
+   [CORR]   AND IT IS REFUTED.  C1.RESIDUE read "C1 / arithmetic self-averaging: quenched Lambda_max
+   [MAND]   tracks annealed over a Dirichlet class, with no glass phase beyond a sparse exceptional
+            set" -- A CONJUNCTION OF THREE ASSERTIONS, EXACTLY ONE OF WHICH DIED.  The successor
+            (C1.SELFAVERAGING...) banks: (i) TRACKING CONFIRMED -- quenched/annealed ratio bounded by
+            1.68 across 38 exhaustively enumerated primes, cold primes at 1.03-1.16; (ii) NO GLASS
+            PHASE CONFIRMED by perfect bimodality (28 or 60 at n = 32, nothing between, all 23 primes);
+            (iii) SPARSE EXCEPTIONAL SET REFUTED -- density 26.7%, 47.8%, 53.1% at n = 16, 32, 64,
+            MONOTONICALLY INCREASING.  SO THE BRIEF'S VALUE-SIDE "YES" IS CLAUSE (i), ALREADY BANKED,
+            AND THE BRIEF OMITS CLAUSE (iii).  The successor's own words are the whole correction and
+            are quoted rather than paraphrased: "THE ASYMMETRY IS THE POINT AND SHOULD NOT BE SOFTENED:
+            the two surviving clauses are DESCRIPTIVE and the dead one was the only one that would have
+            been USEFUL.  A self-averaging statement whose exceptional set is more than half the window
+            bounds nothing."  THE FOUR NEW MEASUREMENTS ARE FOUR MORE INSTANCES OF THE DESCRIPTIVE
+            CLAUSE AND DO NOT TOUCH THE DEAD ONE
+   ITEM a2 THE SPLIT ITSELF IS GRANTED AND STITCHED, NOT MINTED.  Value/locus observables null-like,
+   [STITCH] count observables catastrophically not -- that is the correct shape and it is the shape
+            C1.SELFAVERAGING already has, with R85 (harith IS condensation; the second-moment route is
+            CIRCULAR), R112 (true count crashes to EXACTLY ZERO against an annealed 866-9250), R149
+            (condensation measured at n = 128) and R124 (the FPRAS wall lives on exactly this
+            non-self-averaging) supplying the count side.  THE ROUND ADDS NO OBJECT.  What it adds is
+            the correction that "back to self-averaging" is HALF RIGHT IN A WEAKER SENSE THAN THE BRIEF
+            STATES: the null model regained authority over local observables at cells where it was
+            never in doubt, and the clause that would have made that useful is dead
+   ITEM b  THE VOCABULARY DOES NOT TYPE-CHECK, AND A BANKED THEOREM SAYS SO.  The brief defines
+   [CORR]   self-averaging as "quenched behavior matching annealed [spin-glass vocabulary]".
+   [MAND]   DISORDER.IS.BOUNDARY.NOT.COUPLINGS is banked as a THEOREM: "the domain mu_n, the band rows
+            r = 1..q and the coupling constants g^(ra) are FIXED AND IDENTICAL FOR EVERY INSTANCE; the
+            received word y only selects WHICH LEVEL SET of a fixed observable we condition on.  In
+            Sherrington-Kirkpatrick the Hamiltonian ITSELF is drawn at random -- the disorder IS the
+            interaction."  THERE IS NO COUPLING DISTRIBUTION, SO "QUENCHED VS ANNEALED" HAS NOTHING TO
+            AVERAGE OVER IN ITS OWN SENSE.  What the corpus averages over is THE PRIME, a Dirichlet
+            class -- an ARITHMETIC parameter.  THE RETYPING IS MANDATORY ON EVERY USE: "SELF-AVERAGING"
+            HERE MEANS STABILITY ACROSS PRIMES AT FIXED (n,t,q), NOT SELF-AVERAGING OVER QUENCHED
+            DISORDER.  The banked theorem's corollary is why this matters: Guerra, Ghirlanda-Guerra and
+            Parisi all INTERPOLATE IN A COUPLING DISTRIBUTION THAT DOES NOT EXIST HERE, so importing
+            the vocabulary un-retyped imports an expectation of tools that cannot run
+   ITEM c  THE PRE-REGISTERED PREDICTION P-ODD HAS FIRED, AND THIS IS THE ROUND'S LARGEST FINDING.
+   [KILL]   THE.ODD.SECTOR.CAPSTONE banks, verbatim: "REPLACED BY PREDICTION P-ODD, pre-registered
+   [EXACT]  before any new cell is computed: IF the odd-sector lens has content beyond the tautology,
+            THEN at any cell R159 did not test (a) the level-0 valuation of sporadic pairs is constant
+            1 with zero spread and (b) the char-p-only excess is absorbed by EXACTLY ONE fold; A CELL
+            WITH NONZERO LEVEL-0 SPREAD, or one needing two folds, FALSIFIES THE LENS'S SHARPEST
+            DOSSIER FACT."  R159's cells were (16,4,2,97), (16,4,2,193) and (16,6,2,97) -- p in
+            {97,193}.  R184.1 MEASURED p = 17, A CELL R159 DID NOT TEST, AND FOUND SPREAD.  THAT IS
+            P-ODD's FALSIFYING CONDITION, EXACTLY
+   ITEM c2 VERIFIED INDEPENDENTLY RATHER THAN QUOTED, because firing a kill-switch on a quoted number
+   [MEAS]   would repeat the error this programme keeps correcting.  Computing v_p(N_0) directly as the
+            determinant of multiplication by the ghost on Z[x]/(x^{n/2}+1): AT (16,4,2,97) THE
+            VALUATION IS {1: 216} -- CONSTANT AT 1, exactly as R159 banked -- AND AT (16,4,2,17) IT IS
+            {1: 3784, 2: 1152, 3: 64}, WITH 14 BLOCK PAIRS AT N_0 = 0.  A PRECISION THAT MUST NOT BE
+            GLOSSED: these multisets do NOT match R184.1's reported {1:5240, 2:3192, 3:544, 4:16},
+            because the cells differ -- R184.1's figure is not at t = 4.  WHAT IS INDEPENDENTLY
+            CONFIRMED IS THE PHENOMENON, NOT THE MULTISET: the valuation spreads at p = 17 and does not
+            at p = 97, and P-ODD turns on the presence of spread
+   ITEM c3 SO THE ODD-SECTOR LENS HAS NO CONTENT BEYOND THE TAUTOLOGY, ON THE STRENGTH OF ITS OWN
+   [KILL]   PRE-REGISTERED TEST.  WHAT THIS DOES NOT TOUCH, STATED SO THE KILL IS NOT OVER-READ:
+   [MAND]   R177's BLOCK-DEGENERACY THEOREM IS UNAFFECTED -- it is a theorem with a 2-power hypothesis,
+            it was recorded as PENDING AND NOT COUNTED toward the capstone, and it does not depend on
+            the valuation being constant; the odd sector still sees only sporadics.  WHAT FALLS IS THE
+            DOSSIER FACT that the level-0 valuation is a rigid constant, and with it the claim that the
+            lens has content beyond restatement.  AND NOTE HOW IT WAS FOUND: not by re-reading the
+            capstone but by the curator's flag that seven claims cite a stamped round IN PROSE with no
+            edge.  THE PROSE SURFACE IS WHERE PRE-REGISTERED PREDICTIONS GO TO DIE UNNOTICED, BECAUSE
+            NOTHING IN THE GRAPH POINTS AT THEM
+   ITEM d  DOES "NO LOCAL SIGNATURE" UPGRADE R126?  NO -- IT INSTANTIATES IT, AND THE GATE IS NOT
+   [PREC]   PASSED.  R126 PROVED a structural statement quantifying over ALL index-type quantities
+            ("AN INDEX IS A TOTAL"; "PROTECTION IS EXACTLY WHAT MAKES IT BLIND").  Four measurements of
+            four particular observables are four INSTANCES of a proved universal, and instances do not
+            strengthen a universal they already follow from.  NO PHRASING IS UPGRADED.  What the four
+            measurements buy is confidence that the proof's hypotheses were correctly identified -- AN
+            AUDIT, NOT AN UPGRADE -- and the counting law is explicit: instantiating a banked universal
+            supplies ZERO bits
+   ITEM e  CURATION APPENDIX, ITEM 1: THE SEVEN PROSE CITATIONS, DISPOSED.  TALLY -- 2 NEED THE STAMP
+   [SUM]    ATTACHED WITH VERDICTS UNAFFECTED, 5 SURVIVE CLEAN, 0 REQUIRE A STATEMENT CHANGE.
+            SPACE.NEVER.WARPS and THE.EMERGENCE.STACK both lean on R159 inside a sentence whose verdict
+            (lens on family B, BIT-GAIN 0) is delivered by THE COUNTING LAW FIRST, with R159 joined by
+            "and" as corroboration -- so the stamp attaches, the R159 clause reads as n = 16 only, and
+            the zero-bit verdicts are untouched.  THE.DARK.PHENOMENON cites R159's vanishing-sums
+            NAMING, an act not a measurement; THE.ODD.SECTOR.IS.A.UNIT.TORSOR re-implements R159's
+            CLASSIFIER SPEC and matches its published COUNTS, a classification fact independent of the
+            valuation (the curator ranked this first-to-check; on reading it is the cleanest of the
+            seven); THE.VOLCANO.RHYME cites R177's GAUSS-SUM CORRECTION, a fence untouched by the
+            zero's stamp; ADMISSIBILITY cites "the sporadic sector IS the char-p-only weights", a
+            typing statement.  THE.ODD.SECTOR.CAPSTONE's R177 citation is likewise clean -- but
+            checking it is what exposed item (c).  THE CURATOR'S INSTINCT TO LIST RATHER THAN REWRITE
+            WAS CORRECT, AND THE FLAG'S REAL VALUE WAS INDIRECT
+   ITEM f  CURATION APPENDIX, ITEM 2: REGISTER `syndrome`, DO NOT RETARGET.  28 claims use it as an
+   [PLACE]  object.  THE CALL AND ITS REASON: the rows are the Exc/moment/NSP/short-vector cluster and
+            they are ABOUT THE SYNDROME MAP ITSELF -- a map with its own domain, kernel, fibres and
+            invariants, which this window has computed with directly (R182's rank-q linearity and
+            kernel cosets, R185's Newton bound on its fibres).  RETARGETING THEM TO `crystal` WOULD
+            MERGE A MAP WITH THE SPACE IT IS DEFINED ON, which is exactly the type confusion R182's
+            census was built to catch.  PROPOSED GLOSS: "syndrome -- the power-sum map
+            M -> (p_1..p_q), F_p-linear on vectors, rank q, whose FIBRES are the object of the prize
+            question."  PROPOSED LENS NOTE: a syndrome fact is a fact about the MAP and never
+            automatically a fact about a configuration
+   FENCE   VERBATIM.  THIS ROUND STITCHES AND MINTS NO OBJECT.  THE SELF-AVERAGING VERDICT IS
+   [MAND]   SCOPE-LIMITED BY THE REFUTED SPARSENESS CLAUSE and may never be quoted as "self-averaging
+            restored" without it -- the exceptional set is 53.1% at n = 64 and rising.  "QUENCHED VS
+            ANNEALED" IS RETYPED: there is no coupling distribution, the average is over PRIMES, and
+            the spin-glass toolkit has no handle (DISORDER.IS.BOUNDARY.NOT.COUPLINGS).  NO PHRASING IS
+            UPGRADED AND NO GATE IS PASSED: four instances of a proved universal are an audit.  THE
+            P-ODD KILL IS SCOPED -- it falsifies the capstone's sharpest DOSSIER FACT and the
+            beyond-tautology claim, and it does NOT touch R177's block-degeneracy theorem, which was
+            pending-and-not-counted and stands.  THE §17-REFRESH TEXT IS PROPOSED IN THE REPORT AND NOT
+            APPLIED; synthesis edits are orchestrator-side.  THE CURATION DISPOSITIONS CHANGE NO
+            STATEMENT.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a stitch, a retyping, a
+            fired kill-switch and seven dispositions supply no constraint, bound or computation on
+            harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's question already has a banked answer and the row carrying
+it is **refuted**: `C1.RESIDUE`'s three clauses split into two *descriptive* survivors (tracking, no glass
+phase) and one dead one (sparse exceptional set), and the successor row says in its own words that "the
+dead one was the only one that would have been USEFUL" — the exceptional set is 26.7%, 47.8%, **53.1%** at
+`n = 16, 32, 64` and rising, so a self-averaging statement over it bounds nothing, and the brief's four
+fresh measurements are four more instances of the clause that was never in doubt. Its vocabulary also
+needs retyping, because a banked theorem establishes there is **no coupling distribution** here — the
+domain, band rows and couplings are identical for every instance, the disorder is in the *boundary
+condition*, so "quenched vs annealed" must be read as stability across **primes**, and the spin-glass
+machinery that phrase evokes interpolates in an object that does not exist. And the round's largest
+finding came from the curation appendix rather than the brief: checking the curator's seven flagged
+prose-citations exposed that **prediction P-ODD has fired** — the capstone pre-registered that nonzero
+level-0 spread at any cell R159 did not test would falsify the odd-sector lens's sharpest dossier fact,
+and `p = 17` gives spread `{1:3784, 2:1152, 3:64}` against `p = 97`'s flat `{1:216}`, verified here by
+direct norm computation rather than quoted; R177's block-degeneracy theorem is untouched, but the claim
+that the lens has content beyond restatement is not.
+
+---
