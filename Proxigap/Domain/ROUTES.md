@@ -46233,3 +46233,162 @@ retro-explains in one sentence why R226's accidental-zero *count* moves under a 
 does not.
 
 ---
+
+## R242 (conformal cyclic cosmology on the crystal) — **the strong leg banks as NESTED, not CYCLIC, and the correction is measured: the glue is exact but NOT type-preserving — the value type broadens every step (0/1 → 0/1/2 → …), so what CCC needs (the same kind of object recurring) is exactly what fails.** A self-correction made by the round's own measurement: the type-preserving set is **not** R225's dark set but its opposite, the maximally-broken `B = t` bright end (`C(n/2,t)·2^t = 1792` of 8008, match exact), while the dark set folds to **twice** a half-crystal subset. The crossing **inverts** honestly (in-model the coarse EVEN pattern crosses and the odd/radiation layer is SHED — the opposite of CCC's massless carrier), the two divergence rows bank two-rowed, and §3's prose picture takes a **five-item correction list** — including *"energy = the spectrum's invariant power"*, which names the one spectral quantity that is **constant by Parseval** and therefore cannot be the energy (2026-08-04)
+
+*Adjudicates `notes/ccc_eons_octaves.md` ("For R242" is the spec). Verification in
+`experiments/r242_ccc_eons_octaves.py`, transcript `..._out.txt`. Consult-backwards on B7, R160 (the
+self-similar tree), R225 (the dark object), R142d, R157, R138.1, R205/R231, R220 (Parseval), R226 (V5),
+R237/R238 (mass = weight is VOCABULARY-GRADE). **CCC's own content is OWN-KNOWLEDGE [OK] and UNSCANNED;
+Penrose attribution stays [OK]. Dictionary layer throughout; counting law on the sporadic clause.
+BIT-GAIN 0.***
+
+### R242.0 The adjudication
+
+```text
+   ITEM a   THE STRONG LEG'S STRUCTURAL HALF IS REAL AND BANKED.  CCC glues the remote future of eon k to
+   [CONF]   the big bang of eon k+1 by a conformal rescaling, the identification working because only
+            scale-free content is present at the boundary [OK].  IN-MODEL THE GLUE MAP IS BANKED
+            DYNAMICS, NOT ANALOGY: fold(c) on mu_n is an object on mu_{n/2}, the glue is squaring
+            (= frequency doubling), and it lands on a space of the SAME SHAPE because the tree is
+            self-similar -- R160's "the geometry is identical at every level".  So the RESCALING half of
+            CCC's move is exactly the crystal's ordinary tick
+   ITEM a2  BUT THE TYPE HALF FAILS, AND THAT IS THE ROUND'S CORRECTION.  MEASURED: starting from a
+   [CORR]   t-subset of Z/16, the value sets down the tower are [0,1], [0,1], [1,2], [3], [6] -- THE
+   [MEAS]   VALUE TYPE BROADENS EVERY STEP (0/1 -> 0/1/2 -> ...) while the domain shrinks, monotonically,
+            and the tower TERMINATES.  CCC'S CYCLE NEEDS THE SAME KIND OF OBJECT TO RECUR -- that is
+            what makes it CYCLIC.  Here it does not.  THE HONEST WORD IS **NESTED, NOT CYCLIC**, and
+            "the crystal is conformally cyclic at every step" is REFUSED in favour of "conformally
+            nested"
+   ITEM a3  AND A SELF-CORRECTION MADE BY THE ROUND'S OWN MEASUREMENT, RECORDED AS SUCH.  My first guess
+   [CORR]   was that the type-preserving set is R225's DARK set (the (n/2)-periodic, B = 0
+   [MEAS]   configurations).  THAT IS EXACTLY BACKWARDS, and the script's own count caught it:
+            fold(c)(y) = c(y) + c(y+n/2) is 0/1 iff NO antipodal pair is DOUBLY occupied, i.e. iff every
+            occupied pair is BROKEN -- B = t, THE MAXIMALLY BRIGHT CONFIGURATIONS.  Count
+            C(n/2,t)*2^t = C(8,6)*2^6 = 1792, measured 1792 of 8008, exact.  MEANWHILE R225's DARK set
+            (B = 0, C(n/2,t/2) = 56) folds to value set {0,2} -- TWICE a half-crystal subset, which is
+            R225's "pullback image" characterisation seen forward.  SO BOTH EXTREMES FAIL TO RECUR AS
+            THE SAME TYPE, FOR OPPOSITE REASONS -- the bright end stays 0/1 for one step then broadens,
+            the dark end doubles -- and the generic configuration does neither
+   ITEM a4  "IT FORGETS HOW BIG IT IS" IS CITED AS CONSONANCE AND EXPLICITLY NOT MERGED.  Penrose's
+   [MAND]   phrase [OK] maps in-model to SELF-SIMILARITY: no internal datum records the absolute level
+            because every level looks alike.  THE BANKED DEPTH-UNREADABILITY IS A DIFFERENT STATEMENT --
+            R205's I(meter;k) = 0 is a THEOREM ABOUT WHAT METERS CAN READ, proved from fold-invariance,
+            and R231's C(k) is one more such meter -- whereas self-similarity is a property OF THE SPACE.
+            One could have a self-similar space with a readable level marker, or a non-self-similar one
+            whose meters still could not read depth.  CONSONANCE, CITED, NOT MERGED
+   ITEM b   THE 9-TO-1 SPLIT MAPS TO RADIAL/ANGULAR WITH BOTH GUARDS ARMED.  Penrose splits the metric
+   [NAME]   into light-cone ratios (conformal structure) and one scale number [OK]; the crystal's banked
+   [MAND]   decomposition is radial/angular (R220's H/P), the ANGULAR face carrying the scale-free
+            pattern and the RADIAL valuation the scale, with the fold moving ONLY the scale coordinate
+            (R160's "the observer's SCALE flows").  GUARDS: R91 forbids "angles" -- the in-model objects
+            are PATTERN/RATIO data, never angles -- and R194's not-definable row stands, so the ratios
+            here are pattern data and NOT causal cones.  Banked as a costume-level naming with the
+            light-cone refusal intact
+   ITEM b2  THE CROSSING INVERTS, AND THE INVERSION IS TYPED RATHER THAN FORCED.  In CCC the MASSLESS
+   [CORR]   content (photons, GW) crosses the boundary [OK].  IN-MODEL THE OPPOSITE CONTENT CROSSES: the
+   [MAND]   EVEN/coarse pattern IS the next configuration, while the ODD/surface layer -- the banked
+            radiation seat (R142d: the environment register IS layer 0) -- is SHED TO THE LEDGER.  SO
+            THE CRYSTAL'S RADIATION IS PRECISELY WHAT DOES NOT CROSS.  THE ADJUDICATION: this is not a
+            fatal mistype but a MODEL-RELATIVE reading -- "what crosses" is whatever the glue map
+            PRESERVES, and the two models' glue maps preserve complementary sectors.  RECORDED AS AN
+            INVERSION, with the consequence stated: the CCC intuition "the radiation carries the
+            information across" MUST NOT be imported, because here the radiation is the erased half.
+            The previous-eon-imprint rhyme (Lopez rings [OK] vs the genesis-sporadics thread R223) is
+            REGISTER-ONLY and is not adjudicated
+   ITEM c   DIVERGENCE 1 -- MASS-MAKES-CLOCKS, TWO-ROW.  Penrose's clock needs MASS (m <-> frequency via
+   [NAME]   E = mc^2 and E = h nu [OK]); the crystal's one clock is STRUCTURAL (the fold tick, R240's
+   [MAND]   one-clock-many-meters row) and its enabler is the remaining BUDGET, not mass -- AND
+            "mass = weight" is only VOCABULARY-GRADE anyway (R194 item 6, carried through R237/R238), so
+            the divergence cannot even be stated as a disagreement between two seated quantities.  THE
+            CONSONANT KERNEL, stated at its true size: both pictures agree a clock needs a RESOURCE and
+            that at the ends the resource is gone; THEY DISAGREE ON WHAT THE RESOURCE IS (budget/depth
+            versus mass), and only one side of that disagreement has a banked referent
+   ITEM c2  DIVERGENCE 2 -- THE GLOBAL ENDS ARE ASYMMETRIC, SO ONLY THE PER-STEP READING CARRIES CCC's
+   [NAME]   STRUCTURE.  CCC's two ends are BOTH massless and conformal [OK].  THE CRYSTAL'S GLOBAL TOWER
+   [MAND]   ENDS ARE OPPOSITE PURIFICATIONS: the top is pure FREQUENCY (a chord of phases) and the bottom
+            is pure WEIGHT -- R138.1's "a number, not a configuration".  The bang end matches CCC
+            directly; the remote-future end matches ONLY through the type-degeneration reading (a bare
+            number has no scale, the "forgets how big it is" rhyme) WHILE ITS CONTENT INVERTS
+            (weight-only, not massless).  SO THE SYMMETRIC CCC STRUCTURE LIVES IN THE PER-STEP READING
+            (item a) AND NOT IN THE GLOBAL ENDS; the global-ends version is a REGISTER ENTRY with the
+            inversion stated.  WHETHER THE TERMINAL NUMBER CAN SEED A NEW TOWER IS NOT BANKED -- the
+            question is registered and nothing is claimed
+   ITEM c3  THE CLASSICALITY CONSONANCE, ONE LINE AND NO BANK.  Penrose's "quantum mechanics is a
+   [NAME]   perturbation; the bang is conformal, not quantum" [OK] is consonant with the banked
+            base-classicality -- the fold is deterministic and probability enters observer-side by
+            CONDITIONING (R225's second intrinsic entrance).  A CONSONANCE ROW, not a result
+   ITEM d   THE PROSE-PICTURE SPOT-CHECK -- FIVE CORRECTIONS, AS A LIST.  Clauses that STAND as cited:
+   [CORR]   the lit-ring configuration; two faces (position/spectrum); the fold as the tick with B bits
+   [MAND]   to the ledger (R144/R140); ACCESSIBLE + LEDGER constant (R157); ray future / tree past
+            (R194); gauge = unit relabellings with energy invariant and the band not (R166c2, measured
+            in R241); observers as budgeted decoders reading fibre lists below the horizon budget
+            (R233's surviving naming, at that size); depth unreadable from inside (R205).  THE FIVE THAT
+            DO NOT:
+            (1) "MATTER = THE PATTERN ITSELF (DUST)" -- the DUST half is fine (R238b: content-blindness
+                makes free matter pressureless), but "matter =" HARDENS A VOCABULARY-GRADE ROW: R194
+                item (6) DECLINED mass = weight to VOCABULARY.  Say "the pattern is what the dust
+                vocabulary names", not "matter is the pattern".
+            (2) "ENERGY = THE SPECTRUM'S INVARIANT POWER" -- WRONG, AND IT NAMES THE ONE SPECTRAL
+                QUANTITY THAT CANNOT BE THE ENERGY.  MEASURED: sum_r |sigma_r|^2 = n*t for EVERY
+                configuration (24 at (8,3), 96 at (16,6), 128 at (16,8), constant across all sampled
+                configurations), which is Parseval and is exactly what R220 measured ("the full flat sum
+                is CONSTANT at n*t = 80").  A CONSTANT SEPARATES NOTHING.  The banked energy is
+                Q = (n/2)*B (R113/R132), which VARIES.
+            (3) "SPORADICS = CONFIGURATIONS dark across the low band" -- TWO ERRORS IN ONE CLAUSE.
+                First, a sporadic is a DIFFERENCE of two configurations in one fibre, a PAIR object --
+                R226's V5 identity, "{aperiodic colliding balanced ternary, supp <= 2t} = {distinct
+                sporadic differences}".  Second, "dark" COLLIDES with R225's banked dark object (the
+                B = 0 configurations, |dark| = C(n/2,t/2) = 56 here), a different set of a different
+                type.
+            (4) "PROBABILITY OBSERVER-SIDE" -- HALF RIGHT.  R225 banks TWO INTRINSIC entrances plus one
+                added drive: CONDITIONING is observer-side, but COUNTING (the uniform measure on
+                configurations) is combinatorics and needs no observer.  And the Born hole stands at
+                full strength -- a dyadic probability is not the Born probability.
+            (5) "LIGHT CONE REFUSED -> REACHABILITY" -- the direction is right but the grade needs
+                stating: the refusal is R194's NOT-DEFINABLE (no canonical self-pairing, no ordering on
+                the value group), which is STRONGER than "refused", and reachability is R206's causal
+                tick.  Not a correction of content, a correction of strength
+   ITEM d2  AND THE COUNTING LAW ON THE SPORADIC CLAUSE, AS THE BRIEF REQUIRES.  "The prize asks whether
+   [MAND]   their census is as chance predicts" is a fair prose gloss of the annealed-versus-true
+            comparison (R85/R112's condensation), but it is a RE-DESCRIPTION of family B and supplies no
+            constraint, bound or computation -- ZERO BITS, NO ROUTE, and no prose picture may be cited
+            as progress
+   FENCE   VERBATIM.  "CONFORMALLY CYCLIC" IS REFUSED AND REPLACED BY "CONFORMALLY NESTED": the glue is
+   [MAND]  exact but NOT type-preserving (value type broadens 0/1 -> 0/1/2 -> ..., measured), and CCC's
+           cycle requires the same kind of object to recur.  THE TYPE-PRESERVING SET IS THE BRIGHT
+           B = t END (1792 = C(8,6)*2^6, exact), NOT the dark set -- my own first guess, refuted by my
+           own measurement and recorded as refuted.  "IT FORGETS HOW BIG IT IS" IS SELF-SIMILARITY AND
+           IS CONSONANT WITH, NOT THE SAME AS, THE BANKED DEPTH-UNREADABILITY THEOREM -- cited, not
+           merged.  THE CROSSING INVERTS: in-model the coarse EVEN pattern crosses while the odd
+           radiation layer is SHED, so CCC's "radiation carries the information across" MUST NOT be
+           imported.  MASS = WEIGHT IS VOCABULARY-GRADE and divergence 1 may not be stated as a
+           disagreement between two seated quantities.  ONLY THE PER-STEP READING CARRIES CCC's
+           SYMMETRIC STRUCTURE; the global-ends version is REGISTER-ONLY with the content inversion
+           stated, and whether the terminal number can seed a new tower IS NOT BANKED.  R91's no-angles
+           guard and R194's not-definable row are armed throughout the split naming.  THE FIVE PROSE
+           CORRECTIONS TRAVEL WITH ANY RE-TELLING OF THAT PICTURE.  CCC's own content is OWN-KNOWLEDGE
+           and UNSCANNED; Penrose attribution is [OK].  A0 untouched.  THE COUNTING LAW: a naming, an
+           inversion and a correction list supply no constraint, bound or computation on harith -- every
+           phrasing is a LENS on family B (the 263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The strong leg's **structural** half is real and banked — the glue map
+*is* the fold (squaring = frequency doubling), landing on a space of the same shape because R160's tree is
+self-similar, so CCC's rescaling is the crystal's ordinary tick — but its **type** half fails, and that is
+the round's correction: the value type **broadens every step** (`[0,1] → [0,1] → [1,2] → [3] → [6]`,
+measured) while the domain shrinks and the tower terminates, and since CCC's cycle needs *the same kind of
+object to recur*, the honest word is **nested, not cyclic**. A self-correction made by the round's own
+measurement sharpens it further: the type-preserving set is **not** R225's dark set as I first guessed but
+its **opposite**, the maximally-broken `B = t` bright end (`C(8,6)·2⁶ = 1792` of 8008, exact), while the
+dark set folds to `{0,2}` — *twice* a half-crystal subset, R225's pullback characterisation seen forward —
+so **both extremes fail to recur, for opposite reasons**. The rest resolves by typing rather than forcing:
+the crossing **inverts** (the coarse even pattern crosses; the odd radiation layer is *shed*, so CCC's
+"radiation carries the information across" may not be imported), the two divergences bank two-rowed with
+mass-makes-clocks noted as un-statable at both ends since `mass = weight` is only vocabulary-grade, and
+§3's prose picture takes a **five-item correction list** whose sharpest entry is *"energy = the spectrum's
+invariant power"* — measured constant at `n·t` for every configuration, which makes it precisely the one
+spectral quantity that **cannot** be the energy.
+
+---

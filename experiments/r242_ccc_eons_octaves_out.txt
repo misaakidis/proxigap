@@ -1,0 +1,88 @@
+
+==============================================================================
+A. THE GLUE'S TYPE CHECK -- IS THE TOWER CYCLIC OR NESTED?
+==============================================================================
+  start: a t-subset of Z/16, t = 6: (0, 1, 3, 6, 10, 13)
+         indicator (1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0)
+
+  folding, with the value set at each level:
+    level 0: domain Z/16  weight  6  value set [0, 1]  (0/1 = a SUBSET)
+    level 1: domain Z/8   weight  6  value set [0, 1]  (0/1 = a SUBSET)
+    level 2: domain Z/4   weight  6  value set [1, 2]  (NOT a subset -- a multiset)
+    level 3: domain Z/2   weight  6  value set [3]  (NOT a subset -- a multiset)
+    level 4: domain Z/1   weight  6  value set [6]  (NOT a subset -- a multiset)
+
+  MEASURED OVER ALL CONFIGURATIONS: does level 1 stay 0/1?
+    1792 of 8008 configurations fold to a 0/1 vector (22.38%)
+
+  SELF-CORRECTION, MADE BY THIS SCRIPT'S OWN MEASUREMENT.  My first
+  guess was that the type-preserving set is R225's DARK set (the
+  (n/2)-periodic, B = 0 configurations).  THAT IS EXACTLY BACKWARDS.
+    fold(c)(y) = c(y) + c(y+n/2) is 0/1 iff NO antipodal pair is
+    DOUBLY occupied, i.e. iff every occupied pair is BROKEN: B = t.
+    THOSE ARE THE MAXIMALLY BRIGHT CONFIGURATIONS, not the dark ones.
+    count = C(n/2, t) * 2^t = C(8,6) * 2^6 = 1792   measured 1792: match = True
+    and R225's DARK set (B = 0, size C(n/2,t/2) = 56) folds to
+    value set [0, 2] -- TWICE a subset of the half-crystal,
+    which is R225's 'pullback image' characterisation seen forward.
+  SO BOTH EXTREMES FAIL TO RECUR AS THE SAME TYPE, FOR OPPOSITE
+  REASONS: the bright end stays 0/1 (it is the ONLY type-preserving
+  set) and the dark end doubles.  The generic configuration does
+  neither.
+
+  SO THE GLUE IS EXACT BUT **NOT TYPE-PRESERVING**: the value type
+  BROADENS every step (0/1 -> 0/1/2 -> ...), and the only set that
+  survives as a subset is the B = t bright end, which is not preserved
+  either -- it is preserved for ONE step and then broadens.  CCC's
+  cycle needs THE SAME KIND OF
+  OBJECT TO RECUR -- that is what makes it CYCLIC.  Here the domain
+  shrinks and the value type broadens, monotonically, and the tower
+  TERMINATES.  THE HONEST WORD IS NESTED, NOT CYCLIC.
+
+==============================================================================
+B. THE SELF-SIMILARITY THE GLUE RIDES ON, AND WHAT IT DOES NOT SAY
+==============================================================================
+  R160 banks the self-similar tree: 'the geometry is identical at every
+  level'.  That is what makes the RESCALING a rescaling -- the glue map
+  (squaring on mu_n = doubling on Z/n) lands on a space of the same
+  SHAPE, one octave down.  So the STRUCTURAL half of CCC's gluing is
+  real and banked, and only the TYPE half fails (section A).
+
+  PENROSE'S 'IT FORGETS HOW BIG IT IS' [OK] -- what it maps to, and
+  what it must NOT be merged with.  In-model the corresponding fact is
+  SELF-SIMILARITY: no internal datum records the absolute level, because
+  every level looks like every other.  THE BANKED DEPTH-UNREADABILITY
+  (R205's I(meter;k) = 0; R231's fold-invariant C(k)) IS CONSONANT WITH
+  THIS AND IS A DIFFERENT STATEMENT: R205 is a theorem about what METERS
+  can read, proved from fold-invariance; self-similarity is a property
+  of the SPACE.  One could imagine a self-similar space with a readable
+  level marker, and a non-self-similar space whose meters still could
+  not read depth.  CITED AS CONSONANCE, NOT MERGED.
+
+==============================================================================
+C. TWO PROSE-PICTURE CLAUSES, CHECKED
+==============================================================================
+  CLAUSE: 'energy = the spectrum's invariant power'.
+  THE FULL SPECTRAL POWER IS CONSTANT, hence carries NO information:
+    (n= 8,t=3): sum_r |sigma_r|^2 = 24.0000 = n*t = 24  constant across configurations? True
+    (n=16,t=6): sum_r |sigma_r|^2 = 96.0000 = n*t = 96  constant across configurations? True
+    (n=16,t=8): sum_r |sigma_r|^2 = 128.0000 = n*t = 128  constant across configurations? True
+  -> By Parseval the flat sum is n*t for EVERY configuration, so it
+     separates nothing.  R220 measured exactly this ('the full flat sum
+     is CONSTANT at n*t = 80 by Parseval').  THE BANKED ENERGY IS
+     Q = (n/2)*B (R113/R132), the broken-antipodal-pair count -- a
+     quantity that VARIES.  SO THE CLAUSE NAMES THE ONE SPECTRAL
+     QUANTITY THAT CANNOT BE THE ENERGY.  CORRECTION REQUIRED.
+
+  CLAUSE: 'sporadics = configurations dark across the low band'.
+  R226's V5 identity, verbatim: '{aperiodic colliding balanced ternary,
+  supp <= 2t} = {distinct sporadic differences}'.  A SPORADIC IS A
+  DIFFERENCE OF TWO CONFIGURATIONS IN ONE FIBRE -- a PAIR object, not a
+  configuration.  AND 'dark' collides with R225's banked dark object
+  (the B = 0 configurations, |dark| = C(n/2,t/2)), which is a DIFFERENT
+  SET OF A DIFFERENT TYPE -- measured in section A as the 56 configurations
+  that fold to a subset.  TWO CORRECTIONS IN ONE CLAUSE.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a naming, an inversion, and a correction list
+==============================================================================
