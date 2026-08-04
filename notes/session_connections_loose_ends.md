@@ -111,7 +111,13 @@ SPECCED, NOT RUN:
   valuable un-run experiment.
 - THE COHERENCE CURVE C(k) (R231) — bipartition mutual
   information under folding; rendering's potential first internal
-  handle; commissionable to a builder.
+  handle; commissionable to a builder. [RESOLVED in R231
+  (e052fea): run inline; landed on the pre-registered
+  DOES-NOT-DECAY branch — C(k) is a fold-invariant for 2-power n
+  (per-step drop identically 0), so it is depth-blind (joins
+  R205's class) and gives rendering NO internal handle. The fold
+  erases the within-pair B bits (R142/R144), not the
+  between-halves MI — two coherences the spec wrote as one.]
 - THE ADVANCE-RULE BACKTEST (R232) — the blind classification of
   every rendered claim under the finite-pullback rule; patches or
   locates R224's largest hole.
