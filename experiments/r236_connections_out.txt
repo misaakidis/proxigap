@@ -1,0 +1,123 @@
+
+==============================================================================
+A. THE TWO PROBABILITY SPACES -- AND THEY ARE DIFFERENT
+==============================================================================
+  UNIVERSAL (multiply-shift) HASH: h_a(x) = (a*x mod 2^8) >> 5,  a odd
+  The bound is over the CHOICE OF a, for FIXED x != y:
+
+      (x,y)      Pr_a[h_a(x) = h_a(y)]      bound 2/2^M = 0.2500
+     (  1,  2)   0.1250                  OK
+     (  3, 11)   0.1250                  OK
+     (  5, 37)   0.0000                  OK
+     (  7,200)   0.1250                  OK
+
+  -> THE RANDOMNESS IS OVER THE HASH FUNCTION.  x and y are fixed;
+     the average is over the GAUGE PARAMETER a.
+
+  THE WHITENESS / EQUIPARTITION IDENTITY (R175b): E|chat(r)|^2 = t(n-t)/(n-1)
+  The expectation is over the CONFIGURATION (uniform t-subsets),
+  for a FIXED row r != 0.  Verified:
+
+    (n= 8,t=3) r=1: E|chat|^2 = 2.142857   predicted t(n-t)/(n-1) = 2.142857   match=True
+    (n= 8,t=3) r=2: E|chat|^2 = 2.142857   predicted t(n-t)/(n-1) = 2.142857   match=True
+    (n= 8,t=3) r=3: E|chat|^2 = 2.142857   predicted t(n-t)/(n-1) = 2.142857   match=True
+    (n=12,t=5) r=1: E|chat|^2 = 3.181818   predicted t(n-t)/(n-1) = 3.181818   match=True
+    (n=12,t=5) r=2: E|chat|^2 = 3.181818   predicted t(n-t)/(n-1) = 3.181818   match=True
+    (n=12,t=5) r=3: E|chat|^2 = 3.181818   predicted t(n-t)/(n-1) = 3.181818   match=True
+    (n=16,t=6) r=1: E|chat|^2 = 4.000000   predicted t(n-t)/(n-1) = 4.000000   match=True
+    (n=16,t=6) r=2: E|chat|^2 = 4.000000   predicted t(n-t)/(n-1) = 4.000000   match=True
+    (n=16,t=6) r=3: E|chat|^2 = 4.000000   predicted t(n-t)/(n-1) = 4.000000   match=True
+
+  -> THE RANDOMNESS IS OVER THE OBJECT.  r is fixed; the average is
+     over CONFIGURATIONS.
+
+  VERDICT ON THE LOAD-BEARING CHECK: THE COLLISION BOUND IS NOT
+  LITERALLY THE EQUIPARTITION IDENTITY.  One averages over the GAUGE
+  (the unit multiplier) with the object fixed; the other averages over
+  the OBJECT with the row fixed.  Same word 'uniform', two different
+  probability spaces -- the collect-by-* family's own error shape,
+  applied to a measure rather than to a numeral.
+
+==============================================================================
+B. THE MAP -- THE SHIFT IS NOT THE FOLD (AND THEY SIT AT TWO PLACES)
+==============================================================================
+  THE CORPUS'S FOLD ON THE DOMAIN (R52, verbatim): 'the k-tick past of
+  a point is exactly the fibre of the 2^k-POWER MAP, x*mu_{2^k}'.
+  Multiplicatively z -> z^2; additively on Z/2^v that is x -> 2x.
+
+  x -> 2x mod 2^5 (the fold), first 8 points:
+    [0, 2, 4, 6, 8, 10, 12, 14]
+  x -> x >> 2 (the hash's shift), first 8 points:
+    [0, 0, 0, 0, 1, 1, 1, 1]
+
+  THE FOLD MULTIPLIES BY 2 -- it appends a low zero bit and loses the
+  TOP bit (nilpotent: 2^v x = 0, the 2-adic contraction R174 names).
+  THE HASH SHIFTS RIGHT -- it KEEPS THE TOP bits and discards the low
+  ones, which is exactly WHY multiply-shift works (the high bits of
+  a*x are the well-mixed ones).  These are opposite ends of the word.
+
+  AND THAT IS THE TWO-PLACES SPLIT, WHICH THE NOTE'S OWN section 1f
+  ALREADY NAMES: the doubling map is CHAOTIC archimedeanly and
+  CONTRACTIVE 2-adically (R174).  The hash uses the ARCHIMEDEAN
+  truncation (high bits, where mixing lives); the crystal's fold uses
+  the 2-ADIC structure (low bits, where the tower lives).  SO THE
+  'term-for-term' IDENTIFICATION CROSSES PLACES AT ITS FIRST TERM.
+
+  WHAT IS TRUE AND SURVIVES: the multiplier a IS a unit of Z/2^w, so
+  'the odd multiplier is a unit twist' is EXACT -- R227 measured that
+  every odd ratio acts by a unit and is therefore GAUGE, and R221/R177
+  bank the torsor.  That single term types; the other three do not.
+  (check: every odd a is a unit mod 2^8? True)
+
+==============================================================================
+C. THE VACUITY PATTERN -- DO ALL THREE INSTANCES TYPE?
+==============================================================================
+  CANDIDATE ROW: 'a tool that computes what the crystal already
+  exhibits in closed form is VACUOUS on the crystal'.
+
+  INSTANCE 1 -- ORNSTEIN (R211).  TYPES.  R211: the theorem's power is
+    for systems Bernoulli ABSTRACTLY, but 'the doubling map's
+    conjugacy IS the binary expansion, so THE THEOREM INPUTS THE
+    CONJUGACY AND OUTPUTS IT'.  Tool computes a conjugacy; crystal
+    exhibits it in closed form.  VACUOUS.
+
+  INSTANCE 2 -- ABELIAN HSP (R235).  TYPES.  The tool finds a hidden
+    subgroup; the crystal's subgroup lattice is a CHAIN with every
+    member mu_{2^j} = <2^{v-j}>, written down by formula.  Tool
+    computes a subgroup; crystal exhibits it in closed form.  VACUOUS.
+
+  INSTANCE 3 -- THE HOLOGRAPHIC MATCH (R228).  DOES **NOT** TYPE, AND
+    THIS IS THE ADJUDICATION.  R228's finding is that v = 408 was SET
+    FROM S_dS -- a CALIBRATION, a round trip through the model's own
+    INPUT.  That is not a classification tool returning its input; it
+    is a PARAMETER returning the datum it was fitted to.  No external
+    theorem is involved and nothing is 'exhibited in closed form'.
+    IT BELONGS TO R232's PROVENANCE AXIS (a finite match whose value
+    was an input), NOT to the vacuity pattern.
+
+  SO THE ROW HAS **TWO** WORKED INSTANCES, NOT THREE -- and saying so
+  is what keeps it testable rather than elastic.
+
+  IS IT JUST 'THE CRYSTAL IS EXPLICIT' RESTATED?  NO, AND THE
+  DIFFERENCE IS THE IMPLICATION'S DIRECTION.  'The crystal is explicit'
+  is a property of the object.  THE ROW IS A CONDITIONAL ABOUT TOOLS:
+    IF a theorem's HYPOTHESIS is a structure the crystal exhibits in
+    closed form, THEN its CONCLUSION is already available and the
+    theorem supplies nothing.
+  That is a USABLE PREDICTOR: given a candidate external theorem, look
+  at what it takes as input; if the crystal hands that input over for
+  free, predict vacuity BEFORE importing it.
+
+  SCOPE, STATED PRECISELY SO IT CAN BE TESTED PROSPECTIVELY:
+   * it applies to CLASSIFICATION-TYPE results (theorems whose output
+     is an invariant, a conjugacy, a subgroup, a normal form);
+   * it does NOT apply to theorems that output a BOUND or an
+     INEQUALITY on a quantity the crystal does not already know;
+   * it predicts VACUITY (no new content), NOT falsity;
+   * failure mode that would REFUTE it: an external classification
+     theorem whose input the crystal exhibits in closed form, which
+     nevertheless yields a constraint the corpus did not already have.
+
+==============================================================================
+BIT-GAIN 0.0000 -- connections, two stitches, one refused identity
+==============================================================================

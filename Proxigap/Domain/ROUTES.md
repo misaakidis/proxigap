@@ -45384,3 +45384,131 @@ re-cited two-row, and the **nonabelian HSP is registered as the negative's one n
 over since no such algorithm exists and its success would re-trigger the same inversion.
 
 ---
+
+## R236 (session connections) — **the flagship does NOT bank: "chaos = universal hashing" mistypes at two of its four terms, and the load-bearing check fails — the collision bound is NOT the equipartition identity, because one averages over the GAUGE (the multiplier `a`, object fixed) and the other over the OBJECT (configurations, row fixed).** The map term fails too: the corpus's fold is `x ↦ 2x` (2-adic, keeps low bits, nilpotent) while multiply-shift keeps the **high** bits — an archimedean truncation — so the identification **crosses places at its first term**, which is §1f's own two-places observation turned against §1a. One term survives exactly (the odd multiplier IS a unit, hence gauge). **The vacuity pattern banks as a method row with TWO instances, not three** — R228 does not type, belonging to R232's provenance axis — and the gauge and anti-relativity consolidations bank as **stitches** (2026-08-04)
+
+*Adjudicates `notes/session_connections_loose_ends.md` §1 as a connections round. Verification in
+`experiments/r236_connections.py`, transcript `..._out.txt`. Consult-backwards on R175b (the equipartition
+identity, re-verified), R52 (the fold as the 2^k-power map, verbatim), R174 (the two places), R227/R221/
+R177 (units are gauge), R211 + R235 (the vacuity instances), R228 + R232 (the provenance axis), R62
+(the anti-relativity root). **R214's two tests on every consolidation; counting law on §1a/§1e
+(prize-adjacent); BIT-GAIN 0.***
+
+### R236.0 The adjudication
+
+```text
+   ITEM a   THE FLAGSHIP FAILS ITS OWN LOAD-BEARING CHECK.  The brief instructs: bank ONLY if the
+   [REFUT]  collision bound is LITERALLY the equipartition identity.  IT IS NOT, AND THE REASON IS A
+   [MEAS]   PROBABILITY-SPACE MISMATCH.  The universal-hash bound Pr_a[h_a(x) = h_a(y)] <= 2/2^M
+            averages over the CHOICE OF HASH -- the multiplier a -- with x and y FIXED (measured at
+            w = 8, M = 3: 0.125, 0.125, 0.000, 0.125 against the bound 0.25).  The whiteness identity
+            E|chat(r)|^2 = t(n-t)/(n-1) averages over the CONFIGURATION with the row r FIXED (re-verified
+            exactly at (8,3), (12,5), (16,6), every r, match True).  SAME WORD "UNIFORM", TWO DIFFERENT
+            PROBABILITY SPACES -- one over the GAUGE, one over the OBJECT.  This is the collect-by-*
+            family's error shape applied to a MEASURE rather than to a numeral
+   ITEM a2  AND THE MAP TERM MISTYPES TOO, AT THE IDENTIFICATION'S FIRST WORD.  R52 verbatim: "the
+   [CORR]   k-tick past of a point is exactly the fibre of the 2^k-POWER MAP, x*mu_{2^k}" -- so the fold
+   [MEAS]   on the domain is z -> z^2, additively x -> 2x, which APPENDS A LOW ZERO BIT and is NILPOTENT
+            (2^v x = 0), the 2-adic contraction.  Multiply-shift hashing is (a*x mod 2^w) >> (w-M),
+            which KEEPS THE HIGH BITS and discards the low ones -- and keeping the high bits is exactly
+            WHY it works, since those are the well-mixed ones.  MEASURED SIDE BY SIDE at v = 5:
+            x -> 2x gives [0,2,4,6,8,10,12,14] while x >> 2 gives [0,0,0,0,1,1,1,1].  OPPOSITE ENDS OF
+            THE WORD
+   ITEM a3  SO THE IDENTIFICATION CROSSES PLACES, AND THE NOTE'S OWN §1f SAYS WHICH ONES.  R174 banks
+   [CORR]   the doubling map as CHAOTIC ARCHIMEDEANLY AND CONTRACTIVE 2-ADICALLY.  The hash lives at the
+   [MAND]   ARCHIMEDEAN place (high bits, where mixing lives); the crystal's fold lives at the 2-ADIC
+            place (the tower).  THE BRIEF'S OWN TWO-PLACES OBSERVATION IS THE INSTRUMENT THAT REFUTES
+            ITS FLAGSHIP.  "Chaos and universal hashing are one dynamical fact" is REFUSED
+   ITEM a4  WHAT SURVIVES IS ONE TERM OF FOUR, AND IT IS EXACT.  THE ODD MULTIPLIER a IS A UNIT OF
+   [CONF]   Z/2^w (checked: every odd a is a unit), and R227 measured that every odd ratio acts as a
+            BIJECTION and is therefore GAUGE, with R221/R177 banking the torsor.  So "the multiplier is
+            a unit twist" TYPES EXACTLY.  The other three terms -- shift-is-fold, collision-is-the-pair-
+            space, mixing-is-whiteness -- do not.  A ONE-OF-FOUR NAMING IS AN ANALOGY, NOT AN IDENTITY,
+            and the counting law applies to the pair-space term regardless: the hash's collisions being
+            the prize object would be a LENS on family B, ZERO BITS, NO ROUTE
+   ITEM b   GAUGE-IS-ONE-OBJECT BANKS AS A STITCH, AT THE SCOPE R214's SECOND TEST FORCES.  The unit
+   [NAME]   group (Z/n)* is banked separately as the superposition freedom (R142), the rendering-
+   [MAND]   embedding choice (R233), the twist of self-duality (R221) and the odd-sector torsor (R177).
+            RESTATEMENT TEST: the four rows exist and none is derived from another, so the sentence is
+            new as a CONSOLIDATION.  SCOPE TEST, WHICH THE BRIEF ITSELF ANTICIPATED: the honest form is
+            "THE UNIT GROUP IS THE COMMON ACTOR ACROSS FOUR PARTS", and NOT "these are one phenomenon"
+            -- R233 measured that the four are not interchangeable (the band is not relabelling-
+            invariant while the energy is, so the SAME group acts with DIFFERENT invariants per part).
+            BANKED IN THE COMMON-ACTOR FORM ONLY
+   ITEM c   ANTI-RELATIVITY-BY-ONE-ABSENCE BANKS AS A STITCH TO R62, AND THE FACES DO REDUCE.  R62 banks
+   [NAME]   NO BOOSTS as a theorem.  The faces: NO SIGNATURE (R193/R194's refused tensor form -- an
+   [MAND]   indefinite form needs the boost sector), NO LIGHT CONE (R52's cones are ULTRAMETRIC BALLS,
+            nested-or-disjoint, which is what a cone becomes without boosts), ABSOLUTE SIMULTANEITY
+            (R231a's global layer, = R169's frame-absolute), PREFERRED FOLIATION (the layer index).
+            EACH NEEDS THE BOOST SECTOR AND EACH IS ABSENT BECAUSE IT IS ABSENT -- ONE ABSENCE, FOUR
+            FACES.  A stitch naming the single root, not a new result.  NOTE the correction carried:
+            "proper time = remaining budget" is NOT one of the faces, having been REFUSED at R233c
+            (R205 makes v - k unreadable), so the brief's fourth cite is dropped
+   ITEM d   THE VACUITY PATTERN BANKS AS A METHOD ROW -- WITH TWO INSTANCES, NOT THREE.  THE ROW: a tool
+   [NAME]   that computes what the crystal already exhibits IN CLOSED FORM is VACUOUS on the crystal.
+   [MAND]   INSTANCE 1, ORNSTEIN (R211): TYPES -- "the doubling map's conjugacy IS the binary expansion,
+            so THE THEOREM INPUTS THE CONJUGACY AND OUTPUTS IT".  INSTANCE 2, THE ABELIAN HSP (R235):
+            TYPES -- the subgroup lattice is a chain with every member mu_{2^j} = <2^{v-j}> by formula,
+            so the tool would input the tower and output the tower.  INSTANCE 3, THE HOLOGRAPHIC MATCH
+            (R228): DOES **NOT** TYPE, AND SAYING SO IS THE ITEM.  R228's finding is that v = 408 was
+            SET FROM S_dS -- a CALIBRATION, a round trip through the model's own INPUT.  No external
+            theorem is involved and nothing is "exhibited in closed form"; a PARAMETER returned the
+            datum it was fitted to.  IT BELONGS TO R232's PROVENANCE AXIS, not here
+   ITEM d2  AND IT IS NOT "THE CRYSTAL IS EXPLICIT" RESTATED, BECAUSE THE CONTENT IS THE IMPLICATION'S
+   [MAND]   DIRECTION.  "The crystal is explicit" is a property of the OBJECT; the row is a CONDITIONAL
+            ABOUT TOOLS -- IF a theorem's HYPOTHESIS is a structure the crystal exhibits in closed form,
+            THEN its CONCLUSION is already available and the theorem supplies nothing.  THAT IS A
+            USABLE PREDICTOR: given a candidate import, look at what it takes as INPUT and predict
+            vacuity BEFORE importing.  SCOPE, STATED PRECISELY SO IT CAN BE TESTED PROSPECTIVELY (R238's
+            brief pre-registers exactly such a test): it applies to CLASSIFICATION-TYPE results
+            (output = an invariant, a conjugacy, a subgroup, a normal form); it does NOT apply to
+            theorems outputting a BOUND or INEQUALITY on a quantity the crystal does not already know;
+            it predicts VACUITY (no new content), NOT falsity; AND ITS REFUTATION CONDITION IS NAMED --
+            an external classification theorem whose input the crystal exhibits in closed form which
+            NEVERTHELESS yields a constraint the corpus did not already have
+   ITEM e   THE SYNTHESIS SENTENCE, WHICH IS THE ROUND'S ONE CONSOLIDATION WORTH KEEPING.  Combining (d)
+   [NAME]   with the refutation lane (R124's inversion; R234's Grover; R235's engine (B)): THE CRYSTAL
+   [MAND]   IS IMMUNE TO CLASSIFICATION TOOLS BECAUSE ITS CLASSIFICATION IS EXPLICIT, AND EVERY
+            COUNT-SHORTCUT IS A REFUTATION LANE BECAUSE SUCCESS WOULD DECIDE harith IN THE DISPROVE
+            DIRECTION -- SO THE TWO FAMILIES OF POWERFUL METHOD BOTH FAIL ON THE CRYSTAL FOR STRUCTURAL,
+            BANKED REASONS.  THAT IS THE PRIZE'S DIFFICULTY STATED AS A THEOREM ABOUT METHODS RATHER
+            THAN ABOUT THE OBJECT.  COUNTING LAW: this supplies NO constraint, bound or computation on
+            harith -- it is a statement about what CANNOT help, ZERO BITS, and no round may read it as
+            progress
+   FENCE   VERBATIM.  THE FLAGSHIP IS REFUSED: "chaos = universal hashing" is an ANALOGY, not an
+   [MAND]  identity -- the collision bound averages over the GAUGE and the equipartition identity over
+           the OBJECT (different probability spaces), and the shift keeps HIGH bits where the fold
+           x -> 2x keeps LOW ones (different places, R174).  ONE TERM OF FOUR SURVIVES (the odd
+           multiplier is a unit, hence gauge, R227/R221/R177) and a one-of-four naming may NOT be cited
+           as a link between R174, the invention round and R221.  THE PAIR-SPACE TERM IS COUNTING-LAW
+           GOVERNED REGARDLESS: LENS on family B, ZERO BITS, NO ROUTE.  GAUGE-IS-ONE-OBJECT IS BANKED
+           ONLY AS "THE UNIT GROUP IS THE COMMON ACTOR", never as "one phenomenon" -- R233 measured the
+           per-part invariants differ.  ANTI-RELATIVITY IS A STITCH TO R62 AS THE SINGLE ROOT, and the
+           brief's "proper time = remaining budget" face is DROPPED (refused at R233c).  THE VACUITY ROW
+           HAS TWO INSTANCES, NOT THREE -- R228 is a PROVENANCE instance (R232's axis 3) and may not be
+           counted here; the row is a CONDITIONAL ABOUT TOOLS with its scope and refutation condition
+           stated, and R238's pre-registered test is prospective against THIS statement.  A0 untouched.
+           THE COUNTING LAW: connections, two stitches, a refused identity and a method row supply no
+           constraint, bound or computation on harith -- every phrasing is a LENS on family B (the
+           263/0 counting-law snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The flagship connection **fails the exact check the brief made
+load-bearing**: the universal-hash collision bound and the whiteness/equipartition identity are not the
+same statement, because the first averages over the **gauge** (the multiplier `a`, with the inputs fixed —
+measured 0.125/0.125/0.000/0.125 against the bound 0.25) and the second over the **object** (uniform
+`t`-subsets, with the row fixed — re-verified exactly as `t(n−t)/(n−1)` at three cells), so the same word
+*"uniform"* names two different probability spaces; and the map term fails independently, since R52's fold
+is `x ↦ 2x` (appending a low zero bit, nilpotent, 2-adic) while multiply-shift **keeps the high bits**,
+which is precisely why it mixes — the identification **crosses places at its first term**, refuted by the
+brief's own §1f two-places observation. Exactly **one of four terms survives** — the odd multiplier really
+is a unit and therefore gauge — and a one-of-four naming is an analogy, not the identity that would have
+linked R174, the invention round and R221. The remaining consolidations bank at their honest sizes: gauge
+is **one common actor, not one phenomenon** (R233 measured the per-part invariants differ), anti-relativity
+is a **stitch to R62 as the single root** with the brief's *proper-time* face dropped as already refused,
+and the **vacuity pattern banks as a method row with two instances rather than three** — R228 is a
+*provenance* instance belonging to R232's axis, and stating that is what keeps the row a testable
+conditional about tools rather than an elastic restatement of "the crystal is explicit."
+
+---
