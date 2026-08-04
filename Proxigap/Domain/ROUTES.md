@@ -46891,3 +46891,247 @@ invariant).
    as progress toward harith has read a statement about READS as a statement
    about the OBJECT.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
 ```
+
+## R244 (the #139 threshold slice, adjudicated; builder commit 4ae01e9) — **the data is sound and consumable — all four validation cells reproduce against the banked JSON and the bucket-0 closed form `C(B,t/2)·C(B−t/2,t/2)` is re-derived independently at all four banked n — but the SHARPENING-WITH-n CLAIM IS NOT ESTABLISHED, for three independent reasons any one of which suffices: (i) `t/n` is NOT matched (0.03125 → 0.015625), which is R103.4's confound appearing a THIRD time on this same ticket against a fence the corpus banked twice; (ii) the "first zero" is ONE PRIME in a sequence whose neighbours run 35 → 3 → 10 orbits, so it is not resolved against a fluctuation of an order of magnitude; (iii) at matched `t = 4` the bracket's location in `log₂E` runs 10.90 → 14.31 → 13.73 — RISES THEN FALLS, so it is NOT n-stable and the three cells under-determine sharpening rather than showing it.** What the slice DOES deliver is a **FIFTH CELL CONFIRMING CONDENSATION** at `n = 256` — count exactly 0 while the annealed prediction is still ~1.1e4 — which is a **confirmation at a larger n, not a trend, exactly as the banked row predicted a t-fixed sweep would be.** And the round's own new fact, which the slice did not notice: **the counts are QUANTIZED — divisible by at least n, with a per-cell quantum measured — and where the quantum EXCEEDS E the crash to zero is FORCED BY ARITHMETIC rather than evidence, which lands on the banked n=16 cell (`Q/E = 1.62`) and on n=256's two lowest-E points (1.07, 2.36). The condensation headline is not overturned; its weakest cells are.** BIT-GAIN **0**, checked and not inherited: the only route to a nonzero figure is a RATE, and the rate is closed by the same `t/n` confound (2026-08-04)
+
+*Adjudicates the builder's `experiments/threshold_slice_139.py` / `_out.txt`. Checking in `experiments/r244_threshold_slice_adjudication.py`, transcript `..._out.txt`. **No census was re-run; every number below is either the builder's, checked against the banked record, or derived from both.***
+
+### R244.0 VALIDATING THE VALIDATION — is the data consumable at all?
+
+```text
+   ITEM v1  THE FOUR VALIDATION CELLS REPRODUCE AGAINST THE BANKED JSON, checked
+   [OK]     here independently rather than taken from the builder's own PASS line:
+              n=16  t=8 p=577          N=32     n_block=70        MATCH
+              n=64  t=4 p=162648769    N=10240  n_block=215760    MATCH
+              n=128 t=4 p=4918895489   N=17920  n_block=3812256   MATCH
+            (the fourth is the same n=64 cell on the second engine)
+
+   ITEM v2  THE BUCKET-0 CLOSED FORM IS RE-DERIVED, NOT ACCEPTED.  At q=1, D=2
+   [OK]     block configs are the (t/2)-subsets of the B = n/2 cosets and two are
+   [EXACT]  disjoint iff their coset sets are, so the ordered disjoint block-block
+            pair count is C(B,t/2)*C(B-t/2,t/2):
+              n=16  t=8  B=8   ->      70   measured      70   MATCH
+              n=32  t=8  B=16  ->  900900   measured  900900   MATCH
+              n=64  t=4  B=32  ->  215760   measured  215760   MATCH
+              n=128 t=4  B=64  -> 3812256   measured 3812256   MATCH
+            SO THE ENGINE SWAP AND THE CLOSED FORM ARE BOTH SOUND AND THE NEW
+            CELLS MAY BE CONSUMED.  Note in passing what the table shows about
+            the CELLS THEMSELVES: t = 8, 8, 4, 4 -- these four n are NOT a
+            matched family, which is section .3's subject
+
+   ITEM v3  ⚠ R112's STANDING RECOMMENDATION IS STILL NOT ACTIONED, SECOND ROUND.
+   [FLAG]   Banked verbatim: "crystal_term sums over all divisors E > q with E | n
+            and E | t, so at n = 2^v an E-block configuration is counted once per
+            admissible E (crystal_term = 78 against the run's own
+            n_block_measured = 70) ... Recommendation on record: use
+            n_block_measured, which the run already computes exactly."  THE NEW
+            SCRIPT STILL USES crystal_term IN E.
+            MAGNITUDE, so the flag is proportionate rather than alarming --
+            at t=4 the overcount is the E=4 family alone:
+              n=64   overcount 240   relative 7.8e-10
+              n=128  overcount 992   relative 9.9e-12
+              n=256  overcount 4032  relative 1.4e-13
+            IT CHANGES NO REPORTED DIGIT, and its direction is unchanged
+            (E made too SMALL, so the gap is reported SMALLER than truth --
+            conservative for the headline).  THE FLAG IS HYGIENE: a
+            recommendation that survives two rounds unactioned stops being a
+            recommendation and becomes a silent divergence between the banked
+            estimator and the running one
+
+   ITEM v4  ⚠ AN INTERNAL DISCREPANCY IN THE PRIOR ARTIFACT, flagged so it is not
+   [FLAG]   inherited: results_r139_feasibility_slice.json's crash_windows block
+            gives n=16 as log2E 7.04 -> 5.73, while ITS OWN headline four_n_table
+            AND THE BANKED LEDGER ROW both say n=16 crashes 4.47 -> 3.30.  Two
+            different numbers for one cell.  Nothing in this round's verdict uses
+            either; a future round citing an n=16 bracket must resolve which is
+            stale before quoting it
+```
+
+### R244.1 (a) TYPING THE SHARPENING CLAIM — which comparison, and is the bracket n-stable?
+
+```text
+   ITEM a1  FIXED log2E IS THE HONEST COMPARISON, AND THE REASON IS NOT A
+   [ADJ]    PREFERENCE.  The question #139 asks is whether the TRUE count tracks
+            its FIRST-MOMENT prediction as p rises.  Holding the first-moment
+            prediction fixed is therefore exactly the controlled comparison;
+            holding p fixed would compare two different points of the same curve
+            and would be the wrong control.  SO THE BUILDER'S CHOICE OF AXIS IS
+            CORRECT and the coordinator's first sub-question resolves in its
+            favour
+
+   ITEM a2  BUT THE BRACKET'S LOCATION IN log2E IS **NOT** n-STABLE, and this is
+   [MEAS]   measured at MATCHED t = 4, so it is not the t/n confound talking:
+              n=64   last nonzero log2E = 10.90
+              n=128  last nonzero log2E = 14.31
+              n=256  last nonzero log2E = 13.73     [NEW]
+            RISES BY 3.4, THEN FALLS BY 0.6.  NON-MONOTONE.  And if the collapse
+            SHARPENED with n the crash would come EARLIER -- at HIGHER log2E --
+            monotonically, which it does not.  THE THREE MATCHED-t CELLS
+            UNDER-DETERMINE SHARPENING; they do not show it and they do not
+            refute it
+
+   ITEM a3  THE PRIOR ARTIFACT ALREADY SAID THIS AT n <= 128, verbatim: "The
+   [CITE]   crash threshold (in log2(E) terms) does NOT show a clean monotone
+            trend across n=16,32,64,128 at this resolution ... breaking any naive
+            'crash threshold shrinks with n' story ... a real open question about
+            how (or whether) the crash threshold scales, not resolved by reaching
+            n=128."  ADDING n=256 LEAVES THAT SENTENCE TRUE WITH ONE MORE POINT
+            IN IT.  The extension did not move the open question
+```
+
+### R244.2 THE WIGGLE, AND A FACT THE SLICE DID NOT NOTICE
+
+```text
+   ITEM w1  THE QUESTION AS POSED IS NOT DECIDABLE BY THESE DATA, and the reason
+   [ADJ]    is structural rather than a shortfall of effort.  "Arithmetic
+            structure" and "small-number noise" are not competing hypotheses
+            here: the count IS an exact arithmetic function of p AND it IS a
+            single-digit-to-low-double-digit integer.  Both descriptions are true
+            of the same object.  What would separate a trend from the spread
+            across fields is REPLICATES AT FIXED log2E, and the slice has
+            EXACTLY ONE PRIME PER POINT
+
+   ITEM w2  AND THE CORPUS HAS ALREADY RULED ON THE INTERPRETATION, so this round
+   [CITE]   cites rather than re-mints.  Banked verbatim: "R112 adjudicated the
+            tempting reading of that noise and KILLED it as a pun: varying p does
+            not break translation invariance, so R105's no-symbol mechanism does
+            not apply and this is ORDINARY INSTANCE-TO-INSTANCE ARITHMETIC
+            FLUCTUATION ACROSS FIELDS, NOT a third transition type."  THE NEW
+            DATA IS A FOURTH INSTANCE OF AN ALREADY-ADJUDICATED PHENOMENON
+
+   ITEM w3  WHAT IS GENUINELY NEW IS THE QUANTIZATION, WHICH R112 DID NOT STATE
+   [MEAS]   AND THE SLICE DID NOT NOTICE.  Measured per cell as the gcd of all
+   [EXACT]  nonzero counts, over the PRIOR banked data as well as the new run:
+              n=16  t=8   quantum     16   ( = n,  NOT 2n)
+              n=32  t=8   quantum     64   ( = 2n)
+              n=64  t=4   quantum    128   ( = 2n)
+              n=128 t=4   quantum    256   ( = 2n)
+              n=256 t=4   quantum    512   ( = 2n)
+            A SELF-CORRECTION RECORDED AS SUCH: I first asserted the quantum was
+            2n from the new run alone, and the BANKED n=16 CELL REFUTED IT --
+            it contains N = 688 = 16 x 43, divisible by n and not by 2n.  The
+            correct statement is "divisible by at least n, quantum measured per
+            cell", and it was the old data that caught the new generalisation
+
+   ITEM w4  THE CONSEQUENCE, AND IT QUALIFIES THE BANKED HEADLINE.  If the
+   [MEAS]   quantum Q exceeds E then the only attainable ratios are 0 and >= Q/E
+   [EXACT]  > 1: THERE IS NO "SMALL BUT NONZERO" OPTION, and a crash to exactly
+            zero is FORCED BY ARITHMETIC rather than being evidence of
+            condensation.  Checked at every crash point, banked and new:
+              n=16  t=4  first zero   E =    9.9   Q =  16   Q/E = 1.62  FORCED
+              n=32  t=8  first zero   E = 4203.7   Q =  64   Q/E = 0.015 fine
+              n=64  t=4  first zero   E =  865.9   Q = 128   Q/E = 0.148 fine
+              n=128 t=4  first zero   E = 9248.1   Q = 256   Q/E = 0.028 fine
+              n=256 t=4  first zero   E =11190.5   Q = 512   Q/E = 0.046 fine
+              n=256 t=4  lowest E     E =  217.1   Q = 512   Q/E = 2.36  FORCED
+              n=256 t=4  2nd lowest   E =  477.7   Q = 512   Q/E = 1.07  FORCED
+            SO THE BANKED n=16 CRASH ("crash to zero at E = 9.86") SITS AT A
+            POINT WHERE ONE ORBIT ALREADY EXCEEDS E BY 1.6x, and the two lowest-E
+            points of the new n=256 sweep are in the same condition.  THE
+            CONDENSATION HEADLINE IS NOT OVERTURNED -- its strong cells (n=32,
+            64, 128, and n=256's OWN first zero, where hundreds of nonzero values
+            were available and none occurred) are untouched.  ITS WEAKEST CELLS
+            ARE, and they should stop being quoted as if they were the same kind
+            of evidence as the strong ones
+```
+
+### R244.3 (b) PRICING IT AGAINST THE BANKED CONDENSATION ROWS
+
+```text
+   ITEM b1  IT IS A CONFIRMATION AT A LARGER n, AND NOT A NEW FACT AND NOT A
+   [ADJ]    TREND.  The five zeros at n=256 below log2E = 13.45 are a FIFTH CELL
+            showing the true count exactly 0 while the annealed prediction is
+            still ~1.1e4.  That IS the measurement R85/R86 registered #139 to
+            make, now made one n higher, and it is worth having
+
+   ITEM b2  THE t/n CONFOUND RECURS, FOR THE THIRD TIME ON THIS TICKET.  Banked
+   [FLAG]   verbatim: "THE THREE-POINT n-TREND IS CONFOUNDED.  The three cells
+            are UNMATCHED -- t/n = 0.5, 0.25, 0.0625 ... This is R103.4's
+            confound appearing a second time.  A trend needs MATCHED t/n and q."
+            THE NEW COMPARISON IS n = 128 vs n = 256 AT t = 4 FIXED, so
+                t/n : 0.031250 -> 0.015625,  HALVED, NOT HELD FIXED.
+            HOLDING t FIXED IS PRECISELY WHAT MAKES t/n MOVE, and the banked
+            requirement is the opposite.  The matched partner for (128, t=4) is
+            (256, t=8), which this slice did not run
+
+   ITEM b3  AND THE BANKED ROW ALREADY NAMED THIS SLICE'S SHAPE AS THE WRONG
+   [CITE]   CONTINUATION, verbatim: "the decisive continuation is the RATE, not
+            more primes -- harith = I(0) > 0 is a statement about how
+            log(count/E) scales, so it needs n swept with t/n AND q held fixed."
+            THE SLICE DELIVERED MORE PRIMES AT ONE MORE n.  That is not a
+            criticism of the builder, who executed a bounded brief exactly and
+            returned validated data; it is a statement about what the brief
+            asked for, and it is the input the NEXT brief needs
+```
+
+### R244.4 (c) THE COUNTING LAW AT FULL STRENGTH
+
+```text
+   THIS IS NOT A LENS.  N_sporadic against E[N_sporadic] IS the prize quantity's
+   own census -- not a renaming, not a new phrasing of family B.  So the counting
+   law is applied at full strength here and NOT waved through.
+
+   WHAT THE MEASUREMENT CONSTRAINS: exactly this -- at the sixteen (n,t,q,p)
+   cells reported, the true count takes the stated exact values.  Those are
+   facts, they are validated, and they are not in dispute.
+
+   WHAT IT DOES NOT CONSTRAIN: harith is I(0) > 0, a statement about HOW
+   log(count/E) SCALES.  A crash at finite n is consistent with I(0) > 0 AND
+   with I(0) = 0 plus a finite-n artefact.  THE ROUTE FROM THESE NUMBERS TO A
+   RATE IS BLOCKED BY THE SAME CONFOUND THAT BLOCKS THE TREND -- a rate needs n
+   swept at matched t/n, and this slice does not supply one.  SO THE DEFECT
+   FOUND IN .3 IS ALSO THE REASON BIT-GAIN CANNOT MOVE, and that is the check
+   rather than the assertion.
+
+   THE ASYMMETRY THAT MAKES IT ZERO RATHER THAN SMALL-POSITIVE: R85 banked that
+   a CONCENTRATION result would DISPROVE harith.  Each cell is therefore a
+   FALSIFICATION TEST THAT COULD HAVE FIRED AND DID NOT.  A failed falsification
+   removes a way the conjecture could have died; it supplies no constraint, no
+   bound and no computation on the fibre-vs-block gap itself.  THE GATE IS ABOUT
+   BITS PASSED TO THE GAP, AND A SURVIVED TEST PASSES NONE.
+
+   BIT-GAIN 0.0000.  The coordinator's expectation is confirmed, and it was
+   CHECKED and not inherited -- the check being that the only route to a nonzero
+   figure is closed by .3's confound.  RENDERING MAP: not invoked; this round
+   places nothing outside the model.
+```
+
+### R244.5 (d) REGISTERED FOLLOW-UP, WITH COSTS
+
+```text
+   FU-1  THE MATCHED-t/n PARTNER IS NOT AFFORDABLE BY THIS ENGINE, AND SAYING SO
+   [REG] IS THE USEFUL PART.  The numpy engine's per-cell cost is the leaf count
+         C(n,t), one int64 each, so from the builder's measured 56s / 1.5GB at
+         (256, t=4):
+             (256, t=6)   3.7e11 leaves    x2108      ~33 h    ~3.2 TB RSS
+             (256, t=8)   4.1e14 leaves    x2343712   ~4 yr    ~3.5 PB RSS
+         (256, t=8) is the matched partner for (128, t=4) and it is 2.3 MILLION
+         times the cell just run.  THE SORTED-ARRAY TRICK DOES NOT HELP: the cost
+         IS the leaf count.  SO THE DECISIVE CONTINUATION IS NOT A BIGGER SLICE
+         OF THE SAME KIND
+
+   FU-2  THE MATCHED LADDER THAT IS AFFORDABLE RUNS **DOWNWARD** IN n:
+   [REG]     (32, t=2) & (64, t=4)   t/n = 0.0625 both;  C = 496 and 635,376
+             (64, t=2) & (128, t=4)  t/n = 0.03125 both; C = 2,016 and 10,668,000
+         BOTH ARE CHEAP.  A TWO-POINT MATCHED-t/n RATE AT SMALL n IS WORTH MORE
+         THAN A FIFTH UNMATCHED CONFIRMATION AT LARGE n, because it is the only
+         one of the two that the banked fence PERMITS to be read as a trend.
+         CAVEAT REGISTERED WITH IT AND TO BE CHECKED **BEFORE** THE RUN: t = 2
+         may be degenerate as a pair census, and if it is, the ladder needs
+         (64,t=4) & (128,t=8), where C(128,8) = 1.4e12 is again out of reach.
+         SO THIS FOLLOW-UP IS CHEAP BUT NOT CERTAIN, and the pre-check is part
+         of it rather than an afterthought
+
+   FU-3  THE HIGHEST VALUE PER SECOND ON THIS LIST: REPLICATES AT FIXED log2E.
+   [REG] .2 showed one prime per point against a 12x swing between neighbours.
+         Three to five primes at the SAME log2E, at n=128 where a cell costs
+         ~3s, costs MINUTES and converts "first zero at 13.45" from a single
+         draw into a distribution.  IT ALSO DIRECTLY ANSWERS .2's undecidable
+         question, which no amount of extra n will
+
+   FU-4  q > 1 IS UNTOUCHED: every cell in the entire #139 record is q = 1, D = 2.
+   [OPEN] The banked fence requires q HELD FIXED for a trend, which it is -- but
+         nothing anywhere says whether the crash is a q = 1 phenomenon.
+         REGISTERED AS OPEN AND NOT AS A RECOMMENDATION, because this round did
+         not estimate the q > 1 cost and will not guess it
+```
