@@ -38334,3 +38334,175 @@ placement and not an explanation), the genus ladder of provable critical magnitu
 **layerless crystals** whose scalar fields carry a crystal inside them.
 
 ---
+
+## R177 — CORRECTION BLOCK (appended by R184, 2026-08-04; the original entry stands unaltered) — the window-cut zero is **FORCED by R159's valuation**, so its mechanism is tighter than R177 stated and its status is a **corollary**, not an anomaly
+
+*Append-only. R177's entry and its measurement stand exactly as written — the numbers are right and the
+honest "measured, not proved" limit was correctly attached. This block corrects the MECHANISM and the
+STATUS, and it does so in the direction that makes the result smaller. Verification:
+`experiments/r184_exactly_the_cut.py` section A.*
+
+```text
+   AS WRITTEN  R177(c) attributed the zero to R103's trivial decomposition group -- "the measured zero
+               is that non-propagation in its sharpest form" -- and stated the strict zero as MEASURED,
+               NOT PROVED, with a matched null of ~7% as the comparison.
+   TIGHTER     THERE IS A ONE-LINE ALGEBRAIC FORCING AND R177 MISSED IT.  N_0 is the norm of G(zeta_n)
+               from Q(zeta_n) to Q, i.e. the product over the Galois group, which at n = 2^v IS the odd
+               residues: N_0 = prod_{r odd} G(zeta^r).  Since p = 1 mod n splits completely, every prime
+               above p has residue degree 1, so v_p(N_0) = sum_{r odd} v_p(G(zeta^r)), and a row's
+               valuation is >= 1 exactly when that row vanishes mod p.  ROW 1 IS AN ODD ROW INSIDE THE
+               WINDOW, so it vanishes for every colliding pair by the collision condition and
+               contributes at least 1.  R159 BANKED v_p(N_0) = 1 EXACTLY.  THEREFORE EVERY OTHER ODD ROW
+               CONTRIBUTES 0 -- IT CANNOT VANISH.  R159 ==> R177(c).
+   VERIFIED    The identity and both endpoints are re-computed here from the EXACT INTEGER NORM (the
+               determinant of multiplication-by-G on Z[x]/(x^{n/2}+1), integer arithmetic, no floats),
+               independently of R159's own pipeline: v_p(N_0) = 1 at 4520/4520 and 11504/11504 sporadic
+               pairs, #vanishing odd rows = 1 at every one of them, and BLOCK PAIRS HAVE N_0 = 0 EXACTLY
+               (168/168 and 423/423) -- so the {finite, infinity} gap is exact rather than statistical.
+   NET         THE MEASUREMENT IS UNCHANGED AND THE STATUS IS DEMOTED.  R177(c) is a COROLLARY of R159
+               in a second coordinate system, not an independent zero and not an unexplained rigidity.
+               ITS ~7% NULL COMPARISON IS VOID: the null is UNCONDITIONED (and is merely the 1/p
+               heuristic -- 7 outside odd rows at p = 97 gives 7/97 = 0.0722 against measured 0.0699 and
+               0.0783), while the observed set is conditioned on v_p(N_0) = 1, under which the
+               out-of-window vanishing probability is ZERO BY ALGEBRA.  Comparing a conditioned zero to
+               an unconditioned 7% measures nothing.
+   SURVIVES    WHAT R177(c) ADDS THAT R159 DOES NOT, AND IT IS REAL: the implication runs ONE WAY.  Zero
+               surplus vanishing alone gives only v_p(N_0) = v_p(row 1) >= 1 with no upper bound.  So
+               the two measurements TOGETHER say strictly more than either: v_p(G(zeta^1)) = 1 EXACTLY,
+               THE IN-WINDOW ODD ROW'S VANISHING IS FIRST-ORDER WITH NO p^2 TOUCH.  That is the content
+               to carry forward, and it is a statement about ONE ROW.
+   CITE        Any future use of "exactly the cut" must carry: it is forced by R159 given the valuation
+               identity; the null comparison is void; and the non-bookkeeping content is FIRST-ORDERNESS.
+```
+
+---
+
+## R184 (exactly-the-cut: the walls, the lever, equidistribution) — **the brief's central object dissolves under its own section 1**: the valuation identity is verified by exact integer arithmetic, and it shows `R159 ⟹ R177(c)` — the `0/16,024` is a **corollary**, not "char-0-strength rigidity with no visible mechanism", and the conditional-null duty is discharged **algebraically** rather than statistically (the `~7%` null is exactly the `1/p` heuristic, `7/97 = 0.0722`). What survives is smaller and real: **the in-window odd row's vanishing is FIRST-ORDER**, which neither round stated alone and which is a statement about **one row**. Block pairs have `N_0 = 0` **exactly** (591/591), so the `{finite, ∞}` gap is exact. Wall 3's reading **strengthens** (locus-constancy is now provable), Wall 1's **weakens** (not independent evidence), Wall 2's non-conflation holds; and the primes analogy is **closed, not registered** (2026-08-04)
+
+*Adjudicates `notes/exactly_the_cut_walls_lever.md` ("For R184" is the spec). PRIZE TRACK. Verification in
+`experiments/r184_exactly_the_cut.py`, transcript in `experiments/r184_exactly_the_cut_out.txt`; **10
+cites checked mechanically, ALL PRESENT**. The companion builder batch (`experiments/pcut_and_values.*`)
+had **NOT landed** at write time — verified by a recursive check returning NONE — so **P-CUT is
+REGISTERED, not adjudicated**. **Fences verbatim: the walls are cited by name; no route claims; the
+counting-law gate is explicit and NOTHING PASSES IT; nothing feeds BIT-GAIN.***
+
+### R184.0 Verdicts
+
+```text
+   ITEM a  THE IDENTITY IS VERIFIED BY EXACT INTEGER ARITHMETIC, NOT ASSUMED -- precondition-test-first
+   [EXACT]  as the brief required.  N_0 = prod_{r odd} G(zeta^r) is the norm from Q(zeta_n) to Q,
+   [MEAS]   because at n = 2^v the Galois group IS the odd residues; p = 1 mod n splits completely so
+            every prime above p has residue degree 1, giving v_p(N_0) = sum_{r odd} v_p(G(zeta^r)) with
+            a row's valuation >= 1 exactly when that row vanishes mod p.  COMPUTED as the determinant
+            of multiplication-by-G on Z[x]/(x^{n/2}+1): v_p(N_0) = 1 at 4520/4520 and 11504/11504
+            sporadic pairs -- R159 CONFIRMED INDEPENDENTLY OF ITS OWN PIPELINE -- with #vanishing odd
+            rows = 1 at every pair, and BLOCK PAIRS AT N_0 = 0 EXACTLY (168/168, 423/423)
+   ITEM a2 AND THE VERIFICATION INVERTS THE BRIEF'S CENTRAL FRAMING, WHICH IS THE ROUND'S RESULT.  Row
+   [CORR]   1 is an odd row INSIDE the window, so it vanishes for every colliding pair by the collision
+   [KILL]   condition and contributes at least 1 to the sum.  GIVEN v_p(N_0) = 1 EXACTLY, EVERY OTHER
+            ODD ROW CONTRIBUTES 0 AND CANNOT VANISH.  SO R159 ==> R177(c), AND THE 0/16,024 IS A
+            COROLLARY.  The brief calls the same fact "the sporadics inherit char-0-strength rigidity
+            outside the window with no visible mechanism" and nominates it as "the round's central
+            object"; THE MECHANISM IS VISIBLE AND THE BRIEF'S OWN SECTION 1 SUPPLIES IT.  An R177
+            CORRECTION BLOCK IS APPENDED ABOVE
+   ITEM a3 THE CONDITIONAL-NULL DUTY IS THEREFORE DISCHARGED ALGEBRAICALLY AND THE ~7% COMPARISON IS
+   [NEG]    VOID.  The unconditioned null is merely the 1/p heuristic -- 7 outside odd rows at p = 97
+            gives 7/97 = 0.0722 against the measured 0.0699 and 0.0783, matching to two decimals, so
+            the null contains no structure.  But the OBSERVED set is conditioned on v_p(N_0) = 1, under
+            which the out-of-window vanishing probability is ZERO BY ALGEBRA.  COMPARING A CONDITIONED
+            ZERO TO AN UNCONDITIONED 7% MEASURES NOTHING.  In the brief's own words the outcome is the
+            SECOND BRANCH -- exactly-the-cut is bookkeeping -- and not "partly": ENTIRELY, given R159
+   ITEM b  WHAT SURVIVES IS SMALLER AND IS REAL, AND IT IS WHERE ANY LEVER WOULD HAVE TO LIVE.  The
+   [EXACT]  implication runs ONE WAY: zero surplus vanishing alone gives only v_p(N_0) = v_p(row 1) >= 1
+            with NO UPPER BOUND -- a single second-order touch at row 1 would give 2 with nothing else
+            vanishing anywhere.  SO THE TWO MEASUREMENTS TOGETHER SAY STRICTLY MORE THAN EITHER:
+            v_p(G(zeta^1)) = 1 EXACTLY, i.e. THE IN-WINDOW ODD ROW'S VANISHING IS FIRST-ORDER WITH NO
+            p^2 TOUCH, at every sporadic pair of both cells.  THAT IS THE INCREMENT NEITHER ROUND
+            STATED ALONE, IT IS NOW VERIFIED RATHER THAN ASSERTED, AND IT IS A STATEMENT ABOUT ONE ROW
+   ITEM c  THE WALLS, RE-DERIVED UNDER THE CORRECTED FRAMING -- ONE READING STRENGTHENS, ONE WEAKENS,
+   [SUM]    ONE HOLDS.  WALL 1 (R111, symmetry) WEAKENS: the brief reads no-surplus as evidence against
+   [CORR]   hidden extra invariance, but under item (a2) the no-surplus is FORCED by the valuation, so
+            it is not independent evidence about symmetry -- it is the valuation again.  What survives
+            is that the VALUATION is constant with zero spread and a symmetry evader would need varying
+            structure to hide in; that was already true from R159, and THIS ROUND ADDS NO NEW SUPPORT.
+            WALL 3 (R126, no-index) STRENGTHENS: the vanishing locus is constant across all sporadics
+            PROVABLY, not merely measured, and A CONSTANT DISCRIMINATES NOTHING -- so exactly-the-cut
+            PROVABLY cannot be the discriminating quantity R126 forbids, which is cleaner than the
+            measured version.  WALL 2 (R124, second moment) HOLDS AND ITS NON-CONFLATION IS OBSERVED:
+            exactly-the-cut is a LOCUS statement (where a given sporadic vanishes), not a COUNT
+            statement (how many sporadics there are), so it carries no concentration content and
+            R124's inversion -- "PROVING THE ROUTE WORKS WOULD DISPROVE HARITH" -- DOES NOT FIRE HERE
+   ITEM d  THE VALUATION GAP, RESTATED CORRECTLY, AND P-CUT REGISTERED.  For colliding pairs v_p(N_0)
+   [PREREG] lies in {q_odd, infinity} -- the number of ODD WINDOW ROWS, or infinity for blocks with
+            N_0 = 0 exactly.  Measured at q = 2 (q_odd = 1) at both cells with the block side EXACT.
+            BUT THE LOWER BRANCH IS NOT A COINCIDENCE ACROSS ROWS: by item (a2) "row 1 is first-order"
+            and "nothing else vanishes" ARE ONE CLAUSE.  P-CUT IS REGISTERED IN CORRECTED FORM, the
+            builder batch having NOT landed (recursive check: no file matches pcut_and_values*): at
+            q = 4 and q = 8 the window holds q/2 odd rows, so the prediction is v_p(N_0) = q/2 EXACTLY
+            with zero spread, equivalently EVERY odd window row vanishes to FIRST ORDER and no odd row
+            outside vanishes at all.  A MISS BELOW = the window rows are not independent conditions on
+            sporadics; A MISS ABOVE = surplus or higher-order vanishing exists.  EITHER IS MAJOR NEWS.
+            THE CORRECTED READING MAKES P-CUT A TEST OF FIRST-ORDERNESS, which is the only
+            non-bookkeeping content at q = 2 as well
+   ITEM d2 THE INCREMENT LEMMA AS A PROOF TARGET, TYPED AND GATED.  SOUGHT: for a colliding difference,
+   [MAND]   one surplus odd-row vanishing -- or one second-order touch -- forces blockhood.  IT IS
+            VALUE-TYPE (a locus statement), SO R124's INVERSION DOES NOT APPLY.  It is SMALLER than the
+            13-row lemma: one row's increment rather than thirteen rows' forcing.  BUT ITS PROVENANCE
+            CLAIM IS LOWERED BY ITEM (a2): the measurement it is born from is R159's valuation null,
+            NOT a second independent zero, so "the first candidate born from a measured zero rather
+            than a rephrasing" must be stated as "born from R159's null, re-expressed".  HONEST
+            DIFFICULTY, NAMED: the lemma quantifies over all {-1,0,1} vectors of bounded support, and
+            sparse vanishing sums over mu_n mod p are exactly the 1996-pedigree regime the wall lives
+            in.  EXPECTED FIRST OUTCOME: a clean statement, exhaustive small-cell verification, and a
+            NAMED OBSTRUCTION -- not a proof.  COUNTING-LAW GATE, EXPLICIT: NOTHING HERE PASSES IT
+   ITEM e  THE EQUIDISTRIBUTION PROGRAM: PRIOR ART REPORTED FIRST, AS INSTRUCTED, AND IT IS FURTHER
+   [SUM]    ALONG THAN THE BRIEF SUGGESTS.  Five scripts exist (sporadic_variety_generalw, _irred,
+            _m5_m6, _measure, _verify).  V.MELLIN banks that T_j(xi) IS THE MELLIN TRANSFORM of the
+            Artin-Schreier sheaf on G_m -- exactly Katz's object in Convolution and Equidistribution,
+            which PROVES Sato-Tate results in that setting -- so the monodromy lane already has its
+            literature identified; V.K34.PASS banks the checkpoint PASSING at k = 3 and 4; and
+            NEG.V.TERMWISE banks that deploying (V) TERMWISE FAILS AT EVERY k.  THE LANE IS OPEN,
+            PARTLY MEASURED, AND CARRIES ONE BANKED NEGATIVE ON THE OBVIOUS DEPLOYMENT
+   ITEM e2 THE FOUR TARGETS, TYPED BEFORE ANY WORK IS PROPOSED.  (a) VS PERFECT RANDOMNESS: VALUE-TYPE,
+   [MAND]   SAFE, testable now -- but item (a2) CHANGES THE QUESTION, since the out-of-window values are
+   [NEG]    now KNOWN nonzero by algebra, so what remains is their DISTRIBUTION among nonzero residues,
+            with R177's SPREAD verdict as the character-basis sibling already pointing at generic.
+            (b) VS THE PRIMES: PRICED AND CLOSED HERE, NOT REGISTERED.  The Cramer-style move -- model
+            sporadics as independent events with a density -- IS R13's BANKED ANNEALED FRAME, and R85
+            banked that harith IS CONDENSATION, so a random model of a condensed quantity is the frame
+            R85 already showed to be wrong.  ZERO NEW BITS.  (c) VS THE NON-SPORADIC DISTRIBUTION:
+            DEGENERATE, by R177's block-degeneracy theorem -- block pairs are identically zero on the
+            odd sector, so there is no comparison distribution and the control is a pipeline check.
+            (d) COUNTS ACROSS p via Lang-Weil / monodromy: COUNT-TYPE, AND THE INVERSION FENCE FIRES --
+            a concentration statement about sporadic counts is exactly the shape R124 says would
+            DISPROVE harith if proved, and any work here must carry that polarity explicitly.  "The
+            whole class" -- a variety whose F_p points are the sporadics -- is the sporadic_variety_*
+            material, whose status is: irreducibility machinery written, measured at small w, NOT a
+            general theorem
+   FENCE   VERBATIM.  THE WALLS ARE CITED BY NAME AND ALL THREE STAND: R111 (symmetry), R124 (second
+   [MAND]   moment, with its inversion polarity), R126 (no-index).  NO ROUTE CLAIMS.  THE COUNTING-LAW
+            GATE IS EXPLICIT AND NOTHING PASSES IT: the identity, the corollary re-typing, the
+            first-order increment, the valuation gap and the increment lemma are LENSES ON FAMILY B.
+            EXACTLY-THE-CUT MAY NEVER AGAIN BE CITED AS AN INDEPENDENT ANOMALY, and its ~7% null
+            comparison may never be quoted.  THE INCREMENT LEMMA IS A TARGET, NOT A RESULT, AND ITS
+            PROVENANCE IS R159's NULL RE-EXPRESSED.  P-CUT IS REGISTERED AND UNADJUDICATED.  THE
+            PRIMES ANALOGY IS CLOSED.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's own section 1 supplies an identity — `N_0` is the norm,
+so `v_p(N_0) = Σ_{r odd} v_p(G(ζ^r))` — and verifying it by exact integer arithmetic (the determinant of
+multiplication-by-`G` on `ℤ[x]/(x^{n/2}+1)`) **dissolves the brief's central object**: row 1 is an odd
+window row and vanishes by the collision condition, so `v_p(N_0) = 1` forces every other odd row to be
+non-vanishing, and **R177(c)'s `0/16,024` is a corollary of R159, not char-0-strength rigidity with no
+visible mechanism**. The conditional-null duty is thereby discharged **algebraically** — and the `~7%`
+null turns out to be nothing but the `1/p` heuristic (`7/97 = 0.0722` against measured `0.0699`/`0.0783`),
+so comparing a conditioned zero to an unconditioned `7%` measures nothing. What survives is smaller,
+verified, and is where any lever must live: the implication runs one way, so the two measurements
+**together** give `v_p(G(ζ¹)) = 1` exactly — **the in-window row's vanishing is first-order** — while the
+block side sits at `N_0 = 0` **exactly** (591/591), making the `{finite, ∞}` gap algebraic rather than
+statistical; and among the walls, R126's reading **strengthens** (locus-constancy is now provable, so
+exactly-the-cut provably cannot be the forbidden index), R111's **weakens** to no new support, and
+R124's non-conflation holds because this is a locus statement and not a count.
+
+---

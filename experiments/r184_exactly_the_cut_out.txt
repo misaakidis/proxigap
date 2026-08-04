@@ -1,0 +1,220 @@
+==============================================================================
+A. THE IDENTITY -- VERIFIED, AND IT INVERTS THE BRIEF'S FRAMING
+==============================================================================
+  A1.  THE IDENTITY, STATED AND THEN CHECKED RATHER THAN ASSUMED.
+  N_0 is the norm of G(zeta_n) from Q(zeta_n) to Q, i.e. the product
+  over the Galois group -- which at n = 2^v IS the odd residues:
+      N_0 = prod_{r odd} G(zeta^r).
+  Since p = 1 mod n SPLITS COMPLETELY, every prime above p has
+  residue degree 1 and the primes correspond to the conjugates, so
+      v_p(N_0) = sum_{r odd} v_p(G(zeta^r)),
+  and v_p(G(zeta^r)) >= 1 exactly when ROW r VANISHES mod p.
+  COMPUTED EXACTLY as det of multiplication-by-G on Z[x]/(x^{n/2}+1),
+  integer arithmetic, no floats:
+    (n,t,q,p)=(16,6,2,97): 4520 sporadic, 168 block
+        sporadic v_p(N_0) distribution : {1: 4520}
+        sporadic #vanishing odd rows   : {1: 4520}
+        v_p(N_0) >= #vanishing at every pair: True
+        block pairs with N_0 = 0 exactly (valuation infinity): 168/168
+    (n,t,q,p)=(16,8,2,97): 11504 sporadic, 423 block
+        sporadic v_p(N_0) distribution : {1: 11504}
+        sporadic #vanishing odd rows   : {1: 11504}
+        v_p(N_0) >= #vanishing at every pair: True
+        block pairs with N_0 = 0 exactly (valuation infinity): 423/423
+
+  A2.  R159's MEASUREMENT IS CONFIRMED INDEPENDENTLY: v_p(N_0) = 1 for
+  every sporadic pair, computed here from the exact integer norm
+  rather than from R159's own pipeline.  AND THE BLOCK SIDE IS EXACTLY
+  ZERO -- N_0 = 0 as an INTEGER, not merely divisible by a high power
+  of p -- so the {finite, infinity} gap is exact and not statistical.
+
+  A3.  AND HERE IS THE ROUND'S CENTRAL FINDING, WHICH INVERTS THE
+  BRIEF.  Row 1 is an ODD row INSIDE the window, so it vanishes for
+  every colliding pair BY THE COLLISION CONDITION -- contributing at
+  least 1 to the sum.  Given v_p(N_0) = 1 EXACTLY, the sum over ALL
+  odd rows is 1, so EVERY OTHER ODD ROW CONTRIBUTES 0 -- i.e. DOES NOT
+  VANISH.  THEREFORE:
+
+      R159's VALUATION-EXACTLY-1  ==>  R177(c)'s ZERO OUTSIDE.
+
+  R177(c) IS A COROLLARY OF R159, NOT AN INDEPENDENT ANOMALY.  The
+  0/16,024 is not 16,024 independent coin flips landing the same way;
+  it is one banked measurement re-expressed in a second coordinate
+  system, exactly as the brief's own section 1 says -- but the brief
+  then treats the SAME fact as 'char-0-strength rigidity with no
+  visible mechanism'.  THE MECHANISM IS VISIBLE AND THE BRIEF SUPPLIES
+  IT: IT IS THE VALUATION IDENTITY.
+
+  A4.  SO THE CONDITIONAL-NULL DUTY IS DISCHARGED ALGEBRAICALLY, NOT
+  STATISTICALLY, AND THE ~7% COMPARISON IS VOID.  The unconditioned
+  null is just the 1/p heuristic -- with 7 outside odd rows at p = 97,
+      7/97 = 0.0722, against the measured nulls 0.0699 and 0.0783.
+  IT MATCHES TO TWO DECIMALS, so the null contains no structure.  But
+  the OBSERVED set is conditioned on v_p(N_0) = 1, and under that
+  conditioning the out-of-window vanishing probability is ZERO BY
+  ALGEBRA, not small by chance.  COMPARING A CONDITIONED ZERO TO AN
+  UNCONDITIONED 7% MEASURES NOTHING.  In the brief's own words the
+  outcome is the second branch: EXACTLY-THE-CUT IS BOOKKEEPING -- and
+  not 'partly': entirely, given R159.
+
+==============================================================================
+B. WHAT SURVIVES AS GENUINELY NEW -- THE FIRST-ORDER INCREMENT
+==============================================================================
+  THE IMPLICATION RUNS ONE WAY ONLY, AND THAT IS WHERE THE NEW CONTENT
+  IS.  R159 ==> R177(c), as shown.  THE CONVERSE FAILS: zero surplus
+  vanishing gives only v_p(N_0) = v_p(row 1) >= 1, with no upper
+  bound -- a single second-order touch at row 1 would give 2 with no
+  extra row vanishing anywhere.  SO THE TWO MEASUREMENTS TOGETHER SAY
+  STRICTLY MORE THAN EITHER:
+
+      v_p(G(zeta^1)) = 1 EXACTLY -- THE IN-WINDOW ODD ROW'S VANISHING
+      IS FIRST-ORDER, WITH NO p^2 TOUCH, AT EVERY SPORADIC PAIR.
+
+  THAT is the increment neither round stated alone, and it is the
+  brief's section 1 claim, now VERIFIED rather than asserted:
+    (16,6,2,97): row-1 vanishing is first-order at 4520/4520 sporadic pairs
+    (16,8,2,97): row-1 vanishing is first-order at 11504/11504 sporadic pairs
+  AND IT IS A STATEMENT ABOUT ONE ROW, WHICH IS WHY IT IS THE ONLY
+  PART OF THE PACKAGE THAT COULD BECOME A LEVER.
+
+==============================================================================
+C. THE WALLS, RE-DERIVED UNDER THE CORRECTED FRAMING
+==============================================================================
+  C1.  WALL 1 (R111, symmetry): THE CORROBORATION SURVIVES BUT IS
+  WEAKER THAN BRIEFED.  The brief argues no-surplus is evidence
+  against hidden extra invariance.  Under section A the no-surplus is
+  FORCED by the valuation, so it is not independent evidence about
+  symmetry -- it is the valuation again.  WHAT SURVIVES: the
+  VALUATION ITSELF is constant with zero spread, and a symmetry evader
+  would need SOME varying structure to hide in; a constant offers
+  none.  R111 is corroborated by R159, which was already true.
+  THIS ROUND ADDS NO NEW SUPPORT.
+
+  C2.  WALL 3 (R126, no-index): THE READING IS RIGHT AND IS NOW
+  STRONGER.  R126 banks 'AN INDEX IS A TOTAL' and that protection is
+  exactly what makes an index blind.  The vanishing locus is CONSTANT
+  across all sporadics -- provably so, by section A, not merely
+  measured -- and A CONSTANT DISCRIMINATES NOTHING.  So exactly-the-
+  cut provably cannot be the discriminating quantity R126 forbids,
+  which is a cleaner statement than the measured version.
+
+  C3.  WALL 2 (R124, second moment): THE NON-CONFLATION IS MANDATORY
+  AND IS OBSERVED.  Exactly-the-cut is a LOCUS statement (WHERE a
+  given sporadic vanishes), not a COUNT statement (HOW MANY sporadics
+  there are).  It carries no concentration content, so R124's
+  inversion -- 'PROVING THE ROUTE WORKS WOULD DISPROVE HARITH' --
+  DOES NOT FIRE HERE.  Every section-E target is typed value/count
+  before anything is attempted, per the brief's instruction.
+
+==============================================================================
+D. THE VALUATION GAP AND THE INCREMENT LEMMA
+==============================================================================
+  D1.  THE GAP, RESTATED CORRECTLY AFTER SECTION A.  For colliding
+  pairs, v_p(N_0) is in {q_odd, infinity} -- the number of ODD WINDOW
+  ROWS (sporadic) or infinity (block, N_0 = 0 exactly).  MEASURED at
+  q = 2, where q_odd = 1, at both cells and with the block side exact.
+  BUT NOTE WHAT THE GAP NOW IS: the lower branch is not an empirical
+  coincidence across rows, it is 'ROW 1 IS FIRST-ORDER AND NOTHING
+  ELSE VANISHES', and by section A those two clauses are ONE.
+
+  D2.  P-CUT IS REGISTERED, NOT ADJUDICATED -- the builder batch
+  (experiments/pcut_and_values.*) has NOT landed at write time,
+  verified by a recursive check:
+      files matching pcut_and_values*: ['/home/user/proxigap/experiments/pcut_and_values.py', '/home/user/proxigap/experiments/pcut_and_values_out.txt']
+  P-CUT, PRE-REGISTERED HERE IN ITS CORRECTED FORM: at q = 4 and q = 8
+  the window contains q/2 odd rows (1,3 and 1,3,5,7), so the
+  prediction is v_p(N_0) = q/2 EXACTLY with zero spread -- equivalently
+  EVERY odd window row vanishes to FIRST ORDER and no odd row outside
+  the window vanishes at all.  A MISS BELOW means the window rows are
+  not independent conditions on sporadics; A MISS ABOVE means surplus
+  or higher-order vanishing exists.  EITHER IS MAJOR NEWS.  Note the
+  corrected reading makes P-CUT a test of FIRST-ORDERNESS, which is
+  the only non-bookkeeping content at q = 2 as well.
+
+  D3.  THE INCREMENT LEMMA AS A PROOF TARGET, TYPED AND GATED.
+  STATEMENT SOUGHT: for a colliding difference, one surplus odd-row
+  vanishing -- or one second-order touch -- forces blockhood.  IT IS
+  A VALUE-TYPE (LOCUS) STATEMENT, so R124's inversion does not apply.
+  IT IS SMALLER THAN THE 13-ROW LEMMA: one row's increment rather than
+  thirteen rows' forcing.  AND IT IS THE FIRST CANDIDATE IN THIS ARC
+  BORN FROM A MEASUREMENT RATHER THAN A REPHRASING -- but section A
+  lowers its provenance claim: the measurement it is born from is
+  R159's valuation null, not a second independent zero.
+  HONEST DIFFICULTY, NAMED: the lemma quantifies over all {-1,0,1}
+  vectors of bounded support, and sparse vanishing sums over mu_n
+  mod p are exactly the 1996-pedigree regime the wall lives in.
+  EXPECTED FIRST OUTCOME: a clean statement, exhaustive small-cell
+  verification, and a NAMED OBSTRUCTION -- not a proof.
+  COUNTING-LAW GATE, EXPLICIT: NOTHING HERE PASSES.  The valuation gap
+  and the increment lemma are LENSES ON FAMILY B until a proof
+  exists AND is shown to constrain harith; BIT-GAIN 0.0000.
+
+==============================================================================
+E. THE EQUIDISTRIBUTION PROGRAM -- PRIOR ART FIRST, THEN TYPING
+==============================================================================
+  E1.  THE PRIOR ART IS SUBSTANTIAL AND MUST NOT BE REBUILT.  Present
+  in the repository:
+      experiments/sporadic_variety_generalw.py
+      experiments/sporadic_variety_irred.py
+      experiments/sporadic_variety_m5_m6.py
+      experiments/sporadic_variety_measure.py
+      experiments/sporadic_variety_verify.py
+  AND THE BANKED MACHINERY IS FURTHER ALONG THAN THE BRIEF SUGGESTS:
+  V.MELLIN banks that T_j(xi) IS THE MELLIN TRANSFORM of the
+  Artin-Schreier sheaf on G_m, i.e. EXACTLY Katz's object
+  (Convolution and Equidistribution), which PROVES Sato-Tate
+  equidistribution results in that setting -- so the monodromy lane
+  already has its literature identified.  V.K34.PASS banks the
+  checkpoint PASSING at k = 3 and 4; NEG.V.TERMWISE banks that
+  deploying (V) TERMWISE FAILS AT EVERY k.  THE LANE IS OPEN, PARTLY
+  MEASURED, AND HAS ONE BANKED NEGATIVE ON THE OBVIOUS DEPLOYMENT.
+
+  E2.  THE FOUR TARGETS, TYPED BEFORE ANY WORK IS PROPOSED.
+    (a) VS PERFECT RANDOMNESS -- out-of-window odd-row VALUES in
+        F_p^*: VALUE-TYPE, SAFE, testable now.  NOTE THE CORRECTION
+        FROM SECTION A: those values are now KNOWN to be nonzero by
+        algebra, so the question is their DISTRIBUTION among the
+        nonzero residues, not whether they vanish.  The tomography's
+        SPREAD verdict (R177) is the character-basis sibling and
+        already points at 'generic'.  Builder B2 would settle it.
+    (b) VS THE PRIMES -- PRICED AND CLOSED HERE.  The Cramer-style
+        move (model sporadics as independent events with a density)
+        IS R13's BANKED ANNEALED FRAME, and R110 item 2 banked that
+        every physics-transition avatar so far collapsed to R13's
+        annealed criterion.  A random model of a condensed quantity
+        is exactly what R85 showed to be the wrong frame -- harith IS
+        condensation.  ZERO NEW BITS; CLOSED, NOT REGISTERED.
+    (c) VS THE NON-SPORADIC DISTRIBUTION -- degenerate, by R177's
+        block-degeneracy theorem: block pairs are IDENTICALLY ZERO on
+        the odd sector, so there is no comparison distribution.  The
+        control is a pipeline check, not a class to compare against.
+    (d) COUNTS ACROSS p via Lang-Weil / monodromy -- COUNT-TYPE, AND
+        THE INVERSION FENCE FIRES: a concentration statement about
+        sporadic counts is exactly the shape R124 says would DISPROVE
+        harith if proved.  ANY WORK HERE MUST CARRY THAT POLARITY
+        EXPLICITLY.  'The whole class' -- a variety whose F_p points
+        are the sporadics -- is the sporadic_variety_* material and
+        its status is: irreducibility machinery written, measured at
+        small w, NOT a general theorem.
+
+==============================================================================
+F. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R159 the level-0 valuation is constant at 1
+    [PRESENT] R177(c) sporadics vanish exactly on the cut
+    [PRESENT] R103 the decomposition group is trivial
+    [PRESENT] R111 the symmetry wall (compressors total tens of bits)
+    [PRESENT] R126 an index is a total
+    [PRESENT] R124 proving the route works would disprove harith
+    [PRESENT] R85 harith is condensation, not concentration
+    [PRESENT] R13 the annealed frame
+    [PRESENT] V.MELLIN Katz convolution and equidistribution
+    [PRESENT] R177 block pairs are odd-blind
+
+  CITE SWEEP: 10/10 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- an identity verified, a corollary correctly
+re-typed, a registered prediction and a typed target list supply no
+constraint, bound or computation on harith.  THE GATE IS NOT PASSED.
+==============================================================================
