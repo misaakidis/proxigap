@@ -1,0 +1,51 @@
+==========================================================================
+R222 -- E2 DISSOLUTION CHECK
+==========================================================================
+
+  sporadic differences (distinct): 264
+    SPORADIC               |supp| mean 9.52   |syn| mean 11.18   product/n mean 6.648
+    MATCHED NULL           |supp| mean 9.44   |syn| mean 14.49   product/n mean 8.557
+
+  THE OBSERVED DISPLACEMENT: 22.3% below the null
+  (builder reported ~23%).
+
+  THE FORCED-ROW ACCOUNT.  A sporadic difference vanishes IDENTICALLY on
+  rows 1..q AND on row 0 (balance) -- that is what "colliding" MEANS.  A
+  matched-null vector is balanced (row 0 zero) but is EXCLUDED from
+  vanishing on rows 1..q.  SO THE NULL CARRIES q = 2 EXTRA NONZERO
+  SYNDROME ROWS BY CONSTRUCTION.
+
+    sporadic mean |syn| : 11.18
+    null     mean |syn| : 14.49
+    difference          : 3.31   (q = 2 forced rows)
+
+  CONDITIONED PREDICTION: if the ONLY difference is the q forced rows,
+  the sporadic product should be a factor (|syn|_null - q)/|syn|_null =
+  (14.49 - 2)/14.49 = 0.862 of the null's, i.e.
+  13.8% below.
+  OBSERVED: 22.3% below.
+  RESIDUAL AFTER CONDITIONING: 8.5 percentage points.
+
+==========================================================================
+THE RESIDUAL, MEASURED DIRECTLY RATHER THAN BY SUBTRACTION
+==========================================================================
+
+  Rows 1..15 number 15; rows 1..2 are FORCED zero for sporadics.
+  So both families have 13 NON-FORCED rows available to vanish on
+  by accident.  Counting accidental zeros there:
+
+    SPORADIC     mean accidental zeros: 1.818   (n=264)
+    MATCHED NULL mean accidental zeros: 0.482   (n=600)
+    EXCESS: 1.337 rows
+
+    sporadic distribution: {0: 128, 1: 16, 3: 64, 4: 32, 6: 24}
+    null     distribution: {0: 399, 1: 144, 2: 33, 3: 20, 4: 2, 5: 1, 6: 1}
+
+    with >=1 accidental zero: sporadic 136/264 = 0.515, null 201/600 = 0.335
+
+  => THE DISPLACEMENT DOES **NOT** FULLY DISSOLVE.  The q forced rows
+     account for 13.8 of the 22.3 percentage points; the remaining 8.5
+     points are SPORADIC DIFFERENCES VANISHING ON MORE NON-FORCED
+     SYNDROME ROWS THAN MATCHED NON-COLLIDING VECTORS DO.  That residual
+     is the finding, and it is NOT bookkeeping.
+

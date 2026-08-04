@@ -43502,3 +43502,99 @@ passes both tests, since it joins two banked rows into a statement neither makes
 exactly the gauge sector.
 
 ---
+
+## R222 (the comb suite adjudicated) — **the dissolution check was run first and the displacement does NOT dissolve**: the `q` forced rows account for **13.8 of the 22.3** percentage points, and the remaining **8.5** are sporadic differences vanishing on **more non-forced syndrome rows** than matched non-colliding vectors — excess **1.337 rows**, 51.5% against 33.5% carrying at least one — and the residual is **sharper than the mean**, since the sporadic distribution is **quantized at {0,1,3,4,6}, skipping 2 and 5**, against a smoothly decaying null; and E4 **removes gauge-invariance from the comb characterization** (2026-08-04)
+
+*Adjudicates the comb suite (tomographer commit `755bef5`, its final delivery), which is **measurement,
+not claim**. Verification in `experiments/r222_comb_adjudication.py`, transcript
+`experiments/r222_comb_adjudication_out.txt` — the sporadic mean product/n reproduces the suite's 6.65
+exactly (6.648), which validates the re-implementation before anything is concluded from it. **The
+suite's stale audit line is noted and ignored: the syndrome-probe audit was delivered separately at
+`0355dad` and adjudicated at R210. Counting law; BIT-GAIN 0.***
+
+### R222.0 Verdicts
+
+```text
+   ITEM 1  THE DISSOLUTION CHECK WAS RUN BEFORE THE RESULT WAS ALLOWED TO BE A SIGNAL, AS INSTRUCTED --
+   [MEAS]   AND IT DOES NOT DISSOLVE.  The concern was exact: the suite's null is SUPPORT-SIZE-MATCHED
+   [CORR]   BUT NOT COLLISION-CONDITIONED, so sporadic differences vanish on rows 1..q AND row 0 BY
+            DEFINITION while null vectors do not.  Reproduced at (16,6,2,97): sporadic |supp| 9.52
+            against null 9.44 -- POSITION SUPPORTS ARE MATCHED, so the entire displacement lives in the
+            SYNDROME -- and sporadic |syn| 11.18 against null 14.49
+   ITEM 1b THE FORCED-ROW ACCOUNT EXPLAINS SIXTY-TWO PER CENT OF IT AND NO MORE.  If the only
+   [MEAS]   difference were the q = 2 forced rows, the sporadic product would sit at
+            (14.49 - 2)/14.49 = 0.862 of the null's, i.e. 13.8% below.  THE OBSERVED DISPLACEMENT IS
+            22.3% BELOW.  RESIDUAL AFTER CONDITIONING: 8.5 PERCENTAGE POINTS
+   ITEM 1c AND THE RESIDUAL IS MEASURED DIRECTLY RATHER THAN BY SUBTRACTION, WHICH IS WHAT MAKES IT A
+   [MEAS]   FINDING.  Both families have 13 NON-FORCED rows available to vanish on by accident.
+   [MAND]   SPORADIC MEAN ACCIDENTAL ZEROS 1.818 (n = 264); MATCHED NULL 0.482 (n = 600); EXCESS 1.337
+            ROWS.  With at least one accidental zero: SPORADIC 136/264 = 0.515 against NULL
+            201/600 = 0.335.  SPORADIC DIFFERENCES VANISH ON MORE SYNDROME ROWS THAN THEY ARE FORCED
+            TO, AND MATCHED NON-COLLIDING VECTORS DO NOT
+   ITEM 1d THE SHARPEST FACT IS NOT THE MEAN BUT THE SHAPE, AND IT WAS NOT LOOKED FOR: THE SPORADIC
+   [MEAS]   DISTRIBUTION IS QUANTIZED.  Accidental-zero counts take the values {0: 128, 1: 16, 3: 64,
+   [MAND]   4: 32, 6: 24} -- TWO AND FIVE ARE ABSENT ENTIRELY -- while the null decays smoothly
+            {0: 399, 1: 144, 2: 33, 3: 20, 4: 2, 5: 1, 6: 1}.  A MEAN SHIFT COULD BE MANY THINGS; A
+            DISTRIBUTION WITH HOLES IN IT IS STRUCTURE.  THIS IS THE ROUND'S RESULT AND IT IS
+            REGISTERED AS AN OBSERVATION, NOT EXPLAINED -- no mechanism for the gaps is offered here
+   ITEM 1e SO THE E2 DICHOTOMY SURVIVES CONDITIONING, IN A CORRECTED AND STRONGER FORM.  BOTH HALVES
+   [MAND]   STAND: no sporadic difference reaches the saturation floor (0 of 552), so THE SECTOR IS NOT
+            COMB-LIKE; and it sits below the matched null, of which ROUGHLY THREE-FIFTHS IS FORCED
+            BOOKKEEPING AND THE REST IS NOT.  THE PERMITTED FORM NAMES THE SPLIT: no round may quote
+            the 23% without stating that 13.8 points of it are forced by the collision condition
+   ITEM 1f AND THE R184 PATTERN DOES **NOT** GET ITS THIRD INSTANCE HERE, WHICH IS WORTH SAYING PLAINLY
+   [MAND]   BECAUSE THE ROUND WAS SET UP TO EXPECT ONE.  The bookkeeping-as-signal method row is NOT
+            banked: this case is a PARTIAL dissolution, and a partial dissolution is evidence that the
+            pattern has a boundary rather than a third confirmation of it.  THE INSTANCE COUNT STAYS AT
+            TWO
+   ITEM 2  E4 REMOVES GAUGE-INVARIANCE FROM THE COMB CHARACTERIZATION, AND THE FOUR-PROPERTY
+   [CORR]   COMPOSITION MUST BE RE-TYPED ACCORDINGLY.  Size-1 gauge orbits are the UNIONS OF
+   [MAND]   gcd-SHELLS, numbering 2^{#shells} -- 16 against 4 combs at n = 8, 32 against 5 at n = 16,
+            exact.  SO GAUGE-INVARIANCE IS STRICTLY WEAKER THAN COMB-NESS: the combs are the
+            DOWNWARD-CLOSED unions only, and gauge-invariance alone does not cut the family to them
+   ITEM 2b THE RE-TYPED COMPOSITION, WITH EACH PROPERTY'S CUTTING POWER STATED SEPARATELY: ARROW-CLOSED
+   [MAND]   and DUALITY-FIXED and SATURATING each carry real content; GAUGE-INVARIANT DOES NOT CUT TO
+            THE COMBS and must be dropped from any "four characterizations of the same family"
+            sentence, or the sentence restated as three-plus-a-weaker-one.  NO ROUND MAY CITE
+            GAUGE-INVARIANCE AS CHARACTERIZING THE COMBS
+   ITEM 3  E1 AND E3 BANK AS CLEAN INSTRUMENT FACTS.  E1: comb maps to comb with d -> n/d, self-dual at
+   [EXACT]  d^2 = n, 91/91.  E3: THE TWO OBSERVER BUDGETS (n+1)/(d+1) AND (n+1)/(n/d+1) ARE EQUAL
+            EXACTLY AT THE SELF-DUAL COMB d = sqrt(n) -- a pretty exact result and worth its own
+            sentence, since it says the two conjugate readers cost the same at precisely the fixed
+            point of the duality and nowhere else
+   ITEM 4  THE CALIBRATION NUMBERS ARE BANKED FOR REUSE WITH THEIR FRAGILITY INTACT: combs saturate
+   [MEAS]   91/91; ONE MOVED TOOTH COSTS A MEDIAN FACTOR 8 AND ONE REMOVED TOOTH 63.  SATURATION IS A
+            KNIFE-EDGE, NOT A BASIN, and any future round leaning on "the combs saturate" must carry
+            that the property does not survive a single-site perturbation
+   FENCE   VERBATIM.  THE 22.3% DISPLACEMENT MAY NEVER BE QUOTED WHOLE: 13.8 POINTS ARE FORCED BY THE
+   [MAND]   COLLISION CONDITION and only the 8.5-point residual is a signal about sporadicity.  THE
+            RESIDUAL IS REGISTERED AS AN OBSERVATION AND IS NOT EXPLAINED -- the quantized distribution
+            {0,1,3,4,6} with 2 and 5 ABSENT is measured at ONE CELL and no mechanism is offered; no
+            round may read a cause into the gaps.  THE R184 BOOKKEEPING-AS-SIGNAL PATTERN GETS NO THIRD
+            INSTANCE and no method row is banked for it; the count stays at TWO.  GAUGE-INVARIANCE DOES
+            NOT CHARACTERIZE THE COMBS and the four-property sentence is forbidden in that form.  THE
+            SUITE'S SCOPE TRAVELS: n <= 1024 for E1, n = 64 for E2(ii)/E3, TWO VALIDATED n = 16 CELLS
+            for E2(iii) and E4, exhaustive enumeration only at n = 8 and 16; E2(iii) uses the F_p
+            syndrome support where the Donoho-Stark bound is a CHARACTERISTIC-ZERO theorem and NEED NOT
+            HOLD, so a product below n there is a measurement and not an error.  THE SUITE'S STALE
+            AUDIT LINE IS IGNORED.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a partial
+            dissolution, a removed characterization and two instrument facts supply no constraint,
+            bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The dissolution check was run before the result was allowed to be a
+signal, and it **half-dissolves**: position supports are matched (9.52 against 9.44) so the entire
+displacement lives in the syndrome, and the `q = 2` forced rows account for **13.8 of the 22.3**
+percentage points — leaving **8.5** that they do not. Measured directly rather than by subtraction, the
+residual is that **sporadic differences vanish on more non-forced syndrome rows than matched
+non-colliding vectors do** — excess **1.337 rows**, with 51.5% carrying at least one against the null's
+33.5% — and the sharpest fact is one nobody looked for: the sporadic distribution is **quantized**, taking
+the values `{0,1,3,4,6}` with **2 and 5 absent entirely**, against a null that decays smoothly. A mean
+shift could be many things; **a distribution with holes in it is structure** — so the residual is
+registered as an observation with no mechanism offered, the E2 dichotomy survives in a corrected form
+that must always name its forced part, and the R184 bookkeeping-as-signal pattern **does not** get its
+third instance, a partial dissolution being evidence that the pattern has a boundary rather than another
+confirmation of it.
+
+---
