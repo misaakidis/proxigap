@@ -1,0 +1,272 @@
+R244-COSTED FOLLOW-UP: REPLICATES AT FIXED log2 E, n=128 -- the wiggle
+question.  R244's adjudication of the #139 threshold slice (commit 4ae01e9)
+found that every log2E point had ONE PRIME, while neighbouring counts swing
+by 12x, so "arithmetic sensitivity to the individual prime" vs "structure
+in E" was not decidable from those data.  This script supplies the missing
+replicates: at n=128, t=4, q=1, D=2, three fixed log2E targets spanning the
+crash bracket (14.0, 13.5, 13.0), and for EACH target 8-12 DISTINCT primes
+p = 1 (mod 128) whose exact E lands within +/-0.05 of the target.  For every
+prime: exact N_sporadic, exact E, ratio, and the count's divisibility
+structure (gcd within target; divisibility by n, by 2n, and by the per-cell
+quanta R244 measured).  The table answers: at FIXED E, how much does N vary
+across primes -- large spread including zeros next to large counts
+(prime-arithmetic wiggle) or small spread (N approximately a function of E)?
+
+ENGINE: the numpy sorted-array collision finder of
+experiments/threshold_slice_139.py, reused for the t=4, q=1, D=2 case
+(pass 1: sort all C(n,4) syndrome values, extract duplicates; pass 2:
+recover witness bitmasks for duplicated values only; bucket-0 carries all
+block configs since every mu_2-coset {y, p-y} sums to 0 mod p).
+
+HYGIENE FIX CARRIED IN -- THIS ACTIONS R112's TWICE-UNACTIONED FLAG.
+R112 found (and R244 re-registered after it went unactioned a second time
+in threshold_slice_139.py) that crystal_term(n,t,q) double-counts E-block
+configs: at n=2^v an E-block configuration is counted once per admissible
+E, so at n=128, t=4, q=1 crystal_term = 3,813,248 while the true D=2 block
+pair count is 3,812,256 (the difference, 992 = C(32,1)*C(31,1), is the E=4
+family recounted).  The standing recommendation on record is "use
+n_block_measured, which the run already computes exactly".  DONE HERE:
+this script MEASURES n_block per cell (direct pairwise-disjointness count
+over the bucket-0 block configs), ASSERTS the closed form
+C(B,t/2)*C(B-t/2,t/2) equals the measurement, and uses the MEASURED value
+in E's crystal term:
+    E[N_sporadic] = (C(n,t)*C(n-t,t) - n_block_measured) / p^q
+The old (crystal_term) E is also computed for the validation comparison
+against the banked JSON; the correction is +992 on a ~1.0008e14 numerator
+(~1e-11 relative) and changes no reported digit of any ratio.
+
+VALIDATION (protocol step 1, hard-fail on mismatch): reproduce the banked
+n=128 t=4 q=1 D=2 cell at p=4,918,895,489 -> N_sporadic=17,920,
+n_block=3,812,256, old-formula E_num=100,079,181,854,752 (from
+experiments/results_r139_feasibility_slice.json).
+
+ALSO: the prior-JSON self-contradiction R244 flagged (its section 4) is
+diagnosed at the end -- results_r139_feasibility_slice.json's
+crash_windows["16"] and headline.four_n_table give DIFFERENT brackets for
+the same n=16 cell; both entries are printed verbatim (the JSON is NOT
+edited -- report only).
+
+EXACT ENUMERATION THROUGHOUT -- deterministic, no sampling, no seed.
+E exact rational; floats for display only.  HARD BUDGET ~20 min: no new
+cell is launched after BUDGET_S of wall-clock.
+
+constants: n=128 t=4 q=1 D=2 B=64
+  total ordered disjoint pairs C(128,4)*C(124,4) = 100,079,185,668,000
+  n_block closed form C(64,2)*C(62,2)            = 3,812,256
+  crystal_term(128,4,1) (OLD, overcounts)        = 3,813,248   (overcount = E=4 family = C(32,1)*C(31,1) = 992)
+  E numerator, hygiene-fixed  M_corr = 100,079,181,855,744
+  E numerator, old formula    M_old  = 100,079,181,854,752   (M_corr - M_old = 992)
+
+R244-measured quanta for n=128 (recomputed here):
+  gcd of banked nonzero counts [954368, 623616, 212736, 87040, 17920, 17920] = 256  (= 2n: True)
+  gcd of 4ae01e9-run counts    [14080, 8960, 8960] = 1280
+
+====================================================================================================
+VALIDATION: reproduce the banked n=128 t=4 q=1 D=2 cell at p=4,918,895,489
+====================================================================================================
+  N_sporadic       = 17,920 (banked 17,920)  -> MATCH
+  n_block MEASURED = 3,812,256 (banked 3,812,256, closed form 3,812,256)  -> MATCH
+  E_old            = 100,079,181,854,752/4,918,895,489 (banked 100,079,181,854,752/4,918,895,489)  -> MATCH
+  E_corr (hygiene-fixed) = 20345.9 (log2 14.312448); E_corr - E_old = 2.017e-07   [3.3s]
+  VALIDATION CELL REPRODUCED EXACTLY.
+
+====================================================================================================
+TARGET log2E = 14.0  (window +/-0.05: p in [5,900,275,728, 6,323,758,947], 10 primes)
+====================================================================================================
+  p=5,914,901,633  E=  16919.8  log2E=14.0464  N=  8,960  ratio=0.5296  N/n=  70.0  N/(2n)=  35.0  [3.2s]
+  p=5,944,259,201  E=  16836.3  log2E=14.0393  N=  8,960  ratio=0.5322  N/n=  70.0  N/(2n)=  35.0  [3.1s]
+  p=5,973,762,433  E=  16753.1  log2E=14.0321  N=  8,960  ratio=0.5348  N/n=  70.0  N/(2n)=  35.0  [3.1s]
+  p=6,003,411,329  E=  16670.4  log2E=14.0250  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=6,033,209,089  E=  16588.1  log2E=14.0179  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=6,063,155,713  E=  16506.1  log2E=14.0107  N= 11,520  ratio=0.6979  N/n=  90.0  N/(2n)=  45.0  [3.3s]
+  p=6,093,245,953  E=  16424.6  log2E=14.0036  N= 17,920  ratio=1.0910  N/n= 140.0  N/(2n)=  70.0  [3.2s]
+  p=6,123,490,433  E=  16343.5  log2E=13.9964  N=  2,560  ratio=0.1566  N/n=  20.0  N/(2n)=  10.0  [3.1s]
+  p=6,153,882,113  E=  16262.8  log2E=13.9893  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.2s]
+  p=6,184,425,473  E=  16182.5  log2E=13.9821  N= 26,880  ratio=1.6611  N/n= 210.0  N/(2n)= 105.0  [3.3s]
+
+====================================================================================================
+TARGET log2E = 13.5  (window +/-0.05: p in [8,344,249,956, 8,943,145,668], 10 primes)
+====================================================================================================
+  p=8,364,931,969  E=  11964.1  log2E=13.5464  N= 11,520  ratio=0.9629  N/n=  90.0  N/(2n)=  45.0  [3.2s]
+  p=8,406,449,921  E=  11905.0  log2E=13.5393  N= 23,040  ratio=1.9353  N/n= 180.0  N/(2n)=  90.0  [3.4s]
+  p=8,448,174,337  E=  11846.2  log2E=13.5321  N= 17,920  ratio=1.5127  N/n= 140.0  N/(2n)=  70.0  [3.3s]
+  p=8,490,109,057  E=  11787.7  log2E=13.5250  N= 26,368  ratio=2.2369  N/n= 206.0  N/(2n)= 103.0  [3.3s]
+  p=8,532,246,017  E=  11729.5  log2E=13.5179  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=8,574,593,537  E=  11671.6  log2E=13.5107  N=  8,960  ratio=0.7677  N/n=  70.0  N/(2n)=  35.0  [3.2s]
+  p=8,617,153,921  E=  11613.9  log2E=13.5036  N= 14,080  ratio=1.2123  N/n= 110.0  N/(2n)=  55.0  [3.1s]
+  p=8,659,926,529  E=  11556.6  log2E=13.4964  N= 11,520  ratio=0.9968  N/n=  90.0  N/(2n)=  45.0  [3.2s]
+  p=8,702,908,673  E=  11499.5  log2E=13.4893  N= 11,520  ratio=1.0018  N/n=  90.0  N/(2n)=  45.0  [3.2s]
+  p=8,746,102,913  E=  11442.7  log2E=13.4821  N= 11,520  ratio=1.0068  N/n=  90.0  N/(2n)=  45.0  [3.3s]
+
+====================================================================================================
+TARGET log2E = 13.0  (window +/-0.05: p in [11,800,551,456, 12,647,517,893], 10 primes)
+====================================================================================================
+  p=11,829,801,089  E=   8459.9  log2E=13.0464  N=  8,960  ratio=1.0591  N/n=  70.0  N/(2n)=  35.0  [3.2s]
+  p=11,888,517,761  E=   8418.1  log2E=13.0393  N= 17,920  ratio=2.1287  N/n= 140.0  N/(2n)=  70.0  [3.2s]
+  p=11,947,522,817  E=   8376.6  log2E=13.0321  N= 20,480  ratio=2.4449  N/n= 160.0  N/(2n)=  80.0  [3.3s]
+  p=12,006,821,633  E=   8335.2  log2E=13.0250  N= 18,688  ratio=2.2421  N/n= 146.0  N/(2n)=  73.0  [3.4s]
+  p=12,066,415,489  E=   8294.0  log2E=13.0179  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=12,126,306,817  E=   8253.1  log2E=13.0107  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=12,186,492,673  E=   8212.3  log2E=13.0036  N= 11,520  ratio=1.4028  N/n=  90.0  N/(2n)=  45.0  [3.1s]
+  p=12,246,978,433  E=   8171.7  log2E=12.9964  N=  8,960  ratio=1.0965  N/n=  70.0  N/(2n)=  35.0  [3.3s]
+  p=12,307,766,017  E=   8131.4  log2E=12.9893  N=      0  ratio=0.0000  N/n=   0.0  N/(2n)=   0.0  [3.1s]
+  p=12,368,852,609  E=   8091.2  log2E=12.9821  N=  2,560  ratio=0.3164  N/n=  20.0  N/(2n)=  10.0  [3.1s]
+
+====================================================================================================
+FULL REPLICATES TABLE (exact; E = (C(128,4)*C(124,4) - n_block_measured)/p, the hygiene-fixed formula)
+====================================================================================================
+ target              p          E    log2E  N_sporadic   ratio  orbits   N%n  N%2n  N%256  N%1280
+-------------------------------------------------------------------------------------------------
+   14.0  5,914,901,633    16919.8  14.0464       8,960  0.5296      35     0     0      0       0
+   14.0  5,944,259,201    16836.3  14.0393       8,960  0.5322      35     0     0      0       0
+   14.0  5,973,762,433    16753.1  14.0321       8,960  0.5348      35     0     0      0       0
+   14.0  6,003,411,329    16670.4  14.0250           0  0.0000       0     0     0      0       0
+   14.0  6,033,209,089    16588.1  14.0179           0  0.0000       0     0     0      0       0
+   14.0  6,063,155,713    16506.1  14.0107      11,520  0.6979      45     0     0      0       0
+   14.0  6,093,245,953    16424.6  14.0036      17,920  1.0910      70     0     0      0       0
+   14.0  6,123,490,433    16343.5  13.9964       2,560  0.1566      10     0     0      0       0
+   14.0  6,153,882,113    16262.8  13.9893           0  0.0000       0     0     0      0       0
+   14.0  6,184,425,473    16182.5  13.9821      26,880  1.6611     105     0     0      0       0
+   13.5  8,364,931,969    11964.1  13.5464      11,520  0.9629      45     0     0      0       0
+   13.5  8,406,449,921    11905.0  13.5393      23,040  1.9353      90     0     0      0       0
+   13.5  8,448,174,337    11846.2  13.5321      17,920  1.5127      70     0     0      0       0
+   13.5  8,490,109,057    11787.7  13.5250      26,368  2.2369     103     0     0      0     768
+   13.5  8,532,246,017    11729.5  13.5179           0  0.0000       0     0     0      0       0
+   13.5  8,574,593,537    11671.6  13.5107       8,960  0.7677      35     0     0      0       0
+   13.5  8,617,153,921    11613.9  13.5036      14,080  1.2123      55     0     0      0       0
+   13.5  8,659,926,529    11556.6  13.4964      11,520  0.9968      45     0     0      0       0
+   13.5  8,702,908,673    11499.5  13.4893      11,520  1.0018      45     0     0      0       0
+   13.5  8,746,102,913    11442.7  13.4821      11,520  1.0068      45     0     0      0       0
+   13.0 11,829,801,089     8459.9  13.0464       8,960  1.0591      35     0     0      0       0
+   13.0 11,888,517,761     8418.1  13.0393      17,920  2.1287      70     0     0      0       0
+   13.0 11,947,522,817     8376.6  13.0321      20,480  2.4449      80     0     0      0       0
+   13.0 12,006,821,633     8335.2  13.0250      18,688  2.2421      73     0     0      0     768
+   13.0 12,066,415,489     8294.0  13.0179           0  0.0000       0     0     0      0       0
+   13.0 12,126,306,817     8253.1  13.0107           0  0.0000       0     0     0      0       0
+   13.0 12,186,492,673     8212.3  13.0036      11,520  1.4028      45     0     0      0       0
+   13.0 12,246,978,433     8171.7  12.9964       8,960  1.0965      35     0     0      0       0
+   13.0 12,307,766,017     8131.4  12.9893           0  0.0000       0     0     0      0       0
+   13.0 12,368,852,609     8091.2  12.9821       2,560  0.3164      10     0     0      0       0
+
+====================================================================================================
+PER-TARGET SPREAD STATISTICS
+====================================================================================================
+target log2E=14.0: 10 primes, 3 zeros
+  N:      min=0  max=26,880  max/min=inf (zero present)  (nonzero: min=2,560  max=26,880  max/min=10.50)
+  ratio:  min=0.0000  max=1.6611  range=1.6611
+  gcd of nonzero N within target = 1,280  (g/n=10, g%2n=0)
+  orbit counts (N/2n): [0, 0, 0, 10, 35, 35, 35, 45, 70, 105]
+
+target log2E=13.5: 10 primes, 1 zeros
+  N:      min=0  max=26,368  max/min=inf (zero present)  (nonzero: min=8,960  max=26,368  max/min=2.94)
+  ratio:  min=0.0000  max=2.2369  range=2.2369
+  gcd of nonzero N within target = 256  (g/n=2, g%2n=0)
+  orbit counts (N/2n): [0, 35, 45, 45, 45, 45, 55, 70, 90, 103]
+
+target log2E=13.0: 10 primes, 3 zeros
+  N:      min=0  max=20,480  max/min=inf (zero present)  (nonzero: min=2,560  max=20,480  max/min=8.00)
+  ratio:  min=0.0000  max=2.4449  range=2.4449
+  gcd of nonzero N within target = 256  (g/n=2, g%2n=0)
+  orbit counts (N/2n): [0, 0, 0, 10, 35, 35, 45, 70, 73, 80]
+
+gcd of ALL nonzero N this run = 256  (= n? False; = 2n? True; divisible by 2n? True)
+every nonzero N divisible by n=128: True
+every nonzero N divisible by 2n=256: True
+every nonzero N divisible by Q_banked=256: True
+every nonzero N divisible by Q_newrun=1280: False
+
+====================================================================================================
+DIAGNOSIS OF THE PRIOR-JSON SELF-CONTRADICTION R244 FLAGGED (report only -- the JSON is not edited)
+====================================================================================================
+file: /home/user/proxigap/experiments/results_r139_feasibility_slice.json
+
+The two entries that contradict on n=16's crash bracket:
+
+ENTRY 1 -- crash_windows['16'], verbatim:
+{
+  "last_nonzero": {
+    "log2_E": 7.043041381293204,
+    "E": 131.8762886597938,
+    "N": 128,
+    "ratio": 0.9706066291432146
+  },
+  "first_zero": {
+    "log2_E": 5.7300648872503706,
+    "E": 53.07883817427386
+  }
+}
+
+ENTRY 2 -- headline.four_n_table, verbatim:
+"n=16: crashes between E~22 and E~10 (log2 E 4.47->3.30). n=32: crashes between E~9250 and E~4200 (log2 E 13.17->12.04). n=64: crashes between E~1900 and E~866 (log2 E 10.90->9.76). n=128 [NEW]: crashes between E~20,346 and E~9,248 (log2 E 14.31->13.17)."
+
+ENTRY 1 places the n=16 bracket at log2E 7.04 -> 5.73 (last nonzero p=97, N=128; first zero p=241).
+ENTRY 2's n=16 clause says 'crashes between E~22 and E~10 (log2 E 4.47->3.30)' (last nonzero p=577, N=32; first zero p=1297).
+(headline.n_dependence_note repeats ENTRY 2's numbers: brackets '4.47-3.30, ...'.)
+
+The four per_n_data['16'] rows that generate the ambiguity, verbatim (N is non-monotone in p: 128 -> 0 -> 32 -> 0, so 'last nonzero'/'first zero' picks different pairs depending on scan direction):
+{
+ "n": 16,
+ "t": 8,
+ "q": 1,
+ "p": 97,
+ "D": 2,
+ "E_sporadic_num": 12792,
+ "E_sporadic_den": 97,
+ "E_sporadic_float": 131.8762886597938,
+ "log2_E_sporadic": 7.043041381293204,
+ "crystal_term": 78,
+ "n_block_measured": 70,
+ "N_sporadic": 128,
+ "ratio_N_over_E": 0.9706066291432146,
+ "dt": 0.022229671478271484
+}
+{
+ "n": 16,
+ "t": 8,
+ "q": 1,
+ "p": 241,
+ "D": 2,
+ "E_sporadic_num": 12792,
+ "E_sporadic_den": 241,
+ "E_sporadic_float": 53.07883817427386,
+ "log2_E_sporadic": 5.7300648872503706,
+ "crystal_term": 78,
+ "n_block_measured": 70,
+ "N_sporadic": 0,
+ "ratio_N_over_E": 0.0,
+ "dt": 0.02305459976196289
+}
+{
+ "n": 16,
+ "t": 8,
+ "q": 1,
+ "p": 577,
+ "D": 2,
+ "E_sporadic_num": 12792,
+ "E_sporadic_den": 577,
+ "E_sporadic_float": 22.16984402079723,
+ "log2_E_sporadic": 4.4705267148348495,
+ "crystal_term": 78,
+ "n_block_measured": 70,
+ "N_sporadic": 32,
+ "ratio_N_over_E": 1.4434021263289556,
+ "dt": 0.025305509567260742
+}
+{
+ "n": 16,
+ "t": 8,
+ "q": 1,
+ "p": 1297,
+ "D": 2,
+ "E_sporadic_num": 12792,
+ "E_sporadic_den": 1297,
+ "E_sporadic_float": 9.862760215882806,
+ "log2_E_sporadic": 3.3019914592286326,
+ "crystal_term": 78,
+ "n_block_measured": 70,
+ "N_sporadic": 0,
+ "ratio_N_over_E": 0.0,
+ "dt": 0.02476191520690918
+}
+
+TOTAL WALL-CLOCK: 99s (budget 1200s)
