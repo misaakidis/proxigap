@@ -40647,3 +40647,126 @@ exhaustion** — the wall is computational, not logical (R92: decidable but TOWE
 provability.
 
 ---
+
+## R198 (Pauli exclusion, entanglement, and harith stated with candidate names) — **item (a) is reversed, not refined**: the brief's centrepiece — *configurations exclude because they are sets* — is verbatim the sentence a banked row already identifies as a **conflation** of hard-core exclusion (a counting constraint) with Fermi statistics (an exchange sign), and that row establishes **no fermionic sector at three independent levels**, concluding *"the model is hard-core BOSONIC throughout."* **The Bell dissolution banks here**: the observable algebra is commutative (max commutator **0** at every cell tested), a commutative algebra admits a joint distribution, and a joint distribution satisfies every Bell inequality — so violation is **impossible, not merely unobserved**. And the five-register statement banks with its counting-law preamble **inside** the row: one statement in five costumes, many-faced and wall-protected but **not logically stronger** (2026-08-04)
+
+*Adjudicates `notes/pauli_entanglement_naming_harith.md`. Verification in
+`experiments/r198_pauli_entanglement_naming.py`, transcript
+`experiments/r198_pauli_entanglement_naming_out.txt`; **8 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: the exclusion item is ABSENT-WITH-REASON, not crystal-native; the Fine-theorem
+attribution is `[OK]`/UNSCANNED though the direction used is the elementary one; ER=EPR is
+cross-referenced and NOT re-adjudicated; the names are RECOMMENDATIONS and the user decides; nothing feeds
+BIT-GAIN.***
+
+### R198.0 Verdicts
+
+```text
+   ITEM a  THE EXCLUSION ITEM IS REVERSED, NOT REFINED, AND CONSULT-BACKWARDS IS WHAT REVERSED IT.  The
+   [KILL]   brief's item (a) proposes exclusion-as-type: configurations exclude because they are SETS,
+   [MAND]   kinematic and definitional, with Fermi-Dirac occupation as the theorem half.  THAT SENTENCE
+            IS ALREADY BANKED AS AN ERROR.  PARTICLE.DICTIONARY.NO.FERMIONS.MASS.INVERSE.RAMIFICATION
+            reads verbatim: '"Pauli exclusion is the definition of the configuration space" CONFLATES
+            HARD-CORE EXCLUSION (occupation numbers in {0,1}, a counting constraint) WITH FERMI
+            STATISTICS (an exchange SIGN on the state vector)'
+   ITEM a2 AND THE BANKED ROW GIVES THREE INDEPENDENT REASONS THE OBJECT HAS NO FERMIONIC SECTOR: (i)
+   [MAND]   every configuration's state is 1_M/sqrt(|M|) with entries in {0, |M|^{-1/2}}, NON-NEGATIVE,
+            and A NON-NEGATIVE VECTOR CANNOT BE ANTISYMMETRIC; (ii) the odd component of the governing
+            exponential sum is IDENTICALLY ZERO since -1 lies in mu_n, so no antisymmetric lift exists
+            analytically either; (iii) composites are EXACT BOSONS, (-1)^D = +1.  AND THE VERDICT
+            SENTENCE IS UNAMBIGUOUS: "The model is hard-core BOSONIC throughout."  The fold's Z/2 is a
+            PARITY GRADING OF FUNCTIONS, "not an exchange grading of particles"
+   ITEM a3 SO WHAT IS PRESENT IS HARD-CORE EXCLUSION -- A COUNTING CONSTRAINT FOLLOWING FROM SET-NESS --
+   [CORR]   AND IT IS NOT PAULI EXCLUSION, WHICH IS AN EXCHANGE SIGN ON A STATE VECTOR.  The two
+            coincide NUMERICALLY (occupation numbers in {0,1}) and differ STRUCTURALLY, and the
+            numerical coincidence is exactly what makes the conflation tempting.  "FD OCCUPATION IS THE
+            THEOREM HALF" IS THE SAME CONFLATION IN ITS SECOND COSTUME: {0,1} occupancy is the
+            hard-core statement, not a Fermi-statistics statement
+   ITEM a4 AND THE PHENOMENA-OVER-MECHANISMS VERDICT IS ABSENT-WITH-REASON RATHER THAN CRYSTAL-NATIVE,
+   [PREC]   WHICH ALSO DISSOLVES THE DECOUPLING THE BRIEF WANTED TO OBSERVE.  The phenomenon "no two
+            occupants of one site" is present and definitional; THE PHENOMENON "FERMIONIC STATISTICS"
+            IS ABSENT at three independent levels, and its absence is a THEOREM rather than a gap.  The
+            standard CAUSE -- spin-statistics from Lorentz invariance plus microcausality -- is ALSO
+            absent, since R62 banks no boosts.  SO CAUSE AND EFFECT ARE BOTH ABSENT AND THERE IS NO
+            ORPHANED PHENOMENON TO RELOCATE: the "phenomenon present, cause relocated" reading has
+            nothing to attach to
+   ITEM b  THE BELL DISSOLUTION BANKS HERE, ON THREE ELEMENTARY STEPS.  (1) THE CRYSTAL'S OBSERVABLES
+   [EXACT]  ARE DIAGONAL IN THE CONFIGURATION BASIS -- the energy Q and the band syndromes p_r are
+   [KILL]   FUNCTIONS OF THE CONFIGURATION, assigning a number to each M, hence diagonal as operators.
+            (2) DIAGONAL OPERATORS COMMUTE -- VERIFIED DIRECTLY at (8,4,3,17), (12,4,3,13) and
+            (16,4,4,97): the maximum commutator over ALL observable pairs and ALL basis states is ZERO
+            at every cell, across 70, 495 and 1820 configurations.  (3) A COMMUTATIVE ALGEBRA OF
+            OBSERVABLES ADMITS A JOINT DISTRIBUTION FOR ALL OF THEM SIMULTANEOUSLY, and any family of
+            random variables with a joint distribution SATISFIES EVERY BELL INEQUALITY -- a joint
+            distribution simply IS a local hidden-variable model.  [Fine-theorem shape; the attribution
+            is OK and UNSCANNED, but the direction used here is the EASY one and is elementary]
+   ITEM b2 SO BELL VIOLATION IS ABSENT-WITH-REASON AND THE REASON IS STRUCTURAL RATHER THAN UNMEASURED:
+   [MAND]   THE CRYSTAL IS LOCAL-REALIST BY CONSTRUCTION AND "ENTANGLEMENT" IN THE BELL SENSE HAS NO
+            REFERENT HERE.  Not "no violation has been found" but "NO VIOLATION IS POSSIBLE", which is
+            a different and stronger statement and is the one banked
+   ITEM b3 AND THE SPLIT THE BRIEF ASKS FOR IS REAL AND SURVIVES: CONSTRAINT CORRELATIONS ARE PRESENT
+   [PLACE]  AND ARE CLASSICAL.  Fixing the weight t correlates the occupancies -- knowing t-1 positions
+            constrains the last -- exactly as a canonical ensemble's occupation numbers are correlated.
+            THAT IS A CLASSICAL CORRELATION WITH A JOINT DISTRIBUTION, and calling it entanglement
+            would be THE SAME CONFLATION ITEM (a) CAUGHT: a numerical correlation is not a nonclassical
+            one.  Two conflations of the same shape in one brief, and both are refused.  ER=EPR IS NOT
+            RE-ADJUDICATED -- R63's stipulation price and the merged cones/quantum round govern
+   ITEM c  THE FIVE-REGISTER STATEMENT BANKS WITH ITS PREAMBLE INSIDE THE ROW, NOT APPENDED TO IT: WHAT
+   [SUM]    FOLLOWS IS ONE STATEMENT IN FIVE COSTUMES, NOT FIVE RESULTS; the registers are
+   [MAND]   PRESENTATION, their multiplicity is NOT EVIDENCE, and the whole item is worth ZERO BITS.
+            ARITHMETIC -- empty sub-d excess at the tuned cell, where the 1996 weight-set pedigree
+            attaches and ONLY there.  ALGEBRAIC -- dyadic mod-p PTE rigidity, which by R188's
+            partition-equality theorem is EXACTLY the arithmetic register and not a second one.
+            GEOMETRIC/CODING -- proximity gap, vacuum uniqueness, fibre transitivity, the deployed
+            codename forms.  LOCAL-GLOBAL -- split-place rigidity, R192's second classical address.
+            STATISTICAL-MECHANICAL -- I(0) > 0 and condensation, with R124's FPRAS inversion marking
+            THIS face's negation as the operational one
+   ITEM c2 AND THE UNIVERSALITY VERDICT IS TWO PROPERTIES AND ONE REFUSAL: MANY-FACED (five classical
+   [MAND]   registers) AND WALL-PROTECTED (three method-class no-shortcut theorems), BUT *NOT LOGICALLY
+            STRONGER*.  R109's separator governs and is the fence: the number of a statement's costumes
+            says nothing about its logical strength, and ALL FIVE ARE ONE STATEMENT.  A ROUND THAT
+            ARGUED FROM FIVE FACES TO DIFFICULTY WOULD BE DOUBLE-COUNTING A SINGLE FACT FIVE TIMES --
+            which is precisely the error R197 caught in the mod-8 framing one round earlier
+   ITEM d  THE NAMES, RECOMMENDED WITH RATIONALE, THE USER DECIDING.  "mod-p PTE RIGIDITY" is
+   [PLACE]  recommended as the LITERATURE-FACING name, because it is the one a stranger could search
+            and reach the 1996 pedigree from, and because "PTE" is a standing literature term while the
+            mod-p qualifier is exactly the char-p-only content.  "DYADIC RIGIDITY" is recommended if a
+            shorter working name is wanted.  "Knife-Edge Vacuum" is evocative and less searchable;
+            "Split-Place Rigidity" is correct but presumes the local-global vocabulary.  harith STAYS
+            THE WORKING CODENAME regardless.  NAMING DISCIPLINE OBSERVED: descriptive, no person or
+            programme names, findable pedigree
+   FENCE   VERBATIM.  THE EXCLUSION ITEM IS ABSENT-WITH-REASON, NOT CRYSTAL-NATIVE: what is present is
+   [MAND]   HARD-CORE exclusion, a counting constraint, and calling it PAULI exclusion is the banked
+            conflation -- no round may write "the crystal has Pauli exclusion" in any form, and "FD
+            occupation" is the same conflation renamed.  THE MODEL IS HARD-CORE BOSONIC THROUGHOUT and
+            has NO FERMIONIC SECTOR at three independent levels; that absence is a THEOREM.  BELL
+            VIOLATION IS IMPOSSIBLE, NOT UNOBSERVED, and the commutativity is measured (max commutator
+            0 at three cells); the FINE-THEOREM ATTRIBUTION IS [OK] AND UNSCANNED though the direction
+            used is elementary.  CONSTRAINT CORRELATIONS ARE CLASSICAL and may never be called
+            entanglement.  ER=EPR IS NOT RE-ADJUDICATED HERE.  THE FIVE REGISTERS ARE ONE STATEMENT AND
+            THEIR MULTIPLICITY IS NOT EVIDENCE -- R109's separator is binding and no round may argue
+            from faces to difficulty.  THE NAMES ARE RECOMMENDATIONS ONLY.  R122's stopping line
+            untouched.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a reversed item, a
+            structural absence and one statement in five costumes supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's centrepiece is reversed rather than refined:
+*"configurations exclude because they are sets"* is verbatim the sentence
+`PARTICLE.DICTIONARY.NO.FERMIONS...` already banks as a **conflation of hard-core exclusion (a counting
+constraint) with Fermi statistics (an exchange sign)**, and that row establishes no fermionic sector at
+three independent levels — non-negative state vectors cannot be antisymmetric, the odd component of the
+governing sum vanishes identically because `−1 ∈ μ_n`, and composites are exact bosons — concluding that
+**the model is hard-core bosonic throughout**; so what is present is hard-core exclusion, "FD occupation"
+is the same conflation in a second costume, and since the standard *cause* is absent too (R62: no boosts),
+there is no orphaned phenomenon to relocate at all. The Bell half dissolves structurally and banks here:
+the crystal's observables are functions of the configuration, hence **diagonal**, hence commuting —
+measured at zero across every pair and every basis state at three cells — and a commutative algebra admits
+a joint distribution, which *is* a local hidden-variable model, so **violation is impossible rather than
+merely unobserved**, while the constraint correlations that *are* present are classical and calling them
+entanglement would repeat item (a)'s conflation exactly. And the five-register statement banks with its
+counting-law preamble written **into** the row: five costumes of one statement, many-faced and
+wall-protected but **not logically stronger** — arguing from five faces to difficulty would double-count a
+single fact five times, which is the error R197 caught in the mod-8 framing one round earlier.
+
+---
