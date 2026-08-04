@@ -11318,7 +11318,12 @@
       "fence": "THE SIXTH COSTUME TRAVELS WITH ITS LOCUS OR NOT AT ALL: \"the quadratic conjugation is a costume of the antipode\" is FALSE as stated -- the antipode is in N (translations) and the conjugation is the unit u = 1 + n/2 in H (units) -- and every citation must carry \"on the primitive locus; the identity on mu_{n/2}\". THE KNIFE-EDGE RESEMBLANCE IS NAMED, NEVER IDENTIFIED: the Pell defect is a unit-norm fact about Z[sqrt2] and the corpus's knife-edges are capacity facts; no round may merge them. NO NUMEROLOGY BEYOND THE PRICED FLAG, AND THE FLAG IS PRICED NEGATIVE -- 577's Proth form and p*'s Proth form have different origins (forced vs chosen) and their shared silhouette is not evidence of anything. R165's RATE FENCE TRAVELS wherever the squaring tower is cited: the convergence rate is a property of the approximant, not of the number. R134's identity is cited, not re-derived as new. Dictionary; A0 untouched. THE COUNTING LAW: a provenance identity, a corrected costume, a naming and a priced-away flag supply no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
       "note": "Round R173, adjudicating notes/sqrt2_numerator.md. Script experiments/r173_sqrt2_numerator.py, transcript ..._out.txt. The brief anticipated needing a hypothesis (it invoked R165's conditional-costume precedent explicitly) and the round supplied the exact one -- but the hypothesis turned out to be a PART statement rather than a numeric condition, which is R167's routing law applied to an involution instead of to an import. The Proth flag's disposal is the round's methodological item: a mechanism that forces a coincidence AND predicts its disappearance is a stronger null model than a rarity count.",
       "volatility": 1,
-      "edges": []
+      "edges": [
+        {
+          "to": "WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE",
+          "kind": "identity"
+        }
+      ]
     },
     "CHAOS.IS.THE.RENDERED.FACE.OF.ULTRAMETRIC.DESCENT.BUT.IT.IS.ABSENT.AT.FINITE.V": {
       "code": [
@@ -11446,7 +11451,23 @@
       "technique": "run the audited text's own kill-tests, classifying each listed instance as forced / composed / refused / independent, and verifying the forced class is a single theorem before counting anything",
       "track": "programme",
       "volatility": 2,
-      "edges": []
+      "edges": [
+        {
+          "to": "THE.MARKER.ROW.COORDINATE.IS.INFORMATION.NEUTRAL.THE.LEVEL.VALUATION.IS.A.NULL.AND.THE.13.ROW.LEMMA.HAS.A.1996.PEDIGREE",
+          "kind": "bounds",
+          "under": "R176's capstone audit runs its kill-tests against the banked rows the capstone cited, R159 among them; the audit's finding that three entries have the WRONG SIGN is a bound on how those rows may be used. Typed `bounds` not `needs`: the audit constrains the cited rows rather than resting on them. R159 additionally carries an R184.1 scope stamp."
+        },
+        {
+          "to": "THE.NUMERATOR.IS.THE.GALOIS.EVEN.HALF.AND.THE.CONJUGATION.IS.A.UNIT.NOT.THE.ANTIPODE",
+          "kind": "bounds",
+          "under": "R176's audit cites R173 among the capstone's rows; R173's own correction (the conjugation is a UNIT, not the antipode) is one of the sign findings the audit consolidates. Typed `bounds`: the audit constrains use of the row rather than resting on it."
+        },
+        {
+          "to": "ANGULAR.MOMENTUM.IS.THE.ROTATION.NUMBER.FILTERED.NOT.CONSERVED.AND.THE.RADIATION.IS.MADE.OF.IT",
+          "kind": "bounds",
+          "under": "R176's audit cites R172 among the capstone's rows. Typed `bounds`: the audit constrains how the row may be cited in the capstone's argument rather than depending on it."
+        }
+      ]
     },
     "THE.BRIEF.ERROR.TAXONOMY.IS.EIGHT.CATEGORIES.NOT.FIVE.AND.THE.ERRORS.LIVE.IN.THE.INTERFACE.WITH.THE.PAST": {
       "code": [
@@ -11466,7 +11487,13 @@
       "technique": "verify a self-reported taxonomy item by item against the record, then extend it with the categories the later rounds of the same window produced",
       "track": "programme",
       "volatility": 2,
-      "edges": []
+      "edges": [
+        {
+          "to": "THE.INTERACTION.LAYERS.DEBTS.ARE.ONE.DEBT.FIVE.TIMES.AND.EVERY.ONE.IS.A.NONLINEARITY",
+          "kind": "bounds",
+          "under": "R176e's process finding cites R175 among the rounds whose errors it taxonomises, and the debts row is the R175 output it constrains: the taxonomy's point is that the errors live in the INTERFACE WITH THE PAST, which is exactly what a five-times-repeated debt is."
+        }
+      ]
     },
     "THE.ODD.SECTOR.IS.A.UNIT.TORSOR.THE.MULTIPLICATIVE.TOMOGRAPHY.IS.SPREAD.AND.BLOCK.PAIRS.ARE.ODD.BLIND": {
       "code": [
@@ -11545,6 +11572,16 @@
         {
           "to": "CHAOS.IS.THE.RENDERED.FACE.OF.ULTRAMETRIC.DESCENT.BUT.IT.IS.ABSENT.AT.FINITE.V",
           "kind": "analogy"
+        },
+        {
+          "to": "THE.FOLD.IS.DISSIPATION.WITHOUT.CASCADE.BECAUSE.IT.IS.DIAGONAL.AND.THE.FREE.SPECTRUM.IS.WHITE.BY.IDENTITY",
+          "kind": "needs",
+          "under": "R178's second kill is that the shift is NILPOTENT rather than a translation, which rests on R175's diagonality/B7-intertwining result; R178a cites R175 directly."
+        },
+        {
+          "to": "THE.LAYER.DECOMPOSITION.IS.THE.FLUX.DECOMPOSITION.AND.R15.3.IS.A.MULTIPLICITY.NOT.A.FLUX.QUANTIZATION",
+          "kind": "bounds",
+          "under": "R178 BOUNDS how R155 may be read rather than resting on it. R155 banked that layer k IS the nontrivial-flux class of the level-k ring, so the LABEL recurs at every level unchanged -- R178b3 names this \"the one thing that looks periodic and is not\", because the labelled OBJECTS have strictly decreasing cardinality n/2^k (checked independently at v = 4, 6, 10, 20, no repeats). A constant name across levels does not close time. Typed `bounds` not `needs`: R178's kill is established by its own cardinality and nilpotency checks, so it does not rest on R155's measurement."
         }
       ]
     },
@@ -11572,6 +11609,11 @@
           "to": "WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE",
           "kind": "bounds",
           "under": "R134's 29-list null model already priced 408's idoneal membership as an ORDINARY event, with an explicit NOT-SAYABLE list (that any of it derives, explains, predicts or constrains v = 408). R178f2 shows the proposed idoneal-to-2-elementary-class-group stitch is a CLASSICAL EQUIVALENCE and therefore a restatement rather than an independent landing, so R134's null bounds it unchanged and adding the equivalent characterization cannot raise the score."
+        },
+        {
+          "to": "THE.NUMERATOR.IS.THE.GALOIS.EVEN.HALF.AND.THE.CONJUGATION.IS.A.UNIT.NOT.THE.ANTIPODE",
+          "kind": "needs",
+          "under": "R178e/f/g's pricing re-derives from the curve film against the banked 577/408 provenance, which R173 established as the Galois-EVEN half of the unit power; the volcano pricing and R134's null model are the two banked comparators, and R173 is what fixes the arithmetic side of the comparison."
         }
       ]
     },
@@ -11599,6 +11641,11 @@
           "to": "SPORADICS.VANISH.EXACTLY.ON.THE.CUT.AND.NEVER.OUTSIDE.IT.WHICH.IS.NON.PROPAGATION.MEASURED",
           "kind": "bounds",
           "under": "R184 tightens R177(c)'s mechanism and demotes its status: the measurement stands, but the zero is FORCED by R159's valuation-exactly-1 through the norm identity, so it is a COROLLARY rather than an independent anomaly, and its ~7% null comparison is void (unconditioned null vs an algebraically conditioned zero). An R177 correction block is appended to ROUTES. What survives of R177(c) is the one-way implication: together with R159 it gives v_p(G(zeta^1)) = 1 exactly, the first-orderness."
+        },
+        {
+          "to": "THE.MARKER.ROW.COORDINATE.IS.INFORMATION.NEUTRAL.THE.LEVEL.VALUATION.IS.A.NULL.AND.THE.13.ROW.LEMMA.HAS.A.1996.PEDIGREE",
+          "kind": "measures",
+          "under": "R184a RE-MEASURES R159 rather than resting on it, and says so: exact integer arithmetic on Z[x]/(x^{n/2}+1) gives v_p(N_0) = 1 at 4520/4520 and 11504/11504 sporadic pairs, \"CONFIRMING R159 INDEPENDENTLY OF ITS OWN PIPELINE\", with block pairs at N_0 = 0 exactly (168/168, 423/423). Typed `measures` not `needs` deliberately: a `needs` edge from this THM onto a MEASURED row would demand an emp_flag asserting the theorem leans on the measurement, which inverts what R184a actually did. NOTE: both ends carry R184.1 scope stamps (R159's constancy; R184's first-orderness) -- read both note fields."
         }
       ]
     },
@@ -11626,6 +11673,16 @@
           "to": "DYNAMICS.EXTENSION.STANDS.STATICS.AS.STATIONARY.MEASURE.AND.THE.FPRAS.ROUTE.WOULD.DISPROVE.HARITH",
           "kind": "needs",
           "under": "R124 supplies the inversion polarity that types this round's targets: a concentration statement about sporadic COUNTS is exactly the shape whose proof would DISPROVE harith, so target (d) (counts across p via Lang-Weil/monodromy) carries the fence while the locus-type targets (exactly-the-cut, the increment lemma) do not. The non-conflation is mandatory and is observed throughout."
+        },
+        {
+          "to": "THE.MARKER.ROW.COORDINATE.IS.INFORMATION.NEUTRAL.THE.LEVEL.VALUATION.IS.A.NULL.AND.THE.13.ROW.LEMMA.HAS.A.1996.PEDIGREE",
+          "kind": "needs",
+          "under": "R184c/d/e's walls are re-derived under R184a2's corrected framing, which rests on R159's coordinate theorem and level-valuation null; R184c/d/e cites R159 directly. BOTH ENDS CARRY R184.1 SCOPE STAMPS (R159's constancy; R184's valuation gap, whose strong form the addendum FALSIFIED) -- read both note fields."
+        },
+        {
+          "to": "SPORADICS.VANISH.EXACTLY.ON.THE.CUT.AND.NEVER.OUTSIDE.IT.WHICH.IS.NON.PROPAGATION.MEASURED",
+          "kind": "needs",
+          "under": "R184c/d/e's registered targets are stated against R177(c)'s exactly-the-cut measurement, which R184a re-typed as a corollary of the valuation identity. Both ends carry R184.1 scope stamps (R177(c)'s zero; R184's valuation gap)."
         }
       ]
     },
