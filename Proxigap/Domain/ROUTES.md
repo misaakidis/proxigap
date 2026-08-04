@@ -40197,3 +40197,123 @@ branch the informative one and would place the whole class-group apparatus exact
 pattern predicts.
 
 ---
+
+## R193+R194 (merged — GR: the field equations and the metric) — **the crystal derives the equation-of-state content and refuses the tensor form**, and the refusal now has a *fourth* and sharpest ground: the Pontryagin stitch **fails its precondition** because a metric pairs a space with **itself** while duality pairs `G × Ĝ`, and identifying `Ĝ ≅ μ_n` requires *choosing* a primitive root — the identifications form a torsor under `(ℤ/n)^*` with `n/2` elements and no canonical one. **The failure is the result**: a signature needs a canonical self-pairing valued in an *ordered* field, and the crystal has neither, so the signature is **not merely absent but not definable**. Both observation-touching rows are **declined** under the rendering-map law, and the four-round "pattern" is banked as **method, refused as mechanism** (2026-08-04)
+
+*Adjudicates `notes/derive_gr.md` and `notes/metric_tensor_crystal.md`, merged on the reasoner's proposal
+and the coordinator's approval. Verification in `experiments/r193_194_gr_merged.py`, transcript
+`experiments/r193_194_gr_merged_out.txt`; **8 cites checked mechanically, ALL PRESENT**. **Fences verbatim:
+DICTIONARY LAYER THROUGHOUT — no tensor-form claim anywhere; the Jacobson NAME is `[OK]`/UNSCANNED and is
+held separate from the argument-shape; the GW liability is restated UNSOFTENED; the two
+observation-touching placements are DECLINED for want of a rendering map; nothing feeds BIT-GAIN.***
+A CONSOLIDATION round — R55/R147/R160/R62 are stitched, not re-minted.
+
+### R193.0 Verdicts
+
+```text
+   ITEM a  THE CONSOLIDATION DUTY DISCHARGED FIRST, AND THE GR DICTIONARY IS NOT EMPTY.  The banked
+   [STITCH] spine, verified present: TIME IS FOLD DEPTH (R147, "the model's dynamics proper is the
+            fold"); SPACE NEVER WARPS -- the in-model phenomenon is CONTRACTION, NOT CURVATURE (R160);
+            THE PAST CONE IS ULTRAMETRIC with no common past; NO BOOSTS IS A THEOREM (R62: the model
+            has the Lorentz-shaped GROUP and not the Lorentz-shaped GEOMETRY); and the anomaly
+            exponent is the signature mod 8.  NOTHING BELOW RE-MINTS ANY OF THESE
+   ITEM b  THE FIVE THEOREMS ARE A STITCH FAMILY, AND ONE CARRIES ITS FENCE *INSIDE* THE ROW.  (1)
+   [PLACE]  EQUIVALENCE PRINCIPLE, EXACT -- the fold is CONTENT-BLIND, acting on positions and not on
+            what occupies them, so infall is universal with hitting time v; exact rather than
+            approximate BECAUSE there is no coupling to differ between test bodies.  (2) FOCUSING --
+            each step halves the cell count, giving theta = -ln 2 per step, UNIFORM, WITH NO SHEAR
+            TERM: Raychaudhuri's sigma^2 has no referent because the contraction is isotropic by
+            construction.  FLAGGED AS A DIFFERENCE, NOT AN APPROXIMATION -- a congruence with no shear
+            is not a limiting case of one with small shear; THE TERM IS ABSENT, NOT SMALL.  (3)
+            CLAUSIUS, WITH R174c's FENCE AS PART OF THE STATEMENT AND NOT APPENDED TO IT: the Landauer
+            accounting gives delta Q = T dS with exact constants ON THE BRANCH READING, in which the
+            temperature is a property of a CHOSEN BRANCH of the fold history and NOT of the
+            configuration alone -- so T is not a state function of the crystal and the relation is
+            exact ONLY along a branch.  Stated any other way it overstates.  (4) AREA LAW = HALF THE
+            SPECTRUM (R142d) plus the budget boundary (R148).  (5) CONSERVATION/BIANCHI = ACCESSIBLE +
+            LEDGER = log2 C(n,t) (R157) -- THE BIANCHI ROLE PLAYED BY AN ARITHMETIC IDENTITY, the
+            cleanest of the five and the most clearly a dictionary row rather than a derivation
+   ITEM c  THE ASSEMBLY VERDICT: THE CRYSTAL DERIVES THE EQUATION-OF-STATE CONTENT AND REFUSES THE
+   [SUM]    TENSOR FORM.  By the equation-of-state argument-shape, five inputs of this kind are what
+   [MAND]   the field equations follow FROM when the tensor dressing exists.  THE DRESSING IS ABSENT
+            THREE WAYS AS BRIEFED -- R62's no-boosts theorem, the stress-tensor repair (R171b), and the
+            three failed curvatures under R160's SPACE NEVER WARPS -- AND ITEM (d) ADDS A FOURTH,
+            SHARPER THAN ALL THREE BECAUSE IT IS ABOUT THE PAIRING RATHER THAN THE GROUP.  THE JACOBSON
+            NAME IS HELD SEPARATE: the ARGUMENT-SHAPE is adjudicated here on its own structure, the
+            ATTRIBUTION is [OK] AND UNSCANNED pending the scanner, and IF THE ATTRIBUTION FAILS THE
+            ASSEMBLY VERDICT IS UNAFFECTED
+   ITEM d  THE PONTRYAGIN STITCH FAILS ITS PRECONDITION, AND THE FAILURE IS THE RESULT.  A METRIC IS A
+   [KILL]   PAIRING OF A SPACE WITH *ITSELF*, g : V x V -> k; PONTRYAGIN DUALITY PAIRS A GROUP WITH ITS
+   [EXACT]  *DUAL*, G x Ghat -> C^*.  DIFFERENT TYPES.  Making the Fourier pairing a self-pairing
+            requires IDENTIFYING Ghat WITH G, and for mu_n that identification is NOT CANONICAL -- it
+            needs a CHOSEN primitive root.  COUNTED at v = 3, 4, 6, 10, 20: the identifications form a
+            TORSOR UNDER (Z/n)^* with phi(n) = n/2 elements (524288 at the prize) AND NO DISTINGUISHED
+            MEMBER.  SO THE SELF-PAIRING EXISTS ONLY AFTER A CHOICE AND THE STITCH FAILS AS STATED
+   ITEM d2 AND THE FAILURE IS A CANDIDATE HOME FOR THE SIGNATURE ABSENCE, WHICH IS WHY IT IS WORTH MORE
+   [EXACT]  THAN THE STITCH WOULD HAVE BEEN.  A SIGNATURE is a property of a CANONICAL SELF-PAIRING
+            VALUED IN AN ORDERED FIELD -- one counts positive and negative eigenvalues.  THE CRYSTAL'S
+            PAIRING IS VALUED IN ROOTS OF UNITY, WHICH ARE NOT ORDERED, AND IT IS NOT CANONICALLY A
+            SELF-PAIRING AT ALL.  SO THE SIGNATURE IS NOT MERELY ABSENT -- IT IS NOT DEFINABLE, FOR TWO
+            INDEPENDENT REASONS: no canonical self-pairing (needs a chosen root) and no ordering on the
+            value group.  THAT IS SHARPER THAN R62's ABSENCE, WHICH IS ABOUT THE GROUP; THIS ONE IS
+            ABOUT THE PAIRING, AND THE TWO ARE INDEPENDENT
+   ITEM d3 WHAT SURVIVES OF THE STITCH, STATED WITHOUT THE IDENTIFICATION: THE FOURIER TRANSFORM PLAYS
+   [LENS]   THE BOOKKEEPING ROLE INDICES PLAY -- moving between a space and its dual, with Plancherel
+            as the compatibility -- AND THAT IS A DUALITY, NOT A METRIC.  Raising and lowering are
+            index gymnastics on ONE space; Fourier moves between TWO.  R43/R44's duality apparatus is
+            CITED, NOT RE-MINTED, and no metric is claimed
+   ITEM e  THE RENDERING-MAP LAW APPLIED, AND BOTH OBSERVATION-TOUCHING PLACEMENTS ARE DECLINED.
+   [MAND]   LAPSE <-> BUDGET: the lapse is a metric component of a spacetime RENDERING and the budget
+   [PREC]   is a banked in-model quantity; NO RENDERING MAP EXISTS between them -- the same missing map
+            R165a banks on the spectral side.  THE PLACEMENT IS DECLINED AS A PHYSICAL IDENTIFICATION
+            and kept ONLY as the in-model statement that the budget is exhausted at the boundary, which
+            is R148's content and needs no lapse.  THE NO-HAIR INVENTORY: "mass = weight" and "spin =
+            filtered residue" place OBSERVED quantities onto in-model ones with NO MAP EXHIBITED, so
+            BOTH ARE DECLINED AS IDENTIFICATIONS and kept as VOCABULARY.  THE CHARGE SLOT BEING
+            STRUCTURALLY EMPTY SURVIVES, because it is an in-model statement -- the model has no third
+            label -- and needs no map
+   ITEM f  THE FOUR-ROUND PATTERN IS BANKED AS METHOD AND REFUSED AS MECHANISM.  The tally is real:
+   [CORR]   R189 Serre FAILED ON SCOPE (unconditional vs only-at-even-v); R191 the ternary seat FAILED
+            ON ACTION (gcd(3, 2^20) = 1); R192 h-minus FAILED ON INVOLUTION (conjugation preserves row
+            parity); R194 Pontryagin FAILED ON TYPE (G x Ghat is not V x V).  BUT THOSE ARE FOUR
+            DIFFERENT CAUSES, AND GROUPING THEM AS ONE "INVOLUTION/SCOPE MISMATCH" WOULD BE THE
+            RESTATEMENT-FAMILY ERROR R176 CATALOGUED AND R189 AVOIDED.  WHAT IS COMMON IS NOT THE
+            MECHANISM BUT THE DISCIPLINE: A PRECONDITION TEST WAS AVAILABLE AND CHEAP IN EVERY CASE,
+            AND IN EVERY CASE IT DECIDED THE ITEM BEFORE ITS CONTENT WAS REACHED.  That is a statement
+            about METHOD, not about the objects, and it is banked as one
+   FENCE   VERBATIM.  DICTIONARY LAYER THROUGHOUT AND NO TENSOR-FORM CLAIM ANYWHERE: the crystal
+   [MAND]   derives the EQUATION-OF-STATE CONTENT and refuses the tensor form, now on four independent
+            grounds.  THE JACOBSON NAME IS [OK] AND UNSCANNED and is held separate from the
+            argument-shape, which is adjudicated on its own structure; a failed attribution does not
+            touch the verdict.  THE GW LIABILITY IS RESTATED UNSOFTENED AND INSIDE THIS ROW: A SKELETON
+            WITH EXACT CLAUSIUS DOES NOT RADIATE -- R172d's two named requirements and propagation
+            remain missing, and nothing here supplies either.  THE CLAUSIUS ROW IS BRANCH-READING ONLY
+            (R174c) and T is not a state function.  THE SHEAR ABSENCE IS A DIFFERENCE, NOT AN
+            APPROXIMATION.  THE SIGNATURE IS NOT DEFINABLE, and that is an absence about the PAIRING,
+            independent of R62's absence about the GROUP.  LAPSE<->BUDGET AND THE NO-HAIR MASS/SPIN
+            ROWS ARE DECLINED FOR WANT OF A RENDERING MAP and may not be cited as identifications.
+            R169's freeze corrections and R171c's type-degeneration singularity are the registered
+            residuals and are unchanged.  R122's stopping line untouched.  Dictionary throughout; A0
+            untouched.  THE COUNTING LAW: a dictionary assembly, a refused stitch and two declined
+            placements supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The merged round's assembly verdict lands where the brief predicted —
+**the crystal derives the equation-of-state content of GR exactly and refuses its tensor form** — with the
+five skeleton theorems stitched rather than re-minted and the Clausius row carrying R174c's branch fence
+*inside* its statement (temperature is a property of a chosen branch, not a state function, so the
+relation is exact only along a branch). The decisive new work is the Pontryagin precondition, and it
+**fails**: a metric pairs a space with *itself* while duality pairs `G × Ĝ`, and the identification
+`Ĝ ≅ μ_n` requires a chosen primitive root — the identifications form a torsor under `(ℤ/n)^*` with
+`n/2 = 524288` elements at the prize and no canonical member — so the stitch cannot be made as stated.
+**The failure is worth more than the stitch would have been**, because it locates the signature absence
+precisely: a signature is a property of a *canonical self-pairing valued in an ordered field*, and the
+crystal has neither, so the signature is not merely absent but **not definable** — an absence about the
+*pairing*, independent of and sharper than R62's absence about the *group*, and a fourth ground for
+refusing the tensor form. Both observation-touching rows are **declined** under the rendering-map law
+(lapse↔budget and the no-hair mass/spin identifications survive only as vocabulary; the empty charge slot
+survives as an in-model statement needing no map), and the four-round failure tally is banked as **method
+and refused as mechanism** — four different causes, one cheap discipline.
+
+---
