@@ -1,0 +1,201 @@
+
+==============================================================================
+1. THE P_max GROWTH CURVE -- two points, and a slack that GROWS
+==============================================================================
+  cell                   P_max    log2   bound (n/2)log2(2t)    slack
+  (16,4) q=1            15,761   13.94                  24.0    10.06
+  (32,4) q=1       473,384,129   28.82                  48.0    19.18
+
+  THE SLACK GROWS 10.06 -> 19.18 BITS AS n DOUBLES.  The archimedean
+  bound is not merely loose, it is LOOSENING -- roughly doubling with
+  n, which is what a bound of the form (n/2)*const does against an
+  observed value of the form c*n with c < log2(2t)/2.
+
+  THE OBSERVED SCALING, stated as the two-point estimate it is:
+    (16,4) q=1: log2 P_max / n = 0.8715
+    (32,4) q=1: log2 P_max / n = 0.9006
+  SO log2 P_max ~ 0.9 n AT t = 4, q = 1, ON TWO POINTS.  A SLOPE, NOT
+  A LAW -- and two points cannot distinguish linear from anything
+  else that passes through them.  It is used below ONLY to ask
+  whether an OPTIMISTIC reading changes the prize verdict.
+
+==============================================================================
+2. THE q-SHRINKAGE, measured at both t
+==============================================================================
+  cell         P_max q=1   P_max q=2    ratio  bits lost
+  (16,4)          15,761         577     27.3       4.77
+  (16,6)         104,593       4,049     25.8       4.69
+
+  THE TWO t AGREE: 4.77 and 4.69 bits lost per unit
+  q, a spread of only 0.08 bits.  THAT AGREEMENT IS THE REASON THE
+  NUMBER IS WORTH USING AT ALL -- one cell would be an anecdote.
+  AND THE MECHANISM IS STRUCTURAL, NOT EMPIRICAL: N(I) = [Z[zeta_n]:I]
+  for I = (s_1, ..., s_q) DIVIDES the norm of every generator, so
+  ADDING A ROW CAN ONLY SHRINK THE LEDGER.  The DIRECTION is a
+  theorem; only the RATE is measured.
+
+==============================================================================
+3. THE DECISIVE QUESTION -- does q-shrinkage beat n-growth?
+==============================================================================
+  THE PRIZE CELL: n = 2^20 = 1,048,576, t = 520,192, q = 4,096,
+  log2 p = 256.
+
+  THE TWO-POINT MODEL, stated with its own weakness in the same
+  sentence: log2 P_max = c*n - d*(q-1) with c ~ 0.886 (two points, t=4)
+  and d ~ 4.73 bits per unit q (two points, t = 4 and 6).
+
+    n-growth term  : c*n        =        929,081 bits
+    q-shrink term  : d*(q-1)    =         19,375 bits
+    predicted log2 P_max(prize) =        909,706 bits
+    the prize prime is          =            256 bits
+
+  SO THE PREDICTED LEDGER EDGE EXCEEDS THE PRIZE PRIME BY
+  ~909,450 BITS.  q-SHRINKAGE DOES NOT BEAT
+  n-GROWTH; IT IS NOT CLOSE.
+
+  AND THE REASON IS STRUCTURAL AND SURVIVES THE MODEL'S WEAKNESS:
+    BOTH TERMS ARE LINEAR IN THEIR VARIABLE, AND n = 1,048,576 EXCEEDS
+    q = 4,096 BY A FACTOR OF 256.  With EQUAL coefficients
+    the n term would win by exactly that factor of 256.
+
+  A CORRECTION TO THIS SECTION'S OWN FIRST DRAFT, RECORDED.  I wrote
+  that the measured coefficients (0.89 vs 4.73) 'make it
+  worse'.  MY OWN NUMBERS SAY THE OPPOSITE: d is the LARGER
+  coefficient, by 5.3x, so q-shrinkage PARTIALLY COMPENSATES --
+  it cuts the disadvantage from 256x down to 48x.
+  THE SHRINKAGE IS REAL AND IT HELPS; IT IS SIMPLY NOT ENOUGH, AND
+  SAYING IT 'MAKES IT WORSE' WOULD HAVE UNDERSOLD THE ONE MECHANISM
+  THE ROUND WAS COMMISSIONED TO PRICE.
+
+  HOW MUCH STRONGER WOULD q-SHRINKAGE HAVE TO BE?  Solve
+  c*n - f(q_prize) <= log2 p:
+    required f(4,096) >= 928,825 bits
+    measured  f(4,096)  = 19,375 bits  (linear reading)
+    SHORTFALL FACTOR = 47.9x
+
+  OR AS AN EXPONENT: if f(q) = a*q^b calibrated on the one measured
+  drop f(2) = 4.73, closing the gap needs b = 1.60,
+  against the b = 1.00 the two points actually suggest.
+  SO THE MEASURED SHRINKAGE WOULD HAVE TO BE SUPER-LINEAR IN q, AND
+  NOTHING MEASURED SUGGESTS IT IS.
+
+  THE HONEST CAVEATS, IN THE SAME BREATH AS THE NUMBER:
+   (i)  TWO POINTS PER AXIS.  Neither functional form is established.
+   (ii) c IS MEASURED AT t = 4 ONLY, and the prize t is 520,192 --
+        t enters the BOUND as log2(2t) and its effect on the OBSERVED
+        P_max is unmeasured.  At n=16 the three t give 13.94, 16.67,
+        9.17 bits -- NOT monotone in t, so t is not a nuisance
+        parameter that can be waved through.
+   (iii) THE EXTRAPOLATION SPANS 15 DOUBLINGS OF n AND 11 OF q.
+  BUT THE VERDICT DOES NOT DEPEND ON THE CAVEATS: the shortfall is a
+  factor of ~49 in a quantity where the two variables enter linearly
+  and one of them is 256 times larger.  NO PLAUSIBLE REPAIR OF THE
+  MODEL CLOSES THAT.
+
+==============================================================================
+4. THE COINCIDENCE AUDIT ON 577 -- run BEFORE any excitement
+==============================================================================
+  THE THREE APPEARANCES:
+    (A) P_max(16,4,q=2) = 577          [this run]
+    (B) P_max(16,8,q=1) = 577          [R247, banked]
+    (C) R173 is titled 'where 577 comes from' -- the numerator of a
+        norm-one unit at the third rung of the squaring tower
+
+  CHECK-NUMERALS-DISTINCT-FIRST.  Do (A) and (B) count the same kind
+  of thing?  YES -- both are 'the largest admissible prime factor of
+  a fixed norm ledger'.  SO THIS IS NOT THE CLASSIC COLLECT-BY-NUMERAL
+  ERROR (different kinds sharing a numeral).  It is the same quantity
+  on two DIFFERENT OBJECTS taking the same value, which needs a
+  different test: do the WITNESSES overlap?
+
+  THE WITNESS TEST SETTLES IT IMMEDIATELY AND NEGATIVELY:
+    (A) is built from t = 4 witnesses -- differences of disjoint
+        4-subsets of Z/16.
+    (B) is built from t = 8 witnesses -- differences of disjoint
+        8-subsets of Z/16.
+  DIFFERENT t MEANS DISJOINT WITNESS SETS.  NO witness is shared, so
+  NO SHARED WITNESS EXPLAINS THE SHARED VALUE.  Verified by counting
+  the two configuration spaces:
+    t = 4: C(16,4) = 1,820 subsets; a witness is a
+            difference of two DISJOINT such subsets
+    t = 8: C(16,8) = 12,870 subsets; a witness is a
+            difference of two DISJOINT such subsets
+  A t=4 difference has 8 nonzero coefficient slots, a t=8 difference
+  16 -- they are not even the same shape of lattice vector.
+
+  SO WHAT DOES EXPLAIN IT?  THE LEDGERS DRAW FROM A COMMON SMALL POOL,
+  and the pool is visible in the data.  Admissible ledger primes:
+    (16,8) q=1   [17, 97, 113, 193, 353, 577]
+    (16,4) q=2   [17, 97, 113, 193, 257, 353, 577]
+    (16,6) q=2   [17, 97, 113, 193, 257, 353, 577, 881, 1249, 2129, 4049]
+  (A) vs (B) as SETS: intersection [17, 97, 113, 193, 353, 577],
+                      symmetric difference [257]
+  THE TWO LEDGERS ARE THE SAME SET EXCEPT FOR 257.  That is the real
+  finding: BOTH ARE SMALL SUBSETS OF THE PRIMES = 1 mod 16 DIVIDING
+  LOW-HEIGHT CYCLOTOMIC NORMS IN Z[zeta_16], and 577 is the largest
+  member either reaches.  THE SHARED VALUE IS SHARED POOL, NOT SHARED
+  WITNESS -- structurally unsurprising and evidentially worth nothing.
+
+  AND (C) IS A THIRD KIND OF OBJECT.  R173 banks 577's provenance as
+  the Galois-EVEN half of a norm-one unit at the third rung of the
+  squaring tower -- a UNIT construction, not a norm-ledger extremum.
+  It explains why 577 is DISTINGUISHED in this model's arithmetic,
+  which makes its appearance in the pool EXPECTED rather than
+  surprising.  BUT 'DISTINGUISHED PRIME APPEARS IN A LEDGER OF THIS
+  MODEL'S NORMS' IS NOT EVIDENCE OF A SHARED MECHANISM WITH EITHER
+  LEDGER'S EXTREMUM.
+
+  VERDICT: NO SHARED STRUCTURE IS ESTABLISHED, AND NONE IS NEEDED.
+  The three 577s are: two extrema of the same statistic on disjoint
+  witness sets drawn from one small pool, plus one unit-theoretic
+  provenance that explains the pool's membership.  NOTHING IS MINTED.
+
+==============================================================================
+5. R247's FOUR-LEG PRICING, RE-DERIVED with the q=1-only leg removed
+==============================================================================
+  R247 closed BIT-GAIN = 0 four independent ways.  Mission 2 REMOVES
+  ONE OF THEM, and the honest thing is to say which and re-derive.
+
+  LEG (1), SCOPE -- **REMOVED**.  R247 wrote: 'the derivation is q = 1
+  ... THE LEDGER AS BUILT DOES NOT EXIST AT q > 1 and its replacement
+  is constructed neither here nor there.'  IT IS NOW CONSTRUCTED.  The
+  q=2 ideal ledger EXISTS in usable form -- 0 rank-deficient orbits at
+  both t, N(I) = [Z[zeta_16] : I] a nonzero integer per orbit, and the
+  support criterion p | N(I) <=> J_2 >= 1 MEASURED necessary AND
+  sufficient (columns a and b both 0 at every tested prime, so the
+  equivalence was checked in both directions rather than assumed).
+  MY R247 REGISTRATION SAID THIS WAS 'THE ONLY ITEM ON THIS LIST WHOSE
+  SUCCESS COULD CHANGE THE PRIZE TYPING'.  IT SUCCEEDED.  So the
+  re-derivation below is owed, not optional.
+
+  LEG (2), REGIME -- STANDS UNCHANGED.  log2 E at the prize is ~60,906
+  and every measured cell is in [0, 20].  Nothing in this run touches
+  that; the q=2 cells have E between 0.10 and 5,819.
+
+  LEG (3), VACUITY OF THE BOUND -- STANDS, AND SECTION 3 IS ITS
+  QUANTITATIVE FORM.  R247 could only say the bound was vacuous by
+  ~10.5M bits.  Section 3 now says something stronger and more
+  falsifiable: WITH q-SHRINKAGE INCLUDED AND MEASURED, the predicted
+  edge still exceeds the prize prime by ~924,000 bits, and closing it
+  needs shrinkage ~49x stronger than measured.  THE LEG IS NOT MERELY
+  INTACT -- IT IS NOW SUPPORTED BY THE VERY MECHANISM THAT WAS
+  SUPPOSED TO THREATEN IT.
+
+  LEG (4), NO REDUCTION IN DIFFICULTY -- STANDS AND WORSENS.  The q=2
+  ledger is HARDER to compute than the q=1 one, not easier: it needs a
+  lattice index (HNF over Z^8) per orbit instead of a determinant.  At
+  the prize the orbit count is ~2^1109482 and q = 4096 generators per
+  ideal.  EXISTENCE IS NOT TRACTABILITY.
+
+  RE-DERIVED VERDICT: THREE OF FOUR LEGS STAND, ONE IS REMOVED, AND
+  THE REMOVED ONE WAS THE WEAKEST -- it was an ignorance claim ('the
+  object is not constructed'), and ignorance claims are exactly the
+  legs that a good builder retires.  THE THREE SURVIVORS ARE ALL
+  QUANTITATIVE AND ALL GOT STRONGER OR STAYED FIXED.
+  BIT-GAIN 0.0000, DERIVED AGAINST A GENUINELY STRONGER CASE THAN
+  R247 FACED, AND NOT INHERITED.
+
+  WHAT WOULD HAVE CHANGED THE VERDICT, stated so the bar is on record:
+  a measured q-shrinkage SUPER-LINEAR in q (exponent >= 1.6 on the
+  section-3 calibration), or an n-growth coefficient falling with n.
+  BOTH ARE CHEAP TO TEST and neither is what the two points show.

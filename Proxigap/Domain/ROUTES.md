@@ -48250,3 +48250,234 @@ invariant).
    or computation on it.  BIT-GAIN 0.0000.  RENDERING MAP: MISSING and
    DECLINED on every contact with a measured z.
 ```
+
+## R249 (the n=32 ledger and the q=2 ideal ledger, adjudicated; commit eff7704) — **my R247 OPEN item RESOLVES YES and it was the one I registered as "the only item whose success could change the prize typing": the q>1 ledger EXISTS in usable form — 0 rank-deficient orbits at both `t`, `N(I) = [ℤ[ζ₁₆] : I]` a nonzero integer per orbit, and the support criterion `p | N(I) ⟺ J₂ ≥ 1` MEASURED necessary AND sufficient in both directions (columns `a` and `b` zero at every tested prime) rather than assumed. So R247's four-leg close LOSES A LEG and the re-derivation is owed, not optional.** It is re-derived here and **the verdict survives against a genuinely stronger case, because the mechanism commissioned to threaten it now SUPPORTS it: the two-variable question `P_max(n,q)` is well-posed for the first time, and answering it is a computation.** `log₂P_max ≈ 0.886n` (two points, 13.94 at n=16 → 28.82 at n=32) against `≈ 4.73` bits lost per unit `q` (two points, **4.77 and 4.69 at t=4 and t=6 — agreeing to 0.08 bits**). At the prize that gives **929,081 − 19,375 = 909,706 bits against a prize prime of 256 — q-shrinkage would have to be ~48× stronger, i.e. super-linear at exponent 1.60 against the 1.00 the points show.** **And a correction to this round's own first draft: I wrote that the measured coefficients "make it worse" — my own numbers say the opposite. `d` is 5.3× the larger, so q-shrinkage genuinely COMPENSATES, cutting the disadvantage from 256× to 48×. It helps; it is simply not enough.** The 577 coincidence audit runs **before** any excitement and returns **no shared structure**: the two ledgers have **disjoint witness sets by construction** (t=4 vs t=8), and their admissible prime sets are identical **except for 257** — shared pool, not shared witness (2026-08-04)
+
+*Adjudicates `experiments/ledger_n32_and_q2.py` / `_out.txt`. Checking in `experiments/r249_n32_q2_adjudication.py`, transcript `..._out.txt`. **Provenance logged: builder-authored machinery, its run died on a Fraction-under-comma-format print bug at line 837 AFTER all computation completed, one line fixed by the coordinator and re-run deterministically (161s). No census re-run here. Counting law at absolute full strength; BIT-GAIN 0; A0 untouched.***
+
+### R249.0 THE GATE — verified first, as always
+
+```text
+   ITEM g1  THE GATE REPRODUCES THE ENTIRE BANKED (16,4) CELL BEFORE n=32 IS
+   [OK]     TRUSTED, and through a DIFFERENT REPRESENTATION, which is what
+            makes it worth more than a re-run: the pipeline's unit of account
+            is the FOLDED WITNESS w-class with pair mass, not the ordered-pair
+            orbit R247 used.  Reproduced: pair mass 900,480; the 283-value
+            norm set; S(l) and V(l) for ALL 109 ledger primes; P_max = 15,761;
+            R246's census values at p = 17, 97, 449; and the exact predictor
+            at p = 97, 15,761 and 15,809 (the first admissible past P_max,
+            forced to 0).  m(l) is correctly NOT compared -- its granularity
+            differs by construction, and the transcript says so rather than
+            quietly matching the comparable columns only
+
+   ITEM g2  AND THE STRUCTURAL DROPS ARE ASSERTED, NOT ASSUMED: block-block
+   [OK]     w = 0 at 420 = C(8,2)*C(6,2) at n=16 and 10,920 = C(16,2)*C(14,2)
+            at n=32, both checked against the w = 0 hash mass
+```
+
+### R249.1 (a) MISSION 1 — the second growth point, and a slack that GROWS
+
+```text
+   ITEM a1  THE CURVE NOW HAS TWO POINTS AT t = 4, q = 1:
+   [MEAS]     (16,4)  P_max = 15,761      = 2^13.94   bound 24 bits  slack 10.06
+              (32,4)  P_max = 473,384,129 = 2^28.82   bound 48 bits  slack 19.18
+            THE SLACK NEARLY DOUBLES AS n DOUBLES.  The archimedean bound is
+            not merely loose, it is LOOSENING -- exactly what a bound of the
+            form (n/2)*log2(2t) does against an observed c*n with
+            c < log2(2t)/2.  ANY FUTURE USE OF THAT BOUND MUST CARRY THIS:
+            it is a correct upper bound and a worsening estimate
+
+   ITEM a2  THE OBSERVED SLOPE: log2 P_max / n = 0.8715 and 0.9006 at the two
+   [MEAS]   points, so log2 P_max ~ 0.9 n.  A SLOPE, NOT A LAW -- two points
+            cannot distinguish linear from anything else through them, and it
+            is used below ONLY to ask whether an optimistic reading changes
+            the prize verdict
+
+   ITEM a3  WHICH PART OF R247's REGISTRATION IS DISCHARGED -- stated exactly,
+   [PART]   because "partially" is not a verdict.  R247 registered the ledger
+            MECHANISM as a DERIVED EXPECTATION at other n, on the ground that
+            "the derivation uses nothing about n".
+              DISCHARGED: the EXISTENCE and EXACTNESS of the ledger and its
+                predictor at a NEW n.  N_J had 0 mismatches at 8 primes at
+                (32,4), including two past P_max forced to zero, and the
+                J-histogram again shows the generic killed witness has J = 1
+                -- one of the 16 primes above p, not all.  The derived
+                expectation is now a measurement at a second n.
+              NOT DISCHARGED: the VARIANCE IDENTITY (Var/mean = size-biased
+                mean block size minus mean).  This run computed no variance
+                windows at n=32, so R247's registration of that identity as an
+                open falsifiable prediction STANDS UNTOUCHED at every n > 16.
+            THE TWO HALVES OF THAT REGISTRATION HAVE NOW SEPARATED, and a
+            future round must not cite the discharged half as covering both
+```
+
+### R249.2 (b) MISSION 2 — the OPEN item resolves YES, and R247's pricing is re-derived
+
+```text
+   ITEM b1  THE EXISTENCE VERDICT, AND IT IS AGAINST MY OWN REGISTRATION.
+   [RESOLVE] R247 registered: "the q > 1 ledger is the one that would matter
+            and is UNCONSTRUCTED ... REGISTERED AS OPEN WITH NO COST ESTIMATE,
+            because this round did not determine whether the object exists in
+            usable form.  IT IS THE ONLY ITEM ON THIS LIST WHOSE SUCCESS COULD
+            CHANGE THE PRIZE TYPING."  IT SUCCEEDED.  The q=2 ideal ledger
+            exists: I(delta) = (s_1, s_2) with N(I) = [Z[zeta_16] : I] as a
+            lattice index, 0 RANK-DEFICIENT ORBITS at t = 4 and t = 6, 49 and
+            60 distinct N(I) values, and every N(I) | |Norm(s_i)| checked
+            (56,103 and 104,942 divisibility checks passed)
+
+   ITEM b2  AND THE SUPPORT CRITERION WAS MEASURED IN BOTH DIRECTIONS, which
+   [MEAS]   is the part that makes it a criterion rather than a hope: columns
+            a (p | N(I) but J_2 = 0) and b (J_2 >= 1 but p does not divide
+            N(I)) are BOTH ZERO at every tested prime, so p | N(I) <=>
+            J_2 >= 1 is NECESSARY AND SUFFICIENT, checked and not assumed.
+            The exact predictor N = (1/8) sum |O| J_2 has 0 mismatches
+
+   ITEM b3  A STRUCTURAL FACT THE TRANSCRIPT FLAGS AND THAT MUST TRAVEL: THE
+   [MAND]   q=1 STRUCTURAL CLASS IS NOT STRUCTURAL AT q=2.  D=2 block-block
+            pairs have s_1 = 0 identically but s_2 != 0, so they are SPORADIC
+            at q=2 and carry principal ideals I = (s_2).  The structural class
+            is D = d0(2) = 4, and only 12 pairs at t=4 (none at t=6).  A round
+            that carried the q=1 drop-list into a q=2 census would be dropping
+            live witnesses
+
+   ITEM b4  R247's FOUR-LEG PRICING, RE-DERIVED WITH LEG (1) REMOVED:
+   [ADJ]      LEG 1, SCOPE ("the ledger does not exist at q > 1") -- REMOVED.
+             LEG 2, REGIME -- STANDS UNCHANGED.  log2 E at the prize is
+               ~60,906; every measured cell is in [0, 20]; the q=2 cells run
+               E from 0.10 to 5,819.
+             LEG 3, VACUITY OF THE BOUND -- STANDS AND IS NOW QUANTITATIVE
+               RATHER THAN RHETORICAL.  R247 could only say "vacuous by ~10.5M
+               bits".  .3 below says: WITH q-SHRINKAGE MEASURED AND INCLUDED,
+               the predicted edge still exceeds the prize prime by ~909,450
+               bits and closing it needs shrinkage ~48x stronger.
+             LEG 4, NO REDUCTION IN DIFFICULTY -- STANDS AND WORSENS.  The q=2
+               ledger is HARDER to compute, not easier: an HNF lattice index
+               per orbit instead of a determinant, with q generators.
+               EXISTENCE IS NOT TRACTABILITY.
+            THREE OF FOUR STAND; THE REMOVED ONE WAS THE WEAKEST, BEING AN
+            IGNORANCE CLAIM ("the object is not constructed") -- and ignorance
+            claims are exactly the legs a good builder retires.  THE THREE
+            SURVIVORS ARE ALL QUANTITATIVE AND ALL HELD OR STRENGTHENED
+```
+
+### R249.3 (c) THE q-SHRINKAGE, AND THE COUNTING LAW AT FULL STRENGTH
+
+```text
+   ITEM c1  THE SHRINKAGE IS REAL, ITS DIRECTION IS A THEOREM, AND ITS RATE
+   [MEAS]   AGREES ACROSS t:
+              (16,4)  15,761 -> 577    ratio 27.3   4.77 bits lost
+              (16,6) 104,593 -> 4,049  ratio 25.8   4.69 bits lost
+            THE DIRECTION IS STRUCTURAL: N(I) for I = (s_1,...,s_q) DIVIDES
+            the norm of every generator, so adding a row CAN ONLY SHRINK the
+            ledger.  Only the RATE is measured -- and the two t agreeing to
+            0.08 bits is why the rate is usable at all
+
+   ITEM c2  THE TWO-VARIABLE QUESTION, ANSWERED AS A COMPUTATION.  Model
+   [ADJ]    log2 P_max = c*n - d*(q-1) with c ~ 0.886 and d ~ 4.73:
+              n-growth term  c*n     =  929,081 bits
+              q-shrink term  d*(q-1) =   19,375 bits
+              predicted edge          =  909,706 bits
+              prize prime             =      256 bits
+            THE PREDICTED EDGE EXCEEDS THE PRIZE PRIME BY ~909,450 BITS.
+            Required f(4096) >= 928,825 against measured 19,375: SHORTFALL
+            FACTOR 47.9x, or as an exponent, closing the gap needs f(q) ~ q^1.60
+            against the q^1.00 the points show
+
+   ITEM c3  ⚠ A CORRECTION TO THIS ROUND'S OWN FIRST DRAFT, RECORDED RATHER
+   [CORR]   THAN EDITED OUT.  I wrote that the measured coefficients "make it
+            worse".  MY OWN NUMBERS SAY THE OPPOSITE: d = 4.73 is 5.3x LARGER
+            than c = 0.886, so q-shrinkage GENUINELY COMPENSATES -- it cuts
+            the disadvantage from the naive 256x (the ratio n/q) down to 48x.
+            THE SHRINKAGE HELPS; IT IS SIMPLY NOT ENOUGH.  Saying it "makes it
+            worse" would have UNDERSOLD THE ONE MECHANISM THE ROUND WAS
+            COMMISSIONED TO PRICE, which is the opposite of the error an
+            adversarial pricing is supposed to guard against
+
+   ITEM c4  THE CAVEATS, STATED WITH THE NUMBER AND NOT AFTER IT: two points
+   [MAND]   per axis, so neither functional form is established; c is measured
+            at t = 4 ONLY while the prize t is 520,192, and t is NOT a nuisance
+            parameter -- at n=16 the three t give P_max of 13.94, 16.67 and
+            9.17 bits, NOT MONOTONE IN t; and the extrapolation spans 15
+            doublings of n and 11 of q.  BUT THE VERDICT DOES NOT REST ON THE
+            CAVEATS: the shortfall is ~48x in a quantity where both variables
+            enter linearly and one is 256x larger
+
+   COUNTING LAW, AT ABSOLUTE FULL STRENGTH.  This is the prize quantity's own
+   support structure, not a lens, so the law applies undiluted.  WHAT IS NOW
+   CONSTRAINED: P_max at two n and two q, exactly, with an exact predictor
+   verified at both.  WHAT IS NOT: anything asymptotic.  A trend on two points
+   per axis is not a bound; the measured direction is favourable and the
+   measured magnitude is ~48x short; and the one inequality the whole
+   construction yields (N(p) = 0 beyond P_max) remains vacuous at the prize.
+   BIT-GAIN 0.0000 -- DERIVED AGAINST A STRONGER CASE THAN R247 FACED, with a
+   leg removed and the remaining three re-checked.  NO ROUTE MINTED.
+```
+
+### R249.4 (d) THE 577 COINCIDENCE AUDIT — run before any excitement
+
+```text
+   THREE APPEARANCES: (A) P_max(16,4,q=2) = 577; (B) P_max(16,8,q=1) = 577
+   [R247, banked]; (C) R173 is titled "where 577 comes from".
+
+   CHECK-NUMERALS-DISTINCT-FIRST.  (A) and (B) DO count the same KIND of
+   thing -- "largest admissible prime factor of a fixed norm ledger" -- so
+   this is NOT the classic collect-by-numeral error.  It is one statistic on
+   two objects taking one value, which needs a different test: SHARED
+   WITNESSES?
+
+   THE WITNESS TEST SETTLES IT NEGATIVELY AND IMMEDIATELY.  (A) is built from
+   t = 4 witnesses, (B) from t = 8 witnesses.  DIFFERENT t MEANS DISJOINT
+   WITNESS SETS -- they are not even the same shape of lattice vector (8
+   nonzero coefficient slots against 16).  NO SHARED WITNESS EXISTS, so none
+   explains the shared value.
+
+   WHAT DOES EXPLAIN IT IS VISIBLE IN THE DATA: the admissible ledger primes
+   are {17, 97, 113, 193, 353, 577} for (B) and {17, 97, 113, 193, 257, 353,
+   577} for (A) -- THE SAME SET EXCEPT FOR 257.  Both are small subsets of the
+   primes = 1 mod 16 dividing LOW-HEIGHT cyclotomic norms in Z[zeta_16], and
+   577 is the largest member either reaches.  SHARED POOL, NOT SHARED
+   WITNESS.
+
+   AND (C) IS A THIRD KIND OF OBJECT: R173 banks 577's provenance as the
+   Galois-EVEN half of a norm-one unit at the third rung of the squaring
+   tower -- a UNIT construction, not a ledger extremum.  It explains why 577
+   is DISTINGUISHED in this model's arithmetic, which makes membership in the
+   pool EXPECTED rather than surprising; it is NOT evidence of a shared
+   mechanism with either extremum.
+
+   VERDICT: NO SHARED STRUCTURE IS ESTABLISHED AND NONE IS NEEDED.  NOTHING
+   IS MINTED.  The audit's value is that it was run first -- three 577s in a
+   prize-adjacent context is exactly the shape that invites a route.
+```
+
+### R249.5 (e) REGISTERED FOLLOW-UP, WITH COST
+
+```text
+   FU-1  THE P_max(q) CURVE AT n = 16, q = 3, 4, 5, ... -- THE ONE NEW
+   [REG] MEASURABLE THIS OPENS, and .3 makes it the highest-value item on the
+         list because it is the ONLY cheap test that could move the verdict.
+         COST: the q=2 cells ran in 6s and 11s at t = 4 and 6; each extra row
+         adds one generator to the ideal and one column-block to the HNF, so
+         the per-orbit cost grows roughly linearly in q while the orbit count
+         is UNCHANGED (the witness set does not depend on q).  ESTIMATE:
+         SECONDS TO LOW MINUTES per q at n = 16, through q = 8 at least.
+         THE DECISIVE QUANTITY IS THE EXPONENT b in f(q) ~ q^b: .3 shows the
+         verdict flips only if b >= 1.60, and three or four more q would
+         separate b = 1 from b >= 1.6 decisively.  PRE-REGISTERED HERE: if
+         b >= 1.6 emerges, the prize typing must be re-opened; if b ~ 1
+         holds through q = 8, the linear reading is established and .3's
+         verdict hardens
+
+   FU-2  q > 1 AT n = 32 would give the first (n, q) CROSS TERM -- the model
+   [REG] in .3 assumes the two effects are ADDITIVE IN THE EXPONENT and
+         nothing tests that.  COST: the n=32 witness enumeration was 55s and
+         the norm pass 64s; a q=2 ideal pass over 752,786 orbits with 16x16
+         HNFs is minutes, not hours.  AFFORDABLE, and it tests an assumption
+         .3 currently makes silently
+
+   FU-3  (32,6) REMAINS UNRUN with its cost stated by the builder:
+   [OPEN] C(32,6)*C(26,6) = 208,632,584,160 ordered pairs, ~283x the t=4 mass.
+         Hours, not minutes.  Registered as expensive rather than blocked --
+         and .3's caveat (ii) says a second t at n=32 is what the growth model
+         most needs, so this is the item whose cost is worth paying next
+```
