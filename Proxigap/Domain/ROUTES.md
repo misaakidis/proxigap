@@ -43077,3 +43077,94 @@ its sequence acquires an origin story — while the one genuine meeting is at th
 sourced and banked arithmetic share a Galois pair and neither supplies the index.
 
 ---
+
+## R218 (the energy quartet) — **the frame sentence's parenthesis fails, and it fails by un-doing the consolidation it cites**: "kinetic and interaction are the two faces of the one unopened layer (**its off-diagonal and its flux**)" re-splits a debt R175c had already collapsed, and half the pairing is wrong — a kinetic term *is* an off-diagonal element, but a **flux is transport** (R175a attaches it to the cascade) while an interaction is a **coupling**, which is *also* off-diagonal; and the first clause is **R119's diagonality in physics costume**, declared as such rather than banked as new (2026-08-04)
+
+*Adjudicates `notes/aperiodic_energy_rounds.md` §R218. Verification in
+`experiments/r218_energy_quartet.py`, transcript `experiments/r218_energy_quartet_out.txt`. **A
+consolidation round: the value is the frame, and the frame is trimmed. No new dynamics; counting law;
+BIT-GAIN 0.***
+
+### R218.0 Verdicts
+
+```text
+   ITEM a  POTENTIAL -- CRYSTAL-NATIVE AND EVERYTHING, BUT "DIAGONAL" AND "POTENTIAL" ARE THE SAME WORD
+   [NAME]   IN TWO VOCABULARIES AND THE ROW SAYS SO.  A diagonal operator in the configuration basis IS
+   [MAND]   a function of the configuration, and a function of the configuration IS a potential.
+            Exhibited at (8,4,2): Q takes 3 distinct values over 70 configurations, {0: 6, 8: 48,
+            16: 16}, and EVERY VALUE ATTACHES TO A CONFIGURATION, NEVER TO A PAIR OF THEM.  So "the
+            crystal is a potential-only theory" IS R119's "Q is diagonal" restated -- A COSTUME CHANGE,
+            DECLARED AS ONE.  R140's Q = (n/2)B and the mass row's H are BOTH configuration functions,
+            and R206's THREE-QUANTITY SEPARATION IS CARRIED: they are not merged
+   ITEM b  KINETIC -- ABSENT WITH REASON, AND THE REASON IS BANKED TWICE.  No kinetic term exists
+   [MAND]   (R119), and any ADDED kinetic term is "the entire source of non-stationarity" whose
+            spectrum "reports on [itself], not on the crystal" (R124's Vladimirov verdict, quoted).
+            So the absence is not a gap to be filled quietly: FILLING IT MAKES THE ADDED TERM THE
+            SUBJECT.  Routed to part 16, the layer
+   ITEM c  GRADIENT -- TYPED, TWO ANSWERS, AND THE SECOND BANKS AS A NAMING ONLY.  The CONTINUUM
+   [NAME]   gradient is REFUSED at its precondition: R103's no-partial, no derivatives, no smoothness
+   [MAND]   to lose.  The DISCRETE gradient EXISTS and is already banked in pieces -- edge differences
+            of Q or H along R124's swap/Johnson-graph move set.  NAMING IT "THE EDGE-DIFFERENCE
+            OPERATOR ON THE BANKED MOVE GRAPH" MINTS NOTHING: the graph is banked, the functions are
+            banked, and taking a difference along an existing edge introduces no object.  ADMITTED AS
+            A NAMING, and no round may treat it as a derivative or attach any regularity claim to it
+   ITEM d  INTERACTION -- SPECIFIED, UNOPENED, PRICED, WITH R169's STATUS QUOTED RATHER THAN
+   [MAND]   PARAPHRASED: L0-L6, emptiness ruled out at the GENERATOR level, THE TWO HARDEST CONDITIONS
+            (L0 and L5) UNTESTED.  R201's machine-precision bilinearity of the interaction energy is
+            cited, as is R175c AS CORRECTED BY R201 -- the one-debt consolidation stands with its
+            adjective fixed
+   ITEM e  THE FRAME SENTENCE IS TESTED AND ITS PARENTHESIS FAILS, WHICH IS THE ROUND.  Proposed:
+   [CORR]   "energy is entirely potential; kinetic and interaction are the two faces of the one
+   [MAND]   unopened layer (ITS OFF-DIAGONAL AND ITS FLUX), and the gradient is a graph-edge operator,
+            not a derivative."  RESTATEMENT TEST: clause one is R119 in physics vocabulary and clause
+            three is a naming, so ONLY THE MIDDLE CLAUSE COULD BE NEW -- which is exactly where the
+            test bites
+   ITEM e2 AND THE PARENTHESIS IS A NEW ASSIGNMENT, NOT A CITATION, WITH HALF OF IT WRONG.  R175c's
+   [CORR]   five debts are: neutrino oscillations (interference BETWEEN sectors), the strong force (a
+   [MAND]   COUPLING), K41's cascade (a FLUX), GW propagation (a source-to-field MAP), and the Born
+            rule's non-uniformity (an OFF-DIAGONAL element).  SO "FLUX" AND "OFF-DIAGONAL" ARE TWO OF
+            THE FIVE INSTANCES OF THE ONE DEBT, and R175c attaches THE FLUX TO THE CASCADE and THE
+            OFF-DIAGONAL TO THE BORN RULE -- not to "interaction" and "kinetic".  KINETIC =
+            OFF-DIAGONAL IS SOUND, since a kinetic term is precisely an off-diagonal element in the
+            position basis.  INTERACTION = FLUX IS NOT: a flux is TRANSPORT, while an interaction is a
+            COUPLING BETWEEN CONFIGURATIONS, WHICH IS ALSO OFF-DIAGONAL
+   ITEM e3 SO KINETIC AND INTERACTION ARE NOT TWO FACES -- BOTH ARE OFF-DIAGONAL CONTENT, differing in
+   [MAND]   WHAT the off-diagonal element connects rather than in kind.  THE "TWO FACES" FRAMING
+            RE-SPLITS A DEBT R175c HAD ALREADY COLLAPSED, WHICH MEANS IT UN-DOES THE ONE-DEBT
+            CONSOLIDATION WHILE CITING IT.  That is a new failure mode for this window's tally and
+            worth naming: NOT over-scoping and NOT restating, but SILENTLY REVERSING A CITED
+            CONSOLIDATION
+   ITEM e4 WHAT SURVIVES IS THE FRAME WITHOUT ITS PARENTHESIS, AND IT IS WORTH HAVING: ENERGY IS
+   [THM]    ENTIRELY POTENTIAL (R119 in costume, declared); KINETIC AND INTERACTION ARE BOTH
+   [MAND]   OFF-DIAGONAL AND ARE THE SAME DEBT (R175c's one-debt row, NOT a two-face split); THE
+            GRADIENT IS A GRAPH-EDGE OPERATOR, NOT A DERIVATIVE (a naming).  SCOPE STAMPED: THE ENERGY
+            FRAME ONLY, and nothing about dynamics beyond the banked rows
+   FENCE   VERBATIM.  "THE CRYSTAL IS A POTENTIAL-ONLY THEORY" IS R119's DIAGONALITY IN PHYSICS
+   [MAND]   VOCABULARY and must be cited as a costume change, never as an independent finding.  THE
+            PARENTHESIS "ITS OFF-DIAGONAL AND ITS FLUX" IS FORBIDDEN: kinetic and interaction are BOTH
+            off-diagonal, R175c's one-debt consolidation is NOT re-split, and the FLUX belongs to the
+            CASCADE (R175a) not to interaction.  R206's THREE-QUANTITY SEPARATION IS CARRIED -- Q, H
+            and m_l are not merged in the energy frame or anywhere else.  R124's VLADIMIROV VERDICT
+            TRAVELS with any mention of an added kinetic term: it reports on itself, not on the
+            crystal.  R103's NO-PARTIAL REFUSES THE CONTINUUM GRADIENT and no regularity claim attaches
+            to the discrete one.  R169's STATUS IS QUOTED, NOT SOFTENED: the layer is UNOPENED with L0
+            and L5 UNTESTED, and R201's correction to R175c's adjective stands.  NO NEW DYNAMICS IS
+            INTRODUCED ANYWHERE.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a four-slot
+            frame assembled from banked rows supplies no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The quartet assembles as briefed and its cheap half is genuinely
+cheap — the crystal's energy is entirely **positional**, but that sentence is R119's *"Q is diagonal"*
+wearing physics vocabulary, since a diagonal operator in the configuration basis simply **is** a function
+of the configuration, so it is banked as a **declared costume change** rather than a finding. The frame
+sentence's middle clause is the only part that could be new, and it fails: the parenthesis *"its
+off-diagonal and its flux"* is a **new assignment rather than a citation**, and half of it is wrong —
+kinetic = off-diagonal is sound, but a **flux is transport**, which R175a attaches to the *cascade*,
+while an interaction is a **coupling**, which is *also* off-diagonal. So kinetic and interaction are not
+two faces of anything: both are off-diagonal content differing only in what they connect, and the
+two-face framing **re-splits a debt R175c had already collapsed** — un-doing the one-debt consolidation
+in the act of citing it, which is a failure mode distinct from this window's over-scoping and restatement
+cases and is recorded as such.
+
+---
