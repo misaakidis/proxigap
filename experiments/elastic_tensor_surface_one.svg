@@ -1,0 +1,360 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" font-family="monospace">
+<rect width="1100" height="620" fill="rgb(250, 249, 245)"/>
+<text x="24" y="30" font-size="17" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">THE ELASTIC TENSOR, SURFACE ONE: the eps x q grid</text>
+<text x="24" y="52" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">columns k = eps*n (strain), rows q (constraint count). left = BLOCK measured/N(0). right = SPORADIC exact survival law.</text>
+<text x="24" y="68" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">the raw sporadic count relaxes to the matched null, not to 0, so its response is shown as the exact k=0-population law.</text>
+<text x="118" y="92" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">n=32 t=5 p=97  BLOCK measured</text>
+<text x="72" y="120" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=2</text>
+<rect x="118" y="100" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="140" y="100" width="20" height="28" fill="rgb(226, 133, 73)"/>
+<rect x="162" y="100" width="20" height="28" fill="rgb(237, 225, 160)"/>
+<rect x="184" y="100" width="20" height="28" fill="rgb(174, 206, 170)"/>
+<rect x="206" y="100" width="20" height="28" fill="rgb(99, 170, 173)"/>
+<rect x="228" y="100" width="20" height="28" fill="rgb(63, 142, 170)"/>
+<rect x="250" y="100" width="20" height="28" fill="rgb(52, 125, 162)"/>
+<rect x="272" y="100" width="20" height="28" fill="rgb(37, 95, 146)"/>
+<rect x="294" y="100" width="20" height="28" fill="rgb(29, 77, 132)"/>
+<rect x="316" y="100" width="20" height="28" fill="rgb(21, 50, 103)"/>
+<rect x="338" y="100" width="20" height="28" fill="rgb(17, 38, 91)"/>
+<rect x="360" y="100" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="382" y="100" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="404" y="100" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<text x="430" y="120" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0744</text>
+<text x="72" y="150" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=3</text>
+<rect x="118" y="130" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="140" y="130" width="20" height="28" fill="rgb(226, 133, 73)"/>
+<rect x="162" y="130" width="20" height="28" fill="rgb(237, 225, 160)"/>
+<rect x="184" y="130" width="20" height="28" fill="rgb(173, 205, 170)"/>
+<rect x="206" y="130" width="20" height="28" fill="rgb(97, 168, 173)"/>
+<rect x="228" y="130" width="20" height="28" fill="rgb(63, 142, 170)"/>
+<rect x="250" y="130" width="20" height="28" fill="rgb(51, 123, 161)"/>
+<rect x="272" y="130" width="20" height="28" fill="rgb(36, 92, 144)"/>
+<rect x="294" y="130" width="20" height="28" fill="rgb(29, 76, 132)"/>
+<rect x="316" y="130" width="20" height="28" fill="rgb(20, 48, 102)"/>
+<rect x="338" y="130" width="20" height="28" fill="rgb(17, 38, 90)"/>
+<rect x="360" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="382" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="404" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="430" y="150" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0744</text>
+<text x="72" y="180" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=4</text>
+<rect x="118" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="140" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="162" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="184" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="206" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="228" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="250" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="272" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="294" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="316" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="338" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="360" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="382" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<rect x="404" y="160" width="20" height="28" fill="rgb(225, 223, 218)"/>
+<text x="430" y="180" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf --</text>
+<text x="122" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<text x="144" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<text x="166" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">2</text>
+<text x="188" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">3</text>
+<text x="210" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">4</text>
+<text x="232" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">5</text>
+<text x="254" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">6</text>
+<text x="276" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">7</text>
+<text x="298" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">8</text>
+<text x="320" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">10</text>
+<text x="342" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">12</text>
+<text x="364" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">16</text>
+<text x="386" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">24</text>
+<text x="408" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">32</text>
+<text x="72" y="204" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">k</text>
+<text x="616" y="92" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">n=32 t=5 p=97  SPORADIC law</text>
+<text x="570" y="120" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=2</text>
+<rect x="616" y="100" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="638" y="100" width="20" height="28" fill="rgb(228, 141, 77)"/>
+<rect x="660" y="100" width="20" height="28" fill="rgb(231, 223, 161)"/>
+<rect x="682" y="100" width="20" height="28" fill="rgb(155, 199, 172)"/>
+<rect x="704" y="100" width="20" height="28" fill="rgb(88, 162, 172)"/>
+<rect x="726" y="100" width="20" height="28" fill="rgb(53, 126, 162)"/>
+<rect x="748" y="100" width="20" height="28" fill="rgb(38, 97, 146)"/>
+<rect x="770" y="100" width="20" height="28" fill="rgb(29, 76, 131)"/>
+<rect x="792" y="100" width="20" height="28" fill="rgb(24, 62, 116)"/>
+<rect x="814" y="100" width="20" height="28" fill="rgb(19, 45, 98)"/>
+<rect x="836" y="100" width="20" height="28" fill="rgb(16, 37, 90)"/>
+<rect x="858" y="100" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="880" y="100" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="902" y="100" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="928" y="120" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0696</text>
+<text x="570" y="150" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=3</text>
+<rect x="616" y="130" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="638" y="130" width="20" height="28" fill="rgb(230, 151, 82)"/>
+<rect x="660" y="130" width="20" height="28" fill="rgb(220, 220, 163)"/>
+<rect x="682" y="130" width="20" height="28" fill="rgb(134, 191, 174)"/>
+<rect x="704" y="130" width="20" height="28" fill="rgb(72, 149, 171)"/>
+<rect x="726" y="130" width="20" height="28" fill="rgb(46, 112, 155)"/>
+<rect x="748" y="130" width="20" height="28" fill="rgb(32, 84, 140)"/>
+<rect x="770" y="130" width="20" height="28" fill="rgb(26, 66, 121)"/>
+<rect x="792" y="130" width="20" height="28" fill="rgb(22, 54, 108)"/>
+<rect x="814" y="130" width="20" height="28" fill="rgb(17, 41, 93)"/>
+<rect x="836" y="130" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="858" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="880" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="902" y="130" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="928" y="150" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0640</text>
+<text x="570" y="180" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=4</text>
+<rect x="616" y="160" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="638" y="160" width="20" height="28" fill="rgb(235, 166, 90)"/>
+<rect x="660" y="160" width="20" height="28" fill="rgb(204, 216, 166)"/>
+<rect x="682" y="160" width="20" height="28" fill="rgb(107, 176, 174)"/>
+<rect x="704" y="160" width="20" height="28" fill="rgb(55, 130, 164)"/>
+<rect x="726" y="160" width="20" height="28" fill="rgb(36, 93, 145)"/>
+<rect x="748" y="160" width="20" height="28" fill="rgb(27, 70, 125)"/>
+<rect x="770" y="160" width="20" height="28" fill="rgb(22, 55, 109)"/>
+<rect x="792" y="160" width="20" height="28" fill="rgb(19, 46, 99)"/>
+<rect x="814" y="160" width="20" height="28" fill="rgb(16, 36, 89)"/>
+<rect x="836" y="160" width="20" height="28" fill="rgb(15, 33, 85)"/>
+<rect x="858" y="160" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="880" y="160" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="902" y="160" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="928" y="180" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0577</text>
+<text x="620" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<text x="642" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<text x="664" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">2</text>
+<text x="686" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">3</text>
+<text x="708" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">4</text>
+<text x="730" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">5</text>
+<text x="752" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">6</text>
+<text x="774" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">7</text>
+<text x="796" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">8</text>
+<text x="818" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">10</text>
+<text x="840" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">12</text>
+<text x="862" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">16</text>
+<text x="884" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">24</text>
+<text x="906" y="204" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">32</text>
+<text x="570" y="204" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">k</text>
+<text x="118" y="278" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">n=24 t=6 p=73  BLOCK measured</text>
+<text x="72" y="306" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=2</text>
+<rect x="118" y="286" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="140" y="286" width="20" height="28" fill="rgb(227, 138, 76)"/>
+<rect x="162" y="286" width="20" height="28" fill="rgb(237, 225, 160)"/>
+<rect x="184" y="286" width="20" height="28" fill="rgb(170, 204, 170)"/>
+<rect x="206" y="286" width="20" height="28" fill="rgb(116, 183, 175)"/>
+<rect x="228" y="286" width="20" height="28" fill="rgb(53, 126, 162)"/>
+<rect x="250" y="286" width="20" height="28" fill="rgb(50, 120, 159)"/>
+<rect x="272" y="286" width="20" height="28" fill="rgb(33, 86, 141)"/>
+<rect x="294" y="286" width="20" height="28" fill="rgb(26, 65, 120)"/>
+<rect x="316" y="286" width="20" height="28" fill="rgb(20, 47, 101)"/>
+<rect x="338" y="286" width="20" height="28" fill="rgb(16, 37, 90)"/>
+<rect x="360" y="286" width="20" height="28" fill="rgb(15, 34, 86)"/>
+<rect x="382" y="286" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="408" y="306" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0947</text>
+<text x="72" y="336" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=3</text>
+<rect x="118" y="316" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="140" y="316" width="20" height="28" fill="rgb(238, 183, 102)"/>
+<rect x="162" y="316" width="20" height="28" fill="rgb(178, 207, 169)"/>
+<rect x="184" y="316" width="20" height="28" fill="rgb(69, 146, 170)"/>
+<rect x="206" y="316" width="20" height="28" fill="rgb(43, 107, 152)"/>
+<rect x="228" y="316" width="20" height="28" fill="rgb(26, 68, 123)"/>
+<rect x="250" y="316" width="20" height="28" fill="rgb(20, 50, 103)"/>
+<rect x="272" y="316" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="294" y="316" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="316" y="316" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="338" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="360" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="382" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="408" y="336" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0692</text>
+<text x="72" y="366" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=4</text>
+<rect x="118" y="346" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="140" y="346" width="20" height="28" fill="rgb(218, 220, 164)"/>
+<rect x="162" y="346" width="20" height="28" fill="rgb(75, 151, 171)"/>
+<rect x="184" y="346" width="20" height="28" fill="rgb(35, 91, 143)"/>
+<rect x="206" y="346" width="20" height="28" fill="rgb(30, 80, 136)"/>
+<rect x="228" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="250" y="346" width="20" height="28" fill="rgb(18, 41, 94)"/>
+<rect x="272" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="294" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="316" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="338" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="360" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="382" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="408" y="366" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0417</text>
+<text x="122" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<text x="144" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<text x="166" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">2</text>
+<text x="188" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">3</text>
+<text x="210" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">4</text>
+<text x="232" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">5</text>
+<text x="254" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">6</text>
+<text x="276" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">7</text>
+<text x="298" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">8</text>
+<text x="320" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">10</text>
+<text x="342" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">12</text>
+<text x="364" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">16</text>
+<text x="386" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">24</text>
+<text x="72" y="390" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">k</text>
+<text x="594" y="278" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">n=24 t=6 p=73  SPORADIC law</text>
+<text x="548" y="306" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=2</text>
+<rect x="594" y="286" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="616" y="286" width="20" height="28" fill="rgb(238, 197, 122)"/>
+<rect x="638" y="286" width="20" height="28" fill="rgb(153, 198, 172)"/>
+<rect x="660" y="286" width="20" height="28" fill="rgb(65, 143, 170)"/>
+<rect x="682" y="286" width="20" height="28" fill="rgb(39, 98, 147)"/>
+<rect x="704" y="286" width="20" height="28" fill="rgb(27, 70, 125)"/>
+<rect x="726" y="286" width="20" height="28" fill="rgb(22, 54, 108)"/>
+<rect x="748" y="286" width="20" height="28" fill="rgb(19, 44, 97)"/>
+<rect x="770" y="286" width="20" height="28" fill="rgb(17, 39, 91)"/>
+<rect x="792" y="286" width="20" height="28" fill="rgb(15, 34, 86)"/>
+<rect x="814" y="286" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="836" y="286" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="858" y="286" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="884" y="306" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0628</text>
+<text x="548" y="336" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=3</text>
+<rect x="594" y="316" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="616" y="316" width="20" height="28" fill="rgb(239, 208, 136)"/>
+<rect x="638" y="316" width="20" height="28" fill="rgb(130, 189, 174)"/>
+<rect x="660" y="316" width="20" height="28" fill="rgb(54, 128, 163)"/>
+<rect x="682" y="316" width="20" height="28" fill="rgb(32, 84, 140)"/>
+<rect x="704" y="316" width="20" height="28" fill="rgb(24, 60, 114)"/>
+<rect x="726" y="316" width="20" height="28" fill="rgb(19, 46, 100)"/>
+<rect x="748" y="316" width="20" height="28" fill="rgb(17, 39, 92)"/>
+<rect x="770" y="316" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="792" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="814" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="836" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="858" y="316" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="884" y="336" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0579</text>
+<text x="548" y="366" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">q=4</text>
+<rect x="594" y="346" width="20" height="28" fill="rgb(110, 26, 34)"/>
+<rect x="616" y="346" width="20" height="28" fill="rgb(218, 220, 164)"/>
+<rect x="638" y="346" width="20" height="28" fill="rgb(69, 147, 170)"/>
+<rect x="660" y="346" width="20" height="28" fill="rgb(31, 82, 138)"/>
+<rect x="682" y="346" width="20" height="28" fill="rgb(22, 53, 107)"/>
+<rect x="704" y="346" width="20" height="28" fill="rgb(17, 40, 93)"/>
+<rect x="726" y="346" width="20" height="28" fill="rgb(16, 35, 87)"/>
+<rect x="748" y="346" width="20" height="28" fill="rgb(15, 33, 85)"/>
+<rect x="770" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="792" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="814" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="836" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<rect x="858" y="346" width="20" height="28" fill="rgb(15, 32, 84)"/>
+<text x="884" y="366" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">epsHalf 0.0417</text>
+<text x="598" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<text x="620" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<text x="642" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">2</text>
+<text x="664" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">3</text>
+<text x="686" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">4</text>
+<text x="708" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">5</text>
+<text x="730" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">6</text>
+<text x="752" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">7</text>
+<text x="774" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">8</text>
+<text x="796" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">10</text>
+<text x="818" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">12</text>
+<text x="840" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">16</text>
+<text x="862" y="390" font-size="10" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">24</text>
+<text x="548" y="390" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">k</text>
+<text x="130" y="526" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">count / count at eps=0</text>
+<rect x="130" y="534" width="3" height="18" fill="rgb(15, 32, 84)"/>
+<rect x="133" y="534" width="3" height="18" fill="rgb(16, 36, 89)"/>
+<rect x="136" y="534" width="3" height="18" fill="rgb(18, 41, 94)"/>
+<rect x="139" y="534" width="3" height="18" fill="rgb(19, 46, 99)"/>
+<rect x="142" y="534" width="3" height="18" fill="rgb(21, 50, 104)"/>
+<rect x="145" y="534" width="3" height="18" fill="rgb(22, 55, 109)"/>
+<rect x="148" y="534" width="3" height="18" fill="rgb(24, 60, 114)"/>
+<rect x="151" y="534" width="3" height="18" fill="rgb(25, 64, 119)"/>
+<rect x="154" y="534" width="3" height="18" fill="rgb(27, 69, 124)"/>
+<rect x="157" y="534" width="3" height="18" fill="rgb(28, 74, 129)"/>
+<rect x="160" y="534" width="3" height="18" fill="rgb(30, 78, 134)"/>
+<rect x="163" y="534" width="3" height="18" fill="rgb(31, 83, 139)"/>
+<rect x="166" y="534" width="3" height="18" fill="rgb(34, 88, 142)"/>
+<rect x="169" y="534" width="3" height="18" fill="rgb(36, 93, 145)"/>
+<rect x="172" y="534" width="3" height="18" fill="rgb(39, 98, 147)"/>
+<rect x="175" y="534" width="3" height="18" fill="rgb(41, 103, 150)"/>
+<rect x="178" y="534" width="3" height="18" fill="rgb(44, 108, 153)"/>
+<rect x="181" y="534" width="3" height="18" fill="rgb(46, 113, 155)"/>
+<rect x="184" y="534" width="3" height="18" fill="rgb(49, 118, 158)"/>
+<rect x="187" y="534" width="3" height="18" fill="rgb(51, 123, 161)"/>
+<rect x="190" y="534" width="3" height="18" fill="rgb(54, 128, 164)"/>
+<rect x="193" y="534" width="3" height="18" fill="rgb(56, 133, 166)"/>
+<rect x="196" y="534" width="3" height="18" fill="rgb(59, 138, 169)"/>
+<rect x="199" y="534" width="3" height="18" fill="rgb(64, 143, 170)"/>
+<rect x="202" y="534" width="3" height="18" fill="rgb(69, 147, 170)"/>
+<rect x="205" y="534" width="3" height="18" fill="rgb(75, 151, 171)"/>
+<rect x="208" y="534" width="3" height="18" fill="rgb(80, 155, 172)"/>
+<rect x="211" y="534" width="3" height="18" fill="rgb(85, 159, 172)"/>
+<rect x="214" y="534" width="3" height="18" fill="rgb(91, 163, 173)"/>
+<rect x="217" y="534" width="3" height="18" fill="rgb(96, 168, 173)"/>
+<rect x="220" y="534" width="3" height="18" fill="rgb(101, 172, 174)"/>
+<rect x="223" y="534" width="3" height="18" fill="rgb(107, 176, 174)"/>
+<rect x="226" y="534" width="3" height="18" fill="rgb(112, 180, 175)"/>
+<rect x="229" y="534" width="3" height="18" fill="rgb(118, 184, 175)"/>
+<rect x="232" y="534" width="3" height="18" fill="rgb(124, 187, 175)"/>
+<rect x="235" y="534" width="3" height="18" fill="rgb(131, 190, 174)"/>
+<rect x="238" y="534" width="3" height="18" fill="rgb(138, 192, 174)"/>
+<rect x="241" y="534" width="3" height="18" fill="rgb(145, 195, 173)"/>
+<rect x="244" y="534" width="3" height="18" fill="rgb(151, 197, 172)"/>
+<rect x="247" y="534" width="3" height="18" fill="rgb(158, 200, 171)"/>
+<rect x="250" y="534" width="3" height="18" fill="rgb(165, 202, 171)"/>
+<rect x="253" y="534" width="3" height="18" fill="rgb(172, 205, 170)"/>
+<rect x="256" y="534" width="3" height="18" fill="rgb(179, 207, 169)"/>
+<rect x="259" y="534" width="3" height="18" fill="rgb(186, 210, 169)"/>
+<rect x="262" y="534" width="3" height="18" fill="rgb(192, 212, 168)"/>
+<rect x="265" y="534" width="3" height="18" fill="rgb(198, 214, 167)"/>
+<rect x="268" y="534" width="3" height="18" fill="rgb(202, 215, 166)"/>
+<rect x="271" y="534" width="3" height="18" fill="rgb(206, 216, 166)"/>
+<rect x="274" y="534" width="3" height="18" fill="rgb(210, 217, 165)"/>
+<rect x="277" y="534" width="3" height="18" fill="rgb(214, 218, 164)"/>
+<rect x="280" y="534" width="3" height="18" fill="rgb(218, 220, 164)"/>
+<rect x="283" y="534" width="3" height="18" fill="rgb(221, 221, 163)"/>
+<rect x="286" y="534" width="3" height="18" fill="rgb(225, 222, 162)"/>
+<rect x="289" y="534" width="3" height="18" fill="rgb(229, 223, 161)"/>
+<rect x="292" y="534" width="3" height="18" fill="rgb(233, 224, 161)"/>
+<rect x="295" y="534" width="3" height="18" fill="rgb(237, 225, 160)"/>
+<rect x="298" y="534" width="3" height="18" fill="rgb(239, 224, 157)"/>
+<rect x="301" y="534" width="3" height="18" fill="rgb(239, 219, 151)"/>
+<rect x="304" y="534" width="3" height="18" fill="rgb(239, 215, 145)"/>
+<rect x="307" y="534" width="3" height="18" fill="rgb(239, 211, 140)"/>
+<rect x="310" y="534" width="3" height="18" fill="rgb(239, 206, 134)"/>
+<rect x="313" y="534" width="3" height="18" fill="rgb(239, 202, 128)"/>
+<rect x="316" y="534" width="3" height="18" fill="rgb(238, 198, 122)"/>
+<rect x="319" y="534" width="3" height="18" fill="rgb(238, 193, 117)"/>
+<rect x="322" y="534" width="3" height="18" fill="rgb(238, 189, 111)"/>
+<rect x="325" y="534" width="3" height="18" fill="rgb(238, 185, 105)"/>
+<rect x="328" y="534" width="3" height="18" fill="rgb(238, 180, 99)"/>
+<rect x="331" y="534" width="3" height="18" fill="rgb(237, 176, 95)"/>
+<rect x="334" y="534" width="3" height="18" fill="rgb(236, 170, 92)"/>
+<rect x="337" y="534" width="3" height="18" fill="rgb(234, 165, 89)"/>
+<rect x="340" y="534" width="3" height="18" fill="rgb(233, 160, 87)"/>
+<rect x="343" y="534" width="3" height="18" fill="rgb(231, 154, 84)"/>
+<rect x="346" y="534" width="3" height="18" fill="rgb(230, 149, 81)"/>
+<rect x="349" y="534" width="3" height="18" fill="rgb(228, 143, 78)"/>
+<rect x="352" y="534" width="3" height="18" fill="rgb(227, 138, 76)"/>
+<rect x="355" y="534" width="3" height="18" fill="rgb(226, 133, 73)"/>
+<rect x="358" y="534" width="3" height="18" fill="rgb(224, 127, 70)"/>
+<rect x="361" y="534" width="3" height="18" fill="rgb(223, 122, 68)"/>
+<rect x="364" y="534" width="3" height="18" fill="rgb(221, 116, 65)"/>
+<rect x="367" y="534" width="3" height="18" fill="rgb(216, 111, 64)"/>
+<rect x="370" y="534" width="3" height="18" fill="rgb(212, 106, 63)"/>
+<rect x="373" y="534" width="3" height="18" fill="rgb(208, 101, 61)"/>
+<rect x="376" y="534" width="3" height="18" fill="rgb(204, 95, 60)"/>
+<rect x="379" y="534" width="3" height="18" fill="rgb(200, 90, 59)"/>
+<rect x="382" y="534" width="3" height="18" fill="rgb(196, 85, 58)"/>
+<rect x="385" y="534" width="3" height="18" fill="rgb(192, 80, 56)"/>
+<rect x="388" y="534" width="3" height="18" fill="rgb(187, 75, 55)"/>
+<rect x="391" y="534" width="3" height="18" fill="rgb(183, 69, 54)"/>
+<rect x="394" y="534" width="3" height="18" fill="rgb(179, 64, 53)"/>
+<rect x="397" y="534" width="3" height="18" fill="rgb(175, 59, 51)"/>
+<rect x="400" y="534" width="3" height="18" fill="rgb(169, 56, 50)"/>
+<rect x="403" y="534" width="3" height="18" fill="rgb(163, 53, 48)"/>
+<rect x="406" y="534" width="3" height="18" fill="rgb(157, 50, 46)"/>
+<rect x="409" y="534" width="3" height="18" fill="rgb(151, 47, 45)"/>
+<rect x="412" y="534" width="3" height="18" fill="rgb(145, 44, 43)"/>
+<rect x="415" y="534" width="3" height="18" fill="rgb(139, 41, 42)"/>
+<rect x="418" y="534" width="3" height="18" fill="rgb(133, 38, 40)"/>
+<rect x="421" y="534" width="3" height="18" fill="rgb(127, 35, 38)"/>
+<rect x="424" y="534" width="3" height="18" fill="rgb(121, 32, 37)"/>
+<rect x="427" y="534" width="3" height="18" fill="rgb(115, 29, 35)"/>
+<rect x="430" y="534" width="3" height="18" fill="rgb(110, 26, 34)"/>
+<text x="128" y="566" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<text x="278" y="566" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0.5</text>
+<text x="428" y="566" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<text x="130" y="586" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">blue = crashed, red = undeformed level. Q1 reads down the rows: a q-independent eps_c would make every row identical.</text>
+</svg>

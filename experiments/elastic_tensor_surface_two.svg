@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" font-family="monospace">
+<rect width="1100" height="620" fill="rgb(250, 249, 245)"/>
+<text x="24" y="30" font-size="17" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="bold">THE ELASTIC TENSOR, SURFACE TWO: the eps-response per field p</text>
+<text x="24" y="54" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">normalised sporadic excess EXCESS(k)/EXCESS(0) against strain k = eps*n, at n=16 t=6 q=2.</text>
+<text x="24" y="70" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">thick grey = the exact support-survival law at p=97. curves with no significant excess at k=0 are noise about zero.</text>
+<line x1="110" y1="550.0" x2="850" y2="550.0" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="70" y="554.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0.00</text>
+<line x1="110" y1="451.3" x2="850" y2="451.3" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="70" y="455.30434782608694" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0.25</text>
+<line x1="110" y1="352.6" x2="850" y2="352.6" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="70" y="356.6086956521739" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0.50</text>
+<line x1="110" y1="253.9" x2="850" y2="253.9" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="70" y="257.9130434782609" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0.75</text>
+<line x1="110" y1="155.2" x2="850" y2="155.2" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="70" y="159.2173913043478" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1.00</text>
+<line x1="110.0" y1="96" x2="110.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="107.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">0</text>
+<line x1="184.0" y1="96" x2="184.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="181.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">1</text>
+<line x1="258.0" y1="96" x2="258.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="255.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">2</text>
+<line x1="332.0" y1="96" x2="332.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="329.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">3</text>
+<line x1="406.0" y1="96" x2="406.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="403.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">4</text>
+<line x1="480.0" y1="96" x2="480.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="477.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">5</text>
+<line x1="554.0" y1="96" x2="554.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="551.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">6</text>
+<line x1="628.0" y1="96" x2="628.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="625.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">7</text>
+<line x1="702.0" y1="96" x2="702.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="699.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">8</text>
+<line x1="776.0" y1="96" x2="776.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="773.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">9</text>
+<line x1="850.0" y1="96" x2="850.0" y2="550" stroke="rgb(200, 198, 192)" stroke-width="1"/>
+<text x="847.0" y="570" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">10</text>
+<text x="440" y="594" font-size="12" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">k  (eps = k/16)</text>
+<polyline points="110.0,155.2 184.0,343.2 258.0,444.0 332.0,497.2 406.0,524.7 480.0,538.4 554.0,545.1 628.0,548.1 702.0,549.4 850.0,550.0" fill="none" stroke="rgb(150,148,142)" stroke-width="7"/>
+<polyline points="110.0,155.2 184.0,313.1 258.0,460.9 332.0,456.6 406.0,483.8 480.0,461.4 554.0,460.4 628.0,450.3 702.0,511.5 850.0,538.2" fill="none" stroke="rgb(41, 103, 150)" stroke-width="2.5"/>
+<rect x="880" y="96" width="22" height="6" fill="rgb(41, 103, 150)"/>
+<text x="908" y="104" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=97 N0=4520</text>
+<polyline points="110.0,155.2 184.0,366.7 258.0,464.4 332.0,526.4 406.0,558.0 480.0,553.2 554.0,560.8 628.0,555.0 702.0,549.6 850.0,563.8" fill="none" stroke="rgb(239, 217, 148)" stroke-width="2.5"/>
+<rect x="880" y="116" width="22" height="6" fill="rgb(239, 217, 148)"/>
+<text x="908" y="124" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=577 N0=456</text>
+<polyline points="110.0,155.2 184.0,555.1 258.0,609.2 332.0,609.2 406.0,609.2 480.0,609.2 554.0,529.9 628.0,536.5 702.0,609.2 850.0,541.1" fill="none" stroke="rgb(110, 26, 34)" stroke-width="2.5"/>
+<rect x="880" y="136" width="22" height="6" fill="rgb(110, 26, 34)"/>
+<text x="908" y="144" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=977 N0=96</text>
+<text x="908" y="164" font-size="11" fill="rgb(110, 108, 104)" text-anchor="start" font-weight="normal">exact law p=97</text>
+<rect x="880" y="156" width="22" height="6" fill="rgb(150,148,142)"/>
+<text x="880" y="204" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">no significant</text>
+<text x="880" y="218" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">excess at k=0,</text>
+<text x="880" y="232" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">not plotted:</text>
+<text x="880" y="282" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=113 N0=2312</text>
+<text x="880" y="297.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=193 N0=696</text>
+<text x="880" y="312.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=241 N0=240</text>
+<text x="880" y="327.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=337 N0=0</text>
+<text x="880" y="342.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=449 N0=96</text>
+<text x="880" y="357.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=769 N0=0</text>
+<text x="880" y="372.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=1153 N0=0</text>
+<text x="880" y="387.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=1601 N0=0</text>
+<text x="880" y="402.0" font-size="11" fill="rgb(30, 30, 34)" text-anchor="start" font-weight="normal">p=2113 N0=0</text>
+</svg>
