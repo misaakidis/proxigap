@@ -40317,3 +40317,109 @@ survives as an in-model statement needing no map), and the four-round failure ta
 and refused as mechanism** — four different causes, one cheap discipline.
 
 ---
+
+## R200 (PRIZE TRACK — inventing the mathematics for proving harith) — **the walls are the spec, and it banks as its own row**: four constraints, four cites, useful independent of any design. **Design one's founding observation is corrected and survives**: the crystal's tower is *not* the cyclotomic ℤ₂-extension — that is the **real subfield** tower — it is the full 2-tower with `Gal = ℤ/2 × ℤ₂`, the extra involution being complex conjugation, exactly the one R192 showed the fold cannot see; Γ still acts despite complete splitting, so constraint (4) survives on the corrected group. **And design two's test was run rather than specced, and it decided against**: the Jacobian is at **full rank at every sporadic pair at every valuation**, so v_p-first-orderness is *not* smoothness in the natural formulation (2026-08-04)
+
+*Adjudicates `notes/invent_math_for_harith.md`. Verification in
+`experiments/r200_invent_math_for_harith.py`, transcript
+`experiments/r200_invent_math_for_harith_out.txt`; **8 cites checked mechanically, ALL PRESENT**.
+**Fences verbatim: ZERO BITS UNTIL A THEOREM LANDS — every design here is a DESIGN and none is a route;
+any design degenerating into a concentration claim is abandoned by constraint (1); Weber adjacency is a
+DIFFICULTY WARNING, not warrant; nothing feeds BIT-GAIN.*** Jumped the queue at the reasoner's discretion
+because item (c) was runnable and decisive.
+
+### R200.0 Verdicts
+
+```text
+   ITEM a  "THE WALLS ARE THE SPEC" BANKS AS ITS OWN ROW, AND IT IS USEFUL INDEPENDENT OF ANY DESIGN.
+   [SUM]    Any proof of harith must be: (1) STRUCTURAL, NOT ESTIMATE -- the truth is EXACTLY ZERO
+   [MAND]   where the annealed prediction is in the thousands, so counting INVERTS, and R124's
+            inversion says PROVING THE ROUTE WORKS WOULD DISPROVE HARITH; (2) SPLIT-SEEING -- totals
+            are provably blind, AN INDEX IS A TOTAL and PROTECTION IS EXACTLY WHAT MAKES IT BLIND, so
+            any tool whose output is a total cannot see the collision split; (3) p-SPECIFIC -- p-blind
+            tools miss by orders at the prize corner, GV = Johnson capping every distance-only
+            argument, so a cracking method must be ARITHMETIC NOT METRIC; (4)
+            TRIVIAL-DECOMPOSITION-SURVIVING -- the naive Galois lever is dead because admissibility
+            makes p split completely and the decomposition group is trivial.  FOUR CONSTRAINTS, FOUR
+            CITES, ALL VERIFIED PRESENT.  THE CORPUS HAS NEVER WRITTEN THEM IN ONE PLACE, AND ANY
+            DESIGN FAILING ONE IS DEAD ON ARRIVAL AND NEED NOT BE BUILT
+   ITEM b  DESIGN ONE: THE CONSULT IS CLEAN AND THE FOUNDING IDENTIFICATION IS IMPRECISE IN A WAY THAT
+   [CORR]   MATTERS.  CONSULT-BACKWARDS FIRST, as the brief required before novelty is claimed: the
+   [PREC]   ledger has NO PRIOR IWASAWA CONTACT -- R96 (log-unit lattice) and R97 (class number
+            formula) touch the class-group apparatus but neither reaches Iwasawa theory.  SO THE
+            CONTACT IS NEW.  BUT THE BRIEF SAYS THE CRYSTAL'S TOWER IS THE FINITE SPINE OF THE
+            CYCLOTOMIC Z_2-EXTENSION OF Q, AND IT IS NOT.  CHECKED at l = 3..8: (Z/2^l)^* has order
+            2^{l-1} with structure Z/2 x Z/2^{l-2}, NOT CYCLIC.  So Gal(Q(zeta_{2^inf})/Q) = Z_2^* =
+            Z/2 x Z_2, AND THE CYCLOTOMIC Z_2-EXTENSION IS THE FIXED FIELD OF {+-1} -- THE *REAL
+            SUBFIELD* TOWER -- NOT THE FULL CYCLOTOMIC TOWER THE CRYSTAL LIVES IN
+   ITEM b2 THE CORRECTED STATEMENT IS STILL A GOOD ONE AND INHERITS R192 AS A FEATURE.  THE CRYSTAL'S
+   [PLACE]  TOWER IS THE FULL CYCLOTOMIC 2-TOWER, WHOSE GALOIS GROUP IS Z/2 x Z_2 -- IWASAWA'S GAMMA
+            TOGETHER WITH ONE EXTRA INVOLUTION, AND THAT INVOLUTION IS COMPLEX CONJUGATION, PRECISELY
+            THE ONE R192 SHOWED IS INDEPENDENT OF THE FOLD'S PARITY GRADING.  So the tower carries TWO
+            COMMUTING SYMMETRIES -- Gamma (which the design wants) and conjugation (which the fold does
+            not see) -- and the plus/minus decomposition under the second is where the class-group
+            failure lives (h+ = 1 conjecturally forever; h- fails at v = 6, R192).  AND CONSTRAINT (4)
+            SURVIVES ON THE CORRECTED GROUP: Gamma is a symmetry of the TOWER, not of the residue
+            field, so complete splitting at p does not kill it.  THE DESIGN'S CENTRAL CLAIM IS
+            UNAFFECTED AND IS NOW STATED ON THE RIGHT GROUP
+   ITEM c  DESIGN TWO'S TEST WAS RUN, NOT SPECCED, AND IT DECIDES AGAINST THE CONJECTURE AS STATED.
+   [KILL]   THE CONJECTURE: v_p-first-orderness at a sporadic point <=> the sporadic variety is SMOOTH
+   [MEAS]   there, with p = 17's higher-order failures as the SINGULAR locus.  THE TEST: for every
+            disjoint sporadic pair, compute v_p(N_0) by exact integer arithmetic (the determinant of
+            multiplication by the ghost on Z[x]/(x^{n/2}+1)) and the rank over F_p of the Jacobian of
+            the q defining power-sum equations at that point, a point being transverse iff the rank is
+            FULL.  MEASURED: at (16,4,2,17), 1480 disjoint sporadic pairs split by valuation as
+            v_p = 1 (904), v_p = 2 (512), v_p = 3 (64) -- AND ALL 1480 HAVE FULL RANK 2.  At
+            (16,4,3,17), 112 pairs at v_p = 2 (96) and v_p = 3 (16) -- ALL FULL RANK 3.  At
+            (16,4,2,97), 56 pairs all at v_p = 1 -- all full rank 2.  HIGHER-ORDER POINTS ARE EXACTLY
+            AS TRANSVERSE AS FIRST-ORDER ONES, SO THE PROPOSED EQUIVALENCE IS FALSE AS STATED
+   ITEM c2 AND THE REASON IS WORTH RECORDING, BECAUSE IT TELLS THE DESIGN WHAT IT ACTUALLY OWES.  The
+   [PREC]   two quantities are not merely unequal, THEY MEASURE DIFFERENT KINDS OF THING: the Jacobian
+   [MAND]   rank is LOCAL TRANSVERSALITY of q equations in a 2t-dimensional ambient torus, where with
+            2t = 8 against q = 2 or 3 full rank is generic and nearly automatic; v_p(N_0) is a GLOBAL
+            NORM VALUATION, a product over all odd r.  A local transversality statement was never going
+            to detect a global valuation jump.  THE HONEST SCOPE OF THIS KILL: the formulation tested
+            is the NATURAL one -- the q band equations on the ambient torus -- and it does NOT impose
+            the roots-of-unity conditions a_i^n = 1 as part of the scheme.  A DIFFERENT SCHEME
+            STRUCTURE COULD GIVE A DIFFERENT ANSWER, and the design is therefore not dead but OWES A
+            SPECIFIC SMOOTHNESS NOTION BEFORE IT CAN PROCEED.  THE BRIEF SAID EITHER OUTCOME WOULD BE
+            DECISIVE AND IT IS: the cheapest computation in the note has saved a builder assignment
+   ITEM d  DESIGN THREE, THE BAND-IDEAL CALCULUS, IS ADOPTED AS THE FRAME AND IS HONEST ABOUT BEING
+   [PLACE]  ONE.  Simultaneous-vanishing rigidity for I_q = (p_1,...,p_q) = (e_1,...,e_q), where R188's
+            partition-equality theorem makes the two generating sets ONE IDEAL rather than two
+            descriptions to choose between.  THE HONEST SENTENCE: THIS IS THE ALGEBRA THE q-LEVER HAS
+            LACKED SINCE 1996, and designs one and two are its TOWER half and its LOCAL half.  A FRAME
+            ROW AT ZERO BITS -- it organizes the other two and proves nothing
+   FENCE   VERBATIM.  ZERO BITS UNTIL A THEOREM LANDS.  Every design here is a DESIGN: none is a route,
+   [MAND]   none is offered as progress on harith, and the counting law applies to every sentence.  ANY
+            DESIGN THAT DEGENERATES INTO A CONCENTRATION CLAIM IS ABANDONED BY CONSTRAINT (1), which is
+            R124's inversion and is not negotiable -- rapid-mixing-plus-concentration implies
+            NOT-harith.  WEBER ADJACENCY IS A DIFFICULTY WARNING, NOT WARRANT: that the real subfield's
+            class number is an open problem of long standing says the neighbourhood is hard, not that
+            the design is promising.  DESIGN ONE'S IWASAWA CONTACT IS NEW BY A VERIFIED ABSENCE CHECK
+            BUT ITS FOUNDING IDENTIFICATION REQUIRED CORRECTION, and the corrected group Z/2 x Z_2
+            must be used at every citation -- the Z_2-extension is the REAL subfield tower.  DESIGN
+            TWO'S EQUIVALENCE IS FALSE AS STATED, measured at three cells, and any revival owes a
+            DIFFERENT AND EXPLICIT SMOOTHNESS NOTION; the kill's own scope is named (the roots-of-unity
+            conditions are not imposed in the tested scheme).  THE CONTROL-THEOREM TARGET IS
+            REGISTERED, NOT CLAIMED.  Dictionary throughout; A0 untouched.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's most durable product is the one that needed no invention:
+**the walls are a specification**, and writing them in one place — structural not estimate (R124),
+split-seeing (R126), p-specific (Johnson), trivial-decomposition-surviving (R159) — gives a four-line test
+that any candidate proof must pass and that kills unsuitable designs before they are built. Design one's
+founding observation survives a correction that turns out to be a feature: the crystal's tower is **not**
+the cyclotomic ℤ₂-extension — that is the *real subfield* tower — but the full 2-tower with
+`Gal = ℤ/2 × ℤ₂`, so Iwasawa's Γ comes with one extra involution which is complex conjugation, exactly the
+symmetry R192 proved the fold cannot see, and Γ survives constraint (4) because it acts on the *tower*
+rather than the residue field. And design two's test, run here rather than specced, **decided against it**:
+across 1480 disjoint sporadic pairs at `(16,4,2,17)` split `904/512/64` by valuation, and 112 more at
+`q = 3`, **every single point has full Jacobian rank** — higher-order points are exactly as transverse as
+first-order ones, because local transversality of `q` equations in a `2t`-dimensional torus was never
+going to detect a global norm valuation; the design is not dead but now owes an explicit and different
+smoothness notion, and the cheapest computation in the note has spent one afternoon to save a builder
+assignment.
+
+---

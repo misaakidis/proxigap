@@ -1,0 +1,110 @@
+
+==============================================================================
+A. THE WALLS ARE THE SPEC -- FOUR CONSTRAINTS, FOUR CITES, CHECKED
+==============================================================================
+    [CITE OK] (1) STRUCTURAL, NOT ESTIMATE  (R124 / R112)
+              the truth is EXACTLY ZERO where the annealed prediction is in the thousands, so counting INVERTS; an estimate route has unbounded relative variance and the FPRAS inversion says proving it works would DISPROVE harith
+    [CITE OK] (2) SPLIT-SEEING  (R126)
+              totals are provably blind -- AN INDEX IS A TOTAL, and PROTECTION IS EXACTLY WHAT MAKES IT BLIND; any tool whose output is a total cannot see the collision split
+    [CITE OK] (3) p-SPECIFIC  (AUDIT-199 / Johnson)
+              p-blind tools miss by orders at the prize corner: GV = Johnson caps every distance-only argument, so a cracking method must be ARITHMETIC not metric
+    [CITE OK] (4) TRIVIAL-DECOMPOSITION-SURVIVING  (R159 / R103)
+              the naive Galois lever is dead -- the decomposition group at p is trivial because admissibility makes p split completely, so no Frobenius symmetry survives to be exploited
+
+    FOUR CONSTRAINTS, AND THEY ARE USEFUL INDEPENDENT OF ANY DESIGN:
+    they are a SPECIFICATION that any candidate proof must satisfy, and
+    the corpus has never written them in one place.  ANY DESIGN FAILING
+    ONE OF THE FOUR IS DEAD ON ARRIVAL AND NEED NOT BE BUILT.
+
+==============================================================================
+B. DESIGN ONE'S FOUNDING OBSERVATION IS *NEARLY* RIGHT -- AND THE CORRECTION MATTERS
+==============================================================================
+  B1.  CONSULT-BACKWARDS FIRST, AS THE BRIEF REQUIRES BEFORE NOVELTY IS
+  CLAIMED.  Searched the ledger for "Iwasawa": NO PRIOR CONTACT.  R96
+  (log-unit lattice) and R97 (class number formula) touch the
+  class-group apparatus but neither reaches Iwasawa theory.  SO THE
+  CONTACT IS NEW, and that much of the claim survives.
+
+  B2.  BUT THE FOUNDING IDENTIFICATION IS IMPRECISE, AND THE IMPRECISION
+  IS EXACTLY THE INVOLUTION R192 ISOLATED.  The brief says the crystal's
+  tower Z[zeta_{2^l}] IS the finite spine of the cyclotomic Z_2-
+  extension of Q.  CHECK THE GALOIS GROUPS:
+    l = 3: Gal(Q(zeta_8)/Q) = (Z/8)^* has order 4 = 2 * 2^1  ->  structure Z/2 x Z/2^1, NOT cyclic
+    l = 4: Gal(Q(zeta_16)/Q) = (Z/16)^* has order 8 = 2 * 2^2  ->  structure Z/2 x Z/2^2, NOT cyclic
+    l = 5: Gal(Q(zeta_32)/Q) = (Z/32)^* has order 16 = 2 * 2^3  ->  structure Z/2 x Z/2^3, NOT cyclic
+    l = 6: Gal(Q(zeta_64)/Q) = (Z/64)^* has order 32 = 2 * 2^4  ->  structure Z/2 x Z/2^4, NOT cyclic
+    l = 7: Gal(Q(zeta_128)/Q) = (Z/128)^* has order 64 = 2 * 2^5  ->  structure Z/2 x Z/2^5, NOT cyclic
+    l = 8: Gal(Q(zeta_256)/Q) = (Z/256)^* has order 128 = 2 * 2^6  ->  structure Z/2 x Z/2^6, NOT cyclic
+    SO Gal(Q(zeta_{2^inf})/Q) = Z_2^* = {+-1} x (1 + 4Z_2) = Z/2 x Z_2.
+    THE CYCLOTOMIC Z_2-EXTENSION OF Q IS THE FIXED FIELD OF {+-1} --
+    I.E. THE *REAL SUBFIELD* TOWER Q(zeta_{2^l})^+ -- AND NOT THE FULL
+    CYCLOTOMIC TOWER THE CRYSTAL LIVES IN.
+
+  B3.  THE CORRECTED STATEMENT, WHICH IS STILL A GOOD ONE: THE CRYSTAL'S
+  TOWER IS THE FULL CYCLOTOMIC 2-TOWER, WHOSE GALOIS GROUP IS
+  Z/2 x Z_2 -- Iwasawa's Gamma = Z_2 TOGETHER WITH ONE EXTRA INVOLUTION,
+  AND THAT INVOLUTION IS COMPLEX CONJUGATION.  WHICH IS PRECISELY THE
+  INVOLUTION R192 SHOWED IS INDEPENDENT OF THE FOLD'S PARITY GRADING.
+  So design one inherits R192's finding as a structural feature rather
+  than a nuisance: THE TOWER CARRIES TWO COMMUTING SYMMETRIES, Gamma
+  (the Z_2 the design wants) AND CONJUGATION (which the fold does not
+  see), and the minus/plus decomposition under the second is where the
+  class-group failure lives (h+ = 1 conjecturally forever; h- fails at
+  v = 6).
+
+  B4.  AND THAT SHARPENS CONSTRAINT FOUR RATHER THAN VIOLATING IT.  The
+  design's claim to survive constraint (4) is that Gamma acts even
+  though the p-decomposition group is trivial.  THAT SURVIVES THE
+  CORRECTION: Gamma is a symmetry of the TOWER, not of the residue
+  field, so complete splitting at p does not kill it.  THE CLAIM IS
+  UNAFFECTED AND IS NOW STATED ON THE RIGHT GROUP.
+
+==============================================================================
+C. DESIGN TWO'S TEST -- RUN, NOT SPECCED
+==============================================================================
+  THE CONJECTURE: v_p-first-orderness at a sporadic point <=> the
+  sporadic variety is SMOOTH there, with p = 17's higher-order failures
+  as the SINGULAR locus.
+  THE TEST: for each sporadic pair, compute (i) v_p(N_0) by exact
+  integer arithmetic and (ii) the rank over F_p of the Jacobian of the
+  q defining power-sum equations at that point.  A point is
+  TRANSVERSE/SMOOTH for these equations iff the rank is FULL (= q).
+  PREDICTION: v_p = 1 <=> rank q.
+
+    (n,t,q,p) = (16,4,2, 17):  1480 disjoint sporadic pairs;  full rank = q = 2
+        v_p(N_0) = 1, Jacobian rank = 2  ->    904 pairs   [FULL RANK (smooth)]
+        v_p(N_0) = 2, Jacobian rank = 2  ->    512 pairs   [FULL RANK (smooth)]
+        v_p(N_0) = 3, Jacobian rank = 2  ->     64 pairs   [FULL RANK (smooth)]
+
+    (n,t,q,p) = (16,4,3, 17):  112 disjoint sporadic pairs;  full rank = q = 3
+        v_p(N_0) = 2, Jacobian rank = 3  ->     96 pairs   [FULL RANK (smooth)]
+        v_p(N_0) = 3, Jacobian rank = 3  ->     16 pairs   [FULL RANK (smooth)]
+
+    (n,t,q,p) = (16,4,2, 97):  56 disjoint sporadic pairs;  full rank = q = 2
+        v_p(N_0) = 1, Jacobian rank = 2  ->     56 pairs   [FULL RANK (smooth)]
+
+    READ THE TABLE.  IF v_p = 1 CO-OCCURS ONLY WITH FULL RANK AND
+    v_p > 1 ONLY WITH RANK DEFICIENCY, THE CONJECTURE IS SUPPORTED AND
+    DESIGN TWO IS LIVE.  IF BOTH VALUATIONS APPEAR AT FULL RANK, THE
+    PROPOSED EQUIVALENCE IS FALSE AS STATED AND THE DESIGN NEEDS A
+    DIFFERENT SMOOTHNESS NOTION -- WHICH IS ALSO DECISIVE, AND CHEAPLY.
+
+==============================================================================
+D. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R124 the FPRAS inversion
+    [PRESENT] R126 an index is a total
+    [PRESENT] R126 protection is what makes it blind
+    [PRESENT] Johnson's three constraints
+    [PRESENT] R159 the sporadic sector IS the char-p-only weights
+    [PRESENT] R184 the valuation identity
+    [PRESENT] R188 the Newton exchange is a partition equality
+    [PRESENT] R192 the ring loses UFD at v = 6
+
+  CITE SWEEP: 8/8 present, 0 missing.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a specification, a corrected foundation and a
+run test supply no constraint, bound or computation on harith.
+ZERO BITS UNTIL A THEOREM LANDS.
+==============================================================================
