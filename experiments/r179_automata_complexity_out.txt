@@ -1,0 +1,198 @@
+==============================================================================
+A. THE TWO ARROWS, AND THE DETERMINIZATION ALIGNMENT
+==============================================================================
+  A1.  THE TYPING, VERIFIED.  FORWARD (the fold, pushforward): every
+  configuration has exactly ONE image, so the machine is
+  DETERMINISTIC -- R157 banked verbatim that 'forward is a FUNCTION
+  (the fold is deterministic, branching 1 at every step of every
+  cell)'.  BACKWARD (the unfold, pullback): the domain map z -> z^2 is
+  exactly 2-to-1, so the reversed machine is NONDETERMINISTIC with
+  branching 2 per step.  Re-verified:
+    n=  8: forward fan-out 1 at every point; backward preimage sizes [2]; image size 4 = n/2
+    n= 16: forward fan-out 1 at every point; backward preimage sizes [2]; image size 8 = n/2
+    n= 32: forward fan-out 1 at every point; backward preimage sizes [2]; image size 16 = n/2
+
+  A2.  THE CANDIDATE IDENTITY, AND IT SPLITS INTO AN ALIGNMENT AND A
+  MISALIGNMENT -- WHICH IS THE ITEM.  Determinizing a nondeterministic
+  machine costs the SUBSET CONSTRUCTION.  THERE ARE TWO SUBSET COUNTS
+  AND THEY ANSWER DIFFERENTLY.
+
+  (i) THE REACHABLE SUBSET CONSTRUCTION -- ALIGNED, EXACTLY.  Running
+  the unfold backwards from a level-k object, the set of possible
+  preimages IS the fold class, and the determinized machine's state is
+  that set.  So log2(state size) = the accumulated erased bits, i.e.
+  R157's LEDGER.  CHECKED: for every fold class, log2|class| equals the
+  broken-bond count B, and the ledger increment is the same number:
+    n=  8 t= 4:   19 reachable determinized states (= fold classes), sizes [1, 4, 16];
+              log2|state| = B at every class: True
+    n= 16 t= 4:  266 reachable determinized states (= fold classes), sizes [1, 4, 16];
+              log2|state| = B at every class: True
+    n= 16 t= 6:  784 reachable determinized states (= fold classes), sizes [1, 4, 16, 64];
+              log2|state| = B at every class: True
+    SO THE BLOW-UP *IS* THE LEDGER: STATES = 2^BITS, EXACTLY, AT THE
+    REACHABLE GRANULARITY.  THE STITCH HOLDS.
+
+  (ii) THE WORST-CASE POWERSET BOUND -- MISALIGNED, ASTRONOMICALLY.
+  Textbook determinization bounds the state count by 2^|Q|, the full
+  powerset of the state set.  Here |Q| = C(n,t), so:
+    n=      8 t=     4: |Q| = C(n,t) ~ 2^6; worst-case bound 2^|Q| ~ 2^(2^6); actual max state size 2^B <= 2^4
+    n=     16 t=     6: |Q| = C(n,t) ~ 2^13; worst-case bound 2^|Q| ~ 2^(2^13); actual max state size 2^B <= 2^6
+    n=1048576 t=520192: |Q| = C(n,t) ~ 2^1048519; worst-case bound 2^|Q| ~ 2^(2^1048519); actual max state size 2^B <= 2^520192
+    THE WORST CASE NEVER OCCURS HERE, AND THE REASON IS STRUCTURAL:
+    THE REACHABLE SUBSETS ARE EXACTLY THE FOLD CLASSES, a vanishing
+    fraction of the powerset.  SO THE HEADLINE 'EXPONENTIAL BLOW-UP =
+    THE LEDGER' IS TRUE ONLY OF THE REACHABLE CONSTRUCTION AND FALSE
+    OF THE WORST-CASE BOUND, AND THE TWO MUST NEVER BE QUOTED FOR EACH
+    OTHER.  This is R170's ratio-shape precedent: the alignment holds
+    at one granularity and fails at another, and naming the granularity
+    IS the result.
+
+==============================================================================
+B. THE FOLD AS MINIMIZATION -- AN EXACT MYHILL-NERODE STATEMENT
+==============================================================================
+  THE CLAIM: the fold quotients states by 'indistinguishable under all
+  SURVIVING observations', which is the Myhill-Nerode quotient.  The
+  surviving observations are the EVEN rows (the odd rows are
+  annihilated).  TESTED AS A SET EQUALITY -- do the even rows separate
+  exactly the pairs the fold does NOT merge?
+    n=  8 t= 4:   19 fold classes,   19 even-row classes; PARTITIONS EQUAL: True
+    n= 12 t= 4:   90 fold classes,   90 even-row classes; PARTITIONS EQUAL: True
+    n= 16 t= 4:  266 fold classes,  266 even-row classes; PARTITIONS EQUAL: True
+    SO THE FOLD IS EXACTLY THE MYHILL-NERODE QUOTIENT BY THE SURVIVING
+    OBSERVABLES, AND THE ODD SECTOR IS EXACTLY THE DISCARDED
+    DISTINGUISHING-TEST SET.  THE PLACEMENT IS EXACT, NOT analogical.
+
+  B2.  AND IT COMPOSES WITH TWO BANKED ROWS.  R144's Petz inverse is
+  the information-side twin: conditioning on the fold image IS
+  conditioning on the minimized state, with recovery fidelity 2^{-B}
+  -- the minimization's cost in bits.  AND R177's block-degeneracy
+  theorem says block pairs are IDENTICALLY ZERO on the odd sector, so
+  THE DISCARDED TESTS NEVER SAW THEM: what the minimization throws away
+  is exactly the sporadic-visible content.  MINIMIZATION VOCABULARY IS
+  A LENS and the placement adds no object.
+
+==============================================================================
+C. THE BAND FROM BOTH DIRECTIONS
+==============================================================================
+  C1.  READ DOWN -- A SAFETY PROPERTY, AND THE CITE IS CLEAN.  R159's
+  banked row reads 'THE STACK IS RIGID IFF ROW 1 VANISHES CORRECTLY AT
+  EVERY LEVEL'.  A condition of the form 'nothing bad happens at any
+  level' is a SAFETY property in the automata sense (as against
+  liveness).  SO THE BAND READ WITH THE ARROW IS A SAFETY AUTOMATON ON
+  THE LAYER STREAM.  AND THE R181 CHECK PASSES: ROW 1 IS A ROW, NOT A
+  SUM, so this reading does NOT smuggle the trace conflation R39
+  refuted -- the brief is clean here and the check is recorded.
+
+  C2.  BUT THE FRI/AIR SENTENCE CARRIES R39's CORRECTION, WHICH R181
+  ESTABLISHED ONE ROUND AGO.  The brief cites R39 as 'prior art for
+  computation-on-the-machine'.  CONSULTED VERBATIM, R39 BANKS THAT
+  'AIR constraints as band conditions' IS FALSE: a trace condition
+  puts the spectrum in the KERNEL OF THE PUSHFORWARD (B-term SUMS of
+  Fourier coefficients), while a band condition DELETES INDIVIDUAL
+  ROWS.  SUMS ARE NOT ROWS.  SO THE SAFETY-AUTOMATON READING IS ABOUT
+  THE BAND'S OWN PER-LEVEL ROW CONDITION AND NOT ABOUT AN AIR TRACE,
+  and 'the FRI verifier is its acceptance run' is sayable ONLY as a
+  description of the band check, never as an AIR-band identification.
+
+  C3.  READ UP -- CONSTRAINT SATISFACTION, WITH THE COUNTING LAW
+  EXPLICIT.  Building a band configuration against the arrow is a
+  prover choosing preimages along the 2-branching unfold; a completed
+  choice is an ACCEPTING RUN.  SPORADIC SOLUTIONS ARE ACCEPTING RUNS
+  THAT EXIST ONLY MOD p -- the char-0 machine rejects, the char-p
+  machine accepts, which is W_p strictly containing W in machine
+  costume.  COUNTING LAW: THIS IS A LENS ON FAMILY B.  It renames a
+  banked containment and supplies no constraint, bound or computation
+  on harith.  ZERO BITS.
+
+==============================================================================
+D. THE COMPLEXITY INVENTORY -- QUOTED, NOT SOFTENED
+==============================================================================
+    [PRESENT] R124 inversion
+    [PRESENT] R124 natural-proofs NON-CONFLATION
+    [PRESENT] R126 an index is a total
+    [PRESENT] R126 protection is what makes it blind
+    [PRESENT] R126 three shortcut classes, three independent walls
+    [PRESENT] R111 symmetry compressors total tens of bits
+    [PRESENT] R92 decidable but TOWER
+    [PRESENT] R29 no complexity floor
+
+  D1.  AND THE NON-CONFLATION IS OBSERVED HERE EXPLICITLY, AS R124
+  INSTRUCTS.  Every automata phrasing this round produces --
+  determinization cost, Myhill-Nerode minimization, safety automaton,
+  accepting runs -- IS A STATEMENT ABOUT MACHINES AND DESCRIPTIONS,
+  i.e. it sits on the ALGORITHM side.  R74/R80's natural-proofs
+  barrier is about CIRCUIT LOWER BOUNDS.  THE TWO SIDES ARE KEPT
+  APART: nothing here is offered as a lower-bound technique, and
+  nothing here fires the natural-proofs fence.
+
+==============================================================================
+E. P5 CLOSES -- ON AN ULTRAMETRIC-LOCALITY DICHOTOMY
+==============================================================================
+  THE UNREACHED ITEM, QUOTED: R124 banked 'Automaton/AIR dynamics is
+  NOT adjudicated, the one inventory item this round did not reach.'
+  It is now adjudicable, because R169b/c supplied the design law
+  L0-L6 -- with the layer 'UNOPENED, WITH ITS EMPTINESS RULED OUT AT
+  THE GENERATOR LEVEL'.  THE QUESTION: does a configuration-dependent
+  LOCAL transition rule satisfy L0/L5/L6?
+
+  E1.  THE DECISIVE OBSERVATION IS ONE VALUATION.  L5 forbids coupling
+  DISJOINT ULTRAMETRIC BALLS (R124 via R101: such a dynamics 'would
+  not EXTEND the base object but REPLACE it').  In the tower's own
+  metric d(x,y) = 2^{-v_2(x-y)}, ADJACENT POSITIONS ARE MAXIMALLY FAR
+  APART, because v_2(1) = 0.  CHECKED, and contrasted with the fold's
+  own coupling:
+    n=2^4 : v_2(1) = 0  -> x and x+1 lie in DIFFERENT balls at every level >= 1 (maximal separation)
+              v_2(n/2) = 3 = v-1  -> x and x+n/2 lie in the SAME ball down to level v-1 (minimal separation)
+    n=2^6 : v_2(1) = 0  -> x and x+1 lie in DIFFERENT balls at every level >= 1 (maximal separation)
+              v_2(n/2) = 5 = v-1  -> x and x+n/2 lie in the SAME ball down to level v-1 (minimal separation)
+    n=2^10: v_2(1) = 0  -> x and x+1 lie in DIFFERENT balls at every level >= 1 (maximal separation)
+              v_2(n/2) = 9 = v-1  -> x and x+n/2 lie in the SAME ball down to level v-1 (minimal separation)
+    n=2^20: v_2(1) = 0  -> x and x+1 lie in DIFFERENT balls at every level >= 1 (maximal separation)
+              v_2(n/2) = 19 = v-1  -> x and x+n/2 lie in the SAME ball down to level v-1 (minimal separation)
+
+  E2.  SO THE AUTOMATON ITEM SPLITS INTO A DICHOTOMY AND BOTH BRANCHES
+  CLOSE IT.  A transition rule that is LOCAL IN POSITION (coupling x
+  with x+1, the cellular-automaton idiom) COUPLES ULTRAMETRICALLY
+  DISJOINT BALLS -- indeed the most distant pairs there are -- SO IT
+  VIOLATES L5 AND REPLACES THE BASE OBJECT RATHER THAN EXTENDING IT.
+  A transition rule that is LOCAL IN THE ULTRAMETRIC couples the
+  CLOSEST pairs, x with x+n/2 -- AND THAT IS THE FOLD, WHICH IS
+  ALREADY THE DYNAMICS (R147's standing frame).  THEREFORE:
+
+      EITHER THE AUTOMATON IS THE FOLD AND ADDS NOTHING, OR IT COUPLES
+      DISJOINT BALLS AND REPLACES THE OBJECT.  THERE IS NO THIRD CASE
+      FOR A *LOCAL* RULE, BECAUSE 'LOCAL' HAS TWO MEANINGS HERE AND
+      THE TWO METRICS ORDER THE DOMAIN OPPOSITELY.
+
+  E3.  P5 IS THEREFORE CLOSED WITH A REASON, AND R124's UNREACHED ITEM
+  IS DISCHARGED.  THE VERDICT IS NEGATIVE-WITH-A-DICHOTOMY, not
+  'unadjudicated'.  TWO PRECISIONS TRAVEL WITH IT.  (1) THE SCOPE: the
+  argument covers rules whose locality is POSITIONAL ADJACENCY, which
+  is what 'cellular automaton' means; a NON-LOCAL configuration-
+  dependent rule is not covered and remains the unopened layer's
+  business (L0 and L5 untested there, per R169c).  (2) THE CONVERSE
+  READING IS NOT LICENSED: this does not say the crystal IS a cellular
+  automaton of any kind, only that a local one cannot be added to it.
+
+==============================================================================
+F. THE CITE SWEEP
+==============================================================================
+    [PRESENT] R157 forward is a function
+    [PRESENT] R157 accessible + ledger conserved
+    [PRESENT] R159 the stack is rigid iff row 1 vanishes at every level
+    [PRESENT] R39 the AIR-band contact is FALSE
+    [PRESENT] R144 Petz = conditioning, fidelity 2^{-B}
+    [PRESENT] R177 block pairs are odd-blind
+    [PRESENT] R124 automaton/AIR dynamics NOT adjudicated
+    [PRESENT] R124/R101 coupling disjoint balls REPLACES the object
+    [PRESENT] R169 the layer is unopened, emptiness ruled out at generator level
+    [PRESENT] R147 the fold is the dynamics
+    [PRESENT] R105 an added local generator must be configuration-dependent
+
+  CITE SWEEP: 11/11 present, 0 missing (plus 8/8 wall quotes).
+
+==============================================================================
+BIT-GAIN 0.0000 -- a machine typing, an alignment with its
+granularity named, an exact quotient placement and a dichotomy that
+closes P5 supply no constraint, bound or computation on harith.
+==============================================================================
