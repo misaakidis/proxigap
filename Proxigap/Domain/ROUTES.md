@@ -43168,3 +43168,109 @@ in the act of citing it, which is a failure mode distinct from this window's ove
 cases and is recorded as such.
 
 ---
+
+## R219 (primal and dual; P and H; duality vs reciprocity; why only one property) — **the combs SATURATE Donoho–Stark exactly, 5 of 5, so the uncertainty principle does not constrain the crystal's native objects — it describes them**; the duality family splits **three ways, not one** (pairings, swaps, and a mixed remainder), so the R216 precedent repeats as **a pairing and a family**; and the one-sentence answer to *why only one property* banks scoped: the two properties are **Fourier-conjugate coordinates of one object**, not two attributes of a thing (2026-08-04)
+
+*Adjudicates `notes/duality_reciprocity_uncertainty.md`. Verification in `experiments/r219_duality.py`,
+transcript `experiments/r219_duality_out.txt`. **Both R214 tests run on every consolidation sentence.
+Counting law; BIT-GAIN 0.***
+
+### R219.0 Verdicts
+
+```text
+   ITEM a  THE THREE DUALITIES ARE TYPED APART FIRST, AS INSTRUCTED, AND THEY ARE THREE.  THE
+   [MAND]   PONTRYAGIN/FOURIER PAIRING (R43/R44) pairs a group with its character group.  THE CODE
+            DUALITY pairs a code with its annihilator, GRS-dual-is-GRS being classical and [OK]-fenced.
+            LP DUALITY pairs a program with its certificate (AUDIT-199's chain).  THESE ARE THREE
+            DIFFERENT PAIRINGS BETWEEN THREE DIFFERENT PAIRS OF SPACES and no round may substitute one
+            for another
+   ITEM a2 THE SELF-DUAL-UP-TO-A-TWIST CANDIDATE HOLDS IN THE FORM ITS TWIST ALLOWS: Z/n is dual to
+   [MAND]   Z/n, BUT NON-CANONICALLY -- the isomorphism requires a CHOICE OF GENERATOR, and that choice
+            IS the twist.  So "the crystal is self-dual" is true up to an isomorphism that is not
+            canonical, and THE TWIST MUST TRAVEL WITH THE CLAIM.  Combs map to combs under the pairing
+            (the stabilizer row), which is the concrete content.  R125's xi round is CITED AS THE
+            EXHIBIT of the resulting functional equation and is NOT re-derived
+   ITEM a3 THE CONTRAST ROW, IN CASE THE PRIME WAS MEANT: p SUPPLIES THE FIELD, THE DUAL SUPPLIES THE
+   [NAME]   PAIRING.  They are not two halves of one thing -- one is where values live, the other is a
+            relation between spaces of functions.  Recorded so the question cannot be answered with
+            the wrong object
+   ITEM b  P AND H BANK AS A STITCH AND NOTHING IS MINTED, WHICH IS THE INSTRUCTION AND ALSO THE
+   [NAME]   TRUTH.  (1+sqrt2)^n = H_n + P_n sqrt2 is the sourced literal (R217); H is the TRACE /
+   [MAND]   GALOIS-EVEN / INVARIANT half and P the ANTI-TRACE / balance coefficient (R173); H_n/P_n are
+            the sqrt2 convergents; H^2 - 2P^2 = +-1 is the quantized miss; and the pair is the unit
+            tower's COORDINATE VECTOR IN THE GALOIS EIGENBASIS, eigenvalues 1 +- sqrt2 -- R217's
+            verified meeting.  R173 + R217 CONSOLIDATED, AND THE ROUND STOPS THERE as instructed
+   ITEM c  DUALITY VS RECIPROCITY: THE DISTINCTION IS ADJUDICATED AND IT IS SHARP.  DUALITY IS A
+   [THM]    PAIRING BETWEEN TWO SPACES; RECIPROCITY IS THE EXCHANGE SYMMETRY THAT APPEARS WHEN THE DUAL
+   [MAND]   IS SELF-SHAPED, so pairing statements become SWAP statements.  THE OPERATIONAL TEST: is the
+            statement of the form <x,y> (a pairing) or A(x,y) = A(y,x) (a swap)?
+   ITEM c2 AND THE FAMILY SPLITS THREE WAYS, NOT ONE.  PAIRINGS: Pontryagin/Fourier, code duality, LP
+   [MEAS]   duality.  SWAPS: the functional equation xi(s) = xi(1-s) -- the exhibit, and a swap
+            PRECISELY BECAUSE the pairing is self-shaped -- and QUADRATIC RECIPROCITY, an exchange of
+            its two arguments.  MIXED OR OTHER, three: POISSON/THETA is a pairing that becomes a swap
+            ONLY FOR A SELF-DUAL LATTICE, so its reciprocity is CONDITIONAL; THE DUAL ISOGENY is a
+            PAIRING WITH A PRICE, since phi-hat . phi = [deg phi] and NOT the identity (R180's banked
+            form, its own kind); HELMHOLTZ IS SEPARATE, a PHYSICAL role-exchange of source and
+            detector rather than a pairing of spaces, and R150's verdict governs
+   ITEM c3 SO THE ONE-CAUSE VERDICT IS AGAIN UNAVAILABLE, AND FOR A REASON WORTH STATING RATHER THAN
+   [THM]    A COUNT: THE SWAPS ARISE FROM SELF-SHAPEDNESS, WHICH IS A PROPERTY SOME PAIRINGS HAVE, NOT
+   [MAND]   A CAUSE THEY SHARE.  "Reciprocity is duality when the dual is self-shaped" EXPLAINS the
+            swaps' form and does NOT unify the members, because the members differ in WHICH pairing and
+            WHETHER it is self-shaped.  THE R216 PRECEDENT REPEATS EXACTLY: A PAIRING AND A FAMILY
+   ITEM d  UNCERTAINTY -- ASSEMBLED, NOT INVENTED, AND THE ASSEMBLY HAS ONE EXACT CENTREPIECE.  THE
+   [EXACT]  ALGEBRA GROUND is banked (R198/R199: the position and character algebras do not commute).
+   [MAND]   THE QUANTITATIVE THEOREM is Uncertainty.lean's Donoho-Stark, |supp f| * |supp f-hat| >= n.
+            AND THE COMBS SATURATE IT EXACTLY: the indicator of mu_d has Fourier support the
+            ANNIHILATOR of size n/d, so the product is d * (n/d) = n IDENTICALLY -- verified at n = 16
+            for d = 1, 2, 4, 8, 16, FIVE OF FIVE EXACT.  THE CRYSTAL'S NATIVE OBJECTS SIT ON THE
+            FORBIDDING CURVE RATHER THAN NEAR IT, so THE UNCERTAINTY PRINCIPLE DOES NOT CONSTRAIN THEM
+            -- IT DESCRIBES THEM
+   ITEM d2 THE ONE-SENTENCE ANSWER, WITH BOTH TESTS RUN.  "The two properties are FOURIER-CONJUGATE
+   [THM]    COORDINATES OF ONE OBJECT, not two attributes of a thing -- and the curve that forbids
+   [MAND]   knowing both is SATURATED BY THE CRYSTAL'S OWN OBJECTS."  RESTATEMENT: against R199's
+            uncertainty-saturated row this is LARGELY A STITCH and is declared as one -- what R219 adds
+            is the reading of the saturation as EPISTEMICS (item a's duality read as a statement about
+            knowing) rather than any new inequality.  SCOPE: the sentence is about IN-MODEL
+            coordinates, and it says nothing about laboratory measurement, which routes through the
+            rendering map with R199's measurement-dissolved row governing.  IT PASSES SCOPED AND IS
+            BANKED SCOPED
+   ITEM d3 AND THE TWO-ROW HONESTY IS KEPT.  ROW ONE, in-model: the two properties are one object's two
+   [MAND]   coordinate systems, and the trade-off is an identity about supports rather than a limit on
+            instruments.  ROW TWO, mapping-missing: any statement about MEASURING them in a laboratory
+            needs a rendering map that does not exist, and R199's row governs.  THE ROWS ARE
+            STRUCTURALLY SEPARATE AND MAY NOT BE QUOTED FOR EACH OTHER
+   FENCE   VERBATIM.  THE THREE DUALITIES STAY TYPED APART -- Pontryagin/Fourier, code, LP -- and no
+   [MAND]   round may substitute one for another.  "THE CRYSTAL IS SELF-DUAL" CARRIES ITS TWIST: the
+            isomorphism Z/n -> dual is NON-CANONICAL and requires a generator choice.  R125's xi round
+            IS THE EXHIBIT, CITED NOT RE-DERIVED.  P AND H ARE A STITCH OF R173 + R217 AND MINT
+            NOTHING.  "RECIPROCITY IS DUALITY WHEN THE DUAL IS SELF-SHAPED" EXPLAINS A FORM AND DOES
+            NOT UNIFY THE MEMBERS; the one-cause verdict is REFUSED and A PAIRING AND A FAMILY is the
+            permitted form.  POISSON'S RECIPROCITY IS CONDITIONAL ON SELF-DUALITY; THE DUAL ISOGENY IS
+            A PAIRING WITH A PRICE (R180); HELMHOLTZ IS SEPARATE AND R150's VERDICT GOVERNS.  THE
+            SATURATION ROW IS A STITCH ON R199 and is declared as one; what is added is the epistemic
+            reading only.  THE TWO ROWS OF THE UNCERTAINTY ANSWER ARE STRUCTURALLY SEPARATE and
+            laboratory measurement routes through a rendering map that does not exist.  GRS-DUAL-IS-GRS
+            IS [OK]-FENCED AND UNSCANNED.  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a
+            typing table, a stitch and an epistemic reading supply no constraint, bound or computation
+            on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The uncertainty item has the round's one exact result and it is
+better than a bound: the **combs saturate Donoho–Stark identically**, since the indicator of `μ_d` has
+Fourier support the annihilator of size `n/d`, so the product is `d·(n/d) = n` — verified 5 of 5 at
+`n = 16` — which means the crystal's own native objects **sit on the forbidding curve rather than near
+it**, and the principle *describes* them rather than constraining them. The duality/reciprocity
+distinction adjudicates sharply — duality is a **pairing between two spaces**, reciprocity is the
+**exchange symmetry that appears when the dual is self-shaped**, testable by asking whether a statement
+has the form `⟨x,y⟩` or `A(x,y) = A(y,x)` — but the family **splits three ways**, into pairings, swaps,
+and a mixed remainder where Poisson's reciprocity is *conditional* on self-duality, the dual isogeny is a
+pairing **with a price**, and Helmholtz is a physical role-exchange that is not a pairing at all; so the
+one-cause verdict is unavailable again, for a reason worth stating — **self-shapedness is a property some
+pairings have, not a cause they share**. And the answer to *why only one property can be known* banks
+**scoped**: the two properties are Fourier-conjugate coordinates of one object rather than two attributes
+of a thing, which against R199's saturated row is **largely a stitch** with the epistemic reading as its
+only addition, and which says nothing about laboratory measurement, that route still needing a rendering
+map the model does not have.
+
+---
