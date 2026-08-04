@@ -1,0 +1,839 @@
+{
+ "instrument": "syndrome_probe_audit",
+ "tag_legend": {
+  "direction": [
+   "generated",
+   "observed"
+  ],
+  "epistemic": [
+   "exact",
+   "sampled",
+   "lift_dependent"
+  ]
+ },
+ "validation": {
+  "direction": "observed",
+  "epistemic": "exact",
+  "probe_total": 111,
+  "enum_disagreements": 0,
+  "honest_violations": 0,
+  "instances": 768,
+  "all_passed": true
+ },
+ "enumeration": {
+  "direction": "generated",
+  "epistemic": "exact",
+  "log_n": 16,
+  "log_blowup": 3,
+  "syn_len": 8,
+  "total": 111,
+  "layers": [
+   {
+    "layer": 0,
+    "m": 65536,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 1,
+    "m": 32768,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 2,
+    "m": 16384,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 3,
+    "m": 8192,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 4,
+    "m": 4096,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 5,
+    "m": 2048,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 6,
+    "m": 1024,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 7,
+    "m": 512,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 8,
+    "m": 256,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 9,
+    "m": 128,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 10,
+    "m": 64,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 11,
+    "m": 32,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 12,
+    "m": 16,
+    "forced": 8,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "layer": 13,
+    "m": 8,
+    "forced": 7,
+    "forced_s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ "detection": [
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "corrupt_k1",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "corrupt_k2",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "corrupt_k256",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "corrupt_k4096",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "corrupt_k8",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "evade_k4096",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 0.0,
+   "probes_violated": 0,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.0,
+   "first_bad_layer": "--",
+   "patched_positions": 111
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "honest",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 0.0,
+   "probes_violated": 0,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.0,
+   "first_bad_layer": "--",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "splice_L0_k1",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "splice_L3_k1",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "3",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "splice_L6_k1",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "6",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "splice_L6_k16",
+   "seeds": 32,
+   "verify_accept_rate": 0.4375,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "6",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "babybear",
+   "adversary": "splice_L9_k1",
+   "seeds": 32,
+   "verify_accept_rate": 0.5625,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "9",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "corrupt_k1",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "corrupt_k2",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "corrupt_k256",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "corrupt_k4096",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "corrupt_k8",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 3552,
+   "probes_forced": 3552,
+   "probe_violation_rate": 1.0,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "evade_k4096",
+   "seeds": 32,
+   "verify_accept_rate": 0.0,
+   "audit_fire_rate": 0.0,
+   "probes_violated": 0,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.0,
+   "first_bad_layer": "--",
+   "patched_positions": 111
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "honest",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 0.0,
+   "probes_violated": 0,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.0,
+   "first_bad_layer": "--",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "splice_L0_k1",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "0",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "splice_L3_k1",
+   "seeds": 32,
+   "verify_accept_rate": 1.0,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "3",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "splice_L6_k1",
+   "seeds": 32,
+   "verify_accept_rate": 0.96875,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "6",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "splice_L6_k16",
+   "seeds": 32,
+   "verify_accept_rate": 0.3125,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "6",
+   "patched_positions": 0
+  },
+  {
+   "direction": "observed",
+   "epistemic": "sampled",
+   "field": "goldilocks",
+   "adversary": "splice_L9_k1",
+   "seeds": 32,
+   "verify_accept_rate": 0.6875,
+   "audit_fire_rate": 1.0,
+   "probes_violated": 256,
+   "probes_forced": 3552,
+   "probe_violation_rate": 0.07207207207207207,
+   "first_bad_layer": "9",
+   "patched_positions": 0
+  }
+ ],
+ "forward_tables": [
+  {
+   "law": "F1 probe total",
+   "generated": 111,
+   "observed": 111,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F2 honest fire rate (baby)",
+   "generated": 0.0,
+   "observed": 0.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F2 honest fire rate (gold)",
+   "generated": 0.0,
+   "observed": 0.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=1 viol rate (baby)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=2 viol rate (baby)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=8 viol rate (baby)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=256 viol rate (baby)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=4096 viol rate (baby)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=1 viol rate (gold)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=2 viol rate (gold)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=8 viol rate (gold)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=256 viol rate (gold)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F3 corrupt k=4096 viol rate (gold)",
+   "generated": 1.0,
+   "observed": 1.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=0 viol rate (baby)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=0 first layer (baby)",
+   "generated": 0,
+   "observed": 0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=3 viol rate (baby)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=3 first layer (baby)",
+   "generated": 3,
+   "observed": 3,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=6 viol rate (baby)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=6 first layer (baby)",
+   "generated": 6,
+   "observed": 6,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=9 viol rate (baby)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=9 first layer (baby)",
+   "generated": 9,
+   "observed": 9,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=0 viol rate (gold)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=0 first layer (gold)",
+   "generated": 0,
+   "observed": 0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=3 viol rate (gold)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=3 first layer (gold)",
+   "generated": 3,
+   "observed": 3,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=6 viol rate (gold)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=6 first layer (gold)",
+   "generated": 6,
+   "observed": 6,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=9 viol rate (gold)",
+   "generated": "0.0721",
+   "observed": "0.0721",
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F4 splice L=9 first layer (gold)",
+   "generated": 9,
+   "observed": 9,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F5 evade fire rate (baby)",
+   "generated": 0.0,
+   "observed": 0.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  },
+  {
+   "law": "F5 evade fire rate (gold)",
+   "generated": 0.0,
+   "observed": 0.0,
+   "verdict": true,
+   "direction_generated": "generated",
+   "direction_observed": "observed"
+  }
+ ],
+ "cost": {
+  "direction": "observed",
+  "epistemic": "exact",
+  "audit_comparisons": 111,
+  "audit_extra_bytes": 0,
+  "query_digests": 8320,
+  "patched_fraction": 0.0008469144845266435
+ },
+ "verdict": {}
+}

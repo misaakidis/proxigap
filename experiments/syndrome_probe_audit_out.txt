@@ -1,0 +1,288 @@
+THE SYNDROME-PROBE AUDIT -- analysis side.
+
+The instrument's measuring half is rust/crystalline/src/bin/syndrome_audit.rs, which runs
+the REAL Crystalline prover and verifier and emits three CSVs.  This script audits those
+CSVs: it re-derives the forced-zero probe set INDEPENDENTLY of the Rust implementation,
+aggregates the detection rates per adversary, builds the forward-validation tables, and
+writes the manifest.
+
+THE QUESTION, from notes/tomographer_ideas.md section 1.1 (my own top-ranked instrument,
+never run): Crystalline binds a Diamantane syndrome per layer into the Fiat-Shamir
+transcript and `fri::verify` absorbs all of them while testing only the FINAL layer's.
+Those numbers are exact spectral coefficients -- syndrome[s-1] = sum_i v_i omega^{i s} =
+m * c_{(-s) mod m} -- and a band-limited layer forces the top ones to vanish.  111 forced
+zeros sit in the transcript untested.  HOW MUCH DOES A VERIFIER THAT TESTS THEM GAIN, AND
+AT WHAT COST?
+
+WHAT IS AND IS NOT CLAIMED.  This is a measurement against CONSTRUCTED adversaries.  The
+detection rates are rates against those constructions and are NOT a soundness statement;
+section 4's adaptive adversary exists precisely to keep the reading honest, and it is run
+rather than argued.
+
+========================================================================================
+V. VALIDATION -- run and printed before any detection number
+========================================================================================
+V1. THE BANKED PROBE COUNT, REGENERATED FROM PARAMETERS ALONE.  The
+    tomographer note banked '111 forced-zero probes across the tower' at
+    log n = 16, rate 1/8, 8 syndrome entries per layer.  Recomputed here from
+    (log n, log_blowup, syndrome length) with no access to any proof:
+    total forced-zero probes = 111; banked 111 -> AGREE
+
+V2. THE RUST AND PYTHON ENUMERATIONS AGREE, layer for layer.  The Rust binary
+    emits its own forced set; this script re-derives it independently:
+    14 layers; disagreements 0 -> AGREE
+
+V3. THE HONEST CONTROL: a band-limited layer forces these entries to vanish, so
+    an honest tower must satisfy EVERY forced probe, at every layer, in both
+    fields.  This is the band-limit theorem being observed, and it is the
+    audit's null:
+    896 honest layer-rows, 7104 forced probes in total, 0 violations -> AGREE
+    and `verify` accepts 64/64 honest instances (the proofs are real proofs, not mock-ups)
+
+V4. EVERY INSTANCE CARRIES THE FULL PROBE SET.  A missing layer would silently
+    deflate every rate below:
+    768 instances, each with 111 forced probes; deviations 0 -> AGREE
+
+========================================================================================
+VALIDATION STATUS: ALL CHECKS PASS
+========================================================================================
+
+========================================================================================
+1. THE FORCED-ZERO PROBE SET, ENUMERATED
+========================================================================================
+syndrome[s-1] = sum_i v_i omega^{i s} = m * c_{(-s) mod m}.  A layer whose
+coefficients are supported below m/8 forces c_{(-s) mod m} = 0 whenever
+(-s) mod m >= m/8.  Those are the probes the verifier already holds and never
+tests.  EXACT, generated from the parameters alone:
+
+  layer       m  probes  forced  forced s
+      0   65536       8       8  1 2 3 4 5 6 7 8
+      1   32768       8       8  1 2 3 4 5 6 7 8
+      2   16384       8       8  1 2 3 4 5 6 7 8
+      3    8192       8       8  1 2 3 4 5 6 7 8
+      4    4096       8       8  1 2 3 4 5 6 7 8
+      5    2048       8       8  1 2 3 4 5 6 7 8
+      6    1024       8       8  1 2 3 4 5 6 7 8
+      7     512       8       8  1 2 3 4 5 6 7 8
+      8     256       8       8  1 2 3 4 5 6 7 8
+      9     128       8       8  1 2 3 4 5 6 7 8
+     10      64       8       8  1 2 3 4 5 6 7 8
+     11      32       8       8  1 2 3 4 5 6 7 8
+     12      16       8       8  1 2 3 4 5 6 7 8
+     13       8       8       7  1 2 3 4 5 6 7
+  TOTAL                     111
+
+READ THE TABLE.  Every layer down to m = 16 contributes all 8 of its syndrome
+entries; the last two layers contribute fewer because the band edge m/8 falls
+below the probe frequencies there.  The tower total is the banked 111.
+
+========================================================================================
+2. DETECTION -- what testing the probes catches, per adversary
+========================================================================================
+Each adversary is run over 32 independent seeds in each of two fields.  The
+audit FIRES on an instance when at least one forced-zero probe is nonzero.
+`verify ok` is what the REAL Crystalline verifier decides on the SAME proof, so
+the two columns are directly comparable.
+
+        field        adversary    n  verify ok  AUDIT FIRES  probes violated  first bad layer
+     babybear       corrupt_k1   32      0.000        1.000 3552/3552 = 1.0000                0
+     babybear       corrupt_k2   32      0.000        1.000 3552/3552 = 1.0000                0
+     babybear     corrupt_k256   32      0.000        1.000 3552/3552 = 1.0000                0
+     babybear    corrupt_k4096   32      0.000        1.000 3552/3552 = 1.0000                0
+     babybear       corrupt_k8   32      0.000        1.000 3552/3552 = 1.0000                0
+     babybear      evade_k4096   32      0.000        0.000  0/3552 = 0.0000               --
+     babybear           honest   32      1.000        0.000  0/3552 = 0.0000               --
+     babybear     splice_L0_k1   32      1.000        1.000 256/3552 = 0.0721                0
+     babybear     splice_L3_k1   32      1.000        1.000 256/3552 = 0.0721                3
+     babybear     splice_L6_k1   32      1.000        1.000 256/3552 = 0.0721                6
+     babybear    splice_L6_k16   32      0.438        1.000 256/3552 = 0.0721                6
+     babybear     splice_L9_k1   32      0.562        1.000 256/3552 = 0.0721                9
+   goldilocks       corrupt_k1   32      0.000        1.000 3552/3552 = 1.0000                0
+   goldilocks       corrupt_k2   32      0.000        1.000 3552/3552 = 1.0000                0
+   goldilocks     corrupt_k256   32      0.000        1.000 3552/3552 = 1.0000                0
+   goldilocks    corrupt_k4096   32      0.000        1.000 3552/3552 = 1.0000                0
+   goldilocks       corrupt_k8   32      0.000        1.000 3552/3552 = 1.0000                0
+   goldilocks      evade_k4096   32      0.000        0.000  0/3552 = 0.0000               --
+   goldilocks           honest   32      1.000        0.000  0/3552 = 0.0000               --
+   goldilocks     splice_L0_k1   32      1.000        1.000 256/3552 = 0.0721                0
+   goldilocks     splice_L3_k1   32      1.000        1.000 256/3552 = 0.0721                3
+   goldilocks     splice_L6_k1   32      0.969        1.000 256/3552 = 0.0721                6
+   goldilocks    splice_L6_k16   32      0.312        1.000 256/3552 = 0.0721                6
+   goldilocks     splice_L9_k1   32      0.688        1.000 256/3552 = 0.0721                9
+
+  THE COLUMN THAT MATTERS IS THE PAIR (verify ok, AUDIT FIRES).  Where verify
+  accepts and the audit fires, the free spectral data catches something the
+  protocol as written does not:
+
+        field        adversary  verify accepts  audit fires  verdict
+     babybear       corrupt_k1           0.000        1.000  both reject
+     babybear       corrupt_k2           0.000        1.000  both reject
+     babybear     corrupt_k256           0.000        1.000  both reject
+     babybear    corrupt_k4096           0.000        1.000  both reject
+     babybear       corrupt_k8           0.000        1.000  both reject
+     babybear      evade_k4096           0.000        0.000  verify rejects, audit blind
+     babybear           honest           1.000        0.000  honest: both accept (the control)
+     babybear     splice_L0_k1           1.000        1.000  AUDIT CATCHES WHAT verify MISSES
+     babybear     splice_L3_k1           1.000        1.000  AUDIT CATCHES WHAT verify MISSES
+     babybear     splice_L6_k1           1.000        1.000  AUDIT CATCHES WHAT verify MISSES
+     babybear    splice_L6_k16           0.438        1.000  AUDIT CATCHES WHAT verify MISSES
+     babybear     splice_L9_k1           0.562        1.000  AUDIT CATCHES WHAT verify MISSES
+   goldilocks       corrupt_k1           0.000        1.000  both reject
+   goldilocks       corrupt_k2           0.000        1.000  both reject
+   goldilocks     corrupt_k256           0.000        1.000  both reject
+   goldilocks    corrupt_k4096           0.000        1.000  both reject
+   goldilocks       corrupt_k8           0.000        1.000  both reject
+   goldilocks      evade_k4096           0.000        0.000  verify rejects, audit blind
+   goldilocks           honest           1.000        0.000  honest: both accept (the control)
+   goldilocks     splice_L0_k1           1.000        1.000  AUDIT CATCHES WHAT verify MISSES
+   goldilocks     splice_L3_k1           1.000        1.000  AUDIT CATCHES WHAT verify MISSES
+   goldilocks     splice_L6_k1           0.969        1.000  AUDIT CATCHES WHAT verify MISSES
+   goldilocks    splice_L6_k16           0.312        1.000  AUDIT CATCHES WHAT verify MISSES
+   goldilocks     splice_L9_k1           0.688        1.000  AUDIT CATCHES WHAT verify MISSES
+
+========================================================================================
+3. FORWARD-VALIDATION TABLES -- the inversion wall, and what replaces it
+========================================================================================
+THE INVERSION WALL, NAMED.  Given an observed violation pattern there is no
+route back to the corruption that produced it: the probes are 8 linear
+functionals of an m-dimensional layer, so the map from corruptions to patterns
+has a kernel of dimension m - 8 and cannot be inverted.  The generative
+direction is run instead: each law is stated, GENERATED FORWARD from the
+parameters and the adversary's definition alone -- never from the measurement --
+and compared against the observation.  [G] generated, [O] observed.
+
+  F1  total forced-zero probes = sum over layers of #{ s in 1..8 :
+      (-s) mod m >= m/8 }                                    [G from params]
+  F2  HONEST: every forced probe vanishes exactly (the band-limit theorem),
+      so violation rate 0 and the audit never fires             [G from theory]
+  F3  CORRUPT(k): a generic error has full spectral support and the fold
+      carries it to every layer, so ALL 111 probes are violated and the first
+      bad layer is 0, for every k >= 1                    [G from the adversary]
+  F4  SPLICE(L,k): the hook rewrites only what layer L COMMITS while the fold
+      continues from the untouched layer, so exactly the forced probes OF
+      LAYER L are violated -- 8 of 111 = 0.0721 -- and the first bad layer is
+      exactly L                                          [G from the adversary]
+  F5  EVADE: patching `forced` positions per layer solves `forced` linear
+      conditions in m unknowns, so every forced probe can be zeroed and the
+      audit must go blind: violation rate 0                [G from linear algebra]
+
+                                 law          generated [G]           observed [O] verdict
+                      F1 probe total                    111                    111   HOLDS
+          F2 honest fire rate (baby)                    0.0                    0.0   HOLDS
+          F2 honest fire rate (gold)                    0.0                    0.0   HOLDS
+     F3 corrupt k=1 viol rate (baby)                    1.0                    1.0   HOLDS
+     F3 corrupt k=2 viol rate (baby)                    1.0                    1.0   HOLDS
+     F3 corrupt k=8 viol rate (baby)                    1.0                    1.0   HOLDS
+   F3 corrupt k=256 viol rate (baby)                    1.0                    1.0   HOLDS
+  F3 corrupt k=4096 viol rate (baby)                    1.0                    1.0   HOLDS
+     F3 corrupt k=1 viol rate (gold)                    1.0                    1.0   HOLDS
+     F3 corrupt k=2 viol rate (gold)                    1.0                    1.0   HOLDS
+     F3 corrupt k=8 viol rate (gold)                    1.0                    1.0   HOLDS
+   F3 corrupt k=256 viol rate (gold)                    1.0                    1.0   HOLDS
+  F3 corrupt k=4096 viol rate (gold)                    1.0                    1.0   HOLDS
+      F4 splice L=0 viol rate (baby)                 0.0721                 0.0721   HOLDS
+    F4 splice L=0 first layer (baby)                      0                      0   HOLDS
+      F4 splice L=3 viol rate (baby)                 0.0721                 0.0721   HOLDS
+    F4 splice L=3 first layer (baby)                      3                      3   HOLDS
+      F4 splice L=6 viol rate (baby)                 0.0721                 0.0721   HOLDS
+    F4 splice L=6 first layer (baby)                      6                      6   HOLDS
+      F4 splice L=9 viol rate (baby)                 0.0721                 0.0721   HOLDS
+    F4 splice L=9 first layer (baby)                      9                      9   HOLDS
+      F4 splice L=0 viol rate (gold)                 0.0721                 0.0721   HOLDS
+    F4 splice L=0 first layer (gold)                      0                      0   HOLDS
+      F4 splice L=3 viol rate (gold)                 0.0721                 0.0721   HOLDS
+    F4 splice L=3 first layer (gold)                      3                      3   HOLDS
+      F4 splice L=6 viol rate (gold)                 0.0721                 0.0721   HOLDS
+    F4 splice L=6 first layer (gold)                      6                      6   HOLDS
+      F4 splice L=9 viol rate (gold)                 0.0721                 0.0721   HOLDS
+    F4 splice L=9 first layer (gold)                      9                      9   HOLDS
+           F5 evade fire rate (baby)                    0.0                    0.0   HOLDS
+           F5 evade fire rate (gold)                    0.0                    0.0   HOLDS
+
+  FORWARD TABLE VERDICT: 31/31 laws hold as generated.
+
+========================================================================================
+4. THE COST SIDE, AND THE ADVERSARY THAT KNOWS
+========================================================================================
+WHAT THE TEST COSTS THE VERIFIER: nothing in proof size.  The syndromes are
+ALREADY bound into the transcript and already absorbed by `fri::verify`; the
+audit adds 111 field-equality comparisons and no openings, no hashes and no
+bytes.  For comparison the query phase at s = 32 opens 2s = 64 leaves per layer,
+each with a Merkle path of log2(m) digests.
+
+  audit          : 111 field comparisons, 0 extra proof bytes
+  query phase    : ~8320 Merkle-path digests across the tower (s = 32, 2s openings/layer)
+
+WHAT THE TEST IS WORTH AGAINST AN ADVERSARY WHO KNOWS ABOUT IT: nothing, and
+this is measured, not conceded in prose.  The `evade` adversary is the
+`corrupt` adversary plus a patch: at EVERY layer it solves the `forced` linear
+conditions on `forced` freely chosen positions, which is an 8x8 Vandermonde
+system over F, and adds the solution to the committed vector.
+
+     babybear: audit fires 0/32, probes violated 0/3552, positions patched per instance 111
+   goldilocks: audit fires 0/32, probes violated 0/3552, positions patched per instance 111
+  the patch touches 111 positions out of 131064 committed values across the tower = 0.0847% of the tower
+
+SO THE HONEST PRICE OF THE FREE DATA: the forced-zero probes are a ZERO-COST
+filter that catches every NON-ADAPTIVE adversary in this run at rate 1.000,
+including cases the protocol as written accepts -- and they are defeated
+completely by an adaptive adversary at a cost of 8 linear conditions per layer.
+They are worth having as a cheap sanity filter.  They are NOT a soundness
+improvement, and this run does not argue that they are.
+
+========================================================================================
+5. THE AUDIT VERDICT, STATED NEUTRALLY
+========================================================================================
+  (i)   The 111 forced-zero probes are REGENERATED from parameters alone and
+        the count matches the banked figure exactly.
+  (ii)  HONEST towers satisfy all 111 at every layer in both fields, over 32
+        seeds each -- 0 violations in 7104 forced probes.
+  (iii) EVERY non-adaptive adversary in the run is caught at rate 1.000, at
+        the layer predicted in advance.
+  (iv)  10 (field, adversary) cells have `verify` ACCEPTING while the
+        audit fires -- the free data catching what the protocol misses:
+             babybear     splice_L0_k1: verify accepts 1.000, audit fires 1.000
+             babybear     splice_L3_k1: verify accepts 1.000, audit fires 1.000
+             babybear     splice_L6_k1: verify accepts 1.000, audit fires 1.000
+             babybear    splice_L6_k16: verify accepts 0.438, audit fires 1.000
+             babybear     splice_L9_k1: verify accepts 0.562, audit fires 1.000
+           goldilocks     splice_L0_k1: verify accepts 1.000, audit fires 1.000
+           goldilocks     splice_L3_k1: verify accepts 1.000, audit fires 1.000
+           goldilocks     splice_L6_k1: verify accepts 0.969, audit fires 1.000
+           goldilocks    splice_L6_k16: verify accepts 0.312, audit fires 1.000
+           goldilocks     splice_L9_k1: verify accepts 0.688, audit fires 1.000
+  (v)   The adaptive adversary defeats the audit completely (fire rate 0.000)
+        at a cost of 8 linear conditions per layer.  NO SOUNDNESS CLAIM.
+  (vi)  Forward-validation: 31/31 laws hold as generated.
+
+========================================================================================
+6. FEASIBILITY LIMITS
+========================================================================================
+EXACT: the probe enumeration, the per-layer forced/satisfied/violated counts,
+the field arithmetic, and the cost arithmetic.  The proofs are produced by the
+REAL Crystalline prover and checked by the REAL verifier; nothing is mocked.
+
+SAMPLED: the detection RATES.  32 seeds per (field, adversary), so a rate of
+1.000 means 32/32 and its exact one-sided 95% lower bound is 0.909; a rate of
+0.000 means 0/32, upper bound 0.091.  Rates are not probabilities over all
+adversaries -- see below.
+
+NOT DELIVERED, stated explicitly rather than approximated:
+  (a) NO SOUNDNESS STATEMENT.  The adversaries are CONSTRUCTED, and section 4
+      shows a constructed adversary that defeats the test entirely.  A rate of
+      1.000 here is a rate against these constructions and nothing more.  The
+      tomographer note said 'I deliberately did not claim anything about
+      soundness'; that discipline is kept.
+  (b) ONE PARAMETER POINT.  log n = 16, rate 1/8, s = 32, 8 syndrome entries.
+      The probe total is 111 there and 95 at log n = 14; the audit was not
+      swept over rate or syndrome length, and the detection rates are not
+      claimed to be parameter-independent.
+  (c) THE ADAPTIVE ADVERSARY IS THE SIMPLEST ONE.  It zeroes the probes and
+      does nothing else; it is still rejected by the terminal-constancy check.
+      A stronger adaptive adversary is not constructed here, and the question
+      'can the probes be zeroed while ALSO passing the terminal check' is
+      NOT answered.
+  (d) TWO FIELDS ONLY (BabyBear, Goldilocks), both with the same 2-adic
+      structure.  No claim is made about fields with different 2-adicity.
+
+manifest -> experiments/syndrome_probe_audit_manifest.json
