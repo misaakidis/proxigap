@@ -13,6 +13,19 @@ A1. **Anchored classification exactness.** Λ_max = C(B−1, ⌊t/D⌋) + 1
     Source: Anchored.lean + census. Test: every future census cell —
     including the v7_q2/q3 tail running on the user's laptop right now.
     Status: OPEN (26/26 so far; each new cell is a fresh trial).
+    STATUS UPDATE (2026-08-04, R187 appendix): **REFUTED, AND THE ROW
+    WAS STALE FOR THE WHOLE INTERVAL.** R71 banked
+    A1.CEILING.FALSIFIED.CENSUS.DEGENERATE.AT.T.OVER.D.EQUALS.ONE:
+    A1 is "FALSE AS STATED, BY A CHAR-0 COUNT", the repaired law is
+    C(B, ⌊t/D⌋), and — the sharper point — THE 26/26 VALIDATION WAS
+    DEGENERATE, every one of the 19 checkpoint cells sitting at
+    t/D = 1 exactly, where the two candidate laws COINCIDE. So the
+    row's own confidence statement is precisely what R71 refuted: the
+    trials were not trials. The repaired law was later measured on the
+    discriminating slice (task #57, A1.REPAIRED.LAW.HOLDS…): 7/10
+    exact, 3/10 above prediction, 0/10 for the old formula. No new
+    measurement was needed for this disposition — only reading the
+    banked refutation against the row.
 
 A2. **Anchored-argmax quantifier.** Every exhaustive q ≥ 3 cell has
     block-confined argmax fibre (known exception class: the v5_q4_t8
@@ -22,6 +35,15 @@ A3. **The l = 12 half-occupancy defect recurs.** The deepest band shell
     is half-occupied (g pattern rounds up) in EVERY chain instance —
     three appearances at the prize; predicted at all sizes. Source:
     R50.3. Test: small-instance censuses. Status: OPEN.
+    STATUS UPDATE (2026-08-04, R187 appendix): **SCOPE NARROWED — the
+    narrowing is carried here rather than deferred.** R71 killed the
+    l = 12 signature as DECORATIVE and narrowed A3 to "a prediction
+    about q, not about saturation — that scope must now be carried."
+    The row did not carry it and now does. A3 REMAINS OPEN in its
+    narrowed form (a q-prediction); the saturation reading is
+    WITHDRAWN and may not be cited. Not a firing: the narrowed
+    prediction has not been tested against a cell that would
+    discriminate it.
 
 A4. **ε-biased crystal suppression.** Interpolating (ε-biased,
     non-subgroup) domains lose the crystal dichotomy: no anchored
@@ -38,6 +60,30 @@ A4. **ε-biased crystal suppression.** Interpolating (ε-biased,
 A5. **Frenkel line = A < 1 everywhere.** sporadic_frac = 0 ⟺ annealed
     count < 1, at every instance and prime. Source: R35's resolution
     (20/20). Status: OPEN (each census extends the trial).
+    STATUS UPDATE (2026-08-04, R187 appendix): **THE BICONDITIONAL IS
+    DEAD; ONE DIRECTION SURVIVES.** THE ESCAPE WAS CHECKED FIRST AND
+    FAILS: the #139 slice's E_sporadic is
+    (C(n,t)·C(n−t,t) − crystal_term)/p^q — the DISJOINT-pair annealed
+    count, i.e. the same observable A5's "annealed count" names, up to
+    an O(1) normalisation (unordered factor 2, crystal-term
+    subtraction) that cannot span four orders of magnitude; and
+    sporadic_frac = 0 ⟺ N_sporadic = 0 trivially. So the two are the
+    same observable and A5 is answerable for the slice.
+    MEASURED FROM THE RAW SLICE DATA: of 19 collapsed cells (N = 0),
+    **16 VIOLATE A5** — N = 0 with E ≥ 1, E running up to 9248.12
+    (log₂E = 13.17) at n = 128, and 4203.70 at n = 32 — four orders of
+    magnitude above the registering claim's own bracket, whose largest
+    collapsed A was 0.0957 "WITH NO CELL INSIDE THE GAP". R149
+    re-derived these from raw per-prime data in exact rationals with
+    zero mismatch, so they are not a summary artifact. AND THE SERIES
+    IS NON-MONOTONE at n = 16, t = 8, q = 1: N = 688, 128, 0, 32, 0,
+    0, 0, 0, 0, 0 across p = 17 … 69697, the count returning to 32 at
+    p = 577 (E = 22.17) after hitting 0 at p = 241 (E = 53.08) — no
+    threshold biconditional can hold across that.
+    WHAT SURVIVES: the SUFFICIENT direction, A < 1 ⟹ collapse. All 3
+    slice cells with E < 1 have N = 0 and there are ZERO reverse
+    violations in 44 cells. That direction is retained as OPEN on weak
+    evidence (3 cells); "⟺" is WITHDRAWN and may not be cited.
 
 ## B. Negative-form predictions (what will never be found)
 
@@ -144,11 +190,38 @@ G2. **A classification counterexample** — one census cell violating the
     conjecture's generality, hence A1/C1's "forced" status. Survives:
     the per-instance theorems. LIVE TRIALS: the v7 tail on the user's
     laptop; every future cell.
+    STATUS UPDATE (2026-08-04, R187 appendix): **NOT FIRED — the
+    trigger is not met, and the reason is that A1 was repaired rather
+    than merely broken.** G2 kills "the classification conjecture's
+    generality, hence A1/C1's forced status". R71 did falsify
+    A1-AS-STATED, but it supplied a REPAIRED law in the same breath,
+    so the classification survived with a corrected constant; a
+    counterexample that comes with its own repair is not the
+    generality-killing event G2 names. On the slack question: task
+    #57's 3/10 cells measuring ABOVE the repaired prediction (1884 and
+    1852 vs 1820; 2144 vs 2016) are 3.5%, 1.8% and 6.3% excesses — G2
+    says "beyond slack" without defining slack, so THE TRIGGER IS NOT
+    DECIDABLE AS WRITTEN and is not fired on an undefined term. G2 is
+    REGISTERED AS NEEDING A NUMERICAL SLACK DEFINITION before it can
+    fire; until then it cannot be triggered by any measurement.
 
 G3. **A universality break** — a prime where the crystal structure
     genuinely differs (p-dependence of the law). Kills: the class-not-
     token claim, the universe-prime-as-class story. Survives: per-prime
     results.
+    STATUS UPDATE (2026-08-04, R187 appendix): **DISPOSED — NOT FIRED,
+    on a banked reading of the same data.** The candidate surfaces are
+    #167's 155-vs-331 type counts at the same n and different p, and
+    R112's prime-to-prime variation. R112 EXPLICITLY ADJUDICATED that
+    variation and called it "ordinary instance-to-instance arithmetic
+    fluctuation", declining to read it as a transition type. G3
+    requires the structure to differ GENUINELY — a p-dependence of the
+    LAW, not of the instance — and fluctuation in a count at fixed law
+    is exactly what G3 was written to exclude. NOT FIRED, and the row
+    now records why. NOTE FOR FUTURE TRIALS: R186's retyping is
+    relevant here — "the average is over PRIMES", so prime-to-prime
+    spread is the expected behaviour of the ensemble and is evidence
+    against G3 rather than for it.
 
 G4. **An invoice violation** — EITHER an ε-biased (non-chain) domain
     exhibiting the crystal dichotomy, OR a deployed non-chain proximity

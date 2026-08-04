@@ -39505,3 +39505,61 @@ the reason the crystal need not choose a coarse-graining scheme is group theory 
 theory.
 
 ---
+
+## R187 appendix — prediction-registry dispositions (curator `a10369f`, `notes/prediction_registry.md`)
+
+*Attached to R187 under the R186 curation-appendix pattern. Verification in
+`experiments/r187_prediction_dispositions.py`, transcript `..._out.txt`. Statuses appended to
+`Proxigap/Domain/PREDICTIONS.md` following A4's convention; that file is append-only and no row was
+rewritten.*
+
+```text
+   A5     THE BICONDITIONAL IS DEAD; ONE DIRECTION SURVIVES.  THE CURATOR'S NAMED ESCAPE WAS CHECKED
+   [KILL]  FIRST AND IT FAILS.  The #139 slice's E_sporadic is (C(n,t)C(n-t,t) - crystal_term)/p^q --
+   [MEAS]  the DISJOINT-pair annealed count, which is the same observable A5's "annealed count" names,
+           differing only by an O(1) normalisation (unordered factor 2, crystal-term subtraction) that
+           cannot span four orders of magnitude; and sporadic_frac = 0 <=> N_sporadic = 0 trivially.
+           SO THE TWO ARE THE SAME OBSERVABLE AND A5 IS ANSWERABLE FOR THE SLICE.  MEASURED FROM THE
+           RAW DATA: of 19 collapsed cells, 16 VIOLATE A5 -- N = 0 with E >= 1, E reaching 9248.12
+           (log2 E = 13.17) at n = 128 and 4203.70 at n = 32, against the registering claim's own
+           bracket whose largest collapsed A was 0.0957 "WITH NO CELL INSIDE THE GAP".  AND THE SERIES
+           IS NON-MONOTONE at (16,8,1): N = 688, 128, 0, 32, 0, 0, 0, 0, 0, 0 across p = 17..69697,
+           returning to 32 at p = 577 after hitting 0 at p = 241 -- NO THRESHOLD BICONDITIONAL CAN HOLD
+           ACROSS THAT.  WHAT SURVIVES: the SUFFICIENT direction A < 1 ==> collapse, with 3 of 3 cells
+           at E < 1 having N = 0 and ZERO reverse violations in 44 cells.  Retained as OPEN on WEAK
+           evidence (3 cells); "<=>" is WITHDRAWN
+   A1     REFUTED, AND THE ROW WAS STALE FOR THE WHOLE INTERVAL -- NO NEW MEASUREMENT NEEDED.  R71
+   [CORR]  banked that A1 is "FALSE AS STATED, BY A CHAR-0 COUNT", gave the repaired law C(B, t/D), and
+           found THE 26/26 VALIDATION DEGENERATE: all 19 checkpoint cells sat at t/D = 1 exactly, WHERE
+           THE TWO CANDIDATE LAWS COINCIDE.  The row's own confidence statement is what R71 refuted --
+           the trials were not trials.  Repaired law measured at task #57: 7/10 exact, 3/10 above,
+           0/10 for the old formula.  STATUS APPENDED
+   A3     SCOPE NARROWED, AND THE NARROWING IS CARRIED RATHER THAN DEFERRED.  R71 killed the l = 12
+   [PREC]  signature as DECORATIVE and narrowed A3 to "a prediction about q, not about saturation --
+           that scope must now be carried"; the row did not carry it and now does.  A3 REMAINS OPEN in
+           its narrowed q-form; the saturation reading is WITHDRAWN.  NOT A FIRING: the narrowed
+           prediction has not met a discriminating cell
+   G2     NOT FIRED, AND THE TRIGGER IS NOT DECIDABLE AS WRITTEN.  G2 kills "the classification
+   [PREC]  conjecture's GENERALITY".  R71 falsified A1-as-stated but supplied a REPAIRED law in the
+           same breath, so the classification survived with a corrected constant, and a counterexample
+           that arrives with its own repair is not the generality-killing event G2 names.  On slack:
+           task #57's three excesses are 3.5%, 1.8% and 6.3%, and G2 says "beyond slack" WITHOUT
+           DEFINING SLACK -- so it cannot fire on an undefined term.  REGISTERED AS NEEDING A NUMERICAL
+           SLACK DEFINITION before it is triggerable by anything
+   G3     DISPOSED, NOT FIRED, ON A BANKED READING OF THE SAME DATA.  The candidate surfaces are #167's
+   [PREC]  155-vs-331 type counts at fixed n and R112's prime-to-prime variation; R112 EXPLICITLY
+           adjudicated that variation as "ordinary instance-to-instance arithmetic fluctuation" and
+           declined to read it as a transition type.  G3 requires the LAW to be p-dependent, not the
+           instance, and fluctuation at fixed law is what G3 was written to exclude.  R186's retyping
+           sharpens it: the average IS over primes, so prime-to-prime spread is the ensemble's expected
+           behaviour and is evidence AGAINST G3 rather than for it
+   NOTE   THE PATTERN ACROSS ALL FIVE, AND IT IS THE REGISTRY'S REAL YIELD: NOT ONE DISPOSITION NEEDED
+   [MAND]  A NEW MEASUREMENT.  A5 fell to data measured for #139, A1 to a refutation banked at R71, A3
+           to a narrowing banked at R71, G2 to reading its own trigger, G3 to R112's own words.  THE
+           CORPUS ALREADY CONTAINED EVERY ANSWER AND NOTHING POINTED THE ROWS AT IT -- exactly P-ODD's
+           failure mode, four more times.  The curator's cross-check (every prediction against every
+           subsequently measured cell) is therefore not a sweep but a STANDING OBLIGATION, and it
+           should run before any round that cites a prediction as open
+```
+
+---
