@@ -48682,3 +48682,197 @@ invariant).
        on the dead side, and I commit now to reporting that comparison
        explicitly rather than reporting only the death.
 ```
+
+## R252 (the n-transfer gate resolved; the norm-ledger arc closed) — **the gate returns REFUTED, by proof: both witnesses verified independently here in `ℤ[ζ₃₂]` — `N(I₂) = 386 = 2·193` at `A=(0,1,2,16), B=(3,7,8,20)` and `N(I₃) = 194 = 2·97` at `A=(0,1,5,10), B=(6,20,24,27)`, with `193 ≡ 97 ≡ 1 mod 32` — so death is REFUTED at `(32,4,q=2)` and `(32,4,q=3)`, not merely unobserved. MY R251 CONDITION FOR MOVING OFF ZERO FAILS ON BOTH CLAUSES: death was NOT confirmed at a second n, and the pattern the three cells support puts the prize on the LIVE side. THE TYPING CLOSES BACK TO BIT-GAIN 0.0000, on the condition I set before the data existed and against the outcome I would have preferred.** And the round's own contribution corrects the framing it was handed: **the `0/610k` at `q=4` is NOT "plausibly-dead-by-density" — it is UNINFORMATIVE. The measured decay `/182` predicts `0.055` witnesses in the sample actually drawn, so ZERO IS THE MODAL OUTCOME UNDER BOTH HYPOTHESES; and the full 2–4h pass would expect only `1.0`, so it would settle `q=4` ONLY JUST — worth knowing before spending the hours.** By contrast the n=16 death **is** a cliff: continued decay predicts `4.4` witnesses and the full pass finds exactly `0`. **A correction against R251 is logged: my "the representation is already built, marginal cost the HNF pass only" was WRONG on three counts** (no persisted artifact; the tower is row-1-only and does not determine `s₂`; the joint unit is the pair-orbit, 11,504,391 not 752,786) (2026-08-04)
+
+*Adjudicates `experiments/death_transfer_32.py` / `_out.txt` (383b329). Independent checking in `experiments/r252_transfer_close.py`, transcript `..._out.txt` — both witnesses recomputed and the n=16 density curve computed exactly by full pass. **Counting law at absolute full strength; BIT-GAIN 0; A0 untouched. CLOSES THE NORM-LEDGER ARC R246→R252.***
+
+### R252.0 (a) THE GATE, THE WITNESSES, AND A CORRECTION AGAINST R251
+
+```text
+   ITEM a1  THE GATE PASSED AND IT IS THE RIGHT GATE: the joint-syndrome
+   [OK]     machinery reproduces the banked (16,4) tower exactly -- P_max =
+            15,761 / 577 / 17 at q = 1/2/3, DEATH at q = 4 and 5 with the
+            entire ledger {2}, and the drop counts 420 / 12 / 0 -- before
+            n=32 is touched
+
+   ITEM a2  BOTH WITNESSES VERIFIED INDEPENDENTLY, because a witness is a
+   [THM]    proof and a proof gets checked:
+              q=2: A=(0,1,2,16), B=(3,7,8,20), disjoint, N(I_2) = 386 = 2*193,
+                   193 - 1 = 192 = 6*32, so 193 is ADMISSIBLE
+              q=3: A=(0,1,5,10), B=(6,20,24,27), disjoint, N(I_3) = 194 = 2*97,
+                   97 - 1 = 96 = 3*32, so 97 is ADMISSIBLE
+            WHAT THIS ESTABLISHES EXACTLY: the prime divides N(I_q) for an
+            actual sporadic orbit, hence lies in the FULL ledger, hence the
+            ledger is NON-EMPTY.  DEATH IS REFUTED AT (32,4,q=2) AND
+            (32,4,q=3) -- REFUTED, by exhibition, not "not observed".  These
+            are the run's only conclusive verdicts and they are the two that
+            decide the gate
+
+   ITEM a3  ⚠ A CORRECTION AGAINST R251, LOGGED AS INSTRUCTED AND OWED.  R251
+   [CORR]   section E asserted, with certainty, that the n=32 representation
+            "EXISTS AND IS ALREADY BUILT" and that "THE MARGINAL COST IS THE
+            HNF PASS ONLY, NOT A RE-ENUMERATION".  THE BUILDER CHECKED AND IT
+            IS WRONG ON THREE COUNTS:
+              (i)  NO PERSISTED ARTIFACT EXISTS -- ledger_n32_and_q2.py built
+                   its tower IN MEMORY and wrote only text;
+              (ii) that tower folds ROW 1 ONLY and does NOT determine s_2 --
+                   only s_r for ODD r is Galois-determined by s_1;
+              (iii) the joint-syndrome unit is the PAIR-ORBIT, 11,504,391 and
+                   not 752,786 -- a factor of 15.3.
+            SO THE COST ESTIMATE WAS WRONG IN KIND AND IN SIZE, and it was
+            stated as fact rather than as a conjecture to check.  THE PATTERN
+            IS WORTH NAMING BECAUSE IT IS THE SECOND INSTANCE IN THIS ARC:
+            R248 presented ledger increments as fresh that R174 had banked,
+            and R251 asserted a reusability claim it had not verified.  BOTH
+            ARE CLAIMS ABOUT WHAT ALREADY EXISTS, MADE WITHOUT LOOKING.  The
+            measured claims in these rounds have held; the claims about the
+            corpus's own contents have not.  THAT IS THE ARC'S METHOD LESSON
+            AND IT IS ABOUT ME, NOT ABOUT THE BUILDERS
+```
+
+### R252.1 (b) THE PATTERN WITH THREE CELLS, AND THE q=4 CELL GRADED EXACTLY
+
+```text
+   THE RECORD, WITH EVERY VERDICT CARRYING ITS EVIDENCE GRADE:
+     (16,4) q=1,2,3   ALIVE  P_max 15,761 / 577 / 17     [full pass]
+     (16,4) q=4       DEAD                               [full pass + D-frozen control]
+     (16,6) q=4       ALIVE  P_max 17                    [full pass]
+     (16,6) q=5       DEAD                               [full pass]
+     (32,4) q=1       ALIVE  P_max 473,384,129           [full pass]
+     (32,4) q=2       ALIVE  P_max >= 396,001            [WITNESS -- PROOF]
+     (32,4) q=3       ALIVE  P_max >= 193                [WITNESS -- PROOF]
+     (32,4) q=4,5     UNCONFIRMED                        [0/610k, ~5.3% exposure]
+
+   THE PATTERN AT THE STRENGTH THE DATA SUPPORTS: every CONFIRMED death sits
+   at q in {t-1, t} -- q = 4 = t at (16,4), q = 5 = t-1 at (16,6).  Every
+   tested cell with q <= t-1 is ALIVE, and at n=32 two of those are alive BY
+   PROOF.  NO MEASURED CELL WITH q < t-1 HAS DIED, AT EITHER n.
+
+   ITEM b1  AND THE q=4 CELL IS GRADED AGAINST THE PHRASE IT WAS HANDED.
+   [CORR]   "Plausibly-dead-by-density" IS TOO GENEROUS, and the computation
+   [MEAS]   says so.  The measured decay at n=32 is /327 then /182 per row.
+            IF THE SAME DECAY CONTINUES AND THE LEDGER IS STILL ALIVE, the
+            predicted density at q=4 is 9.0e-08, i.e. 0.055 EXPECTED WITNESSES
+            IN THE 610,000 ORBITS ACTUALLY DRAWN.  ZERO IS THEREFORE THE MODAL
+            OUTCOME UNDER BOTH HYPOTHESES, AND THE OBSERVATION SEPARATES THEM
+            NOT AT ALL.  THE RESULT IS UNINFORMATIVE, NOT WEAK EVIDENCE FOR
+            DEATH.  Grading it otherwise would read an absence produced by
+            SAMPLE SIZE as an absence produced by ARITHMETIC -- the exact
+            error the arc has been guarding against since R246
+
+   ITEM b2  AND THE CONTRAST WITH n=16 SHOWS WHAT A REAL DEATH SIGNAL LOOKS
+   [MEAS]   LIKE.  Exact full-pass densities at (16,4): 0.83734, 0.02893,
+            0.00213, 0.00000 -- decay /29 then /14, then EXACTLY ZERO.
+            Continued decay would predict 1.56e-04, i.e. 4.4 WITNESSES in
+            28,204 orbits, and the full pass finds NONE.  DEATH AT n=16 IS A
+            CLIFF, NOT THE CONTINUATION OF THE DECAY.  (The zero is a proof
+            regardless, the pass being full; the comparison establishes the
+            SHAPE, not the fact.)
+
+   ITEM b3  REGISTERED, NOT RUN -- AND WITH A WARNING THE BRIEF DID NOT HAVE.
+   [REG]    The full (32,4) joint pass is 11,504,391 pair-orbits at ~0.6-1.3
+            ms each: 2-4 HOURS.  What it would settle: whether q=4 at n=32 is
+            dead.  BUT AT THE PREDICTED DENSITY IT EXPECTS ONLY 1.0 WITNESS
+            UNDER THE ALIVE HYPOTHESIS, SO IT SETTLES THE QUESTION ONLY JUST
+            -- a single missed witness flips it.  ANYONE COMMISSIONING IT
+            SHOULD KNOW THAT BEFORE SPENDING THE HOURS, and a cheaper
+            informative variant is .3's density measurement instead
+```
+
+### R252.2 (c) THE RE-OPENED TYPING, RESOLVED
+
+```text
+   MY R251 CONDITION, VERBATIM AND ON THE RECORD BEFORE THE DATA EXISTED:
+   "death confirmed at a SECOND n with a q_death law whose extrapolation puts
+   the PRIZE cell on the dead side."
+
+   IT FAILS ON BOTH CLAUSES.
+     CLAUSE 1 -- DEATH WAS NOT CONFIRMED AT A SECOND n.  At (32,4) it was
+       REFUTED at q=2 and q=3 by witnesses, and the q=4/5 cells are
+       unconfirmed and, by .1, UNINFORMATIVE.  The clause is not merely
+       unmet; the evidence ran the other way at the two q where it could be
+       conclusive.
+     CLAUSE 2 -- THE PATTERN PUTS THE PRIZE ON THE LIVE SIDE.  The prize is
+       (2^20, 520192, 4096): q/t = 0.0079, and t - q = 516,096.  The prize
+       sits 127x BELOW t in q, far outside the q in {t-1, t} band where every
+       confirmed death sits, and squarely on the side where every tested cell
+       is alive -- now measured at TWO n rather than extrapolated from one.
+
+   THE TYPING CLOSES BACK TO BIT-GAIN 0.0000.  It closes on the condition I
+   set in advance, resolved against the outcome I would have preferred, and
+   that is the whole value of having written the condition down first.
+
+   R251's RE-OPENING WAS NOT AN ERROR AND IS NOT RETRACTED: the straddle was
+   real, death was real and D-window-controlled, and the honest response to a
+   rule landing on its own boundary was to re-open and test.  THE TEST RAN
+   AND RETURNED.  A re-opening that closes on evidence is the procedure
+   working, not the procedure failing.
+```
+
+### R252.3 (d) THE REMAINING MEASURABLE, REGISTERED
+
+```text
+   THE WITNESS-DENSITY DECAY CURVE rho(n,t,q) IS THE LANE'S ONE REMAINING
+   MEASURABLE, and .1 shows why it is the RIGHT one: it is the live side's
+   quantitative structure, it is what actually distinguishes death from
+   rarity, and it is CHEAPER than the death question it answers.
+     WHAT IS KNOWN: exact at (16,4) -- 0.837, 0.0289, 0.00213, 0 (cliff);
+       sampled at (32,4) -- 0.975, 2.98e-3, 1.64e-5, then below resolution.
+     THE OPEN QUESTION: is the per-row decay factor a function of n?  It
+       measured /29, /14 at n=16 and /327, /182 at n=32 -- an ORDER OF
+       MAGNITUDE APART, which if real is the first n-dependence in the lane
+       and is exactly what would let q_death(n,t) be predicted rather than
+       enumerated.
+     COST: rho(32,4,q=2) to 1% needs ~10^5 orbits at 0.64 ms = ~1 MINUTE;
+       rho(32,4,q=3) to 30% needs ~10^7 = ~2 hours; rho at n=64 for q<=2 is
+       a fresh enumeration and is not costed here.  SO THE CHEAP HALF OF THE
+       CURVE IS MINUTES AND THE EXPENSIVE HALF IS THE SAME 2-4 HOURS THE
+       DEATH QUESTION COSTS -- but it returns a NUMBER either way, where the
+       death pass returns a bit that .1 shows is barely resolved.
+     REGISTERED, NOT RUN.  No pre-registration is attached because no
+     decision currently hinges on it -- and attaching one would manufacture a
+     gate the program does not need.
+```
+
+### R252.4 (e) THE NORM-LEDGER ARC, CLOSED — R246 → R252
+
+```text
+   WHAT THE LANE ESTABLISHED.  R246 found that "crash bracket" was not an
+   observable and that the condensation evidence was a measured variance
+   excess rather than a threshold.  R247 found the exact reformulation
+   underneath it -- N(p) counts how many of a FIXED finite list of cyclotomic
+   integers a prime kills -- proving eventual vanishing in p at fixed n, and
+   priced it at zero because an identity restates its subject rather than
+   bounding it.  R249 resolved the q>1 ledger into existence, removing one of
+   that pricing's four legs, and answered the two-variable question by
+   computation.  R251 typed the ledger's DEATH, controlled it against the
+   D-window by freezing the window, banked the trichotomy whose third case
+   the corpus had not named, and re-opened the typing on a pre-registered
+   rule that landed on its own boundary.  R252 ran the gate that re-opening
+   demanded and closed it: death is REFUTED by proof at low q at a second n,
+   and the prize sits where every tested cell is alive.
+
+   WHAT THE LANE COST AND WHAT IT BOUGHT.  Seven rounds, four builder runs,
+   and BIT-GAIN 0.0000 throughout -- unchanged from where it started.  What
+   changed is the RECORD: a threshold vocabulary retired, an exact
+   reformulation banked, a trichotomy named, a death phenomenon typed and
+   controlled, and a prize-side pattern measured at two n instead of assumed
+   at none.  THE NUMBER DID NOT MOVE AND THE UNDERSTANDING DID, and the arc
+   is worth exactly that and not more.
+
+   WHAT REMAINS REGISTERED, for whoever inherits this: the (32,4) q=4 full
+   pass (2-4h, and only marginally informative -- .1); the density decay
+   curve and its possible n-dependence (.3); R247's variance identity at
+   n > 16, still open and still blocked; and the q>1 ledger at n=32, which
+   exists in principle and has never been fully computed.
+
+   AND THE METHOD LESSON, which is about me: every claim this arc made about
+   ITS OWN MEASUREMENTS held, and two claims it made about THE CORPUS'S
+   EXISTING CONTENTS did not (R248's uncited rediscovery of R174; R251's
+   unverified reusability assertion).  CONSULT-BACKWARDS APPLIES TO ONE'S OWN
+   PRIOR ROUNDS WITH THE SAME FORCE IT APPLIES TO A BRIEF.
+
+   COUNTING LAW, ONE LAST TIME AT FULL STRENGTH: nothing in the arc passed a
+   single bit to the fibre-vs-block gap.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
+```

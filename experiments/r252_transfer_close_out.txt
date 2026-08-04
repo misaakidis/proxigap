@@ -1,0 +1,131 @@
+
+==============================================================================
+A. THE TWO REFUTATION WITNESSES, VERIFIED INDEPENDENTLY
+==============================================================================
+  A WITNESS IS A PROOF, SO THE PROOF IS CHECKED HERE rather than
+  accepted.  Recomputed in Z[zeta_32] = Z[x]/(x^16+1) with an
+  independent integer lattice-index routine.
+
+  q = 2:  A = (0, 1, 2, 16), B = (3, 7, 8, 20)
+    disjoint: True;  N(I_2) = 386 (claimed 386)  MATCH
+    factorization {2: 1, 193: 1};  admissible (l = 1 mod 32): [193]
+    193 = 1 mod 32?  True   (193 - 1 = 192 = 6 x 32)
+    VERDICT: WITNESS CONFIRMED
+  q = 3:  A = (0, 1, 5, 10), B = (6, 20, 24, 27)
+    disjoint: True;  N(I_3) = 194 (claimed 194)  MATCH
+    factorization {2: 1, 97: 1};  admissible (l = 1 mod 32): [97]
+    97 = 1 mod 32?  True   (97 - 1 = 96 = 3 x 32)
+    VERDICT: WITNESS CONFIRMED
+  BOTH WITNESSES CONFIRMED: True
+
+  WHAT A CONFIRMED WITNESS ESTABLISHES, stated exactly: the prime
+  divides N(I_q) for an actual sporadic orbit, so it lies in the FULL
+  ledger, so the ledger at that (n,t,q) is NON-EMPTY.  DEATH IS
+  REFUTED AT (32,4,q=2) AND AT (32,4,q=3) -- not 'not observed',
+  REFUTED, by exhibition.  These are the only two conclusive verdicts
+  the run produces and they are the two that matter.
+
+==============================================================================
+B. THE WITNESS DENSITY CURVE -- and does 0/610k at q=4 favour death?
+==============================================================================
+  EXACT AT n=16 (full passes are cheap): fraction of sporadic orbits
+  whose N(I_q) carries at least one admissible prime factor.
+
+    q  sporadic orbits  with adm factor     density  ratio to prev
+    1           28,175           23,592     0.83734              -
+    2           28,202              816     0.02893            /29
+    3           28,202               60     0.00213            /14
+    4           28,204                0     0.00000              -
+  (q=4 is the DEAD cell at n=16: density exactly 0, by full pass.)
+
+  SAMPLED AT n=32 (the builder's two phases, 610,000 orbits):
+    q   witnesses        of     density  ratio to prev
+    1       9,749     9,999   9.750e-01              -
+    2       1,818   610,000   2.980e-03           /327
+    3          10   610,000   1.639e-05           /182
+    4           0   610,000   0.000e+00              -
+    5           0   610,000   0.000e+00              -
+
+  AND THE SAME TEST RUN ON n=16, WHERE THE PASS IS FULL AND EXACT:
+    measured decay factor q=2 -> q=3 at n=16 : /14
+    IF continued, density(q=4) ~ 1.56e-04  -> 4.4 expected witnesses in 28,204 orbits
+    OBSERVED: 0, BY FULL PASS (exact, not sampled)
+    SO DEATH AT n=16 IS A CLIFF AND NOT THE CONTINUATION OF THE
+    DECAY -- the decay predicts a handful and the truth is exactly
+    zero, and because the pass is FULL the zero is a proof either
+    way.  THE COMPARISON ESTABLISHES THE SHAPE, NOT THE FACT.
+
+  THE DECAY IS ROUGHLY A CONSTANT FACTOR PER ROW AT BOTH n.  NOW THE
+  QUESTION THE PHRASE 'plausibly-dead-by-density' INVITES, ANSWERED BY
+  COMPUTATION RATHER THAN BY FEEL:
+
+    measured decay factor q=2 -> q=3 : /182
+    IF the same factor continues, density(q=4) ~ 9.02e-08
+    EXPECTED WITNESSES IN 610,000 ORBITS  ~ 0.055
+
+  SO A CONTINUED-DECAY, STILL-ALIVE LEDGER PREDICTS ABOUT 0.06 WITNESSES
+  IN THE SAMPLE ACTUALLY DRAWN -- AND ZERO WERE FOUND.  ZERO IS THE
+  MODAL OUTCOME UNDER *BOTH* HYPOTHESES.  THEREFORE:
+    THE 0/610k RESULT AT q=4 CARRIES ESSENTIALLY NO EVIDENCE FOR
+    DEATH.  It is not 'plausibly dead by density' -- IT IS
+    UNINFORMATIVE, and grading it as weak evidence for death would
+    read an absence produced by SAMPLE SIZE as an absence produced by
+    ARITHMETIC.
+
+  HOW BIG A SAMPLE WOULD BE INFORMATIVE?  To expect ONE witness under
+  continued decay needs ~11,089,800 orbits, against the
+  11,504,391 pair-orbits in the full population -- i.e. THE FULL PASS
+  IS ITSELF ONLY MARGINALLY INFORMATIVE at q=4 (1.0
+  expected witnesses).  THE EXPERIMENT THAT WOULD SETTLE q=4 IS THE
+  FULL PASS AND IT SETTLES IT ONLY JUST -- which is worth knowing
+  BEFORE spending 2-4 hours on it.
+
+==============================================================================
+C. THE PATTERN WITH THREE CELLS, AND THE PRIZE-SIDE COMPARISON
+==============================================================================
+  THE MEASURED RECORD, graded exactly:
+  cell        t   q  verdict
+  (16,4)      4   1  ALIVE  P_max = 15,761   [full pass]
+  (16,4)      4   2  ALIVE  P_max = 577      [full pass]
+  (16,4)      4   3  ALIVE  P_max = 17       [full pass]
+  (16,4)      4   4  DEAD                    [full pass, D-frozen control]
+  (16,6)      6   4  ALIVE  P_max = 17       [full pass]
+  (16,6)      6   5  DEAD                    [full pass]
+  (32,4)      4   1  ALIVE  P_max = 473,384,129 [full pass]
+  (32,4)      4   2  ALIVE  P_max >= 396,001 [WITNESS -- proof]
+  (32,4)      4   3  ALIVE  P_max >= 193     [WITNESS -- proof]
+  (32,4)      4   4  UNCONFIRMED (0/610k, ~5.3% exposure; see B)
+  (32,4)      4   5  UNCONFIRMED (0/610k, ~5.3% exposure; see B)
+
+  THE PATTERN, STATED AT THE STRENGTH THE DATA SUPPORTS:
+    EVERY CONFIRMED DEATH SITS AT q IN {t-1, t}: q=4=t at (16,4) and
+    q=5=t-1 at (16,6).
+    EVERY CELL WITH q <= t-1 THAT HAS BEEN TESTED IS ALIVE, and at
+    n=32 two of those are alive BY WITNESS, i.e. by proof.
+    NO MEASURED CELL WITH q < t-1 HAS DIED, AT EITHER n.
+
+  THE PRIZE-SIDE COMPARISON, WHICH I COMMITTED IN R251 TO REPORTING
+  EXPLICITLY RATHER THAN REPORTING ONLY THE DEATH:
+    prize (n,t,q) = (2^20, 520192, 4096);  q/t = 0.0079;  t - q =
+    516,096.  The prize sits 127x BELOW t in q,
+    i.e. FAR below the q ~ t band where every confirmed death sits,
+    and on the side where every tested cell is ALIVE.
+
+  MY R251 CONDITION FOR MOVING OFF ZERO, verbatim: 'death confirmed at
+  a SECOND n with a q_death law whose extrapolation puts the PRIZE
+  cell on the dead side.'  IT FAILS ON BOTH CLAUSES:
+    CLAUSE 1 -- death was NOT confirmed at a second n.  At (32,4) it
+      was REFUTED at q=2 and q=3, and the q=4/5 cells are unconfirmed
+      and (by B) uninformative.
+    CLAUSE 2 -- the pattern the three cells support puts the prize on
+      the LIVE side, not the dead side.
+  SO THE TYPING CLOSES BACK TO BIT-GAIN 0.0000, and it closes on the
+  condition I set BEFORE the data existed, resolved against the
+  outcome I would have preferred.
+
+  AND THE RECORD IS STRICTLY STRONGER THAN WHEN THE ARC OPENED:
+    the trichotomy is banked; death is typed and D-window-controlled
+    at n=16; the transfer is REFUTED BY PROOF at low q at n=32; and
+    the prize-side pattern is now measured at two n rather than
+    extrapolated from one.  A CLOSED QUESTION WITH MORE STRUCTURE IS
+    NOT THE SAME AS AN UNOPENED ONE.
