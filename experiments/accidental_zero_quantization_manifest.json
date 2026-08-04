@@ -1,0 +1,1236 @@
+{
+ "cells": {
+  "(16,4,2,193)": {
+   "achievable_value_set_generated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "block_acc_distribution": {
+    "10": 4,
+    "11": 2
+   },
+   "block_deltas": 6,
+   "count_gcd": 16,
+   "exhaustive": true,
+   "hole_set_below_max": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 16,
+   "orbit_acc_distribution": {
+    "4": 1
+   },
+   "p": 193,
+   "q": 2,
+   "sporadic_acc_distribution": {
+    "4": 16
+   },
+   "sporadic_deltas": 16,
+   "sporadic_orbits": 1,
+   "support_cap": 8,
+   "t": 4,
+   "tau_types": {
+    "[2, 8]": 1
+   },
+   "value_set": [
+    4
+   ],
+   "window_null": {
+    "hole_set_frequency": {
+     "[0, 1, 2, 3]": 40,
+     "[0, 1, 2]": 4,
+     "[0, 1]": 6,
+     "[0, 3, 4]": 2,
+     "[0]": 16,
+     "[1, 3]": 8,
+     "[3]": 1
+    },
+    "orbit_count_min_med_max": [
+     1,
+     10,
+     2455
+    ],
+    "true_window_holes": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "twist_copies": 8,
+    "windows_nonempty": 77,
+    "windows_total": 105,
+    "windows_with_holes": 77
+   }
+  },
+  "(16,6,2,193)": {
+   "achievable_value_set_generated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "block_acc_distribution": {
+    "10": 4,
+    "11": 2
+   },
+   "block_deltas": 6,
+   "count_gcd": 16,
+   "exhaustive": true,
+   "hole_set_below_max": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "n": 16,
+   "orbit_acc_distribution": {
+    "3": 2,
+    "4": 1,
+    "6": 2
+   },
+   "p": 193,
+   "q": 2,
+   "sporadic_acc_distribution": {
+    "3": 32,
+    "4": 16,
+    "6": 16
+   },
+   "sporadic_deltas": 64,
+   "sporadic_orbits": 5,
+   "support_cap": 12,
+   "t": 6,
+   "tau_types": {
+    "[2, 4, 8]": 2,
+    "[2, 8]": 1,
+    "[8]": 2
+   },
+   "value_set": [
+    3,
+    4,
+    6
+   ],
+   "window_null": {
+    "hole_set_frequency": {
+     "[0, 1, 2, 3]": 8,
+     "[0, 1, 2, 5]": 16,
+     "[0, 1, 2]": 4,
+     "[0, 1]": 6,
+     "[0, 3, 4, 5]": 16,
+     "[0, 3, 4]": 2,
+     "[0]": 4,
+     "[1, 2, 5]": 16,
+     "[3, 5]": 8,
+     "[3]": 1,
+     "[]": 12
+    },
+    "orbit_count_min_med_max": [
+     1,
+     6,
+     8495
+    ],
+    "true_window_holes": [
+     0,
+     1,
+     2,
+     5
+    ],
+    "twist_copies": 8,
+    "windows_nonempty": 93,
+    "windows_total": 105,
+    "windows_with_holes": 81
+   }
+  },
+  "(16,6,2,97)": {
+   "achievable_value_set_generated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "block_acc_distribution": {
+    "10": 4,
+    "11": 2
+   },
+   "block_deltas": 6,
+   "count_gcd": 8,
+   "exhaustive": true,
+   "hole_set_below_max": [
+    2,
+    5
+   ],
+   "n": 16,
+   "orbit_acc_distribution": {
+    "0": 8,
+    "1": 1,
+    "3": 4,
+    "4": 2,
+    "6": 3
+   },
+   "p": 97,
+   "q": 2,
+   "sporadic_acc_distribution": {
+    "0": 128,
+    "1": 16,
+    "3": 64,
+    "4": 32,
+    "6": 24
+   },
+   "sporadic_deltas": 264,
+   "sporadic_orbits": 18,
+   "support_cap": 12,
+   "t": 6,
+   "tau_types": {
+    "[2, 4, 8]": 3,
+    "[2, 8]": 2,
+    "[2]": 1,
+    "[8]": 4,
+    "[]": 8
+   },
+   "value_set": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "window_null": {
+    "hole_set_frequency": {
+     "[0, 1, 2, 3]": 8,
+     "[0, 1]": 6,
+     "[0, 3, 4, 5]": 16,
+     "[0, 3, 4]": 2,
+     "[2, 5]": 32,
+     "[2]": 4,
+     "[3, 5]": 8,
+     "[3]": 1,
+     "[]": 24
+    },
+    "orbit_count_min_med_max": [
+     1,
+     18,
+     8495
+    ],
+    "true_window_holes": [
+     2,
+     5
+    ],
+    "twist_copies": 8,
+    "windows_nonempty": 101,
+    "windows_total": 105,
+    "windows_with_holes": 77
+   }
+  },
+  "(16,8,2,97)": {
+   "achievable_value_set_generated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "block_acc_distribution": {
+    "10": 4,
+    "11": 4,
+    "12": 1
+   },
+   "block_deltas": 9,
+   "count_gcd": 16,
+   "exhaustive": true,
+   "hole_set_below_max": [
+    2,
+    5
+   ],
+   "n": 16,
+   "orbit_acc_distribution": {
+    "0": 9,
+    "1": 1,
+    "3": 4,
+    "4": 2,
+    "6": 4
+   },
+   "p": 97,
+   "q": 2,
+   "sporadic_acc_distribution": {
+    "0": 144,
+    "1": 16,
+    "3": 64,
+    "4": 32,
+    "6": 32
+   },
+   "sporadic_deltas": 288,
+   "sporadic_orbits": 20,
+   "support_cap": 16,
+   "t": 8,
+   "tau_types": {
+    "[2, 4, 8]": 4,
+    "[2, 8]": 2,
+    "[2]": 1,
+    "[8]": 4,
+    "[]": 9
+   },
+   "value_set": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "window_null": {
+    "hole_set_frequency": {
+     "[0, 1, 2, 3]": 8,
+     "[0, 1]": 6,
+     "[0, 3, 4, 5]": 16,
+     "[0, 3, 4]": 2,
+     "[2, 5]": 32,
+     "[2]": 4,
+     "[3, 5]": 8,
+     "[3]": 1,
+     "[]": 24
+    },
+    "orbit_count_min_med_max": [
+     2,
+     20,
+     9011
+    ],
+    "true_window_holes": [
+     2,
+     5
+    ],
+    "twist_copies": 8,
+    "windows_nonempty": 101,
+    "windows_total": 105,
+    "windows_with_holes": 77
+   }
+  },
+  "(32,8,2,193)": {
+   "achievable_value_set_generated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "block_acc_distribution": {
+    "15": 224,
+    "16": 128,
+    "17": 16,
+    "18": 16,
+    "22": 16,
+    "23": 8,
+    "25": 4
+   },
+   "block_deltas": 412,
+   "charp_residual": {
+    "charp_rows_annealed": 14265,
+    "charp_rows_observed": 8508,
+    "orbits": 94933,
+    "orbits_with_residual": 8097,
+    "residual_rows_by_shell": {
+     "16": 568,
+     "32": 7315,
+     "8": 625
+    },
+    "residual_size_histogram": {
+     "0": 86836,
+     "1": 7688,
+     "2": 407,
+     "3": 2
+    }
+   },
+   "count_gcd": 16,
+   "exhaustive": false,
+   "hole_set_below_max": [],
+   "n": 32,
+   "orbit_acc_distribution": {
+    "0": 63361,
+    "1": 22912,
+    "10": 150,
+    "11": 31,
+    "12": 11,
+    "13": 1,
+    "14": 99,
+    "15": 13,
+    "2": 4008,
+    "3": 1904,
+    "4": 272,
+    "5": 122,
+    "6": 23,
+    "7": 1240,
+    "8": 651,
+    "9": 135
+   },
+   "p": 193,
+   "q": 2,
+   "sporadic_acc_distribution": {
+    "0": 2027552,
+    "1": 733184,
+    "10": 4800,
+    "11": 992,
+    "12": 352,
+    "13": 32,
+    "14": 1584,
+    "15": 208,
+    "2": 128256,
+    "3": 60928,
+    "4": 8704,
+    "5": 3904,
+    "6": 736,
+    "7": 39680,
+    "8": 20832,
+    "9": 4320
+   },
+   "sporadic_deltas": 3036064,
+   "sporadic_orbits": 94933,
+   "support_cap": 12,
+   "t": 8,
+   "tau_types": {
+    "[16]": 1291,
+    "[2, 16]": 619,
+    "[2, 4, 16]": 161,
+    "[2, 4, 8, 16]": 112,
+    "[2, 4, 8]": 35,
+    "[2, 4]": 1758,
+    "[2, 8, 16]": 12,
+    "[2, 8]": 111,
+    "[2]": 18434,
+    "[4, 16]": 84,
+    "[4, 8]": 15,
+    "[4]": 2557,
+    "[8, 16]": 17,
+    "[8]": 168,
+    "[]": 69559
+   },
+   "value_set": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "window_null_sampled_s5": {
+    "sampled": [
+     {
+      "deltas": 1986176,
+      "holes": [
+       3,
+       4,
+       5
+      ],
+      "orbits": 64785,
+      "values": [
+       0,
+       1,
+       2,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "window": [
+       2,
+       22
+      ]
+     },
+     {
+      "deltas": 332576,
+      "holes": [
+       8,
+       9
+      ],
+      "orbits": 13110,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "window": [
+       6,
+       20
+      ]
+     },
+     {
+      "deltas": 231424,
+      "holes": [
+       6
+      ],
+      "orbits": 7232,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8
+      ],
+      "window": [
+       7,
+       25
+      ]
+     },
+     {
+      "deltas": 211136,
+      "holes": [],
+      "orbits": 6598,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "window": [
+       13,
+       21
+      ]
+     },
+     {
+      "deltas": 323568,
+      "holes": [
+       8,
+       9,
+       10,
+       13
+      ],
+      "orbits": 10124,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       11,
+       12,
+       14,
+       15
+      ],
+      "window": [
+       23,
+       28
+      ]
+     },
+     {
+      "deltas": 227536,
+      "holes": [
+       13
+      ],
+      "orbits": 7123,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       14,
+       15
+      ],
+      "window": [
+       25,
+       26
+      ]
+     },
+     {
+      "deltas": 2570192,
+      "holes": [
+       0,
+       8,
+       12,
+       13
+      ],
+      "orbits": 80331,
+      "values": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       9,
+       10,
+       11,
+       14,
+       15
+      ],
+      "window": [
+       8,
+       13
+      ]
+     },
+     {
+      "deltas": 227536,
+      "holes": [
+       13
+      ],
+      "orbits": 7123,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       14,
+       15
+      ],
+      "window": [
+       1,
+       10
+      ]
+     },
+     {
+      "deltas": 225808,
+      "holes": [
+       13
+      ],
+      "orbits": 7069,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       14,
+       15
+      ],
+      "window": [
+       14,
+       29
+      ]
+     },
+     {
+      "deltas": 211136,
+      "holes": [],
+      "orbits": 6598,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "window": [
+       3,
+       11
+      ]
+     },
+     {
+      "deltas": 211760,
+      "holes": [
+       6,
+       8,
+       10,
+       12,
+       13,
+       14
+      ],
+      "orbits": 6618,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       7,
+       9,
+       11,
+       15
+      ],
+      "window": [
+       11,
+       27
+      ]
+     },
+     {
+      "deltas": 10727280,
+      "holes": [
+       13
+      ],
+      "orbits": 335240,
+      "values": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       14,
+       15
+      ],
+      "window": [
+       16,
+       29
+      ]
+     }
+    ],
+    "true_window": {
+     "deltas": 228144,
+     "holes": [
+      13
+     ],
+     "orbits": 7142,
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15
+     ]
+    }
+   }
+  }
+ },
+ "fold_crosstab_16_6_97": {
+  "[1, 2, 3]|6": 24,
+  "[1, 3]|4": 32,
+  "[1]|3": 64,
+  "[3]|1": 16,
+  "[]|0": 128
+ },
+ "forward_laws": [
+  {
+   "G": 297,
+   "O": 297,
+   "generated_from": "tau(d) alone, never the syndrome",
+   "holds": true,
+   "law": "F1"
+  },
+  {
+   "G": 297,
+   "O": 297,
+   "generated_from": "the period of d (block <=> Phi_n | d^)",
+   "holds": true,
+   "law": "F2"
+  },
+  {
+   "G": 297,
+   "O": 297,
+   "generated_from": "the fold of d (tau >= {2,4,8})",
+   "holds": true,
+   "law": "F3"
+  },
+  {
+   "G": 4488,
+   "O": 4488,
+   "generated_from": "the invariance theorem (2a,2b)",
+   "holds": true,
+   "law": "F4"
+  },
+  {
+   "G": 2952,
+   "O": 2952,
+   "generated_from": "R159's level-1 norm, published 2952",
+   "holds": true,
+   "law": "F5"
+  },
+  {
+   "G": 0,
+   "O": 0,
+   "generated_from": "shell(n) odd + no char-p: 0 odd (n=16)",
+   "holds": true,
+   "law": "F6"
+  },
+  {
+   "G": 63,
+   "O": 63,
+   "generated_from": "block carries 7 odd rows each (n=16)",
+   "holds": true,
+   "law": "F6b"
+  },
+  {
+   "G": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "O": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "generated_from": "the shell partition of Z/n (char-0 only)",
+   "holds": true,
+   "law": "F7 (16,6,2,97)"
+  },
+  {
+   "G": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "O": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "generated_from": "the shell partition of Z/n (char-0 only)",
+   "holds": true,
+   "law": "F7 (16,8,2,97)"
+  },
+  {
+   "G": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "O": [
+    4
+   ],
+   "generated_from": "the shell partition of Z/n (char-0 only)",
+   "holds": true,
+   "law": "F7 (16,4,2,193)"
+  },
+  {
+   "G": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "O": [
+    3,
+    4,
+    6
+   ],
+   "generated_from": "the shell partition of Z/n (char-0 only)",
+   "holds": true,
+   "law": "F7 (16,6,2,193)"
+  },
+  {
+   "G": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "O": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "generated_from": "the shell partition of Z/n (char-0 only)",
+   "holds": false,
+   "law": "F7 (32,8,2,193)"
+  },
+  {
+   "G": 30,
+   "O": 30,
+   "generated_from": "orbit sizes divide 2n",
+   "holds": true,
+   "law": "F8"
+  },
+  {
+   "G": 14265,
+   "O": 8508,
+   "generated_from": "annealed char-p rate orbits*29/p at n=32",
+   "holds": true,
+   "law": "F9"
+  }
+ ],
+ "instrument": "accidental_zero_quantization",
+ "position_sets_16_97": {
+  "0": {
+   "[]": 144
+  },
+  "1": {
+   "[8]": 16
+  },
+  "10": {
+   "[3, 5, 6, 7, 9, 10, 11, 13, 14, 15]": 4
+  },
+  "11": {
+   "[3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]": 4
+  },
+  "12": {
+   "[3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]": 1
+  },
+  "3": {
+   "[6, 10, 14]": 64
+  },
+  "4": {
+   "[6, 8, 10, 14]": 32
+  },
+  "6": {
+   "[4, 6, 8, 10, 12, 14]": 32
+  }
+ },
+ "runtime_seconds": 515.9,
+ "stats": {
+  "_epistemic_legend": {
+   "exact": "exhaustive integer / F_p arithmetic, no sampling",
+   "lift_dependent": "depends on a choice of representative lift (none used here)",
+   "sampled": "estimated from a finite random draw"
+  },
+  "charp_annealed_expectation_16_97": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": 2.72
+  },
+  "consequence_i_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "consequence_ii_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "fold_crosstab_deterministic": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": true
+  },
+  "fold_level_equals_tau_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "forward_laws": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": [
+    13,
+    14
+   ]
+  },
+  "invariance_sign_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "invariance_translation_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "literal_null_acceptance_16_4_193": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    4,
+    300000
+   ]
+  },
+  "literal_null_acceptance_16_6_97": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    23,
+    300000
+   ]
+  },
+  "literal_null_acceptance_16_8_97": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    42,
+    300000
+   ]
+  },
+  "mechanism_charp_only_zeros_16_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "mechanism_mismatches_16_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "mechanism_mismatches_32_193_orbits": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    8097,
+    94933
+   ]
+  },
+  "mechanism_population_16_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    297,
+    24
+   ]
+  },
+  "n32_charp_zero_rows_annealed": {
+   "direction": "G",
+   "epistemic": "exact",
+   "value": 14265
+  },
+  "n32_charp_zero_rows_observed": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 8508
+  },
+  "n32_charp_zeros_on_odd_rows": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 7315
+  },
+  "n32_orbits_with_charp_residual": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    8097,
+    94933
+   ]
+  },
+  "n32_window_null_windows_with_holes": {
+   "direction": "O",
+   "epistemic": "sampled",
+   "value": [
+    10,
+    12
+   ]
+  },
+  "odd_row_accidental_zeros_block_16_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 63
+  },
+  "odd_row_accidental_zeros_sporadic_16_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 0
+  },
+  "position_set_unique_per_class": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": true
+  },
+  "r159_fold_degeneracy_2952": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    2952,
+    4520
+   ]
+  },
+  "tau4_without_phi2_count": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": 1
+  },
+  "twist_accidental_count_failures": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    1848,
+    1848
+   ]
+  },
+  "twist_images_outside_sporadic_set": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    1848,
+    1848
+   ]
+  },
+  "twist_window_covariance": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    320,
+    320
+   ]
+  },
+  "validation_all_pass": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": true
+  },
+  "window_null_hole_fraction_16_4_193": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    77,
+    77
+   ]
+  },
+  "window_null_hole_fraction_16_6_193": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    81,
+    93
+   ]
+  },
+  "window_null_hole_fraction_16_6_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    77,
+    101
+   ]
+  },
+  "window_null_hole_fraction_16_8_97": {
+   "direction": "O",
+   "epistemic": "exact",
+   "value": [
+    77,
+    101
+   ]
+  }
+ },
+ "validation": {
+  "V1_classifier_168_4520": true,
+  "V2_r222_distribution": true,
+  "V3_16_8_288_distinct": true,
+  "V4_syndrome_impls": true,
+  "V5_difference_set_identity": true,
+  "V6_tau_impls": true,
+  "V7_r159_2952": true
+ }
+}

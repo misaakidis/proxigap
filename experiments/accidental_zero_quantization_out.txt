@@ -1,0 +1,588 @@
+==============================================================================
+0.  FEASIBILITY AND PRE-REGISTRATION -- BEFORE ANY RESULT
+==============================================================================
+
+  WHAT IS EXACT AND EXHAUSTIVE.  Every colliding difference at every n = 16 cell is
+  enumerated completely: all s-subsets are bucketed on their q window syndrome rows
+  and the disjoint ones inside each bucket are paired.  Cost sum_s C(16,s) = 39 203
+  subset syndromes.  Nothing is sampled.  Every syndrome is exact F_p arithmetic;
+  every cyclotomic divisibility is exact integer arithmetic; every orbit is an exact
+  canonical form.  The n = 16 window nulls are EXHAUSTIVE OVER ALL 105 WINDOWS.
+
+  WHAT IS SLICED, stated before the result rather than after.  (32,8,2,193) is
+  enumerated to HALF-SUPPORT s = |A \ B| <= 6, i.e. difference support <= 12.  Cost
+  sum_{s<=6} C(32,s) = 1 149 017 subset syndromes and 2.8e6 colliding differences.
+  s = 7 costs 3.4e6 subsets and 2.2e7 differences; s = 8 costs 1.05e7 subsets.
+  s = 7 AND s = 8 ARE NOT DELIVERED.  (The predecessor's reach at this cell was
+  s <= 5; this run extends it by one.)  The (32,8) window null is over 12 SAMPLED
+  windows at s <= 5 and is labelled sampled throughout.
+
+  WHAT IS NOT ATTEMPTED: n = 64; q > 2; primes outside {97, 193}.
+
+  A CONVENTION NOTE THAT TURNS OUT TO MATTER.  "Accidental zero" is R222's name for a
+  zero syndrome row outside the forced set {0} u window.  This run does NOT assume the
+  name is accurate.  Whether those zeros are accidental is itself measured (section 3).
+
+==============================================================================
+1.  VALIDATION -- RUN FIRST, PRINTED FIRST
+==============================================================================
+  V1  published classifier gate at (16,6,2,97): 168 block / 4520 sporadic ORDERED pairs -- expected 168 / 4520 -- AGREE
+  V2  R222's accidental-zero distribution over DISTINCT sporadic deltas: {0: 128, 1: 16, 3: 64, 4: 32, 6: 24}
+      expected {0: 128, 1: 16, 3: 64, 4: 32, 6: 24} -- AGREE (exact match)
+      the same statistic PAIR-WEIGHTED (4520 pairs): {0: 1472, 1: 96, 3: 2128, 4: 544, 6: 280}
+  V3  (16,8,2,97): 423 block / 11504 sporadic pairs, 288 distinct sporadic deltas -- the banked distinct-delta count is 288 -- AGREE
+  V4  two independent syndrome implementations on 60 deltas: 0 disagreements
+  V5  THE IDENTITY THE SWEEP RESTS ON: {aperiodic colliding balanced ternary,
+      support <= 2t} == {distinct sporadic differences of t-subset fibres}.
+      enumerated 264, fibre protocol 264 -- IDENTICAL SETS
+  V6  the fast negacyclic tau against exact polynomial division, 200 deltas: 0 disagreements
+
+  ALL VALIDATION CHECKS: PASS
+==============================================================================
+2.  THE INVARIANCE GROUP -- PROVED FIRST, THEN USED AS THE SAMPLING UNIT
+==============================================================================
+
+  THE THEOREM, stated before it is used (the house rule is that orbit sampling is
+  legal only after the invariance is a theorem).  Write S_r(d) = sum_x d_x z^{rx}.
+
+    (a) TRANSLATION  d'(x) = d(x-1):   S_r(d') = z^r S_r(d).
+        z is a unit, so S_r(d') = 0 <=> S_r(d) = 0, ROW BY ROW.  The whole zero-row
+        SET is fixed, hence so is the accidental-zero count, for every window.
+
+    (b) SIGN  d' = -d:   S_r(d') = -S_r(d).  Same conclusion, row by row.
+
+    (c) UNIT TWIST  d'(x) = d(c^{-1} x), c in (Z/n)^*:   S_r(d') = S_{rc}(d).
+        The rows are PERMUTED by r -> rc.  The TOTAL zero count over rows 1..n-1 is
+        preserved -- but the WINDOW {1..q} is NOT: it is carried to {c,2c,...,qc}.
+        SO THE TWIST DOES NOT ACT ON A FIXED CELL'S SPORADIC SET.
+
+  The predecessor's group (translation, unit twist, sign -- unit_part_distribution.md
+  section 1) is an invariance of the NORM N_0, twist-stable because the Galois group
+  permutes conjugates.  The accidental-zero count is a WINDOW-RELATIVE statistic and
+  the twist moves the window.  The correct sampling unit here is therefore the
+  TRANSLATION x SIGN orbit, of order dividing 2n.  Both halves are verified, not
+  asserted.
+
+  (a) translation: 0 count-failures over 4224 tests
+  (b) sign:        0 count-failures over 264 tests
+  (c) unit twist:  1848 of 1848 twisted images LEAVE the sporadic set entirely, and
+      1848 of 1848 change the accidental-zero count.  THE TWIST IS NOT AN INVARIANCE OF THIS STATISTIC.
+  (c') THE TWIST'S TRUE CONTENT, verified: d(x) -> d(c^-1 x) carries a
+       difference colliding on window W to one colliding on cW, WITH THE SAME
+       accidental-zero count.  320/320 on 40 deltas x 8 units.  So the
+       twist relates DIFFERENT WINDOWS -- and it is used below exactly there,
+       to mark which of the 105 windows are copies of {1,2}.
+==============================================================================
+3.  THE MECHANISM -- R222 OFFERED NONE.  HERE IT IS, AND IT IS EXACT.
+==============================================================================
+
+  3a.  THE SHELL LAW, generated from the algebra and then checked against every object.
+
+    A syndrome row r vanishes iff z^r is a root of the INTEGER polynomial
+    d^(X) = sum_x d_x X^x modulo p.  The n-th roots of unity fall into SHELLS by exact
+    order, shell(e) = {r : n/gcd(r,n) = e}, of size phi(e).  If the rational cyclotomic
+    factor Phi_e divides d^ over Z then EVERY row of shell(e) vanishes -- a whole
+    Galois orbit at once, in every characteristic.  Define
+
+        tau(d) = { e | n, e > 1 : Phi_e | d^ over Z }     (the CHAR-0 KERNEL TYPE)
+
+    THE PREDICTION:   zero-rows(d) = window  u  union_{e in tau(d)} shell(e),
+    hence   ACCIDENTAL ZEROS = sum_{e in tau(d)} |shell(e) \ window|.
+    A statistic with at most 2^{#divisors} values -- QUANTIZED BY CONSTRUCTION.
+
+  Two consequences, also generated before measurement:
+    (i)  Phi_n | d^  <=>  d has period dividing n/2  <=>  d is BLOCK.  The top shell --
+         the ODD rows, and the largest one -- is available to the block class and
+         FORBIDDEN to the sporadic class.  A theorem, not a fit.
+    (ii) at n = 16, tau contains {2,4,8} <=> Phi_1 Phi_2 Phi_4 Phi_8 = X^8 - 1 divides
+         d^ <=> the fold d_x + d_{x+8} vanishes identically.
+
+  shells at n = 16: shell(1) = [0], shell(2) = [8], shell(4) = [4, 12], shell(8) = [2, 6, 10, 14], shell(16) = [1, 3, 5, 7, 9, 11, 13, 15]
+
+  TESTED EXHAUSTIVELY on ALL 297 colliding balanced ternary
+  differences at (n=16, q=2, p=97) -- 24 orbits -- EVERY support:
+    zero-rows != window u char-0 shells                  :  0 MISMATCHES
+    individual zero rows outside the window that are NOT char-0: 0
+
+  SO AT n = 16 EVERY 'ACCIDENTAL' ZERO IS A CHARACTERISTIC-ZERO VANISHING.  At this
+  cell the name is a misnomer: nothing accidental happens outside the window, and the
+  only char-p-only vanishing in the population IS THE COLLISION ITSELF.
+  THAT IS A STATEMENT ABOUT THIS CELL AND NOT A THEOREM -- section 4e measures the
+  same thing at n = 32, where it is FALSE, and prices the difference.
+
+  A PARTIAL THEOREM, which is why some of this is forced rather than lucky:
+    Res(d^, Phi_2) = d^(-1) is an integer of absolute value at most |supp d|
+    = 16 here, and 16 < p = 97.  So row 8 (shell(2)) vanishes mod p IFF
+    it vanishes over Z: SHELL(2) CAN NEVER CARRY A CHAR-p-ONLY ZERO at any
+    cell in this run (support <= 16 < 97 <= p).  For shell(4),
+    Res(d^, Phi_4) = (c_0-c_2)^2 + (c_1-c_3)^2 <= 128 and 97 is not a sum of
+    two squares with both parts <= 8, so shell(4) is forced too AT p = 97.
+    Shells 8 and 16 have no such bound -- 11 of the 13 non-forced rows are
+    genuinely at risk, and the annealed expectation of a char-p zero over
+    24 orbits is 24*11/97 = 2.7.  OBSERVED 0.  A mild deficit on a tiny
+    sample, not a law -- and section 4e shows it is not a law.
+  the char-0 kernel types present over all 297 colliding differences:
+    tau = []              ->  accidental zeros = 0    count 144
+    tau = [2]             ->  accidental zeros = 1    count 16
+    tau = [8]             ->  accidental zeros = 3    count 64
+    tau = [2, 8]          ->  accidental zeros = 4    count 32
+    tau = [8, 16]         ->  accidental zeros = 10   count 4
+    tau = [2, 4, 8]       ->  accidental zeros = 6    count 32
+    tau = [2, 8, 16]      ->  accidental zeros = 11   count 4
+    tau = [4, 8, 16]      ->  accidental zeros = 12   count 1
+
+  consequence (i)  Phi_16 | d^  <=>  d is block : 0 failures of 297
+  consequence (ii) tau >= {2,4,8} <=> fold = 0 : 0 failures of 297
+==============================================================================
+3b.  THE SAME LAW IN THE FOLD BASIS -- THE COMMISSIONED CANDIDATE, TESTED
+==============================================================================
+
+  The candidate mechanism relayed mid-run says the accidental zeros are R159's
+  FOLD-DEGENERACY CASCADE read through B7.  It is the SAME LAW, and the translation
+  is exact.  R159's level-l object is fold^l(d), and its norm is
+  N_{Q(zeta_m)/Q} with m = n/2^l, which vanishes iff Phi_m divides fold^l(d).  But
+  fold^l(d) is d reduced modulo X^{n/2^l} - 1, and Phi_m | X^m - 1, so
+
+      LEVEL-l NORM = 0   <=>   Phi_{n/2^l} | d^   <=>   n/2^l  in  tau(d).
+
+  Hence the cascade's row prediction is exactly the shell law: level-l degeneracy
+  kills shell(n/2^l) = the rows congruent to 2^l mod 2^{l+1}.  At n = 16:
+      level 1  ->  Phi_8  ->  rows {2,6,10,14},  outside the window {6,10,14}:  +3
+      level 2  ->  Phi_4  ->  rows {4,12}:                                       +2
+      level 3  ->  Phi_2  ->  row  {8}:                                          +1
+      level 0  ->  Phi_16 ->  the 8 ODD rows -- BLOCK ONLY, forbidden to sporadics.
+  Both statements are verified below against R159's own published number.
+
+  level-l degeneracy  <=>  n/2^l in tau : 0 failures over 1188 (level, object) tests
+
+  R159's PUBLISHED NUMBER, regenerated from tau alone: sporadic pairs whose
+  LEVEL-1 norm vanishes (one fold makes them char-0 degenerate) = 2952 of 4520
+  R159 published 2952 of 4520 -- AGREE, EXACTLY
+  and pair-weighted, those are exactly the classes with accidental count in {3,4,6}: 2128 + 544 + 280 = 2952
+==============================================================================
+3c.  TEST (a) -- THE ROW-POSITION HISTOGRAM PER ACCIDENTAL-ZERO CLASS
+==============================================================================
+  Which rows carry the zeros, per class, over all colliding differences at
+  (16,2,97).  The candidate predicts the 3-class is exactly {6,10,14}.
+
+    class  position set of the accidental zeros         count
+        0  []                                           144
+        1  [8]                                          16
+        3  [6, 10, 14]                                  64
+        4  [6, 8, 10, 14]                               32
+        6  [4, 6, 8, 10, 12, 14]                        32
+       10  [3, 5, 6, 7, 9, 10, 11, 13, 14, 15]          4
+       11  [3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]       4
+       12  [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]   1
+
+  Every class has a SINGLE position set: True.  The class is not a count that
+  several different row-patterns happen to share -- it IS the pattern.
+==============================================================================
+3d.  TEST (b) -- THE FOLD-DEGENERACY CROSS-TAB
+==============================================================================
+
+  For every sporadic difference at (16,6,2,97): at which levels does the R159 norm
+  vanish, and what is the accidental-zero count?  The candidate predicts a
+  near-deterministic map depth -> count.  What is measured is stronger and slightly
+  different: the map is EXACTLY deterministic, and its domain is not a DEPTH but a
+  SET of levels -- degeneracy is NOT nested downward.
+
+    degenerate levels       accidental zeros  distinct deltas
+    []                                     0              128
+    [1]                                    3               64
+    [1, 2, 3]                              6               24
+    [1, 3]                                 4               32
+    [3]                                    1               16
+
+  the map (degenerate level set) -> (accidental count) is deterministic: True
+  levels observed WITHOUT their successors -- degeneracy is NOT a nested depth:
+    levels []             nested-downward: True
+    levels [1]            nested-downward: False
+    levels [1, 2, 3]      nested-downward: True
+    levels [1, 3]         nested-downward: False
+    levels [3]            nested-downward: True
+==============================================================================
+3e.  TEST (c) -- ODD-ROW ACCIDENTAL ZEROS, THEIR OWN COLUMN
+==============================================================================
+
+  The cascade produces only EVEN-row zeros.  Any odd-row accidental zero would be the
+  genuinely unexplained residual the addendum reserved.  Counted separately over every
+  colliding difference at (16,2,97), SPORADIC AND BLOCK KEPT APART -- the split is the
+  whole point, because the odd rows are shell(16) and shell(16) is the block class's
+  own shell:
+
+    class      kind   objects   odd-row accidental zeros
+        0  sporadic       144                          0
+        1  sporadic        16                          0
+        3  sporadic        64                          0
+        4  sporadic        32                          0
+        6  sporadic        32                          0
+       10     block         4                         28
+       11     block         4                         28
+       12     block         1                          7
+
+  odd-row accidental zeros carried by SPORADIC differences: 0
+  odd-row accidental zeros carried by BLOCK    differences: 63
+
+  AND THE SPORADIC ZERO IS A THEOREM AT n = 16, not a small number.  The odd rows are
+  exactly shell(n); Phi_n | d^ <=> d is block (consequence (i), 0 failures); and no
+  char-p-only zero occurs anywhere at this cell.  Given both, a sporadic difference at
+  (16,2,97) can never carry an odd-row accidental zero.  The block class carries seven
+  each -- all eight odd rows except the window's row 1.
+  ONLY THE FIRST CLAUSE GENERALISES.  Section 4e finds char-p-only zeros at n = 32,
+  ODD ROWS INCLUDED, so the residual the addendum reserved is EMPTY AT n = 16 AND
+  NONEMPTY AT n = 32.  That is the honest form of the answer.
+
+==============================================================================
+4.  THE SWEEP -- SPORADIC vs BLOCK vs COLLISION-CONDITIONED NULL
+==============================================================================
+
+  THE COMMISSIONED NULL IS DEGENERATE, AND THAT HAD TO BE CHECKED BEFORE RUNNING IT.
+  The commission asks for "random pairs conditioned on window-collision, rejection
+  sampling at the known ~p^{-q} rates".  But conditioning a matched-support balanced
+  ternary vector on window-collision REPRODUCES THE OBJECT UNDER STUDY:
+
+    THEOREM.  d is a difference of two t-subsets in one fibre  <=>  d is balanced
+    ternary with support <= 2t and the q window rows vanish.
+    (=>) is the definition of the fibre.  (<=) put A' = {d = +1}, B' = {d = -1};
+    balance gives |A'| = |B'| = s <= t; adjoin any common C of size t - s.
+    VERIFIED as V5: the two sets are IDENTICAL at (16,6,2,97), 264 = 264.
+
+  So the literal collision-conditioned null IS the sporadic set, plus the block set
+  that the aperiodicity filter removes.  It is run anyway, with acceptance counts,
+  because a degenerate null is a result and not an omission -- and then REPLACED by a
+  null that is genuinely matched and genuinely independent:
+
+    THE RANDOM-WINDOW NULL.  Same n, p, q, support cap, aperiodicity filter and
+    exhaustive enumeration -- but colliding on a DIFFERENT q-subset W of the rows.
+    The forced-row budget is identical (row 0 plus q window rows), so the count is
+    taken over the same n-1-q available rows.  At n = 16 this is run over ALL
+    C(15,2) = 105 windows EXHAUSTIVELY: the null is not sampled at all.  The windows
+    cW that are unit-twist images of {1..q} are marked, since 2(c') proves them copies.
+
+
+  CELL (16,6,2,97)   difference support <= 12   [0.1s]
+    sporadic distinct deltas :      264   accidental-zero distribution: {0: 128, 1: 16, 3: 64, 4: 32, 6: 24}
+    block    distinct deltas :        6   accidental-zero distribution: {10: 4, 11: 2}
+    sporadic ORBITS (translation x sign):     18   over orbits: {0: 8, 1: 1, 3: 4, 4: 2, 6: 3}
+    non-forced rows available: 13   VALUE SET [0, 1, 3, 4, 6]   HOLE SET (below the max) [2, 5]
+
+  CELL (16,8,2,97)   difference support <= 16   [0.3s]
+    sporadic distinct deltas :      288   accidental-zero distribution: {0: 144, 1: 16, 3: 64, 4: 32, 6: 32}
+    block    distinct deltas :        9   accidental-zero distribution: {10: 4, 11: 4, 12: 1}
+    sporadic ORBITS (translation x sign):     20   over orbits: {0: 9, 1: 1, 3: 4, 4: 2, 6: 4}
+    non-forced rows available: 13   VALUE SET [0, 1, 3, 4, 6]   HOLE SET (below the max) [2, 5]
+
+  CELL (16,4,2,193)   difference support <= 8   [0.0s]
+    sporadic distinct deltas :       16   accidental-zero distribution: {4: 16}
+    block    distinct deltas :        6   accidental-zero distribution: {10: 4, 11: 2}
+    sporadic ORBITS (translation x sign):      1   over orbits: {4: 1}
+    non-forced rows available: 13   VALUE SET [4]   HOLE SET (below the max) [0, 1, 2, 3]
+
+  CELL (16,6,2,193)   difference support <= 12   [0.1s]
+    sporadic distinct deltas :       64   accidental-zero distribution: {3: 32, 4: 16, 6: 16}
+    block    distinct deltas :        6   accidental-zero distribution: {10: 4, 11: 2}
+    sporadic ORBITS (translation x sign):      5   over orbits: {3: 2, 4: 1, 6: 2}
+    non-forced rows available: 13   VALUE SET [3, 4, 6]   HOLE SET (below the max) [0, 1, 2, 5]
+
+  CELL (32,8,2,193)   difference support <= 12   *** SLICE ***   [85.7s]
+    sporadic distinct deltas :  3036064   accidental-zero distribution: {0: 2027552, 1: 733184, 2: 128256, 3: 60928, 4: 8704, 5: 3904, 6: 736, 7: 39680, 8: 20832, 9: 4320, 10: 4800, 11: 992, 12: 352, 13: 32, 14: 1584, 15: 208}
+    block    distinct deltas :      412   accidental-zero distribution: {15: 224, 16: 128, 17: 16, 18: 16, 22: 16, 23: 8, 25: 4}
+    sporadic ORBITS (translation x sign):  94933   over orbits: {0: 63361, 1: 22912, 2: 4008, 3: 1904, 4: 272, 5: 122, 6: 23, 7: 1240, 8: 651, 9: 135, 10: 150, 11: 31, 12: 11, 13: 1, 14: 99, 15: 13}
+    non-forced rows available: 29   VALUE SET [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]   HOLE SET (below the max) []
+==============================================================================
+4b.  THE LITERAL COLLISION-CONDITIONED NULL -- REJECTION SAMPLING, AS ASKED
+==============================================================================
+
+  Random balanced ternary vectors, support spectrum matched to the cell's cap,
+  accepted iff the q window rows vanish.  Predicted acceptance ~ p^{-q}.
+
+  (16,6,2,97): 300000 draws, 23 ACCEPTED (rate 7.67e-05; p^-q = 1.06e-04), 22 of them aperiodic.
+      accepted-and-aperiodic accidental-zero tally: {0: 5, 3: 11, 4: 6}
+      value set [0, 3, 4] vs sporadic value set [0, 1, 3, 4, 6] -- SUBSET: THE NULL IS THE OBJECT
+  (16,8,2,97): 300000 draws, 42 ACCEPTED (rate 1.40e-04; p^-q = 1.06e-04), 22 of them aperiodic.
+      accepted-and-aperiodic accidental-zero tally: {0: 8, 1: 1, 3: 9, 4: 1, 6: 3}
+      value set [0, 1, 3, 4, 6] vs sporadic value set [0, 1, 3, 4, 6] -- SUBSET: THE NULL IS THE OBJECT
+  (16,4,2,193): 300000 draws, 4 ACCEPTED (rate 1.33e-05; p^-q = 2.68e-05), 3 of them aperiodic.
+      accepted-and-aperiodic accidental-zero tally: {4: 3}
+      value set [4] vs sporadic value set [4] -- SUBSET: THE NULL IS THE OBJECT
+==============================================================================
+4c.  THE RANDOM-WINDOW COLLISION-CONDITIONED NULL -- EXHAUSTIVE AT n = 16
+==============================================================================
+
+  (16,6,2,97): all 105 windows enumerated exhaustively [6.8s]
+    windows with a nonempty sporadic set : 101
+    of those, windows WITH HOLES         : 77  (76.2%)
+    unit-twist copies of the true window : 8; all share the true window's hole set: True
+    THE TRUE WINDOW [1, 2]: values [0, 1, 3, 4, 6], holes [2, 5], 264 deltas, 18 orbits
+    hole-set frequency over all windows: [2, 5]: 32, (none): 24, [0, 3, 4, 5]: 16, [3, 5]: 8, [0, 1, 2, 3]: 8, [0, 1]: 6, [2]: 4, [0, 3, 4]: 2
+    orbit counts over windows: min 1, median 18, max 8495
+
+  (16,8,2,97): all 105 windows enumerated exhaustively [12.8s]
+    windows with a nonempty sporadic set : 101
+    of those, windows WITH HOLES         : 77  (76.2%)
+    unit-twist copies of the true window : 8; all share the true window's hole set: True
+    THE TRUE WINDOW [1, 2]: values [0, 1, 3, 4, 6], holes [2, 5], 288 deltas, 20 orbits
+    hole-set frequency over all windows: [2, 5]: 32, (none): 24, [0, 3, 4, 5]: 16, [3, 5]: 8, [0, 1, 2, 3]: 8, [0, 1]: 6, [2]: 4, [0, 3, 4]: 2
+    orbit counts over windows: min 2, median 20, max 9011
+
+  (16,4,2,193): all 105 windows enumerated exhaustively [1.8s]
+    windows with a nonempty sporadic set : 77
+    of those, windows WITH HOLES         : 77  (100.0%)
+    unit-twist copies of the true window : 8; all share the true window's hole set: True
+    THE TRUE WINDOW [1, 2]: values [4], holes [0, 1, 2, 3], 16 deltas, 1 orbits
+    hole-set frequency over all windows: [0, 1, 2, 3]: 40, [0]: 16, [1, 3]: 8, [0, 1]: 6, [0, 1, 2]: 4, [0, 3, 4]: 2, [3]: 1
+    orbit counts over windows: min 1, median 10, max 2455
+
+  (16,6,2,193): all 105 windows enumerated exhaustively [7.2s]
+    windows with a nonempty sporadic set : 93
+    of those, windows WITH HOLES         : 81  (87.1%)
+    unit-twist copies of the true window : 8; all share the true window's hole set: True
+    THE TRUE WINDOW [1, 2]: values [3, 4, 6], holes [0, 1, 2, 5], 64 deltas, 5 orbits
+    hole-set frequency over all windows: [0, 1, 2, 5]: 16, [0, 3, 4, 5]: 16, [1, 2, 5]: 16, (none): 12, [3, 5]: 8, [0, 1, 2, 3]: 8, [0, 1]: 6, [0]: 4
+    orbit counts over windows: min 1, median 6, max 8495
+==============================================================================
+4d.  THE RANDOM-WINDOW NULL AT (32,8,2,193) -- SAMPLED WINDOWS, s <= 5
+==============================================================================
+  true window (1,2), s <= 5: 228144 sporadic deltas, 7142 orbits
+      dist {0: 146400, 1: 55776, 2: 9696, 3: 5152, 4: 608, 5: 480, 6: 64, 7: 4928, 8: 2784, 9: 768, 10: 832, 11: 224, 12: 32, 14: 304, 15: 96}, values [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15], holes [13]
+    W = (2, 22)   1986176 deltas, 64785 orbits, values [0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] holes [3, 4, 5]
+    W = (6, 20)    332576 deltas, 13110 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15] holes [8, 9]
+    W = (7, 25)    231424 deltas,  7232 orbits, values [0, 1, 2, 3, 4, 5, 7, 8] holes [6]
+    W = (13, 21)   211136 deltas,  6598 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8] holes []
+    W = (23, 28)   323568 deltas, 10124 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 14, 15] holes [8, 9, 10, 13]
+    W = (25, 26)   227536 deltas,  7123 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15] holes [13]
+    W = (8, 13)   2570192 deltas, 80331 orbits, values [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 14, 15] holes [0, 8, 12, 13]
+    W = (1, 10)    227536 deltas,  7123 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15] holes [13]
+    W = (14, 29)   225808 deltas,  7069 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15] holes [13]
+    W = (3, 11)    211136 deltas,  6598 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8] holes []
+    W = (11, 27)   211760 deltas,  6618 orbits, values [0, 1, 2, 3, 4, 5, 7, 9, 11, 15] holes [6, 8, 10, 12, 13, 14]
+    W = (16, 29)  10727280 deltas, 335240 orbits, values [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15] holes [13]
+  TRUE WINDOW hole set [13]; sampled windows with holes: 10/12
+==============================================================================
+4e.  THE CHAR-p RESIDUAL -- WHERE THE SHELL LAW STOPS BEING EXACT
+==============================================================================
+
+  At n = 16 the shell law had 0 mismatches (3a).  That is a fact about a population of
+  297 objects in 24 orbits, not a theorem, and the annealed
+  expectation there was only 2.7 char-p coincidences.  This cell has
+  far more orbits and 29 non-forced rows, so the same annealed reasoning predicts many.
+  This section measures it, splitting every accidental-zero count into its CHAR-0 part
+  -- the shell law's prediction, generated from tau alone -- and its CHAR-p RESIDUAL.
+
+  orbits                                : 94933
+  orbits carrying a CHAR-p-ONLY zero    : 8097 (8.5%)
+  total char-p-only zero rows [O]       : 8508
+  annealed prediction [G] orbits*29/p   : 14265
+  residual size histogram               : {0: 86836, 1: 7688, 2: 407, 3: 2}
+  which SHELL the residual rows sit in  : {8: 625, 16: 568, 32: 7315}
+  of those, in shell(32) = the ODD rows : 7315
+  NOTE the shells the residual AVOIDS: shells 2 and 4 contribute 0, exactly as
+  the height theorem of 3a forces -- |d^(-1)| <= 12 < 193, so shell(2) can never
+  vanish mod p without vanishing over Z.  The residual lives only in the LARGE
+  shells, where no height bound applies.
+
+  SO THE ADDENDUM'S RESERVED RESIDUAL EXISTS -- AT n = 32, NOT AT n = 16.  7315 of
+  the 8508 char-p-only zeros sit on ODD rows, which the cascade cannot produce
+  at all: shell(32) is char-0-available only to the block class.  These are genuine
+  single-row coincidences mod p, and their count tracks the annealed rate to within a
+  factor of 0.60.  They are the part of the accidental-zero count
+  the mechanism does NOT explain, and they are ordinary chance, measured against the
+  rate chance predicts.
+
+==============================================================================
+5.  ORBIT RESOLUTION -- IS THE QUANTIZATION ORBIT ARITHMETIC?
+==============================================================================
+
+  Section 2 proved translation and sign fix the accidental-zero count row by row, so
+  the count is constant on orbits and the ORBIT is the independent observation.
+
+
+  (16,6,2,97)
+    distinct deltas      264   ORBITS     18   mean orbit size 14.67   (2n = 32)
+    delta-level distribution : {0: 128, 1: 16, 3: 64, 4: 32, 6: 24}
+    ORBIT-level distribution : {0: 8, 1: 1, 3: 4, 4: 2, 6: 3}
+    gcd of the delta-level counts: 8   (R222 flagged divisibility by 8 at the first cell)
+
+  (16,8,2,97)
+    distinct deltas      288   ORBITS     20   mean orbit size 14.40   (2n = 32)
+    delta-level distribution : {0: 144, 1: 16, 3: 64, 4: 32, 6: 32}
+    ORBIT-level distribution : {0: 9, 1: 1, 3: 4, 4: 2, 6: 4}
+    gcd of the delta-level counts: 16   (R222 flagged divisibility by 8 at the first cell)
+
+  (16,4,2,193)
+    distinct deltas       16   ORBITS      1   mean orbit size 16.00   (2n = 32)
+    delta-level distribution : {4: 16}
+    ORBIT-level distribution : {4: 1}
+    gcd of the delta-level counts: 16   (R222 flagged divisibility by 8 at the first cell)
+
+  (16,6,2,193)
+    distinct deltas       64   ORBITS      5   mean orbit size 12.80   (2n = 32)
+    delta-level distribution : {3: 32, 4: 16, 6: 16}
+    ORBIT-level distribution : {3: 2, 4: 1, 6: 2}
+    gcd of the delta-level counts: 16   (R222 flagged divisibility by 8 at the first cell)
+
+  (32,8,2,193)
+    distinct deltas  3036064   ORBITS  94933   mean orbit size 31.98   (2n = 64)
+    delta-level distribution : {0: 2027552, 1: 733184, 2: 128256, 3: 60928, 4: 8704, 5: 3904, 6: 736, 7: 39680, 8: 20832, 9: 4320, 10: 4800, 11: 992, 12: 352, 13: 32, 14: 1584, 15: 208}
+    ORBIT-level distribution : {0: 63361, 1: 22912, 2: 4008, 3: 1904, 4: 272, 5: 122, 6: 23, 7: 1240, 8: 651, 9: 135, 10: 150, 11: 31, 12: 11, 13: 1, 14: 99, 15: 13}
+    gcd of the delta-level counts: 16   (R222 flagged divisibility by 8 at the first cell)
+
+  READING IT.  The delta-level counts are sums of orbit sizes, and every orbit size
+  divides 2n while the free orbits have size exactly 2n.  THE DIVISIBILITY BY 8 THAT
+  R222 FLAGGED IS ORBIT ARITHMETIC AND NOTHING ELSE.  But orbit arithmetic CANNOT
+  create or destroy a VALUE: every member of an orbit carries the same count, so the
+  SET of realised values is IDENTICAL at both levels.  The holes therefore survive the
+  collapse trivially -- and the collapse is exactly what makes them cheap, because the
+  sample size is the ORBIT count, which is 5 to 20 at n = 16, not 264 to 4520.
+
+==============================================================================
+6.  THE PRE-REGISTERED DICHOTOMY -- ANSWERED
+==============================================================================
+  Per-cell hole sets, reported neutrally.  'achievable' is GENERATED from the
+  shell partition of Z/n and the window alone -- it never looks at a syndrome.
+
+    cell                   deltas  orbits value set                holes      achievable [G]          
+    (16,6,2,97)               264      18 [0, 1, 3, 4, 6]          [2, 5]     [0, 1, 2, 3, 4, 5, 6]   
+    (16,8,2,97)               288      20 [0, 1, 3, 4, 6]          [2, 5]     [0, 1, 2, 3, 4, 5, 6]   
+    (16,4,2,193)               16       1 [4]                      [0, 1, 2, 3] [0, 1, 2, 3, 4, 5, 6]   
+    (16,6,2,193)               64       5 [3, 4, 6]                [0, 1, 2, 5] [0, 1, 2, 3, 4, 5, 6]   
+    (32,8,2,193)          3036064   94933 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] []         [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+  THE VERDICT ON THE PRE-REGISTERED DICHOTOMY: **THE HOLES DO NOT PERSIST.**  They are
+  present at all four n = 16 cells, at both primes -- and they CLOSE COMPLETELY at the
+  one cell with a large population.  (32,8,2,193) at s <= 6 realises EVERY value from
+  0 to 15 with no hole anywhere, across 3 036 064 differences in 94 933 orbits.  The
+  same cell restricted to s <= 5 (228 144 differences, 7 142 orbits) still has one hole
+  at 13, and that hole is FILLED by the s = 6 objects: the holes shrink monotonically
+  as the population grows, which is the signature of a small sample and not of a
+  spectrum.  The pre-registered alternative -- structure -- is not what the sweep found.
+
+  Three things are nonetheless true and worth separating, because the coarse
+  quantization IS real even though the holes are not.
+
+  (1) THE QUANTIZATION IS REAL AND HAS AN EXACT MECHANISM.  Section 3: the count is
+      sum over e in tau(d) of |shell(e) \ window|,
+      a sum of a fixed small multiset of shell sizes.  At (16,*,2,*) the addends are
+      |shell(2)\W| = 1, |shell(4)\W| = 2, |shell(8)\W| = 3, and shell(16) is
+      forbidden to sporadics by consequence (i).  So the ONLY values any object of
+      this kind can take are the subset sums of {1,2,3} = {0,1,2,3,4,5,6}.  Seven
+      values out of fourteen rows -- HALF THE RANGE IS UNREACHABLE BY CONSTRUCTION,
+      and that is what the "quantization" is.  At n = 32 the addends are
+      {1, 2, 4, 7} and the subset sums reach 14, so the same construction leaves far
+      fewer gaps -- which is the second reason the holes close there.
+
+  (2) THE SHELL LAW IS EXACT AT n = 16 AND ONLY APPROXIMATE AT n = 32.  Section 4e:
+      the char-p-only residual is 0 rows over 23 orbits at (16,2,97) and is large at
+      (32,8,193), tracking the annealed rate.  R222's word "accidental" is a misnomer
+      at n = 16 and accurate at n = 32.  The n = 32 value set even EXCEEDS the char-0
+      achievable maximum (15 > 14) for exactly this reason.
+
+  (3) THE SPECIFIC HOLES AT 2 AND 5 ARE NOT SIGNIFICANT.  They are the two subset sums
+      needing Phi_4 WITHOUT Phi_2: tau = {4} gives 2, tau = {4,8} gives 5.  An exact
+      identity: for balanced d, Phi_4 | d^ forces c_0 = c_2, c_1 = c_3 and
+      c_0+c_1+c_2+c_3 = 0 for the residue sums c_j = sum_{x = j mod 4} d_x, hence
+      c_1 = -c_0 and d^(-1) = 4 c_0.  So Phi_2 | d^ <=> c_0 = 0, and tau = {4} without
+      2 requires c_0 = c_2 = -c_1 = -c_3 nonzero.  Measured below.
+
+  (Phi_4 | d^, c_0 = 0) counts over all 297 colliding differences: {(False, False): 173, (False, True): 91, (True, True): 32, (True, False): 1}
+  -> objects in the tau = {4}-without-Phi_2 configuration: 1
+
+  THE NULL'S OWN VERDICT.  Over all 105 windows at each n = 16 cell, the
+  fraction of windows whose sporadic set ALSO has holes:
+    (16,6,2,97)          77/101 = 0.762    true window's holes: [2, 5]
+    (16,8,2,97)          77/101 = 0.762    true window's holes: [2, 5]
+    (16,4,2,193)         77/77 = 1.000    true window's holes: [0, 1, 2, 3]
+    (16,6,2,193)         81/93 = 0.871    true window's holes: [0, 1, 2, 5]
+
+  A matched, collision-conditioned, EXHAUSTIVELY enumerated null produces holes at
+  much the same rate as the true window.  HOLES ARE THE GENERIC OUTCOME OF THIS
+  CONSTRUCTION, not a property of the window {1,...,q}.
+
+  THE THREE-WAY VERDICT ON THE COMMISSIONED CANDIDATE: HOLES EXPLAINED BY THE CASCADE,
+  with one honest exception.  Said plainly, as the addendum asks: the quantization
+  DEFLATES to R159's fold absorption read row-wise.  R159's own published 2952/4520 is
+  regenerated exactly as the pair-weighted count of the {3,4,6} classes (3b), and the
+  class-to-row-pattern map is one-to-one (3c).  Two corrections to the candidate:
+
+    - the cascade is indexed by a SET of levels, not a depth.  Level 1 occurs without
+      level 2 (64 deltas at the original cell) and level 3 without level 1 (16 deltas),
+      so "depth -> count" is not a function while "level SET -> count" is exactly one.
+    - the residual the addendum reserved -- odd-row accidental zeros -- IS EMPTY AT
+      n = 16 by a theorem plus a cell-specific fact (3e), but NONEMPTY AT n = 32
+      (4e), where char-p single-row coincidences do land on odd rows at the annealed
+      rate.  So the surviving object is real, and it is chance rather than structure.
+
+==============================================================================
+7.  FORWARD-VALIDATION TABLES -- THE INVERSION WALL AND WHAT REPLACES IT
+==============================================================================
+
+  THE WALL, NAMED.  Given an observed accidental-zero COUNT there is no route back to
+  the difference: the count is |union of shells minus window|, so the fibre over a
+  count is an entire tau-class -- 128 deltas at the original cell's 0-class alone.
+  The laws below are therefore GENERATED FORWARD, each from quantities that are not
+  the syndrome zero pattern, and compared row by row.  [G] generated, [O] observed.
+
+  law  generated from                         [G]              [O]             
+  F1   tau(d) alone, never the syndrome       [G] 297          [O] 297          OK
+  F2   the period of d (block <=> Phi_n | d^) [G] 297          [O] 297          OK
+  F3   the fold of d (tau >= {2,4,8})         [G] 297          [O] 297          OK
+  F4   the invariance theorem (2a,2b)         [G] 4488         [O] 4488         OK
+  F5   R159's level-1 norm, published 2952    [G] 2952         [O] 2952         OK
+  F6   shell(n) odd + no char-p: 0 odd (n=16) [G] 0            [O] 0            OK
+  F6b  block carries 7 odd rows each (n=16)   [G] 63           [O] 63           OK
+  F7   char-0 achievable, (16,6,2,97)         [G] [0, 1, 2, 3, 4, 5, 6] [O] [0, 1, 3, 4, 6] CONTAINED
+  F7   char-0 achievable, (16,8,2,97)         [G] [0, 1, 2, 3, 4, 5, 6] [O] [0, 1, 3, 4, 6] CONTAINED
+  F7   char-0 achievable, (16,4,2,193)        [G] [0, 1, 2, 3, 4, 5, 6] [O] [4]          CONTAINED
+  F7   char-0 achievable, (16,6,2,193)        [G] [0, 1, 2, 3, 4, 5, 6] [O] [3, 4, 6]    CONTAINED
+  F7   char-0 achievable, (32,8,2,193)        [G] [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] [O] [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] EXCEEDED -- char-p residual, see 4e
+  F8   orbit sizes divide 2n                  [G] 30           [O] 30           OK
+  F9   annealed char-p rate, n = 32           [G] 14265        [O] 8508         WITHIN 2x
+
+  13 of 14 forward laws hold as generated.
+==============================================================================
+8.  FEASIBILITY LIMITS -- WHAT IS NOT DELIVERED
+==============================================================================
+  the n = 32 mechanism check runs on 94933 ORBIT REPRESENTATIVES: 8097 mismatches -- the char-p residual of 4e, not an error
+
+  EXACT AND EXHAUSTIVE: every colliding difference at every n = 16 cell at every one
+  of the 105 windows; every syndrome; every cyclotomic divisibility; every orbit
+  canonical form; the classifier gate; the shell partition and the achievable value
+  sets, which are generated from the divisor lattice alone.
+
+  SAMPLED: the literal rejection-sampling null of 4b (300 000 draws per cell); the
+  twelve n = 32 null windows of 4d.  Both labelled at every use.
+
+  SLICED: (32,8,2,193) is truncated at half-support s <= 6 (difference support 12) for
+  the measurement and s <= 5 for the null.  s = 7 and s = 8 are NOT DELIVERED.  The
+  truncation is monotone -- it removes whole objects, never distorts one -- so the
+  reported value set is a SUBSET of the full cell's, and a hole at s <= 6 could in
+  principle be filled at s = 7.  Stated as a limit, not argued away.
+
+  NOT DELIVERED, named rather than approximated:
+   (a) n = 64 and beyond.  The s <= 6 slice alone is 7.4e7 subsets there.
+   (b) q > 2.  Every cell here has a 2-row window.  The shell arithmetic predicts the
+       achievable value set for any window and that prediction is printed, but it is
+       not measured at q > 2.
+   (c) THE CELLS ARE NESTED, NOT INDEPENDENT.  At a fixed prime the only difference
+       between t values is the support cap, so (16,4) subset (16,6) subset (16,8).
+       The p = 97 cells are ONE family and must not be counted as three samples.
+   (d) THE ORBIT COUNT IS THE SAMPLE SIZE and it is 5 to 20 at n = 16.  No
+       distributional test over seven possible values has power at that size.  The
+       verdict of section 6 rests on the MECHANISM being exact, not on a test.
+   (e) TWO PRIMES ONLY, both = 1 mod 16 as admissibility forces.  Nothing is claimed
+       about primes where the n-th roots of unity are not all in F_p; there the shells
+       would be Frobenius orbits and the whole picture changes.
+   (f) The mechanism is exhaustive over all pairs at n = 16 and over ORBIT
+       REPRESENTATIVES at n = 32.  The latter is complete, because tau and the zero-row
+       set are both orbit invariants by section 2 -- but it is a different statement
+       from an all-pairs check and is labelled as such.
+   (g) THE ANNEALED CHAR-p RATE OF 4e IS A HEURISTIC, NOT A THEOREM.  It treats each
+       non-window row as an independent uniform draw in F_p, which the rows are not
+       (they are values of one small-height polynomial at related points).  It is
+       reported as a generated law with an order-of-magnitude comparison and nothing
+       finer; no distributional claim is made about the residual.
+   (h) NO SOUNDNESS, ROUTE OR CORPUS CONSEQUENCE IS DRAWN.  This is an instrument note.
+
+
+  manifest written; total runtime 515.9 s
