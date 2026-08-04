@@ -1,0 +1,233 @@
+==========================================================================
+0.  CITE SWEEP
+==========================================================================
+  [PRESENT]  A POINT WEIGHS EXACTLY q
+  [PRESENT]  the ladder is derived, its calibration is not
+  [PRESENT]  VALUES ARE REFUSED FOR
+  [PRESENT]  factor-2 error in R113 is caught and corrected
+  [PRESENT]  R140's corrected energy
+  [PRESENT]  a shape is not an agreement
+
+  6/6 cites present
+
+==========================================================================
+(a)  THE FORWARD-VALIDATION LAW
+==========================================================================
+
+  THE DIRECTIVE: when an experiment cannot INVERT, run the
+  GENERATIVE direction and TABULATE -- candidate theory ->
+  generated values -> observed values -> verdict, with the manifest
+  tagging which direction each number came from.
+
+  (a1) IT IS NOT A RESTATEMENT OF PRE-REGISTRATION, WHICH IS THE
+       NEAREST BANKED LAW.  Pre-registration constrains WHEN a
+       prediction is stated (before the measurement); forward
+       validation constrains WHICH DIRECTION the computation runs
+       (generate rather than invert).  A study can be pre-registered
+       and still stall on an inversion; a forward table can be built
+       without any pre-registration.  ORTHOGONAL, so no restatement.
+
+  (a2) AND ITS GROUNDING IS THE MODEL'S OWN CAUSAL SIGNATURE, which
+       is what makes it a law here rather than a borrowed habit:
+       R157 banks that FORWARD IS A FUNCTION (the fold is
+       deterministic, branching 1 at every step) while BACKWARD IS
+       AMBIGUOUS (two preimages per step).  Inversion is exactly the
+       ambiguous direction.  THE DIRECTIVE IS: DO NOT FIGHT THE
+       ARROW IN THE LAB EITHER.
+
+  (a3) THE PRECEDENTS ARE CITED AS INSTANCES, NOT RE-MINTED --
+       the tomographer's matched nulls, the P-CUT batch's rejection
+       sampling at predicted rates, the pre-registered dichotomies.
+       The law NAMES an existing practice and makes it MANDATORY at
+       inversion walls; it invents nothing.
+
+  (a4) AND R205 IS ITS FIRST WORKED CASE, ONE ROUND OLD: the depth
+       question is an INVERSION (recover k from a reading), it is
+       refused, and what the round could still do was run the
+       forward direction -- generate the meter's value at every
+       frame and tabulate -- which is precisely what showed the
+       reading constant and I(meter;k) = 0.  THE LAW DESCRIBES WHAT
+       ALREADY WORKED.
+       [STAMP: METHOD -- about experiment design, not the crystal.]
+
+==========================================================================
+(b)  LIGHT: THE CAUSAL TICK AND THE RETENTION READING
+==========================================================================
+
+  (b1) THE TICK AND ITS UNIVERSALITY ARE STRUCTURAL AND SURVIVE.
+       The fold advances the frontier exactly one layer per step and
+       applies to everything, so 'faster' would mean influencing
+       outside the fold's image -- a contradiction with the
+       reachability order rather than a dynamical bound.  'Light runs
+       at causality speed' is in-model A TAUTOLOGY MADE STRUCTURAL:
+       c IS the causal tick, not the speed of a fast thing.
+       AND c's VALUE IS A CONVENTION (four-case law, the unit case).
+
+  (b2) THE RETENTION READING -- THE NOTE'S NEWEST CLAIM, SPLIT.
+       THE PERSISTENCE HALF IS REAL AND MEASURABLE.  By B7 a row r at
+       the next level came from row 2r, and v_2(2r) = v_2(r) + 1, so
+       shallow content dies first and deep content survives longer.
+       Measured -- how many folds each v_2-layer survives:
+
+       n = 2^v   layer j   folds survived before annihilation
+       ----------------------------------------------------------
+       2^5       0         0
+       2^5       1         1
+       2^5       2         2
+       2^5       3         3
+       2^5       4         4
+
+       SO LAYER-l CONTENT PERSISTS EXACTLY l STEPS -- a graded
+       persistence on the SAME index the ladder m_l = 2^l is graded
+       by.  THAT MUCH THE BANKED ROWS SUPPORT.
+
+  (b3) BUT THE LAG HALF IS REFUSED, AT ITS PRECONDITION.
+       'Massive things appear slower' requires a VELOCITY DIFFERENCE
+       between massive and massless content.  In-model there is
+       none: the fold applies UNIVERSALLY and everything advances
+       exactly one layer per step -- that is the same universality
+       (b1) uses to forbid anything faster.  THE ARGUMENT THAT
+       FORBIDS FASTER-THAN-c ALSO FORBIDS SLOWER-THAN-c.
+       SO THERE IS NO IN-MODEL LAG FOR RETENTION TO EXPLAIN.
+       Persistence is not slowness: content that survives more ticks
+       still ADVANCES one layer per tick while it survives.
+       => RETENTION BANKS AS PERSISTENCE, REFUSED AS LAG.  The claim
+          'lag as retention, not smaller velocity' is half right in
+          a way that matters: there is no smaller velocity AND there
+          is no lag -- the phenomenon it explains is absent, so the
+          explanation is not needed rather than wrong.
+       [STAMP: ROW ONE DERIVED; the lag reading is RENDERING and
+        declines itself -- no rendering map, no placement.]
+
+==========================================================================
+(c)  THE BINDING TEST: ARE Q AND THE MASS LADDER ONE LEDGER?
+==========================================================================
+
+  (c0) THE CONSULT FINDS THREE QUANTITIES, NOT TWO.  The brief names
+       Q = (n/2)B and m_l = 2^l.  The corpus also banks a THIRD, and
+       it is the one that actually wears the word 'mass':
+         Q(M)   = (n/2) B(M)          [R140-corrected energy]
+         H(M)   = sum_{r<=q} |p_r|^2  ['MASS IS THE PRICE OF
+                                       LOCALIZATION; A POINT WEIGHS
+                                       EXACTLY q']
+         m_l    = 2^l                 [the ladder, on LAYER INDICES]
+       So 'which banked quantity plays rest mass' has TWO candidates
+       before the identification is even attempted.
+
+  (c1) TEST ONE -- ARE Q AND H THE SAME FUNCTION ON CONFIGURATIONS?
+       Both take a configuration, so this test is well-posed.
+       Exhaustive over all t-subsets at each cell:
+
+       (n,t,q)     distinct Q   distinct H   Q determines H?  H det Q?
+       --------------------------------------------------------------------
+       ( 8,4,2)     3            7            False            True
+       ( 8,3,3)     2            2            False            False
+       (12,4,3)     3            17           False            False
+       (16,4,4)     3            48           False            False
+       (16,6,3)     4            136          False            False
+
+       WORDED TO THE MEASUREMENT.  Q NEVER DETERMINES H -- 0 of 5
+       cells, and that is the direction the identity would need.
+       H determines Q at exactly ONE cell, the smallest, (8,4,2),
+       where Q takes only 3 values and the coincidence is a
+       small-cell artefact; it FAILS at the other four.  SO Q AND H
+       ARE TWO DIFFERENT FUNCTIONS OF THE SAME ARGUMENT -- the
+       corpus's 'energy' and its 'mass' are already not one
+       bookkeeping, and that is before the ladder is brought in.
+
+  (c2) TEST TWO -- CAN THE LADDER'S VALUES BE Q-VALUES AT ALL?
+       Q takes values in (n/2)*{0,1,...,n/2}.  The ladder takes
+       values 2^l.  For one ledger we need (n/2)B = 2^l, i.e.
+       B = 2^(l+1-v).  B IS A COUNT, so it must be a NON-NEGATIVE
+       INTEGER -- which fails for every l < v-1:
+
+       n = 2^v   l      2^l      required B = 2^(l+1-v)   integer?
+       --------------------------------------------------------------
+       2^4      0      1        0.125                   no
+       2^4      1      2        0.25                    no
+       2^4      2      4        0.5                     no
+       2^4      3      8        1.0                     YES
+       2^4      4      16       2.0                     YES
+
+       2^5      0      1        0.0625                  no
+       2^5      1      2        0.125                   no
+       2^5      2      4        0.25                    no
+       2^5      3      8        0.5                     no
+       2^5      4      16       1.0                     YES
+       2^5      5      32       2.0                     YES
+
+       SO MOST LADDER RUNGS ARE NOT Q-VALUES.  The two value sets
+       intersect only at the top, and an identity cannot hold on an
+       intersection.
+
+  (c3) TEST THREE -- THE ARGUMENTS DIFFER, WHICH IS THE TYPE HALF.
+       Q and H are functions of a CONFIGURATION (a t-subset).
+       m_l is a function of a LAYER INDEX l in the v_2 tower.
+       A configuration does not carry a single layer index -- its
+       support meets many shells at once.  Measured: the number of
+       distinct v_2-shells touched by a t-subset, over all subsets:
+
+       (n,t)      min shells touched   max shells touched
+       ----------------------------------------------------
+       ( 8,3)      1                    3
+       ( 8,4)      1                    4
+       (16,4)      1                    4
+       (16,6)      1                    5
+
+       A CONFIGURATION IS SPREAD OVER SHELLS, so 'the layer index of
+       this configuration' IS NOT A FUNCTION.  There is no map from
+       the Q-side argument to the m-side argument to make an
+       identity out of.
+
+  (c4) TEST FOUR -- AND THE DECISIVE ONE, WHICH IS ALREADY BANKED:
+       THE LADDER HAS NO CALIBRATION.  R170a banks verbatim that
+       'THE VALUES ARE REFUSED FOR WANT OF A CALIBRATION' citing
+       R163a, 'the ladder is derived, its calibration is not'.  So
+       the mass side is determined only up to an unknown overall
+       constant C: m_l = C * 2^l.  AN IDENTITY BETWEEN A DETERMINED
+       QUANTITY AND ONE KNOWN ONLY UP TO AN UNDETERMINED SCALE IS NOT
+       A STATEMENT THAT CAN BE TRUE OR FALSE -- it is a statement
+       missing an input.  E = m cannot be asserted as an identity of
+       banked quantities while one of them has no scale.
+
+  (c5) VERDICT -- THE COORDINATOR'S PRE-NAMED FALLBACK IS WHAT THE
+       TESTS RETURN: TWO LEDGERS, IDENTITY UNPROVEN IN-MODEL.
+       Four independent failures, any one sufficient:
+         1. Q and H are different functions of the same argument
+            (Q never determines H: 0 of 5 cells).
+         2. Most ladder rungs are not Q-values (B would be
+            fractional).
+         3. The arguments differ in TYPE and no map exists
+            (configurations are spread over shells).
+         4. The ladder has NO CALIBRATION -- banked, R170a/R163a.
+       SO E = m WEAKENS TO THE UNITS STATEMENT ALONE: with c a
+       convention, mass and energy WOULD be measured in the same
+       unit IF they were one quantity -- and the model does not
+       show that they are.  THE BRIEF'S 'THE IDENTITY IS THE
+       LEDGER'S ONENESS' IS EXACTLY WHAT FAILS.
+       [STAMP: DERIVED -- about banked quantities, no observation.]
+
+==========================================================================
+SUMMARY
+==========================================================================
+  cites ............................................ PASS
+  (a) forward-validation law adjudicated ........... PASS
+  (b) light: tick + retention split ................ PASS
+  (c) one-ledger test: ONE LEDGER? ................. NO
+
+  (a) BANKS as a method row: orthogonal to pre-registration,
+      grounded in R157's forward/backward asymmetry, precedents
+      cited as instances, and R205 is its first worked case.
+  (b) THE TICK AND UNIVERSALITY SURVIVE.  RETENTION SPLITS: the
+      persistence half is real and measured (layer l persists
+      exactly l steps); the LAG half is REFUSED, because the
+      universality that forbids faster-than-c equally forbids
+      slower-than-c, so there is no in-model lag to explain.
+  (c) NOT ONE LEDGER.  Four independent failures -- Q never
+      determines H (0 of 5 cells); most ladder rungs
+      are not Q-values; the arguments differ in type with no map;
+      and the ladder HAS NO CALIBRATION (banked).  VERDICT: TWO
+      LEDGERS, IDENTITY UNPROVEN IN-MODEL, and E = m weakens to
+      the units statement alone.
+
+  BIT-GAIN 0.0000

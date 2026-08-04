@@ -41505,3 +41505,148 @@ blocks are **of different kinds** — the step duration is blocked at a *missing
 one day supply, while our current depth is blocked at a *theorem*, which nothing of that kind ever will.
 
 ---
+
+## R206 (forward validation, why light is fastest, why E = mc²) — **the one-ledger identification is TESTED AND FAILS FOUR WAYS, so the coordinator's pre-named fallback is the verdict**: `Q` never determines `H` (0 of 5 cells), most ladder rungs are not `Q`-values, the two sides take *different arguments* with no map between them, and — decisively, already banked — **the ladder has no calibration**, so `E = m` weakens to the units statement alone; the retention reading **splits**, banking as *persistence* (layer `l` survives exactly `l` steps, measured) and refused as *lag*, because **the universality that forbids faster-than-c equally forbids slower-than-c**; and the forward-validation law banks as a method row, orthogonal to pre-registration and grounded in R157's own causal signature (2026-08-04)
+
+*Adjudicates `notes/light_emc2_forward_validation.md`. Verification in
+`experiments/r206_light_emc2_forward.py`, transcript `experiments/r206_light_emc2_forward_out.txt`;
+**6 cites checked mechanically against BOTH banked surfaces (ROUTES and the ledger), ALL PRESENT**.
+**Level stamps carried. Fences verbatim: no derivation of c²'s value is claimed or possible; the GW
+liability is untouched; the interaction layer stays UNOPENED; R170a's conditional-placement fences
+travel; counting law; A0 untouched.***
+
+### R206.0 Verdicts
+
+```text
+   ITEM c  THE ONE-LEDGER IDENTIFICATION IS TESTED, NOT WORDED, AND IT FAILS -- the round's binding
+   [CORR]   instruction and its main result.  The brief ASSERTS that Q = (n/2)B and m_l = 2^l "are
+   [MAND]   both bookkeeping of the SAME graded content".  FOUR INDEPENDENT FAILURES, ANY ONE
+            SUFFICIENT
+   ITEM c0 THE CONSULT FINDS THREE QUANTITIES WHERE THE BRIEF NAMES TWO, and the third is the one
+   [PREC]   that actually wears the word.  Q(M) = (n/2)B(M) is the R140-CORRECTED energy; H(M) =
+            sum_{r<=q}|p_r(M)|^2 is banked as "MASS IS THE ENERGETIC PRICE OF LOCALIZATION ... A
+            POINT WEIGHS EXACTLY q"; m_l = 2^l is the ladder on LAYER INDICES.  SO "WHICH BANKED
+            QUANTITY PLAYS REST MASS" HAS TWO CANDIDATES BEFORE THE IDENTIFICATION IS ATTEMPTED, and
+            the brief picks neither of them explicitly.  (The brief's Q = (n/2)B is CORRECT and R113's
+            Q = nB is superseded -- R140 "caught and corrected" the factor-2, and the corrected form
+            is used here)
+   ITEM c1 FAILURE ONE, MEASURED: Q AND H ARE DIFFERENT FUNCTIONS OF THE SAME ARGUMENT.  Exhaustive
+   [MEAS]   over all t-subsets at (n,t,q) = (8,4,2), (8,3,3), (12,4,3), (16,4,4), (16,6,3).  Q NEVER
+            DETERMINES H -- 0 OF 5 CELLS, AND THAT IS THE DIRECTION THE IDENTITY WOULD NEED.  Worded
+            to the measurement in the other direction too: H determines Q at exactly ONE cell, the
+            smallest, (8,4,2), where Q takes only 3 values and the coincidence is a small-cell
+            artefact, and it FAILS at the other four.  The corpus's ENERGY and its MASS are already
+            not one bookkeeping, before the ladder is brought in at all
+   ITEM c2 FAILURE TWO, ARITHMETIC: MOST LADDER RUNGS ARE NOT Q-VALUES.  Q takes values in
+   [EXACT]  (n/2)*{0,...,n/2}, so (n/2)B = 2^l forces B = 2^(l+1-v), and B IS A COUNT.  Tabulated at
+            n = 2^4 and 2^5: the required B is 0.125, 0.25, 0.5, 1, 2 and 0.0625, 0.125, 0.25, 0.5,
+            1, 2 -- INTEGER ONLY AT THE TOP TWO RUNGS.  The value sets intersect at the top and an
+            identity cannot hold on an intersection
+   ITEM c3 FAILURE THREE, TYPE: THE TWO SIDES TAKE DIFFERENT ARGUMENTS AND NO MAP EXISTS.  Q and H
+   [MEAS]   are functions of a CONFIGURATION; m_l is a function of a LAYER INDEX.  A configuration
+            does not carry a single layer index -- measured, the number of distinct v_2-shells a
+            t-subset touches runs 1 to 3, 1 to 4, 1 to 4 and 1 to 5 at (8,3), (8,4), (16,4), (16,6).
+            "THE LAYER INDEX OF THIS CONFIGURATION" IS NOT A FUNCTION, so there is nothing to build
+            the identity on
+   ITEM c4 FAILURE FOUR, AND THE DECISIVE ONE BECAUSE IT IS ALREADY BANKED: THE LADDER HAS NO
+   [PREC]   CALIBRATION.  R170a banks that "THE VALUES ARE REFUSED FOR WANT OF A CALIBRATION", citing
+   [MAND]   R163a's "the ladder is derived, its calibration is not".  So the mass side is determined
+            only up to an unknown constant, m_l = C * 2^l.  AN IDENTITY BETWEEN A DETERMINED QUANTITY
+            AND ONE KNOWN ONLY UP TO AN UNDETERMINED SCALE IS NOT A STATEMENT THAT CAN BE TRUE OR
+            FALSE -- IT IS A STATEMENT MISSING AN INPUT.  E = m cannot be asserted as an identity of
+            banked quantities while one of them has no scale
+   ITEM c5 VERDICT: TWO LEDGERS, IDENTITY UNPROVEN IN-MODEL -- the coordinator's pre-named fallback,
+   [MAND]   reached by measurement rather than by preference.  E = m WEAKENS TO THE UNITS STATEMENT
+            ALONE: with c conventional, mass and energy WOULD share a unit IF they were one quantity,
+            and the model does not show that they are.  THE BRIEF'S LOAD-BEARING SENTENCE -- "the
+            content is the identity, and the identity is the ledger's oneness" -- IS EXACTLY WHAT
+            FAILS.  What survives is smaller and true: c² is the price of two historical unit choices,
+            which is a statement about UNITS and not about the model's bookkeeping
+   ITEM c6 AND THE ROW-TWO HALF IS UNAFFECTED AND STILL OWED: conversion PROCESSES (annihilation,
+   [MAND]   fission) are events, i.e. interactions, owed by the unopened layer.  But the brief's
+            reason for calling conversion trivial -- "the model derives that the two quantities ARE
+            one, so conversion conserves trivially" -- IS WITHDRAWN WITH ITS PREMISE.  The model does
+            not derive that they are one, so conversion is not trivially conserving; it is simply
+            absent, along with the process
+   ITEM b  LIGHT: THE TICK AND ITS UNIVERSALITY SURVIVE, AND THE RETENTION READING SPLITS
+   [THM]
+   ITEM b1 THE STRUCTURAL ANSWER STANDS AS BRIEFED.  Causality IS fold-reachability; the frontier
+   [THM]    advances exactly one layer per step; the fold applies universally.  "Faster" would mean
+            influencing outside the fold's image -- A CONTRADICTION WITH THE REACHABILITY ORDER, NOT A
+            DYNAMICAL BOUND.  So "light runs at causality speed" is IN-MODEL A TAUTOLOGY MADE
+            STRUCTURAL: c IS THE CAUSAL TICK, not the speed of a fast thing.  AND c's VALUE IS A
+            CONVENTION under the four-case law's unit case -- no value is derived and none is claimed
+   ITEM b2 THE RETENTION READING'S PERSISTENCE HALF IS REAL AND MEASURED.  By B7 a row r at the next
+   [MEAS]   level came from row 2r and v_2(2r) = v_2(r) + 1, so shallow content dies first: LAYER-l
+            CONTENT PERSISTS EXACTLY l STEPS, tabulated at n = 2^5 for l = 0..4.  That is a graded
+            persistence on the SAME index the ladder is graded by, which is the true part of the
+            brief's intuition
+   ITEM b3 BUT THE LAG HALF IS REFUSED AT ITS PRECONDITION, AND THE REFUSAL USES THE BRIEF'S OWN
+   [CORR]   ARGUMENT.  "Massive things appear slower" needs a VELOCITY DIFFERENCE, and in-model there
+   [MAND]   is none: the fold applies universally and everything advances exactly one layer per step
+            -- which is the same universality item (b1) uses to forbid anything faster.  THE ARGUMENT
+            THAT FORBIDS FASTER-THAN-c EQUALLY FORBIDS SLOWER-THAN-c.  SO THERE IS NO IN-MODEL LAG FOR
+            RETENTION TO EXPLAIN, and PERSISTENCE IS NOT SLOWNESS -- content that survives more ticks
+            still advances one layer per tick while it survives.  RETENTION BANKS AS PERSISTENCE AND
+            IS REFUSED AS LAG: the explanation is not wrong, it is UNNEEDED, because the phenomenon it
+            explains is absent from the model
+   ITEM a  THE FORWARD-VALIDATION LAW BANKS AS A METHOD ROW, AND IT CLEARS THE RESTATEMENT TEST.
+   [THM]    Directive: when an experiment cannot INVERT, run the GENERATIVE direction and TABULATE --
+            candidate theory -> generated values -> observed values -> verdict, with the manifest
+            tagging which direction each number came from
+   ITEM a1 IT IS NOT A RESTATEMENT OF PRE-REGISTRATION, THE NEAREST BANKED LAW, AND THE SEPARATION IS
+   [PREC]   ONE LINE: pre-registration constrains WHEN a prediction is stated; forward validation
+            constrains WHICH DIRECTION the computation runs.  A study can be pre-registered and still
+            stall on an inversion; a forward table can be built with no pre-registration at all.
+            ORTHOGONAL, so the counting law's restatement bar is cleared
+   ITEM a2 AND ITS GROUNDING IS THE MODEL'S OWN CAUSAL SIGNATURE, which is what makes it a law here
+   [THM]    rather than a borrowed habit: R157 banks FORWARD IS A FUNCTION (deterministic, branching 1
+            at every step) while BACKWARD IS AMBIGUOUS (two preimages per step).  INVERSION IS EXACTLY
+            THE AMBIGUOUS DIRECTION.  The directive is the crystal's own epistemology applied to
+            experiment design -- DO NOT FIGHT THE ARROW IN THE LAB EITHER
+   ITEM a3 PRECEDENTS ARE CITED AS INSTANCES AND NOT RE-MINTED (the tomographer's matched nulls, the
+   [NAME]   P-CUT batch's rejection sampling at predicted rates, the pre-registered dichotomies): the
+            law NAMES an existing practice and makes it MANDATORY at inversion walls, inventing
+            nothing.  AND R205 IS ITS FIRST WORKED CASE, ONE ROUND OLD -- the depth question IS an
+            inversion, it was refused, and what the round could still do was generate the meter's
+            value at every frame and tabulate, which is exactly what showed the reading constant and
+            I(meter;k) = 0.  THE LAW DESCRIBES WHAT ALREADY WORKED
+   FENCE   VERBATIM.  "E = m IS THE LEDGER'S ONENESS" IS FORBIDDEN and no round may assert that Q and
+   [MAND]   the mass ladder are one quantity; the permitted form is TWO LEDGERS, IDENTITY UNPROVEN
+            IN-MODEL, with E = m carrying ONLY the units statement.  THE THREE QUANTITIES MUST BE KEPT
+            APART BY NAME -- Q (R140-corrected energy), H (the localization mass, "a point weighs
+            exactly q"), m_l (the uncalibrated ladder) -- and no two may be substituted.  THE LADDER'S
+            MISSING CALIBRATION TRAVELS WITH EVERY CITATION, as do R170a's conditional-placement
+            fences (the layer is unopened, the oscillation observable has no in-model argument, the
+            ordering stake is a soft kill-switch citable only against the reading).  NO DERIVATION OF
+            c²'s VALUE IS CLAIMED OR POSSIBLE -- c is conventional under the four-case law's unit
+            case.  RETENTION IS PERSISTENCE AND NEVER LAG: no round may write that massive content
+            moves slower, since the model has no velocities and no lag; "layer l persists l steps" is
+            the permitted form.  THE PROPAGATION DEBT STANDS -- the model has no in-model propagation,
+            so "light travels through space at c" as optics is owed by the unopened layer, and row one
+            derives the causal speed's existence, universality and identification only.  THE GW
+            LIABILITY IS UNTOUCHED.  R199's ROW-TWO SENTENCE GOVERNS both user-facing answers: "a
+            shape is not an agreement".  Dictionary throughout; A0 untouched.  THE COUNTING LAW: a
+            method row, a tautology made structural, a persistence grading and a refused identity
+            supply no constraint, bound or computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The binding instruction was to *test* the one-ledger claim rather
+than word it, and it fails four independent ways: `Q` never determines `H` (**0 of 5 cells**, and that
+is the direction an identity would need), most ladder rungs are not `Q`-values (`B` would have to be
+`0.125`, `0.25`, `0.5`…), the two sides take **different arguments** with no map between them (a
+configuration touches 1–5 distinct shells, so "the layer index of this configuration" is not a
+function), and — decisively, because it was already banked — **the ladder has no calibration**, so the
+mass side is determined only up to an unknown constant and an identity with a determined quantity is
+not a statement that can be true or false. So the verdict is the pre-named fallback: **two ledgers,
+identity unproven in-model**, and `E = m` retains only the units statement — with the brief's reason for
+calling conversion trivially conserving withdrawn along with its premise. The other two items land
+better: the causal tick and its universality survive exactly as briefed (*c* is the tick, not the speed
+of a fast thing, and "faster" is a reachability contradiction rather than a dynamical bound), while the
+retention reading **splits** — persistence is real and measured (**layer `l` survives exactly `l`
+steps**), but lag is refused because the very universality that forbids faster-than-*c* equally forbids
+slower-than-*c*, so the explanation is not wrong but **unneeded**, its phenomenon being absent from the
+model.
+
+---
