@@ -45811,3 +45811,167 @@ without a symmetry), and **Noether II is not posable** (R138.5), so conservation
 Noether theorem available, being bookkeeping rather than a charge.
 
 ---
+
+## R239 (geodesic collapse; Ricci two-row; the horizon per axis) — **the flagship banks in its TRANSVERSE form and only there: R160's banked scale shear is explicitly "BOTH UNIFORMLY IN POSITION and with product 1", while Weyl/tidal shear is by definition POSITION-DEPENDENT — so the absence is of position-dependent transverse anisotropy, and phrasing it as "no anisotropy at all" would flatten a banked object into the absence.** The three gravity liabilities (σ² absent-not-small, the GW row, frame-dragging's own R237 misfit row) are **one Weyl-sector absence wearing three faces**. The geodesic equation **collapses** — path space is a singleton, so the variational principle is degenerate-trivially-satisfied — and this is **NOT** a fourth vacuity instance (determinism-degeneracy is a different category). The merger schedule is exact: **a difference dies at step `v − v₂(δ)`**, measured with 0 mismatches. The horizon **is the step** (2026-08-04)
+
+*Adjudicates `notes/geodesic_ricci_horizon_physicality.md` ("For R239" is the spec). Verification in
+`experiments/r239_geodesic_ricci_horizon.py`, transcript `..._out.txt`. Consult-backwards on R160 (the
+three-curvatures ruling and the 93e3168 scale-shear text, verbatim — decisive for the flagship), R193
+rows 1/2/5, R148 (boundary in TIME), R147/R169, R127 (untouched), R194, R233's landed verdict, R237's
+frame-dragging routing. **Liability cites are to R237's own rows, not to the brief's paraphrases.
+Counting law LOUD on §3 and §4(ii); two-row throughout; [OK] marks own-knowledge physics. BIT-GAIN 0.***
+
+### R239.0 The adjudication
+
+```text
+   ITEM a   THE GEODESIC EQUATION COLLAPSES, AND THE COLLAPSE IS THE CONTENT.  In GR the geodesic
+   [NAME]   equation is DERIVED -- the field equations force test matter onto geodesics via Bianchi
+   [MAND]   (Einstein-Infeld-Hoffmann / Geroch-Jang [OK]) -- because geometry and motion are SEPARATE
+            structures that must be proved to agree.  IN-MODEL THERE IS NO GAP TO BRIDGE: the motion law
+            IS the map.  The fold is CONTENT-BLIND (R193 row 1, the equivalence principle as a theorem,
+            "exact rather than approximate BECAUSE there is no coupling to differ between test bodies")
+            and the future is a RAY (R194), so "which path does a free object take" has the degenerate
+            answer: THE ONLY ONE, THE SAME FOR EVERYTHING.  What GR must DERIVE, the crystal has BY
+            CONSTRUCTION, because dynamics and geometry are not two structures
+   ITEM a2  THE VARIATIONAL READING IS FENCED, AND THE VACUITY QUESTION IS ANSWERED: SEPARATE.  Geodesics
+   [MAND]   extremize proper time [OK], but the crystal's PATH SPACE IS A SINGLETON (the ray), so the
+            variational principle is DEGENERATE-TRIVIALLY-SATISFIED rather than seated -- an extremum
+            over a one-point set is vacuous in the ordinary sense of the word and carries no content.
+            AND IT IS **NOT** A FOURTH INSTANCE OF R236's VACUITY ROW: that row is about CLASSIFICATION
+            TOOLS applied to structure the crystal EXHIBITS IN CLOSED FORM (the tool returns its input),
+            while this is DETERMINISM-DEGENERACY (the variational problem's SEARCH SPACE is a point).
+            DIFFERENT CATEGORY, AND SAYING SO KEEPS THE ROW AT THE TWO INSTANCES R236 BANKED AND R238
+            confirmed it should keep
+   ITEM b   THE RICCI TWO-ROW, RE-CITED WITHOUT SOFTENING.  ROW 1, THE TENSOR: UNDEFINED, under R160's
+   [CONF]   first curvature -- "METRIC CURVATURE: UNDEFINED -- 'Q_p HAS NO INNER PRODUCT AND HENCE NO
+   [MAND]   ANGLES' (R91), so the question has no domain at the base object".  ROW 2, THE FUNCTION: the
+            Ricci tensor's role along the flow -- what Raychaudhuri contracts it into [OK] -- is seated
+            EXACTLY by R193 row 2, verbatim: "theta = -ln 2 per step, UNIFORM, WITH NO SHEAR TERM, since
+            Raychaudhuri's sigma^2 has no referent when the contraction is isotropic by construction --
+            FLAGGED AS A DIFFERENCE, NOT AN APPROXIMATION, because a congruence with no shear is not a
+            limiting case of one with small shear; THE TERM IS ABSENT, NOT SMALL".  THE TENSOR IS
+            UNDEFINED AND THE FUNCTION IS EXACT; the two rows never travel together
+   ITEM b2  THE FLAGSHIP BANKS -- IN ITS TRANSVERSE FORM AND ONLY THERE, WHICH IS THE ROUND'S LOAD-
+   [NAME]   BEARING DISTINCTION.  Curvature splits as RICCI (trace, locally sourced) + WEYL (traceless:
+   [MEAS]   tides, vacuum curvature, wave propagation, frame-dragging -- all curvature outside matter is
+   [MAND]   Weyl [OK]).  THE CRYSTAL'S GRAVITY THEOREMS ARE ALL TRACE-SECTOR (uniform focusing,
+            equivalence, Clausius, area, conservation -- R193's table) AND ITS GRAVITY LIABILITIES ARE
+            ALL WEYL-SECTOR.  BUT THE PHRASING IS CONSTRAINED BY R160's OWN TEXT: the banked tidal flag
+            "FITS INSIDE AS A SCALE SHEAR RATHER THAN A CURVATURE: radial extent halves while
+            frequencies double, BOTH UNIFORMLY IN POSITION and with product 1 -- a shear of the scale
+            PAIR along the banked radial/angular axes, NOT A BEND OF THE SPACE".  VERIFIED: the pair
+            scales as (2^-k, 2^k) with product identically 1 and NO POSITION ARGUMENT AT ALL.  WEYL /
+            TIDAL SHEAR IS BY DEFINITION POSITION-DEPENDENT -- that is what makes tides tidal and what
+            lets a wave propagate [OK].  SO THE ABSENCE IS OF **POSITION-DEPENDENT TRANSVERSE
+            ANISOTROPY** (shear among angular directions and its propagation), AND MAY NEVER BE PHRASED
+            AS "NO ANISOTROPY AT ALL" -- the radial/angular scale shear is a BANKED anisotropy of the
+            scale pair, and flattening it into the absence would be shape-not-text
+   ITEM b3  AND THE THREE LIABILITIES ARE ONE ABSENCE WEARING THREE FACES, CITED TO THIS ROUND'S OWN
+   [NAME]   PREDECESSORS RATHER THAN TO PARAPHRASE.  (i) sigma^2 ABSENT, NOT SMALL (R193 row 2's flag).
+   [MAND]   (ii) THE GW ROW: R172's re-attachment FAILED and the liability STANDS UNSOFTENED (R237 catch
+            4 re-established this; no re-attachment is live).  (iii) FRAME-DRAGGING: its OWN misfit row
+            (R237c), routed there precisely because R172's failed mechanism concerned RADIATION while
+            frame-dragging is STATIONARY -- and that routing SHARPENS this consolidation, since a
+            stationary Weyl-sector debt and a radiative one are two faces of the same missing traceless
+            part rather than one lane.  R214's TESTS: RESTATEMENT -- the three were banked separately and
+            no one of them implies the others, so naming the common sector is new; SCOPE -- the claim is
+            about the TRACELESS SECTOR's absence, not about anisotropy generally (item b2), and it does
+            NOT assert that a Weyl-shaped object could not be added by a layer
+   ITEM b4  THE HOMOGENEITY RHYME, RECORDED WITH ITS R238-CONSISTENCY SENTENCE EXPLICIT.  Constant
+   [NAME]   focusing everywhere is the FUNCTION of the Einstein-manifold condition (Ricci homogeneous,
+   [MAND]   no preferred point [OK]) -- a dictionary rhyme consonant with the de-Sitter-flavoured seats
+            (R162/R230).  THIS DOES NOT COLLIDE WITH R238: that round ruled the Einstein-manifold
+            CLASSIFICATION ENTERPRISE **NO-REFERENT** (no metric, no curvature tensor, so the row's
+            antecedent is false), while this is a rhyme between a banked FUNCTION and a condition's
+            informal content.  A rhyme at the function level and a no-referent verdict at the tensor
+            level are consistent BECAUSE THEY CONCERN THE TWO DIFFERENT ROWS OF ITEM b -- the function
+            is seated, the tensor is undefined.  Stated so the two rounds cannot be read as colliding
+   ITEM c   THE MERGER SCHEDULE IS EXACT AND IS THE GEODESIC-DEVIATION SEAT.  Neighbours x and x + delta
+   [EXACT]  fold in lockstep (content-blindness) and merge when the fold kills delta; under the domain
+   [MEAS]   fold x -> 2x on Z/2^v the difference is 2^k delta after k steps, SO A DIFFERENCE DIES AT STEP
+            k = v - v_2(delta).  MEASURED with ZERO MISMATCHES over all delta at v = 4 and v = 5.  The
+            deeper the valuation the SOONER it dies -- delta = n/2 dies in ONE step, odd delta survives
+            exactly v.  AND THE SIGN IS FIXED: the fold is 2-to-1, so neighbours ONLY EVER CONVERGE,
+            there being no stretching direction -- the same fact item b2 needs, since tidal STRETCHING
+            is precisely what the traceless sector would supply
+   ITEM c2  COUNTING LAW, LOUD AND EXPLICIT AS THE BRIEF DEMANDS.  delta IS A DIFFERENCE, and vanishing
+   [MAND]   differences ARE colliding pairs -- the prize object's own family.  BUT THIS SCHEDULE IS
+            ABOUT THE **DOMAIN** FOLD'S KERNEL and supplies NO constraint on which differences vanish on
+            the **BAND**, which is a different map and is governed by R226's cyclotomic shell law.
+            ZERO BITS, NO ROUTE, and no round may read the merger schedule as bearing on harith
+   ITEM d   THE HORIZON IS THE STEP -- ONE NEW SENTENCE OVER R148's BANKED READING.  R148 banks the
+   [NAME]   no-return boundary as "PRESENT, algebraic (semigroup, the standing frame), A BOUNDARY IN
+   [MAND]   TIME -- ONE PER FOLD STEP -- NOT IN SPACE".  SO IRREVERSIBILITY IS GLOBAL AND CANNOT BE WHAT
+            SINGLES OUT A BLACK-HOLE HORIZON: everything crosses an erasure boundary every tick.  THE
+            CONSOLIDATION: the horizon is NOT A PLACE BUT THE STEP -- the fold's erasure boundary,
+            crossed once per tick by everything -- and a black-hole horizon is THE GENERIC STEP SEEN AT
+            BUDGET EXHAUSTION, which is what makes it look special from outside.  R214: RESTATEMENT --
+            R148 banked the boundary's type (in time, one per step) but not this identification of the
+            special case with the generic one; SCOPE -- it is a statement about the IN-MODEL boundary,
+            and the astrophysical noun stays row-two
+   ITEM d2  THE PER-AXIS TABLE, EACH LEG CITED.  GRAVITY AND TIME: ONE AXIS, NOT TWO -- the arrow itself
+   [SUM]    (R147's time = gravity); at exhaustion the freeze is FRAME-ABSOLUTE and completing (R169),
+   [MAND]   and the terminus is the tower bottom, a TYPE DEGENERATION rather than a divergence.  GAUGE:
+            THE HORIZON CONSUMES IT FIRST -- R160's naming, the fold peels one flux sector per step and
+            "what time destroys first is the holonomy", with the terminus "A POINT HAS NO RINGS" (at
+            level v the ring is Z/1, no cycle to carry a holonomy, the gauge content ABSENT rather than
+            trivial).  THE REDUNDANCY PILLAR CROSSES UNHARMED; ONLY THE HOLONOMY PILLAR IS A CASUALTY.
+            CAUSALITY: UNCHANGED at the horizon -- future = RAY and past = TREE (R194) on BOTH sides;
+            what changes at exhaustion is not causality but REMAINING BUDGET, and R148's four-names
+            adjudication is re-cited (GR's "causal boundary" is one of four names for one banked object)
+   ITEM d3  SUPERPOSITION IS THREE SEPARATE THINGS AND THEY ARE KEPT APART.  (i) DYNAMIC: each crossing
+   [MAND]   DECOHERES superposition into the ledger -- R142's fold IS the decoherence channel, so
+            superposition does not LIVE at the horizon, it DIES there.  (ii) STATIC: the sporadic pair's
+            boundary-indistinguishable interiors are CANCELLATION, NOT TRAPPING -- R127's fence STANDS
+            UNTOUCHED and is not reopened; this face is PRIZE-ADJACENT (the pair IS the prize object),
+            so the counting law applies and it is ZERO BITS.  (iii) EPISTEMIC, AT R233's SURVIVING SIZE
+            AND NO LARGER: R233 REFUTED the big version -- the horizon formula is the UNIQUE-decoding
+            condition min{w : Lambda_max(w) = 1} on the observer-side w, NOT the list-decoding radius on
+            the domain-side delta (R109's separation) -- so "beyond the horizon = list-valued world" is
+            DROPPED.  WHAT SURVIVES IS ONLY: an observer below the horizon budget (w < 4 at the banked
+            instance) reads a FIBRE-LIST rather than a singleton, because Lambda_max IS a list size.
+            STATED AT THAT SIZE, NOTHING LARGER
+   FENCE   VERBATIM.  THE FLAGSHIP BANKS ONLY IN ITS TRANSVERSE FORM: the absence is of POSITION-
+   [MAND]  DEPENDENT TRANSVERSE ANISOTROPY, and "no anisotropy at all" is FORBIDDEN because R160's
+           scale shear is a BANKED anisotropy of the radial/angular scale pair, uniform in position with
+           product 1, already ruled NOT A CURVATURE.  THE RICCI TENSOR IS UNDEFINED (R160) AND THE
+           FOCUSING FUNCTION IS EXACT (R193 row 2); the two rows never travel together, and sigma^2 is
+           ABSENT, NOT SMALL.  THE THREE LIABILITIES ARE CITED TO R193 row 2, R172's FAILED
+           re-attachment, and R237c's OWN misfit row for frame-dragging -- no re-attachment is live.
+           THE VARIATIONAL PRINCIPLE IS DEGENERATE-TRIVIALLY-SATISFIED AND IS **NOT** A FOURTH VACUITY
+           INSTANCE (determinism-degeneracy is a different category; R236's row stays at two).  THE
+           HOMOGENEITY RHYME IS FUNCTION-LEVEL AND DOES NOT COLLIDE WITH R238's NO-REFERENT VERDICT ON
+           THE CLASSIFICATION ENTERPRISE -- the function is seated, the tensor is undefined.  THE MERGER
+           SCHEDULE IS ABOUT THE DOMAIN FOLD'S KERNEL AND NOT ABOUT BAND-VANISHING (R226's shell law
+           governs that): ZERO BITS, NO ROUTE.  R127's CANCELLATION-NOT-TRAPPING FENCE IS UNTOUCHED AND
+           IS NOT REOPENED.  THE EPISTEMIC SUPERPOSITION LEG IS CAPPED AT R233's SURVIVING NAMING.
+           GR-side physics (Weyl/Ricci split, Raychaudhuri, EIH/Geroch-Jang, Einstein manifolds) is
+           OWN-KNOWLEDGE and UNSCANNED.  Two-row on every physical contact; A0 untouched.  THE COUNTING
+           LAW: a collapse, a two-row, a schedule and a per-axis table supply no constraint, bound or
+           computation on harith -- every phrasing is a LENS on family B (the 263/0 counting-law
+           snapshot is R224's, un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The geodesic equation **collapses**: what GR must derive — that the
+field equations force test matter onto geodesics — the crystal has by construction, since content-blindness
+(R193 row 1) plus a deterministic ray (R194) makes "which path" have the degenerate answer *the only one*,
+and the variational principle is therefore **degenerate-trivially-satisfied** over a singleton path space —
+which is **determinism-degeneracy and explicitly not a fourth instance** of R236's vacuity row, keeping
+that row at the two instances R238's out-of-scope test confirmed it should keep. The flagship banks in a
+**strictly transverse form**, and the constraint comes from R160's own text: the banked tidal flag is a
+**scale shear** *"BOTH UNIFORMLY IN POSITION and with product 1"* (verified: `(2^{-k}, 2^k)`, product
+identically 1, no position argument at all) while Weyl/tidal shear is **by definition position-dependent** —
+so the model's gravity is **all trace and no traceless part**, its three liabilities (σ² *absent, not
+small*; the GW row whose re-attachment **failed**; frame-dragging's **own** R237 misfit row) are **one
+Weyl-sector absence wearing three faces**, and the absence may never be phrased as "no anisotropy at all"
+without flattening a banked object into it. The horizon resolves to **the step** — R148 banked the
+no-return boundary as *"a boundary IN TIME — one per fold step — not in space"*, so irreversibility is
+global and a black-hole horizon is the **generic step seen at budget exhaustion** — with the axes sorting
+cleanly (gravity and time are one arrow; gauge's **holonomy** pillar is the first casualty while
+redundancy crosses unharmed; causality is unchanged on both sides), the merger schedule exact at
+`v − v₂(δ)` with zero mismatches and the counting law loud on it, and superposition kept rigorously
+three-way — dynamic decoherence, static cancellation-not-trapping with R127 untouched, and the epistemic
+leg **capped at exactly R233's surviving naming**.
+
+---

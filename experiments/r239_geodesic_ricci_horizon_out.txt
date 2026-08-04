@@ -1,0 +1,100 @@
+
+==============================================================================
+A. THE MERGER SCHEDULE -- WHEN DOES A DIFFERENCE DIE?
+==============================================================================
+  The domain fold is x -> 2x on Z/2^v (R52's 2^k-power map).  Two
+  neighbours x and y = x + delta have difference 2^k delta after k
+  steps, so THEY MERGE AT THE FIRST k WITH 2^k delta = 0 mod 2^v,
+  i.e. k = v - v_2(delta).  MEASURED:
+
+    v = 4 (n = 16):
+      delta   v_2(delta)   predicted death step v - v_2   measured
+          1        0                    4            4  OK
+          2        1                    3            3  OK
+          3        0                    4            4  OK
+          4        2                    2            2  OK
+          5        0                    4            4  OK
+          6        1                    3            3  OK
+          7        0                    4            4  OK
+          8        3                    1            1  OK
+         15        0                    4            4  OK
+      -> mismatches over all delta in 1..15: 0
+    v = 5 (n = 32):
+      delta   v_2(delta)   predicted death step v - v_2   measured
+          1        0                    5            5  OK
+          2        1                    4            4  OK
+          3        0                    5            5  OK
+          4        2                    3            3  OK
+          5        0                    5            5  OK
+          6        1                    4            4  OK
+          7        0                    5            5  OK
+          8        3                    2            2  OK
+         16        4                    1            1  OK
+         31        0                    5            5  OK
+      -> mismatches over all delta in 1..31: 0
+
+  SO THE MERGER SCHEDULE IS EXACT: a difference delta dies at step
+  v - v_2(delta).  The deeper the 2-adic valuation, the SOONER it
+  dies; delta = n/2 (valuation v-1) dies in ONE step, and odd delta
+  (valuation 0) survives the longest, exactly v steps.
+
+  AND THE SIGN IS FIXED: the fold is 2-to-1, so neighbours only ever
+  CONVERGE.  There is no stretching direction -- which is the same
+  fact section 2 needs (tidal stretching is what the model lacks).
+
+  COUNTING LAW, LOUD: delta IS A DIFFERENCE, and vanishing differences
+  ARE colliding pairs -- the prize object's own family.  This schedule
+  is a statement about the DOMAIN fold's kernel, supplies NO constraint
+  on which differences collide on the BAND, and is ZERO BITS with NO
+  ROUTE.  (R226's shell law governs band-vanishing; that is a different
+  question about a different map.)
+
+==============================================================================
+B. THE FLAGSHIP'S TRANSVERSE PHRASING -- TESTED AGAINST R160's TEXT
+==============================================================================
+  R160's BANKED SCALE SHEAR, verbatim: 'THE TIDAL FLAG FITS INSIDE AS
+  A SCALE SHEAR RATHER THAN A CURVATURE: radial extent halves while
+  frequencies double, BOTH UNIFORMLY IN POSITION and with product 1 --
+  a shear of the scale PAIR along the banked radial/angular axes
+  (R151), not a bend of the space'.
+
+  THE DECISIVE PROPERTY IS 'UNIFORMLY IN POSITION'.  Verified:
+
+    step k   radial extent   frequency scale   product
+      0          1.000000         1.000000    1.0000
+      1          0.500000         2.000000    1.0000
+      2          0.250000         4.000000    1.0000
+      3          0.125000         8.000000    1.0000
+      4          0.062500        16.000000    1.0000
+
+  The pair (radial, frequency) scales as (2^-k, 2^k) with product
+  IDENTICALLY 1, and the SAME factor applies at EVERY position -- there
+  is no position argument in it at all.
+
+  NOW THE TYPE DISTINCTION THE FLAGSHIP NEEDS:
+    WEYL / TIDAL SHEAR is by definition POSITION-DEPENDENT -- the
+      traceless part of the curvature varies across the congruence,
+      which is what makes tides tidal (different at different points)
+      and what lets a wave PROPAGATE [OK].
+    THE BANKED SCALE SHEAR is UNIFORM IN POSITION and is a shear of
+      the radial/angular SCALE PAIR, already ruled 'NOT A CURVATURE'.
+
+  SO THE ABSENCE MUST BE PHRASED AS: no POSITION-DEPENDENT TRANSVERSE
+  anisotropy (shear among angular directions, and its propagation).
+  IT MAY NOT BE PHRASED AS 'no anisotropy at all' -- the radial/angular
+  scale shear IS a banked anisotropy of the scale pair, and flattening
+  it into the absence would be exactly the shape-not-text error the
+  brief warns of.
+
+  AND R193 ROW 2 SUPPLIES THE OTHER HALF, VERBATIM: 'theta = -ln 2 per
+  step, UNIFORM, WITH NO SHEAR TERM, since Raychaudhuri's sigma^2 has
+  no referent when the contraction is isotropic by construction --
+  FLAGGED AS A DIFFERENCE, NOT AN APPROXIMATION, because a congruence
+  with no shear is not a limiting case of one with small shear; the
+  term is ABSENT, NOT SMALL.'
+  -> sigma^2 ABSENT (not small) is the trace-sector statement; the
+     three liabilities are its three faces.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a schedule, a two-row, and a per-axis table
+==============================================================================
