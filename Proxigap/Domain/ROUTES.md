@@ -43824,3 +43824,161 @@ works — they were found by the same process that produced the sentences, so th
 external referee is unknown and probably higher.
 
 ---
+
+## R225 (probability and dark stars) — **the dark object is exactly the ZERO-BROKEN-BOND configuration, and it is the pullback of the half-crystal — but the brief's argument for it crosses two different equivalence relations and is refuted while its headline survives.** Measured at seven cells: {fold-class singletons} = {B = 0} = {odd-null} = {(n/2)-periodic} = {pullback images}, identical as sets every time, with |dark| = **C(n/2, t/2)** and **ZERO when t is odd**. Probability's banked entrances are **two intrinsic plus one by added drive**, not the brief's two, and exhaustiveness is **not established** (2026-08-04)
+
+*Adjudicates `notes/probability_darkstars.md`. Script `experiments/r225_probability_darkstars.py`,
+transcript `experiments/r225_probability_darkstars_out.txt`. Cell (n,t,q,p) = (16,6,2,97) exhaustive,
+generality at (8,2), (8,4), (16,4), (16,6), (16,8), (32,4), (32,6). **Two-row form throughout; every
+astrophysical noun is analogy-side and the rendering map is MISSING — this is the thirteenth such
+invocation and R224's count increments here. Counting law; BIT-GAIN 0.***
+
+### R225.0 The adjudication
+
+```text
+   ITEM a   THE COIN NULL, BANKED AS A ONE-LINER, AND IT IS A METHOD ROW AND NOT A RESULT.  A null
+   [DEF]    model prices a coincidence by THE ENTROPY OF THE NULL: "v = 408 is even" has a null of one
+            fair flip, so the observation's ENTIRE information content is ONE BIT and nothing may be
+            built on it.  THE LADDER HAS THREE RUNGS AND IS ONE LAW: a coin (1 bit); R134's membership
+            densities; the matched-ensemble Fisher tests.  SAME LAW, THREE RUNGS -- the null is
+            whatever "no structure" means for the object at hand, and the price is its entropy
+   ITEM b   WHERE PROBABILITY COMES FROM -- ASSEMBLED, AND THE BRIEF'S COUNT IS CORRECTED.
+   [ASSY]   SUPERPOSITION IS ALREADY BANKED AND NEEDS NO ASSEMBLY: it is GAUGE on the static base
+            (R142) -- a description freedom, not a physical coexistence
+   ITEM b2  PROBABILITY ENTERS THE DETERMINISTIC MODEL BY TWO INTRINSIC ROUTES AND THEY COMPOSE.
+   [ASSY]   (i) COUNTING: the uniform measure on configurations -- the source of every annealed
+            prediction, equipartition identity and null model.  No mechanism is needed; probability
+            here is combinatorics.  (ii) CONDITIONING: forward is a FUNCTION and backward branches
+            (R157), so an observer conditioning on the present faces 2^B preimages -- and this is a
+            THEOREM rather than a choice, R144's Petz/Bayesian row with recovery fidelity EXACTLY
+            2^{-B}.  PROBABILITY IN THE CRYSTAL IS THE EXACT BOOKKEEPING OF ERASED BITS
+   ITEM b3  BUT "EXACTLY TWO" IS WRONG AS STATED AND THE BANKED RECORD SAYS SO: THERE IS A THIRD
+   [CORR]   ENTRANCE, BY ADDED DRIVE.  Glauber dynamics and the epsilon drive introduce genuine
+            stochasticity, and the banked row types them as ADDED DRIVES AND NOT PEERS of the fold.
+            THE HONEST COUNT IS TWO INTRINSIC PLUS ONE ADDED, with the third carrying its own
+            not-a-peer stamp.  AND EXHAUSTIVENESS IS NOT ESTABLISHED AT ALL: the sweep behind these
+            counts is KEYWORD-BASED (101 counting rows, 22 conditioning rows, 21 Born rows, 7
+            added-drive rows) and R224's lesson applies to this round immediately -- IT REPORTS WHICH
+            ENTRANCES ARE BANKED, NOT HOW MANY EXIST
+   ITEM b4  AND THE ASSEMBLY ENDS ON THE HOLE AT FULL STRENGTH, WHICH IS THE POINT OF ASSEMBLING IT.
+   [HOLE]   REAL QUANTUM STATISTICS ARE NOT FLAT-DYADIC.  The model's conditioning weights are UNIFORM
+            over 2^B preimages; nature's are |psi|^2 and are not.  THE MODEL DERIVES *A* PROBABILITY,
+            EXACTLY AND DYADICALLY, AND DOES NOT DERIVE *THE* PROBABILITY.  R168a's flat-dyadic hole
+            is registered, not papered, and is R224's audit item (ii) -- CROSS-REFERENCED, NOT
+            DUPLICATED.  No round may cite the dyadic derivation as a Born derivation
+   ITEM c   THE BRIEF'S DARK-STAR ARGUMENT IS REFUTED, AND THE REFUTATION IS A TYPE ERROR IT SHARES
+   [REFUT]  WITH R180/R208/R211's FAMILY.  The brief composes "the odd sector is the radiation
+   [MEAS]   channel" with "blocks are identically zero on the odd sector" to conclude that a block
+            emits nothing.  THOSE TWO STATEMENTS LIVE ON DIFFERENT EQUIVALENCE RELATIONS.  Radiation
+            (R172e e4) is a property of a FOLD CLASS: fold mates differ by an ANTIPERIODIC vector.
+            Odd-blindness (R177a b2) is a property of a BLOCK PAIR: the difference has a PROPER PERIOD
+   ITEM c2  AND THE TWO DIFFERENCE CLASSES ARE COMPLEMENTARY, WHICH MAKES THE BRIEF'S OBSERVATION A
+   [MEAS]   TAUTOLOGY RATHER THAN A DISCOVERY.  MEASURED: 92568 fold-mate differences, ALL
+   [EXACT]  antiperiodic, ZERO with any nonzero EVEN row; 1036 properly-periodic differences, ZERO
+            with any nonzero ODD row; and the intersection of the two classes is EMPTY.  OF 4688
+            COLLIDING PAIRS, 168 ARE BLOCK PAIRS AND *NONE* IS A FOLD-MATE PAIR.  THE THREE-LINE
+            REASON AT n = 2^v: a proper period d | n divides n/2, so periodic gives d(x+n/2) = d(x)
+            while antiperiodic gives d(x+n/2) = -d(x); together 2d = 0, hence d = 0.  THE BLOCK
+            CHANNEL IS THE COMPLEMENT OF THE RADIATION CHANNEL -- blocks are silent there BY
+            CONSTRUCTION, and "silent in the channel you defined as its complement" is not a finding
+   ITEM c3  BUT THE HEADLINE SURVIVES BY A DIFFERENT AND STRONGER ROUTE, FOUND BY TESTING THE BRIEF'S
+   [MEAS]   NOUN INSTEAD OF ITS ARGUMENT -- AND THE DECISIVE TEST WAS RUN EXPECTING TO REFUTE IT.
+            PERIODIC CONFIGURATIONS EXIST: 56 of 8008 at (16,6), all 56 with identically zero odd
+            content.  THE TEST WAS WHETHER THEY SIT IN MULTI-MEMBER FOLD CLASSES, WHICH WOULD MEAN
+            THEY RADIATE DESPITE THEIR OWN SILENCE.  ALL 56 ARE FOLD-CLASS SINGLETONS.  THE REASON IS
+            TWO LINES: an (n/2)-periodic v has fold image 2v, and a site of value 2 forces BOTH
+            preimage entries to 1, so the preimage is unique.  A DARK OBJECT EMITS NOTHING BECAUSE IT
+            HAS NO FOLD MATES TO BE SEPARATED FROM -- there is no class, so there is nothing to shed
+   ITEM c4  THE CHARACTERISATION, MEASURED AT SEVEN CELLS AND ELEMENTARY AT EVERY STEP.  FOLD-CLASS
+   [EXACT]  SIZE IS EXACTLY 2^B (0 exceptions in 784 classes), WHICH IS R144's CONTENT RE-MEASURED AND
+   [MEAS]   IS NOT NEW.  WHAT IS NEW IS THE CHARACTERISATION OF ITS ZERO SET: {fold-class singletons}
+            = {B = 0} = {odd-null configurations} = {(n/2)-periodic configurations}, IDENTICAL AS SETS
+            at (8,2), (8,4), (16,4), (16,6), (16,8), (32,4), (32,6).  Each equivalence is one line --
+            odd-null iff v(x) = v(x+n/2) because the odd projection is (v(x) - v(x+n/2))/2; B = 0 iff
+            the same; singleton iff B = 0 by the 2^B count.  ELEMENTARY, AND SAID TO BE
+   ITEM c5  SO THE CRYSTAL-NATIVE DARK OBJECT IS THE ZERO-BROKEN-BOND CONFIGURATION, AND DARKNESS AND
+   [NAME]   LOSSLESSNESS ARE THE SAME PROPERTY.  B is simultaneously the emission count and the
+            erasure count: R144 prices recovery at 2^{-B} and R172e says the odd content is what the
+            environment carries.  A DARK OBJECT IS ONE WHOSE FOLD STEP IS LOSSLESS -- perfectly
+            recoverable, fidelity 1, nothing erased, nothing emitted.  AND ITEM b's PROBABILITY STORY
+            CLOSES ON IT: probability enters through erased bits, so FOR A DARK OBJECT PROBABILITY
+            DOES NOT ENTER AT ALL.  THE SAME INTEGER RUNS BOTH ITEMS
+   ITEM c6  THE COUNT IS CLOSED-FORM AND CARRIES A PARITY GATE, WHICH IS THE ROUND'S PRETTIEST
+   [EXACT]  MEASURED FACT AND IS PRICED BELOW.  |DARK| = C(n/2, t/2), verified at all seven cells,
+            AND IT IS ZERO WHEN t IS ODD -- measured 0 at (16,5), (16,7), (32,5).  DARKNESS REQUIRES
+            EVEN t.  At the prize t = 520192 IS even, so the dark set is NONEMPTY, with log10|dark| =
+            157816.5 against log10|all| = 315635.8: THE DARK SET IS THE SQUARE ROOT OF THE
+            CONFIGURATION SET, dark fraction 10^{-157819}.  THE SQUARE ROOT IS ELEMENTARY AND NOT A
+            COINCIDENCE: halving both n and t halves the entropy, so the exponent halves
+   ITEM c7  AND THE DARK SET HAS A ONE-WORD STRUCTURAL NAME, MEASURED EXACTLY: IT IS THE PULLBACK
+   [EXACT]  IMAGE OF THE HALF-CRYSTAL.  The 56 dark configurations at (16,6) are EXACTLY the 56
+            configurations of the (8,3) crystal pulled back, as SETS.  A dark object is one that came
+            from the level above UNCHANGED -- it is its own preimage, it has minted no odd content,
+            and it has nothing left to shed
+   ITEM c8  TWO DARKNESSES, TYPED APART, AND THE PART ERROR NAMED.  THE HORIZON FACE (R148) IS
+   [NAME]   DYNAMICAL: a budget boundary, light trapped.  THE SPECTRAL FACE (this round) IS
+            STRUCTURAL: no emission EXISTS, because B = 0.  ONE TRAPS WHAT IS EMITTED, THE OTHER
+            EMITS NOTHING, and conflating them would be a part error of exactly R176e's kind
+   ITEM c9  AND SPECTRAL DARKNESS IS A SIBLING OF THE BANKED BAND-DARKNESS, NOT THE SAME ROW -- WITH
+   [NAME]   THE OVERLAP NAMED EXACTLY AND THE MEASUREMENT'S VACUITY ADMITTED.  R162's band-darkness is
+   [MEAS]   zero syndrome on the PROBE rows 1..q; spectral darkness is zero on the ODD sector.
+            DIFFERENT ROW SETS, SAME OBJECT TYPE (both are properties of a CONFIGURATION, unlike the
+            block-pair row).  THE EXACT RELATION: the band window contains q/2 odd rows -- 2048 at the
+            prize, R177a's count -- so A SPECTRALLY DARK CONFIGURATION IS FORCED TO ZERO ON EXACTLY
+            HALF THE BAND AND ON NO OTHER BAND ROW.  SPECTRAL DARKNESS IMPLIES HALF-BAND DARKNESS AND
+            NEVER BAND-DARKNESS.  THE ATTEMPTED MEASUREMENT CAME BACK VACUOUS -- the band-dark set is
+            EMPTY at (16,6,2,97) -- so the sibling verdict rests on the ROW SETS, a type argument,
+            and NOT on a measured separation.  SAID PLAINLY RATHER THAN DRESSED UP
+   ITEM d   BRIGHT STARS ARE NOT THE INVERSE PROCESS -- THE BRIEF'S VERDICT IS ENDORSED AND SHARPENED
+   [NAME]   FROM A TYPING INTO A STRUCTURE.  DARK IS A PROPERTY (B = 0, a set with a closed-form
+            count), BRIGHT IS A PROCESS (shedding odd content during descent), AND THE INVERSE OF THE
+            PROCESS IS ASCENT (R152's genesis).  THREE TYPES, AND THE QUESTION DISSOLVES ONCE TYPED
+   ITEM d2  AND THE SHARPENING IS THAT THERE ARE TWO INDEPENDENT AXES, WHICH THE MEASUREMENT MAKES
+   [NAME]   EXPLICIT: THE DIRECTION AXIS (descent vs ascent) AND THE MINTING AXIS (B = 0 vs B > 0).
+            A dark object is a pure pullback -- ascent with ZERO minting -- and a bright one is a
+            pullback plus minted odd content.  DARKNESS AND DIRECTION ARE ORTHOGONAL: both dark and
+            bright objects descend, and both can be reached by ascent.  ASKING WHETHER BRIGHT IS THE
+            INVERSE OF DARK CONFUSES A COORDINATE WITH A DIRECTION
+   FENCE   VERBATIM.  TWO-ROW FORM ON THE WHOLE ROUND.  ROW ONE, IN-MODEL: the dark set is exactly
+   [MAND]  {B = 0} = {(n/2)-periodic} = the pullback image, with |dark| = C(n/2, t/2), empty for odd
+           t, measured at seven cells.  ROW TWO, MAPPING-MISSING: NO STAR, NO BLACK HOLE, NO LIGHT AND
+           NO LUMINOSITY IS CLAIMED ANYWHERE.  "Dark", "bright", "radiation" and "emission" are
+           ANALOGY-SIDE VOCABULARY; NO RENDERING MAP EXISTS AND NONE IS SUPPLIED HERE -- this is the
+           thirteenth blocked invocation and R224's 12/0 count becomes 13/0.  THE BRIEF'S BLOCK
+           ARGUMENT IS REFUTED AND MAY NOT BE RE-CITED: block pairs and fold mates are COMPLEMENTARY
+           by theorem, so blocks' odd-silence is a tautology.  FOLD-CLASS SIZE = 2^B IS R144
+           RE-MEASURED AND IS NOT A NEW RESULT; only the characterisation of its ZERO SET is new, and
+           every step of that characterisation is ELEMENTARY.  "EXACTLY TWO ENTRANCES" IS CORRECTED TO
+           TWO INTRINSIC PLUS ONE ADDED DRIVE, and NO EXHAUSTIVENESS IS CLAIMED -- the sweep is
+           keyword-based and reports what is banked.  THE BORN HOLE STANDS AT FULL STRENGTH: a
+           dyadic probability is not the Born probability.  THE SIBLING VERDICT AT c9 IS A TYPE
+           ARGUMENT, NOT A MEASUREMENT -- the band-dark set was EMPTY at the swept cell.  THE SQUARE-
+           ROOT OBSERVATION IS ELEMENTARY (entropy halves) AND CARRIES NO SURPRISE.  THE PARITY GATE
+           IS PRICED: "t is even at the prize" is ONE FAIR FLIP, coin-null, per item (a)'s own law --
+           the gate is exact, the fact that the prize passes it is not evidence of anything.
+           Dictionary throughout; A0 untouched.  THE COUNTING LAW: a characterisation of the fold's
+           lossless configurations supplies no constraint, bound or computation on the fibre-vs-block
+           gap -- dark configurations are PERIODIC CONFIGURATIONS while blocks are PERIODIC
+           DIFFERENCES, and the parity gate does not reach the pair classes
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's dark-star argument is **refuted on type** — radiation
+is a property of a **fold class** (mates differ by an antiperiodic vector) while odd-blindness is a
+property of a **block pair** (the difference has a proper period), and at `n = 2^v` those two classes
+are **complementary**, meeting only at zero, so of 4688 colliding pairs the 168 block pairs include
+**not one** fold-mate pair and "blocks are silent on the radiation channel" is a tautology rather than a
+discovery. **But the headline survives by a stronger route**, found by testing the noun instead of the
+argument and run expecting to refute it: periodic configurations exist (56 of 8008), are odd-null, and
+are **all fold-class singletons** — so they emit nothing because they have no fold mates to be separated
+from — which gives the exact characterisation `{fold-class singletons} = {B = 0} = {odd-null} =
+{(n/2)-periodic} = {pullback images of the half-crystal}`, identical as sets at seven cells, with
+`|dark| = C(n/2, t/2)`, **zero whenever t is odd**, and the dark set exactly the **square root** of the
+configuration set at the prize. **Darkness and losslessness are the same property** — `B` is at once the
+emission count and the erasure count, so a dark object is one whose fold step is perfectly recoverable
+and for which **probability never enters at all**, which closes the round's two halves on one integer;
+and the probability half itself is corrected (**two intrinsic entrances plus one added drive**, with
+exhaustiveness explicitly **not** established) and ends where it must, on the **Born hole at full
+strength**: the model derives a dyadic probability exactly and does not derive the Born probability.
+
+---

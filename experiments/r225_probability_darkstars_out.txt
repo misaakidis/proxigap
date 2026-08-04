@@ -1,0 +1,58 @@
+cell (n,t,q,p) = (16,6,2,97);  configurations = 8008
+fold classes = 784;  multi-member = 728
+T1 fold-mate differences checked = 92568; non-antiperiodic = 0; with ANY nonzero EVEN row = 0
+T2 distinct properly-periodic nonzero differences = 1036; with ANY nonzero ODD row = 0
+T3 differences that are BOTH properly periodic AND antiperiodic = 0  (nonzero ones: 0)
+T4 properly-periodic configurations = 56 of 8008  (0.70%)
+   of those, with identically zero ODD content = 56
+T5 fold-class sizes of the periodic configurations: {1: 56}
+   periodic configurations sitting in MULTI-member (radiating) classes = 0 of 56
+T6 colliding pairs = 4688; block pairs = 168; block pairs that are ALSO fold mates = 0
+
+T7 fold classes whose size != 2^B : 0 of 784
+   |fold-class singletons| = 56; |B=0| = 56; |odd-null| = 56; |properly periodic| = 56
+   all four sets identical: True
+
+T8 generality (singletons == B=0 == (n/2)-periodic) at other cells:
+   n=  8 t=2:  configs=    28 classes=    10 singletons=    4 (n/2)-periodic=    4  identical=True  size==2^B=True
+   n=  8 t=4:  configs=    70 classes=    19 singletons=    6 (n/2)-periodic=    6  identical=True  size==2^B=True
+   n= 16 t=4:  configs=  1820 classes=   266 singletons=   28 (n/2)-periodic=   28  identical=True  size==2^B=True
+   n= 16 t=6:  configs=  8008 classes=   784 singletons=   56 (n/2)-periodic=   56  identical=True  size==2^B=True
+   n= 16 t=8:  configs= 12870 classes=  1107 singletons=   70 (n/2)-periodic=   70  identical=True  size==2^B=True
+   n= 32 t=4:  configs= 35960 classes=  3620 singletons=  120 (n/2)-periodic=  120  identical=True  size==2^B=True
+   n= 32 t=6:  configs=906192 classes= 41328 singletons=  560 (n/2)-periodic=  560  identical=True  size==2^B=True
+
+REASON (three lines, n = 2^v): a proper period d | n satisfies d | n/2;
+periodic with d | n/2 gives dd(x+n/2) = dd(x), antiperiodic gives
+dd(x+n/2) = -dd(x); together 2*dd = 0, hence dd = 0.  THE TWO CLASSES
+MEET ONLY AT ZERO -- the block channel is the COMPLEMENT of the
+radiation channel, not an object that happens to be silent in it.
+
+T9 closed form  |dark| = C(n/2, t/2)  (empty when t is ODD):
+   n=  8 t=2: C(4,1) = 4
+   n=  8 t=4: C(4,2) = 6
+   n= 16 t=4: C(8,2) = 28
+   n= 16 t=6: C(8,3) = 56
+   n= 16 t=8: C(8,4) = 70
+   n= 32 t=4: C(16,2) = 120
+   n= 32 t=6: C(16,3) = 560
+   n= 16 t=5 (ODD t): dark configurations = 0
+   n= 16 t=7 (ODD t): dark configurations = 0
+   n= 32 t=5 (ODD t): dark configurations = 0
+
+   prize instance n=2^20, t=520192:  t is EVEN, so the dark set is NONEMPTY
+   log10 |dark| = 157816.5, log10 |all| = 315635.8, log10 dark fraction = -157819.3
+
+T10 KEYWORD sweep of corpus/ledger.json for probability's entrances (660 claims):
+   counting/ensemble     101 rows
+   conditioning/Petz      22 rows
+   Born/|psi|^2           21 rows
+   other stochastic        7 rows
+   NOTE: keyword-based; this CANNOT prove that probability enters in no
+   other way.  It reports which entrances are BANKED, not how many exist.
+
+T11 spectral-dark = 56; band-dark (rows 1..2) = 0; intersection = 0
+   spectral-dark that are band-dark: 0/56; band-dark that are spectral-dark: 0/1
+   the band window [1, 2] contains ODD rows [1]: a spectral-dark configuration is forced to zero on those and on NO other band row
+
+T12 |half-crystal (n/2,t/2) configurations| = 56; |pullback images| = 56; equals the dark set: True
