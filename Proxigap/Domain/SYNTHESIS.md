@@ -1163,3 +1163,22 @@ verifier tomographer, sky, fall film, universe-prime films
 (phenomenology field-independent; the rate meter three ways —
 R158 adjudicating). BIT-GAIN 0.0000 throughout; the wall is where
 §15 says it is.
+
+**§17 (refresh 2, R186 — proposed by the reasoner, applied by the
+orchestrator, 2026-08-04):** The window closed the fine-grained
+frontier and left the count-facing one open. Local observables now
+match the unconditioned null in four independent projections —
+out-of-window vanishing at chance rate, out-of-window values
+uniform once repetition is removed, multiplicative spectra matched
+to ~0.2%, and the valuation's free part spreading where the
+lower-bound theorem allows. This instantiates R126 rather than
+strengthening it, and it is scope-limited: C1.RESIDUE's sparseness
+clause is refuted, the exceptional set reaching 53.1% at n = 64
+and rising, so "self-averaging" here means *stability across
+primes at fixed (n,t,q)* and bounds nothing. The count remains
+catastrophically non-self-averaging (R85, R112, R124, R149), and
+the entire difficulty is compressed there. Two live count-facing
+items: the #139 threshold-approach curve and the increment
+lemma's scope condition (R184.1's residue). One deletion: the
+odd-sector lens is no longer a live carrier — its own
+pre-registered prediction P-ODD fired at R186.
