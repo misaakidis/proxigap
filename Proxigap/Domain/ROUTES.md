@@ -40423,3 +40423,110 @@ smoothness notion, and the cheapest computation in the note has spent one aftern
 assignment.
 
 ---
+
+## R195+R196 (merged — cones, geodesics, and the quantum side) — **one fact in two vocabularies**: R157's future-is-a-ray / past-is-a-tree carries the cone reading *and* the direction correction, adjudicated once and not counted twice, which is what the merge was for. **Chronology protection is not a fourth face of `g = 0`** — "no closed timelike curves" and "time cannot close" are the same statement, so R189's stitch-family check fires and the family stays at three. **ER=EPR is held at its banked price**: R63 already priced "wormhole = PTE pair" as a *stipulation* at mathematical gain 0.0000, and traversable wormholes are separately **L5-forbidden** — adding one would *replace* the object. And every ionization sentence now carries the **A5-fired caveat**: the collapse is **non-monotone**, so there is no threshold to name (2026-08-04)
+
+*Adjudicates `notes/cones_geodesics_wormholes.md` and `notes/qft_sm_ionization_wavefunction.md`, merged on
+the reasoner's proposal and the coordinator's approval. Verification in
+`experiments/r195_196_cones_quantum.py`, transcript `experiments/r195_196_cones_quantum_out.txt`;
+**8 cites checked mechanically, ALL PRESENT**. **Fences verbatim: DICTIONARY LAYER, ZERO BITS throughout;
+the GW liability is untouched; no tensor-form claims (R193's split governs); the wormhole renaming is a
+STIPULATION and may not be upgraded; nothing feeds BIT-GAIN.***
+
+### R195.0 Verdicts
+
+```text
+   ITEM a  THE RAY/TREE FACT, ADJUDICATED ONCE AND CARRYING BOTH HALVES -- WHICH IS WHAT THE MERGE WAS
+   [STITCH] FOR.  R157 banks that "forward is a FUNCTION (the fold is deterministic, branching 1 at
+   [MAND]   every step of every cell)" and that the PAST is the ambiguous direction; R179 re-verified
+            the branching numbers directly (forward fan-out 1 everywhere, every backward preimage of
+            size exactly 2, at n = 8, 16, 32).  SO THE FUTURE OF A CONFIGURATION IS A RAY AND ITS PAST
+            IS A TREE.  R195's CONE READING IS THIS FACT IN SPACETIME VOCABULARY -- the future cone
+            degenerates to a LINE while the past cone opens as a TREE, so the cones are MAXIMALLY
+            ASYMMETRIC, not a small deviation from the light-cone picture but its opposite at one end.
+            R196's DIRECTION CORRECTION IS THE SAME FACT -- prediction runs along the ray and is
+            deterministic, retrodiction runs into the tree and is 2^k-ambiguous at depth k.  ONE FACT,
+            TWO VOCABULARIES, ADJUDICATED ONCE, AND NO ROUND MAY COUNT THEM TWICE
+   ITEM b  CHRONOLOGY PROTECTION IS NOT A FOURTH FACE OF g = 0, AND R189's INSTRUCTION IS WHAT CAUGHT
+   [CORR]   IT.  The brief proposes chronology protection as a genus-0 theorem and instructs "check
+   [PREC]   R189's stitch-family before adding the fourth member".  THE CHECK FIRES.  R189 banked g = 0
+            as ONE FACT WITH THREE FACES -- TIME CANNOT CLOSE (R178's cycle-rank-0 kill), DIMENSION
+            COUNTS ARE EXACT (RR), DISTANCE IS OPTIMAL (MDS).  CHRONOLOGY PROTECTION IS THE STATEMENT
+            THAT THERE ARE NO CLOSED TIMELIKE CURVES, AND "NO CLOSED TIMELIKE CURVES" AND "TIME CANNOT
+            CLOSE" ARE THE SAME STATEMENT IN TWO VOCABULARIES.  SO IT IS THE FIRST MEMBER IN PHYSICS
+            VOCABULARY, NOT A FOURTH MEMBER, and banking it as a fourth would be exactly the
+            restatement-family error R176 catalogued, R189 pre-empted and R193 avoided again.  THE
+            FAMILY STAYS AT THREE FACES
+   ITEM c  ER=EPR IS HELD AT ITS BANKED PRICE, AND THE CONSULT WAS DECISIVE.  R63 is banked and its
+   [MAND]   pricing is binding, verbatim: "'wormhole = PTE pair' is a STIPULATION defining the word by
+            the census's existing relation, so the chain is a faithful TRANSLATION of the prize into
+            physicists' vocabulary and NOT a derived correspondence with any gravitational object;
+            mathematical gain 0.0000, communication gain real, and the sentence is good precisely
+            because it renames rather than claims."  THE BANKED FORM GOVERNS AND MAY NOT BE UPGRADED.
+            What the corpus has is a renaming under which harith reads "no configuration of the crystal
+            has more than 2^128 wormhole mouths", with mouths = Lambda_max - 1 -- AN OFF-BY-ONE
+            IMMATERIAL IN PROSE AND LOAD-BEARING IN A THEOREM.  NOBODY MAY INFER THAT THE MODEL
+            CONTAINS GRAVITY'S WORMHOLES
+   ITEM c2 AND TRAVERSABLE WORMHOLES ARE L5-FORBIDDEN, WHICH IS INDEPENDENT AND STRONGER.  R169b's L5
+   [KILL]   forbids a coupling connecting DISJOINT ULTRAMETRIC BALLS, because such a dynamics "would
+            not EXTEND the base object but REPLACE it", and a traversable wormhole is exactly a
+            connection between disjoint regions.  SO THE MODEL DOES NOT MERELY LACK TRAVERSABLE
+            WORMHOLES -- ADDING ONE WOULD REPLACE THE OBJECT.  That is R179's dichotomy in another
+            costume and is CITED, NOT RE-DERIVED
+   ITEM d  THE IONIZATION STITCH, WITH THE A5-FIRED CAVEAT MANDATORY ON EVERY THRESHOLD SENTENCE.  The
+   [MAND]   naming stitches to the banked melting apparatus rather than minting a transition --
+   [CORR]   PHASE.DIAGRAM.IS.ONE.BOUNDARY banks that EIGHT OF THE NINE NAMED TRANSITIONS ARE THE SAME
+            TRANSITION, so a ninth name needs a reason and this one has none.  AND THE CAVEAT IS NOT
+            OPTIONAL: R187's appendix FIRED A5, and the collapse is NOT MONOTONE -- at n = 16, t = 8,
+            q = 1 the counts run N = 688, 128, 0, 32, 0, 0, 0, 0, 0, 0 across p = 17..69697, reaching
+            ZERO at p = 241 and RETURNING TO 32 AT p = 577.  A NON-MONOTONE SERIES HAS NO THRESHOLD, SO
+            "IONIZATION AT THE KNIFE EDGE" MAY NOT BE WRITTEN AS A CLEAN ONSET; 16 of 19 collapsed
+            cells also violate the Frenkel biconditional outright, and only the SUFFICIENT direction
+            survives on three cells.  ANY IONIZATION PHRASING MUST CARRY BOTH FACTS OR NOT BE WRITTEN
+   ITEM d2 THE FOURTH-ARRIVAL BOOKKEEPING: NAME THE FOUR, KEEP ONE OBJECT.  #139 is the
+   [SUM]    threshold-approach curve and has now been reached from four directions -- the feasibility
+            slice, R149's audit, the Frenkel-line disposition, and this ionization naming.  FOUR
+            ARRIVALS, ONE OBJECT, NO NEW MEASURABLE.  The frontier item is unchanged and is not
+            advanced by being renamed a fourth time
+   ITEM e  THE TWO-OBJECTS SENTENCE: THE GATE DECIDES, AND IT DECIDES CONSOLIDATION.  The proposal is
+   [SUM]    that the forward object and the retrodictive object are two different things.  R142
+            (Landauer), R144 (Petz, recovery fidelity 2^{-B} exactly) and R168a (dyadic probabilities,
+            WITH ITS HOLE CARRIED) already supply every component; assembling them under one sentence
+            ORGANIZES and does not MINT.  NO NEW CONSTRAINT, BOUND OR COMPUTATION APPEARS, SO THE GATE
+            IS NOT PASSED AND IT BANKS AS A CONSOLIDATION AT ZERO BITS -- exactly as R189's
+            three-faces family did.  "Two objects" is a bookkeeping convenience for three banked rows
+   FENCE   VERBATIM.  DICTIONARY LAYER THROUGHOUT AND ZERO BITS.  THE WORMHOLE RENAMING IS A
+   [MAND]   STIPULATION AT MATHEMATICAL GAIN 0.0000 (R63) and may not be upgraded; the off-by-one
+            (mouths = Lambda_max - 1) is load-bearing in any theorem statement; nobody may infer that
+            the model contains gravity's wormholes.  TRAVERSABLE WORMHOLES ARE L5-FORBIDDEN and adding
+            one REPLACES the object -- R169b's fence travels whole, and the interaction layer remains
+            UNOPENED with L0 and L5 untested.  THE A5-FIRED CAVEAT IS MANDATORY ON EVERY THRESHOLD
+            SENTENCE: the collapse is NON-MONOTONE and the Frenkel biconditional is DEAD, with only the
+            sufficient direction surviving on three cells.  CHRONOLOGY PROTECTION IS FACE ONE RENAMED
+            AND THE g = 0 FAMILY STAYS AT THREE.  THE RAY/TREE FACT IS R157's AND IS CITED ONCE -- no
+            round may count the cone reading and the direction correction as two results.  THE GW
+            LIABILITY IS UNTOUCHED BY ANYTHING HERE and R193's equation-of-state/tensor-form split
+            governs: no tensor-form claim appears.  R122's stopping line untouched.  Dictionary
+            throughout; A0 untouched.  THE COUNTING LAW: one fact in two vocabularies, a refused fourth
+            face, a stipulation held at its price and a consolidation supply no constraint, bound or
+            computation on harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The merge earned itself immediately: R157's **future-is-a-ray,
+past-is-a-tree** is simultaneously R195's cone reading (the future cone degenerates to a *line* while the
+past cone opens as a *tree*, so the cones are maximally asymmetric — the opposite of the light-cone picture
+at one end) and R196's direction correction (prediction deterministic along the ray, retrodiction
+`2^k`-ambiguous into the tree), and adjudicating it once is precisely what the split briefs would have
+duplicated. Two proposals are refused on checks the briefs themselves demanded: **chronology protection is
+not a fourth face of `g = 0`**, because "no closed timelike curves" *is* "time cannot close" in physics
+vocabulary — R189's stitch-family instruction catching the restatement before it was banked — and the
+**ER=EPR stitch is held at R63's banked price**, a *stipulation* defining "wormhole" by the census's
+existing relation at mathematical gain 0.0000, with traversable wormholes separately **L5-forbidden** on
+the stronger ground that adding one would *replace* the object rather than extend it. And the ionization
+naming carries a caveat that is not optional: R187's appendix fired A5, the collapse series runs
+`688, 128, 0, 32, 0, …` and **returns to 32 after reaching zero**, so a non-monotone series has no
+threshold and "ionization at the knife edge" cannot be written as a clean onset — the fourth arrival at
+`#139` names one object four times and advances it not at all.
+
+---
