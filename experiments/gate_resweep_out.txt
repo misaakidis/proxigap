@@ -1,0 +1,122 @@
+==========================================================================
+PART 1 -- verify R224's snapshot still stands as recorded (263 / 12)
+==========================================================================
+--- LEDGER AT R224 (660175d)  (total claims 660) ---
+  COUNTING LAW : 264 applications, 0 apparent passes
+  RENDERING MAP: 13 invocations, 0 maps supplied
+  R224's own gate row present at its commit: True (in BIT-GAIN set), True (in rendering-map set)
+  applications excluding R224's own gate row = 263
+  invocations  excluding R224's own gate row = 12
+  R224 REPORTED: 263 applications / 0 passes ; 12 invocations / 0 maps
+  VERDICT: R224's snapshot STANDS as recorded on BOTH numbers
+
+==========================================================================
+PART 2 -- fresh snapshot on the current ledger
+==========================================================================
+--- LEDGER NOW  (total claims 689) ---
+  COUNTING LAW : 293 applications, 0 apparent passes
+  RENDERING MAP: 24 invocations, 0 maps supplied
+
+==========================================================================
+PART 3 -- per-claim gate-check of every claim added since R224
+==========================================================================
+  29 claim(s) added since R224
+
+  [GATED  ] BIT-GAIN 0.0000  CHAOS.IS.NOT.UNIVERSAL.HASHING.ONE.TERM.OF.FOUR.TYPES.AND.THE.VACUITY.ROW.HAS.TWO.INSTANCES.NOT.THREE
+  [GATED  ] BIT-GAIN 0.0000  EONS.ARE.OCTAVES.BUT.THE.TOWER.IS.NESTED.NOT.CYCLIC.AND.THE.CROSSING.INVERTS
+  [GATED  ] BIT-GAIN 0.0000  FINITE.PULLBACK.DOES.NOT.IMPLY.RENDERING.INVARIANCE.THE.BAND.IS.THE.WITNESS.AND.PROPER.TIME.IS.UNREADABLE
+  [GATED  ] BIT-GAIN 0.0000  NO.QUANTUM.SHORTCUT.EXISTS.THAT.IS.NOT.A.REFUTATION.BOTH.ENGINES.DEFEATED.AND.THE.PETZ.TIGHTNESS.IS.REFUTED
+  [GATED  ] BIT-GAIN 0.0000  ONE.CLOCK.MANY.METERS.RECIPROCITY.IS.THE.SIGNATURE.OF.BOOSTS.AND.THE.HORIZON.LEVEL.DOES.NOT.MOVE.WITH.THE.WEIGHT
+  [GATED  ] BIT-GAIN 0.0000  REFLEXIVITY.IS.THE.R109.R205.R157.STITCH.THE.HORIZON.IS.A.LEVEL.SET.RECITE.AND.THE.TOWER.IS.NOT.A.HYPERSPACE
+  [GATED  ] BIT-GAIN 0.0000  RESONANCE.IS.REFUSED.THE.FOLD.IS.DECIMATION.NOT.A.SUBHARMONIC.RESPONSE.AND.THE.DTC.ROUNDS.ARE.THE.FALSIFIER
+  [GATED  ] BIT-GAIN 0.0000  SYNCHRONIZATION.FACETS.ABSOLUTE.SIMULTANEITY.IS.R157.R169.STITCH.TWO.OBSERVERS.IS.BUDGET.AGREEMENT.BRANE.ABSENT
+  [GATED  ] BIT-GAIN 0.0000  THE.ACCIDENTAL.ZERO.QUANTIZATION.IS.A.CYCLOTOMIC.SHELL.LAW.DEFLATING.TO.R159.AND.THE.HOLES.DO.NOT.PERSIST
+  [GATED  ] BIT-GAIN 0.0000  THE.ADVANCE.RULE.IS.SOUND.ON.THE.LIMIT.AXIS.ONLY.AND.BLIND.ON.FOUR.NAMED.AXES.WHERE.JUDGMENT.LIVES
+  [GATED  ] BIT-GAIN      0  THE.DARK.OBJECT.IS.THE.ZERO.BROKEN.BOND.CONFIGURATION.AND.THE.BLOCK.ARGUMENT.FOR.IT.CROSSES.TWO.RELATIONS
+  [GATED  ] BIT-GAIN 0.0000  THE.DARK.SECTOR.FIT.TRIAGES.SHAPE.CONSISTENT.HALF.SEATED.REFUSED.WITH.R132.THE.SPINE
+  [GATED  ] BIT-GAIN 0.0000  THE.ENTROPY.CLOCK.EXTERNAL.READER.ESCAPES.R205.BUT.HITS.A.NOT.POSABLE.GROWTH.LAW.AND.A.MISSING.MAP
+  [GATED  ] BIT-GAIN 0.0000  THE.GRAVITY.IS.ALL.TRACE.AND.NO.TRANSVERSE.WEYL.THE.GEODESIC.COLLAPSES.AND.THE.HORIZON.IS.THE.STEP
+  [GATED  ] BIT-GAIN 0.0000  THE.HOLOGRAPHIC.MATCH.IS.A.CALIBRATION.AND.THE.RESIDUAL.IS.BOOKKEEPING
+  [GATED  ] BIT-GAIN 0.0000  THE.HORIZON.IS.NOT.THE.LIST.DECODING.RADIUS.IT.IS.THE.UNIQUE.DECODING.CONDITION.ON.THE.BUDGET.AXIS
+  [GATED  ] BIT-GAIN 0.0000  THE.INVARIANCE.MATRIX.THE.SPORADIC.ROW.IS.EMPTY.BY.A.THEOREM.AND.TWO.MEASUREMENTS.AND.SHELLS.BEAT.THE.WINDOW
+  [GATED  ] BIT-GAIN 0.0000  THE.LANDAUER.LN2.IS.A.PER.BIT.UNIT.AND.THE.ERASURE.SCHEDULE.IS.GEOMETRIC.AND.TERMINATES
+  [GATED  ] BIT-GAIN 0.0000  THE.LOW.ELL.STEP.TEST.IS.SPECIFIABLE.AND.NOT.RUNNABLE.AND.SHAPES.SURVIVE.THE.MISSING.MAP.WHILE.COUNTS.DO.NOT
+  [GATED  ] BIT-GAIN 0.0000  THE.METRIC.BLOCKS.MAP.AT.IN.MODEL.SIZE.ONLY.THE.GREEN.BLOCK.IS.THE.ABSENCE.AND.THE.SIGNATURE.SUBSTITUTE.IS.REFUSED
+  [GATED  ] BIT-GAIN 0.0000  THE.OCTAVE.NAMING.IS.STATIC.ONLY.EVERY.ODD.INTERVAL.IS.A.UNIT.AND.THE.FIFTHS.CIRCLE.CLOSES.IN.MODEL
+  [GATED  ] BIT-GAIN 0.0000  THE.PROSE.PICTURE.SPOT.CHECK.FIVE.CORRECTIONS.AND.THE.INVARIANT.POWER.CANNOT.BE.THE.ENERGY
+  [GATED  ] BIT-GAIN 0.0000  THE.QFT.FAMILY.IS.NATIVE.PHASE.ESTIMATION.IS.EXACT.SCOPED.TO.Q.AND.GROVER.IS.THE.REFUTATION.LANE
+  [GATED  ] BIT-GAIN 0.0000  THE.SPORADIC.TWIST.TOTALITY.IS.A.THEOREM.THE.ODD.ROW.MECHANISM.AND.THE.GRID.CONFIRMS.THE.BANKED.TABLE
+  [GATED  ] BIT-GAIN 0.0000  THE.STRESS.TENSORS.UNITY.IS.THE.R62.ABSENCE.ON.THE.MATTER.SIDE.BUT.THE.PACKAGING.ROW.IS.OPEN.NOT.BANKED
+  [GATED  ] BIT-GAIN 0.0000  THE.TRANSMIT.CHANNEL.IS.THE.ODD.SECTOR.EMISSION.B.IS.P.FREE.AND.SPORADIC.FAINT.TRANSMITTER.IS.DROPPED
+  [GATED  ] BIT-GAIN 0.0000  THE.TWO.CALIBRATIONS.CROSS.CHECK.IS.INCONSISTENT.BY.142X.SO.THE.NAIVE.FOLD.PER.HUBBLE.MAPPING.IS.DEAD
+  [GATED  ] BIT-GAIN 0.0000  THE.TWO.HALVES.COHERENCE.IS.A.FOLD.INVARIANT.SO.THE.FOLD.CONSERVES.BETWEEN.HALVES.MI.WHILE.ERASING.WITHIN.PAIR
+  [GATED  ] BIT-GAIN 0.0000  THE.VACUITY.ROWS.FIRST.PROSPECTIVE.TEST.RETURNS.OUT.OF.SCOPE.BECAUSE.EINSTEIN.AND.OSSERMAN.ARE.NO.REFERENT
+
+  gated (BIT-GAIN 0)      : 29
+  MISSING or NONZERO      : 0
+
+==========================================================================
+PART 4 -- ROUTES-declared vs ledger-carried: does the round record
+           agree with what the ledger sweep can see?
+==========================================================================
+  20 ROUTES section(s) from R225 onward
+  section       BIT-GAIN  nonzero  rend-map
+  R225                 2        0         2
+  R226-lite            2        0         0
+  R227                 2        0         1
+  R228                 2        0         1
+  R229                 2        0         1
+  R230                 2        0         1
+  R226                 2        0         0
+  R231                 2        0         2
+  R232                 2        0         4
+  R233                 2        0         0
+  R234                 2        0         0
+  R235                 2        0         0
+  R236                 2        0         0
+  R237                 2        0         3
+  R238                 2        0         0
+  R239                 2        0         0
+  R240                 2        0         1
+  R241                 2        0         0
+  R242                 2        0         0
+  R241-PS              2        0         0
+  TOTAL               40        0        16
+
+  ROUTES sections declaring >=1 BIT-GAIN : 20 of 20
+  new LEDGER rows carrying a BIT-GAIN    : 29 of 29
+  -> any gap here is a bookkeeping leak: the round gated, the ledger
+     row did not record it, and R224's sweep therefore undercounts.
+
+==========================================================================
+PART 5 -- the rendering-map tally-vs-sweep discrepancy
+==========================================================================
+  ledger claims invoking 'rendering map' at R224 : 13
+  ledger claims invoking it now                  : 24
+  of which added since R224                      : 11
+  arithmetic check 13 + 11 = 24 (current 24) OK
+  R224 REPORTED 12 = 13 minus its own gate row -- reproduces exactly.
+  SWEEP NOW, on the same convention (excluding R224's own row): 23
+  HAND TALLY carried in the round entries:
+    R225       cites 12, 13
+    R227       cites 14
+    R228       cites 16
+    R229       cites 19
+    R232       cites 20
+    R233       cites 20
+    R240       cites 20
+  -> the tally FROZE at 20 and later rounds kept re-citing it, so it is
+     now STALE by 3 against the sweep. It is the SAME quantity
+     (ledger rows invoking a rendering map), tracked by hand and drifted.
+     Future rounds must cite the sweep, not the carried tally.
+    + RESONANCE.IS.REFUSED.THE.FOLD.IS.DECIMATION.NOT.A.SUBHARMONIC.RESPONSE.AND.THE.DTC.ROUNDS.ARE.THE.FALSIFIER
+    + SYNCHRONIZATION.FACETS.ABSOLUTE.SIMULTANEITY.IS.R157.R169.STITCH.TWO.OBSERVERS.IS.BUDGET.AGREEMENT.BRANE.ABSENT
+    + THE.ADVANCE.RULE.IS.SOUND.ON.THE.LIMIT.AXIS.ONLY.AND.BLIND.ON.FOUR.NAMED.AXES.WHERE.JUDGMENT.LIVES
+    + THE.DARK.OBJECT.IS.THE.ZERO.BROKEN.BOND.CONFIGURATION.AND.THE.BLOCK.ARGUMENT.FOR.IT.CROSSES.TWO.RELATIONS
+    + THE.ENTROPY.CLOCK.EXTERNAL.READER.ESCAPES.R205.BUT.HITS.A.NOT.POSABLE.GROWTH.LAW.AND.A.MISSING.MAP
+    + THE.LOW.ELL.STEP.TEST.IS.SPECIFIABLE.AND.NOT.RUNNABLE.AND.SHAPES.SURVIVE.THE.MISSING.MAP.WHILE.COUNTS.DO.NOT
+    + THE.METRIC.BLOCKS.MAP.AT.IN.MODEL.SIZE.ONLY.THE.GREEN.BLOCK.IS.THE.ABSENCE.AND.THE.SIGNATURE.SUBSTITUTE.IS.REFUSED
+    + THE.OCTAVE.NAMING.IS.STATIC.ONLY.EVERY.ODD.INTERVAL.IS.A.UNIT.AND.THE.FIFTHS.CIRCLE.CLOSES.IN.MODEL
+    + THE.TRANSMIT.CHANNEL.IS.THE.ODD.SECTOR.EMISSION.B.IS.P.FREE.AND.SPORADIC.FAINT.TRANSMITTER.IS.DROPPED
+    + THE.TWO.CALIBRATIONS.CROSS.CHECK.IS.INCONSISTENT.BY.142X.SO.THE.NAIVE.FOLD.PER.HUBBLE.MAPPING.IS.DEAD
+    + THE.TWO.HALVES.COHERENCE.IS.A.FOLD.INVARIANT.SO.THE.FOLD.CONSERVES.BETWEEN.HALVES.MI.WHILE.ERASING.WITHIN.PAIR

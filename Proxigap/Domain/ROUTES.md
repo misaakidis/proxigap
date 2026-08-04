@@ -46478,3 +46478,167 @@ independent measurement of **R241's own shells-invariant/window-moves by-product
 invariant).
 
 ---
+
+## GATE-RESWEEP (the counting law and the rendering-map law, re-measured on the current ledger; R224's snapshot re-verified) — **the fresh snapshot is `293 applications / 0 passes` and `24 invocations / 0 maps`, R224's `263 / 12` reproduces EXACTLY on both numbers, and the round's product is TWO BOOKKEEPING FAILURES found and flagged rather than absorbed: (1) one claim added since R224 carried NO BIT-GAIN figure in its ledger row although its round entry gated it verbatim TWICE — the sweep was undercounting by one — and (2) the rendering-map count carried in round prose FROZE at 20 and has been re-cited unchanged for ten rounds while the sweep says 23, so it is STALE BY THREE.** Neither failure is an ungated claim: **every one of the 29 claims added since R224 scores BIT-GAIN 0 and mints no route.** The structural finding is that **R224's sweep is a SELF-REPORT sweep** — it counts rows that *declared* a figure, so a declaration lost in transit from round record to ledger row is invisible to it, and this round proves that failure mode is real at a rate of **1 in 29** (2026-08-04)
+
+### GATE-RESWEEP.0 The method, stated so future rounds can re-run it rather than inherit a number
+
+```text
+   THE SWEEP RUNS ON THE LEDGER, NOT ON ROUTES. This is the single most
+   important fact about the number and it was not previously written down.
+   Reproduced verbatim from experiments/r224_audit.py:
+
+     bg  = claims whose serialized JSON contains the token  BIT-GAIN
+     nz  = those whose figure matches  BIT-GAIN[ :]*(?!0)[1-9]   (a pass)
+     rm  = claims whose JSON contains  "rendering map"  (case-insensitive)
+     dec = those of rm also carrying  no rendering map|missing|declin|
+           absent|does not exist|blocked|unavailable
+
+   COUNTING LAW  = |bg| applications, |nz| passes
+   RENDERING MAP = |rm| invocations, |rm| - |dec| maps supplied
+
+   CONVENTION, now made explicit: a gate row is measured BEFORE IT ITSELF
+   LANDS. R224 reported 263/12 while the ledger at its own commit 660175d
+   holds 264/13 -- the difference is R224's own gate row, whose STATEMENT
+   contains the numbers 263 and 12 and which therefore cannot have been in
+   its own sweep. Excluding exactly that named row reproduces BOTH numbers.
+
+   Script experiments/gate_resweep.py, transcript ..._out.txt.
+```
+
+### GATE-RESWEEP.1 (c) R224's snapshot re-verified — it stands as recorded
+
+```text
+   LEDGER AT 660175d (R224's own commit), 660 claims
+     COUNTING LAW    264 applications, 0 passes
+     RENDERING MAP    13 invocations,  0 maps supplied
+   MINUS R224's own gate row
+     BOTH.GATES.ARE.ONE.HUNDRED.PERCENT.REFUSAL.SO.NEITHER.IS.CALIBRATED.
+     AND.THE.AUDIT.FINDS.NO.CONTRADICTION      (present in both sets)
+     COUNTING LAW    263      R224 REPORTED 263      MATCH
+     RENDERING MAP    12      R224 REPORTED  12      MATCH
+
+   VERDICT: R224's 263/0 and 12/0 STAND AS RECORDED, on both numbers, with
+   the exclusion identified by NAME rather than guessed. A first pass of
+   this check guessed the excluded row heuristically, picked the WRONG row
+   (R224's Ising row, which also carries the token), and got 263 by
+   coincidence while getting 13 instead of 12 for the invocations -- the
+   mismatch on the SECOND number is what exposed the wrong exclusion.
+   Recorded because a check that reproduces one number and not the other
+   has not reproduced anything.
+```
+
+### GATE-RESWEEP.2 (a)+(b) Every claim added since R224, gate-checked one at a time
+
+```text
+   29 claims added between 660175d and this commit. Each printed with its
+   BIT-GAIN figure in the transcript; the aggregate:
+
+     gated, BIT-GAIN 0.0000 .............. 29 of 29   (after the repair below)
+     nonzero BIT-GAIN (a pass) ...........  0
+     routes minted toward family B .......  0
+
+   NO REGEX ARTEFACTS THIS TIME: R224's first pass was fooled by
+   "BIT-GAIN. (5)" -- a sentence end followed by an item number -- and the
+   nonzero list here came back EMPTY on the first run, so there was nothing
+   to check away. The artefact risk is real and the check was still run.
+
+   ROUTES-SIDE CROSS-CHECK: all 20 round sections from R225 onward declare
+   a BIT-GAIN, 0 of them declare a nonzero one. Round record and ledger
+   agree on the verdict; they did NOT agree on the bookkeeping.
+```
+
+### GATE-RESWEEP.3 ⚠ FAILURE ONE — a gate declaration lost in transit from round record to ledger row
+
+```text
+   THE ROW
+     THE.DARK.OBJECT.IS.THE.ZERO.BROKEN.BOND.CONFIGURATION.AND.THE.BLOCK.
+     ARGUMENT.FOR.IT.CROSSES.TWO.RELATIONS            (R225, reasoner #8)
+
+   WHAT WAS WRONG: the ledger row carried NO BIT-GAIN token at all. R224's
+   sweep therefore could not see it, and the true count before repair was
+   292, not 293.
+
+   WHAT WAS NOT WRONG: the ROUND gated it, twice, verbatim. R225's ROUTES
+   entry says, in its header --
+
+     "every astrophysical noun is analogy-side and the rendering map is
+      MISSING -- this is the thirteenth such invocation and R224's count
+      increments here. Counting law; BIT-GAIN 0."
+
+   -- and its adjudication block carries, against item (c), the line
+
+     "BIT-GAIN      0.0000"
+
+   SO THIS IS A BOOKKEEPING LEAK, NOT AN UNGATED CLAIM. The figure lives in
+   the ledger's `fence` field on every compliant row; R225's `fence` held
+   only the stub "carried in `under` because this server does not persist
+   edge fences", and the declaration never made the crossing.
+
+   REPAIRED HERE, VISIBLY: the fence was APPENDED to (not rewritten) with
+   the gate declaration and the R225 quotations that justify it, so the
+   sweep can see the row. The repair is recorded rather than silently
+   applied because the failure is the product.
+
+   THE GENERAL LESSON, which is bigger than the one row: R224's SWEEP IS A
+   SELF-REPORT SWEEP. It does not detect prize-adjacent phrasings; it
+   counts rows that DECLARED a figure. Its number is therefore a LOWER
+   BOUND on gate applications and says nothing about gate applications that
+   were never declared. Rate of loss measured here: 1 in 29.
+```
+
+### GATE-RESWEEP.4 ⚠ FAILURE TWO — the rendering-map tally froze and has been re-cited stale for ten rounds
+
+```text
+   THE TALLY AS CARRIED IN THE ROUND ENTRIES
+     R225   12 -> 13      (correct: R224's 12, incremented for R225's own)
+     R227   14
+     R228   16
+     R229   19
+     R232   20
+     R233   20            <-- re-cited, not re-derived
+     R240   20            <-- re-cited, not re-derived
+
+   THE SWEEP, ON R224's OWN CONVENTION (excluding R224's gate row)
+     at R224 ......... 12
+     now ............. 23        13 + 11 new = 24 total; 24 - 1 = 23
+
+   STALE BY THREE. This is NOT two different quantities: both count LEDGER
+   ROWS INVOKING A RENDERING MAP. The tally was hand-incremented per round,
+   stopped being incremented after R230, and was then quoted forward as
+   though it were current. Rounds R231, R234-R239, R241, R242 and R241-PS
+   added rendering-map rows that the tally never absorbed.
+
+   MY OWN ROUNDS ARE IMPLICATED: R232, R233 and R240 all cite "20/0" and
+   all three were mine. The number was inherited rather than measured, which
+   is precisely the failure the consult-backwards-first rule exists to
+   prevent, committed against a COUNT instead of against a SENTENCE.
+
+   STANDING RULE ADDED: gate counts are DERIVED, never carried. A round that
+   wants a gate number runs experiments/gate_resweep.py or cites a dated
+   snapshot AS a snapshot. No hand increments.
+```
+
+### GATE-RESWEEP.5 (d) The fresh snapshot, to be cited in place of R224's
+
+```text
+   LEDGER NOW, 689 claims, measured BEFORE this round's own row lands
+   (R224's convention, now explicit):
+
+     COUNTING LAW    293 applications,  0 passes
+     RENDERING MAP    24 invocations,   0 maps supplied
+
+   AFTER this round's row lands the figures become 294 and 25; a round
+   citing them mid-flight should say which side of its own row it is on.
+
+   WHAT DID NOT CHANGE: R224's structural verdict. Both gates remain 100%
+   refusal at a population 30 claims larger. R224's recommendation -- that
+   the corpus owes a WORKED HYPOTHETICAL stating what a nonzero BIT-GAIN row
+   would CONTAIN, or the law is unfalsifiable in its own terms -- is STILL
+   NOT ACTIONED, and 30 further zeros do not answer it. A re-sweep confirms
+   a gate is closed; it cannot tell you the gate is calibrated.
+
+   COUNTING LAW, applied to this round: an audit of the gate supplies no
+   constraint, bound or computation on the fibre-vs-block gap. BIT-GAIN 0.
+   RENDERING MAP: not invoked -- this round places nothing.
+```
