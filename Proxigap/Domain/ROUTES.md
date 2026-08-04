@@ -47615,3 +47615,263 @@ invariant).
    DERIVED: two independent routes to a nonzero figure were identified and both
    are closed.  NO ROUTE MINTED.  RENDERING MAP: not invoked.
 ```
+
+## R247 (the norm ledger, adjudicated; builder commit 1c11cd1) — **the result is real, exact, and the first proven reformulation of the prize quantity the program has produced: `N(p)` counts how many of a FIXED finite list of nonzero cyclotomic integers are killed by the prime above `p`, so `N(p) = 0` NECESSARILY for every admissible `p` beyond the largest prime factor of that list. THE n=16 "CRASH" IS NOT CONDENSATION AND NOT A THRESHOLD — IT IS A FINITE LIST RUNNING OUT**, and at `(16,8)` the ledger's edge `P_max = 577` is EXACTLY the banked last-nonzero, reproduced here from an independent rebuild (408 sporadic orbits, 23 distinct norms, max 557,056, admissible factors `{17, 97, 113, 193, 353, 577}`). **But the prize typing is decisive and negative, and it is derived rather than inherited: the archimedean bound `log₂ P_max ≤ (n/2)·log₂(2t)` gives `2^10,479,828` at the prize cell `(2^20, 520192, 4096, 256)` against a prize prime of `2^256` — the cutoff mechanism is VACUOUS THERE BY ~10.5 MILLION BITS.** Three further closures, each sufficient alone: the derivation is **`q = 1`** and the prize is `q = 4096`, where the ledger of integers does not exist; **`log₂E` at the prize is ~60,906** while every measured cell has `log₂E` in `[0, 20]`; and enumerating the prize ledger needs `~2^1109482` orbits. **BIT-GAIN 0.0000, derived adversarially — the reformulation is an IDENTITY, and an identity restates its subject rather than bounding it.** The shell law reconciles exactly: **R226's `τ(δ)` is the `Norm = 0` case of the very same criterion** (verified 12870/12870 at (16,8), with both sides of the biconditional exercised — 70 true, 12800 false). And **n=128 is NOT the same regime**: its scan sits `~159` bits below its own ledger bound, so R246's three-in-ten zeros are **sparse-divisibility events, not exhaustion** (2026-08-04)
+
+*Adjudicates `experiments/norm_repetition_16.py` / `_out.txt`. Independent checking in `experiments/r247_norm_ledger_adjudication.py`, transcript `..._out.txt` — the (16,8) ledger is REBUILT from scratch with its own norm routine rather than accepted. **Counting law at absolute full strength; BIT-GAIN 0; A0 untouched.***
+
+### R247.0 THE COMMISSION'S OWN WORDING SLIP, LOGGED AS INSTRUCTED
+
+```text
+   The commission placed the banked cells p = 97, 241, 577, 1297 with
+   N = 128, 0, 32, 0 "at t=4".  THEY LIVE AT (16, t=8) in the banked JSON.
+   THE BUILDER CAUGHT IT AND HANDLED IT CORRECTLY -- by exercising BOTH
+   readings rather than picking one: all ten banked (16,8) rows reproduced
+   exactly, AND the same four primes re-run at t=4 against R246's own census
+   (8912, 3648, 1600, 480).  LOGGED AGAINST THE COMMISSION, NOT THE DATA.
+   The right response to an ambiguous brief is to run both branches, and
+   that is what happened.
+```
+
+### R247.1 THE LEDGER, REBUILT INDEPENDENTLY — and the cutoff is a THEOREM
+
+```text
+   ITEM a1  REBUILT AT (16,8) WITH AN INDEPENDENT NORM ROUTINE (negacyclic
+   [OK]     multiplication matrix, fraction-free Bareiss determinant), not
+   [EXACT]  accepted from the builder:
+              orbits 415 total; Norm = 0 (structural/block) 7, pair mass 70
+              Norm != 0 (sporadic) 408, pair mass 12,800
+              DISTINCT |Norm| values 23        (builder: 23)
+              max |Norm| 557,056               (builder: 557,056)
+              admissible prime factors {17, 97, 113, 193, 353, 577}
+              P_max(16,8) = 577                (builder: 577)
+            EVERY FIGURE REPRODUCES
+
+   ITEM a2  THE CUTOFF IS A THEOREM AND NOT A MEASUREMENT, which is the
+   [THM]    typing that matters because it is then n-free in FORM:
+              N(p) > 0 requires p_frak | delta for some sporadic orbit;
+              p_frak | delta implies p | Norm(delta);
+              the sporadic norms are a FIXED FINITE list of NONZERO integers;
+              therefore for admissible p above every prime factor of that
+              list, N(p) = 0 -- NECESSARILY, for every p, tested or not.
+            THE LOAD-BEARING HYPOTHESIS IS NONZERO-NESS, and it is verified:
+            min |Norm| over sporadic orbits = 512 > 0.  (The Norm = 0 orbits
+            are exactly the block-block pairs, which the census drops by
+            definition -- they collide at EVERY p.)
+
+   ITEM a3  AND THE CUTOFF LANDS ON THE BANKED SCAN EXACTLY.  (16,8)'s banked
+   [MEAS]   primes are 17, 97, 241, 577, 1297, 2897, 6449, 14321, 31601,
+            69697 with N = 688, 128, 0, 32, 0, 0, 0, 0, 0, 0.  P_max = 577 IS
+            THE LAST NONZERO and every banked prime above it is zero.  THE
+            BANKED "CRASH" AT n=16 IS THE LEDGER RUNNING OUT
+
+   ITEM a4  ⚠ A SCOPE CORRECTION TO THE COMMISSION'S EVIDENCE SENTENCE.  It
+   [CORR]   says the cutoff was "CONFIRMED BY CENSUS UP TO p = 1,000,033".
+            The actual coverage is narrower: three EXHAUSTIVE windows
+            ([1000,2000], [5000,7000], [20000,28000] = 15 + 25 + 98 = 138
+            admissible primes per cell, 276 over the two swept cells -- the
+            "276/276" figure), PLUS 26 individually chosen primes, of which
+            the two largest (100049 and 1000033) are the FIRST admissible
+            prime of their decade and not a census of it.  THE STRONGEST
+            EXHAUSTIVE EVIDENCE IS THE 98 ADMISSIBLE PRIMES OF [20000,28000],
+            all above P_max(16,4) = 15761 and all zero.  THE CONCLUSION IS
+            UNAFFECTED BECAUSE THE CUTOFF IS A THEOREM -- but a theorem
+            quoted as a census invites a later round to look for the census
+            and not find it
+```
+
+### R247.2 (a) "THRESHOLD = THE LEDGER'S EDGE" — the restatement, typed
+
+```text
+   WHAT WAS CALLED THE CRASH AT n=16 IS THE DETERMINISTIC EXHAUSTION OF A
+   COMPUTABLE FINITE LIST.  Not a phase transition, not a threshold in E, not
+   condensation: for p past P_max there is simply nothing left to divide.
+
+   AND THE ANNEALED IDENTITY'S DECAY IS THAT CUTOFF SEEN FROM THE OTHER SIDE.
+   The builder's window ratios (measured mean / E-mean) run 0.84 -> 0.64 ->
+   0.32 -> 0 as the windows climb past the ledger.  E KEEPS PREDICTING A
+   NONZERO COUNT BECAUSE E IS #delta/p AND KNOWS NOTHING ABOUT WHICH p
+   ACTUALLY DIVIDE ANYTHING.  The "gap between count and expectation" that
+   the corpus banked as condensation at n=16 is the gap between a density
+   heuristic and a finite list it has outrun.
+
+   THIS COMPLETES THE DEFLATION R246 BEGAN AND MUST BE SAID PLAINLY: at
+   n = 16 there is NO condensation phenomenon in R85's sense to explain.
+   R246 showed the "crash bracket" was not an observable; R247 shows the
+   underlying zeros at n=16 are arithmetic exhaustion.  THE SMALL-n EVIDENCE
+   FOR CONDENSATION IS NOW FULLY ACCOUNTED FOR BY A MECHANISM THAT IS NOT
+   CONDENSATION.
+```
+
+### R247.3 (b) THE PRIZE TYPING — the adversarial pricing, derived
+
+```text
+   THE BOUND THE COMMISSION ASKED FOR, AND IT IS CHEAP.  Every conjugate of
+   delta is a sum of at most 2t roots of unity, so |delta_j| <= 2t at each of
+   the phi(n) archimedean places:
+            |Norm(delta)| <= (2t)^phi(n)      log2 P_max <= (n/2) log2(2t)
+
+     cell               phi(n)     log2 bound    observed P_max    slack
+     (16,4)                  8           24.0            15,761   10.1 bits
+     (16,6)                  8           28.7           104,593   12.0 bits
+     (16,8)                  8           32.0               577   22.8 bits
+     (128,4)                64          192.0        uncomputed        -
+     PRIZE (2^20, 520192) 524288   10,479,828        uncomputed        -
+
+   THE BOUND IS LOOSE BY 10-23 BITS WHERE IT CAN BE CHECKED, which is stated
+   so nobody quotes it as tight.
+
+   SO AT THE PRIZE THE LEDGER'S EDGE IS BOUNDED BY 2^10,479,828 AGAINST A
+   PRIZE PRIME OF 2^256 -- THE PRIZE PRIME SITS ~10,479,572 BITS BELOW THE
+   LEDGER'S UPPER EDGE.  THE CUTOFF MECHANISM, WHICH IS THE ENTIRE CONTENT OF
+   THE n=16 EXPLANATION, CANNOT BE INVOKED AT THE PRIZE.  (It is an UPPER
+   bound, so it does not PROVE the prize sits inside the ledger; it proves the
+   cutoff is unavailable there.  A lower bound on P_max is NOT supplied by
+   this round and must not be assumed.)
+
+   THREE FURTHER CLOSURES, EACH SUFFICIENT ALONE:
+     (i)  q.  THE DERIVATION IS q = 1, where a collision is ONE equation and
+          the ledger is a list of INTEGERS.  The prize is q = 4096: a
+          collision is 4096 simultaneous equations, so the object is not
+          "p divides a norm" but "a prime ideal contains a codimension-4096
+          condition".  THE LEDGER AS BUILT DOES NOT EXIST AT q > 1 and its
+          replacement is constructed neither here nor there.
+     (ii) REGIME.  log2 E at the prize is 60,906 (log2[C(n,t)C(n-t,t)] =
+          1,109,482 minus q log2 p = 1,048,576).  EVERY MEASURED CELL IN THE
+          ENTIRE #139 RECORD HAS log2 E IN [0, 20].  The reformulation is
+          verified ~60,900 bits of E away from the prize's part of the space,
+          and the "crash" regime does not occur there at all.
+     (iii) COMPUTATION.  The prize orbit count is ~2^1109482/2n and the norms
+          have ~10^7 bits.  No computational handle follows.
+
+   THE VERDICT, AND THE SHARPEST WAY TO PUT IT.  THE REFORMULATION IS EXACT,
+   AND THE EXACTNESS IS PRECISELY WHY IT PASSES NO BITS: IT IS AN IDENTITY,
+   AND AN IDENTITY RESTATES ITS SUBJECT RATHER THAN BOUNDING IT.  The one
+   inequality it does produce -- N(p) = 0 beyond P_max -- is true, proven, and
+   vacuous at the prize by ten million bits.  A reformulation that relocates a
+   hard problem into an equally hard one (factoring exponentially many
+   exponentially large integers) supplies no constraint, no bound and no
+   computation on the fibre-vs-block gap.
+
+   BIT-GAIN 0.0000.  DERIVED, NOT INHERITED -- the strongest case for a
+   nonzero figure was stated at full strength first (first exact
+   reformulation; a genuine theorem; explains a banked phenomenon; accounts
+   for 100% of the n=16 variance) and then closed four independent ways.
+   NO ROUTE MINTED.
+```
+
+### R247.4 (c) DOES THE EXPLANATION TRANSFER TO n=128?
+
+```text
+   TRANSFERS, AS A DERIVED EXPECTATION AND NOT AN EXTRAPOLATION: THE
+   MECHANISM.  The delta list is fixed at every n, its norms are fixed
+   nonzero integers, the orbit group acts, so counts arrive in BLOCKS at
+   ledger primes and Var/mean = size-biased mean block size minus mean.  THE
+   DERIVATION USES NOTHING ABOUT n, so this is earned, not assumed.
+
+   DOES NOT TRANSFER: THE EXHAUSTION READING, AND THIS IS THE ROUND'S
+   CORRECTION TO THE NATURAL INFERENCE.  n=16's zeros are the list running
+   out; n=128's are not.
+     (16,4)  bound 2^24    observed P_max 2^13.9   scanned to 2^19.9  PASSES
+     (16,8)  bound 2^32    observed P_max 2^9.2    scanned to 2^16.1  PASSES
+     (128,4) bound 2^192   P_max UNKNOWN           scanned to 2^33.5  ~159
+             bits BELOW its own bound
+   AT n=128 THE SCAN IS DEEP INSIDE THE LEDGER AND NOTHING IS EXHAUSTED.
+   R246's three-in-ten zeros there are SPARSE-DIVISIBILITY events -- this p
+   happens to divide none of the norms -- NOT ledger exhaustion.  READING
+   n=16's EXPLANATION ONTO n=128 WOULD BE THE UNEARNED STEP.
+
+   DOES NOT TRANSFER: ANY NUMBER.  P_max(128,4), the block sizes and the
+   distinct-norm count are all uncomputed, and R246's measured 15x-35x excess
+   is predicted by nothing derived here.
+
+   WHAT THIS LEAVES IS A FALSIFIABLE PREDICTION, registered as such: at n=128
+   the variance excess should equal the size-biased mean block size minus the
+   mean, exactly, as it did at n=16 (0 mismatches at 276/276 window primes).
+   THAT IS TESTABLE ONLY WITH THE n=128 LEDGER, and .6 costs it.
+```
+
+### R247.5 (d) THE SHELL LAW AND THE LEDGER — one criterion, two cases
+
+```text
+   R226 banks: accidental zeros = sum over e in tau(delta) of |shell(e) minus
+   window|, with tau(delta) = {e | n, e > 1 : Phi_e divides delta-hat over Z}.
+
+   THE UNIFICATION.  Row r of the syndrome is delta-hat(z^r), and z^r is a
+   primitive e-th root of unity with e = n/gcd(r,n).  So for each e | n:
+     ROW r DEAD FOR EVERY p     <=> Phi_e | delta-hat over Z
+                                <=> the image of delta-hat in Z[zeta_e] IS ZERO
+     ROW r DEAD FOR THIS p ONLY <=> that image is NONZERO and the prime above
+                                    p divides it
+   THERE IS ONE LEDGER PER e | n, AND R226's tau(delta) IS EXACTLY THE SET OF
+   e WHERE THAT LEDGER'S ENTRY IS ZERO.  STRUCTURAL SHELL ZEROS ARE THE
+   Norm = 0 CASE; ACCIDENTAL mod-p ZEROS ARE THE Norm != 0, p | Norm CASE.
+   THEY COMPOSE AND DO NOT OVERLAP -- for a given (delta, e) exactly one
+   applies -- SO THE ANSWER TO "compose or overlap" IS: COMPOSE, AND THEY ARE
+   TWO CASES OF ONE CRITERION RATHER THAN TWO MECHANISMS.
+
+   VERIFIED AT (16,8) OVER ALL 12,870 ORDERED PAIRS: "image in Z[zeta_16] is
+   zero" and "Bareiss Norm is zero" agree 12,870 / 12,870, with BOTH SIDES OF
+   THE BICONDITIONAL EXERCISED -- 70 pairs TRUE (exactly the block-block
+   pairs) and 12,800 FALSE.  AND BOTH REGIMES ARE POPULATED, so the
+   composition is exercised rather than asserted:
+       tau = (empty)      7,970 pairs    no structural zeros
+       tau = {2}          3,090 pairs    structural
+       tau = {2,4}        1,356 pairs    structural
+       tau = {2,4,8}        384 pairs    structural
+       tau = {2,4,8,16}      70 pairs    structural  (= the block pairs)
+       at least one structural shell zero: 4,900 of 12,870
+
+   AN UNREGISTERED BY-PRODUCT WORTH ONE LINE: EVERY OBSERVED tau IS A NESTED
+   BALL {2, 4, ..., 2^k} AND NEVER A GAPPED SET.  That is R180 ITEM 1b's
+   banked correction seen from the other side -- "ker(fold^k) = mu_{2^k} IS A
+   BALL, a UNION of shells ... THE KERNELS ARE NESTED BALLS AND THE SHELLS
+   ARE THE DIFFERENCES OF CONSECUTIVE KERNELS".  If Phi_e | delta-hat for
+   e = 2^j then delta-hat vanishes on all of mu_{2^j}, hence on every
+   mu_{2^i} with i <= j.  MEASURED HERE AND EXPLAINED BY A BANKED ROW; no new
+   object is minted.
+
+   ⚠ AND THE FIRST VERSION OF THAT CHECK WAS VACUOUS, RECORDED RATHER THAN
+   SILENTLY WIDENED: it sampled 400 pairs, ALL of which had tau = (), so it
+   exercised only the FALSE branch and "verified" a biconditional it had
+   never tested on one side.  A check that can only ever see one branch has
+   verified nothing, and it reported success.
+
+   R226'S COUNT IS UNAFFECTED BY ANYTHING HERE.  The shell law is a statement
+   about the p-independent branch; the ledger is a statement about the other.
+   Neither corrects the other and they must not be merged into one number.
+```
+
+### R247.6 (e) FOLLOW-UPS, WITH COSTS
+
+```text
+   FU-1  THE n=32 LEDGER.  phi(32) = 16, so norms are degree-16 determinants;
+   [REG] at t = 4 the orbit count is C(32,4)*C(28,4)/64 ~ 5.7e5 -- comparable
+         to (16,6)'s 5.3e4 by a factor ~10, with each norm ~2x the work.
+         ESTIMATE: MINUTES, not hours.  It would give a THIRD point on
+         P_max(n) at fixed t and is the cheapest real information available.
+
+   FU-2  THE P_max GROWTH CURVE IN n AT FIXED t -- the question worth asking,
+   [REG] and note WHY: the archimedean bound gives log2 P_max <= (n/2)log2(2t),
+         which is EXPONENTIAL in v.  If the observed P_max tracks that bound
+         the ledger is astronomically deep at every interesting n and the
+         cutoff is permanently a small-n curiosity; if it falls far short,
+         the cutoff might bite somewhere reachable.  THE MEASURED SLACKS
+         (10.1, 12.0, 22.8 bits at n=16) ARE THE ONLY DATA AND THREE POINTS AT
+         ONE n CANNOT SETTLE A GROWTH LAW.  n = 32 at t = 4, 6, 8 would give
+         a second n.  COST: FU-1's, times three.
+
+   FU-3  THE n=128 VARIANCE PREDICTION (.4) IS NOT AFFORDABLE BY THIS ROUTE.
+   [REG] C(128,4)*C(124,4)/256 ~ 3.9e11 orbits, each needing a degree-64
+         determinant.  NOT MINUTES AND NOT HOURS.  A partial version -- sample
+         orbits, estimate the block-size distribution -- would NOT test the
+         identity, which is a statement about the full population.  REGISTERED
+         AS BLOCKED, not as expensive.
+
+   FU-4  THE q > 1 LEDGER IS THE ONE THAT WOULD MATTER AND IS UNCONSTRUCTED.
+   [OPEN] At q > 1 the condition is a prime ideal containing q simultaneous
+         conditions; what plays the role of "the norm" is not defined here.
+         REGISTERED AS OPEN WITH NO COST ESTIMATE, because this round did not
+         determine whether the object exists in usable form.  IT IS THE ONLY
+         ITEM ON THIS LIST WHOSE SUCCESS COULD CHANGE THE PRIZE TYPING.
+```
