@@ -44521,3 +44521,132 @@ identical at two cells), and the Weil receive port banks only in R180's landing-
 transfer — an emission quantity that is real and a receive port that carries no information.
 
 ---
+
+## R230 (vacuum fits; the entropy clock) — **the dark-sector "fit" triages cleanly into SHAPE-CONSISTENT / HALF-SEATED / REFUSED with R132's not-posable verdict as the spine, and the entropy clock is adjudicated by reader type: R205's `I(meter;k)=0` binds the INTERNAL fold-invariant RATIO meter, NOT an external analyst holding an absolute — but that external reading is blocked at TWO other points, a NOT-POSABLE growth law (R132's wall) and a MISSING MAP (a debt), so the clock cannot be read for a reason that is a wall plus a debt, not R205's theorem.** The ledger growth law IS derived (R157: `LEDGER(k) = log₂C(n,t) − ACCESSIBLE(k)`, increments measured near-CONSTANT — neither of the brief's hypotheses) but is **not evaluable at the universe instance** (needs the unpinned `(n,t)`); condition (i) of the chain is R228's **CALIBRATION** (the terminal `2^408` bits was set from `S_dS`), so even the zero-point is calibrated; the `k ≈ 346` illustration is fenced out and shown to be a **346-fold artifact of the growth-law assumption** (2026-08-04)
+
+*Adjudicates `notes/vacuum_fits_entropy_clock.md` ("For R230" is the spec). Script
+`experiments/r230_vacuum_entropy_clock.py`, transcript `experiments/r230_vacuum_entropy_clock_out.txt`.
+Consult-backwards on R132 (the not-posable spine), R205 (the wall's exact scope), R157 (the conservation
+identity = the growth law), R162 (dark matter half-defined), R225 (the enrichment check), R164/R208 (w =
+−1, no-FOR-side), R228 (condition (i)). **Two-row form throughout; the rendering-map law on every
+observational contact; constants law on every number; the illustration is fenced OUT of the ledger
+exactly as R205's 9.6 Gyr was. Counting law; BIT-GAIN 0.***
+
+### R230.0 The adjudication
+
+```text
+   ITEM a   THE DARK-SECTOR TRIAGE -- THREE HONEST CATEGORIES, EACH ROW A CITE, R132 THE SPINE.
+   [SUM]    VACUUM ENERGY: REFUSED, and the refusal is R132's REPEATED VERBATIM RATHER THAN SOFTENED --
+   [MAND]   the in-model vacuum is the TRIPLE (E, Omega, gap) = (0, C(n/2,t/2), n/2) with T = 0 and
+            F = E - TS = 0, and "THE FORMULA HALF IS NOT POSABLE AT THE COSMOLOGICAL INSTANCE" because
+            F(v) determines p* and NOTHING else, admissibility asks only n | 3*2^408, so ABOUT 2^407
+            FREE (n,t) PAIRS with no principle selecting one.  There is NO vacuum-energy number; the
+            cosmological-constant VALUE (the 10^120 problem) is refused at the constants law; R120's
+            type-level ceiling is not raised.  DARK ENERGY: SHAPE-CONSISTENT, EARNS NOTHING -- w = -1
+            zero drift (R164) is consistent with data centred on w ~ -1, but R208's no-FOR-side lesson
+            governs, so "consistent with everyone's null" scores zero.  EXPANSION RATE: value REFUSED
+            (tau_step in seconds mapping-blocked, R205a), shape CONSISTENT (H = ln 2 per step, constant)
+   ITEM a2  DARK MATTER: HALF-SEATED, AND THE R225-ENRICHMENT CHECK LEAVES THE STATUS UNCHANGED.  R162
+   [CONF]   banks "THE INVISIBLE HALF IS BANKED AND THE GRAVITATING HALF IS PRECISELY THE ABSENT ONE" --
+   [MAND]   weight with zero band syndrome is mass-without-light, but "gravitates" has no in-model
+            referent (R147 withdrew the gravity noun).  R225's B = 0 dark class is on the ODD SECTOR;
+            R162's band-darkness is on the PROBE rows 1..q -- R225 c9's "DIFFERENT ROW SETS".  SO R225
+            ADDS A THIRD DARK NOTION (darkness = losslessness) TO THE INVISIBLE SIDE AND LEAVES THE
+            GRAVITATING HALF EXACTLY AS ABSENT.  Half-seated stands; the enrichment is to the invisible
+            side's taxonomy, not to the missing gravitating half
+   ITEM a3  VERDICT SHAPE: "FITS THE DATA" DECOMPOSES INTO SHAPE-CONSISTENT (w = -1, constancy),
+   [MAND]   HALF-SEATED (dark matter's invisible half), AND REFUSED (every number: vacuum energy
+            density, H_0, Omega beyond the knife-edge tautology).  NOTHING IS FIT IN THE NUMERIC SENSE,
+            and the model's own laws are what forbid pretending otherwise
+   ITEM b   THE LEDGER GROWTH LAW IS DERIVED FROM R157's CONSERVATION IDENTITY, AND ITS SHAPE IS NEITHER
+   [MEAS]   OF THE BRIEF'S TWO HYPOTHESES.  R157 verbatim: ACCESSIBLE(k) := log2(#level-k objects),
+   [EXACT]  LEDGER(k) := log2 C(n,t) - ACCESSIBLE(k), SUM CONSTANT at log2 C(n,t) at every depth.
+            RE-MEASURED at (8,4),(16,4),(16,8),(12,6): sum constant TRUE at all, and the ledger
+            increments per fold are ROUGHLY CONSTANT -- [2.774, 2.926, 2.807, 2.322] at (16,4),
+            [3.539, 3.703, 3.239, 3.170] at (16,8) -- i.e. the growth is APPROXIMATELY LINEAR IN k, NOT
+            exponential.  R157 already identified these increments AS the per-step backward branching
+            (the B-bit erasure).  SO THE BANKED GROWTH LAW IS THE EXACT ACCESSIBLE/LEDGER SPLIT, and it
+            is NEITHER exponential-toward-2^408 NOR linear-as-a-free-choice; the brief's two hypotheses
+            are both wrong about the banked shape
+   ITEM b2  AND THE GROWTH LAW IS NOT POSABLE AT THE UNIVERSE INSTANCE -- CONDITION (ii) INHERITS R132's
+   [CORR]   WALL.  LEDGER(k) needs #level-k objects, which needs (n,t); R132 showed (n,t) is not pinned
+   [MEAS]   at the cosmological instance (~2^407 free pairs).  So the law is POSABLE IN FORM (R157's
+            identity) but NOT EVALUABLE.  MEASURED sensitivity: at fixed n = 2^408 the TERMINAL ledger
+            log2 C(n,t) ~ n*H2(t/n) swings from 10^122.82 (t = n/2) to 10^122.73 (n/4) to 10^121.73
+            (n/100) -- there is no single "S_total" to divide S_obs by.  THE SAME WALL THAT REFUSES THE
+            VACUUM FORMULA REFUSES THE ENTROPY CLOCK'S GROWTH LAW, FOR THE SAME REASON
+   ITEM c   THE READER-TYPE ADJUDICATION -- THE ROUND'S CENTRE, AND R205's WALL DOES NOT REACH THE
+   [THM]    EXTERNAL READER.  R205's theorem is I(meter; k) = 0 EXACTLY because the banked meter is
+   [MAND]   FOLD-INVARIANT ("a fold-invariant fraction is exactly what a meter reads"), and R205 b4
+            scopes it precisely: every in-model READABLE quantity is a RATIO, every DEPTH-SENSITIVE one
+            is an ABSOLUTE, and converting between them needs the NORMALISER n = the TOTAL that R126
+            banks blind.  AN EXTERNAL ANALYST HOLDING OBSERVED ENTROPY HOLDS AN ABSOLUTE -- supplied
+            from OUTSIDE, exactly the quantity the internal meter lacks -- so I(meter;k)=0 DOES NOT
+            APPLY TO THEM.  THE THEOREM BINDS THE INTERNAL RATIO METER ONLY
+   ITEM c2  BUT THE EXTERNAL READING IS STILL BLOCKED, AT TWO POINTS, AND NEITHER IS R205's WALL.  (ii)
+   [MAND]   the growth law LEDGER(k) is NOT POSABLE at the universe instance (item b2, R132's wall) --
+            a STRUCTURAL block; (iii) the map identifying observed entropy with LEDGER(k) DOES NOT EXIST
+            -- the same tree/Haar-to-observable rendering map R165/R166/R228 found missing -- a MAP-DEBT,
+            payable in principle.  SO THE ANSWER TO THE BRIEF'S CENTRAL QUESTION: THE EXTERNAL-ANALYST
+            READING IS NOT THEOREM-WALLED THE WAY THE INTERNAL METER IS; IT IS BLOCKED BY A NOT-POSABLE
+            GROWTH LAW (A WALL OF R132's KIND) AND A MISSING MAP (A DEBT).  R205's own ROW-TWO two-kinds
+            distinction (a missing map versus a theorem) is exactly what makes this typing available,
+            and the entropy clock lands on the OTHER two blocks, not on R205's theorem
+   ITEM d   THE THREE-STAMP CHAIN REGISTERED, EACH LINK STAMPED, AND CONDITION (i) IS R228's CALIBRATION.
+   [MAND]   (i) holographic calibration -> R228 ruled CALIBRATION: LEDGER_max = log2 C(n,t) ~ n = 2^408
+            bits ~ 10^122.82 at t ~ n/2, THE SAME NUMBER R228 SHOWED WAS SET FROM S_dS, so the clock's
+            ZERO-POINT IS CALIBRATED, NOT PREDICTED (and note the terminal ledger log2 C(n,t) equals the
+            capacity n only at t ~ n/2, itself unpinned).  (ii) growth law -> NOT POSABLE (item b2).
+            (iii) map -> MISSING (item c2).  THEN k would solve from S_obs = LEDGER(k), BUT (ii) AND
+            (iii) BOTH FAIL AND (i) IS A CALIBRATION, so the chain does not close
+   ITEM d2  THE ILLUSTRATION FENCED OUT OF THE LEDGER, AND SHOWN TO BE AN ARTIFACT OF ITS OWN ASSUMPTION.
+   [MAND]   The brief's "k ~ 346 if exponential" assumes an EXPONENTIAL growth law; the banked law's
+   [MEAS]   increments are near-CONSTANT (item b), under which S_obs/S_total ~ 10^-18.6 reads
+            k ~ v*10^-18.6 ~ 0.  SO THE TWO BRANCHES GIVE k ~ 346 (wrong law) OR k ~ 0 (banked shape) --
+            A 346-FOLD DISAGREEMENT DRIVEN ENTIRELY BY THE GROWTH-LAW ASSUMPTION, which is exactly why
+            NO NUMBER MAY BE BANKED.  The input S_obs ~ 10^104 is own-knowledge-flagged and
+            map-unlicensed.  NOTHING NUMERIC SURVIVES INTO ANY BANKED ROW
+   ITEM e   CURRENT ENTROPY PER SE IS CIRCULAR WITHOUT THE CLOCK, AND THE ROUND SAYS SO.  In-model,
+   [MAND]   entropy-at-depth-k IS the ledger (R157/R142's identity chain); "current" needs k, and k
+            needs the clock, which does not close.  So "the universe's current entropy" is not a
+            quantity the model supplies -- it is LEDGER(k) for an unreadable k
+   FENCE   VERBATIM.  TWO-ROW FORM ON THE WHOLE ROUND.  ROW ONE, IN-MODEL AND THEOREM-GRADE: the vacuum
+   [MAND]  triple (0, C(n/2,t/2), n/2); ACCESSIBLE + LEDGER = log2 C(n,t) conserved with near-constant
+           increments; LEDGER_max = log2 C(n,t) ~ n at t ~ n/2.  ROW TWO, MAPPING-MISSING: every
+           cosmological identification.  THE TWO ROWS ARE NEVER CITED TOGETHER.  R132's NOT-POSABLE
+           VERDICT IS THE SPINE AND IS REPEATED, NOT SOFTENED -- it refuses both the vacuum formula and
+           the entropy clock's growth law at the cosmological instance, for the same reason.  R205's
+           THEOREM BINDS THE INTERNAL RATIO METER ONLY; the external-analyst reading is blocked at a
+           not-posable growth law (a wall) and a missing map (a debt), and MAY NOT BE DESCRIBED AS
+           R205-WALLED.  CONDITION (i) IS R228's CALIBRATION and the terminal 2^408 bits MAY NEVER BE
+           QUOTED AS A PREDICTED TERMINAL ENTROPY.  NO DEPTH NUMBER AND NO ENTROPY NUMBER MAY BE BANKED;
+           the k ~ 346 illustration is an ILLUSTRATION OF A BLOCKED SHAPE and is fenced out exactly as
+           R205's 9.6 Gyr was.  DARK MATTER STAYS HALF-SEATED; R225 enriches the invisible side only.
+           w = -1 EARNS NOTHING (no-FOR-side).  The map identifying observed entropy with the ledger is
+           a rendering-map invocation with NO MAP supplied -- R224's blocked count increments.
+           Dictionary throughout; A0 untouched; the interaction layer remains UNOPENED.  THE COUNTING
+           LAW: a triage, a derived-then-not-posable growth law, and a reader-type ruling supply no
+           constraint, bound or computation on harith -- every phrasing is a LENS on family B (the
+           263/0 counting-law snapshot is R224's and is un-re-swept here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The dark-sector "fit" question dissolves into three honest
+categories with **R132's not-posable verdict as the spine** — vacuum energy **refused** (the triple
+`(0, C(n/2,t/2), n/2)` with `F ≡ 0`, and the formula *"not posable at the cosmological instance"* because
+`(n,t)` is unpinned over ~`2^407` pairs), dark energy **shape-consistent but earning nothing** (`w = −1`
+has no informative FOR side), dark matter **half-seated** (R225 enriches the invisible side's taxonomy
+with the B = 0 lossless class but leaves the gravitating half exactly as absent) — so **nothing is fit in
+the numeric sense.** The entropy clock's centre is a **reader-type adjudication**: R205's `I(meter;k)=0`
+is a theorem about the **internal fold-invariant ratio meter**, and an external analyst holding an
+**absolute** (observed entropy) escapes it — but that reading is then blocked at two *other* points, the
+growth law being **not posable** at the universe instance (R132's wall again, since `LEDGER(k)` needs the
+unpinned `(n,t)`) and the map identifying observed entropy with the ledger being **missing** (a debt), so
+the clock cannot be read for a reason that is a **wall plus a debt, not R205's theorem**. The growth law
+itself **is** derived (R157's `ACCESSIBLE + LEDGER = log₂C(n,t)`, increments measured **near-constant**,
+so neither of the brief's exponential/linear hypotheses), its terminal value `log₂C(n,t) ≈ n = 2^408` is
+**R228's calibration** (a zero-point set from `S_dS`, not predicted), and the `k ≈ 346` illustration is
+fenced out and exposed as a **346-fold artifact of the growth-law assumption** — no depth number, no
+entropy number, survives into any banked row.
+
+---

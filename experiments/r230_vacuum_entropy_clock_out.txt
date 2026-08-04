@@ -1,0 +1,178 @@
+
+==============================================================================
+1. THE DARK-SECTOR TRIAGE -- THREE HONEST CATEGORIES, R132 THE SPINE
+==============================================================================
+VACUUM ENERGY -- REFUSED, and the refusal is R132's, repeated verbatim
+rather than softened:
+  the in-model vacuum is the TRIPLE (E, Omega, gap) = (0, C(n/2,t/2),
+  n/2) with T = 0 and F = E - TS = 0.  'THE FORMULA HALF IS NOT POSABLE
+  AT THE COSMOLOGICAL INSTANCE': F(v) determines p* and NOTHING else,
+  admissibility asks only n | 3*2^408, so n ranges over 408 2-powers
+  and t over every even value with 2t <= n -- ABOUT 2^407 FREE (n,t)
+  PAIRS, with no principle selecting one.  There is NO vacuum-energy
+  NUMBER, and the cosmological-constant VALUE (the 10^120 problem) is
+  refused at the constants law.  R120's type-level ceiling is not
+  raised.
+
+DARK ENERGY -- SHAPE-CONSISTENT, EARNS NOTHING.  w = -1 exactly with
+zero drift (R164's registered falsifiable) is consistent with data
+centred on w ~ -1, but R208's no-FOR-side lesson governs: a negative
+prediction ('no new dynamics') has no informative confirmation, so
+'consistent with everyone's null' scores zero.
+
+DARK MATTER -- HALF-SEATED, and R225 does NOT change the status.  R162:
+  'THE INVISIBLE HALF IS BANKED AND THE GRAVITATING HALF IS PRECISELY
+   THE ABSENT ONE' -- weight with zero band syndrome is mass-without-
+  light, but 'gravitates' has no in-model referent (R147 withdrew the
+  gravity noun).  R225-ENRICHMENT CHECK: R225's B=0 dark class is on
+  the ODD sector; R162's band-darkness is on the PROBE rows 1..q --
+  R225 c9's 'DIFFERENT ROW SETS'.  So R225 adds a THIRD dark notion
+  (darkness = losslessness) to the INVISIBLE side and leaves the
+  GRAVITATING half exactly as absent.  HALF-SEATED STANDS.
+
+EXPANSION RATE -- REFUSED (value), SHAPE-CONSISTENT (constancy).
+  H = ln 2 per step, zero drift; tau_step in seconds is MAPPING-BLOCKED
+  (R205a: 'tau_step = ln2/H_0' is a claim that can be wrong, hence a
+  rendering, hence blocked).  No km/s/Mpc number.
+
+VERDICT SHAPE: 'fits the data' decomposes into SHAPE-CONSISTENT
+(w=-1, constancy), HALF-SEATED (dark matter's invisible half), and
+REFUSED (every number).  Nothing is FIT in the numeric sense.
+
+==============================================================================
+2. THE LEDGER GROWTH LAW, DERIVED FROM R157's CONSERVATION IDENTITY
+==============================================================================
+R157, verbatim: ACCESSIBLE(k) := log2(number of distinct level-k
+objects), LEDGER(k) := log2 C(n,t) - ACCESSIBLE(k), and 'THE SUM IS
+CONSTANT AT log2 C(n,t) AT EVERY DEPTH', accessible monotone DOWN,
+ledger monotone UP.  RE-MEASURED here at four cells (level counts by
+iterating the antipodal fold on the t-subset):
+
+  (n= 8,t=4): level counts [70, 19, 5, 1]
+     ACCESSIBLE [6.129, 4.248, 2.322, 0.0]
+     LEDGER     [-0.0, 1.881, 3.807, 6.129]  (sum const = True)
+     ledger increments per fold: [1.881, 1.926, 2.322]
+  (n=16,t=4): level counts [1820, 266, 35, 5, 1]
+     ACCESSIBLE [10.83, 8.055, 5.129, 2.322, 0.0]
+     LEDGER     [0.0, 2.774, 5.7, 8.508, 10.83]  (sum const = True)
+     ledger increments per fold: [2.774, 2.926, 2.807, 2.322]
+  (n=16,t=8): level counts [12870, 1107, 85, 9, 1]
+     ACCESSIBLE [13.652, 10.112, 6.409, 3.17, 0.0]
+     LEDGER     [0.0, 3.539, 7.242, 10.482, 13.652]  (sum const = True)
+     ledger increments per fold: [3.539, 3.703, 3.239, 3.17]
+  (n=12,t=6): level counts [924, 141, 19, 5]
+     ACCESSIBLE [9.852, 7.14, 4.248, 2.322]
+     LEDGER     [-0.0, 2.712, 5.604, 7.53]  (sum const = True)
+     ledger increments per fold: [2.712, 2.892, 1.926]
+
+  THE INCREMENTS ARE ROUGHLY CONSTANT PER FOLD -- the growth is
+  APPROXIMATELY LINEAR IN k, NOT exponential.  R157 already identified
+  these increments AS the per-step backward branching (the B-bit
+  erasure).  SO THE BANKED GROWTH LAW IS NEITHER OF THE BRIEF'S TWO
+  HYPOTHESES (exponential-toward-2^408, or linear-from-zero as a free
+  choice): it is the EXACT accessible/ledger split, whose SHAPE is set
+  by the level-count sequence and is measured near-linear.
+
+==============================================================================
+3. LEDGER_max = log2 C(n,t) ~ n AT t ~ n/2 -- CONDITION (i) IS R228's
+==============================================================================
+The terminal ledger is LEDGER(v) = log2 C(n,t) (ACCESSIBLE(v) = 0).
+At t ~ n/2 the binomial is maximal and log2 C(n, n/2) ~ n bits:
+
+  v=20: n=2^20, log2 C(n, n/2) = 1048565.6743  vs n = 1048576  (deficit 10.33 bits)
+  v=408: log2 C(2^408, 2^407) ~ 2^408 - 0.5*log2(pi*2^408/2)
+        ~ 2^408 bits to every significant figure = 10^122.82 bits
+
+  SO LEDGER_max ~ n = 2^408 bits ~ 10^122.82 -- THE SAME NUMBER R228
+  RULED A CALIBRATION.  Condition (i) of the entropy clock ('2^408
+  bits as the terminal entropy') is therefore NOT an independent
+  anchor: it is R228's calibration row (the terminal value was SET
+  FROM S_dS, two banked steps upstream).  THE CLOCK'S ZERO-POINT IS
+  CALIBRATED, NOT PREDICTED.
+
+==============================================================================
+4. THE GROWTH LAW IS NOT POSABLE AT THE UNIVERSE INSTANCE (R132 WALL)
+==============================================================================
+LEDGER(k) needs ACCESSIBLE(k) = log2(#level-k objects), which needs
+(n,t).  R132: at the cosmological instance (n,t) is NOT PINNED --
+~2^407 free pairs, no principle selecting one.  So #level-k objects
+HAS NO VALUE at the universe crystal, and the growth law is POSABLE IN
+FORM (R157's identity) but NOT EVALUABLE.  CONDITION (ii) INHERITS
+R132's NOT-POSABLE WALL -- the same wall that refuses the vacuum
+formula refuses the entropy clock's growth law, for the same reason.
+
+  Illustration of the sensitivity: even the TERMINAL ledger log2 C(n,t)
+  swings enormously with the unpinned t, at a FIXED n = 2^408:
+     t = n/2 (max)   : log2 C(n,t) ~ n*H2(0.5) = 1.0000 * 2^408 = 10^122.82
+     t = n/4         : log2 C(n,t) ~ n*H2(0.25) = 0.8113 * 2^408 = 10^122.73
+     t = n/10        : log2 C(n,t) ~ n*H2(0.1) = 0.4690 * 2^408 = 10^122.49
+     t = n/100       : log2 C(n,t) ~ n*H2(0.01) = 0.0808 * 2^408 = 10^121.73
+  -> the terminal entropy itself ranges over orders of magnitude with
+     the free t; there is no single 'S_total' to divide S_obs by.
+
+==============================================================================
+5. THE READER-TYPE ADJUDICATION -- THE ROUND'S CENTRE
+==============================================================================
+R205's theorem: I(meter; k) = 0 EXACTLY, because the banked meter is
+FOLD-INVARIANT ('a fold-invariant fraction is exactly what a meter
+reads').  ITS SCOPE, stated precisely by R205 b4: every in-model
+readable quantity is a RATIO; every depth-sensitive quantity is an
+ABSOLUTE; converting a ratio to an absolute needs the NORMALISER n =
+the TOTAL, which R126 banks blind.
+
+THE READER-TYPE TABLE:
+  reader                          holds        blocked at        kind
+  ------------------------------  -----------  ----------------  --------
+  INTERNAL ratio meter            a RATIO      R205 theorem      WALL
+    (rate, extinct count, ...)                 I(meter;k)=0      (structural)
+  EXTERNAL analyst                an ABSOLUTE  (ii) not-posable  WALL (R132)
+    (observed entropy + a map)                 + (iii) map       + DEBT
+
+THE ADJUDICATION: R205's THEOREM DOES NOT BIND THE EXTERNAL ANALYST.
+The theorem is about the fold-invariant INTERNAL meter, whose reading
+is constant; an external analyst holding an ABSOLUTE (observed entropy)
+supplies from OUTSIDE exactly the quantity the internal reader lacks,
+so I(meter;k)=0 does not apply to them.  BUT THE EXTERNAL READING IS
+STILL BLOCKED, at TWO OTHER POINTS, and neither is R205's wall:
+  (ii) the growth law LEDGER(k) is NOT POSABLE at the universe instance
+       (section 4, R132's wall) -- a STRUCTURAL block;
+  (iii) the map identifying observed entropy with LEDGER(k) DOES NOT
+        EXIST -- the same tree/Haar-to-observable rendering map R165/
+        R166/R228 found missing -- a MAP-DEBT (payable in principle).
+SO THE ANSWER TO THE BRIEF'S CENTRAL QUESTION: the external-analyst
+reading is NOT theorem-walled the way the internal meter is; it is
+blocked by a NOT-POSABLE growth law (a wall of R132's kind) AND a
+MISSING MAP (a debt).  R205's own two-kinds distinction (ROW TWO: a
+missing map vs a theorem) is what makes this typing available.
+
+==============================================================================
+6. THE THREE-STAMP CHAIN, AND THE ILLUSTRATION FENCED OUT
+==============================================================================
+THE ENTROPY CLOCK as a conditional chain, every link stamped:
+  (i)   holographic calibration resolves  -> R228: CALIBRATION.
+        The terminal 2^408 bits is a calibration row, not a prediction
+        (section 3).  STAMP: the zero-point is calibrated.
+  (ii)  a growth law S(k) exists          -> R157's identity exists in
+        FORM but is NOT POSABLE at the universe instance (section 4).
+        STAMP: not-posable (R132 wall).
+  (iii) the map licenses S_obs = LEDGER(k) -> MISSING (section 5).
+        STAMP: map-debt.
+  THEN k solves from S_obs = LEDGER(k).  BUT (ii) and (iii) both fail,
+  so the chain does not close, and (i) shows even its anchor is
+  calibrated.  THE CLOCK CANNOT BE READ, and the reason is a WALL
+  (not-posable) plus a DEBT (missing map), not merely modesty.
+
+THE ILLUSTRATION, FENCED OUT OF THE LEDGER (as R205's 9.6 Gyr was):
+  the brief's 'k ~ 346 if exponential' assumes an EXPONENTIAL growth
+  law.  Section 2 measured the banked law's increments to be ROUGHLY
+  CONSTANT (near-LINEAR), under which S_obs/S_total ~ 10^-18.6 reads
+  k ~ v * 10^-18.6 ~ 0.  SO THE TWO BRANCHES OF THE ILLUSTRATION GIVE
+  k ~ 346 (wrong law) OR k ~ 0 (banked law's shape), a 346-fold
+  disagreement DRIVEN ENTIRELY BY THE GROWTH-LAW ASSUMPTION -- which
+  is exactly why NO number may be banked.  And the input S_obs ~ 10^104
+  is itself own-knowledge-flagged and map-unlicensed.  NOTHING NUMERIC
+  SURVIVES INTO ANY BANKED ROW.
+
+==============================================================================
+BIT-GAIN 0.0000 -- a triage, a derived-then-not-posable law, and a reader-type ruling supply no constraint on harith
+==============================================================================
