@@ -1,0 +1,222 @@
+
+==============================================================================
+0. CALIBRATION INPUTS (stated first; all CALIBRATION-GRADE)
+==============================================================================
+  flat LCDM  H(z) = H0 * sqrt(Omega_m (1+z)^3 + Omega_Lambda)
+  H0 (primary)   = 67.4 km/s/Mpc   ->  1/H0 = 14.5076 Gyr
+  H0 (sensitivity)= 73.0 km/s/Mpc   ->  1/H0 = 13.3947 Gyr
+  Omega_m = 0.315   Omega_Lambda = 0.685   (flat: sum = 1.0)
+  ln 2 = 0.693147    1 Mpc = 3.085678e+19 km    1 Gyr = 3.1557e+16 s
+
+  IN-MODEL INPUT (banked, dimensionless): ln a = k * ln 2, i.e. a(k) = 2^k,
+  constant rate, no step duration in the model (R153/R165b; R259 block C).
+
+  age today, tau(z=0), H0=67.4: 13.7965 Gyr    [standard-cosmology consistency: ~13.8]
+  age today, tau(z=0), H0=73.0: 12.7381 Gyr
+  quadrature cross-check at z=0: scipy.quad 13.796497 Gyr vs Simpson 13.796473 Gyr  |diff| = 2.42e-05 Gyr
+
+==============================================================================
+1. THE PACING LAW AND THE ANCHOR CONVENTION
+==============================================================================
+  dk/d tau = H(tau)/ln 2      t_step(k) = d tau/dk = ln 2 / H
+  k(tau) = (1/ln2) * int H d tau = log2 a(tau) + const = -log2(1+z) + const
+
+  ANCHOR A (primary):  k = 0 at z = 1000 (deep matter era).
+      k_A(z) = log2( (1+1000) / (1+z) )   ->  k_A(0) = log2(1001) = 9.9672
+  ANCHOR B (sensitivity):  k = 0 TODAY (z = 0).
+      k_B(z) = -log2(1+z)                 ->  k_B(1000) = -9.9672
+  THE TWO ANCHORS DIFFER BY THE ADDITIVE CONSTANT log2(1001) = 9.9672 ONLY.
+  t_step is a function of z; re-anchoring TRANSLATES the k-axis and
+  leaves d log2 t_step / dk -- the shape -- POINTWISE UNCHANGED.
+  (Verified numerically in block 4.)
+
+==============================================================================
+2. THE t_step TABLE -- INTEGER TICKS FROM z ~ 1000 TO NOW (H0 = 67.4)
+==============================================================================
+  rows at integer k under ANCHOR A; a = 2^k / 1001 (a=1 today).
+
+     k_A      k_B          z         a    tau [Gyr]  t_step [Gyr]   d log2 t_step/dk
+  --------------------------------------------------------------------------
+   0.000   -9.967   1000.000   0.00100      0.00054        0.0006             1.5000
+   1.000   -8.967    499.500   0.00200      0.00154        0.0016             1.5000
+   2.000   -7.967    249.250   0.00400      0.00435        0.0045             1.5000
+   3.000   -6.967    124.125   0.00799      0.01231        0.0128             1.5000
+   4.000   -5.967     61.562   0.01598      0.03482        0.0362             1.5000
+   5.000   -4.967     30.281   0.03197      0.09850        0.1024             1.4999
+   6.000   -3.967     14.641   0.06394      0.27856        0.2896             1.4991
+   7.000   -2.967      6.820   0.12787      0.78738        0.8174             1.4932
+   8.000   -1.967      2.910   0.25574      2.21543        2.2762             1.4474
+   9.000   -0.967      0.955   0.51149      6.03230        5.7684             1.1619
+   9.967   -0.000      0.000   1.00000     13.79650       10.0559             0.4725  <- today
+
+  READING: t_step GROWS monotonically by a factor of 17774.9x across the history (0.0006 -> 10.0559 Gyr).
+
+  FUTURE EXTRAPOLATION (same LCDM, z < 0; shown only to exhibit the
+  Lambda-era saturation t_step -> ln2/H_Lambda, NOT a measurement):
+     k_A          z          a  t_step [Gyr]   d log2 t_step/dk
+  --------------------------------------------------------------
+  10.967   -0.50000     2.0000       11.8151             0.0815
+  11.967   -0.75000     4.0000       12.1066             0.0107
+  12.967   -0.87500     8.0000       12.1445             0.0013
+  14.967   -0.96875    32.0000       12.1499             0.0000
+  17.967   -0.99609   256.0000       12.1500             0.0000
+  asymptote: ln2/H_Lambda = ln2/(H0 sqrt(Omega_L)) = 12.1500 Gyr, exponent -> 0
+
+==============================================================================
+3. THE GROWTH EXPONENT PER ERA -- d log2 t_step / dk
+==============================================================================
+  Two independent estimates per era: (i) a least-squares slope of
+  log2 t_step against k over the era's table rows; (ii) the closed form
+  (3/2) Omega_m(1+z)^3 / (Omega_m(1+z)^3 + Omega_L) at the era midpoint.
+
+  era                                     fit slope   closed form (mid)
+  ----------------------------------------------------------------------
+  deep matter era      z = 1000 -> 100       1.5000              1.5000
+  matter era           z = 100  -> 10        1.4998              1.4999
+  matter era, late     z = 10   -> 1         1.4447              1.4690
+  matter/Lambda cross  z = 1    -> 0.3       0.9830              0.9877
+  Lambda era           z = 0.3  -> 0         0.6091              0.6080
+
+  POINTWISE closed form at the ends of the history:
+    z =   1000.0   d log2 t_step/dk = 1.5000
+    z =    100.0   d log2 t_step/dk = 1.5000
+    z =     10.0   d log2 t_step/dk = 1.4976
+    z =      1.0   d log2 t_step/dk = 1.1794
+    z =      0.5   d log2 t_step/dk = 0.9122
+    z =      0.0   d log2 t_step/dk = 0.4725
+    z -> -1 (a -> inf)          -> 0.0000  (pure de Sitter, t_step -> 12.1500 Gyr)
+
+  SO THE REQUIRED PACING'S SHAPE IS: exponent = +3/2 in the matter era
+  (exact limit: at z = 1000 it is 1.500000), falling monotonically through the
+  Lambda transition to 0.4725 TODAY and to 0 in the
+  far future.  GROWS AS ~2^(3k/2), THEN SATURATES.  It is NOWHERE
+  NEGATIVE, and it is nowhere zero within the observed history.
+
+==============================================================================
+4. INVARIANCE OF THE SHAPE (anchor and H0)
+==============================================================================
+  ANCHOR A slope (z 1000->10) = 1.499917
+  ANCHOR B slope (z 1000->10) = 1.499917   |difference| = 0.00e+00
+  -> the k-anchor is an additive constant; the SHAPE is anchor-free.
+
+  H0 = 67.4 slope = 1.499917
+  H0 = 73.0 slope = 1.499917   |difference| = 0.00e+00
+  -> H0 is an overall multiplicative constant on t_step; the SHAPE is
+     H0-free.  H0 sets the AMPLITUDE only:
+     t_step today = 10.0559 Gyr at H0=67.4 vs 9.2845 Gyr at H0=73.0 (ratio 0.9233 = 67.4/73.0 = 0.9233)
+
+==============================================================================
+5. THE TWO BOOKS, THEIR OWN EXPONENTS (measured, not asserted)
+==============================================================================
+  BOOK 1, R228g's Landauer schedule: tick k erases n/2^k bits.
+    v= 4 n=      16 per-tick cost [8, 4, 2, 1]  sum=15=n-1 (True)  d log2 cost/dk = -1.0000
+    v= 6 n=      64 per-tick cost [32, 16, 8, 4, 2]...  sum=63=n-1 (True)  d log2 cost/dk = -1.0000
+    v= 8 n=     256 per-tick cost [128, 64, 32, 16, 8]...  sum=255=n-1 (True)  d log2 cost/dk = -1.0000
+    v=20 n= 1048576 per-tick cost [524288, 262144, 131072, 65536, 32768]...  sum=1048575=n-1 (True)  d log2 cost/dk = -1.0000
+  BOOK 1 EXPONENT (exact, every v): -1.0000   -- t_step ~ 2^(-k), SHRINKING
+  BOOK 1 INVERTED (t_step ~ 1/cost): +1.0000  -- t_step ~ 2^(+k), GROWING
+
+  BOOK 2, R248's ledger increments, at the smallest-universe cell (64, 4):
+    level sizes (figures/src/cache/universe64.json): [635376, 51336, 3876, 330, 35, 5, 1]
+    LEDGER increments (bits/tick): [3.63, 3.73, 3.55, 3.24, 2.81, 2.32]
+    banked read (brief): [3.63, 3.73, 3.55, 3.24, 2.81, 2.32]   MATCH=True
+    max/min = 1.605  (R248: 'NEAR-UNIFORM', max/min ~1.2-1.6 at every cell)
+  BOOK 2 EXPONENT (fitted, cell (64, 4)): -0.1310  -- t_step ~ FLAT (slightly shrinking)
+    same fit at R248's other banked cells (level sizes from R248 block D;
+    the (32,6) row quotes R248's printed increments directly):
+           (8,4)  increments [1.881, 1.926, 2.322]  max/min 1.23  exponent +0.1518
+          (16,4)  increments [2.774, 2.926, 2.807, 2.322]  max/min 1.26  exponent -0.0830
+          (16,6)  increments [3.353, 3.527, 3.28, 2.807]  max/min 1.26  exponent -0.0873
+          (16,8)  increments [3.539, 3.703, 3.239, 3.17]  max/min 1.17  exponent -0.0670
+          (32,6)  increments [4.455, 4.645, 4.298, 3.585, 2.807]  max/min 1.65  exponent -0.1706
+  BOOK 2's EXPONENT ACROSS ALL SIX BANKED CELLS: [-0.1706, +0.1518]  -- a narrow band about 0,
+  |exponent| <= 0.1706 everywhere.  FLAT is the whole of book 2's shape;
+  it has no era structure and no cell gives it a positive plateau.
+
+==============================================================================
+6. THE SHAPE COMPARISON -- the round's deliverable
+==============================================================================
+  schedule                                       d log2 t_step / dk
+  --------------------------------------------------------------------
+  REQUIRED pacing, matter era (z 1000->100)                 +1.5000
+  REQUIRED pacing, today (z = 0)                            +0.4725
+  REQUIRED pacing, far future (a -> inf)                    +0.0000
+  BOOK 1 -- Landauer halving (R228g)                        -1.0000
+  BOOK 2 -- ledger increments (R248, (64,4))                -0.1310
+  BOOK 1 INVERTED -- t_step ~ 1/cost                        +1.0000
+
+  GAPS, in exponent units (required minus book), over the matter era
+  where the required pacing is at its plateau of +3/2:
+    vs BOOK 1        : +2.5000   (SIGNS OPPOSITE: required GROWS, book 1 SHRINKS)
+    vs BOOK 2        : +1.6310   (book 2 is FLAT; required grows by 2^1.5 = 2.828x per tick)
+    vs BOOK 1 INVERTED: +0.5000   (same SIGN; magnitude off by 1.50x)
+
+  AND THE SAME COMPARISON AS A PER-TICK FACTOR (multiplicative):
+    required, matter era : x2.8284 per tick
+    required, today      : x1.3875 per tick
+    BOOK 1               : x0.5000 per tick
+    BOOK 2               : x0.9132 per tick
+    BOOK 1 INVERTED      : x2.0000 per tick
+
+  CUMULATIVE OVER THE OBSERVED HISTORY (k = 0 -> 9.967, i.e. z = 1000 -> 0):
+    required   : t_step x1.777e+04 (0.0006 -> 10.0559 Gyr)
+    BOOK 1     : t_step x0.000999
+    BOOK 2     : t_step x0.4046
+    BOOK 1 INV : t_step x1001
+    -- required and BOOK 1 differ by a factor of 1.779e+07 over the history;
+    -- required and BOOK 2 differ by a factor of 4.393e+04.
+
+==============================================================================
+7. R240 CONSISTENCY -- the machinery reproduces the banked 142x
+==============================================================================
+  at R240's H0 = 70.0: 1/H0 = 13.969 Gyr (banked 13.969), tau_step = ln2/H0 = 9.6824 Gyr (banked 9.6824)
+  202 folds x tau_step = 1955.8 Gyr (banked 1955.8) vs 13.8 -> ratio 141.7 (banked 141.7)
+  doublings from H0 over the measured age = 1.425 (banked 1.425) vs 202 from the history
+  same at THIS round's H0 = 67.4: tau_step = 10.0559 Gyr, ratio 147.2
+  same at the sensitivity H0 = 73.0:  tau_step = 9.2845 Gyr, ratio 147.2
+  -> the constant-t_step mapping is dead at both calibrations; this
+     round replaces the constant by the DERIVED t_step(k) above.
+
+==============================================================================
+8. VERDICT (pre-registered categories only)
+==============================================================================
+  match tolerance on the exponent: +/- 0.25 (declared before the test)
+    required matter-era exponent +1.5000
+    BOOK 1  -1.0000  -> match: False
+    BOOK 2  -0.1310  -> match: False
+      (robustness: book 2's MOST FAVOURABLE cell, exponent +0.1518,
+       is still 1.3482 exponent units short -> match: False)
+    BOOK 1 INVERTED +1.0000 -> match: False
+
+  VERDICT: MATCHES NEITHER BOOK -> CLEAN NEGATIVE.  The required pacing GROWS as ~2^(3k/2) through the matter era and then saturates to a constant in the Lambda era; BOOK 1 SHRINKS as 2^(-k); BOOK 2 is FLAT.  No banked schedule has the required shape, so the reconciliation needs an UNBANKED THIRD BOOK -- the wall hardens.
+
+  NEAR-MISS OBSERVATIONS, REPORTED AS NUMBERS FACTS ONLY (no claim):
+   (i) THE INVERTED BOOK.  t_step ~ 1/(per-tick Landauer cost) = 2^(+k) has exponent +1.0000: it is the ONLY one of the three candidate
+       shapes whose SIGN agrees with the required pacing.  It is still
+       0.5000 exponent units short of the required +1.5000
+       (per-tick factor 2.000 vs 2.828); over the 9.97 ticks of the observed
+       history that compounds to a factor 17.8. NOT a match at the declared tolerance;
+       recorded because the sign agreement is a fact of the numbers.
+  (ii) THE LAMBDA TAIL.  The required exponent falls to 0.4725 today and
+       to 0 in the far future, where BOOK 2's -0.1310 is within 0.1310.
+       So BOOK 2's flat shape agrees with the required pacing's
+       ASYMPTOTE but not with the history: the required exponent is
+       above BOOK 2 by +1.6310 for all z >~ 1 (z=1: +1.3104;
+       z=0: +0.6035).  A schedule that is flat everywhere cannot
+       reproduce a 3/2 plateau, so the tail agreement is not a match.
+ (iii) NO BANKED BOOK CARRIES THE EXPONENT +3/2, nor a schedule that turns
+       over from +3/2 to 0.  The turnover itself (matter -> Lambda) is a
+       SECOND shape requirement neither book has: both books are single
+       exponents with no era structure.
+
+==============================================================================
+FENCE (R240's, inherited) -- read before quoting any number above
+==============================================================================
+  * H0, Omega_m, Omega_Lambda, and every age/duration derived from them
+    are CALIBRATION INPUTS taken from measurement.  They are NOT model
+    outputs and NOTHING above is a prediction.
+  * t_step(k) is the pacing that WOULD BE REQUIRED to reconcile the
+    substrate's ln-2-per-tick expansion with a measured H(z).  Its
+    disagreement with the banked schedules kills a MAPPING, not a model.
+  * The rendering gate does not move: the map is still not supplied.
+  * BIT-GAIN 0.0000 -- a derived pacing curve and a shape mismatch.
