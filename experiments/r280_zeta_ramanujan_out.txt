@@ -1,0 +1,179 @@
+
+==============================================================================
+A  THE THEOREM-LEAK CHECK (R279's rule) -- verdict: NO LEAK
+==============================================================================
+  THE BRIEF: 'the measured law -- |c(u)| a function of v_2(u) ALONE --
+  is [OK] a KNOWN property ... re-grade the v_2-dependence derived-
+  not-measured'.  CONSULTED, R272's row as banked:
+  R272 carries the unit-symmetry PROOF in-row                got=True           want=True           CONSISTENT=True
+  R272: 'c(au) = c(u)' (the invariance) proved there         got=True           want=True           CONSISTENT=True
+  R272: the closed form RE-DERIVED INDEPENDENTLY there       got=True           want=True           CONSISTENT=True
+  R272: kernel identified as Ramanujan sums there already    got=True           want=True           CONSISTENT=True
+
+  VERDICT: NO R279-TYPE LEAK EXISTS TO FIX.  The R279 pattern is a
+  theorem presented AS measured structure; R272's row presents the
+  v_2-law WITH its proof (unit symmetry) and the closed form WITH its
+  derivation, and already names the Ramanujan sums.  THE BRIEF'S
+  PHRASE 'the measured law' MISDESCRIBES THE ROW -- the law was banked
+  proved; what was measured is the FAITHFULNESS verdict and the
+  certified distances, exactly as the row's own headline says.  What
+  this round can add is only the ESTABLISHED-THEORY NAME (Hoelder /
+  von Sterneck) and the classical identity behind the shell basis --
+  section B verifies both.  No re-grade is needed or performed.
+
+==============================================================================
+B  THE CLASSICAL FACTS, VERIFIED EXACTLY
+==============================================================================
+  B1  HOELDER AT 2-POWER MODULUS -- c_{2^k}(u) is a function of v_2(u)
+      alone: 2^{k-1} if v_2 >= k, -2^{k-1} if v_2 = k-1, 0 otherwise.
+    Hoelder verified against direct summation, k = 1..6, all u got=0              want=0              CONSISTENT=True
+
+  B2  THE SHELL BASIS IS THE RAMANUJAN-SUM BASIS: the shell-j exponent
+      sum equals c_{n/2^j}(u), i.e. sum over {r : v_2(r) = j} of
+      omega^{ru} = c_{n/2^j}(u), at n = 16 and 32, all u, all shells.
+    shell-sum = Ramanujan-sum identity, n in {16,32}         got=0              want=0              CONSISTENT=True
+
+  B3  THE BANKED CLOSED FORM RE-DERIVED FROM HOELDER.  The builder's
+      kernel is c(u) = (1/n)[sum_j 2^{-j} c_{n/2^j}(u) + DC], and
+      substituting Hoelder and summing the geometric series gives
+      |c(u)| = (4^{v_2(u)+1} - 1)/(3 n^2) off-diagonal -- R272's
+      banked form, now derived from the classical identity:
+    |c(u)| = (4^{v2+1}-1)/(3n^2) from Hoelder, n in {16,32}  got=0              want=0              CONSISTENT=True
+      (the 4^j geometric sum: sum_{j<=v2} 4^j = (4^{v2+1}-1)/3 -- the
+       banked numerator IS the geometric series of shell weights)
+
+==============================================================================
+C  THE NAMING SWEEP
+==============================================================================
+  R70's banked line: 'spectral = Galois = radial is ONE decomposition
+  with three names' (quoted inside R167c).  B2 adds the FOURTH NAME:
+  R70's three-names line is banked                           got=True           want=True           CONSISTENT=True
+  THE RAMANUJAN-SUM BASIS -- the shell-indicator functions ARE the
+  Ramanujan sums c_{2^m} at 2-power modulus, and the import that makes
+  the name worth having is HOELDER'S CLOSED FORM, now available at
+  every shell computation.  NAMING AT R211's FENCE: it organizes (a
+  closed form attaches to a banked basis), it predicts nothing new,
+  and it is graded VOCABULARY-WITH-ONE-IMPORT, not a result.
+
+  THE REST OF THE SWEEP, ONE LINE EACH:
+   rowEnergy = 2t exactly -- Parseval on unit-modulus rows, no c_q
+     grouping anywhere; NOT a Ramanujan expansion.
+   the even-row descent (Ghat(r) = Shat(2r)/2) -- decimation, one
+     row to one row; NOT a Ramanujan expansion.
+   the shell DECOMPOSITION itself -- IS the c_q basis (B2); this is
+     the naming row's whole content, once.
+
+==============================================================================
+D  THE TWO ZETAS (addendum) -- and the R279 composition
+==============================================================================
+  D1  THE SUBSTRATE RING OWNS THE INFINITE ZETA, AND R97 ALREADY USES
+      IT: R97's residue package is zeta_K = zeta * prod L(s,chi) with
+      the residue at s = 1 carrying h.R -- the Dedekind zeta of
+      Q(zeta_n), on the nose.  The addendum's composition is a CITE.
+  R97's machinery is in ROUTES (zeta_K = zeta * prod L)      got=True           want=True           CONSISTENT=True
+
+  D2  THE CENSUS OWNS A FINITE EXCERPT.  D(s) = sum_p N(p) p^{-s} is
+      a DIRICHLET POLYNOMIAL: N(p) = 0 necessarily beyond the largest
+      prime factor of R247's fixed list (the cutoff theorem), so the
+      sum is finite BY THEOREM, entire, and HAS NO POLE AT s = 1 --
+      an absence WITH REASON: a finite sum has no pole to carry a
+      residue, so the class-number data lives on zeta_K and NOWHERE
+      in the census.  TYPE: defining D(s) is a NAMING on a banked
+      coefficient list (the ledger IS the coefficients); no new
+      object, no analytic content, and NO zero-structure claim of any
+      kind is licensed -- both pre-refusals in G.
+  R247's cutoff theorem is banked                            got=True           want=True           CONSISTENT=True
+
+  D3  THE R279 COMPOSITION, AND IT IS REAL: ord_n(l) IS THE RESIDUE
+      DEGREE.  Classical: an odd prime l is unramified in Q(zeta_n)
+      with residue degree f = ord_n(l), so the closed points of
+      Spec Z[zeta_16] above l have norm l^{ord_16(l)} -- R279's
+      '17-floor' is exactly THE SMALLEST ODD CLOSED-POINT NORM:
+    min over odd l of l^{ord_16(l)} (= min odd closed-point norm) got=17             want=17             CONSISTENT=True
+      attained at l = 17, f = 1 -- so R279's floor is
+      a statement about the closed points of Spec Z[zeta_16], and the
+      two rounds compose: THE LEDGER READS DIVISIBILITY BY SMALL
+      CLOSED POINTS, WHICH IS EXACTLY THE EULER DATA zeta_K ENCODES
+      WHOLESALE.  The excerpt framing types cleanly.
+
+  D4  BASEL (addendum sect. 2''), THE ONE-SENTENCE TEST: 'zeta(2) =
+      pi^2/6 is a special value of zeta priced at the RENDERED place
+      (R130's rendering-price row), and h.R is the residue special
+      value of zeta_K at the SUBSTRATE ring (R97)' -- one sentence,
+      every clause a cite, no new object.  IT TYPES, and it is banked
+      AS AN ANNOTATION inside the excerpt row, not as a row: R254's
+      sort blocked pattern-merges at two instances, and 'special
+      values live one per place' is a SIGN-OF-SHAPE, not a family
+      member.  The finite Basel sum's own row is untouched:
+    FINITE.BASEL row banked (sum x^-2 = 0 over F_p*, p > 3)  got=True           want=True           CONSISTENT=True
+
+==============================================================================
+E  RAMANUJAN-PETERSSON -- the naming is REFUSED, on the rows' own text
+==============================================================================
+  THE BRIEF: 'R89 banked the critical-line avatar as square-root
+  cancellation (exponent 1/2)' and 'the bridge may be real at the
+  graph place'.  BOTH CITATIONS FAIL AGAINST THE BANKED TEXT:
+  R89: the 1/2 avatar is KILLED ('COUNTING NUMEROLOGY')      got=True           want=True           CONSISTENT=True
+  R89: cancellation is an IDENTITY the crystal already has   got=True           want=True           CONSISTENT=True
+  R137: a tree has NO Ihara zeta (Euler product EMPTY)       got=True           want=True           CONSISTENT=True
+  R137: graph-RH is VACUOUSLY TRUE on the tower              got=True           want=True           CONSISTENT=True
+  R137: the Cayley graph is Ramanujan AT n = 8 ONLY          got=True           want=True           CONSISTENT=True
+  R137: the gap closes like 1/n^2 (flat objects don't expand) got=True           want=True           CONSISTENT=True
+
+  ADJUDICATION.  There is NO 'R89 avatar' awaiting a name: R89 KILLED
+  the critical-line reading (the 1/2 is a VALUATION, a prime count --
+  category error, third instance) and banked square-root cancellation
+  as a PARSEVAL IDENTITY -- 'not what harith needs; what we already
+  have'.  Naming an identity after a purity CONJECTURE/THEOREM would
+  reverse its epistemic sign.  And at the graph place the bridge has
+  nothing to land on: the Ihara zeta is trivial on the tower and the
+  corpus's one honest 3-regular graph FAILS Ramanujan at every
+  n >= 16, with a banked cause.  THE PARENT NAME IS REFUSED UNDER
+  R211 -- it organizes nothing and misleads twice.  COSTUME #8 IS
+  CONFIRMED, NOT RISKED: shared word 'Ramanujan', two theorems, two
+  places, no bridge.  One line stands, at [OK]-vocabulary grade: the
+  established name FOR THE SHAPE 'square-root cancellation' is
+  Ramanujan-Petersson purity, and the crystal's instance of the shape
+  is an identity, which is precisely why the name does not attach.
+
+==============================================================================
+F  THE RH-REGISTER TABLE -- not in R198, and refused on its merits
+==============================================================================
+  R198's five registers ARE checked first, per the brief:
+  R198's registers: arithmetic/algebraic/geometric/local-global/ got=True           want=True           CONSISTENT=True
+  They are COSTUMES OF HARITH -- not an RH-shaped-content table, so
+  the proposed table is NOT already banked.  BUT IT IS REFUSED ANYWAY,
+  BECAUSE TWO OF ITS THREE ROWS MISDESCRIBE THEIR OWN CONTENTS:
+    'GRAPH: theorem (R137)' -- what R137 banks is VACUOUSLY TRUE on a
+      zeta that is identically 1, plus a Cayley graph that FAILS the
+      Ramanujan property; calling that 'theorem' launders a vacuity.
+    'OPEN: harith's critical-line costume' -- R89 KILLED the costume;
+      harith is open, its critical-line READING is not.
+    'STRUCTURAL: R125' -- the one honest row, with R125's own fence
+      (the self-dual shell exists only at even v).
+  THE HONEST RESIDUE IS ONE SENTENCE, RECORDED HERE AND NOT AS A ROW:
+  RH-shaped content in this corpus is vacuous at the graph place,
+  half-scoped structure at the xi place, and a KILLED reading at
+  harith -- there is no RH register in which harith is 'the open
+  case', and no consolidation exists to make.
+
+==============================================================================
+G  DECLINED, ONE LINE EACH; PRE-REFUSALS
+==============================================================================
+   1/pi series as rendering prices: DECLINED -- ornament without a
+     mechanism; R130's fence governs.
+   tau-congruences vs admissibility congruences: DECLINED -- shared
+     word 'congruence' only; resemblance inadmissible.
+   zeta universality: DECLINED -- R88 owns it; nothing to add.
+   Riemann-zeros numerology: DECLINED -- no object, no route.
+   16*sqrt(pi) / R61: not reopened; its verdict stands as banked.
+
+  PRE-REFUSED, COUNTING LAW AT FULL STRENGTH (prize-adjacent):
+   'zeros of D(s) <-> harith' -- a Dirichlet polynomial has zeros and
+     nothing licenses an RH question about them; ANY such link is a
+     route and dies at the gate.  ZERO BITS.
+   'GRH for zeta_{Q(zeta_n)} <-> harith' -- same refusal one level up:
+     the substrate ring's zeta has a genuine RH (GRH) and it is NOT
+     this program's question; no round may route through it.
+
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.
