@@ -53440,3 +53440,105 @@ intermediate rung of the squaring ladder and visible only at the bottom rung, wh
 The round's counterexample is now a theorem rather than a computation: `plus_one_clause_false` refutes
 the `+1`-only clause in Lean at `p = 31, v = 4, k = 1`, so the fence "the lemma is banked in its
 repaired form only" is enforced by the spine and not merely by prose.
+
+---
+
+## R285 (the witness portraits, adjudicated) — **the support-side negative is granted and the arithmetic headline dies on its own conditioned null: THE 100%-ADMISSIBLE FINDING IS SIZE-FORCED, AND THE SUPPORTS SHOW NOTHING.** The headline is first *reframed* by an identity in the builder's own printed counts: at every q ≥ 2 cell, (orbits with odd part 1) + (witness orbits) = (orbits with all odd primes admissible), exactly — 27,240+816 = 28,056; 28,040+60 = 28,100; 50,748+1,624 = 52,372; 52,320+144 = 52,464; 52,584+24 = 52,608. So "100% of witnesses are all-admissible" is not a fact about witnesses at all: it is the statement that **no orbit carries both an admissible and an inadmissible odd prime**, and the same identity says 100% of non-witnesses with odd part > 1 are all-*in*admissible. Then the R279 test, at full strength: by **R282's forced-support lemma** an odd prime costs p^{ord_n(p)}, so the cheapest admissible is 17 and the cheapest inadmissible 7² = 49 — **a mixed odd part must be ≥ 833**. Recomputed over every sporadic orbit at four q ≥ 2 cells using the builder's own `norm_tower`: **exactly 2 orbits out of ~161,000 have odd part ≥ 833**, and a conditioned null with two eligible events cannot discriminate 100% from 99.5%. **The residual collapses exactly as R279's unit-part finding did**; "being a witness does work the norm map alone does not" is refuted. What survives is the support-side negative, granted at as-chance grade and worth zero bits: 0 of 23 portraits related by any banked symmetry, 1.5–12% at full population, **0 of 60 at (16,4) q=3** — and the builder killed its own three tempting columns as canonicalisation artifacts before anyone could quote them. The "two dead cells, two mechanisms" reading is **not new**: R251's fence already banks that *"SUPPORTED AT THE RAMIFIED PRIME ALONE" IS THE (16,4) SPECIAL CASE ONLY* and that the general name is *"supported entirely at NON-ADMISSIBLE primes"* (streak: seventeen). (2026-08-05)
+
+*Adjudicates builder commit `b95a65b` (`experiments/witness_portraits.py` + `_out.txt`, read in full).
+Verification in `experiments/r285_witness_portraits_adjudication.py`, transcript in
+`experiments/r285_witness_portraits_adjudication_out.txt` (exit 0, 12 checks, zero inconsistent; the
+decisive odd-part column recomputed from the builder's own machinery, not re-implemented).
+**Fences verbatim: the support negative is AS-CHANCE EVIDENCE AT THE SUPPORT LEVEL and worth zero bits;
+family B's shape-sharing fence governs; the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R285.0 The adjudication
+
+```text
+   ITEM a  THE HEADLINE REFRAMES BEFORE IT IS TESTED, BY AN IDENTITY IN THE BUILDER'S OWN
+   [EXACT]  COUNTS.  At every q >= 2 cell, Z + W = X exactly (Z = odd part 1, W = witnesses,
+   [CORR]   X = all-odd-primes-admissible): 27,240+816 = 28,056; 28,040+60 = 28,100;
+            50,748+1,624 = 52,372; 52,320+144 = 52,464; 52,584+24 = 52,608.  SINCE Z SATISFIES
+            X VACUOUSLY AND W BY THE CLAIM, THE IDENTITY SAYS THEY EXHAUST X -- i.e. NO ORBIT
+            CARRIES BOTH AN ADMISSIBLE AND AN INADMISSIBLE ODD PRIME.  The finding is a
+            NO-MIXING statement, symmetric in the two sides, and the builder's framing ("being
+            a witness does work") selects one half of it.  Corrected before any null is built
+   ITEM b  THE R279 TEST, AND IT COLLAPSES.  THE CONDITIONING R282's LEMMA FORCES: an odd prime
+   [MEAS]   divides a ledger norm only as p^{ord_n(p)}, so the cheapest admissible factor is 17
+   [MAND]   and the cheapest inadmissible is 7^2 = 49 -- A MIXED ODD PART COSTS >= 833.  THE
+            DECISIVE COLUMN, WHICH THE PORTRAITS DID NOT PRINT, RECOMPUTED HERE over every
+            sporadic orbit at (16,4) q=2,3 and (16,6) q=3,4 using the builder's norm_tower
+            verbatim: odd parts are 1 on 27,222 / 28,022 / 52,194 / 52,584 orbits, between 1
+            and 833 on 962 / 162 / 304 / 44, and >= 833 ON EXACTLY TWO ORBITS IN ~161,000.
+            A CONDITIONED NULL WITH TWO ELIGIBLE EVENTS CANNOT DISCRIMINATE 100% FROM 99.5%:
+            its expected mixed count is far below 1, so observing zero is UNINFORMATIVE.  THE
+            RESIDUAL DIES AS R279's UNIT-PART FINDING DIED, and for the same structural reason
+            -- the forced multiplicities put the mixing threshold above almost every value in
+            the population.  "BEING A WITNESS DOES WORK THE NORM MAP ALONE DOES NOT" IS
+            REFUTED.  A CONVENTION NOTE, DISCLOSED: this run's block-drop at D = 4 gives 28,184
+            orbits against the builder's 28,202, an 18-orbit difference; the verdict is
+            invariant to it (the eligible count is 0 at that cell either way)
+   ITEM c  THE SUPPORT-SIDE NEGATIVE IS GRANTED AT AS-CHANCE GRADE.  The first direct
+   [MEAS]   inspection of every explicit witness the corpus owns finds NO structural regularity
+   [MAND]   in the supports: 0 of 23 portraits carried onto their partner by ANY banked symmetry
+            (translate, twist or flip), and the full-population version says it was not a
+            small-sample accident -- 1.5% to 12% of witness orbits affinely related, and ZERO of
+            60 at (16,4) q=3.  GRADE: AS-CHANCE EVIDENCE AT THE SUPPORT LEVEL, ZERO BITS by the
+            counting law, family B's shape-sharing fence governing -- it is evidence for
+            NEITHER answer.  ITS VALUE IS THAT THE QUESTION WAS FINALLY ASKED BY LOOKING, and
+            the builder's own artifact audit (A1 canonicalisation forces unequal shell profiles;
+            A2 the prime 17 is a smallest-example effect; A3 the shell profile is not an orbit
+            property at all) killed the three columns that looked like structure before anyone
+            could quote them.  THAT DISCIPLINE IS THE REASON THE NEGATIVE IS CREDIBLE
+   ITEM d  THE "TWO MECHANISMS" READING IS NOT NEW, AND R251 ALREADY BANKS THE CORRECTION.  The
+   [CORR]   builder's catch is real -- 'death is the odd part going to 1' holds at (16,4) q=4,5
+            (28,204/28,204 pure 2-powers) and fails at (16,6) q=5, where two orbits keep an
+            inadmissible 3 -- but R251's FENCE states it verbatim already: "SUPPORTED AT THE
+            RAMIFIED PRIME ALONE" IS THE (16,4) SPECIAL CASE ONLY -- at (16,6) the
+            non-admissible support is {2,3}, so the general name is "supported entirely at
+            NON-ADMISSIBLE primes".  SO THERE IS ONE MECHANISM (no admissible prime) WITH TWO
+            REALISATIONS, exactly as banked, and no re-typing of the ledger-death family is
+            owed.  The portraits RE-EXHIBIT R251's own correction at orbit resolution: a
+            confirmation from a new direction, not a discovery.  STREAK: SEVENTEEN
+   ITEM e  THE METHOD CATCH IS NEW AND IS LINT-SHAPED, AND THE CHECK FOR PRIOR ART IS WHY IT
+   [NAME]   CAN BE MINTED.  v_2 is not translation-invariant, so "A's shell profile" is a
+            property of the REPRESENTATIVE, not of the pair-orbit, and comparing it to B's is
+            ill-posed; the builder replaced it with the well-posed EXISTENTIAL (is there a
+            common translate making the profiles agree) measured at full population.  PRIOR ART
+            CHECKED: R277 APPLIED orbit-constancy as a self-check on invariants it had already
+            classified, and R233/R241 bank the unit torsor as a GAUGE on the embedding choice --
+            NEITHER STATES THE GENERAL OBLIGATION.  MINTED: ANY STATISTIC REPORTED PER ORBIT
+            MUST BE VERIFIED INVARIANT UNDER THE GROUP THAT DEFINES THE ORBIT, OR IT MEASURES
+            THE REPRESENTATIVE RATHER THAN THE OBJECT.  It is lint-shaped -- a per-orbit
+            statistic with no invariance check is a mechanical thing to look for -- and R285's
+            own item b obeys it (the odd part IS a genuine orbit invariant, the norm being
+            invariant under translation, unit twist and sign)
+   FENCE   VERBATIM.  THE ARITHMETIC HEADLINE MAY NOT BE CITED: the 100%-vs-99.5% residual is
+   [MAND]  SIZE-FORCED and dies on the conditioning R282's lemma makes mandatory; no round may
+           write "witnesses are arithmetically special" on this evidence.  THE NO-MIXING
+           IDENTITY IS THE HONEST FORM and it is symmetric -- quoting only the witness half
+           misreports it.  THE SUPPORT NEGATIVE IS AS-CHANCE EVIDENCE AT THE SUPPORT LEVEL,
+           ZERO BITS, AND EVIDENCE FOR NEITHER ANSWER; the builder's three artifacts (A1/A2/A3)
+           travel with any citation of the portraits.  THE LEDGER-DEATH FAMILY IS NOT RE-TYPED:
+           R251's fence already carries the general name, and "two mechanisms" is one mechanism
+           with two realisations.  THE PER-ORBIT INVARIANCE RULE IS A METHOD RULE AND SUPPLIES
+           NO ARITHMETIC.  Counting law at full strength: a reframed identity, a collapsed
+           residual, a support-level negative and a method rule supply no constraint, bound or
+           computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Asked to look at witnesses for the first time, the builder looked
+honestly and printed rather than asserted — and the one column that survived its own artifact audit does
+not survive the conditioning the corpus proved two rounds earlier: R282's forced multiplicities put the
+cheapest mixed odd part at 833, and **exactly two orbits in a hundred and sixty-one thousand are even
+large enough to be mixed**, so the 100%-versus-99.5% headline is arithmetic that was never free to go
+the other way. What is real is the negative and the identity: the supports of every explicit witness the
+corpus owns show no symmetry relation, no shell structure and no run structure — as-chance at the support
+level, zero bits, and the first time the question was asked by looking rather than by counting — while
+the printed counts turn out to satisfy Z + W = X exactly, which says the finding was never about
+witnesses but about **no orbit mixing admissible with inadmissible primes**. The durable product is
+smaller and methodological: v₂ is not translation-invariant, so a shell profile is a property of a
+representative and not of an orbit, and the rule that generalizes the catch — **any per-orbit statistic
+must be verified invariant under the group that defines the orbit** — was applied by R277 and stated by
+nobody, which is exactly the kind of thing a lint pass can enforce.

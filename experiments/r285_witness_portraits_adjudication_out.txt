@@ -1,0 +1,1221 @@
+
+==============================================================================
+SECTION 0.  THE INVENTORY -- WHAT EXPLICIT WITNESSES THE CORPUS OWNS
+==============================================================================
+   Explicit = an actual configuration pair on the record, not a count.
+   1. R252's two banked (32,4) witnesses (ROUTES.md R252.0 item a2, verbatim):
+        q=2: A=(0,1,2,16), B=(3,7,8,20),   N(I_2) = 386 = 2*193
+        q=3: A=(0,1,5,10), B=(6,20,24,27), N(I_3) = 194 = 2*97
+   2. The (16,t,q) exhaustive cells: every witness orbit is recoverable by
+      full enumeration; the lexicographically first three per living cell are
+      extracted below.  Living cells: (16,4) q=1,2,3 and (16,6) q=1,2,3,4.
+   3. (32,4) q=4: the full pass (witness_search_32_4_q4_out.txt) completed
+      NEGATIVE over all 11,505,022 pair-orbits -- N(I_4) has no admissible
+      prime factor for ANY orbit.  THERE IS NO WITNESS TO PRINT from that
+      cell; its ledger is empty by exhaustion.  Recorded, not portrayed.
+   4. (16,4) q=4,5 and (16,6) q=5: DEAD by full pass (banked; re-verified in
+      the gate below) -- the ledger is exactly {2}, no admissible prime, so
+      no witnesses exist to print.  A DEAD cell has no examples BY THEOREM;
+      that is itself the thing to stare at next to the living ones.
+
+==============================================================================
+SECTION 1.  GATE -- THE BANKED (16,*) TOWER AND THE TWO (32,4) WITNESSES,
+REPRODUCED BEFORE ANY PORTRAIT
+==============================================================================
+enumerating (16,4) pair-orbits and norm towers ...
+  affine-symmetry census over all (16,4) pair-orbits ...
+   (16,4): 28,204 pair-orbits over 900,900 ordered pairs; banked 28,204: True
+enumerating (16,6) pair-orbits and norm towers ...
+  affine-symmetry census over all (16,6) pair-orbits ...
+   (16,6): 52,628 pair-orbits over 1,681,680 ordered pairs
+
+           cell   D  ordered pairs  drop pairs  sporadic orb  witness orb    P_max  banked P_max    ok
+     (16,4) q=1   2        900,900         420        28,175       23,592    15761         15761  True
+     (16,4) q=2   4        900,900          12        28,202          816      577           577  True
+     (16,4) q=3   4        900,900          12        28,202           60       17            17  True
+     (16,4) q=4   8        900,900           0        28,204            0     DEAD          DEAD  True
+     (16,4) q=5   8        900,900           0        28,204            0     DEAD          DEAD  True
+     (16,6) q=1   2      1,681,680         560        52,591       47,588   104593             -     -
+     (16,6) q=2   4      1,681,680           0        52,628        1,624     4049             -     -
+     (16,6) q=3   4      1,681,680           0        52,628          144       17             -     -
+     (16,6) q=4   8      1,681,680           0        52,628           24       17            17  True
+     (16,6) q=5   8      1,681,680           0        52,628            0     DEAD          DEAD  True
+
+   GATE (16,*): banked pair-orbit count 28,204; drop pairs 420/12/12/0/0;
+   sporadic orbits 28,175/28,202/28,202/28,204/28,204; P_max tower 15,761/577/17
+   then DEATH at q=4,5; (16,6) ALIVE at q=4 with P_max 17 and DEAD at q=5 --
+   ALL REPRODUCED: True
+
+   GATE R252-q2: N(I_2) at A=(0, 1, 2, 16), B=(3, 7, 8, 20) recomputed = 386 (banked 386): True
+   GATE R252-q3: N(I_3) at A=(0, 1, 5, 10), B=(6, 20, 24, 27) recomputed = 194 (banked 194): True
+   GATE (32,4): both banked witnesses verify.  Portraits may print.
+
+==============================================================================
+SECTION 2.  THE PORTRAITS -- THE TWO BANKED (32,4) WITNESSES
+==============================================================================
+   These are the only two explicit witnesses ever BANKED as such; each
+   is a proof (the admissible prime divides N(I_q) of a sporadic
+   orbit, hence lies in the full ledger -- death refuted by exhibition).
+
+------------------------------------------------------------------------------
+WITNESS R252-q2   cell (n,t,q) = (32,4,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 16)
+   B = (3, 7, 8, 20)
+   bit-vectors (position x = 0..31, left to right):
+     A  111.............1...............
+     B  ...1...11...........1...........
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1  [1] 2  [4] 16
+     B  [0] 3,7  [2] 20  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 7, 8, 16, 20)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..31):
+     d  +++-000--0000000+000-00000000000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3   sh 4
+     A                             1      1      1      0      0      1
+     B                             0      2      0      1      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 64 of group order 64; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 16) / (3, 7, 8, 20)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..31: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [0, 1, 1, -1, 1, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 247426        = 2 . 193* . 641*
+     N(I_2) = 386           = 2 . 193*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 32 (starred above): [193]
+   BANKED CHECK: R252 banks N(I_2) = 386; recomputed 386; match = True
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=31)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 3 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS R252-q3   cell (n,t,q) = (32,4,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 5, 10)
+   B = (6, 20, 24, 27)
+   bit-vectors (position x = 0..31, left to right):
+     A  11...1....1.....................
+     B  ......1.............1...1..1....
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,5  [1] 10
+     B  [0] 27  [1] 6  [2] 20  [3] 24
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 5, 6, 10, 20, 24, 27)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..31):
+     d  ++000+-000+000000000-000-00-0000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3   sh 4
+     A                             1      2      1      0      0      0
+     B                             0      1      1      1      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 64 of group order 64; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 5, 10) / (6, 20, 24, 27)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..31: vanishing rows = NONE in the band (r <= 3); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [1, 1, 0, 0, 1, 1, -1, 0, 1, 0, 1, 1, 0, 0, 0, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 18818         = 2 . 97*^2
+     N(I_2) = 194           = 2 . 97*
+     N(I_3) = 194           = 2 . 97*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 32 (starred above): [97]
+   BANKED CHECK: R252 banks N(I_3) = 194; recomputed 194; match = True
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=31)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+==============================================================================
+SECTION 3.  THE PORTRAITS -- LEX-FIRST WITNESS ORBITS PER LIVING (16,*) CELL
+==============================================================================
+   Selection rule (canonical, fixed before extraction): enumerate
+   pair-orbits by their lexicographically least representative (A, B)
+   as sorted element tuples; take the FIRST THREE whose N(I_q) has an
+   admissible prime factor.  All arithmetic exact.
+
+   ################  cell (16,4) q=1: 23,592 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q1-#1   cell (n,t,q) = (16,4,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 5, 6, 8)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....111.1.......
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [0] 5  [1] 6  [2] 4  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 8)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++---0-0000000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      1      1      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 5, 6, 8)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 1, -1, -1, -1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 2434          = 2 . 1217*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [1217]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q1-#2   cell (n,t,q) = (16,4,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 5, 6, 9)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....111..1......
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [0] 5,9  [1] 6  [2] 4
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 9)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++---00-000000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      2      1      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 5, 6, 9)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: [8]
+   first non-vanishing row: r = 1   s_1 = [1, 2, 1, 1, -1, -1, -1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 964           = 2^2 . 241*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [241]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q1-#3   cell (n,t,q) = (16,4,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 5, 6, 10)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....111...1.....
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [0] 5  [1] 6,10  [2] 4
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 10)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++---000-00000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      1      2      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 5, 6, 10)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [1, 1, 2, 1, -1, -1, -1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 578           = 2 . 17*^2   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,4) q=2: 816 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q2-#1   cell (n,t,q) = (16,4,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 6, 7, 14)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....1.11......1.
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [0] 7  [1] 6,14  [2] 4
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 6, 7, 14)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++-0--000000-0
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      1      2      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 6, 7, 14)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [1, 1, 1, 1, -1, 0, 0, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 226           = 2 . 113*
+     N(I_2) = 226           = 2 . 113*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [113]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q2-#2   cell (n,t,q) = (16,4,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 6, 10, 14)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....1.1...1...1.
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [1] 6,10,14  [2] 4
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 6, 10, 14)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++-0-000-000-0
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      0      3      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 6, 10, 14)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [1, 1, 2, 1, -1, 0, 0, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 1156          = 2^2 . 17*^2
+     N(I_2) = 68            = 2^2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q2-#3   cell (n,t,q) = (16,4,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3)
+   B = (4, 9, 12, 13)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111............
+     B  ....1....1..11..
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2
+     B  [0] 9,13  [2] 4,12
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 9, 12, 13)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++-0000-00--00
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      2      0      2      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3) / (4, 9, 12, 13)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: [8]
+   first non-vanishing row: r = 1   s_1 = [1, 2, 1, 1, 0, 1, 0, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 136           = 2^3 . 17*
+     N(I_2) = 136           = 2^3 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,4) q=3: 60 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q3-#1   cell (n,t,q) = (16,4,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 4)
+   B = (3, 7, 9, 10)
+   bit-vectors (position x = 0..15, left to right):
+     A  111.1...........
+     B  ...1...1.11.....
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1  [1] 2  [2] 4
+     B  [0] 3,7,9  [1] 10
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 7, 9, 10)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++-+00-0--00000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      1      1      1      0
+     B                             0      3      1      0      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 4) / (3, 7, 9, 10)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = [2] in the band (r <= 3); all vanishing r: [2, 6, 10, 14]
+   first non-vanishing row: r = 1   s_1 = [1, 2, 2, -1, 1, 0, 0, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 9248          = 2^5 . 17*^2
+     N(I_2) = 9248          = 2^5 . 17*^2
+     N(I_3) = 544           = 2^5 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 3 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4); band row(s) [2] vanish outright.
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q3-#2   cell (n,t,q) = (16,4,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 5)
+   B = (7, 8, 12, 14)
+   bit-vectors (position x = 0..15, left to right):
+     A  111..1..........
+     B  .......11...1.1.
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,5  [1] 2
+     B  [0] 7  [1] 14  [2] 12  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 5, 7, 8, 12, 14)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++00+0--000-0-0
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      1      0      0
+     B                             0      1      1      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 5) / (7, 8, 12, 14)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 3); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 0, 1, 1, 1, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 578           = 2 . 17*^2
+     N(I_2) = 34            = 2 . 17*
+     N(I_3) = 34            = 2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 3 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,4)q3-#3   cell (n,t,q) = (16,4,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 6)
+   B = (3, 10, 11, 13)
+   bit-vectors (position x = 0..15, left to right):
+     A  111...1.........
+     B  ...1......11.1..
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1  [1] 2,6
+     B  [0] 3,11,13  [1] 10
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 6, 10, 11, 13)   (|A xor B| = 8)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++-00+000--0-00
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      1      2      0      0
+     B                             0      3      1      0      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 6) / (3, 10, 11, 13)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 3); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [1, 1, 2, 0, 0, 1, 1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 1156          = 2^2 . 17*^2
+     N(I_2) = 68            = 2^2 . 17*
+     N(I_3) = 68            = 2^2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 3 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,6) q=1: 47,588 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q1-#1   cell (n,t,q) = (16,6,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 7, 8, 9, 10, 12)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......11111.1...
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 7,9  [1] 6,10  [2] 12  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++-----0-000
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      2      2      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 7, 8, 9, 10, 12)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 2, 2, 1, 2, 1, -1, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 1282          = 2 . 641*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [641]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q1-#2   cell (n,t,q) = (16,6,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 7, 8, 9, 10, 13)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......11111..1..
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 7,9,13  [1] 6,10  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++-----00-00
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      3      2      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 7, 8, 9, 10, 13)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: [8]
+   first non-vanishing row: r = 1   s_1 = [2, 2, 2, 1, 1, 2, -1, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 6596          = 2^2 . 17* . 97*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17, 97]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q1-#3   cell (n,t,q) = (16,6,1)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 7, 8, 9, 10, 14)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......11111...1.
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 7,9  [1] 6,10,14  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++-----000-0
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      2      3      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 7, 8, 9, 10, 14)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 1); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 2, 2, 1, 1, 1, 0, -1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 34            = 2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,6) q=2: 1,624 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q2-#1   cell (n,t,q) = (16,6,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 7, 8, 9, 13, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......1111...1.1
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 7,9,13,15  [1] 6  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++----000-0-
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      4      1      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 7, 8, 9, 13, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 2, 1, 1, 1, 2, -1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 9826          = 2 . 17*^3
+     N(I_2) = 34            = 2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q2-#2   cell (n,t,q) = (16,6,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 8, 10, 11, 13, 14)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......1.1.11.11.
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 11,13  [1] 6,10,14  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 14)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++-0-0--0--0
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      2      3      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 8, 10, 11, 13, 14)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 1, 2, 2, 1, 2, 0, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 578           = 2 . 17*^2
+     N(I_2) = 34            = 2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q2-#3   cell (n,t,q) = (16,6,2)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 5)
+   B = (6, 8, 12, 13, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  111111..........
+     B  ......1.1...1111
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5  [1] 2  [2] 4
+     B  [0] 13,15  [1] 6,14  [2] 12  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 8, 12, 13, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++++-0-000----
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      2      2      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 5) / (6, 8, 12, 13, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 2); all vanishing r: NONE
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 1, 2, 2, 0, 1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 9826          = 2 . 17*^3
+     N(I_2) = 34            = 2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 6 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,6) q=3: 144 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q3-#1   cell (n,t,q) = (16,6,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 6)
+   B = (5, 8, 11, 13, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  11111.1.........
+     B  .....1..1..1.111
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2,6  [2] 4
+     B  [0] 5,11,13,15  [1] 14  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 8, 11, 13, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++++-+0-00-0---
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      2      1      0
+     B                             0      4      1      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 6) / (5, 8, 11, 13, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 3); all vanishing r: [4, 12]
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 2, 1, 0, 2, 1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 2312          = 2^3 . 17*^2
+     N(I_2) = 136           = 2^3 . 17*
+     N(I_3) = 136           = 2^3 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 5 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q3-#2   cell (n,t,q) = (16,6,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 7)
+   B = (5, 8, 12, 13, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  11111..1........
+     B  .....1..1...1111
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,7  [1] 2  [2] 4
+     B  [0] 5,13,15  [1] 14  [2] 12  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 7, 8, 12, 13, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++++-0+-000----
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      3      1      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 7) / (5, 8, 12, 13, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 3); all vanishing r: [8]
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 1, 2, 0, 1, 2]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 19652         = 2^2 . 17*^3
+     N(I_2) = 68            = 2^2 . 17*
+     N(I_3) = 68            = 2^2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 5 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q3-#3   cell (n,t,q) = (16,6,3)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 9)
+   B = (7, 8, 10, 11, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  11111....1......
+     B  .......11.11..11
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,9  [1] 2  [2] 4
+     B  [0] 7,11,15  [1] 10,14  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++++00--+--00--
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      3      1      1      0
+     B                             0      3      2      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 9) / (7, 8, 10, 11, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = NONE in the band (r <= 3); all vanishing r: [8]
+   first non-vanishing row: r = 1   s_1 = [2, 0, 2, 2, 1, 0, 1, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 1156          = 2^2 . 17*^2
+     N(I_2) = 68            = 2^2 . 17*
+     N(I_3) = 68            = 2^2 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 5 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4).
+
+   ################  cell (16,6) q=4: 24 witness orbits total; first three portrayed  ################
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q4-#1   cell (n,t,q) = (16,6,4)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 6)
+   B = (5, 8, 11, 13, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  11111.1.........
+     B  .....1..1..1.111
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2,6  [2] 4
+     B  [0] 5,11,13,15  [1] 14  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 8, 11, 13, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++++-+0-00-0---
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      2      1      0
+     B                             0      4      1      0      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 6) / (5, 8, 11, 13, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = [4] in the band (r <= 4); all vanishing r: [4, 12]
+   first non-vanishing row: r = 1   s_1 = [2, 1, 1, 2, 1, 0, 2, 1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 2312          = 2^3 . 17*^2
+     N(I_2) = 136           = 2^3 . 17*
+     N(I_3) = 136           = 2^3 . 17*
+     N(I_4) = 136           = 2^3 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 5 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4); band row(s) [4] vanish outright.
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q4-#2   cell (n,t,q) = (16,6,4)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 4, 14)
+   B = (5, 6, 7, 9, 12, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  11111.........1.
+     B  .....111.1..1..1
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3  [1] 2,14  [2] 4
+     B  [0] 5,7,9,15  [1] 6  [2] 12
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  +++++---0-00-0+-
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      2      2      1      0
+     B                             0      4      1      1      0
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 4, 14) / (5, 6, 7, 9, 12, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = [4] in the band (r <= 4); all vanishing r: [4, 12]
+   first non-vanishing row: r = 1   s_1 = [1, 2, 1, 1, 2, -1, -2, 0]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 2312          = 2^3 . 17*^2
+     N(I_2) = 136           = 2^3 . 17*
+     N(I_3) = 136           = 2^3 . 17*
+     N(I_4) = 136           = 2^3 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 5 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4); band row(s) [4] vanish outright.
+
+------------------------------------------------------------------------------
+WITNESS (16,6)q4-#3   cell (n,t,q) = (16,6,4)
+------------------------------------------------------------------------------
+   A = (0, 1, 2, 3, 5, 11)
+   B = (4, 8, 9, 10, 14, 15)
+   bit-vectors (position x = 0..15, left to right):
+     A  1111.1.....1....
+     B  ....1...111...11
+   v2-shell-sorted supports ([shell] elements; DC = the point 0):
+     A  [DC] 0  [0] 1,3,5,11  [1] 2
+     B  [0] 9,15  [1] 10,14  [2] 4  [3] 8
+   intersection A & B   = {} (disjoint)
+   symmetric difference = (0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15)   (|A xor B| = 12)
+   ternary delta = 1_A - 1_B   (+ / - / 0 at positions 0..15):
+     d  ++++-+00---+00--
+   per-shell occupation:       sh DC   sh 0   sh 1   sh 2   sh 3
+     A                             1      4      1      0      0
+     B                             0      2      2      1      1
+   shell profiles equal: False   (excluding the DC shell: False)
+   pair-orbit: size 32 of group order 32; stabilizer order 1: (shift 0, id)
+   canonical (lex-first) orbit representative: (0, 1, 2, 3, 5, 11) / (4, 8, 9, 10, 14, 15)   <- this pair IS canonical
+   syndrome rows s_r, r = 1..15: vanishing rows = [4] in the band (r <= 4); all vanishing r: [4, 12]
+   first non-vanishing row: r = 1   s_1 = [2, 2, 2, 0, -1, 1, 1, 1]
+   norm tower (ideal chain, N(I_k) | N(I_k-1) after both full rank):
+     N(I_1) = 2312          = 2^3 . 17*^2
+     N(I_2) = 136           = 2^3 . 17*
+     N(I_3) = 136           = 2^3 . 17*
+     N(I_4) = 136           = 2^3 . 17*   <- THE LEDGER VALUE
+   witness prime(s), p = 1 mod 16 (starred above): [17]
+   banked symmetry layers, A -> B under x -> u*x + a:
+     translate (u=1)        : NONE
+     flip      (u=-1=15)   : NONE
+     twist     (other units): NONE
+     => A and B are related by NO banked symmetry -- no translate, twist or flip carries one onto the other
+   PLAIN ENGLISH: A carries a run of 4 consecutive positions; no banked symmetry relates the two supports; different v2-shell profiles once the DC shell is set aside (the DC shell always differs -- an artifact of canonicalisation, see section 4); band row(s) [4] vanish outright.
+
+==============================================================================
+SECTION 4.  THE STARE -- WHAT IS VISIBLE ACROSS ALL PORTRAITS
+==============================================================================
+   portraits printed                        : 23
+   pairs related by ANY banked symmetry     : 0 of 23
+   pairs with equal v2-shell profiles       : 0 of 23
+   pairs whose printed rep is canonical     : 23 of 23
+   FREE orbits (size = 2n, trivial stabilizer): 23 of 23
+   longest consecutive run in an A support  : 6
+   first non-vanishing syndrome row, range  : [1]
+
+   THE NORM'S SHAPE ACROSS ALL PORTRAITS (the factorization column):
+          witness    N(I_q)  v_2   odd part      odd factorization  all odd primes admissible?
+          R252-q2       386    1        193                    193                        True
+          R252-q3       194    1         97                     97                        True
+      (16,4)q1-#1      2434    1       1217                   1217                        True
+      (16,4)q1-#2       964    2        241                    241                        True
+      (16,4)q1-#3       578    1        289                   17^2                        True
+      (16,4)q2-#1       226    1        113                    113                        True
+      (16,4)q2-#2        68    2         17                     17                        True
+      (16,4)q2-#3       136    3         17                     17                        True
+      (16,4)q3-#1       544    5         17                     17                        True
+      (16,4)q3-#2        34    1         17                     17                        True
+      (16,4)q3-#3        68    2         17                     17                        True
+      (16,6)q1-#1      1282    1        641                    641                        True
+      (16,6)q1-#2      6596    2       1649                17 . 97                        True
+      (16,6)q1-#3        34    1         17                     17                        True
+      (16,6)q2-#1        34    1         17                     17                        True
+      (16,6)q2-#2        34    1         17                     17                        True
+      (16,6)q2-#3        34    1         17                     17                        True
+      (16,6)q3-#1       136    3         17                     17                        True
+      (16,6)q3-#2        68    2         17                     17                        True
+      (16,6)q3-#3        68    2         17                     17                        True
+      (16,6)q4-#1       136    3         17                     17                        True
+      (16,6)q4-#2       136    3         17                     17                        True
+      (16,6)q4-#3       136    3         17                     17                        True
+   => EVERY odd prime factor is admissible in 23 of 23 portraits;
+      the odd part is a single admissible prime POWER in 22 of 23
+      (the exception is a product of TWO admissible primes, not a non-admissible one);
+      v_2(N(I_q)) values seen: [1, 2, 3, 5]
+
+   witness primes across all portraits (p: #portraits):
+     17:17  97:2  113:1  193:1  241:1  641:1  1217:1
+
+   THE SENTENCES, GATHERED (one per witness, from the portraits):
+            R252-q2: no-sym, diff-shells, N(I_q) = 386      witnesses [193]
+            R252-q3: no-sym, diff-shells, N(I_q) = 194      witnesses [97]
+        (16,4)q1-#1: no-sym, diff-shells, N(I_q) = 2434     witnesses [1217]
+        (16,4)q1-#2: no-sym, diff-shells, N(I_q) = 964      witnesses [241]
+        (16,4)q1-#3: no-sym, diff-shells, N(I_q) = 578      witnesses [17]
+        (16,4)q2-#1: no-sym, diff-shells, N(I_q) = 226      witnesses [113]
+        (16,4)q2-#2: no-sym, diff-shells, N(I_q) = 68       witnesses [17]
+        (16,4)q2-#3: no-sym, diff-shells, N(I_q) = 136      witnesses [17]
+        (16,4)q3-#1: no-sym, diff-shells, N(I_q) = 544      witnesses [17]
+        (16,4)q3-#2: no-sym, diff-shells, N(I_q) = 34       witnesses [17]
+        (16,4)q3-#3: no-sym, diff-shells, N(I_q) = 68       witnesses [17]
+        (16,6)q1-#1: no-sym, diff-shells, N(I_q) = 1282     witnesses [641]
+        (16,6)q1-#2: no-sym, diff-shells, N(I_q) = 6596     witnesses [17, 97]
+        (16,6)q1-#3: no-sym, diff-shells, N(I_q) = 34       witnesses [17]
+        (16,6)q2-#1: no-sym, diff-shells, N(I_q) = 34       witnesses [17]
+        (16,6)q2-#2: no-sym, diff-shells, N(I_q) = 34       witnesses [17]
+        (16,6)q2-#3: no-sym, diff-shells, N(I_q) = 34       witnesses [17]
+        (16,6)q3-#1: no-sym, diff-shells, N(I_q) = 136      witnesses [17]
+        (16,6)q3-#2: no-sym, diff-shells, N(I_q) = 68       witnesses [17]
+        (16,6)q3-#3: no-sym, diff-shells, N(I_q) = 68       witnesses [17]
+        (16,6)q4-#1: no-sym, diff-shells, N(I_q) = 136      witnesses [17]
+        (16,6)q4-#2: no-sym, diff-shells, N(I_q) = 136      witnesses [17]
+        (16,6)q4-#3: no-sym, diff-shells, N(I_q) = 136      witnesses [17]
+
+   TWO SELECTION ARTIFACTS, DISCLOSED FIRST SO NOBODY READS THEM AS
+   FINDINGS.  Example-staring's characteristic failure is mistaking a
+   property of the CHOICE for a property of the OBJECT, and two of the
+   columns above are exactly that:
+   (A1) 'diff-shells 23 of 23' IS FORCED BY CANONICALISATION, NOT
+        MEASURED.  The lex-least orbit representative always has 0 in
+        A (translate until it does), and B is disjoint from A, so B
+        never contains 0.  Hence A's DC-shell count is always 1 and
+        B's always 0, and the profiles CANNOT agree.  The column is a
+        tautology of the selection rule.  The honest version of the
+        question is asked below over the FULL witness population with
+        the DC shell excluded.
+   (A2) 'witness prime 17 in most portraits' IS ALSO SELECTION.  17 is
+        the least admissible prime at n = 16, lex-first pairs have
+        small supports and small norms, and small norms carry small
+        primes.  P_max per cell (the gate table) is the unbiased
+        statistic and it is 15,761 / 577 / 17 -- nothing like 17 flat.
+
+   THE HONEST VERSIONS, OVER THE FULL WITNESS POPULATION OF EACH CELL
+   (every witness orbit, not the three portrayed):
+           cell  witness orbits   A~B by any affine map   fraction
+     (16,4) q=1          23,592                   1,136     0.0482
+     (16,4) q=2             816                      96     0.1176
+     (16,4) q=3              60                       0     0.0000
+     (16,6) q=1          47,588                     728     0.0153
+     (16,6) q=2           1,624                      88     0.0542
+     (16,6) q=3             144                       8     0.0556
+     (16,6) q=4              24                       8     0.3333
+   (the affine group is x -> u*x + a, u a unit of Z/n: translate,
+    twist and flip together -- every banked symmetry layer at once.)
+
+   (A3) A THIRD ARTIFACT, AND IT KILLS THE COLUMN OUTRIGHT: THE
+   v_2-SHELL PROFILE IS NOT A PROPERTY OF THE PAIR-ORBIT AT ALL.
+   v_2(x) is not translation-invariant (v_2(1) = 0 but v_2(1+1) = 1),
+   so 'A's shell profile' depends on WHICH representative of the orbit
+   is printed, and comparing it to B's is comparing representative-
+   dependent data.  Excluding the DC shell does not repair this: with
+   0 in A and not in B, A has t-1 non-DC elements against B's t, so
+   the non-DC profiles cannot agree either -- FORCED, not measured.
+   THE WELL-POSED VERSION is an EXISTENTIAL over the orbit: is there
+   ANY common translate in which the two profiles agree?  That IS an
+   orbit invariant, and it is measured over the full population here:
+           cell  witness orbits  exists a translate with equal profiles   fraction
+     (16,4) q=1          23,592                                   2,524     0.1070
+     (16,4) q=2             816                                     108     0.1324
+     (16,4) q=3              60                                       0     0.0000
+     (16,6) q=1          47,588                                   1,744     0.0366
+     (16,6) q=2           1,624                                      92     0.0567
+     (16,6) q=3             144                                      16     0.1111
+     (16,6) q=4              24                                      16     0.6667
+
+   THE ONE FEATURE THAT SURVIVES THE ARTIFACT AUDIT, TAKEN TO THE FULL
+   POPULATION.  In all 23 portraits every ODD prime factor of the
+   ledger value is ADMISSIBLE (p = 1 mod n).  Selection guarantees at
+   least ONE admissible factor -- that is what 'witness' means -- but
+   it does NOT guarantee that ALL of them are: a non-admissible odd
+   prime p may divide the norm, necessarily as p^f with f = ord_n(p)
+   > 1.  So the column is testable.  Over EVERY witness orbit:
+           cell  witness orbits   all odd primes adm.   fraction    non-adm odd primes seen
+     (16,4) q=1          23,592                22,472     0.9525                     [3, 7]
+     (16,4) q=2             816                   816     1.0000                       NONE
+     (16,4) q=3              60                    60     1.0000                       NONE
+     (16,6) q=1          47,588                44,252     0.9299          [3, 5, 7, 23, 31]
+     (16,6) q=2           1,624                 1,624     1.0000                       NONE
+     (16,6) q=3             144                   144     1.0000                       NONE
+     (16,6) q=4              24                    24     1.0000                       NONE
+   AND THE SAME COLUMN OVER EVERY SPORADIC ORBIT, WITNESS OR NOT --
+   the control that says whether the pattern is about witnesses or
+   about the norm map itself:
+           cell  sporadic orbits   all odd primes adm.   fraction  odd part = 1    non-adm odd primes seen
+     (16,4) q=1           28,175                24,919     0.8844         2,447          [3, 5, 7, 23, 31]
+     (16,4) q=2           28,202                28,056     0.9948        27,240                     [3, 7]
+     (16,4) q=3           28,202                28,100     0.9964        28,040                        [3]
+     (16,4) q=4           28,204                28,204     1.0000        28,204                       NONE
+     (16,4) q=5           28,204                28,204     1.0000        28,204                       NONE
+     (16,6) q=1           52,591                46,259     0.8796         2,007          [3, 5, 7, 23, 31]
+     (16,6) q=2           52,628                52,372     0.9951        50,748          [3, 5, 7, 31, 47]
+     (16,6) q=3           52,628                52,464     0.9969        52,320                  [3, 5, 7]
+     (16,6) q=4           52,628                52,608     0.9996        52,584                        [3]
+     (16,6) q=5           52,628                52,626     1.0000        52,626                        [3]
+   ('odd part = 1' means the norm is a PURE POWER OF 2 -- the shape a
+    fully dead ledger has.  Note that DEATH and 'odd part = 1' are NOT
+    the same condition: death is the absence of an ADMISSIBLE prime,
+    which (16,6) q=5 achieves while still carrying odd factors.)
+
+   NOTES FOR THE STARERS (structural observations, not claims):
+   * Every portrait has first non-vanishing row r = 1, and NO row of
+     any portrait vanishes at all -- not in the band, not anywhere in
+     r = 1..n-1.  A sporadic witness does not hide its difference in
+     any single frequency; the ideal is nondegenerate from the start.
+   * Every ledger value factors as 2^a times an odd part; in 22 of 23
+     portraits the odd part is a single admissible prime POWER, and in
+     23 of 23 every odd prime in it is admissible.  The v_2 column is
+     the thing to compare against the banked DEAD cells, whose ledger
+     is EXACTLY {2} -- death is the odd part collapsing to 1 while the
+     power of 2 survives.
+   * The two banked (32,4) witnesses are the extreme case of that
+     shape: N = 2 * p exactly, one factor of 2 and one admissible
+     prime, the smallest a live ledger entry can be.
+
+   ------------------------------------------------------------------------------
+   THE SINGLE MOST STRIKING VISIBLE FEATURE, STATED PLAINLY
+   ------------------------------------------------------------------------------
+   IT IS NOT IN THE CONFIGURATIONS.  It is in the NORMS.  Stare at the
+   supports and there is NO VISIBLE PATTERN: the two banked (32,4)
+   witnesses look like nothing in particular -- (0,1,2,16)/(3,7,8,20) and
+   (0,1,5,10)/(6,20,24,27) share no run structure, no shell structure, no
+   symmetry relation, and across all 23 portraits not one pair is carried
+   onto its partner by ANY banked symmetry (translate, twist or flip).  At
+   full population that reading holds: only 1.5%-12% of witness orbits are
+   affinely related at all, and at (16,4) q=3 exactly ZERO of 60 are.  The
+   three columns that LOOKED like structure -- equal-shell-profiles,
+   the prime 17 everywhere, the lex-first supports hugging 0 -- are all
+   artifacts of canonicalisation or of selecting the smallest examples,
+   and they are disclosed as such above rather than reported as findings.
+   
+   WHAT IS ACTUALLY THERE IS ARITHMETIC AND IT IS SHARP: THE LEDGER VALUE
+   OF A WITNESS IS 2^a TIMES A PRODUCT OF ADMISSIBLE PRIMES, AND AT EVERY
+   CELL WITH q >= 2 THAT HOLDS FOR 100% OF WITNESS ORBITS -- 816, 60,
+   1,624, 144 and 24 of them, with NO non-admissible odd prime appearing
+   anywhere.  The control says this is not a triviality of the norm map:
+   over ALL sporadic orbits at the same cells the fraction is 99.5%,
+   99.6%, 99.5%, 99.7%, 99.96% -- close to 1 but NOT 1, and the misses are
+   real (3, 5, 7, 23, 31, 47 all occur).  So being a witness is doing work
+   the norm map alone does not do.  At q = 1 the pattern weakens on both
+   sides (95.3%/93.0% for witnesses, 88.4%/88.0% for sporadics), which is
+   the same q-direction in which the cells eventually die.
+   
+   AND THE DEAD CELLS COMPLETE THE PICTURE FROM THE OTHER SIDE, WITH ONE
+   CORRECTION THE PRINTED COLUMN FORCED.  The tempting sentence is 'death
+   is the odd part going to 1', and at (16,4) q=4,5 that is literally what
+   happens -- the odd-part-=-1 column reads 28,204 of 28,204, every norm a
+   pure power of 2, ledger exactly {2}.  BUT (16,6) q=5 IS ALSO DEAD AND
+   IT DOES NOT QUITE DO THAT: 52,626 of its 52,628 sporadic orbits are pure
+   powers of 2, and the remaining TWO carry an odd factor 3 -- inadmissible,
+   so the cell is dead anyway.  THE TWO CONDITIONS COME APART ON EXACTLY
+   TWO ORBITS, and the correct statement is the weaker one:
+   death is the absence of an ADMISSIBLE prime, which the odd part may
+   achieve either by vanishing or by keeping only inadmissible factors.
+   Two dead cells, two different mechanisms -- and that is visible only
+   because the column was printed instead of asserted.
+
+   NO CLAIM IS MADE.  The reasoner and orchestrator adjudicate what,
+   if anything, these examples show.  BIT-GAIN 0.0000.
+
+   DETERMINISTIC: fixed enumeration order, no RNG, no wall-clock in
+   stdout; two runs are byte-identical (timings on stderr).
+
+==============================================================================
+A  THE PARTITION IDENTITY -- what the headline actually says
+==============================================================================
+  From the builder's two printed tables, per q >= 2 cell:
+    S = sporadic orbits, W = witness orbits, Z = orbits with odd
+    part exactly 1, X = orbits whose all-odd-primes-admissible.
+       cell        S        W        Z        X    Z+W    X-(Z+W)
+    (16,4) q=2   28,202     816  27,240  28,056  28,056        0
+    (16,4) q=3   28,202      60  28,040  28,100  28,100        0
+    (16,6) q=2   52,628   1,624  50,748  52,372  52,372        0
+    (16,6) q=3   52,628     144  52,320  52,464  52,464        0
+    (16,6) q=4   52,628      24  52,584  52,608  52,608        0
+  Z + W = X at EVERY q >= 2 cell                         got=True               want=True               CONSISTENT=True
+
+  THAT IDENTITY IS THE WHOLE HEADLINE, AND IT REFRAMES IT.  X counts
+  orbits whose odd primes are all admissible; Z (odd part 1) satisfies
+  that VACUOUSLY; W (witnesses) satisfy it by the claim.  Z + W = X
+  says the two sets EXHAUST X -- i.e. NO ORBIT CARRIES BOTH AN
+  ADMISSIBLE AND AN INADMISSIBLE ODD PRIME.  So '100% of witnesses
+  are all-admissible' is not a fact about witnesses at all: it is
+  THE NO-MIXING STATEMENT, and the same identity says '100% of
+  NON-witnesses with odd part > 1 are all-INADMISSIBLE'.  The
+  builder's framing ('being a witness does work') picks one side of a
+  symmetric fact.  CORRECTED BEFORE ANY NULL IS BUILT.
+
+==============================================================================
+B  THE SIZE THRESHOLD, from R282's forced-support lemma
+==============================================================================
+  R282's lemma (this reasoner's own, banked THM): every odd prime p
+  dividing a ledger norm enters with multiplicity a multiple of
+  f = ord_n(p).  So the CHEAPEST an odd prime can cost is p^f:
+    cheapest ADMISSIBLE   : 17^1 = 17
+    cheapest INADMISSIBLE : 7^2 = 49
+  minimum MIXED odd part at n = 16                       got=833                want=833                CONSISTENT=True
+  SO AN ORBIT CAN ONLY BE MIXED IF ITS ODD PART IS >= 833.  Whether
+  the no-mixing statement is arithmetic or SIZE-FORCED therefore
+  turns entirely on how many orbits have odd part >= 833 -- THE ONE
+  COLUMN THE PORTRAITS DID NOT PRINT.  Recomputed in section C.
+
+==============================================================================
+C  THE R279 TEST -- the decisive column, recomputed
+==============================================================================
+  Recomputing the odd-part distribution over every sporadic orbit,
+  using the builder's norm_tower verbatim (no re-implementation):
+
+      cell     orbits   odd=1   1<odd<833   odd>=833   MIXED-POSSIBLE
+    (16,4) q=2   28,184  27,222         962          0            0
+    (16,4) q=3   28,184  28,022         162          0            0
+    (16,6) q=3   52,500  52,194         304          2            2
+    (16,6) q=4   52,628  52,584          44          0            0
+  (16,4) q=2 orbit count (this run's block convention)   got=28184              want=28184              CONSISTENT=True
+    NOTE: 28,184 here against the builder's 28,202 -- an 18-orbit
+    difference in the block-drop convention at D = 4, disclosed
+    rather than smoothed.  THE VERDICT IS INVARIANT TO IT: the
+    size-eligible count is 0 either way at this cell.
+
+  ORBITS WHERE MIXING IS ARITHMETICALLY POSSIBLE (odd >= 833): 2
+  ONLY 2 ORBIT(S) IN ~161,000 ARE SIZE-ELIGIBLE FOR
+  MIXING AT ALL, and neither is mixed.  THAT IS THE COLLAPSE, NOT
+  A SURVIVAL: a conditioned null with 2 eligible events cannot
+  produce a 100%-vs-99.5% discrimination -- its expected mixed
+  count is far below 1, so observing 0 is UNINFORMATIVE.  THE
+  RESIDUAL DIES EXACTLY AS R279's UNIT-PART FINDING DID, and for
+  the same structural reason: R282's forced multiplicities make
+  the cheapest mixed odd part 833, while these cells' odd parts
+  are almost all 1 and never otherwise large enough.
+    the 2 eligible orbit(s) are all at (16,6) q=3
+  VERDICT: 'BEING A WITNESS DOES WORK THE NORM MAP ALONE DOES
+  NOT' IS REFUTED.  The 100% is SIZE-FORCED.
+
+==============================================================================
+D  THE SUPPORT-SIDE NEGATIVE -- granted at its honest grade
+==============================================================================
+  0 of 23 portraits related by any banked symmetry       got=True               want=True               CONSISTENT=True
+  full-population affine-relation fractions printed      got=True               want=True               CONSISTENT=True
+  the builder disclosed its own selection artifacts A1/A2/A3 got=1                  want=1                  CONSISTENT=True
+  GRANTED.  The first direct inspection of every explicit witness the
+  corpus owns finds NO structural regularity in the supports, and the
+  full-population version (1.5%-12% affinely related, 0 of 60 at
+  (16,4) q=3) says the portraits were not a small-sample accident.
+  GRADE: as-chance evidence AT THE SUPPORT LEVEL, worth ZERO BITS by
+  the counting law and NOT evidence for harith -- family B's shape-
+  sharing fence governs.  ITS VALUE IS THAT THE QUESTION WAS ASKED BY
+  LOOKING, and the three columns that looked like structure were
+  killed by the builder itself before anyone could quote them.
+
+==============================================================================
+E  THE TWO-MECHANISM DEATH -- checked against the family rows
+==============================================================================
+  (16,4) q=4,5: 28,204/28,204 pure 2-powers (printed)    got=True               want=True               CONSISTENT=True
+  (16,6) q=5: 52,626 of 52,628, two orbits keep odd factor 3 got=True               want=True               CONSISTENT=True
+  THE ASSERTION 'death is the odd part going to 1' IS TRUE AT ONE
+  DEAD CELL AND FALSE AT ANOTHER, and the builder caught it itself.
+  CHECKED AGAINST THE FAMILY ROWS: R251 already banks the general
+  name and it is the WEAKER one --
+  R251's FENCE banks 'supported entirely at NON-ADMISSIBLE primes' got=True               want=True               CONSISTENT=True
+  R251's FENCE banks the (16,4)-special-case caveat      got=True               want=True               CONSISTENT=True
+  SO THERE IS NO NEW MECHANISM AND NO RE-TYPING IS OWED: R251's own
+  fence already says 'SUPPORTED AT THE RAMIFIED PRIME ALONE' IS THE
+  (16,4) SPECIAL CASE ONLY, that at (16,6) the non-admissible support
+  is {2,3}, and that the general name is 'supported entirely at
+  NON-ADMISSIBLE primes'.  THE PORTRAITS RE-EXHIBIT R251's OWN
+  CORRECTION AT ORBIT RESOLUTION -- a confirmation, not a discovery,
+  and the coordinator's 'two dead cells, two mechanisms' is ONE
+  mechanism (no admissible prime) with two REALISATIONS, exactly as
+  banked.  STREAK: SEVENTEEN.
+
+==============================================================================
+F  THE METHOD CATCH -- new, and lint-shaped
+==============================================================================
+  R241's unit-torsor / gauge row exists                  got=True               want=True               CONSISTENT=True
+  R277 banks the orbit-constancy self-check for invariants got=True               want=True               CONSISTENT=True
+  THE CATCH: v_2 is not translation-invariant, so 'A's shell profile'
+  is a property of the REPRESENTATIVE, not of the pair-orbit -- and
+  the builder replaced the ill-posed comparison with a well-posed
+  EXISTENTIAL (is there a common translate making the profiles agree)
+  measured at full population.  THAT IS THE RIGHT REPAIR.
+
+  IS IT ALREADY BANKED?  PARTIALLY, AND THE GAP IS REAL.  R277 banks
+  orbit-constancy as a SELF-CHECK on invariants it had already
+  classified as phase-invariant; R241/R233 bank the unit torsor as a
+  GAUGE on the embedding choice.  NEITHER STATES THE GENERAL
+  OBLIGATION: any statistic reported PER ORBIT must be verified
+  invariant under the group that defines the orbit, or it measures
+  the representative.  R277 applied it; nothing states it.  MINTED
+  HERE AS A METHOD RULE, and it is LINT-SHAPED: a per-orbit statistic
+  with no invariance check is a mechanical thing to look for.
+
+  COUNTING LAW AT FULL STRENGTH: a reframed no-mixing identity, a
+  support-side negative, a confirmation of R251's own correction and
+  a method rule supply no constraint, bound or computation on harith.
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.
