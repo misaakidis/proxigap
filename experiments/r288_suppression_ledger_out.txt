@@ -1,0 +1,144 @@
+
+==============================================================================
+A  THE PRIZE PARAMETERS -- from R247's banked row, not assumed
+==============================================================================
+  R247 states the prize cell as (2^20, 520192, 4096, 256) got=True                want=True                CONSISTENT=True
+    n = 2^20 = 1,048,576   t = 520,192   q = 4,096   log2 p = 256
+    t is the SUBSET SIZE; q is the BAND WIDTH.  They are different
+    parameters and the round turns on not confusing them.
+  log2 C(n,t)                                          got=1048519.5076        want=1048519.5076        CONSISTENT=True
+  log2 C(n-t,t)                                        got=60962.6231          want=60962.6231          CONSISTENT=True
+  log2 M = log2[C(n,t)C(n-t,t)]                        got=1109482.1306        want=1109482.1306        CONSISTENT=True
+    and ROUTES banks these three verbatim              got=True                want=True                CONSISTENT=True
+
+==============================================================================
+B  THE TWO TARGETS RECONCILED -- and a SELF-CORRECTION
+==============================================================================
+  log2 E[N] = log2 M - q log2 p                        got=60906.1306          want=60906.1306          CONSISTENT=True
+    ROUTES banks 60906.1306                            got=True                want=True                CONSISTENT=True
+  TARGET A (the annealed framing, R85/R284/R286): E[N] = 2^60,906 > 1,
+  so a dominating model needs 60,906 BITS of suppression.  CONFIRMED.
+
+  R284/R287's figure log2 C(2^20, 4096)                got=38658.4             want=38658.4             CONSISTENT=True
+  THE SELF-CORRECTION, AND IT IS THE ROUND'S FIRST FINDING.  R284 and
+  R287 used log2 M = 38,658 -- that is C(n, q), the binomial in the
+  BAND WIDTH.  THE FAMILY SIZE IS C(n,t)C(n-t,t) = 2^1,109,482, in
+  the SUBSET SIZE.  I CONFLATED t WITH q IN MY OWN R284 ROW, and R287
+  inherited it.  The corrected union-bound target is:
+  TARGET B corrected = log2 M - 256                    got=1109226.1           want=1109226.1           CONSISTENT=True
+    against R284's stated ~38,400.  Wrong by 1,070,824 bits.
+
+  ARE A AND B THE SAME REQUIREMENT?  NO, AND THE GAP IS EXACT:
+  TARGET B - TARGET A                                  got=1048320             want=1048320             CONSISTENT=True
+  THE DIFFERENCE IS EXACTLY (q-1) log2 p = 1,048,320 BITS, and that
+  is precisely THE q-FOLD IDEAL CONDITION THE UNION-BOUND FRAMING
+  DISCARDS.  Collision at p means a prime above p contains
+  I_q = (s_1,...,s_q) -- ALL q generators -- i.e. q conditions, rate
+  p^-q.  The union bound over VALUES models only 'p divides an
+  integer', rate 1/p.  SO THE TWO ARE NOT ONE REQUIREMENT IN TWO
+  NORMALIZATIONS: THE ANNEALED FRAMING IS STRICTLY STRONGER, AND THE
+  UNION-BOUND FRAMING THROWS AWAY THE BAND.
+
+  AND THEREFORE R284's CENTRAL COMPARISON IS q = 1 ONLY.  At q = 1 the
+  two rates coincide (p^-q = 1/p) -- which is exactly the single cell
+  R284 computed, (16,1,4,2753).  At q >= 2 the annealed framing is
+  already the better one, and at the prize by:
+    multiplicity credit (extrapolated, b = 0.5783)     got=467869              want=467869              CONSISTENT=True
+    band condition discarded                           got=1048320             want=1048320             CONSISTENT=True
+    NET: union framing is WORSE by                     got=580451              want=580451              CONSISTENT=True
+  THE MULTIPLICITY CREDIT DOES NOT PAY FOR THE DISCARDED BAND.
+  R284's corrected bound is BETTER at q = 1 and WORSE at every q >= 2,
+  at the prize by 580,451 bits.  TARGET A IS THE LEDGER'S BASELINE.
+
+==============================================================================
+C  THE LEDGER -- every banked structural fact, priced against TARGET A
+==============================================================================
+  BASELINE: E[N] = 2^60,906 at the prize.  A fact earns bits only if
+  it reduces THAT, at the FIXED admissible prime harith names.
+
+  1. R282's REPAIRED FORCED-SUPPORT LEMMA (machine-checked, bce9929).
+     Statement: every odd prime factor enters with multiplicity a
+     multiple of f = ord_n(p), and f = 2^k forces p = +-1 mod 2^{v-k}.
+     R282 priced it at the prize as a density-1/16 exclusion on
+     256-bit factors -- i.e. 4 bits -- BUT THAT IS AN AVERAGE OVER p.
+     harith FIXES p (admissible, f = 1).  At a fixed admissible p the
+     lemma excludes NOTHING: f = 1 is the k = 0 branch, always allowed.
+  2. R247's CUTOFF THEOREM.  N(p) = 0 beyond the largest prime factor
+     of the fixed finite list.  R247's OWN ROW prices it at the prize:
+       R247 banks the cutoff as VACUOUS at the prize   got=True                want=True                CONSISTENT=True
+  3. R270d, char >= n+1.  Guarantees p > n; the prize p is 2^256 and
+     n = 2^20, so the condition is already met and excludes nothing.
+  4. R279's 17-FLOOR / residue-degree norm floor.  The cheapest odd
+     prime costs p^{ord_n(p)}.  At a fixed ADMISSIBLE p, ord = 1 and
+     the floor is p itself -- no constraint beyond p | N.
+  5. R281's (4t)^{phi/2} BOUND.  It caps ledger VALUES, hence caps V.
+       log2 budget = (phi/2) log2(4t)                  got=5502058             want=5502058             CONSISTENT=True
+       is the budget below log2 M (i.e. binding)?      got=False               want=False               CONSISTENT=True
+     THE BUDGET EXCEEDS THE PAIR COUNT BY ~4.4 MILLION BITS, so
+     V <= min(M, budget) = M and the bound adds NOTHING at the prize.
+  6. R84's NEAR-FLIP COUNTING.  R84 measured the near-flips as THE
+     BULK (~the full first moment), so the family is not thinned by
+     restricting to it; it enlarges no exclusion.
+  7. R284/R287's PAIR-TO-VALUE MULTIPLICITY.  Extrapolated credit
+     467,869 bits -- but it belongs to the union-bound framing, which
+     section B shows is 580,451 bits WORSE at the prize.  Against
+     TARGET A it is not a credit at all; carried at 0 with its sign
+     stated, and EXTRAPOLATED besides (R287 forbids it as a bound).
+
+  THE LEDGER, TOTALLED:
+     fact                              bits   grade         why
+     R282 forced-support lemma            0   DERIVED       constrains WHICH p, not the count at a fixed admissible p
+     R247 cutoff theorem                  0   DERIVED       banked VACUOUS at the prize by ~10.5 million bits
+     R270d char >= n+1                    0   DERIVED       already satisfied; no exclusion
+     R279 17-floor / residue floor        0   DERIVED       the f=1 branch; no exclusion at admissible p
+     R281 (4t)^{phi/2} budget             0   DERIVED       vacuous: exceeds log2 M by ~4.4M bits
+     R84 near-flip counting               0   DERIVED       the bulk, not a thinning
+     R284/R287 multiplicity               0   EXTRAPOLATED  belongs to a framing 580,451 bits worse; not a credit vs TARGET A
+  TOTAL BITS OWNED AT THE PRIZE                        got=0                   want=0                   CONSISTENT=True
+
+==============================================================================
+D  THE DOUBLE-COUNTING AUDIT
+==============================================================================
+  With every price at 0 there is nothing to double-count -- but the
+  audit is recorded because it is what a nonzero ledger would need,
+  and two pairs ARE correlated:
+   PAIR 1: R279's 17-floor IS the principal-ideal instance of R282's
+     divisibility half (R282 says so in its own statement).  Pricing
+     both would count ONE theorem twice.
+   PAIR 2: R281's budget and R287's V-growth law BOTH bound V.  A
+     ledger crediting both would count one constraint on the same
+     object twice; the binding one is min(budget, M^b).
+   INDEPENDENT: R247's cutoff (about WHICH p) and R284's multiplicity
+     (about HOW MANY distinct values) act on different indices and
+     would be additive -- if either were nonzero at the prize.
+
+==============================================================================
+E  THE DEFICIT
+==============================================================================
+  TARGET (A, the correct baseline)                     got=60906               want=60906               CONSISTENT=True
+  OWNED (derived, at the prize)                        got=0                   want=0                   CONSISTENT=True
+  DEFICIT                                              got=60906               want=60906               CONSISTENT=True
+
+  THE CORPUS OWNS ZERO OF THE REQUIRED BITS AT THE PRIZE.  Every
+  banked structural fact prices at exactly 0 there, for one of three
+  reasons, each of them the fact's OWN banked scope: it is vacuous at
+  the prize (R247, R281), it constrains WHICH prime rather than the
+  count at the fixed prime harith names (R282, R279), or it does not
+  bear on the count at all (R270d, R84).
+
+  AND THE APPEARANCE OF OWNING ~16,300 OF ~38,400 WAS AN ARTIFACT OF
+  MY OWN ERROR: both numbers came from C(n, q) where C(n,t)C(n-t,t)
+  was meant.  The corrected reading is that the mechanism priced at
+  16,300 bits was measured against a target 28 times too small, and
+  it belongs to a framing that is worse than the one it was compared
+  with.  THE HONEST ANSWER TO 'HOW MUCH DOES THE CORPUS OWN' IS NONE.
+
+  THIS IS A FACT ABOUT THE CORPUS, NOT ABOUT THE CONJECTURE.  It says
+  the banked structural facts are all either toy-scale or
+  prime-selecting, and none of them is a prize-scale count reduction.
+  IT IS NOT EVIDENCE THAT harith IS FALSE, NOR THAT IT IS TRUE.
+
+  COUNTING LAW AT ABSOLUTE FULL STRENGTH: a bookkeeping table over
+  banked facts, two self-corrections and a deficit supply no
+  constraint, bound or computation on harith.  BIT-GAIN 0.0000.
+  NO ROUTE MINTED.
