@@ -1,0 +1,935 @@
+
+==============================================================================
+SECTION 0.  ADMISSIBILITY, AND THE R266 GATE -- REPRODUCED BEFORE ANY NEW NUMBER
+==============================================================================
+   ADMISSIBILITY: mu_n <= F_p^* requires p = 1 (mod n).
+     cell (n,t)      p    p-1  p-1 mod n  admissible  zeta  #gamma!=0  orbits
+         (16,4)     17     16          0        True     3         16       1
+         (16,4)     97     96          0        True     8         96       6
+         (32,4)     97     96          0        True    28         96       3
+         (32,4)    193    192          0        True   185        192       6
+   => all four (cell, prime) pairs admissible.  The orbit column is
+      (p-1)/n = the number of mu_n-orbits on F_p^*, i.e. the number of
+      gamma-classes the derived relabeling C1 can possibly merge.
+
+------------------------------------------------------------------------------
+0a.  THE GATE: R266's BANKED COLLISION COUNTS, RECOMPUTED FROM SCRATCH
+------------------------------------------------------------------------------
+   R266 item b, banked verbatim: 'VERIFIED EXHAUSTIVELY: 0 colliding
+   pairs at every one of the 96 nonzero gamma at BOTH (16,4) and (16,6),
+   against 9,408 and 92,568 at gamma = 0'.
+
+         cell     p    #cfg      gamma   classes  colliding pairs  R266 banked   ok
+       (16,4)    97    1820          0       266             9408         9408 True
+       (16,4)    97    1820 ALL 96 !=0      1820                0            0 True
+       (16,6)    97    8008          0       784            92568        92568 True
+       (16,6)    97    8008 ALL 96 !=0      8008                0            0 True
+
+------------------------------------------------------------------------------
+0b.  THE GATE: dim ker(fold_gamma) = n/2 AT EVERY gamma (R253's form line)
+------------------------------------------------------------------------------
+         cell     p  gammas swept   dim ker set  pred n/2   ok
+       (16,4)    17            17           [8]         8 True
+       (16,4)    97            97           [8]         8 True
+       (32,4)    97            97          [16]        16 True
+       (32,4)   193           193          [16]        16 True
+   ALL GATES PASS: True
+   => R266's banked figures reproduced exactly (9,408 / 92,568 / 0 / 0)
+      and R253's ambient form line reproduced at all four (cell, prime)
+      pairs.  New numbers may now be reported.
+
+==============================================================================
+SECTION 1.  THE ALGEBRA FIRST -- WHICH CONJUGATIONS EXIST, PROVED SYMBOLICALLY
+==============================================================================
+
+------------------------------------------------------------------------------
+1a.  THE CLOSED FORM FOR THE FOLDED FREQUENCY SIDE (exact, all words)
+------------------------------------------------------------------------------
+   CLAIM (derived by hand, before coding).  With Shat_A(m) = sum_{a in A}
+   zeta^{am} the ORIGINAL frequency side and Ghat the frequency side of
+   the FOLDED word on mu_{n/2} (omega = zeta^2):
+
+       Ghat_f(r)  =  [ fhat(2r)  +  gamma * fhat(2r - 1) ] / 2 .
+
+   Proof: fold_gamma(f)(zeta^{2j}) = [(f_e)(j)*zeta^j + gamma*(f_o)(j)] *
+   zeta^{-j}, and zeta^{(j+n/2)(2r-1)} = -zeta^{j(2r-1)} folds the odd
+   rows with a sign that reassembles the FULL sum over mu_n.  VERIFIED
+   BELOW AS A MATRIX IDENTITY ON THE STANDARD BASIS, hence for ALL words
+   (both sides are F_p-linear in f) -- not a sample.
+
+         cell     p  gammas  basis words  rows r  identities  mismatches
+       (16,4)    17      17           16       8        2176           0
+       (16,4)    97      97           16       8       12416           0
+       (32,4)    97      97           32      16       49664           0
+       (32,4)   193     193           32      16       98816           0
+   => THE CLOSED FORM HOLDS IDENTICALLY: True
+      This is the engine of the whole sweep: the band row r of the
+      FOLDED word is the PENCIL of the original rows 2r and 2r-1.
+
+------------------------------------------------------------------------------
+1b.  C1 -- THE TRANSLATION CONJUGATION (available on configurations)
+------------------------------------------------------------------------------
+   CLAIM:  fold_gamma . tau_c  =  sigma_c . fold_{zeta^c * gamma},
+   with tau_c the shift by c on mu_n and sigma_c the shift by c on
+   mu_{n/2}.  Checked as an exact matrix identity for ALL c and ALL
+   gamma at every cell.
+
+         cell     p   #c  #gamma  identities  mismatches  holds
+       (16,4)    17   16      17         272           0   True
+       (16,4)    97   16      97        1552           0   True
+       (32,4)    97   32      97        3104           0   True
+       (32,4)   193   32     193        6176           0   True
+   => C1 HOLDS EXACTLY AT EVERY CELL: True
+      tau_c PERMUTES the configuration class, so C1 IS a relabeling of
+      the sparse class.  It moves gamma inside its mu_n-ORBIT and
+      nowhere else: the orbit of any gamma != 0 has size exactly n.
+
+------------------------------------------------------------------------------
+1c.  C2 -- THE AMBIENT gamma -> 1 CONJUGATION, AND WHY IT IS UNAVAILABLE
+------------------------------------------------------------------------------
+   CLAIM:  fold_gamma = fold_1 . L_gamma  with  L_c = ((1+c)/2) I +
+   ((1-c)/2) sigma, sigma the antipodal involution f -> f(-.).  Also
+   L_c L_c' = L_{c c'}, so L_gamma is invertible for gamma != 0 and ALL
+   nonzero members are conjugate ON THE AMBIENT WORD SPACE.
+
+         cell     p  fold_g = fold_1.L_g      L_c L_d = L_cd   gammas with L_g(1_A) always an indicator
+       (16,4)    17                 True                True                                    [1, 16]
+       (16,4)    97                 True                True                                    [1, 96]
+       (32,4)    97                 True                True                                    [1, 96]
+       (32,4)   193                 True                True                                   [1, 192]
+   => C2 HOLDS ON WORDS: True.  AND THE KEEP-COLUMN IS THE POINT:
+      only gamma = 1 (identity) and gamma = p-1 = -1 (the antipodal
+      relabeling, which is zeta^{n/2} and therefore ALREADY IN THE mu_n
+      ORBIT OF 1) map the configuration class to itself.  THE CLEAN
+      gamma -> 1 CONJUGATION EXISTS ONLY ON THE AMBIENT WORD SPACE.
+      On the sparse class it is a CHANGE OF OBJECT, not a relabeling --
+      which is exactly why the ambient row is gamma-constant (R253's
+      form line) while the sparse row need not be.
+
+------------------------------------------------------------------------------
+1d.  C3 -- THE STAGE-1 UNIT TWIST DOES NOT ACT BY A CONSTANT gamma (R253 b3 (iv))
+------------------------------------------------------------------------------
+   Relabeling mu_n by j -> u*j, u in (Z/n)^*, requires
+       gamma'(k) = gamma * zeta^{k(1 - u^{-1})},
+   a POSITION-DEPENDENT value unless u = 1.  #distinct values =
+   n / gcd(n, 1 - u^{-1}).
+
+       n    u   u^-1   1-u^-1 mod n #distinct gamma-p   formula   ok
+      16    3     11              6                 8         8 True
+      16    5     13              4                 4         4 True
+      16    7      7             10                 8         8 True
+      16   15     15              2                 8         8 True
+      32    3     11             22                16        16 True
+      32    5     13             20                 8         8 True
+      32    7     23             10                16        16 True
+      32   31     31              2                16        16 True
+   => reproduced, including R253's banked cell (n = 16, u = 3 -> 8 distinct): True
+      SO NO EXTRA CONJUGATION COMES FROM THE EMBEDDING GAUGE.
+
+------------------------------------------------------------------------------
+1e.  THE DERIVED VERDICT ON CONJUGATION, BEFORE ANY INVARIANT IS MEASURED
+------------------------------------------------------------------------------
+   NO CLEAN CONJUGATION gamma -> 1 EXISTS ON THE CONFIGURATION CLASS.
+     * C2 (the scaling L_gamma) IS a clean gamma -> 1 conjugation, but only
+       on the AMBIENT word space; it leaves the configuration class for every
+       gamma outside {+1, -1} (measured above, exhaustively).
+     * C1 (translation) is available on configurations and is EXACTLY the
+       mu_n action gamma -> zeta^c gamma: orbits of size n, (p-1)/n of them.
+     * C3 (the unit twist) does not act by a constant gamma at all.
+   SO THE SWEEP IS RUN RAW, and the mu_n-orbit structure is BOTH the
+   pre-registered relabeling AND a self-check: every phase-INVARIANT
+   invariant must be constant on orbits by C1 (a theorem); every
+   phase-COVARIANT one must match after the C1 phase.  THE OPEN QUESTION IS
+   WHETHER ANYTHING IS CONSTANT ACROSS ORBITS.
+
+==============================================================================
+SECTION 2.  THE SWEEP -- ALL gamma IN F_p^*, ALL CONFIGURATIONS, EXACT
+==============================================================================
+
+------------------------------------------------------------------------------
+2.1  CELL (n,t) = (16,4), p = 17   [1820 configurations, ALL 16 nonzero gamma, 1 mu_n-orbits]
+------------------------------------------------------------------------------
+   zeta = 3;  folded frequency side has 8 rows;
+   v_2 shells on Z/8: ['DC', '0', '1', '2']
+   population for EVERY invariant and EVERY gamma: all 1820 = C(16,4) configurations (no sampling, no cap)
+
+   REFERENCE gamma = 1.  INV-1a (per-shell total vanishing count) =
+      {'DC': 107, '0': 412, '1': 224, '2': 109}
+   INV-3 at gamma = 1: |image| = 1820 (= C(16,4) = 1820), colliding pairs = 0
+
+   columns: 'raw' = literal equality with the gamma = 1 value;
+            '2rel q2' = the C1 relabeling test on the phase-covariant
+                        raw band multiset (n/a when gamma is not in
+                        the mu_n-orbit of 1, i.e. not of the form
+                        zeta^c, where no relabeling to 1 exists);
+            '2can q2' = equality of the C1-CANONICALISED band multiset
+                        (the 'matched under relabeling' column proper).
+
+    gamma  orb  INV1a  INV1b  2raw q1  2raw q2  2raw q3  2rel q2  2can q2  2prof q2   INV3   verdict
+        1    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+        2    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        3    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        4    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        5    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        6    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        7    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        8    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        9    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       10    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       11    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       12    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       13    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       14    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       15    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       16    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+   --------------------------------------------------------------------------
+   ALL-MATCH rows (every invariant equal to gamma = 1 RAW):     2   (of 16)
+   RELABEL  rows (all equal UNDER the derived relabeling, raw band
+                  multiset differing by the C1 phase only)        :    14
+   MISMATCH rows (a phase-INVARIANT invariant genuinely differs)  :     0
+
+   DISTINCT VALUES OF EACH INVARIANT ACROSS THE 16 NONZERO gamma   (orbit count = 1)
+   invariant                           #distinct  = 1 (gauge)  <= #orbits  orbit-constant
+                                                                                           type
+   INV-1a shell vanishing counts               1         True        True            True  PHASE-INV
+   INV-1b shell signature multiset             1         True        True            True  PHASE-INV
+   INV-2raw band syndromes q=1                 8        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=2                 8        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=3                 8        False       False           False  PHASE-COV
+   INV-2can band syndromes q=1                 1         True        True            True  PHASE-INV
+   INV-2can band syndromes q=2                 1         True        True            True  PHASE-INV
+   INV-2can band syndromes q=3                 1         True        True            True  PHASE-INV
+   INV-2prof class-size profile q=2            1         True        True            True  PHASE-INV
+   INV-2 #distinct syndromes q=2               1         True        True            True  PHASE-INV
+   INV-2 #band-colliding pairs q=2             1         True        True            True  PHASE-INV
+   INV-3 |image| and collisions                1         True        True            True  PHASE-INV
+   type PHASE-INV = phase-invariant, RULES on the gauge/dial question;
+        PHASE-COV = only phase-COVARIANT, EXCLUDED from the ruling
+        (its within-orbit variation IS the relabeling C1, by theorem).
+
+   INV-1a IN FULL, ONE ROW PER mu_n-ORBIT (the numbers behind the verdict):
+    orbit  rep gamma   shell DC    shell 0    shell 1    shell 2
+        0          1        107        412        224        109
+   gamma=0          0          0        528        656        784   <- the degenerate member, shown for contrast only
+
+   INV-2 BAND (q=2) IN FULL, ONE ROW PER ORBIT:
+    orbit  rep gamma  #distinct band syn  #band-colliding pairs
+        0          1                 289                   5542
+   gamma=0          0                 181                  12192   <- degenerate member
+
+   THE SPREAD ACROSS NONZERO gamma (the size of the effect):
+     #band-colliding pairs (q=2): min 5542  max 5542  ratio 1.00x
+     DC-shell vanishing count   : min 107   max 107   ratio 1.00x
+
+------------------------------------------------------------------------------
+2.2  CELL (n,t) = (16,4), p = 97   [1820 configurations, ALL 96 nonzero gamma, 6 mu_n-orbits]
+------------------------------------------------------------------------------
+   zeta = 8;  folded frequency side has 8 rows;
+   v_2 shells on Z/8: ['DC', '0', '1', '2']
+   population for EVERY invariant and EVERY gamma: all 1820 = C(16,4) configurations (no sampling, no cap)
+
+   REFERENCE gamma = 1.  INV-1a (per-shell total vanishing count) =
+      {'DC': 23, '0': 82, '1': 44, '2': 26}
+   INV-3 at gamma = 1: |image| = 1820 (= C(16,4) = 1820), colliding pairs = 0
+
+   columns: 'raw' = literal equality with the gamma = 1 value;
+            '2rel q2' = the C1 relabeling test on the phase-covariant
+                        raw band multiset (n/a when gamma is not in
+                        the mu_n-orbit of 1, i.e. not of the form
+                        zeta^c, where no relabeling to 1 exists);
+            '2can q2' = equality of the C1-CANONICALISED band multiset
+                        (the 'matched under relabeling' column proper).
+
+    gamma  orb  INV1a  INV1b  2raw q1  2raw q2  2raw q3  2rel q2  2can q2  2prof q2   INV3   verdict
+        1    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+        2    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        3    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        4    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        5    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        6    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        7    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        8    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        9    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       10    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       11    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       12    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       13    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       14    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       15    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       16    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       17    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       18    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       19    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       20    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       21    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       22    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       23    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       24    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       25    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       26    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       27    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       28    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       29    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       30    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       31    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       32    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       33    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       34    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       35    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       36    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       37    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       38    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       39    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       40    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       41    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       42    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       43    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       44    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       45    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       46    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       47    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       48    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       49    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       50    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       51    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       52    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       53    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       54    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       55    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       56    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       57    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       58    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       59    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       60    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       61    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       62    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       63    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       64    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       65    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       66    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       67    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       68    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       69    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       70    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       71    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       72    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       73    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       74    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       75    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       76    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       77    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       78    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       79    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       80    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       81    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       82    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       83    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       84    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       85    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       86    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       87    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       88    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       89    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       90    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       91    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       92    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       93    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       94    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       95    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       96    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+   --------------------------------------------------------------------------
+   ALL-MATCH rows (every invariant equal to gamma = 1 RAW):     2   (of 96)
+   RELABEL  rows (all equal UNDER the derived relabeling, raw band
+                  multiset differing by the C1 phase only)        :    14
+   MISMATCH rows (a phase-INVARIANT invariant genuinely differs)  :    80
+
+   DISTINCT VALUES OF EACH INVARIANT ACROSS THE 96 NONZERO gamma   (orbit count = 6)
+   invariant                           #distinct  = 1 (gauge)  <= #orbits  orbit-constant
+                                                                                           type
+   INV-1a shell vanishing counts               6        False        True            True  PHASE-INV
+   INV-1b shell signature multiset             6        False        True            True  PHASE-INV
+   INV-2raw band syndromes q=1                48        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=2                48        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=3                48        False       False           False  PHASE-COV
+   INV-2can band syndromes q=1                 6        False        True            True  PHASE-INV
+   INV-2can band syndromes q=2                 6        False        True            True  PHASE-INV
+   INV-2can band syndromes q=3                 6        False        True            True  PHASE-INV
+   INV-2prof class-size profile q=2            6        False        True            True  PHASE-INV
+   INV-2 #distinct syndromes q=2               6        False        True            True  PHASE-INV
+   INV-2 #band-colliding pairs q=2             6        False        True            True  PHASE-INV
+   INV-3 |image| and collisions                1         True        True            True  PHASE-INV
+   type PHASE-INV = phase-invariant, RULES on the gauge/dial question;
+        PHASE-COV = only phase-COVARIANT, EXCLUDED from the ruling
+        (its within-orbit variation IS the relabeling C1, by theorem).
+
+   INV-1a IN FULL, ONE ROW PER mu_n-ORBIT (the numbers behind the verdict):
+    orbit  rep gamma   shell DC    shell 0    shell 1    shell 2
+        0          1         23         82         44         26
+        1          2         14         86         48         21
+        2          4         11         82         54         27
+        3          5         18         80         52         28
+        4         10         23        102         36         29
+        5         19         22         84         44         28
+   gamma=0          0          0        400        656        784   <- the degenerate member, shown for contrast only
+
+   INV-2 BAND (q=2) IN FULL, ONE ROW PER ORBIT:
+    orbit  rep gamma  #distinct band syn  #band-colliding pairs
+        0          1                1656                    170
+        1          2                1714                    111
+        2          4                1664                    163
+        3          5                1573                    281
+        4         10                1717                    104
+        5         19                1647                    183
+   gamma=0          0                 265                   9664   <- degenerate member
+
+   THE SPREAD ACROSS NONZERO gamma (the size of the effect):
+     #band-colliding pairs (q=2): min 104  max 281  ratio 2.70x
+     DC-shell vanishing count   : min 11   max 23   ratio 2.09x
+
+------------------------------------------------------------------------------
+2.3  CELL (n,t) = (32,4), p = 97   [35960 configurations, ALL 96 nonzero gamma, 3 mu_n-orbits]
+------------------------------------------------------------------------------
+   zeta = 28;  folded frequency side has 16 rows;
+   v_2 shells on Z/16: ['DC', '0', '1', '2', '3']
+   population for EVERY invariant and EVERY gamma: all 35960 = C(32,4) configurations (no sampling, no cap)
+
+   REFERENCE gamma = 1.  INV-1a (per-shell total vanishing count) =
+      {'DC': 370, '0': 2966, '1': 1433, '2': 743, '3': 426}
+   INV-3 at gamma = 1: |image| = 35960 (= C(32,4) = 35960), colliding pairs = 0
+
+   columns: 'raw' = literal equality with the gamma = 1 value;
+            '2rel q2' = the C1 relabeling test on the phase-covariant
+                        raw band multiset (n/a when gamma is not in
+                        the mu_n-orbit of 1, i.e. not of the form
+                        zeta^c, where no relabeling to 1 exists);
+            '2can q2' = equality of the C1-CANONICALISED band multiset
+                        (the 'matched under relabeling' column proper).
+
+    gamma  orb  INV1a  INV1b  2raw q1  2raw q2  2raw q3  2rel q2  2can q2  2prof q2   INV3   verdict
+        1    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+        2    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        3    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        4    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        5    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        6    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        7    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        8    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        9    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       10    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       11    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       12    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       13    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       14    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       15    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       16    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       17    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       18    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       19    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       20    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       21    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       22    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       23    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       24    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       25    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       26    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       27    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       28    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       29    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       30    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       31    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       32    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       33    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       34    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       35    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       36    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       37    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       38    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       39    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       40    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       41    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       42    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       43    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       44    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       45    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       46    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       47    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       48    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       49    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       50    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       51    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       52    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       53    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       54    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       55    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       56    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       57    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       58    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       59    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       60    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       61    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       62    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       63    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       64    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       65    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       66    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       67    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       68    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       69    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       70    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       71    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       72    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       73    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       74    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       75    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       76    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       77    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       78    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       79    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       80    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       81    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       82    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       83    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       84    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       85    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       86    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       87    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       88    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       89    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       90    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       91    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       92    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       93    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       94    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       95    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       96    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+   --------------------------------------------------------------------------
+   ALL-MATCH rows (every invariant equal to gamma = 1 RAW):     2   (of 96)
+   RELABEL  rows (all equal UNDER the derived relabeling, raw band
+                  multiset differing by the C1 phase only)        :    30
+   MISMATCH rows (a phase-INVARIANT invariant genuinely differs)  :    64
+
+   DISTINCT VALUES OF EACH INVARIANT ACROSS THE 96 NONZERO gamma   (orbit count = 3)
+   invariant                           #distinct  = 1 (gauge)  <= #orbits  orbit-constant
+                                                                                           type
+   INV-1a shell vanishing counts               3        False        True            True  PHASE-INV
+   INV-1b shell signature multiset             3        False        True            True  PHASE-INV
+   INV-2raw band syndromes q=1                48        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=2                48        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=3                48        False       False           False  PHASE-COV
+   INV-2can band syndromes q=1                 3        False        True            True  PHASE-INV
+   INV-2can band syndromes q=2                 3        False        True            True  PHASE-INV
+   INV-2can band syndromes q=3                 3        False        True            True  PHASE-INV
+   INV-2prof class-size profile q=2            3        False        True            True  PHASE-INV
+   INV-2 #distinct syndromes q=2               3        False        True            True  PHASE-INV
+   INV-2 #band-colliding pairs q=2             3        False        True            True  PHASE-INV
+   INV-3 |image| and collisions                1         True        True            True  PHASE-INV
+   type PHASE-INV = phase-invariant, RULES on the gauge/dial question;
+        PHASE-COV = only phase-COVARIANT, EXCLUDED from the ruling
+        (its within-orbit variation IS the relabeling C1, by theorem).
+
+   INV-1a IN FULL, ONE ROW PER mu_n-ORBIT (the numbers behind the verdict):
+    orbit  rep gamma   shell DC    shell 0    shell 1    shell 2    shell 3
+        0          1        370       2966       1433        743        426
+        1          2        365       2998       1512        744        421
+        2          4        376       3037       1483        769        396
+   gamma=0          0          0       5696       6720      11328      14400   <- the degenerate member, shown for contrast only
+
+   INV-2 BAND (q=2) IN FULL, ONE ROW PER ORBIT:
+    orbit  rep gamma  #distinct band syn  #band-colliding pairs
+        0          1                9235                  67668
+        1          2                9214                  68232
+        2          4                9194                  68960
+   gamma=0          0                2977                 300608   <- degenerate member
+
+   THE SPREAD ACROSS NONZERO gamma (the size of the effect):
+     #band-colliding pairs (q=2): min 67668  max 68960  ratio 1.02x
+     DC-shell vanishing count   : min 365   max 376   ratio 1.03x
+
+------------------------------------------------------------------------------
+2.4  CELL (n,t) = (32,4), p = 193   [35960 configurations, ALL 192 nonzero gamma, 6 mu_n-orbits]
+------------------------------------------------------------------------------
+   zeta = 185;  folded frequency side has 16 rows;
+   v_2 shells on Z/16: ['DC', '0', '1', '2', '3']
+   population for EVERY invariant and EVERY gamma: all 35960 = C(32,4) configurations (no sampling, no cap)
+
+   REFERENCE gamma = 1.  INV-1a (per-shell total vanishing count) =
+      {'DC': 185, '0': 1495, '1': 782, '2': 476, '3': 227}
+   INV-3 at gamma = 1: |image| = 35960 (= C(32,4) = 35960), colliding pairs = 0
+
+   columns: 'raw' = literal equality with the gamma = 1 value;
+            '2rel q2' = the C1 relabeling test on the phase-covariant
+                        raw band multiset (n/a when gamma is not in
+                        the mu_n-orbit of 1, i.e. not of the form
+                        zeta^c, where no relabeling to 1 exists);
+            '2can q2' = equality of the C1-CANONICALISED band multiset
+                        (the 'matched under relabeling' column proper).
+
+    gamma  orb  INV1a  INV1b  2raw q1  2raw q2  2raw q3  2rel q2  2can q2  2prof q2   INV3   verdict
+        1    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+        2    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        3    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        4    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        5    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        6    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        7    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+        8    0   True   True    False    False    False      YES     True      True   True   RELABEL
+        9    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       10    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       11    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       12    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       13    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       14    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       15    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       16    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       17    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       18    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       19    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       20    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       21    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       22    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       23    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       24    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       25    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       26    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       27    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       28    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       29    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       30    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       31    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       32    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       33    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       34    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       35    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       36    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       37    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       38    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       39    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       40    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       41    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       42    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       43    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       44    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       45    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       46    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       47    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       48    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       49    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       50    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       51    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       52    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       53    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       54    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       55    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       56    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       57    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       58    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       59    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       60    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       61    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       62    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       63    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       64    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       65    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       66    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       67    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       68    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       69    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       70    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       71    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       72    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       73    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       74    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       75    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       76    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       77    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       78    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       79    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       80    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       81    0   True   True    False    False    False      YES     True      True   True   RELABEL
+       82    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       83    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       84    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       85    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       86    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       87    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       88    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       89    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       90    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       91    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       92    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       93    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       94    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       95    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       96    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       97    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       98    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+       99    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      100    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      101    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      102    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      103    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      104    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      105    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      106    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      107    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      108    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      109    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      110    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      111    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      112    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      113    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      114    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      115    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      116    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      117    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      118    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      119    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      120    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      121    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      122    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      123    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      124    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      125    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      126    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      127    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      128    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      129    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      130    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      131    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      132    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      133    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      134    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      135    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      136    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      137    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      138    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      139    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      140    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      141    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      142    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      143    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      144    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      145    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      146    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      147    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      148    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      149    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      150    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      151    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      152    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      153    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      154    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      155    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      156    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      157    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      158    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      159    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      160    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      161    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      162    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      163    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      164    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      165    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      166    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      167    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      168    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      169    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      170    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      171    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      172    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      173    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      174    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      175    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      176    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      177    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      178    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      179    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      180    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      181    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      182    5  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      183    4  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      184    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      185    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      186    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      187    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      188    3  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      189    2  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      190    0   True   True    False    False    False      YES     True      True   True   RELABEL
+      191    1  False  False    False    False    False      n/a    False     False   True  MISMATCH
+      192    0   True   True     True     True     True      YES     True      True   True ALL-MATCH
+   --------------------------------------------------------------------------
+   ALL-MATCH rows (every invariant equal to gamma = 1 RAW):     2   (of 192)
+   RELABEL  rows (all equal UNDER the derived relabeling, raw band
+                  multiset differing by the C1 phase only)        :    30
+   MISMATCH rows (a phase-INVARIANT invariant genuinely differs)  :   160
+
+   DISTINCT VALUES OF EACH INVARIANT ACROSS THE 192 NONZERO gamma   (orbit count = 6)
+   invariant                           #distinct  = 1 (gauge)  <= #orbits  orbit-constant
+                                                                                           type
+   INV-1a shell vanishing counts               6        False        True            True  PHASE-INV
+   INV-1b shell signature multiset             6        False        True            True  PHASE-INV
+   INV-2raw band syndromes q=1                96        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=2                96        False       False           False  PHASE-COV
+   INV-2raw band syndromes q=3                96        False       False           False  PHASE-COV
+   INV-2can band syndromes q=1                 6        False        True            True  PHASE-INV
+   INV-2can band syndromes q=2                 6        False        True            True  PHASE-INV
+   INV-2can band syndromes q=3                 6        False        True            True  PHASE-INV
+   INV-2prof class-size profile q=2            6        False        True            True  PHASE-INV
+   INV-2 #distinct syndromes q=2               6        False        True            True  PHASE-INV
+   INV-2 #band-colliding pairs q=2             6        False        True            True  PHASE-INV
+   INV-3 |image| and collisions                1         True        True            True  PHASE-INV
+   type PHASE-INV = phase-invariant, RULES on the gauge/dial question;
+        PHASE-COV = only phase-COVARIANT, EXCLUDED from the ruling
+        (its within-orbit variation IS the relabeling C1, by theorem).
+
+   INV-1a IN FULL, ONE ROW PER mu_n-ORBIT (the numbers behind the verdict):
+    orbit  rep gamma   shell DC    shell 0    shell 1    shell 2    shell 3
+        0          1        185       1495        782        476        227
+        1          2        182       1555        842        460        246
+        2          4        189       1542        730        458        237
+        3          5        195       1455        788        400        246
+        4         10        181       1628        760        386        226
+        5         11        184       1525        738        470        256
+   gamma=0          0          0       3648       6720      11328      14400   <- the degenerate member, shown for contrast only
+
+   INV-2 BAND (q=2) IN FULL, ONE ROW PER ORBIT:
+    orbit  rep gamma  #distinct band syn  #band-colliding pairs
+        0          1               23442                  16390
+        1          2               23214                  16983
+        2          4               23092                  17270
+        3          5               23008                  17442
+        4         10               22833                  17793
+        5         11               23437                  16254
+   gamma=0          0                3553                 235648   <- degenerate member
+
+   THE SPREAD ACROSS NONZERO gamma (the size of the effect):
+     #band-colliding pairs (q=2): min 16254  max 17793  ratio 1.09x
+     DC-shell vanishing count   : min 181   max 195   ratio 1.08x
+
+==============================================================================
+SECTION 3.  VERDICT, STRICTLY PER THE PRE-REGISTERED READINGS
+==============================================================================
+   THE OUTPUT TABLE, COLLAPSED: number of DISTINCT values each invariant
+   takes across all nonzero gamma at each cell.  1 = matched everywhere
+   (gauge on that invariant); > 1 = a dial, and the value is the number
+   of gamma-classes the invariant separates.
+
+   invariant                              (16,4)/17     (16,4)/97     (32,4)/97    (32,4)/193   type
+     (orbit count (p-1)/n)                        1             6             3             6
+   INV-1a shell vanishing counts                  1             6             3             6   PHASE-INV
+   INV-1b shell signature multiset                1             6             3             6   PHASE-INV
+   INV-2raw band syndromes q=1                    8            48            48            96   PHASE-COV
+   INV-2raw band syndromes q=2                    8            48            48            96   PHASE-COV
+   INV-2raw band syndromes q=3                    8            48            48            96   PHASE-COV
+   INV-2can band syndromes q=1                    1             6             3             6   PHASE-INV
+   INV-2can band syndromes q=2                    1             6             3             6   PHASE-INV
+   INV-2can band syndromes q=3                    1             6             3             6   PHASE-INV
+   INV-2prof class-size profile q=2               1             6             3             6   PHASE-INV
+   INV-2 #distinct syndromes q=2                  1             6             3             6   PHASE-INV
+   INV-2 #band-colliding pairs q=2                1             6             3             6   PHASE-INV
+   INV-3 |image| and collisions                   1             1             1             1   PHASE-INV
+
+   ORBIT-CONSTANCY (C1 used as a self-check -- phase-invariant rows only,
+   where C1 makes it a THEOREM; a False here would mean the derivation is
+   wrong, not that gamma is a dial):
+     every phase-invariant invariant constant on every mu_n-orbit at every cell: True
+     the phase-COVARIANT INV-2raw constant on orbits: False  (expected False -- it relabels by the C1 phase; the per-row 'rel'
+      column above verifies that it matches AFTER that relabeling)
+
+   THE CONTROL CELL, READ FIRST:
+     (16,4) over p = 17 has mu_16 = F_17^* exactly, i.e. EXACTLY ONE
+     mu_n-orbit: all 16 nonzero gamma are C1-conjugate.  Every
+     phase-invariant invariant takes [1] distinct value(s) there --
+     the pre-registered ALL-MATCH reading, realised, where the theory says
+     it must be.  INV-2raw takes [8] values and the 'rel'
+     column is YES on all 16 rows: THE RELABELING IS DOING REAL WORK, and
+     it is doing exactly the work C1 predicts and no more.
+
+   GAUGE INVARIANTS (phase-invariant AND constant across ALL nonzero
+   gamma at ALL cells):
+     * INV-3 |image| and collisions
+   DIAL INVARIANTS (phase-invariant, yet taking > 1 value at some cell --
+   i.e. differing between gamma NOT related by the derived relabeling):
+     * INV-1a shell vanishing counts
+     * INV-1b shell signature multiset
+     * INV-2can band syndromes q=1
+     * INV-2can band syndromes q=2
+     * INV-2can band syndromes q=3
+     * INV-2prof class-size profile q=2
+     * INV-2 #distinct syndromes q=2
+     * INV-2 #band-colliding pairs q=2
+   EXCLUDED FROM THE RULING (phase-covariant only):
+     * INV-2raw band syndromes q=1
+     * INV-2raw band syndromes q=2
+     * INV-2raw band syndromes q=3
+
+
+   THE SHARPEST LINE IN THE TABLE -- COMPLETENESS OF THE RELABELING:
+     every DIAL invariant takes EXACTLY (p-1)/n distinct values at every
+     cell -- 1, 6, 3, 6 against orbit counts 1, 6, 3, 6: True
+     So the mu_n-orbit is not merely an upper bound on what the
+     relabeling can merge: IT IS EXACTLY THE EQUIVALENCE CLASS, measured.
+     The invariants separate every pair of distinct orbits and no pair
+     inside one.  There is no residual hidden conjugation left to find:
+     any further conjugation would have to merge two orbits, and the
+     measured invariants forbid it.
+
+   A METHODOLOGICAL CATCH, RECORDED BECAUSE IT NEARLY BIT:
+     (16,4) over p = 17 alone would have returned ALL-MATCH on every
+     invariant and read as GAUGE.  It does so for a STRUCTURAL reason --
+     mu_16 = F_17^* leaves exactly one orbit, so there is nothing for a
+     dial to vary over.  A one-prime sweep at the smallest admissible
+     prime is guaranteed to report gauge whether or not gamma is one.
+     THE TWO-PRIME REQUIREMENT IS LOAD-BEARING, not redundancy.
+
+   THE SIZE OF THE EFFECT, ALL CELLS:
+             cell    band-coll pairs q=2   ratio   DC-shell vanishings   ratio
+      (16,4)/p=17           5542 .. 5542    1.00            107 .. 107    1.00
+      (16,4)/p=97             104 .. 281    2.70              11 .. 23    2.09
+      (32,4)/p=97         67668 .. 68960    1.02            365 .. 376    1.03
+     (32,4)/p=193         16254 .. 17793    1.09            181 .. 195    1.08
+   These are EXACT integer counts over the FULL configuration class at
+   every gamma; the spread is not sampling noise, there is no sampling.
+
+   PRE-REGISTERED READING SELECTED: (ii) ANY-MISMATCH
+   VERDICT: gamma IS MIXED.
+
+   WHAT VARIES, EXACTLY.  The band-restricted spectral content of the folded
+   word varies with gamma.  The mechanism is the closed form proved in 1a:
+   
+           Ghat_A(r)  =  [ Shat_A(2r)  +  gamma * Shat_A(2r-1) ] / 2 ,
+   
+   so band row r VANISHES exactly when Shat_A(2r) / Shat_A(2r-1) = -gamma.
+   The distribution of that RATIO over the configuration class is NOT uniform
+   on F_p^*, so the count of configurations whose row r is extinguished is a
+   genuine function of gamma -- constant on mu_n-orbits (C1, a theorem) and
+   NOT constant across them (measured, above).  gamma SELECTS WHICH RATIO IS
+   EXTINGUISHED; that is a dial on rendered content, not a relabeling.
+   
+   AND THE DIAL HAS EXACTLY (p-1)/n SETTINGS, not more and not fewer.  FRI
+   draws gamma from the FIELD; the measured number of DISTINGUISHABLE round
+   maps on the configuration class is (p-1)/n -- at the prize scale that is
+   still ~2^256 / 2^20 = ~2^236 genuinely inequivalent members, so 'the
+   verifier steers within the pencil' (R253 b3) is steering with 2^236
+   settings, not with a gauge choice.
+   
+   WHAT DOES NOT VARY, AND WHY THE R266 THEOREM IS UNTOUCHED.  INV-3 -- the
+   size of the configuration image and its collision count -- is exactly
+   C(n,t) and 0 at every nonzero gamma at every cell, reproducing the
+   machine-checked theorem (FoldGammaInjective.lean).  INJECTIVITY IS GAUGE;
+   SPECTRAL CONTENT IS NOT.  These are compatible: an injective map can carry
+   very different band-restricted shadows.
+   
+   SCOPE, STATED AS SCOPE.  The DIAL verdict is bounded by the tested
+   invariant list and the four (cell, prime) pairs swept.  It says nothing
+   about MCA or the proximity gap, which quantify over ARBITRARY word pairs
+   on the AMBIENT row -- and on that row C2 makes every nonzero gamma exactly
+   conjugate to gamma = 1, which is the correct reading of R253's
+   'dim ker = n/2 at every gamma'.  THE TWO ROWS DISAGREE AND BOTH ARE
+   MANDATORY: gamma is GAUGE ON WORDS (C2, proved here as a matrix identity)
+   and a DIAL ON CONFIGURATIONS' BAND-RESTRICTED RENDER (measured here).
+   R266's fence travels verbatim; no claim row is minted; BIT-GAIN 0.0000.
+
+   DETERMINISTIC: no RNG is used anywhere in this file, and no wall-clock
+   time is written to stdout -- two runs are BYTE-IDENTICAL.  (Timings go
+   to stderr, hence not into the transcript.)
