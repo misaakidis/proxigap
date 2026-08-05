@@ -53100,3 +53100,166 @@ it). And the week's measured surprise is the attainment builder's: the atlas's h
 accident `7 = n/2 − 1`, and what is actually there is an **absolute set {1,2,3,7}** — the 2-adic dilation
 closure of four bounded primitives ending at Barker-7 with a hole — a structure worth exactly its measured
 scope and not one n more.
+
+---
+
+## R283 (the large sieve vs F3 — a route-shaped round, refused at typing) — **the omission claim is false and the bridge dies three independent ways: THE LARGE SIEVE IS ALREADY BANKED-REFUTED AT ONE PLACE, VACUOUS AT THE FIRST MOMENT, AND AIMED AT THE HARITH-FALSE DIRECTION AT THE SECOND.** The corpus HAS a prior large-sieve contact (streak: fifteen): `NEG.LARGESIEVE.TJ`, banked REFUTED — the proposed within-one-p sieve for the Mellin twist channels was *"the WRONG object and is vacuous"*, an exact orthogonality with *"no arithmetic input"* — and `SESSION.CORRECTIONS` names its failure mode, *"naming an inequality without computing its trivial case"*, which becomes this round's operating rule. The across-p sieve (the genuinely untyped candidate) then dies at typing: **(1) the slot mismatch** — the syndrome rows are additive-character sums evaluated at the n points of μ_n, a vanishing fraction of the residues, through an embedding that varies with p, so no fixed archimedean sequence sits in the sieve's slot; **(2) the trivial case is exact and sieve-free** — the double sum F3 wants is Fubini plus ω-counting on R247's fixed finite list, computed here exactly at (16,4) q=1 (824,320 incidences over 101 admissible primes, both sides matching; the divisor bound holds at 2.5× slack), which is R14/R47's banked 179.7-bit first-moment shape — a sieve bounding what Fubini computes exactly is the same death as the banked refutation; **(3) R85's inversion kills the second moment** — quoted verbatim, *"harith (N = 0, E[N] > 1) REQUIRES E[N²] ≫ E[N]² (condensation)"* and *"a second moment proving concentration would DISPROVE harith"* — and the sieve is an upper-bound tool for second moments, so **even a perfectly-typed sieve would arm the wrong side**. F3 is SHARPENED, not bridged: the missing object is a **lower-tail deviation tool for a deterministic count**, and no banked row names one. (2026-08-05)
+
+*Route-shaped round, gated as such. Verification in `experiments/r283_large_sieve_typing.py`, transcript in
+`experiments/r283_large_sieve_typing_out.txt` (exit 0, 12 checks, zero inconsistent; the (16,4) q=1 double
+sum enumerated exactly, both sides). **Fences verbatim: THE ROUTE IS REFUSED AT TYPING — zero bits, nothing
+proved, nothing dressed; two-row on analytic number theory; the counting law at absolute full strength;
+BIT-GAIN 0.0000.***
+
+### R283.0 The adjudication
+
+```text
+   ITEM a  THE OMISSION CLAIM IS FALSE, AND THE CORRECTION IS SCOPED.  NEG.LARGESIEVE.TJ is
+   [CORR]   banked REFUTED: the proposed "large sieve for the Mellin transforms T_j" at a FIXED
+            p is an exact orthogonality -- sharp constant p^2(p-1), "no arithmetic input",
+            vacuous -- and SESSION.CORRECTIONS records the failure mode by name: "naming an
+            inequality without computing its trivial case".  STREAK: FIFTEEN.  The scope: the
+            banked kill is the WITHIN-ONE-p sieve; the ACROSS-p arithmetic large sieve is
+            genuinely untyped, and the banked lesson is applied to it as the round's rule --
+            compute the trivial case first
+   ITEM b  THE SLOT ANALYSIS: THREE MISMATCHES, EACH SUFFICIENT.  The classical sieve bounds
+   [PREC]   sum_{q<=Q} sum*_{a mod q} |sum_m a_m e(am/q)|^2 <= (M-1+Q^2)||a||^2 for ONE fixed
+            sequence tested at the well-spaced Farey points.  Our syndrome rows S_r(delta) =
+            sum_x delta(x) g^{rx} mod p ARE additive-character sums (R247's form) -- but (1)
+            they are evaluated at the n points of mu_n, a fraction n/(p-1) of the residues,
+            while the sieve's strength IS the full-residue average; (2) the embedding g varies
+            with p, so no single archimedean sequence exists whose Farey values encode
+            collisions; (3) the collision condition is ALGEBRAIC -- p | N(I_delta), divisibility
+            of a member of R247's fixed finite list -- and the natural tool for divisibility of
+            a fixed list is omega-counting, not a sieve
+   ITEM c  THE TRIVIAL CASE, COMPUTED, AND THE p-AVERAGE WAS NEVER MISSING.  At q = 1 the
+   [EXACT]  double sum F3 wants is Fubini: sum_{p adm} N(p) = sum_delta #{adm p | N_delta}.
+   [MEAS]   ENUMERATED EXACTLY at (16,4) q=1 -- every ordered disjoint pair, every norm
+            factored: both sides equal 824,320 incidences across 101 admissible primes, and
+            the divisor bound sum log N / log 17 = 2,058,328 holds with 2.50x slack.  SO THE
+            FIRST MOMENT OVER p AT FIXED delta IS TRIVIAL omega-COUNTING -- the shape R14/R47's
+            179.7-bit statement already banks and R247's cutoff states n-free.  A LARGE SIEVE
+            BOUNDING A QUANTITY FUBINI COMPUTES EXACTLY IS VACUOUS AT TOY SCALE -- the same
+            death as NEG.LARGESIEVE.TJ, reached by that row's own lesson
+   ITEM d  THE SECOND-MOMENT QUESTION -- THE ANSWER IS NO, FOR A REASON SHARPER THAN
+   [MAND]   CIRCULARITY.  R85, verbatim: "harith (N = 0, E[N] > 1) REQUIRES E[N^2] >> E[N]^2
+            (condensation)"; "a second moment proving concentration would DISPROVE harith";
+            "The top-picked tool points opposite to the goal".  THE SIEVE IS AN UPPER-BOUND
+            TOOL FOR SECOND MOMENTS, AND AN UPPER BOUND ON E[N^2] PUSHES TOWARD CONCENTRATION
+            -- THE HARITH-FALSE DIRECTION.  harith needs the actual count at ZERO under a mean
+            of ~60,906 bits: a LOWER-TAIL deviation, which no variance upper bound delivers
+            (Paley-Zygmund uses exactly such bounds to prove N > 0, the opposite).  EVEN A
+            PERFECTLY-TYPED SIEVE WOULD ARM THE WRONG SIDE.  The wall does not need a variance
+            bound; it needs a tool class -- lower-tail large deviations for a deterministic
+            count -- that nothing banked names
+   ITEM e  VERDICT AND RESIDUAL.  THE ROUTE IS REFUSED AT TYPING, three independent ways (slot
+   [MAND]   mismatch; trivial case exact and sieve-free; direction inverted).  F3 IS SHARPENED,
+   [REG]    NOT BRIDGED: what is missing is not an averaging-order swap but a lower-tail
+            deviation tool, and naming that absence precisely is the round's one product.  THE
+            RESIDUAL USE, honest and small: in R282's LEH toy, a sieve-type inequality could
+            bound the family-averaged deviation of Frobenius-class counts from the conditioned
+            null -- builder-side statistics for a MEASUREMENT, not a route; folded into the
+            existing LEH toy spec as a note, no new commission, and NO sieve-vs-density toy is
+            specced (there is no sieve bound to compare -- the typing died before producing
+            one).  Registers otherwise unchanged: R275's N(I_4)-support; R279's REG-1/REG-2;
+            the Lean target; the LEH toy (now with the sieve note); the phi >= 32 primitive
+            question
+   FENCE   VERBATIM.  THE ROUTE IS REFUSED AT TYPING AND MAY NOT BE REVIVED WITHOUT MEETING ALL
+   [MAND]  THREE KILLS: a formulation that puts a FIXED sequence at well-spaced points, a target
+           the trivial case does not already compute, and a direction that serves N = 0 rather
+           than N > 0.  R85's INVERSION GOVERNS ALL MOMENT-METHOD PROPOSALS: any tool whose
+           output is an upper bound on E[N^2] aims at concentration, and concentration is the
+           harith-FALSE direction -- this fence generalizes NEG.LARGESIEVE.TJ's lesson from one
+           inequality to the tool class.  THE SHARPENED F3 IS AN ABSENCE STATEMENT: "no banked
+           row names a lower-tail deviation tool for a deterministic count" -- it is not an
+           invitation to import one without typing it here first.  Two-row on all analytic
+           number theory; A0 untouched.  THE COUNTING LAW AT ABSOLUTE FULL STRENGTH: a refused
+           route, an exact Fubini table and a sharpened absence supply no constraint, bound or
+           computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The obvious missing insight turns out to be neither missing nor an
+insight: the corpus already refuted a large sieve once — at a different place, for the banked reason that
+it was an identity dressed as an inequality — and applying that row's own lesson (*compute the trivial
+case first*) to the across-p candidate kills it before it types, since the double sum F3 wanted is exact
+Fubini on R247's fixed finite list, computed here to the last of its 824,320 incidences. The deeper kill
+is directional and was banked eighteen years of rounds ago in R85: harith **requires condensation**, so
+any tool whose product is a second-moment upper bound — the large sieve's entire genuine content — arms
+the concentration side, which is the harith-false side; the wall never needed a variance bound, it needs
+a lower-tail deviation tool for a deterministic count, and no banked row names one. F3 comes out of the
+round sharpened rather than bridged, the route-gate closes with zero bits, and the sieve's one honest
+residual — family-averaged statistics inside the LEH toy — is a note on a measurement spec, not a route.
+
+### R283.1 ADDENDUM — the size race, Gallagher, and the Parseval degeneration
+
+*(The round was interrupted by an API credit limit after R283.0 was drafted and resumed under a new
+session model; the orchestrator supplied a size-race analysis as a candidate obstruction, adjudicated
+here rather than accepted. Verification in the same script, sections F/G/H.)*
+
+```text
+   ITEM f  THE SIZE-RACE OBSTRUCTION IS GRANTED AND ITS ARITHMETIC IS CORRECTED -- AND THE
+   [CORR]   PROPOSED RESCUE DIES BY THE SAME ARITHMETIC.  The classical bound (M - 1 + Q^2)
+   [EXACT]  sum|a|^2 is non-trivial only when Q^2 is comparable to M, the FAMILY SIZE.  COMPUTED
+            EXACTLY: log2 C(2^20, 4096) = 38,658.4 bits, not the brief's 3.3e4 -- LOW BY ~17%,
+            the slip being 2^15 read for log2 C when log2 C = 2^15.24.  THE CONCLUSION IS
+            UNAFFECTED AND STRENGTHENED: M exceeds Q^2 = 2^512 by 38,146 BITS, so the bound
+            returns (1 + o(1))*M -- the family size itself -- against the < 1 harith needs.
+            VACUOUS BY 38,146 BITS.  THE NON-TRIVIALITY CRITERION, stated: a subfamily is
+            reachable only if log2(size) <~ 512 bits at Q = 2^256.  AND USE (i) IS REFUTED AT
+            THE PRIZE: the corpus's own candidate thin family, the flip class (R75/R84), has
+            log2 size = C(2^19, 4096)*2^4096 = 38,646.8 BITS -- over the threshold by ~38,000 --
+            and near-flips are LARGER still, since R84 measured them as THE BULK.  "Thin" in the
+            corpus's sense (a distinguished class) is not "thin" in the sieve's sense (fewer
+            than 2^512 members); nothing banked is thin in the sieve's sense, and a family that
+            small at t = 4096 would have to be parametrized by ~512 bits
+   ITEM g  GALLAGHER'S LARGER SIEVE, CHECKED BEFORE CONCLUDING AS INSTRUCTED, DOES NOT FIT --
+   [PREC]   AND THE REASON IS WHICH QUANTITY IT OUTPUTS.  (1) IT BOUNDS |S|, the sifted set's
+   [MAND]   SIZE; taking S = the ledger value set, the corpus already knows |S| EXACTLY at every
+            measured cell (23 distinct values at (16,8), 283 at (16,4) q=1, 27,736 at (32,4)
+            q=1), so the output is a bound on a measured quantity.  (2) WHAT WE NEED BOUNDED IS
+            THE COLLIDING-PRIME COUNT, which the larger sieve does not produce.  (3) AND THE
+            OCCUPANCY RUNS THE WRONG WAY: harith asserts the value set avoids class 0 mod every
+            admissible p in the window, i.e. k_p = p - 1, NEARLY FULL occupancy -- the larger
+            sieve is built to exploit THIN occupancy and is vacuous exactly in the hypothesis
+            harith asserts.  Our thinness is on the PRIME side (few primes divide), not the
+            class side.  (4) AND THE LIST-FINITENESS IT WOULD SUPPLY IS BANKED AND STRONGER:
+            R247's cutoff is "A THEOREM AND NOT A MEASUREMENT", giving N(p) = 0 NECESSARILY
+            beyond the list's largest prime factor -- exhausting a finite list beats bounding it
+   ITEM h  THE PARSEVAL DEGENERATION IS CONFIRMED, AND IT CONSOLIDATES THE ROUND INTO ONE
+   [THM]    FAILURE MODE.  On the configuration side the "frequencies" are the band rows -- few
+   [NAME]   and perfectly spaced -- and the mu_n characters are EXACTLY orthogonal (verified
+            here at n = 8, 16, 32, zero deviations), so the large-sieve inequality over them is
+            an EQUALITY with sharp constant n and no arithmetic input: it IS Parseval, which
+            R89 banks.  THIS IS THE SAME DEATH AS NEG.LARGESIEVE.TJ's, at a different place --
+            that row killed a sieve for the Mellin twist channels because they are "EXACTLY
+            orthogonal ... sharp constant p^2(p-1) with no arithmetic input".  ONE FAILURE MODE,
+            TWO PLACES: WHERE THE CRYSTAL'S CHARACTERS LIVE, A LARGE SIEVE IS AN IDENTITY.  Any
+            novelty is therefore confined to the PRIME side (a cyclotomic-integer large sieve,
+            [OK] own-knowledge, Huxley/Zhao-type, scanner-sourceable) -- but item f says the
+            size race is unwinnable there, so sourcing it is NOT LOAD-BEARING and NO SCAN IS
+            REGISTERED.  The brief's "feels obvious yet adds nothing" instinct is correct and
+            now has its mechanism
+   FENCE   VERBATIM (ADDENDUM).  THE SIZE-RACE CRITERION IS THE STANDING TEST FOR ANY FUTURE
+   [MAND]  SIEVE PROPOSAL: log2(family size) <~ 2*log2(Q) or the bound returns the family.  NO
+           BANKED SUBFAMILY MEETS IT and no round may call the flip/near-flip class "thin"
+           without this arithmetic attached.  GALLAGHER'S LARGER SIEVE IS REFUSED ON OCCUPANCY
+           DIRECTION and may not be revived without a formulation whose sifted set has THIN
+           class-occupancy.  THE PARSEVAL DEGENERATION MAY NOT BE CITED AS A RESULT: it is the
+           statement that a tool adds nothing where the characters are exactly orthogonal, and
+           it generalizes NEG.LARGESIEVE.TJ rather than extending it.  NO SCAN IS COMMISSIONED
+           for the cyclotomic large sieve; it is not load-bearing while the size race stands.
+           BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The addendum's finding, in two sentences.** The orchestrator's size-race obstruction is right and its
+arithmetic is off by 17% in the direction that makes it *stronger* — the prize family is 38,658 bits where
+2^512 was the budget, so the sieve's bound returns the family size and misses what harith needs by 38,146
+bits — and the rescue it proposes fails identically, because the flip/near-flip class the corpus calls
+thin is 38,647 bits wide and "thin" in the sieve's sense means under 512. Gallagher's larger sieve was
+checked before concluding, as instructed, and refuses on occupancy direction: it exploits *thin* class
+occupancy while harith asserts *nearly full* occupancy, it outputs the size of a set the corpus already
+measures exactly, and the list-finiteness it would supply is banked stronger as R247's cutoff theorem —
+so the round closes with one consolidated fence, **where the crystal's characters live, a large sieve is
+an identity**, which is NEG.LARGESIEVE.TJ's death promoted from one inequality to a tool class.
