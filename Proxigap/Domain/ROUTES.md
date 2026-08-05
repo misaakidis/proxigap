@@ -52518,3 +52518,131 @@ is mine: I wrote that a non-gauge γ would mean **R170's values refusal had been
 dial**, and it has not — the dial's members are the injective folds, `γ = 0` is the excluded degenerate
 member, and the crystal sits exactly there, so what the sweep actually delivers is the *derivation* of a
 fact the corpus had only been carrying — **the model has no free parameter here at all**.
+
+---
+
+## R278 (degenerate levels / Runge–Lenz — the accidental-degeneracy frame, typed) — **the frame is a LENS on family B and its assertion form is refused because it would assert harith: THE FRAME RESTATES FIBRE TRANSITIVITY IN QM VOCABULARY AND ONE SYMMETRY-SIDE COMPOSITION IS NEW.** The canonical sentence — "the vacuum level's degeneracy equals exactly the symmetry-forced count" — is R20's banked equivalence word for concept (*"harith ⟺ every fibre is a single orbit of the known symmetry group"*), so R214's restatement test fires and the frame banks as vocabulary at most, the sixth-plus lens on a family whose law reads *"no fourth family-B member is minted"*; its measured instance already exists (R127: the vacuum fibre *"carries no unforced degeneracy"*). The brief's R126 gloss is a **TYPE ERROR** — R126 is about deformation-invariant OBSERVABLES (*"no eps-INVARIANT QUANTITY IS SENSITIVE TO THE SPORADIC SECTOR"*), not about symmetries; "no known symmetry accounts for the residual degeneracy" substitutes cause for detector (streak: eleven). R100's actual verdict is NOT-A-RESULT — the Runge–Lenz template needs an ACCIDENTAL degeneracy and the triple invariant's is **FORCED** — and R106 answered it (*"nothing is hidden, so nothing can be discovered"*), so quoting it for the SPORADIC sector transfers a verdict between two different degeneracies. What is genuinely new is the composition the brief asked for, derived and scoped: **ANY SYMMETRY THAT WOULD FORCE A SPORADIC DEGENERACY MUST FAIL TO COMMUTE WITH THE EPS-FAMILY** — a T with E_eps∘T = E_eps at every eps would make the collision persist, and the measured crash to exactly zero forbids it — the symmetry-side twin of R126's argument 2, valid at the measured cells and assumed-at-the-prize exactly as R126's fence says. The lifting question's presupposition fails: the sporadics are **LIFTABLE, measured**, landing on Pauli's accidental side by the only test the corpus owns, and the corrected sentence is already R126's own — *"an index cannot see states that can be lifted."* (2026-08-05)
+
+*Composition only, no builder. Verification in `experiments/r278_degeneracy_frame.py`, transcript in
+`experiments/r278_degeneracy_frame_out.txt` (exit 0, 24 checks, zero inconsistent). Mid-round the container
+reverted the working tree to a R203-era checkpoint; recovered by `reset --hard origin/main` per the standing
+procedure and the script re-run clean on the true tree. **Fences verbatim: counting law at ABSOLUTE full
+strength — this is the prize object itself; family-B shape-sharing is zero bits; two-row on all QM
+vocabulary; R65's mod-8 exclusion untouched; the three senses of "degenerate" may not merge; BIT-GAIN
+0.0000.***
+
+### R278.0 The adjudication
+
+```text
+   ITEM a  THE CANONICAL SENTENCE IS FIBRE TRANSITIVITY IN COSTUME, AND THE RESTATEMENT TEST
+   [NAME]   FIRES.  "Degeneracy of the vacuum level" = the fibre size at the vacuum syndrome;
+   [MAND]   "symmetry-forced count" = the orbit size of the known group; "equals exactly" = the
+            fibre IS a single orbit.  That is R20's banked equivalence -- "harith <=> every fibre
+            is a single orbit of the known symmetry group <=> G acts TRANSITIVELY on each fibre"
+            -- word for concept.  FAMILY B IS A CLOSED THREE-MEMBER LIST (fibre transitivity,
+            vacuum uniqueness, band-separates) WITH A STANDING LAW: "no fourth family-B member is
+            minted".  THE FRAME IS A LENS ON FAMILY B, vocabulary at most, joining wormholes,
+            holes and the DFS among the banked lens instances.  And its measured instance exists:
+            R127's hole-mass row measured the vacuum fibre "carries no unforced degeneracy" at
+            measured cells, radial and spectral -- the frame would have to CITE that, not cover it
+   ITEM b  THE THREE CITED ROWS, CONSULTED, AND THE BRIEF'S R126 GLOSS IS A TYPE ERROR.  R20:
+   [CORR]   fair gloss WITH the direction stated -- "A SYMMETRY GROUP GIVES A LOWER BOUND ON
+   [MAND]   FIBRES, NEVER AN UPPER ONE", so symmetry cannot force an upper bound and the frame
+            must carry the unhelpful direction; the anomaly's transitivity failure is banked
+            "certified accidental by pairSep".  R100: the ACTUAL verdict is NOT-A-RESULT -- "the
+            Runge-Lenz template needs an ACCIDENTAL degeneracy" and ours "is a FORCED one" (the
+            place-2 polar decomposition) -- and R106 ANSWERED the question in R100's own
+            direction: the symmetry is H = (Z/n)^x, MANIFEST, "nothing is hidden, so nothing can
+            be discovered"; any citation of R100 as live mis-states the record.  R126: THE BRIEF
+            WRITES "which in this frame reads: no known symmetry accounts for the residual
+            degeneracy" -- but R126's conclusion is "NO eps-INVARIANT QUANTITY IS SENSITIVE TO
+            THE SPORADIC SECTOR", a statement about DETECTORS (indices), and its fence says it
+            "says nothing about harith's truth value".  "No index can SEE the sporadics" is
+            about detectors; "no symmetry ACCOUNTS FOR the degeneracy" is about causes.  THE
+            GLOSS SUBSTITUTES CAUSE FOR DETECTOR and the frame inherits the error if banked as
+            briefed.  ELEVENTH CONSECUTIVE ROUND WITH A LOAD-BEARING BRIEF ERROR
+   ITEM c  THE SCOPE SPLIT THE SEED MERGES: TWO DEGENERACIES, TWO VERDICTS, NO TRANSFER.  (1)
+   [PREC]   THE FORCED ONE -- the v2 triple invariant's collision-degeneracy, R100/R106's object:
+   [MAND]   Pauli's hypothesis fails BEFORE the construction starts, the isotropy order of a
+            manifest group.  (2) THE SPORADIC ONE -- a census collision NOT related by the known
+            group, R20's transitivity failure, "certified accidental" where measured.  THE
+            SPORADIC SECTOR IS THE CANDIDATE ACCIDENTAL DEGENERACY AND R100 SAYS NOTHING ABOUT
+            IT.  AND THE ASSERTION FORM OF THE FRAME IS FORBIDDEN OUTRIGHT: "no accidental
+            degeneracy, no hidden Runge-Lenz for the sporadic sector" IS harith -- by R20's own
+            third equivalence ("the char-p commutant is no larger than the char-0 one"), a
+            hidden operator explaining a sporadic collision is exactly a char-p commutant element
+            beyond char-0, and harith IS OPEN.  The frame may NAME the question; the declarative
+            sentence may never be written as a fact
+   ITEM d  THE ONE COMPOSITION NOT BANKED, DERIVED AND SCOPED -- THE ANSWER TO THE BRIEF'S
+   [THM]    QUESTION (i).  Searched: no banked row states it.  DERIVED: let T be fibre-preserving
+   [MAND]   FOR EVERY MEMBER of the eps-family, E_eps(T a) = E_eps(a) for all eps.  If T relates
+            a sporadic pair (T a = b), the collision PERSISTS at every eps.  MEASURED (R126's own
+            hypothesis, #163/R112): the sporadic count crashes to EXACTLY ZERO along eps.
+            CONTRADICTION.  HENCE NO SYMMETRY COMMUTING WITH THE WHOLE eps-FAMILY RELATES THE
+            MEMBERS OF ANY SPORADIC PAIR: any hidden Runge-Lenz for the sporadic sector, if one
+            exists, is eps-FRAGILE -- broken by the very deformation that lifts the degeneracy it
+            would explain.  TYPED: the SYMMETRY-SIDE TWIN of R126's argument 2 -- same measured
+            hypothesis, same one-step logic, conclusions about CAUSES where R126's is about
+            DETECTORS.  It is what the brief's gloss should have said.  SCOPE INHERITED FROM
+            R126's FENCE VERBATIM: the lifting is measured at n = 32 and three further cells and
+            "ASSUMED at the prize where the eps-deformation is not defined in the same form" --
+            this bounds candidate symmetries AT THE MEASURED CELLS, asserts nothing at the
+            prize, and decides harith in NEITHER direction: it narrows where an explanation
+            could live, not whether one exists
+   ITEM e  THE LIFTING QUESTION'S PRESUPPOSITION FAILS, AND THE "NOVEL SENTENCE" IS R126's.  The
+   [CORR]   brief asks whether the sporadics are "UNLIFTABLE-because-invisible rather than
+            unliftable-because-protected".  THE SPORADICS ARE LIFTABLE, MEASURED -- the
+            eps-family splits them to exactly zero, which IS the QM perturbation test, so the
+            sporadic sector lands on the ACCIDENTAL side of Pauli's dichotomy by the only test
+            the corpus owns; neither "unliftable" branch is available.  The corrected sentence
+            is banked inside R126 verbatim: "an index cannot see states that can be lifted" --
+            LIFTABLE is the cause, INVISIBLE the effect.  Nothing is minted.  CITE CORRECTION:
+            R202 is the wrong owner for the lifting -- R202 measured the RESPONSE LAW
+            (population-determined; q reselects); the lifting is #163 and R112, both cited
+            inside R126's row.  Right family, wrong row
+   ITEM f  THE COSTUME GUARD, PER THE BRIEF'S OWN FLAG, AND IT IS WORD-LEVEL.  THREE SENSES OF
+   [MAND]   "DEGENERATE" NOW COEXIST: (1) FIBRE-SIZE degeneracy -- two configurations, one
+            syndrome (this round's object; R20, the census); (2) a SINGULAR MEMBER of an
+            operator family -- R277's L_0, the degenerate member of the pencil; (3) a
+            construction that COLLAPSES -- R263's RT cut, FOLDTRANS.INDUCTION.DEGENERATE.  NO
+            INFERENCE MAY CROSS THE SENSES: "the crystal sits at the degenerate member (R277)"
+            and "the vacuum level is non-degenerate (harith)" use different words spelled the
+            same, and composing them would be the two-relations trap exactly.  AND THE WORD
+            "LEVEL" GETS THE SAME GUARD: the census collision is a degeneracy of the SYNDROME
+            map E; the seed's "energy level" imports a Hamiltonian eigenvalue, the corpus's
+            energy Q (broken bonds) is a DIFFERENT map from E, and no banked row identifies
+            E-fibres with Q-levels.  The frame must be stated for E and drop the word "energy".
+            R65's mod-8 exclusion: untouched
+   FENCE   VERBATIM.  THE FRAME'S ASSERTION FORM IS FORBIDDEN: "no accidental degeneracy" IS
+   [MAND]  harith and harith is open -- the frame names a question and no round may quote it as a
+           fact, nor dress family-B shape-sharing as evidence the answer is "as-chance" OR
+           "structured" (ZERO BITS).  THE LENS VERDICT GOVERNS: not a fourth family-B member,
+           vocabulary at most, R127's measured instance cited.  THE SYMMETRY BOUND (item d) IS
+           SCOPED TO THE MEASURED CELLS with R126's assumed-at-the-prize clause verbatim, decides
+           harith in neither direction, and may not be cited as "no hidden symmetry exists" --
+           it says any such symmetry is eps-fragile WHERE THE LIFTING IS MEASURED, nothing more.
+           R100/R106's verdict is about the FORCED degeneracy and MAY NOT BE QUOTED FOR THE
+           SPORADIC SECTOR.  R126 IS ABOUT INDICES, NOT SYMMETRIES, and the brief's gloss may
+           not propagate.  THE THREE SENSES OF "DEGENERATE" MAY NOT MERGE and "level" means
+           E-fibre, never Q-eigenvalue.  Two-row on all QM vocabulary; R65 untouched.  THE
+           COUNTING LAW AT ABSOLUTE FULL STRENGTH: a lens, a corrected gloss, a scoped bound and
+           a costume guard supply no constraint, bound or computation on harith.  BIT-GAIN
+           0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The physicist's canonical sentence turns out to be one the corpus
+already owns twice over — as R20's fibre-transitivity equivalence, of which it is a word-for-concept QM
+costume, and as R127's measured vacuum-fibre instance — so the frame types as a **lens on family B**,
+whose closed three-member law forbids the mint, and its declarative form is refused for the stronger
+reason that *"no accidental degeneracy"* simply **is** harith, which is open. The brief's one genuinely
+new question has a genuinely new answer: composing R126's measured lifting with R20's fibre-preserving
+formulation yields that **any symmetry that would force a sporadic degeneracy must fail to commute with
+the eps-family** — the symmetry-side twin of "protection implies blindness", valid where the lifting is
+measured and silent at the prize — while the brief's own gloss of R126 had substituted cause for detector,
+the eleventh consecutive load-bearing brief error. And the lifting dichotomy dissolves on its
+presupposition: the sporadics are **liftable, measured, to exactly zero**, which by Pauli's own test puts
+them on the accidental side and makes them invisible to protected indices for the reason R126 already
+banked — *an index cannot see states that can be lifted* — so the frame's "one novel sentence" was written
+two hundred rounds ago, and what this round adds is only the guard that keeps three spellings of
+"degenerate" from ever being composed.
