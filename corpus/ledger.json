@@ -16408,6 +16408,73 @@
           "under": "Method item (e): \"the R279 null rule's FIRST SCOPE TEST resolves — it binds SIGNIFICANCE claims against a null, not relation coordinates\", so carrying R_cond as a sensitivity column while keeping R/d as the registered coordinate was the right reading. The rule's home is R279's row; this is its first scope determination."
         }
       ]
+    },
+    "THE.FORCED.SUPPORT.LEMMA.HOLDS.IN.THE.PLUS.MINUS.ONE.TOWER.AND.CONSTRAINS.THE.PRIZE.AT.DENSITY.ONE.SIXTEENTH": {
+      "cluster": "the norm ledger",
+      "emp_flag": true,
+      "fence": "THE LEMMA IS BANKED IN ITS REPAIRED FORM ONLY: the brief's +1-only congruence clause is FALSE (ord_16(31) = 2 with 31 = 7 mod 8) and may never be cited; NEAR-ADMISSIBLE MEANS THE +-1 TOWER. The budget leg is q = 1 AND x_1 != 0 ONLY (R281's fence travels; at q >= 2 the atlas's own rows break the budget via x_1 = 0 pairs). THE PRIZE-SCALE CONSTRAINT IS A CONGRUENCE ON A q=1 OBJECT and may not be quoted against the q = 4096 prize without R247's caveat attached verbatim: THE LEDGER AS BUILT DOES NOT EXIST AT q > 1. The brief's \"generic primes excluded by size alone\" is REFUTED and may not be repeated: 3^{2^18} is INSIDE the q=1 budget by a factor of ~13. The reduction (sect. 1) is FRAMING -- R247's equivalence quantified over delta -- and asserts nothing. PRIZE LANE, COUNTING LAW AT ABSOLUTE FULL STRENGTH: a repaired elementary lemma and a density-15/16 congruence exclusion supply no constraint, bound or computation on harith beyond what R247/R281 already bank. BIT-GAIN 0.0000. NO ROUTE MINTED.",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "THE FORCED-SUPPORT LEMMA IS TRUE ONLY AFTER A ±1 REPAIR, AND THE GENERIC-PRIME EXCLUSION CLAIM IS REFUTED AT THE PRIZE",
+      "id": "THE.FORCED.SUPPORT.LEMMA.HOLDS.IN.THE.PLUS.MINUS.ONE.TOWER.AND.CONSTRAINS.THE.PRIZE.AT.DENSITY.ONE.SIXTEENTH",
+      "note": "R282 items b/c, adjudicating notes/equidistribution_attempt.md (467e633). Verification experiments/r282_equidistribution_adjudication.py, transcript ..._out.txt (exit 0, 26 checks, zero inconsistent; exhaustive at t = 2,3,4,8, seeded 40k samples at t = 5,6,7). LEAN REGISTER OPENED: the repaired lemma against mathlib's cyclotomic splitting, ~half-day, not commissioned. The brief predicted one of its own errors and had two (the missing -1 branch; the 3^{2^18} exclusion claim) -- streak at fourteen, both found by computation.",
+      "object": "the norm ledger",
+      "payoff": "Every ledger norm's odd support is confined to the +-1 congruence tower with residue-degree multiplicity, verified with zero exceptions over >45,000 factored values, and the prize-scale form is a real density-15/16 exclusion on a q=1 object.",
+      "statement": "R282b/c, THE FORCED-SUPPORT LEMMA, REPAIRED, VERIFIED, AND PRICED AT THE PRIZE. (b) THE DIVISIBILITY HALF IS A THEOREM AT GENERAL q: Q(zeta_n)/Q is abelian, an odd p is unramified with every prime above it of the SAME residue degree f = ord_n(p), and N(I) = prod_P N(P)^{v_P(I)}, so v_p(N(I)) IS A MULTIPLE OF f FOR EVERY IDEAL I -- one line, composed from R280's closed-point row (f = ord_n(l)) and norm multiplicativity; R279's H4 is its principal-ideal instance. THE CONGRUENCE CLAUSE AS THE BRIEF WROTE IT (\"f = 2^k requires p = 1 mod 2^{v-k}\") IS FALSE: ord_16(31) = 2 with 31 = 7 mod 8 -- the -1 branch of (Z/2^v)^* = <-1> x <3> is dropped. THE REPAIR, derived and verified exhaustively at v = 4, 5, 6, all k: for 1 <= k <= v-2, ord_n(p) DIVIDES 2^k IF AND ONLY IF p = +-1 mod 2^{v-k} (k = 0 remains p = 1 mod 2^v exactly). SO THE LEMMA, REPAIRED: every odd prime factor p of any ledger norm at n = 2^v enters with multiplicity a multiple of f = ord_n(p), lies in the +-1 tower (f = 2^k forces p = +-1 mod 2^{v-k}), and satisfies p^f <= the budget, which at q = 1 with x_1 != 0 is R281's (4t)^{phi/2} (no banked budget exists at q >= 2). The 17-floor survives the repair (7^2 = 49 > 17 on the -1 branch). VERIFIED WITH ZERO EXCEPTIONS: >45,000 nonzero (16,t) q=1 norms factored -- exhaustive at t = 2, 3, 4, 8, seeded 40k samples each at t = 5, 6, 7 -- zero violations of multiplicity, congruence, or budget; observed residue degrees {1, 2, 4} all conformant; the banked q=2 odd factors (17, 97, 113, 241, 593, 3, 7) all in the +-1 tower; R247's (16,8) admissible list all 1 mod 16. (c) F1, THE PRIZE-SCALE STRENGTH, WITH THE BRIEF'S SECOND ERROR REFUTED BY COMPUTATION: the brief's \"fully generic primes are excluded by size alone (3^{2^18} at the prize)\" fails -- log2(3^{2^18}) = 415,488 bits against the q=1 budget (phi/2) log2(4t) ~ 5.5M bits, INSIDE by a factor of ~13. THE HONEST TABLE: p^{2^k} <= budget caps log2 p at budget/2^k, so 256-bit primes are ADMITTED at every k <= 14 and EXCLUDED at k >= 15 -- A 256-BIT PRIME DIVIDING A q=1 PRIZE NORM MUST SATISFY p = +-1 mod 64, a subgroup of density 1/16 of (Z/2^20)^*. VERDICT ON F1: NOT toy-scale-only but q=1-SCALE-ONLY, the sharper limit -- the exclusion is real (density 15/16) and attaches to an object that R247 says does not exist as built at the prize's q = 4096. Both limits stated, neither softened. THE REDUCTION (sect. 1) IS A RESTATEMENT OF R247's EQUIVALENCE QUANTIFIED OVER DELTA, banked as framing; R275's register is its (32,4,q>=4) instance.",
+      "status": "THM",
+      "track": "prize",
+      "edges": [
+        {
+          "to": "THE.SUBSTRATE.RING.OWNS.THE.DEDEKIND.ZETA.AND.THE.CENSUS.OWNS.A.FINITE.EXCERPT.WITH.NO.POLE.TO.READ",
+          "kind": "definition"
+        },
+        {
+          "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
+          "kind": "definition"
+        }
+      ]
+    },
+    "LEH.IS.HYBRID.E1.IS.A.GENUINE.HYPOTHESIS.WITHOUT.BANKED.TECHNOLOGY.AND.E2.IS.HARITH.IN.COSTUME": {
+      "cluster": "harith",
+      "fence": "LEH IS REGISTERED AND NEVER ASSERTED. E2 MAY NOT BE CITED AS \"REDUCED\": it is harith-in-costume (the as-chance clause relocated to Frobenius classes, one epsilon short of the statement), and the epsilon is exactly what #139-style concentration must close -- expectation-to-certainty is the R85/R86 second-moment wall, banked CIRCULAR. E1'S TECHNOLOGY GAP TRAVELS WITH ANY CITATION: the banked machinery (R14/R47, R89's Parseval) controls averages OVER DELTA AT FIXED p; Chebotarev is a distribution OVER PRIMES; no banked row bridges the two averages, and F3 is the standing kill. THE TOY FALSIFICATION IS SPECCED, NOT COMMISSIONED, and its null MUST carry the forced-support conditioning (the R279 rule -- the constraint goes IN the null). PRIZE LANE, COUNTING LAW AT ABSOLUTE FULL STRENGTH: a hybrid-typed hypothesis and a framing supply no constraint, bound or computation on harith. BIT-GAIN 0.0000. NO ROUTE MINTED.",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "F3 fires as the technical kill",
+      "id": "LEH.IS.HYBRID.E1.IS.A.GENUINE.HYPOTHESIS.WITHOUT.BANKED.TECHNOLOGY.AND.E2.IS.HARITH.IN.COSTUME",
+      "note": "R282 items a/d. Verification experiments/r282_equidistribution_adjudication.py sections A and E. THE TOY SPEC (builder-ready, not commissioned): residue-degree/congruence-class distribution of actual odd ledger factors at n = 16, 32, per-orbit weighting, q = 1 and the banked q = 2 rows; NULL = Chebotarev density RESTRICTED to forced-support-admissible classes (order 2^k with p^{2^k} <= the cell budget); uniform-vs-biased pre-registered two-sided; the R282 section-C f-table {1: 1087219, 2: 107397, 4: 32326} (pair-weighted, pilot only) is the shape. Cost: hours.",
+      "object": "harith",
+      "payoff": "The equidistribution frame is typed before anyone spends on it: one half has a falsifiable toy and no machinery, the other half is the question itself; the specced toy is the only fundable piece.",
+      "statement": "R282a/d, LEH TYPED AND THE REDUCTION FRAMED. (a) THE REDUCTION IS A RESTATEMENT: \"harith <=> the union over delta of the f=1 slice of supp(N(I_delta)) avoids [n+1, 2^256]\" is R247's equivalence (E) quantified over delta -- the definition of the census's emptiness re-worded -- BANKED AS FRAMING ONLY, inheriting R247's caveat that the integer ledger does not exist as built at q > 1 (the prize is q = 4096); R275's register is its (32,4,q>=4) instance. (d) LEH IS HYBRID AND EACH HALF GETS ITS OWN LABEL. E1 (Chebotarev equidistribution among ledger prime factors) is a GENUINE STRUCTURED SUB-HYPOTHESIS: falsifiable toy form, unconditional partial technology exists in its field, not harith re-worded. E2 (anti-smoothness: for all but negligibly many delta the f=1 slice lies above 2^256) IS HARITH-IN-COSTUME: the as-chance clause relocated to Frobenius classes, one epsilon short of the statement itself -- F2 CONFIRMED as the E2 half, since the epsilon E2 leaves is exactly what #139-style concentration must close, and expectation-to-certainty is the R85/R86 second-moment wall, banked CIRCULAR. F3 CONFIRMED AS THE TECHNICAL KILL, as the brief itself ranked it: the Ramanujan-basis/Parseval machinery (R14/R47's 179.7-bit concentration, R89's identity) controls averages OVER DELTA AT FIXED p (or over rows at fixed delta); E1 needs a distribution OVER PRIMES at fixed or family-summed delta; NO BANKED ROW BRIDGES THE TWO AVERAGES, and Chebotarev itself is about ALL primes, not ledger-weighted ones. THE TOOL NAMED DOES NOT REACH THE AVERAGE NEEDED -- E1 is a hypothesis with no banked technology pointing at it. WHAT LEH DOES NOT GIVE, stated per the brief's own (c): no route past the three walls; E1/E2 at the prize are as open as harith; the value is the reduction's SHAPE plus the forced-support lemma, which stands independently.",
+      "status": "DERIV",
+      "track": "prize",
+      "edges": [
+        {
+          "to": "THE.FORCED.SUPPORT.LEMMA.HOLDS.IN.THE.PLUS.MINUS.ONE.TOWER.AND.CONSTRAINS.THE.PRIZE.AT.DENSITY.ONE.SIXTEENTH",
+          "kind": "needs"
+        }
+      ]
+    },
+    "THE.ATTAINMENT.SET.IS.ABSOLUTE.ONE.TWO.THREE.SEVEN.THE.DILATION.CLOSURE.OF.FOUR.PRIMITIVES.ENDING.AT.BARKER.SEVEN": {
+      "cluster": "the sporadic sector",
+      "emp_flag": true,
+      "fence": "THE SET IS MEASURED TO n = 32 AND DILATION-FORCED UPWARD ONLY: the phi >= 32 primitive question is OPEN and no round may claim {1,2,3,7} is complete for all n. R281's THEOREM AND ITS FENCE ARE UNTOUCHED (q = 1, x_1 != 0); what is superseded is only the hold-set PARAMETRIZATION -- the atlas's data was never wrong. \"BARKER\" IS [OK] OWN-KNOWLEDGE VOCABULARY until a scanner sources the negacyclic sequence literature: the textbook Barker property is APERIODIC autocorrelation <= 1, the property used here is PERFECT NEGACYCLIC with a hole, and the identification is a coincidence of objects, not an explanation -- the finding is the FOUR-PRIMITIVE DILATION CLOSURE. The mechanism vocabulary (autocorrelation) has its banked home in R73's row and is not minted. PRIZE-LANE ARITHMETIC: a measurement, not a route. COUNTING LAW AT FULL STRENGTH. BIT-GAIN 0.0000. NO ROUTE MINTED.",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "the attainment set is ABSOLUTE, {1,2,3,7} — t = n/2−1 was the n = 16 accident 7 = 16/2−1",
+      "id": "THE.ATTAINMENT.SET.IS.ABSOLUTE.ONE.TWO.THREE.SEVEN.THE.DILATION.CLOSURE.OF.FOUR.PRIMITIVES.ENDING.AT.BARKER.SEVEN",
+      "note": "R282 item e, consuming builder 099f115 (experiments/attainment_charac.*, read in full; reading (ii) fired as pre-registered; exposure disclosed, post-hoc labels honest; equality case 1 re-verified empirically at n = 4, 8, 16 before the reduction was trusted at n = 32). REGISTERS: R281's attainment register CLOSED SUPERSEDED by this row; the phi >= 32 primitive question recorded OPEN (3^32 direct out of range; no commission opened).",
+      "object": "the sporadic sector",
+      "payoff": "The (4t)^{phi/2} equality class is completely characterized at n <= 32: an absolute four-element t-set generated by dilation from bounded primitives, replacing a small-n accidental parametrization.",
+      "statement": "R282e, THE ATTAINMENT CHARACTERIZATION CONSUMED (builder 099f115): READING (ii) FIRED. The attainment set for R281's (4t)^{phi/2} bound at n = 32 is {1, 2, 3, 7} -- t = 15 = n/2 - 1 does NOT attain and t = 7 DOES -- so R281's hold-set parametrization {t <= 3} union {t = n/2 - 1} WAS A SMALL-n ACCIDENT, the n = 16 coincidence 7 = 16/2 - 1. The atlas's data was never wrong; the parametrization was. WHAT REPLACES IT, measured and mechanism-backed at n <= 32: an ABSOLUTE attaining t-set {1, 2, 3, 7} for n >= 16, generated as the 2-ADIC DILATION CLOSURE OF FOUR BOUNDED PRIMITIVES -- the singleton (t = 1), the full-support doublet at phi = 2 (t = 2), the one-hole anti-aligned triple at phi = 4 (t = 3, the 16 attaining u exactly the negacyclic-shift images of (a, b, -a, 0), set equality), and BARKER-7-WITH-A-HOLE at phi = 8 (t = 7, all 64 attaining u one G-orbit of +++--+- with the hole appended, set equality) -- WITH NO PRIMITIVE AT phi = 16 (exhaustive: every attaining u with t >= 2 at n = 32 has single-parity support and dilates down to an attaining u at phi = 8). THE REDUCTION USED: attainment <=> flip pair whose fold u solves u(x) u(x^-1) = t in Z[x]/(x^phi + 1) over {0,+-1} -- PERFECT NEGACYCLIC AUTOCORRELATION, an exact integer test; equality case 1 (attaining => flip) is R281's theorem AND was re-verified empirically by full pair enumeration at n = 4, 8, 16 before the reduction was trusted at n = 32. STRUCTURE TESTS all exact: t = 2 attains iff support spacing exactly phi/2 (the lag-phi/2 negacyclic autocorrelation vanishes identically); the dilation tower is exhaustive at phi = 16. CONSEQUENCE (dilation direction only): {1, 2, 3, 7} attain at every larger n = 2^k, consistent with the atlas's (64,2) hold cell; whether new primitives appear at phi >= 32 is OPEN and unclaimed. THE BARKER IDENTIFICATION, TWO-ROW TYPED: the set equality is EXACT/measured; the name \"Barker\" is [OK] vocabulary (textbook Barker = aperiodic autocorrelation <= 1; the property here is perfect negacyclic with a hole; one word has both properties -- a coincidence of objects until sourced). The finding is the four-primitive dilation closure; Barker is its most famous member's name, not its explanation.",
+      "status": "MEASURED",
+      "track": "prize",
+      "edges": [
+        {
+          "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
+          "kind": "definition"
+        },
+        {
+          "to": "THE.PAIRING.IS.THE.AUTOCORRELATION.AND.THE.BAND.IS.A.RULE.FOR.NO.GROUP",
+          "kind": "definition"
+        }
+      ]
     }
   }
 }

@@ -52984,3 +52984,119 @@ with zero violations and exactly nine attainments across the atlas — while the
 measured and becomes the round's one new register. And the method ledger grows twice: the builder's
 exposure disclosure held the freeze auditable, and my own R279 null rule met its first scope test —
 it binds significance verdicts, not relation coordinates, and the builder read it exactly right.
+
+---
+
+## R282 (the orchestrator's equidistribution attempt, adjudicated; the attainment characterization consumed) — **the brief predicted one of its own errors and had two: THE FORCED-SUPPORT LEMMA IS TRUE ONLY AFTER A ±1 REPAIR, AND THE GENERIC-PRIME EXCLUSION CLAIM IS REFUTED AT THE PRIZE.** The lemma's divisibility half is a clean theorem at general q — Q(ζ_n)/Q abelian, every prime above odd p of the same residue degree f = ord_n(p), so `v_p(N(I))` is a multiple of f (R279's H4 for ideals, composed with R280's closed-point row) — but the congruence clause *"f = 2^k requires p ≡ 1 mod 2^{v−k}"* is **FALSE AS STATED**: `ord₁₆(31) = 2` with `31 ≡ 7 mod 8` — the clause drops the −1 branch of `(ℤ/2^v)^* = ⟨−1⟩×⟨3⟩`. THE REPAIR, derived and verified exhaustively at v = 4,5,6: **ord | 2^k ⟺ p ≡ ±1 mod 2^{v−k}** — "near-admissible" means the ±1 tower. The repaired lemma survives its exhaustive check: **>45,000 ledger norms at (16,t) factored (exhaustive t = 2,3,4,8; 40k samples each t = 5,6,7), ZERO exceptions** to multiplicity, congruence, and R281's budget. At the prize the brief's *"fully generic primes are excluded by size alone (3^{2^18})"* is **REFUTED**: 3 at full order costs 415,488 bits against a q=1 budget of ~5.5M — inside thirteen times over. The honest F1: a 256-bit prime dividing a q=1 prize norm must have order ≤ 2^14, i.e. **p ≡ ±1 mod 64 — a density-15/16 exclusion, weak but not vacuous — under R247's caveat that at q = 4096 the integer ledger does not exist as built**. LEH types HYBRID (E1 genuine sub-hypothesis, E2 harith-in-costume; F2 confirmed as the E2 half), and **F3 fires as the technical kill**: the banked machinery controls δ-averages at fixed p, Chebotarev is a p-average, and nothing banked bridges them. The attainment builder (099f115) fired its reading (ii): **the attainment set is ABSOLUTE, {1,2,3,7} — t = n/2−1 was the n = 16 accident 7 = 16/2−1** — the dilation closure of four primitives ending at Barker-7-with-a-hole; R281's register closes superseded. (2026-08-05)
+
+*Adjudicates `notes/equidistribution_attempt.md` (467e633) and consumes builder 099f115
+(`experiments/attainment_charac.*`, read in full). Verification in
+`experiments/r282_equidistribution_adjudication.py`, transcript in
+`experiments/r282_equidistribution_adjudication_out.txt` (exit 0, 26 checks, zero inconsistent; seed
+282282 for the sampled thirds; the ±1 subgroup identity verified exhaustively). Curator sweep 7 (43b8f51)
+noted, no action. **Fences verbatim: PRIZE LANE, counting law at absolute full strength; the reduction is
+FRAMING and asserts nothing; LEH is REGISTERED, never asserted; BIT-GAIN 0.0000 expected, required, and
+delivered.***
+
+### R282.0 The adjudication
+
+```text
+   ITEM a  THE REDUCTION IS A RESTATEMENT AND BANKS AS FRAMING.  "harith <=> the union over
+   [PREC]   delta of the f=1 slice of supp(N(I_delta)) avoids [n+1, 2^256]" is R247's
+            equivalence (E) quantified over delta -- the DEFINITION of the census's emptiness,
+            re-worded.  It inherits R247's caveat verbatim: THE LEDGER AS BUILT DOES NOT EXIST
+            AT q > 1, and the prize is q = 4096.  R275's register is indeed the (32,4,q>=4)
+            instance -- that citation holds
+   ITEM b  THE LEMMA: HALF THEOREM, HALF FALSE, REPAIRED, THEN VERIFIED WITH ZERO EXCEPTIONS.
+   [THM]    THE DIVISIBILITY HALF (general q, any ideal): the extension is abelian, every prime
+   [CORR]   above odd p has the same f = ord_n(p), and N(I) = prod p^{f v_P} -- v_p(N(I)) is a
+   [EXACT]  multiple of f.  One line, composed from R280's closed-point row + norm
+            multiplicativity; R279's H4 is its principal-ideal instance.  THE CONGRUENCE CLAUSE
+            AS WRITTEN IS FALSE -- ord_16(31) = 2 with 31 = 7 mod 8, the -1 branch of
+            (Z/2^v)^* = <-1> x <3> dropped -- AND THE BRIEF PREDICTED THIS OF ITSELF.  THE
+            REPAIR: for 1 <= k <= v-2, ord_n(p) | 2^k <=> p = +-1 mod 2^{v-k} (k = 0 stays
+            p = 1 mod 2^v), verified exhaustively at v = 4, 5, 6.  NEAR-ADMISSIBLE MEANS THE
+            +-1 TOWER.  The 17-floor citation survives the repair (7^2 = 49 > 17 on the -1
+            branch).  VERIFICATION: >45,000 nonzero (16,t) q=1 norms factored -- exhaustive at
+            t = 2, 3, 4, 8, seeded 40k samples at t = 5, 6, 7, stated not mixed -- ZERO
+            violations of multiplicity, congruence, or R281's (4t)^{phi/2} budget; observed
+            residue degrees {1, 2, 4} all conformant; the banked q=2 odd factors (17, 97, 113,
+            241, 593, 3, 7) all in the +-1 tower; R247's (16,8) admissible list all 1 mod 16.
+            LEAN REGISTER OPENED (alive): order/degree arithmetic + norm multiplicativity
+            against mathlib's cyclotomic splitting, ~half-day, NOT commissioned
+   ITEM c  F1: THE PRIZE-SCALE STRENGTH, AND THE SECOND ERROR.  The brief claims "fully generic
+   [CORR]   primes (f = 2^{v-2}) are excluded by size alone (3^{2^18} at the prize)".  COMPUTED:
+   [MEAS]   log2(3^{2^18}) = 415,488 bits against the q=1 budget (phi/2) log2(4t) ~ 5.5M bits
+            -- INSIDE BY A FACTOR OF ~13.  REFUTED.  The honest table: p^{2^k} <= budget caps
+            log2 p at budget/2^k, so 256-BIT PRIMES ARE ADMITTED AT ALL k <= 14 AND EXCLUDED AT
+            k >= 15 -- a 256-bit prime dividing a q=1 prize norm must satisfy p = +-1 mod 64, a
+            subgroup of density 1/16.  VERDICT: NOT toy-scale-only but q=1-SCALE-ONLY, the
+            sharper limit -- the constraint is real (density-15/16 exclusion) and it attaches
+            to an object (the integer ledger) that R247 says DOES NOT EXIST at the prize's
+            q = 4096.  Both limits stated, neither softened
+   ITEM d  LEH TYPED: HYBRID, EACH HALF LABELLED.  E1 (Chebotarev among ledger factors) is a
+   [NAME]   GENUINE structured sub-hypothesis -- falsifiable toy form, unconditional partial
+   [MAND]   technology in its field, not harith re-worded.  E2 (anti-smoothness of the f=1
+            slice) IS HARITH-IN-COSTUME: "all but negligibly many delta" is the as-chance
+            clause relocated to Frobenius classes, one epsilon short of the statement itself --
+            F2 CONFIRMED as the E2 half, the epsilon being exactly what #139-style
+            concentration must close, and expectation-to-certainty is the R85/R86 second-moment
+            wall, banked CIRCULAR.  F3 CONFIRMED AS THE TECHNICAL KILL, as the brief itself
+            ranked it: the Ramanujan-basis/Parseval machinery (R14/R47, R89) controls averages
+            OVER DELTA AT FIXED p; E1 needs a distribution OVER PRIMES; no banked row bridges
+            the two averages, and Chebotarev itself is about ALL primes, not ledger-weighted
+            ones.  THE TOOL NAMED DOES NOT REACH THE AVERAGE NEEDED.  THE TOY FALSIFICATION IS
+            SPECCED, NOT COMMISSIONED: residue-degree/class distribution of actual ledger
+            factors at n = 16, 32, per-orbit weighting, NULL = Chebotarev RESTRICTED to the
+            forced-support-admissible classes (the R279 conditioning IS the constraint and goes
+            IN the null), uniform-vs-biased pre-registered two-sided; section C's f-table is
+            the pilot.  Hours
+   ITEM e  THE ATTAINMENT CHARACTERIZATION (099f115) IS GRANTED AND READING (ii) FIRED.  The
+   [MEAS]   set at n = 32 is {1, 2, 3, 7}: t = 15 = n/2 - 1 does NOT attain, t = 7 DOES --
+   [NAME]   R281's hold-set parametrization {t <= 3} u {t = n/2-1} WAS THE n = 16 ACCIDENT
+            7 = 16/2 - 1, and its register CLOSES SUPERSEDED.  The atlas's DATA was never
+            wrong; the parametrization was.  What replaces it: an ABSOLUTE set {1, 2, 3, 7}
+            (n >= 16; measured to n = 32 exhaustively; dilation forces it upward; phi >= 32
+            primitives OPEN and unclaimed, the builder's own honest line), generated as the
+            2-adic dilation closure of FOUR bounded primitives -- singleton, doublet,
+            one-hole anti-aligned triple, and BARKER-7-WITH-A-HOLE at phi = 8, with NO
+            primitive at phi = 16 (exhaustive).  THE MECHANISM NAME has a banked home: perfect
+            NEGACYCLIC autocorrelation over {0,+-1}, and R73's row banks "the pairing IS the
+            autocorrelation" -- vocabulary not minted.  THE BARKER IDENTIFICATION, TWO-ROW
+            TYPED: the SET EQUALITY (all 64 attaining u at phi = 8 are one G-orbit of
+            Barker-7-with-a-hole) is EXACT; the NAME "Barker" is [OK] own-knowledge -- the
+            textbook Barker property is APERIODIC autocorrelation <= 1, the property used here
+            is PERFECT NEGACYCLIC with a hole, and the identification is that one +-1 word has
+            both, A COINCIDENCE OF OBJECTS until a scanner sources the negacyclic sequence
+            literature.  The finding is the FOUR-PRIMITIVE DILATION CLOSURE; "Barker" is its
+            most famous member's name, not its explanation
+   FENCE   VERBATIM.  PRIZE LANE, COUNTING LAW AT ABSOLUTE FULL STRENGTH: a restated reduction,
+   [MAND]  a repaired elementary lemma, a weak congruence constraint, a hybrid-typed hypothesis
+           and a superseded parametrization supply no constraint, bound or computation on
+           harith beyond what R247/R281 already bank.  THE LEMMA IS BANKED IN ITS REPAIRED FORM
+           ONLY -- the +1-only clause may never be cited, and the budget leg is q = 1, x_1 != 0
+           (R281's fence travels).  THE PRIZE CONSTRAINT IS A CONGRUENCE ON A q=1 OBJECT and
+           may not be quoted against the q = 4096 prize without R247's does-not-exist caveat
+           attached.  LEH IS REGISTERED AND NEVER ASSERTED; E2 may not be cited as "reduced" --
+           it is harith-in-costume; E1's technology gap (F3) travels with any LEH citation.
+           THE ATTAINMENT SET IS MEASURED TO n = 32 AND DILATION-FORCED UPWARD ONLY -- the
+           phi >= 32 primitive question is open and no round may claim {1,2,3,7} is complete
+           for all n.  "BARKER" IS [OK] VOCABULARY until scanned.  Two-row on all analytic
+           number theory; A0 untouched.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The orchestrator's lemma survives adjudication the way good
+candidates do — half of it was already a theorem in banked pieces, the other half was false as stated and
+repairable in one symbol: the missing −1 branch of `(ℤ/2^v)^*`, after which **>45,000 factored ledger
+norms produce zero exceptions**, and the brief's self-prediction of error is honoured twice over, since
+its prize-scale exclusion claim also fails (3 at full order fits the q=1 budget thirteen times).
+At the prize the repaired lemma is neither vacuous nor strong: 256-bit factors of a q=1 norm must lie in
+a density-1/16 congruence family (`p ≡ ±1 mod 64`), a real exclusion attached to an object R247 says does
+not exist at q = 4096 — while LEH types as a hybrid whose anti-smoothness half is harith in costume and
+whose equidistribution half is a genuine hypothesis that **no banked average reaches** (the machinery
+controls δ-averages at fixed p; Chebotarev is a p-average; F3 is the kill, as the brief itself ranked
+it). And the week's measured surprise is the attainment builder's: the atlas's hold set was the n = 16
+accident `7 = n/2 − 1`, and what is actually there is an **absolute set {1,2,3,7}** — the 2-adic dilation
+closure of four bounded primitives ending at Barker-7 with a hole — a structure worth exactly its measured
+scope and not one n more.

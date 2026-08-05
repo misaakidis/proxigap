@@ -1,0 +1,204 @@
+
+==============================================================================
+A  THE REDUCTION -- typed against R247/R275: A RESTATEMENT (framing)
+==============================================================================
+  R247's form line: p | Norm(delta), fixed finite list       got=True            want=True            CONSISTENT=True
+  R247's q=1 caveat: the ledger DOES NOT EXIST at q > 1      got=True            want=True            CONSISTENT=True
+  R275's register is banked (the (32,4,q=4) instance)        got=MEASURED        want=MEASURED        CONSISTENT=True
+
+  VERDICT: the sect.-1 reduction IS R247's equivalence (E) quantified
+  over delta -- 'harith <=> the union over delta of the f=1 slice of
+  supp(N(I_delta)) avoids the window' restates 'the admissible ledger
+  in the window is empty', which is the DEFINITION of the census's
+  emptiness.  RESTATEMENT, banked as FRAMING only, and it inherits
+  R247's q=1 caveat VERBATIM: at the prize q = 4096 the object is a
+  prime ideal containing 4096 simultaneous conditions, and the
+  integer ledger the reduction quantifies over does not exist there.
+  R275's register is indeed the (32,4,q>=4) instance -- that citation
+  is right.
+
+==============================================================================
+B  THE LEMMA -- half theorem, and THE CONGRUENCE CLAUSE IS FALSE AS STATED
+==============================================================================
+  THE DIVISIBILITY HALF IS A CLEAN THEOREM (general q, any ideal):
+  Q(zeta_n)/Q is abelian, an odd p is unramified with every prime
+  above it of the SAME residue degree f = ord_n(p), and N(I) =
+  prod_P N(P)^{v_P(I)} = prod p^{f * v_P}, so v_p(N(I)) is a multiple
+  of f.  This is R279's H4 stated for ideals -- a composition of the
+  banked closed-point row (R280: f = ord_n(l)) with norm
+  multiplicativity.  ONE LINE, GRANTED.
+
+  THE CONGRUENCE CLAUSE AS WRITTEN -- 'f = 2^k requires p = 1 mod
+  2^(v-k)' -- IS FALSE, AND THIS IS THE ERROR THE BRIEF PREDICTED OF
+  ITSELF.  COUNTEREXAMPLE, exact:
+    ord_16(31)                                               got=2               want=2               CONSISTENT=True
+    31 mod 8 (the clause demands 1)                          got=7               want=7               CONSISTENT=True
+  31 = -1 mod 16 has order 2 = 2^1 WITHOUT being 1 mod 2^{4-1}: the
+  clause drops the -1 branch of (Z/2^v)^* = <-1> x <3>.  THE REPAIR,
+  derived and then verified exhaustively: for 1 <= k <= v-2,
+      ord_n(p) | 2^k   <=>   p = +-1 mod 2^{v-k}
+  (k = 0 stays p = 1 mod 2^v exactly; -1 has order 2).
+    repair verified exhaustively, v = 4, 5, 6, all k         got=0               want=0               CONSISTENT=True
+
+  SO THE LEMMA, REPAIRED AND BANKED AS THE COMPOSITION: every odd
+  prime factor p of any ledger norm N(I_delta) at n = 2^v satisfies
+  v_p a multiple of f = ord_n(p), with f = 2^k forcing p = +-1 mod
+  2^{v-k}, and p^f <= the budget ((4t)^{phi/2} at q = 1, x_1 != 0,
+  R281's theorem; no banked budget exists at q >= 2 -- R281's own
+  escape rows).  'NEAR-ADMISSIBLE' MEANS THE +-1 TOWER, not the +1
+  tower.  The 17-floor citation IS right: min odd cost at n = 16 is
+  still 17 (7^2 = 49 > 17 on the -1 branch).
+
+==============================================================================
+C  THE VERIFICATION -- every factor of every enumerated ledger value
+==============================================================================
+  ledger values checked (x_1 != 0)                           got=True            want=True            CONSISTENT=True
+  violations of the REPAIRED lemma (mult + congruence)       got=0               want=0               CONSISTENT=True
+  violations of the q=1 budget (4t)^{phi/2}                  got=0               want=0               CONSISTENT=True
+  observed residue-degree distribution of odd factors: {1: 1087219, 2: 107397, 4: 32326}
+  (exhaustive at t = 2, 3, 4, 8; 40k samples each at t = 5, 6, 7,
+   seed 282282 -- stated, not silently mixed)
+
+  THE BANKED q=2 ROWS: R279's instrument already verified H4 (the
+  divisibility half) on every forward-table row; the odd factors
+  there (17, 97, 113, 241, 593, 3^4, 7^2) all lie in the +-1 tower:
+    p = 17 (f = 1) in the +-1 tower                          got=True            want=True            CONSISTENT=True
+    p = 97 (f = 1) in the +-1 tower                          got=True            want=True            CONSISTENT=True
+    p = 113 (f = 1) in the +-1 tower                         got=True            want=True            CONSISTENT=True
+    p = 241 (f = 1) in the +-1 tower                         got=True            want=True            CONSISTENT=True
+    p = 593 (f = 1) in the +-1 tower                         got=True            want=True            CONSISTENT=True
+    p = 3 (f = 4) in the +-1 tower                           got=True            want=True            CONSISTENT=True
+    p = 7 (f = 2) in the +-1 tower                           got=True            want=True            CONSISTENT=True
+  R247's (16,8) admissible list all = 1 mod 16               got=True            want=True            CONSISTENT=True
+  ZERO EXCEPTIONS: the repaired lemma survives its exhaustive check.
+
+==============================================================================
+D  F1 -- PRIZE-SCALE STRENGTH, and the brief's exclusion claim REFUTED
+==============================================================================
+  q=1 budget at the prize: (phi/2) log2(4t) = 2^18 * 20.99 = 5,502,058 bits
+  3 at full order: log2(3^(2^18)) bits                       got=415488          want=415488          CONSISTENT=True
+    is 3^{2^18} INSIDE the q=1 budget?                       got=True            want=True            CONSISTENT=True
+  THE BRIEF'S 'fully generic primes are excluded by size alone
+  (3^{2^18} at the prize)' IS REFUTED: the fully generic smallest
+  prime fits the q=1 budget thirteen times over.  SECOND ERROR.
+
+  THE HONEST CONSTRAINT TABLE (q=1 budget; which orders can a
+  p-range carry):  p^f <= budget  <=>  log2 p <= budget / 2^k
+     k   f = 2^k     max log2 p     256-bit primes allowed?
+     0         1      5,502,058     YES
+     5        32        171,939     YES
+    10      1024          5,373     YES
+    13      8192            672     YES
+    14     16384            336     YES
+    15     32768            168     no  (excluded)
+    16     65536             84     no  (excluded)
+    18    262144             21     no  (excluded)
+  largest k admitting 256-bit primes                         got=14              want=14              CONSISTENT=True
+  => a 256-bit prime dividing a q=1 prize norm must have order
+     <= 2^14, i.e. p = +-1 mod 2^6 = 64 -- a subgroup of
+     density 1/16 = 1/16 of (Z/2^20)^*.  THE LEMMA CONSTRAINS
+     WEAKLY BUT NOT VACUOUSLY at the prize -- a density-15/16
+     exclusion on 256-bit factors -- WITH R247's CAVEAT ON TOP: this
+     is the q=1 budget, and at the prize q = 4096 the integer ledger
+     the lemma speaks about DOES NOT EXIST AS BUILT (R247, verbatim).
+     F1 verdict: NOT toy-scale-only, but q=1-scale-only -- the
+     sharper of the two limits, said plainly.
+
+  LEAN REGISTER (alive): the repaired lemma is order/degree
+  arithmetic in an abelian field plus norm multiplicativity --
+  register at ~half-day against mathlib's cyclotomic splitting;
+  NOT commissioned.
+
+==============================================================================
+E  LEH TYPED; F2 AND F3
+==============================================================================
+  (a) THE TYPE IS HYBRID, AND EACH HALF GETS ITS OWN LABEL.
+   E1 (Chebotarev among ledger factors) is a GENUINE structured
+     sub-hypothesis: it has a falsifiable toy form, unconditional
+     partial technology exists in its field, and it is NOT harith
+     re-worded.  E2 (anti-smoothness of the f=1 slice) IS
+     HARITH-IN-COSTUME: 'for all but negligibly many delta the f=1
+     slice avoids the window' is the as-chance clause relocated to
+     Frobenius classes -- family B's shape, one epsilon short of the
+     statement itself.  F2 IS CONFIRMED AS THE E2 HALF: the epsilon
+     E2 leaves is exactly what #139-style concentration must close,
+     and expectation-to-certainty is the R85/R86 second-moment wall,
+     banked CIRCULAR.  The lemma stands independently of this.
+
+  (d) F3 IS CONFIRMED AND IT IS THE TECHNICAL KILL, AS PRE-DECLARED.
+   WHICH AVERAGE THE MACHINERY CONTROLS: the Ramanujan basis /
+   Parseval rows (R14/R47's 179.7-bit concentration, R89's identity)
+   are averages OVER DELTA AT FIXED p (or over rows at fixed delta).
+   WHICH AVERAGE E1 NEEDS: Chebotarev is a distribution OVER PRIMES
+   AT FIXED (or family-summed) delta.  THE TWO AVERAGES DO NOT
+   COMMUTE THROUGH ANY BANKED ROW: nothing in the corpus controls
+   the p-side at fixed delta except Chebotarev itself, which is
+   about ALL primes and says nothing about the LEDGER-WEIGHTED ones.
+   THE TOOL NAMED DOES NOT REACH THE AVERAGE NEEDED -- E1 is a
+   hypothesis with no banked technology pointing at it.  Typed as
+   the mismatch the brief itself ranked likeliest.
+
+  (b) THE TOY FALSIFICATION, SPECCED (builder, NOT commissioned):
+   measure the residue-degree/congruence-class distribution of the
+   actual odd prime factors of the enumerated ledgers at n = 16, 32
+   (per-orbit weighting, both q = 1 and the banked q = 2 rows);
+   NULL = Chebotarev density RESTRICTED to the forced-support-
+   admissible classes (order 2^k with p^{2^k} <= the cell budget) --
+   the R279 conditioning IS the constraint and MUST be in the null;
+   pre-register uniform-vs-biased two-sided; section C's f-table
+   above is the pilot shape.  Cost: hours.
+
+==============================================================================
+F  THE ATTAINMENT CHARACTERIZATION (099f115) -- consumed
+==============================================================================
+  reading (ii) fired: t = 15 fails, t = 7 attains at n = 32  got=True            want=True            CONSISTENT=True
+  the absolute set is {1, 2, 3, 7}                           got=True            want=True            CONSISTENT=True
+  no primitive at phi = 16 (exhaustive)                      got=True            want=True            CONSISTENT=True
+  Barker-7 set equality (all 64 = one G-orbit)               got=True            want=True            CONSISTENT=True
+  equality case 1 re-verified empirically before trusting    got=True            want=True            CONSISTENT=True
+  exposure disclosure + post-hoc labels present              got=True            want=True            CONSISTENT=True
+
+  GRANTED, WITH THE TYPING THE BRIEF ASKED FOR.  R281's hold-set
+  parametrization {t <= 3} u {t = n/2-1} WAS A SMALL-n ACCIDENT --
+  the n = 16 coincidence 7 = n/2 - 1 -- and the register it opened
+  CLOSES superseded: the attainment set is ABSOLUTE, {1, 2, 3, 7}
+  for n >= 16 (measured to n = 32, dilation-forced upward, phi >= 32
+  primitives OPEN and left unclaimed -- the builder's own honest
+  line).  THE ATLAS'S DATA WAS NEVER WRONG: no atlas cell
+  contradicts; the PARAMETRIZATION was.  THE MECHANISM NAME: perfect
+  NEGACYCLIC autocorrelation over {0,+-1} -- and its banked prior is
+  R73's row (the pairing IS the autocorrelation), so the vocabulary
+  has a home and is not minted.  THE BARKER IDENTIFICATION, TWO-ROW
+  TYPED: the SET EQUALITY (64 attaining u = the G-orbit of Barker-7-
+  with-a-hole) is EXACT/measured; the NAME 'Barker' is [OK]
+  own-knowledge vocabulary -- the textbook Barker property is
+  APERIODIC autocorrelation <= 1, the property used here is PERFECT
+  NEGACYCLIC autocorrelation with a hole, and the identification is
+  that the same +-1 word has both -- a coincidence of objects until
+  a scanner sources the negacyclic literature (Barker-adjacent CDMA/
+  radar sequence theory).  GRADE: the finding is the FOUR-PRIMITIVE
+  DILATION CLOSURE; 'Barker' is its most famous member's name, not
+  its explanation.
+
+==============================================================================
+G  REGISTERS
+==============================================================================
+   CLOSED     R281's attainment register -- superseded by the
+              absolute set {1,2,3,7} (this round, builder 099f115).
+   OPENED     the phi >= 32 primitive question (does a fifth
+              primitive exist? 3^32 direct is out of range; a
+              constrained search is NOT costed here and NOT opened
+              as a commission -- recorded as an open question only).
+   OPENED     the Lean target for the repaired forced-support lemma
+              (half-day, mathlib cyclotomic splitting) -- registered,
+              not commissioned.
+   SPECCED    the LEH toy falsification (E section) -- builder-ready,
+              not commissioned.
+   STANDING   R275's N(I_4)-support; R279's REG-1/REG-2.
+
+  COUNTING LAW AT ABSOLUTE FULL STRENGTH: a restated reduction, a
+  repaired elementary lemma, a weak prize-scale congruence
+  constraint, a hybrid-typed hypothesis and a superseded
+  parametrization supply no constraint, bound or computation on
+  harith beyond what R247/R281 already bank.  BIT-GAIN 0.0000.
+  NO ROUTE MINTED.
