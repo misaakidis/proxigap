@@ -51276,3 +51276,157 @@ dividing, which turned the paper's separate `x = γ` branch into one row of a si
 analysis. The formalization additionally proves what the paper only asserted, that `γ ≠ 0` is
 not removable: the antipodal singletons `{x}` and `{−x}` collide at `γ = 0` on every admissible
 domain, so the point mass is a theorem and not a measurement.
+
+---
+
+## R269 (the witness-density decay curve — builder d6c89b9, adjudicated) — **the gate passes 16/16 against banked text and the measurement banks in two halves that must never be quoted as one: the SHAPE is the null's own (post-hoc, three fitted cells, slopes agreeing with each cell's null slope to 0.21) and the LEVEL is not (pre-registered, every cell, R = 3.2–39.4).** The briefed reading of the residual factor is refuted by the builder's own table — (16,8) q=1 has R/d = 0.472, a q=1 cell sitting with the q=2 cells — and the real covariate is the CLIFF GAP: every cell whose ledger stops within 3 bits of its largest value has R/d ∈ [2.07, 2.58], every cell that stops 10 bits early has R/d ∈ [0.47, 0.56], six cells, two groups, no overlap, and not Poisson noise (P ≤ 3e-3 each). **THE RESIDUAL FACTOR IS THE NULL'S OWN NORMALIZATION DEFECT**, not a new measurable: R is taken below P_max while K(p) counts every ledger value above p, so a large gap inflates the null exactly where R is measured. The grading table banks as the program's standing rule for absence verdicts, and the open (32,4) q=4 register resolves in the direction that saves the spend: **NOT DECIDABLE BY ABSENCE AT ANY SAMPLE SIZE.** (2026-08-05)
+
+*Adjudicates `experiments/witness_density_decay.py` + `_out.txt` (builder d6c89b9), read in full including
+the pre-registration header. Checking in `experiments/r269_witness_density_adjudication.py`,
+transcript `..._out.txt`: the sixteen gate figures matched one by one against the banked row that owns
+each; the post-hoc slope comparison tabulated; the R/d covariate test; the Poisson test on the low
+group; R252's two figures recomputed (0.0550 and 1.0374). Consult-backwards on R247 (the ledger, the
+cutoff theorem, the vacuous-check lesson), R246's census list, R249 (P_max at three cells, the
+283-value set, mission 1), R251 (the D-frozen control, the trichotomy), R252 (the densities, the
+0.055 and the "only just", the pair-orbit unit), R261's taxonomy. **BIT-GAIN 0.***
+
+### R269.0 The adjudication
+
+```text
+   ITEM a   THE GATE IS GRANTED, AND IT IS THE STRONGEST GATE A BUILDER HAS SHIPPED.  SIXTEEN
+   [MEAS]   REPRODUCTION CLAIMS, EACH MATCHED TO THE BANKED ROW THAT OWNS IT: (16,8)'s five
+            figures against R247 verbatim (408 sporadic orbits, 23 distinct |Norm|, max 557,056,
+            pair mass 12,800, P_max 577); P_max(16,4) = 15,761 against R247's fence; 28,175
+            orbits against R251's D-frozen control; the 283-value set and P_max(16,6) = 104,593
+            and its q=2 value 4,049 against R249; R246's census at three of its ten banked primes
+            (53,040 / 8,912 / 1,472); R252's four densities to five decimals WITH the /29 and /14
+            decay; and (32,4)'s 752,786 w-orbits and P_max = 473,384,129 against R249 mission 1.
+            AND THE EQUIVALENCE (E) IS MEASURED RATHER THAN ASSUMED -- 81 admissible primes per
+            cell at (16,4) and (16,8), zero disagreements, plus five spot checks at n = 32
+            including one ABOVE P_max forced to zero.  That is precisely the shape of check R247
+            demanded after catching its own vacuous biconditional, and it is the reason the rest
+            of the run can be granted at all
+   ITEM b   THE SHAPE, IN TWO HALVES THAT CARRY DIFFERENT GRADES AND MUST NEVER BE MERGED.
+   [MEAS]   LEVEL-IS-NOT-NULL is PRE-REGISTERED and holds in every cell: the ratio arm fires S3
+   [MAND]   SLOWER at all ten, R running 3.2 to 39.4 and pooling at 38.3.  SHAPE-IS-NULL is
+            POST-HOC and must be labelled so: the pre-registered slope band [-1.25, -0.75] was an
+            absolute band, and in cells where K(p) drains fast the NULL'S OWN slope is steeper
+            than -1, so the band was the wrong instrument and the builder correctly reported
+            those cells SPLIT and graded them by the ratio as its own rule required.  THE
+            POST-HOC COMPARISON -- measured slope against THE CELL'S OWN null slope -- gives
+            -2.345 vs -2.131, -0.884 vs -1.051, -1.838 vs -1.685: agreement within 0.21 in every
+            cell where a slope could be fitted.  BUT ONLY THREE OF TEN CELLS HAVE A FIT.  SO WHAT
+            BANKS IS: the witness-prime density decays with the NULL'S OWN EXPONENT (post-hoc,
+            three cells) and then STOPS DEAD AT P_max BY THEOREM (R247), while its LEVEL runs
+            3.2-39.4x the size-matched null (pre-registered, ten cells).  THE DECAY IS NOT
+            EVIDENCE OF STRUCTURE -- 1/p is what a random integer ledger gives; the arithmetic is
+            all in the cliff, and the cliff is a theorem rather than a measurement
+   ITEM c   THE RESIDUAL FACTOR: THE BRIEFED FRAMING IS REFUTED BY THE BUILDER'S OWN TABLE, AND
+   [MEAS]   THE FACTOR TYPES AS AN ARTIFACT.  THE BRIEF: "R/d ~ 2.08/2.07/2.58 at q=1 and ~
+   [MAND]   0.55/0.56 at q=2 -- a factor neither model contains, sitting on OPPOSITE SIDES OF 1
+            BY q".  THE FOURTH q=1 CELL IS (16,8) q=1 AT R/d = 0.472 -- on the low side, with the
+            q=2 cells -- and the builder printed the range "0.472-2.583" for q=1 explicitly; the
+            brief quoted three of its four members.  SO THE SPLIT IS NOT BY q.  THE ACTUAL
+            COVARIATE, TESTED HERE: THE CLIFF GAP.  Every cell whose P_max sits within 3 bits of
+            its largest ledger value has R/d in [2.07, 2.58] (gaps 1.50, 1.67, 2.41); every cell
+            that stops about 10 bits early has R/d in [0.47, 0.56] (gaps 9.92, 10.36, 10.83).
+            SIX CELLS, TWO GROUPS, NO OVERLAP -- and they are exactly the cliff table's "dies of
+            size" (X < 1) against its "mild" (X > 1).  NOT SMALL-NUMBER NOISE: under a common
+            R/d ~ 2.1 the three low cells would have shown 10.6, 14.6 and 32.6 witness primes
+            against 2, 3 and 7 observed, at Poisson tail probabilities 1.7e-3, 2.9e-4 and 6.9e-8.
+            THE MECHANISM, WHICH IS WHY THIS IS AN ARTIFACT AND NOT A MEASURABLE: R is taken over
+            the linear regime BELOW P_max, while the null's K(p) = #{v >= p} counts every ledger
+            value above p -- including, in a large-gap cell, the many values sitting ABOVE P_max
+            that can never contribute a witness prime in that regime.  A large gap INFLATES the
+            null exactly where R is measured, and R comes out low.  TYPED: ARTIFACT OF THE NULL'S
+            NORMALIZATION, with its covariate exhibited -- NOT a new measurable, NOT a q-effect,
+            and NOT a route.  Counting law: a normalization defect in a heuristic null supplies
+            no constraint, bound or computation on harith
+   ITEM d   THE THRESHOLD TABLE BANKS AS THE PROGRAM'S STANDING RULE FOR ABSENCE VERDICTS, WITH
+   [NAME]   ONE CAVEAT ATTACHED.  THE RULE, thresholds fixed before data on the standard 0.05
+   [MAND]   line and the one-expected-event line: mu >= 3.00 INFORMATIVE; 1.00 <= mu < 3.00 WEAK;
+            mu < 1.00 UNINFORMATIVE.  THE CALIBRATION IS THE POINT: it reproduces BOTH of R252's
+            verdicts UNTUNED -- 610,000 orbits give mu = 0.0550 against R252's 0.055 and grade
+            UNINFORMATIVE, which is what R252 called it; the full 11,504,391 give mu = 1.0374 and
+            grade WEAK, against R252's "would settle the question ONLY JUST".  A rule written on
+            standard lines that reproduces two independent one-off gradings is calibrated rather
+            than fitted.  SCOPE, PER THE TWO TABLES: it applies IDENTICALLY to an empty PRIME
+            SCAN (Table A) and an empty ORBIT DRAW (Table B) -- the two ways an absence arises in
+            this lane.  THE CAVEAT, WHICH IS ITEM c's CONSEQUENCE: Table B's densities are
+            MEASURED and need no correction, but Table A grades on mu_cal = R * mu, and R carries
+            the normalization defect -- so TABLE A MUST BE READ AS THE BRACKET [mu, mu_cal] AND
+            NOT AS THE POINT mu_cal.  In the large-gap cells R is depressed by the defect and
+            mu_cal understates; in the small-gap cells it is inflated and mu_cal overstates.  The
+            rule banks; the A-column's point estimates do not
+   ITEM e   THE DECISION FACT, AND THE OPEN REGISTER RESOLVES AGAINST SPENDING.  At (32,4) q=4,
+   [MEAS]   mu >= 3.00 requires 33,270,489 orbits against a population of 11,504,391 pair-orbits
+   [MAND]   -- 2.89x THE ENTIRE POPULATION.  SO AN EMPTY DRAW THERE CANNOT REACH INFORMATIVE AT
+            ANY SAMPLE SIZE: the cell is NOT DECIDABLE BY ABSENCE, and only a WITNESS decides it
+            -- which is how q=2 and q=3 were in fact decided (R252 refuted their deaths BY
+            WITNESS).  THIS RESOLVES THE STANDING REGISTER "the (32,4) q=4 full pass -- barely
+            decisive, know that before spending", carried since reasoner #9's handoff: the
+            knowledge is now in hand and the answer is DO NOT SPEND ON ABSENCE.  RE-GRADED: the
+            2-4 hour full pass is worth running ONLY as a WITNESS SEARCH with early exit, whose
+            positive branch is decisive and whose negative branch is uninformative BY THIS TABLE
+            -- registered with that cost and that asymmetry, NOT commissioned.  SCOPE, MANDATORY:
+            the density 9.017e-08 is a CONTINUED-DECAY ESTIMATE and not a measurement, so the
+            verdict is conditional on it -- but conditional in a direction that does not matter,
+            since a higher true density means a witness exists to be found and a lower one makes
+            absence even less informative.  EITHER WAY THE ABSENCE ROUTE IS THE WRONG SPEND
+   ITEM f   THE PRE-REGISTRATION DISCIPLINE HELD, AND THE INSTANCE IS WORTH THE METHOD FILE.  The
+   [MAND]   builder's first header REJECTED the split-prime conjugate model on a budget argument
+            that was WRONG -- it summed d/p over ALL primes, when d/p applies only to the split
+            class p = 1 mod n, which by Dirichlet is 1/phi(n) of all primes, so the budget is
+            consistent after all (checked here: Mertens in the progression gives d * (1/d) log M
+            = log M).  WHAT THE BUILDER DID WITH THAT: logged the correction IN THE HEADER, BEFORE
+            any verdict was recorded, and DID NOT SWAP THE NULL -- lambda_S remained the
+            registered null, every verdict was taken against it, and lambda_C was carried in every
+            table as a REFERENCE COLUMN.  THAT IS THE DISCIPLINE WORKING AT ITS BEST: a null may
+            be CORRECTED but not SWAPPED after data, and carrying the rejected model as a column
+            is exactly what let the excess be DECOMPOSED (R/d) instead of merely reported -- which
+            is what made item c's diagnosis possible at all.  BANKED AS A METHOD INSTANCE
+   ITEM g   THE FOUR DEAD CELLS: NO TENSION, AND THE REASON IS A TYPE DISTINCTION THE CORPUS
+   [MAND]   ALREADY OWNS.  (16,4) q=4 and q=5, (16,6) q=5, (16,8) q=3 price their death at
+            X = 1.14-1.39, which the new table grades WEAK against the null.  THOSE DEATHS ARE
+            NOT ABSENCE-INFERRED: they are DEAD-EXHAUSTED in the taxonomy's sense -- "existed and
+            ran out BY THEOREM" -- established by a FULL PASS over a finite ledger, with R251's
+            D-FROZEN CONTROL showing the death q is invariant under the window.  X does not grade
+            the death; it prices HOW MUCH THE NULL HAD TO BE BEATEN, i.e. how many witness primes
+            a size-matched random ledger would still have produced.  A WEAK X BESIDE A PROVED
+            DEATH IS NOT A WEAK DEATH -- it is a death that size alone nearly explains, which is
+            an observation about the arithmetic's margin and not about the evidence.  AND THE
+            CORPUS'S ONE SAMPLED "DEATH" WAS ALREADY REFUTED BY WITNESS (R252, n = 32, q = 2 and
+            3), so NO BANKED DEAD VERDICT RESTS ON AN ABSENCE THIS TABLE WOULD GRADE WEAK.  The
+            two kinds were kept apart before the table existed; the table does not disturb them
+   FENCE   VERBATIM.  THE TWO HALVES OF THE SHAPE FINDING CARRY DIFFERENT GRADES AND MAY NEVER BE
+   [MAND]  QUOTED AS ONE: level-is-not-null is PRE-REGISTERED over ten cells; shape-is-null is
+           POST-HOC over THREE FITTED CELLS and must be labelled post-hoc wherever it appears.
+           THE RESIDUAL FACTOR IS AN ARTIFACT OF THE NULL'S NORMALIZATION, NOT A MEASURABLE and
+           NOT a q-effect -- the briefed "opposite sides of 1 by q" is REFUTED by (16,8) q=1's
+           0.472, and no round may revive it.  NO GATE IS ATTACHED TO THE CLIFF FINDING (the
+           register was opened with that fence and it is kept).  THE GRADING RULE BANKS; TABLE A
+           IS A BRACKET [mu, mu_cal] AND NOT A POINT, because mu_cal imports R.  THE n=32 q>=2
+           ROWS ARE R252's SAMPLED FIGURES, CITED, and the (32,4) q=4 density is an ESTIMATE, not
+           a measurement.  THEOREM-DEATH IS NOT ABSENCE-DEATH and the four X values price a
+           margin, never an evidentiary status.  THE WITNESS SEARCH IS REGISTERED WITH ITS COST
+           AND ITS ASYMMETRY, NOT COMMISSIONED.  A0 untouched.  COUNTING LAW AT ABSOLUTE FULL
+           STRENGTH -- THIS IS THE PRIZE OBJECT'S OWN LANE: a density curve, a grading table, an
+           artifact diagnosis and a resolved register supply no constraint, bound or computation
+           on harith; every phrasing is a LENS on family B.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The measurement is sound and its gate is the strongest a builder
+has shipped — sixteen banked figures reproduced, and the equivalence the whole ledger rests on
+*measured* rather than assumed, at eighty-one primes a cell — so what remains is to say what it shows
+and what it does not: **the witness-prime density falls with the null's own exponent and then stops
+dead at a theorem, so the decay carries no structure and the arithmetic is all in the cliff.** The
+excess level is real and its decomposition is not what the brief read: the residual factor after
+dividing out the field degree splits **by cliff gap, not by q** — the fourth q=1 cell sits with the
+q=2 cells, six cells fall into two non-overlapping groups, and the mechanism is the null's own K(p)
+counting values above P_max that can never contribute, so **the factor is a normalization defect and
+not a new measurable.** What banks durably is the smallest-looking part: a three-line grading rule,
+fixed before data and reproducing both of R252's one-off verdicts untuned, now standing for every
+future absence in this lane — and its first ruling is to close a register in the direction that saves
+the spend, since at (32,4) q=4 an empty draw cannot reach INFORMATIVE at 2.9× the entire population,
+so **only a witness can decide that cell and absence can never.**
