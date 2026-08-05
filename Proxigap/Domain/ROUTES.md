@@ -50261,3 +50261,130 @@ corollary splits honestly: **what the universe's code is, is revealed by the dic
 the tensor dressing, the waves, the number 3, the constants, the map itself — banks unconditionally,
 while "GR-likeness does not discriminate among code universes" travels only with its class-genericity
 hypothesis.
+
+---
+
+## R263 (entanglement entropy and tensor networks; the small-universe frame) — **the TTN-not-MERA candidate BANKS WITH ITS EXPLANATION LEG MEASURED TWICE OVER: the fold is a co-isometric coarse-graining with no disentanglers, and the missing disentanglers explain the banked C(k) flatness — reproduced here at R231's exact values (1.6419 and 2.0462, drop identically 0) — with the cut-structure computation supplying the mechanism the name needed: at every level each parent merges ONE left-half and ONE right-half site, so the isometry acts ACROSS the cut at every step and still conserves I, which is precisely what a MERA's disentanglers exist to prevent.** The RT-minimal-cut naming lands DEGENERATE as R139's rows say: the minimal left/right cut is VOLUME-sized (n/2 edges, computed), the bound never tight (3.9× slack at (16,6)) — no mismatch, the finding is the degeneracy itself. The small-universe frame banks with the buildable/debt split and one sharpening: **the four debts are not independent — the Coulomb exponent is d−1, so debt (ii) waits on debt (i)** (2026-08-05)
+
+*Adjudicates `notes/entanglement_tensornets_smalluniverse.md` ("For R263" is the spec). Verification in
+`experiments/r263_entanglement_smalluniverse.py`, transcript `..._out.txt`; C(k) reproduced at R231's
+definition and values; the volume-sized cut computed; the comb's B = 0, Q = 0 verified; R156/R167's
+realizable-B set equality re-verified ({0,2,4,6} at (16,6)); the linear ladder E(B) = (n/2)B printed
+against the hydrogen −1/n² shape. Consult-backwards on R231 (the two-coherences text, verbatim, carried
+in full), R142/R142d, R144, R170, R93/R139/R21, R119, R156/R167 items c/c3/e (the Coulomb routing and
+the statics fence — decisive for debt ii), R169, R261 (both rows), R254's two-instance bookkeeping,
+R215 (co-isometric). **The tomographer's demo has not landed; the frame banks first and governs its
+captions — discrepancies are its lane. Two-row on all tensor-network content [OK]. BIT-GAIN 0.***
+
+### R263.0 The adjudication
+
+```text
+   ITEM a   TTN-NOT-MERA BANKS, WITH THE EXPLANATION LEG CARRIED IN FULL AND THE MECHANISM
+   [NAME]   COMPUTED.  THE TAXONOMY [OK], two-rowed: a TTN coarse-grains by isometries alone; a
+   [MEAS]   MERA inserts DISENTANGLERS -- unitaries removing short-range entanglement across cuts
+   [MAND]   before each coarse-graining.  THE CRYSTAL'S SIDE, banked: the fold is CO-ISOMETRIC
+            (R215's "the arrow is co-isometric, not unitary") with NO unitary pre-processing
+            anywhere in the dynamics.  THE EXPLANATION LEG, with R231's TWO-COHERENCES TEXT
+            CARRIED WHOLE as mandated: the fold DOES erase the within-pair information (B bits
+            per fold to the ledger, R142, priced at R144's 2^{-B}) AND conserves the
+            between-halves mutual information (C(k) FLAT -- reproduced here at R231's exact
+            definition and values: 1.6419 at (8,4), 2.0462 at (16,6), per-step drop identically
+            0).  BOTH FACTS STATED; neither alone.  AND THE MECHANISM IS COMPUTED, which the
+            name needed: AT EVERY LEVEL, EACH PARENT NODE MERGES EXACTLY ONE LEFT-HALF AND ONE
+            RIGHT-HALF SITE (verified) -- the isometry acts ACROSS the halves cut at every step,
+            with no disentangler first, and I(L;R) is conserved exactly.  A MERA's disentanglers
+            exist precisely to REDUCE cross-cut correlation before merging; the crystal never
+            does, and the banked C(k) flatness is that absence, measured before the name
+            existed.  THE GRADE: a naming WITH an explanation leg -- the taxonomy word is [OK]
+            vocabulary, the explanation is banked-measurement composition, and the two are
+            typed apart
+   ITEM b   THE ENTANGLEMENT INVENTORY, CITES ONLY: C(k) (between-halves MI, flat, R231); the
+   [SUM]    within-pair B bits (erased per step, R142; the decoherence channel's price); the
+            area-law row (R142d -- the surface register carries half the spectrum, with R113/
+            R139's capacity-repackaging fences); Petz recovery 2^{-(B-k)} (R144); the
+            system-ledger correlation (R170's bit-for-bit row: every bit the ledger gains is a
+            bit the radiation register receives, measured exact).  Five banked objects; nothing
+            minted
+   ITEM b2  RT ON THE TREE: THE NAMING LANDS DEGENERATE, AND THE NUMERIC CHECK FINDS CONSISTENCY
+   [MEAS]   WITH THE DEGENERACY RATHER THAN A MISMATCH.  RT [OK]: boundary-region entropy = the
+   [NAME]   minimal bulk cut.  ON THE CRYSTAL'S TREE, COMPUTED: the two antipodal halves
+            INTERLEAVE MAXIMALLY (every level-1 node straddles the cut), so the minimal
+            left/right edge cut is VOLUME-SIZED -- n/2 edges at level 0, not an O(1) "area" --
+            which is R139's banked degeneracy (boundary/volume -> 1/2; "area law = volume law")
+            SEEN FROM THE TENSOR-NETWORK SIDE.  THE NUMBERS: measured C(0) = 2.0462 bits at
+            (16,6) against cut capacity >= 8 bits -- the RT-style bound holds with 3.9x slack
+            and is NEVER TIGHT; it constrains nothing here.  NO MISMATCH: the finding is that
+            the RT prescription's in-model avatar is DEGENERATE exactly as the banked
+            holography rows say.  A NAMING ON R139/R93's rows, so graded; and the
+            boundary-only-code one-liner at the same grade: the crystal is a code with EMPTY
+            BULK (R21) -- the degenerate holographic code with NO bulk logical legs to protect,
+            R93's "distortion" row from the tensor-network side.  PER R254's TWO-INSTANCE
+            BOOKKEEPING: these are the SAME degeneracy (R139's) in two costumes, and count as
+            ONE instance wherever holography namings are tallied
+   ITEM c   THE SMALL-UNIVERSE FRAME BANKS -- THE BUILDABLE/DEBT SPLIT, WITH EVERY LEG AT ITS
+   [NAME]   BANKED GRADE AND ONE SHARPENING.  BUILDABLE TODAY, all banked: a complete small cell
+   [MAND]   (n = 64/128) run end-to-end -- genesis configuration, fold evolution, rendered film
+            -- with THE RESIDENT ATOM: the comb, banked as the Gaussian ground state (R119: the
+            exact intersection of minimum-uncertainty and zero-energy; VERIFIED here: B = 0,
+            Q = 0 for mu_4 at n = 16); its rendered cloud SMOOTH by R261's measured continuity
+            row (band-limited implies smooth -- the demo literally exhibits that row); its
+            spectrum discrete natively; its excitation ladder BANKED AND RE-VERIFIED: the
+            realizable B set is exactly {B : B = t mod 2, B <= min(t, n-t)} (R156/R167's set
+            equality, {0,2,4,6} at (16,6)) at energy E(B) = (n/2)B -- LINEAR, quantized in
+            steps of two, with the confinement parity (isolated defects unrealizable at even
+            t).  THE HONEST CAPTION, banked as the frame: THIS IS THE CRYSTAL'S OWN ATOM IN THE
+            CRYSTAL'S OWN SPACE -- a banked ground state with a smooth rendered cloud and a
+            discrete spectrum -- NOT A SIMULATION OF HYDROGEN
+   ITEM c2  THE DISTANCE TO "HYDROGEN IN SPACE" IS EXACTLY FOUR NAMED DEBTS, EACH AT ITS BANKED
+   [MAND]   GRADE -- AND THEY ARE NOT INDEPENDENT, WHICH IS THE ROUND'S SHARPENING.  (i) 3D
+            SPACE: R261's OPEN row -- no banked row produces the number 3; one radial axis, one
+            angular sector.  (ii) A COULOMB INTERACTION: interactions are LAYER DEBTS (R169's
+            L1-L4), and R167's routing is TWO PLACEMENTS AND ONE FENCE -- the 1/r^2 law is the
+            GREEN'S FUNCTION OF 3-SPACE ("the exponent 2 is the dimension minus one and the
+            crystal has no dimension to supply it"), the substrate twin is the Vladimirov
+            kernel (ultrametric falloff, NOT the same function), and BOTH ARE STATICS ("a force
+            is dp/dt, and we have neither momentum nor a time derivative"; "the crystal has
+            matter and no interactions").  SO DEBT (ii) PARTIALLY WAITS ON DEBT (i): the
+            Coulomb exponent is d - 1, and without the 3 there is no 2.  (iii) THE SPECTRUM
+            MAP: the crystal's banked ladder is LINEAR in B (E = (n/2)B, verified) and NO
+            banked row produces a 1/n^2 ladder -- the Rydberg shape needs a map that does not
+            exist.  (iv) PHYSICAL UNITS: the rendering map, missing, its gate at 100% refusal.
+            THE FRAME'S SENTENCE: the distance from "a small universe with an atom" (buildable
+            today) to "a hydrogen atom in space" (the goal) IS EXACTLY THESE FOUR DEBTS -- and
+            the demo is valuable precisely because it makes the buildable half visible and the
+            debt half concrete.  THE FRAME GOVERNS THE DEMO'S CAPTIONS: any caption exceeding
+            it (a "hydrogen" outside the gap list; a physics claim; an upgraded grade) is
+            flagged to the tomographer's lane.  The demo had NOT landed at close of round; the
+            frame banks first
+   FENCE   VERBATIM.  THE TTN NAME IS [OK] VOCABULARY AND THE EXPLANATION LEG IS THE BANKED
+   [MAND]  CONTENT: both halves of R231's two-coherences separation MUST appear in any citation
+           (the fold erases within-pair B bits AND conserves between-halves MI) -- either alone
+           overstates.  THE RT AVATAR IS DEGENERATE (volume-sized cut, bound never tight) and
+           the boundary-only-code line is THE SAME degeneracy -- ONE instance in any tally
+           (R254's bookkeeping).  THE FRAME IS THE CAPTION LAW: the resident atom is the
+           crystal's own (banked ground state, smooth cloud by the measured continuity row,
+           linear parity-quantized ladder), "hydrogen" appears ONLY in the four-debt gap list,
+           debts (i)-(iv) carry their banked grades with the (ii)-waits-on-(i) dependency
+           stated, and nothing in the demo is a physics claim.  All tensor-network and
+           atomic-physics content is [OK] OWN-KNOWLEDGE AND UNSCANNED.  Dictionary layer;
+           two-row throughout; A0 untouched.  THE COUNTING LAW: a naming with an explanation
+           leg, an inventory, a degenerate avatar and a frame supply no constraint, bound or
+           computation on harith -- every phrasing is a LENS on family B (gate counts derived,
+           never carried).  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The tower is a **tree tensor network and not a MERA**, and the
+missing disentanglers are an explanation rather than a deficiency: the fold merges exactly one left-half
+and one right-half site at every level (computed) with no unitary pre-processing, so between-halves
+mutual information is conserved — C(k) reproduced flat at R231's exact values — while the within-pair B
+bits are erased to the ledger, and both halves of that banked separation must travel with the name. The
+RT prescription's in-model avatar is **degenerate exactly as the banked holography rows say** — the
+minimal left/right cut is volume-sized (n/2 edges, the halves interleaving maximally), the bound never
+tight (3.9× slack), no mismatch — and the boundary-only holographic code line is the same degeneracy in
+a second costume, counted once. The small-universe frame banks as the caption law: **buildable today is
+the crystal's own atom in the crystal's own space** (the banked Gaussian ground state, B = 0 and Q = 0
+verified, a smooth rendered cloud by the measured continuity row, a linear parity-quantized excitation
+ladder re-verified as a set equality), and the distance to "hydrogen in space" is **exactly four named
+debts** — 3D, the interaction layer, the spectrum map, the rendering map — with the sharpening that they
+are not independent: the Coulomb exponent is d − 1, so the interaction debt waits on the dimension debt.

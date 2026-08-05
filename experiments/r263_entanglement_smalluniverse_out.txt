@@ -1,0 +1,28 @@
+========================================================================
+A. C(k) AT R231's DEFINITION
+========================================================================
+(n,t)=(8,4): C(k) = ['1.6419', '1.6419', '1.6419']  banked 1.6419  flat=True  MATCH=True
+(n,t)=(16,6): C(k) = ['2.0462', '2.0462', '2.0462', '2.0462']  banked 2.0462  flat=True  MATCH=True
+A verdict (R231's values and flatness reproduced): True
+
+========================================================================
+B. THE CUT STRUCTURE (RT on the tree, degenerate)
+========================================================================
+every level-1 node has one left-half and one right-half child: True
+minimal left/right edge cut at level 0: 8 edges = n/2 (VOLUME-sized -- R139's degeneracy, tensor-network face)
+measured C(0) = 2.0462 bits  vs  cut capacity >= 8 bits:
+   bound satisfied by 3.9x -- NEVER TIGHT; the RT bound is
+   degenerate here, consistent with boundary~bulk, constraining nothing
+B verdict: True
+
+========================================================================
+C. THE RESIDENT ATOM AND THE EXCITATION LADDER
+========================================================================
+comb mu_4 at n=16: broken bonds B = 0 (antipodally closed), energy Q = 0 (R119's zero-energy ground state)
+(16,6): realizable B set = [0, 2, 4, 6]  predicted {B = t mod 2, B <= min(t,n-t)} = [0, 2, 4, 6]  MATCH=True
+excitation ladder E(B) = (n/2)B: [(0, 0), (2, 16), (4, 32), (6, 48)]  -- LINEAR, quantized in steps of 2
+hydrogen ladder shape [OK] -1/n^2: ['-1.000', '-0.250', '-0.111', '-0.062']  -- a different spectrum family;
+   no banked row produces a 1/n^2 ladder (debt iii of the frame)
+C verdict: True
+
+ALL SECTIONS PASS: True

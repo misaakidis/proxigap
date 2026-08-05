@@ -15119,6 +15119,62 @@
           "kind": "needs"
         }
       ]
+    },
+    "THE.TOWER.IS.A.TTN.NOT.A.MERA.AND.THE.MISSING.DISENTANGLERS.EXPLAIN.CK.FLATNESS.WITH.THE.RT.CUT.DEGENERATE": {
+      "fence": "THE TTN NAME IS [OK] VOCABULARY; THE EXPLANATION LEG IS THE BANKED CONTENT, and BOTH halves of R231's two-coherences separation MUST appear in any citation (the fold erases within-pair B bits AND conserves between-halves MI) -- either alone overstates. THE RT AVATAR IS DEGENERATE (volume-sized cut, bound never tight at 3.9x slack) and the boundary-only-code line is THE SAME degeneracy -- they count as ONE instance in any holography tally (R254's two-instance bookkeeping). No holographic-code capability is claimed (no bulk logical legs exist to protect). All tensor-network content is [OK] OWN-KNOWLEDGE AND UNSCANNED. Two-row; A0 untouched. THE COUNTING LAW: a naming with an explanation leg, an inventory and a degenerate avatar supply no constraint, bound or computation on harith -- every phrasing is a LENS on family B. BIT-GAIN 0.0000.",
+      "form": "TTN not MERA, with the mechanism computed (the isometry merges across the cut at every level, no disentangler, MI conserved); the RT cut volume-sized and never tight; boundary-only code = the same degeneracy",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "does, and the banked C(k) flatness is that absence, measured before the name",
+      "id": "THE.TOWER.IS.A.TTN.NOT.A.MERA.AND.THE.MISSING.DISENTANGLERS.EXPLAIN.CK.FLATNESS.WITH.THE.RT.CUT.DEGENERATE",
+      "note": "R263 items a, b, b2. Verification in experiments/r263_entanglement_smalluniverse.py sections A-B (C(k) reproduced at R231's values 1.6419/2.0462, drop 0; the interleaving verified; the n/2-edge cut computed; the 3.9x slack). The numeric check the brief mandated found consistency-with-degeneracy, not a mismatch.",
+      "null": "a MERA read into a dynamics with no disentanglers; an RT bound quoted as informative where the cut is volume-sized; and one banked degeneracy counted twice through two tensor-network costumes",
+      "object": "crystal",
+      "payoff": "GIVES THE TENSOR-NETWORK QUESTION ITS EXACT ANSWER: the tower is a co-isometric TTN whose missing disentanglers EXPLAIN a measurement the corpus already owned (C(k) flat -- the TTN signature measured before the name existed), with the mechanism computed (every parent merges across the halves cut), and the RT/holographic-code namings landed at their true degenerate grade -- one instance, never tight, consistent with the banked boundary~bulk rows.",
+      "scale": "C(k) reproduced at R231's exact definition and values at (8,4) and (16,6) (flat, drop identically 0); the cut structure computed at n = 16 (every level-1 node straddles the halves; minimal cut n/2 edges); the slack 3.9x at (16,6). The TTN/MERA taxonomy, RT prescription, and HaPPY codes are [OK] OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R263a/b/b2, TENSOR NETWORKS AND ENTANGLEMENT ON THE CRYSTAL. (a) TTN-NOT-MERA BANKS WITH THE EXPLANATION LEG CARRIED IN FULL: a TTN coarse-grains by isometries alone; a MERA adds DISENTANGLERS that remove cross-cut entanglement before each coarse-graining [OK]. The fold is CO-ISOMETRIC (R215) with no unitary pre-processing. THE EXPLANATION, with R231's two-coherences text whole: the fold ERASES the within-pair information (B bits per fold to the ledger, R142; R144's 2^{-B}) AND CONSERVES the between-halves mutual information (C(k) FLAT -- reproduced at R231's exact values: 1.6419 at (8,4), 2.0462 at (16,6), drop identically 0). THE MECHANISM, COMPUTED: at every level each parent node merges EXACTLY ONE left-half and ONE right-half site, so the isometry acts ACROSS the halves cut at every step with no disentangler first and I(L;R) is conserved -- a MERA's disentanglers exist precisely to prevent this; THE BANKED C(k) FLATNESS IS THE TTN SIGNATURE, MEASURED BEFORE THE NAME EXISTED. (b) THE INVENTORY (cites): C(k); the within-pair B bits; the area-law row (R142d with R113/R139's repackaging fences); Petz 2^{-(B-k)} (R144); the bit-for-bit system-ledger row (R170). (c) RT ON THE TREE: DEGENERATE, AND THE MANDATED NUMERIC CHECK FINDS CONSISTENCY, NOT MISMATCH. The two antipodal halves INTERLEAVE MAXIMALLY (every level-1 node straddles the cut, verified), so the minimal left/right cut is VOLUME-SIZED (n/2 edges) -- R139's banked degeneracy (boundary/volume -> 1/2) from the tensor-network side; measured C(0) = 2.0462 bits against cut capacity >= 8 bits: the RT-style bound holds with 3.9x slack and is NEVER TIGHT -- it constrains nothing, exactly as the banked holography rows say. THE BOUNDARY-ONLY HOLOGRAPHIC CODE one-liner: the crystal is a code with EMPTY BULK (R21), no bulk logical legs to protect -- R93's \"distortion\" row from the tensor-network side. PER R254's BOOKKEEPING: the RT degeneracy and the boundary-only code are ONE degeneracy in two costumes and count as ONE instance.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "THE.TWO.HALVES.COHERENCE.IS.A.FOLD.INVARIANT.SO.THE.FOLD.CONSERVES.BETWEEN.HALVES.MI.WHILE.ERASING.WITHIN.PAIR",
+          "kind": "needs"
+        },
+        {
+          "to": "SCOPE.STAMPS.APPLIED.THE.HOLOGRAPHIC.BULK.IS.THE.TREES.BOUNDARY.AND.EBERLEIN.IS.A.TERMINATING.3F2",
+          "kind": "needs"
+        }
+      ]
+    },
+    "THE.SMALL.UNIVERSE.FRAME.THE.CRYSTALS.OWN.ATOM.IS.BUILDABLE.AND.HYDROGEN.IS.EXACTLY.FOUR.DEBTS.AWAY.WITH.TWO.COUPLED": {
+      "fence": "THE FRAME IS THE CAPTION LAW FOR THE DEMO: the resident atom is THE CRYSTAL'S OWN (banked ground state; smooth cloud by the measured continuity row; linear parity-quantized ladder); \"HYDROGEN\" APPEARS ONLY IN THE FOUR-DEBT GAP LIST; nothing in the demo is a physics claim; any caption exceeding the frame is flagged to the tomographer's lane. THE DEBTS CARRY THEIR BANKED GRADES: (i) R261's OPEN row; (ii) R169's layer debts + R167's statics fence (a potential and a kernel, never a force) with the (ii)-waits-on-(i) dependency stated (the Coulomb exponent is d-1); (iii) no banked row produces a 1/n^2 ladder; (iv) the rendering map's gate record cited. The demo had not landed at close of round; the frame banks first. Two-row; [OK] on all atomic physics; A0 untouched. THE COUNTING LAW: a frame supplies no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
+      "form": "buildable today: a small cell end-to-end with the comb as resident atom (ground state, smooth cloud, linear ladder); the distance to hydrogen is exactly four named debts, with (ii) waiting on (i)",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "discrete spectrum -- NOT A SIMULATION OF HYDROGEN",
+      "id": "THE.SMALL.UNIVERSE.FRAME.THE.CRYSTALS.OWN.ATOM.IS.BUILDABLE.AND.HYDROGEN.IS.EXACTLY.FOUR.DEBTS.AWAY.WITH.TWO.COUPLED",
+      "note": "R263 items c, c2. Verification in experiments/r263_entanglement_smalluniverse.py section C (comb B = 0, Q = 0; the realizable-B set equality {0,2,4,6} at (16,6); the linear ladder printed against the -1/n^2 shape). The sharpening: debts (i) and (ii) are coupled through the Coulomb exponent d-1.",
+      "null": "a demo captioned as a hydrogen simulation; a debt list with graded entries silently upgraded; and four debts presented as independent when the interaction's exponent is waiting on the dimension",
+      "object": "crystal",
+      "payoff": "GIVES THE SMALL-UNIVERSE PROJECT ITS HONEST SCOPE AND ITS CAPTION LAW: the buildable half is entirely banked (ground state, continuity, ladder -- the demo literally exhibits three banked rows), the gap to the user's goal is exactly four cited debts with their coupling stated, and the demo's value is that it makes the buildable half visible and the debt half concrete -- with no physics claim anywhere.",
+      "scale": "The atom's facts verified at (16, mu_4): B = 0, Q = 0 (R119's ground state); the excitation set equality re-verified exhaustively at (16,6) ({0,2,4,6} = {B = t mod 2, B <= min(t,n-t)}, R156/R167); E(B) = (n/2)B from R140's corrected energy. The four debts are banked rows: R261's OPEN 3D row, R169/R167's interaction placements and fence, the absent 1/n^2 ladder, the rendering gate. Hydrogen/Rydberg physics is [OK] OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R263c/c2, THE SMALL-UNIVERSE FRAME -- the buildable/debt split, banked as the caption law. (a) BUILDABLE TODAY, all banked: a complete small cell (n = 64/128) run end-to-end -- genesis configuration, fold evolution, rendered film -- with THE RESIDENT ATOM: the comb, banked as the Gaussian ground state (R119: the exact intersection of minimum-uncertainty and zero-energy; verified here B = 0, Q = 0 for mu_4 at n = 16); its rendered cloud SMOOTH by R261's measured continuity row (the demo literally exhibits that row); its spectrum discrete natively; its excitation ladder BANKED AND RE-VERIFIED: realizable B set = {B : B = t mod 2, B <= min(t, n-t)} exactly (R156/R167's set equality; {0,2,4,6} at (16,6)) at E(B) = (n/2)B -- LINEAR, quantized in steps of two, with confinement parity (isolated defects unrealizable at even t). THE HONEST CAPTION: THIS IS THE CRYSTAL'S OWN ATOM IN THE CRYSTAL'S OWN SPACE -- a banked ground state with a smooth rendered cloud and a discrete spectrum -- NOT A SIMULATION OF HYDROGEN. (b) THE DISTANCE TO \"HYDROGEN IN SPACE\" IS EXACTLY FOUR NAMED DEBTS, each at its banked grade, AND THEY ARE NOT INDEPENDENT: (i) 3D SPACE -- R261's OPEN row (no banked row produces the number 3); (ii) A COULOMB INTERACTION -- interactions are LAYER DEBTS (R169's L1-L4) and R167's routing is two placements and one fence (the 1/r^2 law is the Green's function of 3-SPACE, \"the exponent 2 is the dimension minus one and the crystal has no dimension to supply it\"; the substrate twin is the Vladimirov kernel, a different function; both STATICS -- \"a force is dp/dt, and we have neither momentum nor a time derivative\") -- SO DEBT (ii) PARTIALLY WAITS ON DEBT (i): without the 3 there is no 2; (iii) THE SPECTRUM MAP -- the crystal's banked ladder is LINEAR in B and no banked row produces a 1/n^2 ladder; (iv) PHYSICAL UNITS -- the rendering map, missing, its gate at 100% refusal. THE FRAME'S SENTENCE: the distance from \"a small universe with an atom\" (buildable today) to \"a hydrogen atom in space\" (the goal) IS EXACTLY THESE FOUR DEBTS -- and the demo is valuable precisely because it makes the buildable half visible and the debt half concrete.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "MINIMUM.UNCERTAINTY.AND.ZERO.ENERGY.ARE.INDEPENDENT.AND.THE.COMB.IS.EXACTLY.THEIR.INTERSECTION",
+          "kind": "needs"
+        },
+        {
+          "to": "CONTINUITY.IS.THE.BAND.AS.SMOOTHNESS.BUDGET.AND.EVERY.OBSERVED.RENDER.IS.GENERICALLY.SMOOTH.WITH.THE.PHYSICS.ROW.EMPTY",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.3D.DEBT.IS.OPEN.NO.BANKED.ROW.PRODUCES.THE.NUMBER.THREE.AND.EXACTLY.TWO.THINGS.WOULD.COUNT.AS.PROGRESS",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
