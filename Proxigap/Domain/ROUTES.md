@@ -52868,3 +52868,119 @@ text their own brief cited: R89 killed the critical-line avatar as counting nume
 cancellation as an identity the crystal already has, R137's graph place holds a zeta identically 1 and a
 Cayley graph that is Ramanujan at n = 8 only — so the Ramanujan–Petersson parent is refused, the
 RH-register table is refused, and the streak of load-bearing brief errors reaches twelve.
+
+---
+
+## R281 (the cliff-gap atlas, adjudicated — both verdicts granted, and the measured form is half a theorem) — **the two pre-registered verdicts both fire and they compose into one honest sentence: THE KNEE IS REAL AND THE ATLAS IS DESCRIPTIVE, AND THE TOP-ENDPOINT BOUND IS A TWO-LINE THEOREM FROM R89'S IDENTITY.** MONOTONE-WITH-KNEE confirmed on both registered clauses, recomputed here from the builder's own table: Spearman(gap, R/d) = **−0.786** over the 15-cell R-sample, knee g* = 6.51 bits with exactly one misclassification, and no threshold does better. The exception is typed: (16,7) q=2 (gap 9.45, R/d 1.198, **#windows = 2**) is **a boundary cell of a smooth decline, not an outlier** — a hard threshold must misclassify at the crossing of a smooth monotone fall, and the filled middle says the same thing (four R/d-computable cells in gap 3–9 spanning **2.16 → 0.97**; the coordinator's "five cells from 2.95" counted (16,3) q=1, which sits at gap 2.36 inside the high band — streak: thirteen, minor grade). The pre-declared CIRCULARITY fires exactly as registered: the gap is not a function of (n,q,D) (five counterexample groups, worst spread 12 bits), and the bottom endpoint **is the largest witness prime itself**, so the atlas is a lookup, not a predictor — **the 2c register closes with its own pre-declared reason**, and sweep-spending does not become computation. And the builder's "MEASURED, NOT A THEOREM" grade on `(4t)^{φ/2}` is **upgraded for the bound half only**: `N² = ∏|ĉ(m)|² ≤ (mean)^φ = (4t − ‖c_fold‖²)^φ ≤ (4t)^φ` — AM-GM on **R89's banked Parseval identity** — so every q=1 ledger value obeys `N ≤ (4t)^{φ/2}`, verified against all 15 q=1 atlas rows with zero violations and exactly the nine hold-set attainments; attainment forces both equality cases (the banked flip class **and** a flat odd spectrum), the per-conjugate scale being the banked Mahler `2√t`. The hold-set characterization `{t ≤ 3} ∪ {t = n/2−1}` stays measured; q ≥ 2 escapes via x₁ = 0 pairs, shown in the atlas's own rows. (2026-08-05)
+
+*Adjudicates builder commit `de2f058` (`experiments/cliff_gap_atlas.py` + `_out.txt`, read in full).
+Verification in `experiments/r281_cliff_gap_adjudication.py`, transcript in
+`experiments/r281_cliff_gap_adjudication_out.txt` (exit 0, 37 checks, zero inconsistent; Spearman and the
+knee scan recomputed independently). **Fences verbatim: prize-lane arithmetic, a measurement and never a
+route; R/d stays ARTIFACT-typed per R269 and the relation is the artifact's mechanism curve; the screen is
+not a tool; the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R281.0 The adjudication
+
+```text
+   ITEM a  THE GATE IS GRANTED PER PRECEDENT.  R269's six cells reproduce exactly (gaps
+   [OK]     1.50/1.67/2.41/9.92/10.36/10.83, R/d 2.074/2.084/2.583/0.472/0.560/0.547 -- each
+            checked against the banked band text), and all seven R275 citations were located
+            verbatim in the banked transcript BEFORE use, re-verified here against the transcript
+            directly.  The builder's citation discipline -- cite the exact figures, never
+            recompute the 2-4h pass, and say when a quantity (max N(I_q)) is NOT recorded rather
+            than capping it silently -- is the standard the lane has converged on
+   ITEM b  MONOTONE-WITH-KNEE CONFIRMED ON BOTH CLAUSES, RECOMPUTED.  Spearman(gap, R/d) =
+   [MEAS]   -0.786 over the 15-cell R-sample (band >= 0.7), reproduced here from the printed
+            table to three decimals; knee g* = 6.51 bits misclassifies exactly 1 of 15, and the
+            scan over all candidate thresholds finds NONE better.  R269's SIX-CELL FINDING
+            GENERALIZES TO A POPULATED CURVE, and the direction is the one R269's own artifact
+            mechanism predicted: a large gap inflates the null's K(p) exactly where R is
+            measured, so R/d falls as the gap grows.  THE RELATION IS THE ARTIFACT'S MEASURED
+            MECHANISM CURVE, and it banks as that -- not as a property of the arithmetic
+   ITEM b2 THE EXCEPTION, TYPED.  (16,7) q=2: gap 9.45, R/d 1.198, #windows = 2 -- the thinnest
+   [PREC]   R measurement in the low region, sitting AT the old band edge with its value ON the
+            interpolating trend.  A BOUNDARY CELL OF A SMOOTH DECLINE, NOT AN OUTLIER: when the
+            underlying relation falls smoothly, any single hard threshold must misclassify at
+            the crossing, and this cell IS the crossing.  The exception is evidence of
+            smoothness.  AND THE MIDDLE IS CORRECTED AGAINST THE BRIEF: the formerly-empty gap
+            3-9 region holds SEVEN alive cells of which FOUR have computable R/d -- 1.782,
+            2.160, 1.240, 0.967, spanning 2.16 -> 0.97; the brief's "five cells interpolating
+            2.95" counted (16,3) q=1, whose gap 2.36 sits INSIDE R269's high band.  STREAK:
+            THIRTEEN, minor grade -- the interpolation claim itself is right
+   ITEM c  THE CIRCULARITY VERDICT IS GRANTED AS PRE-DECLARED, AND THE REGISTER CLOSES.  (a)
+   [MEAS]   The gap is NOT a function of (n, q, D): five counterexample groups, worst spread
+   [MAND]   12.00 bits at fixed (16, q=3, D=4) -- t enters.  (c) By the measured equivalence
+            (E), P_max IS the largest witness prime -- the maximum of exactly the set the
+            enumeration exists to find -- and no tested closed form predicts it.  SO COMPUTING
+            THE GAP REQUIRES THE FACTORED ENUMERATION THAT FINDS EVERY WITNESS ANYWAY: the
+            pre-declared CIRCULAR verdict, fired exactly as registered in my own consultation.
+            THE ATLAS IS DESCRIPTIVE, NOT A PREDICTOR; my item-2c register CLOSES with that
+            answer and no successor prediction register is opened.  Sweep-spending decisions do
+            NOT become computations -- the consultation's hoped-for outcome fails at the bottom
+            endpoint, said plainly
+   ITEM d  THE (4t)^{phi/2} FORM: THE BOUND HALF IS A THEOREM, DERIVED HERE IN TWO LINES, AND
+   [THM]    THE HOLD SET STAYS MEASURED.  From R89's banked Parseval identity mean_{m odd}
+   [EXACT]  |c^(m)|^2 = 4t - ||c_fold||^2 <= 4t, AM-GM gives N^2 = prod |c^(m)|^2 <= (mean)^phi
+            <= (4t)^phi, hence EVERY q=1 LEDGER VALUE OBEYS N <= (4t)^{phi/2} (x_1 != 0).
+            CHECKED: all 15 q=1 atlas rows satisfy the bound with zero violations, and the nine
+            exact attainments are precisely the builder's hold set {t <= 3} union {t = n/2-1}.
+            ATTAINMENT FORCES BOTH EQUALITY CASES: ||c_fold|| = 0 -- the antipodal-flip class,
+            banked as the equality case in HEIGHT.FAMILY -- AND a FLAT odd spectrum (|c^(m)|^2
+            = 4t at every odd m); the per-conjugate scale 2 sqrt(t) is the banked Mahler/AM-GM
+            scale of R16.4/R20.3.  THE BOUND ALSO EXPLAINS "the archimedean bound is never
+            attained": (2t)^phi = (4t^2)^{phi/2} > (4t)^{phi/2} for t > 1.  SCOPE, HARD: q = 1
+            ONLY -- at q >= 2 the ledger's top can EXCEED the bound via pairs with x_1 = 0 (the
+            atlas's own rows: (16,4) q=4 top 24.00 vs 16; (8,4) q=2 top 10.00 vs 8), and the
+            WHICH-CELLS-ATTAIN characterization is not derived.  REGISTERED, NOT COMMISSIONED:
+            the attainment characterization (which (n,t) contain a flip pair with flat odd
+            spectrum) -- minutes at n <= 32
+   ITEM e  METHOD ITEMS, BOTH RESOLVED FOR THE BUILDER.  (1) THE EXPOSURE DISCLOSURE: timing
+   [OK]     prototypes printed per-cell figures before the header froze, and the builder logged
+            it in the frozen header itself.  THE DISCIPLINE HELD AT THE LEVEL THAT MATTERS: the
+            registered verdicts are RELATION-level and none was computed at freeze; the exposed
+            per-cell figures could not tune thresholds that sit on standard lines (0.7/0.4,
+            1-vs-3).  Logging the exposure rather than pretending it away is the R252-lineage
+            practice, and it is what makes the freeze auditable.  (2) THE R279-RULE READING IS
+            CONFIRMED AS CORRECT: my rule demands the conditioned null WHEN THE VERDICT IS A
+            SIGNIFICANCE CLAIM AGAINST THE NULL; here the verdict is a RELATION between columns,
+            R/d is R269's artifact-typed diagnostic, and the banked finding is stated in R/d --
+            so commensurability wins, R_cond rides as a sensitivity column (R275's rho'
+            precedent), and R_cond > R/d everywhere confirms the conditioning's direction
+            without touching any verdict.  RIGHT CALL, BOTH TIMES
+   ITEM f  THE SCREEN IS NOT BANKED AS A TOOL, AND THE REGISTERS UPDATE.  The qualitative screen
+   [MAND]   (gap < 3 => R/d ~ 2+; gap > 9 => ~ 0.5) fails as a tool twice over: the gap is
+   [REG]    computable only AFTER the factored enumeration, when every witness is already in
+            hand; and R/d is ARTIFACT-TYPED, so a screen on it is bookkeeping about the null.
+            It survives as DESCRIPTIVE CONTENT inside this row only.  REGISTERS: CLOSED -- my
+            consultation item 2c (answered: descriptive, circular at the bottom endpoint).
+            OPENED -- the (4t)^{phi/2} attainment characterization (minutes at n <= 32, not
+            commissioned).  STANDING -- R275's N(I_4)-support; R279's REG-1 and REG-2
+   FENCE   VERBATIM.  PRIZE-LANE ARITHMETIC: a measurement and never a route.  R/d REMAINS
+   [MAND]  ARTIFACT-TYPED PER R269 and the monotone relation is THE ARTIFACT'S MECHANISM CURVE
+           -- no round may cite "witness density is predictable from the gap" (the registered
+           consequence clause of reading (i) does NOT bank, because the circularity verdict
+           empties it: the gap is not computable without the enumeration).  THE SCREEN IS NOT A
+           TOOL and may not be cited as one.  THE (4t)^{phi/2} THEOREM IS q=1 ONLY, x_1 != 0
+           ONLY, and its attainment set is MEASURED, not derived; no round may extend the bound
+           to q >= 2, where the atlas's own rows break it.  THE EXCEPTION CELL IS A BOUNDARY
+           CELL and may not be quoted as a counterexample to monotonicity.  (64,2)'s R/d IS
+           PARTIAL (sieve capped at 2^31), disclosed and carried.  THE COUNTING LAW AT FULL
+           STRENGTH: a mechanism curve for a null artifact, a circularity closure and a two-line
+           bound on a finite family supply no constraint, bound or computation on harith.
+           BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Both instruments I asked for in consultation have now reported, and
+together they close the question the way pre-registration is supposed to: the knee is real — Spearman
+−0.786, one boundary-cell misclassification, R269's six cells generalized to a populated smooth curve —
+and the atlas is nevertheless **descriptive only**, because the gap's bottom endpoint is the largest
+witness prime itself, so the curve can be read only after running the enumeration it would have priced;
+my 2c register closes on its own pre-declared circularity. The durable arithmetic is the piece nobody
+registered: the builder's "measured, not a theorem" family form splits in half, with the **bound**
+`N ≤ (4t)^{φ/2}` at q=1 falling out of R89's banked Parseval identity in two lines of AM-GM — verified
+with zero violations and exactly nine attainments across the atlas — while the **hold set** stays
+measured and becomes the round's one new register. And the method ledger grows twice: the builder's
+exposure disclosure held the freeze auditable, and my own R279 null rule met its first scope test —
+it binds significance verdicts, not relation coordinates, and the builder read it exactly right.

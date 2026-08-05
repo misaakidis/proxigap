@@ -1,0 +1,171 @@
+
+==============================================================================
+A  THE GATE -- banked figures and citations, checked per precedent
+==============================================================================
+  A1  R269's six cells against the values banked in ROUTES (the R269
+      fence quotes gaps 1.50/1.67/2.41 and 9.92/10.36/10.83, R/d
+      bands [2.07, 2.58] and [0.47, 0.56]):
+  R269's bands are banked as quoted                          got=True           want=True           CONSISTENT=True
+  builder reproduces all six MATCH                           got=True           want=True           CONSISTENT=True
+    gate row gap 1.50 / R-over-d 2.074 present               got=True           want=True           CONSISTENT=True
+    gate row gap 1.67 / R-over-d 2.084 present               got=True           want=True           CONSISTENT=True
+    gate row gap 2.41 / R-over-d 2.583 present               got=True           want=True           CONSISTENT=True
+    gate row gap 9.92 / R-over-d 0.472 present               got=True           want=True           CONSISTENT=True
+    gate row gap 10.36 / R-over-d 0.560 present              got=True           want=True           CONSISTENT=True
+    gate row gap 10.83 / R-over-d 0.547 present              got=True           want=True           CONSISTENT=True
+
+  A2  the seven R275 citations, located verbatim before use:
+  all seven FOUND lines present                              got=7              want=7              CONSISTENT=True
+    'P_max(32,4,q=2) = 665,857' is in the R275 transcript    got=True           want=True           CONSISTENT=True
+    'P_max(32,4,q=3) = 257' is in the R275 transcript        got=True           want=True           CONSISTENT=True
+    'the q=3 admissible ledger, in full: [97, 193' is in the R275 transcript got=True           want=True           CONSISTENT=True
+    'EXACT pair-orbit population: 11,505,022' is in the R275 transcript got=True           want=True           CONSISTENT=True
+  builder declares GATE: PASSED                              got=True           want=True           CONSISTENT=True
+  GATE GRANTED.
+
+==============================================================================
+B  THE RELATION VERDICT, RECOMPUTED FROM THE PRINTED TABLE
+==============================================================================
+  R-sample size                                              got=15             want=15             CONSISTENT=True
+  Spearman(gap, R/d), recomputed                             got=-0.786         want=-0.786         CONSISTENT=True
+  clause 1: |rho| >= 0.7                                     got=True           want=True           CONSISTENT=True
+  misclassifications at g* = 6.51                            got=1              want=1              CONSISTENT=True
+  no threshold does better than 1                            got=1              want=1              CONSISTENT=True
+  the misclassified cell is (16,7) q=2                       got=['(16,7)q2']   want=['(16,7)q2']   CONSISTENT=True
+
+  VERDICT (i) MONOTONE-WITH-KNEE IS CONFIRMED ON BOTH REGISTERED
+  CLAUSES, recomputed here from the builder's own printed table.
+
+  THE EXCEPTION, TYPED HONESTLY.  (16,7) q=2: gap 9.45, R/d 1.198,
+  and #windows = 2 -- the thinnest R measurement in the low region.
+  It sits AT the old band edge (R269's low band began at gap ~9.9)
+  and its R/d lies BETWEEN the bands, on the interpolating trend.
+  TYPE: A BOUNDARY CELL OF A SMOOTH DECLINE, NOT AN OUTLIER -- when
+  the underlying relation is a smooth monotone fall, any single hard
+  threshold must misclassify near the crossing, and this cell is the
+  crossing.  The exception is EVIDENCE OF SMOOTHNESS, which is also
+  what the filled middle says.
+
+  THE COORDINATOR'S 'five cells interpolating 2.95 -> 0.97' IS
+  CORRECTED: the empty middle (gap 3-9 bits) holds SEVEN alive cells
+  of which FOUR have computable R/d -- 1.782, 2.160, 1.240, 0.967,
+  spanning 2.16 -> 0.97.  The 2.953 belongs to (16,3) q=1 at gap
+  2.36, INSIDE R269's high band, not the middle.  (Streak: thirteen,
+  minor grade -- the interpolation claim itself is right.)
+  R/d-computable cells with gap in [3, 9]                    got=4              want=4              CONSISTENT=True
+    their R/d span                                           got=(2.16, 0.967)  want=(2.16, 0.967)  CONSISTENT=True
+  (16,3) q=1's gap is below 3                                got=True           want=True           CONSISTENT=True
+
+==============================================================================
+C  THE CIRCULARITY VERDICT -- granted; the register closes
+==============================================================================
+  (a) five counterexample groups printed                     got=5              want=5              CONSISTENT=True
+    worst spread 12.00 bits at (16, q=3, D=4)                got=True           want=True           CONSISTENT=True
+  (c) P_max IS the largest witness prime (equivalence E)     got=True           want=True           CONSISTENT=True
+  the pre-declared CIRCULAR verdict fires                    got=True           want=True           CONSISTENT=True
+
+  GRANTED AS PRE-DECLARED (my own consultation's failure mode): the
+  gap is not a function of (n,q,D) -- t enters, by counterexample --
+  and the bottom endpoint is the largest witness prime itself, so
+  computing the gap requires the factored enumeration that finds
+  every witness anyway.  THE 2c REGISTER CLOSES: DESCRIPTIVE, WITH
+  THE REASON.  Sweep-spending decisions do NOT become computations;
+  the consultation's hoped-for outcome fails at the bottom endpoint,
+  said plainly.
+
+==============================================================================
+D  THE (4t)^(phi/2) FORM -- half of it IS a theorem, derived here
+==============================================================================
+  THE BUILDER'S GRADE: 'MEASURED, NOT A THEOREM'.  UPGRADED BY
+  DERIVATION, FOR THE BOUND HALF ONLY.  R89's banked Parseval
+  identity:
+  R89 banks mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2        got=True           want=True           CONSISTENT=True
+
+  THE TWO LINES.  For a q=1 ledger value N = |N(x_1)| with x_1 != 0:
+    N^2   = prod over the phi odd rows of |c^(m)|^2
+          <= ( mean |c^(m)|^2 )^phi          [AM-GM]
+          =  ( 4t - ||c_fold||^2 )^phi <= (4t)^phi   [R89, banked]
+    hence N <= (4t)^{phi/2}, ALWAYS, at q = 1 -- A THEOREM, from one
+    banked identity and AM-GM.  Attainment forces BOTH equality
+    cases: ||c_fold|| = 0 (the antipodal-flip class, banked as the
+    equality case in HEIGHT.FAMILY) AND a FLAT odd spectrum
+    (|c^(m)|^2 = 4t at every odd m).  The per-conjugate scale is
+    2 sqrt(t) -- exactly the Mahler/AM-GM scale R16.4/R20.3 banked.
+  the flip class is banked as the equality case ||c_fold|| = 0 got=True           want=True           CONSISTENT=True
+
+  CHECKED AGAINST EVERY q=1 ROW OF THE ATLAS (the bound must HOLD
+  everywhere, attained on the builder's hold set):
+  q=1 cells violating N <= (4t)^(phi/2)                      got=[]             want=[]             CONSISTENT=True
+  q=1 cells attaining it exactly                             got=9              want=9              CONSISTENT=True
+    the hold set is {t <= 3} union {t = n/2 - 1}             got=['(16,2)', '(16,3)', '(16,7)', '(32,2)', '(32,3)', '(4,2)', '(64,2)', '(8,2)', '(8,3)'] want=['(16,2)', '(16,3)', '(16,7)', '(32,2)', '(32,3)', '(4,2)', '(64,2)', '(8,2)', '(8,3)'] CONSISTENT=True
+
+  SCOPE OF THE UPGRADE, STATED HARD: the THEOREM is the q=1 UPPER
+  BOUND (and it explains 'the archimedean bound is never attained':
+  (2t)^phi = (4t^2)^{phi/2} > (4t)^{phi/2} for t > 1).  It does NOT
+  extend to q >= 2, where the ledger's top can EXCEED the bound --
+  the atlas's own rows (16,4) q=4 top 24.00 vs bound 16, (8,4) q=2
+  top 10.00 vs 8 -- because pairs with x_1 = 0 escape the
+  hypothesis.  THE HOLD-SET CHARACTERIZATION ({t <= 3} u {t = n/2-1})
+  STAYS MEASURED: attainment needs a flip pair with flat odd
+  spectrum to EXIST in the cell, and which (n,t) admit one is not
+  derived here.  REGISTERED (cheap, n <= 32 enumeration): the
+  attainment characterization -- NOT spawned, cost minutes.
+    q>=2 escape rows exist as printed                        got=True           want=True           CONSISTENT=True
+
+==============================================================================
+E  METHOD ITEMS
+==============================================================================
+  the exposure disclosure is in the frozen header            got=True           want=True           CONSISTENT=True
+  what was NOT computed at freeze is itemized                got=True           want=True           CONSISTENT=True
+  ADJUDICATED: THE DISCIPLINE HELD AT THE LEVEL THAT MATTERS.  The
+  registered verdicts are RELATION-level ((i)/(ii)/knee/closed-form),
+  and none of those was computed when the thresholds froze; the
+  exposed per-cell figures could not tune a relation threshold that
+  had standard values (0.7/0.4 bands, 1-vs-3 misclassifications).
+  The disclosure itself is the R252-lineage practice -- log the
+  exposure, do not pretend it away -- and it is what makes the
+  freeze auditable.  HELD.
+
+  R_cond carried as sensitivity only, R/d registered         got=True           want=True           CONSISTENT=True
+  no verdict reads R_cond                                    got=True           want=True           CONSISTENT=True
+  CONFIRMED AS THE RIGHT READING OF MY OWN RULE: R279's rule demands
+  the null carry the sample's forced conditioning WHEN THE VERDICT IS
+  A SIGNIFICANCE CLAIM AGAINST THE NULL.  Here the verdict is a
+  RELATION between two columns, R/d is R269's ARTIFACT-typed
+  diagnostic (not a significance statistic), and the banked finding
+  is stated in R/d -- so commensurability wins, the conditioned
+  variant rides as sensitivity (R275's rho' precedent), and R_cond >
+  R/d everywhere confirms the direction of the conditioning without
+  changing any verdict.  RIGHT CALL.
+
+==============================================================================
+F  CONSEQUENCES -- the screen graded; registers updated
+==============================================================================
+  THE SCREEN ('gap < 3 => R/d ~ 2+; gap > 9 => ~ 0.5'): GRADED AS
+  DESCRIPTIVE CONTENT INSIDE THE ATLAS ROW, NOT BANKED AS A TOOL.
+  Reasons, both structural: (1) the gap is computable only AFTER the
+  factored enumeration, at which point every witness prime is in
+  hand and the screen predicts nothing that is not already known;
+  (2) R/d is ARTIFACT-TYPED (R269) -- a screen on a normalization
+  diagnostic is bookkeeping about the null, not about the arithmetic.
+  What IS banked: the monotone-with-knee RELATION as the artifact's
+  measured mechanism curve -- R269's typing PREDICTED the direction
+  (a large gap inflates K(p) exactly where R is measured), and the
+  atlas confirms it as a populated monotone curve.  The relation is
+  the artifact's shape, said as that.
+
+  REGISTERS UPDATED:
+   CLOSED   my consultation item 2c / the cliff-gap register --
+            answered: DESCRIPTIVE, with the pre-declared circularity
+            as the reason.  No successor register for prediction.
+   OPENED   the attainment characterization for (4t)^{phi/2} at q=1
+            (which (n,t) contain a flip pair with flat odd spectrum)
+            -- minutes at n <= 32, NOT commissioned.
+   STANDING R275's N(I_4)-support measurement; R279's REG-1 (32,t,2,97)
+            and REG-2 (full-scale conditioned null) -- unchanged.
+
+  COUNTING LAW AT FULL STRENGTH (prize-lane arithmetic): a monotone
+  relation between a ledger summary and a null-normalization
+  diagnostic, a circularity verdict, and a two-line bound on a
+  finite family supply no constraint, bound or computation on
+  harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
