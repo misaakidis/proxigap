@@ -1,0 +1,134 @@
+
+==============================================================================
+A  THE R285(d) OBLIGATION -- first live test, on someone else's number
+==============================================================================
+  R285(d), one round old: ANY STATISTIC REPORTED PER ORBIT MUST BE
+  VERIFIED INVARIANT UNDER THE GROUP THAT DEFINES THE ORBIT, OR IT
+  MEASURES THE REPRESENTATIVE.  V is a per-cell count built over
+  pair-orbits, so the obligation binds.  DISCHARGED TWO WAYS.
+
+  (a1) THE ARGUMENT.  V counts DISTINCT VALUES of N(I_q), a SET of
+  integers.  N is invariant under translation, unit twist and sign
+  (R279's V5 verified all three), so every orbit member contributes
+  the SAME value and the SET is unchanged by the choice of
+  representative.  STRONGER THAN THE OBLIGATION REQUIRES: V is
+  invariant not merely under the orbit group but under the CHOICE OF
+  SAMPLING UNIT -- enumerating all ordered pairs, distinct deltas, or
+  orbit representatives must give the SAME V.  That is exactly the
+  property the shell profile lacked in R285.
+
+  (a2) THE CHECK, RUN.  V computed three ways at n = 16, q = 1:
+      t   V(all pairs)   V(distinct delta)   V(orbit reps)   equal?
+      2             24                  24              24   True
+      3             97                  97              97   True
+      4            283                 283             283   True
+  V is identical under all three sampling units          got=True              want=True              CONSISTENT=True
+    and V(16,4) q=1 = the banked 283                     got=283               want=283               CONSISTENT=True
+  OBLIGATION DISCHARGED: V is a genuine invariant of the cell, not
+  of a representative.  THE FIT MAY BE GRADED.
+
+==============================================================================
+B  THE REGISTERED LABELS, RECHECKED AGAINST THE BUILDER'S OWN BANDS
+==============================================================================
+  Reading (i) PROPORTIONAL requires b >= 0.25 AND max|resid| <= 1.5.
+  Reading (ii) SUBLINEAR requires b < 0.10 OR strong concavity with
+  the extrapolation below 256.
+  pooled: b = 0.5783 >= 0.25                             got=True              want=True              CONSISTENT=True
+  pooled: max resid 3.64 <= 1.5 (fails (i))              got=False             want=False             CONSISTENT=True
+  pooled: b < 0.10 (fails (ii))                          got=False             want=False             CONSISTENT=True
+  pooled label is therefore MIXED                        got=True              want=True              CONSISTENT=True
+  q=1: b = 0.6268 >= 0.25 and resid 1.11 <= 1.5          got=True              want=True              CONSISTENT=True
+  q=2: b = 0.3342 >= 0.25 and resid 0.40 <= 1.5          got=True              want=True              CONSISTENT=True
+  EVERY LABEL IS CORRECT UNDER THE BUILDER'S OWN PRE-REGISTERED
+  BANDS, INCLUDING THE ONE THAT COST IT THE CLEAN VERDICT.  The
+  pooled MIXED is reported as the registered label and the per-q (i)
+  as the substantive reading, with the disagreement exhibited rather
+  than resolved by choice -- the discipline the header fixed.
+
+==============================================================================
+C  THE q=1 SERIES AND THE CONCAVITY REFUTATION, RECOMPUTED
+==============================================================================
+  q=1 cell count                                         got=11                want=11                CONSISTENT=True
+  q=1 slope recomputed (builder: 0.6268)                 got=0.627             want=0.627             CONSISTENT=True
+  q=1 max residual recomputed                            got=1.11              want=1.11              CONSISTENT=True
+  q=1 lower-half slope 0.6190, upper-half slope 0.6705
+  (the builder's split gives 0.6530 -> 0.6708; this run's median
+   split gives the above.  BOTH SAY THE SAME THING and the small
+   difference is the split point, recorded rather than smoothed.)
+  does the slope FALL with scale (what (ii) needs)?      got=False             want=False             CONSISTENT=True
+  READING (ii) IS REFUTED WHERE IT WOULD HAVE HAD TO LIVE.  Reading
+  (ii) lives on the suppression GROWING with scale, i.e. b falling
+  toward 0.  IN THE CLEAN SERIES THE SLOPE DOES NOT FALL.  The
+  suppression is a CONSTANT FRACTION of the bits, not a growing one,
+  and the extraordinary outcome the header pre-registered did not
+  occur.  THE BUILDER'S SUBSTANTIVE READING IS CORRECT.
+
+==============================================================================
+D  THE TWO-VARIABLE EXTRAPOLATION -- a sharper reason to distrust it
+==============================================================================
+  The builder flags its q-extrapolation as 'an EXTRAPOLATION OF AN
+  EXTRAPOLATION' because q <= 4 was fitted and q = 4096 is asked.
+  TRUE, AND THE REASON IS SHARPER THAN RANGE: THE MODEL'S FUNCTIONAL
+  FORM IS REFUTED AT THE TARGET REGIME BY THE CORPUS'S OWN DATA.
+
+  log2 V = a + b log2 M - c q is LINEAR AND DECREASING in q.  But the
+  measured behaviour of V at large q, at fixed M, is DEATH: V = 0,
+  which log2 V cannot express at all.  The builder's own table shows
+  the approach -- at (16,4), V = 283, 49, 26 at q = 1,2,3 and the
+  cell is DEAD at q = 4,5 -- so the fitted line is calibrated
+  entirely on the alive side of a boundary it is then extrapolated
+  8,000 units past.
+    (16,4) V falls 283 -> 49 -> 26 then DEAD             got=True              want=True              CONSISTENT=True
+    a log-linear model can represent V = 0               got=False             want=False             CONSISTENT=True
+
+  AND THE FAILURE IS CIRCULAR IN THE DIRECTION THAT WOULD HELP.  One
+  might argue: large q kills cells, V -> 0, so the corrected bound
+  V/p < 1 holds trivially at the prize.  THAT ARGUMENT ASSUMES
+  harith.  Whether the prize cell is dead IS the question, so no
+  extrapolation may be run through the death boundary in either
+  direction.  THE 15,238-BIT FIGURE IS NOT A GENEROUS BOUND; IT IS A
+  NUMBER FROM A MODEL THAT PROVABLY CANNOT DESCRIBE ITS TARGET.
+  Registered as UNUSABLE rather than as untrusted.
+
+==============================================================================
+E  WHAT CLOSES, AND THE REGISTER REFRESH
+==============================================================================
+  R284's REGISTER CLOSES, IN THE HONEST DIRECTION.  The question was
+  whether the pair-to-value multiplicity mechanism could supply the
+  ~38,400 bits the corrected bound needs.  MEASURED ANSWER: V ~ M^b
+  with b = 0.578 pooled (0.63 and 0.33 per q), so the suppression is
+  M^(1-b) -- A CONSTANT FRACTION OF THE BITS, NOT A GROWING ONE --
+  and the mechanism explains the toy cells exactly while supplying
+  ~16,300 of the ~38,400 bits needed.  THE MECHANISM IS NOT WHERE THE
+  BOUND WILL COME FROM.  R284's product stands exactly as banked: the
+  corrected bound needs V < 2^256 and no banked row supplies it.
+
+  WHAT THE CORRECTION STILL BUYS, MEASURED AT 21 CELLS: it flips the
+  verdict from useless to conclusive at 17 of them (naive > 1 while
+  corrected < 1), which is the mechanism working at toy scale and
+  nothing more.
+  the flip is exhibited at R85's own cell                got=True              want=True              CONSISTENT=True
+
+  THE REGISTER LIST, REFRESHED:
+   CLOSED    R284's V(n,t,q) growth law -- answered PROPORTIONAL;
+             the multiplicity mechanism cannot close the prize gap.
+   CONSUMED  R282's LEH toy -- executed and adjudicated at R286.
+   OPEN      V at R85's cells 2 and 3 ((32,4) q=2,3): the banked 2-4h
+             pass, and THE TRANSCRIPT NEVER RECORDED V, so it cannot
+             be cited either.  Not commissioned.
+   OPEN      more testable Frobenius classes for E1 (R286's leg rests
+             on ONE f-group); needs cells with more distinct primes.
+             Not commissioned.
+   OPEN      R275's N(I_4)-support measurement.
+   OPEN      R279's REG-1 ((32,t,2,97) powered cell) and REG-2
+             (full-scale conditioned null).
+   OPEN      R282's Lean target for the repaired forced-support lemma.
+   OPEN      the phi >= 32 attainment primitive question (R282).
+   STANDING RULES (not registers): R279's null-conditioning rule with
+             R286's symmetric acceptance test; R285(d)'s per-orbit
+             invariance obligation, discharged here for the first time.
+
+  COUNTING LAW AT FULL STRENGTH: a growth law fitted on n <= 64
+  supplies no constraint, bound or computation on harith, and an
+  extrapolated fit is not a bound in either direction.
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.

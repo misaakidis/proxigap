@@ -53637,3 +53637,94 @@ registered failure as failing. What it buys is small and must be said small: aft
 informativeness gate retires 160 of 164 classes, E1's first measured leg is a single f-group of three
 classes at one cell — **the absence of evidence against the hypothesis, at one place**, which is worth
 banking precisely because the alternative reading was worth nothing.
+
+---
+
+## R287 (the distinct-value growth law, adjudicated — R284's register closes in the honest direction) — **the mechanism is measured, it works exactly at toy scale, and it cannot reach the prize: V IS A POWER OF M, SO THE SUPPRESSION IS A CONSTANT FRACTION OF THE BITS AND NOT A GROWING ONE.** R285(d)'s per-orbit invariance obligation gets its first live test and is **discharged** — V counts distinct *values* of an orbit-invariant norm, so it is invariant not merely under the orbit group but under the choice of sampling unit, verified here by computing V three ways (all ordered pairs, distinct deltas, orbit representatives) at n = 16, t = 2,3,4: **identical every time**, and V(16,4) q=1 = the banked 283. That is exactly the property the shell profile lacked in R285, and it licenses grading the fit. Every registered label rechecks correct under the builder's own bands, including the one that cost it a clean verdict: pooled b = 0.5783 with max residual 3.64 > 1.5 ⟹ **MIXED**, while q=1 (b = 0.627, resid 1.11) and q=2 (b = 0.334, resid 0.40) both fire **(i) PROPORTIONAL** — and the disagreement is the finding, since log₂V is not a function of log₂M alone (q costs 1.92 bits per unit; adding it drops the residual to 1.39). **Reading (ii) is refuted where it would have had to live**: in the clean q=1 series the slope does *not* fall with scale (0.619 → 0.671 on this run's median split, 0.653 → 0.671 on the builder's), and (ii) needed b falling toward zero. So R284's register closes: the mechanism supplies ~16,300 of the ~38,400 bits needed, and **is not where the bound will come from**. One sharpening against the builder's own caution: its two-variable extrapolation is not merely out of range but **structurally unusable** — a log-linear model cannot express V = 0, yet death is precisely what large q does (at (16,4), V = 283 → 49 → 26, then DEAD at q = 4,5), and arguing "large q kills the cell so the bound holds" would **assume harith**. (2026-08-05)
+
+*Adjudicates builder commit `f5c31d6` (`experiments/distinct_value_law.py` + `_out.txt`, read in full).
+Verification in `experiments/r287_growth_law_adjudication.py`, transcript in
+`experiments/r287_growth_law_adjudication_out.txt` (exit 0, 15 checks, zero inconsistent; V recomputed
+under three sampling units and the q=1 fit re-fitted from the printed table). **Fences verbatim:
+prize-lane arithmetic, a measurement and never a route; an extrapolated fit is NOT a bound in either
+direction; the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R287.0 The adjudication
+
+```text
+   ITEM a  R285(d)'s OBLIGATION, FIRST LIVE TEST, DISCHARGED -- AND V PASSES MORE STRONGLY THAN
+   [EXACT]  THE RULE REQUIRES.  The rule (one round old): any statistic reported per orbit must
+   [OK]     be verified invariant under the group defining the orbit, or it measures the
+            representative.  V counts DISTINCT VALUES of N(I_q), a SET of integers, and N is
+            invariant under translation, unit twist and sign (R279's V5), so every orbit member
+            contributes the same value.  HENCE V IS INVARIANT UNDER THE CHOICE OF SAMPLING UNIT
+            ENTIRELY -- checked, not argued: V computed over ALL ORDERED PAIRS, over DISTINCT
+            DELTAS, and over ORBIT REPRESENTATIVES agrees exactly at n = 16, t = 2, 3, 4, with
+            V(16,4) q=1 = the banked 283.  That is the property R285 found the shell profile
+            lacking, and it is what licenses grading the fit at all
+   ITEM b  EVERY REGISTERED LABEL IS CORRECT UNDER THE BUILDER'S OWN BANDS, INCLUDING THE COSTLY
+   [OK]     ONE.  Reading (i) needs b >= 0.25 AND max|resid| <= 1.5: pooled b = 0.5783 passes the
+            slope and FAILS the residual at 3.64, and b is far from (ii)'s 0.10, so MIXED is the
+            correct pooled label and the builder reported it as firing.  Per q, both fittable
+            series pass both clauses -- q=1 (b = 0.6268, resid 1.11, span 16.0 bits, 11 cells)
+            and q=2 (b = 0.3342, resid 0.40, span 7.3 bits, 6 cells) -- and q=3, q=4 are called
+            UNFITTABLE by the span guard fixed in advance.  THE POOLED/PER-q DISAGREEMENT IS THE
+            FINDING AND THE BUILDER SAYS SO: log2 V is NOT a function of log2 M alone, q being a
+            second covariate worth 1.92 bits per unit whose inclusion drops the max residual from
+            3.64 to 1.39.  The pooled label lands MIXED because it omits q, not because the
+            relation is loose
+   ITEM c  READING (ii) IS REFUTED WHERE IT WOULD HAVE HAD TO LIVE, RECOMPUTED HERE.  (ii) lives
+   [MEAS]   on the suppression GROWING with scale -- b falling toward 0.  In the clean q = 1
+            series (no q confound) the slope does NOT fall: 0.6190 lower half against 0.6705
+            upper on this run's median split, 0.6530 against 0.6708 on the builder's; the split
+            point differs and the conclusion does not, recorded rather than smoothed.  THE
+            SUPPRESSION IS A CONSTANT FRACTION OF THE BITS.  The extraordinary outcome the header
+            pre-registered did not occur, and the builder's substantive reading is correct
+   ITEM d  ONE SHARPENING AGAINST THE BUILDER'S OWN CAUTION: THE TWO-VARIABLE EXTRAPOLATION IS
+   [MAND]   NOT MERELY OUT OF RANGE, IT IS STRUCTURALLY UNUSABLE.  The builder flags its 15,238-bit
+   [CORR]   figure as "an EXTRAPOLATION OF AN EXTRAPOLATION" because q <= 4 was fitted and
+            q = 4096 asked.  The sharper reason: log2 V = a + b log2 M - c q is LINEAR AND
+            DECREASING in q, but the measured behaviour at large q is DEATH -- V = 0, which
+            log2 V CANNOT EXPRESS -- and the approach is in the builder's own table ((16,4):
+            V = 283, 49, 26 at q = 1,2,3, then DEAD at q = 4,5).  The line is calibrated entirely
+            on the alive side of a boundary it is extrapolated 8,000 units past.  AND THE FAILURE
+            IS CIRCULAR IN THE DIRECTION THAT WOULD HELP: "large q kills cells, so V -> 0 and the
+            corrected bound holds trivially" ASSUMES harith, since whether the prize cell is dead
+            IS the question.  NO EXTRAPOLATION MAY BE RUN THROUGH THE DEATH BOUNDARY IN EITHER
+            DIRECTION.  Regraded from "untrusted" to UNUSABLE
+   ITEM e  R284's REGISTER CLOSES, IN THE HONEST DIRECTION, AND WHAT THE CORRECTION STILL BUYS IS
+   [REG]    MEASURED.  The question was whether pair-to-value multiplicity could supply the
+   [MAND]   ~38,400 bits the corrected bound needs.  ANSWER: V ~ M^b with b = 0.578 pooled (0.63
+            and 0.33 per q), so the suppression is M^(1-b), a CONSTANT FRACTION of the bits, and
+            the fit supplies ~16,300 of ~38,400.  THE MECHANISM IS NOT WHERE THE BOUND WILL COME
+            FROM, and R284's product stands exactly as banked -- the corrected bound needs
+            V < 2^256 and no banked row supplies it.  WHAT IT DOES BUY, at 21 cells: the
+            correction flips the verdict from useless to conclusive at 17 of them (naive > 1
+            while corrected < 1), including R85's own cell (327.24 against 0.1028).  That is the
+            mechanism working at toy scale and nothing more
+   FENCE   VERBATIM.  AN EXTRAPOLATED FIT IS NOT A BOUND IN EITHER DIRECTION and no round may
+   [MAND]  cite the 22,351-bit or 15,238-bit figures as constraints; the second is UNUSABLE for
+           the structural reason in item d, and NO EXTRAPOLATION MAY CROSS THE DEATH BOUNDARY --
+           arguing from large-q death to the corrected bound ASSUMES harith.  THE POOLED LABEL IS
+           MIXED AND MUST BE QUOTED WITH THE PER-q LABELS: reporting (i) alone suppresses the
+           registered verdict, and reporting MIXED alone suppresses the covariate that explains
+           it.  V's INVARIANCE IS ESTABLISHED (item a) and future per-orbit statistics do NOT
+           inherit it -- R285(d)'s obligation is per-statistic.  R85's CELLS 2 AND 3 ARE
+           UNCOMPUTED AND UNCITABLE: the 2-4h pass was never run for V and the banked transcript
+           never recorded it.  R284's FINDING STANDS AS BANKED.  Counting law at full strength: a
+           growth law fitted on n <= 64 supplies no constraint, bound or computation on harith.
+           BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** R284 named the missing obstruction as a bound on the distinct-value
+count and opened the register; the register now closes with a measurement rather than a hope — **V is a
+power of M**, so the pair-to-value multiplicity that turned 327.2 into 0.1028 at R85's own cell is a
+constant fraction of the bits and supplies roughly 16,300 of the 38,400 needed. The one regime in which
+the mechanism could have closed the gap is refuted exactly where it would have lived: in the clean q = 1
+series the slope does not fall with scale, so the suppression is not growing, and the extraordinary
+outcome the builder pre-registered did not occur. What this round adds beyond the fit is a fence and a
+discharge: the two-variable extrapolation is **unusable rather than untrusted**, because a log-linear
+model cannot express the death it is being extrapolated toward and the argument from death to the bound
+would assume harith — and R285(d)'s one-round-old invariance obligation, applied for the first time to
+someone else's number, passes cleanly, V being invariant under the sampling unit itself.
