@@ -1,0 +1,214 @@
+
+==============================================================================
+A.  §1 THE NAMING -- WHAT DOES IT ORGANIZE?  (R211's fence)
+==============================================================================
+   THE NAMING: indicator word = occupation-number representation;
+   the fold merges the antipodal pair {x,-x} into ONE mode carrying the
+   pair's TOTAL occupation, so the image alphabet is {0,1,2}.
+
+   FIRST, THE CORPUS'S STATE: occupation-number language is ALREADY
+   BANKED.  R198 quotes the particle-dictionary row verbatim -- 'HARD-CORE
+   EXCLUSION (occupation numbers in {0,1}, a counting constraint)' -- with
+   the mandatory fence 'the model is HARD-CORE BOSONIC throughout' and
+   'the fold's Z/2 is a PARITY GRADING OF FUNCTIONS, not an exchange
+   grading of particles'.  So the naming is not new vocabulary.
+
+   THE ONE THING IT COULD ORGANIZE, TESTED: under the naming, the
+   BRIGHT sector should be exactly 'the configurations whose fold image
+   is STILL HARD-CORE' (no merged mode reaches occupation 2).
+         cell     #cfg  image max occ <= 1   #bright (R243)  equal?
+       (16,4)     1820                1120             1120    True
+       (16,6)     8008                1792             1792    True
+       (16,8)    12870                 256              256    True
+       (32,6)   906192              512512           512512    True
+   => IDENTICAL AT EVERY CELL.  So the naming DOES organize exactly one
+      thing: the multiset/subset boundary -- the trap the corpus has hit
+      five times -- becomes a CAPACITY statement, 'the fold takes the
+      hard-core sector out of itself, and the bright sector is where it
+      does not'.  BUT THAT IS R243's BRIGHT DEFINITION RESTATED, not new
+      content: R214's restatement test is FAILED and the naming banks AS
+      A NAMING (R250's precedent) at VOCAB grade, with R198's fence.
+
+==============================================================================
+B.  §2 THE FIELD CLAIM -- IS THE EXCHANGE SIGN FIELD-UNSUPPLIED?
+==============================================================================
+   THE CLAIM: 'the boson/fermion +-1 is FIELD-SUPPLIED, like the Bloch
+   factor 2, so R145's statistics-absence and R264b's NAME THE FIELD are
+   the same fact'.
+     v   n=2^v  first admissible p  p mod 4  p odd  +1 != -1 in F_p  {+-1} <= mu_n
+     2       4                   5        1   True             True           True
+     3       8                  17        1   True             True           True
+     4      16                  17        1   True             True           True
+     5      32                  97        1   True             True           True
+    10    1024               12289        1   True             True           True
+    20 1048576             7340033        1   True             True           True
+   => THE FIELD IS PRESENT AND IT CONTAINS THE SIGN GROUP.  At every
+      admissible instance p = 1 mod 2^v with v >= 2, so p = 1 mod 4, so p
+      is ODD, so +1 != -1 and {+-1} is a genuine order-2 subgroup of mu_n
+      -- it is the FOLD'S OWN KERNEL (R180 item 1a, R266).
+   SO THE CANDIDATE FAILS, AND NOT AT ITS GRADE BUT AT ITS PREMISE: the
+   missing object in exchange statistics is not the TARGET of the sign
+   character (present, in-model, and load-bearing elsewhere) but its
+   SOURCE -- R145's pi_1, which is TRIVIAL: 'UConf_t(Z/n) is C(n,t)
+   isolated points with trivial pi_1 and NO EXCHANGE LOOPS AT ALL', so
+   the mechanism is 'UNDEFINED RATHER THAN ABSENT'.
+   R145's TOPOLOGICAL CAUSE STANDS ALONE.  NAME THE FIELD does not
+   supply a second cause here, and this bounds the rule this reasoner
+   minted: IT APPLIES TO CLAIMS THAT PRODUCE A DIMENSION OR A CONTINUOUS
+   QUANTITY OUT OF A COEFFICIENT FIELD, NOT WHERE THE MISSING OBJECT IS A
+   GROUP OF LOOPS.
+
+==============================================================================
+C.  §3 THE SUPPRESSION LAW vs THE BAND -- AGAINST THE FETCHED STATEMENT
+==============================================================================
+   SOURCED (notes/scan_kogan_suppression.md; Tichy et al., PRL 104,
+   220405 (2010), arXiv:1002.5038, via ar5iv): input is ONE BOSON PER
+   INPUT PORT, U is the DFT matrix, the arrangement vector d(s) repeats
+   each output port index j exactly s_j times, and the law reads
+     'Events characterized by s are strictly suppressed if the sum of
+      vector-components d_l(s) is not dividable by n:
+      Q(s) := Mod(sum_l d_l(s), n) != 0  =>  <Psi|Phi(s)> = 0'
+   [paraphrased-from-fetch per the scan's own confidence label].
+
+   TYPING STEP 1 -- THE TWO CONDITIONS ARE NOT THE SAME KIND OF OBJECT.
+     THEIRS:  sum_l d_l(s) = 0 in Z/n   <=>  PRODUCT of characters = 1
+     OURS:    sum_{a in M} w^{ra} = 0   <=>  a character SUM vanishes
+   A product-equals-one condition is a group homomorphism's kernel; a
+   sum-equals-zero condition is a linear functional's kernel.  Different
+   kinds, before any question of multilinearity arises.
+
+   TYPING STEP 2 -- THE OBJECT CLASSES BARELY INTERSECT.  Their
+   arrangements satisfy sum_i s_i = n WITH MULTIPLICITIES; the crystal's
+   configurations are HARD-CORE (s_i in {0,1}) with total t.
+      n  their arrangements  hard-core ones (s_i<=1)                  which
+      4                  35                        1    the all-ones vector
+      6                 462                        1    the all-ones vector
+      8                6435                        1    the all-ones vector
+   => THE ONLY ARRANGEMENT THE TWO CLASSES SHARE IS THE ALL-ONES ONE:
+      s_i <= 1 with sum s_i = n forces every s_i = 1.  One point.
+      n =   4: d = (1..n), sum =   10, Q =   2  -> SUPPRESSED   |  the crystal's full set has syndrome 0 at every row r != 0
+      n =   8: d = (1..n), sum =   36, Q =   4  -> SUPPRESSED   |  the crystal's full set has syndrome 0 at every row r != 0
+      n =  16: d = (1..n), sum =  136, Q =   8  -> SUPPRESSED   |  the crystal's full set has syndrome 0 at every row r != 0
+      -- both vanish at that one shared point, FOR UNRELATED REASONS
+      (theirs because sum d != 0 mod n; ours because a complete
+      character sum over all of mu_n is zero).
+
+   TYPING STEP 3 -- TRANSPORT THEIR CONDITION TO OUR OBJECTS ANYWAY AND
+   MEASURE.  For t-subsets M of Z/n, compare 'sum of exponents = 0 mod n'
+   (their shape) against 'band-silent at rows 1..q' (ours):
+           cell    both  theirs only  ours only  neither  all four populated?
+      (8,4,q=2)       1            8          1       60  True
+     (16,4,q=2)       1          114          3     1702  True
+     (16,6,q=2)       2          495         30     7481  True
+     (16,8,q=3)       1          808          5    12056  True
+   => ALL FOUR CELLS POPULATED AT EVERY CELL: neither condition implies
+      the other, in either direction.  THE TWO RELATIONS ARE LOGICALLY
+      INDEPENDENT ON THE SHARED DOMAIN.
+   PRE-COMMITMENT FIRES: NO EXACT BRIDGE, THEREFORE NO EDGE.  The
+   resemblance ('periodicity => exact zeros of a DFT-submatrix
+   functional') is INADMISSIBLE by R261a's rule and is logged as the
+   SIXTH costume of the two-relations trap -- an expulsion, not an entry.
+
+==============================================================================
+D.  §4 THE CHARACTERISTIC -- AGAINST THE FETCHED ATTRIBUTION
+==============================================================================
+   THE SCAN CORRECTS THE TARGET.  Kogan (1996) is titled 'Computing
+   permanents over fields of CHARACTERISTIC 3: Where and why it becomes
+   difficult', and the sourced Kogan-attributed statements are the char-3
+   principal-minor formula and the k-semi-unitary result (poly-time at
+   k = 1 over char 3, #3-P-complete for k > 1).  THE CHAR-2 HAMILTONIAN-
+   CYCLE CLAUSE IS A 'PARALLEL THEORY' PARENTHETICAL CARRYING NO
+   CITATION MARKER OF ITS OWN -- attribution scope AMBIGUOUS by the
+   scan's own textual observation.  So: Perm = Det mod 2 stands as
+   ELEMENTARY [OK]; 'Kogan char-2 HC' MAY NOT BE CITED AS KOGAN'S
+   THEOREM; and Kogan's actual result is a CHAR-3 statement.
+
+   R136's FENCE ANTICIPATED THIS EXACTLY AND HELD.  Its fence (1) listed
+   Kogan's theorem as 'OWN-KNOWLEDGE, UNSCANNED' and said 'NONE IS
+   LOAD-BEARING ... item 3's kill is a fact about admissible primes
+   needing no external source.  If any of the three ever becomes
+   load-bearing it needs a dedicated fetch.'  The fetch has now happened,
+   the attribution was wrong in a specific way, AND THE VERDICT IS
+   UNAFFECTED -- which is what a correctly written fence is for.
+
+   AND THE KILL GENERALIZES IN ONE LINE, WHICH IS THE RIGHT ANSWER TO A
+   CORRECTION THAT MOVES THE CHARACTERISTIC FROM 2 TO 3: admissibility is
+   p = 1 mod n with n = 2^v, and p prime, so p >= n + 1.
+     v    n = 2^v  min possible char  char 2 reachable?  char 3 reachable?
+     2          4                  5                 no                 no
+     4         16                 17                 no                 no
+     8        256                257                 no                 no
+    20    1048576            1048577                 no                 no
+   => char(F_p) >= n + 1 AT EVERY ADMISSIBLE INSTANCE -- 2^20 + 1 at the
+      prize.  NOT ONLY char 2 AND char 3 BUT EVERY CHARACTERISTIC BELOW
+      n + 1 IS EXCLUDED BY THE AXIOM.  R136's char-2 kill is the v-th
+      case of a one-line general fact, and the corrected target changes
+      nothing.
+
+   THE CONSEQUENCE FOR R266, A SHARPENING OF ITS OWN SCOPE: R266's
+   injectivity theorem was stated with hypotheses 'p odd and 0 not in
+   mu_n'.  ADMISSIBILITY IMPLIES BOTH.  So the theorem holds
+   UNCONDITIONALLY AT EVERY ADMISSIBLE INSTANCE -- its hypothesis is not
+   an extra assumption but a consequence of the axiom.
+
+   THE COSTUME QUESTION: 'Perm = Det at char 2' and 'the fold's kernel
+   {+-1} degenerates at char 2' are two instances of ONE elementary field
+   fact (mu_2 is trivial in char 2), instantiated in DIFFERENT FIELDS on
+   objects the axiom keeps apart -- the sign character of S_N versus a
+   subgroup of mu_n in F_p.  R136 adjudicated the same SHAPE for a
+   different pair and its sentence governs: 'the SAME hypothesis
+   p = 1 mod 4 CAUSES the first while FORBIDDING the second.  NOTHING
+   TRANSPORTS.'  Here it is sharper: the axiom simultaneously GUARANTEES
+   R266's hypothesis and FORBIDS the char-2 (and char-3) regime.
+   NOT A COSTUME -- AN EXPULSION.
+
+==============================================================================
+E.  §6 THE CROSS-t ABSENCE -- IS t MOVED BY ANY BANKED MAP?
+==============================================================================
+   map                                           violations           of
+   FOLD (pushforward of the indicator)                    0         8008
+   TRANSLATE (three shifts)                               0        24024
+   TWIST (three units)                                    0        24024
+   SINGLE-FLIP (R124's added layer, sampled)              0      sampled
+   => EVERY BANKED MAP PRESERVES t, INCLUDING THE ADDED-DYNAMICS LAYER.
+      R241 banks it directly: 'the WEIGHT t is invariant under translate,
+      twist and FOLD (the fold sums antipodal pairs so the total is
+      preserved, 6 -> 6)'.
+   SO THE FOCK GRADING EXISTS AS A SET (the disjoint union of cells) AND
+   HAS NO OPERATORS CONNECTING ITS SUMMANDS.  GRADE: ABSENT-WITH-REASON,
+   and the reason is not a gap but a CONSERVATION LAW -- creation and
+   annihilation have no in-model counterpart because nothing in the model
+   changes the weight.  Any future cross-cell claim must supply a
+   t-changing map FIRST.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] the naming organizes exactly ONE thing -- bright = 'the image is
+       still hard-core', measured identical at four cells -- and that is
+       R243's definition restated: VOCAB grade, R198's fence mandatory
+   [B] §2's candidate FAILS AT ITS PREMISE: the field is present and
+       contains {+-1}; the missing object is pi_1, not the coefficient
+       field.  R145's topological cause stands ALONE
+   [C] against the FETCHED law: product-equals-one vs sum-equals-zero,
+       object classes meeting in ONE point, and all four cells of the
+       2x2 populated -> logically independent -> NO EDGE, expulsion
+   [D] Kogan is CHAR 3 (sourced); the char-2 HC clause is attribution-
+       ambiguous; char(F_p) >= n+1 by axiom kills every small
+       characteristic at once, and admissibility IMPLIES R266's
+       hypothesis -- the theorem is unconditional at every instance
+   [E] every banked map preserves t -> the cross-t absence is a
+       CONSERVATION LAW, absent-with-reason
+
+   EXTERNAL STATEMENTS ARE NOW SOURCED (notes/scan_kogan_suppression.md,
+   commit 3edf8b8) and are used AT THE SCAN'S OWN CONFIDENCE LABELS:
+   the Tichy law is 'paraphrased-from-fetch' (ar5iv via WebFetch, not a
+   raw-source pull) and Kogan is via Wikipedia, the FOCS paper itself
+   unfetched.  NOTHING ABOVE RESTS ON EITHER: C's typing is about the
+   crystal's own two functionals and D's kill is a fact about admissible
+   primes.  The 2014 assessment paper (1312.3080) is METADATA ONLY and
+   is not used; the fetched law is stated for ONE BOSON PER INPUT PORT
+   and is scoped to that input throughout.
+   COUNTING LAW AT FULL STRENGTH: namings, expulsions and a conservation
+   law supply no constraint, bound or computation on harith.
+   BIT-GAIN 0.0000.

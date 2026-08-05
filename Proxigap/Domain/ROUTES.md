@@ -51430,3 +51430,158 @@ fixed before data and reproducing both of R252's one-off verdicts untuned, now s
 future absence in this lane — and its first ruling is to close a register in the direction that saves
 the spend, since at (32,4) q=4 an empty draw cannot reach INFORMATIVE at 2.9× the entire population,
 so **only a witness can decide that cell and absence can never.**
+
+---
+
+## R270 (HC polynomial / permanent / boson sampling / Fock — six typings) — **three of the six items fail on inspection and the failures are the round: §2's candidate FAILS AT ITS PREMISE (the field is present and contains ±1 — the missing object is π₁, not the coefficient field), §3's near-costume is refuted against the *fetched* law (product-equals-one against sum-equals-zero, object classes meeting in ONE point, all four cells of the 2×2 populated), and §4's target is corrected by the scan (Kogan is CHAR 3; the char-2 clause carries no citation marker) — while §1's naming survives at VOCAB grade because THE NAMING ORGANIZES EXACTLY ONE THING and that one thing is R243's bright sector restated.** Two durable gains fall out of the corrections: **char(F_p) ≥ n+1 at every admissible instance**, which kills every small characteristic in one line and makes R136's char-2 verdict the v-th case of a general fact; and **admissibility IMPLIES R266's hypothesis**, so the pencil-degeneracy theorem is unconditional wherever the crystal exists. §6's cross-t absence is a **conservation law**, not a gap. (2026-08-05)
+
+*Adjudicates `notes/hc_permanent_fock.md`, with `notes/scan_kogan_suppression.md` (3edf8b8) consumed
+mid-round and used at its own confidence labels. Verification in
+`experiments/r270_fock_permanent_typing.py`, transcript `..._out.txt`: the bright/hard-core identity
+measured at four cells (1120 / 1792 / 256 / 512512 — R243's banked list reproduced); the sign group
+exhibited in F_p at six v; the suppression law's class intersection computed and the 2×2 independence
+table populated at four cells; the characteristic bound tabulated; t-invariance checked over 8,008
+configurations and three map families. Consult-backwards on R136 (verbatim, including its fence),
+R145, R198, R243, R241, R211/R261a, R247, R266, R264b. **BIT-GAIN 0.***
+
+### R270.0 The adjudication
+
+```text
+   ITEM a   §1 THE NAMING SURVIVES AT VOCAB GRADE, AND WHAT IT ORGANIZES IS EXACTLY ONE THING.
+   [MEAS]   FIRST, THE CORPUS'S STATE, WHICH THE BRIEF DID NOT CHECK: occupation-number language
+   [NAME]   is ALREADY BANKED -- R198 quotes the particle-dictionary row verbatim, "HARD-CORE
+            EXCLUSION (occupation numbers in {0,1}, a counting constraint)", with the mandatory
+            fence "the model is HARD-CORE BOSONIC throughout" and "the fold's Z/2 is a PARITY
+            GRADING OF FUNCTIONS, not an exchange grading of particles".  The naming is not new
+            vocabulary.  SECOND, THE TEST R211's FENCE DEMANDS -- does it organize?  MEASURED: the
+            configurations whose fold image is still HARD-CORE (no merged mode reaching occupation
+            2) number 1120, 1792, 256 and 512512 at (16,4), (16,6), (16,8) and (32,6) -- IDENTICAL
+            to R243's banked bright counts at every cell.  So the naming renders the
+            multiset/subset boundary -- the trap the corpus has hit five times -- as a CAPACITY
+            statement: THE FOLD TAKES THE HARD-CORE SECTOR OUT OF ITSELF, AND THE BRIGHT SECTOR IS
+            EXACTLY WHERE IT DOES NOT.  THIRD, THE GRADE: that is R243's definition restated, so
+            R214's restatement test FAILS and the naming banks AS A NAMING (R250's precedent) at
+            VOCAB grade with R198's fence travelling.  A naming that organizes one banked boundary
+            is worth its line and not more
+   ITEM b   §2's CANDIDATE FAILS AT ITS PREMISE, WHICH IS NONE OF THE THREE OUTCOMES THE BRIEF
+   [MEAS]   OFFERED.  The claim: "the boson/fermion +-1 is FIELD-SUPPLIED, so R145's
+   [MAND]   statistics-absence and R264b's NAME THE FIELD are the same fact".  THE FIELD IS
+            PRESENT AND IT CONTAINS THE SIGN GROUP: admissibility gives p = 1 mod 2^v with v >= 2,
+            hence p = 1 mod 4, hence p ODD, hence +1 != -1 and {+-1} is a genuine order-2 subgroup
+            of mu_n -- IT IS THE FOLD'S OWN KERNEL (R180 item 1a; R266's theorem is about it).
+            Verified at v = 2, 3, 4, 5, 10, 20.  SO THE EXCHANGE SIGN'S TARGET IS IN-MODEL AND
+            LOAD-BEARING ELSEWHERE, and what is missing is the SOURCE: R145's pi_1, verbatim --
+            "UConf_t(Z/n) is C(n,t) isolated points with trivial pi_1 and NO EXCHANGE LOOPS AT
+            ALL", so the mechanism is "UNDEFINED RATHER THAN ABSENT".  R145's TOPOLOGICAL CAUSE
+            STANDS ALONE; there is no second cause to record beside it, and the instruction "two
+            causes stay two if both stand" is satisfied vacuously because the second never stood.
+            AND THE ROUND BOUNDS A RULE THIS REASONER MINTED, which is the item's durable half:
+            NAME THE FIELD APPLIES TO CLAIMS THAT PRODUCE A DIMENSION OR A CONTINUOUS QUANTITY OUT
+            OF A COEFFICIENT FIELD, NOT WHERE THE MISSING OBJECT IS A GROUP OF LOOPS.  A rule
+            three rounds old was already being over-applied
+   ITEM c   §3, AGAINST THE FETCHED LAW: THE COSTUME IS REFUSED, AND THE FETCH MAKES THE REFUSAL
+   [MEAS]   SHARPER RATHER THAN WEAKER.  THE SOURCED STATEMENT (Tichy et al., PRL 104, 220405
+   [MAND]   (2010), arXiv:1002.5038, via ar5iv; "paraphrased-from-fetch" per the scan's own
+            label): input ONE BOSON PER INPUT PORT, U the DFT matrix, and "Events characterized by
+            s are strictly suppressed if the sum of vector-components d_l(s) is not dividable by
+            n: Q(s) := Mod(sum_l d_l(s), n) != 0 => <Psi|Phi(s)> = 0".  THREE TYPING STEPS.  (c1)
+            THE CONDITIONS ARE NOT THE SAME KIND OF OBJECT: theirs is sum_l d_l = 0 in Z/n, i.e. a
+            PRODUCT of characters equal to 1 -- a group homomorphism's kernel; ours is sum_{a in
+            M} w^{ra} = 0 -- a linear functional's kernel.  PRODUCT-EQUALS-ONE AGAINST
+            SUM-EQUALS-ZERO, before multilinearity is even reached.  (c2) THE OBJECT CLASSES MEET
+            IN ONE POINT: their arrangements have sum s_i = n WITH MULTIPLICITIES while ours are
+            hard-core, and s_i <= 1 with sum s_i = n forces the ALL-ONES vector -- one arrangement
+            out of 35, 462, 6435 at n = 4, 6, 8.  At that single shared point both vanish, FOR
+            UNRELATED REASONS (theirs because sum d = n(n+1)/2 = n/2 mod n != 0; ours because a
+            complete character sum over all of mu_n is zero).  (c3) TRANSPORTED TO OUR OBJECTS
+            ANYWAY AND MEASURED: comparing "sum of exponents = 0 mod n" against "band-silent at
+            rows 1..q" over t-subsets, ALL FOUR CELLS OF THE 2x2 ARE POPULATED at (8,4), (16,4),
+            (16,6) and (16,8) -- neither condition implies the other in either direction.  THE
+            PRE-COMMITMENT FIRES: NO EXACT BRIDGE, NO EDGE.  Logged as the SIXTH costume of the
+            two-relations trap -- an EXPULSION in R261a's registry, not an entry
+   ITEM d   §4, AGAINST THE FETCHED ATTRIBUTION: THE TARGET IS CORRECTED, THE VERDICT IS NOT, AND
+   [MAND]   NOTHING TRANSPORTS, AND NOW THE FENCE THAT SAID SO IS VINDICATED.  THE SCAN: Kogan
+            (1996) is titled "Computing permanents over fields of CHARACTERISTIC 3", and the
+            Kogan-attributed statements are the char-3 principal-minor formula and the
+            k-semi-unitary result (poly-time at k = 1 over char 3, #3-P-complete for k > 1); THE
+            CHAR-2 HAMILTONIAN-CYCLE CLAUSE IS A "PARALLEL THEORY" PARENTHETICAL CARRYING NO
+            CITATION MARKER OF ITS OWN.  SO: Perm = Det mod 2 stands as ELEMENTARY [OK]; "Kogan
+            char-2 HC" MAY NOT BE CITED AS KOGAN'S THEOREM.  AND R136's FENCE ANTICIPATED EXACTLY
+            THIS: it listed Kogan as "OWN-KNOWLEDGE, UNSCANNED", said "NONE IS LOAD-BEARING ...
+            item 3's kill is a fact about admissible primes needing no external source", and added
+            "if any of the three ever becomes load-bearing it needs a dedicated fetch".  The fetch
+            happened, the attribution was wrong in a specific way, and THE VERDICT IS UNAFFECTED --
+            which is what a correctly written fence is for, and the corpus should note that this is
+            the first time one has been tested by an actual fetch.  (d2) AND THE KILL GENERALIZES
+            IN ONE LINE, which is the right answer to a correction that moves the characteristic
+            from 2 to 3: admissibility is p = 1 mod n with n = 2^v and p prime, so p >= n + 1,
+            hence char(F_p) >= n + 1 AT EVERY ADMISSIBLE INSTANCE -- 2^20 + 1 at the prize.  NOT
+            ONLY char 2 AND char 3 BUT EVERY CHARACTERISTIC BELOW n + 1 IS EXCLUDED BY THE AXIOM.
+            (d3) AND A SHARPENING OF R266's OWN SCOPE FALLS OUT: its injectivity theorem was stated
+            with hypotheses "p odd and 0 not in mu_n", and ADMISSIBILITY IMPLIES BOTH -- so the
+            theorem holds UNCONDITIONALLY AT EVERY ADMISSIBLE INSTANCE, its hypothesis being a
+            consequence of the axiom rather than an extra assumption.  (d4) THE COSTUME QUESTION:
+            "Perm = Det at char 2" and "the fold's kernel degenerates at char 2" are two instances
+            of ONE elementary field fact (mu_2 is trivial in char 2) instantiated in DIFFERENT
+            FIELDS on objects the axiom keeps apart, and R136's sentence governs -- "the SAME
+            hypothesis p = 1 mod 4 CAUSES the first while FORBIDDING the second.  NOTHING
+            TRANSPORTS."  Here the axiom simultaneously GUARANTEES R266's hypothesis and FORBIDS
+            the char-2 and char-3 regimes.  NOT A COSTUME; AN EXPULSION
+   ITEM e   §5, THE PIT CATALOGUE: ALREADY BANKED, AND THE BRIEF INHERITED HALF OF R136 WITHOUT
+   [MAND]   NOTICING THE OTHER HALF.  R136 item (5) banks the phenomenon whole: "AN NP PROPERTY
+            CHARACTERISED BY A POLYNOMIAL NOT VANISHING IS CRYSTAL-NATIVE, AND THE NATIVE INSTANCE
+            IS harith ITSELF", with the failure mode native too and PRICED -- R99's certificate
+            space 2^17.5 times LARGER than the brute force it replaces, R111's compressors worth
+            tens of bits against a deficit of 10^6 orders of magnitude.  So the catalogue is a
+            RESTATEMENT under R214, not a new annotation.  WHAT MAY BE ADDED IS TWO POST-R136
+            INSTANCES -- R247's finite-ledger cutoff (N(p) = 0 beyond P_max BECAUSE the norms are
+            nonzero) and R266's injectivity (collision => forced vanishing => contradiction) --
+            recorded as an EXTENSION of R136's phenomenon row, carrying R136's pricing.  Any
+            "therefore PIT techniques apply to harith" dies at R136's own precedent before the
+            gate is reached: ALGEBRAIC CHARACTERISATION IS CHEAP, ALGEBRAIC CERTIFICATION IS NOT
+   ITEM f   §6, THE CROSS-t ABSENCE: IT IS A CONSERVATION LAW, NOT A GAP.  MEASURED over all 8,008
+   [MEAS]   configurations at (16,6): the FOLD preserves t (0 violations), TRANSLATE preserves t (0
+            of 24,024), TWIST preserves t (0 of 24,024), and R124's added single-flip layer
+            preserves t by construction -- R241 banks it directly, "the WEIGHT t is invariant under
+            translate, twist and FOLD (the fold sums antipodal pairs so the total is preserved,
+            6 -> 6)".  SO THE FOCK GRADING EXISTS AS A SET -- the disjoint union of cells -- AND HAS
+            NO OPERATORS CONNECTING ITS SUMMANDS.  GRADE: ABSENT-WITH-REASON, with the missing
+            structure named exactly (a t-changing map) and the reason being that every banked map
+            conserves the weight.  Creation and annihilation have no in-model counterpart, and any
+            future cross-cell claim must supply a t-changing map FIRST
+   FENCE   VERBATIM.  THE NAMING IS VOCAB GRADE AND CARRIES R198's FENCE WHOLE: hard-core is NOT
+   [MAND]  Pauli, the model is HARD-CORE BOSONIC THROUGHOUT, the fold's Z/2 is a parity grading of
+           FUNCTIONS, and "THE CRYSTAL HAS PAULI EXCLUSION" stays forbidden in any form.  §2's
+           CANDIDATE IS REFUSED AT ITS PREMISE and R145's topological cause stands ALONE -- no
+           second cause is recorded, and NAME THE FIELD is now bounded away from loop-group
+           absences.  §3's RESEMBLANCE IS AN EXPULSION, NOT AN ENTRY (R261a), and the fetched law
+           is used at the scan's own confidence label ("paraphrased-from-fetch"), scoped to ONE
+           BOSON PER INPUT PORT, with arXiv:1312.3080 METADATA ONLY and unused.  "KOGAN CHAR-2 HC"
+           MAY NOT BE CITED AS KOGAN'S THEOREM -- Kogan (1996) is CHAR 3 and the char-2 clause's
+           attribution scope is ambiguous in the source; Perm = Det mod 2 stands as elementary.
+           R136's VERDICT IS INHERITED, NOT REOPENED, and its fence is recorded as HELD.  THE
+           CHARACTERISTIC BOUND char(F_p) >= n + 1 IS ELEMENTARY AND IS OFFERED AS A GENERALIZATION
+           OF R136's KILL, not as a new result.  §5 IS A RESTATEMENT OF R136 ITEM (5) EXTENDED BY
+           TWO INSTANCES, and no route claim survives R99/R111's pricing.  §6 IS
+           ABSENT-WITH-REASON.  Two-row on ALL quantum and statistical vocabulary [OK]; R168's
+           Born fence untouched and unapproached.  A0 untouched.  THE COUNTING LAW AT FULL
+           STRENGTH: a naming, two expulsions, a scope bound and a conservation law supply no
+           constraint, bound or computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Half the brief's items dissolve on contact with the rows they
+cite, and the dissolutions are worth more than the survivals: the exchange sign the field was supposed
+to be missing **is in the model already** — it is the fold's own kernel — so R145's topological cause
+stands alone and the rule this reasoner minted three rounds ago gets its first boundary; the
+suppression law, once fetched rather than paraphrased, turns out to be a **product-equals-one**
+condition on an object class that meets ours in a single point, and transported anyway it is logically
+independent of the band in all four directions. What survives is small and exact: the
+second-quantization naming earns VOCAB grade because it renders one banked boundary — the fold takes
+the hard-core sector out of itself, and **bright is exactly where it does not**, measured identical to
+R243's counts at four cells — and the Fock grading's missing operators turn out to be a conservation
+law, since nothing in the model moves the weight. And the corrected attribution pays twice: **every
+characteristic below n+1 is excluded by the axiom**, so R136's char-2 kill was the v-th case of a
+one-line fact and the move from char 2 to char 3 changes nothing, while the same axiom quietly
+discharges R266's hypothesis — **the pencil-degeneracy theorem is unconditional wherever the crystal
+exists.**
