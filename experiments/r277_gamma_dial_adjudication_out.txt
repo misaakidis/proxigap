@@ -1,0 +1,169 @@
+
+==============================================================================
+A  THE GATE -- the builder's reproductions against the banked rows
+==============================================================================
+  R266 row present and THM                                 got=THM            want=THM            CONSISTENT=True
+  R266 banks 0 colliding pairs at every nonzero gamma      got=True           want=True           CONSISTENT=True
+  builder reproduces the gamma=0 collision count 9408      got=True           want=True           CONSISTENT=True
+  builder reproduces the gamma=0 collision count 92568     got=True           want=True           CONSISTENT=True
+  builder reproduces 0 collisions at all 96 nonzero gamma  got=True           want=True           CONSISTENT=True
+  builder reproduces dim ker = n/2 at every gamma, 4 cells got=True           want=True           CONSISTENT=True
+  the gate is run BEFORE any new number                    got=True           want=True           CONSISTENT=True
+  GATE GRANTED.
+
+==============================================================================
+B  THE ALGEBRA RE-DERIVED HERE -- and it is TWO cases, not one
+==============================================================================
+  L_c := ((1+c)/2) I + ((1-c)/2) sigma, sigma the antipodal involution.
+  Since sigma^2 = I, decompose f = f_even + f_odd on sigma's eigenspaces:
+     on the +1 (even) part  L_c acts as (1+c)/2 + (1-c)/2 = 1
+     on the -1 (odd)  part  L_c acts as (1+c)/2 - (1-c)/2 = c
+  SO L_c = identity on even, multiplication by c on odd.  Hence
+  L_c L_d = L_{cd}, and with fold_gamma = foldE + gamma*foldO:
+     fold_1(L_gamma f) = foldE(f_even) + foldO(gamma f_odd) = fold_gamma(f)
+  THE IDENTITY IS GENERAL, not instance-checked -- it needs only that 2
+  is invertible, i.e. p odd, which admissibility supplies.
+    p odd at (n=16, p=17) -- 2 invertible                  got=1              want=1              CONSISTENT=True
+    admissible: p = 1 mod n at (16,17)                     got=1              want=1              CONSISTENT=True
+    p odd at (n=16, p=97) -- 2 invertible                  got=1              want=1              CONSISTENT=True
+    admissible: p = 1 mod n at (16,97)                     got=1              want=1              CONSISTENT=True
+    p odd at (n=32, p=97) -- 2 invertible                  got=1              want=1              CONSISTENT=True
+    admissible: p = 1 mod n at (32,97)                     got=1              want=1              CONSISTENT=True
+    p odd at (n=32, p=193) -- 2 invertible                 got=1              want=1              CONSISTENT=True
+    admissible: p = 1 mod n at (32,193)                    got=1              want=1              CONSISTENT=True
+
+  THE KERNEL ARGUMENT, AND THE CATCH: L_gamma is invertible EXACTLY when
+  gamma != 0, so 'ker fold_gamma = L_gamma^{-1}(ker fold_1)' proves the
+  form line ONLY FOR THE NONZERO MEMBERS.  THE BRIEF CALLS IT A ONE-LINE
+  REASON; IT IS A ONE-LINE REASON FOR gamma != 0 AND THE DEGENERATE
+  MEMBER NEEDS ITS OWN LINE -- fold_0 = foldE, whose kernel is the whole
+  odd part, dimension n/2, by inspection.  TWO CASES, BOTH ONE LINE.
+  AND THE MEMBER THAT NEEDS THE SECOND LINE IS EXACTLY THE ONE THE
+  CRYSTAL SITS AT, which is item G's whole point.
+    is L_0 invertible?                                     got=False          want=False          CONSISTENT=True
+    dim(odd part) at n=16                                  got=8              want=8              CONSISTENT=True
+    dim(odd part) at n=32                                  got=16             want=16             CONSISTENT=True
+
+==============================================================================
+C  THE R253 FORM-LINE UPGRADE -- granted, with its hypothesis stated
+==============================================================================
+  R253's form line: dim ker(fold_gamma) = n/2 at EVERY gamma.  Banked as
+  a MEASUREMENT.  It now has a proof in two lines (section B), general in
+  n and p, requiring only p odd.  UPGRADE GRANTED: measurement -> derived.
+  builder proves fold_gamma = fold_1 . L_gamma at all four pairs got=True           want=True           CONSISTENT=True
+  builder proves L_c L_d = L_cd at all four pairs          got=True           want=True           CONSISTENT=True
+  the derivation covers gamma != 0 (conjugation)           got=True           want=True           CONSISTENT=True
+  the derivation covers gamma = 0 (separate, by inspection) got=True           want=True           CONSISTENT=True
+  SCOPE STATED: the upgrade is to the AMBIENT WORD-SPACE form line and
+  to nothing else.  It says dim ker is gamma-independent; it does NOT
+  say the fold is gamma-independent, and the sweep measures that it is
+  not.  A round citing the upgrade for anything on the CONFIGURATION
+  class has misread it.
+
+==============================================================================
+D  ORBIT-IS-THE-EQUIVALENCE-CLASS -- the sharpest measured line
+==============================================================================
+  Every DIAL invariant takes EXACTLY (p-1)/n distinct values at every
+  (cell, prime) pair swept -- 1, 6, 3, 6 against orbit counts 1, 6, 3, 6.
+    (p-1)/n at (n=16, p=17)                                got=1              want=1              CONSISTENT=True
+    (p-1)/n at (n=16, p=97)                                got=6              want=6              CONSISTENT=True
+    (p-1)/n at (n=32, p=97)                                got=3              want=3              CONSISTENT=True
+    (p-1)/n at (n=32, p=193)                               got=6              want=6              CONSISTENT=True
+  builder's completeness line fires True                   got=True           want=True           CONSISTENT=True
+  mu_n-orbit size of any nonzero gamma is n                got=True           want=True           CONSISTENT=True
+
+  WHAT THIS ESTABLISHES, AND ITS SCOPE.  The invariants CONSTANT on
+  orbits (a theorem, via C1) and SEPARATING every pair of distinct
+  orbits (measured) together say the mu_n-orbit is not an upper bound
+  on what any relabeling could merge -- IT IS THE CLASS.  SCOPE: this
+  forbids any conjugation that PRESERVES THE SHELL AND BAND STRUCTURE,
+  because such a conjugation would have to preserve invariants built
+  from shells and the band, and those separate the orbits.  It does not
+  and cannot forbid a map that moves the shells -- but a map that moves
+  the shells is not a relabeling of the rendered content, it is a
+  different rendering, which is R265's stage-1 debt and not this row's.
+
+==============================================================================
+E  THE CLOSED FORM -- which half is banked, which half is new
+==============================================================================
+  Ghat_A(r) = [ Shat_A(2r) + gamma * Shat_A(2r-1) ] / 2 .
+  proved as a matrix identity, 0 mismatches, four pairs    got=True           want=True           CONSISTENT=True
+
+  THE gamma = 0 HALF IS ALREADY BANKED and must be cited, not re-minted:
+    banked: 'the even rows descend to rows 1..floor(q/2) on mu_{n/2}' got=True           want=True           CONSISTENT=True
+  At gamma = 0 the closed form IS that descent: Ghat(r) = Shat(2r)/2.
+  WHAT IS NEW IS THE gamma TERM -- the ODD row 2r-1 enters THE SAME
+  band row r, weighted by gamma, with the sign that reassembles the full
+  sum over mu_n.  So this is the gamma-GENERALISATION of a banked
+  descent, and the mint is confined to one term.  CITED, NOT RE-MINTED.
+
+  AND THE MECHANISM FALLS OUT: band row r is extinguished exactly when
+  Shat_A(2r)/Shat_A(2r-1) = -gamma, so gamma SELECTS WHICH RATIO IS
+  KILLED.  The ratio's distribution over the configuration class is not
+  uniform on F_p^*, so the extinction count is a genuine function of
+  gamma.  THAT IS THE DIAL'S MECHANISM, in one equation.
+
+==============================================================================
+F  THE p = 17 CATCH -- and exactly when it fires, which is sharper
+==============================================================================
+  builder records the catch                                got=True           want=True           CONSISTENT=True
+  THE CATCH: at p = 17, mu_16 = F_17^* exactly, so (p-1)/n = 1 -- ONE
+  orbit, nothing for a dial to vary over, and a one-prime sweep at the
+  smallest admissible prime reports GAUGE whether or not gamma is one.
+
+  SHARPENED HERE.  The smallest admissible prime is n+1 exactly when
+  n+1 is prime, and n = 2^v, so THE TRAP FIRES EXACTLY AT THE FERMAT
+  PRIMES.  It is not bad luck at n = 16; it is a property of n:
+    n = 2^v with n+1 prime, v <= 16                        got=[2, 4, 16, 256, 65536] want=[2, 4, 16, 256, 65536] CONSISTENT=True
+    is n = 16 in that list?                                got=True           want=True           CONSISTENT=True
+  SO THE DESIGNED CONTROL IS: WHEN n+1 IS PRIME, THE SMALLEST ADMISSIBLE
+  PRIME HAS EXACTLY ONE mu_n-ORBIT AND CANNOT DETECT A DIAL.  Any future
+  gauge/dial sweep at n in {2, 4, 16, 256, 65536} MUST use a second
+  prime; at other n = 2^v the smallest admissible prime already has
+  (p-1)/n > 1 and the trap does not fire.  A REUSABLE DESIGN RULE, and
+  the builder's two-prime instinct was right for a reason it did not
+  state.
+
+==============================================================================
+G  TYPING THE DIAL -- and my own consultation framing, honestly
+==============================================================================
+  WHERE THE DIAL LIVES, EXACTLY: on the BAND-RESTRICTED RENDERED CONTENT
+  of the CONFIGURATION class, across the NONZERO members of the pencil,
+  with (p-1)/n settings.  It does NOT live on the ambient word space
+  (C2 makes every nonzero gamma conjugate there -- gauge, proved) and it
+  does NOT live on injectivity (INV-3 is C(n,t) with 0 collisions at
+  every nonzero gamma at every cell, reproducing R266).
+  INV-3 is the sole invariant constant across ALL nonzero gamma got=True           want=True           CONSISTENT=True
+
+  AND THE DECISIVE POINT FOR THE CRYSTAL: gamma = 0 IS NOT A SETTING OF
+  THIS DIAL.  The dial's members are exactly the INJECTIVE ones; gamma=0
+  is the member where injectivity fails (9,408 and 92,568 collisions).
+  The crystal's own fold IS the canonical fold at the degenerate point,
+  which sits OFF the dial entirely -- it is not one choice among
+  (p-1)/n, it is the excluded member.
+    gamma=0 collisions at (16,4)/97 (dial members have 0)  got=True           want=True           CONSISTENT=True
+    gamma=0 collisions at (16,6)/97                        got=True           want=True           CONSISTENT=True
+
+  SO MY OWN CONSULTATION FRAMING IS CORRECTED, AND I SAID IT, SO I OWN
+  IT.  I wrote that if gamma is not gauge then 'R170's values refusal has
+  been standing in front of a dial'.  THAT SURVIVES AT ONE SCOPE AND
+  FAILS AT THE ONE THAT MATTERED:
+    SURVIVES -- FRI's protocol parameter space really is a dial with
+      (p-1)/n distinguishable settings, ~2^236 at the prize scale, so
+      'the verifier steers within the pencil' is steering, not gauge.
+    FAILS -- THE CRYSTAL HAS NO SUCH DIAL.  The model's fold is at
+      gamma = 0, a single distinguished point that no choice ranges
+      over.  There is no undeclared free parameter in the model, and
+      R170's values refusal is not standing in front of anything.
+  THE TWO ROWS DISAGREE AND BOTH ARE MANDATORY: gamma is GAUGE ON WORDS
+  and a DIAL ON CONFIGURATIONS' BAND-RESTRICTED RENDER -- and the crystal
+  is at neither, being the degenerate member of the family both describe.
+
+  COUNTING LAW AT FULL STRENGTH: this is the prize object's own family,
+  and the dial is a measurement about FRI's PARAMETER SPACE.  It supplies
+  no constraint, bound or computation on harith; the sweep's own scope
+  line says it says nothing about MCA or the proximity gap, which
+  quantify over ARBITRARY word pairs on the AMBIENT row where C2 makes
+  gamma gauge.  NOTHING HERE MAY BE DRESSED AS BITS TOWARD harith.
+  the builder states that scope itself                     got=True           want=True           CONSISTENT=True
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.

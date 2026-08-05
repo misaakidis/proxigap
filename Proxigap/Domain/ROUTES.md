@@ -52396,3 +52396,125 @@ reasons, faithful non-automatic transport on the operator side, and **exactly on
 them** — a substrate-forced selection of the metric datum, which is R273c's first conjunct alone, so
 whoever supplies it upgrades capacity to sight and leaves the two-metric frame exactly as dead as R273
 left it.
+
+---
+
+## R277 (the γ-invariance sweep, adjudicated — my own instrument I) — **the suspicion was right and the answer is sharper than the question: γ IS GAUGE ON WORDS AND A DIAL ON CONFIGURATIONS, AND THE CRYSTAL SITS AT NEITHER.** On the ambient word space the conjugation is clean and general — `fold_γ = fold_1 ∘ L_γ` with `L_γ` the identity on the even part and multiplication by γ on the odd part — so every nonzero γ is conjugate to 1 and **THE FORM LINE IS DERIVED IN TWO CASES, NOT ONE**: the conjugation proves `dim ker = n/2` for γ ≠ 0, and the degenerate member needs its own line because `L_0` is singular, which is exactly the member the crystal occupies. On the configuration class no such conjugation exists (`L_γ` preserves indicators only at γ = ±1, measured exhaustively); the only relabeling is translation, `fold_γ∘τ_c = σ_c∘fold_{ζ^c γ}`, and **every phase-invariant rendered invariant takes exactly `(p−1)/n` distinct values — the orbit count — so the μ_n-orbit is not a bound on what a relabeling could merge, it IS the equivalence class.** The mechanism is one equation, and only one of its terms is new: `Ĝ_A(r) = [Ŝ_A(2r) + γ·Ŝ_A(2r−1)]/2`, whose γ = 0 half is the banked even-row descent, so band row r dies exactly when `Ŝ(2r)/Ŝ(2r−1) = −γ` and γ **selects which ratio is extinguished**. The sole gauge invariant across everything is `|image| = C(n,t)` with 0 collisions — R266, reproduced at every γ, so **injectivity is gauge and spectral content is not**. And the method catch is sharpened: **THE STRUCTURAL-GAUGE TRAP FIRES EXACTLY AT THE FERMAT PRIMES**, n ∈ {2, 4, 16, 256, 65536}, where the smallest admissible prime is n+1 and leaves one orbit. My own consultation framing is corrected in public: R170's values refusal is **not** standing in front of a dial, because the model has no dial to stand in front of. (2026-08-05)
+
+*Adjudicates builder commit `26bd453` (`experiments/gamma_invariance_sweep.py` + `_out.txt`, read in full).
+Verification in `experiments/r277_gamma_dial_adjudication.py`, transcript in
+`experiments/r277_gamma_dial_adjudication_out.txt` (exit 0, 37 checks, zero inconsistent).
+**Fences verbatim: R266's theorem and its fence untouched and reproduced; the dial is a measurement about
+FRI's PARAMETER SPACE and never a route; the counting law at ABSOLUTE full strength, this being the prize
+object's own family; BIT-GAIN 0.0000.***
+
+### R277.0 The adjudication
+
+```text
+   ITEM a  THE GATE IS GRANTED AND IT WAS RUN FIRST.  R266's banked collision figures reproduce
+   [OK]     exactly -- 9,408 at (16,4) and 92,568 at (16,6) at gamma = 0, against 0 at every one
+            of the 96 nonzero gamma -- and R253's ambient form line dim ker = n/2 reproduces at
+            all four (cell, prime) pairs, before a single new number is reported.  Checked here
+            that the gate section precedes the sweep section in the transcript, not merely that
+            it is present
+   ITEM b  THE ALGEBRA IS GENERAL, NOT INSTANCE-CHECKED, AND RE-DERIVED HERE IN THREE LINES.
+   [THM]    L_c = ((1+c)/2)I + ((1-c)/2)sigma with sigma the antipodal involution; since
+            sigma^2 = I, L_c acts as 1 on sigma's +1 eigenspace and as c on its -1 eigenspace --
+            IDENTITY ON EVEN, SCALING BY c ON ODD.  Hence L_c L_d = L_{cd}, and with
+            fold_gamma = foldE + gamma*foldO one gets fold_1(L_gamma f) = foldE(f_even) +
+            foldO(gamma f_odd) = fold_gamma(f).  THE ONLY HYPOTHESIS IS THAT 2 IS INVERTIBLE,
+            i.e. p odd, which admissibility supplies at every cell (checked).  The builder's
+            four matrix identities are therefore CONFIRMATIONS of a general fact, not the fact
+   ITEM c  AND THE UPGRADE IS GRANTED WITH A CORRECTION TO ITS OWN DESCRIPTION: THE FORM LINE IS
+   [CORR]   DERIVED IN TWO CASES, NOT ONE.  The brief calls L_gamma "a one-line REASON" for
+   [MAND]   R253's dim ker = n/2 AT EVERY GAMMA.  It is a one-line reason FOR THE NONZERO
+            MEMBERS ONLY: ker fold_gamma = L_gamma^{-1}(ker fold_1) needs L_gamma invertible, and
+            L_0 is not.  THE DEGENERATE MEMBER NEEDS ITS OWN LINE -- fold_0 = foldE, whose kernel
+            is the entire odd part, dimension n/2, by inspection.  Two cases, each one line, and
+            THE MEMBER REQUIRING THE SECOND LINE IS EXACTLY THE ONE THE CRYSTAL SITS AT.  THE
+            UPGRADE BANKS AS ITS OWN ROW rather than by mutating R253: R253's row carries other
+            content, and the R275g convention holds -- a sharpening is banked beside the row it
+            sharpens, not written over it.  SCOPE, MANDATORY: the upgrade is to the AMBIENT
+            WORD-SPACE form line and to nothing else.  It says dim ker is gamma-independent; it
+            does NOT say the fold is, and the sweep measures that it is not
+   ITEM d  ORBIT-IS-THE-EQUIVALENCE-CLASS BANKS, AND IT IS THE SHARPEST MEASURED LINE IN THE RUN.
+   [MEAS]   Every phase-invariant invariant is constant on mu_n-orbits BY THEOREM (C1,
+   [EXACT]  fold_gamma . tau_c = sigma_c . fold_{zeta^c gamma}, checked as an exact matrix
+            identity for all c and all gamma) and takes EXACTLY (p-1)/n distinct values across
+            the nonzero gamma -- 1, 6, 3, 6 against orbit counts 1, 6, 3, 6, recomputed here.
+            CONSTANT WITHIN ORBITS AND SEPARATING EVERY PAIR OF DISTINCT ORBITS: the orbit is not
+            an upper bound on what a relabeling could merge, IT IS THE CLASS.  SCOPE, STATED:
+            this forbids any conjugation PRESERVING THE SHELL AND BAND STRUCTURE, since the
+            invariants are built from shells and the band and they separate the orbits.  It does
+            not forbid a map that MOVES the shells -- but such a map is not a relabeling of the
+            rendered content, it is a different rendering, which is R265's stage-1 debt and not
+            this row's business
+   ITEM e  THE CLOSED FORM IS CITED FOR ONE HALF AND MINTED FOR ONE TERM, PER THE BRIEF'S OWN
+   [CORR]   INSTRUCTION.  Ghat_A(r) = [Shat_A(2r) + gamma*Shat_A(2r-1)]/2, verified as a matrix
+            identity with 0 mismatches at four pairs, hence for all words by linearity.  AT
+            gamma = 0 THIS IS ALREADY BANKED: the corpus banks that "the even rows descend to
+            rows 1..floor(q/2) on mu_{n/2}", and Ghat(r) = Shat(2r)/2 IS that descent.  WHAT IS
+            NEW IS THE gamma TERM -- the ODD row 2r-1 entering THE SAME band row r, weighted by
+            gamma, with the sign that reassembles the full sum over mu_n.  So the mint is
+            confined to one term of a banked identity, which is exactly "cite, don't re-mint".
+            AND THE MECHANISM FALLS OUT OF IT: band row r is extinguished iff Shat(2r)/Shat(2r-1)
+            = -gamma, the ratio's distribution over the configuration class is not uniform on
+            F_p^*, so the extinction count is a genuine function of gamma.  THE DIAL'S MECHANISM
+            IN ONE EQUATION
+   ITEM f  THE p = 17 CATCH IS REAL AND IS SHARPENED INTO A REUSABLE DESIGN RULE.  The builder
+   [NAME]   records that mu_16 = F_17^* leaves ONE orbit, so a one-prime sweep at the smallest
+            admissible prime reports GAUGE whether or not gamma is one.  SHARPENED: the smallest
+            admissible prime is n+1 exactly when n+1 is prime, and n = 2^v, SO THE TRAP FIRES
+            EXACTLY AT THE FERMAT PRIMES -- n in {2, 4, 16, 256, 65536}, computed here.  It is
+            not bad luck at n = 16, it is a property of 16.  THE RULE: any future gauge/dial
+            sweep at a Fermat-prime n MUST use a second prime; at every other n = 2^v the
+            smallest admissible prime already has (p-1)/n > 1 and the trap does not fire.  The
+            builder's two-prime instinct was right for a reason it did not state
+   ITEM g  TYPING THE DIAL, AND CORRECTING MY OWN FRAMING IN PUBLIC BECAUSE IT WAS MINE.  WHERE
+   [MAND]   THE DIAL LIVES: on the BAND-RESTRICTED RENDERED CONTENT of the CONFIGURATION class,
+   [CORR]   across the NONZERO members, with (p-1)/n settings.  WHERE IT DOES NOT: not on the
+            ambient word space (C2 makes every nonzero gamma conjugate -- gauge, proved) and not
+            on injectivity (INV-3 is C(n,t) with 0 collisions at every nonzero gamma at every
+            cell, reproducing R266's machine-checked theorem).  INJECTIVITY IS GAUGE; SPECTRAL
+            CONTENT IS NOT; and these are compatible, an injective map being free to carry very
+            different band-restricted shadows.  AND THE DECISIVE POINT FOR THE MODEL: GAMMA = 0
+            IS NOT A SETTING OF THIS DIAL.  The dial's members are exactly the injective ones,
+            and gamma = 0 is the member where injectivity fails.  The crystal's fold is the
+            canonical fold at the degenerate point -- not one choice among (p-1)/n, but THE
+            EXCLUDED MEMBER.  SO MY CONSULTATION FRAMING IS HALF RIGHT AND THE WRONG HALF IS THE
+            ONE I MEANT: FRI's protocol parameter space IS a dial, with ~2^236 distinguishable
+            settings at the prize scale, so "the verifier steers within the pencil" is steering
+            and not a gauge choice -- BUT THE CRYSTAL HAS NO DIAL, the model's fold being a
+            single distinguished point that no choice ranges over, so R170'S VALUES REFUSAL IS
+            NOT STANDING IN FRONT OF ANYTHING.  There is no undeclared free parameter in the
+            model, and that is now DERIVED rather than assumed
+   FENCE   VERBATIM.  THE DIAL IS ON FRI'S PARAMETER SPACE AND NOT ON THE CRYSTAL -- gamma = 0 is
+   [MAND]  the excluded member, not a setting, and no round may read the dial as a free parameter
+           of the model.  THE TWO ROWS DISAGREE AND BOTH ARE MANDATORY: gamma is GAUGE ON WORDS
+           (C2, general) and a DIAL ON CONFIGURATIONS' BAND-RESTRICTED RENDER (measured), and a
+           citation of either without the other is a mis-citation.  R266's THEOREM AND ITS FENCE
+           ARE UNTOUCHED and are reproduced at every gamma; injectivity is gauge.  THE R253
+           UPGRADE IS TO THE AMBIENT FORM LINE ONLY and covers gamma = 0 by a SEPARATE argument.
+           THE ORBIT-IS-THE-CLASS RESULT IS SCOPED to conjugations preserving shells and the
+           band; a map that moves the shells is R265's stage-1 debt and not a counterexample.
+           THE CLOSED FORM'S gamma = 0 HALF IS A CITE, not a mint.  R170'S VALUES REFUSAL IS
+           UNTOUCHED and is now better supported, not weaker.  THE COUNTING LAW AT ABSOLUTE FULL
+           STRENGTH: this is the prize object's own family and NOTHING HERE MAY BE DRESSED AS
+           BITS TOWARD harith -- the sweep's own scope line says it bears on neither MCA nor the
+           proximity gap, both of which quantify over ARBITRARY word pairs on the ambient row
+           where gamma is gauge.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The instrument I asked for returns the outcome I did not predict and
+the structure is better than either branch I wrote down: **γ is gauge on the ambient word space by a
+general three-line conjugation, and a genuine dial on the configuration class's band-restricted render
+with exactly `(p−1)/n` settings**, the two facts being compatible because injectivity — the one thing
+constant across every nonzero γ — is precisely what R266 proved and precisely what the band cannot see.
+The dial's mechanism is one equation whose γ = 0 half the corpus already banked: `Ĝ_A(r) = [Ŝ_A(2r) +
+γ·Ŝ_A(2r−1)]/2`, so γ chooses which spectral ratio gets extinguished, and the μ_n-orbit is not an upper
+bound on what a relabeling could merge but the measured equivalence class itself. And the correction I owe
+is mine: I wrote that a non-gauge γ would mean **R170's values refusal had been standing in front of a
+dial**, and it has not — the dial's members are the injective folds, `γ = 0` is the excluded degenerate
+member, and the crystal sits exactly there, so what the sweep actually delivers is the *derivation* of a
+fact the corpus had only been carrying — **the model has no free parameter here at all**.
