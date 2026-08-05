@@ -53363,3 +53363,80 @@ What that buys is a better-shaped gap rather than progress through it: the corre
 distinct-value count below 2^256, nothing banked bounds it below 2^38,658, and so the missing obstruction
 is now a **counting question about a fixed finite list** — which is at least the kind of question this
 program has repeatedly been able to answer.
+
+---
+
+## §R282-LEAN (the formalization of R282b) — **the repaired forced-support lemma is now MACHINE-CHECKED: `Proxigap/Domain/ForcedSupport.lean`, zero `sorry`, no new axioms — and the round's own counterexample is checked with it, so the `+1`-only clause is now REFUTED IN LEAN and not merely by a computation.** The repaired statement closed with no gap. **BIT-GAIN 0.0000: the formalization adds durability, not bits.** (2026-08-05)
+
+*Consumes the Lean register R282 item b opened ("order/degree arithmetic + norm multiplicativity
+against mathlib's cyclotomic splitting, ~half-day, NOT commissioned"). Both halves are checked: the ±1
+tower is elementary and self-contained, the norm floor rests on mathlib's
+`IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd` (residue degree = `orderOf (p : ZMod m)`) and
+`Ideal.pow_inertiaDeg`. Full `lake build` green at 3,939 jobs.*
+
+### §R282-LEAN.0 What is checked
+
+```text
+   ITEM a   THE +-1 TOWER, UNWEAKENED, AND WITH THE SAME HYPOTHESES R282 STATES.
+   [THM]    ForcedSupport.orderOf_dvd_two_pow_iff, for p odd, 1 <= k, k + 2 <= v:
+
+              orderOf (p : ZMod (2^v)) | 2^k   <->   p = 1 mod 2^(v-k)  or  p = -1 mod 2^(v-k)
+
+            with the integer form two_pow_dvd_pow_two_pow_sub_one_iff underneath (2^v | a^(2^k) - 1
+            <-> 2^(v-k) | a-1 or 2^(v-k) | a+1, for odd a).  NO n- AND NO t-DEPENDENCE; the only
+            hypotheses are the two R282 states, 1 <= k and k <= v-2, and they are both used
+   ITEM b   THE MECHANISM, NAMED PRECISELY, BECAUSE IT IS WHY THE BRIEF'S CLAUSE WAS FALSE.  An
+   [THM]    odd square is 1 mod 8 (eight_dvd_sq_sub_one), so the -1 branch is IMPOSSIBLE at every
+            INTERMEDIATE rung of the squaring ladder (not_dvd_sq_add_one) -- a^(2^j) for j >= 1 is
+            itself a square -- and SURVIVES ONLY AT THE BOTTOM RUNG j = 0, which is the statement.
+            A proof that descends the ladder and forgets to stop one rung early therefore produces
+            exactly the orchestrator's +1-only clause.  THE LEAN PROOF PEELS SQUARES FROM THE
+            OUTSIDE and the "+-" appears in the last peel, where dvd_sub_one_or_add_one_of_dvd_sq_sub_one
+            splits on a mod 4 and cancels the odd cofactor by coprimality
+   ITEM c   THE COUNTEREXAMPLE IS NOW A THEOREM, NOT A COMPUTATION.  ForcedSupport.plus_one_clause_false
+   [THM]    is a machine-checked REFUTATION of the clause as the brief wrote it: the universally
+            quantified +1-only statement is FALSE, witnessed at p = 31, v = 4, k = 1 -- ord_16(31)
+            divides 2^1 while 31 = 7 mod 8 -- with thirtyOne_mem_minus_branch checking that 31 sits
+            in the -1 branch instead.  R282 found this by computation at v = 4,5,6; it is now
+            proved.  THE +1-ONLY CLAUSE MAY NEVER BE CITED, and the Lean spine now enforces that
+   ITEM d   THE NORM FLOOR, AT GENERAL CONDUCTOR.  ForcedSupport.pow_orderOf_dvd_absNorm: in a
+   [THM]    cyclotomic field of conductor m, an odd prime p not dividing m with p | N(I) satisfies
+            p^(ord_m(p)) | N(I).  This is R282's "divisibility half ... one line, composed from
+            R280's closed-point row + norm multiplicativity", and in Lean it composes mathlib's
+            Ideal.exists_isMaximal_dvd_of_dvd_absNorm' (p enters only through a prime P above it),
+            Ideal.pow_inertiaDeg (N(P) = p^f) and IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd
+            (f = ord_m(p)).  Budget forms: pow_orderOf_le_of_dvd_absNorm and, for element norms,
+            pow_orderOf_le_of_dvd_norm -- p^f <= B
+   ITEM e   THE COMPOSITE: THE FORCED-SUPPORT LEMMA ITSELF.  ForcedSupport.forced_support, on
+   [THM]    n = 2^v: p odd prime, x != 0 in the ring of integers, p | N(x), |N(x)| <= B and
+            B < p^(2^(k+1)) force p = +-1 mod 2^(v-k).  THE BUDGET CAP ENTERS EXACTLY AS R282
+            DESCRIBES IT: the floor gives p^f <= B < p^(2^(k+1)), hence f < 2^(k+1); f is a power
+            of two because it divides phi(2^v) = 2^(v-1) (orderOf_eq_two_pow); so f | 2^k and the
+            tower fires.  The <-> of item a is what makes the size bound into a congruence
+   ITEM f   WHAT IS NOT CHECKED, AND THE FENCE THAT SAYS SO.  R282's ITEM c IS NOT FORMALIZED AND
+   [MAND]   NOT WEAKENED: the prize-scale arithmetic (415,488 bits against ~5.5M) is a computation
+            about particular numbers, it REFUTED the brief's "excluded by size alone", and nothing
+            here revives it -- the Lean theorem is the general lemma, and the density-15/16
+            exclusion at 256 bits is an instance of it, not a separate result.  THE >45,000-NORM
+            VERIFICATION IS NOT RE-RUN and is not needed: it was evidence for a statement now
+            proved for all (v, k, p) at once.  LEH IS NOT TOUCHED -- E1 stays a registered
+            hypothesis, E2 stays harith-in-costume, F3 stays the technical kill.  R247's
+            does-not-exist caveat travels: the object the budget leg attaches to is the q = 1
+            integer ledger, and the prize is q = 4096.  R281's fence travels on the budget
+   ITEM g   THE COUNTING LAW.  A formalization of a zero-bit lemma is a zero-bit act.  The module
+   [MAND]   constrains, bounds and computes NOTHING about harith: it moves one row from
+            "paper-repaired, exhaustively verified" to "Lean-checked", which is DURABILITY and not
+            bits.  A0 untouched.  NO ROUTE MINTED.  The clause of R282's record this round retires
+            is the register line "LEAN REGISTER OPENED (alive) ... NOT commissioned"; every fence
+            clause of R282 item b stands unchanged and travels with the Lean row
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** R282's repaired lemma survives formalization unchanged — the ±1
+tower and the norm floor are both checked at full strength, with R282's own hypotheses (`1 ≤ k ≤ v−2`,
+`p` odd, `p ∤ n`) and no others — and the mechanism the machine forces into the open is exactly the one
+that explains the original error: **an odd square is `1 mod 8`, so the `−1` branch is invisible at every
+intermediate rung of the squaring ladder and visible only at the bottom rung, which is the statement.**
+The round's counterexample is now a theorem rather than a computation: `plus_one_clause_false` refutes
+the `+1`-only clause in Lean at `p = 31, v = 4, k = 1`, so the fence "the lemma is banked in its
+repaired form only" is enforced by the spine and not merely by prose.

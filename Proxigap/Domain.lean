@@ -23,6 +23,7 @@ it with `python3 corpus/lint_analysis_quarantine.py`.
       ├── Vanishing   p_r(g^j μ_d) = 0 for d ∤ r; full blocks are invisible
       │     ├── Duality      Λ_max(m,w) = Λ_max(n−m,w)                [MILE.DUALITY]
       │     ├── Crystal      PTE ⟹ coset union: the CONVERSE of Ew_union_blocks (char 0)  [ROUTES C1]
+      │     │     └── ForcedSupport  R282: ord | 2^k ⟺ p ≡ ±1 mod 2^{v−k}, and the norm floor p^f ≤ B  [R282-LEAN]
       │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
       │     │     └── Defect  defect rigidity: |M △ M'| ≥ 2q+2 — and it HOLDS AT char p  [UMIN.NOGO.COSET.CLASS]
       │     │           └── ClassCeiling  the 𝔊_E ceiling: fibre ∩ class ≤ C(u−1, m/E), at char p  [UMIN.NOGO.COSET.CLASS]
@@ -126,6 +127,7 @@ import Proxigap.Hamming
 import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
 import Proxigap.Domain.Crystal
+import Proxigap.Domain.ForcedSupport
 import Proxigap.Domain.Locator
 import Proxigap.Domain.Dictionary
 import Proxigap.Domain.WorstCase
