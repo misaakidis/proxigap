@@ -51751,3 +51751,155 @@ a norm — NCG adds a norm), the holomorphic model is absent because nothing in 
 weight, the Maslov clause names an identification the corpus killed, and the odd-d caveat is not a
 caveat but a refusal banked two hundred rounds ago — our dimension is even, at every instance,
 forever.
+
+---
+
+## R272 (the two measurements consumed — builder 3708b2f) — **both pre-registrations fire as written, and both verdicts need a typing the builder did not supply. A: TREE-COMPATIBLE, but THE MEASURED PROPERTY IS FAITHFULNESS, not discovery** — v₂ was placed in D2's spectrum by construction, and what is measured is that the Connes machinery transports it into a metric *without distortion*: d₂ is exactly a function of v₂(x−y) by a proved unit-symmetry, certified strictly decreasing (33.7221 > 13.4691 > 6.2781 > 2.9136), 0 ultrametric violations of 3360 triples, arc-sorting refuted by 14 certified inversions — with the **D1 control** the proof that faithfulness is not automatic, since the same pipeline fed a local difference operator returns the n-cycle path metric exactly. **B: VIOLATION — and THE VIOLATION IS FORCED BY THE CLOSED FORM ITSELF**, not by any Hudson boundary: the builder's own exact m-point law makes |⟨W₁…W_m⟩| ∈ {0,1} always, while a Wick sum of (m−1)!! unit-modulus terms reaches 3 and 15 — a **range mismatch**, from which both extremal deviations (3 and 14) fall out in one line each, using no 2⁻¹, no Wigner transform and no Gross. The forbidden reading is not merely fenced out; **it is unnecessary.** (2026-08-05)
+
+*Consumes `experiments/ncg_wick_comb.py` + `_out.txt` (builder 3708b2f), read in full including both
+pre-registration blocks. Checking in `experiments/r272_ncg_wick_adjudication.py`, transcript
+`..._out.txt`: the exact kernel re-derived independently from the definition and matched at all nine
+values; the range-mismatch argument; both witnesses reproduced from the closed form alone; a-priori
+maxima against observed; factorization fractions per family. Consult-backwards on R116's two rows (the
+kill and the phenomena), R271d/f (the relocation fence and the Hudson refusal), SVN.FINITE.THM,
+Stabilizer.lean, R198/R145. **BIT-GAIN 0.***
+
+### R272.0 The adjudication
+
+```text
+   ITEM a   MEASUREMENT A FIRES AS PRE-REGISTERED: TREE-COMPATIBLE.  The registered text reads
+   [MEAS]   "does the D2 distance sort pairs by the 2-adic/tree structure (count ultrametric-
+            inequality violations: 0 = tree-compatible) or by arc distance?"  MEASURED: 0
+            violations of 3360 triples -- 1120 certified satisfied by the two-sided intervals
+            alone, and all 2240 undecided triples are EXACT TIES where the inequality holds with
+            equality and no pair of nondegenerate intervals could ever certify it, decided instead
+            by the proved unit-symmetry.  Arc-sorting is CERTIFIABLY REFUTED: 14 certified
+            inversions, and d(0,1) = d(0,7) at arcs 1 != 7.  Robust under the alternative
+            lambda(0) = 0 convention (A.6).  Certification float-free throughout -- integer Bareiss
+            leading-principal-minor tests and exact rational duality, with floats confined to the
+            SEARCH for the certificates.  THE PRE-REGISTRATION IS HONOURED EXACTLY AND THE VERDICT
+            IS GRANTED
+   ITEM a2  BUT THE READING NEEDS A TYPING THE PRE-REGISTRATION DID NOT ANTICIPATE, AND IT IS THE
+   [MAND]   ROUND'S MAIN CORRECTION.  THE 2-ADIC STRUCTURE IS AN INPUT: D2 is DEFINED with
+            eigenvalue lambda(r) = 2^{-v_2(r)} = 1/gcd(r,n).  So "the rendered operator algebra can
+            see the bulk's ultrametric" over-reads what was measured -- the tower was placed in the
+            operator's spectrum by hand.  WHAT IS MEASURED IS FAITHFULNESS: the Connes construction
+            transports the shell grading into a metric WITHOUT DISTORTION, exactly (a function of
+            v_2 alone, by symmetry) and monotonically (certified strict separations at all four
+            levels).  AND THAT IS NOT AUTOMATIC, WHICH IS WHAT THE CONTROL PROVES: the same
+            pipeline fed D1 = S - I returns the n-cycle path metric at all 8 pairs, derived by an
+            exact operator identity AND verified numerically.  FED LOCALITY IT RETURNS THE ARC
+            METRIC; FED THE SHELL OPERATOR IT RETURNS THE 2-ADIC ONE.  The sharp form is the one to
+            quote: THE D2 CONNES DISTANCE IS A FUNCTION OF v_2 ALONE, CERTIFIED STRICTLY DECREASING
+   ITEM a3  THE R116 ADJACENCY, SCOPED -- because R116's headline is a KILL.  R116's banked row is
+   [MAND]   NEG.PADIC.ADSCFT.PROPAGATOR... (the p-adic AdS/CFT propagator import FAILS on the whole
+            boundary), and its companion phenomena row banks TWO items: PHENOMENON 1, holography =
+            CAPACITY SATURATION, "an exact arithmetic identity requiring no metric, no action, no
+            propagator and no tree", explicitly NOT an area law; PHENOMENON 2, "THE RADIAL
+            DIRECTION IS RG SCALE", crystal-native and "the round's one earned import ...
+            vocabulary, not content".  MEASUREMENT A IS ADJACENT TO PHENOMENON 2 AND TO NOTHING
+            ELSE: it shows a rendered metric can carry the tower's grading.  It may NOT be cited as
+            reviving the killed propagator import, NOR as an area law, NOR as bearing on
+            phenomenon 1's capacity identity
+   ITEM a4  AND R271's RELOCATION FENCE IS CONFIRMED HONEST NOW THAT A HAS SORTED.  R271d banked
+   [MAND]   the relocation "whichever way A sorts", and the fence holds for a reason the builder's
+            own header states: the whole computation is a RENDERED-SIDE object in which "C supplies
+            the norm", the Connes sup and the operator norm being archimedean structure.  A
+            TREE-COMPATIBLE OUTCOME DOES NOT REMOVE AN ARCHIMEDEAN INPUT -- the ultrametric came
+            out of a construction whose metric datum is a norm over C.  So NCG still pays R44's
+            price, and the fence was not merely lucky: it was about the construction's inputs,
+            which the outcome cannot change
+   ITEM a5  THE REUSABLE ARTIFACTS, GRADED AS SUCH.  (i) THE UNIT-SYMMETRY THEOREM: D2 commutes
+   [NAME]   with x -> ax + b for a odd, since multiplication by a unit permutes frequencies
+            preserving v_2, hence preserves lambda and c(au) = c(u); therefore d_2 depends on
+            (x,y) ONLY through v_2(y-x).  Proved, then independently re-measured at every u (A.4:
+            max |LB_u - LB_u'| = 0 within every class).  This is what decides the 2240 exact ties,
+            so it is load-bearing and not decorative.  (ii) THE EXACT RATIONAL KERNEL: grouping r
+            by v_2(r) turns each inner sum into a Ramanujan sum of 2-power modulus, an integer, so
+            c(u) is exactly rational with |c(u)| = (4^{v_2+1} - 1)/(3n^2) off the diagonal --
+            RE-DERIVED INDEPENDENTLY HERE from the definition and matched at all nine values.  BOTH
+            ARE REUSABLE BEYOND THIS MEASUREMENT and are recorded as artifacts
+   ITEM b   MEASUREMENT B FIRES AS PRE-REGISTERED: VIOLATION, INTEGRAL.  Max |4-point - 3 pairings|
+   [MEAS]   = 3, exhaustive over the full 256-operator Weyl family at n = 16; max |6-point - 15
+            pairings| = 14; every deviation an exact element of Z[omega] with small integer
+            coefficients, so no error bar can rescue factorization.  The projector family was
+            REJECTED AS VACUOUS BY MEASUREMENT (B.5: P_x P_y = delta_xy P_x collapses every higher
+            correlator, 4 nonzero of 65536), not by assertion -- the right way to reject an
+            observable family.  The centering discipline is correct and stated up front (Wick needs
+            vanishing one-point functions; the test runs on the centered subfamily).  SO: THE COMB'S
+            CORRELATORS ARE NOT WICK-FACTORIZABLE IN-MODEL, AND THE STABILIZER-GAUSSIAN CORRELATOR
+            READING DIES.  Structured, not noisy: the factorizing fraction is family- and
+            m-dependent -- 0.9425 and 0.9847 for the 4-point box at n = 16 and 64, 0.7984 for the
+            6-point lattice -- and must be quoted with both parameters, never as one number
+   ITEM b2  AND THE REASON IS NOT THE ONE FLAGGED.  THE VIOLATION IS FORCED BY THE CLOSED FORM
+   [THM]    ITSELF.  The builder's own exact law gives <W_1...W_m> = omega^{sum_{i<j} b_i a_j} *
+   [MAND]   1{s | sum a} * 1{t | sum b}, so |<W_1...W_m>| IS 0 OR 1, ALWAYS.  A Wick sum is
+            (m-1)!! products of 2-point functions, each of modulus 0 or 1, so its modulus ranges
+            over [0, (m-1)!!].  AT m = 2 THE RANGES COINCIDE AND WICK IS TRIVIALLY EXACT; FROM
+            m = 4 THEY DO NOT.  Whenever enough pairings survive, the Wick sum has modulus > 1 and
+            an m-point function of modulus <= 1 cannot match it.  BOTH EXTREMAL DEVIATIONS FALL OUT
+            IN ONE LINE: the 4-point witness has direct = omega^8 = -1 with 2 of 3 pairings
+            surviving at +1, giving -1 - 2 = -3; the 6-point witness W(0,t/2)^6 has direct = 1 with
+            ALL 15 pairings surviving at +1, giving 1 - 15 = -14.  Reproduced here from the closed
+            form alone, matching the builder exactly.  THIS ARGUMENT USES NO 2^{-1}, NO WIGNER
+            TRANSFORM AND NO GROSS: R271f's refusal is not merely honoured, IT IS UNNECESSARY --
+            the explanation the fence forbids is also the explanation the mathematics does not need
+   ITEM b3  SO THE B.6 NARRATION IS SPLIT, NOT ADOPTED WHOLE.  WHAT BANKS, AS ARITHMETIC: 2^{-1}
+   [MAND]   exists mod 15 and does NOT exist mod 16 or 64, and consequently W(a,b)W(-a,-b) =
+            omega^{-ab} I != I whenever ab != 0 mod n, so the symmetrized convention omega^{-ab/2}
+            S^a T^b is UNAVAILABLE at even n and W = S^a T^b is the only convention there.  That is
+            a measured arithmetic fact, it justifies the builder's convention choice, and it banks
+            AS ARITHMETIC.  WHAT DOES NOT BANK: dressing it as "the suspected reason" for the Wick
+            violation, or as the Gaussian half of a stabilizer-Gaussian equivalence being undefined
+            here.  R271f's banked refusal governs -- the theorem has no domain at even n and cannot
+            explain anything at any instance -- and item b2 shows the violation has a complete
+            explanation without it.  NO HUDSON READING ATTACHES, IN EITHER DIRECTION
+   ITEM b4  THE EXACT m-POINT LAW ITSELF TYPES AS A COMPOSITION, NOT A MINT, AND ITS PRIORS ARE
+   [NAME]   BOTH BANKED.  It is (i) the Weyl cocycle W_1...W_m = omega^{sum_{i<j} b_i a_j}
+            W(sum a, sum b) -- which is SVN.FINITE.THM's machine-checked IsWeylPair.pow_mul_pow,
+            "the general commutation A^s B^t = zeta^{st} B^t A^s, two inductions" -- composed with
+            (ii) <W(a,b)> = 1{s | a} 1{t | b}, the comb's stabilizer property, machine-checked as
+            clock_combVec / shift_combVec in Stabilizer.lean and re-verified rendered here
+            (|S^s psi - psi|_inf = 0).  SO THE LAW BANKS AS AN EXACT COMPOSITION OF TWO
+            MACHINE-CHECKED INPUTS, verified 0/400 against direct operator products at both
+            instances -- worth recording in this closed form because no row states it, and NOT a
+            new object.  ITS OWN CONTENT, independent of Wick: the comb's m-point function is a
+            ROOT OF UNITY ON THE STABILIZER LATTICE AND ZERO OFF IT -- the state is not
+            structureless, it is simply not pair-factorizing
+   ITEM c   R271's PENDING PLACEHOLDERS ARE UPDATED TO CONSUMED, both rows, with the verdicts and
+   [MAND]   this round's typings recorded in their why-fields; R271d's relocation stands unchanged
+            and is confirmed rather than revised
+   FENCE   VERBATIM.  MEASUREMENT A MEASURES FAITHFULNESS, NOT DISCOVERY: v_2 is an INPUT to D2's
+   [MAND]  spectrum, and no round may write "the rendered algebra sees the bulk's ultrametric"
+           without that clause.  THE D1 CONTROL IS PART OF THE RESULT -- without it the finding
+           would be unfalsifiable -- and the sharp quotable form is "d_2 is a function of v_2 alone,
+           certified strictly decreasing".  R116 ADJACENCY IS TO PHENOMENON 2 ONLY (the radial
+           direction as tower grading, banked as VOCABULARY not content); R116's headline is a KILL
+           and may not be cited as revived, and capacity saturation is NOT an area law.  R271d's
+           RELOCATION IS CONFIRMED: the construction's metric datum is a norm over C whatever the
+           distances sort into.  MEASUREMENT B: THE VIOLATION IS FORCED BY THE CLOSED FORM, and the
+           range-mismatch argument is the banked explanation.  NO HUDSON-TYPE READING ATTACHES IN
+           EITHER DIRECTION (R271f); the 2^{-1} fact banks AS ARITHMETIC and as the justification
+           of a convention, never as a cause.  THE FACTORIZING FRACTION IS FAMILY- AND m-DEPENDENT
+           (0.798 to 0.985) and may not be quoted as a single number.  THE m-POINT LAW IS A
+           COMPOSITION OF SVN.FINITE.THM AND Stabilizer.lean, cited not minted.  Both measurements
+           are RENDERED-SIDE throughout -- C supplies the norm -- and no in-model consequence is
+           drawn from any number.  Dictionary lane; two-row on all NCG and quantum-optics
+           vocabulary [OK].  A0 untouched.  THE COUNTING LAW: two rendered-side measurements and
+           their typings supply no constraint, bound or computation on harith.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Both measurements are excellent and both verdicts fire exactly as
+pre-registered, so the round's work is typing rather than judging: **A's tree-compatibility is a
+statement about the construction's faithfulness, not about the rendered algebra's insight** — v₂ was
+put into D2's spectrum, and the achievement is that the Connes machinery returns it undistorted, which
+the D1 control proves is not automatic by returning the arc metric when fed a local operator instead.
+**B's violation needs no external boundary to explain it**: the builder's own closed form pins
+|⟨W₁…W_m⟩| to {0,1} while a Wick sum of (m−1)!! unit terms reaches 3 and 15, so the failure is a range
+mismatch that produces both extremal deviations in one line each — and the arithmetic fact about 2⁻¹
+banks as arithmetic and as a convention's justification, never as the cause. What is left behind is
+three reusable things and one durable negative: the unit-symmetry theorem and the exact rational
+kernel, the m-point law as a verified composition of two machine-checked inputs, and the death of the
+stabilizer-Gaussian correlator reading — **the comb is not structureless, it is simply not
+pair-factorizing.**

@@ -1,0 +1,146 @@
+
+==============================================================================
+A.  MEASUREMENT A -- WHAT WAS PUT IN, AND WHAT CAME OUT
+==============================================================================
+   PUT IN, by construction: D2 is DEFINED with eigenvalue
+   lambda(r) = 2^{-v_2(r)} = 1/gcd(r,n).  THE 2-ADIC STRUCTURE IS AN
+   INPUT TO THE OPERATOR'S SPECTRUM, not something the algebra was
+   asked to discover.
+
+   CAME OUT, and this is the content: the Connes distance built from it
+   is EXACTLY a function of v_2(x-y) -- by a proved unit-symmetry, not a
+   fit -- and is certified STRICTLY DECREASING in it, hence an
+   ultrametric on the nose (0 violations of 3360 triples).
+
+   WHY THAT IS NOT AUTOMATIC, AND THE CONTROL IS THE PROOF: the same
+   pipeline fed a LOCAL difference operator returns the ARC metric
+   exactly at all 8 pairs.  So the machinery does not manufacture
+   ultrametrics; it transports whatever grading the operator carries.
+   operator                   spectrum encodes         Connes distance returned    
+   D1 = S - I (control)       locality (a difference)  the n-cycle path metric     
+   D2 = shell operator        v_2 (the tower grading)  a strictly decreasing phi(v_2)
+   => THE MEASURED PROPERTY IS FAITHFULNESS: the Connes construction
+      transports the shell grading into a metric WITHOUT DISTORTION.
+      It is NOT a discovery that the rendered algebra 'knows' the tower
+      -- the tower was placed in D2's spectrum.  The honest sharp form is
+      the one the coordinator names: THE D2 DISTANCE IS A FUNCTION OF
+      v_2 ALONE, certified, and arc-sorting is refuted.
+
+==============================================================================
+B.  THE EXACT KERNEL, RE-DERIVED INDEPENDENTLY
+==============================================================================
+   c(u) = (1/n) sum_r lambda(r) omega^{ru} with lambda(r) = 1/gcd(r,n),
+   v_2(0) := v_2(n).  Computed here as an exact rational by grouping r
+   by v_2(r) (each group's inner sum is a Ramanujan sum, an integer).
+   NOTE ON SCOPE, checked before comparing: the builder's closed-form
+   column |c(u)| = (4^{v2+1}-1)/(3 n^2) is printed 'ok' for u != 0 ONLY,
+   its u = 0 entry left BLANK -- the formula is asserted for the
+   OFF-DIAGONAL entries, the diagonal c(0) being a different object.
+   This check honours that scope; an earlier version of it did not, and
+   flagged a mismatch the builder had never claimed.
+     u  v_2(u)       c(u) exact   c(u)*n^2  builder c(u)*256   (4^(v2+1)-1)/(3n^2)  match
+     0       4          171/256        171               171        n/a (diagonal) kernel
+     1       0           -1/256         -1                -1                 1/256   both
+     2       1           -5/256         -5                -5                 5/256   both
+     3       0           -1/256         -1                -1                 1/256   both
+     4       2          -21/256        -21               -21                21/256   both
+     5       0           -1/256         -1                -1                 1/256   both
+     6       1           -5/256         -5                -5                 5/256   both
+     7       0           -1/256         -1                -1                 1/256   both
+     8       3          -85/256        -85               -85                85/256   both
+   kernel reproduced at all 9 values, and the closed form verified at
+   every OFF-DIAGONAL u (the builder's own scope): True
+   => |c(u)| DEPENDS ON u ONLY THROUGH v_2(u) -- the fact the whole of
+      Measurement A rests on, reproduced here from the definition.
+
+==============================================================================
+C.  MEASUREMENT B -- WHY WICK MUST FAIL, FROM THE BUILDER'S OWN LAW
+==============================================================================
+   THE CLOSED FORM (builder B.1, verified 0/400 mismatches at both n):
+     <W_1 ... W_m> = omega^{sum_{i<j} b_i a_j} * 1{s | sum a} * 1{t | sum b}
+   CONSEQUENCE, IMMEDIATE AND DECISIVE: |<W_1...W_m>| is 0 OR 1, ALWAYS.
+   The m-point function of this state takes values in {0} u {roots of 1}.
+
+   THE WICK SUM'S RANGE IS DIFFERENT.  It is a sum of (m-1)!! products
+   of 2-point functions, each of modulus 0 or 1, so its modulus can be
+   as large as (m-1)!!:
+     m  pairings (m-1)!!   |LHS| range   |Wick sum| range  ranges compatible?
+     2                 1        {0, 1}             [0, 1]                True
+     4                 3        {0, 1}             [0, 3]               False
+     6                15        {0, 1}            [0, 15]               False
+   => AT m = 2 THE RANGES COINCIDE AND WICK IS TRIVIALLY EXACT.  FROM
+      m = 4 THEY DO NOT: whenever ENOUGH pairings survive, the Wick sum
+      has modulus > 1 and the exact m-point function cannot match it.
+      THE VIOLATION IS FORCED BY THE CLOSED FORM ITSELF.
+
+   THIS EXPLANATION USES: the closed form (banked composition of the
+   Lean cocycle and the comb's stabilizer property).  IT DOES NOT USE:
+   2^{-1} mod n, the discrete Wigner transform, phase-space point
+   operators, or Gross's theorem.  The forbidden reading is not merely
+   forbidden -- IT IS UNNECESSARY.
+
+==============================================================================
+D.  THE TWO WITNESSES, REPRODUCED FROM THE CLOSED FORM ALONE
+==============================================================================
+   (n,t) = (16,4), s = 4, t = 4, omega = exp(2 pi i/16).
+   4-POINT WITNESS [(0, 1), (8, 1), (0, 3), (0, 3)]
+      direct   : omega^8  (nonzero: True)   = -1
+      pairings surviving: 2 of 3, phases [0, 0]
+      Wick sum = 2 (all phases 0) ; deviation = -1 - 2 = -3, |dev| = 3
+      builder reported |dev| = 3  ->  MATCH: True
+
+   6-POINT WITNESS W(0,2)^6
+      direct   : omega^0 = 1  (nonzero: True)
+      every pair (0,2),(0,2) has phase b1*a2 = 2*0 = 0 and passes both
+      divisibility tests, so ALL 15 pairings survive and equal 1
+      Wick sum = 15 ; deviation = 1 - 15 = -14, |dev| = 14
+      builder reported |dev| = 14  ->  MATCH: True
+   => BOTH EXTREMAL DEVIATIONS FALL OUT OF THE CLOSED FORM IN ONE LINE
+      EACH.  They are combinatorial, not arithmetic-obstruction, facts.
+
+==============================================================================
+E.  A PRIORI MAXIMA AGAINST OBSERVED MAXIMA
+==============================================================================
+     m  a priori max |dev| = 1 + (m-1)!!  observed (exhaustive)  attained?
+     4                                 4                      3      False
+     6                                16                     14      False
+   => THE A PRIORI BOUND IS NOT ATTAINED AT EITHER m.  At m = 4 the
+      maximum needs direct = -1 with ALL THREE pairings surviving at +1;
+      exhaustively over the full 256-operator family that configuration
+      does not occur (max 3 = 1 + 2 pairings).  At m = 6 the maximum
+      needs direct = -1 with all 15 surviving; observed 14 = 15 - 1
+      (direct = +1).  A MEASURED FACT ABOUT WHICH CONFIGURATIONS ARE
+      REALIZABLE, and a second consistency column on the builder's run.
+
+==============================================================================
+F.  FACTORIZATION FRACTIONS, PER FAMILY, EXACTLY
+==============================================================================
+       cell   m       family   exact-zero      tuples   fraction
+     (16,4)   4       box B8     12215168    12960000     0.9425
+     (16,4)   4    lattice L        17664       20736     0.8519
+     (16,4)   6    lattice L      2383872     2985984     0.7984
+     (16,4)   6       box B3       245680      262144     0.9372
+     (64,8)   4       box B8     15511196    15752961     0.9847
+     (64,8)   4    lattice L        17664       20736     0.8519
+     (64,8)   6    lattice L      2383872     2985984     0.7984
+     (64,8)   6       box B3       255349      262144     0.9741
+   => THE '~94%' FIGURE IS ONE FAMILY'S 4-POINT NUMBER (box B8: 0.9425
+      at n = 16, 0.9847 at n = 64).  THE 6-POINT LATTICE FRACTION IS
+      0.7984.  The fraction is family- and m-dependent and must be
+      quoted with both, never as a single number.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] A's content is FAITHFULNESS, not discovery: v_2 was put into D2's
+       spectrum; the D1 control shows the transport is not automatic
+   [B] the exact kernel and its closed form reproduced independently
+   [C] B's violation is FORCED BY THE CLOSED FORM: |m-point| in {0,1}
+       while the Wick sum reaches (m-1)!! -- a RANGE MISMATCH
+   [D] both extremal deviations (3 and 14) fall out in one line each
+   [E] the a priori maxima (4, 16) are NOT attained -- observed 3 and 14
+   [F] the factorization fraction is family- and m-dependent (0.798-0.985)
+
+   THE EXPLANATION IN (C) USES NO HUDSON, NO WIGNER AND NO 2^{-1}: the
+   forbidden reading is not merely fenced out, it is UNNECESSARY.
+   Dictionary lane; rendered side throughout; BIT-GAIN 0.0000.
