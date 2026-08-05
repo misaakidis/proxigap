@@ -49979,3 +49979,141 @@ missing rendering map), and the octave-vs-harmonic discriminator **refuses at th
 (the corpus banks "no substrate prediction of the peaks exists... none should be"), leaving the shapes
 family at three and one class-annotation behind: if any crystal signature is ever rendered, its scale
 ladder is geometric — octave-spaced, never harmonic.
+
+---
+
+## R261 (systematization: the costume registry, the absence taxonomy, the 3D debt, continuity as band-limitation) — **the taxonomy banks as a METHOD ROW with all ten grades' exemplars machine-attested and six discrimination rules stated; the registry banks with its admission rule (banked texts identifying names, never resemblance) and its NEGATIVE SPACE included (the R173/R180 expulsions are entries too); the 3D debt is found ALREADY REGISTERED (the misfit registry's open address "3+1 DIMENSIONALITY — the rendering takes dimension as input") and is SHARPENED into a first-class open row with R64's zero-bits audit and R65's kinship-not-possession grade cited and two progress criteria stated; and continuity-as-band-limitation TYPES, measured — the band is a smoothness budget (modulus of continuity monotone in D, Bernstein-bounded), with the banked measurement-is-band-restriction row supplying the structural closer: every OBSERVED render is band-limited, hence smooth** (2026-08-05)
+
+*Adjudicates `notes/transitions_cmb_systematics.md` §R261 ("For R261" is the spec). Verification in
+`experiments/r261_systematization.py`, transcript `..._out.txt`; the smoothness budget measured at
+n = 64 (M(D) monotone: 0.0953 → 1.8475 over D = 2..32, every sample under Bernstein's 2π(D−1)/n; the
+full-band delta at step ratio 1.0); all ten taxonomy exemplars attested by machine check. Consults:
+R173/R180 (the costume family's corrections — decisive for the registry's admission rule), R148 item d,
+R236's corrected scope, R254/R257 (dual-face precedents), R142d/R155 (the banked layer identity),
+R238's fifth scope clause, R255's two-category split, R194 items 5/6, R123, R211/R235/R236, R247, R54
+via R162, R64/R65 (the 3D grades), the misfit registry row, R165 a1, the banked
+measurement-is-band-restriction row, the two Prony rows, Uncertainty.lean/R220. **No material brief
+catches; one placement correction (the 3D debt was already registered — sharpened, not minted).
+Counting law on every band mention. Two-row throughout; [OK] marks. BIT-GAIN 0.***
+
+### R261.0 The adjudication
+
+```text
+   ITEM a   THE COSTUME REGISTRY BANKS: THE ADMISSION RULE AND GRADES ARE THE METHOD CONTENT; THE
+   [NAME]   VIEW IS THE CURATOR'S LANE (flagged, not actioned).  ADMISSION RULE: an entry requires
+   [MAND]   banked TEXT identifying the names -- an equality, a measured coincidence check, or an
+            adjudicated naming; RESEMBLANCE AND SHARED WORDS ARE INADMISSIBLE (the collect-by-*
+            family governs; R211's "a shared word is not a shared decomposition").  THE FOUR
+            GRADES, each with a banked seed entry: IDENTITY -- layers = frequency shells = flux
+            classes (R142d + R155's "the layer decomposition IS the flux decomposition", a banked
+            equality); FOUR-NAMES-ONE-REFERENT -- R148 item d's horizon package (GR/quantum-
+            information/thermodynamics/coding names on ONE banked data package, the adjudicator
+            reading); COMMON-ACTOR -- the unit group's four hats AT R236's CORRECTED SCOPE ("the
+            unit group is the common actor," never "these are the same phenomenon"); DUAL-FACE --
+            R257's lifetime law (two faces, opposite monotonicities, exchanged by duality) and
+            R254's family P.  AND THE NEGATIVE SPACE IS PART OF THE REGISTRY: the order-2
+            "costume family" carries its R173/R180 corrections AS ENTRIES -- only one of six
+            members is a degree-2 kernel; conjugation was EXPELLED (it is the unit u = 1 + n/2,
+            living in H, not a costume of the antipode in N) -- so the registry records
+            expulsions with the same weight as memberships, which is what makes it a discipline
+            rather than a list
+   ITEM b   THE ABSENCE TAXONOMY BANKS AS A METHOD ROW: TEN GRADES, ALL EXEMPLARS ATTESTED
+   [NAME]   (machine check, 10/10 present), SIX DISCRIMINATION RULES.  THE CLOSED LIST: REFUSED
+   [MAND]   (content adjudication ran and failed -- stability = resonance, R257/R229);
+            NOT-POSABLE (the question's hypothesis imports an absent structure -- Noether II,
+            R138.5; the flatness problem, R255); POSABLE-AND-EMPTY (the question poses, the
+            inventory returns empty -- the monopole problem, R255); NO-REFERENT (the tool's
+            input does not exist -- Einstein/Osserman, R238; the acoustic mechanism, R260);
+            NOT-DEFINABLE (sharper than absent: no definition can exist, with causes -- the
+            signature, R194 item 5); ABSENT-WITH-REASON (mechanism/missing structure named --
+            Fermi statistics via the spin-statistics theorem's own hypotheses, R123; the
+            assembly clock, R154); VACUOUS (the tool returns its own input -- Ornstein R211,
+            abelian HSP R235; the row's TWO instances per R236); DEAD-EXHAUSTED (existed and ran
+            out BY THEOREM -- the ledger beyond P_max, R247's ledger exhaustion); DECLINED (the
+            rendering-map gate withholds adjudication -- mass = weight, R194 item 6; every gate
+            invocation); FIT-OR-TAUTOLOGY (the calibration grade -- R54's flatness row via
+            R162).  THE DISCRIMINATION RULES: (1) VACUOUS vs NO-REFERENT -- R238's fifth scope
+            clause verbatim ("a tool cannot return its own input when its input does not
+            exist"): has-in-closed-form vs lacks-entirely.  (2) NOT-POSABLE vs NO-REFERENT --
+            different TYPES: not-posable grades QUESTIONS, no-referent grades OBJECTS/inputs; a
+            question is not-posable exactly when its subject is no-referent.  (3) REFUSED vs
+            DECLINED -- refused carries a content verdict; declined carries NONE (the gate
+            withheld judgment; a declined claim is not a failed one).  (4) NOT-DEFINABLE vs
+            ABSENT -- a proof that no definition exists beats absence of an instance (R194's
+            signature-vs-metric split, twice re-cited this tenure).  (5) POSABLE-AND-EMPTY vs
+            NOT-POSABLE -- R255's two-category split, kept visible per R241.  (6) DEAD vs
+            REFUTED -- dead = exhausted by theorem; refuted = shown false; R252's arc is the
+            cautionary exemplar (a "death" that was itself refuted at the second n -- the grade
+            discipline mattered exactly there).  CLOSURE DISCIPLINE: the list is CLOSED as of
+            this round; a new grade requires a round minting it WITH an exemplar and a
+            discrimination rule against its neighbours
+   ITEM c   THE 3D DEBT: ALREADY REGISTERED, NOW SHARPENED INTO A FIRST-CLASS OPEN ROW -- A
+   [OPEN]   PLACEMENT CORRECTION, NOT A MINT.  THE PRIOR REGISTRATION: the banked misfit
+   [MAND]   registry's open-addresses list carries "3+1 DIMENSIONALITY (the rendering takes
+            dimension as input)".  THE GRADES CHECKED FIRST AS MANDATED: R64 -- the
+            representation-argument token claim's "empirical support audits to zero bits in
+            every row it cites"; R65 -- the critical-dimension contact is "KINSHIP, NOT
+            POSSESSION" (the crystal is STRUCTURALLY EXCLUDED from the anomaly-cancelling
+            class: sigma = k mod 8 with domain rank 1, where sigma = 0 needs rank = 0 mod 8).
+            THE DEBT, PLAINLY: the crystal supplies ONE radial axis (fold depth -- the arrow)
+            and ONE angular sector (the machine index / spectral coordinates); NO BANKED ROW
+            PRODUCES THE NUMBER 3; dimensionality enters ONLY as a rendering input.  WHAT WOULD
+            COUNT AS PROGRESS, exactly two things: (i) a banked in-model mechanism SELECTING 3
+            (a first physical number, itself subject to the rendering gate), or (ii) an
+            adjudication that dimensionality is DRESSING-SIDE-ONLY and the in-model question
+            NOT-POSABLE (moving the row from open-debt into the taxonomy with its missing
+            structure named).  NOTHING ELSE RESOLVES IT; partial rhymes (R65's kinship) do not
+   ITEM d   CONTINUITY AS BAND-LIMITATION: THE CANDIDATE TYPES, MEASURED, TWO-ROWED.  ROW 1
+   [MEAS]   (structural, in-model + [OK] mathematics): THE BAND IS A SMOOTHNESS BUDGET --
+   [NAME]   measured at n = 64: the normalized modulus of continuity of D-band-limited renders
+            is MONOTONE in D (0.0953 at D = 2 rising to 1.8475 at D = 32) and every sample
+            respects Bernstein's bound 2*pi*(D-1)/n [OK], while the full-band extreme (the
+            delta) has step ratio 1.0 -- so nearby rendered points take close values BECAUSE
+            the high frequencies are absent, and DISCRETENESS LIVES IN THE HIGH BAND.  THE
+            BANKED ANCHORS: codewords ARE band-limited objects (R165 a1), and -- the structural
+            closer -- MEASUREMENT IS BAND RESTRICTION (the banked row: the syndrome is the
+            Fourier transform restricted to the band, a rank-|band| projection), SO EVERY
+            OBSERVED RENDER IS BAND-LIMITED AND HENCE SMOOTH BY THIS BUDGET: continuity is the
+            GENERIC property of observed renders, not an added assumption.  The
+            discrete-to-continuous bridge is the sampling theorem run backward [OK:
+            Nyquist-Shannon], whose SPARSE dual the corpus already banks (the two Prony rows --
+            stitched as the dual reading, not the same statement), with Donoho-Stark pricing
+            the support-vs-band tradeoff at the comb-saturated boundary.  ROW 2 (physics):
+            NOTHING -- the rendering is gauge-dependent and the map is MISSING, so "atoms in
+            continuous space" and "probabilities staying close" receive a structural account of
+            WHERE continuity would come from (low-band content renders smooth) and NO physical
+            claim; the account is declined as physics until a rendering map exists.  THE TWO
+            ROWS AGREE FOR DIFFERENT REASONS AND ARE NOT EVIDENCE FOR EACH OTHER
+   FENCE   VERBATIM.  THE REGISTRY'S ADMISSION RULE IS BINDING: no entry by resemblance; the
+   [MAND]  R173/R180 expulsions are entries; grades may not be upgraded (common-actor never
+           becomes identity without a banked equality).  THE VIEW-GENERATION HALF IS THE
+           CURATOR'S LANE.  THE TAXONOMY IS CLOSED: new grades need a minting round with
+           exemplar and discrimination rules; the six rules travel with the list.  THE 3D ROW
+           IS OPEN AND STAYS OPEN until one of its two progress criteria is met; R65's kinship
+           may not be cited as partial possession.  CONTINUITY ROW 1 IS STRUCTURAL AND ROW 2
+           IS EMPTY: no physical continuity claim exists here, and the band {r < D} is
+           PRIZE-ADJACENT -- every mention carries the family-B fence, and the smoothness
+           budget says NOTHING about which differences vanish on the band (R226's law governs
+           that; zero bits).  Dictionary layer; two-row on every physical contact; A0
+           untouched.  THE COUNTING LAW: two method rows, an open debt and a structural
+           account supply no constraint, bound or computation on harith -- every phrasing is
+           a LENS on family B (gate counts derived, never carried).  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The two systematization picks bank as method rows: the costume
+registry with its binding admission rule (banked texts identifying names, never resemblance), four
+identification grades seeded from banked entries, and — what makes it a discipline rather than a list —
+the **negative space included** (R173/R180's expulsions are entries); and the absence taxonomy as the
+closed ten-grade list with **all exemplars machine-attested** and six discrimination rules, the sharpest
+being R238's own scope clause (vacuous vs no-referent), the refused/declined split (a declined claim
+carries no content verdict), and dead-vs-refuted with R252's arc as the cautionary exemplar. The 3D
+question resolves as a **placement correction**: the debt was already registered in the misfit registry's
+open addresses, and is sharpened here into a first-class open row — no banked row produces the number 3,
+R64's audit and R65's kinship-not-possession grade are cited, and exactly two things would count as
+progress (an in-model mechanism selecting 3, or a not-posable adjudication). Continuity-as-band-limitation
+**types and is measured**: the band is a smoothness budget (modulus of continuity monotone in D,
+Bernstein-bounded, with discreteness living in the high band), and the banked measurement-is-band-
+restriction row supplies the structural closer — every observed render is band-limited, hence smooth, so
+continuity is the generic property of observation — with the physics row left deliberately empty until a
+rendering map exists.

@@ -1,0 +1,28 @@
+========================================================================
+A. CONTINUITY = BAND-LIMITATION (measured smoothness budget)
+========================================================================
+D=  2: max step/max|f| = 0.0953   Bernstein bound 2pi(D-1)/n = 0.0982   bound holds: True
+D=  4: max step/max|f| = 0.2445   Bernstein bound 2pi(D-1)/n = 0.2945   bound holds: True
+D=  8: max step/max|f| = 0.5116   Bernstein bound 2pi(D-1)/n = 0.6872   bound holds: True
+D= 16: max step/max|f| = 1.0341   Bernstein bound 2pi(D-1)/n = 1.4726   bound holds: True
+D= 32: max step/max|f| = 1.8475   Bernstein bound 2pi(D-1)/n = 3.0434   bound holds: True
+monotone in D (the band is the smoothness budget): True
+full-band extreme (delta function): step ratio = 1.0 (discreteness lives in the high band)
+A verdict: True
+
+========================================================================
+B. TAXONOMY EXEMPLARS ATTESTED (grep-level existence check)
+========================================================================
+REFUSED             : exemplar text present: True
+NOT-POSABLE         : exemplar text present: True
+POSABLE-AND-EMPTY   : exemplar text present: True
+NO-REFERENT         : exemplar text present: True
+NOT-DEFINABLE       : exemplar text present: True
+ABSENT-WITH-REASON  : exemplar text present: True
+VACUOUS             : exemplar text present: True
+DEAD-EXHAUSTED      : exemplar text present: True
+DECLINED            : exemplar text present: True
+FIT-OR-TAUTOLOGY    : exemplar text present: True
+B verdict (all ten grades ship with attested exemplars): True
+
+ALL SECTIONS PASS: True

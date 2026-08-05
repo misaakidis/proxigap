@@ -14967,6 +14967,102 @@
           "kind": "needs"
         }
       ]
+    },
+    "THE.COSTUME.REGISTRY.ADMITS.BY.BANKED.TEXT.ONLY.WITH.FOUR.GRADES.AND.RECORDS.EXPULSIONS.AS.ENTRIES": {
+      "fence": "THE ADMISSION RULE IS BINDING: no entry by resemblance or shared word (the collect-by-* family governs); an entry needs banked TEXT identifying the names. GRADES MAY NOT BE UPGRADED: common-actor never becomes identity without a banked equality; dual-face never merges its faces. THE EXPULSIONS ARE ENTRIES (R173's conjugation-is-a-unit correction; R180's one-of-six finding) and carry the same weight as memberships. THE VIEW-GENERATION HALF IS THE CURATOR'S LANE (flagged, not actioned here). THE COUNTING LAW: a registry of namings supplies no constraint, bound or computation on harith -- every phrasing is a LENS on family B. BIT-GAIN 0.0000.",
+      "form": "the costume registry: admission by banked identifying text only; four grades (identity / common-actor / dual-face / four-names-one-referent); expulsions recorded as entries",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "expulsions with the same weight as memberships, which is what makes it a discipline",
+      "id": "THE.COSTUME.REGISTRY.ADMITS.BY.BANKED.TEXT.ONLY.WITH.FOUR.GRADES.AND.RECORDS.EXPULSIONS.AS.ENTRIES",
+      "note": "R261 item a. Method row; seed entries cited from R142d/R155, R148 item d, R236's corrected scope, R254/R257, with the R173/R180 corrections as the registry's negative space. The view half is flagged to the curator.",
+      "null": "a costume list assembled by resemblance, upgrading common-actors to identities and forgetting which memberships were expelled -- exactly the failure modes R173/R180/R236 each caught once",
+      "object": "crystal",
+      "payoff": "TURNS THE CORPUS'S MOST COMMON BANK TYPE (same object, multiple names) INTO A DISCIPLINE: every multi-name object gets its names, houses, and identification GRADE from banked text, and the expelled members stay visible so the two-relations and collect-by-* failure modes cannot silently re-enter through a familiar costume.",
+      "scale": "Seed entries only, each from a banked identification: layers = shells = flux classes (IDENTITY, R142d/R155); the horizon package (FOUR-NAMES, R148 d); the unit group's hats (COMMON-ACTOR, R236's corrected scope); the lifetime law's faces and family P (DUAL-FACE, R257/R254); the order-2 family AT ITS R173/R180-CORRECTED membership. The registry claims nothing about unlisted objects.",
+      "statement": "R261a, THE COSTUME REGISTRY -- a method row. ADMISSION RULE: an entry requires banked TEXT identifying the names (an equality, a measured coincidence check, or an adjudicated naming); RESEMBLANCE AND SHARED WORDS ARE INADMISSIBLE (the collect-by-* family governs; R211's \"a shared word is not a shared decomposition\"). THE FOUR IDENTIFICATION GRADES, each seeded from a banked entry: IDENTITY -- layers = frequency shells = flux classes (R142d; R155's \"the layer decomposition IS the flux decomposition\", a banked equality); FOUR-NAMES-ONE-REFERENT -- R148 item d's horizon package (GR / quantum-information / thermodynamics / coding names on one banked data package, the adjudicator reading); COMMON-ACTOR -- the unit group's four hats at R236's CORRECTED scope (\"the unit group is the common actor\", never \"these are the same phenomenon\"); DUAL-FACE -- R257's lifetime law (two faces, opposite monotonicities, exchanged by duality) and R254's family P. THE NEGATIVE SPACE IS PART OF THE REGISTRY: the order-2 \"costume family\" carries its corrections AS ENTRIES -- R180: only ONE of six proposed members is a degree-2 kernel; R173: conjugation was EXPELLED (it is the unit u = 1 + n/2 in H, not a costume of the antipode in N) -- so the registry records expulsions with the same weight as memberships, which is what makes it a discipline rather than a list. The VIEW-generation half (rendering the registry as a corpus view) is the curator's lane.",
+      "status": "DERIV",
+      "track": "method",
+      "edges": [
+        {
+          "to": "THE.LAYER.DECOMPOSITION.IS.THE.FLUX.DECOMPOSITION.AND.R15.3.IS.A.MULTIPLICITY.NOT.A.FLUX.QUANTIZATION",
+          "kind": "needs"
+        }
+      ]
+    },
+    "THE.ABSENCE.TAXONOMY.IS.A.CLOSED.TEN.GRADE.LIST.WITH.ATTESTED.EXEMPLARS.AND.SIX.DISCRIMINATION.RULES": {
+      "fence": "THE LIST IS CLOSED: a new grade requires a round minting it WITH an exemplar and a discrimination rule against its neighbours. THE SIX RULES TRAVEL WITH THE LIST and adjacent grades may not be merged: vacuous is not no-referent (R238's fifth scope clause is the boundary); declined carries NO content verdict and may never be cited as a failure; dead is not refuted (R252's arc is the cautionary exemplar). Every exemplar is a banked text, machine-attested at banking time (10/10). THE COUNTING LAW: a type system for negatives supplies no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
+      "form": "the closed ten-grade negative taxonomy with attested exemplars and six discrimination rules; new grades only by minting round",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "this round; a new grade requires a round minting it WITH an exemplar and a",
+      "id": "THE.ABSENCE.TAXONOMY.IS.A.CLOSED.TEN.GRADE.LIST.WITH.ATTESTED.EXEMPLARS.AND.SIX.DISCRIMINATION.RULES",
+      "note": "R261 item b. Method row. Exemplar attestation in experiments/r261_systematization.py section B (10/10 present). R255's two-category split and R258's sort are the taxonomy operating implicitly before it was named.",
+      "null": "graded negatives proliferating without a type system: a declined claim quoted as a refutation, a vacuity claimed where the input does not exist, a death quoted where the object was merely refuted -- each a failure the corpus has already paid for once",
+      "object": "crystal",
+      "payoff": "MAKES EVERY FUTURE NEGATIVE CHEAPER AND MORE PRECISE: the program's most distinctive product is its graded negatives, and the closed list with discrimination rules means a new round picks its grade instead of inventing one, adjacent grades cannot silently merge, and the two most dangerous conflations (declined-as-refuted; dead-as-refuted) are blocked by rule.",
+      "scale": "Ten grades, one banked exemplar each (attested by machine check): REFUSED (R257/R229), NOT-POSABLE (R138.5; R255), POSABLE-AND-EMPTY (R255), NO-REFERENT (R238; R260), NOT-DEFINABLE (R194 item 5), ABSENT-WITH-REASON (R123; R154), VACUOUS (R211/R235; two instances per R236), DEAD-EXHAUSTED (R247), DECLINED (R194 item 6; the gate), FIT-OR-TAUTOLOGY (R54 via R162). The taxonomy classifies verdicts, not objects, and claims nothing beyond the cited rows.",
+      "statement": "R261b, THE ABSENCE TAXONOMY -- a method row: the closed list of the corpus's ten negative grades, each with a banked exemplar (all ten machine-attested), and six discrimination rules. THE LIST: REFUSED (content adjudication ran and failed -- stability = resonance, R257 on R229's verdict); NOT-POSABLE (the question's hypothesis imports an absent structure -- Noether II R138.5; the flatness problem R255); POSABLE-AND-EMPTY (the question poses, the inventory returns empty -- the monopole problem R255); NO-REFERENT (the tool's or claim's object does not exist -- Einstein/Osserman R238; the acoustic mechanism R260); NOT-DEFINABLE (sharper than absent: no definition can exist, with causes -- the signature, R194 item 5); ABSENT-WITH-REASON (missing structure/mechanism named -- Fermi statistics R123, named by the spin-statistics theorem's own hypotheses; the assembly clock R154); VACUOUS (the tool returns its own input -- Ornstein R211, abelian HSP R235; TWO instances per R236); DEAD-EXHAUSTED (existed and ran out BY THEOREM -- the ledger beyond P_max, R247's ledger exhaustion); DECLINED (the rendering-map gate withholds adjudication; NO content verdict -- mass = weight, R194 item 6); FIT-OR-TAUTOLOGY (the calibration grade -- R54's flatness row via R162). THE SIX DISCRIMINATION RULES: (1) VACUOUS vs NO-REFERENT: R238's fifth scope clause (\"a tool cannot return its own input when its input does not exist\") -- has-in-closed-form vs lacks-entirely. (2) NOT-POSABLE vs NO-REFERENT: different TYPES -- questions vs objects; a question is not-posable exactly when its subject is no-referent. (3) REFUSED vs DECLINED: refused carries a content verdict, declined carries NONE -- a declined claim is not a failed one. (4) NOT-DEFINABLE vs ABSENT: a proof that no definition exists beats absence of an instance (R194's signature-vs-metric split). (5) POSABLE-AND-EMPTY vs NOT-POSABLE: R255's two-category split, kept visible per R241's grade discipline. (6) DEAD vs REFUTED: dead = exhausted by theorem; refuted = shown false; R252's arc (a \"death\" itself refuted at the second n) is the cautionary exemplar. CLOSURE: the list is closed as of this round; a new grade requires a minting round with an exemplar and a rule against its neighbours.",
+      "status": "DERIV",
+      "track": "method",
+      "edges": [
+        {
+          "to": "THE.STRESS.TENSORS.UNITY.IS.THE.R62.ABSENCE.ON.THE.MATTER.SIDE.BUT.THE.PACKAGING.ROW.IS.OPEN.NOT.BANKED",
+          "kind": "needs"
+        },
+        {
+          "to": "INFLATIONS.THREE.MOTIVATIONS.DISSOLVE.IN.TWO.CATEGORIES.AND.THE.FOURTH.SHAPE.IS.REFUSED.AT.THE.REFERENT.LEVEL",
+          "kind": "needs"
+        }
+      ]
+    },
+    "THE.3D.DEBT.IS.OPEN.NO.BANKED.ROW.PRODUCES.THE.NUMBER.THREE.AND.EXACTLY.TWO.THINGS.WOULD.COUNT.AS.PROGRESS": {
+      "fence": "THE ROW IS OPEN AND STAYS OPEN until one of its exactly-two progress criteria is met; NOTHING ELSE RESOLVES IT. R65's kinship may not be cited as partial possession (the crystal is STRUCTURALLY EXCLUDED from the anomaly-cancelling class -- rank 1 where rank 0 mod 8 is needed); R64's token claim audits to zero bits and may not be revived without new content. Dimensionality remains a RENDERING INPUT everywhere in the corpus. Nothing here feeds BIT-GAIN; the row states a debt, not a result. THE COUNTING LAW: an open debt supplies no constraint, bound or computation on harith. BIT-GAIN 0.0000.",
+      "form": "no banked row produces the number 3; one radial axis + one angular sector is all the model supplies; two progress criteria, nothing else resolves",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "structure named).  NOTHING ELSE RESOLVES IT; partial rhymes (R65's kinship) do not",
+      "id": "THE.3D.DEBT.IS.OPEN.NO.BANKED.ROW.PRODUCES.THE.NUMBER.THREE.AND.EXACTLY.TWO.THINGS.WOULD.COUNT.AS.PROGRESS",
+      "note": "R261 item c. A placement correction, not a mint: the debt was already registered as the misfit registry's open address \"3+1 DIMENSIONALITY (the rendering takes dimension as input)\"; this row sharpens it into first-class form with R64/R65's grades checked first as mandated.",
+      "null": "a dimensionality mechanism claimed from kinship (R65's own verdict forbids it), or the debt left as a one-line registry address that no round is obliged to face",
+      "object": "crystal",
+      "payoff": "NAMES THE PROGRAM'S LARGEST DRESSING-SIDE DEBT PLAINLY AND MAKES IT ACTIONABLE: like the GW liability, the 3D debt now has a first-class row stating exactly what is owed (the number 3) and exactly what would discharge it (a selecting mechanism, or a not-posable adjudication) -- so future rounds can attack it or route around it, but not forget it.",
+      "scale": "The debt statement rests on the corpus-wide absence (no banked row produces 3 -- the misfit registry's own placement), R64's zero-bits audit of the representation token claim, and R65's structural-exclusion grade (sigma = k mod 8, domain rank 1 vs rank 0 mod 8). String/anomaly physics is OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R261c, THE 3D DEBT, stated plainly as a first-class OPEN row -- a sharpening of the misfit registry's existing open address \"3+1 DIMENSIONALITY (the rendering takes dimension as input)\", not a mint. THE DEBT: the crystal supplies ONE radial axis (fold depth, the arrow) and ONE angular sector (the machine index / spectral coordinates); NO BANKED ROW PRODUCES THE NUMBER 3; three spatial dimensions are nowhere derived and dimensionality enters the corpus ONLY as a rendering input. THE GRADES, CHECKED FIRST AS MANDATED: R64 -- the representation-argument token claim's \"empirical support audits to zero bits in every row it cites\"; R65 -- the critical-dimension contact is \"KINSHIP, NOT POSSESSION\": the crystal owns Milgram's theorem and is STRUCTURALLY EXCLUDED from its anomaly-cancelling class (sigma = k mod 8 with domain rank 1, where sigma = 0 needs rank = 0 mod 8), so no dimension-selecting mechanism is even adjacent. WHAT WOULD COUNT AS PROGRESS -- EXACTLY TWO THINGS: (i) a banked in-model mechanism SELECTING 3 (which would be a first physical number and itself subject to the rendering gate), or (ii) an adjudication that dimensionality is DRESSING-SIDE-ONLY and the in-model question NOT-POSABLE (moving this row into the taxonomy with its missing structure named). NOTHING ELSE RESOLVES IT; partial rhymes do not.",
+      "status": "OPEN",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "THE.MISFIT.REGISTRY.SIX.ROWS.TWO.PRESENT.TENSE.LIABILITIES.AND.FOUR.FUTURE.SWITCHES",
+          "kind": "needs"
+        }
+      ]
+    },
+    "CONTINUITY.IS.THE.BAND.AS.SMOOTHNESS.BUDGET.AND.EVERY.OBSERVED.RENDER.IS.GENERICALLY.SMOOTH.WITH.THE.PHYSICS.ROW.EMPTY": {
+      "fence": "ROW 1 IS STRUCTURAL AND ROW 2 IS EMPTY: no physical continuity claim exists here; \"atoms in continuous space\" and \"probabilities staying close\" receive an account of WHERE continuity would come from and nothing more, declined as physics until a rendering map exists. THE RENDERING IS GAUGE-DEPENDENT. THE BAND {r < D} IS PRIZE-ADJACENT: every mention carries the family-B fence, and the smoothness budget says NOTHING about which differences vanish on the band (R226's cyclotomic law governs that; zero bits, no route). The Prony rows are the SPARSE DUAL of the sampling bridge, stitched as the dual reading and not the same statement. Two-row; A0 untouched. THE COUNTING LAW at full strength. BIT-GAIN 0.0000.",
+      "form": "the band as smoothness budget (modulus of continuity monotone in D, Bernstein-bounded; discreteness in the high band); measurement-is-band-restriction closes it: observed renders are generically smooth",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "GENERIC property of observed renders, not an added assumption",
+      "id": "CONTINUITY.IS.THE.BAND.AS.SMOOTHNESS.BUDGET.AND.EVERY.OBSERVED.RENDER.IS.GENERICALLY.SMOOTH.WITH.THE.PHYSICS.ROW.EMPTY",
+      "note": "R261 item d. Verification in experiments/r261_systematization.py section A (M(D) monotone 0.0953 to 1.8475 over D = 2..32 at n = 64; every sample under Bernstein's 2pi(D-1)/n; the full-band delta at step ratio 1.0). Stitches: R165 a1 (codewords band-limited), the banked measurement-is-band-restriction row (the closer), the two Prony rows (sparse dual), Donoho-Stark/combs (the support-band boundary).",
+      "null": "a physical continuity claim smuggled through a gauge-dependent rendering with no map; or the smoothness budget read as saying anything about which differences vanish on the band",
+      "object": "crystal",
+      "payoff": "ANSWERS THE USER'S DISCRETE-TO-CONTINUOUS QUESTION AT THE MECHANISM LEVEL WITHOUT OVERCLAIMING: nearby rendered points take close values because high frequencies are absent (measured, bounded), and the banked measurement row upgrades this from a property of special objects to the GENERIC property of observation itself -- every observer's read is a band projection, so what observers hold always renders smooth -- while the physics row stays deliberately empty.",
+      "scale": "Measured at n = 64 over 40 random band-limited draws per D in {2,4,8,16,32}; the Bernstein bound is [OK] classical mathematics verified numerically, not scanned. The in-model anchors are banked rows (R165 a1; measurement-is-band-restriction with its rank-|band| projector verified at n = 16, 32 in its own round). Nyquist-Shannon and atoms-in-space vocabulary are OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R261d, CONTINUITY AS BAND-LIMITATION -- the candidate types, measured, two-rowed. ROW 1 (structural; in-model + [OK] mathematics): THE BAND IS A SMOOTHNESS BUDGET. Measured at n = 64: the normalized modulus of continuity of D-band-limited renders is MONOTONE in D (0.0953 at D = 2 to 1.8475 at D = 32), every sample respects Bernstein's bound 2*pi*(D-1)/n [OK], and the full-band extreme (the delta function) has step ratio 1.0 -- nearby rendered points take close values BECAUSE the high frequencies are absent, and DISCRETENESS LIVES IN THE HIGH BAND. THE BANKED ANCHORS: codewords ARE band-limited objects (R165 a1: \"a codeword band-limited at D = n*rate has surviving spectrum {r : r < D}\"); and the structural closer -- MEASUREMENT IS BAND RESTRICTION (the banked row: the syndrome is the Fourier transform RESTRICTED TO THE BAND, a rank-|band| projection) -- SO EVERY OBSERVED RENDER IS BAND-LIMITED AND HENCE SMOOTH BY THIS BUDGET: continuity is the GENERIC property of observed renders, not an added assumption. The discrete-to-continuous bridge is the sampling theorem run backward [OK: Nyquist-Shannon]; its SPARSE dual is already banked (the two Prony rows -- the dual reading, stitched not identified), and Donoho-Stark prices the support-vs-band tradeoff at the comb-saturated boundary. ROW 2 (physics): EMPTY -- the rendering is gauge-dependent and the map is MISSING; \"probabilities stay close because physical content is low-band\" is a structural account of where continuity WOULD come from and makes no physical claim. THE TWO ROWS AGREE FOR DIFFERENT REASONS AND ARE NOT EVIDENCE FOR EACH OTHER.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "MEASUREMENT.IS.BAND.RESTRICTION.CRYSTAL.IS.THE.DARK.STATE.RESOLUTION.HALVES.PER.FOLD",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.PRONY.THRESHOLD.IS.T.NOT.TWO.T.BECAUSE.AMPLITUDES.ARE.KNOWN.AND.SUFFICIENCY.IS.ALL.IT.GIVES",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
