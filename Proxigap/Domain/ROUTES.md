@@ -50388,3 +50388,210 @@ verified, a smooth rendered cloud by the measured continuity row, a linear parit
 ladder re-verified as a set equality), and the distance to "hydrogen in space" is **exactly four named
 debts** — 3D, the interaction layer, the spectrum map, the rendering map — with the sharpening that they
 are not independent: the Coulomb exponent is d − 1, so the interaction debt waits on the dimension debt.
+
+---
+
+## R264 (3D from the angular — the pair-qubit Bloch mechanism) — **the candidate is REFUSED, and the refusal is exact rather than dismissive: every arithmetic step in it is correct (the fold's kernel has order exactly 2, re-verified; dim_ℝ CP^{k−1} = 2(k−1); binary ⇒ 1+2 = 3 and ternary ⇒ 1+4 = 5), and the same formula locates the provenance of each factor — 3 = 1 + 2·(k−1) with k = 2, so THE FOLD'S BINARITY CONTRIBUTES THE FACTOR (k−1) = 1 AND THE COEFFICIENT FIELD ℂ CONTRIBUTES THE FACTOR 2.** In-model the antipodal pair supplies **one bit**, not one continuous parameter; over the model's own field the pair's projective line is P¹(F_p), a finite set of p+1 points, and R91 banks that the finite place has no inner product and hence NO ANGLES. **THE CANDIDATE CONVERTS ONE BIT INTO TWO DIMENSIONS, AND THE CONVERSION IS THE RENDERING MAP** — the missing one, its gate at 100% refusal — so the mechanism does not select 3; it re-spends the debt one level down (dimensionality was already a rendering input, and now ℂ is). The brief's own predicted failure point (ii, WHICH pair) fails too, on both accounts and by a banked row the consult list omitted: **R41.2 — "the domain is ONE circle with 2^20 points and twenty SCALES, not a product of twenty circles … and any '20 shells = 20 dimensions' reading is wrong"** — so there is no product to take, and R90's standing instruction on the lateral geometry is **"use the picture, never the sphere formulas."** (2026-08-05)
+
+*Adjudicates `notes/threeD_from_angular.md` ("For R264" is the spec). Verification in
+`experiments/r264_threed_from_angular.py`, transcript `..._out.txt` — nine sections, each printing a
+consistency column: the kernel's order 2 and n/2 antipodal pairs re-derived at six n up to the prize;
+the kernel shown NOT to move with the level; kernel (2) against peeled layer (n/2); R41.2's
+non-splitness reproduced (2 vs 4 elements of order ≤ 2, v = 2…20); the dimension arithmetic with each
+factor's provenance; the product account's 1,048,577 dimensions; R245's (Z/2)^{B+m} with orbit 2^B and
+stabiliser (Z/2)^m re-verified at three cells (and B+m measured configuration-DEPENDENT); the dyadic
+flat weight sets; the S² collapsed to a point in one fold step. Consult-backwards on R261c (the debt
+row, quoted whole), R180 item 1a/1b/1c, R41.2, R90 item 9, R91, R151, R220 item d, R142 (B2, C2, C3,
+fence 5), R168a, R48, R245, R243, R193+R194, R65, R261d, `Proxigap/Domain/Stabilizer.lean`. **Six
+material brief catches (below). Two-row on all quantum-information vocabulary [OK]. BIT-GAIN 0.***
+
+### R264.0 The adjudication
+
+```text
+   ITEM a   THE MECHANISM TYPES, AND IT TYPES AS A REFUSAL.  THE ARITHMETIC IS ALL CORRECT AND
+   [MEAS]   IS RE-VERIFIED HERE: the fold z -> z^2 on mu_n has kernel {0, n/2} = {+1,-1} of
+   [NAME]   order EXACTLY 2 with every fibre of size 2 and n/2 antipodal pairs (n = 8 .. 2^20,
+            R180 item 1a independently reproduced); dim_R CP^{k-1} = 2(k-1) [OK]; k = 2 gives
+            1 + 2 = 3 and k = 3 gives 1 + 4 = 5.  THE SUMMANDS' CITES: the radial 1 is banked
+            (the arrow on the radial face, R151a2 -- and the word is ARROW, never gravity); the
+            angular sector is banked (R151a1: the moduli of flat connections, mu_n, with the
+            banked objects at the identity).  BUT THE SAME FORMULA DECIDES THE ROUND: write
+            3 = 1 + 2*(k-1).  THE FOLD'S BINARITY DELIVERS (k-1) = 1; THE FACTOR 2 IS THE REAL
+            DIMENSION OF A COMPLEX LINE, i.e. IT IS DELIVERED BY THE COEFFICIENT FIELD.  Over R
+            the same 2-level system gives RP^1 = S^1 and the count is 1 + 1 = 2; over the
+            model's own field it gives P^1(F_p), a FINITE set of p + 1 points (98, 194, 12290
+            at the corpus's own admissible primes) of real dimension 0, and the count is 1 + 0
+            = 1.  IN-MODEL THE ANTIPODAL PAIR SUPPLIES ONE BIT, NOT ONE CONTINUOUS PARAMETER.
+            SO THE CANDIDATE CONVERTS ONE BIT INTO TWO DIMENSIONS, AND THE CONVERSION IS THE
+            RENDERING MAP -- which is exactly the object the corpus does not have.  The
+            mechanism does not SELECT 3; it re-spends the debt one level down: where
+            dimensionality was a rendering input, C is now the rendering input that delivers
+            the 2.  R91 is the reason and it is sharper than the brief's use of it: the finite
+            place has NO inner product and HENCE NO ANGLES (a theorem), so the Bloch sphere is
+            NOT-DEFINABLE in-model, not merely rendered -- R194 item 5's signature precedent
+            (discrimination rule 4: a proof that no definition exists beats absence of an
+            instance)
+   ITEM a2  AND THE STATE-SPACE LEG FAILS INDEPENDENTLY OF THE FIELD, ON THE SPHERE'S OWN TWO
+   [MEAS]   COORDINATES.  S^2 needs theta (the amplitude ratio, cos^2(theta/2) ranging over a
+            continuum) and phi (the relative phase).  THETA IS ABSENT-WITH-REASON, and the
+            missing structure is named by a banked measurement: the model's achievable weights
+            are a FINITE set of DYADIC rationals, UNIFORM within a fold class -- measured here
+            {1/1, 1/4, 1/16} at (8,4) and (16,4), {1/1, 1/4, 1/16, 1/64} at (16,6) -- and
+            R168a3/a4 bank it verbatim, "the distinctive content of the Born rule is
+            NON-UNIFORM |amplitude|^2, and cos^2(theta) for arbitrary theta is not in the
+            model's weight set at any cell", reported there as A DIFFERENCE FROM QUANTUM
+            MECHANICS AND NOT AN AGREEMENT.  PHI IS GAUGE: R142's (B2) is exact -- "the phases
+            are the entire off-diagonal content, so the superposition postulate is GAUGE on the
+            static base theory".  A SPHERE WHOSE POLAR COORDINATE IS AN ABSENCE AND WHOSE
+            AZIMUTHAL COORDINATE IS A GAUGE DIRECTION CARRIES NO OBSERVABLE CONTENT: the
+            observable content of the pair is its DIAGONAL, which is zero-dimensional
+   ITEM a3  AND THE DYNAMICS ANNIHILATES IT.  The fold sends both members of a pair to the same
+   [EXACT]  image point, so the induced channel on the pair-qubit is "forget which member" --
+            R142 (C2)/(C3) computed the general case already: the legitimate lift is the
+            Stinespring dilation, and tracing out the environment leaves |f><f| EXACTLY,
+            INDEPENDENT OF EVERY alpha_i, the coherence moving wholly into the erased register
+            whose size is R140's B bits and whose erasure the corpus prices by Landauer.
+            PRINTED HERE: five uniform points of S^2, one output state, no output Bloch vector
+            (the image space has dimension 1).  THE PROPOSED SPACE IS EXACTLY THE REGISTER THE
+            MODEL DESTROYS ONCE PER STEP
+   ITEM b   DANGER (ii), WHICH-PAIR: BOTH ACCOUNTS FAIL, AND THE PRODUCT ONE FAILS BY A BANKED
+   [MEAS]   ROW THE BRIEF'S CONSULT LIST OMITTED.  (b1) THE CURRENT-LEVEL-KERNEL PROPOSAL
+            MISTYPES TWICE.  First, THE KERNEL DOES NOT MOVE: at level j the live group is
+            mu_{n/2^j} and its order-2 element is the SAME exponent n/2 at every level
+            (measured, n = 32, j = 0..4) -- there is no "current level's" kernel to
+            distinguish, only the one fixed pair {+1,-1}.  Second, "the fold consumes one
+            pair-level per step" CROSSES TWO RELATIONS in R225's sense: what a step consumes is
+            a LAYER (R142 D(ii): layer 0, the ODD rows, of size n/2 -- measured 8, 16, 32, 512
+            against the kernel's constant 2), a DUAL-side object, while the kernel is a
+            DOMAIN-side subgroup.  (b2) THE PRODUCT ACCOUNT IS REFUSED BY R41.2, WHICH IS THE
+            ROW THAT ALREADY GOVERNS THIS QUESTION AND WAS NOT CITED: "the domain is ONE circle
+            with 2^20 points and twenty SCALES, not a product of twenty circles -- the fold
+            tower is a FLAG in a cyclic group, and any '20 shells = 20 dimensions' reading is
+            wrong", because Z/2^v has 2 elements of order <= 2 against 4 for the split form
+            (reproduced at v = 2,3,4,5,20).  THERE IS NO PRODUCT DECOMPOSITION TO TAKE, and the
+            candidate's very SHAPE -- rendered space = radial x S^2 -- asks for one.  Counted
+            anyway, the product account gives 2*(n/2) + 1 = 1,048,577 dimensions at the prize.
+            (b3) AND R245's ACTUAL GROUP IS (Z/2)^{B+m}, ONE FLIP PER OCCUPIED IMAGE POINT,
+            with orbit 2^B and stabiliser (Z/2)^m -- re-verified at (16,4), (16,6), (32,6) --
+            SO THE NUMBER OF BINARY FACTORS IS CONFIGURATION-DEPENDENT (B+m ranges 2..4 at
+            (16,4), 3..6 at (16,6) and (32,6)).  A dimension count that changes from
+            configuration to configuration is not a dimension count.  (b4) AND R90's STANDING
+            INSTRUCTION, also uncited, is the same verdict from the geometry side: the polar
+            frame is an identity, "the shells are genuinely nested (ultrametric, radial) but
+            the LATERAL geometry is a Hamming cube: USE THE PICTURE, NEVER THE SPHERE FORMULAS"
+   ITEM b5  THE ROW'S OWN CRITERION, QUOTED AND DECIDED.  R261c admits exactly two resolutions,
+   [MAND]   and criterion (i) reads "a banked IN-MODEL mechanism SELECTING 3 (which would be a
+            first physical number and itself subject to the rendering gate)".  THE PARENTHETICAL
+            IS NOT AN ALTERNATIVE TO THE REQUIREMENT, IT IS A CONSEQUENCE OF SATISFYING IT: the
+            row demands in-model selection FIRST and then prices the physical reading at the
+            gate.  SO A RENDERING-LAYER MECHANISM CANNOT SATISFY CRITERION (i) -- and the row's
+            own fence says why in one line, "Dimensionality remains a RENDERING INPUT everywhere
+            in the corpus": a mechanism whose selecting step happens at the rendering layer IS
+            dimensionality-as-rendering-input, restated.  THE DEBT STAYS OPEN, UNCHANGED, and
+            this round adds to it only a reading rule for future candidates: NAME THE FIELD.
+            Any candidate producing a real dimension count must say which coefficient field
+            supplies it, because 2(k-1) is 0 over F_p, (k-1) over R and 2(k-1) over C, and only
+            the first is in-model
+   ITEM c   THE USER'S TWO LEGS, SEATED AT THEIR BANKED GRADES.  "THE HILBERT": the pair CP^1
+   [NAME]   has no banked seat -- Stabilizer.lean, the qubit vocabulary's home, is the
+            [[1,0]]_n stabilizer code, "n-k independent generators with k = 0 logical dits,
+            hence code dimension 1", i.e. THE BANKED HOME OF THE QUBIT VOCABULARY CONTAINS NO
+            LOGICAL QUBIT, and it is deliberately C-free ("no C, so the analysis quarantine is
+            untouched").  R142 seats a Hilbert space H = span{|c>} over CONFIGURATIONS of
+            dimension C(n,t), and its fence 5 forbids exactly the crossing the candidate needs:
+            the non-diagonal operators "live on a DIFFERENT Hilbert space, the n-dimensional
+            DOMAIN function space C^{Z/n} ... quoting the quantifier without that distinction
+            would be false".  An antipodal PAIR is a 2-element subset of the DOMAIN, not a
+            2-dimensional subspace of the state space.  "GENERAL RELATIVITY FOR THE SPACE": the
+            R193+R194 skeleton supplies EQUATION-OF-STATE CONTENT AND REFUSES THE TENSOR FORM
+            on four grounds, with no metric, no signature (NOT-DEFINABLE, two independent
+            causes) and space that NEVER WARPS (R160: contraction, not curvature) -- so there
+            is no metric for an r^2 dOmega^2 to sit in, and the skeleton's radial structure is
+            FOLD DEPTH (R147), a 2-adic valuation axis, not a length.  Its focusing row is
+            consonant with the absence rather than with the sphere: theta = -ln 2 per step,
+            UNIFORM, WITH NO SHEAR TERM, "the term is ABSENT, NOT SMALL"
+   ITEM c2  THE SCHWARZSCHILD r^2 dOmega^2 RHYME: DICTIONARY-GRADE, as R238/R240 fixed it and
+   [NAME]   R262 carries it ("the Schwarzschild rhyme dictionary-grade"), and the banked blue
+            row is the one to quote whole -- the angular sector is WHAT DESCENT SHEDS RATHER
+            THAN DEFORMS (R172a), with "spatial distances existing only after archimedean
+            rendering (R91)".  A sector that is SHED is not a sector that carries two rendered
+            dimensions along for the ride: the rhyme and the candidate pull in opposite
+            directions, and the banked row is the one that stands
+   ITEM d   THE MOD-8 INDEPENDENCE CHECK (R65): NOT CONTRADICTED, AND THE NUMERALS ARE DISTINCT.
+   [MAND]   R65's exclusion is about the Milgram signature sigma = k mod 8 of the quadratic form
+            with k the RANK (ours is 1, so sigma is odd at all 128 measured cells and can never
+            be 0).  The candidate argues from |ker(fold)| = 2, a GROUP ORDER on mu_n, and from
+            dim_R CP^{k-1}, where k is a LEVEL COUNT.  Three different k's and no shared
+            premise: the candidate never claims sigma = 0, never claims membership of the
+            anomaly-cancelling class, and never cites the kinship -- so R65 is not contradicted
+            and the row's prohibition ("R65's kinship may not be cited as partial possession")
+            is not touched.  NOTE THE DIRECTION, HOWEVER: R65's rank-1 finding rests on R41.2,
+            which is the row that refuses the candidate's product shape -- the two rows are the
+            SAME structural fact used twice, and R41.2's use here is independent of anomaly
+            cancellation
+   ITEM e   THE BRIEF'S CATCHES, SIX, ALL MATERIAL.  (1) R168 is offered as a "seat" for the
+   [MAND]   state space; R168's own mandatory fence says the row "must NEVER be cited as a
+            derivation of the Born rule, nor as evidence that the model has Born-rule
+            phenomenology", and its measured content (dyadic, flat) is the candidate's
+            refutation rather than its seat.  (2) Stabilizer.lean is offered as the qubit
+            vocabulary's banked home; it is that, and it is a k = 0 code -- no logical qubit,
+            no C.  (3) R220 is cited for "H/P radial/angular typing"; R220 item (d)'s verdict
+            is that H AND P DO NOT MANIFEST RADIAL/ANGULAR ("SIBLING, NOT SAME"), and its
+            usable content is the one that hurts the candidate: radial/angular is Q's (place 2,
+            place infinity) pair, ONE 2-ADIC AND ONE ARCHIMEDEAN, so the proposed 1 + 2 adds a
+            valuation axis to an archimedean sphere across places with no map.  (4) R261d is
+            quoted as "continuity is the generic property of observation itself"; the banked
+            text is "continuity is the GENERIC property of observed renders, not an added
+            assumption", and that row's PHYSICS ROW IS EMPTY -- it therefore cannot supply the
+            warrant danger (i) asks it for.  (5) THE CONSULT LIST OMITS THE TWO ROWS THAT
+            ALREADY GOVERN THE QUESTION: R41.2 (product/dimension readings refused) and R90
+            item 9 (the lateral geometry is a Hamming cube; never the sphere formulas).  (6)
+            "the fold consumes one pair-level per step" crosses the domain kernel with the
+            peeled dual layer (item b1).  WHAT THE BRIEF GOT RIGHT AND IS WORTH SAYING: its
+            arithmetic is correct throughout, its danger list named (ii) as the likeliest
+            failure and (ii) does fail, and its instruction "mistype-is-the-result" is what
+            this round executed
+   ITEM f   BOOKKEEPING, FLAGGED LOUDLY (gate counts DERIVED this round, never carried).  Fresh
+   [MAND]   sweep at ledger 724: COUNTING LAW 328 applications, 0 passes; RENDERING MAP 41
+            mentions, and the sweep prints "1 maps supplied".  HAND-CHECKED: the flagged row is
+            R243's scope fence, whose text reads "RENDERING MAP: not invoked" -- a NEGATIVE
+            declaration that the sweep's DECLINE regex does not recognise.  THE GATE HAS NOT
+            OPENED; the sweep's detector has a false-positive form, and "not invoked" should be
+            added to its declination tokens.  BOTH GATES REMAIN AT 100% REFUSAL
+   FENCE   VERBATIM.  THE CANDIDATE IS REFUSED (the taxonomy's grade 1: a content adjudication
+   [MAND]  ran and failed), AND ITS PARTS CARRY DIFFERENT GRADES WHICH MAY NOT BE MERGED: the
+           Bloch sphere is NOT-DEFINABLE at the finite place (R91's theorem, R194 item 5's
+           precedent); the theta coordinate is ABSENT-WITH-REASON (R48/R168's dyadic flat
+           weight set is the named missing structure); the phi coordinate is GAUGE, which is a
+           banked POSITIVE and not an absence; and the promotion of any state space to physical
+           space is DECLINED at the rendering gate, which carries NO content verdict
+           (discrimination rule 3).  THE ARITHMETIC IS CORRECT AND MUST BE REPORTED AS CORRECT:
+           the kernel's order is exactly 2, dim_R CP^{k-1} = 2(k-1), and 1+2 = 3 against 1+4 =
+           5 -- what fails is the identification, not the algebra.  NO ROUND MAY WRITE "three
+           dimensions trace to the fold being binary": under the candidate's own formula the
+           fold contributes the factor (k-1) = 1 and C contributes the 2.  THE 3D DEBT ROW
+           (R261c) IS UNCHANGED AND STAYS OPEN; nothing here is progress under either of its
+           criteria, and a rendering-layer mechanism cannot satisfy criterion (i).  R65 IS NOT
+           CONTRADICTED and is not cited as support either.  All quantum-information vocabulary
+           (Bloch sphere, qubit, CP^{k-1}, Stinespring) is [OK] OWN-KNOWLEDGE AND UNSCANNED.
+           Dictionary layer; two-row throughout; A0 untouched.  THE COUNTING LAW: a refused
+           mechanism, a criterion reading and a bookkeeping catch supply no constraint, bound
+           or computation on harith -- gate counts derived, never carried.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The user's route has a real mechanism in it and the mechanism is
+**exactly one bit wide**: the antipodal pair is a genuine two-element fibre of a genuinely binary fold
+(re-verified to the prize scale), but a two-element fibre is one bit, and the passage from one bit to
+the two real dimensions of a Bloch sphere is performed by the coefficient field ℂ — over ℝ the same
+construction gives one dimension, over the model's own F_p it gives zero, and R91's theorem says the
+finite place has no angles at all — so **the candidate does not select 3; it converts a bit into a
+sphere using the missing rendering map, which is the debt it was meant to discharge.** Its predicted
+failure point fails as well and in a way the brief could have found in the ledger: there is no product
+decomposition to hang n/2 spheres on (R41.2, "any '20 shells = 20 dimensions' reading is wrong"), the
+distinguished-pair reading picks the same fixed pair at every level, and the fold's own dynamics
+collapses the proposed sphere to a point once per step (R142's dilation, the coherence going into the
+Landauer-priced erased register). What the round adds to the open row is a reading rule rather than a
+resolution — **NAME THE FIELD**: any future dimension-selecting candidate must say which coefficient
+field supplies its factor of 2, because only the in-model one counts, and only the in-model one is
+zero.
