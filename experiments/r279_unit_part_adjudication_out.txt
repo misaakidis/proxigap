@@ -1,0 +1,177 @@
+
+==============================================================================
+A  THE GATES -- validation claims against the published rows
+==============================================================================
+  V1 cite exists: r186_self_averaging_split_out.txt          got=True          want=True          CONSISTENT=True
+  V2 cite exists: pcut_and_values_out.txt                    got=True          want=True          CONSISTENT=True
+  V2's q=2 histogram {1: 5240, 2: 3192, 3: 544, 4: 16} published got=True          want=True          CONSISTENT=True
+  classifier gate 168 block / 4520 sporadic printed          got=True          want=True          CONSISTENT=True
+  V5 verified invariance + forced 2 on 264 deltas, 0 failures got=True          want=True          CONSISTENT=True
+  manifest rows: v_p, v_2 and Q=N_0/p^v_p all recompute      got=True          want=True          CONSISTENT=True
+  H1 (N_0 even) holds on every manifest row                  got=True          want=True          CONSISTENT=True
+  GATE GRANTED on the bookkeeping; the null model is audited in D.
+
+==============================================================================
+B  THE MOD-P LEVEL IS EMPTY BY THEOREM
+==============================================================================
+  Admissibility p = 1 mod 16 forces p = 1 mod 8, and 2 is a quadratic
+  residue at every p = +-1 mod 8 (second supplement).  Checked:
+    2 is a QR mod 17 (2^((p-1)/2) = 1)                       got=1             want=1             CONSISTENT=True
+    2 is a QR mod 97 (2^((p-1)/2) = 1)                       got=1             want=1             CONSISTENT=True
+    2 is a QR mod 193 (2^((p-1)/2) = 1)                      got=1             want=1             CONSISTENT=True
+  SO 'Q is a 2-power' IMPLIES 'u is a QR' AT EVERY ADMISSIBLE PRIME,
+  ALWAYS -- the builder's own limit (e) says the two cannot be
+  separated by any choice of p in this family, and H5a is EXACT at
+  every cell (QR count = 2-power hits + observed QRs among misses).
+  builder's H5a is EXACT at all five cells                   got=True          want=True          CONSISTENT=True
+  builder states limit (e) itself                            got=True          want=True          CONSISTENT=True
+  VERDICT: the quadratic-residue headline carries NOTHING beyond the
+  integer fact.  The finding lives at S7, or nowhere.
+
+==============================================================================
+C  THE THEOREM CONTENT -- what is FORCED in the integer finding
+==============================================================================
+  H1: N_0 = 2*N(B) -- Phi_16(1) = 2.  THIS IS R271's THEOREM (norms
+  of (1-zeta) are 2-powers because Phi_n(1) = 2 at 2-power n), and
+  the builder generated it as a CHECK, not a discovery.  Correct.
+
+  H4: ord_n(l) | v_l(N_0) -- classical splitting of Phi_n mod l.  ITS
+  CONSEQUENCE, DERIVED HERE: an odd prime l can divide N_0 only in
+  blocks of size l^ord_16(l), so the CHEAPEST possible odd factors are
+      l =  17, ord_16 = 1, minimal contribution l^d = 17
+      l =   7, ord_16 = 2, minimal contribution l^d = 49
+      l =   3, ord_16 = 4, minimal contribution l^d = 81
+      l =  97, ord_16 = 1, minimal contribution l^d = 97
+      l = 113, ord_16 = 1, minimal contribution l^d = 113
+      l =  23, ord_16 = 2, minimal contribution l^d = 529
+    the smallest possible odd factor of any N_0 is 17        got=17            want=17            CONSISTENT=True
+
+  HENCE: ANY COFACTOR Q < 17 IS A PURE POWER OF 2 BY THEOREM.  The
+  hits split into FORCED (Q < 17) and UNFORCED (Q >= 17, which had
+  room for an admissible odd factor and did not take one):
+    n=16 t=4 q=2 p=97      hits   5  forced(Q<17)   2  unforced   3  misses   0
+    n=16 t=6 q=2 p=97      hits  14  forced(Q<17)   6  unforced   8  misses   4
+    n=16 t=8 q=2 p=97      hits  14  forced(Q<17)   6  unforced   8  misses   6
+    n=16 t=4 q=2 p=193     hits   1  forced(Q<17)   0  unforced   1  misses   0
+    n=16 t=4 q=2 p=17      hits  95  forced(Q<17)  75  unforced  20  misses  20
+    TOTAL                   hits 129  forced(Q<17)  89  unforced  40  misses  30
+
+  AND THE MISSES' ODD PRIMES ARE THE LEDGER'S: 17, 97, 113, 241, 593,
+  3^4, 7^2 -- every one satisfies H4, and 17/97/113 are R247's own
+  admissible ledger primes at these cells.  The 'structure' is that
+  N_0's support is {2} + LOW-ORDER PRIMES, which is H4 (a theorem)
+  applied to SMALL numbers.  The load therefore sits entirely on the
+  SMALLNESS of the sporadic cofactors -- and smallness is where the
+  null comparison must be honest.  That is section D.
+
+==============================================================================
+D  THE NULL AUDIT -- and the adjudicator's own p-CONDITIONED NULL
+==============================================================================
+  THE BUILDER'S NULL: non-colliding balanced deltas, same support
+  spectrum, orbit-deduped.  MATCHED ON SUPPORT AND DEDUPE -- BUT NOT
+  ON p-DIVISIBILITY.  Its own printed v_p spectra:
+    null at p=97: v_p = {0: 113, 1: 7} (94% have v_p = 0)    got=True          want=True          CONSISTENT=True
+    sporadic at every cell: v_p >= 1 on 100% (collision forces p | N_0) got=True          want=True          CONSISTENT=True
+
+  CONSEQUENCE: the sporadic cofactor is N_0/p^v -- at least 6.6 bits
+  SMALLER than its norm -- while the null cofactor is N_0 itself.
+  Printed mean heights: sporadic 3.68-5.24 bits, null 7.23-10.10.  A
+  small integer is enormously more likely to be a pure 2-power (C:
+  below 17 it is CERTAIN).  SO THE FISHER TABLES COMPARE COFACTORS OF
+  SYSTEMATICALLY DIFFERENT SIZES, and the headline p-values conflate
+  the collision-forced p-squeeze with genuine sporadic structure.
+
+  THE DECISIVE RE-MEASUREMENT, RUN HERE: the p-CONDITIONED NULL --
+  non-colliding balanced deltas with the SAME support spectrum AND
+  v_p(N_0) >= 1, i.e. deltas that vanish on SOME odd row without
+  colliding on the band.  Same forced p-division as the sporadics;
+  same theorem C floor; sporadicity is the ONLY remaining difference.
+
+  CELL p = 97 (support spectrum of the (16,8) null):
+    conditioned-null orbits: 150 (from 1794 draws)
+    Q a pure power of 2: 74/150 = 0.4933
+    mean height log2(Q): 4.28
+    [builder's UNCONDITIONED null: 16/120 = 0.1333, mean height 10.10]
+    [sporadic at (16,8,2,97): 14/20 = 0.7000, mean height 5.24]
+
+  CELL p = 17 (support spectrum of the (16,4) null):
+    conditioned-null orbits: 250 (from 678 draws)
+    Q a pure power of 2: 197/250 = 0.7880
+    mean height log2(Q): 3.50
+    [builder's UNCONDITIONED null: 168/460 = 0.3652, mean height 7.23]
+    [sporadic at (16,4,2,17): 95/115 = 0.8261, mean height 3.68]
+
+  EXACT FISHER, SPORADIC vs p-CONDITIONED NULL (the honest table):
+    (16,8,2,97): 14/20 vs 74/150   Fisher p = 0.09833    [builder's, vs unconditioned: 4.006e-07]
+    (16,4,2,17): 95/115 vs 197/250   Fisher p = 0.4815    [builder's, vs unconditioned: 1.537e-19]
+
+  VERDICT OF THE AUDIT: THE HEADLINE DOES NOT SURVIVE.  Conditioning
+  the null on the p-divisibility the collision FORCES collapses the
+  1.5e-19 to 0.48 and the 4.0e-07 to 0.098.  The 2-power
+  concentration is the composition of (i) the forced factor p eating
+  ~6.6 bits of a norm whose size does not grow under collision, and
+  (ii) theorem C's cost floor making small cofactors 2-powers.  It is
+  the R271 PATTERN AT ONE REMOVE: not one theorem leaking through the
+  measurement, but two theorems (H1, H4) plus one conditioning
+  artifact -- STRUCTURED-vs-null was an artifact of the null lacking
+  the conditioning; the residual sporadic excess is not significant
+  at any testable cell.
+
+==============================================================================
+E  WHAT SURVIVES -- and the cited rows
+==============================================================================
+  R177's UNIT-TORSOR ROW COMPOSES CORRECTLY: the odd sector is a unit
+  torsor, which is exactly why the ORBIT is the only unconfounded
+  sampling unit -- the builder's dedupe 2 uses it as it stands.
+  R177's row is banked THM                                   got=THM           want=THM           CONSISTENT=True
+
+  R173 IS A RESEMBLANCE CITE AND MUST NOT ATTACH: R173's 'unit' is a
+  norm-one CYCLOTOMIC UNIT (577/408 = even/odd halves of a Pell-unit
+  power); the instrument's 'unit part' is the non-p COFACTOR of an
+  integer.  Same word, different types -- the costume registry's
+  resemblance-inadmissible rule applies and no edge is drawn.
+
+  R184: this IS the registered leading-coefficient follow-up (R191's
+  registration; R184's arc divided out the forced valuation and
+  stopped) -- the commissioning lineage is correct.
+
+  R186's VALUE/LOCUS COLUMN: its banked shape is 'value/locus
+  observables null-like, count observables catastrophically not'.
+  R186's shape clause is banked as quoted                    got=True          want=True          CONSISTENT=True
+  DOES THE COLUMN TAKE A HIT?  NO.  Against the builder's
+  unconditioned null the value observable u looked catastrophically
+  structured; against the p-conditioned null the excess is NOT
+  significant at either testable cell (Fisher p = 0.48 at p = 17,
+  0.098 at p = 97, section D).  THE R186 COLUMN STANDS: the unit part
+  is null-like once the null carries the same forced conditioning the
+  sporadic sample carries.  The coordinator's if-clause resolves NO
+  hit; the finding died at (c), and this is the verdict of the round.
+
+==============================================================================
+F  COUNTING LAW AT ABSOLUTE FULL STRENGTH; REGISTERS
+==============================================================================
+  DOES ANYTHING FLOW TO harith?  The measured object is u(delta), a
+  DERIVED quantity of already-enumerated sporadic pairs at n = 16
+  measured cells.  A distributional fact about a derived quantity
+  over a finite enumerated set supplies no constraint, bound or
+  computation on harith: harith asks whether a fibre at the PRIZE
+  cell contains a non-block pair, and nothing here touches the prize
+  cell (the norm there is a 2^19-dimensional determinant; the
+  builder's own limit (c) stops at n = 32).  No pre-registered route
+  condition fires: R191's registration was for a MEASURABLE, not a
+  route, and the dichotomy's STRUCTURED branch was pre-priced as
+  'news', not as bits.  BIT-GAIN 0.0000, derived.
+
+  REGISTERED (not commissioned):
+   REG-1  the builder's named next cell (32, t, 2, 97) -- norms are
+          16x16 exact determinants; orbit counts give the first
+          POWERED test off the degenerate n = p-1 cell.  Hours.
+   REG-2  the p-CONDITIONED null at full scale (this section's D at
+          10x the orbits, all five cells) -- the honest replacement
+          for the headline Fisher table.  Minutes to hours.
+   REG-3  the prize-cell extrapolation is UNREACHABLE and is not
+          registered: one norm at n = 2^20 is a 2^19-dim determinant
+          (~2^57 Bareiss operations on huge integers), and the
+          sporadic census there is the prize itself.
+
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.

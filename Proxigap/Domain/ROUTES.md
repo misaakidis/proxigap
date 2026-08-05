@@ -52646,3 +52646,108 @@ them on the accidental side and makes them invisible to protected indices for th
 banked — *an index cannot see states that can be lifted* — so the frame's "one novel sentence" was written
 two hundred rounds ago, and what this round adds is only the guard that keeps three spellings of
 "degenerate" from ever being composed.
+
+---
+
+## R279 (the unit-part instrument, adjudicated — and the headline dies at the null) — **the instrument is excellent and its verdict does not survive its own missing control: THE STRUCTURED VERDICT DIES ON THE p-CONDITIONED NULL, RUN HERE.** The builder's null matched the support spectrum and the orbit dedupe but **not the p-divisibility the collision forces**: its own printed spectra say 94% of null orbits have `v_p = 0` while every sporadic orbit has `v_p ≥ 1`, so the Fisher tables compare cofactors ~6.6 bits apart in systematic size (sporadic mean heights 3.68–5.24 bits, null 7.23–10.10). The adjudicator's own re-measurement — non-colliding deltas with the same support spectrum **and** `v_p ≥ 1` — collapses the headline: **Fisher 1.5e-19 → 0.48 at p = 17, 4.0e-07 → 0.098 at p = 97**. The mechanism is two theorems plus a conditioning artifact: H1's forced 2 is **R271's theorem** (Φ_n(1) = 2), H4's `ord_n(l) | v_l` makes the **cheapest odd factor of any N₀ exactly 17** — so `Q < 17` is a pure 2-power BY THEOREM (89 of the 129 hits) — and the collision's forced p eats a norm whose size does not grow, squeezing the cofactor under that floor. The mod-p level was already empty by the second supplement (2 is a QR at every admissible p; the builder's own limit (e)). **R186's value/locus column takes NO hit and stands**; R173 is a resemblance cite (a cyclotomic *unit* is not a *unit part*) and no edge is drawn; R177's unit-torsor row composes correctly as the dedupe's warrant. The coordinator's own framing named the right question — "is the null model already supposed to capture that, and does it?" — and the answer is **it was supposed to and it does not**; this is the twelfth consecutive round where the load-bearing correction targets the offered framing, though this time the brief's adversarial instinct was the correct half. (2026-08-05)
+
+*Adjudicates builder commit `c694ccb` (`experiments/unit_part_distribution.*`, output and manifest read in
+full). Verification and the adjudicator's own conditioned-null measurement in
+`experiments/r279_unit_part_adjudication.py`, transcript in `experiments/r279_unit_part_adjudication_out.txt`
+(exit 0, zero inconsistent rows; fixed seed 279279; exact integer norms via an independent 8×8 Bareiss).
+**Fences verbatim: the counting law at ABSOLUTE full strength — nothing here supplies a constraint, bound
+or computation on harith; the R186 column stands; BIT-GAIN 0.0000.***
+
+### R279.0 The adjudication
+
+```text
+   ITEM a  THE GATES ARE GRANTED ON THE BOOKKEEPING.  V1/V2 reproduce R186's and R184.1's
+   [OK]     published histograms from the actual files (checked against both transcripts); the
+            classifier gate reproduces the banked 168/4520; V5 verifies the invariance theorem and
+            the forced factor 2 on 264 deltas with zero failures.  AND THE MANIFEST RECOMPUTES:
+            v_p, v_2 and Q = N_0/p^{v_p} re-derived here from every printed N_0 across all five
+            forward tables, all consistent.  The instrument's arithmetic is exact and its
+            pre-registration discipline (dichotomy fixed first, orbit as the sampling unit, both
+            confounds named and removed) is the best-designed instrument this program has shipped.
+            THE FLAW IS NOT IN THE ARITHMETIC; it is in the comparison class, item d
+   ITEM b  THE MOD-P LEVEL IS EMPTY BY THEOREM AND THE BUILDER HALF-SAID SO.  Admissibility
+   [THM]    p = 1 mod 16 forces p = 1 mod 8, where 2 is a quadratic residue (second supplement;
+            checked at 17, 97, 193).  So 2-POWER IMPLIES QR AT EVERY ADMISSIBLE PRIME, ALWAYS --
+            the QR concentration is downstream of the integer fact with NO independent content,
+            which the builder's limit (e) states and its exact H5a decomposition confirms at
+            every cell.  THE FINDING LIVES AT S7 (the integer cofactor), OR NOWHERE
+   ITEM c  THE THEOREM CONTENT, SEPARATED FROM THE MEASURED CONTENT.  H1 (N_0 = 2*N(B)) IS
+   [THM]    R271's THEOREM -- Phi_n(1) = 2 at 2-power n -- and the builder correctly generated it
+   [EXACT]  as a check.  H4 (ord_n(l) | v_l(N_0)) is the classical splitting of Phi_n mod l, and
+            ITS CONSEQUENCE IS THE ROUND'S KEY DERIVATION: an odd prime l can enter N_0 only in
+            blocks of size l^{ord_16(l)}, so the cheapest odd factors are 17, 49, 81, 97, 113 --
+            THE SMALLEST POSSIBLE ODD FACTOR OF ANY N_0 AT n = 16 IS 17, HENCE ANY COFACTOR
+            Q < 17 IS A PURE POWER OF 2 BY THEOREM.  Split, from the builder's own tables: 129
+            hits = 89 FORCED (Q < 17) + 40 unforced; 30 misses.  AND THE MISSES' ODD PRIMES ARE
+            THE LEDGER'S OWN -- 17, 97, 113, 241, 593, 3^4, 7^2, all H4-conformant, three of them
+            R247's admissible ledger primes.  So "the sporadic norms are {2, low-order-prime}
+            supported" is H4 APPLIED TO SMALL NUMBERS, and the entire load sits on the SMALLNESS
+            of the sporadic cofactors -- which is exactly where the null must be honest
+   ITEM d   THE NULL AUDIT, AND THE ADJUDICATOR'S OWN CONDITIONED NULL DECIDES THE ROUND.  THE
+   [MEAS]   GAP: the builder's null is matched on support spectrum and dedupe but NOT on
+   [CORR]   p-DIVISIBILITY -- its own spectra print v_p = 0 on 94% of null orbits while collision
+            FORCES v_p >= 1 on 100% of sporadic ones.  So the sporadic cofactor is its norm
+            SHRUNK by ~6.6 bits (the forced p) while the null cofactor is the whole norm, and
+            with item c's floor at 17, smallness is most of 2-powerhood.  THE RE-MEASUREMENT,
+            run here with the same support spectra, the same orbit dedupe, exact norms, and the
+            ONE added condition v_p >= 1: at p = 97, the conditioned null's 2-power rate is
+            74/150 = 0.493 (was 0.133) against sporadic 0.700 -- Fisher 0.098; at p = 17,
+            197/250 = 0.788 (was 0.365) against sporadic 0.826 -- Fisher 0.48.  THE HEADLINE
+            1.5e-19 COLLAPSES TO 0.48.  VERDICT: the 2-power concentration is (i) the forced p
+            eating a norm whose size does not grow under collision, plus (ii) the theorem floor
+            -- THE R271 PATTERN AT ONE REMOVE: two theorems and a conditioning artifact, not
+            sporadic structure.  The residual excess is not significant at any testable cell
+   ITEM e  THE CITED ROWS.  R177's unit-torsor row COMPOSES CORRECTLY -- it is the warrant for
+   [OK]     the orbit dedupe and the builder used it as banked.  R173 IS A RESEMBLANCE CITE AND
+   [MAND]   NO EDGE IS DRAWN: R173's "unit" is a norm-one CYCLOTOMIC UNIT (the 577/408 halves of
+            a Pell-unit power); the instrument's "unit part" is the non-p COFACTOR of an integer
+            -- same word, different types, and the costume registry's resemblance-inadmissible
+            rule applies.  R184/R191: the commissioning lineage is correct -- this IS the
+            registered leading-coefficient follow-up, delivered.  R186's VALUE/LOCUS COLUMN
+            TAKES NO HIT AND STANDS: against the honest null the unit part is null-like at both
+            testable cells, which is what the column predicted; "the finding died at (c)" is the
+            round's verdict exactly as the brief pre-authorised
+   ITEM f  COUNTING LAW AND REGISTERS.  The measured object is a DERIVED quantity of enumerated
+   [MAND]   sporadic pairs at n = 16 cells; a distributional fact about it -- especially one that
+   [REG]    just died against its honest null -- supplies no constraint, bound or computation on
+            harith, and no pre-registered route condition fires (R191 registered a MEASURABLE).
+            BIT-GAIN 0.0000, DERIVED.  REGISTERED, NOT COMMISSIONED: (REG-1) the builder's named
+            (32, t, 2, 97) cell, 16x16 norms, the first powered test off the degenerate n = p-1
+            cell -- hours; (REG-2) the p-CONDITIONED NULL AT FULL SCALE at all five cells, the
+            honest replacement for the headline Fisher table -- this round ran it at 150/250
+            orbits and full scale is minutes to hours; (REG-3) the prize-cell extrapolation is
+            UNREACHABLE AND NOT REGISTERED -- one norm at n = 2^20 is a 2^19-dimensional exact
+            determinant and the sporadic census there is the prize itself
+   FENCE   VERBATIM.  THE STRUCTURED VERDICT MAY NOT BE CITED: the headline Fisher numbers are
+   [MAND]  ARTIFACTS OF AN UNCONDITIONED NULL and the honest comparison is not significant at
+           either testable cell; any future citation of "the sporadic unit parts concentrate on
+           the place-2 subgroup" must carry this round's collapse.  THE INSTRUMENT ITSELF IS NOT
+           IMPUGNED -- its arithmetic, gates and forward tables are exact and reusable, and its
+           own limits (c), (d), (e) were honest; the flaw was one missing conditioning in the
+           null, named here and replaced.  THE QR HEADLINE IS EMPTY BY THEOREM at every
+           admissible prime.  Q < 17 IS A 2-POWER BY THEOREM and may never be counted as
+           structure.  R186's COLUMN STANDS.  R173 DOES NOT ATTACH (resemblance).  THE COUNTING
+           LAW AT ABSOLUTE FULL STRENGTH: nothing here supplies a constraint, bound or
+           computation on harith, and a dead structure claim doubly not.  BIT-GAIN 0.0000.
+           NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The best-designed instrument the program has shipped reported the
+closest thing to prize-relevant signal the corpus has ever held, and the signal does not survive the one
+control the instrument did not run: its null matched the support spectrum but not the p-divisibility that
+collision forces, so it compared cofactors ~6.6 bits apart in size — and when the adjudicator's own
+p-conditioned null supplies the missing condition, **Fisher 1.5e-19 collapses to 0.48 and 4.0e-07 to
+0.098**. What remains is exactly what theorems predict: Φ_n(1) = 2 forces one factor of 2 (R271's
+pattern), the splitting law makes the cheapest odd factor of any norm 17 — so 89 of the 129 "hits" were
+2-powers **by theorem** — and the mod-p quadratic-residue headline was empty from the start because 2 is
+a residue at every admissible prime. The R186 value/locus column stands, the sporadic sector remains as
+structureless as two hundred rounds have found it, and the durable products are the instrument's exact
+machinery, the 17-floor derivation, and a standing rule the program should keep: **a null for a
+conditioned sample must carry the sample's forced conditioning, or its p-values price the conditioning
+and not the phenomenon.**
