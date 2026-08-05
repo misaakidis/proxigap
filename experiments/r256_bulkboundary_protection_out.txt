@@ -1,0 +1,22 @@
+========================================================================
+A. FLAT-BUNDLE HOLONOMY: chi_m(x + n/2) = (-1)^m chi_m(x)
+========================================================================
+n=8: violations over all 8x8 (m,x): 0
+n=16: violations over all 16x16 (m,x): 0
+n=32: violations over all 32x32 (m,x): 0
+A verdict (flat connection, holonomy -1 on odd characters, exact): True
+
+========================================================================
+B. PROTECTION ASYMMETRY: band vs shells under twist, n = 16
+========================================================================
+D=2: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+D=3: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+D=4: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+D=5: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+D=6: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True  <-- R241's banked 7 of 8
+D=7: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+D=8: band-breaking units 7/8 (breakers=[3, 5, 7, 9, 11, 13, 15])  shells preserved by all units: True
+witness: u=3 sends band indices {1,2,3} to [3, 6, 9] (R241's banked witness)
+B verdict (band twist-VARIANT at the banked figure; shells twist-INVARIANT): True
+
+ALL SECTIONS PASS: True

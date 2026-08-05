@@ -49353,3 +49353,126 @@ spectral scale-invariance share only the word "scale", no in-model fluctuation-s
 (the only banked sky-spectrum statement is R165's hard-zero shell extinction, peaks explicitly refused),
 and the proposed shape's unquantified finiteness-tilt escape clause would make it unfalsifiable anyway —
 so the falsifiable-shapes family **stays at three**, with one naming-grade pointer left behind.
+
+---
+
+## R256 (bulk-boundary protection) — **the SORT lands and the dichotomy candidate FAILS ITS FIRST HALF: the two banked "protections" are DIFFERENT TYPES (protected STATES vs invariant QUANTITIES), and the TI/gap kind has NO REFERENT in-model — the brief's own cite banked the KILL (R113: photonic band gap killed by NO SYMBOL), the band is banked twist-VARIANT (R166c2/R241, re-verified at the exact 7-of-8 figure), and R202's actual content is the sporadics' ε-FRAGILITY, cited by the brief on the wrong side.** So there is NO tension: the only protection the crystal has is deformation/relabelling invariance of quantities, and R126's theorem prices exactly that kind — protection ⟹ blindness, with its fence's two scopes carried. The sporadic sector is TRIPLY unprotected (lifted by ε, expelled by twists, invisible to every ε-invariant). The TI stitch banks as a rhyme with its three banked disanalogies load-bearing; **the AB name is MINTED here, not re-cited — "Aharonov" appears nowhere in the record** (2026-08-04)
+
+*Adjudicates `notes/inflation_bulkboundary.md` §R256 ("For R256" is the spec). Verification in
+`experiments/r256_bulkboundary_protection.py`, transcript `..._out.txt`; the flat-bundle holonomy
+identity re-verified exhaustively at n = 8, 16, 32; R241's band-vs-shells asymmetry reproduced at the
+banked figure (7 of 8 units break the band, u = 3 sends {1,2,3} to {3,6,9}; shells preserved by all
+units at every D). Consult-backwards on R126 (both arguments AND the fence's two scopes), R113 (the
+photonic kill, verbatim), R105, R166c2/R241, R202's row, R21 (empty bulk), R139 (δ = 0; boundary/volume
+→ 1/2), R142d (frequency shells, not spatial stacking), R146 (holonomy moduli), R155 (the flux ladder),
+R156 (links are NOT a gauge field), R160 (flux consumed per step), R145/R153b2 (no paths). **Three
+catches against the brief. Counting law LOUD throughout — the sporadic sector is the prize object.
+Two-row on all physical contact; [OK] marks own-knowledge physics. BIT-GAIN 0.***
+
+### R256.0 The adjudication
+
+```text
+   ITEM a   PART (a), THE NAMING STITCH, BANKS AS A RHYME WITH ITS THREE BANKED DISANALOGIES
+   [NAME]   LOAD-BEARING.  The rhyme: TI = trivial insulating bulk + everything observable at the
+   [MAND]   edge [OK]; crystal = EMPTY BULK (R21: "no local degrees of freedom, empty as geometry")
+            + everything on the surface register (R142d/R144: the environment register IS layer 0).
+            THE DISANALOGIES, EACH BANKED: (i) R142d -- layers are FREQUENCY SHELLS, NOT SPATIAL
+            STACKING, while the TI edge is spatial; (ii) R139 -- on the tree the boundary/volume
+            ratio tends to the CONSTANT 1/2 (banked with delta = 0 proved), so the sharp bulk/edge
+            DISTINCTION the TI shape needs DEGENERATES here; (iii) no conducting/insulating split
+            exists to distribute -- no dispersion relation (R105).  SO THE STITCH IS VOCABULARY
+            ONLY: the TI shape's own preconditions are each banked-absent, and the rhyme may not be
+            upgraded.  Cites only, as briefed -- but the disanalogies are the content
+   ITEM b   PART (b), THE SORT -- THE ROUND'S PRODUCT -- AND THE DICHOTOMY CANDIDATE FAILS ITS
+   [CORR]   FIRST HALF ON THE BRIEF'S OWN CITES.  CATCH 1: the brief seats "the band is
+   [MAND]   gap-protected" on "the photonic-gap costume R113".  R113's BANKED TEXT IS THE KILL:
+            "PHOTONIC BAND GAP / DEFECT MODE -- killed by NO SYMBOL.  A photonic band gap IS a
+            statement about a DISPERSION RELATION.  R105 banked no symbol and no dispersion
+            relation ... there is no band gap here for a sporadic pair to be a defect mode in."
+            A CITED ROW REFUSING ITS CITATION, the recurring failure shape.  CATCH 2: the band is
+            the corpus's UN-protected object -- R166c2/R241 bank it TWIST-VARIANT ("the BAND
+            {r < D} is NOT relabelling-invariant"), RE-VERIFIED here at the banked figure (7 of 8
+            units break it; u = 3 sends {1,2,3} to {3,6,9}) -- and R202, cited by the brief for
+            "elastic rigidity", actually banks the epsilon-response of SPORADIC counts (the
+            support-spectrum law; eps_c moving always DOWNWARD), i.e. evidence on the OTHER side.
+            SO "THE BAND IS GAP-PROTECTED IN THE TI SENSE" MAY NOT BE SAID
+   ITEM b2  THE SORT'S VERDICT: TWO DIFFERENT PROTECTIONS, ONE ABSENT AND ONE PRICED -- NO TENSION.
+   [NAME]   TYPE 1, TI/GAP PROTECTION [OK]: a spectral gap plus a bulk invariant protect edge
+   [MAND]   STATES against perturbations that do not close the gap.  IN-MODEL REFERENT: NONE (no
+            dispersion relation, no spectral gap object, no spatial edge -- items a and b).
+            TYPE 2, INVARIANCE PROTECTION: a QUANTITY invariant under a deformation family.
+            IN-MODEL REFERENT: the R241 matrix's invariant rows (energy, weight, budget identity,
+            C(k), the shells tau -- re-verified: preserved by ALL units at every D).  AND THE
+            BANKED THEOREM PRICES EXACTLY THIS KIND, quoted with both its argument grades: R126
+            ARGUMENT 1 (robust, no extra hypothesis): "AN INDEX IS A TOTAL ... harith is a
+            SPLIT-type question.  SO NO INDEX CAN SEE HARITH."  R126 ARGUMENT 2 (theorem GIVEN a
+            MEASURED hypothesis -- measured at n = 32 and three cells, ASSUMED at the prize, per
+            the row's own fence): "PROTECTION IS EXACTLY WHAT MAKES IT BLIND ... not 'none has
+            been found' but NONE CAN EXIST."  SINCE TYPE 1 IS ABSENT, NOTHING IS BOTH
+            GAP-PROTECTED AND ASKED TO SEE THE SPORADICS: the tension the brief flagged DISSOLVES
+            -- there is no in-model TI protection for R126's theorem to be in tension WITH
+   ITEM b3  AND THE [OK] ASIDE THAT CLOSES THE LOOP: EVEN IN TI PHYSICS THE PROTECTING OBJECT IS AN
+   [SUM]    INDEX -- a filled-band TOTAL (Chern number) -- and TI physics never asks its index to
+            resolve individual states; it asks it to protect a sector in bulk.  R126 argument 1's
+            shape (totals never supply splits) is CONSISTENT WITH the TI paradigm, not in tension
+            with it.  THE SPORADIC SECTOR'S POSITION, composed from banked rows: TRIPLY
+            UNPROTECTED -- LIFTED by the eps-family (counts decay to EXACTLY ZERO, R126's measured
+            hypothesis + R202's always-downward eps_c), EXPELLED by twists (224/224 at R241;
+            1848/1848 at R226), INVISIBLE to every eps-invariant (R126's theorem).  THE DICHOTOMY
+            RETYPES DOWN: not "two sectors on opposite sides of one protection dichotomy" but ONE
+            PROTECTION CONCEPT PRESENT (invariance, priced with blindness) AND ONE ABSENT (gap,
+            no referent).  R214: restatement -- no (the sort is new); scope -- claims nothing
+            beyond the cited rows.  COUNTING LAW AT FULL STRENGTH: the sporadic sector is the
+            prize object; a sort of two protections supplies ZERO BITS toward seeing it, and
+            R126's no-BPS-shortcut is RE-CITED, not extended
+   ITEM c   PART (c), THE AB ROOT -- THE MATHEMATICS IS BANKED, THE NAME IS NOT (CATCH 3).  The
+   [CORR]   brief: the sigma-odd flux-pi sector is "banked as 'phase without local field -- the
+   [NAME]   Aharonov-Bohm shape' (R146/R160's holonomy rows)".  CONSULTED: "Aharonov" APPEARS
+            NOWHERE IN THE ROUND LOG OR THE LEDGER.  What IS banked: R146 -- flat mu_n connections
+            on the ring, holonomy a COMPLETE invariant, moduli = mu_n, Wilson line/loop measured;
+            R155 -- the sigma-odd characters are "sections of a flat mu_2 bundle with holonomy -1",
+            the flux ladder Phi(r) = (-1)^r (identity RE-VERIFIED here, 0 violations at three n);
+            R160 -- the fold CONSUMES one flux sector per step.  SO THE NAMING IS MINTED HERE, NOT
+            STITCHED: a FLAT connection (zero field strength -- "no local field") with NONTRIVIAL
+            holonomy is the Aharonov-Bohm shape [OK], and the crystal's banked flat-bundle facts
+            instantiate that shape exactly.  TWO FENCES TRAVEL: R156's -- the energy-sector LINKS
+            are NOT a gauge field (the Ising row), so the AB name attaches ONLY to R146/R155's
+            objects, never to the links; and R160's -- the flux is CONSUMED by the dynamics, so
+            nothing here is a conserved topological charge
+   ITEM d   PART (d), THE STATISTICS ONE-LINER, AT CITE GRADE: the configuration space is
+   [CONF]   "DISCRETE, pi_1 trivial, NO PATHS" (R145, as quoted in R153 item b2) and the exchange
+            mechanism is UNDEFINED on the discrete reading (the banked exchange row) -- NO PATHS
+            means NO BRAIDING means NO ANYONS.  The crystal's topological data (the flux ladder,
+            the holonomy moduli) come with NO STATISTICS: topological-order-without-anyons,
+            absent-with-reason, one line, nothing minted
+   FENCE   VERBATIM.  "THE BAND IS GAP-PROTECTED IN THE TI SENSE" MAY NOT BE SAID: R113 banked the
+   [MAND]  photonic-gap KILL (no symbol, R105), and the band is banked TWIST-VARIANT (R166c2/R241,
+           re-verified).  R126 IS QUOTED WITH BOTH GRADES: argument 1 robust (an index is a total),
+           argument 2 a theorem GIVEN its MEASURED hypothesis (n = 32 + three cells; ASSUMED at the
+           prize) -- the fence's scopes travel with every citation.  THE TI STITCH IS VOCABULARY
+           ONLY, its three banked disanalogies load-bearing; it may not be upgraded.  THE AB NAME
+           IS A MINT, NOT A STITCH -- the record contains no Aharonov row; the name attaches to
+           R146/R155's flat-bundle objects only, NEVER to R156's links, and the flux is CONSUMED,
+           not conserved.  NO STATISTICS: no paths, no braiding, no anyons.  Dictionary layer;
+           two-row on every physical contact; A0 untouched.  THE COUNTING LAW, LOUD: the sporadic
+           sector is the prize object; a protection sort, a vocabulary rhyme, a minted name and a
+           statistics absence supply no constraint, bound or computation on harith -- every
+           phrasing is a LENS on family B.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The sort — the round's product — lands **against** the brief's
+dichotomy: the two banked "protections" are different **types** (protected states vs invariant
+quantities), and the TI/gap kind has **no referent** in-model — the brief's own cite banked the kill
+(R113's photonic band gap died on NO SYMBOL), the band is banked **twist-variant** (re-verified at
+R241's exact 7-of-8 figure with the u = 3 witness), and R202's actual content is the sporadics'
+ε-fragility, evidence for the other side — so there is no tension, only one protection concept present
+(invariance, priced by R126's theorem with both its argument grades carried: an index is a total,
+robust; protection-implies-blindness, a theorem given its measured-not-proved hypothesis) and one
+absent. The sporadic sector is **triply unprotected** — lifted by ε, expelled by twists, invisible to
+every ε-invariant — which is re-cited as exactly why no invariant shortcut sees the prize, counting law
+at full strength. The TI stitch banks as vocabulary with its three banked disanalogies load-bearing
+(frequency shells are not spatial stacking; the tree's boundary/volume ratio degenerates to 1/2; no
+dispersion relation), and the Aharonov–Bohm **name is minted here rather than re-cited** — the record
+contains no Aharonov row; what is banked is the flat-bundle mathematics (holonomy −1 identity re-verified
+exhaustively), and the name attaches to R146/R155's objects only, never to R156's non-gauge links.
