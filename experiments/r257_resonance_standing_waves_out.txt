@@ -1,0 +1,30 @@
+========================================================================
+A. SPECTRAL FACE: lifetime of mode r = v2(r)
+========================================================================
+n=16: modes with lifetime != v2(r): 0 of 15 (odd rows die on tick 1; deepest rows shed last)
+n=32: modes with lifetime != v2(r): 0 of 31 (odd rows die on tick 1; deepest rows shed last)
+A verdict (R229's banked 'mode r lives v2(r) ticks', exact): True
+
+========================================================================
+B. DOMAIN FACE: difference dies at step v - v2(delta)
+========================================================================
+v=4: mismatches 0 of 15; delta = n/2 dies in 1 step: True; odd delta survives exactly v: True
+v=5: mismatches 0 of 31; delta = n/2 dies in 1 step: True; odd delta survives exactly v: True
+B verdict (R239's zero-mismatch schedule; deeper valuation dies SOONER): True
+
+========================================================================
+C. DUALITY TIE at n = 16: merger step = v - v2(d) = 1 + max v2 over delta-hat support
+========================================================================
+all (x,d) pairs: measured merger step == v - v2(d) == 1 + max v2(delta-hat support): True
+C verdict (one fact, two faces, exchanged by duality): True
+
+========================================================================
+D. COMB LADDER at n = 16: fold(1_comb_d) = 2 * 1_comb_{d/2}
+========================================================================
+d=2: fold(comb) == 2*comb_{d/2} on the base: True
+d=4: fold(comb) == 2*comb_{d/2} on the base: True
+d=8: fold(comb) == 2*comb_{d/2} on the base: True
+d=16: fold(comb) == 2*comb_{d/2} on the base: True
+D verdict (combs DESCEND the ladder with factor 2 -- covariant, not fixed): True
+
+ALL SECTIONS PASS: True

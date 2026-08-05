@@ -49476,3 +49476,126 @@ at full strength. The TI stitch banks as vocabulary with its three banked disana
 dispersion relation), and the Aharonov–Bohm **name is minted here rather than re-cited** — the record
 contains no Aharonov row; what is banked is the flat-bundle mathematics (holonomy −1 identity re-verified
 exhaustively), and the name attaches to R146/R155's objects only, never to R156's non-gauge links.
+
+---
+
+## R257 (resonance and standing waves) — **the centerpiece's monotonicity is INVERTED against the verbatim sentence of the row it cites: R239 banks "the deeper the valuation the SOONER it dies" for the domain schedule, while the brief reads the same schedule as "the more in tune with the tower, the longer it lives" — which is true only on the SPECTRAL face (R229's banked "mode r lives v₂(r) ticks"), and the brief's silently hatted formula "v − v₂(δ̂)" matches NEITHER banked schedule.** The honest product: ONE LIFETIME LAW WITH TWO DUAL FACES OF OPPOSITE MONOTONICITY — spectral lifetime v₂(r), domain lifetime v − v₂(δ), tied by duality and MEASURED here as one fact (merger step = v − v₂(d) = 1 + max v₂ over δ̂'s support, exhaustive, 0 mismatches). **Stability = resonance is REFUSED TWICE OVER: R229 already banked the schedule as "a decay schedule, NOT a resonance", and re-fencing "resonance" to commensurability makes it a RESTATEMENT (v₂ IS tower-commensurability depth by definition).** The combs naming banks corrected: they DESCEND the ladder (2·1_image, the banked pushforward), covariant not "never shed" (2026-08-04)
+
+*Adjudicates `notes/resonance_standing_waves.md` ("For R257" is the spec). Verification in
+`experiments/r257_resonance_standing_waves.py`, transcript `..._out.txt`; R229's spectral lifetime and
+R239's domain schedule reproduced at 0 mismatches, the duality tie measured exhaustively at n = 16, and
+the banked comb pushforward (2·1_{μ_{d/2}}) confirmed at every d. Consult-backwards on R229 (FIRST, as
+instructed — its refusal is decisive), R239 item c + c2 (verbatim), R227, R119's row, the banked
+comb-closure text (R48.5-era: "the comb family is closed under the fold (pushforward of 1_{aH} is
+2·1_{image} if μ₂ ⊆ H)"), R226's shell law, R247's trichotomy, R144/R142d (first-shed odd rows), R215.
+**Four catches against the brief. Counting law LOUD (R239 c2's fence travels verbatim). Two-row
+throughout; [OK] marks own-knowledge physics. BIT-GAIN 0.***
+
+### R257.0 The adjudication
+
+```text
+   ITEM a   THE CONSULT THE BRIEF MANDATED DECIDES THE ROUND: R229 ALREADY OWNS THIS GROUND AND
+   [MAND]   REFUSED THE WORD.  R229's banked verdict, verbatim from its round line: the time-crystal/
+            subharmonic reading is REFUTED ("the fold is DECIMATION (one fold DELETES the n/2 odd
+            rows), a subharmonic response is mode ADDITION, and they are opposite operations") and
+            "the surviving in-model fact is a LIFETIME (mode r lives v_2(r) ticks), a decay schedule,
+            NOT a resonance".  SO THE SPECTRAL LIFETIME LAW IS ALREADY BANKED, WITH ITS NAME ALREADY
+            ADJUDICATED.  Anything this round banks must stitch to that or state divergence; the
+            brief's centerpiece DIVERGES and the divergence is adjudicated at item c
+   ITEM b   THE TWO FACES, EACH RE-VERIFIED AT ITS BANKED FIGURE, AND THE TIE MEASURED -- THE ROUND'S
+   [MEAS]   PRODUCT.  SPECTRAL FACE (R229): mode r survives EXACTLY v_2(r) folds -- re-verified for
+   [EXACT]  every nonzero r at n = 16, 32 (0 mismatches); odd rows die on tick 1 (the first-casualty/
+            surface rows, R144's "odd rows separating every member" shed first; R142d), the deepest
+            rows shed last, r = 0 (the total) never.  LIFETIME INCREASES WITH DEPTH.  DOMAIN FACE
+            (R239 item c): under x -> 2x on Z/2^v a difference delta dies at step v - v_2(delta) --
+            re-verified over ALL delta at v = 4, 5 (0 mismatches, R239's own figure), with both
+            banked witnesses (delta = n/2 dies in ONE step; odd delta survives exactly v).  LIFETIME
+            DECREASES WITH DEPTH -- R239's verbatim sentence: "The deeper the valuation the SOONER
+            it dies."  THE TIE, measured exhaustively at n = 16 over every two-point difference
+            1_x - 1_{x+d}: merger step = v - v_2(d) = 1 + max{v_2(r) : delta-hat(r) != 0}, all
+            (x,d), TRUE.  ONE FACT, TWO FACES, EXCHANGED BY DUALITY, WITH OPPOSITE MONOTONICITIES --
+            the domain's most tower-commensurate displacement (the antipode) is the FIRST thing the
+            fold identifies, while the spectrum's most tower-commensurate rows are the LAST content
+            shed.  Both directions are banked; the new content is the tie and the sort
+   ITEM c   CATCHES 1 AND 2 -- THE CENTERPIECE CONFLATES THE FACES AND ITS FORMULA MATCHES NEITHER
+   [CORR]   BANKED TEXT.  The brief: "the merger schedule (R239...) says a difference/pattern delta
+   [MAND]   persists for exactly v - v_2(delta-hat) steps -- lifetime is a monotone function of
+            2-adic depth ... The more nearly a structure divides into the dyadic tower ... the
+            longer it lives."  THREE FAULTS, EACH AGAINST A BANKED TEXT: (i) THE MONOTONICITY IS
+            INVERTED for the object cited -- R239's own sentence is "the deeper the valuation the
+            SOONER it dies"; (ii) THE ANCHORS ARE DRAWN FROM THE OTHER FACE -- "v_2 maximal = comb,
+            long-lived" and "v_2 = 0 = odd, dies first tick" are both SPECTRAL-face facts (lifetime
+            v_2(r)), stapled to the DOMAIN-face schedule; (iii) THE HATTED FORMULA "v - v_2(delta-
+            hat)" is the brief's own splice and matches NEITHER banked schedule (spectral lifetime
+            is v_2(r), NOT v minus it; domain lifetime is v - v_2(delta), no hat).  This is a
+            two-relations/duality crossing in R253's twin family: two v_2 schedules on dual objects,
+            silently identified through the shared symbol
+   ITEM c2  AND THE RESONANCE NAMING IS REFUSED TWICE OVER.  FIRST REFUSAL, BANKED: R229 adjudicated
+   [CORR]   the schedule's name and banked "a decay schedule, NOT a resonance" -- re-fencing the
+   [MAND]   word to a different sense would need the banked texts to separate the senses, and R229's
+            text refuses the name for THIS object flat.  SECOND REFUSAL, R214's RESTATEMENT TEST:
+            with "resonance" fenced to commensurability-with-the-tower, the identification adds no
+            content -- v_2(r) IS the number of tower levels r's period divides into, i.e. 2-adic
+            depth IS commensurability depth BY DEFINITION, so "lifetime is graded by resonance" is
+            "lifetime is graded by v_2" with a new word.  A WORD, NOT A READING.  What survives of
+            the user's thesis, honestly scoped: ON THE SPECTRAL FACE, longevity IS graded by
+            tower-commensurability (banked, R229), and on the DOMAIN face the SAME grading runs
+            backwards (banked, R239) -- so "stable structures are the commensurate ones" is
+            HALF-TRUE, FACE-DEPENDENT, and the face must always be named
+   ITEM d   SECTION 1's NAMING BANKS AT CITE GRADE WITH ONE CORRECTION (CATCH 3).  The combs ARE the
+   [NAME]   commensurate modes: subgroup indicators mu_d with d | n (commensurability = divisibility
+   [CORR]   exactly), banked as stabilizer states (Stabilizer.lean), Donoho-Stark equality cases
+            (Uncertainty.lean, 91/91), and the exact intersection of minimum-uncertainty and
+            zero-energy (R119's row).  THE COVARIANCE IS BANKED AND VERIFIED: "the comb family is
+            closed under the fold (pushforward of 1_{aH} is 2*1_{image} if mu_2 <= H)" -- re-run
+            here, fold(1_{mu_d}) = 2*1_{mu_{d/2}} at every d | 16.  BUT "NEVER SHED" IS WRONG: the
+            comb DESCENDS the ladder (mu_d -> mu_{d/2}, factor 2), so the family is COVARIANT, not
+            fixed -- what is true is that comb-supported spectral content occupies the DEEPEST rows
+            and is therefore shed LAST (item b's spectral face).  "Standing wave" is [OK] dictionary
+            vocabulary for "commensurate mode"; the naming banks with the ladder stated and the
+            "exactly the fold-stable family" clause DROPPED (many families are fold-closed;
+            exactness is unbanked and was not tested)
+   ITEM e   SECTION 3 BANKS AS A PRICED LENS AND NOTHING MORE, WITH THE TWO WOULD-BE RESONANCE
+   [SUM]    READINGS KEPT DISTINCT AT THEIR BANKED GRADES.  The shell law is EXACT AND ALREADY
+   [MAND]   BANKED (R226: accidental zeros = Sum_{e in tau(delta)} |shell(e) \ window| with
+            tau(delta) = {e | n, e > 1 : Phi_e | delta-hat over Z}, 0 mismatches, regenerating
+            R159's 2952/4520); the trichotomy is EXACT AND ALREADY BANKED (R247: Norm = 0 shell-law
+            branch / admissible support / non-admissible).  Rewording them as "structural
+            resonance / prime-lens resonance / no resonance" adds vocabulary and NO content, and
+            the vocabulary was refused at item c2 -- so section 3's candidate is PRICED AT ZERO and
+            the re-cites are the content.  THE TWO READINGS STAY SEPARATE: R229's receiver naming
+            "restates the verifier" (banked grade: a restatement) and the difference-side node
+            pattern is R226's law in refused vocabulary; NO banked text identifies them.  COUNTING
+            LAW, VERBATIM FROM R239 c2: "delta IS A DIFFERENCE, and vanishing differences ARE
+            colliding pairs -- the prize object's own family.  BUT THIS SCHEDULE IS ABOUT THE
+            DOMAIN FOLD'S KERNEL and supplies NO constraint on which differences vanish on the
+            BAND ... ZERO BITS, NO ROUTE"
+   FENCE   VERBATIM.  THE RESONANCE WORD IS REFUSED FOR THE LIFETIME LAW (R229's banked verdict
+   [MAND]  stands; the commensurability re-fencing is a restatement) and for the shell law/trichotomy
+           (vocabulary at zero).  THE TWO FACES MUST ALWAYS BE NAMED: spectral lifetime v_2(r)
+           (increasing with depth), domain lifetime v - v_2(delta) (decreasing with depth) -- no
+           sentence may quote one face's monotonicity for the other's object, and the brief's hatted
+           splice "v - v_2(delta-hat)" may not be re-cited.  COMBS DESCEND THE LADDER (2*1_image,
+           covariant); "never shed" may not be said; the "exactly the fold-stable family" clause is
+           DROPPED as unbanked.  R239 c2's counting fence travels VERBATIM: the schedule bears on the
+           DOMAIN fold's kernel, not the band, and supplies nothing on harith.  "Standing wave" is
+           [OK] dictionary vocabulary.  Two-row on every physical contact; A0 untouched.  THE
+           COUNTING LAW: a duality tie, two refusals and a corrected naming supply no constraint,
+           bound or computation on harith -- every phrasing is a LENS on family B.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The consult the brief itself mandated decides the round: R229
+already banked the spectral lifetime law **with its name adjudicated** ("mode r lives v₂(r) ticks, a
+decay schedule, NOT a resonance"), and R239's domain schedule carries the verbatim sentence "the deeper
+the valuation the SOONER it dies" — so the brief's centerpiece inverted the cited row's monotonicity,
+drew its anchors from the opposite (spectral) face, and papered the crossing with a hatted formula
+matching neither banked text. The honest product is the **two-faced lifetime law with the tie measured**:
+spectral lifetime v₂(r) and domain lifetime v − v₂(δ) are one fact exchanged by duality (merger step =
+v − v₂(d) = 1 + max v₂ over δ̂'s support, exhaustive at n = 16, 0 mismatches), with **opposite
+monotonicities** — the fold identifies the most commensurate displacement first while shedding the most
+commensurate spectral content last — so the user's stability thesis is half-true and face-dependent, and
+the face must always be named. The combs naming banks at cite grade with the banked pushforward verified
+and one correction (combs **descend** the ladder, covariant not "never shed"), and §3's resonance
+vocabulary is priced at zero over the already-exact shell law and trichotomy, with R239's own
+zero-bits counting fence traveling verbatim.

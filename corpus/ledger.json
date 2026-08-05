@@ -14715,6 +14715,66 @@
           "kind": "needs"
         }
       ]
+    },
+    "THE.LIFETIME.LAW.HAS.TWO.DUAL.FACES.OF.OPPOSITE.MONOTONICITY.AND.STABILITY.EQUALS.RESONANCE.IS.REFUSED.TWICE.OVER": {
+      "fence": "THE RESONANCE WORD IS REFUSED FOR THE LIFETIME LAW: R229's banked verdict (\"a decay schedule, NOT a resonance\") stands, and the commensurability re-fencing is a RESTATEMENT (v2 is tower-commensurability depth by definition) -- refused twice over. THE TWO FACES MUST ALWAYS BE NAMED: spectral lifetime v2(r) increasing with depth, domain lifetime v - v2(delta) decreasing with depth; no sentence may quote one face's monotonicity for the other's object, and the brief's hatted splice \"v - v2(delta-hat)\" may not be re-cited. R239 item c2's counting fence travels VERBATIM: the schedule is about the DOMAIN fold's kernel, supplies NO constraint on which differences vanish on the BAND (R226's law governs that), ZERO BITS, NO ROUTE. Two-row on all physical contact. A0 untouched. BIT-GAIN 0.0000.",
+      "form": "one lifetime law, two dual faces of opposite monotonicity (spectral v2(r), domain v - v2(delta)), tie measured; stability = resonance refused twice (R229's banked verdict; R214 restatement)",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "EXCHANGED BY DUALITY, WITH OPPOSITE MONOTONICITIES",
+      "id": "THE.LIFETIME.LAW.HAS.TWO.DUAL.FACES.OF.OPPOSITE.MONOTONICITY.AND.STABILITY.EQUALS.RESONANCE.IS.REFUSED.TWICE.OVER",
+      "note": "R257 items a, b, c, c2. Verification in experiments/r257_resonance_standing_waves.py sections A-C (spectral lifetimes 0 mismatches at n = 16, 32; domain schedule 0 mismatches at v = 4, 5 with both banked witnesses; the tie exhaustive at n = 16). Catches 1-2 of the round's four: the inverted monotonicity and the hatted splice.",
+      "null": "a cited schedule's monotonicity inverted against the row's own verbatim sentence; anchors drawn from the dual face and stapled across the crossing with a formula matching neither banked text; and a banked not-a-resonance verdict overwritten by re-fencing the refused word",
+      "object": "crystal",
+      "payoff": "TIES TWO BANKED SCHEDULES INTO ONE MEASURED FACT with the duality exchange explicit, so the two v2 gradings can never again be silently identified through the shared symbol -- the fold identifies the most commensurate displacement FIRST while shedding the most commensurate spectral content LAST -- and settles the stability-is-resonance question honestly: half-true, face-dependent, the face always named, the word refused.",
+      "scale": "Spectral face re-verified for every nonzero r at n = 16, 32; domain face over all delta at v = 4, 5 (R239's zero-mismatch figure reproduced, with the delta = n/2 and odd-delta witnesses); the tie exhaustive over all two-point differences at n = 16. Both faces are re-cites of banked rows (R229, R239 item c); the tie and the sort are this round's addition. Acoustic/driven-resonance physics is OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R257a/b/c/c2, THE LIFETIME LAW'S TWO FACES -- adjudicating \"stability = 2-adic resonance depth\". (a) THE MANDATED CONSULT DECIDES: R229 already banked the spectral law WITH ITS NAME ADJUDICATED -- \"the surviving in-model fact is a LIFETIME (mode r lives v_2(r) ticks), a decay schedule, NOT a resonance\" (its refusal ground: the fold is DECIMATION, mode deletion; subharmonic response is mode ADDITION -- opposite operations). (b) THE TWO FACES, EACH AT ITS BANKED FIGURE, TIE MEASURED -- THE PRODUCT: SPECTRAL -- mode r survives EXACTLY v_2(r) folds (re-verified, 0 mismatches at n = 16, 32; odd rows die on tick 1 per R144's shed register; deepest rows last; lifetime INCREASES with depth); DOMAIN -- a difference delta dies at step v - v_2(delta) (R239 item c, re-verified over all delta at v = 4, 5, 0 mismatches, both banked witnesses: delta = n/2 dies in ONE step, odd delta survives exactly v; R239's verbatim \"The deeper the valuation the SOONER it dies\" -- lifetime DECREASES with depth). THE TIE, exhaustive at n = 16: for every two-point difference 1_x - 1_{x+d}, measured merger step = v - v_2(d) = 1 + max{v_2(r) : delta-hat(r) != 0}. ONE FACT, TWO FACES, EXCHANGED BY DUALITY, WITH OPPOSITE MONOTONICITIES. (c) CATCHES: the brief's centerpiece (i) INVERTS the cited row's monotonicity (\"the more in tune ... the longer it lives\" against R239's \"deeper ... SOONER\"); (ii) draws both anchors (comb long-lived, odd first-casualty) from the SPECTRAL face while citing the DOMAIN schedule; (iii) splices a hatted formula \"v - v_2(delta-hat)\" that matches NEITHER banked text (spectral lifetime is v_2(r), not v minus it; domain has no hat). A two-relations/duality crossing in R253's twin family. (d) STABILITY = RESONANCE REFUSED TWICE OVER: first by R229's banked verdict (the name was already adjudicated for this object, flat); second by R214's restatement test (with \"resonance\" fenced to commensurability, the identification is \"lifetime graded by v_2\" with a new word -- v_2 IS tower-commensurability depth by definition; a word, not a reading). WHAT SURVIVES OF THE USER'S THESIS, HONESTLY SCOPED: on the spectral face longevity IS graded by tower-commensurability (banked); on the domain face the SAME grading runs backwards (banked); so \"stable structures are the commensurate ones\" is HALF-TRUE, FACE-DEPENDENT, and the face must always be named.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "RESONANCE.IS.REFUSED.THE.FOLD.IS.DECIMATION.NOT.A.SUBHARMONIC.RESPONSE.AND.THE.DTC.ROUNDS.ARE.THE.FALSIFIER",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.GRAVITY.IS.ALL.TRACE.AND.NO.TRANSVERSE.WEYL.THE.GEODESIC.COLLAPSES.AND.THE.HORIZON.IS.THE.STEP",
+          "kind": "needs"
+        }
+      ]
+    },
+    "COMBS.ARE.THE.COMMENSURATE.MODES.DESCENDING.THE.LADDER.COVARIANT.NOT.NEVER.SHED.AND.THE.RESONANCE.REWORDING.PRICES.AT.ZERO": {
+      "fence": "\"NEVER SHED\" MAY NOT BE SAID: combs DESCEND the ladder (fold(1_{mu_d}) = 2*1_{mu_{d/2}}, the banked pushforward, re-verified) -- the family is COVARIANT, not fixed; what is true is that comb-supported spectral content occupies the deepest rows and is shed LAST. The \"exactly the fold-stable family\" clause is DROPPED as unbanked and untested (many families are fold-closed). \"STANDING WAVE\" IS [OK] DICTIONARY VOCABULARY for \"commensurate mode\" and mints nothing. Section 3's resonance vocabulary is PRICED AT ZERO: the shell law (R226) and the trichotomy (R247) are already banked EXACT and the rewording adds no content; the two would-be resonance readings (R229's receiver = a verifier restatement; the difference-side node pattern = R226's law in refused vocabulary) stay SEPARATE -- no banked text identifies them. Counting law: zero bits, family B. A0 untouched. BIT-GAIN 0.0000.",
+      "form": "combs = the commensurate modes, banked triply and fold-covariant (descending the ladder with factor 2); the resonance rewording of the shell law and trichotomy priced at zero",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "and is therefore shed LAST (item b's spectral face)",
+      "id": "COMBS.ARE.THE.COMMENSURATE.MODES.DESCENDING.THE.LADDER.COVARIANT.NOT.NEVER.SHED.AND.THE.RESONANCE.REWORDING.PRICES.AT.ZERO",
+      "note": "R257 items d, e. Verification in experiments/r257_resonance_standing_waves.py section D (the pushforward at every d | 16). Catches 3-4 of the round's four: \"never shed\" corrected to descending-covariant; the \"exactly the fold-stable family\" over-scope dropped.",
+      "null": "a covariant family read as a fixed one (\"never shed\" for objects that descend a ladder); an unbanked exactness clause riding on a naming; and two exact banked laws reworded in a vocabulary the corpus had already refused",
+      "object": "crystal",
+      "payoff": "GIVES THE STANDING-WAVE QUESTION ITS PRECISE ANSWER (the combs are the commensurate modes, with commensurability literally the divisibility condition d | n, banked triply) while keeping the naming at its true size: covariant not fixed, dictionary not physics, and the resonance vocabulary priced at zero over laws that are already exact without it.",
+      "scale": "The comb pushforward re-verified at every d | 16; the banked characterizations cited from Stabilizer.lean, Uncertainty.lean (91/91), and R119's row. Section 3's re-cites are R226's shell law (0 mismatches, regenerating 2952/4520) and R247's trichotomy, both exact as banked. Standing-wave/acoustics physics is OWN-KNOWLEDGE and UNSCANNED.",
+      "statement": "R257d/e, THE NAMINGS. (a) SECTION 1 BANKS AT CITE GRADE WITH ONE CORRECTION: the combs ARE the commensurate modes -- subgroup indicators mu_d with d | n, commensurability being literally the divisibility condition -- banked as stabilizer states (Stabilizer.lean), Donoho-Stark equality cases (Uncertainty.lean, 91/91), and the exact intersection of minimum-uncertainty and zero-energy (R119's row: MINIMUM.UNCERTAINTY.AND.ZERO.ENERGY.ARE.INDEPENDENT.AND.THE.COMB.IS.EXACTLY.THEIR.INTERSECTION). THE COVARIANCE IS BANKED AND RE-VERIFIED: \"the comb family is closed under the fold (pushforward of 1_{aH} is 2*1_{image} if mu_2 <= H)\" -- fold(1_{mu_d}) = 2*1_{mu_{d/2}} confirmed at every d | 16. CATCH 3: \"NEVER SHED\" IS WRONG -- the comb DESCENDS the ladder, so the family is COVARIANT, not fixed; comb-supported spectral content occupies the DEEPEST rows and is shed LAST (the spectral face's v_2(r) law), which is the true content behind the anchor. CATCH 4: \"the standing-wave family is exactly the fold-stable family\" is DROPPED -- many families are fold-closed and the exactness is unbanked. (b) SECTION 3 BANKS AS A PRICED LENS: the shell law is ALREADY EXACT (R226: accidental zeros = Sum_{e in tau(delta)} |shell(e) \\ window|, tau(delta) = {e | n, e > 1 : Phi_e | delta-hat over Z}, 0 mismatches) and the trichotomy is ALREADY EXACT (R247: Norm = 0 / admissible support / non-admissible); rewording them as structural/prime-lens/no resonance adds vocabulary and no content, and the vocabulary was refused for the lifetime law (the companion row). THE TWO WOULD-BE RESONANCE READINGS STAY SEPARATE AT THEIR BANKED GRADES: R229's receiver naming \"restates the verifier\"; the difference-side node pattern is R226's law; no banked text identifies them.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "MINIMUM.UNCERTAINTY.AND.ZERO.ENERGY.ARE.INDEPENDENT.AND.THE.COMB.IS.EXACTLY.THEIR.INTERSECTION",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.ACCIDENTAL.ZERO.QUANTIZATION.IS.A.CYCLOTOMIC.SHELL.LAW.DEFLATING.TO.R159.AND.THE.HOLES.DO.NOT.PERSIST",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.COMBS.SATURATE.DONOHO.STARK.EXACTLY.AND.DUALITY.IS.A.PAIRING.AND.A.FAMILY",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
