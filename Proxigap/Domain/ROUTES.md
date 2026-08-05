@@ -53832,3 +53832,106 @@ the right baseline every banked structural fact prices at zero, each for the rea
 records — vacuous there (R247, R281), prime-selecting rather than count-reducing (R282, R279), or not
 about the count at all (R270d, R84) — so the corpus owns **none** of the 60,906 bits, which is a fact
 about what the corpus has built and not a fact about whether the conjecture is true.
+
+---
+
+## R289 (propagate the correction — hygiene) — **four rows carried the conflated quantity; three are repaired in place, one is verified harmless and says so, and the pattern earns a rule: A QUANTITY USED AS A TARGET OR BASELINE MUST BE RE-DERIVED FROM ITS DEFINING ROW AT EVERY INHERITANCE.** The sweep for the conflated figures (`38,658`, `~38,400`, `~16,300`, `22,351`, `15,238`, `C(2^20,4096)`) returns **exactly four rows** and no others. **R284's row is corrected in place**, with the withdrawal of its `~38,400` target *and* the substantive consequence stated where it belongs — **the distinct-value reframing is correct at q = 1 and is 580,451 bits WORSE than the annealed framing at the prize**, the two differing by exactly `(q−1)·log₂p = 1,048,320` bits, which is the q-fold ideal condition the union bound discards; so *"harith is a counting question about V"* is a true statement about a cell the prize does not live in — **the reframing is not wrong, its scope is one cell wide.** **R287's row is corrected in place** as an *inherited* error: all three extrapolation figures are withdrawn while the measured law (V ~ M^b, b = 0.578; the pooled/per-q labels; the refutation of reading (ii); the discharge of R285(d)) survives entirely, and its qualitative conclusion is *strengthened* — the mechanism supplies nothing against the correct baseline where it appeared to supply a large fraction of a target 28× too small. **R283's row is NOT corrected and now says why**: verified here, the same binomial appears but the argument is *"M so exceeds Q² that the bound returns M"*, and the corrected M is **larger by 1,070,824 bits**, so the margin grows ~29-fold and the verdict is unchanged in kind and direction — harmless and strengthening. R288's row is the correcting row and quotes the figures only to withdraw them. **(c) and (d) are not duplicated**: R288's statement already banks the positive residue and both correlated pairs, and minting second rows would be the restatement-family error the corpus catalogues. (2026-08-05)
+
+*Verification in `experiments/r289_propagate_correction.py`, transcript in
+`experiments/r289_propagate_correction_out.txt` (exit 0, 25 checks, zero inconsistent; the sweep, each
+repair's banner, and R283's harmlessness all verified rather than asserted). Rows patched via
+`update_claim`; every banner is the first text in its fence so the row cannot be read without it.
+**Fences verbatim: this is HYGIENE, not a route; the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R289.0 The adjudication
+
+```text
+   ITEM a  THE SWEEP IS COMPLETE AND RETURNS FOUR ROWS.  Searching every claim's statement, fence,
+   [MEAS]   note and payoff for 38,658 / ~38,400 / ~16,300 / 22,351 / 15,238 / C(2^20, 4096) finds
+            exactly four: R283's large-sieve row, R284's overcount row, R287's growth-law row and
+            R288's own ledger row.  Three further 2^256 hits are unrelated contexts, hand-checked
+   ITEM b  R284 IS CORRECTED IN PLACE, AND THE SCOPE COLLAPSE IS PUT WHERE IT BELONGS.  The row's
+   [CORR]   subject survives -- the pair-to-value identity, the q=1 demonstration at R85's own cell
+   [MAND]   (327.2 -> 0.1028), the naming of the overcount, and the observation that no banked row
+            bounds V -- so a banner corrects rather than supersedes.  WITHDRAWN: the "~38,400"
+            target, and any prize-scale reading of the V/p bound.  AND THE SUBSTANTIVE SENTENCE,
+            NOW IN R284's OWN FENCE BECAUSE IT IS R284's SCOPE THAT COLLAPSED: THE DISTINCT-VALUE
+            REFRAMING IS CORRECT AT q = 1 AND IS 580,451 BITS WORSE THAN THE ANNEALED FRAMING AT
+            THE PRIZE.  The framings differ by exactly (q-1) log2 p = 1,048,320 bits -- the q-fold
+            ideal condition the union bound discards -- and at q = 1 the rates coincide, which is
+            exactly the single cell R284 computed.  SO "harith IS A COUNTING QUESTION ABOUT V" IS
+            A TRUE STATEMENT ABOUT A CELL THE PRIZE DOES NOT LIVE IN: THE REFRAMING IS NOT WRONG,
+            ITS SCOPE IS ONE CELL WIDE
+   ITEM c  R287 IS CORRECTED IN PLACE AS AN INHERITED ERROR, AND ITS MEASURED CONTENT IS UNTOUCHED.
+   [CORR]   WITHDRAWN: "~16,300 of the ~38,400", the 22,351-bit pooled extrapolation and the
+            15,238-bit two-variable figure -- all three are evaluations of a correctly fitted law
+            at the wrong log2 M -- and, for a SECOND and independent reason, the framing itself,
+            since R288 shows the union-bound framing is 580,451 bits worse at the prize.  SURVIVES
+            ENTIRELY: the measured law V ~ M^b with b = 0.578 pooled and 0.63 / 0.33 per q over 21
+            exactly-computed cells; the pooled MIXED and per-q PROPORTIONAL labels and their
+            grading; the refutation of reading (ii) in the clean q=1 series; the discharge of
+            R285(d)'s invariance obligation for V.  AND THE QUALITATIVE CONCLUSION IS STRENGTHENED
+            RATHER THAN WEAKENED: the multiplicity mechanism cannot close the prize gap, and on the
+            corrected arithmetic it supplies NOTHING against the right baseline where before it
+            appeared to supply a large fraction of a target that was itself 28 times too small
+   ITEM d  R283 IS NOT CORRECTED, AND THE ROW NOW SAYS WHY -- VERIFIED, NOT ASSERTED.  The same
+   [OK]     binomial appears in its size-race section, but R283's ARGUMENT is that the family size
+   [PREC]   M so exceeds Q^2 = 2^512 that the sieve bound returns M itself.  COMPUTED HERE: the
+            margin as written is 38,146 bits; corrected it is 1,108,970 bits -- LARGER BY A FACTOR
+            OF ~29 -- and the thin-subfamily rescue moves further from the 512-bit threshold, not
+            nearer.  HARMLESS AND STRENGTHENING, and a reader may substitute 1,109,482 for 38,658
+            throughout R283 without touching a single conclusion.  THE NOTE IS PUT IN THE ROW
+            RATHER THAN LEFT IMPLICIT precisely so no reader wonders why one row was repaired and
+            its neighbour was not
+   ITEM e  (c) AND (d) OF THE BRIEF ARE ALREADY BANKED AND ARE NOT DUPLICATED.  R288's statement
+   [PREC]   carries the positive residue -- every banked structural fact is TOY-SCALE OR
+            PRIME-SELECTING and none is a PRIZE-SCALE COUNT REDUCTION, which is what makes the
+            deficit exact rather than vague -- and it carries both correlated pairs of the
+            double-counting audit (R279's 17-floor IS the principal-ideal instance of R282's
+            divisibility half; R281's budget and R287's V-law BOTH bound V).  Minting second rows
+            for either would be the restatement-family error the corpus catalogues; they are
+            re-cited here and left where they are
+   ITEM f  THE METHOD RULE, MINTED AFTER A PRIOR-ART CHECK.  A QUANTITY USED AS A TARGET OR
+   [NAME]   BASELINE MUST BE RE-DERIVED FROM ITS DEFINING ROW AT EVERY INHERITANCE, not carried
+   [MAND]   from the round that last used it.  PRIOR ART: R249's "GATE COUNTS ARE DERIVED, NEVER
+            CARRIED" is the closest relative and is a SIBLING, NOT A PARENT -- R249 protects a
+            number that DRIFTS (a gate count grows with the ledger, so a carried value goes STALE,
+            remedy: re-run the sweep), while the fault here is a number that NEVER DRIFTS AND WAS
+            WRONG AT BIRTH.  Different faults, same remedy shape, neither implying the other.
+            TOGETHER: NO NUMBER CROSSES A ROUND BOUNDARY WITHOUT BEING RE-DERIVED.  THE INSTANCE,
+            recorded as this reasoner's own: R284 minted it, R287 inherited it, the R288 brief
+            amplified it -- ONE BINOMIAL INHERITED THREE TIMES WITH NO RE-DERIVATION, surviving a
+            builder round, an adjudication round and a coordinator brief.  AND THE DIAGNOSTIC THAT
+            GENERALIZES: IT WAS CAUGHT ONLY WHEN A ROUND WAS ASKED TO RECONCILE THE QUANTITY
+            AGAINST A SECOND TARGET -- a quantity never compared against an independently-derived
+            second quantity has never been checked at all, and reconciliation is the cheapest such
+            check
+   FENCE   VERBATIM.  THIS ROUND IS HYGIENE AND MINTS NO ARITHMETIC.  EVERY BANNER IS THE FIRST
+   [MAND]  TEXT IN ITS FENCE so a repaired row cannot be read without its correction.  THE
+           WITHDRAWN FIGURES ARE UNCITABLE FROM ANY ROW: 38,658 is C(n,q); the prize family is
+           2^1,109,482; "~38,400 needed" and "~16,300 supplied" quote the error.  R284's SUBJECT
+           SURVIVES AND ITS SCOPE IS ONE CELL WIDE -- no round may cite its reframing at q >= 2
+           without the 580,451-bit penalty attached.  R287's MEASURED LAW IS UNTOUCHED and its
+           qualitative conclusion is STRENGTHENED; only its prize-scale evaluations fall.  R283 IS
+           UNCORRECTED BY DESIGN and its note must travel with any citation of its size race.
+           R288's ROW IS THE CORRECTING ROW and quotes the figures only to withdraw them.  THE
+           INHERITANCE RULE IS A SIBLING OF R249's AND NEITHER DISCHARGES THE OTHER.  THE
+           ORCHESTRATOR'S BRIEFS AND REPORTS ALSO CARRIED THE ERROR, recorded for the file: only
+           the corpus rows can be repaired, and they have been.  COUNTING LAW AT FULL STRENGTH: a
+           sweep, three repairs and a method rule supply no constraint, bound or computation on
+           harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** A corpus whose rows carry withdrawn numbers is worse than one that
+never computed them, so the sweep was the whole job: four rows carried the conflated binomial, three now
+open with a correction banner and one now explains, with the arithmetic done rather than asserted, why it
+did not need one — R283's margin over Q² grows twenty-nine-fold under the correction, so the same mistake
+that broke two rows strengthens a third. The substantive residue is a scope collapse rather than a
+retraction: **R284's distinct-value reframing is correct at q = 1 and 580,451 bits worse than the annealed
+framing at the prize**, the difference being exactly the q-fold ideal condition the union bound throws
+away, so the reframing is a true statement about a cell the prize does not live in. And the pattern earns
+a sibling to R249's rule — **a target or baseline must be re-derived from its defining row at every
+inheritance** — because one binomial crossed three round boundaries, a builder, an adjudication and a
+brief without once being checked, and was caught only when something finally forced it back to its
+definition.

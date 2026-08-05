@@ -1,0 +1,103 @@
+
+==============================================================================
+A  THE SWEEP -- every row carrying the conflated quantity
+==============================================================================
+  rows matching the conflated figures: 5
+    A.TARGET.QUANTITY.MUST.BE.RE.DERIVED.FROM.ITS.DEFINING.ROW.AT.EVERY.INHE
+    THE.ANNEALED.OVERCOUNT.IS.THE.PAIR.TO.VALUE.MULTIPLICITY.AND.THE.MISSING
+    THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLICIT
+    THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.AT.TYPING.AND.F3.NEEDS.A.LOWER.TAIL.TO
+    THE.SUPPRESSION.LEDGER.TOTALS.ZERO.AT.THE.PRIZE.AND.THE.TWO.TARGETS.DIFF
+  the sweep finds five rows (four legacy + R289's own) got=5                   want=5                   CONSISTENT=True
+  NOTE: the fifth is R289's OWN method row, which quotes the figure
+  to explain the error.  A row that names a withdrawn number AS
+  withdrawn is the cure, not the disease -- as is R288's.
+
+  DISPOSITION, one line each:
+    R284: CORRECTED IN PLACE + scope collapse
+        R284 carries a banner                          got=True                want=True                CONSISTENT=True
+    R287: CORRECTED IN PLACE (inherited error)
+        R287 carries a banner                          got=True                want=True                CONSISTENT=True
+    R283: NOTED, NOT corrected -- harmless here
+        R283 carries a banner                          got=True                want=True                CONSISTENT=True
+    R288: the correcting row; quotes to withdraw
+        R288 carries a banner                          got=False               want=False               CONSISTENT=True
+    R289: the method row; quotes to explain
+        R289 carries a banner                          got=False               want=False               CONSISTENT=True
+
+==============================================================================
+B  THE REPAIRS VERIFIED -- each row now readable standalone
+==============================================================================
+  THE.ANNEALED.OVERCOUNT.IS.THE.PAIR: banner is FIRST in the fence got=True                want=True                CONSISTENT=True
+    ... states the correct family size 1,109,482       got=True                want=True                CONSISTENT=True
+    ... names the t/q conflation explicitly            got=True                want=True                CONSISTENT=True
+  THE.DISTINCT.VALUE.COUNT.IS.A.POWE: banner is FIRST in the fence got=True                want=True                CONSISTENT=True
+    ... states the correct family size 1,109,482       got=True                want=True                CONSISTENT=True
+    ... names the t/q conflation explicitly            got=True                want=True                CONSISTENT=True
+  THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.: banner is FIRST in the fence got=True                want=True                CONSISTENT=True
+    ... states the correct family size 1,109,482       got=True                want=True                CONSISTENT=True
+    ... names the t/q conflation explicitly            got=True                want=True                CONSISTENT=True
+
+==============================================================================
+C  THE R283 HARMLESSNESS CLAIM, VERIFIED RATHER THAN ASSERTED
+==============================================================================
+  wrong family size log2 C(n,q)                        got=38658.4             want=38658.4             CONSISTENT=True
+  correct family size log2 C(n,t)C(n-t,t)              got=1109482             want=1109482             CONSISTENT=True
+  margin over Q^2 = 2^512, AS WRITTEN                  got=38146               want=38146               CONSISTENT=True
+  margin over Q^2, CORRECTED                           got=1108970             want=1108970             CONSISTENT=True
+  the corrected margin is LARGER (verdict unchanged)   got=True                want=True                CONSISTENT=True
+    by a factor of about                               got=29                  want=29                  CONSISTENT=True
+  R283's ARGUMENT IS 'M SO EXCEEDS Q^2 THAT THE BOUND RETURNS M'.
+  The correction moves M UP by 1,070,824 bits, so the margin grows
+  ~29-fold and the verdict is unchanged in kind and in direction.
+  The thin-subfamily rescue is likewise further from the threshold,
+  not nearer it.  HARMLESS AND STRENGTHENING -- CONFIRMED, and the
+  row now says so in its own fence rather than leaving a reader to
+  wonder why one row was corrected and another was not.
+
+==============================================================================
+D  THE SCOPE COLLAPSE, AND WHAT R288 ALREADY BANKS
+==============================================================================
+  R288's row already banks the positive residue        got=True                want=True                CONSISTENT=True
+  R288's row already banks the two correlated pairs    got=True                want=True                CONSISTENT=True
+  SO (c) AND (d) ARE NOT DUPLICATED INTO NEW ROWS.  R288's statement
+  already carries the positive residue -- every banked structural
+  fact is toy-scale or prime-SELECTING and none is a prize-scale
+  count REDUCTION -- and the two correlated pairs of the
+  double-counting audit.  Minting second rows for them would be the
+  restatement-family error the corpus catalogues.  WHAT R289 ADDS is
+  to put the SCOPE COLLAPSE where it belongs: inside R284's own
+  fence, since it is R284's scope that collapsed.
+  R284's fence now carries 'ITS SCOPE IS ONE CELL WIDE' got=True                want=True                CONSISTENT=True
+    and the 580,451-bit figure                         got=True                want=True                CONSISTENT=True
+
+==============================================================================
+E  THE METHOD RULE -- prior art checked before minting
+==============================================================================
+  R249 banks GATE COUNTS ARE DERIVED, NEVER CARRIED    got=True                want=True                CONSISTENT=True
+  THE CLOSEST RELATIVE, AND IT IS A SIBLING RATHER THAN A PARENT.
+  R249's rule protects a number that DRIFTS: a gate count changes as
+  the ledger grows, so a carried value goes STALE.  Its remedy is to
+  re-run the sweep.
+  THE FAILURE HERE IS DIFFERENT IN KIND: log2 M never drifts -- it
+  was WRONG AT BIRTH, and three rounds inherited it because each
+  took it from the previous round rather than from the source that
+  DEFINES it (R247's prize cell).  Staleness and misdefinition are
+  different faults with the same remedy shape.
+
+  MINTED, AS A SIBLING: A QUANTITY USED AS A TARGET OR BASELINE MUST
+  BE RE-DERIVED FROM ITS DEFINING ROW AT EVERY INHERITANCE, NOT
+  CARRIED FROM THE ROUND THAT LAST USED IT.  Together with R249:
+  NO NUMBER CROSSES A ROUND BOUNDARY WITHOUT BEING RE-DERIVED --
+  whether it drifts (R249) or was wrong at birth (this row).
+
+  THE INSTANCE THAT FORCED IT: R284 -> R287 -> the R288 brief
+  inherited one binomial THREE TIMES WITH NO RE-DERIVATION, and the
+  error survived a builder round, an adjudication round and a
+  coordinator brief.  It was caught only when a round was asked to
+  reconcile the quantity against a SECOND target -- i.e. when it was
+  finally forced back to its definition.
+
+  COUNTING LAW AT FULL STRENGTH: a sweep, three repairs and a method
+  rule supply no constraint, bound or computation on harith.
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.
