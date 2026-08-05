@@ -49852,3 +49852,130 @@ expansion-history divergence (constant rate vs evolving H(z), with 142× as that
 face) and its most honest row the closing asymmetry: **a fitted quantitative instrument compared to a
 structural skeleton with shape-grade contacts and no rendering map — not the same kind of object, and
 the table claims nothing beyond its cited grades.**
+
+---
+
+## R260 (phase transitions at fold levels; acoustic peaks vs the octave ladder) — **the sort lands on a THREE-axis inventory and the brief's transition attribution is wrong twice: "R100's Wigner melting" cites a KILL (R100 item 3 killed the Lindemann reading on functional form — the measured threshold grows unboundedly), and the model's one banked critical-point-shaped object is NOT on the p-axis but on the ε-AXIS (R100 item 4a's order-parameter termination, figures reproduced here) — while the p-axis's transition-looking phenomena were RESOLVED INTO ARITHMETIC by the norm-ledger arc (the crash = ledger exhaustion; death = arithmetic by the frozen-D control).** In k there is NO transition of any kind: the tower is exact symmetry REDUCTION — the unit group halves per level (derived inline; NO banked home exists, the brief's "verify the banked home" answers none) and one flux sector is consumed per step (R160's sequence reproduced) — with the candidate order parameter CONSTANT and no level differing. **The vacuum never chooses; the fold QUOTIENTS.** The acoustic mechanism is NO-REFERENT (no fluid, no sound speed, oscillations doubly conditional); the octave-vs-harmonic discriminator REFUSES at the referent level (no in-model peak object — R165's peaks-refusal verbatim) and the shapes family stays at three; what survives is a class-annotation on R165's registered signature (2026-08-05)
+
+*Adjudicates `notes/transitions_cmb_systematics.md` §R260 ("For R260" is the spec). Verification in
+`experiments/r260_transitions_cmb.py`, transcript `..._out.txt`; the unit-group halving counted directly
+at v = 2..10; R160's [10,9,...,1,0] sector consumption reproduced; the weight constant over all C(16,6)
+configurations at every level; R100's ε-fit figures reproduced (ε_c = 0.1541/banked 0.1540,
+β = 1.2738/banked 1.2716, exponential prediction 1.308 exact vs the measured hard zero). Consults FIRST
+as mandated: R153's SSB inventory verdicts, R228's CMB inventory verdicts (nothing here contradicts
+them). Also R100 items 3/4a (verbatim — decisive), R155/R160, R246/R247/R251 (the arithmetic
+resolution), R169d's row, R165 items a/a1, R227, R105/R113, R91, R255's referent bar. **Two catches
+against the brief. Two-row throughout; [OK] marks all acoustic/BAO physics; rendering map DECLINED on
+measured ℓ's. BIT-GAIN 0.***
+
+### R260.0 The adjudication
+
+```text
+   ITEM a   SECTION 1's SPINE BANKS WITH ITS TWO LEGS AT TWO GRADES.  LEG (i), THE GROUP HALVING:
+   [NAME]   NO BANKED HOME EXISTS -- the search is the verification the brief mandated, and it
+   [MEAS]   returns empty -- so the fact is DERIVED INLINE and elementary: |(Z/2^v)*| = 2^(v-1),
+            counted directly at v = 2..10, so the acting unit/gauge group HALVES with each level
+            n -> n/2.  LEG (ii), THE SECTOR PER STEP: BANKED -- R160's "the fold consumes exactly
+            one flux sector per step -- measured [10,9,...,1,0], drop {1}", reproduced here as the
+            dyadic shell count of Z/2^m being exactly m, decrementing by one per fold.  TOGETHER:
+            THE FOLD TOWER IS A SEQUENCE OF EXACT SYMMETRY REDUCTIONS, one group-halving and one
+            sector consumption per level, identical at every level (R160 a2's self-similarity)
+   ITEM a2  AND NONE OF IT IS A PHASE TRANSITION, WITH R153's INVENTORY DOING THE SORTING AS
+   [MAND]   INSTRUCTED.  A transition needs a quantity that MOVES and a level that DIFFERS; in k
+            both are absent: the candidate order parameter (the weight, R50/R153 kill 2's
+            conserved total) is CONSTANT at every level (re-verified over all C(16,6)
+            configurations), the descent's schedule is EXACT (the R257 lifetime laws), and no
+            level differs from any other ("there is no level at which the geometry differs").
+            AND NOTHING BREAKS BECAUSE NOTHING CHOOSES: R153's inventory -- the symmetry is
+            DISCRETE, the vacuum manifold is a FINITE SET, there are no Goldstones, and the
+            particle-physics mechanism is absent twice over -- composes with the banked
+            explicit-not-spontaneous window row into the round's sentence: THE VACUUM NEVER
+            CHOOSES; THE FOLD QUOTIENTS.  A reduction executed identically by the dynamics at
+            every level is a QUOTIENT SCHEDULE, not a broken symmetry
+   ITEM a3  CATCHES 1 AND 2 -- THE TRANSITION INVENTORY, CORRECTED AGAINST R100's OWN TEXT.  The
+   [CORR]   brief: "the model's one genuine phase-transition-shaped object lives on the OTHER
+   [MAND]   axis: the p-threshold (R100's Wigner melting; the condensation regime)".  CONSULTED:
+            R100 item 3 is a KILL -- "WIGNER MELTING vs R79's THRESHOLD: KILLED, on functional
+            form.  Lindemann is a CONSTANT criterion ... R79's measured threshold grows as
+            ~3.16*log2(1/gamma) ... UNBOUNDED.  A constant criterion cannot produce an unbounded
+            threshold."  A CITED KILL, the recurring failure shape.  AND THE ONE BANKED
+            CRITICAL-POINT-SHAPED OBJECT IS ON THE eps-AXIS, NOT p: R100 item 4a -- the #62
+            eps-curve is "an ORDER PARAMETER terminating at finite eps_c ~ 0.154, not a smooth
+            paramagnetic decay ... a critical point on a NEW AXIS" -- REPRODUCED here (fit
+            eps_c = 0.1541, beta = 1.2738, exponential alternative predicting 1.308 against the
+            measured EXACT ZERO at eps = 0.20), WITH R100's OWN FENCES CARRIED: beta is an
+            interpolation and may not be quoted as an exponent; eps_c is the bracket
+            (0.10, 0.20].  THE p-AXIS'S TRANSITION-LOOKING PHENOMENA WERE RESOLVED INTO
+            ARITHMETIC by the norm-ledger arc: condensation is a MEASURED VARIANCE EXCESS
+            (15-35x Poisson, a regime with no banked critical p -- R246), the n = 16 "crash" IS
+            LEDGER EXHAUSTION (R247), death is ARITHMETIC by the frozen-D control (R251), and
+            the boundary is R258's census row (f) -- an arithmetic horizon, not a transition.
+            THE CORRECTED INVENTORY: k-axis NO transition (exact reduction); eps-axis ONE banked
+            critical-point-shaped object (R100 4a, fences intact); p-axis arithmetic boundaries
+            wearing transition costumes, already unmasked
+   ITEM b   SECTION 2, WITH R228's VERDICTS CONSULTED FIRST AND CARRIED WHOLE: hard zero not
+   [MAND]   suppression; s cannot be read (no banked rate at the cosmological instance; an s = 3
+            reading "would be agreement with A SOFTWARE DEFAULT"); SHAPES SURVIVE THE MISSING
+            MAP, COUNTS DO NOT.  Nothing below contradicts any of it
+   ITEM b2  THE ACOUSTIC MECHANISM: NO-REFERENT, as expected, with each input checked against a
+   [NAME]   banked absence.  The mechanism needs a photon-baryon FLUID, a SOUND SPEED, and
+   [MAND]   OSCILLATIONS in potential wells [OK].  In-model: no fluid object exists; a sound
+            speed is a dispersion-relation datum and there is NO SYMBOL and no dispersion
+            relation (R105, R113's kill); and oscillation is DOUBLY CONDITIONAL (R169d's banked
+            row: THERE IS NO BASELINE -- the only ordering parameter is fold depth, and the
+            depth -> baseline map IS the missing rendering map -- plus a BUDGETED coherence).
+            THE MECHANISM'S HYPOTHESES HAVE NO IN-MODEL INSTANCES: no-referent, R255's category,
+            missing structures NAMED (fluid, sound speed, baseline).  BAO's standard RULER
+            likewise: a comoving LENGTH needs the metric and distance the model refuses
+            (R91/R160) -- the model's preferred-scale structure is a ladder of RATIOS, not a
+            length
+   ITEM b3  THE OCTAVE-VS-HARMONIC DISCRIMINATOR, THROUGH R255's REFERENT BAR HONESTLY: REFUSED
+   [CORR]   AT THE REFERENT LEVEL, AND THE SHAPES FAMILY STAYS AT THREE.  The candidate needs an
+   [MAND]   in-model object whose RENDERED PEAK SPACING is posable; THE CORPUS REFUSES THE PEAKS
+            THEMSELVES -- R165 item a verbatim: "NO SUBSTRATE PREDICTION OF THE PEAKS EXISTS,
+            NONE IS CLAIMED, AND NONE SHOULD BE" (couplings and forces, refused mechanisms) --
+            and no in-model peak object exists (R255 already established no fluctuation-spectrum
+            object).  SO THERE IS NOTHING WHOSE SPACING COULD BE OCTAVE OR HARMONIC: refusal at
+            the referent level, the same bar as R255's n_s verdict.  WHAT SURVIVES, AT ITS
+            BANKED GRADE, IS A CLASS-ANNOTATION: the model's ONE registered sky signature (R165
+            a1's hard-zero extinction of the s coarsest shells) is OCTAVE-INDEXED -- the shells
+            ARE the octave grading (R227) with boundaries at 2^j, a GEOMETRIC ladder (constant
+            ratio 2) where acoustic peaks are an ARITHMETIC ladder (constant difference) [OK] --
+            so IF any crystal signature is ever rendered, its scale structure is geometric, not
+            harmonic.  That sentence ANNOTATES the registered awaiting-rendering-maps class; it
+            is NOT a fourth falsifiable shape (no referent for peaks), and the rendering map is
+            DECLINED for any contact with measured ell's
+   FENCE   VERBATIM.  "WIGNER MELTING" MAY NOT BE CITED AS THE MODEL'S TRANSITION -- R100 item 3
+   [MAND]  KILLED it on functional form.  THE TRANSITION INVENTORY IS THE CORRECTED THREE-AXIS
+           ONE: k-axis none (exact quotient schedule -- the vacuum never chooses, the fold
+           quotients); eps-axis one banked critical-point-shaped object WITH R100's fences (beta
+           an interpolation, eps_c the bracket (0.10, 0.20]); p-axis arithmetic boundaries, not
+           transitions (R247/R251/R258f).  THE GROUP-HALVING LEG HAS NO BANKED HOME and is
+           derived-inline elementary; it may be cited from this round only as such.  THE
+           ACOUSTIC MECHANISM IS NO-REFERENT with missing structures named; R228's three CMB
+           verdicts are carried whole; THE DISCRIMINATOR IS REFUSED AT THE REFERENT LEVEL and
+           the shapes family STAYS AT THREE -- the octave-ladder sentence is a CLASS-ANNOTATION
+           on R165's registered class and may not be upgraded without both a banked in-model
+           spectrum object AND a rendering map.  Rendering DECLINED on measured ell's.
+           Dictionary layer; two-row on every physical contact; A0 untouched.  THE COUNTING LAW:
+           a corrected inventory, a no-referent verdict and a class-annotation supply no
+           constraint, bound or computation on harith -- every phrasing is a LENS on family B
+           (gate counts derived, never carried).  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** In k there is no transition to find: the fold tower is a sequence
+of **exact symmetry reductions** — the unit group halves per level (derived inline; the brief's "verify
+the banked home" returns none) and one flux sector is consumed per step (R160's banked sequence
+reproduced) — with the candidate order parameter constant at every level and no level differing, so
+**the vacuum never chooses; the fold quotients**. The brief's transition attribution is corrected twice
+against R100's own text: "Wigner melting" was **killed** there on functional form, and the model's one
+banked critical-point-shaped object sits on the **ε-axis** (the order-parameter termination, figures
+reproduced with fences intact) while the p-axis's transition-looking phenomena were already resolved
+into **arithmetic** (ledger exhaustion; frozen-D death; R258's arithmetic horizon). On the sky side
+R228's verdicts are carried whole: the acoustic mechanism is **no-referent** (no fluid, no sound speed —
+no dispersion relation exists — and oscillation is doubly conditional with the baseline itself the
+missing rendering map), and the octave-vs-harmonic discriminator **refuses at the referent level**
+(the corpus banks "no substrate prediction of the peaks exists... none should be"), leaving the shapes
+family at three and one class-annotation behind: if any crystal signature is ever rendered, its scale
+ladder is geometric — octave-spaced, never harmonic.
