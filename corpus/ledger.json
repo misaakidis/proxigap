@@ -14775,6 +14775,70 @@
           "kind": "needs"
         }
       ]
+    },
+    "THE.HORIZON.CENSUS.IS.SIX.BOUNDARIES.IN.FIVE.COORDINATES.NO.TWO.THE.SAME.AND.THE.INFORMATION.BOUNDARY.IS.BANKED.THRICE": {
+      "fence": "THE CENSUS IS A TABLE OF RE-CITES: no row is upgraded by appearing in it, and each row's banked grade travels individually. The band edge {r < D} is NOT a seventh row (a twist-variant window, R166c2/R241, horizon-graded by no banked text); the Johnson radius is row (d)'s lower end. The information-boundary inventory is cites only. Two-row on all physical contact; astrophysical/coding-theory vocabulary is dictionary. A0 untouched. THE COUNTING LAW: a census table and an inventory supply no constraint, bound or computation on harith -- every phrasing is a LENS on family B (gate counts derived, never carried). BIT-GAIN 0.0000.",
+      "form": "six horizon-like boundaries in five coordinates on three sides, no two the same; the information boundary already banked thrice (Donoho-Stark equality, the capacity end, the budget identity)",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "THE CENSUS TABLE, SIX ROWS, EVERY ROW CITED, COORDINATE AND SIDE STATED",
+      "id": "THE.HORIZON.CENSUS.IS.SIX.BOUNDARIES.IN.FIVE.COORDINATES.NO.TWO.THE.SAME.AND.THE.INFORMATION.BOUNDARY.IS.BANKED.THRICE",
+      "note": "R258 items a, c. Verification in experiments/r258_horizon_census.py sections A-B (Lambda_max sequences re-derived from scratch, banked figures exact; bright counts 1792/1120/0 exact). The brief's cites checked clean this round -- a first for the tenure; two small precisions noted in the round text.",
+      "null": "six differently-banked boundaries collected under one noun without coordinates and sides stated; and a filter window promoted to a horizon no banked text grades it as",
+      "object": "crystal",
+      "payoff": "ANSWERS \"IS THE UNIQUE-DECODING HORIZON THE ONLY ONE?\" WITH A CITABLE TABLE -- six boundaries, five coordinates, three sides, no two the same -- so no future round can silently identify two census rows through the shared word \"horizon\"; and answers the information-boundary question as an inventory: the crystal already owns three, at three grades, with its standing waves sitting exactly ON the uncertainty boundary.",
+      "scale": "Rows (c) and (e) re-measured here from scratch (Lambda_max(w) = 44,4,4,1,1,1 and 136,5,3,1,1,1 at (16,t,97), collapse level w = 4 at both t; bright counts C(n/2,t)*2^t exact with the (8,6) emptiness). Rows (a), (b), (d), (f) and the inventory are re-cites at their banked grades. The bracket [0.2929, 0.4961) is the banked record's.",
+      "statement": "R258a/c, THE HORIZON CENSUS AND THE INFORMATION-BOUNDARY INVENTORY. THE CENSUS: the unique-decoding horizon is ONE OF SIX banked horizon-like boundaries, in FIVE coordinates, on THREE sides, and NO TWO ARE THE SAME BOUNDARY. (a) THE ERASURE STEP -- R148 sig(1) (\"a boundary IN TIME -- one per fold step -- not in space\"), R239 item d, R254's composition; coordinate: step index; side: dynamics, universal. (b) THE BUDGET BOUNDARY -- R148 items a/a3 (EXPANDABLE to zero hidden bits, \"nothing dynamical forbids the purchase\"; \"observer-relative ... EXPANDABLE where the erasure is not\"), R109's wall; coordinate: budget w; side: observer. (c) THE UNIQUE-DECODING HORIZON -- R232's level set min{w : log2 Lambda_max(w) = 0}, re-cite of R148's data; RE-MEASURED FROM SCRATCH here: Lambda_max(w) = 44,4,4,1,1,1 at (16,4,97) and 136,5,3,1,1,1 at (16,6,97), collapse level w = 4 AT BOTH t (R240's t-independence re-confirmed); coordinate: w; side: observer. (d) THE LIST-DECODING BAND ENDS -- the banked bracket [0.2929, 0.4961) (Johnson end to the prize/capacity end), R233's frame (the list radius is the largest DISTANCE delta keeping the list polynomial); coordinate: rate/distance delta; side: domain -- a parameter-space boundary of the code family, not an in-model event. (e) BRIGHTNESS EXPIRY -- R243 (\"requires t <= n/2 ... below n = 2t the bright sector is EMPTY\"); RE-MEASURED: 1792 = C(8,6)*2^6 exact at (16,6), 0 at (8,6); coordinate: weight-vs-size; side: domain/type. (f) THE LEDGER'S EDGE -- P_max(n,t,q), beyond which N(p) = 0 BY THEOREM (R247's finite-ledger and cutoff theorems; R251/R252's death arc and trichotomy); coordinate: the prime p; side: arithmetic/ensemble. MISSED CANDIDATES GRADED: the band edge {r < D} is a FILTER, banked twist-variant, not a horizon; the Johnson radius is (d)'s lower end. THE INVENTORY -- the user's \"do we already have an information-theory boundary?\" answers YES, THRICE, at three grades: (i) DONOHO-STARK EQUALITY, machine-checked (Uncertainty.lean; combs SATURATE |supp f|*|supp f-hat| >= n, 91/91), the commensurate modes sitting exactly ON the boundary (stitched to R257's corrected comb row); (ii) THE CAPACITY END 0.4961 as the bracket's upper end; (iii) THE BUDGET IDENTITY ACCESSIBLE + LEDGER = log2 C(n,t) (R157) with I(meter;k) = 0 (R205) as its blindness corollary. An inventory, not a mint.",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "THE.HORIZON.IS.ONE.BOUNDARY.WITH.TWO.FACES.PLUS.AN.EXPANDABLE.BUDGET.RESIDUE.AND.THE.SINGULARITY.IS.THE.TOWER.BOTTOM",
+          "kind": "needs"
+        },
+        {
+          "to": "BRIGHTNESS.EXPIRES.AND.THE.BUNDLE.IS.TRIVIAL.AND.GAUGE.VARIANCE.ONLY.THROUGH.THE.WINDOW.IS.REFUTED.BY.A.BANKED.ROW",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs"
+        }
+      ]
+    },
+    "A.HORIZON.IS.A.QUESTION.PHASE.BOUNDARY.SORTED.WITH.THE.BUDGET.ROW.NOT.FITTING.AND.THE.SPORADIC.HORIZON.IS.ARITHMETIC": {
+      "fence": "THE UNIFICATION CLAIMS FOUR ROWS PLUS THE STEP'S TWO FACES AND EXCLUDES THE BUDGET BOUNDARY: row (b)'s not-fitting status is part of the banked content and may not be smoothed -- it is a resource bound, expandable, economics not tractability. THE OBSERVER-SIDE SPORADIC ROUTE STAYS REFUTED (R233/R226 re-cited unsoftened: w observer-side vs delta domain-side, the sporadics band-defined with no delta in their definition). THE ARITHMETIC CLOSE ADDS NO ROUTE: P_max's deliverables are the already-banked R247-R252 theorems, and the observer/arithmetic sorting line is a LENS. The composition with R254's horizon-is-the-step is a composition, not a competition: the step is the dynamics-side face. Two-row throughout; A0 untouched. THE COUNTING LAW, LOUD: the sporadic sector is the prize object; a sorted unification and a sort supply ZERO BITS -- family B on every sporadic mention (gate counts derived, never carried). BIT-GAIN 0.0000.",
+      "form": "a horizon is a question phase boundary, banked sorted (four fit; budget boundary not-fitting; the step on both sides); observer-side horizons refuted for sporadics, the arithmetic one already delivered",
+      "form_kind": "LENS",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "IT WAS ARITHMETIC, NOT OBSERVATIONAL",
+      "id": "A.HORIZON.IS.A.QUESTION.PHASE.BOUNDARY.SORTED.WITH.THE.BUDGET.ROW.NOT.FITTING.AND.THE.SPORADIC.HORIZON.IS.ARITHMETIC",
+      "note": "R258 items b, d, e. Verification in experiments/r258_horizon_census.py section C (the tomographer's 62-pair staircase confirmed at 0 mismatches, strengthening R257's tie at a second cell; the never-dies triviality measured over all 1820 weight-4 sets). The tomographer recaption flag is recorded in the round text for its lane.",
+      "null": "a resource bound absorbed into a tractability frame it does not fit; a banked opposite-ends refutation softened to let observer-side formulas near the sporadics; and a figure annotation reading a configuration-generic triviality as a comb-specific stability",
+      "object": "crystal",
+      "payoff": "GIVES THE USER'S TWO DEEPER QUESTIONS THEIR EXACT ANSWERS: yes, the horizons are irreducibility structure -- but of the QUESTIONS, not the dynamics (the dynamics has one boundary type repeated; the census's multiplicity is entirely question-side, composing R253's inversion with R254's step) -- and horizon formulas DO help with the sporadics exactly once: the arithmetic P_max, which already delivered the finite-ledger theorems, while the observational formulas stay refuted. The honest sort keeps the frame falsifiable: the budget boundary's exclusion is part of the claim.",
+      "scale": "The sort covers the six census rows only. Fitting verdicts rest on banked texts: (c) Lambda_max hits 1 (re-measured), (f) N = 0 beyond P_max by theorem, (e) the sector is empty (re-measured), (d) the decoding phase line, (a) 2^{-B} retrodiction (R144). The not-fitting verdict rests on R148's banked expandability. The tomographer confirmation is at n = 32, 62 pairs, 0 mismatches.",
+      "statement": "R258b/d/e, THE QUESTION-BOUNDARY UNIFICATION AND THE SPORADIC SORT. (a) THE CANDIDATE -- a horizon, in-model, is a phase boundary of a QUESTION, not of the dynamics -- BANKS SORTED, per R254's precedent, the sort being the content. FITS: (c) the unique-decoding horizon (the observer's inverse problem changes ANSWER TYPE at w = 4, list-valued to determinate); (f) the ledger's edge (the ensemble question TRIVIALIZES beyond P_max by theorem); (e) brightness expiry (the bright-lift question LOSES ITS OBJECT -- the sector is empty, measured); (d) the band ends, with a precision (a question phase line in parameter space that was never a dynamics boundary to begin with). DOES NOT FIT, LISTED AS SUCH: (b) the budget boundary -- R148 banks it EXPANDABLE (\"nothing dynamical forbids the purchase\"), a RESOURCE bound that moves with the observer's purse, economics not tractability. BOTH SIDES: (a) the erasure step -- as dynamics it is R254/R239's step; as question it is where retrodiction fidelity drops to 2^{-B} (R144) -- the COMPOSITION POINT. THE COMPOSED SENTENCE: THE DYNAMICS HAS EXACTLY ONE BOUNDARY TYPE (the step, repeated everywhere); THE MULTIPLICITY OF HORIZONS IS ENTIRELY ON THE QUESTION SIDE -- R253's inversion (the run is reducible, the QUESTIONS are not) wearing the census: irreducibility lives in the inverse and ensemble problems, and so do the horizons. (b) THE SPORADIC SORT, unsoftened: THE OBSERVER-SIDE ROUTE IS REFUTED AND STAYS REFUTED -- R233 verbatim (\"the horizon IS the list-decoding radius\" MISTYPES, \"identifies the INNER boundary with the OUTER one and crosses two coordinates\"; w observer-side, delta domain-side, R109's separation; \"the sporadic sector does NOT sit at that radius: it is BAND-DEFINED, no delta appearing in its definition\", R226). THE ARITHMETIC HORIZON ALREADY DELIVERED: P_max is horizon-shaped in the PRIME coordinate and is entirely about the sporadics' existence boundary in p; its deliverables are the finite-ledger theorem, the trichotomy, death and its refutation (R247-R252). THE CLOSE: the observational horizon formulas cannot reach the sporadics (banked refutation); the program already found the one that can, and IT WAS ARITHMETIC, NOT OBSERVATIONAL. (c) THE TOMOGRAPHER'S STAIRCASE CONSUMED AND CONFIRMED: both fig10 families re-measured independently at n = 32 -- death step = v - v_2(j) = rho(delta) + 1, 0 mismatches over 62 pairs -- confirming R257's duality tie at a SECOND cell with a STRONGER family; and the figure's \"comb never dies\" annotation is MEASURED to be a configuration-generic triviality (fold^k(1_A) nonzero at every level for EVERY nonempty A -- nonnegative entries cannot cancel), flagged for the tomographer's lane with the recaption recommendation (the comb-specific banked fact is the covariance, R257).",
+      "status": "DERIV",
+      "track": "physics",
+      "edges": [
+        {
+          "to": "THE.HORIZON.CENSUS.IS.SIX.BOUNDARIES.IN.FIVE.COORDINATES.NO.TWO.THE.SAME.AND.THE.INFORMATION.BOUNDARY.IS.BANKED.THRICE",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.HORIZON.IS.NOT.THE.LIST.DECODING.RADIUS.IT.IS.THE.UNIQUE.DECODING.CONDITION.ON.THE.BUDGET.AXIS",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.FOLD.HAS.NO.GARDEN.OF.EDEN.STATES.AND.GAMMA.IS.RICHER.THAN.A.TWIST.WITH.THE.CANONICAL.FOLD.ITS.SYMMETRY.FIXED.POINT",
+          "kind": "needs"
+        },
+        {
+          "to": "THE.GRAVITY.IS.ALL.TRACE.AND.NO.TRANSVERSE.WEYL.THE.GEODESIC.COLLAPSES.AND.THE.HORIZON.IS.THE.STEP",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }

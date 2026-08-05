@@ -1,0 +1,24 @@
+========================================================================
+A. UNIQUE-DECODING HORIZON: Lambda_max(w) at (16,t,97)
+========================================================================
+t=4: Lambda_max(w=1..6) = [44, 4, 4, 1, 1, 1]  banked=[44, 4, 4, 1, 1, 1]  min{w : Lambda_max=1} = 4  MATCH=True
+t=6: Lambda_max(w=1..6) = [136, 5, 3, 1, 1, 1]  banked=[136, 5, 3, 1, 1, 1]  min{w : Lambda_max=1} = 4  MATCH=True
+A verdict (R148's cells reproduced; collapse level w = 4 at both t): True
+
+========================================================================
+B. BRIGHTNESS EXPIRY: bright count = C(n/2,t)*2^t, empty below n = 2t
+========================================================================
+(n,t)=(16,6): bright count 1792  formula 1792  MATCH=True  <-- R243's banked 1792
+(n,t)=(16,4): bright count 1120  formula 1120  MATCH=True
+(n,t)=(8,6): bright count 0  formula 0  MATCH=True  <-- EMPTY below n = 2t
+B verdict (expiry exact; the sector is empty below n = 2t): True
+
+========================================================================
+C. TOMOGRAPHER STAIRCASE (fig10) RE-MEASURED + THE TRIVIALITY FLAG
+========================================================================
+62 pairs at n=32: mismatches vs v - v2(j): 0; vs rho+1: 0
+fold^k(1_A) nonzero at every level for ALL 1820 weight-4 A at n=16 and the mu_8 comb at n=32: True
+   (nonnegative entries cannot cancel -- 'never dies' is generic, not comb-specific)
+C verdict (figure data confirmed; the annotation's flag measured): True
+
+ALL SECTIONS PASS: True
