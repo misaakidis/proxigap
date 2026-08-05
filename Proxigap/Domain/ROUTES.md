@@ -52045,3 +52045,108 @@ placement: the a₀ ~ cH₀ coincidence is **ratio-shaped and referent-less**, s
 awaiting-rendering-maps class with both halves of the membership rule missing, and the debated
 explanations are candidate observer-side pluralities over what the raw data actually pins — a
 bookkeeping observation, not a law, and not evidence for anyone's account.
+
+---
+
+## R274 (d is overdetermined — the joint constraint on any stage-2 calibration) — **the constraint states, it is genuinely overdetermined, and it selects nothing: THE CONSTRAINT IS OVERDETERMINED AT THREE EXPONENTS AND SELECTS NOTHING.** The corpus banks three rendered exponents that are affine in the rendered spatial dimension with different coefficients — R167c1's Coulomb force exponent `d−1` (banked 2), R163e's radiation-dilution exponent `d+1` (banked 4), and R273's matter-era pacing exponent `d/2` (banked 3/2) — so three affine functions of one unknown yield **TWO INDEPENDENT d-FREE IDENTITIES AMONG THREE BANKED RENDERED EXPONENTS**, `e_R − e_C = 2` and `e_C − 2e_P = −1`, testable *without knowing d*. They hold at every `d` from 1 to 10, so the constraint has **zero selecting power over the dimension** and is a coherence condition on the MAP, never on the model — exactly the scope R267 requires, since spatial dimensionality is not posable in-model. Inverting the three banked values returns the same `d = 3` three times, and **that pass is priced at zero under R167d's own rule**, because all three exponents inherit their dimension from one external source. What survives is a falsifier that fires *before* the dimension debt is settled: a candidate map producing these exponents from different `d`'s is caught by the identities alone. It lands where it was predicted to land — **spec constraint (11)**. (2026-08-05)
+
+*Composition only, no builder. Verification in `experiments/r274_dimension_overdetermination.py`, transcript in
+`experiments/r274_dimension_overdetermination_out.txt`. **Fences verbatim: R188's law governs and is not
+breached — nothing is ROUTED; R167d prices the agreement at nothing; R267's closure is untouched and no
+round may read this as producing the number three; the counting law; BIT-GAIN 0.0000.***
+
+### R274.0 The adjudication
+
+```text
+   ITEM a  BOTH CITATIONS DERIVE FRESH AND BOTH HOLD.  R167c1 is banked THM and says it in the
+   [EXACT]  ledger's own words: "THE 1/r^2 LAW IS THE GREEN'S FUNCTION OF 3-SPACE, SO IT IS
+            RENDERING DATA -- PART 14 -- AND NEVER SUBSTRATE ... The exponent 2 is the dimension
+            minus one".  R273's row is banked DERIV and its home anchor "THE REQUIRED MATTER-ERA
+            EXPONENT IS d/2, EXACTLY, AT d = 3" occurs in ROUTES exactly once, with R265e's
+            measured target "+1.5000 through the matter era" present as its empirical peg.  So
+            e_C = d - 1 and e_P = d/2, both RENDERED-SIDE, both stage 2
+   ITEM b  THE SWEEP FINDS A THIRD, AND IT COMES WITH THE ROUND'S NEGATIVE CONTROL IN THE SAME
+   [MEAS]   ROW.  A mechanical pass over all 750 ledger rows for scale-factor and radial exponents
+   [CORR]   returns 55 syntactic hits; the context filter cuts them to 7; reading all 7 leaves ONE
+            new condition and clears the rest.  THE NEW ONE: R163e's Friedmann budget, banked THM,
+            carries a^{-4}, a^{-3} and a^{-2}, and the radiation term is a^{-(d+1)} in general
+            dimension -- so e_R = d + 1, banked as 4.  THE CONTROL, IN THE SAME ROW: the curvature
+            term is a^{-2} AND THE LAMBDA TERM a^0 IN EVERY DIMENSION -- two rendered exponents
+            that carry no d at all and therefore CANNOT JOIN THE CONSTRAINT.  THE FOUR CLEARED
+            HITS ARE RE-CITES OF e_C, not new conditions: R167's own map row, R262's small-universe
+            debt (ii), R267c3, and R249's geometric-squares row ("4 pi r^2 ... the 2 being a
+            DIMENSION COUNT forced by d = 3") -- a sphere area is r^{d-1}, THE SAME EXPONENT.  And
+            one is a FALSE POSITIVE that the filter alone would have kept: the a^{-1} in the
+            validation-table row is alpha^{-1} = 137.03, not a scale factor.  MATTER DILUTION
+            rho_m ~ a^{-d} IS NOT A FOURTH CONDITION EITHER -- e_P IS THAT FACT HALVED, and
+            counting it would inflate the constraint on a parent-child pair
+   ITEM c  THE CONSTRAINT, STATED, AND ITS TRUE RANK.  Any stage-2 calibration produces ONE d, and
+   [NAME]   every banked d-linear rendered exponent must be its own affine function AT THAT ONE d:
+   [EXACT]  e_C = d - 1, e_R = d + 1, e_P = d/2.  THREE AFFINE FUNCTIONS, ONE UNKNOWN, SO THE
+            CONSTRAINT IS TWO INDEPENDENT CONDITIONS AND NOT THREE.  Eliminating d gives the
+            d-FREE identities e_R - e_C = 2 and e_C - 2*e_P = -1 (the third pairing, e_R - 2*e_P
+            = 1, is their sum and is NOT independent).  Verified at the banked values (2, 4, 3/2):
+            2 - (-1) - 1 all exact.  THE POINT OF THE ELIMINATION IS THAT THESE ARE CHECKABLE
+            WITHOUT KNOWING d, which is what makes the constraint usable while the dimension is
+            still unsupplied
+   ITEM d  AND THE CONSTRAINT SELECTS NOTHING, WHICH IS THE HONEST HALF AND WAS PRE-PREDICTED.
+   [MAND]   Both identities hold IDENTICALLY at d = 1..10 -- checked, True at every value.  So the
+            constraint cannot produce the number three, cannot narrow d, and CANNOT BE CITED AS
+            PROGRESS ON THE 3D DEBT.  R267's closure stands exactly as written: SPATIAL
+            DIMENSIONALITY IS NOT POSABLE IN-MODEL, and this round does not reopen it, weaken it,
+            or route around it.  THE CONSTRAINT IS ON THE MAP.  It says what a calibration must
+            not do; it says nothing about what the crystal is
+   ITEM e  THE THREE-WAY AGREEMENT AT d = 3 IS REAL AND IS WORTH ZERO, BY R167d'S OWN RULE, WHICH
+   [PRICE]  IS THE RULE FROM THE SAME ROUND AS ONE OF THE TWO CITATIONS.  Inverting each banked
+            value returns d = 3 three times.  BUT THE PROVENANCE AUDIT KILLS THE INFERENCE: e_C's
+            3 comes from the Green's function of 3-SPACE, which R167c1 NAMES; e_R's 3 comes from
+            the LambdaCDM budget, an OBSERVED decomposition; e_P's 3 comes from the OBSERVED
+            matter-era expansion history.  ALL THREE INHERIT THEIR DIMENSION FROM ONE EXTERNAL
+            SOURCE, THE OBSERVED UNIVERSE -- so this is one number entering three times, not three
+            measurements agreeing.  "CONSISTENCY PRICED AS CONSISTENCY AND NEVER AS EVIDENCE"
+            (R167d, verbatim in ROUTES).  BIT-GAIN 0.0000
+   ITEM f  WHAT IS ACTUALLY BOUGHT: A FALSIFIER THAT FIRES BEFORE THE DEBT IS SETTLED.  Each of
+   [THM]    the three exponents currently arrives from a SEPARATE round computed SEPARATELY, and
+            nothing before this round required them to share a d -- so an incoherent map is not
+            a straw man, it is the untested default.  Exhibited: (d_C, d_R, d_P) = (3,4,3) fails
+            e_R - e_C = 2 (gives 3); (3,3,2) fails e_C - 2e_P = -1 (gives 0); (3,4,2) fails both.
+            Every single-d assignment passes at ANY d; every mixed-d assignment is caught, AND
+            THE CATCH NEVER NEEDS TO KNOW d.  That is the whole content and it is small, exact
+            and reusable
+   ITEM g  THE HOME IS THE SPEC SHEET, AND R188 IS WHY.  R188's law is banked THM: "NO OBSERVED
+   [PLACE]  EXPONENT MAY BE ROUTED -- TO THE LAYER, TO A LIABILITY, OR TO ANYTHING -- UNTIL A
+            RENDERING MAP EXISTS FOR THE QUANTITY IT IS AN EXPONENT OF."  THIS ROUND ROUTES
+            NOTHING: it assigns no exponent to any part, derives no d, and moves no substrate row.
+            SPECIFYING IS NOT ROUTING -- a condition on a future map is exactly the object R188
+            leaves available when routing is forbidden, and it is the only thing that was
+            available here.  R265's sheet stands at TEN CONSTRAINTS (verified in ROUTES), so this
+            is CONSTRAINT (11): A CANDIDATE MAP MUST RETURN A SINGLE d TO EVERY d-LINEAR RENDERED
+            EXPONENT IT REPRODUCES, and the two d-free identities are the test
+   FENCE   VERBATIM.  THE CONSTRAINT IS ON THE MAP AND NOT ON THE MODEL, and no round may cite it
+   [MAND]  as bearing on the 3D debt -- R267's NOT-POSABLE closure is untouched, and the constraint
+           is satisfied in every dimension, so it produces the number three NEVER.  R188'S LAW IS
+           NOT BREACHED BECAUSE NOTHING IS ROUTED; a future round that tries to route an exponent
+           by citing this row has misread it.  R167d GOVERNS THE AGREEMENT: consistency priced as
+           consistency and never as evidence, and the d = 3 triple-return is one number entering
+           three times.  THE d-FREE EXPONENTS MAY NOT BE ENROLLED -- curvature a^{-2} and Lambda
+           a^0 carry no dimension and are the round's negative control, not constraint members.
+           MATTER DILUTION IS THE PARENT OF e_P AND NOT A FOURTH CONDITION.  R170'S VALUES REFUSAL
+           IS UNTOUCHED: no constant is derived and no exponent is priced.  Two-row on all
+           cosmology; A0 untouched.  THE COUNTING LAW: two d-free identities among rendered
+           exponents supply no constraint, bound or computation on harith.  BIT-GAIN 0.0000.
+           NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The corpus had, without noticing, banked three rendered exponents
+that are all affine in the same unknown with different coefficients — Coulomb's `d−1`, radiation's `d+1`
+and the pacing book's `d/2` — and three functions of one unknown is an overdetermined system, so
+eliminating `d` leaves **two identities among the exponents that can be checked without knowing the
+dimension at all**. That is the entire gain, and it is deliberately small: the identities hold in every
+dimension, so the constraint selects nothing and cannot be cited toward the 3D debt, while the fact that
+inverting the three banked values returns `d = 3` three times is worth exactly zero because all three
+inherited that 3 from the same observed universe — R167d's rule, applied to the round that supplied one
+of its own citations. What remains is a genuine spec-sheet item and the eleventh: **a candidate rendering
+map must return a single `d` to every `d`-linear exponent it reproduces**, and since each of the three
+exponents currently arrives from a different round computed independently, an incoherent map is not a
+straw man but the untested default — this is the test that catches it, before anyone knows what `d` is.

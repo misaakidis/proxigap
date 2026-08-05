@@ -1,0 +1,154 @@
+
+==============================================================================
+A  THE TWO CITATIONS, DERIVED FRESH (standing practice: never carried)
+==============================================================================
+  R167c1 row is present and THM                                  got=THM        want=THM    CONSISTENT=True
+  R167c1 says the exponent is the dimension minus one            got=True       want=True   CONSISTENT=True
+  R167c1 places 1/r^2 as RENDERING DATA, never substrate         got=True       want=True   CONSISTENT=True
+  R273 row is present and DERIV                                  got=DERIV      want=DERIV  CONSISTENT=True
+  R273's home anchor is in ROUTES verbatim                       got=1          want=1      CONSISTENT=True
+  R265e's measured pacing target +1.5000 is in ROUTES            got=True       want=True   CONSISTENT=True
+
+  e_C := the Coulomb FORCE exponent      = d - 1   (banked as 2, R167c1)
+  e_P := the matter-era PACING exponent  = d / 2   (banked as 3/2, R273 on R265e)
+
+==============================================================================
+B  THE SWEEP: every OTHER banked rendered exponent that carries d
+==============================================================================
+  SYNTACTIC hits (a^-N or 1/r^N anywhere in the row): 55
+  -- most are algebraic (lambda^-2, p^-2, resultant heights), not rendered
+     exponents.  Second pass: keep only rows that ALSO carry cosmological
+     or radial-law context, which is what a d-linear exponent needs.
+  CONTEXT-FILTERED candidates: 7
+    a^-2, a^-3, a^-4             CONSTANTS.SORT.FOUR.WAYS.EULER.IS.THE.ANTIPODE.RENDERED.THE.MOME
+    1/r^2                        COULOMB.IS.RENDERING.THE.VLADIMIROV.KERNEL.IS.THE.SUBSTRATE.TWIN
+    1/r^2                        THE.3D.DEBT.CLOSES.BY.CRITERION.TWO.SPATIAL.DIMENSIONALITY.IS.NO
+    1/r^2                        THE.HUBBLE.SWITCH.STAYS.ONE.SIDED.BECAUSE.A.NEGATIVE.HAS.NO.FOR.
+    1/r^2                        THE.ROUTING.LAW.AND.THE.TWENTY.TWO.PART.MAP.WITH.PART.19.CORRECT
+    1/r^2                        THE.SMALL.UNIVERSE.FRAME.THE.CRYSTALS.OWN.ATOM.IS.BUILDABLE.AND.
+    a^-1                         VALIDATION.TABLE.HAS.NO.LOAD.BEARING.ROW
+  R163e (the Friedmann budget) is present and THM                got=THM        want=THM    CONSISTENT=True
+  R163e carries the radiation term a^-4                          got=True       want=True   CONSISTENT=True
+  R163e carries the matter term a^-3                             got=True       want=True   CONSISTENT=True
+  R163e carries the curvature term a^-2                          got=True       want=True   CONSISTENT=True
+  R163e's verdict is pure de Sitter (Omega_Lambda = 1)           got=True       want=True   CONSISTENT=True
+
+  THIRD PASS -- read each candidate; four of the seven are RE-CITES of one
+  exponent and one is a false positive:
+    THE.ROUTING.LAW.AND.THE.TWENTY.TWO.PART.MAP    R167's own map row -- same 1/r^2
+    THE.SMALL.UNIVERSE.FRAME                       quotes R167c1 verbatim as debt (ii)
+    THE.3D.DEBT.CLOSES.BY.CRITERION.TWO            R267c3 quotes R167c1 as a stage-2 input
+    THE.HUBBLE.SWITCH.STAYS.ONE.SIDED              R249's geometric squares: 4 pi r^2, 'the 2 being a DIMENSION COUNT forced by d = 3'
+    VALIDATION.TABLE.HAS.NO.LOAD.BEARING.ROW       FALSE POSITIVE -- the a^-1 is alpha^-1 = 137.03..., not a scale factor
+  the four re-cites all carry the SAME exponent d-1 and all agree, so they
+  are extra INSTANCES of e_C and not a fourth independent condition.
+  (R249's sphere-area 4 pi r^2 is r^{d-1} too -- same exponent, not new.)
+
+  THE CENSUS, sorted by whether the exponent carries d at all:
+    d-LINEAR (joins the constraint):
+      e_C = d - 1     Coulomb force        banked 2    R167c1
+      e_R = d + 1     radiation dilution   banked 4    R163e
+      e_P = d / 2     matter-era pacing    banked 3/2  R273 on R265e
+    d-FREE (CANNOT join -- the round's negative control, same row as e_R):
+      curvature       a^-2, in every dimension        R163e
+      Lambda          a^0,  in every dimension        R163e
+    NOT INDEPENDENT (the parent of e_P, not a fourth condition):
+      matter dilution rho_m ~ a^-d -- e_P = d/2 IS this fact halved
+
+==============================================================================
+C  THE JOINT CONSTRAINT, AND HOW MANY INDEPENDENT CONDITIONS IT IS
+==============================================================================
+  THE CONDITION.  Let d be the rendered spatial dimension a stage-2
+  calibration produces.  Every banked d-linear rendered exponent must be
+  the value of its own affine function AT THAT ONE d:
+      e_C = 1*d + -1   banked value 2   [R167c1]
+      e_R = 1*d +  1   banked value 4   [R163e]
+      e_P = 1/2*d +  0   banked value 3/2   [R273/R265e]
+
+  THREE affine functions, ONE unknown => 2 INDEPENDENT d-FREE IDENTITIES.
+  Eliminating d pairwise (the identities are testable WITHOUT knowing d):
+  at the BANKED values (e_C, e_R, e_P) = (2, 4, 3/2):
+    e_R - e_C = 2        got=2      want=2      CONSISTENT=True
+    e_C - 2*e_P = -1     got=-1     want=-1     CONSISTENT=True
+    e_R - 2*e_P = +1     got=1      want=1      CONSISTENT=True
+  (the third is the sum of the first two -- so 2 independent, not 3)
+
+==============================================================================
+D  DOES THE CONSTRAINT SELECT d?  (the honest test of its power)
+==============================================================================
+   d   e_C   e_R   e_P    e_R-e_C  e_C-2e_P  ALL THREE IDENTITIES HOLD
+   1     0     2   1/2        2       -1      True
+   2     1     3     1        2       -1      True
+   3     2     4   3/2        2       -1      True
+   4     3     5     2        2       -1      True
+   5     4     6   5/2        2       -1      True
+   6     5     7     3        2       -1      True
+   7     6     8   7/2        2       -1      True
+   8     7     9     4        2       -1      True
+   9     8    10   9/2        2       -1      True
+  10     9    11     5        2       -1      True
+
+  identities hold at EVERY d tested: True
+  => THE CONSTRAINT HAS ZERO SELECTING POWER OVER d.  It is satisfied
+     identically in every dimension.  IT IS A COHERENCE CONDITION ON THE
+     MAP AND NOT A SELECTOR FOR THE MODEL -- which is exactly the scope
+     R267 requires (spatial dimensionality is NOT POSABLE in-model).
+
+  INVERTING each banked value for d (this is the calibration's own job):
+    e_C: d = (2 - (-1)) / (1) = 3    [R167c1]
+    e_R: d = (4 - (1)) / (1) = 3    [R163e]
+    e_P: d = (3/2 - (0)) / (1/2) = 3    [R273/R265e]
+  all three return the same d: True   value = 3
+
+==============================================================================
+E  IS THE AGREEMENT EVIDENCE?  (R167d's own pricing rule, applied)
+==============================================================================
+  R167d's rule is in ROUTES verbatim: True
+
+  PROVENANCE AUDIT -- where does each exponent get its d?
+    e_C = 2   <- the Green's function of 3-SPACE (R167c1 names 3-space itself)
+    e_R = 4   <- the LambdaCDM budget's radiation term, an OBSERVED decomposition
+    e_P = 3/2 <- the OBSERVED matter-era expansion history, via rho_m ~ a^-d
+
+  ALL THREE INHERIT d FROM THE SAME EXTERNAL SOURCE: the observed universe.
+  So the three-way agreement is NOT three independent measurements of d
+  agreeing; it is one number entering three times.  UNDER R167d THE PASS
+  IS PRICED AT ZERO.  BIT-GAIN 0.0000.
+
+==============================================================================
+F  WHAT THE CONSTRAINT DOES BUY: a falsifier that fires before d is known
+==============================================================================
+  A candidate map is not obliged to be self-consistent -- each exponent
+  currently arrives from a SEPARATE banked row, computed separately, and
+  nothing until now has required them to share a d.  The failure mode is
+  a map that produces them from DIFFERENT dimensions.  Detected without
+  ever learning d:
+
+   d_C  d_R  d_P |  e_C  e_R  e_P |  e_R-e_C  e_C-2e_P |  DETECTED
+     3    3    3 |    2    4  3/2 |       2       -1  |  -- (coherent)
+     3    4    3 |    2    5  3/2 |       3       -1  |  VIOLATION
+     3    3    2 |    2    4    1 |       2        0  |  VIOLATION
+     2    2    2 |    1    3    1 |       2       -1  |  -- (coherent)
+     4    4    4 |    3    5    2 |       2       -1  |  -- (coherent)
+     3    4    2 |    2    5    1 |       3        0  |  VIOLATION
+
+  Every mixed-d case is caught; every single-d case passes at ANY d.
+  THAT is the content, and it is a SPEC-SHEET item, not a physics result.
+
+==============================================================================
+G  THE GATE THAT GOVERNS: R188's law -- does this ROUTE an exponent?
+==============================================================================
+  R188's law is banked and THM                                   got=THM        want=THM    CONSISTENT=True
+  its wording is 'NO OBSERVED EXPONENT MAY BE ROUTED'            got=True       want=True   CONSISTENT=True
+  R265 spec sheet stands at TEN constraints                      got=True       want=True   CONSISTENT=True
+  R267 closed 3D as NOT POSABLE in-model                         got=True       want=True   CONSISTENT=True
+
+  R188 forbids ROUTING an observed exponent to the layer, to a liability
+  or to anything, until a rendering map exists for the quantity it is an
+  exponent of.  THIS ROUND ROUTES NOTHING.  It assigns no exponent to any
+  part, derives no d, and touches no substrate row: it states a condition
+  that any FUTURE map must meet.  Specifying is not routing -- and R188 is
+  precisely why the honest home is the SPEC SHEET (constraint 11) rather
+  than a physics row.
+
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.

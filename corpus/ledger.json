@@ -15859,6 +15859,41 @@
           "kind": "needs"
         }
       ]
+    },
+    "D.IS.OVERDETERMINED.SO.A.MAP.MUST.RETURN.ONE.DIMENSION.TO.EVERY.D.LINEAR.EXPONENT": {
+      "id": "D.IS.OVERDETERMINED.SO.A.MAP.MUST.RETURN.ONE.DIMENSION.TO.EVERY.D.LINEAR.EXPONENT",
+      "statement": "R274, THE JOINT DIMENSION CONSTRAINT ON ANY STAGE-2 CALIBRATION, minted from the reasoner's own underexplored list rather than a brief. (a) TWO CITATIONS DERIVED FRESH. R167c1 (THM) says verbatim \"THE 1/r^2 LAW IS THE GREEN'S FUNCTION OF 3-SPACE, SO IT IS RENDERING DATA -- PART 14 -- AND NEVER SUBSTRATE ... The exponent 2 is the dimension minus one\", so e_C = d - 1, banked as 2. R273 (DERIV) banks the matter-era pacing exponent as d/2, banked as 3/2, against R265e's measured \"+1.5000 through the matter era\". Both are RENDERED-SIDE, both stage 2. (b) THE SWEEP FINDS A THIRD AND ITS OWN NEGATIVE CONTROL. A mechanical pass over all 750 ledger rows for scale-factor and radial exponents gives 55 syntactic hits, 7 after a context filter, and reading all 7 leaves exactly ONE new condition: R163e's Friedmann budget (THM) carries a^{-4}, and radiation dilutes as a^{-(d+1)} in general dimension, so e_R = d + 1, banked as 4. THE CONTROL SITS IN THE SAME ROW: the curvature term a^{-2} and the Lambda term a^0 are the SAME IN EVERY DIMENSION, carry no d, and therefore CANNOT JOIN THE CONSTRAINT. The four cleared hits are RE-CITES of e_C -- R167's map row, R262's small-universe debt (ii), R267c3, and R249's geometric-squares row (\"4 pi r^2 ... the 2 being a DIMENSION COUNT forced by d = 3\", and a sphere area is r^{d-1}, the same exponent) -- and one is a false positive (the a^{-1} in the validation-table row is alpha^{-1} = 137.03). Matter dilution rho_m ~ a^{-d} is NOT a fourth condition: e_P IS that fact halved. (c) THE CONSTRAINT AND ITS TRUE RANK. A stage-2 calibration produces ONE d, and every banked d-linear rendered exponent must be its own affine function at that one d: e_C = d - 1, e_R = d + 1, e_P = d/2. Three affine functions of one unknown, so the constraint is TWO INDEPENDENT CONDITIONS AND NOT THREE. Eliminating d gives the d-FREE identities e_R - e_C = 2 and e_C - 2*e_P = -1; the third pairing e_R - 2*e_P = 1 is their sum and is not independent. Verified exactly at the banked values (2, 4, 3/2). THE POINT OF THE ELIMINATION IS THAT THE IDENTITIES ARE CHECKABLE WITHOUT KNOWING d. (d) AND THE CONSTRAINT SELECTS NOTHING. Both identities hold IDENTICALLY at d = 1..10, checked. It cannot produce the number three, cannot narrow d, and MAY NOT BE CITED AS PROGRESS ON THE 3D DEBT: R267's closure stands exactly as written, SPATIAL DIMENSIONALITY IS NOT POSABLE IN-MODEL. THE CONSTRAINT IS ON THE MAP, NOT ON THE MODEL. (e) THE d = 3 TRIPLE-RETURN IS PRICED AT ZERO. Inverting each banked value returns d = 3 three times, but the provenance audit kills the inference: e_C's 3 comes from the Green's function of 3-space which R167c1 itself names, e_R's from the observed LambdaCDM decomposition, e_P's from the observed matter-era expansion history. All three inherit their dimension from ONE external source, the observed universe -- one number entering three times, not three measurements agreeing. R167d's own rule governs, verbatim: \"consistency priced as consistency and NEVER as evidence\". (f) WHAT IS BOUGHT IS A FALSIFIER THAT FIRES BEFORE THE DEBT IS SETTLED. Each exponent arrives from a separate round computed separately and nothing before this required them to share a d, so an incoherent map is the untested default rather than a straw man. Exhibited: (d_C, d_R, d_P) = (3,4,3) fails e_R - e_C = 2; (3,3,2) fails e_C - 2e_P = -1; (3,4,2) fails both; every single-d assignment passes at ANY d. THE CATCH NEVER NEEDS TO KNOW d. (g) THE HOME IS THE SPEC SHEET AND R188 IS WHY. R188's law is banked THM -- \"NO OBSERVED EXPONENT MAY BE ROUTED -- TO THE LAYER, TO A LIABILITY, OR TO ANYTHING -- UNTIL A RENDERING MAP EXISTS FOR THE QUANTITY IT IS AN EXPONENT OF\" -- and this round ROUTES NOTHING: no exponent is assigned to a part, no d is derived, no substrate row moves. SPECIFYING IS NOT ROUTING. R265's sheet stands at TEN CONSTRAINTS, so this is CONSTRAINT (11): A CANDIDATE MAP MUST RETURN A SINGLE d TO EVERY d-LINEAR RENDERED EXPONENT IT REPRODUCES, with the two d-free identities as the test.",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "THE CONSTRAINT IS OVERDETERMINED AT THREE EXPONENTS AND SELECTS NOTHING",
+      "object": "the rendering map",
+      "track": "physics",
+      "cluster": "the rendering map",
+      "fence": "THE CONSTRAINT IS ON THE MAP AND NOT ON THE MODEL, and no round may cite it as bearing on the 3D debt: R267's NOT-POSABLE closure is untouched, and since the constraint is satisfied in EVERY dimension it produces the number three NEVER. R188's law is not breached because nothing is ROUTED; a round that tries to route an observed exponent by citing this row has misread it. R167d governs the agreement -- consistency priced as consistency and never as evidence -- and the d = 3 triple-return is one number entering three times. THE d-FREE EXPONENTS MAY NOT BE ENROLLED: curvature a^{-2} and Lambda a^0 carry no dimension and are the negative control, not members. Matter dilution is the PARENT of e_P and not a fourth condition. R170's values refusal untouched: no constant is derived, no exponent is priced. Two-row on all cosmology; A0 untouched. The counting law: two d-free identities among rendered exponents supply no constraint, bound or computation on harith. BIT-GAIN 0.0000. NO ROUTE MINTED.",
+      "note": "Composition only, no builder. Verification experiments/r274_dimension_overdetermination.py, transcript experiments/r274_dimension_overdetermination_out.txt (exit 0). Spec constraint (11) on the R265 sheet.",
+      "payoff": "A candidate rendering map can be falsified on internal dimensional coherence BEFORE the dimension debt is settled, using two exact d-free identities among banked rendered exponents.",
+      "edges": [
+        {
+          "to": "THE.RENDERING.MAP.SPEC.SHEET.BANKS.AT.TEN.CONSTRAINTS.WITH.TWO.RESTATED.AND.TWO.MINTED.FROM.DEMOTED.FRAGMENTS",
+          "kind": "needs"
+        },
+        {
+          "to": "COULOMB.IS.RENDERING.THE.VLADIMIROV.KERNEL.IS.THE.SUBSTRATE.TWIN.AND.BOTH.ARE.STATICS",
+          "kind": "definition"
+        },
+        {
+          "to": "THE.THIRD.PACING.BOOK.IS.DIMENSION.COUPLED.BECAUSE.THE.MATTER.ERA.EXPONENT.IS.D.OVER.TWO",
+          "kind": "definition"
+        },
+        {
+          "to": "CONSTANTS.SORT.FOUR.WAYS.EULER.IS.THE.ANTIPODE.RENDERED.THE.MOMENT.MAP.IS.A.PUN.AND.THE.CRYSTAL.IS.PURE.DE.SITTER",
+          "kind": "definition"
+        },
+        {
+          "to": "NO.OBSERVED.EXPONENT.MAY.BE.ROUTED.WITHOUT.A.RENDERING.MAP.SO.N.S.IS.ABSENT.AT.THE.PRECONDITION",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
