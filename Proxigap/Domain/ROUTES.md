@@ -49733,3 +49733,122 @@ and closes with the program's own record: the one horizon that reaches them is *
 which already delivered the finite-ledger theorems — zero bits, no route; and the tomographer's
 staircase is consumed and confirmed (62/62, strengthening R257's tie at a second cell), with its
 "never dies" annotation flagged for its lane as a measured configuration-generic triviality.
+
+---
+
+## R259 (horizon as curvature; the Hubble object and value; ΛCDM vs the crystal) — **the de Sitter triple identity does NOT transport: the crystal keeps exactly ONE of the three coinciding scales (the rate, ln 2 per tick) and refuses both geometric costumes with banked rulings — and the δ=0 leg is DEMOTED from analogue to fenced rhyme, because the two "one-scale" statements degenerate DIFFERENT scale pairs across a sign boundary (boundary-vs-bulk on a maximally-hyperbolic tree vs horizon-vs-curvature in a positively-curved spacetime).** The Hubble parameter splits exactly as briefed — OBJECT banked (ln 2 per fold, dimensionless-per-tick, exact and constant), VALUE unposable (R240's 142× re-displayed under its own fence; the calibration returns its input) — **with one catch: "the model has NOTHING to say about the Hubble tension" overstates against R165's banked row, which refuses the H₀ VALUE as a units convention but STAKES a falsification symmetry (a new-dynamics resolution kills the reading — a registered future switch in the misfit registry).** The ΛCDM table assembles at banked grades with the 142× as the expansion-history divergence's measured face and the closing asymmetry row as the most honest sentence (2026-08-05)
+
+*Adjudicates `notes/hubble_lcdm_comparison.md` ("For R259" is the spec). Verification in
+`experiments/r259_hubble_lcdm.py`, transcript `..._out.txt`; R139's boundary/volume ratios reproduced
+(0.750, 0.600, 0.545, 0.522 → 1/2); δ = 0 verified EXHAUSTIVELY on the crystal's own fold-tower graph
+at v = 4, 5 (max four-point hyperbolicity defect 0.0 over all triples); R240's four figures reproduced
+(9.6824/1955.8/141.7/1.425). Consult-backwards on R160 (three-curvatures ruling), R139/R93, R153/R163e,
+R255, R240 (its fence carried), R162, R238, R230, R165 (the Hubble corollary's EXACT verdict — the
+round's one catch), the misfit registry row, R154/R254, R148/R239, R248, R250. **One catch against the
+brief. Two-row throughout; [OK] marks all ΛCDM/de Sitter-side physics; rendering map DECLINED for every
+physical number. BIT-GAIN 0.***
+
+### R259.0 The adjudication
+
+```text
+   ITEM a   SECTION 1's COLLAPSE CANDIDATE BANKS IN REDUCED FORM -- THE SORT AGAIN.  The de Sitter
+   [NAME]   triple identity [OK: H, horizon radius c/H, curvature radius coincide] meets the crystal
+   [CORR]   as follows.  KEPT: THE RATE -- ln 2 per tick (R153), exact, constant at every epoch
+   [MAND]   (R163e/R255's pure de Sitter).  REFUSED, WITH BANKED RULINGS: metric curvature (R160's
+            first ruling -- UNDEFINED; "space never warps -- contraction, not curvature") and the
+            horizon-as-sphere (R148/R239 -- the horizon is a boundary IN TIME, one per fold step,
+            not a surface at radius c/H).  THE delta = 0 LEG, DEMOTED FROM ANALOGUE TO FENCED
+            RHYME: the brief proposes "everything is at the horizon scale" = the tree's
+            boundary-approximately-bulk degeneracy (R139: ratio -> 1/2, RE-VERIFIED here, with
+            delta = 0 now verified EXHAUSTIVELY on OUR OWN tower graph at v = 4, 5 rather than on
+            generic random trees).  BUT THE TWO ONE-SCALE STATEMENTS DEGENERATE DIFFERENT SCALE
+            PAIRS: de Sitter collapses horizon-radius-vs-curvature-radius; the tree collapses
+            boundary-vs-bulk of metric balls.  AND THE SIGN CROSSES [OK]: de Sitter is the
+            POSITIVE-curvature constant spacetime, while Gromov delta = 0 is the extreme of
+            HYPERBOLICITY -- the negative-curvature end.  DIFFERENT PAIRS, OPPOSITE SIGNS, one
+            shared word ("one scale") -- a rhyme with both disanalogies load-bearing, per the
+            R256 stitch discipline.  SO THE TRIPLE IDENTITY COLLAPSES TO: ONE KEPT OBJECT (the
+            rate) + TWO REFUSALS (banked) + ONE FENCED RHYME (delta = 0), and no curvature radius
+            exists in-model for the horizon to be the curve OF
+   ITEM b   SECTION 2's SPLIT BANKS AS BRIEFED -- THE H-OBJECT EXACT, THE H-VALUE UNPOSABLE.  THE
+   [CONF]   OBJECT: H = ln 2 per fold -- the per-tick log-expansion increment of a(k) = 2^k
+   [MAND]   (verified trivially, constant over 30 ticks), DIMENSIONLESS-PER-TICK, a rate against
+            the model's ONE clock (R240's one-clock-many-meters).  THE VALUE: UNPOSABLE -- a
+            km/s/Mpc value needs the step duration, and R240 established the naive calibration
+            fails its own cross-check by ~142x (four figures RE-DISPLAYED here at R240's exact
+            values, UNDER R240's FENCE: the arithmetic shows the mapping's death and may not be
+            quoted as a model output), while the external shortcut is R228's calibration
+            returning its input.  SO: AN EXACT H-OBJECT, NO H-VALUE; 67-73 km/s/Mpc [OK] belongs
+            to the missing-and-declined rendering map
+   ITEM b2  THE CATCH -- "NOTHING TO SAY ABOUT THE HUBBLE TENSION" OVERSTATES AGAINST THE BANKED
+   [CORR]   ROW.  R165's Hubble corollary banks TWO things, not zero: the H_0 VALUE is "refused as
+   [MAND]   a units convention", AND a FALSIFICATION SYMMETRY is staked -- "a resolution requiring
+            new dynamics kills the reading exactly as evolving w does" -- carried as a FUTURE
+            SWITCH in the banked misfit registry ("evolving-w; a new-dynamics resolution of the
+            Hubble tension; ...").  SO THE HONEST SENTENCE: the model has NO VALUE and NO
+            MECHANISM for the tension [OK: 67 vs 73], but it is NOT agnostic about the
+            RESOLUTION TYPE -- a systematics-or-known-physics resolution leaves the reading
+            standing, a new-dynamics resolution kills it.  One banked stake, not nothing
+   ITEM c   SECTION 3's TABLE, ASSEMBLED AT BANKED GRADES -- A CONSOLIDATION OF RE-CITES, THE
+   [SUM]    MISMATCHES THE CONTENT.  (1) EXPANSION HISTORY -- THE SHARPEST ROW, MEASURED: LCDM's
+   [MAND]   H(z) evolves through eras [OK]; the crystal's rate is CONSTANT WITH ZERO DRIFT at
+            every epoch (R163e/R153/R255).  R240's 142x IS THIS DIVERGENCE'S QUANTITATIVE FACE --
+            R240's own cause-assignment says so verbatim ("the pure-de-Sitter SHAPE meeting a
+            non-de-Sitter expansion history") -- with R240's fence carried: the number is the
+            naive mapping's death, not a model output.  (2) COMPONENTS: fitted Lambda+CDM+baryon
+            densities [OK] vs dust w = 0 plus the vacuum term w = -1 as the ONLY components
+            (R238), dark dominance MONOTONE reaching 1 at the terminus (R162); shape-level
+            agreement on dark domination, NO densities (R230's triage: w = -1 shape-consistent
+            and EARNING NOTHING; every number refused).  (3) FLATNESS: Omega ~ 1 measured/fitted
+            [OK] vs NO DYNAMICAL Omega (R255's corrected grade: the contact is "a FIT or a
+            TAUTOLOGY, NEVER EVIDENCE" -- R54 via R162; no entry may upgrade it).  (4) INITIAL
+            CONDITIONS: inflation's near-scale-invariant spectrum [OK] vs the three motivations
+            DISSOLVED (R255: two not-posable, one posable-and-empty) + NO in-model
+            fluctuation-spectrum object (R255's referent-level refusal -- the n_s comparison
+            cannot even be POSED).  (5) AGE: 13.8 Gyr from the integral [OK] vs UNPOSABLE
+            (R248's sealed odometer, read by inversion externally only; R240's mapping (ii)
+            unposable).  (6) EVOLUTION VS STEADY STATE: both anti-steady-state -- LCDM by
+            observation [OK: Ryle onward], the crystal by a ONE-LINE THEOREM over two monotone
+            books (R254).  (7) OBSERVABLES -- THE CLOSING ASYMMETRY ROW, THE TABLE'S MOST HONEST
+            SENTENCE: LCDM is a FITTED QUANTITATIVE model (CMB peaks, BAO, growth [OK]) with
+            free parameters and numerical outputs; THE CRYSTAL IS A STRUCTURAL MODEL WITH
+            SHAPE-GRADE CONTACTS ONLY -- three falsifiable shapes (R154 + R254), one registered
+            signature class awaiting rendering maps (R165), four future switches (the misfit
+            registry) -- AND NO RENDERING MAP.  THE TWO MODELS ARE NOT THE SAME KIND OF OBJECT,
+            AND THE TABLE COMPARES A CALIBRATED INSTRUMENT TO A SKELETON: where LCDM fits
+            numbers, the crystal states shapes it could die by, and neither capacity substitutes
+            for the other.  R214: RESTATEMENT -- no single row holds the table; SCOPE -- every
+            crystal entry carries its banked grade, and the table CLAIMS nothing beyond them
+   FENCE   VERBATIM.  THE TRIPLE IDENTITY DOES NOT TRANSPORT: one kept object (the rate), two
+   [MAND]  banked refusals, one fenced rhyme -- the delta = 0 leg may not be cited as a curvature
+           analogue (different scale pairs, opposite signs) and "horizon as the curve of space"
+           has NO in-model referent.  THE H-VALUE IS UNPOSABLE and the 142x arithmetic is
+           displayed under R240's fence ONLY -- never a model output.  THE HUBBLE-TENSION
+           SENTENCE IS THE CORRECTED ONE: no value, no mechanism, ONE banked stake (the
+           new-dynamics future switch, R165 + the misfit registry).  EVERY TABLE ENTRY CARRIES
+           ITS BANKED GRADE: the flatness row stays fit-or-tautology-never-evidence; the
+           components row earns nothing (R230); no density, age, or spectrum number is banked.
+           THE CLOSING ASYMMETRY IS PART OF THE TABLE and may not be dropped in any re-citation.
+           Dictionary layer; two-row on every physical contact; [OK] on all LCDM/de Sitter
+           physics; A0 untouched.  THE COUNTING LAW: a reduced collapse, a split, a catch and a
+           table of re-cites supply no constraint, bound or computation on harith -- every
+           phrasing is a LENS on family B (gate counts derived, never carried).  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The de Sitter triple identity does not transport: the crystal
+keeps exactly one of the three coinciding scales — the rate, ln 2 per tick, exact and constant — refuses
+both geometric costumes on banked rulings (no metric curvature; the horizon is a boundary in time), and
+the δ = 0 leg is demoted from analogue to fenced rhyme because the two "one-scale" degeneracies collapse
+**different scale pairs across a sign boundary** (boundary-vs-bulk on the maximally-hyperbolic tree —
+δ = 0 now verified exhaustively on the crystal's own tower — vs horizon-vs-curvature in positively-curved
+de Sitter). The Hubble parameter splits cleanly — an exact banked **object** (dimensionless-per-tick
+ln 2 against the model's one clock) and an unposable **value** (R240's 142× re-displayed under its own
+fence; the external calibration returns its input) — with the round's one catch: the model is **not**
+mute on the Hubble tension, since R165 banked a falsification stake (a new-dynamics resolution kills the
+reading, a registered future switch), which "nothing to say" would have flattened. The ΛCDM table
+assembles as a consolidation of re-cites at banked grades, its sharpest row the measured
+expansion-history divergence (constant rate vs evolving H(z), with 142× as that divergence's quantitative
+face) and its most honest row the closing asymmetry: **a fitted quantitative instrument compared to a
+structural skeleton with shape-grade contacts and no rendering map — not the same kind of object, and
+the table claims nothing beyond its cited grades.**

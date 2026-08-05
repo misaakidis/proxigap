@@ -1,0 +1,22 @@
+========================================================================
+A. THE delta = 0 LEG
+========================================================================
+3-regular tree boundary/volume: ['0.750', '0.600', '0.545', '0.522'] banked [0.75, 0.6, 0.545, 0.522]  -> 1/2  MATCH=True
+fold tower v=4 (31 vertices): max 4-point hyperbolicity defect = 0.0 (delta = 0: True)
+fold tower v=5 (63 vertices): max 4-point hyperbolicity defect = 0.0 (delta = 0: True)
+A verdict (banked ratios reproduced; delta = 0 on OUR tower, exhaustive): True
+
+========================================================================
+B. THE 142x, AT R240's FIGURES (displayed as the mapping's death only)
+========================================================================
+1/H0 = 13.969 Gyr (banked 13.969); tau = ln2/H0 = 9.6825 Gyr (banked 9.6824)
+202 doublings x tau = 1955.9 Gyr (banked 1955.8) vs 13.8 -> ratio 141.7 (banked 141.7)
+doublings from H0 over measured age = 1.425 (banked 1.425) vs 202 from the history
+B verdict (R240's four figures reproduced; NOT a model output): True
+
+========================================================================
+C. THE H-OBJECT
+========================================================================
+a(k) = 2^k: Delta ln a per tick = ln 2 = 0.693147, constant over 30 ticks: True (dimensionless-per-tick; no step duration exists in-model)
+
+ALL SECTIONS PASS: True
