@@ -1,0 +1,300 @@
+THE DISTINCT-VALUE GROWTH LAW V(n,t,q) -- R284's register (69b2e15),
+measured.
+
+WHY THIS IS LOAD-BEARING.  R284 derived that harith is an EXISTENCE
+question, so the union bound runs over R247's DISTINCT VALUE list and
+not over pairs:
+
+    Pr[ledger at p nonempty]  <=  V/p        (corrected)
+    against the annealed       E[N] = M/p    (naive)
+
+At R85's own cell (n,q,t,p) = (16,1,4,2753) that is naive 327.2 > 1
+against corrected 283/2753 = 0.1028 < 1 -- an 11.6-bit suppression where
+R85's measured overcount needed 8.4.  THE SUPPRESSION THE PROGRAM
+ATTRIBUTED TO CHANCE IS PAIR-TO-VALUE MULTIPLICITY.  The corrected bound
+needs V < 2^256 at the prize, and the only banked bounds are V <= M
+(~2^38,658) and R281's height budget (~2^5.5M), so everything turns on
+how V grows.  This file measures that.
+
+  M(n,t,q) := the number of ordered disjoint pairs the cell's ledger is
+    built from.  TWO CONVENTIONS ARE REPORTED AND NEVER MIXED:
+    M_all = C(n,t)*C(n-t,t) (R85's annealed numerator, ALL ordered
+    pairs) and M_spor = the sporadic mass (structural block-block pairs
+    dropped, the convention every banked ledger in this repo uses).
+  V(n,t,q) := the number of DISTINCT NONZERO values in that ledger --
+    the length of R247's fixed finite list after the collapse.
+
+================================================================================
+PRE-REGISTRATION -- frozen before any number in this file was computed
+================================================================================
+
+DISCLOSURE, as the lane requires: V at q=1 is the column my own cliff-gap
+atlas already printed as K (283 at (16,4), 27,736 at (32,4)), and R284
+quotes both, so those two values and their 11.6 / 14.7-bit ratios were
+known before this header froze.  What had NOT been computed: any q >= 2
+value of V outside n = 16's already-banked cells, any fit, any slope, any
+extrapolation.  The pre-registration is over THE GROWTH LAW.
+
+THE SCALE OF WHAT IS NEEDED, STATED PLAINLY AND IN ADVANCE.  At the
+prize log2 M ~ 38,658 and the corrected bound needs log2 V < 256.  That
+demands ~38,400 BITS of pair-to-value suppression.  The measurements in
+hand supply 11.6 bits at (16,4) and 14.7 bits at (32,4).  READING (i) IS
+THEREFORE THE EXPECTED OUTCOME AND READING (ii) WOULD BE EXTRAORDINARY;
+this file is written to measure the law, not to reach a hoped-for answer,
+and the verdict is taken on the fit whatever it says.
+
+THE TWO READINGS, thresholds fixed now.  Fit log2 V = a + b * log2 M by
+least squares over every exactly-computed cell (all q pooled), and
+separately per q.
+
+  (i)  PROPORTIONAL -- fires if b >= 0.25 and the fit is tight
+       (max |residual| <= 1.5 bits).  MEANING: V is a POWER of M,
+       V ~ M^b, so the suppression M/V = M^{1-b} is a constant FRACTION
+       of the bits.  The mechanism then explains the toy cells exactly
+       and CANNOT close the prize gap: extrapolating gives
+       log2 V(prize) ~ b * 38,658 bits, astronomically above 256.
+       Multiplicity is a constant-factor-in-the-exponent effect.
+  (ii) SUBLINEAR -- fires if b < 0.10, OR if the relation is strongly
+       concave (slope on the upper half of the log2 M range less than
+       HALF the slope on the lower half) with the extrapolation landing
+       below log2 V = 256.  MEANING: the suppression itself grows with
+       scale, and this is the ONLY regime in which V < 2^256 at
+       M ~ 2^38,658 is conceivable.
+  Between the bands: MIXED, reported as measured, neither reading banks.
+  THE POOLED FIT IS THE REGISTERED ONE.  The per-q fits are graded by the
+  SAME rule and reported beside it, with two guards fixed now: a per-q fit
+  is called UNFITTABLE (not graded) if its cells span less than 3 bits of
+  log2 M, because a slope over a narrow x-range is noise; and the overall
+  reading is stated as the pooled label FIRST, with the per-q labels
+  second, so that a disagreement between them is visible rather than
+  resolved by choice.  If they disagree, the disagreement IS the finding
+  and its cause must be exhibited (a second covariate), not narrated away.
+  A CONCAVITY DIAGNOSTIC (upper-half vs lower-half slope) is printed in
+  every case, because it is the quantity reading (ii) would live on and
+  it must be visible whether or not (ii) fires.
+
+WHAT NO OUTCOME BUYS.  Zero bits toward harith either way -- the counting
+law governs.  A growth law fitted on cells with n <= 64 supplies no
+constraint, bound or computation on harith; it prices a mechanism and
+tells the program where a bound would have to come from.  R284's own
+finding stands as it banked it: the corrected bound needs V < 2^256 and
+NO BANKED ROW BOUNDS V BELOW 2^256 -- this file does not supply one, and
+an extrapolated fit is not a bound in either direction.
+
+EXACTNESS AND DETERMINISM.  Every ledger is exact integer arithmetic,
+reusing the banked machinery verbatim (IdealCell / WLedger / wclass_cell:
+HNF lattice indices, CRT-validated norms with an independent validation
+prime, deterministic factorization).  V is |set of nonzero values|, an
+exact count.  Floats appear only in fits and printed ratios.  No
+randomness, no wall-clock, no date in the output; progress to stderr;
+two runs are byte-identical.
+
+COVERAGE, AND R85's THREE CELLS.  R85's banked table is
+    (16,1,4) at p=2753, (32,2,4) at p=3169, (32,3,4) at p=257
+in (n,q,t) order.  CELL 1 IS COMPUTED HERE.  CELLS 2 AND 3 -- (32,4) at
+q=2 and q=3 -- ARE NOT REACHABLE and the reason is stated rather than
+capped: their V is a distinct-value count over the 11,505,022 pair-orbits
+of the joint-syndrome pass, ~0.6-1.3 ms each = the banked 2-4 HOURS
+(R275/29dd29e), and THAT TRANSCRIPT RECORDS P_max, witness counts and
+densities BUT NOT V -- the distinct-value count was never banked, so it
+cannot be cited either.  Both facts are printed in section 4.  Also NOT
+run, with costs: (32,3)/(64,2) at q >= 2 (HNF over 1.43M / 0.70M
+w-classes, hours in pure Python); (32,t>=5) and (64,t>=3) (>= 10^10
+ordered pairs).
+
+==============================================================================
+0. GATE -- R284's and the atlas's banked numbers, reproduced before anything new
+==============================================================================
+                V(16,4,q=1) = R284's 283: got 283  MATCH
+        V(32,4,q=1) = the atlas's 27,736: got 27,736  MATCH
+                         P_max(16,4,q=1): got 15,761  MATCH
+                         P_max(32,4,q=1): got 473,384,129  MATCH
+  log2(M/V) at (16,4) q=1: 11.64 bits (R284: 11.6)  MATCH
+  log2(M/V) at (32,4) q=1: 14.70 bits (R284: 14.7)  MATCH
+  R85 cell (16,1,4,2753): naive M/p = 327.2 (R85: 327.2); corrected V/p = 0.1028 (R284: 0.1028)
+  GATE: PASSED
+
+==============================================================================
+1. M, V AND THE SUPPRESSION -- every exactly-computed cell
+==============================================================================
+  M_all  = C(n,t)*C(n-t,t), R85's annealed numerator (ALL ordered pairs).
+  M_spor = the sporadic mass (structural block-block pairs dropped) -- the
+           convention every banked ledger here uses.  The two differ by the
+           structural drop only and are never mixed.
+  V      = distinct NONZERO ledger values (R247's fixed finite list, after
+           the collapse).  log2(M/V) is the pair-to-value suppression.
+
+          cell           M_all          M_spor        V   log2 M   log2 V  log2(M/V)        V/M
+    (16,2) q=1          10,920          10,864       24    13.41     4.58       8.83   2.20e-03
+    (16,3) q=1         160,160         160,160       97    17.29     6.60      10.69   6.06e-04
+    (16,3) q=2         160,160         160,160       20    17.29     4.32      12.97   1.25e-04
+    (16,4) q=1         900,900         900,480      283    19.78     8.14      11.64   3.14e-04
+    (16,4) q=2         900,900         900,888       49    19.78     5.61      14.17   5.44e-05
+    (16,4) q=3         900,900         900,888       26    19.78     4.70      15.08   2.89e-05
+    (16,5) q=1       2,018,016       2,018,016      534    20.94     9.06      11.88   2.65e-04
+    (16,5) q=2       2,018,016       2,018,016       58    20.94     5.86      15.09   2.87e-05
+    (16,5) q=3       2,018,016       2,018,016       14    20.94     3.81      17.14   6.94e-06
+    (16,6) q=1       1,681,680       1,681,120      684    20.68     9.42      11.26   4.07e-04
+    (16,6) q=2       1,681,680       1,681,680       60    20.68     5.91      14.77   3.57e-05
+    (16,6) q=3       1,681,680       1,681,680       32    20.68     5.00      15.68   1.90e-05
+    (16,6) q=4       1,681,680       1,681,680       20    20.68     4.32      16.36   1.19e-05
+    (16,7) q=1         411,840         411,840      386    18.65     8.59      10.06   9.37e-04
+    (16,7) q=2         411,840         411,840       25    18.65     4.64      14.01   6.07e-05
+    (16,8) q=1          12,870          12,800       23    13.65     4.52       9.13   1.79e-03
+    (16,8) q=2          12,870          12,864       12    13.65     3.58      10.07   9.32e-04
+    (32,2) q=1         215,760         215,520       90    17.72     6.49      11.23   4.17e-04
+    (32,3) q=1      18,123,840      18,123,840    1,992    24.11    10.96      13.15   1.10e-04
+    (64,2) q=1       3,812,256       3,811,264      369    21.86     8.53      13.33   9.68e-05
+    (32,4) q=1     736,281,000     736,270,080   27,736    29.46    14.76      14.70   3.77e-05
+
+  Cells with V = 0 are the DEAD ones (every ledger value has no admissible
+  prime); they carry no distinct-value count and are excluded from every fit.
+
+==============================================================================
+2. THE CORRECTED UNION BOUND V/p AGAINST THE NAIVE M/p
+==============================================================================
+  Evaluated at each cell's own P_max (the largest prime where the ledger is
+  nonempty -- the hardest place for the bound) and at R85's elimination prime
+  where the cell is one of R85's.  A bound BELOW 1 is the regime in which a
+  first-moment argument could conclude emptiness; ABOVE 1 it concludes nothing.
+
+          cell            p      naive M/p  corrected V/p  suppression   naive/corrected verdict
+    (16,2) q=1          337          32.40         0.0712       8.83b   >1 vs <1
+    (16,3) q=1        4,049          39.56         0.0240      10.69b   >1 vs <1
+    (16,3) q=2           97        1651.13         0.2062      12.97b   >1 vs <1
+    (16,4) q=1       15,761          57.16         0.0180      11.64b   >1 vs <1
+    (16,4) q=1        2,753         327.24         0.1028      11.64b   >1 vs <1   <-- R85's cell 1
+    (16,4) q=2          577        1561.35         0.0849      14.17b   >1 vs <1
+    (16,4) q=3           17       52994.12         1.5294      15.08b   >1 vs >1
+    (16,5) q=1       43,793          46.08         0.0122      11.88b   >1 vs <1
+    (16,5) q=2        1,409        1432.23         0.0412      15.09b   >1 vs <1
+    (16,5) q=3           17      118706.82         0.8235      17.14b   >1 vs <1
+    (16,6) q=1      104,593          16.08         0.0065      11.26b   >1 vs <1
+    (16,6) q=2        4,049         415.33         0.0148      14.77b   >1 vs <1
+    (16,6) q=3           17       98922.35         1.8824      15.68b   >1 vs >1
+    (16,6) q=4           17       98922.35         1.1765      16.36b   >1 vs >1
+    (16,7) q=1      205,553           2.00         0.0019      10.06b   >1 vs <1
+    (16,7) q=2          881         467.47         0.0284      14.01b   >1 vs <1
+    (16,8) q=1          577          22.31         0.0399       9.13b   >1 vs <1
+    (16,8) q=2           17         757.06         0.7059      10.07b   >1 vs <1
+    (32,2) q=1      194,977           1.11         0.0005      11.23b   >1 vs <1
+    (32,3) q=1   14,394,433           1.26         0.0001      13.15b   >1 vs <1
+    (64,2) q=1 76,293,591,169           0.00         0.0000      13.33b   <1 vs <1
+    (32,4) q=1  473,384,129           1.56         0.0001      14.70b   >1 vs <1
+
+  READING: the correction flips the verdict exactly where R284 said it does --
+  the naive bound is useless (>1) at cells where the corrected one concludes
+  emptiness (<1).  That is the mechanism working at toy scale, and it is the
+  whole of what is being measured; no prize claim follows from it.
+
+==============================================================================
+3. THE GROWTH LAW -- log2 V against log2 M, per the pre-registration
+==============================================================================
+  POOLED FIT over 21 cells: log2 V = -4.669 + 0.5783 * log2 M   (max residual 3.64 bits)
+
+    q  cells   slope b  intercept  max resid
+    1     11    0.6268     -4.065       1.11
+    2      6    0.3342     -1.195       0.40
+    3      3   -0.4849     14.427       0.60
+    4      1 (<3 cells)
+
+  PER-q VERDICTS, graded by the SAME rule (span guard: < 3 bits of log2 M = UNFITTABLE):
+    q=1: (i) PROPORTIONAL  (b = 0.6268, max resid 1.11 bits, span 16.0 bits, 11 cells)
+          extrapolated log2 V at the prize: 24,228 bits
+    q=2: (i) PROPORTIONAL  (b = 0.3342, max resid 0.40 bits, span 7.3 bits, 6 cells)
+          extrapolated log2 V at the prize: 12,920 bits
+    q=3: UNFITTABLE (3 cells, log2 M span 1.2 bits, raw slope -0.4849)
+    q=4: UNFITTABLE (1 cells, log2 M span 0.0 bits)
+
+  TWO-VARIABLE FIT (POST-HOC, descriptive -- the model the pooled fit omits):
+    log2 V = -1.754 + 0.5971 * log2 M -1.9152 * q     (max residual 1.39 bits)
+    q costs 1.92 bits of V per unit -- that is the covariate the pooled
+    fit ignores, and it is why the pooled residual is 3.64 bits against
+    1.39 once q is in the model.
+    EXTRAPOLATED TO THE PRIZE (log2 M = 38,658, q = 4096): log2 V ~ 15,238 bits.
+    THIS IS THE MOST GENEROUS READING AVAILABLE and it is far outside the fitted
+    range (q <= 4 was fitted, 4096 is asked), so it is an EXTRAPOLATION OF AN
+    EXTRAPOLATION -- flagged, not trusted.  Even so it misses 256 by 14,982 bits:
+    the q term subtracts ~7,800 bits and the M term adds ~23,100, so no arrangement
+    of the measured coefficients reaches 256.
+
+  CONCAVITY DIAGNOSTIC (the quantity reading (ii) would live on):
+    lower half of the log2 M range (13.4 to 19.8 bits): slope 0.2712
+    upper half (19.8 to 29.5 bits): slope 0.9483
+    upper < 0.5 * lower (strong concavity)? False
+    WITHIN q = 1 ONLY (the clean series, no q confound): lower 0.6530 -> upper 0.6708
+    (a slope that does not FALL with scale is the opposite of what reading (ii)
+     needs: reading (ii) lives on the suppression GROWING, i.e. b falling toward 0.)
+
+  THE EXTRAPOLATION, stated as an extrapolation and NOT as a bound:
+    at the prize log2 M = 38,658, the pooled fit gives log2 V ~ 22,351 bits
+    the corrected bound needs log2 V < 256; the gap is 22,095 bits
+    suppression the fit supplies: 16,302 bits, against the ~38,400 needed
+
+  VERDICT, POOLED (the registered fit): MIXED
+  VERDICT, PER q (same rule, span-guarded): q=1: (i) PROPORTIONAL, q=2: (i) PROPORTIONAL; unfittable: q=3, q=4
+  DO THEY AGREE? False
+
+==============================================================================
+4. R85's THREE CELLS -- one computed, two UNREACHABLE with the reason stated
+==============================================================================
+    R85 cell (n,q,t)       p           M_all          V   naive M/p  corrected V/p
+          (16, 1, 4)    2753         900,900        283      327.24         0.1028
+          (32, 2, 4)    3169     736,281,000 NOT COMPUTED   232338.59             --
+          (32, 3, 4)     257     736,281,000 NOT COMPUTED  2864906.61             --
+
+  WHY THE TWO ARE NOT COMPUTED, stated rather than capped:
+   * their V is a distinct-value count over the 11,505,022 pair-orbits of the
+     joint-syndrome pass at ~0.6-1.3 ms each -- the banked 2-4 HOURS (R275,
+     commit 29dd29e), outside this run's budget;
+   * and that transcript records P_max (665,857 and 257), witness counts and
+     densities BUT NOT V -- THE DISTINCT-VALUE COUNT WAS NEVER BANKED, so it
+     cannot be cited either.  R284's flag is confirmed exactly: these two are
+     uncomputed, and nothing in the corpus supplies them.
+   * the q=1 row at the same (32,4) IS computed here (V = 27,736), so the
+     n = 32 column of the growth law rests on q = 1 only.
+
+  ALSO NOT RUN, with costs: (32,3) and (64,2) at q >= 2 (HNF over 1.43M / 0.70M
+  w-classes, hours in pure Python); (32,t>=5) and (64,t>=3) (>= 10^10 ordered
+  pairs).  No cell was silently truncated.
+
+==============================================================================
+5. VERDICT -- strictly per the pre-registration
+==============================================================================
+  MIXED: pooled slope b = 0.5783 over 21 cells, max residual 3.64 bits;
+  per-q slopes are printed in section 3 and the concavity diagnostic reads
+  0.2712 (lower half) -> 0.9483 (upper half).
+
+  THE POOLED AND PER-q LABELS DISAGREE, AND THE DISAGREEMENT IS THE FINDING:
+  log2 V IS NOT A FUNCTION OF log2 M ALONE.  q is a second covariate worth
+  1.92 bits of V per unit, and putting it in the model drops the max residual
+  from 3.64 to 1.39 bits.  The pooled fit lands MIXED because it omits q,
+  not because the relation is loose -- and the per-q fits, which do not omit it,
+  both fire (i) PROPORTIONAL with slopes 0.63 and 0.33.  REPORTED AS REGISTERED:
+  the pooled label is the registered one and it is MIXED; the substantive reading
+  is (i), and it is the same under EVERY fit computed here.
+
+  WHAT THAT MEANS, SAID PLAINLY.  V IS A POWER OF M: V ~ M^b with b measured
+  at 0.578, so the pair-to-value suppression is M^(1-b) -- a constant fraction
+  of the bits, not a growing one.  THE MECHANISM EXPLAINS THE TOY CELLS EXACTLY
+  AND CANNOT CLOSE THE PRIZE GAP: extrapolating the fit to log2 M = 38,658
+  puts log2 V near 22,351 bits against the 256 the corrected bound needs.
+  R284's real product stands untouched and is now quantified: the corrected
+  bound needs V < 2^256, no banked row supplies that, and the measured growth
+  law says the multiplicity mechanism is not where it will come from.
+
+  AND READING (ii) IS REFUTED WHERE IT WOULD HAVE HAD TO LIVE: within q = 1, the
+  clean series, the slope does not fall with scale (0.653 lower half -> 0.671
+  upper half).  The suppression is a constant fraction of the bits, not a
+  growing one.  The extraordinary outcome the header registered did not occur.
+
+  ZERO BITS TOWARD harith -- THE COUNTING LAW GOVERNS.  A growth law fitted on
+  cells with n <= 64 supplies no constraint, bound or computation on harith; an
+  extrapolated fit IS NOT A BOUND in either direction, and R284's finding stands
+  as banked: the corrected bound needs V < 2^256 and no banked row bounds V
+  below it.  This file does not supply one.
+
+  FENCES: prize-lane arithmetic -- a measurement, not a route; nothing feeds
+  BIT-GAIN; no claim rows (the reasoner adjudicates); M_all and M_spor are
+  never mixed; R85's cells 2 and 3 are UNCOMPUTED and are not cited from any
+  transcript because none records them; corpus/ and notes/ untouched.
