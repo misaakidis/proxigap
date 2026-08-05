@@ -1,0 +1,117 @@
+
+==============================================================================
+A.  THE FIELD INVENTORY, DERIVED FRESH (not carried)
+==============================================================================
+   analysis-quarantine exit code: 0  (0 = clean)
+   analysis quarantine clean: ℂ confined to Domain/{Crystal.lean, Moment.lean, NormBound.lean, PAdicChar.lean, Uncertainty.lean, Weyl.lean} and univ/{Completeness.lean, Hamiltonian.lean, Vacuum.lean}; every NormBound interface statement is ℂ-free
+
+   BANKED, VERBATIM (the prize lane's own statement of the deficiency):
+     R44/R60.5 -- "the axiom set contains no archimedean datum, so the
+     hole cannot be closed by adding more finite structure and any
+     honest extension must add a norm, a height, or a size"
+     sharpened by the symplectic-frame row to "neither the axioms nor
+     the symplectic frame built on them contains an archimedean datum".
+   R91 (THM): "THE FINITE PLACE HAS NEITHER ORDER NOR ANGLE".
+   R233d: "the crystal's embedding is ARITHMETIC (F_p), not spatial".
+   R237/R91: "spatial distances" exist ONLY after archimedean rendering.
+   => the substrate's fields are F_p and the rational skeleton; R and C
+      are PROOF MACHINERY over the object (a machine-checked allowlist),
+      never structure IN it.  Post-R266: unchanged.
+
+==============================================================================
+B.  PREMISE (1) IS FALSE -- IN-MODEL DIMENSION COUNTS OVER F_p EXIST
+==============================================================================
+   object                                        dimension over F_p   continuous factor?
+   the domain function space F_p^(Z/n)                           16                 NONE
+   ker(fold_gamma), gamma = 0                                     8                 NONE
+   ker(fold_gamma), gamma = 1                                     8                 NONE
+   ker(fold_gamma), gamma = 41                                    8                 NONE
+   the image space F_p^(Z/(n/2))                                  8                 NONE
+   => R253's banked form line 'dimension n/2 for every gamma', which
+      R266 re-verified at all 97 gamma YESTERDAY, IS ITSELF AN IN-MODEL
+      DIMENSION COUNT WITH NO CONTINUOUS FACTOR.  Premise (1) of §B's
+      syllogism is refuted by the corpus's own most recent theorem.
+      THE SYLLOGISM AS WRITTEN DOES NOT RUN.
+
+==============================================================================
+C.  THE DISCRETE DIMENSION NOTIONS THE CORPUS BANKS, AND WHAT EACH GIVES
+==============================================================================
+   notion                                   value  cite                         note
+   F_p-dimension of the function space         16  R142's fence 5 (C^{Z/n})     not spatial: a coefficient count
+   F_p-dimension of ker(fold_gamma)             8  R253 / R266                  not spatial: a kernel count
+   number of v_2-shells                         5  R90 / R158                   R41.2 refuses 'k shells = k dimensions'
+   cyclic factors of the domain group           1  R41.2                        'ONE circle ... a FLAG in a cyclic group'
+   tree hyperbolicity delta                     0  R139                         0-hyperbolic: a tree, not a manifold
+   radial + angular axes                    1 + 1  R261c / R220d                one 2-adic, one archimedean -- different places
+   canonical geometric FACES                    3  R151 (angular/radial/boundary) *** THE TEMPTING ONE -- see below ***
+
+   THE ONE BANKED NUMBER THAT IS 3 IS A FACE COUNT, AND PROMOTING IT IS
+   EXACTLY THE READING R41.2 REFUSES: 'the domain is ONE circle with 2^20
+   points and twenty SCALES, not a product of twenty circles ... and any
+   "20 shells = 20 dimensions" reading is wrong', with its fence adding
+   that non-splitness is 'the reason a product/dimension reading fails'.
+   R151's own fence says the same from the other side: the
+   established-physics mapping is 'A NAMING AND NEVER AN IDENTIFICATION'.
+   => NO DISCRETE NOTION YIELDS A SPATIAL 3, and the only 3 present is
+      forbidden from being promoted.  R261c's 'NO BANKED ROW PRODUCES
+      THE NUMBER 3' stands, now with the near-miss named explicitly.
+
+==============================================================================
+D.  THE CLOSURE, SCOPED -- WHAT CLOSES, WHAT REMAINS, WHAT REOPENS
+==============================================================================
+   CLOSES BY CRITERION (ii): the IN-MODEL question 'how many SPATIAL
+   dimensions does the substrate have' is NOT-POSABLE, because its
+   subject is NO-REFERENT -- 'spatial' presupposes distance, and
+   distance exists only after archimedean rendering (R237/R91), with
+   R91's theorem making the absence PROVED rather than unfound.
+   MISSING STRUCTURE NAMED (the criterion's requirement): AN ARCHIMEDEAN
+   DATUM AT THE SUBSTRATE -- banked absent by R44/R60.5, from the prize
+   lane, by a typed deficiency rather than by a failure to look.
+
+   DOES NOT CLOSE (the honest residue, stated as scope):
+     (r1) discrete dimension notions: posable, banked, none equal to 3
+     (r2) the RENDERING-layer question ('how many dimensions does the
+          rendering use'): posable, and answered -- 3 is a STAGE-2
+          INPUT (R265b), never a derivation
+
+   REOPENS IF (falsifiable closure, pre-registered):
+     (o1) any round exhibits an in-model ARCHIMEDEAN DATUM -- which R44
+          proved the axiom set lacks, so this is a real bar
+     (o2) any round banks an in-model manifold/metric structure (the
+          metric is refused on four grounds, the signature NOT-DEFINABLE
+          on two independent ones -- R193/R194)
+     (o3) a discrete notion is exhibited that BOTH yields 3 AND survives
+          R41.2's prohibition on promoting structure counts
+
+==============================================================================
+E.  §C -- THE JOINT-ANCHOR REGISTER, AND BOTH LEGS' STATUS TODAY
+==============================================================================
+   leg                                          status               why
+   PACING leg: t_step(k), anchored at k_now     REFUTED IN SHAPE     R265e / builder bf8e234: required exponent +3/2 with a turnover against book 1's -1 and book 2's ~0 -- matches neither at the pre-registered +/-0.25
+   LADDER leg: ell_s = ell_0 * 2^s, ell_0 encoding k_now SUPPORT DISSOLVED    R265d: still blocked on five requirements; and after §B the missing target space can NEVER arrive from the substrate
+
+   THE CONDITION, REGISTERED ANYWAY AND ARMED IN ADVANCE:
+     IF both fragments ever reach calibration grade, their shared k_now
+     MUST AGREE; a disagreement kills at least one fragment, and the
+     test is available to neither fragment alone (R240's two-calibrations
+     precedent, which is the method this copies).
+   CURRENT STATUS: ARMED AND UN-TRIGGERABLE -- neither leg is at
+   calibration grade, one is refuted in shape and the other's support is
+   dissolved rather than deferred.  Registered for the record, NOT as a
+   live test, and explicitly not as evidence that either leg is alive.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] field inventory derived fresh: quarantine clean; no archimedean datum
+   [B] PREMISE (1) IS FALSE -- dim ker(fold_gamma) = n/2 over F_p is an
+       in-model dimension count with no continuous factor (R266, yesterday)
+   [C] no discrete notion yields a spatial 3; the one 3 present is a FACE
+       count whose promotion R41.2 explicitly refuses
+   [D] the row CLOSES BY (ii), SCOPED to spatial/manifold dimensionality,
+       with the missing structure named and three reopening conditions
+   [E] the joint-anchor condition is registered, armed and un-triggerable
+
+   THE COUNTING LAW: a closure by not-posability and a registered
+   consistency condition supply no constraint, bound or computation on
+   harith.  BIT-GAIN 0.0000.

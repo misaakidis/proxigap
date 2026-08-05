@@ -50944,3 +50944,134 @@ the round leaves behind is not a number but a sentence: **the crystal's erasure 
 degeneracy** — the merged classes, the erased which-member bit and its Landauer price belong to the
 symmetry-fixed member alone, and every other member of the line FRI draws from preserves what the
 crystal forgets.
+
+---
+
+## R267 (§B the 3D debt's criterion-(ii) closure; §C the joint-anchor register) — **the syllogism as written does not run — its first premise is refuted by the corpus's own most recent theorem — and the row closes anyway, for a better reason. THE ROW CLOSES BY CRITERION (ii), SCOPED: the in-model question "how many SPATIAL dimensions does the substrate have" is NOT-POSABLE because its subject is NO-REFERENT — "spatial" presupposes distance, distance exists only after archimedean rendering (R237/R91), and R91's theorem makes that absence PROVED rather than unfound.** The missing structure the criterion demands is named and was already banked from the prize lane: **an archimedean datum at the substrate**, which R44/R60.5 established the axiom set lacks by a typed deficiency. The honest residue is stated as scope, not hidden: discrete dimension notions are posable, are banked, and none of them is 3 — and the one banked number that IS 3 is a FACE count (angular/radial/boundary, R151) whose promotion is exactly the reading R41.2 refuses. Three self-corrections fall out, two of them against my own rounds. §C's joint-anchor condition is registered, **ARMED AND UN-TRIGGERABLE**. (2026-08-05)
+
+*Adjudicates `notes/last_brainstorm_five_composes.md` §B and §C. Verification in
+`experiments/r267_3d_closure_and_anchor.py`, transcript `..._out.txt`: the field inventory DERIVED
+fresh (the analysis quarantine re-run, exit 0, ℂ confined to nine allowlisted modules with every
+NormBound interface statement ℂ-free); the in-model dimension counts over F_p computed; the discrete
+notions tabulated with their cites. Consult-backwards on R261c (the row and its two criteria,
+verbatim), R44/R60.5 (the archimedean-datum deficiency, verbatim), R91, R193/R194, R237, R41.2, R151,
+R220d, R233d, R139, R253/R266, R264a/b, R265b/d/e, R263c2, R167. **BIT-GAIN 0.***
+
+### R267.0 The adjudication
+
+```text
+   ITEM a   THE SYLLOGISM'S FIRST PREMISE IS FALSE, AND THE COUNTEREXAMPLE IS YESTERDAY'S
+   [MEAS]   THEOREM.  §B premise (1): "any dimension COUNT needs continuous factors".  IN-MODEL
+            DIMENSION COUNTS OVER F_p EXIST, ARE BANKED, AND ARE USED CONSTANTLY: the domain
+            function space has F_p-dimension n (R142's fence 5); ker(fold_gamma) has F_p-dimension
+            n/2 FOR EVERY gamma -- R253's banked form line, re-verified at all 97 gamma in R266
+            one round ago and recomputed here.  A kernel dimension over a finite field is a
+            dimension count with NO continuous factor.  SO THE SYLLOGISM AS WRITTEN DOES NOT RUN,
+            and R264b's reading rule is not what the brief takes it for: NAME THE FIELD says a
+            count of REAL/manifold dimensions must declare its coefficient field, not that
+            dimension counts require continuity
+   ITEM b   AND THE ROW CLOSES ANYWAY, ON A DIFFERENT AND STRONGER ARGUMENT.  R261c's criterion
+   [DERIV]  (ii), verbatim: "an adjudication that dimensionality is DRESSING-SIDE-ONLY and the
+   [MAND]   in-model question NOT-POSABLE (moving this row into the taxonomy with its missing
+            structure named)".  THE ADJUDICATION: the in-model question is "how many SPATIAL
+            dimensions does the substrate have", and its subject is NO-REFERENT.  "Spatial"
+            presupposes DISTANCE; the banked blue row says "spatial distances" exist "only after
+            archimedean rendering (R91)"; and R91 is a THEOREM -- Q_p has no inner product, hence
+            NO ANGLES, and with R89 "THE FINITE PLACE HAS NEITHER ORDER NOR ANGLE".  The absence
+            is PROVED, not unfound.  By the taxonomy's discrimination rule (2) -- a question is
+            not-posable exactly when its subject is no-referent -- THE IN-MODEL QUESTION IS
+            NOT-POSABLE.  THE MISSING STRUCTURE, NAMED AS THE CRITERION REQUIRES: AN ARCHIMEDEAN
+            DATUM AT THE SUBSTRATE, and it is not named for the first time here -- R44/R60.5
+            banked it from the PRIZE lane, verbatim: "the axiom set contains no archimedean
+            datum, so the hole cannot be closed by adding more finite structure and any honest
+            extension must add a norm, a height, or a size", sharpened by the symplectic-frame
+            row to "neither the axioms nor the symplectic frame built on them".  THE PHYSICS
+            TRACK'S OLDEST DEBT AND THE PRIZE TRACK'S PROVEN DEFICIENCY ARE THE SAME MISSING
+            STRUCTURE, which is the round's one genuinely new composition
+   ITEM b2  THE SCOPE, STATED AS SCOPE AND NOT HIDDEN -- two residues remain and neither is the
+   [MAND]   debt.  (r1) DISCRETE dimension notions are POSABLE and BANKED, and none yields 3:
+            F_p-dimension n and n/2; v_2-shells v+1; cyclic factors 1 (R41.2's "ONE circle");
+            tree hyperbolicity 0 (R139); radial + angular = 1 + 1 at DIFFERENT PLACES (R220d).
+            (r2) THE RENDERING-LAYER question ("how many dimensions does the rendering use") is
+            posable AND ANSWERED: 3 is a STAGE-2 INPUT (R265b), never a derivation.  So
+            "dimensionality" tout court is NOT dressing-side-only; SPATIAL dimensionality is, and
+            the closure is scoped to exactly that
+   ITEM b3  THE NEAR-MISS, NAMED SO NO FUTURE ROUND HAS TO REDISCOVER IT: THE ONE BANKED NUMBER
+   [MAND]   THAT IS 3 IS R151's FACE COUNT -- angular / radial / boundary.  Promoting it to a
+            dimension count is EXACTLY the reading R41.2 refuses ("any '20 shells = 20
+            dimensions' reading is wrong", with its fence: non-splitness is "the reason a
+            product/dimension reading fails"), and R151's own fence says the same from the other
+            side ("A NAMING AND NEVER AN IDENTIFICATION").  R261c's "NO BANKED ROW PRODUCES THE
+            NUMBER 3" stands, now with its most tempting near-miss written down
+   ITEM b4  THE CLOSURE IS FALSIFIABLE, AND ITS REOPENING CONDITIONS ARE PRE-REGISTERED: (o1) any
+   [MAND]   round exhibiting an in-model ARCHIMEDEAN DATUM -- a real bar, since R44 PROVED the
+            axiom set lacks one; (o2) any round banking an in-model manifold or metric structure
+            -- the metric is refused on four grounds and the signature is NOT-DEFINABLE on two
+            independent ones (R193/R194); (o3) a discrete notion that BOTH yields 3 AND survives
+            R41.2's prohibition.  A closure that cannot be reopened is not an adjudication
+   ITEM c   THREE SELF-CORRECTIONS FALL OUT, TWO OF THEM AGAINST MY OWN ROUNDS, AND THEY ARE THE
+   [MAND]   ROUND'S BOOKKEEPING PRODUCT.  (c1) R264b SAID "the question remains perfectly posable
+            -- it is the ANSWER that keeps arriving from outside the model".  THAT SENTENCE
+            MIS-SCOPED ITS SUBJECT and is corrected here: the RENDERING-layer question is
+            posable (and answered by an input); the IN-MODEL question is not, and criterion (ii)
+            is explicitly about the in-model one.  Logged loudly -- my own row, two rounds old,
+            and the error is exactly the failure mode the corpus names most often.  (c2) R265d5
+            SAID "THE STEP TEST WAITS ON THE 3D DEBT".  IT DOES NOT WAIT: with the debt closed by
+            not-posability, no S^2 can ever arrive from the substrate, so the coupling DISSOLVES
+            rather than defers -- the ell-support is permanently RE-ROUTED to stage 2, where it
+            joins R265's four other unsupplied requirements as something that must be ADOPTED as
+            a calibration.  ADJUDICATED, NOT ASSUMED, as instructed: the difference is between a
+            requirement that may be discharged later and one that can only ever be fitted, and
+            this is the second.  (c3) R263c2's "debt (ii) PARTIALLY WAITS ON debt (i)" is
+            sharpened the same way and lands ON a banked row rather than against one: R167 already
+            says "the 1/r^2 law is the GREEN'S FUNCTION OF 3-SPACE -- the exponent 2 is the
+            dimension minus one and the crystal HAS NO DIMENSION TO SUPPLY IT".  The Coulomb
+            exponent is a stage-2 input too, and the four-debt frame's dependency edge is a
+            re-routing, not a queue
+   ITEM d   §C, THE JOINT-ANCHOR REGISTER -- ONE PARAGRAPH, THE REGISTRATION IS THE CONTENT.  Both
+   [MAND]   candidate fragments carry the same hidden parameter k_now: the pacing table is
+            anchored at it, and the ladder's ell_0 encodes which shell is coarsest now.  THE
+            CONDITION, ARMED IN ADVANCE: if both fragments ever reach calibration grade, THEIR
+            SHARED k_now MUST AGREE -- a joint consistency test neither fragment faces alone,
+            copying R240's two-calibrations method.  BOTH LEGS' STATUS TODAY, STATED WITH THE
+            REGISTRATION SO IT IS NOT READ AS OPTIMISM: the PACING leg is REFUTED IN SHAPE
+            (R265e / builder bf8e234 -- required exponent +3/2 with a turnover against book 1's
+            -1 and book 2's flat, matching neither at the pre-registered tolerance), and the
+            LADDER leg's SUPPORT IS DISSOLVED (R265d's five requirements, and after item c2 the
+            target space can never arrive).  SO THE CONDITION IS ARMED AND UN-TRIGGERABLE, and
+            is registered for the record rather than as a live test -- and explicitly NOT as
+            evidence that either leg survives
+   FENCE   VERBATIM.  THE CLOSURE IS SCOPED TO SPATIAL/MANIFOLD DIMENSIONALITY AND MAY NOT BE
+   [MAND]  QUOTED AS "dimensionality is not-posable": discrete dimension notions are posable and
+           banked, and the two residues (r1) and (r2) travel with every citation.  THE ROW IS
+           CLOSED BY CRITERION (ii), NOT BY (i): nothing here produces the number 3, and no round
+           may read the closure as a derivation or as evidence about what the number should be.
+           THE THREE REOPENING CONDITIONS ARE PART OF THE CLOSURE.  R41.2's PROHIBITION ON
+           PROMOTING STRUCTURE COUNTS IS LOAD-BEARING and the face-count near-miss may never be
+           cited as a dimension.  THE MISSING STRUCTURE IS R44/R60.5's, CITED NOT RE-DERIVED, and
+           its own scope travels (a statement about the axiom set A1-A5 + C1).  R264b's
+           "perfectly posable" IS CORRECTED, NOT QUIETLY REPLACED; R265d5's "waits on" IS
+           CORRECTED TO "dissolves"; R263c2's dependency is a RE-ROUTING and lands on R167's
+           banked line.  THE JOINT-ANCHOR CONDITION IS ARMED AND UN-TRIGGERABLE and may not be
+           cited as a live test or as evidence for either fragment.  Two-row on all cosmology and
+           all dimension vocabulary [OK]; A0 untouched.  THE COUNTING LAW: a closure by
+           not-posability and a registered consistency condition supply no constraint, bound or
+           computation on harith.  RENDERING MAP: still missing; this round moves a debt into the
+           taxonomy and supplies no map.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's syllogism dies on its first premise — dimension
+counts without continuous factors are not hypothetical here but routine, and the sharpest of them is
+the theorem this reasoner proved one round ago (dim ker(fold_γ) = n/2 over F_p, at every γ) — but the
+row closes anyway on a better argument: **"spatial" presupposes distance, distance is post-rendering
+by a banked row, and R91's theorem makes that absence proved rather than unfound, so the in-model
+question's subject is no-referent and the question is not-posable.** The missing structure the
+criterion demands turns out to be one the corpus already owns from the other track — **an archimedean
+datum, which R44 proved the axiom set lacks** — so the physics track's oldest debt and the prize
+track's typed deficiency are the same absence seen from two sides, which is the most this round
+claims and the only thing in it that is new. What the closure costs is honesty about its scope: three
+discrete dimension notions remain posable and none is 3, the rendering-layer question remains posable
+and is answered by an input, the one banked 3 is a face count forbidden from promotion, and three
+pre-registered conditions would reopen the row — while downstream, two of this reasoner's own
+sentences are corrected, the step test's ℓ-support being **dissolved rather than deferred**.
