@@ -15092,6 +15092,11 @@
         {
           "to": "THE.WRAPPING.IS.AN.INTEGER.1408.OF.WHICH.1384.IS.SPORADIC.AND.IT.IS.A.GRAPH.BETTI.NUMBER.NOT.A.TOPOLOGY",
           "kind": "needs"
+        },
+        {
+          "to": "THE.LAYER.DECOMPOSITION.IS.THE.FLUX.DECOMPOSITION.AND.R15.3.IS.A.MULTIPLICITY.NOT.A.FLUX.QUANTIZATION",
+          "kind": "needs",
+          "under": "R262c's spine cites R155/R256 for \"its one nontrivial class the flux-pi sector\": the claim that the ring's single loop is ALREADY SPENT needs R155's exactness result that the sigma-odd flux is a CHARACTER (hence a holonomy, not a label). R155's own fence travels: R15.3 is a MULTIPLICITY, not a flux quantization."
         }
       ]
     },
@@ -15118,6 +15123,11 @@
         {
           "to": "THE.STRESS.TENSORS.UNITY.IS.THE.R62.ABSENCE.ON.THE.MATTER.SIDE.BUT.THE.PACKAGING.ROW.IS.OPEN.NOT.BANKED",
           "kind": "needs"
+        },
+        {
+          "to": "THE.CRYSTAL.DERIVES.GRS.EQUATION.OF.STATE.CONTENT.AND.REFUSES.THE.TENSOR.FORM.ON.FOUR.GROUNDS",
+          "kind": "needs",
+          "under": "Leg (i) of \"what exists is NOT a map\" is R193's assembly verdict quoted verbatim (\"THE CRYSTAL DERIVES THE EQUATION-OF-STATE CONTENT AND REFUSES THE TENSOR FORM\"). Scope stamp carried: R193 derived the skeleton FOR THE CRYSTAL, so R262's genericity claim over the (G,R,H) class is REGISTERED AT CONJECTURE GRADE and not banked; the conditional half may not be quoted without its hypothesis."
         }
       ]
     },
@@ -15144,6 +15154,11 @@
         {
           "to": "SCOPE.STAMPS.APPLIED.THE.HOLOGRAPHIC.BULK.IS.THE.TREES.BOUNDARY.AND.EBERLEIN.IS.A.TERMINATING.3F2",
           "kind": "needs"
+        },
+        {
+          "to": "RECURRENCE.SPLITS.MAXIMALLY.AND.THE.COMMENSURABILITY.CLAIM.IS.REFUTED.BY.H.EQUALS.FOUR.PLUS.MINUS.TWO.ROOT.TWO",
+          "kind": "needs",
+          "under": "TTN-not-MERA rests on \"the fold is CO-ISOMETRIC (R215) with no unitary pre-processing\" — R215 banks verbatim \"The arrow is CO-ISOMETRIC, NOT UNITARY (R119's distinction, here load-bearing for the first time)\". Without co-isometry-without-disentanglers the tensor-network type is not fixed."
         }
       ]
     },
@@ -15174,6 +15189,21 @@
         {
           "to": "THE.3D.DEBT.IS.OPEN.NO.BANKED.ROW.PRODUCES.THE.NUMBER.THREE.AND.EXACTLY.TWO.THINGS.WOULD.COUNT.AS.PROGRESS",
           "kind": "needs"
+        },
+        {
+          "to": "COULOMB.IS.RENDERING.THE.VLADIMIROV.KERNEL.IS.THE.SUBSTRATE.TWIN.AND.BOTH.ARE.STATICS",
+          "kind": "needs",
+          "under": "Debt (ii) of the four-debt frame IS R167c, quoted verbatim (\"the 1/r^2 law is the Green's function of 3-SPACE ... the exponent 2 is the dimension minus one and the crystal has no dimension to supply it\"), together with its Vladimirov-twin placement and the both-are-STATICS fence. R267 later sharpens the dependency: debt (ii) does not QUEUE behind debt (i), it re-routes to stage 2."
+        },
+        {
+          "to": "THE.ENERGY.SECTOR.IS.AN.ISING.MODEL.NOT.A.GAUGE.THEORY.ORBITS.EQUAL.SECTORS.AND.THE.HIGGS.KILL.GAINS.A.FOURTH.REASON",
+          "kind": "needs",
+          "under": "The resident atom's excitation ladder (\"realizable B set = {B : B = t mod 2, B &lt;= min(t, n-t)} exactly (R156/R167's set equality)\") is R156b3's measured SET EQUALITY, banked at (8,4), (16,8), (16,6). The buildable half of the frame quotes it as banked-and-re-verified."
+        },
+        {
+          "to": "THE.CRYSTAL.CONFINES.BY.CONSERVATION.NOT.BY.TENSION.AND.THE.PHENOMENON.IS.T.PARITY.CONDITIONED",
+          "kind": "needs",
+          "under": "The R167 half of the ladder cite: the \"confinement parity (isolated defects unrealizable at even t)\" clause is R167e1 verbatim (\"AT EVEN t A SINGLE BROKEN BOND IS UNREALIZABLE\"), re-verified there as a set equality at five cells. Its hypothesis travels: the phenomenon is t-PARITY CONDITIONED, confinement by conservation and never by tension."
         }
       ]
     },
@@ -15215,6 +15245,16 @@
         {
           "to": "BORN.WEIGHTS.RE.ADDRESS.TO.THE.DILATION.AND.ARE.DYADIC.AND.FLAT.SO.R48.HOLDS.ONE.LEVEL.UP",
           "kind": "needs"
+        },
+        {
+          "to": "THE.ANGULAR.FACE.CARRIES.THE.GAUGE.STRUCTURE.AND.THE.RADIAL.FACE.CARRIES.THE.ARROW.NOT.GRAVITY",
+          "kind": "needs",
+          "under": "The refused candidate's two summands are R151's two faces and R264a checks the cites at R151's own grades: \"the radial 1 is R151a2's ARROW on the radial face (never 'gravity'), the angular sector is R151a1's moduli of flat connections\". R151's correction travels: the gravity wording was weakened to ARROW because no banked object is the model's gravity."
+        },
+        {
+          "to": "OVERLAP.EXCESS.IS.A.PATH.COUNT.R38.6.PREREG.DEFECTIVE.AND.THE.HESSIAN.IS.THE.COMPLEMENTARY.PROJECTION",
+          "kind": "needs",
+          "under": "Item (d4): R90 item 9's standing instruction is the same verdict from the geometry side and R264a records that the brief left it UNCITED — banked verbatim in this row: \"the shells are genuinely nested (ultrametric, radial) but the LATERAL geometry is a Hamming cube: use the picture, never the sphere formulas\". A Bloch S^2 is exactly the forbidden sphere formula."
         }
       ]
     },
@@ -15244,6 +15284,16 @@
         {
           "to": "THE.ABSENCE.TAXONOMY.IS.A.CLOSED.TEN.GRADE.LIST.WITH.ATTESTED.EXEMPLARS.AND.SIX.DISCRIMINATION.RULES",
           "kind": "needs"
+        },
+        {
+          "to": "EQUIPARTITION.WITHOUT.ERGODICITY.CONDENSATION.WITHOUT.VALLEYS.AND.THE.TWO.ULTRAMETRICITIES",
+          "kind": "needs",
+          "under": "Item (2) is R214's restatement test transplanted: \"This is R214's restatement test applied to a proposed resolution rather than to a consolidation\". R214 is where the two-test adjudication (restatement first, then scope) is banked and executed."
+        },
+        {
+          "to": "THE.FINITE.PLACE.HAS.NEITHER.ORDER.NOR.ANGLE.AND.THE.QUANTIFIER.IS.THE.CLOSED.POINT",
+          "kind": "needs",
+          "under": "Item (4)'s NAME-THE-FIELD reading rule is stated as a generalisation of R91: \"it generalises the corpus's place discipline (R91: the finite place has neither order nor angle) into a test on dimension claims specifically\". The rule is a TEST and not an impossibility proof (item 5's own scope)."
         }
       ]
     },
@@ -15269,6 +15319,31 @@
         {
           "to": "CONTINUITY.IS.THE.BAND.AS.SMOOTHNESS.BUDGET.AND.EVERY.OBSERVED.RENDER.IS.GENERICALLY.SMOOTH.WITH.THE.PHYSICS.ROW.EMPTY",
           "kind": "needs"
+        },
+        {
+          "to": "CONSTANTS.SORT.FOUR.WAYS.EULER.IS.THE.ANTIPODE.RENDERED.THE.MOMENT.MAP.IS.A.PUN.AND.THE.CRYSTAL.IS.PURE.DE.SITTER",
+          "kind": "needs",
+          "under": "Two of the sheet's ten constraints are R163's, both quoted verbatim: (5) the substrate's pacing is CONSTANT BY THEOREM — R163e, \"THE INFINITE CODE CRYSTAL IS PURE de SITTER\" — so a k-dependent pacing requires abandoning R163e or mapping (i); and (8) the four-case law, \"derives every constant that is a count or an exchange rate, prices every rendering, fixes every unit by convention, and REFUSES every coupling\" — a coupling is refused, not deferred."
+        },
+        {
+          "to": "THE.LOW.MULTIPOLE.CUTOFF.IS.REGISTERED.AND.NAMES.THE.CLASS.SUBSTRATE.SIGNATURES.AWAITING.RENDERING.MAPS",
+          "kind": "needs",
+          "under": "Constraint (6), SATISFY THE MEMBERSHIP RULE, is R165a3 verbatim: \"a candidate is a MEMBER, not a prediction, until BOTH halves of its map are exhibited — what observable is the substrate quantity, and what observable is its parameter\". The sheet is a specification of the class R165 registered, not a member of it."
+        },
+        {
+          "to": "THE.DEPTH.READER.IS.NOT.WELL.POSED.BECAUSE.THE.METER.IS.FOLD.INVARIANT.AND.THE.TWO.BLOCKS.ARE.A.DEBT.AND.A.WALL",
+          "kind": "needs",
+          "under": "Constraint (3), READ RATIOS ONLY, is R205's I(meter;k) = 0 EXACTLY (re-verified as singleton readings at four honest frames) plus \"converting a ratio into an absolute requires the normaliser n\". R205's separating test also carries constraint (10): \"setting tau_step = 1 CANNOT BE WRONG — a unit, case 3, free\", so a leg that cannot be wrong is not a fragment of the map."
+        },
+        {
+          "to": "THE.INVARIANCE.MATRIX.THE.SPORADIC.ROW.IS.EMPTY.BY.A.THEOREM.AND.TWO.MEASUREMENTS.AND.SHELLS.BEAT.THE.WINDOW",
+          "kind": "needs",
+          "under": "Constraint (2), BE ORBIT-LEVEL, names which functionals survive by citing R241's measurements: energy Q = (n/2)B invariant (0 violations / 128128 translate, 0 / 64064 twist) and the BAND HIT-SET NOT. The same row supplies the surviving fragment's positive half (gauge-invariant power per scale)."
+        },
+        {
+          "to": "THE.3D.ROWS.CRITERION.ONE.DEMANDS.IN.MODEL.SELECTION.SO.A.RENDERING.LAYER.MECHANISM.CANNOT.DISCHARGE.THE.DEBT",
+          "kind": "needs",
+          "under": "Constraint (7) of the sheet is R264b in one line — \"NAME THE FIELD: R264b\" — the reading rule that any candidate producing a real dimension count must state which coefficient field supplies it. Same-era antecedent, one round earlier."
         }
       ]
     },
@@ -15294,6 +15369,21 @@
         {
           "to": "THE.INVARIANCE.MATRIX.THE.SPORADIC.ROW.IS.EMPTY.BY.A.THEOREM.AND.TWO.MEASUREMENTS.AND.SHELLS.BEAT.THE.WINDOW",
           "kind": "needs"
+        },
+        {
+          "to": "THE.CRYSTAL.DERIVES.GRS.EQUATION.OF.STATE.CONTENT.AND.REFUSES.THE.TENSOR.FORM.ON.FOUR.GROUNDS",
+          "kind": "needs",
+          "under": "Refusal (b), \"STAGE 1 IS BANKED STRUCTURE OVERSTATES TWO ROWS\", rests on R193 item 4 quoted verbatim: the identifications \"form a TORSOR UNDER (Z/n)^* with phi(n) = n/2 elements (524288 at the prize) AND NO DISTINGUISHED MEMBER\". A counted non-canonical choice is not banked structure. R193 item 5 also supplies the third stage-1 declination (no canonical self-pairing, signature NOT-DEFINABLE)."
+        },
+        {
+          "to": "DESCRIPTIONS.DONT.WEIGH.BUT.ONLY.UNDER.THE.RELABELLING.GAUGE.AND.THE.AGREEMENT.IS.CONSISTENCY.NOT.EVIDENCE",
+          "kind": "needs",
+          "under": "The round's measurement is R166c2's banked caveat read at the embedding, quoted verbatim in R265b: \"the BAND {r &lt; D} is NOT relabelling-invariant, since r -&gt; u*r can carry an in-band index OUT of the band\". R166's separation of the two invariances (energy needs only odd units; shells need n = 2^v) is what makes \"the gauge fixes the shells and moves the band\" the exact statement."
+        },
+        {
+          "to": "CONTINUITY.IS.THE.BAND.AS.SMOOTHNESS.BUDGET.AND.EVERY.OBSERVED.RENDER.IS.GENERICALLY.SMOOTH.WITH.THE.PHYSICS.ROW.EMPTY",
+          "kind": "needs",
+          "under": "The decisive composition: \"Compose with R261d (measurement IS band restriction, so every observed render is band-limited): THE CHOICE OF EMBEDDING CHANGES WHAT IS OBSERVABLE.\" Without R261d the band-motion measurement would be a relabelling fact rather than an observability fact."
         }
       ]
     },
@@ -15324,6 +15414,16 @@
         {
           "to": "THE.TWO.CALIBRATIONS.CROSS.CHECK.IS.INCONSISTENT.BY.142X.SO.THE.NAIVE.FOLD.PER.HUBBLE.MAPPING.IS.DEAD",
           "kind": "needs"
+        },
+        {
+          "to": "CONSTANTS.SORT.FOUR.WAYS.EULER.IS.THE.ANTIPODE.RENDERED.THE.MOMENT.MAP.IS.A.PUN.AND.THE.CRYSTAL.IS.PURE.DE.SITTER",
+          "kind": "needs",
+          "under": "Reading (A1) is R163e with the exponent now measured: \"the crystal's own schedule is exponent 0 (constant H, R163e's pure de Sitter), which is EXACTLY the required curve's Lambda-era asymptote\" — so the +3/2 matter-era gap is a pure-de-Sitter shape meeting a non-de-Sitter history. R163e is the baseline the clean negative is measured against."
+        },
+        {
+          "to": "THE.LEDGER.CLOCK.IS.READ.BY.INVERSION.NOT.DIVISION.AND.THE.BRIEF.TOOK.ITS.RATE.FROM.THE.WRONG.BOOK",
+          "kind": "needs",
+          "under": "BOOK 2 of the two banked books compared by the diagnostic is R248's ledger increments, measured FLAT here (exponent in [-0.1706, +0.1518] across all six banked cells) against the required +1.5000. R248's own correction travels: the ledger clock is read by INVERSION, not division, and the rate must not be taken from the wrong book."
         }
       ]
     },
@@ -15347,6 +15447,16 @@
         {
           "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
           "kind": "needs"
+        },
+        {
+          "to": "THE.FOLD.HAS.NO.GARDEN.OF.EDEN.STATES.AND.GAMMA.IS.RICHER.THAN.A.TWIST.WITH.THE.CANONICAL.FOLD.ITS.SYMMETRY.FIXED.POINT",
+          "kind": "needs",
+          "under": "The not-posability verdict needs R253 for what gamma IS: \"Since gamma parametrizes the ROUND MAP fold_gamma = foldE + gamma*foldO (R253), a census defined without a fold has no gamma slot\". R253 also supplies the reproduced figures (fold classes 784, fold-twin pairs 92,568, window-colliding 24, INTERSECTION 8) that measure the separation of the two relations."
+        },
+        {
+          "to": "THE.ABSENCE.TAXONOMY.IS.A.CLOSED.TEN.GRADE.LIST.WITH.ATTESTED.EXEMPLARS.AND.SIX.DISCRIMINATION.RULES",
+          "kind": "needs",
+          "under": "The typing is the taxonomy's discrimination rule (2) applied exactly — R261b verbatim: \"NOT-POSABLE vs NO-REFERENT: different TYPES — questions vs objects; a question is not-posable exactly when its subject is no-referent\". N(p,gamma) is the no-referent object; its gamma-dependence is the not-posable question."
         }
       ]
     },
@@ -15366,6 +15476,11 @@
         {
           "to": "THE.FOLD.HAS.NO.GARDEN.OF.EDEN.STATES.AND.GAMMA.IS.RICHER.THAN.A.TWIST.WITH.THE.CANONICAL.FOLD.ITS.SYMMETRY.FIXED.POINT",
           "kind": "definition"
+        },
+        {
+          "to": "SUPERPOSITION.IS.GAUGE.ON.THE.STATIC.BASE.AND.THE.FOLD.IS.THE.MODELS.OWN.DECOHERENCE.CHANNEL",
+          "kind": "needs",
+          "under": "Part (c), the round's keeper, identifies what the theorem's gamma = 0 point carries: \"the fold merges antipodal pairs and loses the WHICH-MEMBER bit — R142's erased register ... the Landauer price, the decoherence channel\". R142 is THM, so this edge does not need an EMP flag. SCOPE: the theorem of part (a) is unconditional and does not rest on R142; only the interpretation leg does."
         }
       ]
     },
@@ -15389,6 +15504,46 @@
         {
           "to": "THE.FINITE.PLACE.HAS.NEITHER.ORDER.NOR.ANGLE.AND.THE.QUANTIFIER.IS.THE.CLOSED.POINT",
           "kind": "needs"
+        },
+        {
+          "to": "FOR.EVERY.NONZERO.GAMMA.THE.FOLD.IS.INJECTIVE.ON.CONFIGURATIONS.SO.THE.CRYSTALS.ERASURE.IS.THE.PENCILS.DEGENERACY",
+          "kind": "needs",
+          "under": "The syllogism's premise (1) is killed by \"the corpus's most recent theorem\": ker(fold_gamma) has F_p-dimension n/2 FOR EVERY gamma, re-verified at all 97 gamma in R266 one round earlier and recomputed in R267. A kernel dimension over a finite field is a dimension count with no continuous factor."
+        },
+        {
+          "to": "THE.TWO.STAGE.SPLIT.IS.GRANTED.BUT.STAGE.ONE.CARRIES.DEBT.THE.EMBEDDING.GAUGE.FIXES.SHELLS.AND.MOVES.THE.BAND",
+          "kind": "needs",
+          "under": "Residue (r2) of the scoped closure is R265b's: \"THE RENDERING-LAYER question is posable AND ANSWERED: 3 is a STAGE-2 INPUT (R265b), never a derivation\". The closure is scoped to SPATIAL dimensionality precisely because the stage-2 reading survives."
+        },
+        {
+          "to": "THE.3D.ROWS.CRITERION.ONE.DEMANDS.IN.MODEL.SELECTION.SO.A.RENDERING.LAYER.MECHANISM.CANNOT.DISCHARGE.THE.DEBT",
+          "kind": "bounds",
+          "under": "Downstream correction (c1), against this reasoner's own round: R264b's \"the question remains perfectly posable — it is the ANSWER that keeps arriving from outside the model\" MIS-SCOPED ITS SUBJECT. The rendering-layer question is posable and answered by an input; the IN-MODEL question is not, and criterion (ii) is about the in-model one. R264b's reading rule is untouched — only its posability sentence is bounded."
+        },
+        {
+          "to": "THE.TWO.EXPERIMENTS.SPLIT.THE.PACING.DIAGNOSTIC.IS.A.CLEAN.NEGATIVE.AND.THE.STEP.TEST.IS.STILL.BLOCKED",
+          "kind": "bounds",
+          "under": "Downstream correction (c2): R265d5's \"THE STEP TEST WAITS ON THE 3D DEBT\" is corrected — IT DOES NOT WAIT. With the debt closed by not-posability no S^2 can ever arrive from the substrate, so the coupling DISSOLVES rather than defers and the ell-support is permanently RE-ROUTED to stage 2, to be ADOPTED as a calibration. The blocked verdict itself stands; what is bounded is the reading that it is a deferral."
+        },
+        {
+          "to": "THE.SMALL.UNIVERSE.FRAME.THE.CRYSTALS.OWN.ATOM.IS.BUILDABLE.AND.HYDROGEN.IS.EXACTLY.FOUR.DEBTS.AWAY.WITH.TWO.COUPLED",
+          "kind": "bounds",
+          "under": "Downstream correction (c3): R263c2's \"debt (ii) PARTIALLY WAITS ON debt (i)\" is sharpened and lands on a banked row — R167 already states the 1/r^2 exponent is the dimension minus one. The Coulomb exponent is a stage-2 input too, so the four-debt frame's dependency edge is a RE-ROUTING, not a queue. The four debts and their grades are otherwise unchanged."
+        },
+        {
+          "to": "AXIOM.SET.CONSISTENT.NOT.MINIMAL.AND.PROVABLY.UNDER.AXIOMATISED",
+          "kind": "needs",
+          "under": "Item (3) names the missing structure as criterion (ii) requires, and it is THIS row's banked sentence quoted verbatim: \"the axiom set contains no archimedean datum, so the hole cannot be closed by adding more finite structure and any honest extension must add a norm, a height, or a size\" (R44/R60.5, from the PRIZE lane). R267's one genuinely new claim is the identification: the physics track's oldest debt and the prize track's proven deficiency are the same absence seen from two sides. Reopening condition (o1) is calibrated against this row's proof."
+        },
+        {
+          "to": "SYMPLECTIC.FRAME.IS.FINITE.HENCE.OFF.HARITH.CRITICAL.PATH",
+          "kind": "needs",
+          "under": "The sharpened half of item (3), quoted verbatim from this row: the demand rises from \"the axioms contain no archimedean datum\" to \"nor does the symplectic frame built on them\". R267 cites it as the sharpening that makes the deficiency a property of the frame and not only of the axiom list."
+        },
+        {
+          "to": "SYZ.VACUOUS.TOWER.IS.A.FLAG.NOT.A.PRODUCT",
+          "kind": "needs",
+          "under": "Two legs need R41.2: residue (r1)'s \"cyclic factors 1 (R41.2's 'ONE circle ... a FLAG in a cyclic group')\", and item (5)'s near-miss ruling — promoting R151's face count of 3 to a dimension is EXACTLY the reading R41.2 refuses (\"any '20 shells = 20 dimensions' reading is wrong\"), with non-splitness named as the reason a product/dimension reading fails. Reopening condition (o3) requires surviving this row."
         }
       ]
     },
@@ -15401,7 +15556,18 @@
       "track": "physics",
       "form_kind": "LENS",
       "statement": "R267d, THE JOINT-ANCHOR CONDITION -- a pre-registration, banked before either of its legs can trigger it. THE OBSERVATION: the two candidate rendering-map fragments carry the SAME hidden parameter, the current depth k_now -- the pacing table t_step(k) is anchored at it, and the octave ladder's anchor ell_0 encodes which shell is coarsest NOW. THE CONDITION, ARMED IN ADVANCE: IF BOTH FRAGMENTS EVER REACH CALIBRATION GRADE, THEIR SHARED k_now MUST AGREE; a disagreement kills at least one fragment. This is a joint consistency test that neither fragment faces alone, and it copies R240's two-calibrations method exactly (two independent calibrations sharing a parameter constitute a cross-check, and R240's own instance returned 142x and killed a mapping). REGISTERING IT NOW RATHER THAN LATER IS THE POINT: a condition written after the data is a retro-fit, and the corpus has banked (R249 -> R251 -> R252) that pre-registration works precisely because it is executed against preference. BOTH LEGS' STATUS TODAY, STATED WITH THE REGISTRATION SO IT IS NOT READ AS OPTIMISM. THE PACING LEG IS REFUTED IN SHAPE: R265e, consuming builder bf8e234, found the required pacing exponent +1.5000 through the matter era with a turnover to 0 in the Lambda era, against book 1's -1.0000 exactly and book 2's flat [-0.1706, +0.1518], matching NEITHER at the pre-registered +/-0.25 tolerance. THE LADDER LEG'S SUPPORT IS DISSOLVED: R265d found five requirements of which an octave ladder supplies one, and R267's closure of the 3D debt by not-posability means the missing target space can NEVER arrive from the substrate -- the ell-support is permanently re-routed to stage 2 as something that must be ADOPTED as a calibration. SO THE CONDITION IS ARMED AND UN-TRIGGERABLE: neither leg is at calibration grade, one is refuted in shape and the other's support is dissolved rather than deferred. IT IS REGISTERED FOR THE RECORD AND NOT AS A LIVE TEST, and explicitly not as evidence that either leg survives. WHAT IT IS WORTH: if either fragment is ever revived -- by a third pacing book carrying a +3/2 plateau AND a turnover, or by an adopted ell-parametrization at stated calibration grade -- the cross-check is already written and cannot be shaped to fit the result.</statement>\n<parameter name=\"form\">both fragments hide the same parameter k_now; if both ever reach calibration grade their k_now must agree; today the pacing leg is refuted in shape and the ladder leg's support is dissolved, so the condition is armed and un-triggerable</form>\n<parameter name=\"null\">a cross-check invented after two fragments have already been fitted, or a registration quoted as evidence that the fragments it constrains are alive</null>\n<parameter name=\"payoff\">ARMS A CONSISTENCY TEST BEFORE IT CAN BE SHAPED BY ITS OWN DATA, ON THE ONE PARAMETER TWO OTHERWISE-INDEPENDENT FRAGMENTS SHARE: if the rendering lane ever revives, the cross-check exists and was written when both legs were dead, which is the strongest position a pre-registration can be written from.</payoff>\n<parameter name=\"scale\">A registration over two banked verdicts: R265e's pacing comparison (builder bf8e234, exponents +1.5 / -1.0 / flat, pre-registered tolerance +/-0.25) and R265d's five-item requirements ledger as corrected by R267's closure. No measurement is made here and no fragment is revived.</scale>\n<parameter name=\"fence\">THE CONDITION IS ARMED AND UN-TRIGGERABLE AND MAY NOT BE CITED AS A LIVE TEST, nor as evidence that either fragment survives: the pacing leg is REFUTED IN SHAPE and the ladder leg's support is DISSOLVED, not deferred. A registration is not a fragment and confers no grade on what it constrains. IF EITHER LEG IS REVIVED THE CONDITION APPLIES AS WRITTEN and may not be re-worded to fit the revival. R240's two-calibrations method is the precedent and is cited, not re-minted. Two-row on all cosmology [OK]; A0 untouched. THE COUNTING LAW: a registered consistency condition supplies no constraint, bound or computation on harith. RENDERING MAP: MISSING; nothing here supplies one. BIT-GAIN 0.0000.</fence>\n<parameter name=\"note\">R267 item d, §C of the brief -- one paragraph, the registration is the content. Status OPEN because the condition is a standing obligation on a possible future, not a finding; it is the only kind of OPEN row this round adds, and its two legs are both banked-negative today.</note>\n<parameter name=\"code\">[\"experiments/r267_3d_closure_and_anchor.py\"]",
-      "edges": []
+      "edges": [
+        {
+          "to": "THE.TWO.CALIBRATIONS.CROSS.CHECK.IS.INCONSISTENT.BY.142X.SO.THE.NAIVE.FOLD.PER.HUBBLE.MAPPING.IS.DEAD",
+          "kind": "needs",
+          "under": "The registration \"copies R240's two-calibrations method exactly (two independent calibrations sharing a parameter constitute a cross-check, and R240's own instance returned 142x and killed a mapping)\". R240's fence travels: a CONSISTENCY WOULD NOT HAVE MOVED THE RENDERING GATE, so the armed condition confers no grade on either fragment."
+        },
+        {
+          "to": "THE.TWO.EXPERIMENTS.SPLIT.THE.PACING.DIAGNOSTIC.IS.A.CLEAN.NEGATIVE.AND.THE.STEP.TEST.IS.STILL.BLOCKED",
+          "kind": "needs",
+          "under": "Both legs' stated status is R265d/e's: the pacing leg is REFUTED IN SHAPE (required exponent +1.5000 through the matter era against book 1's -1.0000 and book 2's flat, at the pre-registered +/-0.25 tolerance, consuming builder bf8e234) and the ladder leg supplies one of five requirements. This edge carries R267's own correction of that row (c2): the ladder leg's support is DISSOLVED, not deferred."
+        }
+      ]
     },
     "THE.SINGULAR.SUBSTRATE.META.LAW.IS.REFUTED.BY.ONE.OF.ITS.OWN.CITES.AND.RESTATES.THE.REGISTRY.COARSER": {
       "id": "THE.SINGULAR.SUBSTRATE.META.LAW.IS.REFUTED.BY.ONE.OF.ITS.OWN.CITES.AND.RESTATES.THE.REGISTRY.COARSER",
@@ -15416,6 +15582,26 @@
         {
           "to": "THE.COSTUME.REGISTRY.ADMITS.BY.BANKED.TEXT.ONLY.WITH.FOUR.GRADES.AND.RECORDS.EXPULSIONS.AS.ENTRIES",
           "kind": "needs"
+        },
+        {
+          "to": "THE.HORIZON.CENSUS.IS.SIX.BOUNDARIES.IN.FIVE.COORDINATES.NO.TWO.THE.SAME.AND.THE.INFORMATION.BOUNDARY.IS.BANKED.THRICE",
+          "kind": "needs",
+          "under": "The counterexample that kills the meta-law is this row, quoted verbatim and tabulated by side: \"the unique-decoding horizon is ONE OF SIX banked horizon-like boundaries, in FIVE coordinates, on THREE sides, and NO TWO ARE THE SAME BOUNDARY\" — FOUR OF SIX are not observer-side. The refutation is by a row the law cited as its own second instance; the census row itself is unchanged and unrefuted."
+        },
+        {
+          "to": "EQUIPARTITION.WITHOUT.ERGODICITY.CONDENSATION.WITHOUT.VALLEYS.AND.THE.TWO.ULTRAMETRICITIES",
+          "kind": "needs",
+          "under": "The adjudication protocol is R214's, applied \"AT FULL STRENGTH: BOTH TESTS FAIL, ONE EACH\" — the scope test fails on R258's counterexample and the restatement test fails because the law's surviving half merges R261a's four grades into one sentence. R214 is where the two tests are banked and executed on a consolidation sentence."
+        },
+        {
+          "to": "THE.HORIZON.IS.ONE.BOUNDARY.WITH.TWO.FACES.PLUS.AN.EXPANDABLE.BUDGET.RESIDUE.AND.THE.SINGULARITY.IS.THE.TOWER.BOTTOM",
+          "kind": "needs",
+          "under": "Instance (v) of the audit, \"one erasure register, four established-theory names (R148 item d) HOLDS and is the seed of the registry's FOUR-NAMES-ONE-REFERENT grade\" — R148d banks ONE DATA PACKAGE carrying four established-theory names. It is also the grade under which R268 admits its one new registry entry (an absence as referent)."
+        },
+        {
+          "to": "THE.3D.DEBT.CLOSES.BY.CRITERION.TWO.SPATIAL.DIMENSIONALITY.IS.NOT.POSABLE.IN.MODEL.WITH.THE.DISCRETE.RESIDUE.SCOPED",
+          "kind": "needs",
+          "under": "Part (e), the constructive residue: \"R267's closure exhibits ONE MISSING STRUCTURE (an archimedean datum) named by TWO DEBTS (the physics 3D debt; the prize lane's R44/R60.5 deficiency) — structurally the FOUR-NAMES-ONE-REFERENT grade with an ABSENCE as referent\", admitted as ONE registry entry with the widening flagged. NOT ABSORBED: R194's signature, a different shape (two independent CAUSES, not two NAMES)."
         }
       ]
     },
