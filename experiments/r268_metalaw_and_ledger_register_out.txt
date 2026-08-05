@@ -1,0 +1,117 @@
+
+==============================================================================
+A.  THE FIVE CLAIMED INSTANCES, AUDITED AGAINST THE BANKED ROWS
+==============================================================================
+   claimed instance                           cite   verdict                          why
+   one clock, many meters                     R240   HOLDS                            the banked row is titled ONE.CLOCK.MANY.METERS...; its content is the clock table plus the reciprocity divergence
+   one boundary type, many question-horizons  R258   INVERTED -- see (B)              R258 banks SIX horizon-like boundaries in FIVE coordinates on THREE sides and 'NO TWO ARE THE SAME BOUNDARY'
+   one unit group, four gauge hats            R236   HOLDS ONLY AT COMMON-ACTOR GRADE R261a: 'the unit group is the common actor', NEVER 'these are the same phenomenon' (R236's CORRECTED scope)
+   one split, many costume families           R261   MIS-CITED                        the registry is a method row with FOUR grades, an admission rule and a negative space -- not 'one split with many families'
+   one erasure register, four theory names    R148   HOLDS                            R261a's FOUR-NAMES-ONE-REFERENT grade is seeded from exactly this (GR / quantum-information / thermodynamics / coding)
+   => 2 of 5 hold as stated; one holds only at a weaker
+      grade; one is mis-cited; one is INVERTED and kills the law.
+
+==============================================================================
+B.  THE COUNTEREXAMPLE -- R258's CENSUS, SIDES TABULATED
+==============================================================================
+   R258a, verbatim: 'the unique-decoding horizon is ONE OF SIX banked
+   horizon-like boundaries, in FIVE coordinates, on THREE sides, and NO
+   TWO ARE THE SAME BOUNDARY.'
+
+   boundary                           coordinate             side                   observer-side?
+   (a) the erasure step               step index             dynamics, universal             False
+   (b) the budget boundary            budget w               observer                         True
+   (c) the unique-decoding horizon    w                      observer                         True
+   (d) the list-decoding band ends    rate/distance delta    domain                          False
+   (e) brightness expiry              weight-vs-size         domain/type                     False
+   (f) the ledger's edge              the prime p            arithmetic/ensemble             False
+   observer-side: 2 of 6;  NOT observer-side: 4 of 6
+   => FOUR OF SIX BANKED BOUNDARIES ARE NOT OBSERVER-SIDE, they sit in
+      FOUR DIFFERENT COORDINATES, and R258 states explicitly that no two
+      are the same boundary.  THIS IS A SUBSTRATE/DOMAIN-SIDE PLURALITY
+      OF DISTINCT OBJECTS, and it is one of the meta-law's OWN cited
+      instances.  THE LAW IS REFUTED BY A ROW IT CITED AS SUPPORT.
+
+==============================================================================
+C.  THE RESTATEMENT TEST -- WHAT THE COSTUME REGISTRY ALREADY SAYS
+==============================================================================
+   registry grade             seed entry                                     note
+   IDENTITY                   layers = frequency shells = flux classes (R142d/R155) a banked EQUALITY
+   FOUR-NAMES-ONE-REFERENT    R148 item d's horizon package                  four theory names on ONE data package
+   COMMON-ACTOR               the unit group's four hats (R236, corrected scope) NEVER 'the same phenomenon'
+   DUAL-FACE                  R257's lifetime law; R254's family P           two faces of OPPOSITE monotonicity
+
+   THE META-LAW'S ONE SENTENCE MERGES ALL FOUR.  R261a's admission rule
+   exists to prevent exactly that: 'RESEMBLANCE AND SHARED WORDS ARE
+   INADMISSIBLE', and R236's corrected scope forbids reading common-actor
+   as identity.  So where the law is TRUE it is the registry restated at
+   a COARSER grade -- and coarsening a graded device is not a
+   consolidation, it is a loss.  BOTH R214 TESTS THEREFORE FAIL:
+     RESTATEMENT: it restates R261a, merging four grades into one
+     SCOPE:       R258's census is a counterexample among its own cites
+
+==============================================================================
+D.  THE EXCEPTION CLAUSE -- EDGE OR RHYME?  (recomputed, not cited)
+==============================================================================
+   THE PROPOSED COMPOSITION: 'the substrate's only multiplicity' (the
+   sporadic sector) and 'the pencil's only forgetful member' (gamma = 0)
+   may be the same singularity seen twice.
+   relation                                      disjoint pairs at (16,6,q=2,p=97)
+   FOLD relation (gamma = 0 collisions)                                        896
+   WINDOW relation (the census/sporadics)                                       24
+   INTERSECTION                                                                  8
+   => the two objects are DIFFERENT RELATIONS with a small intersection
+      (R253's banked 896 / 24 / 8, recomputed here).  Two singularities
+      of two different relations sharing the word 'only' is a RHYME, and
+      R261a's admission rule makes a rhyme INADMISSIBLE to the registry.
+      NOT AN EDGE.  And with the law refuted there is nothing for an
+      exception clause to except from.
+   THE HARITH RE-DESCRIPTION IS PRICED AT ZERO: 'harith is the conjecture
+   that the substrate's only multiplicity carries no structure' identifies
+   a question and identifying a question passes no bits (R253's own
+   pricing; R247's counting law).  FAMILY B, NO ROUTE.
+
+==============================================================================
+E.  §E -- THE Ledger.lean REGISTER (cost estimate; NO formalizer spawned)
+==============================================================================
+   THE TARGET: R247's cutoff theorem -- 'the sporadic norms are a FIXED
+   FINITE list of NONZERO integers; therefore for admissible p above
+   every prime factor of that list, N(p) = 0 NECESSARILY'.
+
+   tier                               size               time     risk         content
+   TIER 1  the abstract cutoff lemma  30-60 lines        hours    LOW RISK     for a finite list L of NONZERO integers, p prime, p | x, x in L => p <= |x|; so above max |x| nothing divides.  This IS Nat.le_of_dvd + Finset.max
+   TIER 2  the bridge to the crystal  300-800 lines      days     REAL RISK    define the sporadic delta list, Algebra.norm over the cyclotomic field, and N(p); needs the IsCyclotomicExtension API at working strength
+   TIER 3  the explicit n = 16 instance certificate-heavy  days     MEDIUM RISK  415 orbits / 23 distinct norms at (16,8) via native_decide, in the program's existing certificate style
+
+   THE HONEST ASSESSMENT, WHICH IS THE REGISTER'S REAL CONTENT:
+   the LEAN value is concentrated in TIER 1, which is nearly
+   content-free -- it is Nat.le_of_dvd wearing a ledger -- while the
+   load-bearing hypothesis lives in TIER 2 and is, in R247's own words,
+   VERIFIED rather than proved: 'the load-bearing hypothesis is
+   nonzero-ness and it is verified: min |Norm| over sporadic orbits =
+   512 > 0'.  A formalization would therefore machine-check the trivial
+   half and carry the substantive half as a HYPOTHESIS.
+   RECOMMENDATION: register; do not spawn now; if spawned, spawn for
+   TIER 1 plus a CONDITIONAL statement with nonzero-ness explicit as a
+   hypothesis -- which is honest, matches the spine's fence discipline,
+   and is worth about a day of an opus formalizer.
+   SPINE CONTEXT (measured): 46,247 lines of Lean across Proxigap/,
+   zero sorry, CodeCrystal.lean's type-level conventions the model.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] instance audit: 2 hold, 1 only at a weaker grade, 1 mis-cited,
+       1 INVERTED
+   [B] THE META-LAW IS REFUTED by R258's census -- four of six banked
+       boundaries are not observer-side and no two are the same
+   [C] and where true it RESTATES R261a's registry at a coarser grade,
+       merging four grades the registry exists to keep apart
+   [D] the exception clause: RHYME, not edge (896 / 24 / 8 recomputed);
+       the harith re-description is priced at zero bits
+   [E] Ledger.lean registered with a three-tier estimate and the honest
+       assessment: Tier 1 is near-vacuous, the content is a hypothesis
+
+   THE COUNTEREXAMPLE IS THE FINDING, exactly as the brief pre-registered.
+   COUNTING LAW: a refuted meta-law and a formalization register supply
+   no constraint, bound or computation on harith.  BIT-GAIN 0.0000.

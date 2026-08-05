@@ -51075,3 +51075,132 @@ discrete dimension notions remain posable and none is 3, the rendering-layer que
 and is answered by an input, the one banked 3 is a face count forbidden from promotion, and three
 pre-registered conditions would reopen the row — while downstream, two of this reasoner's own
 sentences are corrected, the step test's ℓ-support being **dissolved rather than deferred**.
+
+---
+
+## R268 (§D the singular-substrate meta-law under R214 at full strength; §E the Ledger.lean register) — **the capstone dies, and it dies in the corpus's most characteristic way: THE LAW IS REFUTED BY A ROW IT CITED AS SUPPORT.** R258's horizon census — claimed as instance (ii), "one boundary type, many question-horizons" — banks the opposite: *"the unique-decoding horizon is ONE OF SIX banked horizon-like boundaries, in FIVE coordinates, on THREE sides, and NO TWO ARE THE SAME BOUNDARY"*, of which **four of six are not observer-side**. And the half that is true fails the other test too: where the law holds it **restates R261a's costume registry at a coarser grade**, merging four grades — identity, four-names-one-referent, common-actor, dual-face — that the registry exists to keep apart, with R236's corrected scope explicitly forbidding the merge (*"never 'these are the same phenomenon'"*). Both R214 tests fail, one each. The exception clause is refused twice over: with the law gone there is nothing to except from, and the proposed R266 composition is a **RHYME, not an edge** — the two "singularities" are two different relations, 896 / 24 / 8 recomputed here. §E registers Ledger.lean with a three-tier estimate and an honest assessment: **REGISTER; DO NOT SPAWN NOW.** (2026-08-05)
+
+*Adjudicates `notes/last_brainstorm_five_composes.md` §D and §E. Verification in
+`experiments/r268_metalaw_and_ledger_register.py`, transcript `..._out.txt`: the five instances
+audited against their banked rows; R258's six boundaries tabulated by coordinate and side; the
+registry's four grades against the law's one sentence; the two relations recomputed independently
+(896 / 24 / 8); the tier table. Consult-backwards on R258a (the census, verbatim), R261a (the registry
+and its admission rule), R236's corrected scope, R148 item d, R240, R253, R266, R247 (the cutoff
+theorem and its verified hypothesis), R267. **BIT-GAIN 0.***
+
+### R268.0 The adjudication
+
+```text
+   ITEM a   THE INSTANCE AUDIT, RUN FIRST BECAUSE THE LAW IS A CONSOLIDATION OF CONSOLIDATIONS.
+   [MEAS]   FIVE CLAIMED INSTANCES, FIVE VERDICTS.  (i) "one clock, many meters" (R240) HOLDS --
+            the banked row carries that title and that content.  (ii) "one boundary type, many
+            question-horizons" (R258) IS INVERTED -- see item b.  (iii) "one unit group, four
+            gauge hats" (R236) HOLDS ONLY AT COMMON-ACTOR GRADE, and R261a states the constraint
+            verbatim: "the unit group is the common actor", NEVER "these are the same
+            phenomenon".  (iv) "one split, many costume families" (R261) IS MIS-CITED -- the
+            registry is a method row with four grades, an admission rule and a negative space,
+            not one split with many families.  (v) "one erasure register, four established-theory
+            names" (R148 item d) HOLDS, and is precisely the seed of the registry's
+            FOUR-NAMES-ONE-REFERENT grade.  TWO HOLD AS STATED, ONE HOLDS WEAKER, ONE IS
+            MIS-CITED, ONE IS INVERTED
+   ITEM b   THE COUNTEREXAMPLE, AND IT IS ONE OF THE LAW'S OWN CITES.  R258a, verbatim: "the
+   [MEAS]   unique-decoding horizon is ONE OF SIX banked horizon-like boundaries, in FIVE
+   [MAND]   coordinates, on THREE sides, and NO TWO ARE THE SAME BOUNDARY".  TABULATED BY SIDE:
+            (a) the erasure step -- coordinate step index, side DYNAMICS/UNIVERSAL; (b) the
+            budget boundary -- budget w, OBSERVER; (c) the unique-decoding horizon -- w,
+            OBSERVER; (d) the list-decoding band ends -- rate/distance delta, DOMAIN; (e)
+            brightness expiry -- weight-vs-size, DOMAIN/TYPE; (f) the ledger's edge -- the prime
+            p, ARITHMETIC/ENSEMBLE.  FOUR OF SIX ARE NOT OBSERVER-SIDE, they sit in four
+            different coordinates, and the row states outright that no two are the same
+            boundary.  THAT IS A SUBSTRATE/DOMAIN-SIDE PLURALITY OF DISTINCT OBJECTS -- exactly
+            what the law says the model never has -- and it is banked in the row the law cites
+            as its second instance.  ONE COUNTEREXAMPLE KILLS IT, as the brief pre-registered.
+            THE LAW IS REFUTED
+   ITEM c   AND THE SURVIVING HALF FAILS THE OTHER TEST, SO BOTH R214 TESTS FAIL, ONE EACH.
+   [MAND]   R261a's registry already states what is true here, and states it GRADED: IDENTITY
+            (layers = frequency shells = flux classes, a banked equality); FOUR-NAMES-ONE-
+            REFERENT (R148's horizon package); COMMON-ACTOR (the unit group's four hats, at
+            R236's corrected scope); DUAL-FACE (R257's lifetime law, two faces of OPPOSITE
+            monotonicity).  THE META-LAW'S ONE SENTENCE MERGES ALL FOUR, and R261a's admission
+            rule exists to prevent exactly that: "RESEMBLANCE AND SHARED WORDS ARE INADMISSIBLE".
+            COARSENING A GRADED DEVICE IS NOT A CONSOLIDATION, IT IS A LOSS -- and a
+            consolidation that loses the distinctions its sources were built to preserve is the
+            failure mode R214's restatement test exists to catch
+   ITEM d   THE EXCEPTION CLAUSE, REFUSED TWICE, AND THE PROPOSED STRENGTHENER TYPED.  (d1) With
+   [MEAS]   the law refuted there is nothing for an exception to except from.  (d2) THE R266
+            COMPOSITION IS A RHYME, NOT AN EDGE, and it is measured rather than argued: the
+            proposal is that "the substrate's only multiplicity" (the sporadic sector) and "the
+            pencil's only forgetful member" (gamma = 0) are one singularity seen twice.
+            RECOMPUTED HERE at (16,6,q=2,p=97): the FOLD relation has 896 disjoint colliding
+            pairs, the WINDOW relation 24, INTERSECTION 8 -- R253's banked figures, independently
+            reproduced.  TWO SINGULARITIES OF TWO DIFFERENT RELATIONS SHARING THE WORD "ONLY" IS
+            A RESEMBLANCE, and R261a's admission rule makes a resemblance INADMISSIBLE.  This is
+            the two-relations trap in its fifth costume and the second time this reasoner has
+            caught it in three rounds.  (d3) AND THE EPIGRAPH SENTENCE IS PRICED AT ZERO: "harith
+            is the conjecture that the substrate's only multiplicity carries no structure"
+            IDENTIFIES A QUESTION, and identifying a question passes no bits -- R253's own
+            pricing of the same move, R247's counting law.  NO ROUTE, FAMILY B, ZERO BITS; the
+            clause may not be written as though the identification were content
+   ITEM e   THE CONSTRUCTIVE RESIDUE, AND THE ANSWER TO "DOES THE SCOPE COVER ABSENCES?"  The
+   [NAME]   scope question is moot for the law and live for the registry, which is where the
+            surviving content belongs.  R267's closure exhibits ONE MISSING STRUCTURE (an
+            archimedean datum) named by TWO DEBTS (the physics 3D debt and the prize lane's
+            R44/R60.5 deficiency) -- structurally the FOUR-NAMES-ONE-REFERENT grade with an
+            ABSENCE as the referent.  ADMITTED AS A REGISTRY ENTRY, with the widening FLAGGED:
+            the grade's domain extends from objects to inventory items INCLUDING ABSENCES, the
+            admission rule is satisfied by banked text (R267 banked the identification), and the
+            extension is one entry, not a new grade -- R261a's closure discipline is untouched.
+            NOT ABSORBED: R194's signature (NOT-DEFINABLE for TWO INDEPENDENT REASONS) is a
+            candidate second absence-entry and is left for its own check, since two independent
+            CAUSES is a different shape from two NAMES and collecting them would repeat the very
+            error this round refuses
+   ITEM f   §E, THE Ledger.lean REGISTER -- COST ESTIMATE ONLY, NO FORMALIZER SPAWNED.  THE
+   [MAND]   TARGET: R247's cutoff theorem.  THREE TIERS.  TIER 1, the abstract cutoff lemma
+            (for a finite list L of NONZERO integers, p prime and p | x in L forces p <= |x|, so
+            nothing above max|x| divides): 30-60 lines, hours, LOW RISK -- and it is essentially
+            Nat.le_of_dvd with a Finset.max.  TIER 2, the bridge to the crystal (the sporadic
+            delta list, Algebra.norm over the cyclotomic field, N(p) itself): 300-800 lines,
+            days, REAL RISK, needing the IsCyclotomicExtension API at working strength.  TIER 3,
+            the explicit n = 16 instance by native_decide in the spine's certificate style:
+            certificate-heavy, days, MEDIUM RISK.  THE HONEST ASSESSMENT, WHICH IS THE REGISTER'S
+            ACTUAL CONTENT: the Lean value is concentrated in TIER 1, which is nearly
+            content-free, while the load-bearing hypothesis lives in TIER 2 and is, in R247's own
+            words, VERIFIED RATHER THAN PROVED -- "the load-bearing hypothesis is nonzero-ness
+            and it is verified: min |Norm| over sporadic orbits = 512 > 0".  A formalization
+            would machine-check the trivial half and carry the substantive half as a HYPOTHESIS.
+            RECOMMENDATION: REGISTER; DO NOT SPAWN NOW; if spawned, spawn for TIER 1 plus a
+            CONDITIONAL statement with nonzero-ness EXPLICIT as a hypothesis -- honest, matching
+            the spine's fence discipline, and worth about a day of an opus formalizer.  SPINE
+            CONTEXT, MEASURED THIS ROUND: 46,247 lines of Lean across Proxigap/, zero sorry,
+            CodeCrystal.lean's type-level conventions the model to follow
+   FENCE   VERBATIM.  THE META-LAW IS REFUTED AND MAY NOT BE QUOTED, IN WHOLE OR IN ITS
+   [MAND]  "MOSTLY TRUE" FORM: R258's census is a banked counterexample among its own cites, and
+           a law with a counterexample is not a law with an exception.  THE FIVE INSTANCES KEEP
+           THEIR OWN GRADES AND NONE IS UPGRADED BY HAVING BEEN LISTED -- (iii) is COMMON-ACTOR
+           ONLY and "these are the same phenomenon" stays forbidden (R236's corrected scope).
+           WHAT SURVIVES IS R261a's REGISTRY, UNCHANGED AND STILL GRADED; no round may cite this
+           round as having consolidated it.  THE EXCEPTION CLAUSE IS REFUSED AND THE R266
+           COMPOSITION IS A RHYME -- inadmissible to the registry by its own admission rule --
+           and the harith re-description is ZERO BITS, family B, no route.  THE ABSENCE ENTRY IS
+           ONE ENTRY AT AN EXISTING GRADE, NOT A NEW GRADE, and R194's signature is NOT absorbed.
+           THE LEDGER.LEAN REGISTER IS A REGISTER: no formalizer is spawned, the estimate is an
+           estimate, and the honest assessment (Tier 1 near-vacuous, the content a verified
+           hypothesis) travels with any future commission.  A0 untouched.  THE COUNTING LAW: a
+           refuted meta-law, a registry entry and a formalization register supply no constraint,
+           bound or computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The session's proposed epigraph does not survive its own
+citations: **R258's horizon census, offered as the law's second instance, banks six distinct
+boundaries in five coordinates of which four are not observer-side and no two are the same** — a
+substrate-side plurality of exactly the kind the law says the model never has — and one counterexample
+was the pre-registered kill condition. The half that is true fails the other test: it restates
+R261a's costume registry with its four grades merged into one sentence, which is the loss the
+registry's admission rule was built to prevent, so **both of R214's tests fail, one each**. What
+remains is smaller and real: the registry stands unchanged and gains **one entry** — R267's single
+missing archimedean datum named by two debts, the four-names-one-referent grade extended to an absence
+with the widening flagged — the proposed strengthener is typed as a **rhyme** on a recomputed 896 /
+24 / 8, the harith re-description is priced at zero, and Ledger.lean is registered with the one
+sentence a future commission most needs: **the Lean value is in the tier that is nearly content-free,
+because the substantive hypothesis is verified rather than proved.**
