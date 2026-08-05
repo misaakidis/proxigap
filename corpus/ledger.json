@@ -14170,7 +14170,13 @@
       "code": [
         "experiments/r243_scope_torsor_window.py"
       ],
-      "edges": [],
+      "edges": [
+        {
+          "to": "THE.BANG.IS.AT.THE.OTHER.END.OF.THE.TOWER.GENESIS.IS.TYPE.ASCENT.AND.THE.RESIDUAL.TEMPERATURE.IS.ZERO.DOUBLY",
+          "kind": "needs",
+          "under": "The fence's leg 1 is verified verbatim against this row: \"RETRODICTION UNFOLDS, AND THE BANG IS WHERE RETRODICTION TERMINATES\", \"ONE TOWER, TWO READINGS -- A CRUNCH COMPUTED FORWARD, A BANG REMEMBERED BACKWARD\", branching COUNTED rather than ontic. The replacement warrant for the statistics leg composes R225(b)(i) (probability entering by COUNTING) with R152(a2)(ii) (\"THE TOTAL CREATED INFORMATION IS log2 C(n,t) BITS\"). Attribution stamp carried: \"the deepest memory, not an event witnessed\" is R160's gloss of R152, not R152's own wording -- the content is R152's and the phrase must be cited to R160."
+        }
+      ],
       "form_kind": "fence",
       "note": "R243 item (a), adjudicating notes/bright_end_window_scope.md section 0. Verification and the strain sweep in experiments/r243_scope_torsor_window.py, transcript ..._out.txt. THE PART WORTH REUSING: the brief's three legs were each checked against the ACTUAL banked sentence, and two of the three were mis-cited -- one of them (R223) nearly inverted, since R223's genesis item banks that sporadics are NOT in the initial configuration while the brief cited it as the warrant that the initial configuration's statistics are in scope. A fence assembled from remembered shapes would have banked a warrant that says close to the opposite of what it was cited for."
     },
@@ -14193,7 +14199,13 @@
       "code": [
         "experiments/r243_scope_torsor_window.py"
       ],
-      "edges": []
+      "edges": [
+        {
+          "to": "THE.SPORADIC.TWIST.TOTALITY.IS.A.THEOREM.THE.ODD.ROW.MECHANISM.AND.THE.GRID.CONFIRMS.THE.BANKED.TABLE",
+          "kind": "needs",
+          "under": "The refutation in the row's title rests on this banked row, in its own words: \"THE WINDOW FLAGSHIP IS REFUTED BY A ROW THE CORPUS ALREADY OWNS: the FULL ZERO PATTERN is unit-VARIANT and contains NO WINDOW WHATEVER, and it is not contrived -- it is exactly R241-PS's banked covariance law Z -> u^-1 Z\" (the grid's law \"Z(twist) = u^-1 Z WITH |Z| INVARIANT (1848/1848)\"). The relabelling-vs-fixed-read mechanism replaces \"gauge-variant only through the window\". NOTE THE TARGET'S OWN GRADE STAMP: its totality upgrade was hygiene-downgraded THEOREM -> DERIV."
+        }
+      ]
     },
     "THE.139.EXTENSION.CONFIRMS.CONDENSATION.AT.A.FIFTH.N.BUT.THE.SHARPENING.CLAIM.FAILS.THREE.WAYS.AND.THE.COUNTS.ARE.QUANTIZED": {
       "id": "THE.139.EXTENSION.CONFIRMS.CONDENSATION.AT.A.FIFTH.N.BUT.THE.SHARPENING.CLAIM.FAILS.THREE.WAYS.AND.THE.COUNTS.ARE.QUANTIZED",
@@ -14235,7 +14247,13 @@
       "code": [
         "experiments/r245_observer_curve.py"
       ],
-      "edges": [],
+      "edges": [
+        {
+          "to": "BRIGHTNESS.EXPIRES.AND.THE.BUNDLE.IS.TRIVIAL.AND.GAUGE.VARIANCE.ONLY.THROUGH.THE.WINDOW.IS.REFUTED.BY.A.BANKED.ROW",
+          "kind": "needs",
+          "under": "The row's own title says what it owes this target: FROBENIUS-FROZEN EXPLAINS R243's TRIVIALITY (the trivial-bundle finding banked there). The dependency carries a SCOPE FENCE in the source's own words: \"the brief says the kernel-torsor reading 'must inherit' R243's brightness-expiry bound, and IT MUST NOT -- the kernel acts at EVERY step on EVERY configuration and the fibre is a torsor at every image\", so the expiry bound stays on the bright sector and does not transfer to the kernel torsor."
+        }
+      ],
       "form_kind": "structure"
     },
     "THE.CRASH.BRACKET.IS.NOT.AN.OBSERVABLE.AND.THE.CONDENSATION.EVIDENCE.IS.A.MEASURED.VARIANCE.EXCESS.NOT.A.THRESHOLD": {
@@ -14348,7 +14366,13 @@
       "technique": "reading each named consult verbatim rather than from its shape, which is what showed R174 refutes what it is cited for and R176 deflates what it is cited as banking; then re-running each round's own decisive test (the absorption-in-v-steps precondition, the two-faces valuation identity, the B7 intertwining, the ledger-increment range, the B spectrum)",
       "track": "method",
       "volatility": 1,
-      "edges": [],
+      "edges": [
+        {
+          "to": "CHAOS.IS.THE.RENDERED.FACE.OF.ULTRAMETRIC.DESCENT.BUT.IT.IS.ABSENT.AT.FINITE.V",
+          "kind": "needs",
+          "under": "The headline verdict rests on reading this row's banked text against the brief: \"R174 IS A REFUTATION, NOT A BANK OF CHAOS: its headline reads 'the placement lands and then FAILS ITS OWN PRECONDITION TEST AT EVERY ADMISSIBLE INSTANCE: chaos needs an infinite state space, and on mu_n the squaring map absorbs EVERY orbit'\" -- absorbing in v steps, so chaos is ABSENT in-model and the two-faces split is what stands. The R250 round also logged its own R248 rediscovery of R174's banked 1.88-3.70 increments without citation; that correction travels with any R248-derived rate quote."
+        }
+      ],
       "form_kind": "audit"
     },
     "THE.Q.GREATER.THAN.ONE.LEDGER.EXISTS.AND.SHRINKS.THE.LEDGER.BUT.Q.SHRINKAGE.LOSES.TO.N.GROWTH.BY.FORTY.EIGHT.TIMES": {
@@ -14463,7 +14487,13 @@
       "technique": "deciding the GoE question by exhaustive preimage enumeration in both natural state-space categories; measuring the fold-twin and window-colliding relations and their intersection at one cell; and computing the symmetry group's action on the gamma-pencil exactly, with each identity verified numerically on random functions",
       "track": "method",
       "volatility": 1,
-      "edges": [],
+      "edges": [
+        {
+          "to": "BRIGHTNESS.EXPIRES.AND.THE.BUNDLE.IS.TRIVIAL.AND.GAUGE.VARIANCE.ONLY.THROUGH.THE.WINDOW.IS.REFUTED.BY.A.BANKED.ROW",
+          "kind": "needs",
+          "under": "The no-Garden-of-Eden headline rests on this row's banked content read against the brief: \"The brief claims GoE existence via brightness expiry (R243); R243's banked content is the OPPOSITE -- the fold restricted to the bright sector is ONTO the full weight-t configuration space, which is the anti-GoE property.\" A cited row refuting its citation -- the surjectivity at seven cells is what kills GoE states."
+        }
+      ],
       "form_kind": "audit"
     },
     "HORIZON.THERMODYNAMICS.WITHOUT.KILLING.STRUCTURE.AND.BOOKKEEPING.REPLACES.SYMMETRY.AT.TWO.INSTANCES.NOT.THREE": {
