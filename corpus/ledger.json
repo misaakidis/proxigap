@@ -14436,7 +14436,13 @@
       "technique": "recomputing both refutation witnesses independently in the cyclotomic ring; computing the witness-density curve exactly by full pass at n=16 against the sampled curve at n=32; and testing whether the sampled zero at q=4 discriminates death from continued decay by predicting the expected witness count under the alive hypothesis",
       "track": "prize",
       "volatility": 2,
-      "edges": [],
+      "edges": [
+        {
+          "to": "THE.IDEAL.LEDGER.DIES.AT.Q.NEAR.T.AND.THE.DEATH.IS.ARITHMETIC.NOT.A.WINDOW.ARTIFACT.BUT.THE.PRIZE.IS.ON.THE.LIVE.SIDE",
+          "kind": "needs",
+          "under": "R252 is the n-transfer test of R251's death finding: death REFUTED at (32,4) q=2,3 BY WITNESS (N(I2) = 2*193, N(I3) = 2*97, both independently verified), q=4,5 UNINFORMATIVE (0/610k against 0.055 expected -- zero is modal under both hypotheses). TWO STAMPS TRAVEL WITH THIS EDGE: (1) \"R251's RE-OPENING IS NOT RETRACTED: the straddle was real, death was real and D-window-controlled, and a re-opening that closes on evidence is the procedure working rather than failing\"; (2) \"A CORRECTION AGAINST R251 IS LOGGED AND OWED: R251 asserted with certainty that the n=32 representation 'EXISTS AND IS ALREADY BUILT' with 'THE MARGINAL COST THE HNF PASS ONLY'\" -- the unverified reusability assertion, corrected at R252. Typing closed back to 0.0000 on R251's own pre-written condition."
+        }
+      ],
       "form_kind": "audit"
     },
     "THE.FOLD.HAS.NO.GARDEN.OF.EDEN.STATES.AND.GAMMA.IS.RICHER.THAN.A.TWIST.WITH.THE.CANONICAL.FOLD.ITS.SYMMETRY.FIXED.POINT": {
