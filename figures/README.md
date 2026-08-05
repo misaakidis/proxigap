@@ -18,6 +18,10 @@ interpretation; names used are the corpus's banked names.
 | `ck_flat.png` | C(k) = I(left half ; right half) of the uniform weight-t ensemble after k folds (r231's machinery verbatim, including its asymmetric halving at odd domain size): (8,4), (16,8), (16,6) are constant to 4 decimals at every level; (12,6) is constant for two levels and drops 1.902 → 1.814 at the tower halt (domain 3). |
 | `quantization_levels.png` | The direct accidental-zero histograms (zero rows outside {0} ∪ window, counted in F_p): (16,6,2,97) value set {0,1,3,4,6} over 264 differences; (32,8,2,193) support ≤ 12: every value 0..15 realized over 3 036 064 differences, populations labelled; count 15 exceeds the char-0 ceiling 14. |
 | `invariance_grid.png` | The 5×4 measured invariance matrix at n = 16 (quantities: energy-spectrum multiset, weight, band indicator, sporadic-pair membership, syndrome level set; actions: fold, unit twist, negation, cyclic rotation), every cell a direct test with its changed/tested count; grades invariant / conditional / changes per the mechanical rule stated on the figure. Machine-readable copy: `invariance_grid.json` (per-cell counts, object ensembles, action definitions, and the verified covariance laws — all 100%: B7 decimation, twist-window covariance, Z ↦ u⁻¹Z). |
+| `comb_duality.png` | The four combs 1_{μ_d} at n = 16 (d = 2, 4, 8, 16), position beside \|DFT\|: each spectral support is exactly the dual comb (multiples of d — n/d rows, constant value d there; asserted), so \|supp f\|·\|supp f̂\| = d·(n/d) = 16 = n at every pair — the Donoho–Stark bound with equality. Contrast printed on the figure: all 264 banked sporadic deltas of (16,6,2,97) satisfy the bound strictly, min product 64. |
+| `comb_tower.png` | The comb on μ₈ at n = 32 and a generic weight-8 configuration under R159's fold, levels k = 0..4 (domains 32 → 2): at every level the folded comb is a constant multiple of the comb on the surviving subgroup (asserted; the constant is 8/#spikes) with \|supp f\|·\|supp f̂\| equal to the domain size — 32, 16, 8, 4, 2, saturated all the way down — while the generic configuration's spectrum changes shape at each fold and its products are 256, 128, 48, 16, 4, strictly above the domain at every level. |
+| `comb_resonance.png` | The measured merger staircase at n = 32 (v = 5): over all 31 offsets j, elementary pairs {0} vs {j} and shifted weight-4 pairs A vs A+j (A = {0,1,3,7}, DFT checked zero-free) both land on death step = v − v₂(j) = ρ(δ) + 1 with 0 mismatches over the 62 pairs — death step measured as the first k with fold^k 1_A = fold^k 1_B, ρ(δ) = max v₂ over supp δ̂ the measured spectral 2-adic depth (top axis; the two depths run in opposite directions). The staircase: v₂(j) = 0,1,2,3,4 → death step 5,4,3,2,1. Limits annotated: offset j = 16 (δ̂ on the odd rows only, ρ = 0) dies at k = 1; the μ₈ comb has fold^k ≠ 0 at every level k = 0..5, descending as a comb. |
+| `comb_receiver.png` | All divisors d \| 16: position support (multiples of n/d) and spectral support (multiples of d; asserted) against the band window {r < D}, D = 4 (gauge_orbits' band convention, so the DC row 0 is inside the window). Window intersections: d = 1 → 4/16 rows (3 non-DC), d = 2 → 2/8 rows (1 non-DC), d = 4, 8, 16 → row 0 only (0 non-DC) — inside {r < 4} those three differ only in the row-0 value (their weight d). |
 
 ## Variant notes (where a definition needed a choice)
 
@@ -43,6 +47,21 @@ interpretation; names used are the corpus's banked names.
   configurations the sum negates (−v leaves configuration space, 8008/8008
   changed); on the sign action's own domain (pair differences, sign = A↔B
   swap, r226 §2b) Σδ = 0 and \|supp δ\| are preserved 264/264.
+* **comb suite, spectral supports** — all DFT supports are complex-FFT
+  supports with a relative threshold 1e-8 (exact-zero rows of integer
+  vectors; the comb rows are additionally asserted against the exact dual
+  comb, multiples of d).
+* **comb_resonance, the two depth axes** — the bottom axis is the offset
+  depth v₂(j) with the banked R239 schedule death step = v − v₂(δ); the
+  top axis is the spectral 2-adic depth ρ(δ) = max v₂ over supp δ̂
+  (r = 0 counted as depth v) with death step = ρ + 1 (R257's banked tie).
+  For these pair families ρ = v − 1 − v₂(j); both readings are measured
+  and coincide, 0 mismatches. "Death step" = smallest k ≥ 1 with
+  fold^k 1_A = fold^k 1_B (R159's fold verbatim); the fold tower is run
+  to domain 1.
+* **comb_receiver, window** — the window is gauge_orbits' band {r < D} at
+  D = 4, which contains r = 0; since every comb occupies r = 0, visibility
+  is split on the figure into the DC row and non-DC rows.
 
 ## Validation gates run before any figure (asserts in `src/crystal.py` and the scripts)
 
@@ -54,3 +73,10 @@ interpretation; names used are the corpus's banked names.
 * gauge_orbits: sorted-spectrum multiset equality across all twists
   (< 1e-9); untwisted codeword support = {0,1,2,3} exactly.
 * invariance grid: all covariance laws verified at 100% (counts in the JSON).
+* comb suite: census16 re-asserted against the banked distribution
+  (comb_duality); Donoho–Stark equality at every divisor pair and ≥ n on
+  all 264 sporadic deltas; folded-comb shape and DS saturation asserted at
+  every tower level (comb_tower); death step = v − v₂(j) = ρ(δ) + 1 with
+  0 mismatches over all 62 pairs and the comb alive at all 6 levels
+  (comb_resonance); dual-comb spectral supports and the honest codeword's
+  {0,1,2,3} support re-asserted (comb_receiver).
