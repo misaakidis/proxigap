@@ -51903,3 +51903,145 @@ three reusable things and one durable negative: the unit-symmetry theorem and th
 kernel, the m-point law as a verified composition of two machine-checked inputs, and the death of the
 stabilizer-Gaussian correlator reading — **the comb is not structureless, it is simply not
 pair-factorizing.**
+
+---
+
+## R273 (phenomena first — the four-class sorting, the dimension-coupled third book, the dark phenomena raw) — **the round's sharpest claim types and its load-bearing novelty fails. THE REQUIRED MATTER-ERA EXPONENT IS d/2, EXACTLY, AT d = 3** — through matter dilution ρ_m ∝ a^{−d}, so the +3/2 the pacing diagnostic measured is a function of the *rendered* spatial dimension, and since both banked books are **d-free by construction** (a halving schedule on the tower; a combinatorial increment on cells), a substrate schedule matching it would be matching a dimension-carrying number with a dimension-free mechanism — a coincidence, not an explanation. **So the third book lives at stage 2 and inherits the dimension debt exactly as the Coulomb exponent does**, and the pacing wall gains a structural reason on top of R265e's measured negative. Class H fails both R214 tests: it merges a **debt** (R263's missing spectrum map) with a **no-referent** (R260's acoustic mechanism, whose peaks R165 refuses outright), and its "the missing equation is the wave equation" half restates R167's statics fence. The two-metric frame **dies** on duty (b) with no mechanism and on duty (c) at its premise. (2026-08-05)
+
+*Adjudicates `notes/phenomena_first_missing_parts.md`. Verification in
+`experiments/r273_phenomena_sorting.py`, transcript `..._out.txt`: the d/2 chain tabulated at five d;
+the two books' d-freedom; the class table with each assignment's owning row; the three ladder types;
+the dark phenomena's required referents; the three duties. Consult-backwards on R260 (the annotation
+AND the no-referent verdict, verbatim), R165 item a, R263c2(iii), R167's statics fence, R119/R218,
+R261d, R250/R205, R267, R272's typing, R162 (verbatim, including its fence 3), R51's kill, R240's
+fence, R170. **BIT-GAIN 0.***
+
+### R273.0 The adjudication
+
+```text
+   ITEM a   §2 TYPES, AND IT IS THE ROUND'S KEEPER.  THE CHAIN, ALL RENDERED-SIDE: pressureless
+   [MEAS]   matter dilutes by volume, rho_m ~ a^{-d}; Friedmann gives H^2 ~ rho_m, so H ~ a^{-d/2};
+            the diagnostic's variable is t_step = ln2/H ~ a^{+d/2}; and with mapping (i)'s a = 2^k,
+            d log2 t_step/dk = d/2.  AT d = 3 THAT IS EXACTLY THE +1.5000 THE BUILDER MEASURED, and
+            the builder's own closed form confirms the provenance: its era factor is
+            (3/2)*Omega_m(1+z)^3/(Omega_m(1+z)^3 + Omega_Lambda), and THE 3 IN (1+z)^3 IS THE d IN
+            a^{-d}.  THE LEVEL IS POLICED AS INSTRUCTED: this says WHERE THE EXPONENT LIVES, not
+            that anything derives it -- Friedmann and matter dilution are rendered-side, d is a
+            stage-2 parametrization input (R267), so the number +3/2 IS STAGE-2 DATA
+   ITEM a2  AND THE CONSEQUENCE TIGHTENS THE COUPLED DEBTS, AT THE HONEST STRENGTH.  BOTH BANKED
+   [MAND]   BOOKS ARE d-FREE BY CONSTRUCTION: R228g's Landauer halving counts bits erased per tick
+            on the tower (exponent -1 exactly), R248's ledger increments count accessible bits per
+            cell (exponent in [-0.1706, +0.1518]); neither has a spatial dimension anywhere in its
+            definition and neither could acquire one without an added input.  MEANWHILE BOTH
+            FEATURES OF THE TARGET ARE STAGE-2 DATA: the plateau is d/2 and the TURNOVER is set by
+            Omega_Lambda, which R265e already required as a second shape condition.  SO: a
+            substrate schedule matching +3/2 would be matching a DIMENSION-CARRYING number with a
+            DIMENSION-FREE mechanism -- a numerical coincidence, not an explanation.  THE THIRD
+            BOOK, IF IT IS TO EXPLAIN RATHER THAN COINCIDE, MUST CARRY d, HENCE LIVES AT STAGE 2
+            AND INHERITS THE DIMENSION DEBT -- exactly as R167's Coulomb exponent d-1 does, and by
+            R267's closure that debt can never be discharged from the substrate.  THE PACING WALL
+            NOW HAS A STRUCTURAL REASON ON TOP OF ITS MEASURED NEGATIVE.  STATED AS A CONDITIONAL,
+            NOT AN IMPOSSIBILITY: nothing here proves no substrate schedule can have exponent 3/2,
+            only that one which did would be coinciding rather than explaining
+   ITEM b   §1's SORTING BANKS AT THREE CLASSES AS A TABLE OF RE-CITES, ON R258's PRECEDENT ("no
+   [SUM]    row is upgraded by appearing in it").  CLASS N (native): ratio laws, quantization,
+            conservation, irreversibility -- R250/R205's z-reads-a-ratio, AngularMomentum.lean,
+            R157.  CLASS C (continuity): R261d's band-limitation, WITH that row's own fence that
+            its PHYSICS ROW IS EMPTY.  CLASS D (dimension-exponent): inverse-square, R167's Coulomb
+            d-1 ("the crystal has no dimension to supply it"), and now §2's d/2 as a third member.
+            Each assignment is a re-cite carrying its own grade
+   ITEM c   CLASS H FAILS BOTH R214 TESTS, AND IT IS THE BRIEF'S LOAD-BEARING NOVELTY.  (c1) THE
+   [MAND]   SCOPE FAILURE: the merger joins a DEBT to a NO-REFERENT.  R263c2(iii) banks a debt --
+            "the crystal's banked ladder is LINEAR in B and NO banked row produces a 1/n^2 ladder;
+            the Rydberg shape needs a map that does not exist" (the object exists, the map is
+            missing).  R260 banks a NO-REFERENT -- the acoustic mechanism needs a fluid, a sound
+            speed and a baseline, all banked-absent, with R165 item a quoted verbatim, "NO
+            SUBSTRATE PREDICTION OF THE PEAKS EXISTS, NONE IS CLAIMED, AND NONE SHOULD BE", and
+            the conclusion "SO THERE IS NOTHING WHOSE SPACING COULD BE OCTAVE OR HARMONIC".  A
+            MISSING MAP FOR AN EXISTING OBJECT AND A MISSING OBJECT ARE DIFFERENT GRADES; there is
+            no "octave->harmonic conversion problem" because there is nothing to convert, and
+            calling the peaks a DEBT re-grades a banked no-referent.  (c2) THE PREMISE IS ALSO
+            WRONG IN DETAIL: "substrate ladders render geometrically" is TRUE OF THE SHELLS
+            (boundaries at 2^j, ratio 2 -- R260(d)/R227) and FALSE OF THE ENERGY LADDER, which is
+            LINEAR (E(B) = (n/2)B, R263c's verified set equality).  And the targets are of THREE
+            types, not one: geometric shells, arithmetic peak spacing, reciprocal-square Rydberg.
+            (c3) THE RESTATEMENT FAILURE: "the missing equation is concretely the wave equation" --
+            a wave operator needs a SECOND TIME DERIVATIVE, and R167's statics fence already banks
+            "a force is dp/dt, and we have neither momentum nor a time derivative", with R119/R218's
+            kinetic absence beside it.  THE CLASS IS REFUSED; the sorting stands at three
+   ITEM d   §3(i)+(ii): a_0 ~ c H_0 IS NOT CLASS N, AND THE REFUSAL IS AT THE REFERENT.  Class N is
+   [MAND]   "rendered with NO missing parts"; the phenomenon's own quantity is an ACCELERATION, and
+            R167's statics fence bans it -- "a force is dp/dt, and we have neither momentum nor a
+            time derivative".  WHAT IS ADMISSIBLE IS THE SHAPE ONLY: a dimensionless O(1)
+            coincidence between a local scale and the global rate is ratio-shaped, which is the
+            corpus's favourite type (R250/R205) and rhymes with R158's early-arrival identity.  SO
+            THE PHENOMENON JOINS R165a3's AWAITING-RENDERING-MAPS CLASS with BOTH halves of the
+            membership rule missing -- what observable is the substrate quantity, and what
+            observable is its parameter.  NOT Class N, and no calibration is proposed
+   ITEM e   §3(iii): THE TWO-METRIC FRAME DIES, ON TWO OF ITS THREE DUTIES.  (e1) DUTY (b), THE
+   [MAND]   BULLET TEST: FAILED WITH NO MECHANISM.  A choice of metric datum is a choice of
+            OPERATOR, position-independent by construction, so a two-metric artifact says the same
+            thing everywhere at once and CANNOT separate spatially from the gas in a collision.
+            Producing separation would need the metric choice to be BOTH position-dependent AND
+            collision-sensitive; no such structure exists or is proposed.  (e2) DUTY (c): FAILS AT
+            THE PREMISE, in exactly the way R272's typing was written to prevent.  R272 typed the
+            two geometries as TRANSPORTED INPUTS -- D1 and D2 are two operators one CHOOSES to
+            build, and what was measured is that the Connes construction is FAITHFUL to whichever
+            is chosen.  THERE IS NO "THE RENDERED ALGEBRA HAS TWO METRICS"; there is "you get the
+            metric you build".  (e3) DUTY (a) is vacuously satisfied since the frame is refused --
+            and R162's dominance row could not have been enlisted anyway, being SPECTRAL
+            BOOKKEEPING ABOUT VISIBILITY, with its own fence (3) forbidding the frame's whole
+            shape: "a halo is a spatial distribution and the model supplies no substrate geometry
+            for one".  R162's deeper bar governs the entire section: "GRAVITATES HAS NO IN-MODEL
+            REFERENT", and R51's identification kill stands -- no in-model object IS dark matter.
+            THE FRAME IS NOT REGISTERED AS A LIVE QUESTION; WHAT IS REGISTERED IS THE OBLIGATION
+            IT FAILED -- a selection mechanism saying which phenomena read which metric datum, plus
+            a reason that mechanism could be position-dependent.  Without both, any future
+            two-metric proposal is a just-so story and this row is the standing answer
+   ITEM f   §4, THE REALITIES, IN ONE PARAGRAPH AND AT THE SURVIVING GRADE.  R233 banks that
+   [NAME]   rendering is gauge-dependent and that what is real is the invariant intersection.
+            R268 killed the singular-substrate meta-law but left its honest instances standing as
+            REGISTRY ENTRIES at four graded kinds.  SO THE SENTENCE THAT MAY BE WRITTEN IS AN
+            INSTANCE-PATTERN AND NOT A LAW: in the dark case the debated explanations -- particle
+            dark matter, modified inertia -- are candidate observer-side pluralities over what the
+            raw data actually pins, which is one ratio-shaped regularity plus one separation fact;
+            and the corpus's position is that BOTH halves await a rendering map (item d) and that
+            the in-model identification is dead (R51/R162).  NO META-LAW IS INVOKED, no
+            explanation is preferred, and nothing here is evidence about which explanation is
+            right -- the pattern is a bookkeeping observation about where plurality sits
+   FENCE   VERBATIM.  §2 SAYS WHERE THE EXPONENT LIVES AND DERIVES NOTHING: Friedmann and matter
+   [MAND]  dilution are RENDERED-SIDE, d is a stage-2 input, and the conclusion is a CONDITIONAL --
+           a substrate schedule with exponent 3/2 would coincide rather than explain.  R240's
+           FENCE TRAVELS WITH EVERY PACING NUMBER (the inputs are calibrations; an inconsistency
+           kills a mapping and not a model; a consistency would not have moved the rendering gate).
+           CLASS H IS REFUSED and no round may write "the CMB-peak debt": R260/R165 bank the peaks
+           as NO-REFERENT and "NONE SHOULD BE" claimed.  THE SORTING IS A TABLE OF RE-CITES (R258's
+           precedent) and upgrades no row.  a_0 ~ cH_0 IS NOT CLASS N -- the shape is admissible,
+           the quantity is no-referent, and the phenomenon sits in the awaiting-rendering-maps
+           class with both halves of the membership rule missing.  THE TWO-METRIC FRAME IS REFUSED,
+           NOT REGISTERED; only its missing selection mechanism is registered.  R162's FENCE 3 AND
+           R51's IDENTIFICATION KILL ARE UNTOUCHED AND GOVERN: no in-model object is dark matter,
+           GRAVITATES has no referent, and no halo geometry is claimed.  R170's VALUES REFUSAL IS
+           UNTOUCHED -- no constant is derived here, and a_0 is not priced.  Two-row on ALL
+           astronomy and cosmology [OK]; A0 untouched.  THE COUNTING LAW: a sorting table, a
+           conditional level-statement and two refusals supply no constraint, bound or computation
+           on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Starting from raw phenomena rather than explanations pays once
+and costs twice, which is the right ratio for a brainstorm: the payment is that **the pacing
+diagnostic's +3/2 is d/2 at d = 3**, so the exponent the missing third book must reproduce is a
+function of the rendered spatial dimension while both banked books are dimension-free by construction
+— **the third book therefore lives at stage 2 and inherits the dimension debt**, and the pacing wall
+stops being merely a measured negative and becomes a structural one. The costs are the two mergers:
+Class H would join a missing map to a missing object — R263's spectrum debt to R260's acoustic
+no-referent, whose peaks R165 refuses in advance — and its "the missing equation is the wave equation"
+half restates the statics fence that already says the model has neither momentum nor a time
+derivative; while the two-metric frame reads R272 backwards, since **there is no "the rendered algebra
+has two metrics", there is "you get the metric you build"**, and a position-independent choice of
+operator cannot separate from the gas in a collision. What the dark phenomena get instead is honest
+placement: the a₀ ~ cH₀ coincidence is **ratio-shaped and referent-less**, so it joins the
+awaiting-rendering-maps class with both halves of the membership rule missing, and the debated
+explanations are candidate observer-side pluralities over what the raw data actually pins — a
+bookkeeping observation, not a law, and not evidence for anyone's account.
