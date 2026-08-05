@@ -1,0 +1,408 @@
+THE CLIFF-GAP ATLAS -- the registered follow-on to the witness-density
+curve (builder d6c89b9; adjudicated R269 at aaf90fe; the atlas proposed in
+reasoner #11's consultation, commissioned verbatim).
+
+WHAT R269 FOUND AND THIS ATLAS EXTENDS.  R269 refuted the builder's q-framing
+of the residual factor R/d and exhibited the real covariate, quoted verbatim
+from item c:
+
+    "THE ACTUAL COVARIATE, TESTED HERE: THE CLIFF GAP.  Every cell whose
+    P_max sits within 3 bits of its largest ledger value has R/d in
+    [2.07, 2.58] (gaps 1.50, 1.67, 2.41); every cell that stops about 10
+    bits early has R/d in [0.47, 0.56] (gaps 9.92, 10.36, 10.83).  SIX
+    CELLS, TWO GROUPS, NO OVERLAP"
+
+THE GAP, DEFINED (R269's definition, used unchanged):
+
+    gap(cell) := log2(largest distinct ledger value) - log2(P_max)
+
+-- how many bits below the top of its own value list the cell's admissible
+ledger stops.  R269 typed R/d itself as AN ARTIFACT OF THE NULL'S
+NORMALIZATION (K(p) counts ledger values above P_max that cannot contribute
+witness primes in the measured regime), NOT a measurable and NOT a q-effect;
+that typing is inherited here unchanged.  The atlas measures the covariate
+RELATION over every cheap cell so the six-cell finding either generalizes
+into a usable predictor or returns to "six cells, unexplained".
+
+R275 (1249dac) is used where it is exact: the (32,4) q=2/3 ledgers were
+upgraded from R252's samples to EXACT full-pass figures -- P_max = 665,857
+and 257, witness-orbit densities 3.056057e-03 and 1.807906e-05, the q=3
+admissible ledger {97, 193, 257} in full, and DEATH at every q >= 4.  Those
+figures are CITED (verified against the banked transcript at the gate),
+never recomputed -- the recomputation is the 2-4h pass.  NOTE: the banked
+transcript does NOT record the maximum N(I_q) value at q = 2, 3, so the GAP
+of those two cells is NOT COMPUTABLE FROM CITED DATA and their rows say so
+-- stated, not silently capped.
+
+================================================================================
+PRE-REGISTRATION -- frozen before the atlas or any relation test was computed
+================================================================================
+
+DISCLOSURE, FIRST: feasibility prototyping (timing runs for the new cells)
+printed per-cell figures -- P_max, max value, densities -- for most of the
+new n = 8/16/32/64 cells before this header was frozen.  What had NOT been
+computed when the interpretations below were fixed: any R/d for any new
+cell, any Spearman coefficient, any knee scan, any closed-form test.  The
+pre-registration is therefore over the RELATION tests, and this disclosure
+is part of the record (the R269 discipline: log the exposure, do not
+pretend it away).
+
+THE SAMPLES.  R-sample := alive cells with a computed gap AND a computed
+R/d.  D-sample := alive cells with a computed gap (mass density is exact
+for every one).  R/d is computed exactly as in witness_density_decay.py
+(same dyadic machinery, same linear-regime definition: windows with
+0 < d_meas < 0.5 and null mu > 0), so the six banked cells must reproduce
+their R269 values at the gate before any new cell is trusted.
+
+THE TWO REGISTERED READINGS, thresholds fixed now:
+
+  (i) MONOTONE-WITH-KNEE fires iff BOTH:
+        - Spearman rank correlation between gap and R/d over the R-sample
+          satisfies |rho_S| >= 0.7, AND
+        - a single threshold g* exists such that the rule
+          "gap <= g*  =>  R/d >= 1;  gap > g*  =>  R/d < 1"
+          misclassifies at most 1 R-sample cell.
+      Consequence if it fires: witness density is PREDICTABLE from the
+      cell's ledger summary, and future sweep-spending decisions become
+      computations (grade a planned sweep from the predicted R/d band
+      before spending).
+  (ii) STRUCTURELESS SCATTER fires iff |rho_S| < 0.4 OR the best g*
+      misclassifies >= 3 cells.  Consequence: the covariate story dies;
+      R269's finding returns to "six cells, unexplained" -- equally
+      banked, said plainly.
+  Between the two bands (0.4 <= |rho_S| < 0.7, or exactly 2
+  misclassifications): the verdict is PARTIAL, reported as measured,
+  and NEITHER registered reading banks.
+
+  SECONDARY (descriptive, no verdict attached): Spearman between gap and
+  MASS DENSITY over the D-sample -- the commission's "density against
+  gap" plot-data carries both columns; the verdict clause is (i)/(ii)
+  on the R-sample because R/d is the coordinate R269's finding is
+  stated in.
+
+THE CLOSED-FORM QUESTION (reasoner #11's underexplored item 2c), with the
+failure mode pre-declared:
+
+  (a) Is the gap a function of (n, q, D) alone?  Test: group cells by
+      (n, q, D); if any group shows a gap range wider than 0.5 bits the
+      answer is NO by counterexample.
+  (b) Does the TOP endpoint (max ledger value) have a closed form?  Test
+      the archimedean bound (2t)^phi and the family form (4t)^(phi/2)
+      against every measured cell; report exactly where each holds and
+      where it breaks.
+  (c) Does the BOTTOM endpoint (P_max) have a closed form?  Candidates
+      tested: the largest admissible prime <= max value; a fixed fraction
+      of the max value's bits.  NOTE THE STRUCTURAL POINT: by the measured
+      equivalence (E) (witness_density_decay gate: N(p) > 0 <=> p is an
+      admissible ledger prime), P_max IS the largest witness prime.  So
+      if (c) fails, computing the gap REQUIRES the factored enumeration
+      -- which is the computation that finds all the witness primes
+      anyway.  PRE-DECLARED FAILURE MODE: in that case the verdict is
+      CIRCULAR and the atlas is DESCRIPTIVE ONLY (a lookup, not a
+      predictor from (n, t, q) without enumeration).
+
+THE R279 METHOD RULE (a null for a conditioned sample must carry the
+sample's forced conditioning) applied to the one null comparison here:
+R/d compares measured witness primes below P_max against a null whose
+K(p) counts EVERY ledger value -- including values with no admissible
+factor at all, which (E) forbids from ever producing a witness prime.
+The conditioned variant R_cond restricts the null's value list to values
+with at least one admissible prime factor (the conditioning the
+measurement forces).  R_cond IS CARRIED AS A SENSITIVITY COLUMN ONLY
+(the R275 precedent: rho' as sensitivity, never re-registered): the
+registered coordinate remains R/d, because R269's banked finding is
+stated in R/d and the atlas must be commensurable with it.
+
+EXACTNESS AND DETERMINISM.  Every ledger is exact integer arithmetic:
+IdealCell (pair-orbit enumeration + HNF lattice index) and WLedger
+(folded-witness enumeration, 2-prime CRT + third-prime validation +
+Bareiss spot-checks) reused verbatim from witness_density_decay.py /
+ledger_n32_and_q2.py; the two new large cells ((32,3) and (64,2) at q=1)
+use the same folded-witness representation with exact base-7/base-5
+injective hashes (asserted to round-trip), 2- or 3-prime CRT norms with
+an independent validation prime, and deterministic factorization
+(Miller-Rabin witnesses to 37 -- deterministic far beyond 2^64 -- +
+Pollard rho, every factor re-verified and re-multiplied).  Floats appear
+only in null predictions and printed ratios.  No randomness, no
+wall-clock, no date in the output: two runs are byte-identical
+(progress goes to stderr).
+
+COVERAGE AND COSTS (stated, no silent caps):
+  ENUMERATED EXACTLY: n=4 t=2; n=8 t=2,3,4; n=16 t=2..8; n=32 t=2 --
+  each swept q = 1 upward until the first DEAD cell plus one
+  propagation-check cell, capped at q <= 5; n=32 t=3 q=1 and n=64 t=2
+  q=1 (folded-witness machinery); n=32 t=4 q=1 (WLedger, full).
+  CITED EXACT (R275): (32,4) q=2,3 densities and P_max; q>=4 death.
+  NOT RUN, with costs: (32,3) q>=2 and (64,2) q>=2 (HNF over 1.4M/0.7M
+  w-classes, ~hours in pure Python); (32,4) q>=2 recomputation (the
+  banked 2-4h pass); (32,t>=5), (64,t>=3) (enumerations from 10^10
+  pairs upward); (64,2) R/d is PARTIAL -- windows sieved to 2^31 only,
+  P_max = 2^36.15 makes the full sieve ~4G slots.
+
+==============================================================================
+0. GATE -- banked figures reproduced, citations verified, before anything new
+==============================================================================
+  (16,4) q=1: P_max 15,761 (banked 15,761)  MATCH
+  (16,6) q=1: P_max 104,593 (banked 104,593)  MATCH
+  (16,8) q=1: P_max 577 (banked 577)  MATCH
+  (32,4) q=1: w-orbits 752,786 (banked 752,786); P_max 473,384,129 (banked 473,384,129)  MATCH
+
+  R269's SIX CELLS -- gap and R/d recomputed by this run's own machinery:
+          cell  gap here   R269  R/d here   R269   check
+    (16,6) q=1      1.50   1.50     2.074  2.074   MATCH
+    (16,4) q=1      1.67   1.67     2.084  2.084   MATCH
+    (32,4) q=1      2.41   2.41     2.583  2.583   MATCH
+    (16,8) q=1      9.92   9.92     0.472  0.472   MATCH
+    (16,6) q=2     10.36  10.36     0.560  0.560   MATCH
+    (16,4) q=2     10.83  10.83     0.547  0.547   MATCH
+
+  R275 CITATIONS -- the exact (32,4) q=2/3 figures verified against the banked
+  transcript experiments/witness_search_32_4_q4_out.txt (29dd29e, adjudicated 1249dac):
+             q=2 P_max: 'P_max(32,4,q=2) = 665,857'  FOUND
+             q=3 P_max: 'P_max(32,4,q=3) = 257'  FOUND
+     q=2 witness count: 'q=2: witness orbits 35,160 / 11,505,022'  FOUND
+     q=3 witness count: 'q=3: witness orbits 208 / 11,505,022'  FOUND
+       q=3 full ledger: 'the q=3 admissible ledger, in full: [97, 193, 257]'  FOUND
+             q=4 death: 'q=4: witness orbits 0 / 11,505,022'  FOUND
+            population: 'EXACT pair-orbit population: 11,505,022'  FOUND
+
+  GATE: PASSED
+
+==============================================================================
+1. THE ATLAS -- every cheap cell, q swept to first death + one check, cap q <= 5
+==============================================================================
+
+  units: pair-orbit (n<=32 enumerated cells), w-orbit ((32,4) q=1), w-class ((32,3), (64,2)).
+  The ledger VALUE list -- what the gap and the null read -- is unit-independent; densities
+  are reported mass-weighted (ordered-pair weights) so every cell is comparable.
+
+          cell  D       unit      rows     pair mass      K  top(bits)        P_max    gap  massdens
+     (4,2) q=1  2 pair-orbit         1             4      1       3.00         DEAD     --   0.00000
+     (4,2) q=2  4 pair-orbit         2             6      2       4.00         DEAD     --   0.00000
+     (8,2) q=1  2 pair-orbit        27           408      8       6.00           17   1.91   0.15686
+     (8,2) q=2  4 pair-orbit        29           420      6       8.00         DEAD     --   0.00000
+     (8,2) q=3  4 pair-orbit        29           420      6       8.00         DEAD     --   0.00000
+     (8,3) q=1  2 pair-orbit        37           560     10       7.17           17   3.08   0.22857
+     (8,3) q=2  4 pair-orbit        37           560      4       7.17         DEAD     --   0.00000
+     (8,3) q=3  4 pair-orbit        37           560      4       7.17         DEAD     --   0.00000
+     (8,4) q=1  2 pair-orbit         5            64      3       7.00         DEAD     --   0.00000
+     (8,4) q=2  4 pair-orbit         6            68      4      10.00         DEAD     --   0.00000
+    (16,2) q=1  2 pair-orbit       343        10,864     24      12.00          337   3.60   0.61267
+    (16,2) q=2  4 pair-orbit       347        10,920     10      16.00         DEAD     --   0.00000
+    (16,2) q=3  4 pair-orbit       347        10,920     10      16.00         DEAD     --   0.00000
+    (16,3) q=1  2 pair-orbit     5,019       160,160     97      14.34        4,049   2.36   0.75604
+    (16,3) q=2  4 pair-orbit     5,019       160,160     20      14.34           97   7.74   0.03676
+    (16,3) q=3  4 pair-orbit     5,019       160,160     10      14.34         DEAD     --   0.00000
+    (16,3) q=4  8 pair-orbit     5,019       160,160      8      14.34         DEAD     --   0.00000
+    (16,4) q=1  2 pair-orbit    28,175       900,480    283      15.61       15,761   1.67   0.83753
+    (16,4) q=2  4 pair-orbit    28,202       900,888     49      20.00          577  10.83   0.02806
+    (16,4) q=3  4 pair-orbit    28,202       900,888     26      20.00           17  15.91   0.00206
+    (16,4) q=4  8 pair-orbit    28,204       900,900     16      24.00         DEAD     --   0.00000
+    (16,4) q=5  8 pair-orbit    28,204       900,900     16      24.00         DEAD     --   0.00000
+    (16,5) q=1  2 pair-orbit    63,119     2,018,016    534      17.05       43,793   1.63   0.88794
+    (16,5) q=2  4 pair-orbit    63,119     2,018,016     58      17.05        1,409   6.59   0.02892
+    (16,5) q=3  4 pair-orbit    63,119     2,018,016     14      10.34           17   6.25   0.00089
+    (16,5) q=4  8 pair-orbit    63,119     2,018,016     11      10.34         DEAD     --   0.00000
+    (16,5) q=5  8 pair-orbit    63,119     2,018,016      7       8.00         DEAD     --   0.00000
+    (16,6) q=1  2 pair-orbit    52,591     1,681,120    684      18.17      104,593   1.50   0.90511
+    (16,6) q=2  4 pair-orbit    52,628     1,681,680     60      22.34        4,049  10.36   0.03010
+    (16,6) q=3  4 pair-orbit    52,628     1,681,680     32      22.34           17  18.25   0.00259
+    (16,6) q=4  8 pair-orbit    52,628     1,681,680     20      22.34           17  18.25   0.00038
+    (16,6) q=5  8 pair-orbit    52,628     1,681,680     14      22.34         DEAD     --   0.00000
+    (16,7) q=1  2 pair-orbit    12,902       411,840    386      19.23      205,553   1.58   0.87661
+    (16,7) q=2  4 pair-orbit    12,902       411,840     25      19.23          881   9.45   0.02782
+    (16,7) q=3  4 pair-orbit    12,902       411,840      9      14.34         DEAD     --   0.00000
+    (16,7) q=4  8 pair-orbit    12,902       411,840      5      13.61         DEAD     --   0.00000
+    (16,8) q=1  2 pair-orbit       408        12,800     23      19.09          577   9.92   0.56000
+    (16,8) q=2  4 pair-orbit       413        12,864     12      22.00           17  17.91   0.02985
+    (16,8) q=3  4 pair-orbit       413        12,864     10      22.00         DEAD     --   0.00000
+    (16,8) q=4  8 pair-orbit       414        12,868     11      28.00         DEAD     --   0.00000
+    (32,2) q=1  2 pair-orbit     3,375       215,520     90      24.00      194,977   6.43   0.76496
+    (32,2) q=2  4 pair-orbit     3,383       215,760     15      32.00         DEAD     --   0.00000
+    (32,2) q=3  4 pair-orbit     3,383       215,760     15      32.00         DEAD     --   0.00000
+    (32,3) q=1  2    w-class 1,433,664    18,123,840  1,992      28.68   14,394,433   4.90   0.92618
+    (64,2) q=1  2    w-class   698,368     3,811,264    369      48.00 76,293,591,169  11.85   0.86836
+    (32,4) q=1  2    w-orbit   752,786   736,270,080 27,736      31.23  473,384,129   2.41   0.97282
+
+  CITED ROWS (R275 exact; gap NOT COMPUTABLE from cited data -- the banked transcript
+  does not record max N(I_q), and recomputing it is the 2-4h pass):
+    (32,4) q=2  4 pair-orbit 11,505,022   736,281,000      ? not recorded      665,857    n/a   0.00302
+    (32,4) q=3  4 pair-orbit 11,505,022   736,281,000      ? not recorded          257    n/a   0.00002
+    (32,4) q=4  4 pair-orbit 11,505,022   736,281,000                           DEAD     --   0.00000   [R275: death, propagates to all q >= 4]
+
+==============================================================================
+2. PLOT-DATA -- density and R/d against the gap (log2 axes); R269's six cells marked
+==============================================================================
+          cell    gap  massdens  log2(md)  scandens              R     R/d  R_cond #win  band
+    (16,6) q=1   1.50   0.90511     -0.14   0.20793 exact    16.03   2.074  16.723    3  R269-high  <-- R269 banked
+    (16,7) q=1   1.58   0.87661     -0.19   0.08187 exact    14.52   1.900  15.326    5  R269-high
+    (16,5) q=1   1.63   0.88794     -0.17   0.34155 exact    18.03   2.398  18.796    3  R269-high
+    (16,4) q=1   1.67   0.83753     -0.26   0.44690 exact    16.20   2.084  17.801    1  R269-high  <-- R269 banked
+     (8,2) q=1   1.91   0.15686     -2.67   1.00000 exact      n/a     n/a     n/a    0  R269-high
+    (16,3) q=1   2.36   0.75604     -0.40   0.51515 exact    22.64   2.953  27.244    1  R269-high
+    (32,4) q=1   2.41   0.97282     -0.04   0.00855 exact    39.41   2.583  39.905    9  R269-high  <-- R269 banked
+     (8,3) q=1   3.08   0.22857     -2.13   1.00000 exact      n/a     n/a     n/a    0  between
+    (16,2) q=1   3.60   0.61267     -0.71   0.71429 exact    12.82   1.782  23.038    1  between
+    (32,3) q=1   4.90   0.92618     -0.11   0.01730 exact    32.83   2.160  34.788    8  between
+    (16,5) q=3   6.25   0.00089    -10.14   1.00000 exact      n/a     n/a     n/a    0  between
+    (32,2) q=1   6.43   0.76496     -0.39   0.03321 exact    18.60   1.240  29.294    7  between
+    (16,5) q=2   6.59   0.02892     -5.11   0.48148 exact     6.80   0.967   8.413    2  between
+    (16,3) q=2   7.74   0.03676     -4.77   1.00000 exact      n/a     n/a     n/a    0  between
+    (16,7) q=2   9.45   0.02782     -5.17   0.35294 exact     8.64   1.198  12.964    2  R269-low
+    (16,8) q=1   9.92   0.56000     -0.84   0.50000 exact     3.17   0.472   5.884    2  R269-low  <-- R269 banked
+    (16,6) q=2  10.36   0.03010     -5.05   0.16667 exact     3.60   0.560   6.287    4  R269-low  <-- R269 banked
+    (16,4) q=2  10.83   0.02806     -5.16   0.58333 exact     3.44   0.547   5.999    2  R269-low  <-- R269 banked
+    (64,2) q=1  11.85   0.86836     -0.20  1.88e-06  HEUR    23.70  0.782*  28.849   16  R269-low
+    (16,4) q=3  15.91   0.00206     -8.92   1.00000 exact      n/a     n/a     n/a    0  R269-low
+    (16,8) q=2  17.91   0.02985     -5.07   1.00000 exact      n/a     n/a     n/a    0  R269-low
+    (16,6) q=3  18.25   0.00259     -8.59   1.00000 exact      n/a     n/a     n/a    0  R269-low
+    (16,6) q=4  18.25   0.00038    -11.36   1.00000 exact      n/a     n/a     n/a    0  R269-low
+
+  * = PARTIAL (windows sieved to 2^31 only; P_max above the sieve cap).
+  band: R269-high = gap < 3 (banked R/d 2.07-2.58); R269-low = gap > 9 (banked 0.47-0.56);
+  between = the region the six banked cells left empty -- the atlas's new territory.
+
+==============================================================================
+3. THE RELATION TESTS -- strictly per the pre-registration
+==============================================================================
+  R-sample: 15 cells with gap and R/d.
+  TEST 1a  Spearman(gap, R/d) = -0.786   (monotone needs |rho| >= 0.7; scatter fires below 0.4)
+  TEST 1b  best knee g* = 6.51 bits; rule 'gap <= g* => R/d >= 1' misclassifies 1 of 15
+           misclassified: (16,7) q=2 (gap 9.45, R/d 1.198)
+  VERDICT (pre-registered): (i) MONOTONE-WITH-KNEE
+
+  SECONDARY (descriptive): Spearman(gap, mass density) = -0.697 over 23 alive cells
+  R279 sensitivity: R_cond (null restricted to admissible-support values) is printed per cell
+  above; it does not replace R/d and no verdict reads it (registered coordinate unchanged).
+
+==============================================================================
+4. IS THE GAP COMPUTABLE IN CLOSED FORM FROM (n, q, D)?  (item 2c, failure mode pre-declared)
+==============================================================================
+  (a) function of (n, q, D) alone?
+      (n,q,D) = (8, 1, 2): gaps (8,2) 1.91, (8,3) 3.08   range 1.17 bits > 0.5 -- COUNTEREXAMPLE
+      (n,q,D) = (16, 1, 2): gaps (16,6) 1.50, (16,7) 1.58, (16,5) 1.63, (16,4) 1.67, (16,3) 2.36, (16,2) 3.60, (16,8) 9.92   range 8.42 bits > 0.5 -- COUNTEREXAMPLE
+      (n,q,D) = (16, 2, 4): gaps (16,5) 6.59, (16,3) 7.74, (16,7) 9.45, (16,6) 10.36, (16,4) 10.83, (16,8) 17.91   range 11.33 bits > 0.5 -- COUNTEREXAMPLE
+      (n,q,D) = (16, 3, 4): gaps (16,5) 6.25, (16,4) 15.91, (16,6) 18.25   range 12.00 bits > 0.5 -- COUNTEREXAMPLE
+      (n,q,D) = (32, 1, 2): gaps (32,4) 2.41, (32,3) 4.90, (32,2) 6.43   range 4.02 bits > 0.5 -- COUNTEREXAMPLE
+      ANSWER: NO -- refuted by counterexample; t enters
+
+  (b) the TOP endpoint (max ledger value), against two candidate forms:
+              cell  top(bits)  (2t)^phi  (4t)^(phi/2)  match
+         (4,2) q=1       3.00      4.00          3.00  EXACT (4t)^(phi/2)
+         (4,2) q=2       4.00      4.00          3.00  
+         (8,2) q=1       6.00      8.00          6.00  EXACT (4t)^(phi/2)
+         (8,2) q=2       8.00      8.00          6.00  
+         (8,2) q=3       8.00      8.00          6.00  
+         (8,3) q=1       7.17     10.34          7.17  EXACT (4t)^(phi/2)
+         (8,3) q=2       7.17     10.34          7.17  EXACT (4t)^(phi/2)
+         (8,3) q=3       7.17     10.34          7.17  EXACT (4t)^(phi/2)
+         (8,4) q=1       7.00     12.00          8.00  
+         (8,4) q=2      10.00     12.00          8.00  
+        (16,2) q=1      12.00     16.00         12.00  EXACT (4t)^(phi/2)
+        (16,2) q=2      16.00     16.00         12.00  
+        (16,2) q=3      16.00     16.00         12.00  
+        (16,3) q=1      14.34     20.68         14.34  EXACT (4t)^(phi/2)
+        (16,3) q=2      14.34     20.68         14.34  EXACT (4t)^(phi/2)
+        (16,3) q=3      14.34     20.68         14.34  EXACT (4t)^(phi/2)
+        (16,3) q=4      14.34     20.68         14.34  EXACT (4t)^(phi/2)
+        (16,4) q=1      15.61     24.00         16.00  
+        (16,4) q=2      20.00     24.00         16.00  
+        (16,4) q=3      20.00     24.00         16.00  
+        (16,4) q=4      24.00     24.00         16.00  
+        (16,4) q=5      24.00     24.00         16.00  
+        (16,5) q=1      17.05     26.58         17.29  
+        (16,5) q=2      17.05     26.58         17.29  
+        (16,5) q=3      10.34     26.58         17.29  
+        (16,5) q=4      10.34     26.58         17.29  
+        (16,5) q=5       8.00     26.58         17.29  
+        (16,6) q=1      18.17     28.68         18.34  
+        (16,6) q=2      22.34     28.68         18.34  
+        (16,6) q=3      22.34     28.68         18.34  
+        (16,6) q=4      22.34     28.68         18.34  
+        (16,6) q=5      22.34     28.68         18.34  
+        (16,7) q=1      19.23     30.46         19.23  EXACT (4t)^(phi/2)
+        (16,7) q=2      19.23     30.46         19.23  EXACT (4t)^(phi/2)
+        (16,7) q=3      14.34     30.46         19.23  
+        (16,7) q=4      13.61     30.46         19.23  
+        (16,8) q=1      19.09     32.00         20.00  
+        (16,8) q=2      22.00     32.00         20.00  
+        (16,8) q=3      22.00     32.00         20.00  
+        (16,8) q=4      28.00     32.00         20.00  
+        (32,2) q=1      24.00     32.00         24.00  EXACT (4t)^(phi/2)
+        (32,2) q=2      32.00     32.00         24.00  
+        (32,2) q=3      32.00     32.00         24.00  
+        (32,3) q=1      28.68     41.36         28.68  EXACT (4t)^(phi/2)
+        (64,2) q=1      48.00     64.00         48.00  EXACT (4t)^(phi/2)
+        (32,4) q=1      31.23     48.00         32.00  
+      at q=1, (4t)^(phi/2) holds exactly at: (4,2) q=1, (8,2) q=1, (8,3) q=1, (16,2) q=1, (16,3) q=1, (16,7) q=1, (32,2) q=1, (32,3) q=1, (64,2) q=1
+      and breaks at: (8,4) q=1, (16,4) q=1, (16,5) q=1, (16,6) q=1, (16,8) q=1, (32,4) q=1
+      MEASURED, NOT A THEOREM, stated at the strength the data supports: the hold set at
+      q=1 is exactly {t <= 3} union {t = n/2 - 1}; it breaks at every t in 4..n/2 except
+      n/2 - 1; and where it holds it can persist at q >= 2 (the table's own EXACT rows at
+      q >= 2 -- the top survives the ideal shrinkage there).  The archimedean bound
+      (2t)^phi is never attained.  Either way this is ONE endpoint on a subfamily; the
+      gap needs both.
+
+  (c) the BOTTOM endpoint (P_max), against the candidates:
+              cell        P_max  largest adm p <= top  P_max/top bits
+         (8,2) q=1           17                    41           0.681
+         (8,3) q=1           17                   137           0.570
+        (16,2) q=1          337                 4,049           0.700
+        (16,3) q=1        4,049                20,641           0.836
+        (16,3) q=2           97                20,641           0.460
+        (16,4) q=1       15,761                50,129           0.893
+        (16,4) q=2          577             1,048,433           0.459
+        (16,4) q=3           17             1,048,433           0.204
+        (16,5) q=1       43,793               135,409           0.904
+        (16,5) q=2        1,409               135,409           0.614
+        (16,5) q=3           17                 1,249           0.395
+        (16,6) q=1      104,593               295,313           0.918
+        (16,6) q=2        4,049             5,308,273           0.536
+        (16,6) q=3           17             5,308,273           0.183
+        (16,6) q=4           17             5,308,273           0.183
+        (16,7) q=1      205,553               614,609           0.918
+        (16,7) q=2          881               614,609           0.509
+        (16,8) q=1          577               557,041           0.481
+        (16,8) q=2           17             4,193,633           0.186
+        (32,2) q=1      194,977            16,777,153           0.732
+        (32,3) q=1   14,394,433           429,981,089           0.829
+        (64,2) q=1 76,293,591,169     (top > sieve cap)           0.753
+        (32,4) q=1  473,384,129     (top > sieve cap)           0.923
+      Candidate 1 (largest admissible prime <= top): wrong everywhere it is checkable.
+      Candidate 2 (fixed fraction of the top's bits): the fraction is not constant (column 4).
+
+  THE STRUCTURAL POINT, AND THE PRE-DECLARED VERDICT.  By the measured equivalence (E),
+  P_max IS the largest witness prime -- the maximum of exactly the set the enumeration
+  exists to find.  No tested closed form predicts it, so computing the gap requires
+  factoring the enumerated ledger, which is the computation that finds every witness
+  prime anyway.  VERDICT: CIRCULAR -- THE ATLAS IS DESCRIPTIVE, NOT A PREDICTOR from
+  (n, t, q) without enumeration.  (The one exception is the top's (4t)^(phi/2) family
+  form, which predicts one endpoint on a measured family and neither endpoint in general.)
+
+==============================================================================
+5. COVERAGE -- what was run, what was cited, what was not run and why
+==============================================================================
+  enumerated exactly: 46 cells (23 alive, 23 dead), q swept to first death
+  + one propagation check, cap q <= 5.
+  cited exact (R275): (32,4) q=2,3 (P_max 665,857 / 257, densities, the full q=3 ledger)
+  and the q>=4 death -- gap not computable from cited data (max N(I_q) unrecorded).
+  NOT RUN, costs stated: (32,3) q>=2 and (64,2) q>=2 (HNF over 1.43M / 0.70M w-classes,
+  hours in pure Python); (32,4) q>=2 recomputation (the banked 2-4h pass); (32,t>=5),
+  (64,t>=3) (>= 10^10 ordered pairs); (64,2)'s R/d is PARTIAL (sieve capped at 2^31,
+  P_max = 2^36.15).
+
+==============================================================================
+6. VERDICTS -- strictly per the pre-registration, nothing else
+==============================================================================
+  (i)/(ii): (i) MONOTONE-WITH-KNEE
+      Spearman(gap, R/d) = -0.786 on 15 cells; best knee g* = 6.51 bits with 1 misclassification(s).
+  (2c): CIRCULAR -- the atlas is descriptive only; the gap's bottom endpoint is the
+      largest witness prime itself and no tested closed form predicts it.
+  R269's six banked cells reproduce exactly (gate) and their two bands are marked in
+  the plot-data; whether the new cells respect, fill, or break the bands is section 3's
+  number, not this line's prose.
+
+  FENCES: prize-lane arithmetic -- a measurement, not a route; nothing feeds BIT-GAIN;
+  no claim rows (reasoner #11 adjudicates); R/d remains R269's ARTIFACT-typed diagnostic
+  coordinate, not a new measurable; no gate attached to any finding here; corpus/ and
+  notes/ untouched.
