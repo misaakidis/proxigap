@@ -51204,3 +51204,75 @@ with the widening flagged — the proposed strengthener is typed as a **rhyme** 
 24 / 8, the harith re-description is priced at zero, and Ledger.lean is registered with the one
 sentence a future commission most needs: **the Lean value is in the tier that is nearly content-free,
 because the substantive hypothesis is verified rather than proved.**
+
+---
+
+## §R266-LEAN (the formalization of R266b) — **R266's pencil-degeneracy theorem is now MACHINE-CHECKED: `Proxigap/Domain/FoldGammaInjective.lean`, zero `sorry`, no new axioms.** The paper proof closed without a gap; the one visible seam — the paper's division by `x − γ` and its separate `x = γ` branch — is not a gap but an artifact of dividing, and the Lean proof removes it by running the six ternary sign patterns directly. **BIT-GAIN 0.0000: the formalization adds durability, not bits.** (2026-08-05)
+
+*Formalizes R266 item b (the `[THM]` row `FOR.EVERY.NONZERO.GAMMA.THE.FOLD.IS.INJECTIVE.ON.CONFIGURATIONS...`).
+No new mathematics, no new object, no route. The module reuses the spine's own
+`Smooth.foldGamma` (M7's machine-checked `foldγ = foldE + γ·foldO`, `Domain/Fold.lean` §10)
+and adds exactly one definition the spine did not own: `Smooth.indic`, the indicator word of a
+configuration. Full `lake build` green at 3,708 jobs.*
+
+### §R266-LEAN.0 What is checked
+
+```text
+   ITEM a   THE THEOREM, VERBATIM AND UNWEAKENED.  Smooth.eq_of_foldGamma_indic_eq:
+   [THM]
+
+              1 <= D.v  ->  gamma != 0  ->  A.card = B.card  ->
+              foldGamma hv gamma (indic A) = foldGamma hv gamma (indic B)  ->  A = B
+
+            for A B : Finset of domain points.  The hypotheses are EXACTLY R266's: depth >= 1
+            (which the spine's two_ne_zero' converts into char F != 2, the paper's "p odd") and
+            gamma != 0; "0 not in mu_n" is structural (ne_zero_of_mem) and needs no hypothesis.
+            NO n-DEPENDENCE AND NO t-DEPENDENCE: neither n nor t appears in the statement or in
+            any proof.  Companions: foldGamma_indic_injOn (the Set.InjOn form on the t-subsets,
+            for every t) and foldCollisionSet_ncard_eq_zero (N_fold(gamma) = 0 literally, as the
+            cardinality of R266's own census set foldCollisionSet)
+   ITEM b   THE PAPER PROOF CLOSED.  NO GAP WAS FOUND, and the one place a gap could have hidden
+   [THM]    is where the pencil formalization is cleaner than the pencil paper.  R266's proof
+            divides by (x - gamma) and therefore carries a separate x = gamma branch, in which
+            "2*gamma*delta(gamma) = 0, so delta(gamma) = 0 with delta(-gamma) free".  THAT
+            BRANCH IS NOT A SPECIAL CASE, IT IS A ROW: with no division, the relation
+            delta(x)(x+gamma) + delta(-x)(x-gamma) = 0 over a ternary (s, t) has six sign
+            patterns with s != 0, and they resolve into three outcomes -- (+-1, -+1) gives
+            2*gamma = 0, (+-1, +-1) gives 2*x = 0, (+-1, 0) gives x = -gamma.  The paper's
+            x = gamma branch is the (+-1, 0) row read from the other side.  This is
+            ternary_antipodal_eq_neg, and it is the whole of the algebra
+   ITEM c   THE SHARPNESS IS CHECKED TOO, WHICH THE PAPER ASSERTED BUT DID NOT PROVE.  R266's
+   [THM]    keeper sentence is that the collision structure is a POINT MASS at gamma = 0, and
+            the point-mass reading needs the mass.  foldGamma_zero_indic_singleton proves it in
+            general rather than at two cells: for EVERY domain point x, the two singleton
+            configurations {x} and {-x} are DISTINCT, have the SAME size, and have the SAME
+            0-fold.  With foldCollisionSet_eq_empty this is the two-sided statement --
+            N_fold(gamma) = 0 for all gamma != 0, N_fold(0) != 0 at every admissible cell --
+            so gamma != 0 is proved NOT REMOVABLE rather than observed to be needed
+   ITEM d   WHAT IS NOT CHECKED, AND THE FENCE THAT SAYS SO.  THE AMBIENT ROW IS UNTOUCHED: the
+   [MAND]   measured line "dim ker(fold_gamma) = n/2 for every gamma" is NOT formalized here and
+            is not implied by anything here; the module's own header carries R266's fence
+            verbatim, including the prohibition on quoting the theorem as a statement about
+            foldGamma ON WORDS.  The exhaustive small-cell verifications (all 96 nonzero gamma
+            at (16,4) and (16,6)) are NOT re-run in Lean and are not needed by the proof --
+            they were evidence for a statement that is now proved for all cells at once.
+            NOTHING ABOUT MCA OR THE PROXIMITY GAP IS ADDED: card_both_le_card_agr_foldGamma is
+            still the only foldGamma-to-agreement bridge in the spine, and MCA.LINEKERNEL.ONLY.ROUTE
+            is where it stops.  M7's fence travels (STRUCTURE BANKED, SOUNDNESS NOT)
+   ITEM e   THE COUNTING LAW.  A formalization of a zero-bit theorem is a zero-bit act.  The
+   [MAND]   Lean module constrains, bounds and computes NOTHING about harith; it moves one row
+            from "paper-rigorous, exhaustively verified at two cells, NOT Lean-checked" to
+            "Lean-checked", which is DURABILITY and not bits.  A0 untouched.  NO ROUTE MINTED.
+            The R266 fence's sentence "IT IS PAPER-RIGOROUS AND EXHAUSTIVELY VERIFIED AT TWO
+            CELLS, NOT LEAN-CHECKED" is the ONE clause this round retires; every other clause of
+            that fence stands unchanged and travels with the Lean row
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** R266's two lines of algebra survive contact with a proof
+assistant unchanged — the theorem is checked at full strength, with the paper's hypotheses and
+neither an `n` nor a `t` anywhere in it — and the only edit the machine forced was to stop
+dividing, which turned the paper's separate `x = γ` branch into one row of a six-row sign
+analysis. The formalization additionally proves what the paper only asserted, that `γ ≠ 0` is
+not removable: the antipodal singletons `{x}` and `{−x}` collide at `γ = 0` on every admissible
+domain, so the point mass is a theorem and not a measurement.

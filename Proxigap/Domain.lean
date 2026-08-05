@@ -41,6 +41,7 @@ it with `python3 corpus/lint_analysis_quarantine.py`.
       │           │     └── RungTwoComplete  R2.10's complete space: violation ⟹ share witness; μ₁₆ positive theorem  [ROUTES R2.10]
       │           │           └── RungTwoRefute  the s≥1 backward is SOUND: the 540 are real; the prize-scale syzygy  [RUNG2.FALSE.PRIZE.SCALE]
       │           └── Fold  the PROJECTION face of the same map: even/odd, and the factor 2  [MCA.LINEKERNEL.ONLY.ROUTE]
+      │                 ├── FoldGammaInjective  R266: for every γ ≠ 0 the fold is INJECTIVE on configurations; the census is a point mass at γ = 0  [R266-LEAN]
       │                 └── FoldCoupling  R1's keystone as a Prop; the induction CLOSES given it; coupling = crystallinity  [R1]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
       ├── Terwilliger  the BASE-POINTED frame: sphere profile, two facets  [G-TERWILLIGER]
@@ -150,6 +151,7 @@ import Proxigap.Domain.RungTwo
 import Proxigap.Domain.RungTwoComplete
 import Proxigap.Domain.RungTwoRefute
 import Proxigap.Domain.Fold
+import Proxigap.Domain.FoldGammaInjective
 import Proxigap.Domain.FoldCoupling
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
