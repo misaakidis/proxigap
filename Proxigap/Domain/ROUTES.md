@@ -50117,3 +50117,147 @@ Bernstein-bounded, with discreteness living in the high band), and the banked me
 restriction row supplies the structural closer — every observed render is band-limited, hence smooth, so
 continuity is the generic property of observation — with the physics row left deliberately empty until a
 rendering map exists.
+
+---
+
+## R262 (spin networks and LQG; graphs in the configuration; "we have a map to GR, right?") — **the loop-absence verdict lands with a precision the brief's own framing needed: the graph inventory carries EXACTLY ONE loop (the base ring's single cycle, computed: ranks 1/0/0 for ring/tower/matching) and its holonomy content is ALREADY SPENT on the banked moduli (R146's quantization reproduced: exactly n trivial-loop points), so LQG's loop BASIS — which needs a rich loop algebra — has a one-dimensional, exhausted domain where any loop exists and NO domain where the dynamics and the lattice-gauge edge set live. The kinematics cannot be set up: absent-with-reason, instantiating R146's three pillars.** The discreteness inversion banks two-rowed with its area fence (the crystal's "area" is the half-spectrum capacity object, NOT an L^{d−1} law — R113/R139 travel); the premise is corrected at banked size (**a dictionary of functions is not a map of observables; the gate has never opened**); the genericity claim REGISTERS at conjecture grade scoped to the (G,R,H) class (no genericity theorem is banked; the Jacobson NAME stays [OK]/unscanned per R193's own status); and the corollary SPLITS: failures-reveal banks unconditionally, non-discrimination only conditionally (2026-08-05)
+
+*Adjudicates `notes/spin_networks_lqg.md` ("For R262" is the spec). Verification in
+`experiments/r262_spin_networks_lqg.py`, transcript `..._out.txt`; cycle ranks computed (ring 1, tower 0,
+matching 0); R146's trivial-loop counts reproduced exactly (8 and 16 on the 4096-grid); the half-spectrum
+surface exact at three n. Consult-backwards on R146 (FIRST as mandated — the three-pillar verdict, the
+Wilson line/loop correction, the lattice-gauge gate, the not-posable gauging), R156, R223, R155, R256,
+R137, R259, R253, FoldNetwork, R142d + R113/R139 (the two "area" senses kept apart), R193 (the assembly
+verdict AND the Jacobson attribution status, verbatim), R237/R238/R240, R261, CodeCrystal.lean (the
+(G,R,H) home verified). **One precision against the brief (the "cycle rank is zero" framing must except
+the ring's one spent loop). Two-row on all LQG content [OK]; the rendering gate's record cited, not
+re-derived. BIT-GAIN 0.***
+
+### R262.0 The adjudication
+
+```text
+   ITEM a   THE GRAPH INVENTORY, CITES ONLY, ONE PARAGRAPH.  THE FOLD TOWER (nodes = levels/sites,
+   [SUM]    delta = 0 verified on it exhaustively, R259; cycle rank 0, R223/R255); THE TREE
+            (Bruhat-Tits at q = 2, R137; ray forward, binary tree backward, R157/R195+R196); THE
+            ANTIPODAL MATCHING (perfect matching, 1-regular, NO cycles, R156; the lattice-gauge
+            edge set per R146 item d); THE CA TRANSITION GRAPH (one attractor, transients <= v,
+            R253); FOLDNETWORK's depth sectors (machine-checked, Lean); THE ISOGENY GRAPH (the
+            curve film's object, R180's corrected placement).  LABELS AVAILABLE: characters of
+            Z/n (abelian representation labels), dyadic shells (the octave grading, R227),
+            weights, flux classes (R155).  Nothing minted; the ground stated
+   ITEM b   THE FORM MATCH IS GRADED A NAMING, WITH ITS DEGENERACY STATED TWICE.  A spin network
+   [NAME]   is a graph with edges labeled by group representations and nodes by intertwiners
+   [MAND]   [OK].  The crystal's labeled graphs are spin-network-SHAPED with ABELIAN labels --
+            and the degeneracy is double: abelian labels are the degenerate case of the SU(2)
+            machinery [OK], AND abelian intertwiners are TRIVIAL (charge conservation at nodes;
+            no intertwiner spaces to choose from).  A NAMING AT MOST, R214: it adds vocabulary
+            and no content; the spinfoam one-liner inherits this grade -- the tower's film is
+            the degenerate abelian spinfoam AS A NAMING OF A NAMING, one line, nothing more
+   ITEM b2  THE VERDICT'S SPINE, WITH THE PRECISION THE BRIEF'S FRAMING NEEDED: EXACTLY ONE LOOP,
+   [MEAS]   ALREADY SPENT.  The brief says "the crystal's cycle rank is ZERO"; COMPUTED, the
+   [CORR]   inventory is: ring C_n rank 1, fold tower rank 0 (R223/R259), matching rank 0
+   [MAND]   (R156).  SO THERE IS EXACTLY ONE LOOP IN THE ENTIRE INVENTORY -- the base ring's
+            single cycle -- AND ITS CONTENT IS ALREADY SPENT: R146 measured the Wilson loop on
+            precisely that cycle (trivial-loop count EXACTLY n on the 4096-grid, REPRODUCED
+            here at n = 8, 16), its triviality condition QUANTIZING the momentum label, its
+            moduli the banked mu_n, and its one nontrivial holonomy class the flux-pi sector
+            (R155/R256's flat mu_2 bundle).  LQG's OBSERVABLE BASIS NEEDS A RICH LOOP ALGEBRA
+            ON EMBEDDED GRAPHS [OK]; the crystal offers a ONE-DIMENSIONAL, EXHAUSTED loop
+            algebra on the ring and an EMPTY one on the tower (where the dynamics lives) and
+            on the matching (where R146's gate put the link variables -- and where R156 banks
+            the stronger form: no faces, gauge-invariant content a single point).  THE
+            KINEMATICS CANNOT BE SET UP.  THIS INSTANTIATES R146's THREE PILLARS rather than
+            re-deriving them: the line/loop correction (characters are Wilson LINES; the loops
+            are one), the flux-pi sector (the one nontrivial holonomy any loop kinematics
+            would have), and the gate (links on the cycle-free matching).  AND THE GAUGING
+            PRECONDITION COMPOSES: R146 item e banked "gauging ... IS NOT POSABLE ON THE BASE
+            OBJECT" -- LQG's kinematics is a gauged theory's kinematics, so the absence is
+            ABSENT-WITH-REASON, ONE CAUSE SHARED WITH GAUGE CURVATURE: no faces, no loop
+            domain, no gauging procedure
+   ITEM b3  THE DISCRETENESS INVERSION BANKS TWO-ROWED, WITH THE AREA FENCE LOAD-BEARING.
+   [NAME]   ROW 1 (in-model, banked): the crystal is discrete NATIVELY (nothing derived); its
+   [MAND]   area-shaped object is the SURFACE HALF-SPECTRUM (R142d -- the shed register is
+            exactly n/2 of n rows, re-verified at three n; R193 skeleton row 4) WITH THE BANKED
+            FENCES TRAVELING: this is CAPACITY REPACKAGING and NOT an area law in the
+            L^{d-1}/L^d sense (R113's exact narrowing; R139's degeneration -- boundary/volume
+            -> 1/2 on the tree); and the crystal has NO diffeomorphisms (R238 item d) and no
+            loop basis (item b2).  ROW 2 ([OK] LQG throughout): LQG QUANTIZES continuous GR to
+            DERIVE discrete geometry (area/volume operators with discrete spectra) and LABORS
+            TO RETAIN diffeomorphism invariance and the loop observables.  THE CONTRAST: LQG
+            works to OBTAIN what the crystal has by construction and works to KEEP what the
+            crystal lacks by theorem.  NEITHER CONTAINS THE OTHER; the meeting point --
+            discrete geometry with a boundary-area object -- is reached from opposite ends,
+            and the crystal's end carries the repackaging fence (its "area" is spectral
+            capacity, not geometric area).  A CONTRAST AT DICTIONARY GRADE; the two rows agree
+            for different reasons and are not evidence for each other
+   ITEM c   THE PREMISE CORRECTED AT BANKED SIZE: WHAT EXISTS IS NOT A MAP.  It is (i) THE
+   [MAND]   FIVE-THEOREM SKELETON -- R193's assembly verdict verbatim: "THE CRYSTAL DERIVES THE
+            EQUATION-OF-STATE CONTENT AND REFUSES THE TENSOR FORM" (equivalence principle,
+            focusing, Clausius branch-only, area law half-spectrum, conservation/Bianchi),
+            with the dressing absent on FOUR independent grounds; (ii) THE BLOCK DICTIONARY AT
+            CORRECTED GRADES (R237/R238/R240: mass = weight DECLINED to vocabulary;
+            lapse <-> budget DECLINED; the Schwarzschild rhyme dictionary-grade; the red row
+            vocabulary-grade); (iii) THE RENDERING MAP MISSING, its gate at 100% refusal with
+            the counts derived never carried.  A DICTIONARY OF FUNCTIONS IS NOT A MAP OF
+            OBSERVABLES; THE GATE HAS NEVER OPENED.  "We have a map to GR" may not be said;
+            what may be said is exactly (i)-(iii)
+   ITEM c2  THE GENERICITY CLAIM: REGISTERED AT CONJECTURE GRADE, SCOPED TO THE (G,R,H) CLASS
+   [REG]    -- NOT BANKED.  The brief's candidate: "any erasure-tower of the crystal's general
+   [MAND]   shape gets the five theorems for free".  CHECKED: NO GENERICITY THEOREM IS BANKED;
+            R193 derived the skeleton FOR THE CRYSTAL, and at least one leg's warrant cites
+            crystal-shaped structure (content-blindness rests on there being "no coupling to
+            differ between test bodies" -- an absence the four-case constants law polices
+            in-model; whether an arbitrary (G,R,H) crystal shares it is UNPROVEN).  THE HONEST
+            SCOPE: the plausible home is the (G,R,H) axiom class (CodeCrystal.lean, verified
+            present: "the general (G,R,H) code crystal"), NOT "any tower"; and the claim
+            REGISTERS as a conjecture -- "the five-theorem skeleton is (G,R,H)-class-generic"
+            -- awaiting an actual derivation over the class.  THE JACOBSON NAME KEEPS R193's
+            OWN STATUS, verbatim: "[OK] AND UNSCANNED ... held separate from the
+            argument-shape ... IF THE ATTRIBUTION FAILS THE ASSEMBLY VERDICT IS UNAFFECTED"
+   ITEM c3  THE COROLLARY SPLITS INTO A BANKED HALF AND A CONDITIONAL HALF, AND THE SPLIT IS
+   [NAME]   THE HONEST FORM.  UNCONDITIONAL (banks): THE STRUCTURE OF THE UNIVERSE'S CODE IS
+   [MAND]   REVEALED BY THE DICTIONARY'S FAILURES, NOT ITS SUCCESSES -- each open debt is a
+            constraint the skeleton cannot supply, and the debts are BANKED: the tensor
+            dressing (four grounds), the GW liability (R172d's two named requirements), the 3D
+            debt (R261's OPEN row -- no banked row produces the number 3), the rendered
+            constants (refused by the four-case law), and the rendering map itself (the
+            gate's record).  A code that fixed these would be DISCRIMINATED by them; the
+            skeleton discriminates nothing it derives.  CONDITIONAL (registers with c2): IF
+            the skeleton is class-generic, GR-likeness does not discriminate among code
+            universes -- GR's thermodynamic content would be CHEAP for the whole class.  The
+            conditional half may not be quoted without its hypothesis
+   FENCE   VERBATIM.  THE LOOP ABSENCE IS THE PRECISE FORM: ONE loop, on the ring, spent (its
+   [MAND]  holonomy content = the banked moduli + flux-pi); ZERO loops on the tower and
+           matching; "cycle rank is zero" may not be quoted flat.  THE SPIN-NETWORK MATCH IS A
+           NAMING (doubly degenerate: abelian labels, trivial intertwiners) and the spinfoam
+           line inherits it.  THE INVERSION IS A CONTRAST AT DICTIONARY GRADE with the area
+           fence load-bearing: the crystal's "area" is capacity repackaging (R113/R139), never
+           an L^{d-1} law.  "WE HAVE A MAP TO GR" MAY NOT BE SAID -- skeleton + dictionary +
+           missing map is the banked size; the gate's record is CITED (100% refusal, counts
+           derived).  THE GENERICITY CLAIM IS REGISTERED, NOT BANKED, scoped to (G,R,H); the
+           Jacobson name stays [OK]/unscanned per R193.  THE COROLLARY'S CONDITIONAL HALF
+           TRAVELS WITH ITS HYPOTHESIS.  All LQG content is [OK] OWN-KNOWLEDGE AND UNSCANNED.
+           Dictionary layer; two-row on every physical contact; A0 untouched.  THE COUNTING
+           LAW: an inventory, two gradings, a premise correction and a registered conjecture
+           supply no constraint, bound or computation on harith -- every phrasing is a LENS on
+           family B (gate counts derived, never carried).  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The spin-network question resolves as **loop quantum gravity
+without loops, made precise**: the graph inventory carries exactly one loop (the base ring's cycle —
+computed ranks 1/0/0, with R146's trivial-loop quantization reproduced exactly), and that loop's holonomy
+content is already spent on the banked moduli and the flux-π sector, while the tower and the matching —
+where the dynamics and the lattice-gauge edge set live — have none, so LQG's loop basis has no domain and
+its kinematics cannot be set up (absent-with-reason, one cause shared with gauge curvature, instantiating
+R146's three pillars); the spin-network form match is a doubly-degenerate naming (abelian labels, trivial
+intertwiners). The discreteness inversion banks as a two-rowed contrast — LQG labors to derive what the
+crystal has natively and to keep what the crystal lacks by theorem, the meeting point being discrete
+geometry with a boundary-area object, with the crystal's "area" fenced as capacity repackaging — and the
+premise is corrected at banked size: **a dictionary of functions is not a map of observables; the gate
+has never opened**. The genericity claim registers at conjecture grade scoped to the (G,R,H) class (no
+genericity theorem is banked; the Jacobson name stays [OK]/unscanned per R193's own status), and the
+corollary splits honestly: **what the universe's code is, is revealed by the dictionary's failures** —
+the tensor dressing, the waves, the number 3, the constants, the map itself — banks unconditionally,
+while "GR-likeness does not discriminate among code universes" travels only with its class-genericity
+hypothesis.

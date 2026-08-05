@@ -1,0 +1,24 @@
+========================================================================
+A. THE LOOP INVENTORY (cycle ranks at n = 16)
+========================================================================
+ring C_16:    V=16 E=16 C=1  cycle rank = 1
+fold tower:  V=31 E=30 C=1  cycle rank = 0  (R223/R259: 0)
+matching:    V=16 E=8 C=8  cycle rank = 0  (R156: no cycles)
+A verdict (exactly ONE loop in the inventory, on the ring): True
+
+========================================================================
+B. THE ONE LOOP'S CONTENT (R146's quantization reproduced)
+========================================================================
+n=8: trivial Wilson loops on a 4096-point theta grid: 8 (banked: exactly 8)  MATCH=True
+n=16: trivial Wilson loops on a 4096-point theta grid: 16 (banked: exactly 16)  MATCH=True
+B verdict (the single loop's holonomy content = the banked moduli mu_n): True
+
+========================================================================
+C. THE SURFACE HALF-SPECTRUM (R142d)
+========================================================================
+n=8: shed register (odd rows) = 4 of 8 rows = half: True
+n=16: shed register (odd rows) = 8 of 16 rows = half: True
+n=32: shed register (odd rows) = 16 of 32 rows = half: True
+C verdict (surface carries half the spectrum, exactly): True
+
+ALL SECTIONS PASS: True
