@@ -1,0 +1,142 @@
+
+==============================================================================
+A.  R165a1 RE-VERIFIED -- THE EXTINCT-SHELL COUNT IS EXACTLY s
+==============================================================================
+   shell j = {r != 0 : v2(r) = j}; smallest element 2^j; the shell lies
+   entirely outside the band {r < D} exactly when 2^j >= D.  D = n*rate,
+   rate = 2^-s.
+            n   s          D   extinct shells  count  pred = s   ok
+         1024   1        512           [9..9]      1         1 True
+         1024   2        256           [8..9]      2         2 True
+         1024   3        128           [7..9]      3         3 True
+         1024   4         64           [6..9]      4         4 True
+        65536   1      32768         [15..15]      1         1 True
+        65536   2      16384         [14..15]      2         2 True
+        65536   3       8192         [13..15]      3         3 True
+        65536   4       4096         [12..15]      4         4 True
+      1048576   1     524288         [19..19]      1         1 True
+      1048576   2     262144         [18..19]      2         2 True
+      1048576   3     131072         [17..19]      3         3 True
+      1048576   4      65536         [16..19]      4         4 True
+   => 12/12 cells, count = s exactly: True
+   THIS IS THE HARD ZERO (R165a1), the one registered sky signature.
+
+==============================================================================
+B.  R205's METER CHECK -- BOTH READINGS ARE SINGLETONS ACROSS FRAMES
+==============================================================================
+   the fold halves the domain AND the band edge together; a quantity that
+   is constant across frames has zero entropy, hence I(meter;k) = 0.
+        (v,s)  frames      band_frac set   extinct-count set  H(meter)
+       (10,3)       7            [0.125]                 [3]    0.0000
+       (16,3)      13            [0.125]                 [3]    0.0000
+       (12,2)      10             [0.25]                 [2]    0.0000
+       (16,4)      12           [0.0625]                 [4]    0.0000
+   => both columns are SINGLETONS at every cell: the meter reads the
+      RATE, never the depth.  Constraint (c) READ RATIOS ONLY is banked
+      as a theorem, not a preference.
+
+==============================================================================
+C.  THE STAGE-1 TEST -- DOES THE EMBEDDING GAUGE MOVE THE BAND?
+==============================================================================
+   Stage 1 is a choice of primitive n-th root, i.e. an element of the
+   torsor under (Z/n)^* (R193 item 4: phi(n) = n/2 members, NO
+   distinguished member).  Changing it relabels the frequency index
+   r -> u*r.  R166c2/R241: the band {r < D} is NOT relabelling-invariant.
+          n     D  #units    band {1<=r<D}  units moving it  fraction
+         16     4       8        [1, 2, 3]                7    0.8750
+         16     2       8              [1]                7    0.8750
+         32     8      16             1..7               15    0.9375
+         32     4      16        [1, 2, 3]               15    0.9375
+         64    16      32            1..15               31    0.9688
+         64     8      32             1..7               31    0.9688
+       1024   256     512           1..255              511    0.9980
+       1024   128     512           1..127              511    0.9980
+   R241's own cell reproduced: n = 16, band {1,2,3}, 7 of 8 units move it
+   (u = 3 sends {1,2,3} -> {3,6,9}).
+
+   AND THE SHELLS DO NOT MOVE, which is the contrast that makes the
+   finding structural rather than incidental (R241 item c):
+          n  #units   units permuting shells setwise   ok
+         16       8                                8 True
+         32      16                               16 True
+         64      32                               32 True
+   => THE STAGE-1 GAUGE FIXES THE SHELLS AND MOVES THE BAND.  Since every
+      observed render is band-restricted (R261: measurement IS band
+      restriction), THE EMBEDDING CHOICE CHANGES WHAT IS OBSERVABLE.
+      'ALL of the debt lives in stage 2' is REFUTED.
+
+==============================================================================
+D.  R240's 142x AND THE CONSTANT-H ARITHMETIC, RE-VERIFIED
+==============================================================================
+   quantity                                        recomputed   R240 banked
+   1/H0 at H0 = 70 km/s/Mpc  [Gyr]                     13.969        13.969
+   tau_step = ln2/H0        [Gyr per fold]             9.6824        9.6824
+   predicted age = 202 * tau_step   [Gyr]              1955.8        1955.8
+   ratio to measured 13.8 Gyr                           141.7         141.7
+   doublings implied by H0 over 13.8 Gyr                1.425         1.425
+   doublings per Hubble time at const H                 1.443         1.443
+   => reproduced to the banked digits.  AND THE STRUCTURAL POINT FOR
+      CONSTRAINT (e): at CONSTANT H the pacing is constant BY THEOREM
+      (R163e, the crystal is PURE de SITTER; R165b, H = ln 2 per
+      fold-step, zero drift at k = 0..408).  So 'the surviving family is
+      k-DEPENDENT pacing' is not a free choice inside the banked model --
+      a k-dependent pacing REQUIRES abandoning either R163e's constant H
+      or mapping (i) itself.  The 142x kills THE IDENTIFICATION, and the
+      pacing is the leg that is banked, not the leg that is free.
+
+==============================================================================
+E.  THE DECLINATION RECORD, CLASSIFIED BY STAGE
+==============================================================================
+   declination                               stage  reason
+   n_s / observed exponent (R188)                2  which observable carries the exponent
+   lapse <-> budget (R194 item 6)                2  a metric component vs an in-model quantity
+   mass = weight, spin = residue (R194)          2  no map from observed to in-model
+   tau_step = ln2/H0 (R205 a1)                   2  a units identification that CAN be wrong
+   Hubble / distance ladder (R208)               2  external pipelines, no route
+   'cost' of persistence (R243)                  2  no map for the word 'cost'
+   measured z (R250)                             2  a ratio reading, no calibration
+   log N - log S (R254)                          2  no quantitative contact
+   measured ell's (R260 / R228e)                 1  THE TARGET SPACE ITSELF: v_2-shells on a 2-adic tower vs harmonics on S^2
+   the Bloch S^2 as space (R264a)                1  no S^2 in-model; NOT-DEFINABLE at the finite place (R91)
+   the signature (R193/R194 item 5)              1  no canonical self-pairing; no order on the value group
+   => 3 of 11 substantive declinations FAIL AT STAGE 1.
+      The refinement 'every declination was a stage-2 failure' is FALSE,
+      and it is false at exactly the row §4B proposes to unblock.
+
+==============================================================================
+F.  §4B REQUIREMENTS LEDGER -- WHAT H1 NEEDS vs WHAT THE LADDER SUPPLIES
+==============================================================================
+   H1 requires                      type                               status         why
+   a target space carrying ell      S^2 with a harmonic decomposition  NOT SUPPLIED   no S^2 in-model (R264a); R228e's blocker names exactly this mismatch
+   s, the number of extinct shells  an integer                         NOT SUPPLIED   R228e(ii): s cannot be read forward -- no banked (n,t) at the cosmological instance; an s = 3 reading 'would be agreement with A SOFTWARE DEFAULT'
+   ell_0, the anchor                one real parameter                 FITTED         the octave ladder's one free parameter
+   band EDGES per shell             2 numbers per band                 NOT SUPPLIED   a geometric ladder fixes CENTRES only
+   a window / projection            a function, not a number           NOT SUPPLIED   R165a2: 'does not say WHICH ell, or HOW MANY ell, or with what WINDOW'
+   => supplied by the octave annotation: 1 of 5; still missing: 4.
+      The brief's 'ONE fitted anchor' understates the free parameters by
+      at least one (s), and s is banked UNREADABLE, not merely unknown.
+
+==============================================================================
+G.  THE FRAGMENT TRIAGE -- THREE CLAIMED SEATED, ONE SURVIVES
+==============================================================================
+   claimed fragment                                 verdict                      why
+   BORN: probabilities render as |render|^2         DEMOTED to a CONSTRAINT      R168's fence forbids the citation; the weights are flat/dyadic and uniform-on-class, so the map's probability layer is COUNTING
+   c = the causal tick                              DEMOTED to a CONVENTION      R206: 'c's VALUE IS A CONVENTION under the four-case law's unit case'; R205's separating test: a choice that CANNOT be wrong carries no content
+   observable algebra = gauge-invariant power per scale SURVIVES as a TYPE statement R241 (energy invariant, band hit-set not) + R261 (band restriction); the groups are (Z/n)^* here and SO(3) there -- named, never identified
+   => the two demotions are not losses: each becomes a SPEC-SHEET
+      CONSTRAINT, which is the round's own product type.  Fragments in
+      hand: 3 -> 1.  Constraints: 8 -> 10.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] extinct-shell count = s at 12/12 cells (R165a1 re-verified)
+   [B] meter readings are singletons -> I(meter;k) = 0 (R205 re-verified)
+   [C] the stage-1 gauge FIXES shells and MOVES the band -> stage 1 carries debt
+   [D] R240's 142x reproduced; constant-H pacing is banked, not free
+   [E] 3 of 11 substantive declinations fail at STAGE 1
+   [F] §4B: 1 parameter fitted, 4 requirements unsupplied -> STILL BLOCKED
+   [G] fragments 3 -> 1; spec sheet 8 -> 10 constraints
+
+   THIS ROUND SPECIFIES THE MAP AND DOES NOT SUPPLY ONE.
+   THE RENDERING GATE DOES NOT OPEN HERE.  BIT-GAIN 0.0000.

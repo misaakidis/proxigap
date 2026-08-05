@@ -50595,3 +50595,208 @@ Landauer-priced erased register). What the round adds to the open row is a readi
 resolution — **NAME THE FIELD**: any future dimension-selecting candidate must say which coefficient
 field supplies its factor of 2, because only the in-model one counts, and only the in-model one is
 zero.
+
+---
+
+## R265 (THE RENDERING MAP — the spec sheet, the two-stage factorization, the fragments, the two experiments) — **the map is still not supplied and its SPECIFICATION is now over-determined: THE SPEC SHEET BANKS AT TEN CONSTRAINTS, every cite verified, two restated against the rows they cite and two minted from demoted "fragments".** The reframe is granted as a split and refuted as a refinement: **STAGE 1 CARRIES DEBT: THE EMBEDDING GAUGE FIXES THE SHELLS AND MOVES THE BAND** — measured, 7 of 8 units at n = 16 rising to 511 of 512 at n = 1024, while every unit permutes the shells setwise — and since measurement IS band restriction (R261), the choice of embedding changes what is observable; the gate's own record agrees, 3 of 11 substantive declinations failing at stage 1, one of them the very ℓ-declination §4B proposes to unblock. And the two experiments split: **ONE RUNS AND RETURNS A CLEAN NEGATIVE, THE OTHER IS STILL BLOCKED** — the builder's pacing diagnostic (bf8e234) finds the required pacing grows as 2^{3k/2} through the matter era and saturates, against book 1's −1 and book 2's ≈0, matching neither at the pre-registered tolerance; and the octave annotation cannot supply H1's ℓ-support, on three independent grounds of which the first is R260's own fence, verbatim: *"RENDERING DECLINED for any contact with measured ell's."* (2026-08-05)
+
+*Adjudicates `notes/rendering_map_brainstorm.md` ("For R265" is the spec). Verification in
+`experiments/r265_rendering_map.py`, transcript `..._out.txt` (seven sections, each with a consistency
+column): R165a1's extinct-shell count = s reproduced at 12/12 cells; R205's meter singletons at four
+cells; the stage-1 band-movement census at four n and two band widths with the shell-invariance
+contrast; R240's five numbers reproduced to the banked digits; the declination record classified; the
+§4B requirements ledger; the fragment triage. §4A consumed from the builder's committed transcript
+`experiments/pacing_diagnostic_out.txt`. Consult-backwards on R228e (blocker quoted whole), R260 (the
+annotation AND its fence), R165a1/a2/a3, R261d, R233a/d, R241, R205, R250, R240, R248, R228g, R163,
+R206, R193 item 4, R254c, R168a, R91, R264a/b. **Eight material brief catches. Two-row on all
+cosmology [OK]. THIS ROUND SPECIFIES THE MAP AND DOES NOT SUPPLY ONE; the gate does not open here.
+BIT-GAIN 0.***
+
+### R265.0 The adjudication
+
+```text
+   ITEM a   THE SPEC SHEET BANKS, AND IT BANKS AT TEN CONSTRAINTS RATHER THAN EIGHT.  SIX PASS
+   [SUM]    THEIR CITE-CHECK UNCHANGED: (1) FACTOR THROUGH THE BAND -- R261d's structural row,
+   [MEAS]   "MEASUREMENT IS BAND RESTRICTION ... SO EVERY OBSERVED RENDER IS BAND-LIMITED".
+            (2) BE ORBIT-LEVEL -- R233a applies the unit torsor to THE EMBEDDING CHOICE
+            verbatim, and R241 says which functionals survive it (energy Q invariant 0/128128
+            and 0/64064; the band hit-set NOT).  (3) READ RATIOS ONLY -- R205's I(meter;k) = 0
+            EXACTLY, re-verified here as singleton readings across the honest frames at four
+            cells; "CONVERTING A RATIO INTO AN ABSOLUTE REQUIRES THE NORMALISER n" and totals
+            are blind.  (4) BE LOSSY ONE-WAY -- R142/R159/R225, the odd sector per step.
+            (6) SATISFY THE MEMBERSHIP RULE -- R165a3 verbatim, "a candidate is a MEMBER, not a
+            prediction, until BOTH halves of its map are exhibited -- what observable is the
+            substrate quantity, and what observable is its parameter".  (7) NAME THE FIELD --
+            R264b.  TWO ARE RESTATED AGAINST THE ROWS THEY CITE, and both restatements matter:
+            (5) PACING IS NOT THE FREE LEG.  The brief writes "the surviving family is
+            k-DEPENDENT pacing"; the substrate's own pacing is CONSTANT BY THEOREM -- R163e,
+            "THE INFINITE CODE CRYSTAL IS PURE de SITTER", and R165b's H = ln 2 per fold-step
+            "recomputed constant with zero drift at k = 0..408".  What the 142x killed is THE
+            IDENTIFICATION (mapping (i), one fold = one doubling), not the pacing, and a
+            k-dependent pacing requires abandoning R163e or mapping (i) -- it is not a free
+            parameter inside the banked model.  (8) CONSTANTS SORT FOUR WAYS, NOT ONE.  The
+            brief writes "treat constants as calibrations until derived"; R163's law is
+            FOUR-CASE, verbatim: the crystal derives every constant "THAT IS A COUNT OR AN
+            EXCHANGE RATE, PRICES EVERY CONSTANT THAT IS A RENDERING, FIXES BY CONVENTION EVERY
+            CONSTANT THAT IS A UNIT, AND REFUSES EVERY CONSTANT THAT IS A COUPLING".  A coupling
+            is not a calibration awaiting derivation; it is refused
+   ITEM a2  AND TWO CONSTRAINTS ARE MINTED FROM §3's DEMOTED FRAGMENTS (item c), which is why
+   [NAME]   the sheet grows while the inventory shrinks: (9) THE PROBABILITY LAYER IS COUNTING
+            -- flat, dyadic, uniform-on-class (R48's identity, R168a2/a3's measurement), so any
+            candidate map exhibiting non-uniform |amplitude|^2 contradicts a banked measurement
+            rather than extending one.  (10) UNITS ARE NOT CONTENT -- R205's separating test,
+            "setting tau_step = 1 CANNOT BE WRONG -- a unit, case 3, free", so a leg that cannot
+            be wrong is not a fragment of the map.  THE SHEET'S STANDING: the map has never been
+            supplied and its TYPE is over-determined by ten banked constraints; A SPECIFICATION
+            IS PROGRESS OF A DIFFERENT KIND THAN A SEARCH, and the brief's framing of that is
+            granted
+   ITEM b   THE TWO-STAGE FACTORIZATION: THE SPLIT IS GRANTED, THE REFINEMENT IS REFUTED, AND
+   [MEAS]   THE REFUTATION IS MEASURED.  GRANTED: naming stage 1 (the embedding) and stage 2
+            (parametrization/calibration) separates two genuinely different unknowns and is a
+            useful frame.  REFUSED, THREE WAYS.  (b1) "STAGE 1 IS NOT MISSING -- IT IS BANKED
+            STRUCTURE" overstates two rows.  R193 item 4 COUNTED the choice: the identifications
+            "form a TORSOR UNDER (Z/n)^* with phi(n) = n/2 elements (524288 at the prize) AND NO
+            DISTINGUISHED MEMBER"; and R254c's places reading -- the brief's warrant -- carries
+            R211's fence, "the places reading is a NAMING, collect-by-resemblance".  A naming
+            with a counted non-canonical choice is not banked structure.  (b2) "ALL OF THE DEBT
+            LIVES IN STAGE 2" IS REFUTED BY MEASUREMENT.  Changing the embedding relabels the
+            frequency index r -> u*r; MEASURED HERE: the band {1 <= r < D} MOVES under 7 of 8
+            units at n = 16 (R241's own cell, u = 3 sending {1,2,3} to {3,6,9}), 15 of 16 at
+            n = 32, 31 of 32 at n = 64, 511 of 512 at n = 1024 -- while EVERY unit permutes the
+            shells setwise at every n.  THE STAGE-1 GAUGE FIXES THE SHELLS AND MOVES THE BAND,
+            and since measurement IS band restriction (R261d), THE EMBEDDING CHOICE CHANGES WHAT
+            IS OBSERVABLE.  (b3) AND THE GATE'S OWN RECORD SAYS THE SAME, which is the test the
+            brief asked for: of eleven substantive declinations, EIGHT are stage-2 (n_s, lapse
+            <-> budget, mass/spin, tau_step, the distance ladder, "cost", measured z, log N-log
+            S) and THREE FAIL AT STAGE 1 -- the measured-ell declination (R260/R228e: the target
+            space itself), the Bloch-S^2 promotion (R264a: no S^2 in-model, NOT-DEFINABLE at the
+            finite place), and the signature (R193/R194 item 5: no canonical self-pairing, no
+            order on the value group).  (b4) NOTE THE INTERNAL INCONSISTENCY THE BRIEF CARRIES:
+            its own constraint (b) names the band hit-set as the NON-invariant object, and §2
+            then treats the gauge that moves it as harmless
+   ITEM c   THE THREE SEATED FRAGMENTS: ONE SURVIVES, AND THE TWO DEMOTIONS ARE THE ITEM'S
+   [MAND]   PRODUCT.  (c1) THE BORN FRAGMENT IS NOT SEATED.  R168a's fence, verbatim and
+            mandatory: the row "must NEVER be cited as a derivation of the Born rule, nor as
+            evidence that the model has Born-rule phenomenology", and what it measured is that
+            the weights are UNIFORM and DYADIC -- "A DIFFERENCE FROM QUANTUM MECHANICS, NOT AN
+            AGREEMENT".  What the row PERMITS is exactly one thing: an ADDRESS (part 7, the
+            dilation) plus an OPERATIONAL reading (the retrodiction success rate 2^{-B}).
+            "Probabilities render as |render|^2" is not that; the banked content is Born =
+            COUNTING, which becomes spec constraint (9).  THIS IS THE SAME MIS-CITE R264
+            CAUGHT ONCE ALREADY, and the coordinator flagged it in advance -- recorded because
+            a mis-cite that recurs after being flagged is a bookkeeping fact, not an accident.
+            (c2) THE c FRAGMENT IS NOT A FRAGMENT.  R206 verbatim: "c IS THE CAUSAL TICK, not
+            the speed of a fast thing.  c's VALUE IS A CONVENTION under the four-case law's unit
+            case."  By R205's separating test a convention CANNOT BE WRONG and therefore carries
+            no empirical content; it becomes spec constraint (10).  It is also not "consistent
+            with constraint (c)" as the brief says -- a convention is not a reading at all.
+            (c3) THE OBSERVABLE-ALGEBRA FRAGMENT SURVIVES, AS A TYPE STATEMENT WITH BOTH GROUPS
+            NAMED.  What the crystal can render is gauge-invariant power per scale (R241 +
+            R261d); what a C_ell spectrum is, is rotation-invariant power per scale [OK].  THE
+            TYPES AGREE AND THE GROUPS DO NOT: the model's invariance is (Z/n)^* plus
+            translations, the sky's is SO(3), and no map between them exists -- indeed THE
+            MISSING MAP IS EXACTLY THAT MAP.  So the consonance is real, it is worth its one
+            sentence, and it is NOT evidence: it is the shape of the debt, stated in the
+            positive.  R151's standing rule governs the wording -- the established-physics
+            mapping is A NAMING AND NEVER AN IDENTIFICATION
+   ITEM d   §4B, THE ROUND'S PRIORITY: THE BLOCKER SURVIVES.  THE TEST IS NOT RUNNABLE, AT ONE
+   [MAND]   ANCHOR OR AT ANY NUMBER OF ANCHORS, FOR THREE INDEPENDENT REASONS.  (d1) THE
+            ANNOTATION'S OWN FENCE FORBIDS THE USE, verbatim: "The octave-ladder sentence is a
+            CLASS-ANNOTATION on R165's registered awaiting-rendering-maps class and MAY NOT BE
+            UPGRADED WITHOUT BOTH A BANKED IN-MODEL SPECTRUM OBJECT AND A RENDERING MAP.
+            RENDERING DECLINED for any contact with measured ell's."  The proposal is that
+            contact, and it supplies neither prerequisite.  (d2) THE ANNOTATION IS CONDITIONAL
+            ON THE MAP, so using it to supply the map is circular: its banked text reads "IF any
+            crystal signature is ever rendered, its scale structure is geometric, never
+            harmonic".  The antecedent is the thing being sought.  (d3) AND THE BLOCKER IS NOT
+            ABOUT SPACING, so a spacing rule cannot reach it.  R228e verbatim: "H1 CANNOT BE
+            WRITTEN DOWN, because the substrate's extinct objects are v_2-shells (tree/Haar
+            scales on a 2-adic tower) and the data's modes are spherical harmonics on S^2, so
+            with no map H1 HAS NO ell-SUPPORT and the likelihood has no argument."  THE MISSING
+            OBJECT IS THE TARGET SPACE, NOT THE LADDER: a geometric ladder fixes band CENTRES
+            given an anchor, while H1 ("the s coarsest bands identically zero") needs band
+            EDGES, a WINDOW and a PROJECTION -- R165a2 named all three in advance ("does not say
+            WHICH ell, or HOW MANY ell, or with what window").  REQUIREMENTS LEDGER, PRINTED:
+            five requirements, ONE supplied by the annotation at the cost of a fitted anchor,
+            FOUR unsupplied.  (d4) AND THE PARAMETER COUNT IS WRONG BY ONE, IN THE DIRECTION
+            THAT MATTERS: H1 also needs s, and R228e(ii) banks that s CANNOT BE READ FORWARD --
+            no banked (n,t) at the cosmological instance -- with R166a3's warning that an s = 3
+            reading "would be agreement with A SOFTWARE DEFAULT and evidence of nothing".  A
+            two-fitted-parameter test whose second parameter is banked unreadable is not
+            one-parameter honesty.  (d5) THE DEEPER COUPLING, WORTH THE ROW: the ell-support
+            needs a two-sphere, and R264a banked that the corpus HAS no S^2 -- NOT-DEFINABLE at
+            the finite place (R91).  SO THE STEP TEST WAITS ON THE 3D DEBT, exactly as R263's
+            debt (ii) waits on debt (i).  VERDICT: STILL BLOCKED; the unblocking condition
+            remains R165a3's membership rule, unchanged since R228
+   ITEM e   §4A CONSUMED (builder, bf8e234) -- THE PRE-REGISTERED CLEAN NEGATIVE FIRES.  The
+   [MEAS]   required pacing under mapping (i) with measured H(z) has exponent d log2 t_step/dk =
+            +1.5000 through the matter era (closed form and fit agreeing to four places, and
+            anchor- and H0-invariant), falling to +0.4725 today and to 0 in the Lambda era;
+            BOOK 1 (R228g's Landauer halving) is -1.0000 exactly at every v; BOOK 2 (R248's
+            ledger increments) is FLAT, exponent in [-0.1706, +0.1518] across all six banked
+            cells.  AT THE PRE-REGISTERED TOLERANCE (+/-0.25, declared before the test) IT
+            MATCHES NEITHER, and the two books differ from the requirement by 2.5 and 1.63
+            exponent units -- cumulatively 1.8e7 and 4.4e4 over the observed history.  THE
+            RECONCILIATION NEEDS AN UNBANKED THIRD BOOK AND THE WALL HARDENS.  THREE READINGS
+            THIS ROUND ADDS.  (e1) THE MISMATCH IS R240's DIAGNOSIS WITH THE EXPONENT NOW
+            MEASURED: the crystal's own schedule is exponent 0 (constant H, R163e), which is
+            exactly the required curve's LAMBDA-ERA ASYMPTOTE -- so "the PURE-de-SITTER SHAPE
+            MEETING A NON-de-SITTER EXPANSION HISTORY" is quantified as a +3/2 gap over the
+            matter era that closes only in the far future.  (e2) THE THIRD BOOK WOULD HAVE TO
+            CARRY A TURNOVER, not just an exponent -- the builder's own item (iii), and it
+            doubles the requirement.  (e3) AND THE POSITIVE OUTCOME WAS ALREADY PRICED: R240's
+            fence banks that "a consistency would NOT have moved the rendering gate", so the
+            brief's "the gate's first non-trivial knock" overstates what the experiment could
+            have delivered even had it agreed.  The inverted-book sign agreement (+1.0 vs +1.5)
+            is recorded as the builder recorded it -- a fact of the numbers, not a candidate
+   ITEM f   §5's NEGATIVE SPACE, AT CORRECTED GRADES: seven refusals in, FOUR STAND, TWO ARE
+   [SUM]    RESTATED, ONE IS REFUTED.  STAND: not depth-exposing (R205, I(meter;k) = 0, a
+            theorem); not harmonic (R260's annotation, carrying its own fence and its
+            conditional form); not field-free (R264b); not gauge-fixed (orbit-level only --
+            and SHARPENED by item b, since the gauge is not innocuous at stage 1 either).
+            RESTATED: "not linear time" becomes NOT A BROKEN IDENTIFICATION -- the pacing is
+            banked constant and it is the fold-doubling identification that died; "not
+            constants-deriving yet" becomes THE FOUR-CASE LAW.  REFUTED: "not stage-1 (the
+            embedding is canonical)" -- stage 1 carries debt.  THE SILHOUETTE IS SHARPER FOR
+            LOSING A LINE
+   FENCE   VERBATIM.  THIS ROUND SPECIFIES THE MAP AND DOES NOT SUPPLY ONE: NOTHING HERE OPENS
+   [MAND]  THE RENDERING GATE, no map is exhibited, and the gate's status is inherited
+           unchanged at 100% refusal (counts DERIVED, never carried).  THE SPEC SHEET IS A
+           TYPE CONSTRAINT AND NOT A CONSTRUCTION -- ten constraints on a map that does not
+           exist; no round may cite it as partial possession of one.  R168's FENCE IS
+           MANDATORY AND HAS NOW BEEN BREACHED TWICE BY BRIEFS: the row may never be cited as
+           a derivation of the Born rule or as evidence of Born phenomenology, and the dyadic
+           flat weight set is a DIFFERENCE from quantum mechanics.  THE OCTAVE ANNOTATION
+           KEEPS R260's FENCE WHOLE -- class-annotation only, no upgrade without BOTH a banked
+           in-model spectrum object AND a rendering map, RENDERING DECLINED for any contact
+           with measured ell's -- and R228e's blocker STANDS with its unblocking condition
+           unchanged (R165a3's membership rule, both halves).  "s = 3" REMAINS UNQUOTABLE AS A
+           MODEL OUTPUT and "SUPPRESSION" REMAINS THE WRONG WORD (the signature is a HARD
+           ZERO).  THE PACING DIAGNOSTIC'S INPUTS ARE CALIBRATIONS (H0, Omega_m, Omega_L) and
+           its verdict kills a MAPPING FAMILY, not a model; R240's fence travels with every
+           number, including that a consistency would not have moved the gate.  THE C_ell
+           TYPE-MATCH IS A TYPE STATEMENT WITH BOTH GROUPS NAMED AND NEVER IDENTIFIED (R151's
+           naming rule).  All cosmology is [OK] OWN-KNOWLEDGE AND UNSCANNED; two-row
+           throughout; A0 untouched.  THE COUNTING LAW: a specification, a refuted refinement,
+           two demotions, a blocked test and a clean negative supply no constraint, bound or
+           computation on harith.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The master debt now has a **specification** — ten banked
+constraints, six passing their cite-check unchanged, two restated against the rows they cite (the
+pacing is banked CONSTANT and it is the fold↔doubling identification that the 142× killed; constants
+sort FOUR ways and couplings are refused outright, not deferred), and two minted by demoting claimed
+"fragments in hand" into constraints (the probability layer is counting; a unit that cannot be wrong
+is not content) — so the inventory of what is held shrinks from three to one while the specification
+sharpens, which is the honest direction for a debt of this kind. The reframe's split is useful and its
+refinement is false: **the embedding is a φ(n)-fold choice with no distinguished member, and the gauge
+it is canonical-up-to fixes the shells and moves the band** (7 of 8 units at n = 16, 511 of 512 at
+n = 1024), so with measurement being band restriction the stage-1 choice changes what is observable —
+and the gate's own record confirms it, three of eleven substantive declinations failing at stage 1,
+one of them the ℓ-declination §4B set out to lift. Of the two experiments, one ran and returned the
+**pre-registered clean negative** (required pacing 2^{3k/2} with a turnover, against book 1's −1 and
+book 2's flat: the reconciliation needs an unbanked third book that carries a turnover, and the wall
+hardens), and the other remains **blocked** — the octave ladder supplies band centres where H1 needs a
+target space, edges, a window, a projection and a banked-unreadable s, and R260's own fence already
+said so in six words: *rendering declined for any contact with measured ℓ's*.
