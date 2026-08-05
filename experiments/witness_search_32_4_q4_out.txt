@@ -1,0 +1,304 @@
+THE (32,4) q=4 WITNESS SEARCH -- the search registered in R269 item (e).
+
+THE CELL.  (n, t, q) = (32, 4, 4): ordered disjoint pairs (A, B) of 4-subsets
+of Z/32, taken up to the pair-orbit group <translation> x <swap> of order 64,
+with the joint syndrome ideal
+
+    I_4(A,B) = (s_1, s_2, s_3, s_4)  in  Z[zeta_32],
+    s_r = sum_{x in A} zeta^{r x} - sum_{x in B} zeta^{r x},
+
+ledger value N(I_4) = [Z[zeta_32] : I_4] (absolute ideal norm, exact HNF
+lattice index in Z^16), and ADMISSIBLE primes p = 1 mod 32 (fully split).
+A WITNESS is a pair-orbit whose N(I_4) has an admissible prime factor: by
+R247's equivalence (E) -- re-measured on the witness itself if one is found --
+that prime lies in the full ledger, so the ledger at (32,4,q=4) is NON-EMPTY
+and its death is REFUTED BY EXHIBITION.
+
+  PRIZE-LANE ARITHMETIC.  This is a MEASUREMENT, not a route.  Nothing here
+  feeds BIT-GAIN; no claim row is asserted; no corpus and no notes are
+  written; the reasoner adjudicates.
+
+================================================================================
+THE REGISTERED DESIGN -- quoted from ROUTES.md R269 item (e), verbatim
+================================================================================
+
+   "ITEM e   THE DECISION FACT, AND THE OPEN REGISTER RESOLVES AGAINST
+    SPENDING.  At (32,4) q=4, mu >= 3.00 requires 33,270,489 orbits against a
+    population of 11,504,391 pair-orbits -- 2.89x THE ENTIRE POPULATION.  SO
+    AN EMPTY DRAW THERE CANNOT REACH INFORMATIVE AT ANY SAMPLE SIZE: the cell
+    is NOT DECIDABLE BY ABSENCE, and only a WITNESS decides it -- which is how
+    q=2 and q=3 were in fact decided (R252 refuted their deaths BY WITNESS).
+    THIS RESOLVES THE STANDING REGISTER 'the (32,4) q=4 full pass -- barely
+    decisive, know that before spending', carried since reasoner #9's handoff:
+    the knowledge is now in hand and the answer is DO NOT SPEND ON ABSENCE.
+    RE-GRADED: the 2-4 hour full pass is worth running ONLY as a WITNESS
+    SEARCH with early exit, whose positive branch is decisive and whose
+    negative branch is uninformative BY THIS TABLE -- registered with that
+    cost and that asymmetry, NOT commissioned.  SCOPE, MANDATORY: the density
+    9.017e-08 is a CONTINUED-DECAY ESTIMATE and not a measurement, so the
+    verdict is conditional on it -- but conditional in a direction that does
+    not matter, since a higher true density means a witness exists to be found
+    and a lower one makes absence even less informative.  EITHER WAY THE
+    ABSENCE ROUTE IS THE WRONG SPEND"
+
+and the cost/asymmetry the register carries from R252 item b3, verbatim:
+
+   "ITEM b3  REGISTERED, NOT RUN -- AND WITH A WARNING THE BRIEF DID NOT HAVE.
+    The full (32,4) joint pass is 11,504,391 pair-orbits at ~0.6-1.3 ms each:
+    2-4 HOURS.  What it would settle: whether q=4 at n=32 is dead.  BUT AT THE
+    PREDICTED DENSITY IT EXPECTS ONLY 1.0 WITNESS UNDER THE ALIVE HYPOTHESIS,
+    SO IT SETTLES THE QUESTION ONLY JUST -- a single missed witness flips it."
+
+SO THE DESIGN IMPLEMENTED HERE IS EXACTLY: the FULL PASS over the (32,4)
+pair-orbit population, run as a WITNESS SEARCH WITH EARLY EXIT -- the sweep
+STOPS at the first witness and the witness is recorded completely.
+
+================================================================================
+THE PRE-REGISTERED INTERPRETATIONS -- fixed by R269 before this run
+================================================================================
+
+POSITIVE BRANCH (a witness is found): DECISIVE.  A witness is a proof: the
+  admissible prime divides N(I_4) of an actual sporadic pair-orbit, hence lies
+  in the full ledger, hence the ledger is non-empty and DEATH AT (32,4,q=4) IS
+  REFUTED.  This is the same standard by which R252 refuted q=2 and q=3.
+  Early exit is therefore sound: one witness settles the cell.
+
+NEGATIVE BRANCH (the pass completes with no witness): graded by R269 item d's
+  standing rule -- Table B, an empty ORBIT DRAW, whose densities are MEASURED
+  and need no R-correction (item d's caveat binds Table A only):
+
+      mu >= 3.00        INFORMATIVE
+      1.00 <= mu < 3.00 WEAK
+      mu <  1.00        UNINFORMATIVE            (thresholds fixed before data)
+
+  with mu = rho * (orbits swept) and rho = the CONTINUED-DECAY ESTIMATE
+  rho = d3^2/d2 = (10/610000)^2 / (1818/610000) = 1/11,089,800 = 9.017e-08
+  (R269 item e's own figure, carried as an ESTIMATE and not a measurement, per
+  the R269 fence).  At the FULL population this is mu = 11,504,391/11,089,800
+  = 1.0374 -> WEAK; and INFORMATIVE would require 33,270,489 orbits = 2.89x
+  the entire population, which does not exist.  SO THE NEGATIVE BRANCH IS
+  CAPPED AT 'WEAK' BY CONSTRUCTION -- R269's "not decidable by absence at any
+  sample size", item e's "negative branch is uninformative BY THIS TABLE" in
+  the sense that INFORMATIVE is unreachable.  A NEGATIVE IS NEVER UPGRADED.
+
+PARTIAL BRANCH (hard stop before the pass completes): the same Table-B grade
+  applied to the coverage ACTUALLY ACHIEVED, stated exactly, with no silent
+  cap and no upgrade.
+
+================================================================================
+METHOD -- exact, and every prune PROVED before it is used
+================================================================================
+
+ENUMERATION (exact, deterministic, and gated).  A pair-orbit is a pair (A,B)
+of disjoint 4-subsets modulo <translation> x <swap>.  Since U = A u B is fixed
+by swap and permuted by translation, pair-orbits correspond EXACTLY to
+(translation-canonical 8-subset U of Z/32) x (unordered split {A,B} of U,
+modulo Stab(U)).  This script enumerates the canonical U in a fixed order and
+the 35 unordered splits of each in a fixed order, de-duplicating splits under
+Stab(U) (nontrivial for a small, exhibited set of U).  The resulting orbit
+count and orbit-size sum are checked against Burnside's lemma and against the
+closed form C(32,4)*C(28,4) = 736,281,000 ordered pairs.
+
+  NOTE ON 11,504,391: that figure is 736,281,000/64, an UPPER bound -- it is
+  not an integer division and orbits with nontrivial stabiliser are smaller.
+  The exact population is computed here and reported; every mu in this file is
+  computed against the EXACT count, with the register's 11,504,391 shown
+  beside it.
+
+THE LEDGER (exact, banked machinery reused verbatim).  Per orbit the
+incremental HNF tower N(I_1) | ... reversed -- N(I_q) divides N(I_{q-1}),
+asserted at every step -- via ni_tower / echelon_basis / shift_rows from
+experiments/death_transfer_32.py, experiments/pmax_q_curve_16.py and
+experiments/ledger_n32_and_q2.py.  Factorisation is exact and deterministic
+(trial division + Pollard rho, every factor re-verified prime and the product
+re-checked) via factor_full.  NO FLOATS APPEAR IN THE LEDGER; the only floats
+in this file are printed percentages and the null's mu, and mu is also carried
+as an exact Fraction.
+
+THE PRUNE, PROVED (this is the pass's only shortcut and it loses nothing):
+  (P1)  N(I_4) divides N(I_2) divides N(I_1)  -- the ideal chain, asserted per
+        orbit at every step.  So an admissible prime factor of N(I_4) forces
+        one of N(I_2).  Only orbits whose EXACT N(I_2) has an admissible prime
+        factor can be witnesses; those, and only those, get the full tower to
+        q = 4.  (This is the prune of R252's own extended scan, here applied
+        to the FULL population rather than a sample.)
+  N(I_2) IS COMPUTED EXACTLY FOR EVERY ORBIT IN THE POPULATION -- the pass is
+  full, not filtered.
+
+THE INDEPENDENT CROSS-CHECK (a second, unrelated determination on 100% of the
+population).  For each orbit the absolute norms |Norm(s_r)|, r = 1, 2, 4, are
+computed by the conjugate-product route -- prod_{j odd} s_r(z^j) mod two
+30-bit primes p = 1 mod 32 with an exact CRT lift (|Norm| <= (2t)^16 = 2^48 <
+p1*p2/2), VALIDATED AGAINST A THIRD INDEPENDENT PRIME ON EVERY ORBIT and
+against the exact fraction-free Bareiss negacyclic determinant on a
+deterministic subsample.  Two identities are then asserted ON EVERY ORBIT:
+      N(I_1) = |Norm(s_1)|            (I_1 is principal)
+      N(I_2) divides gcd(|Norm s_1|, |Norm s_2|)
+      N(I_4) divides gcd(|Norm s_1|, |Norm s_2|, |Norm s_4|)   (candidates)
+the first being an exact equality between the HNF lattice index and a
+completely independent modular computation, on all 11.5M orbits.
+
+THE D-WINDOW.  At q = 4 the window is D = d0(4) = 8; a mu_8-coset of Z/32 has
+8 elements, so no 4-subset is a union of them and NO orbit is structural at
+this q: the sporadic population is the entire population.  (Checked, not
+assumed: the structural count is carried and reported as 0.)
+
+BY-PRODUCT, at no extra cost and reported because the pass produces it: the
+EXACT q=2 and q=3 ledger census at (32,4) -- witness-orbit counts, densities
+and P_max -- which R252 had only as SAMPLED figures (2.980e-3, 1.639e-5,
+P_max >= 396,001 and >= 193).  Reported as measurement; no claim row.
+
+GATES, all before the sweep is trusted:
+  A. the (16,4) tower, rebuilt with THIS script's enumerator: 28,204 orbits /
+     900,900 ordered pairs, P_max(16,4,q=1,2,3) = 15,761 / 577 / 17, DEATH at
+     q = 4 and 5 with ledger exactly {2}, drop counts 420 / 12 / 0 pairs.
+  B. the n=32 enumeration against Burnside and against 736,281,000.
+  C. R252's two banked witnesses reproduced exactly: (0,1,2,16)/(3,7,8,20)
+     with N(I_2) = 386 = 2*193, and (0,1,5,10)/(6,20,24,27) with
+     N(I_3) = 194 = 2*97.
+  D. the CRT norm machinery against Bareiss on a deterministic subsample.
+
+DETERMINISM AND RESUMABILITY.  Fixed enumeration order, no randomness, no
+wall-clock and no environment in the output: two runs produce byte-identical
+output files.  The sweep is chunked over blocks of canonical U; after each
+chunk the full accumulated state is written to
+experiments/witness_search_32_4_q4_progress.txt so a restarted run resumes
+where it stopped.  Progress and timing go to stderr only.
+
+==============================================================================
+1. GATES
+==============================================================================
+  GATE A -- (16,4) rebuilt with THIS script's enumerator:
+  (16,4): 28,204 pair-orbits, orbit-size sum 900,900 = C(16,4)*C(12,4) = 900,900
+          Burnside count 28,204; banked 28,204
+    q   D  drop pairs  sporadic                       ledger    P_max   banked
+    1   2         420    28,175 [2, 3, 5, 7, 17, 23, 31, 47,    15761    15761  MATCH
+    2   4          12    28,202 [2, 3, 7, 17, 97, 113, 193,       577      577  MATCH
+    3   4          12    28,202                   [2, 3, 17]       17       17  MATCH
+    4   8           0    28,204                          [2]     DEAD     DEAD  MATCH
+    5   8           0    28,204                          [2]     DEAD     DEAD  MATCH
+  GATE A PASSED: 28,204 orbits / 900,900 pairs reproduced by this enumerator; P_max 15,761 / 577 / 17;
+  DEATH at q = 4 and 5 with ledger exactly {2}; drops 420/12/0.
+
+  GATE B -- the n=32 enumeration:
+  Burnside pair-orbit count at (32,4): 11,505,022
+  register's 736,281,000/64 = 11,504,391 (upper bound, not an integer division)
+  canonical 8-subsets of Z/32: 328,756; 35 splits each = 11,506,460 raw, minus Stab(U) duplicates
+
+  GATE C -- R252's banked (32,4) witnesses:
+  q=2: A = (0, 1, 2, 16), B = (3, 7, 8, 20) -> N(I_2) = 386 = 2 * 193; admissible [193]; banked 386  MATCH
+  q=3: A = (0, 1, 5, 10), B = (6, 20, 24, 27) -> N(I_3) = 194 = 2 * 97; admissible [97]; banked 194  MATCH
+  GATE C PASSED: both of R252's death-refuting witnesses reproduce exactly.
+
+  GATE D -- the CRT norm machinery:
+  Bareiss cross-check on 600 (orbit, r) norms from the first 40 canonical U: 0 mismatches
+  third-prime validator p3 = 1,073,479,553 is asserted on EVERY orbit of the sweep (not a subsample).
+  GATE D PASSED.
+
+==============================================================================
+2. THE POPULATION -- exact
+==============================================================================
+  canonical 8-subsets of Z/32 (translation classes): 328,756
+  EXACT pair-orbit population: 11,505,022
+  register's figure (736,281,000 / 64, an upper bound): 11,504,391
+  ordered disjoint pairs C(32,4)*C(28,4) = 736,281,000
+
+==============================================================================
+3. THE SWEEP
+==============================================================================
+  pair-orbits swept: 11,505,022 of 11,505,022 (100.0000%)
+  pair-mass covered: 736,281,000 of 736,281,000 ordered pairs (100.0000%)
+  canonical U blocks completed: 83 (U done 328,756 of 328,756)
+  COVERAGE IS COMPLETE -- THE FULL PASS
+
+  structural (D=8 block-block) orbits: 0 (0 by the coset-size argument, checked)
+  duplicate splits removed under Stab(U): 1,438 (from 116 U with nontrivial stabiliser)
+  zero-ideal orbits at q=4 (s_1=s_2=0 and the tower vanishes): 4 reached the tower; sporadic zero ideals: 0 (asserted per orbit)
+  N(I_2) a power of 2 (cannot carry an odd prime): 11,450,424
+  N(I_2) = 1 (unit ideal): 0
+  N(I_2) not a power of 2 (factored exactly): 54,594
+  full q<=4 towers run: 35,164
+
+  EXACTNESS CHECKS ON THE SWEEP:
+    N(I_1) = |Norm(s_1)| asserted on every one of the 11,505,022 orbits (HNF index vs 2-prime-CRT conjugate product)
+    third-prime validation (p3 = 1,073,479,553) asserted on every orbit and every r in {1,2,4}
+    N(I_2) | gcd(|Norm s_1|, |Norm s_2|) asserted on every orbit
+    exact Bareiss negacyclic determinant vs CRT on 11,506 deterministic samples (stride 1000)
+    ideal chain N(I_q) | N(I_(q-1)) asserted at every tower step
+
+==============================================================================
+4. THE RESULT AT q = 4
+==============================================================================
+  NO WITNESS.  0 pair-orbits out of 11,505,022 swept have an admissible prime factor (p = 1 mod 32) in N(I_4).
+
+==============================================================================
+5. BY-PRODUCT -- the exact q=2 and q=3 ledger census at (32,4)
+==============================================================================
+  (produced by the same pass; R252 had these only as SAMPLED figures.  Reported as measurement; no claim row.)
+  status of this section: EXACT (full pass)
+  q=2: witness orbits 35,160 / 11,505,022 = 3.056057e-03   [R252 sampled: 2.980e-03]
+       distinct admissible primes 144; P_max(32,4,q=2) = 665,857 = 2^19.34   [R252 had only >= 396,001]
+  q=3: witness orbits 208 / 11,505,022 = 1.807906e-05   [R252 sampled: 1.639e-05]
+       distinct admissible primes 3; P_max(32,4,q=3) = 257 = 2^8.01   [R252 had only >= 193]
+       the q=3 admissible ledger, in full: [97, 193, 257]
+  q=4: witness orbits 0 / 11,505,022; largest admissible prime = 0
+
+  THE PER-ROW DECAY, now measured rather than sampled:
+    d(q=2)/d(q=3) = 169.0   [R252 sampled /182]
+    (R252's d(q=1)/d(q=2) = /327; the q=1 density is banked exactly at 0.9887 by R269.)
+
+  NOTE ON THE q=2/q=3 ROWS: complete only if the sweep is complete (section 3).  They are
+  ORBIT-counted, the unit R252 uses; the pair-mass-weighted densities are
+    q=2 mass density 2225152/736281000 = 3.022151e-03
+    q=3 mass density 12288/736281000 = 1.668928e-05
+
+==============================================================================
+6. THE VERDICT -- strictly by the pre-registered interpretations
+==============================================================================
+  rho (R269's continued-decay ESTIMATE) = 1/11089800 = 9.0173e-08
+  orbits swept W = 11,505,022
+  mu = rho * W = 5752511/5544900 = 1.0374
+  Table B grade at this coverage: WEAK
+  mu >= 3.00 would require 33,269,400 orbits = 2.89x the exact population -- unreachable.
+    (R269 quotes 33,270,489 for that figure, computed from the rounded rho = 9.017e-08;
+     the exact rational rho = 1/11089800 gives 33,269,400.  Same conclusion, 2.89x.)
+
+  ROBUSTNESS OF THE GRADE TO ITS ONE ESTIMATED INPUT.  R269's rho is the continued-decay
+  estimator rho = d(q=3)^2 / d(q=2) evaluated on R252's SAMPLED densities.  This pass
+  measures those two densities EXACTLY (section 5); the SAME estimator on the exact
+  inputs gives rho' = 1.0695e-07 (vs 9.0173e-08) and mu' = 1.2305 -> WEAK.
+  THE GRADE DOES NOT MOVE.  The registered rho is NOT swapped -- the verdict above is
+  taken against the registered value, as R269 fixed it; rho' is reported as a
+  sensitivity check only, and it lands in the same band.
+
+  VERDICT:  NEGATIVE, FULL PASS.  No witness exists in the (32,4) q=4 pair-orbit
+  population: N(I_4) has NO admissible prime factor for ANY of the 11,505,022 orbits.
+  GRADED STRICTLY BY THE REGISTER'S NEGATIVE BRANCH (R269 item d, Table B):
+    mu = 1.0374  ->  WEAK.
+  This is the ceiling the register itself fixed: INFORMATIVE needs 2.89x the entire
+  population, so the cell is NOT DECIDABLE BY ABSENCE AT ANY SAMPLE SIZE (R269 item e),
+  and item e's own word for this branch is that it is uninformative BY THAT TABLE --
+  i.e. INFORMATIVE is unreachable and a single missed witness would flip it (R252 b3).
+  THE ABSENCE IS NOT UPGRADED.  What the pass establishes OUTRIGHT is the exhaustion
+  itself -- the q=4 ledger of THIS cell contains no admissible prime, a full-pass fact
+  of the same kind as the n=16 deaths (R251's DEAD-EXHAUSTED type, 'existed and ran
+  out BY THEOREM'), while the DENSITY-based grading of that absence stays WEAK.
+  Both statements are true and they must not be merged: the exhaustion is a full-pass
+  computation; the grade prices how much a size-matched random ledger would have
+  produced.  The reasoner adjudicates which one banks.
+
+  FENCES.  Prize-lane arithmetic: a measurement, not a route.  Nothing here feeds
+  BIT-GAIN; no claim row is asserted; corpus/ and notes/ are untouched.  The density
+  rho is R269's CONTINUED-DECAY ESTIMATE and not a measurement, so the grade -- and only
+  the grade -- is conditional on it; the sweep itself is exact integer arithmetic.
+
+==============================================================================
+7. REPRODUCIBILITY
+==============================================================================
+  Fixed enumeration order (canonical U ascending, then the 35 splits in a fixed order);
+  no randomness; no wall-clock, date or environment in this file: two runs are
+  byte-identical.  Exact integer arithmetic in the ledger (Python ints / Fractions);
+  floats appear only in printed percentages and in the null's mu, which is also carried
+  exactly as the Fraction above.
+  CRT primes p1 = 1,073,479,681, p2 = 1,073,643,521, validator p3 = 1,073,479,553 (all = 1 mod 32).
+  Chunk size 4,000 canonical U; Bareiss stride 1,000.
