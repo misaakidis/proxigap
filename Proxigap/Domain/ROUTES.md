@@ -53263,3 +53263,103 @@ occupancy while harith asserts *nearly full* occupancy, it outputs the size of a
 measures exactly, and the list-finiteness it would supply is banked stronger as R247's cutoff theorem —
 so the round closes with one consolidated fence, **where the crystal's characters live, a large sieve is
 an identity**, which is NEG.LARGESIEVE.TJ's death promoted from one inequality to a tool class.
+
+---
+
+## R284 (can a probabilistic argument prove harith — and where the suppression lives) — **the proposed method row is refuted by the round that continues its own premise, and the constructive half fires reading (i) with the mechanism named: THE OVERCOUNT IS THE PAIR-TO-VALUE MULTIPLICITY, AND THE UNION BOUND FOR AN EXISTENCE QUESTION RUNS OVER DISTINCT VALUES.** The premise verifies verbatim — R85 banks *"actual sporadic count N = 0 while the annealed E[N] … = 327.2, 73.3, 43.4"*, *"the annealed OVERCOUNTS"*, *"harith (N = 0, E[N] > 1) REQUIRES E[N²] ≫ E[N]² (condensation)"* — but the extension *"no argument that models the sporadic count as random can prove harith"* **contradicts R86**, which continues R85 and says the opposite: the rate function *"is the CORRECT FRAME for harith"*, *"built FOR condensation"*, and *"R85 did not kill it, and it is the honest NAME for what a proof computes."* The logical gap is nameable, not just the citation: the second arrow fails on a quantifier — what is refuted is ONE model as a DESCRIPTION, while a first-moment argument never asserts the object *is* random (Markov against a dominating model is a deterministic inequality). What survives is a **fence with a number in it**: any probabilistic argument must run through a dominating model with expectation below 1, and R85's own figures price the required suppression at **≥ 8.4 bits** at the toy cells and **≥ 60,906 bits** at the prize. The constructive half then lands: harith is an EXISTENCE question, so the union bound runs over the **distinct value list** (R247's fixed finite list), giving `Pr[ledger at p nonempty] ≤ V/p` against the annealed `M/p` — and at R85's own cell (16,1,4,2753) that is **naive 327.2 > 1 versus corrected 283/2753 = 0.1028 < 1**, a suppression of 3,182× = 11.6 bits where R85's overcount needed 8.4. Reading (i) fires. The trend helps (M/K rises 11.6 → 14.7 bits from (16,4) to (32,4)) but the prize form is unbanked, and that is the round's real product: **the corrected bound needs V < 2^256, and no banked row bounds the distinct-value count below 2^256** — a counting problem about a fixed finite list, not a probabilistic one. (2026-08-05)
+
+*Verification in `experiments/r284_conditioned_first_moment.py`, transcript in
+`experiments/r284_conditioned_first_moment_out.txt` (exit 0, 17 checks, zero inconsistent; (16,t) q=1
+enumerated exhaustively at t = 2,3,4; the atlas K column cited for the rest). **Fences verbatim: nothing
+here is a route and nothing may be dressed as one; two-row wherever probabilistic vocabulary is used;
+the counting law at absolute full strength; BIT-GAIN 0.0000.***
+
+### R284.0 The adjudication
+
+```text
+   ITEM a  THE PREMISE VERIFIES AND THE PROPOSED EXTENSION IS REFUTED BY R86 (STREAK: SIXTEEN).
+   [CORR]   R85's three sentences are quoted and matched verbatim, so the brief's reading of the
+   [MAND]   premise is correct.  BUT R86 -- the round that CONTINUES R85 -- banks that "the rate
+            function is the CORRECT FRAME for harith", "built FOR condensation", and that "R85
+            did not kill it, and it is the honest NAME for what a proof computes".  A method row
+            retiring all probabilistic arguments would contradict the row that keeps the
+            probabilistic frame alive.  AND THE LOGICAL GAP IS NAMEABLE: the brief's chain is
+            "E[N] > 1 while N = 0 => the random model is WRONG => no random model can prove
+            harith", and THE SECOND ARROW FAILS ON A QUANTIFIER -- one model is refuted as a
+            DESCRIPTION, while a first-moment argument never asserts the object IS random
+            (Markov against a DOMINATING model is a deterministic inequality).  The family is
+            not retired; the naive member is, and only as a description
+   ITEM b  WHAT IS ACTUALLY RETIRED IS ALREADY BANKED, AND WHAT SURVIVES IS A PRICED FENCE.
+   [NAME]   RETIRED, no new row needed: the naive annealed model as a description (R85); the
+   [MAND]   CONCENTRATION DIRECTION as a tool class (R85 + R283d); the classical rate function
+            over the R79 family (R86: "ONE DETERMINISTIC instance per n with no randomness").
+            SURVIVING FENCE, WITH ITS NUMBERS: ANY PROBABILISTIC ARGUMENT THAT PROVES harith
+            MUST RUN THROUGH A DOMINATING MODEL WHOSE EXPECTATION IS BELOW 1, and R85's own
+            figures price the suppression required -- 8.35, 6.20, 5.44 bits at the three
+            elimination cells and >= 60,906 BITS AT THE PRIZE (R85's recomputed annealed count).
+            NOT "randomness is retired" BUT "RANDOMNESS IS PRICED", with the price banked
+   ITEM c  THE MECHANISM, DERIVED BEFORE ANY NUMBER (the pre-registration is in the script).
+   [THM]    harith asks whether the ledger is NONEMPTY -- an EXISTENCE question -- while the
+   [EXACT]  annealed E[N] counts COLLIDING PAIRS.  Collision at p <=> p divides SOME member of
+            R247's fixed finite value list, so a union bound over the list gives
+            Pr[ledger at p nonempty] <= V/p with V the DISTINCT-VALUE count, against the
+            annealed M/p with M the PAIR count.  THE CORRECTION IS NOT A NEW MODEL AND NOT A
+            FUDGE FACTOR: IT IS THE RIGHT SUMMATION INDEX FOR THE QUESTION ACTUALLY ASKED, and
+            M/V is exactly the overcount R85 measured without naming.  R279 had already removed
+            both multiplicities (pairs -> distinct delta -> orbits) for this same reason
+   ITEM d  READING (i) FIRES AT R85's OWN CELL, EXHAUSTIVELY.  At (16,4) q=1: M = 900,480
+   [MEAS]   nonzero-norm ordered pairs over V = 283 distinct values, so M/V = 3,182x = 11.6
+            BITS.  At p = 2753 (admissible, and verified here to divide NO ledger value -- R85's
+            N = 0): NAIVE 327.2 > 1, CORRECTED 283/2753 = 0.1028 < 1.  THE BANKED STRUCTURE
+            ALREADY CARRIES THE SUPPRESSION AT THIS CELL, with 11.6 bits against the 8.4 the
+            overcount required.  A PRECISION NOTE RECORDED RATHER THAN SMOOTHED: R85's annealed
+            count uses ALL 900,900 ordered disjoint pairs while the ledger excludes the 420
+            BLOCK pairs whose norm is exactly 0 (R184: 591/591), giving 327.1 against 327.2 --
+            both carried, no verdict moved.  THE OTHER TWO R85 CELLS ARE NOT COMPUTED: their V
+            is the q >= 2 distinct-value count, which R281 states the banked transcripts DO NOT
+            RECORD -- said, not capped, and no pooling or extrapolation is done
+   ITEM e  THE TREND HELPS AND THE PRIZE FORM DOES NOT EXIST, WHICH IS THE ROUND'S REAL PRODUCT.
+   [MAND]   From R281's banked atlas, log2(M/K) rises with n at fixed t -- 11.6 bits at (16,4)
+   [REG]    q=1 against 14.7 at (32,4) q=1 -- so the correction STRENGTHENS in the direction
+            that helps.  BUT THE CORRECTED BOUND NEEDS V < p ~ 2^256, AND NO BANKED ROW BOUNDS
+            V BELOW 2^256: the only banked bounds are V <= M (~2^38,658, useless) and V <= the
+            height budget (~2^5.5M, worse).  SO THE MISSING OBSTRUCTION IS NOW NAMED EXACTLY --
+            A BOUND ON THE DISTINCT-VALUE COUNT -- AND IT IS A COUNTING PROBLEM ABOUT A FIXED
+            FINITE LIST, NOT A PROBABILISTIC ONE.  This sharpens R283's sharpening: R283 said
+            the missing object was a lower-tail deviation tool; for the EXISTENCE question the
+            tool is a union bound, which is unconditional, and what is missing is V.  REGISTER
+            OPENED, NOT COMMISSIONED: the distinct-value growth law V(n,t,q) -- measure V
+            exactly at every cell R281's atlas enumerates (K IS that column at q = 1, so the
+            q = 1 data is already in hand) plus the q >= 2 cells whose K is unrecorded, notably
+            (32,4) q=2,3 which are R85's own two uncomputed cells; pre-register two-sided
+            whether log2 V grows like log2 M (correction never wins at scale), like log2 of the
+            budget (correction wins), or a power of n between; the R279 rule applies to any null
+   FENCE   VERBATIM.  THE METHOD ROW AS BRIEFED IS REFUSED AND MAY NOT BE MINTED LATER: R86
+   [MAND]  keeps the probabilistic frame and no round may write "no random model can prove
+           harith".  WHAT MAY BE WRITTEN IS THE PRICED FENCE: a dominating model with
+           expectation below 1, needing >= 60,906 bits of suppression at the prize.  THE V/p
+           BOUND IS AN EXISTENCE BOUND AND NOT A COUNT: it does not estimate N, and quoting it
+           as an expected count would repeat the very conflation this round corrects.  READING
+           (i) IS DEMONSTRATED AT ONE OF R85's THREE CELLS ONLY -- the other two need q >= 2
+           distinct-value counts that no banked transcript records.  THE TREND IS A TREND: three
+           n-values at fixed t are not a growth law, and the register exists because the law is
+           unmeasured.  NOTHING HERE IS A ROUTE: the corrected bound is < 1 at ONE toy cell and
+           UNBOUNDED at the prize, and the round's product is a renamed gap, not progress
+           through it.  Two-row wherever probabilistic vocabulary is used; A0 untouched.
+           COUNTING LAW AT ABSOLUTE FULL STRENGTH.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief asked whether R85's inversion retires every probabilistic
+approach, and the answer is no — by R86, the very round that continues R85, which keeps the rate function
+as *"the CORRECT FRAME"* and says in terms that *"R85 did not kill it"* — so what the corpus can bank is
+not a retirement but a **price**: any probabilistic proof needs a dominating model below 1, which at the
+prize means beating the annealed count by at least 60,906 bits. The constructive half is where the round
+pays: harith asks whether a ledger is *nonempty*, so the union bound belongs over R247's **distinct value
+list** rather than over pairs, and at R85's own elimination cell that single change of summation index
+turns 327.2 into 0.1028 — the suppression the program has been attributing to chance is the
+**pair-to-value multiplicity**, 11.6 bits of it, already implied by banked rows and never before named.
+What that buys is a better-shaped gap rather than progress through it: the corrected bound needs the
+distinct-value count below 2^256, nothing banked bounds it below 2^38,658, and so the missing obstruction
+is now a **counting question about a fixed finite list** — which is at least the kind of question this
+program has repeatedly been able to answer.
