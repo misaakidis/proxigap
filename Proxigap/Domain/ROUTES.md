@@ -49222,3 +49222,134 @@ at exactly R174's identity and glued by R211's exact-but-naming product formula,
 finds the other cited pairs belong to **two different families** — ray/tree and the horizon's two faces
 are time-asymmetry (R148's own residue already refuses the merge), and R220's (H,P) pair is banked
 verbatim as "**SIBLING, NOT SAME** ... both archimedean" — so the sort, not the slogan, is what banks.
+
+---
+
+## R255 (inflation dissolved) — **the dissolution banks with its three legs in TWO DIFFERENT CATEGORIES and one leg retyped against its own cite: the brief's flatness form "forced, not tuned" is NOT the banked form — R54/R162 bank the flatness reading as A FIT OR A TAUTOLOGY, NEVER EVIDENCE — so the flatness leg lands as NOT-POSABLE (no dynamical Ω referent), never as a prediction.** The horizon and flatness problems are not-posable (their hypotheses import structures the model refuses); the monopole problem is posable-and-EMPTY (the defect-forming inventory closes: finite discrete vacuum set, no paths, no gauge sector, cycle rank 0 — the Kibble mechanism's own hypotheses each banked-absent, R123's cleanest-entry shape again). **The positive leg is REFUSED: tower self-similarity and spectral scale-invariance share only the word "scale" — no in-model primordial-spectrum object exists, so the fourth-shape candidacy fails at the referent level and the shapes family stays at three** (2026-08-04)
+
+*Adjudicates `notes/inflation_bulkboundary.md` §R255 ("For R255" is the spec). Verification in
+`experiments/r255_inflation_dissolved.py`, transcript `..._out.txt`; R153's banked vacuum counts 6, 28,
+70 reproduced two ways; R223's cycle-rank-0 re-derived independently (E − V + C = 0 at v = 3..6);
+R160's constant branching set {2} confirmed. Consult-backwards on R231 (the stitch row), R162 item b2 +
+R54's row (decisive for leg 2), R153 items b/b2/b3, R145 (no paths), R156, R223 item b3, R189 (g = 0),
+R195+R196 (the cones), R163e (pure de Sitter), R160 item a2, R165 items a/a1, R148 item b5 + R116/R121
++ R123 (the absent-problems family). **Three catches against the brief. Two-row throughout; [OK] marks
+own-knowledge physics. BIT-GAIN 0.***
+
+### R255.0 The adjudication
+
+```text
+   ITEM a   LEG 1, THE HORIZON PROBLEM: NOT-POSABLE, WITH ONE CITE CORRECTED (CATCH 2).  The problem's
+   [NAME]   hypothesis -- "causally disconnected patches equilibrated" [OK] -- needs relative
+   [CORR]   simultaneity, light cones, and locality, and all three are banked-absent: ABSOLUTE
+            SIMULTANEITY is banked (R231's stitch of R157's layers-as-global-now and R169's
+            frame-absolute freeze, scope 2-power n); the light-cone structure is REFUSED -- the future
+            cone degenerates to a LINE and the past cone opens as a TREE, "maximally asymmetric ...
+            the light-cone picture's opposite at one end" (R195+R196, R157's fact), with no boosts
+            (R62) and no signature (R194).  THE BRIEF'S CONE CITE IS IMPRECISE: "R194 not-definable"
+            is the SIGNATURE's grade; the cone statement is R195+R196's.  So "how did disconnected
+            patches equilibrate" has a FALSE PRESUPPOSITION in-model: the fold is one global
+            synchronous map on a preferred foliation -- there are no causal patches to disconnect.
+            NOT-POSABLE, the R238 no-referent category, missing structure NAMED: causal patches
+   ITEM a2  LEG 2, FLATNESS: THE BRIEF'S FORM FAILS AGAINST THE BANKED TEXT AND THE LEG IS RETYPED
+   [CORR]   (CATCH 1, THE ROUND'S DECISIVE ONE).  The brief: "R162 banked Omega = 1 = the knife-edge
+   [MAND]   -- consult whether the banked form is 'forced, not tuned'".  CONSULTED: it is not.  R162
+            item b2 banked the Omega = 1 contact as A STITCH ON R54's EXISTING FLATNESS ROW, quoting
+            R54: "flatness Omega = 1.000 +/- 0.001 ... 0 BITS UNDER EITHER READING, and the two
+            readings exhaust the options: q free implies the row is a FIT; q := n/log2 p implies the
+            row is a TAUTOLOGY" -- and R162's verdict is verbatim "THE FLATNESS READING IS A FIT OR A
+            TAUTOLOGY, NEVER EVIDENCE".  SO "THE MODEL FORCES Omega = 1" MAY NOT BE SAID -- it would
+            re-assert as evidence what the corpus banked as never-evidence.  WHAT SURVIVES IS THE
+            DISSOLUTION IN NO-REFERENT FORM: the flatness PROBLEM needs a dynamical Omega(t) near an
+            unstable FRW fixed point [OK], and the model HAS no Omega dynamics -- its only Omega
+            contact is the fit-or-tautology capacity row.  NOT-POSABLE, missing structure NAMED: a
+            dynamical Omega.  The problem does not arise, and nothing is predicted
+   ITEM a3  LEG 3, MONOPOLES/RELICS: POSABLE AND EMPTY -- THE INVENTORY CLOSES IT, AND THE SHAPE IS
+   [MEAS]   R123's CLEANEST-ENTRY SHAPE AGAIN.  The Kibble mechanism's own hypotheses [OK], each
+   [NAME]   against a banked row: (i) CONTINUOUS VACUUM MANIFOLD WITH NONTRIVIAL HOMOTOPY -- the
+            banked manifold is a FINITE SET, R153 item b3's Johnson-graph vertex set with
+            Omega = C(n/2, t/2) vacua (RE-VERIFIED here two ways, 6/28/70 at three cells, exact), and
+            the configuration space is "DISCRETE, pi_1 trivial, NO PATHS" (R145 via R153 b2) -- no
+            winding exists; (ii) A GAUGE SECTOR (GUT monopoles) -- not posable (R146 via R153 b3),
+            and R156 banks the stronger form: were the links a gauge field, the gauge-invariant
+            content would be A SINGLE POINT ("stronger than no plaquettes"); (iii) INDEPENDENT VACUUM
+            CHOICE ACROSS CAUSAL DOMAINS -- leg 1's own absence: no causal domains exist; (iv)
+            CYCLES TO TRAP DEFECTS -- the base has CYCLE RANK 0 (R223 item b3, RE-DERIVED here
+            independently: E - V + C = 0 at v = 3..6) and g = 0 is one fact with three faces (R189).
+            EVERY HYPOTHESIS OF THE MECHANISM THAT WOULD FORCE THE PHENOMENON IS BANKED-ABSENT --
+            the same shape as R123's Fermi-statistics entry, where that was named the cleanest
+            absent-problems form.  NOTE THE GRADE SPLIT: legs 1-2 are NOT-POSABLE (hypothesis
+            imports an absent structure); leg 3 is POSABLE-AND-EMPTY (transitions and vacua exist,
+            R153's inventory is exhaustive, and the defect-forming kind is excluded).  TWO
+            CATEGORIES, KEPT VISIBLE, per R241's theorem-vs-measurement discipline
+   ITEM b   THE ABSENT-PROBLEMS LIST IS LOCATED AND THE THREE ARE ADDED, EACH WITH ITS MISSING
+   [NAME]   STRUCTURE NAMED -- WHICH IS THE LIST'S ADMISSION RULE.  The list is a ROUTES-level
+   [MAND]   standing family, not a single ledger row; located members: coupling-between-disjoint-
+            balls (R116 phenomenon 3 + the R121-era synthesis: "ONE MISSING STRUCTURE, TWO
+            PHENOMENA"), FERMI STATISTICS (R123: missing structures named BY the spin-statistics
+            theorem itself), and the INFORMATION PARADOX (R148 item b5: "DISSOLVED rather than
+            unresolved").  ADDED NOW: the HORIZON PROBLEM (missing: causal patches), the FLATNESS
+            PROBLEM (missing: a dynamical Omega), the MONOPOLE PROBLEM (missing: the Kibble
+            mechanism's hypotheses, four counts).  THE DISSOLUTION SENTENCE BANKS UNDER R214's TESTS:
+            RESTATEMENT -- no single row says it, the composition is new; SCOPE -- in-model ONLY,
+            and the two-row is the scope: ROW 1 (in-model, exact) the model never faces the three
+            problems inflation was built for, so no inflation-like mechanism is needed and none
+            exists -- indeed the rendered expansion is ALREADY pure de Sitter with zero drift at
+            every epoch (R163e, R153), so there is no separate "inflationary epoch" to graft on;
+            ROW 2 ([OK] own-knowledge GR) inflation solves REAL problems in GR where all three ARE
+            posable, and nothing here evaluates inflation as GR physics -- THE MODEL REMOVES
+            INFLATION'S MOTIVATION IN-MODEL RATHER THAN REFUTING IT ANYWHERE.  THE TWO ROWS AGREE
+            FOR DIFFERENT REASONS AND ARE NOT EVIDENCE FOR EACH OTHER
+   ITEM c   THE POSITIVE LEG IS REFUSED, AND THE REFUSAL IS THE TYPE CHECK (CATCH 3 IS ITS CITE
+   [CORR]   HYGIENE).  The candidate: tree self-similarity (R160 item a2, banked: level sizes with
+   [MAND]   CONSTANT branching set {2}, "there is no level at which the geometry differs" --
+            re-verified) is "EXACT scale-invariance across octaves, a Harrison-Zel'dovich-shaped
+            expectation".  THE TYPE CHECK DECIDES: tower self-similarity is a statement about the
+            STATE SPACE's structure across levels; spectral scale-invariance of a primordial spectrum
+            is a statement about a FLUCTUATION POWER SPECTRUM over comoving scales [OK].  DIFFERENT
+            TYPES SHARING THE WORD "SCALE" -- collect-by-resemblance, R211's rule: A SHARED WORD IS
+            NOT A SHARED DECOMPOSITION.  AND THE IN-MODEL REFERENT IS MISSING: the corpus banks NO
+            fluctuation-spectrum object -- the one banked sky-spectrum statement is R165 item a1's
+            HARD-ZERO shell extinction (s coarsest shells at identically zero power), with peak
+            structure explicitly refused ("NO SUBSTRATE PREDICTION OF THE PEAKS EXISTS, NONE IS
+            CLAIMED, AND NONE SHOULD BE").  SO THE FOURTH-SHAPE CANDIDACY FAILS AT THE REFERENT
+            LEVEL, BEFORE the rendering-map gate is even reached: a shape needs an in-model referent
+            and "the primordial spectrum" has none.  INDEPENDENTLY, the proposed shape carries an
+            unquantified escape clause (the finiteness/level-stamp "tilt source"), so no measurement
+            could break it -- an unfalsifiable shape is not a shape.  THE SHAPES FAMILY STAYS AT
+            THREE (R154's pair + R254's census shape).  Not registered into R165's
+            awaiting-rendering-maps class either: that class registers DEFINED in-model signatures,
+            and this candidate has no defined object.  What survives is one sentence at naming
+            grade: IF a shell-power object is ever defined in-model, tower self-similarity is where
+            a scale-free expectation would come from -- a pointer, not a shape
+   FENCE   VERBATIM.  "THE MODEL FORCES/PREDICTS Omega = 1" MAY NOT BE SAID: the flatness reading is
+   [MAND]  banked as A FIT OR A TAUTOLOGY, NEVER EVIDENCE (R54 via R162 item b2), and leg 2 is a
+           NO-REFERENT dissolution only.  THE DISSOLUTION IS IN-MODEL ONLY and two-rowed; inflation
+           in GR is untouched, and no CMB observation is claimed, explained, or predicted -- CMB
+           uniformity itself stays on the dressing side with the rendering map MISSING.  THE THREE
+           ENTRIES JOIN THE ABSENT-PROBLEMS LIST WITH MISSING STRUCTURES NAMED; the grade split
+           (not-posable vs posable-and-empty) travels with every citation.  THE FOURTH SHAPE IS
+           REFUSED AND THE FAMILY STAYS AT THREE; the surviving pointer is NAMING-grade and may not
+           be upgraded without both a defined in-model spectrum object AND a rendering map.  THE
+           PURE-DE-SITTER RE-CITE carries R163e's grades.  Dictionary layer; A0 untouched.  THE
+           COUNTING LAW: three dissolutions, a list placement and a refused shape supply no
+           constraint, bound or computation on harith -- every phrasing is a LENS on family B.
+           BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The dissolution banks, but not as briefed: the flatness leg's
+"forced, not tuned" fails against the banked text — R54/R162 bank the flatness reading as **a fit or a
+tautology, never evidence** — so legs 1 and 2 land as **not-posable** (the horizon problem's "causally
+disconnected patches" and the flatness problem's "dynamical Ω" each import a structure the model
+refuses), while leg 3 lands **posable-and-empty**: the Kibble mechanism's own hypotheses are each
+banked-absent (finite discrete vacuum set re-verified at 6/28/70 two ways; no paths; no gauge sector;
+cycle rank 0 re-derived at four towers), the same cleanest-entry shape as R123's Fermi statistics. All
+three join the located absent-problems list with missing structures named, and the dissolution sentence
+banks two-rowed — the model never faces the problems inflation was built for (its rendered expansion is
+already pure de Sitter at every epoch, so there is no inflationary episode to graft on), while inflation
+in GR is untouched. The positive leg is **refused at the type level**: tower self-similarity and
+spectral scale-invariance share only the word "scale", no in-model fluctuation-spectrum object exists
+(the only banked sky-spectrum statement is R165's hard-zero shell extinction, peaks explicitly refused),
+and the proposed shape's unquantified finiteness-tilt escape clause would make it unfalsifiable anyway —
+so the falsifiable-shapes family **stays at three**, with one naming-grade pointer left behind.

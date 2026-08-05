@@ -1,0 +1,26 @@
+========================================================================
+A. VACUUM INVENTORY: sigma-invariant vacua, two ways
+========================================================================
+(n,t)=(8,4): filter=6  construct=6  C(4,2)=6  banked=6  MATCH=True
+(n,t)=(16,4): filter=28  construct=28  C(8,2)=28  banked=28  MATCH=True
+(n,t)=(16,8): filter=70  construct=70  C(8,4)=70  banked=70  MATCH=True
+A verdict (finite discrete vacuum set, counts reproduce R153): True
+
+========================================================================
+B. TOWER TOPOLOGY: cycle rank and branching
+========================================================================
+v=3: sizes=[8, 4, 2, 1]  V=15 E=14 C=1  cycle rank=0  branching set {2} everywhere=True  OK=True
+v=4: sizes=[16, 8, 4, 2, 1]  V=31 E=30 C=1  cycle rank=0  branching set {2} everywhere=True  OK=True
+v=5: sizes=[32, 16, 8, 4, 2, 1]  V=63 E=62 C=1  cycle rank=0  branching set {2} everywhere=True  OK=True
+v=6: sizes=[64, 32, 16, 8, 4, 2, 1]  V=127 E=126 C=1  cycle rank=0  branching set {2} everywhere=True  OK=True
+B verdict (cycle rank 0 at every v; branching constant {2}): True
+
+========================================================================
+C. SELF-SIMILARITY LADDER
+========================================================================
+v=4: level sizes [16, 8, 4, 2, 1]  consecutive ratio set {2}
+v=8: level sizes [256, 128, 64, 32, '...', 2, 1]  consecutive ratio set {2}
+v=20: level sizes [1048576, 524288, 262144, 131072, '...', 2, 1]  consecutive ratio set {2}
+C verdict (constant ratio 2, no level at which the geometry differs): True
+
+ALL SECTIONS PASS: True
