@@ -1,0 +1,500 @@
+==============================================================================
+ncg_wick_comb.py -- NCG SPECTRAL DISTANCES + WICK ON THE COMB
+==============================================================================
+
+  TWO EXACT MEASUREMENTS pre-registered in notes/dirac_slater_wick_ncg_gc.md
+  (commit 87379aa), section 3 (MEASUREMENT A) and section 5 (MEASUREMENT B).
+  The pre-registered interpretations are quoted verbatim below, before any
+  number appears, and the verdict lines at the end of each part are stated
+  strictly against them.
+
+  FENCES.  Dictionary-lane measurement, NOT prize lane.  Nothing here feeds
+  BIT-GAIN.  No claim rows are produced.  corpus/ and notes/ are untouched.
+
+  NAME THE FIELD.  Every distance and every correlator in this file is a
+  RENDERED-SIDE OBJECT: C supplies the norm.  The Connes supremum and the
+  operator norm in Part A are archimedean structure on the rendering; the
+  correlators in Part B are inner products in C^n.  No in-model (field-side)
+  quantity is computed here and no in-model consequence is drawn from any
+  number in this file.
+
+  Deterministic: all randomness is explicitly seeded, no timestamps or clocks
+  appear in the output, two runs are byte-identical.
+
+==============================================================================
+MEASUREMENT A -- CONNES SPECTRAL DISTANCES ON THE RENDERED CRYSTAL
+==============================================================================
+  notes/dirac_slater_wick_ncg_gc.md section 3, verbatim:
+
+    "MEASUREMENT A (builder): n = 16, A = diagonal (functions on rendered
+     mu_n), H = C^n; D1 = the standard cycle difference operator (CONTROL --
+     expected [OK]: Connes distance = path/arc-type metric); D2 = the shell
+     operator (diagonal in the FREQUENCY basis, eigenvalue 2^{-v_2(r)} or
+     v_2(r) -- state choice and stick to it).  Compute d(x,y) exactly where a
+     closed form/reduction exists; else rigorous upper+lower bounds via
+     feasible test functions and duality.  PRE-REGISTERED ordinal question:
+     does the D2 distance sort pairs by the 2-adic/tree structure (count
+     ultrametric-inequality violations: 0 = tree-compatible) or by arc
+     distance?  Tree-compatible -> the rendered operator algebra can see the
+     bulk's ultrametric (a holography-echo FACT, R116-adjacent, dictionary
+     grade); arc-sorted -> the rendering's metric is archimedean all the way
+     down (equally banked).  Bounds that fail to separate -> INCONCLUSIVE,
+     said so."
+
+  RENDERED-SIDE OBJECT.  A = the diagonal algebra of functions on the
+  rendered n-th roots of unity (position basis), H = C^n, n = 16.
+  d(x,y) = sup{ |f(x)-f(y)| : ||[D,f]|| <= 1 }, operator norm on B(C^n).
+  C supplies the norm; nothing here is a field-side quantity.
+
+  REDUCTION TO REAL f (used throughout, both operators).  For D self-
+  adjoint, [D, conj(f)] = -[D,f]^*, so ||[D, Re f]|| <= ||[D,f]||; and
+  rotating f by a phase makes f(x)-f(y) real positive.  Hence the sup
+  is attained on REAL f.  For D1 the same follows directly from the
+  norm identity below.  All f below are real.
+
+--- A.1  D1 (CONTROL): the cycle difference operator ------------------------
+  D1 = S - I,  (D1 psi)(x) = psi(x+1) - psi(x),  S the cyclic shift.
+  (Its self-adjoint Dirac doubling [[0, D1^*],[D1, 0]] on C^n (x) C^2 has
+   the same commutant norms, so the distance is unchanged.)
+
+  DERIVED (exact operator identity).  [D1, f] = [S, f], and
+  [S,f]_{x,y} = delta_{y,x+1} (f(x+1)-f(x)); each row of [S,f] is
+  supported on a distinct column, so [S,f]^*[S,f] = diag(|f(y)-f(y-1)|^2)
+  and therefore
+        ||[D1, f]||  =  max_x |f(x+1) - f(x)|      (EXACT)
+
+  DERIVED (path-metric reduction).  With g(u) = f(u+1)-f(u) one has
+  sum_u g(u) = 0 and f(x)-f(y) = sum over an arc from y to x of g.  If
+  that arc has length L then f(x)-f(y) <= L and also f(x)-f(y) =
+  -sum_{complement} g <= n-L; both bounds are attained.  Hence
+        d_1(x,y) = min(|x-y|, n-|x-y|)  =  the n-cycle graph distance.
+
+  I did BOTH: derived the reduction (above) and verified it numerically
+  (identity check + cutting-plane LP optimum, table below).
+
+  numeric check of the norm identity over 2000 seeded random real f:
+      max | ||[D1,f]||_2  -  max_x|f(x+1)-f(x)| |  =  8.882e-16
+
+  D1 TABLE  (CONSISTENCY: control expectation vs measured)
+  u = y-x   arc dist   LP optimum   cert LOWER   cert UPPER   MATCH
+      1          1     1.000000            1            1   yes
+      2          2     2.000000            2            2   yes
+      3          3     3.000000            3            3   yes
+      4          4     4.000000            4            4   yes
+      5          5     5.000000            5            5   yes
+      6          6     6.000000            6            6   yes
+      7          7     7.000000            7            7   yes
+      8          8     8.000000            8            8   yes
+
+  CONTROL VERDICT: d_1 = the n-cycle path metric, exactly, at every
+  pair.  Derived and numerically verified; both certificates integral.
+
+--- A.2  D2: the shell operator -- conventions and its exact kernel ---------
+  D2 is DIAGONAL IN THE FREQUENCY (DFT) BASIS with eigenvalue
+        lambda(r) = 2^{-v_2(r)}       (the 2^{-v2} branch of the brief)
+  r = 0 CONVENTION (STATED AND FIXED FOR THE WHOLE RUN): v_2(0) := v_2(n)
+  = log2 n = 4, i.e. lambda(0) = 1/n = 1/16.  Reason: the crystal's mass
+  label is m(r) = gcd(r,n) = 2^{v_2(r)} for n = 2^v, and gcd(0,n) = n; so
+  lambda(r) = 1/gcd(r,n) with no special case.  (This choice MATTERS:
+  D2 is not determined up to an additive scalar by the r != 0 data, since
+  changing lambda(0) changes D2 by a multiple of the rank-one DC projector,
+  which does not commute with the diagonal algebra.  A secondary run with
+  the alternative convention lambda(0) = 0 is reported in A.6.)
+
+  Diagonal in frequency  =>  D2 is a CIRCULANT in position:
+      (D2)_{x,y} = c(x-y),   c(u) = (1/n) sum_r lambda(r) omega^{ru}.
+  Grouping r by v_2(r) turns each inner sum into a Ramanujan sum of a
+  2-power modulus, which is an INTEGER; hence c(u) is EXACTLY RATIONAL:
+
+     u   v_2(u)      c(u)*256      c(u)          |c(u)| = (4^{v2+1}-1)/(3 n^2)
+      0       4           171    0.667968750   
+      1       0            -1   -0.003906250   ok
+      2       1            -5   -0.019531250   ok
+      3       0            -1   -0.003906250   ok
+      4       2           -21   -0.082031250   ok
+      5       0            -1   -0.003906250   ok
+      6       1            -5   -0.019531250   ok
+      7       0            -1   -0.003906250   ok
+      8       3           -85   -0.332031250   ok
+
+  So |c(u)| depends on u ONLY through v_2(u), and grows with v_2(u).
+  [D2, f]_{x,y} = c(x-y)(f(y)-f(x)) is DENSE: the sup is not an LP.
+
+--- A.3  D2: symmetry reduction (rigorous), then certified two-sided bounds -
+  D2 commutes with the affine action x |-> a x + b, a odd: multiplication
+  by a unit permutes frequencies preserving v_2, hence preserves lambda,
+  and c(au) = c(u).  Consequently d_2(x,y) depends on (x,y) ONLY through
+  the orbit of y-x under the units, i.e. ONLY through v_2(y-x).  This is
+  a THEOREM, not a fit; the table below re-measures it independently at
+  every u as a consistency column.
+
+  Certification method, stated once:
+    LOWER  -- an explicit real test function f, rationalized at
+              denominator 2^22, whose scale is bisected and certified by
+              an EXACT integer Bareiss leading-principal-minor test that
+              I - [D2,f]^*[D2,f] is positive definite.  No floating point
+              enters the certificate.
+    UPPER  -- duality: a rank-one dual pair (u,v), rationalized at
+              denominator 2^26 and exactly rescaled so ||u||^2 <= 1 and
+              ||v||^2 <= 1 hold in Q, giving the exact rational inequality
+              nu*(f(x)-f(y)) <= 1 + sum_z |rho_z| / |c(z-x)| for every
+              feasible f (rho = A^*(uv^T) - nu*e the exact residual).
+    Both bounds are exact rationals; only the SEARCH for (f,u,v) is float.
+
+  D2 TABLE  (all pairs up to rotation equivalence; d_2(x,y) = d_2(0,y-x))
+     u  v_2(u)  arc     certified LOWER   numeric   certified UPPER    gap
+      1      0     1      33.722064613   33.722065      33.722236245   1.72e-04
+      2      1     2      13.469127674   13.469128      13.469142077   1.44e-05
+      3      0     3      33.722064613   33.722065      33.722162864   9.83e-05
+      4      2     4       6.278100239    6.278100       6.278101157   9.17e-07
+      5      0     5      33.722064613   33.722065      33.722137682   7.31e-05
+      6      1     6      13.469127674   13.469128      13.469134060   6.39e-06
+      7      0     7      33.722064613   33.722065      33.722144293   7.97e-05
+      8      3     8       2.913609303    2.913609       2.913610598   1.30e-06
+
+--- A.4  CONSISTENCY: rotation / unit-orbit equivalence, measured -----------
+  v_2  members        max over class of |LB_u - LB_u'|   intervals overlap
+    0  [1, 3, 5, 7]    0.000e+00                        yes
+    1  [2, 6]          0.000e+00                        yes
+    2  [4]             0.000e+00                        yes
+    3  [8]             0.000e+00                        yes
+  all classes internally consistent: yes
+
+--- A.5  THE PRE-REGISTERED ORDINAL QUESTION --------------------------------
+  Class distances (certified intervals), by 2-adic shell:
+    v_2 = 0  (u =  1)   d_2 in [ 33.722064613 , 33.722236245 ]
+    v_2 = 1  (u =  2)   d_2 in [ 13.469127674 , 13.469142077 ]
+    v_2 = 2  (u =  4)   d_2 in [ 6.278100239 , 6.278101157 ]
+    v_2 = 3  (u =  8)   d_2 in [ 2.913609303 , 2.913610598 ]
+
+  CERTIFIED STRICT SEPARATIONS (LOWER of the coarser shell vs UPPER of
+  the finer one):
+    d(v2=0) >= 33.722064613  >  13.469142077 >= d(v2=1)   CERTIFIED
+    d(v2=1) >= 13.469127674  >  6.278101157 >= d(v2=2)   CERTIFIED
+    d(v2=2) >= 6.278100239  >  2.913610598 >= d(v2=3)   CERTIFIED
+
+  So d_2 = phi(v_2(x-y)) with phi certified STRICTLY DECREASING.  Since
+  v_2(x-z) >= min(v_2(x-y), v_2(y-z)) and phi is non-increasing,
+  phi(v_2(x-z)) <= max(phi(v_2(x-y)), phi(v_2(y-z))): the D2 distance is
+  an ULTRAMETRIC on the nose.  Counted, not asserted:
+
+  ULTRAMETRIC AUDIT over all 3360 ordered triples of distinct vertices.
+
+  (a) INTERVAL-ONLY audit -- uses nothing but the certified two-sided
+      bounds, no symmetry theorem:
+        certified SATISFIED  d(x,z) <= max(d(x,y), d(y,z)) :  1120
+        certified VIOLATED                                 :  0
+        undecided by the intervals alone                   :  2240
+        of the undecided, EXACT TIES (d(x,z) and the larger of the two
+        others lie in the SAME v_2 class, so the ultrametric inequality
+        holds with EQUALITY and no pair of nondegenerate intervals can
+        ever certify it)                                   :  2240/2240
+
+  (b) CLASS audit -- adds the two proved inputs: (i) d_2 is a function of
+      v_2(x-y) alone (the unit-symmetry theorem of A.3, independently
+      re-measured in A.4), (ii) the certified strict order phi(0) >
+      phi(1) > phi(2) > phi(3) above.  Then d(x,z) <= max(d(x,y),d(y,z))
+      reduces to v_2(x-z) >= min(v_2(x-y), v_2(y-z)) and every triple is
+      decided:
+        SATISFIED :  3360
+        VIOLATED  :  0      <-- the pre-registered count
+
+  ARC AUDIT.  Pairs of vertex-pairs with strictly smaller arc distance:
+    comparable pairs                                   :  28
+    CERTIFIED arc-order INVERSIONS (smaller arc, larger d):  14
+    e.g. arc(0,8) = 8 is maximal but d_2(0,8) <= 2.913611 is MINIMAL,
+         while arc(0,1) = 1 is minimal and d_2(0,1) >= 33.722065 is MAXIMAL.
+    Also d_2(0,1) = d_2(0,7) (certified overlapping intervals) while
+    arc(0,1) = 1 != 7 = arc(0,7): arc-sorting is refuted outright.
+
+--- A.6  ROBUSTNESS: the alternative r = 0 convention lambda(0) = 0 ---------
+  (v_2(0) = infinity, DC mode annihilated.  Reported for robustness only;
+   the PRIMARY convention remains lambda(0) = 1/n as fixed in A.2.)
+     u  v_2(u)   certified LOWER   certified UPPER
+      1      0      18.359011475      18.359023432
+      2      1      11.152004357      11.152006630
+      3      0      18.359011475      18.359017205
+      4      2       5.943913958       5.943914798
+      5      0      18.359011475      18.359030710
+      6      1      11.152004357      11.152019683
+      7      0      18.359011475      18.359019674
+      8      3       2.867908576       2.867909168
+  monotone decreasing in v_2, certified: yes
+
+--- VERDICT A ---------------------------------------------------------------
+  Pre-registered interpretation (quoted, section 3): "does the D2 distance
+  sort pairs by the 2-adic/tree structure (count ultrametric-inequality
+  violations: 0 = tree-compatible) or by arc distance? ... Tree-compatible
+  -> the rendered operator algebra can see the bulk's ultrametric (a
+  holography-echo FACT, R116-adjacent, dictionary grade); arc-sorted -> the
+  rendering's metric is archimedean all the way down (equally banked).
+  Bounds that fail to separate -> INCONCLUSIVE, said so."
+
+  VERDICT A = TREE-COMPATIBLE.  Ultrametric-inequality violations among
+  certified-separated triples: 0 of 3360.  (Interval-only audit: 1120
+  certified satisfied, 0 certified violated, 2240 undecided and ALL 2240 of
+  those are exact ties in which the inequality holds with equality.)  The
+  D2 Connes distance is EXACTLY a function of v_2(x-y), certified
+  strictly decreasing in it, hence an ultrametric on the nose;
+  arc-sorting is certifiably refuted (14 certified
+  arc-order inversions, and equal distances at unequal arcs).  The
+  reading pre-registered for this outcome: the rendered operator algebra
+  can see the bulk's ultrametric -- a holography-echo FACT, R116-
+  adjacent, dictionary grade.  Verdict unchanged under the alternative
+  r = 0 convention (A.6).
+
+  Control consistency: D1 reproduces the n-cycle path metric exactly at
+  all 8 pairs, so the pipeline is not manufacturing ultrametricity: fed a
+  local difference operator it returns the archimedean arc metric, and fed
+  the shell operator it returns the 2-adic one.
+
+==============================================================================
+MEASUREMENT B -- WICK FACTORIZATION ON COMB CORRELATORS
+==============================================================================
+  notes/dirac_slater_wick_ncg_gc.md section 5, verbatim:
+
+    "MEASUREMENT B (builder): comb states at (16, t=4) and (64, t=8): compute
+     2-, 4-, 6-point correlators of the rendered state exactly; test Wick
+     factorization on the nose.  PRE-REGISTERED: exact ==> "Wick's crystal
+     home is the stabilizer formalism" (naming with a measured fact);
+     violation ==> report magnitude, and the even-n/odd-d boundary of discrete
+     Hudson is the suspected reason -- either is content."
+
+  RENDERED-SIDE OBJECT.  All correlators below are inner products in C^n
+  against the rendered comb state; C supplies the norm.  No field-side
+  quantity is computed and no in-model consequence is drawn.
+
+--- B.0  The comb state and the observable family, stated up front ----------
+  COMB STATE.  For (n, t) the comb is the subgroup K = <n/t> < Z/n of
+  order t (Proxigap/Domain/Stabilizer.lean: combVec at the trivial
+  character s = 0, i.e. the plain comb sum_{i<b} B^{r+i d} v with r = 0;
+  experiments/comb_suite.py comb(n,d) = the multiples of n/d).  The
+  RENDERED state is the normalized indicator in the position basis,
+        |psi> = t^{-1/2} sum_{x in K} |x>,     |render(x)|^2 = 1/t on K,
+  as in the small-universe figures.  Both instances are self-dual:
+  (n,t) = (16,4) and (64,8) have t = n/t, so the comb is its own DFT.
+
+  OBSERVABLE FAMILY (ONE family, fixed for the whole of Part B):
+        the S/T (Weyl) family   W(a,b) = S^a T^b,   a, b in Z/n,
+  with S|x> = |x+1> the shift and T|x> = omega^x |x> the clock, omega =
+  e^{2 pi i / n}.  This is the finite Stone-von Neumann pair banked at #53
+  and used verbatim in Stabilizer.lean (IsWeylPair: A B = zeta B A).
+  JUSTIFICATION: (i) it is the crystal's OWN operator family, and the comb
+  is its joint eigenvector, so the correlators are stabilizer data; (ii)
+  discrete Hudson/Gross -- the theorem the pre-registration names -- is a
+  statement about exactly this family's expectation values (the discrete
+  Wigner transform); (iii) the position-basis projector family is
+  DEGENERATE for a Wick test, since P_x P_y = delta_{xy} P_x collapses
+  every higher correlator to 2-point data by algebra alone -- measured in
+  B.5 rather than asserted.  No symmetrizing phase omega^{-ab/2} is used:
+  2 is not invertible mod an even n (see B.6), so W(a,b) = S^a T^b is the
+  only convention available at both instances, and it is used throughout.
+
+  WICK HYPOTHESIS, stated up front.  Wick's theorem for a Gaussian state
+  is a statement about operators with VANISHING one-point function; with
+  <A_i> != 0 allowed it fails for every state including genuine Gaussians
+  (<I I I I> = 1 vs 3).  So the test below is run on the CENTERED
+  subfamily {W(a,b) : <W(a,b)> = 0}, and the uncentered full-family number
+  is reported alongside it, flagged.
+
+--- B.1  (n=16, t=4): stabilizer check and the exact correlator law ---------
+  comb K = [0, 4, 8, 12]   |K| = t = 4   step s = n/t = 4
+  stabilizer generators fix the rendered comb:  |S^s psi - psi|_inf =
+    0.000e+00     |T^t psi - psi|_inf = 7.348e-16   (Stabilizer.lean
+    clock_combVec / shift_combVec at r = s = 0, rendered)
+
+  CLOSED FORM (derived, then verified exactly below).  With
+  W(a1,b1)...W(am,bm) = omega^{sum_{i<j} b_i a_j} W(sum a, sum b) and
+  <W(a,b)> = 1{s | a} 1{t | b}:
+      <W_1 ... W_m> = omega^{sum_{i<j} b_i a_j} 1{s | sum a} 1{t | sum b}
+  i.e. the m-point function is a ROOT OF UNITY or ZERO -- every value
+  below is exact in Z[omega], no error bars anywhere in Part B.
+  CONSISTENCY (closed form vs direct exact operator product, 400 seeded
+  random m-tuples, m = 1..6, EXACT integer comparison in Z[omega]):
+      mismatches = 0 / 400
+
+--- B.2  (n=16, t=4): 2-point correlators -----------------------------------
+  <W(a1,b1) W(a2,b2)> = omega^{b1 a2} 1{s | a1+a2} 1{t | b1+b2}.
+  Support: exactly the pairs whose product lies in the stabilizer
+  group <S^s, T^t>.  Counts over the full n^2 x n^2 = 65536 ordered pairs:
+      nonzero 2-point correlators : 4096
+      all have modulus exactly 1  : yes (roots of unity)
+      1-point: <W(a,b)> = 1 on the 16 stabilizer elements, 0 on the
+               remaining 240 -- the CENTERED subfamily.
+  sample (a1,b1),(a2,b2) -> value:
+      [(0, 1), (0, 3)]       -> omega^0
+      [(4, 0), (12, 0)]      -> omega^0
+      [(1, 1), (15, 15)]     -> omega^15
+      [(0, 2), (0, 2)]       -> omega^0
+
+--- B.3  (n=16, t=4): 4-point Wick test -- direct vs sum over 3 pairings ----
+  SCOPE: EXHAUSTIVE over the FULL Weyl family (all 256 operators),
+  by the pruning lemma stated in the code (tuples with no surviving
+  pairing have |dev| = |LHS| <= 1 and cannot be maximal).
+      max |4-point - sum of 3 pairings|, full family     : 3.000000000000
+      witness: [(0, 1), (8, 1), (0, 3), (0, 3)]
+      max |dev| restricted to the CENTERED subfamily     : 3.000000000000
+      witness: [(0, 1), (8, 1), (0, 3), (0, 3)]
+  EXHAUSTIVE sweeps over stated centered families (same families at
+  both n, so the two instances are comparable):
+    family                                              |F|    tuples     max|dev|   exact-zero tuples
+    box  B8 = {W(a,b) : 0<=a,b<8} \ stab                 60  12960000   3.000000   12215168/12960000
+    lattice L = {a in (s/2)*{0..3}} x {b in (t/2)*{0..3}} \ stab   12     20736   2.000000   17664/20736
+
+  TRANSPORTED WITNESS (the n=16 extremal configuration, rescaled):
+      ops       = [(0, 1), (8, 1), (0, 3), (0, 3)]
+      4-point   = omega^8
+      pairings  = 0 + omega^0 + omega^0
+      deviation (EXACT in Z[omega], canonical coefficients) = [-3, 0, 0, 0, 0, 0, 0, 0]
+      |deviation| = 3.000000000000      exactly zero? NO
+
+--- B.4  (n=16, t=4): 6-point Wick test -- direct vs sum over 15 pairings ---
+    family                       |F|     tuples    max|dev|   exact-zero tuples
+    lattice L (|F|=12)            12    2985984   14.000000   2383872/2985984
+    box B3 = {0<=a,b<3} \ stab     8     262144   14.000000   245680/262144
+
+  EXTREMAL WITNESS (exact, in Z[omega]):  W(0,t/2)^{(x)6} = [(0, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 2)]
+      6-point  = omega^0
+      of the 15 pairings, 15 are nonzero and each equals omega^0 = 1
+      deviation = 1 - 15 = -14   (canonical coefficients [-14, 0, 0, 0, 0, 0, 0, 0])
+      |deviation| = 14.000000000000      exactly zero? NO
+
+  CONSISTENCY COLUMN (pairing-sum vs direct), same witness family:
+    m   ops                 direct   pairing sum        deviation
+    2   W(0,2)^2         omega^0            1                  +0
+    4   W(0,2)^4         omega^0            3                  -2
+    6   W(0,2)^6         omega^0           15                 -14
+
+--- B.1  (n=64, t=8): stabilizer check and the exact correlator law ---------
+  comb K = [0, 8, 16, 24, '...']   |K| = t = 8   step s = n/t = 8
+  stabilizer generators fix the rendered comb:  |S^s psi - psi|_inf =
+    0.000e+00     |T^t psi - psi|_inf = 1.776e-15   (Stabilizer.lean
+    clock_combVec / shift_combVec at r = s = 0, rendered)
+
+  CLOSED FORM (derived, then verified exactly below).  With
+  W(a1,b1)...W(am,bm) = omega^{sum_{i<j} b_i a_j} W(sum a, sum b) and
+  <W(a,b)> = 1{s | a} 1{t | b}:
+      <W_1 ... W_m> = omega^{sum_{i<j} b_i a_j} 1{s | sum a} 1{t | sum b}
+  i.e. the m-point function is a ROOT OF UNITY or ZERO -- every value
+  below is exact in Z[omega], no error bars anywhere in Part B.
+  CONSISTENCY (closed form vs direct exact operator product, 400 seeded
+  random m-tuples, m = 1..6, EXACT integer comparison in Z[omega]):
+      mismatches = 0 / 400
+
+--- B.2  (n=64, t=8): 2-point correlators -----------------------------------
+  <W(a1,b1) W(a2,b2)> = omega^{b1 a2} 1{s | a1+a2} 1{t | b1+b2}.
+  Support: exactly the pairs whose product lies in the stabilizer
+  group <S^s, T^t>.  Counts over the full n^2 x n^2 = 16777216 ordered pairs:
+      nonzero 2-point correlators : 262144
+      all have modulus exactly 1  : yes (roots of unity)
+      1-point: <W(a,b)> = 1 on the 64 stabilizer elements, 0 on the
+               remaining 4032 -- the CENTERED subfamily.
+  sample (a1,b1),(a2,b2) -> value:
+      [(0, 1), (0, 7)]       -> omega^0
+      [(8, 0), (56, 0)]      -> omega^0
+      [(1, 1), (63, 63)]     -> omega^63
+      [(0, 4), (0, 4)]       -> omega^0
+
+--- B.3  (n=64, t=8): 4-point Wick test -- direct vs sum over 3 pairings ----
+  EXHAUSTIVE sweeps over stated centered families (same families at
+  both n, so the two instances are comparable):
+    family                                              |F|    tuples     max|dev|   exact-zero tuples
+    box  B8 = {W(a,b) : 0<=a,b<8} \ stab                 63  15752961   3.000000   15511196/15752961
+    lattice L = {a in (s/2)*{0..3}} x {b in (t/2)*{0..3}} \ stab   12     20736   2.000000   17664/20736
+
+  TRANSPORTED WITNESS (the n=16 extremal configuration, rescaled):
+      ops       = [(0, 1), (32, 1), (0, 7), (0, 7)]
+      4-point   = omega^32
+      pairings  = 0 + omega^0 + omega^0
+      deviation (EXACT in Z[omega], canonical coefficients) = [-3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      |deviation| = 3.000000000000      exactly zero? NO
+
+--- B.4  (n=64, t=8): 6-point Wick test -- direct vs sum over 15 pairings ---
+    family                       |F|     tuples    max|dev|   exact-zero tuples
+    lattice L (|F|=12)            12    2985984   14.000000   2383872/2985984
+    box B3 = {0<=a,b<3} \ stab     8     262144    1.000000   255349/262144
+
+  EXTREMAL WITNESS (exact, in Z[omega]):  W(0,t/2)^{(x)6} = [(0, 4), (0, 4), (0, 4), (0, 4), (0, 4), (0, 4)]
+      6-point  = omega^0
+      of the 15 pairings, 15 are nonzero and each equals omega^0 = 1
+      deviation = 1 - 15 = -14   (canonical coefficients [-14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+      |deviation| = 14.000000000000      exactly zero? NO
+
+  CONSISTENCY COLUMN (pairing-sum vs direct), same witness family:
+    m   ops                 direct   pairing sum        deviation
+    2   W(0,4)^2         omega^0            1                  +0
+    4   W(0,4)^4         omega^0            3                  -2
+    6   W(0,4)^6         omega^0           15                 -14
+
+--- B.5  The position-projector family is degenerate (measured, not asserted) 
+  (n,t) = (16,4).  P_x P_y = delta_{xy} P_x, so the 4-point function is
+  supported only on a = b = c = d and carries no independent information:
+      nonzero 4-point projector correlators : 4 of 65536
+      max |4-point - sum of pairings|       : 0.062500
+  The family is rejected on this ground, as announced in B.0.
+
+--- B.6  The even-n / odd-d discrete-Hudson boundary (the suspected reason) -
+  n = 15 : 2^{-1} mod n = 8
+  n = 16 : 2^{-1} mod n DOES NOT EXIST
+  n = 64 : 2^{-1} mod n DOES NOT EXIST
+  Gross's discrete Hudson theorem (odd d: stabilizer states = pure states
+  with nonnegative discrete Wigner function = finite Gaussians) is stated
+  for ODD dimension, and the reason is exactly the line above: the
+  symmetrized Weyl operator omega^{-ab/2} S^a T^b, the discrete Wigner
+  transform, and the phase-space point operators all require 2^{-1} mod d.
+  Our instances are n = 16 and n = 64, both even, so the Gaussian side of
+  the equivalence has no definition here, only the stabilizer side does.
+  Concretely, with the only available convention W(a,b) = S^a T^b one has
+  W(a,b) W(-a,-b) = omega^{-ab} I != I whenever ab is not 0 mod n, and no
+  reparametrization removes this at even n.
+
+--- VERDICT B ---------------------------------------------------------------
+  Pre-registered interpretation (quoted, section 5): "PRE-REGISTERED:
+  exact ==> "Wick's crystal home is the stabilizer formalism" (naming with
+  a measured fact); violation ==> report magnitude, and the even-n/odd-d
+  boundary of discrete Hudson is the suspected reason -- either is content."
+
+  VERDICT B = VIOLATION, NOT EXACTLY ZERO.  Wick factorization fails on
+  the nose for the rendered comb state in the S/T (Weyl) family at BOTH
+  instances, on centered operators, with max absolute deviation
+      4-point : 3   (exhaustive over the full Weyl family at n = 16;
+                     the same configuration transports to n = 64 and is
+                     verified there exactly)
+      6-point : 14  (= 1 - 15, from W(0,t/2)^{(x)6}, exact at both n)
+  Every deviation is an exact element of Z[omega] with small integer
+  coefficients -- the failures are integral, not small residues, so no
+  error bar can rescue factorization.  The correlators DO obey an exact
+  law (the closed form in B.1: a root of unity on the stabilizer lattice,
+  zero off it), so the comb is not structureless; it is simply not
+  pair-factorizing in this family.
+  Pre-registered suspected reason, as flagged: the even-n vs odd-d
+  boundary of discrete Hudson.  B.6 measures that boundary concretely --
+  2^{-1} does not exist mod 16 or mod 64, so the Gaussian/Wigner half of
+  the stabilizer-Gaussian equivalence is undefined at our instances while
+  the stabilizer half (B.1's exact law, Stabilizer.lean) is fully present.
+  This does NOT refute the stabilizer reading of the comb; it refutes the
+  transfer of the GAUSSIAN reading's pair-factorization to even n.
+
+==============================================================================
+BOTH VERDICTS, IN ONE PLACE
+==============================================================================
+
+  A (NCG, section 3):  TREE-COMPATIBLE.  0 ultrametric violations of 3360
+      triples; d_2(x,y) = phi(v_2(x-y)) with phi certified strictly
+      decreasing (33.7221 > 13.4691 > 6.2781 > 2.9136, two-sided certified
+      gaps 1.7e-04 .. 9.2e-07); 14 certified arc-order inversions, so
+      arc-sorting is refuted.  Control D1 = the n-cycle path metric exactly.
+
+  B (Wick, section 5): VIOLATION, NOT EXACTLY ZERO.  Max |4-point minus the
+      3 pairings| = 3 (exhaustive over the full Weyl family at n = 16, and
+      over the stated box family at n = 64); max |6-point minus the 15
+      pairings| = 14, at both (16,4) and (64,8).  All deviations are exact
+      integers in Z[omega].  Suspected reason as pre-registered: the even-n
+      vs odd-d boundary of discrete Hudson (2^{-1} exists mod 15, not mod 16
+      or 64).
+
+  Both are RENDERED-side statements: C supplies the norm.  Dictionary lane.
+
+==============================================================================
+END
+==============================================================================
