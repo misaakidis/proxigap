@@ -24,7 +24,7 @@ import json, re, subprocess, sys, os
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R224_COMMIT = "660175d"
 
-DECLINE = r'(no rendering map|missing|declin|absent|does not exist|blocked|unavailable)'
+DECLINE = r'(no rendering map|missing|declin|absent|does not exist|blocked|unavailable|not invoked|not supplied)'
 
 
 def load_current():
