@@ -51585,3 +51585,169 @@ characteristic below n+1 is excluded by the axiom**, so R136's char-2 kill was t
 one-line fact and the move from char 2 to char 3 changes nothing, while the same axiom quietly
 discharges R266's hypothesis — **the pencil-degeneracy theorem is unconditional wherever the crystal
 exists.**
+
+---
+
+## R271 (Dirac / Slater / Wick / NCG / grand canonical — six typings) — **the keeper holds and kills its own companion: ONE FACT, TWO VERDICTS, OPPOSITE DIRECTIONS.** Because admissibility makes μ_n cyclic of order exactly n in a *field*, every Vandermonde factor ω^a − ω^b is nonzero and **the Slater determinant is a unit at every admissible instance** — 0 vanishing determinants over every subset at eight cells, and one line of proof. The same fact empties the proposed second ledger: the differences' prime support is exactly **{2}** (every N(1 − ζ^k) a power of 2, computed at n = 8 and 16), which admissibility excludes, so there is **no P_max, no cutoff, no census** and nothing to register. §1 types as **species, not identity** against the Lean definition, which hard-codes Φ_n. Three brief citations are corrected — the streak reaches five rounds: the fermionic reading violates R198's banked absence, **R100's Maslov identification was KILLED and survives only as matched-signature-different-mechanism**, and §5's odd-d flag is a **banked refusal** the brief did not cite. **NCG PAYS R44'S PRICE IN R44'S OWN WORDS.** (2026-08-05)
+
+*Adjudicates `notes/dirac_slater_wick_ncg_gc.md`. The parallel builder's `experiments/ncg_wick_comb.*`
+had NOT landed at run time: MEASUREMENT A (§3) and MEASUREMENT B (§5) are PENDING and nothing here
+depends on them. Verification in `experiments/r271_slater_ledger_typing.py`, transcript `..._out.txt`:
+the Lean definition quoted and compared index-set by index-set; the determinant checked over every
+t-subset at (8,3), (8,4), (16,4), (16,6) against two admissible primes each; N(1 − ζ^k) computed for
+every k at n = 8 and 16; the dimension parity tabulated. Consult-backwards on the Lean `sepRes`
+definition (HistogramStability.lean), R247's FORM line, R198/R123/R145 (the fermion ground), R100
+verbatim including its correction banner, SVN.FINITE.THM, the symplectic-frame row's Gross quote,
+R44/R60.5, R267, R270d/f. **BIT-GAIN 0.***
+
+### R271.0 The adjudication
+
+```text
+   ITEM a   §1 IS SPECIES, NOT IDENTITY, AND THE LEAN DEFINITION DECIDES IT.  Banked verbatim:
+   [MEAS]   "noncomputable def sepRes (n : N) (f : Polynomial Z) : Z := (cyclotomic n Z).resultant
+            f (Nat.totient n) f.natDegree", with the docstring "the resultant of Phi_n against f.
+            Up to sign this is prod_{zeta primitive} f(zeta)".  THE SLATER OBJECT: the DFT
+            submatrix on a t-subset S with orbitals 0..t-1 is a VANDERMONDE in x_j = w^{a_j}, so
+            its determinant is prod_{i<j in S}(x_j - x_i) and its SQUARE is disc(f_S) =
+            +-Res(f_S, f_S').  BOTH ARE RESULTANTS -- the same species, the family the spine owns
+            -- AND THE INDEX SETS DIFFER: sepRes runs over {primitive n-th roots} x {roots of f},
+            the Slater object over unordered PAIRS FROM S.  THE DISCRIMINATOR IS STRUCTURAL AND IS
+            IN THE DEFINITION: sepRes HARD-CODES Phi_n as its first argument, while the Slater
+            object is a resultant against a DERIVATIVE.  An identity would need Phi_n = f_S' up to
+            units, which the degrees forbid except at one arithmetic coincidence where the
+            polynomials still differ.  SPECIES, WITH THE FIXED FIRST ARGUMENT EXHIBITED
+   ITEM b   §2's KEEPER HOLDS, AND IT IS ELEMENTARY -- WHICH IS THE HONEST GRADE.  Admissibility is
+   [THM]    p = 1 mod n, so mu_n < F_p* is cyclic of order EXACTLY n; hence w^a = w^b iff a = b mod
+            n, so every Vandermonde factor with distinct sites is NONZERO; and F_p is a FIELD, so a
+            product of nonzero elements is nonzero.  THE SLATER DETERMINANT IS A UNIT AT EVERY
+            ADMISSIBLE INSTANCE, for every t-subset.  MEASURED ANYWAY, exhaustively: 0 vanishing
+            determinants over all 56, 70, 1820 and 8008 subsets at (8,3), (8,4), (16,4), (16,6),
+            against two admissible primes each.  THE CONTRAST IS EXACT AND IS THE ROUND'S KEEPER:
+            THE SAME DFT SUBMATRIX HAS A PERMANENT THAT CAN VANISH (R270's fetched suppression law)
+            AND A DETERMINANT THAT NEVER CAN -- the determinant factors into differences, the
+            permanent does not factor at all.  ONE MATRIX, TWO FUNCTIONALS, OPPOSITE VANISHING
+            BEHAVIOUR
+   ITEM b2  BUT THE VOCABULARY MUST BE THE MATRIX'S, NOT THE MODEL'S, AND THE BRIEF'S SENTENCE
+   [MAND]   CROSSES A BANKED THEOREM.  "Fermionic amplitudes are nonvanishing wherever the crystal
+            exists" NAMES AN OBJECT THE CORPUS PROVED ABSENT: R198's fence reads "the model is
+            HARD-CORE BOSONIC THROUGHOUT and has NO FERMIONIC SECTOR at three independent levels;
+            that absence is a THEOREM", with R123's three reasons (non-negative amplitudes; the odd
+            component identically zero since -1 lies in mu_n; composites exact bosons).  SO THE
+            RESULT IS ABOUT A MATRIX: the determinant of the DFT submatrix on any t distinct sites
+            is a unit.  "Slater determinant" is admissible [OK] vocabulary FOR THAT MATRIX and may
+            NOT be upgraded into a claim about a sector the model does not have
+   ITEM c   §2's SECOND LEDGER FAILS, AND THE SAME FACT THAT MAKES THE KEEPER TRUE IS WHAT EMPTIES
+   [MEAS]   IT -- one fact, two verdicts, opposite directions.  R247's mechanism needs a fixed
+   [MAND]   finite list of NONZERO INTEGERS WITH ADMISSIBLE PRIME FACTORS: N(p) > 0 iff the prime
+            above p divides an entry, and P_max is the largest admissible prime factor of the list.
+            THE SLATER LIST HAS NO ADMISSIBLE PRIME FACTORS AT ALL.  Each difference is
+            w^a - w^b = w^a(1 - w^{b-a}), a unit times (1 - a root of unity), and for n = 2^v the
+            norm of (1 - zeta^k) is a POWER OF 2 -- COMPUTED for every k at n = 8 and 16: 2, 4, 2,
+            16, 2, 4, 2 and 2, 4, 2, 16, 2, 4, 2, 256, ... , every one a power of two.  THE PRIME
+            SUPPORT IS EXACTLY {2}, AND ADMISSIBILITY EXCLUDES 2 -- indeed R270d gives p >= n + 1.
+            SO THE SLATER LEDGER IS EMPTY AT EVERY ADMISSIBLE INSTANCE: no cutoff, no P_max, no
+            census, and the "same theorem shape" claim fails at R247's load-bearing hypothesis.
+            THE REGISTRATION IS REFUSED RATHER THAN DEFERRED: a "Slater P_max" is not worth
+            registering because there is nothing to compute.  AND THE COUNTING LAW, LOUD: even had
+            the ledger been non-empty, shape-sharing is family B and zero bits; here there is not
+            even a shape to share
+   ITEM d   §3, NCG: THE RELOCATION HOLDS, AND IT IS AN INSTANCE OF A BANKED CLASS RATHER THAN A
+   [NAME]   NEW ROW.  Connes' distance is d(x,y) = sup{|f(x)-f(y)| : ||[D,f]|| <= 1} [OK] -- A SUP
+            AND AN OPERATOR NORM, i.e. an ORDER and a SIZE.  R267 closed the 3D debt by naming the
+            missing structure an ARCHIMEDEAN DATUM, on R44/R60.5's banked sentence: "the axiom set
+            contains no archimedean datum, so the hole cannot be closed by adding more finite
+            structure and ANY HONEST EXTENSION MUST ADD A NORM, A HEIGHT, OR A SIZE".  NCG ADDS A
+            NORM.  SO NCG PAYS R44'S PRICE IN R44'S OWN WORDS: the strongest points-free geometry
+            available does not discharge the debt, it RELOCATES it from a metric on a space to a
+            norm on an operator algebra, and R44's sentence anticipated the whole class.  Banked as
+            an INSTANCE of that class, not as a mint.  MEASUREMENT A IS PENDING and its ordinal
+            question (does the shell operator's Connes distance sort pairs ultrametrically or by
+            arc?) is untouched by this item either way -- the relocation holds whichever way the
+            distances sort
+   ITEM e   §4, THE OSCILLATOR NAMING: THE ABSENCE HALF HOLDS, THE POSITIVE HALF IS A NAMING, AND
+   [MAND]   THE MASLOV CLAUSE IS CORRECTED AGAINST R100's OWN TEXT.  (e1) THE HOLOMORPHIC MODEL IS
+            ABSENT-WITH-REASON: the Bargmann/holomorphic Fock model is BUILT from ladder operators
+            [OK], and R270f measured 0 t-violations under fold, translate, twist and the added
+            flip layer -- no operator in the model changes the weight, so there are no ladder
+            operators to build it from.  The reason is a conservation law, exactly as the brief
+            says.  (e2) THE POSITIVE HALF HAS A MACHINE-CHECKED HOME: SVN.FINITE.THM banks finite
+            Stone-von Neumann from the relations up (StoneVonNeumann.lean, build green, standard
+            axioms) -- IsWeylPair, dimension exactly n, exists_intertwiner constructively.  Calling
+            the associated projective representation "the Weil/oscillator representation" is [OK]
+            EXTERNAL VOCABULARY on top of that theorem: a NAMING at R211's fence, admissible, and
+            adding nothing the theorem does not already say.  (e3) THE MASLOV CLAUSE IS WRONG AS
+            BRIEFED.  R100's banked text says the A3/Maslov identification "DOES NOT FLIP, and it
+            fails to an ALREADY-BANKED COMPETITOR [KILLED]", with its own correction banner keeping
+            item (1) standing and its note recording that "the Maslov identification stays fenced
+            as MATCHED-SIGNATURE-DIFFERENT-MECHANISM"; the Weil/metaplectic-cocycle attribution is
+            flagged UNVERIFIED (Lion-Vergne territory).  So "R100's Maslov-as-mod-8 as its anomaly"
+            UPGRADES A KILLED IDENTIFICATION TO A BANKED ONE.  WHAT MAY BE WRITTEN: the corpus's
+            zeta_8 anomaly scalar (R45.4) carries mod-8 data whose SIGNATURE matches Maslov's, with
+            the MECHANISM different and the attribution unverified
+   ITEM f   §5, THE ODD-d BOUNDARY: IT IS NOT A FLAG TO RAISE, IT IS A BANKED REFUSAL.  The
+   [MEAS]   symplectic-frame row already quotes Gross verbatim -- "On a Hilbert space of ODD
+   [MAND]   dimension, the only pure states to possess a non-negative Wigner function are
+            stabilizer states" -- and already records "NOT CLAIMED: what breaks in the Wigner
+            construction at 2-power dimension -- the fetched abstract does not address even
+            dimensions, so per mode-12 discipline nothing is priced from prose not obtained."  OUR
+            DIMENSION IS n = 2^v, EVEN AT EVERY INSTANCE, FOREVER.  So the discrete-Hudson leg
+            cannot be applied at any crystal instance and the corpus refused to price it two
+            hundred rounds ago.  MEASUREMENT B REMAINS WORTH RUNNING as a fact about the crystal's
+            own correlators -- whether they Wick-factorize is a property of the model -- BUT NO
+            HUDSON-TYPE READING MAY BE ATTACHED TO ITS RESULT, in either direction, at any instance
+   ITEM g   §6, THE GRAND CANONICAL COLLAPSE: IT HOLDS, AND IT IS A COROLLARY RATHER THAN A ROW OF
+   [NAME]   ITS OWN.  The chemical potential couples to number EXCHANGE; R270f's conservation law
+            says nothing in-model changes t; so within a cell the particle number IS t, a constant
+            rather than a random variable -- NUMBER VARIANCE IDENTICALLY ZERO, the fugacity
+            multiplying a delta and carrying no state.  GRAND CANONICAL REDUCES TO CANONICAL
+            EXACTLY, with the conservation law as the stated reason.  AND THE NAMING THE BRIEF
+            WANTS IS ADMISSIBLE AT ITS OWN SIZE: the generating function over cells is what a grand
+            partition function would be, so pending item #79's object ACQUIRES AN ENSEMBLE NAME and
+            nothing else -- #79 remains pending, unrun, and the naming supplies no value for it.
+            ANY RENDERED ACCOUNT REQUIRING NUMBER FLUCTUATION IS OUT-OF-MODEL, two-rowed, and no
+            cosmological or thermodynamic consequence is drawn
+   ITEM h   BOOKKEEPING, SELF-REPORTED FOR THE SECOND TIME: THE THM-DEPENDENCY CHECK FIRED AGAIN.
+   [MAND]   The new theorem was first linked to R247 with kind "needs" and the linter refused it --
+            "THM rests on MEASURED ... without emp_flag".  THE FIX IS SUBSTANTIVE, AND IT IS THE
+            SAME SHAPE AS R266's: the theorem does not REST on R247's measurements; it uses R247's
+            DEFINITION of the ledger mechanism as the criterion the Slater list FAILS TO MEET.
+            Refuting against a definition is not resting on a measurement.  Edge re-typed to
+            "definition", lint 0.  TWICE NOW THE SAME MIS-TYPING HAS BEEN CAUGHT BY THE SAME CHECK,
+            WHICH MAKES IT A PATTERN WORTH NAMING: when a new theorem CITES a measured row as the
+            standard it fails or meets, the edge is DEFINITION, never NEEDS
+   FENCE   VERBATIM.  THE NONVANISHING RESULT IS ABOUT A MATRIX AND MAY NOT BE STATED AS A CLAIM
+   [MAND]  ABOUT FERMIONS: R198's "the model is HARD-CORE BOSONIC THROUGHOUT ... NO FERMIONIC
+           SECTOR at three independent levels, a THEOREM" is binding, R123's three reasons travel,
+           and R145's UNDEFINED-not-absent modality is untouched.  THE RESULT IS ELEMENTARY AND
+           MUST BE GRADED SO -- one step from the definition of admissibility -- and its interest
+           is the CONTRAST with the permanent, not its depth.  THE SECOND LEDGER IS REFUSED, NOT
+           DEFERRED: the prime support is {2}, no admissible prime divides any entry, no P_max
+           exists, and no Slater-P_max computation is registered.  COUNTING LAW AT FULL STRENGTH IN
+           §2 -- prize-adjacent: an elementary nonvanishing fact and an empty ledger supply no
+           constraint, bound or computation on harith, and shape-sharing would have been family B
+           even had the ledger existed.  "R100's MASLOV-AS-MOD-8" MAY NOT BE CITED AS BANKED: the
+           identification is KILLED and survives only as matched-signature-different-mechanism with
+           an unverified attribution.  THE DISCRETE-HUDSON HYPOTHESIS FAILS BY PARITY AT EVERY
+           INSTANCE and no Hudson reading may be attached to MEASUREMENT B when it lands.  THE NCG
+           ITEM IS AN INSTANCE OF R44/R60.5's CLASS, not a new absence, and R267 is composed onto,
+           not reopened.  #79 REMAINS PENDING; it gains a name and no value.  MEASUREMENTS A AND B
+           ARE PENDING AND NOTHING HERE DEPENDS ON THEM.  Two-row on ALL physics vocabulary [OK];
+           R197/R123/R145 own their ground and are composed onto.  A0 untouched.  BIT-GAIN 0.0000.
+           NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The round's sharpest candidate turns out to be true, elementary,
+and self-defeating in the same breath: **because admissibility makes μ_n cyclic of order exactly n
+inside a field, every Vandermonde factor is nonzero and the Slater determinant is a unit at every
+admissible instance** — which is the exact inverse of the bosonic suppression zeros on the *same*
+matrix, and which simultaneously empties the ledger the brief hoped to build, since the differences'
+prime support is exactly {2} and admissibility excludes it. What survives is a contrast worth one
+sentence — **one matrix, two functionals, opposite vanishing behaviour** — stated at the matrix level
+because R198 proved the fermionic sector absent as a theorem, and a species verdict on §1 that the
+Lean definition settles by hard-coding Φ_n where the Slater object takes a derivative. The rest is
+correction and composition: **NCG pays R44's price in R44's own words** (any honest extension must add
+a norm — NCG adds a norm), the holomorphic model is absent because nothing in the model changes the
+weight, the Maslov clause names an identification the corpus killed, and the odd-d caveat is not a
+caveat but a refusal banked two hundred rounds ago — our dimension is even, at every instance,
+forever.

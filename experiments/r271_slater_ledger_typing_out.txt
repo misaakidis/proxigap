@@ -1,0 +1,162 @@
+
+==============================================================================
+A.  §1 -- THE LEAN DEFINITION AGAINST THE SLATER OBJECT
+==============================================================================
+   THE BANKED DEFINITION, verbatim from Proxigap/Domain/HistogramStability
+   .lean:
+     noncomputable def sepRes (n : N) (f : Polynomial Z) : Z :=
+       (cyclotomic n Z).resultant f (Nat.totient n) f.natDegree
+   with its docstring: 'the resultant of Phi_n against f.  Up to sign
+   this is prod_{zeta primitive} f(zeta)'.
+
+   THE SLATER OBJECT: det of the DFT submatrix on a t-subset S with
+   orbitals 0..t-1 is the VANDERMONDE det in x_j = w^{a_j}, i.e.
+   prod_{i<j in S} (x_j - x_i); its SQUARE is disc(f_S) = +-Res(f_S, f_S').
+
+   object                       is a resultant of                  index set of the product      
+   sepRes(n, f)                 Phi_n  against  f                  {primitive n-th roots} x {roots of f}
+   Slater(S)^2 = disc(f_S)      f_S   against  f_S(prime)          unordered PAIRS from S        
+
+   THE DISCRIMINATOR IS IN THE DEFINITION AND IT IS STRUCTURAL: sepRes's
+   FIRST argument is HARD-CODED to the cyclotomic polynomial, while the
+   Slater object's second argument is the DERIVATIVE of the subset
+   polynomial.  For an identity one would need Phi_n = f_S' up to units;
+   the degrees alone forbid it except at one arithmetic coincidence,
+   and there the polynomials still differ:
+        n  deg Phi_n = phi(n)  t with deg f_S(prime) = phi(n)  Phi_n = f_S(prime)?
+        8                   4                           t = 5 no: Phi_n = x^(n/2)+1 is not a derivative of a split product
+       16                   8                           t = 9 no: Phi_n = x^(n/2)+1 is not a derivative of a split product
+       32                  16                          t = 17 no: Phi_n = x^(n/2)+1 is not a derivative of a split product
+   => SAME SPECIES (both are resultants in the family the spine owns),
+      NOT AN IDENTITY.  The claim banks as SPECIES with the fixed first
+      argument as the exhibited discriminator.
+
+==============================================================================
+B.  §2 THE KEEPER -- DOES THE SLATER DETERMINANT EVER VANISH?
+==============================================================================
+   THE ONE-LINE PROOF: admissibility is p = 1 mod n, so mu_n < F_p* is
+   cyclic of order EXACTLY n; hence w^a = w^b iff a = b mod n, so every
+   Vandermonde factor (w^{a_j} - w^{a_i}) with a_i != a_j is NONZERO; and
+   F_p is a FIELD, so a product of nonzero elements is NONZERO.  Therefore
+   THE SLATER DETERMINANT IS A UNIT AT EVERY ADMISSIBLE INSTANCE, for
+   every t-subset, with no computation required.
+
+   EXHAUSTIVE CHECK ANYWAY (every t-subset, every listed prime):
+         cell        p  #subsets  zero dets  min |det|
+        (8,3)       17        56          0 >=1 (unit)
+        (8,3)       41        56          0 >=1 (unit)
+        (8,4)       17        70          0 >=1 (unit)
+        (8,4)       41        70          0 >=1 (unit)
+       (16,4)       17      1820          0 >=1 (unit)
+       (16,4)       97      1820          0 >=1 (unit)
+       (16,6)       17      8008          0 >=1 (unit)
+       (16,6)       97      8008          0 >=1 (unit)
+   => 0 vanishing determinants anywhere.  THE THEOREM HOLDS, AND IT IS
+      ELEMENTARY: it is the definition of admissibility, one step on.
+
+   THE CONTRAST WITH THE BOSONIC SIDE IS EXACT AND IS THE KEEPER: the
+   SAME DFT submatrix has a PERMANENT that CAN vanish (R270's fetched
+   suppression law) and a DETERMINANT that NEVER can.  Determinant
+   factors into differences; the permanent does not factor at all.
+
+==============================================================================
+C.  §2 THE SECOND LEDGER -- THE PRIME SUPPORT OF THE DIFFERENCES
+==============================================================================
+   R247's mechanism needs a fixed finite list of NONZERO integers WITH
+   ADMISSIBLE PRIME FACTORS: N(p) > 0 iff the prime above p divides some
+   entry, and P_max is the largest admissible prime factor of the list.
+   THE SLATER LIST IS THE NORMS OF THE DIFFERENCES.  Each difference is
+   w^a - w^b = w^a * (1 - w^{b-a}), a unit times (1 - a root of unity),
+   and for n = 2^v the norm of (1 - zeta^k) is a POWER OF 2.
+       n    k  N(1 - zeta_n^k) (exact, by resultant)  power of 2?
+       8    1                                      2         True
+       8    2                                      4         True
+       8    3                                      2         True
+       8    4                                     16         True
+       8    5                                      2         True
+       8    6                                      4         True
+       8    7                                      2         True
+
+      16    1                                      2         True
+      16    2                                      4         True
+      16    3                                      2         True
+      16    4                                     16         True
+      16    5                                      2         True
+      16    6                                      4         True
+      16    7                                      2         True
+      16    8                                    256         True
+      16    9                                      2         True
+      16   10                                      4         True
+      16   11                                      2         True
+      16   12                                     16         True
+      16   13                                      2         True
+      16   14                                      4         True
+      16   15                                      2         True
+
+   => EVERY NORM IS A POWER OF 2 (including 1, at k with zeta^k = -1
+      contributing units): THE PRIME SUPPORT OF THE SLATER LIST IS {2}.
+   AND ADMISSIBILITY EXCLUDES 2 -- indeed R270d gives p >= n + 1.
+   THEREFORE THE SLATER LEDGER IS EMPTY AT EVERY ADMISSIBLE INSTANCE:
+   no admissible prime divides any entry, so there is NO P_max, NO
+   cutoff and NO census.  THE SECOND-LEDGER CANDIDATE FAILS AT R247's
+   LOAD-BEARING HYPOTHESIS, and the SAME FACT that makes the keeper true
+   is what empties the ledger.  A 'Slater P_max' is not worth
+   registering: there is nothing to compute.
+
+==============================================================================
+D.  §5 -- THE DISCRETE-HUDSON HYPOTHESIS AGAINST OUR DIMENSION
+==============================================================================
+   THE CORPUS ALREADY OWNS THIS.  The symplectic-frame row quotes Gross
+   (arXiv quant-ph/0602001) VERBATIM: 'On a Hilbert space of ODD
+   dimension, the only pure states to possess a non-negative Wigner
+   function are stabilizer states', and records: 'NOT CLAIMED: what
+   breaks in the Wigner construction at 2-power dimension -- the fetched
+   abstract does not address even dimensions, so per mode-12 discipline
+   nothing is priced from prose not obtained.'
+     v   n = 2^v  dim of the domain module   odd?  Hudson applicable?
+     2         4                         4     no                  no
+     4        16                        16     no                  no
+     8       256                       256     no                  no
+    20   1048576                   1048576     no                  no
+   => THE HYPOTHESIS FAILS AT EVERY CRYSTAL INSTANCE, by parity, forever.
+      So the discrete-Hudson leg is not a caveat to be flagged: it is a
+      BANKED REFUSAL the brief did not cite.  MEASUREMENT B may still
+      measure the crystal's own correlators -- that is a fact about the
+      model -- but no Hudson-type reading may be attached to the result
+      at any instance.
+
+==============================================================================
+E.  §6 -- NUMBER VARIANCE UNDER THE t-CONSERVATION LAW
+==============================================================================
+   R270f measured 0 t-violations under fold, translate, twist and the
+   added single-flip layer.  In a cell, the particle number IS t, a
+   constant of the model rather than a random variable.
+         cell  N (constant)    <N>   <N^2> - <N>^2   d<N>/d(fugacity)
+       (16,4)             4      4               0                  0
+       (16,6)             6      6               0                  0
+       (32,6)             6      6               0                  0
+   => NUMBER VARIANCE IS IDENTICALLY ZERO, so the grand canonical
+      ensemble COLLAPSES TO THE CANONICAL ONE exactly: the fugacity
+      multiplies a delta and is a bookkeeping variable carrying no
+      state.  The collapse is a CONSEQUENCE of R270f's conservation law
+      and mints nothing new.
+
+==============================================================================
+SUMMARY
+==============================================================================
+   [A] §1: SPECIES, not identity -- sepRes hard-codes Phi_n as its first
+       argument; the Slater object is a resultant against a DERIVATIVE
+   [B] §2 keeper HOLDS and is ELEMENTARY: the Slater determinant is a unit
+       at every admissible instance (0 zeros over every subset at 8 cells)
+   [C] §2 second ledger FAILS: the prime support of the differences is {2},
+       excluded by admissibility -> the ledger is EMPTY, no P_max exists,
+       nothing to register
+   [D] §5: the odd-d hypothesis fails by parity at every instance -- a
+       BANKED refusal, not a new flag
+   [E] §6: number variance identically 0 -> grand canonical = canonical
+
+   BUILDER MEASUREMENTS A (§3 NCG distances) AND B (§5 correlators) HAD
+   NOT LANDED AT RUN TIME AND NOTHING ABOVE DEPENDS ON THEM.
+   COUNTING LAW AT FULL STRENGTH -- PRIZE-ADJACENT IN §2: an elementary
+   nonvanishing fact and an empty ledger supply no constraint, bound or
+   computation on harith.  BIT-GAIN 0.0000.
