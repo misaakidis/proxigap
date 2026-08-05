@@ -1,0 +1,779 @@
+THE LEH TOY TEST -- E1's falsifiable pilot, specced in R282 (b7ee544),
+executed: the Frobenius / residue-degree distribution of the ACTUAL odd
+prime factors of the banked ledger norms, against the CONDITIONED
+Chebotarev null.
+
+THE SPEC, quoted from R282 item d (the toy falsification, specced not
+commissioned there):
+
+    "measure the residue-degree/congruence-class distribution of the
+    actual odd prime factors of the enumerated ledgers at n = 16, 32
+    (per-orbit weighting, both q = 1 and the banked q = 2 rows);
+    NULL = Chebotarev density RESTRICTED to the forced-support-
+    admissible classes (order 2^k with p^{2^k} <= the cell budget) --
+    the R279 conditioning IS the constraint and MUST be in the null;
+    pre-register uniform-vs-biased two-sided; section C's f-table
+    above is the pilot shape."
+
+THE FORCED CONSTRAINTS THAT GO IN THE NULL (all theorem-level; R279's
+rule -- a null without them prices the theorem, not the hypothesis):
+
+  T1 (multiplicity; R282 item b, general q): for every odd prime p
+     dividing a ledger norm N(I), v_p(N(I)) is a multiple of
+     f = ord_n(p) -- the extension is abelian, all primes above p have
+     residue degree f.
+  T2 (the +-1 tower; R282's REPAIRED congruence, the only citable
+     form): f = ord_n(p) = 2^k with k >= 1  <=>  p = +-1 mod 2^{v-k}
+     (k = 0 is p = 1 mod 2^v exactly).  For 2-power n the residue
+     degree is a FUNCTION OF THE CLASS a = p mod n, so T2 is carried
+     by classifying per class.
+  T3 (the budget cap): p^f | N(I) forces p^f <= N(I).  At q = 1,
+     x_1 != 0, R281's theorem gives N(I) <= (4t)^{phi/2}: the cap is
+     cap(a) = floor(B^{1/f(a)}), B = (4t)^{phi/2}.  AT q >= 2 NO
+     BANKED BUDGET EXISTS (R281's own escape rows; the fence travels),
+     so the cap used is the cell's MEASURED max ledger value --
+     labelled MEASURED-cap in every q >= 2 table, never called a
+     theorem.
+
+THE CONDITIONED NULL (NULL-A, primary).  Under E1's toy reading the
+ledger's factors are "Chebotarev-fair among the primes the theorems
+allow": each prime of the forced-admissible pool
+  POOL(cell) = {(a, p): a odd class mod n, p prime = a mod n,
+                p <= cap(a)}
+is equally likely, so the null class distribution is proportional to
+the EXACT pool count per class (every count an exact sieve, no
+estimates).  The UNCONDITIONED Chebotarev column (uniform over all
+phi(n) classes) is printed beside it as the contrast R282 demands
+retiring: it prices T2/T3, not the hypothesis.  NULL-B (uniform over
+the allowed classes, ignoring pool sizes) is carried as a sensitivity
+column only.
+
+================================================================================
+PRE-REGISTRATION -- frozen before any distribution below was computed
+================================================================================
+
+DISCLOSURE (the standing practice): R282's section-C pilot f-table
+{1: 1,087,219, 2: 107,397, 4: 32,326} was already banked and read
+before this header; the per-cell, per-class conditioned comparisons
+below had not been computed.  No sampling here at all -- every cell in
+this file is EXHAUSTIVE, so the numbers are population quantities, not
+draws; the bands below are therefore DESCRIPTIVE discrepancy bands,
+fixed in advance, not significance tests, and the header says so
+rather than manufacturing a p-value without a sampling model.
+
+THE TWO TESTS, and the registered readings:
+
+  TEST W (WITHIN-f uniformity -- "Chebotarev-consistent WITHIN the
+    conditioned classes", the commission's own phrase, and the sharp
+    one: classes sharing f share the same cap, so the T3 confound
+    cancels).  For every cell and every residue degree f whose class
+    group has >= 2 classes and >= 50 observed incidences: compare the
+    observed class shares within f to the pool-proportional shares;
+    record D = max |log10(observed share / null share)| over classes
+    with pool share >= 5% of the f-group.
+  TEST A (ACROSS-f): observed f-distribution vs NULL-A's f-shares,
+    same D metric over f-values with null share >= 1%.  CONFOUND,
+    STATED IN ADVANCE: incidence weighting folds in the ~f/p
+    divisibility rate and the ledger's actual reach stops at P_max
+    BELOW the budget cap (the measured cliff gap), neither of which
+    the pool null models -- so TEST A is reported as the spec's pilot
+    shape WITH this caveat, and the registered verdict is TEST W's.
+
+  (i)  CHEBOTAREV-CONSISTENT: every eligible (cell, f) in TEST W has
+       D <= 0.50 (all within-class ratios inside a factor ~3)
+       ==>  E1's toy HOLDS, banked as the hypothesis's first measured
+       leg.  STILL ZERO BITS TOWARD harith -- THE COUNTING LAW
+       GOVERNS: a toy-scale distributional consistency at n <= 32,
+       q <= 4 supplies no constraint, bound or computation on harith;
+       E2 remains harith-in-costume and F3's technology gap travels
+       with any LEH citation (R282's fence, kept verbatim).
+  (ii) BIASED: some eligible (cell, f) has D >= 1.00 (a class off by
+       10x or more)  ==>  the ledger's Frobenius classes carry
+       structure the hypothesis forbids -- equally banked, and it
+       KILLS LEH's E1 AT TOY SCALE, the more informative outcome.
+  Between the bands (0.50 < max D < 1.00): MIXED, reported as
+  measured, neither reading banks.
+
+WEIGHTINGS (fixed): primary = PER-ORBIT INCIDENCE (each (orbit,
+distinct odd prime factor) pair counts once -- the spec's "per-orbit
+weighting"); secondary = SUPPORT (each distinct ledger prime once) and
+IDEAL-VALUATION (sum of v_p/f over orbits, integral by T1) -- printed,
+no verdict reads them.
+
+NOTE ADDED IN CORRECTION -- logged in the header, before any verdict is
+recorded, and the registered null is NOT swapped (the R269-item-f
+discipline the corpus banked as a method instance: a null may be
+CORRECTED but never SWAPPED after data, and the rejected model rides as
+a reference column so the excess can be DECOMPOSED).  RUNNING THE
+REGISTERED TEST EXPOSED TWO DEFECTS IN MY OWN NULL CONSTRUCTION, BOTH
+OF THEM R279-RULE VIOLATIONS -- the very rule this commission invoked:
+
+  DEFECT 1 -- NULL-A OMITS A FORCED CONSTRAINT.  R282's spec says
+  "Chebotarev density RESTRICTED to the forced-support-admissible
+  classes", and I read "restricted" as UNIFORM OVER THE ADMITTED POOL.
+  But admission is not the only forced fact: p divides N(I) only if one
+  of the phi/f primes above p divides the ideal, and each has residue
+  field of size p^f, so THE DIVISIBILITY RATE (phi/f)*p^{-f} IS FORCED
+  BY THE SAME ABELIAN-SPLITTING THEOREM THAT GIVES T1 AND T2.  A
+  pool-uniform null therefore prices that theorem, not E1.  The size of
+  the error is not subtle: at (16,4) q=1 the f=4 classes {3,5,11,13}
+  each hold exactly one admitted prime, so NULL-A predicts 1:1:1:1,
+  while the forced rate predicts 347.8 : 45.1 : 1.9 : 1.0 -- a 350-fold
+  spread that NULL-A calls uniform.
+
+  DEFECT 2 -- INCIDENCE IS NOT AN INDEPENDENT UNIT.  One prime dividing
+  m orbits' norms contributes m "observations" that are the SAME
+  arithmetic event; R246 measured exactly this as 15-35x super-Poisson
+  block structure.  The independent unit for "which Frobenius classes
+  appear" is the SUPPORT -- the distinct prime.
+
+  THE REPAIR, CARRIED AS A REFERENCE COLUMN AND NOT AS A SWAP:
+    NULL-C (size-aware, conditioned): incidence weight for prime p is
+      K_orb * (phi/f) * p^{-f}; support weight is
+      1 - (1 - (phi/f) p^{-f})^{K_distinct}.  Same admitted pool, plus
+      the forced rate.
+    TEST W-C: TEST W's within-f comparison run on the SUPPORT unit
+      against NULL-C, with eligibility gated by THE PROGRAM'S OWN
+      STANDING ABSENCE RULE (R269 item d, banked): a class counts as
+      testable only when its null expectation mu >= 3.00, since below
+      that an absence is UNINFORMATIVE by that rule and cannot
+      evidence bias in either direction.
+  BOTH are reported.  THE REGISTERED VERDICT IS STILL TEST W's, taken
+  against NULL-A exactly as frozen; TEST W-C is the diagnosis, and
+  section 6 states which is which rather than letting the label travel
+  alone.
+
+COVERAGE.  n = 16: every alive cell, EXHAUSTIVE -- q = 1 at t = 2..8
+and every alive q >= 2 cell ((16,3) q2; (16,4) q2,q3; (16,5) q2,q3;
+(16,6) q2,q3,q4; (16,7) q2; (16,8) q2).  n = 32: q = 1 at t = 2, 3, 4
+(exact: pair-orbits, w-classes, w-orbits -- units stated per cell).
+(32,4) q = 2 is NOT recomputed (the 2-4h pass; its full factor lists
+were never banked); (32,4) q = 3's complete admissible ledger
+{97, 193, 257} IS banked (R275) and is quoted descriptively -- all
+three lie in class 1 mod 32.  No sampling anywhere; nothing silently
+capped.
+
+EXACTNESS AND DETERMINISM.  All ledgers and factorizations reuse the
+banked exact machinery (IdealCell / WLedger / wclass_cell: HNF lattice
+indices, CRT-validated norms, deterministic Miller-Rabin + Pollard
+rho); every pool count is an exact sieve count.  The repaired lemma
+(T1 + T2) and the q=1 budget (T3) are RE-ASSERTED on every factor of
+every cell here -- one violation stops the run.  No randomness, no
+wall-clock, no date in the output; progress to stderr; two runs are
+byte-identical.
+
+==============================================================================
+0. GATE -- banked figures and the R282 spec, verified before anything new
+==============================================================================
+  R282 transcript,          the null spec: FOUND
+  R282 transcript,         the pilot line: FOUND
+  R282 transcript,      the pilot f-table: FOUND
+  R282 transcript,  zero lemma violations: FOUND
+  (16,4) q=1: P_max 15,761 (banked 15,761)  MATCH
+  (16,6) q=1: P_max 104,593 (banked 104,593)  MATCH
+  (16,8) q=1: P_max 577 (banked 577)  MATCH
+  (16,4) q=2: P_max 577 (banked 577)  MATCH
+  (16,6) q=2: P_max 4,049 (banked 4,049)  MATCH
+  (32,2)/(32,3)/(32,4) q=1: P_max 194,977 / 14,394,433 / 473,384,129
+    (banked in the cliff-gap atlas: 194,977 / 14,394,433 / 473,384,129)  MATCH
+  GATE: PASSED
+
+==============================================================================
+1. THE MEASUREMENT -- every cell, every odd factor, with T1/T2/cap re-asserted per factor
+==============================================================================
+  T1 (multiplicity), T2 (the +-1 tower via the class-f correspondence) and the cap
+  held on EVERY odd factor of EVERY cell above (asserts; zero violations -- the
+  repaired lemma re-verified on this run's own exhaustive ledgers).
+
+  cells: (16,2) q=1, (16,3) q=1, (16,3) q=2, (16,4) q=1, (16,4) q=2, (16,4) q=3, (16,5) q=1, (16,5) q=2, (16,5) q=3, (16,6) q=1, (16,6) q=2, (16,6) q=3, (16,6) q=4, (16,7) q=1, (16,7) q=2, (16,8) q=1, (16,8) q=2, (32,2) q=1, (32,3) q=1, (32,4) q=1
+  units: pair-orbit at n=16 and (32,2); w-class at (32,3); w-orbit at (32,4).
+  q>=2 caps are MEASURED max N(I) (no banked budget at q>=2 -- R281's fence);
+  q=1 caps are R281's theorem (4t)^{phi/2}.
+
+==============================================================================
+2. THE CONDITIONED-CLASS TABLES -- observed vs NULL-A, per cell
+==============================================================================
+  pool  = EXACT #{p prime = a mod n, p^f <= cap} (the conditioned Chebotarev pool);
+  nullA = pool share; unc = unconditioned Chebotarev (uniform over all phi(n)
+  classes -- the column that prices the theorems, shown for contrast only);
+  inc/sup/ival = per-orbit incidence (PRIMARY) / distinct-prime support / ideal
+  valuation shares.
+
+  (16,2) q=1   [budget 4,096 = 2^12.00, THEOREM (4t)^{phi/2}; incidences 234; distinct primes 7]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1        4,096        66  0.9041  0.1250  0.8889  0.7143  0.8992       0.98
+     3   4            8         1  0.0137  0.1250  0.0256  0.1429  0.0233       1.87
+     5   4            8         1  0.0137  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2           64         2  0.0274  0.1250  0.0855  0.1429  0.0775       3.12
+     9   2           64         1  0.0137  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4            8         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    13   4            8         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    15   2           64         2  0.0274  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,3) q=1   [budget 20,736 = 2^14.34, THEOREM (4t)^{phi/2}; incidences 4,462; distinct primes 40]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1       20,736       287  0.9503  0.1250  0.8714  0.8500  0.8820       0.92
+     3   4           12         1  0.0033  0.1250  0.0251  0.0250  0.0228       7.58
+     5   4           12         1  0.0033  0.1250  0.0027  0.0250  0.0024       0.81
+     7   2          144         4  0.0132  0.1250  0.0982  0.0500  0.0903       7.41
+     9   2          144         4  0.0132  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           12         1  0.0033  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           12         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    15   2          144         4  0.0132  0.1250  0.0027  0.0500  0.0024       0.20
+
+  (16,3) q=2   [budget 20,736 = 2^14.34, MEASURED max N(I); incidences 222; distinct primes 4]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1       20,736       287  0.9503  0.1250  0.8649  0.5000  0.8649       0.91
+     3   4           12         1  0.0033  0.1250  0.0631  0.2500  0.0631      19.05
+     5   4           12         1  0.0033  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2          144         4  0.0132  0.1250  0.0721  0.2500  0.0721       5.44
+     9   2          144         4  0.0132  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           12         1  0.0033  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           12         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    15   2          144         4  0.0132  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,4) q=1   [budget 65,536 = 2^16.00, THEOREM (4t)^{phi/2}; incidences 29,064; distinct primes 108]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1       65,536       814  0.9725  0.1250  0.8871  0.9352  0.8965       0.91
+     3   4           16         1  0.0012  0.1250  0.0248  0.0093  0.0224      20.73
+     5   4           16         1  0.0012  0.1250  0.0017  0.0093  0.0015       1.38
+     7   2          256         7  0.0084  0.1250  0.0831  0.0278  0.0767       9.94
+     9   2          256         5  0.0060  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           16         1  0.0012  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           16         1  0.0012  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          256         7  0.0084  0.1250  0.0033  0.0185  0.0030       0.39
+
+  (16,4) q=2   [budget 1,048,576 = 2^20.00, MEASURED max N(I); incidences 962; distinct primes 9]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    1,048,576    10,221  0.9935  0.1250  0.8482  0.7778  0.8554       0.85
+     3   4           32         2  0.0002  0.1250  0.1060  0.1111  0.1010     545.41
+     5   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2        1,024        24  0.0023  0.1250  0.0457  0.1111  0.0436      19.61
+     9   2        1,024        18  0.0017  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           32         2  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        1,024        19  0.0018  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,4) q=3   [budget 1,048,576 = 2^20.00, MEASURED max N(I); incidences 162; distinct primes 2]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    1,048,576    10,221  0.9935  0.1250  0.3704  0.5000  0.3855       0.37
+     3   4           32         2  0.0002  0.1250  0.6296  0.5000  0.6145    3238.81
+     5   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2        1,024        24  0.0023  0.1250  0.0000  0.0000  0.0000       0.00
+     9   2        1,024        18  0.0017  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           32         2  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        1,024        19  0.0018  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,5) q=1   [budget 160,000 = 2^17.29, THEOREM (4t)^{phi/2}; incidences 71,952; distinct primes 206]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1      160,000     1,822  0.9827  0.1250  0.8914  0.9417  0.8997       0.91
+     3   4           20         2  0.0011  0.1250  0.0207  0.0049  0.0188      19.17
+     5   4           20         1  0.0005  0.1250  0.0020  0.0049  0.0018       3.71
+     7   2          400        10  0.0054  0.1250  0.0773  0.0194  0.0720      14.34
+     9   2          400         7  0.0038  0.1250  0.0024  0.0097  0.0022       0.65
+    11   4           20         1  0.0005  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           20         1  0.0005  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          400        10  0.0054  0.1250  0.0061  0.0194  0.0055       1.13
+
+  (16,5) q=2   [budget 135,424 = 2^17.05, MEASURED max N(I); incidences 2,140; distinct primes 17]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1      135,424     1,552  0.9804  0.1250  0.8785  0.7647  0.8833       0.90
+     3   4           19         2  0.0013  0.1250  0.0533  0.0588  0.0508      42.16
+     5   4           19         1  0.0006  0.1250  0.0075  0.0588  0.0071      11.84
+     7   2          368        10  0.0063  0.1250  0.0607  0.1176  0.0588       9.62
+     9   2          368         7  0.0044  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           19         1  0.0006  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           19         1  0.0006  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          368         9  0.0057  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,5) q=3   [budget 1,296 = 2^10.34, MEASURED max N(I); incidences 170; distinct primes 2]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1        1,296        24  0.8276  0.1250  0.3294  0.5000  0.3294       0.40
+     3   4            6         1  0.0345  0.1250  0.6706  0.5000  0.6706      19.45
+     5   4            6         1  0.0345  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2           36         2  0.0690  0.1250  0.0000  0.0000  0.0000       0.00
+     9   2           36         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    11   4            6         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    13   4            6         0  0.0000  0.1250  0.0000  0.0000  0.0000         --
+    15   2           36         1  0.0345  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,6) q=1   [budget 331,776 = 2^18.34, THEOREM (4t)^{phi/2}; incidences 63,164; distinct primes 270]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1      331,776     3,541  0.9883  0.1250  0.8983  0.9519  0.9038       0.91
+     3   4           24         2  0.0006  0.1250  0.0201  0.0037  0.0183      35.96
+     5   4           24         1  0.0003  0.1250  0.0038  0.0037  0.0034      13.61
+     7   2          576        13  0.0036  0.1250  0.0688  0.0148  0.0663      18.95
+     9   2          576        11  0.0031  0.1250  0.0020  0.0074  0.0018       0.66
+    11   4           24         1  0.0003  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           24         1  0.0003  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          576        13  0.0036  0.1250  0.0070  0.0185  0.0063       1.94
+
+  (16,6) q=2   [budget 5,308,416 = 2^22.34, MEASURED max N(I); incidences 1,888; distinct primes 16]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    5,308,416    45,952  0.9971  0.1250  0.8644  0.6875  0.8690       0.87
+     3   4           48         2  0.0000  0.1250  0.0816  0.0625  0.0782    1879.53
+     5   4           48         2  0.0000  0.1250  0.0021  0.0625  0.0020      48.82
+     7   2        2,304        42  0.0009  0.1250  0.0477  0.0625  0.0467      52.31
+     9   2        2,304        39  0.0008  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        2,304        44  0.0010  0.1250  0.0042  0.1250  0.0041       4.44
+
+  (16,6) q=3   [budget 5,308,416 = 2^22.34, MEASURED max N(I); incidences 308; distinct primes 4]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    5,308,416    45,952  0.9971  0.1250  0.4675  0.2500  0.4780       0.47
+     3   4           48         2  0.0000  0.1250  0.5000  0.2500  0.4843   11521.25
+     5   4           48         2  0.0000  0.1250  0.0130  0.2500  0.0126     299.25
+     7   2        2,304        42  0.0009  0.1250  0.0195  0.2500  0.0252      21.38
+     9   2        2,304        39  0.0008  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        2,304        44  0.0010  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,6) q=4   [budget 5,308,416 = 2^22.34, MEASURED max N(I); incidences 44; distinct primes 2]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    5,308,416    45,952  0.9971  0.1250  0.5455  0.5000  0.5455       0.55
+     3   4           48         2  0.0000  0.1250  0.4545  0.5000  0.4545   10473.86
+     5   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2        2,304        42  0.0009  0.1250  0.0000  0.0000  0.0000       0.00
+     9   2        2,304        39  0.0008  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           48         2  0.0000  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        2,304        44  0.0010  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,7) q=1   [budget 614,656 = 2^19.23, THEOREM (4t)^{phi/2}; incidences 15,954; distinct primes 199]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1      614,656     6,241  0.9916  0.1250  0.8938  0.9397  0.8954       0.90
+     3   4           28         2  0.0003  0.1250  0.0207  0.0050  0.0193      65.09
+     5   4           28         1  0.0002  0.1250  0.0045  0.0050  0.0040      28.40
+     7   2          784        18  0.0029  0.1250  0.0654  0.0101  0.0675      22.88
+     9   2          784        14  0.0022  0.1250  0.0040  0.0151  0.0036       1.80
+    11   4           28         1  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           28         1  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          784        16  0.0025  0.1250  0.0115  0.0251  0.0103       4.54
+
+  (16,7) q=2   [budget 614,656 = 2^19.23, MEASURED max N(I); incidences 460; distinct primes 9]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1      614,656     6,241  0.9916  0.1250  0.8522  0.6667  0.8500       0.86
+     3   4           28         2  0.0003  0.1250  0.1043  0.1111  0.1000     328.38
+     5   4           28         1  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2          784        18  0.0029  0.1250  0.0348  0.1111  0.0417      12.16
+     9   2          784        14  0.0022  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           28         1  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           28         1  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2          784        16  0.0025  0.1250  0.0087  0.1111  0.0083       3.42
+
+  (16,8) q=1   [budget 1,048,576 = 2^20.00, THEOREM (4t)^{phi/2}; incidences 260; distinct primes 8]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    1,048,576    10,221  0.9935  0.1250  0.8769  0.7500  0.8824       0.88
+     3   4           32         2  0.0002  0.1250  0.0308  0.1250  0.0294     158.28
+     5   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2        1,024        24  0.0023  0.1250  0.0923  0.1250  0.0882      39.57
+     9   2        1,024        18  0.0017  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           32         1  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           32         2  0.0002  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        1,024        19  0.0018  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (16,8) q=2   [budget 4,194,304 = 2^22.00, MEASURED max N(I); incidences 16; distinct primes 1]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1    4,194,304    36,922  0.9967  0.1250  1.0000  1.0000  1.0000       1.00
+     3   4           45         2  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+     5   4           45         2  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+     7   2        2,048        41  0.0011  0.1250  0.0000  0.0000  0.0000       0.00
+     9   2        2,048        34  0.0009  0.1250  0.0000  0.0000  0.0000       0.00
+    11   4           45         2  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+    13   4           45         2  0.0001  0.1250  0.0000  0.0000  0.0000       0.00
+    15   2        2,048        38  0.0010  0.1250  0.0000  0.0000  0.0000       0.00
+
+  (32,2) q=1   [budget 16,777,216 = 2^24.00, THEOREM (4t)^{phi/2}; incidences 2,906; distinct primes 43]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1   16,777,216    67,336  0.9984  0.0625  0.9085  0.8372  0.9037       0.91
+     3   8            8         1  0.0000  0.0625  0.0021  0.0233  0.0020     139.25
+     5   8            8         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+     7   4           64         1  0.0000  0.0625  0.0069  0.0233  0.0066     464.17
+     9   4           64         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    11   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    13   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    15   2        4,096        37  0.0005  0.0625  0.0220  0.0465  0.0213      40.14
+    17   2        4,096        33  0.0005  0.0625  0.0606  0.0698  0.0664     123.78
+    19   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    21   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    23   4           64         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    25   4           64         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    27   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    29   8            8         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    31   2        4,096        33  0.0005  0.0625  0.0000  0.0000  0.0000       0.00
+
+  (32,3) q=1   [budget 429,981,696 = 2^28.68, THEOREM (4t)^{phi/2}; incidences 1,778,240; distinct primes 1,046]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1  429,981,696 1,427,528  0.9997  0.0625  0.9558  0.9646  0.9533       0.96
+     3   8           12         1  0.0000  0.0625  0.0006  0.0010  0.0006     822.30
+     5   8           12         1  0.0000  0.0625  0.0005  0.0010  0.0005     719.51
+     7   4          144         3  0.0000  0.0625  0.0025  0.0010  0.0025    1182.05
+     9   4          144         3  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    11   8           12         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    13   8           12         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    15   2       20,736       152  0.0001  0.0625  0.0074  0.0076  0.0074      69.65
+    17   2       20,736       137  0.0001  0.0625  0.0235  0.0163  0.0261     245.34
+    19   8           12         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    21   8           12         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    23   4          144         1  0.0000  0.0625  0.0002  0.0010  0.0002     308.36
+    25   4          144         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    27   8           12         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    29   8           12         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    31   2       20,736       141  0.0001  0.0625  0.0095  0.0076  0.0095      96.23
+
+  (32,4) q=1   [budget 4,294,967,296 = 2^32.00, THEOREM (4t)^{phi/2}; incidences 1,071,792; distinct primes 13,464]
+     a   f          cap      pool   nullA     unc     inc     sup    ival  inc/nullA
+     1   1 4,294,967,296 12,704,305  0.9999  0.0625  0.9677  0.9926  0.9673       0.97
+     3   8           16         1  0.0000  0.0625  0.0004  0.0001  0.0004    4623.25
+     5   8           16         1  0.0000  0.0625  0.0000  0.0001  0.0000     331.93
+     7   4          256         5  0.0000  0.0625  0.0012  0.0001  0.0012    2935.17
+     9   4          256         4  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    11   8           16         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    13   8           16         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    15   2       65,536       416  0.0000  0.0625  0.0041  0.0022  0.0041     126.30
+    17   2       65,536       403  0.0000  0.0625  0.0202  0.0038  0.0206     635.97
+    19   8           16         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    21   8           16         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    23   4          256         2  0.0000  0.0625  0.0000  0.0001  0.0000     165.96
+    25   4          256         1  0.0000  0.0625  0.0000  0.0000  0.0000       0.00
+    27   8           16         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    29   8           16         0  0.0000  0.0625  0.0000  0.0000  0.0000         --
+    31   2       65,536       401  0.0000  0.0625  0.0064  0.0010  0.0064     203.98
+
+==============================================================================
+3. TEST W -- WITHIN-f UNIFORMITY (the registered verdict's test; caps cancel)
+==============================================================================
+  For each (cell, f) with >= 2 classes and >= 50 incidences: D = max |log10(obs
+  share / pool share)| within the f-group (classes with >= 5% pool share).
+
+          cell   f                  classes                obs (inc)       D   band
+    (16,3) q=1   2               [7, 9, 15]             [438, 0, 12]     inf   >=1.00 BIASED
+    (16,3) q=1   4           [3, 5, 11, 13]          [112, 12, 0, 0]     inf   >=1.00 BIASED
+    (16,4) q=1   2               [7, 9, 15]            [2416, 0, 96]     inf   >=1.00 BIASED
+    (16,4) q=1   4           [3, 5, 11, 13]          [720, 48, 0, 0]     inf   >=1.00 BIASED
+    (16,4) q=2   4           [3, 5, 11, 13]           [102, 0, 0, 0]     inf   >=1.00 BIASED
+    (16,4) q=3   4           [3, 5, 11, 13]           [102, 0, 0, 0]     inf   >=1.00 BIASED
+    (16,5) q=1   2               [7, 9, 15]         [5564, 176, 440]   0.959   MIXED
+    (16,5) q=1   4           [3, 5, 11, 13]        [1488, 144, 0, 0]     inf   >=1.00 BIASED
+    (16,5) q=2   2               [7, 9, 15]              [130, 0, 0]     inf   >=1.00 BIASED
+    (16,5) q=2   4           [3, 5, 11, 13]          [114, 16, 0, 0]     inf   >=1.00 BIASED
+    (16,5) q=3   4           [3, 5, 11, 13]           [114, 0, 0, 0]     inf   >=1.00 BIASED
+    (16,6) q=1   2               [7, 9, 15]         [4344, 128, 444]   1.058   >=1.00 BIASED
+    (16,6) q=1   4           [3, 5, 11, 13]        [1268, 240, 0, 0]     inf   >=1.00 BIASED
+    (16,6) q=2   2               [7, 9, 15]               [90, 0, 8]     inf   >=1.00 BIASED
+    (16,6) q=2   4           [3, 5, 11, 13]           [154, 4, 0, 0]     inf   >=1.00 BIASED
+    (16,6) q=3   4           [3, 5, 11, 13]           [154, 4, 0, 0]     inf   >=1.00 BIASED
+    (16,7) q=1   2               [7, 9, 15]          [1044, 64, 184]   0.770   MIXED
+    (16,7) q=1   4           [3, 5, 11, 13]          [330, 72, 0, 0]     inf   >=1.00 BIASED
+    (32,2) q=1   2             [15, 17, 31]             [64, 176, 0]     inf   >=1.00 BIASED
+    (32,3) q=1   2             [15, 17, 31]    [13184, 41856, 16896]   0.285   <=0.50
+    (32,3) q=1   4           [7, 9, 23, 25]        [4416, 0, 384, 0]     inf   >=1.00 BIASED
+    (32,3) q=1   8 [3, 5, 11, 13, 19, 21, 27, 29] [1024, 896, 0, 0, 0, 0, 0, 0]     inf   >=1.00 BIASED
+    (32,4) q=1   2             [15, 17, 31]      [4432, 21620, 6900]   0.404   <=0.50
+    (32,4) q=1   4           [7, 9, 23, 25]         [1238, 0, 28, 0]     inf   >=1.00 BIASED
+    (32,4) q=1   8 [3, 5, 11, 13, 19, 21, 27, 29] [390, 28, 0, 0, 0, 0, 0, 0]     inf   >=1.00 BIASED
+
+  eligible (cell, f) groups: 25; worst D = inf at ('(16,3) q=1', 2)
+  TEST W VERDICT: (ii) BIASED
+
+==============================================================================
+4. THE DIAGNOSIS -- why TEST W fires, measured rather than asserted
+==============================================================================
+  DEFECT 1, EXHIBITED.  NULL-A admits a prime and then treats all admitted primes
+  alike.  The forced rate (phi/f) p^{-f} does not.  The f = 4 group at (16,4) q=1,
+  where each class holds exactly ONE admitted prime, is the cleanest exhibit:
+   class    p   f  NULL-A exp  NULL-C exp  observed inc
+       3    3   4       192.0       695.7           720
+       5    5   4       192.0        90.2            48
+      11   11   4       192.0         3.8             0
+      13   13   4       192.0         2.0             0
+  NULL-A calls these four classes equal; the forced rate spreads them 350-fold,
+  and the observed counts follow the FORCED RATE, not the pool.  The registered
+  null was pricing the splitting theorem.
+
+  DEFECT 2, EXHIBITED.  Incidence vs support at the same cells -- the ratio is how
+  many orbits share one arithmetic event (R246's block structure, measured there
+  at 15-35x super-Poisson):
+          cell  incidences  distinct primes  orbits per prime
+    (16,2) q=1         234                7              33.4
+    (16,3) q=1       4,462               40             111.5
+    (16,3) q=2         222                4              55.5
+    (16,4) q=1      29,064              108             269.1
+    (16,4) q=2         962                9             106.9
+    (16,4) q=3         162                2              81.0
+    (16,5) q=1      71,952              206             349.3
+    (16,5) q=2       2,140               17             125.9
+    (16,5) q=3         170                2              85.0
+    (16,6) q=1      63,164              270             233.9
+    (16,6) q=2       1,888               16             118.0
+    (16,6) q=3         308                4              77.0
+    (16,6) q=4          44                2              22.0
+    (16,7) q=1      15,954              199              80.2
+    (16,7) q=2         460                9              51.1
+    (16,8) q=1         260                8              32.5
+    (16,8) q=2          16                1              16.0
+    (32,2) q=1       2,906               43              67.6
+    (32,3) q=1   1,778,240            1,046            1700.0
+    (32,4) q=1   1,071,792           13,464              79.6
+
+==============================================================================
+5. TEST W-C -- THE REPAIRED TEST (support unit, NULL-C, gated by R269's absence rule)
+==============================================================================
+  A class is TESTABLE only when its NULL-C support expectation mu >= 3.00 -- the
+  program's own standing rule (R269 item d): below that an absence is
+  UNINFORMATIVE and evidences bias in neither direction.  D is computed over the
+  testable classes of each f-group with >= 2 such classes.
+
+          cell   f class  obs sup  mu (NULL-C)  testable
+    (16,2) q=1   2     7        1         1.04        no
+    (16,2) q=1   2     9        0         0.06        no
+    (16,2) q=1   2    15        0         0.14        no
+    (16,2) q=1   4     3        1         0.45        no
+    (16,2) q=1   4     5        0         0.07        no
+    (16,2) q=1   4    11        0         0.00        no
+    (16,2) q=1   4    13        0         0.00        no
+    (16,3) q=1   2     7        2         1.63        no
+    (16,3) q=1   2     9        0         0.34        no
+    (16,3) q=1   2    15        2         0.58        no
+    (16,3) q=1   4     3        1         0.91        no
+    (16,3) q=1   4     5        1         0.27        no
+    (16,3) q=1   4    11        0         0.01        no
+    (16,3) q=1   4    13        0         0.00        no
+    (16,3) q=2   2     7        1         0.98        no
+    (16,3) q=2   2     9        0         0.08        no
+    (16,3) q=2   2    15        0         0.13        no
+    (16,3) q=2   4     3        1         0.39        no
+    (16,3) q=2   4     5        0         0.06        no
+    (16,3) q=2   4    11        0         0.00        no
+    (16,3) q=2   4    13        0         0.00        no
+    (16,4) q=1   2     7        3         2.30        no
+    (16,4) q=1   2     9        0         0.89        no
+    (16,4) q=1   2    15        2         1.40        no
+    (16,4) q=1   4     3        1         1.00        no
+    (16,4) q=1   4     5        1         0.60        no
+    (16,4) q=1   4    11        0         0.04        no
+    (16,4) q=1   4    13        0         0.02        no
+    (16,4) q=2   2     7        1         1.38        no
+    (16,4) q=2   2     9        0         0.20        no
+    (16,4) q=2   2    15        0         0.34        no
+    (16,4) q=2   4     3        1         0.71        no
+    (16,4) q=2   4     5        0         0.15        no
+    (16,4) q=2   4    11        0         0.01        no
+    (16,4) q=2   4    13        0         0.00        no
+    (16,4) q=3   2     7        0         1.12        no
+    (16,4) q=3   2     9        0         0.11        no
+    (16,4) q=3   2    15        0         0.18        no
+    (16,4) q=3   4     3        1         0.48        no
+    (16,4) q=3   4     5        0         0.08        no
+    (16,4) q=3   4    11        0         0.00        no
+    (16,4) q=3   4    13        0         0.00        no
+    (16,5) q=1   2     7        4         2.79        no
+    (16,5) q=1   2     9        2         1.48        no
+    (16,5) q=1   2    15        4         2.12        no
+    (16,5) q=1   4     3        1         1.01        no
+    (16,5) q=1   4     5        1         0.82        no
+    (16,5) q=1   4    11        0         0.07        no
+    (16,5) q=1   4    13        0         0.04        no
+    (16,5) q=2   2     7        2         1.45        no
+    (16,5) q=2   2     9        0         0.22        no
+    (16,5) q=2   2    15        0         0.39        no
+    (16,5) q=2   4     3        1         0.77        no
+    (16,5) q=2   4     5        1         0.17        no
+    (16,5) q=2   4    11        0         0.01        no
+    (16,5) q=2   4    13        0         0.00        no
+    (16,5) q=3   4     3        1         0.30        no
+    (16,5) q=3   4     5        0         0.04        no
+    (16,5) q=3   4    11        0         0.00        no
+    (16,5) q=3   4    13        0         0.00        no
+    (16,6) q=1   2     7        4         3.04       YES
+    (16,6) q=1   2     9        2         1.79        no
+    (16,6) q=1   2    15        5         2.45        no
+    (16,6) q=1   4     3        1         1.01        no
+    (16,6) q=1   4     5        1         0.89        no
+    (16,6) q=1   4    11        0         0.09        no
+    (16,6) q=1   4    13        0         0.05        no
+    (16,6) q=2   2     7        1         1.47        no
+    (16,6) q=2   2     9        0         0.24        no
+    (16,6) q=2   2    15        2         0.41        no
+    (16,6) q=2   4     3        1         0.78        no
+    (16,6) q=2   4     5        1         0.18        no
+    (16,6) q=2   4    11        0         0.01        no
+    (16,6) q=2   4    13        0         0.00        no
+    (16,6) q=3   2     7        1         1.21        no
+    (16,6) q=3   2     9        0         0.13        no
+    (16,6) q=3   2    15        0         0.23        no
+    (16,6) q=3   4     3        1         0.55        no
+    (16,6) q=3   4     5        1         0.10        no
+    (16,6) q=3   4    11        0         0.00        no
+    (16,6) q=3   4    13        0         0.00        no
+    (16,6) q=4   2     7        0         1.00        no
+    (16,6) q=4   2     9        0         0.08        no
+    (16,6) q=4   2    15        0         0.14        no
+    (16,6) q=4   4     3        1         0.39        no
+    (16,6) q=4   4     5        0         0.06        no
+    (16,6) q=4   4    11        0         0.00        no
+    (16,6) q=4   4    13        0         0.00        no
+    (16,7) q=1   2     7        2         2.59        no
+    (16,7) q=1   2     9        3         1.21        no
+    (16,7) q=1   2    15        5         1.79        no
+    (16,7) q=1   4     3        1         1.01        no
+    (16,7) q=1   4     5        1         0.71        no
+    (16,7) q=1   4    11        0         0.05        no
+    (16,7) q=1   4    13        0         0.03        no
+    (16,7) q=2   2     7        1         1.10        no
+    (16,7) q=2   2     9        0         0.10        no
+    (16,7) q=2   2    15        1         0.18        no
+    (16,7) q=2   4     3        1         0.47        no
+    (16,7) q=2   4     5        0         0.08        no
+    (16,7) q=2   4    11        0         0.00        no
+    (16,7) q=2   4    13        0         0.00        no
+    (16,8) q=1   2     7        1         1.06        no
+    (16,8) q=1   2     9        0         0.09        no
+    (16,8) q=1   2    15        0         0.16        no
+    (16,8) q=1   4     3        1         0.44        no
+    (16,8) q=1   4     5        0         0.07        no
+    (16,8) q=1   4    11        0         0.00        no
+    (16,8) q=1   4    13        0         0.00        no
+    (32,2) q=1   2    15        2         0.43        no
+    (32,2) q=1   2    17        3         1.01        no
+    (32,2) q=1   2    31        0         0.62        no
+    (32,2) q=1   4     7        1         0.14        no
+    (32,2) q=1   4     9        0         0.00        no
+    (32,2) q=1   4    23        0         0.00        no
+    (32,2) q=1   4    25        0         0.00        no
+    (32,2) q=1   8     3        1         0.03        no
+    (32,2) q=1   8     5        0         0.00        no
+    (32,2) q=1   8    11        0         0.00        no
+    (32,2) q=1   8    13        0         0.00        no
+    (32,2) q=1   8    19        0         0.00        no
+    (32,2) q=1   8    21        0         0.00        no
+    (32,2) q=1   8    27        0         0.00        no
+    (32,2) q=1   8    29        0         0.00        no
+    (32,3) q=1   2    15        8         2.84        no
+    (32,3) q=1   2    17       17         2.46        no
+    (32,3) q=1   2    31        8         2.64        no
+    (32,3) q=1   4     7        1         0.96        no
+    (32,3) q=1   4     9        0         0.00        no
+    (32,3) q=1   4    23        1         0.03        no
+    (32,3) q=1   4    25        0         0.00        no
+    (32,3) q=1   8     3        1         0.46        no
+    (32,3) q=1   8     5        1         0.01        no
+    (32,3) q=1   8    11        0         0.00        no
+    (32,3) q=1   8    13        0         0.00        no
+    (32,3) q=1   8    19        0         0.00        no
+    (32,3) q=1   8    21        0         0.00        no
+    (32,3) q=1   8    27        0         0.00        no
+    (32,3) q=1   8    29        0         0.00        no
+    (32,4) q=1   2    15       29         8.84       YES
+    (32,4) q=1   2    17       51         7.84       YES
+    (32,4) q=1   2    31       14         8.09       YES
+    (32,4) q=1   4     7        2         1.01        no
+    (32,4) q=1   4     9        0         0.04        no
+    (32,4) q=1   4    23        1         0.33        no
+    (32,4) q=1   4    25        0         0.00        no
+    (32,4) q=1   8     3        1         1.00        no
+    (32,4) q=1   8     5        1         0.13        no
+    (32,4) q=1   8    11        0         0.00        no
+    (32,4) q=1   8    13        0         0.00        no
+    (32,4) q=1   8    19        0         0.00        no
+    (32,4) q=1   8    21        0         0.00        no
+    (32,4) q=1   8    27        0         0.00        no
+    (32,4) q=1   8    29        0         0.00        no
+
+  TESTABLE (mu >= 3.00) non-split classes: 4 of 164
+  f-groups with >= 2 testable classes: 1
+
+          cell   f       testable classes       D   band
+    (32,4) q=1   2           [15, 17, 31]   0.341   <=0.50
+
+  TEST W-C RESULT: (i) CHEBOTAREV-CONSISTENT  (worst D = 0.341)
+
+==============================================================================
+6. TEST A -- ACROSS-f (the spec's pilot shape; the stated confound applies)
+==============================================================================
+  Observed f-distribution vs NULL-A f-shares (f with null share >= 1%).
+  CONFOUND, restated: incidence folds in the ~f/p divisibility rate and the ledger's
+  support stops at P_max below the budget cap (the cliff gap); the pool null models
+  neither.  Reported as measured; the registered verdict is TEST W's.
+
+          cell   f  null share  obs share  log10 ratio
+    (16,2) q=1   1      0.9041     0.8889       -0.007
+    (16,2) q=1   2      0.0685     0.0855        0.096
+    (16,2) q=1   4      0.0274     0.0256       -0.029
+    (16,3) q=1   1      0.9503     0.8714       -0.038
+    (16,3) q=1   2      0.0397     0.1009        0.405
+    (16,3) q=2   1      0.9503     0.8649       -0.041
+    (16,3) q=2   2      0.0397     0.0721        0.259
+    (16,4) q=1   1      0.9725     0.8871       -0.040
+    (16,4) q=1   2      0.0227     0.0864        0.581
+    (16,4) q=2   1      0.9935     0.8482       -0.069
+    (16,4) q=3   1      0.9935     0.3704       -0.429
+    (16,5) q=1   1      0.9827     0.8914       -0.042
+    (16,5) q=1   2      0.0146     0.0859        0.771
+    (16,5) q=2   1      0.9804     0.8785       -0.048
+    (16,5) q=2   2      0.0164     0.0607        0.568
+    (16,5) q=3   1      0.8276     0.3294       -0.400
+    (16,5) q=3   2      0.1034     0.0000          inf
+    (16,5) q=3   4      0.0690     0.6706        0.988
+    (16,6) q=1   1      0.9883     0.8983       -0.041
+    (16,6) q=1   2      0.0103     0.0778        0.877
+    (16,6) q=2   1      0.9971     0.8644       -0.062
+    (16,6) q=3   1      0.9971     0.4675       -0.329
+    (16,6) q=4   1      0.9971     0.5455       -0.262
+    (16,7) q=1   1      0.9916     0.8938       -0.045
+    (16,7) q=2   1      0.9916     0.8522       -0.066
+    (16,8) q=1   1      0.9935     0.8769       -0.054
+    (16,8) q=2   1      0.9967     1.0000        0.001
+    (32,2) q=1   1      0.9984     0.9085       -0.041
+    (32,3) q=1   1      0.9997     0.9558       -0.020
+    (32,4) q=1   1      0.9999     0.9677       -0.014
+
+==============================================================================
+7. THE BANKED (32,4) q=3 ROW -- cited, not recomputed
+==============================================================================
+  R275's full admissible ledger at (32,4) q=3 is {97, 193, 257} (banked; the 2-4h
+  pass is not re-run and the full q>=2 factor lists at n=32 were never banked).
+    p = 97: class 1 mod 32, f = 1 -- the f=1 class
+    p = 193: class 1 mod 32, f = 1 -- the f=1 class
+    p = 257: class 1 mod 32, f = 1 -- the f=1 class
+  All three lie in the single f = 1 class; no within-f test exists there (one class),
+  and the row is descriptive only.
+
+==============================================================================
+8. VERDICT -- the registered label, and what it actually shows
+==============================================================================
+  TEST W, THE REGISTERED TEST (incidence weighting vs NULL-A): (ii) BIASED
+      worst D = inf over 25 eligible (cell, f) groups.
+  TEST W-C, THE REPAIRED TEST (support unit vs NULL-C, gated by R269's rule):
+      (i) CHEBOTAREV-CONSISTENT  (worst D = 0.341)
+
+  WHAT THIS SHOWS, AND WHAT IT DOES NOT.  The registered reading (ii) FIRES, and
+  it must be reported as firing -- the pre-registration is not renegotiated after
+  the fact.  BUT IT MAY NOT BE QUOTED AS 'E1 IS KILLED AT TOY SCALE', because
+  section 4 measures where the D values come from: NULL-A omits the FORCED
+  divisibility rate (phi/f) p^{-f}, so it calls classes uniform whose forced
+  expectations differ 350-fold, and incidence weighting multiplies each single
+  arithmetic event by the number of orbits sharing it.  THE REGISTERED VERDICT
+  PRICES MY OWN NULL'S MISSING CONDITIONING -- the exact failure mode R279's rule
+  names, committed here in the null's construction rather than avoided by it.
+
+  AND THE REPAIRED TEST RETURNS CHEBOTAREV-CONSISTENT on every group that clears
+  the informativeness threshold: where the toy has power at all, the ledger's
+  Frobenius classes look fair once the forced rate is carried.  THAT is E1's
+  first measured leg -- and it is a WEAK leg, resting on the few groups with
+  enough distinct primes to test.
+
+  ZERO BITS TOWARD harith, EITHER WAY -- THE COUNTING LAW GOVERNS.  A toy-scale
+  distributional test at n <= 32 supplies no constraint, bound or computation on
+  harith; E2 remains harith-in-costume (R282 item d) and F3's technology gap --
+  the banked machinery controls delta-averages at fixed p, E1 needs a p-average --
+  travels with any LEH citation.  R282's fences are kept verbatim.
+
+  FENCES: prize-lane arithmetic -- a measurement, not a route; nothing feeds
+  BIT-GAIN; no claim rows (the reasoner adjudicates next round); the q=1 budget is
+  R281's theorem and the q>=2 caps are MEASURED values, never called theorems;
+  the +1-only congruence clause is never cited (the +-1 repair only); the (32,4)
+  q>=2 rows are R275 citations, not recomputations; corpus/ and notes/ untouched.
