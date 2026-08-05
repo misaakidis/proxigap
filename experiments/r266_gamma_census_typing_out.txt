@@ -1,0 +1,125 @@
+
+==============================================================================
+A.  WHAT THE BANKED CENSUS'S COLLISION RELATION IS -- IS THERE A FOLD?
+==============================================================================
+   R247's banked FORM, verbatim:
+     "N(p) = #{delta in a fixed finite list of nonzero elements of
+      Z[zeta_n] : the prime above p divides delta}"
+   and R247(d): 'Row r of the syndrome is delta-hat(z^r)'.
+   So the relation is: delta = 1_A - 1_B with delta-hat vanishing on the
+   BAND rows.  Checked below that the two readings coincide.
+   cell (n,t,q,p) = (16,4,2,97)
+   configurations                           1820
+   unordered pairs swept                 1655290
+   syndrome-colliding pairs                  222
+   delta-hat-on-band vanishing              True
+   mismatches (both directions)                0
+   => THE CENSUS'S RELATION IS A SPECTRAL CONDITION ON delta -- an
+      evaluation of delta-hat at band rows.  NO FOLD OCCURS IN IT, and
+      therefore NO gamma: fold_gamma is a parameter of the ROUND MAP
+      (R253), which the census's definition never invokes.
+
+==============================================================================
+B.  THE WORD-LEVEL FOLD ON AN INDICATOR (the sharpening, checked)
+==============================================================================
+   R253 banked 'THE CANONICAL FOLD IS THE gamma = 0 MEMBER EXACTLY,
+   T = 2*fold_0 verified'.  Here T is the pushforward (antipodal SUM)
+   and fold_0 is the antipodal AVERAGE.
+   T = 2*fold_0 on 200 indicators                 True
+   values T takes on an indicator            [0, 1, 2]
+   => CONFIRMED: the word-level fold ADDS the two branch values, so an
+      indicator's image lands in {0,1,2} -- MULTIPLICITY-COUNTING, not
+      the set image.  The set-level and word-level folds are different
+      maps (the banked multiset/subset boundary, R242/R245/R253).
+      BUT SEE (A): the census applies NEITHER of them.
+
+==============================================================================
+C.  THE THEOREM -- FOR EVERY gamma != 0, fold_gamma IS INJECTIVE ON
+==============================================================================
+    CONFIGURATIONS
+   PROOF (elementary, char p odd).  fold_gamma(f) = 0 at y = x^2 reads
+       f(x)*(x + gamma) + f(-x)*(x - gamma) = 0.
+   Let delta = 1_A - 1_B, so delta takes values in {-1,0,+1}.
+   If x = gamma: 2*gamma*delta(gamma) = 0 so delta(gamma) = 0 and
+       delta(-gamma) is FREE.
+   Otherwise delta(-x) = -delta(x)*(x+gamma)/(x-gamma); for a value in
+       {-1,0,1} the ratio (x+gamma)/(x-gamma) must be 0, 1 or -1:
+         = 0  <=>  x = -gamma ;   = 1  <=>  gamma = 0 ;   = -1 <=> x = 0.
+   With gamma != 0 and 0 not in mu_n, only x = -gamma survives, so AT
+   MOST ONE coefficient of delta can be nonzero.  But a difference of
+   two DISTINCT equal-size subsets has at least two nonzero
+   coefficients (one +1 and one -1).  Hence delta = 0.  QED
+
+   EXHAUSTIVE CHECK -- fold_gamma-collisions among configurations, ALL
+   gamma in F_p:
+         cell    #cfg    gamma   colliding pairs   classes  injective
+       (16,4)    1820        0              9408       266      False
+       (16,4)    1820        1                 0      1820       True
+       (16,4)    1820        2                 0      1820       True
+       (16,4)    1820        3                 0      1820       True
+       (16,4)    1820        8                 0      1820       True
+       (16,4)    1820       50                 0      1820       True
+       (16,4)    1820       96                 0      1820       True
+   FULL SWEEP at (16,4): gammas in 1..96 with ANY collision: 0  (predicted 0)
+       (16,6)    8008        0             92568       784      False
+       (16,6)    8008        1                 0      8008       True
+       (16,6)    8008        2                 0      8008       True
+       (16,6)    8008        3                 0      8008       True
+       (16,6)    8008        8                 0      8008       True
+       (16,6)    8008       50                 0      8008       True
+       (16,6)    8008       96                 0      8008       True
+   FULL SWEEP at (16,6): gammas in 1..96 with ANY collision: 0  (predicted 0)
+
+==============================================================================
+D.  THE AMBIENT CONTRAST -- dim ker(fold_gamma) = n/2 FOR EVERY gamma
+==============================================================================
+   fold_gamma as a matrix on the n-dimensional value space:
+      gamma   rank   dim ker  pred n/2    ok
+          0      8         8         8  True
+          1      8         8         8  True
+          2      8         8         8  True
+          8      8         8         8  True
+         41      8         8         8  True
+         96      8         8         8  True
+   ALL 97 gammas give dim ker = n/2 = 8: True
+   => R253's banked form line reproduced ('dimension n/2 for every
+      gamma').  SO THE TWO DOMAINS GIVE OPPOSITE ANSWERS:
+        AMBIENT (all words):      the merge count is gamma-CONSTANT
+        SPARSE  (configurations): the merge count is a POINT MASS at 0
+      A 'gamma-derivative of the collision structure' exists in neither:
+      constant in one, a delta function in the other.
+
+==============================================================================
+E.  R253's TWO-RELATIONS SEPARATION, REPRODUCED AT (16,6)
+==============================================================================
+   quantity                                   measured  R253 banked
+   fold classes                                    784          784
+   unordered fold-twin pairs                     92568        92568
+   bright configurations                          1792         1792
+   disjoint fold-twins                             896          896
+   window-colliding disjoint pairs                  24           24
+   intersection                                      8            8
+   => THE TWO RELATIONS ARE DIFFERENT OBJECTS, as R253 banked.  The
+      census counts the WINDOW relation; gamma deforms the FOLD
+      relation.  'The gamma-resolved census' asks a parameter of one
+      map to move a count defined by another.
+
+==============================================================================
+SUMMARY -- THE TYPING VERDICT
+==============================================================================
+   [A] the banked census's relation is spectral (delta-hat on band rows):
+       NO FOLD, hence NO gamma -- the gamma-resolution of N(p) is NOT-POSABLE
+   [B] the word-level fold IS multiplicity-counting (T in {0,1,2}); the
+       set/word distinction is real but the census applies neither map
+   [C] THEOREM: for every gamma != 0, fold_gamma is INJECTIVE on
+       configurations -- exhaustively verified over all 96 nonzero gammas
+       at (16,4) and (16,6)
+   [D] ambient: dim ker = n/2 for all 97 gammas -> merge count gamma-CONSTANT;
+       sparse: a POINT MASS at gamma = 0.  No derivative in either domain
+   [E] fold-collisions != census-collisions (R253's 896/24/8 reproduced)
+
+   NO BUILDER IS NEEDED: the proposed measurement is answered by a
+   two-line proof and an exhaustive small-cell check.
+   COUNTING LAW AT FULL STRENGTH: a typing verdict and a degeneracy
+   theorem about the pencil supply no constraint, bound or computation
+   on harith.  BIT-GAIN 0.0000.

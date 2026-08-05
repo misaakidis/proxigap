@@ -50800,3 +50800,147 @@ book 2's flat: the reconciliation needs an unbanked third book that carries a tu
 hardens), and the other remains **blocked** — the octave ladder supplies band centres where H1 needs a
 target space, edges, a window, a projection and a banked-unreadable s, and R260's own fence already
 said so in six words: *rendering declined for any contact with measured ℓ's*.
+
+---
+
+## R266 (§A, the γ-resolved census — the typing task) — **the typing kills the measurement and hands back a theorem. THE BANKED CENSUS CONTAINS NO FOLD, HENCE NO γ: its relation is δ̂ vanishing on the band rows (verified, 0 mismatches over all 1,655,290 pairs at (16,4,2,97)), so "N(p, γ)" is a NO-REFERENT object and its γ-resolution a NOT-POSABLE question** — γ parametrizes the round map fold_γ, and R253 already measured that fold-collisions and window-collisions are different relations (896 / 24 / 8, all three reproduced here exactly). And the natural replacement object dies by a proof rather than a measurement: **FOR EVERY γ ≠ 0, fold_γ IS INJECTIVE ON CONFIGURATIONS** — two lines from f(x)(x+γ) + f(−x)(x−γ) = 0 over a ternary δ, n-free and char-free beyond p odd, verified exhaustively over all 96 nonzero γ at (16,4) and (16,6). So the collision structure across the pencil is **a point mass at γ = 0, not a curve with a derivative**, while on the ambient word space it is exactly γ-CONSTANT (dim ker = n/2 at all 97 γ, R253's form line reproduced). **The crystal's erasure is the pencil's degeneracy: the 2^B classes, the erased register and its Landauer price exist at γ = 0 and nowhere else on the line.** No builder is needed and none is specced. (2026-08-05)
+
+*Adjudicates `notes/last_brainstorm_five_composes.md` §A. Verification in
+`experiments/r266_gamma_census_typing.py`, transcript `..._out.txt` (five sections, each with a
+consistency column): the census's relation checked both directions over every pair at (16,4,2,97);
+T = 2·fold_0 with an indicator's image in {0,1,2}; the injectivity theorem swept over all 97 γ at two
+cells; dim ker(fold_γ) = n/2 at all 97 γ; R253's 784 / 92,568 / 1,792 / 896 / 24 / 8 reproduced on
+the nose. Consult-backwards on R247 (the census's FORM line, verbatim), R253 (the γ typing and the
+pencil's kernel line), R241, R225/R242/R245 (the multiset/subset boundary), R142/R140/R152 (the erased
+register), R124 (the inversion), R261's taxonomy. **Two material catches, one against the brief and
+one against the orchestrator's own sharpening. COUNTING LAW AT ABSOLUTE FULL STRENGTH — this is the
+prize object's own lane. BIT-GAIN 0.***
+
+### R266.0 The adjudication
+
+```text
+   ITEM a   THE TYPING VERDICT: THE γ-RESOLUTION OF THE BANKED CENSUS IS NOT-POSABLE, AND THE
+   [MEAS]   REASON IS SIMPLER AND EARLIER THAN THE SET-VS-WORD QUESTION.  R247's banked FORM
+   [MAND]   line, verbatim: "N(p) = #{delta in a fixed finite list of nonzero elements of
+            Z[zeta_n] : the prime above p divides delta}", with R247(d) "Row r of the syndrome
+            is delta-hat(z^r)".  THE CENSUS'S COLLISION RELATION IS A SPECTRAL CONDITION -- the
+            vanishing of delta-hat on the BAND ROWS -- and it is verified here in both
+            directions over ALL 1,655,290 unordered pairs at (16,4,2,97): 222 syndrome-colliding
+            pairs, 0 mismatches against the delta-hat criterion.  NO FOLD OCCURS IN THE
+            DEFINITION.  Since gamma is a parameter of the ROUND MAP fold_gamma (R253), a
+            census defined without a fold has no gamma slot: "N(p, gamma)" is NO-REFERENT and
+            the question of its gamma-dependence is NOT-POSABLE -- the taxonomy's rule (2)
+            applied exactly (a question is not-posable precisely when its subject is
+            no-referent).  THIS IS NOT A MEASUREMENT THAT CAME OUT CONSTANT; there is nothing
+            to vary
+   ITEM a2  THE ORCHESTRATOR'S SHARPENING IS HALF-RIGHT AND ITS DICHOTOMY IS FALSE, which is
+   [MEAS]   worth recording because the correction is the useful part.  RIGHT: the word-level
+            fold DOES add the branch values -- T = 2*fold_0 verified on 200 indicators, and an
+            indicator's image lands in {0,1,2} exactly as claimed, so the set-level and
+            word-level folds are genuinely different maps (the banked multiset/subset boundary,
+            R242/R245/R253).  WRONG: the dichotomy "is the banked N(p) set-level or word-level
+            folding?" has no true branch, because THE CENSUS APPLIES NEITHER FOLD.  Its
+            arithmetic is word-level in the only sense that matters to it -- its objects are the
+            integer-coefficient differences delta = 1_A - 1_B in Z[zeta_n], balanced ternary
+            words -- and its relation is spectral, not dynamical.  A question that offers two
+            branches where the object has a third shape is answered by naming the third
+   ITEM b   THE REPLACEMENT OBJECT IS WELL-DEFINED, AND IT DIES BY A PROOF RATHER THAN BY A
+   [THM]    MEASUREMENT.  The honest new object is the FOLD-collision census across the pencil:
+            N_fold(gamma) = #{unordered pairs of distinct t-subsets A, B : fold_gamma(1_A) =
+            fold_gamma(1_B)}.  THEOREM (elementary; char p odd; 0 not in mu_n; NO n-dependence):
+            for every gamma != 0, fold_gamma is INJECTIVE on configuration indicators, hence
+            N_fold(gamma) = 0.  PROOF.  fold_gamma(f) = 0 at y = x^2 reads f(x)(x + gamma) +
+            f(-x)(x - gamma) = 0.  Let delta = 1_A - 1_B, values in {-1,0,+1}.  If x = gamma
+            then 2*gamma*delta(gamma) = 0, so delta(gamma) = 0 with delta(-gamma) free;
+            otherwise delta(-x) = -delta(x)(x+gamma)/(x-gamma), and for the value to lie in
+            {-1,0,1} the ratio must be 0, 1 or -1 -- which forces x = -gamma, gamma = 0, or
+            x = 0 respectively.  With gamma != 0 and 0 not in mu_n only x = -gamma survives, so
+            AT MOST ONE coefficient of delta is nonzero; but a difference of two DISTINCT
+            equal-size subsets has at least two.  Hence delta = 0.  QED.  VERIFIED
+            EXHAUSTIVELY: 0 colliding pairs at every one of the 96 nonzero gamma at BOTH (16,4)
+            and (16,6), against 9,408 and 92,568 at gamma = 0
+   ITEM b2  SO BOTH PRE-REGISTERED QUESTIONS ARE ANSWERED, AND NEITHER ANSWER IS THE SHAPE THE
+   [THM]    BRIEF EXPECTED.  (i) "IS N CONSTANT IN gamma?"  ON THE SPARSE SET, NO -- it is a
+            POINT MASS: everything at gamma = 0 and identically zero elsewhere.  ON THE AMBIENT
+            WORD SPACE, YES AND EXACTLY -- dim ker(fold_gamma) = n/2 for all 97 gamma (measured;
+            R253's banked form line reproduced), so the ambient merge count is gamma-independent
+            by structure.  TWO DOMAINS, OPPOSITE ANSWERS, AND THE TWO-ROW IS MANDATORY.  (ii)
+            "IS gamma = 0 EXTREMAL?"  YES, IN THE STRONGEST POSSIBLE SENSE: it is not the
+            member with MORE collisions, it is the ONLY member with ANY.  AND THE BRIEF'S SHARP
+            FRAME DOES NOT SURVIVE ITS OWN ANSWER: "the gamma-derivative of the collision
+            structure at the symmetry point" is not a derivative of anything -- the function is
+            constant in one domain and a delta function in the other, and a point mass has no
+            derivative to take
+   ITEM b3  WHAT THE THEOREM MEANS, AND IT IS THE ROUND'S KEEPER: THE CRYSTAL'S ERASURE IS THE
+   [NAME]   PENCIL'S DEGENERACY.  At gamma = 0 the fold merges antipodal pairs and loses the
+            WHICH-MEMBER bit -- R142's erased register, R140's class size 2^B, R152's branching,
+            the Landauer price, the decoherence channel.  The proof shows exactly where that
+            goes: for gamma != 0 the image value at a half-occupied pair is 1/2 +- gamma/(2x),
+            which RETAINS the which-member bit, so the generic member of the very pencil FRI
+            randomizes over erases NOTHING on configurations.  THE ARROW, THE ERASURE AND THEIR
+            THERMODYNAMIC PRICE ARE PROPERTIES OF THE SYMMETRY-FIXED MEMBER, NOT OF THE PENCIL.
+            This SHARPENS R253's banked sentence "which pairs merge depends on gamma" by scope:
+            true for arbitrary words, EMPTY for configurations
+   ITEM c   THE TWO RELATIONS, REPRODUCED ON THE NOSE, so the typing rests on measurement and
+   [MEAS]   not on reading alone.  At (16,6,q=2,p=97): fold classes 784, unordered fold-twin
+            pairs 92,568, bright 1,792, disjoint fold-twins 896, window-colliding disjoint pairs
+            24, intersection 8 -- ALL SIX equal to R253's banked figures.  THE CENSUS COUNTS THE
+            WINDOW RELATION AND gamma DEFORMS THE FOLD RELATION; asking gamma to move N(p) asks
+            a parameter of one map to move a count defined by another, which is R225's
+            two-relations error in its fourth costume
+   ITEM d   THE COUNTING LAW, AT THE STRENGTH THIS LANE REQUIRES.  Nothing here constrains,
+   [MAND]   bounds or computes harith.  THE THEOREM SAYS NOTHING ABOUT MCA OR THE PROXIMITY
+            GAP: those quantify over ARBITRARY word pairs, where every fold_gamma has an
+            n/2-dimensional kernel at every gamma (measured), while this result is about the
+            SPARSE ternary set only -- the domains are different and the ambient row is the one
+            MCA lives on.  R124's INVERSION, CHECKED BEFORE ANY DESIGN AS INSTRUCTED: the
+            inversion says an efficient-approximation result would BE a concentration result
+            and would therefore DISPROVE harith, so any sampling design on this lane is a
+            refutation strategy and must be pre-registered as one -- the question does not
+            arise here, because no sampling design survives the typing.  NO BUILDER IS
+            COMMISSIONED AND NONE IS SPECCED: the proposed measurement is answered by two lines
+            of algebra plus an exhaustive small-cell check, and a builder run would have
+            produced a table of zeros.  THE gamma-PENCIL REGISTER (reasoner #9's §5 open item)
+            IS CLOSED ON ITS CONFIGURATION HALF -- P_max(gamma) does not vary because there is
+            no gamma-ledger to vary: the census has no gamma, and the fold-census is empty off
+            the symmetry point
+   ITEM e   BOOKKEEPING, SELF-REPORTED: THE STANDING THM-DEPENDENCY CHECK FIRED AND CAUGHT A
+   [MAND]   REAL MIS-TYPED EDGE.  The new theorem was first linked to R253 with kind "needs",
+            and the linter refused it -- "THM rests on MEASURED ... without emp_flag" (reasoner
+            #9's R241-PS check, working exactly as designed).  THE FIX IS SUBSTANTIVE AND NOT
+            COSMETIC: the theorem does not REST on R253's measurements (the translation action
+            on gamma, the unit-twist non-constancy); it uses only R253's DEFINITION of the
+            pencil, which M7 machine-checked.  The edge is re-typed to "definition" and the
+            lint returns 0.  Recorded because a wrong edge kind that happens to lint clean would
+            have been invisible, and this one did not
+   FENCE   VERBATIM.  "N(p, gamma)" IS NO-REFERENT AND ITS gamma-DEPENDENCE NOT-POSABLE (rule 2
+   [MAND]  of the taxonomy); no round may write "the census at generic gamma".  THE INJECTIVITY
+           THEOREM IS SCOPED TO CONFIGURATION DIFFERENCES -- ternary words with at least two
+           nonzero coefficients -- AND MAY NOT BE QUOTED AS A STATEMENT ABOUT fold_gamma ON
+           WORDS, where dim ker = n/2 at every gamma (measured at all 97).  IT IS PAPER-RIGOROUS
+           AND EXHAUSTIVELY VERIFIED AT TWO CELLS, NOT LEAN-CHECKED.  IT SAYS NOTHING ABOUT MCA
+           OR THE PROXIMITY GAP, which live on the ambient row; M7's fence travels (STRUCTURE
+           BANKED, SOUNDNESS NOT) and R29's hazard travels verbatim.  THE ERASURE READING IS A
+           SCOPE SHARPENING OF R253's SENTENCE, NOT A NEW MECHANISM: R142/R140/R152's rows are
+           cited, not re-minted, and nothing here re-opens them.  R253's SIX FIGURES ARE
+           REPRODUCED, NOT REPLACED.  THE COUNTING LAW AT ABSOLUTE FULL STRENGTH: a typing
+           verdict, a degeneracy theorem about a pencil, and a closed register supply no
+           constraint, bound or computation on harith -- every phrasing is a LENS on family B.
+           A0 untouched.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The proposed measurement cannot be set up, and the reason is one
+level earlier than the set-versus-word question the sharpening anticipated: **the banked census never
+folds anything** — its collision relation is the vanishing of δ̂ on the band rows, verified in both
+directions over every pair at the checking cell — so γ, which parametrizes the round map, has no slot
+in it, and R253's own measurement (reproduced here to all six figures) already says the fold relation
+and the window relation are different objects. The honest replacement object — the fold-collision
+census across the pencil — is settled by two lines of algebra instead: **for every γ ≠ 0 the fold is
+injective on configurations**, exhaustively confirmed at all 96 nonzero γ at two cells, so the
+collision structure is a point mass at the symmetry point rather than a curve, while on the ambient
+word space it is exactly constant — two domains, opposite answers, and no derivative in either. What
+the round leaves behind is not a number but a sentence: **the crystal's erasure is the pencil's
+degeneracy** — the merged classes, the erased which-member bit and its Landauer price belong to the
+symmetry-fixed member alone, and every other member of the line FRI draws from preserves what the
+crystal forgets.
