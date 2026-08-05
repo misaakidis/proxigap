@@ -1,0 +1,224 @@
+THE (4t)^{phi/2} ATTAINMENT CHARACTERIZATION -- R281's one new register
+(87a734d), commissioned.
+
+WHAT R281 PROVED AND WHAT IT LEFT MEASURED.  R281 upgraded the cliff-gap
+atlas's family form for the BOUND half only: from R89's banked Parseval
+identity, mean over odd m of |c-hat(m)|^2 = 4t - ||c_fold||^2 <= 4t, AM-GM
+gives N^2 = prod |c-hat(m)|^2 <= (4t)^phi, so EVERY q=1 ledger value obeys
+N <= (4t)^{phi/2} (x_1 != 0; q = 1 ONLY -- the fence is kept here).
+"ATTAINMENT FORCES BOTH EQUALITY CASES: ||c_fold|| = 0 -- the
+antipodal-flip class -- AND a FLAT odd spectrum (|c-hat(m)|^2 = 4t at every
+odd m)".  The HOLD SET stayed measured: across the atlas's q=1 cells,
+attainment held exactly on {t <= 3} union {t = n/2 - 1} and broke at every
+other t.  R281 item f opened the register: "the (4t)^{phi/2} attainment
+characterization (which (n,t) contain a flip pair with flat odd spectrum)
+-- minutes at n <= 32".
+
+THE REDUCTION, MADE EXACT (and then VERIFIED against full pair
+enumeration, not merely trusted).  For a flip pair B = A + n/2 the
+difference-fold is w = 2u with u in {0,+-1}^phi (phi = n/2), u_j = +1 if
+j in A (mod phi, first half), -1 if j in B's first-half shadow; the pair
+<-> u map is a bijection between ordered flip pairs and t-support u's.
+On the flip class the Parseval mean is exactly 4t, so
+
+  attainment  <=>  flat odd spectrum of u
+              <=>  u(x) * u(x^-1) = t   in  Z[x]/(x^phi + 1)
+              <=>  PERFECT NEGACYCLIC AUTOCORRELATION:
+                     r_k(u) = sum_{j+k<phi} u_j u_{j+k}
+                              - sum_{j+k>=phi} u_j u_{j+k-phi} = 0,
+                     k = 1..phi-1,
+
+an exact integer test (no floats anywhere in the decision path).  Equality
+case 1 (||c_fold|| = 0 <=> flip pair) is R281's theorem; it is ALSO
+verified here empirically at n = 4, 8, 16 by full enumeration of EVERY
+ordered pair at every t -- every attaining pair must turn out to be a flip
+pair, or the reduction is not trusted at n = 32.
+
+================================================================================
+PRE-REGISTRATION -- the two readings, fixed by the commission and frozen here
+================================================================================
+
+DISCLOSURE FIRST (the R269/R281 discipline: log the exposure): a
+feasibility prototype computed the attainment COUNTS for all three n
+before this header froze.  The two readings below are the commission's
+own, written in verbatim intent; nothing in them was tuned.  The
+STRUCTURAL analyses of section 4 (the dilation tower, the primitive
+inventory, the Barker identification) were formed after seeing counts and
+are labelled POST-HOC where they appear.
+
+  (i)  the attainment set is exactly {t <= 3} union {t = n/2 - 1} at
+       every n -- i.e. {1,2,3} at n=8, {1,2,3,7} at n=16, {1,2,3,15} at
+       n=32 -- with a structural reason visible in the attaining
+       configurations  ==>  the characterization upgrades to a THEOREM
+       CANDIDATE with the mechanism named.
+  (ii) the set at n=32 differs from the prediction (a new attaining t
+       appears, or a predicted one vanishes)  ==>  the atlas's hold-set
+       parametrization was a SMALL-n ACCIDENT, equally banked.
+
+(The atlas never measured t = 1; {t <= 3} includes it, so t = 1 is part
+of prediction (i) and is measured here for the first time.)
+
+COVERAGE AND METHOD.  n = 4, 8, 16: EVERY ordered pair at EVERY t
+(1 <= t <= n/2), exact norms (2-prime CRT residue screen with the CRT
+range covering the norm bound, then fraction-free Bareiss asserted on
+every candidate).  n = 32: the flip-class reduction (theorem + verified
+at n <= 16), with the u-space {0,+-1}^16 enumerated EXHAUSTIVELY (3^16 =
+43,046,721 vectors) for every t = 1..16 under the exact integer
+autocorrelation test; every attaining u is then Bareiss-asserted
+(|Norm(u)| = t^{phi/2}) and its pair norm asserted (= (4t)^{phi/2}).
+n = 64 IS NOT ENUMERABLE this way (3^32) and is NOT claimed; the one
+n = 64 statement made is the dilation consequence, labelled as such.
+
+DETERMINISM.  Exact integer arithmetic in every decision; no randomness,
+no wall-clock, no date in the output; progress to stderr; two runs are
+byte-identical.
+
+==============================================================================
+0. GATE -- R281's bound-and-attainment record and the atlas's hold/break lists, verified
+==============================================================================
+  atlas hold list located verbatim: True
+  atlas break list located verbatim: True
+  (these are the cells this run must reproduce cell-by-cell below; (64,2) is out of
+   enumeration range and is checked only against the dilation consequence, stated in 4.)
+
+==============================================================================
+1. FULL PAIR ENUMERATION at n = 4, 8, 16 -- every ordered pair, every t, exact
+==============================================================================
+  Every ordered disjoint pair (A,B) is enumerated; attaining means |Norm(w)| =
+  (4t)^{phi/2} EXACTLY (2-prime CRT screen covering the norm bound, then Bareiss
+  asserted on every candidate).  Each attaining pair is then REQUIRED to be a flip
+  pair (equality case 1) with perfect-autocorrelation u (equality case 2) -- an
+  assert, not a report: one non-flip attaining pair kills the reduction.
+
+       cell  ordered pairs  attaining  all flip?  ATTAINS
+  ( 4, 1)             12          4        yes      YES
+  ( 4, 2)              6          4        yes      YES
+  ( 8, 1)             56          8        yes      YES
+  ( 8, 2)            420          8        yes      YES
+  ( 8, 3)            560         16        yes      YES
+  ( 8, 4)             70          0        yes       no
+  (16, 1)            240         16        yes      YES
+  (16, 2)         10,920         16        yes      YES
+  (16, 3)        160,160         32        yes      YES
+  (16, 4)        900,900          0        yes       no
+  (16, 5)      2,018,016          0        yes       no
+  (16, 6)      1,681,680          0        yes       no
+  (16, 7)        411,840         64        yes      YES
+  (16, 8)         12,870          0        yes       no
+
+  EQUALITY CASE 1 VERIFIED EXHAUSTIVELY: every attaining pair at n = 4, 8, 16, at
+  every t, is a flip pair B = A + n/2 (asserted pair by pair; zero exceptions).
+  The flip-class reduction is therefore MEASURED at n <= 16, not only derived,
+  before it is used at n = 32.
+
+==============================================================================
+2. THE FLIP-CLASS u-SPACE, EXHAUSTIVE at n = 8, 16, 32 -- every t
+==============================================================================
+  u in {0,+-1}^{n/2}, t nonzeros; attaining <=> perfect negacyclic autocorrelation
+  (exact integers).  n=32 sweeps all 3^16 = 43,046,721 vectors across t = 1..16.
+  Cross-instrument identity: at n = 8, 16 the attaining u set must equal section 1's
+  (bijection flip pair <-> u), element by element.
+  n=8: u-enumeration == full-pair attaining set at every t  [IDENTICAL]
+  n=16: u-enumeration == full-pair attaining set at every t  [IDENTICAL]
+
+     n attaining t (with counts)                    non-attaining t         
+     8 {1: 8, 2: 8, 3: 16}                          [4]                     
+    16 {1: 16, 2: 16, 3: 32, 7: 64}                 [4, 5, 6, 8]            
+    32 {1: 32, 2: 32, 3: 64, 7: 128}                [4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+
+  ATLAS CROSS-CHECK: every atlas hold cell (n <= 32) attains here and every atlas
+  break cell does not: CONFIRMED
+
+==============================================================================
+3. THE ATTAINMENT SET vs THE PRE-REGISTERED READINGS
+==============================================================================
+     n     predicted by (i)             measured   match
+     8            [1, 2, 3]            [1, 2, 3]   MATCH
+    16         [1, 2, 3, 7]         [1, 2, 3, 7]   MATCH
+    32        [1, 2, 3, 15]         [1, 2, 3, 7]   DIFFERS
+
+  VERDICT: (ii) -- THE ATLAS'S HOLD-SET PARAMETRIZATION WAS A SMALL-n ACCIDENT.
+  At n = 32 the measured set is [1, 2, 3, 7]: t = 15 = n/2 - 1 does NOT attain
+  (exhaustive over all C(16,15)*2^15 = 524,288 one-hole sign patterns), while t = 7
+  DOES -- the atlas's 't = n/2 - 1' was the n = 16 shadow of an ABSOLUTE t = 7.
+  The corrected description (measured, n <= 32): the attaining t-set is
+      {1, 2}                 at n = 4   (phi = 2; t <= 2)
+      {1, 2, 3}              at n = 8
+      {1, 2, 3, 7}           at n = 16 and n = 32
+  -- an ABSOLUTE set, not an n-scaling one.  Section 4 exhibits the mechanism.
+
+==============================================================================
+4. THE ATTAINING CONFIGURATIONS -- structure (POST-HOC, descriptive; the reasoner
+==============================================================================
+   adjudicates what banks)
+
+  Notation: u printed over Z^{phi} as +/-/. ; the symmetry group G = <negacyclic
+  shift, global sign, Galois decimation x -> x^a, a odd> provably preserves
+  attainment (each generator multiplies u by a unit or permutes the odd spectrum).
+
+  n = 8 (phi = 4):
+    t= 1:    8 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -...
+    t= 2:    8 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -.-.
+    t= 3:   16 attaining u (= 2 * 2phi), 1 G-orbit(s); rep(s): --.-
+
+  n = 16 (phi = 8):
+    t= 1:   16 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -.......
+    t= 2:   16 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -...-...
+    t= 3:   32 attaining u (= 2 * 2phi), 1 G-orbit(s); rep(s): -.-...-.
+    t= 7:   64 attaining u (= 4 * 2phi), 1 G-orbit(s); rep(s): ---.-+--
+
+  n = 32 (phi = 16):
+    t= 1:   32 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -...............
+    t= 2:   32 attaining u (= 1 * 2phi), 1 G-orbit(s); rep(s): -.......-.......
+    t= 3:   64 attaining u (= 2 * 2phi), 1 G-orbit(s); rep(s): -...-.......-...
+    t= 7:  128 attaining u (= 4 * 2phi), 1 G-orbit(s); rep(s): -.-.-...-.+.-.-.
+
+  STRUCTURE TESTS (each an exact assert over the full attaining sets):
+  T1  t = 2: attaining <=> support spacing EXACTLY phi/2, signs free (PASS at all n).
+      Mechanism: the negacyclic autocorrelation at lag phi/2 vanishes IDENTICALLY
+      (the wrap sign cancels the direct term), and every other lag has a single
+      uncancelled product.
+  T2  DILATION TOWER AT phi = 16: every attaining u with t >= 2 at n = 32 has
+      single-parity support and its 2-dilation-down is attaining at phi = 8: PASS.
+      So NO PRIMITIVE (mixed-parity) attaining configuration exists at phi = 16 at
+      ANY t >= 2 -- exhaustively.  Attainment at n = 32 is dilations, all the way down.
+  T3  THE PRIMITIVE INVENTORY (mixed-parity attaining u, found only at phi <= 8):
+      phi =  4: primitives at t = [3]
+      phi =  8: primitives at t = [7]
+      phi = 16: primitives at t = NONE
+      the phi = 4, t = 3 primitive: the 16 attaining u are EXACTLY the negacyclic-
+      shift images of (a, b, -a, 0) -- one hole, the phi/2 pair anti-aligned in the
+      ring frame, middle sign free: CONFIRMED (set equality)
+  T4  THE phi = 8, t = 7 PRIMITIVE IS BARKER-7: the Barker sequence +++--+- (with
+      the hole appended) is attaining: True; the 64 attaining u form 1 G-orbit(s)
+      -- ALL of them are symmetry images of Barker-7.
+
+  THE MECHANISM, IN ONE PARAGRAPH (post-hoc, descriptive).  Attainment = flip pair
+  whose fold u solves u(x) u(x^-1) = t in Z[x]/(x^phi + 1) over {0,+-1} -- a perfect
+  negacyclic autocorrelation sequence.  The complete solution set at n <= 32 is the
+  2-adic dilation closure of FOUR bounded primitives: the singleton (t = 1), the
+  full-support doublet at phi = 2 (t = 2), the one-hole anti-aligned triple at
+  phi = 4 (t = 3), and BARKER-7-WITH-A-HOLE at phi = 8 (t = 7).  No new primitive
+  exists at phi = 16 (exhaustive), so the t-set FREEZES at {1, 2, 3, 7} from n = 16
+  to n = 32; t = n/2 - 1 was never a law -- it was t = 7 read at the one n where
+  7 = n/2 - 1.  CONSEQUENCE FOR n = 64 (dilation direction only, NOT a full claim):
+  {1, 2, 3, 7} all attain at every larger n = 2^k (dilate the primitives), which is
+  consistent with the atlas's (64,2) hold cell; whether new primitives appear at
+  phi >= 32 is NOT decided here (3^32 is out of range) and is left unclaimed.
+
+==============================================================================
+5. VERDICT -- strictly per the pre-registration
+==============================================================================
+  READING (ii) FIRES: the attainment set at n = 32 is {1, 2, 3, 7}, not the
+  predicted {1, 2, 3, 15}: t = 15 (= n/2 - 1) does NOT attain and t = 7 DOES.
+  The atlas's hold-set parametrization {t <= 3} union {t = n/2 - 1} was a SMALL-n
+  ACCIDENT -- the n = 16 coincidence 7 = n/2 - 1.  Equally banked, as registered.
+  What replaces it is measured and mechanism-backed at n <= 32: an ABSOLUTE
+  attaining set {1, 2, 3, 7} (for n >= 16), generated by dilation from four bounded
+  primitives ending at Barker-7.  Whether that upgrades to a theorem for all n is
+  the reasoner's call, not this file's -- the phi >= 32 primitive question is open.
+
+  FENCES: q = 1 ONLY and x_1 != 0 ONLY (R281's scope, kept verbatim); prize-lane
+  arithmetic -- a measurement, not a route; nothing feeds BIT-GAIN; no claim rows;
+  corpus/ and notes/ untouched; the n = 64 statement above is the dilation
+  consequence only and is labelled as such.
