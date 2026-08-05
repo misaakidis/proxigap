@@ -52291,3 +52291,108 @@ first time** while clause 2 fails not because the law points the other way — a
 but because there is no law at all behind a fourfold `q_death` spread of ±1 across a population range of
 four and a half orders of magnitude; **BIT-GAIN 0.0000 stands, on the condition as written, with its
 reason replaced.**
+
+---
+
+## R276 (the holography composition) — **the assembly is refused at its head and banks at its body: THE NAME IS REFUSED AND THE THREE-LEGGED FACT BANKS WITHOUT IT.** Leg (i) is the brief's error and it is a sign error: R139's exact row **DECLINES** the identification the brief offers it for — *"the hyperbolicity observation is NOT the geometric root of the holographic layer"* — and what survives is a **vacuity**, since *"IN A TREE 'AREA LAW' AND 'VOLUME LAW' ARE THE SAME STATEMENT"* and *"A HOLOGRAPHIC BOUND READ OFF A TREE CARRIES NO INFORMATION … satisfied by the geometry before any physics is inserted"*, with R116 siting a second kill exactly where a dictionary would live (*"FAILS PRECISELY WHERE THE DICTIONARY LIVES"*). So leg (i) is not a skeleton — **it is the negative half, twice**. Leg (ii) stands as briefed and is independent of it: R263 measures the RT cut **volume-sized at n/2 edges** with the bound never tight (3.9× slack), TTN-without-disentanglers as the mechanism, C(k) flatness at R231's values. Leg (iii) is real and is **not holography**: R272's own headline word is *faithfulness rather than discovery* — `v₂` was put into D2's spectrum and came back — and SVN.FINITE.THM is a **uniqueness** theorem, which is the opposite of a dictionary, since a dictionary needs two sides. Under R211's fence the minted name fails all four of its duties, the fourth decisively: **the noun is what legs (i) and (ii) jointly deny**. And the upgrade condition is not a new register — it is R273c's **conjunct (1) alone**, a strict sub-obligation, so discharging it would upgrade capacity to sight *and still leave the two-metric frame dead*. (2026-08-05)
+
+*Composition only, no builder. Verification in `experiments/r276_holography_composition.py`, transcript in
+`experiments/r276_holography_composition_out.txt` (exit 0, zero inconsistent rows). **Fences verbatim: R211's
+naming fence applied and the name REFUSED; R116's propagator kill untouched; R139's decline is the banked
+grade and may not be re-cited as a presence; capacity is not sight; the counting law at full strength —
+nothing here is prize-adjacent; BIT-GAIN 0.0000.***
+
+### R276.0 The adjudication
+
+```text
+   ITEM a  LEG (i) IS THE BRIEF'S ERROR AND IT IS A SIGN ERROR, CAUGHT BY DOING EXACTLY WHAT THE
+   [CORR]   BRIEF ASKED -- QUOTING R139's EXACT ROW.  The brief offers leg (i) as "the geometric
+   [MAND]   skeleton is present ... holography-is-hyperbolicity at its banked grade".  THE BANKED
+            GRADE IS A DECLINE: "DECLINED: the hyperbolicity observation is NOT the geometric root
+            of the holographic layer", on the measured misalignment 1/2 against 2^-8 -- "HALF
+            AGAINST A 256TH".  AND WHAT SURVIVES IS NOT A SKELETON BUT A VACUITY, in R139's own
+            words: "IN A TREE 'AREA LAW' AND 'VOLUME LAW' ARE THE SAME STATEMENT, AND A
+            HOLOGRAPHIC BOUND READ OFF A TREE CARRIES NO INFORMATION -- it is satisfied by the
+            geometry before any physics is inserted", with "THE TOWER'S OWN AREA/VOLUME RATIO IS
+            Theta(1)".  A statement satisfied before physics enters cannot be a skeleton FOR a
+            physics.  SECOND KILL, SAME LEG, OTHER SIDE: R116 banks that the propagator identity
+            "HOLDS PRECISELY WHERE THE HOLOGRAPHIC DICTIONARY DOES NOT NEED IT (the bulk interior)
+            AND FAILS PRECISELY WHERE THE DICTIONARY LIVES (the boundary)".  LEG (i) CARRIES THE
+            NEGATIVE HALF, TWICE, AND CANNOT CARRY THE POSITIVE
+   ITEM b  LEG (ii) STANDS AS BRIEFED, AND ITS INDEPENDENCE FROM LEG (i) IS THE THING WORTH
+   [MEAS]   HAVING.  R263 measured, not asserted: the two antipodal halves interleave maximally so
+            the minimal left/right cut is VOLUME-SIZED (n/2 edges); C(0) = 2.0462 bits against a
+            cut capacity >= 8 bits, so the RT-style bound holds with 3.9x SLACK and IS NEVER
+            TIGHT; the fold is co-isometric with NO DISENTANGLERS, which is the mechanism for the
+            banked C(k) flatness at R231's exact values.  AND THE TWO LEGS ARE NOT ONE REASON
+            TWICE: R139 says an area law on this geometry would be CONTENT-FREE EVEN IF IT HELD,
+            a geometric fact; R263 says the RT construction DEGENERATES WHEN ACTUALLY RUN, a
+            measurement.  A geometric reason and a measured one, agreeing
+   ITEM c  LEG (iii) IS REAL AND IT IS NOT HOLOGRAPHY, AND THE TEST IS STATED BEFORE IT IS
+   [MAND]   APPLIED: A HOLOGRAPHY REQUIRES BOUNDARY DATA TO DETERMINE BULK DATA THAT WAS NOT PUT
+   [PREC]   IN.  R272's own headline is "FAITHFULNESS RATHER THAN DISCOVERY": v_2 was PUT INTO
+            D2's spectrum and the Connes distance returned v_2, with the D1 control proving the
+            transport is not automatic.  NON-AUTOMATIC TRANSPORT OF AN INPUT IS A REAL FACT AND
+            IT IS NOT DETERMINATION OF UNPUT DATA.  AND SVN.FINITE.THM IS THE WRONG TYPE FOR THE
+            JOB, WHICH IS THE SHARPER HALF: it is a UNIQUENESS theorem -- one irreducible
+            representation of the Weyl relations -- so the algebra has no room for a second,
+            independent sector to be reconstructed FROM.  UNIQUENESS IS THE OPPOSITE OF A
+            DICTIONARY, BECAUSE A DICTIONARY NEEDS TWO SIDES.  Capacity, not sight
+   ITEM d  THE NAME IS REFUSED UNDER R211's FENCE, ON ALL FOUR DUTIES, AND THE FOURTH IS
+   [NAME]   DECISIVE.  R211's test is whether a minted name ORGANISES something its cites do not
+   [MAND]   already say.  "OPERATOR-ALGEBRA HOLOGRAPHY" adds no bulk/boundary split the cites
+            lack; predicts nothing beyond R272 + SVN.FINITE.THM; organises neither negative; and
+            DOES NOT SURVIVE ITS OWN NOUN -- legs (i) and (ii) jointly deny that there is a
+            holography here at all, so the name asserts in its head exactly what the composition
+            refutes in its body.  THE BRIEF PRE-AUTHORISED THIS OUTCOME and it is taken: BANK THE
+            THREE-LEGGED FACT WITHOUT THE NAME
+   ITEM e  SO WHAT BANKS IS THE BODY, AND IT IS WORTH BANKING BECAUSE THE THREE LEGS HAVE NEVER
+   [SUM]    STOOD IN ONE ROW.  (1) THERE IS NO ENTANGLEMENT HOLOGRAPHY IN THE CRYSTAL, FOR TWO
+            INDEPENDENT REASONS -- geometric vacuity (R139) and measured degeneracy (R263) -- and
+            the dictionary's own site is killed separately (R116).  (2) THE OPERATOR ROUTE
+            TRANSPORTS FAITHFULLY AND NON-AUTOMATICALLY (R272), with its uniqueness end
+            machine-checked (SVN.FINITE.THM).  (3) THE GAP BETWEEN (2) AND ANY HOLOGRAPHY IS
+            EXACTLY ONE MISSING OBJECT: a substrate-FORCED selection of the metric datum.  Nothing
+            is upgraded, nothing is minted, and the row's value is that a future holography
+            proposal now has one address to satisfy instead of three to argue with
+   ITEM f  AND THE UPGRADE CONDITION IS NOT A NEW REGISTER -- IT IS A STRICT SUB-OBLIGATION OF
+   [REG]    ONE ALREADY ON IT, WHICH IS THE ROUND'S ONE STRUCTURAL FINDING.  R273c registered a
+            TWO-CONJUNCT obligation: "a selection mechanism saying which phenomena read which
+            metric datum, plus a reason that mechanism could be position-dependent".  THE
+            HOLOGRAPHY UPGRADE NEEDS CONJUNCT (1) ONLY; position-dependence was demanded by the
+            BULLET duty and has no role here.  SO: SAME ABSENCE, PROPERLY NARROWER, ONE EXISTING
+            ENTRY GAINING A SECOND CALL SITE RATHER THAN THE REGISTER GROWING.  AND THE ASYMMETRY
+            IS THE USEFUL PART: SUPPLYING CONJUNCT (1) WOULD UPGRADE THE OPERATOR ROUTE FROM
+            CAPACITY TO SIGHT AND STILL LEAVE THE TWO-METRIC FRAME DEAD, because conjunct (2)
+            would be untouched.  A future round may not read a holography upgrade as reviving the
+            frame R273 killed
+   FENCE   VERBATIM.  THE NAME IS REFUSED AND MAY NOT BE MINTED LATER BY A ROUND THAT CITES THIS
+   [MAND]  ROW -- R211's naming fence is the reason and it travels.  R139's ROW IS A DECLINE AND
+           MAY NEVER BE RE-CITED AS A PRESENCE; its surviving content is that an area law read off
+           the tower CARRIES NO INFORMATION, which is a vacuity and not a support.  R116's
+           PROPAGATOR KILL IS UNTOUCHED and its scope is the whole boundary.  CAPACITY IS NOT
+           SIGHT: R272 measured faithfulness of a TRANSPORTED INPUT and no round may quote it as
+           reconstruction; "you get the metric you build" governs.  SVN.FINITE.THM IS A UNIQUENESS
+           THEOREM and may not be cited as a bulk-boundary correspondence.  THE UPGRADE CONDITION
+           IS R273c's CONJUNCT (1) AND NOTHING MORE -- discharging it does NOT revive the
+           two-metric frame, and R273's kill of that frame stands.  R51/R162's fences on the dark
+           phenomena are untouched.  THE COUNTING LAW AT FULL STRENGTH: two negatives, a transport
+           fact and a refused name supply no constraint, bound or computation on harith, and
+           nothing here is prize-adjacent.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Asked to compose three legs into a holography, the composition
+survives only by losing its head: the *"not entanglement holography"* half is doubly and independently
+banked — **R139's geometric vacuity, where the area law and the volume law are the same statement so any
+holographic bound is content-free before physics enters, and R263's measurement, where the minimal cut
+comes out volume-sized and the bound carries 3.9× slack** — while the *"is operator-algebra holography"*
+half fails the only test that distinguishes a correspondence from a re-reading, since R272 measured a
+**transported input coming back** and SVN.FINITE.THM is a uniqueness theorem, which is the opposite of a
+dictionary. The brief's own leg (i) is where the error sat, and it was a sign error caught by doing
+exactly what the brief instructed — quoting R139's exact row, which **declines** the identification it was
+offered for. What is left is worth one row without a name: no entanglement holography for two independent
+reasons, faithful non-automatic transport on the operator side, and **exactly one missing object between
+them** — a substrate-forced selection of the metric datum, which is R273c's first conjunct alone, so
+whoever supplies it upgrades capacity to sight and leaves the two-metric frame exactly as dead as R273
+left it.

@@ -1,0 +1,121 @@
+
+==============================================================================
+A  LEG (i) -- 'the geometric skeleton is present' against the EXACT rows
+==============================================================================
+  THE BRIEF: '(i) the geometric skeleton is present ... holography-is-
+  hyperbolicity at its banked grade -- quote R139's exact row'.
+  QUOTED.  R139's banked grade is a DECLINE, not a presence:
+  R139 row is present and THM                              got=THM            want=THM            CONSISTENT=True
+  R139: 'the hyperbolicity observation is NOT the geometric root' got=True           want=True           CONSISTENT=True
+  R139: area law and volume law are the SAME statement on a tree got=True           want=True           CONSISTENT=True
+  R139: a holographic bound off a tree CARRIES NO INFORMATION got=True           want=True           CONSISTENT=True
+  R139: satisfied by the geometry BEFORE any physics is inserted got=True           want=True           CONSISTENT=True
+  R139: the tower's own area/volume ratio is Theta(1)      got=True           want=True           CONSISTENT=True
+  R139: the misalignment ratio, 1/2 against 2^-8           got=True           want=True           CONSISTENT=True
+
+  AND THE SECOND KILL IS R116's, ON THE OTHER SIDE OF THE SAME LEG:
+  R116 row is present and THM                              got=THM            want=THM            CONSISTENT=True
+  R116: the identity holds where the dictionary does NOT need it got=True           want=True           CONSISTENT=True
+  R116: and FAILS precisely where the dictionary LIVES     got=True           want=True           CONSISTENT=True
+
+  VERDICT ON LEG (i): THE BRIEF HAS THE SIGN BACKWARDS.  What is banked
+  is not a skeleton that supports a holography; it is (1) a DECLINE of
+  the hyperbolicity-is-holography identification, (2) a VACUITY -- on a
+  tree the area law is the volume law, so any holographic bound is
+  content-free BEFORE physics enters -- and (3) a kill sited exactly on
+  the boundary, which is where a dictionary would have to live.  Leg (i)
+  cannot carry a positive claim.  IT CARRIES THE NEGATIVE HALF, TWICE.
+
+==============================================================================
+B  LEG (ii) -- the entanglement route fails, measurably.  STANDS.
+==============================================================================
+  R263 row is present and DERIV                            got=DERIV          want=DERIV          CONSISTENT=True
+  the minimal left/right cut is VOLUME-sized (n/2 edges)   got=True           want=True           CONSISTENT=True
+  the RT bound is never tight -- 3.9x slack at (16,6)      got=True           want=True           CONSISTENT=True
+  the fold is a co-isometric coarse-graining, no disentanglers got=True           want=True           CONSISTENT=True
+  C(k) flatness reproduced at R231's exact values          got=True           want=True           CONSISTENT=True
+  R263 cites R139's degeneracy as the reason               got=True           want=True           CONSISTENT=True
+
+  VERDICT ON LEG (ii): GRANTED AS BRIEFED.  There is not enough
+  entanglement STRUCTURE to source a metric -- and note the two legs
+  agree on the same negative from independent directions: R139 says an
+  area law on this geometry would be content-free even if it held;
+  R263 measures that the RT construction degenerates when actually run.
+  A GEOMETRIC REASON AND A MEASURED ONE, NOT ONE REASON TWICE.
+
+==============================================================================
+C  LEG (iii) -- does the operator route supply HOLOGRAPHY, or TRANSPORT?
+==============================================================================
+  R272 row is present and MEASURED                         got=MEASURED       want=MEASURED       CONSISTENT=True
+  R272's own headline word is FAITHFULNESS, not discovery  got=True           want=True           CONSISTENT=True
+  SVN.FINITE.THM is present and THM                        got=THM            want=THM            CONSISTENT=True
+  SVN.FINITE.THM is a uniqueness theorem for the Weyl relations got=True           want=True           CONSISTENT=True
+  R272's 'you get the metric you build' is in ROUTES (R273 quotes it) got=True           want=True           CONSISTENT=True
+
+  THE TEST A HOLOGRAPHY MUST PASS, STATED BEFORE APPLYING IT: boundary
+  data must DETERMINE bulk data THAT WAS NOT PUT IN.  That is what makes
+  a correspondence a correspondence rather than a re-reading.
+
+  WHAT R272 ACTUALLY MEASURED: v_2 was PUT INTO D2's spectrum and the
+  Connes distance gave v_2 back -- faithful transport of an INPUT, with
+  the D1 control proving the transport is not automatic.  Non-automatic
+  transport is a real and useful fact.  IT IS NOT DETERMINATION OF
+  UNPUT DATA, so it does not meet the test.
+
+  AND SVN.FINITE.THM IS THE WRONG TYPE FOR THE JOB: it is a UNIQUENESS
+  statement about representations of the Weyl relations -- there is one
+  irreducible representation -- which says the algebra has no room for a
+  second, independent 'bulk' sector to be reconstructed FROM.  Uniqueness
+  is the opposite of a dictionary: a dictionary needs two sides.
+
+  VERDICT ON LEG (iii): THE LEG IS REAL AND IT IS NOT HOLOGRAPHY.  It
+  supplies TRANSPORT (faithful, non-automatic, machine-checked at its
+  uniqueness end).  CAPACITY, NOT SIGHT -- which is the correction the
+  coordinator already made to the user, and it applies to the leg too.
+
+==============================================================================
+D  THE NAME, under R211's naming fence
+==============================================================================
+  R211's naming fence is banked (places reading is a NAMING) got=True           want=True           CONSISTENT=True
+
+  THE TEST R211 IMPOSES: a minted name must ORGANISE something the cites
+  do not already say.  Applied to 'OPERATOR-ALGEBRA HOLOGRAPHY':
+    does it add a bulk/boundary split the cites lack?      got=False          want=False          CONSISTENT=True
+    does it predict anything not in R272 + SVN.FINITE.THM? got=False          want=False          CONSISTENT=True
+    does it survive its own noun -- is there a holography? got=False          want=False          CONSISTENT=True
+    does it organise the two negatives (R139, R263)?       got=False          want=False          CONSISTENT=True
+
+  VERDICT: THE NAME IS REFUSED.  Every one of its four duties fails, and
+  the fourth is decisive -- the noun is exactly what legs (i) and (ii)
+  jointly deny, so the name asserts in its head what the composition
+  refutes in its body.  BANK THE THREE-LEGGED FACT WITHOUT THE NAME, as
+  the brief itself pre-authorised.
+
+==============================================================================
+E  THE UPGRADE CONDITION -- same absence as R273c, or different?
+==============================================================================
+  R273c row is present and DERIV                           got=DERIV          want=DERIV          CONSISTENT=True
+  R273c registers a selection mechanism as the failed obligation got=True           want=True           CONSISTENT=True
+  R273c's obligation has a SECOND conjunct (position-dependence) got=True           want=True           CONSISTENT=True
+
+  R273c REGISTERED A TWO-CONJUNCT OBLIGATION:
+    (1) a selection mechanism saying which phenomena read which metric
+        datum;  AND
+    (2) a reason that mechanism could be POSITION-DEPENDENT.
+
+  THE HOLOGRAPHY UPGRADE (capacity -> sight) NEEDS CONJUNCT (1) ONLY:
+  a substrate-FORCED selection of the metric datum.  It has no use for
+  position-dependence, which R273c needed solely for the Bullet duty.
+
+  SO THE TYPING IS: THE SAME ABSENCE, PROPERLY NARROWER -- a strict
+  sub-obligation of one already on the register, NOT a new registration.
+    is the holography condition a SUBSET of R273c's?       got=True           want=True           CONSISTENT=True
+    would discharging it revive the two-metric frame?      got=False          want=False          CONSISTENT=True
+  AND THAT ASYMMETRY IS THE USEFUL PART: someone who supplies conjunct
+  (1) upgrades the operator route from capacity to sight AND STILL LEAVES
+  THE TWO-METRIC FRAME DEAD, because conjunct (2) is untouched.  The
+  register does not grow; one existing entry gains a second call site.
+
+  COUNTING LAW AT FULL STRENGTH: a refused name, two negatives and a
+  transport fact supply no constraint, bound or computation on harith;
+  nothing here is prize-adjacent.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
