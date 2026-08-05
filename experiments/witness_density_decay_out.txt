@@ -1,0 +1,724 @@
+THE WITNESS-DENSITY DECAY CURVE -- the open register from the norm-ledger
+arc (R246-R252), measured.
+
+WHY THIS EXISTS.  R252 graded an absence.  At (32,4,q=4) a 610,000-orbit
+sample found 0 witnesses, and the round refused to call that "plausibly dead
+by density": the continued-decay estimate predicted 0.055 expected witnesses
+in the sample actually drawn, so zero is the modal outcome under BOTH
+hypotheses and the observation separates them not at all.  That grading was a
+ONE-OFF expectation computed for one cell.  This script replaces it with a
+MEASURED CURVE, so that a future empty window can be graded informative or
+uninformative by lookup instead of by a bespoke calculation.
+
+  PRIZE-LANE ARITHMETIC.  This is a MEASUREMENT, not a route.  Nothing here
+  feeds BIT-GAIN; no claim row is asserted; the reasoner adjudicates.  The
+  script writes no corpus and no notes.
+
+================================================================================
+PRE-REGISTRATION -- written before any number in this file was computed
+================================================================================
+
+--- 1. THE TWO DENSITIES, DEFINED --------------------------------------------
+
+The ledger (R247): for a cell (n, t, q) the collision count N(p) is governed
+by a FIXED, p-independent finite list of nonzero integers -- one per sporadic
+orbit -- namely the absolute ideal norms N(I_q(delta)) = [Z[zeta_n] : I],
+I = (s_1, ..., s_q) the syndrome ideal of the orbit's witness delta = A - B.
+At q = 1 the ideal is principal and N(I) = |Norm(delta)|.  For admissible p
+(p = 1 mod n, fully split),
+
+      N(p) > 0   <=>   some prime above p kills some sporadic orbit
+                 <=>   p divides N(I) for some sporadic orbit
+                 <=>   p is an ADMISSIBLE LEDGER PRIME.                  (E)
+
+(R247 (R1)-(R3) at q=1; R249 measured the q=2 support equivalence in both
+directions.  (E) is re-measured at the gate below, prime by prime, against a
+direct census -- it is used, not assumed.)
+
+  D_prime(p ; cell) := 1 if the admissible prime p is a WITNESS PRIME, else 0.
+    Binned into DYADIC WINDOWS [2^k, 2^{k+1}):
+      d_k := (# witness primes in the window) / (# admissible primes in it),
+    both counts EXACT (ledger factorization; arithmetic-progression sieve).
+    This is the curve the register asks for: how witness density decays in p
+    toward P_max.
+
+  D_orbit(cell) := (# sporadic orbits whose N(I) has an admissible prime
+    factor) / (# sporadic orbits).  This is R252's density -- the one whose
+    per-row decay produced the 0.055 figure.  It is reproduced exactly at the
+    gate and then extended across (n, t, q).
+
+Both are needed: a future absence can be an empty PRIME SCAN (nothing found
+while sweeping p) or an empty ORBIT DRAW (nothing found while sampling
+witnesses).  The pre-registered grading rule below applies to both.
+
+--- 2. THE NULL MODEL (a HEURISTIC, and labelled as one throughout) ----------
+
+Let V = the set of DISTINCT values in the cell's ledger.  Repeated values are
+EXACT EQUALITIES, not independent draws -- R247's "the collapse IS the
+repetition" -- so the null's independent units are the DISTINCT values, not
+the orbits.  Both counts are printed for every cell in section 1, so the
+size of that choice is visible: at (16,4) it is 283 against 28,175.
+
+  NULL (size-matched random integer + prime number theorem): each v in V
+  behaves, for divisibility by an admissible prime p, like a uniformly random
+  integer of the same size, independently across V:
+
+        P(p | v)  =  floor(v/p)/v        in  [1/p - 1/v,  1/p]
+        lambda(p) =  sum_{v in V} P(p|v) =  K(p)/p  -  eps(p),
+                     K(p) := #{v in V : v >= p},
+                     0 <= eps(p) <= S(p) := sum_{v in V, v >= p} 1/v
+        P_null(p is a witness prime) = 1 - prod (1 - P(p|v))
+                                     ~ 1 - exp(-lambda(p)).
+
+  The tables use lambda(p) = K(p)/p and print the largest bracket width S(p)
+  reached in each cell, so the truncation is visible rather than assumed away.
+
+  A SECOND MODEL, carried as a REFERENCE COLUMN and not as the null: the
+  SPLIT-PRIME CONJUGATE form.  For admissible p the d = phi(n) primes above p
+  are modelled as independent, each dividing the witness with probability
+  1/p, so P(p | N(I)) = 1 - (1-1/p)^d ~ d/p and lambda_C(p) = d * lambda_S(p)
+  to leading order.  Written lambda_C throughout; it is d times the null.
+
+  NOTE ADDED IN CORRECTION -- before any verdict in this file was recorded,
+  and logged because the program's method says so.  This header's first draft
+  REJECTED lambda_C outright, on a budget argument that was WRONG.  It read:
+  sum_p v_p(N) log p = log N is an identity, while the conjugate model gives
+  sum_{p <= M} (d/p) log p ~ d log M, an overshoot by d.  THE ERROR IS IN THE
+  RANGE OF THE SUM.  The factor d/p applies only to the SPLIT class
+  p = 1 mod n, which by Dirichlet is 1/phi(n) = 1/d of all primes, so the
+  budget is sum_{p <= M, p = 1 mod n} (d/p) log p ~ d * (1/d) * log M =
+  log M -- exactly consistent.  (A prime of residue degree f > 1 contributes
+  p^f to the norm and is suppressed as (phi/f)/p^f, which is why the split
+  class carries essentially the whole budget.)  BOTH MODELS ARE ADMISSIBLE
+  AND THEY DIFFER BY THE FIELD DEGREE d.  THE REGISTERED NULL IS NOT CHANGED
+  ON THAT ACCOUNT -- swapping a null after seeing data is the thing
+  pre-registration exists to prevent -- so lambda_S remains THE NULL, every
+  verdict below is taken against it, and lambda_C is printed beside it in
+  every table so that the excess can be DECOMPOSED (is it the field degree?)
+  rather than merely reported.  Section 3 measures exactly that.
+
+  PNT / Dirichlet input, all labelled heuristic where used: #admissible
+  primes <= x ~ li(x)/phi(n); Mertens in an arithmetic progression,
+  sum_{p <= x, p = 1 mod n} 1/p ~ (1/phi(n)) log log x + C_n.  These are used
+  ONLY where enumeration is impossible (the cliff integral at n=32).  EVERY
+  prime count in every table is an exact sieve count, never an estimate, and
+  the Mertens form is cross-validated against exact enumeration at n=16.
+
+--- 3. THE PRE-REGISTERED READINGS ------------------------------------------
+
+(i) CURVE SHAPE.  The null predicts d(p) = 1 - exp(-K(p)/p): saturated near 1
+    while K(p) >> p; a LINEAR REGIME with log-log slope -1 (up to the slow
+    drift of K(p)); and exactly 0 above max(V).  Judged over the linear
+    regime = windows with measured d_k < 0.5 and null mu_k > 0, by the fitted
+    log-log slope b of d_k against the window midpoint and by the global
+    ratio R = sum_k (measured witnesses) / sum_k (null mu_k):
+
+      S1  NULL CONFIRMED       b in [-1.25, -0.75] AND R in [0.5, 2.0]
+          => the lookup tables below are valid AS PRINTED.
+      S2  FASTER THAN NULL     b < -1.25  OR  R < 0.5
+          => the null OVERSTATES witnesses; absence is LESS surprising than
+             it says; every lookup grade must be moved ONE STEP toward
+             UNINFORMATIVE and the tables are an UPPER bound on
+             informativeness.
+      S3  SLOWER THAN NULL     b > -0.75  OR  R > 2.0
+          => the null UNDERSTATES witnesses; absence is MORE surprising; the
+             tables are a LOWER bound on informativeness.
+
+    (If both an S2 and an S3 trigger fire on the same cell -- slope one way,
+    ratio the other -- the cell is reported SPLIT and graded by the RATIO,
+    which is what the lookup tables are actually built from.  If the linear
+    regime is too short for a slope fit (< 3 windows) the cell is graded by
+    the RATIO ALONE and said to be so graded -- printed "ratio only".)
+
+    R IS ALSO REPORTED DIVIDED BY d = phi(n).  That is the decomposition the
+    correction note above sets up: if the whole excess over the null is the
+    field degree, R/d lands at 1.
+
+(i-b) HOW THE VERDICT FEEDS THE LOOKUP.  Registered here so it cannot be
+    chosen later: the operative number for grading a future EMPTY PRIME SCAN
+    is mu_cal := R_cell * mu_null, the null scaled by that cell's measured
+    excess.  Under S1 R is ~1 and mu_cal ~ mu_null; under S2 or S3 mu_cal is
+    the corrected figure and the raw mu_null column is the bound stated in
+    (i).  Table A prints mu_null, mu_cal and the count actually found.
+
+(ii) THE CLIFF.  P_max is a THEOREM (R247): above it the measured density is
+    exactly 0, by proof, in every cell.  So the measurable question is not
+    "is there a cliff" but HOW BIG it is against a ledger of the same SIZE:
+
+      CLIFF EXCESS  X := sum_{p > P_max, p admissible} P_null(p)
+                       =  the number of witness primes a size-matched random
+                          ledger would still have produced above the true
+                          cutoff.
+      X < 1        the cutoff sits where size alone puts it (dies of size).
+      1 <= X < 10  mild: the cutoff is slightly early.
+      X >= 10      the cutoff is EARLIER THAN SIZE EXPLAINS -- arithmetic
+                   beyond size.  Registered as an observation; NO gate is
+                   attached to it by design (the register was opened with
+                   that fence and it is kept).
+
+    The same quantity is registered for a DEAD cell (no admissible ledger
+    prime at all -- R251's third trichotomy case): there X runs over EVERY
+    admissible prime, and it is exactly "how surprising is this death under
+    the null", graded by the SAME thresholds as rule (iii) -- a death with
+    X < 1 is a death the null would have produced by itself.
+
+(iii) THE GRADING RULE -- the deliverable, thresholds fixed before data.
+    An observed EMPTY window (no witness found), with mu = the null-expected
+    witness count in that window UNDER THE ALIVE HYPOTHESIS, is graded:
+
+      mu >= 3.00           INFORMATIVE    P(empty | alive) <= e^-3 = 0.0498
+                                          -- absence is surprising at 0.05.
+      1.00 <= mu < 3.00    WEAK           0.0498 < P(empty | alive) <= 0.3679
+      mu <  1.00           UNINFORMATIVE  P(empty | alive) > 0.3679 -- zero
+                                          is the modal outcome under BOTH
+                                          hypotheses and the observation
+                                          separates them not at all.
+
+    These are the standard 0.05 line and the one-expected-event line, chosen
+    for being standard and not for what they will say about any particular
+    cell.  They apply IDENTICALLY to a window of primes SCANNED and to a
+    window of orbits DRAWN.  Table A (prime scans) and Table B (orbit draws)
+    below are the lookup.
+
+(iv) CONSISTENCY COLUMN.  Per window the null is a Poisson-binomial over the
+    window's admissible primes: mean mu = sum P_null, variance
+    sigma^2 = sum P_null(1-P_null).  Tag OK if |z| = |w - mu|/sigma <= 2,
+    else LOW (measured below null) or HIGH.  For mu < 5 the z is indicative
+    only and the Poisson tail is quoted in the verdict section instead.
+
+--- 4. EXACTNESS AND DETERMINISM --------------------------------------------
+
+The ledger is exact integer arithmetic end to end and reuses the banked
+machinery verbatim: WLedger (folded-witness enumeration, exact norms by
+2-prime CRT validated against a third prime and against fraction-free Bareiss
+negacyclic determinants) and lattice_index / shift_rows / factor_full
+(unimodular integer row echelon; deterministic Miller-Rabin + Pollard rho,
+every factor re-verified and re-multiplied) from
+experiments/ledger_n32_and_q2.py; Cell from experiments/norm_repetition_16.py
+as an independent q=1 cross-check.  Prime counts come from an exact
+arithmetic-progression sieve.  FLOATS APPEAR ONLY IN THE NULL MODEL'S
+PREDICTIONS AND IN PRINTED RATIOS -- never in the ledger.
+
+No randomness, no wall-clock, no date, no environment dependence appears in
+the output: two runs are byte-identical.  Progress goes to stderr only.
+
+--- 5. COVERAGE, AND WHAT IS NOT RUN ----------------------------------------
+
+FULL EXACT: (16,4), (16,6), (16,8) at q=1, plus (16,4) and (16,6) at
+q = 2,3,4,5 and (16,8) at q = 2,3 -- and (32,4) at q=1 IN FULL (24,089,152
+folded witnesses, 752,786 orbits, P_max = 473,384,129), which the register
+only asked for as an affordable slice.
+
+NOT RUN, with the cost stated rather than silently capped: (32,4) at q >= 2.
+R252 measured its joint-syndrome unit as the PAIR-orbit, 11,504,391 of them
+at ~0.6-1.3 ms each = 2-4 hours -- outside this run's ~10-minute budget.
+Those rows enter the tables as CITED figures from R252 (marked [R252]), never
+as recomputations.  (32,6) is not run either: 208,632,483,360 ordered pairs.
+
+==============================================================================
+0. GATE -- every banked number this register stands on, reproduced first
+==============================================================================
+  (16,4) q=1: orbits 28,175 [28,175]; distinct values 283 [283]; P_max 15,761 [15,761]  MATCH
+  (16,6) q=1: orbits 52,591 [52,591]; distinct values 684 [684]; P_max 104,593 [104,593]  MATCH
+  (16,8) q=1: orbits    408 [408]; distinct values  23 [23]; P_max    577 [577]  MATCH
+  ([...] = banked in norm_repetition_16 / R247)
+  (16,4) q=1 ledger vs norm_repetition_16.Cell (Bareiss determinant vs lattice index): IDENTICAL
+  (16,6) q=1 ledger vs norm_repetition_16.Cell (Bareiss determinant vs lattice index): IDENTICAL
+  (16,8) q=1 ledger vs norm_repetition_16.Cell (Bareiss determinant vs lattice index): IDENTICAL
+
+  THE EQUIVALENCE (E) -- N(p) > 0 <=> p is an admissible ledger prime -- MEASURED,
+  not assumed, at every admissible p below 5,000 for (16,4) and (16,8):
+    (16,4): 81 admissible primes tested, disagreements 0  (E) HOLDS AT EVERY TESTED PRIME
+    (16,8): 81 admissible primes tested, disagreements 0  (E) HOLDS AT EVERY TESTED PRIME
+    R246 census cell (16,4) p=  17: N=53,040 (banked 53,040) MATCH
+    R246 census cell (16,4) p=  97: N=8,912 (banked 8,912) MATCH
+    R246 census cell (16,4) p= 449: N=1,472 (banked 1,472) MATCH
+
+  R252's WITNESS-ORBIT DENSITIES AT (16,4), q = 1..4, reproduced exactly:
+      q   orbits  witnesses    density   banked (R252)        
+      1   28,175     23,592    0.83734         0.83734   MATCH
+      2   28,202        816    0.02893         0.02893   MATCH
+      3   28,202         60    0.00213         0.00213   MATCH
+      4   28,204          0    0.00000         0.00000   MATCH
+  [R252 .1 item b2: 0.83734, 0.02893, 0.00213, 0.00000 -- decay /29 then /14, then a CLIFF]
+
+  (32,4) q=1 FULL: folded witnesses 24,089,152 (banked 24,089,152); w-orbits 752,786
+    (banked 752,786); distinct ledger values 27,736; P_max 473,384,129
+    (banked 473,384,129)  MATCH   [R249 mission 1]
+    (E) at p=          97: census N= 7,574,752  in admissible ledger:  True  AGREE
+    (E) at p=     265,249: census N=         0  in admissible ledger: False  AGREE
+    (E) at p=   2,276,513: census N=       640  in admissible ledger:  True  AGREE
+    (E) at p= 473,384,129: census N=        64  in admissible ledger:  True  AGREE
+    (E) at p= 473,484,001: census N=         0  in admissible ledger: False  AGREE   [> P_max: must be 0]
+
+  GATE: PASSED
+
+==============================================================================
+1. THE CELLS -- what is measured, and in what unit
+==============================================================================
+          cell   D       unit    orbits    pair mass  distinct         max value  ledger l    adm        P_max
+    (16,4) q=1   2 pair-orbit    28,175      900,480       283            50,176       109    101       15,761
+    (16,4) q=2   4 pair-orbit    28,202      900,888        49         1,048,576        10      7          577
+    (16,4) q=3   4 pair-orbit    28,202      900,888        26         1,048,576         3      1           17
+    (16,4) q=4   8 pair-orbit    28,204      900,900        16        16,777,216         1      0         DEAD
+    (16,4) q=5   8 pair-orbit    28,204      900,900        16        16,777,216         1      0         DEAD
+    (16,6) q=1   2 pair-orbit    52,591    1,681,120       684           295,424       271    257      104,593
+    (16,6) q=2   4 pair-orbit    52,628    1,681,680        60         5,308,416        17     11        4,049
+    (16,6) q=3   4 pair-orbit    52,628    1,681,680        32         5,308,416         5      1           17
+    (16,6) q=4   8 pair-orbit    52,628    1,681,680        20         5,308,416         3      1           17
+    (16,6) q=5   8 pair-orbit    52,628    1,681,680        14         5,308,416         2      0         DEAD
+    (16,8) q=1   2 pair-orbit       408       12,800        23           557,056         9      6          577
+    (16,8) q=2   4 pair-orbit       413       12,864        12         4,194,304         2      1           17
+    (16,8) q=3   4 pair-orbit       413       12,864        10         4,194,304         1      0         DEAD
+    (32,4) q=1   2    w-orbit   752,786  736,270,080    27,736     2,517,630,976    13,465 13,365  473,384,129
+
+  'unit' names what one row of the ledger is.  At n=16 it is the
+  PAIR-ORBIT under <translation> x <swap> (order 2n), exactly
+  R252's unit -- which is why its densities reproduce to five
+  decimals at the gate.  At n=32 the affordable unit is the
+  FOLDED-WITNESS ORBIT (24,089,152 w-classes in 752,786 orbits,
+  carrying 736,281,000 ordered pairs as mass): the ledger VALUE is
+  identical, the row multiplicity is not, so n=32 orbit densities
+  are reported BOTH unweighted and pair-mass-weighted below.
+  DEAD = the ledger has no admissible prime at all (R251's third
+  trichotomy case: support only at non-admissible primes).
+
+==============================================================================
+2. THE WITNESS-PRIME DECAY CURVE -- exact per dyadic window, against the null
+==============================================================================
+  d_meas = (witness primes)/(admissible primes), both EXACT.
+  mu     = null-expected witness primes in the window (size-matched random integer).
+  muC    = the SECONDARY split-prime conjugate reference (~ d = phi(n) times mu).
+  eps    = the null's own truncation bracket sum_{v>=p} 1/v: lambda(p) lies in
+           [K(p)/p - eps, K(p)/p].  Its per-cell maximum is printed in each header.
+  z      = (w - mu)/sigma, sigma^2 = sum P_null(1-P_null); CONSISTENCY tag |z| <= 2 -- measured
+           against THE NULL, which is the registered one.
+
+  (16,4) q=1   [P_max = 15,761; K = 283 distinct ledger values, max 50,176;
+   the null's truncation bracket eps is at most 2.31e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   1.000000     1.000     1.000   +0.00       OK
+     [2^6 ,2^7 )         2       2   1.000000   0.926393     1.853     2.000   +0.40       OK
+     [2^7 ,2^8 )         2       2   1.000000   0.712767     1.426     2.000   +0.90       OK
+     [2^8 ,2^9 )         6       6   1.000000   0.517038     3.102     5.972   +2.39     HIGH
+     [2^9 ,2^10)         9       9   1.000000   0.284318     2.559     8.275   +4.79     HIGH
+     [2^10,2^11)        15      15   1.000000   0.145670     2.185    10.609   +9.41     HIGH
+     [2^11,2^12)        31      26   0.838710   0.065178     2.021    12.749  +17.49     HIGH
+     [2^12,2^13)        56      28   0.500000   0.024715     1.384    10.064  +22.94     HIGH
+     [2^13,2^14)       113      12   0.106195   0.006553     0.741     5.758  +13.14     HIGH  <- P_max
+     [2^14,2^15)       195       0   0.000000   0.000893     0.174     1.386   -0.42       OK  (>P_max: 0 by thm)
+     [2^15,2^16)       384       0   0.000000   0.000040     0.015     0.122   -0.12       OK  (>P_max: 0 by thm)
+
+  (16,4) q=2   [P_max = 577; K = 49 distinct ledger values, max 1,048,576;
+   the null's truncation bracket eps is at most 1.55e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.929141     0.929     1.000   +0.28       OK
+     [2^6 ,2^7 )         2       2   1.000000   0.321412     0.643     1.897   +2.06     HIGH
+     [2^7 ,2^8 )         2       1   0.500000   0.153016     0.306     1.449   +1.37       OK
+     [2^8 ,2^9 )         6       2   0.333333   0.086316     0.518     3.033   +2.16     HIGH
+     [2^9 ,2^10)         9       1   0.111111   0.039335     0.354     2.448   +1.11       OK  <- P_max
+     [2^10,2^11)        15       0   0.000000   0.017555     0.263     1.972   -0.52       OK  (>P_max: 0 by thm)
+     [2^11,2^12)        31       0   0.000000   0.007592     0.235     1.828   -0.49       OK  (>P_max: 0 by thm)
+
+  (16,4) q=3   [P_max = 17; K = 26 distinct ledger values, max 1,048,576;
+   the null's truncation bracket eps is at most 1.22e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.725860     0.726     1.000   +0.61       OK  <- P_max
+     [2^6 ,2^7 )         2       0   0.000000   0.158310     0.317     1.471   -0.61       OK  (>P_max: 0 by thm)
+
+  (16,6) q=1   [P_max = 104,593; K = 684 distinct ledger values, max 295,424;
+   the null's truncation bracket eps is at most 2.36e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   1.000000     1.000     1.000    --         OK
+     [2^6 ,2^7 )         2       2   1.000000   0.998257     1.997     2.000   +0.06       OK
+     [2^7 ,2^8 )         2       2   1.000000   0.953688     1.907     2.000   +0.31       OK
+     [2^8 ,2^9 )         6       6   1.000000   0.834105     5.005     6.000   +1.10       OK
+     [2^9 ,2^10)         9       9   1.000000   0.575123     5.176     8.980   +2.61     HIGH
+     [2^10,2^11)        15      15   1.000000   0.348097     5.221    14.418   +5.33     HIGH
+     [2^11,2^12)        31      31   1.000000   0.184864     5.731    24.617  +11.74     HIGH
+     [2^12,2^13)        56      48   0.857143   0.088722     4.968    28.946  +20.28     HIGH
+     [2^13,2^14)       113      65   0.575221   0.036429     4.116    28.759  +30.62     HIGH
+     [2^14,2^15)       195      51   0.261538   0.013780     2.687    20.397  +29.70     HIGH
+     [2^15,2^16)       384      20   0.052083   0.004169     1.601    12.589  +14.58     HIGH
+     [2^16,2^17)       691       7   0.010130   0.000838     0.579     4.616   +8.44     HIGH  <- P_max
+     [2^17,2^18)     1,347       0   0.000000   0.000087     0.117     0.933   -0.34       OK  (>P_max: 0 by thm)
+     [2^18,2^19)     2,550       0   0.000000   0.000000     0.001     0.009   -0.03       OK  (>P_max: 0 by thm)
+
+  (16,6) q=2   [P_max = 4,049; K = 60 distinct ledger values, max 5,308,416;
+   the null's truncation bracket eps is at most 1.42e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.962899     0.963     1.000   +0.20       OK
+     [2^6 ,2^7 )         2       2   1.000000   0.389091     0.778     1.954   +1.77       OK
+     [2^7 ,2^8 )         2       1   0.500000   0.202405     0.405     1.656   +1.05       OK
+     [2^8 ,2^9 )         6       2   0.333333   0.120060     0.720     3.775   +1.61       OK
+     [2^9 ,2^10)         9       2   0.222222   0.053800     0.484     3.182   +2.24     HIGH
+     [2^10,2^11)        15       1   0.066667   0.024863     0.373     2.722   +1.04       OK
+     [2^11,2^12)        31       2   0.064516   0.011850     0.367     2.812   +2.71     HIGH  <- P_max
+     [2^12,2^13)        56       0   0.000000   0.005607     0.314     2.459   -0.56       OK  (>P_max: 0 by thm)
+     [2^13,2^14)       113       0   0.000000   0.002421     0.274     2.169   -0.52       OK  (>P_max: 0 by thm)
+
+  (16,6) q=3   [P_max = 17; K = 32 distinct ledger values, max 5,308,416;
+   the null's truncation bracket eps is at most 1.24e-01 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.807384     0.807     1.000   +0.49       OK  <- P_max
+     [2^6 ,2^7 )         2       0   0.000000   0.205270     0.411     1.659   -0.72       OK  (>P_max: 0 by thm)
+
+  (16,6) q=4   [P_max = 17; K = 20 distinct ledger values, max 5,308,416;
+   the null's truncation bracket eps is at most 6.88e-02 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.609831     0.610     0.998   +0.80       OK  <- P_max
+     [2^6 ,2^7 )         2       0   0.000000   0.125462     0.251     1.289   -0.54       OK  (>P_max: 0 by thm)
+
+  (16,8) q=1   [P_max = 577; K = 23 distinct ledger values, max 557,056;
+   the null's truncation bracket eps is at most 4.25e-03 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.741521     0.742     1.000   +0.59       OK
+     [2^6 ,2^7 )         2       2   1.000000   0.197630     0.395     1.633   +2.85     HIGH
+     [2^7 ,2^8 )         2       1   0.500000   0.101684     0.203     1.137   +1.86       OK
+     [2^8 ,2^9 )         6       1   0.166667   0.062011     0.372     2.371   +1.06       OK
+     [2^9 ,2^10)         9       1   0.111111   0.028870     0.260     1.865   +1.47       OK  <- P_max
+     [2^10,2^11)        15       0   0.000000   0.014160     0.212     1.611   -0.46       OK  (>P_max: 0 by thm)
+     [2^11,2^12)        31       0   0.000000   0.006823     0.212     1.649   -0.46       OK  (>P_max: 0 by thm)
+
+  (16,8) q=2   [P_max = 17; K = 12 distinct ledger values, max 4,194,304;
+   the null's truncation bracket eps is at most 4.00e-03 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^4 ,2^5 )         1       1   1.000000   0.506327     0.506     0.990   +0.99       OK  <- P_max
+     [2^6 ,2^7 )         2       0   0.000000   0.108558     0.217     1.176   -0.49       OK  (>P_max: 0 by thm)
+
+  (32,4) q=1   [P_max = 473,384,129; K = 27,736 distinct ledger values, max 2,517,630,976;
+   the null's truncation bracket eps is at most 9.17e-02 over every window of this cell]
+            window     adm p     wit     d_meas     d_null        mu       muC       z  CONSIST
+     [2^6 ,2^7 )         1       1   1.000000   1.000000     1.000     1.000    --         OK
+     [2^7 ,2^8 )         1       1   1.000000   1.000000     1.000     1.000    --         OK
+     [2^8 ,2^9 )         3       3   1.000000   1.000000     3.000     3.000    --         OK
+     [2^9 ,2^10)         5       5   1.000000   1.000000     5.000     5.000   +0.00       OK
+     [2^10,2^11)         8       8   1.000000   1.000000     8.000     8.000   +0.00       OK
+     [2^11,2^12)        15      15   1.000000   0.999809    14.997    15.000   +0.05       OK
+     [2^12,2^13)        28      28   1.000000   0.985528    27.595    28.000   +0.64       OK
+     [2^13,2^14)        62      62   1.000000   0.889279    55.135    62.000   +2.81     HIGH
+     [2^14,2^15)        99      99   1.000000   0.678534    67.175    99.000   +6.93     HIGH
+     [2^15,2^16)       189     189   1.000000   0.439828    83.128   188.947  +15.65     HIGH
+     [2^16,2^17)       345     345   1.000000   0.248700    85.801   339.997  +32.45     HIGH
+     [2^17,2^18)       672     672   1.000000   0.130817    87.909   593.357  +67.02     HIGH
+     [2^18,2^19)     1,281   1,200   0.936768   0.065216    83.542   834.597 +126.53     HIGH
+     [2^19,2^20)     2,424   1,743   0.719059   0.031051    75.267   951.974 +195.44     HIGH
+     [2^20,2^21)     4,601   2,078   0.451641   0.014215    65.405   936.926 +250.75     HIGH
+     [2^21,2^22)     8,718   2,054   0.235604   0.006155    53.656   817.703 +273.98     HIGH
+     [2^22,2^23)    16,732   1,805   0.107877   0.002515    42.087   659.911 +272.11     HIGH
+     [2^23,2^24)    32,152   1,417   0.044072   0.000939    30.205   479.575 +252.46     HIGH
+     [2^24,2^25)    61,518     914   0.014857   0.000314    19.343   308.669 +203.46     HIGH
+     [2^25,2^26)   118,243     470   0.003975   0.000088    10.460   167.231 +142.10     HIGH
+     [2^26,2^27)   228,013     187   0.000820   0.000021     4.854    77.642  +82.68     HIGH
+     [2^27,2^28)   439,064      58   0.000132   0.000004     1.704    27.266  +43.12     HIGH
+     [2^28,2^29)   847,058      11   0.000013   0.000001     0.474     7.591  +15.28     HIGH  <- P_max
+     [2^29,2^30) 1,637,913       0   0.000000   0.000000     0.085     1.357   -0.29       OK  (>P_max: 0 by thm)
+     [2^30,2^31) 3,168,784       0   0.000000   0.000000     0.008     0.131   -0.09       OK  (>P_max: 0 by thm)
+
+==============================================================================
+3. THE MEASURED SHAPE, GRADED BY THE PRE-REGISTERED RULE (i)
+==============================================================================
+  linear regime = windows with 0 < d_meas < 0.5 and mu > 0;
+  S1 if slope in [-1.25, -0.75] AND ratio in [0.5, 2.0]; else S2 (faster) / S3 (slower).
+
+          cell  #win   slope b    null b    sum w     sum mu    R=w/mu     R/d   VERDICT
+    (16,4) q=1     1     --       -2.015       12       0.74    16.205   2.084   S3 SLOWER (ratio only; no slope fit)
+    (16,4) q=2     2     --       -1.072        3       0.87     3.441   0.547   S3 SLOWER (ratio only; no slope fit)
+    (16,4) q=3     0     --        --           0       0.00     --       --     NO VERDICT (no linear regime)
+    (16,6) q=1     3    -2.345    -2.131       78       4.87    16.026   2.074   S3 SLOWER (SPLIT; graded by ratio)
+    (16,6) q=2     4    -0.884    -1.051        7       1.94     3.599   0.560   S3 SLOWER THAN NULL
+    (16,6) q=3     0     --        --           0       0.00     --       --     NO VERDICT (no linear regime)
+    (16,6) q=4     0     --        --           0       0.00     --       --     NO VERDICT (no linear regime)
+    (16,8) q=1     2     --       -0.969        2       0.63     3.165   0.472   S3 SLOWER (ratio only; no slope fit)
+    (16,8) q=2     0     --        --           0       0.00     --       --     NO VERDICT (no linear regime)
+    (32,4) q=1     9    -1.838    -1.685     8994     228.19    39.415   2.583   S3 SLOWER (SPLIT; graded by ratio)
+
+  POOLED over all cells: sum w = 9096, sum mu = 237.24, R = 38.340
+  POOLED VERDICT (ratio arm of the pre-registered rule): S3 SLOWER THAN NULL
+
+  READ THE DECOMPOSITION, NOT JUST THE VERDICT.  R is the excess
+  over THE NULL; R/d divides out the field degree d = phi(n) --
+  i.e. it is the excess over the SECONDARY conjugate reference.
+  If R/d sits near 1 the whole excess IS the split degree and the
+  null was low by exactly the number of primes above p; if R/d is
+  itself far from 1 there is structure neither model contains.
+
+  R/d grouped by q (cells with a linear regime):
+    q=1: (16,4) q=1 2.084, (16,6) q=1 2.074, (16,8) q=1 0.472, (32,4) q=1 2.583   [range 0.472-2.583]
+    q=2: (16,4) q=2 0.547, (16,6) q=2 0.560   [range 0.547-0.560]
+
+==============================================================================
+4. THE CLIFF -- how much earlier than SIZE does the ledger stop?
+==============================================================================
+  X = sum over admissible p > P_max of P_null(p): the witness
+  primes a size-matched random ledger of the same values would
+  still have produced above the true cutoff.  Measured density
+  there is 0 BY THEOREM (R247), so X is the whole story.
+  Pre-registered: X < 1.0 dies of size; 1.0 <= X < 10.0 mild; X >= 10.0 EARLIER THAN SIZE EXPLAINS.
+
+          cell        P_max         max value  gap(bits)   X exact   X Mert  X_C exact        #p   VERDICT
+    (16,4) q=1       15,761            50,176       1.67     0.214    0.219      1.707       412   dies of size
+    (16,4) q=2          577         1,048,576      10.83     1.309    1.399      9.946    10,209   mild
+    (16,4) q=3           17         1,048,576      15.91     1.303    2.491      8.762    10,220   mild
+    (16,6) q=1      104,593           295,424       1.50     0.232    0.237      1.856     1,945   dies of size
+    (16,6) q=2        4,049         5,308,416      10.36     1.200    1.226      9.516    45,886   mild
+    (16,6) q=3           17         5,308,416      18.25     1.923    3.485     12.653    45,951   mild
+    (16,6) q=4           17         5,308,416      18.25     1.004    1.878      6.913    45,951   mild
+    (16,8) q=1          577           557,056       9.92     1.282    1.352      9.919     5,676   mild
+    (16,8) q=2           17         4,194,304      17.91     1.163    1.862      8.298    36,921   mild
+    (32,4) q=1  473,384,129     2,517,630,976       2.41     0.134    0.134      2.147 6,077,628   dies of size
+
+  'X exact' enumerates EVERY admissible prime in (P_max, max
+  value] and sums P_null; 'X Mert' is the same sum evaluated by
+  Mertens in the progression 1 mod n (HEURISTIC -- the only place
+  a prime count is not enumerated, needed at n=32 where max value
+  is ~2^31 here and the cliff runs far past it).  X_C is the
+  conjugate reference.  Where exact and Mertens are both present
+  they cross-validate the heuristic -- and the cross-validation
+  FAILS, as it must, where P_max = 17: log log 17 is not in the
+  asymptotic regime, so those Mertens entries are the wrong tool
+  and the exact column is the one to read.
+
+  DEAD CELLS -- the same X, run over EVERY admissible prime, is
+  'how surprising is this death under the null', graded by the
+  rule (iii) thresholds:
+          cell    orbits  distinct         max value   X exact  X_C exact        #p   GRADE null/conj
+    (16,4) q=4    28,204        16        16,777,216     1.377      7.285   134,591   WEAK / INFORMATIVE(conj)
+    (16,4) q=5    28,204        16        16,777,216     1.377      7.285   134,591   WEAK / INFORMATIVE(conj)
+    (16,6) q=5    52,628        14         5,308,416     1.136      6.018    45,952   WEAK / INFORMATIVE(conj)
+    (16,8) q=3       413        10         4,194,304     1.390      7.810    36,922   WEAK / INFORMATIVE(conj)
+  These are the cells where the ledger has NO admissible prime at
+  all.  The zero is a PROOF (full pass), so X does not decide
+  anything -- it prices how much the null had to be beaten.
+
+==============================================================================
+5. WITNESS-ORBIT DENSITY ACROSS (n, t, q) -- R252's density, extended
+==============================================================================
+          cell    orbits  witnesses     density  mass density    /prev        P_max
+    (16,4) q=1    28,175     23,592     0.83734       0.83753                15,761
+    (16,4) q=2    28,202        816     0.02893       0.02806      /29          577
+    (16,4) q=3    28,202         60     0.00213       0.00206      /14           17
+    (16,4) q=4    28,204          0     0.00000       0.00000    CLIFF         DEAD
+    (16,4) q=5    28,204          0     0.00000       0.00000    CLIFF         DEAD
+    (16,6) q=1    52,591     47,588     0.90487       0.90511               104,593
+    (16,6) q=2    52,628      1,624     0.03086       0.03010      /29        4,049
+    (16,6) q=3    52,628        144     0.00274       0.00259      /11           17
+    (16,6) q=4    52,628         24     0.00046       0.00038       /6           17
+    (16,6) q=5    52,628          0     0.00000       0.00000    CLIFF         DEAD
+    (16,8) q=1       408        228     0.55882       0.56000                   577
+    (16,8) q=2       413         16     0.03874       0.02985      /14           17
+    (16,8) q=3       413          0     0.00000       0.00000    CLIFF         DEAD
+    (32,4) q=1   752,786    744,260     0.98867       0.97282           473,384,129
+
+  CITED, NOT RECOMPUTED -- the (32,4) q>=2 rows are R252's sampled
+  figures (the full joint pass is 11,504,391 pair-orbits, 2-4h):
+          cell  witnesses           of     density    /prev   source
+    (32,4) q=1      9,749        9,999   9.750e-01            [R252, sampled]
+    (32,4) q=2      1,818      610,000   2.980e-03     /327   [R252, sampled]
+    (32,4) q=3         10      610,000   1.639e-05     /182   [R252, sampled]
+    (32,4) q=4          0      610,000   0.000e+00   CLIFF?   [R252, sampled]
+    (32,4) q=5          0      610,000   0.000e+00   CLIFF?   [R252, sampled]
+    (32,4) q=1    744,260      752,786   9.887e-01            THIS RUN, EXACT (full pass)
+               716,259,072  736,270,080   9.728e-01            pair-mass weighted (R252's unit)
+
+  READING: R252's n=32 q=1 row was 9749/9999 = 0.97500 from a
+  9,999-orbit sample.  The full pass above replaces the sample
+  with the exact number in the comparable (pair-mass) unit.  The
+  q>=2 rows remain sampled and are NOT upgraded here.
+
+==============================================================================
+6. LOOKUP TABLE A -- EMPTY PRIME SCANS.  mu = null-expected witness primes
+==============================================================================
+  Read: 'I swept W admissible primes starting at p and found
+  none -- does that mean the ledger is dead there?'  Look up mu,
+  apply the pre-registered rule: mu >= 3.00 INFORMATIVE, 1.00 <= mu < 3.00 WEAK, mu < 1.00 UNINFORMATIVE.
+  mu_cal = R_cell * mu (the pre-registered (i-b) correction); the
+  GRADE column is taken on mu_cal, and the raw mu is the bound
+  stated by (i).  'found' is how many witness primes are actually
+  in that window (0 = the window really is empty).
+
+  (16,4) q=1   [P_max = 15,761;  R_cell = 16.205]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^10         1,024       10      1.6154     26.1766      10   INFORMATIVE
+  2^10         1,024      100      5.5606     90.1084      68   INFORMATIVE
+  2^12         4,096       10      0.3784      6.1324       7   INFORMATIVE
+  2^12         4,096      100      1.8222     29.5275      37   INFORMATIVE
+  2^14        16,384       10      0.0242      0.3919       0   UNINFORMATIVE
+  2^14        16,384      100      0.1302      2.1103       0   WEAK
+  2^15        32,768       10      0.0018      0.0293       0   UNINFORMATIVE
+  2^15        32,768      100      0.0106      0.1717       0   UNINFORMATIVE
+
+  (16,4) q=2   [P_max = 577;  R_cell = 3.441]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^10         1,024       10      0.1960      0.6744       0   UNINFORMATIVE
+  2^11         2,048       10      0.0978      0.3365       0   UNINFORMATIVE
+
+  (16,6) q=1   [P_max = 104,593;  R_cell = 16.026]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^10         1,024       10      3.7848     60.6548      10   INFORMATIVE
+  2^10         1,024      100     15.8000    253.2107      92   INFORMATIVE
+  2^10         1,024    1,000     24.6216    394.5859     234   INFORMATIVE
+  2^13         8,192       10      0.5672      9.0907       5   INFORMATIVE
+  2^13         8,192      100      3.7972     60.8542      59   INFORMATIVE
+  2^13         8,192    1,000      8.7932    140.9206     140   INFORMATIVE
+  2^16        65,536       10      0.0187      0.2992       0   UNINFORMATIVE
+  2^16        65,536      100      0.1646      2.6381       4   WEAK
+  2^16        65,536    1,000      0.6459     10.3516       7   INFORMATIVE
+  2^18       262,144       10      0.0000      0.0006       0   UNINFORMATIVE
+  2^18       262,144      100      0.0004      0.0060       0   UNINFORMATIVE
+  2^18       262,144    1,000      0.0012      0.0189       0   UNINFORMATIVE
+
+  (16,6) q=2   [P_max = 4,049;  R_cell = 3.599]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^10         1,024       10      0.2763      0.9945       1   UNINFORMATIVE
+  2^10         1,024      100      1.0464      3.7662       3   INFORMATIVE
+  2^11         2,048       10      0.1479      0.5323       1   UNINFORMATIVE
+  2^11         2,048      100      0.7267      2.6155       2   WEAK
+  2^12         4,096       10      0.0754      0.2714       0   UNINFORMATIVE
+  2^12         4,096      100      0.4455      1.6034       0   WEAK
+  2^13         8,192       10      0.0353      0.1271       0   UNINFORMATIVE
+  2^13         8,192      100      0.2499      0.8996       0   UNINFORMATIVE
+
+  (16,8) q=1   [P_max = 577;  R_cell = 3.165]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^10         1,024       10      0.1558      0.4931       0   UNINFORMATIVE
+  2^11         2,048       10      0.0848      0.2683       0   UNINFORMATIVE
+
+  (32,4) q=1   [P_max = 473,384,129;  R_cell = 39.415]
+  anchor            p        W   mu (null)      mu_cal   found   GRADE (on mu_cal)
+  2^11         2,048       10      9.9994    394.1276      10   INFORMATIVE
+  2^11         2,048      100     93.6242   3690.1941     100   INFORMATIVE
+  2^11         2,048    1,000    375.4958  14800.1477   1,000   INFORMATIVE
+  2^11         2,048   10,000    648.6244  25565.4949   6,521   INFORMATIVE
+  2^17       131,072       10      1.8360     72.3657      10   INFORMATIVE
+  2^17       131,072      100     17.3957    685.6506     100   INFORMATIVE
+  2^17       131,072    1,000    115.6184   4557.0921     991   INFORMATIVE
+  2^17       131,072   10,000    321.2757  12663.0638   6,008   INFORMATIVE
+  2^24    16,777,216       10      0.0056      0.2218       0   UNINFORMATIVE
+  2^24    16,777,216      100      0.0562      2.2153       3   WEAK
+  2^24    16,777,216    1,000      0.5557     21.9031      27   INFORMATIVE
+  2^24    16,777,216   10,000      4.9986    197.0193     241   INFORMATIVE
+  2^30 1,073,741,824       10      0.0000      0.0000       0   UNINFORMATIVE
+  2^30 1,073,741,824      100      0.0000      0.0000       0   UNINFORMATIVE
+  2^30 1,073,741,824    1,000      0.0000      0.0003       0   UNINFORMATIVE
+  2^30 1,073,741,824   10,000      0.0001      0.0033       0   UNINFORMATIVE
+
+==============================================================================
+7. LOOKUP TABLE B -- EMPTY ORBIT DRAWS.  This is the R252 grading rule, as a lookup
+==============================================================================
+  Read: 'I drew W orbits from this cell and found no witness.'
+  mu = W * density.  The density used is either MEASURED (a cell
+  computed here) or the CONTINUED-DECAY estimate for a cell not
+  computed -- which is exactly how R252 got its 0.055.
+
+          cell     density   src           W=10,000         W=100,000         W=610,000      W=11,504,391
+    (16,4) q=1   8.373e-01  MEAS  8.373e+03 INFOR  8.373e+04 INFOR  5.108e+05 INFOR  9.633e+06 INFOR
+    (16,4) q=2   2.893e-02  MEAS  2.893e+02 INFOR  2.893e+03 INFOR  1.765e+04 INFOR  3.329e+05 INFOR
+    (16,4) q=3   2.128e-03  MEAS  2.128e+01 INFOR  2.128e+02 INFOR  1.298e+03 INFOR  2.448e+04 INFOR
+    (16,6) q=1   9.049e-01  MEAS  9.049e+03 INFOR  9.049e+04 INFOR  5.520e+05 INFOR  1.041e+07 INFOR
+    (16,6) q=2   3.086e-02  MEAS  3.086e+02 INFOR  3.086e+03 INFOR  1.882e+04 INFOR  3.550e+05 INFOR
+    (16,6) q=3   2.736e-03  MEAS  2.736e+01 INFOR  2.736e+02 INFOR  1.669e+03 INFOR  3.148e+04 INFOR
+    (16,6) q=4   4.560e-04  MEAS  4.560e+00 INFOR  4.560e+01 INFOR  2.782e+02 INFOR  5.246e+03 INFOR
+    (16,8) q=1   5.588e-01  MEAS  5.588e+03 INFOR  5.588e+04 INFOR  3.409e+05 INFOR  6.429e+06 INFOR
+    (16,8) q=2   3.874e-02  MEAS  3.874e+02 INFOR  3.874e+03 INFOR  2.363e+04 INFOR  4.457e+05 INFOR
+    (32,4) q=1   9.728e-01  MEAS  9.728e+03 INFOR  9.728e+04 INFOR  5.934e+05 INFOR  1.119e+07 INFOR
+    (32,4) q=2   2.980e-03  R252  2.980e+01 INFOR  2.980e+02 INFOR  1.818e+03 INFOR  3.429e+04 INFOR
+    (32,4) q=3   1.639e-05  R252  1.639e-01 UNINF  1.639e+00  WEAK  1.000e+01 INFOR  1.886e+02 INFOR
+    (32,4) q=4   9.017e-08   EST  9.017e-04 UNINF  9.017e-03 UNINF  5.501e-02 UNINF  1.037e+00  WEAK
+    (32,4) q=5   4.960e-10   EST  4.960e-06 UNINF  4.960e-05 UNINF  3.026e-04 UNINF  5.706e-03 UNINF
+  src: MEAS = measured here by full pass; R252 = R252's sampled
+  figure, cited; EST = continued-decay estimate, not measured.
+  grades: INFOR / WEAK / UNINF per rule (iii).
+
+  R252's FIGURE RECOVERED: (32,4) q=4, W = 610,000 -> mu = 0.055 (R252: 0.055)
+    grade UNINFORMATIVE -- and R252 called that same observation UNINFORMATIVE.
+  R252's FULL-PASS WARNING RECOVERED: W = 11,504,391 -> mu = 1.037 (R252: 'only 1.0')
+    grade WEAK -- R252 said it 'would settle the question ONLY JUST'.
+  The pre-registered thresholds were fixed on the 0.05 line and
+  the one-event line, and they reproduce both of R252's verdicts
+  without having been tuned to them.  That is the calibration.
+
+  WHAT WOULD BE INFORMATIVE at (32,4) q=4: mu >= 3.00 needs 33,269,400 orbits --
+  2.9x the ENTIRE population of 11,504,391 pair-orbits.  SO AN EMPTY DRAW AT
+  (32,4) q=4 CANNOT REACH 'INFORMATIVE' AT ALL, at any sample
+  size, under the continued-decay density -- the cell is not
+  decidable by absence, only by a WITNESS (which is how q=2 and
+  q=3 were in fact decided, R252 item a2).
+
+==============================================================================
+8. CROSS-CELL COMPARISON -- witness-prime density at fixed p
+==============================================================================
+  Same p, different cell: the n- and q-dependence the register
+  flagged.  '.' = p is above that cell's P_max (density 0 by
+  theorem); '-' = no admissible prime of that modulus in range.
+
+          window  16,4/q1  16,4/q2  16,4/q3  16,6/q1  16,6/q2  16,6/q3  16,6/q4  16,8/q1  16,8/q2  32,4/q1
+     [2^4,2^5)  1.00000  1.00000  1.00000  1.00000  1.00000  1.00000  1.00000  1.00000  1.00000        -
+     [2^7,2^8)  1.00000  0.50000        -  1.00000  0.50000        -        -  0.50000        -  1.00000
+   [2^10,2^11)  1.00000        .        -  1.00000  0.06667        -        -        .        -  1.00000
+   [2^13,2^14)  0.10619        -        -  0.57522        .        -        -        -        -  1.00000
+   [2^16,2^17)        -        -        -  0.01013        -        -        -        -        -  1.00000
+   [2^19,2^20)        -        -        -        -        -        -        -        -        -  0.71906
+   [2^22,2^23)        -        -        -        -        -        -        -        -        -  0.10788
+   [2^25,2^26)        -        -        -        -        -        -        -        -        -  0.00397
+   [2^28,2^29)        -        -        -        -        -        -        -        -        -  0.00001
+
+          null d  16,4/q1  16,4/q2  16,4/q3  16,6/q1  16,6/q2  16,6/q3  16,6/q4  16,8/q1  16,8/q2  32,4/q1
+     [2^4,2^5)  1.00000  0.92914  0.72586  1.00000  0.96290  0.80738  0.60983  0.74152  0.50633        -
+     [2^7,2^8)  0.71277  0.15302        -  0.95369  0.20240        -        -  0.10168        -  1.00000
+   [2^10,2^11)  0.14567  0.01756        -  0.34810  0.02486        -        -  0.01416        -  1.00000
+   [2^13,2^14)  0.00655        -        -  0.03643  0.00242        -        -        -        -  0.88928
+   [2^16,2^17)        -        -        -  0.00084        -        -        -        -        -  0.24870
+   [2^19,2^20)        -        -        -        -        -        -        -        -        -  0.03105
+   [2^22,2^23)        -        -        -        -        -        -        -        -        -  0.00252
+   [2^25,2^26)        -        -        -        -        -        -        -        -        -  0.00009
+   [2^28,2^29)        -        -        -        -        -        -        -        -        -  0.00000
+
+  READING.  (a) n-DEPENDENCE: at the same p the n=32 cell is far
+  denser than n=16 -- and the null already contains the reason,
+  K = 27,736 distinct ledger values against 283, so the curves
+  are the SAME curve shifted by K, not different laws.  (b)
+  q-DEPENDENCE: raising q collapses the ledger's value set and
+  with it the whole curve; the cells at q >= 3 have no window
+  above their P_max at all.  (c) t-DEPENDENCE at fixed n, q=1:
+  t = 6 sits above t = 4 sits above t = 8 -- the ordering of K.
+
+==============================================================================
+9. VERDICTS -- strictly per the pre-registration, nothing else
+==============================================================================
+  (i) CURVE SHAPE, per cell (rule (i)):
+        (16,4) q=1: slope      --, R  16.205, R/d  2.084  ->  S3 SLOWER (ratio only; no slope fit)
+        (16,4) q=2: slope      --, R   3.441, R/d  0.547  ->  S3 SLOWER (ratio only; no slope fit)
+        (16,4) q=3: slope      --, R      --, R/d     --  ->  NO VERDICT (no linear regime)
+        (16,6) q=1: slope  -2.345, R  16.026, R/d  2.074  ->  S3 SLOWER (SPLIT; graded by ratio)
+        (16,6) q=2: slope  -0.884, R   3.599, R/d  0.560  ->  S3 SLOWER THAN NULL
+        (16,6) q=3: slope      --, R      --, R/d     --  ->  NO VERDICT (no linear regime)
+        (16,6) q=4: slope      --, R      --, R/d     --  ->  NO VERDICT (no linear regime)
+        (16,8) q=1: slope      --, R   3.165, R/d  0.472  ->  S3 SLOWER (ratio only; no slope fit)
+        (16,8) q=2: slope      --, R      --, R/d     --  ->  NO VERDICT (no linear regime)
+        (32,4) q=1: slope  -1.838, R  39.415, R/d  2.583  ->  S3 SLOWER (SPLIT; graded by ratio)
+      POOLED: R = 38.340 -> S3 SLOWER THAN NULL
+
+  (ii) CLIFF, per cell: see section 4's VERDICT column.
+
+  (iii) THE GRADING RULE IS NOW A LOOKUP.  Sections 6 and 7 are
+  the tables.  A future empty window is graded by reading mu off
+  the table for its cell and window size and applying:
+        mu >= 3.00  INFORMATIVE
+        1.00 <= mu < 3.00  WEAK
+        mu <  1.00  UNINFORMATIVE
+  with the shape verdict of (i) applied as the pre-registered
+  correction: under S2 every grade moves one step toward
+  UNINFORMATIVE; under S3 the table is a lower bound; under S1
+  the table stands as printed.  Table A already carries the
+  quantitative form of that correction as the mu_cal column
+  (rule (i-b)), and its GRADE column is taken on mu_cal.
+  Table B needs no correction: its densities are MEASURED, not
+  predicted -- the null enters only where a cell was not run.
+
+  FENCES, restated at the end as at the start: this is a
+  MEASUREMENT of the ledger's own arithmetic.  It is prize-lane
+  and it moves nothing -- BIT-GAIN is untouched, no claim row is
+  asserted, no gate is attached to the cliff finding, and the
+  q>=2 rows at n=32 remain SAMPLED figures cited from R252 rather
+  than results of this run.
