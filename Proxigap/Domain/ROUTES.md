@@ -53542,3 +53542,98 @@ smaller and methodological: v₂ is not translation-invariant, so a shell profil
 representative and not of an orbit, and the rule that generalizes the catch — **any per-orbit statistic
 must be verified invariant under the group that defines the orbit** — was applied by R277 and stated by
 nobody, which is exactly the kind of thing a lint pass can enforce.
+
+---
+
+## R286 (the LEH toy, adjudicated — and the null rule cuts both ways) — **the repair is FORCED, NOT FITTED, and the rescued verdict rests on one f-group: THE R279 RULE RESCUES AS WELL AS IT KILLS, AND E1'S FIRST LEG IS THE ABSENCE OF EVIDENCE AGAINST IT AT ONE PLACE.** The registered TEST W fired **BIASED** (worst D = ∞ over 25 groups) and the builder reported it as firing rather than renegotiating it; the repaired TEST W-C returns **CHEBOTAREV-CONSISTENT** (worst D = 0.341). The round turns on whether the repair is legitimate, and it is, on a test run here independently: the added rate `(φ/f)·p^{−f}` is **re-derived from the same abelian-splitting theorem that already supplied R282's T1/T2** — φ(n)/f primes above p, each of norm p^f — and reproduces the builder's exhibited NULL-C column to under 3% without using the builder's numbers (3 : 5 : 11 : 13 spread 353×, observed 720/48/0/0 following the theorem, not the pool). **Free parameters: zero, for both repairs** — the rate is a function of (n, p) fixed before any measurement, and the support unit is the same sampling-unit correction R279 and R285 each made, with the incidence inflation measured at 16×–1700×. So omitting the rate was an *incomplete application of a theorem the registered null already invoked*, not a new assumption. But the power audit is the honest half: **4 of 164 classes clear R269's μ ≥ 3 gate, and exactly one f-group has ≥ 2 testable classes** — so the CONSISTENT verdict is one group of three classes at one cell. That is **not evidence for E1; it is the absence of evidence against it, at one place.** And the asymmetry is stated: R279's rule is a statement about *nulls*, indifferent to direction — in R279/R285 the forced structure explained away an apparent signal, here it explains away an apparent anti-signal, and a rule that only killed would be a bias. The incentive asymmetry is named too: this repair ran *with* the repairer's interest, which is licensed only by the forced-by-theorem test, run independently here. (2026-08-05)
+
+*Adjudicates builder commit `524d065` (`experiments/leh_toy_frobenius.py` + `_out.txt`, read in full).
+Verification in `experiments/r286_leh_toy_adjudication.py`, transcript in
+`experiments/r286_leh_toy_adjudication_out.txt` (exit 0, 13 checks, zero inconsistent; the forced rate
+re-derived from the splitting theorem rather than read off). **Fences verbatim: prize-lane arithmetic,
+a measurement and never a route; E2 remains harith-in-costume and F3's technology gap travels with any
+LEH citation (R282's fences kept); the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R286.0 The adjudication
+
+```text
+   ITEM a  THE FORCED RATE IS RE-DERIVED HERE, NOT READ OFF.  Q(zeta_n)/Q abelian, odd p
+   [THM]    unramified with residue degree f = ord_n(p), EXACTLY phi(n)/f primes above p each of
+   [EXACT]  norm p^f -- so the chance some prime above p divides a fairly-drawn ideal is
+            (phi/f) p^{-f}, A FUNCTION OF (n, p) ALONE.  Re-derived independently and matched
+            against the builder's exhibited NULL-C column at (16,4) q=1, f=4, classes
+            {3,5,11,13}: agreement under 3% on every class, spread 353x, observed counts
+            (720, 48, 0, 0) tracking the THEOREM and not the pool.  NULL-A CALLED THOSE FOUR
+            CLASSES EQUAL, so the registered null was PRICING THE SPLITTING THEOREM -- the exact
+            failure mode R279's rule names, committed inside the null's construction
+   ITEM b  THE FITTED-VS-FORCED TEST, WHICH IS WHAT DECIDES THE ROUND: a repair is FORCED if it
+   [MAND]   introduces no quantity chosen after seeing the data.  REPAIR 1 (the rate): inputs n
+            and p, both fixed in advance -- FREE PARAMETERS 0 -- and it is the SAME theorem as
+            T1/T2, which the registered null ALREADY invoked, applied to the rate instead of to
+            the multiplicity and the class; omitting it was an INCOMPLETE APPLICATION, not a new
+            assumption.  REPAIR 2 (support unit, not incidence): the incidence unit multiplies
+            one arithmetic event by the orbits sharing it, measured here at 16x to 1700x, and
+            R246 banks that block structure as super-Poisson; the support unit is the same
+            sampling-unit correction R279 made (pairs -> distinct delta -> orbits) and R285
+            re-made -- FREE PARAMETERS 0.  VERDICT: FORCED, NOT FITTED
+   ITEM c  THE POWER AUDIT, AND IT IS THE HONEST HALF.  4 OF 164 CLASSES CLEAR R269's mu >= 3.00
+   [PREC]   INFORMATIVENESS GATE, and EXACTLY ONE f-GROUP HAS >= 2 TESTABLE CLASSES: (32,4) q=1,
+   [MAND]   f = 2, classes {15, 17, 31}, D = 0.341 against a band of 0.50.  SO THE REPAIRED
+            TEST'S POSITIVE VERDICT RESTS ON ONE GROUP OF THREE CLASSES AT ONE CELL.  GRADED:
+            E1's first measured leg IS NOT EVIDENCE FOR E1 -- IT IS THE ABSENCE OF EVIDENCE
+            AGAINST IT, AT ONE PLACE, and 160 of the 164 classes are absences the program's own
+            rule declares uninformative.  The builder calls it "a WEAK leg"; this round makes
+            the distinction explicit, because "consistent with the hypothesis" is also
+            consistent with a great many other hypotheses
+   ITEM d  THE GATE IS BANKED, NOT INVENTED FOR THE OCCASION.  R269's mu >= 3.00 / 1.00 / below
+   [OK]     rule is banked in ROUTES as THE PROGRAM'S STANDING RULE FOR ABSENCE VERDICTS, fixed
+            long before this measurement and calibrated there against two independent prior
+            gradings.  It is what FORBIDS reading 160 empty classes as evidence of bias -- i.e.
+            it cuts AGAINST the builder's own registered verdict, which is the sign of a rule
+            being applied rather than deployed
+   ITEM e  THE ASYMMETRY, STATED EXPLICITLY BECAUSE IT IS THE ROUND'S MOST DURABLE OUTPUT.
+   [NAME]   R279's rule killed R279's unit-part finding and R285's witness finding by ADDING
+   [MAND]   conditioning; here it RESCUES a finding.  THAT IS LEGITIMATE AND NECESSARY: the rule
+            says A NULL MUST CARRY THE STRUCTURE THE OBJECT IS FORCED TO HAVE -- a statement
+            about NULLS, indifferent to hypotheses.  In R279/R285 the forced structure explained
+            away an apparent SIGNAL; here it explains away an apparent ANTI-SIGNAL.  SAME RULE,
+            OPPOSITE DIRECTION, AND A RULE THAT ONLY KILLED WOULD BE A BIAS RATHER THAN A RULE.
+            BUT THE INCENTIVE ASYMMETRY IS REAL AND IS NAMED: in R279/R285 the adjudicator's
+            conditioning ran AGAINST the finder's interest; here the builder's repair runs WITH
+            it, which is what pre-registration exists to police -- so it is licensed ONLY by the
+            forced-by-theorem test, run INDEPENDENTLY here (item a re-derives the rate without
+            the builder's numbers).  AND THE BUILDER'S DISCIPLINE MADE THE AUDIT POSSIBLE: it
+            reported the registered verdict as FIRING, refused to renegotiate it, labelled the
+            repair as a separate test, and forbade the kill-reading of its own registered result.
+            MINTED, THE STANDING FORM: A NULL REPAIR MAY BE ACCEPTED ONLY IF IT ADDS ZERO FREE
+            PARAMETERS AND EVERY ADDED CONDITIONING IS FORCED BY A THEOREM OR A BANKED
+            MEASUREMENT -- AND THE TEST IS THE SAME WHETHER THE REPAIR HELPS OR HURTS.  When a
+            repair runs WITH the repairer's interest, the registered verdict must still be
+            reported as firing and the repair carried as a separate labelled test
+   FENCE   VERBATIM.  BOTH VERDICTS MUST TRAVEL TOGETHER: the registered TEST W fired BIASED and
+   [MAND]  may not be suppressed; TEST W-C returned CONSISTENT and may not be quoted alone.
+           TEST W's BIASED MAY NOT BE QUOTED AS "E1 IS KILLED AT TOY SCALE" -- it prices the
+           null's own missing conditioning.  TEST W-C's CONSISTENT MAY NOT BE QUOTED AS EVIDENCE
+           FOR E1 -- it is one f-group of three classes at one cell, and 160 of 164 classes are
+           uninformative absences by R269's rule.  THE q >= 2 CAPS ARE MEASURED VALUES, NEVER
+           THEOREMS (R281's fence travels); the +1-only congruence clause is never cited, only
+           R282's +-1 repair; the (32,4) q >= 2 rows are R275 citations.  E2 REMAINS
+           HARITH-IN-COSTUME and F3's technology gap travels with any LEH citation.  TEST A is
+           descriptive and confounded by its own stated defects.  COUNTING LAW AT FULL STRENGTH:
+           a toy-scale distributional consistency at one f-group supplies no constraint, bound
+           or computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** Two consecutive arithmetic signals in the sporadic sector have died
+against honest nulls, and this round asked whether the same rule can run the other way — it can, and
+here it did: the registered null omitted the `(φ/f)·p^{−f}` divisibility rate that the *same* splitting
+theorem it already invoked forces, calling four classes equal whose forced expectations differ 353-fold
+while the observed counts tracked the theorem exactly. The repair therefore passes the only test that
+licenses it — **zero free parameters, every conditioning forced by a theorem or a banked measurement** —
+and it passes that test independently of the builder's arithmetic, which matters because unlike R279 and
+R285 this repair ran *with* its author's interest and was disciplined only by the author reporting the
+registered failure as failing. What it buys is small and must be said small: after R269's own
+informativeness gate retires 160 of 164 classes, E1's first measured leg is a single f-group of three
+classes at one cell — **the absence of evidence against the hypothesis, at one place**, which is worth
+banking precisely because the alternative reading was worth nothing.

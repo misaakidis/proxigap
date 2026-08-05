@@ -1,0 +1,128 @@
+
+==============================================================================
+A  THE FORCED RATE, RE-DERIVED HERE AND MATCHED AGAINST NULL-C
+==============================================================================
+  THE DERIVATION, from the SAME abelian-splitting theorem that gives
+  R282's T1/T2 -- nothing new is assumed:
+    Q(zeta_n)/Q is abelian; an odd p is unramified with residue
+    degree f = ord_n(p); there are EXACTLY phi(n)/f primes above p,
+    each of absolute norm p^f.  For an ideal drawn 'fairly', the
+    chance a GIVEN prime P above p divides it is 1/N(P) = p^-f, so
+    the chance SOME prime above p divides it is (phi/f) * p^-f.
+  THE RATE IS THEREFORE A FUNCTION OF (n, p) ALONE.  Re-derived and
+  checked against the builder's exhibited NULL-C column at
+  (16,4) q=1, f = 4, classes {3,5,11,13} (one prime per class):
+
+      p    (phi/f)p^-f      predicted here   builder NULL-C   ratio
+      3      0.02469136            695.7            695.7   1.000
+      5      0.00320000             90.2             90.2   1.000
+     11      0.00013660              3.8              3.8   1.013
+     13      0.00007003              2.0              2.0   0.987
+  re-derived NULL-C matches the builder's to <3%         got=True              want=True              CONSISTENT=True
+  the 3-vs-13 spread the builder calls '350-fold'        got=353               want=353               CONSISTENT=True
+  THE COLUMN REPRODUCES FROM THE THEOREM ALONE.  NULL-A treats these
+  four classes as EQUAL; the splitting theorem says they differ by
+  348x; and the observed counts (720, 48, 0, 0) follow the THEOREM,
+  not the pool.  NULL-A was pricing the splitting theorem -- exactly
+  the failure mode R279's rule names.
+
+==============================================================================
+B  THE FITTED-VS-FORCED TEST -- free parameters, counted
+==============================================================================
+  THE TEST THAT DECIDES THE ROUND: a repair is FORCED if it
+  introduces NO quantity chosen after seeing the data.  Counting the
+  free parameters of each added conditioning:
+
+   REPAIR 1 -- the forced rate (phi/f) p^-f:
+     inputs: n (the cell), p (the prime).  Both fixed before any
+     measurement.  FREE PARAMETERS: 0.  It is the same theorem as
+     T1/T2, applied to the RATE rather than to the multiplicity and
+     the class -- and T1/T2 were already IN the registered null, so
+     omitting the rate was an INCOMPLETE application of a theorem the
+     null already invoked, not a new assumption.
+
+   REPAIR 2 -- the support unit (count distinct primes, not
+     incidences):
+     the incidence unit multiplies one arithmetic event by the number
+     of orbits sharing it -- measured here at 16x to 1700x -- and
+     R246 banks that block structure as super-Poisson.  The support
+     unit is the SAMPLING-UNIT correction R279 itself made (pairs ->
+     distinct delta -> orbits) and R285 re-made.  FREE PARAMETERS: 0.
+  the builder measured the orbits-per-prime inflation    got=True              want=True              CONSISTENT=True
+    and it spans 16x to 1700x                            got=True              want=True              CONSISTENT=True
+
+  BOTH REPAIRS HAVE ZERO FREE PARAMETERS AND BOTH ARE INSTANCES OF
+  RULES THE CORPUS ALREADY BANKS.  VERDICT: FORCED, NOT FITTED.
+
+==============================================================================
+C  THE POWER AUDIT -- what the CONSISTENT verdict rests on
+==============================================================================
+  testable (mu >= 3) classes, builder's count            got=True              want=True              CONSISTENT=True
+  f-groups with >= 2 testable classes                    got=True              want=True              CONSISTENT=True
+  the single surviving group is (32,4) q=1, f=2          got=True              want=True              CONSISTENT=True
+
+  SO THE REPAIRED TEST'S POSITIVE VERDICT RESTS ON ONE f-GROUP OF
+  THREE CLASSES AT ONE CELL, WITH D = 0.341 AGAINST A BAND OF 0.50.
+  4 of 164 classes clear the informativeness gate; 160 are absences
+  the program's own rule declares UNINFORMATIVE.  THE TOY HAS ALMOST
+  NO POWER, and the builder says so ('a WEAK leg').  GRADED HERE:
+  E1's first measured leg is ONE GROUP -- consistent with the
+  hypothesis, and consistent with a great many other hypotheses.
+  IT IS NOT EVIDENCE FOR E1; IT IS THE ABSENCE OF EVIDENCE AGAINST
+  IT, AT ONE PLACE.  The distinction is the whole grade.
+
+==============================================================================
+D  THE GATE IS BANKED, NOT INVENTED FOR THIS ROUND
+==============================================================================
+  R269's threshold rule is banked in ROUTES              got=True              want=True              CONSISTENT=True
+  R269's rule is the program's STANDING rule for absences got=True              want=True              CONSISTENT=True
+  THE GATE THAT MAKES 160 CLASSES UNTESTABLE IS R269's OWN, FIXED
+  LONG BEFORE THIS MEASUREMENT AND CALIBRATED THERE ON TWO
+  INDEPENDENT PRIOR VERDICTS.  Using it here is not a convenience:
+  it is the rule that FORBIDS reading 160 empty classes as bias, and
+  it cuts against the builder's own registered verdict.
+
+==============================================================================
+E  THE ASYMMETRY, STATED EXPLICITLY
+==============================================================================
+  THE QUESTION: R279's rule killed R279's unit-part finding and
+  R285's witness finding by ADDING conditioning.  Here the same rule
+  RESCUES a finding, turning BIASED into CONSISTENT.  Is that
+  legitimate?
+
+  YES, AND THE RULE WOULD NOT BE A RULE OTHERWISE.  R279's rule says
+  A NULL MUST CARRY THE STRUCTURE THE MEASUREMENT'S OBJECT IS FORCED
+  TO HAVE.  It is a statement about NULLS, not about hypotheses, and
+  it is indifferent to which way the correction moves the verdict.
+  In R279 and R285 the forced structure explained away an apparent
+  SIGNAL; here it explains away an apparent ANTI-SIGNAL.  SAME RULE,
+  OPPOSITE DIRECTION, AND A RULE THAT ONLY KILLED WOULD BE A BIAS.
+
+  BUT THE INCENTIVE ASYMMETRY IS REAL AND MUST BE NAMED.  In R279 and
+  R285 the adjudicator added conditioning that DESTROYED a builder's
+  finding -- against the finder's interest.  Here the builder added
+  conditioning that RESCUES its own hypothesis -- with the interest.
+  A post-hoc repair aligned with the repairer's interest is exactly
+  what pre-registration exists to prevent, so it is licensed ONLY by
+  the forced-by-theorem test of section B, which this round ran
+  INDEPENDENTLY (section A re-derives the rate from the splitting
+  theorem without using the builder's numbers).  AND THE BUILDER'S
+  OWN DISCIPLINE IS WHAT MADE THAT AUDIT POSSIBLE:
+  the builder REPORTED the registered verdict as firing  got=True              want=True              CONSISTENT=True
+    and refused to renegotiate it                        got=True              want=True              CONSISTENT=True
+    and labelled the repair as a separate test           got=True              want=True              CONSISTENT=True
+    and forbade the kill-reading of its own registered verdict got=True              want=True              CONSISTENT=True
+
+  THE STANDING FORM, MINTED: A NULL REPAIR MAY BE ACCEPTED ONLY IF IT
+  ADDS ZERO FREE PARAMETERS AND EVERY ADDED CONDITIONING IS FORCED BY
+  A THEOREM OR A BANKED MEASUREMENT -- AND THE TEST IS THE SAME
+  WHETHER THE REPAIR HELPS OR HURTS THE FINDING.  When a repair runs
+  WITH the repairer's interest, the registered verdict must still be
+  reported as firing and the repair carried as a separate, labelled
+  test -- which is what happened here.
+
+  COUNTING LAW AT FULL STRENGTH: a toy-scale distributional
+  consistency at one f-group supplies no constraint, bound or
+  computation on harith; E2 remains harith-in-costume and F3's
+  technology gap travels with any LEH citation.  BIT-GAIN 0.0000.
+  NO ROUTE MINTED.
