@@ -52150,3 +52150,144 @@ of its own citations. What remains is a genuine spec-sheet item and the eleventh
 map must return a single `d` to every `d`-linear exponent it reproduces**, and since each of the three
 exponents currently arrives from a different round computed independently, an incoherent map is not a
 straw man but the untested default — this is the test that catches it, before anyone knows what `d` is.
+
+---
+
+## R275 (the (32,4) q=4 witness sweep, adjudicated) — **the sweep is granted and it banks: THE (32,4) q=4 LEDGER IS DEAD-EXHAUSTED AND THE DEATH PROPAGATES TO EVERY q ≥ 4.** The full pass covers 100.0000% of the pair-orbit population and finds no orbit whose `N(I₄)` has an admissible prime factor; the exact population **11,505,022** is recomputed here independently by Burnside and matches. The typing is granted on three legs, and leg (2) is discharged **more strongly than at n=16 and by a proof rather than a control** — at `q = 4` the window is `D = 8`, a `μ₈`-coset has 8 elements, no 4-subset is a union of them, so the structural set is empty *by the coset-size argument* and no window choice could move the witness set — while one leg (16,4) has is **honestly missing**: the death carries no structural name, because the support of `N(I₄)` was not measured. The death is **not "at q = 4"**: the ideal chain `N(I_{q+1}) | N(I_q)` extends it to **every q ≥ 4 at no further cost**, so the (32,4) family closes completely — alive exactly at `q ∈ {1,2,3}`, dead above. And the round's largest finding is a correction that runs three rounds deep: **CLAUSE 1 IS NOW SATISFIED AND CLAUSE 2 FAILS FOR A DIFFERENT REASON THAN THE ONE BANKED** — R252's pattern is refuted in both halves by `(16,8) q=3`, a cell R269's own table listed without noticing what it did, so the live-side conclusion's *stated ground* is withdrawn even though **BIT-GAIN stays 0.0000**. Two corrections logged: the population figure `11,504,391` is a **LOWER** bound, not the upper bound the builder and the brief both called it; and the two `P_max` figures are sharpened rather than superseded. (2026-08-05)
+
+*Adjudicates builder commit `29dd29e` (`experiments/witness_search_32_4_q4.py` + `_out.txt`, read in full).
+Verification in `experiments/r275_witness_sweep_adjudication.py`, transcript in
+`experiments/r275_witness_sweep_adjudication_out.txt` — the population recomputed from scratch by Burnside.
+**Fences verbatim: prize-lane arithmetic, a measurement and never a route; R269g's THEOREM-DEATH IS NOT
+ABSENCE-DEATH governs and the WEAK grade is not upgraded; R251's fence survives and R252's headline does
+not; the counting law at full strength; BIT-GAIN 0.0000.***
+
+### R275.0 The adjudication
+
+```text
+   ITEM a  THE GATE IS GRANTED, AND EVERY REPRODUCTION CLAIM IS MATCHED TO THE ROW THAT OWNS IT
+   [OK]     RATHER THAN TAKEN (R269a's precedent).  R252's two death-refuting witnesses reproduce
+   [MEAS]   EXACTLY, subsets and all -- N(I_2) = 386 = 2*193 at A=(0,1,2,16), B=(3,7,8,20) and
+            N(I_3) = 194 = 2*97 at A=(0,1,5,10), B=(6,20,24,27), with 193 = 97 = 1 mod 32
+            recomputed here.  The (16,4) rebuild returns 28,204 orbits / 900,900 pairs, P_max
+            15,761 / 577 / 17, DEATH at q = 4 and 5 with ledger exactly {2}, and 28,175 sporadic
+            at q=1 -- each against R251's or R252's banked figure.  AND THE ONE METHOD RULE THAT
+            COULD HAVE BEEN BROKEN WAS HONOURED: R269f bans swapping a null after data, and the
+            builder computed rho' from its own now-exact densities, reported it as a SENSITIVITY
+            COLUMN, and took the verdict against the REGISTERED rho.  That is the discipline
+            working unprompted and it is why the rest is grantable
+   ITEM b  THE POPULATION IS RIGHT AND THE WORD ATTACHED TO IT IS WRONG, IN BOTH THE BUILDER'S
+   [CORR]   PROSE AND THE BRIEF THAT RELAYED IT.  The exact count 11,505,022 is CONFIRMED here by
+   [EXACT]  an independent Burnside computation over <translation> x <swap> (order 64), agreeing
+            to the unit, and the canonical-U bookkeeping 328,756*35 - 1,438 = 11,505,022 closes.
+            BUT 736,281,000/64 = 11,504,390.625 IS A LOWER BOUND, NOT AN UPPER BOUND.  Burnside
+            gives #orbits = (1/|G|) sum_g |Fix(g)| >= |X|/|G|, the identity term alone supplying
+            |X|/|G| -- and orbits SMALLER than |G| make the count LARGER.  The data says so
+            directly: 11,505,022 EXCEEDS 11,504,390.625 by 631.375.  THE ERROR IS HARMLESS FOR
+            EVERY VERDICT HERE (a larger population raises mu, i.e. moves away from
+            UNINFORMATIVE, and the grade does not move) BUT THE RECORD MUST CARRY THE RIGHT
+            DIRECTION.  Registered against R269e's figure as a CORRECTION, not a supersession
+   ITEM c  THE GRADE STANDS AT WEAK AND IS NOT UPGRADED.  mu = 1.0374 against the registered rho;
+   [MEAS]   the sensitivity mu' = 1.2305 on the now-exact densities lands in the same band;
+            INFORMATIVE would need 33,269,400 orbits = 2.89x a population that does not exist.
+            (R269 quoted 33,270,489 from a rounded rho; the exact rational gives 33,269,400 --
+            same 2.89x, and the builder flagged the discrepancy itself.)  THE GRADE IS THE
+            CEILING THE REGISTER FIXED and no round may raise it
+   ITEM d  THE TYPING: DEAD-EXHAUSTED, GRANTED, ON THREE LEGS, WITH ONE LEG HONESTLY MISSING.
+   [NAME]   R269g fixed the standard -- the four n=16 deaths are DEAD-EXHAUSTED, "existed and ran
+   [MAND]   out BY THEOREM", established by A FULL PASS OVER A FINITE LEDGER with R251's D-FROZEN
+            CONTROL.  LEG 1, FULL PASS: 11,505,022 of 11,505,022, 100.0000%, with N(I_1) =
+            |Norm(s_1)| asserted per orbit between two independent computations.  LEG 2, NOT A
+            D-WINDOW ARTIFACT: AND IT IS DISCHARGED MORE STRONGLY HERE THAN AT n=16 AND BY A
+            PROOF RATHER THAN A CONTROL -- R251 needed the frozen-D control because at (16,4) the
+            drops MOVED with D (420/12/0); at (32,4) q=4 the window is D = d0(4) = 8, a mu_8-coset
+            of Z/32 has 8 elements, and 4 is not a multiple of 8, SO THE STRUCTURAL SET IS EMPTY
+            BY THE COSET-SIZE ARGUMENT and no choice of window can move the witness set at all.
+            LEG 3, EXACTNESS PER ORBIT rather than sampled.  THE MISSING LEG, STATED AND NOT
+            SMOOTHED: R251 gave the n=16 death a STRUCTURAL NAME ("supported entirely at
+            NON-ADMISSIBLE primes", at (16,4) the ramified 2 alone).  NO SUCH NAME IS MEASURED
+            HERE -- the sweep reports the support of N(I_2) (a power of 2 on 11,450,424 orbits,
+            not on 54,594) and never reports the support of N(I_4).  SAME TYPE, ONE LEG SHORT,
+            and the missing leg is CHEAP: the 35,164 full towers were already computed.
+            REGISTERED, NOT COMMISSIONED
+   ITEM e  AND THE DEATH IS NOT "AT q = 4" -- IT IS AT EVERY q >= 4, FOR FREE.  I_q = (s_1,...,s_q)
+   [THM]    gains generators with q, so the ideal GROWS and the index SHRINKS: N(I_{q+1}) divides
+            N(I_q), which the builder asserts per orbit at every tower step.  An admissible p
+            dividing N(I_5) would divide N(I_4), and none does.  The population does not change
+            either: at every q >= 4 the window is D >= 8 and the structural set stays empty, so
+            the same 11,505,022 orbits are in play.  NO FURTHER COMPUTATION IS NEEDED, and this
+            is the same shape (16,4) already has, banked DEAD at q = 4 AND q = 5.  SO THE FAMILY
+            CLOSES: (32,4) IS ALIVE EXACTLY AT q IN {1,2,3} -- P_max 473,384,129 / 665,857 / 257
+            -- AND DEAD AT EVERY q >= 4.  No cell of the row is unconfirmed
+   ITEM f  THE ROUND'S LARGEST FINDING IS A CORRECTION THREE ROUNDS DEEP, AND IT IS AGAINST MY
+   [CORR]   OWN R269 AS MUCH AS AGAINST R252.  Death is monotone in q (item e), so q_death is a
+   [MAND]   threshold, and the corpus now holds four: (16,4) 4, (16,6) 5, (16,8) 3, (32,4) 4.
+            R252 BANKED A PATTERN IN TWO HALVES AND (16,8) q=3 REFUTES BOTH: "every CONFIRMED
+            death sits at q in {t-1, t}" -- 3 is in neither {7,8} -- and "every tested cell with
+            q <= t-1 is ALIVE" -- 3 <= 7 and it is DEAD.  R269 LISTED THAT VERY CELL AMONG ITS
+            FOUR DEAD CELLS WITHOUT NOTICING WHAT IT DID TO THE PATTERN TWO ROUNDS UPSTREAM, and
+            that is my error, logged here.  BUT R251'S FENCE SURVIVES INTACT, WHICH IS WHY THE
+            CONSULT COMES BEFORE THE CORRECTION: R251 never banked the {t-1,t} form -- its fence
+            banks "the honest form is q_death <= t on two cells at ONE n, and NO EXTRAPOLATION IN
+            n IS LICENSED", and q_death <= t holds at all four cells.  THE CORRECTION LANDS ON
+            R252'S HEADLINE, NOT ON R251'S FENCE.  What R251 does lose is the stated GROUND of
+            its live-side closure, "death was measured where q is COMPARABLE TO t" -- at (16,8),
+            q/t = 0.375 and the cell is dead
+   ITEM f2 AND WHAT REPLACES THE PATTERN IS NOT A LAW BUT A CONFOUND, WHICH IS WHY BIT-GAIN DOES
+   [MAND]   NOT MOVE.  q_death takes 3, 4, 4, 5 while t runs 4..8, n runs 16..32 and the SPORADIC
+            POPULATION RUNS FROM 408 TO 11,505,022 -- four and a half orders of magnitude for a
+            swing of plus or minus one -- and the cell that dies EARLIEST is by far the SMALLEST,
+            which is exactly what R269g's X = 1.14-1.39 already said: deaths that size alone
+            nearly explains.  R251'S OFF-ZERO CONDITION IS CONJUNCTIVE AND IS EVALUATED HERE ON
+            THE RECORD: "death confirmed at a SECOND n WITH a q_death law whose extrapolation
+            puts the PRIZE cell on the dead side".  CLAUSE 1 IS NOW SATISFIED -- R252 wrote "death
+            was NOT confirmed at a second n" and this round confirms it.  CLAUSE 2 IS NOT, AND
+            NOT FOR THE REASON R251 AND R252 BOTH GAVE: they said the suggested law puts the
+            prize on the LIVE side; that law is refuted.  CLAUSE 2 FAILS TODAY BECAUSE THERE IS
+            NO LAW AT ALL, and a missing law extrapolates nowhere.  BIT-GAIN 0.0000 ON THE
+            CONDITION AS WRITTEN, with the ground for the live-side reading withdrawn and
+            replaced by "unfittable, with a visible size confound"
+   ITEM g  THE BY-PRODUCTS SHARPEN AND DO NOT SUPERSEDE, AND THE BRIEF'S WORD IS CORRECTED.
+   [CORR]   P_max(32,4,q=2) = 665,857 EXACT against a banked ">= 396,001", and P_max(32,4,q=3) =
+   [EXACT]  257 EXACT with the full admissible ledger {97, 193, 257} against a banked ">= 193".
+            BOTH EXACT VALUES RESPECT THE BOUND THEY REPLACE and both are admissible (1 mod 32),
+            checked.  SO NOTHING IS SUPERSEDED: a true lower bound sharpened to an exact value is
+            a STRENGTHENING, and R252's row carries those bounds inside the WITNESS PROOFS that
+            refuted death at q=2 and q=3 -- superseding it would discard a proof to record a
+            number.  THE CONSISTENCY CHECK WORTH MAKING: R252's two witness primes 97 and 193 are
+            both MEMBERS of the exact q=3 ledger measured here, so the census agrees with the
+            proof that preceded it.  Densities 3.056e-03 and 1.808e-05 exact against R252's
+            sampled 2.980e-03 and 1.639e-05 -- both samples low by 3% and 10%, the sign and size
+            a 610,000-orbit draw gives; per-row decay 169.0 against the sampled 182.  R252'S
+            SAMPLING IS CONFIRMED
+   FENCE   VERBATIM.  PRIZE-LANE ARITHMETIC: this is a MEASUREMENT AND NEVER A ROUTE, and no
+   [MAND]  round may read a dead ledger cell as progress on harith.  R269g GOVERNS THE TWO
+           GRADES AND THEY MAY NOT BE MERGED: the EXHAUSTION is a full-pass computed fact, the
+           WEAK is a density grading of how much a size-matched random ledger would have
+           produced, and "THEOREM-DEATH IS NOT ABSENCE-DEATH".  THE WEAK GRADE IS NOT UPGRADED
+           AND NOT DOWNGRADED; the registered rho was not swapped and must not be, retroactively,
+           by any later round.  THE DEATH CARRIES NO STRUCTURAL NAME AT (32,4) and may not be
+           quoted as if it did -- R251's "supported entirely at non-admissible primes" is an
+           n=16 measurement.  q_death <= t IS THE ONLY BANKED FORM; the {t-1,t} form is REFUTED
+           and no round may re-cite it; NO EXTRAPOLATION IN n IS LICENSED, and the prize is
+           neither placed on the live side nor on the dead side by this round.  11,504,391 IS A
+           LOWER BOUND ON THE POPULATION, NOT AN UPPER ONE.  THE COUNTING LAW AT ABSOLUTE FULL
+           STRENGTH: an empty ledger cell at (32,4) supplies no constraint, bound or computation
+           on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The sweep does what the register said only a witness could do and
+returns the other branch: **the (32,4) q=4 ledger is empty of admissible primes across the entire
+11,505,022-orbit population**, and because the ideal chain makes death monotone in `q` while the
+coset-size argument keeps the population fixed above `q = 4`, the cell is dead at *every* `q ≥ 4` and the
+(32,4) row closes with no unconfirmed entry — alive exactly at `q ∈ {1,2,3}`. The typing is
+DEAD-EXHAUSTED and not absence-inferred, on three legs of which the D-window leg is discharged by proof
+rather than by control, with the one missing leg named rather than smoothed: no structural name for the
+support of `N(I₄)` was measured, and it is cheap. And the sharpest thing the round produces is not the
+death but what the death exposes: `(16,8) q=3` has been sitting in my own R269 table refuting R252's
+`q ∈ {t−1, t}` pattern in both halves, so **clause 1 of the off-zero condition is now satisfied for the
+first time** while clause 2 fails not because the law points the other way — as R251 and R252 both said —
+but because there is no law at all behind a fourfold `q_death` spread of ±1 across a population range of
+four and a half orders of magnitude; **BIT-GAIN 0.0000 stands, on the condition as written, with its
+reason replaced.**

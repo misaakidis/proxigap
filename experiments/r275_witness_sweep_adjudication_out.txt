@@ -1,0 +1,245 @@
+
+==============================================================================
+A  THE GATE -- reproduction claims against the rows that own them
+==============================================================================
+  (R269a's precedent: a builder's gate is granted only when each claim is
+   matched to the BANKED row it reproduces, checked here, not taken.)
+
+  A1  R252's two death-refuting witnesses, against R252's own text:
+  `N(I₂) = 386 = 2·193` at `A=(0,1,2,16), B=(3,7,8,20)`      got=True             want=True             CONSISTENT=True
+  `N(I₃) = 194 = 2·97` at `A=(0,1,5,10), B=(6,20,24,27)`     got=True             want=True             CONSISTENT=True
+  builder reproduces N(I_2) = 386 = 2 * 193                  got=True             want=True             CONSISTENT=True
+  builder reproduces N(I_3) = 194 = 2 * 97                   got=True             want=True             CONSISTENT=True
+    193 is admissible (p = 1 mod 32)                         got=1                want=1                CONSISTENT=True
+    97 is admissible (p = 1 mod 32)                          got=1                want=1                CONSISTENT=True
+
+  A2  the (16,4) gate, against R251/R252's banked figures:
+  R252 banks '15,761 / 577 / 17 at q = 1/2/3'                got=True             want=True             CONSISTENT=True
+  R252 banks 'DEATH at q = 4 and 5'                          got=True             want=True             CONSISTENT=True
+  R251 banks the D-frozen 28,175 sporadic orbits             got=True             want=True             CONSISTENT=True
+  R251 banks 28,204 orbits over 900,900 pairs                got=True             want=True             CONSISTENT=True
+  builder's (16,4) rebuild gives 28,204 / 900,900            got=True             want=True             CONSISTENT=True
+  builder's P_max row reads 15761 / 577 / 17                 got=True             want=True             CONSISTENT=True
+  builder's sporadic column reproduces 28,175 at q=1         got=True             want=True             CONSISTENT=True
+  builder's DEATH at q=4 and q=5 with ledger exactly {2}     got=True             want=True             CONSISTENT=True
+
+  A3  R252's SAMPLED figures the by-product supersedes:
+  R252 banks 'P_max >= 396,001'                              got=True             want=True             CONSISTENT=True
+  R252 banks 'P_max >= 193'                                  got=True             want=True             CONSISTENT=True
+  builder cites R252 sampled q=2 density 2.980e-03           got=True             want=True             CONSISTENT=True
+  builder cites R252 sampled q=3 density 1.639e-05           got=True             want=True             CONSISTENT=True
+
+  A4  R269's register, quoted by the builder before the data:
+  R269e's 33,270,489 / 2.89x is in ROUTES                    got=True             want=True             CONSISTENT=True
+  R269d's three thresholds are in ROUTES                     got=True             want=True             CONSISTENT=True
+  R252 b3's 'only just' warning is in ROUTES                 got=True             want=True             CONSISTENT=True
+  builder quotes the register verbatim before running        got=True             want=True             CONSISTENT=True
+
+  A5  THE METHOD GATE, against my own R269f rule:
+  R269f: 'a null may be CORRECTED but not SWAPPED after data' got=True             want=True             CONSISTENT=True
+  builder did NOT swap rho ('The registered rho is NOT swapped') got=True             want=True             CONSISTENT=True
+  builder carried rho' as a sensitivity column only          got=True             want=True             CONSISTENT=True
+  GATE GRANTED: every reproduction claim matches the row that owns it,
+  and the one method rule that could have been broken was honoured.
+
+==============================================================================
+B  THE POPULATION -- recomputed here by Burnside, and a DIRECTION ERROR
+==============================================================================
+  ordered disjoint pairs C(32,4)*C(28,4)                     got=736281000        want=736281000        CONSISTENT=True
+  Burnside pair-orbit count, recomputed here                 got=11505022         want=11505022         CONSISTENT=True
+  builder's exact population                                 got=11505022         want=11505022         CONSISTENT=True
+  builder's orbit-size sum equals the ordered-pair count     got=True             want=True             CONSISTENT=True
+  canonical-U bookkeeping 328,756*35 - 1,438                 got=11505022         want=11505022         CONSISTENT=True
+
+  THE DIRECTION ERROR, and it is in BOTH the builder's prose and the
+  brief that relayed it.  Both call 736,281,000/64 = 11,504,390.625 an
+  UPPER bound on the orbit count.  IT IS A LOWER BOUND.  Burnside gives
+  #orbits = (1/|G|) * sum_g |Fix(g)| >= |X|/|G|, since the identity term
+  alone contributes |X|/|G| and every other term is non-negative -- and
+  orbits SMALLER than |G| make the count LARGER, not smaller.
+  736,281,000 / 64 (non-integer, as both note)               got=92035125/8       want=92035125/8       CONSISTENT=True
+  exact population EXCEEDS it (so it is a LOWER bound)       got=True             want=True             CONSISTENT=True
+    excess                                                   got=631.375          want=631.375          CONSISTENT=True
+  THE NUMBER 11,505,022 IS RIGHT AND THE WORD 'UPPER' IS WRONG.  The
+  error is harmless for every verdict here -- a larger population raises
+  mu, i.e. moves AWAY from UNINFORMATIVE, and the grade does not change
+  -- but the record must carry the correct direction.
+
+==============================================================================
+C  THE GRADE -- exact, against the register's own thresholds
+==============================================================================
+  mu = rho_registered * W                                    got=1.0374           want=1.0374           CONSISTENT=True
+  grade (1.00 <= mu < 3.00 => WEAK)                          got=True             want=True             CONSISTENT=True
+  INFORMATIVE would need 3/rho orbits                        got=33269400         want=33269400         CONSISTENT=True
+    as a multiple of the population                          got=2.89             want=2.89             CONSISTENT=True
+  R269 quoted 33,270,489 from the ROUNDED rho                got=33270489         want=33270489         CONSISTENT=True
+  exact q=2 orbit density                                    got=0.003056057      want=0.003056057      CONSISTENT=True
+  exact q=3 orbit density                                    got=1.807906e-05     want=1.807906e-05     CONSISTENT=True
+  rho' = d3^2/d2 on the EXACT inputs                         got=1.0695e-07       want=1.0695e-07       CONSISTENT=True
+  mu' = rho' * W                                             got=1.2305           want=1.2305           CONSISTENT=True
+  grade under rho' is still WEAK                             got=True             want=True             CONSISTENT=True
+  per-row decay d(q=2)/d(q=3)                                got=169.0            want=169.0            CONSISTENT=True
+  THE GRADE IS ROBUST TO ITS ONE ESTIMATED INPUT and the estimated input
+  was correctly NOT swapped.  WEAK stands, and WEAK is the ceiling the
+  register itself fixed: INFORMATIVE needs 2.89x a population that does
+  not exist.
+
+==============================================================================
+D  THE TYPING -- DEAD-EXHAUSTED, and on which legs exactly
+==============================================================================
+  R261's taxonomy defines DEAD-EXHAUSTED as 'existed and ran out' got=True             want=True             CONSISTENT=True
+  R269g: the four n=16 deaths are DEAD-EXHAUSTED, not absence-inferred got=True             want=True             CONSISTENT=True
+  R269g: established by a FULL PASS over a finite ledger     got=True             want=True             CONSISTENT=True
+  R269g: with R251's D-FROZEN CONTROL                        got=True             want=True             CONSISTENT=True
+  R269 fence: 'THEOREM-DEATH IS NOT ABSENCE-DEATH'           got=True             want=True             CONSISTENT=True
+
+  THE THREE LEGS THE n=16 DEATHS STAND ON, CHECKED FOR THIS CELL:
+  (1) FULL PASS over the finite ledger                       got=True             want=True             CONSISTENT=True
+  (2) the death is not a D-window artifact                   got=True             want=True             CONSISTENT=True
+  (3) exactness asserted per orbit, not sampled              got=True             want=True             CONSISTENT=True
+
+  LEG (2) IS DISCHARGED MORE STRONGLY HERE THAN AT n=16, AND BY A PROOF
+  RATHER THAN A CONTROL.  R251 needed a D-frozen control because at
+  (16,4) the drop counts MOVED with D (420 / 12 / 0).  At (32,4) q=4 the
+  window is D = d0(4) = 8, a mu_8-coset of Z/32 has 8 elements, and no
+  4-subset is a union of them -- so the structural set is EMPTY BY THE
+  COSET-SIZE ARGUMENT and NO choice of window can move the witness set.
+    a mu_8-coset of Z/32 has size                            got=8                want=8                CONSISTENT=True
+    can a 4-subset be a union of size-8 cosets?              got=False            want=False            CONSISTENT=True
+    so the structural count is forced to 0                   got=0                want=0                CONSISTENT=True
+
+  THE ONE LEG (16,4) HAS THAT THIS CELL DOES NOT -- STATED, NOT SMOOTHED:
+  R251 gave the n=16 death an exact STRUCTURAL NAME -- 'every N(I_q)
+  becomes supported only at NON-ADMISSIBLE primes, at (16,4) only the
+  RAMIFIED 2 (all 16 distinct values are powers of 2)'.  NO SUCH NAME IS
+  MEASURED HERE: the sweep reports that N(I_2) is a power of 2 for
+  11,450,424 orbits and NOT a power of 2 for 54,594, and it does not
+  report the support of N(I_4) itself.  So this death is EXHAUSTION
+  WITHOUT THE STRUCTURAL CHARACTERISATION -- same TYPE, one leg short.
+  R251's structural name is banked for (16,4)                got=True             want=True             CONSISTENT=True
+  builder reports N(I_2) power-of-2 count                    got=True             want=True             CONSISTENT=True
+  builder reports the support of N(I_4)                      got=False            want=False            CONSISTENT=True
+
+==============================================================================
+E  THE FAMILY AT (32,4) -- and death propagates further than q=4
+==============================================================================
+  THE CHAIN.  I_q = (s_1, ..., s_q), so MORE generators means a LARGER
+  ideal and a SMALLER index: N(I_{q+1}) divides N(I_q).  The builder
+  asserts exactly this per orbit.
+  builder asserts the chain at every tower step              got=True             want=True             CONSISTENT=True
+
+  CONSEQUENCE, AND IT IS FREE.  If no admissible p divides N(I_4) for any
+  orbit, then no admissible p divides N(I_5), N(I_6), ... for any orbit
+  either -- p | N(I_5) would force p | N(I_4).  And the POPULATION does
+  not change: at every q >= 4 the window is D >= 8 and the structural set
+  stays empty, so the same 11,505,022 orbits are in play.  SO THE DEATH
+  IS NOT 'AT q = 4'; IT IS 'AT EVERY q >= 4', WITH NO FURTHER COMPUTE.
+  (This is the same shape as (16,4), banked DEAD at q = 4 AND q = 5.)
+  (16,4) is banked dead at BOTH q=4 and q=5                  got=True             want=True             CONSISTENT=True
+
+  THE (32,4) FAMILY, COMPLETE:
+    q = 1   ALIVE  P_max 473,384,129                      [full pass, R249/R252]
+    q = 2   ALIVE  P_max 665,857 EXACT                    [witness (R252) + full census now]
+    q = 3   ALIVE  P_max 257 EXACT, ledger {97,193,257}   [witness + census]
+    q >= 4  DEAD   ledger empty of admissible primes      [full pass + chain]
+  R252 banks P_max(32,4,q=1) = 473,384,129                   got=True             want=True             CONSISTENT=True
+  THE LEDGER-DEATH FAMILY AT (32,4) IS CLOSED: alive exactly at q in
+  {1,2,3}, dead at every q >= 4.  No cell of this row is unconfirmed.
+
+==============================================================================
+F  THE q_death TABLE -- and what it does to R251/R252's STATED REASON
+==============================================================================
+  Death is monotone in q (section E), so q_death is a well-defined
+  threshold per (n,t).  Every confirmed value the corpus now holds:
+
+    cell      t   q_death   q_death/t   sporadic orbits   source
+    (16,4)    4   4         1           28,204           
+    (16,6)    6   5         5/6         (not carried here)
+    (16,8)    8   3         3/8         408              
+    (32,4)    4   4         1           11,505,022       
+
+  R252's pattern is banked as 'every CONFIRMED death sits at q in {t-1, t}' got=True             want=True             CONSISTENT=True
+  R269g lists (16,8) q=3 among THE FOUR DEAD CELLS           got=True             want=True             CONSISTENT=True
+
+  THE REFUTATION, SCOPED CAREFULLY.  At (16,8), t = 8 and t-1 = 7, and
+  q_death = 3 is in NEITHER.  R252 stated the pattern in TWO halves and
+  (16,8) q=3 REFUTES BOTH: 'every CONFIRMED death sits at q in {t-1,t}'
+  (3 is not), and 'Every tested cell with q <= t-1 is ALIVE' (3 <= 7 and
+  it is DEAD).  SO R252's PATTERN IS REFUTED BY R269's OWN TABLE --
+    is q_death=3 in {t-1, t} = {7, 8}?                       got=False            want=False            CONSISTENT=True
+    R252 banks 'Every tested cell with q <= t-1 is ALIVE'    got=True             want=True             CONSISTENT=True
+    but (16,8) has q=3 <= t-1=7 and is DEAD                  got=True             want=True             CONSISTENT=True
+  and R269 (my own round) listed the counterexample without noticing it
+  refuted the pattern two rounds upstream.  LOGGED AS A SELF-CORRECTION.
+
+  BUT R251'S OWN FENCE SURVIVES INTACT, AND CHECKING THAT BEFORE
+  CORRECTING IS THE POINT OF CONSULTING.  R251 never banked the {t-1,t}
+  form; its fence banks the weaker 'the honest form is q_death <= t on
+  two cells at ONE n, and NO EXTRAPOLATION IN n IS LICENSED' -- and that
+  form holds at every cell now measured:
+  R251's fence banks the q_death <= t honest form            got=True             want=True             CONSISTENT=True
+    q_death <= t at (16,4)                                   got=True             want=True             CONSISTENT=True
+    q_death <= t at (16,6)                                   got=True             want=True             CONSISTENT=True
+    q_death <= t at (16,8)                                   got=True             want=True             CONSISTENT=True
+    q_death <= t at (32,4)                                   got=True             want=True             CONSISTENT=True
+  R251's fence already forbids extrapolation in n            got=True             want=True             CONSISTENT=True
+  SO THE CORRECTION LANDS ON R252's HEADLINE, NOT ON R251's FENCE.
+  What R251 DOES lose is the stated GROUND of its live-side closure --
+  'death was measured where q is COMPARABLE TO t'.  At (16,8) q/t =
+  0.375 and the cell is dead, so death is NOT confined to q comparable
+  to t.  The closure's CONCLUSION is untouched here; its REASON is not.
+
+  AND THE REPLACEMENT IS NOT A LAW, IT IS A CONFOUND.  q_death takes the
+  values 3, 4, 4, 5 while t runs 4..8, n runs 16..32 and the sporadic
+  population runs from 408 to 11,505,022 -- FOUR AND A HALF ORDERS OF
+  MAGNITUDE FOR A SWING OF PLUS OR MINUS ONE.  The cell that dies
+  EARLIEST is also the cell with the SMALLEST population by far, which is
+  exactly what R269g's X = 1.14-1.39 says: deaths that size alone nearly
+  explains.  Four points, three t values, two n values, one visible
+  confound.  NO LAW IS FITTABLE.
+
+  WHAT THIS DOES TO BIT-GAIN, DERIVED AND NOT CARRIED.  R251's condition
+  is banked verbatim: 'WHAT WOULD MOVE IT OFF ZERO, ON THE RECORD: death
+  confirmed at a SECOND n with a q_death law whose extrapolation puts the
+  PRIZE cell on the dead side.'  It is CONJUNCTIVE:
+  R251's off-zero condition is in ROUTES verbatim            got=True             want=True             CONSISTENT=True
+    CLAUSE 1  death confirmed at a SECOND n ......... NOW SATISFIED
+              (R252 said 'was NOT confirmed'; this round confirms it)
+    CLAUSE 2  a q_death LAW whose extrapolation puts the prize
+              on the dead side ....................... NOT SATISFIED
+              -- and NOT for the reason R251 and R252 both gave.
+
+  THE DISTINCTION IS THE WHOLE POINT.  R251 and R252 said clause 2 fails
+  because the suggested law (death at q ~ t) puts the prize, at
+  q/t = 0.0079, on the LIVE side.  THAT REASON NO LONGER STANDS: the
+  q ~ t reading is refuted by (16,8).  Clause 2 fails today because
+  THERE IS NO LAW AT ALL -- and a missing law extrapolates nowhere, so
+  it cannot put the prize on the dead side.  BIT-GAIN 0.0000, on the
+  condition as written, but the corpus's stated GROUND for the
+  live-side conclusion is withdrawn and replaced with 'unfittable'.
+  prize q/t (q = 4096, t = 520192)                           got=0.0079           want=0.0079           CONSISTENT=True
+
+==============================================================================
+G  THE BY-PRODUCTS -- two banked lower bounds become exact
+==============================================================================
+  The pass produces the exact q=2 and q=3 census at no extra cost.
+  Both banked figures were LOWER BOUNDS from single witnesses; both are
+  now exact, and both exact values RESPECT the bound they replace:
+  P_max(32,4,q=2): exact >= banked lower bound               got=True             want=True             CONSISTENT=True
+    P_max(32,4,q=2) exact value admissible (1 mod 32)        got=1                want=1                CONSISTENT=True
+  P_max(32,4,q=3): exact >= banked lower bound               got=True             want=True             CONSISTENT=True
+    P_max(32,4,q=3) exact value admissible (1 mod 32)        got=1                want=1                CONSISTENT=True
+  q=3 admissible ledger printed in full                      got=True             want=True             CONSISTENT=True
+    R252's witness prime 97 is in it                         got=True             want=True             CONSISTENT=True
+    R252's witness prime 193 is in it                        got=True             want=True             CONSISTENT=True
+  So the two witnesses that REFUTED death at q=2 and q=3 are members of
+  the exact ledgers measured here -- the by-product is consistent with
+  the proof that preceded it, which is the check worth making.
+
+  DENSITIES: R252's samples 2.980e-03 and 1.639e-05 against the exact
+  3.056e-03 and 1.808e-05 -- both samples LOW by 3% and 10%, the sign
+  and size a 610,000-orbit draw would give.  CONFIRMS R252's sampling.
+  exact/sampled ratio at q=2                                 got=1.026            want=1.026            CONSISTENT=True
+  exact/sampled ratio at q=3                                 got=1.103            want=1.103            CONSISTENT=True
+
+  BIT-GAIN 0.0000.  NO ROUTE MINTED.
