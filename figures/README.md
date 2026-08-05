@@ -27,6 +27,7 @@ interpretation; names used are the corpus's banked names.
 | `universe_film.png` | One universe, run beginning to end: A's descent under R159's fold, one panel per level k = 0..6 (domains 64 → 1), each panel the folded values plus the band-limited render (R261's convention as fixed in `src/universe.py`, D = 16; Bernstein's budget asserted per level), annotated with the (64,4) tower's remaining budget ACCESSIBLE(k) and ledger bits LEDGER(k): 19.28/0.00 → 15.65/3.63 → 11.92/7.36 → 8.37/10.91 → 5.13/14.15 → 2.32/16.96 → 0.00/19.28. The terminal value is 4 = t (the fold preserves the sum). |
 | `atom_groundstate.png` | The crystal's own atom: the comb 1_{μ₈} ⊂ μ₆₄ — its 8 lit positions; its smooth rendered profile \|render\|² (band D = 16) whose 8 largest site values are exactly the comb sites (asserted); its exact spectrum, the dual comb — 8 discrete lines at the multiples of 8, height 8 (integer criterion). Re-asserted at n = 64 before drawing: \|supp f\|·\|supp f̂\| = 8·8 = 64 = n and Q = nB = 0 — both memberships of R119's banked intersection (the configurations playing both Gaussian-ground-state roles). A banked ground state with a smooth rendered cloud and a discrete native spectrum. |
 | `atom_excited.png` | Excitation analogues (R50's dictionary supplies the family name; each drawn fact is a banked comb fact): the translated comb 1_{μ₈+1} (a coset — in R119's intersection, DS equality and Q = 0, same dual-comb spectrum) and the modulated combs χ_j·1_{μ₈}, j = 1, 4 (spectrum translated exactly: 8 lines at r ≡ j mod 8), each with rendered \|render\|² and exact spectrum; every DS product 8·8 = 64 = n. The drawn family is discrete and native (index j ∈ Z/8 stepping the spectral comb line by line) — NOT a 1/n² Rydberg ladder; no such claim is made or implied (the crystal's banked energy ladder is linear in B — R263's frame). |
+| `fig17_two_spaces_one_matter.{svg,png}` | The same sixteen rendered points of μ₁₆ under two operators, with the numbers quoted from `experiments/ncg_wick_comb_out.txt` (builder 3708b2f, adjudicated R272) and nothing re-certified. Arc face: the Connes distance of D1 = S − I is the n-cycle path metric d₁(x,y) = min(\|x−y\|, n−\|x−y\|) exactly, at all 8 pairs. 2-adic face: the Connes distance of the shell operator D2 (diagonal in frequency, λ(r) = 2^{−v₂(r)} = 1/gcd(r,n)) is a function of v₂(x−y) alone, certified strictly decreasing 33.7221 > 13.4691 > 6.2781 > 2.9136 — an ultrametric, hence exactly a dendrogram, drawn as one with each merge height carrying its certified two-sided interval; 0 ultrametric violations of 3360 triples (interval-only audit 1120 certified satisfied / 0 violated / 2240 undecided, all of them exact ties decided by the proved unit-symmetry). Bridge: the 14 certified arc-order inversions of 28 comparable pairs — arc(0,8) = 8 maximal while d₂(0,8) is minimal, and d₂(0,1) = d₂(0,7) at arcs 1 ≠ 7, so arc-sorting is certifiably refuted. Insets: the exact rational kernel c(u)·256 = 171, −1, −5, −1, −21, −1, −5, −1, −85 with \|c(u)\| = (4^{v₂+1} − 1)/(3n²) off the diagonal, and the \|D1\| / \|D2\| sparsity contrast (two diagonals vs dense circulant — why one sup is an LP and the other is not); footer strip, the A.6 robustness run under λ(0) = 0. **The measured property is FAITHFULNESS, not discovery** — v₂ is an input to D2's spectrum, and the D1 control is part of the result. Rendered-side throughout: ℂ supplies the norm. |
 | `universe_ledger.png` | The same (64,4) run's bookkeeping: ACCESSIBLE(k) + LEDGER(k) = log₂ C(64,4) = 19.2773 bits at all seven levels (R157's columns computed from the measured level sizes 635376, 51336, 3876, 330, 35, 5, 1 — exhaustive over the weight-4 ensemble), the constant drawn as the dashed line; per-level erased bits 3.63, 3.73, 3.55, 3.24, 2.81, 2.32 (sum = the whole book); terminal ACCESSIBLE = 0.0000 bits (complete erasure at n = 2⁶). The universe's conservation law, exact at every step. |
 
 ## Variant notes (where a definition needed a choice)
@@ -65,6 +66,15 @@ interpretation; names used are the corpus's banked names.
   and coincide, 0 mismatches. "Death step" = smallest k ≥ 1 with
   fold^k 1_A = fold^k 1_B (R159's fold verbatim); the fold tower is run
   to domain 1.
+* **fig17, the drawn interval bands** — the certified two-sided intervals are
+  narrower than a pixel (widths 1.72e−04 down to 9.17e−07), so the bands are
+  drawn at minimum visible thickness with the true bounds and widths printed
+  beside them. The dendrogram's leaf order is the bit-reversal of 0..15, which
+  is what makes every 2-adic ball contiguous; the merge heights are the
+  measured class distances, never a uniform ladder. The r = 0 convention is
+  the transcript's primary one, λ(0) = 1/n (so v₂(0) := v₂(n) = 4 and the
+  u = 0 kernel bar is the diagonal, drawn muted and not a distance class);
+  the alternative λ(0) = 0 run is the footer strip.
 * **comb_receiver, window** — the window is gauge_orbits' band {r < D} at
   D = 4, which contains r = 0; since every comb occupies r = 0, visibility
   is split on the figure into the DC row and non-DC rows.
@@ -85,8 +95,17 @@ otherwise.  The distance from this demo to "hydrogen in space" is exactly
 **four named debts**, none of which is paid here — and they are not
 independent (debt ii partially waits on debt i):
 
-1. **3D space** — the crystal's geometry has no 3D; the 3D debt is a
-   first-class OPEN row (R261).
+1. **3D space** — the crystal's geometry has no 3D. The 3D row is
+   **neither open nor solved: R267 closed it by criterion (ii), scoped** —
+   the in-model question "how many *spatial* dimensions does the substrate
+   have" is NOT-POSABLE, because "spatial" presupposes distance and R91
+   *proves* the finite place has none; the missing structure is an
+   archimedean datum at the substrate (R44/R60.5). Two residues travel with
+   every citation: discrete dimension notions **are** posable and banked and
+   **none of them is 3**, and the one banked number that *is* 3 is R151's
+   **face count** (angular / radial / boundary), whose promotion R41.2
+   refuses. Nothing here supplies a 3 — **3 is a STAGE-2 INPUT (R265b),
+   never a derivation.**
 2. **The interaction layer** — a Coulomb term would live on the interaction
    layer, a named layer debt (R169), under R167's statics fence (a
    potential and a kernel, never a force); and the 1/r² exponent is the
@@ -143,6 +162,15 @@ Conventions (chosen deterministically, stated once):
   0 mismatches over all 62 pairs and the comb alive at all 6 levels
   (comb_resonance); dual-comb spectral supports and the honest codeword's
   {0,1,2,3} support re-asserted (comb_receiver).
+* fig17 (`fig17_two_spaces_one_matter.py`, three gates before drawing): the
+  exact rational kernel re-derived from λ(r) = 1/gcd(r,n) by integer
+  Ramanujan sums in exact `Fraction` arithmetic and matched against the
+  transcript at all 9 values, plus the closed form |c(u)| =
+  (4^{v₂+1} − 1)/(3n²) asserted off the diagonal; d₁ re-derived as
+  min(u, n−u) from the operator identity and matched at all 8 pairs; the
+  arc-order inversion count recomputed from the parsed class table (14 = 14
+  of 28 comparable pairs) and the three certified strict separations
+  re-checked. Everything else on the plate is quoted, not recomputed.
 * smallest-universe suite (`universe.validate_banked()`, run by every one
   of figs 12–16 before rendering): banked numbers reproduced — R119's comb
   check extended to n = 64 (\|supp f\|·\|supp f̂\| = 8·8 = 64 = n exactly,
