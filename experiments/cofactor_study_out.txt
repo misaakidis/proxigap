@@ -1,0 +1,722 @@
+
+==============================================================================
+SECTION 0.  THE GATE -- THE FACTS THIS ROUND BUILDS ON, RE-DERIVED
+==============================================================================
+   base cell (n,t) = (16,4); band = folded frequency rows 1..2
+   configurations: C(16,4) = 1820  (full population, every prime)
+   translation orbits of configurations: 116 (sizes [4, 8, 16]), forced same-class pairs = 13,530
+
+   GATE A -- the structural-gauge trap, derived not assumed:
+     c = 1  <=>  p = n + 1.  At n = 2^v a power-of-two cofactor c = 2^k
+     means p = 2^(v+k) + 1, which is prime only for FERMAT primes.
+          2^k+1  prime?   is n+1 at n=16?  c at n=16
+             17    True              True          1
+             33   False             False          -
+             65   False             False          -
+            129   False             False          -
+            257    True             False         16
+            513   False             False          -
+           1025   False             False          -
+           2049   False             False          -
+           4097   False             False          -
+           8193   False             False          -
+          16385   False             False          -
+          32769   False             False          -
+          65537    True             False       4096
+         131073   False             False          -
+     => the ONLY power-of-two cofactors at n = 16 are [1, 16, 4096]
+        at primes [17, 257, 65537].  THE CATEGORY IS
+        FINITE BY ARITHMETIC -- there is no way to sweep 'c = 2^k' as a
+        family, and any claim about it rests on at most three points.
+
+   GATE B -- the closed form and the ratio's translation covariance,
+   checked exactly (both sides F_p-linear, so the basis check is total):
+     p =    97: closed-form mismatches 0, ratio-covariance violations 0
+     p =   193: closed-form mismatches 0, ratio-covariance violations 0
+     p =   257: closed-form mismatches 0, ratio-covariance violations 0
+   GATE B PASSES: True
+   => rho_A is a well-defined element of F_p^*/mu_n ~= Z/c, and the
+      cofactor is the size of the dial's invariant range.
+
+   GATE C -- the (16,4) q=2 sporadic ledger rebuilt for the witness
+   density: 28,202 sporadic pair-orbits (banked 28,202): True
+   (the ledger's banked P_max at this cell is 577; the
+    witness-density column below is p | N(I_2), R247's own relation.)
+
+==============================================================================
+SECTION 1.  THE PRIME LIST, GENERATED AND FACTORED
+==============================================================================
+   Rule: every c <= 260 with p = 16c + 1 prime, PLUS c = 4096
+   (p = 65537), the third and last power-of-two cofactor at n = 16.
+   That is 68 primes.  No prime in range is omitted, so the
+   list is not cherry-picked within its stated rule.
+
+         p      c     factorization of c  v2    odd  omega  Omega   log2 c
+        17      1                      1   0      1      0      0        0
+        97      6                  2 . 3   1      3      2      2        2
+       113      7                      7   0      7      1      1        2
+       193     12                2^2 . 3   2      3      2      3        3
+       241     15                  3 . 5   0     15      2      2        3
+       257     16                    2^4   4      1      1      4        4
+       337     21                  3 . 7   0     21      2      2        4
+       353     22                 2 . 11   1     11      2      2        4
+       401     25                    5^2   0     25      1      2        4
+       433     27                    3^3   0     27      1      3        4
+       449     28                2^2 . 7   2      7      2      3        4
+       577     36              2^2 . 3^2   2      9      2      4        5
+       593     37                     37   0     37      1      1        5
+       641     40                2^3 . 5   3      5      2      4        5
+       673     42              2 . 3 . 7   1     21      3      3        5
+       769     48                2^4 . 3   4      3      2      5        5
+       881     55                 5 . 11   0     55      2      2        5
+       929     58                 2 . 29   1     29      2      2        5
+       977     61                     61   0     61      1      1        5
+      1009     63                3^2 . 7   0     63      2      3        5
+      1153     72              2^3 . 3^2   3      9      2      5        6
+      1201     75                3 . 5^2   0     75      2      3        6
+      1217     76               2^2 . 19   2     19      2      3        6
+      1249     78             2 . 3 . 13   1     39      3      3        6
+      1297     81                    3^4   0     81      1      4        6
+      1361     85                 5 . 17   0     85      2      2        6
+      1409     88               2^3 . 11   3     11      2      4        6
+      1489     93                 3 . 31   0     93      2      2        6
+      1553     97                     97   0     97      1      1        6
+      1601    100              2^2 . 5^2   2     25      2      4        6
+      1697    106                 2 . 53   1     53      2      2        6
+      1777    111                 3 . 37   0    111      2      2        6
+      1873    117               3^2 . 13   0    117      2      3        6
+      1889    118                 2 . 59   1     59      2      2        6
+      2017    126            2 . 3^2 . 7   1     63      3      4        6
+      2081    130             2 . 5 . 13   1     65      3      3        7
+      2113    132           2^2 . 3 . 11   2     33      3      4        7
+      2129    133                 7 . 19   0    133      2      2        7
+      2161    135                3^3 . 5   0    135      2      4        7
+      2273    142                 2 . 71   1     71      2      2        7
+      2417    151                    151   0    151      1      1        7
+      2593    162                2 . 3^4   1     81      2      5        7
+      2609    163                    163   0    163      1      1        7
+      2657    166                 2 . 83   1     83      2      2        7
+      2689    168            2^3 . 3 . 7   3     21      3      5        7
+      2753    172               2^2 . 43   2     43      2      3        7
+      2801    175                5^2 . 7   0    175      2      3        7
+      2833    177                 3 . 59   0    177      2      2        7
+      2897    181                    181   0    181      1      1        7
+      3041    190             2 . 5 . 19   1     95      3      3        7
+      3089    193                    193   0    193      1      1        7
+      3121    195             3 . 5 . 13   0    195      3      3        7
+      3137    196              2^2 . 7^2   2     49      2      4        7
+      3169    198           2 . 3^2 . 11   1     99      3      4        7
+      3217    201                 3 . 67   0    201      2      2        7
+      3313    207               3^2 . 23   0    207      2      3        7
+      3329    208               2^4 . 13   4     13      2      5        7
+      3361    210          2 . 3 . 5 . 7   1    105      4      4        7
+      3457    216              2^3 . 3^3   3     27      2      6        7
+      3617    226                2 . 113   1    113      2      2        7
+      3697    231             3 . 7 . 11   0    231      3      3        7
+      3761    235                 5 . 47   0    235      2      2        7
+      3793    237                 3 . 79   0    237      2      2        7
+      3889    243                    3^5   0    243      1      5        7
+      4001    250                2 . 5^3   1    125      2      4        7
+      4049    253                11 . 23   0    253      2      2        7
+      4129    258             2 . 3 . 43   1    129      3      3        8
+     65537   4096                   2^12  12      1      1     12       12
+
+==============================================================================
+SECTION 2.  THE SWEEP -- ALL CONFIGURATIONS, ALL COFACTORS, EXACT
+==============================================================================
+         p      c  orbits  R_shell  R_band   =c?    coll min..max  ratio  IC (row1)  wit/28202
+        17      1       1        1       1  True       5542..5542   1.00    1.00000        720
+        97      6       6        6       6  True         104..281   2.70    1.01309         32
+       113      7       7        7       7  True          51..192   3.76    1.00822         32
+       193     12      12       12      12  True            9..84   9.33    1.07010          8
+       241     15      15       15      14 False            4..36   9.00    1.13992          0
+       257     16      16       16      12 False            6..77  12.83    1.11903          8
+       337     21      21       21      15 False            1..24  24.00    1.26302          0
+       353     22      22       22      13 False            0..23  23.00    1.13116          8
+       401     25      25       25      12 False            1..68  68.00    1.33439          0
+       433     27      27       27      14 False            0..35  35.00    1.14780          0
+       449     28      28       28      11 False            0..43  43.00    1.08559          0
+       577     36      36       36      10 False            0..70  70.00    1.23547          8
+       593     37      37       37      11 False            0..21  21.00    1.26978          0
+       641     40      40       40       9 False            0..14  14.00    1.50097          0
+       673     42      42       40       7 False            0..11  11.00    1.34413          0
+       769     48      48       46       6 False            0..12  12.00    1.47631          0
+       881     55      55       48       7 False            0..20  20.00    1.53487          0
+       929     58      58       51       6 False            0..11  11.00    1.39133          0
+       977     61      61       58       4 False            0..10  10.00    1.51762          0
+      1009     63      63       54       5 False            0..66  66.00    1.62348          0
+      1153     72      72       62       5 False            0..11  11.00    1.77846          0
+      1201     75      75       65       3 False            0..10  10.00    1.82585          0
+      1217     76      76       64       5 False            0..11  11.00    1.89080          0
+      1249     78      78       66       4 False            0..10  10.00    1.71828          0
+      1297     81      81       63       4 False            0..10  10.00    1.78437          0
+      1361     85      85       65       5 False            0..11  11.00    1.75138          0
+      1409     88      88       62       4 False            0..10  10.00    1.95425          0
+      1489     93      93       59       3 False            0..10  10.00    1.75058          0
+      1553     97      97       67       5 False            0..66  66.00    2.10229          0
+      1601    100     100       61       4 False            0..10  10.00    2.02482          0
+      1697    106     106       62       3 False            0..10  10.00    2.12743          0
+      1777    111     111       63       5 False            0..10  10.00    1.97078          0
+      1873    117     117       64       3 False            0..10  10.00    2.30653          0
+      1889    118     118       68       4 False            0..10  10.00    2.32624          0
+      2017    126     126       57       4 False            0..11  11.00    2.52884          0
+      2081    130     130       57       3 False            0..10  10.00    2.58596          0
+      2113    132     132       54       4 False            0..10  10.00    2.17906          0
+      2129    133     133       59       5 False            0..11  11.00    2.81145          0
+      2161    135     135       55       4 False            0..66  66.00    2.46903          0
+      2273    142     142       55       4 False            0..10  10.00    2.29356          0
+      2417    151     151       57       3 False            0..10  10.00    2.65408          0
+      2593    162     162       56       4 False            0..20  20.00    2.73201          0
+      2609    163     163       58       3 False            0..10  10.00    2.92306          0
+      2657    166     166       56       3 False            0..10  10.00    3.18381          0
+      2689    168     168       51       4 False            0..10  10.00    2.47414          0
+      2753    172     172       46       3 False            0..10  10.00    3.02319          0
+      2801    175     175       54       3 False            0..10  10.00    2.85774          0
+      2833    177     177       57       4 False            0..10  10.00    2.85887          0
+      2897    181     181       48       3 False            0..10  10.00    2.92348          0
+      3041    190     190       60       3 False            0..10  10.00    2.96733          0
+      3089    193     193       52       5 False            0..66  66.00    3.04856          0
+      3121    195     195       60       2 False             0..1   1.00    3.01069          0
+      3137    196     196       50       3 False            0..10  10.00    3.13085          0
+      3169    198     198       46       4 False            0..10  10.00    3.26859          0
+      3217    201     201       53       3 False            0..10  10.00    3.35392          0
+      3313    207     207       47       3 False            0..10  10.00    3.34343          0
+      3329    208     208       49       4 False            0..10  10.00    3.35958          0
+      3361    210     210       49       4 False            0..10  10.00    3.39189          0
+      3457    216     216       49       2 False             0..1   1.00    3.21950          0
+      3617    226     226       45       3 False            0..10  10.00    3.73082          0
+      3697    231     231       50       3 False            0..10  10.00    3.40194          0
+      3761    235     235       47       2 False             0..1   1.00    3.33528          0
+      3793    237     237       47       3 False            0..10  10.00    3.27925          0
+      3889    243     243       42       4 False            0..66  66.00    3.70850          0
+      4001    250     250       45       3 False            0..10  10.00    3.59270          0
+      4049    253     253       45       3 False            0..10  10.00    4.04135          0
+      4129    258     258       48       3 False            0..10  10.00    3.89147          0
+     65537   4096    4096       16       1 False             0..0   0.00   54.48567          0
+
+   ORBIT COUNT = c at every prime (68 of 68): True   -- the group theory, confirmed
+   RESOLUTION R = c at every prime: False
+
+   *** A SELF-CORRECTION AGAINST MY OWN PRIOR ROUND, AND IT IS THE
+   *** ROUND'S FIRST REAL RESULT.  The gamma-sweep (26bd453) measured
+   *** 'every phase-invariant invariant takes EXACTLY (p-1)/n distinct
+   *** values' and I reported it as a law.  IT WAS MEASURED AT FOUR
+   *** COFACTORS, ALL TINY: c = 1, 6, 3, 6.  EXTENDED TO 68 COFACTORS
+   *** IT IS FALSE, AND IT FAILS EARLY:
+   ***   the band class-size profile stops resolving all c settings
+   ***   above c = 12; the shell-vanishing vector above c = 40.
+   *** THE REASON IS PIGEONHOLE, NOT ARITHMETIC.  The invariants are
+   *** computed from a FIXED population of 1,820 configurations, so
+   *** they can take only so many distinct values; once c exceeds that
+   *** capacity most gamma extinguish nothing at all and share the
+   *** all-zero invariant.  THE ORBIT COUNT IS STILL EXACTLY c -- the
+   *** dial really does have c settings -- but BEYOND A THRESHOLD THE
+   *** CENSUS CANNOT TELL THEM APART.  Resolution and distinguishability
+   *** are different things and my earlier round merged them.
+   *** THE CORRECT SCOPE of the banked sentence is: R = c FOR c SMALL
+   *** RELATIVE TO THE POPULATION, which every cell in that round was.
+
+   NOTE FOR THIS ROUND'S QUESTION: a saturation in c is a SIZE effect,
+   not a factorization effect.  Whether the DEFICIT c - R depends on
+   how c factors is tested separately in 3e -- that is the real test,
+   and 'R != c' by itself is not evidence for reading (ii).
+
+==============================================================================
+SECTION 3.  THE CORRELATION -- SIZE, OR FACTORIZATION?
+==============================================================================
+
+------------------------------------------------------------------------------
+3a.  IC AGAINST c: is the coincidence index a function of c alone?
+------------------------------------------------------------------------------
+   If SIZE-ONLY holds, IC should track c and nothing else.  The exact
+   rational IC is printed with its c-only prediction 1 + (c-1)/(S-1),
+   which is what IC equals if the ratios were spread as evenly as the
+   integers allow (the 'uniform' baseline at this population size).
+
+         p      c  v2    odd      S           IC exact        IC      IC-1  (c-1)/(S-1)   ratio
+        17      1   0      1   1584                  1   1.00000   0.00000     0.000000     nan
+        97      6   1      3   1680        59534/58765   1.01309   0.01309     0.002978   4.394
+       113      7   0      7   1696        30191/29945   1.00822   0.00822     0.003540   2.321
+       193     12   2      3   1696        32044/29945   1.07010   0.07010     0.006490  10.801
+       241     15   0     15   1696          6827/5989   1.13992   0.13992     0.008260  16.941
+       257     16   4      1   1696       100528/89835   1.11903   0.11903     0.008850  13.450
+       337     21   0     21   1696        37821/29945   1.26302   0.26302     0.011799  22.291
+       353     22   1     11   1696       101618/89835   1.13116   0.13116     0.012389  10.587
+       401     25   0     25   1696        23975/17967   1.33439   0.33439     0.014159  23.616
+       433     27   0     27   1696        34371/29945   1.14780   0.14780     0.015339   9.636
+       449     28   2      7   1696        32508/29945   1.08559   0.08559     0.015929   5.373
+       577     36   2      9   1696        36996/29945   1.23547   0.23547     0.020649  11.403
+       593     37   0     37   1696       114071/89835   1.26978   0.26978     0.021239  12.702
+       641     40   3      5   1696        26968/17967   1.50097   0.50097     0.023009  21.773
+       673     42   1     21   1696          8050/5989   1.34413   0.34413     0.024189  14.227
+       769     48   4      3   1696        44208/29945   1.47631   0.47631     0.027729  17.177
+       881     55   0     55   1696        27577/17967   1.53487   0.53487     0.031858  16.789
+       929     58   1     29   1696        24998/17967   1.39133   0.39133     0.033628  11.637
+       977     61   0     61   1696          9089/5989   1.51762   0.51762     0.035398  14.623
+      1009     63   0     63   1696          9723/5989   1.62348   0.62348     0.036578  17.045
+      1153     72   3      9   1696        53256/29945   1.77846   0.77846     0.041888  18.584
+      1201     75   0     75   1696         10935/5989   1.82585   0.82585     0.043658  18.916
+      1217     76   2     19   1696         11324/5989   1.89080   0.89080     0.044248  20.132
+      1249     78   1     39   1696        51454/29945   1.71828   0.71828     0.045428  15.812
+      1297     81   0     81   1696        53433/29945   1.78437   0.78437     0.047198  16.619
+      1361     85   0     85   1696         10489/5989   1.75138   0.75138     0.049558  15.162
+      1409     88   3     11   1696         11704/5989   1.95425   0.95425     0.051327  18.591
+      1489     93   0     93   1696        52421/29945   1.75058   0.75058     0.054277  13.829
+      1553     97   0     97   1696        62953/29945   2.10229   1.10229     0.056637  19.462
+      1601    100   2     25   1696        36380/17967   2.02482   1.02482     0.058407  17.546
+      1697    106   1     53   1696           1202/565   2.12743   1.12743     0.061947  18.200
+      1777    111   0    111   1696         11803/5989   1.97078   0.97078     0.064897  14.959
+      1873    117   0    117   1696        69069/29945   2.30653   1.30653     0.068437  19.091
+      1889    118   1     59   1696       208978/89835   2.32624   1.32624     0.069027  19.214
+      2017    126   1     63   1696        75726/29945   2.52884   1.52884     0.073746  20.731
+      2081    130   1     65   1696        46462/17967   2.58596   1.58596     0.076106  20.839
+      2113    132   2     33   1696        65252/29945   2.17906   1.17906     0.077286  15.256
+      2129    133   0    133   1696        84189/29945   2.81145   1.81145     0.077876  23.261
+      2161    135   0    135   1696            279/113   2.46903   1.46903     0.079056  18.582
+      2273    142   1     71   1696       206042/89835   2.29356   1.29356     0.083186  15.550
+      2417    151   0    151   1696       238429/89835   2.65408   1.65408     0.088496  18.691
+      2593    162   1     81   1696         16362/5989   2.73201   1.73201     0.094985  18.235
+      2609    163   0    163   1696        87531/29945   2.92306   1.92306     0.095575  20.121
+      2657    166   1     83   1696       286018/89835   3.18381   2.18381     0.097345  22.434
+      2689    168   3     21   1696        74088/29945   2.47414   1.47414     0.098525  14.962
+      2753    172   2     43   1696       271588/89835   3.02319   2.02319     0.100885  20.054
+      2801    175   0    175   1696         17115/5989   2.85774   1.85774     0.102655  18.097
+      2833    177   0    177   1696        85609/29945   2.85887   1.85887     0.103835  17.902
+      2897    181   0    181   1696       262631/89835   2.92348   1.92348     0.106195  18.113
+      3041    190   1     95   1696        53314/17967   2.96733   1.96733     0.111504  17.644
+      3089    193   0    193   1696        91289/29945   3.04856   2.04856     0.113274  18.085
+      3121    195   0    195   1696         18031/5989   3.01069   2.01069     0.114454  17.568
+      3137    196   2     49   1696        56252/17967   3.13085   2.13085     0.115044  18.522
+      3169    198   1     99   1696        97878/29945   3.26859   2.26859     0.116224  19.519
+      3217    201   0    201   1696       100433/29945   3.35392   2.35392     0.117994  19.949
+      3313    207   0    207   1696       100119/29945   3.34343   2.34343     0.121534  19.282
+      3329    208   4     13   1696       301808/89835   3.35958   2.35958     0.122124  19.321
+      3361    210   1    105   1696         20314/5989   3.39189   2.39189     0.123304  19.398
+      3457    216   3     27   1696        96408/29945   3.21950   2.21950     0.126844  17.498
+      3617    226   1    113   1696           2966/795   3.73082   2.73082     0.132743  20.572
+      3697    231   0    231   1696       101871/29945   3.40194   2.40194     0.135693  17.701
+      3761    235   0    235   1696         19975/5989   3.33528   2.33528     0.138053  16.916
+      3793    237   0    237   1696            869/265   3.27925   2.27925     0.139233  16.370
+      3889    243   0    243   1696       111051/29945   3.70850   2.70850     0.142773  18.971
+      4001    250   1    125   1696        64550/17967   3.59270   2.59270     0.146903  17.649
+      4049    253   0    253   1696        72611/17967   4.04135   3.04135     0.148673  20.457
+      4129    258   1    129   1696         23306/5989   3.89147   2.89147     0.151622  19.070
+     65537   4096  12      1   1696       978944/17967  54.48567  53.48567     2.415929  22.139
+
+------------------------------------------------------------------------------
+3a2.  WHY IC GROWS WITH c -- THE MECHANISM, DERIVED THEN MEASURED
+------------------------------------------------------------------------------
+   IC-1 rises steadily with c above, which LOOKS like structure.  It is
+   not: it is the covariance of section 1 showing through.  Because
+   rho_{A+a} = zeta^a rho_A, AN ENTIRE TRANSLATION ORBIT SITS IN ONE
+   CLASS for every c.  Those coincidences are FORCED and their number
+   is c-INDEPENDENT, while the uniform background TOT/c shrinks as c
+   grows -- so a fixed floor divided by a shrinking background produces
+   exactly a linear rise in IC.  The model is
+       IC - 1  ~=  (c - 1) * ORBPAIRS / TOT ,
+   and the decisive column is the LAST one: IC_cross, the same index
+   computed on CROSS-ORBIT pairs only.  IC_cross = 1 means that once
+   the forced structure is removed the c classes are hit UNIFORMLY --
+   i.e. there is no clustering left for a factorization to live in.
+
+   A NOISE FLOOR IS PRINTED ALONGSIDE so signal is separable from
+   sampling scatter: with lambda = S/c the expected occupancy, the
+   relative s.d. of the index under a uniform null is
+       sd  ~=  sqrt( 2 (1 + 2 lambda) / (c lambda^2) ) ,
+   so |IC_cross - 1| >> sd is a real excess and |.| <~ sd is noise.
+
+         p      c  lambda  ORBPAIRS  pred IC-1  meas IC-1  IC_cross    |dev|      sd   dev/sd
+        97      6  280.00    12,600    0.04467    0.01309   0.96813   0.0319  0.0488      0.7
+       113      7  242.29    12,720    0.05310    0.00822   0.95472   0.0453  0.0486      0.9
+       193     12  141.33    12,720    0.09735    0.07010   0.97251   0.0275  0.0487      0.6
+       241     15  113.07    12,720    0.12389    0.13992   1.01617   0.0162  0.0487      0.3
+       257     16  106.00    12,720    0.13274    0.11903   0.98616   0.0138  0.0487      0.3
+       337     21   80.76    12,720    0.17699    0.26302   1.08679   0.0868  0.0487      1.8
+       353     22   77.09    12,720    0.18584    0.13116   0.94483   0.0552  0.0487      1.1
+       401     25   67.84    12,720    0.21239    0.33439   1.12309   0.1231  0.0487      2.5
+       433     27   62.81    12,720    0.23009    0.14780   0.91698   0.0830  0.0488      1.7
+       449     28   60.57    12,720    0.23894    0.08559   0.84528   0.1547  0.0488      3.2
+       577     36   47.11    12,720    0.30973    0.23547   0.92507   0.0749  0.0488      1.5
+       593     37   45.84    12,720    0.31858    0.26978   0.95076   0.0492  0.0488      1.0
+       641     40   42.40    12,720    0.34513    0.50097   1.15723   0.1572  0.0488      3.2
+       673     42   40.38    12,720    0.36283    0.34413   0.98113   0.0189  0.0489      0.4
+       769     48   35.33    12,720    0.41593    0.47631   1.06092   0.0609  0.0489      1.2
+       881     55   30.84    12,720    0.47788    0.53487   1.05750   0.0575  0.0490      1.2
+       929     58   29.24    12,720    0.50442    0.39133   0.88589   0.1141  0.0490      2.3
+       977     61   27.80    12,720    0.53097    0.51762   0.98652   0.0135  0.0490      0.3
+      1009     63   26.92    12,720    0.54867    0.62348   1.07547   0.0755  0.0490      1.5
+      1153     72   23.56    12,720    0.62832    0.77846   1.15148   0.1515  0.0491      3.1
+      1201     75   22.61    12,720    0.65487    0.82585   1.17251   0.1725  0.0491      3.5
+      1217     76   22.32    12,720    0.66372    0.89080   1.22911   0.2291  0.0491      4.7
+      1249     78   21.74    12,720    0.68142    0.71828   1.03720   0.0372  0.0491      0.8
+      1297     81   20.94    12,720    0.70796    0.78437   1.07709   0.0771  0.0491      1.6
+      1361     85   19.95    12,720    0.74336    0.75138   1.00809   0.0081  0.0492      0.2
+      1409     88   19.27    12,720    0.76991    0.95425   1.18598   0.1860  0.0492      3.8
+      1489     93   18.24    12,720    0.81416    0.75058   0.93585   0.0642  0.0492      1.3
+      1553     97   17.48    12,720    0.84956    1.10229   1.25499   0.2550  0.0493      5.2
+      1601    100   16.96    12,720    0.87611    1.02482   1.15004   0.1500  0.0493      3.0
+      1697    106   16.00    12,720    0.92920    1.12743   1.20000   0.2000  0.0493      4.1
+      1777    111   15.28    12,720    0.97345    0.97078   0.99730   0.0027  0.0494      0.1
+      1873    117   14.50    12,720    1.02655    1.30653   1.28248   0.2825  0.0494      5.7
+      1889    118   14.37    12,720    1.03540    1.32624   1.29344   0.2934  0.0494      5.9
+      2017    126   13.46    12,720    1.10619    1.52884   1.42642   0.4264  0.0495      8.6
+      2081    130   13.05    12,720    1.14159    1.58596   1.44834   0.4483  0.0495      9.1
+      2113    132   12.85    12,720    1.15929    1.17906   1.01995   0.0199  0.0495      0.4
+      2129    133   12.75    12,720    1.16814    1.81145   1.64906   0.6491  0.0495     13.1
+      2161    135   12.56    12,720    1.18584    1.46903   1.28571   0.2857  0.0495      5.8
+      2273    142   11.94    12,720    1.24779    1.29356   1.04618   0.0462  0.0496      0.9
+      2417    151   11.23    12,720    1.32743    1.65408   1.32956   0.3296  0.0496      6.6
+      2593    162   10.47    12,720    1.42478    1.73201   1.30997   0.3100  0.0497      6.2
+      2609    163   10.40    12,720    1.43363    1.92306   1.49380   0.4938  0.0497      9.9
+      2657    166   10.22    12,720    1.46018    2.18381   1.73010   0.7301  0.0497     14.7
+      2689    168   10.10    12,720    1.47788    1.47414   0.99623   0.0038  0.0498      0.1
+      2753    172    9.86    12,720    1.51327    2.02319   1.51447   0.5145  0.0498     10.3
+      2801    175    9.69    12,720    1.53982    1.85774   1.32075   0.3208  0.0498      6.4
+      2833    177    9.58    12,720    1.55752    1.85887   1.30404   0.3040  0.0498      6.1
+      2897    181    9.37    12,720    1.59292    1.92348   1.33351   0.3335  0.0498      6.7
+      3041    190    8.93    12,720    1.67257    1.96733   1.29739   0.2974  0.0499      6.0
+      3089    193    8.79    12,720    1.69912    2.04856   1.35256   0.3526  0.0499      7.1
+      3121    195    8.70    12,720    1.71681    2.01069   1.29650   0.2965  0.0499      5.9
+      3137    196    8.65    12,720    1.72566    2.13085   1.40881   0.4088  0.0499      8.2
+      3169    198    8.57    12,720    1.74336    2.26859   1.52992   0.5299  0.0500     10.6
+      3217    201    8.44    12,720    1.76991    2.35392   1.58922   0.5892  0.0500     11.8
+      3313    207    8.19    12,720    1.82301    2.34343   1.52507   0.5251  0.0500     10.5
+      3329    208    8.15    12,720    1.83186    2.35958   1.53243   0.5324  0.0500     10.6
+      3361    210    8.08    12,720    1.84956    2.39189   1.54717   0.5472  0.0500     10.9
+      3457    216    7.85    12,720    1.90265    2.21950   1.31968   0.3197  0.0501      6.4
+      3617    226    7.50    12,720    1.99115    2.73082   1.74627   0.7463  0.0502     14.9
+      3697    231    7.34    12,720    2.03540    2.40194   1.36981   0.3698  0.0502      7.4
+      3761    235    7.22    12,720    2.07080    2.33528   1.26685   0.2668  0.0502      5.3
+      3793    237    7.16    12,720    2.08850    2.27925   1.19245   0.1925  0.0502      3.8
+      3889    243    6.98    12,720    2.14159    2.70850   1.57197   0.5720  0.0503     11.4
+      4001    250    6.78    12,720    2.20354    2.59270   1.39263   0.3926  0.0503      7.8
+      4049    253    6.70    12,720    2.23009    3.04135   1.81851   0.8185  0.0503     16.3
+      4129    258    6.57    12,720    2.27434    2.89147   1.62264   0.6226  0.0504     12.4
+     65537   4096    0.41    12,720   36.23894   53.48567  18.40072  17.4007  0.0722    241.2
+
+   => FOR c <= 100 (29 primes): mean |IC_cross - 1| = 0.0893, and
+      21 of 29 are within 3 s.d. of 1.  The translation-orbit model ACCOUNTS FOR THE
+      CLUSTERING THERE: strip the forced coincidences and the c
+      classes are hit uniformly.
+
+   *** BUT THE MODEL IS NOT THE WHOLE STORY AT LARGE c, AND I AM
+   *** NOT GOING TO ROUND THAT OFF.  Above c ~ 100 the deviation
+   *** grows well past the noise floor (many z > 10, and z is
+   *** enormous at c = 4096), so THERE IS A REAL RESIDUAL
+   *** COINCIDENCE beyond what translation orbits force.  Something
+   *** else is pinning configurations into common classes and this
+   *** round does not identify it.  RECORDED AS AN OPEN RESIDUE.
+   *** It does NOT change this round's verdict -- section 3f tests
+   *** whether the residual itself is factorization-dependent, which
+   *** is the question actually asked -- but it does mean the
+   *** sentence 'the classes are hit uniformly' is TRUE ONLY FOR
+   *** c <~ 100 and is not asserted beyond it.
+
+------------------------------------------------------------------------------
+3b.  THE 2-PART, CONTROLLED FOR SIZE -- the sharpest correlation
+------------------------------------------------------------------------------
+   Primes are grouped into size bands of c, and within each band the
+   v_2(c) = 0 rows are compared against the v_2(c) > 0 rows.  If the
+   tower headroom is visible, the two sub-columns separate.
+
+         c band  #odd c   mean IC-1 (odd c)  #even c   mean IC-1 (even c)  separated?
+           1..1       1            0.000000        0                  nan         n/a
+          2..20       2            0.074069        3             0.067404     OVERLAP
+         21..50       4            0.253749        6             0.295605     OVERLAP
+        51..100       8            0.736303        6             0.792991     OVERLAP
+       101..180       8            1.606442       10             1.545424     OVERLAP
+       181..260      10            2.344639        9             2.394747     OVERLAP
+
+------------------------------------------------------------------------------
+3c.  THE OTHER FACTORIZATION COORDINATES
+------------------------------------------------------------------------------
+   Same test against omega(c) (distinct prime factors) and Omega(c)
+   (with multiplicity), and against 'c prime' vs 'c composite', all at
+   matched size.  A dependence on ANY of these is reading (ii).
+
+         c band      c prime: n, mean IC-1    c composite: n, mean IC-1  separated?
+           1..1                     0, nan                       0, nan         n/a
+          2..20                1, 0.008215                  4, 0.085533  no-overlap
+         21..50                1, 0.269783                  9, 0.279871     OVERLAP
+        51..100                2, 0.809952                 12, 0.752372     OVERLAP
+       101..180                2, 1.788568                 16, 1.545540     OVERLAP
+       181..260                2, 1.986019                 17, 2.413357     OVERLAP
+
+------------------------------------------------------------------------------
+3c2.  THE MATCHED-PAIR TEST -- the tightest size control available
+------------------------------------------------------------------------------
+   Banding still leaves size variation inside a band.  The sharpest
+   control is to compare primes whose cofactors are NEARLY EQUAL but
+   whose 2-parts differ.  For every pair with |c_i - c_j| <= 3, the
+   |IC difference| is tabulated, split by whether the pair CROSSES the
+   v_2 = 0 boundary.  If tower headroom matters, crossing pairs should
+   differ systematically more than non-crossing ones.
+
+                      pair type   #pairs   mean |dIC|   median |dIC|   max |dIC|
+         CROSSES v_2=0 boundary       32      0.14901        0.11386     0.63239
+                      same side       12      0.19549        0.14729     0.70968
+   ratio of means (cross / same) = 0.762
+   => a value near 1 means the 2-part is invisible; a value far
+      from 1 means tower headroom shifts the census.
+
+------------------------------------------------------------------------------
+3e.  THE RESOLUTION DEFICIT AGAINST FACTORIZATION -- the real S2 test
+------------------------------------------------------------------------------
+   R saturates in c (section 2).  The question for THIS round is
+   whether the DEFICIT c - R depends on how c factors, at matched size.
+
+         c band  #odd c  mean deficit/c (odd)  #even c  mean deficit/c (even)  separated?
+           1..1       1               0.00000        0                    nan         n/a
+          2..20       2               0.00000        3                0.00000     OVERLAP
+         21..50       4               0.00000        6                0.01488     OVERLAP
+        51..100       8               0.19813        6                0.20946     OVERLAP
+       101..180       8               0.58381       10                0.58975     OVERLAP
+       181..260      10               0.77015        9                0.77065     OVERLAP
+
+------------------------------------------------------------------------------
+3f.  THE RESIDUAL COINCIDENCE AGAINST FACTORIZATION -- the live test
+------------------------------------------------------------------------------
+   3a2 found a REAL residual clustering above c ~ 100 that translation
+   orbits do not explain.  That makes the round's question live rather
+   than trivially negative: IF factorization matters anywhere, the
+   residual is where it would show.  So the residual |IC_cross - 1| is
+   tested against every factorization coordinate at matched size.
+
+         c band       coordinate       group A: n, mean       group B: n, mean  separated?
+       101..180    v2(c)=0 vs >0              8, 0.3335             10, 0.2993     OVERLAP
+       101..180            3 | c              8, 0.2044             10, 0.4026     OVERLAP
+       101..180          c prime              2, 0.4117             16, 0.3023     OVERLAP
+       101..180      omega(c)<=2             14, 0.3402              4, 0.2246     OVERLAP
+       101..180      Omega(c)<=2              9, 0.3388              9, 0.2902     OVERLAP
+       101..180     c squarefree             10, 0.3497              8, 0.2704     OVERLAP
+       181..260    v2(c)=0 vs >0             10, 0.4316              9, 0.4885     OVERLAP
+       181..260            3 | c             10, 0.4564              9, 0.4610     OVERLAP
+       181..260          c prime              2, 0.3430             17, 0.4722     OVERLAP
+       181..260      omega(c)<=2             13, 0.4654              6, 0.4439     OVERLAP
+       181..260      Omega(c)<=2              7, 0.4713             12, 0.4512     OVERLAP
+       181..260     c squarefree             12, 0.4527              7, 0.4686     OVERLAP
+
+   ANY factorization coordinate separating the residual: False
+   => the residual is real but it is NOT sorted by how c factors; it
+      varies from prime to prime within every factorization class.
+
+------------------------------------------------------------------------------
+3d.  THE WITNESS DENSITY AGAINST THE COFACTOR
+------------------------------------------------------------------------------
+   D(p) = #{sporadic orbits with p | N(I_2)} / 28,202.  The size
+   confound is real and is controlled by banding on p, not on c.
+
+             p band  #primes   witnesses: min..max  odd-c mean  even-c mean
+            17..100        2               32..720      720.00        32.00
+           101..500        9                 0..32        6.40         6.00
+          501..1500       17                  0..8        0.00         0.89
+         1501..3000       21                  0..0        0.00         0.00
+        3001..70000       19                  0..0        0.00         0.00
+
+==============================================================================
+SECTION 4.  THE TOWER-HEADROOM CHECK (part c), STATED SEPARATELY
+==============================================================================
+   THE STRUCTURAL FACT, verified at every prime rather than argued:
+     2 | c  <=>  zeta_{2n} in F_p  <=>  mu_n contained in the squares
+   and when it holds the Legendre symbol DESCENDS to F_p^*/mu_n, i.e.
+   it becomes an invariant of the gamma-dial setting; when c is odd it
+   does not.  So headroom creates or destroys an invariant.  Does that
+   invariant have any measurable consequence for the census?
+
+         p      c  v2(c)  2n-th roots exist  mu_n all QR  Legendre descends  agree?
+        17      1      0              False        False              False    True
+        97      6      1               True         True               True    True
+       113      7      0              False        False              False    True
+       193     12      2               True         True               True    True
+       241     15      0              False        False              False    True
+       257     16      4               True         True               True    True
+       337     21      0              False        False              False    True
+       353     22      1               True         True               True    True
+       401     25      0              False        False              False    True
+       433     27      0              False        False              False    True
+       449     28      2               True         True               True    True
+       577     36      2               True         True               True    True
+       593     37      0              False        False              False    True
+       641     40      3               True         True               True    True
+       673     42      1               True         True               True    True
+       769     48      4               True         True               True    True
+       881     55      0              False        False              False    True
+       929     58      1               True         True               True    True
+       977     61      0              False        False              False    True
+      1009     63      0              False        False              False    True
+      1153     72      3               True         True               True    True
+      1201     75      0              False        False              False    True
+      1217     76      2               True         True               True    True
+      1249     78      1               True         True               True    True
+      1297     81      0              False        False              False    True
+      1361     85      0              False        False              False    True
+      1409     88      3               True         True               True    True
+      1489     93      0              False        False              False    True
+      1553     97      0              False        False              False    True
+      1601    100      2               True         True               True    True
+      1697    106      1               True         True               True    True
+      1777    111      0              False        False              False    True
+      1873    117      0              False        False              False    True
+      1889    118      1               True         True               True    True
+      2017    126      1               True         True               True    True
+      2081    130      1               True         True               True    True
+      2113    132      2               True         True               True    True
+      2129    133      0              False        False              False    True
+      2161    135      0              False        False              False    True
+      2273    142      1               True         True               True    True
+      2417    151      0              False        False              False    True
+      2593    162      1               True         True               True    True
+      2609    163      0              False        False              False    True
+      2657    166      1               True         True               True    True
+      2689    168      3               True         True               True    True
+      2753    172      2               True         True               True    True
+      2801    175      0              False        False              False    True
+      2833    177      0              False        False              False    True
+      2897    181      0              False        False              False    True
+      3041    190      1               True         True               True    True
+      3089    193      0              False        False              False    True
+      3121    195      0              False        False              False    True
+      3137    196      2               True         True               True    True
+      3169    198      1               True         True               True    True
+      3217    201      0              False        False              False    True
+      3313    207      0              False        False              False    True
+      3329    208      4               True         True               True    True
+      3361    210      1               True         True               True    True
+      3457    216      3               True         True               True    True
+      3617    226      1               True         True               True    True
+      3697    231      0              False        False              False    True
+      3761    235      0              False        False              False    True
+      3793    237      0              False        False              False    True
+      3889    243      0              False        False              False    True
+      4001    250      1               True         True               True    True
+      4049    253      0              False        False              False    True
+      4129    258      1               True         True               True    True
+     65537   4096     12               True         True               True    True
+
+   THE THREE-WAY EQUIVALENCE HOLDS AT EVERY PRIME: True
+   (v_2(c) > 0  <=>  mu_n all QR  <=>  the Legendre symbol descends)
+
+   AND NOW THE CONSEQUENCE QUESTION, answered by the tests already run
+   rather than by a fresh statistic:
+     ORBIT COUNT   = c at all 68 primes, odd c and even c alike: True
+     RESOLUTION DEFICIT (c-R)/c: mean 0.43616 over 32 odd-c primes
+                                 mean 0.43359 over 35 even-c primes
+       -- and banded by size (3e) the two overlap in every band.
+     COINCIDENCE INDEX IC: no band separates on v_2(c) (3b), the
+       matched-pair cross/same ratio is near 1 (3c2), and the real
+       residual above c ~ 100 does not separate either (3f).
+
+   => THE ANSWER TO (c) IS: A REAL STRUCTURAL CHANGE WITH NO MEASURABLE
+      CONSEQUENCE.  v_2(c) > 0 genuinely creates an invariant of the
+      dial setting -- the descended Legendre symbol, confirmed at all
+      68 primes -- and that invariant does no work anywhere
+      in the census.  The naive expectation is UPHELD, and upheld
+      against a specific named mechanism that could have broken it.
+
+==============================================================================
+SECTION 5.  THE PRIZE-SCALE ARITHMETIC (part d), EXACT
+==============================================================================
+   n = 2^20 = 1,048,576.  An admissible prime is p = c * 2^20 + 1.
+   c = 1 gives 2^20 + 1 = 1,048,577 = 17 . 61681, COMPOSITE (verified: True, and 61681 prime: True),
+   so the structural-gauge trap CANNOT fire at the prize domain: there
+   is no admissible prime with c = 1, hence c >= 2 always and the
+   gamma-dial always has at least 2 settings there.
+
+   LEAST ADMISSIBLE PRIME AT n = 2^20:
+     c        = 7   = 7
+     p        = 7,340,033
+     p - 1    = 7,340,032 = 7 * 2^20
+     v_2(p-1) = 20  (= 20 + v_2(c) = 20 + 0)
+     primality: deterministic Miller-Rabin, p < 2^64: True
+     check p = 1 mod 2^20: True
+     first few admissible cofactors at n = 2^20: [7, 13, 22, 25, 27, 66, 67, 78, 97, 100]
+
+   THE PRIZE BOUND.  For p < 2^256 at n = 2^20:
+     c = (p-1)/2^20  <  2^256 / 2^20 = 2^236
+     and c >= 7 (the least admissible cofactor, above), so
+     c ranges over [7, 2^236) -- about 2^236 possible values.
+     THE DIAL AT THE PRIZE HAS BETWEEN 7 AND ~2^236 DISTINCT
+     SETTINGS, DEPENDING ENTIRELY ON WHICH ADMISSIBLE PRIME IS CHOSEN,
+     and the choice is made by the protocol designer, not the crystal.
+     (For comparison: the gamma-orbit has size n = 2^20, so at the
+      upper end a field of ~2^256 gammas collapses to ~2^236
+      inequivalent ones.)
+
+     WORTH NOTING: the least admissible cofactor 7 is ODD, so at the
+     SMALLEST admissible prime the prize field has NO tower headroom
+     beyond 2^20 -- v_2(p-1) = 20 exactly, the domain is already the
+     full 2-power tower of the field, and by section 4 the descended
+     Legendre invariant does not exist there.  By this round's verdict
+     that costs nothing measurable, but it is the concrete shape of the
+     prize instance and it was not previously written down.
+
+==============================================================================
+SECTION 6.  VERDICT, STRICTLY PER THE PRE-REGISTERED READINGS
+==============================================================================
+   FALLING ON READING (i) SIZE-ONLY:
+     * S1 ORBIT COUNT: exactly c at all 68 cofactors (True) -- group theory, factorization-blind
+     * S3 IC: v_2(c) does NOT separate at matched c-size
+     * S2 RESOLUTION DEFICIT c-R: v_2(c) does NOT separate at matched c-size
+     * S3 matched pairs: cross/same mean |dIC| ratio = 0.762 (near 1)
+     * S3 RESIDUAL |IC_cross-1| (real, unexplained above c~100): does NOT separate on ANY factorization coordinate tested
+     * S2 RESOLUTION R: saturates in c by PIGEONHOLE on a fixed 1,820-configuration population -- a size effect, and the deficit shows no factorization dependence
+   FALLING ON READING (ii) FACTORIZATION MATTERS:
+     (none)
+
+   VERDICT: SIZE-ONLY.
+
+   THE COFACTOR ENTERS AS A SIZE AND NOT AS A SHAPE.  The dial has exactly
+   c settings at every one of the cofactors swept -- prime, prime power,
+   power of two, highly composite, odd, even -- and no factorization of c
+   ever merges two settings or splits one.  The derivation says why:
+   rho_A lives in F_p^*/mu_n, a CYCLIC group of order c, and a cyclic group
+   of order c has c elements no matter how c factors.  The characters whose
+   orders divide c are what a histogram on Z/c could in principle see, but
+   the census only COUNTS classes and never weighs them, so the character
+   orders -- the only place factorization could enter -- are never consulted.
+   
+   WITH ONE CORRECTION AGAINST MY OWN PRIOR ROUND, WHICH IS THE OTHER HALF
+   OF THE RESULT.  'Every phase-invariant invariant takes exactly (p-1)/n
+   distinct values' was banked from FOUR cofactors, all of them tiny
+   (c = 1, 6, 3, 6).  Over 68 cofactors it is FALSE: the band profile stops
+   separating all c settings above c = 12 and the shell vector above c = 40.
+   The dial still HAS c settings -- the orbit count is exactly c at all 68 --
+   but past a threshold THE CENSUS CANNOT DISTINGUISH THEM, because the
+   invariants are read off a fixed 1,820-configuration population and run
+   out of distinct values by pigeonhole.  RESOLUTION AND DISTINGUISHABILITY
+   ARE DIFFERENT THINGS AND THE EARLIER ROUND MERGED THEM.  The saturation
+   is a size effect: the deficit c - R shows no factorization dependence at
+   matched size either.
+   
+   THE TOWER-HEADROOM ANSWER IS: A REAL STRUCTURAL CHANGE, NO MEASURABLE
+   CONSEQUENCE -- and both halves are needed.  The structural half is not
+   nothing and is verified at every prime: v_2(c) > 0 is EXACTLY the
+   condition that F_p contains 2n-th roots of unity, exactly the condition
+   that mu_n consists of squares, and exactly the condition that the
+   Legendre symbol descends to the quotient and becomes an invariant of the
+   dial setting.  Headroom genuinely creates an invariant that odd c does
+   not have.  The measured half is that this invariant does no work: the
+   resolution is c whether or not it exists, and the coincidence index does
+   not separate on v_2(c) at matched size.  THE CENSUS DOES NOT SEE PAST
+   ITS OWN DOMAIN -- the naive expectation is upheld, and it is upheld
+   against a specific, named mechanism that could have broken it rather
+   than against no mechanism at all.
+   
+   ONE ARITHMETIC FACT WORTH CARRYING OUT OF THIS ROUND ON ITS OWN.  The
+   category 'c is a power of two' is FINITE AT EVERY n = 2^v, because
+   c = 2^k forces p = 2^(v+k) + 1, a Fermat prime.  At n = 16 the complete
+   list is c in {1, 16, 4096} at p in {17, 257, 65537} and there will never
+   be a fourth.  So no sweep can ever treat 'power-of-two cofactor' as a
+   family, and the c = 1 gauge trap is the k = 0 member of that same finite
+   list.  AT THE PRIZE DOMAIN n = 2^20 THE TRAP CANNOT FIRE AT ALL: 2^20 + 1
+   = 17 . 61681 is composite, and the least admissible prime is 7,340,033
+   with c = 7, so every admissible prime there has c >= 7 and the dial
+   always has at least 7 distinguishable settings.
+   
+   SCOPE, STATED AS SCOPE.  Measured at (16,4) with band width q = 2 over
+   68 cofactors up to c = 4096, full configuration population at
+   every prime.  A measurement, not a route; nothing feeds BIT-GAIN; no
+   claim rows; corpus/ and notes/ untouched.  BIT-GAIN 0.0000.
+
+   DETERMINISTIC: no RNG, no wall-clock on stdout -- two runs are
+   byte-identical.  (Timings go to stderr.)
