@@ -54152,3 +54152,132 @@ prime"* and *"collide"* act on the exponent group where ours act on the coeffici
 bound transplants to R247's cutoff and dies on our parameters, the sparse-interpolation shelf has been
 open since R185 — and two of the brief's own corrections run backwards, one charging itself for an
 arithmetic that was right and one crediting a source whose worked example does not compute.
+
+---
+
+## R291 (the FRI security consequences of the γ-dial) — **DEFUSED, AND DERIVED RATHER THAN ASSUMED: the orbit action MOVES the bad set and PRESERVES ITS SIZE, so it is a symmetry of the soundness problem and not a structure inside it.** The brief's premise splits into two clauses that are not the same assumption: *"the draw is uniform"* is true and is a property of the verifier's coin, while *"the set is structureless"* **is assumed nowhere** — what the soundness theorems supply is a **cardinality bound**, and a uniform draw against a set of bounded size gives a bounded probability however structured the set is. Structure could only pay by making the set **bigger** or by making membership **cheaper to steer into**, and both are closed here. **The first is closed by the equivariance**, derived in three lines and then verified on arbitrary words: `fold_γ ∘ τ_c = σ_c ∘ fold_{ζ^c γ}` (R277's C1, confirmed as an identity on 4,800 word/rotation/γ triples), RS is σ-invariant because σ is a domain rotation, hence **`B(τ_c f) = ζ^{−c} B(f)`** — the bad sets of the n rotations of one word are **rotations of each other, of equal size**. **The second is closed by the shape of rejection sampling**: a grinding adversary under Fiat–Shamir does not choose γ, it re-rolls the transcript, so the expected work to land in `B` is `(p−1)/|B|`, **a function of `|B|` alone** — structure in the target set changes no term of it, and the only lever that would is a hash preimage, which is a different assumption. **Measured, and the number is exact: the 16 rotations of a planted word have PAIRWISE DISJOINT bad sets whose union is exactly one μ_n-orbit — union/sum = 1.0000 — so n grinding attempts across the orbit buy precisely what n independent attempts buy.** **The γ = 0 hygiene item is answered NO, and not for the expected reason**: zero is unique *on configurations* (R266's machine-checked theorem) and is **not distinguished at all in the ambient space FRI quantifies over** — `dim ker(fold_γ) = n/2` at all 97 γ **including zero**, and every nonzero kernel vector lies in **exactly one** kernel, which is what makes FRI sound in the first place; betting on γ = 0 wins with probability `1/|F|`, the same as betting on any other single value, and the bound's own additive term `3n/|F|` already exceeds that by a factor of `3n = 2^21.58`. **Nothing exploitable was found, so the stop-and-report fence is not triggered.** (2026-08-06)
+
+*Verification in `experiments/r291_gamma_dial_fri_security.py`, transcript in
+`experiments/r291_gamma_dial_fri_security_out.txt` (exit 0, 27 checks, zero inconsistent). Every banked
+citation is checked as a verbatim substring of the owning row. **A vacuity failure is recorded rather than
+discarded**: the first form of the equivariance test drew f at random and found an EMPTY bad set every
+time, so it passed on 180 empty-equals-empty comparisons and established nothing — R279's rule names
+exactly that failure, and the repair was to PLANT (solve `fold_{γ₀}(f) = c` for a chosen codeword), after
+which explicit VACUITY GUARDS assert both sides are nonempty before the equivariance is credited.
+**Fences verbatim: two-row on all protocol vocabulary; this is a DEFUSAL, not a security claim, and no
+attack sketch exists to withhold; BIT-GAIN 0.0000.***
+
+### R291.0 The adjudication
+
+```text
+   ITEM a  THE PREMISE SPLITS, AND ONLY ONE HALF IS AN ASSUMPTION -- the correction the round turns
+   [CORR]   on.  "FRI treats the draw as uniform over a structureless set" conflates two claims.
+   [MAND]   THE DRAW IS UNIFORM: true, and it is a property of the VERIFIER'S COIN, not of the set.
+            THE SET IS STRUCTURELESS: assumed NOWHERE.  What BBHR18 and the proximity-gap
+            literature supply is a CARDINALITY BOUND on the bad set, and a uniform draw against a
+            set of bounded size yields a bounded probability HOWEVER STRUCTURED THE SET IS.  So
+            non-uniformity of the dial is not, by itself, a defect in the analysis -- it is a
+            property the analysis never used.  STRUCTURE IS EXPLOITABLE ONLY TWO WAYS: if it makes
+            the bad set BIGGER (item b), or if it makes membership CHEAPER TO STEER INTO (item c)
+   ITEM b  THE EQUIVARIANCE CLOSES THE FIRST WAY, AND IT IS SIZE-PRESERVING BY CONSTRUCTION.
+   [THM]    DERIVED IN THREE LINES, no cell-specific input: with (tau_c f)(x) = f(zeta^c x) and
+            y = x^2, P_e[tau_c f](y) = P_e[f](zeta^{2c} y) and P_o[tau_c f](y) = zeta^c
+            P_o[f](zeta^{2c} y), hence fold_gamma . tau_c = sigma_c . fold_{zeta^c gamma} -- R277's
+            C1, and CONFIRMED HERE ON ARBITRARY WORDS (4,800 word/rotation/gamma triples, zero
+            mismatches), which matters because R277 measured the dial on CONFIGURATIONS and the
+            soundness question lives on words.  sigma_c IS A DOMAIN ROTATION, so it permutes the
+            evaluation points, maps low-degree to low-degree (RS sigma-invariance checked on 200
+            codewords x 8 rotations) and PRESERVES HAMMING DISTANCE.  THEREFORE
+            B(tau_c f) = zeta^{-c} B(f) FOR EVERY THRESHOLD, verified exactly over 12 planted words
+            x 15 rotations with both sides nonempty.  THE ORBIT ACTION MOVES THE BAD SET WITHOUT
+            CHANGING ITS SIZE.  It relates the bad sets of DIFFERENT adversarial inputs; it makes
+            no challenge preferred for a FIXED input.  A GROUP ACTING TRANSITIVELY ON THE CHALLENGE
+            SPACE CANNOT SINGLE OUT A CHALLENGE
+   ITEM c  REJECTION SAMPLING CLOSES THE SECOND WAY, AND THE MEASUREMENT IS EXACT.  Under
+   [DERIV]  Fiat-Shamir the adversary does not CHOOSE gamma; it re-rolls the transcript and receives
+   [MAND]   a fresh pseudorandom gamma.  Expected work to land in B is 1/Pr[gamma in B] =
+            (p-1)/|B| -- A FUNCTION OF |B| ALONE.  Knowing B is a union of orbits, a coset or an
+            algebraic set changes NO TERM of that expression.  The only lever structure could
+            supply is inverting the transcript hash to a chosen gamma, WHICH IS A PREIMAGE
+            ASSUMPTION AND NOT A FACT ABOUT GAMMA'S GEOMETRY.  AND THE ORBIT-GRINDING TEST RETURNS
+            THE SHARPEST NUMBER IN THE ROUND: the 16 rotations of a planted word have PAIRWISE
+            DISJOINT bad sets whose union is EXACTLY ONE mu_n-ORBIT, union/sum = 1.0000 measured, so
+            n attempts across the orbit cover n challenges out of p-1 -- PRECISELY WHAT n
+            INDEPENDENT ATTEMPTS COVER.  NO AMPLIFICATION, AND THE COVERAGE IS EXACT RATHER THAN
+            BOUNDED
+   ITEM c2 THE ONE QUANTITATIVE RESIDUE IS A GRANULARITY FLOOR, AND IT IS SCOPED AWAY FROM FRI.
+   [DERIV]  IF a gamma-dependent quantity is orbit-constant -- which R277 proves for phase-invariant
+   [MAND]   invariants BUILT FROM SHELLS AND THE BAND -- then its bad set is a union of orbits, so it
+            is EMPTY or of size AT LEAST n, and the finest nonzero probability it can present is
+            n/(|F|-1).  At log2 n = 20 that is 2^-11 at a 31-bit challenge field, 2^-44 at 64 bits,
+            2^-108 at 128 and 2^-236 at 256.  ROW 1 (IN-MODEL): this bounds HOW FINE THE DIAL CAN
+            BE and nothing else -- FRI's bad set quantifies over ARBITRARY WORDS and is NOT known to
+            be orbit-constant, so THE FLOOR IS NOT SHOWN TO BIND FRI AND MAY NOT BE QUOTED AS IF IT
+            DID.  ROW 2 (OWN KNOWLEDGE, FENCED): small-characteristic STARKs draw FRI challenges
+            from an EXTENSION field rather than the base field, precisely so that per-round terms of
+            order (domain)/(challenge field) are negligible -- SO THIS ROUND RE-DERIVES THE REASON
+            FOR AN EXISTING DESIGN CHOICE FROM THE ORBIT SIDE.  IT IS NOT A FINDING ABOUT ANY
+            IMPLEMENTATION AND IT IS NOT A VULNERABILITY.  Consistent with R88's banked "small
+            log2 p is the hostile regime on both the deployment and the forcing axis"
+   ITEM d  THE gamma = 0 HYGIENE ITEM: NO, AND NOT FOR THE EXPECTED REASON.  The expected answer was
+   [THM]    "already universal practice".  THE ACTUAL ANSWER IS THAT ZERO IS NOT DISTINGUISHED IN
+   [MAND]   THE SPACE FRI QUANTIFIES OVER AT ALL.  R266's theorem -- gamma = 0 is the unique
+            non-injective member -- IS A STATEMENT ABOUT CONFIGURATIONS, and FRI is not about
+            configurations.  ON THE AMBIENT WORD SPACE: dim ker(fold_gamma) = n/2 at ALL 97 gamma
+            INCLUDING ZERO (measured, one distinct value), so zero is not distinguished by kernel
+            dimension; and EVERY NONZERO KERNEL VECTOR LIES IN EXACTLY ONE KERNEL (776 vectors over
+            all 97 gamma, zero exceptions) -- R253's pairwise-trivial-intersection, WHICH IS THE
+            MECHANISM THAT MAKES FRI SOUND, and it holds at gamma = 0 exactly as everywhere else.
+            An adversary must commit to f BEFORE gamma, and a fixed nonzero deviation is invisible
+            at AT MOST ONE gamma; BETTING ON ZERO WINS WITH PROBABILITY 1/|F|, THE SAME AS BETTING
+            ON ANY OTHER SINGLE VALUE.  AND THE COST IS ALREADY INSIDE THE BOUND'S OWN ERROR TERM:
+            R134 banks BBHR18's "reject prob >= min{delta, delta_0} - 3n/|F|", and 3n/|F| exceeds
+            the 1/|F| zero-draw event by 3n = 2^21.58 at n = 2^20.  EXCLUDING ZERO IS FREE AND BUYS
+            A TERM DOMINATED BY A FACTOR OF 3n.  NOT WORTH A DESIGN NOTE.  Where zero IS unique is
+            on configurations, confirmed here (1,554 colliding (16,4) pairs at gamma = 0, zero at
+            every nonzero gamma) -- R277's "the crystal sits at the excluded member", untouched
+   ITEM e  A VACUITY FAILURE, RECORDED RATHER THAN DISCARDED, BECAUSE IT IS MY OWN RULE FIRING ON
+   [CORR]   ME.  The first form of item b's test drew f at random and asked for Delta(fold_gamma f,
+            RS) <= 1.  EVERY BAD SET CAME BACK EMPTY -- a random point of F_p^8 is nowhere near a
+            2-dimensional code -- so the equivariance check passed on 180 EMPTY-EQUALS-EMPTY
+            comparisons and established NOTHING.  R279's rule names exactly this failure, and the
+            repair is R286's symmetric one: the null had to be made ABLE TO FAIL.  THE FIX IS TO
+            PLANT -- solve fold_{gamma_0}(f) = c for a chosen codeword, putting gamma_0 in the bad
+            set BY CONSTRUCTION -- and EXPLICIT VACUITY GUARDS now assert both sides are nonempty
+            BEFORE the equivariance is credited.  A TEST THAT CANNOT FAIL IS NOT EVIDENCE, AND THE
+            FIRST DRAFT OF THIS ROUND SHIPPED ONE
+   FENCE   THIS IS A DEFUSAL AND A MEASUREMENT, NOT A SECURITY CLAIM, AND NOT A CLEARANCE: it
+   [MAND]  establishes that the DIAL's non-uniformity supplies no grinding advantage, and it
+           establishes NOTHING about FRI's soundness generally, which rests on the proximity-gap
+           property that R134 banks as harith-adjacent and NOT PROVED.  NOTHING EXPLOITABLE WAS
+           FOUND, so the brief's stop-and-report fence is not triggered and NO ATTACK SKETCH EXISTS
+           TO WITHHOLD -- the finding is that the bridge between the two rows is SIZE-PRESERVING.
+           THE EQUIVARIANCE IS SIZE-PRESERVING AND MAY NOT BE QUOTED AS A REDUCTION OF THE BAD SET;
+           it moves the set, it does not shrink it.  THE GRANULARITY FLOOR n/(|F|-1) IS SCOPED TO
+           ORBIT-CONSTANT QUANTITIES and is NOT shown to bind FRI; quoting it as a soundness term
+           would be the scope error this round exists to prevent.  THE ROW-2 STATEMENTS ABOUT
+           EXTENSION-FIELD CHALLENGES ARE OWN-KNOWLEDGE AND FENCED: no claim is made about what any
+           implementation samples, and the round RE-DERIVES A KNOWN DESIGN CONSTRAINT rather than
+           discovering one.  gamma = 0's UNIQUENESS IS A CONFIGURATION FACT (R266) AND DOES NOT
+           TRANSFER TO WORDS; R266's and R277's rows are untouched and better supported.  R277's
+           TWO ROWS REMAIN MANDATORY TOGETHER -- gauge on words, dial on configurations -- and this
+           round is a THIRD statement about the BRIDGE between them, not a merge.  COUNTING LAW AT
+           FULL STRENGTH: a defusal is an absence of consequence, and an absence supplies no
+           constraint, bound or computation on harith; R277's fence already places this family
+           outside MCA and the proximity gap, and this round CONFIRMS that placement rather than
+           crossing it.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief's premise contained two clauses that are not the same
+assumption, and separating them is most of the answer: FRI's analysis assumes a **uniform draw**, never a
+**structureless set**, and a uniform draw against a set of bounded size is bounded however that set is
+shaped — so a non-uniform dial is not a defect in an analysis that never used uniformity of the set. The
+two ways structure could still pay are both closed, and closed by derivation rather than by expectation:
+the equivariance `fold_γ ∘ τ_c = σ_c ∘ fold_{ζ^c γ}` makes the orbit action **size-preserving** on bad
+sets, and rejection sampling costs `(p−1)/|B|`, a function of `|B|` alone — with the orbit-grinding test
+returning **union/sum = 1.0000 exactly**, n attempts buying n challenges and not one more. The γ = 0 item
+answers no for a better reason than "everyone already excludes it": **zero is unique on configurations and
+completely undistinguished on words**, where the kernel has dimension n/2 at every γ and every nonzero
+kernel vector lies in exactly one kernel — which is the very fact that makes FRI sound, holding at zero
+like everywhere else.
