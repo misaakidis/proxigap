@@ -19,6 +19,7 @@ Quick check without a client:
     echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 corpus/mcp_server.py
 """
 
+import importlib
 import json
 import os
 import sys
@@ -47,6 +48,14 @@ def save(data):
 
 
 def regenerate(data):
+    # The server holds `build` resident in sys.modules for the life of the
+    # process, so a source edit landing after startup is invisible here and the
+    # views get written by whatever generator was current when the server
+    # booted. Curator sweeps 6, 7 and 8 each saw ATLAS lose its typed-link
+    # column to this; deleting the stale .pyc does not help, because that only
+    # affects the NEXT import and cannot evict a resident module. Reload before
+    # generating so the views always come from the source on disk.
+    importlib.reload(build)
     os.makedirs(build.VIEWS, exist_ok=True)
     for name, fn in (("SPINE", build.build_spine), ("ATLAS", build.build_atlas),
                      ("CLUSTERS", build.build_clusters),
