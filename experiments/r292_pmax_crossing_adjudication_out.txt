@@ -1,0 +1,186 @@
+==============================================================================
+R292 -- ADJUDICATING THE P_max CROSSING (builder 15997ea)
+==============================================================================
+
+--- A. THE GATE, RE-DERIVED ---
+
+  The five field primes, values RE-DERIVED from their standard forms:
+    BabyBear     =          bits  30.91   v2(p-1) =  27   prime True
+    Mersenne31   =          bits  31.00   v2(p-1) =   1   prime True
+    Goldilocks   =          bits  64.00   v2(p-1) =  32   prime True
+    BN254-Fr     =          bits 253.60   v2(p-1) =  28   prime True
+    Stark252     =          bits 251.00   v2(p-1) = 192   prime True
+  [CONSISTENT  ] all five field constants are prime                     got=True want=True 
+  [CONSISTENT  ] BabyBear = 15*2^27+1 matches the builder's 2,013,265,921 got=2013265921 want=2013265921 
+  [CONSISTENT  ] Goldilocks = 2^64-2^32+1 matches the builder's value   got=18446744069414584321 want=18446744069414584321 
+  [CONSISTENT  ] v2(p-1): BabyBear 27, Mersenne31 1, Goldilocks 32      got=[27, 1, 32] want=[27, 1, 32] 
+
+  THE BANKED P_max VALUES, checked against the OWNING ROWS (not the
+  builder's restatement of them):
+  [CONSISTENT  ] R249 owns P_max(32,4) q=1 = 473,384,129                got=True want=True 
+  [CONSISTENT  ] R247 owns P_max(16,8) q=1 = 577                        got=True want=True 
+  [CONSISTENT  ] R249 owns P_max(16,4) q=2 = 577 and (16,6) q=2 = 4,049 got=True want=True 
+  [CONSISTENT  ] R275 owns the cited (32,4) q=2 = 665,857 and q=3 = 257 got=True want=True 
+  [CONSISTENT  ] R247 owns the cutoff theorem the whole file rests on   got=True want=True 
+
+  ONE VALUE REBUILT FROM SCRATCH rather than cited, so the gate is not
+  a chain of restatements: P_max(16,4) q=1.
+  [CONSISTENT  ] P_max(16,4) q=1 rebuilt from scratch                   got=15761 want=15761 
+
+--- B. (a) THE CROSSING VERDICT AND THE DESIGN RULE ---
+
+  [CONSISTENT  ] the table has 25 alive cells                           got=25 want=25 
+  [CONSISTENT  ] largest measured log2 P_max is (64,2) q=1 at 36.15     got=36.15 want=36.15 
+    BabyBear     BELOW 1  n/a 0  [(64, 2, 1)]
+    Mersenne31   BELOW 0  n/a 25  
+    Goldilocks   BELOW 0  n/a 0  
+    BN254-Fr     BELOW 0  n/a 0  
+    Stark252     BELOW 0  n/a 0  
+  [CONSISTENT  ] BabyBear is crossed at exactly one cell, (64,2) q=1    got=[(64, 2, 1)] want=[(64, 2, 1)] 
+  [CONSISTENT  ] Mersenne31 is n/a at ALL 25 cells                      got=25 want=25 
+  [CONSISTENT  ] Goldilocks / BN254 / Stark252 are never crossed        got=[0, 0, 0] want=[0, 0, 0] 
+
+  VERDICT (i) IS GRANTED, and the builder's own characterisation of its
+  narrowness is CONFIRMED rather than accepted: (64,2) q=1 is the
+  LARGEST cell in the table, so the crossing sits AT the computable
+  frontier, not inside it -- 24 of 25 cells are ABOVE and the 25th is
+  the last one reachable.  The unconditional regime does not run out
+  early; it runs out exactly where enumeration does.
+
+  THE DESIGN RULE, TYPED.  NOT 'the gap is a theorem below prime P'.
+  The honest form is FOR CELLS WHERE THE LEDGER IS COMPUTABLE, THE GAP
+  IS A THEOREM -- because P_max is READ OFF AN ENUMERATED LEDGER, so
+  every instance of the rule carries an exponential precomputation.
+  AND WHICH CONSTRAINT BINDS IS PER-PRIME, WHICH IS THE USEFUL PART:
+    BabyBear   : THE PRIME BINDS  (overtaken inside the computable range)
+    Goldilocks : COMPUTABILITY BINDS (every enumerable cell already ABOVE)
+    BN254-Fr   : COMPUTABILITY BINDS
+    Stark252   : COMPUTABILITY BINDS
+    Mersenne31 : NEITHER -- inadmissible (section C)
+  [CONSISTENT  ] exactly one prime is bound by the PRIME rather than computability got=['BabyBear'] want=['BabyBear'] 
+
+--- C. (b) MERSENNE31 -- THE STRUCTURAL RESULT ---
+
+  [CONSISTENT  ] 2^31-1 = 3 mod 4                                       got=3 want=3 
+  [CONSISTENT  ] v2(2^31-2) = 1                                         got=1 want=1 
+      2^31 - 2 = 2 * 1073741823, and the cofactor is odd.
+      So (Z/p)^* has 2-Sylow of order 2: the ONLY 2-power root of unity
+      in F_{2^31-1} beyond 1 is -1, and mu_n exists only for n <= 2.
+  [CONSISTENT  ] mu_n exists in F_{2^31-1} only for n <= 2              got=[2] want=[2] 
+
+  THE TYPING, AND THE WORD THAT MATTERS.  The builder marks these cells
+  n/a and says explicitly they are NOT 'safe'.  THAT IS CORRECT AND IT
+  IS THE ROUND'S CLEANEST DISTINCTION: 'safe' would mean the census is
+  EMPTY; the truth is the census DOES NOT EXIST, because admissibility
+  is the precondition for the question, not an answer to it.  A cell
+  where the question is ill-posed cannot be scored on the same axis as
+  one where it is posed and answered.
+
+  ROW 1 (IN-MODEL): admissibility p = 1 mod n is R212d's banked
+  precondition; at v2(p-1) = 1 no cell of this crystal exists at all.
+  ROW 2 (OWN KNOWLEDGE, FENCED): a field whose multiplicative group has
+  no large 2-power subgroup cannot host a radix-2 FFT/FRI domain, which
+  is why constructions over such primes use a different group -- the
+  circle-group route.  THIS ROUND MAKES NO CLAIM ABOUT ANY DEPLOYED
+  SYSTEM; the in-model half is a theorem and the deployment half is
+  context.  The two rows agree that the object is ABSENT, for the same
+  arithmetic reason, and neither is evidence for the other.
+
+--- D. (c) THE FRONTIER IS TWO-DIMENSIONAL -- AND MY OWN PRE-CHECK WAS
+           WRONG, WHICH IS CORRECTED HERE IN PUBLIC ---
+
+  THE BUILDER'S DEFINITION, stated in its own table header: 'ordered
+  pairs of DISJOINT t-subsets', i.e. C(n,t) * C(n-t,t).  RE-DERIVED:
+    (  8,2): C(n,t)C(n-t,t) =             420 = 2^  8.71   phi(n) =   4
+    ( 16,4): C(n,t)C(n-t,t) =          900900 = 2^ 19.78   phi(n) =   8
+    ( 32,4): C(n,t)C(n-t,t) =       736281000 = 2^ 29.46   phi(n) =  16
+    ( 64,2): C(n,t)C(n-t,t) =         3812256 = 2^ 21.86   phi(n) =  32
+    ( 64,3): C(n,t)C(n-t,t) =      1499487360 = 2^ 30.48   phi(n) =  32
+    (128,2): C(n,t)C(n-t,t) =        64008000 = 2^ 25.93   phi(n) =  64
+  [CONSISTENT  ] (32,4) disjoint-ordered pairs = the builder's 736,281,000 got=736281000 want=736281000 
+  [CONSISTENT  ] (128,2) disjoint-ordered pairs = the builder's 64,008,000 got=64008000 want=64008000 
+  [CONSISTENT  ] the builder's alternate formula C(128,4)*C(4,2) is the SAME number got=64008000 want=64008000 
+  [CONSISTENT  ] (16,4) = 900,900, and the banked sporadic mass 900,480 is 420 fewer got=[900900, 420] want=[900900, 420] 
+  [CONSISTENT  ] R249 owns the 900,480 sporadic pair mass               got=True want=True 
+  [CONSISTENT  ] MY OWN R284 ROW banks the definition verbatim: 'ordered disjoint pairs' got=True want=True 
+
+  *** THE CORRECTION.  In my pre-check last turn I reported that the
+  builder's two frontier figures were 'quoted in different units' and
+  gave 2^25.98 and 2^30.27 against its 2^25.93 and 2^29.46.  THAT WAS
+  MY ERROR, NOT THE BUILDER'S.  I computed C(n,t)^2 -- ordered pairs of
+  ARBITRARY t-subsets -- while the builder computes C(n,t)C(n-t,t),
+  ordered pairs of DISJOINT ones, which is the BANKED definition (it
+  reproduces 900,900 = 900,480 sporadic + 420 block at (16,4)).  The
+  builder's two figures are in the SAME units as each other and as the
+  corpus.  I flagged a builder error where there was a definitional
+  mismatch of my own making -- AND THE DEFINITION IS BANKED IN MY OWN
+  R284 ROW, which reads '900,900 ORDERED DISJOINT PAIRS while the ledger
+  excludes the 420 block pairs of norm exactly 0'.  So the row that
+  would have prevented the error is one I wrote. ***
+      The DIRECTION and the CONCLUSION are identical either way:
+        builder's definition : gap = 3.52 bits
+        my (wrong) definition: gap = 4.29 bits
+  [CONSISTENT  ] both definitions agree that (128,2) has FEWER pairs than (32,4) got=[True, True] want=[True, True] 
+      SO THE BUILDER'S ARGUMENT SURVIVES UNTOUCHED and I overstated it
+      by 0.76 bits in its favour.  R289's rule is what caught this --
+      I said I would re-derive from definitions rather than inherit, and
+      doing so refuted my own figure, not the one I was checking.
+
+  THE SUBSTANTIVE POINT IS GRANTED AND IS THE ROUND'S DURABLE ITEM:
+  (128,2) has 3.53 bits FEWER pairs than a cell that WAS enumerated, so
+  the pair count cannot be why it is missing.  What differs is phi(n):
+  64 coordinates against 16, a FOURFOLD field degree.  THE COMPUTABLE
+  FRONTIER HAS TWO AXES -- PAIR COUNT AND FIELD DEGREE -- and the
+  program has only ever plotted the first.
+
+  DOES ANY BANKED ROW ASSUME THE ONE-DIMENSIONAL PICTURE?  Swept:
+      rows mentioning pair counts / enumeration: 111
+      -> THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHA
+  [CONSISTENT  ] R247's own cost sentence is pair-count-only (the 1-D instance) got=True want=True 
+      R247's sentence names BOTH the orbit count AND the norm SIZE
+      ('norms of ~10^7 bits'), so it is ALREADY two-dimensional in
+      substance -- the size axis is the field-degree axis seen through
+      the norm.  NO BANKED ROW ASSERTS A ONE-DIMENSIONAL FRONTIER, so
+      NOTHING NEEDS CORRECTING; what is missing is that no row STATES
+      the two axes as a frontier.  That is a MINT, not a repair.
+
+--- E. (d) THE (128,2) q=1 GAP: COST, SIGNIFICANCE, AND THE REFUSAL ---
+
+  [CONSISTENT  ] R281's theorem bound at (128,2) q=1 is (n/4)log2(4t) = 96 bits got=96.0 want=96.0 
+  [CONSISTENT  ] 96 bits EXCEEDS Goldilocks' 64, so the theorem does NOT certify got=True want=True (96.00 > 64.00)
+      So at the ONE cell that would settle the Goldilocks crossing, the
+      only citable prediction in the file is 32 bits too weak, and ONLY
+      AN EXACT ENUMERATION WOULD DECIDE IT.
+
+      THE THEOREM BOUND IS CHECKED AT EVERY q=1 CELL, not just quoted:
+  [CONSISTENT  ] R281's bound is satisfied at every measured q=1 cell   got=0 want=0 
+  [CONSISTENT  ] R281's row is the owner of the (4t)^{phi/2} budget     got=True want=True 
+
+      THE REFUSAL IS CORRECT UNDER R287, AND FOR THE STRONGER OF THE TWO
+      AVAILABLE REASONS.  The weak reason is the banked rule that an
+      extrapolated fit is not a bound.  THE STRONG REASON IS THAT THE
+      FIT WOULD HAVE POINTED THE WRONG WAY AND LOOKED DECISIVE: the
+      q=1 fit gives slope 0.5592 bits per unit n, so at n = 128 it
+      predicts log2 P_max(128,*) ~ 75.2 bits -- ABOVE Goldilocks' 64 --
+      which would read as 'Goldilocks is crossed at n = 128' from a fit
+      whose max residual is 7.33 bits, i.e. NOT USABLE by its own grade.
+  [CONSISTENT  ] the q=1 fit slope reproduces the builder's 0.5592      got=0.5592 want=0.5592 
+  [CONSISTENT  ] the fit's max residual reproduces the builder's 7.33   got=7.33 want=7.33 
+  [CONSISTENT  ] the fit would have predicted a CROSSING at n=128 (and must not be used) got=True want=True (75.2 > 64.0)
+      A FIT THAT WOULD HAVE CHANGED THE HEADLINE VERDICT IS EXACTLY THE
+      ONE R287's RULE EXISTS TO SUPPRESS.  The builder refused it and
+      named the cost instead.  CONFIRMED CORRECT, and the round records
+      the counterfactual so the refusal's value is visible rather than
+      taken on trust.
+
+--- F. GATES ---
+
+  BIT-GAIN 0.0000.  A measurement of how far a banked theorem's regime
+  extends supplies no constraint, bound or computation on harith: R247's
+  cutoff was already banked VACUOUS AT THE PRIZE by ten million bits,
+  and locating its edge among small cells does not move that.  The
+  counting law applies at full strength -- this is prize-lane.
+
+==============================================================================
+CHECKS: 34 run, 0 INCONSISTENT
+==============================================================================

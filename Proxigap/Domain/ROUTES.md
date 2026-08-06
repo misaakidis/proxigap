@@ -54281,3 +54281,123 @@ answers no for a better reason than "everyone already excludes it": **zero is un
 completely undistinguished on words**, where the kernel has dimension n/2 at every γ and every nonzero
 kernel vector lies in exactly one kernel — which is the very fact that makes FRI sound, holding at zero
 like everywhere else.
+
+---
+
+## R292 (adjudicating the P_max crossing — builder commit `15997ea`) — **verdict (i) GRANTED, and its narrowness is confirmed rather than accepted: the crossing sits AT the computable frontier, not inside it.** BabyBear is overtaken at exactly one cell, **(64,2) q=1 at log₂P_max = 36.15 — the largest cell the machinery reaches** — so 24 of 25 alive cells are ABOVE and the 25th is the last one enumerable; Goldilocks, BN254-Fr and Stark252 are never crossed. **The design rule types at the builder's honest grade and not the tempting one**: not *"the gap is a theorem below prime P"* but **"for cells where the ledger is computable, the gap is a theorem"**, because P_max is read off an *enumerated* ledger — and the useful part is that **which constraint binds is per-prime**: BabyBear is bound by **the prime**, the three large primes by **computability** (every enumerable cell is already above), Mersenne31 by neither. **Mersenne31 is the structural result and the round's cleanest distinction**: `v₂(2³¹−2) = 1`, so the only 2-power root of unity beyond 1 is −1 and μ_n exists only for n ≤ 2 — those cells are marked **n/a and explicitly NOT "safe"**, because *safe* would mean the census is empty while the truth is **the census does not exist**; admissibility is the precondition for the question, not an answer to it. **The two-dimensional frontier is granted — and my own pre-check of it was wrong, corrected here in public**: (128,2) q=1 has ~3.5 bits **fewer** ordered disjoint pairs than (32,4) q=1 which *was* enumerated, so the pair count cannot be why it is missing; the barrier is **φ(n) = 64 coordinates against 16**. **No banked row asserts a one-dimensional frontier** — R247's own cost sentence already names both the orbit count *and* the norm size — so nothing needs repairing and the two-axis statement is a **mint, not a correction**. **The refusal to substitute a fit at (128,2) is confirmed correct, and for the stronger of the two available reasons**: R281's theorem bound there is **96 bits against Goldilocks' 64**, so only an enumeration would decide it — and the q=1 fit would have predicted **75.2 bits, above 64, flipping the headline verdict for Goldilocks** off a fit whose max residual is 7.33 bits and whose own grade is NOT USABLE. (2026-08-06)
+
+*Verification in `experiments/r292_pmax_crossing_adjudication.py`, transcript in
+`experiments/r292_pmax_crossing_adjudication_out.txt` (exit 0, 34 checks, zero inconsistent). The five
+field primes are re-derived from their standard forms and primality-tested; every banked P_max is checked
+against **the row that owns it** rather than the builder's restatement; `P_max(16,4) q=1 = 15,761` is
+rebuilt from scratch so the gate is not a chain of restatements; both frontier columns are re-derived from
+their definitions; R281's bound is checked at every measured q=1 cell; and the suppressed fit is
+reconstructed so the counterfactual is visible. **Fences verbatim: a measurement and a design table, NOT a
+security claim; BELOW is not a vulnerability; BIT-GAIN 0.0000.***
+
+### R292.0 The adjudication
+
+```text
+   ITEM a  THE CROSSING VERDICT IS GRANTED, AND ITS NARROWNESS IS THE FINDING.  Gate re-derived, not
+   [MEAS]   accepted: all five field constants prime, v2(p-1) = 27 / 1 / 32 / 28 / 192, and the
+            banked P_max checked against their OWNING rows (R247 for (16,8) = 577, R249 for (32,4)
+            q=1 = 473,384,129 and the q=2 pair, R275 for the cited (32,4) q=2,3) -- plus ONE VALUE
+            REBUILT FROM SCRATCH, P_max(16,4) q=1 = 15,761, so the gate is not a chain of
+            restatements.  25 alive cells, largest log2 P_max = 36.15 at (64,2) q=1.  BabyBear is
+            BELOW at exactly one cell and that cell IS THE LARGEST IN THE TABLE, so the
+            unconditional regime does not run out early -- IT RUNS OUT EXACTLY WHERE ENUMERATION
+            DOES.  Goldilocks / BN254-Fr / Stark252: zero cells below, 25 of 25 above
+   ITEM a2 THE DESIGN RULE, TYPED AT ITS HONEST GRADE.  NOT "the gap is a theorem below prime P":
+   [DERIV]  P_max is READ OFF AN ENUMERATED LEDGER, so every instance of the rule carries an
+   [MAND]   exponential precomputation and the correct form is FOR CELLS WHERE THE LEDGER IS
+            COMPUTABLE, THE GAP IS A THEOREM.  AND THE PER-PRIME BINDING CONSTRAINT IS THE USEFUL
+            OUTPUT, because it says what would have to change: BABYBEAR -- THE PRIME BINDS, it is
+            overtaken inside the computable range, so only a larger prime helps; GOLDILOCKS,
+            BN254-Fr, STARK252 -- COMPUTABILITY BINDS, every enumerable cell is already above, so
+            only a larger enumeration helps and the prime is not the obstacle; MERSENNE31 --
+            NEITHER, and item b says why
+   ITEM b  MERSENNE31 IS THE STRUCTURAL RESULT, AND "n/a" IS NOT "SAFE".  2^31 - 1 = 3 mod 4, so
+   [THM]    v2(p-1) = 1 and the 2-Sylow of (Z/p)^* has order 2: the only 2-power root of unity
+   [MAND]   beyond 1 is -1, and mu_n exists ONLY for n <= 2 (checked at n = 2, 4, 8, 16, 32).  SO
+            THERE IS NO SPORADIC CENSUS AT ANY CELL IN THIS TABLE, and the distinction the builder
+            draws is exactly right and is the round's cleanest: "SAFE" WOULD MEAN THE CENSUS IS
+            EMPTY; THE TRUTH IS THE CENSUS DOES NOT EXIST.  Admissibility is the PRECONDITION for
+            the question, not an answer to it, and a cell where the question is ill-posed cannot be
+            scored on the same axis as one where it is posed and answered.  ROW 1 (IN-MODEL):
+            R212d's banked admissibility precondition, and at v2(p-1) = 1 no cell of this crystal
+            exists at all.  ROW 2 (OWN KNOWLEDGE, FENCED): a field whose multiplicative group has
+            no large 2-power subgroup cannot host a radix-2 FFT/FRI domain, which is why
+            constructions over such primes use a different group -- the circle-group route.  NO
+            CLAIM IS MADE ABOUT ANY DEPLOYED SYSTEM; the in-model half is a theorem and the
+            deployment half is context, and NEITHER IS EVIDENCE FOR THE OTHER
+   ITEM c  THE TWO-DIMENSIONAL FRONTIER IS GRANTED -- AND MY OWN PRE-CHECK OF IT WAS WRONG, WHICH
+   [CORR]   IS THE ROUND'S SELF-CATCH.  Last turn I told the coordinator the builder's two frontier
+   [MAND]   figures were "quoted in different units" (2^25.98 and 2^30.27 against its 2^25.93 and
+            2^29.46).  THAT WAS MY ERROR, NOT THE BUILDER'S.  I computed C(n,t)^2 -- ordered pairs
+            of ARBITRARY t-subsets -- while the builder computes C(n,t)C(n-t,t), ordered pairs of
+            DISJOINT ones, WHICH IS THE BANKED DEFINITION: it reproduces 900,900 at (16,4), and
+            900,900 - 900,480 = 420 is exactly the block-pair count, reconciling R249's sporadic
+            pair mass to the unit.  AND THE DEFINITION IS BANKED IN MY OWN R284 ROW, verbatim,
+            "900,900 ORDERED DISJOINT PAIRS while the ledger excludes the 420 block pairs of norm
+            exactly 0" -- SO THE ROW THAT WOULD HAVE PREVENTED THE ERROR IS ONE I WROTE.  The
+            builder's two figures are in the same units as each other AND as the corpus; its
+            alternate formula C(128,4)C(4,2) is checked here and is the same integer.  DIRECTION
+            AND CONCLUSION ARE IDENTICAL EITHER WAY (gap 3.52 bits against my 4.29), so THE
+            BUILDER'S ARGUMENT SURVIVES UNTOUCHED and I overstated it by 0.76 bits IN ITS FAVOUR.
+            R289's rule is what caught it: I said I would re-derive from definitions rather than
+            inherit, and doing so refuted MY OWN figure rather than the one I was checking
+   ITEM c2 THE SUBSTANTIVE POINT, WHICH IS THE ROUND'S DURABLE ITEM.  (128,2) q=1 has FEWER ordered
+   [MEAS]   pairs than (32,4) q=1 WHICH WAS ENUMERATED, so the pair count cannot be why it is
+            missing; what differs is phi(n) = 64 coordinates against 16, A FOURFOLD FIELD DEGREE,
+            costing ~4 GB and a CRT lift to ~2^96 instead of ~2^48.  THE COMPUTABLE FRONTIER HAS
+            TWO AXES -- PAIR COUNT AND FIELD DEGREE -- AND THE PROGRAM HAS ONLY EVER PLOTTED THE
+            FIRST.  THE SWEEP FOR A ONE-DIMENSIONAL ASSUMPTION RETURNS NOTHING TO REPAIR: 111 rows
+            mention pair counts or enumeration and R247's own cost sentence already names BOTH the
+            orbit count AND the norm SIZE ("norms of ~10^7 bits"), the size axis being the
+            field-degree axis seen through the norm.  SO NO BANKED ROW ASSERTS A ONE-DIMENSIONAL
+            FRONTIER AND NOTHING NEEDS CORRECTING; what is missing is that NO ROW STATES THE TWO
+            AXES AS A FRONTIER.  THAT IS A MINT, NOT A REPAIR, and the distinction is kept because
+            "correct a row" and "state something no row states" are different obligations
+   ITEM d  THE (128,2) q=1 GAP IS REGISTERED WITH ITS COST, AND THE REFUSAL IS CONFIRMED FOR THE
+   [DERIV]  STRONGER OF TWO REASONS.  R281's theorem bound there is (n/4)log2(4t) = 96 BITS, which
+   [MAND]   EXCEEDS GOLDILOCKS' 64 -- so at the one cell that would settle the Goldilocks crossing
+            the only citable prediction in the file is 32 bits too weak, AND ONLY AN EXACT
+            ENUMERATION WOULD DECIDE IT.  (R281's bound is verified satisfied at every measured
+            q=1 cell here, not merely quoted.)  THE WEAK REASON FOR REFUSING A FIT IS THE BANKED
+            RULE THAT AN EXTRAPOLATION IS NOT A BOUND.  THE STRONG REASON IS RECONSTRUCTED HERE SO
+            THE REFUSAL'S VALUE IS VISIBLE RATHER THAN TAKEN ON TRUST: the q=1 fit (slope 0.5592,
+            max residual 7.33, both reproduced) PREDICTS log2 P_max ~ 75.2 AT n = 128, ABOVE
+            GOLDILOCKS' 64 -- so substituting it WOULD HAVE FLIPPED THE HEADLINE VERDICT, turning
+            "Goldilocks is never crossed" into "Goldilocks is crossed at n = 128" off a fit whose
+            own grade is NOT USABLE.  A FIT THAT WOULD HAVE CHANGED THE HEADLINE IS EXACTLY THE ONE
+            R287's RULE EXISTS TO SUPPRESS.  CONFIRMED CORRECT
+   FENCE   THIS IS A MEASUREMENT AND A DESIGN TABLE, NOT A SECURITY CLAIM ABOUT ANY SYSTEM, and the
+   [MAND]  builder's scope fence travels verbatim: A CELL MARKED BELOW IS NOT A VULNERABILITY -- it
+           says only that THE CUTOFF DOES NOT EXCLUDE a collision at that (cell, prime), and the
+           further exact check WAS NOT PERFORMED.  Whether any protocol instantiates any cell here
+           is out of scope and is not asserted anywhere.  MERSENNE31's n/a IS NOT "SAFE" and may
+           never be quoted as safety: the census does not exist there.  THE DESIGN RULE IS
+           COMPUTABILITY-INDEXED and may not be restated as a prime threshold.  R281's BOUND IS THE
+           ONLY CITABLE PREDICTION and is q=1, x_1 != 0 ONLY; every fitted figure is an
+           EXTRAPOLATION AND NOT A BOUND (R287 verbatim), and the 75.2-bit reconstruction in item d
+           IS A COUNTERFACTUAL EXHIBITED TO BE REFUSED -- it may not be cited as a value for
+           (128,2).  NO EXTRAPOLATION CROSSES A DEATH BOUNDARY.  THE (32,4) q=2,3 ROWS ARE R275
+           CITATIONS.  MY OWN PRE-CHECK FIGURES (2^25.98 / 2^30.27) ARE WITHDRAWN AND THE BUILDER'S
+           STAND.  THE TWO-AXIS FRONTIER IS A MINT AND NOT A CORRECTION -- no banked row is repaired
+           by it.  Two-row on all protocol vocabulary.  COUNTING LAW AT FULL STRENGTH: R247's cutoff
+           is already banked VACUOUS AT THE PRIZE by ten million bits, and locating its edge among
+           small cells supplies no constraint, bound or computation on harith.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The crossing verdict fires, and where it fires is the whole content:
+BabyBear is overtaken at **(64,2) q=1, the largest cell the ledger machinery reaches**, so the
+unconditional regime does not stop short of the computable frontier — **it stops exactly at it**, which
+turns the result from a prime threshold into a computability-indexed design rule whose binding constraint
+differs per prime. Two negatives are worth more than the table: **Mersenne31's cells are `n/a` and that is
+not safety** — admissibility is the precondition for the census question, so the question is absent rather
+than answered — and **the frontier has two axes, pair count and field degree**, with (128,2) missing
+despite having *fewer* pairs than a cell that was enumerated. And the round's sharpest check is against
+itself: my own pre-check figures were computed under a definition the corpus does not use — **the row that
+would have prevented the error is one I wrote at R284** — so the builder's argument stands untouched and I
+had overstated it in its own favour.
