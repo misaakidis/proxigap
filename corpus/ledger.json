@@ -16430,6 +16430,16 @@
         {
           "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
           "kind": "definition"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "definition",
+          "under": "The reduction is \"A RESTATEMENT OF R247's EQUIVALENCE QUANTIFIED OVER DELTA, banked as framing\", and R247's (16,8) admissible list is one of the verification anchors. TYPED definition, not needs, per the standing rule: this row is a THM and R247 is MEASURED. R247's caveat travels — the integer ledger does not exist as built at q &gt; 1, and F1's exclusion attaches to an object R247 says is absent at the prize's q = 4096."
+        },
+        {
+          "to": "THE.UNIT.PART.STRUCTURE.DIES.ON.THE.P.CONDITIONED.NULL.AND.THE.TWO.POWER.FLOOR.IS.A.THEOREM.AT.SEVENTEEN",
+          "kind": "definition",
+          "under": "\"R279's H4 is its principal-ideal instance\" — the divisibility half generalises R279's splitting-law floor from principal ideals to every ideal, and the 17-floor is checked to survive the repair (7^2 = 49 &gt; 17 on the -1 branch). TYPED definition per the standing rule (THM source, MEASURED target). R288 later prices this relation: the floor is the f = 1 branch and adds nothing beyond p | N."
         }
       ]
     },
@@ -16449,6 +16459,21 @@
         {
           "to": "THE.FORCED.SUPPORT.LEMMA.HOLDS.IN.THE.PLUS.MINUS.ONE.TOWER.AND.CONSTRAINS.THE.PRIZE.AT.DENSITY.ONE.SIXTEENTH",
           "kind": "needs"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "The typing verdict's whole first leg: the LEH reduction \"is R247's equivalence (E) quantified over delta -- the definition of the census's emptiness re-worded -- BANKED AS FRAMING ONLY, inheriting R247's caveat that the integer ledger does not exist as built at q &gt; 1 (the prize is q = 4096)\"."
+        },
+        {
+          "to": "SECOND.MOMENT.ROUTE.IS.CIRCULAR.MODE12.IS.ITS.FIXED.POINT",
+          "kind": "needs",
+          "under": "The E2 verdict rests on the banked wall: \"expectation-to-certainty is the R85/R86 second-moment wall, banked CIRCULAR\" — which is why E2 types as harith-in-costume (the as-chance clause relocated to Frobenius classes, one epsilon short of the statement itself)."
+        },
+        {
+          "to": "THE.32.4.Q4.LEDGER.IS.DEAD.EXHAUSTED.BY.FULL.PASS.AND.THE.DEATH.PROPAGATES.TO.EVERY.Q.ABOVE.FOUR",
+          "kind": "needs",
+          "under": "The reduction's own instance, named in both R282 rows: \"R275's register is its (32,4,q&gt;=4) instance\" — the concrete cell where the quantified-over-delta emptiness statement has been run to a full pass."
         }
       ]
     },
@@ -16496,6 +16521,21 @@
         {
           "to": "SECOND.MOMENT.ROUTE.IS.CIRCULAR.MODE12.IS.ITS.FIXED.POINT",
           "kind": "definition"
+        },
+        {
+          "to": "THE.HALF.IN.P.TO.THE.Q.OVER.TWO.IS.A.PRIME.COUNT.THE.WEIL.ANALOGY.INVERTS.AND.THE.PLACE.SELECTION.LAW",
+          "kind": "needs",
+          "under": "Item (h), the degeneration that consolidates the refusal: the mu_n characters are exactly orthogonal (verified at n = 8, 16, 32), so on the configuration side the large-sieve inequality is an EQUALITY with sharp constant n — \"it IS R89's Parseval identity\". Novelty is thereby confined to the prime side, which the size race makes not load-bearing."
+        },
+        {
+          "to": "NEARFLIP.EXPONENT.IS.Q.NOT.2.R82.WALKED.BACK.TARGET.IS.SECOND.MOMENT",
+          "kind": "needs",
+          "under": "Item (f)'s second half: the proposed thin-subfamily rescue fails on R75/R84's measured sizes — the flip class is 38,646.8 bits, over the 512-bit non-triviality threshold by ~38,000, \"and near-flips are larger still (R84 measured them as THE BULK)\"."
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "Two legs: (b3) the collision condition is ALGEBRAIC — \"divisibility of a member of R247's fixed finite list\" — which is why the sieve's slot does not fit; and (g) the list-finiteness Gallagher's larger sieve would supply \"is banked stronger as R247's cutoff THEOREM\", so the import is redundant where it is not vacuous."
         }
       ]
     },
@@ -16524,6 +16564,16 @@
         {
           "to": "THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.AT.TYPING.AND.F3.NEEDS.A.LOWER.TAIL.TOOL.NOT.AN.AVERAGING.SWAP",
           "kind": "needs"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "The mechanism is derived from R247's list: \"collision at p &lt;=&gt; p divides SOME member of R247's fixed finite value list, so a union bound over the list gives Pr[ledger at p nonempty] &lt;= V/p\" — the distinct-value index V exists only because the list is fixed and finite by R247's theorem."
+        },
+        {
+          "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
+          "kind": "needs",
+          "under": "Item (e)'s trend and its limit both come from R281's atlas: log2(M/K) rises with n at fixed t (11.6 bits at (16,4) q=1 against 14.7 at (32,4) q=1), and the other two R85 cells are NOT computable because \"R281 states the banked transcripts do not record\" their q &gt;= 2 distinct-value count. R281's budget is also the only banked bound on V besides V &lt;= M."
         }
       ]
     },
@@ -16585,6 +16635,11 @@
         {
           "to": "THE.IDEAL.LEDGER.DIES.AT.Q.NEAR.T.AND.THE.DEATH.IS.ARITHMETIC.NOT.A.WINDOW.ARTIFACT.BUT.THE.PRIZE.IS.ON.THE.LIVE.SIDE",
           "kind": "definition"
+        },
+        {
+          "to": "GAMMA.IS.GAUGE.ON.WORDS.AND.A.DIAL.ON.CONFIGURATIONS.AND.THE.CRYSTAL.SITS.AT.THE.EXCLUDED.MEMBER",
+          "kind": "needs",
+          "under": "The prior-art check that licenses item (e)'s mint: \"R277 APPLIED orbit-constancy as a self-check and R233/R241 bank the unit torsor as a gauge, but NEITHER STATES THE GENERAL OBLIGATION\" — R277 is the closest relative and the reason the per-orbit invariance rule is a mint rather than a restatement."
         }
       ]
     },
@@ -16609,6 +16664,21 @@
         {
           "to": "THE.UNIT.PART.STRUCTURE.DIES.ON.THE.P.CONDITIONED.NULL.AND.THE.TWO.POWER.FLOOR.IS.A.THEOREM.AT.SEVENTEEN",
           "kind": "definition"
+        },
+        {
+          "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
+          "kind": "needs",
+          "under": "Item (d): \"THE GATE IS BANKED, NOT INVENTED: R269's mu &gt;= 3.00 rule is the program's standing rule for absence verdicts, fixed long before this measurement\" — it is what admits the 4 informative classes and FORBIDS reading 160 empty classes as bias, i.e. it cuts against the builder's own registered verdict."
+        },
+        {
+          "to": "THE.WITNESS.ADMISSIBILITY.HEADLINE.IS.SIZE.FORCED.AND.THE.WITNESS.SUPPORTS.SHOW.NO.STRUCTURE",
+          "kind": "needs",
+          "under": "Repair 2 is \"the same sampling-unit correction R279 made and R285 re-made\", and item (e)'s asymmetry is stated against both: R279's rule killed R279's own unit-part finding and R285's witness finding by adding conditioning, and here it rescues — same rule, opposite direction, licensed only by the forced-by-theorem test."
+        },
+        {
+          "to": "THE.CRASH.BRACKET.IS.NOT.AN.OBSERVABLE.AND.THE.CONDENSATION.EVIDENCE.IS.A.MEASURED.VARIANCE.EXCESS.NOT.A.THRESHOLD",
+          "kind": "needs",
+          "under": "Repair 2's warrant is banked, not asserted: \"the incidence unit multiplies one arithmetic event by the number of orbits sharing it, measured at 16x to 1700x, and R246 banks that block structure as super-Poisson\" — which is why the support unit, not the incidence unit, is the honest sampling unit."
         }
       ]
     },
@@ -16633,6 +16703,16 @@
         {
           "to": "THE.WITNESS.ADMISSIBILITY.HEADLINE.IS.SIZE.FORCED.AND.THE.WITNESS.SUPPORTS.SHOW.NO.STRUCTURE",
           "kind": "definition"
+        },
+        {
+          "to": "THE.UNIT.PART.STRUCTURE.DIES.ON.THE.P.CONDITIONED.NULL.AND.THE.TWO.POWER.FLOOR.IS.A.THEOREM.AT.SEVENTEEN",
+          "kind": "needs",
+          "under": "The invariance discharge in item (a) rests on R279's V5: \"N is invariant under translation, unit twist and sign (R279's V5), so every orbit member contributes the same value and V IS INVARIANT UNDER THE CHOICE OF SAMPLING UNIT ENTIRELY\" — checked over ordered pairs, distinct deltas and orbit representatives."
+        },
+        {
+          "to": "SECOND.MOMENT.ROUTE.IS.CIRCULAR.MODE12.IS.ITS.FIXED.POINT",
+          "kind": "needs",
+          "under": "Item (e)'s measured payoff is stated against R85's own cell: the correction \"flips the verdict from useless to conclusive at 17 of [21 cells], including R85's own cell (327.24 against 0.1028)\" — R85 supplies both the annealed figures and the N = 0 fact the flip is measured against."
         }
       ]
     },
@@ -16661,6 +16741,41 @@
         {
           "to": "THE.REPAIRED.FORCED.SUPPORT.LEMMA.IS.MACHINE.CHECKED.AND.THE.PLUS.ONE.ONLY.CLAUSE.IS.NOW.REFUTED.IN.LEAN",
           "kind": "definition"
+        },
+        {
+          "to": "THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLICITY.MECHANISM.CANNOT.CLOSE.THE.PRIZE.GAP",
+          "kind": "bounds",
+          "under": "CORRECTION EDGE (the reason R287 had zero inbound edges until now). R288a: \"R284 AND R287 USED log2 C(2^20, 4096) = 38,658.4, WHICH IS C(n,q): I CONFLATED t WITH q IN R284 AND R287 INHERITED IT\" — so R287's extrapolation BASELINE is wrong by 1,070,824 bits and R288f withdraws the appearance of owning ~16,300 of ~38,400 bits as \"an artifact of the t/q error\". WHAT SURVIVES UNTOUCHED: R287's measured growth law V ~ M^b (b = 0.63 at q=1, 0.33 at q=2), its refutation of reading (ii), and its UNUSABLE regrade of the two-variable extrapolation. Typed `bounds`, not `supersede`: the measurements stand, only what may be read off them against the prize target is bounded."
+        },
+        {
+          "to": "THE.ANNEALED.OVERCOUNT.IS.THE.PAIR.TO.VALUE.MULTIPLICITY.AND.THE.MISSING.OBSTRUCTION.IS.A.BOUND.ON.V",
+          "kind": "bounds",
+          "under": "CORRECTION EDGE, paired with the existing `needs` (R288 rests on R284's mechanism AND bounds what may be read off it — two relations, two edges). R288a: the t/q conflation originates HERE. R288c: \"R284's mechanism is real and its scope is q = 1; its prize-scale reading is withdrawn\" — at q &gt;= 2 the annealed framing is already stronger, and at the prize the union framing is 580,451 BITS WORSE because it discards the q-fold ideal condition ((q-1)log2 p = 1,048,320 bits). The (16,4) q=1 computation and the named missing obstruction (a bound on V) stand."
+        },
+        {
+          "to": "THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.AT.TYPING.AND.F3.NEEDS.A.LOWER.TAIL.TOOL.NOT.AN.AVERAGING.SWAP",
+          "kind": "bounds",
+          "under": "CORRECTION EDGE, the \"left standing with a note\" case — recorded so a reader at R283 learns the shared binomial moved and that its verdict did not. R288a, parenthetically: \"(R283's size-race figure used the same binomial; its conclusion is UNAFFECTED and strengthened, the corrected family being even further above Q^2 = 2^512.)\" The refusal at typing, the four independent grounds and the sharpened F3 all stand; only the quoted family size is superseded in value."
+        },
+        {
+          "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
+          "kind": "needs",
+          "under": "Ledger entry priced at 0 bits: \"R281's (4t)^{phi/2} budget computes to 5,502,058 bits, EXCEEDING log2 M by ~4.4 million, so V &lt;= min(M, budget) = M and it adds nothing -- 0 BITS\". Also one half of the double-counting audit: R281's budget and R287's V-growth law BOTH bound V and must never be added."
+        },
+        {
+          "to": "THE.UNIT.PART.STRUCTURE.DIES.ON.THE.P.CONDITIONED.NULL.AND.THE.TWO.POWER.FLOOR.IS.A.THEOREM.AT.SEVENTEEN",
+          "kind": "needs",
+          "under": "Ledger entry priced at 0 bits: \"R279's 17-floor is the f = 1 branch and gives nothing beyond p | N -- 0 BITS\", and the double-counting audit records it as CORRELATED with R282's divisibility half (the 17-floor IS its principal-ideal instance) — the two may never be added."
+        },
+        {
+          "to": "THE.SUPPRESSION.LAW.AND.THE.CHARACTERISTIC.ARE.TWO.EXPULSIONS.AND.THE.AXIOM.BOUNDS.THE.CHARACTERISTIC.BELOW.BY.N.PLUS.ONE",
+          "kind": "needs",
+          "under": "Ledger entry priced at 0 bits: \"R270d's char &gt;= n+1 is already satisfied (2^256 against 2^20) -- 0 BITS\". The entry is in the ledger because a zero price must be recorded with its reason, not omitted."
+        },
+        {
+          "to": "NEARFLIP.EXPONENT.IS.Q.NOT.2.R82.WALKED.BACK.TARGET.IS.SECOND.MOMENT",
+          "kind": "needs",
+          "under": "Ledger entry priced at 0 bits: \"R84's near-flips are THE BULK, thinning nothing -- 0 BITS\" — the thin-subfamily route R283f had already priced, entered here as a zero so the deficit total is auditable."
         }
       ]
     },
@@ -16684,6 +16799,26 @@
         {
           "to": "THE.GATE.RESWEEP.CONFIRMS.R224.EXACTLY.AND.FINDS.TWO.BOOKKEEPING.FAILURES.A.LOST.DECLARATION.AND.A.FROZEN.TALLY",
           "kind": "definition"
+        },
+        {
+          "to": "THE.ANNEALED.OVERCOUNT.IS.THE.PAIR.TO.VALUE.MULTIPLICITY.AND.THE.MISSING.OBSTRUCTION.IS.A.BOUND.ON.V",
+          "kind": "needs",
+          "under": "CORRECTION CHAIN, third link: \"THE INSTANCE THAT FORCED THE MINT, recorded because it is this reasoner's own: R284 took the prize family size as log2 C(2^20, 4096) = 38,658 -- C(n, q), the binomial in the BAND WIDTH -- where R247's prize cell makes the family C(n,t)C(n-t,t)\". The rule exists because of this row; the edge is what makes the rule reachable from the row that caused it."
+        },
+        {
+          "to": "THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLICITY.MECHANISM.CANNOT.CLOSE.THE.PRIZE.GAP",
+          "kind": "needs",
+          "under": "CORRECTION CHAIN, second inheritance: \"R287 inherited the figure as its extrapolation baseline; the R288 brief amplified it further. ONE BINOMIAL WAS INHERITED THREE TIMES WITH NO RE-DERIVATION, surviving a builder round, an adjudication round and a coordinator brief.\" R287 is the middle link and the rule is minted from the chain, not from one row."
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "R247 is THE DEFINING ROW the rule says must be returned to: \"where R247's prize cell (2^20, 520192, 4096, 256) makes the family C(n,t)C(n-t,t) = 2^1,109,482 in the SUBSET SIZE\". The rule's content is precisely that this row, not the previous round, is the source of the quantity."
+        },
+        {
+          "to": "THE.Q.GREATER.THAN.ONE.LEDGER.EXISTS.AND.SHRINKS.THE.LEDGER.BUT.Q.SHRINKAGE.LOSES.TO.N.GROWTH.BY.FORTY.EIGHT.TIMES",
+          "kind": "needs",
+          "under": "The prior-art check that licenses the mint, quoted verbatim: R249 banks \"GATE COUNTS ARE DERIVED, NEVER CARRIED\", and the row rules it \"A SIBLING, NOT A PARENT AND NOT A CHILD\" — R249 protects a number that DRIFTS (staleness), this rule a number WRONG AT BIRTH (misdefinition); neither implies the other, and together they give the general form."
         }
       ]
     },
@@ -16709,6 +16844,26 @@
         {
           "to": "THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.AT.TYPING.AND.F3.NEEDS.A.LOWER.TAIL.TOOL.NOT.AN.AVERAGING.SWAP",
           "kind": "measures"
+        },
+        {
+          "to": "THE.Q.GREATER.THAN.ONE.LEDGER.EXISTS.AND.SHRINKS.THE.LEDGER.BUT.Q.SHRINKAGE.LOSES.TO.N.GROWTH.BY.FORTY.EIGHT.TIMES",
+          "kind": "definition",
+          "under": "The premise granted as banked-true is R249's, quoted verbatim: \"I(delta) = (s_1, s_2) with N(I) = [Z[zeta_16] : I] a lattice index\" — the object at q &gt;= 2 is a lattice index and not a polynomial in the generators, which is why the caveat's premise holds even though its conclusion is refuted. TYPED definition per the standing rule (THM source, MEASURED target)."
+        },
+        {
+          "to": "THE.32.4.Q4.LEDGER.IS.DEAD.EXHAUSTED.BY.FULL.PASS.AND.THE.DEATH.PROPAGATES.TO.EVERY.Q.ABOVE.FOUR",
+          "kind": "definition",
+          "under": "The verification's own standard: \"the q=2 set is a proper subset as R275's N(I_{q+1}) | N(I_q) requires\" — the monotonicity that makes the cardinality kill q-free, since the set only SHRINKS with q. TYPED definition (THM source, MEASURED target)."
+        },
+        {
+          "to": "ADMISSIBILITY.DENSITY.IS.TWO.TO.THE.MINUS.V.MINUS.ONE.BY.THEOREM.QR.SUPPLEMENT.ATTRIBUTED.AND.THE.SCAN.TRIMS.TWO.CLAIMS",
+          "kind": "definition",
+          "under": "Item (a2): where the S(P) frame DOES land — S(Phi_16) is an exact S(P) and equals the admissible primes (verified over all 2,261 odd primes below 20,000, zero exceptions), and \"its Chebotarev density 1/phi(16) = 1/8 IS R212d's banked 2^{-(v-1)} reached by a second route\". A banked density re-derived, not a new one."
+        },
+        {
+          "to": "THE.FORCED.SUPPORT.LEMMA.HOLDS.IN.THE.PLUS.MINUS.ONE.TOWER.AND.CONSTRAINS.THE.PRIZE.AT.DENSITY.ONE.SIXTEENTH",
+          "kind": "needs",
+          "under": "Item (b2)'s payoff line: of six named classes, \"EXACTLY ONE IS POINTWISE-TYPED AND IT IS THE ONE THAT HAS ALREADY PAID: target 2 is the classical ancestor of R282's forced-support lemma, the program's ONLY machine-checked arithmetic constraint on the prize cell (p = +-1 mod 64, density 1/16)\". Five density-typed classes supplied a vocabulary; the one pointwise class supplied a theorem."
         }
       ]
     },
@@ -16733,6 +16888,21 @@
         {
           "to": "THE.PRONY.THRESHOLD.IS.T.NOT.TWO.T.BECAUSE.AMPLITUDES.ARE.KNOWN.AND.SUFFICIENCY.IS.ALL.IT.GIVES",
           "kind": "needs"
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "Item (c2): AGR's one transplantable tool lands on a row the corpus owns — \"WHAT IT TRANSPLANTS TO IS R247's CUTOFF THEOREM, ALREADY BANKED ... SAME ARGUMENT, ALREADY OWNED, ALREADY PRICED VACUOUS\" (the transplanted bound is 2^1,109,482 x 21,504 against a target of zero). The edge records the destination, not the expelled analogy."
+        },
+        {
+          "to": "A.TARGET.QUANTITY.MUST.BE.RE.DERIVED.FROM.ITS.DEFINING.ROW.AT.EVERY.INHERITANCE.NOT.CARRIED",
+          "kind": "needs",
+          "under": "The inheritance rule applied one round after it was minted, and the row says so in-line: \"THE INPUTS, RE-DERIVED AND NOT INHERITED (R289's rule): the prize family is log2 C(n,t)C(n-t,t) = 1,109,482 bits and the archimedean norm budget is (phi/2) log2(4t) = 5,505,024 bits\" — the corrected binomial, re-derived from R247 rather than carried."
+        },
+        {
+          "to": "THE.SKETCH.TWIN.IS.THE.SYNDROME.VERBATIM.THE.PRONY.EDGE.IS.Q.EQUALS.T.AND.EXOTIC.COLLISIONS.ARE.KNIFE.EDGE.ONLY",
+          "kind": "needs",
+          "under": "Item (c3), the prior art that refutes the \"first import\" claim: \"R182 banks the power-sum identification with a MANDATORY field fence\" alongside R185a's Prony/Ben-Or-Tiwari correction — \"A GENUINE IMPORT HERE WOULD NOT BE THE FIRST; IT WOULD BE THE THIRD VISIT TO ONE SHELF, and the shelf has already given up its one correction.\""
         }
       ]
     }
