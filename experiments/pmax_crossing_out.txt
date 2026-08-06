@@ -1,0 +1,325 @@
+THE P_max CROSSING -- how far the conjecture-free regime extends.
+
+THE POINT, stated once and precisely.  R247's cutoff is a THEOREM: the
+census ledger is a fixed finite list of nonzero integers, so beyond
+P_max = the largest admissible prime factor of that list, NO COLLISION
+EXISTS at that cell.  A prime p ADMISSIBLE at the cell (p = 1 mod n) and
+STRICTLY GREATER than P_max therefore has an EMPTY sporadic census there
+-- unconditionally, by computation, with no conjecture in the chain.
+The question this file answers is how large that regime is: AT WHAT CELL
+DOES P_max CROSS A REALISTIC FIELD PRIME?
+
+  SCOPE FENCE, FIRST AND NOT LAST.  THIS IS A MEASUREMENT AND A
+  DESIGN-RELEVANT TABLE, NOT A SECURITY CLAIM ABOUT ANY SYSTEM.  A cell
+  marked BELOW is NOT a vulnerability and is not worded as one: BELOW
+  means only that THE CUTOFF DOES NOT EXCLUDE a collision at that
+  (cell, prime), and whether one exists is a further exact check this
+  file does not perform.  Whether any real protocol instantiates any
+  cell here is outside this commission entirely.  Nothing feeds
+  BIT-GAIN; no claim rows; the reasoner adjudicates.
+
+================================================================================
+PRE-REGISTRATION -- frozen before any number in this file was computed
+================================================================================
+
+DISCLOSURE, as this lane requires.  The exact P_max column is data I
+already own: my cliff-gap atlas (de2f058) computed it for 46 cells and
+R275 (1249dac) upgraded (32,4) q=2,3 to exact.  So the two largest
+entries -- (32,4) q=1 at log2 P_max = 28.82 and (64,2) q=1 at 36.15 --
+were known before this header froze, and the commission's own framing
+quotes the first.  What had NOT been computed: any fit, any crossing
+mark, any admissibility check, and the theorem-bound column.  The
+pre-registration is over THE CROSSING VERDICT.
+
+  (i)  CROSSING AT VERY SMALL CELLS -- fires if the largest MEASURED
+       log2 P_max exceeds the smallest tested admissible field prime,
+       i.e. some measured cell is already BELOW.  MEANING: the
+       unconditional regime runs out inside the range the ledger
+       machinery can reach at all, so it is a CURIOSITY -- the theorem
+       covers cells nobody would deploy and stops before the ones they
+       would.
+  (ii) A USEFUL BAND -- fires if EVERY measured cell is ABOVE every
+       tested admissible prime, i.e. the crossing lies beyond the
+       computable frontier.  MEANING: a deployable design rule -- for
+       every cell one can enumerate, the gap is a theorem at every real
+       field prime.
+  Both are banked.  Reading (i) is the expected outcome and is stated as
+  expected here, before the marks are computed: (32,4) q=1 at 28.82 bits
+  sits within striking distance of a 31-bit prime, so a single step in n
+  plausibly crosses it.
+
+R287's DISCIPLINE APPLIES VERBATIM AND IS BUILT INTO THE CODE.  AN
+EXTRAPOLATED FIT IS NOT A BOUND IN EITHER DIRECTION; no fitted figure in
+this file may be cited as a constraint, every extrapolation is printed
+with that label attached, and NO EXTRAPOLATION MAY CROSS A DEATH
+BOUNDARY -- a cell whose ledger is DEAD has no P_max, contributes to no
+fit, and is not a point an extrapolation may pass through.  Per-q fits
+carry the span guard (< 3 bits of x-range = UNFITTABLE); the pooled fit
+is reported only with its residual and is graded by the same residual
+test used in the distinct-value law (max residual <= 1.5 bits).
+
+WHAT IS A BOUND, AND IT IS NOT A FIT.  R281's theorem gives, at q = 1
+with x_1 != 0, every ledger value <= (4t)^{phi/2}, hence
+
+        P_max(n, t, q=1)  <=  (4t)^{n/4}          [THEOREM, R281]
+
+so log2 P_max <= (n/4) * log2(4t) WITHOUT ENUMERATING ANYTHING.  That
+column is a genuine bound and is marked THEOREM wherever it appears; it
+is the only prediction in this file that may be cited as a constraint.
+IT IS q = 1 ONLY -- R281's fence travels, and at q >= 2 no banked budget
+exists, so no theorem column is printed there.
+
+THE COST, WHICH THE COMMISSION ASKS BE STATED AND WHICH IS THE REAL
+FINDING.  "Unconditional" here is purchased with an EXPONENTIAL
+PRECOMPUTATION: P_max is read off an enumerated ledger, and the
+enumeration is over ordered pairs of t-subsets.  So the design rule is
+not "the gap is a theorem below prime P" but "FOR CELLS WHERE THE LEDGER
+IS COMPUTABLE, THE GAP IS A THEOREM" -- and section 5 reports, per
+prime, whether the PRIME or the COMPUTABILITY BOUNDARY is the binding
+constraint.
+
+COVERAGE.  Recomputed exactly here (not cited): n = 4, 8, 16, 32 across
+every alive q the atlas swept, plus (32,3) q=1, (64,2) q=1 and (32,4)
+q=1.  CITED EXACT, not recomputed: (32,4) q=2 and q=3 (R275/1249dac,
+P_max 665,857 and 257 -- the banked 2-4h joint pass).  NOT RUN, with
+costs stated rather than capped: (64,2) at q >= 2 (HNF over 698,368
+w-classes, hours in pure Python); (64,3) and beyond (C(64,6)*C(58,6)
+~ 3e15 ordered pairs); (128,2) q=1 (64,008,000 folded rows at 64
+coordinates ~ 4 GB in the array form this machinery uses, and a CRT lift
+to ~2^96 -- outside the ~15-minute budget, and it is the one cell whose
+measurement would settle the Goldilocks crossing, so its absence is
+named again in section 6).
+
+EXACT ARITHMETIC AND DETERMINISM.  Every P_max comes from an exact
+integer ledger (HNF lattice index / CRT-validated norms / deterministic
+factorization) reused verbatim from the banked machinery.  Admissibility
+and every crossing mark are exact integer comparisons -- no float decides
+anything.  Floats appear only in printed logarithms and fits.  No
+randomness, no wall-clock, no date in the output; progress to stderr;
+two runs are byte-identical.
+
+==============================================================================
+0. GATE -- the primes are prime, and the banked P_max values are reproduced
+==============================================================================
+     BabyBear =                                                                  2,013,265,921   ( 30.91 bits)  prime: True
+   Mersenne31 =                                                                  2,147,483,647   ( 31.00 bits)  prime: True
+   Goldilocks =                                                     18,446,744,069,414,584,321   ( 64.00 bits)  prime: True
+     BN254-Fr = 21,888,242,871,839,275,222,246,405,745,257,275,088,548,364,400,416,034,343,698,204,186,575,808,495,617   (253.60 bits)  prime: True
+     Stark252 = 3,618,502,788,666,131,213,697,322,783,095,070,105,623,107,215,331,596,699,973,092,056,135,872,020,481   (251.00 bits)  prime: True
+  P_max(16,4) q=1: 15,761 (banked 15,761)  MATCH
+  P_max(16,6) q=1: 104,593 (banked 104,593)  MATCH
+  P_max(16,8) q=1: 577 (banked 577)  MATCH
+  P_max(16,4) q=2: 577 (banked 577)  MATCH
+  P_max(32,2) q=1: 194,977 (banked 194,977)  MATCH
+  P_max(32,3) q=1: 14,394,433 (banked 14,394,433)  MATCH
+  P_max(64,2) q=1: 76,293,591,169 (banked 76,293,591,169)  MATCH
+  P_max(32,4) q=1: 473,384,129 (banked 473,384,129)  MATCH
+  GATE: PASSED
+
+==============================================================================
+1. (a) THE EXACT P_max TABLE -- every cell, with R281's theorem bound where it applies
+==============================================================================
+  'bound' = (n/4)*log2(4t), R281's THEOREM at q=1, x_1 != 0 -- the ONLY prediction
+  in this file citable as a constraint.  No bound is printed at q >= 2 (R281's
+  fence: no banked budget exists there).  DEAD cells have NO P_max and are
+  excluded from every fit and every extrapolation.
+
+          cell            P_max  log2 P_max  bound (thm)    slack  status
+     (4,2) q=1               --          --           --       --  DEAD (no P_max)
+     (4,2) q=2               --          --           --       --  DEAD (no P_max)
+     (8,2) q=1               17        4.09         6.00     1.91  ALIVE
+     (8,3) q=1               17        4.09         7.17     3.08  ALIVE
+     (8,4) q=1               --          --           --       --  DEAD (no P_max)
+    (16,2) q=1              337        8.40        12.00     3.60  ALIVE
+    (16,3) q=1            4,049       11.98        14.34     2.36  ALIVE
+    (16,3) q=2               97        6.60       (q>=2)       --  ALIVE
+    (16,4) q=1           15,761       13.94        16.00     2.06  ALIVE
+    (16,4) q=2              577        9.17       (q>=2)       --  ALIVE
+    (16,4) q=3               17        4.09       (q>=2)       --  ALIVE
+    (16,5) q=1           43,793       15.42        17.29     1.87  ALIVE
+    (16,5) q=2            1,409       10.46       (q>=2)       --  ALIVE
+    (16,5) q=3               17        4.09       (q>=2)       --  ALIVE
+    (16,6) q=1          104,593       16.67        18.34     1.67  ALIVE
+    (16,6) q=2            4,049       11.98       (q>=2)       --  ALIVE
+    (16,6) q=3               17        4.09       (q>=2)       --  ALIVE
+    (16,6) q=4               17        4.09       (q>=2)       --  ALIVE
+    (16,7) q=1          205,553       17.65        19.23     1.58  ALIVE
+    (16,7) q=2              881        9.78       (q>=2)       --  ALIVE
+    (16,8) q=1              577        9.17        20.00    10.83  ALIVE
+    (16,8) q=2               17        4.09       (q>=2)       --  ALIVE
+    (32,2) q=1          194,977       17.57        24.00     6.43  ALIVE
+    (32,3) q=1       14,394,433       23.78        28.68     4.90  ALIVE
+    (32,4) q=1      473,384,129       28.82        32.00     3.18  ALIVE
+    (64,2) q=1   76,293,591,169       36.15        48.00    11.85  ALIVE
+
+  CITED EXACT (R275/1249dac), not recomputed -- the banked 2-4h joint pass:
+    (32,4) q=2          665,857       19.34       (q>=2)       --  ALIVE [R275]
+    (32,4) q=3              257        8.01       (q>=2)       --  ALIVE [R275]
+
+  LARGEST MEASURED: (64,2) q=1 at log2 P_max = 36.15 (76,293,591,169).
+  Every theorem bound above is satisfied with slack -- the bound is real but loose.
+
+==============================================================================
+2. (b) THE GROWTH FITS -- per q, span-guarded; R287's discipline attached to every line
+==============================================================================
+  Fitted on ALIVE cells only.  A DEAD cell has no P_max and no extrapolation may
+  pass through one (R287's fence, verbatim).  EVERY NUMBER IN THIS SECTION IS AN
+  EXTRAPOLATED FIT AND NOT A BOUND, and none may be cited as a constraint.
+
+    q  cells  slope /n  intercept  max resid  n-span  grade
+    1     13    0.5592      3.591       7.33      56  LOOSE
+    2      6 UNFITTABLE                             0  span guard / < 3 cells
+    3      3 UNFITTABLE                             0  span guard / < 3 cells
+    4      1 UNFITTABLE                             0  span guard / < 3 cells
+
+  POOLED over all 23 alive cells: log2 P_max = -0.206 + 0.6270 * n, max residual 8.96 bits
+  POOLED GRADE: NOT USABLE -- residual 8.96 > 1.5 bits, so the pooled fit is reported and NOT used; t and q are covariates it omits
+
+  THE q=1 SERIES is the one with reach, and it is LOOSE: slope 0.5592 bits of P_max per unit of n,
+  residual 7.33 bits over an n-span of 56 (n = 8 to 64).
+  R249 banked ~0.886 bits/n from the two points (16,4)->(32,4); this fit uses all
+  q=1 cells and t varies across them, which is exactly why the residual is
+  7.33 bits and not smaller -- t is a covariate and the fit does not model it.
+
+==============================================================================
+3. (c) THE CROSSING TABLE -- admissibility FIRST, then the mark
+==============================================================================
+  ADMISSIBILITY: the census question exists at (cell, p) only if p = 1 mod n.
+  For n = 2^v that is v2(p-1) >= v.  A prime failing it has NO sporadic question
+  at that cell at all -- it is not 'safe', it is ABSENT, and the mark is n/a.
+
+        prime    bits  v2(p-1)  admissible for n <= 2^v2, i.e. up to n =
+     BabyBear   30.91       27  n <= 2^27
+   Mersenne31   31.00        1  n <= 2
+   Goldilocks   64.00       32  n <= 2^32
+     BN254-Fr  253.60       28  n <= 2^28
+     Stark252  251.00      192  n <= 2^192
+
+  MERSENNE31 FAILS ADMISSIBILITY AT EVERY CELL HERE: 2^31-1 = 3 mod 4, so
+  v2(p-1) = 1 and the only 2-power order it supports is n = 2.  There is no
+  sporadic census at n >= 4 over F_{2^31-1} -- which is exactly why that prime
+  needs a different construction (its multiplicative group has no large 2-power
+  subgroup); the point is structural, not a limitation of this measurement.
+
+  MARKS.  ABOVE = p > P_max: the census at (cell, p) is EMPTY BY THEOREM -- the
+  proximity gap is unconditional there.  BELOW = p <= P_max: THE CUTOFF DOES NOT
+  EXCLUDE a collision; whether one exists needs a further exact check and is NOT
+  asserted here.  n/a = p not admissible at that cell (no question exists).
+
+          cell  log2 P_max    BabyBear  Mersenne31  Goldilocks    BN254-Fr    Stark252
+     (8,2) q=1        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+     (8,3) q=1        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,4) q=3        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,5) q=3        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,6) q=3        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,6) q=4        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,8) q=2        4.09       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,3) q=2        6.60       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (32,4) q=3        8.01       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,2) q=1        8.40       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,4) q=2        9.17       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,8) q=1        9.17       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,7) q=2        9.78       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,5) q=2       10.46       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,3) q=1       11.98       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,6) q=2       11.98       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,4) q=1       13.94       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,5) q=1       15.42       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,6) q=1       16.67       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (32,2) q=1       17.57       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (16,7) q=1       17.65       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (32,4) q=2       19.34       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (32,3) q=1       23.78       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (32,4) q=1       28.82       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (64,2) q=1       36.15       BELOW         n/a       ABOVE       ABOVE       ABOVE
+
+        prime   ABOVE   BELOW    n/a   cells marked BELOW
+     BabyBear      24       1      0   (64,2) q=1
+   Mersenne31       0       0     25   (none)
+   Goldilocks      25       0      0   (none)
+     BN254-Fr      25       0      0   (none)
+     Stark252      25       0      0   (none)
+
+==============================================================================
+4. (d) THE CROSSING VERDICT -- per the pre-registration
+==============================================================================
+  VERDICT: (i) CROSSING AT VERY SMALL CELLS
+
+  BabyBear: CROSSED inside the measured range -- 1 cell(s) BELOW ((64,2) q=1).
+  Mersenne31: NO ADMISSIBLE CELL in this table -- the crossing question does not arise.
+  Goldilocks: NOT crossed -- all 25 admissible measured cells are ABOVE.
+  BN254-Fr: NOT crossed -- all 25 admissible measured cells are ABOVE.
+  Stark252: NOT crossed -- all 25 admissible measured cells are ABOVE.
+
+  READING (i) FIRES, and it fires in the narrowest way: the crossing happens
+  ONE STEP past the largest cell the machinery reaches, not far outside it.
+  The unconditional regime is real and it is SMALL -- it covers the cells the
+  ledger can be enumerated at, and the smallest tested field prime is already
+  overtaken there.  A CURIOSITY, exactly as registered, and the honest form of
+  the design rule is section 5's, not a prime threshold.
+
+==============================================================================
+5. (e) THE COST -- which constraint is binding, the prime or the computability?
+==============================================================================
+  'Unconditional' is bought with an EXPONENTIAL PRECOMPUTATION.  The ledger at
+  (n,t) is built from ordered pairs of disjoint t-subsets:
+
+          cell        ordered pairs  log2 pairs  enumeration status
+     (8,2) q=1                  420        8.71  enumerated here
+     (8,3) q=1                  560        9.13  enumerated here
+    (16,2) q=1               10,920       13.41  enumerated here
+    (16,3) q=1              160,160       17.29  enumerated here
+    (16,4) q=1              900,900       19.78  enumerated here
+    (16,5) q=1            2,018,016       20.94  enumerated here
+    (16,6) q=1            1,681,680       20.68  enumerated here
+    (16,7) q=1              411,840       18.65  enumerated here
+    (16,8) q=1               12,870       13.65  enumerated here
+    (32,2) q=1              215,760       17.72  enumerated here
+    (32,3) q=1           18,123,840       24.11  enumerated here
+    (32,4) q=1          736,281,000       29.46  enumerated here
+    (64,2) q=1            3,812,256       21.86  enumerated here
+    (64,3) q=1        1,499,487,360       30.48  NOT RUN (C(64,6)*C(58,6))
+   (128,2) q=1           64,008,000       25.93  NOT RUN (C(128,4)*C(4,2))
+
+  READ THAT TABLE HONESTLY: (128,2) q=1 has FEWER ordered pairs (2^25.93) than
+  (32,4) q=1 which IS enumerated here (2^29.46), so the pair count is NOT why it
+  is unrun.  THE BARRIER THERE IS DIMENSION, NOT COUNT: the witness lives in 64
+  coordinates instead of 16, which costs ~4 GB in the array form this machinery
+  uses and needs a CRT lift to ~2^96 instead of ~2^48.  THE COMPUTABLE FRONTIER IS
+  TWO-DIMENSIONAL (pair count AND field degree) and only the pair axis is plotted
+  above -- naming only the pair count would misdescribe why the cell is missing.
+
+  SO THE DESIGN RULE IS NOT 'the gap is a theorem below prime P'.  It reads:
+      FOR CELLS WHERE THE LEDGER IS COMPUTABLE, THE GAP IS A THEOREM
+  and the computable frontier -- not the prime -- is what moves.  WHICH BINDS,
+  per prime, on the evidence in this file:
+
+       BabyBear: THE PRIME BINDS -- it is overtaken inside the computable range.
+     Mersenne31: neither -- inadmissible at every cell here (structural).
+     Goldilocks: COMPUTABILITY BINDS -- every enumerable cell is already ABOVE,
+                 so the limit is what can be enumerated, not the prime.
+       BN254-Fr: COMPUTABILITY BINDS -- every enumerable cell is already ABOVE,
+                 so the limit is what can be enumerated, not the prime.
+       Stark252: COMPUTABILITY BINDS -- every enumerable cell is already ABOVE,
+                 so the limit is what can be enumerated, not the prime.
+
+  AND THE ONE MEASUREMENT THAT WOULD MOVE THIS: (128,2) q=1. Its THEOREM bound is
+  (n/4)log2(4t) = 96 bits, which EXCEEDS Goldilocks' 64 -- so at that cell the
+  theorem alone does NOT certify the Goldilocks gap, and only an enumeration
+  would decide it.  That cell is named as NOT RUN above with its cost; no fitted
+  value is offered in its place, because an extrapolated fit is not a bound
+  (R287, verbatim) and this is precisely a place where one would be misread as one.
+
+==============================================================================
+6. FENCES -- restated at the end as at the start
+==============================================================================
+  * MEASUREMENT AND DESIGN TABLE, NOT A SECURITY CLAIM about any system.  BELOW is
+    NOT a vulnerability: it says the cutoff does not exclude a collision, and the
+    further exact check is not performed here.  Whether any protocol uses any of
+    these cells is outside this commission.
+  * R281's bound column is a THEOREM and is q=1, x_1 != 0 only.  Every fitted
+    figure in section 2 is an EXTRAPOLATION AND NOT A BOUND (R287, verbatim), may
+    not be cited as a constraint, and none crosses a death boundary -- DEAD cells
+    carry no P_max and enter no fit.
+  * The (32,4) q=2 and q=3 rows are R275 CITATIONS, never recomputed.
+  * Nothing feeds BIT-GAIN; no claim rows; corpus/ and notes/ untouched.
