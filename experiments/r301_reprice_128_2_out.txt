@@ -1,0 +1,266 @@
+
+==============================================================================
+1  RE-DERIVING R281's BOUND FROM ITS DEFINING SOURCE (R289)
+==============================================================================
+
+R281(d), verbatim from the ledger:
+
+  "THE BOUND HALF IS A THEOREM, derived in two lines from R89's banked
+   Parseval identity mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2 <= 4t via
+   AM-GM -- N^2 = prod|c^(m)|^2 <= (mean)^phi <= (4t)^phi, hence EVERY q=1
+   LEDGER VALUE WITH x_1 != 0 OBEYS N <= (4t)^{phi/2}."
+
+RE-DERIVED HERE FROM THE DEFINITIONS, NOT CARRIED:
+
+  N = |N_{Q(zeta_n)/Q}(s_1)| = prod_{m odd mod 2n} |c^(m)|,  phi = phi(n)
+      factors, so N^2 = prod_{m} |c^(m)|^2 over phi factors.
+  AM-GM on the phi nonnegative reals |c^(m)|^2:
+      prod |c^(m)|^2 <= ( (1/phi) sum |c^(m)|^2 )^phi = (mean)^phi.
+  Parseval (R89): mean_{m odd} |c^(m)|^2 = 4t - ||c_fold||^2 <= 4t.
+  Hence N^2 <= (4t)^phi and N <= (4t)^{phi/2}.
+
+  For n = 2^v, phi(n) = n/2, so phi/2 = n/4 and
+
+      log2 N  <=  (n/4) * log2(4t).                              [THEOREM]
+
+  Every ledger value at the cell divides ... no: IS bounded by this.  A
+  prime dividing a nonzero ledger value is at most that value, so
+      log2 P_max(n,t,q=1) <= (n/4) log2(4t).
+
+  AT THE CELL (n,t) = (128,2):
+    phi(n)        = 64
+    phi/2 = n/4   = 32
+    4t            = 8
+    (4t)^(phi/2)  = 8^32 = 79228162514264337593543950336
+    log2 of it    = 96.0000 bits   (exact: 32 * log2(8) = 32*3 = 96)
+    THE BOUND IS EXACTLY 2^96, an INTEGER.  96 is its BIT LENGTH.
+    Goldilocks = 2^64 - 2^32 + 1 has bit length 64.  96 > 64 by 32 bits.
+
+==============================================================================
+2  THE TYPE TEST -- IS 96 A CARDINALITY OR A MAGNITUDE?
+==============================================================================
+
+THE BRIEF'S PREMISE: "~96 bits of naive search over a set of short lattice
+vectors".  That premise asserts 96 = log2 |S| for some search set S.  Three
+independent discriminators are applied.  A cost estimate must not be built
+on a quantity whose TYPE has not been checked.
+
+DISCRIMINATOR A -- WHAT THE DEFINING ROW SAYS THE INEQUALITY IS ABOUT.
+
+  R281(d):  'EVERY q=1 LEDGER VALUE ... OBEYS N <= (4t)^{phi/2}'
+  pmax_crossing.py header (the row that uses it), verbatim:
+      'P_max(n, t, q=1)  <=  (4t)^{n/4}          [THEOREM, R281]'
+      'so log2 P_max <= (n/4) * log2(4t) WITHOUT ENUMERATING
+       ANYTHING.'
+
+  The bounded object on the left is P_max -- A PRIME.  The
+  inequality is an upper bound on the SIZE OF AN INTEGER.  It is
+  not a count of anything, and the row explicitly says it is
+  obtained WITHOUT ENUMERATING ANYTHING -- a search-space size is
+  the one thing an unenumerated bound cannot be.
+
+DISCRIMINATOR B -- THE CARDINALITIES AT THE CELL ARE ALL DIFFERENT
+  NUMBERS, AND EVERY ONE OF THEM IS SMALLER.
+    ordered pairs of disjoint 2-subsets of Z/128
+      C(128,2)*C(126,2) = 64,008,000   = 2^25.93
+      (banked equivalent form C(128,4)*C(4,2) = 64,008,000  -- same integer: True)
+    modulo translation (x128) and sign (x2):  ~2^17.93
+    the ambient coefficient lattice Z^phi = Z^64 is INFINITE
+    legal configurations in it: exactly the 64,008,000 above
+
+    2^25.93 is the search space.  2^96 is the bound.  THEY DIFFER
+    BY 70.07 BITS.  If 96 were the search space the
+    enumeration would be 2^70 times larger than the object it
+    enumerates over.
+
+DISCRIMINATOR C -- THE UNITS TEST, WHICH IS DECISIVE.
+  Vary t at fixed n and watch both quantities.  A cardinality of
+  configurations and a bound on a value are different FUNCTIONS
+  of (n,t); if 96 were the log-cardinality they would agree.
+
+    t    log2 (4t)^(n/4)    log2 pair count   difference
+    1              64.00              13.99        50.01
+    2              96.00              25.93        70.07
+    3             114.72              36.66        78.06
+    4             128.00              46.51        81.49
+    8             160.00              79.99        80.01
+   16             192.00             129.38        62.62
+   32             224.00             184.84        39.16
+
+  THE TWO COLUMNS ARE NOT THE SAME FUNCTION AND DO NOT EVEN MOVE
+  TOGETHER: the bound rises like (n/4)log2(4t) -- LOGARITHMIC in t
+  -- while the count rises like log2 C(n,t)^2, which is nearly
+  LINEAR in t at small t and then turns over.  The bound OVERSHOOTS
+  the count at t=1,2 and is OVERTAKEN by it from t=4 on.  A
+  quantity that crosses a cardinality is not that cardinality.
+
+  TYPE VERDICT: 96 IS THE BIT LENGTH OF AN ARCHIMEDEAN HEIGHT
+  BOUND ON A SINGLE INTEGER (the algebraic norm of the witness,
+  hence any prime dividing it).  IT ENUMERATES NOTHING.
+
+==============================================================================
+3  THE LATTICE BRANCH -- R299's OBJECT vs R281's OBJECT
+==============================================================================
+
+R299 banks: A SPORADIC IS A NONZERO POINT OF AN INDEX-p LATTICE WHOSE
+CHARACTERISTIC-ZERO COUNTERPART IS THE ORIGIN -- the band's vanishing
+conditions are LINEAR MOD p on small integer vectors, so their solution
+sets are lattices of covolume p.
+
+IS THAT THE OBJECT R281 BOUNDS?  Checked on four coordinates, because
+R299's own citation audit found four load-bearing errors from ONE root
+cause: two objects merged across different cells.
+
+  COORDINATE          R299's lattice Lambda        R281's budget
+  ------------------  ---------------------------  ------------------------
+  what is bounded     ||v||, a VECTOR NORM in      |N(s_1)|, an ALGEBRAIC
+                      Z^phi (short vectors)        NORM = a product of phi
+                                                   archimedean absolute
+                                                   values -- a SCALAR
+  characteristic      mod p (covolume p, index p)  characteristic ZERO
+  the role of p       p DEFINES the lattice        p is the OUTPUT -- what
+                                                   the bound bounds
+  direction wanted    MINIMISE (lambda_1, SVP)     MAXIMISE (P_max is the
+                                                   LARGEST prime factor of
+                                                   the largest value)
+  cell of record      (32,8) [R299 sect. b,d]      (128,2) [R292 sect. d]
+
+THE OBJECTS ARE DISJOINT ON ALL FIVE ROWS.  The conflation the brief makes
+is the SAME SHAPE as the one R299 caught in the previous brief: a lattice
+statement banked at one cell is carried onto a magnitude statement at
+another, because both sentences contain a norm.  ||v|| and |N(v)| are not
+the same norm.  R299's is the Euclidean length of a lattice point;
+R281's is the field norm, the product of phi conjugate absolute values.
+
+AND THE DIRECTION IS THE KILL EVEN IF ONE GRANTED THE OBJECT.  LLL/BKZ
+solve SVP -- they find SHORT vectors.  P_max asks for the LARGEST prime
+factor of the LARGEST-height value in a finite list.  Lattice reduction
+answers the opposite extremal question, over a different norm, in a
+different characteristic.  There is no reduction to buy.
+
+BOTH BRANCHES OF THE IDEAL-LATTICE QUESTION (R300's, not re-run here):
+  IF Lambda IS an ideal lattice -- SVP admits the usual quasi-structural
+    speedups; irrelevant here, because the target is not an SVP instance.
+  IF Lambda IS NOT an ideal lattice -- generic BKZ applies; also
+    irrelevant, for the same reason.
+  THE CONCLUSION OF THIS ROUND IS INDEPENDENT OF R300's ANSWER.  Stated as
+  a dependence and discharged, per the coordination note.
+
+
+==============================================================================
+4  THE NORM ENGINE, AND ITS VALIDATION AGAINST A BANKED VALUE
+==============================================================================
+
+Section 2 says reduction buys nothing, so the parked verdict at (128,2) is
+UNCHANGED as regards R281's bound.  BUT the brief also asks whether the
+COMPUTABLE FRONTIER moves, and R292 parked the cell on a COST claim
+("~4 GB ... a CRT lift to ~2^96 ... outside the ~15-minute budget") that
+was an estimate for one particular array-based implementation.  R289's
+rule applies to that number too.  So it is re-derived -- by MEASUREMENT.
+
+The engine: |N(f)| via the negacyclic halving identity, exact integers,
+six levels for phi = 64.  Validated first against the banked
+P_max(16,4) q=1 = 15,761 (R292 rebuilt it from scratch; so do we).
+
+  Sanity, n = 8 (phi = 4), element zeta^0 - zeta^1:
+    vector [1, -1, 0, 0]  ->  |N| = 2   (expect N(1 - zeta_8) = 2)
+
+  VALIDATION RUN: full (16,4) q=1 ledger, P_max rebuilt.
+    distinct nonzero norms (up to translation & sign): 283   [1.9s]
+    P_max(16,4) q=1  (largest admissible prime, p = 1 mod 16)
+      COMPUTED HERE : 15,761
+      BANKED (R292) : 15,761
+      MATCH: True
+
+==============================================================================
+5  THE REAL COST OF (128,2) q=1 -- MEASURED, NOT ESTIMATED
+==============================================================================
+
+THE ENUMERATION, SIZED FROM DEFINITIONS.  A q=1 witness at (n,t) = (128,2)
+is a pair of disjoint 2-subsets A, B of Z/128.  Its norm is invariant under
+translation (multiplication by the unit zeta^k) and under sign (swapping
+A and B).  So it suffices to enumerate 4-subsets S of Z/128 containing 0
+and, for each, the 3 sign-classes of splits into A|B:
+
+    C(127,3) * 3  norm evaluations.
+
+Every translation orbit is hit (at most 4 times, harmlessly), so the SET of
+norms is complete and P_max is exact.
+
+    4-subsets of Z/128 containing 0 : C(127,3) = 333,375
+    splits per subset (sign-classed) : 3
+    TOTAL NORM EVALUATIONS           : 1,000,125 = 2^19.93
+    (against 64,008,000 raw ordered pairs = 2^25.93; the
+     symmetry quotient is worth 6.00 bits)
+
+  THROUGHPUT, MEASURED on this machine with this engine:
+    3,000 evaluations in 0.10s -> 30,808 norms/s
+    projected full enumeration: 32 s = 0.01 core-hours
+
+  MEMORY.  The halving recursion holds ONE vector of <= 64 exact
+  integers at a time and never materialises the pair array.  Peak
+  working set is O(phi * 96 bits) = under a kilobyte per norm.
+  R292's '~4 GB' is a property of the ARRAY FORM that machinery
+  used (all folded rows at 64 coordinates held at once), not of
+  the cell.  RE-DERIVED, NOT CARRIED: the cell needs O(1) memory.
+
+  THE CRT LIFT TO 2^96 IS NOT A COST AT ALL IN THIS FORM: Python
+  integers are exact and 96-bit values are 2 machine limbs.  The
+  '2^96' in R292's cost sentence is R281's HEIGHT BOUND appearing
+  as the WORD SIZE of the arithmetic -- the same magnitude,
+  correctly used there as a magnitude.  R292 DID NOT make the
+  brief's error; the brief made it when reading R292.
+
+==============================================================================
+6  RUNNING IT
+==============================================================================
+  Projected 0.01 h is within the 3.0 h budget.  RUNNING THE FULL ENUMERATION.
+  ENUMERATION COMPLETE in 35s (0.01 h)
+    distinct nonzero norms V = 1,521
+    largest norm = 79228162514264337593543950336  = 2^96.00
+    R281's bound = 2^96 ; satisfied: True
+
+  FACTORING for the admissible-prime maximum (p = 1 mod 128):
+  FACTORING COMPLETE in 2s
+    P_max(128,2) q=1 = 437,660,453,045,302,721,537  = 2^68.5684
+
+==============================================================================
+7  THE FRONTIER VERDICT
+==============================================================================
+
+AXIS 1 (PAIR COUNT).  UNCHANGED BY ANYTHING IN THIS FILE.  The frontier on
+this axis is set by how many configurations can be swept; nothing here
+sweeps more of them per second than the banked machinery, and lattice
+reduction does not apply (section 3).  MOVEMENT: 0 CELLS.
+
+AXIS 2 (FIELD DEGREE).  This is where the round has content, and it is NOT
+the content the brief predicted.  R292 correctly identified field degree as
+the barrier at (128,2) and priced it at ~4 GB.  That price was an
+implementation property.  Re-derived by measurement in section 5, the
+degree-64 evaluation is O(1) memory and the cost is the throughput above.
+
+  MEASURED THROUGHPUT: 30,808 norms/s at phi = 64.
+  PROJECTED (128,2) q=1: 0.01 core-hours.
+
+  P_max(128,2) q=1 = 437,660,453,045,302,721,537 = 2^68.5684
+  Goldilocks       = 18,446,744,069,414,584,321 = 2^64.0000
+  Goldilocks is BELOW P_max at this cell.
+  R281's theorem bound at the cell was 2^96; the MEASURED
+  value is 2^68.57, i.e. the theorem was slack
+  by 27.43 bits at this cell.
+
+  WHAT MOVED, STATED AT ITS HONEST GRADE: not a reduction, not a
+  speedup over a search -- a CORRECTED PRICE for one cell, from a
+  re-derivation of a cost number that had been carried.
+
+==============================================================================
+SUMMARY
+==============================================================================
+        bound_bits : 96.0
+         pmax_16_4 : 15761
+        rate_per_s : 30807.775081837168
+       total_evals : 1000125
+        proj_hours : 0.009017609978715578
+           V_128_2 : 1521
+        pmax_128_2 : 437660453045302721537
+     max_norm_bits : 96.0

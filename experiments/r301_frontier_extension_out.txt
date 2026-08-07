@@ -1,0 +1,77 @@
+
+==============================================================================
+A  THROUGHPUT ALONG THE FIELD-DEGREE AXIS, MEASURED AT EVERY RUNG
+==============================================================================
+  A short timed probe at each rung.  This is the quantity R292's cost
+  sentence estimated and R289's rule says must be re-derived.  A probe is
+  a MEASUREMENT of this implementation on this machine; it is not a claim
+  about the cell's intrinsic complexity.
+
+          cell   phi      evaluations    log2     norms/s      projected
+    (32,2) q=1    16           13,485   13.72      82,874            0 s
+    (64,2) q=1    32          119,133   16.86      52,893            2 s
+   (128,2) q=1    64        1,000,125   19.93      29,995           33 s
+   (256,2) q=1   128        8,193,405   22.97      18,673          439 s
+   (512,2) q=1   256       66,325,245   25.98      10,674         1.73 h
+  (1024,2) q=1   512      533,730,813   28.99       5,655          1.1 d
+
+  THE SCALING, READ OFF THE MEASURED COLUMN (labelled, not fitted
+  into a bound): evaluations grow like n^3 and per-norm cost grows
+  with phi, so the rung-to-rung factor is measured below.
+    (32,2) -> (64,2):  x13.8 in projected time
+    (64,2) -> (128,2):  x14.8 in projected time
+    (128,2) -> (256,2):  x13.2 in projected time
+    (256,2) -> (512,2):  x14.2 in projected time
+    (512,2) -> (1024,2):  x15.2 in projected time
+
+==============================================================================
+B  THE RUNGS, RUN AS FAR AS THE BUDGET REACHES
+==============================================================================
+
+  (32,2) q=1 : projected 0 s -- running.
+    13,485 evaluations in 0s; distinct nonzero norms V = 90
+    max |N| = 2^24.0000 ; R281 bound 2^24 ; satisfied True ; attained True
+    factored in 0s ; unfactored composite residues: 0
+    P_max(32,2) q=1 = 194,977 = 2^17.5729   [EXACT]
+
+  (64,2) q=1 : projected 2 s -- running.
+    119,133 evaluations in 2s; distinct nonzero norms V = 369
+    max |N| = 2^48.0000 ; R281 bound 2^48 ; satisfied True ; attained True
+    factored in 0s ; unfactored composite residues: 0
+    P_max(64,2) q=1 = 76,293,591,169 = 2^36.1508   [EXACT]
+
+  (128,2) q=1 : projected 33 s -- running.
+    1,000,125 evaluations in 35s; distinct nonzero norms V = 1,521
+    max |N| = 2^96.0000 ; R281 bound 2^96 ; satisfied True ; attained True
+    factored in 2s ; unfactored composite residues: 1
+    P_max(128,2) q=1 = 437,660,453,045,302,721,537 = 2^68.5684   [LOWER BOUND]
+
+  (256,2) q=1 : projected 439 s -- running.
+    8,193,405 evaluations in 550s; distinct nonzero norms V = 6,210
+    max |N| = 2^192.0000 ; R281 bound 2^192 ; satisfied True ; attained True
+    factored in 382s ; unfactored composite residues: 428
+    P_max(256,2) q=1 = 271,050,543,121,376,108,501,840,259,446,820,544,789,191,937 = 2^147.6034   [LOWER BOUND]
+
+  (512,2) q=1 : projected 1.73 h > 25 min cap.  NOT RUN (cost stated above).
+
+  (1024,2) q=1 : projected 26.22 h > 25 min cap.  NOT RUN (cost stated above).
+
+==============================================================================
+C  THE FRONTIER, AND THE CROSSING MARKS
+==============================================================================
+          cell   log2 P_max        grade        V  R281 bound    slack
+    (32,2) q=1      17.5729        EXACT       90          24     6.43
+    (64,2) q=1      36.1508        EXACT      369          48    11.85
+   (128,2) q=1      68.5684    LOWER BND    1,521          96    27.43
+   (256,2) q=1     147.6034    LOWER BND    6,210         192    44.40
+
+          cell    BabyBear  Mersenne31  Goldilocks    BN254-Fr    Stark252
+    (32,2) q=1       ABOVE         n/a       ABOVE       ABOVE       ABOVE
+    (64,2) q=1       BELOW         n/a       ABOVE       ABOVE       ABOVE
+   (128,2) q=1       BELOW         n/a       BELOW       ABOVE       ABOVE
+   (256,2) q=1       BELOW         n/a       BELOW       ABOVE       ABOVE
+
+  SCOPE FENCE, CARRIED VERBATIM FROM pmax_crossing.py: 'a cell marked
+  BELOW is NOT a vulnerability and is not worded as one: BELOW means only
+  that THE CUTOFF DOES NOT EXCLUDE a collision at that (cell, prime), and
+  whether one exists is a further exact check this file does not perform.'

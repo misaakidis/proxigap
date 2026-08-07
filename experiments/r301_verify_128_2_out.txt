@@ -1,0 +1,84 @@
+
+==============================================================================
+V1  THE NORM ENGINE AGAINST AN INDEPENDENT CONJUGATE-PRODUCT ROUTINE
+==============================================================================
+  Exact halving recursion vs. product over the phi complex
+  conjugates (log scale, since |N| reaches 2^96).
+
+                              config    exact log2|N|     conj log2|N|     |diff|
+                    ([0, 1], [2, 3])         3.000000         3.000000   2.31e-14
+                  ([0, 5], [17, 64])        65.191850        65.191850   2.84e-14
+                  ([0, 3], [7, 100])        44.499343        44.499343   7.11e-14
+                  ([0, 64], [1, 65])             -inf     -3004.214117   0.00e+00
+                   ([0, 1], [2, 66])         1.000000         1.000000   5.55e-13
+                 ([0, 32], [16, 96])        66.718800        66.718800   9.95e-14
+                  ([0, 7], [31, 63])        43.935727        43.935727   8.53e-14
+                    ([0, 2], [4, 8])        53.928056        53.928056   7.11e-15
+
+  worst |difference| = 5.547e-13 bits   AGREE: True
+
+==============================================================================
+V2  THE SYMMETRY QUOTIENT, CHECKED BY BRUTE FORCE AT n = 32
+==============================================================================
+  The (128,2) sweep enumerates only 4-subsets containing 0, claiming
+  translation + sign invariance makes the resulting norm SET complete.
+  That claim is checked exhaustively at n = 32, t = 2 where the RAW sweep
+  over all ordered pairs of disjoint 2-subsets is affordable.
+  raw sweep      : 215,760 evaluations -> 90 distinct norms
+  quotient sweep : 13,485 evaluations -> 90 distinct norms
+  SETS EQUAL: True    (work saved: 16.0x = 4.00 bits)
+
+==============================================================================
+V3  THE P_max WITNESS, EXHIBITED
+==============================================================================
+  P_max(128,2) q=1 claimed = 437,660,453,045,302,721,537
+    bit length        : 69   (log2 = 68.5684)
+    is prime          : True
+    mod 128           : 1  (admissible iff == 1)
+    mod 256           : 1
+
+  SEARCHING FOR A CONFIGURATION WHOSE NORM IT DIVIDES:
+    A = [0, 1]   B = [31, 64]
+    witness  s = zeta^0 + zeta^1 - zeta^31 - zeta^64
+    |N(s)|   = 1750641812181210886148   = 2^70.5684
+    cofactor = 4
+    full factorisation: [2, 2, 437660453045302721537]
+    DIVIDES: True
+
+==============================================================================
+V4  R281's BOUND AT THIS CELL: ATTAINED, AND CROSS-CHECKED
+==============================================================================
+  R281 bound (4t)^(phi/2) = 8^32 = 79228162514264337593543950336 = 2^96.0
+  measured max |N|        = 79228162514264337593543950336 = 2^96.0000
+  ATTAINED EXACTLY: True
+
+  THE CROSS-CHECK, AND IT IS NOT A RESTATEMENT.  R282e independently
+  characterised the attainment set of R281's bound as the ABSOLUTE t-set
+  {1, 2, 3, 7} for n >= 16 -- derived from perfect negacyclic
+  autocorrelation, with no knowledge of n = 128.  t = 2 IS IN THAT SET, so
+  R282e PREDICTS attainment at (128,2).  It attains, exactly.  Two
+  independently derived rows agree on a value neither had computed.
+
+  And R282e's structure test for t = 2 -- 'attains iff support
+  spacing exactly phi/2' -- checked here at n = 128 (phi/2 = 32):
+    attaining configurations found: 2
+    of which BOTH pair-spacings are multiples of phi/2 = 32: 2/2
+    first five: [((0, 32), (64, 96)), ((0, 96), (32, 64))]
+
+==============================================================================
+V5  CROSSING MARKS AT (128,2) q=1 -- EXACT INTEGER COMPARISONS
+==============================================================================
+         prime    log2 p   v2(p-1)  admissible   vs P_max
+      BabyBear     30.91        27        True      BELOW
+    Mersenne31     31.00         1       False        n/a
+    Goldilocks     64.00        32        True      BELOW
+      BN254-Fr    253.60        28        True      ABOVE
+      Stark252    251.00       192        True      ABOVE
+
+  READ WITH pmax_crossing.py's OWN SCOPE FENCE, VERBATIM: 'a cell marked
+  BELOW is NOT a vulnerability and is not worded as one: BELOW means only
+  that THE CUTOFF DOES NOT EXCLUDE a collision at that (cell, prime), and
+  whether one exists is a further exact check this file does not perform.'
+  That fence travels with this result unchanged.
+
+  ALL VERIFICATIONS PASSED.
