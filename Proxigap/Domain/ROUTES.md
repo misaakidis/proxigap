@@ -54401,3 +54401,131 @@ despite having *fewer* pairs than a cell that was enumerated. And the round's sh
 itself: my own pre-check figures were computed under a definition the corpus does not use — **the row that
 would have prevented the error is one I wrote at R284** — so the builder's argument stands untouched and I
 had overstated it in its own favour.
+
+---
+
+## R293 (adjudicating #139, the concentration measurement — builder commit `139ed3f`) — **the forced-condensation closure is GRANTED and is STRONGER than the builder claims: the measured zero-fraction is not merely *consistent with* R247's cutoff, it is an EXACT FUNCTION OF THE LEDGER, so the whole column was computable with no census at all.** Because `N(p) > 0` iff `p` is an admissible ledger prime, the zero-fraction over any window is **identically** `1 − (ledger primes in W)/(admissible in W)` — rebuilt here at (16,4) from a from-scratch ledger (101 ledger primes, P_max = 15,761) and reproducing the builder's measured `0.0000 / 0.1613 / 0.5000` **to the digit**. And the forcing is not merely implied by R247: **it is written in R247**, whose own statement reads *"E continuing to predict a nonzero count because E is #delta/p and knows nothing about which p actually divide anything."* **So #139 was never capable of being decisive, and the round that could have said so is R247.** **The infeasibility arithmetic carries the brief's one error, and fixing it strengthens the verdict**: *"at every reachable cell the E ≫ 1 region lies BELOW P_max"* is **false at three of five cells** — at (16,4) the `E ≥ 5` region reaches p = 180,096 against P_max = 15,761, a factor of 11.4, and `E` at the cutoff itself is **57.1, 16.1, 22.2** at the three n = 16 cells. The correct reason needs no comparison between the E-region and P_max at all: **above P_max, N = 0 by theorem while E is still large — the most divergent region, not the least — and below P_max, N is supported on a fixed finite set, so the zero-fraction is pinned regardless of E.** Concentration is unreachable on **both** sides of the cutoff. **The guarded verdict is operative and printing the registered one beside it was discipline, not a silent repair** — decisively, because **the guard's threshold is not load-bearing: every CONCENTRATED window has K = 1, so the verdict flips at any K ≥ 2 and the chosen K = 10 is five times more conservative than the flip point**; a tune is a threshold chosen for where it lands, and this one is insensitive. **The seam theorem checks**: `v_p ≥ 2` or `J ≥ 2` each force `p² | Norm`, so `p² ≤ maxled` and the contrapositive gives exact agreement above `⌊√2,517,630,976⌋ = 50,176` (a perfect square, checked); the p = 97 disagreement sits below the seam and is handled, not tolerated. **The screening rule is minted as a SIBLING of the banked trivial-case rule, not a parent.** (2026-08-06)
+
+*Verification in `experiments/r293_concentration_adjudication.py`, transcript in
+`experiments/r293_concentration_adjudication_out.txt` (exit 0, 16 checks, zero inconsistent). The (16,4)
+ledger is rebuilt from scratch rather than cited; the forced zero-fraction is compared against the
+builder's measured column window by window; the E-region arithmetic is recomputed per cell; the seam
+theorem is re-derived and its contrapositive checked. **Fences verbatim: condensation is NOT evidence for
+harith — necessary, not sufficient, and forced by R247's cutoff; counting law at full strength;
+BIT-GAIN 0.0000.***
+
+### R293.0 The adjudication
+
+```text
+   ITEM a  THE FORCED-CONDENSATION ARGUMENT IS SOUND, AND IS STRONGER THAN THE BUILDER STATES IT.
+   [THM]    R247's hypotheses check verbatim: "the sporadic norms are a FIXED FINITE list of NONZERO
+   [MAND]   integers" and "for admissible p above every prime factor of that list, N(p) = 0
+            NECESSARILY, for every p, tested or not".  BUT THE FORCING IS NOT MERELY IMPLIED BY
+            R247 -- IT IS WRITTEN IN R247, verbatim: "THE ANNEALED IDENTITY'S DECAY IS THAT CUTOFF
+            SEEN FROM THE OTHER SIDE: the window ratios 0.84 -> 0.64 -> 0.32 -> 0 are E continuing
+            to predict a nonzero count because E is #delta/p AND KNOWS NOTHING ABOUT WHICH p
+            ACTUALLY DIVIDE ANYTHING."  That is the measured result, in advance, in the owning row.
+            AND THE ARGUMENT UPGRADES FROM A SLOGAN TO AN IDENTITY: N(p) > 0 IFF p IS A LEDGER
+            PRIME, so the zero-fraction over a window is EXACTLY 1 - (ledger primes in W)/(admissible
+            in W) -- not a bound, an equality.  REBUILT AT (16,4) FROM A FROM-SCRATCH LEDGER (101
+            admissible ledger primes, P_max = 15,761) IT REPRODUCES THE BUILDER'S MEASURED COLUMN TO
+            THE DIGIT: 0.0000 / 0.1613 / 0.5000 at the three graded windows.  SO THE MEASURED COLUMN
+            WAS COMPUTABLE FROM THE LEDGER ALONE, WITH NO CENSUS RUN.  And reading (ii) was
+            guaranteed in advance: qualification requires E >= 5, capping the Poisson comparison at
+            10*exp(-5) = 0.0674, while the fixed finite ledger set thins against an admissible
+            population growing like p/log p -- so (ii) fails only where every admissible prime is a
+            ledger prime, i.e. in exactly the K = 1 windows the guard removes.  #139 WAS NEVER
+            CAPABLE OF BEING DECISIVE, AND THE ROUND THAT COULD HAVE SAID SO IS R247
+   ITEM b  THE INFEASIBILITY ARITHMETIC CARRIES ONE ERROR, IN THE BRIEF AND IN THE BUILDER ALIKE,
+   [CORR]   AND CORRECTING IT STRENGTHENS THE VERDICT.  Both state "at every reachable cell the
+   [MAND]   E >> 1 region lies BELOW P_max".  At q = 1, E(p) = mass/p, so E >= 5 iff p <= mass/5.
+            COMPUTED PER CELL: (16,4) E>=5 to p = 180,096 against P_max = 15,761 -- ABOVE by a
+            factor of 11.4; (16,6) to 336,224 against 104,593; (16,8) to 2,560 against 577.  THE
+            CLAIM IS FALSE AT THREE OF FIVE CELLS, and E AT THE CUTOFF ITSELF is 57.1, 16.1 and
+            22.2 -- comfortably >> 1.  Only the two n = 32 cells behave as stated (E at P_max =
+            1.11 and 1.56).  THE VERDICT SURVIVES AND IMPROVES, because the true reason needs no
+            comparison between the E-region and P_max at all: ABOVE P_max, N = 0 BY THEOREM WHILE E
+            IS STILL LARGE, which is the MOST divergent region from concentration rather than the
+            least; BELOW P_max, N is supported on a FIXED FINITE SET, so the zero-fraction is pinned
+            by item a's identity however large E is.  CONCENTRATION IS UNREACHABLE ON BOTH SIDES OF
+            THE CUTOFF.  The stated reason was not only wrong at 3 of 5 cells, it was WEAKER than
+            the available one
+   ITEM c  THE GUARDED VERDICT IS OPERATIVE AND REPORTING BOTH WAS DISCIPLINE, NOT A SILENT REPAIR
+   [DERIV]  -- AND THE DECIDING TEST IS THRESHOLD-SENSITIVITY, NOT REASONABLENESS.  R269 item f
+            banks that a test may be CORRECTED for a defect but NEVER TUNED TO AN OUTCOME, and a
+            tune is precisely a threshold chosen because of where it lands.  EVERY WINDOW GRADED
+            CONCENTRATED IN THE ENTIRE FILE HAS K = 1, so the verdict flips at ANY guard K >= 2 and
+            THE CHOSEN K = 10 IS FIVE TIMES MORE CONSERVATIVE THAN THE FLIP POINT: the threshold is
+            not load-bearing and cannot have been fitted to the outcome.  AND THE DEFECT IS
+            STRUCTURAL RATHER THAN STATISTICAL: a one-element sample has sample variance 0 BY
+            DEFINITION, so Var/mean = 0 is not a small measurement of dispersion, IT IS NOT A
+            MEASUREMENT OF DISPERSION AT ALL -- the guard restores a PRECONDITION FOR THE STATISTIC
+            TO EXIST, the same kind of object as the span guard the corpus already banks for fits.
+            The discipline is met on every count: the defect is named in the header BEFORE any
+            verdict is recorded, the registered grading is printed exactly as it falls, the K column
+            whose omission let the degeneracy hide is restored, and the whole difference between the
+            two verdicts is ATTRIBUTED to the degeneracy rather than absorbed.  A SILENT REPAIR
+            WOULD HAVE PRINTED ONE VERDICT
+   ITEM d  THE PREDICTOR-SEAM THEOREM CHECKS, AND ITS SHAPE IS RIGHT.  N_val and N_J can differ only
+   [THM]    when v_p >= 2 or J >= 2; v_p >= 2 gives p^2 | Norm directly, and J >= 2 gives two
+            distinct primes P1 != P2 above p dividing the ideal with N(P_i) = p^f, so again
+            p^2 | N(I) | Norm.  CONTRAPOSITIVE: p^2 | Norm with Norm <= maxled forces
+            p <= sqrt(maxled).  Checked: maxled = 2,517,630,976 = 50,176^2 EXACTLY, so the seam is
+            exact rather than a floor artefact, and (seam+1)^2 > maxled.  ABOVE THE SEAM THE CHEAP
+            PREDICTOR'S AGREEMENT IS A THEOREM; BELOW IT THE TRUE PREDICTOR IS COMPUTED.  The p = 97
+            disagreement (7,647,968 against 7,574,752) lies below the seam and is HANDLED BY THE
+            SPLIT, NOT TOLERATED BY A TOLERANCE -- the right shape, and it would have corrupted the
+            (32,4) row silently had the validation not been added.  R249 is the row that warned of
+            the v_p >= 2 case
+   ITEM e  THE SCREENING RULE IS MINTED AS A SIBLING, AFTER A PRIOR-ART SWEEP.  THE CLOSEST RELATIVE
+   [DERIV]  IS BANKED: SESSION.CORRECTIONS' "naming an inequality without computing its trivial
+   [MAND]   case", which R283 made its operating rule.  IT IS NOT THE SAME RULE.  The banked rule
+            governs TOOLS -- before naming an inequality, compute what it gives where the answer is
+            already exact -- and its failure mode is A TOOL THAT ADDS NOTHING.  THE NEW RULE GOVERNS
+            EXPERIMENTS -- before commissioning a measurement, ask whether a banked theorem already
+            DETERMINES its outcome -- and its failure mode is AN EXPERIMENT THAT CANNOT SURPRISE.
+            NEITHER IMPLIES THE OTHER: a tool can be non-vacuous while the experiment that would
+            calibrate it is forced, and an experiment can be informative while every tool aimed at
+            it is trivial.  TOGETHER THEY READ: NOTHING IS COMMISSIONED WITHOUT FIRST BEING
+            EVALUATED WHERE THE ANSWER IS ALREADY KNOWN.  THE PROSPECTIVE FORM, written so it would
+            have caught THIS case: BEFORE COMMISSIONING A MEASUREMENT, WRITE DOWN WHAT THE BANKED
+            THEOREMS ALREADY FORCE THE STATISTIC TO BE, AND COMMISSION ONLY THE RESIDUE -- and in
+            particular, IF THE SUPPORT OF THE MEASURED QUANTITY IS A KNOWN FIXED FINITE SET, EVERY
+            FREQUENCY STATISTIC OVER A GROWING POPULATION IS DETERMINED AND THE MEASUREMENT IS A
+            RESTATEMENT.  APPLIED AT R247 IT CATCHES #139 WITH NO CENSUS RUN, which item a verifies
+            by reproducing the measured column from the ledger alone.  AND THE RULE'S HONEST COST IS
+            STATED SO IT IS NOT OVERSOLD: #139 also produced the seam theorem, the guard defect and
+            the exact N-invariance discharge, NONE of which the screening rule would have produced,
+            because they are artefacts of DOING the computation.  THE RULE SAVES A MEASUREMENT'S
+            HEADLINE, NOT ITS BY-PRODUCTS, and a screening rule that pretended otherwise would
+            suppress useful work
+   FENCE   CONDENSATION IS NOT EVIDENCE FOR harith AND MAY NEVER BE CITED AS SUCH: it is NECESSARY
+   [MAND]  AND NOT SUFFICIENT (R85's inversion), and here it is FORCED by R247's cutoff, so it
+           carries no information about the conjecture in EITHER direction.  THE ZERO-FRACTION
+           IDENTITY IS EXACT AND IS NOT A NEW MEASUREMENT -- it restates R247's finite list and may
+           not be cited as independent evidence about the ensemble.  NO CONCENTRATED LABEL FROM A
+           SUB-GUARD WINDOW MAY BE QUOTED: all seven come from K = 1 samples with no variance to
+           measure.  THE COMPARISON IS RESTRICTED TO p <= P_max because above it the null prices
+           R247's theorem, not the ensemble (the builder's F2, honoured).  THE "E >> 1 LIES BELOW
+           P_max" REASON IS WITHDRAWN and replaced by the two-sided one; the withdrawal STRENGTHENS
+           the verdict and no conclusion moves.  R85's CELLS 2 AND 3 ARE NOT RECOMPUTED.  THE
+           INFEASIBILITY VERDICT IS ABOUT THIS ROUTE AT n <= 32, not a statement that harith is
+           unapproachable.  THE SCREENING RULE IS A SIBLING OF THE TRIVIAL-CASE RULE AND NEITHER
+           DISCHARGES THE OTHER.  COUNTING LAW AT ABSOLUTE FULL STRENGTH: this is the prize object's
+           own ensemble and a FORCED measurement supplies no constraint, bound or computation on
+           harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The closure is right and it is righter than it was written: the
+zero-fraction #139 measured is not evidence *compatible with* R247's cutoff but an **exact function of the
+ledger** — `1 − (ledger primes in W)/(admissible in W)`, reproducing the measured column to the digit from
+a rebuilt ledger — and R247's own statement already contains the mechanism in the sentence about `E`
+knowing nothing about which primes actually divide anything, so **the register could have closed by
+citation two hundred rounds ago.** The infeasibility reason as stated is false at three of five cells,
+and the repair strengthens it: the true argument never compares the `E ≫ 1` region to `P_max` at all,
+because concentration is unreachable **above** the cutoff (N = 0 by theorem while E is still 57, 16, 22)
+and **below** it (support is a fixed finite set) alike. What makes the guard a correction rather than a
+tune is not that it is reasonable but that it is **threshold-insensitive** — every CONCENTRATED grade in
+the file comes from a one-prime window, so the verdict flips at K ≥ 2 and the chosen K = 10 is five times
+more conservative than it needed to be.
