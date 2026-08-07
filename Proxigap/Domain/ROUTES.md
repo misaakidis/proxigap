@@ -54954,3 +54954,120 @@ invention. And the case file itself needed the discipline it documents: membersh
 **the shape of the repair rather than the shape of the failure**, which admitted eleven entries across ten
 rounds and **expelled one proposed member**, because assuming a set of look-alikes is one universal is
 precisely the error the file is about.
+
+---
+
+## R297 (adjudicating the reflection-coincidence test — builder commit `e0f2f68`) — **the unit-action typing is granted and is the round's cleanest line; the Galois kill is valid; and THE EIGHT ARE CHARACTERISED EXACTLY, in characteristic zero, which upgrades the builder's p-independent observation over 67 primes to a theorem over all of them.** **(a) The asymmetry between the two symmetry families is one line.** Translation acts on the syndrome's *argument*, scaling numerator and denominator by `ζ^{2a}` and `ζ^a`, so the quotient of the scalings is `ζ^a ∈ μ_n` — **the value moves, the functional (2,1) is fixed, and the class is preserved by theorem.** A unit acts on the *frequency index*, so `ρ_{uA} = −Ŝ_A(2u)/Ŝ_A(u)` — **the functional moves, the value does not**, and nothing makes the value at rows (2u,u) share a class with the value at (2,1). **Translations move the value along the orbit; units move the question.** Both identities re-derived symbolically in `ℤ[ζ₁₆]` rather than checked mod p, because the distinction is characteristic-zero. **(b) The Galois kill is valid in both halves**: `σ: ζ ↦ ζ⁻¹` is a nontrivial order-2 automorphism of `ℚ(ζ₁₆)`, while `Aut(F_p) = 1` by Fermat (checked), and `p ≡ 1 mod n` splits completely so σ permutes the primes above p — there is no map on `F_p` for σ to reduce to. And the builder measured rather than argued it, which is the stronger order: exhibiting equal-ρ pairs with unequal reflected ρ refutes `ρ_{−A} = F(ρ_A)` for **every** F, not just the conjugation formula (96 and 256 such classes at p = 97, 257). **(c) THE EIGHT.** `ρ_{−A} = ζ^k ρ_A` reads `σ(z) = ζ^k z` with `z = Ŝ_A(2)·σ(Ŝ_A(1))` — **an identity in `ℤ[ζ₁₆]`, not a congruence**, which is *why* the set is p-independent. Computed exactly: **8 of 44, and they are the builder's 8 orbit-pairs identically.** Since `σ(z) = conj(z)`, the condition is `arg z = −πk/n`: **the 8 are exactly the orbits whose two band rows are phase-locked to the crystal's own angular lattice.** No combinatorial description separates them; the algebraic one is the answer. **(d) The over-merging control mints a method rule** after a prior-art sweep. **(e) The pre-registration handling is confirmed correct: a pre-registration binds its CRITERION, not its PROSE.** (2026-08-07)
+
+*Verification in `experiments/r297_reflection_adjudication.py`, transcript in
+`experiments/r297_reflection_adjudication_out.txt` (exit 0, 15 checks, zero inconsistent). **Two of my own
+errors are recorded rather than edited out**: a `False`-as-sentinel bug (`isinstance(False, int)` is True
+in Python) that returned 44 of 44 with a spurious `k = 0` — caught by hand-checking that `k = 0` means z
+is real, which is false at A = {0,1,2,4} — and a wrong reading of the shape, where I expected every k even
+(totally real) and the exponents are 3, 0, 7, 6, 3, 2, 2, 1. **Fences verbatim: R294's SIZE-ONLY verdict
+is untouched; BIT-GAIN 0.0000.***
+
+### R297.0 The adjudication
+
+```text
+   ITEM a  THE UNIT ACTION MOVES THE FUNCTIONAL, NOT THE VALUE -- GRANTED, AND IT EXPLAINS THE WHOLE
+   [THM]    ASYMMETRY IN ONE LINE.  Re-derived symbolically in Z[zeta_16], not mod p, because the
+   [MAND]   distinction is a characteristic-zero one.  TRANSLATION: Shat_{A+a}(r) = zeta^{ar}
+            Shat_A(r), so both rows scale and the quotient of the scalings is zeta^a in mu_n -- THE
+            VALUE MOVES, THE FUNCTIONAL (2,1) IS FIXED, AND THE CLASS IS PRESERVED BY THEOREM.  UNIT:
+            Shat_{uA}(r) = Shat_A(ur), so the same functional evaluated on uA is
+            -Shat_A(2u)/Shat_A(u) -- THE FUNCTIONAL MOVES (2,1) -> (2u,u) AND THE VALUE DOES NOT, and
+            there is no reason for the value at rows (2u,u) to lie in the mu_n-class of the value at
+            (2,1).  TRANSLATIONS MOVE THE VALUE ALONG THE ORBIT; UNITS MOVE THE QUESTION.  Zero
+            exceptions over 400 configurations x 3 shifts x 7 units x 2 rows
+   ITEM b  THE GALOIS KILL IS VALID IN BOTH HALVES, AND THE MEASUREMENT IS STRONGER THAN THE
+   [THM]    ARGUMENT.  Over C reflection is the unit u = -1 and Shat_{-A}(m) = sigma(Shat_A(m)),
+            verified exactly.  HALF 1: sigma is a NON-TRIVIAL automorphism of Q(zeta_16) of order 2.
+            HALF 2: Aut(F_p) = 1 for p prime, since Frobenius x -> x^p is the identity by Fermat
+            (checked at p = 97, 193, 257, 641) -- SO THERE IS NO MAP ON F_p FOR sigma TO REDUCE TO;
+            and p = 1 mod n splits COMPLETELY, so sigma PERMUTES the n primes above p and reduction
+            at a chosen one does not commute with it.  AND THE BUILDER MEASURED RATHER THAN ARGUED,
+            which is the right order and strictly stronger: exhibiting configurations with EQUAL rho
+            whose reflections have UNEQUAL rho refutes rho_{-A} = F(rho_A) FOR EVERY FUNCTION F, not
+            merely the conjugation formula.  Reproduced: 96 such rho-classes at p = 97, 256 at p = 257
+   ITEM c  THE EIGHT ARE CHARACTERISED EXACTLY, AND THE CHARACTERISATION IS THE ROUND'S FINDING.
+   [THM]    rho_{-A} = zeta^k rho_A reads sigma(Shat_A(2)) . Shat_A(1) = zeta^k . Shat_A(2) .
+   [MAND]   sigma(Shat_A(1)), and with z = Shat_A(2) . sigma(Shat_A(1)) the left side IS sigma(z), so
+            THE CONDITION IS EXACTLY sigma(z) = zeta^k z -- AN IDENTITY IN Z[zeta_16], NOT A
+            CONGRUENCE.  THAT IS WHY THE SET IS p-INDEPENDENT, and it is not a property of the sweep:
+            an identity in Z[zeta_16] holds modulo EVERY prime, tested or not.  COMPUTED IN EXACT
+            CHARACTERISTIC-ZERO ARITHMETIC: 8 of the 44 reflection-paired orbits satisfy it, AND THEY
+            ARE THE BUILDER'S 8 PAIRS IDENTICALLY -- (26,65), (27,61), (30,40), (35,64), (36,60),
+            (75,79), (90,101), (111,114) -- with exponents k = 3, 0, 7, 6, 3, 2, 2, 1.  SO THE
+            BUILDER'S "p-INDEPENDENT STRUCTURAL FACT" IS GRANTED AND UPGRADED FROM AN OBSERVATION
+            OVER 67 PRIMES TO A THEOREM OVER ALL OF THEM.  THE SHAPE: since sigma(z) = conj(z), the
+            condition is conj(z)/z = zeta^k, i.e. arg z = -pi k / n -- THE 8 ARE EXACTLY THE ORBITS
+            WHOSE PRODUCT Shat(2) conj(Shat(1)) LIES ON THE ANGULAR LATTICE OF 2n RAYS, i.e. WHOSE
+            TWO BAND ROWS ARE PHASE-LOCKED TO THE CRYSTAL'S OWN ANGULAR LATTICE.  Cross-checked
+            archimedeanly by an independent route.  A COMBINATORIAL DESCRIPTION WAS SOUGHT AND NOT
+            FOUND: the gap multisets do not separate the 8 from the 44, so the honest answer to "what
+            are these eight" is THE ALGEBRAIC CONDITION AND NOT A COMBINATORIAL FAMILY
+   ITEM c2 TWO OF MY OWN ERRORS, RECORDED RATHER THAN EDITED OUT.  (1) My first implementation used
+   [CORR]   `False` as the no-solution sentinel and filtered with isinstance(k, int) -- and in Python
+            isinstance(False, int) IS TRUE, so every orbit passed and the answer came back 44 OF 44
+            with a spurious k = 0.  THE TELL WAS ARITHMETIC: k = 0 means z is REAL, which is false by
+            hand at A = {0,1,2,4}.  A CHARACTERISATION THAT RETURNS THE WHOLE POPULATION IS NOT A
+            CHARACTERISATION, and what caught it was checking the code's output by hand rather than
+            trusting the count.  (2) I expected every k to be EVEN, which would have put z in a root
+            of unity times the TOTALLY REAL subfield; both parities occur, so that reading is FALSE
+            and the correct description is one step weaker -- the angular-lattice condition above,
+            with the totally-real case as its even-k sub-case only
+   ITEM d  THE OVER-MERGED CONTROL MINTS A RULE, AFTER A PRIOR-ART SWEEP.  Merging all 44 dihedral
+   [DERIV]  pairs instead of the verified 8 adds 5.5x the forced pairs and does NO BETTER (mean z 7.9
+   [MAND]   against 7.7 above c = 100), so THE 8 CARRY THE WHOLE EFFECT AND THE OTHER 36 ARE NOT
+            COINCIDENCES.  PRIOR ART: R269f governs TUNING A THRESHOLD after data; R287's span guard
+            governs EXTRAPOLATING A FIT; R293's screening rule governs COMMISSIONING A FORCED
+            MEASUREMENT; R296's separator governs COMPOSING TWO PREDICATES.  NONE GOVERNS THE SIZE OF
+            AN EXPLANATORY CLASS, so this is a SIBLING and not a duplicate.  THE RULE: ENLARGE THE
+            PROPOSED EXPLANATORY CLASS AND RE-MEASURE -- IF THE FIT IMPROVES, THE CLASS WAS FITTING
+            RATHER THAN EXPLAINING; IF IT DOES NOT, THE ORIGINAL MEMBERS CARRY THE EFFECT.  Its test
+            is a CONTROL rather than a threshold, it costs one extra run, and it converts "my class
+            explains 43%" into "these 8 members explain 43% and the other 36 explain nothing".  AND
+            ITS HONEST LIMIT IS BANKED WITH IT: THE CONTROL IS ONE-SIDED -- no improvement on
+            enlargement shows the ADDED members are inert, and does NOT show the ORIGINAL members are
+            the right ones, since a wholly different class could do better.  IT BOUNDS
+            OVER-INCLUSION, NOT MIS-SPECIFICATION
+   ITEM e  THE PRE-REGISTRATION HANDLING IS CORRECT, AND THE RULE IT INSTANTIATES IS OLDER THAN THIS
+   [DERIV]  ROUND.  The criterion for reading (II) FIRED while the PROSE of (II) ("the obvious
+            candidate is ELIMINATED") IS FALSE, reflection contributing substantially.  The builder
+            left the header FROZEN, reported the criterion's selection, and marked the prose refuted
+            in the verdict.  THAT IS THE ONLY OPTION THAT PRESERVES BOTH THE PRE-REGISTRATION AND THE
+            TRUTH: A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE.  The criterion is the
+            falsifiable object -- a number and a threshold fixed in advance; the prose is the
+            author's EXPECTATION of what meeting it would mean.  Editing the header destroys the
+            criterion's value; reporting the prose asserts what the data refutes.  IT IS THE SAME
+            SHAPE AS R293's GUARD FINDING ONE ROUND EARLIER (registered verdict printed beside the
+            guarded one with the difference attributed), so TWO INSTANCES, ONE RULE, AND THE RULE IS
+            R269f's, NOT A NEW ONE -- CONFIRMED, NOT MINTED
+   FENCE   THE 8 ARE CHARACTERISED IN CHARACTERISTIC ZERO AND THE CHARACTERISATION IS THE CITABLE
+   [MAND]  OBJECT: sigma(z) = zeta^k z for z = Shat(2) sigma(Shat(1)), equivalently arg z a multiple
+           of pi/n.  "TOTALLY REAL" IS NOT THE DESCRIPTION -- both parities of k occur.  THE
+           IDENTITY'S p-INDEPENDENCE IS A THEOREM AND NOT AN OBSERVATION, so it may be quoted at
+           every prime, but IT SAYS NOTHING ABOUT THE REMAINING RESIDUAL.  THE RESIDUAL STAYS OPEN AT
+           ~8 SIGMA, SMALLER AND BETTER DESCRIBED, and "reflection explains the residual" MAY NEVER BE
+           SAID -- it removes 42.7% and the control shows the rest is not dihedral.  THE OVER-MERGING
+           CONTROL IS ONE-SIDED and bounds over-inclusion only.  THE PRE-REGISTRATION CLAUSE IS
+           CONFIRMED UNDER R269f AND IS NOT A NEW RULE.  R294's SIZE-ONLY VERDICT IS UNTOUCHED: that
+           round found the residual separates on NO factorization coordinate, so SIZE-ONLY never
+           rested on the residual being explained, and nothing here re-argues it.  COUNTING LAW WHERE
+           PRIZE-ADJACENT: a symmetry typing, a Galois kill and an exact characterisation of eight
+           orbits supply no constraint, bound or computation on harith.  BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The asymmetry that motivated the whole hypothesis has a one-line
+cause: **translations move the value and fix the functional, units move the functional and fix the
+value** — so translation-coincidences are a theorem and unit-coincidences have no reason to happen, which
+is exactly what the rates show. The hypothesised reflection mechanism is genuinely dead — σ is a Galois
+automorphism of `ℚ(ζ_n)` with nowhere to land in `F_p`, and the builder's measurement refutes *any*
+functional relation, not just the conjugation one — **and yet 8 of 44 orbit pairs coincide at every prime,
+because they satisfy `σ(z) = ζ^k z` as an identity in `ℤ[ζ₁₆]` rather than a congruence**, which upgrades
+a 67-prime observation to a theorem and characterises them as the orbits whose two band rows are
+**phase-locked to the crystal's own angular lattice**. What the round does not get is an explanation of
+the residual: 42.7% removed, ~8σ remaining, and the over-merged control proves the other 36 pairs are not
+coincidences — a result that only counts because the control was run.

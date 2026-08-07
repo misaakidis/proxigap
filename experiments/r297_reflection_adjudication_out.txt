@@ -1,0 +1,197 @@
+==============================================================================
+R297 -- ADJUDICATING THE REFLECTION-COINCIDENCE TEST (e0f2f68)
+==============================================================================
+
+--- A. THE DERIVATION: THE UNIT MOVES THE FUNCTIONAL, NOT THE VALUE ---
+
+  THE TWO IDENTITIES, re-derived symbolically in Z[zeta_16] rather than
+  checked mod p, because the distinction the brief wants typed is a
+  CHARACTERISTIC-ZERO one:
+    TRANSLATION  Shat_{A+a}(r) = zeta^{ar} Shat_A(r), so BOTH rows of the
+                 ratio scale and rho_{A+a} = zeta^a rho_A:
+                 THE VALUE MOVES, THE FUNCTIONAL (2,1) IS FIXED.
+    UNIT u       Shat_{uA}(r) = Shat_A(ur), so the ratio -Shat(2)/Shat(1)
+                 evaluated on uA is -Shat_A(2u)/Shat_A(u):
+                 THE FUNCTIONAL MOVES (2,1) -> (2u,u), THE VALUE DOES NOT.
+
+  [CONSISTENT  ] translation identity holds in Z[zeta_16] (exact, not mod p) got=0 want=0 
+  [CONSISTENT  ] unit identity Shat_{uA}(r) = Shat_A(ur) holds exactly got=0 want=0 
+
+  THE TYPING IS GRANTED AND IT IS THE ROUND'S CLEANEST LINE.  Translation
+  acts on the ARGUMENT of the syndrome and so commutes past the ratio,
+  scaling numerator and denominator by zeta^{2a} and zeta^{a}; the
+  quotient of those scalings is zeta^a, an element of mu_n, WHICH IS WHY
+  THE CLASS IS PRESERVED BY THEOREM.  A unit acts on the FREQUENCY index,
+  moving the ratio to a DIFFERENT PAIR OF ROWS -- and there is no reason
+  for the value at rows (2u,u) to lie in the mu_n-class of the value at
+  rows (2,1).  ONE LINE EXPLAINS THE WHOLE ASYMMETRY BETWEEN THE TWO
+  SYMMETRY FAMILIES: translations move the value along the orbit; units
+  move the question.  BANKABLE.
+
+--- B. THE REFLECTION VERDICT: THE GALOIS ARGUMENT ---
+
+  OVER C / IN Z[zeta_n]: reflection is the unit u = -1, and
+  Shat_{-A}(m) = sigma(Shat_A(m)) with sigma : zeta -> zeta^{-1}.
+  [CONSISTENT  ] Shat_{-A}(m) = sigma(Shat_A(m)) exactly in Z[zeta_16] got=0 want=0 
+
+  SO OVER C THE HYPOTHESISED CONJUGATION IS REAL.  THE ARGUMENT THAT IT
+  DIES IN THE REDUCTION, VERIFIED IN ITS TWO HALVES:
+  [CONSISTENT  ] sigma is a NON-TRIVIAL automorphism of Q(zeta_16) (order 2) got=[True, False] want=[True, False] 
+      HALF 2: Aut(F_p) IS TRIVIAL for p prime -- the Frobenius x -> x^p
+      is the identity on F_p by Fermat.  Checked:
+  [CONSISTENT  ] Frobenius is the identity on F_p, so Aut(F_p) = 1 got=0 want=0 (p = 97, 193, 257, 641)
+      SO THERE IS NO MAP ON F_p FOR sigma TO REDUCE TO.  And because
+      p = 1 mod n SPLITS COMPLETELY in Q(zeta_n), sigma PERMUTES the n
+      primes above p rather than fixing one, so reduction at a CHOSEN
+      prime above p does not commute with sigma.  THE ARGUMENT IS VALID.
+
+  AND THE BUILDER MEASURED RATHER THAN ARGUED IT, which is the right
+  order: exhibiting one pair with equal rho and unequal reflected rho
+  refutes rho_{-A} = F(rho_A) for EVERY function F, which is strictly
+  stronger than refuting the conjugation formula alone.  Reproduced:
+  [CONSISTENT  ] p=97: rho-classes whose reflections DISAGREE (>0 refutes F) got=True want=True (96 such classes)
+  [CONSISTENT  ] p=257: rho-classes whose reflections DISAGREE (>0 refutes F) got=True want=True (256 such classes)
+
+--- C. WHAT ARE THE 8?  -- ANSWERED IN CHARACTERISTIC ZERO ---
+
+  A BUG CAUGHT AND RECORDED RATHER THAN EDITED OUT: my first
+  implementation used `False` as the no-solution sentinel and filtered
+  with isinstance(k, int) -- and in Python isinstance(False, int) is
+  TRUE, so EVERY orbit passed and the answer came back 44 of 44 with a
+  spurious k = 0.  The tell was that k = 0 means z is REAL, which is
+  false by hand at A = {0,1,2,4}.  A characterisation that returns the
+  whole population is not a characterisation, and the check that caught
+  it was arithmetic done by hand against the code's own output.
+
+  THE HYPOTHESIS, stated before it is tested: the agreeing set is
+  p-INDEPENDENT because the relation it satisfies is an IDENTITY IN
+  Z[zeta_16], not a congruence.  rho_{-A} = zeta^k rho_A reads
+        sigma(Shat_A(2)) . Shat_A(1)  =  zeta^k . Shat_A(2) . sigma(Shat_A(1))
+  and with z = Shat_A(2) . sigma(Shat_A(1)) the left side IS sigma(z),
+  so THE CONDITION IS EXACTLY   sigma(z) = zeta^k z .
+
+  [CONSISTENT  ] translation orbits of (16,4) configurations      got=116 want=116 
+  [CONSISTENT  ] self-reflective translation orbits               got=28 want=28 
+  [CONSISTENT  ] reflection-PAIRED translation orbits (pairs)     got=44 want=44 
+  [CONSISTENT  ] orbit pairs satisfying sigma(z) = zeta^k z IDENTICALLY got=8 want=8 -- the builder's 8, derived in characteristic ZERO
+
+  THE EIGHT, WITH THEIR EXPONENT k AND A REPRESENTATIVE:
+      orbits [26, 65]  k = 3   rep A = [0, 1, 4, 8]
+      orbits [27, 61]  k = 0   rep A = [0, 1, 4, 9]
+      orbits [30, 40]  k = 7   rep A = [0, 1, 4, 12]
+      orbits [35, 64]  k = 6   rep A = [0, 1, 5, 8]
+      orbits [36, 60]  k = 3   rep A = [0, 1, 5, 9]
+      orbits [75, 79]  k = 2   rep A = [0, 2, 4, 8]
+      orbits [90, 101] k = 2   rep A = [0, 2, 6, 10]
+      orbits [111, 114] k = 1   rep A = [0, 3, 7, 11]
+
+  [CONSISTENT  ] k takes BOTH parities, so 'totally real' is NOT the description got=[0, 1] want=[0, 1] -- my first reading of the shape was wrong and is corrected here
+  AND THE SHAPE OF THE ANSWER, CORRECTED.  I expected every k to be EVEN
+  (which would put z in a root of unity times the TOTALLY REAL subfield);
+  the exponents are 3, 0, 7, 6, 3, 2, 2, 1 -- BOTH PARITIES OCCUR, so
+  that description is FALSE and the right one is one step weaker.
+  Since sigma(z) = conj(z), the condition sigma(z) = zeta^k z reads
+  conj(z)/z = zeta^k, i.e. exp(-2i arg z) = exp(2 pi i k/n), i.e.
+        arg z  =  -pi k / n .
+  SO THE CHARACTERISATION IS:
+
+      THE 8 ARE EXACTLY THE ORBITS WHOSE PRODUCT
+            z = Shat_A(2) . conj(Shat_A(1))
+      LIES ON THE ANGULAR LATTICE OF 2n RAYS THROUGH THE ORIGIN --
+      arg Shat_A(2) - arg Shat_A(1) IS AN EXACT MULTIPLE OF pi/n.
+      THE TWO BAND ROWS ARE PHASE-LOCKED TO THE CRYSTAL'S OWN ANGULAR
+      LATTICE, and the totally-real case is the even-k sub-case only.
+
+  THAT IS WHY THE SET IS p-INDEPENDENT, AND IT IS NOT A COINCIDENCE OF
+  THE SWEEP: the condition is an identity in Z[zeta_16], so it holds
+  modulo EVERY prime, tested or not -- the same shape as R247's cutoff
+  theorem, which is also a characteristic-zero fact read mod p.
+  THE BUILDER'S 'p-INDEPENDENT STRUCTURAL FACT' IS GRANTED AND UPGRADED
+  FROM AN OBSERVATION OVER 67 PRIMES TO A THEOREM OVER ALL OF THEM.
+
+  CROSS-CHECKED ARCHIMEDEANLY (an independent route to the same set):
+  [CONSISTENT  ] all 8 have arg(Shat(2) conj Shat(1)) an exact multiple of pi/n got=0 want=0 
+
+  IS THERE A SIMPLER COMBINATORIAL DESCRIPTION?  Tested and NOT FOUND:
+      gap multisets of the 8 representatives: 6 distinct of 8
+        [1, 3, 4, 8]
+        [1, 3, 5, 7]
+        [1, 4, 4, 7]
+        [2, 2, 4, 8]
+        [2, 4, 4, 6]
+        [3, 4, 4, 5]
+      distinct gap multisets among ALL 44 paired orbits: 26
+  [CONSISTENT  ] the gap multiset does NOT separate the 8 from the 44 got=True want=True -- no clean combinatorial invariant found; the ALGEBRAIC one is the answer
+      SO THE HONEST ANSWER TO 'WHAT ARE THESE 8' IS THE ALGEBRAIC ONE
+      ABOVE, NOT A COMBINATORIAL FAMILY.  I looked for a gap-pattern or
+      symmetry description and did not find one; the characterisation
+      that works is the alignment condition, and it is exact.
+
+--- D. (a) THE OVER-MERGED CONTROL AND THE PROPOSED RULE ---
+
+  THE CONTROL: merging all 44 dihedral pairs adds 5.5x the forced pairs
+  and does NO BETTER (mean z 7.9 against 7.7 above c = 100).  So the 8
+  carry the whole effect and the other 36 are NOT coincidences.
+  THE PROPOSED RULE: 'a model that improved with more merging would have
+  been fitting rather than explaining.'
+
+  PRIOR-ART SWEEP BEFORE MINTING, per the standing discipline:
+      rows carrying a fit/tune discipline: 4
+        - THE.32.4.Q4.LEDGER.IS.DEAD.EXHAUSTED.BY.FULL.PASS.AND.THE.DEATH.PROPAG
+        - THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLIC
+        - THE.UNCONDITIONAL.REGIME.ENDS.AT.THE.COMPUTABLE.FRONTIER.AND.THE.FRONT
+        - THE.ZERO.FRACTION.IS.AN.EXACT.FUNCTION.OF.THE.LEDGER.SO.CONDENSATION.I
+
+  THE VERDICT: IT IS A SIBLING, NOT A DUPLICATE, AND THE FAMILY NOW HAS
+  A SHAPE.  R269f governs TUNING A THRESHOLD AFTER DATA; R287's span
+  guard governs EXTRAPOLATING A FIT; R293's screening rule governs
+  COMMISSIONING A FORCED MEASUREMENT; R296's separator governs COMPOSING
+  TWO PREDICATES.  NONE OF THEM GOVERNS THE SIZE OF AN EXPLANATORY
+  CLASS.  The new one does, and its test is a CONTROL rather than a
+  threshold: ENLARGE THE PROPOSED CLASS AND RE-MEASURE -- IF THE FIT
+  IMPROVES, THE CLASS WAS FITTING; IF IT DOES NOT, THE ORIGINAL MEMBERS
+  CARRY THE EFFECT.  It is cheap, it is one extra run, and it converts
+  'my class explains 43%%' into 'these 8 members explain 43%% and the
+  other 36 explain nothing'.
+
+  AND ITS HONEST LIMIT, banked with it: THE CONTROL IS ONE-SIDED.  No
+  improvement on enlargement shows the ADDED members are inert; it does
+  NOT show the ORIGINAL members are the right ones, since a wholly
+  different class could do better.  It bounds over-inclusion, not
+  mis-specification.
+
+--- E. (b) THE PRE-REGISTRATION HANDLING ---
+
+  THE SITUATION: the criterion for reading (II) FIRED (mean z 7.7 > 3),
+  while the PROSE of (II) -- 'the obvious candidate is ELIMINATED' --
+  IS FALSE, because reflection contributes substantially.  The builder
+  left the header frozen, reported the criterion's selection, and said
+  in the verdict that the prose is refuted.
+
+  THAT IS CORRECT HANDLING, AND THE RULE IT INSTANTIATES IS MINE TO
+  STATE: A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE.  The
+  criterion is the falsifiable object -- a number and a threshold fixed
+  in advance; the prose is the author's EXPECTATION of what meeting it
+  would mean.  Editing the header to fit the outcome destroys the
+  criterion's value; silently reporting the prose asserts something the
+  data refutes.  REPORTING BOTH, WITH THE PROSE MARKED REFUTED, IS THE
+  ONLY OPTION THAT PRESERVES THE PRE-REGISTRATION AND THE TRUTH AT ONCE.
+  [CONSISTENT  ] R269's discipline is the parent and is banked    got=True want=True 
+      AND IT IS THE SAME SHAPE AS R293's GUARD FINDING one round ago:
+      there the REGISTERED verdict was reported beside the GUARDED one
+      with the difference attributed; here the REGISTERED prose is
+      reported beside the measured outcome with the refutation stated.
+      TWO INSTANCES, ONE RULE, AND THE RULE IS OLDER THAN BOTH.
+
+--- F. GATES ---
+
+  BIT-GAIN 0.0000.  A symmetry typing, a Galois kill, an exact
+  characterisation of eight orbits and two method rules supply no
+  constraint, bound or computation on harith.  R294's SIZE-ONLY verdict
+  is UNTOUCHED: that round found the residual separates on NO
+  factorization coordinate, so SIZE-ONLY never rested on the residual
+  being explained, and nothing here re-argues it.
+
+==============================================================================
+CHECKS: 15 run, 0 INCONSISTENT
+==============================================================================
