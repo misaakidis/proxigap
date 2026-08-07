@@ -1,0 +1,363 @@
+
+==============================================================================
+SECTION 1.  R297's CELL RE-DERIVED FROM SCRATCH -- 44 PAIRS, THE 8, THE k's
+==============================================================================
+   [ok ] configurations C(16,4): 1820
+   translation orbits of 4-subsets of Z/16: 116
+
+-- the reflection-paired orbits (orbits NOT fixed by u = -1)
+   [ok ] reflection-PAIRED orbit pairs: 44
+   self-reflective orbits (u=-1 fixes them): 28
+   check 88 + 28 = 116 = 116 orbits
+   [ok ] orbit bookkeeping closes: 116
+
+-- R297c's condition, in EXACT characteristic-zero arithmetic
+   rho_A = -Shat_A(2)/Shat_A(1);  rho_{-A} = zeta^k rho_A  reads
+   sigma(z) = zeta^k z  with  z = Shat_A(2) . sigma(Shat_A(1)).
+   That is an IDENTITY in Z[zeta_16], not a congruence -- which is WHY
+   the agreeing set is p-independent.  No prime appears below.
+
+-- the eight, and their exponents
+      orbit pair (26, 65)   k = 3
+      orbit pair (27, 61)   k = 0
+      orbit pair (30, 40)   k = 7
+      orbit pair (35, 64)   k = 6
+      orbit pair (36, 60)   k = 3
+      orbit pair (75, 79)   k = 2
+      orbit pair (90, 101)   k = 2
+      orbit pair (111, 114)   k = 1
+   [ok ] how many of the 44 satisfy sigma(z) = zeta^k z: 8
+   [ok ] the k-multiset: [0, 1, 2, 2, 3, 3, 6, 7]
+   R297c banks pairs (26,65),(27,61),(30,40),(35,64),(36,60),(75,79),
+   (90,101),(111,114) with k = 3,0,7,6,3,2,2,1.  BOTH THE PAIR LABELS AND
+   THE k-LIST REPRODUCE IDENTICALLY, from an independent implementation
+   that shares no code with R297's -- I expected only the k-multiset to
+   survive, since orbit labels are an indexing convention, and got the
+   labels too.  R297c IS CONFIRMED, 8 FOR 8.  That confirmation is what
+   makes SECTION 2 an argument about SCOPE rather than about CORRECTNESS:
+   the row is right, and the brief pointed it at the wrong object.
+   [ok ] the pair labels reproduce too: [(26, 65), (27, 61), (30, 40), (35, 64), (36, 60), (75, 79), (90, 101), (111, 114)]
+
+-- R297c2's own recorded error, re-checked rather than taken on trust
+   k = 0 means z real.  At A = {0,1,2,4}: z real? False
+   [ok ] k=0 FAILS at A={0,1,2,4}, so '44 of 44' was the sentinel bug: False
+   [ok ] both parities of k occur ('totally real' is NOT the description): [0, 1]
+
+==============================================================================
+SECTION 2.  THE SEPARATOR -- R297's EIGHT ARE NOT SPORADICS, AND CANNOT BE
+==============================================================================
+
+R296's SEPARATOR PROMPT: before composing row A's relation with row B's, name
+both predicates and exhibit an object satisfying one and not the other.  If you
+can, the step is FORBIDDEN without a banked bridge.
+
+   PREDICATE A (R297): 'is one of the eight reflection-paired translation
+      orbits of 4-subsets of Z/16 with sigma(z) = zeta^k z'.
+   PREDICATE B (the sporadic sector): 'is a subset S of Z/n with
+      Shat_S(1) = Shat_S(2) = 0 mod p and NOT vanishing in characteristic zero'.
+
+THREE INDEPENDENT SEPARATIONS FOLLOW.
+
+-- SEPARATION 1 -- THE CELL.  (16,4) is not (32,8).
+   experiments/reflection_coincidence.py line 193:  N, T = 16, 4
+   the sporadic-sector rows are at (n, m) = (32, 8).
+   Different ground group, different subset size, different cyclotomic
+   field: Q(zeta_16) against Q(zeta_32).
+
+-- SEPARATION 2 -- THE OBJECT.  An orbit PAIR is not a configuration.
+   R297's eight are pairs of INDICES into the 44 reflection-paired
+   orbits -- (26,65), (27,61), ... -- with ledger object 'the fold'.
+   The sporadic rows carry object 'syndrome' / 'harith' and their
+   members are 8-SUBSETS, e.g. (0,1,5,6,13,24,25,30).
+   The two 'eights' are a collision of the numeral, not of the objects:
+   R297's is 8 of 44 ORBIT PAIRS; the sporadic thread's is 8 of 23
+   PRIMES.  Neither eight counts sporadics.
+
+-- SEPARATION 3 -- THE DECISIVE ONE.  rho is a RATIO, and a sporadic is 0/0.
+   rho_A = -Shat_A(2) / Shat_A(1).
+   A sporadic satisfies Shat(1) = Shat(2) = 0 mod p.
+   So AT A SPORADIC rho IS UNDEFINED: numerator and denominator both
+   vanish.  The reflection-coincidence class is therefore defined on
+   precisely the COMPLEMENT of the sporadic locus.
+
+   And this is not an inference -- it is in the source.  Lines 276 and
+   428 of experiments/reflection_coincidence.py both read:
+
+        if S[i, 1] == 0 or S[i, 2] == 0:
+            continue
+
+   The 44 pairs are formed AFTER that filter.  The population from which
+   R297's eight are drawn has had the sporadic locus DELETED FROM IT by
+   an explicit `continue`.
+   [ok ] the exclusion appears in R297's source, verbatim: 3
+   MY OWN ERROR, RECORDED RATHER THAN EDITED OUT: I first wrote 'twice',
+   having read lines 276 and 428.  It occurs THREE times -- 276, 428 and
+   478 -- so the exclusion is stronger than I claimed, not weaker.  The
+   direction of my error is the one that would have understated the kill.
+
+-- THE SEPARATING OBJECT, exhibited
+   S = (0,1,5,6,13,24,25,30), the sporadic orbit representative at
+   p = 1153, n = 32, m = 8 (re-derived in SECTION 3 below).
+   It satisfies PREDICATE B.  It does not satisfy PREDICATE A, and is
+   not even in predicate A's universe: it is an 8-subset of Z/32, while
+   predicate A ranges over 4-subsets of Z/16.
+
+   R296's prompt FIRES.  The composition is FORBIDDEN.  No banked bridge
+   exists, and the brief cites none.
+
+   VERDICT ON THE BRIEF'S FORCED CHOICE: neither horn.  The eight are
+   NOT a counterexample to the spine, and NOT the spine's sharpest
+   internal distinction.  THEY ARE OFF THE OBJECT.
+
+==============================================================================
+SECTION 3.  THE SPORADIC SECTOR RE-DERIVED AT (n, m) = (32, 8)
+==============================================================================
+
+-- the characteristic-zero z = 0 fibre, Lambda_0, by exact enumeration
+   [ok ] Lambda_0 = |char-0 vanishing 8-subsets of Z/32|: 28
+   [ok ] Lambda_0 is EXACTLY the unions of two mu_4-cosets: [(0, 1, 8, 9, 16, 17, 24, 25), (0, 2, 8, 10, 16, 18, 24, 26), (0, 3, 8, 11, 16, 19, 24, 27), (0, 4, 8, 12, 16, 20, 24, 28), (0, 5, 8, 13, 16, 21, 24, 29), (0, 6, 8, 14, 16, 22, 24, 30), (0, 7, 8, 15, 16, 23, 24, 31), (1, 2, 9, 10, 17, 18, 25, 26), (1, 3, 9, 11, 17, 19, 25, 27), (1, 4, 9, 12, 17, 20, 25, 28), (1, 5, 9, 13, 17, 21, 25, 29), (1, 6, 9, 14, 17, 22, 25, 30), (1, 7, 9, 15, 17, 23, 25, 31), (2, 3, 10, 11, 18, 19, 26, 27), (2, 4, 10, 12, 18, 20, 26, 28), (2, 5, 10, 13, 18, 21, 26, 29), (2, 6, 10, 14, 18, 22, 26, 30), (2, 7, 10, 15, 18, 23, 26, 31), (3, 4, 11, 12, 19, 20, 27, 28), (3, 5, 11, 13, 19, 21, 27, 29), (3, 6, 11, 14, 19, 22, 27, 30), (3, 7, 11, 15, 19, 23, 27, 31), (4, 5, 12, 13, 20, 21, 28, 29), (4, 6, 12, 14, 20, 22, 28, 30), (4, 7, 12, 15, 20, 23, 28, 31), (5, 6, 13, 14, 21, 22, 29, 30), (5, 7, 13, 15, 21, 23, 29, 31), (6, 7, 14, 15, 22, 23, 30, 31)]
+   [ok ] C(8,2) = 28: 28
+   -- so 'crystalline' = char-0 vanishing = THE ORIGIN of the lattice,
+      and it is exactly blockhood.  This is the pivot of the whole
+      description.
+
+-- the mod-p z = 0 fibre over the complete prime window, by meet-in-the-middle
+   [ok ] the complete n=32 window |{p = 1 mod 32 in [1024, 4096]}|: 23
+
+         p   |fibre|   N_sp
+      1153        60      1
+      1217        60      1
+      1249        60      1
+      1409        60      1
+      1601        28      0
+      1697        28      0
+      1889        28      0
+      2017        28      0
+      2081        28      0
+      2113        60      1
+      2273        28      0
+      2593        28      0
+      2657        28      0
+      2689        60      1
+      2753        28      0
+      3041        28      0
+      3137        28      0
+      3169        28      0
+      3329        28      0
+      3361        28      0
+      3457        60      1
+      3617        28      0
+      4001        60      1
+   [ok ] the hot primes at (32,8): [1153, 1217, 1249, 1409, 2113, 2689, 3457, 4001]
+   [ok ] how many primes of the window are hot: 8
+   [ok ] N_sp is 0 or 1 throughout: [0, 1]
+   [ok ] the fibre is 60 at every hot prime: [60]
+   [ok ] the fibre is 28 = Lambda_0 at every cold prime: [28]
+   [ok ] 60 = Lambda_0 + n * N_sp = 28 + 32 * 1: 60
+
+-- the sporadic sector is ONE FREE orbit of size 32 -- never two of 16
+   [ok ] p = 1153: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 1217: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 1249: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 1409: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 2113: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 2689: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 3457: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+   [ok ] p = 4001: |sporadic set| = 32 and stabiliser trivial: (32, 1)
+
+-- MEMBERSHIP is p-dependent while the COUNT is not
+   [ok ] the families at p = 1153 and p = 1217 are DISJOINT: 0
+   representative at p = 1153: (0, 1, 5, 6, 13, 24, 25, 30)
+   representative at p = 1217: (0, 1, 9, 19, 22, 24, 27, 30)
+   -- the quenched-versus-annealed structure in its simplest form:
+      the sector's SIZE is stable, its IDENTITY is completely p-dependent.
+
+-- and at n = 16 the m = 8 sporadic sector is EMPTY -- which matters, because n = 16 is exactly R297's cell
+   [ok ] the complete n=16 window: 15
+   [ok ] Lambda_0 at n = 16, m = 8: 6
+   [ok ] N_sp = 0 at ALL FIFTEEN primes at n = 16: [0]
+   -- n = 16 can never test anything about the m = 8 sporadic sector,
+      because there is nothing there to test.  R297 lives at n = 16.
+
+==============================================================================
+SECTION 4.  THE DESCRIPTION
+==============================================================================
+
+   A SPORADIC IS A NONZERO POINT OF AN INDEX-p LATTICE WHOSE
+   CHARACTERISTIC-ZERO COUNTERPART IS THE ORIGIN.
+
+Unpacked once, and every clause is load-bearing:
+
+  * the band's vanishing conditions are LINEAR conditions mod p on small
+    integer vectors, so their solution sets are LATTICES:
+        Lambda_1 = {c in Z^16 : sum c_r zeta^r = 0 mod p},  index p, covolume p
+        Lambda_2 = {b in Z^8  : sum b_s eta^s = 0 mod p},   index p, covolume p
+  * CHARACTERISTIC-ZERO vanishing is EXACTLY the zero vector:
+        p_1 = 0 over Q  iff  c = 0;   p_2 = 0 over Q  iff  b = 0
+  * so 'crystalline / systematic / block' = THE ORIGIN, verified in SECTION 3
+    as Lambda_0 = 28 = exactly the unions of two mu_4-cosets;
+  * and 'SPORADIC' = a NONZERO point of the lattice short enough to be a legal
+    configuration -- a vector that reduces to the origin without being it.
+
+  THE WHOLE SPORADIC-VERSUS-CRYSTALLINE DISTINCTION IS THE DISTINCTION BETWEEN
+  THE ORIGIN AND ITS SHORT NEIGHBOURS IN AN INDEX-p SUBLATTICE.
+
+-- the covolume, and why p_2 binds -- re-derived
+   [ok ] |{-1,0,1}^16| = 3^16: 43046721
+   [ok ] |{-2..2}^8| = 5^8: 390625
+   expected short vectors in Lambda_1 at p = 1153: 3^16/p = 37334.537
+   expected short vectors in Lambda_2 at p = 1153: 5^8/p  = 338.790
+   [ok ] 3^16/p to the nearest integer: 37335
+   [ok ] 5^8/p  to the nearest integer: 339
+   MY OWN SECOND ERROR, RECORDED: I first checked these with FLOOR and
+   got 37334 and 338, and briefly read the banked row's 37335 and 339 as
+   wrong.  The row is right and I was: 37334.537 and 338.790 round UP.
+   A heuristic estimate is quoted to the nearest integer, not floored --
+   and I nearly logged a citation error against a correct row.
+   -- SAME COVOLUME, HALF THE DIMENSION, two orders of magnitude fewer
+      short vectors: p_2 IS THE BINDING CONDITION.  16 = phi(32),
+      8 = phi(16); at n = 2^v these are 2^(v-1) and 2^(v-2).
+   (The row fences these as box-volume-over-covolume HEURISTICS, not
+    Minkowski bounds and not counts.  They are quoted as expectations.)
+
+-- the prize parameters, re-derived rather than carried
+   [ok ] n = 2^20: 1048576
+   [ok ] phi(n)/2 = 2^(v-2) = the binding dimension at the prize: 262144
+   [ok ] q = 4096 = 2^12: 4096
+   -- the binding object at the prize is an index-p lattice in dimension
+      262144 with covolume a SINGLE PRIME.  Dimension grows, covolume
+      does not.  That is the wall, and it is a wall in a subject with
+      tools (transference, the Gaussian heuristic).
+
+==============================================================================
+SECTION 5.  THE FOUR PLACES -- ONE SENTENCE READ FOUR TIMES
+==============================================================================
+
+  PLACE 1, ARITHMETIC (the prime).  THE PRIME IS THE COVOLUME.
+      It enters in exactly one way: it sets the volume budget of the lattice.
+      GRADE: THM for the lattice description (items 1-2 exact); the short-vector
+      estimates are HEURISTIC and fenced as such by their own row.
+      REFINEMENT, MEASURED: the LATTICE depends on p and the COUNT does not --
+      disjoint families at 1153 and 1217 (SECTION 3, intersection exactly 0),
+      N_sp in {0,1} across 38 primes at two sizes.
+      SO THE BRIEF'S 'AT A PARTICULAR PRIME' IS RIGHT, and sharper than it knew:
+      it is right about MEMBERSHIP and wrong about COUNT, and the corpus has
+      measured which is which.
+
+  PLACE 2, ANGULAR.  THE NORM IS QUANTISED AND THE ANGLE IS FREE.
+      Every sporadic nucleus is the minimal vector of Lambda_1 times a root of
+      unity, optionally times the ramified prime: c = zeta^a lambda_1 (sum c^2
+      = 4) or c = zeta^a (i-1) lambda_1 (sum c^2 = 8), 8 for 8, no other form.
+      (1 - zeta^8) = (1 - zeta)^8 and |1-i|_sigma = sqrt2 at EVERY archimedean
+      place, so the multiplier doubles the squared norm EXACTLY: Q_2 = 128 or
+      256 and nothing between.  The angle zeta^a is the FREE rotation --
+      trivial stabiliser, all 32 occur, none preferred (SECTION 3).
+      GRADE: MEASURED, exact at 8 of 8 hot primes at one (n,m).
+
+  PLACE 3, GEOMETRIC.  THE MAP IS THE SYNDROME, AND ITS FIBRES ARE COSETS.
+      'Cannot separate' = same fibre of S |-> (Shat(1), Shat(2)) mod p.  The
+      fibre over 0 has size Lambda_0 + n * N_sp = 28 + 32 = 60 at every hot
+      prime and 28 at every cold one (SECTION 3, re-derived).  The
+      non-injectivity IS THE SAME non-injectivity in every face because it is
+      THE SAME MAP -- the brief asked whether it is, and the answer is yes,
+      with the fibre identity as the bridge.
+      GRADE: THM for the lattice/fibre description, MEASURED for the sizes.
+
+  PLACE 4, TOPOLOGICAL.  EMPTY -- AND EMPTY BY A THEOREM, NOT BY INATTENTION.
+      This is the honest grade the brief asked for, and it is the strongest of
+      the four.  Two banked rows close it:
+      (i) the only integer that ever looked topological, 1408 (of which 1384 =
+          98.3% is sporadic), IS A GRAPH'S FIRST BETTI NUMBER -- 'NOT A SPATIAL
+          WRAPPING, NOT A GENUS, NOT A HANDLE COUNT AND NOT A WORMHOLE'.  And
+          the base never wraps: the fold tower has cycle rank 0 at v = 2..6 and
+          at the prize, because a tree has no cycles.  So the wrapping is a
+          property of THE OBSERVER'S QUOTIENT, not of the object.
+      (ii) R126 PROVES no eps-invariant quantity can see the sporadics -- a
+          theorem about the space of invariants.  There is no invariant out of
+          which a topological face could be built.
+      GRADE: ABSENT, by theorem plus measurement.  A costume, correctly named.
+
+  AND THE PLACE THE BRIEF DID NOT LIST, WHICH IS WHERE PLACE 2 AND PLACE 4 MEET:
+  ULTRAMETRIC.  The 2-adic tree on Z/32 IS the fold tower; level 3 is the blocks,
+      level 4 the antipodal pairs, and Q_2 = n * sum c_r^2 LITERALLY COUNTS the
+      unbalanced level-4 nodes -- the tension tower and the tree-level imbalance
+      profile are the same object.  THE ULTRAMETRIC FIXES THE ENERGY AND NOT THE
+      POSITION: the ladder is exact (128, 256), the position is the free
+      rotation, and the conflicts are GENERIC in the tree.
+      GRADE: MEASURED, with its own fence -- 'no systematic bias' is shown,
+      'no structure' is NOT.
+
+  THE FACES COMPOSE.  They are four readings of ONE sentence: the prime is the
+  COVOLUME, the syndrome is the MAP, the norm is QUANTISED and the position is
+  FREE, and there is nothing topological because no invariant can see it.
+
+==============================================================================
+SECTION 6.  THE OVER-MERGING CONTROL (R297d) APPLIED TO THE DESCRIPTION
+==============================================================================
+
+   The brief instructed that the control be applied to its own spine, on the
+   ground that 'this brief's spine covers all 44 by construction'.  That
+   sentence is itself the conflation SECTION 2 kills -- the 44 are R297's
+   orbit pairs and have nothing to do with the sporadics.  Applied properly:
+
+   THE CLASS: the description covers the sporadic sector exactly -- 8 nuclei of
+   8, two forms, no other form.
+   THE NATURAL SUPERSET: the whole z = 0 fibre, i.e. add the 28 char-0
+   vanishing sets.
+   RE-MEASURE: the 28 are EXACTLY THE ORIGIN (c = 0, b = 0; SECTION 3 verifies
+   they are exactly the unions of two mu_4-cosets).  Enlarging the class to all
+   60 does not fit no-worse -- IT DESTROYS THE DISTINCTION THE DESCRIPTION IS
+   ABOUT, since the description's entire content is origin-versus-neighbours.
+   THE CONTROL PASSES: the class is exactly as large as its evidence.
+   [ok ] the superset is 60 and the class is 32 = the sporadic part: (60, 32)
+
+==============================================================================
+SECTION 7.  THE BRIEF'S CITATIONS -- I LOOKED (R298's addition)
+==============================================================================
+
+   Nine checkable citations in notes/BRIEF_R299_sporadics_across_places.md.
+   FOUR ARE LOAD-BEARING ERRORS, ALL ONE ROOT CAUSE -- the (16,4) rho-thread
+   conflated with the (32,8) sporadic sector:
+
+     1. 'the reflection round (R297) showed ... the spine's "at a particular
+        prime" is already known to be FALSE FOR EIGHT of them'  -- WRONG.  The
+        eight are not sporadics.  SECTION 2.
+     2. 'the eight are exactly the orbits phase-locked to the crystal's own
+        angular lattice' offered as THE ANGULAR FACE OF THE SPORADICS -- the
+        quotation is verbatim correct and the application is wrong.  The
+        sporadics' angular face is the FREE rotation, not a phase lock, and it
+        is the opposite kind of fact.
+     3. 'What is the angular reading of the OTHER thirty-six?' -- presupposes
+        the 44 are sporadics; and R297d already answers it for its own object
+        ('the other 36 are NOT coincidences').  A question its own cited round
+        closed.
+     4. the expulsion list's 'R294 cofactor SIZE-ONLY' -- that verdict is about
+        the cofactor residual in the (16,4) rho thread, not the sporadics.
+
+   FIVE ARE CORRECT: R296's separator prompt, R297's over-merging control,
+   R289's re-derivation law, R298's own addition, and the S(P) frame expulsion
+   (R290) -- which IS on-object, since the collision prime set is the sporadic
+   object's own index set.
+
+   THE ERROR KIND IS NOT NEW AND NO RULE IS MINTED.  It is exactly what R296's
+   SEPARATOR PROMPT was promoted to catch: composing two rows without exhibiting
+   a separating object.  The detector existed, was cited BY THE BRIEF ITSELF as
+   binding on this round, and was not run on the brief's own central move.
+
+==============================================================================
+SECTION 8.  GATE COUNTS, DERIVED FRESH
+==============================================================================
+
+   COUNTING LAW.  This round supplies a DESCRIPTION and an adjudication of a
+   citation.  A description of already-banked measurements, an exhibited
+   separating object, and a refuted composition supply NO constraint, NO bound
+   and NO computation on harith.  Nothing here changes N_sp, TARGET.N8, or any
+   bound.  BIT-GAIN 0.0000.  NO ROUTE MINTED.
+
+   RENDERING-MAP LAW.  No rendering map is invoked: every object here is an
+   integer vector, a lattice, a subset of Z/n or an element of Z[zeta_N].
+
+==============================================================================
+RESULT
+==============================================================================
+   ALL CHECKS CONSISTENT: True
