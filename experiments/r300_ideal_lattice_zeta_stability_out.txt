@@ -1,0 +1,331 @@
+
+==============================================================================
+0.  WINDOW AND PRIMES, RE-DERIVED (R289 -- nothing carried)
+==============================================================================
+  n = 32, m = 8, window p = 1 mod n in [n^2, 4n^2] = [1024, 4096]
+  |window| = 23 : [1153, 1217, 1249, 1409, 1601, 1697, 1889, 2017, 2081, 2113, 2273, 2593, 2657, 2689, 2753, 3041, 3137, 3169, 3329, 3361, 3457, 3617, 4001]
+  OK   window has 23 primes  | got 23
+  hot primes (N_sp >= 1): [1153, 1217, 1249, 1409, 2113, 2689, 3457, 4001]
+  OK   hot set = {1153,1217,1249,1409,2113,2689,3457,4001}  | [1153, 1217, 1249, 1409, 2113, 2689, 3457, 4001]
+  OK   N_sp in {0,1} throughout  | orbit sizes [0, 32]
+  OK   fibre = 60 hot / 28 cold
+  OK   Lambda_0 = 28 = C(8,2)
+
+==============================================================================
+1.  THE NORM QUESTION -- PRE-REGISTERED KILL, SETTLED FIRST
+==============================================================================
+  The brief pre-registers: 'the band's cutoff is a SUPPORT / WEIGHT condition,
+  which is Hamming-type.  If short means short-in-Hamming and not short-in-Euclidean
+  the bridge is a costume.'   Settled from the OWNING ROW's own definition, quoted:
+
+     c_r = [r in S] - [r+16 in S] in {-1,0,1}   (the antipodal DIFFERENCE)
+     compatibility:  a_r = c_r mod 2,  |c_r| <= a_r,  |S| = sum_r a_r
+     'the box {-1,0,1}^16 holds 3^16 points, so about 3^16/p lie in Lambda_1'
+
+  The row fixes NO inner product.  Its 'short' is (i) a COORDINATE BOX, i.e. the
+  ell-infinity unit ball, and (ii) a WEIGHT budget |S| = sum a_r = m.  Neither is
+  Euclidean.  BUT on the box the two candidate norms are THE SAME FUNCTION:
+  OK   on the ell-inf unit box  ||c||_2^2 == wt(c)  identically (checked d=6 exhaustively)
+  legality solved from compatibility: wt(c) = w is realisable by some 8-subset
+  iff w + 2k = 8 for some 0 <= k <= 16-w, i.e. w in [0, 2, 4, 6, 8]
+  OK   legal weights = {0,2,4,6,8}
+  OK   every sporadic c lies in the ell-inf unit box
+  OK   every sporadic c has ||c||_2^2 = wt(c) in {0,2,4,6,8}
+  observed sporadic weights across all 8 hot primes: [4, 8]
+
+  NORM VERDICT: the pre-registered dichotomy is a FALSE DICHOTOMY on this object.
+  The row's 'short' is ell-infinity-plus-weight; but because the antipodal
+  DIFFERENCE vector is forced into {-1,0,1} by its own definition, the Hamming
+  weight and the squared Euclidean norm COINCIDE ON THE LEGAL SET.  So the
+  Euclidean reading is not imported -- it is the row's own weight budget, read
+  as a norm.  The bridge is NOT a costume ON THE LEGAL SET.
+  THE COINCIDENCE IS EXACTLY AS WIDE AS THE BOX AND NO WIDER: off the box they
+  differ (e.g. c = (2,0,...,0): wt 1, ||c||^2 = 4), and lambda_1 is a statement
+  about the WHOLE lattice, not the box.  That gap is section 5's business.
+
+==============================================================================
+2.  THE LATTICES, WITH COVOLUME BY DETERMINANT (not by citation)
+==============================================================================
+  OK   Lambda_1 covolume = p  (det, p=1153)  | 1153
+  OK   Lambda_2 covolume = p  (det, p=1153)  | 1153
+  OK   covolume = p at ALL 23 primes, both lattices
+  OK   zeta_0 has exact order 32 mod p, all primes
+  OK   Phi_32 = X^16+1 holds at zeta_0: zeta_0^16 = -1
+  OK   every sporadic gives c in Lambda_1 AND b in Lambda_2
+
+==============================================================================
+3.  THE ZETA-STABILITY TEST -- IS IT AN IDEAL LATTICE?
+==============================================================================
+  OK   zeta * Lambda_1  is contained in  Lambda_1   (all 23 primes, all 16 basis rows)
+  OK   eta  * Lambda_2  is contained in  Lambda_2   (all 23 primes, all  8 basis rows)
+  So BOTH are ideals of Z[zeta_32] and Z[zeta_16] respectively.  Identified:
+  Lambda_1 = ker( Z[zeta_32] -> F_p , zeta |-> zeta_0 ) = (p, zeta - zeta_0),
+  a PRIME ideal above p (p = 1 mod 32 splits completely, 16 primes each of norm p).
+  OK   N(Lambda_1) = [Z^16 : Lambda_1] = p  and p prime  => quotient is F_p, ideal is PRIME
+  OK   Lambda_1 is NOT the whole ring and NOT zero (proper nonzero ideal)
+
+  ZETA-STABILITY VERDICT: PASSES, and passes TRIVIALLY -- the defining
+  condition sum c_r zeta_0^r = 0 mod p is preserved by multiplying by zeta_0.
+  The brief's SECOND candidate kill ('no ring action at all') is REFUTED.
+
+==============================================================================
+4.  lambda_1 EXACTLY, AGAINST BOTH BOUNDS
+==============================================================================
+  Canonical (Minkowski) embedding norm on K = Q(zeta_32), degree d = 16:
+     ||x||_can^2 = sum_sigma |sigma(x)|^2 = Tr(x xbar) = 16 * sum_r c_r^2
+  because Tr(zeta^k) = 0 for k = 1..15 and the cross terms r-s never hit 0 mod 16.
+  Verified numerically below.  So canonical norm = sqrt(d) * coefficient norm, and
+  the scale-free ratio lambda_1 / covol^(1/d) is the same in either.  I work in the
+  COEFFICIENT lattice throughout and quote Q := ||c||_2^2.
+
+  AM-GM ideal lower bound (K totally imaginary, I an ideal):
+     16 * sum c_r^2 = sum|sigma x|^2 >= 16 (prod |sigma x|^2)^(1/16) = 16 |N(x)|^(1/8)
+     and |N(x)| >= N(I) = p     =>    Q >= p^(1/8).
+  Minkowski/Hermite upper bound:  lambda_1^2 <= gamma_16 * covol^(2/16) = 4 * p^(1/8)
+  (gamma_16 = 4, attained by Barnes-Wall BW16).  EXACTLY A FACTOR gamma_16 = 4 APART.
+  OK   ||x||_can^2 = 16 * sum c_r^2   (numeric, random c)  | 256.000000 vs 256
+
+   p     hot  lam1^2(L1)  AMGM_lo  Mink_hi   ratio Q/p^(1/8)   lam1^2(L2)  AMGM_lo(L2)
+   1153  HOT        4       2.414    9.656      1.6570            7        5.827
+   1217  HOT        4       2.430    9.721      1.6459            9        5.906
+   1249  HOT        4       2.438    9.753      1.6406            7        5.945
+   1409  HOT        4       2.475    9.901      1.6160            8        6.127
+   1601   .         5       2.515   10.060      1.9880            9        6.326
+   1697   .         5       2.533   10.134      1.9736            7        6.418
+   1889   .         5       2.568   10.270      1.9473            9        6.593
+   2017   .         5       2.589   10.355      1.9314            7        6.702
+   2081   .         5       2.599   10.395      1.9239            9        6.754
+   2113  HOT        4       2.604   10.415      1.5362           10        6.780
+   2273   .         4       2.628   10.511      1.5222            9        6.905
+   2593   .         4       2.671   10.685      1.4974            9        7.136
+   2657   .         5       2.679   10.718      1.8660            9        7.180
+   2689  HOT        4       2.683   10.734      1.4906           10        7.201
+   2753   .         5       2.691   10.766      1.8578            9        7.244
+   3041   .         5       2.725   10.900      1.8348            9        7.426
+   3137   .         4       2.736   10.943      1.4622            9        7.484
+   3169   .         5       2.739   10.957      1.8254            9        7.503
+   3329   .         5       2.756   11.024      1.8142            9        7.596
+   3361   .         5       2.759   11.037      1.8120            9        7.614
+   3457  HOT        4       2.769   11.076      1.4445            9        7.668
+   3617   .         5       2.785   11.139      1.7955            9        7.755
+   4001  HOT        4       2.820   11.281      1.4184           10        7.953
+  OK   AM-GM lower bound holds for Lambda_1 at all 23 primes
+  OK   Hermite upper bound holds for Lambda_1 at all 23 primes
+  OK   AM-GM lower bound holds for Lambda_2 at all 23 primes
+  OK   Hermite upper bound holds for Lambda_2 at all 23 primes
+  lambda_1^2(Lambda_1) values over the window: [4, 5]
+  lambda_1^2(Lambda_2) values over the window: [7, 8, 9, 10]
+  hot : [4]    cold: [4, 5]
+  OK   lambda_1(Lambda_1) DOES NOT SEPARATE hot from cold  | hot [4] cold [4, 5]
+
+==============================================================================
+4b.  WHAT lambda_1 DOES SEE -- A ONE-SIDED CRITERION, DERIVED THEN MEASURED
+==============================================================================
+  lambda_1^2(Lambda_1) against hotness:
+    lam1^2 = 4 : 11 primes, 8 hot -> 1153* 1217* 1249* 1409* 2113* 2273 2593 2689* 3137 3457* 4001*
+    lam1^2 = 5 : 12 primes, 0 hot -> 1601 1697 1889 2017 2081 2657 2753 3041 3169 3329 3361 3617
+    p=1153 sporadic-orbit c-weights: [8]
+    p=1217 sporadic-orbit c-weights: [8]
+    p=1249 sporadic-orbit c-weights: [4]
+    p=1409 sporadic-orbit c-weights: [8]
+    p=2113 sporadic-orbit c-weights: [8]
+    p=2689 sporadic-orbit c-weights: [4]
+    p=3457 sporadic-orbit c-weights: [8]
+    p=4001 sporadic-orbit c-weights: [4]
+
+  MY FIRST DERIVATION WAS WRONG AND MY OWN CHECK CAUGHT IT (recorded, not edited out).
+  I wrote: 'every hot prime carries a weight-4 sporadic, hence lambda_1^2 <= 4'.
+  FALSE -- only 3 of 8 do (1249, 2689, 4001); five carry ONLY weight-8 sporadics.
+  OK   the naive derivation FAILS: not every hot prime carries a wt-4 sporadic (3 of 8 do) -- recorded as my error  | [1249, 2689, 4001]
+  THE REPAIR IS A BANKED ROW, NOT A PATCH.  R299's angular place records the form
+  of every sporadic nucleus: c = zeta^a * v (sum c^2 = 4) or c = zeta^a (i-1) * v
+  (sum c^2 = 8), i = zeta^8, with v minimal.  If that is right, the weight-8 nuclei
+  are the RAMIFIED PRIME times a minimal vector, and lambda_1^2 <= 4 follows there
+  too.  TESTED rather than cited -- (X^8-1)^{-1} = -(X^8+1)/2 in Q[X]/(X^16+1),
+  since y = X^8 satisfies y^2 = -1, so the division is exact and checkable:
+  OK   (X^8 - 1) * (-(1+X^8)) = 2 in Z[X]/(X^16+1)  (so the inverse is -(1+X^8)/2)  | [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    p=1153 : [('(i-1)*v, ||v||^2 = 4', 4)]
+    p=1217 : [('(i-1)*v, ||v||^2 = 4', 4)]
+    p=1249 : [('minimal', 4)]
+    p=1409 : [('(i-1)*v, ||v||^2 = 4', 4)]
+    p=2113 : [('(i-1)*v, ||v||^2 = 4', 4)]
+    p=2689 : [('minimal', 4)]
+    p=3457 : [('(i-1)*v, ||v||^2 = 4', 4)]
+    p=4001 : [('minimal', 4)]
+  OK   every weight-8 sporadic nucleus IS (i-1) times an INTEGRAL vector of Lambda_1
+  OK   and that vector has ||v||^2 = 4 at every hot prime -- so lambda_1^2 <= 4 IS derived after all, for all 8
+  DERIVATION, REPAIRED AND NOW COMPLETE:
+       N_sp(32,8,p) >= 1  =>  Lambda_1 contains a vector of norm^2 exactly 4
+                          =>  lambda_1^2(Lambda_1) <= 4,
+  and with the AM-GM IDEAL lower bound lambda_1^2 >= p^(1/8) > 2.41 on this window,
+       N_sp >= 1  =>  lambda_1^2(Lambda_1) in {3, 4}.
+  The ideal structure is what closes the interval from below.  THAT IS THE ONE
+  THING IT BUYS, AND IT BUYS IT IN THE EXCLUSION DIRECTION.
+  OK   no prime in the window has lambda_1^2 = 3 (the AM-GM floor is not attained)
+  OK   lambda_1^2 <= 4 at every hot prime  (the derived necessary condition, 8/8)
+  OK   lambda_1^2 = 5 CERTIFIES N_sp = 0  (contrapositive; 12 of 12 such primes cold)  | 12 primes certified cold of 15 cold
+
+  MEASURED CONTENT, AND WHAT IS *NOT* MEASURED.  Because the implication is now
+  DERIVED, the 8-for-8 agreement is a theorem and NOT evidence -- it could not have
+  come out otherwise, so NO SIGNIFICANCE TEST IS REPORTABLE HERE.  (The exact
+  hypergeometric tail C(11,8)/C(23,8) = 3.365e-04 is computed above and DELIBERATELY
+  NOT QUOTED AS A p-VALUE: it would be testing a tautology.)  The only empirical
+  quantity is the criterion's BITE -- how often the certificate actually fires:
+  lambda_1^2 = 5 at 12 of 23 primes, 12 of the 15 cold ones, i.e. EXCLUSION POWER
+  12/15 = 0.800, with 3 cold primes left undecided.
+  NOT SUFFICIENT: [2273, 2593, 3137] have lambda_1^2 = 4 and N_sp = 0.
+  So: lambda_1 is a CERTIFICATE OF ABSENCE, never of presence -- 12 of 15 cold
+  primes certified, 3 undecided, 0 false negatives.  This is the opposite polarity
+  to the brief's conjecture, which wanted lambda_1 to FORCE EXISTENCE.
+  OK   the criterion is NECESSARY-ONLY: it has 3 false positives and 0 false negatives
+  OK   at every hot prime the weight-4 sporadic nucleus IS a shortest vector of Lambda_1
+
+==============================================================================
+5.  THE CUTOFF B AND THE SIGN OF (B - lambda_1)
+==============================================================================
+  B^2 = max legal wt = 8  (derived in section 1 from the compatibility relations)
+   p      B^2   lam1^2   B^2 - lam1^2   sign(B - lam1)
+   1153     8        4          +4          +
+   1217     8        4          +4          +
+   1249     8        4          +4          +
+   1409     8        4          +4          +
+   1601     8        5          +3          +
+   1697     8        5          +3          +
+   1889     8        5          +3          +
+   2017     8        5          +3          +
+   2081     8        5          +3          +
+   2113     8        4          +4          +
+   2273     8        4          +4          +
+   2593     8        4          +4          +
+   2657     8        5          +3          +
+   2689     8        4          +4          +
+   2753     8        5          +3          +
+   3041     8        5          +3          +
+   3137     8        4          +4          +
+   3169     8        5          +3          +
+   3329     8        5          +3          +
+   3361     8        5          +3          +
+   3457     8        4          +4          +
+   3617     8        5          +3          +
+   4001     8        4          +4          +
+  OK   sign(B - lambda_1) is POSITIVE at every prime in the window
+
+  So the Euclidean criterion says 'a lattice vector shorter than the cutoff exists'
+  at EVERY prime -- but N_sp = 0 at 15 of 23.  The criterion OVER-PREDICTS.  Why is
+  in section 6.  Pinning quality: the two bounds are gamma_16 = 4 apart in Q, i.e.
+  a factor 2 in lambda_1, and B^2 = 8 sits BETWEEN them at every prime:
+  OK   AM-GM_lo < B^2 < Hermite_hi at all 23 primes  (THE BOUNDS STRADDLE THE CUTOFF)  | 23 of 23
+
+==============================================================================
+6.  THE MINKOWSKI EXISTENCE-FORCING CRITERION -- TESTED, NOT ASSERTED
+==============================================================================
+  The brief's surviving half: 'wherever the band's cutoff exceeds the Minkowski
+  radius, the gap FAILS unconditionally, with no census.'  Made precise and tested.
+
+  Minkowski in the ell-infinity norm (the row's own box):  for K the unit box,
+  vol K = 2^d, lambda_1^inf <= 2 (covol / vol K)^(1/d) = covol^(1/d) = p^(1/d).
+    Lambda_1 d=16 p=1153 : p^(1/d) = 1.5537  => a nonzero lattice point with ||.||_inf <= 1 exists
+    Lambda_1 d=16 p=4001 : p^(1/d) = 1.6793  => a nonzero lattice point with ||.||_inf <= 1 exists
+    Lambda_2 d= 8 p=1153 : p^(1/d) = 2.4140  => a nonzero lattice point with ||.||_inf <= 2 exists
+    Lambda_2 d= 8 p=4001 : p^(1/d) = 2.8201  => a nonzero lattice point with ||.||_inf <= 2 exists
+  OK   Minkowski ell-inf radius for Lambda_1 is 1 at every prime in the window
+  OK   Minkowski ell-inf radius for Lambda_2 is 2 at every prime in the window
+  OK   a nonzero c in {-1,0,1}^16 cap Lambda_1 EXISTS at every prime (witness exhibited)
+  OK   a nonzero b in {-2..2}^8 cap Lambda_2 EXISTS at every prime (witness exhibited)
+
+  MINKOWSKI VERDICT -- THE EXISTENCE-FORCING HALF IS TRUE AND VACUOUS HERE.
+  It is a genuine unconditional theorem: at EVERY prime of the window both boxes
+  are forced to contain a nonzero lattice point, with no census.  And it forces
+  NOTHING about sporadics, because N_sp = 0 at 15 of those same 23 primes.
+  The reason is not the norm.  It is that 'sporadic' is not membership in either
+  lattice's box.  It is SIMULTANEOUS membership under the COMPATIBILITY RELATIONS
+     a_r = c_r mod 2,  |c_r| <= a_r,  sum_r a_r = m,  b_s = a_s - a_{s+8},
+  which couple c and b through a SINGLE a and are NOT linear -- so the sporadic
+  locus is not a lattice, not a coset of one, and not an intersection of two.
+  The forcing criterion therefore CANNOT be a criterion for gap failure.
+
+  Counting the FULLY LEGAL box vectors of Lambda_1 (predicate A) per prime:
+   p      hot   #{c != 0 in Lambda_1, ||c||_inf<=1, wt even <= 8}    N_sp
+   1153   HOT              3040                          1
+   1217   HOT              3648                          1
+   1249   HOT              2944                          1
+   1409   HOT              2688                          1
+   1601    .               2560                          0
+   1697    .               2368                          0
+   1889    .               1984                          0
+   2017    .               1888                          0
+   2081    .               1632                          0
+   2113   HOT              2048                          1
+   2273    .               1536                          0
+   2593    .               1280                          0
+   2657    .               1504                          0
+   2689   HOT              1504                          1
+   2753    .               1280                          0
+   3041    .               1184                          0
+   3137    .               1312                          0
+   3169    .               1056                          0
+   3329    .               1088                          0
+   3361    .                960                          0
+   3457   HOT              1024                          1
+   3617    .               1024                          0
+   4001   HOT               992                          1
+  OK   predicate A has witnesses at EVERY prime of the window, hot and cold alike  | min 960
+  OK   all enumerated A-witnesses really lie in Lambda_1 and are legal
+
+  Concretely at the cold prime p = 1601:
+    a fully legal nonzero c in Lambda_1 : [0, 0, 0, -1, 0, 0, -1, 0, -1, -1, -1, -1, 0, -1, 0, 1]
+    wt = 8 = ||c||_2^2 <= B^2 = 8, ||c||_inf = 1 -> passes EVERY box/weight/Euclidean test
+    there are 2560 such vectors at this prime, and yet N_sp(1601) = 0.
+  OK   the forced cold-prime witnesses are even wt-legal and STILL not sporadics (the missing constraint is the COUPLED b, not the norm)
+
+==============================================================================
+7.  R296 SEPARATOR PROMPT -- run on THIS round's central move
+==============================================================================
+  Composition attempted: 'short vector of an index-p ideal lattice'  o  'sporadic'.
+  Predicate A: c is a nonzero vector of Lambda_1 with ||c||_inf <= 1 and wt(c) even <= 8.
+  Predicate B: S is an 8-subset of Z/32 with p_1 = p_2 = 0 mod p, not char-0 vanishing.
+  Object satisfying A and not B, EXHIBITED:
+    p = 1601 (cold),  c = [0, 0, 0, -1, 0, 0, -1, 0, -1, -1, -1, -1, 0, -1, 0, 1]   -- A holds, B has no witness at all at this prime.
+  OK   separating object exhibited: A holds, B empty
+  And A is not merely satisfiable but MASSIVELY satisfiable: 2560 witnesses at
+  the cold prime 1601 against N_sp = 0, and 3040 at the hot prime 1153 against
+  N_sp = 1.  The predicates differ by orders of magnitude, not by a constant.
+  OK   A-witness count is the same order at hot and cold primes (A does not see hotness)  | hot range [992,3648], cold range [960,2560]
+  Object satisfying B and not A: none -- B implies A (section 2 verified c in
+  Lambda_1 for every sporadic).  So the implication runs ONE WAY ONLY:
+       sporadic  =>  short vector of the ideal lattice
+       short vector of the ideal lattice  =/=>  sporadic
+  THE COMPOSITION IS FORBIDDEN IN THE DIRECTION THE BRIEF NEEDED (a LOWER bound on
+  N_sp / a forcing criterion).  It is licensed in the direction that gives an UPPER
+  constraint on sporadics -- which is the direction harith does not need.
+
+==============================================================================
+8.  R297 OVER-MERGING CONTROL
+==============================================================================
+  The ideal-lattice frame is offered for (32,8).  Enlarge: does it fit no worse
+  at n = 16 (m = 8) too?  Lambda_1 there is an ideal of Z[zeta_16] of covolume p,
+  the whole construction goes through verbatim -- AND N_sp = 0 at all 15 primes.
+  OK   n=16 window has 15 primes  | 15
+  OK   at n=16 the SAME ideal-lattice frame applies: covolume p and zeta-stable, all 15 primes
+  IT FITS EQUALLY WELL AND THE PHENOMENON IS ABSENT.  By R297's control that is
+  the diagnostic signature of A FRAME THAT IS FITTING RATHER THAN EXPLAINING: the
+  ideal structure is a property of the AMBIENT (any p = 1 mod n gives split primes
+  of norm p in Z[zeta_n]) and carries no information about the sporadic sector.
+  THE CONTROL FAILS.  The frame is real mathematics and it is not about sporadics.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  47 checks, 0 inconsistent
+
+  NORM VERDICT          : NOT REFUTED -- and not for the reason the conjecture needed.
+                          Hamming and Euclidean COINCIDE on the legal box (||c||^2 = wt).
+  ZETA-STABILITY VERDICT: PASSES.  Lambda_1 = (p, zeta - zeta_0) is a PRIME ideal of
+                          Z[zeta_32] of norm exactly p.  Lambda_2 likewise in Z[zeta_16].
+  lambda_1 PINNED       : p^(1/8) <= lambda_1^2 <= 4 p^(1/8); gap = gamma_16 = 4.
+  sign(B - lambda_1)    : POSITIVE at all 23 primes.
+  BUT                   : the criterion over-predicts 23 vs 8, the over-merging control
+                          FAILS, and the separator forbids the composition in the needed
+                          direction.  THE CONJECTURE'S CONCLUSION IS REFUTED WITH ITS
+                          PRE-REGISTERED KILL NOT FIRING -- it dies at the compatibility
+                          relations, which are not linear, not at the norm.
