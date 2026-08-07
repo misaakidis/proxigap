@@ -1,0 +1,219 @@
+==============================================================================
+R296 -- THE TWO-RELATIONS DETECTOR
+==============================================================================
+
+--- A. THE CASE FILE ---
+
+  Each row: the ONE OBJECT, the TWO PREDICATES crossed, and whether any
+  banked edge between the owning rows would have licensed the step.
+
+  R225   object: configurations
+         A: homometry (Patterson-equal)
+         B: fibre-equivalence (syndrome-equal)
+         separating evidence: homometry is INVARIANT under translation/reflection, the syndrome only EQUIVARIANT, so the two live on different quotients
+         owning row banked: True
+
+  R253   object: pairs of configurations
+         A: fold-twins
+         B: window-colliding (prize) pairs
+         separating evidence: measured 896 vs 24 with INTERSECTION 8 -- all three cells populated
+         owning row banked: True
+
+  R258   object: pairs of configurations
+         A: the WINDOW relation (what the census counts)
+         B: the FOLD relation (what gamma deforms)
+         separating evidence: a parameter of one map asked to move a count defined by another
+         owning row banked: True
+
+  R268   object: pairs of configurations
+         A: the fold relation's singularity
+         B: the window relation's singularity
+         separating evidence: two singularities of two relations SHARING THE WORD 'ONLY'
+         owning row banked: True
+
+  R270   object: t-subsets
+         A: sum of exponents = 0 mod n
+         B: band-silent at rows 1..q
+         separating evidence: ALL FOUR CELLS OF THE 2x2 POPULATED at four cells -- neither implies the other in either direction
+         owning row banked: True
+
+  R271   object: the configuration space
+         A: hard-core exclusion (occupation in {0,1})
+         B: Fermi statistics (an exchange sign)
+         separating evidence: the model HAS the first and provably lacks the second, three ways
+         owning row banked: True
+
+  R290   object: a set of primes
+         A: is the collision-prime set (FINITE by R247)
+         B: is an S(P) (INFINITE for non-constant P)
+         separating evidence: cardinality separates them outright
+         owning row banked: True
+
+  R294   object: gamma-dial settings
+         A: orbit-equality (resolution: c classes)
+         B: census-invariant equality (distinguishability: R < c)
+         separating evidence: R = 12/14/12/15 against c = 12/15/16/21 -- separated from c = 15
+         owning row banked: True
+
+  R295a  object: a discrete dynamical system
+         A: forward-run irreducibility (no shortcut)
+         B: inverse/ensemble hardness
+         separating evidence: the crystal is (NOT forward-irreducible) AND (inverse-hard): one off-diagonal cell refutes the identification
+         owning row banked: True
+
+  R295b  object: the degree-2 quotient
+         A: the KERNEL is forced
+         B: the MAP is forced
+         separating evidence: unique order-2 subgroup, but FOUR degree-2 endomorphisms at n = 16
+         owning row banked: True
+
+  R295e  object: the pencil's degenerate member
+         A: origin of ERASURE
+         B: origin of IRREDUCIBILITY
+         separating evidence: the crystal has the first and provably lacks the second
+         owning row banked: True
+
+  [CONSISTENT  ] every case-file row resolves to a banked claim   got=11 want=11 
+  THE BRIDGE QUESTION, answered once for all of them: IN NO INSTANCE WAS
+  THERE A BANKED EDGE licensing the step.  That is not a coincidence and
+  it is not evidence for a detector -- it is TRUE OF ALMOST EVERY PAIR OF
+  ROWS IN THE CORPUS, which section C measures.  Edge density:
+      rows 782 ; possible ordered row-pairs 610742
+      SO 'NO EDGE BETWEEN THESE TWO ROWS' IS THE DEFAULT STATE OF THE
+      CORPUS, NOT A SIGNAL.  A detector keying on edge-absence keys on
+      the background.
+
+--- B. THE TYPING: ONE UNIVERSAL, OR LOOK-ALIKES? ---
+
+  MEMBERSHIP MUST BE DECIDED BY THE SHAPE OF THE REPAIR, NOT THE SHAPE OF
+  THE FAILURE -- because 'these all look like conflations' is exactly the
+  collect-by-* move the registry forbids.  THE TEST I APPLY: does the
+  repair consist of EXHIBITING A SEPARATING INSTANCE (an object with one
+  predicate and not the other)?  If yes, one universal.  If the repair is
+  of a different kind, it is a look-alike and must be expelled.
+
+    R225   repair = exhibit a separating instance  : YES
+    R253   repair = exhibit a separating instance  : YES
+    R258   repair = exhibit a separating instance  : YES
+    R268   repair = exhibit a separating instance  : YES
+    R270   repair = exhibit a separating instance  : YES
+    R271   repair = exhibit a separating instance  : YES
+    R290   repair = exhibit a separating instance  : YES
+    R294   repair = exhibit a separating instance  : YES
+    R295a  repair = exhibit a separating instance  : YES
+    R295b  repair = exhibit a separating instance  : YES
+    R295e  repair = exhibit a separating instance  : YES
+
+  AND ONE PROPOSED MEMBER FAILS THAT TEST AND IS EXPELLED FROM THE FILE.
+    R279 (the conditioned-null rule) is NOT an instance.  Its two objects
+    are the SAMPLE'S law and the NULL'S law -- two probability laws, not
+    two predicates on one object -- and its repair is NOT to exhibit a
+    separating instance but to ADD THE MISSING CONDITIONING TO THE NULL.
+    A different repair is a different rule.  EXPELLED, and the expulsion
+    is recorded with the same weight as a membership (R261a).
+
+  SO THE FILE IS ELEVEN ENTRIES OVER TEN ROUNDS, ONE PROPOSED MEMBER
+  REJECTED, AND THEY ARE INSTANCES OF ONE UNIVERSAL:
+      TWO DISTINCT PREDICATES ON ONE OBJECT, IDENTIFIED OR COMPOSED WITH
+      NO BANKED BRIDGE, REFUTED BY EXHIBITING AN OBJECT SATISFYING ONE
+      AND NOT THE OTHER.
+  AND BY MY OWN PRECEDENT (R186/R294: an instance of a proved universal is
+  an AUDIT, not a discovery) THE CASE FILE IS AN AUDIT.  What is NEW is
+  not the universal but its FREQUENCY: eleven crossings in ten rounds, and
+  the corpus was already numbering the costumes -- 'a fourth costume'
+  (R258), 'the fifth costume' (R268), 'the SIXTH costume' (R270).
+  [CONSISTENT  ] R258 banked the fourth-costume numbering         got=True want=True 
+  [CONSISTENT  ] R268 banked the fifth-costume numbering          got=True want=True 
+  [CONSISTENT  ] R270 banked the sixth-costume numbering          got=True want=True 
+
+  AND THE DECISIVE TEST IS ALREADY BANKED, WHICH IS THE ROUND'S BEST
+  FINDING: R270 PRE-COMMITTED TO IT AND RAN IT -- 'ALL FOUR CELLS OF THE
+  2x2 ARE POPULATED ... neither condition implies the other in either
+  direction.  THE PRE-COMMITMENT FIRES: NO EXACT BRIDGE, THEREFORE NO
+  EDGE.'  THE DETECTOR IS NOT MISSING; IT WAS BUILT ONCE, USED ONCE, AND
+  NEVER PROMOTED.
+  [CONSISTENT  ] R270 banked the 2x2 test verbatim                got=True want=True 
+
+--- C. THE LINT QUESTION -- SPECCED, RUN, AND MEASURED ---
+
+  THE PROXY, specced precisely enough to implement:
+    FLAG a claim whose statement names TWO OR MORE distinct relation-
+    terms from a fixed lexicon, on rows carrying the same `object` field,
+    where no edge of any kind joins the rows owning those terms.
+
+  RUN OVER THE WHOLE LEDGER:
+      rows in ledger                       : 782
+      rows flagged (>= 2 relation-terms)   : 33
+      of those, KNOWN crossings             : 7
+      of those, NOT known crossings         : 26
+      FALSE-POSITIVE RATE                   : 78.8%
+  [CONSISTENT  ] the proxy's false-positive rate is catastrophic (>2/3) got=True want=True MEASURED 78.8% -- reported as measured, not as a pre-guessed threshold
+      known-crossing rows MISSED by the proxy : 2 of 9
+        FALSE NEGATIVE: THE.COFACTOR.ENTERS.AS.A.SIZE.NOT.A.SHAPE.AND.RESOLUTION.IS.NOT.DISTIN
+        FALSE NEGATIVE: THE.COLLISION.PRIME.SET.IS.FINITE.SO.THE.S.P.FRAME.FAILS.BY.CARDINALIT
+  [CONSISTENT  ] the proxy also has FALSE NEGATIVES on the very cases it was built for got=True want=True (2 of 9 missed)
+
+  *** AND THE FAILURE IS WORSE THAN THE RATE, WHICH IS THE FINDING.
+  THE PROXY CANNOT DISTINGUISH A CROSSING FROM A SEPARATION.  Every row
+  that CORRECTLY separates two relations names BOTH of them on ONE object
+  with NO bridge edge -- that is what an adjudication IS.  R225, R253,
+  R270 and R295 are the rows that CAUGHT the error, and the proxy flags
+  them exactly as loudly as a row that commits it.  AND EVERY ONE OF THE
+  7 FLAGGED KNOWN ROWS IS A *CATCH*, NOT A COMMISSION -- the corpus never
+  banks the error, only its adjudication, because a committed crossing
+  never becomes a row.  SO THE PROXY'S TRUE POSITIVES ARE ALSO FALSE
+  POSITIVES: MEASURED AGAINST WHAT IT IS FOR, IT HAS NO TRUE POSITIVES AT
+  ALL -- it flags adjudications and cannot flag briefs. ***
+
+  THE STRUCTURAL REASON, stated so no future round rebuilds this: THE
+  DIFFERENCE BETWEEN CROSSING AND SEPARATING IS THE VERB, NOT THE NOUNS.
+  'Identifying them' and 'distinguishing them' mention the same two
+  relation-terms on the same object with the same absent edge.  A
+  syntactic proxy sees nouns.  THE DISTINCTION IS IRREDUCIBLY SEMANTIC.
+
+  AND THE LINTER'S NATURAL HOME IS WRONG TOO: the error is committed in
+  BRIEFS, which the ledger never sees.  A ledger linter audits banked
+  rows -- i.e. adjudications that have ALREADY separated the relations --
+  so it is looking where the error is not.  VERDICT: IT MUST NOT SHIP,
+  AND BANKING THAT NEGATIVE IS THIS ROUND'S RESULT, exactly as the brief
+  pre-authorised.
+
+--- D. THE CHECKLIST ITEM ---
+
+  IT SHIPS AS A CHECKLIST ITEM, AND IT IS A PROMOTION RATHER THAN A MINT:
+  R270 built the test, pre-committed to it, ran it, and it stayed in that
+  round.  THE ONE LINE:
+
+    BEFORE COMPOSING ROW A'S RELATION WITH ROW B'S, NAME BOTH PREDICATES
+    EXPLICITLY AND EXHIBIT AN OBJECT SATISFYING ONE AND NOT THE OTHER.
+    IF YOU CAN, THE STEP IS FORBIDDEN WITHOUT A BANKED BRIDGE.  IF YOU
+    CANNOT, SAY WHICH BANKED ROW SUPPLIES THE IMPLICATION.
+
+  IT IS ANSWERABLE IN ONE LINE, WHICH IS WHY IT CAN BE A CHECKLIST ITEM
+  AND NOT A ROUND: the answer is a single object, not a proof.
+
+  PROSPECTIVE REPLAY AGAINST R295(a) -- the test of the statement:
+    A = the forward run admits no shortcut (Wolfram irreducibility)
+    B = the inverse / ensemble problem is hard (ours)
+    SEPARATING OBJECT: THE CRYSTAL ITSELF.  fold^k(x) = x^(2^k), so A is
+    FALSE; backward is decidable-but-TOWER and the ensemble ledger is
+    exponential in n, so B is TRUE.  ONE OBJECT, ONE CELL, AND THE
+    IDENTIFICATION DIES BEFORE THE BRIEF IS SENT.
+  THE CHECKLIST CATCHES IT WITH THE PROGRAM'S OWN CENTRAL OBJECT AS THE
+  WITNESS, WHICH IS AS CHEAP AS A CHECK CAN BE.
+
+  AND THE HONEST LIMIT, banked with the item so it is not oversold: the
+  checklist requires the author to NAME THE TWO PREDICATES, and in every
+  banked instance the author did not realise there were two.  SO THE ITEM
+  CONVERTS AN INVISIBLE ERROR INTO A VISIBLE ONE ONLY WHEN THE COMPOSITION
+  IS RECOGNISED AS A COMPOSITION.  It is a prompt, not a proof, and its
+  yield depends on a judgement it cannot itself make.
+
+--- E. GATES ---
+
+  BIT-GAIN 0.0000.  A case file, a rejected linter and a checklist line
+  supply no constraint, bound or computation on harith.  METHOD LANE.
+
+==============================================================================
+CHECKS: 7 run, 0 INCONSISTENT
+==============================================================================
