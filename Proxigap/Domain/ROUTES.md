@@ -54529,3 +54529,175 @@ and **below** it (support is a fixed finite set) alike. What makes the guard a c
 tune is not that it is reasonable but that it is **threshold-insensitive** — every CONCENTRATED grade in
 the file comes from a one-prime window, so the verdict flips at K ≥ 2 and the chosen K = 10 is five times
 more conservative than it needed to be.
+
+---
+
+## R294 (adjudicating the cofactor study — builder commit `dbca214`) — **SIZE-ONLY is granted, and it is an AUDIT of R126 rather than a new object: `ρ_A` lives in `F_p^*/μ_n`, cyclic of order c, and a cyclic group has c elements however c factors — so factorization could only enter through character orders, and the census COUNTS classes without WEIGHING them.** The cosets are recounted here at five primes and the derivation is R126's banked universal (*"AN INDEX IS A TOTAL … PROTECTION IMPLIES BLINDNESS"*) in the cofactor's costume, so by R186's own precedent an instance is an audit, not an upgrade. **My own R277 claim is refuted and repaired in place, and I reproduced the refutation independently rather than accepting it**: `R_band` at the threshold primes comes out **12 / 14 / 12 / 15** against c = **12 / 15 / 16 / 21**, matching the builder's column exactly. The two halves of R277(d) separate and only one falls — **constancy on orbits is the theorem C1 and is untouched; SEPARATION was measured at c = 1, 6, 3, 6, all tiny, and fails from c = 15**. The mechanism is **pigeonhole on a fixed 1,820-configuration population**, so *resolution* (how many settings the dial has — still exactly c, group theory) and *distinguishability* (how many the census can tell apart) are different things and R277 merged them; the downstream clause *"the orbit IS the class, so no hidden conjugation remains"* used separation and is **re-scoped, not deleted** — the model's structure is unchanged and what is withdrawn is the census's certification of it at large c. **Why the existing guard did not fire is the transferable part**: R287's span guard is written for **fits**, and R277's claim was an exact **count** agreeing at four points, which reads as *stronger* evidence than a fit, not weaker — **the span obligation belongs to any claim quantified over a parameter, not only to fitted ones.** **Tower headroom types at the builder's grade and it is the right one — real structural change, no measurable consequence**: `v₂(c) > 0 ⟺ ζ_{2n} ∈ F_p ⟺ μ_n ⊆ squares ⟹ the Legendre symbol descends to a genuine dial invariant`, re-derived and verified at 19 primes spanning c = 1…4096, and that invariant does no work anywhere. **The 10σ residual is real, unexplained, and does not threaten the verdict** — because §3f tests *the residual itself* against six factorization coordinates at matched size and none separates it. **Prize domain**: `2^20 + 1 = 17·61681` is composite so the c = 1 gauge trap cannot fire, and the least admissible prime is **7,340,033 with cofactor 7 — odd, so no tower headroom at the smallest admissible prize prime.** **And the orchestrator's question is answered as a typing: condensation is GEOMETRIC and COMPARATIVE, and the crystal's own arithmetic is exactly the part that does not decide it.** (2026-08-06)
+
+*Verification in `experiments/r294_cofactor_adjudication.py`, transcript in
+`experiments/r294_cofactor_adjudication_out.txt` (exit 0, 23 checks, zero inconsistent). The quotient
+coset count, the band class-size profiles at the four threshold primes, the three-way headroom equivalence
+and every prize-domain figure are recomputed from scratch; R277's banked sentences are checked verbatim
+before being corrected. **Fences verbatim: the typing bears on whether harith is TRUE in neither
+direction; condensation is necessary and not sufficient and is forced; BIT-GAIN 0.0000.***
+
+### R294.0 The adjudication
+
+```text
+   ITEM a  SIZE-ONLY IS GRANTED, AND IT IS AN AUDIT OF R126 RATHER THAN A NEW OBJECT.  The
+   [DERIV]  derivation is exact and is re-derived here: rho_A lives in F_p^*/mu_n, and the quotient of
+            a cyclic group is cyclic, so it has exactly c elements HOWEVER c FACTORS -- coset counts
+            recomputed at p = 97, 241, 257, 337, 1153 and equal to c at all five.  Factorization
+            could enter ONLY through character orders, and THE CENSUS COUNTS CLASSES WITHOUT
+            WEIGHING THEM, so the orders are never consulted.  THAT SENTENCE IS R126's BANKED
+            UNIVERSAL IN THE COFACTOR'S COSTUME -- "AN INDEX IS A TOTAL", "PROTECTION IS EXACTLY WHAT
+            MAKES IT BLIND" -- so by R186's own precedent ("instances do not strengthen a universal
+            they already follow from") THE HEADLINE IS AN AUDIT, NOT AN UPGRADE.  68 admissible
+            primes, no factorization coordinate separating any statistic at matched size
+   ITEM b  MY OWN R277 CLAIM IS REFUTED, REPRODUCED INDEPENDENTLY, AND REPAIRED IN PLACE.  R277(d)
+   [CORR]   banked that phase-invariant invariants "take EXACTLY (p-1)/n distinct values" and are
+   [MAND]   "CONSTANT WITHIN ORBITS AND SEPARATING EVERY PAIR OF DISTINCT ORBITS", measured at
+            c = 1, 6, 3, 6 -- ALL TINY.  RECOMPUTED HERE FROM SCRATCH at the threshold primes, the
+            band class-size profile gives R = 12 / 14 / 12 / 15 against c = 12 / 15 / 16 / 21,
+            matching the builder's column exactly: R = c HOLDS AT c = 12 AND FAILS FROM c = 15.  THE
+            TWO HALVES SEPARATE AND ONLY ONE FALLS.  HALF 1, CONSTANCY ON ORBITS, IS THE THEOREM C1
+            AND IS UNTOUCHED (verified at R291 on arbitrary words).  HALF 2, SEPARATION, IS
+            MEASURED AND FALSE.  THE MECHANISM IS PIGEONHOLE ON A FIXED POPULATION, NOT ARITHMETIC:
+            the invariants are read off 1,820 configurations and run out of distinct values, so
+            RESOLUTION (how many settings the dial HAS -- still exactly c, group theory, verified)
+            AND DISTINGUISHABILITY (how many the CENSUS CAN TELL APART) ARE DIFFERENT THINGS AND
+            R277 MERGED THEM
+   ITEM b2 AND THE DOWNSTREAM CLAUSE IS RE-SCOPED, WHICH MATTERS MORE THAN THE COUNT.  R277
+   [CORR]   concluded "the mu_n-orbit is not an upper bound on what a relabeling could merge, IT IS
+   [MAND]   THE CLASS, so no hidden conjugation remains".  THAT INFERENCE USED SEPARATION.  Without
+            it the theorem gives ONE INCLUSION ONLY -- the census-equivalence class CONTAINS the
+            orbit -- and past the threshold the census cannot certify the reverse.  THE MODEL'S
+            STRUCTURE IS UNCHANGED: the orbit count is c BY GROUP THEORY and is verified at every
+            threshold prime here.  WHAT IS WITHDRAWN IS THE CENSUS'S CERTIFICATION OF IT AT LARGE c,
+            which is an epistemic limit and not a structural merging.  NO GAUGE FREEDOM IS REOPENED
+   ITEM b3 WHY THE EXISTING GUARD DID NOT FIRE -- the transferable part, recorded INSIDE the repair
+   [DERIV]  rather than minted as a second rule.  R287's SPAN GUARD is written for FITS ("< 3 bits of
+            x-range = UNFITTABLE").  R277's claim was NOT a fit: it was an EXACT COUNT agreeing at
+            four points, and an exact agreement reads as STRONGER evidence than a fit at four points,
+            not weaker -- so the guard had no purchase precisely where it was most needed.  THE SPAN
+            OBLIGATION BELONGS TO ANY CLAIM QUANTIFIED OVER A PARAMETER, NOT ONLY TO FITTED ONES.
+            R287's guard is WIDENED IN SCOPE, not joined by a second rule; minting one would be the
+            restatement-family error
+   ITEM c  TOWER HEADROOM: A REAL STRUCTURAL CHANGE WITH NO MEASURABLE CONSEQUENCE, AND BOTH HALVES
+   [THM]    ARE LOAD-BEARING.  The three-way equivalence is re-derived rather than checked: v_2(p-1)
+            = v + v_2(c), so 2n | p-1 iff v_2(c) >= 1; and mu_n consists of squares iff mu_n is
+            inside mu_{(p-1)/2} iff 2n | p-1; and the Legendre symbol is trivial on mu_n exactly
+            then, so it FACTORS THROUGH THE QUOTIENT and becomes an invariant OF THE DIAL SETTING.
+            Verified at 19 primes spanning c = 1 to 4096, zero exceptions.  THE STRUCTURAL HALF IS
+            NOT NOTHING -- headroom genuinely CREATES an invariant that odd c lacks.  THE MEASURED
+            HALF is that it does no work: orbit count c either way, the resolution deficit does not
+            separate on v_2(c) at matched size, the matched-pair cross/same ratio is 0.762, and the
+            residual does not separate.  THE NAIVE EXPECTATION IS UPHELD AGAINST A NAMED MECHANISM
+            THAT COULD HAVE BROKEN IT, which is worth strictly more than an expectation upheld
+            against nothing -- and that is what makes this a result rather than an absence
+   ITEM d  THE 10-SIGMA RESIDUAL IS TYPED IN THREE PARTS, EACH AT ITS OWN GRADE.  (1) IT IS REAL: it
+   [MEAS]   exceeds a stated noise floor by an order of magnitude and is not sampling scatter.  (2)
+   [MAND]   IT IS UNEXPLAINED, and the builder says so rather than rounding it off -- AN OPEN
+            RESIDUE, not a finding.  (3) IT DOES NOT THREATEN THE VERDICT, for a structural reason
+            rather than a charitable one: section 3f tests THE RESIDUAL ITSELF against SIX
+            factorization coordinates at matched size and NONE separates it, so whatever it is, IT
+            IS NOT SORTED BY HOW c FACTORS -- the only question the verdict answers.  A RESIDUAL
+            THAT SURVIVES THE VERDICT'S OWN TEST IS NOT A THREAT TO THE VERDICT; IT IS A SEPARATE
+            OPEN QUESTION SHARING A TABLE WITH IT.  The scope sentence travels verbatim: "the classes
+            are hit uniformly" IS TRUE ONLY FOR c <~ 100 and is not asserted beyond it
+   ITEM e  THE PRIZE-DOMAIN FACTS, RE-DERIVED.  2^20 + 1 = 1,048,577 = 17 . 61681 is COMPOSITE (with
+   [MEAS]   61681 verified prime), so THE c = 1 STRUCTURAL-GAUGE TRAP CANNOT FIRE AT n = 2^20 and
+            every admissible prime there has c >= 7.  The least admissible prime is 7,340,033 with
+            c = 7, verified prime and verified 1 mod 2^20 -- AND 7 IS ODD, so v_2(p-1) = 20 EXACTLY:
+            at the smallest admissible prize prime the domain is ALREADY the field's full 2-power
+            tower and the descended Legendre invariant DOES NOT EXIST there.  By item c that costs
+            nothing measurable.  The dial at the prize has between 7 and ~2^236 settings, chosen by
+            the protocol designer and NOT by the crystal.  A finite-category fact worth carrying: at
+            every n = 2^v the class "c is a power of two" is FINITE, since c = 2^k forces
+            p = 2^(v+k) + 1, a Fermat prime -- at n = 16 the complete list is c in {1, 16, 4096} and
+            there will never be a fourth
+   FENCE   THE SIZE-ONLY VERDICT IS AN AUDIT OF R126 AND MAY NOT BE CITED AS A NEW UNIVERSAL.  R277's
+   [MAND]  ROW IS CORRECTED IN PLACE, NOT SUPERSEDED: its C1 theorem half stands, its separation half
+           is WITHDRAWN, and its "the orbit IS the class" clause is RE-SCOPED TO c SMALL RELATIVE TO
+           THE POPULATION -- the orbit count is still exactly c by group theory and NO GAUGE FREEDOM
+           IS REOPENED.  "R = c" MAY NEVER BE QUOTED UNCONDITIONALLY.  TOWER HEADROOM IS A REAL
+           INVARIANT AND AN INERT ONE, and BOTH halves must travel: quoting the structure without the
+           inertness overstates it, quoting the inertness without the structure understates what was
+           tested.  THE RESIDUAL ABOVE c ~ 100 IS AN OPEN RESIDUE, NOT A FINDING, and the uniformity
+           sentence is scoped to c <~ 100.  THE PRIZE-DOMAIN FIGURES ARE ARITHMETIC FACTS ABOUT
+           ADMISSIBLE PRIMES, NOT CLAIMS ABOUT ANY PROTOCOL'S CHOICES.  COUNTING LAW AT FULL
+           STRENGTH: a size-only verdict, an inert invariant and a corrected resolution claim supply
+           no constraint, bound or computation on harith.  BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+### R294.1 The physicality of condensation — an adjudicated typing
+
+```text
+   ITEM f  THE TRICHOTOMY AS OFFERED CONFLATES TWO ARITHMETICS, AND R186 IS THE ROW THAT SHOWS IT.
+   [DERIV]  Reading (iii)'s "growing population" is not measure-theoretic in any sense external to
+   [MAND]   arithmetic: the population is the ADMISSIBLE PRIMES, and R186 banks that what the corpus
+            averages over is "THE PRIME, a Dirichlet class, AN ARITHMETIC PARAMETER".  So the honest
+            axes are three but NOT the three offered.  Decomposing R293's identity
+            zero-fraction(W) = 1 - |L n W| / |A n W| clause by clause:
+              CLAUSE 1  |L| FINITE, MEMBERS OF NONZERO NORM -- OWNER: GEOMETRY.  Finiteness of L is
+                        finiteness of the configuration set; NONZERO-NESS is R247's own load-bearing
+                        hypothesis and is geometric, a norm vanishing exactly on the block-block
+                        pairs, i.e. exactly on the structurally degenerate configurations.  About
+                        (n, t, q) and nothing else.
+              CLAUSE 2  WHICH primes lie in L -- OWNER: CRYSTAL-ARITHMETIC.  Which primes divide a
+                        fixed finite list of cyclotomic integers, and R290 established this is
+                        precisely the part with no known general description.
+              CLAUSE 3  |A n W| GROWS -- OWNER: AMBIENT ARITHMETIC (Dirichlet), external to the
+                        crystal, already typed by R186.
+   ITEM f2 THE DECIDING TEST IS PERTURBATION, WHICH IS WHAT MAKES THIS A TYPING AND NOT A SURVEY: a
+   [DERIV]  clause is LOAD-BEARING iff breaking it breaks the verdict.  PERTURB CLAUSE 2 (relabel
+   [MAND]   which primes lie in L, holding |L| fixed): the zero-fraction depends on L only through
+            its CARDINALITY in the window, so relabelling moves WHERE the nonzero counts sit and
+            changes NOTHING about condensation -- NOT LOAD-BEARING.  PERTURB CLAUSE 1 (let the
+            configuration set grow with p so L is not fixed): |L n W| could track |A n W| and the
+            zero-fraction need not tend to 1 -- LOAD-BEARING.  PERTURB CLAUSE 3 (compare against a
+            FIXED finite population): the ratio no longer tends to 0 -- LOAD-BEARING.  SO (ii) AND
+            (iii) ARE JOINTLY LOAD-BEARING AND (i) IS NOT.  CONDENSATION IS A JOINT FACT ABOUT A
+            FINITE OBJECT COMPARED AGAINST A GROWING POPULATION: the geometry supplies the
+            finiteness, the ambient arithmetic supplies the growth, and THE CRYSTAL'S OWN ARITHMETIC
+            IS PRECISELY THE PART THAT DOES NOT DECIDE WHETHER CONDENSATION HAPPENS -- it decides
+            only WHERE.  THE THREE ARE NOT EXCLUSIVE AND THEY ARE NOT EQUAL PARTNERS
+   ITEM f3 THE MECHANISM IS BANKED, WHICH IS WHY THIS IS NOT A COINCIDENCE OF FRAMING.  R126 proves
+   [DERIV]  AN INDEX IS A TOTAL and PROTECTION IMPLIES BLINDNESS; this round's own SIZE-ONLY
+            derivation is that sentence in the cofactor's costume.  A COUNTING FUNCTIONAL IS BLIND TO
+            EVERY ARITHMETIC REFINEMENT OF THE OBJECTS IT COUNTS, AND THE ZERO-FRACTION IS A COUNTING
+            FUNCTIONAL.  So clause 2's inertness is R126's universal instantiated a THIRD time this
+            window -- R290's S(P) degeneracy, R294's descended Legendre symbol, and now the
+            condensation typing -- three different objects, one verdict shape: A REAL ARITHMETIC
+            STRUCTURE EXISTS AND THE CENSUS DOES NOT SEE IT.  Recorded as three instances of a banked
+            universal, NOT minted as a new diagnostic
+   ITEM f4 WHAT WOULD DISTINGUISH THEM, stated because a typing that cannot be wrong is not a typing:
+   [REG]    A MEASUREMENT IN WHICH THE ZERO-FRACTION DEPENDED ON WHICH PRIMES DIVIDE, AT MATCHED |L|
+            AND MATCHED WINDOW, WOULD REFUTE THE (i)-IS-INERT HALF.  It is available and cheap -- the
+            cofactor study's own design applied to L rather than to the dial.  REGISTERED, NOT
+            COMMISSIONED
+   FENCE   ABSOLUTE ON THIS TYPING: NOTHING HERE BEARS ON WHETHER harith IS TRUE, IN EITHER
+   [MAND]  DIRECTION.  Condensation is NECESSARY AND NOT SUFFICIENT (R85's inversion) and is FORCED
+           (R293), and typing a forced fact as geometric rather than arithmetic REDISTRIBUTES NO
+           PROBABILITY -- harith is a statement about ONE prime and every clause above is a statement
+           about an ENSEMBLE of primes.  THE TYPING MAY NOT BE CITED IN ANY ARGUMENT THAT harith IS
+           MORE OR LESS LIKELY.  THE THREE-INSTANCE OBSERVATION IS AN INSTANCE COUNT OF R126, NOT A
+           NEW DIAGNOSTIC, and may not be quoted as one.  Family B, prize-adjacent, ZERO BITS.
+           BIT-GAIN 0.0000
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The cofactor enters as a size and never as a shape, and the reason is
+older than the measurement: `ρ_A` lives in a cyclic group of order c, factorization could only speak
+through character orders, and **the census counts classes without weighing them** — which is R126's banked
+universal wearing a new costume, so the headline is an audit rather than a discovery. My own R277 row
+needed repair and I reproduced its refutation before accepting it: **constancy on orbits is a theorem and
+survives; separation was measured at four tiny cofactors and fails from c = 15**, by pigeonhole on a fixed
+population — so the dial still *has* c settings and the census merely cannot *tell them apart*, and the
+reason the existing span guard missed it is that the guard was written for fits while this was an exact
+count, which reads as stronger evidence rather than weaker. On the orchestrator's question the honest
+answer is that the offered trichotomy conflates two arithmetics, and once separated the perturbation test
+decides it cleanly: **the geometry's finiteness and the ambient Dirichlet growth are jointly load-bearing
+for condensation, and which primes actually divide — the crystal's own arithmetic, and the part with no
+known description — decides only where it happens, never whether.**
