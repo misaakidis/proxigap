@@ -348,3 +348,73 @@ losing entries of **every** link kind against HEAD — `needs` 414→407, `ident
 ADDED five edges*. **The regenerated views are reverted and are NOT in this commit** (R299h;
 R298 committed exactly this). Ledger only, and the ledger was queried directly for all typed-link
 structure throughout.
+
+---
+
+## ADDENDUM (post-round, answering the coordinator's three questions)
+
+No new round; no new measurement beyond arithmetic on numbers already banked here.
+
+### THE CONTAINER IS NON-EMPTY EXACTLY IN THE harith REGIME — the whole class dies
+
+The coordinator's reading of the polarity is **correct**: exclusion transfers through
+containment for free (Sporadic ⊆ C ⟹ C = ∅ ⟹ no sporadic), existence does not, and that is
+precisely why §6's Minkowski half came out vacuous while §4b's certificate survived. It also
+survives contact with the nonlinear compatibility relations without difficulty — containment
+does not care how the subset is cut.
+
+**And that is exactly what kills it.** Drop the compatibility relations and the container is
+
+    C = { c ≠ 0 ∈ Λ₁ : ‖c‖_∞ ≤ 1, wt(c) even ≤ m },   |C| ≈ ( Σ_{w even ≤ m} C(φ(n),w) 2^w ) / p
+
+— a lattice point count in a box, i.e. **the annealed count of the relaxed problem**, and it
+concentrates (box lattice counts do) where the true count *condenses*. Checked against §6's
+exhaustive enumeration at (32,8): predicted 3328 / 2397 / 959 at p = 1153 / 1601 / 4001
+against measured 3040 / 2560 / 992. So:
+
+> **`C = ∅`  ⟺  Σ_{w even ≤ m} C(φ(n),w)·2^w  <  p  ⟺  the annealed count is < 1.**
+
+That is *precisely* the condition under which the plain first-moment / union bound already
+proves `N = 0` with no lattice theory at all. Worked both ways:
+- **(128,2)**: `1 + C(64,2)·4 = 8065` against `p ≈ 2^14…2^16` → `|C| ≈ 0.12`. Container
+  typically **empty**, certificate fires — and the first moment already gave it.
+- **(32,8)**: `3.84e6` against `p ≤ 4096` → `|C| ≈ 10³`. Container never empty (measured
+  960–3648 at all 23 primes), certificate silent.
+- **prize**: banked `E[N] = 2^60906`. Container non-empty **by ~60,906 bits.**
+
+**THE RELAXATION BARRIER: a containment certificate is non-vacuous only where it is
+unnecessary, and vacuous exactly in the regime harith is defined by.** It adds nothing
+anywhere. This kills not this lattice route but the whole class of "relax to a container,
+show the container is empty" arguments, by **cardinality** — the same move R290 used on S(P).
+It also retro-explains every negative in this round at once: the Minkowski half, the failed
+over-merging control, and the 23-against-8 over-prediction are one fact.
+
+### THE INFEASIBILITY GRADE WAS ATTACHED TO THE WRONG QUANTITY — and correcting it makes it worse
+
+The coordinator is right that an exclusion certificate needs only a **lower** bound on λ₁, and
+that for an ideal lattice that comes from the norm with no SVP. So my "prize-infeasible on
+exact SVP in dimension 2^18" grade is **misattributed**. The correct grade is **feasible and
+vacuous**, which is strictly worse news and more useful: infeasible invites a better
+algorithm; vacuous closes the question.
+
+The cheap certifiable bound is `Q ≥ p^{2/φ(n)}`. The certificate needs `Q > T`, `T` the max
+legal weight (`T = 4` sharp at (32,8), `T = m` in general). It fires iff **`p > T^{φ(n)/2}`** —
+while the corpus's own window convention is `p ≈ n²`. **Doubly exponential in v against
+quadratic. Named shortfall, in bits of p:**
+
+| cell | φ(n) | T | need `log₂p >` | window ceiling `log₂4n²` | **shortfall** |
+|---|---|---|---|---|---|
+| (32,8) | 16 | 4 (sharp) | 16 | 12 | **4 bits** (p must be 16× the window ceiling) |
+| (32,8) | 16 | 8 (robust) | 24 | 12 | **12 bits** |
+| (128,2) | 64 | 2 | 32 | 16 | **16 bits** |
+| prize `n=2^20` | 524288 | 2 | 262144 | 42 | **262,102 bits** |
+
+And what the cheap bound actually delivers at the prize: `Q ≥ 2^{128/524288} = 1.000169` —
+**"λ₁ has at least one nonzero coordinate", the trivial bound for an integer lattice.** The
+ideal structure buys nothing asymptotically because `N(I)` stays a **single prime** while the
+dimension explodes; `p^{1/d} → 1`. The owning row's own note already said this in one clause —
+*"dimension grows while covolume stays a single prime"* — and this is the quantification of it.
+
+**Note the shortfall is real even at n = 32**: §4b's certificate fired only because I solved
+SVP **exactly** (λ₁² = 5 measured, against a cheap bound of 2.41 versus threshold 4). The cheap
+bound certifies **nothing, at any cell in the corpus's window convention, ever.**
