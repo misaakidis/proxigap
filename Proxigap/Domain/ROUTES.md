@@ -54701,3 +54701,138 @@ answer is that the offered trichotomy conflates two arithmetics, and once separa
 decides it cleanly: **the geometry's finiteness and the ambient Dirichlet growth are jointly load-bearing
 for condensation, and which primes actually divide — the crystal's own arithmetic, and the part with no
 known description — decides only where it happens, never whether.**
+
+---
+
+## R295 (the Wolfram / automata comparison) — **R253's predicted trap fires THREE TIMES, once per item, and always the same shape: two distinct relations crossed under one word.** **(a) The alignment's load-bearing clause is refuted by the row the brief cites as its authority.** R253(e) does not bank irreducibility as a shared reason — it banks *"THE CRYSTAL INVERTS THE WOLFRAM PICTURE … the RUN is maximally reducible (fold^k(x) = x^(2^k), one exponentiation) … Irreducibility is a property of the inverse and ensemble problems, NEVER of the forward dynamics."* Re-verified here at three cells: k steps of our dynamics cost `O(log k)` multiplications, not k, so **our forward run admits the strongest possible shortcut where computational irreducibility is precisely the claim that none exists.** The crossed relations are *forward-run* irreducibility against *inverse/ensemble* hardness — and the weaker "shared reason" reading fails too, since the reasons differ as well as the objects. What survives is three true-but-elementary clauses at dictionary grade; **an alignment with its load-bearing clause struck is a dictionary entry, not an alignment.** **(b) "x ↦ x² is forced" crosses the KERNEL with the MAP.** Enumerated: μ_n has a **unique** subgroup of order 2 (cyclicity — a theorem, so the *kernel* is forced), but there are **four** degree-2 endomorphisms at n = 16 (`z ↦ z^{2u}`, u odd), so **the map is unique only up to a unit twist** — the conflation R173 expelled once already. And *"the fold is the unique member of its pencil that forgets anything"* is **true on configurations and false on words** (kernel dimension n/2 at all 97 γ **including zero**), which R277's fence names a mis-citation. **The typing asked for is BOTH, and the "both" is the content**: it *is* cyclicity restated, **and that is exactly why it is a real structural difference — a rule space exists precisely when the substrate carries no algebraic structure to constrain it, so the difference is not "we chose not to search" but "the substrate admits no search."** **(c) Dimension is NEITHER of the two options offered.** R267 closed the in-model question as **not-posable with the absence PROVED and the missing structure NAMED** — an archimedean datum at the substrate. That is a scope statement about *our* model: not a competing answer (we give no number) and not a rejection of a method (we examined none). Naming the missing datum is what lets the comparison be stated without editorialising: **where one programme supplies a counting datum, ours proves it absent — a difference in inputs, not a disagreement about an answer.** **(d) The rendering-map gate types as a ledger invariant about OUR OWN unpaid debts**, and any extension of it to another programme's practice is the unsourced external claim the brief forbids and is not made. **(e) The exportable idea crosses the same two relations a third time** — the pencil's degeneracy is banked as the origin of **ERASURE**, not of irreducibility, which section (a) established we do not have; *you cannot originate what you do not possess*. **Repaired, it survives**: the real import is **LINEARITY, not automata-ness** — "exactly one" is a codimension-one condition on a *pencil*, so the category error is not asking about rule families but **assuming a rule family is a pencil**. (2026-08-06)
+
+*Verification in `experiments/r295_wolfram_comparison.py`, transcript in
+`experiments/r295_wolfram_comparison_out.txt` (exit 0, 22 checks, zero inconsistent). R253's fences are
+quoted verbatim before anything is claimed; the forward-run shortcut is re-verified at (16,97), (32,193),
+(64,193) over all x and k = 1…5; the degree-2 endomorphisms are enumerated at n = 8, 16, 32. **Fences
+verbatim: dictionary lane, family B, ZERO BITS; two-row on all external-programme vocabulary; no claim
+about what any external programme establishes; no scanner commissioned.***
+
+### R295.0 The adjudication
+
+```text
+   ITEM a  THE ALIGNMENT'S LOAD-BEARING CLAUSE IS REFUTED BY ITS OWN CITED AUTHORITY.  The brief
+   [CORR]   says "irreducibility banked as a shared REASON not a shared object (R253)".  R253(e)
+   [MAND]   BANKS THE OPPOSITE, verbatim: "THE CRYSTAL INVERTS THE WOLFRAM PICTURE -- the RUN is
+            maximally reducible (fold^k(x) = x^(2^k), one exponentiation, verified) while the
+            QUESTIONS are not ... Irreducibility is a property of the inverse and ensemble problems,
+            NEVER of the forward dynamics."  RE-VERIFIED HERE rather than cited, because it is the
+            whole refutation: fold^k(x) = x^(2^k) exactly, at (16,97), (32,193) and (64,193), over
+            every x and k = 1..5, zero exceptions -- SO k STEPS COST O(log k) MULTIPLICATIONS, NOT k.
+            COMPUTATIONAL IRREDUCIBILITY IS PRECISELY THE CLAIM THAT THE FORWARD RUN ADMITS NO SUCH
+            SHORTCUT; OURS ADMITS THE STRONGEST POSSIBLE ONE.  THE CROSSED RELATIONS ARE FORWARD-RUN
+            IRREDUCIBILITY (theirs) AGAINST INVERSE/ENSEMBLE HARDNESS (ours: backward
+            decidable-but-TOWER, ensemble ledger exponential in n).  AND THE WEAKER READING FAILS
+            TOO: the REASONS differ as well as the objects -- their reason is that the rule has no
+            shortcut, ours is that the INVERSE problem is TOWER-hard.  NOT A SHARED REASON
+   ITEM a2 WHAT SURVIVES, AND IT IS NOT NOTHING BUT IT IS NOT AN ALIGNMENT.  Three clauses stand:
+   [DERIV]  (1) a discrete deterministic rule iterated on finite state -- true and ELEMENTARY of
+            both, DICTIONARY grade; (2) continuity manufactured by band-limited observation -- BANKED
+            on our side, [OK] and unscanned on the other; (3) both programmes need an observer theory
+            -- true of ours (the rendering map) and [OK] of the other.  A THREE-CLAUSE ALIGNMENT WITH
+            ITS LOAD-BEARING CLAUSE STRUCK IS A DICTIONARY ENTRY, NOT AN ALIGNMENT, and must be
+            cited as one
+   ITEM b  "x -> x^2 IS FORCED" CROSSES THE KERNEL WITH THE MAP -- CATCH 2, THE SAME SHAPE.
+   [CORR]   ENUMERATED: mu_n at n = 8, 16, 32 has a UNIQUE subgroup of order 2 (cyclicity), so ANY
+   [MAND]   degree-2 quotient kills exactly {+-1} -- THE KERNEL IS FORCED, AND THAT IS A THEOREM.
+            THE MAP IS NOT: z -> z^(2u) for odd u has the same kernel, FOUR of them at n = 16 (k in
+            {2, 6, 10, 14}), so THE MAP IS UNIQUE ONLY UP TO A UNIT TWIST.  The corpus expelled this
+            exact conflation once already at R173, where conjugation turned out to be a UNIT rather
+            than the antipode.  AND THE SECOND HALF MIS-CITES A ROW FOUR ROUNDS OLD: "the fold is the
+            UNIQUE member of its pencil that forgets anything" is TRUE ON CONFIGURATIONS (R266) and
+            FALSE ON WORDS, where dim ker(fold_gamma) = n/2 at ALL 97 gamma INCLUDING ZERO -- and
+            R277's fence names quoting one row without the other A MIS-CITATION
+   ITEM b2 THE TYPING ASKED FOR: BOTH, AND THE "BOTH" IS THE CONTENT RATHER THAN A FENCE-SIT.  "No
+   [DERIV]  rule space to search" IS a re-description of the domain axioms -- "unique subgroup of
+   [MAND]   order 2" is cyclicity restated.  AND THAT IS EXACTLY WHY IT IS A REAL STRUCTURAL
+            DIFFERENCE: the two programmes DIFFER IN THEIR AXIOMS, and a rule space exists PRECISELY
+            WHEN THE SUBSTRATE CARRIES NO ALGEBRAIC STRUCTURE TO CONSTRAIN IT.  THE DIFFERENCE IS
+            NOT "WE CHOSE NOT TO SEARCH" BUT "THE SUBSTRATE ADMITS NO SEARCH", which is a fact about
+            the substrate and therefore about the axioms.  A RE-DESCRIPTION OF AXIOMS IS THE ONLY
+            KIND OF STRUCTURAL DIFFERENCE TWO FORMAL SYSTEMS CAN HAVE, so the dichotomy the brief
+            offers is not exclusive and the question dissolves rather than being answered one way
+   ITEM c  DIMENSION IS NEITHER OF THE TWO OPTIONS, AND THE THIRD IS SHARPER THAN BOTH.  R267 banks
+   [DERIV]  "THE IN-MODEL QUESTION IS NOT-POSABLE", with "THE ABSENCE IS PROVED, NOT UNFOUND" and the
+   [MAND]   missing structure NAMED -- "AN ARCHIMEDEAN DATUM AT THE SUBSTRATE".  A COMPETING ANSWER
+            would supply a number and we supply none; A REJECTION OF THE METHOD would require
+            examining a method and we examine none, no scanner being commissioned.  WHAT WE HAVE IS
+            A SCOPE STATEMENT ABOUT OUR OWN MODEL: "spatial" presupposes distance, and the finite
+            place has neither order nor angle.  AND NAMING THE MISSING DATUM IS WHAT MAKES THE
+            COMPARISON SAYABLE WITHOUT EDITORIALISING.  ROW 1 (IN-MODEL, THEOREM): our substrate
+            contains no archimedean datum, so no growth rate, metric or dimension can be read off it.
+            ROW 2 (OWN KNOWLEDGE, [OK], UNSCANNED): a programme recovering dimension from GROWTH
+            RATES is, by the coordinator's own characterisation, reading a COUNTING DATUM off a
+            graph.  THE ROWS DO NOT COMPETE: WHERE ONE PROGRAMME SUPPLIES A DATUM, OURS PROVES IT
+            ABSENT -- a difference in INPUTS, not a disagreement about an ANSWER, and stated as a
+            fact about OUR axioms with no claim about what the other method establishes
+   ITEM d  THE RENDERING-MAP GATE TYPES AS A LEDGER INVARIANT ABOUT OUR OWN UNPAID DEBTS.  Fifty
+   [DERIV]  times a round has needed a map from in-model quantities to observed ones and fifty times
+   [MAND]   none was supplied; the counter is DERIVED FRESH each round and never carried, and what it
+            blocks is the substitution of RESEMBLANCE for a MAP.  WHAT IT IS NOT, stated because the
+            temptation is exactly here: it is NOT a claim that no such map exists, and NOT a claim
+            about any external programme -- a programme with a different substrate owes a different
+            debt and this counter says nothing about it.  THE EPISTEMIC POINT SURVIVES ONLY IN ITS
+            DEFLATED FORM: THE CORPUS HAS FORMALISED, AND KEPT, A REFUSAL TO LET PATTERN-RESEMBLANCE
+            DISCHARGE A MAPPING OBLIGATION -- ABOUT ITSELF.  Any extension is the unsourced external
+            claim the brief forbids and IS NOT MADE
+   ITEM e  THE EXPORTABLE IDEA CROSSES THE SAME TWO RELATIONS A THIRD TIME -- CATCH 3.  The pencil's
+   [CORR]   degeneracy is banked as the origin of ERASURE ("THE CRYSTAL'S ERASURE IS THE PENCIL'S
+   [MAND]   DEGENERACY", R266c: the lost which-member bit, the arrow, the Landauer price) and NOT of
+            IRREDUCIBILITY, which item a established the crystal does not have in the forward
+            direction at all.  YOU CANNOT ORIGINATE WHAT YOU DO NOT POSSESS.  The brief's own item
+            (b) states this correctly -- "our arrow of time is the degeneracy of the only available
+            rule" -- and item (e) then renames the same structure "irreducibility"
+   ITEM e2 REPAIRED, THE PROPOSAL SURVIVES, AND THE IMPORT IT NEEDS IS LINEARITY RATHER THAN
+   [DERIV]  AUTOMATA-NESS.  Corrected it reads: a rule family with exactly one NON-INJECTIVE member
+            is a cleaner origin for IRREVERSIBILITY than a large space in which some rule happens to
+            forget.  "EXACTLY ONE" IS A MEANINGFUL COUNT HERE ONLY BECAUSE OUR FAMILY IS A PENCIL --
+            fold_gamma = foldE + gamma*foldO is LINEAR in gamma, so degeneracy is the vanishing of a
+            determinant, a CODIMENSION-ONE CONDITION ON A LINE, which is why the answer is "one"
+            rather than "some".  SO THE CATEGORY ERROR, IF THERE IS ONE, IS NOT "ASKING ABOUT RULE
+            FAMILIES" -- IT IS ASSUMING A RULE FAMILY IS A PENCIL.  Absent a linear or
+            algebraic-variety structure, "exactly one forgetful member" is a TALLY OVER AN
+            UNSTRUCTURED SET, and a tally has no explanatory force.  THE WELL-POSED QUESTION,
+            stated so it could be answered: DOES A GIVEN FAMILY OF REWRITING RULES CARRY AN ALGEBRAIC
+            STRUCTURE IN WHICH NON-INJECTIVITY IS A CLOSED CONDITION OF CODIMENSION ONE?  Yes makes
+            the analogy real; no makes the export fail -- not because the question is meaningless but
+            because ITS ANSWER WOULD BE A TALLY RATHER THAN A THEOREM.  WHETHER SUCH A STRUCTURE
+            EXISTS IS [OK], UNSCANNED, AND NOT ASSERTED HERE; the verdict is on the QUESTION'S FORM,
+            which is the part we own
+   FENCE   THIS IS FENCED GROUND AND R253's FENCES TRAVEL VERBATIM, INCLUDING "COUNTING LAW LOUD
+   [MAND]  THROUGHOUT: EVERY CA PHRASING IS A LENS ON FAMILY B".  THE THREE CATCHES ARE ONE FAILURE
+           MODE, NOT THREE: two distinct relations crossed under one word, which is R225's error that
+           R253 already caught in CA clothing -- forward-run irreducibility against inverse/ensemble
+           hardness; the kernel against the map; erasure against irreducibility.  "OUR PROGRAMME AND
+           WOLFRAM'S SHARE IRREDUCIBILITY" MAY NEVER BE SAID: R253 banks the picture as INVERTED and
+           the forward run as MAXIMALLY REDUCIBLE.  "x -> x^2 IS FORCED" MAY ONLY BE SAID OF THE
+           KERNEL; the map is unique UP TO A UNIT TWIST (R173's expulsion).  "THE UNIQUE MEMBER THAT
+           FORGETS" IS A CONFIGURATION STATEMENT AND IS FALSE ON WORDS -- R277's two rows are
+           mandatory together.  THE DIMENSION VERDICT IS A SCOPE STATEMENT ABOUT OUR MODEL, NOT A
+           COMPETING ANSWER AND NOT A REJECTION OF ANY METHOD.  THE RENDERING-MAP GATE COUNTS OUR OWN
+           DEBTS AND MAY NOT BE TURNED OUTWARD.  NO CLAIM IS MADE ABOUT WHAT ANY EXTERNAL PROGRAMME
+           ESTABLISHES; every external clause is [OK], unscanned, and NO SCANNER IS COMMISSIONED.
+           THE REPAIRED EXPORT QUESTION IS REGISTERED AS A QUESTION, NOT AN ANSWER.  Dictionary lane,
+           family B: NOTHING HERE IS EVIDENCE FOR OR AGAINST harith IN EITHER DIRECTION.
+           BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The brief walked into the trap it predicted, three times, and each
+time it was the same trap in different clothing — **two distinct relations crossed under one word**:
+forward-run irreducibility against inverse/ensemble hardness, the forced kernel against the unforced map,
+and erasure against irreducibility. The largest is the first, because it is refuted by the very row cited
+as its authority: **R253 banks that the crystal INVERTS the Wolfram picture**, our forward run being
+maximally reducible — `fold^k(x) = x^(2^k)`, re-verified at three cells — where computational
+irreducibility is exactly the claim that no such shortcut exists, so the alignment's load-bearing clause
+is struck and what remains is a dictionary entry. What survives repair is worth keeping: **"no rule space
+to search" is both a re-description of the axioms and a real structural difference, because a rule space
+exists precisely when the substrate has no algebra to constrain it**; the dimension verdict is neither a
+competing answer nor a rejected method but a **proved absence with its missing datum named**; and the
+exportable idea, once its object is corrected from irreducibility to irreversibility, needs an import that
+is **linearity rather than automata-ness** — the category error would be assuming a rule family is a
+pencil.

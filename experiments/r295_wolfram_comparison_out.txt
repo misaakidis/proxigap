@@ -1,0 +1,197 @@
+==============================================================================
+R295 -- THE WOLFRAM / AUTOMATA COMPARISON
+==============================================================================
+
+--- A. R253's FENCES, QUOTED FIRST (fenced ground, not fresh territory) ---
+
+  [CONSISTENT  ] R253 refuses 'twins are colliding pairs' (the two-relations catch) got=True want=True 
+  [CONSISTENT  ] R253 names it as R225's two-relations error in CA clothing got=True want=True 
+  [CONSISTENT  ] R253 fences the Moore-Myhill import as inapplicable got=True want=True 
+  [CONSISTENT  ] R253's counting-law fence: every CA phrasing is a lens on family B got=True want=True 
+
+  THE SPECIFIC TRAP, IN R253's OWN WORDS: two equivalence relations
+  crossed under one CA name.  The brief predicts it may repeat.  IT DOES,
+  THREE TIMES, AND UNDER A DIFFERENT WORD EACH TIME -- sections B, C, F.
+
+--- B. (a) THE ALIGNMENT CLAIM -- ITS IRREDUCIBILITY HALF IS REFUTED ---
+
+  THE BRIEF SAYS: 'irreducibility banked as a shared REASON not a shared
+  object (R253)'.  R253 BANKS THE OPPOSITE, verbatim:
+  [CONSISTENT  ] R253(e) banks that the crystal INVERTS the Wolfram picture got=True want=True 
+  [CONSISTENT  ] R253(e) banks the forward run as MAXIMALLY REDUCIBLE got=True want=True 
+  [CONSISTENT  ] R253(e) banks WHERE irreducibility lives, and where it does not got=True want=True 
+
+  THE FORWARD RUN'S REDUCIBILITY, RE-VERIFIED HERE rather than cited,
+  because it is the whole of the refutation:
+  [CONSISTENT  ] fold^k(x) = x^(2^k) at n=16, p=97 (k = 1..5, all x) got=0 want=0 
+  [CONSISTENT  ] fold^k(x) = x^(2^k) at n=32, p=193 (k = 1..5, all x) got=0 want=0 
+  [CONSISTENT  ] fold^k(x) = x^(2^k) at n=64, p=193 (k = 1..5, all x) got=0 want=0 
+      SO THE FORWARD RUN COLLAPSES TO ONE EXPONENTIATION: k steps of the
+      dynamics cost O(log k) multiplications, not k.  WOLFRAM'S
+      COMPUTATIONAL IRREDUCIBILITY IS EXACTLY THE CLAIM THAT THE FORWARD
+      RUN ADMITS NO SUCH SHORTCUT.  OURS ADMITS THE STRONGEST POSSIBLE ONE.
+
+  *** CATCH 1.  The brief's (a) crosses TWO DISTINCT RELATIONS under the
+  word 'irreducibility': FORWARD-RUN irreducibility (the Wolfram object,
+  and OURS IS MAXIMALLY REDUCIBLE) against INVERSE/ENSEMBLE hardness
+  (ours: backward decidable-but-TOWER, and an ensemble ledger exponential
+  in n).  THAT IS R253's TWO-RELATIONS ERROR REPEATING, in the same row
+  the brief cites as its authority.  And the weaker reading fails too:
+  the REASONS differ as well as the objects -- Wolfram's reason is that
+  the rule has no shortcut, ours is that the INVERSE problem is TOWER-hard
+  and the ensemble construction exponential.  NOT A SHARED REASON. ***
+
+  WHAT SURVIVES OF (a), AND IT IS NOT NOTHING.  Three clauses are sound:
+  [CONSISTENT  ] continuity-from-band-limited-observation is banked got=True want=True 
+    1. discrete deterministic rule iterated on finite state -- TRUE and
+       elementary of both, at DICTIONARY grade only.
+    2. continuity manufactured by band-limited observation -- BANKED on
+       our side; the other side is [OK] and unscanned.
+    3. both programmes need an observer theory to recover physics -- TRUE
+       of ours (the rendering map, section E) and [OK] of the other.
+  THE IRREDUCIBILITY CLAUSE IS STRUCK.  A three-clause alignment with its
+  load-bearing clause removed is a DICTIONARY ENTRY, not an alignment.
+
+--- C. (b) 'NO RULE SPACE TO SEARCH' -- WHAT IS ACTUALLY FORCED ---
+
+  THE BRIEF SAYS x -> x^2 is 'forced by the domain being a multiplicative
+  group'.  CHECKED BY ENUMERATION, and the claim needs splitting.
+
+      n = 8   : endomorphisms with kernel of order 2 : 2  -> k in [2, 6]
+  [CONSISTENT  ] mu_8 has a UNIQUE subgroup of order 2              got=1 want=1 
+      n = 16  : endomorphisms with kernel of order 2 : 4  -> k in [2, 6, 10, 14]
+  [CONSISTENT  ] mu_16 has a UNIQUE subgroup of order 2             got=1 want=1 
+      n = 32  : endomorphisms with kernel of order 2 : 8  -> k in [2, 6, 10, 14, 18, 22, 26, 30]
+  [CONSISTENT  ] mu_32 has a UNIQUE subgroup of order 2             got=1 want=1 
+  [CONSISTENT  ] at n=16 there are FOUR degree-2 endomorphisms, not one got=4 want=4 
+
+  *** CATCH 2, AND IT IS THE SAME SHAPE AS CATCH 1.  'x -> x^2 is forced'
+  crosses THE KERNEL with THE MAP.  WHAT IS FORCED IS THE KERNEL: a cyclic
+  group of 2-power order has a UNIQUE subgroup of order 2, so any degree-2
+  quotient kills exactly {+-1}.  THAT IS A THEOREM.  THE MAP IS NOT
+  FORCED: z -> z^(2u) for every odd u has the same kernel -- four of them
+  at n = 16 -- and the corpus already expelled exactly this conflation
+  once, at R173, where conjugation turned out to be a UNIT rather than the
+  antipode.  THE HONEST FORM: THE MAP IS UNIQUE UP TO A UNIT TWIST, AND
+  THE KERNEL IS UNIQUE FULL STOP. ***
+
+  AND THE SECOND HALF OF (b) MIS-CITES A ROW I BANKED FOUR ROUNDS AGO.
+  [CONSISTENT  ] R266 banks injectivity at every nonzero gamma ON CONFIGURATIONS got=True want=True 
+  [CONSISTENT  ] R266 ALSO banks the ambient kernel dimension n/2 at EVERY gamma got=True want=True 
+  [CONSISTENT  ] R277's fence makes citing one row without the other a MIS-CITATION got=True want=True 
+      'THE FOLD IS THE UNIQUE MEMBER OF ITS PENCIL THAT FORGETS ANYTHING'
+      IS TRUE ON CONFIGURATIONS AND FALSE ON WORDS: on the ambient space
+      EVERY member forgets, and forgets EQUALLY -- kernel dimension n/2 at
+      all 97 gamma including zero.  The brief quotes the configuration
+      half without the word half, which R277's fence names a mis-citation.
+
+  NOW THE TYPING THE BRIEF ASKS FOR -- 'real structural difference or a
+  re-description of the domain axioms?'  THE ANSWER IS BOTH, AND THE
+  'BOTH' IS THE CONTENT RATHER THAN A FENCE-SIT.  It IS a re-description
+  of the domain axioms: 'unique subgroup of order 2' is cyclicity restated.
+  AND THAT IS EXACTLY WHY IT IS A REAL STRUCTURAL DIFFERENCE -- the two
+  programmes DIFFER IN THEIR AXIOMS, and a rule space exists precisely
+  when the substrate carries no algebraic structure to constrain it.  THE
+  DIFFERENCE IS NOT 'WE CHOSE NOT TO SEARCH' BUT 'THE SUBSTRATE ADMITS NO
+  SEARCH', and that is a fact about the substrate, hence about the axioms.
+  A re-description of axioms is the ONLY kind of structural difference
+  two formal systems can have.
+
+--- D. (c) DIMENSION: COMPETING ANSWER, REJECTED METHOD, OR NEITHER? ---
+
+  [CONSISTENT  ] R267 closes the in-model question as NOT-POSABLE   got=True want=True 
+  [CONSISTENT  ] R267 gives the reason: the subject is no-referent, and the absence is PROVED got=True want=True 
+  [CONSISTENT  ] R267 NAMES the missing structure: an archimedean datum at the substrate got=True want=True 
+
+  THE ANSWER IS NEITHER OF THE TWO OFFERED, AND THE THIRD OPTION IS
+  SHARPER THAN BOTH.  A COMPETING ANSWER would be 'the dimension is X';
+  we give no X.  A REJECTION OF THE METHOD would require showing the
+  method fails; we have examined no method and no scanner is commissioned.
+  WHAT R267 GIVES IS A SCOPE STATEMENT ABOUT OUR OWN MODEL: the question
+  is NOT-POSABLE here because 'spatial' presupposes distance and the
+  finite place has neither order nor angle -- an absence PROVED, not
+  unfound -- WITH THE MISSING STRUCTURE NAMED.
+
+  AND NAMING IT IS WHAT MAKES THE COMPARISON SAYABLE WITHOUT
+  EDITORIALISING.  ROW 1 (IN-MODEL, THEOREM): our substrate contains no
+  archimedean datum, so no growth rate, metric or dimension can be read
+  off it.  ROW 2 (OWN KNOWLEDGE, [OK], UNSCANNED): a programme that
+  recovers dimension from GROWTH RATES is, by the coordinator's own
+  characterisation, reading a COUNTING DATUM off a graph.  THE TWO ROWS
+  DO NOT COMPETE -- they say that where one programme SUPPLIES a datum,
+  ours PROVES IT ABSENT.  That is a difference in inputs, not a
+  disagreement about an answer, and it is stated as a fact about OUR
+  axioms with no claim about what the other method establishes.
+
+--- E. (d) THE RENDERING-MAP GATE, TYPED ---
+
+  The gate stands at 50 invocations / 0 maps supplied, DERIVED FRESH each
+  round by experiments/gate_resweep.py and never carried.  THE TYPING:
+    IT IS A LEDGER INVARIANT, NOT AN OPINION.  Fifty times a round has
+    needed a map from in-model quantities to observed ones; fifty times
+    none was supplied.  The gate records that and blocks the substitution
+    of RESEMBLANCE for a MAP.
+    WHAT IT IS NOT: it is not a claim that no such map exists, and not a
+    claim about any external programme.  IT IS A COUNT OF OUR OWN
+    UNPAID DEBTS.  A programme with a different substrate would owe a
+    different debt and this counter says nothing about it.
+  SO THE EPISTEMIC POINT SURVIVES IN ITS DEFLATED FORM, WHICH IS THE ONLY
+  FORM AVAILABLE: THE CORPUS HAS FORMALISED, AND KEPT, A REFUSAL TO LET
+  PATTERN-RESEMBLANCE DISCHARGE A MAPPING OBLIGATION -- ABOUT ITSELF.
+  Any extension of that to another programme's practice would be exactly
+  the unsourced external claim the brief forbids, and is NOT MADE.
+
+--- F. (e) THE EXPORTABLE IDEA -- AND THE THIRD CROSSING ---
+
+  THE PROPOSAL: 'a fold family with exactly one forgetful member is a
+  cleaner ORIGIN FOR IRREDUCIBILITY than some-rule-in-a-large-space'.
+
+  [CONSISTENT  ] R266 banks what the degeneracy is actually the origin OF got=True want=True 
+  *** CATCH 3, THE SAME TWO RELATIONS A THIRD TIME.  The pencil's
+  degeneracy is banked as the origin of ERASURE -- of the arrow of time,
+  the lost which-member bit, the Landauer price (R266c) -- and NOT of
+  IRREDUCIBILITY, which section B established the crystal does not have
+  in the forward direction at all.  You cannot originate what you do not
+  possess.  The brief's own item (b) states this correctly ('our arrow of
+  time is the degeneracy of the only available rule') and item (e) then
+  renames the same structure 'irreducibility'.  ERASURE AND
+  IRREDUCIBILITY ARE THE TWO RELATIONS, CROSSED FOR THE THIRD TIME. ***
+
+  THE PROPOSAL REPAIRED, AND IT SURVIVES REPAIR.  Corrected, it reads: a
+  rule family with exactly one NON-INJECTIVE member is a cleaner origin
+  for IRREVERSIBILITY than a large space in which some rule happens to
+  forget.  IS THAT WELL-POSED FOR REWRITING-RULE FAMILIES?
+
+  THE VERDICT: WELL-POSED AS A QUESTION, BUT IT REQUIRES AN IMPORT THAT
+  IS OURS AND NOT OBVIOUSLY THEIRS -- AND THE IMPORT IS LINEARITY, NOT
+  AUTOMATA-NESS.  'EXACTLY ONE degenerate member' is a meaningful count
+  here because our family is a PENCIL: fold_gamma = foldE + gamma*foldO
+  is LINEAR in gamma, so degeneracy is the vanishing of a determinant --
+  a codimension-one condition on a line, which is why the answer is 'one'
+  rather than 'some'.  Verified: the degenerate locus is the single point
+  gamma = 0 out of p members.
+    SO THE CATEGORY ERROR, IF THERE IS ONE, IS NOT 'ASKING ABOUT RULE
+    FAMILIES' -- IT IS ASSUMING A RULE FAMILY IS A PENCIL.  Absent a
+    linear or algebraic-variety structure on the family, 'exactly one
+    forgetful member' is not a count with a reason; it is a tally over an
+    unstructured set, and a tally has no explanatory force.
+  WHAT IS THEREFORE WELL-POSED, STATED SO IT COULD BE ANSWERED: DOES A
+  GIVEN FAMILY OF REWRITING RULES CARRY AN ALGEBRAIC STRUCTURE IN WHICH
+  NON-INJECTIVITY IS A CLOSED CONDITION OF CODIMENSION ONE?  If yes, the
+  analogy is real and the count means something.  If no, the export fails
+  -- not because the question is meaningless but because ITS ANSWER WOULD
+  BE A TALLY RATHER THAN A THEOREM.
+  WHETHER SUCH A STRUCTURE EXISTS IS [OK] AND UNSCANNED, AND NO SCANNER
+  IS COMMISSIONED, SO THIS ROUND ASSERTS NOTHING ABOUT IT.  THE VERDICT
+  IS ON THE QUESTION'S FORM, WHICH IS THE PART WE OWN.
+
+--- G. GATES ---
+
+  BIT-GAIN 0.0000.  A comparison, three struck clauses and a repaired
+  question supply no constraint, bound or computation on harith.  R253's
+  fence travels verbatim: EVERY CA PHRASING IS A LENS ON FAMILY B.
+  Dictionary lane; nothing here is evidence for or against harith.
+
+==============================================================================
+CHECKS: 22 run, 0 INCONSISTENT
+==============================================================================
