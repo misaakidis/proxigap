@@ -1,0 +1,108 @@
+
+==============================================================================
+1  HOW MANY OF R292's MARKS EVER NEEDED THE ENUMERATION?
+==============================================================================
+  A cell/prime mark is FREE if R281's theorem alone decides it:
+  bound_bits(n,t) < log2 p  =>  P_max < p  =>  ABOVE, no ledger required.
+  Mersenne31 is excluded throughout: v2(p-1) = 1, the census does not exist
+  (R292b), so it is not a mark at all.
+
+  cell x prime marks in R292's table (4 admissible primes x 22 cells) : 88
+    DECIDED BY R281's THEOREM ALONE, NO ENUMERATION : 83  (94.3%)
+    GENUINELY REQUIRED THE ENUMERATED LEDGER        : 5  (5.7%)
+
+  THE MARKS THAT ACTUALLY NEEDED THE LEDGER, all of them:
+          cell       prime  R281 bound    log2 p
+        (32,4)    BabyBear       32.00     30.91
+        (32,8)    BabyBear       40.00     30.91
+       (32,12)    BabyBear       44.68     30.91
+       (32,15)    BabyBear       47.26     30.91
+        (64,2)    BabyBear       48.00     30.91
+
+  LARGEST R281 BOUND OVER ALL 22 ALIVE CELLS: 48.00 bits.
+  R292's headline reads 'Goldilocks, BN254-Fr and Stark252: zero cells
+  below, 25 of 25 above'.  EVERY ONE OF THOSE MARKS IS A COROLLARY OF
+  R281 IN CLOSED FORM.  The exponential enumeration was not what
+  established them.  ONLY BabyBear's marks needed the ledger, and R292
+  measured BabyBear BELOW at exactly one of them -- (64,2).
+
+==============================================================================
+2  THE CROSSING BOUNDARY IN CLOSED FORM, AND ITS RETRO-PREDICTIONS
+==============================================================================
+  The theorem-free region is exactly (phi/2) log2(4t) < log2 p, i.e.
+
+      n  <  4 log2(p) / log2(4t)                      [THEOREM, from R281]
+
+  A HYPERBOLA IN (n, t), not a frontier in n alone.  Inside it the gap is
+  unconditional AND FREE.  The first rung that can possibly cross is the
+  first power of two at or past that boundary.  Checked against every
+  measured first-BELOW in the corpus:
+
+        prime   log2 p   n* = 4b/log2(4t)  first rung >= n*  MEASURED first BELOW
+     BabyBear    30.91               41.2            (64,2)        (64,2)  [R292]
+   Goldilocks    64.00               85.3           (128,2)        (128,2) [R301]
+     BN254-Fr   253.60              338.1           (512,2)           not reached
+     Stark252   251.00              334.7           (512,2)           not reached
+
+  TWO FOR TWO ON THE TWO CELLS ANYONE HAS MEASURED, and the two
+  unmeasured predictions land on the SAME rung, (512,2).
+
+  WHAT IS A THEOREM AND WHAT IS NOT, kept apart (R287):
+    THEOREM  : P_max <= 2^((phi/2)log2(4t)).  So NO crossing can occur
+               strictly inside the hyperbola.  This half is free and
+               unconditional and is what section 1 uses.
+    NOT A BOUND : that P_max actually LANDS at 0.71-0.77 of the bound
+               (four rungs: 0.7322, 0.7531, 0.7143, 0.7688) and so
+               crosses immediately outside it.  FOUR POINTS, A FIT,
+               AND AN EXTRAPOLATION IS NOT A BOUND.  It is why the
+               boundary PREDICTS well; it may not be cited as one.
+
+==============================================================================
+3  CORRECTION 1 QUANTIFIED -- WHICH VERDICTS THE FACTORISATION AXIS BINDS
+==============================================================================
+  At (256,2) 428 of 6,210 values resisted a declared rho cap, so P_max is
+  known only as >= 2^147.6034.  Which marks does that actually cost?
+
+  known lower bound on log2 P_max(256,2) : 147.6034
+  R281 upper bound at the same cell      : 192
+        prime   log2 p  verdict on partial factorisation
+     BabyBear    30.91  BELOW -- CERTIFIED (lower bound suffices)
+   Goldilocks    64.00  BELOW -- CERTIFIED (lower bound suffices)
+     BN254-Fr   253.60  ABOVE -- CERTIFIED by R281's theorem, no factoring needed
+     Stark252   251.00  ABOVE -- CERTIFIED by R281's theorem, no factoring needed
+
+  SO THE FACTORISATION AXIS BINDS EXACTLY THE BAND
+      2^147.60  <  p  <=  2^192
+  and nothing else at this cell.  BN254-Fr (2^253.60) and Stark252
+  (2^251) are ABOVE the R281 BOUND ITSELF at (256,2), so they need no
+  factorisation at all -- they are free.  MY ROW OVERSTATED THE AXIS:
+  it binds no verdict currently in the table.  It would bind at
+  (512,2), where R281's bound is 384 and both large primes fall
+  strictly inside the undecided band.
+
+  AND THE PRACTICAL CONSEQUENCE THE COORDINATOR ASKED FOR: certifying
+  BELOW at (512,2) needs ONE admissible prime factor above 2^253.6 in
+  ONE ledger value -- not the factorisation of all of them.  At
+  (128,2) the witness was N = 2^2 * P_max, found by stripping powers
+  of two and testing the cofactor.  THE ENUMERATION (1.73 h) DOMINATES
+  AND THE FACTORING HALF IS A COFACTOR-PRIMALITY PASS, NOT A SIEVE.
+
+==============================================================================
+4  WHAT THIS DOES TO THE LANE
+==============================================================================
+  The design rule R292 banked is
+
+      "FOR CELLS WHERE THE LEDGER IS COMPUTABLE, THE GAP IS A THEOREM"
+
+  and section 1 shows that is not what carried its own table.  The rule the
+  evidence supports is stronger, closed-form, and needs no ledger:
+
+      FOR EVERY CELL WITH (phi/2) log2(4t) < log2 p, THE GAP IS A THEOREM
+      -- UNCONDITIONALLY, AT NO COMPUTATIONAL COST, AT EVERY n.
+
+  The enumerated ledger is needed ONLY in the band between that hyperbola
+  and where P_max actually lands, which the four measured rungs put at
+  roughly 0.4 bits of n -- ABOUT ONE RUNG.  The computable frontier and the
+  crossing boundary are different curves, and the program has been spending
+  exponential precomputation to reach the second while the first was free.
+

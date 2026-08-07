@@ -17549,6 +17549,39 @@
           "kind": "implies"
         }
       ]
+    },
+    "THE.CROSSING.BOUNDARY.IS.A.FREE.CLOSED.FORM.HYPERBOLA.AND.THE.LEDGER.ONLY.EVER.DECIDED.ONE.RUNG": {
+      "emp_flag": true,
+      "form_kind": "EXACT",
+      "home": "notes/R301_addendum_the_theorem_column.md",
+      "home_anchor": "the program has been spending exponential precomputation to reach the second while the first was",
+      "id": "THE.CROSSING.BOUNDARY.IS.A.FREE.CLOSED.FORM.HYPERBOLA.AND.THE.LEDGER.ONLY.EVER.DECIDED.ONE.RUNG",
+      "note": "R301-ADDENDUM, derived while answering the coordinator's \"what next\" question, NOT during the round -- and it is the round's own lane being priced down, which is why it is banked rather than reported and dropped. Verification experiments/r301_addendum_theorem_column.py (+_out.txt), everything recomputed from definitions. THE FIRST ITEM IS A CORRECTION TO MY OWN R301 ROW AND THE COORDINATOR FOUND IT, NOT ME: I banked the factorisation axis as binding and it binds only ABOVE, which is the direction with no payoff. THE SECOND ITEM IS THE LANE'S OWN PRICE and I did not see it during the round either -- I enumerated (128,2) to establish a crossing whose location a two-line closed form already gave, and the enumeration's real value turned out to be the EXACT WITNESS (zeta^0 + zeta^1 - zeta^31 - zeta^64, norm 2^2 * P_max) rather than the VERDICT. WHAT I WOULD NOT DO NEXT: run (512,2) to learn its answer. R293's screening rule fires -- the banked theorem plus a two-for-two boundary already determine it, so the only honest reason to run it is as a PRE-REGISTERED TEST OF THE BOUNDARY, which is a different and much smaller commission. WHAT THE LANE STILL OWES: whether the 0.71-0.77 landing ratio has a mechanism. If P_max/bound has a derivable floor rather than an empirical one, the fit half becomes a theorem and the boundary becomes exact in both directions; that is the only remaining question in this lane with a theorem in it, and it is a question about the ATTAINMENT structure R282e characterised, not about enumeration.",
+      "null": "a program that buys with exponential precomputation what one of its own two-line theorems gives in closed form, for two hundred rounds, because the theorem column was printed as a FAILURE at the one cell where it was too weak and never read forward at the eighty-three cells where it was strong enough",
+      "object": "the norm ledger",
+      "statement": "R301-ADDENDUM (a)-(b), TWO CORRECTIONS DERIVED AFTER THE ROUND. (a) MY OWN R301 THIRD-AXIS ROW IS OVERSTATED AND THE COORDINATOR'S READ IS CORRECT. P_max enters a verdict through two comparisons requiring OPPOSITE knowledge: BELOW(p) fires when p <= P_max and needs a LOWER bound; ABOVE(p) fires when p > P_max and needs an UPPER bound. A partial factorisation yields a LOWER bound, so BELOW -- THE DIRECTION CARRYING THE APPLIED PAYOFF -- IS CERTIFIABLE FROM PARTIAL FACTORISATION AND ABOVE IS NOT. Quantified at (256,2) where 428 of 6,210 values resisted: the factorisation axis binds EXACTLY THE BAND 2^147.60 < p <= 2^192 AND NOTHING ELSE -- BabyBear and Goldilocks are BELOW-certified by the lower bound, and BN254-Fr (2^253.60) and Stark252 (2^251) lie ABOVE R281's BOUND ITSELF at that cell and are therefore ABOVE-certified for free. THE AXIS BINDS NO VERDICT CURRENTLY IN THE TABLE; it would first bind at (512,2). AND THE PRACTICAL CONSEQUENCE: certifying BELOW at (512,2) needs ONE admissible prime factor above 2^253.6 in ONE ledger value, not the factorisation of all of them -- at (128,2) the witness was N = 2^2 * P_max, recovered by stripping powers of two and testing the cofactor -- so the enumeration (1.73 h) dominates and the factoring half is a COFACTOR-PRIMALITY PASS, NOT A SIEVE. (b) THE LARGER CORRECTION, AGAINST R292 AND AGAINST THE WHOLE P_max-CROSSING LANE: 94.3% OF R292's TABLE NEVER NEEDED THE ENUMERATION. R281's bound is a THEOREM, log2 P_max(n,t,q=1) <= (phi/2)log2(4t), and R292 read that column as a FAILURE (\"at (128,2) the theorem is 32 bits too weak\"). THE INVERSE READING WAS NEVER TAKEN: wherever the bound falls BELOW a field prime, the theorem CERTIFIES ABOVE IN CLOSED FORM WITH NO LEDGER AT ALL. Computed over R292's own 22 alive q=1 cells x 4 admissible primes = 88 marks: 83 (94.3%) ARE DECIDED BY R281 ALONE, 5 (5.7%) GENUINELY REQUIRED THE ENUMERATED LEDGER, and ALL FIVE ARE BabyBear, at (32,4), (32,8), (32,12), (32,15), (64,2). THE LARGEST R281 BOUND OVER ALL 22 ALIVE CELLS IS 48 BITS, BELOW GOLDILOCKS' 64 -- so R292's headline \"Goldilocks, BN254-Fr and Stark252: zero cells below, 25 of 25 above\" IS A COROLLARY OF R281 IN CLOSED FORM AND THE EXPONENTIAL ENUMERATION IS NOT WHAT ESTABLISHED IT. THE CROSSING BOUNDARY IN CLOSED FORM: the theorem-free region is n < 4 log2(p)/log2(4t), A HYPERBOLA IN (n,t) AND NOT A FRONTIER IN n, and the first rung at or past it retro-predicts every measured first-BELOW in the corpus -- BabyBear n* = 41.2 -> (64,2) MEASURED (64,2); Goldilocks n* = 85.3 -> (128,2) MEASURED (128,2); TWO FOR TWO, with BN254-Fr (n* = 338.1) and Stark252 (n* = 334.7) both predicted at (512,2). THE TWO HALVES ARE KEPT APART PER R287: the THEOREM half (no crossing strictly inside the hyperbola) is free and unconditional and is what the 83 marks use; the FIT half (P_max lands at 0.7322, 0.7531, 0.7143, 0.7688 of the bound over four rungs, hence crosses immediately outside) IS FOUR POINTS AND MAY NOT BE CITED AS A BOUND -- it is why the boundary PREDICTS, not why it HOLDS. THE DESIGN RULE IS THEREFORE REPLACED, IN THE STRONGER DIRECTION: not \"for cells where the ledger is computable, the gap is a theorem\" (R292a2) but FOR EVERY CELL WITH (phi/2)log2(4t) < log2 p, THE GAP IS A THEOREM -- UNCONDITIONALLY, AT NO COMPUTATIONAL COST, AT EVERY n. The enumerated ledger is needed ONLY in the band between that hyperbola and where P_max lands, about ONE RUNG. THE COMPUTABLE FRONTIER AND THE CROSSING BOUNDARY ARE DIFFERENT CURVES, and the program has been spending exponential precomputation to reach the second while the first was free. R301 IS ITSELF AN INSTANCE: it enumerated (128,2) to establish a crossing the closed form already located, and the enumeration's durable value was the EXACT WITNESS, not the VERDICT.",
+      "status": "THM",
+      "technique": "read a banked theorem column FORWARD instead of at the one cell where it fails: a bound printed as too weak at the frontier is a free certificate everywhere inside it; then separate the theorem half from the fit half and count how many banked marks each half actually carries",
+      "track": "structure",
+      "volatility": 1,
+      "edges": [
+        {
+          "to": "THE.UNCONDITIONAL.REGIME.ENDS.AT.THE.COMPUTABLE.FRONTIER.AND.THE.FRONTIER.HAS.TWO.AXES.NOT.ONE",
+          "kind": "bounds"
+        },
+        {
+          "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
+          "kind": "needs"
+        },
+        {
+          "to": "R281S.NINETY.SIX.BITS.IS.A.HEIGHT.NOT.A.SEARCH.SPACE.AND.THE.RE.PRICED.CELL.PUTS.GOLDILOCKS.BELOW.P.MAX",
+          "kind": "bounds"
+        },
+        {
+          "to": "BEFORE.COMMISSIONING.A.MEASUREMENT.WRITE.DOWN.WHAT.THE.BANKED.THEOREMS.ALREADY.FORCE.AND.COMMISSION.ONLY.THE.RESIDUE",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
