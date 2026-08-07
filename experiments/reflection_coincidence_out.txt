@@ -1,0 +1,304 @@
+
+==============================================================================
+SECTION 0.  THE SETUP AND THE STANDING RESIDUAL (the 'before' numbers)
+==============================================================================
+   cell (n,t) = (16,4); ratio rho_A = -Shat_A(2)/Shat_A(1);
+   configurations C(16,4) = 1820; primes: the SAME 68
+   swept in cofactor_study.py (every c <= 260 with p = 16c+1 prime,
+   plus c = 4096), same cell, same band row.  Nothing is re-selected.
+
+   translation orbits :   116   (the forced class used before)
+   dihedral orbits    :    72   (translations + reflection)
+   SELF-REFLECTIVE configurations (-A already in A's translation
+   orbit): 412 of 1820.  For these, reflection adds NOTHING --
+   the pair is already inside the old forced class.  The hypothesis
+   therefore rests on the other 1408 configurations, whose
+   dihedral orbit is strictly bigger than their translation orbit.
+
+   orbits that MERGE under reflection: 44 of 116
+   (so 116 translation orbits fuse into 72 dihedral ones)
+
+==============================================================================
+SECTION 1.  THE DERIVATION, VERIFIED SYMBOLICALLY BEFORE IT IS USED
+==============================================================================
+
+------------------------------------------------------------------------------
+1a.  rho_{A+a} = zeta^a rho_A  and  rho_{uA} = -Shat_A(2u)/Shat_A(u)
+------------------------------------------------------------------------------
+   Both checked exhaustively over ALL configurations, ALL shifts and
+   ALL units, at three primes.  (*) is the identity that makes the
+   unit action move the ratio FUNCTIONAL rather than the ratio VALUE.
+
+         p  translation checks   bad  unit-action checks (*)   bad
+        97              26,880     0                  13,328     0
+       193              27,136     0                  13,568     0
+       257              27,136     0                  13,568     0
+   => BOTH IDENTITIES HOLD EXACTLY: True
+
+------------------------------------------------------------------------------
+1b.  IS rho_{-A} A FUNCTION OF rho_A?  -- the decisive derivation check
+------------------------------------------------------------------------------
+   Over C, Shat_A(-m) = conj(Shat_A(m)) gives rho_{-A} = conj(rho_A):
+   a genuine relation.  Over F_p the substitution zeta -> zeta^{-1} is a
+   GALOIS automorphism of Q(zeta_n) but NOT an automorphism of F_p
+   (which has trivial automorphism group), and p = 1 mod n SPLITS
+   COMPLETELY so conjugation PERMUTES the primes above p.  Prediction:
+   rho_{-A} is not a function of rho_A.  Falsifiable, so it is tested:
+   are there two configurations with EQUAL rho but UNEQUAL rho of their
+   reflections?  One such pair refutes any functional relation.
+
+         p  configs used  distinct rho  rho-equal pairs  of which refl-UNequal  is a function?
+        97          1664            96             1456                     96           False
+       193          1696           192             1488                    192           False
+       257          1696           256             1488                    256           False
+       641          1696           608             1488                    400           False
+      1153          1696           864             1488                    432           False
+   => a nonzero 'refl-UNequal' column REFUTES rho_{-A} = F(rho_A) for
+      any function F, and in particular refutes the conjugation
+      relation surviving reduction mod p.
+
+==============================================================================
+SECTION 2.  THE SAME-CLASS RATE FOR EVERY UNIT, AGAINST CHANCE
+==============================================================================
+   For each unit u, the fraction of configurations A whose rho_{uA}
+   lies in the SAME mu_n-class as rho_A.  Translations (not shown) sit
+   at 1.000 by the theorem of 1a.  A forced class shows up as a rate
+   of 1.000; no relation shows up at the chance level 1/c.
+   u = n-1 = 15 IS REFLECTION -- the hypothesis's own candidate.
+
+         p     c  chance 1/c      u=1      u=3      u=5      u=7      u=9     u=11     u=13     u=15
+        97     6     0.16667   1.0000   0.1731   0.1635   0.2885   0.2115   0.1731   0.1635   0.3269
+       257    16     0.06250   1.0000   0.0943   0.1226   0.2075   0.1887   0.0943   0.1226   0.3208
+       641    40     0.02500   1.0000   0.0566   0.0660   0.1698   0.1887   0.0566   0.0660   0.3208
+      1153    72     0.01389   1.0000   0.0755   0.0755   0.1698   0.1698   0.0755   0.0755   0.3208
+      2113   132     0.00758   1.0000   0.0566   0.0566   0.1698   0.1698   0.0566   0.0566   0.3208
+      4129   258     0.00388   1.0000   0.0566   0.0660   0.1698   0.1698   0.0566   0.0660   0.3208
+
+   READ THE u = 15 COLUMN AGAINST THE CHANCE COLUMN.  If reflection
+   forced coincidences it would read 1.0000 at every prime.
+
+------------------------------------------------------------------------------
+2b.  DECOMPOSING THE REFLECTION RATE -- what the 1b refutation left over
+------------------------------------------------------------------------------
+   Section 1b refuted rho_{-A} = F(rho_A), so reflection is NOT a
+   forced class in the sense translation is.  But the u = 15 rate above
+   is nowhere near the chance level either, and it barely moves with c.
+   So something partial is going on and it must be decomposed rather
+   than averaged over.  There are exactly two ways a reflection pair
+   can share a class:
+     (i)  A is SELF-REFLECTIVE (-A = A + s): then rho_{-A} = zeta^s
+          rho_A by the theorem of 1a, so the class is shared BY
+          TRANSLATION and the pair is ALREADY inside the old forced
+          class.  This contributes nothing new.
+     (ii) A is not self-reflective, yet its translation orbit and the
+          orbit of -A land in the SAME class anyway.  THIS is the only
+          way reflection can add forced coincidences, and it is what
+          the hypothesis needs.  Measured below, per prime.
+
+   self-reflective translation orbits            : 28
+   reflection-PAIRED translation orbits (2 each) : 88  (44 pairs)
+
+         p      c  self-refl share  paired orbits agreeing   chance  u=15 rate
+        97      6           0.2264                 8 of 44    7.333     0.3670
+       257     16           0.2264                 8 of 44    2.750     0.3670
+       641     40           0.2264                 8 of 44    1.100     0.3670
+      1153     72           0.2264                 8 of 44    0.611     0.3670
+      2113    132           0.2264                 8 of 44    0.333     0.3670
+      4129    258           0.2264                 8 of 44    0.171     0.3670
+     65537   4096           0.2264                 8 of 44    0.011     0.3670
+
+   IS THE AGREEING SET THE SAME AT EVERY PRIME? True
+   The SAME 8 orbit pairs agree at every prime tested, at
+   cofactors spanning 6 to 4096.  A p-INDEPENDENT coincidence family
+   is a structural fact about the configurations, not an accident of
+   any field: these orbits satisfy rho_{-A}/rho_A in mu_n IDENTICALLY.
+   agreeing (orbit, reflected-orbit) pairs: [(26, 65), (27, 61), (30, 40), (35, 64), (36, 60), (75, 79), (90, 101), (111, 114)]
+   => reflection contributes a REAL but PARTIAL forced class: the
+      self-reflective orbits (already counted before) plus a small,
+      p-independent set of genuinely new agreeing orbit pairs.
+
+------------------------------------------------------------------------------
+2c.  THE AGREEING SET VERIFIED ACROSS ALL 68 PRIMES, THEN FROZEN
+------------------------------------------------------------------------------
+   The 8 pairs were IDENTIFIED from data, so before they are used as a
+   forced class they are validated the only way that makes that
+   legitimate: by showing the set is the SAME at every prime in the
+   sweep.  A p-independent set is a structural property of the
+   configurations; a p-varying one would be curve-fitting.
+   identical agreeing set at all 67 primes with c > 1: True   (size 8)
+   => FROZEN.  The reflection forced class is: translation orbits, with
+      exactly these 8 pairs merged.  NOT the full dihedral orbit, which
+      would merge all 44 pairs and so assert 36 coincidences that do
+      not happen -- an OVER-merged model, kept below as a control.
+   resulting classes: 108 (translation 116, dihedral 72)
+
+==============================================================================
+SECTION 3.  THE RESIDUAL, BEFORE AND AFTER AUGMENTING THE FORCED MODEL
+==============================================================================
+   Identical statistic to cofactor_study.py, computed twice: once with
+   the forced class = TRANSLATION orbits (the 'before', reproducing
+   that round), once with forced class = DIHEDRAL orbits (translations
+   AND reflection -- the 'after').  Same units both times:
+     IC_cross = c * CROSS / (TOT - FORCED)  -- 1.0 means the classes
+       are hit uniformly once forced coincidences are removed;
+     sd       = sqrt( 2(1+2L) / (c L^2) ),  L = S/c, the uniform-null
+       noise floor;   z = |IC_cross - 1| / sd.
+   THREE models: T = translation only (the 'before'), E = translation
+   with the 8 verified reflection pairs merged (the correct 'after'),
+   D = full dihedral (the OVER-merged control, all 44 pairs).
+
+         p      c  forced T  forced E  forced D  IC_cross T     z T  IC_cross E     z E     z D
+        97      6    12,600    14,648    23,608     0.96813     0.7     0.96075     0.8     0.7
+       113      7    12,720    14,768    23,984     0.95472     0.9     0.94601     1.1     1.0
+       193     12    12,720    14,768    23,984     0.97251     0.6     0.95663     0.9     0.8
+       241     15    12,720    14,768    23,984     1.01617     0.3     0.99604     0.1     0.1
+       257     16    12,720    14,768    23,984     0.98616     0.3     0.96455     0.7     0.6
+       337     21    12,720    14,768    23,984     1.08679     1.8     1.05812     1.2     1.3
+       353     22    12,720    14,768    23,984     0.94483     1.1     0.91452     1.8     1.6
+       401     25    12,720    14,768    23,984     1.12309     2.5     1.08872     1.8     2.0
+       433     27    12,720    14,768    23,984     0.91698     1.7     0.87943     2.5     2.4
+       449     28    12,720    14,768    23,984     0.84528     3.2     0.80619     4.0     3.9
+       577     36    12,720    14,768    23,984     0.92507     1.5     0.87457     2.6     2.5
+       593     37    12,720    14,768    23,984     0.95076     1.0     0.89887     2.1     2.0
+       641     40    12,720    14,768    23,984     1.15723     3.2     1.10131     2.1     2.2
+       673     42    12,720    14,768    23,984     0.98113     0.4     0.92208     1.6     1.5
+       769     48    12,720    14,768    23,984     1.06092     1.2     0.99334     0.1     0.0
+       881     55    12,720    14,768    23,984     1.05750     1.2     0.97985     0.4     0.3
+       929     58    12,720    14,768    23,984     0.88589     2.3     0.80367     4.0     3.9
+       977     61    12,720    14,768    23,984     0.98652     0.3     0.90013     2.0     1.9
+      1009     63    12,720    14,768    23,984     1.07547     1.5     0.98632     0.3     0.1
+      1153     72    12,720    14,768    23,984     1.15148     3.1     1.04949     1.0     1.1
+      1201     75    12,720    14,768    23,984     1.17251     3.5     1.06622     1.3     1.5
+      1217     76    12,720    14,768    23,984     1.22911     4.7     1.12147     2.5     2.6
+      1249     78    12,720    14,768    23,984     1.03720     0.8     0.92640     1.5     1.4
+      1297     81    12,720    14,768    23,984     1.07709     1.6     0.96203     0.8     0.6
+      1361     85    12,720    14,768    23,984     1.00809     0.2     0.88717     2.3     2.2
+      1409     88    12,720    14,768    23,984     1.18598     3.8     1.06100     1.2     1.4
+      1489     93    12,720    14,768    23,984     0.93585     1.3     0.80331     4.0     3.9
+      1553     97    12,720    14,768    23,984     1.25499     5.2     1.11715     2.4     2.5
+      1601    100    12,720    14,768    23,984     1.15004     3.0     1.00774     0.2     0.3
+      1697    106    12,720    14,768    23,984     1.20000     4.1     1.04913     1.0     1.1
+      1777    111    12,720    14,768    23,984     0.99730     0.1     0.83894     3.3     3.2
+      1873    117    12,720    14,768    23,984     1.28248     5.7     1.11589     2.3     2.5
+      1889    118    12,720    14,768    23,984     1.29344     5.9     1.12543     2.5     2.7
+      2017    126    12,720    14,768    23,984     1.42642     8.6     1.24708     5.0     5.2
+      2081    130    12,720    14,768    23,984     1.44834     9.1     1.26327     5.3     5.5
+      2113    132    12,720    14,768    23,984     1.01995     0.4     0.83138     3.4     3.3
+      2129    133    12,720    14,768    23,984     1.64906    13.1     1.45996     9.3     9.5
+      2161    135    12,720    14,768    23,984     1.28571     5.8     1.09322     1.9     2.0
+      2273    142    12,720    14,768    23,984     1.04618     0.9     0.84326     3.2     3.1
+      2417    151    12,720    14,768    23,984     1.32956     6.6     1.11409     2.3     2.4
+      2593    162    12,720    14,768    23,984     1.30997     6.2     1.07864     1.6     1.7
+      2609    163    12,720    14,768    23,984     1.49380     9.9     1.26129     5.3     5.4
+      2657    166    12,720    14,768    23,984     1.73010    14.7     1.49361     9.9    10.1
+      2689    168    12,720    14,768    23,984     0.99623     0.1     0.75580     4.9     4.8
+      2753    172    12,720    14,768    23,984     1.51447    10.3     1.26903     5.4     5.6
+      2801    175    12,720    14,768    23,984     1.32075     6.4     1.07072     1.4     1.6
+      2833    177    12,720    14,768    23,984     1.30404     6.1     1.05111     1.0     1.2
+      2897    181    12,720    14,768    23,984     1.33351     6.7     1.07486     1.5     1.6
+      3041    190    12,720    14,768    23,984     1.29739     6.0     1.02573     0.5     0.6
+      3089    193    12,720    14,768    23,984     1.35256     7.1     1.07666     1.5     1.7
+      3121    195    12,720    14,768    23,984     1.29650     5.9     1.01764     0.4     0.5
+      3137    196    12,720    14,768    23,984     1.40881     8.2     1.12867     2.6     2.7
+      3169    198    12,720    14,768    23,984     1.52992    10.6     1.24708     4.9     5.1
+      3217    201    12,720    14,768    23,984     1.58922    11.8     1.30214     6.0     6.2
+      3313    207    12,720    14,768    23,984     1.52507    10.5     1.22926     4.6     4.7
+      3329    208    12,720    14,768    23,984     1.53243    10.6     1.23520     4.7     4.9
+      3361    210    12,720    14,768    23,984     1.54717    10.9     1.24708     4.9     5.1
+      3457    216    12,720    14,768    23,984     1.31968     6.4     1.01062     0.2     0.3
+      3617    226    12,720    14,768    23,984     1.74627    14.9     1.42343     8.4     8.6
+      3697    231    12,720    14,768    23,984     1.36981     7.4     1.03923     0.8     0.9
+      3761    235    12,720    14,768    23,984     1.26685     5.3     0.93036     1.4     1.3
+      3793    237    12,720    14,768    23,984     1.19245     3.8     0.85298     2.9     2.8
+      3889    243    12,720    14,768    23,984     1.57197    11.4     1.22440     4.5     4.6
+      4001    250    12,720    14,768    23,984     1.39263     7.8     1.03473     0.7     0.8
+      4049    253    12,720    14,768    23,984     1.81851    16.3     1.45690     9.1     9.3
+      4129    258    12,720    14,768    23,984     1.62264    12.4     1.25355     5.0     5.2
+     65537   4096    12,720    14,768    23,984    18.40072   241.2    12.53050   159.8   160.9
+
+          group  #primes   |IC-1| T     z T   |IC-1| E     z E   |IC-1| D     z D
+       c <= 100       29    0.08930     1.8    0.07963     1.6    0.07786     1.6
+        c > 100       38    0.83618    13.9    0.47888     7.7    0.48646     7.9
+            all       67    0.51291     8.7    0.30607     5.1    0.30960     5.1
+
+   mean forced pairs added by the verified reflection class (c > 100): 2,048
+   mean z above c = 100:  T 13.9  ->  E 7.7   (over-merged D: 7.9)
+   mean |IC_cross - 1| above c = 100:  T 0.83618  ->  E 0.47888
+   fraction of the deviation removed: 42.7%
+
+==============================================================================
+SECTION 4.  VERDICT, STRICTLY PER THE PRE-REGISTERED READINGS
+==============================================================================
+   Pre-registered criterion: reading (I) requires mean z < 3 above
+   c = 100 after augmenting.  Measured mean z after = 7.7, so the criterion selects reading (II).
+
+   VERDICT: RESIDUAL SURVIVES -- BUT REFLECTION IS A REAL PARTIAL CONTRIBUTOR.
+
+   AND THE PROSE OF READING (II) IS REFUTED BY THE SAME DATA, SO IT IS NOT
+   REPORTED AS WRITTEN.  I pre-registered (II) as 'reflection conjugates
+   without contributing coincidences, the obvious candidate is ELIMINATED'.
+   The criterion fires, but that description is FALSE: reflection
+   contributes substantially.  The outcome is a third one neither reading
+   anticipated, and it is stated as such rather than rounded into the
+   nearest pre-registered box.
+   
+   WHAT IS TRUE, IN THE ORDER THE EVIDENCE ESTABLISHES IT.
+   
+   1. THE CONJUGATION RELATION IS REAL OVER C AND DIES IN THE REDUCTION.
+      Shat_A(-m) = conj(Shat_A(m)) gives rho_{-A} = conj(rho_A) over C.
+      Mod p it does not survive: zeta -> zeta^{-1} is a Galois automorphism
+      of Q(zeta_n), not an automorphism of F_p; p = 1 mod n splits
+      COMPLETELY, so conjugation permutes the primes above p and reduction
+      modulo one of them does not commute with it.  F_p has trivial
+      automorphism group.  MEASURED, NOT ARGUED: section 1b exhibits, at
+      every prime tested, configurations with EQUAL rho whose reflections
+      have UNEQUAL rho -- so rho_{-A} is not a function of rho_A at all.
+      The hypothesis's stated mechanism is therefore genuinely dead.
+   
+   2. YET REFLECTION STILL COINCIDES, ON AN IDENTIFIABLE SUBFAMILY, AND
+      THIS IS THE ROUND'S FIND.  Of the 44 reflection-paired translation
+      orbits, EXACTLY 8 satisfy rho_{-A}/rho_A in mu_n -- and it is THE SAME
+      8 at every prime in the sweep, at cofactors spanning 6 to 4096.  A
+      p-independent agreeing set is a structural fact about those
+      configurations, not an accident of any one field.  So the relation
+      fails GENERICALLY (point 1) while holding IDENTICALLY on a
+      distinguished subfamily -- which is why the same-class rate sits at
+      0.32 to 0.37 (sections 2 and 2b differ only in denominator: 2 requires
+      both A and -A to be counted, 2b divides by all C(16,4)), far above
+      chance (1/c) and far below the 1.0 a forced class would give, and
+      barely moving with c.
+   
+   3. ADDING EXACTLY THOSE 8 REMOVES 42.7% OF THE DEVIATION AND NOT MORE.
+      Above c = 100 the mean |IC_cross - 1| falls from 0.836 to 0.479 and
+      mean z from 13.9 to 7.7.  Real progress, well short of explanation.
+      THE OVER-MERGED CONTROL IS WHAT MAKES THIS TRUSTWORTHY: merging all
+      44 dihedral pairs instead of the verified 8 adds 5.5x as many forced
+      pairs and does NO BETTER (z 7.9 vs 7.7).  The 8 are carrying the
+      whole effect; the other 36 are not coincidences and asserting them
+      buys nothing.  A model that improved with more merging would have
+      been fitting rather than explaining.
+   
+   SO THE RESIDUAL STAYS OPEN, SMALLER AND BETTER CHARACTERISED.  It is no
+   longer 'unexplained excess above c ~ 100' but 'excess remaining after
+   translation AND the verified reflection subfamily are removed', still
+   growing with c and still at ~8 sigma.  The suspect list is shorter and
+   the shape of the answer is now visible: the residual is made of
+   p-INDEPENDENT agreeing orbit pairs, of which reflection supplies 8;
+   the natural next question is whether the remaining excess is likewise a
+   finite list of structurally agreeing pairs under some other relation --
+   section 2 prints the other units' rates, which are also c-independent
+   and also strictly between chance and 1, i.e. the SAME phenomenon on
+   other unit classes, none of which is a forced class either.
+
+   R294'S VERDICT IS UNTOUCHED, AS INSTRUCTED AND AS THE EVIDENCE
+   REQUIRES.  That round found the residual separates on NO
+   factorization coordinate -- v_2(c), 3|c, c prime, omega, Omega,
+   squarefree, every band overlapping -- so SIZE-ONLY never rested on
+   the residual being explained.  Explaining or failing to explain it
+   here changes nothing there, and nothing there is re-argued.
+
+   A MEASUREMENT, NOT A ROUTE.  No claim rows; corpus/ and notes/
+   untouched; BIT-GAIN 0.0000.
+
+   DETERMINISTIC: no RNG, no wall-clock on stdout -- two runs are
+   byte-identical.  (Timings go to stderr.)
