@@ -1,0 +1,373 @@
+I3 -- THE BRIEF AUTOPSY.  Measuring the standing prior that has never
+been derived.
+
+THE PROBLEM.  For dozens of rounds this program has operated on an
+asserted prior: "the orchestrator's briefs run ~one-half citation error
+rate."  It is quoted in handoffs, briefs and round reports as a standing
+number.  IT HAS NEVER BEEN DERIVED.  It is carried across round
+boundaries without re-derivation -- exactly what the corpus's own
+re-derivation rule forbids -- and the two-relations round established
+that the ledger cannot see the artefact where the error lives, because
+briefs never become rows.  So the discipline that budgets attention in
+every round rests on folklore.  This file measures it.
+
+  METHOD LANE, NOT PRIZE LANE.  Nothing here feeds BIT-GAIN; no corpus
+  writes; a reasoner adjudicates.  This instrument audits the
+  ORCHESTRATOR, and it is run without deference: an over-strict prior
+  wastes attention and an under-strict one lets errors through, so the
+  number is reported in whichever direction it falls.
+
+================================================================================
+PRE-REGISTRATION -- frozen before any count was taken
+================================================================================
+
+DEFINITIONS, fixed now and applied mechanically.
+
+  A CITATION is a reference in a brief to a banked row (R-number,
+  optionally with a letter suffix: R126, R228g).
+  A citation is LOAD-BEARING iff the brief attaches a CLAIM to it -- the
+  row appears in a sentence that asserts what the row says or depends on
+  it (verbs of assertion/dependency: banks, proves, shows, says, gives,
+  establishes, measured, refutes, kills, requires, implies, means, per,
+  by, because, since).  A citation is CONTEXTUAL otherwise (provenance,
+  "see also", "cf.", lists of related rounds).  Both counts are reported;
+  the load-bearing count is the registered denominator.
+  An ERROR is a load-bearing citation the adjudicating round found wrong.
+  KINDS, fixed now: WRONG-ROW (cites a row that does not say this at
+  all); MISQUOTED (right row, words changed materially); WRONG-SCOPE
+  (right quote, applied outside its stated scope); INVERTED (the row is
+  cited FOR what it in fact REFUSES or KILLS); SUPERSEDED (the row was
+  superseded and the brief used the dead version); NON-EXISTENT (no such
+  claim); NOT-A-CITATION-ERROR (the round's catch is against the brief's
+  OWN derivation or arithmetic, not against its use of a banked row --
+  counted separately, because the prior is stated about CITATIONS).
+
+THE THREE REGISTERED READINGS.
+
+  (i)  CALIBRATED -- the measured load-bearing citation error rate lies
+       in [0.35, 0.65] on adequate coverage.  The prior stands.
+  (ii) MISCALIBRATED -- the rate lies materially outside that band on
+       adequate coverage.  Report the measured value AND the direction,
+       and note that a miscalibrated prior distorts every round that
+       budgets attention by it: too high wastes the consult's attention
+       on citations that are fine, too low lets errors through.
+  (iii) UNSUPPORTED -- the reporting is too inconsistent to yield a rate.
+       Then say so, state exactly what is and is not recoverable, and
+       specify what a round would have to record for this to be
+       measurable going forward.
+  A RATE IS ONLY REPORTED WITH ITS EXACT 95% CLOPPER-PEARSON INTERVAL,
+  and reading (i)/(ii) is decided on the INTERVAL, not the point
+  estimate: (ii) fires only if the interval EXCLUDES 0.500, and (i) only
+  if the interval lies inside the band.  If the interval contains 0.500
+  but the point estimate does not, the prior is UNDERDETERMINED -- not
+  refuted and not confirmed -- and that is reported as such.
+  ONLY ORCHESTRATOR BRIEFS COUNT.  A round adjudicating a scanner's or a
+  builder's brief is auditing someone else; it enters coverage and is
+  excluded from the orchestrator citation rate, with the exclusion named.
+
+  ADEQUATE COVERAGE is fixed now at >= 50% of the audited rounds having a
+  recoverable brief artefact.  Below that, (iii) fires on coverage even
+  if a rate can be computed on the recoverable subset -- and the rate is
+  then reported as an ESTIMATE ON A MINORITY, never as the rate.
+  (i)/(ii)/(iii) are not exclusive: a rate on a minority can be reported
+  alongside a coverage failure, and if so BOTH are stated.
+
+WHAT COUNTS AS THE POPULATION.  Rounds R271-R291 (the well-documented
+stretch).  For each: is there a committed brief artefact (notes/*.md)
+that the round names as its subject?  Rounds whose subject is a BUILDER
+artefact (experiments/*.py) are adjudicating a builder, not an
+orchestrator brief, and are marked as such -- they are OUT of the
+citation-rate population and IN the coverage accounting.
+
+EXACTNESS.  Every mechanical number (round list, streak values, brief
+filenames, citation counts) is extracted from the repository by this
+script and is reproducible.  Every classification of an error's KIND is
+HAND-ADJUDICATED and appears in the ADJUDICATED table below WITH THE
+REASONING AND THE QUOTE THAT SUPPORTS IT, so a reader can overturn any
+row without rerunning anything.  Where a round does not state a count,
+the entry is AMBIGUOUS and is excluded from the numerator and the
+denominator alike -- never guessed.
+
+Deterministic; no wall-clock, no randomness, no network.
+
+==============================================================================
+1. THE POPULATION -- every round R271-R291, and what it actually adjudicated
+==============================================================================
+  A round adjudicating a notes/*.md brainstorm is auditing an ORCHESTRATOR BRIEF.
+  A round adjudicating experiments/*.py is auditing a BUILDER -- a different object,
+  and OUT of the citation-rate population (it is still IN the coverage accounting).
+
+   round                            subject         type                 streak
+  R271       notes/dirac_slater_wick_ncg_gc        BRIEF    streak reaches five
+  R272            experiments/ncg_wick_comb      BUILDER                       
+  R273   notes/phenomena_first_missing_part        BRIEF                       
+  R274   experiments/r274_dimension_overdet      BUILDER                       
+  R275   experiments/witness_search_32_4_q4      BUILDER                       
+  R276   experiments/r276_holography_compos      BUILDER                       
+  R277   experiments/gamma_invariance_sweep      BUILDER                       
+  R278    experiments/r278_degeneracy_frame      BUILDER         streak: eleven
+  R279   experiments/r279_unit_part_adjudic      BUILDER                       
+  R280                 notes/zeta_ramanujan        BRIEF         streak: twelve
+  R281          experiments/cliff_gap_atlas      BUILDER       streak: thirteen
+  R282       notes/equidistribution_attempt        BRIEF                       
+  R283   experiments/r283_large_sieve_typin      BUILDER        streak: fifteen
+  R284   experiments/r284_conditioned_first      BUILDER                       
+  R285        experiments/witness_portraits      BUILDER      streak: seventeen
+  R286        experiments/leh_toy_frobenius      BUILDER                       
+  R287       experiments/distinct_value_law      BUILDER                       
+  R288   experiments/r288_suppression_ledge      BUILDER                       
+  R289   experiments/r289_propagate_correct      BUILDER                       
+  R290             notes/scan_prime_classes        BRIEF           streak point
+  R291   experiments/r291_gamma_dial_fri_se      BUILDER                       
+
+  21 rounds: 5 adjudicate a committed BRIEF artefact, 16 adjudicate a BUILDER,
+  0 name neither.
+  COVERAGE for a citation-level rate = 5/21 = 23.8%  (registered minimum 50%)
+
+  THE COVERAGE FACT IS ITSELF A FINDING: most rounds in this stretch were briefed
+  INLINE -- in the orchestrator's spawn message, which is not in the repository.
+  For those rounds the denominator does not exist anywhere, at any effort.  That is
+  the artefact problem the two-relations round named, quantified.
+
+==============================================================================
+2. WHAT THE 'STREAK' COUNTER ACTUALLY COUNTS -- and it is not what the prior claims
+==============================================================================
+   round   streak   what the round reports
+  R271          5
+  R278         11
+  R280         12
+  R281         13
+  R283         15
+  R285         17
+
+  R271 reports THREE corrected citations and the streak 'reaches five ROUNDS'.
+  Three errors, ONE increment.  The word is 'rounds' and the arithmetic agrees:
+    R271 = 5  ->  R278 = 11: +6 over 7 round(s)
+    R278 = 11  ->  R280 = 12: +1 over 2 round(s)
+    R280 = 12  ->  R281 = 13: +1 over 1 round(s)
+    R281 = 13  ->  R283 = 15: +2 over 2 round(s)
+    R283 = 15  ->  R285 = 17: +2 over 2 round(s)
+
+  EVERY INCREMENT IS <= THE NUMBER OF ROUNDS ELAPSED.  THE STREAK IS A ROUND-LEVEL
+  INDICATOR -- consecutive rounds containing AT LEAST ONE load-bearing brief error --
+  AND IT IS NOT A CITATION COUNT.  So the only quantitative record the corpus keeps
+  of brief quality measures P(round has >= 1 error), which by R285 stands at 17
+  consecutive rounds, i.e. 100%.  IT CANNOT YIELD A CITATION-LEVEL RATE AT ALL:
+  a rate needs a denominator, and the streak never records one.
+
+  AND THE COUNTER IS KNOWN-CONTAMINATED.  R290 item d found a streak point charged
+  that was NOT OWED (the brief's 1 - e^{-1/2} was arithmetically correct; the flag
+  was a sourcing caveat).  At least one increment in the sequence above is false,
+  and R290's own instruction is that a false correction is recorded with the same
+  weight as a true one.
+
+==============================================================================
+3. THE DENOMINATORS -- load-bearing citations in the recoverable briefs
+==============================================================================
+  Mechanical rule (frozen in the header): a cited row is LOAD-BEARING iff it occurs
+  in a sentence carrying a dependency verb and not in a context/provenance clause.
+
+                               brief  lines  cited rows  load-bearing  contextual
+      notes/dirac_slater_wick_ncg_gc    162          19             6          13
+  notes/phenomena_first_missing_parts    130          18             5          13
+                notes/zeta_ramanujan    121          18             6          12
+      notes/equidistribution_attempt    114          12             3           9
+            notes/scan_prime_classes    594           0             0           0
+
+  The load-bearing count is the registered denominator.  It is a MECHANICAL proxy
+  for a judgment, and it is deliberately GENEROUS to the prior: a larger
+  denominator lowers the measured rate, so if the rate still comes out below the
+  band, the strict-denominator reading would put it lower still.  Both counts are
+  printed so a reader can recompute against either.
+
+==============================================================================
+4. THE NUMERATORS -- hand-adjudicated, with the quote and the reasoning per entry
+==============================================================================
+
+  R271 / dirac_slater_wick_ncg_gc   [INVERTED]
+    quote : "the fermionic reading violates R198's banked absence"
+    why   : The brief argued FROM R198; R198 banks an ABSENCE that the reading v
+            iolates. Cited for what the row denies -> INVERTED.
+
+  R271 / dirac_slater_wick_ncg_gc   [SUPERSEDED]
+    quote : "R100's Maslov identification was KILLED and survives only as matched-..."
+    why   : The brief used a row whose identification had been killed; only a we
+            aker residue survives -> SUPERSEDED.
+
+  R271 / dirac_slater_wick_ncg_gc   [UNDETERMINED-KIND]
+    quote : "Three brief citations are corrected"
+    why   : The round states THREE corrections; two are individually quotable ab
+            ove, the third is not separately quoted in the header. Counted in th
+            e numerator (the round asserts it) but its KIND is not determinable 
+            from the record -> reported as UNDETERMINED-KIND rather than assigne
+            d.
+
+  R280 / zeta_ramanujan   [INVERTED]
+    quote : "R89 KILLED the 1/2-avatar as 'COUNTING NUMEROLOGY'"
+    why   : The brief cited R89 toward a critical-line reading; R89 kills that r
+            eading in those words -> INVERTED.
+
+  R280 / zeta_ramanujan   [INVERTED]
+    quote : "R137 banks zeta_tree = 1 identically (graph-RH 'VACUOUSLY TRUE ... COMPUTES NOTHING')"
+    why   : The brief cited R137 as a bridge; R137 banks the object as vacuous, 
+            so there is nothing to land on -> INVERTED.
+
+  R282 / equidistribution_attempt   [NOT-A-CITATION-ERROR]
+    quote : "the congruence clause 'f = 2^k requires p = 1 mod 2^{v-k}' is FALSE AS STATED -- ord_16(31) = 2 with 31 = 7 mod 8"
+    why   : This is the brief's OWN lemma, wrong by counterexample. It is not a 
+            misuse of a banked row. The prior is stated about CITATIONS, so this
+             is counted separately and NOT in the citation numerator.
+
+  R282 / equidistribution_attempt   [NOT-A-CITATION-ERROR]
+    quote : "the brief's 'fully generic primes are excluded by size alone (3^{2^18})' is REFUTED"
+    why   : Again the brief's own estimate, refuted by computation (415,488 bits
+             against a ~5.5M budget). Own-derivation error, not a citation error
+            .
+
+  R290 / scan_prime_classes   [FALSE-POSITIVE]
+    quote : "the brief read it as a substantive correction and charged itself a streak point it did not owe"
+    why   : R290 item d: the brief's 1 - e^{-1/2} figure was ARITHMETICALLY CORR
+            ECT; the flag was a sourcing caveat. A streak increment was charged 
+            that was NOT owed. This contaminates the very counter the standing p
+            rior leans on, and is recorded here with the same weight as a true c
+            atch -- R290's own instruction.
+
+  R290: EXCLUDED (scanner) --
+    notes/scan_prime_classes.md is a SONNET SCANNER's brief (a literature 
+    scan), not an orchestrator brief. It cites no banked R-rows at all (0 
+    of 594 lines), so it contributes no denominator. EXCLUDED from the orc
+    hestrator citation rate; retained in coverage.
+
+  R273: AMBIGUOUS --
+    R273 names notes/phenomena_first_missing_parts.md as its subject but s
+    tates NO count of brief citation errors and carries no [CORR] item. It
+    s catches are typings of the brief's CLASSES, not of its citations. AM
+    BIGUOUS -- excluded from numerator and denominator alike.
+
+==============================================================================
+5. THE RATE, ITS DENOMINATOR, AND THE DISTRIBUTION OVER KINDS
+==============================================================================
+                    kind    n   counted in the citation numerator?
+          FALSE-POSITIVE    1   NO
+                INVERTED    3   yes
+    NOT-A-CITATION-ERROR    2   NO
+              SUPERSEDED    1   yes
+       UNDETERMINED-KIND    1   yes
+
+  Rounds contributing: R271, R280, R282
+  numerator (citation errors)              = 5
+  denominator (load-bearing citations)     = 15
+  denominator (all cited rows)             = 49
+
+  MEASURED RATE, load-bearing denominator  = 5/15 = 0.333
+  MEASURED RATE, all-citations denominator = 5/49 = 0.102
+    exact 95% CI (load-bearing)            = [0.118, 0.616]
+    exact 95% CI (all citations)           = [0.034, 0.222]
+  THE STANDING PRIOR                       = ~0.500
+  Does the load-bearing CI contain 0.500?  YES
+
+  Per-round, with denominators (never pooled silently):
+   round  errors  load-bearing     rate   note
+  R271         3             6    0.500
+  R273        --             5       --   AMBIGUOUS, excluded
+  R280         2             6    0.333
+  R282         0             3    0.000
+  R290        --             0       --   SCANNER brief, excluded
+
+  SEPARATELY COUNTED, because the prior is about CITATIONS:
+    NOT-A-CITATION-ERROR (the brief's own derivation wrong): 2
+    FALSE-POSITIVE (a correction charged that was not owed):  1
+  Folding these into a 'citation error rate' would inflate it -- R282's two catches
+  are the brief's own lemma and its own size estimate, not misuses of banked rows.
+  THAT CONFLATION IS A PLAUSIBLE ORIGIN OF THE FOLKLORE NUMBER, and it is worth
+  saying that this file cannot prove that origin -- it can only show the two
+  populations are different sizes and are being added together in the retellings.
+
+==============================================================================
+6. THE TREND
+==============================================================================
+  A trend needs per-round rates, and only 3 rounds yield one.  What CAN be
+  trended is the round-level indicator, which is flat at its ceiling:
+
+   round   streak  >=1 error?
+  R271          5         yes
+  R278         11         yes
+  R280         12         yes
+  R281         13         yes
+  R283         15         yes
+  R285         17         yes
+
+  Seventeen consecutive rounds with at least one load-bearing brief error, and no
+  round in the audited stretch reports zero.  THE ROUND-LEVEL RATE IS 100% AND HAS
+  NO TREND -- it is saturated, and a saturated indicator carries no information about
+  whether briefs are improving.  That is a second reason the current record cannot
+  support the prior: even if the streak were clean, it could not detect a change.
+
+==============================================================================
+7. VERDICT -- per the pre-registration
+==============================================================================
+  coverage 23.8% against the registered minimum 50%: INADEQUATE
+  measured rate 0.333 against the band [0.35, 0.65]: OUTSIDE (below)
+
+  (iii) UNSUPPORTED FIRES, ON COVERAGE AND ON INSTRUMENT.
+    Only 5 of 21 audited rounds (24%) have a committed brief artefact; for the
+    rest the brief lives only in a spawn message that is not in the repository, so
+    the denominator is unrecoverable at any effort.  And the one counter the corpus
+    does keep -- the streak -- is a ROUND-LEVEL indicator, not a citation count, so
+    it cannot yield a rate even in principle; it is also known-contaminated by at
+    least one increment R290 found was not owed.
+
+  AND (ii) DOES NOT FIRE.  THIS IS A CORRECTION AGAINST MY OWN FIRST DRAFT OF THIS
+  FILE, WHICH ASSERTED THAT IT DID.  The point estimate 0.333 sits below the
+  band, but the exact 95% interval is [0.118, 0.616] and IT CONTAINS 0.500.
+  With a denominator of 15, this record CANNOT DISTINGUISH 0.333 FROM 0.500.
+  Reporting 'the prior is over-strict by a factor of 1.5' would have been a claim
+  the arithmetic does not support -- the same failure mode the prior itself is:
+  a number quoted without its denominator.
+
+  SO THE PRIOR IS UNDERDETERMINED: NOT REFUTED AND NOT CONFIRMED.  Everything the
+  record supports is that the point estimate is lower than the folklore and the
+  interval is too wide to act on.  The per-round values are 0.500, 0.333 and 0.000
+  on denominators of 6, 6 and 3 -- a spread that spans the whole plausible range
+  and is what three tiny samples look like.
+
+  ONE ASYMMETRY IS WORTH STATING, and it is the strongest thing here that survives
+  the interval: R282's TWO catches were NOT citation errors at all -- they were the
+  brief's own lemma and its own size estimate.  On the citation axis R282 scored
+  0/3.  If retellings fold own-derivation errors into a 'citation error rate', the
+  rate drifts upward with nobody asserting it.  That is a MECHANISM by which the
+  folklore could have formed; this file does not claim it did, because it cannot
+  see the retellings, only the rounds.
+
+  WHAT AN OVER-STRICT PRIOR WOULD COST, IF IT IS ONE -- stated conditionally,
+  because the interval does not establish that it is: a consult that expects half
+  the citations to be wrong spends attention re-verifying citations that are fine,
+  and that attention is taken from the brief's ARGUMENT -- which is exactly where
+  R282's two real errors were.  This is a mechanism, not a measurement: this file
+  does not measure attention allocation and does not claim to.
+
+==============================================================================
+8. WHAT A ROUND WOULD HAVE TO RECORD FOR THIS TO BE MEASURABLE
+==============================================================================
+  Registered per (iii)'s obligation.  Four items, all cheap, none requiring a new
+  artefact type:
+
+   1. COMMIT THE BRIEF.  A round whose brief exists only in a spawn message cannot
+      be audited at any effort.  One notes/*.md per briefed round makes the
+      denominator recoverable forever.  This alone moves coverage from 24%
+      toward 100%.
+   2. RECORD THE DENOMINATOR, not just the catches: 'N load-bearing citations, k
+      corrected'.  A numerator without a denominator is what produced the folklore.
+   3. TYPE EACH CATCH by kind, and separate CITATION errors from the brief's OWN
+      derivation errors.  R282's two catches are the second kind; folding them into
+      a citation rate is how a rate drifts upward without anyone asserting it.
+   4. KEEP THE STREAK, BUT NAME IT.  It is a fine round-level indicator and a bad
+      rate.  Labelling it 'consecutive rounds with >= 1 load-bearing brief error'
+      would have prevented its reuse as a citation statistic -- and it should be
+      corrected for R290's un-owed increment.
+
+  FENCES: method lane, not prize lane; nothing feeds BIT-GAIN; no corpus writes.
+  Every KIND assignment above is hand-adjudicated and is overturnable from the
+  quote printed beside it.  AMBIGUOUS rounds are excluded from numerator and
+  denominator alike rather than guessed.  The rate reported is an estimate on a
+  minority of rounds and is labelled so everywhere it appears.
