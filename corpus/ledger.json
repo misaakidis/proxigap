@@ -16927,6 +16927,16 @@
         {
           "to": "FOR.EVERY.NONZERO.GAMMA.THE.FOLD.IS.INJECTIVE.ON.CONFIGURATIONS.SO.THE.CRYSTALS.ERASURE.IS.THE.PENCILS.DEGENERACY",
           "kind": "needs"
+        },
+        {
+          "to": "THE.FOLD.HAS.NO.GARDEN.OF.EDEN.STATES.AND.GAMMA.IS.RICHER.THAN.A.TWIST.WITH.THE.CANONICAL.FOLD.ITS.SYMMETRY.FIXED.POINT",
+          "kind": "definition",
+          "under": "Item (d)'s decisive input, reproduced on the ambient word space: dim ker(fold_gamma) = n/2 at ALL 97 gamma INCLUDING ZERO and every nonzero kernel vector lies in exactly one kernel (776 vectors, zero exceptions) — \"R253's pairwise-trivial-intersection, WHICH IS THE MECHANISM THAT MAKES FRI SOUND, holding at gamma = 0 exactly as everywhere else\". TYPED definition per the standing rule (THM source, MEASURED target: the form line is reproduced as a standard, not rested on)."
+        },
+        {
+          "to": "WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE",
+          "kind": "definition",
+          "under": "The cost comparison that makes excluding gamma = 0 not worth a design note rests on the banked soundness bound: \"R134 banks BBHR18's 'reject prob &gt;= min{delta, delta_0} - 3n/|F|', and 3n/|F| exceeds the 1/|F| zero-draw event by 3n = 2^21.58 at n = 2^20\". TYPED definition (THM source, MEASURED target — the bound is quoted as the banked standard, not derived here)."
         }
       ]
     },
@@ -16952,6 +16962,21 @@
         {
           "to": "THE.CLIFF.GAP.RELATION.IS.MONOTONE.WITH.A.KNEE.AND.DESCRIPTIVE.AND.THE.Q1.TOP.IS.BOUNDED.BY.FOUR.T.TO.THE.HALF.PHI",
           "kind": "bounds"
+        },
+        {
+          "to": "A.TARGET.QUANTITY.MUST.BE.RE.DERIVED.FROM.ITS.DEFINING.ROW.AT.EVERY.INHERITANCE.NOT.CARRIED",
+          "kind": "needs",
+          "under": "The rule that produced the round's self-catch, one round after minting: \"R289's rule is what caught it: re-deriving from definitions rather than inheriting refuted MY OWN figure rather than the one I was checking\" — the reasoner's pre-check (C(n,t)^2) was wrong and the builder's C(n,t)C(n-t,t) was the banked definition."
+        },
+        {
+          "to": "THE.ANNEALED.OVERCOUNT.IS.THE.PAIR.TO.VALUE.MULTIPLICITY.AND.THE.MISSING.OBSTRUCTION.IS.A.BOUND.ON.V",
+          "kind": "needs",
+          "under": "The row that would have prevented the self-catch, and it is the reasoner's own: \"THE DEFINITION IS BANKED IN MY OWN R284 NOTE, verbatim, '900,900 ORDERED DISJOINT PAIRS while the ledger excludes the 420 block pairs of norm exactly 0' -- SO THE ROW THAT WOULD HAVE PREVENTED THE ERROR IS ONE I WROTE.\""
+        },
+        {
+          "to": "ADMISSIBILITY.DENSITY.IS.TWO.TO.THE.MINUS.V.MINUS.ONE.BY.THEOREM.QR.SUPPLEMENT.ATTRIBUTED.AND.THE.SCAN.TRIMS.TWO.CLAIMS",
+          "kind": "needs",
+          "under": "The Mersenne31 result's row 1: \"R212d's banked admissibility precondition; at v2(p-1) = 1 no cell of this crystal exists\" — which is what makes \"n/a\" different from \"safe\": admissibility is the PRECONDITION for the question, not an answer to it, and a cell where the question is ill-posed cannot be scored on the same axis as one where it is posed."
         }
       ]
     },
@@ -16973,6 +16998,11 @@
         {
           "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
           "kind": "needs"
+        },
+        {
+          "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
+          "kind": "needs",
+          "under": "Item (c)'s deciding standard: \"R269 item f banks that a test may be CORRECTED for a defect but NEVER TUNED TO AN OUTCOME, and a tune is precisely a threshold chosen for where it lands\" — the guard passes because every CONCENTRATED window has K = 1, so the verdict flips at any K &gt;= 2 and the chosen K = 10 is five times more conservative than the flip point."
         }
       ]
     },
@@ -16993,6 +17023,26 @@
         {
           "to": "THE.ZERO.FRACTION.IS.AN.EXACT.FUNCTION.OF.THE.LEDGER.SO.CONDENSATION.IS.FORCED.AND.THE.REGISTER.CLOSES.INFEASIBLE",
           "kind": "measures"
+        },
+        {
+          "to": "SESSION.CORRECTIONS",
+          "kind": "needs",
+          "under": "SIBLING EDGE, not a support edge — the prior-art check that licenses the mint. \"PRIOR ART, SWEPT BEFORE MINTING: the closest relative is banked -- SESSION.CORRECTIONS' 'naming an inequality without computing its trivial case'.\" The two are distinguished, not nested: the banked rule governs TOOLS (failure mode: a tool that adds nothing), this one governs EXPERIMENTS (failure mode: an experiment that cannot surprise); \"NEITHER IMPLIES THE OTHER ... so this is a SIBLING, not a generalization\". NOTE ON TYPING: the ledger has no `distinguishes` kind; `needs` is this role's standing convention for a prior-art check, with the sibling relation recorded here in the under. See notes/curator_sweep9.md §2a for the proposed kind."
+        },
+        {
+          "to": "THE.LARGE.SIEVE.BRIDGE.IS.REFUSED.AT.TYPING.AND.F3.NEEDS.A.LOWER.TAIL.TOOL.NOT.AN.AVERAGING.SWAP",
+          "kind": "needs",
+          "under": "The sibling rule's worked precedent: R283 \"adopted [SESSION.CORRECTIONS' rule] as its operating rule and used to kill the large-sieve bridge by computing that Fubini already gives the answer exactly\" — the tool-side instance against which the experiment-side rule is distinguished."
+        },
+        {
+          "to": "A.TARGET.QUANTITY.MUST.BE.RE.DERIVED.FROM.ITS.DEFINING.ROW.AT.EVERY.INHERITANCE.NOT.CARRIED",
+          "kind": "needs",
+          "under": "SIBLING EDGE: the distinction the rule turns on is R289's own operational move — \"IT IS NOT THE SAME RULE, AND THE DIFFERENCE IS THE ONE R289 MADE OPERATIONAL\" (staleness vs misdefinition generalised to: different faults with the same remedy shape are separate rules)."
+        },
+        {
+          "to": "THE.NORM.LEDGER.IS.AN.EXACT.REFORMULATION.AND.THE.N16.CRASH.IS.LEDGER.EXHAUSTION.BUT.THE.CUTOFF.IS.VACUOUS.AT.THE.PRIZE",
+          "kind": "needs",
+          "under": "The rule's instance and its retrospective bite: \"APPLIED AT R247 THE RULE CLOSES #139 WITH NO CENSUS RUN, two hundred rounds and one exponential enumeration earlier\" — R247's fixed-finite-list theorem is exactly the banked theorem that already forced the statistic. The rule's cost is stated with it: screening saves a measurement's headline, not its by-products."
         }
       ]
     },
@@ -17014,6 +17064,31 @@
         {
           "to": "GAMMA.IS.GAUGE.ON.WORDS.AND.A.DIAL.ON.CONFIGURATIONS.AND.THE.CRYSTAL.SITS.AT.THE.EXCLUDED.MEMBER",
           "kind": "needs"
+        },
+        {
+          "to": "GAMMA.IS.GAUGE.ON.WORDS.AND.A.DIAL.ON.CONFIGURATIONS.AND.THE.CRYSTAL.SITS.AT.THE.EXCLUDED.MEMBER",
+          "kind": "bounds",
+          "under": "CORRECTION EDGE, paired with the existing `needs` (R294 rests on R277's dial AND bounds what may be read off it). R294b: \"MY OWN R277 CLAIM IS REFUTED, REPRODUCED INDEPENDENTLY, AND REPAIRED IN PLACE\" — R277(d)'s SEPARATION half is measured FALSE from c = 15 (R = 12/14/12/15 against c = 12/15/16/21), by pigeonhole on a fixed population. WHAT SURVIVES: half 1, constancy on orbits, IS the C1 theorem and is untouched (R291 re-verified it on arbitrary words); resolution (how many settings the dial HAS) is still exactly c. WHAT IS WITHDRAWN (b2): the inference \"the orbit IS the class, so no hidden conjugation remains\" used separation — without it the theorem gives ONE INCLUSION only, and past the threshold the census cannot certify the reverse. AN EPISTEMIC LIMIT, NOT A STRUCTURAL MERGING: no gauge freedom is reopened. Typed `bounds`, not supersede — R277's structure claim stands, its census CERTIFICATION does not."
+        },
+        {
+          "to": "NEG.NO.PROTECTED.INDEX.SEES.HARITH.AN.INDEX.IS.A.TOTAL.AND.PROTECTION.IMPLIES.BLINDNESS",
+          "kind": "definition",
+          "under": "The size-only headline is an AUDIT, not a new object: \"THAT SENTENCE IS R126's BANKED UNIVERSAL IN THE COFACTOR'S COSTUME ('AN INDEX IS A TOTAL'; 'PROTECTION IS EXACTLY WHAT MAKES IT BLIND')\" — the census counts classes without weighing them, so character orders are never consulted."
+        },
+        {
+          "to": "SELF.AVERAGING.IS.ALREADY.BANKED.AND.REFUTED.ON.ITS.USEFUL.CLAUSE.AND.THE.AVERAGE.IS.OVER.PRIMES.NOT.DISORDER",
+          "kind": "needs",
+          "under": "The grading precedent: \"by R186's precedent the headline is an AUDIT\" — a result that instantiates a banked universal in a new costume is graded as an audit of that universal rather than as a discovery."
+        },
+        {
+          "to": "THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLICITY.MECHANISM.CANNOT.CLOSE.THE.PRIZE.GAP",
+          "kind": "needs",
+          "under": "THE WIDENED SPAN OBLIGATION (item b3), recorded INSIDE the repair rather than minted as a second rule: \"R287's SPAN GUARD is written for FITS, and R277's claim was an EXACT COUNT agreeing at four points -- which reads as STRONGER evidence than a fit at four points, not weaker -- so the guard had no purchase precisely where it was most needed. THE SPAN OBLIGATION BELONGS TO ANY CLAIM QUANTIFIED OVER A PARAMETER, NOT ONLY TO FITTED ONES; R287's guard is WIDENED IN SCOPE, not joined.\""
+        },
+        {
+          "to": "THE.GAMMA.DIALS.NON.UNIFORMITY.IS.DEFUSED.BECAUSE.THE.ORBIT.ACTION.MOVES.THE.BAD.SET.WITHOUT.CHANGING.ITS.SIZE",
+          "kind": "needs",
+          "under": "What survives the R277 repair, and why only one half falls: \"HALF 1, CONSTANCY ON ORBITS, IS THE C1 THEOREM AND IS UNTOUCHED (R291 re-verified it on arbitrary words)\" — R291's word-space verification is what confines the correction to the separation half."
         }
       ]
     },
@@ -17034,6 +17109,21 @@
         {
           "to": "THE.ZERO.FRACTION.IS.AN.EXACT.FUNCTION.OF.THE.LEDGER.SO.CONDENSATION.IS.FORCED.AND.THE.REGISTER.CLOSES.INFEASIBLE",
           "kind": "needs"
+        },
+        {
+          "to": "NEG.NO.PROTECTED.INDEX.SEES.HARITH.AN.INDEX.IS.A.TOTAL.AND.PROTECTION.IMPLIES.BLINDNESS",
+          "kind": "needs",
+          "under": "Item (f3): clause 2's inertness is not a coincidence of framing but R126's universal instantiated — \"A COUNTING FUNCTIONAL IS BLIND TO EVERY ARITHMETIC REFINEMENT OF THE OBJECTS IT COUNTS, AND THE ZERO-FRACTION IS A COUNTING FUNCTIONAL\", a THIRD instance in one window (with R290's S(P) degeneracy and R294c's descended Legendre symbol). RECORDED AS INSTANCES OF A BANKED UNIVERSAL, NOT MINTED AS A NEW DIAGNOSTIC."
+        },
+        {
+          "to": "SELF.AVERAGING.IS.ALREADY.BANKED.AND.REFUTED.ON.ITS.USEFUL.CLAUSE.AND.THE.AVERAGE.IS.OVER.PRIMES.NOT.DISORDER",
+          "kind": "needs",
+          "under": "Item (f)'s typing of clause 3: the offered trichotomy conflates two arithmetics because \"reading (iii)'s 'growing population' is not measure-theoretic in any sense EXTERNAL to arithmetic — the population is the ADMISSIBLE PRIMES and R186 banks that what the corpus averages over is 'THE PRIME, a Dirichlet class, AN ARITHMETIC PARAMETER'\". Clause 3's owner is ambient arithmetic, already typed by R186."
+        },
+        {
+          "to": "THE.COLLISION.PRIME.SET.IS.FINITE.SO.THE.S.P.FRAME.FAILS.BY.CARDINALITY.AND.FIVE.OF.SIX.NAMED.CLASSES.ARE.DENSITY.TYPED",
+          "kind": "needs",
+          "under": "Clause 2's owner and its standing limit: \"WHICH PRIMES LIE IN L -- OWNER: CRYSTAL-ARITHMETIC, and R290 established this is precisely the part with no known general description\". The perturbation test then shows this clause is NOT load-bearing — the crystal's own arithmetic decides only WHERE, not WHETHER."
         }
       ]
     },
@@ -17058,6 +17148,21 @@
         {
           "to": "THE.3D.DEBT.CLOSES.BY.CRITERION.TWO.SPATIAL.DIMENSIONALITY.IS.NOT.POSABLE.IN.MODEL.WITH.THE.DISCRETE.RESIDUE.SCOPED",
           "kind": "needs"
+        },
+        {
+          "to": "GAMMA.IS.GAUGE.ON.WORDS.AND.A.DIAL.ON.CONFIGURATIONS.AND.THE.CRYSTAL.SITS.AT.THE.EXCLUDED.MEMBER",
+          "kind": "needs",
+          "under": "Item (b)'s second half: \"the fold is the UNIQUE member of its pencil that forgets anything\" is TRUE ON CONFIGURATIONS (R266) and FALSE ON WORDS — \"R277's fence names quoting one row without the other A MIS-CITATION\". R277 is the row that supplies both the words/configurations split and the fence the mis-citation violates."
+        },
+        {
+          "to": "THE.NUMERATOR.IS.THE.GALOIS.EVEN.HALF.AND.THE.CONJUGATION.IS.A.UNIT.NOT.THE.ANTIPODE",
+          "kind": "needs",
+          "under": "Item (b): \"x -&gt; x^2 IS FORCED\" crosses the kernel with the map — the kernel is forced by cyclicity (a theorem) but the map is unique only up to a unit twist (four at n = 16), \"the conflation R173 expelled once already\". R173 is the prior expulsion this round's second catch repeats."
+        },
+        {
+          "to": "FOR.EVERY.NONZERO.GAMMA.THE.FOLD.IS.INJECTIVE.ON.CONFIGURATIONS.SO.THE.CRYSTALS.ERASURE.IS.THE.PENCILS.DEGENERACY",
+          "kind": "needs",
+          "under": "Two legs: item (b)'s configuration-side truth (\"TRUE ON CONFIGURATIONS (R266)\"), and item (e)'s third crossing — the pencil's degeneracy is banked as the origin of ERASURE (\"THE CRYSTAL'S ERASURE IS THE PENCIL'S DEGENERACY\", R266c) and NOT of irreducibility, \"YOU CANNOT ORIGINATE WHAT YOU DO NOT POSSESS\"."
         }
       ]
     },
@@ -17078,6 +17183,36 @@
         {
           "to": "THE.COSTUME.REGISTRY.ADMITS.BY.BANKED.TEXT.ONLY.WITH.FOUR.GRADES.AND.RECORDS.EXPULSIONS.AS.ENTRIES",
           "kind": "needs"
+        },
+        {
+          "to": "THE.UNIT.PART.STRUCTURE.DIES.ON.THE.P.CONDITIONED.NULL.AND.THE.TWO.POWER.FLOOR.IS.A.THEOREM.AT.SEVENTEEN",
+          "kind": "bounds",
+          "under": "EXPULSION EDGE — recorded so the expulsion is reachable from the expelled row, which is the failure mode sweep 8 found (corrections complete in prose, absent in the graph). R296b: \"ONE PROPOSED MEMBER IS EXPELLED: R279's conditioned-null rule is NOT an instance -- its two objects are the SAMPLE'S law and the NULL'S law, two probability laws rather than two predicates on one object, and its repair is to ADD THE MISSING CONDITIONING rather than to separate. A DIFFERENT REPAIR IS A DIFFERENT RULE.\" R279's own content is untouched and its rule stands at full strength; what is bounded is the class-membership reading — R279 may not be cited as an instance of the two-relations universal."
+        },
+        {
+          "to": "THE.SUPPRESSION.LAW.AND.THE.CHARACTERISTIC.ARE.TWO.EXPULSIONS.AND.THE.AXIOM.BOUNDS.THE.CHARACTERISTIC.BELOW.BY.N.PLUS.ONE",
+          "kind": "needs",
+          "under": "The round's best finding, and it is R270's: \"THE DECISIVE TEST WAS ALREADY BUILT ... R270 PRE-COMMITTED TO IT AND RAN IT -- 'ALL FOUR CELLS OF THE 2x2 ARE POPULATED ... THE PRE-COMMITMENT FIRES: NO EXACT BRIDGE, THEREFORE NO EDGE.' THE DETECTOR WAS NOT MISSING; IT WAS BUILT ONCE, USED ONCE, AND NEVER PROMOTED.\" R270 is also case-file entry 5 with its 2x2 measured."
+        },
+        {
+          "to": "SELF.AVERAGING.IS.ALREADY.BANKED.AND.REFUTED.ON.ITS.USEFUL.CLAUSE.AND.THE.AVERAGE.IS.OVER.PRIMES.NOT.DISORDER",
+          "kind": "needs",
+          "under": "The grading of the case file: \"By R186/R294's precedent the file is an AUDIT of a universal and not a discovery; WHAT IS NEW IS THE FREQUENCY\" — eleven entries over ten rounds, with the corpus's own costume count (fourth/fifth/sixth) verified verbatim."
+        },
+        {
+          "to": "THE.COLLISION.PRIME.SET.IS.FINITE.SO.THE.S.P.FRAME.FAILS.BY.CARDINALITY.AND.FIVE.OF.SIX.NAMED.CLASSES.ARE.DENSITY.TYPED",
+          "kind": "needs",
+          "under": "Case-file entry (R290) and a measured false negative of the refused linter: \"R290: the collision-prime set (FINITE by R247) against an S(P) (INFINITE for non-constant P)\" — and the proxy \"MISSES 2 OF THE 9 KNOWN ROWS (R290's cardinality kill, R294's resolution merge), so it carries FALSE NEGATIVES ON THE VERY CASES IT WAS BUILT FOR\"."
+        },
+        {
+          "to": "THE.COFACTOR.ENTERS.AS.A.SIZE.NOT.A.SHAPE.AND.RESOLUTION.IS.NOT.DISTINGUISHABILITY",
+          "kind": "needs",
+          "under": "Case-file entry (R294) and the linter's second measured false negative: \"R294: orbit-equality against census-invariant equality, R = 12/14/12/15 against c = 12/15/16/21\" — one of the two known rows the syntactic proxy fails to flag."
+        },
+        {
+          "to": "THE.WOLFRAM.COMPARISON.CROSSES.ONE.PAIR.OF.RELATIONS.THREE.TIMES.AND.THE.FORWARD.RUN.IS.MAXIMALLY.REDUCIBLE",
+          "kind": "needs",
+          "under": "Case-file entries 9-11, all from one round: \"R295 a/b/e: forward-run irreducibility against inverse/ensemble hardness; the forced KERNEL against the unforced MAP; the origin of ERASURE against the origin of IRREDUCIBILITY\" — three of the eleven, and R295 is also one of the rows the proxy flags AS LOUDLY as a commission despite correctly separating."
         }
       ]
     },
@@ -17098,6 +17233,16 @@
         {
           "to": "THE.TWO.RELATIONS.LINTER.IS.REFUSED.BECAUSE.A.SEPARATION.AND.A.CROSSING.ARE.SYNTACTICALLY.IDENTICAL",
           "kind": "needs"
+        },
+        {
+          "to": "THE.SUPPRESSION.LAW.AND.THE.CHARACTERISTIC.ARE.TWO.EXPULSIONS.AND.THE.AXIOM.BOUNDS.THE.CHARACTERISTIC.BELOW.BY.N.PLUS.ONE",
+          "kind": "needs",
+          "under": "ORIGIN EDGE — this row is a PROMOTION, not a mint, and R270 is what it promotes: \"ITS ORIGIN IS R270, WHICH BUILT IT, PRE-COMMITTED TO IT AND RAN IT ONCE -- 'ALL FOUR CELLS OF THE 2x2 ARE POPULATED ... THE PRE-COMMITMENT FIRES: NO EXACT BRIDGE, THEREFORE NO EDGE' -- and then left it inside that round while the same error recurred at R271, R290, R294 and three times at R295. THE DETECTOR WAS NOT MISSING; IT WAS UNPROMOTED.\""
+        },
+        {
+          "to": "THE.WOLFRAM.COMPARISON.CROSSES.ONE.PAIR.OF.RELATIONS.THREE.TIMES.AND.THE.FORWARD.RUN.IS.MAXIMALLY.REDUCIBLE",
+          "kind": "needs",
+          "under": "The prospective replay that tests the statement rather than decorating it: \"against R295(a), A = the forward run admits no shortcut and B = the inverse/ensemble problem is hard; THE SEPARATING OBJECT IS THE CRYSTAL ITSELF, since fold^k(x) = x^(2^k) makes A FALSE while backward is decidable-but-TOWER ... ONE OBJECT, ONE OFF-DIAGONAL CELL, AND THE IDENTIFICATION DIES BEFORE THE BRIEF IS SENT.\""
         }
       ]
     },
@@ -17119,6 +17264,11 @@
         {
           "to": "THE.COFACTOR.ENTERS.AS.A.SIZE.NOT.A.SHAPE.AND.RESOLUTION.IS.NOT.DISTINGUISHABILITY",
           "kind": "needs"
+        },
+        {
+          "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
+          "kind": "needs",
+          "under": "Item (e), the pre-registration handling: \"A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE ... SAME SHAPE AS R293's GUARD FINDING one round earlier, so TWO INSTANCES OF R269f's RULE -- CONFIRMED, NOT MINTED.\" R269f is the banked rule both instances confirm."
         }
       ]
     },
@@ -17138,6 +17288,46 @@
       "edges": [
         {
           "to": "TRANSLATIONS.MOVE.THE.VALUE.AND.UNITS.MOVE.THE.FUNCTIONAL.AND.THE.EIGHT.ARE.PHASE.LOCKED.TO.THE.ANGULAR.LATTICE",
+          "kind": "measures"
+        },
+        {
+          "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
+          "kind": "needs",
+          "under": "SIBLING EDGE, one of four from the prior-art sweep: \"R269f governs TUNING A THRESHOLD after data ... NONE OF THEM GOVERNS THE SIZE OF AN EXPLANATORY CLASS, so this is a SIBLING and not a duplicate\". The control escapes the tuning prohibition because it is a CONTROL, not a threshold — one extra run, no number to choose."
+        },
+        {
+          "to": "THE.DISTINCT.VALUE.COUNT.IS.A.POWER.OF.THE.PAIR.COUNT.SO.THE.MULTIPLICITY.MECHANISM.CANNOT.CLOSE.THE.PRIZE.GAP",
+          "kind": "needs",
+          "under": "SIBLING EDGE, second of four: \"R287's span guard governs EXTRAPOLATING A FIT\" — distinguished from, not nested under. (R294b3 separately WIDENS that same guard's scope from fitted claims to any claim quantified over a parameter; the two operations on R287 are different and are recorded on different rows.)"
+        },
+        {
+          "to": "BEFORE.COMMISSIONING.A.MEASUREMENT.WRITE.DOWN.WHAT.THE.BANKED.THEOREMS.ALREADY.FORCE.AND.COMMISSION.ONLY.THE.RESIDUE",
+          "kind": "needs",
+          "under": "SIBLING EDGE, third of four: \"R293's screening rule governs COMMISSIONING A MEASUREMENT A THEOREM ALREADY FORCES\" — a different failure mode from an over-sized explanatory class. The five rules together read: A CLASS MUST BE NO LARGER THAN ITS EVIDENCE."
+        },
+        {
+          "to": "BEFORE.COMPOSING.TWO.ROWS.EXHIBIT.AN.OBJECT.SATISFYING.ONE.PREDICATE.AND.NOT.THE.OTHER",
+          "kind": "needs",
+          "under": "SIBLING EDGE, fourth of four: \"R296's separator prompt governs COMPOSING TWO PREDICATES\" — the nearest neighbour in the same window and still a different fault. Both are one-sided and both bank their limit: the separator proves nothing on failure to find an object; the control bounds OVER-INCLUSION, not mis-specification."
+        }
+      ]
+    },
+    "THE.STANDING.CITATION.PRIOR.IS.UNMEASURED.NOT.WRONG.AND.THE.STREAK.IS.A.ROUND.INDICATOR.WITH.NO.DENOMINATOR": {
+      "emp_flag": true,
+      "fence": "THE MEASURED RATE IS AN ESTIMATE ON A MINORITY (5 of 21 rounds) AND MAY NEVER BE QUOTED AS \"THE\" RATE -- doing so would repeat the exact fault it audits, a number without its denominator. THE PRIOR IS NEITHER REFUTED NOR CONFIRMED: the interval CONTAINS 0.500 on the reported denominator (5/15, CI [0.118, 0.616]) and EXCLUDES it on a defensible alternative (5/20, CI [0.087, 0.491]), so ANY ROUND CITING THIS MUST CARRY BOTH READINGS. THE STREAK MAY NOT BE USED AS A CITATION STATISTIC: it is a ROUND-LEVEL indicator with no denominator, saturated at 100% over 17 rounds, and contaminated by at least one increment R290 found was not owed; it should be relabelled and corrected. THE KIND ASSIGNMENTS ARE HAND-ADJUDICATED JUDGMENTS, NOT MEASUREMENTS, and are overturnable from their printed quotes. THE ATTENTION-COST ARGUMENT IS A MECHANISM AND NOT A MEASUREMENT -- neither the builder nor this round measures attention allocation, and neither claims to. THE FOLKLORE'S ORIGIN IS NOT ESTABLISHED: that own-derivation errors may be folded into a citation rate in retellings is a plausible MECHANISM the file explicitly declines to assert, and this row does not assert it either. THE STANDING PRIOR HAS NEVER BEEN A BANKED ROW, which is why it could drift; this row audits folklore and does not convert it into a banked number. METHOD LANE, NOT PRIZE LANE: a measurement of the program's own reporting discipline supplies no constraint, bound or computation on harith. BIT-GAIN 0.0000. NO ROUTE MINTED.</fence>\n<parameter name=\"null\">a discipline that has budgeted attention in every round for dozens of rounds, resting on a number that the record cannot produce at any effort because three quarters of its denominator was never written down",
+      "form_kind": "audit",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "THE SENSITIVITY THE FILE DOES NOT REPORT -- THE ROUND'S CATCH",
+      "id": "THE.STANDING.CITATION.PRIOR.IS.UNMEASURED.NOT.WRONG.AND.THE.STREAK.IS.A.ROUND.INDICATOR.WITH.NO.DENOMINATOR",
+      "note": "Round R298, adjudicating builder commit 0ac2d42 (experiments/brief_autopsy.py + _out.txt), the instrument I proposed at consultation to audit a number I had been quoting all session. Verification experiments/r298_autopsy_adjudication.py, transcript ..._out.txt (exit 0, 10 checks, zero inconsistent): the Clopper-Pearson intervals are recomputed from the binomial tail directly rather than accepted, the streak increments are re-derived, and four scenarios locate the verdict's sensitivity. THE ROUND'S CATCH IS ITEM c -- an unreported sensitivity that flips the registered verdict -- and it runs AGAINST the builder in form while running WITH it in substance, since both readings put the estimate below the folklore.",
+      "object": "crystal",
+      "statement": "R298, ADJUDICATING THE BRIEF AUTOPSY (builder 0ac2d42) -- THE STANDING PRIOR IS UNSUPPORTED, AND THE VERDICT TURNS ON ONE UNREPORTED AMBIGUITY CALL. (a) THE ARITHMETIC IS CORRECT, REDONE FROM SCRATCH: coverage 5/21 = 23.8% against a registered 50% minimum; rate 5/15 = 0.333 with exact Clopper-Pearson [0.118, 0.616] recomputed from the binomial tail rather than accepted, CONTAINING 0.500 -- so reading (ii) correctly does NOT fire, because WITH n = 15 THIS RECORD CANNOT DISTINGUISH 0.333 FROM 0.500. (b) THE STREAK IS NOT A RATE AND CANNOT BECOME ONE. Every increment is <= the rounds elapsed (+6/7, +1/2, +1/1, +2/2, +2/2, zero violations), so it counts CONSECUTIVE ROUNDS WITH AT LEAST ONE load-bearing brief error -- A ROUND-LEVEL INDICATOR WITH NO DENOMINATOR. A rate needs a denominator and the streak never records one, so it cannot yield a citation-level rate EVEN IN PRINCIPLE; it is contaminated by at least one increment R290 found was not owed; and it is saturated at 100% over 17 rounds, so it could not detect an improvement if one occurred. (c) THE SENSITIVITY THE FILE DOES NOT REPORT, WHICH IS THIS ROUND'S CATCH. R273 names a brief, has 5 load-bearing citations and reports NO citation errors; the file marks it AMBIGUOUS and excludes it from numerator AND denominator. R282 ALSO reports no citation errors -- its two catches are the brief's OWN lemma and its OWN size estimate -- AND IS SCORED 0/3. THE DISTINCTION IS DEFENSIBLE (R282's round demonstrably EXAMINED citations while R273 gives no signal either way, so its silence is absence of REPORTING rather than evidence of zero) BUT IT MOVES THE VERDICT AND THE FILE DOES NOT SAY SO. MEASURED: R273 scored 0/5 gives 5/20 = 0.250 with CI [0.087, 0.491], WHICH EXCLUDES 0.500 AND FIRES (ii) MISCALIBRATED; dropping the UNDETERMINED-KIND entry instead gives 4/15 = 0.267, CI [0.078, 0.551], still containing 0.5; both adjustments give 4/20 = 0.200, CI [0.057, 0.437], excluding it. THE FILE'S OWN CHOICE IS THE ONE THAT KEEPS THE PRIOR ALIVE, SO IT ERRS AGAINST ITS OWN HEADLINE -- the right direction to err -- BUT AN UNREPORTED SENSITIVITY THAT FLIPS A REGISTERED VERDICT MUST BE REPORTED. AND THE REPAIR DOES NOT RESCUE THE PRIOR: both readings put the point estimate BELOW the folklore (0.333 and 0.250) and disagree only on whether n suffices to say so. THE STRENGTHENED VERDICT IS UNDETERMINED **AND FRAGILE**, and fragility on a denominator of 15-20 IS the coverage finding restated rather than a separate defect; (iii) UNSUPPORTED is operative and unaffected. (d) THE KIND COLUMN SPOT-CHECKED, AND ONE TYPING SHARPENED. INVERTED is the modal kind (3 of 5) and the one most likely to be mis-assigned since it requires knowing what a row REFUSES; both of R280's cited kill-phrases (\"COUNTING NUMEROLOGY\", \"VACUOUSLY TRUE\") are confirmed present in banked text. I did NOT re-adjudicate the underlying rounds: the assignments are hand-adjudicated WITH THEIR QUOTES PRINTED and overturnable without rerunning anything, which is the right construction for a judgment column. THE SHARPENING: \"INVERTED\" -- cited FOR what the row REFUSES -- IS NOT A NEW ERROR KIND (R295a cited R253 as banking a shared irreducibility when R253 banks the picture INVERTED; R268's capstone was \"refuted by a row it cited as support\"), SO THE CONTRIBUTION IS THAT IT IS THE MODAL KIND, NOT THAT IT IS A KIND. (e) THE SELF-CORRECTION IS THE FOURTH INSTANCE OF ONE ALREADY-BANKED RULE AND I DECLINE TO MINT A FIFTH: R293 printed the registered verdict beside the guarded one; R297's criterion fired while its prose was false; R296 -- MINE -- asserted \">90% false positives\" and measured 78.8%; and this file's draft asserted (ii) before the interval refused it. FOUR INSTANCES, ONE RULE (R269f, restated at R297e): A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE. In all four the author wrote the CONCLUSION before the COMPUTATION and the computation refused it -- THE MECHANISM WORKING, NOT FAILING. (f) THE REMEDY, REGISTERED, WITH ONE ADDITION. The file's decisive item is COMMIT THE BRIEF: coverage 23.8% is not a sampling problem but an ARTEFACT problem, since for 16 of 21 rounds the brief exists only in a spawn message and THE DENOMINATOR IS UNRECOVERABLE AT ANY EFFORT -- R296's \"the ledger cannot see where the error lives\", quantified at 76%. MY ADDITION, from item (c): WHEN A ROUND REPORTS NO CITATION ERRORS, SAY WHETHER IT LOOKED. The entire R273-vs-R282 ambiguity, which flips this round's verdict, is the absence of one word, and \"citations checked, none wrong\" costs the same to write as silence.",
+      "status": "MEASURED",
+      "technique": "recompute the intervals from the binomial tail, re-derive the streak's type from its own increments, then locate the verdict's sensitivity by re-scoring the one round the file excluded",
+      "volatility": 2,
+      "edges": [
+        {
+          "to": "THE.TWO.RELATIONS.LINTER.IS.REFUSED.BECAUSE.A.SEPARATION.AND.A.CROSSING.ARE.SYNTACTICALLY.IDENTICAL",
           "kind": "measures"
         }
       ]

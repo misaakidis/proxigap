@@ -1,0 +1,138 @@
+==============================================================================
+R298 -- ADJUDICATING THE BRIEF AUTOPSY (0ac2d42)
+==============================================================================
+
+--- A. THE ARITHMETIC, REDONE FROM SCRATCH ---
+
+  [CONSISTENT  ] coverage: 5 recoverable briefs of 21 rounds    got=0.238 want=0.238 
+  [CONSISTENT  ] coverage is BELOW the registered 50% minimum   got=True want=True 
+
+  THE STREAK'S TYPE.  Increments against rounds elapsed:
+      R271 -> R278 : streak +6 over 7 round(s)   OK
+      R278 -> R280 : streak +1 over 2 round(s)   OK
+      R280 -> R281 : streak +1 over 1 round(s)   OK
+      R281 -> R283 : streak +2 over 2 round(s)   OK
+      R283 -> R285 : streak +2 over 2 round(s)   OK
+  [CONSISTENT  ] every streak increment is <= rounds elapsed    got=0 want=0 
+      SO THE STREAK IS A ROUND-LEVEL INDICATOR -- consecutive rounds with
+      AT LEAST ONE load-bearing brief error -- AND NOT A CITATION COUNT.
+      IT HAS NO DENOMINATOR AND CANNOT YIELD A RATE EVEN IN PRINCIPLE.
+
+  THE RATE, load-bearing denominator: 5/15 = 0.333
+      exact 95% Clopper-Pearson: [0.118, 0.616]
+  [CONSISTENT  ] the point estimate reproduces 0.333            got=0.333 want=0.333 
+  [CONSISTENT  ] the interval reproduces the file's [0.118, 0.616] got=[0.118, 0.616] want=[0.118, 0.616] 
+  [CONSISTENT  ] the interval CONTAINS the standing prior 0.500 got=True want=True 
+      SO (ii) DOES NOT FIRE ON THIS DENOMINATOR, AND THE FILE IS RIGHT
+      TO SAY SO: with n = 15 this record CANNOT DISTINGUISH 0.333 FROM
+      0.500.  THE PRIOR IS UNDERDETERMINED -- not refuted, not confirmed.
+
+--- B. THE SENSITIVITY THE FILE DOES NOT REPORT ---
+
+  THE JUDGMENT CALL: R273 names a brief, has 5 load-bearing citations,
+  and reports NO citation errors.  The file marks it AMBIGUOUS and
+  excludes it from numerator AND denominator.  R282 ALSO reports no
+  citation errors -- its two catches are the brief's own lemma and its
+  own size estimate -- and IS scored 0/3.
+
+  THE FILE'S DISTINCTION IS DEFENSIBLE: R282's round demonstrably
+  EXAMINED citations (it typed two catches as own-derivation), while
+  R273 gives no signal either way, so 'no [CORR] item' there is absence
+  of REPORTING rather than evidence of zero.  BUT THE CALL MOVES THE
+  VERDICT, AND THE FILE DOES NOT SAY SO.  Tested:
+
+      as reported (R273 excluded)                5/15  = 0.333  CI [0.118, 0.616]  contains 0.5: True
+      R273 scored 0/5 (defensible alternative)   5/20  = 0.250  CI [0.087, 0.491]  contains 0.5: False
+      UNDETERMINED-KIND dropped from numerator   4/15  = 0.267  CI [0.078, 0.551]  contains 0.5: True
+      both adjustments                           4/20  = 0.200  CI [0.057, 0.437]  contains 0.5: False
+  [CONSISTENT  ] under R273-as-zero the interval EXCLUDES 0.500 (the verdict FLIPS) got=False want=False 
+  [CONSISTENT  ] the reported verdict is NOT robust to the R273 call got=True want=True 
+
+  *** THE CATCH.  THE VERDICT TURNS ON ONE AMBIGUITY CALL.  Scoring
+  R273 as 0/5 -- a reading the file itself applies to R282 -- gives
+  5/20 with an interval that EXCLUDES 0.500, and reading (ii)
+  MISCALIBRATED would fire.  The file's own choice is the one that
+  KEEPS the prior alive, so it errs AGAINST its own headline, which is
+  the right direction to err -- but an unreported sensitivity that
+  flips the registered verdict must be reported. ***
+
+  AND THE REPAIR DOES NOT RESCUE THE PRIOR, WHICH IS THE POINT: both
+  readings agree the point estimate is BELOW the folklore (0.333 and
+  0.250), they disagree only on whether n is large enough to say so.
+  SO THE STRENGTHENED VERDICT IS: UNDETERMINED **AND FRAGILE** -- and
+  fragility on a denominator of 15-20 is itself the coverage finding
+  restated, not a separate defect.  (iii) IS THE OPERATIVE READING AND
+  IS UNAFFECTED: coverage is 23.8% against a registered 50%.
+
+--- C. THE KIND CLASSIFICATIONS, SPOT-CHECKED ---
+
+  INVERTED is the dominant kind (3 of 5 counted). It is also the kind
+  most likely to be mis-assigned, since it requires knowing what a row
+  REFUSES. Two are checked against banked text here:
+  [CONSISTENT  ] R280's cited kill-phrase 'COUNTING NUMEROLOGY' exists in the corpus got=True want=True (3 row(s))
+  [CONSISTENT  ] R280's cited kill-phrase 'VACUOUSLY TRUE' exists in the corpus got=True want=True (3 row(s))
+
+  BOTH KILL-PHRASES ARE PRESENT IN BANKED TEXT, so the INVERTED calls
+  rest on rows that do say what the file says they say.  I did NOT
+  re-adjudicate R271's and R280's rounds from scratch -- the file's
+  KIND assignments are hand-adjudicated with their quotes printed, and
+  are overturnable by a reader without rerunning anything, which is the
+  right construction for a judgment column.
+
+  ONE TYPING I WOULD SHARPEN.  'INVERTED' as defined -- CITED FOR WHAT
+  THE ROW REFUSES -- IS THE SAME FAILURE THE PROGRAM HAS BEEN CATCHING
+  UNDER ANOTHER NAME.  R295's item (a) cited R253 as banking a shared
+  irreducibility when R253 banks the picture INVERTED; R268's capstone
+  was 'refuted by a row it cited as support'.  SO INVERTED IS NOT A
+  NEW ERROR KIND -- IT IS THE COMMONEST ONE, AND THE AUTOPSY'S REAL
+  CONTRIBUTION ON THIS AXIS IS THAT IT IS THE MODAL KIND (3 of 5) AND
+  NOT MERELY A RECURRING ONE.
+
+--- D. THE SELF-CORRECTION, TYPED ---
+
+  The file states: 'AND (ii) DOES NOT FIRE.  THIS IS A CORRECTION
+  AGAINST MY OWN FIRST DRAFT OF THIS FILE, WHICH ASSERTED THAT IT DID.'
+  THAT IS THE THIRD INSTANCE OF ONE RULE IN THREE ROUNDS, AND THE RULE
+  IS ALREADY BANKED (R297e, R269f): A PRE-REGISTRATION BINDS ITS
+  CRITERION, NOT ITS PROSE.
+    R293: the registered verdict printed beside the guarded one, with
+          the whole difference attributed to the degeneracy.
+    R297: the criterion fired while its prose was false; header frozen,
+          prose marked refuted.
+    R298: the draft conclusion asserted (ii); the interval refused it;
+          the assertion was replaced by the arithmetic.
+  AND MY OWN R296 IS A FOURTH: I asserted '>90% false positives' before
+  running and measured 78.8%.  FOUR INSTANCES, ONE BANKED RULE -- an
+  AUDIT of R269f, NOT a new rule, and I decline to mint one.
+
+  WHAT IS WORTH SAYING IS THE SHAPE THEY SHARE: in all four the author
+  wrote the CONCLUSION before the COMPUTATION and the computation
+  refused it.  The pre-registration is what made that visible instead
+  of invisible -- WHICH IS THE MECHANISM WORKING, NOT FAILING.
+
+--- E. THE REGISTERED REMEDY ---
+
+  The file's four items are cheap and correct, and item 1 is the one
+  that matters: COMMIT THE BRIEF.  Coverage 23.8% is not a sampling
+  problem, it is an ARTEFACT problem -- for 16 of 21 rounds the brief
+  exists only in a spawn message, so THE DENOMINATOR IS UNRECOVERABLE
+  AT ANY EFFORT.  That is R296's finding quantified: the ledger cannot
+  see where the error lives, and now we know it cannot see 76% of it.
+
+  I ADD ONE ITEM THE FILE DOES NOT REGISTER, from section B: WHEN A
+  ROUND REPORTS NO CITATION ERRORS, SAY WHETHER IT LOOKED.  The whole
+  R273-vs-R282 ambiguity -- which flips this round's verdict -- is the
+  absence of one word.  'Citations checked, none wrong' and 'citations
+  not separately examined' are different records and cost the same.
+
+--- F. GATES ---
+
+  BIT-GAIN 0.0000.  A measurement of the program's own reporting
+  discipline supplies no constraint, bound or computation on harith.
+  METHOD LANE.  AND THE STANDING PRIOR IS NOT A CORPUS ROW: it has
+  never been banked, which is why it could drift -- the instrument
+  audits folklore, and folklore is what the ledger does not hold.
+
+==============================================================================
+CHECKS: 10 run, 0 INCONSISTENT
+==============================================================================

@@ -55071,3 +55071,100 @@ a 67-prime observation to a theorem and characterises them as the orbits whose t
 **phase-locked to the crystal's own angular lattice**. What the round does not get is an explanation of
 the residual: 42.7% removed, ~8σ remaining, and the over-merged control proves the other 36 pairs are not
 coincidences — a result that only counts because the control was run.
+
+---
+
+## R298 (adjudicating the brief autopsy — builder commit `0ac2d42`) — **the standing prior is UNSUPPORTED, and I found one thing the file did not report: the verdict turns on a single ambiguity call, and the defensible alternative flips it.** The arithmetic checks out redone from scratch: coverage **5 of 21 rounds = 23.8%** against a registered 50% minimum; the rate **5/15 = 0.333** with exact Clopper–Pearson **[0.118, 0.616]**, which **contains 0.500**, so **(ii) correctly does not fire** — with n = 15 this record cannot distinguish 0.333 from 0.500. **And the streak is not what the prior claims.** Every increment is ≤ rounds elapsed, so it is a **round-level indicator** — consecutive rounds with ≥1 load-bearing brief error — **with no denominator, and it cannot yield a rate even in principle**; it is also known-contaminated by the un-owed increment R290 found. **THE CATCH: the file marks R273 AMBIGUOUS (5 load-bearing citations, no citation errors reported) and excludes it from both numerator and denominator, while scoring R282 — which also reports no citation errors — as 0/3.** The distinction is defensible (R282's round demonstrably examined citations; R273 gives no signal), **but scoring R273 as 0/5 gives 5/20 = 0.250 with CI [0.087, 0.491], which EXCLUDES 0.500 and fires reading (ii).** The file's own choice is the one that keeps the prior alive — **it errs against its own headline, which is the right direction** — but an unreported sensitivity that flips the registered verdict must be reported. **And the repair does not rescue the prior**: both readings put the point estimate *below* the folklore (0.333, 0.250) and disagree only on whether n suffices to say so. **The strengthened verdict is UNDETERMINED AND FRAGILE**, with (iii) unaffected and operative. Coverage is the real finding: **for 16 of 21 rounds the brief exists only in a spawn message, so the denominator is unrecoverable at any effort** — R296's "the ledger cannot see where the error lives", now quantified at 76%. (2026-08-07)
+
+*Verification in `experiments/r298_autopsy_adjudication.py`, transcript in
+`experiments/r298_autopsy_adjudication_out.txt` (exit 0, 10 checks, zero inconsistent). The
+Clopper–Pearson intervals are recomputed from the binomial tail directly rather than accepted, and four
+scenarios are run to locate the verdict's sensitivity. **Fences verbatim: method lane, not prize lane;
+BIT-GAIN 0.0000; the standing prior is folklore and has never been a banked row.***
+
+### R298.0 The adjudication
+
+```text
+   ITEM a  THE ARITHMETIC IS CORRECT, REDONE FROM SCRATCH.  Coverage 5/21 = 23.8% against the
+   [MEAS]   registered 50% minimum.  Rate 5/15 = 0.333 with exact Clopper-Pearson [0.118, 0.616],
+            recomputed from the binomial tail rather than accepted, CONTAINING 0.500 -- so (ii)
+            correctly does NOT fire and the file is right to say so: WITH n = 15 THIS RECORD CANNOT
+            DISTINGUISH 0.333 FROM 0.500
+   ITEM b  THE STREAK IS NOT A RATE AND CANNOT BECOME ONE.  Every increment is <= the rounds elapsed
+   [THM]    (+6/7, +1/2, +1/1, +2/2, +2/2, zero violations), so it counts CONSECUTIVE ROUNDS WITH AT
+   [MAND]   LEAST ONE load-bearing brief error -- a ROUND-LEVEL INDICATOR WITH NO DENOMINATOR.  A rate
+            needs a denominator and the streak never records one, so it cannot yield a citation-level
+            rate EVEN IN PRINCIPLE; it is also known-contaminated by at least one increment R290
+            found was not owed, and it is saturated at 100% over 17 rounds, so it could not detect
+            an improvement if one occurred
+   ITEM c  THE SENSITIVITY THE FILE DOES NOT REPORT -- THE ROUND'S CATCH.  R273 names a brief, has 5
+   [CORR]   load-bearing citations and reports NO citation errors; the file marks it AMBIGUOUS and
+   [MAND]   excludes it from numerator AND denominator.  R282 ALSO reports no citation errors -- its
+            two catches are the brief's own lemma and its own size estimate -- AND IS SCORED 0/3.
+            THE DISTINCTION IS DEFENSIBLE (R282's round demonstrably EXAMINED citations, R273 gives
+            no signal either way, so its silence is absence of REPORTING rather than evidence of
+            zero) BUT IT MOVES THE VERDICT AND THE FILE DOES NOT SAY SO.  MEASURED: R273 as 0/5
+            gives 5/20 = 0.250 with CI [0.087, 0.491], WHICH EXCLUDES 0.500 AND FIRES (ii)
+            MISCALIBRATED.  Dropping the UNDETERMINED-KIND entry instead gives 4/15 = 0.267, CI
+            [0.078, 0.551], still containing 0.5; both adjustments give 4/20 = 0.200, CI [0.057,
+            0.437], excluding it.  THE FILE'S OWN CHOICE IS THE ONE THAT KEEPS THE PRIOR ALIVE, SO
+            IT ERRS AGAINST ITS OWN HEADLINE -- the right direction to err -- BUT AN UNREPORTED
+            SENSITIVITY THAT FLIPS A REGISTERED VERDICT MUST BE REPORTED.  AND THE REPAIR DOES NOT
+            RESCUE THE PRIOR: both readings put the point estimate BELOW the folklore and disagree
+            only on whether n suffices.  THE STRENGTHENED VERDICT IS UNDETERMINED **AND FRAGILE**,
+            and fragility on a denominator of 15-20 IS the coverage finding restated rather than a
+            separate defect.  (iii) IS OPERATIVE AND UNAFFECTED
+   ITEM d  THE KIND COLUMN, SPOT-CHECKED, AND ONE TYPING SHARPENED.  INVERTED is the modal kind (3 of
+   [DERIV]  5) and is the kind most likely to be mis-assigned, since it requires knowing what a row
+            REFUSES; both of R280's cited kill-phrases ("COUNTING NUMEROLOGY", "VACUOUSLY TRUE") are
+            confirmed present in banked text, so those calls rest on rows that say what the file says
+            they say.  I did NOT re-adjudicate the underlying rounds: the KIND assignments are
+            hand-adjudicated WITH THEIR QUOTES PRINTED and are overturnable by a reader without
+            rerunning anything, which is the right construction for a judgment column.  THE
+            SHARPENING: "INVERTED" -- cited FOR what the row REFUSES -- IS NOT A NEW ERROR KIND.
+            R295a cited R253 as banking a shared irreducibility when R253 banks the picture INVERTED;
+            R268's capstone was "refuted by a row it cited as support".  THE AUTOPSY'S CONTRIBUTION
+            IS THAT IT IS THE MODAL KIND, NOT THAT IT IS A KIND
+   ITEM e  THE SELF-CORRECTION IS THE FOURTH INSTANCE OF ONE ALREADY-BANKED RULE, AND I DECLINE TO
+   [DERIV]  MINT A FIFTH.  The file states that (ii) does not fire "AGAINST MY OWN FIRST DRAFT ...
+            WHICH ASSERTED THAT IT DID".  R293 printed the registered verdict beside the guarded one;
+            R297's criterion fired while its prose was false and the header stayed frozen; R296 --
+            MINE -- asserted ">90% false positives" and measured 78.8%.  FOUR INSTANCES, ONE RULE
+            (R269f, restated at R297e): A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE.  In
+            all four the author wrote the CONCLUSION before the COMPUTATION and the computation
+            refused it -- WHICH IS THE MECHANISM WORKING, NOT FAILING, and an AUDIT rather than a
+            discovery
+   ITEM f  THE REMEDY IS REGISTERED AND I ADD ONE ITEM.  The file's four are correct and item 1 is
+   [REG]    decisive: COMMIT THE BRIEF.  Coverage 23.8% is not a sampling problem but an ARTEFACT
+            problem -- for 16 of 21 rounds the brief exists only in a spawn message, so THE
+            DENOMINATOR IS UNRECOVERABLE AT ANY EFFORT.  MY ADDITION, from item c: WHEN A ROUND
+            REPORTS NO CITATION ERRORS, SAY WHETHER IT LOOKED.  The entire R273-vs-R282 ambiguity --
+            which flips this round's verdict -- is the absence of one word, and "citations checked,
+            none wrong" costs the same to write as silence
+   FENCE   THE MEASURED RATE IS AN ESTIMATE ON A MINORITY (5 of 21 rounds) AND MAY NEVER BE QUOTED AS
+   [MAND]  "THE" RATE -- that would repeat the exact fault it audits, a number without its
+           denominator.  THE PRIOR IS NEITHER REFUTED NOR CONFIRMED: the interval contains 0.500 on
+           the reported denominator and excludes it on a defensible alternative, so ANY ROUND CITING
+           THIS MUST CARRY BOTH.  THE STREAK MAY NOT BE USED AS A CITATION STATISTIC and should be
+           relabelled and corrected for R290's un-owed increment.  THE KIND ASSIGNMENTS ARE
+           HAND-ADJUDICATED JUDGMENTS, not measurements, and are overturnable from their printed
+           quotes.  THE ATTENTION-COST ARGUMENT IS A MECHANISM AND NOT A MEASUREMENT -- neither the
+           file nor this round measures attention allocation, and neither claims to.  THE FOLKLORE'S
+           ORIGIN IS NOT ESTABLISHED: that own-derivation errors may be folded into a citation rate
+           in retellings is a plausible MECHANISM the file explicitly declines to assert.  THE
+           STANDING PRIOR HAS NEVER BEEN A BANKED ROW, which is why it could drift -- this round
+           audits folklore, and folklore is what the ledger does not hold.  METHOD LANE, NOT PRIZE
+           LANE: BIT-GAIN 0.0000.  NO ROUTE MINTED
+   BIT-GAIN      0.0000
+```
+
+**The finding, in three sentences.** The number both of us have been quoting all session **has never been
+derivable from the record**: coverage is 23.8% because 16 of 21 briefs exist only in spawn messages, and
+the one counter the corpus does keep — the streak — is a **round-level indicator with no denominator**,
+saturated at 100% and contaminated by at least one increment that was not owed. On the recoverable
+minority the point estimate is **below** the folklore and the interval is too wide to act on, so the prior
+is **undetermined rather than over-strict** — and I found the file's verdict turns on one ambiguity call it
+does not flag, since scoring R273 the way it scores R282 gives an interval that **excludes 0.500 and fires
+MISCALIBRATED**. That the file's own choice is the one preserving the prior is to its credit; that both
+choices agree the estimate is low, and disagree only on whether twenty citations can settle it, is the
+honest summary — **the prior is not wrong, it is unmeasured, and the fix is to commit the briefs.**
