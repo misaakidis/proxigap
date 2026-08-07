@@ -17269,6 +17269,11 @@
           "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
           "kind": "needs",
           "under": "Item (e), the pre-registration handling: \"A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE ... SAME SHAPE AS R293's GUARD FINDING one round earlier, so TWO INSTANCES OF R269f's RULE -- CONFIRMED, NOT MINTED.\" R269f is the banked rule both instances confirm."
+        },
+        {
+          "to": "THE.ZERO.FRACTION.IS.AN.EXACT.FUNCTION.OF.THE.LEDGER.SO.CONDENSATION.IS.FORCED.AND.THE.REGISTER.CLOSES.INFEASIBLE",
+          "kind": "needs",
+          "under": "The paired instance of R269f's rule: this round's frozen header and refuted prose are \"SAME SHAPE AS R293's GUARD FINDING one round earlier\" — R293's guard was corrected for a structural defect without being tuned to an outcome, and the two together are what makes the rule confirmed rather than re-minted."
         }
       ]
     },
@@ -17329,6 +17334,21 @@
         {
           "to": "THE.TWO.RELATIONS.LINTER.IS.REFUSED.BECAUSE.A.SEPARATION.AND.A.CROSSING.ARE.SYNTACTICALLY.IDENTICAL",
           "kind": "measures"
+        },
+        {
+          "to": "THE.ABSENCE.GRADING.RULE.BANKS.AS.A.STANDING.LOOKUP.CALIBRATED.ON.R252S.TWO.VERDICTS.UNTUNED",
+          "kind": "needs",
+          "under": "Item (e), and the reason no fifth rule is minted: \"FOUR INSTANCES, ONE RULE (R269f, restated at R297e): A PRE-REGISTRATION BINDS ITS CRITERION, NOT ITS PROSE. In all four the author wrote the CONCLUSION before the COMPUTATION and the computation refused it -- THE MECHANISM WORKING, NOT FAILING.\" R269f is the banked rule; this row is its fourth confirmed instance, including one the reasoner charges against itself (R296's \">90%\" against a measured 78.8%)."
+        },
+        {
+          "to": "TRANSLATIONS.MOVE.THE.VALUE.AND.UNITS.MOVE.THE.FUNCTIONAL.AND.THE.EIGHT.ARE.PHASE.LOCKED.TO.THE.ANGULAR.LATTICE",
+          "kind": "needs",
+          "under": "Instance 2 of the four: \"R297's criterion fired while its prose was false\" — R297e is where R269f's rule is restated, and this row cites that restatement as the governing form. The four instances are R293, R297, R296 (the reasoner's own) and this file's own draft."
+        },
+        {
+          "to": "THE.WOLFRAM.COMPARISON.CROSSES.ONE.PAIR.OF.RELATIONS.THREE.TIMES.AND.THE.FORWARD.RUN.IS.MAXIMALLY.REDUCIBLE",
+          "kind": "needs",
+          "under": "Item (d)'s sharpening, and the edge that makes the error-kind typing reachable from the round it types: \"'INVERTED' -- cited FOR what the row REFUSES -- IS NOT A NEW ERROR KIND (R295a cited R253 as banking a shared irreducibility when R253 banks the picture INVERTED ...), SO THE CONTRIBUTION IS THAT IT IS THE MODAL KIND, NOT THAT IT IS A KIND.\" R295 is the named exemplar of the modal kind."
         }
       ]
     }
