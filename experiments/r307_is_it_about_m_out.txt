@@ -1,0 +1,193 @@
+
+==============================================================================
+0.  BAND AND EXHAUSTIVENESS CERTIFICATES (R289: everything re-derived)
+==============================================================================
+  band p = 1 mod 64 in [64, 4n^2 = 16384]: 65 primes
+  OK   the 65-prime band is re-derived, not carried  | 65
+    m=2 : sum_k C(32,k)C(32,2-k) = 2016            C(64,2) = 2016            MATCH=True
+    m=3 : sum_k C(32,k)C(32,3-k) = 41664           C(64,3) = 41664           MATCH=True
+    m=4 : sum_k C(32,k)C(32,4-k) = 635376          C(64,4) = 635376          MATCH=True
+    m=5 : sum_k C(32,k)C(32,5-k) = 7624512         C(64,5) = 7624512         MATCH=True
+    m=6 : sum_k C(32,k)C(32,6-k) = 74974368        C(64,6) = 74974368        MATCH=True
+    m=7 : sum_k C(32,k)C(32,7-k) = 621216192       C(64,7) = 621216192       MATCH=True
+    m=8 : sum_k C(32,k)C(32,8-k) = 4426165368      C(64,8) = 4426165368      MATCH=True
+  OK   m=8 meet-in-the-middle decomposition is EXHAUSTIVE by certificate
+  OK   the MITM certificate holds for every m swept
+
+==============================================================================
+1.  THE CORRECTION m = 6 DID NOT NEED -- crystalline sets and short orbits
+==============================================================================
+    m=2 : Lambda_0 =    0 crystalline sets,   0 crystalline orbits
+    m=3 : Lambda_0 =    0 crystalline sets,   0 crystalline orbits
+    m=4 : Lambda_0 =   16 crystalline sets,   1 crystalline orbits
+    m=5 : Lambda_0 =    0 crystalline sets,   0 crystalline orbits
+    m=6 : Lambda_0 =    0 crystalline sets,   0 crystalline orbits
+    m=7 : Lambda_0 =    0 crystalline sets,   0 crystalline orbits
+    m=8 : Lambda_0 =  120 crystalline sets,   8 crystalline orbits
+  OK   Lambda_0 = 0 at m = 6, as banked and as R306 assumed
+  OK   Lambda_0 = 16 at m = 4 and 120 = C(16,2) at m = 8 -- NONZERO, so N_sp = raw/n would be WRONG at both
+  OK   Lambda_0 = 0 at every odd m (a union of antipodal pairs has even size)
+
+==============================================================================
+2.  THE SWEEPS -- m = 2,3,4,5,6,7 here; m = 8 from the long job
+==============================================================================
+    m=2 swept over all 65 primes
+    m=3 swept over all 65 primes
+    m=4 swept over all 65 primes
+    m=5 swept over all 65 primes
+    m=6 swept over all 65 primes
+    m=7 swept over all 65 primes
+    m=8 read from the long job: 65 of 65 primes complete
+  OK   m=8 coverage is stated explicitly, not silently capped  | 65 of 65 primes
+
+  R306's anchor re-derived: (64,6,7937) raw=192, total orbits=3, N_sp=3
+  OK   N_sp(64,6,7937) = 3 reproduces, now with the Burnside orbit count rather than raw/n  | (192, 3, 3)
+
+==============================================================================
+3.  PER-m STATISTICS -- THE TAIL, NEVER THE RATIO (R306, binding)
+==============================================================================
+
+  m = 2   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :      0.002
+    observed TOTAL sporadic orbits over the band             :          0
+    smallest per-prime Poisson tail : p = 193, N_sp = 0, mu = 0.00085, P = 1.000e+00
+    BONFERRONI over the band        : 6.500e+01   -> not significant at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : NONE
+
+  m = 3   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :      0.038
+    observed TOTAL sporadic orbits over the band             :          0
+    smallest per-prime Poisson tail : p = 193, N_sp = 0, mu = 0.01748, P = 1.000e+00
+    BONFERRONI over the band        : 6.500e+01   -> not significant at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : NONE
+
+  m = 4   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :      0.575
+    observed TOTAL sporadic orbits over the band             :          0
+    smallest per-prime Poisson tail : p = 193, N_sp = 0, mu = 0.26652, P = 1.000e+00
+    BONFERRONI over the band        : 6.500e+01   -> not significant at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : NONE
+
+  m = 5   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :      6.896
+    observed TOTAL sporadic orbits over the band             :          7
+    smallest per-prime Poisson tail : p = 193, N_sp = 5, mu = 3.19829, P = 2.191e-01
+    BONFERRONI over the band        : 1.424e+01   -> not significant at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : NONE
+
+  m = 6   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :     67.809
+    observed TOTAL sporadic orbits over the band             :         81
+    smallest per-prime Poisson tail : p = 7937, N_sp = 3, mu = 0.01860, P = 1.057e-06
+    BONFERRONI over the band        : 6.870e-05   -> SIGNIFICANT at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : [(4993, 1), (7937, 3), (14657, 1), (15809, 1)]
+
+  m = 7   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :    561.843
+    observed TOTAL sporadic orbits over the band             :        545
+    smallest per-prime Poisson tail : p = 15809, N_sp = 4, mu = 0.03884, P = 9.190e-08
+    BONFERRONI over the band        : 5.974e-06   -> SIGNIFICANT at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : [(4289, 1), (4481, 1), (4801, 1), (5569, 1), (7937, 2), (9857, 1), (13441, 1), (14081, 1), (14657, 2), (15809, 4)]
+
+  m = 8   (65 primes)
+    expected TOTAL sporadic orbits over the band (sum of mu) :   4003.129
+    observed TOTAL sporadic orbits over the band             :       4121
+    smallest per-prime Poisson tail : p = 7937, N_sp = 24, mu = 1.09783, P = 1.110e-16
+    BONFERRONI over the band        : 7.216e-15   -> SIGNIFICANT at 0.05
+    large-p primes (p > n^2) with N_sp > 0 : [(4289, 1), (4481, 1), (4673, 5), (4801, 4), (4993, 5), (5569, 2), (5953, 3), (6337, 1), (6977, 2), (7297, 2), (7489, 3), (7681, 1), (7873, 1), (7937, 24), (8641, 1), (9473, 1), (9601, 2), (10177, 3), (10369, 1), (10753, 2), (11329, 1), (11393, 1), (11777, 1), (11969, 1), (12097, 1), (12161, 1), (13121, 2), (13249, 1), (13313, 1), (13441, 1), (13697, 1), (14081, 2), (14593, 3), (14657, 5), (15809, 4), (16001, 1)]
+
+==============================================================================
+4.  R269 ABSENCE DISCIPLINE -- is a clean m NON-EMPTY BY CONSTRUCTION?
+==============================================================================
+  The brief requires that a clean m be shown to have a non-empty candidate
+  population before the zero is read as evidence.  The candidate population is measured
+  by the expected total number of sporadic orbits over the whole band, sum_p mu(p):
+    m=2 : sum_p mu =      0.002  observed      0   -> a clean result would be UNINFORMATIVE -- the null predicts ~zero anyway
+    m=3 : sum_p mu =      0.038  observed      0   -> a clean result would be UNINFORMATIVE -- the null predicts ~zero anyway
+    m=4 : sum_p mu =      0.575  observed      0   -> a clean result would be UNINFORMATIVE -- the null predicts ~zero anyway
+    m=5 : sum_p mu =      6.896  observed      7   -> a clean result would be INFORMATIVE
+    m=6 : sum_p mu =     67.809  observed     81   -> a clean result would be INFORMATIVE
+    m=7 : sum_p mu =    561.843  observed    545   -> a clean result would be INFORMATIVE
+    m=8 : sum_p mu =   4003.129  observed   4121   -> a clean result would be INFORMATIVE
+  OK   R269 FIRES ON m = 4: its candidate population is EMPTY BY CONSTRUCTION (sum_p mu < 1 over the entire band), so the zero cannot be read as evidence of m-dependence  | sum_p mu = 0.575 at m=4, so the density null itself predicts ~zero
+
+    BUT m = 4 IS NOT WHOLLY BLIND, AND THE DISTINCTION MATTERS.  A SINGLE sporadic
+    orbit at a large prime would have been detected: at p = 7937, mu_4 = 1.576e-04, so
+    N_sp = 1 there would give a tail of 1.576e-04 and a Bonferroni of 1.024e-02 -- significant.
+    So the m = 4 zero REFUTES an ADDITIVE anomaly (the m=6 excess of +3 orbits, or the
+    m=8 excess of +23, transplanted to m=4 would be blindingly visible) and is entirely
+    CONSISTENT with a MULTIPLICATIVE one (an excess proportional to mu would be
+    0.0034 orbits at m=4 -- undetectable).  THAT is what a clean m=4 does and does not
+    buy.
+  OK   m = 2 and m = 3 do NOT, so any zero there is uninformative by construction  | m=2 sum mu = 0.0018, m=3 sum mu = 0.0377
+
+==============================================================================
+4b.  THE DECISIVE TABLE -- ONE PRIME, EVERY m
+==============================================================================
+  If the effect is about m, it should appear at some m and not others.  If it is
+  about the PRIME, it should appear at every m where the sweep has the power to see it.
+  Fixing p = 7937 and varying m:
+      m     mu(7937)     N_sp    Poisson tail    Bonferroni(65)
+      2    5.000e-07      0    1.000e+00      6.500e+01   
+      3    1.033e-05      0    1.000e+00      6.500e+01   
+      4    1.576e-04      0    1.000e+00      6.500e+01   
+      5    1.891e-03      0    1.000e+00      6.500e+01   
+      6    1.860e-02      3    1.057e-06      6.870e-05   SIGNIFICANT
+      7    1.541e-01      2    1.072e-02      6.967e-01   
+      8    1.098e+00     24    1.110e-16      7.216e-15   SIGNIFICANT
+
+    p = 7937 is significant at m = [6, 8]
+    m values with a readable population at all : [5, 6, 7, 8]
+  OK   p = 7937 reaches Bonferroni significance at m = 6 AND m = 8 -- so the effect is NOT confined to one m, and m = 8 is a pure power of two  | significant at m = [6, 8]; readable m = [5, 6, 7, 8]
+    MY OWN OVERREACH, CAUGHT BY MY OWN CHECK AND RECORDED (R299g, third time this
+    session).  I drafted "7937 is anomalous at EVERY readable m except 5".  FALSE: at
+    m = 7 its tail is 1.07e-02 and its Bonferroni 6.97e-01 -- ELEVATED (N_sp = 2 against
+    mu = 0.154) BUT NOT SIGNIFICANT.  The honest statement is the one above plus the
+    recurrence below, and the recurrence is the stronger evidence anyway.
+  AND THE SAME PRIMES RECUR ACROSS m.  The large-p primes carrying N_sp > 0 at
+  m = 6, 7 and 8 overlap heavily -- 7937, 14657 and 15809 appear in all three lists,
+  and 7937 is the top prime at both m = 6 and m = 8.  A property of m would not pick
+  out the same three primes three times.
+    m=6 top large-p primes by N_sp: [(7937, 3), (15809, 1), (14657, 1)]
+    m=7 top large-p primes by N_sp: [(15809, 4), (14657, 2), (7937, 2)]
+    m=8 top large-p primes by N_sp: [(7937, 24), (14657, 5), (4993, 5)]
+    primes with N_sp > 0 at large p in ALL of m = 6,7,8 : [7937, 14657, 15809]
+  OK   7937, 14657 and 15809 all carry N_sp > 0 at large p at every one of m = 6,7,8  | [7937, 14657, 15809]
+
+==============================================================================
+5.  THE PRE-REGISTERED HYPOTHESIS H, AND THE COSTUME CHECK
+==============================================================================
+  H (pre-registered): the anomaly tracks the ODD PART of m; pure powers of two
+  (m = 4, 8) are clean, m with an odd factor (6, 10, 12) is not.
+  Banked rival: THE_RESIDUE section 6, "epsilon = 0 when d_0 | m, else 1.25-7.71",
+  with d_0 = d0(w=2) = 4.  So the rival partitions by 4 | m.
+     m   odd part   H predicts   4|m ?  epsilon-rival predicts   MEASURED
+     2       1      clean        no     anomalous              clean
+     3       3      anomalous    no     anomalous              clean
+     4       1      clean        yes    clean                  clean
+     5       5      anomalous    no     anomalous              clean
+     6       3      anomalous    no     anomalous              SIGNIFICANT
+     7       7      anomalous    no     anomalous              SIGNIFICANT
+     8       1      clean        yes    clean                  SIGNIFICANT
+  OK   on {4,6,8} H and the banked epsilon/d_0 rule give the IDENTICAL partition, so the brief's own costume-check FIRES
+  OK   H IS REFUTED: m = 8 is a pure power of two and is the MOST significant cell of the sweep, and m = 5 has an odd factor and a readable population and is clean  | H fails at m = [5, 8] (readable cells only)
+  OK   THE BANKED epsilon/d_0 RIVAL IS REFUTED TOO, on the same two cells  | rival fails at m = [5, 8]
+  THE COSTUME CHECK FIRES.  On {4,6,8} "odd part is 1" and "4 divides m" are the
+  SAME predicate, so H is not distinguishable there from the banked epsilon/d_0 fact.
+  They separate at m = 2 (odd part 1 -> H says clean; 4 does not divide 2 -> rival says
+  anomalous) and at m = 12 (4 | 12 -> rival says clean; odd part 3 -> H says anomalous).
+  m = 2 IS CHEAP AND IS SWEPT HERE; m = 12 is not affordable.
+    m = 2 measured: sum_p mu = 0.00182, observed 0, Bonferroni 6.500e+01
+
+==============================================================================
+6.  R297 OVER-MERGING CONTROL ON H, AND THE DEGREES OF FREEDOM
+==============================================================================
+    m values swept          : [2, 3, 4, 5, 6, 7, 8]
+    m values SIGNIFICANT    : [6, 7, 8]
+    m values with a readable (non-empty) population : [5, 6, 7, 8]
+  OK   H is tested against 7 values of m, of which 4 have a readable population -- state the discriminating power honestly  | readable: [5, 6, 7, 8]
+
+==============================================================================
+SUMMARY
+==============================================================================
+  16 checks, 0 inconsistent
