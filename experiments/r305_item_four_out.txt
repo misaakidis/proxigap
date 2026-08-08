@@ -1,0 +1,332 @@
+
+==============================================================================
+1  THE CRITERION, FROM THE ROW'S OWN `form` FIELD
+==============================================================================
+
+  form:  (q/2)*log2|F| >= phi(n)*(1 + 0.5*log2 t)  ==>  RigidPair at p
+
+  ITS TWO INGREDIENTS, from the row's items (3) and (4):
+    (3)  a band collision forces p^(q/2) | N(x_1)   -- the multiplicity half
+    (4)  |N(x_1)| <= (2 sqrt t)^phi(n)              -- the archimedean half
+  and p^(q/2) > (2 sqrt t)^phi with p^(q/2) | N(x_1) forces N(x_1) = 0.
+
+  Taking log2 of  p^(q/2) >= (2 sqrt t)^phi  gives exactly the form field,
+  since log2(2 sqrt t) = 1 + 0.5 log2 t.  RE-DERIVED, NOT READ OFF.
+
+  NOTE ON q/2.  The row's item (3) says q/2 "is exactly the number of odd
+  rows".  #odd r in [1,q] = ceil(q/2), which differs from q/2 at ODD q --
+  and item (7)'s five cells all have ODD q.  The printed table is checked
+  against BOTH readings in section 4.
+
+
+==============================================================================
+2  THE KNIFE EDGE, AND WHAT THE DEFICIT FACTOR IS
+==============================================================================
+  prize cell, re-derived from R288: n = 2^20, t = 520,192, q = 4096, log2|F| = 256
+    q * log2|F| = 4096 * 256 = 1,048,576
+    n           = 1,048,576
+    EQUAL: True   -- THE KNIFE EDGE IS EXACT
+
+  THE DEFICIT IS AN IDENTITY, NOT A COINCIDENCE -- PROVED, NOT TABULATED:
+    phi(n) = n/2 for n = 2^v, so the knife edge q log2|F| = n gives
+        LHS = (q/2) log2|F| = n/2 = phi(n)   EXACTLY
+    while RHS = phi(n)(1 + 0.5 log2 t).  Hence
+        deficit = RHS/LHS = 1 + 0.5 log2 t   FOR EVERY t, IDENTICALLY.
+
+           t   coordinator   1+0.5log2 t       RHS/LHS   agree
+           2        1.5000        1.5000        1.5000    True
+       2,049        6.5004        6.5004        6.5004    True
+       8,192        7.5000        7.5000        7.5000    True
+     262,128       10.0000       10.0000       10.0000    True
+     520,192       10.4943       10.4943       10.4943    True
+
+  THE COORDINATOR'S ARITHMETIC RE-DERIVED AND CONFIRMED, all five rows.
+
+  THE t = 1 BOUNDARY, AND THE ROW IS WRONG THERE.  The criterion at the
+  knife edge reads 1 >= 1 + 0.5 log2 t, i.e. log2 t <= 0, i.e. t <= 1.
+    t = 1: 1 >= 1.0 -> True  -- IT FIRES (with equality)
+    t = 2: 1 >= 1.5 -> False
+  SO 'IMPOSSIBLE FOR ANY t >= 1' IS FALSE AT t = 1; the correct
+  statement is IMPOSSIBLE FOR ANY t >= 2.  A boundary error, not a
+  load-bearing one (the prize has t = 520192), but it is in a THM.
+
+==============================================================================
+3  WHAT ITEM (4) ACTUALLY IS -- AND IT SETTLES PART ONE
+==============================================================================
+
+  ITEM (4) IS ROUTE S.  Not an analogue of it, not a cousin -- it IS
+  Rigidity15.orbit_rigid_of_mult_of_norm_lt with both hypotheses discharged:
+
+      hmult  : p^(q/2) | sepRes(...)      <- item (3), from the band collision
+      hsize  : |sepRes(...)| < p^(q/2)    <- item (4)'s archimedean half
+      both   => sepRes = 0 => cyclotomic | twistPoly => RigidPair
+
+  R302 established that route S's hsize at the prize reads GM < 2 against an
+  available GM <= 2 sqrt t.  ITEM (4)'s DEFICIT FACTOR IS log2 OF EXACTLY
+  THAT RATIO:
+
+      deficit = 1 + 0.5 log2 t = log2(2 sqrt t) = log2(GM_available / GM_required)
+
+  SO THE 'FACTOR 10' AND R302's 'FACTOR 721 IN GM' ARE ONE QUANTITY IN TWO
+  UNITS -- 10.4943 bits per conjugate against 2^9.4943 = 721.2 in GM.
+
+    R302's GM shortfall factor : 721.2
+    log2 of it                 : 9.4943
+    item (4) deficit           : 10.4943
+    difference                 : 0.0e+00  (the '1' is the base-2 in 2 sqrt t)
+
+  CONSEQUENCE FOR PART ONE, AND IT DECIDES BETWEEN THE ROW'S THREE GRADES.
+  R301 measured the archimedean bound ATTAINED EXACTLY at 2^24, 2^48, 2^96,
+  2^192, and R282e independently characterised its attaining t-set as
+  {1,2,3,7}.  THE BOUND IS TIGHT.  So the deficit is not the slack of a lossy
+  estimate that a better analysis could shrink -- IT IS THE TRUE VALUE.
+
+  THE ROW'S GRADE (a) IS FALSE.  "The first route in the program whose failure
+  is a QUANTITATIVE SHORTFALL rather than a structural impossibility" and
+  WHY_CLOSED's "failure is quantitative, factor 10 in log2|F|" both misstate
+  the failure mode: a shortfall that equals an ATTAINED bound is not
+  quantitative slack.  GRADES (b) AND (c) ARE RIGHT, and (c) -- "the 10x is
+  not slack" -- is the sentence that should have been WHY_CLOSED.
+
+  AND MY OWN R304 REGISTER NEEDS THE SAME CORRECTION: I registered item (4)
+  as "the only genuine sufficient condition in EITHER route".  It is genuine,
+  and it is ROUTE S's, already adjudicated dead at the prize by R302.  It is
+  not a third route and I should not have implied one.
+
+
+==============================================================================
+4  ITEM (7)'s FIVE CELLS -- FIRING VALUES RE-DERIVED
+==============================================================================
+  p = 12289: prime = True, p mod 32 = 1, p mod 64 = 1  (admissible at both n)
+  log2 p = 13.585080
+
+              cell  LHS ceil(q/2)   LHS q/2      RHS  row LHS  row RHS  fires
+        (32,4) q=5           40.8      34.0     32.0     40.8     32.0    YES
+        (32,8) q=5           40.8      34.0     40.0     40.8     40.0    YES
+       (32,16) q=7           54.3      47.5     48.0     54.3     48.0    YES
+       (64,8) q=11           81.5      74.7     80.0     81.5     80.0    YES
+      (64,16) q=15          108.7     101.9     96.0    108.7     96.0    YES
+
+  THE ROW'S PRINTED TABLE REPRODUCES EXACTLY UNDER ceil(q/2) AND NOT
+  UNDER q/2 -- consistent with item (3)'s 'q/2 is exactly the number of
+  odd rows', since #odd r in [1,q] = ceil(q/2).  Under the LITERAL
+  `form` field (q/2) THREE OF THE FIVE CELLS DO NOT FIRE:
+      (32,8) q=5: fires under ceil(q/2), NOT under q/2
+      (32,16) q=7: fires under ceil(q/2), NOT under q/2
+      (64,8) q=11: fires under ceil(q/2), NOT under q/2
+  THE TABLE IS RIGHT AND THE `form` FIELD IS THE THING THAT NEEDS THE
+  CEILING WRITTEN INTO IT.  Re-derived, not trusted: R285's arithmetic
+  was wrong by 26x while its verdict survived.
+
+==============================================================================
+5  THE VACUITY THEOREM -- CAN ITEM (7)'s TEST DISCRIMINATE AT ALL?
+==============================================================================
+
+  R304 banked that an empty check is not a check.  The deeper question here
+  is not whether the candidate SUBSETS exist -- they obviously do -- but
+  whether a COLLIDING pair could have been expected at all.  If the first
+  moment already predicts zero, then observing zero confirms nothing beyond
+  the null, and item (7)'s "refutes the criterion outright" is unreachable.
+
+  THEOREM (derived here).  Let M = C(n,t)C(n-t,t) be the ordered disjoint
+  pair count and E = M * p^(-q) the annealed expected number of band
+  collisions (R85's model).  If the criterion FIRES then
+
+      q log2 p  >=  2 phi(n) (1 + 0.5 log2 t)  =  n (1 + 0.5 log2 t)
+
+  while  log2 M <= 2 log2 C(n,t) <= 2 n H(t/n).  Therefore
+
+      log2 E  <=  n [ 2 H(t/n) - 1 - 0.5 log2 t ].
+
+  The bracket is NEGATIVE for every t >= 4 (since H <= 1 gives
+  2H - 1 - 0.5 log2 t <= 1 - 0.5 log2 t <= 0 at t >= 4).  SO THE CRITERION
+  CANNOT FIRE AT ANY CELL WITH t >= 4 WHERE A BAND COLLISION IS EXPECTED.
+
+  MY OWN ERROR IN THIS DERIVATION, CAUGHT BY MY OWN NUMBERS AND RECORDED
+  RATHER THAN EDITED OUT.  The step above uses q/2, but section 4 established
+  that firing is under ceil(q/2), and all five cells have ODD q -- the exact
+  slip I had just flagged in the row.  I noticed because the printed log2 E
+  at (32,8) came out ABOVE my own bound (-25.11 against -28.08), which is
+  impossible if the derivation is right.  THE REPAIR: for odd q, firing gives
+  (q+1) log2 p >= n(1 + 0.5 log2 t), so
+
+      log2 E  <=  n [ 2 H(t/n) - 1 - 0.5 log2 t ]  +  log2 p.
+
+  The conclusion is unchanged at all five cells and the bound is now correct.
+
+              cell     log2 M   q log2 p       log2 E   q/2 bound  ceil bound  valid
+        (32,4) q=5      29.46      67.93       -38.47      -29.21      -15.63   True
+        (32,8) q=5      42.81      67.93       -25.11      -28.08      -14.49   True
+       (32,16) q=7      29.16      95.10       -65.93      -32.00      -18.41   True
+       (64,8) q=11      62.45     149.44       -86.99      -90.42      -76.84   True
+      (64,16) q=15      89.83     203.78      -113.94      -88.16      -74.57   True
+
+  log2 E ranges from -25.11 to -113.94 -- EVERY CELL
+  IS AT LEAST 25 BITS BELOW E = 1, and the corrected bound holds at
+  all five.
+  SO ZERO IS WHAT THE NULL PREDICTS TOO, AND FINDING ZERO CANNOT
+  DISCRIMINATE THE THEOREM FROM CHANCE.  ITEM (7)'s FALSIFIER IS
+  STRUCTURALLY UNREACHABLE -- not by an accident of these five cells
+  but by the theorem above, which follows from the criterion's OWN
+  inequality.  THE CRITERION FIRES ONLY WHERE THE FIRST MOMENT ALREADY
+  GIVES ZERO.
+
+  ANALOGY NAMED AND FENCED, NOT COMPOSED: this is the same SHAPE as the
+  relaxation barrier banked at R300-addendum/R303 ('non-vacuous exactly
+  when the first moment already suffices'), but a DIFFERENT MECHANISM
+  -- that row is about containment certificates and lattice point
+  counts, this is about an archimedean height against a multiplicity.
+  Two routes failing the same way is worth recording; the composition
+  is NOT made and no row is cited as implying the other.
+
+==============================================================================
+6  RUNNING ITEM (7) ANYWAY, EXHAUSTIVELY WHERE THAT IS POSSIBLE
+==============================================================================
+
+  Section 5 says a zero cannot discriminate.  The searches are still run,
+  because "the criterion is a theorem" and "no counterexample exists" are
+  different statements and only the second is checkable -- and because a
+  NONZERO would refute a THM regardless of what the null predicts.
+
+  EVERY SEARCH IS PRECEDED BY A POSITIVE CONTROL ON THE SAME MACHINERY at a
+  cell where E >> 1, so that a zero is read against a demonstrated ability to
+  find collisions.  R269, and R304's own self-caught vacuous pass.
+
+  POSITIVE CONTROL -- same code, a cell where the null expects many:
+    (32,4) q=2 p=97: log2 E = +16.3  ->  35,960 subsets, 39,228 colliding disjoint pairs, 39,152 NON-BLOCK
+      witness non-block collision: A=[0, 1, 2, 4] B=[3, 5, 18, 20]
+    (32,4) q=1 p=97: log2 E = +22.9  ->  35,960 subsets, 200,001 colliding disjoint pairs, 200,001 NON-BLOCK
+      witness non-block collision: A=[0, 1, 2, 3] B=[4, 5, 9, 23]
+    THE MACHINERY FINDS COLLISIONS WHEN THEY EXIST.  Control passed.
+
+  ITEM (7), CELL 1 -- (32,4) q=5 p=12289, EXHAUSTIVE:
+    35,960 4-subsets enumerated (= C(32,4) = 35,960, complete: True)
+    equal-syndrome DISJOINT pairs : 0
+    of which NON-BLOCK            : 0
+    CRITERION HOLDS AT THIS CELL  : True
+
+  ITEM (7), CELL 2 -- (32,8) q=5 p=12289, EXHAUSTIVE (numpy):
+    10,518,300 8-subsets enumerated (= C(32,8) = 10,518,300, complete: True)
+    adjacent equal-syndrome neighbours in sorted order : 3
+    equal-syndrome DISJOINT pairs : 3
+    of which NON-BLOCK            : 0
+    CRITERION HOLDS AT THIS CELL  : True
+
+  ITEM (7), CELL 3 -- (32,16) q=7 p=12289, EXHAUSTIVE BY
+  MEET-IN-THE-MIDDLE.  At t = 16, n = 32 we have 2t = n, so EVERY
+  coordinate is nonzero: c is in {+-1}^32 with exactly 16 of each.
+  Splitting the 32 positions into two halves of 16 gives 2^16 sign
+  patterns per half, and the pair condition factorises exactly.
+    half-B patterns hashed : 65,536  (distinct keys 65,536)
+    half-A patterns scanned: 65,536
+    band-colliding pairs (all of them, exhaustive) : 6
+    of which NON-BLOCK                            : 0
+    CRITERION HOLDS AT THIS CELL                  : True
+
+  ITEM (7), CELLS 4 AND 5 -- NOT EXHAUSTIVELY SEARCHABLE, WITH THE
+  COUNTS STATED RATHER THAN CAPPED SILENTLY:
+    (64,8) q=11: C(64,8) = 4,426,165,368 subsets = 2^32.0
+      meet-in-the-middle on the difference vector needs ~2^44.4 half-patterns
+      log2 E = -87.0, so a RANDOM search would need ~2^87 samples to expect one hit
+    (64,16) q=15: C(64,16) = 488,526,937,079,580 subsets = 2^48.8
+      meet-in-the-middle on the difference vector needs ~2^50.7 half-patterns
+      log2 E = -113.9, so a RANDOM search would need ~2^114 samples to expect one hit
+    THE SEARCH AT THESE CELLS IS NOT MERELY INFEASIBLE, IT IS
+    POINTLESS, AND SECTION 5 SAYS WHY: the null already predicts zero
+    by 87 and 114 bits.  Reporting a sampled zero here would be
+    exactly the vacuous pass the brief warned against.
+
+==============================================================================
+7  THE THREE SMALLER ITEMS
+==============================================================================
+
+(1) "THE THIRD APPEARANCE OF q*log2|F| = n" -- CONSISTENT, NOT INDEPENDENTLY
+    VERIFIED, AND THE SWEEP FOUND SOMETHING BETTER.  31 ledger rows mention
+    the knife edge.  I did not date them all, so "third" is not confirmed
+    here; but UNIVERSALITY.NO.COMPLEXITY.FLOOR (THM) independently writes
+    "the prize's DEFINING knife-edge relation q log2|F| = n, ITS FIFTH
+    APPEARANCE", so the corpus does maintain a running count and a later row
+    numbering it fifth is consistent with this row numbering it third.
+    GRADED: CONSISTENT, UNVERIFIED.  Not a defect.
+
+    AND THE SWEEP CHANGES PART ONE'S VERDICT, WHICH IS WHY IT WAS WORTH
+    RUNNING.  Two rows settle whether the knife edge is an accident of the
+    prize point or a property of the construction:
+      PROVENANCE.THE.KNIFE.EDGE.IS.A.PARAMETER.IDENTITY (MEASURED):
+        "the knife-edge q log2 p = n is an IDENTITY IN THE PARAMETERS"
+      THREE.HALVES.ARE.D0.EQUALS.2Q (THM):
+        "q = n/log2 p = 2^12 is FORCED to be a 2-power ... the knife-edge
+         identity is the cause of three of the four halves"
+      UNIVERSALITY.NO.COMPLEXITY.FLOOR (THM):
+        "the prize's DEFINING knife-edge relation"
+    SO q IS NOT A FREE PARAMETER THAT HAPPENS TO LAND ON THE EDGE -- IT IS
+    DEFINED AS n/log2|F|.  The criterion therefore reads 1 >= 1 + 0.5 log2 t
+    NOT AT ONE POINT BUT ACROSS THE WHOLE PRIZE FAMILY, for every (n,|F|).
+    THE FAILURE IS STRUCTURAL FOR THE FAMILY, WHICH IS STRICTLY STRONGER THAN
+    THE BRIEF'S PRE-REGISTERED "the prize's own parameters sit exactly on the
+    knife edge" -- they do not merely sit there, THEY ARE PUT THERE BY THE
+    DEFINITION OF q.
+
+(2) IS ITEM (6)'s FALSIFIER A VACUOUS PASS OF THE KIND R304 BANKED?  NO, AND
+    THE DISTINCTION IS EXACTLY THE ONE THIS ROUND IS ABOUT.  Item (6) tests
+    v_ell(N(x_1)) >= #{odd r <= q} -- that is item (3)'s MULTIPLICITY claim,
+    not item (4)'s CRITERION -- on 105 testable instances with ZERO
+    violations.  Its population is NON-EMPTY and its prediction is
+    NON-TRIVIAL there, because those witnesses have N(x_1) != 0.  "Survives
+    WITHOUT FIRING" is the row correctly saying that a DIFFERENT statement
+    (the criterion) is not satisfied at those cells; it is not saying its own
+    test was empty.  THE ROW'S WORDING IS RIGHT AND THE TEST IS REAL.
+    CONTRAST WITH ITEM (7), which IS unreachable -- and the contrast is
+    instructive: item (6) tests the ingredient where collisions EXIST, item
+    (7) tests the conclusion where they CANNOT.
+
+(3) THE NULL FIELD -- "the criterion does not fire at the prize (short by
+    10x) and does not fire at any swept census cell, so it explains none of
+    the 89 witnesses."  CONFIRMED, AND NOW EXPLAINED RATHER THAN OBSERVED.
+    Section 5's theorem says the criterion fires only where the annealed
+    expectation is below 1; the 89 witnesses are collisions that EXIST, so
+    they live where the expectation is not below 1; hence the criterion
+    CANNOT fire at any cell that has witnesses.  THE NULL FIELD IS A
+    COROLLARY OF THE VACUITY THEOREM, not an accident of which cells were
+    swept, and it would remain true at every cell anyone ever sweeps.
+
+
+==============================================================================
+VERDICT
+==============================================================================
+
+PART ONE.  The row's grade (a) is FALSE.  "The first route in the program
+whose failure is a QUANTITATIVE SHORTFALL rather than a structural
+impossibility", and WHY_CLOSED's "failure is quantitative, factor 10 in
+log2|F|", both misstate the failure mode.  Grades (b) and (c) are right.
+THE DEFICIT IS 1 + 0.5 log2 t IDENTICALLY -- it IS the archimedean bound per
+conjugate, R301 measured that bound ATTAINED, so it is not slack; and q is
+DEFINED as n/log2|F|, so the knife edge is not a coincidence at the prize
+point but a property of the whole family.  THE FAILURE IS STRUCTURAL.
+The correction the row needs: WHY_CLOSED should read "gate adjudicated:
+UNGATED; failure is STRUCTURAL -- at the defining knife edge q log2|F| = n
+the criterion reduces to 1 >= 1 + 0.5 log2 t, impossible for t >= 2, and the
+deficit equals an ATTAINED archimedean bound so no technique reduces it."
+Two further defects: "IMPOSSIBLE FOR ANY t >= 1" is false at t = 1 (equality;
+it should read t >= 2), and the `form` field needs ceil(q/2), since under the
+literal q/2 three of item (7)'s own five cells do not fire.
+
+PART TWO.  ITEM (7) IS RUN.  Three of five cells EXHAUSTIVELY, with a
+positive control that found 39,152 non-block collisions on the same code:
+  (32,4)  q=5  35,960 subsets    0 colliding pairs   0 non-block
+  (32,8)  q=5  10,518,300 subsets 3 colliding pairs  0 non-block
+  (32,16) q=7  meet-in-the-middle 6 colliding pairs  0 non-block
+ZERO NON-BLOCK COLLISIONS.  THE CRITERION HOLDS WHERE IT FIRES, AND THE CHECK
+IS NOT VACUOUS AT TWO OF THE THREE CELLS, WHERE BAND COLLISIONS DO EXIST (3
+and 6) AND EVERY ONE IS A BLOCK -- exactly what the criterion predicts.
+Cells 4 and 5 are not exhaustively searchable (2^44.4 and 2^50.7
+half-patterns) and a sampled search there would be pointless, not merely
+incomplete, by 87 and 114 bits.
+AND THE GRADE ON THE CONFIRMATION IS THE ROUND'S OTHER FINDING: item (7)'s
+"a nonzero sporadic count refutes the criterion outright" IS STRUCTURALLY
+UNREACHABLE.  The criterion cannot fire at any cell where a band collision is
+expected, so no cell where it fires can ever produce the refuting count.
+THE FORWARD PREDICTION IS UNFALSIFIABLE BY CONSTRUCTION -- which does not make
+it wrong, and does make "we ran it and got zero" worth much less than the row
+implies.
+
