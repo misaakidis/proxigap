@@ -1,0 +1,249 @@
+
+==============================================================================
+1  THE RESTATEMENT -- RIGHT IN KIND, WRONG IN QUANTIFIER
+==============================================================================
+
+THE DERIVATION, written before the check.
+
+  pairSep n r A B = sepRes n (expPoly r A - expPoly r B) = Res(Phi_n, c(x^r))
+                  = prod_{zeta primitive} c(zeta^r)
+                  = N_{Q(zeta_n)/Q}( c(zeta^r) ).
+
+  Admissibility (p = 1 mod n) makes p SPLIT COMPLETELY, so the primes above p
+  biject with the phi(n) embeddings zeta -> w^k, w a primitive n-th root of
+  unity in F_p, k in (Z/n)*.  Reducing the norm through any one of them,
+
+      pairSep  ==  prod_{k in (Z/n)*} chat(r*k)   (mod p),
+
+  where chat is the mod-p DFT of c.  A product vanishes iff a factor does:
+
+      p | pairSep(n,r,A,B)   <=>   chat(r*k) = 0 for SOME k in (Z/n)*
+                             <=>   chat vanishes SOMEWHERE ON THE GALOIS
+                                   ORBIT  r*(Z/n)*  --  NOT at r.
+
+THE BRIEF WRITES "chat(r) = 0".  THAT IS THE ORBIT'S r-th POINT ONLY.  The
+difference is not cosmetic: |r*(Z/n)*| = phi(n), and at the prize phi(n) =
+524,288 against a band of q = 4,096 -- THE ORBIT IS 128 TIMES THE BAND.
+
+  CHECKED at n = 16, p = 97 (p = 1 mod 16), w = 8, |(Z/n)*| = 8
+    10,144 (pair, row) instances with nonzero pairSep
+    mismatches for the BRIEF's form  'p|pairSep <=> chat(r)=0'      : 336
+    mismatches for the ORBIT form    'p|pairSep <=> chat=0 on orbit': 0
+    ORBIT FORM EXACT: True    BRIEF'S FORM EXACT: False
+
+==============================================================================
+2  WHAT CLAUSE (b) THEREFORE IS -- AND IT IS NOT A CERTIFICATE
+==============================================================================
+
+Substituting section 1 into route D's clause (b):
+
+    p does NOT divide pairSep(n,r,A,B)
+      <=>  chat(j) != 0 for EVERY j in the Galois orbit r*(Z/n)*
+      ==>  chat(r) != 0                              [r lies in its own orbit]
+      ==>  THE PAIR DOES NOT COLLIDE AT ROW r.
+
+SO CLAUSE (b) IS A NON-COLLISION WITNESS.  Route D's hypothesis H says: every
+NON-BLOCK pair of the band exhibits a row where it VISIBLY FAILS TO COLLIDE.
+Its conclusion says: every pair that DOES collide on the whole band is a block.
+H IS THE CONCLUSION RESTATED PAIR-BY-PAIR, WITH A STRICTLY STRONGER WITNESS.
+
+AND THE CORPUS ALREADY PROVES THE HYPOTHESIS IS UNAVAILABLE EXACTLY WHERE IT
+IS NEEDED.  GALOIS.BAND.ORBIT.UNGATED item (3), verbatim:
+
+  "for every m in the orbit at least q/2 distinct primes above p divide x_m
+   (for v2(m)=s there are 2^{11-s} band rows and 2^s units each, product
+   2^11 = q/2 independent of s), hence p^{q/2} divides N(x_1)"
+
+That is derived FROM a band collision.  So:
+
+    IF a pair collides on the band at p
+    THEN p^{q/2} | pairSep(n,r,A,B) for every band row r
+    THEN p | pairSep at every band row
+    THEN CLAUSE (b) FAILS AT EVERY ROW.
+
+Route D's clause (b) is therefore FALSE at precisely the pairs whose existence
+its conclusion denies.  It cannot be established by any argument that has not
+already established the conclusion.  IT IS NOT A LEMMA, IT IS THE GOAL.
+
+  CHECKED WHERE COLLISIONS ACTUALLY EXIST.  The (16,2) cell has NO band
+  collisions at all, so a check there would be VACUOUS and is not run as
+  evidence (R269's absence discipline).  The check is run at (16,4), where a
+  search over the first twelve admissible primes finds band-collision depth 3
+  at every one of them.
+
+      p                A                B      kind  p | pairSep at r=1..3  p^(q/2)=p | all
+     17    [0, 3, 7, 14]     [1, 2, 4, 8] non-block                   True             True
+     17    [0, 1, 5, 11]     [2, 3, 6, 8] non-block                   True             True
+     17     [0, 1, 2, 7]   [3, 5, 11, 14] non-block                   True             True
+     17    [0, 1, 3, 13]   [2, 5, 10, 12] non-block                   True             True
+     17     [0, 1, 3, 7]   [2, 6, 13, 15] non-block                   True             True
+     17    [0, 8, 9, 13]    [1, 2, 3, 12] non-block                   True             True
+     17   [0, 4, 10, 15]     [1, 2, 5, 7] non-block                   True             True
+     17    [0, 1, 6, 15]   [2, 4, 10, 13] non-block                   True             True
+     17   [0, 2, 12, 15]    [1, 4, 9, 11] non-block                   True             True
+     17    [0, 2, 6, 15]   [1, 5, 12, 14] non-block                   True             True
+     17     [0, 1, 2, 7]   [6, 9, 10, 12] non-block                   True             True
+     17    [0, 6, 8, 14]    [1, 2, 9, 10] non-block                   True             True
+     17    [0, 1, 2, 11]   [7, 8, 12, 15] non-block                   True             True
+     17    [0, 3, 8, 13]    [1, 4, 6, 10] non-block                   True             True
+     17     [0, 1, 4, 6]   [3, 9, 14, 15] non-block                   True             True
+     17     [0, 3, 4, 6]  [1, 10, 11, 12] non-block                   True             True
+     17   [0, 5, 10, 13]    [1, 3, 7, 14] non-block                   True             True
+     17   [0, 5, 14, 15]    [1, 3, 9, 12] non-block                   True             True
+     17   [0, 6, 11, 12]   [1, 3, 13, 14] non-block                   True             True
+     17    [0, 1, 3, 13]    [7, 8, 9, 14] non-block                   True             True
+     17    [0, 3, 8, 10]  [1, 11, 14, 15] non-block                   True             True
+     17    [0, 6, 9, 14]     [1, 4, 5, 7] non-block                   True             True
+     17     [0, 5, 6, 7]   [1, 4, 12, 13] non-block                   True             True
+     17     [0, 1, 5, 8]   [4, 9, 10, 11] non-block                   True             True
+     17   [0, 4, 11, 13]   [1, 5, 14, 15] non-block                   True             True
+     17    [0, 1, 6, 15]    [5, 8, 9, 11] non-block                   True             True
+     17     [0, 1, 8, 9]   [5, 7, 13, 15] non-block                   True             True
+     17   [0, 1, 10, 15]   [6, 7, 11, 14] non-block                   True             True
+     17    [0, 7, 9, 12]  [1, 10, 11, 13] non-block                   True             True
+     17     [0, 2, 5, 9]    [3, 4, 6, 10] non-block                   True             True
+     17    [0, 5, 7, 13]     [2, 3, 4, 9] non-block                   True             True
+     17    [0, 2, 8, 10]   [3, 4, 11, 12] non-block                   True             True
+     17     [0, 3, 5, 9]   [2, 7, 12, 15] non-block                   True             True
+     17    [0, 3, 5, 15]   [2, 8, 13, 14] non-block                   True             True
+     17   [0, 9, 10, 11]    [2, 3, 5, 15] non-block                   True             True
+     17    [0, 2, 8, 11]     [3, 6, 7, 9] non-block                   True             True
+     17    [0, 2, 6, 13]   [4, 9, 12, 15] non-block                   True             True
+     17   [0, 4, 11, 14]   [2, 7, 10, 13] non-block                   True             True
+     17    [0, 2, 8, 11]  [4, 13, 14, 15] non-block                   True             True
+
+    band-colliding pairs examined : 41   of which NON-BLOCK : 39
+    rows where p FAILS to divide a nonzero pairSep : 0
+    NO COUNTEREXAMPLE: True   AND THE CHECK IS NOT VACUOUS (41 instances, 39 non-block)
+
+  AND THE CONVERSE DIRECTION, which is what makes it a trap rather than
+  a tautology: a NON-colliding pair can still have p | pairSep, because
+  the orbit reaches outside the band.  Exhibited:
+    A = [0, 1], B = [2, 4], r = 1: |pairSep| = 194, p | pairSep = True
+    chat(1) = 20 != 0  -- NO collision at row 1
+    yet chat vanishes on the orbit at j = [3]  -- OUTSIDE the band
+    SO CLAUSE (b) CAN FAIL ON A PAIR THAT DOES NOT COLLIDE.  The
+    gap between 'does not collide' and 'clause (b)' is exactly the
+    part of the Galois orbit lying outside [1,q].
+
+==============================================================================
+3  THE SEPARATOR, RUN ON THE BRIEF'S CENTRAL COMPOSITION
+==============================================================================
+
+THE COMPOSITION: GALOIS.BAND.ORBIT.UNGATED ("char-0 rigidity is pure Galois
+equivariance") + R297 (Aut(F_p) = 1) + R212 (admissible = trivial Frobenius),
+composed to "the condition that makes the census exist is the condition that
+kills the char-0 mechanism".
+
+PREMISE 2 vs PREMISE 3 -- the trap the brief names.  THEY ARE NOT THE SAME
+FACT, and a separating object is immediate.
+
+  P2  Aut(F_p) = 1.  Frobenius x -> x^p is the identity on F_p by Fermat.
+      Depends on NOTHING but p being prime.  TRUE FOR EVERY PRIME.
+  P3  Frob_p is trivial in Gal(Q(zeta_n)/Q), i.e. p = 1 mod n.
+      Depends on BOTH n and p.  TRUE FOR A DENSITY 1/phi(n) SET OF PRIMES.
+
+  SEPARATING OBJECTS, COMPUTED (not asserted):
+       p    n  Aut(F_p)=1  ord_n(p)  Frob trivial  separates?
+       3   16        True         4         False  YES -- P2 holds, P3 fails
+       5   16        True         4         False  YES -- P2 holds, P3 fails
+       7   16        True         2         False  YES -- P2 holds, P3 fails
+      11   16        True         4         False  YES -- P2 holds, P3 fails
+      13   16        True         4         False  YES -- P2 holds, P3 fails
+      17   16        True         1          True  no (both hold)
+      97   16        True         1          True  no (both hold)
+
+  P2 HOLDS AT EVERY ROW.  P3 HOLDS ONLY AT p = 17, 97.
+  THEY ARE DIFFERENT PREDICATES -- five separating objects above.
+
+  BUT THE SEPARATION IS NOT THE PROBLEM.  THE PROBLEM IS THAT P2 IS
+  UNIVERSALLY TRUE AND THEREFORE CARRIES NO INFORMATION.  A premise true of
+  every prime cannot distinguish admissible primes from inadmissible ones, so
+  it cannot be a leg of an argument whose conclusion is about what
+  ADMISSIBILITY costs.  The composition reads as three-legged and is
+  two-legged -- which is the failure mode the brief predicted, arrived at by
+  a different route than the one it guessed.
+
+  AND THE CONCLUSION IS ALREADY BANKED, INSIDE PREMISE 1.
+  GALOIS.BAND.ORBIT.UNGATED item (3), verbatim:
+
+    "p = 1 mod n splits completely and Gal acts simply transitively on the
+     phi(n) primes above p, so P | x_r gives sigma_u(P) | x_{ur} -- a
+     DIFFERENT prime for each u, and the decomposition group is trivial, so
+     NO PER-PRIME CONSTRAINT PROPAGATES PAST THE BAND EDGE."
+
+  That IS "admissibility kills the per-prime mechanism", stated at the prize,
+  graded THM, in the row the brief cites as its FIRST premise.  The
+  composition is not a new product; it is item (3) read back.
+
+  AND IT IS OVERSTATED IN THE ONE WAY THAT MATTERS.  The row does not say the
+  mechanism dies.  It says the PER-PRIME form dies and the COUNTING form
+  survives, and it says what survives, in the next sentence:
+
+    "But counting works: ... hence p^{q/2} divides N(x_1)."
+
+  SO ADMISSIBILITY DOES NOT KILL GALOIS EQUIVARIANCE.  IT CONVERTS IT FROM A
+  PER-PRIME CONSTRAINT INTO A MULTIPLICITY CONSTRAINT -- and the surviving
+  multiplicity constraint is exactly p^{q/2} | pairSep, which is route S's
+  hmult AND the refutation of route D's clause (b) from section 2.
+
+  THE CORRECTED STATEMENT, which is stronger and points somewhere:
+
+    ADMISSIBILITY DOES NOT REMOVE THE GALOIS MECHANISM; IT RELOCATES IT TO
+    THE NORM, WHERE IT BECOMES THE VERY DIVISIBILITY ROUTE D NEEDS TO DENY.
+    ROUTE D DOES NOT NEED A SUBSTITUTE FOR GALOIS EQUIVARIANCE -- IT NEEDS
+    GALOIS EQUIVARIANCE TO BE FALSE, AND IT IS AN IDENTITY.
+
+
+==============================================================================
+4  THE TWO PRE-ASSESSED CANDIDATES -- CONFIRMED VACUOUS, ONE SHARPENED
+==============================================================================
+
+(i) BCH / MDS.  CONFIRMED VACUOUS, and the brief's own reasoning is right:
+a nonzero vector with support <= q cannot have q consecutive Fourier zeros
+(the rows form a Vandermonde), but at the prize supp(c) ~ 2t ~ n = 2^20
+against q = 4096.  THE BRIEF'S "ONLY LIVE QUESTION" -- does the antipodal /
+dyadic reduction shrink effective support below q -- IS ANSWERED NO, AND BY
+SECTION 1 RATHER THAN BY A NEW MEASUREMENT: R299's two syndrome conditions
+sit in dimensions 2^19 and 2^17, both far above 4096.  BUT THE SHARPER REASON
+IS THAT BCH WOULD BE THE WRONG SHAPE ANYWAY: BCH bounds the number of
+CONSECUTIVE zeros, and section 1 shows clause (b) is about vanishing on a
+MULTIPLICATIVE COSET r*(Z/n)*, which is not an interval and has no
+consecutivity to exploit.  Even with support below q, BCH constrains the band
+and says nothing about the 128-fold larger orbit that clause (b) quantifies
+over.  VACUOUS FOR TWO INDEPENDENT REASONS, and the second one survives any
+improvement in support.
+
+(ii) SPARSE-ROOT COUNTS (Prony / super-resolution).  CONFIRMED VACUOUS.  c is
+dense at the prize (supp ~ n), which is the disqualifying hypothesis for every
+sparse-interpolation bound.  AND THE LANE IS EXPELLED, not merely unpromising:
+R290(c3) banks that R185a already carries the Prony / Ben-Or-Tiwari statement
+WITH THE CONSTANT CORRECTED FOR THIS OBJECT, and R290(c)/(c2) expelled the
+Arnold-Giesbrecht-Roche import on the ground that its prime acts on EXPONENTS
+while ours is the CHARACTERISTIC OF THE COEFFICIENT FIELD.  Section 1 makes
+that expulsion sharper here too: clause (b) is a statement about the mod-p
+DFT, i.e. about the coefficient field, which is precisely the side AGR's
+machinery does not act on.  DO NOT REOPEN.
+
+
+==============================================================================
+VERDICT
+==============================================================================
+
+THE RESTATEMENT IS RIGHT IN KIND AND WRONG IN QUANTIFIER, and the correction
+is the round: p | pairSep at row r iff the mod-p DFT vanishes SOMEWHERE ON THE
+GALOIS ORBIT r*(Z/n)*, a set of size phi(n) = 128q at the prize, not at the
+single point r.
+
+THE COMPOSITION DOES NOT HOLD AS STATED.  Its conclusion is item (3) of its
+own first premise, already banked THM; its second premise is universally true
+and does no work; and its verb is wrong -- admissibility RELOCATES the Galois
+mechanism to the norm rather than killing it.
+
+THE OBSTRUCTION, CORRECTED, AND IT IS WORSE THAN THE ONE THE BRIEF EXPECTED:
+route D's clause (b) is a NON-COLLISION WITNESS, strictly stronger than the
+conclusion it is used to prove, and it is FALSE at every pair that collides on
+the band -- by a THM already in the corpus.  ROUTE D IS NOT A ROUTE.  There is
+no supplier because there is nothing to supply: the hypothesis is the goal
+wearing a Galois orbit.
+
