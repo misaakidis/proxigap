@@ -1,0 +1,248 @@
+
+==============================================================================
+1  R89's PARSEVAL IDENTITY, RE-DERIVED AND CHECKED
+==============================================================================
+
+THE DERIVATION, written before the check.  Let v in {0,+-1}^n have t entries
++1 (the set A) and t entries -1 (the set B), A and B disjoint, and let
+c^(m) = v(zeta_n^m) = sum_j v_j zeta_n^{jm}.
+
+  Over ALL m mod n:   sum_{m=0}^{n-1} |c^(m)|^2 = n * sum_j |v_j|^2 = n * 2t,
+  so the mean over all m is 2t.
+
+  Restricting to m ODD is a coset average.  Write the FOLD c_fold for the
+  even part, v_fold_j = v_j + v_{j + n/2} (indices mod n/2).  Then for m even,
+  c^(m) depends on v only through c_fold, and
+
+      mean_{m even} |c^(m)|^2 = ||c_fold||^2  (in the normalisation below),
+
+  so the odd mean is forced by the total:
+
+      (1/2) mean_{odd} + (1/2) mean_{even} = 2t
+      =>  mean_{m odd} |c^(m)|^2 = 4t - ||c_fold||^2.
+
+  THAT IS R89's IDENTITY, and the "4t" is 2 x 2t: the factor 2 is the coset
+  index and the 2t is the number of nonzero +-1 coefficients.  BOTH FACTORS
+  MATTER FOR THE SEPARATOR -- an object with t nonzero coefficients instead
+  of 2t would give 2t here and a bound of (sqrt(2t))^phi, NOT (2 sqrt t)^phi.
+
+      n    t   #configs   max |mean_odd - (4t - ||fold||^2)|
+      8    1          7                             4.44e-16
+      8    2        105                             2.66e-15
+      8    3        210                             5.33e-15
+      8    4         35                             7.11e-15
+     16    1         15                             4.00e-15
+     16    2        400                             1.42e-14
+     16    3        400                             1.24e-14
+     16    4        400                             1.78e-14
+     32    1         31                             7.11e-15
+     32    2        400                             1.60e-14
+     32    3        400                             1.87e-14
+     32    4        400                             1.24e-14
+     64    1         63                             1.38e-14
+     64    2        400                             1.87e-14
+     64    3        400                             2.40e-14
+     64    4        400                             8.88e-15
+
+  WORST DEVIATION OVER ALL CELLS: 2.398e-14   IDENTITY HOLDS: True
+  and mean_odd + mean_even = 2 * (2t) is the coset split, so the '4t'
+  is EXACTLY 2 x (number of nonzero +-1 coefficients).
+
+==============================================================================
+2  THE SEPARATOR -- FOUR COORDINATES, TESTED BY CONSTRUCTION
+==============================================================================
+
+PREDICATE R281.  N = |N_{Q(zeta_n)/Q}(s_1)| where s_1 = sum_{a in A} zeta^a
+  - sum_{b in B} zeta^b for disjoint t-subsets A, B of Z/n; the product runs
+  over the phi(n) embeddings, indexed by m odd; t is the SUBSET SIZE; the
+  bound is (4t)^{phi/2}.  Fence: q = 1, x_1 != 0.
+
+PREDICATE BREAK 1.  |N(x_1)| <= (2 sqrt t)^{phi(n)}, "Parseval/AM-GM over C",
+  with the crude fallback (2t)^{phi(n)}.
+
+COORDINATE (i) -- THE EXPONENT.  phi(n) vs phi/2 is the trap flagged as
+having burned four briefs.  Here it is NOT a mismatch, because THE BASES
+DIFFER TOO and the product is one number:
+    phi=      8 t=      2 : log2 (2 sqrt t)^phi =        12.0000 ; log2 (4t)^(phi/2) =        12.0000 ; equal: True
+    phi=     64 t=      2 : log2 (2 sqrt t)^phi =        96.0000 ; log2 (4t)^(phi/2) =        96.0000 ; equal: True
+    phi= 524288 t= 520192 : log2 (2 sqrt t)^phi =   5502057.7585 ; log2 (4t)^(phi/2) =   5502057.7585 ; equal: True
+    IDENTITY, not coincidence: (2 sqrt t)^phi = 2^phi t^{phi/2}
+    = (2^2)^{phi/2} t^{phi/2} = (4t)^{phi/2}.  NO SEPARATOR HERE.
+
+COORDINATE (ii) -- WHAT t COUNTS.  This is the coordinate that could
+separate, and it is decidable from the CONSTANT ALONE.  Section 1 showed the
+'4t' is 2 x (number of nonzero +-1 coefficients).  So:
+                                          object  nonzero coeffs   odd mean        AM-GM bound
+            difference of TWO disjoint t-subsets              2t         4t (4t)^(phi/2) = (2 sqrt t)^phi
+                     a SINGLE t-subset power sum               t         2t (2t)^(phi/2) = (sqrt(2t))^phi
+    THE CONSTANT IDENTIFIES THE OBJECT.  '2 sqrt t' forces 2t nonzero
+    +-1 coefficients, i.e. A DIFFERENCE OF TWO t-SUBSETS -- which is R281's
+    object exactly.  Had BREAK 1 meant a single t-subset its constant would
+    read sqrt(2t), not 2 sqrt t.  NO SEPARATOR HERE.
+
+COORDINATE (iii) -- THE CRUDE FALLBACK, AND IT IS THE DECISIVE MATCH.
+BREAK 1's fallback is (2t)^{phi(n)}: the triangle inequality |v(zeta^m)| <=
+sum_j |v_j| = 2t, which again requires 2t nonzero +-1 coefficients.  AND
+R281(d) DISCUSSES EXACTLY THIS SAME PAIR OF BOUNDS, verbatim:
+
+    "The bound also explains why the archimedean (2t)^phi is never attained:
+     (2t)^phi = (4t^2)^{phi/2} > (4t)^{phi/2} for t > 1."
+
+BOTH ROWS CARRY THE SAME TWO BOUNDS, IN THE SAME PAIR, WITH THE SAME
+COMPARISON AND THE SAME IMPROVEMENT DIRECTION.  A shape coincidence does not
+reproduce an author's fallback estimate.  NO SEPARATOR HERE.
+
+  Checked numerically that R281's stated relation between the two bounds holds:
+    t=      2: log2(2t)^phi > log2(4t)^(phi/2) for phi=8,64 : True (ratio of logs 1.3333)
+    t=      3: log2(2t)^phi > log2(4t)^(phi/2) for phi=8,64 : True (ratio of logs 1.4421)
+    t=      7: log2(2t)^phi > log2(4t)^(phi/2) for phi=8,64 : True (ratio of logs 1.5840)
+    t= 520192: log2(2t)^phi > log2(4t)^(phi/2) for phi=8,64 : True (ratio of logs 1.9047)
+
+COORDINATE (iv) -- THE CELL.  Tested in section 3.
+
+VERDICT ON THE SEPARATOR: NO SEPARATING OBJECT EXISTS.  Every configuration
+satisfying one predicate satisfies the other, because the two predicates are
+the same inequality about the same functional, written in two normalisations.
+The one coordinate that COULD have separated them -- what t counts -- is
+pinned by the constant itself, in both the main bound and the fallback.
+
+==============================================================================
+3  THE CELL TEST -- IS BREAK 1's 5.5e6 R288's 5,502,058, OR A COLLISION?
+==============================================================================
+  prize cell (R288, re-derived): n = 2^20, t = 520,192, phi(n) = 524,288
+    constant with the GOOD bound  1 + (1/2)log2 t = 10.4943   (BREAK 1 says ~10.4)
+    constant with the CRUDE bound 1 +      log2 t = 19.9887   (BREAK 1 says ~19.9)
+    total, GOOD  : phi * (1+(1/2)log2 t) = 5,502,058 bits   (BREAK 1 says 5.5e6)
+    total, CRUDE : phi * (1+log2 t)      = 10,479,828 bits   (BREAK 1 says 10.4e6)
+    R281's budget as R288 banks it: (phi/2)log2(4t) = 5,502,058 bits   (R288 says 5,502,058)
+
+  IS IT THE SAME INTEGER OR A COLLISION?  (phi/2)log2(4t) and
+  phi*(1+(1/2)log2 t) differ by 0.000e+00
+  -- ZERO, and zero BY ALGEBRA (both are log2 of the same product),
+  not by numerical accident.  BREAK 1's 5.5e6 IS R281's BUDGET.
+
+  SO COORDINATE (iv) ALSO FAILS TO SEPARATE: both rows are computing
+  at the SAME CELL (the prize, n = 2^20, t = 520192) and arriving at
+  the SAME NUMBER by the SAME ROUTE.  This is the opposite of the
+  (16,4)-vs-(32,8) pattern that burned the earlier briefs: there, two
+  rows shared a numeral at DIFFERENT cells; here two rows share a
+  derivation at the SAME cell.
+
+==============================================================================
+4  THE FORMAL / MATHEMATICAL SPLIT
+==============================================================================
+
+(i) IS THE BOUND MATHEMATICALLY ESTABLISHED IN THIS CORPUS?  YES, and more
+    strongly than BREAK 1's own phrase "certainly true (standard analysis)"
+    suggests.  It is not merely a textbook fact the corpus could import; it
+    is a BANKED COROLLARY WITH A TWO-LINE PROOF FROM A BANKED IDENTITY:
+
+      R89   mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2 <= 4t
+            [re-derived and machine-checked in section 1 of this file]
+      AM-GM prod |c^(m)|^2 <= (mean)^phi
+      hence N <= (4t)^{phi/2} = (2 sqrt t)^{phi}
+            [R281(d), status MEASURED, "THE BOUND HALF IS A THEOREM"]
+
+    AND THE CONSTANT IS TIGHT, WHICH BREAK 1 DOES NOT KNOW.  R301 measured
+    the bound ATTAINED EXACTLY at four rungs -- max|N| = 2^24, 2^48, 2^96,
+    2^192 at (32,2), (64,2), (128,2), (256,2) -- with zero violations over
+    ~9.3M evaluations, and R282e independently characterised the attaining
+    t-set as {1,2,3,7}.  SO (2 sqrt t)^phi CANNOT BE IMPROVED AS A UNIFORM
+    BOUND, and a formalizer cannot be told to "just prove something weaker".
+
+(ii) IS IT FORMALIZED?  YES -- AND THIS IS WHERE THE CHECK STOPPED AGREEING
+    WITH ITS OWN PREMISE.  I had written "NO, and BREAK 1's audit appears
+    correct" on the row's authority, then grepped Domain/ rather than
+    trusting it.  THE ROW IS STALE.
+
+    Proxigap/Domain/NormBound.lean (added at 5149292, AFTER the row) exists
+    for exactly this purpose.  Its module docstring, verbatim:
+
+      "PhasePlane's BREAK 1: every informal use of the constant 1 + (1/2)log2 t
+       rests on the estimate |N(x_1)| <= (2 sqrt t)^{phi(n)}, WHICH WAS NOWHERE
+       IN THE CORPUS.  This module builds the algebraic half ... The analytic
+       half -- finite Parseval and AM-GM -- is now here too, so THE ESTIMATE
+       ITSELF IS A THEOREM: natAbs_sepRes_expPoly_sq_le proves
+       |sepRes n (sum_A X^a - sum_B X^b)|^2 <= (4t)^{phi(n)} UNCONDITIONALLY
+       for a disjoint pair of t-sets."
+
+    and its corpus footer names the row: "corpus: BEYOND.JOHNSON.TWO.LEMMAS.SHORT".
+    Zero sorry (the single grep hit is the docstring line asserting zero).
+
+    AND ITS OWN HOME FILE NOW CONTRADICTS THE ROW.  PhasePlane.lean, the row's
+    `home`, reads at line 26 "BREAK 1 -- the archimedean norm bound: PROVED AT
+    ROW 1, FALSE AT ROW 2" and at line 234 "BREAK 1, DISCHARGED AT ROW 1", with
+    the firing arithmetic machine-checked (archBound_row_one_BJ):
+
+        (4t)^{phi(n)} = 1926024^{2^19} < 2^{10952192} = 2^{256q}   [PROVED]
+
+    margin 3,584 bits out of 10,948,608 -- 0.033%.  R22's region is real and
+    it is that thin.
+
+SO NEITHER HORN OF THE COORDINATOR'S QUESTION IS THE ANSWER.  BREAK 1 IS NOT
+A MATHEMATICAL DEBT AND NOT A FORMALIZATION DEBT: IT IS DISCHARGED, AT ROW 1,
+UNCONDITIONALLY, IN LEAN.  The ledger row still grades it FATAL and still says
+the bound "exists NOWHERE in the formal corpus", and LINT DOES NOT SEE THIS
+BECAUSE LINT CHECKS THAT THE ANCHOR STRING EXISTS, NOT THAT THE HOME FILE
+STILL AGREES WITH THE ROW.
+
+(iii) SO WHERE IS THE LIVE OBSTRUCTION?  IT MOVED, AND THE ROW PREDATES IT.
+    PhasePlane.lean line 48 opens "BREAK 1b -- the twisted rows, and why they
+    are a NEW break".  The (4t) energy is the hypothesis sum_j c_j^2 <= 2t on
+    the coefficient vector reduced mod X^n - 1.  At a twisted row
+    x_{2^k} = twistPoly f (2^k) that reduction is 2^k-to-one, so the worst-case
+    energy is 2^k * 2t and the constant is 1 + (1/2)log2 t + k/2.  Machine-
+    checked (archBound_row_two_fails_BJ):
+
+        row 2:  (8t)^{phi(n)} = 3852048^{2^19} > 2^{256q}          [PROVED]
+
+    failing by 516,608 bits against row 1's 3,584 bits of margin -- A FACTOR
+    OF 144.  Rigidity15.dyadic_rows_of_orbit_rigid needs rows 2^l for l < L,
+    and D = 2^16 forces L = 16.  SO BREAK 1 IS REPAIRED AT l = 0 AND OPEN FOR
+    1 <= l <= 15.
+
+    WHAT WOULD CLOSE IT, from the file: a per-pair energy hypothesis
+    (sum_j c_j^2 <= 2t after reduction mod n/2^l) -- A GENUINE STRUCTURAL
+    CONDITION ON THE PAIR, NOT AN ESTIMATE.  AND THE SELF-REFERENCE IS THE
+    INTERESTING PART, flagged by the file itself: the extremal case of that
+    hypothesis, A a union of full fibres, IS EXACTLY THE BLOCK-STRUCTURED
+    CRYSTAL CASE THE CONCLUSION IS ABOUT.
+
+==============================================================================
+5  BREAK 2 IS INDEPENDENT AND SURVIVES BREAK 1's DISSOLUTION
+==============================================================================
+
+THE.BEYOND.JOHNSON.ACTION.ITEM.IS.BLOCKED (DERIV) does not depend on the
+archimedean bound at any step.  Its content:
+
+  - Dictionary.card_fibre_le_listSize is proved in the direction
+    (fibre).card <= listSize -- THE FIBRE BOUNDS THE LIST FROM BELOW.
+  - The reverse is not missing but REFUTED, with a witness: p = 97, n = 16,
+    k = 2, w = 2, m = 4, an explicit received word admitting SEVEN codewords
+    at agreement exactly four, carrying SEVEN DISTINCT E_w VALUES.
+  - So one received word's list spreads across many syndrome fibres and no
+    fibre ceiling, at any (delta, L), can bound it.
+
+NOTHING IN THAT CHAIN TOUCHES |N(x_1)|.  BREAK 2 IS ORTHOGONAL TO BREAK 1
+AND IS A REFUTATION WITH A WITNESS, NOT A GAP.
+
+CONSEQUENCE, AND THE DISTINCTION MUST NOT BE BLURRED:
+
+  THE 1.57x BEYOND-JOHNSON REGION SURVIVES AS A STATEMENT ABOUT Lambda_max
+  (the fibre ceiling) -- the corpus's own object and the prize object --
+  AND IS DEAD AS A LIST-DECODING STATEMENT.  That distinction must be stated,
+  not blurred, and it is BREAK 2 alone that forces it.
+
+  AND THE Lambda_max HALF IS NOT BLOCKED ON A FORMALIZER ROUND.  Section 4
+  shows BREAK 1 is discharged at row 1 in Lean; the block is BREAK 1b, which
+  is a STRUCTURAL condition (per-pair energy after reduction mod n/2^l) at
+  rows 1..15, not a missing estimate.  A formalizer round would produce
+  nothing, because the thing a formalizer would formalize is already there.
+
+  NET, IN ONE LINE:
+    R281's bound  -- mathematically banked AND formalized AND tight;
+    row 1         -- DISCHARGED, margin 0.033%;
+    rows 1..15    -- OPEN, and open for a STRUCTURAL reason (BREAK 1b);
+    the LIST claim-- DEAD, by BREAK 2's witness, independent of all the above;
+    the ledger row-- STALE, and lint cannot see it.
+
