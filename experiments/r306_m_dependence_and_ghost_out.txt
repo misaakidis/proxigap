@@ -1,0 +1,405 @@
+
+==============================================================================
+A.  HALF TWO -- THE GHOST / ADAMS FRAMING.  KILLS FIRST, AS THE BRIEF INSTRUCTS.
+==============================================================================
+
+==============================================================================
+A1.  THE PRE-REGISTERED KILL: does psi^k factor through the fold, as lambda does?
+==============================================================================
+  THE_RESIDUE section 5 expels the lambda / signed-rung programme because
+  "lambda(-1) = (-1)^{n/2} = +1 for v >= 2, so lambda is TRIVIAL ON THE FOLD FIBRE and
+  factors through a -> a^2 ... the fold is quotiented away before the machinery starts."
+
+  The fold is the antipodal involution x -> -x on mu_n (i.e. j -> j + n/2 on Z/n).
+  The Adams operation psi^k sends the class of a multiset {x_i} to {x_i^k}, whose ghost
+  component is the power sum p_k = sum x_i^k.  So the question is exactly:
+  how does p_k transform under x -> -x?
+     p_k({-x_i}) = sum (-x_i)^k = (-1)^k * p_k({x_i}).
+  OK   psi^k with k ODD is fold-ANTI-invariant: p_k(fold S) = -p_k(S), exact in Z[zeta_64]
+  OK   psi^k with k EVEN is fold-INVARIANT: p_k(fold S) = +p_k(S)
+
+  SO THE PRE-REGISTERED KILL MISSES, AND IT MISSES CLEANLY.  lambda is trivial on the
+  fold fibre; psi^k is NOT.  The ODD Adams operations are fold-EQUIVARIANT WITH SIGN -1
+  -- which is precisely the "negating symmetry" the lambda programme's own recorded wall
+  says it could not find ("the involution carries sign +1, no negation").  The ghost
+  framing is therefore NOT the lambda programme in new clothes.  I report this against
+  my own expectation and against the brief's.
+
+==============================================================================
+A2.  WHAT THE SURVIVING STRUCTURE IS -- AND WHERE IT IS ALREADY BANKED
+==============================================================================
+  The parity of k is the whole of it.  Unpacked at w = 2, the window we live in:
+    psi^1 -> p_1 is fold-ANTI-invariant, so it depends only on the antipodal DIFFERENCE;
+    psi^2 -> p_2 is fold-INVARIANT,      so it depends only on the antipodal SUM.
+  That is, verbatim, the banked owning THM
+    THE.SPORADIC.SOLUTION.IS.A.NONZERO.SHORT.LATTICE.VECTOR...DIMENSIONS.SIXTEEN.AND.EIGHT
+  which states p_1 = sum_r c_r zeta^r DEPENDS ONLY ON c (the antipodal difference) and
+  p_2 = sum_s b_s eta^s DEPENDS ONLY ON b (built from the antipodal sum a).  Verified:
+  OK   p_1 is a function of the antipodal DIFFERENCE alone (banked THM, re-verified)
+  OK   p_2 is a function of the antipodal SUM alone (banked THM, re-verified)
+  SO THE ONE PIECE OF STRUCTURE THE FRAMING SUPPLIES IS ALREADY IN THE LEDGER, under
+  a different name.  This is R303's pattern exactly: a renaming that is exact, that
+  reproduces at every cell, and that carries ZERO INFORMATION.  What the Adams reading
+  adds over the banked row is the general-k statement -- and at w = 2 there is no
+  general k, there are only k = 1 and k = 2.
+
+==============================================================================
+A3.  THE SECOND KILL, AND IT IS DECISIVE: NEWTON, AND WHY p > m ENDS IT
+==============================================================================
+  The brief's identification: "a sporadic is precisely a failure of ghost-map
+  injectivity at characteristic p", since the ghost map W(A) -> A^N is injective for
+  torsion-free A and not when A has p-torsion.  A = F_p does have p-torsion, so the
+  general statement is TRUE.  IT IS ALSO INAPPLICABLE HERE, AND THE REASON IS ELEMENTARY.
+
+  Newton's identities:   m * e_m = sum_{i=1..m} (-1)^{i-1} e_{m-i} p_i.
+  So (p_1, ..., p_m) determines (e_1, ..., e_m), hence the multiset, PROVIDED
+  1, 2, ..., m are invertible -- i.e. provided p > m.  Verified over F_p directly:
+  OK   over F_p with p > m, (p_1..p_m) RECOVERS the multiset exactly -- the ghost map is INJECTIVE in the range we use
+
+  IN OUR REGIME p IS ENORMOUS COMPARED WITH m: the windows are p >= n^2 while m is 4, 6,
+  or 8.  At the outlier cell p = 7937 against m = 6.  So THERE IS NO GHOST-MAP FAILURE
+  AT ALL -- the map from multiset to full power-sum vector is injective over F_p here.
+
+  A SPORADIC IS NOT A CHARACTERISTIC-p FAILURE OF THE GHOST MAP.  IT IS A TRUNCATION.
+  We observe p_1..p_w with w = 2, and we have m = 6 or 8 unknowns.  Newton returns
+  e_1, e_2 and stops.  The SAME truncation fails over Q: two power sums never determine
+  six roots in any characteristic.  What characteristic p contributes is only that the
+  residual variety acquires extra F_p-points -- which is exactly the banked open (R7),
+  stated in the vocabulary it already has.  THE GHOST VOCABULARY RENAMES THE QUESTION
+  AND SUPPLIES NO THEOREM, BECAUSE THE THEOREM IT WOULD SUPPLY IS ABOUT A FAILURE THAT
+  DOES NOT OCCUR HERE.
+  OK   the failure is w < m (truncation), not p | k for any observed index k
+
+==============================================================================
+A4.  DWORK'S CONGRUENCES, PRICED ON THE TRUNCATED WINDOW
+==============================================================================
+  Dwork's lemma constrains ghost components at indices related by multiplication by
+  the residue characteristic: g_{p*k} against g_k modulo powers of p.  The smallest index
+  it ever relates to index 1 is index p itself.  Our observed indices are 1..w with
+  w <= q, and in every banked cell w is 2 (and q is small), while p >= n^2:
+    n=64     m=6  p=7937   w=2 :  smallest Dwork-related index is p = 7937, which exceeds w by 3968x
+    n=32     m=8  p=1153   w=2 :  smallest Dwork-related index is p = 1153, which exceeds w by 576x
+    n=16     m=6  p=193    w=2 :  smallest Dwork-related index is p = 193, which exceeds w by 96x
+  OK   no Dwork congruence touches any observed index: p > w at every banked cell
+  AND AT PLACE 2, WHICH IS THE PLACE THE BRIEF WANTS.  The brief's hope is that since
+  n = 2^v the typicality prime is 2 and this acts on the SYNDROME side.  It cannot:
+  the syndrome ring is F_p with p an ODD prime, in which 2 IS INVERTIBLE, and the ghost
+  map is an isomorphism onto its image wherever the relevant prime is invertible.  The
+  asymmetry the brief found suggestive -- place 2 on the syndrome side rather than the
+  domain side -- IS THE REASON IT FAILS: there is no place-2 structure on the syndrome
+  side to find, because 2 is a unit there.  Place 2 lives on the DOMAIN (mu_{2^v}), which
+  is exactly where every banked place-2 result already is.
+  OK   2 is invertible in F_p for every odd p, so the syndrome side carries no place-2 Witt structure
+
+  VERDICT ON HALF TWO: the framing is CLOSED, with a structural reason, and NOT the
+  reason pre-registered.  It is not the lambda programme in new clothes (A1 refutes
+  that).  It dies because the ghost map does not fail in our range (p > m), so the one
+  theorem the vocabulary would import is about a phenomenon that does not occur; and
+  what remains after the renaming is a banked decomposition (A2).  EIGHTEENTH CLASS,
+  with its reason: GHOST / WITT / ADAMS -- the ghost map is INJECTIVE over F_p for
+  p > m by Newton, so a sporadic is a TRUNCATION failure (w < m) and not a
+  characteristic-p failure; Dwork's congruences first bind at index p > w.
+
+==============================================================================
+B.  HALF ONE -- THE p = 7937 OUTLIER, RE-DERIVED THEN CORRECTED FOR MULTIPLICITY
+==============================================================================
+  re-derived constants:
+    C(64,6) = 74974368
+    null for SETS   C(n,m)/p^2      = 1.1901
+    null for ORBITS C(n,m)/(n p^2)  = 0.018596
+    raw count of solution 6-sets at p = 7937 : 192
+    N_sp = raw/n = 3.0000
+  OK   the raw count at p = 7937 is 192, re-derived from scratch  | 192
+  OK   N_sp(64,6,7937) = 3 clean orbits
+  OK   the 161x ratio re-derived  | 161.3
+  OK   Lambda_0 = 0 at m = 6 (no char-0 vanishing), so every solution is sporadic  | 3 antipodal pairs cannot make p_2 vanish; verified by the count being a clean multiple of n with no crystalline component
+
+  THE FULL BAND, SWEPT -- which the audit's own action item 3 records as NOT done
+    primes p = 1 mod 64 in [64, 4n^2 = 16384]: 65 of them
+      p     p/n^2   raw   N_sp    null(orb)   ratio    v2(p-1)
+       193   0.047   2144 33.500    31.44982      1.1       6
+       257   0.063   1376 21.500    17.73645      1.2       8
+       449   0.110    480  7.500     5.81086      1.3       6
+       577   0.141    256  4.000     3.51869      1.1       6
+       641   0.156    128  2.000     2.85113      0.7       7
+       769   0.188    128  2.000     1.98098      1.0       8
+      1153   0.281     64  1.000     0.88120      1.1       7
+      1217   0.297      0  0.000     0.79095      0.0       6
+      1409   0.344    128  2.000     0.59008      3.4       7
+      1601   0.391      0  0.000     0.45704      0.0       6
+      2113   0.516      0  0.000     0.26238      0.0       6
+      2689   0.656      0  0.000     0.16201      0.0       7
+      2753   0.672      0  0.000     0.15457      0.0       6
+      3137   0.766      0  0.000     0.11904      0.0       6
+      3329   0.813      0  0.000     0.10571      0.0       8
+      3457   0.844      0  0.000     0.09802      0.0       7
+      4289   1.047      0  0.000     0.06368      0.0       6
+      4481   1.094      0  0.000     0.05834      0.0       7
+      4673   1.141      0  0.000     0.05365      0.0       6
+      4801   1.172      0  0.000     0.05082      0.0       6
+      4993   1.219     64  1.000     0.04699     21.3       7
+      5441   1.328      0  0.000     0.03957      0.0       6
+      5569   1.360      0  0.000     0.03777      0.0       6
+      5953   1.453      0  0.000     0.03306      0.0       6
+      6337   1.547      0  0.000     0.02917      0.0       6
+      6529   1.594      0  0.000     0.02748      0.0       7
+      6977   1.703      0  0.000     0.02407      0.0       6
+      7297   1.781      0  0.000     0.02200      0.0       7
+      7489   1.828      0  0.000     0.02089      0.0       6
+      7681   1.875      0  0.000     0.01986      0.0       9
+      7873   1.922      0  0.000     0.01890      0.0       6
+      7937   1.938    192  3.000     0.01860    161.3       8
+      8513   2.078      0  0.000     0.01616      0.0       6
+      8641   2.110      0  0.000     0.01569      0.0       6
+      9281   2.266      0  0.000     0.01360      0.0       6
+      9473   2.313      0  0.000     0.01305      0.0       8
+      9601   2.344      0  0.000     0.01271      0.0       7
+      9857   2.406      0  0.000     0.01206      0.0       7
+     10177   2.485      0  0.000     0.01131      0.0       6
+     10369   2.531      0  0.000     0.01090      0.0       7
+     10433   2.547      0  0.000     0.01076      0.0       6
+     10753   2.625      0  0.000     0.01013      0.0       9
+     11329   2.766      0  0.000     0.00913      0.0       6
+     11393   2.781      0  0.000     0.00903      0.0       7
+     11777   2.875      0  0.000     0.00845      0.0       9
+     11969   2.922      0  0.000     0.00818      0.0       6
+     12097   2.953      0  0.000     0.00801      0.0       6
+     12161   2.969      0  0.000     0.00792      0.0       7
+     12289   3.000      0  0.000     0.00776      0.0      12
+     13121   3.203      0  0.000     0.00680      0.0       6
+     13249   3.235      0  0.000     0.00667      0.0       6
+     13313   3.250      0  0.000     0.00661      0.0      10
+     13441   3.281      0  0.000     0.00648      0.0       7
+     13633   3.328      0  0.000     0.00630      0.0       6
+     13697   3.344      0  0.000     0.00624      0.0       7
+     14081   3.438      0  0.000     0.00591      0.0       8
+     14401   3.516      0  0.000     0.00565      0.0       6
+     14593   3.563      0  0.000     0.00550      0.0       8
+     14657   3.578     64  1.000     0.00545    183.4       6
+     15233   3.719      0  0.000     0.00505      0.0       7
+     15361   3.750      0  0.000     0.00496      0.0      10
+     15809   3.860     64  1.000     0.00469    213.3       6
+     15937   3.891      0  0.000     0.00461      0.0       6
+     16001   3.906      0  0.000     0.00458      0.0       7
+     16193   3.953      0  0.000     0.00447      0.0       6
+  OK   the swept band reproduces the audit's four density primes and both large-p primes
+
+==============================================================================
+B2.  THE MULTIPLE-COMPARISONS CORRECTION -- the brief's decisive step
+==============================================================================
+  Per-prime exact Poisson tail on the ORBIT count (orbits, not sets -- sets in one
+  mu_n-orbit are not independent draws; R285e/R287's sampling-unit rule):
+    p=  2113  N_sp= 0  mu=0.26238   P(X>=N_sp) = 1.000e+00
+    p=  2689  N_sp= 0  mu=0.16201   P(X>=N_sp) = 1.000e+00
+    p=  2753  N_sp= 0  mu=0.15457   P(X>=N_sp) = 1.000e+00
+    p=  3137  N_sp= 0  mu=0.11904   P(X>=N_sp) = 1.000e+00
+    p=  3329  N_sp= 0  mu=0.10571   P(X>=N_sp) = 1.000e+00
+    p=  3457  N_sp= 0  mu=0.09802   P(X>=N_sp) = 1.000e+00
+    p=  4289  N_sp= 0  mu=0.06368   P(X>=N_sp) = 1.000e+00
+    p=  4481  N_sp= 0  mu=0.05834   P(X>=N_sp) = 1.000e+00
+    p=  4673  N_sp= 0  mu=0.05365   P(X>=N_sp) = 1.000e+00
+    p=  4801  N_sp= 0  mu=0.05082   P(X>=N_sp) = 1.000e+00
+    p=  4993  N_sp= 1  mu=0.04699   P(X>=N_sp) = 4.590e-02
+    p=  5441  N_sp= 0  mu=0.03957   P(X>=N_sp) = 1.000e+00
+    p=  5569  N_sp= 0  mu=0.03777   P(X>=N_sp) = 1.000e+00
+    p=  5953  N_sp= 0  mu=0.03306   P(X>=N_sp) = 1.000e+00
+    p=  6337  N_sp= 0  mu=0.02917   P(X>=N_sp) = 1.000e+00
+    p=  6529  N_sp= 0  mu=0.02748   P(X>=N_sp) = 1.000e+00
+    p=  6977  N_sp= 0  mu=0.02407   P(X>=N_sp) = 1.000e+00
+    p=  7297  N_sp= 0  mu=0.02200   P(X>=N_sp) = 1.000e+00
+    p=  7489  N_sp= 0  mu=0.02089   P(X>=N_sp) = 1.000e+00
+    p=  7681  N_sp= 0  mu=0.01986   P(X>=N_sp) = 1.000e+00
+    p=  7873  N_sp= 0  mu=0.01890   P(X>=N_sp) = 1.000e+00
+    p=  7937  N_sp= 3  mu=0.01860   P(X>=N_sp) = 1.057e-06
+    p=  8513  N_sp= 0  mu=0.01616   P(X>=N_sp) = 1.000e+00
+    p=  8641  N_sp= 0  mu=0.01569   P(X>=N_sp) = 1.000e+00
+    p=  9281  N_sp= 0  mu=0.01360   P(X>=N_sp) = 1.000e+00
+    p=  9473  N_sp= 0  mu=0.01305   P(X>=N_sp) = 1.000e+00
+    p=  9601  N_sp= 0  mu=0.01271   P(X>=N_sp) = 1.000e+00
+    p=  9857  N_sp= 0  mu=0.01206   P(X>=N_sp) = 1.000e+00
+    p= 10177  N_sp= 0  mu=0.01131   P(X>=N_sp) = 1.000e+00
+    p= 10369  N_sp= 0  mu=0.01090   P(X>=N_sp) = 1.000e+00
+    p= 10433  N_sp= 0  mu=0.01076   P(X>=N_sp) = 1.000e+00
+    p= 10753  N_sp= 0  mu=0.01013   P(X>=N_sp) = 1.000e+00
+    p= 11329  N_sp= 0  mu=0.00913   P(X>=N_sp) = 1.000e+00
+    p= 11393  N_sp= 0  mu=0.00903   P(X>=N_sp) = 1.000e+00
+    p= 11777  N_sp= 0  mu=0.00845   P(X>=N_sp) = 1.000e+00
+    p= 11969  N_sp= 0  mu=0.00818   P(X>=N_sp) = 1.000e+00
+    p= 12097  N_sp= 0  mu=0.00801   P(X>=N_sp) = 1.000e+00
+    p= 12161  N_sp= 0  mu=0.00792   P(X>=N_sp) = 1.000e+00
+    p= 12289  N_sp= 0  mu=0.00776   P(X>=N_sp) = 1.000e+00
+    p= 13121  N_sp= 0  mu=0.00680   P(X>=N_sp) = 1.000e+00
+    p= 13249  N_sp= 0  mu=0.00667   P(X>=N_sp) = 1.000e+00
+    p= 13313  N_sp= 0  mu=0.00661   P(X>=N_sp) = 1.000e+00
+    p= 13441  N_sp= 0  mu=0.00648   P(X>=N_sp) = 1.000e+00
+    p= 13633  N_sp= 0  mu=0.00630   P(X>=N_sp) = 1.000e+00
+    p= 13697  N_sp= 0  mu=0.00624   P(X>=N_sp) = 1.000e+00
+    p= 14081  N_sp= 0  mu=0.00591   P(X>=N_sp) = 1.000e+00
+    p= 14401  N_sp= 0  mu=0.00565   P(X>=N_sp) = 1.000e+00
+    p= 14593  N_sp= 0  mu=0.00550   P(X>=N_sp) = 1.000e+00
+    p= 14657  N_sp= 1  mu=0.00545   P(X>=N_sp) = 5.438e-03
+    p= 15233  N_sp= 0  mu=0.00505   P(X>=N_sp) = 1.000e+00
+    p= 15361  N_sp= 0  mu=0.00496   P(X>=N_sp) = 1.000e+00
+    p= 15809  N_sp= 1  mu=0.00469   P(X>=N_sp) = 4.676e-03
+    p= 15937  N_sp= 0  mu=0.00461   P(X>=N_sp) = 1.000e+00
+    p= 16001  N_sp= 0  mu=0.00458   P(X>=N_sp) = 1.000e+00
+    p= 16193  N_sp= 0  mu=0.00447   P(X>=N_sp) = 1.000e+00
+
+    smallest per-prime tail in the band : p = 7937, P = 1.057e-06
+    number of primes tested (the whole eligible band) : 65
+    Bonferroni-corrected                : 6.870e-05
+    Sidak-corrected                     : 6.870e-05
+    expected number of primes in the band with a tail this extreme or worse: 5.636e+01
+  OK   multiple-comparisons correction computed over the WHOLE eligible band (the brief's decisive step), and recorded whichever way it falls  | Bonferroni P = 6.870e-05 over 65 primes -> SURVIVES at 0.05
+    band-size sensitivity: significance at 0.05 would require testing 47306 primes
+    (the eligible band would have to reach p ~ 4.5e+07 for that many p = 1 mod 64)
+  OK   the survival is ROBUST to the band-choice degree of freedom  | erasing it needs ~47306 eligible primes against 65 in the whole band to 4n^2 -- a factor of 728x of head-room
+
+==============================================================================
+B2a.  THE '161x' IS NOT A MEASURE OF ANOMALY -- AND THE SWEEP PROVES IT
+==============================================================================
+  primes in the band whose RATIO N_sp/null exceeds 100x:
+    p= 15809  N_sp=1    null=0.00469  ratio= 213.3x   Poisson tail P(X>=N_sp)=4.676e-03
+    p= 14657  N_sp=1    null=0.00545  ratio= 183.4x   Poisson tail P(X>=N_sp)=5.438e-03
+    p=  7937  N_sp=3    null=0.01860  ratio= 161.3x   Poisson tail P(X>=N_sp)=1.057e-06
+  OK   the audit's headline 161x is NOT the largest ratio in the band -- two primes it never tested beat it  | max ratio 213.3x at p = 15809
+  OK   and those larger ratios carry N_sp = 1, i.e. they are UNREMARKABLE by the tail  | ratios above 161.3x: [(14657, 1), (15809, 1)]
+  THE RATIO STATISTIC IS AN ARTIFACT OF A SHRINKING NULL.  ratio = N_sp/mu and
+  mu = C(n,m)/(n p^2) falls like p^-2, so at large p ANY nonzero N_sp produces a huge
+  ratio: N_sp = 1 at p = 15809 gives 213x, beating the banked headline of 161x while
+  being the most ordinary event possible.  THE 161x FIGURE MUST NOT BE QUOTED AS A
+  MEASURE OF ANOMALY.  The statistic that does the work is the Poisson tail, and there
+  the separation is total: 1.06e-06 at p = 7937 against 4.6e-02 and 5.5e-03 at the two
+  larger-RATIO primes.  The finding survives; the number the corpus quotes for it does
+  not.
+
+==============================================================================
+B2b.  ARE THE THREE ORBITS THREE INDEPENDENT EVENTS?  (R285e/R287 sampling unit)
+==============================================================================
+  A Bonferroni number is only as good as its event count.  N_sp = 3 counts mu_64-orbits,
+  but the corpus's own sampling-unit rule says a statistic must be invariant under the
+  group that defines the object.  The syndrome conditions are preserved by more than
+  translation: the AFFINE unit group x -> u*x + a can carry one solution to another.
+  Extracted the 192 solution sets directly (independent second route: enumeration over
+  6-subsets containing 0, no meet-in-the-middle), then reduced:
+    6-subsets containing 0 that solve both conditions: 18
+  OK   independent enumeration route agrees with meet-in-the-middle: sets-containing-0 = M * raw / N  | 1152 vs 1152
+    distinct mu_64 (translation) orbits: 3 -- [(0, 2, 14, 34, 41, 50), (0, 2, 16, 23, 39, 50), (0, 3, 19, 39, 48, 55)]
+  OK   N_sp = 3 confirmed as three distinct translation orbits
+    units u for which u*S is STILL a solution for every one of the 3 orbits: [1]
+  OK   the unit group x -> u*x is NOT a symmetry of the solution set (only u = 1 acts), so the mu_64-ORBIT is the correct sampling unit and no deflation is available  | acting units: [1]
+  I TESTED THIS RATHER THAN ASSUMING IT, AND IT WENT AGAINST ME.  In R303 the same
+  sampling-unit rule deflated an apparent effect by collapsing orbits that shared a norm
+  value.  Here it does not: u*S solves the conditions with respect to the root omega^u,
+  not omega, so the unit group MOVES the solution set instead of preserving it.  The
+  three orbits are three independent events and the orbit null stands.
+
+==============================================================================
+B3.  WHAT MAKES 7937 SPECIAL -- and whether it is new
+==============================================================================
+    7937 - 1 = 7936 = 2^8 * 31
+    v2(p-1) = 8,  log2(n) = 6,  so v2(p-1) > log2 n
+
+  THE CORPUS ALREADY OWNS THIS PRIME AND ALREADY OWNS THE MECHANISM.
+  notes/targetE_core_extended.md: "7937 - 1 = 2^8*31 and 65537 - 1 = 2^16, both with
+  v2(p-1) > log2 s" -- recorded there as the reason p = 7937 is the argmax at s = 64
+  and p = 65537 the argmax at s = 128, for a DIFFERENT quantity (targetE's excess).
+  p = 7937 also appears as the hot prime in THE_LARGE_VALUES_REFORMULATION,
+  pi_primes_circles_cones (T = 32 once, at p = 7937) and gauge_invariant_sparsity_proxy.
+    v2(p-1) over the large-p half of the band, against N_sp:
+      p=  4289  v2(p-1)= 6  N_sp=0
+      p=  4481  v2(p-1)= 7  N_sp=0
+      p=  4673  v2(p-1)= 6  N_sp=0
+      p=  4801  v2(p-1)= 6  N_sp=0
+      p=  4993  v2(p-1)= 7  N_sp=1
+      p=  5441  v2(p-1)= 6  N_sp=0
+      p=  5569  v2(p-1)= 6  N_sp=0
+      p=  5953  v2(p-1)= 6  N_sp=0
+      p=  6337  v2(p-1)= 6  N_sp=0
+      p=  6529  v2(p-1)= 7  N_sp=0
+      p=  6977  v2(p-1)= 6  N_sp=0
+      p=  7297  v2(p-1)= 7  N_sp=0
+      p=  7489  v2(p-1)= 6  N_sp=0
+      p=  7681  v2(p-1)= 9  N_sp=0
+      p=  7873  v2(p-1)= 6  N_sp=0
+      p=  7937  v2(p-1)= 8  N_sp=3
+      p=  8513  v2(p-1)= 6  N_sp=0
+      p=  8641  v2(p-1)= 6  N_sp=0
+      p=  9281  v2(p-1)= 6  N_sp=0
+      p=  9473  v2(p-1)= 8  N_sp=0
+      p=  9601  v2(p-1)= 7  N_sp=0
+      p=  9857  v2(p-1)= 7  N_sp=0
+      p= 10177  v2(p-1)= 6  N_sp=0
+      p= 10369  v2(p-1)= 7  N_sp=0
+      p= 10433  v2(p-1)= 6  N_sp=0
+      p= 10753  v2(p-1)= 9  N_sp=0
+      p= 11329  v2(p-1)= 6  N_sp=0
+      p= 11393  v2(p-1)= 7  N_sp=0
+      p= 11777  v2(p-1)= 9  N_sp=0
+      p= 11969  v2(p-1)= 6  N_sp=0
+      p= 12097  v2(p-1)= 6  N_sp=0
+      p= 12161  v2(p-1)= 7  N_sp=0
+      p= 12289  v2(p-1)=12  N_sp=0
+      p= 13121  v2(p-1)= 6  N_sp=0
+      p= 13249  v2(p-1)= 6  N_sp=0
+      p= 13313  v2(p-1)=10  N_sp=0
+      p= 13441  v2(p-1)= 7  N_sp=0
+      p= 13633  v2(p-1)= 6  N_sp=0
+      p= 13697  v2(p-1)= 7  N_sp=0
+      p= 14081  v2(p-1)= 8  N_sp=0
+      p= 14401  v2(p-1)= 6  N_sp=0
+      p= 14593  v2(p-1)= 8  N_sp=0
+      p= 14657  v2(p-1)= 6  N_sp=1
+      p= 15233  v2(p-1)= 7  N_sp=0
+      p= 15361  v2(p-1)=10  N_sp=0
+      p= 15809  v2(p-1)= 6  N_sp=1
+      p= 15937  v2(p-1)= 6  N_sp=0
+      p= 16001  v2(p-1)= 7  N_sp=0
+      p= 16193  v2(p-1)= 6  N_sp=0
+  OK   THE v2(p-1) HYPOTHESIS IS REFUTED: p = 7937 does NOT attain the band's maximum v2(p-1)  | 7937 has v2 = 8; the band max is 12 at p = [12289], which has N_sp = 0
+    large-p primes with v2(p-1) >= 8 AND N_sp = 0: [(7681, 'v2=9'), (9473, 'v2=8'), (10753, 'v2=9'), (11777, 'v2=9'), (12289, 'v2=12'), (13313, 'v2=10'), (14081, 'v2=8'), (14593, 'v2=8'), (15361, 'v2=10')]
+  OK   high v2(p-1) is neither necessary nor sufficient for a large N_sp in this band  | 9 high-v2 primes with N_sp=0; the two NEW outliers have v2 = 6
+
+  SO THE BANKED MECHANISM DOES NOT TRANSFER.  targetE's account of why 7937 is the
+  argmax at s = 64 -- v2(p-1) > log2 s -- is a statement about a DIFFERENT quantity, and
+  it does not predict N_sp: the band's largest v2 is 12 at p = 12289, where N_sp = 0,
+  and both NEW outliers found here have v2 = 6, the minimum possible for p = 1 mod 64.
+  I looked for a prime class and did not find one; per R269 I record the absence rather
+  than promoting the nearest banked-sounding candidate.
+
+==============================================================================
+C.  TASK #79 -- THE GENERATING-FUNCTION IDENTITY, RUN, AND USED AS A SECOND ROUTE
+==============================================================================
+  The object uniform in m is the full product.  Over F_p, with omega a primitive
+  p-th root of unity in C (equivalently, additive characters of F_p):
+
+    sum_m N_m(0,0) T^m  =  (1/p^2) sum_{s,t in F_p} prod_{j<n} ( 1 + T * e_p(s*z^j + t*z^{2j}) )
+
+  where e_p(u) = exp(2*pi*i*u/p).  ALL m AT ONCE from one product -- which is exactly why
+  monotonicity in w buys nothing on m, and exactly the object a lambda-ring governs.
+  Verified exactly (integer arithmetic, no floating point) at small cells by expanding the
+  product over the group algebra of F_p x F_p rather than over C:
+    n=16  p=97    gf: [1, 0, 0, 0, 4, 0, 0]
+                 brute: [1, 0, 0, 0, 4, 0, 0]   match=True
+    n=16  p=193   gf: [1, 0, 0, 0, 4, 0, 0]
+                 brute: [1, 0, 0, 0, 4, 0, 0]   match=True
+    n=32  p=193   gf: [1, 0, 0, 0, 8, 0, 64]
+                 brute: [1, 0, 0, 0, 8, 0, 64]   match=True
+    n=32  p=257   gf: [1, 0, 0, 0, 8, 32, 0]
+                 brute: [1, 0, 0, 0, 8, 32, 0]   match=True
+  OK   TASK #79 DISCHARGED: the generating-function identity reproduces the census exhaustively at every (n,p) tested, for ALL m at once
+
+  WHAT #79 IS WORTH, PRICED HONESTLY.  The identity is exact and it does deliver every
+  m from one product -- which is the right shape for a statement uniform in m.  Its COST
+  is the reason it has sat unrun and the reason it does not scale: the convolution
+  carries a table indexed by (s_1, s_2) in F_p x F_p, so it costs O(n * min(C(n,m), p^2))
+  and at the outlier cell that table is p^2 = 6.3e7 entries.  The character-sum form
+  costs p^2 * n directly.  SO #79 IS A VERIFICATION INSTRUMENT AT SMALL CELLS, NOT A
+  ROUTE: it is exponentially more expensive than the meet-in-the-middle count it checks,
+  and it supplies no bound.  Discharged, priced, and not promoted.
+  OK   #79 is cheaper than brute force but MORE expensive than meet-in-the-middle, so it cannot be the instrument at prize scale  | p^2 = 62995969 against MITM states = 2298034
+
+==============================================================================
+SUMMARY
+==============================================================================
+  24 checks, 0 inconsistent
