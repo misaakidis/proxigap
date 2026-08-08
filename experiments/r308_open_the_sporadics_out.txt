@@ -1,0 +1,291 @@
+
+==============================================================================
+0.  EXTRACTION, AND THE BURNSIDE COUNTS RE-DERIVED FROM THE EXPLICIT SETS
+==============================================================================
+  crystalline (char-0 vanishing) sets: 120, forming 8 translation orbits
+  OK   Lambda_0 = 120 = C(16,2) sets in 8 orbits, re-derived from the sets themselves
+  p = 7937   :  203 sets containing 0, 32 orbits total,  8 crystalline, 24 SPORADIC
+  p = 14657  :   55 sets containing 0, 13 orbits total,  8 crystalline,  5 SPORADIC
+  p = 15809  :   47 sets containing 0, 12 orbits total,  8 crystalline,  4 SPORADIC
+  OK   p=7937 gives 24 sporadic orbits, re-derived from the explicit sets (R307 said 24)  | 24
+  OK   p=14657 gives 5 and p=15809 gives 4, matching R307's Burnside counts  | 5 and 4
+  OK   the null 1.098 at (64,8,7937) re-derived  | 1.0978
+
+==============================================================================
+1.  THE CENTREPIECE -- ARE THEY THE SAME SETS?  (run first; can overturn R307)
+==============================================================================
+  |7937| = 24, |14657| = 5, |15809| = 4
+  7937 & 14657 : []
+  7937 & 15809 : []
+  14657 & 15809: []
+  all three    : []
+  OK   the sporadic orbits at the three primes are PAIRWISE DISJOINT -- no shared configuration  | intersections 0/0/0
+
+  R307's HEADLINE SURVIVES THE ONE TEST THAT COULD HAVE OVERTURNED IT.  The three
+  primes do NOT share a distinguished configuration: they carry 24, 5 and 4 orbits with
+  EMPTY pairwise intersection.  So the anomaly is not "one special set whose separator
+  these three primes happen to divide"; membership is genuinely p-dependent, exactly as
+  the banked p-dependence-of-membership row says at (32,8).  The question stays where
+  R307 left it -- what do 7937, 14657 and 15809 share -- and v2(p-1) stays refuted.
+  OK   disjointness holds at the level of SETS too, not just orbits
+
+==============================================================================
+2.  FEATURE 1 -- THE 33 SPORADIC ORBITS, PRINTED.  NOBODY HAS LOOKED AT THESE.
+==============================================================================
+
+  p = 7937  (24 sporadic orbits)
+     1  (0, 1, 3, 15, 39, 42, 48, 55)             v2 = DC,0,0,0,0,1,4,0
+     2  (0, 1, 7, 15, 16, 35, 42, 55)             v2 = DC,0,0,0,4,0,1,0
+     3  (0, 1, 7, 16, 17, 24, 40, 55)             v2 = DC,0,0,4,0,3,3,0
+     4  (0, 1, 10, 16, 36, 49, 52, 58)            v2 = DC,0,1,4,2,0,2,1
+     5  (0, 1, 16, 40, 45, 49, 56, 61)            v2 = DC,0,4,3,0,0,3,0
+     6  (0, 2, 4, 12, 18, 28, 48, 52)             v2 = DC,1,2,2,1,2,4,2
+     7  (0, 2, 4, 18, 23, 25, 37, 52)             v2 = DC,1,2,1,0,0,0,2
+     8  (0, 2, 5, 16, 19, 39, 46, 50)             v2 = DC,1,0,4,0,0,1,1
+     9  (0, 2, 5, 16, 21, 28, 44, 50)             v2 = DC,1,0,4,0,2,2,1
+    10  (0, 2, 5, 21, 23, 37, 50, 57)             v2 = DC,1,0,0,0,0,1,0
+    11  (0, 2, 5, 23, 32, 34, 46, 50)             v2 = DC,1,0,0,5,1,1,1
+    12  (0, 2, 7, 23, 27, 34, 39, 46)             v2 = DC,1,0,0,0,1,0,1
+    13  (0, 2, 9, 12, 32, 39, 41, 57)             v2 = DC,1,0,2,5,0,0,0
+    14  (0, 2, 9, 14, 21, 37, 41, 57)             v2 = DC,1,0,1,0,0,0,0
+    15  (0, 2, 9, 14, 32, 34, 41, 46)             v2 = DC,1,0,1,5,1,0,1
+    16  (0, 2, 9, 16, 23, 32, 39, 46)             v2 = DC,1,0,4,0,5,0,1
+    17  (0, 2, 10, 34, 37, 41, 50, 60)            v2 = DC,1,1,1,0,0,1,2
+    18  (0, 2, 11, 14, 27, 30, 41, 46)            v2 = DC,1,0,1,0,1,0,1
+    19  (0, 2, 11, 18, 21, 27, 37, 48)            v2 = DC,1,0,1,0,0,0,4
+    20  (0, 2, 14, 16, 30, 41, 50, 57)            v2 = DC,1,1,4,1,0,1,0
+    21  (0, 2, 14, 16, 32, 39, 41, 55)            v2 = DC,1,1,4,5,0,0,0
+    22  (0, 2, 18, 25, 29, 41, 45, 48)            v2 = DC,1,1,0,0,0,0,4
+    23  (0, 3, 7, 19, 30, 39, 44, 55)             v2 = DC,0,0,0,1,0,2,0
+    24  (0, 4, 14, 20, 32, 41, 52, 59)            v2 = DC,2,1,2,5,0,2,0
+
+  p = 14657  (5 sporadic orbits)
+     1  (0, 1, 2, 6, 7, 12, 38, 39)               v2 = DC,0,1,1,0,2,1,0
+     2  (0, 1, 2, 12, 16, 17, 18, 28)             v2 = DC,0,1,2,4,0,1,2
+     3  (0, 2, 16, 19, 28, 35, 44, 50)            v2 = DC,1,4,0,2,0,2,1
+     4  (0, 3, 15, 19, 31, 38, 48, 54)            v2 = DC,0,0,0,0,1,4,1
+     5  (0, 3, 16, 23, 29, 39, 45, 51)            v2 = DC,0,4,0,0,0,0,0
+
+  p = 15809  (4 sporadic orbits)
+     1  (0, 1, 17, 23, 33, 41, 46, 61)            v2 = DC,0,0,0,0,0,1,0
+     2  (0, 1, 17, 25, 28, 32, 36, 57)            v2 = DC,0,0,0,2,5,2,0
+     3  (0, 2, 5, 16, 26, 42, 50, 53)             v2 = DC,1,0,4,1,1,1,0
+     4  (0, 2, 10, 16, 26, 29, 45, 50)            v2 = DC,1,1,4,1,0,0,1
+
+==============================================================================
+3.  FEATURE 2 -- HAMMING DISTANCE TO THE NEAREST BLOCK  (the one most wanted)
+==============================================================================
+  Block families at (64,8), all derived from the subgroup lattice of Z/64:
+    F8  : a single coset of <8>   = {x, x+8, ..., x+56}          (8 sets)
+    F16 : two cosets of <16>      = the crystalline family        (120 sets)
+    F32 : four cosets of <32>     = four antipodal pairs          (C(32,4) = 35960 sets)
+  Distance is |S \ T| = 8 - |S n T| (half the Hamming distance on indicator vectors).
+
+     p       orbit                                    d(F8) d(F16) d(F32)
+    7937   (0, 1, 3, 15, 39, 42, 48, 55)               5     4     4
+    7937   (0, 1, 7, 15, 16, 35, 42, 55)               5     4     4
+    7937   (0, 1, 7, 16, 17, 24, 40, 55)               4     4     4
+    7937   (0, 1, 10, 16, 36, 49, 52, 58)              6     4     4
+    7937   (0, 1, 16, 40, 45, 49, 56, 61)              4     4     4
+    7937   (0, 2, 4, 12, 18, 28, 48, 52)               4     4     4
+    7937   (0, 2, 4, 18, 23, 25, 37, 52)               6     4     4
+    7937   (0, 2, 5, 16, 19, 39, 46, 50)               6     4     4
+    7937   (0, 2, 5, 16, 21, 28, 44, 50)               6     4     4
+    7937   (0, 2, 5, 21, 23, 37, 50, 57)               5     3     3
+    7937   (0, 2, 5, 23, 32, 34, 46, 50)               5     3     2
+    7937   (0, 2, 7, 23, 27, 34, 39, 46)               5     3     2
+    7937   (0, 2, 9, 12, 32, 39, 41, 57)               5     3     2
+    7937   (0, 2, 9, 14, 21, 37, 41, 57)               5     3     3
+    7937   (0, 2, 9, 14, 32, 34, 41, 46)               6     4     0
+    7937   (0, 2, 9, 16, 23, 32, 39, 46)               5     3     3
+    7937   (0, 2, 10, 34, 37, 41, 50, 60)              4     4     3
+    7937   (0, 2, 11, 14, 27, 30, 41, 46)              5     3     3
+    7937   (0, 2, 11, 18, 21, 27, 37, 48)              6     4     4
+    7937   (0, 2, 14, 16, 30, 41, 50, 57)              6     4     4
+    7937   (0, 2, 14, 16, 32, 39, 41, 55)              5     3     3
+    7937   (0, 2, 18, 25, 29, 41, 45, 48)              6     4     4
+    7937   (0, 3, 7, 19, 30, 39, 44, 55)               5     3     3
+    7937   (0, 4, 14, 20, 32, 41, 52, 59)              5     3     2
+   14657   (0, 1, 2, 6, 7, 12, 38, 39)                 6     4     2
+   14657   (0, 1, 2, 12, 16, 17, 18, 28)               6     4     4
+   14657   (0, 2, 16, 19, 28, 35, 44, 50)              6     4     4
+   14657   (0, 3, 15, 19, 31, 38, 48, 54)              6     4     4
+   14657   (0, 3, 16, 23, 29, 39, 45, 51)              6     4     4
+   15809   (0, 1, 17, 23, 33, 41, 46, 61)              4     4     3
+   15809   (0, 1, 17, 25, 28, 32, 36, 57)              4     4     2
+   15809   (0, 2, 5, 16, 26, 42, 50, 53)               4     4     4
+   15809   (0, 2, 10, 16, 26, 29, 45, 50)              4     4     4
+
+  distance-to-F32 distribution over all 33 sporadic orbits: [(0, 1), (2, 6), (3, 8), (4, 18)]
+  distance-to-F16 distribution: [(3, 10), (4, 23)]
+  distance-to-F8  distribution: [(4, 8), (5, 12), (6, 13)]
+
+  MY DRAFTED ABSENCE CLAIM WAS FALSE AND MY OWN CHECK CAUGHT IT (R299g, fourth time
+  this session).  I wrote "no sporadic orbit is a near-block".  ONE OF THE 33 IS EXACTLY
+  A BLOCK: (0, 2, 9, 14, 32, 34, 41, 46) has d(F32) = 0 -- it IS four antipodal pairs
+  {0,32}, {2,34}, {9,41}, {14,46}.  Recorded, not smoothed away; section 4 shows it is
+  the same object that has c = 0.
+  OK   EXACTLY ONE of the 33 sporadic orbits is exactly a block (d(F32) = 0)  | 1 orbits at distance 0
+  OK   EVERY OTHER sporadic orbit is at distance >= 2 from the loosest block family, so the perturbative picture is absent for 32 of 33  | min d(F32) over the rest = 2
+  OK   R269 ABSENCE: NO sporadic is near the CRYSTALLINE family F16 -- min distance 3  | min d(F16) = 3
+  R269 ABSENCE, RECORDED, WITH ITS ONE EXCEPTION.  Sporadics are NOT blocks with a
+  few elements moved: 32 of 33 sit at distance >= 2 from F32 (35,960 sets, the loosest and
+  largest block family) and ALL 33 sit at distance >= 3 from the crystalline family F16.
+  THE PERTURBATIVE PICTURE THE BRIEF MOST WANTED DOES NOT EXIST AT THIS CELL.  The single
+  exception is not a perturbation either -- it is an EXACT block of the coarsest kind, and
+  it is a different species (section 4).
+
+==============================================================================
+4.  FEATURES 3, 5, 8 -- THE ANTIPODAL DIFFERENCE, THE FOLD, AND R300's LATTICE
+==============================================================================
+  The brief asks for c = 1_A - 1_B on a PAIR (A,B).  THE OBJECT THIS ROUND HOLDS IS
+  NOT A PAIR: at (64,8) a sporadic is a SINGLE 8-subset S with two vanishing Fourier
+  coefficients mod p.  The pair formulation belongs to the (n,t,q) collision thread.  The
+  correct analogue for a single set, and the corpus's own coordinate, is R299/R300's
+  ANTIPODAL DIFFERENCE c_r = [r in S] - [r+32 in S] and SUM a_r = [r in S] + [r+32 in S],
+  r in Z/32.  Reported in those.  (Flagged as a framing slip in the brief, not a citation
+  error.)
+
+     p      orbit                                 wt(c)=||c||^2  wt(a=2)  fold-inv  antipodal-sym
+    7937   (0, 1, 3, 15, 39, 42, 48, 55)                8            0      False    False
+    7937   (0, 1, 7, 15, 16, 35, 42, 55)                8            0      False    False
+    7937   (0, 1, 7, 16, 17, 24, 40, 55)                8            0      False    False
+    7937   (0, 1, 10, 16, 36, 49, 52, 58)               8            0      False    False
+    7937   (0, 1, 16, 40, 45, 49, 56, 61)               8            0      False    False
+    7937   (0, 2, 4, 12, 18, 28, 48, 52)                8            0      False    False
+    7937   (0, 2, 4, 18, 23, 25, 37, 52)                8            0      False    False
+    7937   (0, 2, 5, 16, 19, 39, 46, 50)                8            0      False    False
+    7937   (0, 2, 5, 16, 21, 28, 44, 50)                8            0      False    False
+    7937   (0, 2, 5, 21, 23, 37, 50, 57)                6            1      False    False
+    7937   (0, 2, 5, 23, 32, 34, 46, 50)                4            2      False    False
+    7937   (0, 2, 7, 23, 27, 34, 39, 46)                4            2      False    False
+    7937   (0, 2, 9, 12, 32, 39, 41, 57)                4            2      False    False
+    7937   (0, 2, 9, 14, 21, 37, 41, 57)                6            1      False    False
+    7937   (0, 2, 9, 14, 32, 34, 41, 46)                0            4      True     True
+    7937   (0, 2, 9, 16, 23, 32, 39, 46)                6            1      False    False
+    7937   (0, 2, 10, 34, 37, 41, 50, 60)               6            1      False    False
+    7937   (0, 2, 11, 14, 27, 30, 41, 46)               6            1      False    False
+    7937   (0, 2, 11, 18, 21, 27, 37, 48)               8            0      False    False
+    7937   (0, 2, 14, 16, 30, 41, 50, 57)               8            0      False    False
+    7937   (0, 2, 14, 16, 32, 39, 41, 55)               6            1      False    False
+    7937   (0, 2, 18, 25, 29, 41, 45, 48)               8            0      False    False
+    7937   (0, 3, 7, 19, 30, 39, 44, 55)                6            1      False    False
+    7937   (0, 4, 14, 20, 32, 41, 52, 59)               4            2      False    False
+   14657   (0, 1, 2, 6, 7, 12, 38, 39)                  4            2      False    False
+   14657   (0, 1, 2, 12, 16, 17, 18, 28)                8            0      False    False
+   14657   (0, 2, 16, 19, 28, 35, 44, 50)               8            0      False    False
+   14657   (0, 3, 15, 19, 31, 38, 48, 54)               8            0      False    False
+   14657   (0, 3, 16, 23, 29, 39, 45, 51)               8            0      False    False
+   15809   (0, 1, 17, 23, 33, 41, 46, 61)               6            1      False    False
+   15809   (0, 1, 17, 25, 28, 32, 36, 57)               4            2      False    False
+   15809   (0, 2, 5, 16, 26, 42, 50, 53)                8            0      False    False
+   15809   (0, 2, 10, 16, 26, 29, 45, 50)               8            0      False    False
+
+  ||c||^2 distribution over the 33 sporadic orbits: [(0, 1), (4, 6), (6, 8), (8, 18)]
+
+  AND HERE IS THE ROUND'S FIND, WHICH FALSIFIES A SECOND CLAIM I HAD DRAFTED.  I wrote
+  "no sporadic is antipodally symmetric".  EXACTLY ONE IS: the same orbit
+  (0, 2, 9, 14, 32, 34, 41, 46), c = 0, all four antipodal pairs full, fold-INVARIANT and
+  antipodally SYMMETRIC.  c = 0 means p_1 VANISHES IN CHARACTERISTIC ZERO, so this object
+  is HALF-CRYSTALLINE: its FIRST syndrome is a genuine char-0 identity and only its SECOND
+  is a mod-p accident.  It is not crystalline (p_2 does not vanish over Z, which is why it
+  is not among the 120) and not a generic sporadic.  A THIRD SPECIES -- and R299's (32,8)
+  description does not contain it, since there every nucleus has ||c||^2 in {4,8}.
+  OK   EXACTLY ONE sporadic at (64,8) is antipodally symmetric (c = 0), a species absent from R299's (32,8) description
+  OK   that orbit is fold-INVARIANT and it is the only one
+  AGAINST R300's (32,8) READING, WHICH IS THE BRIEF'S FEATURE 8.  At (32,8) R300
+  measured lambda_1^2 in {4,5} and found EVERY sporadic nucleus at weight 4 or 8, of the
+  form zeta^a v or zeta^a (i-1) v with ||v||^2 = 4.  HERE the weights are [0, 4, 6, 8] --
+  a DIFFERENT and much broader distribution, with weight 8 the mode.  THE (32,8) FINDING
+  DOES NOT EXTEND TO (64,8): the tight two-value weight spectrum is CELL-LOCAL.
+  OK   R300's two-value weight spectrum {4,8} does NOT extend to (64,8) -- the spectrum here is broader  | weights seen: [0, 4, 6, 8]
+
+==============================================================================
+5.  FEATURE 3 (cont.) and 4 -- SUPPORT STRUCTURE AND THE v2 PROFILE
+==============================================================================
+  OK   R269 ABSENCE: NO sporadic support is an arithmetic progression
+  OK   EXACTLY ONE sporadic support is a union of cosets of a subgroup -- the same half-crystalline orbit, a union of <32>-cosets; the other 32 are unstructured  | 1 coset-union supports
+  v2-shell profiles (multiset of v2(x) over x in S), with multiplicity:
+    0,0,1,1,2,2,4,DC                                x4
+    0,0,0,0,1,1,4,DC                                x3
+    0,0,1,1,1,1,4,DC                                x3
+    0,0,0,0,0,1,4,DC                                x2
+    0,0,0,0,3,3,4,DC                                x2
+    0,0,0,0,0,1,1,DC                                x2
+    0,0,1,1,1,1,5,DC                                x2
+    0,0,0,1,1,4,5,DC                                x2
+    1,1,2,2,2,2,4,DC                                x1
+    0,0,0,1,1,2,2,DC                                x1
+    0,0,0,1,1,1,4,DC                                x1
+    0,0,0,0,1,1,1,DC                                x1
+  distinct v2 profiles among 33 orbits: 21
+  OK   the v2 profile does NOT concentrate -- 21 distinct profiles over 33 orbits, so the fold tower does not organise the sporadics  | 21 profiles / 33 orbits
+
+==============================================================================
+6.  FEATURE 6 -- ARE THE 24 ONE OBJECT SEEN 24 WAYS, OR 24 OBJECTS?
+==============================================================================
+  p=7937   units u with u*(orbit set) = orbit set : [1]
+           unit-classes INSIDE the sporadic set  : 24 classes over 24 orbits
+           orbits whose COMPLEMENT (m=56) is also a sporadic orbit: 0
+  p=14657  units u with u*(orbit set) = orbit set : [1]
+           unit-classes INSIDE the sporadic set  : 5 classes over 5 orbits
+           orbits whose COMPLEMENT (m=56) is also a sporadic orbit: 0
+  p=15809  units u with u*(orbit set) = orbit set : [1]
+           unit-classes INSIDE the sporadic set  : 4 classes over 4 orbits
+           orbits whose COMPLEMENT (m=56) is also a sporadic orbit: 0
+  OK   the unit group does NOT act on the sporadic set (only u = 1), confirming R306's finding at this cell too
+  OK   the 24 orbits at 7937 are 24 distinct objects, not one object seen many ways  | 24 unit-classes
+
+==============================================================================
+7.  FEATURE 7 -- THE NORM AND ITS FACTORISATION (smooth or rough?)
+==============================================================================
+     p      orbit                                 v2(N)   largest prime factor   p | N ?  unresolved
+    7937   (0, 1, 3, 15, 39, 42, 48, 55)               1   195576833              True    -
+    7937   (0, 1, 7, 15, 16, 35, 42, 55)               1   47297                  True    -
+    7937   (0, 1, 7, 16, 17, 24, 40, 55)              18   7937                   True    -
+    7937   (0, 1, 10, 16, 36, 49, 52, 58)             17   7937                   True    -
+    7937   (0, 1, 16, 40, 45, 49, 56, 61)             20   7937                   True    -
+    7937   (0, 2, 4, 12, 18, 28, 48, 52)              18   7937                   True    -
+    7937   (0, 2, 4, 18, 23, 25, 37, 52)               1   1358209                True    -
+    7937   (0, 2, 5, 16, 19, 39, 46, 50)               1   1818241                True    -
+    7937   (0, 2, 5, 16, 21, 28, 44, 50)              17   7937                   True    -
+    7937   (0, 2, 5, 21, 23, 37, 50, 57)               1   65537                  True    -
+    7937   (0, 2, 5, 23, 32, 34, 46, 50)               2   7937                   True    -
+    7937   (0, 2, 7, 23, 27, 34, 39, 46)               2   7937                   True    -
+    7937   (0, 2, 9, 12, 32, 39, 41, 57)               3   7937                   True    -
+    7937   (0, 2, 9, 14, 21, 37, 41, 57)               1   65537                  True    -
+    7937   (0, 2, 9, 14, 32, 34, 41, 46)               -   N = 0  (p_1 vanishes in char 0) n/a
+    7937   (0, 2, 9, 16, 23, 32, 39, 46)               1   7937                   True    -
+    7937   (0, 2, 10, 34, 37, 41, 50, 60)              5   7937                   True    -
+    7937   (0, 2, 11, 14, 27, 30, 41, 46)              1   65537                  True    -
+    7937   (0, 2, 11, 18, 21, 27, 37, 48)             19   7937                   True    -
+    7937   (0, 2, 14, 16, 30, 41, 50, 57)             17   7937                   True    -
+    7937   (0, 2, 14, 16, 32, 39, 41, 55)              1   7937                   True    -
+    7937   (0, 2, 18, 25, 29, 41, 45, 48)             18   7937                   True    -
+    7937   (0, 3, 7, 19, 30, 39, 44, 55)               1   65537                  True    -
+    7937   (0, 4, 14, 20, 32, 41, 52, 59)              3   7937                   True    -
+   14657   (0, 1, 2, 6, 7, 12, 38, 39)                 1   14657                  True    -
+   14657   (0, 1, 2, 12, 16, 17, 18, 28)              17   14657                  True    -
+   14657   (0, 2, 16, 19, 28, 35, 44, 50)             17   14657                  True    -
+   14657   (0, 3, 15, 19, 31, 38, 48, 54)             18   14657                  True    -
+   14657   (0, 3, 16, 23, 29, 39, 45, 51)             17   14657                  True    -
+   15809   (0, 1, 17, 23, 33, 41, 46, 61)              3   15809                  True    -
+   15809   (0, 1, 17, 25, 28, 32, 36, 57)              8   15809                  True    -
+   15809   (0, 2, 5, 16, 26, 42, 50, 53)              17   15809                  True    -
+   15809   (0, 2, 10, 16, 26, 29, 45, 50)             17   15809                  True    -
+  OK   p divides N(p_1) for every sporadic, by construction -- a sanity check on the whole extraction
+
+  THE ANSWER IS MIXED, AND THE MIXTURE IS THE FINDING.  Of the 32 sporadics with a nonzero
+  norm, 24 have largest prime factor <= the largest defining prime (their norms are 2^a
+  times powers of p and small primes -- SMOOTH apart from p), and 3 carry a prime factor
+  above 10^6, the largest being 195576833.  SPORADICS DO NOT SIT UNIFORMLY AT THE ROUGH END.
+  R305's height-extremal configuration is the SMOOTHEST possible value and therefore
+  contributes nothing to P_max; the sporadic population STRADDLES that coordinate, so it
+  is neither identified with the height-extremal locus nor disjoint from it.  RECORDED AS
+  A MIXTURE RATHER THAN FORCED TO A SIDE.
+  OK   the sporadic norms STRADDLE the smoothness coordinate, so feature 7 does not separate them from R305's height-extremal locus  | 3 rough of 32 nonzero norms
+
+==============================================================================
+SUMMARY
+==============================================================================
+  19 checks, 0 inconsistent
