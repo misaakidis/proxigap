@@ -1,0 +1,244 @@
+
+==============================================================================
+1  THE TWO PREDICATES AS WRITTEN IN LEAN, AND THE IDENTITY
+==============================================================================
+
+PREDICATE S -- Rigidity15.orbit_rigid_of_mult_of_norm_lt, verbatim:
+
+    (hmult : forall r, 1 <= r -> r <= q ->
+        (p:Z)^(q/2)  DIVIDES  sepRes (2^(v+1)) (twistPoly f r))
+    (hsize : forall r, 1 <= r -> r <= q ->
+        |sepRes (2^(v+1)) (twistPoly f r)|  <  (p:Z)^(q/2))
+
+PREDICATE D -- RigidityBridge.rigidity_of_pairSep, verbatim:
+
+    (H : forall P in band, NOT Blk P.1 P.2 -> EXISTS r in Icc 1 q,
+        NOT (cyclotomic n Z  DIVIDES  (expPoly r P.1 - expPoly r P.2))  AND
+        NOT ((p:Z)  DIVIDES  pairSep n r P.1 P.2))
+
+THE IDENTITY THAT MAKES THE SEPARATOR DECIDABLE.  From the Lean definitions:
+
+    HistogramStability:384   pairSep n r A B  :=  sepRes n (expPoly r A - expPoly r B)
+    Rigidity15:127           twistPoly f u    :=  f.comp (X^u)
+    Rigidity15:157           twistPoly (pteDiff A B) r = expPoly r A - expPoly r B
+
+so with f = pteDiff A B, THE TWO ROUTES TALK ABOUT LITERALLY THE SAME INTEGER:
+
+    sepRes n (twistPoly f r)  =  pairSep n r A B.
+
+Checked by construction below rather than by reading the rewrite chain.
+
+  |sepRes(n, twistPoly f r)| vs |pairSep(n,r,A,B)| over 6,825 (pair, row) instances at n = 16
+    worst absolute difference : 0
+    IDENTICAL: True
+
+==============================================================================
+2  THE SEPARATOR -- AND THE ANSWER IS NOT (c)
+==============================================================================
+
+The brief pre-registers (c): "norm_lt and not_dvd are the same statement in
+different clothes, or one implies the other at the relevant cell."
+
+THEY ARE NOT THE SAME STATEMENT.  Section 1 shows they constrain THE SAME
+INTEGER X = pairSep n r A B = sepRes n (twistPoly f r).  What they demand of
+it is:
+
+    PREDICATE S (hmult), at EVERY row r in [1,q] :   p^(q/2)  |  X_r
+    PREDICATE D (clause b), at SOME row r in [1,q] :   p  does NOT divide  X_r
+
+FOR q >= 2, p^(q/2) | X IMPLIES p | X.  So on any row where S's hmult holds,
+D's clause (b) FAILS; and on any row where D's clause (b) holds, S's hmult
+FAILS.  THEY ARE NOT MERELY DIFFERENT -- THEY ARE MUTUALLY EXCLUSIVE, row by
+row, and S's hypothesis (which is universal over rows) REFUTES D's (which is
+existential over rows) outright whenever q >= 2.
+
+SO THE DISTINCTION IS REAL AND SHARPER THAN THE BRIEF STATED IT.  The brief
+framed it as "size versus divisibility"; the true split is that the two routes
+demand OPPOSITE DIVISIBILITY of one integer, and only one of them additionally
+carries a size condition.  OUTCOME (c) IS REFUTED.
+
+  SEPARATING OBJECTS, EXHIBITED (n = 16, A/B disjoint 2-subsets):
+
+  (i) SATISFIES D's CLAUSE (b), VIOLATES S's hmult:
+      A = [0, 1], B = [2, 3], p = 17, |pairSep(16,1,A,B)| = 8
+      p divides X ? False   -> D's 'NOT p | X' HOLDS
+      p^(q/2) | X for q = 4 (i.e. p^2 | X) ? False   -> S's hmult FAILS
+  (ii) SATISFIES S's hmult, VIOLATES D's CLAUSE (b):
+      A = [0, 1], B = [2, 9], p = 17, |pairSep(16,1,A,B)| = 1156
+      p^2 | X ? True   -> S's hmult HOLDS at q = 4
+      p divides X ? True   -> D's 'NOT p | X' FAILS
+
+  BOTH DIRECTIONS EXHIBITED.  NEITHER PREDICATE IMPLIES THE OTHER, AND
+  AT A COMMON ROW THEY CANNOT BOTH HOLD.
+
+==============================================================================
+3  WHAT hsize ACTUALLY REQUIRES AT THE PRIZE, RE-DERIVED
+==============================================================================
+  prize cell (R288, re-derived): n = 2^20, t = 520,192, q = 4096, log2 p = 256
+
+  hsize is  |sepRes| < p^(q/2).  Write GM for the geometric mean of the
+  phi conjugate absolute values, so |sepRes| = GM^phi.  Then
+
+      GM^phi < p^(q/2)   <=>   GM < p^(q / (2 phi))
+      log2 GM  <  log2 p * q/(2 phi) = 256 * 4096/1048576 = 1.000000
+      i.e.  GM < 2^1.0000 = 2.0000
+
+  THAT IS EXACTLY THE CORPUS'S OWN STATEMENT.  Rigidity15.lean module
+  docstring, verbatim: 'At the prize hsize reads GM < 2 against a
+  measured GM ~ 2^{9.58}: IT IS NOT MERELY UNPROVEN, IT IS FALSE FOR
+  GENERIC PAIRS.'  Re-derived here from the parameters, not cited.
+
+  WHAT IS AVAILABLE.  R281/NormBound give GM <= 2 sqrt t, i.e.
+      log2 GM <= 1 + (1/2)log2 t = 10.4943  (GM <= 1,442.5)
+  AND THAT BOUND IS TIGHT: R301 measured it ATTAINED EXACTLY at
+  2^24, 2^48, 2^96, 2^192 over four rungs, and R282e independently
+  characterised the attaining t-set as {1,2,3,7}.
+
+  THE GAP, IN THE ONLY UNITS THAT MATTER:
+      required   log2 GM <  1.0000
+      available  log2 GM <= 10.4943   (TIGHT, cannot be improved)
+      shortfall  9.4943 bits per conjugate
+                 = a factor of sqrt(t) = 721.2 in GM
+                 = 4,977,770 bits on |sepRes|
+
+  THE DECISIVE POINT, AND IT IS STRONGER THAN 'THE NUMBERS DO NOT WORK':
+  THE ARCHIMEDEAN ESTIMATE IS NOT UNDERPOWERED, IT IS EXACT.  R281's
+  bound is attained, so NO improvement of the archimedean analysis can
+  close this -- the true supremum of GM is 2 sqrt t and the requirement
+  is 721.2 times smaller.  A BETTER ESTIMATE IS NOT AVAILABLE
+  BECAUSE THE ESTIMATE IS ALREADY THE TRUTH.
+
+  WHAT PRIME WOULD BE NEEDED, since that is the actionable form:
+      log2 p > (1 + (1/2)log2 t) * 2 phi / q = 2,686.6 bits
+      against 256 available -- short by a factor of 10.49 in log2 p.
+
+==============================================================================
+4  THE BRIEF'S OWN NUMBER, AUDITED (R289 -- AND I LOOKED)
+==============================================================================
+
+The brief states: "at the prize the size boundary log2 p = (n/4)log2(4t) sits
+at 786,432 bits against 256 available, short by 3,072x."
+
+THAT NUMBER IS WRONG, BY TWO INDEPENDENT ERRORS THAT PARTLY CANCEL.
+
+  ERROR 1 -- t = 2 WAS SUBSTITUTED FOR THE PRIZE'S t.
+      (n/4)log2(4t) with t = 2        : 786,432  <- the brief's number
+      (n/4)log2(4t) with t = 520,192  : 5,502,058
+      t = 2 is MY cell from R301, not the prize's.  This is the same
+      cell-substitution that the arc keeps producing -- carried from
+      the round that last used the formula rather than from R288's
+      prize row.  Understates the boundary by 7.0x.
+
+  ERROR 2 -- THE q-FOLD AMPLIFICATION ON p WAS DROPPED.
+      hsize compares against p^(q/2), NOT p.  The requirement is
+      log2 p > (1+(1/2)log2 t) * 2phi/q, and dividing by q/2 = 2,048
+      is worth 11.0 bits.  Overstates the requirement by 2,048x.
+
+  NET: brief says 786,432 bits needed; the truth is 2,686.6 bits.
+       The brief overstates the gap by 293x.
+
+  THE VERDICT IS UNCHANGED AND THE CORRECTION MATTERS ANYWAY.
+  2,687 > 256, so the route is still vacuous at the prize -- but
+  by a factor of 10.5 in log2 p, not 3,072.  'The prime
+  would have to be ~2,687 bits instead of 256' is a comprehensible gap
+  that names what would change the answer; 'short by 3,072x' reads as
+  hopeless and names nothing.  THE ERROR RAN IN FAVOUR OF THE BRIEF'S
+  OWN CONCLUSION, WHICH IS THE DIRECTION THAT NEEDS REPORTING MOST.
+
+==============================================================================
+5  DOES CLOSING BREAK 1b CHANGE ANYTHING?  ROW 0 AT THE PRIZE
+==============================================================================
+
+BREAK 1b is about discharging hsize at the TWISTED rows l = 1..15, at the
+BEYOND-JOHNSON parameters, where row 0 fires with 0.033% margin
+(PhasePlane.archBound_row_one_BJ, machine-checked).
+
+THE QUESTION IS WHETHER ROW 0 FIRES AT THE PRIZE.  It does not.
+
+   beyond-Johnson: t = 481,506  q = 42,782
+                   log2 (4t)^phi =     10,945,662   log2 p^q =     10,952,192   fires: True
+                   margin =         +6,530 bits
+            PRIZE: t = 520,192  q =  4,096
+                   log2 (4t)^phi =     11,004,116   log2 p^q =      1,048,576   fires: False
+                   margin =     -9,955,540 bits
+
+  A DISCREPANCY I CHASED RATHER THAN GLOSSED (R298).  My exact
+  beyond-Johnson margin is 6,530 bits; PhasePlane's docstring says
+  3,584 out of 10,948,608.  BOTH ARE RIGHT AND THEY ARE DIFFERENT
+  OBJECTS.  archBound_row_one_BJ proves 1926024^128 < 2^2673, i.e. it
+  certifies log2(4t) <= 2673/128 = 20.8828125 per conjugate against the
+  true 20.8771942, because a Lean numeral proof needs a DYADIC RATIONAL
+  over-approximation (and the 2-power routing keeps every numeral under
+  2,700 bits).  So 3,584 is the PROVED margin and 6,530 is the TRUE one;
+  the certificate spends 2,946 bits on rounding.  Neither number is
+  wrong and the distinction is worth keeping, because a future round
+  tightening the rational bound has 2,946 bits of headroom available
+  WITHOUT any new mathematics.
+
+  ROW 0 -- THE ROW THAT IS DISCHARGED, THE ONLY ONE BREAK 1b DOES NOT
+  COVER -- FAILS AT THE PRIZE BY 9,955,540 BITS.  So BREAK 1b is a
+  break in rows 1..15 of a route whose ROW 0 IS ALREADY FALSE AT THE
+  DESTINATION.  Closing all fifteen changes nothing at the prize,
+  because the sixteenth was never true there.
+
+  AND THE ROUTE *IS* WIRED TO THE PRIZE -- this is not a missing edge.
+  Rigidity15.rigidPair_of_orbit_rigid, verbatim: 'Orbit rigidity for the
+  move (M \ M', M' \ M) IS Anchored.RigidPair at the block scale -- so
+  prize_of_pairSep's harith is discharged for every pair whose criterion
+  fires, and fibre_lt_budget_of_rigid then bounds the fibre.'  THE WIRE
+  EXISTS AND CARRIES NOTHING, because its hsize input is false there.
+
+==============================================================================
+6  VERDICT (b) OFF THE PATH -- AND WHAT THE AUDIT STILL BUYS
+==============================================================================
+
+VERDICT: (b) OFF THE PATH.  Outcome (c) is REFUTED by section 2 -- the two
+predicates are not the same statement and neither implies the other; they are
+MUTUALLY EXCLUSIVE.  Outcome (a) is refuted by sections 3 and 5.
+
+THE TWO ROUTES TO Anchored.RigidPair, SEPARATED:
+
+  ROUTE S (size + divisibility)   orbit_rigid_of_mult_of_norm_lt
+                                  -> rigidPair_of_orbit_rigid -> RigidPair
+     needs   p^(q/2) | pairSep at EVERY row  AND  |pairSep| < p^(q/2)
+     status  hsize is FALSE at the prize for generic pairs -- not open, FALSE,
+             and unimprovable because R281's bound is attained.  DEAD AT THE
+             PRIZE, at every row including row 0.
+
+  ROUTE D (divisibility only)     rigidity_of_pairSep / rigidPair_of_pairSep
+                                  -> RigidPair -> fibre_lt_budget_of_rigid
+     needs   p does NOT divide pairSep at SOME row  (plus a char-0 clause)
+     status  OPEN.  No size condition anywhere.  RigidityBridge's own header:
+             'a prime far below |c| still separates as long as it misses c ...
+             the census primes ARE below the uniform bound and the whole point
+             of pairSep was to be checked, not compared.'  THIS IS THE LIVE
+             ROUTE AND IT IS THE ONLY ONE.
+
+SO FIFTEEN OPEN ROWS LEAVE THE PRIZE QUEUE.
+
+WHAT THE AUDIT STILL BUYS -- AND IT IS NOT NOTHING:
+
+  1. THE 1.57x BEYOND-JOHNSON REGION AT ROW 0 IS REAL AND MACHINE-CHECKED.
+     archBound_row_one_BJ proves (4t)^phi = 1926024^{2^19} < 2^{10952192} at
+     R22's parameters, margin 3,584 bits of 10,948,608.  A NEGATIVE PRIZE
+     VERDICT DOES NOT TOUCH IT.  It is a Lambda_max statement -- the corpus's
+     own object -- for smooth-domain RS codes past the Johnson radius, and it
+     is exactly where the size route DOES fire, because there q = 42,782 is
+     ten times the prize's 4,096 while t is comparable.  THE SIZE ROUTE IS A
+     LARGE-q INSTRUMENT AND THE PRIZE IS A SMALL-q CELL.
+  2. BREAK 1b REMAINS THE OBSTRUCTION FOR *THAT* RESULT (rows 1..15 at the
+     beyond-Johnson parameters), so it stays on the Lambda_max queue at
+     whatever priority the Lambda_max lane has.  It leaves the PRIZE queue only.
+  3. THE MUTUAL EXCLUSIVITY IS ITSELF A ROUTING FACT WORTH KEEPING: at most
+     one of the two routes can apply to any given (pair, prime), so they are
+     not redundant coverage of one target and effort spent on one is not
+     insurance for the other.
+
+WHAT I DID NOT DO, PER DUTY 4: I did not repair route S.  It is not repairable
+by a better estimate, and saying so is the round's point.
+
+DEPENDENCE ON R303 (R285's no-mixing dichotomy): NONE.  This verdict rests on
+Lean hypothesis structure and prize-cell arithmetic; no branch of R303's
+verdict changes which route carries a size condition or what GM the prize
+requires.  Stated as a dependence and discharged rather than deferred.
+
