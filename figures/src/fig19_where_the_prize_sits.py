@@ -140,16 +140,23 @@ for name, lp, nstar, measured, col in primes:
           f'stroke="{col}" stroke-width="2.2"/>')
         mono(pm + 9, y + 3.5, f"first BELOW at n={measured}", 9.5, col)
 
-# the prize
+# the prize.  NOTE: the prize does NOT sit on the t=2 curve.  Its own cell has
+# t = 520192 and q = 4096, and the size route's threshold carries the p^(q/2)
+# exponent, so the requirement there is 2,687 bits -- not the 786,432 that
+# reading the t=2 curve at n=2^20 would suggest.  R302 caught two errors in the
+# naive reading that partly cancel (t=2 substituted for t=520192, understating
+# 7.0x; the q/2 exponent dropped, overstating 2048x; net 293x overstatement).
+PRIZE_NEED = 2687.0
 pxp, pyp = AX(20.0), AY(256.0)
-A(f'<line x1="{pxp:.1f}" y1="{pyp:.1f}" x2="{pxp:.1f}" y2="{AY(786432.0):.1f}" '
+A(f'<line x1="{pxp:.1f}" y1="{pyp:.1f}" x2="{pxp:.1f}" y2="{AY(PRIZE_NEED):.1f}" '
   f'stroke="{PRIZE}" stroke-width="2.2" stroke-dasharray="3 3"/>')
 A(f'<circle cx="{pxp:.1f}" cy="{pyp:.1f}" r="7" fill="{PRIZE}"/>')
-A(f'<circle cx="{pxp:.1f}" cy="{AY(786432.0):.1f}" r="4" fill="none" stroke="{PRIZE}" stroke-width="2"/>')
+A(f'<circle cx="{pxp:.1f}" cy="{AY(PRIZE_NEED):.1f}" r="4" fill="none" stroke="{PRIZE}" stroke-width="2"/>')
 text(pxp - 12, pyp + 4, "THE PRIZE", 12, PRIZE, "end", weight="700")
 mono(pxp - 12, pyp + 19, "n = 2^20,  log2 p = 256", 10, PRIZE, "end")
-mono(pxp - 12, AY(786432.0) - 8, "boundary here: 786,432 bits", 10, PRIZE, "end")
-mono(pxp - 12, AY(786432.0) + 7, "short by a factor of 3,072", 10, PRIZE, "end", weight="700")
+mono(pxp - 12, AY(PRIZE_NEED) - 20, "its own cell (t=520192, q=4096) needs", 10, PRIZE, "end")
+mono(pxp - 12, AY(PRIZE_NEED) - 6, "2,687 bits — short by 10.5x", 10, PRIZE, "end", weight="700")
+mono(pxp - 12, AY(PRIZE_NEED) + 10, "off the t=2 curve; not read from it", 9.5, MUTED, "end")
 
 text(ax0, ay0 - 30, "A.  Where the prize sits", 15.5, INK, weight="700")
 text(ax0, ay0 - 12, "boundary  log₂p = (n/4)·log₂(4t)  at t = 2 — R281's height bound, i.e. R247's cutoff drawn",
@@ -165,8 +172,12 @@ by0, by1 = ay0, ay1
 A(f'<rect x="{bx0}" y="{by0}" width="{PW:.1f}" height="{PH:.1f}" fill="none" stroke="{INK}" stroke-width="1.2"/>')
 
 text(bx0, by0 - 30, "B.  The 13-row audit — where the proof stops", 15.5, INK, weight="700")
-text(bx0, by0 - 12, "R15 needs only the log₂q+1 dyadic rows 2ˡ.  Row 0 fires.  Rows 1–15 do not.",
+text(bx0, by0 - 12, "R15 needs only the log₂q+1 dyadic rows 2ˡ.  At the beyond-Johnson cell (q=42,782) row 0 fires and rows 1–15 do not.",
      11.5, MUTED)
+text(bx0 + 16, by1 - 46, "AT THE PRIZE (q=4,096) ROW 0 DOES NOT FIRE EITHER — by 9,955,540 bits.",
+     11.5, PRIZE, weight="700")
+text(bx0 + 16, by1 - 31, "This is a large-q instrument. The prize is a small-q cell. So BREAK 1b is off the prize path.",
+     10.5, MUTED)
 
 ROWS = 16
 zero_y = by0 + PH * 0.30
@@ -223,7 +234,7 @@ text(PAD_L, cy + 29,
      "B: row 0 margin 3,584 of 10,948,608 bits from PhasePlane.lean 'BREAK 1, DISCHARGED AT ROW 1' · row 2 deficit 516,608 bits, factor 144 · rows 1 and 3–15 shown open because no per-row value is banked",
      10, MUTED)
 text(PAD_L, cy + 43,
-     "The prize is not near the boundary. It is 3,072× below it — which is why 94.3% of the crossing table was free and the prize cell was not.",
+     "R302 correction: the size route needs 2,687 bits at the prize's own cell, not 786,432 — short by 10.5×, not 3,072×.  And it is DEAD there regardless: hsize demands GM < 2 while GM ≤ 2√t is TIGHT, so row 0 fails at the prize too.",
      10, PRIZE, weight="600")
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
@@ -237,8 +248,8 @@ print("wrote figures/fig19_where_the_prize_sits.svg", len(svg), "bytes")
 print("boundary at n=128 :", boundary(7), "bits   (R281: 96)")
 print("boundary at n=64  :", boundary(6), "bits   (R301: largest alive q=1 bound 48)")
 print("boundary at n=256 :", boundary(8), "bits")
-print("boundary at n=2^20:", boundary(20), "bits   vs 256 available")
-print("ratio             :", boundary(20) / 256.0)
+print("prize own cell    : 2687 bits needed vs 256 available   ratio", round(2687/256,2))
+print("naive t=2 reading :", boundary(20), "-> overstates by", round(boundary(20)/2687,1), "x  [R302 catch]")
 print("n* BabyBear       :", 4 * 30.999 / 3, " (R301: 41.2)")
 print("n* Goldilocks     :", 4 * 64.0 / 3, " (R301: 85.3)")
 print("row2/row0 factor  :", 516608 / 3584)
