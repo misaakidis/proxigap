@@ -1,0 +1,242 @@
+
+==============================================================================
+1.  THE DEFINITIONS, QUOTED FROM THE SOURCE THAT COMPUTES THEM
+==============================================================================
+  experiments/witness_portraits.py, module docstring, verbatim:
+
+    "A WITNESS is a sporadic pair-orbit whose N(I_q) has an ADMISSIBLE prime
+     factor (p = 1 mod n); that prime is the witness prime"
+
+  and the code that computes it, line 260, verbatim:
+
+    wits = sorted(p for p in (factor_full(tower[-1]) if tower[-1] else {})
+                  if p % n == 1)
+
+  So, writing P(O) for the set of ODD primes dividing the ledger value N(I_q) and
+  Adm = {p : p = 1 mod n} (every such p is odd, since n is even):
+
+    Z = { O : P(O) = empty }            "odd part 1"
+    W = { O : P(O) cap Adm != empty }   "witness"          <-- EXISTENTIAL
+    X = { O : P(O) subset Adm }         "all odd primes admissible"  <-- UNIVERSAL
+
+  W is an EXISTENTIAL over the same set that X quantifies UNIVERSALLY.  That is the
+  whole of what follows.
+
+==============================================================================
+2.  THE LOGIC, SETTLED WITHOUT ANY DATA -- THE FOUR-STATE TRUTH TABLE  [THE KILL]
+==============================================================================
+  Every orbit falls in exactly one of four states, by whether P(O) contains an
+  admissible prime and whether it contains an inadmissible one.  Membership in
+  Z, W, X is then FORCED -- no arithmetic, no cell, no measurement:
+     state              P(O)                  Z    W    X
+     FF  empty                               Y    .    Y   
+     FT  all inadmissible                    .    .    .   
+     TF  all admissible                      .    Y    Y   
+     TT  MIXED                               .    Y    .   
+  OK   Z is contained in X          -- DEFINITIONAL (vacuous universal)
+  OK   Z and W are disjoint         -- DEFINITIONAL (empty set has no admissible)
+  OK   X minus Z is contained in W  -- DEFINITIONAL (nonempty subset of Adm meets Adm)
+  OK   so |Z| + |W| = |X|  <=>  the MIXED state TT is EMPTY  (exactly, always)
+
+  |Z| + |W| - |X| = |TT|  identically.  Therefore, with NO data whatsoever:
+
+      Z + W = X
+        <=>  no orbit is MIXED
+        <=>  W is contained in X
+        <=>  100%% of witnesses have all their odd primes admissible.
+
+  ALL FOUR ARE THE SAME PROPOSITION -- the emptiness of one set, TT.
+  OK   the identity is NOT a tautology (TT is a state an orbit could occupy)
+
+  VERDICT ON THE PRE-REGISTERED KILL.  The brief guessed 'the identity may be
+  near-tautological, reducing to the definition of W'.  CLOSE, AND NOT QUITE:
+  the identity is FALSIFIABLE, so it is not a tautology.  What it is, is
+  LOGICALLY IDENTICAL TO THE HEADLINE IT CLAIMS TO REFRAME.  R285(a) says the
+  identity shows the headline 'is not a fact about witnesses at all'.  It is the
+  SAME fact about witnesses, rewritten.  THE REFRAME CARRIES ZERO INFORMATION.
+
+==============================================================================
+3.  THE FIVE COUNT PAIRS, RE-DERIVED (R289) -- own orbits, own norms
+==============================================================================
+  (16,4): 28204 translation/swap orbit representatives
+  (16,6): 52628 translation/swap orbit representatives
+  OK   re-implemented norm tower agrees with the builder's on a sample (cross-check, not a dependency)
+  (16,4): norm towers computed to q = 3
+  (16,6): norm towers computed to q = 4
+
+   cell         S      Z      W      X    Z+W   X-(Z+W)   |TT|   brief Z/W/X match
+  (16,4) q=2  28202  27240    816  28056  28056       0      0   YES
+  (16,4) q=3  28202  28040     60  28100  28100       0      0   YES
+  (16,6) q=2  52628  50748   1624  52372  52372       0      0   YES
+  (16,6) q=3  52628  52320    144  52464  52464       0      0   YES
+  (16,6) q=4  52628  52584     24  52608  52608       0      0   YES
+  OK   Z + W = X at all five cells, on THIS round's own counts
+  OK   |TT| (mixed orbits) = 0 at all five cells
+  OK   X - (Z+W) equals |TT| at every cell, as section 2 forces
+  brief/ledger count pairs reproduced exactly: 5 of 5
+
+==============================================================================
+3b.  THE BLOCK-CONVENTION DIFFERENCE -- ONE WAS DISCLOSED, TWO EXIST
+==============================================================================
+  R285's FENCE: "the 18-orbit block-convention difference against the builder is
+  disclosed and the verdict is invariant to it."  Its own transcript (lines 1135-1139)
+  prints sporadic-orbit counts per cell.  Against this round's independent count:
+     cell        R285 S    mine S   diff      R285 Z    mine Z   diff
+    (16,4) q=2    28184    28202     18       27222    27240     18
+    (16,4) q=3    28184    28202     18       28022    28040     18
+    (16,6) q=3    52500    52628    128       52194    52320    126
+    (16,6) q=4    52628    52628      0       52584    52584      0
+  OK   this round's sporadic counts reproduce the BUILDER exactly at all five cells
+  OK   R285's own run differs from the builder by 18 at (16,4) -- the DISCLOSED figure
+  OK   and by 128 at (16,6) q=3 -- NOT disclosed, and 7x larger than the one that was  | diff 128
+  The fence names the smaller of two differences and calls it "the" difference.
+  THE VERDICT IS STILL INVARIANT TO BOTH -- the eligible count at (16,6) q=3 is 2 on
+  either convention -- so this is a disclosure defect, not a result defect.  It is
+  reported because a fence that says "disclosed" is what a later round relies on when
+  it decides not to re-check.
+
+==============================================================================
+4.  THE EMPIRICAL RESIDUE -- what is left once the logic is removed
+==============================================================================
+  Section 2 showed |Z|+|W|-|X| = |TT| identically.  So the ONLY empirical content
+  of the identity, at any cell, is the single number |TT|, and |TT| = 0 is precisely
+  the banked headline '100%% of witnesses are all-admissible'.  Measured here:
+    (16,4) q=2 :  |TT| = 0,   witnesses |W| = 816,   orbits with a non-admissible odd prime |FT| = 146
+    (16,4) q=3 :  |TT| = 0,   witnesses |W| = 60,   orbits with a non-admissible odd prime |FT| = 102
+    (16,6) q=2 :  |TT| = 0,   witnesses |W| = 1624,   orbits with a non-admissible odd prime |FT| = 256
+    (16,6) q=3 :  |TT| = 0,   witnesses |W| = 144,   orbits with a non-admissible odd prime |FT| = 164
+    (16,6) q=4 :  |TT| = 0,   witnesses |W| = 24,   orbits with a non-admissible odd prime |FT| = 20
+  OK   the identity's entire empirical content is |TT| = 0, i.e. the headline itself
+
+==============================================================================
+5.  R285's SYMMETRIC HALF -- is it a consequence of the identity?
+==============================================================================
+  R285(a) and the row's FENCE both assert: "the same identity says 100%% of
+  NON-witnesses with odd part > 1 are all-INADMISSIBLE".  Checked against section 2:
+
+    non-witness         = not (P cap Adm != empty)  = states {FF, FT}
+    odd part > 1        = P != empty                = states {TF, FT, TT}
+    intersection        = {FT}                      = ALL-INADMISSIBLE, by definition.
+
+  So the statement is TRUE, and it is TRUE BY THE DEFINITION OF 'WITNESS' ALONE.
+  OK   'non-witness with odd part > 1 => all-inadmissible' is forced by the definitions, with NO identity used
+  OK   ...and it holds even when the MIXED class TT is NON-empty (so it is not a consequence of Z+W=X)
+  IT IS NOT THE OTHER HALF OF A SYMMETRIC FACT.  It is a definitional restatement
+  that holds whether or not the identity holds.  R285's attribution -- "the same
+  identity says" -- is a MIS-ATTRIBUTION, and the fence carries it verbatim.
+
+==============================================================================
+6.  THE 833 THRESHOLD, RE-DERIVED, AND THE ELIGIBLE POPULATION
+==============================================================================
+  R282 forced support: an odd prime p costs p^{ord_n(p)}.  At n = 16:
+    cheapest ADMISSIBLE   : p = 17, ord = 1, cost 17
+    inadmissible p = 3   : ord = 4, cost 81
+    inadmissible p = 5   : ord = 4, cost 625
+    inadmissible p = 7   : ord = 2, cost 49
+    inadmissible p = 11  : ord = 4, cost 14641
+    cheapest INADMISSIBLE : cost 49  =>  a MIXED odd part costs >= 833
+  OK   the mixed-odd-part threshold is 17 * 49 = 833, re-derived
+
+  orbits with odd part >= 833 (the only ones ELIGIBLE to be mixed):
+    (16,4) q=2 : 0 eligible of 28202 sporadic
+    (16,4) q=3 : 0 eligible of 28202 sporadic
+    (16,6) q=2 : 50 eligible of 52628 sporadic
+    (16,6) q=3 : 2 eligible of 52628 sporadic
+    (16,6) q=4 : 0 eligible of 52628 sporadic
+    TOTAL      : 52 eligible of 214288 sporadic orbits
+
+  R285(b) BANKS: "ONLY 2 ORBIT(S) IN ~161,000 ARE SIZE-ELIGIBLE FOR MIXING AT ALL".
+  Its printed table (transcript lines 1135-1139) lists FOUR cells -- (16,4) q=2,3 and
+  (16,6) q=3,4 -- AND OMITS (16,6) q=2, which the section-A identity table includes.
+  OK   R285's 2-of-161,000 is REPRODUCED EXACTLY on the four cells it measured  | 2 eligible over (16,4)q2,(16,4)q3,(16,6)q3,(16,6)q4
+  OK   but the OMITTED cell (16,6) q=2 alone carries 50 eligible orbits -- 96%% of the eligible population of the five cells the identity is asserted over  | omitted 50, total 52
+
+==============================================================================
+6b.  THE 52 ELIGIBLE ORBITS, DISSECTED -- does the correction rescue anything?
+==============================================================================
+  The only orbits that COULD falsify 'no mixing' are those whose odd part is large
+  enough to carry both an admissible and an inadmissible prime.  R285 counted 2 of
+  these; there are 52.  A 26-fold correction to the size of the falsifying population
+  is worth checking against the verdict it was used to support.  Every one, printed:
+     count  kind               odd part factorisation
+         8  all-admissible     1249
+         8  all-admissible     17*97
+         8  all-admissible     2129
+         8  all-admissible     4049
+         8  all-admissible     881
+         4  all-inadmissible   31^2
+         4  all-inadmissible   47^2
+         4  all-inadmissible   7^4
+
+     all-admissible 40, all-inadmissible 12, MIXED 0
+  OK   no eligible orbit is mixed, on the CORRECTED and complete population of 52
+
+  MY OWN OVERREACH, CAUGHT BY MY OWN CHECK AND RECORDED (R299g).  I drafted the
+  reading "every eligible odd part is a single prime power, so the falsifying
+  population is structurally empty".  FALSE: 17*97 carries TWO DISTINCT odd primes
+  (17 = 1 and 97 = 1 mod 16, both admissible), and it occurs 8 times.  THE CAPACITY
+  TO MIX EXISTS AND IS REALISED -- and every time it is realised, both primes are
+  admissible.  That is a real evidential situation, not an empty one.
+  OK   the eligible set is NOT structurally single-prime (my drafted reading is FALSE)  | max distinct odd primes = 2, realised by 17*97
+
+  BUT THE COUNT IS IN THE WRONG UNIT, AND THE CORPUS ALREADY SAYS SO.  R285(e) minted
+  "ANY STATISTIC REPORTED PER ORBIT MUST BE VERIFIED INVARIANT UNDER THE GROUP THAT
+  DEFINES THE ORBIT", and R287 discharged it by establishing that the sampling-unit-
+  invariant quantity is the count of DISTINCT VALUES of the orbit-invariant norm.
+  Orbits sharing a norm value are not independent opportunities to mix.
+     distinct eligible odd-part VALUES: 8 -- [881, 961, 1249, 1649, 2129, 2209, 2401, 4049]
+     of which carry two distinct odd primes: 1 -- [1649]
+     multiplicities: 881 x8, 961 x4, 1249 x8, 1649 x8, 2129 x8, 2209 x4, 2401 x4, 4049 x8
+  OK   the 52 eligible orbits carry only 8 distinct norm values  | 8
+  OK   EXACTLY ONE distinct eligible value has two distinct odd primes (17*97), so the falsifying opportunity is ONE VALUE, not 52 orbits  | [1649]
+
+  THE CORRECTION DOES NOT RESCUE THE LEVER, AND IT LANDS IN R285's FAVOUR BY A ROUTE
+  R285 DID NOT TAKE.  Counted in the invariant unit, the entire five-cell population
+  offers ONE distinct norm value at which mixing was arithmetically available --
+  17*97 = 1649 -- and there both primes are admissible.  The cheapest MIXED value,
+  833 = 17*7^2, does not occur.  So the evidential situation is one opportunity taken
+  the all-admissible way, which discriminates nothing.  R285's VERDICT SURVIVES; its
+  stated arithmetic does not.  The row says "2 in ~161,000" over four cells; the
+  complete count over its own five cells is 52 orbits and 8 distinct values, and the
+  cell it omits is the one with 96%% of the eligible orbits AND the richest
+  non-admissible prime set ([3,5,7,31,47], the builder's own control table).
+
+==============================================================================
+7.  SPAN (R294)
+==============================================================================
+  cells carrying the identity: (16,4)q=2, (16,4)q=3, (16,6)q=2, (16,6)q=3, (16,6)q=4
+  OK   every cell is at n = 16 -- ONE ground size
+  OK   every cell is at t in {4,6}, q in {2,3,4} -- no variation in n at all
+  The 833 threshold is itself n-dependent: it is 17 * 49 where 17 is the least
+  prime = 1 mod 16 and 49 = 7^2 with ord_16(7) = 2.  Both inputs change with n, so
+  the size-forcing that makes |TT| = 0 uninformative is ALSO cell-local -- and so is
+  any lever built on it.  A DICHOTOMY MEASURED AT ONE GROUND SIZE IS NOT A LEVER.
+
+==============================================================================
+8.  R296 SEPARATOR AND R297 OVER-MERGING -- NOT RUN, AND WHY
+==============================================================================
+  The brief instructs: type the dichotomy against the bridge with R296's separator
+  ONLY IF both kills miss.  The first kill FIRES (section 2), so composing the
+  dichotomy with rigidity_of_pairSep would be composing a proposition that has already
+  been shown to carry no information beyond a banked, size-forced headline.  Running
+  a separator on it would give the composition a spurious appearance of having been
+  tested.  I decline, and record the reason rather than running it for completeness.
+
+  ONE THING IS WORTH STATING IN THE BRIDGE'S CURRENCY ANYWAY, because it is what the
+  brief actually wanted to know: the dichotomy is a statement about which primes
+  divide N(I_q) -- a LEDGER VALUE.  rigidity_of_pairSep consumes p does-not-divide
+  pairSep -- a SEPARATION.  These are different integers, and no banked row identifies
+  them.  That is a type mismatch prior to any separator, and it is the shape of merge
+  the brief itself flagged as load-bearing four times.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  24 checks, 0 inconsistent
+
+  VERDICT: the identity Z + W = X is NOT definitional in the strict sense (it is
+  falsifiable), but it is LOGICALLY EQUIVALENT to the headline it was offered as a
+  reframing of.  Its entire empirical content is |TT| = 0, which IS that headline,
+  and R285(b) already graded that size-forced and uninformative.  THE NO-MIXING
+  DICHOTOMY IS RETIRED AS A LEVER.  Its 'symmetric other half' is definitional and
+  is mis-attributed to the identity in the banked statement AND in the fence.
