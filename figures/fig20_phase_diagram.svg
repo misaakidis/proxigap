@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690">
+<rect width="1200" height="690" fill="#ffffff"/>
+<text x="78.0" y="30.0" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#14181f" text-anchor="start" font-weight="bold" font-style="normal">Where the prize sits: the density phase boundary, and the bit ledger</text>
+<text x="78.0" y="48.0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">n = 2^20, q = 4096, |F| &lt; 2^256.  Panel A is 66 exhaustively enumerated cells at n = 16; panel B is the prize cell.</text>
+<rect x="78.0" y="72.0" width="216.0" height="480.0" fill="#2e7d5b" opacity="0.055"/>
+<rect x="294.0" y="72.0" width="298.0" height="480.0" fill="#b4472e" opacity="0.06"/>
+<line x1="78.0" y1="537.9" x2="592.0" y2="537.9" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="541.9" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">1x</text>
+<line x1="78.0" y1="454.0" x2="592.0" y2="454.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="458.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">3x</text>
+<line x1="78.0" y1="362.1" x2="592.0" y2="362.1" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="366.1" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">10x</text>
+<line x1="78.0" y1="278.2" x2="592.0" y2="278.2" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="282.2" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">30x</text>
+<line x1="78.0" y1="186.3" x2="592.0" y2="186.3" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="190.3" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">100x</text>
+<line x1="78.0" y1="102.4" x2="592.0" y2="102.4" stroke="#e3e7ec" stroke-width="1"/>
+<text x="70.0" y="106.4" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="end" font-weight="normal" font-style="normal">300x</text>
+<line x1="107.8" y1="72.0" x2="107.8" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="107.8" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="200.9" y1="72.0" x2="200.9" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="200.9" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">0.75</text>
+<line x1="294.0" y1="72.0" x2="294.0" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="294.0" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="387.1" y1="72.0" x2="387.1" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="387.1" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">1.25</text>
+<line x1="480.3" y1="72.0" x2="480.3" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="480.3" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">1.5</text>
+<line x1="573.4" y1="72.0" x2="573.4" y2="552.0" stroke="#e3e7ec" stroke-width="1"/>
+<text x="573.4" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">1.75</text>
+<line x1="78.0" y1="537.9" x2="592.0" y2="537.9" stroke="#6b7480" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="294.0" y1="66.0" x2="294.0" y2="552.0" stroke="#7a3fb8" stroke-width="2.4"/>
+<text x="301.0" y="80.0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#7a3fb8" text-anchor="start" font-weight="bold" font-style="normal">rho = 1  THE PRIZE</text>
+<text x="301.0" y="95.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7a3fb8" text-anchor="start" font-weight="normal" font-style="normal">q log2|F| = 4096 x 256 = 1048576 = n</text>
+<text x="301.0" y="108.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7a3fb8" text-anchor="start" font-weight="normal" font-style="normal">covol(L) = vol(B): expected count exactly 1</text>
+<circle cx="96.6" cy="537.9" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="104.1" cy="537.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="107.8" cy="529.4" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="115.2" cy="536.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="119.0" cy="536.4" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="122.7" cy="537.8" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="126.4" cy="537.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="126.4" cy="535.4" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="133.9" cy="537.4" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="137.6" cy="536.4" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="137.6" cy="536.3" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="141.3" cy="536.5" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="145.0" cy="534.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="148.8" cy="535.1" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="152.5" cy="536.3" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="152.5" cy="534.5" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="152.5" cy="532.1" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="159.9" cy="533.3" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="159.9" cy="528.9" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="159.9" cy="522.0" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="159.9" cy="532.9" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="163.7" cy="529.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="163.7" cy="532.7" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="111.5" cy="537.8" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="227.0" cy="541.5" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="238.2" cy="537.1" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="275.4" cy="539.2" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="290.3" cy="538.5" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="294.0" cy="520.8" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="312.7" cy="543.6" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="316.4" cy="520.9" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="323.8" cy="498.6" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="327.6" cy="481.6" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="331.3" cy="510.9" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="349.9" cy="496.0" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="349.9" cy="486.5" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="357.3" cy="498.3" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="357.3" cy="525.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="368.5" cy="446.8" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="376.0" cy="443.2" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="379.7" cy="476.2" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="383.4" cy="410.3" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="387.1" cy="429.1" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="394.6" cy="468.9" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="398.3" cy="462.5" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="398.3" cy="387.8" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="402.0" cy="372.8" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="402.0" cy="390.7" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="405.8" cy="417.7" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="208.4" cy="538.0" r="5.0" fill="none" stroke="#2e7d5b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="383.4" cy="472.0" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="398.3" cy="462.5" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="450.5" cy="340.1" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="472.8" cy="289.7" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="480.3" cy="273.3" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="506.3" cy="210.6" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="513.8" cy="203.3" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="525.0" cy="176.1" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="532.4" cy="150.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="536.1" cy="150.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="562.2" cy="80.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="565.9" cy="80.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="573.4" cy="80.4" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="301.5" cy="516.8" r="5.0" fill="none" stroke="#b4472e" stroke-width="1.5" opacity="0.9"/>
+<circle cx="536.1" cy="326.2" r="3.4" fill="#b4472e" opacity="0.85"/>
+<circle cx="558.5" cy="287.2" r="3.4" fill="#b4472e" opacity="0.85"/>
+<text x="78.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="12.5" fill="#14181f" text-anchor="start" font-weight="bold" font-style="normal">A.  measured count / Gaussian prediction  (66 cells, n = 16, exhaustive)</text>
+<text x="335.0" y="588.0" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">rho  =  q log2(p) / n</text>
+<text x="84.0" y="540.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#2e7d5b" text-anchor="start" font-weight="bold" font-style="normal">mean 1.04 over 29 cells</text>
+<text x="84.0" y="551.0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#2e7d5b" text-anchor="start" font-weight="normal" font-style="normal">lattice indistinguishable from random</text>
+<text x="586.0" y="540.0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#b4472e" text-anchor="end" font-weight="bold" font-style="normal">mean 149.5 over 13 cells</text>
+<text x="586.0" y="551.0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#b4472e" text-anchor="end" font-weight="normal" font-style="normal">arithmetic dominates; count hits a char-0 floor</text>
+<circle cx="91.0" cy="512.0" r="5" fill="none" stroke="#6b7480" stroke-width="1.5"/>
+<text x="102.0" y="516.0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">R(1) = 16 (profile flat)</text>
+<circle cx="91.0" cy="526.0" r="3.4" fill="#6b7480"/>
+<text x="102.0" y="530.0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">R(1) &lt; 16 (profile broken)</text>
+<text x="658.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="12.5" fill="#14181f" text-anchor="start" font-weight="bold" font-style="normal">B.  the bit ledger at the prize cell  (log2 of a count)</text>
+<rect x="688.4" y="552.0" width="67.6" height="0.0" fill="#7a3fb8" opacity="0.78"/>
+<text x="722.2" y="544.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#7a3fb8" text-anchor="middle" font-weight="bold">2^128</text>
+<text x="722.2" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">what the prize allows</text>
+<text x="722.2" y="583.0" font-family="Helvetica,Arial,sans-serif" font-size="8.3" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">eps* |F| = 2^-128 x 2^256</text>
+<rect x="816.9" y="392.9" width="67.6" height="159.1" fill="#b4472e" opacity="0.78"/>
+<text x="850.8" y="384.9" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#b4472e" text-anchor="middle" font-weight="bold">2^613,378</text>
+<text x="850.8" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">difference collapse</text>
+<text x="850.8" y="581.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">this session</text>
+<text x="850.8" y="595.0" font-family="Helvetica,Arial,sans-serif" font-size="8.3" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">(3/2)^n : ternary box 3^n vs lattice index 2^n</text>
+<rect x="945.4" y="120.7" width="67.6" height="431.3" fill="#6b7480" opacity="0.78"/>
+<text x="979.2" y="112.7" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#6b7480" text-anchor="middle" font-weight="bold">2^1,662,642</text>
+<text x="979.2" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">trivial volume count 3^n</text>
+<text x="979.2" y="583.0" font-family="Helvetica,Arial,sans-serif" font-size="8.3" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">no band conditions used at all</text>
+<rect x="1073.9" y="280.0" width="67.6" height="272.0" fill="#6b7480" opacity="0.78"/>
+<text x="1107.8" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#6b7480" text-anchor="middle" font-weight="bold">2^1,048,576</text>
+<text x="1107.8" y="569.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">the box itself</text>
+<text x="1107.8" y="581.0" font-family="Helvetica,Arial,sans-serif" font-size="9.8" fill="#14181f" text-anchor="middle" font-weight="normal" font-style="normal">2^n</text>
+<text x="1107.8" y="595.0" font-family="Helvetica,Arial,sans-serif" font-size="8.3" fill="#6b7480" text-anchor="middle" font-weight="normal" font-style="normal">= q log2|F| exactly, the knife edge</text>
+<line x1="658.0" y1="552.0" x2="1172.0" y2="552.0" stroke="#7a3fb8" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="658.0" y1="552.0" x2="1172.0" y2="552.0" stroke="#14181f" stroke-width="1"/>
+<text x="1168.0" y="414.9" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#b4472e" text-anchor="end" font-weight="bold" font-style="normal">deficit 613,250 bits</text>
+<text x="78.0" y="586.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">Panel A data: notes/data_successive_minima_n16.txt, produced by experiments/orch_successive_minima.py -- 66 cells, meet-in-the-middle, exhaustive at r = 1.</text>
+<text x="78.0" y="601.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">The phase boundary is not a Minkowski threshold. Minkowski's second theorem gives prod lambda_i in [p^q/n!, p^q], whose lower end is vacuous since log2(n!) &gt;&gt; n;</text>
+<text x="78.0" y="615.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6b7480" text-anchor="start" font-weight="normal" font-style="normal">the first theorem would need p^q &lt; 1. rho = 1 is the GAUSSIAN heuristic threshold: vol(B)/covol(L) = 2^n/p^q = 1.</text>
+<text x="78.0" y="632.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#b4472e" text-anchor="start" font-weight="bold" font-style="normal">BIT-GAIN 0.0000.  Panel A is n = 16 only; panel B is arithmetic on the prize parameters. Neither bounds Lambda_max, and no route here reaches the purple line.</text>
+</svg>
