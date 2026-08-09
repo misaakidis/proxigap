@@ -100,3 +100,33 @@ generically — the first-moment engine's constant improves but its structure is
 
 **BIT-GAIN 0.0000**, with two proved theorems and a 1-bit-plus-structure improvement to the
 architecture's only rigorous estimate banked along the way.
+
+## 6. ADDENDUM: the scanner's report, and the gap is genuine
+
+*The sonnet scan returned after the above was written; three findings, none changing the
+theorems, all changing their standing.*
+
+- **The corpus had already banked that our regime is off every published diagonal.**
+  `submission_stark_prime_admissibility.md:351`: results on greatest prime factors of norm forms
+  and `Φ_n(a)` *"control either fixed degree and large height, or slowly growing degree. Our
+  diagonal — degree φ(s) = s/2 and height `m^{O(1)}` … — is not covered off the shelf."* The
+  literature scan confirms it live: friable values of forms are known for **degree 2–4 in 1–2
+  variables** (Balog–Blomer–Dartyge–Tenenbaum 2012; Dartyge–Maynard 2022); Stewart's Acta 2013 is
+  the growing-`n` regime; the nearest modern result, Bharadwaj–Rodgers 2024 (arXiv:2402.11884),
+  gives the **size** distribution of large prime factors (Poisson–Dirichlet) for 1-D sequences,
+  with *no treatment of Frobenius class* [both flagged UNVERIFIED at exact-wording level by the
+  scanner, sources named].
+- **Task-3 answer, verbatim from the scan:** *"No literature found addressing Frobenius bias of
+  large prime factors of form values."* The Block Theorem's threshold form (large ⟹ split) is
+  structural and surely folklore-adjacent, but the **distributional refinement — how the largest
+  factors distribute within the split class — appears to be an open question with no published
+  counterpart.** That question is exactly the repulsion lemma's analytic content. Named for the
+  record: **the Frobenius distribution of large prime factors of cyclotomic norm forms.**
+- **Cross-confirmations in the corpus.** The banked mod-`p` Lam–Leung verdict — *"no viable
+  conjecture on the structure of `W_p(m)`"*, with our split-completely regime *"maximally
+  inapplicable"* to their classification — is consistent with the census: the structure that does
+  exist (blocks, gate, forced-split) is precisely what survives when their machinery does not.
+  And `vanishing_sums_mann_survives_below_the_critical_size.md` §3's computed bad-prime sets
+  (`m = 16`: `{17, 97, 113, 257, 337}`) overlap the census's split-prime list on `17, 97, 113,
+  337` — two independent computations of the same split class. The ideal-norm ledger's caveat
+  stands: none of this machinery has run at `n = 256`; that remains the scaling item.
