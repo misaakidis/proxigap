@@ -1,15 +1,16 @@
 # The L2 attainment census: is the class ceiling ATTAINED at broken radii?
-# EXHAUSTIVE ANSWER AT SMALL n — IT IS NEVER BELOW; THE OPERATIVE VALUE AT A BROKEN
-# RADIUS IS THE **PURE** BRANCH, NOT THE IMPURE ONE; AND AT q = 1 A CHARACTERISTIC-FREE
-# FAMILY THE CLASS DOES NOT CONTAIN BEATS BOTH BRANCHES BY A FACTOR GROWING LIKE n
+# EXHAUSTIVE ANSWER AT SMALL n — IT IS NEVER BELOW; THE IMPURE BRANCH IS A FLOOR AND NOT
+# A CEILING; THE BROKEN RADIUS DOES BUY SOMETHING ONCE ALL WITNESSES ARE ALLOWED; AND AT
+# q = 1 A CHARACTERISTIC-FREE FAMILY THE CLASS DOES NOT CONTAIN BEATS BOTH BRANCHES BY A
+# FACTOR GROWING LIKE n
 
 *My own work as L2 experimentalist, answering the obligation named in
-`ORCH_REALIGNMENT.md` §3 and priced in `ORCH_the_road_to_publication.md` §2 as
-"decidable at small `n` by exhaustive search, which makes it the cheapest open obligation
-in the entire program". Tool: `experiments/l2_attainment_census.py`
-(`--verify`, `--all`, `--theory`). Raw output: `notes/data_l2_attainment.txt`.
-Every count below is EXACT and EXHAUSTIVE over all `p^n` received words. Nothing is
-sampled and nothing is fitted.*
+`ORCH_REALIGNMENT.md` §3, priced in `ORCH_the_road_to_publication.md` §2 as "decidable at
+small `n` by exhaustive search, which makes it the cheapest open obligation in the entire
+program", and derived analytically for one witness class in `ORCH_the_L2_bound.md` §2.
+Tool: `experiments/l2_attainment_census.py` (`--verify`, `--all`, `--theory`). Raw output:
+`notes/data_l2_attainment.txt`. Every count below is EXACT and EXHAUSTIVE over all `p^n`
+received words. Nothing is sampled and nothing is fitted.*
 
 **BIT-GAIN 0.0000.** Nothing here bounds `Λ_max` at the prize and `δ*` is not moved.
 
@@ -27,23 +28,30 @@ two-branch ceiling of `ANCHORED.TWOBRANCH.THM`:
 
 | branch | value | when it applies |
 |---|---|---|
-| **pure** | `C(B, ⌊A/D⌋)` | always an upper bound **under rigidity** |
+| **pure** | `C(B, ⌊A/D⌋)` | an upper bound **under rigidity** |
 | **impure** | `C(B−1, ⌊A/D⌋)` | **under rigidity**, as soon as one member is not a union of whole blocks |
 
 A radius is **WHOLE** when `D ∣ A` and **BROKEN** otherwise. At a broken radius no member
-can be a union of whole `D`-blocks, so the impure branch is the one that would apply —
-and the realignment's open half (i) is exactly whether that ceiling is *attained*.
+can be a union of whole `D`-blocks, so the impure branch is the one that would apply, and
+the open half (i) is exactly whether that ceiling is *attained*.
 
 **The prize's own radii are broken**: at `j = 520192`, `A/D = 528384/8192 = 64.5`; at
 `j = 520193`, `A/D = 528383/4096 = 128.99975…`. This is not a side question.
+
+**What `ORCH_the_L2_bound.md` predicts, and what this experiment adds.** That note derives,
+for witnesses of the restricted form `w = W(X^{n/u})` and modulo a named open lemma, that
+`Λ(w,j)` is *constant across the broken window* — the extra agreement point buys one
+polynomial root against `q` conditions, overdetermined by `q−1`. **This experiment
+quantifies over ALL witnesses, not that class.** That difference turns out to be the whole
+story.
 
 ---
 
 ## 2. Method — exact, exhaustive, and it does cover every received word
 
 Because `C` is linear, `w − e` is a codeword iff `He = Hw`, so
-`Λ(w,j) = #{e : wt(e) ≤ j, He = Hw}`, and `H` is onto `F_p^{n−k}`, so as `w` runs over
-all `p^n` words its syndrome runs over everything:
+`Λ(w,j) = #{e : wt(e) ≤ j, He = Hw}`; and `H` is onto `F_p^{n−k}`, so as `w` runs over all
+`p^n` words its syndrome runs over everything:
 
 > **`max_w Λ(w,j) = max over s ∈ F_p^{n−k} of N_j(s)`, `N_j(s) = #{e : wt(e) ≤ j, He = s}`.**
 
@@ -55,14 +63,20 @@ reports the largest multiplicity. `H` is the Vandermonde parity check with rows
 `λ ∈ F_p^*` (scale the error pattern; weight is preserved), so every syndrome is
 scaling-equivalent to one with `s₁ ∈ {0,1}` and the max over all syndromes equals the max
 over that slice. This divides the stored key space by `p/2` and is what makes `n−k = 9`
-reachable. It is checked against the unnormalised max at every verification cell.
+(syndrome space `17⁹ ≈ 1.19 × 10¹¹`) reachable. It is checked against the unnormalised max
+at every verification cell.
+
+**Second, independent recount.** For every reported maximum the argmax syndrome is fed to
+a completely different algorithm — support-by-support exact linear solve, `Σ_{i≤j} C(n,i)`
+small systems instead of the whole ball — and the number of solutions is asserted equal to
+the census maximum. It matched at every inspected cell.
 
 ### 2.1 Verification, run first — the check the brief said not to skip
 
-`--verify` enumerates **all `p^k` codewords** at six cells across three primes, and for
-20 random received words per `(cell, j)` computes `Λ(w,j)` by direct distance count and
-compares with `N_j(Hw)` from the census machinery. It also checks the census total
-against `Σ_{i≤j} C(n,i)(p−1)^i` and the normalised max against the unnormalised max.
+`--verify` enumerates **all `p^k` codewords** at six cells across three primes, and for 20
+random received words per `(cell, j)` computes `Λ(w,j)` by direct distance count and
+compares with `N_j(Hw)` from the census machinery. It also checks the census total against
+`Σ_{i≤j} C(n,i)(p−1)^i` and the normalised max against the unnormalised max.
 
 | cell | `p^k` codewords enumerated | `j` checked | totals | normalised = full max | 20 random words |
 |---|---|---|---|---|---|
@@ -77,14 +91,14 @@ against `Σ_{i≤j} C(n,i)(p−1)^i` and the normalised max against the unnormal
 
 ---
 
-## 3. THE CENSUS
+## 3. THE CENSUS — 28 exact rows
 
 `E` is the annealed expectation `Σ_{i≤j} C(n,i)(p−1)^i / p^{n−k}` — what a structureless
 code would give. `max/E` is the corpus's own power statistic (`FALSIFIER.SEARCH.NULL`:
 *a positive result with no power is not a result*). Rows at `j ≤ ⌊(n−k)/2⌋` are marked
 **vac** — there `Λ_max = 1` is forced by the minimum distance and the row tests nothing.
 
-| cell | `j` | `q` | `D` | `B` | `A` | align | impure `C(B−1,F)` | pure `C(B,F)` | annealed `E` | **MEASURED** | `max/E` | verdict | informative? |
+| cell | `j` | `q` | `D` | `B` | `A` | align | impure | pure | annealed `E` | **MEASURED** | `max/E` | verdict | informative? |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | n=16 p=17 k=12 | 1 | 3 | 4 | 4 | 15 | BROKEN | 1 | 4 | 0.0031 | **1** | 325 | ATTAINED | vac |
 | n=16 p=17 k=12 | 2 | 2 | 4 | 4 | 14 | BROKEN | 1 | 4 | 0.371 | **1** | 2.7 | ATTAINED | vac |
@@ -101,78 +115,113 @@ code would give. `max/E` is the corpus's own power statistic (`FALSIFIER.SEARCH.
 | n=16 p=17 k=10 | 3 | 3 | 4 | 4 | 13 | BROKEN | 1 | 4 | 0.0963 | **1** | 10.4 | ATTAINED | vac |
 | n=16 p=17 k=10 | 4 | 2 | 4 | 4 | 12 | WHOLE | 1 | 4 | 5.04 | **11** | 2.18 | EXCEEDED | weak |
 | n=16 p=17 k=10 | 5 | 1 | 2 | 8 | 11 | BROKEN | 21 | 56 | 195 | **273** | 1.40 | EXCEEDED | no power |
-| n=16 p=17 k=8 | 1–4 | 7–4 | 8 | 2 | 15–12 | BROKEN | 1 | 2 | ≤0.017 | **1** | ≥57 | ATTAINED | vac |
+| n=16 p=17 k=8 | 1 | 7 | 8 | 2 | 15 | BROKEN | 1 | 2 | 3.7e−8 | **1** | 2.7e7 | ATTAINED | vac |
+| n=16 p=17 k=8 | 2 | 6 | 8 | 2 | 14 | BROKEN | 1 | 2 | 4.4e−6 | **1** | 2.3e5 | ATTAINED | vac |
+| n=16 p=17 k=8 | 3 | 5 | 8 | 2 | 13 | BROKEN | 1 | 2 | 3.3e−4 | **1** | 3.0e3 | ATTAINED | vac |
+| n=16 p=17 k=8 | 4 | 4 | 8 | 2 | 12 | BROKEN | 1 | 2 | 0.0174 | **1** | 57.4 | ATTAINED | vac |
 | **n=16 p=17 k=8** | **5** | **3** | **4** | **4** | **11** | **BROKEN** | **3** | **6** | **0.674** | **6** | **8.9** | **EXCEEDED** | **YES** |
+| n=16 p=17 k=9 | 1 | 6 | 8 | 2 | 15 | BROKEN | 1 | 2 | — | **1** | — | ATTAINED | vac |
+| n=16 p=17 k=9 | 2 | 5 | 8 | 2 | 14 | BROKEN | 1 | 2 | — | **1** | — | ATTAINED | vac |
 | n=16 p=17 k=9 | 3 | 4 | 8 | 2 | 13 | BROKEN | 1 | 2 | 0.0057 | **1** | 177 | ATTAINED | vac |
 | **n=16 p=17 k=9** | **4** | **3** | **4** | **4** | **12** | **WHOLE** | **1** | **4** | **0.296** | **4** | **13.5** | **EXCEEDED** | **YES (control)** |
+| n=16 p=17 k=11 | 1 | 3 | 4 | 4 | 15 | BROKEN | 1 | 4 | — | **1** | — | ATTAINED | vac |
+| n=16 p=17 k=11 | 2 | 2 | 4 | 4 | 14 | BROKEN | 1 | 4 | — | **1** | — | ATTAINED | vac |
 | n=16 p=17 k=11 | 3 | 2 | 4 | 4 | 13 | BROKEN | 1 | 4 | 1.64 | **5** | 3.05 | EXCEEDED | marginal |
-| **n=16 p=17 k=7** | **5** | **4** | **8** | **2** | **11** | **BROKEN** | **1** | **2** | **0.0396** | **PLACEHOLDER-K7** | **PLACEHOLDER-K7E** | **PLACEHOLDER-K7V** | **YES** |
+| **n=16 p=17 k=7** | **5** | **4** | **8** | **2** | **11** | **BROKEN** | **1** | **2** | **0.0396** | **3** | **75.7** | **EXCEEDED** | **YES** |
 
-**Skipped, with the exact cost that forced it** (words = the error patterns the census
-must enumerate; this is not a silent cap):
+**Skipped, with the exact cost that forced it** (words = the error patterns the census must
+enumerate; this is a stated omission, not a silent cap):
 
 | cell | `j` | `q` | `D` | align | impure | words | why skipped |
 |---|---|---|---|---|---|---|---|
-| n=16 p=17 k=8 | 6 | 2 | 4 | BROKEN | 3 | 1.39e11 | 30× the largest run completed |
+| n=16 p=17 k=8 | 6 | 2 | 4 | BROKEN | 3 | 1.39e11 | 30× the largest run completed (4.70e9) |
 | n=16 p=17 k=8 | 7 | 1 | 2 | BROKEN | 35 | 3.21e12 | infeasible |
 | n=16 p=17 k=8 | 8 | 0 | 1 | WHOLE | 6435 | 5.85e13 | infeasible |
-| n=16 p=17 k=10 | 6 | 0 | 1 | WHOLE | 3003 | 1.39e11 | infeasible; and `D = 1` makes every radius aligned, so it is not the question |
+| n=16 p=17 k=10 | 6 | 0 | 1 | WHOLE | 3003 | 1.39e11 | infeasible; `D = 1` makes every radius aligned, so it is not the question |
 | n=16 p=97 k=12 | 4 | 0 | 1 | WHOLE | 455 | 1.55e11 | infeasible |
 | n=32 p=97 k=28 | 4 | 0 | 1 | WHOLE | 4495 | 3.06e12 | infeasible |
 
-The syndrome space `17^8 = 6.98e9` was **not** the obstruction — the `s₁`-normalisation
-plus a sorted `uint32` key buffer handled it, and `17^9 = 1.19e11` was handled with
-`int64` keys. The obstruction is the ball volume, always.
+The syndrome space was never the obstruction: `17⁸ = 6.98e9` was handled by the
+`s₁`-normalisation plus a sorted `uint32` key buffer, and `17⁹ = 1.19e11` with `int64`
+keys. **The obstruction is always the ball volume**, and it caps the census at
+`≈ 5 × 10⁹` error patterns per cell (≈ 7 minutes).
 
 ---
 
 ## 4. Findings
 
-### 4.1 The impure branch is never the truth, and it is never below it either
+### 4.1 The impure branch is a FLOOR here, never a ceiling
 
-**In all 21 measured rows, `Λ_max ≥ C(B−1,⌊A/D⌋)`. Not one cell came in BELOW the impure
-branch.** In every informative cell it came in strictly above. So, on this evidence:
+**In all 28 rows, `Λ_max ≥ C(B−1,⌊A/D⌋)`. Not one cell came in below it.** In every
+informative cell it came in strictly above.
 
-> **The answer to "does the class ceiling get attained at broken radii" is: it is never
-> *un*attained. The impure branch is a floor here, not a ceiling.**
+> **Answer to "do broken radii attain the ceiling anywhere": they attain it everywhere it
+> can be tested — never once falling short — and at every informative radius they exceed
+> it. The impure branch `C(B−1,⌊A/D⌋)` is not the operative value at a broken radius.**
 
 That is the opposite of the failure mode the realignment worried about, and it is
-evidence — weak, small-`n` evidence — **for** the prize's upper half (i).
+evidence — weak, small-`n`, small-`q` evidence — **for** the prize's upper half (i).
 
-### 4.2 At the two cells with real power, the truth is the PURE branch
+**One distinction that must not be lost in that sentence.** "The ceiling is attained" does
+*not* mean "the class construction attains it". At the aligned control (§4.2) the family
+achieving the value *is* the coset family, exactly. At every informative BROKEN radius
+(§4.3) the family achieving the value is **not** block-structured at all — the value is
+reached, and exceeded, by something else. Reading §4.1 as "the coset construction works at
+broken radii" would be wrong in every cell where it was tested.
 
-| | radius | `D` | impure | pure | measured | power | extremal family block-structured? |
-|---|---|---|---|---|---|---|---|
-| `n=16, k=9, j=4` | **WHOLE** | 4 | 1 | **4** | **4** | 13.5× | **4/4 — yes** |
-| `n=16, k=8, j=5` | **BROKEN** | 4 | 3 | **6** | **6** | 8.9× | **0/6 — no** |
+### 4.2 At the aligned control the pure branch is exactly attained by the coset family
 
-The aligned cell is the clean positive control the brief asked for, and it is exact:
-the argmax syndrome is `[0,0,0,1,0,0,0]` — supported on row 4 alone, which is precisely
-the signature of an error equal to a scalar multiple of a `μ₄`-coset indicator, since
+`n=16, p=17, k=9, j=4`: `q=3`, `D=4`, `B=4`, `A=12 = 3·4` **WHOLE**, impure 1, pure 4,
+`E = 0.296`, **measured 4**, `max/E = 13.5`.
+
+The argmax syndrome is `[0,0,0,1,0,0,0]` — supported on row 4 alone, which is exactly the
+signature of an error equal to a scalar multiple of a `μ₄`-coset indicator, since
 `Σ_{x∈coset} x^r = 0` unless `4 ∣ r`. The four members are the four `μ₄`-cosets, pairwise
-disjoint, each with constant value; the agreement sets are the four ways to choose three
-whole blocks. `C(4,3) = 4`, attained exactly, by the coset family, with nothing else in
-the fibre.
+disjoint, each with a constant value; the agreement sets are the four ways to choose three
+whole blocks; **4/4 are block-structured**. `C(B,⌊A/D⌋) = C(4,3) = 4`, attained exactly, by
+the coset family, with nothing else in the fibre.
 
-The broken cell is the decisive one, and it says two things at once:
+This is the positive control the brief asked for, and it is much sharper than the one the
+brief named (see §4.4).
 
-> **`Λ_max = 6 = C(B, ⌊A/D⌋)` — the PURE branch — at a radius where NO member can be
-> pure (`4 ∤ 11`). The impure decrement `B → B−1` does not bite.**
+### 4.3 At broken radii the truth is at least the PURE branch, and at the strongest-power cell it exceeds it
 
-> **And the family that achieves it is not block-structured at all** — the six weight-5
-> supports straddle two or three `μ₄`-blocks each and meet pairwise in exactly one point
-> (14 of 15 pairs) or not at all (1 pair). The numerical agreement with `C(4,2)` is not
-> the coset family reappearing.
+| cell | radius | `D` | impure | pure | **measured** | power | block-structured? |
+|---|---|---|---|---|---|---|---|
+| `k=11, j=3` | BROKEN `A=13=3·4+1` | 4 | 1 | 4 | **5** | 3.05× | 0/5 |
+| `k=8,  j=5` | BROKEN `A=11=2·4+3` | 4 | 3 | 6 | **6** | 8.9× | 0/6 |
+| `k=7,  j=5` | BROKEN `A=11=1·8+3` | 8 | 1 | 2 | **3** | **75.7×** | 0/3 |
 
-So the coordinator's overdetermination derivation is **half confirmed and half
-contradicted**. Confirmed: the extra, non-block agreement points buy nothing — the count
-does not rise above the aligned value. Contradicted: the operative value is `C(B,F)`, not
-`C(B−1,F)`; the broken block costs *nothing*, not a factor `B/(B−F)`.
+Three readings, in decreasing confidence:
 
-### 4.3 THE LOUD ONE: at `q = 1` a characteristic-free family beats BOTH branches, and its lead grows with `n`
+1. **The impure decrement `B → B−1` does not bite at a broken radius.** Measured/impure is
+   5, 2, 3. The extra non-block agreement points do not cost the factor the decrement
+   charges for them.
+2. **The pure branch is not a ceiling either.** At the highest-power cell in the entire
+   census (`k=7, j=5`, `max/E = 75.7`, so this is emphatically not noise) the truth is
+   **3 against a pure branch of 2** — and 2 is the *total number of `μ₈`-blocks*, so no
+   block-derived family can reach 3 at all. `k=11, j=3` says the same at 3.05× power
+   (5 against 4).
+3. **None of these families is block-structured.** 0/5, 0/6, 0/3. Where the two-branch
+   value happens to be matched numerically (`k=8, j=5`: 6 = `C(4,2)`), it is *not* the
+   coset family reappearing — the six weight-5 supports straddle two or three `μ₄`-blocks
+   each and meet pairwise in exactly one point (14 of 15 pairs) or not at all (1 pair).
 
-Four exhaustive cells and one exact identity. **At `q = 1` (i.e. `j = n−k−1`) with `j`
-odd, `Λ_max = C(n,j)/n` exactly:**
+**Against `ORCH_the_L2_bound.md` §2's derivation.** Its conclusion — the broken radius buys
+nothing — is *confirmed for the witness class it quantifies over* in the one place I can
+see it (`k=8, j=5`, where the count sits exactly at the aligned value `C(B,F)` and does not
+rise), and **contradicted as a statement about `Λ_max`**, which quantifies over all
+witnesses: at `k=7, j=5` and `k=11, j=3` the broken radius buys a factor 1.5 and 1.25 over
+the pure branch and 3 and 5 over the impure one. **The restriction to `w = W(X^{n/u})` is
+load-bearing, not cosmetic.** The overdetermination count ("one root against `q` conditions,
+overdetermined by `q−1`") is a correct statement about *that* witness's `g`-polynomial; it
+does not bound the maximum over witnesses, because the extremal witnesses at these cells
+are not of that form.
+
+### 4.4 THE LOUD ONE: at `q = 1` a characteristic-free family beats BOTH branches, and its lead grows like `n`
+
+Four exhaustive cells and one exact identity. **At `q = 1` (i.e. `j = n−k−1`) with `j` odd,
+`Λ_max = C(n,j)/n` exactly:**
 
 | cell | `j` | measured `Λ_max` | `C(n,j)/n` | impure | pure |
 |---|---|---|---|---|---|
@@ -181,14 +230,14 @@ odd, `Λ_max = C(n,j)/n` exactly:**
 | n=32 p=97 k=28 | 3 | 155 | 155 | 15 | 120 |
 | n=16 p=17 k=10 | 5 | 273 | 273 | 21 | 56 |
 
-**Same value at `p = 17` and `p = 97`**, which already says the effect is not a mod-`p`
-sporadic. It is not: it is a characteristic-free identity.
+**The same value at `p = 17` and `p = 97`** already says the effect is not a mod-`p`
+sporadic. It is not — it is a characteristic-free identity.
 
 **The mechanism, derived and then checked.** A weight-`t` error on support `T` realises a
 syndrome `s` iff `s` lies in the span of the columns `(x, x², …, x^m)`, `x ∈ T` — that is
 `m − t = q` conditions. Expanding the `(t+1)×(t+1)` determinant `det[cols(T) | s]` along
-the `s` column, every minor is a generalised Vandermonde equal to `e_t(T)·e_{m−r}(T)·V(T)`,
-so the single condition at `q = 1` is
+the `s` column, every minor is a generalised Vandermonde equal to
+`e_t(T)·e_{m−r}(T)·V(T)`, so at `q = 1` the single condition is
 
 > `Σ_{r=1..m} (−1)^r s_r e_{m−r}(T) = 0`,  `e₀ = 1`.
 
@@ -196,137 +245,162 @@ Taking **`s = (1, 0, …, 0, α)`** kills every middle term and leaves
 
 > **`e_t(T) = ∏_{x∈T} x = ±α` — a FIXED PRODUCT of the support.**
 
-The rotation `x ↦ μx` multiplies `e_t` by `μ^t`, and `gcd(t,n) = 1` whenever `t` is odd
-and `n` is a 2-power, so the `t`-subsets spread evenly over the `n` possible products and
-the family has size exactly `C(n,t)/n`. Every value is then forced by Vandermonde
-inversion, so the family is exactly that large and no larger.
+The rotation `x ↦ μx` multiplies `e_t` by `μ^t`, and `gcd(t,n) = 1` whenever `t` is odd and
+`n` is a 2-power, so the `t`-subsets spread evenly over the `n` possible products and the
+family has size exactly `C(n,t)/n`; the values are then forced by Vandermonde inversion, so
+it is exactly that large and no larger. The census's argmax at `n=16, k=12, j=3` is
+syndrome `[1,0,0,1]`, and all 35 of its supports have exponent-sum `≡ 0 (mod 16)` — the
+predicted product class, on the nose.
 
-`--theory` solves the actual `F_p` system for every `t`-subset — assuming none of the
-above — and confirms it as a **certified lower bound** far past where the census can go:
+`--theory` solves the actual `F_p` system for every `t`-subset — assuming none of the above
+— and confirms it as a **certified lower bound** far past where the census can reach:
 
-| `n` | `p` | `k` | `j` | fixed-product family | `C(n,j)/n` | impure `C(B−1,F)` | ratio |
-|---|---|---|---|---|---|---|---|
-| 16 | 17 | 12 | 3 | 35 | 35 | 7 | 5.0 |
-| 16 | 97 | 12 | 3 | 35 | 35 | 7 | 5.0 |
-| 16 | 17 | 10 | 5 | 273 | 273 | 21 | 13.0 |
-| 32 | 97 | 28 | 3 | 155 | 155 | 15 | 10.3 |
-| 32 | 97 | 26 | 5 | 6293 | 6293 | 105 | 59.9 |
-| 64 | 193 | 60 | 3 | 651 | 651 | 31 | 21.0 |
-| 128 | 257 | 124 | 3 | 2667 | 2667 | 63 | 42.3 |
+| `n` | `p` | `k` | `j` | fixed-product family | `C(n,j)/n` | impure | pure | vs impure |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 17 | 12 | 3 | 35 | 35 | 7 | 28 | 5.0× |
+| 16 | 97 | 12 | 3 | 35 | 35 | 7 | 28 | 5.0× |
+| 16 | 17 | 10 | 5 | 273 | 273 | 21 | 56 | 13.0× |
+| 32 | 97 | 28 | 3 | 155 | 155 | 15 | 120 | 10.3× |
+| 32 | 97 | 26 | 5 | 6293 | 6293 | 105 | 560 | 59.9× |
+| 64 | 193 | 60 | 3 | 651 | 651 | 31 | 496 | 21.0× |
+| 128 | 257 | 124 | 3 | 2667 | 2667 | 63 | 2016 | 42.3× |
 
-In every one of these the family also **beats the pure branch** (35 > 28, 273 > 56,
-155 > 120, 6293 > 560, 651 > 496, 2667 > 2016). At `j = 3` the closed forms are
-`C(n,3)/n = (n−1)(n−2)/6` against an impure branch of `n/2 − 1`: **the lead grows linearly
-in `n`.**
+In every one it also **beats the pure branch**. The closed forms at `j = 3` make both
+comparisons exact: the family is `C(n,3)/n = (n−1)(n−2)/6`, the impure branch is
+`n/2 − 1`, and the pure branch is `n(n−2)/8`. So
+
+> **family / impure = `(n−1)/3` — linear in `n`** (5, 10.3, 21, 42.3 at `n = 16, 32, 64, 128`),
+> **family / pure = `8(n−1)/6n` → `4/3`** — bounded, but above 1 at every `n`.
+
+The class family is therefore not merely beaten at these radii; it is beaten by a margin
+that diverges.
 
 **This is the corpus's own `e₃`-indexing wearing a new hat.**
 `littlewood_offord_sweep_closed.md` §4a banks *"a 3-element multiset of `μ_n` is the root
 set of `T³ − e₁T² + e₂T − e₃` with `e₃ = x₁x₂x₃ ∈ μ_n`, so the fibre is indexed by `e₃`,
-giving `h(z) ≤ n`"* and notes it is *"essentially attained"*. What is new here is that the
-same indexing is the **extremal family for the list problem** at `q = 1`, and that the
-coset/comb family — the corpus's and [ABF26]'s only construction — is not extremal there
-by a margin that grows with `n`.
+giving `h(z) ≤ n`"*, and calls it *"essentially attained"*. What is new is that the same
+indexing is the **extremal family for the list problem** at `q = 1`, and that the
+coset/comb family — the corpus's and [ABF26]'s only construction — is not extremal there by
+a margin that grows with `n`.
 
-### 4.4 Most of the briefed cells have no power, and this is a correction to the brief
+### 4.5 The restricted witness class, measured directly against `Λ_max`
 
-Of 21 measured rows: **12 are vacuous** (at or inside the unique-decoding radius
-`⌊(n−k)/2⌋`, where `Λ_max = 1` is forced by `d_min` and nothing is being tested), **5 more
-have `max/E < 3.2`** (generic fluctuation, the `FALSIFIER.SEARCH.NULL` regime), and only
-**4 carry `max/E ≥ 6`**.
+`ORCH_the_L2_bound.md` §2 quantifies over `w = W(X^{n/u})` — words constant on the cosets
+of `μ_{n/u}`, of which there are exactly `p^u`. That class is enumerable at small `u`, so
+the two maxima can be compared inside one census: build the full syndrome→count map
+(unnormalised, feasible at `n−k ≤ 6`) and look the restricted class up inside it
+(`--witness`).
 
-In particular the brief's cell 3 (`n=16, p=17, k=10`) was chosen because "these include
-broken cells with `D ≥ 4`, which are the ones my derivation actually speaks to" — but its
-`D ≥ 4` broken radii are `j = 1, 2, 3`, and the unique-decoding radius there is 3. **All
-three are forced to 1 by the minimum distance and test nothing.** The same is true of
-cell 1's `j = 1, 2` and cell 5's `j = 1, 2`. That is why I added cells 6, 7 and 8: they
-are the `D ≥ 4` cells where `j` exceeds the unique-decoding radius *and* the class
-prediction exceeds the annealed count.
+PLACEHOLDER-WITNESS
+
+### 4.6 Most of the briefed cells have no power — a correction to the brief
+
+Of the 28 rows: **18 are vacuous** (at or inside the unique-decoding radius `⌊(n−k)/2⌋`,
+where `Λ_max = 1` is forced by `d_min` and nothing is being tested), **3 more have
+`max/E < 2`** (generic fluctuation — the `FALSIFIER.SEARCH.NULL` regime), **3 sit at
+`2 ≤ max/E ≤ 3.2`** (marginal), and only **4 carry `max/E ≥ 6`**.
+
+The brief's cell 3 (`n=16, p=17, k=10`) was chosen because "these include broken cells with
+`D ≥ 4`, which are the ones my derivation actually speaks to". Its `D ≥ 4` broken radii are
+`j = 1, 2, 3` and its unique-decoding radius is 3: **all three are forced to 1 by the
+minimum distance and test nothing.** The same is true of cell 1's `j = 1,2`, cell 5's
+`j = 1,2`, and cell 2's `j = 1,…,4`. That is why I added `k = 9, 11, 7`: they are the
+`D ≥ 4` cells where `j` exceeds the unique-decoding radius *and* the class prediction
+exceeds the annealed count.
 
 **The `D ≥ 4` broken radii that actually probe the question are exactly three**:
-`k=8, j=5` (`D=4`, power 8.9), `k=7, j=5` (`D=8`, power PLACEHOLDER-K7E), and
-`k=11, j=3` (`D=4`, power 3.05, marginal). Everything else in the census is vacuous,
-aligned, or powerless.
+`k=8, j=5` (`D=4`, `q=3`, power 8.9), `k=7, j=5` (`D=8`, `q=4`, power 75.7), and
+`k=11, j=3` (`D=4`, `q=2`, power 3.05). Everything else in the census is vacuous, aligned,
+or powerless. Three cells, all at `n = 16`, all at `q ≤ 4`. **That is the whole evidential
+base for the transferable question, and it should be quoted with that size attached.**
 
-### 4.5 The one place a measured value exceeds every class prediction with power
+### 4.8 Where a measured value exceeds every class prediction with power — reported loudly
 
-`n=16, p=97, k=12, j=3`: measured **35** against pure **28** and impure **7**, at
-`max/E = 6.24`. This is the fixed-product family of §4.3 and it is above **both** branches
-with genuine power. Reported loudly, as instructed: **at this cell the two-branch ceiling
-is false as an unconditional statement, and the excess is structural (identical at `p=17`
-and `p=97`), not sporadic.** The same holds at `n=32, p=97, j=3` (155 vs 120) at
-`max/E = 3.12`, and at `n=16, k=11, j=3` (5 vs 4) at `max/E = 3.05`.
+Four rows exceed **both** branches with `max/E > 3`:
 
-The ceiling is of course *conditional on rigidity* (`RigidPair`), so what these rows
-strictly show is that **rigidity fails at `q ≤ 2` in the high-rate regime — and fails for
-a characteristic-zero reason, not a mod-`p` one.** That distinction matters: the corpus
-has been treating failures of rigidity as sporadic (mod-`p`) events, and this one is not.
+| cell | measured | pure | impure | `max/E` |
+|---|---|---|---|---|
+| n=16 p=97 k=12 j=3 | 35 | 28 | 7 | 6.24 |
+| n=32 p=97 k=28 j=3 | 155 | 120 | 15 | 3.12 |
+| n=16 p=17 k=11 j=3 | 5 | 4 | 1 | 3.05 |
+| **n=16 p=17 k=7 j=5** | **3** | **2** | **1** | **75.7** |
+
+**At these cells the two-branch ceiling is false as an unconditional statement.** The
+ceiling is of course *conditional on rigidity* (`RigidPair`), so what these rows strictly
+show is that **rigidity fails at `q ≤ 4` in the high-rate regime** — and for the first
+three, it fails for a **characteristic-zero** reason (identical counts at `p = 17` and
+`p = 97`; the fixed-product family exists over `Z`), not a mod-`p` one. The corpus has been
+treating failures of rigidity as sporadic events; these are not.
 
 ---
 
 ## 5. What these cells can and cannot say about the prize
 
-**Say plainly which cells probe the transferable question.** The prize's open half (i) is
+**Which cells probe the transferable question, plainly.** The prize's open half (i) is
 attainment at `j = 520193`, where `q = 4095`, `D = 4096`, `B = 256`, `A/D = 128.99975…` —
-a **BROKEN** radius with `D ≫ 4`. The cells in this census that are broken, have `D ≥ 4`,
-sit past the unique-decoding radius, and carry power are **three**: `(16,17,8,j=5)` with
-`D=4, q=3`; `(16,17,7,j=5)` with `D=8, q=4`; and marginally `(16,17,11,j=3)` with
-`D=4, q=2`. Three cells, `n = 16`, `q ≤ 4`. That is the whole evidential base.
+**BROKEN**, with `D ≫ 4` and `q ≫ 4`. The rows here that are broken, have `D ≥ 4`, sit past
+the unique-decoding radius and carry power are the three of §4.5, at `n = 16` and `q ≤ 4`.
 
 **What transfers, stated as weakly as the evidence deserves.**
 
-1. **The direction of the answer.** In 21 rows, none came in below the impure branch. If
-   that persists at `j = 520193`, the class ceiling there is attained and
-   `δ* ≤ 520192/2^20`, closing the realignment's half (i). This is the one place the
-   census speaks to the prize at all, and it speaks in favour.
-2. **The size of the L2 question at the prize.** `C(256,128)/C(255,128) = 2` exactly, so
-   the whole pure-versus-impure distinction at `j = 520193` is a **factor 2**, against a
-   ceiling of `2^250.67` sitting `122.67` bits over budget. Both branches refute the
-   budget at that radius, so **for the prize's purposes the branch question is
-   immaterial**; what matters is attainment at all. Symmetrically, at `j = 520192` both
-   branches are *under* budget (`C(127,64) = 2^123.17`, `C(128,64) = 2^124.17`, against
-   `2^128`), so nothing at that radius is decided by this distinction either.
-3. **The two-branch law is not unconditional and the census shows exactly where it
-   breaks.** It breaks where rigidity breaks, and at `q = 1` it breaks by a factor growing
-   like `n`. That is a caveat on citing `C(B−1,F)` as a bound without the rigidity
-   hypothesis attached.
+1. **The direction of the answer.** In 28 rows, none came in below the impure branch, and
+   the informative ones all came in above. If that persists at `j = 520193`, the class
+   ceiling there is attained and `δ* ≤ 520192/2^20`, closing half (i). This is the one
+   place the census speaks to the prize, and it speaks in favour.
+2. **The branch question is immaterial at the prize.** `C(256,128)/C(255,128) = 2` exactly,
+   and both are `≈ 2^251` against a budget of `2^128` — so at `j = 520193` *either* branch,
+   if attained, refutes the budget, and which one is right does not matter. Symmetrically
+   at `j = 520192` both branches are *under* budget (`C(127,64) = 2^123.17`,
+   `C(128,64) = 2^124.17` against `2^128`), so nothing there is decided by the distinction
+   either. **What matters at the prize is attainment at all, not which binomial.** The
+   census answers the attainment question in the affirmative at every scale it can reach.
+3. **The two-branch law is not unconditional, and the census shows exactly where it
+   breaks**: where rigidity breaks, which at `q ≤ 2` is by a factor growing like `n`. That
+   is a caveat on citing `C(B−1,F)` without the rigidity hypothesis attached.
+4. **The witness-class restriction in `ORCH_the_L2_bound.md` is load-bearing.** Its theorem
+   is about `w = W(X^{n/u})`; `Λ_max` is a maximum over all `w`, and at two of the three
+   informative broken cells the extremal witness is not of that form and beats the class
+   value. The note's predicted move of `δ*` to `1/2 − 1/512 − 2^−20` rests on the theorem
+   being about `Λ_max`; on this evidence it is not.
 
-**What does NOT transfer, and I want this on the record because it is the strongest
-finding in the note.** The `q = 1` fixed-product family **has no prize analogue**. It
-exists precisely because there is exactly *one* excess condition, so a single symmetric
-function of the support can be tuned. At the prize `q = 4096`: the same expansion gives
-**4096 conditions** on the elementary symmetric functions of a 520192-subset, and nothing
-in this census says anything about whether that system has a large solution set. The
-census's most striking result is therefore also its least transferable one, and reading it
-as evidence about the prize would be exactly the error `FALSIFIER.SEARCH.NULL` was written
-to prevent.
+**What does NOT transfer, and this is the strongest finding in the note.** The `q = 1`
+fixed-product family **has no prize analogue.** It exists precisely because there is exactly
+*one* excess condition, so a single symmetric function of the support can be tuned. At the
+prize `q = 4096`, and the same expansion gives **4096 conditions** on the elementary
+symmetric functions of a 520192-subset; nothing in this census says whether that system has
+a large solution set. **The census's most striking result is also its least transferable
+one**, and reading it as evidence about the prize would be exactly the error
+`FALSIFIER.SEARCH.NULL` was written to prevent.
 
-**And the standing warning applies in full.** Every cell here has `n ≤ 32` and `q ≤ 4`.
-The corpus's own record is that two results which looked structural at `n = 32` died at
-`n = 64` (`IDEALNORM.EXACT` scope note), and the triage rule from R312 says a divisibility
-statement about a fixed finite list transports while "at this `n` the maximum is `X`"
-should be assumed local. **`Λ_max = C(n,j)/n` at `q = 1` is of the first kind** (it is an
-identity with a proof, checked at `n = 16, 32, 64, 128`); **the pure-branch readings of
-§4.2 are of the second kind** and should be assumed local until re-run at `n = 32`.
+**And the standing warning applies in full.** Every cell has `n ≤ 32` and `q ≤ 5`. The
+corpus's record is that two results which looked structural at `n = 32` died at `n = 64`,
+and R312's triage rule says an identity about a fixed finite list transports while "at this
+`n` the maximum is `X`" should be assumed local. **`Λ_max = C(n,j)/n` at `q = 1` is of the
+first kind** — an identity with a derivation, certified at `n = 16, 32, 64, 128`. **The
+readings of §4.3 are of the second kind** and should be assumed local until re-run at
+`n = 32`, which needs about `4 × 10¹¹` error patterns at the corresponding radius and is
+therefore the next real cost in this line.
 
 ---
 
 ## 6. Standing
 
 **BIT-GAIN 0.0000.** No bound on `Λ_max` at the prize, no movement in `δ*`, no route
-minted. Three cells carry the transferable question and they are all at `n = 16`.
+minted. Three cells carry the transferable question and they are all at `n = 16`, `q ≤ 4`.
 
-**Owned.** An exhaustive, brute-force-verified census of `Λ_max(j)` at 21 `(cell, radius)`
-combinations across three primes and two block lengths, with the annealed null computed
-for every row so that noise is separated from structure; the finding that the impure
-branch is **never** the truth and never even an upper bound in these cells; an exact
-positive control in which the coset family attains `C(B,⌊A/D⌋)` at an aligned `D = 4`
-radius with the argmax syndrome carrying the block signature; the decisive broken `D = 4`
-cell, where the truth is again `C(B,⌊A/D⌋)` and the extremal family is **not**
-block-structured; and the `q = 1` identity `Λ_max = C(n,j)/n` with its derivation, its
-certification at `n` up to 128, and its identification with the corpus's banked `e₃`
-indexing.
+**Owned.** An exhaustive, brute-force-verified census of `Λ_max(j)` at 28 `(cell, radius)`
+combinations across three primes and two block lengths, with the annealed null computed for
+every row so noise is separated from structure, and with every reported maximum recounted
+by an independent algorithm; the finding that **the impure branch is never the truth and
+never even an upper bound in these cells**; an exact positive control in which the coset
+family attains `C(B,⌊A/D⌋)` at an aligned `D = 4` radius, with the argmax syndrome carrying
+the block signature `[0,0,0,1,0,0,0]`; three informative broken `D ≥ 4` radii, at all of
+which the truth is at least the pure branch, at two of which it strictly exceeds it, and at
+none of which the extremal family is block-structured; and the `q = 1` identity
+`Λ_max = C(n,j)/n` with its derivation, its certification up to `n = 128`, and its
+identification with the corpus's banked `e₃` indexing.
 
-**Not claimed.** Nothing about `q > 4`. Nothing at `n > 32` by census (only by
-construction). The six skipped radii are listed with their exact costs. And the
-pure-versus-immaterial reading of §5.2 is arithmetic on the two binomials, not a claim
-that half (i) is settled — it is not.
+**Not claimed.** Nothing about `q > 5`. Nothing at `n > 32` by census (only by
+construction). The six skipped radii are listed with their exact costs. The
+"branch question is immaterial at the prize" reading of §5.2 is arithmetic on two
+binomials, not a claim that half (i) is settled — it is not.

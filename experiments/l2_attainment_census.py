@@ -250,9 +250,11 @@ def census(n, p, k, j, normalise=True, verbose=False, collect_full=False):
 
             digits = [(sel // base ** (i - 1 - t)) % base for t in range(i)]
 
+            # key = branch * p^(m-1) + sum_{r=2..m} s_r p^(m-r).  With normalise=False
+            # branch is the full s_1 and this is exactly ravel_multi_index over (p,)*m,
+            # which is what the verification step checks against.
             key = branch.astype(np.int64)
-            r_lo = 1 if normalise else 1
-            for r in range(r_lo, m):
+            for r in range(1, m):
                 sr = np.zeros(sel.size, dtype=np.int64)
                 for t in range(i):
                     sr += tab[t][r][digits[t]]
@@ -404,6 +406,53 @@ def _solve_mod(A, b, p):
     return [M[i][nn] for i in range(nn)]
 
 
+def witness_class(n, p, k, j):
+    """Compare Lambda_max (max over ALL words) with the max over the RESTRICTED witness
+    class w = W(X^{n/u}) that ORCH_the_L2_bound.md section 2 quantifies over.
+
+    A word of that form is constant on the cosets of mu_{n/u}, so the class has exactly
+    p^u members and is enumerable for small u.  The full syndrome -> count map is built
+    once (unnormalised, dense: needs p^{n-k} cells, so this runs only at n-k <= 6), then
+    the restricted class is looked up inside it.  Exact, no sampling."""
+    m = n - k
+    if p ** m > 30_000_000:
+        print(f"  n={n} p={p} k={k} j={j}: syndrome space p^{m} = {p**m:,} — "
+              f"too large for the full map, skipped")
+        return
+    res = census(n, p, k, j, normalise=False, collect_full=True)
+    full = res["full"]
+    X, _ = domain(n, p)
+    H = parity_check(n, p, k, X)
+    q, D, B, A, F, whole, impure, pure = class_row(n, k, j)
+    print(f"  n={n} p={p} k={k} j={j} (q={q}, D={D}, "
+          f"{'WHOLE' if whole else 'BROKEN'}): Lambda_max = {res['max']}, "
+          f"class impure {impure} / pure {pure}")
+    for u in (2, 4):
+        if n % u or p ** u > 200_000:
+            continue
+        blk = n // u                       # w is constant on the cosets of mu_{blk}
+        best = 0
+        for vals in itertools.product(range(p), repeat=u):
+            w = np.empty(n, dtype=np.int64)
+            for c in range(u):
+                w[c::u] = vals[c]          # exponent class mod u <-> coset of mu_{n/u}
+            s = (H @ w) % p
+            key = int(np.ravel_multi_index(tuple(int(v) for v in s), (p,) * m))
+            best = max(best, int(full[key]))
+        print(f"      witness class w = W(X^{blk}) (u = {u} coset labels, "
+              f"{p**u:,} words): max Lambda = {best}"
+              f"{'   <-- BELOW Lambda_max' if best < res['max'] else ''}")
+
+
+def witness():
+    print("=" * 78)
+    print("RESTRICTED WITNESS CLASS w = W(X^{n/u}) vs the maximum over ALL words")
+    print("=" * 78)
+    for (n, p, k, j) in [(16, 17, 12, 3), (16, 17, 11, 3),
+                         (16, 17, 10, 4), (16, 17, 10, 5)]:
+        witness_class(n, p, k, j)
+
+
 def theory():
     """Certified lower bounds from the fixed-product family, at cells far past the
     exhaustive census.  Compared against the class two-branch ceiling."""
@@ -548,6 +597,7 @@ def main():
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--theory", action="store_true")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--witness", action="store_true")
     ap.add_argument("--cells", default="")
     ap.add_argument("--cell", default="")
     ap.add_argument("--no-inspect", action="store_true")
@@ -560,6 +610,10 @@ def main():
 
     if a.theory:
         theory()
+        return
+
+    if a.witness:
+        witness()
         return
 
     if a.all:
