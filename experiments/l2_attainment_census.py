@@ -283,27 +283,33 @@ def census(n, p, k, j, normalise=True, verbose=False, collect_full=False):
 
 
 def errors_with_syndrome(n, p, k, j, s):
-    """All e with wt(e) <= j and He = s (used to inspect the argmax coset)."""
+    """All e with wt(e) <= j and He = s.
+
+    Support-by-support exact linear algebra rather than enumeration: for each support T
+    the system H[:,T] v = s is |T| unknowns against n-k equations, so it is solved by row
+    reduction and has at most one solution (the first |T| Vandermonde rows are already
+    invertible).  Costs sum_{i<=j} C(n,i) small solves instead of the whole ball, which is
+    what makes the argmax of a 4.7e9-word cell inspectable at all."""
     X, _ = domain(n, p)
     m = n - k
     H = parity_check(n, p, k, X)
-    s = np.array(s, dtype=np.int64)
+    s = [int(v) % p for v in s]
     found = []
     for i in range(0, j + 1):
         if i == 0:
-            if not s.any():
+            if not any(s):
                 found.append(np.zeros(n, dtype=np.int64))
             continue
         for supp in itertools.combinations(range(n), i):
-            grid = np.array(list(itertools.product(range(1, p), repeat=i)), dtype=np.int64)
-            syn = np.zeros((grid.shape[0], m), dtype=np.int64)
-            for t, x in enumerate(supp):
-                syn += grid[:, t:t + 1] * H[:, x][None, :]
-            syn %= p
-            hit = np.flatnonzero((syn == s[None, :]).all(axis=1))
-            for h in hit:
+            A = [[int(H[r, x]) for x in supp] for r in range(i)]
+            b = s[:i]
+            v = _solve_mod(A, b, p)
+            if v is None or any(vi % p == 0 for vi in v):
+                continue
+            if all(sum(vi * int(H[r, x]) for vi, x in zip(v, supp)) % p == s[r]
+                   for r in range(i, m)):
                 e = np.zeros(n, dtype=np.int64)
-                e[list(supp)] = grid[h]
+                e[list(supp)] = v
                 found.append(e)
     return found
 
@@ -322,6 +328,103 @@ def block_structured(support, n, D):
         if inter and inter != blk:
             return False
     return True
+
+
+# ------------------------------------------------- the q = 1 fixed-product family
+
+
+def q1_family(n, p, k, alpha=1, verbose=True):
+    """The FIXED-PRODUCT family at q = 1, i.e. j = n-k-1 and t := j = m-1 where m = n-k.
+
+    Solvability.  A weight-t error supported on T has syndrome s iff s lies in the span of
+    the columns (x, x^2, ..., x^m) for x in T -- m-t = 1 condition.  Expanding the
+    (t+1)x(t+1) determinant [cols(T) | s] along the s column and using that the minor
+    omitting row r is a generalised Vandermonde equal to e_t(T)*e_{m-r}(T)*V(T):
+
+        sum_{r=1..m} (-1)^r s_r e_{m-r}(T) = 0,   e_0 = 1.
+
+    Taking s = (1, 0, ..., 0, alpha) kills every middle term and leaves
+
+        e_t(T) = product of T = (-1)^{m-1} alpha,
+
+    a FIXED PRODUCT.  Since the rotation x -> mu x multiplies e_t by mu^t and gcd(t, n) = 1
+    whenever t is odd and n is a 2-power, the t-subsets are spread evenly over the n
+    possible products, so the family has size exactly C(n,t)/n.
+
+    This routine does not assume any of that: it solves the actual linear system over F_p
+    for every t-subset and counts.  It is a CERTIFIED LOWER BOUND on Lambda_max(j), cheap
+    at n where the exhaustive census is impossible.
+    """
+    m = n - k
+    j = m - 1
+    X, _ = domain(n, p)
+    s = np.zeros(m, dtype=np.int64)
+    s[0] = 1
+    s[m - 1] = alpha % p
+
+    count = 0
+    prods = []
+    for T in itertools.combinations(range(n), j):
+        xs = [int(X[t]) for t in T]
+        # solve rows 1..j (a Vandermonde system) for the values v, then test row m
+        A = [[pow(x, r, p) for x in xs] for r in range(1, j + 1)]
+        b = [int(s[r - 1]) for r in range(1, j + 1)]
+        v = _solve_mod(A, b, p)
+        if v is None or any(vi % p == 0 for vi in v):
+            continue
+        last = sum(vi * pow(x, m, p) for vi, x in zip(v, xs)) % p
+        if last == int(s[m - 1]):
+            count += 1
+            prods.append(sum(T) % n)
+    uniform = comb(n, j) / n
+    ok_products = (len(set(prods)) <= 1)
+    if verbose:
+        print(f"  n={n} p={p} k={k} (m={m}, j={j}, q=1)  s=(1,0,...,0,{alpha}): "
+              f"family size {count}   C(n,j)/n = {uniform:g}   "
+              f"all supports one product class: {ok_products}"
+              + (f" (exponent-sum {prods[0]} mod {n})" if prods else ""))
+    return count
+
+
+def _solve_mod(A, b, p):
+    """Gaussian elimination mod p; A is square (j x j).  Returns None if singular."""
+    nn = len(A)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for c in range(nn):
+        piv = next((r for r in range(c, nn) if M[r][c] % p), None)
+        if piv is None:
+            return None
+        M[c], M[piv] = M[piv], M[c]
+        inv = pow(M[c][c], p - 2, p)
+        M[c] = [(x * inv) % p for x in M[c]]
+        for r in range(nn):
+            if r != c and M[r][c] % p:
+                f = M[r][c]
+                M[r] = [(M[r][i] - f * M[c][i]) % p for i in range(nn + 1)]
+    return [M[i][nn] for i in range(nn)]
+
+
+def theory():
+    """Certified lower bounds from the fixed-product family, at cells far past the
+    exhaustive census.  Compared against the class two-branch ceiling."""
+    print("=" * 78)
+    print("THE q = 1 FIXED-PRODUCT FAMILY — certified lower bounds on Lambda_max")
+    print("=" * 78)
+    rows = []
+    for (n, p, k) in [(16, 17, 12), (16, 97, 12), (16, 17, 10), (32, 97, 28),
+                      (32, 97, 26), (64, 193, 60), (64, 193, 58), (128, 257, 124)]:
+        m = n - k
+        j = m - 1
+        if comb(n, j) > 4_000_000:
+            print(f"  n={n} p={p} k={k}: C({n},{j}) = {comb(n,j):,} subsets — skipped, too many")
+            continue
+        cnt = q1_family(n, p, k)
+        q, D, B, A, F, whole, impure, pure = class_row(n, k, j)
+        E = ball(n, p, j) / p ** m
+        print(f"      class C(B-1,F)={impure}  C(B,F)={pure}  annealed E={E:.4g}  "
+              f"fixed-product/class = {cnt/impure if impure else float('nan'):.3g}")
+        rows.append((n, p, k, j, cnt, impure, pure, E))
+    return rows
 
 
 # ----------------------------------------------------------------- verification
@@ -374,11 +477,20 @@ def verify(seed=20260809):
 # ----------------------------------------------------------------- driver
 
 CELLS = {
+    # the briefed cells
     1: (16, 17, 12, [1, 2, 3, 4]),
     2: (16, 17, 8, [1, 2, 3, 4, 5]),
     3: (16, 17, 10, [1, 2, 3, 4, 5]),
     4: (16, 97, 12, [1, 2, 3]),
     5: (32, 97, 28, [1, 2, 3]),
+    # added by the experimentalist: the briefed cells put every D >= 4 BROKEN radius
+    # either inside the unique-decoding radius (where Lambda_max = 1 is forced and the
+    # row tests nothing) or below the annealed expectation (where the test has no power).
+    # These three are chosen so that j EXCEEDS the unique-decoding radius AND the class
+    # prediction exceeds the annealed count, which is what makes a row informative.
+    6: (16, 17, 9, [1, 2, 3, 4]),    # D=4 ALIGNED at j=4: the real positive control
+    7: (16, 17, 11, [1, 2, 3]),      # D=4 BROKEN at j=3, cheap
+    8: (16, 17, 7, [5]),             # D=8 BROKEN at j=5, past unique decoding
 }
 
 
@@ -414,14 +526,16 @@ def run_cell(n, p, k, js, inspect=True):
         rows.append(dict(n=n, p=p, k=k, j=j, q=q, D=D, B=B, A=A, F=F, whole=whole,
                          impure=impure, pure=pure, E=E, measured=meas,
                          verdict=verdict, syndrome=res["syndrome"], words=T))
-        if inspect and meas > 1 and T <= 3_000_000:
+        if inspect and meas > 1:
             es = errors_with_syndrome(n, p, k, j, res["syndrome"])
             assert len(es) == meas, f"argmax recount {len(es)} != {meas}"
             blocked = sum(1 for e in es
                           if block_structured(np.flatnonzero(e), n, D))
             wts = sorted(int((e != 0).sum()) for e in es)
-            print(f"     argmax syndrome {res['syndrome']}: {meas} error patterns, "
-                  f"weights {wts}, {blocked}/{meas} have mu_{D}-block-structured support "
+            wsum = {w: wts.count(w) for w in sorted(set(wts))}
+            print(f"     argmax syndrome {res['syndrome']}: {meas} error patterns "
+                  f"(recount by independent linear solve: {len(es)}), weight profile "
+                  f"{wsum}, {blocked}/{meas} have mu_{D}-block-structured support "
                   f"(= agreement set a union of D-blocks)")
             rows[-1]["blocked"] = blocked
             rows[-1]["weights"] = wts
@@ -432,6 +546,8 @@ def run_cell(n, p, k, js, inspect=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--theory", action="store_true")
+    ap.add_argument("--all", action="store_true")
     ap.add_argument("--cells", default="")
     ap.add_argument("--cell", default="")
     ap.add_argument("--no-inspect", action="store_true")
@@ -440,6 +556,34 @@ def main():
     if a.verify:
         if not verify():
             sys.exit(1)
+        return
+
+    if a.theory:
+        theory()
+        return
+
+    if a.all:
+        print("L2 ATTAINMENT CENSUS — raw output")
+        print("reproduce with: python3 experiments/l2_attainment_census.py --all")
+        print()
+        if not verify():
+            sys.exit(1)
+        print()
+        for cid in sorted(CELLS):
+            n, p, k, js = CELLS[cid]
+            print(f"### cell {cid}")
+            run_cell(n, p, k, js, inspect=True)
+        print()
+        theory()
+        print()
+        print("SKIPPED, with the cost that forced it (words = sum_{i<=j} C(n,i)(p-1)^i,")
+        print("the exact number of error patterns the census must enumerate):")
+        for (n, p, k, j) in [(16, 17, 8, 6), (16, 17, 8, 7), (16, 17, 8, 8),
+                             (16, 17, 10, 6), (16, 97, 12, 4), (32, 97, 28, 4)]:
+            q, D, B, A, F, whole, impure, pure = class_row(n, k, j)
+            print(f"  n={n} p={p} k={k} j={j}: q={q} D={D} "
+                  f"{'WHOLE' if whole else 'BROKEN'} C(B-1,F)={impure} "
+                  f"words={ball(n,p,j):,.0f}")
         return
 
     if a.cell:

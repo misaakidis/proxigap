@@ -1,0 +1,60 @@
+L2 ATTAINMENT CENSUS — raw output
+reproduce with: python3 experiments/l2_attainment_census.py --all
+
+==============================================================================
+VERIFICATION — brute force over all p^k codewords vs the syndrome census
+==============================================================================
+
+  cell n=8 p=17 k=2: 289 codewords enumerated, generator g=2
+    j=1: total 129 == C-ball 129 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 7297 == C-ball 7297 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=3: total 236673 == C-ball 236673 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+
+  cell n=8 p=17 k=3: 4913 codewords enumerated, generator g=2
+    j=1: total 129 == C-ball 129 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 7297 == C-ball 7297 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=3: total 236673 == C-ball 236673 : True | normalised max 2 == full max 2 : True | 20 random words brute-force agree : True
+    j=4: total 4824193 == C-ball 4824193 : True | normalised max 10 == full max 10 : True | 20 random words brute-force agree : True
+
+  cell n=8 p=17 k=4: 83521 codewords enumerated, generator g=2
+    j=1: total 129 == C-ball 129 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 7297 == C-ball 7297 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=3: total 236673 == C-ball 236673 : True | normalised max 7 == full max 7 : True | 20 random words brute-force agree : True
+
+  cell n=8 p=17 k=5: 1419857 codewords enumerated, generator g=2
+    j=1: total 129 == C-ball 129 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 7297 == C-ball 7297 : True | normalised max 4 == full max 4 : True | 20 random words brute-force agree : True
+
+  cell n=4 p=97 k=2: 9409 codewords enumerated, generator g=22
+    j=1: total 385 == C-ball 385 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 55681 == C-ball 55681 : True | normalised max 6 == full max 6 : True | 20 random words brute-force agree : True
+
+  cell n=4 p=5 k=2: 25 codewords enumerated, generator g=2
+    j=1: total 17 == C-ball 17 : True | normalised max 1 == full max 1 : True | 20 random words brute-force agree : True
+    j=2: total 113 == C-ball 113 : True | normalised max 6 == full max 6 : True | 20 random words brute-force agree : True
+
+  VERIFICATION PASSED
+
+### cell 1
+==============================================================================
+CELL  n=16  p=17  k=12   n-k=4  d_min=5  unique-decoding radius=2   syndrome space p^(n-k)=83,521
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   3    4   4  15  3.750 BROKEN         1        4    0.003077         1     325   ATTAINED          257     0.0
+ 2   2    4   4  14  3.500 BROKEN         1        4      0.3709         1     2.7   ATTAINED       30,977     0.0
+ 3   1    2   8  13  6.500 BROKEN         7       28       27.83        35    1.26   EXCEEDED    2,324,737     0.1
+     argmax syndrome [1, 0, 0, 1]: 35 error patterns (recount by independent linear solve: 35), weight profile {3: 35}, 0/35 have mu_2-block-structured support (= agreement set a union of D-blocks)
+ 4   0    1  16  12 12.000  WHOLE       455     1820        1456      1820    1.25   EXCEEDED  121,600,257     3.8
+     argmax syndrome [0, 0, 0, 1]: 1820 error patterns (recount by independent linear solve: 1820), weight profile {4: 1820}, 1820/1820 have mu_1-block-structured support (= agreement set a union of D-blocks)
+
+### cell 2
+==============================================================================
+CELL  n=16  p=17  k=8   n-k=8  d_min=9  unique-decoding radius=4   syndrome space p^(n-k)=6,975,757,441
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   7    8   2  15  1.875 BROKEN         1        2   3.684e-08         1 2.71e+07   ATTAINED          257     0.0
+ 2   6    8   2  14  1.750 BROKEN         1        2   4.441e-06         1 2.25e+05   ATTAINED       30,977     0.0
+ 3   5    8   2  13  1.625 BROKEN         1        2   0.0003333         1   3e+03   ATTAINED    2,324,737     0.2
+ 4   4    8   2  12  1.500 BROKEN         1        2     0.01743         1    57.4   ATTAINED  121,600,257     6.2
