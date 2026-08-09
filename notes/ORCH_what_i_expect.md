@@ -126,7 +126,17 @@ the measured norm at small scale, not a hope. Caveats that survive: the census c
 (`n ≤ 32`, `q ≤ 4`, `p ≤ 97`); the `q = 1` exceeding mechanism (the multiplicative family
 `Λ = C(n,j)/n`) has **no prize analogue**; and the almost-all quantifier below is unchanged.
 
-**QUANTIFIER CAVEAT (2026-08-09, later the same day — see `ORCH_the_road_to_publication.md` §3).**
+**CAVEAT CORRECTED (2026-08-09, latest — the λ normalization audit,
+`ORCH_exceptional_primes_analysis.md` §1).** The caveat below was computed with the SUBSET-level
+Poisson mean `λ = 2^{256}/p ≈ 1`. The doubling mechanism acts at CLASS level, where the mean is
+`λ_rel = 3^{128}/p ≈ 2^{−52.6}` — the subset count overweights each relation by its mean
+multiplicity `≈ 2^{53}`. Under the corrected mean the expected number of exceptional primes across
+the entire card is `≈ 2^{−41}` — heuristically zero — and **the for-all-fields reading of the
+prediction is restored (heuristically)**. The paragraph below is retained as the record of the
+superseded model; its `2^{221}` and "most primes fail below 254.5" figures should not be cited.
+
+**QUANTIFIER CAVEAT (2026-08-09, later the same day — see `ORCH_the_road_to_publication.md` §3;
+SUPERSEDED by the correction above).**
 Under the banked annealed model, this prediction as a for-all-fields statement is heuristically
 **false**: an expected `2^{221}` admissible primes near the card top are exceptional (enough
 sporadics to break the budget), and below `log₂ p ≈ 254.5` *most* primes are. The prediction I
