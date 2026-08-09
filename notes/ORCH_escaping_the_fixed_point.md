@@ -70,10 +70,19 @@ The other exit — successive minima — is not the clique bound and is not shut
 
 ## 4. The prize's knife edge is Minkowski criticality
 
-Set `ρ := q·log₂|F| / log₂ C(n,m)`. Then `ρ = 1` says `covol(L) = vol(B)` on the layer: the
-lattice's covolume exactly equals the box's volume, so **Minkowski's theorems are precisely at
-their threshold** — the second theorem gives only `∏_i λ_i ∈ [1, n!]`, which neither forces a
-short vector nor forbids one.
+> **CORRECTION (made when running the §6 experiment, and it is load-bearing).** As first written
+> this section said Minkowski's second theorem "gives only `∏λ_i ∈ [1, n!]`". That is **wrong**.
+> With `K = [−1,1]^n` and `det L = p^q` the second theorem gives `∏λ_i ∈ [p^q/n!, p^q]`, and since
+> `log₂(n!) ≫ n` the lower end is **vacuous** (at `n = 2²⁰` it is `2^{−1.8×10⁷}`). Minkowski's
+> *first* theorem is likewise never applicable here: it would need `vol(K) > 2^n det L`, i.e.
+> `p^q < 1`. **No Minkowski theorem is at a threshold at `ρ = 1`.** What is at a threshold is the
+> **Gaussian heuristic**: `vol(K)/det(L) = 2^n/p^q = 1`, i.e. the *expected* number of lattice
+> points in the box is exactly 1 — the zero vector and nothing else. The rest of this section is
+> corrected to that reading, which is the honest one and is the one the §6 experiment tests.
+
+Set `ρ := q·log₂|F| / n`. Then `ρ = 1` says `covol(L) = vol(B)`: the expected number of nonzero
+short vectors is `Θ(1)`. That is the density at which sporadics stop being forced by volume and
+start being an arithmetic question.
 
 > **At the prize, `q·log₂|F| = 4096 × 256 = 1,048,576 = n` exactly, and at the middle layer
 > `ρ = 1.000010`.**
