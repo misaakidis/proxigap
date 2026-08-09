@@ -1,0 +1,15 @@
+
+cell n=6 p=7 k=3 (rate 3/6):  343 codewords, EXHAUSTIVE over all 117649 received words
+  j=2 (delta=0.3333)  max list =    3   *** NON-COSET ***
+  j=3 (delta=0.5000)  max list =   20   *** NON-COSET ***
+  j=4 (delta=0.6667)  max list =   91   *** NON-COSET ***
+  j=5 (delta=0.8333)  max list =  209   *** NON-COSET ***
+
+cell n=6 p=7 k=2 (rate 2/6):  49 codewords, EXHAUSTIVE over all 117649 received words
+  j=3 (delta=0.5000)  max list =    4   *** NON-COSET ***
+  j=4 (delta=0.6667)  max list =   15   *** NON-COSET ***
+  j=5 (delta=0.8333)  max list =   37   *** NON-COSET ***
+
+cell n=4 p=5 k=2 (rate 2/4):  25 codewords, EXHAUSTIVE over all 625 received words
+  j=2 (delta=0.5000)  max list =    6   *** NON-COSET ***
+  j=3 (delta=0.7500)  max list =   17   *** NON-COSET ***
