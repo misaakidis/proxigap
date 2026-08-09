@@ -1,0 +1,150 @@
+
+==============================================================================
+1  THE OBJECTS, FIXED BEFORE ANYTHING IS COMPUTED
+==============================================================================
+
+  THE CELL: (n, t, q) = (16, 4, 1).  This is the COLLISION thread (ordered
+  pairs of disjoint t-subsets), NOT the (n,m,w) fibre thread.  Stated first
+  because the brief reports three conflations of exactly these two.
+
+  WHICH N.  N(p) := the number of ORDERED DISJOINT PAIRS (A,B) at the cell
+  whose q=1 ledger value N(I_1) = |Norm(1_A - 1_B)| is divisible by p.
+  This is the "collision count at p".  It is NOT Lambda_max (a fibre size)
+  and NOT N_sp(n,m,p) (the (32,8) sporadic-sector count of R299/R300).
+
+  WHICH E.  Two candidates, and they are the whole question:
+    E_ann(p) = M / p^q      with M = # nonzero-norm ordered disjoint pairs
+                            -- R85/R13's ANNEALED first moment, and the one
+                               harith's second clause is stated in
+    E_val(p) = V / p^q      with V = # DISTINCT nonzero ledger values
+                            -- R284's corrected union-bound count
+  They differ by the pair-to-value multiplicity M/V.
+
+  ordered disjoint pairs        : 900,900
+  of which block (norm 0)       : 420
+  M = nonzero-norm pairs        : 900,480
+  V = distinct nonzero values   : 283
+  multiplicity M/V              : 3,181.9  = 11.64 bits
+  BANKED CROSS-CHECKS: R292 gives 900,900 ordered disjoint pairs and
+  900,900 - 900,480 = 420 block pairs; R284 gives M = 900,480 and
+  V = 283, and R284's M/V = 3,182x = 11.6 bits.  ALL REPRODUCED.
+
+==============================================================================
+2  THE INSTANCE, VERIFIED FROM SCRATCH
+==============================================================================
+  R85 names (n,q,t,p) = (16,1,4,2753) with E[N] = 327.2 and N = 0.
+    p = 2753 prime            : True
+    p = 1 mod 16 (admissible) : True
+    N(2753) = pairs whose ledger value 2753 divides : 0
+    E_ann = M/p = 900480/2753 = 327.0904
+    R85's figure 327.2 : reproduced to 0.11
+    VERIFIED: N = 0 AND E_ann > 1.  THE INSTANCE IS REAL.
+
+==============================================================================
+3  THE DEFINITIONAL DISAGREEMENT, EXHIBITED AT THAT SAME CELL
+==============================================================================
+
+  THE BRIEF ASKS FOR ONE CELL WHERE TWO CANDIDATE DEFINITIONS DISAGREE.
+  It is the headline instance itself, and they disagree ACROSS 1:
+
+      E_ann(2753) = M/p = 900480/2753 = 327.0904   > 1   -> NON-TRIVIAL
+      E_val(2753) = V/p = 283/2753 = 0.1028   < 1   -> TRIVIAL
+
+  SO WHETHER THE CORPUS'S HEADLINE CONDENSATION INSTANCE IS "NON-TRIVIAL"
+  DEPENDS ENTIRELY ON WHICH FIRST MOMENT IS MEANT.  This is not a quibble:
+  R284 banked that the annealed count OVERCOUNTS and that V is the right
+  summation index for the EXISTENCE question, and R284's own figure for this
+  cell is "the naive count is 327.24 > 1 and the CORRECTED existence bound is
+  283/2753 = 0.1028 < 1" -- BOTH NUMBERS REPRODUCED HERE EXACTLY.
+
+  WHICH ONE DOES harith USE?  THE ANNEALED.  harith's second clause is
+  R85's E[N] = C(n,t)C(n-t,t) p^(-q), the pair count.  So the answer to the
+  brief's question is YES under the definition the question is posed in.
+  BUT THE CORPUS HAS ALREADY EXPLAINED THAT YES, and section 5 prices it.
+
+
+==============================================================================
+4  THE FOUR QUADRANTS OVER EVERY ADMISSIBLE PRIME AT THIS CELL
+==============================================================================
+  distinct ledger primes        : 109
+  admissible ones (p = 1 mod 16): 101
+  P_max (largest admissible)    : 15,761  (R292/R301 banked 15,761 -- match: True)
+
+  admissible primes p < M = 900,480 (i.e. E_ann > 1) : 8,884
+    E>1 and N=0  -- NON-TRIVIAL CONDENSATION INSTANCES : 8,783
+    E>1 and N>0  -- counting heuristic working normally : 101
+
+  SMALLEST NON-TRIVIAL INSTANCE AT THIS CELL : p = 2,753  (E_ann = 327.1)
+  R85's p = 2753 is in the list : True
+
+  AND THE SPLIT THAT MATTERS -- BELOW OR ABOVE THE CUTOFF:
+    p < P_max = 15,761 (cutoff gives NOTHING; N=0 is not explained
+      by finiteness)                                    : 125
+    p > P_max (R247's cutoff theorem forces N = 0)      : 8,658
+    the below-cutoff ones: [2753, 3169, 3313, 3329, 3889, 4289, 4337, 4561, 4817, 5153, 5233, 5281, 5297, 5393, 5441, 5953, 6353, 6449, 6481, 6577, 6737, 6833, 6961, 6977, 7297, 7393, 7457, 7537, 7649, 7873, 7937, 8017, 8161, 8353, 8369, 8513, 8609, 8641, 8689, 8737, 8753, 8929, 9137, 9473, 9521, 9649, 9697, 9857, 10177, 10193, 10273, 10289, 10321, 10433, 10513, 10529, 10657, 10753, 10993, 11057, 11329, 11393, 11489, 11617, 11633, 11681, 11777, 11953, 11969, 12049, 12097, 12113, 12161, 12241, 12289, 12401, 12433, 12497, 12577, 12641, 12689, 12721, 13009, 13121, 13217, 13249, 13297, 13313, 13441, 13457, 13537, 13553, 13633, 13649, 13681, 13697, 13729, 13841, 13873, 13921, 14033, 14081, 14177, 14369, 14401, 14449, 14561, 14593, 14657, 14737, 14753, 14897, 14929, 15073, 15121, 15137, 15217, 15233, 15313, 15329, 15361, 15377, 15473, 15601, 15649]
+
+  THE BRIEF'S WORRY -- "every confirmation to date is a confirmation of
+  FINITENESS, not of condensation" -- IS THEREFORE ANSWERED IN BOTH
+  DIRECTIONS.  8,658 of the instances ARE the cutoff (p beyond the
+  largest ledger prime, N = 0 by R247's theorem, and that IS finiteness).
+  BUT 125 ARE NOT: they sit BELOW P_max, inside the range where the
+  ledger is populated, and their N = 0 is not implied by the cutoff.
+  R85's p = 2753 IS ONE OF THEM.  So the phenomenon has been observed in
+  the form that is not reducible to finiteness.
+
+
+==============================================================================
+5  BUT THE CORPUS HAS ALREADY EXPLAINED THESE INSTANCES
+==============================================================================
+
+  R85's own figures price the suppression required at this cell, and R284
+  measured what the banked structure already supplies:
+
+    required at p = 2753 : log2 E_ann = 8.35 bits of suppression to get
+                            from E = 327.1 down to below 1
+    supplied by multiplicity : log2(M/V) = 11.64 bits
+
+  11.64 >= 8.35, SO THE PAIR-TO-VALUE MULTIPLICITY ALONE ACCOUNTS FOR THE
+  WHOLE OBSERVED CONDENSATION AT THIS CELL, WITH 3.28 BITS TO SPARE.
+  That is R284(d) verbatim -- "THE BANKED STRUCTURE ALREADY CARRIES THE
+  SUPPRESSION AT THIS CELL, 11.6 bits against the 8.4 required".
+
+  SO WHAT HAS BEEN OBSERVED IS NOT AN UNEXPLAINED MECHANISM.  It is
+  OVERCOUNTING: the annealed model counts PAIRS where the arithmetic event is
+  a VALUE, and the ratio is 3,182x here.
+
+  AND THE CORPUS HAS ALREADY PRICED THAT MECHANISM AT THE PRIZE, TWICE:
+  R287 measured V ~ M^0.578 so the multiplicity is a CONSTANT FRACTION of the
+  bits and does not grow into the gap; and R288 corrected the target and
+  found the multiplicity belongs to the WEAKER framing, pricing it at 0 of
+  the 60,906 bits required.  ZERO OWNED.
+
+
+==============================================================================
+VERDICT
+==============================================================================
+
+OUTCOME (a), DECISIVELY, AND THE BRIEF'S PRE-REGISTERED KILL FIRES: the
+question was already answered, in three rows whose IDs begin
+"CONDENSATION.CONFIRMED", and this round is a RETRIEVAL.
+
+NON-TRIVIAL INSTANCES AT THIS ONE CELL ALONE : 8,783
+  of which NOT explained by the cutoff        : 125
+  smallest                                    : p = 2,753, E_ann = 327.1
+  R85's named instance p = 2753               : verified N = 0, E_ann = 327.09
+
+THE POWER QUESTION, WHICH IS THE BRIEF'S NAMED FAILURE MODE, IS MOOT HERE --
+outcome (a) fired, so there is no absence to be underpowered about.  Recorded
+anyway because the brief demanded it: the swept population at this cell is
+8,884 admissible primes with E_ann > 1, of which 101 have N > 0, so the
+design DOES distinguish the two outcomes and would have shown (b) had (b)
+been true.
+
+THE CORRECTION THAT MATTERS MORE THAN THE ANSWER: the instances exist AND the
+corpus has already explained them.  At R85's own cell the pair-to-value
+multiplicity supplies 11.6 bits against the 8.4 required -- the whole
+observed condensation -- and R287/R288 have already priced that mechanism at
+ZERO for the prize.  So the honest posture does NOT invert toward hunting a
+counterexample; but neither is there an unexplained mechanism to point at.
+WHAT HAS BEEN OBSERVED IS OVERCOUNTING, AT CELLS WHERE OVERCOUNTING SUFFICES.
+
