@@ -112,6 +112,15 @@ the rungs. So:
 second branch. I am not editing it again until the experiment reports — one prediction revision
 per evidence event.)*
 
+> **RESOLVED 2026-08-09, by the census (`notes/L2_attainment_census.md`).** The experiment reported:
+> in all 28 exhaustive rows `Λ_max` was **never below** the class ceiling, and at every informative
+> broken radius it was **strictly above** — attained by non-class words (0/35, 0/6, 0/5, 0/3
+> block-structured argmaxes). My witness-class theorem was confirmed *exactly in its own scope*
+> (the `W(X^{n/u})` witnesses measure `1` at broken cells, the impure branch on the nose) **and
+> refuted as a proxy for `Λ_max`** (which is 5 and 11 at those same cells). **The first branch
+> below is dead at every scale the census reaches: the `522239` re-prediction is withdrawn**, and
+> the registered value reverts to `520192/2^20` — see the dated update in `ORCH_what_i_expect.md`.*
+
 ## 5. What would make the theorem unconditional and general
 
 1. **The External-Root Lemma** — inhomogeneous Crystal. The most theorem-shaped open item this

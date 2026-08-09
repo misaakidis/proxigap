@@ -114,6 +114,18 @@ arguments. I would now say only: **more likely than not, and I would not be surp
 I would not bet on a proof appearing, and I want the distinction on the record: **I believe the
 answer and I have no route to it.**
 
+**FORK RESOLVED (2026-08-09, latest — the evidence event).** The L2 census
+(`notes/L2_attainment_census.md`, exhaustive over all received words at 28 small cells, verified
+against 360 brute-force checks) found `Λ_max` **never below the class ceiling and strictly above it
+at every informative broken radius**, attained by non-class words. The conditional re-prediction
+`δ* = 522239/2^20` from `ORCH_the_L2_bound.md` §4 is therefore **withdrawn** — it lived in the
+branch where broken radii go unattained, and they are attained everywhere the census can see.
+**The registered value stands at `δ* = 520192/2^20`**, now on better grounds than ground (1) ever
+was: the upper half's needed ingredient (attainment of broken-radius ceilings by *some* word) is
+the measured norm at small scale, not a hope. Caveats that survive: the census cells are small
+(`n ≤ 32`, `q ≤ 4`, `p ≤ 97`); the `q = 1` exceeding mechanism (the multiplicative family
+`Λ = C(n,j)/n`) has **no prize analogue**; and the almost-all quantifier below is unchanged.
+
 **QUANTIFIER CAVEAT (2026-08-09, later the same day — see `ORCH_the_road_to_publication.md` §3).**
 Under the banked annealed model, this prediction as a for-all-fields statement is heuristically
 **false**: an expected `2^{221}` admissible primes near the card top are exceptional (enough
