@@ -79,6 +79,10 @@
     "capacity": [
       "Shannon capacity term nH(mu) - gamma*n*log2(p)",
       "list-decoding capacity radius - REFUTED usage, say delta_LDC instead"
+    ],
+    "sporadic": [
+      "a mod-p vanishing sum of roots of unity not accounted for by the characteristic-zero relations (this corpus's sense, throughout the sporadic sector)",
+      "a finite simple group outside the 18 infinite families, in the sense of the classification of finite simple groups - NO mathematical connection; mu_n is cyclic, hence not simple except at prime order (see SPORADIC.NAME.COLLISION)"
     ]
   },
   "claims": {
@@ -18154,6 +18158,452 @@
       "rank": 45,
       "spine": false,
       "edges": []
+    },
+    "RHO.PHASE.TRANSITION": {
+      "id": "RHO.PHASE.TRANSITION",
+      "statement": "A CLEAN PHASE TRANSITION AT rho = 1, MEASURED: BELOW IT THE CONGRUENCE LATTICE IS INDISTINGUISHABLE FROM RANDOM, ABOVE IT ARITHMETIC TAKES OVER MONOTONICALLY. Setup: L = {d in Z^n : sum_j d_j zeta^{kj} = 0 mod p, k = 1..q}, of index p^q in Z^n; B = [-1,1]^n; rho := q log2 p / n. Since L is integral and B is the l-infinity ball the successive minima are INTEGERS, and the whole profile is carried by R(r) := dim_Q span(L intersect [-r,r]^n) via lambda_i = min{r : R(r) &gt;= i}. MEASURED over 66 cells at n = 16, exhaustive at r = 1, as the mean ratio of the measured ternary count to the Gaussian prediction N_0 approx 3^n/p^q: rho &lt; 1.00, 29 cells, mean excess 1.04; rho in 1.00-1.15, 7 cells, 1.42; rho in 1.15-1.40, 17 cells, 3.69; rho &gt; 1.40, 13 cells, 149.5. BELOW rho = 1 THE GAUSSIAN HEURISTIC IS EXACT TO 4%; ABOVE IT, ARITHMETIC DOMINATES. THE PRIZE SITS EXACTLY ON THAT BOUNDARY: q log2|F| = 4096 x 256 = 1,048,576 = n identically, and at the middle layer rho = 1.000010, the residual being the Stirling correction (1/2)log2(pi n/2) -- explicitly NOT identified with the paper's Theta(1/log|F|) = 1/256 gap. So the knife edge the program identified by counting is the CRITICAL-DETERMINANT CONDITION covol(L) = vol(B) at the largest layer: the one density at which the geometry of numbers stops deciding and sporadics become an arithmetic question rather than a volume one. THE FLOOR ABOVE CRITICALITY IS CHARACTERISTIC ZERO, AND IT IS DERIVED: at q = 3 the count is EXACTLY 80 for every p from 113 to 641 while the Gaussian prediction falls from 29.8 to 0.1 -- the excess is not the count rising, it is the Gaussian falling away from a constant floor. That floor is 3^4 - 1 = 80: a mu_4-coset {j, j+4, j+8, j+12} with equal coefficients has sum_i zeta^{k(j+4i)} = zeta^{kj} sum_i (zeta^{4k})^i = 0 for 4 not dividing k, hence for k = 1,2,3; there are 4 cosets each carrying a coefficient in {-1,0,+1}, giving 3^4 = 81 solutions and 80 nonzero, INDEPENDENT OF p. Their span is the isotypic part for k in {0,4,8,12}, of dimension 1+1+2 = 4, which is exactly the measured R(1) = 4 in that regime -- count and dimension both match with nothing fitted. A RECLASSIFICATION OF THE PROGRAM'S OWN DATA follows: sorting measured cells by rho gives (32,6,q=2,p=97) 0.67 subcritical-excess, (32,6,q=2,p=257) 0.81, (32,8,q=3,p=97) 0.85, (64,32,q=8,p=97) 0.87, (32,8,q=3,p=193) 0.98 CRITICAL, (32,6,q=2,p=929) 1.00 CRITICAL, (16,4,q=2,p=97) 1.22 supercritical-empty, (64,8,q=8,p=7937) 3.23. MOST OF THE CENSUS SITS AT rho &lt; 1, which is the structural reason every norm-ledger result in this program explains EXCESS rather than ABSENCE -- subcritical lattices have many short vectors by volume alone and no arithmetic is needed to produce them. And the two cells nearest criticality at n = 32 are p = 929 at (32,6,w=2) and p = 193 at (32,8,w=3), which are exactly the two primes measured COLD with E[N] &gt; 1: the phase parameter and the anomaly land on the same cells. rho does NOT separate hot from cold by itself (257 at rho = 0.81 is cold), consistent with the banked two-axis picture -- rho is the size axis, the ideal norm is the shape axis. A HYPOTHESIS OF THE ORCHESTRATOR'S, KILLED IN THE SAME SWEEP: that p = 257 breaks flatness first because 2 has order 16 mod 257, so zeta could be taken to be 2 and the band condition becomes a base-2 digit condition. 257 is the only prime in range with ord_p(2) = 16, yet R(1) = 12 occurs at 337, 449, 577, 641, 673, 769, 881, 929, 977, 1009, none special in that way. R(1) is governed mainly by rho, with residual arithmetic fluctuation only in the transition zone rho in [1.0, 1.3] (353, 401, 433, 593 stay flat there while 257, 337, 449, 577 do not); what drives that residual is UNIDENTIFIED. MEASURED, NOT EXPLAINED, AND AT ONE n.",
+      "status": "MEASURED",
+      "object": "harith",
+      "form": "rho = q log2 p / n as the size axis; criticality is covol(L) = vol(B)",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_minima_profile_result.md",
+      "home_anchor": "the Gaussian heuristic is exact",
+      "code": [
+        "experiments/orch_successive_minima.py",
+        "experiments/orch_criticality_parameter.py"
+      ],
+      "track": "census",
+      "cluster": "the sporadic sector",
+      "scale": "66 cells at n = 16, exhaustive at r = 1; NOTHING CHECKED AT n = 32 OR ABOVE, where the corpus's standing warning applies (two results that looked structural at n = 32 died at n = 64)",
+      "null": "the Gaussian heuristic N_0 = 3^n / p^q (expected number of ternary zero-syndrome vectors); the transition is measured as the ratio of the exhaustive count to this prediction",
+      "payoff": "BIT-GAIN 0.0000 -- one n, one experiment; no bound on Lambda_max, nothing on delta*. What it buys: the prize's siting is explained (it is the critical-determinant point, not an arbitrary grid point), the census is re-sorted by phase, and the excess-versus-absence asymmetry of every previous norm-ledger result gets a structural reason.",
+      "rank": 46,
+      "spine": false,
+      "edges": [
+        {
+          "to": "BITBUDGET.138.3",
+          "kind": "measures",
+          "under": "rho = q log2|F| / n = 1 at the prize IS the budget's knife edge -- as many configurations as checksum values"
+        }
+      ]
+    },
+    "NEG.DIFFERENCE.COLLAPSE": {
+      "id": "NEG.DIFFERENCE.COLLAPSE",
+      "statement": "THE DIFFERENCE COLLAPSE AND ITS GEOMETRY-OF-NUMBERS REFINEMENT ARE BOTH CLOSED, QUANTITATIVELY, BY 613,250 BITS. THE ESCAPE IS REAL: for any fibre sigma^{-1}(z) and any c_0 in it, every other member gives d = c - c_0 with sigma(d) = 0 and d in {-1,0,1}^n, distinct members giving distinct d, so Lambda(z) &lt;= N_0 := #{d in {-1,0,1}^n : sigma(d) = 0} FOR EVERY z -- THE MAX IS GONE, bounded by one total count of an object that is pointed and symmetric; and since sigma is Z-linear, L = {d in Z^n : sigma(d) = 0 mod p} is a LATTICE of index p^q and N_0 = #(L intersect B) with B = [-1,1]^n. The box has become a convex body and the syndrome a lattice, and geometry-of-numbers bounds are uniform over translates -- #((x+L) intersect B) &lt;= prod_i (1 + 2/lambda_i(L,B)) -- so they bound every fibre at once, with no max and no l^2. AND THE PRICE IS (3/2)^n. At rho = 1 the Gaussian count is N_0 approx 3^n/p^q = 3^n/2^n = (3/2)^n: the ternary box has 3^n points while the lattice index is only 2^n. At the prize that is N_0 approx 2^{613,378} against the 2^{128} the prize allows -- A DEFICIT OF 613,250 BITS. The successive-minima refinement cannot rescue it, because the measurement shows lambda_i = 1 FOR ALL i throughout the regime of interest, so prod_i (1 + 2/lambda_i) = 3^n, the trivial bound. MEASURED LOSSES, retro-explained: N_0/Lambda_max is 39x at (16,4), 123x at (16,5), 108x at (16,6), 98x at (16,7), 8,038x at (32,4) and 55,032x at (32,5), p = 97, q = 2 -- and (3/2)^16 = 656, (3/2)^32 = 4.3e5, so THE GROWTH RATE WAS (3/2)^n ALL ALONG. DIAGNOSIS, EXACT: Lambda_max is the largest set of configurations whose PAIRWISE differences all lie in D_0 = L intersect B, i.e. a CLIQUE NUMBER in Cay(box, D_0), and Lambda_max &lt;= N_0 is the trivial clique-&lt;=-degree bound. Cliques are legitimately max-free and sum-free, but the classical bounds for them (Delsarte LP, Lovasz theta, Hoffman ratio) are exactly the Johnson-scheme machinery R135 and R138 already closed -- THAT EXIT IS SHUT. The other exit, successive minima, was the one left open and is now shut too by the lambda_i = 1 measurement. TWO CORRECTIONS TO THE ORCHESTRATOR'S OWN NOTES, RECORDED HERE BECAUSE BOTH ARE LOAD-BEARING. (a) THE MINKOWSKI CLAIM WAS WRONG. notes/ORCH_escaping_the_fixed_point.md as first written said the second theorem \"gives only prod lambda_i in [1, n!]\". With K = [-1,1]^n and det L = p^q it gives prod lambda_i in [p^q/n!, p^q], and log2(n!) &gt;&gt; n makes the lower end VACUOUS (2^{-1.8e7} at the prize). Minkowski's FIRST theorem is never applicable either -- it would need vol(K) &gt; 2^n det L, i.e. p^q &lt; 1. NO MINKOWSKI THEOREM IS AT A THRESHOLD AT rho = 1. What IS at a threshold is the GAUSSIAN HEURISTIC, vol(K)/det(L) = 2^n/p^q = 1. The note is corrected in place, by its author, at the moment of running the experiment. (b) THE REGISTERED PREDICTION WAS BOTH WRONG AND ILL-POSED. The orchestrator predicted that the successive-minima profile \"flattens\" approaching rho = 1; it is FLAT BELOW criticality and BREAKS ABOVE it -- the opposite ordering. Worse, the prediction was confused: since the lambda_i are integers and lambda_i = 1 for all i means prod(1 + 2/lambda_i) = 3^n, A FLAT PROFILE AT 1 IS THE WORST CASE FOR THE COUNTING BOUND, NOT THE BEST. \"Flat\" had been conflated with \"favourable\".",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "Lambda_max &lt;= N_0 = #(L intersect [-1,1]^n), the clique-&lt;=-degree bound on Cay(box, D_0)",
+      "form_kind": "INEQUALITY",
+      "home": "notes/ORCH_minima_profile_result.md",
+      "home_anchor": "613,250 bits",
+      "code": [
+        "experiments/orch_successive_minima.py",
+        "experiments/orch_difference_collapse.py"
+      ],
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "difference collapse (0/1 to ternary); geometry of numbers / successive minima of a congruence lattice against the cube; Minkowski's first and second theorems at critical density; clique-versus-degree in a Cayley graph",
+      "terminal": true,
+      "scale": "66 cells at n = 16 for the minima profile, exhaustive at r = 1; N_0-versus-Lambda_max measured at six cells, n = 16 and 32, p = 97, q = 2; the 613,250-bit deficit is arithmetic at the prize parameters",
+      "null": "the Gaussian heuristic N_0 = 3^n/p^q; and the trivial volume bound 3^n, which prod(1 + 2/lambda_i) degenerates to when all lambda_i = 1",
+      "why_closed": "The escape from the max is genuine and costs (3/2)^n: the ternary box is (3/2)^n bigger than the lattice index, giving 613,378 bits against the 128 the prize allows. The refinement that could have saved it -- the successive-minima profile -- is measured flat at lambda_i = 1 throughout the regime of interest, which makes prod(1 + 2/lambda_i) exactly the trivial 3^n. The remaining classical clique bounds are the Johnson-scheme machinery already closed at R135/R138. Both the collapse and its refinement are closed; the loss is the price of eliminating the max, not a failure to use the conditions.",
+      "payoff": "BIT-GAIN 0.0000. Buys a quantitative kill with the mechanism named, retro-explains the measured 39x-to-55,032x losses as (3/2)^n, and corrects two of the orchestrator's own statements (the Minkowski reading and the registered prediction).",
+      "rank": 82,
+      "spine": false,
+      "volatility": 1,
+      "edges": [
+        {
+          "to": "RHO.PHASE.TRANSITION",
+          "kind": "needs",
+          "under": "the lambda_i = 1 measurement and the Gaussian-heuristic null come from the same 66-cell sweep"
+        }
+      ]
+    },
+    "BOX.NOT.A.GROUP": {
+      "id": "BOX.NOT.A.GROUP",
+      "statement": "THE BOX CANNOT BE MADE A GROUP -- A PROHIBITION, NOT A FAILURE OF IMAGINATION -- BUT IT CAN BE MADE A CONVEX BODY. Suppose the configuration set carried a group law making the syndrome map sigma a homomorphism. Then the fibres of sigma would be cosets of ker sigma, hence ALL OF EQUAL SIZE, hence Lambda identically Lambda_max on the image: exactly flatness, exactly the annealed answer. FLATNESS IS MEASURED FALSE -- at (n, m, p, q) = (32, 6, 97, 2) the fibre sizes are not constant, Lambda_max = 160 against a mean of 96.3 -- so NO COMPATIBLE GROUP STRUCTURE EXISTS ON THE BOX. This converts \"we cannot find a group structure\" from a failure of imagination into a theorem, and it identifies two objects that had been treated as separate: THE NON-FLATNESS THAT IS harith IS PRECISELY THE OBSTRUCTION TO THE ESCAPE ONE WOULD WANT. What survives is the weaker species change: differences turn the box into a pointed, symmetric, CONVEX BODY and the syndrome into a lattice (NEG.DIFFERENCE.COLLAPSE), a structure the fold does not act on -- an escape from the species, bought at a cost that grows with n. GRADE, STATED HONESTLY: the deduction is a theorem, its hypothesis is a measurement at one cell, so the row carries the EMP flag rather than a clean THM. It is the corpus's own most common failure mode and is flagged rather than hidden.",
+      "status": "THM",
+      "emp_flag": true,
+      "object": "harith",
+      "form": "no group law on the configuration set makes sigma a homomorphism",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_escaping_the_fixed_point.md",
+      "home_anchor": "no compatible group structure exists on the box",
+      "code": [
+        "experiments/orch_difference_collapse.py"
+      ],
+      "track": "structure",
+      "cluster": "harith",
+      "scale": "the deduction is general; its measured hypothesis (non-flatness) is ONE CELL -- (32, 6, p=97, q=2), Lambda_max = 160 against mean 96.3",
+      "null": "flatness, i.e. Lambda(z) constant on the image of sigma, which is what a compatible group law would force and what the annealed count assumes",
+      "payoff": "BIT-GAIN 0.0000. Buys a prohibition rather than an absence: the obvious escape is excluded in advance, and the exclusion is the same object as the difficulty.",
+      "rank": 47,
+      "spine": false,
+      "edges": [
+        {
+          "to": "NEG.DIFFERENCE.COLLAPSE",
+          "kind": "needs",
+          "under": "the surviving species change: the box becomes a convex body, at a cost of (3/2)^n"
+        }
+      ]
+    },
+    "LAMBDA.IS.GENERATOR.COUNT": {
+      "id": "LAMBDA.IS.GENERATOR.COUNT",
+      "statement": "PROPOSITION A: Lambda_max IS A GENERATOR COUNT -- THE FIRST FORMULATION THAT REACHES THE MAX WITHOUT A SUM. Eliminate the box as a combinatorial object and re-introduce it as an algebra: R_{n,m} := F_p[x_1,...,x_n] / (x_j^2 - x_j, sum_j x_j - m) is a finite F_p-algebra, and since x^2 - x splits over F_p it is SPLIT ETALE, R_{n,m} isomorphic to F_p^{C(n,m)}, one factor per configuration -- the box is now a scheme and the 0/1 constraint has become the statement that the scheme is etale over F_p. Nothing is approximated. The band is the morphism phi : P := F_p[y_1,...,y_q] -&gt; R_{n,m}, y_k -&gt; sigma_k = sum_j x_j zeta^{kj}; write S_{n,m} := im phi. Then Lambda(z) = dim_{F_p}(R tensor_P kappa(z)) and Lambda_max = max_z Lambda(z). A subalgebra of F_p^N is reduced, finite, and has every residue field equal to F_p, hence is itself isomorphic to F_p^s, and the corresponding partition of the N factors is exactly the partition into fibres of sigma: S_{n,m} = F_p^s with s = |im sigma|, and as an S-module R_{n,m} = direct sum over z in im sigma of F_p^{Lambda(z)}. PROPOSITION A: Lambda_max = mu_S(R_{n,m}), THE MINIMAL NUMBER OF GENERATORS OF R_{n,m} AS A MODULE OVER ITS OWN BAND SUBALGEBRA -- immediate from the splitting, and also the dim = 0 case of Forster-Swan (mu = max over primes of mu_p). AS AN IDENTITY THIS IS A TAUTOLOGY; ITS CONTENT IS WHAT IT CHANGES ABOUT THE BURDEN OF PROOF. THE_RESIDUE.md section 5 records the standing defect of every bound the program has produced -- \"any such bound reaches a max only via max &lt;= (sum_z c_z^2)^{1/2}\" -- i.e. every route so far controls Lambda_max by controlling a SUM and paying the l^2-versus-l-infinity loss. A GENERATING SET IS NOT A SUM: to prove Lambda_max &lt;= r in this formulation one exhibits r elements g_1,...,g_r in R with R = sum_i S g_i, a single global object bounding every fibre simultaneously -- concretely, every function on weight-m configurations must be written sum_i P_i(sigma_1,...,sigma_q) g_i. So far as the residue's exclusion list goes, THIS IS THE FIRST CANDIDATE ROUTE NOT STRUCTURALLY DISQUALIFIED BY THE l^2 DEFECT, and it is the one shape that fits the 138.3-bit budget (an equality costs 0 bits, and a generating set of size poly(n) would be exactly a poly(n) bound). THE PRICE, STATED PLAINLY BY ITS AUTHOR AND NOT DISCOUNTED: the certificate is a generating set for R (dimension C(n,m)) over S (dimension &lt;= p^q), and at the prize q = 4096 with |F| &lt; 2^256, so the ambient linear algebra is of size p^q -- the route is finite and non-constructive-in-practice; producing generators is an effective-Nullstellensatz-flavoured problem whose known degree bounds (Kollar/Brownawell shape) are exponential in the number of variables, n = 2^20 here, fatal in the same way the program's other constructive routes are fatal; and Proposition A being an equality means it cannot be LOSSY, but equally it cannot be CHEAP -- it relocates the difficulty from an analytic estimate to a constructive one, which is a relocation, not an escape, the same honest verdict recorded for R300/R305. WHAT SURVIVES REGARDLESS: the l^2 defect is not intrinsic to the problem, only to the routes tried, so THE_RESIDUE section 5's exclusion should be read as a statement about ANALYTIC routes and not about the object. ALSO IN THE SAME ROUND, at a lower grade: PROPOSITION B, the fold devissage bound Lambda_max(n,q) &lt;= Lambda'_max(n/2, floor(q/2)) x Phi_max with Phi_max the largest fibre of the ODD syndromes on a single fold fibre -- verified at exactly ONE cell, (n,m,p,q) = (32,6,97,2), where Lambda_max = 160, Lambda'_max = 432, Phi_max = 4, so 160 &lt;= 1728 with slack 10.8x, the odd syndrome cutting the fold fibre from 64 to 4, a factor of exactly 16.",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "Lambda_max = mu_S(R_{n,m}), minimal generators of the split etale box algebra over its band subalgebra",
+      "form_kind": "LENS",
+      "home": "notes/ORCH_bourbaki_reformulation.md",
+      "home_anchor": "Proposition A.",
+      "code": [
+        "experiments/orch_devissage_check.py"
+      ],
+      "track": "structure",
+      "cluster": "the frontier",
+      "scale": "Proposition A is an identity at every (n,m,q); Proposition B is checked at exactly ONE cell, (32,6,97,2)",
+      "payoff": "BIT-GAIN 0.0000 -- no bound on Lambda_max is proved and nothing about delta* follows. Buys the only formulation on record in which Lambda_max is primary rather than reached through an l^2 sum, and therefore the only unclosed shape that fits the 138.3-bit budget. Its difficulty is constructive rather than analytic, and it is UNPRICED.",
+      "rank": 48,
+      "spine": false,
+      "edges": [
+        {
+          "to": "BITBUDGET.138.3",
+          "kind": "needs",
+          "under": "the only unclosed shape that fits: an equality costs 0 bits, so a poly(n) generating set would be a poly(n) bound"
+        }
+      ]
+    },
+    "NEG.FOLD.DEVISSAGE": {
+      "id": "NEG.FOLD.DEVISSAGE",
+      "statement": "THEOREM C: THE BOX IS A FIXED POINT OF THE FOLD DEVISSAGE, SO NO FINITE ITERATION ELIMINATES IT -- AND THAT EXCLUDES AN ENTIRE FAMILY OF ATTACKS IN ADVANCE, WITH A PROOF RATHER THAN A MEASUREMENT. Fix a fold value u. Where u_j = 1 exactly one of the antipodal pair {j, j+n/2} is occupied -- a free binary choice; where u_j is 0 or 2 the pair is determined. So the fold fibre is a CUBE of dimension t = #{j : u_j = 1}, and writing s_j = +-1 for the choice, for k ODD sigma_k(c) = const(u) + sum_{j : u_j = 1} s_j zeta^{kj}, since zeta^{k(j+n/2)} = -zeta^{kj} for odd k. THEOREM C: Phi_max is the maximal fibre of an F_p-LINEAR map restricted to the cube {+-1}^t -- an instance of THE SAME SPECIES OF STRUCTURE the devissage started from, linear forms against a box. COROLLARY (no-devissage): the fold filtration does not simplify the problem; each step exchanges one (linear map, box) instance for a smaller one TIMES ANOTHER INSTANCE OF THE SAME SPECIES, so the box is a fixed point of the devissage, no finite iteration eliminates it, and the associated graded is not a simpler category than the original. THIS IS AN ABSENCE WITH A REASON, stated in Bourbaki's own idiom rather than anecdotally, and it explains structurally what the program has met repeatedly and recorded empirically: that self-similarity and descent attacks keep reproducing the original difficulty, and that the banked description \"a sporadic is a short lattice point inside a box\" is not one observation among many but THE INVARIANT OF THE WHOLE TOWER. IT ALSO PREDICTS THE SHAPE OF EVERY FAILURE: any technique that would work must act on the pair (linear map, {+-1}-cube) DIRECTLY; techniques whose only leverage is the tower are excluded A PRIORI, not after a measurement. Priced against the bit budget, the same fact reads: the box being a fixed point means each level re-incurs a per-coordinate cost, hence exponential, hence outside the 138.3 bits.",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "Phi_max = maximal fibre of an F_p-linear map on {+-1}^t -- the devissage's own input species",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_bourbaki_reformulation.md",
+      "home_anchor": "The box is a **fixed point** of the dévissage",
+      "code": [
+        "experiments/orch_devissage_check.py"
+      ],
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "Bourbaki devissage / fold filtration / descent through the Kummer tower; associated-graded reduction of the box",
+      "terminal": true,
+      "scale": "a theorem, no measurement; the accompanying Proposition B numeric check is at one cell (32,6,97,2)",
+      "why_closed": "The fold devissage has the box as a FIXED POINT: each step trades one (linear map, {+-1}-box) instance for a smaller one times another of the same species, so no finite iteration removes the box and the associated graded is no simpler than the original. Every attack whose leverage is the fold tower is therefore excluded in advance.",
+      "payoff": "BIT-GAIN 0.0000. Buys an a-priori exclusion of an entire family of attacks, and the reason the program's self-similarity/descent attempts kept reproducing their own input.",
+      "rank": 83,
+      "spine": false,
+      "edges": []
+    },
+    "IDEALNORM.EXACT": {
+      "id": "IDEALNORM.EXACT",
+      "statement": "THE IDEAL NORM IS THE EXACT INVARIANT AND THE NORM-GCD THE REPO COMPUTES IS ONLY A MULTIPLE OF IT: FALSE-POSITIVE RATE 3/7 AT w = 2 AND 24/25 AT w = 3, REGISTERED IN ADVANCE AND CONFIRMED. THE STATEMENT. Write p_k = sum_{j in S} zeta^{kj} and I(S) = (p_1,...,p_w) in Z[zeta_32]. If I(S) = 0 then S solves the band in CHARACTERISTIC ZERO, hence at every prime, contributing Lambda_0 everywhere and not sporadic. For I(S) nonzero: S solves mod p &lt;=&gt; some place above p kills EVERY generator &lt;=&gt; I(S) contained in P for some P | p &lt;=&gt; p | N(I(S)). So G(0) at p equals Lambda_0 + #{S : I(S) nonzero and p | N(I(S))}, and p is SPORADICALLY HOT exactly when p divides some nonzero ideal norm. N(I) = [Z[zeta_32] : I] is computed as the index of the lattice spanned by {zeta^i p_k} by Hermite normal form over Z (sanity: N((1)) = 1, N((zeta)) = 1, N((1+zeta)) = 2). Both N(I) and each N(p_k) are invariant under the affine group j -&gt; kj + t of order 512, so the ledger is one value per orbit and the orbit closure is the exhaustiveness proof. w = 2 AT (n,m) = (32,6): 1,943 orbits covering all C(32,6) = 906,192 subsets, Lambda_0 = 0 here so hot and sporadically hot coincide. The gcd of norms takes 33 distinct values and admits {97, 193, 257, 353, 449, 641, 929}; the IDEAL NORM takes 27 distinct values and admits {97, 193, 353, 449}; the MEASURED hot set is {97, 193, 353, 449}. THE IDEAL-NORM LEDGER IS EXACT -- zero false positives, zero false negatives, verified by exhaustive sweep at all seven primes -- and the three primes the same-place obstruction had to explain by hand (257, 641, 929) are simply not in it. The two invariants differ on only 43 of 1,943 orbits (2.2%): rare, and decisive, because those 43 are exactly the orbits carrying the three phantom primes. w = 3 AT (n,m) = (32,8), the prediction registered BEFORE the run at commit 45bf3f7: population C(32,8) = 10,518,300, 21,283 affine orbits; exact sporadically-hot set from the ideal norm is {97}; the set predicted by gcd(N(p_1),N(p_2),N(p_3)) is 25 PRIMES, from 97 up to 7937; 27 distinct ledger values for the ideal norm against 104 for the gcd -- the gcd ledger is nearly four times as coarse a partition and still gets the prime set wrong; the two invariants differ on 726 of 21,283 orbits (3.4%). FALSE-POSITIVE RATE 3/7 = 0.429 AT w = 2 AND 24/25 = 0.960 AT w = 3, REGISTERED IN ADVANCE, CONFIRMED. TWO QUALIFIERS, IN THE SAME BREATH, BOTH FROM THE NOTE. (i) Lambda_0 is NOT zero at m = 8 -- the cell has Lambda_0 = 28 characteristic-zero solutions, verified to be exactly the C(8,2) = 28 unions of two mu_4-cosets {j, j+8, j+16, j+24}, each killing p_1, p_2, p_3 identically. The orchestrator's first verification pass was labelled \"predicted-cold primes must give G(0) = 0\" and the sweeps returned 28 at every one of them, which READS AS A FLAT REFUTATION; the correct target is Lambda_0, and against it the sweeps agree (p = 97 gives G(0) = 44 = Lambda_0 + 16, hot; every predicted-cold prime gives exactly 28, cold, zero sporadic excess). Recorded because the mislabelled version would have gone into the record as a kill. (ii) MOST OF THE 24 ARE CHEAP: only p = 193 has E[N] = 10,518,300/193^3 = 1.46 &gt; 1; the other 23 sit below the finiteness cutoff and would be cold regardless. So the failure is 24/25 AS AN INVARIANT and 1/25 AS UNEXPLAINED COLDNESS -- both numbers are the result, neither alone is. WHY THE GAP HAS THIS SHAPE, AND IT SAYS THE GAP WIDENS WITH q: N(I) and gcd_k N(p_k) coincide exactly when the generators' vanishing loci are NESTED rather than merely non-empty. p_1's locus is a single place, while p_2 = sum zeta^{2j} lies in Z[zeta_16] so its locus is a union of fibres of the degree-2 restriction Gal(Q(zeta_32)/Q) -&gt;&gt; Gal(Q(zeta_16)/Q) -- always a pair {k, k+16}. The generators live at DIFFERENT LEVELS OF THE TOWER, so their loci are unions of blocks of different sizes, and asking them to intersect is strictly stronger than asking each to be non-empty; as w grows, w such loci must share one place out of phi(n) and the gcd never sees the sharing. Recorded as an OBSERVATION AND NOT A LEVER: the k-th condition p_k lies at tower level v_2(k) for n a 2-power, and #{k &lt;= q : v_2(k) = l} is 2048, 1024, ..., 2, 1, 1 at q = 4096 -- 13 levels, l &lt;= log2 q, the same 13 dyadic rows the Lean audit was re-based onto. The ideal-norm invariant and the banked dyadic bookkeeping index the same decomposition; NO BOUND FOLLOWS FROM IT HERE. THE ONE THING THAT POINTS THE RIGHT WAY, stated precisely so it is not over-read: every previous norm-ledger result explained EXCESS -- where fibres are large -- which is the wrong direction for harith; the ideal norm is different in kind, because hot &lt;=&gt; p | N(I) is an EQUIVALENCE, so a prime absent from the ledger is CERTIFIED COLD, which is an absence statement and the shape harith wants. AND IT STILL BUYS NOTHING AT THE PRIZE, for the reason it never does: certifying coldness this way is the cutoff argument again, working only while the ledger is small enough that some admissible prime misses it; at the prize the entries are astronomically large and every admissible prime divides something, so the criterion is satisfied everywhere and says nothing. Sharpening a necessary condition into an exact one does not change that scaling, and non-emptiness is not size in any case, so even a perfect hotness oracle would not bound Lambda_max.",
+      "status": "MEASURED",
+      "object": "harith",
+      "form": "hot at p &lt;=&gt; p | N(I(S)) with I(S) = (p_1,...,p_w) the content ideal -- an equivalence, against the gcd's mere necessary condition",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_ideal_norm_ledger.md",
+      "home_anchor": "The ideal-norm ledger is exact",
+      "code": [
+        "experiments/orch_ideal_norm_common.py",
+        "experiments/orch_ideal_norm_ledger.py"
+      ],
+      "track": "harith",
+      "cluster": "the norm ledger",
+      "scale": "two cells, both at n = 32 and q = 1: (m,w) = (6,2) over 1,943 affine orbits covering all 906,192 subsets, and (m,w) = (8,3) over 21,283 orbits covering all 10,518,300; exhaustive over affine orbits, no sampling, two independent enumerations agreeing. NOT CHECKED AT n = 64 OR n = 128 -- the corpus's standing warning applies, two results that looked structural at n = 32 died at n = 64",
+      "null": "the norm-gcd invariant gcd_k N(p_k), i.e. each syndrome coordinate vanishing SOMEWHERE, against the truth that they must vanish at a COMMON place; measured against the exhaustive hot set at every admissible prime",
+      "payoff": "BIT-GAIN 0.0000. Two cells, n = 32. NOTHING HERE BEARS ON THE PRIZE -- it does not bound Lambda_max and it does not touch delta*. It corrects a banked identification (see SINGLEROW.MULTIPLICITY.THEOREM clause 5), and it is the first norm-ledger result whose direction is ABSENCE rather than excess -- the shape harith wants, and still vacuous at the prize.",
+      "rank": 50,
+      "spine": false,
+      "edges": [
+        {
+          "to": "SINGLEROW.MULTIPLICITY.THEOREM",
+          "kind": "bounds",
+          "under": "CORRECTS CLAUSE (2): N(I) DIVIDES gcd_r N(x_r) and is not equal to it -- strict on 2.2% of orbits at w=2 and 3.4% at w=3, which are exactly the phantom primes"
+        },
+        {
+          "to": "SAMEPLACE.OBSTRUCTION",
+          "kind": "implies",
+          "under": "subsumes it by absence: 257, 641, 929 are simply not in the ideal-norm ledger, so what the same-place obstruction had to explain by hand needs no explanation"
+        }
+      ]
+    },
+    "SAMEPLACE.OBSTRUCTION": {
+      "id": "SAMEPLACE.OBSTRUCTION",
+      "statement": "THE SAME-PLACE OBSTRUCTION: AT p = 257, BOTH BAND CONDITIONS ARE INDIVIDUALLY SATISFIABLE AND NEVER SIMULTANEOUSLY SATISFIABLE, AND THAT IS WHAT KILLS THE FIBRE -- NOT SIZE, NOT FINITENESS, NOT THE ANNEALED COUNT. THE CELL. At n = 32, m = 6, w = 2, with p_1 = sum x and p_2 = sum x^2 = e_1^2 - 2 e_2 and p odd, the two band conditions are exactly e_1 = e_2 = 0, so the object is monic degree-6 divisors of X^32 - 1 over F_p with the top two coefficients zero -- the corpus's (R2) \"divisors in a flat\", at the smallest cell where the phenomenon is non-trivial. CHARACTERISTIC ZERO IS EMPTY, AND THE REASON IS LAM-LEUNG: for n a 2-power the relation module of vanishing sums of n-th roots is generated by zeta^j + zeta^{j+16}, so e_1 = 0 identically &lt;=&gt; S is three antipodal pairs; for S = {+-a, +-b, +-c}, e_2 = -(a^2 + b^2 + c^2), so e_2 = 0 needs three 16th roots summing to zero -- weight 3, odd, FORBIDDEN. Hence Lambda_0 = 0, matching the banked value, and every solution is a mod-p accident. AND THE ACCIDENT IS NOT THE ONE PERTURBATION PREDICTS: at p = 97, of the 160 solutions, 128 HAVE NO ANTIPODAL PAIR AT ALL and 32 have exactly one; NONE HAS THREE. The perturbative route is empty for a sharp reason -- keeping S = {+-a,+-b,+-c} forces e_1 = 0 exactly and asks e_2 = 0 only mod p, which with exponents 2a, 2b, 2c is a weight-3 vanishing sum of SIXTEENTH roots, not 32nd ones; exhaustively over every p = 1 mod 16 below 3000, p = 17 is the only prime admitting one, and 17 - 1 = 16 is not divisible by 32, so 17 IS NOT ADMISSIBLE FOR THIS CELL. The same computation is both the control (the search has power: 32 triples) and the result (the route is empty at every admissible prime). MOD-p SOLUTIONS ARE NOT PERTURBATIONS OF THE CHAR-0 SHAPE. THE LEDGER AND THE GAP. With a = sum_{j in S} zeta^j and b = sum_{j in S} zeta^{2j} in Z[zeta_32], norms computed exactly by Bareiss determinant of the negacyclic multiplication matrix (sanity N(1+zeta) = 2), both invariant under the affine group of order 512, the ledger is one value per orbit over 1,943 orbits built by explicit closure -- which is also the exhaustiveness proof, all 906,192 subsets marked exactly once. 33 distinct values of gcd(N(a), N(b)); odd primes dividing some ledger value {3,7,17,47,97,193,257,353,449,641,929}, of which the admissible ones (p = 1 mod 32) are {97,193,257,353,449,641,929}; MEASURED HOT SET, exhaustive, two code paths, {97,193,353,449}. THREE OF THE SEVEN -- 257, 641, 929 -- ARE FALSE POSITIVES: a 43% false-positive rate for the norm-gcd invariant at this cell. WHY: p | gcd(N(a),N(b)) says a vanishes at SOME prime above p and b vanishes at SOME prime above p; being hot requires them to vanish at the SAME one. At p = 257 exactly 2 orbits carry 257 in both norms, 192 representatives containing 0; fixing omega = 15 a primitive 32nd root mod 257 and indexing places by zeta -&gt; omega^k with k odd, the places killing e_1 and the places killing e_2 have EMPTY INTERSECTION in all 192 -- asserted for all 192, not sampled. AND THE TWO LOCI ARE NOT THE SAME KIND OF OBJECT, which is forced rather than observed: e_1's vanishing locus is a SINGLE place, while b = sum zeta^{2j} lies in the subfield Z[zeta_16], so e_2's locus is always a PAIR of the form {k, k+16}, a union of fibres of the degree-2 restriction Gal(Q(zeta_32)/Q) -&gt;&gt; Gal(Q(zeta_16)/Q). The same-place question at this cell therefore has a definite shape -- does the one place killing e_1 land in the one pair out of sixteen killing e_2? At 257, in 192 tries, never. Consistency check: G(0) = 0 at 257 is EQUIVALENT to \"no S has a common place\", since a common place k for S is place 1 for the rotated subset kS, so the exhaustive sweep and the place computation are two views of one fact. WHAT THIS RECLASSIFIES: of the six non-trivial instances at this cell (N = 0 with E[N] &gt; 1), 577/673/769 are not in the ledger at all -- ABSENCE, nothing to divide -- while 257/641/929 are in the ledger with places that never coincide -- the SAME-PLACE OBSTRUCTION. So three of the six are genuinely not finiteness, correcting notes/ORCH_minimal_nontrivial_harith.md section 2, which said ONE, on the weaker ground that larger primes are hot; the ledger sharpens it to three AND NAMES THE MECHANISM, a correction to the orchestrator's own note of an hour earlier. ONE MORE CANDIDATE DIED ALONG THE WAY: weight-3 vanishing sums of 32nd roots (as opposed to the 16th roots the perturbation route needs) DO exist mod p, at exactly {97,193,257,353,449} -- a list containing the cold prime 257 and omitting the ledger primes 641 and 929, so it separates nothing and is not the governing family either. A relation family that predicts the wrong set is not a mechanism. AND AN ERROR OF THE ORCHESTRATOR'S, CORRECTED IN THE SAME NOTE: an earlier Wolfram computation reported the weight-3 ledger at n = 16 as {1,17,49,81,257,289,625}, giving admissible primes {17, 257}; the 257 came from the DEGENERATE MULTISET 1 + 2 zeta^a, whose norm is exactly Phi_16(-1/2) 2^8 = 257, not from three distinct roots. With distinctness imposed the weight-3 route is empty at every prime here and the \"257 is predicted hot\" reading was wrong.",
+      "status": "MEASURED",
+      "object": "harith",
+      "form": "hotness needs a COMMON place; the gcd invariant only asks each generator to vanish somewhere",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_place_disagreement.md",
+      "home_anchor": "Why: the places disagree",
+      "code": [
+        "experiments/orch_ledger_and_places.py"
+      ],
+      "track": "harith",
+      "cluster": "the norm ledger",
+      "scale": "ONE CELL, ONE w: n = 32, m = 6, w = 2, exhaustive over 1,943 affine orbits covering all 906,192 subsets, no sampling, two independent enumerations agreeing; the place computation covers all 192 representatives at p = 257",
+      "null": "the norm-gcd ledger's admissible-prime set {97,193,257,353,449,641,929}, against the exhaustively measured hot set {97,193,353,449}",
+      "payoff": "BIT-GAIN 0.0000. One cell, one w, n = 32. Nothing here bears on the prize: the same-place obstruction is a statement about why a PARTICULAR SMALL prime misses, and no bound over a family follows. Span is one cell and the mechanism is unpriced at any other.",
+      "rank": 51,
+      "spine": false,
+      "edges": [
+        {
+          "to": "HARITH.MINIMAL.INSTANCE.257",
+          "kind": "implies",
+          "under": "the mechanism for the cold prime: no S at p = 257 has a place killing both e_1 and e_2, and G(0) = 0 is equivalent to exactly that"
+        }
+      ]
+    },
+    "HARITH.MINIMAL.INSTANCE.257": {
+      "id": "HARITH.MINIMAL.INSTANCE.257",
+      "statement": "A MINIMAL NON-TRIVIAL harith INSTANCE THAT FINITENESS DOES NOT EXPLAIN, EXHIBITED CONCRETELY: p = 257 AT (n,m,w) = (32,6,2). Cell population C(32,6) = 906,192; for every admissible prime (p = 1 mod 32) up to 3617, G(0) = #{S : p_1(S) = p_2(S) = 0 mod p} counted exhaustively. Measured: 97 has E[N] = 96.311 and G(0) = 160 (ratio 1.661); 193 has 24.328 and 64 (2.631); 257 has 13.720 and 0; 353 has 7.272 and 32 (4.400); 449 has 4.495 and 32 (7.119); 577, 641, 673, 769, 929 have E[N] of 2.722, 2.205, 2.001, 1.532, 1.050 and G(0) = 0; 1153 to 3617 have E[N] &lt; 1 and G(0) = 0. Every nonzero count is divisible by n = 32 -- they are full mu_n orbits, 5, 2, 1, 1. INDEPENDENT VERIFICATION: a meet-in-the-middle route splitting 6 = 3+3, sharing no code path with the direct enumeration, returns 1600/640/0/320/320/0 at 97/193/257/353/449/577, exactly 10x the direct counts, which is C(6,3)/2 = 10, the number of unordered splits per set. THE ZERO AT 257 IS CONFIRMED TWICE. THE RESULT: six non-trivial instances (N = 0 with E[N] &gt; 1) at p = 257, 577, 641, 673, 769, 929 -- but they are not alike, and the split is the point. FIVE (577, 641, 673, 769, 929) SIT ABOVE THE LARGEST HOT PRIME, 449, and are FINITENESS: nothing in the ledger is big enough to be divisible by them. 257 SITS BELOW 449, BETWEEN TWO HOT PRIMES (193 and 353), AND IS COLD ANYWAY, at a suppression of 13.72x. The cutoff cannot reach it -- larger primes than 257 are hot -- so whatever kills its fibre is ARITHMETIC, NOT SIZE. WHAT DOES NOT EXPLAIN IT: v_2(p-1) does not separate (hot 97, 193, 353, 449 have v_2 = 5, 6, 5, 6; cold-with-E&gt;1 257, 577, 641, 673, 769, 929 have 8, 6, 7, 5, 8, 5 -- both 5 and 6 on both sides), consistent with the corpus's banked refutation of the v_2 account; the cofactor c = (p-1)/32 does not separate either (hot c in {3,6,11,14}, cold c in {8,18,20,21,24,29}, and 257's c = 8 sits BETWEEN two hot values), consistent with THE.COFACTOR.ENTERS.AS.A.SIZE.NOT.A.SHAPE; and size does not separate it by construction, since 353 and 449 are larger and hot. A NEGATIVE THE ORCHESTRATOR SET OUT TO PROVE AND DID NOT: whether max_z G(z) is attained at z = 0 -- which if true would collapse the max-versus-total problem to a single structured fibre and sidestep THE_RESIDUE section 5's \"reaches a max only via a sum\" defect. IT IS FALSE. Over eight cells the max sits at zero in 3 and elsewhere in 5: (16,4,97,w2) 4/4 with 1 argmax; (32,6,97,w2) 160/160 with 1; (32,4,193,w2) 8/8 with 1; (16,6,97,w2) 0/5 with 48; (16,8,97,w2) 6/8 with 16; (16,5,97,w2) 0/4 with 32; (16,6,193,w2) 0/3 with 88; (16,6,97,w3) 0/3 with 24. When the max is at zero it is UNIQUE (3/3); otherwise the argmax is large and diffuse. The separating quantity looks like the occupancy A = pop/p^w -- at (32,6,97) A = 96.3 and the max is at zero; at (16,8,97) A = 1.37 and it is not -- which is the banked Lambda_max approx max(A, Lambda_0) law from a new angle, and means THE REDUCTION HOPED FOR HOLDS ONLY WHERE THE ANNEALED TERM ALREADY DOMINATES: the same \"non-vacuous exactly where unnecessary\" shape as R300 and R305. Recorded as a kill, not a lead. VERIFIED CHAR-0 SIDE-FACT: G(0) matches C(#mu_4-cosets, m/4) exactly wherever 4 | m at n = 16 -- 4 at (16,4), 6 at (16,8) -- and is 0 when 4 does not divide m. WHAT WAS NOT DONE, AT THE TIME OF WRITING: the norm ledger for this cell was not computed, so \"449 is the cutoff\" is OBSERVED over the swept range to 3617 and not proved, and the claim that 257 is below the cutoff rests on 449 being hot, which is measured twice. That gap is closed by SAMEPLACE.OBSTRUCTION and IDEALNORM.EXACT, which supply the mechanism and reclassify three of the six -- not one -- as genuinely not finiteness. Also refuted here by its own author: the n=16 weight-3 ledger (Wolfram, Resultant against Phi_16) gives norms {1,17,49,81,257,289,625} and admissible primes {17,257}, and 97 IS NOT AMONG THEM, which refutes the first guess that a weight-3 relation at n/2 governs the (32,6) zero fibre. The governing family is something else and is unidentified. (That n=16 ledger is itself corrected in SAMEPLACE.OBSTRUCTION: its 257 came from a degenerate multiset.)",
+      "status": "MEASURED",
+      "object": "harith",
+      "form": "G(0) = 0 with E[N] = 13.72 at p = 257, strictly between two hot primes",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/ORCH_minimal_nontrivial_harith.md",
+      "home_anchor": "minimal non-trivial harith instance that finiteness does not",
+      "code": [
+        "experiments/orch_zero_fibre_sweep.py",
+        "experiments/orch_zero_fibre_mitm.py",
+        "experiments/orch_max_at_zero.py"
+      ],
+      "track": "harith",
+      "cluster": "the sporadic sector",
+      "scale": "ONE CELL, ONE w: n = 32, m = 6, w = 2, exhaustive over all 906,192 subsets at every admissible prime to 3617, verified by two code paths sharing no route; the max-at-zero probe covers eight cells at n = 16 and 32",
+      "null": "E[N] = pop/p^w, the annealed occupancy; \"non-trivial\" means N = 0 with E[N] &gt; 1, and the finiteness explanation is \"p exceeds the largest hot prime\", which 257 does not",
+      "payoff": "BIT-GAIN 0.0000. A toy cell; it owns nothing against R288's 60,906 bits and makes no claim about the prize. Span: one cell, one w. What it buys is the concrete object R309's successor question asked for -- a harith instance small enough to hold and not explained by finiteness -- plus a recorded kill of the max-at-zero reduction.",
+      "rank": 52,
+      "spine": false,
+      "edges": []
+    },
+    "NEG.LIETYPE.PGL2": {
+      "id": "NEG.LIETYPE.PGL2",
+      "statement": "NO GROUP OF LIE TYPE ACTS ON THE DOMAIN -- A KILL BY COMPUTATION, AND IT EXPLAINS THE SIZE OF THE DEGENERACY. Reed-Solomon codes on the FULL projective line have automorphism group containing PGL(2,q), a group of Lie type acting on the evaluation points. Our domain is mu_n, a proper subgroup of F_p^x. COMPUTED, NOT ASSERTED: THE STABILISER OF mu_n SETWISE INSIDE PGL(2,p) IS EXACTLY THE DIHEDRAL GROUP OF ORDER 2n -- verified by exhaustive search over all of PGL(2,p) at (n,p) = (4,17), (8,17), (8,41), (16,17), order 2n in every case, never larger. So no group of Lie type acts on our domain; the symmetry available is DIHEDRAL, hence SOLVABLE, and the Lie-type direction closes with a computation. AND IT EXPLAINS THE SIZE OF THE DEGENERACY. Dih(mu_n) with n even has centre {1, x -&gt; -x}. The comb reduction proved the characteristic-zero relation module among 256th roots of unity is exactly the Z-span of the antipodal pairs {zeta^i, -zeta^i}, which are precisely the ORBITS OF THAT CENTRAL INVOLUTION. Equivalently: Rel = image of the norm map of the centre, and C(127,64) is the number of ways to fill those orbits at fixed size. THE DEGENERACY IS GENERATED BY THE CENTRE OF THE DOMAIN'S AUTOMORPHISM GROUP, AND NOTHING LARGER IS AVAILABLE TO GENERATE MORE. PLACED AGAINST THE CLASSIFICATION OF FINITE SUBGROUPS OF SO(3) (cyclic, dihedral, and the three exceptional Platonic types): our acting group is dihedral, THE SECOND FAMILY, so the exceptional/Platonic cases are not merely unhelpful here, they are ABSENT BY CLASSIFICATION -- a sharper statement than R133's and consistent with it. THE METHODOLOGICAL LESSON, and it is the only thing the CFSG links supply: a COMPLETE obstruction list turns a search into a theorem. The comb reduction is exactly that at n' = 256, which is why the falsifier is now a single concrete object rather than an open hunt. Recorded with the judgement call that produced it: no third literature scan was dispatched on these seven links -- two consecutive scans returned empty, four of the seven topics are already banked in double figures, and the remaining three were priced directly.",
+      "status": "THM",
+      "object": "C",
+      "form": "Stab_{PGL(2,p)}(mu_n) = Dih(2n), exactly",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_seven_links_adjudicated.md",
+      "home_anchor": "dihedral group of order `2n`",
+      "code": [
+        "experiments/orch_domain_automorphisms.py"
+      ],
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "groups of Lie type; PGL(2,q) as an automorphism group of Reed-Solomon codes; classification of finite simple groups; finite subgroups of SO(3) / Platonic symmetry",
+      "terminal": true,
+      "scale": "exhaustive over all of PGL(2,p) at four cells: (n,p) = (4,17), (8,17), (8,41), (16,17) -- order exactly 2n in every case",
+      "why_closed": "The setwise stabiliser of mu_n in PGL(2,p) is exactly dihedral of order 2n, computed exhaustively at four cells. A group of Lie type never acts on our domain, so no Lie-type or CFSG machinery has purchase; the available symmetry is dihedral and therefore solvable, and by the SO(3) classification the exceptional Platonic types are absent rather than merely unhelpful. The residual value is positive and small: the centre of that dihedral group is exactly what generates the whole char-0 degeneracy.",
+      "payoff": "BIT-GAIN 0.0000. Closes a direction with a computation instead of an opinion, and supplies the group-theoretic packaging of the comb reduction: Rel is the image of the norm map of the centre.",
+      "rank": 84,
+      "spine": false,
+      "edges": [
+        {
+          "to": "COMB.REDUCTION.N256",
+          "kind": "identity",
+          "under": "THE SAME 128: the antipodal pairs are the orbits of the centre of Dih(mu_256), so Rel is the image of the norm map of that centre"
+        }
+      ]
+    },
+    "SPORADIC.NAME.COLLISION": {
+      "id": "SPORADIC.NAME.COLLISION",
+      "statement": "TERMINOLOGY COLLISION, FLAGGED BEFORE IT COSTS A ROUND: \"SPORADIC\" IS USED IN TWO UNRELATED SENSES. In this corpus a SPORADIC is a mod-p vanishing sum of roots of unity not accounted for by the characteristic-zero relations. In the classification of finite simple groups a SPORADIC GROUP is a finite simple group outside the 18 infinite families. THERE IS NO MATHEMATICAL CONNECTION, and mu_n is cyclic -- not simple except at prime order -- so the classification has no purchase on our object at all. Recorded because this is exactly the kind of collision that costs a round: a scanner or a later session reading \"sporadic\" in both senses will produce a costume. THE STRUCTURAL RHYME IS REAL AND IS WORTH PRECISELY ONE SENTENCE: in both settings \"sporadic\" means an exception surviving outside a classified family, and in both settings the value comes from the classification being COMPLETE. The comb reduction is of that shape -- the char-0 relations are classified completely -- which is why it converts a search into a theorem. That is a lesson about method, not a route, and it is fenced as such.",
+      "status": "DERIV",
+      "object": "harith",
+      "form": "homonym: mod-p vanishing sum outside the char-0 relations, versus CFSG sporadic simple group",
+      "form_kind": "LENS",
+      "home": "notes/ORCH_seven_links_adjudicated.md",
+      "home_anchor": "NAME COLLISION, flag it",
+      "track": "meta",
+      "cluster": "the fence",
+      "fence": "TERMINOLOGY-COLLISION",
+      "terminal": true,
+      "scale": "a naming fact, not a measurement; corpus coverage checked first -- \"sporadic group (CFSG sense) / Monster\" occurs in 0 files",
+      "why_closed": "A homonym, not a bridge. The only transferable content is methodological -- a complete obstruction list turns a search into a theorem -- and that is already owned by COMB.REDUCTION.N256.",
+      "payoff": "BIT-GAIN 0.0000. Prevents a costume: the collision is declared so the linter and the next literature scan both see it.",
+      "rank": 85,
+      "spine": false,
+      "edges": []
+    },
+    "CUT.LOCUS.NAME": {
+      "id": "CUT.LOCUS.NAME",
+      "statement": "\"CUT LOCUS\" IS A NEW AND APT NAME FOR A STRATIFICATION THE PROGRAM ALREADY HELD ALGEBRAICALLY -- AND IT IS PRICED AS NAMING, NOT CONTENT. The cut locus of a point is where minimising geodesics stop being unique, i.e. where the nearest-point map becomes multivalued; for a code that is exactly the Voronoi boundary, and Lambda(z) &gt;= r STRATIFIES RECEIVED-WORD SPACE BY DEPTH IN THE CODE'S CUT LOCUS. This is the SAME stratification proposed algebraically in notes/ORCH_bourbaki_reformulation.md (the locus where the fibre length jumps): two names, one object. PRICED AS NAMING: in Riemannian geometry the cut locus is controlled by curvature (injectivity radius, Klingenberg); over F_p there is NO curvature and NO inner product -- the corpus's standing reason -- so the import supplies vocabulary and a picture and NO BOUND. Worth banking only because the stratification is real and was previously unnamed. Corpus coverage checked first: \"cut locus\" and \"Voronoi\" each occur in 0 files. IN THE SAME ADJUDICATION, and banked at the same price: the identification of Lambda_max with the COSET WEIGHT DISTRIBUTION -- the list at radius j around w is the set of codewords c with wt(w - c) &lt;= j, i.e. the number of elements of weight &lt;= j in the coset w + C, so Lambda_max is the maximum over cosets of the code of the number of low-weight elements. The COVERING RADIUS is the same maximisation applied to the MINIMUM weight (the coset leader), which is why the corpus already grades it as the wrong max. Banked in 17 files; the identification is correct and ADDS NO NEW LEVERAGE.",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "depth in the code's cut locus; equivalently the coset weight distribution",
+      "form_kind": "LENS",
+      "home": "notes/ORCH_seven_links_adjudicated.md",
+      "home_anchor": "Cut locus — NEW to the ledger, apt",
+      "track": "framing",
+      "cluster": "closed techniques",
+      "fence": "RHYME",
+      "terminal": true,
+      "scale": "a naming, no measurement; coverage checked (cut locus 0 files, Voronoi 0 files, coset weight distribution 17 files)",
+      "why_closed": "A name, not a technique: the Riemannian cut locus is controlled by curvature, and over F_p there is no curvature and no inner product. Two lenses (cut locus, coset weight distribution) on a stratification the program already owns algebraically -- no new leverage, and counted as one result, not three.",
+      "payoff": "BIT-GAIN 0.0000. Gives a previously unnamed stratification a name that a literature search will hit, at the explicit price of supplying no bound.",
+      "rank": 86,
+      "spine": false,
+      "edges": []
+    },
+    "FALSIFIER.MARGIN.4.83": {
+      "id": "FALSIFIER.MARGIN.4.83",
+      "statement": "THE MARGIN AT THE PRIZE GRID POINT IS 4.83 BITS, NOT 121 -- THE ORCHESTRATOR OVERSTATED HIS OWN PREDICTION'S GROUNDS BY 116 BITS, AND GROUND (2) IS WITHDRAWN. THE CORRECTION. Two rounds earlier the orchestrator registered delta* = 520192/2^20 and gave as ground (2): \"It is not a marginal call. If the list at j = 520192 is about 127, the prize's eps* is generous by 2^121.\" THAT CONFLATED TWO DIFFERENT QUANTITIES. |Lambda| &lt;= 127 is the RUNG'S GUARANTEE -- what higher-order MDS(128) would deliver if it held. It does not hold: the corpus refutes it precisely because the coset family at that radius has C(127,64) codewords, not 127. And C(127,64) = 2^123.17 against the prize ceiling eps*|F| = 2^128, SO THE MARGIN AT THE PRIZE GRID POINT IS 4.83 BITS -- A FACTOR OF 28.4. The best KNOWN family at the prize radius already sits within a factor 28 of the ceiling. The prediction stands as a prediction, but GROUND (2) IS WITHDRAWN: the call is marginal, and it should have been caught when it was written. THIS REFRAMES THE HUNT ENTIRELY -- a falsifier does not need to be a fundamentally new structure, IT NEEDS TO BE ABOUT 28x BIGGER THAN A FAMILY THAT IS ALREADY WRITTEN DOWN. WHERE THE FALSIFIER CANNOT BE RULED OUT FROM: COMBINATORICS. A list of M codewords within j of a common w gives agreement sets A_i with |A_i| &gt;= a = n - j = 528,384 and |A_i intersect A_j| &lt;= b = k - 1 = 524,287 (two distinct polynomials of degree &lt; k agree at most k-1 times). The standard double count bounds M only when a^2 &gt; n b; here a^2/n = 266,256 against b = 524,287 -- SHORT BY A FACTOR 1.97. THE PURELY COMBINATORIAL SHADOW OF THE PRIZE IS VACUOUS: the design-theoretic constraint is slack by 2x, so no packing/Fisher/Johnson-type argument can bound M, and equally NONE CAN FORBID A FALSIFIER. Whether a non-coset family exists is a question about WHICH SETS ARE ROOT SETS OF DIFFERENCES OF DEGREE-&lt;k POLYNOMIALS -- pure algebra, not design theory. This is consistent with the Johnson-scheme row being banked closed, and it says why. WHERE THE KNOWN CONSTRUCTIONS COME FROM, AND WHAT THAT LEAVES. There are exactly two classical sources of a low-degree polynomial with a large STRUCTURED root set: X^m - alpha, whose root set is a MULTIPLICATIVE COSET; and linearized polynomials sum c_i X^{p^i}, whose root set is an ADDITIVE SUBSPACE. THE SECOND IS UNAVAILABLE TO US -- F_p is a PRIME field, so Frobenius is the identity and linearized polynomials degenerate. That is a real structural reason the coset families are the only obstructions found: over a prime field with domain mu_n, one of the two known sources simply does not exist. IT IS A REASON TO EXPECT COSET-ONLY, NOT A PROOF OF IT. A single common divisor cannot work either: if all f_i - f_j shared a factor g with many roots, the family would lie in a coset of g(deg &lt; k - deg g) and need deg g &gt;= n - j = 528,384 &gt; k, impossible. So the divisors must VARY ACROSS PAIRS -- exactly the syzygy structure the coset families have, and the only known way to arrange it. TWO LITERATURE LEADS KILLED WITH REASONS. (i) SHEARER'S ENTROPY INEQUALITY |A| &lt;= prod_{F in family} |A_F|^{1/t}, a genuine max-type bound on one fixed set with no hidden multiplicative constant, IS VACUOUS HERE, and the reason is the knife edge itself: for A = sigma^{-1}(z) intersect box and any coordinate subset F, the number of elements of A sharing a given restriction to F is the number of completions on the complement meeting q constraints, about 2^{n-|F|}/p^q = 2^{-|F|} &lt; 1 at the knife edge, so the projection is essentially INJECTIVE on A, giving |A_F| about |A| and hence |A| &lt;= |A|^{|family|/t} with |family|/t &gt;= 1 -- no information. Shearer gains when a set factorises across coordinate blocks; ours does not factorise at all, since every constraint has full support and the density is critical, so no projection loses anything. THAT IS THE PER-COORDINATE BUDGET AGAIN, WEARING AN ENTROPY COSTUME. (ii) MacMahon's master theorem is coefficient extraction from a product of linear forms, which for us IS Fourier inversion over F_p^q, i.e. the character-sum formula, i.e. the circle method -- already excluded, as the scan said itself. REVISED POSITION ON THE PREDICTION, recorded by its author: still expects delta* = 520192/2^20 on grounds (1), (3) and (4) -- the upper bound is proven, every known obstruction is a coset family, and the phase diagram shows only the char-0 coset sector surviving above criticality -- but NO LONGER DESCRIBES IT AS COMFORTABLE. A 28x improvement on a known construction would break it, and there is no argument that 28x is out of reach. DOWNGRADE FROM \"well above even odds\" TO \"MORE LIKELY THAN NOT, AND I WOULD NOT BE SURPRISED TO BE WRONG.\"",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "margin = log2(eps*|F|) - log2 C(127,64) = 128 - 123.17 = 4.83 bits, a factor 28.4",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_falsifier_hunt.md",
+      "home_anchor": "The margin at the prize grid point is 4.83 bits",
+      "track": "prize",
+      "cluster": "the frontier",
+      "scale": "arithmetic at the prize parameters; the combinatorial-shadow computation is exact at n = 2^20, j = 520192, k = 2^19",
+      "payoff": "BIT-GAIN 0.0000 -- no family found, no bound proved. What it buys: a correction to the orchestrator's own registered prediction that LOWERS confidence (ground (2) withdrawn, 116 bits), the derivation that the combinatorial shadow is vacuous so the falsifier can only be settled algebraically, a structural reason the coset families are the only known obstructions (prime field implies no subspace polynomials), and two kills-with-reason on the second literature scan's only survivors.",
+      "rank": 53,
+      "spine": false,
+      "volatility": 1,
+      "edges": [
+        {
+          "to": "GDCEILING.COUNT.SENSE.126",
+          "kind": "needs",
+          "under": "the same 4.83 bits: the machine-checked ceiling already records the known family as 4.83 bits short at grid 520192"
+        }
+      ]
+    },
+    "FALSIFIER.SEARCH.NULL": {
+      "id": "FALSIFIER.SEARCH.NULL",
+      "statement": "THE EXHAUSTIVE FALSIFIER SEARCH RETURNS NON-COSET AT EVERY CELL AND THE RESULT IS NULL, BECAUSE THE TEST HAS NO POWER AT ANY SCALE THAT CAN BE EXHAUSTED. WHAT THE SEARCH RETURNED. Exhaustive over all p^n received words at three cells, maximising the list at each radius and classifying the extremal family as coset-derived (every agreement set a union of cosets of one nontrivial subgroup of mu_n) or not: (n,p,k) = (6,7,3) at j = 2,3,4,5 gives max list 3, 20, 91, 209, all NON-COSET; (6,7,k=2) at j = 3-5 gives 4, 15, 37, all NON-COSET; (4,5,k=2) at j = 2-3 gives 6, 17, NON-COSET. READ NAIVELY THIS SAYS \"non-coset families exist at every radius\", WHICH WOULD BE THE REGISTERED FALSIFIER. IT IS NOT, AND REPORTING IT AS ONE WOULD BE WRONG. WHY IT IS NULL: THE TEST HAS NO POWER. Against the generic expectation E = p^k Vol(j) / p^n, the ratio max/E is 1.78, 1.40, 1.28, 1.01 at (6,7,3) j = 2,3,4,5; 1.96 at (6,7,2) j = 3; 1.33 at (4,5,2) j = 2. EVERY \"EXTREMAL\" FAMILY IS WITHIN A FACTOR OF 2 OF THE MEAN. These are generic fluctuations, not structured obstructions; of course they are not coset-derived, since a random handful of codewords never is. THE CLASSIFIER IS READING NOISE. FOR CONTRAST, at the prize the coset family beats the mean by 2^123.17 / 2^{-10.3} = 2^133.5, i.e. more than 10^40 -- nothing at these scales is remotely in that regime. AND BRUTE FORCE CANNOT REACH THE REGIME, AT ANY SCALE. Exhaustive search needs p^n received words enumerable, and with p = 1 mod n required the options are essentially n &lt;= 6 (n = 8 already needs p = 17 and 17^8 = 7e9 words). But a coset family built from m cosets has size of order C(m, m/2), and at n &lt;= 6 there are at most 6 cosets, giving C(6,3) = 20 -- THE SAME ORDER AS THE GENERIC LIST OF 14. At every cell that can be exhausted, the largest possible coset family and the generic fluctuation are the same size: THERE IS NO SEPARATION TO DETECT. The obstruction the prize turns on is invisible below the scale at which enumeration dies, so THE FALSIFIER QUESTION CANNOT BE SETTLED BY BRUTE FORCE AT ANY FEASIBLE SIZE. This hunt must be analytic or constructive, never computational. RECORDED AS NULL, NOT AS A FALSIFIER, with the reason stated: the classifier works, the regime is wrong. This extends the program's R269 discipline -- \"an empty check is not a check\" -- in the other direction: A POSITIVE RESULT WITH NO POWER IS NOT A RESULT EITHER. The raw output of this search would read as a discovery to anyone who did not compute max/E first. WHAT WOULD GIVE THE TEST POWER: a cell where a structured family provably dominates the generic count, which requires more cosets than a searchable n provides. So the next honest step is not a bigger search but an attempt to CONSTRUCT a family beating C(127,64) by the 28x the margin allows.",
+      "status": "MEASURED",
+      "object": "delta_star",
+      "form": "max list and its coset-classification, exhaustive over received words at small cells",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/ORCH_falsifier_search_null.md",
+      "home_anchor": "a positive result with no power is not a result either",
+      "code": [
+        "experiments/orch_noncoset_family_search.py"
+      ],
+      "track": "prize",
+      "cluster": "the frontier",
+      "scale": "exhaustive over EVERY received word at three cells -- (n,p,k) = (6,7,3), (6,7,2), (4,5,2) -- across all radii; and a structural argument that n &lt;= 6 is the enumerable ceiling",
+      "null": "the generic expectation E = p^k Vol(j)/p^n; max/E lies in [1.01, 1.96] at every cell measured, against 2^133.5 for the coset family at the prize",
+      "payoff": "BIT-GAIN 0.0000 -- no falsifier found and none excluded. What it buys is a statement about METHOD: the falsifier question is unreachable by enumeration at any feasible size, so it must be settled analytically or constructively. Recorded as NULL so the raw non-coset output is never re-read as a discovery.",
+      "rank": 54,
+      "spine": false,
+      "edges": []
+    },
+    "PRED.DELTASTAR.GRID": {
+      "id": "PRED.DELTASTAR.GRID",
+      "statement": "REGISTERED PREDICTION: delta* = 520192/2^20 = 0.49609375 EXACTLY, THE q-ARY CAPACITY GRID POINT, WITH THE LIST SIZE THERE OF ORDER 10^2, NOT 2^128. Registered by the orchestrator so it can be scored later, and recorded here as a PREDICTION, not a theorem. THE SETTING. delta* = max{delta : |Lambda(C^{=m}, delta)| &lt;= eps*|F| = 2^128}, known to lie in [0.29289, 0.49609375]. THE UPPER SIDE IS SETTLED: at j = 520193 the corpus exhibits 2^250.67 codewords in one ball (Tower.isDeltaStarGrid_lt_coset_of_eq), over budget by 122 bits, so delta* &lt;= 520192/2^20. THE LOWER SIDE IS THE ENTIRE REMAINING PRIZE: show that at j = 520192 the list stays at most 2^128. Everything else is done -- one direction of one equality. Note what 520192/2^20 is: 1/2 - 0.49609375 = 1/256 = 1/log2|F| EXACTLY, so the conjecture is precisely the statement that the Theta(1/log|F|) phenomenon the paper calls \"interesting\" is ENTIRELY the q-ary capacity gap and nothing further. GROUNDS, AS THEY STAND AFTER CORRECTION. (1) The upper bound is proven and the conjecture is the adjacent grid point; there is nowhere else for the answer to be unless an unknown obstruction exists strictly below capacity. (3) Every obstruction ever found is a coset family -- coset families, antipodal tails, the rung-128 refutation -- and the coset sector's dimension is exactly 128, which is exactly where the ladder caps; the obstruction class looks closed. (4) The measured phase diagram supports it: below criticality the object is generic, above it what survives is precisely the char-0 coset floor, which is small and structured. GROUND (2) IS WITHDRAWN, BY ITS AUTHOR, TWO ROUNDS LATER: it read \"It is not a marginal call. If the list at j = 520192 is about 127, the prize's eps* is generous by 2^121\" and it conflated the RUNG'S GUARANTEE (|Lambda| &lt;= 127, which does not hold) with the ACTUAL known family (C(127,64) = 2^123.17). The true margin is 4.83 bits, a factor 28.4 -- SEE FALSIFIER.MARGIN.4.83. WHAT WOULD FALSIFY IT: any family at j &lt;= 520192 with more than 2^128 codewords that is NOT derived from cosets; finding it would move delta* strictly below capacity. Under the comb reduction the same falsifier is pinned to about five independent non-antipodal mod-p zero-sums among 256th roots of unity (OPEN.SPORADIC.N256), and under the parity split it is testable directly: a family agreeing in the k=1 mode mod p that MOVES an odd mode. CONFIDENCE, ON THE RECORD AND ASYMMETRIC. Originally: \"I would bet on the VALUE well above even odds. I would not bet on a proof appearing, and I want the distinction on the record: I believe the answer and I have no route to it.\" REVISED after the ground-(2) withdrawal: still expects the value on grounds (1), (3), (4), but no longer describes it as comfortable -- \"MORE LIKELY THAN NOT, AND I WOULD NOT BE SURPRISED TO BE WRONG\", because a 28x improvement on a known construction would break it and there is no argument that 28x is out of reach. The route that would deliver the value -- the ST20 genericity ladder -- is banked as REFUTED at rung 2 by explicit construction.",
+      "status": "OPEN",
+      "object": "delta_star",
+      "form": "delta* = 520192/2^20 = 1 - rho - 1/log2|F|, the q-ary capacity grid point",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/ORCH_what_i_expect.md",
+      "home_anchor": "the q-ary capacity grid point",
+      "track": "prize",
+      "cluster": "the frontier",
+      "scale": "a registered prediction, not evidence; the bracket [0.29289, 0.49609375] and the upper endpoint are banked, the lower side is the open prize",
+      "null": "the alternative is that an unknown obstruction exists strictly below capacity, i.e. a non-coset family at j &lt;= 520192 with more than 2^128 codewords -- that, and only that, would move delta* strictly below capacity",
+      "payoff": "BIT-GAIN 0.0000. Registers a scoreable prediction with its grounds itemised, one of which has already been withdrawn by its own author -- which is the point of registering it.",
+      "rank": 55,
+      "spine": false,
+      "volatility": 1,
+      "edges": [
+        {
+          "to": "CAPACITY.IS.OUR.UPPER.END",
+          "kind": "needs",
+          "under": "ground (1): the upper side is settled and the conjecture is the adjacent grid point"
+        },
+        {
+          "to": "FALSIFIER.MARGIN.4.83",
+          "kind": "needs",
+          "under": "GROUND (2) WITHDRAWN HERE: the margin is 4.83 bits, not 121"
+        }
+      ]
+    },
+    "NEG.PROPERTY.AUDIT": {
+      "id": "NEG.PROPERTY.AUDIT",
+      "statement": "A COVERAGE AUDIT OF THE NAMED FAMILIES AGAINST THE 138.3-BIT BUDGET FOUND NO GAP, AND ONE REASON WHY NONE OF THEM COULD HAVE HELPED. COVERAGE, CHECKED BEFORE ANYTHING WAS PROPOSED (files mentioning each term, excluding .lake): Gauss sums 122, Stickelberger 42, Guruswami 63, MacWilliams 56, covering radius 24, deep holes 21, Brakensiek/Gopi/Makam 15, higher-order MDS 14, GM-MDS 7, Burgess 10, Polya 3, Krawtchouk 5. NOTHING ON THE CANDIDATE LIST WAS MISSING -- that is the honest headline, and it is why the check came before the claim. WHY THE BUDGET SAYS NONE OF THEM COULD HAVE HELPED. The whole proof gets 138.3 bits, i.e. 1.3e-4 bits per coordinate, so the audit question is not \"was this property used\" but \"IS IT A PER-COORDINATE PROPERTY OR A GLOBAL ONE\" -- and every family above is per-coordinate. Cyclotomic norms, places, Gauss sums, Weil/Burgess price ONE SYNDROME COORDINATE AT A TIME; even perfect square-root cancellation per coordinate is a per-coordinate statement. MacWilliams is an EXACT identity (0 bits) but it computes the weight DISTRIBUTION, a sum over targets, so it lands on THE_RESIDUE section 5's defect by construction. Delsarte/Krawtchouk, covering radius and deep holes bound the FURTHEST point, not the MOST-CROWDED fibre -- the wrong max. Stickelberger annihilates a class group, and our object is not a class group. A PROPERTY IS ADMISSIBLE ONLY IF IT IS EXACT (0 BITS) OR GLOBAL WITH poly(n) LOSS; every family above is neither. THAT IS ONE REASON, NOT ELEVEN. THE ONE SHAPE THAT FITS THE BUDGET IS ALREADY REFUTED. Exactly one banked route has the admissible shape: HIGHER-ORDER MDS -- an exact combinatorial condition on the evaluation points (0 bits) implying an optimal poly-size list. The corpus already carries the reduction and the object (the cyclotomic moment-curve configuration V and its genericity depth). And it is dead: the count-sense ceiling is machine-checked (Smooth.not_isRung_128 and Smooth.not_isRung_127 in GDCeiling.lean), and ST20 rung 2 is FALSE for RS[F, mu_{2^20}, 2^19] by a three-line explicit construction -- THE LADDER ROUTE IS DEAD. The killing family: three cosets of mu_m, m = n/4, with distinct labels alpha_i in mu_4 and the syzygy sum c_i (X^m - alpha_i) = 0, which needs only sum c_i = 0 and sum c_i alpha_i = 0 -- two conditions, three unknowns, so a nonzero kernel always exists. SO THE ANSWER TO \"IS THERE AN UNUSED PROPERTY OF THE RIGHT SHAPE\" IS: THERE WAS EXACTLY ONE, THE PROGRAM FOUND IT FIRST, AND THE CYCLOTOMIC DOMAIN ITSELF REFUTES IT. mu_n is not generic; its index-4 coset structure is precisely the obstruction. AND THE OBSTRUCTION IS NOT A LARGE-n ACCIDENT: the exact floor 80 = 3^4 - 1 measured at n = 16 is built from combinations of index-4 coset indicators of roots of unity -- the same structure as the mu_4-labelled coset syzygy that kills the ST20 ladder at n = 2^20 -- and at n = 16 the two coincide exactly, since n/4 = 4. The obstruction is visible at n = 16 and it is the characteristic-zero sector. THE OBSERVER/VERIFIER ANGLE, ANSWERED HONESTLY: the prize is stated WORST-CASE over the target z, and a verifier only ever meets the targets its own randomness produces, so verifier-side relaxations -- round-by-round soundness, mutual correlated agreement, the specific linear combinations FRI draws -- CHANGE THE PROBLEM RATHER THAN SOLVE IT. Legitimate for the application, inadmissible for the prize as written; the corpus already carries mutual correlated agreement on that footing.",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "per-coordinate versus per-proof, as the admissibility test for any imported property",
+      "form_kind": "LENS",
+      "home": "notes/ORCH_property_audit.md",
+      "home_anchor": "A property is admissible only if it is exact",
+      "code": [
+        "experiments/orch_char0_dimension_law.py"
+      ],
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "Gauss sums; Stickelberger; MacWilliams identities; Delsarte/Krawtchouk LP; covering radius; deep holes; higher-order MDS / GM-MDS / Brakensiek-Gopi-Makam; Burgess-Polya character sums -- audited as a class against the bit budget",
+      "terminal": true,
+      "scale": "a file-count coverage sweep over the whole corpus (11 named families, all present, 3 to 122 files each) plus a per-family shape argument; no new measurement",
+      "why_closed": "Every named family is per-coordinate, and the budget permits 1.3e-4 bits per coordinate, so none of them can close the prize regardless of quality -- one reason, not eleven. The single family with the admissible shape (higher-order MDS, an exact 0-bit condition) was found by the program first and is refuted by the domain's own index-4 coset structure, at the prize scale and visibly already at n = 16.",
+      "payoff": "BIT-GAIN 0.0000 -- no property is newly leveraged and no bound moves. Buys a coverage audit that found NO GAP, so the next literature sweep on these families can be skipped, and a one-line admissibility test for any future candidate.",
+      "rank": 87,
+      "spine": false,
+      "edges": [
+        {
+          "to": "BITBUDGET.138.3",
+          "kind": "needs",
+          "under": "the audit's single reason: per-coordinate versus per-proof, priced at 1.3e-4 bits per coordinate"
+        }
+      ]
+    },
+    "OPEN.SPORADIC.N256": {
+      "id": "OPEN.SPORADIC.N256",
+      "statement": "THE FALSIFIER, SHARPLY POSED AND UNRUN: COUNT THE NON-ANTIPODAL mod-p ZERO-SUM SUBSETS OF mu_256. By the comb reduction the characteristic-zero relation module among 256th roots of unity is exactly the Z-span of the 128 antipodal pairs and NOTHING ELSE, so any family beating C(127,64) requires a subset Z of mu_256 with sum_{alpha in Z} alpha = 0 mod p that is NOT a union of antipodal pairs -- a SPORADIC at n' = 256 with q' = 1. QUANTITATIVELY: breaking delta* = 520192/2^20 needs a factor 2^128 / 2^123.17 = 28.4, and each independent sporadic relation roughly doubles the fibre, so THE PRIZE SURVIVES UNLESS THERE ARE ABOUT FIVE INDEPENDENT NON-ANTIPODAL mod-p ZERO-SUMS AMONG 256th ROOTS OF UNITY. The expected number is Theta(1): there are 2^256 subsets, at most p sums, and the prize requires p &lt; 2^256, so the annealed count is 2^256/p &gt; 1 but Theta(1) -- the same knife edge as the prize, one level down. THE QUESTION IS THEREFORE AT CRITICAL DENSITY AND CANNOT BE DECIDED BY VOLUME. TWO EQUIVALENT FORMS, EITHER OF WHICH WOULD SETTLE IT. (a) ARITHMETIC: their existence is a NORM-DIVISIBILITY question of exactly the kind the ideal-norm ledger settled at n = 32 earlier in the same session, and the ledger machinery transfers verbatim -- compute N(I) for the relevant ideals at n' = 256 and ask whether p divides any entry outside the antipodal span. (b) DYNAMICAL, from the parity split: a falsifier is a set of configurations that AGREE IN THE k = 1 FOURIER MODE MOD p BUT MOVE AN ODD MODE -- a breakdown of the odd-mode freezing, testable directly on any candidate family by computing its odd modes and seeing whether they move. WHY IT CANNOT BE SETTLED BY SEARCH: FALSIFIER.SEARCH.NULL shows that at every cell small enough to enumerate, the largest possible coset family and the generic fluctuation are the same size, so there is no separation to detect at any feasible n. This hunt must be analytic or constructive. WHAT IS KNOWN AND WHAT IS NOT: the char-0 answer is a theorem (no such Z over Z); mod p nothing is known; the combinatorial shadow is vacuous (FALSIFIER.MARGIN.4.83), so no packing/design argument forbids it either. UNRUN.",
+      "status": "OPEN",
+      "object": "delta_star",
+      "form": "existence and count of Z in mu_256 with sum_{alpha in Z} alpha = 0 mod p, Z not a union of antipodal pairs",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_the_comb_reduction.md",
+      "home_anchor": "count the non-antipodal mod-`p` zero-sum subsets of `μ_{256}`",
+      "track": "prize",
+      "cluster": "the frontier",
+      "scale": "unrun; the char-0 half is a theorem, the mod-p half is untouched. The ideal-norm machinery that would answer it is validated only at n = 32",
+      "null": "the annealed count 2^256/p, which is &gt; 1 but Theta(1) at any admissible p -- so volume decides nothing and the answer is arithmetic",
+      "payoff": "Settling it either way settles the falsifier question at the prize: about five independent such relations would break delta* = 520192/2^20; their absence would leave the coset family extremal in characteristic p as well as in characteristic zero.",
+      "rank": 56,
+      "spine": false,
+      "edges": [
+        {
+          "to": "COMB.REDUCTION.N256",
+          "kind": "needs",
+          "under": "the complete char-0 classification is what turns the hunt into this single question"
+        },
+        {
+          "to": "PARITY.SPLIT.THM",
+          "kind": "needs",
+          "under": "the testable form: a falsifier agrees in the k=1 mode mod p but MOVES an odd mode"
+        }
+      ]
+    },
+    "OPEN.IDEALNORM.VS.GCD": {
+      "id": "OPEN.IDEALNORM.VS.GCD",
+      "statement": "OPEN: THE REPO STILL COMPUTES gcd_r N(x_r) WHERE THE EXACT INVARIANT IS THE IDEAL NORM N(I), AND THE SIZE OF THE GAP IS KNOWN AT ONE n ONLY. THE OBLIGATION, in the orchestrator's own words as an unrun item: \"the ledger was computed as gcd(N(a), N(b)), which is a multiple of the true ideal norm N((a,b)) -- computing the ideal norm directly would tighten section 2 and might remove some false positives by itself.\" That has now been done at n = 32 and the gcd invariant's false-positive rate measured at 3/7 (w = 2) and 24/25 (w = 3) -- IDEALNORM.EXACT. WHAT REMAINS OPEN, IN THREE PARTS. (1) THE SWEEPS THEMSELVES ARE NOT RETARGETED: pairSep and the sweep's gcd column remain the objects the repo computes, and every result phrased in terms of them states a NECESSARY condition, not the sufficient one. Any row citing the gcd column as \"the invariant\" must be re-read as citing a MULTIPLE of it. (2) SCALE: the exact-versus-gcd comparison exists only at n = 32, q = 1, at two cells (m,w) = (6,2) and (8,3). NOTHING IS CHECKED AT n = 64 OR n = 128, and the corpus's standing warning applies verbatim -- two results that looked structural at n = 32 died at n = 64. (3) DIRECTION OF THE GAP WITH q, PREDICTED BUT NOT MEASURED: the mechanism (generators p_k live at tower level v_2(k), so their vanishing loci are unions of blocks of different sizes, and w loci must share one place out of phi(n)) says the gap WIDENS with q -- the direction that matters, since the prize has q = 4096 across 13 dyadic levels. The registered w-trend was confirmed from w = 2 to w = 3 at one n; the q-trend at fixed n is unrun. WHAT WOULD SETTLE IT: compute N(I) rather than gcd_k N(p_k) at n = 64 and n = 128, at matched cells, and report the false-positive rate as a function of w and of n. AND WHAT IT WOULD NOT BUY, RECORDED SO THE ITEM IS NOT OVER-VALUED: even a perfect hotness oracle decides EMPTINESS, not SIZE, and at the prize every admissible prime divides something, so the criterion is satisfied everywhere and says nothing about Lambda_max. This is a correctness obligation on the repo's computed invariant, not a route to the prize.",
+      "status": "OPEN",
+      "object": "harith",
+      "form": "N(I) with I = (p_1,...,p_w) versus gcd_k N(p_k) -- an equivalence versus a necessary condition",
+      "form_kind": "COMPONENT",
+      "home": "notes/ORCH_place_disagreement.md",
+      "home_anchor": "which is a multiple of",
+      "track": "harith",
+      "cluster": "the norm ledger",
+      "scale": "the gap is measured at n = 32 only, two cells, q = 1: 43 of 1,943 orbits (2.2%) at w = 2 and 726 of 21,283 (3.4%) at w = 3. Unmeasured at n = 64, n = 128, and at any q &gt; 1",
+      "null": "the norm-gcd invariant itself: its measured false-positive rate against the exhaustive hot set is the quantity to be extended, 3/7 at w = 2 and 24/25 at w = 3 at n = 32",
+      "payoff": "Corrects what the repo computes rather than what it concludes: every sweep column phrased as \"the invariant\" is a multiple of the exact one, and the discrepancy is predicted to WIDEN with q, i.e. toward the prize. It buys correctness of the census, not a bound -- non-emptiness is not size.",
+      "rank": 57,
+      "spine": false,
+      "edges": [
+        {
+          "to": "IDEALNORM.EXACT",
+          "kind": "needs",
+          "under": "the exact invariant, validated at n = 32 only"
+        }
+      ]
     }
   }
 }
