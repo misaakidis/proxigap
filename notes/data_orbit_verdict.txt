@@ -1,0 +1,214 @@
+ORBIT VERDICT VERIFICATION — raw output
+reproduce with: python3 experiments/orbit_verdict_checks.py --falsifier --gate --rogers
+                python3 experiments/orbit_verdict_checks.py --m32 --batch N   (resumable)
+                python3 experiments/orbit_verdict_checks.py --m32report
+
+==============================================================================
+(2) THE 425,000 CORRECTION
+==============================================================================
+  prize profile f_t = C(128-t, (129-t)/2);  f_1 = C(127,64) = 2^123.1714
+
+  (2a) THE DECAY, EXACTLY
+       t            f_t   log2 f_t          f_1/f_t  log2(f_1/f_t)
+      13      2^111.242    111.242        2^11.9293        11.9293
+      15      2^109.255    109.255        2^13.9168        13.9168
+      17      2^107.267    107.267        2^15.9041        15.9041
+      19      2^105.280    105.280        2^17.8911        17.8911
+      21      2^103.293    103.293        2^19.8780        19.8780
+      23      2^101.307    101.307        2^21.8645        21.8645
+      25       2^99.321     99.321        2^23.8509        23.8509
+      27       2^97.335     97.335        2^25.8369        25.8369
+      29       2^95.349     95.349        2^27.8227        27.8227
+      31       2^93.363     93.363        2^29.8082        29.8082
+
+  *** CORRECTION TO THE [verify] ITEM: the minimum reachable weight is 13,
+  *** NOT 15, and the orchestrator's own refutation (a) is the reason.
+    The agents are QUINARY differences d = c - c0, not ternary relations.
+    With c0 = e_0: d_i = c_i for i != 0, and d_0 = c_0 - 1 in {-2,-1,0}.
+    So S := sum d_i^2 is  wt(c)+1 if c_0 = 0,  wt(c)-1 if c_0 = +1,
+    and wt(c)+3 if c_0 = -1 (the sign flip, costing 4 not 1).
+    The gate S >= 16 therefore permits wt(c) >= 13 through the c_0 = -1
+    branch, >= 15 through c_0 = 0, and >= 17 through c_0 = +1.
+    f_1/f_13 = 2^11.9293   (orchestrator used f_1/f_15 = 2^13.9168)
+
+  (2b) HOW MANY RELATIONS TO REACH 28.4x
+    the excess required is (2^4.83 - 1) * f_1 = 27.443 * f_1
+    all agents at weight 13:            107,029 = 2^16.708 agents  (           418 rotation orbits)
+    all agents at weight 15:            424,427 = 2^18.695 agents  (         1,658 rotation orbits)
+    all agents at weight 17:          1,682,814 = 2^20.682 agents  (         6,573 rotation orbits)
+    all agents at weight 19:          6,671,156 = 2^22.670 agents  (        26,059 rotation orbits)
+    all agents at weight 21:         26,442,038 = 2^24.656 agents  (       103,289 rotation orbits)
+
+  and if the agents follow a realistic weight spread rather than sitting at
+  the minimum, the count is larger still (higher weights contribute less).
+
+==============================================================================
+(2c) END-TO-END SANITY CHECK AT m = 16
+==============================================================================
+  m=16 profile f_t = C(16-t,(17-t)/2): {1: 6435, 3: 1716, 5: 462, 7: 126, 9: 35, 11: 10, 13: 3, 15: 1}
+  f_1 = 6435; gate at p ~ 2e6: sum d^2 >= p^(2/16) = 6.132, so >= 7
+
+        p   X_p  #agents               weights of agents (c_0 branch)  sum f_c/f_1  measured infl  match  min S
+---------------------------------------------------------------------------------------------------------------
+  2000321    32       22                    t=9/c0=-1:1, t=11/c0=-1:2     1.008547       1.008547   True      9
+  2000353    32       29 t=7/c0=-1:1, t=9/c0=-1:1, t=11/c0=-1:1, t=13     1.027040       1.027040   True     10
+  2000417    32       32 t=7/c0=-1:1, t=9/c0=-1:1, t=13/c0=-1:2, t=15     1.026107       1.026107   True      9
+  2001281    64       44      t=11/c0=-1:2, t=11/c0=0:12, t=13/c0=1:8     1.025486       1.025486   True     11
+  2001313    32       28 t=9/c0=-1:1, t=9/c0=0:10, t=11/c0=1:12, t=13     1.078943       1.078943   True     10
+  2001409    32       25 t=11/c0=-1:1, t=11/c0=0:12, t=13/c0=-1:1, t=     1.024398       1.024398   True     11
+  2001697     0        5                                 t=11/c0=-1:2     1.003108       1.003108   True     13
+  2001793     0        8                    t=7/c0=-1:1, t=11/c0=-1:4     1.025796       1.025796   True     10
+  2001953    32       32 t=7/c0=-1:1, t=9/c0=-1:1, t=11/c0=-1:3, t=13     1.030148       1.030148   True     10
+  2002337     0        7      t=7/c0=-1:1, t=11/c0=-1:1, t=13/c0=-1:1     1.021601       1.021601   True     10
+  2003009     0        6                    t=9/c0=-1:1, t=13/c0=-1:2     1.006371       1.006371   True     12
+  2003201     0        9       t=7/c0=-1:1, t=9/c0=-1:1, t=11/c0=-1:2     1.028127       1.028127   True     10
+  2003329     0        8      t=9/c0=-1:1, t=11/c0=-1:2, t=13/c0=-1:1     1.009013       1.009013   True     12
+  2003681    32       29                    t=9/c0=-1:1, t=11/c0=-1:2     1.008547       1.008547   True      9
+  2004001   128       86      t=7/c0=-1:1, t=11/c0=-1:1, t=13/c0=-1:2     1.022067       1.022067   True     10
+  2004097    32       30                    t=9/c0=-1:1, t=11/c0=-1:2     1.008547       1.008547   True      9
+  2004577    64       51 t=9/c0=-1:1, t=9/c0=0:10, t=11/c0=-1:1, t=11     1.080186       1.080186   True      9
+  2004641    64       49 t=7/c0=-1:1, t=9/c0=-1:1, t=11/c0=-1:1, t=11     1.049417       1.049417   True      9
+  2004833    32       27 t=9/c0=0:10, t=11/c0=-1:2, t=11/c0=1:12, t=1     1.076612       1.076612   True     10
+  2005057     0       10      t=9/c0=-1:2, t=11/c0=-1:2, t=15/c0=-1:1     1.014141       1.014141   True     11
+
+  weighted-sum mechanism reproduces the measured inflation at ALL 20 primes (totals 20.574204 vs 20.574204)
+  smallest sum d^2 over all agents at all primes: 9 (gate predicts >= 7) -> GATE HOLDS
+  agent weight histogram (odd weights only, all primes): {7: 8, 9: 44, 11: 103, 13: 38, 15: 3}
+  as fractions: {7: 0.0408, 9: 0.2245, 11: 0.5255, 13: 0.1939, 15: 0.0153}
+
+  (2b') THE PRIZE COUNT UNDER THE MEASURED WEIGHT SPREAD
+    measured mean agent weight at m=16 = 10.837
+    gate floor p^(2/m) = 6.132;  ratio = 1.7671
+    random-polynomial Mahler constant e^gamma = 1.7811  -> agreement to 0.8%
+    (the geometric mean of |sigma_u|^2 is e^{-gamma} times the arithmetic
+     mean, so a typical relation needs weight e^gamma * p^{2/m}, not the
+     AM-GM floor p^{2/m}.  The data lands on it.)
+
+    AT THE PRIZE: floor p^(2/128) = 15.914; typical weight = e^gamma * floor = 28.34
+     t (m=16)  -> t (prize)   fraction  log2(f_1/f_t)
+            7            19     0.0408         17.891
+            9            23     0.2245         21.865
+           11            29     0.5255         27.823
+           13            35     0.1939         33.778
+           15            39     0.0153         37.747
+    mean contribution per agent = 2^-22.059 of f_1
+    AGENTS NEEDED FOR 28.4x: 119,878,478 = 2^26.837 (468,275 rotation orbits)
+
+    THE BRACKET, three assumptions:
+      absolute minimum permitted by the gate (wt 13, sign-flip branch)                107,029 = 2^16.71
+      the orchestrator's assumption (wt 15, ternary branch)                         424,427 = 2^18.70
+      typical weight from e^gamma * p^(2/128) (wt 29)                         6,514,835,188 = 2^32.60
+
+==============================================================================
+(1) THE TIGHTENED PARSEVAL GATE
+==============================================================================
+  CLAIM A (trace form): sum_u |sigma_u(alpha)|^2 = m * sum_i v_i^2 exactly.
+  Derivation: alpha*conj(alpha) = sum_{i,j} v_i v_j zeta^{i-j}, and on the power
+  basis of Q(zeta_{2m}) with 2m a power of two, Tr(zeta^k) = sum_{u odd} zeta^{ku}
+  equals m for k = 0 mod 2m, -m for k = m mod 2m, and 0 otherwise.  Since
+  |i-j| < m, only i = j survives, giving Tr(alpha conj(alpha)) = m * sum v_i^2.
+
+  Symbolic check of the trace values Tr(zeta^k) for k = 0..2m-1:
+    m=  4: Tr(1)=4, Tr(zeta^m)=-4, all other Tr(zeta^k)=0 : True
+    m=  8: Tr(1)=8, Tr(zeta^m)=-8, all other Tr(zeta^k)=0 : True
+    m= 16: Tr(1)=16, Tr(zeta^m)=-16, all other Tr(zeta^k)=0 : True
+
+  CLAIM B (the gate): |N(alpha)| <= (sum v_i^2)^{m/2}, by AM-GM on the m
+  embeddings.  A relation needs p | N(alpha) with N(alpha) nonzero, hence
+  sum v_i^2 >= p^{2/m}.  Numerical/exact check on random ternary v:
+       m  trials  max |Parseval error|   max |N|/(S)^(m/2)   max |N|/(2S)^(m/2)
+       4     400             2.220e-16            1.000000            2.500e-01
+       8     400             5.075e-16            1.000000            6.250e-02
+      16     300             5.329e-16            0.664846            2.597e-03
+      32      60             6.269e-16            0.036877            5.627e-07
+
+  Both bounds hold; the tightened one is never violated and the loose one is
+  slack by ~2^{-m/2}, which is exactly the factor the orchestrator removed.
+
+  THE GATE AT THE PRIZE (phi = 128, p ~ 2^255.5):
+    log2 p = 255.5: tightened sum v^2 >= p^(2/128) = 15.914 -> >= 16;  loose (2S) form -> >= 8
+    log2 p = 256.0: tightened sum v^2 >= p^(2/128) = 16.000 -> >= 16;  loose (2S) form -> >= 8
+    log2 p = 250.0: tightened sum v^2 >= p^(2/128) = 14.993 -> >= 15;  loose (2S) form -> >= 8
+  => the tightened gate gives sum v_i^2 >= 16, the loose one >= 8.  CONFIRMED.
+
+  *** BUT THE GATE IS ON sum v_i^2, NOT ON THE SUPPORT, AND FOR THE AGENTS
+  *** THAT ARE NOT TERNARY THE TWO DIFFER.  See (2): the colliding differences
+  *** are QUINARY, a +-2 coordinate contributes 4 to sum v^2 but 1 to support.
+
+==============================================================================
+(4) ROGERS' SECOND MOMENT, ADAPTED TO THE IDEAL LATTICE
+==============================================================================
+  Rogers (1955) for the Siegel transform of a symmetric set S of volume L in
+  a random unimodular lattice: E[X] = L and E[X^2] = L^2 + sum over coprime
+  (k,q) of vol(S cap (q/k)S).  For an indicator of a symmetric BOX and
+  PRIMITIVE vectors only the pairs w = +-v survive -- w = 2v is outside the
+  ternary box unless v = 0 -- so the correction is the DIAGONAL (w = v) plus
+  the ANTIPODE (w = -v):
+        E[X^2] = L^2 + 2L,  i.e.  E[X(X-1)] = L^2 + L.
+  That is EXACTLY model B (+/- pairs).  So Rogers-for-a-random-lattice is the
+  +/- model, and the brief's instinct was right about which term it is.
+
+  FOR AN IDEAL LATTICE the proportional-vector orbit is not {+-v} but the
+  full unit orbit {zeta^j v : j = 0..2m-1}: every one of them is in L_p and
+  ternary, and they are distinct.  The correction term therefore has 2m
+  summands instead of 2:
+        E[X^2] = L^2 + 2m*L,  i.e.  E[X(X-1)] = L^2 + (2m-1)L,
+  which is EXACTLY model D.  So model D IS Rogers, corrected for the ideal
+  structure -- not a new model, and nothing in it is fitted.
+
+  AT THE MEASURED WINDOW (m = 16, 2563 primes, lambda in [16.6, 21.5],
+  mean 18.8), the prediction and the measurement:
+    k=1: measured / Rogers-ideal = 1.04
+    k=2: measured / Rogers-ideal = 0.92
+    k=3: measured / Rogers-ideal = 0.8
+    k=4: measured / Rogers-ideal = 0.7
+    k=5: measured / Rogers-ideal = 0.64
+
+  closed forms at b = 2m = 32:
+    E[X^(2)] = L^2 + 31L        -> naive ratio 1 + 31/L = 2.649 at L = 18.8
+    E[X^(3)] = L^3 + 93L^2 + 930L -> naive ratio 8.578
+
+  VERDICT ON THE 0.92: Rogers-ideal does NOT land on 1.00; the measurement
+  sits 8% BELOW it at k = 2 and the deficit deepens (0.80, 0.70, 0.64).
+  And the deficit is not a mean artifact in the forgiving direction: the
+  k = 1 ratio is 1.04, so E[X] is 4% ABOVE Siegel, and renormalising the
+  model to the measured mean makes k = 2 read 0.92/1.04^2 = 0.851 -- WORSE.  The sub-Poisson residual is real.
+
+  What Rogers cannot supply here, stated plainly: his theorem is an average
+  over the FULL space of unimodular lattices with Haar measure.  {L_p} is one
+  lattice per prime -- a thin Hecke family of density zero in that space -- so
+  the 8% is precisely the thin-family discrepancy the scanner named as open
+  (no Rogers-type result exists for this family; Kelmer-Yu is the nearest).
+  The measurement therefore does NOT close the model; it puts a number on the
+  gap, and the number is favourable: 0.64-0.92, i.e. the thin family is more
+  repelling than the random ensemble at every k tested.
+
+
+==============================================================================
+(3) m = 32 (mu_64) MOMENT COMPARISON — 23 primes, lambda in [64.00, 64.00]
+==============================================================================
+  X_p: mean 64.000, max 384, zero at 10/23; 2m = 64 divides X_p at 23/23
+  orbit counts Z = X/64: [(0, 10), (1, 7), (2, 5), (6, 1)]   mean 1.0000 vs lambda/2m = 1.0000
+   k           measured          A naive       r         D orbit 2m       r
+   1              1,472          1,472.0    1.00            1,472.0    1.00
+   2            256,576         94,208.0    2.72          186,944.0    1.37
+   3         68,172,672      6,029,312.0   11.31       29,584,256.0    2.30
+   4     22,792,056,192    385,875,967.6   59.07    5,609,323,900.1    4.06
+   5  8,299,102,579,200 24,696,061,917.2  336.05 1,227,359,569,420.0    6.76
+
+
+==============================================================================
+JACKKNIFE of the m=32 sample; concentration audit of the m=16 headline
+==============================================================================
+  m=32 ALL (frozen sample): N=23, orbit counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 6]
+    k=1: measured/D =   1.00   top prime 26.09%, top10  87.0% of the moment
+    k=2: measured/D =   1.37   top prime 57.32%, top10  95.3% of the moment
+    k=3: measured/D =   2.30   top prime 82.41%, top10  98.9% of the moment
+    k=4: measured/D =   4.06   top prime 93.91%, top10  99.8% of the moment
+    k=5: measured/D =   6.76   top prime 98.01%, top10 100.0% of the moment
+  m=32 JACKKNIFE (single largest prime dropped): N=22, orbit counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2]
+    k=1: measured/D =   0.77   top prime 11.76%, top10  88.2% of the moment
+    k=2: measured/D =   0.61   top prime 14.85%, top10  92.6% of the moment
+    k=3: measured/D =   0.42   top prime 17.08%, top10  95.8% of the moment
+    k=4: measured/D =   0.26   top prime 18.46%, top10  97.8% of the moment
+    k=5: measured/D =   0.14   top prime 19.22%, top10  98.9% of the moment
