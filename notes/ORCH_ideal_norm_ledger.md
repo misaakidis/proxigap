@@ -74,6 +74,8 @@ Population `C(32,8) = 10,518,300`, **21,283 affine orbits**:
 
 - exact sporadically-hot set from the ideal-norm ledger: **{97}**
 - set predicted by `gcd(N(p₁), N(p₂), N(p₃))`: **25 primes**, from 97 up to 7937
+- distinct ledger values: **27** for the ideal norm against **104** for the gcd — the gcd ledger
+  is nearly four times as coarse a partition and still gets the prime set wrong
 - the two invariants differ on **726 of 21,283 orbits** (3.4%)
 
 > **False-positive rate: 3/7 = 0.429 at `w = 2`, 24/25 = 0.960 at `w = 3`. Registered in advance,
