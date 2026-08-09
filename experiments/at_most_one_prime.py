@@ -372,6 +372,14 @@ def closure(cells=((16, 2_000_000, 2_600_000, 60),
               f"{n1/tot:>12.5f} {mod1:>9.5f} {n1/tot/mod1 if mod1 else 0:>7.2f} "
               f"{n2/tot:>9.5f} {mod2:>9.5f} {n2/tot/mod2 if mod2 else 0:>7.2f} "
               f"{xn1/xtot if xtot else 0:>9.5f}")
+        print(f"      pairs {tot:,} (cross-orbit {xtot:,});  FULL PAIR CLOSURE: "
+              f"observed {n2}, model expects {tot*mod2:.2f}"
+              + (f"  -> P(observe 0 | model) = {2.718281828**(-tot*mod2):.3g}"
+                 if n2 == 0 else "")) 
+        print(f"      cross-orbit P[v+w ternary] / model = "
+              f"{(xn1/xtot)/mod1 if xtot and mod1 else 0:.3f}"
+              f"   (all-pairs ratio {n1/tot/mod1 if mod1 else 0:.3f}; the gap is the"
+              f" same-orbit pairs, whose supports are rotations of one another)")
     print()
     print("  'xorbit P' is P[v + w ternary] over CROSS-ORBIT pairs only -- pairs inside")
     print("  one 2m-orbit are not independent relations and should not be counted when")
