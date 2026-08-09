@@ -161,7 +161,46 @@ adds nothing new; recorded, not explored.
 
 ---
 
-## 5. Standing
+## 5. Source verification, and a name collision that would have cost a round
+
+*The scan has since returned. Recorded here because two of its findings change what §4 is worth.*
+
+**All three statements confirmed at source.** Sunada's theorem as I stated it (Ann. of Math. 121
+(1985) 169–186). The Gassmann/abelian collapse — confirmed, with my one-line derivation judged
+correct and simpler than the literature's; and **strengthened**: DiPasquale's theorem says a
+*nontrivial* Gassmann triple requires `|G|` divisible by **at least five primes counted with
+multiplicity**, with an explicit example of order `32`. So the kill in §4 is not merely "abelian
+fails" — the mechanism needs a group far from anything acting here. `dim M₈(SL₂(Z)) = 1` confirmed
+from the dimension formula; Milnor 1964 (via Witt) confirmed verbatim from arXiv:2110.09457.
+
+> **THE NAME COLLISION.** A coverage grep finds `Sunada` in 3 files and `isospectral` in 3 files,
+> and a careless reader banks both. **Every one of those six hits is a different object.** The
+> `Sunada` hits are all *Sunada's other theorem* — a regular graph is Ramanujan iff its Ihara zeta
+> satisfies a Riemann-hypothesis analogue. The `isospectral` hits all mean *reduced density matrices
+> with equal characteristic polynomials*. **The corpus has never engaged Sunada's isospectral-
+> manifold construction, Gassmann triples, arithmetic equivalence, or theta-series coincidences**;
+> `Gassmann`, `arithmetically equivalent`, `hear the shape`, `theta series`, `Siegel–Weil` and
+> `genus of lattices` are all at **zero files**. This is the second homonym trap of the session
+> (after `sporadic`), and it is the more dangerous one, because here the grep returns non-zero.
+
+**The literature gap is real, and it is not a lead.** A targeted search found **no paper** framing
+"two subsets of `μ_s ⊂ F_p^×` with equal first-`w` power sums" as an isospectrality or
+arithmetic-equivalence question. The nearest genuine matches — Lam–Leung's finite-field vanishing
+sums (`math/9605216`) and Kumar–Senthil Kumar's `ℓ`-th power sums (`1503.07281`) — are **already
+banked** (`notes/vanishing_sums_literature_verdict.md`, `notes/vanishing_sums_scan.md`), and neither
+handles the `0/1` (distinct-elements) restriction that is the entire difficulty. Nothing new.
+
+**One link was off-target, and saying so is the report.** `arXiv:2106.08101` is Irsigler–Grass,
+*"The quantum annealing gap and quench dynamics in the exact cover problem"* (quant-ph, 2021) — a
+simulation paper with no theorem, on random Ising instances of exact cover, unrelated to vanishing
+sums, lattices or list decoding. Its *shape* is nonetheless our problem's shape: infer a worst-case
+bottleneck (the minimum annealing gap) from a cheap non-equilibrium observable (quench data), via a
+neural network fitted on simulated instances. **That is exactly the move the prize forbids.** A
+fitted predictor has relative error; the prize has `4.83` bits of absolute margin at `2^123`, and the
+ledger's tenth failure mode (TIGHTNESS: *"4.83 bits admits no approximate method"*) prices it. The
+paper is a clean illustration of the banked kill, not a route.
+
+## 6. Standing
 
 **BIT-GAIN 0.0000.** No upper bound on `Λ_max` is proved.
 
