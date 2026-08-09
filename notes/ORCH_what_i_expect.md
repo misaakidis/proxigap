@@ -112,7 +112,15 @@ strictly below capacity.
 supports are gone and the two survivors are observations about search history rather than
 arguments. I would now say only: **more likely than not, and I would not be surprised to be wrong.**
 I would not bet on a proof appearing, and I want the distinction on the record: **I believe the
-answer and I have no route to it.** The route that would deliver it — the ST20 genericity ladder — is banked
+answer and I have no route to it.**
+
+**QUANTIFIER CAVEAT (2026-08-09, later the same day — see `ORCH_the_road_to_publication.md` §3).**
+Under the banked annealed model, this prediction as a for-all-fields statement is heuristically
+**false**: an expected `2^{221}` admissible primes near the card top are exceptional (enough
+sporadics to break the budget), and below `log₂ p ≈ 254.5` *most* primes are. The prediction I
+actually hold is the **almost-all** form: `δ*_C = 520192/2^20` for all but a vanishing fraction of
+admissible fields in the top ~1.5 bits of the card. The for-all form was never what the evidence
+supported, and the two should not be conflated when this note is scored. The route that would deliver it — the ST20 genericity ladder — is banked
 as refuted at rung 2 by explicit construction.
 
 ## 5. Standing
