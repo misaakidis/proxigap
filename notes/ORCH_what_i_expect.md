@@ -30,15 +30,27 @@ obstruction in two lines.
 
 ## 2. What is left to prove — one direction of one equality
 
-`δ* = max{δ : |Λ(C^{=m}, δ)| ≤ ε*|F| = 2^128}`, known to lie in `[0.29289, 0.49609375]`.
+`δ* = max{δ : |Λ(C^{=m}, δ)| ≤ ε*|F| = 2^128}`.
 
-**The upper side is settled.** At `j = 520193` the corpus exhibits `2^250.67` codewords in one ball
-(`Tower.isDeltaStarGrid_lt_coset_of_eq`), which is over budget by 122 bits. So
+> **CORRECTION (2026-08-09, by me, on running `experiments/orch_coset_staircase.py`).** What this
+> section said was wrong, and the error was 2048 grid points wide. I wrote: *"The upper side is
+> settled. At `j = 520193` the corpus exhibits `2^250.67` codewords in one ball, so
+> `δ* ≤ 520192/2^20`."* **`2^250.67` at `j = 520193` is a class CEILING, not an exhibited family.**
+> The attaining witness — the `u = 512` coset family, `C(255,128)` codewords — sits at
+> **`j = 522240`**, as `Proxigap/Domain/GDCeiling.lean` and the ATLAS row both say in terms
+> (*"the two families were conflated"*; ROUTES.md §3420: *"Sharpness strictly between 520193 and
+> 522240 is not established"*). I re-conflated them.
+>
+> **The correct bracket is `δ* ∈ [0.29289…, 0.498046875)`**, and the interval
+> `(520192/2^20, 522240/2^20]` — **2048 grid points** — contains no exhibited family and no proof.
+> The conjecture `δ* = 520192/2^20` is a claim about where in that window the answer sits, not a
+> claim about one grid step.
 
-  `δ* ≤ 520192/2^20 = 0.49609375`.
+**The upper side is settled only at `u = 512`:** `δ ≥ 522240/2^20 = 0.498046875` is refuted, by
+`C(255,128) = 2^250.67` codewords — over budget by 122.67 bits.
 
 **The lower side is the entire remaining prize:** show that at `j = 520192` the list stays at most
-`2^128`. Everything else is done.
+`2^128`. **And the middle 2047 grid points are untouched by either side.**
 
 Note what `520192/2^20` is: `½ − 0.49609375 = 1/256 = 1/log₂|F|` **exactly**. So the conjecture
 δ* = 520192/2^20 is precisely the statement that **the `Θ(1/log|F|)` phenomenon the paper calls
