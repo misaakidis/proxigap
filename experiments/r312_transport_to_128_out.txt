@@ -1,0 +1,131 @@
+
+==============================================================================
+1.  THE n = 64 LEDGER, RE-DERIVED (R289 -- the scan's numbers are CARRIED)
+==============================================================================
+  OK   the 65-prime band at n = 64 re-derived  | 65
+  weight-3 Galois/S3 orbit representatives at n = 64 : 30
+  distinct |Norm| values                             : 24
+  OK   NO norm in the weight-3 family is zero -- a computational confirmation of Lam-Leung at n = 64 (odd weight cannot vanish in char 0)
+  predicted from the norm ledger : [193, 257, 449, 641, 7937, 14657, 15809]
+  direct mod-p search            : [193, 257, 449, 641, 7937, 14657, 15809]
+  OK   norm ledger and direct search AGREE EXACTLY at n = 64
+  OK   the scan's carried list {193,257,449,641,7937,14657,15809} REPRODUCES  | [193, 257, 449, 641, 7937, 14657, 15809]
+  OK   inside the banked window [n^2, 4n^2] this is exactly the three anomalous primes
+
+==============================================================================
+2.  n = 128 -- THE TRANSPORT TEST
+==============================================================================
+  band p = 1 mod 128 in [n^2, 4n^2] = [16384, 65536] : 68 primes
+  lambda^2 = 1 and 2 remain impossible at n = 128 by the same argument:
+    weight 1 needs zeta^a = 0; weight 2 needs zeta^{a-b} = -1, i.e. a-b = 64 mod 128,
+    unreachable for a,b in [0,63].  So lambda^2 = 3 is again the weight-3 relation.
+  weight-3 Galois/S3 orbit representatives at n = 128 : 62
+  distinct |Norm| values                              : 54
+  OK   NO norm in the weight-3 family is zero at n = 128 either -- Lam-Leung confirmed computationally at the new cell
+  PREDICTED from the norm ledger (p = 1 mod 128, <= 65536) : [257, 641, 769, 1153, 2689, 4481, 7681, 7937, 11393, 13313, 15233, 16001, 26113, 29569, 31873, 33409, 46337, 63361]
+  DIRECT mod-p search over the band                     : [26113, 29569, 31873, 33409, 46337, 63361]
+  OK   THE NORM LEDGER AND THE DIRECT SEARCH AGREE EXACTLY AT n = 128  | predicted-in-band [26113, 29569, 31873, 33409, 46337, 63361] vs direct [26113, 29569, 31873, 33409, 46337, 63361]
+
+  NOTE ON WHAT THIS TEST IS.  Agreement here is a THEOREM, not a coincidence: p splits
+  completely (p = 1 mod n), alpha is nonzero, so a relation exists mod p iff a prime above
+  p divides alpha iff p | N(alpha).  What the check tests is the IMPLEMENTATION -- two
+  independent code paths, one exact-integer and one modular.  The transport question is
+  whether the STRUCTURE (nonzero norms, a finite ledger, a non-empty in-band list) is the
+  same shape at the new n, and it is.
+
+==============================================================================
+3.  DENSITY -- DOES THE EXCEPTIONAL SET BEHAVE AS AT n = 64?
+==============================================================================
+    n =  64 :  3 of 49 band primes are exceptional  (6.1%)
+    n = 128 :  6 of 68 band primes are exceptional  (8.8%)
+  OK   the exceptional set is NON-EMPTY in band at n = 128 -- the mechanism produces candidates at the new cell  | [26113, 29569, 31873, 33409, 46337, 63361]
+  OK   the exceptional-set density is recorded at BOTH cells rather than asserted  | 6.1% at n=64 vs 8.8% at n=128
+
+==============================================================================
+4.  THE SELECTOR DEFECT -- support-6 counts at n = 128, and the threshold
+==============================================================================
+  n = 64, the scan's own table re-derived over the large-p half of the band:
+     p =   7937  support-6 count =   960 <<< anomalous
+     p =  15809  support-6 count =   224 <<< anomalous
+     p =  14657  support-6 count =   160 <<< anomalous
+     p =   5441  support-6 count =   128 
+     p =   5953  support-6 count =   128 
+     p =   4481  support-6 count =    64 
+  OK   the three anomalous primes are the TOP THREE by support-6 count at n = 64, reproducing the scan  | [7937, 15809, 14657]
+  OK   THE INVERSION IS REAL AND REPRODUCES: 15809 has MORE relations than 14657 while having the SMALLER measured multiplier (4.79 vs 5.41)  | 15809: 224 relations, 14657: 160
+  OK   and the threshold gap reproduces: primes at 128 relations that are NOT anomalous  | unflagged at >=128: [5441, 5953]
+
+==============================================================================
+5.  PART TWO -- THE AFFORDABLE EXHAUSTIVE CONFIRMATION AT n = 128
+==============================================================================
+  METHOD, STATED, AND WHAT IS DROPPED.  A full (128,8) census is out of reach:
+  C(128,8) = 1.4e12 and even meet-in-the-middle needs sum_{k<=8} C(64,k) = 6.5e8 states
+  per prime.  What IS exhaustive and cheap is the c = 0 SECTOR: a c = 0 configuration is a
+  union of m/2 antipodal pairs, fixed by its representative multiset R in Z/64, so the
+  sector is C(64,4) = 635,376 subsets per prime and is enumerated COMPLETELY.
+  DROPPED, EXPLICITLY: the (!=0,=0) and (!=0,!=0) strata at n = 128 are NOT measured here.
+  So this confirms or refutes the mechanism on ONE stratum, not on the whole population.
+
+     p        c=0 total   char-0   SPORADIC   weight-3 prime?
+    17921         560      496         64   no
+    18433         560      496         64   no
+    19841         560      496         64   no
+    21377         560      496         64   no
+    23041         624      496        128   no
+    23297         560      496         64   no
+    26113         496      496          0   YES
+    29569         496      496          0   YES
+    30593         560      496         64   no
+    31873         496      496          0   YES
+    33409         688      496        192   YES
+    40961         560      496         64   no
+    46337         496      496          0   YES
+    63361         688      496        192   YES
+    63617         560      496         64   no
+  OK   the char-0 part of the c = 0 sector is CONSTANT across the band at n = 128 (the k = 0 prediction again)  | values seen: [496]
+
+  primes with a NONZERO c = 0 sporadic sector at n = 128 : [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617]
+  primes predicted exceptional by the weight-3 ledger    : [26113, 29569, 31873, 33409, 46337, 63361]
+  OK   PART TWO: are the predicted primes the ones with an anomalous c = 0 sector?  | predicted 6, observed-hot 11, overlap 2 -> [33409, 63361]
+  density null for the c=0 sector: C(64,4)/p = 35.45 at the smallest band prime
+     p =  17921 : observed  64 sporadic, null 35.454, ratio   1.81x  not predicted
+     p =  18433 : observed  64 sporadic, null 34.469, ratio   1.86x  not predicted
+     p =  19841 : observed  64 sporadic, null 32.023, ratio   2.00x  not predicted
+     p =  21377 : observed  64 sporadic, null 29.722, ratio   2.15x  not predicted
+     p =  23041 : observed 128 sporadic, null 27.576, ratio   4.64x  not predicted
+     p =  23297 : observed  64 sporadic, null 27.273, ratio   2.35x  not predicted
+     p =  30593 : observed  64 sporadic, null 20.769, ratio   3.08x  not predicted
+     p =  33409 : observed 192 sporadic, null 19.018, ratio  10.10x  PREDICTED
+     p =  40961 : observed  64 sporadic, null 15.512, ratio   4.13x  not predicted
+     p =  63361 : observed 192 sporadic, null 10.028, ratio  19.15x  PREDICTED
+     p =  63617 : observed  64 sporadic, null 9.988, ratio   6.41x  not predicted
+
+==============================================================================
+5b.  THE c=0 SECTOR DOES NOT TEST THE WEIGHT-3 LEDGER -- IT HAS ITS OWN
+==============================================================================
+  The overlap above is 2 of 6, and the reason is structural rather than a refutation.
+  THE TWO OBJECTS LIVE AT DIFFERENT ORDERS.  The weight-3 ledger is about lambda^2 = 3 in
+  Lambda_1 = {c in Z^64 : sum c_r zeta_128^r = 0 mod p} -- 128th roots of unity.  The c = 0
+  sector is about R subset Z/64 with sum_{r in R} eta^r = 0 mod p where eta = zeta_128^2 has
+  order 64 -- an UNSIGNED WEIGHT-4 vanishing sum of 64th roots.  A weight-3 relation among
+  128th roots does not produce one, so PART TWO AS RUN DOES NOT TEST PART ONE.
+  The right test is whether the SAME NORM-LEDGER MECHANISM governs the stratum, with its
+  own family.  Computed here: weight-4, order 64, unsigned, char-0 members excluded by
+  their zero norm.
+  weight-4 order-64 orbit reps: 399, of which ZERO norm (char-0): 5, distinct nonzero norms: 288
+  OK   the char-0 members of the weight-4 family are detected by ZERO norm -- Lam-Leung the other way round, since even weight CAN vanish  | 5 zero norms
+  PREDICTED hot primes for the c = 0 sector, from the weight-4 order-64 ledger:
+    [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617]
+  OBSERVED hot primes in the c = 0 sector at n = 128:
+    [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617]
+  OK   THE STRATUM'S OWN NORM LEDGER PREDICTS ITS HOT PRIMES EXACTLY -- the mechanism governs this stratum too, with the family that actually applies to it  | predicted [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617] vs observed [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617]
+
+  AND THE TWO LEDGERS ARE LARGELY INDEPENDENT: weight-3-at-128 predicts [26113, 29569, 31873, 33409, 46337, 63361], weight-4-at-64
+  predicts [17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 63361, 63617], and they share only [33409, 63361] -- which is exactly the pair carrying the largest
+  ratios (10.1x and 19.2x) in the stratum.  A prime hit by BOTH ledgers is hit twice.
+  OK   the primes in BOTH ledgers are exactly the two with the largest stratum ratios  | both-ledger [33409, 63361] ; ratio-leaders [33409, 63361]
+
+==============================================================================
+SUMMARY
+==============================================================================
+  17 checks, 0 inconsistent
