@@ -102,6 +102,37 @@ for random-lattice short vectors; Duke–Friedlander–Iwaniec and Toth on equid
 of quadratic congruences, and the state of the art for higher-degree polynomials; any work on
 short-vector statistics in *congruence/Hecke families* of lattices.
 
+## 5b. ADDENDUM: the scanner's report (Siegel/Rogers/Södergren/DFI verified at source)
+
+*Folded in on arrival; the opus measurement batch is still out and is not polled.*
+
+- **Rogers' moment formulas are theorems for `2 ≤ k ≤ d − 1`** (quoted verbatim from Han
+  arXiv:1910.01824 restating Rogers, Acta Math. 94 (1955)). **At `d = 128`, the fifth moment is
+  comfortably inside Rogers' validity range.** So for *random* lattices the exact `k = 5` moment —
+  the architecture's engine — is a classical theorem with explicit correction terms, and the
+  quoted second-moment correction is precisely the proportional-vector (rational-line) term: the
+  `±`-pairing correction I asked the experimentalist to test. Södergren (arXiv:1001.3623):
+  short-vector volumes of a random lattice converge to a **Poisson process of intensity ½** as
+  `n → ∞` — the ½ *is* the antipodal pairing. The random-lattice side of the frame is fully
+  classical.
+- **The named lead for the thin-family transfer: Kelmer–Yu and Ghosh–Kelmer–Yu** are cited (in
+  Han's introduction; flagged UNVERIFIED, not yet read) as applying Rogers' second moment to
+  **congruence subgroups** — the closest published precedent for "Rogers for a congruence-
+  restricted lattice family." Follow-up fetch queued as the scanner's next task.
+- **DFI (1995, negative discriminant) and Tóth (2000, positive) confirmed** for quadratic root
+  equidistribution; **higher degree confirmed open** — the located state of the art is Kitaoka
+  (2017), explicitly a *conjecture* paper. Our thin-family question sits in a genuine gap, again.
+- **Marklof's Frobenius-number machinery** (Inventiones 181 (2010)): lattices attached to random
+  integer vectors, statistics via horosphere/Farey equidistribution — **the closest technique**,
+  but for a generic-vector family, not our Vandermonde-structured `(1, x, …, x^{127}) mod p`.
+  EMLV's torus orbits: same toolkit, different construction. Honest gap statement received: no
+  Rogers-type result exists for our family.
+
+**Net effect on the architecture:** the `r ≥ 3` repulsion lemma now reads as *"Rogers' theorem
+transfers to the thin family {L_𝔭}"* — with the random-lattice side classical (k = 5 ≤ 127 ✓),
+a named published precedent for congruence restrictions (Kelmer–Yu), and the transfer itself the
+open content. That is a better-posed lemma than any earlier formulation.
+
 ## 6. Standing
 
 **BIT-GAIN 0.0000.** §1 is a heuristic-model audit (it corrects my own earlier model, moves no
