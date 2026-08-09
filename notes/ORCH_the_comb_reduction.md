@@ -55,8 +55,13 @@ agreement in all 22 cases.
 > and the extremal configuration is forced: one unpaired label plus 64 complete antipodal pairs.
 
 (The 128 pairs are the same 128 as the char-0 kernel dimension `n/2^⌈log₂(q+1)⌉ = 2^20/2^13 = 128`
-derived two rounds ago, and the same 128 as the banked genericity ceiling `gd(V) ≤ 127`. Three
-routes, one object.)
+derived two rounds ago, and the same 128 as the ladder rung the coset family caps. Two routes, one
+object.
+**CORRECTION 2026-08-09:** this parenthesis previously said *"the banked genericity ceiling
+`gd(V) ≤ 127`"*. **The banked value is 126**, not 127: `GDCeiling.lean` machine-checks *both*
+`not_isRung_128` and `not_isRung_127`, and it checks the second one **because of this very family**,
+which puts `C(127,64) > 127` codewords inside rung 127's radius. So it was never a third
+independent route — it is this same family, counted once. Corrected to two routes.)
 
 ## 3. Therefore: the falsifier is a sporadic at n′ = 256
 

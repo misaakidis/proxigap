@@ -37,11 +37,11 @@ This retro-explains every closure in this program at once:
 | route | per-coordinate cost | total | over budget |
 |---|---|---|---|
 | difference collapse (0/1 → ternary) | `3/2` | 613,377.6 bits | **4,434×** |
-| trivial volume count `3^n` | `3` | 1,662,642 bits | 12,020× |
-| successive minima, measured `λ_i = 1` | `3` | 1,662,642 bits | 12,020× |
+| trivial volume count `3^n` | `3` | 1,661,953.6 bits | 12,017× |
+| successive minima, measured `λ_i = 1` | `3` | 1,661,953.6 bits | 12,017× |
 
 The difference trick is the instructive one. It **extracts all 4,096 conditions in full** —
-`log₂(3^n) − log₂(p^q) = 1,662,642 − 1,048,576 = 613,378` — and still loses by 613,250 bits,
+`log₂(3^n) − log₂(p^q) = 1,661,953.6 − 1,048,576 = 613,377.6` — and still loses by 613,250 bits,
 because it paid `3/2` per coordinate *up front* to convert a max over fibres into a single count.
 **The loss is not a failure to use the conditions. It is the price of eliminating the max.**
 
@@ -54,7 +54,7 @@ because it paid `3/2` per coordinate *up front* to convert a max over fibres int
 | `Λ_max ≤ n · average` | 20 bits | **yes** |
 | `Λ_max ≤ n² · average` | 40 bits | **yes** |
 | `Λ_max ≤ n⁶ · average` | 120 bits | **yes** |
-| `Λ_max ≤ (3/2)^n · average` | 613,378 bits | no |
+| `Λ_max ≤ (3/2)^n · average` | 613,377.6 bits | no |
 
 > **THE PRIZE IS EXACTLY THIS: prove `Λ_max ≤ poly(n) × annealed`, with the polynomial of degree
 > up to 6.** Anything polynomial fits comfortably; anything exponential in `n` misses by five

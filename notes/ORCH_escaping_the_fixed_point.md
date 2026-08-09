@@ -84,13 +84,19 @@ Set `ρ := q·log₂|F| / n`. Then `ρ = 1` says `covol(L) = vol(B)`: the expect
 short vectors is `Θ(1)`. That is the density at which sporadics stop being forced by volume and
 start being an arithmetic question.
 
-> **At the prize, `q·log₂|F| = 4096 × 256 = 1,048,576 = n` exactly, and at the middle layer
-> `ρ = 1.000010`.**
+> **At the prize, `q·log₂|F| = 4096 × 256 = 1,048,576 = n` exactly, so `ρ = 1` on the nose.**
+
+> **CORRECTION 2026-08-09: two different quantities were being called `ρ`.** This note previously
+> reported *"at the middle layer `ρ = 1.000010`"* directly after defining `ρ := q·log₂|F| / n`.
+> Under that definition `ρ` is **exactly 1** at the prize. The `1.000010` is
+> `q·log₂|F| / log₂C(n, n/2) = 1,048,576 / 1,048,565.674`, which uses the **layer size** rather than
+> `n` as the denominator. Both numbers are right; they are not the same quantity, and the note read
+> as though they were. Call the second one `ρ_layer` and keep them apart.
 
 So the knife edge the program identified by counting — `q` is *defined* by `q log₂|F| = n` — is
 the **critical-determinant curve of the congruence lattice against the cube**, at the largest
 layer `m = n/2`. That is *why* the prize sits there: it is the one place where the geometry of
-numbers stops deciding. (The residual `ρ − 1 ≈ 10⁻⁵` is the Stirling correction
+numbers stops deciding. (The residual `ρ_layer − 1 ≈ 10⁻⁵` is the Stirling correction
 `½log₂(πn/2)`; it is **not** the paper's `Θ(1/log|F|) = 1/256` gap, and I am not identifying the
 two.)
 

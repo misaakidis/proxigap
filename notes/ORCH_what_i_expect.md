@@ -64,15 +64,19 @@ evaluated at the prize:
 
   **`2^20 / 2^13 = 128`.**
 
-Against the banked ladder: the genericity ceiling is `gd(V) ≤ 127 = 128 − 1`, machine-checked; the
-refuting family sits at `j = n − q·129 = 1,048,576 − 4096×129 = 520,192` — **exactly the prize grid
-point**; and there are exactly 128 cosets of `μ_{8192}`, which is the char-0 span, while the killer
-uses 129 of the 256 cosets of `μ_{4096}`.
+Against the banked ladder: the refuting family sits at `j = n − q·129 = 1,048,576 − 4096×129 =
+520,192` — **exactly the prize grid point**; and there are exactly 128 cosets of `μ_{8192}`, which
+is the char-0 span, while the killer uses 129 of the 256 cosets of `μ_{4096}`.
 
-> **The 128 in the ladder and the 128 in the char-0 kernel are the same 128.** The obstruction
-> capping the genericity depth *is* the characteristic-zero coset sector, and the `−1` is the
-> normalisation. This was derived here from an `n = 16` measurement and lands on the banked
-> prize-scale constant with nothing fitted.
+> **CORRECTION 2026-08-09.** This paragraph said *"the genericity ceiling is `gd(V) ≤ 127 = 128 − 1`,
+> machine-checked"* and drew the reading *"the `−1` is the normalisation"*. **The banked ceiling is
+> 126, not 127.** `GDCeiling.lean` machine-checks `not_isRung_128` **and** `not_isRung_127`,
+> the latter precisely because this family puts `C(127,64) > 127` codewords inside rung 127's
+> radius. The `128 − 1` reading rested on the wrong number and is **withdrawn**.
+
+> **What survives, and it is the part that mattered:** the `128` of the char-0 kernel dimension and
+> the `128` of the coset span are the same `128`, and the ladder caps *because of* this family. The
+> identification is intact; the off-by-one gloss on top of it is not.
 
 ## 4. What I expect — REGISTERED
 
@@ -81,14 +85,22 @@ uses 129 of the 256 cosets of `μ_{4096}`.
 
 Grounds, in order of weight:
 
-1. **The upper bound is proven and the conjecture is the adjacent grid point.** There is nowhere
-   else for the answer to be unless an unknown obstruction exists strictly below capacity.
-2. **It is not a marginal call.** If the list at `j = 520192` is `≈ 127`, the prize's `ε*` is
-   generous by `2^121`. A conjecture with 121 bits of headroom is a different kind of bet from one
-   that is tight.
+1. ~~**The upper bound is proven and the conjecture is the adjacent grid point.**~~
+   **WITHDRAWN 2026-08-09** by the correction in §2: the proved ceiling is at `j = 522240`, which is
+   **2048 grid points away**, not adjacent. The answer may sit anywhere in that window. This was the
+   heaviest ground and it is gone; what replaces it is only that the window's *lower* end is where
+   the dyadic coset staircase last falls under budget (`experiments/orch_coset_staircase.py`).
+2. ~~**It is not a marginal call** — generous by `2^121`.~~
+   **WITHDRAWN** (earlier this session, restated here because the text still carried it): that
+   conflated the rung's guarantee `|Λ| ≤ 127` with the family's actual size `C(127,64) = 2^123.17`.
+   **The true margin is 4.83 bits.** This is a marginal call — it is the *most* marginal ground I
+   have, and it points the other way.
 3. **Every obstruction ever found is a coset family** — coset families, antipodal tails, the
-   rung-128 refutation — and the coset sector's dimension is exactly 128, which is exactly where
-   the ladder caps. The obstruction class looks closed.
+   rung-128 refutation — and the coset sector's dimension is exactly 128. The obstruction class
+   looks closed. *(Weakened 2026-08-09: the clause "which is exactly where the ladder caps" is
+   withdrawn with the `gd ≤ 127` error above — the ladder caps at 126, and it caps because of this
+   family rather than in agreement with it. What remains is the closure of the obstruction class,
+   which is an observation about the search history, not a theorem.)*
 4. **The measured phase diagram supports it**: below criticality the object is generic; above it,
    what survives is precisely the char-0 coset floor, which is small and structured.
 
@@ -96,9 +108,11 @@ Grounds, in order of weight:
 *not* derived from cosets. That is the single thing to look for, and finding it would move `δ*`
 strictly below capacity.
 
-**Confidence: moderate, and asymmetric.** I would bet on the *value* well above even odds. I would
-not bet on a proof appearing, and I want the distinction on the record: **I believe the answer and
-I have no route to it.** The route that would deliver it — the ST20 genericity ladder — is banked
+**Confidence: LOWERED AGAIN, 2026-08-09.** With grounds (1) and (2) both withdrawn, two of the four
+supports are gone and the two survivors are observations about search history rather than
+arguments. I would now say only: **more likely than not, and I would not be surprised to be wrong.**
+I would not bet on a proof appearing, and I want the distinction on the record: **I believe the
+answer and I have no route to it.** The route that would deliver it — the ST20 genericity ladder — is banked
 as refuted at rung 2 by explicit construction.
 
 ## 5. Standing
