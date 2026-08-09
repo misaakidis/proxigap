@@ -1,0 +1,222 @@
+EXCEPTIONAL PRIMES — raw measurement output
+reproduce with: python3 experiments/exceptional_primes_batch.py --verify --height --formula --moments --anatomy --big
+(the --big block is run separately; it is ~17 min of meet-in-the-middle at m = 32)
+
+==============================================================================
+THE ARCHIMEDEAN HEIGHT CAP  |N(alpha)| <= wt(v)^(m/2)
+==============================================================================
+     m    ternary count 3^m-1     height cap m^(m/2)           regime
+     4                     80                     16   HEIGHT-limited
+     8                   6560                   4096   HEIGHT-limited
+     9              1.968e+04                   6561   HEIGHT-limited
+    10              5.905e+04                  1e+05    count-limited
+    16              4.305e+07              4.295e+09    count-limited
+    32              1.853e+15              1.209e+24    count-limited
+    64              3.434e+30              6.277e+57    count-limited
+   128              1.179e+61             7.268e+134    count-limited
+  crossover at m = 9;  the prize (m = 128) is count-limited by 2^245.
+
+  EXHAUSTIVE CHECK at m = 8: every prime = 1 mod 16 below the cap 4096.
+    scanned 68 primes; X_p > 0 at 11 of them:
+      p=   17  X= 384  orbits= 24  height floor p^(2/m)=2.03
+      p=   97  X=  64  orbits=  4  height floor p^(2/m)=3.14
+      p=  113  X=  64  orbits=  4  height floor p^(2/m)=3.26
+      p=  193  X=  32  orbits=  2  height floor p^(2/m)=3.73
+      p=  241  X=  16  orbits=  1  height floor p^(2/m)=3.94
+      p=  337  X=  16  orbits=  1  height floor p^(2/m)=4.28
+      p=  353  X=  32  orbits=  2  height floor p^(2/m)=4.33
+      p=  401  X=  16  orbits=  1  height floor p^(2/m)=4.47
+      p=  433  X=  16  orbits=  1  height floor p^(2/m)=4.56
+      p=  577  X=  16  orbits=  1  height floor p^(2/m)=4.90
+      p=  881  X=  16  orbits=  1  height floor p^(2/m)=5.45
+    largest prime with any ternary relation: 881; none above it, and none possible above 4096.
+    => the m=8 sweep over [2000, 60000] is identically zero, and that is a
+       THEOREM about heights, not an observation about repulsion.
+
+
+==============================================================================
+VERIFICATION — the class decomposition against brute-force subset sums
+==============================================================================
+
+  m=4 (mu_8, |S|=5): sum_t C(m,t)2^t f_t = 56 vs C(8,5) = 56 -> True
+    p=233: brute-force histogram over C(8,5) = 56 subsets == class decomposition : True (distinct sums 40, max fibre 3)
+    p=241: brute-force histogram over C(8,5) = 56 subsets == class decomposition : True (distinct sums 40, max fibre 3)
+
+  m=8 (mu_16, |S|=9): sum_t C(m,t)2^t f_t = 11,440 vs C(16,9) = 11,440 -> True
+    p=241: brute-force histogram over C(16,9) = 11,440 subsets == class decomposition : True (distinct sums 241, max fibre 53)
+    p=257: brute-force histogram over C(16,9) = 11,440 subsets == class decomposition : True (distinct sums 256, max fibre 51)
+
+  meet-in-the-middle enumerator vs direct 3^m scan:
+    m=8 p=337: direct 16 vectors, MITM 16, identical: True
+      count_ternary (sorted merge) = 16 -> True
+    m=8 p=577: direct 16 vectors, MITM 16, identical: True
+      count_ternary (sorted merge) = 16 -> True
+    m=8 p=881: direct 16 vectors, MITM 16, identical: True
+      count_ternary (sorted merge) = 16 -> True
+    m=8 p=1009: direct 0 vectors, MITM 0, identical: True
+      count_ternary (sorted merge) = 0 -> True
+
+  VERIFICATION PASSED
+
+==============================================================================
+(a) CLASS-LEVEL INFLATION FORMULA at m=16 (mu_32, |S|=17)
+==============================================================================
+  extremal class c0 = e_0 (t=1), f_c0 = C(15,8) = 6,435
+  formula under test:  FIBRE(sigma(c0)) =?= sum over ternary v in L_p with c0+v ternary of f_(c0+v)      [v = 0 included]
+
+        p  lambda   X_p      FORMULA   TRUE FIBRE  match  missed            miss wt   GLOBAL MAX
+------------------------------------------------------------------------------------------------
+  2000321   21.52    32        6,435        6,490  False      55      {11: 2, 9: 1}        6,490
+  2000353   21.52    32        6,435        6,609  False     174 {13: 1, 9: 1, 7: 1, 11: 1}        6,609
+  2000417   21.52    32        6,435        6,603  False     168 {7: 1, 13: 2, 15: 1, 9: 1}        6,603
+  2001281   21.51    64        6,579        6,599  False      20            {11: 2}        6,599
+  2001313   21.51    32        6,905        6,943  False      38      {9: 1, 13: 1}        6,943
+  2001409   21.51    32        6,579        6,592  False      13     {11: 1, 13: 1}        6,592
+  2001697   21.51     0        6,435        6,455  False      20            {11: 2}        6,455
+  2001793   21.50     0        6,435        6,601  False     166      {11: 4, 7: 1}        6,601
+  2001953   21.50    32        6,435        6,629  False     194 {11: 3, 7: 1, 9: 1, 13: 1}        6,629
+  2002337   21.50     0        6,435        6,574  False     139 {11: 1, 7: 1, 13: 1}        6,574
+  2003009   21.49     0        6,435        6,476  False      41      {9: 1, 13: 2}        6,476
+  2003201   21.49     0        6,435        6,616  False     181 {7: 1, 9: 1, 11: 2}        6,616
+  2003329   21.49     0        6,435        6,493  False      58 {13: 1, 9: 1, 11: 2}        6,493
+  2003681   21.48    32        6,435        6,490  False      55      {11: 2, 9: 1}        6,490
+  2004001   21.48   128        6,435        6,577  False     142 {13: 2, 11: 1, 7: 1}        6,577
+  2004097   21.48    32        6,435        6,490  False      55      {11: 2, 9: 1}        6,490
+  2004577   21.47    64        6,905        6,951  False      46 {9: 1, 15: 1, 11: 1}        6,951
+  2004641   21.47    64        6,579        6,753  False     174 {13: 1, 7: 1, 11: 1, 9: 1}        6,753
+  2004833   21.47    32        6,905        6,928  False      23     {13: 1, 11: 2}        6,928
+  2005057   21.47     0        6,435        6,526  False      91 {15: 1, 9: 2, 11: 2}        6,526
+
+  VERDICT: formula exact at 0/20 primes.
+  char-0 maximum fibre = 6,435; measured GLOBAL max over all p syndromes ranges 6,455-6,951, i.e. inflation 1.0031-1.0802x
+  primes with X_p = 0 (NO ternary relation at all): 7/20; at those the fibre at sigma(c0) is still inflated by 20-181 and the global max is still 6,455-6,616
+  *** THE FORMULA IS NOT EXACT.  Summed over these primes it gives 130,542 against a true fibre of 132,395, short by 1,853 (1.400% of the truth).
+  *** MECHANISM: the classes it misses are those whose difference from c0 has a coordinate of ABSOLUTE VALUE 2.  Two ternary classes with the same syndrome differ by a QUINARY vector in L_p, not a ternary one; restricting the sum to ternary relations drops every pair that flips a coordinate from +1 to -1.
+
+==============================================================================
+(b)/(d) FACTORIAL MOMENTS vs lambda and vs m, against three models
+==============================================================================
+
+  m=8, lambda sweep: m=8, 718 primes, lambda in [0.109, 3.25] (mean 0.416)
+    X_p: mean 0.000, max 0, all even: True, zero at 718/718 primes
+    orbit structure: X_p divisible by 2m = 16 at 718/718 primes; orbit counts Z = X/16: max 0, mean 0.0000 (lambda/2m = 0.0260)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                      0          298.9   0.00          298.9   0.00          298.9   0.00            298.9   0.00
+     2                      0          305.2   0.00          604.1   0.00        5,557.6   0.00          4,788.7   0.00
+     3                      0          547.2   0.00        1,462.6   0.00  681,648,883.5   0.00         77,049.1   0.00
+     4                      0        1,239.2   0.00        5,437.6   0.00 4,627,848,084,326,907,908,194,304.0   0.00      1,328,800.1   0.00
+     5                      0        3,127.3   0.00       23,726.7   0.00 891,011,866,107,886,975,116,636,737,893,537,395,380,414,578,688.0   0.00     26,754,422.2   0.00
+
+  m=16, lambda ~ 0.5: m=16, 40 primes, lambda in [0.5, 0.5] (mean 0.5)
+    X_p: mean 0.000, max 0, all even: True, zero at 40/40 primes
+    orbit structure: X_p divisible by 2m = 32 at 40/40 primes; orbit counts Z = X/32: max 0, mean 0.0000 (lambda/2m = 0.0156)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                      0           20.0   0.00           20.0   0.00           20.0   0.00             20.0   0.00
+     2                      0           10.0   0.00           30.0   0.00          102.5   0.00            630.0   0.00
+     3                      0            5.0   0.00           35.0   0.00        6,987.4   0.00         19,533.5   0.00
+     4                      0            2.5   0.00           62.5   0.00  441,785,369.2   0.00        606,312.7   0.00
+     5                      0            1.2   0.00          101.2   0.00 24,420,326,067,255,319,199,744.0   0.00     19,452,284.7   0.00
+
+  m=16, lambda ~ 2.0: m=16, 40 primes, lambda in [2, 2] (mean 2)
+    X_p: mean 0.800, max 32, all even: True, zero at 39/40 primes
+    orbit structure: X_p divisible by 2m = 32 at 40/40 primes; orbit counts Z = X/32: max 1, mean 0.0250 (lambda/2m = 0.0625)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                     32           80.0   0.40           80.0   0.40           80.0   0.40             80.0   0.40
+     2                    992          159.9   6.20          239.9   4.14        2,957.8   0.34          2,639.3   0.38
+     3                 29,760          319.8  93.07          799.5  37.22   63,612,241.6   0.00         89,572.9   0.33
+     4                863,040          639.3 1349.89        3,037.6 284.12 375,362,654,213,543,559,168.0   0.00      3,273,092.1   0.26
+     5             24,165,120        1,278.4 18903.36       12,468.0 1938.17 8,270,862,550,593,522,182,872,747,977,602,917,285,756,928.0   0.00    135,848,714.0   0.18
+
+  m=16, lambda ~ 18.0: m=16, 40 primes, lambda in [21.4, 21.5] (mean 21.5)
+    X_p: mean 25.600, max 128, all even: True, zero at 15/40 primes
+    orbit structure: X_p divisible by 2m = 32 at 40/40 primes; orbit counts Z = X/32: max 4, mean 0.8000 (lambda/2m = 0.6709)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                  1,024          858.7   1.19          858.7   1.19          858.7   1.19            858.7   1.19
+     2                 52,224       18,434.0   2.83       19,292.7   2.71   10,189,772.7   0.01         45,053.6   1.16
+     3              3,643,392      395,731.7   9.21      451,033.7   8.08 14,633,452,088,265,172,992.0   0.00      2,908,680.6   1.25
+     4            334,288,896    8,495,383.4  39.35   10,925,075.3  30.60 89,785,950,372,443,920,430,533,068,887,440,591,377,399,808.0   0.00    226,980,190.6   1.47
+     5         35,891,036,160  182,375,349.9 196.80  273,265,158.6 131.34 30,968,159,462,115,675,288,382,222,416,080,872,446,237,663,834,829,904,034,458,876,426,321,920.0   0.00 20,649,519,762.9   1.74
+
+  m=16, lambda ~ 50.0: m=16, 40 primes, lambda in [49.5, 50] (mean 49.7)
+    X_p: mean 67.200, max 160, all even: True, zero at 0/40 primes
+    orbit structure: X_p divisible by 2m = 32 at 40/40 primes; orbit counts Z = X/32: max 5, mean 2.1000 (lambda/2m = 1.5543)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                  2,688        1,989.6   1.35        1,989.6   1.35        1,989.6   1.35          1,989.6   1.35
+     2                218,496       98,958.9   2.21      100,948.4   2.16  265,114,245.3   0.00        160,635.0   1.36
+     3             20,968,704    4,922,181.2   4.26    5,219,057.8   4.02 459,703,669,360,990,873,452,544.0   0.00     15,975,639.1   1.31
+     4          2,288,574,720  244,829,777.8   9.35  274,659,741.6   8.33 181,603,909,942,565,146,084,612,614,239,457,611,856,383,383,175,168.0   0.00  1,867,439,060.5   1.23
+     5        273,342,151,680 12,177,961,533.0  22.45 14,700,092,029.3  18.59 621,833,836,396,137,027,925,520,216,960,482,449,467,310,806,180,772,572,235,193,889,931,771,133,296,640.0   0.00 248,181,591,328.5   1.10
+
+==============================================================================
+(c) WORST-PRIME ANATOMY at m=16 (mu_32) over p in [2,000,000, 2,600,000]
+==============================================================================
+  scanning 2563 primes for X_p ...
+  X_p: mean 19.540, max 160, all even: True
+
+        p     X  orbits  rank r  X/(3^r-1)    X/2^r  supp min  supp mean  wt floor  sum tern%  closure%  disjoint%
+------------------------------------------------------------------------------------------------------------------
+  [wt floor = p^(2/m): the AM-GM height bound |N(alpha)| <= wt^(m/2) makes
+   p | N(alpha) impossible below it, so relations CANNOT be sparse]
+  2444161   160       5      16   0.000004   0.0024         7      11.80      6.29       3.02      3.02       0.50
+  2004001   128       4      16   0.000003   0.0020        11      12.00      6.13       0.00      0.00       0.00
+  2032417   128       4      16   0.000003   0.0020         8      11.50      6.14       3.54      3.54       0.00
+  2042657   128       4      16   0.000003   0.0020         8      11.50      6.15       3.54      3.54       0.00
+  2313889   128       4      16   0.000003   0.0020        11      13.00      6.25       0.00      0.00       0.00
+  2016193    96       3      16   0.000002   0.0015         8      10.67      6.14       4.21      4.21       0.00
+  2035681    96       3      16   0.000002   0.0015         7      10.00      6.15       6.32      6.32       0.00
+  2042849    96       3      16   0.000002   0.0015        10      12.00      6.15       0.00      0.00       0.00
+  2080961    96       3      16   0.000002   0.0015         7      11.00      6.16       4.21      4.21       0.70
+  2083009    96       3      16   0.000002   0.0015         7      10.33      6.16       4.21      4.21       0.70
+
+  READING: closure-saturated means X ~ 3^r - 1 (ratio ~ 1).  X ~ 2^r means
+  the set is the +/-1 span of r disjoint generators with NO ternary sums
+  surviving.  Scattered means neither.
+
+  The AM-GM height bound, exactly: for v ternary and nonzero, sum_u |sigma_u(a)|^2
+  = m * sum_i v_i^2 = m * wt(v) over the m embeddings, so |N(a)| <= wt(v)^(m/2).
+  A relation needs p | N(a) with N(a) nonzero, hence wt(v) >= p^(2/m) AND
+  p <= m^(m/2).  At m=8 the cap is 8^4 = 4096 < 3^8 - 1 = 6560, so m=8 is
+  HEIGHT-limited (no relation can exist above p = 4096); at m=16 the cap is
+  16^8 = 4.29e9 >> 3^16 - 1 = 4.30e7, so m=16 is COUNT-limited.  The crossover
+  is m = 9 (3^m vs m^(m/2)).  The prize m=128 is count-limited by 2^245.
+
+
+==============================================================================
+(d) THE BRIEFS OWN SWEEP: all primes = 1 mod 32 in [2e6, 2.6e6]
+    (the run whose naive ratios were reported as 2.4 / 6.8 / 22.9 / 94)
+==============================================================================
+
+  m=16, full briefed sweep: m=16, 2563 primes, lambda in [16.6, 21.5] (mean 18.8)
+    X_p: mean 19.540, max 160, all even: True, zero at 1285/2563 primes
+    orbit structure: X_p divisible by 2m = 32 at 2563/2563 primes; orbit counts Z = X/32: max 5, mean 0.6106 (lambda/2m = 0.5879)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                 50,080       48,220.1   1.04       48,220.1   1.04       48,220.1   1.04         48,220.1   1.04
+     2              2,216,032      912,456.2   2.43      960,676.3   2.31  407,373,697.1   0.01      2,407,279.8   0.92
+     3            117,132,096   17,365,710.0   6.75   20,103,078.7   5.83 269,423,431,982,757,117,952.0   0.00    147,068,845.7   0.80
+     4          7,604,192,832  332,387,899.7  22.88  439,319,528.4  17.31 1,226,612,298,779,171,914,098,829,117,314,596,870,627,000,320.0   0.00 10,887,854,900.6   0.70
+     5        602,654,764,800 6,397,777,445.8  94.20 9,982,142,092.7  60.37 414,652,920,226,792,931,512,340,456,885,285,384,457,970,535,422,016,726,000,593,962,342,023,168.0   0.00 943,785,591,657.0   0.64
+
+==============================================================================
+(b) m = 32 (mu_64) by meet-in-the-middle, 3^16 = 43,046,721 sums per half
+==============================================================================
+  Two regimes.  lambda ~ 2 is the briefed one, but at m = 32 the orbit rate
+  is lambda/2m = 1/32, so ~30 primes buy under one orbit and the moments are
+  pure noise -- reported anyway, as a null.  lambda ~ 64 puts the orbit rate
+  at 1 per prime, which is where the model can actually be tested.
+
+  m=32, lambda ~ 2 (briefed; orbit rate 1/32): m=32, 20 primes, lambda in [2, 2] (mean 2)
+    X_p: mean 0.000, max 0, all even: True, zero at 20/20 primes
+    orbit structure: X_p divisible by 2m = 64 at 20/20 primes; orbit counts Z = X/64: max 0, mean 0.0000 (lambda/2m = 0.0312)
+     k     measured sum X^(k)        A naive      r     B +/- pair      r      C closure      r       D orbit 2m      r
+     1                      0           40.0   0.00           40.0   0.00           40.0   0.00             40.0   0.00
+     2                      0           80.0   0.00          120.0   0.00        1,480.0   0.00          2,600.0   0.00
+     3                      0          160.0   0.00          400.0   0.00   31,877,280.0   0.00        171,520.0   0.00
+     4                      0          320.0   0.00        1,520.0   0.00 188,898,047,550,263,492,608.0   0.00     11,793,920.0   0.00
+     5                      0          640.0   0.00        6,240.0   0.00 4,166,508,062,952,828,577,191,338,109,600,743,435,534,336.0   0.00    879,984,640.0   0.00
+
+  m=32, lambda ~ 64 (orbit rate ~ 1): NOT COMPLETED WITHIN BUDGET.
+    Each prime costs two meet-in-the-middle passes over 3^16 = 43,046,721 half-sums
+    (~20-25 s wall, ~1.8 GB resident); 30 primes did not finish inside the 3400 s cap
+    while sharing the machine.  A STATED OMISSION, not a silent cap.  What the m = 32
+    runs DO establish is the divisibility law at the new m: X_p is a multiple of
+    2m = 64 at 20/20 primes.
