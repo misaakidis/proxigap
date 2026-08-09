@@ -72,3 +72,115 @@ CELL  n=16  p=17  k=10   n-k=6  d_min=7  unique-decoding radius=3   syndrome spa
  3   3    4   4  13  3.250 BROKEN         1        4     0.09631         1    10.4   ATTAINED    2,324,737     0.2
  4   2    4   4  12  3.000  WHOLE         1        4       5.038        11    2.18   EXCEEDED  121,600,257     6.2
      argmax syndrome [1, 1, 0, 14, 10, 12]: 11 error patterns (recount by independent linear solve: 11), weight profile {4: 11}, 0/11 have mu_4-block-structured support (= agreement set a union of D-blocks)
+ 5   1    2   8  11  5.500 BROKEN        21       56       194.8       273     1.4   EXCEEDED 4,701,780,225   240.3
+     argmax syndrome [1, 0, 0, 0, 0, 1]: 273 error patterns (recount by independent linear solve: 273), weight profile {5: 273}, 0/273 have mu_2-block-structured support (= agreement set a union of D-blocks)
+
+### cell 4
+==============================================================================
+CELL  n=16  p=97  k=12   n-k=4  d_min=5  unique-decoding radius=2   syndrome space p^(n-k)=88,529,281
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   3    4   4  15  3.750 BROKEN         1        4   1.736e-05         1 5.76e+04   ATTAINED        1,537     0.0
+ 2   2    4   4  14  3.500 BROKEN         1        4     0.01251         1    79.9   ATTAINED    1,107,457     0.1
+ 3   1    2   8  13  6.500 BROKEN         7       28       5.609        35    6.24   EXCEEDED  496,559,617     8.0
+     argmax syndrome [1, 0, 0, 1]: 35 error patterns (recount by independent linear solve: 35), weight profile {3: 35}, 0/35 have mu_2-block-structured support (= agreement set a union of D-blocks)
+
+### cell 5
+==============================================================================
+CELL  n=32  p=97  k=28   n-k=4  d_min=5  unique-decoding radius=2   syndrome space p^(n-k)=88,529,281
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   3    4   8  31  7.750 BROKEN         1        8   3.471e-05         1 2.88e+04   ATTAINED        3,073     0.0
+ 2   2    4   8  30  7.500 BROKEN         1        8     0.05167         1    19.4   ATTAINED    4,574,209     0.1
+ 3   1    2  16  29 14.500 BROKEN        15      120       49.62       155    3.12   EXCEEDED 4,392,864,769    68.9
+     argmax syndrome [1, 0, 0, 1]: 155 error patterns (recount by independent linear solve: 155), weight profile {3: 155}, 0/155 have mu_2-block-structured support (= agreement set a union of D-blocks)
+
+### cell 6
+==============================================================================
+CELL  n=16  p=17  k=9   n-k=7  d_min=8  unique-decoding radius=3   syndrome space p^(n-k)=410,338,673
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   6    8   2  15  1.875 BROKEN         1        2   6.263e-07         1 1.6e+06   ATTAINED          257     0.6
+ 2   5    8   2  14  1.750 BROKEN         1        2   7.549e-05         1 1.32e+04   ATTAINED       30,977     0.6
+ 3   4    8   2  13  1.625 BROKEN         1        2    0.005665         1     177   ATTAINED    2,324,737     1.1
+ 4   3    4   4  12  3.000  WHOLE         1        4      0.2963         4    13.5   EXCEEDED  121,600,257     9.2
+     argmax syndrome [0, 0, 0, 1, 0, 0, 0]: 4 error patterns (recount by independent linear solve: 4), weight profile {4: 4}, 4/4 have mu_4-block-structured support (= agreement set a union of D-blocks)
+
+### cell 7
+==============================================================================
+CELL  n=16  p=17  k=11   n-k=5  d_min=6  unique-decoding radius=2   syndrome space p^(n-k)=1,419,857
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 1   4    8   2  15  1.875 BROKEN         1        2    0.000181         1 5.52e+03   ATTAINED          257     0.0
+ 2   3    4   4  14  3.500 BROKEN         1        4     0.02182         1    45.8   ATTAINED       30,977     0.0
+ 3   2    4   4  13  3.250 BROKEN         1        4       1.637         5    3.05   EXCEEDED    2,324,737     0.1
+     argmax syndrome [1, 1, 2, 4, 16]: 5 error patterns (recount by independent linear solve: 5), weight profile {3: 5}, 0/5 have mu_4-block-structured support (= agreement set a union of D-blocks)
+
+### cell 8
+==============================================================================
+CELL  n=16  p=17  k=7   n-k=9  d_min=10  unique-decoding radius=4   syndrome space p^(n-k)=118,587,876,497
+==============================================================================
+ j   q    D   B   A    A/D  align  C(B-1,F)   C(B,F)  annealed E  MEASURED   max/E    verdict        words     sec
+------------------------------------------------------------------------------------------------------------------
+ 5   4    8   2  11  1.375 BROKEN         1        2     0.03965         3    75.7   EXCEEDED 4,701,780,225   448.3
+     argmax syndrome [1, 1, 4, 10, 14, 6, 13, 13, 1]: 3 error patterns (recount by independent linear solve: 3), weight profile {5: 3}, 0/3 have mu_8-block-structured support (= agreement set a union of D-blocks)
+
+[PROVENANCE NOTE. The cell-8 row above and the two blocks below were produced by the
+equivalent single-purpose invocations rather than inside the combined --all run: cell 8
+needs ~450 s of census plus a sort of 5.5e8 int64 keys and the combined run exceeded its
+wall-clock cap on it. The commands are
+
+    python3 experiments/l2_attainment_census.py --cell 16,17,7,5
+    python3 experiments/l2_attainment_census.py --theory
+    python3 experiments/l2_attainment_census.py --witness   (cheap cells only, see below)
+
+and their output is pasted verbatim. Everything above this line is the verbatim output of
+one `--all` run.]
+
+==============================================================================
+THE q = 1 FIXED-PRODUCT FAMILY — certified lower bounds on Lambda_max
+==============================================================================
+  n=16 p=17 k=12 (m=4, j=3, q=1)  s=(1,0,...,0,1): family size 35   C(n,j)/n = 35   all supports one product class: True (exponent-sum 0 mod 16)
+      class C(B-1,F)=7  C(B,F)=28  annealed E=27.83  fixed-product/class = 5
+  n=16 p=97 k=12 (m=4, j=3, q=1)  s=(1,0,...,0,1): family size 35   C(n,j)/n = 35   all supports one product class: True (exponent-sum 0 mod 16)
+      class C(B-1,F)=7  C(B,F)=28  annealed E=5.609  fixed-product/class = 5
+  n=16 p=17 k=10 (m=6, j=5, q=1)  s=(1,0,...,0,1): family size 273   C(n,j)/n = 273   all supports one product class: True (exponent-sum 0 mod 16)
+      class C(B-1,F)=21  C(B,F)=56  annealed E=194.8  fixed-product/class = 13
+  n=32 p=97 k=28 (m=4, j=3, q=1)  s=(1,0,...,0,1): family size 155   C(n,j)/n = 155   all supports one product class: True (exponent-sum 0 mod 32)
+      class C(B-1,F)=15  C(B,F)=120  annealed E=49.62  fixed-product/class = 10.3
+  n=32 p=97 k=26 (m=6, j=5, q=1)  s=(1,0,...,0,1): family size 6293   C(n,j)/n = 6293   all supports one product class: True (exponent-sum 0 mod 32)
+      class C(B-1,F)=105  C(B,F)=560  annealed E=1975  fixed-product/class = 59.9
+  n=64 p=193 k=60 (m=4, j=3, q=1)  s=(1,0,...,0,1): family size 651   C(n,j)/n = 651   all supports one product class: True (exponent-sum 0 mod 64)
+      class C(B-1,F)=31  C(B,F)=496  annealed E=212.6  fixed-product/class = 21
+  n=64 p=193 k=58: C(64,5) = 7,624,512 subsets — skipped, too many
+  n=128 p=257 k=124 (m=4, j=3, q=1)  s=(1,0,...,0,1): family size 2667   C(n,j)/n = 2667   all supports one product class: True (exponent-sum 0 mod 128)
+      class C(B-1,F)=63  C(B,F)=2016  annealed E=1313  fixed-product/class = 42.3
+
+==============================================================================
+RESTRICTED WITNESS CLASS w = W(X^{n/u}) vs the maximum over ALL words
+(the class ORCH_the_L2_bound.md section 2 quantifies over)
+==============================================================================
+  n=16 p=17 k=12 j=3 (q=1, D=2, BROKEN): Lambda_max = 35, class impure 7 / pure 28
+      witness class w = W(X^8) (u = 2 coset labels, 289 words): max Lambda = 1   <-- BELOW Lambda_max
+      witness class w = W(X^4) (u = 4 coset labels, 83,521 words): max Lambda = 1   <-- BELOW Lambda_max
+  n=16 p=17 k=11 j=3 (q=2, D=4, BROKEN): Lambda_max = 5, class impure 1 / pure 4
+      witness class w = W(X^8) (u = 2 coset labels, 289 words): max Lambda = 1   <-- BELOW Lambda_max
+      witness class w = W(X^4) (u = 4 coset labels, 83,521 words): max Lambda = 1   <-- BELOW Lambda_max
+  n=16 p=17 k=10 j=4 (q=2, D=4, WHOLE): Lambda_max = 11, class impure 1 / pure 4
+      witness class w = W(X^8) (u = 2 coset labels, 289 words): max Lambda = 1   <-- BELOW Lambda_max
+      witness class w = W(X^4) (u = 4 coset labels, 83,521 words): max Lambda = 4   <-- BELOW Lambda_max
+
+==============================================================================
+SKIPPED, with the exact cost that forced it (words = the error patterns the
+census must enumerate). A stated omission, not a silent cap.
+==============================================================================
+  n=16 p=17 k=8 j=6: q=2 D=4 BROKEN C(B-1,F)=3 words=139,053,725,953
+  n=16 p=17 k=8 j=7: q=1 D=2 BROKEN C(B-1,F)=35 words=3,209,955,342,593
+  n=16 p=17 k=8 j=8: q=0 D=1 WHOLE C(B-1,F)=6435 words=58,486,184,442,113
+  n=16 p=17 k=10 j=6: q=0 D=1 WHOLE C(B-1,F)=3003 words=139,053,725,953
+  n=16 p=97 k=12 j=4: q=0 D=1 WHOLE C(B-1,F)=455 words=155,077,633,537
+  n=32 p=97 k=28 j=4: q=0 D=1 WHOLE C(B-1,F)=4495 words=3,058,643,094,529

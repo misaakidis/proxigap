@@ -8,8 +8,8 @@
 `ORCH_REALIGNMENT.md` §3, priced in `ORCH_the_road_to_publication.md` §2 as "decidable at
 small `n` by exhaustive search, which makes it the cheapest open obligation in the entire
 program", and derived analytically for one witness class in `ORCH_the_L2_bound.md` §2.
-Tool: `experiments/l2_attainment_census.py` (`--verify`, `--all`, `--theory`). Raw output:
-`notes/data_l2_attainment.txt`. Every count below is EXACT and EXHAUSTIVE over all `p^n`
+Tool: `experiments/l2_attainment_census.py` (`--verify`, `--all`, `--theory`, `--witness`). Raw output:
+`notes/data_l2_attainment.txt` (verbatim run output; the cell-8, `--theory` and `--witness` blocks were produced by their own invocations because the combined `--all` run exceeded its wall clock on cell 8, and the file says so at that point). Every count below is EXACT and EXHAUSTIVE over all `p^n`
 received words. Nothing is sampled and nothing is fitted.*
 
 **BIT-GAIN 0.0000.** Nothing here bounds `Λ_max` at the prize and `δ*` is not moved.
@@ -120,12 +120,12 @@ code would give. `max/E` is the corpus's own power statistic (`FALSIFIER.SEARCH.
 | n=16 p=17 k=8 | 3 | 5 | 8 | 2 | 13 | BROKEN | 1 | 2 | 3.3e−4 | **1** | 3.0e3 | ATTAINED | vac |
 | n=16 p=17 k=8 | 4 | 4 | 8 | 2 | 12 | BROKEN | 1 | 2 | 0.0174 | **1** | 57.4 | ATTAINED | vac |
 | **n=16 p=17 k=8** | **5** | **3** | **4** | **4** | **11** | **BROKEN** | **3** | **6** | **0.674** | **6** | **8.9** | **EXCEEDED** | **YES** |
-| n=16 p=17 k=9 | 1 | 6 | 8 | 2 | 15 | BROKEN | 1 | 2 | — | **1** | — | ATTAINED | vac |
-| n=16 p=17 k=9 | 2 | 5 | 8 | 2 | 14 | BROKEN | 1 | 2 | — | **1** | — | ATTAINED | vac |
+| n=16 p=17 k=9 | 1 | 6 | 8 | 2 | 15 | BROKEN | 1 | 2 | 6.3e−7 | **1** | 1.6e6 | ATTAINED | vac |
+| n=16 p=17 k=9 | 2 | 5 | 8 | 2 | 14 | BROKEN | 1 | 2 | 7.5e−5 | **1** | 1.3e4 | ATTAINED | vac |
 | n=16 p=17 k=9 | 3 | 4 | 8 | 2 | 13 | BROKEN | 1 | 2 | 0.0057 | **1** | 177 | ATTAINED | vac |
 | **n=16 p=17 k=9** | **4** | **3** | **4** | **4** | **12** | **WHOLE** | **1** | **4** | **0.296** | **4** | **13.5** | **EXCEEDED** | **YES (control)** |
-| n=16 p=17 k=11 | 1 | 3 | 4 | 4 | 15 | BROKEN | 1 | 4 | — | **1** | — | ATTAINED | vac |
-| n=16 p=17 k=11 | 2 | 2 | 4 | 4 | 14 | BROKEN | 1 | 4 | — | **1** | — | ATTAINED | vac |
+| n=16 p=17 k=11 | 1 | 4 | 8 | 2 | 15 | BROKEN | 1 | 2 | 1.8e−4 | **1** | 5.5e3 | ATTAINED | vac |
+| n=16 p=17 k=11 | 2 | 3 | 4 | 4 | 14 | BROKEN | 1 | 4 | 0.0218 | **1** | 45.8 | ATTAINED | vac |
 | n=16 p=17 k=11 | 3 | 2 | 4 | 4 | 13 | BROKEN | 1 | 4 | 1.64 | **5** | 3.05 | EXCEEDED | marginal |
 | **n=16 p=17 k=7** | **5** | **4** | **8** | **2** | **11** | **BROKEN** | **1** | **2** | **0.0396** | **3** | **75.7** | **EXCEEDED** | **YES** |
 
@@ -182,7 +182,7 @@ whole blocks; **4/4 are block-structured**. `C(B,⌊A/D⌋) = C(4,3) = 4`, attai
 the coset family, with nothing else in the fibre.
 
 This is the positive control the brief asked for, and it is much sharper than the one the
-brief named (see §4.4).
+brief named (see §4.6).
 
 ### 4.3 At broken radii the truth is at least the PURE branch, and at the strongest-power cell it exceeds it
 
@@ -207,16 +207,22 @@ Three readings, in decreasing confidence:
    coset family reappearing — the six weight-5 supports straddle two or three `μ₄`-blocks
    each and meet pairwise in exactly one point (14 of 15 pairs) or not at all (1 pair).
 
-**Against `ORCH_the_L2_bound.md` §2's derivation.** Its conclusion — the broken radius buys
-nothing — is *confirmed for the witness class it quantifies over* in the one place I can
-see it (`k=8, j=5`, where the count sits exactly at the aligned value `C(B,F)` and does not
-rise), and **contradicted as a statement about `Λ_max`**, which quantifies over all
-witnesses: at `k=7, j=5` and `k=11, j=3` the broken radius buys a factor 1.5 and 1.25 over
-the pure branch and 3 and 5 over the impure one. **The restriction to `w = W(X^{n/u})` is
-load-bearing, not cosmetic.** The overdetermination count ("one root against `q` conditions,
-overdetermined by `q−1`") is a correct statement about *that* witness's `g`-polynomial; it
-does not bound the maximum over witnesses, because the extremal witnesses at these cells
-are not of that form.
+**Against `ORCH_the_L2_bound.md` §2's derivation.** The census does not measure that
+note's restricted witness class — it measures the maximum over all `w` — so it can neither
+confirm nor refute the derivation *on its own terms*. §4.5 measures the restricted class
+directly and separately. What the three rows above do settle is the **extension** of the
+derivation's conclusion from `Λ(W(X^{n/u}), j)` to `Λ_max(j)`:
+
+> **That extension is false at small `n`.** At `k=7, j=5` and `k=11, j=3` the broken radius
+> buys a factor 1.5 and 1.25 over the *pure* branch and 3 and 5 over the impure one, and
+> the witnesses that do it are not block-structured, hence not of the form `W(X^{n/u})`.
+> **The restriction to `w = W(X^{n/u})` is load-bearing, not cosmetic.**
+
+The overdetermination count ("one root against `q` conditions, overdetermined by `q−1`") is
+a statement about *that* witness's `g`-polynomial. It does not bound the maximum over
+witnesses, because the extremal witnesses at these cells are not of that form — and that
+matters directly, because `ORCH_the_L2_bound.md`'s downstream move (predicting `δ*` shifts
+to `1/2 − 1/512 − 2^−20`) treats the witness-class theorem as a statement about `Λ_max`.
 
 ### 4.4 THE LOUD ONE: at `q = 1` a characteristic-free family beats BOTH branches, and its lead grows like `n`
 
@@ -291,7 +297,33 @@ the two maxima can be compared inside one census: build the full syndrome→coun
 (unnormalised, feasible at `n−k ≤ 6`) and look the restricted class up inside it
 (`--witness`).
 
-PLACEHOLDER-WITNESS
+The class the census should be compared against is the one matching the cell's own block
+size: `w` constant on the cosets of `μ_D`, i.e. **`u = n/D`**.
+
+| cell | `q` | `D` | align | class impure | class pure | `u = n/D` | max `Λ` over `w = W(X^{n/u})` | `Λ_max` (all `w`) |
+|---|---|---|---|---|---|---|---|---|
+| n=16 p=17 k=11 j=3 | 2 | 4 | **BROKEN** | **1** | 4 | **4** (83,521 words) | **1** | **5** |
+| n=16 p=17 k=10 j=4 | 2 | 4 | **WHOLE** | 1 | **4** | **4** (83,521 words) | **4** | **11** |
+| n=16 p=17 k=12 j=3 | 1 | 2 | BROKEN | 7 | 28 | 8 — `p^8 = 7e9`, **not enumerable** | (u=4: 1; u=2: 1) | 35 |
+
+Read the first two rows together and the derivation is **confirmed exactly, on its own
+terms**:
+
+> **The restricted witness class attains the class two-branch value on the nose — the
+> PURE branch at an aligned radius (`4 = C(4,3)`), the IMPURE branch at a broken one
+> (`1 = C(3,3)`). The broken radius buys that witness class nothing, precisely as
+> `ORCH_the_L2_bound.md` §2 derives.**
+
+And read against the last column, the extension to `Λ_max` fails just as exactly:
+`5` against `1` at the broken radius, `11` against `4` at the aligned one. **The
+derivation is right about its witnesses and the witnesses are not extremal.**
+
+Two honest limits on this sub-experiment. The `q = 1` cells have `D = 2`, so their matching
+class is `u = 8` with `p^8 ≈ 7 × 10⁹` words — **not enumerable**, and the `u = 2, 4` classes
+tested there are the wrong (coarser) ones, which is why they return 1 rather than 7; that
+row proves nothing and is shown only so the gap is visible. And the full syndrome→count map
+this test needs caps it at `n−k ≤ 6`, so the two decisive broken cells of §4.3
+(`k=8, j=5` at `n−k=8` and `k=7, j=5` at `n−k=9`) could not be given the same treatment.
 
 ### 4.6 Most of the briefed cells have no power — a correction to the brief
 
@@ -314,7 +346,7 @@ exceeds the annealed count.
 or powerless. Three cells, all at `n = 16`, all at `q ≤ 4`. **That is the whole evidential
 base for the transferable question, and it should be quoted with that size attached.**
 
-### 4.8 Where a measured value exceeds every class prediction with power — reported loudly
+### 4.7 Where a measured value exceeds every class prediction with power — reported loudly
 
 Four rows exceed **both** branches with `max/E > 3`:
 
@@ -324,6 +356,13 @@ Four rows exceed **both** branches with `max/E > 3`:
 | n=32 p=97 k=28 j=3 | 155 | 120 | 15 | 3.12 |
 | n=16 p=17 k=11 j=3 | 5 | 4 | 1 | 3.05 |
 | **n=16 p=17 k=7 j=5** | **3** | **2** | **1** | **75.7** |
+
+Three further rows exceed both branches at lower power and are listed for completeness
+rather than as evidence: `n=16 p=17 k=10 j=4` (11 against pure 4, `max/E = 2.18`, and note
+this one is at an **aligned** radius), and the two `q = 1` rows at `p = 17`
+(`k=12 j=3`: 35 against 28 at 1.26×; `k=10 j=5`: 273 against 56 at 1.40×) — the same
+fixed-product family as §4.4, but at `p = 17` it is indistinguishable from the annealed
+count and only the `p = 97` cells give it power.
 
 **At these cells the two-branch ceiling is false as an unconditional statement.** The
 ceiling is of course *conditional on rigidity* (`RigidPair`), so what these rows strictly
@@ -339,7 +378,7 @@ treating failures of rigidity as sporadic events; these are not.
 **Which cells probe the transferable question, plainly.** The prize's open half (i) is
 attainment at `j = 520193`, where `q = 4095`, `D = 4096`, `B = 256`, `A/D = 128.99975…` —
 **BROKEN**, with `D ≫ 4` and `q ≫ 4`. The rows here that are broken, have `D ≥ 4`, sit past
-the unique-decoding radius and carry power are the three of §4.5, at `n = 16` and `q ≤ 4`.
+the unique-decoding radius and carry power are the three of §4.6, at `n = 16` and `q ≤ 4`.
 
 **What transfers, stated as weakly as the evidence deserves.**
 
@@ -357,11 +396,14 @@ the unique-decoding radius and carry power are the three of §4.5, at `n = 16` a
 3. **The two-branch law is not unconditional, and the census shows exactly where it
    breaks**: where rigidity breaks, which at `q ≤ 2` is by a factor growing like `n`. That
    is a caveat on citing `C(B−1,F)` without the rigidity hypothesis attached.
-4. **The witness-class restriction in `ORCH_the_L2_bound.md` is load-bearing.** Its theorem
-   is about `w = W(X^{n/u})`; `Λ_max` is a maximum over all `w`, and at two of the three
-   informative broken cells the extremal witness is not of that form and beats the class
-   value. The note's predicted move of `δ*` to `1/2 − 1/512 − 2^−20` rests on the theorem
-   being about `Λ_max`; on this evidence it is not.
+4. **The witness-class restriction in `ORCH_the_L2_bound.md` is load-bearing, and §4.5
+   measures exactly how much.** Its theorem is about `w = W(X^{n/u})`, and where that class
+   is enumerable the theorem is **exactly right** — the class attains `C(B,F)` at an
+   aligned radius and `C(B−1,F)` at a broken one, and the broken radius buys it nothing.
+   But `Λ_max` is a maximum over all `w`, and it came in at `11` against the class's `4`
+   and at `5` against the class's `1`. The note's predicted move of `δ*` to
+   `1/2 − 1/512 − 2^−20` treats the witness-class theorem as a statement about `Λ_max`;
+   at every small cell where both can be measured, that identification is false.
 
 **What does NOT transfer, and this is the strongest finding in the note.** The `q = 1`
 fixed-product family **has no prize analogue.** It exists precisely because there is exactly
