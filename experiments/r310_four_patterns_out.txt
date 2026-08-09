@@ -1,0 +1,193 @@
+
+==============================================================================
+1.  PART ONE -- THE FALSIFIER: DO c = 0 SPORADICS OCCUR ANYWHERE ELSE?
+==============================================================================
+  A c = 0 configuration is a union of m/2 antipodal pairs, so it is fixed by the
+  representative multiset R of those pairs in Z/(n/2).  Then p_1 = 0 over Z automatically
+  and p_2 = 2 * sum_{r in R} eta^r with eta of order n/2.  So the whole c = 0 sector is
+  enumerable in C(n/2, m/2) work per prime -- no full census needed.
+
+  (32,8): band p = 1 mod 32 in [1024,4096], 23 primes
+  OK   the 23-prime band at n=32 is re-derived  | 23
+     p      c=0 total   char-0 (Lambda_0)   c=0 SPORADIC
+    1153         28               28              0
+    1217         28               28              0
+    1249         28               28              0
+    1409         28               28              0
+    1601         28               28              0
+    1697         28               28              0
+    1889         28               28              0
+    2017         28               28              0
+    2081         28               28              0
+    2113         28               28              0
+    2273         28               28              0
+    2593         28               28              0
+    2657         28               28              0
+    2689         28               28              0
+    2753         28               28              0
+    3041         28               28              0
+    3137         28               28              0
+    3169         28               28              0
+    3329         28               28              0
+    3361         28               28              0
+    3457         28               28              0
+    3617         28               28              0
+    4001         28               28              0
+  OK   Lambda_0 = 28 = C(8,2) in the c=0 sector at (32,8), constant over the band, re-derived
+  OK   R308's PREDICTION IS CONFIRMED: NO c = 0 sporadic exists at (32,8), at any prime of the complete band  | 0 found over 23 primes
+  SO (32,8) CANNOT FALSIFY ANYTHING, AND THAT MUST BE SAID OUT LOUD.  It is not
+  evidence against the species; it is a cell where the species is structurally excluded,
+  and the exclusion has a reason: at (32,8) a c = 0 configuration needs |R| = 4 in Z/16
+  and the char-0 locus already accounts for C(8,2) = 28 of the C(16,4) = 1820, leaving a
+  mod-p sector whose expected size is 1820/p ~ 1.6 -- yet ZERO occur at all 23 primes.
+  ONLY THE OTHER (64,8) PRIMES ARE INFORMATIVE, WHICH HALVES THE EVIDENCE.
+  naive expected c=0 sporadics at (32,8) over the band: 19.49, observed 0
+  OK   and the (32,8) absence is itself a measured surprise against the naive null (expected 19.5, observed 0), so it is a STRUCTURAL exclusion
+
+  (64,8): band p = 1 mod 64 in [64,16384], 65 primes
+  OK   the 65-prime band at n=64 is re-derived  | 65
+    primes with a NONZERO c = 0 sporadic sector:
+      p =    193 : 248 c=0 solutions, 120 char-0, 128 SPORADIC (=4 orbit(s) of 32)
+      p =    257 : 216 c=0 solutions, 120 char-0, 96 SPORADIC (=3 orbit(s) of 32)
+      p =    449 : 216 c=0 solutions, 120 char-0, 96 SPORADIC (=3 orbit(s) of 32)
+      p =    577 : 216 c=0 solutions, 120 char-0, 96 SPORADIC (=3 orbit(s) of 32)
+      p =    641 : 216 c=0 solutions, 120 char-0, 96 SPORADIC (=3 orbit(s) of 32)
+      p =   1153 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   1217 : 184 c=0 solutions, 120 char-0, 64 SPORADIC (=2 orbit(s) of 32)
+      p =   1409 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   2113 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   2689 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   3137 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   3457 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   4993 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+      p =   7937 : 152 c=0 solutions, 120 char-0, 32 SPORADIC (=1 orbit(s) of 32)
+  OK   Lambda_0 = 120 = C(16,2) in the c=0 sector at (64,8), constant over the band
+  OK   c = 0 sporadics occur at MORE THAN ONE PRIME at (64,8) -- the species is not a singleton  | 14 primes of 65 carry one: [193, 257, 449, 577, 641, 1153, 1217, 1409, 2113, 2689, 3137, 3457, 4993, 7937]
+  OK   R308's single object is reproduced: p = 7937 carries exactly 32 c=0 sporadic sets = one orbit of size 32  | (152, 120, 32)
+  total c = 0 sporadic sets over the whole (64,8) band: 832, in 14 prime(s)
+
+  (64,6): here m/2 = 3 is ODD, so no R can be a union of antipodal pairs and
+  the char-0 c=0 locus is EMPTY -- every c = 0 solution is automatically sporadic.
+  OK   char-0 c=0 locus is empty at (64,6), as the parity argument forces
+    primes with a c = 0 sporadic at (64,6): [(193, 32), (257, 32), (449, 32)]
+  OK   c = 0 sporadics at (64,6): 3 prime(s) of 65  | [(193, 32), (257, 32), (449, 32)]
+
+==============================================================================
+2.  PART TWO -- THE FOUR PATTERNS, COUNTED EXACTLY, BAND-WIDE
+==============================================================================
+  The pattern of a solution is (p_1 = 0 over Z?, p_2 = 0 over Z?).  All four cells
+  are counted EXHAUSTIVELY and without a full census, because each of the three
+  constrained patterns is enumerable in closed form:
+    (0,0) and (0,*) : the c = 0 sector above, C(32,4) work
+    (*,0)           : p_2 = 0 over Z fixes a_r = a_{r+16}, enumerated below
+    (*,*) generic   : the remainder of the raw count, which is exhaustive by subtraction
+  OK   R307's exhaustive (64,8) raw counts read back for all 65 primes  | 65
+
+     p       raw    (0,0)   (0,*)nz  (*,0)nz  (*,*)   check
+     193   119800     120      128     2240   117312   True
+     257    67224     120       96     1792    65216   True
+     449    22872     120       96     1152    21504   True
+     577    14104     120       96      704    13184   True
+     641    12824     120       96      832    11776   True
+     769     6968     120        0      448     6400   True
+    1153     4440     120       32      448     3840   True
+    1217     2360     120       64      320     1856   True
+    1409     1752     120       32      192     1408   True
+    1601     1400     120        0      256     1024   True
+    2113      920     120       32      128      640   True
+    2689      920     120       32      128      640   True
+    2753      952     120        0      320      512   True
+    3137      920     120       32       64      704   True
+    3329      696     120        0      128      448   True
+    3457      856     120       32      128      576   True
+    4289      184     120        0       64        0   True
+    4673      440     120        0      128      192   True
+    4801      376     120        0       64      192   True
+    4993      408     120       32        0      256   True
+    5569      248     120        0       64       64   True
+    7297      248     120        0       64       64   True
+    7489      312     120        0       64      128   True
+    7681      184     120        0       64        0   True
+    7873      184     120        0       64        0   True
+    7937     1624     120       32      512      960   True
+    8641      184     120        0       64        0   True
+    9601      248     120        0       64       64   True
+   10177      312     120        0       64      128   True
+   10369      184     120        0       64        0   True
+   10753      248     120        0       64       64   True
+   11393      184     120        0       64        0   True
+   11777      184     120        0       64        0   True
+   11969      184     120        0       64        0   True
+   12097      184     120        0       64        0   True
+   12161      184     120        0       64        0   True
+   13121      248     120        0       64       64   True
+   13313      184     120        0       64        0   True
+   13697      184     120        0       64        0   True
+   14081      248     120        0       64       64   True
+   14657      440     120        0      256       64   True
+   15809      376     120        0      128      128   True
+  OK   the two independent enumerations agree on the (0,0) cell -- the c=0 sector and the p_2=0 sector both report 120
+  OK   the four patterns EXHAUST the raw count at every prime (no residue, no overlap)
+  OK   (0,0) is EXACTLY the crystalline family of 120 at every prime, VERIFIED rather than assumed
+
+  BAND TOTALS over all 65 primes at (64,8):
+    (=0,=0) crystalline           : 120 sets per prime, 7800 over the band
+    (=0,!=0) HALF-CRYSTALLINE     : 832 sets over the band
+    (!=0,=0) THE CONVERSE PATTERN : 11648 sets over the band
+    (!=0,!=0) generic sporadic    : 250432 sets over the band
+  OK   THE CONVERSE PATTERN (p_1 != 0 over Z, p_2 = 0 over Z) OCCURS at (64,8)  | 11648 sets over the band
+
+  R269 -- WAS THE POPULATION LARGE ENOUGH?  The (*,0) sector is not a thin slice: the
+  number of S with p_2 = 0 over Z is fixed and p-independent, and among them the live
+  condition is p_1 = 0 mod p.  The candidate count per prime is that population divided
+  by p; summed over the band it is the number below, which is the honest measure of
+  whether an empty answer would have meant anything.
+    |{S : p_2 = 0 over Z}| = 492920 ;  expected mod-p hits over the band = 13054.38
+  OK   the converse-pattern population was large enough for an empty answer to be informative (expected 13054.4 under the density null)
+
+==============================================================================
+2b.  THE SAME COUNTS AS ORBITS -- AND R308's 24/5/4 DECOMPOSED
+==============================================================================
+  Orbit sizes are forced: a (0,*) set is invariant under +32 (that is what c = 0
+  means) so its orbit has size 32; a (*,0) or (*,*) sporadic is NOT +32-invariant (that
+  would force c = 0) so its orbit has size 64; and the crystalline family is 120 sets in
+  8 orbits, already established.  Converting:
+     p     (0,0)orb  (0,*)orb  (*,0)orb  (*,*)orb   TOTAL sporadic orbits   R308
+    7937        8         1         8        15             24          24
+   14657        8         0         4         1              5          5
+   15809        8         0         2         2              4          4
+  OK   R308's 24 / 5 / 4 sporadic orbits are REPRODUCED EXACTLY by this round's independent pattern decomposition  | 7937: 1+8+15=24, 14657: 0+4+1=5, 15809: 0+2+2=4
+  OK   every pattern count divides by its forced orbit size at every prime -- a consistency check on the whole decomposition
+
+  BAND TOTALS AS ORBITS: crystalline 8 per prime; HALF-CRYSTALLINE 26; CONVERSE 182; generic 3913
+  primes carrying a HALF-CRYSTALLINE orbit : 14 of 65
+  primes carrying a CONVERSE orbit         : 41 of 65
+  primes carrying a GENERIC sporadic orbit : 40 of 65
+  OK   AT 12 PRIMES THE ENTIRE SPORADIC POPULATION IS THE CONVERSE SPECIES -- zero generic sporadics  | [4289, 7681, 7873, 8641, 10369, 11393, 11777, 11969, 12097, 12161, 13313, 13697]
+  SO R307's N_sp AT (64,8) CONFLATES THREE SPECIES, AND AT 12 OF THE 65 PRIMES IT
+  COUNTS *ONLY* CONVERSE-PATTERN OBJECTS -- there is not one generic sporadic there.
+  Any statement of the form "N_sp = k at this prime" is a statement about a MIXTURE
+  unless the pattern is named.
+
+==============================================================================
+3.  IS THE PATTERN A PROPERTY OF THE ORBIT, OR ONLY OF THE SET?
+==============================================================================
+  Three group actions are in play: translation x -> x + t (which generates the
+  mu_n dilation orbits), the antipodal map sigma: x -> x + n/2, and the unit action
+  x -> u*x for u in (Z/n)^*.  Tested on every c = 0 and every generic sporadic set at
+  the three primes, and derived alongside:
+    p_k(S + t) = zeta^{kt} p_k(S)      -- a unit multiple, so vanishing is preserved
+    p_k(sigma S) = (-1)^k p_k(S)       -- R306, so vanishing is preserved
+    p_k(uS) = the Galois conjugate of p_k(S) under zeta -> zeta^u, so vanishing over Z
+              is preserved (Galois fixes 0)
+  OK   the pattern is INVARIANT under translation -- so it is a property of the ORBIT, not of the representative
+  OK   the pattern is INVARIANT under the antipodal map sigma
+  OK   the pattern is INVARIANT under the unit action x -> u*x -- so it is a property of the whole unit class
+  SO 'PATTERN' IS AN ORBIT INVARIANT, AND MORE: it is constant on unit classes.
+  That matters for R285e/R287's sampling-unit rule -- the pattern may be reported per
+  orbit without the invariance objection, which is NOT true of the v_2 shell profile.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  22 checks, 0 inconsistent
