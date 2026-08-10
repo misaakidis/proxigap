@@ -1,0 +1,5 @@
+  rot: raw 1844360
+  rot: torus-deduped shard 57650  (10s)
+  rot best: [(0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (5, 2), (6, 9), (7, 155), (8, 12310)]  (683s)
+  refl: raw 3688720
+  refl: torus-deduped shard 461090  (20s)

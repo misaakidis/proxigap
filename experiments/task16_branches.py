@@ -15,6 +15,8 @@ from branches import rotation_family, reflection_family, dedupe
 ap = argparse.ArgumentParser()
 ap.add_argument("--cell", type=str, default="16,8,97")
 ap.add_argument("--out", type=str, default="")
+ap.add_argument("--shard", type=int, default=0)
+ap.add_argument("--nshard", type=int, default=1)
 a = ap.parse_args()
 n, k, q = [int(x) for x in a.cell.split(",")]
 ctx = Ctx(n, k, q); FL = FastLam(ctx)
@@ -26,8 +28,8 @@ for name in ["rot", "refl"]:
     else:
         S, _ = reflection_family(ctx)
     print(f"  {name}: raw {len(S)}", flush=True)
-    S = dedupe(ctx, S)
-    print(f"  {name}: torus-deduped {len(S)}  ({time.time()-t0:.0f}s)", flush=True)
+    S = dedupe(ctx, S)[a.shard::a.nshard]
+    print(f"  {name}: torus-deduped shard {len(S)}  ({time.time()-t0:.0f}s)", flush=True)
     F = ctx.canon(words_from_syndrome(ctx, S))
     LAM = FL.lam(F, chunk=64)
     lin, prj = stab_from_syndrome(S, n, k)
@@ -44,4 +46,4 @@ res["annealed"] = {str(d): annealed_ball(n, k, q, d)[0] / annealed_ball(n, k, q,
                    for d in range(n - k + 1)}
 print("RATIO refl/rot:", {d: round(res['refl']['best'][str(d)]['Lambda'] /
       max(1, res['rot']['best'][str(d)]['Lambda']), 4) for d in range(n - k + 1)})
-json.dump(res, open(a.out or f"/home/user/proxigap/experiments/lp_data/branches_n{n}_q{q}.json", "w"), indent=1)
+json.dump(res, open(a.out or f"/home/user/proxigap/experiments/lp_data/branches_n{n}_q{q}_{a.shard}.json", "w"), indent=1)
