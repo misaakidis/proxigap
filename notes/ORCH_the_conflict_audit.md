@@ -1,3 +1,11 @@
+# **UPDATE (`ORCH_the_norm_ledger_discharge.md`): §1's obligation is DISCHARGED — the parity theorem
+# empties the char-0 strata at ρ = 1/2 and the Galois-valuation bound caps the accidents at
+# `Z_j(p) ≤ C(u,b)·log₂C(b,j)/log₂p` for EVERY admissible prime, giving 5.1–6.1 bits of margin at
+# the δ* rung. §1's exposure arithmetic contained a factor-`u` overcharge (the full-orbit
+# contribution to N is J, not u·J) — the true slack is `2^{127.95}` and the "4.7× multiplier vs
+# 4.87-bit margin" tension dissolves. The chain is now p-uniform at ρ = 1/2 with no
+# exceptional-prime channel remaining.**
+#
 # THE CONFLICT AUDIT: every exceptional element the corpus ever identified, accounted against the
 # proof chain — general case first, prize instantiation last. The headline findings: **(1) the two
 # tracks study the same object and the exceptional-prime phenomenology UNIFIES — the old track's
