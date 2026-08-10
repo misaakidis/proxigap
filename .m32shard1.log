@@ -29,3 +29,7 @@ census: 23 done, target 1000, 325 to go
   [  253] p=28953441237569 X=320 2m|X=True 14.6s  elapsed 67.7m  eta 19m
   [  258] p=28953441249281 X=256 2m|X=True 13.3s  elapsed 69.0m  eta 18m
   [  276] p=28953441293761 X=128 2m|X=True 14.0s  elapsed 73.0m  eta 13m
+  [  291] p=28953441338177 X=384 2m|X=True 12.3s  elapsed 76.1m  eta 9m
+  [  301] p=28953441367553 X=192 2m|X=True 14.1s  elapsed 78.4m  eta 6m
+  [  320] p=28953441420929 X=192 2m|X=True 14.2s  elapsed 82.6m  eta 1m
+census complete: 325 primes
