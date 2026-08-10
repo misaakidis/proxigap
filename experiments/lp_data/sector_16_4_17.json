@@ -1,0 +1,70 @@
+{
+ "n": 16,
+ "k": 4,
+ "q": 17,
+ "rho": 0.25,
+ "rows": [
+  {
+   "u": 4,
+   "h": 4,
+   "d": 8,
+   "sector_dim": 3,
+   "sector_dim_over_u": 0.75,
+   "nclasses": 332,
+   "exact": true,
+   "sector_max": 2,
+   "argmax_synd": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "char0": null,
+   "Fq_staircase": 2,
+   "staircase_word_Lambda": 2,
+   "annealed": 0.10038440125492254,
+   "excess_over_char0": null,
+   "excess_over_Fq": 1.0,
+   "excess_over_annealed": 19.923414145999363
+  },
+  {
+   "u": 8,
+   "h": 2,
+   "d": 10,
+   "sector_dim": 6,
+   "sector_dim_over_u": 0.75,
+   "nclasses": 80000,
+   "exact": false,
+   "sector_max": 34,
+   "argmax_synd": [
+    0,
+    1,
+    0,
+    12,
+    0,
+    8,
+    0,
+    11,
+    0,
+    13,
+    0,
+    16
+   ],
+   "char0": 3,
+   "Fq_staircase": 4,
+   "staircase_word_Lambda": 26,
+   "annealed": 16.562234492479224,
+   "excess_over_char0": 11.333333333333334,
+   "excess_over_Fq": 8.5,
+   "excess_over_annealed": 2.052863097394203
+  }
+ ]
+}

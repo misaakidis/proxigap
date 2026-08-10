@@ -1,0 +1,177 @@
+{
+ "support_level": {
+  "8,4": {
+   "c": 11,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0
+   }
+  },
+  "16,8": {
+   "c": 23,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0
+   }
+  },
+  "32,16": {
+   "c": 47,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0,
+    "32": 0
+   }
+  },
+  "16,4": {
+   "c": 19,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0
+   }
+  },
+  "32,8": {
+   "c": 39,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0,
+    "32": 0
+   }
+  },
+  "16,12": {
+   "c": 27,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0
+   }
+  },
+  "32,24": {
+   "c": 55,
+   "total": 0,
+   "per_m": {
+    "2": 0,
+    "4": 0,
+    "8": 0,
+    "16": 0,
+    "32": 0
+   }
+  }
+ },
+ "syndrome_level": [
+  {
+   "n": 8,
+   "k": 4,
+   "q": 9,
+   "n_syndromes": 6560,
+   "n_rotfix": 160,
+   "n_reflfix": 640,
+   "n_BOTH": 0,
+   "refl_classes_seen": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "refl_class_parities": [
+    0
+   ]
+  },
+  {
+   "n": 8,
+   "k": 4,
+   "q": 17,
+   "n_syndromes": 83520,
+   "n_rotfix": 576,
+   "n_reflfix": 4608,
+   "n_BOTH": 0,
+   "refl_classes_seen": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "refl_class_parities": [
+    0,
+    1
+   ]
+  },
+  {
+   "n": 8,
+   "k": 2,
+   "q": 9,
+   "n_syndromes": 531440,
+   "n_rotfix": 1456,
+   "n_reflfix": 5824,
+   "n_BOTH": 0,
+   "refl_classes_seen": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "refl_class_parities": [
+    0
+   ]
+  },
+  {
+   "n": 8,
+   "k": 6,
+   "q": 9,
+   "n_syndromes": 80,
+   "n_rotfix": 16,
+   "n_reflfix": 64,
+   "n_BOTH": 0,
+   "refl_classes_seen": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "refl_class_parities": [
+    0
+   ]
+  },
+  {
+   "n": 16,
+   "k": 12,
+   "q": 17,
+   "n_syndromes": 83520,
+   "n_rotfix": 576,
+   "n_reflfix": 4608,
+   "n_BOTH": 0,
+   "refl_classes_seen": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "refl_class_parities": [
+    0
+   ]
+  }
+ ]
+}
