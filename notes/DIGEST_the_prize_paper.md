@@ -710,6 +710,11 @@ adjudicated before any `δ*` is quoted.** The question is precisely whether the 
 is satisfiable at the prize's `(n,k)` — `n = 2^20`, `k = 2^19`, `s = u`, `m = n/u` — and whether the
 corpus's family was ever forced into the antipodal form for a reason C.6 evades.
 
+**RESOLVED (`ORCH_the_proof_architecture.md` §1): it is not satisfiable.** At every prize rate
+`m | k` exactly, so C.6's window forces `r = ρs` and radius `1−ρ` — the trivial regime. The
+below-capacity family is C.7 (`r = ρs+1`), which matches the corpus construction exactly at all four
+rates. No `δ*` moves.
+
 ### 10.2 The scanner's refutation of `|H^{(+r)}| = C(s/2,r)` (commit `80869a2`)
 
 Lemma C.2's stated bound `|Λ_F| ≥ 2^r·C(s/2,r)` rests on a count that the scanner computed and found

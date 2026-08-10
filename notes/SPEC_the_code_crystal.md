@@ -192,6 +192,11 @@ with characteristic `2`. **[P]**
   applicable at the prize `(n,k)`, budget `2^{128}` is crossed at `u = 128` not `256` and `δ^*` at
   `ρ = 1/2` becomes `0.4921875`, not `0.49609375`. **Must be adjudicated before any `δ^*` is quoted.**
   See `DIGEST_the_prize_paper.md` §8 (Appendix C) and §10.1. **[S]**
+  - **RESOLVED, favourably (`ORCH_the_proof_architecture.md` §1): C.6 is PINCHED OUT at the prize
+    `(n,k)`.** Since `m | k` exactly at every prize rate, C.6's window `(r−1)m < k ≤ rm` forces
+    `r = ρs` and the trivial radius `1−ρ`; it cannot reach below capacity. The below-capacity family
+    is **C.7 with `r = ρs+1`** — radius `1−ρ−1/s`, count `C(s/2−1, ρs/2)` — **which is the corpus
+    construction symbol for symbol at all four rates.** No banked number moves. **[verify]**
 - **Provenance:** Kambiré's arXiv posting (9 Apr 2026) precedes the original authors' formal report
   (eprint 2026/782, 20 Apr 2026) by eleven days; the sketch by Krachun and Kazanin predates both.
   **eprint 2026/680 — the prize paper — is not cited in it.** **[S]**
