@@ -1,3 +1,11 @@
+# **CORRECTION (`ORCH_the_tower_theorem.md`): §4–§5's dichotomy is SCALE-DEGENERATE. A `g`-fold
+# forces only `F ≥ u − t`, vacuous unless `u > t`; at the flagship (`t = 520191`) that holds only at
+# `g = 2`, where it gives `F ≥ 4097` of `524288` — no constraint. So residue (ii) is WITHDRAWN as
+# posed: "partial credit" is not a residue, it is the entire non-aligned sector, i.e. the general
+# list-decoding problem beyond Johnson. Residue (i), by contrast, is now PROVED in char 0 (the tower
+# theorem: level-2 at rung `u` = the lifted level-1 shell at rung `u/2`, exactly), so §4's aligned
+# sector closes at `2^{117.15}`, 10.85 bits under budget. §1–§3 stand unchanged.**
+#
 # THE TWO OBLIGATIONS: **O2 IS DISCHARGED — completely, by a three-line support-compression theorem
 # valid for every linear code, every constant `m`, and exactly the challenge's `(ε*, |𝔽|)` regime**
 # — and O1 is TRANSFERRED: the top-scale problem decomposes exactly into `g` coupled base-scale

@@ -1,3 +1,10 @@
+# **PROMOTED TO A THEOREM (`ORCH_the_tower_theorem.md`): this note's central identification is now
+# proved and exact. Level-2 at rung `u` = level-1 shell at rung `u/2`, attained precisely on the
+# `ψ`-lifts, count `C(u/2,u/4−1)/(u/2)` — via antipodal rigidity (`Φ_{2^κ} = z^{u/2}+1`) turning the
+# sum pin into the fold, with the product pin descending to the product pin. The `151 823` fitted
+# here is the mod-`p` ACCIDENT term `C(u,a)/(uq)`, which vanishes at large `q`; the char-0 floor it
+# sat on is `715 = C(16,7)/16`. Both terms are now derived rather than fitted.**
+#
 # THE LADDER IS THE TOWER: J3 is RESTORED AT SCALE, the mystery integer is identified to 0.04%, and
 # the level structure of the lifted words is DERIVED — **the level-2 stratum at the top scale IS the
 # momentum shell one fold-rung down.** The agent's `151 823` at `(32,16,2), q=97` is **the pigeonhole

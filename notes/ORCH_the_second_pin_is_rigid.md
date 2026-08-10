@@ -1,3 +1,11 @@
+# **SUPERSEDED IN PART (`ORCH_the_tower_theorem.md`): the measured level-2 record `32` was an
+# artifact of `q ≈ u` (all measurements sat at `u=16, q=17`, where `C/u²` and `C/(uq)` coincide).
+# Sweeping `q` at fixed `u` collapses the maximum to `7 = C(8,3)/8` for every `q ≥ 257` — the
+# rung-8 shell count — and the collapse is now a theorem, not a measurement: level-2 at rung `u`
+# equals the level-1 shell at rung `u/2`, attained on lifts. The "monomial surprise" of §1 is
+# explained and retired: that family is 100% mod-`p` accident (Theorem A parity) and reads `0` at
+# every `p ≥ 97`. §3's candidate `δ*` is unaffected and better supported.**
+#
 # THE SECOND PIN IS RIGID, AND `δ*` ACQUIRES A SHARP CANDIDATE: **`δ* = 520191/2^{20}
 # = 0.49609375 − 2^{−20}` — one lattice step below the 256-rung.** The level-2 measurement is
 # decisive: exhaustive over all 17 192 3-sparse classes at `u = 16`, **the two-pin (level-2) maximum
