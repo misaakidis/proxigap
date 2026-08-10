@@ -298,6 +298,14 @@ def quinary():
     print("=" * 96)
     print("  E[Q_p] ~ 9^m/p for the generic part (per-coordinate weight mass "
           "3+2+2+1+1 = 9), i.e. E[Q_p]/3^m ~ 3^m/p = lambda.")
+    print("  TORSION FLOORS at non-2-power 2m (kernel of the Q-linear dependence")
+    print("  among x^0..x^(m-1), forced at EVERY prime):")
+    f20 = 309 ** 4 - 243 ** 4
+    f24 = 45 ** 8 - 27 ** 8
+    print(f"    m=20: Q >= 309^4 - 243^4 = {f20}  -> Q/3^20 >= {f20/3**20:.4f}")
+    print(f"    m=24: Q >= 45^8 - 27^8 = {f24}  -> Q/3^24 >= {f24/3**24:.4f}")
+    print("  so at non-2-power m the quinary energy does NOT vanish as lambda -> 0;")
+    print("  the prize-relevant clean statement lives at 2-power m (here m = 16).")
     print()
     print(f"  {'m':>3} {'p':>13} {'lambda':>9} {'Q_p':>14} {'Q_p/3^m':>10} "
           f"{'X_p':>6} {'X^2-X':>8} {'X^2-X<=Q':>9}")
