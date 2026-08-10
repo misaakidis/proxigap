@@ -1,3 +1,11 @@
+# **RETRACTED IN PART (2026-08-10, `EXPT_the_deficit_is_not_realised.md`, commit 08463bc; adjudicated
+# in `ORCH_the_deficit_dissolves.md`): the deficit is NOT realised at `ρ = 1/4` — the bracket table is
+# safe on this ground — and §3's saturation claim at `ρ = 1/2` is FALSE by measurement (sector max 9
+# vs construction 3, exhaustive at q=97). The measured excess is q-shrinking and rate-independent —
+# the pigeonhole term, not the rate structure. §1's cocycle stands as algebra, but the disjointness
+# mechanism is the support involution, which is scalar-free — so disjointness SURVIVES
+# projectivisation: 23 live classes, not 62.**
+#
 # THE SATURATION DEFICIT: why `ρ = 1/2` is safe and the other three rates are not. **The rotation and
 # reflection are NOT independent on syndrome space** — `R\,T_ζ\,R^{−1} = ζ^{\,n+k−1}\,T_{ζ^{−1}}`, a
 # central extension of `D_n` by scalars whose cocycle `ζ^{n+k−1}` is exactly the obstruction behind the
