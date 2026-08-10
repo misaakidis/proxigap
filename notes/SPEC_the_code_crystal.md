@@ -170,19 +170,28 @@ with characteristic `2`. **[P]**
   (MCA). The spec's target is Challenge 2 (list size `Λ`), which stands** — the prize paper states the
   implication between them is open. **[S]**
 - **Paper read in full. Their agreement sets ARE unions of cosets of `μ_m ≤ μ_n`, `m` a `2`-power** —
-  the same subgroup tower. **[S]** But it is a **different family**: their count carries the rate `ρ`
-  as a free parameter and **collapses to triviality as `ρ → 1/2`** **[M-agent, to be re-verified]**,
-  whereas ours `≈2^{(u/2)H(ρ)}` is **maximised** at `ρ = 1/2`. **The two are complementary: theirs is
-  strong away from rate `1/2`, ours exactly at it.** So **a second structure exists on this domain that
-  the corpus has not found.**
-  - Consequence A: **the `ρ = 1/2` prize instance is safe from that technique.**
-  - Consequence B: **the four-rate bracket table (`ORCH_the_prize_statement.md` §5) is at risk at
-    `ρ = 1/4, 1/8, 1/16`**, since a family strengthening as `ρ` falls crosses budget at smaller `u` and
-    pushes those `δ^*` **down**.
-  - Blocking the comparison: their count is of good `z` values on a line (an MCA quantity), **not** a
-    list size; and the paper has an **unresolved internal discrepancy** (`C(s,r)` in the collision step
-    vs `C(s/2,r)` in the final formula). Until both are settled the `ρ ≠ 1/2` risk is a flag, not a
-    number.
+  the same subgroup tower. **[S]** So **a second structure exists on this domain that the corpus has
+  not found.**
+  - **RETRACTED (scanner, commit `80869a2`): the claim that their count "collapses to triviality as
+    `ρ → 1/2`".** It rested on the `|H^{(+r)}| = C(s/2,r)` formula, which is **false by computation**:
+    trivially wrong at `r = 1` (true value `s`, formula gives `s/2`), and at `r = s/2` the true values
+    are `2, 5, 41, 3281, 21523361 = (3^{s/2}+1)/2` (OEIS A059917) against the formula's `1`. **[M-agent]**
+  - Consequence A (`ρ = 1/2` is safe from that technique) — **OPEN**, was inferred from the retracted
+    collapse.
+  - Consequence B (`ρ = 1/4, 1/8, 1/16` brackets at risk) — **OPEN**, same reason. The
+    saturation-deficit argument (`ORCH_the_saturation_deficit.md`) is now the only live reason to doubt
+    those brackets, and it is independent of this family.
+  - Still blocking any numerical comparison: their count is of good `z` values on a line (an MCA
+    quantity), **not** a list size.
+- **NEW AND UNRESOLVED — Corollary C.6 of the prize paper itself.** The prize paper's Appendix C
+  proves, for smooth `ℒ` of size `n = ms`, `1 ≤ r < s`, `(r−1)m < k ≤ rm`:
+  `|Λ(𝒞, δ_min − (rm−k+1)/n)| ≥ C(s,r)` — using **all** `r`-subsets, with **no subset-sum condition**
+  (a vacuously `(G,r,0)`-useful family). At `Δ ≈ 1/u` that is `≈ 2^{uH(ρ)}`, the **square** of the
+  corpus's `Λ^rot_u = C(u/2−1, ρu/2) ≈ 2^{(u/2)H(ρ)}` — which is structurally their **Corollary C.7**,
+  the `(G,r,1)` antipodal-pair family, bought at the price of a degree window twice as wide. If C.6 is
+  applicable at the prize `(n,k)`, budget `2^{128}` is crossed at `u = 128` not `256` and `δ^*` at
+  `ρ = 1/2` becomes `0.4921875`, not `0.49609375`. **Must be adjudicated before any `δ^*` is quoted.**
+  See `DIGEST_the_prize_paper.md` §8 (Appendix C) and §10.1. **[S]**
 - **Provenance:** Kambiré's arXiv posting (9 Apr 2026) precedes the original authors' formal report
   (eprint 2026/782, 20 Apr 2026) by eleven days; the sketch by Krachun and Kazanin predates both.
   **eprint 2026/680 — the prize paper — is not cited in it.** **[S]**
