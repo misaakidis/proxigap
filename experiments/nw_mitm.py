@@ -48,6 +48,7 @@ class MITM:
         self.bound = (self.r + 1) * (q - 1) ** 2
         assert self.bound < 2 ** 52
         self.qinv = 1.0 / q
+        self.reorder = False
 
     def _sigma_tables(self, pts):
         """sigma_T = prod_{x in T}(1 - xX) for every subset T of `pts`, grouped by |T|.
@@ -107,6 +108,13 @@ class MITM:
             for a, m in enumerate(ms):
                 for l in range(min(L2, m + 1)):
                     Pm[a, :, l] = P[:, m - l]
+            if getattr(self, 'reorder', False) and len(ms) > 1:
+                # Filter on the MOST CONSTRAINING window condition first.  Cost is dominated by
+                # the survivor set after the leading filter; a condition with few nonzero
+                # coefficients (e.g. the degenerate lambda_j = 0 of a 1-sparse syndrome) leaves a
+                # huge survivor set.  Score by density of nonzeros and put the densest first.
+                score = (Pm != 0).sum(axis=(1, 2))
+                Pm = Pm[np.argsort(-score, kind='stable')]
             S2f = S2.astype(np.float64)
             for c0 in range(0, len(S2), chunk):
                 B = S2f[c0:c0 + chunk].T                    # (L2, cb)
