@@ -38,6 +38,12 @@ scanner's own headline and I accept it.
 
 ## 2. THEIR CONSTRUCTION IS PLAUSIBLY OURS, AT A LOWER RUNG
 
+> # ⚠ THE INFERENCE BELOW IS REFUTED IN ITS SPECIFIC FORM. See §2a.
+> The paper was read in full (HTML/LaTeXML; the earlier `pdftotext` had garbled the mathematics).
+> **Structurally I was right and specifically I was wrong**, and the way I was wrong is the outcome I
+> had said would be the more important one: **there is a second structure on this domain that we have
+> not found.**
+
 **[inference — I have not read the paper, and this should be checked.]** Our coset family at fold index
 `u` has size `Λ^{\rm rot}_u ≈ 2^{u/2}` at distance `Δ = 1/u` from capacity. Put `u = c\log_2 n`:
 
@@ -55,6 +61,49 @@ At the prize the arithmetic separates the two challenges cleanly. Their regime i
 `n = 2^{20}`, giving `Λ ≈ 2^{10}` — **poly(`n`), which is all MCA failure requires.** Ours needs
 `Λ > 2^{128}`, hence `u = 256`, hence a radius `13×` closer to capacity. **[verify]** Same family, same
 tower, different rung, different quantity.
+
+## 2a. THE PAPER, READ — and it is a DIFFERENT family that dies exactly where ours lives
+
+**Confirmed.** The near-codeword agreement sets `H_1 ∪ … ∪ H_r` are **literally cosets of `μ_m ≤ μ_n`
+with `m` a power of `2`**. The construction is built directly on the `2`-power subgroup tower, exactly
+as predicted. **[S]**
+
+**Refuted, in the specific form.** Their count is a genuine binomial — so the qualitative half of my
+prediction (binomial-shaped, not polynomial in `u`) holds — but it is **not** `\tfrac12C(u/2,u/4)`. It
+is a family that **varies with the rate `ρ` as a free parameter**, which mine does not.
+
+> **And the decisive difference is the rate dependence, in the opposite direction from ours.**
+> **[scanner's own computation, NOT a statement of the paper — flagged, and load-bearing enough that I
+> want it re-verified]:** their yield **collapses to triviality as `ρ → 1/2`.** Ours does the reverse:
+> `Λ^{\rm rot}_u ≈ 2^{(u/2)H(ρ)}` is **maximised** at `ρ = 1/2`, where `H(ρ) = 1`.
+>
+> **The two families are complementary, not identical. Theirs is strong away from rate `1/2` and dies
+> at it; ours is strongest exactly at rate `1/2`.** **[P]** for our side, **[M-agent]** for theirs.
+
+Two consequences, and they point in opposite directions.
+
+- **The `ρ = 1/2` prize instance is safe from this technique.** Its yield degenerates at exactly our
+  target rate. That is the reassuring half.
+- **The other three rates are now at risk, and this is the actionable half.** `ORCH_the_prize_statement.md`
+  §5 brackets `δ^*` at `ρ = 1/4, 1/8, 1/16` using **our** curve `2^{(u/2)H(ρ)}`, which weakens as `ρ`
+  falls. A family that strengthens as `ρ` falls would cross the budget at a **smaller** `u`, pushing
+  those `δ^*` **down**. **The four-rate bracket table is not safe, and the reason is now a published
+  construction rather than a hypothetical.**
+
+**What blocks the comparison, stated so it is not glossed.** Their count is of **good `z` values on a
+line** — an MCA quantity — **not** a list size `Λ`. I cannot convert one to the other without the
+paper's definitions in front of me, and the scanner reports **an unresolved discrepancy inside the
+paper itself**: the collision-counting step uses `C(s,r)` throughout while the final formula asserts
+`C(s/2,r)`, with no visible derivation of the `s → s/2` change. **Reported as-is, unresolved, and
+neither smoothed nor used.** Until the variable mapping and that step are settled, the `ρ ≠ 1/2` risk
+is a flag, not a number.
+
+**Provenance, recorded accurately.** Krachun and Kazanin's informal sketch predates both write-ups.
+**Kambiré's arXiv posting (9 Apr 2026) precedes the original authors' own formal report — with Haböck
+added — (eprint 2026/782, 20 Apr 2026) by eleven days.** And **eprint 2026/680, the prize paper this
+corpus reads, is not cited anywhere in it.** A separate paper (eprint 2026/532, Appendix A.5) is cited
+for a list/curve-decodability conjecture built on the result, but was `403`-blocked on every access —
+**not found, not guessed.**
 
 ## 3. THE GENERIC / SMOOTH SEPARATION — the best external framing the program has received
 

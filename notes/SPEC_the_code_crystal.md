@@ -169,9 +169,23 @@ with characteristic `2`. **[P]**
   line `f+zg` having `≥ n^{C}` close values but no correlated agreement. **This is Prize Challenge 1
   (MCA). The spec's target is Challenge 2 (list size `Λ`), which stands** — the prize paper states the
   implication between them is open. **[S]**
-- **[inference, unverified]** Their radius scaling `Θ(1/\log n)` and count `n^{C}` both match this
-  spec's `Λ^{\rm rot}_u = 2^{u/2}` at `Δ = 1/u` with `u = Θ(\log n)`. Their construction may be this
-  one, at a low rung. **Needs the paper read.**
+- **Paper read in full. Their agreement sets ARE unions of cosets of `μ_m ≤ μ_n`, `m` a `2`-power** —
+  the same subgroup tower. **[S]** But it is a **different family**: their count carries the rate `ρ`
+  as a free parameter and **collapses to triviality as `ρ → 1/2`** **[M-agent, to be re-verified]**,
+  whereas ours `≈2^{(u/2)H(ρ)}` is **maximised** at `ρ = 1/2`. **The two are complementary: theirs is
+  strong away from rate `1/2`, ours exactly at it.** So **a second structure exists on this domain that
+  the corpus has not found.**
+  - Consequence A: **the `ρ = 1/2` prize instance is safe from that technique.**
+  - Consequence B: **the four-rate bracket table (`ORCH_the_prize_statement.md` §5) is at risk at
+    `ρ = 1/4, 1/8, 1/16`**, since a family strengthening as `ρ` falls crosses budget at smaller `u` and
+    pushes those `δ^*` **down**.
+  - Blocking the comparison: their count is of good `z` values on a line (an MCA quantity), **not** a
+    list size; and the paper has an **unresolved internal discrepancy** (`C(s,r)` in the collision step
+    vs `C(s/2,r)` in the final formula). Until both are settled the `ρ ≠ 1/2` risk is a flag, not a
+    number.
+- **Provenance:** Kambiré's arXiv posting (9 Apr 2026) precedes the original authors' formal report
+  (eprint 2026/782, 20 Apr 2026) by eleven days; the sketch by Krachun and Kazanin predates both.
+  **eprint 2026/680 — the prize paper — is not cited in it.** **[S]**
 - **Generic vs smooth is an exponential separation.** For *generic* RS codes, list sizes at the same
   distance from capacity are **linear in `u`** (Shangguan–Tamo; Goldberg–Shangguan–Tamo;
   Rudra–Wootters). Ours is `2^{u/2}`. **The prize's entire difficulty is non-genericity — i.e. the
