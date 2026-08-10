@@ -274,12 +274,16 @@ largest dyadic `u | n` with `max(L_exact(u), A(n,u,Q)) ≤ β`, where `L_exact(u
 | `24` | `12` | `16` | `16` | `16` | `16` | `0.4375000000` | **YES** |
 | `32` | `16` | `32` | `32` | `32` | `32` | `0.4687500000` | **YES** |
 | `64` | `32` | `64` | `64` | `64` | `64` | `0.4843750000` | **YES** |
-| `128` | `64` | `128` | `128` | `128` | *(running)* | `0.4921875000` | **YES** so far |
+| `128` | `64` | `128` | `128` | `128` | `128` | `0.4921875000` | **YES** |
+| **`256`** (the prize) | `128` | `256` | `256` | `256` | `256` | **`0.4960937500`** | **YES** |
 
-Master-formula prediction `u* = 2^{⌊log₂(min(Q,2β)/H(ρ))⌋}` gives `8, 16, 16, 32, 64, 128` for
-`Q = 8, 16, 24, 32, 64, 128` — **the measured `u*` matches the formula in every case, and is
-identical across four decades of `n` (`2^{10}` to `2^{20}`). The `n`-independence prediction of
-`ORCH_the_analytic_skeleton.md` §1 is CONFIRMED as measured, over `6` field sizes × `4` lengths.** The binding ceiling is the **construction** one at every entry (the annealed exponent at
+Master-formula prediction `u* = 2^{⌊log₂(min(Q,2β)/H(ρ))⌋}` gives `8, 16, 16, 32, 64, 128, 256`
+for `Q = 8, 16, 24, 32, 64, 128, 256` — **the measured `u*` matches the formula in every case, and
+is identical across four decades of `n` (`2^{10}` to `2^{20}`). The `n`-independence prediction of
+`ORCH_the_analytic_skeleton.md` §1 is CONFIRMED as measured, over `7` field sizes × `4` lengths,
+including the prize's own `(Q,β) = (256,128)` where it returns `δ* = 0.49609375` at every `n`.**
+The annealed exponent at the prize entry comes out `A(2^{20}, 256, 256) = −56.492`, reproducing the
+banked `2^{−56.5}` exactly. The binding ceiling is the **construction** one at every entry (the annealed exponent at
 `u*` is hugely negative: `−47790` at `Q=8, n=2^{20}`; it is the *next* rung `2u*` whose annealed
 exponent explodes to `+512428` that closes the ladder). **So the `n`-independence prediction of
 `ORCH_the_analytic_skeleton.md` §1 is confirmed as measured, with the caveat that what enforces the
