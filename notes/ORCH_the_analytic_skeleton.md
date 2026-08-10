@@ -56,10 +56,16 @@ Leading order is not enough to check against banked values, so with the Stirling
 | `256` | `128 − 1 − 3.826 = ` **`123.17`** | `123.18` ✓ |
 | `512` | `256 − 1 − 4.326 = ` **`250.67`** | `250.67` ✓ |
 
-**[verify]** Two independently banked constants reproduced by one closed form. *(One honest
-discrepancy: solving `L(u) = 128` gives the continuum crossing `u_c ≈ 265.6`, against the banked
-`268`. Same dyadic floor `256`, so nothing downstream moves, but the `2.4` gap wants the exact
-binomial rather than Stirling — flagged, not smoothed.)*
+**[verify]** Two independently banked constants reproduced by one closed form.
+
+> **RESOLVED by exact computation (`EXPT_the_two_sided_lp_collapses.md` §11), and against my own
+> diagnosis.** Stirling gives `u_c = 265.7052`; **exact binomials give `265.7106`** — a shift of
+> `0.0054`, not `2.4`. **Stirling was right; the banked `268` is simply wrong** (`log₂C(133,67) =
+> 129.1385`, i.e. `1.14` bits over budget, so `268` is not the crossing under either method). My
+> guess that "the `2.4` gap wants the exact binomial" is refuted. **Corrected constant:
+> `u_c = 265.711`.** Nothing downstream moves — both floor to the dyadic `256`.
+> Spot checks, exact: `log₂C(127,64) = 123.1714` (banked `123.18`), `log₂C(255,128) = 250.6728`
+> (banked `250.67`). ✓
 
 ## 3. The master conjecture, as an equation
 

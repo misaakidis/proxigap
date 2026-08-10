@@ -79,6 +79,22 @@ than observed.
 
 ## 4. BOTH ENDPOINTS PRICED — the optimum is interior
 
+> **CORRECTED by exact measurement (`EXPT_the_two_sided_lp_collapses.md` §1, §7).** The table's
+> `sharp` row prices only the **first** penalised frequency `j = k+1`; the sum is dominated by the
+> top of the range (`j ≈ n−d` and above), where the ratio reaches `≈ 2^{2×10^6}`. So the sharp
+> certificate is far **worse** than the degree-`k` one, not better, and **the conclusion "the optimum
+> is deep in the interior" is false: the optimum IS the degree-`k` endpoint**, exactly, in every cell
+> solved. `LP₂ = LP₁ = C(n,k)/C(n−d,k)`. The `2^{184.5}` permitted-inflation figure and the `4.8`-bit
+> slot are unaffected — they describe the budget, not the LP.
+>
+> **§5's cliff derivation is NOT refuted; it is the explanation.** The measured optimal certificate
+> decays by `F(d+1)/F(d) = (n−d−k)/(n−d) = 2^{−7.01}` at the prize — one polynomial factor per step
+> against the `256` bits per step §5 proves an admissible certificate needs. **No degree-`≤k`
+> majorant can fall that fast, and (iii) is inert, so nothing in the program can pay for a steeper
+> fall.** §5 and the measurement together are a complete account of why the LP fails. §2's
+> `ρ`-degrees-of-freedom prediction is **confirmed exactly**: the tight set is `{d} ∪ {n−k+1,…,n}`,
+> of size exactly `k+1 = ρn+1`.
+
 Budget in dual units: cost `≤ 2^{128}/N`, while the annealed certificate's cost would be
 `2^{−56.5}/N`. **Permitted inflation over annealed: `2^{184.5}`.** Now the two natural certificates.
 

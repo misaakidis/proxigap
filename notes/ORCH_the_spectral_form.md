@@ -78,6 +78,18 @@ therefore not a failure of effort but the `Δ → 0` limit of a formula, and it 
 
 ## 5. NO-GO 2: the one-sided Delsarte LP is vacuous — (iii) is not optional
 
+> **REFUTED, in both directions, by exact measurement (`EXPT_the_two_sided_lp_collapses.md` §2, §4).**
+> **(a) The one-sided LP is NOT vacuous.** Measured exactly: `LP₁(8,4,9,d=0) = 1` (against `N/2`, a
+> factor `2^{−11.68}`), `LP₁(16,8,17,d=7) = 1430` (`2^{−21.22}`). The `Mδ_0` argument below fails
+> because (ii) is `k` **simultaneous** equalities, not one — a single ratio `K_j(w_0)/K_j(0)` cannot
+> satisfy all `j ≤ k`, and `|K_j(w)| ≤ K_j(0)` is far too lossy to yield `M ≤ N/2`.
+> **(b) Constraint (iii) is INERT, so the conclusion "any proof must use the two-sided LP" is also
+> wrong** — it should read *no LP of this form works at all*. In `208` exactly-solved `ρ=1/2` cells
+> the optimal dual has `ν_j = 0` for every `j > k`, so `LP₂ = LP₁ = C(n,k)/C(n−d,k)` and **the LP
+> value does not depend on `q`.** What survives, and is now known to be the exact optimum rather than
+> an upper estimate, is the degree-`k` test polynomial and its packing value. See
+> `ORCH_the_LP_is_dead.md`.
+
 Drop constraint (iii) and keep only the classical Delsarte data (`B ≥ 0`, vanishing transform on
 `[1,k]`). Put mass `M` at `w = 0` and the remainder anywhere above `δn`. Since `max_w|K_j(w)| =
 K_j(0)`, constraint (ii) only forces `M·K_j(0) ≤ (|𝒞|−M)K_j(0)`, i.e.

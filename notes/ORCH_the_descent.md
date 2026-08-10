@@ -45,6 +45,23 @@ Automatically `wt(e_J) ≤ 128 × 4096 = 524288`. The prize radius is `j = 52019
 > on `129` cosets, nonzero on `127`, weight `≤ 127 × 4096 = j` exactly. The family is counted by the
 > valid `129`-subsets, giving the banked `C(127,64) = 2^{123.18}`.
 
+> **VERIFIED and REFINED at toy scale (`EXPT_the_two_sided_lp_collapses.md` §12b, §9).** The
+> identification is **exact**: at `n=16, k=8, q=17, u=8, d=6` the staircase coset has `26` elements
+> of weight `≤ d`, and **exactly `4`** have a zero set that is a union of full cosets — precisely the
+> counted family, no more and no fewer. The descent's structural claims all pass (`300/300` on each
+> of three tests; `0/6` information-set violations).
+> **But `Λ_u` is a lower bound on `Λ`, not the value** — `22` of the `26` have scattered extra zeros.
+> *Adjudication:* those `22` are the **annealed background**, not a failure of the construction. At
+> that cell `annealed = |𝒞|·|B|/q^n = 17^8·(Σ_{w≤6}C(16,w)16^w)/17^{16} ≈ 19.9`, against the
+> observed `26 − 4 = 22`. **[verify]** So `Λ ≈ construction + annealed` — a **confirmation of the
+> master conjecture's shape at a testable cell**, and an argument that the `max` in
+> `ORCH_the_analytic_skeleton.md` §3 should be a `+`. At the prize the two terms are `2^{123.17}` and
+> `2^{−56.5}`, so the distinction costs nothing there and the construction is the entire list.
+> **Separately:** the char-0 count `C(u/2−1,ρu/2)` is the wrong benchmark below `q ≈ 2^{u/2+1}`,
+> where the pigeonhole term `C(u,ρu+1)/q` dominates. At the prize `u = 256` needs `q ≫ 2^{129}` and
+> `q = 2^{256}` is comfortably past it, so **`C(127,64)` stands at the prize** — but no small-`n`
+> experiment may compare against it.
+
 Nothing about the construction is mysterious once the descent is written down.
 
 ## 3. Self-similar radius, but NOT a self-equivalent problem
