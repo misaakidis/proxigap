@@ -276,18 +276,53 @@ def collapse(vals, wts):
     return uv, uw
 
 
+def quin_half_packed(mult, p):
+    """All quinary half-sums, PACKED as (value << 20) | weight, weight =
+    prod r(u_i) <= 3^12 < 2^20.  Needs p < 2^43.  Memory-lean: one array."""
+    assert p < (1 << 43) and 3 ** len(mult) < (1 << 20)
+    packed = np.array([0 << 20 | 1], dtype=np.int64)   # value 0, weight 1
+    for c in mult:
+        c = int(c % p)
+        step = np.array([(-2 * c) % p, (-c) % p, 0, c % p, (2 * c) % p],
+                        dtype=np.int64)
+        wstep = np.array([1, 2, 3, 2, 1], dtype=np.int64)
+        v = packed >> 20
+        w = packed & ((1 << 20) - 1)
+        packed = ((((v[:, None] + step[None, :]) % p) << 20)
+                  | (w[:, None] * wstep[None, :])).ravel()
+        del v, w
+    return packed
+
+
 def quinary_Q(m, p, x):
-    """Q_p = (weighted # nonzero quinary relations), exact."""
+    """Q_p = (weighted # nonzero quinary relations), exact.  Memory-lean:
+    packed sort of half A, cumsum of weights, chunked searchsorted of half B."""
     mult = [pow(x, i, p) for i in range(m)]
     h = m // 2
-    vA, wA = collapse(*quin_half(mult[:h], p))
-    vB, wB = quin_half(mult[h:], p)
-    vB = (-vB) % p
+    A = quin_half_packed(mult[:h], p)
+    A.sort()
+    wA = A & ((1 << 20) - 1)
+    cw = np.zeros(A.size + 1, dtype=np.int64)
+    np.cumsum(wA, out=cw[1:])
+    del wA
+    # half B = 2 leading coords (25 combos) x suffix array
+    suf = quin_half_packed(mult[h + 2:], p) if m - h - 2 > 0 else \
+        np.array([0 << 20 | 1], dtype=np.int64)
+    c0, c1 = int(mult[h] % p), int(mult[h + 1] % p)
     N2 = 0
-    idx = np.searchsorted(vA, vB)
-    idx[idx >= vA.size] = 0
-    hit = vA[idx] == vB
-    N2 = int((wB[hit].astype(object) * wA[idx[hit]].astype(object)).sum())
+    vs = suf >> 20
+    ws = suf & ((1 << 20) - 1)
+    for u0 in (-2, -1, 0, 1, 2):
+        for u1 in (-2, -1, 0, 1, 2):
+            off = (u0 * c0 + u1 * c1) % p
+            wf = RVAL[u0] * RVAL[u1]
+            tgt = (p - (vs + off) % p) % p          # need A-value == tgt
+            lo = np.searchsorted(A, tgt << 20)
+            hi = np.searchsorted(A, (tgt << 20) | ((1 << 20) - 1), side="right")
+            wsum = cw[hi] - cw[lo]                  # summed A-weights per target
+            # wsum*ws <= 9^12 * 3^10 ~ 1.7e16 and the true total is <= N_2
+            # (~1e14 at worst here), so int64 is exact throughout.
+            N2 += wf * int((wsum * ws).sum())
     return N2 - 3 ** m          # subtract u = 0 (weight 3^m)
 
 
