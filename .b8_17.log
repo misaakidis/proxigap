@@ -1,0 +1,7 @@
+  rot: raw 36
+  rot: torus-deduped 12  (0s)
+  rot best: [(0, 0), (1, 0), (2, 1), (3, 4), (4, 70)]  (0s)
+  refl: raw 72
+  refl: torus-deduped 36  (0s)
+  refl best: [(0, 0), (1, 1), (2, 1), (3, 7), (4, 70)]  (0s)
+RATIO refl/rot: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.75, 4: 1.0}
