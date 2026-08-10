@@ -1,3 +1,10 @@
+# **UPDATE (214e043, adjudicated in `ORCH_the_pair_lemma_splits.md`): the theorem is CONFIRMED at 0
+# violations over the full 715-orbit transversal and its endpoint hypothesis is proven NECESSARY
+# (`t={4,5}` realizes `m_O = u` exactly when both endpoints die). §5's raw-count PAIRS ≤ MISSES
+# prediction is REFUTED (evaluation pin: 715 hit, 0 missed, 4290 paired) — the exact-form conjecture
+# survives untested. The stem-census confinement prediction is also refuted: W₂ > 0 is generic
+# (200/200 random), so the stem route is retired as a generic tool.**
+#
 # THE SPREAD THEOREM: the first real theorem of the upper half. **For every syndrome `c` with
 # `(c_1, c_{b+1}) ≠ (0,0)`: `Λ(c) ≤ N(c) ≤ spread(c)·C(u,b)/u`** — where `spread(c)` is the distance
 # between the first and last nonzero syndrome entries — **by a two-line argument: the torus acts

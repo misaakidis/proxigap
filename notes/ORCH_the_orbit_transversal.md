@@ -1,3 +1,8 @@
+# **UPDATE (214e043, adjudicated in `ORCH_the_pair_lemma_splits.md`): §5's PAIRS ≤ MISSES is
+# REFUTED on RAW subset counts (evaluation pin: 4290 pairs, 0 misses) — the level-EXACT form stated
+# here survives, untested; the raw/exact conflation in the dispatch was the orchestrator's error.
+# The product pin is measured as a perfect transversal (m_O ≡ 1 on all 715 orbits at u=16).**
+#
 # THE ORBIT TRANSVERSAL: attacking the momentum-shell upper bound. Three structural theorems, each
 # machine-verified, and the conjecture reduces to ONE named statement. **(1) The incidence identity**
 # `N(c) = Σ_w C(a_w, a)` explains both measured anomalies in one line (`21 = 1 word × C(7,5)`;
