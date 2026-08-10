@@ -27,17 +27,16 @@ M, ORDER = 32, 64
 
 
 def count_fast(mult, p):
-    """X_p + 1, using the x^16 relation between the halves."""
-    A = half_sums(mult[:16], p)
-    vals, cnts = np.unique(A, return_counts=True)
-    del A
-    w = mult[16] % p                      # x^16
-    winv = pow(int(w), p - 2, p)
-    tgt = ((-vals) % p) * winv % p        # values u' with u + w*u' = 0
-    idx = np.searchsorted(vals, tgt)
-    idx[idx >= vals.size] = 0
-    hit = vals[idx] == tgt
-    return int((cnts[hit].astype(object) * cnts[idx[hit]].astype(object)).sum())
+    """WITHDRAWN -- PRODUCED WRONG DATA.  The x^16 relation between the halves is
+    real (half B's sum set is w * half A's, w = x^16), but the matching line
+    ((-vals) % p) * winv % p multiplies two ~2^45 numbers in int64 and silently
+    overflows (product ~2^90 > 2^63), so tgt is garbage and the count is a
+    near-random undercount.  DETECTED because 26 census records violated the
+    PROVEN law 64 | X_p (values 62, 75, 49, 41, ...); those records were purged
+    from the state file.  It was also 4.6x SLOWER than the plain two-half
+    routine (85.2 s vs 18.4 s), because half_sums uses only additions.  Kept as
+    a recorded dead end; the census uses count_ternary."""
+    raise NotImplementedError("int64 overflow: see docstring; use count_ternary")
 
 
 def verify():
@@ -46,55 +45,75 @@ def verify():
     for p in primes_1_mod(ORDER, int((3 ** M - 1) / 64), int((3 ** M - 1) / 64) + 300000, 3):
         x = order_elem(p, ORDER)
         mult = [pow(x, i, p) for i in range(M)]
-        t0 = time.time(); a = count_fast(mult, p) - 1; t1 = time.time()
+        t1 = time.time()
         b = count_ternary(M, mult, p, 0) - 1; t2 = time.time()
-        print(f"  p={p}: fast {a} ({t1-t0:.1f}s)  general {b} ({t2-t1:.1f}s)  "
-              f"agree {a == b}")
-        ok &= (a == b)
+        print(f"  p={p}: general {b} ({t2-t1:.1f}s)  64|X {b % 64 == 0}")
+        ok &= (b % 64 == 0)
     print(f"  {'PASSED' if ok else 'FAILED'}")
     return ok
 
 
-def load():
-    if os.path.exists(STATE):
-        with open(STATE) as fh:
+def load(state=None):
+    state = state or STATE
+    if os.path.exists(state):
+        with open(state) as fh:
             return json.load(fh)
     return {"primes": [], "X": []}
 
 
-def run(target):
+def load_merged():
+    """Union of the main state file and any shard files."""
     st = load()
-    done = set(st["primes"])
+    import glob
+    for f in sorted(glob.glob(STATE + ".shard*")):
+        sh = load(f)
+        for p, X in zip(sh["primes"], sh["X"]):
+            if p not in st["primes"]:
+                st["primes"].append(p); st["X"].append(X)
+    order = sorted(range(len(st["primes"])), key=lambda i: st["primes"][i])
+    return {"primes": [st["primes"][i] for i in order],
+            "X": [st["X"][i] for i in order]}
+
+
+def run(target, shard=None, nshard=1):
+    state = STATE if shard is None else STATE + f".shard{shard}"
+    st = load(state)
+    done = set(st["primes"]) | set(load_merged()["primes"])
     base = int((3 ** M - 1) / 64)
     plist = primes_1_mod(ORDER, base, base + 60_000_000, target)
-    todo = [p for p in plist if p not in done]
+    todo = [p for i, p in enumerate(plist)
+            if p not in done and (shard is None or i % nshard == shard)]
     print(f"census: {len(done)} done, target {target}, {len(todo)} to go", flush=True)
     t_start = time.time()
     for n, p in enumerate(todo):
         t0 = time.time()
         x = order_elem(p, ORDER)
         mult = [pow(x, i, p) for i in range(M)]
-        X = count_fast(mult, p) - 1
+        X = count_ternary(M, mult, p, 0) - 1
+        if X % 64 != 0:               # proven law: every nonzero relation has a
+            print(f"  IMPOSSIBLE X={X} at p={p} (64 must divide X_p) -- "
+                  f"refusing to record", flush=True)
+            continue                  # full 64-orbit, so 64 | X_p always
         st["primes"].append(p); st["X"].append(X)
         if n % 5 == 0 or X > 128:
-            tmp = STATE + ".tmp"
+            tmp = state + ".tmp"
             with open(tmp, "w") as fh:
                 json.dump(st, fh)
-            os.replace(tmp, STATE)
+            os.replace(tmp, state)
         if n % 25 == 0 or X > 128:
             el = time.time() - t_start
             print(f"  [{len(st['X']):>5}] p={p} X={X} 2m|X={X%64==0} "
                   f"{time.time()-t0:.1f}s  elapsed {el/60:.1f}m  "
                   f"eta {(len(todo)-n-1)*el/max(n+1,1)/60:.0f}m", flush=True)
-    tmp = STATE + ".tmp"
+    tmp = state + ".tmp"
     with open(tmp, "w") as fh:
         json.dump(st, fh)
-    os.replace(tmp, STATE)
+    os.replace(tmp, state)
     print(f"census complete: {len(st['X'])} primes", flush=True)
 
 
 def report():
-    st = load()
+    st = load_merged()
     Xs, ps = st["X"], st["primes"]
     N = len(Xs)
     if not N:
@@ -135,8 +154,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--run", type=int, default=0)
+    ap.add_argument("--shard", type=int, default=None)
+    ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     if a.verify: verify()
-    if a.run: run(a.run)
+    if a.run: run(a.run, a.shard, a.nshard)
     if a.report: report()
