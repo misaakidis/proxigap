@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--seed", type=int, default=3)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshard", type=int, default=1)
+    ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--out", type=str, default="")
     a = ap.parse_args()
     n, k, q = [int(x) for x in a.cell.split(",")]
@@ -62,7 +63,7 @@ def main():
     mit = MITM(ctx)
     rng = np.random.default_rng(a.seed)
     S, exact = build(ctx, a.fam, rng, a.nsample)
-    S = S[a.shard::a.nshard]
+    S = S[a.shard::a.nshard][a.start:]
     F = ctx.canon(words_from_syndrome(ctx, S))
     lin, prj = stab_from_syndrome(S, n, k)
     dor, dre = dihedral_pstab(ctx, S)
