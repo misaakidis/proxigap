@@ -1,0 +1,39 @@
+{
+ "n": 16,
+ "k": 4,
+ "q": 97,
+ "rho": 0.25,
+ "rows": [
+  {
+   "u": 8,
+   "h": 2,
+   "d": 10,
+   "sector_dim": 6,
+   "sector_dim_over_u": 0.75,
+   "nclasses": 300000,
+   "exact": false,
+   "sector_max": 10,
+   "argmax_synd": [
+    1,
+    0,
+    27,
+    0,
+    44,
+    0,
+    55,
+    0,
+    35,
+    0,
+    58,
+    0
+   ],
+   "char0": 3,
+   "Fq_staircase": 3,
+   "staircase_word_Lambda": 5,
+   "annealed": 0.7788718345731047,
+   "excess_over_char0": 3.3333333333333335,
+   "excess_over_Fq": 3.3333333333333335,
+   "excess_over_annealed": 12.839082832518837
+  }
+ ]
+}
