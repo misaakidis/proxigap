@@ -300,6 +300,244 @@ def packing():
 # ---------------------------------------------------------------- (4) closure
 
 
+# -------------------------------------------------------- (1f) symmetry dividend
+
+
+def signed_perm(m, j, u):
+    """The action of g = rho^j o sigma_u on the basis e_0..e_{m-1} of Z[zeta_2m]
+    (zeta of order 2m): e_i -> +-e_{pi(i)} with e_i -> zeta^{u i + j},
+    zeta^e = -zeta^{e-m} for e >= m.  Returns (pi, sign) arrays."""
+    tm = 2 * m
+    pi = np.empty(m, dtype=np.int64)
+    sg = np.empty(m, dtype=np.int64)
+    for i in range(m):
+        e = (u * i + j) % tm
+        pi[i] = e % m
+        sg[i] = -1 if e >= m else 1
+    return pi, sg
+
+
+def cycles_of(pi, sg):
+    """Cycle decomposition of the signed permutation: list of (length, signprod)."""
+    m = len(pi)
+    seen = [False] * m
+    out = []
+    for i0 in range(m):
+        if seen[i0]:
+            continue
+        L, s, i = 0, 1, i0
+        while not seen[i]:
+            seen[i] = True
+            L += 1
+            s *= int(sg[i])
+            i = int(pi[i])
+        out.append((L, s))
+    return out
+
+
+def fix_counts(cyc):
+    """(#ternary vectors fixed, #A* vectors fixed) for a signed permutation with
+    cycle data cyc.  A vector fixed by g is constant-up-to-sign along each cycle;
+    a cycle with sign product -1 forces the value 0.  A +-2 coordinate must have
+    its whole cycle equal +-2, so with at most one such coordinate the cycle must
+    be a 1-cycle of sign +1."""
+    ftern = 1
+    ones = 0                       # number of 1-cycles with sign +1
+    for L, s in cyc:
+        ftern *= 3 if s == 1 else 1
+        if L == 1 and s == 1:
+            ones += 1
+    # A*: ternary-fixed configs, plus configs with exactly one +-2 coordinate
+    # sitting on a (+1)-signed 1-cycle, the rest ternary-fixed.
+    fA = ftern
+    for L, s in cyc:
+        if L == 1 and s == 1:
+            fA += 2 * (ftern // 3)
+    return ftern, fA
+
+
+def apply_g(v, pi, sg):
+    w = [0] * len(v)
+    for i, x in enumerate(v):
+        w[int(pi[i])] = int(sg[i]) * x
+    return tuple(w)
+
+
+def group_elements(m):
+    tm = 2 * m
+    units = [u for u in range(1, tm, 2)]
+    return [(j, u) for u in units for j in range(tm)]
+
+
+def symmetry():
+    print("=" * 78)
+    print("(1f) THE SYMMETRY DIVIDEND — exact orbit counts under rotations and Galois")
+    print("=" * 78)
+    print("  Group G = <rho> x| Gal, rho = mult by zeta (order 2m = 256), Gal =")
+    print("  {sigma_u : u odd mod 2m} (order phi(2m) = 128), |G| = 2m*phi(2m) = 2^15.")
+    print("  The incidence set {d in A* \\ 0 : p | N(sigma_d)} is G-stable (N is")
+    print("  Galois-invariant and N(zeta d) = +-N(d)); the height gate S <= 131 holds")
+    print("  on ALL of A* (127 ternary coords + one 4); so At-Most-One-Prime applies")
+    print("  verbatim and  #{family primes carrying an agent} <= #G-orbits on A* \\ 0.")
+    print()
+
+    # ---- exact alphabet size at the prize
+    m = 128
+    Astar = 3 ** m + m * 2 * 3 ** (m - 1)
+    assert Astar == 3 ** 127 * 259
+    print(f"  |A*| = 3^128 + 128*2*3^127 = 3^127 * 259 = 2^{log(Astar)/log(2):.4f}"
+          f"   [note claims 2^209.31] -> "
+          f"{'CONFIRMED' if abs(log(Astar)/log(2) - 209.31) < 0.01 else 'MISMATCH'}")
+
+    # ---- rotation-only: free action, orbit exactly 2m
+    print()
+    print("  (i) ROTATION ORBITS ARE EXACTLY 2m = 256, NO STABILIZERS")
+    print("      zeta^j d = d, d != 0  =>  (zeta^j - 1) d = 0 in Z[zeta_256], an")
+    print("      integral domain (Phi_256 irreducible), and zeta^j != 1 for j != 0")
+    print("      mod 256  =>  d = 0.  Contradiction, so the action is FREE.")
+    r = (Astar - 1) % 256
+    print(f"      consistency: |A* \\ 0| mod 2m = {r} "
+          f"({'2m divides, as freeness requires' if r == 0 else 'FREENESS VIOLATED'})")
+    nrot = (Astar - 1) // 256
+    print(f"      #rotation-orbits = (3^127*259 - 1)/256 exactly = 2^{log(nrot)/log(2):.4f}")
+    print(f"        [note claims 2^201.31] -> "
+          f"{'CONFIRMED' if abs(log(nrot)/log(2) - 201.31) < 0.01 else 'MISMATCH'}")
+
+    # ---- full group: exact Burnside count at m = 128
+    print()
+    print("  (ii) FULL GROUP, EXACT BURNSIDE COUNT AT m = 128 (not an estimate)")
+    G = group_elements(m)
+    assert len(G) == 2 * m * (m)          # phi(2m) = m for 2m a 2-power
+    tot_t, tot_A, fixsum_nt_A, fixsum_gal_A = 0, 0, 0, 0
+    for (j, u) in G:
+        pi, sg = signed_perm(m, j, u)
+        ft, fA = fix_counts(cycles_of(pi, sg))
+        tot_t += ft
+        tot_A += fA
+        if (j, u) != (0, 1):
+            fixsum_nt_A += fA
+        if u != 1:
+            fixsum_gal_A += fA
+    assert tot_A % len(G) == 0 and tot_t % len(G) == 0, "Burnside must divide"
+    orbA = tot_A // len(G)                # orbits on A* incl. the zero vector
+    print(f"      |G| = {len(G)} = 2^15;  #G-orbits on A* \\ 0 = {orbA - 1:.6g}")
+    print(f"        = 2^{log(orbA - 1)/log(2):.4f}   [note claims 2^194.31] -> "
+          f"{'CONFIRMED' if abs(log(orbA - 1)/log(2) - 194.31) < 0.01 else 'MISMATCH'}")
+    naive = Astar / 2 ** 15
+    print(f"      naive |A*|/2^15 = 2^{log(naive)/log(2):.4f}; exact excess factor "
+          f"{(orbA - 1) / naive:.6f}")
+    print()
+    print("  (iii) THE SOFT SPOT — symmetric d (nontrivial stabilizer), exactly")
+    print(f"      sum over g != e of Fix_A*(g) = 2^{log(fixsum_nt_A)/log(2):.2f}")
+    print(f"      sum over g with u != 1 (Galois-nontrivial) = "
+          f"2^{log(fixsum_gal_A)/log(2):.2f}")
+    print(f"      #{{d : sigma_u(d) = +-zeta^j d, some u != 1}} <= that sum, a fraction")
+    print(f"      <= 2^{log(fixsum_gal_A)/log(2) - log(Astar)/log(2):.2f} of A* — "
+          f"negligible.  BUT NOTE: the Burnside count above is EXACT,")
+    print("      so the bound #primes <= #orbits needs no negligibility assumption;")
+    print("      the soft spot is closed by exact counting, not by estimate.")
+
+    # ---- the clean-field fractions, both family sizes
+    print()
+    print("  (iv) CLEAN-FIELD FRACTIONS")
+    pi256 = 256 - log2(256 * log(2))
+    for fam, lab in ((228.5, "note's family 2^228.5 (divides by 2^20)"),
+                     (pi256 - 19, f"corrected family 2^{pi256-19:.2f} "
+                                  "(phi(2^20) = 2^19)")):
+        e_rot = fam - log(nrot) / log(2)
+        e_gal = fam - log(orbA - 1) / log(2)
+        print(f"      {lab}:")
+        print(f"        rotation only : 1 - 2^-{e_rot:.2f}"
+              f"   [note claims 1 - 2^-27.19]")
+        print(f"        with Galois   : 1 - 2^-{e_gal:.2f}"
+              f"   [note claims 1 - 2^-34.19]")
+
+    # ---- exhaustive verification at m = 8
+    print()
+    print("  (v) EXHAUSTIVE CHECK AT m = 8 (2m = 16, |G| = 16*8 = 128)")
+    m8 = 8
+    G8 = group_elements(m8)
+    acts = [signed_perm(m8, j, u) for (j, u) in G8]
+    # distinctness of the group elements as maps
+    keys = {(tuple(map(int, pi)), tuple(map(int, sg))) for pi, sg in acts}
+    print(f"      group elements acting distinctly: {len(keys)}/128 "
+          f"({'FAITHFUL' if len(keys) == 128 else 'NOT FAITHFUL'})")
+    # enumerate A* at m = 8
+    vecs = list(itertools.product((-1, 0, 1), repeat=m8))
+    Av = set(vecs)
+    for pos in range(m8):
+        for val in (-2, 2):
+            for rest in itertools.product((-1, 0, 1), repeat=m8 - 1):
+                v = rest[:pos] + (val,) + rest[pos:]
+                Av.add(v)
+    exp8 = 3 ** 7 * (3 + 2 * m8)
+    print(f"      |A*| = {len(Av)} (formula 3^7*19 = {exp8}) "
+          f"{'OK' if len(Av) == exp8 else 'MISMATCH'}")
+    # closure of A* under G, rotation orbit sizes, full orbit census
+    rho_pi, rho_sg = signed_perm(m8, 1, 1)
+    bad_rot, closed = 0, True
+    seen = set()
+    orbit_sizes = Counter()
+    stab_nontriv = 0
+    gal_sym = 0
+    for v in Av:
+        if v == (0,) * m8:
+            continue
+        # rotation orbit
+        w, size = v, 0
+        while True:
+            w = apply_g(w, rho_pi, rho_sg)
+            size += 1
+            if w == v:
+                break
+        if size != 16:
+            bad_rot += 1
+        if v in seen:
+            continue
+        orb = set()
+        for pi, sg in acts:
+            gv = apply_g(v, pi, sg)
+            orb.add(gv)
+            if gv not in Av:
+                closed = False
+        seen |= orb
+        orbit_sizes[len(orb)] += 1
+        if len(orb) < 128:
+            stab_nontriv += len(orb)
+        # Galois-symmetric: sigma_u(v) in rotation orbit of v for some u != 1
+    # direct Galois-symmetric count (over all of A* \ 0)
+    for v in Av:
+        if v == (0,) * m8:
+            continue
+        rot_orb = set()
+        w = v
+        for _ in range(16):
+            rot_orb.add(w)
+            w = apply_g(w, rho_pi, rho_sg)
+        hit = False
+        for (j, u) in G8:
+            if u == 1:
+                continue
+            pi, sg = signed_perm(m8, 0, u)
+            if apply_g(v, pi, sg) in rot_orb:
+                hit = True
+                break
+        gal_sym += hit
+    tot_A8 = sum(fix_counts(cycles_of(*signed_perm(m8, j, u)))[1]
+                 for (j, u) in G8)
+    burn8 = tot_A8 // 128 - 1
+    print(f"      rotation orbit size 16 for ALL of A* \\ 0: "
+          f"{'YES' if bad_rot == 0 else f'NO ({bad_rot} exceptions)'}")
+    print(f"      A* closed under G: {'YES' if closed else 'NO'}")
+    print(f"      G-orbit sizes: {dict(sorted(orbit_sizes.items()))}")
+    print(f"      #G-orbits enumerated = {sum(orbit_sizes.values())}  vs Burnside "
+          f"= {burn8}  {'AGREE' if sum(orbit_sizes.values()) == burn8 else 'DISAGREE'}")
+    print(f"      elements in orbits smaller than |G| (nontrivial stabilizer): "
+          f"{stab_nontriv} / {len(Av) - 1} = {stab_nontriv/(len(Av)-1):.4%}")
+    print(f"      Galois-symmetric elements (sigma_u(v) = +-zeta^j v, u != 1): "
+          f"{gal_sym} / {len(Av) - 1} = {gal_sym/(len(Av)-1):.4%}")
+
+
 def closure(cells=((16, 2_000_000, 2_600_000, 60),
                    (16, 860_934, 1_400_000, 60),
                    (16, 21_523_360, 22_500_000, 60))):
@@ -388,12 +626,15 @@ def closure(cells=((16, 2_000_000, 2_600_000, 60),
 
 def main():
     ap = argparse.ArgumentParser()
-    for f in ("lemma", "packing", "closure", "all"):
+    for f in ("lemma", "packing", "closure", "symmetry", "all"):
         ap.add_argument(f"--{f}", action="store_true")
     a = ap.parse_args()
     if a.lemma or a.all:
         lemma()
         lemma_test()
+        print()
+    if a.symmetry or a.all:
+        symmetry()
         print()
     if a.packing or a.all:
         packing()
