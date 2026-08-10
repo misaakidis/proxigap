@@ -1,0 +1,107 @@
+  d=4: annealed=0.0174318  rung u=4  staircase_Fq=1
+  d=5: annealed=0.674017  rung u=None  staircase_Fq=None
+  d=6: annealed=19.9339  rung u=8  staircase_Fq=4
+  d=7: annealed=460.159  rung u=16  staircase_Fq=673
+  d=8: annealed=8384.21  rung u=None  staircase_Fq=None
+  Lambda_H: 10441 projective classes with supp in one class mod 2
+    evaluated in 117.7s
+  EXACT Lambda_H  d=4: h=2:1  h=4:1  h=8:1  h=16:1
+  EXACT Lambda_H  d=5: h=2:4  h=4:4  h=8:1  h=16:1
+  EXACT Lambda_H  d=6: h=2:34  h=4:32  h=8:32  h=16:32
+  EXACT Lambda_H  d=7: h=2:672  h=4:672  h=8:672  h=16:672
+  EXACT Lambda_H  d=8: h=2:12870  h=4:12870  h=8:12870  h=16:12870
+  staircase u=2: d=0 count=1 Lambda_at_d=1 synd=[0, 0, 0, 0, 0, 0, 0, 0] lin=16 prj=16
+  staircase u=4: d=4 count=1 Lambda_at_d=1 synd=[16, 0, 0, 0, 1, 0, 0, 0] lin=4 prj=4
+  staircase u=8: d=6 count=4 Lambda_at_d=26 synd=[16, 0, 1, 0, 0, 0, 0, 0] lin=2 prj=2
+  staircase u=16: d=7 count=673 Lambda_at_d=673 synd=[16, 1, 0, 0, 0, 0, 0, 0] lin=1 prj=1
+    random 2000/40000 (21s) best={ 4:1, 5:4, 6:28, 7:514, 8:8590 }
+    random 4000/40000 (44s) best={ 4:1, 5:4, 6:29, 7:514, 8:8590 }
+    random 6000/40000 (66s) best={ 4:1, 5:4, 6:29, 7:514, 8:8590 }
+    random 8000/40000 (89s) best={ 4:1, 5:4, 6:29, 7:514, 8:8590 }
+    random 10000/40000 (111s) best={ 4:1, 5:4, 6:29, 7:514, 8:8590 }
+    random 12000/40000 (134s) best={ 4:1, 5:4, 6:31, 7:521, 8:8590 }
+    random 14000/40000 (156s) best={ 4:1, 5:4, 6:31, 7:521, 8:8590 }
+    random 16000/40000 (178s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 18000/40000 (201s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 20000/40000 (223s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 22000/40000 (245s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 24000/40000 (268s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 26000/40000 (290s) best={ 4:1, 5:4, 6:31, 7:521, 8:8762 }
+    random 28000/40000 (312s) best={ 4:1, 5:4, 6:31, 7:524, 8:8762 }
+    random 30000/40000 (334s) best={ 4:1, 5:4, 6:31, 7:524, 8:8762 }
+    random 32000/40000 (359s) best={ 4:1, 5:4, 6:31, 7:524, 8:8762 }
+    random 34000/40000 (384s) best={ 4:1, 5:4, 6:31, 7:535, 8:8762 }
+    random 36000/40000 (408s) best={ 4:1, 5:4, 6:31, 7:535, 8:8762 }
+    random 38000/40000 (430s) best={ 4:1, 5:4, 6:32, 7:535, 8:8762 }
+    random 40000/40000 (453s) best={ 4:1, 5:4, 6:32, 7:535, 8:8762 }
+  RANDOM d=4: best=1 lin=1 prj=1
+  RANDOM d=5: best=4 lin=1 prj=1
+  RANDOM d=6: best=32 lin=1 prj=1
+  RANDOM d=7: best=535 lin=1 prj=1
+  RANDOM d=8: best=8762 lin=1 prj=1
+    climb d=4 restart 0: Lambda=1 lin=1 prj=1 (6s)
+    climb d=4 restart 1: Lambda=1 lin=1 prj=1 (11s)
+    climb d=4 restart 2: Lambda=0 lin=1 prj=1 (14s)
+    climb d=4 restart 3: Lambda=1 lin=1 prj=1 (20s)
+    climb d=4 restart 4: Lambda=0 lin=1 prj=1 (23s)
+    climb d=4 restart 5: Lambda=0 lin=1 prj=1 (26s)
+    climb d=4 restart 6: Lambda=1 lin=1 prj=1 (31s)
+    climb d=4 restart 7: Lambda=0 lin=1 prj=1 (34s)
+    climb d=4 restart 8: Lambda=0 lin=1 prj=1 (37s)
+    climb d=4 restart 9: Lambda=1 lin=1 prj=1 (42s)
+    climb d=4 restart 10: Lambda=1 lin=1 prj=1 (48s)
+    climb d=4 restart 11: Lambda=0 lin=1 prj=1 (51s)
+  CLIMB(random seed) d=4: best=1 prj-stab hist of local optima={1: 12}  at-best={1: 6}
+    climb d=5 restart 0: Lambda=4 lin=1 prj=1 (6s)
+    climb d=5 restart 1: Lambda=3 lin=1 prj=1 (11s)
+    climb d=5 restart 2: Lambda=3 lin=1 prj=1 (17s)
+    climb d=5 restart 3: Lambda=4 lin=1 prj=1 (22s)
+    climb d=5 restart 4: Lambda=4 lin=1 prj=1 (29s)
+    climb d=5 restart 5: Lambda=3 lin=1 prj=1 (35s)
+    climb d=5 restart 6: Lambda=3 lin=1 prj=1 (40s)
+    climb d=5 restart 7: Lambda=4 lin=1 prj=1 (46s)
+    climb d=5 restart 8: Lambda=4 lin=1 prj=1 (54s)
+    climb d=5 restart 9: Lambda=4 lin=1 prj=1 (60s)
+    climb d=5 restart 10: Lambda=3 lin=1 prj=1 (65s)
+    climb d=5 restart 11: Lambda=3 lin=1 prj=1 (71s)
+  CLIMB(random seed) d=5: best=4 prj-stab hist of local optima={1: 12}  at-best={1: 6}
+    climb d=6 restart 0: Lambda=29 lin=1 prj=1 (6s)
+    climb d=6 restart 1: Lambda=29 lin=1 prj=1 (11s)
+    climb d=6 restart 2: Lambda=28 lin=1 prj=1 (17s)
+    climb d=6 restart 3: Lambda=29 lin=1 prj=1 (22s)
+    climb d=6 restart 4: Lambda=28 lin=1 prj=1 (28s)
+    climb d=6 restart 5: Lambda=29 lin=1 prj=1 (33s)
+    climb d=6 restart 6: Lambda=27 lin=1 prj=1 (39s)
+    climb d=6 restart 7: Lambda=28 lin=1 prj=1 (44s)
+    climb d=6 restart 8: Lambda=27 lin=1 prj=1 (50s)
+    climb d=6 restart 9: Lambda=29 lin=1 prj=1 (56s)
+    climb d=6 restart 10: Lambda=31 lin=1 prj=1 (64s)
+    climb d=6 restart 11: Lambda=27 lin=1 prj=1 (69s)
+  CLIMB(random seed) d=6: best=31 prj-stab hist of local optima={1: 12}  at-best={1: 1}
+    climb d=7 restart 0: Lambda=518 lin=1 prj=1 (6s)
+    climb d=7 restart 1: Lambda=523 lin=1 prj=1 (14s)
+    climb d=7 restart 2: Lambda=527 lin=1 prj=1 (20s)
+    climb d=7 restart 3: Lambda=633 lin=1 prj=1 (28s)
+    climb d=7 restart 4: Lambda=511 lin=1 prj=1 (34s)
+    climb d=7 restart 5: Lambda=673 lin=1 prj=1 (42s)
+    climb d=7 restart 6: Lambda=516 lin=1 prj=1 (51s)
+    climb d=7 restart 7: Lambda=640 lin=1 prj=1 (62s)
+    climb d=7 restart 8: Lambda=516 lin=1 prj=1 (67s)
+    climb d=7 restart 9: Lambda=528 lin=1 prj=1 (73s)
+    climb d=7 restart 10: Lambda=518 lin=1 prj=1 (79s)
+    climb d=7 restart 11: Lambda=639 lin=1 prj=1 (84s)
+  CLIMB(random seed) d=7: best=673 prj-stab hist of local optima={1: 12}  at-best={1: 1}
+    climb d=8 restart 0: Lambda=8542 lin=1 prj=1 (6s)
+    climb d=8 restart 1: Lambda=8550 lin=1 prj=1 (11s)
+    climb d=8 restart 2: Lambda=9846 lin=1 prj=1 (20s)
+    climb d=8 restart 3: Lambda=8518 lin=1 prj=1 (25s)
+    climb d=8 restart 4: Lambda=8526 lin=1 prj=1 (31s)
+    climb d=8 restart 5: Lambda=12870 lin=1 prj=16 (39s)
+    climb d=8 restart 6: Lambda=12870 lin=8 prj=16 (45s)
+    climb d=8 restart 7: Lambda=9846 lin=1 prj=1 (50s)
+    climb d=8 restart 8: Lambda=8522 lin=1 prj=1 (56s)
+    climb d=8 restart 9: Lambda=9846 lin=1 prj=1 (61s)
+    climb d=8 restart 10: Lambda=8558 lin=1 prj=1 (67s)
+    climb d=8 restart 11: Lambda=12870 lin=8 prj=16 (72s)
+  CLIMB(random seed) d=8: best=12870 prj-stab hist of local optima={1: 9, 16: 3}  at-best={16: 3}
+wrote experiments/lp_data/task1_n16_q17.json

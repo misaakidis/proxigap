@@ -1,0 +1,9 @@
+reflection-fixed projective classes: 10440 (a,c) = [(0, 1), (0, 16)]
+  115s
+  Lambda_H: 10441 projective classes with supp in one class mod 2
+    evaluated in 118.7s
+  d=4: Lambda_torus=1  Lambda_reflection=1  Lambda_DIHEDRAL=1  (refl argmax synd=[1, 0, 0, 1, 1, 0, 0, 1])
+  d=5: Lambda_torus=4  Lambda_reflection=6  Lambda_DIHEDRAL=6  (refl argmax synd=[1, 11, 1, 16, 16, 1, 11, 1])
+  d=6: Lambda_torus=34  Lambda_reflection=31  Lambda_DIHEDRAL=34  (refl argmax synd=[1, 2, 5, 9, 9, 5, 2, 1])
+  d=7: Lambda_torus=672  Lambda_reflection=715  Lambda_DIHEDRAL=715  (refl argmax synd=[1, 0, 0, 0, 0, 0, 0, 1])
+  d=8: Lambda_torus=12870  Lambda_reflection=9838  Lambda_DIHEDRAL=12870  (refl argmax synd=[1, 9, 15, 12, 12, 15, 9, 1])

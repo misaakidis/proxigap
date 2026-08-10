@@ -1,0 +1,77 @@
+{
+ "4": {
+  "torus": 1,
+  "reflection": 1,
+  "dihedral": 1,
+  "refl_argmax_synd": [
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ "5": {
+  "torus": 4,
+  "reflection": 6,
+  "dihedral": 6,
+  "refl_argmax_synd": [
+   1,
+   11,
+   1,
+   16,
+   16,
+   1,
+   11,
+   1
+  ]
+ },
+ "6": {
+  "torus": 34,
+  "reflection": 31,
+  "dihedral": 34,
+  "refl_argmax_synd": [
+   1,
+   2,
+   5,
+   9,
+   9,
+   5,
+   2,
+   1
+  ]
+ },
+ "7": {
+  "torus": 672,
+  "reflection": 715,
+  "dihedral": 715,
+  "refl_argmax_synd": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "8": {
+  "torus": 12870,
+  "reflection": 9838,
+  "dihedral": 12870,
+  "refl_argmax_synd": [
+   1,
+   9,
+   15,
+   12,
+   12,
+   15,
+   9,
+   1
+  ]
+ }
+}
