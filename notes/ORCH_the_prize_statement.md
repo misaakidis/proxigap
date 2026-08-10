@@ -70,7 +70,13 @@ At `n = 2^{20}`, `ρ = 1/2`, `k = 2^{19}`, `|𝔽| < 2^{256}`, `ε* = 2^{−128}
 | `Λ ≤ 2^{128}` at `δ_{256} = 520192/2^{20}` | **open** — the program's upper-bound half |
 | `Λ > 2^{128}` at `j = 520193` | **open, and we have no construction** |
 
-> **THE HONEST POSITION: `δ*_𝒞 ∈ [0.2928932, 0.498046875)`, and the corpus's `δ* = 520192/2^{20}` is
+> **SUPERSEDED (same day) by `ORCH_the_construction_half.md`: obligation (B) needs no construction.**
+> `Λ ≥ E_f[·] = C(n,j)/|𝔽|^q` gives `Λ(520193/2^{20}) ≥ 2^{199.5} > 2^{128}` outright, so the window
+> below collapses from `2048` grid points to ONE: **`δ*_𝒞 = 520192/2^{20}` iff `Λ(520192) ≤ 2^{128}`**
+> (and only for `|𝔽| > 2^{255.9647}`; below that the claim is refuted by the same count). The
+> paragraph below records the position before that argument was found.
+
+> **THE POSITION AS OF THE SOURCE READ: `δ*_𝒞 ∈ [0.2928932, 0.498046875)`, and the corpus's `δ* = 520192/2^{20}` is
 > a conjecture that is NOT currently resolvable — because resolving it needs a construction one grid
 > point above, at `j = 520193`, and the coset staircase's next step is `2048` grid points further
 > on, at `522240`.**
