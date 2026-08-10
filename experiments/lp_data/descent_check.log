@@ -1,0 +1,8 @@
+pts(mu_16)=[1, np.int64(3), np.int64(9), np.int64(10), np.int64(13), np.int64(5), np.int64(15), np.int64(11), np.int64(16), np.int64(14), np.int64(8), np.int64(7), np.int64(4), np.int64(12), np.int64(2), np.int64(6)]
+zeta=3 omega=zeta^4=13  labels y_i=[1, 13, 16, 4]
+cosets (index into pts): [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]]
+|C'| = 289 (expect q^(u/2) = 289)
+(1) DESCENT: codewords with all v_t in C': 300/300   random words where 'all v_t in C'' agrees with 'e in C': 300/300   distance-1 perturbations correctly REJECTED: 300/300
+(2) INFORMATION-SET LEMMA: 2-subsets of cosets carrying a nonzero codeword that vanishes on them: 0 / 6   (lemma predicts 0)
+(3) u=8 h=2 d=6: |{e in f+C : wt(e) <= d}| = 26;  of these, zero-set is a union of full mu_2-cosets for 4;  staircase DP count = 4
+(3) u=16 h=1 d=7: |{e in f+C : wt(e) <= d}| = 673;  of these, zero-set is a union of full mu_1-cosets for 673;  staircase DP count = 673

@@ -1,0 +1,10 @@
+### structured (staircase) words
+  u=2: d=0 subsetDPcount=1 Lambda_at_d=1 B=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+  u=4: d=4 subsetDPcount=1 Lambda_at_d=1 B=[np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(16), np.int64(388), np.int64(8163)]
+  u=8: d=6 subsetDPcount=4 Lambda_at_d=26 B=[np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(26), np.int64(404), np.int64(8064)]
+  u=16: d=7 subsetDPcount=673 Lambda_at_d=673 B=[np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(673), np.int64(6813)]
+### search over cosets
+# n=16 k=8 q=17  |subsets|=12870  pts=[1, np.int64(3), np.int64(9), np.int64(10), np.int64(13), np.int64(5), np.int64(15), np.int64(11), np.int64(16), np.int64(14), np.int64(8), np.int64(7), np.int64(4), np.int64(12), np.int64(2), np.int64(6)]
+  ... 20176/30000 reps, best=[np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(4), np.int64(31), np.int64(517), np.int64(8762)]
+Lambda_max (d=0..n-k): [0, 0, 0, 1, 1, 4, 31, 638, 8762] exhaustive: False reps: 30000
+wrote experiments/brute_n16_k8_q17_rand.json

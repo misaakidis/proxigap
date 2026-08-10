@@ -1,0 +1,85 @@
+   sweep 0 d=4 cur=1
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=1
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=0
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=0
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=1
+   sweep 1 d=4 cur=1
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=1
+  restart done: best d=4 -> 1
+   sweep 0 d=4 cur=0
+  restart done: best d=4 -> 1
+== d=4: best Lambda >= 1
+   sweep 0 d=5 cur=1
+  restart done: best d=5 -> 1
+   sweep 0 d=5 cur=3
+   sweep 1 d=5 cur=3
+  restart done: best d=5 -> 3
+   sweep 0 d=5 cur=3
+   sweep 1 d=5 cur=3
+  restart done: best d=5 -> 3
+   sweep 0 d=5 cur=0
+  restart done: best d=5 -> 3
+   sweep 0 d=5 cur=3
+   sweep 1 d=5 cur=3
+  restart done: best d=5 -> 3
+   sweep 0 d=5 cur=3
+   sweep 1 d=5 cur=3
+  restart done: best d=5 -> 3
+   sweep 0 d=5 cur=4
+   sweep 1 d=5 cur=4
+  restart done: best d=5 -> 4
+== d=5: best Lambda >= 4
+   sweep 0 d=6 cur=1
+  restart done: best d=6 -> 1
+   sweep 0 d=6 cur=29
+   sweep 1 d=6 cur=30
+   sweep 2 d=6 cur=30
+  restart done: best d=6 -> 30
+   sweep 0 d=6 cur=29
+   sweep 1 d=6 cur=30
+   sweep 2 d=6 cur=32
+   sweep 3 d=6 cur=32
+  restart done: best d=6 -> 32
+   sweep 0 d=6 cur=30
+   sweep 1 d=6 cur=31
+   sweep 2 d=6 cur=31
+  restart done: best d=6 -> 32
+   sweep 0 d=6 cur=29
+   sweep 1 d=6 cur=29
+  restart done: best d=6 -> 32
+   sweep 0 d=6 cur=27
+   sweep 1 d=6 cur=29
+   sweep 2 d=6 cur=29
+  restart done: best d=6 -> 32
+   sweep 0 d=6 cur=28
+   sweep 1 d=6 cur=29
+   sweep 2 d=6 cur=29
+  restart done: best d=6 -> 32
+== d=6: best Lambda >= 32
+   sweep 0 d=7 cur=1
+  restart done: best d=7 -> 1
+   sweep 0 d=7 cur=517
+   sweep 1 d=7 cur=636
+   sweep 2 d=7 cur=636
+  restart done: best d=7 -> 636
+   sweep 0 d=7 cur=631
+   sweep 1 d=7 cur=631
+  restart done: best d=7 -> 636
+   sweep 0 d=7 cur=673
+  restart done: best d=7 -> 673
+   sweep 0 d=7 cur=500
+   sweep 1 d=7 cur=539
+   sweep 2 d=7 cur=539
+  restart done: best d=7 -> 673
+   sweep 0 d=7 cur=640
+   sweep 1 d=7 cur=640
+  restart done: best d=7 -> 673
+   sweep 0 d=7 cur=511
+   sweep 1 d=7 cur=511
+  restart done: best d=7 -> 673
+== d=7: best Lambda >= 673
