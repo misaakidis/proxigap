@@ -388,6 +388,190 @@ not evidence of a novel structure.
 
 ---
 
+## Q8 — Follow-up: reading arXiv:2604.09724 (Kambiré) properly, in full
+
+*Requested by the coordinator after adjudication in `notes/ORCH_the_companion_conjecture_falls.md`
+(commit c632f9c). This section supersedes the Q6 summary of this paper with the full text, now
+obtained cleanly via the arXiv HTML/LaTeXML rendering (`arxiv.org/html/2604.09724v1`), which resolved
+correctly where the earlier `pdftotext` extraction was garbled on the math. The eprint 2026/782 PDF
+remained inaccessible (HTTP 403 on both WebFetch and direct `curl`, including with a browser
+user-agent — Cloudflare challenge page returned instead of content); only its abstract (already
+quoted in Q6) could be retrieved. The `eprint.iacr.org/2026/532.pdf` ("S-two whitepaper," see item 4
+below) was likewise 403-blocked in full; only its abstract came through.*
+
+**VERDICT UP FRONT, plainly, as requested:**
+
+- **(1a) YES, confirmed exactly as predicted.** The near-codeword agreement sets *are* unions of cosets
+  of a `μ_m ≤ μ_n` subgroup, `m` a power of `2` — the construction is built directly on the 2-power
+  subgroup tower.
+- **(2) Exponential, not polynomial — the qualitative shape of the coordinator's prediction is
+  CONFIRMED** (their exact count is a binomial coefficient, `a = C(s/2, r)`), but the **specific
+  formula does not match** `(1/2)C(u/2,u/4)`: it is a two-parameter family `C(u, 2ρu+2)` (`u = 1/η`,
+  `ρ` the code's rate, free in `(0,1/2)`), not fixed by `u` alone. See the full derivation below,
+  including a discrepancy in the paper's own text I could not resolve and am flagging rather than
+  silently accepting.
+- **(3) Rate is NOT fixed at `1/2`.** More importantly: I computed that the construction's yield
+  **degenerates to triviality exactly as `ρ → 1/2`** — the spec's own target rate. This is a
+  substantive finding, not just an open-interval technicality; numbers below.
+- **(4) The paper does NOT cite or discuss eprint 2026/680** (the Grand-Challenge problem list) at all.
+  It does, however, cite a *different* paper — the "S-two whitepaper," eprint 2026/532 — as using this
+  result to formalize a list/curve-decodability conjecture, which I could only partially chase down
+  (abstract only; full appendix inaccessible).
+- **(5) Priority:** the *idea* is attributed to Krachun & Kazanin, "personal communications, 2026"
+  (undated beyond the year). Kambiré's arXiv write-up (`arXiv:2604.09724v1`, submitted **9 Apr 2026**)
+  is the earlier of the two *public* documents. The original authors' own formal report — with a third
+  co-author, Haböck, added — appeared **later**, as eprint 2026/782 (submitted 20 Apr 2026, revised 24
+  Apr 2026).
+
+### 1. The construction, in full, verbatim
+
+From the theorem statement (`arxiv.org/html/2604.09724v1`, Section 2):
+
+> **Theorem 1.** For every constant `C>0` and rate `ρ∈(0,1/2)`, there exist infinitely many block
+> lengths `n`, dimensions `k`, such that with `δ=(1−k/n)−Ω(1/log n)`, the following hold: There exists
+> a prime `p<n^A` with `p≡1 (mod n)`, for some constant `A=A(ρ,C)`. Let `ω` be a primitive `n`-th root
+> of unity in `F_p^×`, set `D=⟨ω⟩`, and `C=RS[F_p,D,k]`. Then there exist `f,g∈F_p^D` such that
+> `|{z∈F_p : Δ(f+zg, C)≤δ}|≥n^C`, `Δ([f,g],C²)>δ`.
+
+Parameter construction (verbatim, Section 2, "Setting parameters"):
+> `ρ := u/2^v ∈ (0,1/2)` for `u,v ∈ Z≥0` with `u < 2^(v−1)`, chosen to be the rate of the code.
+> `s := 2^α` for `α` large enough (with divisibility conditions ensuring `K | 2^α`).
+> `r := ρs+2 = u·2^(α−v)+2`.
+> `m := 2^(2^α/K−α)`, also a power of `2`.
+> `n := sm`, `k := (r−2)m`.
+> `δ := 1−r/s`, giving `η := (1−ρ)−δ = 2/s ∈ Ω(1/log n)`.
+
+**Both `s` and `m` are explicitly constructed as powers of `2`, hence `n = sm` is a power of `2`.**
+
+The counterexample line itself, verbatim:
+> "Let `ξ` be a primitive `s`-th root of unity in `F_p^×` and denote `H := ⟨ξ⟩ ⊂ D`. We define the set
+> of the different sums that we can get by adding exactly `r` elements from `H` as follows:
+> `H^(+r) = {Σᵢ₌₁ʳ eᵢ | e₁,…,eᵣ ∈ H are distinct}`. Now, for `f := X^(rm)` and `g = X^((r−1)m)`, consider
+> the following line in `F_p^D`: `L := {f+λ·g | λ∈F_p} ⊂ F_p^D`."
+
+**(1a) — the subgroup-tower confirmation, verbatim, with the key identification spelled out.** The
+paper defines, for each `λ = ξ₁+⋯+ξᵣ ∈ H^(+r)`:
+> "the number of cosets of `H` in `D` is `|D|/|H| = n/s = m`. Then, we can pick `r` of these cosets:
+> for `j=1,…,r`, `Hⱼ := {a∈D | a^m = ξⱼ}`."
+
+`Hⱼ = {a ∈ D : a^m = ξⱼ}` is *exactly* a coset of `ker(x ↦ x^m) = μ_m ≤ D = μ_n` — the `m`-power map on
+the cyclic group `D` of order `n = sm` has kernel of order `gcd(n,m) = m` (since `m | n`), and `Hⱼ` is
+the fiber over `ξⱼ`, i.e. one coset of that kernel. Since `m` is constructed as a power of `2`
+throughout, **this is precisely the spec's `μ_h ≤ μ_n` fold-subgroup structure (§3 of the spec)**: the
+agreement set `H₁∪⋯∪Hᵣ` on which `f+λg` matches a low-degree polynomial is a union of `r` cosets of the
+2-power subgroup `μ_m`. The rest of the construction (verbatim): `f+λg = X^(rm)−λX^((r−1)m)+R(X)` where
+`R(X) = ∏ⱼ(X^m−ξⱼ) − (X^(rm)−λX^((r−1)m))` has degree `≤ (r−2)m = k`, vanishing exactly on
+`H₁∪⋯∪Hᵣ`, a set of size `rm = (1−δ)n` — giving `Δ(f+λg, C) ≤ δ`. The non-correlated-agreement half
+follows because `X^((r−1)m)` alone would need to agree with a degree-`≤k` polynomial on any
+`(1−δ)n`-size subset for correlated agreement to hold, which is impossible by a degree/root-count
+argument (`|D′| ≤ k = (r−2)m < rm = |D′|` required, contradiction).
+
+**(1b/1c) — the exact count formula, verbatim, and a flagged discrepancy.** After a Linnik's-theorem
+argument to find a "good" prime `p` (one avoiding sum-collisions among `r`-subsets of `H`), the paper
+states:
+
+> "for which we have a number of different sums given by: `a := |H^(+r)| = C(s/2, r) ≥ (s/(2r))^r`.
+> Rewriting `r = ρs+2`, we get: `a ≥ (s/(2(ρs+2)))^r = (1/(2(ρ+2/s)))^r ≈ (1/(2ρ))^(ρs+2) =
+> (1/(2ρ))^(ρK log n + 2) = n^(ρK log(1/(2ρ))) · (1/(2ρ))^2`. Since `K > C/(ρ log(1/(2ρ)))` and
+> `1/(2ρ) > 1` as defined above, we get `a > n^C` as needed. ∎"
+
+So the paper's own claimed **exact** value (not just the lower bound used for the asymptotic estimate)
+is `a = C(s/2, r)` — a genuine binomial coefficient, confirming the coordinator's qualitative prediction
+that the count is central-binomial-*shaped* (exponential, not polynomial, in the relevant parameter).
+
+**Flagging a discrepancy I could not resolve, exactly as instructed rather than guessing:** in the
+immediately preceding paragraph of the same proof, the collision-counting step bounds the number of
+"bad" `(prime, r-tuple-pair)` triples as `B·C(s,r)² ≤ log₄(s)(2^s)² ≪ T`, where `C(s,r)` (not
+`C(s/2,r)`) is explicitly used as the count of `r`-element subsets of the full `s`-element set `H`
+(`R₁, R₂` range over "all pairs of `r`-tuples" from `H`). The next line then asserts the exact value of
+`a = |H^(+r)|` as `C(s/2,r)`, with no intervening derivation of why the count of *distinct sums* should
+be `C(s/2,r)` rather than (a subset of) `C(s,r)`. I read the full surrounding text twice and could not
+locate a stated reason for the `s → s/2` change (e.g. a conjugate-pair symmetry `ξʲ ↔ ξ^(s−j)` that
+would halve the subset count is plausible but is not spelled out in the visible proof). **I am
+reporting this exactly as found, not resolving it** — it may be entirely correct via an omitted
+argument, or it may be a slip; either way it is worth independent verification before anyone treats
+`a = C(s/2,r)` as load-bearing.
+
+### 2. Coordinator's prediction — checked directly
+
+Substituting the paper's own variables: `u := 1/η = s/2` (since `η = 2/s`), so `s = 2u`. The exact
+count becomes `a = C(s/2, r) = C(u, r)` with `r = ρs+2 = 2ρu+2`. This is **not** `(1/2)C(u/2,u/4)` for
+any fixed relationship — it is a **family indexed by the free rate parameter `ρ`**, giving `C(u, 2ρu)`
+up to the `+2`. There is no single `ρ` at which this literally reduces to the spec's
+`(1/2)C(u/2,u/4)` or `C(u/4,u/8)` forms; the two constructions are built from genuinely different
+combinatorial templates (the spec's dihedral/rotation constructions come from a fixed-rate palindromic
+symmetry; Kambiré's comes from an `r`-out-of-`H` sumset collision-avoidance argument with `r` tied to
+`ρ`, not to a fixed fraction of `u`). **Verdict on the prediction: the qualitative half (exponential,
+central-binomial-shaped, not polynomial) is CONFIRMED; the specific closed form is REFUTED** — it is a
+different binomial family, not `(1/2)C(u/2,u/4)`.
+
+### 3. The rate — and why `ρ=1/2` specifically is not reached
+
+`ρ ∈ (0, 1/2)` is required throughout (open interval; also required for `1/(2ρ) > 1`, used explicitly
+in the final bound). I computed the actual behavior of the exact formula `a = C(s/2, r)` as `ρ → 1/2`
+at fixed `s`: since `r = ρs+2 → s/2` as `ρ → 1/2`, the binomial coefficient `C(s/2, r) → C(s/2, s/2) =
+1` — **the counterexample's yield collapses to triviality exactly at the spec's own target rate.**
+Numerically (`s=1024`, computed directly, not from the paper):
+
+| `ρ` | `r = round(ρs)+2` | `C(s/2, r)` |
+|---|---|---|
+| 0.10 | 104 | `2^368.3` |
+| 0.20 | 207 | `2^493.6` |
+| 0.30 | 309 | `2^491.3` |
+| 0.40 | 412 | `2^360.3` |
+| 0.45 | 463 | `2^229.0` |
+| 0.49 | 504 | `2^56.6` |
+| → 0.50 | → 512 | `→ 1` |
+
+**This is a substantive, quantitative finding, not a technicality**: this specific counterexample
+technique is strongest at low rates and provably vanishes at `ρ=1/2`. It does **not** threaten the
+spec's `ρ=1/2` prize instance by direct substitution — a genuinely different construction (or the same
+template with a fundamentally different sumset) would be needed to say anything about `ρ=1/2` via this
+method.
+
+### 4. What the paper says about the list-decoding challenge / eprint 2026/680
+
+**eprint 2026/680 (Arnon–Boneh–Fenzi, the Grand-Challenge problem list) is neither cited nor mentioned
+anywhere in this paper.** The reference list has exactly four entries: `[1]` BCIKS "On Proximity Gaps
+for Reed–Solomon Codes," ECCC Report 169 (2025); `[2]` BCIKS20, eprint 2020/654; `[3]` Carmon,
+Goldberg, Haböck, Lerer, Lesokhin, Papini, Samocha, "S-two whitepaper," eprint 2026/532 (2026); `[4]`
+Krachun & Kazanin, "Failure of the proximity gap conjecture for Reed-Solomon code close to the capacity
+regime," personal communications (2026) — this is the informal sketch this paper formalizes.
+
+The one connection to list-decoding *is* stated, verbatim (Introduction):
+> "In concurrent work, Appendix A.5 of [3] used this result to formalize a conjecture on list- and
+> curve-decodability properties of Reed-Solomon codes over prime fields, up to the information-theoretic
+> limit."
+
+I attempted to retrieve Appendix A.5 of `[3]` (eprint 2026/532, the "S-two whitepaper") directly —
+**both WebFetch and direct `curl` (including with a browser user-agent) returned HTTP 403** (a
+Cloudflare "Just a moment..." challenge page, not the PDF) for `eprint.iacr.org/2026/532.pdf`; the
+abstract page did render partially via WebFetch and yields one more sentence, quoted as reported to me
+(not independently re-verified against the source HTML): the paper *"discusses two plausible
+conjectures on the list-decodability and line-decodability of Reed-Solomon codes."* **I could not
+retrieve the actual conjecture statement, its relation to `Λ(C,δ,f)`, or any numeric parameters from
+Appendix A.5 — this is explicitly NOT FOUND / inaccessible**, not confirmed. This is a live lead the
+corpus may want to chase again later if `eprint.iacr.org` access improves.
+
+### 5. Priority and attribution
+
+- **Original idea:** Dmitry Krachun (Princeton) and Stepan Kazanin (Stanford), cited by Kambiré as
+  "personal communications, 2026" — no arXiv/eprint number given for this original sketch inside
+  Kambiré's own reference list; it appears to have circulated informally before either write-up.
+- **First public write-up:** Antonio Kambiré, `arXiv:2604.09724v1 [cs.IT]`, submitted **9 Apr 2026**
+  (in-document date "April 1st 2026"), the paper this section analyzes. Explicitly self-described
+  (Abstract): *"In this report we flesh out a sketch by Krachun and Kazanin to prove that for a certain
+  family of Reed–Solomon codes, proximity gaps fail..."*
+- **The original authors' own formal write-up, with a third co-author added:** Krachun, Kazanin,
+  **Haböck** (StarkWare), eprint 2026/782, "Failure of proximity gaps close to capacity," submitted
+  **20 Apr 2026**, revised **24 Apr 2026** — i.e. **eleven days after** Kambiré's arXiv posting. Its
+  abstract (already quoted in Q6 above) credits "a simple counterexample" without further attribution
+  language visible to me (full text still 403-blocked).
+- No source found (in either paper's visible text) attributes the underlying idea to anyone earlier
+  than Krachun and Kazanin.
+
+---
+
 ## Summary table
 
 | Q | Verdict |
@@ -400,3 +584,8 @@ not evidence of a novel structure.
 | Q6 | FOUND — real, current ($1M) Ethereum Foundation prize, precisely matching spec's object ("smooth evaluation domain," `ρ∈{1/2,1/4,1/8,1/16}`, `ε*=2^-128`). Directly relevant and recent (2026) counterexample to the *companion* correlated-agreement conjecture on exactly this domain family (prime field case) — does not resolve the spec's own `Λ`-based prize question. |
 | Q7(a) | FOUND EXACTLY — spec's zero-sum formula matches OEIS A103306 term-for-term at `n=8,16,32`. |
 | Q7(b) | FOUND EXACTLY — `2,6,70,12870` is OEIS A037293 (central binomial coefficients `C(2^n,2^(n-1))`), equivalently `2×`A069954; a standard identity, not novel. |
+| Q8(1a) | CONFIRMED — agreement sets are unions of cosets of a 2-power subgroup `μ_m ≤ μ_n`, verified from the construction's own definitions. |
+| Q8(2) | Coordinator's prediction PARTIALLY CONFIRMED: exact count is a binomial coefficient (exponential, central-binomial-shaped) as predicted, but the specific formula `C(s/2,r)=C(u,2ρu+2)` is a different two-parameter family, not `(1/2)C(u/2,u/4)`. A possible internal discrepancy in the source paper (`C(s,r)` vs `C(s/2,r)`) is flagged, unresolved. |
+| Q8(3) | Rate `ρ∈(0,1/2)` open interval; computed directly that the construction's yield `→ 1` (trivial) as `ρ→1/2`, the spec's own target rate. |
+| Q8(4) | eprint 2026/680 NOT cited/mentioned. A different paper (S-two whitepaper, eprint 2026/532, Appendix A.5) is cited as formalizing a list/curve-decodability conjecture from this result — full text NOT FOUND (403-blocked), only a one-sentence abstract fragment retrieved. |
+| Q8(5) | Idea: Krachun & Kazanin (personal communication, undated). First public write-up: Kambiré, arXiv:2604.09724, submitted 9 Apr 2026. Original authors' own formal report (+Haböck): eprint 2026/782, submitted 20 Apr 2026 — eleven days later. |
