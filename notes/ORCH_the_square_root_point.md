@@ -10,6 +10,18 @@
 # `2^{156.25}`. **So the prize is `|S_j(f)| ≤ (A_j^⊥)^{1/2+ε}` with `ε = 7.5×10^{−5}` — Riemann-shaped,
 # with a `4.82`-bit slack.**
 
+> # ⚠ LARGELY RETRACTED — see `ORCH_the_reflection.md`.
+> Exact measurement (`EXPT_the_symmetry_conjecture_is_false_for_the_torus.md`) settles four things.
+> **§1's identity is EXACT — verified `109/109` in `ℤ[ζ_p]`** (one correction: `A_{n−d}^⊥ =
+> C(n,d)(q^{g}−1)`, not `C(n,d)q^{g}`). **But §1's slogan "`Λ` sees only `nΔ` shells" is FALSE** — that
+> is true of `N_δ`, not of `Λ`. **§2's reduction `Λ ≤ N_δ` is maximally lossy exactly where the prize
+> lives** (`N_δ(0) = C(n,δn)` while `Λ(0) = 1`). **§3 is FALSE**: `χ(0) = 1` forces `S_j(0) = A_j^⊥`
+> identically, so `θ_j(0) = 1` and no bound of the form `|S_j| ≤ L\sqrt{A_j^⊥}` can hold with any
+> useful `L`. Redoing the accounting for `Λ` rather than `N_δ` gives required saving `θ = 0.99994`,
+> **not `1/2`**. **§4's torus conjecture is FALSE** and is replaced by a **dihedral** one — the extremal
+> word is fixed by a **reflection**, not a rotation. All three `[verify]` items check out to 4–6
+> digits. Kept below as the record.
+
 *The promising direction, developed. Everything in §1–§3 is an identity or an equivalence; §4 is a
 conjecture stated so it can be falsified. **[verify]** marks hand arithmetic.*
 
