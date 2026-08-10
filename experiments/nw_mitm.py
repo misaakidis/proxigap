@@ -200,3 +200,50 @@ if __name__ == "__main__":
         for (n, k, q) in [(8, 4, 17), (8, 4, 97), (16, 8, 17), (16, 8, 97)]:
             allok &= validate(n, k, q, nwords=4)
         print("ALL VALIDATIONS PASS:", allok)
+
+
+def enumerate_w(mit, Sig, w, chunk=2048):
+    """Return the list of w-subsets T (as tuples of domain indices) with s in span(T).
+    Same conditions as _N_w, but the surviving (T1,T2) pairs are retained."""
+    import itertools as _it
+    q, r, n = mit.q, mit.r, mit.n
+    Sig = np.asarray(Sig, dtype=np.int64) % q
+    ms = list(range(w, r))
+    h1 = mit.h1
+    idx1 = {i: list(_it.combinations(range(h1), i)) for i in range(h1 + 1)}
+    idx2 = {i: list(_it.combinations(range(h1, n), i)) for i in range(n - h1 + 1)}
+    out = []
+    for i in range(max(0, w - mit.h2), min(w, h1) + 1):
+        S1 = mit.sig_by_size[0][i]
+        S2 = mit.sig_by_size[1][w - i]
+        if len(S1) == 0 or len(S2) == 0:
+            continue
+        Msig = np.zeros((i + 1, r), dtype=np.int64)
+        for l in range(i + 1):
+            Msig[l, l:] = Sig[:r - l]
+        P = (S1 @ Msig) % q
+        L2 = S2.shape[1]
+        Pm = np.zeros((len(ms), len(S1), L2), dtype=np.float64)
+        for a, m in enumerate(ms):
+            for l in range(min(L2, m + 1)):
+                Pm[a, :, l] = P[:, m - l]
+        S2f = S2.astype(np.float64)
+        for c0 in range(0, len(S2), chunk):
+            B = S2f[c0:c0 + chunk].T
+            D = Pm[0] @ B
+            D *= mit.qinv
+            ok = np.abs(D - np.rint(D)) < 1e-9
+            if not ok.any():
+                continue
+            rr, cc = np.nonzero(ok)
+            keep = np.ones(len(rr), dtype=bool)
+            for a in range(1, len(ms)):
+                v = np.einsum('ij,ij->i', Pm[a][rr[keep]], B.T[cc[keep]])
+                good = (np.rint(v).astype(np.int64) % q) == 0
+                kidx = np.flatnonzero(keep)
+                keep[kidx[~good]] = False
+                if not keep.any():
+                    break
+            for a_, b_ in zip(rr[keep], cc[keep]):
+                out.append(tuple(idx1[i][a_]) + tuple(idx2[w - i][c0 + b_]))
+    return out
