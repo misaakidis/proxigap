@@ -104,8 +104,8 @@ with characteristic `2`. **[P]**
 |---|---|
 | **master formula** | `δ^*_𝒞 = 1 − ρ − H(ρ)/\min(Q,\,2β)`, quantised to `u^* = 2^{⌊\log_2(\min(Q,2β)/H(ρ))⌋}` **[C][M]** |
 | **annealed** | `2^{\,n[H(δ)−ΔQ]} = C(n,d)q^{−g}`; equals the **exact tilted saddle** of the MDS weight enumerator **[P]** |
-| **construction (rotation)** | `Λ^{\rm rot}_u = C(u/2−1,\,u/4)`; asymptotically `\log_2 Λ_u = u/2 − 1 − \tfrac12\log_2(πu/4)` **[P]** |
-| **construction (dihedral)** | `Λ^{\rm dih}_u = 2·C(u/4−1,\,u/8) = 2·Λ^{\rm rot}_{u/2}` — *the mirror costs exactly one octave*; the `2` is the number of cone points **[P]** |
+| **construction (rotation)** | `Λ^{\rm rot}_u = C(u/2−1,\,u/4) = \tfrac12 C(u/2,\,u/4)`; asymptotically `\log_2 Λ_u = u/2 − 1 − \tfrac12\log_2(πu/4)` **[P]** |
+| **construction (dihedral)** | `Λ^{\rm dih}_u = 2C(u/4−1,\,u/8) = \mathbf{C(u/4,\,u/8)} = 2Λ^{\rm rot}_{u/2}` — *the mirror costs exactly one octave*; the `2` is the number of cone points **[P]**; the sequence `2,6,70,12870` is **OEIS A037293** `= C(2^m,2^{m−1})` **[S]** |
 | **packing = LP value** | `C(n,k)/C(k+g,\,g)`; `\log_2 = n[H(ρ) − (1−δ)H(ρ/(1−δ))]`; overshoot fraction `1 − (1/u)\log_2(eu/2)` **[P][M]** |
 | **subset certificates** | `Λ ≤ C(n,r)q^{(k−r)^+}/C(n−d,\,r)`, strictly minimised at `r = k` = packing **[P]** |
 | **product-certificate floor** | every `g = ⊗u` gives `\max_f Σ_c g(c−f) ≥ 2^{\,nρδQ}` **[P]** |
@@ -160,6 +160,30 @@ with characteristic `2`. **[P]**
 - **[R]** `u_c = 268`. Correct value `265.711`; Stirling was accurate to `0.003` bits.
 - **[R]** The char-`0` staircase count as a benchmark below `q ≈ 2^{u/2+1}` (the pigeonhole term
   `C(u,ρu+1)/q` dominates there). Correct at the prize; wrong at every computationally reachable scale.
+
+## 9a. EXTERNAL STATE OF THE ART (added after literature reconnaissance)
+
+- **The companion conjecture has FALLEN, on this exact domain.** Krachun–Kazanin–Haböck (eprint
+  2026/782) / Kambiré (arXiv:2604.09724, April 2026) refute the BCIKS20 correlated-agreement conjecture
+  at distance `η = Θ(1/\log n)` below capacity for `μ_n ⊆ 𝔽_p^*`, `n` a `2`-power, `p` prime, with a
+  line `f+zg` having `≥ n^{C}` close values but no correlated agreement. **This is Prize Challenge 1
+  (MCA). The spec's target is Challenge 2 (list size `Λ`), which stands** — the prize paper states the
+  implication between them is open. **[S]**
+- **[inference, unverified]** Their radius scaling `Θ(1/\log n)` and count `n^{C}` both match this
+  spec's `Λ^{\rm rot}_u = 2^{u/2}` at `Δ = 1/u` with `u = Θ(\log n)`. Their construction may be this
+  one, at a low rung. **Needs the paper read.**
+- **Generic vs smooth is an exponential separation.** For *generic* RS codes, list sizes at the same
+  distance from capacity are **linear in `u`** (Shangguan–Tamo; Goldberg–Shangguan–Tamo;
+  Rudra–Wootters). Ours is `2^{u/2}`. **The prize's entire difficulty is non-genericity — i.e. the
+  `2`-power subgroup structure.** **[S]**
+- **Not in the literature:** the all-or-nothing identity (§5.3) under any name; any bound beating
+  Johnson/MRRW at weight `≈n/2`, relative distance `≈1/128`; the construction `\tfrac12C(u/2,u/4)`;
+  any general "symmetric extremiser" theorem — the sole case where symmetry-implies-optimal is proved
+  is Cohn–Kumar in dimensions `8` and `24`. **[S]**
+- **Confirmed externally:** §5.8's zero-sum count matches **OEIS A103306** exactly at `n = 8, 16, 32`.
+  **[S]**
+- The prize is real: **$1M, Ethereum Foundation, proximityprize.org**, with challenge statements
+  matching this object (the page uses the phrase "smooth evaluation domain"). **[S]**
 
 ## 10. OPEN
 
