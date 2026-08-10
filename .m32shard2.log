@@ -28,3 +28,4 @@ census: 23 done, target 1000, 326 to go
   [  251] p=28953441227521 X=64 2m|X=True 16.0s  elapsed 67.4m  eta 20m
   [  254] p=28953441238081 X=192 2m|X=True 17.1s  elapsed 68.3m  eta 19m
   [  257] p=28953441246337 X=192 2m|X=True 13.9s  elapsed 69.1m  eta 19m
+  [  276] p=28953441291329 X=0 2m|X=True 12.2s  elapsed 73.4m  eta 13m
