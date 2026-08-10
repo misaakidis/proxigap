@@ -199,6 +199,24 @@ with characteristic `2`. **[P]**
 - The prize is real: **$1M, Ethereum Foundation, proximityprize.org**, with challenge statements
   matching this object (the page uses the phrase "smooth evaluation domain"). **[S]**
 
+## 9b. SCOPE, SETTLED
+
+- **`Λ(𝒞^{≡m},δ) = Λ(𝒞,δ)` exactly** for `m = 1..4` and every `δ ≤ 1−ρ` — exhaustive at `n=8`,
+  `600/600` seeded at `n=16`. **Reduction:** for `|U| ≤ n−k` a coset has at most one element supported
+  in `U`, so an `m`-tuple is determined by its joint error support, the count depends on the `m`
+  syndromes only through `V = \mathrm{span}(s_i)`, and the maximum sits at `\dim V = 1`. **[M]**
+  > **The `m = 1` corpus transfers at every rung. `Λ(𝒞,δ) ≤ ε^*|𝔽|` at `δ_{256}` settles the challenge
+  > for every constant `m`.** Lemma 2.10's `2^{36.93}` is irrelevant against a truth of `1`.
+- **`refl/rot` falls with `n`** at fixed `q`: `3.50 → 1.22 → 0.10` (`u=8`), `4.16 → 1.14` (`u=16`);
+  residual uncertainty makes these upper bounds. **`δ^*` is not threatened by the reflection.** **[M]**
+- **No nonzero syndrome is fixed by both a nontrivial rotation and a reflection** (`n+k−1 = 3n/2−1` is
+  odd; `2r ≡ n+k−1 \bmod m` is unsolvable for even `m`). The dihedral conjecture's branches are
+  **disjoint**. **[M]** *(Verified here for `R` itself; not checked for the class `T^{2a+1}R`.)*
+- **The extremal word is an isolated peak.** One syndrome-coordinate change drops `Λ` from `715` to the
+  `109` background; `0.00%` survive at `h=3`; the random control is perfectly flat; the maximiser set
+  at a construction-dominated cell is a **single `D_n`-orbit**. Sharpness tracks `Λ/\text{annealed}`.
+  **First measured support for extremality (A1).** **[M]**
+
 ## 10. OPEN
 
 - **THE PRIZE (upper half).** `Λ(𝒞, 520192/2^{20}) ≤ 2^{128}`, a maximum over **all** `f ∈ 𝔽^n`.
