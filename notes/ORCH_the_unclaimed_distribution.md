@@ -95,3 +95,29 @@ the independent-model variance (correlation corrections unpriced, `[verify]`); a
 
 **Dispatched (scanner, small follow-up):** the Konyagin–Shparlinski table of contents through
 secondary routes (reviews, citing papers), and Dubickas's exact statement at primary source.
+
+---
+
+## 5. AMENDMENT (same day, on the scanner's follow-up): downgrade executed, citation corrected
+
+**The Hankel gate is downgraded from "provisionally novel" to "NOVELTY UNKNOWN", as promised.** The
+loose thread could not be closed: the Konyagin–Shparlinski tract's Part 3 is titled *"Multiplicative
+Translations of Sets"* — the phrase literally describes our object `t·{x^i}` — but its contents are
+unverifiable through every route tried. And the same authors' Mathematika 58 (2012) paper, *"On the
+consecutive powers of a primitive root: Gaps and exponential sums"* (abstract verbatim: upper bounds
+on **gaps** between residues of `N` consecutive powers `ag^n`, *"uniform over all integers `a`"*), is
+about the same object but proves a logically different statement — small max-gap neither implies nor
+follows from box-confinement. No third party quotes either source for our shape. **Every future use
+of the gate carries "novelty unknown", and the lemma's value is its content, not its priority.**
+
+**The place-`∞` citation is corrected.** The avatar of the gate is **Flatto–Lagarias–Pollington**
+(quoted verbatim in Dubickas's introduction): *"for coprime positive integers `p > q > 1` and any
+`ξ ≠ 0`,* `limsup {ξ(p/q)^n} − liminf {ξ(p/q)^n} ≥ 1/p`" — the orbit's spread can never be confined
+below `1/p`, for any scaling `ξ`. **Dubickas (Acta Arith. 137.3 (2009), "Powers of a Rational Number
+Modulo 1 Cannot Lie in a Small Interval")** settles the boundary case `|I| = 1/p` under `p < q²`; the
+similarly-titled Results Math. 57 (2010) paper is the constructive flip side. My earlier attribution
+conflated the two titles; fixed here. **Proof mechanism, checked at source: NOT ours** — a two-term
+integer recurrence closed by Sturmian/combinatorics-on-words arguments, not Hankel rigidity. So the
+place-`∞` parallel stands at the level of *statement* (confinement of a geometric orbit is
+impossible), while the mechanisms differ at the two places — worth keeping precise, since "same
+statement, different proof at each place" is itself the corpus's places pattern in its honest form.
