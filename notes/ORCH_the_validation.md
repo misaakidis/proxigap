@@ -1,3 +1,11 @@
+# **UPDATE (`ORCH_the_two_obligations.md`): O2 is DISCHARGED — the support-compression theorem
+# closes the `m ≥ 2` transfer for every linear code at every `δ < δ_min` in exactly the challenge's
+# `(ε*, |𝔽|)` regime, superseding their Lemma 2.10 below `δ_min` and answering their §7 tightness
+# question there. O1 is TRANSFERRED: the shell coset's top-scale emptiness at `δ*` is proved
+# (J1-top), the aligned sector reduces to the base-scale level-2 problem by compression-at-the-base,
+# and the residue is two single-scale lemmas (level-2 rigidity; partial credit), both measured,
+# neither proved. Scorecard row 2 now owes only those two lemmas.**
+#
 # THE VALIDATION: our results restated in the language of Arnon–Boneh–Fenzi (2026-680), checked
 # definition by definition against their §1–§4 — with the honest scorecard. **What IS proved in
 # their terms: the RESOLUTION LOWER HALF of the grand list decoding challenge — "for all
