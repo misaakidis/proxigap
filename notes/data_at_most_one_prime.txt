@@ -1,0 +1,221 @@
+RAW DATA — at_most_one_prime.py  (task: double-report follow-up, items 1, 1f, 4; item 3 retired)
+generated 2026-08-10T09:38Z; tool: experiments/at_most_one_prime.py
+
+########## --lemma (items 1a-1e + the direct tests) and --closure (item 4) ##########
+==============================================================================
+(1) THE AT-MOST-ONE-PRIME LEMMA — arithmetic, then a direct test
+==============================================================================
+  The derivation, restated so the exponent is visible:
+    |N(sigma_d)| <= S^{phi/2};  two distinct rational primes of the family
+    dividing (sigma_d) give p1*p2 <= S^{phi/2};  so if both exceed S^{phi/4}
+    the product exceeds S^{phi/2}.  THRESHOLD = S^{phi/4}, i.e. S^32 at the
+    prize (phi = 128) -- the note's exponent is right -- but S^4 at m = 16.
+
+  (a) HARD MAXIMUM OF S AT THE PRIZE
+      d = c - c0, c ternary of length 128, c0 = e_0: d_0 in {-2,-1,0} so
+      d_0^2 <= 4, and the other 127 coordinates contribute <= 1 each.
+      S <= 4 + 127 = 131   -> threshold 131^32 = 2^225.070
+      against p ~ 2^255.5: MARGIN 30.43 bits   [note claims 2^225.07 and 30 bits]  -> CONFIRMED
+      SHARPENING: S = 131 needs c_0 = -1 AND all 127 other coordinates
+      nonzero, i.e. wt(c) = 128 -- EVEN, so f_c = 0 and it is not an agent.
+        max over CONTRIBUTING agents, c_0 = -1, wt(c) = 127: S = 130
+        max over CONTRIBUTING agents, c_0 = 0, wt(c) = 127: S = 128
+        max over CONTRIBUTING agents, c_0 = +1, wt(c) = 127: S = 126
+      so S <= 130 over agents with f_c > 0 -> threshold 2^224.716, margin 30.78 bits
+
+  (b) TYPICAL S
+      p^(2/phi) = 15.9136;  e^gamma * that = 28.343
+      threshold 28.34^32 = 2^154.398; margin 101.10 bits   [note claims 2^154.3 and 101 bits] -> CONFIRMED
+
+  (c) THE AGENT COUNT
+      3^128 = 2^202.8752   [note claims 2^202.87] -> CONFIRMED
+      and it is a BIJECTION, not a bound: agents are d = c - c0 for ternary
+      classes c != c0, so there are exactly 3^128 - 1 of them.  5^128 would
+      be the count if agents were free quinary vectors; they are not.
+
+  (d) FAMILY SIZE  *** THIS ONE DOES NOT LAND ***
+      pi(2^256) ~ 2^256 / ln(2^256) = 2^248.529
+      primes = 1 mod 2^20 have density 1/phi(2^20), and phi(2^20) = 2^19,
+      NOT 2^20.  The note divides by 2^20.
+      family size = 2^248.529 / 2^19 = 2^229.529   [note claims 2^228.5]  -> OFF BY ONE BIT
+
+  (e) DENSITY
+      2^202.875 / 2^229.529 = 2^-26.654   [note claims 2^-25.63]  -> CORRECTED TO 2^-26.65
+      the corrected density is SMALLER, so the density corollary is one bit
+      STRONGER than claimed: at least 1 - 2^-26.65 of admissible fields
+      carry no agent.
+
+==============================================================================
+(1') DIRECT TEST OF THE LEMMA AT m = 16 — the note calls this impossible
+==============================================================================
+  at m = 16: S <= 19, threshold S^(phi/4) = 19^4 = 130,321;
+  census primes are >= 2,000,000 = 15.3x the threshold, so the
+  lemma APPLIES here and forbids any agent being claimed twice.
+
+  TEST A — collisions.  2563 primes, 49,121 agent incidences over a space of 3^16 = 43,046,721 candidate agents.
+    agents claimed by MORE THAN ONE prime: 0
+    if agents were assigned to primes independently, the expected number of
+    such collisions would be C(inc,2)/3^m = 28.03.
+    -> the test has REAL power, and the lemma HOLDS.
+
+  TEST B — exact factorisation of the norms of REAL agents (decisive).
+    For each agent d found above, factor |N(sigma_d)| completely and count
+    its prime factors exceeding the threshold S^4.  The lemma says <= 1.
+    200 agents factored; every claiming prime verified to divide its norm.
+    #prime factors above threshold, distribution: {1: 200}
+    maximum 1; violations 0  -> LEMMA HOLDS
+    (a count of 0 means the claiming prime is itself BELOW S^4 for that
+     agent, i.e. S is large enough that the threshold exceeds 2e6.)
+
+==============================================================================
+(4) THE CLOSURE DEFECT UNDER CONDITIONING
+==============================================================================
+  model: relations uniform ternary at density d ->
+    P[v + w ternary]        = (1 - d^2/2)^m
+    P[v + w AND v - w ternary] = (5/9)^m at d = 2/3, generally
+      per coordinate the admissible (v_i, w_i) are (0,0), (0,+-1), (+-1,0),
+      so 1 - d^2 ... measured against the same d below.
+
+  NOTE ON THE BRIEF: m = 20 and m = 24 are not available -- the framework
+  needs 2m a power of two (Phi_{2m} = x^m + 1, phi(2m) = m).  phi(40) = 16
+  and phi(48) = 16, not 20 and 24.  Substituted: three lambda regimes at
+  m = 16, which is what varies the density anyway.
+
+  m   lambda  primes   rels  meas d  P[v+w tern]     model   ratio   P[both]     model   ratio  xorbit P
+--------------------------------------------------------------------------------------------------------
+ 16    18.72      33   1280  0.6672      0.00957   0.01781    0.54   0.00000   0.00008    0.00   0.01875
+      pairs 30,080 (cross-orbit 10,240);  FULL PAIR CLOSURE: observed 0, model expects 2.43  -> P(observe 0 | model) = 0.0882
+      cross-orbit P[v+w ternary] / model = 1.053   (all-pairs ratio 0.538; the gap is the same-orbit pairs, whose supports are rotations of one another)
+ 16    38.08      58   3936  0.6519      0.01835   0.02187    0.84   0.00000   0.00014    0.00   0.02007
+      pairs 172,624 (cross-orbit 111,616);  FULL PAIR CLOSURE: observed 0, model expects 24.64  -> P(observe 0 | model) = 1.99e-11
+      cross-orbit P[v+w ternary] / model = 0.917   (all-pairs ratio 0.839; the gap is the same-orbit pairs, whose supports are rotations of one another)
+ 16     1.96       2     64  0.7188      0.00000   0.00839    0.00   0.00000   0.00001    0.00   0.00000
+      pairs 992 (cross-orbit 0);  FULL PAIR CLOSURE: observed 0, model expects 0.01  -> P(observe 0 | model) = 0.991
+      cross-orbit P[v+w ternary] / model = 0.000   (all-pairs ratio 0.000; the gap is the same-orbit pairs, whose supports are rotations of one another)
+
+  'xorbit P' is P[v + w ternary] over CROSS-ORBIT pairs only -- pairs inside
+  one 2m-orbit are not independent relations and should not be counted when
+  asking whether independent relations compose.
+
+
+########## --symmetry (item 1f) ##########
+==============================================================================
+(1f) THE SYMMETRY DIVIDEND — exact orbit counts under rotations and Galois
+==============================================================================
+  Group G = <rho> x| Gal, rho = mult by zeta (order 2m = 256), Gal =
+  {sigma_u : u odd mod 2m} (order phi(2m) = 128), |G| = 2m*phi(2m) = 2^15.
+  The incidence set {d in A* \ 0 : p | N(sigma_d)} is G-stable (N is
+  Galois-invariant and N(zeta d) = +-N(d)); the height gate S <= 131 holds
+  on ALL of A* (127 ternary coords + one 4); so At-Most-One-Prime applies
+  verbatim and  #{family primes carrying an agent} <= #G-orbits on A* \ 0.
+
+  |A*| = 3^128 + 128*2*3^127 = 3^127 * 259 = 2^209.3070   [note claims 2^209.31] -> CONFIRMED
+
+  (i) ROTATION ORBITS ARE EXACTLY 2m = 256, NO STABILIZERS
+      zeta^j d = d, d != 0  =>  (zeta^j - 1) d = 0 in Z[zeta_256], an
+      integral domain (Phi_256 irreducible), and zeta^j != 1 for j != 0
+      mod 256  =>  d = 0.  Contradiction, so the action is FREE.
+      consistency: |A* \ 0| mod 2m = 0 (2m divides, as freeness requires)
+      #rotation-orbits = (3^127*259 - 1)/256 exactly = 2^201.3070
+        [note claims 2^201.31] -> CONFIRMED
+
+  (ii) FULL GROUP, EXACT BURNSIDE COUNT AT m = 128 (not an estimate)
+      |G| = 32768 = 2^15;  #G-orbits on A* \ 0 = 3.10634e+58
+        = 2^194.3070   [note claims 2^194.31] -> CONFIRMED
+      naive |A*|/2^15 = 2^194.3070; exact excess factor 1.000000
+
+  (iii) THE SOFT SPOT — symmetric d (nontrivial stabilizer), exactly
+      sum over g != e of Fix_A*(g) = 2^110.76
+      sum over g with u != 1 (Galois-nontrivial) = 2^110.76
+      #{d : sigma_u(d) = +-zeta^j d, some u != 1} <= that sum, a fraction
+      <= 2^-98.54 of A* — negligible.  BUT NOTE: the Burnside count above is EXACT,
+      so the bound #primes <= #orbits needs no negligibility assumption;
+      the soft spot is closed by exact counting, not by estimate.
+
+  (iv) CLEAN-FIELD FRACTIONS
+      note's family 2^228.5 (divides by 2^20):
+        rotation only : 1 - 2^-27.19   [note claims 1 - 2^-27.19]
+        with Galois   : 1 - 2^-34.19   [note claims 1 - 2^-34.19]
+      corrected family 2^229.53 (phi(2^20) = 2^19):
+        rotation only : 1 - 2^-28.22   [note claims 1 - 2^-27.19]
+        with Galois   : 1 - 2^-35.22   [note claims 1 - 2^-34.19]
+
+  (v) EXHAUSTIVE CHECK AT m = 8 (2m = 16, |G| = 16*8 = 128)
+      group elements acting distinctly: 128/128 (FAITHFUL)
+      |A*| = 41553 (formula 3^7*19 = 41553) OK
+      rotation orbit size 16 for ALL of A* \ 0: YES
+      A* closed under G: YES
+      G-orbit sizes: {16: 3, 32: 7, 64: 43, 128: 301}
+      #G-orbits enumerated = 354  vs Burnside = 354  AGREE
+      elements in orbits smaller than |G| (nontrivial stabilizer): 3024 / 41552 = 7.2776%
+      Galois-symmetric elements (sigma_u(v) = +-zeta^j v, u != 1): 3024 / 41552 = 7.2776%
+
+
+########## --packing (item 3, RETIRED by the amendment; negative-ledger record only) ##########
+==============================================================================
+(3) THE ASYMMETRIC PACKING BOUND ON X_max
+==============================================================================
+  The object, exactly.  A fibre is a set of TERNARY classes with a common
+  syndrome; any two members differ by a nonzero element of L_p, and the
+  Parseval gate forces S = sum (c_i - c'_i)^2 >= p^{2/phi} = 16.  Since
+  S = ||c - c'||^2, the fibre is a code in {-1,0,1}^128 with MINIMUM
+  SQUARED EUCLIDEAN DISTANCE 16, i.e. minimum Euclidean distance 4.
+  Per coordinate the cost is 0, 1 or 4 -- the asymmetry the brief names.
+
+  SPHERE PACKING.  ||.|| is a genuine metric, so balls of Euclidean radius
+  < 2 (squared cost <= 3) are pairwise disjoint.  A sign flip costs 4 and is
+  therefore never inside such a ball: the ball is unit moves only.
+    weight w   |ball cost<=3|     log2   3^128/ball
+           0        2,763,777   21.398     2^181.48
+          32        1,852,017   20.821     2^182.05
+          64        1,167,585   20.155     2^182.72
+          96          677,713   19.370     2^183.50
+         120          418,277   18.674     2^184.20
+         126          366,018   18.482     2^184.39
+         127          357,762   18.449     2^184.43
+         128          349,633   18.415     2^184.46
+  worst case is w = 128 (a NONZERO coordinate has only one unit move, a
+  zero coordinate has two), giving the ball 349,633 = 2^18.415 and
+
+  >>> X_max <= 3^128 / 349,633 = 2^184.46
+
+  THE NOTE CLAIMS 2^134.9.  I cannot reproduce it; my bound is 49.6 BITS WEAKER.
+  Candidate mis-steps, priced, to locate where 134.9 came from:
+    if the ball were sum_(j<=t) C(128,j)2^j with t =  5: X_max <= 2^169.87
+    if the ball were sum_(j<=t) C(128,j)2^j with t =  6: X_max <= 2^164.50
+    if the ball were sum_(j<=t) C(128,j)2^j with t =  7: X_max <= 2^159.37
+    if the ball were sum_(j<=t) C(128,j)2^j with t =  8: X_max <= 2^154.45
+    if the ball were sum_(j<=t) C(128,j)2^j with t =  9: X_max <= 2^149.70
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 10: X_max <= 2^145.12
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 11: X_max <= 2^140.69
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 12: X_max <= 2^136.40  <-- closest to 134.9
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 13: X_max <= 2^132.24  <-- closest to 134.9
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 14: X_max <= 2^128.19
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 15: X_max <= 2^124.26
+    if the ball were sum_(j<=t) C(128,j)2^j with t = 16: X_max <= 2^120.43
+
+  ELEMENTARY TIGHTENINGS TRIED:
+    (i) Hamming-only reading (min Hamming distance 4, since 4 sign flips
+        give S = 16 with Hamming distance 4): ball 1 + 128*2 = 257, giving
+        X_max <= 2^194.87 -- WEAKER than the cost ball,
+        as it must be.
+    (ii) odd-weight restriction (only odd-weight classes have f > 0): a
+        factor <= 2, i.e. 1 bit.  X_max <= 2^183.46.
+    (iii) Plotkin: sum over pairs ||c-c'||^2 <= 2 M^2 n gives d^2 <= 2n =
+        256 > 16, VACUOUS -- Plotkin needs d^2 > 2n and we are far below.
+    (iv) the coset constraint (the fibre lies in one coset of a lattice of
+        covolume p = 2^255.5, mean occupancy 3^128/p = 2^-52.6) is not
+        usable by counting alone: it bounds the AVERAGE fibre, which is
+        what we already know, not the max.
+
+  WHAT WOULD BE NEEDED TO GO FURTHER: Delsarte LP over the ternary Hamming
+  scheme H(128,3) with the forbidden set {(n1,n2) : n1 + 4 n2 <= 15}, where
+  n1 counts coordinates differing by 1 and n2 those differing by 2.  That is
+  a bivariate LP in ~8,000 variables -- tractable numerically, and the
+  natural next step.  It is NOT done here.
+
+  VERDICT (3a): the bound is 2^184.46, not 2^134.9.
+  Either way it is far above 2^128, so (3b)'s hope of an unconditional
+  result on prize statement (ii) is not reached by the elementary argument:
+  sphere packing alone leaves 56.5 bits to find.
+

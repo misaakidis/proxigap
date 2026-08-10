@@ -29,7 +29,7 @@ computed exactly over all `t` (float64 in log space). Verdict table (bits):
 | 20 | 16.25 – 23.23 | −1.61 ± 1.36 | −11.33 | 31.70 |
 
 > **The data tracks hypothesis (b), the large-deviation model, at every m** — per-prime
-> ratios `B/LD ∈ [0.82, 1.10]` at m = 8, 16 and `[0.70, 1.15]` overall after the §6 fix.
+> ratios `B/LD ∈ [0.818, 1.101]` across all 80 cells after the §6 fix.
 > **(a) polynomial-in-m is dead** (`log₂B` grows with both `m` and `p`, reaching 23 bits;
 > a poly-B would sit at ~2–5 bits). **(c) the cap is never approached, and the distance
 > to it GROWS with m** — from 1.3 bits at m = 8 to 11.3 bits at m = 20.

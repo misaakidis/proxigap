@@ -247,33 +247,10 @@ def fibre():
 RVAL = {0: 3, 1: 2, -1: 2, 2: 1, -2: 1}
 
 
-def quin_half(mult, p):
-    """(values, weights) of all quinary half-sums with weight prod r(u_i)."""
-    vals = np.zeros(1, dtype=np.int64)
-    wts = np.ones(1, dtype=np.int64)
-    for c in mult:
-        c = int(c % p)
-        step = np.array([(-2 * c) % p, (-c) % p, 0, c % p, (2 * c) % p],
-                        dtype=np.int64)
-        wstep = np.array([1, 2, 3, 2, 1], dtype=np.int64)
-        vals = (vals[:, None] + step[None, :]).ravel() % p
-        wts = (wts[:, None] * wstep[None, :]).ravel()
-    return vals, wts
-
-
-def collapse(vals, wts):
-    """Sorted unique values with summed weights."""
-    idx = np.argsort(vals, kind="stable")
-    v = vals[idx]
-    w = wts[idx]
-    del idx
-    edge = np.empty(v.size, dtype=bool)
-    edge[0] = True
-    np.not_equal(v[1:], v[:-1], out=edge[1:])
-    starts = np.flatnonzero(edge)
-    uv = v[starts]
-    uw = np.add.reduceat(w, starts)
-    return uv, uw
+# (an earlier unpacked implementation, quin_half/collapse, was removed after it
+#  OOMed at m = 24: argsort of 5^12 int64 values needs ~8 GB transient.  The
+#  packed representation below needs ~4 GB and was regression-tested against
+#  Parseval N_2 = (1/p) sum_t P(t)^2 to the integer.)
 
 
 def quin_half_packed(mult, p):
