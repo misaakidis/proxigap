@@ -1,3 +1,12 @@
+# **CORRECTED (`ORCH_two_quanta_per_orbit.md`): §2's "each orbit contributes exactly one quantum" is
+# WRONG by a factor of two, and this note was internally inconsistent — it asserts both that the
+# multipliers `4,4,20,20,8` are orbit counts and that `N_m = u·(2,2,10,10,4)`, which cannot both
+# hold. A full `μ_u`-orbit contributes TWO quanta, because within a defect class `∏A` ranges over a
+# coset of `μ_{u/2}` (Lemma 16), so the product pin keeps a `1/(u/2)` fraction while the orbit has
+# `u` members. The unified formula is `count_m = Σ_O |O|·quantum/(u/2)`, which covers the char-0 row
+# as the short orbit `v = 0` with `|O| = 1`. Verified in all eight measured bins. Theorems 11, 12 and
+# 14 stand; only the per-orbit constant moves, and `ω = (2,2,10,10,4)` as stated here is correct.**
+#
 # THE ACCIDENTS ARE ORBITS: the dissection confirms Theorems 11 and 12 and returns something better
 # than confirmation — **the excess is EXACTLY quantised.** At `u = 32, q = 12289`, level 2:
 # `1452 = 4·210 + 4·56 + 20·15 + 20·4 + 8·1`. Five clean blocks, every one an exact integer multiple
