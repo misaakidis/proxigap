@@ -1,0 +1,6238 @@
+[
+ {
+  "n": 8,
+  "k": 4,
+  "q": 9,
+  "full": false,
+  "n_classes": 821,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 33
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 32
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.00015241579027587258,
+    "annealed_subset": 0.00015241579027587258,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 65,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 64
+    },
+    "lin_stab_all_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 6416,
+     "2": 72,
+     "4": 8
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 64
+    },
+    "prj_stab_all_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 33
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 6336,
+     "2": 128,
+     "8": 32
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.009907026367931717,
+    "annealed_subset": 0.010973936899862825,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      7,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      3,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      6,
+      1,
+      8
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 233,
+    "n_maximising_cosets": 1857,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 228,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 1824,
+     "2": 32
+    },
+    "lin_stab_all_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 4656,
+     "2": 40,
+     "4": 8
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 224,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 1792,
+     "2": 64
+    },
+    "prj_stab_all_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 33
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 4608,
+     "2": 64,
+     "8": 32
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.2830361225422954,
+    "annealed_subset": 0.345679012345679,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 8,
+    "n_maximising_classes": 2,
+    "n_maximising_cosets": 16,
+    "lin_stab_dist_classes": {
+     "2": 1,
+     "1": 1
+    },
+    "lin_stab_dist_cosets": {
+     "2": 8,
+     "1": 8
+    },
+    "lin_stab_all_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 6472,
+     "2": 64,
+     "4": 8,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 8,
+     "2": 8,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 8,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 2
+    },
+    "prj_stab_dist_cosets": {
+     "8": 16
+    },
+    "prj_stab_all_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 33
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 17
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 4,
+     "8": 8
+    },
+    "prj_Lambda_H": {
+     "2": 8,
+     "8": 8
+    },
+    "annealed_ball": 4.653101661332114,
+    "annealed_subset": 6.222222222222222,
+    "conj_rhs_linear": 8.0,
+    "conj_rhs_projective": 8.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 8,
+    "staircase_Fq_count": 8,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0,
+      8
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 2,
+    "n_maximising_cosets": 16,
+    "lin_stab_dist_classes": {
+     "1": 1,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 8,
+     "4": 8
+    },
+    "lin_stab_all_cosets": {
+     "1": 6480,
+     "2": 72,
+     "4": 8,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 6472,
+     "2": 72,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 54,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 2
+    },
+    "prj_stab_dist_cosets": {
+     "8": 16
+    },
+    "prj_stab_all_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 33
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 6400,
+     "2": 128,
+     "8": 17
+    },
+    "prj_best_by_stab_order": {
+     "1": 58,
+     "2": 54,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 48.3537570492303,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      8,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8,
+      5,
+      3
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 6480,
+   "2": 72,
+   "4": 8,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 6400,
+   "2": 128,
+   "8": 33
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 17,
+  "full": false,
+  "n_classes": 5221,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 65
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 64
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.1973036721303624e-05,
+    "annealed_subset": 1.1973036721303624e-05,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 129,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 128
+    },
+    "lin_stab_all_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 83104,
+     "2": 272,
+     "4": 16
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 128
+    },
+    "prj_stab_all_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 65
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 82816,
+     "2": 512,
+     "8": 64
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.0015445217370481676,
+    "annealed_subset": 0.001628332994097293,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      15,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      8,
+      9
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      4,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      13,
+      10,
+      13
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 457,
+    "n_maximising_cosets": 7297,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 452,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 7232,
+     "2": 64
+    },
+    "lin_stab_all_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 76000,
+     "2": 208,
+     "4": 16
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 448,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 7168,
+     "2": 128
+    },
+    "prj_stab_all_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 65
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 75776,
+     "2": 384,
+     "8": 64
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.08736724895535254,
+    "annealed_subset": 0.09688581314878893,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 128,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 128
+    },
+    "lin_stab_all_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 83104,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 4,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 4,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 128
+    },
+    "prj_stab_all_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 65
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 82816,
+     "2": 512,
+     "8": 65
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 4,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 4,
+     "8": 1
+    },
+    "annealed_ball": 2.833694519941093,
+    "annealed_subset": 3.2941176470588234,
+    "conj_rhs_linear": 4.0,
+    "conj_rhs_projective": 4.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 4,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      7,
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      4,
+      10,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      15,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      7,
+      8,
+      13
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 44,
+    "n_maximising_cosets": 704,
+    "lin_stab_dist_classes": {
+     "1": 42,
+     "4": 1,
+     "2": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 672,
+     "4": 16,
+     "2": 16
+    },
+    "lin_stab_all_cosets": {
+     "1": 83232,
+     "2": 272,
+     "4": 16,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 82560,
+     "2": 256,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 40,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "1": 640,
+     "8": 64
+    },
+    "prj_stab_all_cosets": {
+     "1": 82944,
+     "2": 512,
+     "8": 65
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 82304,
+     "2": 512,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 62,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 57.7602399396559,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      5,
+      16
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      9,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      9,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      12,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      12,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      14,
+      16
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 83232,
+   "2": 272,
+   "4": 16,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 82944,
+   "2": 512,
+   "8": 65
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 25,
+  "full": false,
+  "n_classes": 16277,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 96
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 2.56e-06,
+    "annealed_subset": 2.56e-06,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 193,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 192
+    },
+    "lin_stab_all_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 389808,
+     "2": 600,
+     "4": 24
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 192
+    },
+    "prj_stab_all_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 389184,
+     "2": 1152,
+     "8": 96
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.00049408,
+    "annealed_subset": 0.000512,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      16,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      6,
+      15,
+      16
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      13,
+      19,
+      23
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      21,
+      5,
+      12
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 681,
+    "n_maximising_cosets": 16321,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 676,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 16224,
+     "2": 96
+    },
+    "lin_stab_all_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 373776,
+     "2": 504,
+     "4": 24
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 672,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 16128,
+     "2": 192
+    },
+    "prj_stab_all_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 373248,
+     "2": 960,
+     "8": 96
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.04178176,
+    "annealed_subset": 0.0448,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 192,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 192
+    },
+    "lin_stab_all_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 389808,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 192
+    },
+    "prj_stab_all_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 389184,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 2.0235904,
+    "annealed_subset": 2.24,
+    "conj_rhs_linear": 2.0235904,
+    "conj_rhs_projective": 2.0235904,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      14,
+      9
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      15,
+      23
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      21,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      6,
+      19,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      13,
+      0,
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      19,
+      5,
+      6
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 796,
+    "n_maximising_cosets": 19104,
+    "lin_stab_dist_classes": {
+     "1": 790,
+     "2": 5,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 18960,
+     "2": 120,
+     "4": 24
+    },
+    "lin_stab_all_cosets": {
+     "1": 390000,
+     "2": 600,
+     "4": 24,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 371040,
+     "2": 480,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 784,
+     "2": 8,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "1": 18816,
+     "2": 192,
+     "8": 96
+    },
+    "prj_stab_all_cosets": {
+     "1": 389376,
+     "2": 1152,
+     "8": 97
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 370560,
+     "2": 960,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 61.4778496,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      13
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      18
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      24
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 390000,
+   "2": 600,
+   "4": 24,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 389376,
+   "2": 1152,
+   "8": 97
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 41,
+  "full": false,
+  "n_classes": 70645,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 160
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 3.5388697062490424e-07,
+    "annealed_subset": 3.5388697062490424e-07,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 321,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 320
+    },
+    "lin_stab_all_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 2823760,
+     "2": 1640,
+     "4": 40
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 320
+    },
+    "prj_stab_all_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 2822080,
+     "2": 3200,
+     "8": 160
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.00011359771757059426,
+    "annealed_subset": 0.00011607492636496858,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      11,
+      3,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      18,
+      39,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      20,
+      34,
+      33
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      22,
+      37,
+      25
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 1129,
+    "n_maximising_cosets": 45121,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 1124,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 44960,
+     "2": 160
+    },
+    "lin_stab_all_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 2779120,
+     "2": 1480,
+     "4": 40
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 1120,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 44800,
+     "2": 320
+    },
+    "prj_stab_all_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 2777600,
+     "2": 2880,
+     "8": 160
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.015967734001566303,
+    "annealed_subset": 0.01665675193337299,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 320,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 320
+    },
+    "lin_stab_all_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 2823760,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 320
+    },
+    "prj_stab_all_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 2822080,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 1.284298636721223,
+    "annealed_subset": 1.3658536585365855,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      7,
+      28
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      11,
+      0,
+      20
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      18,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      20,
+      39,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      22,
+      34,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      29,
+      37,
+      33
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 13740,
+    "n_maximising_cosets": 549600,
+    "lin_stab_dist_classes": {
+     "1": 13718,
+     "2": 21,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 548720,
+     "2": 840,
+     "4": 40
+    },
+    "lin_stab_all_cosets": {
+     "1": 2824080,
+     "2": 1640,
+     "4": 40,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 2275360,
+     "2": 800,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 40,
+     "1": 13696,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 1600,
+     "1": 547840,
+     "8": 160
+    },
+    "prj_stab_all_cosets": {
+     "1": 2822400,
+     "2": 3200,
+     "8": 161
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 2274560,
+     "2": 1600,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 64.70084377270406,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      9
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      20
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      21
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      23
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 2824080,
+   "2": 1640,
+   "4": 40,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 2822400,
+   "2": 3200,
+   "8": 161
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 49,
+  "full": false,
+  "n_classes": 120101,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 192
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.7346652555743034e-07,
+    "annealed_subset": 1.7346652555743034e-07,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 385,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 384
+    },
+    "lin_stab_all_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 5762016,
+     "2": 2352,
+     "4": 48
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 384
+    },
+    "prj_stab_all_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 5759616,
+     "2": 4608,
+     "8": 192
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 6.678461233961069e-05,
+    "annealed_subset": 6.79988780185127e-05,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      23,
+      43,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      33,
+      25,
+      22
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      36,
+      37,
+      44
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      46,
+      19,
+      34
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 1353,
+    "n_maximising_cosets": 64897,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 1348,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 64704,
+     "2": 192
+    },
+    "lin_stab_all_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 5697696,
+     "2": 2160,
+     "4": 48
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 1344,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 64512,
+     "2": 384
+    },
+    "prj_stab_all_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 5695488,
+     "2": 4224,
+     "8": 192
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.011257457109100557,
+    "annealed_subset": 0.011661807580174927,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 168,
+    "n_maximising_cosets": 8064,
+    "lin_stab_dist_classes": {
+     "1": 168
+    },
+    "lin_stab_dist_cosets": {
+     "1": 8064
+    },
+    "lin_stab_all_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 5754336,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 168
+    },
+    "prj_stab_dist_cosets": {
+     "1": 8064
+    },
+    "prj_stab_all_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 5751936,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 1.0855620167981515,
+    "annealed_subset": 1.1428571428571428,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      13,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      13,
+      34
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      13,
+      39
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      19,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      19,
+      17
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      19,
+      44
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 29148,
+    "n_maximising_cosets": 1399104,
+    "lin_stab_dist_classes": {
+     "1": 29118,
+     "2": 29,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 1397664,
+     "2": 1392,
+     "4": 48
+    },
+    "lin_stab_all_cosets": {
+     "1": 5762400,
+     "2": 2352,
+     "4": 48,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 4364736,
+     "2": 960,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 56,
+     "1": 29088,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 2688,
+     "1": 1396224,
+     "8": 192
+    },
+    "prj_stab_all_cosets": {
+     "1": 5760000,
+     "2": 4608,
+     "8": 193
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 4363776,
+     "2": 1920,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 65.5438355981412,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      8
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 5762400,
+   "2": 2352,
+   "4": 48,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 5760000,
+   "2": 4608,
+   "8": 193
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 73,
+  "full": false,
+  "n_classes": 394421,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 288
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 3.521344860760918e-08,
+    "annealed_subset": 3.521344860760918e-08,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 577,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 576
+    },
+    "lin_stab_all_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 28392336,
+     "2": 5256,
+     "4": 72
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 576
+    },
+    "prj_stab_all_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 28387008,
+     "2": 10368,
+     "8": 288
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 2.0318159846590497e-05,
+    "annealed_subset": 2.0564653986843763e-05,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8,
+      51,
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      16,
+      55,
+      13
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      37,
+      64,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      63,
+      4,
+      43
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 2025,
+    "n_maximising_cosets": 145729,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 2020,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 145440,
+     "2": 288
+    },
+    "lin_stab_all_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 28247472,
+     "2": 4968,
+     "4": 72
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 2016,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 145152,
+     "2": 576
+    },
+    "prj_stab_all_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 28242432,
+     "2": 9792,
+     "8": 288
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.005131620652138278,
+    "annealed_subset": 0.005254269093638581,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 576,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 576
+    },
+    "lin_stab_all_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 28392336,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 576
+    },
+    "prj_stab_all_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 28387008,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 0.7411591795421414,
+    "annealed_subset": 0.7671232876712328,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      69,
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8,
+      0,
+      54
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      16,
+      4,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      37,
+      51,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      45,
+      55,
+      43
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      53,
+      59,
+      13
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 169164,
+    "n_maximising_cosets": 12179808,
+    "lin_stab_dist_classes": {
+     "1": 169110,
+     "2": 53,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 12175920,
+     "2": 3816,
+     "4": 72
+    },
+    "lin_stab_all_cosets": {
+     "1": 28392912,
+     "2": 5256,
+     "4": 72,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 16216992,
+     "2": 1440,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 104,
+     "1": 169056,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 7488,
+     "1": 12172032,
+     "8": 288
+    },
+    "prj_stab_all_cosets": {
+     "1": 28387584,
+     "2": 10368,
+     "8": 289
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 16215552,
+     "2": 2880,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 66.98363947964242,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      9
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 28392912,
+   "2": 5256,
+   "4": 72,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 28387584,
+   "2": 10368,
+   "8": 289
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 81,
+  "full": false,
+  "n_classes": 538085,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 321
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 320
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 2.3230573125418773e-08,
+    "annealed_subset": 2.3230573125418773e-08,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 641,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 640
+    },
+    "lin_stab_all_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 43039520,
+     "2": 6480,
+     "4": 80
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 640
+    },
+    "prj_stab_all_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 321
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 43032960,
+     "2": 12800,
+     "8": 320
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.4890797373393434e-05,
+    "annealed_subset": 1.5053411385271366e-05,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      15,
+      1,
+      17
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      21,
+      16,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      23,
+      21,
+      22
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 2249,
+    "n_maximising_cosets": 179841,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 2244,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 179520,
+     "2": 320
+    },
+    "lin_stab_all_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 42860640,
+     "2": 6160,
+     "4": 80
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 2240,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 179200,
+     "2": 640
+    },
+    "prj_stab_all_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 321
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 42854400,
+     "2": 12160,
+     "8": 320
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.004177809501448438,
+    "annealed_subset": 0.004267642127724432,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 8,
+    "n_maximising_classes": 2,
+    "n_maximising_cosets": 160,
+    "lin_stab_dist_classes": {
+     "2": 1,
+     "1": 1
+    },
+    "lin_stab_dist_cosets": {
+     "2": 80,
+     "1": 80
+    },
+    "lin_stab_all_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 43040080,
+     "2": 6400,
+     "4": 80,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 8,
+     "2": 8,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 8,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 2
+    },
+    "prj_stab_dist_cosets": {
+     "8": 160
+    },
+    "prj_stab_all_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 321
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 161
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 4,
+     "8": 8
+    },
+    "prj_Lambda_H": {
+     "2": 8,
+     "8": 8
+    },
+    "annealed_ball": 0.6702448021534555,
+    "annealed_subset": 0.691358024691358,
+    "conj_rhs_linear": 8.0,
+    "conj_rhs_projective": 8.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 8,
+    "staircase_Fq_count": 8,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      23,
+      0,
+      17
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 250706,
+    "n_maximising_cosets": 20056480,
+    "lin_stab_dist_classes": {
+     "1": 250633,
+     "2": 72,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 20050640,
+     "2": 5760,
+     "4": 80
+    },
+    "lin_stab_all_cosets": {
+     "1": 43040160,
+     "2": 6480,
+     "4": 80,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 22989520,
+     "2": 720,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 250560,
+     "8": 2,
+     "2": 144
+    },
+    "prj_stab_dist_cosets": {
+     "1": 20044800,
+     "8": 160,
+     "2": 11520
+    },
+    "prj_stab_all_cosets": {
+     "1": 43033600,
+     "2": 12800,
+     "8": 321
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 22988800,
+     "2": 1280,
+     "8": 161
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 67.27694406735417,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      9
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      13
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 43040160,
+   "2": 6480,
+   "4": 80,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 43033600,
+   "2": 12800,
+   "8": 321
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 89,
+  "full": false,
+  "n_classes": 712981,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 352
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.5938225732166626e-08,
+    "annealed_subset": 1.5938225732166626e-08,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 705,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 704
+    },
+    "lin_stab_all_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 62733616,
+     "2": 7832,
+     "4": 88
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 704
+    },
+    "prj_stab_all_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 62725696,
+     "2": 15488,
+     "8": 352
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.1236449141177472e-05,
+    "annealed_subset": 1.1348016721302639e-05,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      33,
+      45,
+      59
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      42,
+      12,
+      78
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      71,
+      73,
+      67
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      84,
+      57,
+      29
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 2473,
+    "n_maximising_cosets": 217537,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 2468,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 217184,
+     "2": 352
+    },
+    "lin_stab_all_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 62517136,
+     "2": 7480,
+     "4": 88
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 2464,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 216832,
+     "2": 704
+    },
+    "prj_stab_all_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 62509568,
+     "2": 14784,
+     "8": 352
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.0034671538110983315,
+    "annealed_subset": 0.003534907208685772,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 704,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 704
+    },
+    "lin_stab_all_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 62733616,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 704
+    },
+    "prj_stab_all_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 62725696,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 0.6117086095155575,
+    "annealed_subset": 0.6292134831460674,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      44,
+      38
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      24,
+      57,
+      59
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      33,
+      73,
+      78
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      42,
+      0,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      66,
+      13,
+      29
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      71,
+      12,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 360556,
+    "n_maximising_cosets": 31728928,
+    "lin_stab_dist_classes": {
+     "1": 360486,
+     "2": 69,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 31722768,
+     "2": 6072,
+     "4": 88
+    },
+    "lin_stab_all_cosets": {
+     "1": 62734320,
+     "2": 7832,
+     "4": 88,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 31011552,
+     "2": 1760,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 136,
+     "1": 360416,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 11968,
+     "1": 31716608,
+     "8": 352
+    },
+    "prj_stab_all_cosets": {
+     "1": 62726400,
+     "2": 15488,
+     "8": 353
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 31009792,
+     "2": 3520,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 67.51826873700607,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      6
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 62734320,
+   "2": 7832,
+   "4": 88,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 62726400,
+   "2": 15488,
+   "8": 353
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 97,
+  "full": false,
+  "n_classes": 922181,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 384
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 1.1295697747731624e-08,
+    "annealed_subset": 1.1295697747731624e-08,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 769,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 768
+    },
+    "lin_stab_all_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 88519104,
+     "2": 9312,
+     "4": 96
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 768
+    },
+    "prj_stab_all_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 88509696,
+     "2": 18432,
+     "8": 384
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 8.686391568005618e-06,
+    "annealed_subset": 8.76546145223974e-06,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      20,
+      50,
+      14
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      40,
+      24,
+      60
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      63,
+      71,
+      30
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      86,
+      12,
+      28
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 2697,
+    "n_maximising_cosets": 258817,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 2692,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 258432,
+     "2": 384
+    },
+    "lin_stab_all_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 88261440,
+     "2": 8928,
+     "4": 96
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 2688,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 258048,
+     "2": 768
+    },
+    "prj_stab_all_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 88252416,
+     "2": 17664,
+     "8": 384
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.0029235186039746554,
+    "annealed_subset": 0.0029758741630353915,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 768,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 768
+    },
+    "lin_stab_all_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 88519104,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 768
+    },
+    "prj_stab_all_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 88509696,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 0.5625713033860514,
+    "annealed_subset": 0.5773195876288659,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      26,
+      65
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      24,
+      30
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      20,
+      0,
+      95
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      29,
+      95,
+      60
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      40,
+      71,
+      28
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      63,
+      12,
+      14
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 495420,
+    "n_maximising_cosets": 47560320,
+    "lin_stab_dist_classes": {
+     "1": 495342,
+     "2": 77,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 47552832,
+     "2": 7392,
+     "4": 96
+    },
+    "lin_stab_all_cosets": {
+     "1": 88519872,
+     "2": 9312,
+     "4": 96,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 40967040,
+     "2": 1920,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 152,
+     "1": 495264,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 14592,
+     "1": 47545344,
+     "8": 384
+    },
+    "prj_stab_all_cosets": {
+     "1": 88510464,
+     "2": 18432,
+     "8": 385
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 40965120,
+     "2": 3840,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 67.72030547723527,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      8
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 88519872,
+   "2": 9312,
+   "4": 96,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 88510464,
+   "2": 18432,
+   "8": 385
+  }
+ },
+ {
+  "n": 8,
+  "k": 4,
+  "q": 113,
+  "full": false,
+  "n_classes": 1455781,
+  "per_d": [
+   {
+    "d": 0,
+    "Lambda": 1,
+    "n_maximising_classes": 1,
+    "n_maximising_cosets": 1,
+    "lin_stab_dist_classes": {
+     "8": 1
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1
+    },
+    "lin_stab_all_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112
+    },
+    "lin_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1
+    },
+    "prj_stab_all_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 448
+    },
+    "prj_best_by_stab_order": {
+     "1": 0,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 6.133187276793765e-09,
+    "annealed_subset": 6.133187276793765e-09,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 2,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "d": 1,
+    "Lambda": 1,
+    "n_maximising_classes": 9,
+    "n_maximising_cosets": 897,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 896
+    },
+    "lin_stab_all_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 163033696,
+     "2": 12656,
+     "4": 112
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 896
+    },
+    "prj_stab_all_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 163020928,
+     "2": 25088,
+     "8": 448
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 0,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 5.501468987284008e-06,
+    "annealed_subset": 5.5444012982215636e-06,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      61,
+      84
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      38,
+      53,
+      89
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      73,
+      9,
+      65
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      93,
+      69,
+      42
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "Lambda": 1,
+    "n_maximising_classes": 3145,
+    "n_maximising_cosets": 352129,
+    "lin_stab_dist_classes": {
+     "8": 1,
+     "1": 3140,
+     "2": 4
+    },
+    "lin_stab_dist_cosets": {
+     "8": 1,
+     "1": 351680,
+     "2": 448
+    },
+    "lin_stab_all_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 162682912,
+     "2": 12208,
+     "4": 112
+    },
+    "lin_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "8": 1,
+     "1": 3136,
+     "2": 8
+    },
+    "prj_stab_dist_cosets": {
+     "8": 1,
+     "1": 351232,
+     "2": 896
+    },
+    "prj_stab_all_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 162670592,
+     "2": 24192,
+     "8": 448
+    },
+    "prj_best_by_stab_order": {
+     "1": 1,
+     "2": 1,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 1,
+     "8": 1
+    },
+    "annealed_ball": 0.0021596731025901117,
+    "annealed_subset": 0.0021928107134466285,
+    "conj_rhs_linear": 1.0,
+    "conj_rhs_projective": 1.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": 4,
+    "staircase_Fq_count": 1,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "d": 3,
+    "Lambda": 7,
+    "n_maximising_classes": 8,
+    "n_maximising_cosets": 896,
+    "lin_stab_dist_classes": {
+     "1": 8
+    },
+    "lin_stab_dist_cosets": {
+     "1": 896
+    },
+    "lin_stab_all_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 163033696,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "4": 0,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 2,
+     "4": 1,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "1": 8
+    },
+    "prj_stab_dist_cosets": {
+     "1": 896
+    },
+    "prj_stab_all_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 163020928,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_best_by_stab_order": {
+     "1": 7,
+     "2": 2,
+     "8": 1
+    },
+    "prj_Lambda_H": {
+     "2": 2,
+     "8": 1
+    },
+    "annealed_ball": 0.48469411902962356,
+    "annealed_subset": 0.49557522123893805,
+    "conj_rhs_linear": 2.0,
+    "conj_rhs_projective": 2.0,
+    "conj_holds_linear": false,
+    "conj_holds_projective": false,
+    "staircase_u": 8,
+    "staircase_Fq_count": 3,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      60,
+      19
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      69,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      38,
+      61,
+      42
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      73,
+      53,
+      84
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      76,
+      62,
+      65
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      93,
+      0,
+      108
+     ]
+    ]
+   },
+   {
+    "d": 4,
+    "Lambda": 70,
+    "n_maximising_classes": 858844,
+    "n_maximising_cosets": 96190528,
+    "lin_stab_dist_classes": {
+     "1": 858750,
+     "2": 93,
+     "4": 1
+    },
+    "lin_stab_dist_cosets": {
+     "1": 96180000,
+     "2": 10416,
+     "4": 112
+    },
+    "lin_stab_all_cosets": {
+     "1": 163034592,
+     "2": 12656,
+     "4": 112,
+     "8": 1
+    },
+    "lin_stab_nonmax_cosets": {
+     "1": 66854592,
+     "2": 2240,
+     "8": 1
+    },
+    "lin_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "lin_Lambda_H": {
+     "2": 70,
+     "4": 70,
+     "8": 1
+    },
+    "prj_stab_dist_classes": {
+     "2": 184,
+     "1": 858656,
+     "8": 4
+    },
+    "prj_stab_dist_cosets": {
+     "2": 20608,
+     "1": 96169472,
+     "8": 448
+    },
+    "prj_stab_all_cosets": {
+     "1": 163021824,
+     "2": 25088,
+     "8": 449
+    },
+    "prj_stab_nonmax_cosets": {
+     "1": 66852352,
+     "2": 4480,
+     "8": 1
+    },
+    "prj_best_by_stab_order": {
+     "1": 70,
+     "2": 70,
+     "8": 70
+    },
+    "prj_Lambda_H": {
+     "2": 70,
+     "8": 70
+    },
+    "annealed_ball": 68.0395165488143,
+    "annealed_subset": 70.0,
+    "conj_rhs_linear": 70.0,
+    "conj_rhs_projective": 70.0,
+    "conj_holds_linear": true,
+    "conj_holds_projective": true,
+    "staircase_u": null,
+    "staircase_Fq_count": null,
+    "example_maximisers": [
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      8
+     ]
+    ]
+   }
+  ],
+  "lin_stab_census_all": {
+   "1": 163034592,
+   "2": 12656,
+   "4": 112,
+   "8": 1
+  },
+  "prj_stab_census_all": {
+   "1": 163021824,
+   "2": 25088,
+   "8": 449
+  }
+ }
+]

@@ -1,0 +1,71 @@
+# n=8 k=4 q=9  classes=821  (projective)
+  eval done in 0.0s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.0001524 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/65cos  linstab={8: 1, 1: 64} prjstab={8: 1, 1: 64}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.009907 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=233cls/1857cos  linstab={8: 1, 1: 1824, 2: 32} prjstab={8: 1, 1: 1792, 2: 64}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.283 stair=1  CONJ lin=True prj=True
+  d=3: L=8        max'ers=2cls/16cos  linstab={2: 8, 1: 8} prjstab={8: 16}  L_H(lin)={2: 8, 4: 1, 8: 1} L_H(prj)={2: 8, 8: 8}  ann=4.653 stair=8  CONJ lin=True prj=True
+  d=4: L=70       max'ers=2cls/16cos  linstab={1: 8, 4: 8} prjstab={8: 16}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=48.35 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=17  classes=5221  (projective)
+  eval done in 0.2s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.197e-05 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/129cos  linstab={8: 1, 1: 128} prjstab={8: 1, 1: 128}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.001545 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=457cls/7297cos  linstab={8: 1, 1: 7232, 2: 64} prjstab={8: 1, 1: 7168, 2: 128}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.08737 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/128cos  linstab={1: 128} prjstab={1: 128}  L_H(lin)={2: 4, 4: 1, 8: 1} L_H(prj)={2: 4, 8: 1}  ann=2.834 stair=4  CONJ lin=False prj=False
+  d=4: L=70       max'ers=44cls/704cos  linstab={1: 672, 4: 16, 2: 16} prjstab={1: 640, 8: 64}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=57.76 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=25  classes=16277  (projective)
+  eval done in 0.8s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=2.56e-06 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/193cos  linstab={8: 1, 1: 192} prjstab={8: 1, 1: 192}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.0004941 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=681cls/16321cos  linstab={8: 1, 1: 16224, 2: 96} prjstab={8: 1, 1: 16128, 2: 192}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.04178 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/192cos  linstab={1: 192} prjstab={1: 192}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=2.024 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=796cls/19104cos  linstab={1: 18960, 2: 120, 4: 24} prjstab={1: 18816, 2: 192, 8: 96}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=61.48 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=41  classes=70645  (projective)
+  eval done in 2.6s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=3.539e-07 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/321cos  linstab={8: 1, 1: 320} prjstab={8: 1, 1: 320}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.0001136 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=1129cls/45121cos  linstab={8: 1, 1: 44960, 2: 160} prjstab={8: 1, 1: 44800, 2: 320}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.01597 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/320cos  linstab={1: 320} prjstab={1: 320}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=1.284 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=13740cls/549600cos  linstab={1: 548720, 2: 840, 4: 40} prjstab={2: 1600, 1: 547840, 8: 160}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=64.7 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=49  classes=120101  (projective)
+  eval done in 4.3s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.735e-07 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/385cos  linstab={8: 1, 1: 384} prjstab={8: 1, 1: 384}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=6.678e-05 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=1353cls/64897cos  linstab={8: 1, 1: 64704, 2: 192} prjstab={8: 1, 1: 64512, 2: 384}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.01126 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=168cls/8064cos  linstab={1: 8064} prjstab={1: 8064}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=1.086 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=29148cls/1399104cos  linstab={1: 1397664, 2: 1392, 4: 48} prjstab={2: 2688, 1: 1396224, 8: 192}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=65.54 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=73  classes=394421  (projective)
+  eval done in 14.5s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=3.521e-08 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/577cos  linstab={8: 1, 1: 576} prjstab={8: 1, 1: 576}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=2.032e-05 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=2025cls/145729cos  linstab={8: 1, 1: 145440, 2: 288} prjstab={8: 1, 1: 145152, 2: 576}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.005132 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/576cos  linstab={1: 576} prjstab={1: 576}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=0.7412 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=169164cls/12179808cos  linstab={1: 12175920, 2: 3816, 4: 72} prjstab={2: 7488, 1: 12172032, 8: 288}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=66.98 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=81  classes=538085  (projective)
+  eval done in 20.9s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=2.323e-08 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/641cos  linstab={8: 1, 1: 640} prjstab={8: 1, 1: 640}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.489e-05 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=2249cls/179841cos  linstab={8: 1, 1: 179520, 2: 320} prjstab={8: 1, 1: 179200, 2: 640}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.004178 stair=1  CONJ lin=True prj=True
+  d=3: L=8        max'ers=2cls/160cos  linstab={2: 80, 1: 80} prjstab={8: 160}  L_H(lin)={2: 8, 4: 1, 8: 1} L_H(prj)={2: 8, 8: 8}  ann=0.6702 stair=8  CONJ lin=True prj=True
+  d=4: L=70       max'ers=250706cls/20056480cos  linstab={1: 20050640, 2: 5760, 4: 80} prjstab={1: 20044800, 8: 160, 2: 11520}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=67.28 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=89  classes=712981  (projective)
+  eval done in 27.0s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.594e-08 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/705cos  linstab={8: 1, 1: 704} prjstab={8: 1, 1: 704}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.124e-05 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=2473cls/217537cos  linstab={8: 1, 1: 217184, 2: 352} prjstab={8: 1, 1: 216832, 2: 704}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.003467 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/704cos  linstab={1: 704} prjstab={1: 704}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=0.6117 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=360556cls/31728928cos  linstab={1: 31722768, 2: 6072, 4: 88} prjstab={2: 11968, 1: 31716608, 8: 352}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=67.52 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=97  classes=922181  (projective)
+  eval done in 33.5s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=1.13e-08 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/769cos  linstab={8: 1, 1: 768} prjstab={8: 1, 1: 768}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=8.686e-06 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=2697cls/258817cos  linstab={8: 1, 1: 258432, 2: 384} prjstab={8: 1, 1: 258048, 2: 768}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.002924 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/768cos  linstab={1: 768} prjstab={1: 768}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=0.5626 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=495420cls/47560320cos  linstab={1: 47552832, 2: 7392, 4: 96} prjstab={2: 14592, 1: 47545344, 8: 384}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=67.72 stair=None  CONJ lin=True prj=True
+# n=8 k=4 q=113  classes=1455781  (projective)
+  eval done in 54.6s
+  d=0: L=1        max'ers=1cls/1cos  linstab={8: 1} prjstab={8: 1}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=6.133e-09 stair=1  CONJ lin=True prj=True
+  d=1: L=1        max'ers=9cls/897cos  linstab={8: 1, 1: 896} prjstab={8: 1, 1: 896}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=5.501e-06 stair=None  CONJ lin=True prj=True
+  d=2: L=1        max'ers=3145cls/352129cos  linstab={8: 1, 1: 351680, 2: 448} prjstab={8: 1, 1: 351232, 2: 896}  L_H(lin)={2: 1, 4: 1, 8: 1} L_H(prj)={2: 1, 8: 1}  ann=0.00216 stair=1  CONJ lin=True prj=True
+  d=3: L=7        max'ers=8cls/896cos  linstab={1: 896} prjstab={1: 896}  L_H(lin)={2: 2, 4: 1, 8: 1} L_H(prj)={2: 2, 8: 1}  ann=0.4847 stair=3  CONJ lin=False prj=False
+  d=4: L=70       max'ers=858844cls/96190528cos  linstab={1: 96180000, 2: 10416, 4: 112} prjstab={2: 20608, 1: 96169472, 8: 448}  L_H(lin)={2: 70, 4: 70, 8: 1} L_H(prj)={2: 70, 8: 70}  ann=68.04 stair=None  CONJ lin=True prj=True
+wrote /home/user/proxigap/experiments/lp_data/task1_n8.json

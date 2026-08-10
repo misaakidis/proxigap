@@ -1,0 +1,36 @@
+# staircase_u16_prj1: f=[0, 15, 8, 8, 12, 13, 14, 7, 15, 4, 7, 11, 3, 6, 1, 12] synd=[16, 1, 0, 0, 0, 0, 0, 0] lin=1 prj=1
+   d=6 g=2: N_d=0  q^g*N_d=0  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=0  j=9: |S|=2^-0.000 A=2^17.482 theta=-0.00000  j=10: |S|=2^12.968 A=2^19.967 theta=0.64949
+   d=7 g=1: N_d=673  q^g*N_d=11441  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=673  j=9: |S|=2^-0.000 A=2^17.482 theta=-0.00000
+# staircase_u8_prj2: f=[0, 9, 12, 3, 15, 10, 3, 16, 0, 9, 12, 3, 15, 10, 3, 16] synd=[16, 0, 1, 0, 0, 0, 0, 0] lin=2 prj=2
+   d=6 g=2: N_d=26  q^g*N_d=7514  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=26  j=9: |S|=2^7.248 A=2^17.482 theta=0.41460  j=10: |S|=2^9.155 A=2^19.967 theta=0.45849
+   d=7 g=1: N_d=664  q^g*N_d=11288  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=664  j=9: |S|=2^7.248 A=2^17.482 theta=0.41460
+# monomial_a9_prj16: f=[1, 14, 9, 7, 13, 12, 15, 6, 16, 3, 8, 10, 4, 5, 2, 11] synd=[0, 1, 0, 0, 0, 0, 0, 0] lin=1 prj=16
+   d=6 g=2: N_d=0  q^g*N_d=0  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=0  j=9: |S|=2^4.000 A=2^17.482 theta=0.22881  j=10: |S|=2^12.947 A=2^19.967 theta=0.64841
+   d=7 g=1: N_d=672  q^g*N_d=11424  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=672  j=9: |S|=2^4.000 A=2^17.482 theta=0.22881
+# ends_a8a15_prj7: f=[2, 5, 3, 11, 5, 6, 9, 13, 0, 10, 16, 4, 14, 9, 10, 2] synd=[1, 0, 0, 0, 0, 0, 0, 1] lin=1 prj=1
+   d=6 g=2: N_d=0  q^g*N_d=0  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=0  j=9: |S|=2^9.482 A=2^17.482 theta=0.54238  j=10: |S|=2^13.668 A=2^19.967 theta=0.68450
+   d=7 g=1: N_d=715  q^g*N_d=12155  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=715  j=9: |S|=2^9.482 A=2^17.482 theta=0.54238
+# random0: f=[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 13, 8, 10, 10, 12, 0] synd=[0, 3, 1, 16, 12, 10, 15, 4] lin=1 prj=1
+   d=6 g=2: N_d=42  q^g*N_d=12138  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=42  j=9: |S|=2^9.482 A=2^17.482 theta=0.54238  j=10: |S|=2^9.773 A=2^19.967 theta=0.48946
+   d=7 g=1: N_d=715  q^g*N_d=12155  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=715  j=9: |S|=2^9.482 A=2^17.482 theta=0.54238
+# random1: f=[0, 0, 0, 0, 0, 0, 0, 0, 8, 2, 6, 15, 9, 1, 9, 2] synd=[5, 3, 0, 2, 10, 2, 6, 4] lin=1 prj=1
+   d=6 g=2: N_d=23  q^g*N_d=6647  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=23  j=9: |S|=2^8.170 A=2^17.482 theta=0.46734  j=10: |S|=2^9.355 A=2^19.967 theta=0.46854
+   d=7 g=1: N_d=656  q^g*N_d=11152  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=656  j=9: |S|=2^8.170 A=2^17.482 theta=0.46734
+# random2: f=[0, 0, 0, 0, 0, 0, 0, 0, 12, 16, 16, 10, 14, 6, 2, 8] synd=[13, 1, 16, 1, 8, 5, 6, 5] lin=1 prj=1
+   d=6 g=2: N_d=24  q^g*N_d=6936  shells=[9, 10] (2 = g? True)  IDENTITY_EXACT=True
+   d=6: identity=True  N_d=24  j=9: |S|=2^6.066 A=2^17.482 theta=0.34699  j=10: |S|=2^9.236 A=2^19.967 theta=0.46256
+   d=7 g=1: N_d=669  q^g*N_d=11373  shells=[9] (1 = g? True)  IDENTITY_EXACT=True
+   d=7: identity=True  N_d=669  j=9: |S|=2^6.066 A=2^17.482 theta=0.34699
+wrote experiments/lp_data/task3_n16q17.json
