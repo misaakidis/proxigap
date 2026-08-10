@@ -1,0 +1,76 @@
+{
+ "cell": "16,8,17",
+ "d": 7,
+ "families": {
+  "1-sparse_exhaustive": {
+   "nwords": 8,
+   "max": 672,
+   "argmax": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "2-sparse_exhaustive": {
+   "nwords": 504,
+   "max": 715,
+   "argmax": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "3-sparse_exhaustive": {
+   "nwords": 17192,
+   "max": 715,
+   "argmax": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "random_20000": {
+   "nwords": 20000,
+   "max": 520,
+   "argmax": [
+    1,
+    5,
+    4,
+    4,
+    16,
+    5,
+    10,
+    14
+   ]
+  }
+ },
+ "BEST": 715,
+ "BEST_from": [
+  "2-sparse_exhaustive",
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ ]
+}
