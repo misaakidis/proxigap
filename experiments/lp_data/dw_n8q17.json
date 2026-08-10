@@ -1,0 +1,115 @@
+{
+ "n": 8,
+ "k": 4,
+ "q": 17,
+ "cells": [
+  {
+   "d": 3,
+   "annealed": 2.833694519941093,
+   "Lambda": 7,
+   "n_maximiser_classes": 8,
+   "n_maximiser_cosets": 128,
+   "n_Dn_orbits": 1,
+   "maximiser_prj": [
+    1
+   ],
+   "maximiser_dih": [
+    2
+   ],
+   "second_Lambda": 5,
+   "maximiser_profile": {
+    "1": {
+     "n": 64,
+     "exhaustive": true,
+     "base": 7,
+     "max": 7,
+     "median": 3.0,
+     "mean": 2.90625,
+     "frac_ge_half": 0.3125,
+     "frac_ge_base": 0.21875,
+     "frac_zero": 0.28125
+    },
+    "2": {
+     "n": 1536,
+     "exhaustive": true,
+     "base": 7,
+     "max": 7,
+     "median": 3.0,
+     "mean": 2.8723958333333335,
+     "frac_ge_half": 0.26953125,
+     "frac_ge_base": 0.07356770833333333,
+     "frac_zero": 0.09244791666666667
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 5,
+     "median": 3.0,
+     "mean": 2.834,
+     "frac_ge_half": 0.254,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.00725
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 5,
+     "median": 3.0,
+     "mean": 2.845,
+     "frac_ge_half": 0.253,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.005
+    }
+   },
+   "control_base": 7,
+   "control_profile": {
+    "1": {
+     "n": 64,
+     "exhaustive": true,
+     "base": 7,
+     "max": 7,
+     "median": 3.0,
+     "mean": 2.90625,
+     "frac_ge_half": 0.3125,
+     "frac_ge_base": 0.21875,
+     "frac_zero": 0.28125
+    },
+    "2": {
+     "n": 1536,
+     "exhaustive": true,
+     "base": 7,
+     "max": 7,
+     "median": 3.0,
+     "mean": 2.8723958333333335,
+     "frac_ge_half": 0.26953125,
+     "frac_ge_base": 0.07356770833333333,
+     "frac_zero": 0.09244791666666667
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 5,
+     "median": 3.0,
+     "mean": 2.80975,
+     "frac_ge_half": 0.242,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.00675
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 5,
+     "median": 3.0,
+     "mean": 2.84075,
+     "frac_ge_half": 0.2565,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.007
+    }
+   }
+  }
+ ]
+}

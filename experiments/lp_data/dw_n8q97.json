@@ -1,0 +1,227 @@
+{
+ "n": 8,
+ "k": 4,
+ "q": 97,
+ "cells": [
+  {
+   "d": 3,
+   "annealed": 0.5625713033860514,
+   "Lambda": 7,
+   "n_maximiser_classes": 8,
+   "n_maximiser_cosets": 768,
+   "n_Dn_orbits": 1,
+   "maximiser_prj": [
+    1
+   ],
+   "maximiser_dih": [
+    2
+   ],
+   "second_Lambda": 5,
+   "maximiser_profile": {
+    "1": {
+     "n": 384,
+     "exhaustive": true,
+     "base": 7,
+     "max": 7,
+     "median": 0.0,
+     "mean": 0.5104166666666666,
+     "frac_ge_half": 0.036458333333333336,
+     "frac_ge_base": 0.036458333333333336,
+     "frac_zero": 0.75
+    },
+    "2": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 7,
+     "median": 0.0,
+     "mean": 0.59875,
+     "frac_ge_half": 0.016,
+     "frac_ge_base": 0.01525,
+     "frac_zero": 0.58825
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 4,
+     "median": 0.0,
+     "mean": 0.56625,
+     "frac_ge_half": 0.00075,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.53225
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 7,
+     "max": 4,
+     "median": 0.0,
+     "mean": 0.56875,
+     "frac_ge_half": 0.0015,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.53925
+    }
+   },
+   "control_base": 4,
+   "control_profile": {
+    "1": {
+     "n": 384,
+     "exhaustive": true,
+     "base": 4,
+     "max": 4,
+     "median": 0.0,
+     "mean": 0.5416666666666666,
+     "frac_ge_half": 0.07291666666666667,
+     "frac_ge_base": 0.0026041666666666665,
+     "frac_zero": 0.5416666666666666
+    },
+    "2": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 4,
+     "max": 3,
+     "median": 0.0,
+     "mean": 0.54875,
+     "frac_ge_half": 0.07775,
+     "frac_ge_base": 0.0,
+     "frac_zero": 0.5385
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 4,
+     "max": 4,
+     "median": 0.0,
+     "mean": 0.56425,
+     "frac_ge_half": 0.08675,
+     "frac_ge_base": 0.00025,
+     "frac_zero": 0.536
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 4,
+     "max": 5,
+     "median": 0.0,
+     "mean": 0.5655,
+     "frac_ge_half": 0.08625,
+     "frac_ge_base": 0.001,
+     "frac_zero": 0.5365
+    }
+   }
+  },
+  {
+   "d": 4,
+   "annealed": 67.72030547723527,
+   "Lambda": 70,
+   "n_maximiser_classes": 495420,
+   "n_maximiser_cosets": 47560320,
+   "n_Dn_orbits": 31014,
+   "maximiser_prj": [
+    1,
+    2,
+    8
+   ],
+   "maximiser_dih": [
+    1,
+    2,
+    8
+   ],
+   "second_Lambda": 66,
+   "maximiser_profile": {
+    "1": {
+     "n": 384,
+     "exhaustive": true,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 68.17447916666667,
+     "frac_ge_half": 0.9973958333333334,
+     "frac_ge_base": 0.8203125,
+     "frac_zero": 0.0
+    },
+    "2": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.6985,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.645,
+     "frac_zero": 0.0
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.751,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.53975,
+     "frac_zero": 0.0
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.698,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.5375,
+     "frac_zero": 0.0
+    }
+   },
+   "control_base": 70,
+   "control_profile": {
+    "1": {
+     "n": 384,
+     "exhaustive": true,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.66666666666667,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.5234375,
+     "frac_zero": 0.0
+    },
+    "2": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.6775,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.529,
+     "frac_zero": 0.0
+    },
+    "3": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.7525,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.538,
+     "frac_zero": 0.0
+    },
+    "4": {
+     "n": 4000,
+     "exhaustive": false,
+     "base": 70,
+     "max": 70,
+     "median": 70.0,
+     "mean": 67.7735,
+     "frac_ge_half": 1.0,
+     "frac_ge_base": 0.54525,
+     "frac_zero": 0.0
+    }
+   }
+  }
+ ]
+}
