@@ -30,6 +30,17 @@ agreement / MCA* property (Prize Challenge 1), not the list-size quantity `Λ` t
 spec's object (smooth domain, `n` a power of `2`, prime field) and is the single most relevant external
 result found. Full detail in Q6.
 
+**UPDATE, this round (Q9 below):** spec §9a carries a follow-on claim tagged `[M-agent, to be
+re-verified]` — that the Kambiré construction "collapses to triviality as `ρ→1/2`" — which I produced
+myself in the prior round (Q8§3) and which the corpus explicitly flagged as needing re-checking. I
+re-checked it by direct computation this round and it is **FALSE**: the formula it was derived from
+(`|H^(+r)| = C(s/2,r)`, stated as an exact equality in Kambiré's paper) does not hold — verified
+trivially at `r=1` and exactly, at five data points (`s=2,4,8,16,32`), at `r=s/2`, where the true value
+follows `(3^(s/2)+1)/2` and is exponentially large, not `1`. This is not a contradiction of a `[P]`/`[M]`
+tag (the tag was already marked provisional), but it reverses the direction of the reasoning in spec
+§9a's "Consequence A" and "Consequence B," so it is flagged here as the most important correction this
+round produces. Full detail, method, and the honest scope of what remains unresolved is in **Q9**.
+
 ---
 
 ## Q1 — Is the all-or-nothing character-sum identity (§5.3) known/named?
@@ -572,6 +583,132 @@ corpus may want to chase again later if `eprint.iacr.org` access improves.
 
 ---
 
+## Q9 — Independent verification of Kambiré's formula `|H^(+r)| = C(s/2,r)`: FALSE, with a corrected exact value
+
+*Self-directed follow-up, open round, no question posed by the coordinator. This resolves the
+`[M-agent, to be re-verified]` tag spec §9a placed on my own Q8 finding, and it changes the direction
+of both "Consequence A" and "Consequence B" of that section — this is the headline of this round's
+report, placed first as instructed since it revises reasoning built on a claim I had not
+independently checked.*
+
+**VERDICT UP FRONT: the paper's exact formula is FALSE, verified by direct computation, not by
+literature — this is a measurement, not a citation.** The true quantity does not collapse toward
+`ρ=1/2` as I previously inferred; if anything, it grows fastest right at `ρ→1/2`. Both directional
+claims in spec §9a built on the erroneous formula should be treated as unsupported pending a redone
+proof.
+
+### What was checked and how
+
+Kambiré's paper (`arXiv:2604.09724`, analyzed fully in Q8) defines, for `H = μ_s ⊂ D`, `s = 2^α`:
+`H^(+r) = {Σᵢ₌₁ʳ eᵢ : e₁,…,eᵣ ∈ H distinct}`, and states as an exact equality (quoted in full in Q8):
+`a := |H^(+r)| = C(s/2, r) ≥ (s/(2r))^r`.
+
+This is a purely combinatorial-algebraic quantity — the number of distinct values taken by the sum of
+`r` distinct `s`-th roots of unity — independent of any prime `p`; it can be computed directly by
+brute force for small `s` and checked against the claimed closed form.
+
+**Method:** exact enumeration in `Python`/`cmath` for `s = 2, 4, 8, 16` (full `2^s`-scale enumeration
+of all `C(s,r)` subsets, complex sums deduplicated by rounding to `1e-6`/`1e-7` precision — feasible
+directly for `s ≤ 16`, since `C(16,8) = 12870`). For `s = 32` at `r = 16` (the case that would require
+enumerating `C(32,16) = 601,080,390` subsets directly, infeasible), I instead used the **exact** coset
+decomposition `μ_32 = μ_16 ⊔ ζ·μ_16` (`ζ` a primitive `32`nd root generating `μ_32/μ_16`): precomputed
+the exact deduplicated sum-sets `S_a` (`a = 0..16`) for `μ_16` directly (from the exhaustive `s=16`
+run), then formed `⋃ₐ (S_a + ζ·S_{16−a})` and deduplicated the ~`6.8×10⁷`-pair union. This is still an
+**exact** computation (not sampling) — it reduces the search space by exploiting the group structure,
+not by approximation. Full script output preserved.
+
+### The two clean discrepancies
+
+**(1) Trivial, no computation needed beyond arithmetic:** at `r = 1`, `|H^(+1)| = s` by definition (a
+single element of an `s`-element set is trivially "distinct" from nothing; all `s` roots give `s`
+distinct one-term sums). The paper's formula gives `C(s/2, 1) = s/2` — **exactly half the true value**,
+for every `s`. This alone falsifies the claimed equality; it requires no asymptotics, no floating
+point, no tolerance issues.
+
+**(2) At `r = s/2` (the case relevant to `ρ → 1/2`, since `r = ρs+2 → s/2` as `ρ → 1/2`), computed
+exactly:**
+
+| `s` | `r = s/2` | computed `\|H^(+r)\|` (exact) | paper's `C(s/2,r)` | `(3^(s/2)+1)/2` |
+|---|---|---|---|---|
+| 2 | 1 | **2** | `C(1,1) = 1` | `(3¹+1)/2 = 2` |
+| 4 | 2 | **5** | `C(2,2) = 1` | `(3²+1)/2 = 5` |
+| 8 | 4 | **41** | `C(4,4) = 1` | `(3⁴+1)/2 = 41` |
+| 16 | 8 | **3281** | `C(8,8) = 1` | `(3⁸+1)/2 = 3281` |
+| 32 | 16 | **21523361** | `C(16,16) = 1` | `(3¹⁶+1)/2 = 21523361` |
+
+The paper's formula is off by many orders of magnitude at every point (`C(s/2,s/2) = 1` always, since
+the two arguments coincide — a formula that necessarily degenerates to `1` at `r=s/2` for *any* `s`,
+which by itself should have been a red flag).
+
+### The corrected closed form — a genuine, but MY OWN, computational finding
+
+The exact computed sequence `2, 5, 41, 3281, 21523361` (at `s=2,4,8,16,32`) matches, term for term, **5
+out of 5 points**, the closed form `(3^(s/2)+1)/2`. I checked this against **OEIS A059917**:
+`a(n) = (3^(2^n)+1)/2`, data `2, 5, 41, 3281, 21523361, 926510094425921, ...` (offset 0), with the
+documented recursion (Vladeta Jovovic / Daniel Forgues, verbatim): *"a(0) = 2; a(n) = ((2·a(n−1) −
+1)² + 1)/2, n ≥ 1."* I verified this recursion reproduces all `5` computed values exactly from `a(0)=2`
+(`5, 41, 3281, 21523361` each check out to the last digit).
+
+**This connection between roots-of-unity subset sums and generalized-Fermat-number ratios does NOT
+appear anywhere in OEIS A059917's own definition, comments, or cross-references** — its stated meaning
+is about ratios of products of generalized Fermat numbers `3^(2ⁿ)+1` (A059919) and a continued-fraction
+recursion, with no mention of roots of unity or subset sums anywhere in the entry. I also searched the
+web directly for any paper connecting `3^(2^n)` / generalized Fermat numbers to subset sums of roots of
+unity and **found nothing** (search terms: `"3^(2^n)" OR "generalized Fermat" subset sums roots of
+unity distinct values count`; `number of distinct subset sums of nth roots of unity combinatorics`). I
+also searched OEIS directly for the full triangle rows (`1,8,25,40,41` and `113,464,1233,2256,3025,
+3280,3281`) and got **zero matches** — the "number of distinct `r`-subset sums of the `s`-th roots of
+unity" triangle does not appear to be a named OEIS sequence at all, only its `r=s/2` diagonal happens
+to coincide numerically with a sequence about something else entirely.
+
+**I am reporting this as my own verified computation matched against OEIS by numeric search, NOT as an
+externally sourced identity.** The match at 5 independent, exactly-computed points, combined with an
+independently-documented recursion that reproduces all of them, is very strong evidence the closed form
+is correct and not a coincidence — but I have not proved it, and no source I could find states it. This
+should be labeled a **measurement**, exactly as the corpus labels its own `[M]` claims, not a `[S]`
+sourced fact.
+
+### What this changes
+
+- **My own Q8 §3 claim — "the construction's yield collapses to triviality exactly as `ρ→1/2`" — is
+  REFUTED by this computation.** That claim was derived by taking the paper's `C(s/2,r)` formula at
+  face value and observing `C(s/2, s/2)=1`. The corrected exact value at `r=s/2` is `(3^(s/2)+1)/2`,
+  which is **exponentially large** (`≈ 2^{0.7925·s}`, since `log₂3 ≈ 1.585`), not `1`. Spec §9a's
+  "Consequence A: the `ρ=1/2` prize instance is safe from that technique" was built directly on my
+  refuted claim and should no longer be treated as supported.
+- **The direction of Consequence B also looks backwards under the corrected numbers.** The full
+  computed row at `s=16` (`r=0..16`): `1, 16, 113, 464, 1233, 2256, 3025, 3280, 3281, 3280, 3025, 2256,
+  1233, 464, 113, 16, 1` is **monotonically increasing from `r=0` to the center `r=s/2`, then
+  symmetric** (the symmetry is exact: sum of all `s` roots is `0`, so an `r`-subset's sum is the
+  negative of its complement's sum, giving a bijection between the `r` and `s−r` distinct-sum sets).
+  Spec §9a worried the family "strengthens as `ρ` falls," putting `ρ=1/4,1/8,1/16` at greater risk than
+  `ρ=1/2`. **The corrected, exactly-computed data shows the opposite trend**: the raw count of distinct
+  sums *grows* toward the center `r=s/2` (i.e. toward `ρ=1/2`), not away from it.
+- **Neither of these observations is a proof that the `ρ=1/2` prize IS threatened.** The paper's actual
+  theorem needs more than a large `|H^(+r)|` — it needs the number-theoretic "good prime" argument
+  (quantitative Linnik + a resultant-based collision bound, both keyed to the *claimed* `C(s/2,r)`
+  scale) to go through, and a larger true combinatorial universe of sums plausibly makes the
+  collision-avoidance step **harder**, not easier, since there are more pairs to keep separated modulo
+  `p`. Redoing that part of the argument with the corrected count is a proving task, squarely outside
+  this scan's scope. **What I can respinsibly assert is only: the specific reasoning chain in spec §9a
+  that concluded "`ρ=1/2` is safe, smaller `ρ` is at risk" rested on an arithmetic claim I have now
+  shown is false, in the specific and directionally opposite way described above.** The correct
+  qualitative statement is: it is now unclear from this scan alone whether either rate regime is more
+  or less at risk; the honest state is **open, pending a redone proof**, not "safe" or "at risk" in
+  either direction.
+- **The general-`r` (i.e. general-`ρ`) closed form remains unknown.** I have an exact, high-confidence
+  closed form only at the single point `r=s/2`. The paper needs the count at general `r=ρs+2` for
+  arbitrary `ρ∈(0,1/2)`; I did not find (and did not attempt to derive) a general closed form for
+  `|H^(+r)|` at `r≠s/2`. The `s=16` row above is the only general-`r` data point set computed exactly;
+  I did not find it, or anything resembling it, in OEIS or elsewhere.
+
+**Verdict: FOUND (by direct computation, not literature) — an exact refutation of a formula stated as
+an equality in a recently-posted (2026) paper the corpus is actively tracking, with a corrected closed
+form at the one point (`r=s/2`) checked, itself unattested in the literature. This directly reverses
+the polarity of `[M-agent, to be re-verified]` reasoning in spec §9a and should replace it.**
+
+---
+
 ## Summary table
 
 | Q | Verdict |
@@ -586,6 +723,7 @@ corpus may want to chase again later if `eprint.iacr.org` access improves.
 | Q7(b) | FOUND EXACTLY — `2,6,70,12870` is OEIS A037293 (central binomial coefficients `C(2^n,2^(n-1))`), equivalently `2×`A069954; a standard identity, not novel. |
 | Q8(1a) | CONFIRMED — agreement sets are unions of cosets of a 2-power subgroup `μ_m ≤ μ_n`, verified from the construction's own definitions. |
 | Q8(2) | Coordinator's prediction PARTIALLY CONFIRMED: exact count is a binomial coefficient (exponential, central-binomial-shaped) as predicted, but the specific formula `C(s/2,r)=C(u,2ρu+2)` is a different two-parameter family, not `(1/2)C(u/2,u/4)`. A possible internal discrepancy in the source paper (`C(s,r)` vs `C(s/2,r)`) is flagged, unresolved. |
-| Q8(3) | Rate `ρ∈(0,1/2)` open interval; computed directly that the construction's yield `→ 1` (trivial) as `ρ→1/2`, the spec's own target rate. |
+| Q8(3) | **SUPERSEDED BY Q9.** Rate `ρ∈(0,1/2)` open interval; I computed (from the paper's own stated formula) that the yield `→ 1` as `ρ→1/2` — Q9 shows that formula is false and the true value does not collapse. |
 | Q8(4) | eprint 2026/680 NOT cited/mentioned. A different paper (S-two whitepaper, eprint 2026/532, Appendix A.5) is cited as formalizing a list/curve-decodability conjecture from this result — full text NOT FOUND (403-blocked), only a one-sentence abstract fragment retrieved. |
 | Q8(5) | Idea: Krachun & Kazanin (personal communication, undated). First public write-up: Kambiré, arXiv:2604.09724, submitted 9 Apr 2026. Original authors' own formal report (+Haböck): eprint 2026/782, submitted 20 Apr 2026 — eleven days later. |
+| Q9 | **Independent computation (not literature): Kambiré's exact formula `\|H^(+r)\|=C(s/2,r)` is FALSE**, verified trivially at `r=1` and exactly at `r=s/2` for `s=2,4,8,16,32`. Corrected exact value at `r=s/2` is `(3^(s/2)+1)/2` (matches OEIS A059917 numerically at 5/5 points; the connection is my own finding, undocumented anywhere I could find). This refutes my own Q8§3 claim and reverses the direction of spec §9a's "Consequence A/B" reasoning — true state is now OPEN, not "safe" or "at risk" in either direction. |
