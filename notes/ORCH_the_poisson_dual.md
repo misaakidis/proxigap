@@ -168,6 +168,16 @@ normalising it on the ball gives `F(Z) = C(Z,k)/C(n(1−δ),k)` with
 
 ## 7. WHERE THIS LEAVES THE CONJECTURE
 
+> **RETRACTED (same day) by `ORCH_the_sign_changing_certificate.md` §0.** The argument below infers
+> impossibility from the PSD cone's value being `f`-independent. **That is a non-sequitur** — an upper
+> bound on a maximum is a single number and need not vary with `f`; it must only exceed `Λ_max`, and
+> nothing here shows it must exceed it by much. The closed-form evaluations of the three cones (§3,
+> §5, §6) are unaffected and stand. The correct replacement theorem is: **for positive-definite `g`
+> the smoothed count is maximised at `f = 0`**, so a PSD certificate must certify `Λ_max` by
+> evaluating at the word where the truth is exactly `1` — and sign changes are the only channel
+> through which a certificate feels `f` at all. The paragraph below is kept as the record of the
+> superseded argument.
+
 Collecting §3, §5, §6: the subset cone, the product cone and the degree-`k` cone are **all
 positive-definite**, and all three bottom out at packing or worse. On the PSD cone the dual value is
 `Σ_{c∈𝒞}g(c)` (§2), a quantity that by §4 **cannot depend on `f` at all**. But the truth does depend on

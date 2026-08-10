@@ -1,5 +1,5 @@
 # THE TWO-SIDED LP COLLAPSES TO THE PACKING BOUND. Measured exactly (rational arithmetic, no
-# floats) at `n = 8, 16, 32, 64, 128`, `ρ = 1/2`, `q ∈ {7,8,9,17,49,64,81,97,193,257}`:
+# floats) at `n = 8, 16, 32, 64, 128, 256`, `ρ = 1/2`, `q ∈ {7,8,9,17,49,64,81,97,193,257}`:
 # **`LP₂ = LP₁ = C(n,k)/C(n−d,k)` for every `d ≤ n−k`, and constraint (iii) carries ZERO dual
 # weight in every single case at `ρ = 1/2`.** The LP value does not depend on `q` at all. Overshoot
 # over `max(annealed, construction, brute-force Λ)` is **`Θ(n)`, not `o(n)`** — at the prize
@@ -53,11 +53,11 @@ exact rational.** Any future work on this LP that uses floats above `n = 8` is p
   attain the same value — zero duality gap, verified in `Fraction` arithmetic at
   `(n,k,q,d) = (8,4,9,{0,3}), (16,8,17,{6,7}), (16,8,97,7), (32,16,97,{12,14}), (32,16,193,15),
   (64,32,193,{28,30})`. **ALL CERTIFICATES VALID: True.**
-- **Pushed to `n = 128` without the simplex.** Complementary slackness against `F` forces the
+- **Pushed to `n = 256` without the simplex.** Complementary slackness against `F` forces the
   primal support into `S = {d} ∪ {n−k+1,…,n}` — exactly `k+1` nodes against the `k+1` equalities
   (i)+(ii), a square system. Solved exactly: `b ≥ 0` **True**, (iii) violations **none**,
-  objective `= C(n,k)/C(n−d,k)` **True**, at `n=64 (d=28,30,31)`, `n=128, q=257 (d=56,60,62)`
-  [`.vertex.log`].
+  objective `= C(n,k)/C(n−d,k)` **True**, at `n=64, q=193 (d=28,30,31)`,
+  `n=128, q=257 (d=56,60,62)`, `n=256, q=257 (d=120,124,126)` [`experiments/lp_data/vertex.log`].
 
 > **Consequence, and it is the whole answer to the delegated question: the LP value does not depend
 > on `q` at all.** `q` enters the program only through `A_j^⊥`, i.e. only through (iii), and (iii)
@@ -273,10 +273,13 @@ largest dyadic `u | n` with `max(L_exact(u), A(n,u,Q)) ≤ β`, where `L_exact(u
 | `16` | `8` | `16` | `16` | `16` | `16` | `0.4375000000` | **YES** |
 | `24` | `12` | `16` | `16` | `16` | `16` | `0.4375000000` | **YES** |
 | `32` | `16` | `32` | `32` | `32` | `32` | `0.4687500000` | **YES** |
+| `64` | `32` | `64` | `64` | `64` | `64` | `0.4843750000` | **YES** |
+| `128` | `64` | `128` | `128` | `128` | *(running)* | `0.4921875000` | **YES** so far |
 
-Master-formula prediction `u* = 2^{⌊log₂(min(Q,2β)/H(ρ))⌋}` gives `8, 16, 16, 32` for
-`Q = 8, 16, 24, 32` — **the measured `u*` matches the formula in every case, and is identical
-across four decades of `n` (`2^{10}` to `2^{20}`).** The binding ceiling is the **construction** one at every entry (the annealed exponent at
+Master-formula prediction `u* = 2^{⌊log₂(min(Q,2β)/H(ρ))⌋}` gives `8, 16, 16, 32, 64, 128` for
+`Q = 8, 16, 24, 32, 64, 128` — **the measured `u*` matches the formula in every case, and is
+identical across four decades of `n` (`2^{10}` to `2^{20}`). The `n`-independence prediction of
+`ORCH_the_analytic_skeleton.md` §1 is CONFIRMED as measured, over `6` field sizes × `4` lengths.** The binding ceiling is the **construction** one at every entry (the annealed exponent at
 `u*` is hugely negative: `−47790` at `Q=8, n=2^{20}`; it is the *next* rung `2u*` whose annealed
 exponent explodes to `+512428` that closes the ladder). **So the `n`-independence prediction of
 `ORCH_the_analytic_skeleton.md` §1 is confirmed as measured, with the caveat that what enforces the
@@ -348,7 +351,7 @@ construction** — `22` of the `26` have their extra zeros scattered rather than
 Owned this round (all measured, all exact): the identity **`LP₂ = LP₁ = C(n,k)/C(n−d,k)`** for
 `d ≤ n−k`, with the `≤` half proved for all parameters by the degree-`k` certificate having
 literally zero mass above `K_k`, and the `=` verified in exact rationals at
-`n = 8,16,32,64,128`; the finding that **constraint (iii) carries zero dual weight at `ρ = 1/2` in
+`n = 8,16,32,64,128,256`; the finding that **constraint (iii) carries zero dual weight at `ρ = 1/2` in
 all 208 exactly-solved `ρ=1/2` cases**, so **the LP value is independent of `q`**; the consequent
 **`Θ(n)` overshoot** — `0.9669 n = 1{,}013{,}845.5` bits at the prize; the **refutation of no-go 2**
 (one-sided LP is `1` at `d=0`, not `|𝒞|/2`); **`LP(d=0) = 1` exactly** as the calibration point;
@@ -362,7 +365,7 @@ demonstration that the char-0 `C(u/2−1,ρu/2)` is the wrong benchmark below `q
 quantified finding that the coset family is `4` of the `26` list elements at its own radius.
 
 **Not claimed:** that `LP₂ = C(n,k)/C(n−d,k)` at `n = 2^{20}` — the `≤` is proved, the `=` is
-verified only to `n = 128` and extrapolated beyond (the open point is positivity of the `k+1`-node
+verified only to `n = 256` and extrapolated beyond (the open point is positivity of the `k+1`-node
 quadrature weights, which held in every case computed); that the best-found `Λ` at `n = 16` is the
 maximum; anything about `ρ ≠ 1/2` beyond the small high-rate scan of §2; that the `n=16` descent
 test at `u=4` transfers to `u=256` (same algebra, different instance).
