@@ -1,3 +1,10 @@
+# **PARTLY SUPERSEDED (same day, `ORCH_the_product_pin.md`): §1's editorial clause "the prize paper
+# knows no family denser than ours at these radii" is REFUTED — the product-pin family achieves
+# `C(u, ρu+1)/u ≈ 2^{uH(ρ)−log u}` at the same rungs, the banked `δ*` falls one rung
+# (`δ* ∈ [0.4921875, 0.49609375)` at `ρ=1/2`), and §3's step numbers move accordingly (the interval
+# in question is now `(1/2−1/128, 1/2−1/256)` with known floor `2^{117.15}`). The C.6 PINCH itself
+# stands. L4's target becomes: prove the momentum shell is the maximum.**
+#
 # THE PROOF ARCHITECTURE: the prize factors into six lemmas, and three discoveries reorganize the
 # board. **(1) Corollary C.6 is PINCHED OUT at the prize parameters** — because `m | k` exactly at
 # every prize rate, its degree window forces `r = ρs` and the trivial radius `1−ρ`; the only

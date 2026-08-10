@@ -197,6 +197,15 @@ with characteristic `2`. **[P]**
     `r = ρs` and the trivial radius `1−ρ`; it cannot reach below capacity. The below-capacity family
     is **C.7 with `r = ρs+1`** — radius `1−ρ−1/s`, count `C(s/2−1, ρs/2)` — **which is the corpus
     construction symbol for symbol at all four rates.** No banked number moves. **[verify]**
+- **SUPERSEDED THE SAME DAY — THE BANKED `δ* = 520192/2^{20}` IS REFUTED
+  (`ORCH_the_product_pin.md`).** The **product-pin theorem**: `f = αx^{s−1}+βx^{ρs}` has
+  `Λ = C(s, ρs+1)/s` EXACTLY at radius `1−ρ−1/s` (agreement sets ⟺ complements with pinned product,
+  which lives in the GROUP `μ_s` — no Lam–Leung rigidity), level-exact, `q`-invariant, and lifts to
+  every fold rung by `x ↦ x^g`. Verified `u=8 → 7` (exhaustive global max), `u=16 → 715` — **the
+  banked "reflection record" `715 = C(16,7)/16` was this family**. At the prize:
+  `Λ(𝒞, 0.49609375) ≥ C(256,127)/256 = 2^{243.66} ≫ 2^{128}`. **New bracket:
+  `δ* ∈ [0.4921875, 0.49609375)`; at every rate `u*` halves.** The additive crystal
+  (`C(u/2−1,ρu/2)`) is the rigid shadow; the multiplicative shell is the true scale. **[P][M][M-x]**
 - **Provenance:** Kambiré's arXiv posting (9 Apr 2026) precedes the original authors' formal report
   (eprint 2026/782, 20 Apr 2026) by eleven days; the sketch by Krachun and Kazanin predates both.
   **eprint 2026/680 — the prize paper — is not cited in it.** **[S]**

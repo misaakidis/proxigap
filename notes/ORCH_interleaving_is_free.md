@@ -1,3 +1,9 @@
+# **§2–3 CONCLUSION RETRACTED (2026-08-10, `ORCH_the_product_pin.md`): the `Λ_refl = 715` record is
+# `C(16,7)/16` — the PRODUCT-PIN family, whose exponent is `uH(ρ) − log u`, the SQUARE of the
+# construction's. The inference "the construction curve does not rise; `δ*` is not threatened" was
+# WRONG: the banked `δ*` is refuted one rung down. §1 (interleaving free) and §3's isolated-peak
+# MEASUREMENT stand; the peak's attribution to A1-extremality of the coset construction does not.**
+#
 # INTERLEAVING IS FREE, THE RATIO FALLS, AND THE PEAK IS ISOLATED. Three measurements, all decisive,
 # and one of them closes a scope gap I opened two rounds ago — in the favourable direction and more
 # completely than I predicted. **`Λ(𝒞^{≡m},δ) = Λ(𝒞,δ)` EXACTLY**, `m = 1,2,3,4`, every `δ ≤ 1−ρ`,

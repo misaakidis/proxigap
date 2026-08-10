@@ -11,6 +11,13 @@
 # *every functional is either poor or near-parity.* Plus one owned anomaly from the toy cell: **gap
 # syndromes `(a,0,…,0,d)` beat the crystal `7` to `4` at `(u,p) = (8,17)`** — exhaustive, real, and
 # unresolved in its `q`-trend because my second counter has a bug I am not silently ignoring.
+#
+# **§5 RESOLVED (same day, `ORCH_the_product_pin.md`): the anomaly was a THEOREM.** The gap family's
+# count is `C(u, ρu+1)/u` exactly (pinned complement product, free by the group law), `q`-invariant,
+# level-exact, lifting to every fold rung — `7 = C(8,3)/8`, `715 = C(16,7)/16`. The stratified
+# conjecture's crystal-extremal clause is DEAD; the momentum-shell family replaces it as the
+# conjectured extremizer, exact at `u=8`. The banked `δ*` falls one rung. The budget-equals-√
+# numerology of §3 dies with the old extremizer.
 
 *Second brainstorm round toward an elegant elementary proof. All identities below machine-verified at
 `u = 8, p = 17` (200/200 random trials) unless marked **[verify]** (hand) or **[M?]** (measured but
