@@ -1,0 +1,34 @@
+{
+ "cell": "16,8,17",
+ "d": 7,
+ "families": {
+  "4-sparse_exhaustive": {
+   "nwords": 91350,
+   "max": 715,
+   "argmax": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "BEST": 715,
+ "BEST_from": [
+  "4-sparse_exhaustive",
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   4
+  ]
+ ]
+}
