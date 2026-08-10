@@ -164,10 +164,20 @@ def fibre():
     print("=" * 96)
     print("ITEM 2: the fibre profile — histogram of X_p across the family")
     print("=" * 96)
+    print("  TORSION CAVEAT, hit head-on by the first run: 2m = 48 is not a 2-power,")
+    print("  phi(48) = 16 < 24, so 1 - x^8 + x^16 = 0 IDENTICALLY and its 8 disjoint")
+    print("  shifts force X_p >= 3^8 - 1 = 6560 at EVERY prime (measured: exactly")
+    print("  6560 at 260/260 primes near 1.5e10, excess 0).  The m = 24 fibre is only")
+    print("  meaningful as floor + excess; the excess's effective lambda is set by the")
+    print("  rank-16 image lattice, not by 3^24/p.  Clean (2-power) cells: m = 8, 16, 32.")
+    print()
     results = {}
-    cells = ((16, 2_000_000, 2_600_000, 800),
-             (24, 14_900_000_000, 15_400_000_000, 260))
-    for m, lo, hi, want in cells:
+    # (m, lo, hi, want, forced_floor)  -- nu = lambda/2m matched to ~1 vs census
+    cells = ((8, 260, 590, 99, 0),
+             (16, 1_300_000, 1_400_000, 250, 0),
+             (16, 2_000_000, 2_600_000, 800, 0),
+             (24, 2_260_000, 2_900_000, 250, 3 ** 8 - 1))
+    for m, lo, hi, want, floor in cells:
         t0 = time.time()
         lam0 = (3 ** m - 1) / ((lo + hi) / 2)
         plist = primes_1_mod(2 * m, lo, hi, want)
@@ -176,47 +186,58 @@ def fibre():
             x = order_elem(p, 2 * m)
             mult = [pow(x, i, p) for i in range(m)]
             Xs.append(count_ternary_m(m, mult, p) - 1)
-        results[m] = (plist, Xs)
+        if floor:
+            below = sum(1 for X in Xs if X < floor)
+            print(f"  m={m}: forced floor {floor}: X_p >= floor at "
+                  f"{len(Xs)-below}/{len(Xs)} primes"
+                  + (f"  ({below} BELOW — impossible)" if below else "")
+                  + "; reporting the EXCESS X_p - floor, orbit size 48")
+            Xs = [X - floor for X in Xs]
+        results[(m, lo)] = (plist, Xs, floor)
         print(f"  m={m}: {len(Xs)} primes in [{lo:.3g},{hi:.3g}], "
-              f"lambda ~ {lam0:.1f}  [{time.time()-t0:.0f}s]", flush=True)
+              f"naive lambda ~ {lam0:.1f}  [{time.time()-t0:.0f}s]", flush=True)
     # m = 32 from the census state
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from m32_census import load_merged
         st = load_merged()
         if st["X"]:
-            results[32] = (st["primes"], st["X"])
+            results[(32, 0)] = (st["primes"], st["X"], 0)
             print(f"  m=32: {len(st['X'])} primes from the census state file")
     except Exception as e:  # noqa: BLE001
         print(f"  m=32 census state unavailable: {e}")
     print()
-    print(f"  {'m':>3} {'N':>5} {'lambda':>8} {'mean X':>9} {'max X':>7} "
-          f"{'max/mean':>8} {'mean Z':>7} {'max Z':>6} {'P[X=0]':>7} "
+    print(f"  {'m':>3} {'N':>5} {'lambda':>8} {'nu':>6} {'mean X':>9} {'max X':>7} "
+          f"{'max/mean':>8} {'max Z':>6} {'P[X=f]':>7} "
           f"{'Poisson':>8}  Z-histogram (Z: count | Poisson expectation)")
-    for m in sorted(results):
-        ps, Xs = results[m]
+    from exceptional_primes_batch import pois_pmf
+    for key in sorted(results):
+        m, _ = key
+        ps, Xs, floor = results[key]
         N = len(Xs)
         b = 2 * m
         lam = np.mean([(3 ** m - 1) / p for p in ps])
+        if floor:
+            lam = np.mean([3.0 ** 16 / p for p in ps])   # image-lattice mass
         Zs = [X // b for X in Xs]
         bad = sum(1 for X in Xs if X % b)
-        mz = np.mean(Zs)
-        from exceptional_primes_batch import pois_pmf
         nu = lam / b
-        pz = pois_pmf(nu, max(Zs) + 1)
+        pz = pois_pmf(nu, max(max(Zs) + 1, 2))
         hist = Counter(Zs)
         htxt = "  ".join(f"{z}:{hist[z]}|{N*pz[z]:.1f}"
                          for z in sorted(hist)[:9])
-        print(f"  {m:>3} {N:>5} {lam:>8.1f} {np.mean(Xs):>9.1f} {max(Xs):>7} "
+        print(f"  {m:>3} {N:>5} {lam:>8.1f} {nu:>6.2f} {np.mean(Xs):>9.1f} "
+              f"{max(Xs):>7} "
               f"{max(Xs)/np.mean(Xs) if np.mean(Xs) else 0:>8.2f} "
-              f"{mz:>7.3f} {max(Zs):>6} {sum(1 for X in Xs if X==0)/N:>7.3f} "
+              f"{max(Zs):>6} {sum(1 for X in Xs if X==0)/N:>7.3f} "
               f"{pz[0]:>8.3f}  {htxt}")
         if bad:
-            print(f"      WARNING: {bad} records violate 2m | X")
-        # tail shape: log of survival function vs Z, geometric or faster?
+            print(f"      WARNING: {bad} records violate 2m | X"
+                  + (" (X here = excess over the forced floor)" if floor else ""))
         surv = [(z, sum(1 for Z in Zs if Z >= z)) for z in range(1, max(Zs) + 1)]
         stx = "  ".join(f"P[Z>={z}]={c/N:.4f}" for z, c in surv[:6])
-        print(f"      tail: {stx}")
+        if stx:
+            print(f"      tail: {stx}")
     return results
 
 

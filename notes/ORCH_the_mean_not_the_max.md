@@ -63,7 +63,14 @@ Consequences, in order:
   the wrong target: unnecessary (spikes up to the cap are harmless) and, per §5 below, probably
   unachievable. The right target is the mean. Corrected here.**
 
-## 3. The unconditional square-root bound: `X_p ≤ 3^{m/2}·√(1 + Q_p/3^m)`
+## 3. The unconditional square-root bound — SUPERSEDED, see `ORCH_the_energy_floor.md` §1
+
+> **CORRECTION (same day): the headline below is lossy by 26.3 bits.** The `u = 0` term is an
+> over-count — pairs of the fibre with `v = w` number `|F|`, not `3^m`. The sharp form is
+> **`(X_p+1)·X_p ≤ Q_p`, hence `X_p ≤ √Q_p ≈ 3^m/√p = 2^{75.12}`**, not `2^{101.45}`. The
+> parenthetical additive-energy remark below already had it right; the headline did not. And the
+> method's floor is now known: `X_p ≲ 3^m·p^{−2^{1−j}}`, optimal at `j = 2`, i.e. `56.4` bits above
+> the prize. Left in place below for the record.
 
 Cauchy–Schwarz on `Σ_{t≠0} P` against Parseval (`Σ_t P² = pN_2`, `N_2 = 3^m + Q_p` with `Q_p` the
 weighted count of nonzero **quinary** relations `u ∈ {−2..2}^m`, `Σ u_i x^i ≡ 0`, weight

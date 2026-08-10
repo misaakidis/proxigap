@@ -63,10 +63,27 @@ def is_prime(n):
 
 
 def order_elem(p, order):
-    """An element of EXACT multiplicative order `order` mod p (order a power of two)."""
+    """An element of EXACT multiplicative order `order` mod p.
+
+    BUG FIXED 2026-08-10: the old test was pow(x, order//2) != 1, which is
+    sufficient ONLY when order is a power of two.  For order = 40 an element
+    of order 8 passes it (8 does not divide 20), and the Fourier-frame maxp
+    sweep at 2m = 24, 40 produced spurious near-cap 'outliers' from exactly
+    this degeneracy.  The correct test: x^(order/q) != 1 for every prime q
+    dividing order."""
+    qs = set()
+    o = order
+    q = 2
+    while q * q <= o:
+        while o % q == 0:
+            qs.add(q)
+            o //= q
+        q += 1
+    if o > 1:
+        qs.add(o)
     for g in range(2, 2000):
         x = pow(g, (p - 1) // order, p)
-        if pow(x, order // 2, p) != 1:
+        if all(pow(x, order // q, p) != 1 for q in qs):
             return x
     raise RuntimeError(f"no element of order {order} mod {p}")
 

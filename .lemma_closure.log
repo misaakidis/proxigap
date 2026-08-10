@@ -1,0 +1,95 @@
+==============================================================================
+(1) THE AT-MOST-ONE-PRIME LEMMA — arithmetic, then a direct test
+==============================================================================
+  The derivation, restated so the exponent is visible:
+    |N(sigma_d)| <= S^{phi/2};  two distinct rational primes of the family
+    dividing (sigma_d) give p1*p2 <= S^{phi/2};  so if both exceed S^{phi/4}
+    the product exceeds S^{phi/2}.  THRESHOLD = S^{phi/4}, i.e. S^32 at the
+    prize (phi = 128) -- the note's exponent is right -- but S^4 at m = 16.
+
+  (a) HARD MAXIMUM OF S AT THE PRIZE
+      d = c - c0, c ternary of length 128, c0 = e_0: d_0 in {-2,-1,0} so
+      d_0^2 <= 4, and the other 127 coordinates contribute <= 1 each.
+      S <= 4 + 127 = 131   -> threshold 131^32 = 2^225.070
+      against p ~ 2^255.5: MARGIN 30.43 bits   [note claims 2^225.07 and 30 bits]  -> CONFIRMED
+      SHARPENING: S = 131 needs c_0 = -1 AND all 127 other coordinates
+      nonzero, i.e. wt(c) = 128 -- EVEN, so f_c = 0 and it is not an agent.
+        max over CONTRIBUTING agents, c_0 = -1, wt(c) = 127: S = 130
+        max over CONTRIBUTING agents, c_0 = 0, wt(c) = 127: S = 128
+        max over CONTRIBUTING agents, c_0 = +1, wt(c) = 127: S = 126
+      so S <= 130 over agents with f_c > 0 -> threshold 2^224.716, margin 30.78 bits
+
+  (b) TYPICAL S
+      p^(2/phi) = 15.9136;  e^gamma * that = 28.343
+      threshold 28.34^32 = 2^154.398; margin 101.10 bits   [note claims 2^154.3 and 101 bits] -> CONFIRMED
+
+  (c) THE AGENT COUNT
+      3^128 = 2^202.8752   [note claims 2^202.87] -> CONFIRMED
+      and it is a BIJECTION, not a bound: agents are d = c - c0 for ternary
+      classes c != c0, so there are exactly 3^128 - 1 of them.  5^128 would
+      be the count if agents were free quinary vectors; they are not.
+
+  (d) FAMILY SIZE  *** THIS ONE DOES NOT LAND ***
+      pi(2^256) ~ 2^256 / ln(2^256) = 2^248.529
+      primes = 1 mod 2^20 have density 1/phi(2^20), and phi(2^20) = 2^19,
+      NOT 2^20.  The note divides by 2^20.
+      family size = 2^248.529 / 2^19 = 2^229.529   [note claims 2^228.5]  -> OFF BY ONE BIT
+
+  (e) DENSITY
+      2^202.875 / 2^229.529 = 2^-26.654   [note claims 2^-25.63]  -> CORRECTED TO 2^-26.65
+      the corrected density is SMALLER, so the density corollary is one bit
+      STRONGER than claimed: at least 1 - 2^-26.65 of admissible fields
+      carry no agent.
+
+==============================================================================
+(1') DIRECT TEST OF THE LEMMA AT m = 16 — the note calls this impossible
+==============================================================================
+  at m = 16: S <= 19, threshold S^(phi/4) = 19^4 = 130,321;
+  census primes are >= 2,000,000 = 15.3x the threshold, so the
+  lemma APPLIES here and forbids any agent being claimed twice.
+
+  TEST A — collisions.  2563 primes, 49,121 agent incidences over a space of 3^16 = 43,046,721 candidate agents.
+    agents claimed by MORE THAN ONE prime: 0
+    if agents were assigned to primes independently, the expected number of
+    such collisions would be C(inc,2)/3^m = 28.03.
+    -> the test has REAL power, and the lemma HOLDS.
+
+  TEST B — exact factorisation of the norms of REAL agents (decisive).
+    For each agent d found above, factor |N(sigma_d)| completely and count
+    its prime factors exceeding the threshold S^4.  The lemma says <= 1.
+    200 agents factored; every claiming prime verified to divide its norm.
+    #prime factors above threshold, distribution: {1: 200}
+    maximum 1; violations 0  -> LEMMA HOLDS
+    (a count of 0 means the claiming prime is itself BELOW S^4 for that
+     agent, i.e. S is large enough that the threshold exceeds 2e6.)
+
+==============================================================================
+(4) THE CLOSURE DEFECT UNDER CONDITIONING
+==============================================================================
+  model: relations uniform ternary at density d ->
+    P[v + w ternary]        = (1 - d^2/2)^m
+    P[v + w AND v - w ternary] = (5/9)^m at d = 2/3, generally
+      per coordinate the admissible (v_i, w_i) are (0,0), (0,+-1), (+-1,0),
+      so 1 - d^2 ... measured against the same d below.
+
+  NOTE ON THE BRIEF: m = 20 and m = 24 are not available -- the framework
+  needs 2m a power of two (Phi_{2m} = x^m + 1, phi(2m) = m).  phi(40) = 16
+  and phi(48) = 16, not 20 and 24.  Substituted: three lambda regimes at
+  m = 16, which is what varies the density anyway.
+
+  m   lambda  primes   rels  meas d  P[v+w tern]     model   ratio   P[both]     model   ratio  xorbit P
+--------------------------------------------------------------------------------------------------------
+ 16    18.72      33   1280  0.6672      0.00957   0.01781    0.54   0.00000   0.00008    0.00   0.01875
+      pairs 30,080 (cross-orbit 10,240);  FULL PAIR CLOSURE: observed 0, model expects 2.43  -> P(observe 0 | model) = 0.0882
+      cross-orbit P[v+w ternary] / model = 1.053   (all-pairs ratio 0.538; the gap is the same-orbit pairs, whose supports are rotations of one another)
+ 16    38.08      58   3936  0.6519      0.01835   0.02187    0.84   0.00000   0.00014    0.00   0.02007
+      pairs 172,624 (cross-orbit 111,616);  FULL PAIR CLOSURE: observed 0, model expects 24.64  -> P(observe 0 | model) = 1.99e-11
+      cross-orbit P[v+w ternary] / model = 0.917   (all-pairs ratio 0.839; the gap is the same-orbit pairs, whose supports are rotations of one another)
+ 16     1.96       2     64  0.7188      0.00000   0.00839    0.00   0.00000   0.00001    0.00   0.00000
+      pairs 992 (cross-orbit 0);  FULL PAIR CLOSURE: observed 0, model expects 0.01  -> P(observe 0 | model) = 0.991
+      cross-orbit P[v+w ternary] / model = 0.000   (all-pairs ratio 0.000; the gap is the same-orbit pairs, whose supports are rotations of one another)
+
+  'xorbit P' is P[v + w ternary] over CROSS-ORBIT pairs only -- pairs inside
+  one 2m-orbit are not independent relations and should not be counted when
+  asking whether independent relations compose.
+
