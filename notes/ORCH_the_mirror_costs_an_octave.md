@@ -37,9 +37,14 @@ same group:
 | **fold** `x ↦ x^{n/u}` | the cyclic subgroup `μ_{n/u}` | `μ_u`, a group, `2`-power | rate, and the group structure |
 | **Chebyshev** `x ↦ x+x^{−1}` | the reflection `⟨R⟩` | `Y`, size `n/2+1`, **not a group** | rate only |
 
-`D_n` is the Coxeter group `I_2(n)`, and `y = x + x^{−1}` is its degree-`2` basic invariant (the
-second being of degree `n`, i.e. `x^n = 1` itself) — the Chebyshev polynomials are the `I_2(n)`
-invariants. **[scan]** So the reflection descent is the invariant-theoretic quotient, and it bottoms
+`D_n` is the Coxeter group `I_2(n)`. *(Scanner: the Wikipedia Coxeter page confirms the `I_2` dihedral
+series but contains **no invariant-theory content at all** — "invariant" occurs only in a bibliography
+title. So the degrees-`2`-and-`n` framing is **not sourced** and is dropped as a citation.)* The fact
+actually used needs no citation, being one line: `σ : x ↦ x^{−1}` acts on `𝔽[x,x^{−1}]`, and for any
+Laurent polynomial `F`, `F + σF` and `F·σF` are `σ`-invariant while `x` satisfies
+`x^2 − yx + 1 = 0` over `𝔽[y]`, `y := x+x^{−1}`. Hence **`𝔽[x,x^{−1}]^{⟨σ⟩} = 𝔽[y]`**, and
+`𝔽[x,x^{−1}]` is free of rank `2` over it. So the reflection descent is the invariant-theoretic
+quotient, and it bottoms
 out immediately: `Y` is not a group, so nothing folds again. **One step, and no tower.** That
 asymmetry between the two descents is the whole story of §3.
 
@@ -60,9 +65,26 @@ play on `μ_n`, and they are **not the same**:
 
 In the plane a point reflection *is* a rotation by `π`. So a configuration can be centrosymmetric
 without being mirror-symmetric, and — this is the point — **the coset construction is already
-centrosymmetric.** Its extremal subsets are `S = \{α_0\} ⊔ (\text{antipodal pairs})`, by Lam–Leung's
-description of vanishing sums of `2`-power roots of unity **[scan]**. **The existing construction
-exploits the half-turn; `R` is the *other* involution, and §3 shows it costs.**
+centrosymmetric.** Its extremal subsets are `S = \{α_0\} ⊔ (\text{antipodal pairs})`.
+
+*Citation, now verified and with a scoping caveat that matters.* The structural input is **Lam–Leung,
+Theorem 3.3(1), §3**: for `m = p^s`, `ℕG ∩ \ker φ = ℕ·σ(P_1)` — every vanishing **non-negative integer
+combination** of `m`-th roots of unity is a sum of full `p`-element coset sums. **[scan: confirmed
+verbatim; the §-number matches the correction already banked in
+`ORCH_the_fibre_structure.md`.]** Two things the scan adds:
+
+- **The theorem is about multisets, not subsets** (OEIS A103314's own comment flags this: Lam–Leung
+  "allows repetitions of the roots"). Our use is the `0/1` specialisation, which for `p = 2` is
+  immediate and worth writing out so §3 does not lean on a mis-scoped citation: a vanishing subset
+  has `Σ_j c_j(ζ^j + ζ^{j+m/2}) ` with all `c_j ∈ \{0,1\}`, so its support is a **disjoint** union of
+  antipodal pairs. That is exactly what §3 uses, and nothing more.
+- **The "`\gcd(p−1,m)=1`" result is not in the paper at all** — not §5.6, not anywhere. The corpus had
+  recorded that misattribution as "Thm 5.6 is the `\gcd(p−1,m)=1` case"; the scanner read all 18 pages
+  and reports Corollary 5.6 concerns even `m` and is unrelated. **The correction should be
+  strengthened: the `\gcd` statement has no home in Lam–Leung and its true source is unknown.**
+
+**The existing construction exploits the half-turn; `R` is the *other* involution, and §3 shows it
+costs.**
 
 ## 3. THE DIHEDRAL CONSTRUCTION, COUNTED EXACTLY
 
@@ -116,17 +138,55 @@ rotation family is available and wins. The prize sits at `u^* = 256` against `n 
 > maximal-stabiliser search overshoots (`ORCH_the_reflection.md` §0) and why the correct conjecture is
 > a maximum over the subgroup lattice rather than "the most symmetric word wins".
 
-## 5. Helicity, and why the `R`-fixed sector is the small one
+## 5. ROTATION-NUMBER REVERSAL, and why the `R`-fixed sector is the small one
 
 Under the fold, monomials `x^j` carry a rotation number `j` — the corpus's `AngularMomentum`
-grading — and `R` sends `j ↦ n+k−1−j`, **reversing it**. That is the parity behaviour of helicity:
-`R`-fixed list elements are the self-conjugate ones, the **zero-helicity** sector, and by §1 they are
-counted by the descended instance `RS[Y, ρ|Y|]` on half the domain. Everything else pairs into
-`R`-orbits of size `2` with opposite handedness. So the decomposition of `Λ` under the unitary action
-of `D_n` **[scan]** reads: `Λ(f) = Λ^{R\text{-fixed}}(f) + 2·\#\{\text{chiral pairs}\}`, with the first
-term governed by an instance of half the size at the same rate — hence, by `n`-independence, **the
-same value**. The mirror buys nothing precisely because the descended instance has the same answer as
-the original, while the fold's descent gains an octave each time.
+grading — and `R` sends `j ↦ n+k−1−j`, **reversing it**. Since `Λ` is `D_n`-invariant and every
+finite-group representation over `ℂ` is completely reducible **[scan: confirmed, unitary-representation
+page, "Complete reducibility"]**, `Λ` decomposes over the `R`-orbits as
+
+  `Λ(f) = Λ^{R\text{-fixed}}(f) + 2·\#\{\text{reversal-pairs}\}`,
+
+and by §1 the first term is counted by the descended instance `RS[Y, ρ|Y|]` on half the domain —
+hence, by `n`-independence, **the same value as the original**. **The mirror buys nothing precisely
+because its descent lands on an instance with the same answer, while the fold's descent gains an
+octave each time.** That is §3 seen representation-theoretically.
+
+*(I had called the `R`-fixed sector "zero helicity". **Withdrawn as a naming**: the scanner reports the
+helicity article contains the words "parity", "reflect" and "mirror" nowhere at all, so the analogy is
+mine and unsupported. The mathematics above — reversal of the rotation-number grading — stands on its
+own and needs no physics.)*
+
+## 5a. THE OEIS QUESTION, ANSWERED — and a closed form worth banking
+
+**`A118031` is not a counting sequence.** Its name is verbatim *"Decimal expansion of the sum of the
+reciprocals of the palindromic numbers A002113"* — a real constant `≈ 3.3702832…`. **It does not index
+our object, and no reading of it will.** The Wikipedia palindromic-number page likewise gives no
+general base-`b` counting formula, only worked decimal examples. Recorded so the thread is not
+reopened.
+
+**The right OEIS objects exist and the scanner found them:** `A103314` (zero-sum subsets of the `n`-th
+roots of unity) and `A103306` (the same, as a triangle by subset size `k`). That is exactly the family
+§3 counts. And for our case the answer is a closed form, from the antipodal-pair structure alone:
+
+> **The number of zero-sum `k`-subsets of `μ_{2^s}` is `C(2^{\,s−1},\ k/2)` for `k` even, and `0` for
+> `k` odd.** *(A vanishing subset is a disjoint union of antipodal pairs; there are `2^{s−1}` pairs.)*
+
+Checked at `s = 3`, `k = 6`: `C(4,3) = 4`, and the four `6`-subsets of `μ_8` summing to zero are
+exactly the four choices of `3` antipodal pairs ✓. **[verify]** This is a **checkable prediction
+against `A103306`**: its rows at `n = 2^s` should be `C(2^{s−1}, k/2)` on even `k` and `0` on odd `k`.
+*(Note the count in §3 is **not** this quantity averaged — `c` is not uniform over `μ_u`. `C(u/2−1,u/4)`
+is the correct per-`c` count and the direct derivation stands; I checked the two against each other at
+`u = 8` and they agree only when the non-uniformity is respected.)*
+
+**No sequence for the dihedral count.** Twelve OEIS query variants found nothing counting `S = −S`
+subsets of `ℤ/n` by size, with or without a sum condition. So `Λ^{\mathrm{dih}}_u = 2C(u/4−1,u/8)` is,
+as far as the search goes, **unindexed** — consistent with the effectivity-bar experience that this
+program's objects are usually not in the tables.
+
+**Point reflection [scan]:** centrosymmetry, the eleven centrosymmetric point groups of thirty-two,
+and the piezoelectric consequence are all confirmed on the page. **"Structure factors are real" is
+not on the page** — I will not claim it, though the §2 statement needs only the group theory.
 
 ## 6. Standing
 
