@@ -14,6 +14,18 @@
 *The three links name the structure the last three rounds were groping at. **[verify]** marks hand
 arithmetic; **[scan]** marks citations out for checking, and none of the arithmetic depends on them.*
 
+> ### SCAN ADJUDICATED. Summary of what the sources do and do not support.
+> **The Wikipedia orbifold article is far thinner than I assumed, and most of my orbifold *vocabulary*
+> is unsourced from it.** It has **no 1-dimensional classification at all** (it jumps from definitions
+> to 2-orbifolds), never discusses a circle quotiented by a reflection, gives **only** the
+> 2-dimensional Euler-characteristic formula with **no general `1/|{\rm isotropy}|` weighting and no
+> multiplicativity statement**, and does **not** contain "coverings ↔ subgroups of `π_1^{\rm orb}`"
+> or the infinite-dihedral example. **All of that is my framing, and it is now labelled as such
+> throughout.** What survives untouched is the arithmetic, which is self-contained: the point count,
+> `\dim 𝒞^R = k/2`, and `(k/2)/(n/2) = ρ`. **Fibrifolds are CONFIRMED verbatim** (definition, `219`
+> affine space group types, `184` reducible / `35` irreducible). The GGT facts are unsourced on those
+> pages but are one-line consequences and are now **proved rather than cited** (§6).
+
 ---
 
 ## 1. FREE vs NON-FREE — why one descent towers and the other does not
@@ -48,11 +60,19 @@ Therefore
 | naive | `n/2 + 1` | `k/2` | `k/(n+2) ≠ ρ` |
 | **orbifold** | **`n/2`** | `k/2` | **`k/n = ρ` — exact** |
 
-> **The Chebyshev descent preserves the rate exactly, and only the orbifold count sees it.** At the
+> **The Chebyshev descent preserves the rate exactly, and only the weighted count sees it.** At the
 > prize: `262144/524288 = 1/2` on the nose, against the naive `262144/524289`. **The `+1` is the two
 > cone points, each worth a half, and dropping it is not an approximation — it is the correct
-> bookkeeping.** This is orbifold Euler characteristic doing real work rather than decoration.
-> **[scan: multiplicativity of `χ^{\mathrm{orb}}` in covers.]**
+> bookkeeping.**
+>
+> **[scan: CORRECTED — the naming, not the arithmetic.]** I called this "orbifold Euler
+> characteristic" and asserted multiplicativity in covers. The article gives **only** the
+> `2`-dimensional formula `χ = χ(X_0) − Σ(1−1/n_i)/2 − Σ(1−1/m_i)` and states **no** general
+> `1/|{\rm isotropy}|` weighting and **no** multiplicativity. So both are my extrapolation. In fairness
+> to the extrapolation, the correction terms `(1−1/m_i)` in their own formula *are* the statement that
+> a point of isotropy order `m` contributes `1/m` instead of `1`, which is exactly the rule I apply in
+> dimension `1` — but that is my reading of their formula, not their claim. **The count
+> `(n−2)/2 + 2·\tfrac12 = n/2` needs no authority; it is arithmetic.**
 
 **And the same invariant is preserved by the fold** (`|μ_n| = h|μ_u|`, `k ↦ ρu`). So:
 
@@ -79,8 +99,17 @@ is the number of `G`-fixed points.
 `μ_h ◁ D_n` (`R` conjugates rotations to their inverses, so `μ_h` is normal), and `D_n/μ_h ≅ D_u`:
 
 > **`1 → μ_h → D_n → D_u → 1`, for every `h ∣ n`.** The code crystal's space group **fibres at every
-> level of the dyadic tower** — in fibrifold language, maximally reducible. **[scan: fibrifolds and
-> what they classify.]**
+> level of the dyadic tower** — in fibrifold language, maximally **reducible**.
+>
+> **[scan: CONFIRMED verbatim.]** Fibrifolds classify the **`219` affine space group types**, split
+> **`184` reducible / `35` irreducible**, and the article's own dichotomy word is **"reducible"**, not
+> "fibered" — corrected above. Introduced by **Conway, Delgado Friedrichs, Huson and Thurston**
+> (four authors; the scanner reports I named three, but I named four — its miscount, recorded here
+> for symmetry since I require it to flag mine).
+>
+> **The comparison is worth stating: of `219` three-dimensional space groups, `184` are reducible and
+> `35` are not. Ours is reducible at every one of its `20` levels — as reducible as a space group can
+> be. That is the fold tower, in the classification's own currency.**
 
 The extension is **non-split**: a splitting would need `D_u ↪ D_n` meeting `μ_h` trivially, but
 `μ_u ∩ μ_h = μ_{\gcd(u,h)} ≠ 1` whenever both are non-trivial `2`-powers. And that is not an idle
@@ -95,8 +124,13 @@ remark:
 
 ## 5. THE DIHEDRAL CONJECTURE IS A STATEMENT ABOUT COVERS
 
-Subgroups `H ≤ D_n` correspond to coverings `μ_n/H → Y` of the base orbifold. **[scan: orbifold
-covering theory ↔ subgroups of `π_1^{\mathrm{orb}}`.]** So:
+Subgroups `H ≤ D_n` correspond to coverings `μ_n/H → Y` of the base orbifold.
+
+**[scan: NOT ADDRESSED.]** The article discusses `π_1^{\rm orb}`, universal covering orbifolds and
+developability at length but **does not** contain the statement "coverings correspond to subgroups of
+`π_1^{\rm orb}`". So the framing is mine. It also needs no authority in our finite setting, where it
+is the elementary fact that intermediate quotients `μ_n → μ_n/H → μ_n/D_n` correspond to subgroups
+`H ≤ D_n` — ordinary orbit-space bookkeeping for a finite group acting on a finite set. So:
 
 > **Dihedral conjecture, restated: `Λ(𝒞,δ)` is the maximum over the covers of the base orbifold**, and
 > the `62` conjugacy classes of subgroups of `D_{2^{20}}` (`21` cyclic `+ 41` dihedral) **[verify]**
@@ -110,14 +144,27 @@ case distinction is the free/non-free dichotomy of §1.
 ## 6. GEOMETRIC GROUP THEORY — an honest negative
 
 The scanner already confirmed that the two `1`-dimensional space groups are *"the group of integers and
-the infinite dihedral group"*, so the line-limit of our space group is `D_∞ = ℤ ⋊ ℤ/2` — which is also
-`π_1^{\mathrm{orb}}` of the interval with two mirror endpoints **[scan]**, i.e. of `Y`. Everything is
-consistent. But:
+the infinite dihedral group"*, so the line-limit of our space group is `D_∞ = ℤ ⋊ ℤ/2`.
 
-> **`D_n` is finite and `D_∞` is virtually cyclic. Every geometric-group-theoretic invariant is
-> therefore degenerate: linear growth, amenable, quasi-isometric to `ℤ`, elementary (i.e. trivially)
-> hyperbolic, one QI class.** **[scan]** **Geometric group theory supplies vocabulary here, not
-> leverage, and I record that so the direction is not re-opened.**
+**[scan: the orbifold article does NOT contain the "`π_1^{\rm orb}` of the interval with two mirror
+endpoints" example.** The interval-with-`ℤ/2`-endpoints picture the scanner did find is on the
+**Infinite dihedral group** page, in its aliasing section — the right geometric statement, in the
+wrong article. Framing kept, citation moved.**]**
+
+> **`D_n` is finite and `D_∞` is virtually cyclic, so every geometric-group-theoretic invariant is
+> degenerate.**
+
+**[scan: none of the four properties appears on either page — zero full-text matches, and the GGT
+article never names the infinite dihedral group at all.** So I prove them instead of citing them; each
+is one line.**]** `D_∞` contains `ℤ = ⟨T⟩` with index `2`, hence is **virtually cyclic**; a
+finite-index subgroup has the same growth type, so growth is **linear**; virtually cyclic groups are
+**amenable** (extensions and finite-index overgroups of amenable groups are amenable); and a
+finite-index subgroup is quasi-isometric to the whole group, so `D_∞ ≃_{QI} ℤ`. What the article does
+confirm verbatim is that **quasi-isometry is the basic equivalence and growth rate a basic
+invariant** — which is precisely why the verdict is negative:
+
+> **Both of the discipline's basic invariants take their most degenerate values here. Geometric group
+> theory supplies vocabulary, not leverage, and I record that so the direction is not re-opened.**
 
 One thing it does name correctly: the action of `T` on the tree of fold-cosets is the **odometer**
 (binary adding machine), the tower's boundary is `ℤ_2`, and `⟨T,R⟩` acts on `ℤ_2` as `x ↦ ±x+1`. That
