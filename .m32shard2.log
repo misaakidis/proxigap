@@ -20,3 +20,11 @@ census: 23 done, target 1000, 326 to go
   [  176] p=28953441015809 X=128 2m|X=True 20.0s  elapsed 49.0m  eta 42m
   [  185] p=28953441043841 X=192 2m|X=True 14.8s  elapsed 51.6m  eta 39m
   [  201] p=28953441090113 X=128 2m|X=True 13.4s  elapsed 55.2m  eta 34m
+  [  223] p=28953441154369 X=384 2m|X=True 13.4s  elapsed 60.4m  eta 28m
+  [  226] p=28953441161473 X=64 2m|X=True 13.0s  elapsed 61.0m  eta 27m
+  [  236] p=28953441184961 X=192 2m|X=True 16.0s  elapsed 63.7m  eta 24m
+  [  241] p=28953441194497 X=192 2m|X=True 13.3s  elapsed 64.9m  eta 23m
+  [  246] p=28953441210817 X=192 2m|X=True 14.4s  elapsed 66.1m  eta 22m
+  [  251] p=28953441227521 X=64 2m|X=True 16.0s  elapsed 67.4m  eta 20m
+  [  254] p=28953441238081 X=192 2m|X=True 17.1s  elapsed 68.3m  eta 19m
+  [  257] p=28953441246337 X=192 2m|X=True 13.9s  elapsed 69.1m  eta 19m
