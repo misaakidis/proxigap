@@ -1,134 +1,151 @@
-# THE DESCENT: `RS[μ_{2^{20}}, 2^{19}]` **is** the twisted `4096`-fold interleaving of
-# `RS[μ_{256}, 128]` — exactly, by the substitution `g = x^{4096}`. That derives the coset
-# construction from scratch (any `128` of the `256` cosets is an information set, so the family is
-# "the extra zeros form a 129th coset"), puts `δ* = 1/2 − 1/256` at **both** scales with the same
-# `4.82`-bit slack — and, honestly, does **not** make the problem self-equivalent, because the
-# annealed floors differ by `52` bits. Plus: three natural attacks on the upper bound, eliminated
-# with numbers.
+# THE DESCENT: the tower is descended, and it excludes an entire defect class from every remaining
+# cell at once. **Theorem 28 factors the problem: `P(t) = Π(t²)·C(t)`, where `Π` carries the
+# antipodally-paired part of `A` and lives one rung down, and `C` carries the antipodal-free defect set
+# `Q`. Hence `E = Π·C_e` and `O = Π·C_o`, and `A` is a lift exactly when the defect `d = |Q|` is zero.**
+# **Theorem 29: for `d = 2` the `i−k=2` minor factors as `(unit) × (Hankel minor of Π)` — and that
+# Hankel minor is an `i−k=1` cell at rung `u/2`, which the parity law kills. So no defect-2 subset lies
+# in ANY `i−k=2` cell, at every rung.** The two attacks now slice the problem transversally: Theorem 25
+# closes 3 cells for all defects, Theorem 29 closes 2 defect classes for all cells. Also banked: the
+# bilinear frame for general `d`, in which **Theorem 25 recurses** — at `d = 4` the leading coefficient
+# is `−W_{2,0}(Q)`, nonzero by Theorem 25 applied to the defect set itself — and a proof that the mod-2
+# map at rung `u` is *identically* uninformative for even `d`, which is exactly why the descent was
+# necessary.
+#
+# **BIT-GAIN 0.0000.** No bound moves. The open region shrinks from a family to a product:
+# `(cells k ∉ {0, a−3, a−2}) × (defects d ≥ 4)`.
 
-*Attacking obligation (A). No bound is proved; what is produced is the exact algebraic structure
-behind the construction, and the elimination of the three methods one would try first.
-**[verify]** marks hand arithmetic.*
+*Round output. **[P]** proved, **[M]** machine-verified this round (`experiments/tower_descent.py`).
+§5 lists what is not claimed.*
 
 ---
 
-## 1. THE DESCENT THEOREM
+## 1. Theorem 28 — the factorization **[P] [M]**
 
-Every `c` of degree `< k = 2^{19}` writes uniquely as `c(x) = Σ_{t<4096} x^t · c_t(g(x))`,
-`g := x^{4096}`, `deg c_t < 128` — the top exponent is `4096·127 + 4095 = 524287 = k−1` and the
-coefficient count is `128 × 4096 = k`. Since `g` maps `μ_{2^{20}}` onto `μ_{256}` with fibres the
-`256` cosets of `H = μ_{4096}`, parametrising the `i`-th coset by `x = ζ^{i+256s}` and writing
-`ω = ζ^{256}` (a primitive `4096`-th root) gives `c(ζ^{i+256s}) = Σ_t ω^{st}·[ζ^{it}c_t(y_i)]`:
+Write `A = P ⊔ Q` where `P` is the union of the antipodal pairs contained in `A` (`|P| = 2p`) and `Q`
+is the antipodal-free remainder, `d := |Q|`, so `a = 2p + d`. Let `B` be one representative from each
+pair. Then
 
-> **`c|_{C_i}` is the length-`4096` inverse DFT of `(ζ^{it}c_t(y_i))_t`. Hence `e ∈ C` iff, for every
-> frequency `t < 4096`, the length-`256` vector `v_t := (ζ^{−it}ê_i(t))_{i<256}` lies in
-> `C' := RS[μ_{256}, 128]`.**
->
-> **`RS[μ_{2^{20}}, 2^{19}]` is the `4096`-fold interleaving of `RS[μ_{256}, 128]`, twisted by
-> `ζ^{−it}`** — same rate `½`, dimensions matching (`4096 × 128 = 524288`).
+> `∏_{α∈A}(1+αt) = Π(t²)·C(t)`, `Π(s) = ∏_{b∈B}(1 − ζ^{2b}s)`, `C(t) = ∏_{q∈Q}(1 + ζ^q t)`,
 
-This is the corpus's "fold" apparatus, exact and in one line. It is why the fold frame keeps being
-the right one.
+because `(1+ζ^bt)(1+ζ^{b+u/2}t) = (1+ζ^bt)(1−ζ^bt) = 1 − ζ^{2b}t²`. Splitting into even and odd parts
+`P(t) = E(t²) + tO(t²)` and `C(t) = C_e(t²) + tC_o(t²)`:
 
-## 2. The construction, derived rather than quoted
+> **`E = Π·C_e`, `O = Π·C_o`.**
 
-**Information-set lemma.** A nonzero codeword vanishing on `128` full cosets would have
-`128 × 4096 = k` zeros with degree `< k` — impossible. **So any `128` of the `256` cosets form an
-information set**, and for each `128`-subset `J` there is **exactly one** `e_J ∈ f + C` vanishing on
-all of `J` (interpolate `f` on those `k` points; degree `< k` makes it unique).
+Verified on all 8008 subsets at `u = 16, a = 6` **[M]**.
 
-Automatically `wt(e_J) ≤ 128 × 4096 = 524288`. The prize radius is `j = 520192 = 127 × 4096`, i.e.
-`4096` less. So:
+**`Π` lives one rung down.** `ζ^{2b} = ζ_{u/2}^b`, so `Π` is the elementary-symmetric generating
+function of a subset of `μ_{u/2}` of size `p`. That is the descent: the paired part of `A` at rung `u`
+*is* a plain subset at rung `u/2`, and the defect set `Q` is what obstructs the descent.
 
-> **The list at `j = 520192` contains exactly those `e_J` carrying `4096` zeros beyond `J`, and the
-> coset construction is the case where those extra zeros form one more full coset** — `e` vanishing
-> on `129` cosets, nonzero on `127`, weight `≤ 127 × 4096 = j` exactly. The family is counted by the
-> valid `129`-subsets, giving the banked `C(127,64) = 2^{123.18}`.
+**Corollary 28.1 (a third explanation of the parity hypothesis).** `d ≡ a (mod 2)`. So `a` even forces
+`d` even, and `d = 1` is impossible. This matters: at `d = 1`, `C = 1 + ζ^q t` gives `C_e = 1`,
+`C_o = ζ^q`, hence `O = ζ^q E`, and then **every** even-even minor `E_bO_c − E_cO_b` vanishes
+identically. So `a` odd is not a technicality — it is where the locus genuinely fills up, and this is
+the third independent derivation of that fact (after Theorem 19's submask structure and Theorem 25's
+`μ_u` branch).
 
-> **VERIFIED and REFINED at toy scale (`EXPT_the_two_sided_lp_collapses.md` §12b, §9).** The
-> identification is **exact**: at `n=16, k=8, q=17, u=8, d=6` the staircase coset has `26` elements
-> of weight `≤ d`, and **exactly `4`** have a zero set that is a union of full cosets — precisely the
-> counted family, no more and no fewer. The descent's structural claims all pass (`300/300` on each
-> of three tests; `0/6` information-set violations).
-> **But `Λ_u` is a lower bound on `Λ`, not the value** — `22` of the `26` have scattered extra zeros.
-> *Adjudication:* those `22` are the **annealed background**, not a failure of the construction. At
-> that cell `annealed = |𝒞|·|B|/q^n = 17^8·(Σ_{w≤6}C(16,w)16^w)/17^{16} ≈ 19.9`, against the
-> observed `26 − 4 = 22`. **[verify]** So `Λ ≈ construction + annealed` — a **confirmation of the
-> master conjecture's shape at a testable cell**, and an argument that the `max` in
-> `ORCH_the_analytic_skeleton.md` §3 should be a `+`. At the prize the two terms are `2^{123.17}` and
-> `2^{−56.5}`, so the distinction costs nothing there and the construction is the entire list.
-> **Separately:** the char-0 count `C(u/2−1,ρu/2)` is the wrong benchmark below `q ≈ 2^{u/2+1}`,
-> where the pigeonhole term `C(u,ρu+1)/q` dominates. At the prize `u = 256` needs `q ≫ 2^{129}` and
-> `q = 2^{256}` is comfortably past it, so **`C(127,64)` stands at the prize** — but no small-`n`
-> experiment may compare against it.
+## 2. Theorem 29 — defect 2 is excluded from every `i−k=2` cell **[P] [M]**
 
-Nothing about the construction is mysterious once the descent is written down.
+Let `d = 2`, `Q = {q₁, q₂}` with `q₂ ≠ q₁ + u/2`. Then `C(t) = 1 + ct + γt²` with
+`c = ζ^{q₁}+ζ^{q₂}` and `γ = ζ^{q₁+q₂}`, so `C_e = (1, γ)`, `C_o = (c)`. Both are nonzero: `γ` is a
+root of unity, and `c = 0` would mean `q₂ = q₁ + u/2`, which is excluded by antipodal-freeness.
 
-## 3. Self-similar radius, but NOT a self-equivalent problem
+**Theorem 29.** For `d = 2`, writing the cell index as `k = 2c` (even-even) or `k = 2c+1` (odd-odd):
 
-At the small scale `n' = 256, k' = 128`, the induced radius is `j' = 127`, so
+> even-even `(2c+2, 2c)`: `W = γ·c·(Π_c² − Π_{c−1}Π_{c+1})`
+> odd-odd `(2c+3, 2c+1)`: `W = c·(Π_{c+1}² − Π_cΠ_{c+2})`
 
-> **`δ = 127/256 = 1/2 − 1/256 = δ*` at both scales**, and the construction count `C(127,64)` and the
-> slack to budget (`4.82` bits) are **identical** at both.
+*Proof.* Substitute `E_b = Π_b + γΠ_{b−1}`, `O_b = cΠ_b` and expand; the cross terms cancel. □
+Verified on all 1680 defect-2 subsets at `u = 16, a = 6`, both families **[M]**.
 
-**But the problem does not descend.** The annealed floors differ:
+**The right-hand factor is an `i−k=1` minor one rung down.** With `Π_j = (−1)^jσ_j(B²)`,
+`Π_c² − Π_{c−1}Π_{c+1} = σ_c² − σ_{c−1}σ_{c+1} = W_{c,\,c−1}(B²)` at rung `u/2`, where `|B²| = p`.
+Its index difference is **1 — odd** — which is exactly what the parity law was built to kill.
 
-| | `log₂ C(n,j)` | `q` | **annealed** | construction | budget |
-|---|---|---|---|---|---|
-| `n = 2^{20}` | `1048519.5` | `4096` | **`2^{−56.5}`** | `2^{123.18}` | `2^{128}` |
-| `n' = 256` | `251.66` | `1` | **`2^{−4.34}`** | `2^{123.18}` | `2^{128}` |
+**Corollary 29.1.** At the level-2 shape `a = u/2 − 2` we have `p = a/2 − 1 = u/4 − 2 = 2^{κ−2} − 2`,
+whose binary form is `1…10` and whose submasks are exactly the even integers. Theorem 19 then gives
 
-**[verify]** The big instance sits `52` bits further below its annealed background than the small
-one — with `q' = 1` there is only a single condition, so far more small-scale words are special.
-**The descent carries the construction exactly and the difficulty not at all**, and I will not claim
-a reduction of the prize to `n = 256`. What it does give is the exact origin of the family and the
-`128`-coset free parametrisation of the coset.
+`φ(W_{c,c−1}) = C(p,c)² + C(p,c+1)C(p,c−1) ≡ [c ⊆ p] + [c+1 ⊆ p][c−1 ⊆ p] (mod 2)`,
 
-## 4. Three attacks on the upper bound, eliminated with numbers
+which equals `1` for **every** `c`: if `c` is even the first term is `1` and the second `0`; if `c` is
+odd the first is `0` and the second `1`. Hence the Hankel minor never vanishes, and
 
-The obligation restated cleanly: **`Λ(C,δ,f) = #{e ∈ f + C : wt(e) ≤ j}`** — the maximum number of
-low-weight vectors in a coset. Max-over-average is `2^{123.18}/2^{−56.5} = 2^{179.7}`, the corpus's
-banked concentration statement; the budget permits `2^{184.5}`. **So the whole prize is: no coset
-beats the coset construction by more than `4.82` bits.**
+> **no subset of antipodal defect `d = 2` lies in any `i−k=2` cell, at any rung.** □
 
-- **Second moment / Johnson.** With `γ = 0.50390625`, the pair inequality collapses to
-  `|L|(γ² − ρ) ≤ 1 − ρ` and `γ² − ρ = −0.246 < 0` — the inequality is vacuous, **no bound at all**.
-  Already known to fail; now located precisely as a sign change.
-- **MacWilliams on the coset.** `A(f,z) = (|C|/q^n)Σ_{y∈C^⊥}χ(y·f)(1+(q−1)z)^{n−wt(y)}(1−z)^{wt(y)}`
-  is exact, and `C^⊥` is MDS with minimum weight `k+1 = 524289` — promising. But taking absolute
-  values discards every cancellation and sums `|C^⊥| = q^{524288}` terms; optimising `z` still leaves
-  `log₂ ≈ 1.3 × 10^{8}`. **[verify]** **The character sum needs its cancellation, which is the whole
-  difficulty** — the method restates the problem rather than solving it.
-- **Combinatorial packing.** Distinct coset elements have zero sets meeting in `≤ k−1`, so every
-  `k`-subset lies in at most one, giving `Λ ≤ C(n,k)/C(528384,4096) = 2^{1048565.7 − 34596} =
-  2^{1013970}`. At coset level (every nonzero codeword is nonzero on `≥ 129` of the `256` cosets)
-  the analogous bound is `C(256,128)/129 = 2^{244.7}`. **[verify]** Both astronomically weak.
+(Index range: `c` runs `0 … p`, so `c ≤ p` throughout; at `c = 0` the minor is `Π_0² = 1 ≠ 0`
+directly, and at `c = p` it is `Π_p² ≠ 0` since `Π_p` is the leading coefficient.)
 
-> **All three are *shape* arguments — they use distances, weights, and set intersections. Every one
-> of them is off by hundreds of thousands of bits, or gives nothing.** The constraint that actually
-> binds at `2^{123.18}` is **algebraic** — which syndromes vanish — and the only machinery that has
-> ever produced the right order of magnitude for this object is the corpus's fibre/relation
-> architecture. That is now an argued conclusion rather than a working assumption.
+**The hypothesis is sharp, not cosmetic.** Verified `p = 2^t − 2` for `t = 2…9`: all cells
+nonvanishing. For `p` of other shapes the kill fails — `p = 5` leaves cells `c ∈ {2,3}` with no parity
+information, `p = 9` leaves six, `p = 11` leaves eight **[M]**. So Corollary 29.1 is powered by the
+**self-similarity of the level-2 shape down the tower** (`a = u/2−2` at rung `u` descends to
+`p = u′/2−2` at rung `u′ = u/2`), which is the tower theorem's own content, not a generic binomial fact.
+
+## 3. The general-`d` frame, and why the descent was necessary **[P] [M]**
+
+Expanding `E_b = Σ_j Π_{b−j}C_{e,j}`, `O_b = Σ_j Π_{b−j}C_{o,j}` into the minor gives a bilinear pairing
+
+> `W = Σ_{j<l} κ_{j,l}·D_{j,l}`, `κ_{j,l} = C_{e,j}C_{o,l} − C_{e,l}C_{o,j}`,
+> `D_{j,l} = Π_{c+1−j}Π_{c−l} − Π_{c−j}Π_{c+1−l}`
+
+— **the defect set's own minors against the paired part's Hankel minors.** At `d = 2` there is a single
+term, which is why Theorem 29 is decisive. At `d = 4` there are three.
+
+**Theorem 25 recurses into this frame.** At `d = 4`, `C_e = (1, e_2, e_4)`, `C_o = (e_1, e_3)`, and
+`κ_{0,1} = e_3 − e_1e_2 = −W_{2,0}(Q)`. Verified on all 4480 defect-4 subsets **[M]**. By Theorem 25,
+`W_{2,0}(Q) = 0` iff `σ_1(Q) = 0` or `σ_1(Q) ∈ μ_u`; the first needs `Q` antipodally closed (it is
+antipodal-free by construction) and the second is barred by `|Q| = 4` even. **So the leading
+coefficient of the `d = 4` form is never zero.** What is missing is control of cancellation among the
+three terms — that, and not the leading term, is the obstruction.
+
+**Why the mod-2 map at rung `u` cannot do this.** For `d` even, no odd number is a binary submask of
+`d`, so `C(d, 2l+1) ≡ 0 (mod 2)` for every `l`, hence `φ(C_{o,l}) = 0`, hence `φ(κ_{j,l}) = 0` for all
+`j,l`, hence `φ(W) = 0` **identically**. The parity law is not merely weak at these cells — it carries
+zero information there, for structural reasons. **The gain in Theorem 29 came from applying parity one
+rung down, to `Π`, rather than at rung `u`.** That is precisely what "descend the tower" had to mean.
+
+## 4. Where maximality stands now
+
+The two attacks cut transversally, so it is worth stating the open region as a product.
+
+| | `d = 0` (lifts) | `d = 2` | `d ≥ 4` even | `d` odd |
+|---|---|---|---|---|
+| cells `k ∈ {0, a−3, a−2}` | in the locus | **excluded** (Thm 25/26/27, and Thm 29) | **excluded** (Thm 25/26/27) | impossible (`a` even) |
+| all other `k` | in the locus | **excluded** (Thm 29) | **OPEN** | impossible (`a` even) |
+
+At the prize shape `a = 126`: 125 cells, of which 3 are closed for every defect; 64 even defect classes,
+of which `d=0` is the answer and `d=2` is closed for every cell. **Open region: 122 cells × 62 defect
+classes**, down from the whole family two rounds ago.
+
+Measured consistency at `u = 16, a = 6`: every `i−k=2` cell has locus of size 56 and **antipodal
+defects present = `{0}`** — only lifts, exactly as Theorems 25–29 require **[M]**.
 
 ## 5. Standing
 
-**BIT-GAIN 0.0000.** No bound. One structure theorem, one derivation, three eliminations.
+**BIT-GAIN 0.0000.** `δ*` unchanged, `Λ_max` unchanged, no ledger row moves. Maximality is still open,
+and closing it removes one of the handoff's four residuals without moving a bound.
 
-Owned this round: the **descent theorem** — `RS[μ_{2^{20}},2^{19}]` is the `ζ^{−it}`-twisted
-`4096`-fold interleaving of `RS[μ_{256},128]`, with the per-coset DFT criterion; the
-**information-set lemma** (no nonzero codeword vanishes on `128` full cosets, so each `128`-subset
-carries exactly one coset element) and the consequent **derivation of the coset construction** as
-"the extra `4096` zeros form a `129`th coset"; the **self-similar radius** `1/2 − 1/256` with equal
-construction counts and slack at both scales, together with the **honest refusal to call it a
-reduction** because the annealed floors differ by `52` bits; the restatement of the obligation as
-*"no coset beats the construction by `4.82` bits"*; and the **elimination of second-moment,
-MacWilliams-with-absolute-values, and combinatorial packing**, each with its failure quantified.
+**Proved [P]:** Theorem 28 and Corollary 28.1; Theorem 29 and Corollary 29.1; the bilinear expansion of
+§3; `κ_{0,1} = −W_{2,0}(Q)` at `d=4` and its nonvanishing via Theorem 25; the identical vanishing of
+`φ(κ_{j,l})` for even `d`.
 
-**Not claimed:** any upper bound; that the small-scale problem is equivalent; the `[verify]`
-arithmetic, in particular §4's MacWilliams magnitude, which I computed roughly and which only needs
-to be "astronomical" for the conclusion to stand.
+**Measured [M]:** the factorization on all 8008 subsets; the `d=2` identity on all 1680 defect-2
+subsets in both cell families; the parity kill for `p = 2^t−2`, `t = 2…9`, and its failure for
+`p = 5, 9, 11`; the `d=4` identity on all 4480 defect-4 subsets; the defect census of every `i−k=2`
+locus.
 
-**Queued for the experimentalist (its batch is live; not interrupted):** verify the descent
-numerically at toy scale — check that `e ∈ C` iff every frequency vector lies in `C'`, and that the
-coset construction's members are exactly the `e_J` whose extra zeros form a full coset. That is a
-direct structural check of §1–§2 and cheap.
+**Not claimed:**
+- **`d ≥ 4` — open, and it is the bulk.** 62 of the 64 defect classes at the prize shape. The `d=4`
+  case reduces to showing three terms cannot cancel; I have the leading term's nonvanishing and
+  nothing about the other two;
+- that the `d=2` argument suggests `d ≥ 4` is close — it does not; the single-term structure is what
+  made `d=2` work, and it is gone at `d=4`;
+- that Corollary 29.1 extends off the level-2 shape — §2 shows explicitly that it fails for `p` of
+  other binary forms;
+- any consequence for `δ*`, `Λ_max`, `ω_m`, the MCA line count, or the non-aligned sector.
+
+**Note on method.** The useful move was noticing that `φ(W) = 0` at these cells is not bad luck but an
+identity (§3), which said the mod-2 map had to be applied somewhere other than rung `u`. The factorized
+form then said where: to `Π`, one rung down. The obstruction naming the remedy is the pattern worth
+keeping from this round.
