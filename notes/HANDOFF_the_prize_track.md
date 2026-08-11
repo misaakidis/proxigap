@@ -82,19 +82,26 @@ This theorem **refuted the program's own previously banked `δ* = 0.49609375`** 
 | accidents, class count | heuristic `2^{93.80}` | **OPEN** |
 | non-aligned sector, top scale | annealed `2^{−371}` | **OPEN** |
 
-## 3. WHAT REMAINS OPEN — four items, stated precisely
+## 3. WHAT REMAINS OPEN — updated (see §3′ for the arc that moved items 1 and 2)
 
 1. **`ω_m`, the accident orbit count.** Bound `#{v ∈ {0,±1}^{u/2} : ‖v‖₀ = m ≥ p^{4/u}, 𝔭 ∣ V_v(ζ)}`
-   up to `μ_u`-orbits — equivalently the `{0,±1}`-point count of the index-`p` sublattice
-   `L_p = {v : Σv_jω^j ≡ 0}`. Everything else in the accident count is proved combinatorics.
-   **Height/valuation methods provably cannot reach it:** they need `(u/4)·log₂m < log₂p`, i.e.
-   `446.5 < log₂|𝔽|`, against `|𝔽| < 2^{256}` — **short by 190.5 bits.** Do not re-attempt the norm
-   ledger here.
-2. **Maximality over all syndromes.** Measured exhaustively at `u=16` (two fields) and over
-   structured families at `u=32`; proved at neither. The gap is localized to **one quadratic**: the
-   interior minor `σ_iσ_{k+1} = σ_{i+1}σ_k`, whose persistence is rigidity on differences of
-   `j`-fold **product multisets** rather than indicator vectors — which is exactly why the `j=1`
-   antipodal argument does not transfer.
+   up to `μ_u`-orbits. **Still open — now triangulated as the genuine crux.** Confined to a proved
+   weight window `[p^{4/u}, a] = [16, 126]` at the prize (`ORCH_the_count_window.md`, Thm 40). Reached
+   from three independent frames, all landing on **thin-subgroup equidistribution**: the accident-norm
+   character sum (Katz Mellin), the Johnson/second-moment route, and horocycle-flow equidistribution
+   on the Bruhat–Tits tree (`ORCH_the_bochner_overdispersion.md`). Geometric tools (RIP/JL/coherence/
+   Nyquist) proved off-axis — perfect over ℂ (`μ = 0` exactly), blind to the mod-`p` reduction where
+   accidents live (`ORCH_the_sampling_reading.md`). The count is overdispersed (`Var/mean ≈ 50`), so
+   the large sieve is blunted; the sharpest control is the deterministic window. **Height/valuation
+   still short by ~110 bits even with the sharp norm** (`ORCH_the_sparse_recovery_axis.md`).
+2. **Maximality — CLOSED at `a = 6` (all rungs), proved at the prize shape for 5 of 125 cells.** The
+   `i−k=2` family at `a=6` is fully closed at every rung: cell `(2,0)` by the Galois theorem
+   (Thm 25), `(3,1)` by the separation theorem (Thm 36, `a ≡ 6 mod 8` — the prize `a=126` qualifies),
+   `(4,2)`/`(5,3)` by duality, `(6,4)` by `W = σ_aσ_{a−1}` (Thm 26). Odd index-difference cells are
+   empty by the parity law (Thm 19). At `u=16` every defect class is accounted for (Thms 28–29,
+   submask inversion Thm 34). **Remaining:** the interior `i−k=2` cells `2 ≤ k ≤ a−5` at general `a`
+   (120 of 125 at the prize) — not the ends, the bulk. See `ORCH_the_galois_cell.md`,
+   `ORCH_the_descent.md`, `ORCH_the_separation_theorem.md`.
 3. **`N_line` (MCA).** The reduction is lossless but supplies no bound. Requirement, cashed against
    the tower theorem: **at most `2^{10.85}` of the `|𝔽|` points on any line may carry a nonempty
    `δ*`-list.** Heuristically `≪ 1` (annealed `2^{−371}` per point); worst case open. Note the paper's
@@ -111,6 +118,49 @@ This theorem **refuted the program's own previously banked `δ* = 0.49609375`** 
 open for the general one. Neither challenge is closed.** The two challenges are genuinely linked —
 candidates coincide, and Theorem 15 ties MCA to a list count losslessly — but that is a tighter
 relationship, not a joint solution, and it must not be reported as one.
+
+## 3′. THE RECENT ARC — Theorems 19–40 and the instrument (added after 15 rounds past `3fd21ca`)
+
+**Maximality program (Thms 19–37), notes `ORCH_the_minor_locus` → `ORCH_the_separation_theorem`:**
+- **Thm 19 (parity law):** interior minor `W_{i,k} ≠ 0` for *every* subset when `i ≢ k (mod 2)`, via
+  the mod-2 map `φ: ℤ[ζ]→𝔽₂`, `ζ↦1`. The program's first *total* obstruction.
+- **Thm 24 (radial):** `v_λ(ζ^i−1) = 2^{v₂(i)}` — λ-depth *is* shell depth; the fold tower's `v₂`
+  shells and the λ-adic filtration are one structure.
+- **Thm 25 (Galois cell):** `W_{2,0}=0 ⟺ σ_1 = 0` or `σ_1 ∈ μ_u`, via `p_3 = τ_3(σ_1)` and
+  `ord_u(3)=u/4`. Closes `(2,0)` at every rung.
+- **Thm 28–29 (descent):** `∏(1+αt)=Π(t²)C(t)`; defect-2 subsets excluded from every `i−k=2` cell,
+  every rung, because the descended Hankel minor is an odd-difference cell killed by parity.
+- **Thm 34–35 (submask inversion):** `v_λ(σ_1(S)) = min{m : N_m(S) odd}`, `N_m` = superset-zeta
+  transform; `N_m ≡ 0 ∀m<u/2 ⟺ S` antipodally closed (Möbius over the Boolean lattice).
+- **Thm 36 (separation):** for `a ≡ 6 (mod 8)`, `v_λ(σ_3) > v_λ(σ_1)` while `v_λ(σ_2)=v_λ(σ_4)=0`, so
+  `W_{3,1} ≠ 0` — because `p_3` and `3σ_1σ_2` share a λ-layer and `1+1=0` over `𝔽₂`. Closes `(3,1)`.
+  **`a = 126 ≡ 6 (mod 8)`**, so it applies at the prize. **Maximality complete at `a=6`.**
+- **Thm 37 (extremal law):** `v_λ(σ_1(S_m)) = (u/2)(1−1/m)` for the half-subgroup `S_m`, the maximum;
+  Cor 35.1's ceiling `u/2−1` is attained. Sum-pin depth is *exponential* in κ (minor depth is
+  quadratic — so the minor's shallowness is internal cancellation, not σ-depth).
+
+**The instrument (`ORCH_the_bitmask_instrument`):** `v_λ(σ_1)` = a `κ`-pass XOR butterfly (the RM/ANF
+transform), `O(u log u)` bit ops, no ring arithmetic. **Evaluated at the flagship rung `u=2^20` in
+18 ms** — first object in the program computed there. Scope: `σ_1` only (Thm 35 fails for `j≥2`;
+subset sums wrap). `experiments/bitmask_instrument.py`, `flagship_run.py`.
+
+**Binary/coding reading (`ORCH_the_binary_reading`, `ORCH_the_distance_theorem`):**
+- Pin family = **Graham–Sloane constant-weight code** `{B : Σi ≡ c (mod u)}`, min distance 4, perfect
+  hash `I(B;h)=log₂u`. **Thm 39 (distance):** distinct list elements meet in `≤k−1` points, so the
+  shell-list has distance `2(t−k+1)` (=4 at the shell). Proved — but `δ*` is *super-Johnson*
+  (`t<√(nk)`), so the packing bound is vacuous; the arithmetic (tower) count beats the best distance-4
+  packing by exactly `log₂(u/(u−b+1))=0.978` bits, certifying the arithmetic is combinatorially optimal.
+- **Carry principle:** `v₂(C)=#carries` (Kummer); one carry costs `u/2` λ-layers, and the minor window
+  is pre-carry — which is *why* the whole program reduced to `𝔽₂` submask combinatorics.
+
+**`ω_m` triangulation (items above) — three independent frames, one wall.** Geometric/sampling tools
+(RIP/JL/coherence `μ=0`/Nyquist) are *perfect over ℂ and blind to the mod-`p` reduction* where
+accidents live. The count is overdispersed (`Var/mean≈50`), so the large sieve is blunted; sharpest
+control is the deterministic window `[16,126]`. Constructive reading (B) — the field `p` is a free
+parameter — is the live target, via the window not the second moment.
+
+**Instrument-state addendum:** accident/count experiments **must** run at a 2-power rung; `u=12` is
+degenerate (`deg Φ_12 = 4 < u/2`, structural half-vectors mask accidents). Use `u=16, 32`.
 
 ## 4. DEAD ENDS — do not re-run
 
