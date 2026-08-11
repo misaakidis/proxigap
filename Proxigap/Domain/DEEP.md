@@ -201,6 +201,62 @@ Gaussian of Layer (d)) — the `μ_4` labelling the rung-2 family, the
 annihilator dual of `m = n/4`, and the eigenvalue group of the duality are
 plausibly one occurrence, not three.
 
+**(ii′) The sampling picture, completed [PRIZE TRACK, later].** Section (ii)
+called rate 1/2 the Nyquist point and named the *density* half of sampling
+theory (Landau, Beurling–Malliavin) as the missing subject. The prize-track
+work since then supplies the *geometry* half and the finite-field mechanism the
+density note said did not exist — the two are complementary, not the same
+statement. Four findings, all from the `notes/ORCH_the_*` series:
+
+  1. **The sampling frame is EXACT, not merely tight.** The cyclotomic
+     evaluation matrix `M[t,j] = ζ^{tj}` (rows = the `u/2` primitive `u`-th
+     roots, `u = 2^κ`) has orthogonal columns — its column Gram is a Ramanujan
+     sum that vanishes off-diagonal — so `M/√(u/2)` is *unitary* and its mutual
+     coherence is **`μ = 0` exactly** (verified `u = 8…128`). Over ℂ the `u/2`
+     samples determine the antipodal-defect vector with **zero aliasing**:
+     `V(ζ) = 0` forces `V = 0`. So over the reals there is *no accident channel
+     at all*. (`ORCH_the_sampling_reading.md`.)
+
+  2. **"0.4% above critical density" = super-Johnson, and it is where every
+     density/second-moment bound dies.** Two distinct list elements have
+     agreement sets meeting in `≤ k−1` points (a degree-`<k` difference has
+     `≤ k−1` roots), so the list is a constant-weight code of minimum distance
+     `2(t−k+1)` — the *sampling theorem on the code side*, and `δ*` is the onset
+     of undersampling of the error, the list being the aliasing set. At the
+     flagship `t < √(nk)` (super-Johnson): the packing/Johnson/second-moment
+     bounds are vacuous, and the tower-theorem arithmetic count beats the best
+     distance-4 packing by exactly `log₂(u/(u−b+1)) = 0.978` bits — the
+     combinatorial ceiling is one bit above the arithmetic one, both `116` bits
+     over budget. The 116-bit gap is *arithmetic*, not a density deficit.
+     (`ORCH_the_distance_theorem.md`.)
+
+  3. **The accident is aliasing born at reduction mod `p` — this IS the missing
+     finite-field theory, given a mechanism.** An accident (`V(ζ) ≡ 0 mod 𝔭`,
+     `V ≠ 0`) is a collision the exact ℂ-sampling forbids; it exists only
+     because `ℤ[ζ] → 𝔽_p` folds the perfect frame onto a smaller field where
+     distinct defect vectors alias. The bridge where aliasing is created is the
+     reduction map `v_λ = v₂ ∘ Norm`. So every archimedean tool (coherence, RIP,
+     JL, Nyquist, Landau density) is *perfect upstream of the reduction and
+     blind to it* — the residual `ω_m` (accident orbit count) lives entirely on
+     the `𝔽_p` side and is thin-subgroup equidistribution, confined to the
+     weight window `[16, 126]` at the prize. (`ORCH_the_sparse_recovery_axis.md`,
+     `ORCH_the_count_window.md`.)
+
+  4. **Why it all reduces to `𝔽₂` bit-combinatorics: the carry principle.**
+     One binary carry costs `u/2` layers of the `λ`-adic filtration (Kummer +
+     `v_λ(2) = u/2`), and the working window is pre-carry, so `ℤ/2^κ`-arithmetic
+     and `(𝔽₂)^κ`-XOR agree there. The DFT-order-4 / `μ_4` resonance of section
+     (ii) is the same fact one rung up: `v_λ(σ_1)` computes as a `κ`-pass XOR
+     butterfly — the Reed–Muller transform — evaluated at the flagship rung
+     `u = 2^20` in 18 ms. The prize is a Reed–**Solomon** problem whose
+     combinatorial skeleton is Reed–**Muller** structure on the index register.
+     (`ORCH_the_binary_reading.md`, `ORCH_the_bitmask_instrument.md`.)
+
+The section-(ii) instinct was right and the density subject is still open; what
+is now settled is that the *geometric* side of sampling is not merely the
+delicate-critical case but is **perfect** (`μ = 0`), and the prize's difficulty
+sits one reduction map downstream of it, in the finite field.
+
 **(iii) Statistical thermodynamics proper: the prize IS a replica-symmetry
 statement, and Guerra interpolation is the untried technology.** Dictionary:
 received word `f` = quenched disorder; `log₂|Λ(f, δ)|` = quenched
