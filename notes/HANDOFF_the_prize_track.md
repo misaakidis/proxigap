@@ -94,14 +94,16 @@ This theorem **refuted the program's own previously banked `δ* = 0.49609375`** 
    accidents live (`ORCH_the_sampling_reading.md`). The count is overdispersed (`Var/mean ≈ 50`), so
    the large sieve is blunted; the sharpest control is the deterministic window. **Height/valuation
    still short by ~110 bits even with the sharp norm** (`ORCH_the_sparse_recovery_axis.md`).
-2. **Maximality — CLOSED at `a = 6` (all rungs), proved at the prize shape for 5 of 125 cells.** The
-   `i−k=2` family at `a=6` is fully closed at every rung: cell `(2,0)` by the Galois theorem
-   (Thm 25), `(3,1)` by the separation theorem (Thm 36, `a ≡ 6 mod 8` — the prize `a=126` qualifies),
-   `(4,2)`/`(5,3)` by duality, `(6,4)` by `W = σ_aσ_{a−1}` (Thm 26). Odd index-difference cells are
-   empty by the parity law (Thm 19). At `u=16` every defect class is accounted for (Thms 28–29,
-   submask inversion Thm 34). **Remaining:** the interior `i−k=2` cells `2 ≤ k ≤ a−5` at general `a`
-   (120 of 125 at the prize) — not the ends, the bulk. See `ORCH_the_galois_cell.md`,
-   `ORCH_the_descent.md`, `ORCH_the_separation_theorem.md`.
+2. **Maximality — the `i−k=2` family is CLOSED at every rung (Thm 41–42).** The interior minor
+   `W_{i,k}` with `i−k=2` vanishes only on antipodal lifts, for all `a`, proved: **Theorem 41** (the
+   odd-index valuation dichotomy `v_λ(σ_j) = s` for `j ≡ 1 mod 4`, `> s` for `j ≡ 3 mod 4`, by
+   Galois + Newton induction) gives `v_λ(σ_j) ≠ v_λ(σ_{j+2})`, which is exactly the ultrametric
+   separation that kills every `i−k=2` cell. Odd-difference cells empty by the parity law (Thm 19).
+   Verified `u=16,32,64`. See `ORCH_the_valuation_ladder.md`, `ORCH_the_interior_closes.md`. **This
+   closes open item 2 as the handoff stated it** ("localized to one quadratic, the interior minor
+   `σ_iσ_{k+1}=σ_{i+1}σ_k`"). **Remaining maximality residual (a larger, separate object):** the
+   `i−k ≥ 4` even cells are genuinely *dirty* (non-lift solutions exist, measured), so the full
+   maximality-over-all-syndromes question includes those strata and the defect structure — not closed.
 3. **`N_line` (MCA).** The reduction is lossless but supplies no bound. Requirement, cashed against
    the tower theorem: **at most `2^{10.85}` of the `|𝔽|` points on any line may carry a nonempty
    `δ*`-list.** Heuristically `≪ 1` (annealed `2^{−371}` per point); worst case open. Note the paper's
