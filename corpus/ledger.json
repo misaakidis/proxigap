@@ -17599,7 +17599,12 @@
       "payoff": "At the prize instance (rho=1/2, u=256, n=2^20): Lambda(RS[mu_2^20, 2^19], 0.49609375) >= C(256,127)/256 = 2^243.66 >> epsilon*|F| <= 2^128, refuting the previously banked delta*=0.49609375 and forcing delta* < 1/2 - 1/256 strictly; the rung ladder gives delta* in [0.4921875, 0.49609375) at rho=1/2 (and analogous one-rung-lower brackets at rho=1/4,1/8,1/16). This construction is what every later theorem in the thread (spread, tower, dyadic level law, pin hierarchy) exists to bound one level up.",
       "null": "Not claimed: the extremal conjecture that this family is the unique maximum over ALL syndromes — verified exhaustively only at u=8 (global max 7) and consistent but not exhaustive at u=16 (max found 715); the exact location of delta* within [0.4921875,0.49609375) (the between-rungs step problem, reopened); the level-t ladder counts (sketched, not derived); the Theorem-5.2-contrapositive MCA consequence (flagged as second-order, not developed); uniqueness of the extremizer up to monomial equivalence.",
       "fence": "Do not cite as proof that the product-pin family is extremal over ALL syndromes at every rung — only u=8 is an exhaustive global maximum; u=16's 715 and later u=32's 715 (rung-16 lift) are the largest found, not proved largest (see the separate maximality-open claim).",
-      "edges": []
+      "edges": [
+        {
+          "to": "OPEN.MAXIMALITY.OF.THE.PRODUCT.PIN.EXTREMAL.FAMILY.OVER.ALL.SYNDROMES.IS.UNPROVED.IN.GENERAL",
+          "kind": "needs"
+        }
+      ]
     },
     "SPREAD.THEOREM.N.OF.C.IS.AT.MOST.SPREAD.C.TIMES.C.U.B.OVER.U.FOR.LIVE.ENDPOINT.SYNDROMES": {
       "id": "SPREAD.THEOREM.N.OF.C.IS.AT.MOST.SPREAD.C.TIMES.C.U.B.OVER.U.FOR.LIVE.ENDPOINT.SYNDROMES",
@@ -17633,7 +17638,16 @@
       "null": "Residue (i) is proved only in characteristic zero; the mod-p accident term is bounded only by measurement within this note (later given a first analytical handle by the separate sparsity-floor claims). NOT claimed here: that the char-0 maximum is the maximum over ALL syndromes at large q (Theorem 6 forces the shape at level 2 but an exhaustive sweep is not done -- see the separate maximality-open claim); any proved bound on the mod-p accident term (the missing tool named is square-root cancellation for the subset-sum Gauss sum e_a({psi(beta)}_{beta in mu_u}), needing <=2^128 against a trivial bound of 2^251.6 and a heuristic value of 2^125.8, i.e. 2.2 bits of slack needed and not yet supplied).",
       "note": "This note also contains an OWNED CORRECTION recorded honestly rather than as a proved residue: an earlier 'full-fibre dichotomy' (from a different, non-corpus note) claimed a g-fold forces F>=u-t full fibres, but this is SCALE-DEGENERATE -- vacuous unless u>t, and at the flagship (t=520191) it bites only at g=2 (F>=4097 out of 524288, no real constraint). So the rung machinery proves only the ALIGNED sector of the upper half; the NON-ALIGNED sector at the flagship is the general RS list-decoding problem at radius 0.496, beyond the Johnson radius (0.2929) by a factor of 1.7 -- registered separately as an open item, and this note's own 'residue (ii)' is explicitly WITHDRAWN as posed.",
       "fence": "Do not cite this claim as closing the non-aligned sector or as a general list-decoding bound for RS[mu_n,n/2] at radius ~0.496 -- the rung machinery proves only the aligned sector (agreement patterns compatible with the fold structure); the non-aligned sector is the general list-decoding problem beyond Johnson and is untouched.",
-      "edges": []
+      "edges": [
+        {
+          "to": "PRODUCT.PIN.THEOREM.THE.AGREEMENT.SET.IS.A.PINNED.PRODUCT.COSET.IN.MU.S.LAMBDA.EQUALS.C.S.B.OVER.S",
+          "kind": "needs"
+        },
+        {
+          "to": "OPEN.THE.NON.ALIGNED.SECTOR.AT.THE.PRIZE.TOP.SCALE.IS.BEYOND.THE.RUNG.MACHINERY",
+          "kind": "needs"
+        }
+      ]
     },
     "LEVEL.LADDER.CLOSES.EVERY.LEVEL.J.AT.LEAST.TWO.IS.CAPPED.BY.THE.ANTIPODAL.SWAP.CLASS.SIZE": {
       "id": "LEVEL.LADDER.CLOSES.EVERY.LEVEL.J.AT.LEAST.TWO.IS.CAPPED.BY.THE.ANTIPODAL.SWAP.CLASS.SIZE",
@@ -17649,7 +17663,12 @@
       "spine": false,
       "payoff": "Closes J2 ('the level-j ladder stays under budget through the whole interval') in characteristic zero, at all levels j>=2 simultaneously, at the prize rung.",
       "null": "Not claimed: maximality of the (product,sum) family over ALL syndromes at large q (evidence, not a theorem -- exhaustive only at q<=97 and over 1-/2-sparse elsewhere); the mod-p accident tail (unaddressed here, later given a first analytical handle by the sparsity-floor claims); anything at u=32 within this note (the sweep there was engineering-blocked; confirmed in a later note).",
-      "edges": []
+      "edges": [
+        {
+          "to": "TOWER.THEOREM.LEVEL.TWO.AT.RUNG.U.EQUALS.THE.LEVEL.ONE.SHELL.AT.RUNG.U.OVER.TWO.EXACTLY",
+          "kind": "needs"
+        }
+      ]
     },
     "THE.TOWER.FLOOR.IS.REACHED.AT.U.32.MEASURED.715.EXACTLY": {
       "id": "THE.TOWER.FLOOR.IS.REACHED.AT.U.32.MEASURED.715.EXACTLY",
@@ -17665,7 +17684,12 @@
       "spine": false,
       "emp_flag": true,
       "null": "This is a confirmation of the tower-theorem floor at u=32, not a re-test of maximality: coverage at u=32 was limited to the (product,sum) family plus a two-member 2-sparse probe (each word costing 40-50s through the MITM search), so no 1-/2-/3-sparse sweep was run at this rung in this note.",
-      "edges": []
+      "edges": [
+        {
+          "to": "TOWER.THEOREM.LEVEL.TWO.AT.RUNG.U.EQUALS.THE.LEVEL.ONE.SHELL.AT.RUNG.U.OVER.TWO.EXACTLY",
+          "kind": "measures"
+        }
+      ]
     },
     "LEMMA.NINE.SUPPORTS.ARE.NOT.WORDS.A.WEIGHT.ONE.ERROR.HAS.MANY.SUPPORTS.BUT.ONE.WORD": {
       "id": "LEMMA.NINE.SUPPORTS.ARE.NOT.WORDS.A.WEIGHT.ONE.ERROR.HAS.MANY.SUPPORTS.BUT.ONE.WORD",
@@ -17697,7 +17721,16 @@
       "payoff": "J2 (the level-ladder-under-budget obligation) moves from capped (Theorem 8) to COMPUTED: the entire level spectrum at the prize rung is exact, with every surviving level under budget by margins from 10.85 to 128 bits and non-power-of-2 levels contributing zero on the extremal families.",
       "note": "Scoping correction the source note makes about its own adjudicated experiment's headline: 'the level-3 stratum is empty' is too strong as stated globally -- max_c Lambda_3 >= 1 trivially, since every weight-5 error realizes its own syndrome. What is proved/measured is that the count is 0 across the SPARSE syndrome families where the level-2 maximum lives, not a global vanishing of level 3 for all syndromes.",
       "null": "Not claimed: that non-lifted characteristic-zero strata vanish at non-power-of-2 levels in general -- Theorem 8's cap C(2*P0+j,P0) with P0 < a/2 is nonzero there, and only measurement (not proof) says the count is 0 on the families tested; the mod-p accident tail; the non-aligned sector.",
-      "edges": []
+      "edges": [
+        {
+          "to": "TOWER.THEOREM.LEVEL.TWO.AT.RUNG.U.EQUALS.THE.LEVEL.ONE.SHELL.AT.RUNG.U.OVER.TWO.EXACTLY",
+          "kind": "needs"
+        },
+        {
+          "to": "LEVEL.LADDER.CLOSES.EVERY.LEVEL.J.AT.LEAST.TWO.IS.CAPPED.BY.THE.ANTIPODAL.SWAP.CLASS.SIZE",
+          "kind": "implies"
+        }
+      ]
     },
     "SPARSITY.FLOOR.EVERY.ACCIDENT.HAS.DEFECT.WEIGHT.AT.LEAST.P.TO.THE.FOUR.OVER.U": {
       "id": "SPARSITY.FLOOR.EVERY.ACCIDENT.HAS.DEFECT.WEIGHT.AT.LEAST.P.TO.THE.FOUR.OVER.U",
@@ -17713,6 +17746,229 @@
       "spine": false,
       "technique": "Parseval over the Galois conjugates of zeta_u restricted to odd exponents, then AM-GM on the conjugate norms; the field-norm-is-a-nonzero-integer-divisible-by-p argument",
       "null": "The bound is proved to be one step loose at cells later measured directly (u=32,q=12289: floor gives m>=4, measured floor is m>=6; u=16,q=97: same one-step slack) -- the AM-GM step is acknowledged as crude and sharpening it is open. NOT resolved: the worst-case NUMBER of accident classes (a separate open counting question, later named omega_m) -- this theorem bounds each individual accident's minimum defect weight, not how many classes exist. The clean sufficient condition p > a^{u/4} needs 126^64 = 2^446.5 at the prize rung, against |F| < 2^256 -- the prize's field is 190.5 bits short of being accident-free by this route, stated as a fact about the field size rather than a defect in the technique. Height/valuation methods more generally cannot reach the prize field either: they need (u/4)*log2(m) < log2(p), i.e. 64*log2(126)=446.5 < log2 p, against log2|F|<256.",
+      "edges": []
+    },
+    "ACCIDENT.QUANTUM.A.DEFECT.WEIGHT.M.ACCIDENT.CARRIES.EXACTLY.C.U2.MINUS.M.A.MINUS.M.OVER.TWO.SUPPORTS": {
+      "id": "ACCIDENT.QUANTUM.A.DEFECT.WEIGHT.M.ACCIDENT.CARRIES.EXACTLY.C.U2.MINUS.M.A.MINUS.M.OVER.TWO.SUPPORTS",
+      "statement": "THEOREM 12 (the quantum) -- notes/ORCH_the_sparsity_floor.md, proved alongside Theorem 11 using the same antipodal-defect vector v_A in {0,+-1}^{u/2} (v_j:=[j in A]-[j+u/2 in A], ||v||_0 = a-2*P0 with P0 the antipodal-pair count inside A). CLAIM: the fibre {A : v_A = v} for a fixed defect vector v has EXACTLY C(u/2 - ||v||_0, (a-||v||_0)/2) members -- proved by choosing which of the u/2-||v||_0 antipodally-UNTOUCHED pairs lie inside A (a direct combinatorial count; there are (a-||v||_0)/2 such pairs to place among the untouched positions). CONSEQUENCE: accidents (defect-weight-m supports whose sum pin holds mod p but not in char 0) arrive in QUANTA of size C(u/2-m,(a-m)/2), fixed once m is fixed -- not as independent grains. RETRODICTION (u=16,a=6): the quantum at m=6 is C(2,0)=1, so at p=257,769 (where Theorem 11's floor permits only m=6) the accident excess must be a small number of UNIT lumps: measured excess was exactly 1 and 0. At p=97 (m in {4,6} permitted, quanta C(4,1)=4 and C(2,0)=1), the measured excess 2 decomposes as two unit lumps of the m=6 quantum. The GRANULARITY of the excess, not merely its scale, is predicted and confirmed. Later exact confirmation (notes/ORCH_the_accidents_are_orbits.md, u=32,q=12289): the level-2 excess 1452 = 4*210 + 4*56 + 20*15 + 20*4 + 8*1 -- five clean strata, each an EXACT integer multiple of its Theorem-12 quantum C(16-m,(14-m)/2) at m=6,8,10,12,14.",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_sparsity_floor.md",
+      "home_anchor": "Theorem 12 (the quantum).",
+      "object": "AccidentQuantum",
+      "form": "an exact combinatorial fibre count C(u/2-m,(a-m)/2) for the class of supports sharing a fixed antipodal-defect vector of weight m",
+      "form_kind": "exact-count theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "null": "Theorem 12 gives the SIZE of a quantum given the defect weight m; it does not bound how many distinct defect vectors (hence how many quanta) occur at a given m -- that count (later named omega_m, the number of mu_u-orbits of defect vectors) is a separate, still-open, question.",
+      "edges": []
+    },
+    "ACCIDENTS.ARE.TORUS.ORBITS.OF.DEFECT.VECTORS.WITH.TWO.QUANTA.PER.ORBIT.CORRECTED": {
+      "id": "ACCIDENTS.ARE.TORUS.ORBITS.OF.DEFECT.VECTORS.WITH.TWO.QUANTA.PER.ORBIT.CORRECTED",
+      "statement": "THE STANDING (CORRECTED) STATEMENT on why accident quanta are exactly integral, combining notes/ORCH_the_accidents_are_orbits.md (Theorem 14) and its correction notes/ORCH_two_quanta_per_orbit.md (Lemma 16). THEOREM 14 (accidents are torus-stable): if A is an accident (antipodal-defect vector v_A != 0, prime p | V_{v_A}(zeta) = sum_{alpha in A} alpha) then so is gamma*A for every gamma in mu_u -- because gamma is a UNIT of Z[zeta_u], so p | V(zeta) iff p | gamma*V(zeta); and v_{gamma*A} is the signed cyclic shift of v_A (shifting past the antipode flips sign, since zeta^{u/2}=-1), so ||v_{gamma*A}||_0 = ||v_A||_0. Hence the accident set at each defect weight m is a union of mu_u-orbits of DEFECT VECTORS (not of supports), each of size dividing u. LEMMA 16 (the coset lemma, the correction): within a fixed defect class (fixed v), prod(A) ranges over a COSET of mu_{u/2}, not all of mu_u -- each free (untouched) antipodal pair {zeta^j,zeta^{j+u/2}} contributes prod = zeta^{2j+u/2} = -zeta^{2j}, and zeta^{2j} is in mu_{u/2}; with the number of chosen free pairs fixed, the overall sign is fixed and the product of the zeta^{2j} factors ranges over all of mu_{u/2}. So the product-pin condition retains exactly a 1/(u/2) fraction of every defect class, not 1/u. CORRECTED FORMULA: count_m = sum over orbits O of |O| * quantum_m / (u/2), where quantum_m = C(u/2-m,(a-m)/2) is Theorem 12's quantum. A full mu_u-orbit has |O|=u (since -1 is in mu_u, so A |-> -A, i.e. v |-> -v, is already inside the orbit), giving TWO quanta per orbit: count_m = 2*omega_m*C(u/2-m,(a-m)/2), where omega_m is the number of mu_u-orbits of defect vectors at weight m. The formula also covers the characteristic-zero row (m=0) as the SHORT orbit v=0 (full stabiliser, orbit size 1, contributing HALF a quantum: count_0 = 1*C(u/2,a/2)/(u/2), exactly the tower theorem's count) -- the tower floor and the accident strata are literally the same formula evaluated at orbit sizes 1 and u. VERIFICATION: exact in all eight measured bins across three cells (u=16 at q=17 and q=97; u=32 at q=12289), with directly-counted omega=(2,3), (1), and (2,2,10,10,4) respectively, matching 2*omega*quantum to the unit in every bin (e.g. u=32,q=12289,m=6: 2*2*210=840=measured; m=14: 2*4*1=8=measured).",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_accidents_are_orbits.md",
+      "home_anchor": "Theorem 14 (accidents are torus-stable).",
+      "object": "AccidentOrbit",
+      "form": "torus-stability of the accident set at each defect weight, decomposed into mu_u-orbits of defect vectors, each orbit contributing exactly two Theorem-12 quanta",
+      "form_kind": "structure theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "note": "HISTORY OF THE CORRECTION, recorded honestly. notes/ORCH_the_accidents_are_orbits.md originally stated (its own §2) that 'each torus orbit contributes exactly one quantum' and read the measured multipliers 4,4,20,20,8 (at u=32,q=12289) as themselves being the orbit counts omega_m -- but the SAME note also derived N_m = 16*M_m = u*(2,2,10,10,4), i.e. omega=(2,2,10,10,4), which is HALF the multipliers: the note was internally inconsistent and both readings could not be right. A direct orbit count (run to watch for a short orbit) disagreed with the ratio-inferred omega by exactly a factor of 2 in all three cells and diagnosed the cause precisely: the mu_u-orbit of a defect vector v contains -v (since -1 in mu_u), so a naive sign-unmerged count double-counts orbits relative to the sign-merged (correct) omega_m; separately the product-pin retention fraction is 1/(u/2) not 1/u (Lemma 16), a distinct error that partially canceled the first in the original note's arithmetic. Both errors are corrected together here; this claim records only the corrected, standing formula (2*omega_m*quantum_m), not the retracted intermediate '1 quantum per orbit' reading -- no separate superseded row is registered for the retracted intermediate claim, per curator judgment that the correction is adequately captured in this note field.",
+      "null": "No bound on omega_m itself is established by either note (registered separately as an open item). Theorem 11's sparsity floor and Theorem 12's quantum formula are used as inputs and are unaffected by this correction; only the per-orbit multiplicative constant (1 -> 2) changed. Not claimed: sub-naive behaviour of omega_m relative to the naive heuristic count C(u/2,m)*2^m/(u*p) -- one cell (u=32,q=12289) showed omega consistently at or below the naive value for m>=8 by factors of 2-4, offered explicitly as an observation from a single cell, not a theorem.",
+      "edges": [
+        {
+          "to": "ACCIDENT.QUANTUM.A.DEFECT.WEIGHT.M.ACCIDENT.CARRIES.EXACTLY.C.U2.MINUS.M.A.MINUS.M.OVER.TWO.SUPPORTS",
+          "kind": "needs"
+        },
+        {
+          "to": "SPARSITY.FLOOR.EVERY.ACCIDENT.HAS.DEFECT.WEIGHT.AT.LEAST.P.TO.THE.FOUR.OVER.U",
+          "kind": "needs"
+        },
+        {
+          "to": "OPEN.THE.ACCIDENT.ORBIT.COUNT.OMEGA.M.HAS.NO.KNOWN.BOUND",
+          "kind": "needs"
+        }
+      ]
+    },
+    "ONE.SPARSE.VANISHING.THE.ONE.SPARSE.SYNDROME.FAMILY.IS.EMPTY.IN.CHARACTERISTIC.ZERO.AT.RHO.HALF": {
+      "id": "ONE.SPARSE.VANISHING.THE.ONE.SPARSE.SYNDROME.FAMILY.IS.EMPTY.IN.CHARACTERISTIC.ZERO.AT.RHO.HALF",
+      "statement": "THEOREM 17 (the 1-sparse vanishing) -- notes/ORCH_the_one_sparse_vanishing.md. At rate rho=1/2, with a := u/2-j (j the level), the 1-sparse syndrome family is EMPTY in characteristic zero, at EVERY level j and EVERY rung u=2^kappa. Rests on LEMMA 17.1 (a binary submask-gap identity): for m=2^kappa and 0<j<m, the maximal gap between consecutive binary submasks of a=m-j is EXACTLY j. Proof: for a set bit T of a, the gap at 2^T is 2^T - (a mod 2^T); since a ≡ -j (mod 2^T), if 2^T>j the gap is exactly j, and if 2^T<=j the gap is at most 2^T<=j; taking T minimal with 2^T>j shows bit T is set and the gap j is attained; machine-checked exhaustively for kappa=2..12 and all j<=2^{kappa-1}, no exceptions. THEOREM: a 1-sparse syndrome c=delta_{m0} at level j imposes j CONSECUTIVE elementary symmetric conditions sigma_l(A)=...=sigma_{l+j-1}(A)=0 (via the key-equation conditions lambda_{m0-i}(A)=0, i=0..j-1). Since 0 and a are always submasks of a, Lemma 17.1 guarantees a window of j consecutive integers inside [0,a] cannot avoid ALL submasks of a -- some submask l falls in the window. By the corpus's existing parity theorem (C(a,l) odd, by Lucas, implies sigma_l(A) != 0 in Z[zeta_u]) the picked sigma_l cannot vanish, contradicting the level-j condition. Hence no A realizes a 1-sparse syndrome at any level, in characteristic zero, at rho=1/2, at any rung. RETRODICTION: this single statement accounts for every 1-sparse zero measured in this thread -- the zeros at u=16 for q>=97 across levels 2 and 3, the all-zero level-3..8 row measured at u=32, and retroactively a previously-banked nonzero value 672=16*42 (u=16,q=17,j=1), now provably 100% arithmetic accident with no characteristic-zero core at any level.",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_one_sparse_vanishing.md",
+      "home_anchor": "Theorem 17 (the 1-sparse vanishing).",
+      "object": "OneSparse",
+      "form": "a binary submask-gap identity combined with a parity-of-binomial-coefficients argument, proving the 1-sparse syndrome family is empty in char 0 at every level and rung, rho=1/2",
+      "form_kind": "vanishing theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "fence": "Calibration warning stated explicitly in the source: the two ingredients (the corpus's existing parity theorem + the binary gap identity) are calibrated to each other by a=u/2-j, which is the RATE-1/2 RELATION ITSELF. At rho != 1/2 the relation between a and j changes and this argument does not transfer as written -- do not cite this theorem at rates other than rho=1/2 without re-deriving it.",
+      "null": "Coverage of the measurements retrodicted/confirming this theorem is not exhaustive at u=32 (four 1-sparse supports of sixteen possible, plus one random-dense word, at q=65537) -- coverage evidence, not exhaustion, per the source note. This does not weaken the PROOF, which is unconditional and exact; it only means the measurement side is a spot-check, not a census.",
+      "edges": [
+        {
+          "to": "SPREAD.THEOREM.N.OF.C.IS.AT.MOST.SPREAD.C.TIMES.C.U.B.OVER.U.FOR.LIVE.ENDPOINT.SYNDROMES",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "INTERIOR.IS.LIFTED.THE.PARITY.LAW.ON.WHICH.INTERIOR.TWO.BY.TWO.MINORS.VANISH.ON.LIFTS": {
+      "id": "INTERIOR.IS.LIFTED.THE.PARITY.LAW.ON.WHICH.INTERIOR.TWO.BY.TWO.MINORS.VANISH.ON.LIFTS",
+      "statement": "THEOREM 18 (partial) -- notes/ORCH_the_interior_is_lifted.md, the parity law on interior 2-sparse level-2 minors. Setup: interior (strictly non-boundary) 2-sparse syndromes at u=16 have support {s,e} subset [1,a-1], giving the level-2 condition as a 2x2 Toeplitz/Hankel minor of the locator: sigma_i*sigma_{k+1} = sigma_{i+1}*sigma_k, with i=a-s, k=a-e. CLAIM: a lift A=psi^{-1}(S) has lambda^A(z)=lambda^S(z^2), hence every ODD-indexed sigma_l(A) vanishes (lambda_m=(-1)^{a-m}*sigma_{a-m}, a even, lambda^A supported on even m forces sigma_l(A)=0 for odd l). In the minor M=sigma_i*sigma_{k+1}-sigma_{i+1}*sigma_k: if i,k are BOTH EVEN then sigma_{k+1},sigma_{i+1} are odd-indexed and vanish on every lift, so M=0 identically; if BOTH ODD then sigma_i,sigma_k vanish and again M=0. So when i ≡ k (mod 2), EVERY lift satisfies the minor and the level-2 condition collapses to a fibre of a RATIO of elementary symmetric functions of S at the base rung u/2. When i NOT≡ k (mod 2), exactly ONE of the two products in M survives, with both indices even hence nonzero (by the parity theorem), so M != 0 on every lift and NO lift satisfies the interior minor at that (i,k). PARITY LAW MEASURED AND CONFIRMED (u=16, all fifteen interior supports, two fields 76x apart in accident-mean scale): all nine i-not-equiv-k supports read exactly 0; all six i-equiv-k supports carry q-invariant nonzero counts (2,3,5), exhaustive over all projective classes at both fields, against an accident mean under 1 at both. The base-rung REDUCED fibre matches four of the six nonzero cells to the unit: (2,0)->sigma_1(S), base fibre 3 (matches 3); (4,2) and (3,1) both reduce to sigma_2/sigma_1, base fibre 5 (both match 5 -- the same base ratio giving the same measured value at two different (i,k) cells); (5,3)->sigma_3/sigma_2, base fibre 3 (matches 3); the boundary case (3,0)->sigma_3/sigma_0 = the product pin itself, base fibre 7 (matches the known boundary maximum). CONSEQUENCE: the product-pin's dominance over other boundary AND interior 2-sparse families is no longer an assumption -- it is the symmetric-function ratio with the LARGEST base-rung fibre among all ratios this theorem generates.",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_interior_is_lifted.md",
+      "home_anchor": "Theorem 18 (partial).",
+      "object": "InteriorMinor",
+      "form": "a parity law (i ≡ k mod 2) determining which interior 2x2 locator minors vanish identically on the lifted stratum, reducing the surviving cases to base-rung symmetric-function ratios",
+      "form_kind": "structure theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "null": "Two cells, (4,0) and (5,1), do NOT match the naive base-rung reduction: both predict 6 (via sigma_2(S) and sigma_3/sigma_1(S) respectively) but measure 2. The source note states plainly that since lifts satisfying the minor certainly lie in the stratum, the overshoot means a SECOND condition (fixing the ratio's exact value) cuts further than the reduction accounts for -- most plausibly another instance of the supports-vs-words gap (Lemma 9), since some predicted lifts may carry errors of proper-subset support and hence be counted at a lower agreement weight, though the source note does not claim to have verified this explanation there. NOT established: sufficiency of the lift-reduction in general (necessary but demonstrably not sufficient at two named cells); a WORD-count formula for the general interior case; interior structure at rungs above 16 within this note (confirmed separately at u=32, see the companion measurement claim).",
+      "edges": [
+        {
+          "to": "DYADIC.LEVEL.LAW.LIFTED.STRATA.SURVIVE.ONLY.AT.LEVELS.THAT.ARE.POWERS.OF.TWO",
+          "kind": "identity"
+        }
+      ]
+    },
+    "THE.INTERIOR.CORE.IS.CHARACTERISTIC.ZERO.AT.U.32.CONFIRMED.ACROSS.TWO.FIELDS": {
+      "id": "THE.INTERIOR.CORE.IS.CHARACTERISTIC.ZERO.AT.U.32.CONFIRMED.ACROSS.TWO.FIELDS",
+      "statement": "EXPERIMENTAL CONFIRMATION (notes/ORCH_the_interior_core_is_char_zero.md) that the interior parity law (Theorem 18) and its base-rung reduction extend to u=32. All six u=32 interior counts (the parity-law nonzero cells) reproduce TO THE UNIT at a second field with a 76x smaller accident mean (q=65537 -> q=4999681, mean 224.8 -> 2.947): even-parity counts 39, 20, 35; odd-parity zero across the whole tested range 8-14; the hidden lower-weight stratum B_12=3 at support {3,7} reproduces exactly. The base-rung reduction, corrected and restated as a SUPPORT count (not a word count, after the u=16 overshoot was traced to conflating the two -- Lemma 9): (12,10)->sigma_6/sigma_5, predicted support count 39, measured words 39 (exact); (13,11)->sigma_7/sigma_6, predicted 35, measured 35 (exact); boundary sigma_7/sigma_0 = product pin, predicted 715, measured 715 (exact); ONE cell, (11,7)->sigma_6/sigma_4, predicts 42 SUPPORTS but measures only 20 WORDS (gap of 22) -- and this is exactly the one cell carrying the hidden lower-weight stratum (B_12=3 nonzero), i.e. the one cell where supports and words genuinely diverge, per Lemma 9. RULE STATED: the base-rung fibre predicts the SUPPORT count exactly; supports equal words precisely when the stratum's weight split is clean (no lower-weight word present), and the weight split diagnoses when that holds.",
+      "status": "EMP",
+      "home": "notes/ORCH_the_interior_core_is_char_zero.md",
+      "home_anchor": "THE INTERIOR CORE IS CHARACTERISTIC-ZERO, AND THE SUPPORT FORMULA IS EXACT",
+      "object": "InteriorCore",
+      "form": "agent-run measurement confirming Theorem 18's parity law and base-rung support-count reduction at u=32 across two fields 76x apart in accident mean",
+      "form_kind": "measurement",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "emp_flag": true,
+      "null": "NOT established: extremality. Six supports checked cover only C(14,2)=91 possible interior supports (one projective class each), so the largest measured value (39, at u=32) is a LOWER bound on the interior maximum, not a proof of the maximum. Converting support counts to word counts in general still needs the weight spectrum of each stratum, which has not been derived -- the (11,7) gap of 22 has an explanation (a nonzero B_12) but not a general formula. A hard instrument ceiling is flagged: at u=32 the evaluator's float64 exactness assertion fails above q~5.6*10^6, bounding any further field sweep at this rung without a rewrite to exact-integer or multi-modular arithmetic.",
+      "edges": [
+        {
+          "to": "INTERIOR.IS.LIFTED.THE.PARITY.LAW.ON.WHICH.INTERIOR.TWO.BY.TWO.MINORS.VANISH.ON.LIFTS",
+          "kind": "measures"
+        },
+        {
+          "to": "LEMMA.NINE.SUPPORTS.ARE.NOT.WORDS.A.WEIGHT.ONE.ERROR.HAS.MANY.SUPPORTS.BUT.ONE.WORD",
+          "kind": "needs"
+        }
+      ]
+    },
+    "PIN.HIERARCHY.THE.PRODUCT.PIN.DOMINATES.THE.SUM.PIN.AND.IS.THE.UNIQUE.LEVEL.ONE.FAMILY.OVER.BUDGET": {
+      "id": "PIN.HIERARCHY.THE.PRODUCT.PIN.DOMINATES.THE.SUM.PIN.AND.IS.THE.UNIQUE.LEVEL.ONE.FAMILY.OVER.BUDGET",
+      "statement": "THEOREM 13 (the pin hierarchy) -- notes/ORCH_the_pin_hierarchy.md. At level j, by Theorem 6 (at most one multiplicative window per syndrome), the two possible BOUNDARY conditions are: the PRODUCT PIN prod(A)=P, window supported at {0,a}, valued in the GROUP mu_u, with fibre C(u,a)/u up to a character correction +-C(u/2,a/2)/u; and the SUM PIN sigma_1(A)=S, window supported at {a-1,a} or {0,1}, valued in the FIELD but antipodally RIGID (Corollary 7.2 of the tower theorem), with fibre C(2*P0+j,P0), P0<=floor(a/2). AT LEVEL 1: a=b=u/2-1 is ODD, so full antipodal pairing is IMPOSSIBLE (P0<=(b-1)/2), forcing the sum-pin fibre to be capped at C(b,(b-1)/2) -- strictly smaller than the product-pin fibre by a factor growing like 2^{u/2}. Computed ratios: u=16, product 2^9.48 (715) vs sum <=2^5.13 (35), ratio 2^4.35; u=32, product 2^24.08 vs sum <=2^12.65, ratio 2^11.42; u=256 (prize rung), product 2^243.66 vs sum <=2^123.17, ratio 2^120.49. CONSEQUENCE FOR delta*: at epsilon*|F|=2^128, the level-1 product pin exceeds budget by 115.66 bits while the level-1 sum pin sits 4.83 bits UNDER budget -- among level-1 BOUNDARY families, THE PRODUCT-PIN SHELL IS THE UNIQUE FAMILY OVER BUDGET AT THE CANDIDATE RADIUS delta*=520191/2^20; this is why delta* is set by exactly one lattice step below the u=256 rung and by nothing else among boundary families. EXPERIMENTAL CONFIRMATION at u=32 (a dyadic-level-law spectrum test): j=3..8 read 0,7,0,0,0,1 exactly matching prediction, at the rung where level 4 is NOT independently forced by unique decoding (b/2=7.5, so 7 at level 4 is a genuine test rather than a corollary). Support forcing appeared a third time: the level-4 '7' lives ONLY at the {0,a}-shaped support; a level-2-shaped support at the same rung reads 0 at all other levels; a support matched by PARITY alone but wrong shape ({0,11}, matching the odd level j=5) also reads 0 throughout -- parity beats naive support-matching.",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_pin_hierarchy.md",
+      "home_anchor": "Theorem 13 (the pin hierarchy).",
+      "object": "PinHierarchy",
+      "form": "a fibre-size ranking of the two boundary conditions (product pin vs sum pin), proving the product pin is the unique level-1 boundary family exceeding the prize budget at delta*",
+      "form_kind": "ranking theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "null": "The hierarchy theorem covers only BOUNDARY conditions (windows supported at the syndrome's endpoints). A strictly INTERIOR 2-sparse syndrome (support {s,e} subset [1,a-1], both windows full) reduces to the quadratic minor sigma_s*sigma_{e-1}=sigma_{s-1}*sigma_e with NO group structure and, for sigma_j with j>=2, no antipodal handle either -- measurement says these families are empty at large q (exhaustive u=16 sweeps at q<=97 and every large-q row since) but NO PROOF is offered; the source note states explicitly it is 'not claiming the minor variety is small'. This interior case is registered separately (see the interior-is-lifted / interior-core claims, which DO make partial progress on exactly this residue). Not claimed: maximality at u=32 in general (the coverage caveat for non-boundary families at that rung stands).",
+      "edges": [
+        {
+          "to": "TOWER.THEOREM.LEVEL.TWO.AT.RUNG.U.EQUALS.THE.LEVEL.ONE.SHELL.AT.RUNG.U.OVER.TWO.EXACTLY",
+          "kind": "needs"
+        },
+        {
+          "to": "PRODUCT.PIN.THEOREM.THE.AGREEMENT.SET.IS.A.PINNED.PRODUCT.COSET.IN.MU.S.LAMBDA.EQUALS.C.S.B.OVER.S",
+          "kind": "needs"
+        }
+      ]
+    },
+    "LINE.DICHOTOMY.A.LOSSLESS.REDUCTION.OF.MCA.TO.A.PER.LINE.LIVE.POINT.COUNT": {
+      "id": "LINE.DICHOTOMY.A.LOSSLESS.REDUCTION.OF.MCA.TO.A.PER.LINE.LIVE.POINT.COUNT",
+      "statement": "THEOREM 15 (the line dichotomy) -- notes/ORCH_the_line_dichotomy.md, a LOSSLESS reduction of the prize's SECOND grand challenge (the MCA challenge, epsilon_mca -- distinct from the list-decoding challenge that the tower/dyadic/pin-hierarchy claims address) to a per-line counting statement. Setup, following the prize paper's Definition 4.3: fix f1,f2 and the line L={f1+gamma*f2}; call gamma BAD (for witness S, |S|>=(1-delta)n) if f1+gamma*f2 agrees with a codeword on S but the PAIR (f1,f2) does not jointly agree with any codeword pair on S. CLAIM: for every S with |S|>=k+1, exactly one of: (i) f2|_S and f1|_S are BOTH already in C|_S, so the pair jointly agrees on S and S can NEVER witness an MCA failure; or (ii) at most ONE gamma in F admits a codeword agreeing with f1+gamma*f2 on S. Proof (three lines): a nonzero RS codeword has at most k-1 zeros, so puncturing to S (|S|>=k+1>k) is injective and dim C|_S = k < |S|; the map phi(gamma) := (f1|_S + gamma*f2|_S) mod C|_S is AFFINE in the quotient F^S/C|_S with linear part f2|_S mod C|_S; an affine map is either constant (case i) or INJECTIVE, hence zero at most once (case ii). WITNESS NORMALISATION: a bad gamma's witness S may always be taken to be the FULL agreement set of its codeword. COROLLARY (the reduction, lossless): since case-(i) sets never witness badness, every bad gamma has a UNIQUE case-(ii) witness -- the map (bad gamma) -> (its witness) is INJECTIVE, giving epsilon_mca(C,delta)*|F| <= #{S : |S|>=(1-delta)n, S is the agreement set of a codeword with some point of L} -- the LINE-DECODING COUNT, with NO loss. CONTRAST with the prize paper's own route (Theorem 5.1, [GCXK25], list decoding => MCA): that theorem converts a list bound at radius delta into an MCA bound only at the WEAKER radius 1-sqrt(1-delta) -- at the prize's delta*=0.496094 this maps to 0.2901, BELOW even the Johnson radius 0.2929, so that route CANNOT reach the candidate radius at all. Theorem 15's own hypothesis costs only |S|>=k+1, i.e. delta<=1-rho-1/n=0.499999, and delta* sits comfortably under that -- so the lossless reduction runs at the candidate radius itself, where the paper's own named route fails. PRIZE INSTANTIATION: combining with the tower theorem's per-gamma list bound (level-1 list at delta* is <=2^117.15), the MCA upper half at delta* reduces EXACTLY to: at most 2^10.85 = epsilon*|F|/2^117.15 of the |F| points on ANY line may carry a nonempty delta*-list. Heuristically this count is <<1 (annealed list at delta* is 2^-371 per point, so a line of 2^256 points expects none), but the worst case is OPEN (registered separately).",
+      "status": "PROVED",
+      "home": "notes/ORCH_the_line_dichotomy.md",
+      "home_anchor": "Theorem 15 (the line dichotomy).",
+      "object": "MCA_LineDichotomy",
+      "form": "an affine-map dichotomy on line-restricted agreement, giving a lossless injective reduction of the MCA error to a per-line live-point count, reaching the candidate radius where the paper's own named route (list decoding => MCA) cannot",
+      "form_kind": "reduction theorem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "note": "The source note flags Theorem 15's proof technique as elementary and 'plausibly folklore' -- what is claimed as new is the exact dichotomy, its injectivity argument, the witness normalisation, and specifically the observation that this reduction survives at delta* where the paper's own named route (Theorem 5.1) does not.",
+      "null": "No bound on the line-decoding count itself is established (registered separately as an open item); novelty of the elementary three-line argument is explicitly not claimed by the source. The same note sharpens the (separately-registered) interior-minor open problem into an exact Toeplitz-minor identity, not carried into this claim since it belongs with the pin-hierarchy/interior claims.",
+      "edges": [
+        {
+          "to": "TOWER.THEOREM.LEVEL.TWO.AT.RUNG.U.EQUALS.THE.LEVEL.ONE.SHELL.AT.RUNG.U.OVER.TWO.EXACTLY",
+          "kind": "needs"
+        },
+        {
+          "to": "OPEN.THE.MCA.LINE.DECODING.COUNT.HAS.NO.KNOWN.BOUND",
+          "kind": "needs"
+        }
+      ]
+    },
+    "OPEN.THE.ACCIDENT.ORBIT.COUNT.OMEGA.M.HAS.NO.KNOWN.BOUND": {
+      "id": "OPEN.THE.ACCIDENT.ORBIT.COUNT.OMEGA.M.HAS.NO.KNOWN.BOUND",
+      "statement": "OPEN (named across notes/ORCH_the_accidents_are_orbits.md and notes/ORCH_two_quanta_per_orbit.md): bound omega_m, the number of mu_u-orbits of antipodal-defect vectors v in {0,+-1}^{u/2} with ||v||_0=m>=p^{4/u} (Theorem 11's floor) and p | V_v(zeta) (i.e. the number of distinct accident classes at defect weight m). Everything else in the accident term's structure is proved (Theorem 11: the floor on m; Theorem 12: the exact quantum size C(u/2-m,(a-m)/2) per class; Theorem 14 + Lemma 16: the exact per-orbit multiplicative constant, 2 quanta per orbit) -- omega_m itself is the single remaining unproved integer sequence, described by the source notes as the sharpest unresolved piece of the accident term. One weak observation from a single measured cell (u=32,q=12289): the naive heuristic count C(u/2,m)*2^m/(u*p) predicts omega~=1.3,8.4,20.9,19.0,5.0 at m=6,8,10,12,14, against the measured 2,2,10,10,4 -- consistently AT OR BELOW the naive value for m>=8, by factors of 2 to 4 -- offered explicitly as an observation from one cell, not established as a general phenomenon.",
+      "status": "OPEN",
+      "home": "notes/ORCH_the_accidents_are_orbits.md",
+      "home_anchor": "bound `ω_m` = the number of `μ_u`-orbits of `v ∈ {0,±1}^{u/2}` with `‖v‖₀ = m ≥ p^{4/u}` and",
+      "object": "ω_m",
+      "form": "the number of mu_u-orbits of antipodal-defect vectors at a given weight m -- the last unbounded piece of the accident term",
+      "form_kind": "open counting problem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "rank": 1,
+      "volatility": 3,
+      "edges": []
+    },
+    "OPEN.MAXIMALITY.OF.THE.PRODUCT.PIN.EXTREMAL.FAMILY.OVER.ALL.SYNDROMES.IS.UNPROVED.IN.GENERAL": {
+      "id": "OPEN.MAXIMALITY.OF.THE.PRODUCT.PIN.EXTREMAL.FAMILY.OVER.ALL.SYNDROMES.IS.UNPROVED.IN.GENERAL",
+      "statement": "OPEN: maximality of the tower-theorem / product-pin extremal family (the (product,sum)-pinned shell) over ALL syndromes, at every rung, is UNPROVED in general. What is established: exhaustive global maximality at u=8 (verified over all syndromes, product-pin theorem: 'the family is exactly extremal at u=8'); consistency (not exhaustiveness) at u=16 and u=32, where field sweeps found nothing exceeding the predicted shell counts (7 at u=16 across 1-/2-/3-sparse families exhaustively at q<=97 and by sampling at larger q; 715 at u=32 confirmed as a floor but with only the (product,sum) family plus a limited 2-sparse probe tested), whose own standing table lists 'maximality over all syndromes | open -- measured, not proved, at both rungs'. Partial progress toward closing the gap: the pin-hierarchy theorem proves the product pin dominates every OTHER BOUNDARY family at level 1; the interior-is-lifted theorem proves the product pin dominates every LIFTED interior family (as the ratio with the largest base-rung fibre); what remains fully unproved is the single STRICTLY INTERIOR 2-sparse minor sigma_i*sigma_{k+1}=sigma_{i+1}*sigma_k with no antipodal handle at j>=2, and non-lifted / non-sparse syndromes generally, at rungs beyond exhaustive-checked sizes.",
+      "status": "OPEN",
+      "home": "notes/ORCH_the_interior_core_is_char_zero.md",
+      "home_anchor": "maximality over all syndromes | **open** — measured, not proved, at both rungs |",
+      "object": "Extremality",
+      "form": "whether the product-pin/tower-theorem shell is the global maximum over ALL syndromes at every rung, not just the sparse boundary/lifted families checked so far",
+      "form_kind": "open conjecture",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "rank": 2,
+      "volatility": 2,
+      "edges": []
+    },
+    "OPEN.THE.MCA.LINE.DECODING.COUNT.HAS.NO.KNOWN.BOUND": {
+      "id": "OPEN.THE.MCA.LINE.DECODING.COUNT.HAS.NO.KNOWN.BOUND",
+      "statement": "OPEN: the line-decoding count that Theorem 15 (the line dichotomy) reduces the prize's MCA grand challenge to -- how many points gamma on a line L={f1+gamma*f2} can carry a nonempty delta*-agreement list (i.e. #{S : |S|>=(1-delta*)n, S is the agreement set of a codeword with some point of L}) -- has NO known bound. The reduction is LOSSLESS (epsilon_mca(C,delta*)*|F| <= this count exactly, with no square-root proximity loss, unlike the prize paper's own Theorem 5.1 route), and the prize instantiation gives a precise numeric target (at most 2^10.85 live points per line would suffice, since epsilon*|F|/[tower-theorem level-1 list bound 2^117.15] = 2^10.85) -- but no upper bound on the count itself is supplied by any note in this thread. Heuristically the count is expected to be far below the target (annealed nonempty-list probability per point is 2^-371 at delta*, so a line of up to 2^256 points expects none), but the WORST CASE over all (f1,f2) is exactly the open problem, and the source note draws the explicit parallel to omega_m: 'the same gap between per-point structure and family-wise counting.'",
+      "status": "OPEN",
+      "home": "notes/ORCH_the_line_dichotomy.md",
+      "home_anchor": "**What is not claimed.** No bound on that count.",
+      "object": "LineDecodingCount",
+      "form": "how many points on a line can carry a nonempty delta*-agreement list -- the residual gap left by the lossless line-dichotomy reduction of the MCA challenge",
+      "form_kind": "open counting problem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "rank": 3,
+      "volatility": 2,
+      "edges": []
+    },
+    "OPEN.THE.NON.ALIGNED.SECTOR.AT.THE.PRIZE.TOP.SCALE.IS.BEYOND.THE.RUNG.MACHINERY": {
+      "id": "OPEN.THE.NON.ALIGNED.SECTOR.AT.THE.PRIZE.TOP.SCALE.IS.BEYOND.THE.RUNG.MACHINERY",
+      "statement": "OPEN: the NON-ALIGNED sector of the list-decoding challenge at the prize's top scale (n=2^20, rho=1/2, delta=0.496094) is the GENERAL RS list-decoding problem at that radius, beyond the Johnson radius (0.2929) by a factor of 1.7, with annealed (Elias-bound) list-size estimate 2^-371 -- and it is explicitly acknowledged (notes/ORCH_the_tower_theorem.md §6) as BEYOND WHAT THIS TRACK'S RUNG/FOLD MACHINERY REACHES. Background: the tower-theorem thread's rung machinery (locator-section identities, the fold psi: mu_n -> mu_{n/g}, antipodal rigidity) proves bounds only for the ALIGNED sector -- syndromes/words compatible with a g-fold structure at some rung g|n. An earlier proposed dichotomy (from a separate, non-corpus note) claimed a 'full-fibre' constraint F>=u-t forcing structure in the complementary case, but this was found to be SCALE-DEGENERATE: the constraint is vacuous unless u>t, and at the flagship parameters (t=520191) it bites only at the coarsest fold g=2 (giving F>=4097 out of 524288 -- no real constraint, 128x below the base code's own unique-decoding threshold). So the tower-theorem note's own 'residue (ii)' is explicitly WITHDRAWN as posed, and the non-aligned sector is registered here as the honest, open, general problem -- identified by this research thread as the SAME open gap as the prize paper's own Table 1 (the gap between the Johnson-radius row and the near-capacity row of the MCA/list-decoding landscape).",
+      "status": "OPEN",
+      "home": "notes/ORCH_the_tower_theorem.md",
+      "home_anchor": "The non-aligned sector at the flagship is the general RS list-decoding problem at radius",
+      "object": "NonAlignedSector",
+      "form": "the general RS list-decoding problem beyond the Johnson radius at the prize's top scale, acknowledged as out of reach of the rung/fold machinery entirely",
+      "form_kind": "open problem",
+      "track": "structure",
+      "cluster": "the proximity gap prize",
+      "spine": false,
+      "rank": 4,
+      "volatility": 1,
       "edges": []
     }
   }
