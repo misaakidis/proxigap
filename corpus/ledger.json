@@ -19036,7 +19036,12 @@
       "track": "prize",
       "cluster": "the proximity gap prize",
       "spine": false,
-      "edges": []
+      "edges": [
+        {
+          "to": "THM19.PARITY.LAW.THE.INTERIOR.MINOR.IS.NONZERO.FOR.EVERY.SUBSET.WHEN.I.NOT.EQUIV.K.MOD.2",
+          "kind": "needs"
+        }
+      ]
     },
     "THM28.29.DESCENT.THE.PAIRED.PART.FACTORS.OFF.AND.DEFECT.TWO.IS.EXCLUDED.FROM.I.MINUS.K.EQUALS.TWO": {
       "id": "THM28.29.DESCENT.THE.PAIRED.PART.FACTORS.OFF.AND.DEFECT.TWO.IS.EXCLUDED.FROM.I.MINUS.K.EQUALS.TWO",
@@ -19051,7 +19056,12 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "null": "d>=4 defect classes remain open (62 of 64 at the prize shape); the leading term at d=4 is proved nonzero via Theorem 25 recursion but cancellation among the remaining terms is not controlled.",
-      "edges": []
+      "edges": [
+        {
+          "to": "THM19.PARITY.LAW.THE.INTERIOR.MINOR.IS.NONZERO.FOR.EVERY.SUBSET.WHEN.I.NOT.EQUIV.K.MOD.2",
+          "kind": "needs"
+        }
+      ]
     },
     "THM34.35.SUBMASK.INVERSION.SIGMA1.VALUATION.EQUALS.FIRST.ODD.SUBMASK.COUNT": {
       "id": "THM34.35.SUBMASK.INVERSION.SIGMA1.VALUATION.EQUALS.FIRST.ODD.SUBMASK.COUNT",
@@ -19066,7 +19076,12 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "null": "the general-j analogue (j>=2) is FALSE -- refuted on 10256 sampled (S,j) pairs -- because subset sums wrap past u for j>=2, so only the j=1 (sigma_1) filtration has this closed form.",
-      "edges": []
+      "edges": [
+        {
+          "to": "THM24.RADIAL.LAMBDA.DEPTH.EQUALS.SHELL.DEPTH.V.LAMBDA.ZETA.I.MINUS.ONE.IS.TWO.TO.V2.I",
+          "kind": "needs"
+        }
+      ]
     },
     "THM36.SEPARATION.THEOREM.CLOSES.CELL.THREE.ONE.FOR.A.CONGRUENT.SIX.MOD.EIGHT": {
       "id": "THM36.SEPARATION.THEOREM.CLOSES.CELL.THREE.ONE.FOR.A.CONGRUENT.SIX.MOD.EIGHT",
@@ -19095,7 +19110,12 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "null": "extremality is proved for S_m's value and measured (not proved) that nothing beats it, at four rungs; extremality for m not a power of 2 is untested.",
-      "edges": []
+      "edges": [
+        {
+          "to": "THM24.RADIAL.LAMBDA.DEPTH.EQUALS.SHELL.DEPTH.V.LAMBDA.ZETA.I.MINUS.ONE.IS.TWO.TO.V2.I",
+          "kind": "needs"
+        }
+      ]
     },
     "THM38.39.GRAHAM.SLOANE.CODE.AND.THE.SUPER.JOHNSON.WALL.AT.DELTA.STAR": {
       "id": "THM38.39.GRAHAM.SLOANE.CODE.AND.THE.SUPER.JOHNSON.WALL.AT.DELTA.STAR",
@@ -19125,7 +19145,16 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "fence": "Do not cite as closing maximality entirely -- only the i-k=2 family (the specific quadratic named in the original open item) is closed; the i-k>=4 even cells are known to have genuine non-lift solutions and remain open.",
-      "edges": []
+      "edges": [
+        {
+          "to": "THM36.SEPARATION.THEOREM.CLOSES.CELL.THREE.ONE.FOR.A.CONGRUENT.SIX.MOD.EIGHT",
+          "kind": "implies"
+        },
+        {
+          "to": "THM19.PARITY.LAW.THE.INTERIOR.MINOR.IS.NONZERO.FOR.EVERY.SUBSET.WHEN.I.NOT.EQUIV.K.MOD.2",
+          "kind": "needs"
+        }
+      ]
     },
     "OMEGA.M.TRIANGULATION.THIN.SUBGROUP.EQUIDISTRIBUTION.REACHED.FROM.THREE.INDEPENDENT.FRAMES": {
       "id": "OMEGA.M.TRIANGULATION.THIN.SUBGROUP.EQUIDISTRIBUTION.REACHED.FROM.THREE.INDEPENDENT.FRAMES",
@@ -19140,7 +19169,17 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "volatility": 3,
-      "edges": []
+      "edges": [
+        {
+          "to": "V.MELLIN",
+          "kind": "analogy"
+        },
+        {
+          "to": "JOHNSON.V.REGIME",
+          "kind": "analogy"
+        }
+      ],
+      "fence": "JOHNSON.V.REGIME names the physics corpus's own open window as the same thin-subgroup-equidistribution shape (their (V) conjecture); it is a different object (their Lambda_max moment problem, not the prize's accident count) and no bound transfers -- cited as a structural analogy only."
     },
     "BITMASK.INSTRUMENT.SIGMA1.VALUATION.AS.A.KAPPA.PASS.XOR.BUTTERFLY.AT.THE.FLAGSHIP.RUNG": {
       "id": "BITMASK.INSTRUMENT.SIGMA1.VALUATION.AS.A.KAPPA.PASS.XOR.BUTTERFLY.AT.THE.FLAGSHIP.RUNG",
@@ -19155,7 +19194,12 @@
       "cluster": "the proximity gap prize",
       "spine": false,
       "emp_flag": true,
-      "edges": []
+      "edges": [
+        {
+          "to": "THM34.35.SUBMASK.INVERSION.SIGMA1.VALUATION.EQUALS.FIRST.ODD.SUBMASK.COUNT",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }
