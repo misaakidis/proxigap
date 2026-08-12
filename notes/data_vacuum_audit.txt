@@ -1,0 +1,64 @@
+==========================================================================
+THE 2^-40 AUDIT: how many ternary units are there, really?
+==========================================================================
+
+UNDER AUDIT (Thm 151 / ACC.VACUUM): 'at the prize the vacuum is a ~2^-40
+fraction of the box -- 2^160 units against 2^203 cube vectors', and
+separately 'vacuum fraction ~ 3^{-cm} with c ~ 0.19'.
+
+   m=  2 EXACT     units=       4  of          8  fraction=0.5
+   m=  4 EXACT     units=      24  of         80  fraction=0.3
+   m=  8 EXACT     units=     304  of       6560  fraction=0.0463415
+   m= 16 SAMPLED   hits=     114  of     400000  fraction=0.000285   -> est. units ~ 1.227e+04
+   m= 32 SAMPLED   hits=       0  of     400000  fraction < 2.5e-06   -> units < 4.633e+09
+
+==========================================================================
+TEST 1: is the fraction of the form 3^{-c m} with CONSTANT c?
+==========================================================================
+      m       fraction   implied c
+      2            0.5      0.3155
+      4            0.3      0.2740
+      8      0.0463415      0.3495
+     16       0.000285      0.4644
+   -> c is NOT constant; it grows with m, so the decay is FASTER than any
+      fixed-c exponential and the functional form 3^{-cm} is wrong.
+   the note's c ~ 0.19 predicts: m=8 -> 0.1883 (observed 0.0463),
+                                 m=16 -> 0.03544 (observed ~3e-4)
+   -> c = 0.19 does not reproduce the note's OWN measured fractions.
+
+==========================================================================
+TEST 2: the note's own mechanism -- codimension m/2 -> fraction ~ 3^{-m/2}
+==========================================================================
+      m       observed       3^{-m/2}      ratio
+      2            0.5       0.333333      1.500
+      4            0.3       0.111111      2.700
+      8      0.0463415      0.0123457      3.754
+     16       0.000285    0.000152416      1.870
+   at the prize m=128: 3^-64 = 2^-101.4
+
+==========================================================================
+TEST 3: is 2^160 a COUNT or the banked COVOLUME?
+==========================================================================
+   ACC.UNITWINDOW banks the log-unit lattice covolume of Q(zeta_256)
+   as 2^161.2.  The audited figure is 2^160.  Gap: 1.2 bits.
+   A covolume is a volume in R^r (r = m/2 - 1 = 63); a count is a
+   cardinality.  They are not the same kind of object.
+   Volume heuristic for the count: #{lattice pts in a box of side 2S}
+   ~ (2S)^r / covol.  Ternary units have bounded sup-log:
+      S=2.165 -> (2S)^63 / 2^161.2 = 2^  -28.0   (fewer than one unit)
+      S=3.0   -> (2S)^63 / 2^161.2 = 2^    1.7
+      S=5.0   -> (2S)^63 / 2^161.2 = 2^   48.1
+   -> the count is exponentially sensitive to the box radius, so the
+      volume heuristic does not determine it either -- but nothing in
+      this family lands near 2^160.
+
+==========================================================================
+VERDICT
+==========================================================================
+   * 2^160 matches the banked COVOLUME 2^161.2 to 1.2 bits.  Almost
+     certainly a covolume quoted as a cardinality: a category error.
+   * The note's own mechanism (codimension m/2) gives 2^-101 at the
+     prize, not 2^-40.  The two halves of Thm 151 disagree by ~60 bits.
+   * c ~ 0.19 does not reproduce the note's own measurements, and no
+     constant c can: the true decay is faster than 3^{-cm}.
+   * 2^-40 IS NOT SUPPORTED and should be withdrawn.

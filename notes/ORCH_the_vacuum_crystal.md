@@ -1,3 +1,17 @@
+# **CORRECTION (2026-08-12) — Thm 151's two headline figures are WITHDRAWN.** The audit in
+# `notes/ORCH_the_vacuum_audit.md` (script `experiments/vacuum_audit.py`) finds: (i) `c ≈ 0.19`
+# does not reproduce the fractions printed in this very note (it predicts `0.188` at `m=8` against
+# the measured `0.0463`, and `0.0354` at `m=16` against `0.000285`), and no constant `c` can — the
+# implied `c` grows (`0.3155/0.2740/0.3495/0.4644` at `m=2/4/8/16`), so the decay is faster than any
+# fixed-`c` law; (ii) the `2^{160}` units, hence the `2^{-40}` prize fraction, is unsupported and is
+# almost certainly the log-unit lattice COVOLUME `2^{161.2}` (`ACC.UNITWINDOW`) quoted as a COUNT.
+# **Replacement statement: the prize vacuum fraction is vanishingly small and not reliably estimated;
+# this note's own codimension mechanism gives order `3^{-m/2} = 2^{-101.4}`, 61 bits below `2^{-40}`.**
+# The stratification, the codimension reading, Thms 150/152/153, and every MEASURED fraction here
+# stand — the `m=16` value was independently reproduced by the audit. Nothing downstream consumed
+# `2^{-40}`; the parenthetical at §"the vacuum cannot cause accidents" rests on norm `1`, not on the
+# fraction.
+#
 # THE VACUUM CRYSTAL: "the units live in the cube" pursued to its consequence — the ternary cube is
 # itself a norm-stratified crystal, the units are its massless vacuum, and this reframes the prize as
 # a statement about one thin excited shell of an object the program can now see whole.
