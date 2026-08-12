@@ -94,7 +94,7 @@ and with `r = ρs+2`, `a ≥ (1/(2ρ))^{ρK log n + 2} = n^{ρK log(1/2ρ)}·(1/
 | count | `C(s/2, r)` | **`2^r·C(s/2, r)`** (Lemma 1 — each index carries a sign) |
 | list size | not stated | **Thm 1 Item 1 / Prop 2**: a genuine codeword count |
 | additive combinatorics | required | **Remark 5 removes it** — distinct subsets give distinct vanishing polynomials |
-| second route | — | **Appendix A**: quotienting + BCI⁺20 Lemma 3, no resultants, and Prop 4's `p/(2n)` |
+| second route | — | **Appendix A**: quotienting + KKH's Lemma 3 (attributed to BCI⁺20; proof in BCH⁺25 §6), no resultants, and Prop 4's `p/(2n)` |
 
 ## Standing in this corpus
 

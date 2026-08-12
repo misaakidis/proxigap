@@ -58,9 +58,21 @@ reconciliation*, not as new ground.
 > location is why it repeatedly looked missing. Digest files:
 > `notes/DIGEST_the_prize_paper.md` (§1.1), `refs/DIGEST_cs25_2025-2046.md` (§1.3),
 > `refs/DIGEST_kkh_eprint_2026-782.md` (§1.4), `refs/DIGEST_kambire_2604.09724.md` (§1.5),
-> `refs/DIGEST_bch25_2025-2055.md` (§1.6), plus `refs/DIGEST_wolf_1999_prime_gas.md` and
-> `refs/DIGEST_ggsw26_2607.08516.md`. **§1.2 (BCI⁺20) has no digest because the paper is not
-> in `refs/` at all** — it is the one primary-chain gap left.
+> `refs/DIGEST_bch25_2025-2055.md` (§1.6), `refs/DIGEST_bci20_2020-654.md` (§1.2), plus
+> `refs/DIGEST_wolf_1999_prime_gas.md` and `refs/DIGEST_ggsw26_2607.08516.md`.
+> **The primary chain is now complete: every one of §§1.1–1.6 has its PDF in the repo and a
+> digest enumerating all of its numbered items.**
+
+> ### ⚠ The numbering cross-reference — read this before citing anything
+> Downstream papers renumber. Verified at source:
+> - **"BCI⁺20 Conjecture 1"** = **BCI⁺20 Conjecture 8.4**. "Conjecture 1" is *KKH's own local
+>   number*; CS25 quotes it as 8.4 verbatim from the J. ACM version, matching the ePrint exactly.
+> - **"BCI⁺20 Lemma 3"** = **KKH's own Lemma 3**, merely *attributed* to [BCI⁺20]. **No statement
+>   of that shape exists in BCI⁺20 ePrint 2020/654 (all 61 pp. read).** KKH's own proof pointer is
+>   **[BCH⁺25, Section 6]** — which is unread. Aim W4 there.
+> - **"BCI⁺20 Thm 5.1"** (BCH⁺25's factor-`n` improvement target) = **BCI⁺20 Theorem 5.1**. ✔
+> - **BCI⁺20's rate is `(k+1)/n` and its `k` is the *degree*, not the dimension.** Every numeric
+>   comparison against the prize's `k = 2^19` must fix this off-by-one.
 
 ### 1.1 Arnon–Boneh–Fenzi, **ePrint 2026/680** — *the prize paper* (`2026-680.pdf`, repo root)
 - **Contributes:** the challenge itself; the **mutual correlated agreement (MCA)** framework;
@@ -74,16 +86,31 @@ reconciliation*, not as new ground.
 - **Watch:** the paper's `m` is the **interleaving degree**; the corpus's `m` is the
   **agreement size**. Banked as a standing hazard; still the easiest way to misread a claim.
 
-### 1.2 Ben-Sasson–Carmon–Ishai–Kopparty–Saraf, **J. ACM 2020 / ePrint 2020/654** (BCI⁺20)
-- **Contributes:** **Conjecture 1** (soundness `a(θ) ≤ n^{c₁}/(η(1−δ))^{c₂}`) — the thing KKH
-  kills; and **Lemma 3**, `E_{α∈S}[|L(α)|] ≥ ½·min(|L|, |S|/A)`.
-- **Method:** Guruswami–Sudan decoding over algebraic function fields; Lemma 3 is a pure
-  **second-moment** argument on the distributions `W_α`.
-- **We used:** Lemma 3 is the *only* probabilistic step in KKH's Appendix A, and therefore the
-  hinge of the whole attack — flagged as the natural lower-side target (W4).
-- **Status: the PDF is not in `refs/` at all.** Everything the corpus asserts about Conjecture 1
-  and Lemma 3 is read off KKH, CS25 and BCH⁺25, *not* off the source. Given §1.4's lesson this
-  is the outstanding fetch.
+### 1.2 Ben-Sasson–Carmon–Ishai–Kopparty–Saraf, **J. ACM 70(5) 2023 / ePrint 2020/654** (BCI⁺20)
+`refs/bci20_eprint_2020-654.pdf` (61 pp.) — **read in full**; digest `refs/DIGEST_bci20_2020-654.md`.
+- **Contributes:** **Definition 1.1** (proximity gap, the definition everything else instantiates);
+  **Theorem 1.2** (RS affine spaces have a `(δ,ε)`-gap for all `δ < 1−√ρ`, with `ε_U = n/q` below
+  unique decoding and `ε_J = O(n²/((ηρ)^{O(1)}q))` up to Johnson); **Corollary 1.3** (concentration
+  at the divergence `δ*`); **Theorem 1.4** (correlated agreement over lines — *the* main theorem,
+  and the notion the prize paper's MCA strengthens); **Theorem 1.5** (curves) and **Theorem 1.6**
+  (affine spaces); **Theorem 3.1** (interleaved/distributed test); **Theorem 4.1** (`|S| > n` ⟹
+  `S = 𝔽_q`); **Lemma 4.3** (the *repaired* Polishchuk–Spielman lemma); **Theorem 5.1/5.2**
+  (Johnson radius, `a = Θ(n²)`); **Theorems 7.1–7.4** (weighted CA); **Theorem 8.3** (batched FRI
+  soundness); and **Conjecture 8.4** — the thing KKH kills.
+- **Method:** run a Reed–Solomon decoder on the *formal* word `w = u₀ + Zu₁` over `𝕂 = 𝔽_q(Z)`.
+  Berlekamp–Welch below unique decoding (+ Polishchuk–Spielman to upgrade divisibility from
+  fibres to the plane); Guruswami–Sudan above it, factoring `Q(X,Y,Z)` into `Y`-linear factors by
+  **Hensel lifting in `𝕂̄[[X]]`** and bounding vanishing of algebraic functions via a weight
+  function on an algebraic function field. Descends from **Arora–Sudan**, with `Z` pushed into the
+  base field rather than treated as a third variable.
+- **Findings the corpus must respect:** `ε_U = n/q` is **sharp**, by an explicit affine line
+  (Remark 1.1); whether correlated agreement is *necessary* for a proximity gap is **open**, and
+  the paper flags bypassing it as the route past `1−√ρ`; the §8.2 worked example runs at
+  **`n = 2^20`, `q ≥ 2^256`, `ρ = 2^{−4}`** — the prize's own cell — reaching `ε_C < 2^{−133}` and
+  `ε_FRI < 2^{−128}` at `s = 65`.
+- **We used:** Conjecture 8.4 is the target of the whole attack literature. **Correction earned
+  here:** the corpus's "Lemma 3" is KKH's number, not BCI⁺20's, and the statement is absent from
+  this paper — **W4 must be re-aimed at BCH⁺25 §6.**
 
 ### 1.3 Crites–Stewart, **ePrint 2025/2046** (CS25) — `refs/cs25_eprint_2025-2046.pdf`
 - **Contributes:** Conjecture 1 cannot hold above the Elias radius; **Theorem 1 / Corollary 1**
