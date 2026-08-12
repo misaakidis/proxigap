@@ -19741,12 +19741,13 @@
       "cluster": "the wall",
       "home": "notes/ORCH_the_vacuum_crystal.md",
       "id": "ACC.VACUUM",
-      "note": "Theorems 150-153. Thm 152 is the structural reason the accident count resists algebraic attack: the cube is not closed under the ring operations. The coupling-constant reading of alpha, beta is NOT claimed; c ~ 0.19 is a two-point fit.",
+      "note": "Theorems 150-153. Thm 152's mechanism is now subsumed and proved by ACC.TRANSVERSAL (a transversal of a quotient ring is not closed by definition). Thm 150's stratification re-validated exactly (304/2304/1328/2624 at m=8). The \"32% non-window units, a flag not a structure\" is resolved by ACC.NONWINDOW -- they are the dilations, i.e. this note's own Thm 153. AUDIT OPEN on Thm 151: the prize vacuum figure 2^-40 rests on \"2^160 units against 2^203 cube vectors\", and 2^160 resembles the log-unit lattice COVOLUME (ACC.UNITWINDOW: 2^161.2) used as a COUNT; independently 3^{-m/2} at m=128 is 2^-101, not 2^-40. Not adjudicated -- registered.",
       "object": "accident count",
       "statement": "The vacuum crystal: Thm 150 gives the norm stratification, with the vacuum a rank-(m/2 - 1) lattice strictly larger than the flatness windows. Thm 151 gives vacuum density ~ 3^{-cm}, codimension m/2, and 2^-40 at the prize. Thm 152: the ternary cube is a NON-CLOSED transversal -- the mechanism behind the accident count's algebraic resistance. Thm 153: windows lift to windows, so the vacuum is tower-compatible. Measured: the m=8 spectrum 4.63/35.1/20.2/40.0%, window split 208/96, m=16 vacuum fraction 0.0303%.",
       "status": "THM",
       "track": "accident",
-      "edges": []
+      "edges": [],
+      "fence": "Thm 152's EVIDENCE does not survive re-measurement and must not be quoted at small rungs. Exhaustively at m=8, 41.36% (34304/82944) of non-monomial unit pairs have ternary products, not 0%; across rungs the closure fraction is 50.00% (m=4, exhaustive), 41.36% (m=8, exhaustive), 27.68% (m=16, w<=7 subsample). The 0/2016 figure must come from a far larger rung. Thm 152's CONCLUSION survives because ACC.TRANSVERSAL proves it structurally, without measurement. The m=16 row is a weight-capped subsample so the cross-rung trend is suggestive, not controlled; three points do not determine a decay law."
     },
     "ACC.ALPHABET": {
       "cluster": "the wall",
@@ -19808,6 +19809,30 @@
       "object": "accident count",
       "statement": "An accident is exactly VanishesUpTo 1 over F_p: the condition sum_j v_j omega^j = 0 mod p is the vanishing of the FIRST power sum of the signed multiset v, i.e. the q=1 case of the crystal's own vacuum condition (the vacuum sector is the intersection over rows 1..q; the accident set is the first row alone). But over F_p there is no norm, so the C-valued Hamiltonian is not defined there -- hamiltonian_eq_zero_iff is a C-only bridge. The accident lives at the finite place, exactly where the Hamiltonian is defined not to reach.",
       "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.TRANSVERSAL": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_vacuum_transversal.md",
+      "id": "ACC.TRANSVERSAL",
+      "note": "Theorem 179. Retires \"why 3\" as a question: the ternary alphabet was never a modelling choice. Gives Thm 152's conclusion (the cube is a transversal, not a subring) OUTRIGHT and independently of measurement -- a transversal of a quotient ring is not closed because the balanced lift of a product is not the product of the balanced lifts; the discrepancy is the carry into 3O. Also makes the two-crystal collision a TWO-PRIME statement: the cube is the place 3, the screen is the place p, which is why ACC.SECONDPRIME found the second prime to be 3.",
+      "object": "accident count",
+      "spine": true,
+      "statement": "The ternary cube is the BALANCED TRANSVERSAL of O/3O, O = Z[zeta_u]: {0,+-1} is the balanced residue system mod 3, so cube union {0} is a complete set of coset representatives, and |O/3O| = 3^m = |cube union {0}|. Falsifiable consequence, confirmed exactly: 3 is unramified, and with f = ord_u(3), g = m/f, O/3O = (F_{3^f})^g, so 3 | N(v) iff the image of v has a vanishing component. At u=16 (f=4, g=2, O/3O = F_81 x F_81) inclusion-exclusion predicts 160 such v; exhaustive census over all 6560 observes exactly 160, with N mod 3 equidistributed 3200/3200 on the nonzero classes. More generally the alphabet ladder l = 2a+1 is the ladder of balanced transversals of O/lO for odd l.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.NONWINDOW": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "home": "notes/ORCH_the_vacuum_transversal.md",
+      "id": "ACC.NONWINDOW",
+      "note": "Resolves a flag ORCH_the_vacuum_crystal left open as \"a flag, not a structure\" -- while its own Thm 153 (windows lift to windows) was the mechanism, two theorems earlier in the same document. Lesson: read the neighbouring theorem before calling something unexplained.",
+      "object": "accident count",
+      "statement": "The 96 non-window units of the m=8 vacuum are the DILATIONS. Weight profile {3:32, 5:64} and step-2 supports ({2,4,6}, {3,5,7}) identify them as images of the dilation lift v(x) -> v(x^2) (and x times those), i.e. ACC.LIFT.DILATION applied to the rung below: the vacuum at rung u contains the lifted vacuum of rung u/2, and that lifted copy is exactly the non-window-orbit part. Separately, 40 of 40 tested non-window units are integer combinations of the window logs in the Minkowski log embedding, so each IS a product of window units times torsion (consistent with h+(16) = 1). \"Non-window\" means non-window-ORBIT, not non-product.",
+      "status": "MEASURED",
       "track": "accident",
       "edges": []
     }
