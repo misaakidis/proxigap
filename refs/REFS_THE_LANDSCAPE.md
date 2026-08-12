@@ -53,6 +53,15 @@ reconciliation*, not as new ground.
 
 ## 1. The primary chain
 
+> **Where the digests live.** Every entry below has a full digest. They are all in `refs/`
+> **except the prize paper's**, which is `notes/DIGEST_the_prize_paper.md` (737 lines) — that
+> location is why it repeatedly looked missing. Digest files:
+> `notes/DIGEST_the_prize_paper.md` (§1.1), `refs/DIGEST_cs25_2025-2046.md` (§1.3),
+> `refs/DIGEST_kkh_eprint_2026-782.md` (§1.4), `refs/DIGEST_kambire_2604.09724.md` (§1.5),
+> `refs/DIGEST_bch25_2025-2055.md` (§1.6), plus `refs/DIGEST_wolf_1999_prime_gas.md` and
+> `refs/DIGEST_ggsw26_2607.08516.md`. **§1.2 (BCI⁺20) has no digest because the paper is not
+> in `refs/` at all** — it is the one primary-chain gap left.
+
 ### 1.1 Arnon–Boneh–Fenzi, **ePrint 2026/680** — *the prize paper* (`2026-680.pdf`, repo root)
 - **Contributes:** the challenge itself; the **mutual correlated agreement (MCA)** framework;
   Def 2.3 (one-sided `δ`-ball), Def 2.8 (`Λ` as a max over `f`), Fact 4.5 (`ε_ca ⟹ ε_mca`,
@@ -72,6 +81,9 @@ reconciliation*, not as new ground.
   **second-moment** argument on the distributions `W_α`.
 - **We used:** Lemma 3 is the *only* probabilistic step in KKH's Appendix A, and therefore the
   hinge of the whole attack — flagged as the natural lower-side target (W4).
+- **Status: the PDF is not in `refs/` at all.** Everything the corpus asserts about Conjecture 1
+  and Lemma 3 is read off KKH, CS25 and BCH⁺25, *not* off the source. Given §1.4's lesson this
+  is the outstanding fetch.
 
 ### 1.3 Crites–Stewart, **ePrint 2025/2046** (CS25) — `refs/cs25_eprint_2025-2046.pdf`
 - **Contributes:** Conjecture 1 cannot hold above the Elias radius; **Theorem 1 / Corollary 1**
@@ -103,13 +115,35 @@ reconciliation*, not as new ground.
   explicit"; concrete Linnik-based parameter chain.
 - **Method:** same construction, all constants written out.
 - **We used:** `ACC.KKHSIZE` — built on it *alone*, which is exactly why §1.4's four errors
-  happened. **Lesson: a companion paper is not the theorem.**
+  happened. **Lesson: a companion paper is not the theorem.** Digest:
+  `refs/DIGEST_kambire_2604.09724.md` — it also records that `log₂ n` is a power of two in
+  Kambiré's family, so **`n = 2^20` is outside his stated theorem** (20 is not a power of two);
+  KKH proper carries no such restriction.
 
-### 1.6 Ben-Sasson et al., **ePrint 2025/2055** (BCH⁺25) — `refs/2025-2055.pdf`
-- **Contributes:** the full-version proximity-gaps analysis; §7's vanishing-polynomial
-  construction is the ancestor KKH builds on; bad list-decoding over binary fields refined.
-- **Status:** **present, cited through others, not read end-to-end this session.** Given §1.4's
-  lesson, this is the highest-priority unread primary.
+### 1.6 Ben-Sasson–Carmon–Haböck–Kopparty–Saraf, **ePrint 2025/2055** (BCH⁺25) — `refs/2025-2055.pdf`
+- **Read this session** (§§1–1.5 in full; §§2–8 proofs not yet). Digest:
+  `refs/DIGEST_bch25_2025-2055.md`.
+- **Contributes, positive:** Thms 1.3/1.5 drop BCI⁺20's `a` **by a factor `n`** (`a = O(1)` up
+  to `δ/2`; `a = O_ρ(n/η⁵)` up to Johnson), Cor 1.4 optimal on its range.
+  **Negative:** Thm 1.6 refutes Conjecture 1.2 **for every `τ`** in char 2 (random `𝔽₂`-subspace
+  domain, subspace polynomials + second moment); Cor 1.7 makes Thm 1.5 tight.
+- **Method:** BCI⁺20's Berlekamp–Welch/Guruswami–Sudan skeleton over `𝕂 = 𝔽_q(Z)`, but with the
+  linear system made far more under-determined — *"a polynomial analogue of Siegel's Lemma"*.
+- **The two items that bind this program:**
+  - **Theorem 1.9** — past the Johnson radius, *proximity-gap progress requires list-decoding
+    progress* ("improved bounds on the LDR are a prerequisite for any new proximity gaps
+    results beyond the Johnson radius"). **This puts the corpus's `Λ_max` work on the critical
+    path, not adjacent to it.**
+  - **§1.4.3 (Defs 1.10/1.11, Conj 1.12, Thm 1.13)** — the prime-field limits, stated
+    *conditional on an additive-combinatorics conjecture about `E^{(+ℓ)}`*, distinct-element
+    sumsets of multiplicative subgroups. **That is the corpus's own central object, stated by
+    the field**, and **KKH 2026/782's whole contribution is to discharge it.** Reading this is
+    what makes §1.4 legible; §1.5 is its explicit-constants companion.
+- **Also:** §1.5 names **[Hab25]** (RS have MCA up to the **Johnson** radius) — the bound-side
+  incumbent. The banked proved-safe `0.4180` at `ρ = 1/2` is past Johnson (`0.2929`), so the
+  corpus's bound side is ahead of it *for the base code*; that comparison is unchecked.
+- **Next:** **§7 (prime-field proofs) is the highest-value remaining read** — it is the
+  construction KKH inherits.
 
 ---
 
@@ -126,7 +160,7 @@ reconciliation*, not as new ground.
 
 ## 3. Present in `refs/`, identified but **not read this session**
 
-`2025-2055` (BCH⁺25, §1.6), `arxiv_2607.08516` + `gyxk_2607.10572` (digests exist),
+`arxiv_2607.08516` + `gyxk_2607.10572` (digests exist),
 `zhu-wan_1101.0289`, `gottig-perez-privitelli_2401.06964`, `mansfield-mudgal_2310.02950`,
 `2205.05705v2`, `1807.02721v3`, `kt18_141` + `10325400` (Katz–Tiep),
 `fu_local_fourier_transformations`, `laumon_1987`, `FKM_study_in_sums_of_products`.
