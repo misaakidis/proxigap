@@ -296,6 +296,28 @@ them must be subgroup-supported. Nearest known relatives, none sufficient:
 `gcd = 4` fiber line (`RESULT` §2b). Any proof attempt that fixes a monomial frame will produce
 false negatives at exactly this rate.
 
+### 5.3c STATUS UPDATE — half the step is now PROVED
+
+`notes/STEP_char0_rigidity_proved_20260812.md` carries the attack. Summary:
+
+- The step reduces (Newton, `p > h`) to **vanishing Fourier coefficients of the indicator**:
+  `e_i(A)=0 ⟺ p_i(A)=0 ⟺ Â(i)=0` on `ℤ/2^b`.
+- **Theorem A [PROVED, elementary, exact].** `Â(i)=0` for `i ≤ h` **⟺** `A` is a union of cosets
+  of the subgroup of order `M = 2^{ν+1}`, `2^ν ≤ h < 2^{ν+1}`; the solution count of size `j` is
+  exactly `C(n/M, j/M)`. Proof: `{ζ^e}_{e<n/2}` is a `ℤ`-basis of `ℤ[ζ_{2^b}]` and `ζ^{n/2} = −1`,
+  so `Â(1)=0 ⟺ A = A+n/2`; then descend. Verified exhaustively over all `2^{16}` subsets, 8/8.
+- **Theorem A′** (one free index at `m = 2^μ`) stops the chain exactly at `m`, giving cosets of
+  order `m` — the [KKH26] fibre size — and at the discriminating cell predicts the extremal tube
+  `C(8,5) = 56`, **exactly the measured value**.
+- **The residual gap is only the char-`p` descent**: over `𝔽_p` the condition is `𝔭 | P_A(ζ^i)`,
+  not `P_A(ζ^i)=0`. Measured: accidental solutions track the annealed count when it is `≫1` and
+  vanish identically when it is `≲1`, i.e. below `r_E` — 60/60 cells.
+
+> **`STEP = (A) char-0 rigidity [PROVED] + (B) accidental count ≤ poly·max(1, annealed) [OPEN]`.**
+> (B) is an equidistribution/second-moment statement for `A ↦ (Â(1),…,Â(h)) ∈ 𝔽_p^h`, whose
+> **first moment is by definition the annealed count that defines `r_E`**. The ceiling and the
+> floor now require the first and second moments of the *same* count.
+
 ### 5.4 Falsification protocol [PROVEN to be decisive]
 
 The Lemma is checkable at small `n` before any proof attempt: at `n ∈ {16,32,64}`, `ℒ` a smooth
