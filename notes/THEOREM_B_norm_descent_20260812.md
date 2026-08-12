@@ -214,6 +214,15 @@ is `p > (N/2)^{N/4}`:
 > **The largest rung whose distinctness is proved is `N = 128` — and every `N = 128` rung is
 > safe. The first unsafe rung is the next one. "The step to capacity" is literally ONE RUNG.**
 
+> ### ⚠ UPDATE — L2 is now PROVED at `ρ = 1/2, 1/4`. See `notes/L2_gamma_distinctness_20260812.md`.
+> The table above prices *pointwise* distinctness. **Theorem C** replaces it: instead of asking
+> every norm to exceed `p`, count the **bad fields**. For a family `E` whose difference set `D`
+> has `‖η‖² ≤ W`, at most `|D|·(d/2)log₂W/(B−1)` primes in `(2^{B−1},2^B)` can fail — a union
+> bound that beats the pointwise condition by `~2^{200}`. Result: at `ρ = 1/2` and `ρ = 1/4` the
+> `N = 256` rung fires for all but a `2^{−8}` fraction of admissible fields, across the whole
+> range `|𝔽| < 2^{256}`, with 8.5–10 bits to spare. `ρ = 1/8, 1/16` remain short by 13 and 46
+> bits — and for a *different* reason (sparsity of `ε` at low rate, not the determinant bound).
+
 **But the margin is enormous, and this is the opening.** At the first unsafe rung the list is
 `≈ 2^{251}` while only `2^{127}` *distinct* `γ`'s are needed. **We do not need injectivity —
 only that the fibres of `B ↦ Σ_B` stay below `2^{124}`,** a factor-`2^{124}` collapse of
@@ -236,7 +245,8 @@ CEILING = min( r_E [PROVEN],  coset ladder rung [PROVEN mod γ-distinctness] )
           — and the ladder wins at ρ = 1/4, 1/8, 1/16.
 ```
 
-1. **`δ* = r_E − Θ̃(1/n)` is now believed FALSE at `ρ < 1/2`.** Correct headline:
+1. **`δ* = r_E − Θ̃(1/n)` is FALSE at `ρ = 1/4`** (unconditionally, for almost all admissible
+   fields — `L2_gamma_distinctness`) **and believed false at `ρ = 1/8, 1/16`.** Correct headline:
    `δ* ≤ 1 − ρ − 1/N*`, i.e. `δ_min − δ* ≳ H₂(ρ)/(log₂|𝔽| − 128)`, roughly **twice** the
    Elias deficit. `DERIVATION_the_best_bound_20260812.md` §0 and `HANDOFF.md` §8 need this.
 2. **The hardest prize cell is no longer `ρ = 1/4` on width alone.** `ρ = 1/2` is now the only
