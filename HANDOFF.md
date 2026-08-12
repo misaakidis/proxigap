@@ -35,7 +35,8 @@ at 80/80 on the decisive test.
 | 4b | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | S-B identified: the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** — attack and bound are one map, two questions. The second moment priced and closed out. |
 | 4c | `notes/THEOREM_B_norm_descent_20260812.md` | Theorem B (proved, sharp) closes S-B in an explicit range; the coset ladder is the explicit attack and **beats `r_E` at `ρ = 1/4, 1/8, 1/16`**. Read this before quoting any number from §8. |
 | 4d | `notes/L2_gamma_distinctness_20260812.md` | Theorem C: count *bad fields* instead of bounding norms. Read its header banner — the `ρ = 1/8, 1/16` shortfalls it reports were an artefact and are now closed. |
-| 4g | `notes/SBpp_gap_divisors_20260812.md` | **THE CURRENT FRONT.** S-B″ restated correctly (my earlier version was at the wrong level); `r_E` identified as a pure counting threshold; D1–D4; the reduction to counting *minimal* solutions. |
+| 4g | `notes/SBpp_gap_divisors_20260812.md` | S-B″ restated correctly (my earlier version was at the wrong level); `r_E` identified as a pure counting threshold; D1–D4; the reduction to counting *minimal* solutions. |
+| 4h | `notes/SBpp_minimal_count_20260812.md` | **THE CURRENT FRONT.** Theorem B′ (same certificate, one line, sharp in the weight); reductions R2–R5; the measured threshold law `accidental ⟺ h·log₂p < n(1−1/M)`, exact 4/4. Target is now **`m₀ = O(1)`** — through any point, `O(1)` minimal solutions. |
 | 4e | `notes/SYNTHESIS_three_certificates_20260812.md` | **START HERE for the current state.** One question, three certificates (degree / monomial-uniqueness / archimedean size) and why the prize's fixed smooth `ℒ` admits only the third. Theorem A in one line of cyclotomic divisibility; Lemma B2 as a resultant height bound; the map `Ψ` carrying three questions, two of them opposite. L2 closed at all four rates. |
 | 4f | `refs/DIGEST_gs99_guruswami_sudan.md`, `refs/DIGEST_glstw_treepacking.md` | `[GS99]` (Johnson is a Bézout coincidence) and `[GLSTW]` (tree packing, the hypergraph Nash-Williams–Tutte conjecture). The `ε ↔ h/n` dictionary lives in the second. |
 | 5 | `notes/RESULT_tube_falsification_20260812.md` | The experiment: what was searched, what survived, the automorphism correction. |
@@ -64,6 +65,11 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×` (`n = 2^b`), `𝒞 = RS[𝔽_p,ℒ,k]`, `ρ = 
 | **S-B** | char-`p`: mod-`p` solutions = char-0 solutions, when `h·log₂p > (n/2)·log₂min(j,n−j)` — **Theorem B** | **PROVEN**, 0 failures / 108 cells; the key inequality is **attained**, so the method is sharp |
 | **S-B″** | the residual window: count weight-`j` binary vectors in the codimension-`h` MDS code `𝒟_h`; factor **`9.49`** between the determinant bound and the counting truth | **OPEN — the whole remaining gap** |
 | **D1–D4** | minimum-weight classification; decomposition into minimal solutions; reconstruction from any `s−h` elements; Schur/minor form | **PROVEN**, characteristic-free, 25/25 cells |
+| **B′** | `p^h \| Res(P_A, x^n−1)` and `\|Res\| ≤ s^{n/2}`, so char-0 structure **or** `h·log₂p ≤ (n/2)log₂ s` — all `h` conditions at once, sharp in the weight `s` | **PROVEN**; supersedes Theorem B's derivation |
+| **R2** | `m ≤ n·m₀/(h+1)`, `m₀` = #minimal solutions through a fixed point; `m₀ = 1` exactly in char 0 | **PROVEN** — the target is now `m₀ = O(1)` |
+| **R3′** | distinct solutions of equal weight meet in `≤ s−h−1` points (`\|AΔA'\| ≥ 2h+2`, twice MDS) | **PROVEN** |
+| **R5** | at the prize `h+1 = 4113` is not a 2-power ⟹ **no weight-`(h+1)` solutions at all** | **PROVEN**, unconditional |
+| **W** | min binary weight of `𝒟_h` is exactly `M` (not the MDS value `h+1`); `m₀ = 1` above threshold; **accidental ⟺ `h·log₂p < n(1−1/M)`** | **MEASURED** 32/32 and 4/4 — registered predictions, not theorems |
 | **R** | `r_E` **is exactly** where `C(n,j)/p^h` crosses 1 — the binary-in-MDS counting threshold | **PROVEN**, verified to `10^{−16}` |
 | **L1** | the coset ladder: explicit `f₁ = x^j`, `f₂ = x^{j−m}` with `ε_mca ≥ C(n/m, k/m+1)/q`, and **no correlated agreement** | **PROVEN** (construction + degree check) |
 | **L2** | its `γ`'s are distinct enough (`≥ q·2^{−128}` of them) — [KKH26] Lemma 1 | **PROVEN AT ALL FOUR RATES** for all but `2^{−20}` of admissible fields (Theorem C + the `t+a ≤ 2s_max` difference-set bound + generator choice), whole range `\|𝔽\| < 2^{256}`; margins **+17.5 / +17.1 / +5.0 / +5.5** bits |
@@ -106,7 +112,14 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 
 ## 4. Next actions, in priority order
 
-1. **S-B″ — the last open statement, and now the only one.** Reduced (`SBpp_gap_divisors` §3) to:
+1. **S-B″ — the last open statement, and now the only one.** Best target (`SBpp_minimal_count` §2):
+   > **`m₀ = O(1)`**, where `m₀` = number of *minimal* solutions through a fixed point. Then
+   > `m ≤ n·m₀/(h+1)` (R2) and S-B″ follows. `m₀ = 1` exactly in char 0, and measured `= 1` in
+   > every rigid cell. **Every combinatorial route to `m₀` (Johnson/Frankl–Wilson packing on R3′'s
+   > constant-weight code, Sperner, independence in `𝒟_h`) gives bounds exponential in `h` — the
+   > content is arithmetic.** Cheapest decisive experiment: exhaustive `n = 24` to test the
+   > threshold law `accidental ⟺ h·log₂p < n(1−1/M)` (exact 4/4 at `n = 16`).
+   Older framing (`SBpp_gap_divisors` §3):
    > **`#{minimal solutions} = O(n/M)` ⟹ S-B″**, where a *minimal* solution is a weight-`≥ h+1`
    > binary vector of `𝒟_h` with no proper nonempty sub-solution. In char 0 there are exactly `n/M`
    > (the `μ_M`-cosets), and that is measured exactly at `p = 641, 3169`.

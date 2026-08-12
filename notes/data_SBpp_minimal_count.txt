@@ -1,0 +1,80 @@
+================================================================================================================
+THE MEASURED LAW FOR m = #{minimal solutions}
+================================================================================================================
+  target = n/M (the char-0 value, M = least power of two > h).
+  m_0 = (sum of minimal weights)/n = #minimal solutions through a fixed point.
+  R2:  m <= n*m_0/(h+1).   R4:  disjoint + minwt = M  ==>  m = n/M exactly.
+
+    n      p  h   M      m   n/M      m_0  minwt   =M?  disjoint?   #acc     annealed  verdict
+   16     17  1   2    232     8    63.00      2  True      False    224      3854.00  accidental
+   16     17  2   4    148     4    65.00      4  True      False    144       226.29  accidental
+   16     17  3   4      4     4     1.00      4  True       True      0        13.20  RIGID
+   16     17  5   8      2     2     1.00      8  True       True      0         0.04  RIGID
+   16     97  1   2     72     8    23.00      2  True      False     64       675.44  accidental
+   16     97  2   4      4     4     1.00      4  True       True      0         6.95  RIGID
+   16     97  3   4      4     4     1.00      4  True       True      0         0.07  RIGID
+   16     97  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16    193  1   2     40     8    12.00      2  True      False     32       339.47  accidental
+   16    193  2   4      4     4     1.00      4  True       True      0         1.76  RIGID
+   16    193  3   4      4     4     1.00      4  True       True      0         0.01  RIGID
+   16    193  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16    257  1   2      8     8     1.00      2  True       True      0       254.93  RIGID
+   16    257  2   4      4     4     1.00      4  True       True      0         0.99  RIGID
+   16    257  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16    257  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16    641  1   2      8     8     1.00      2  True       True      0       102.21  RIGID
+   16    641  2   4      4     4     1.00      4  True       True      0         0.16  RIGID
+   16    641  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16    641  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16   1153  1   2      8     8     1.00      2  True       True      0        56.82  RIGID
+   16   1153  2   4      4     4     1.00      4  True       True      0         0.05  RIGID
+   16   1153  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16   1153  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16   3169  1   2      8     8     1.00      2  True       True      0        20.67  RIGID
+   16   3169  2   4      4     4     1.00      4  True       True      0         0.01  RIGID
+   16   3169  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16   3169  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16  12289  1   2      8     8     1.00      2  True       True      0         5.33  RIGID
+   16  12289  2   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16  12289  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16  12289  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+   16  40961  1   2      8     8     1.00      2  True       True      0         1.60  RIGID
+   16  40961  2   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16  40961  3   4      4     4     1.00      4  True       True      0         0.00  RIGID
+   16  40961  5   8      2     2     1.00      8  True       True      0         0.00  RIGID
+
+================================================================================================================
+n = 32, small-weight window (minimal solutions of weight <= 6)
+================================================================================================================
+    n       p  h   M  #min wt<=6  minwt   =M?  disjoint?   #acc
+   32      97  1   2        5968      2  True      False   5952
+   32      97  2   4         168      4  True      False    160
+   32      97  3   4           8      4  True       True      0
+   32     193  1   2        3312      2  True      False   3296
+   32     193  2   4          72      4  True      False     64
+   32     193  3   4           8      4  True       True      0
+   32     353  1   2        1616      2  True      False   1600
+   32     353  2   4          40      4  True      False     32
+   32     353  3   4           8      4  True       True      0
+   32     641  1   2         816      2  True      False    800
+   32     641  2   4           8      4  True       True      0
+   32     641  3   4           8      4  True       True      0
+   32    1153  1   2         656      2  True      False    640
+   32    1153  2   4           8      4  True       True      0
+   32    1153  3   4           8      4  True       True      0
+   32   12289  1   2          80      2  True      False     64
+   32   12289  2   4           8      4  True       True      0
+   32   12289  3   4           8      4  True       True      0
+   32   40961  1   2          48      2  True      False     32
+   32   40961  2   4           8      4  True       True      0
+   32   40961  3   4           8      4  True       True      0
+
+================================================================================================================
+READING
+================================================================================================================
+  * m_0 -> 1 exactly when the cell becomes rigid, and m -> n/M at the same moment: the two
+    reductions R2 and R4 are not merely sufficient, they are TIGHT at the transition.
+  * minwt = M holds in every rigid cell; where it fails, it fails by accidental minimal
+    solutions of weight strictly between h+1 and M -- exactly the window D1 cannot reach.
+  * At the prize h+1 = 4113 is not a power of two, so R5 kills weight h+1 unconditionally; the
+    open window for the minimum binary weight is h+2 .. M-1 = 4114 .. 8191.
