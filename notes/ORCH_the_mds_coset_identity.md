@@ -142,10 +142,23 @@ signature there is *perfect bimodality* `Λ = Λ₀ + n·N_sp` with `Λ₀ = C(8
 first-order coexistence and an independent instance of `ACC.PHASE`.
 
 **Open / next:** (i) covering radius `= r` for MDS at `q ≫ 2^n` — needed only for exact
-attainment, not for the squeeze; (ii) the **identity ∧ packing LP** below capacity, which is
-the first field-free tool that could bite between Johnson and capacity — the exact regime
-the prize's open half lives in; (iii) whether the identity has a weighted form that sees
+attainment, not for the squeeze; ~~(ii) the **identity ∧ packing LP** below capacity, which
+is the first field-free tool that could bite between Johnson and capacity — the exact regime
+the prize's open half lives in;~~ (iii) whether the identity has a weighted form that sees
 `ε_ca` rather than `Λ_max`.
+
+> **CORRECTION to (ii) (`ORCH_the_squeeze_is_a_delta_function.md`, same session).** Audited
+> and **withdrawn**. The LP is **inert** — the generalised family `B_m = C(n,m)q^{m−r}`
+> holds for every `m ≥ r`, but `A(j)` with `j > r` appears only in the `m > r` constraints,
+> so they impose nothing on `Σ_{j≤t}A(j)` and the LP value equals the `m = r` value. And the
+> packing half **already dominates the identity at every sub-capacity row of every cell**
+> (flagship Johnson radius: identity `2^{401709}` vs packing `2^{174817}`), while packing is
+> `ORCH_the_distance_theorem.md`'s Theorem 39 — banked **dead-end #2**. The consulting-
+> backwards check belonged before that forward item, not after it. **Thms 190/191 are
+> unaffected**; what is withdrawn is only the claim about reach below capacity. Thm 192 now
+> prices that reach exactly: `Λ_max/annealed ≤ q^b/C(r,b)` at `t = r−b`, which is `2^{−233}`
+> at `b = 0` and `2^{+233}` at `b = 1` — **the squeeze has width zero**, and `δ*` sits at
+> `b = 4157`.
 
 **What this changes for the attack.** The middle-strata note ended with *"bound the maximum
 coset weight-count of an MDS code above its mean"* as the open problem. At the capacity

@@ -1,0 +1,76 @@
+
+=== A: RS[F_13, mu_6, 3]  r=3
+  m = r     : identity holds on all cosets? True
+  m = 3     : sum over cosets of the (j<=r) part = 43940, predicted total C(n,m) q^m = 43940, residual (j>r) = 0 >= 0 OK
+  m = 4     : sum over cosets of the (j<=r) part = 117375, predicted total C(n,m) q^m = 428415, residual (j>r) = 311040 >= 0 OK
+  m = 5     : sum over cosets of the (j<=r) part = 112686, predicted total C(n,m) q^m = 2227758, residual (j>r) = 2115072 >= 0 OK
+  m = 6     : sum over cosets of the (j<=r) part = 36793, predicted total C(n,m) q^m = 4826809, residual (j>r) = 4790016 >= 0 OK
+    t  TRUTH  identity  packing  nestedJ     best   binding
+    1      1      2.00        1        1     1.00   packing
+    2      3      5.00        3        3     3.00   packing
+    3     20     20.00       20       20    20.00  identity
+
+=== C: RS[F_17, mu_8, 4]  r=4
+  m = r     : identity holds on all cosets? True
+  m = 4     : sum over cosets of the (j<=r) part = 5846470, predicted total C(n,m) q^m = 5846470, residual (j>r) = 0 >= 0 OK
+  m = 5     : sum over cosets of the (j<=r) part = 20791736, predicted total C(n,m) q^m = 79511992, residual (j>r) = 58720256 >= 0 OK
+  m = 6     : sum over cosets of the (j<=r) part = 29929116, predicted total C(n,m) q^m = 675851932, residual (j>r) = 645922816 >= 0 OK
+  m = 7     : sum over cosets of the (j<=r) part = 19540872, predicted total C(n,m) q^m = 3282709384, residual (j>r) = 3263168512 >= 0 OK
+    t  TRUTH  identity  packing  nestedJ     best   binding
+    1      1      2.00        1        1     1.00   packing
+    2      1      4.67        1        1     1.00   packing
+    3      7     14.00        9        8     8.00   nestedJ
+    4     70     70.00       70       70    70.00  identity
+
+=== D: RS[F_17, mu_8, 5]  r=3
+  m = r     : identity holds on all cosets? True
+  m = 3     : sum over cosets of the (j<=r) part = 275128, predicted total C(n,m) q^m = 275128, residual (j>r) = 0 >= 0 OK
+  m = 4     : sum over cosets of the (j<=r) part = 1258950, predicted total C(n,m) q^m = 5846470, residual (j>r) = 4587520 >= 0 OK
+  m = 5     : sum over cosets of the (j<=r) part = 2441656, predicted total C(n,m) q^m = 79511992, residual (j>r) = 77070336 >= 0 OK
+  m = 6     : sum over cosets of the (j<=r) part = 2403996, predicted total C(n,m) q^m = 675851932, residual (j>r) = 673447936 >= 0 OK
+    t  TRUTH  identity  packing  nestedJ     best   binding
+    1      1      2.67        1        1     1.00   packing
+    2      4      9.33        4        4     4.00   packing
+    3     56     56.00       56       56    56.00  identity
+
+=== E: RS[F_17, mu_8, 6]  r=2
+  m = r     : identity holds on all cosets? True
+  m = 2     : sum over cosets of the (j<=r) part = 8092, predicted total C(n,m) q^m = 8092, residual (j>r) = 0 >= 0 OK
+  m = 3     : sum over cosets of the (j<=r) part = 45752, predicted total C(n,m) q^m = 275128, residual (j>r) = 229376 >= 0 OK
+  m = 4     : sum over cosets of the (j<=r) part = 112070, predicted total C(n,m) q^m = 5846470, residual (j>r) = 5734400 >= 0 OK
+  m = 5     : sum over cosets of the (j<=r) part = 147896, predicted total C(n,m) q^m = 79511992, residual (j>r) = 79364096 >= 0 OK
+    t  TRUTH  identity  packing  nestedJ     best   binding
+    1      1      4.00        1        1     1.00   packing
+    2     28     28.00       28       28    28.00  identity
+
+=== AT THE FLAGSHIP RUNG (n = 2^20, k = 2^19, crystal radius) ===
+   t (error wt)    delta   log2 identity   log2 packing  log2 nestedJ~
+         520192  0.49609       1013968.7      1013876.7     ~= packing
+         522240  0.49805       1029228.1      1029205.1     ~= packing
+         471859  0.45000        795108.8       780646.4     ~= packing
+         419430  0.40000        639615.4       583823.6     ~= packing
+         367001  0.35000        517389.3       395413.6     ~= packing
+         307121  0.29289        401708.7       174817.3     ~= packing
+
+  BANKED FOR COMPARISON (ORCH_the_distance_theorem.md, dead-end #2):
+    raw combinatorial packing at the flagship = 2^1013869
+    budget = 2^128.  Both bounds are ~10^6 bits over.  NEITHER BITES.
+
+=== HOW WIDE IS THE SQUEEZE?  t = r - b, ratio bound = q^b / C(r,b) ===
+    (b = 0 is the capacity radius; ACC.PHASE puts the flagship's
+     gas break at b = 4157, the crystal's at b = 4096)
+         b     delta   log2(ratio bound)  note
+         0  0.500000              -233.0  ratio - 1 <= 2^this  <-- THE SQUEEZE
+         1  0.499999               233.0  one grid point below capacity
+         2  0.499998               467.0  
+        10  0.499990              2351.8  
+       100  0.499905             23824.8  
+      4096  0.496094            997641.2  CRYSTAL break radius
+      4157  0.496036           1012587.5  GAS break radius = the flagship's delta*
+
+  b*log2(q) - log2 C(r,b) > 0 for EVERY b >= 1 (it is 233 at b = 1 and
+  grows), so the squeeze is EXACT at b = 0 and VACUOUS at every b >= 1.
+
+VERDICT KEY: if 'packing' or 'nestedJ' is the binding column at every
+t < r, then the identity adds nothing below capacity and the previous
+round's 'the LP could bite' line is WRONG and must be corrected.
