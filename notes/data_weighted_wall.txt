@@ -1,0 +1,74 @@
+==============================================================================
+PART 1 -- exact ingredients
+==============================================================================
+  log2 C(127,64)  = 123.1714   (comb main term f_1)
+  entropy threshold p0 = 2^128*C(127,64):  log2 p0 = 251.1714
+  f_17  = C(111,56)  log2 =  107.267
+  f_19  = C(109,55)  log2 =  105.280
+  f_21  = C(107,54)  log2 =  103.293
+  f_27  = C(101,51)  log2 =   97.335
+  f_65  = C(63,32)  log2 =   59.669
+  f_85  = C(43,22)  log2 =   39.936
+
+==============================================================================
+PART 2 -- the new floor from theta shells + orbit quantization
+==============================================================================
+  log2 p = 251.171:  p^(2/m) =  15.185,  shell(26) =   216.8 < 256 <= shell(27) =   266.7   ->  lambda_1^2 >= 27
+  log2 p = 252.150:  p^(2/m) =  15.347,  shell(27) =   251.4 < 256 <= shell(28) =   308.5   ->  lambda_1^2 >= 28
+  log2 p = 254.000:  p^(2/m) =  15.657,  shell(27) =   225.3 < 256 <= shell(28) =   275.4   ->  lambda_1^2 >= 28
+  log2 p = 256.000:  p^(2/m) =  16.000,  shell(28) =   244.2 < 256 <= shell(29) =   297.1   ->  lambda_1^2 >= 29
+  (banked sparsity floor was 16; the no-go lambda_1^2 >= 121 stays out of reach:
+   shell(120) at 252.15 = 2^35.4 -- consistent with ACC.THETA.FLOOR)
+
+==============================================================================
+PART 3 -- the damage-theta sum and the margin sweep
+==============================================================================
+  at the critical rung (log2 p = 252.15): floor q0 = 28, t >= 18.4
+  leading terms (t, log2 shell, log2 f_t, log2 damage):
+     t= 19     8.48 +   105.28 =   113.76
+     t= 21     9.20 +   103.29 =   112.50
+     t= 23     9.92 +   101.31 =   111.23
+     t= 25    10.63 +    99.32 =   109.95
+     t= 27    11.34 +    97.33 =   108.67
+     t= 29    12.04 +    95.35 =   107.39
+  TOTAL damage bound: 2^114.54
+
+    log2 p   leftover=eps*p-C    damage   MARGIN
+   251.171               -inf    115.89     -inf
+   251.300            119.748    115.87     3.87
+   251.500            121.204    115.86     5.35
+   252.000            122.805    114.55     8.25
+   252.150            123.128    114.54     8.59
+   253.000            124.523    114.45    10.07
+   254.000            125.781    114.36    11.42
+   256.000            127.948    114.17    13.78
+
+  provable-side sliver: argument closes for log2 p > 251.1806
+  i.e. p > p0 * (1 + 2^-7.29)   [relative width 2^-7.29]
+
+==============================================================================
+PART 4 -- union-bound audit of the UNWEIGHTED wall (uniform pricing)
+==============================================================================
+  uniform damage pricing M_v = leftover(252.15)/1024 = 2^113.13
+  B(p) = leftover(p)/M_v; orbit rate mu(p) = 3^128/(256 p)
+    log2 p       B(p)  orbits k  log2 P(viol)  log2 #primes/oct  log2 E[bad]
+    251.30       98.3         1         -56.4             224.9        168.4
+    251.70      466.9         2        -114.6             225.3        110.6
+    252.00      818.7         4        -233.1             225.6         -7.5
+    252.14     1009.6         4        -233.6             225.7         -8.0
+    252.50     1594.8         7        -415.7             226.0       -189.6
+    253.00     2692.5        11        -664.6             226.5       -438.1
+  -> E[bad] crosses 1 near log2 p = 252.14: the 'critical rung' is the
+     heuristic safety boundary of the UNIFORM pricing, not of the wall itself.
+
+==============================================================================
+PART 5 -- m=16 validation against measured data (exceptional-primes note)
+==============================================================================
+  p ~ 2.0e6 (lambda=21.5 window): p^(2/m) = 6.132, predicted floor lambda_1^2 >= 7  |  MEASURED min support = 7  (TIGHT MATCH)
+  predicted max inflation <= 1 + 907453.3/6435 = 142.018  |  MEASURED max = 1.0802  (BOUND HOLDS)
+
+==============================================================================
+PART 6 -- the heuristic sliver (where uniform delta* fails, if it does)
+==============================================================================
+  single-collision max damage f_19 = 2^105.28; sliver relative width 2^-17.89
+  E[wt<=19 collision per prime] = 2^-158.0; primes in sliver = 2^206.8; E[bad primes] = 2^48.9
