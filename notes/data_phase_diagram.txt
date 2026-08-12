@@ -1,0 +1,17 @@
+VALIDATION -- reproduce the paper's Table 6 (s = 1 row) from Thm 4.18
+  KoalaBear^6, n=2^21, k=2^20, |B|=2^30.99: CA broken (>=1-2^-128) down to gap b=67460, delta* = 0.4678  (paper's Table 6: 0.468)
+
+FLAGSHIP -- prime field, n = 2^20, k = 2^19, B = F = F_p
+    log2 p  gas break j  crystal j   binding corpus safe j  eps_ca there
+   251.171       520115     520192       GAS        520191    1-2^-19221
+   252.150       520132     520192       GAS        520191    1-2^-15209
+   254.000       520162     520192       GAS        520191     1-2^-7627
+   255.000       520178     520192       GAS        520191     1-2^-3529
+   255.955       520194     520192   CRYSTAL        520191    not broken
+   256.000       520194     520192   CRYSTAL        520191    not broken
+
+RATE TABLE -- gas gap (Thm 4.18) vs crystal gap (coset u*) at log2 p = 252.15
+  rho=0.5     gas gap=  4156  crystal gap=  4096   binding: GAS   (corpus delta* = 1-rho-1/256-1/n REFUTED by gas)
+  rho=0.25    gas gap=  3393  crystal gap=  4096   binding: CRYSTAL   (corpus delta* = 1-rho-1/256-1/n stands (crystal-ruled))
+  rho=0.125   gas gap=  2284  crystal gap=  4096   binding: CRYSTAL   (corpus delta* = 1-rho-1/256-1/n stands (crystal-ruled))
+  rho=0.0625  gas gap=  1423  crystal gap=  2048   binding: CRYSTAL   (corpus delta* = 1-rho-1/512-1/n stands (crystal-ruled))
