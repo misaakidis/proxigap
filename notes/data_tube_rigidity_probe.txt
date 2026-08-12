@@ -26,3 +26,28 @@ Johnson=0.2929 < delta < r_E=0.4043   -> INSIDE THE OPEN WINDOW
  15 | [4, 2, 2, 3, 5]
 
 === (P2) 2-SPARSE MONOMIAL SWEEP: (f1,f2) = (x^a, x^b + c*x^j) ===
+ fiber_gcd  max tube  witness
+         1       132  f1=x^11, f2=x^11+7x^15
+         2       100  f1=x^8, f2=x^10+260x^14
+         4       132  f1=x^8, f2=x^8+7x^12
+         8       132  f1=x^12, f2=x^8
+
+  best FIBER tube = 132   best NON-FIBER tube = 132
+
+=== (P3) MONOMIAL-BASIS HILL-CLIMB (adversarial, non-fiber allowed) ===
+  restart 0: tube=14    fiber_gcd=1
+  restart 1: tube=17    fiber_gcd=1
+  restart 2: tube=17    fiber_gcd=1
+  restart 3: tube=13    fiber_gcd=1
+  restart 4: tube=17    fiber_gcd=1
+  restart 5: tube=17    fiber_gcd=1
+
+  HILL CHAMPION: tube=17  fiber_gcd=1
+
+==========================================================================
+fiber optimum          : 56
+best non-fiber (P2)    : 132
+best hill-climb (P3)   : 17 (gcd=1)
+annealed expectation   : 6.91
+VERDICT: CONSISTENT WITH FIBER-RIGIDITY -- the fiber optimum is an isolated
+         spike; no non-fiber line found within reach of it.

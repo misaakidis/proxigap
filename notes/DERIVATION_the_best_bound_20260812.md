@@ -196,10 +196,16 @@ and it sits at radius `1−r/s`, which equals `r_E` when `C(s,r) = ε*q` (§2.5)
 > **Fiber-Rigidity Lemma (conjecture).** Let `𝒞 = RS[𝔽,ℒ,k]`, `ℒ` smooth of size `n`, `𝔽` prime,
 > and `ℓ = {f₁+γf₂}` any line. If `T(ℓ,δ) ≥ n^C` for a large constant `C`, then there is a nonzero
 > `2`-power subgroup quotient `π : ℒ → G` (`|G| = s`) such that, after subtracting a codeword
-> (§3 Case B), **`f₂` factors through `π`** (`f₂` constant on `π`-fibers) and `δ ≥ 1 − r_E^{(s)}`
-> lies at a fiber-counting radius. Equivalently: **a superpolynomial tube forces the direction
-> `f₂` into the [KKH26] fiber form, and that form cannot produce a superpolynomial tube below
-> `r_E`.**
+> (§3 Case B) **and applying some `σ ∈ Aut(𝒞,ℒ)`**, **`σf₂` factors through `π`** (constant on
+> `π`-fibers) and `δ ≥ 1 − r_E^{(s)}` lies at a fiber-counting radius. Equivalently: **a
+> superpolynomial tube forces the direction into the [KKH26] fiber form *up to automorphism*, and
+> that form cannot produce a superpolynomial tube below `r_E`.**
+>
+> **The "up to `Aut`" is not cosmetic — it was forced by experiment** (`RESULT` §2b). `Aut(𝒞,ℒ)`
+> contains the **reversal** `T(f)(x) = x^{k−1}f(1/x)`, which maps `𝒞 → 𝒞`, is Hamming-isometric,
+> and acts on monomials by `x^j ↦ x^{k−1−j}`; the tube is `Aut`-invariant while the raw monomial
+> support is not. A measured "non-fiber" line of tube 132 at `n=16` turned out to be the reversal
+> of a fiber line of the same tube.
 
 With §2.4 this gives `ε_mca(𝒞,δ) ≤ poly(n)/q ≤ ε*` for all `δ ≤ r_E − Θ̃(1/n)`, hence
 `δ* = r_E − Θ̃(1/n)` — the best possible (matching §1). ∎-conditional-on-5.2

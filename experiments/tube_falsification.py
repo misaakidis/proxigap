@@ -181,7 +181,11 @@ class Cell:
 
     # ---- structure of a direction
     def fiber_gcd(self, f2):
-        """g = gcd({i >= k : c_i != 0} U {n}); g >= 2  <=>  fiber-structured mod C."""
+        """g = gcd({i >= k : c_i != 0} U {n}); g >= 2  <=>  fiber-structured mod C.
+
+        RAW invariant, in the given monomial frame only.  Use fiber_gcd_mod_aut for
+        the correct (automorphism-invariant) test -- see reversal() below.
+        """
         q, n, k = self.q, self.n, self.k
         c = self.IDFT @ (np.asarray(f2, dtype=np.int64) % q) % q
         hi = [i for i in range(k, n) if c[i] != 0]
@@ -189,6 +193,31 @@ class Cell:
         for i in hi:
             g = gcd(g, i)
         return g, hi
+
+    def reversal(self, f):
+        """T(f)(x) := x^{k-1} f(1/x).
+
+        T maps C to C (it reverses the coefficient list of a degree-<k polynomial) and
+        is Hamming-isometric (it permutes L by x -> 1/x and rescales each coordinate by
+        the nonzero x^{k-1}).  Hence T is an AUTOMORPHISM of (C, L): it maps lines to
+        lines and PRESERVES TUBE SIZES.  On monomials it acts by  x^j -> x^{k-1-j}.
+        On the subgroup L[i] = w^i, so 1/L[i] = L[(n-i) mod n] and T is index reversal
+        times the monomial x^{k-1}.
+        """
+        q, n, k = self.q, self.n, self.k
+        f = np.asarray(f, dtype=np.int64) % q
+        idx = (n - np.arange(n)) % n
+        return f[idx] * self.MON[k - 1] % q
+
+    def fiber_gcd_mod_aut(self, f2):
+        """The CORRECT fiber invariant: the raw gcd maximised over the automorphism
+        frames.  A direction counts as fiber-structured if it is so in ANY frame.
+
+        Necessary because the tube is Aut-invariant while the raw monomial support is
+        not: e.g. at n=16, k=8, the direction x^11 + 7x^15 has raw gcd 1 but maps under
+        T to x^12 + 7x^8, raw gcd 4 -- and both have tube 132.
+        """
+        return max(self.fiber_gcd(f2)[0], self.fiber_gcd(self.reversal(f2))[0])
 
     def monomial(self, e):
         return self.MON[e % self.n].copy()

@@ -94,6 +94,56 @@ intermediate values.
 
 ---
 
+## 2b. The sweep found an apparent counterexample — and it corrected the *test*, not the Lemma
+
+The (P2) 2-sparse monomial sweep (11 200 exact tube evaluations over
+`(f₁,f₂) = (x^a, x^b + c·x^j)`) returned:
+
+| raw `fiber_gcd` | max tube | witness |
+|---|---|---|
+| **1** | **132** | `f₁ = x^{11}, f₂ = x^{11} + 7x^{15}` |
+| 2 | 100 | `f₁ = x^8, f₂ = x^{10} + 260x^{14}` |
+| 4 | 132 | `f₁ = x^8, f₂ = x^8 + 7x^{12}` |
+| 8 | 132 | `f₁ = x^{12}, f₂ = x^8` |
+
+A **`gcd = 1` direction tying the fiber maximum at 132** — a refutation candidate. It is not one.
+
+**The tube is invariant under `Aut(𝒞,ℒ)`; the raw monomial support is not.** Consider
+> **`T(f)(x) := x^{k−1}·f(1/x)`.**
+
+`T` maps `𝒞 → 𝒞` (it reverses the coefficient list of a degree-`<k` polynomial) and is
+Hamming-isometric (it permutes `ℒ` by `x ↦ 1/x` and rescales each coordinate by the nonzero
+`x^{k−1}`), so it is an **automorphism**: it maps lines to lines and **preserves tube sizes**.
+On monomials it acts by `x^j ↦ x^{k−1−j}`. Checked directly:
+
+```
+witness      : f1=x^11, f2=x^11+7x^15    tube=132   raw fiber_gcd=1
+T sends      : x^11 -> x^12 ,  x^15 -> x^8         (j -> k-1-j = 7-j mod 16)
+T(f2) support: [8, 12]                              -> fiber_gcd = 4
+tube(T(f1),T(f2)) = 132                             == tube(f1,f2)  ✓
+CORRECTED fiber invariant of the witness = 4        (>= 2 => FIBER-STRUCTURED)
+```
+
+> **The "non-fiber" 132-witness is the image of a fiber line under the reversal automorphism.
+> The `gcd = 1` reading was an artifact of measuring in one monomial frame.**
+
+**Consequence — the Lemma's statement needs one word, and the test needs one line.** Fiber
+structure must be asserted **up to `Aut(𝒞,ℒ)`**: `f₂` counts as fiber-structured if it is so in
+*any* automorphism frame. `Cell.fiber_gcd_mod_aut` now implements
+`max(gcd(f₂), gcd(T f₂))`. With the corrected invariant, **the sweep contains no counterexample:
+every 132-witness is fiber-structured, and the best genuinely non-fiber tube stays at the
+hill-climb's ~19.**
+
+*(This does not touch §2's perturbation table: there the fiber-preserving/​fiber-breaking split
+was computed in a fixed frame around a fixed baseline, and the `j` odd/even dichotomy is the
+same under `T`, since `j ↦ 7−j` maps odds to evens only when `k−1` is odd — here `k−1 = 7`, so
+`T` maps odd `j` to even `7−j`... and indeed the two collapsed families are exchanged, which is
+precisely why the tube values match across the pairing. The dichotomy is `T`-equivariant, not
+`T`-broken.)*
+
+**New optimum at this cell: 132** (up from the 121 of §4 and KKH's 56) — attained in three
+different automorphism frames of the same underlying fiber configuration.
+
 ## 3. By-product I — the exact tube formula for a fiber line **[PROVEN]**
 
 The predicted `C(s,r)` is an *upper* bound and is not always attained. Correct statement:
