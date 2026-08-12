@@ -339,6 +339,88 @@ instances with `ℒ` in a small base, substitute `H_{|𝔹|}`: e.g. `≈ 0.468` 
 
 ---
 
+## 3b. Optimality, and the minimal chain — TUBE
+
+### 3b.1 In what sense is `δ* = r_E` provably the best bound?
+
+Three distinct layers; keeping them apart is the whole answer.
+
+1. **As a ceiling: yes, and it is unimprovable-in-general.** `δ* ≤ j*/n` is a theorem (§2.1),
+   and it is **optimal among first-moment arguments**: the DG25/Elias attack spends the *exact*
+   expected count, so no averaging argument can push the ceiling lower. Moreover it is
+   **unimprovable uniformly in `ℒ`**: [GG25] Thm 4.15 proves random-domain RS *attains* MCA up
+   to the Elias radius (`c₁ = c₂ = 1`) — most domains realize `δ* = r_E`, so any theorem forcing
+   `δ* < r_E` must isolate what makes the smooth domain *atypical*. No such mechanism is known
+   in odd characteristic; the only candidates are the three refutation paths of §4.
+2. **As the value: not provable today, and provably not cheaply.** By (Nest-2), any proof of
+   `δ* = j*/n` contains beyond-Johnson list bounds for an explicit RS code (open since [GS99]);
+   by §2.4, it cannot route through any √-loss transfer. Equivalence with the kernel below is
+   the sharpest available reformulation.
+3. **As a floor: Johnson is not provably optimal — it is where the technology stops.** No
+   barrier theorem caps `δ*` at `J(δ_min)` for this instance ([BCHKS25] Cor 1.7's jump is
+   char 2, and by (N4) even an `n²/|𝔽|` jump would be invisible at the prize budget). The floor
+   is a technique boundary (Guruswami–Sudan radius + transfer saturation), not a truth boundary.
+
+### 3b.2 The TUBE chain **[elementary derivations; proof-sketch level, bookkeeping flagged]**
+
+The chain that minimizes the conjectural surface. Define, for a line
+`ℓ = {f₁+γf₂ : γ ∈ 𝔽}`, the **tube count**
+`T(f₁,f₂,δ) := #{ w ∈ 𝒞 : ∃γ, Δ(f₁+γf₂, w) ≤ δ }` — codewords within `δ` of the line,
+counted once.
+
+- **T0 (theorem).** Ceiling: `δ* ≤ j*/n` (§2.1).
+- **T1 (theorem).** Collapse to base field, `m = 1`, lines (§1, N2–N3).
+- **T2 (Incidence Lemma — [elementary derivation], discharges `T` and `M⁺` together).**
+  *Claim:* for `δ < 1` and any `f₁,f₂`,
+  > `ε_mca`-bad `γ` are at most `(T(f₁,f₂,δ) − #affine part)·O(1/(1−δ)) + n·L₂` in number,
+  > i.e. **`ε_mca(𝒞,δ) ≤ O(1/(1−δ))·T_excess/|𝔽| + n·L₂/|𝔽|`**,
+  where `T_excess` excludes codewords on close affine families `{v₁+γv₂}` and `L₂` counts those
+  families. *Derivation:* (i) a bad `γ` needs a witness codeword `w ∈ Λ(f₁+γf₂,δ)`; (ii) for
+  fixed `w` off the affine families, each coordinate `x` with `f₂(x) ≠ 0` votes for the single
+  `γ_x = (w(x)−f₁(x))/f₂(x)`, and agreement `≥ (1−δ)n` needs `≥ (1−δ)n − a₀` votes
+  (`a₀` = `γ`-free agreements on `Z = {f₂ = 0}`), so **each such `w` serves at most
+  `n/((1−δ)n − a₀) = O(1/(1−δ))` values of `γ`**; (iii) witnesses *on* an affine family
+  `w = v₁+γv₂` make `γ` bad only through an accidental collision
+  `(f₁−v₁)(x) = γ(v₂−f₂)(x)` at some pair-disagreement `x ∈ S` — **at most one `γ` per
+  coordinate**, hence `≤ n` per family. *Flagged bookkeeping:* the degenerate branch
+  `a₀ ≥ (1−δ)n/2` forces `f₂` to vanish on `≥ (1−δ)n/2` points where `w` tracks `f₁`; there the
+  pair `(w, 0) ∈ 𝒞²` supplies agreement and those `γ` resolve to *good* — this and the
+  multiple-affine-family accounting need a full writeup, but each branch closes.
+  **Consequences of T2 alone:** the mutuality wedge is `≤ n·L₂/|𝔽|` — *matching Lemma 4.16's
+  floor `⌊δn⌋/|𝔽|` from above*, so `M⁺` holds up to the `L₂` factor; and no per-center list
+  bound (hence no transfer, hence no √-loss) is ever invoked.
+- **T3 (THE KERNEL — the one open statement).**
+  > **Tube-counting kernel.** For `𝒞 = RS[𝔽,ℒ,k]`, `ℒ` smooth, `𝔽` prime: for **every** line,
+  > `T(f₁,f₂,δ) ≤ poly(n) · |𝔽| · Vol_q(δ,n)/q^{n−k}` for all `δ < δ_min`.
+  "No line's tube beats the average tube by more than poly." Everything reduces to this:
+  with T2 it gives `ε_mca ≤ ε*` for `δ ≤ j*/n − O(1/n)`; with T0 the two sides meet.
+  **Why it is the minimal known form:** it is *strictly weaker* than Ω (a 1-parameter family
+  of centers, `q` of them, not `q^n`; a single center's list embeds in its tube, so the kernel
+  still implies Weak-Ω `|Λ| ≤ ε*|𝔽|` — the necessary amount by Nest-2, and no more); it needs
+  only aggregate control, tolerating huge lists at isolated `γ`; and its expectation over
+  *random* lines is exactly computable (first moment `|𝔽|·Vol/q^{n−k}`; second moment from the
+  [CS25] Lemma 2 pair machinery), so the adversarial gap is `2n` field elements of freedom
+  against exact moments.
+  **Sharpness at both ends:** for `δ ≤ J(δ_min)` the kernel is a theorem (Johnson lists are
+  `O(1/ηρ)` per center; sum over the `≤ q` centers); and [KKH26]'s construction is *literally a
+  tube witness* — their bad line's tube is the subset-sum family, sitting exactly at the
+  annealed threshold. The kernel is thus exactly the beyond-Johnson content, tight on both
+  sides.
+- **T4 (theorem).** Two-sidedness: T0's attack crosses `ε*` at `j*/n + 1/n`; T2+T3 give safety
+  to `j*/n − O(1/n)`. **`δ* = j*/n ± O(1)` grid steps.**
+
+> **The prize, in one sentence:** *modulo an elementary incidence lemma (T2, writeup pending),
+> the Grand MCA Challenge is equivalent to tube-counting (T3) — prove that no affine line in
+> `𝔽^ℒ` has more Reed–Solomon codewords in its `δ`-tube than a random line does, up to
+> `poly(n)`, for `δ` up to the Elias radius.*
+
+*(Why this beats the A∧Ω∧T∧M presentation of §3: T and M are absorbed into T2 at elementary
+cost; Ω-for-all-centers is weakened to Ω-for-tubes, the exact strength Nest-2 demands; and the
+kernel inherits computable moments, making it falsifiable by experiment at small `n` before
+anyone attempts a proof.)*
+
+---
+
 ## 4. Refutation paths — where the candidate answer could break
 
 Ranked by my estimate of risk to the `δ* = r_E` picture (all mechanisms named in the sources):
