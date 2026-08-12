@@ -1,0 +1,62 @@
+n = 2^20 = 1048576, rho = 0.5, u* = 256, security = 128 bits
+
+C1/C2: the two break gaps, as functions of log2 p
+     log2 p   delta_gas    b_gas  b_crystal    binds
+    251.170    0.496019   4174.1     4096.0      GAS
+    252.150    0.496035   4157.8     4096.0      GAS
+    254.000    0.496064   4127.6     4096.0      GAS
+    255.000    0.496079   4111.4     4096.0      GAS
+    255.955    0.496094   4096.0     4096.0      GAS
+    256.000    0.496094   4095.3     4096.0  CRYSTAL
+    260.000    0.496154   4032.3     4096.0  CRYSTAL
+
+  BANKED (ACC.PHASE): gas gap 4157 at log2 p = 252.15, crystal gap 4096,
+  rho = 1/2 is GAS, phase boundary at 2^255.955.
+
+C3: the threshold, and an audit of the printed expression
+  H_2(delta) at the gas break            = 0.999955
+  log2(p)/u* + 128/n   [my derivation]   = 0.985083
+  u* * log2(p)/n       [as PRINTED]      = 0.061560   <-- ?
+  gas binds? H_2 > log2(p)/u* + 128/n : True
+
+  exact boundary: solve H_2(delta) = log2(p)/u* + 128/n for log2 p
+    log2 p* = 255.957   (banked: 255.955;  naive u* = 256)
+
+TEMPERATURE, both gases, in the same units (energy = an integer gap,
+so kT is dimensionless and the two ARE comparable):
+  Wolf  (energy = prime gap d)     kT = ln N   -> 174.7 at N = p
+  ours  (energy = agreement gap b) kT = 1/ln q -> 0.00572
+  CHOICE-FREE FORM: Wolf's kT = ln N > 1 for every N > e;
+                    ours   kT = 1/ln q < 1 for every q > e.
+  The two gases sit on OPPOSITE SIDES OF UNIT TEMPERATURE, always.
+
+=== OUR PARTITION FUNCTION, EXACTLY ===
+  Z = Vol_q(r,n)/q^r = sum_b C(n,r-b) q^-b (1-1/q)^{r-b}
+  degeneracy g(b) = C(n,r-b), Boltzmann weight q^-b, beta = log2 q.
+  Ground state b = 0 is the CAPACITY radius.  THERE ARE TWO DISTINCT
+  EXCITATIONS AND THEY HAVE DIFFERENT PRICES -- do not conflate them:
+    ZERO-MODE  : put a zero at one of the r support sites.
+                 E = log2 q, S = log2 r  ->  F_zero = log2 q - log2 r.
+                 This is the r/q in ACC.COSETID's squeeze.
+    RADIAL     : b -> b+1, shrink the radius by one grid point.
+                 E = log2 q, S = log2[C(n,r-b-1)/C(n,r-b)] ~ 0 at rho=1/2
+                 because C(n,j) is FLAT at its maximum j = n/2.
+                 ->  F_radial = log2 q, UNSUBSIDISED.
+          n  log2 q    F_zero   F_radial  exact -log2(Z/g0 - 1)
+         64      64     59.00      64.04                 64.044
+         64     252    247.00     252.04                252.044
+       1024      64     55.00      64.00                 64.003
+       1024     252    243.00     252.00                252.003
+    1048576      64     45.00      64.00            (too large)
+    1048576     252    233.00     252.00            (too large)
+
+  -> the 'exact' column matches F_radial (252.044 at n=64: log2 q minus
+     log2[C(n,r-1)/C(n,r)] = 252 - log2(32/33)), NOT F_zero.
+  -> F_zero = 252 - 19 = 233 at the flagship, and THAT is the number in
+     ACC.COSETID's squeeze 2^-233, in ACC.SQUEEZEWIDTH's one-grid-point
+     bound 2^+233, and in the '252:19 exchange rate'.  The two prices are
+     different objects: the squeeze is a ZERO-MODE statement, the
+     partition-function ratio is a RADIAL one.
+  -> AND THE REASON F_radial IS UNSUBSIDISED IS THE SAME REASON rho = 1/2
+     IS ACC.PHASE's UNIQUE GAS RATE: C(n,j) is maximal and hence FLAT at
+     j = n/2, so the radial move buys no positional entropy.  One cause.
