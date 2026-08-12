@@ -315,4 +315,6 @@ if __name__ == "__main__":
     elif which == "n32b":
         run_cell(32, 577, 8, n_random=12, hill_restarts=0, hill_steps=0, seed=4)
     elif which == "n64":
-        run_cell(64, 193, 4, n_random=40, hill_restarts=1, hill_steps=30, seed=5)
+        # C(64,4) = 635376 subsets per tube evaluation (~16 s), so the budget is
+        # spent on the fiber lines + an annealed check + the quantization check.
+        run_cell(64, 193, 4, n_random=8, hill_restarts=0, hill_steps=0, seed=5)
