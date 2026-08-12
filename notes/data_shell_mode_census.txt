@@ -1,0 +1,34 @@
+
+======================================================================
+ u = 2^4 = 16   |P| = 8   orbits = 5 (expect t+1 = 5)
+======================================================================
+  orbit sizes by v2: {4: 1, 0: 8, 1: 4, 2: 2, 3: 1}
+  (A) mult by conductor 2^f:
+      f= 0  #chars=   1  mult={5}   predicted 5
+      f= 2  #chars=   1  mult={3}   predicted 3
+      f= 3  #chars=   2  mult={2}   predicted 2
+      f= 4  #chars=   4  mult={1}   predicted 1
+      multiplicity law mult = t - f + 1: HOLDS
+  (D) sum of multiplicities = 16 (expect u = 16);  mult(triv) = 5 = #orbits = 5
+  (B) site census == row census (self-dual): YES
+  (C) live (odd-row) sector: multiplicities [1], #chars=8, dim=8  -> REGULAR REP
+
+======================================================================
+ u = 2^5 = 32   |P| = 16   orbits = 6 (expect t+1 = 6)
+======================================================================
+  orbit sizes by v2: {5: 1, 0: 16, 1: 8, 2: 4, 3: 2, 4: 1}
+  (A) mult by conductor 2^f:
+      f= 0  #chars=   1  mult={6}   predicted 6
+      f= 2  #chars=   1  mult={4}   predicted 4
+      f= 3  #chars=   2  mult={3}   predicted 3
+      f= 4  #chars=   4  mult={2}   predicted 2
+      f= 5  #chars=   8  mult={1}   predicted 1
+      multiplicity law mult = t - f + 1: HOLDS
+  (D) sum of multiplicities = 32 (expect u = 32);  mult(triv) = 6 = #orbits = 6
+  (B) site census == row census (self-dual): YES
+  (C) live (odd-row) sector: multiplicities [1], #chars=16, dim=16  -> REGULAR REP
+
+======================================================================
+ u = 2^6 = 64   |P| = 32   orbits = 7 (expect t+1 = 7)
+======================================================================
+  orbit sizes by v2: {6: 1, 0: 32, 1: 16, 2: 8, 3: 4, 4: 2, 5: 1}
