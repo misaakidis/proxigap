@@ -238,6 +238,64 @@ character machinery is exactly aimed here; the honest gap is a *quantitative* ve
 "`n^C` vanishing polynomials of density-`(1−2δ)` sets, closed under multiplication by `f₂`, ⟹ their
 root-sets are unions of `≥ (1−δ)s` cosets of a common 2-power subgroup." Proving that is the prize.
 
+### 5.3b THE STEP, stated as a standalone problem — and why it must be a *structure* theorem
+
+**Two distances, not to be confused.**
+
+| distance | size at `ρ=1/2, n=2^20, b=255` | status |
+|---|---|---|
+| capacity `−` proved ceiling `r_E` | `H₂(r_E)/b = 0.0039` = **4113 grid steps** | **THEOREM** — `δ*` provably cannot be here (Elias) |
+| proved ceiling `r_E` `−` proved floor Johnson | `0.2032` = **213 000 grid steps** | **OPEN** — this is the entire prize |
+
+So the program is **not** "one step from capacity". It is: *the ceiling* is proved to sit
+`H₂(δ)/log₂|𝔽|` below capacity (and that offset is unreachable, not unproved); the *safety side*
+is proved only to Johnson, ≈ 50× further from capacity than the ceiling is. **"One step" is
+accurate only in the sense of *one lemma*** — §5.2 — which if proved closes all 213 000 steps at
+once and pins `δ*` to `±1`.
+
+**The step, extracted.** Let `ℒ` be the 2-power subgroup of order `n` in `𝔽_p^×`,
+`𝒞 = RS[𝔽_p,ℒ,k]`, and let `𝒲 ⊆ 𝒞` with `|𝒲| ≥ n^C` all lie in the `δ`-tube of a line
+`{f₁+γf₂}`, `δ < r_E`. Write `A_w` for `w`'s agreement set (`|A_w| ≥ (1−δ)n`) and `γ_w` for its
+witness. Two elementary facts organize everything:
+
+- **same witness** (`γ_w = γ_{w'}`): `w−w' ∈ 𝒞∖0` vanishes on `A_w ∩ A_{w'}`, so
+  `|A_w ∩ A_{w'}| ≤ k−1`. *(Classical; this is what Johnson exploits.)*
+- **different witness**: on `A_w ∩ A_{w'}`, `w − w' = (γ_w − γ_{w'})f₂`, i.e.
+  > **`f₂` agrees with the codeword `(w−w')/(γ_w−γ_{w'})` on `A_w ∩ A_{w'}`, a set of size
+  > `≥ (1−2δ)n`.**
+
+The second fact is the whole content of "a fat tube constrains the *direction*". But it is
+**quantitatively vacuous in the window**, and that is the crux: it exhibits a large list for `f₂`
+at radius `2δ`, and in the open window `2δ > 2·J(δ_min) > δ_min` — *past capacity*, where every
+word has huge lists for free. **This is the same doubling loss as [GCXK25]'s `√`-loss, seen from
+the other side, and it is why no counting argument can close the step.**
+
+> **THE STEP (rigidity of dense vanishing-polynomial families).** Let `ℒ` be the 2-power subgroup
+> of order `n` in `𝔽_p^×` and let `{A_i}_{i≤L}`, `L ≥ n^C`, be subsets of `ℒ` with `|A_i| ≥ (1−δ)n`
+> arising as above (so each `A_i ∩ A_j` carries an agreement of the *fixed* word `f₂` with a
+> codeword of `𝒞`). Then there exist a subgroup `H ≤ ℒ` of order `> 1` and `σ ∈ Aut(𝒞,ℒ)` such
+> that, after discarding `o(n)` points, **every `A_i` is a union of `H`-cosets** — and consequently
+> `σf₂` is constant on `H`-cosets and `δ` is a fiber radius `1 − r·|H|/n`.
+
+This is a **structure theorem on `ℤ/2^b`**, not a decoding theorem: the `A_i` are root sets of the
+vanishing polynomials `∏_{x∈A_i}(X−x)`, and the claim is that a dense, pencil-closed family of
+them must be subgroup-supported. Nearest known relatives, none sufficient:
+
+- **Lam–Leung** (`math/9511209`): weights of vanishing sums of `n`-th roots of unity lie in
+  `ℕp₁+…+ℕp_k`; for `n = 2^b` this forces *even weight only* — a parity constraint on each `A_i`,
+  not coset structure of the family.
+- **Freiman/Green–Ruzsa** structure theory gives coset structure from *additive* smallness; here
+  the hypothesis is multiplicative-and-incidence, so it does not apply off the shelf.
+- **[KKH26] Remark 5** ("different subsets give different vanishing polynomials") is exactly the
+  **converse** — it builds the dense family from cosets. The step is its rigidity direction, and
+  the experiment (`RESULT` §2, 80/80) says the converse is *sharp*: off the coset lattice the
+  family collapses immediately.
+
+**Why "up to `Aut`" is load-bearing.** `Aut(𝒞,ℒ)` contains the reversal `f(x) ↦ x^{k−1}f(1/x)`
+(monomials: `x^j ↦ x^{k−1−j}`), and a measured 132-tube line with raw `gcd = 1` was its image of a
+`gcd = 4` fiber line (`RESULT` §2b). Any proof attempt that fixes a monomial frame will produce
+false negatives at exactly this rate.
+
 ### 5.4 Falsification protocol [PROVEN to be decisive]
 
 The Lemma is checkable at small `n` before any proof attempt: at `n ∈ {16,32,64}`, `ℒ` a smooth
