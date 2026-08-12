@@ -1,0 +1,82 @@
+n = 2^20, log2 p = 252.15, eps* = 2^-128
+BAR TO BREAK THE PRIZE:  a > p*2^-128 = 2^124.15 scalars
+
+      rho      s      r  gap b=2n/s    log2 a  log2(a/p)  beats eps*  p>s^s?
+
+   0.2500     32     10       65536      13.0    -239.18       False    True
+   0.2500     64     18       32768      28.8    -223.34       False   False
+   0.2500    128     34       16384      60.5    -191.66       False   False
+   0.2500    256     66        8192     124.1    -128.07       False   False
+   0.2500    512    130        4096     251.6      -0.52        True   False
+   0.2500   1024    258        2048     507.2     255.00        True   False
+   0.2500   2048    514        1024    1018.7     766.51        True   False
+   0.2500   4096   1026         512    2042.2    1790.02        True   False
+   0.2500   8192   2050         256    4089.7    3837.52        True   False
+   0.2500  16384   4098         128    8185.2    7933.02        True   False
+   0.2500  32768   8194          64   16376.7   16124.52        True   False
+   0.2500  65536  16386          32   32760.2   32508.02        True   False
+   0.2500 131072  32770          16   65527.7   65275.52        True   False
+   0.2500 262144  65538           8  131063.2  130811.02        True   False
+   0.2500 524288 131074           4  262134.7  261882.52        True   False
+   0.2500 1048576 262146           2  524278.2  524026.02        True   False
+
+   0.1250     32      6       65536      13.0    -239.18       False    True
+   0.1250     64     10       32768      25.9    -226.21       False   False
+   0.1250    128     18       16384      51.7    -200.47       False   False
+   0.1250    256     34        8192     103.2    -148.91       False   False
+   0.1250    512     66        4096     206.7     -45.49        True   False
+   0.1250   1024    130        2048     413.9     161.74        True   False
+   0.1250   2048    258        1024     828.8     576.63        True   False
+   0.1250   4096    514         512    1659.0    1406.89        True   False
+   0.1250   8192   1026         256    3320.0    3067.89        True   False
+   0.1250  16384   2050         128    6642.5    6390.39        True   False
+   0.1250  32768   4098          64   13288.0   13035.88        True   False
+   0.1250  65536   8194          32   26579.5   26327.36        True   False
+   0.1250 131072  16386          16   53163.0   52910.82        True   False
+   0.1250 262144  32770           8  106330.4  106078.25        True   False
+   0.1250 524288  65538           4  212665.7  212413.59        True   False
+   0.1250 1048576 131074           2  425336.9  425084.79        True   False
+
+   0.0625     32      4       65536      10.8    -241.32       False    True
+   0.0625     64      6       32768      19.8    -232.36       False   False
+   0.0625    128     10       16384      37.1    -215.01       False   False
+   0.0625    256     18        8192      71.7    -180.47       False   False
+   0.0625    512     34        4096     140.9    -111.25        True   False
+   0.0625   1024     66        2048     279.6      27.47        True   False
+   0.0625   2048    130        1024     557.5     305.31        True   False
+   0.0625   4096    258         512    1113.6     861.44        True   False
+   0.0625   8192    514         256    2226.3    1974.17        True   False
+   0.0625  16384   1026         128    4452.3    4200.11        True   False
+   0.0625  32768   2050          64    8904.6    8652.49        True   False
+   0.0625  65536   4098          32   17809.9   17557.75        True   False
+   0.0625 131072   8194          16   35620.9   35368.77        True   False
+   0.0625 262144  16386           8   71243.5   70991.31        True   False
+   0.0625 524288  32770           4  142489.0  142236.89        True   False
+   0.0625 1048576  65538           2  284980.7  284728.55        True   False
+
+=== BEST KKH-TEMPLATE GAP THAT ALSO CLEARS eps* , vs ACC.PHASE ===
+      rho   KKH gap   at s  log2 eps_mca  crystal    gas   binding mechanism
+   0.5000        --     --            --     4096   4157   (KKH unavailable)
+   0.2500      4096    512         -0.52     4096   3394             CRYSTAL
+   0.1250      4096    512        -45.49     4096   2285             CRYSTAL
+   0.0625      4096    512       -111.25     2048   1424                 KKH
+
+=== (L1) WHY rho = 1/2 IS STRUCTURALLY EXEMPT ===
+  s =    64: r = rho*s + 2 = 34, s/2 = 32  -> r > s/2, C(s/2, r) = 0
+  s =   256: r = rho*s + 2 = 130, s/2 = 128  -> r > s/2, C(s/2, r) = 0
+  s =  1024: r = rho*s + 2 = 514, s/2 = 512  -> r > s/2, C(s/2, r) = 0
+  s =  4096: r = rho*s + 2 = 2050, s/2 = 2048  -> r > s/2, C(s/2, r) = 0
+  rho <= 1/2 - 2/s ALWAYS, so the flagship rate 1/2 is out of scope for KKH.
+
+=== THE LADDER PENALTY: continuum optimum vs the dyadic rungs ===
+  bar: log2 a > 124.15
+
+      rho  s* (continuum)  ideal gap  dyadic s  actual gap  penalty  miss at 2^j below
+   0.2500             260       8065       512        4096    1.97x +0.07 bits at s=256
+   0.1250             312       6721       512        4096    1.64x +20.91 bits at s=256
+   0.0625             464       4519       512        4096    1.10x +52.47 bits at s=256
+
+  -> the attacker's ideal s* sits just ABOVE a power of two, so the dyadic
+     ladder forces a round-up to the next rung and HALVES the break gap.
+  -> SMOOTHNESS IS A QUANTIFIED DEFENCE against the KKH template, and at the
+     flagship the margin at rho = 1/4 is a fraction of a bit of field size.
