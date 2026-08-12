@@ -42,3 +42,10 @@ CELL  n=64  q=193  k=4  rho=0.0625   |subsets|=635376
 
 --- t=15  delta=0.7656  IN WINDOW (Johnson,r_E)
     FIBER: no construction lands on this t
+    RANDOM lines (8): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
+
+--- t=16  delta=0.7500  IN WINDOW (Johnson,r_E)
+    FIBER s=  8 m= 8 r= 2: tube=8       #close_gamma=25    jointly_close=False  fiber_gcd=8   [predicted C(s,r)=28]
+    RANDOM lines (8): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
