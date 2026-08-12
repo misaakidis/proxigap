@@ -1,0 +1,38 @@
+
+=== A: RS[F_13, mu_6, 3]  rho=0.500  Johnson t=1  capacity t=3  cosets=2197
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  1      0.033        1    30.096        [1, 6]        [1, 6]            1
+  2      1.016        3     2.952        [1, 2]        [1, 2]            3
+  3     16.747       20     1.194        [1, 3]        [1, 3]           20
+
+=== B: RS[F_19, mu_6, 3]  rho=0.500  Johnson t=1  capacity t=3  cosets=6859
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  1      0.016        1    62.927        [1, 6]        [1, 6]            1
+  2      0.724        3     4.141        [1, 2]        [1, 2]            3
+  3     17.730       20     1.128        [1, 3]        [1, 3]           20
+
+=== B2: RS[F_31, mu_6, 3]  rho=0.500  Johnson t=1  capacity t=3  cosets=29791
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  1      0.006        1   164.591        [1, 6]        [1, 6]            1
+  2      0.459        3     6.533        [1, 2]        [1, 2]            3
+  3     18.586       20     1.076        [1, 3]        [1, 3]           20
+
+=== C: RS[F_17, mu_8, 4]  rho=0.500  Johnson t=2  capacity t=4  cosets=83521
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  2      0.087        1    11.446     [1, 2, 8]     [1, 2, 8]            1
+  3      2.834        7     2.470           [1]           [1]            7
+  4     57.760       70     1.212     [1, 2, 4]     [1, 2, 4]           70
+
+=== D: RS[F_17, mu_8, 5]  rho=0.625  Johnson t=1  capacity t=3  cosets=4913
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  1      0.026        1    38.085        [1, 8]        [1, 8]            1
+  2      1.485        4     2.693        [1, 2]        [1, 2]            4
+  3     48.173       56     1.162           [1]           [1]           56
+
+=== E: RS[F_17, mu_8, 6]  rho=0.750  Johnson t=1  capacity t=2  cosets=289
+  t   annealed  Lam_max  max/mean  cyc-stab@max  grp-stab@max  max|generic
+  1      0.446        1     2.240        [1, 8]        [1, 8]            1
+  2     25.249       28     1.109        [1, 2]        [1, 2]           28
+
+VERDICT KEY: if 'max|generic' equals Lam_max, symmetry is NOT the
+mechanism -- the generic stratum already attains the maximum.

@@ -20112,6 +20112,25 @@
         "ACC.RUNGLADDER"
       ],
       "edges": []
+    },
+    "ACC.NOMIDDLE": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "fence": "SCOPE, HARD: n = 6, 8 against the flagship's 2^20, and the q-trend is three points at one (n,k). The ratio Lambda_max/annealed CAN exceed 1 substantially at large n and small radius -- that is exactly the crystal phase, where the comb construction lives -- so 'ratio -&gt; 1' is established only in the regime where the annealed count is LARGE, which is where the prize's radius sits but is not the whole diagram. The beyond-capacity rows with mean &lt; 1 show a rising ratio, but that is an ARTIFACT: max &gt;= 1 whenever any coset is occupied, forcing ratio &gt;= 1/mean, which grows with q for trivial reasons -- do not read those rows as evidence of concentration failing. Do NOT claim this settles the prize: it is a measurement at tiny n plus two proofs about what CANNOT work.",
+      "home": "notes/ORCH_the_middle_strata.md",
+      "home_anchor": "there aren't any — symmetry is not the mechanism",
+      "id": "ACC.NOMIDDLE",
+      "note": "This RETIRES the 'middle strata' programme that ACC.PHASE's closing analysis proposed (an inequality degrading the rigidity bound continuously in a center's distance from the comb). No such interpolation is needed because there is no partially-crystalline stratum carrying the maximum. Corroborating details: the fully symmetric coset (stabilizer n) is C itself and has Lambda = 1 -- minimum distance n-k+1 &gt; t makes it the WORST center, not the best; and at (17,8,4,t=3) the comb family supplies only C(3,2) = 3 codewords against a measured Lambda_max = 7, so the crystal construction is beaten by generic configurations already at n = 8. This is the third independent line pointing at delta* = the annealed (gas) radius, after ACC.CONCENTRATION (covering probability is Poisson) and the MDS hard-sphere argument (pair correlations cap at (k-1)/n). At the prize the annealed count exceeds the comb by 2^15461 against 2^123, so the crystal stops mattering there entirely. The residual open problem is cleaner than the middle-strata framing: bound the MAXIMUM coset weight-count of an MDS code above its MEAN, with no symmetry to exploit and no combinatorial route past Johnson -- the fourth appearance of 'the truth is the mean, and the proof needs the max'.",
+      "object": "delta star",
+      "statement": "THE MIDDLE STRATA DO NOT EXIST: symmetry is not the mechanism of the maximal list. (1) REFORMULATION [P]: c -&gt; e = w - c is a bijection from Lambda(w,delta) to the weight-&lt;=t vectors of the coset w + C, since e - e' = c' - c lies in C; hence Lambda_max is the MAXIMUM number of low-weight vectors in a coset and the annealed count is the AVERAGE of the same quantity -- the prize is a max-vs-mean question for coset weight distributions of an MDS code. (2) JOHNSON IS THE PAIRWISE PACKING BOUND [P]: distinct e, e' in a coset have wt(e-e') &gt;= n-k+1, so |supp ^ supp'| &lt;= 2t - (n-k+1); double-counting supports with convexity gives n-k+1 &lt;= 2t - t^2/n, i.e. delta &gt;= 1 - sqrt(rho), EXACTLY the Johnson radius, and the agreement-side count (|A ^ A'| &lt;= k-1) gives the same threshold and constant. Triple intersections add nothing (three distinct codewords agreeing on a common set would coincide there). So no moment method fed only 'agreement &lt;= k-1' can pass Johnson -- the code-side twin of ACC.DESIGN. (3) THE ALGEBRAIC CANDIDATE, REFUTED [M]: for smooth L = mu_n, RS is CYCLIC (syndrome s_j = ehat_j for j = k..n-1; the shift acts by s_j -&gt; g^{-j} s_j), so Z/n permutes cosets and they stratify by stabilizer order, combs having large stabilizer. PREDICTION: maximal lists sit at symmetric cosets. MEASURED, exhaustively over ALL q^{n-k} cosets at 6 cells (F_13/F_19/F_31 on mu_6 k=3; F_17 on mu_8 with k=4,5,6), with cyclic AND full shift-multiplier stabilizers: max restricted to the TRIVIAL-stabilizer stratum EQUALS Lambda_max in every cell at every radius, and at two cells -- including t=3 at (17,8,4), which is BEYOND Johnson -- the argmax is trivial-stabilizer ONLY. (4) POSITIVE FINDING [M]: at capacity, Lambda_max/annealed DECREASES with field size, 1.194 -&gt; 1.128 -&gt; 1.076 at q = 13, 19, 31, so where the annealed count is large the quenched maximum is the annealed mean times a constant tending to 1.",
+      "status": "THM",
+      "technique": "coset weight distribution; support double-counting; cyclic stabilizer stratification",
+      "track": "accident",
+      "used_by": [
+        "ACC.PHASE",
+        "ACC.CONCENTRATION"
+      ],
+      "edges": []
     }
   }
 }
