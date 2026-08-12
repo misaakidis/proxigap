@@ -56,6 +56,7 @@ def tnorm(v):
     return cur[0]
 
 def v2(n):
+    if n == 0: return -1          # H_1 - 1 = 0; guard, do not loop forever
     k = 0
     while n % 2 == 0: n //= 2; k += 1
     return k
@@ -94,13 +95,19 @@ print("\n" + "="*74)
 print("2. THE GROUND-STATE VECTORS  (lowest energy, per rung)")
 print("="*74)
 
-def ground(m, wmax):
-    """exhaustive over canonical v_0=1, weight<=wmax; return lowest-E vectors"""
+def ground(m, wmax, keep=8):
+    """exhaustive over canonical v_0=1, weight<=wmax; return lowest-E vectors.
+    Keeps only the running best `keep` so the sweep stays O(1) in memory."""
     best = []
     v = [0]*m; v[0] = 1
+    def push(E, ww, N):
+        if E <= 1e-12: return                     # drop the trivial flat ones
+        if len(best) < keep or E < best[-1][0]:
+            best.append((E, tuple(v), ww, N))
+            best.sort()
+            del best[keep:]
     def rec(pos, w):
-        E, ww, N = energy(v)
-        best.append((E, tuple(v), ww, N))
+        push(*energy(v))
         if pos == m or w == wmax: return
         for nxt in range(pos, m):
             for s in (1, -1):
@@ -108,8 +115,6 @@ def ground(m, wmax):
                 rec(nxt+1, w+1)
             v[nxt] = 0
     rec(1, 1)
-    best = [b for b in best if b[0] > 1e-12]      # drop the trivial flat ones
-    best.sort()
     return best
 
 for m, wmax in ((8, 8), (16, 6)):
@@ -122,17 +127,61 @@ for m, wmax in ((8, 8), (16, 6)):
         print(f"       support={supp} signs={sgn}")
 
 print("\n" + "="*74)
-print("3. THE LIFT LAW:  padding v from rung m to 2m squares the norm,")
-print("   fixes the weight, and therefore PRESERVES the energy exactly.")
+print("3. THE LIFT LAW.  The correct lift is DILATION v(x) -> v(x^2), not")
+print("   zero-padding.  Dilation squares the norm, fixes the weight, and")
+print("   therefore preserves the energy exactly.  Both maps are tested.")
 print("="*74)
-tests = [(1,0,1,1,0,1,1,0), (1,1,0,1,0,0,1,1), (1,0,0,1,1,1,0,1)]
-print(f"  {'v (m=8)':>26} {'N_8':>10} {'N_16':>14} {'N_8^2':>14} {'E_8':>9} {'E_16':>9}")
-for t in tests:
-    E8, w8, N8 = energy(list(t))
-    lifted = list(t) + [0]*8
-    E16, w16, N16 = energy(lifted)
-    ok = "OK" if N16 == N8*N8 and abs(E8-E16) < 1e-12 else "MISMATCH"
-    print(f"  {str(t):>26} {N8:>10} {N16:>14} {N8*N8:>14} {E8:>9.6f} {E16:>9.6f}  {ok}")
+
+def dilate(v):
+    out = [0]*(2*len(v))
+    for i, x in enumerate(v): out[2*i] = x
+    return out
+
+def pad(v):
+    return list(v) + [0]*len(v)
+
+tests = [(1,0,1,1,0,1,1,0), (1,1,0,1,0,0,1,1), (1,0,0,1,1,1,0,1),
+         (1,1,-1,1,1,0,0,-1)]
+for name, lift in (("DILATION v(x^2)", dilate), ("zero-pad", pad)):
+    print(f"\n  lift = {name}")
+    print(f"  {'v (m=8)':>26} {'N_8':>10} {'N_16':>16} {'N_8^2':>16} "
+          f"{'E_8':>9} {'E_16':>9}")
+    for t in tests:
+        E8, w8, N8 = energy(list(t))
+        E16, w16, N16 = energy(lift(list(t)))
+        ok = "OK" if N16 == N8*N8 and abs(E8-E16) < 1e-12 else "MISMATCH"
+        print(f"  {str(t):>26} {N8:>10} {N16:>16} {N8*N8:>16} "
+              f"{E8:>9.6f} {E16:>9.6f}  {ok}")
+
+print("\n" + "="*74)
+print("3b. THE NEW-PRIME PARTNER at rung u=32: the census found a weight-6")
+print("    state with N = 2*H_16 = 2*665857, degenerate with the dilated")
+print("    577-state at N = (2*H_8)^2.  They differ by exactly 2, which is")
+print("    the doubling recursion 2H_16 = (2H_8)^2 - 2.  Locate it.")
+print("="*74)
+target = 2*Hs[16]
+print(f"  target N = 2*H_16 = {target}")
+print(f"  dilated  N = (2*H_8)^2 = {(2*Hs[8])**2}   difference = "
+      f"{(2*Hs[8])**2 - target}")
+found = []
+v = [0]*16; v[0] = 1
+def scan(pos, w):
+    if abs(tnorm(v)) == target: found.append(tuple(v))
+    if pos == 16 or w == 6: return
+    for nxt in range(pos, 16):
+        for s in (1, -1):
+            v[nxt] = s
+            scan(nxt+1, w+1)
+        v[nxt] = 0
+scan(1, 1)
+print(f"  weight<=6 canonical vectors at m=16 with |N| = 2*H_16: {len(found)}")
+for f in found[:6]:
+    supp = [i for i, x in enumerate(f) if x]
+    E, w, N = energy(list(f))
+    print(f"    support={supp} signs={[f[i] for i in supp]}  E={E:.8f}")
+if found:
+    print("\n  is any of them a dilation (all-even support)?  ",
+          any(all(i % 2 == 0 for i, x in enumerate(f) if x) for f in found))
 
 print("\n" + "="*74)
 print("4. FORWARD PREDICTION for rung u=64 (m=32)")

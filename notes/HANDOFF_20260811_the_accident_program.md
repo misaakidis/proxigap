@@ -172,11 +172,23 @@ In priority order.
 theorem* — say so wherever it is used. (RIG′) is the orbit-count form; the tooling
 (`experiments/unit_lattice.py`, `unit_closure.py`, `rigidity_probe.py`) exists.
 
-**NEXT-2 — the 27.8 bits.** Thm 164 says the dual side is exhausted. The only opening is
-a **primal** constraint that is *weaker* than `λ_1 ≥ 11` but still bites — i.e. something
-that uses the ternary alphabet (`{0,±1}`, not a general box) in a way the theta bound
-throws away. The theta bound is alphabet-blind; the sparsity floor (W2) is not. **Combine
-them**: a theta count restricted to the weight-`≥16` shell has not been computed.
+**NEXT-2 — the 27.8 bits. ~~Combine the theta bound with the weight-≥16 shell.~~
+CLOSED 2026-08-12 — do not attempt.** See `notes/ORCH_the_energy_of_a_prime.md` §6
+(Thm 174, `ACC.MASSGAP.DEAD`). Two independent reasons:
+
+1. The Gaussian majorant `1_box(x) ≤ e^{π(m−‖x‖²)/s²}` is *decreasing* in `‖x‖`, so
+   restricting to the shell `w ≥ W` removes nothing from it. **A weight lower bound
+   cannot feed the theta bound at all** — the theta machinery is an ℓ² sum over the
+   lattice and cannot see support structure. This is `ACC.MINLAW`'s mean-vs-minimum
+   pathology in a new costume.
+2. Closing the bound needs effective weight `58`, i.e. an energy gap `E ≥ log(58/16) =
+   1.288` nats (energy `E` as in Thm 168). But `E_min` is *non-increasing up the tower*
+   by the dilation lift (Thm 173), and exhaustive computation at `m = 8` gives
+   `E_min(8) = 0.029012`. Hence **`E_min(128) ≤ 0.029012` unconditionally** — a factor
+   44 short. "Prove a uniform mass gap" is dead.
+
+Any improvement to the sparsity floor must come from the **`p`-dependence** of the
+energy, never from a uniform bound. That is the surviving form of this item.
 
 **NEXT-3 — (BULK).** Open, and no candidate survives §4. Do not spend a round here
 without a new idea from outside the counting frame.

@@ -26,10 +26,10 @@ mindmap
       the wall
         ■ ACC.CRYSTALLIZATION
         ■ ACC.DESIGN
+        ■ ACC.ENERGY
         ■ ACC.EXCEPTIONAL
         ■ ACC.FLOOR.SPARSITY
         ✗ ACC.KILL.REFUTED
-        ▨ ACC.MINLAW
     applied
       (unclustered)
         ▨ THE.FORCED.ZERO.PROBES.ARE.A.ZERO.COST.LOCALISING.FILTER.AND.NOT.A.SOUNDNESS.IMPROVEMENT.BECAUSE.REACH.EQUALS.PRICE
@@ -397,7 +397,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| the wall | `ACC.WALL.N1023`, `ACC.OMEGAFREE`, `ACC.FLOOR.SPARSITY`, `ACC.ORBIT`, `ACC.THETA`, `ACC.THETA.FLOOR`, `ACC.EXCEPTIONAL`, `ACC.MODULECAGE`, `ACC.MINLAW`, `ACC.DESIGN`, `ACC.CRYSTALLIZATION`, `ACC.MIXEDPARITY`, `ACC.KILL.REFUTED`, `ACC.REPULSION`, `ACC.RATE.ORBIT`, `ACC.TREE.BOT`, `ACC.TREE.BULK` | `notes/ORCH_the_alphabet_ladder.md`, `notes/ORCH_the_broken_gate.md`, `notes/ORCH_the_closed_loop.md`, `notes/ORCH_the_first_accident.md`, `notes/ORCH_the_flatness_barrier.md`, `notes/ORCH_the_module_cage.md`, `notes/ORCH_the_proof_tree.md`, `notes/ORCH_the_repulsion_measured.md`, `notes/ORCH_the_theta_count.md` | — |
+| the wall | `ACC.WALL.N1023`, `ACC.OMEGAFREE`, `ACC.FLOOR.SPARSITY`, `ACC.ORBIT`, `ACC.THETA`, `ACC.THETA.FLOOR`, `ACC.EXCEPTIONAL`, `ACC.MODULECAGE`, `ACC.MINLAW`, `ACC.DESIGN`, `ACC.CRYSTALLIZATION`, `ACC.MIXEDPARITY`, `ACC.KILL.REFUTED`, `ACC.REPULSION`, `ACC.RATE.ORBIT`, `ACC.TREE.BOT`, `ACC.TREE.BULK`, `ACC.ENERGY`, `ACC.LEDGER.PRIME`, `ACC.NOFLAT`, `ACC.SPLITFACE`, `ACC.LIFT.DILATION`, `ACC.MASSGAP.DEAD`, `ACC.PELL.GROUND`, `ACC.LEVELS` | `notes/ORCH_the_alphabet_ladder.md`, `notes/ORCH_the_broken_gate.md`, `notes/ORCH_the_closed_loop.md`, `notes/ORCH_the_crystal_spectroscopy.md`, `notes/ORCH_the_energy_of_a_prime.md`, `notes/ORCH_the_first_accident.md`, `notes/ORCH_the_flatness_barrier.md`, `notes/ORCH_the_module_cage.md`, `notes/ORCH_the_proof_tree.md`, `notes/ORCH_the_repulsion_measured.md`, `notes/ORCH_the_theta_count.md` | — |
 
 ### applied
 

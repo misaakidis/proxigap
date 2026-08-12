@@ -19455,6 +19455,130 @@
           "under": "jointly with (BOT); (BULK) itself is open"
         }
       ]
+    },
+    "ACC.ENERGY": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.ENERGY",
+      "note": "Theorem 168. Refines the sparsity floor to w >= p^{2/m} e^E. The AM-GM inequality behind it IS the sparsity floor.",
+      "object": "accident count",
+      "spine": true,
+      "statement": "The energy of an accident: E(v) = log w - (2/m) log|N(v)| = (1/m) log(w^m / N^2) = D_KL(uniform || I_v), where I_a = |V_v(zeta^a)|^2/(m w) is the normalized conjugate intensity. Three equivalent forms: the log AM/GM gap of the intensity spectrum, an exact ratio of integers, and a KL divergence from the flat diffraction pattern. E >= 0 by AM-GM, and E is invariant under negacyclic shift, sign and Galois, hence a class function on orbits.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.FLOOR.SPARSITY",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "ACC.LEDGER.PRIME": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.LEDGER.PRIME",
+      "note": "Theorem 169. The exact form of \"primes distributed on the energy levels of the crystal\" -- an identity, not an analogy. It is the Arakelov split of Res(x^m+1, V_v) into finite and infinite places.",
+      "object": "accident count",
+      "statement": "The prime/energy ledger: sum_p v_p(N(v)) log p = (m/2)(log w(v) - E(v)). Total prime mass equals archimedean content minus energy -- primes and energy are exactly complementary halves of one budget. A flat vector extracts the maximum prime mass its weight allows; each nat of energy costs m/2 nats of prime mass.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.ENERGY",
+          "kind": "identity"
+        }
+      ]
+    },
+    "ACC.NOFLAT": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.NOFLAT",
+      "note": "Theorem 170. Quantitatively weak on its own -- integrality gives only E >= (1/m)log(1+N^-2), exponentially small -- but it rules out the ground state as a carrier.",
+      "object": "accident count",
+      "statement": "No flat accident carries a large prime: E(v) = 0 forces N(v) = w^{m/2}, so every prime factor of N divides w <= m. At the prize rung m=128, every accident carrying p > 128 has E > 0 strictly. Measured: 0 of 393 accidental primes at u=32 and 0 of 11 at u=16 are carried at E = 0.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.SPLITFACE": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.SPLITFACE",
+      "note": "Theorem 171. The sharpest answer to \"which face/projection do accidental primes appear in\". Measured E_min by level k=5..9 is flat (0.029-0.063), so level does NOT set energy.",
+      "object": "accident count",
+      "statement": "Accidental primes are exactly the completely split face. By the selection rule f_q = ord_u(q) divides v_q(N), every prime enters the norm in Galois-complete blocks of size f_q, so only f_q = 1 primes (q = 1 mod u, level k(q) = v2(q-1) >= t) can be carried alone by an accident. Census: f=1/f=2/f=4 counts 1660/196/54 at u=16 and f=1/2/4/8 counts 129784/4888/332/150 at u=32.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.LEVELS",
+          "kind": "needs"
+        }
+      ]
+    },
+    "ACC.LIFT.DILATION": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.LIFT.DILATION",
+      "note": "Theorem 173. Corrects my own first statement of the lift law, which had it as zero-padding; zero-padding fails all four tests (it is a different polynomial in a different ring).",
+      "object": "accident count",
+      "statement": "The lift up the tower is DILATION v(x) -> v(x^2), not zero-padding: N_{2m}(v(x^2)) = N_m(v)^2 with weight unchanged, hence energy exactly preserved. Proof: as zeta runs over roots of x^{2m}+1, zeta^2 runs twice over roots of y^m+1. Verified exactly on four vectors; zero-padding fails all four.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.MASSGAP.DEAD": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.MASSGAP.DEAD",
+      "note": "Theorem 174. Closes the most obvious route out of ACC.NOFLAT, and corrects NEXT-2 as written in HANDOFF_20260811.",
+      "object": "accident count",
+      "statement": "The uniform mass gap is dead. The theta bound closes iff the effective weight scale reaches 58, i.e. iff E >= log(58/16) = 1.288 nats. But E_min is non-increasing up the tower (dilation embeds every rung-m vector into rung-2m at the same energy) and exhaustive computation at m=8 gives E_min(8) = 0.029012, so E_min(128) <= 0.029012 unconditionally -- a factor 44 below what is needed. Any improvement to the sparsity floor must come from the p-dependence of E, never from a uniform bound. Independently: a weight lower bound cannot feed the theta bound at all, since the Gaussian majorant is decreasing in ||x|| so restricting to the shell w >= W removes nothing.",
+      "status": "THM",
+      "terminal": true,
+      "track": "accident",
+      "why_closed": "Two independent closures: the uniform gap is bounded above by 0.029 by tower monotonicity, and weight/support structure is invisible to the l2 Gaussian majorant (the ACC.MINLAW pathology in a new costume).",
+      "edges": [
+        {
+          "to": "ACC.LIFT.DILATION",
+          "kind": "needs"
+        },
+        {
+          "to": "ACC.THETA.FLOOR",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "ACC.PELL.GROUND": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "fence": "A two-rung observation with a known terminus, not a law. Do not extrapolate: H_32 is composite.",
+      "home": "notes/ORCH_the_energy_of_a_prime.md",
+      "id": "ACC.PELL.GROUND",
+      "note": "577 is the prime already banked as \"the numerator\", with 577^2 - 2*408^2 = 1 and Pell partner 408, the banked universe-prime depth. The registered forward prediction that H_32 = 886731088897 is the next such prime was REFUTED: it is 257 x 1409 x 2448769. The level law v2(H_{2^k}-1) = 2k survives for k=2..5.",
+      "object": "accident count",
+      "statement": "The ground state of the accident crystal at rungs u=16 and u=32 is carried by dyadic Pell primes: the lowest-energy accidental primes are 17, 577, 665857 = H_4, H_8, H_16, the 2-power iterates of the fundamental unit 1+sqrt2 of Q(sqrt2), obeying H_{2n} = 2H_n^2 - 1 and sitting at levels v2(H-1) = 2k. The u=32 ground state is the dilation of the u=16 one (support [0,1,2,3,4,7] -> [0,2,4,6,8,14], N = 1154 -> 1154^2) at identical energy 0.029012; beside it, near-degenerate, sits a genuinely new non-dilation state with N = 2*H_16 = 1331714 (96 canonical weight-6 vectors, none all-even support), differing in norm by exactly 2 via the doubling recursion. The tower's ground-state energy is constant while the prime occupying it doubles.",
+      "status": "MEASURED",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.ENERGY",
+          "kind": "measures"
+        }
+      ]
+    },
+    "ACC.LEVELS": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_crystal_spectroscopy.md",
+      "id": "ACC.LEVELS",
+      "note": "Theorems 130-132. The working dictionary for the crystal-spectroscopy face; the selection rule is what ACC.SPLITFACE turns into a statement about which primes can be carried alone.",
+      "object": "accident count",
+      "statement": "Crystal spectroscopy: a prime's level is k(p) = v2(p-1), with Boltzmann occupancy 2^-k, and the selection rule f_q = ord_u(q) divides v_q(N) governs which primes can enter the norm and with what multiplicity. Rung u = 2^t admits only primes of level k >= t.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
     }
   }
 }
