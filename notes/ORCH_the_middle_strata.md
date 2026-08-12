@@ -120,6 +120,17 @@ is three points at one `(n,k)`); that `Λ_max/annealed → 1` is proved (it is m
 `n`-dependence is untested — the comb shows the ratio *can* exceed 1 substantially at large
 `n` and small radius, which is exactly the crystal phase).
 
+> **UPGRADE (`ORCH_the_mds_coset_identity.md`, same session).** The second half of that
+> "Not claimed" is now **proved at the capacity radius `t = r = n−k`**, and by a
+> conservation law rather than a measurement: every coset of every MDS code satisfies
+> `Σ_{e, wt(e)≤r} C(n−wt(e), r−wt(e)) = C(n,r)`, whence `Λ_max(r) ≤ C(n,r)` and
+> `1 ≤ Λ_max/annealed ≤ C(n,r)q^r/Vol_q(r,n) = 1 + Θ(r/q)` — **`1 + 2^{−233}` at the
+> prize**, for all `n`, all `q`, all rates. The closed form reproduces the measured
+> `1.194/1.128/1.076` to three decimals, so **the `q`-trend of §5 was never a trend: it is
+> `1 + Θ(r/q)` exactly**, and the `n`-dependence is `+log₂ r` against `−log₂ q`. What
+> remains open is strictly the **sub-capacity** band `t < r`, where the identity is loose
+> and the packing bound is the better constraint.
+
 **What this changes for the attack.** The "middle strata" programme is retired: there is no
 partially-crystalline stratum carrying the maximum, so no interpolation inequality is needed.
 The open problem is cleaner than I framed it — **bound the maximum coset weight-count of an

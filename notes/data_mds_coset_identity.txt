@@ -1,0 +1,89 @@
+
+=== A: RS[F_13, mu_6, 3]  rho=0.500  r=3  cosets=2197  C(n,r)=20
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 2197 cosets
+  coset-weight histogram: {0: 1, 1: 72, 2: 1668, 3: 456}   covering radius = 3 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1         2        1        0.033    30.096         nan
+    2        3         5        3        1.016     2.952         nan
+    3       20        20       20       16.747     1.194       1.194
+  AT CAPACITY t=r : Lambda_max = 20, C(n,r) = 20  -> EQUAL   (#cosets attaining = 456, all of coset-weight r? True)
+
+=== B: RS[F_19, mu_6, 3]  rho=0.500  r=3  cosets=6859  C(n,r)=20
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 6859 cosets
+  coset-weight histogram: {0: 1, 1: 108, 2: 4122, 3: 2628}   covering radius = 3 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1         2        1        0.016    62.927         nan
+    2        3         5        3        0.724     4.141         nan
+    3       20        20       20       17.730     1.128       1.128
+  AT CAPACITY t=r : Lambda_max = 20, C(n,r) = 20  -> EQUAL   (#cosets attaining = 2628, all of coset-weight r? True)
+
+=== B2: RS[F_31, mu_6, 3]  rho=0.500  r=3  cosets=29791  C(n,r)=20
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 29791 cosets
+  coset-weight histogram: {0: 1, 1: 180, 2: 12270, 3: 17340}   covering radius = 3 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1         2        1        0.006   164.591         nan
+    2        3         5        3        0.459     6.533         nan
+    3       20        20       20       18.586     1.076       1.076
+  AT CAPACITY t=r : Lambda_max = 20, C(n,r) = 20  -> EQUAL   (#cosets attaining = 17340, all of coset-weight r? True)
+
+=== C: RS[F_17, mu_8, 4]  rho=0.500  r=4  cosets=83521  C(n,r)=70
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 83521 cosets
+  coset-weight histogram: {0: 1, 1: 128, 2: 7168, 3: 75520, 4: 704}   covering radius = 4 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1         2        1        0.002   647.450         nan
+    2        1 4.666666666666667        1        0.087    11.446         nan
+    3        7        14        9        2.834     2.470         nan
+    4       70        70       70       57.760     1.212       1.212
+  AT CAPACITY t=r : Lambda_max = 70, C(n,r) = 70  -> EQUAL   (#cosets attaining = 704, all of coset-weight r? True)
+
+=== D: RS[F_17, mu_8, 5]  rho=0.625  r=3  cosets=4913  C(n,r)=56
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 4913 cosets
+  coset-weight histogram: {0: 1, 1: 128, 2: 4368, 3: 416}   covering radius = 3 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1 2.6666666666666665        1        0.026    38.085         nan
+    2        4 9.333333333333334        4        1.485     2.693         nan
+    3       56        56       56       48.173     1.162       1.162
+  AT CAPACITY t=r : Lambda_max = 56, C(n,r) = 56  -> EQUAL   (#cosets attaining = 416, all of coset-weight r? True)
+
+=== E: RS[F_17, mu_8, 6]  rho=0.750  r=2  cosets=289  C(n,r)=28
+  IDENTITY  sum_j A(j)*C(n-j,r-j) = C(n,r) : HOLDS on all 289 cosets
+  coset-weight histogram: {0: 1, 1: 128, 2: 160}   covering radius = 2 (= r? True)
+    t  Lam_max  ident.bd  pack.bd     annealed  max/mean  pred ratio
+    1        1         4        1        0.446     2.240         nan
+    2       28        28       28       25.249     1.109       1.109
+  AT CAPACITY t=r : Lambda_max = 28, C(n,r) = 28  -> EQUAL   (#cosets attaining = 160, all of coset-weight r? True)
+
+=== THE RATIO AT CAPACITY: C(n,r) q^r / Vol_q(r,n) ===
+    log2(ratio-1) = bits by which the quenched MAXIMUM exceeds the
+    annealed MEAN at delta = 1-rho.  Negative and large = they coincide.
+         n    rho  log2 q   log2(ratio-1) exact   asymptotic
+         6  0.500       4                -2.696       -2.830
+         6  0.500       8                -6.822       -6.830
+         6  0.500      64               -62.830      -62.830
+         6  0.500     252              -250.830     -250.830
+
+         8  0.500       4                -2.140       -2.322
+         8  0.500       8                -6.311       -6.322
+         8  0.500      64               -62.322      -62.322
+         8  0.500     252              -250.322     -250.322
+
+        16  0.500       4                -0.791       -1.170
+        16  0.500       8                -5.148       -5.170
+        16  0.500      64               -61.170      -61.170
+        16  0.500     252              -249.170     -249.170
+
+        64  0.500       4                 2.673        0.956
+        64  0.500       8                -2.953       -3.044
+        64  0.500      64               -59.044      -59.044
+        64  0.500     252              -247.044     -247.044
+
+      1024  0.500       4           (too large)        4.997
+      1024  0.500       8           (too large)        0.997
+      1024  0.500      64           (too large)      -55.003
+      1024  0.500     252           (too large)     -243.003
+
+   1048576  0.500       4           (too large)       15.000
+   1048576  0.500       8           (too large)       11.000
+   1048576  0.500      64           (too large)      -45.000
+   1048576  0.500     252           (too large)     -233.000
+
