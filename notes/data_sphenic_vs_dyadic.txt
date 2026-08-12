@@ -1,0 +1,90 @@
+=== (A) THE MOBIUS WALK ON THE DOMAIN'S DIVISOR LATTICE ===
+  n = 2^20  (the prize's smooth domain)
+    #divisors = 21,  #nonzero mu = 2,  sum mu(d) = 0
+    mu values : [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ...
+    partial sums: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ...
+  n = 30 = 2*3*5  (sphenic)
+    #divisors = 8,  #nonzero mu = 8,  sum mu(d) = 0
+    mu values : [1, -1, -1, -1, 1, 1, 1, -1]
+    partial sums: [1, 0, -1, -2, -1, 0, 1, 0]
+  n = 2*127*4129 (sphenic, ~2^20)
+    #divisors = 8,  #nonzero mu = 8,  sum mu(d) = 0
+    mu values : [1, -1, -1, 1, -1, 1, 1, -1]
+    partial sums: [1, 0, -1, 0, -1, 0, 1, 0]
+
+  -> at n = 2^20 the walk is 1, 0, 0, 0, ... : TWO nonzero steps, then dead.
+     There is no walk to run.  SMOOTHNESS KILLS THE DOMAIN'S MOBIUS FUNCTION.
+     At sphenic n all 8 values are nonzero -- the full alternating 3-cube.
+
+=== (B1) LAM-LEUNG: admissible weights of vanishing sums ===
+  n = 2^20         primes [2]  Frobenius =  199  density of admissible weights in [0,200] = 0.502
+  n = 2*127*4129   primes [2, 127, 4129]  Frobenius =  125  density of admissible weights in [0,200] = 0.687
+  n = 3*5*7        primes [3, 5, 7]  Frobenius =    4  density of admissible weights in [0,200] = 0.985
+  n = 5*7*11       primes [5, 7, 11]  Frobenius =   13  density of admissible weights in [0,200] = 0.960
+  -> <2> admits only EVEN weights: density 0.5, the MAXIMALLY RIGID case.
+     3-generator semigroups fill in fast -- density -> 1 well before 200.
+     The crystal's rigidity IS this semigroup, so sphenic is LESS rigid.
+
+=== (B2) THE COMB PERIOD MUST DIVIDE n -- which periods does n OFFER? ===
+  crystal beats gas iff some divisor u has n/u > b_gas, i.e. u < 252.2
+
+  DYADIC n = 2^20 (21 divisors, a dense geometric ladder):
+         u      n/u   log2 comb family   vs gas
+        64    16384               28.2    BEATS
+       128     8192               59.7    BEATS
+       256     4096              123.2    loses
+       512     2048              250.7    loses
+      1024     1024              506.2    loses
+  b_gas = 4158.  u = 256 gives 4096: LOSES BY 1.5% (the banked
+  knife-edge).  u = 128 would give 8192 and WIN -- but its comb family is
+  only 2^59.7, far under 2^128.  THAT PINCH IS
+  THE WHOLE PHASE DIAGRAM, and 'the u_min = 128 push' is its open target.
+
+  SPHENIC n near 2^20: the 8 divisors, and how many land in the
+  useful window [64, 4096] where a comb period could possibly matter:
+          n                   primes    divisors in [64,4096]
+    1045578           [2, 3, 174263]                       []
+    1045585           [5, 17, 12301]                     [85]
+    1045586           [2, 353, 1481]   [353, 706, 1481, 2962]
+    1045587           [3, 167, 2087]         [167, 501, 2087]
+    1045589           [19, 113, 487]         [113, 487, 2147]
+    1045594           [2, 11, 47527]                       []
+    1045595            [5, 29, 7211]                    [145]
+    1045598            [2, 59, 8861]                    [118]
+    1045599           [3, 31, 11243]                     [93]
+    1045606           [2, 431, 1213]   [431, 862, 1213, 2426]
+    1045610           [2, 5, 104561]                       []
+    1045617            [3, 71, 4909]                [71, 213]
+
+  TALLY over 1222 sphenic n in the window:
+    809 (66.2%) have ANY divisor in [64, 4096];
+    0 (0.0%) have a divisor that BOTH beats the gas
+    AND carries a comb family >= 2^128.
+  DYADIC n = 2^20 has FIVE divisors in [64,4096] and the pinch is 1.5%.
+
+=== (C) THE PINCH, DOMAIN-FREE: an interval condition on u ===
+     rho  delta=1-rho     H_2   u_hi = log2p/H_2   u_lo (2^128 family)   interval  ACC.PHASE
+  0.5000     0.496035  1.0000              252.2                   266        GAS        GAS
+  0.2500     0.746763  0.8164              308.9                   328        GAS    CRYSTAL
+  0.1250     0.872821  0.5497              458.8                   496        GAS    CRYSTAL
+  0.0625     0.936142  0.3426              736.3                   800        GAS    CRYSTAL
+
+  *** MY HYPOTHESIS IS REFUTED BY ITS OWN TABLE. ***
+  It predicts GAS at ALL FOUR rates; ACC.PHASE banks CRYSTAL at three of
+  them.  u_lo sits 5-9% ABOVE u_hi at every rate, so under a 2^128 family
+  bar the crystal NEVER wins.  The 2^128 bar is therefore NOT what the
+  banked crystal branch uses.  What it actually uses, and its family size:
+
+     rho  banked u*  banked crystal gap   log2 comb family  banked gas gap     binds
+  0.5000        256                4096              123.2            4157       GAS
+  0.2500        256                4096               99.8            3394   CRYSTAL
+  0.1250        256                4096               66.1            2285   CRYSTAL
+  0.0625        512                2048               83.0            1424   CRYSTAL
+
+  -> the banked crystal branch fixes u* = 256 (512 at rho = 1/16) and does
+     NOT impose a 2^128 family bar: its families are 2^123.2 at rho = 1/2 and
+     only ~2^99.6 at rho = 1/4, falling further below.
+  -> SO EITHER the KKH attack needs no 2^128 family (my bar is wrong and this
+     section is void), OR the crystal branch's family is too small at the low
+     rates and ACC.PHASE's rate table is under-specified there.
+     I HAVE NOT READ THE KKH SIZE REQUIREMENT.  REGISTERED, NOT SETTLED.
