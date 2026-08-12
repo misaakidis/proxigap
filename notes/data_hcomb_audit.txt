@@ -1,0 +1,28 @@
+LEVEL 1 -- the harith closure (mod Theta*)
+  log2 C(127,64) = 123.1714;  damage-theta = 2^114.54 (weighted_wall.py)
+  Lambda_max <= C(127,64)*(1 + 2^-8.63) = 2^123.1751
+  corpus target Lambda_max <= eps*p: needs log2 p >= 251.175  (entropy threshold is 251.171) -> closed above it
+  the wall N <= 1023 is BYPASSED: no bound on N is used anywhere.
+
+LEVEL 2 -- the MCA upper side at the flagship
+  log2 C(256,129) = 251.6616
+  image >= C(256,129)/Lambda_max = 2^128.4865 distinct bad gamma
+  vs eps*p < 2^128 for all p < 2^256:  MARGIN = 0.487 bits
+  (uniform pricing N<=1023 gives fibre <= 2*f1, image >= 2^127.49 < 2^128 -> uniform pricing FAILS for large p)
+
+LEVEL 3 -- the annealed crossover vs the corpus safe point
+  E[#codewords agreeing >= k+a with a random word] ~ C(n,k+a)*p^-a * p^k-ish
+    log2 p  a* (E=2^-128)  delta_ann grid j  corpus j gap (grid pts) E at corpus pt (bits)
+   251.171           4176            520112    520191             79               19471.9
+   252.150           4159            520129    520191             62               15460.9
+   254.000           4129            520159    520191             32                7881.5
+   255.000           4113            520175    520191             16                3784.5
+   255.950           4098            520190    520191              1                -107.7
+   256.000           4097            520191    520191              0                -312.5
+
+  identity check: a* ~ (n + 128)/log2 p -> 1/2 - delta_ann ~ 1/log2|F|,
+  continuous, no dyadic quantization. The construction (1/256) and the
+  annealed bound (1/log2 p) MEET at log2 p = (l2C(n,k+4097)+128)/4097 = 255.955
+  -> above that field size the corpus safe point is annealed-safe;
+     below it the conjecture REQUIRES condensation (quenched << annealed),
+     by up to 15461 bits at the critical rung.

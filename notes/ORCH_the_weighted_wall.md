@@ -1,3 +1,14 @@
+# **CORRECTION (2026-08-12, the (H-COMB) audit — see `ORCH_the_hcomb_audit.md`).** This note's
+# arithmetic survives; its object was misnamed. The budget `ε*|𝔽|` does NOT price "the list at
+# `j = 520192`" (the plain list challenge is dead at these radii: Elias average `2^{15,700}`,
+# paper's Table 9 caps the list-δ* at 0.468). It prices the **harith max-fibre `Λ_max`** of the
+# comb reduction at `(256,129,1)` — and under that correct name Thm 186 becomes **Thm 186′:
+# `Λ_max ≤ C(127,64)(1+2^{−8.63}) ≤ ε*p` for `p ≥ 2^{251.175}`, mod Θ\*, with no bound on `N`
+# used** — the corpus's target inequality, the wall bypassed. **§4's "sliver" prediction is
+# WITHDRAWN** (wrong-frame artifact; in the corrected frame the upper-side margin is minimized
+# at large `p`, 0.487 bits, never negative). Thm 185 (the floor `λ₁² ≥ 28`) is frame-free and
+# untouched. The union-bound audit (§3) survives with its object renamed.
+#
 # THE WEIGHTED WALL: the wall's target was mispriced — grading accidents by their damage
 # closes the program's own budget accounting with 8.6 bits to spare, and moves the sparsity
 # floor from 16 to 28
