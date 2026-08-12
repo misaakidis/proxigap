@@ -1,0 +1,84 @@
+cube 6560 vectors, m=8, u=16
+
+P1  ambient N mod 3 split: {0: 160, 1: 3200, 2: 3200}
+    fractions: 0: 2.439%  1: 48.780%  2: 48.780%
+
+splitting primes carrying at least one cube vector: 11
+
+       p  |S_p|  cls0  cls1  cls2    exp0 min|N| in S_p
+      17   2560     0  1088  1472   62.44            17
+      97    512     0   256   256   12.49            97
+     113    512     0   128   384   12.49           113
+     193    256     0   256     0    6.24           193
+     241    128     0   128     0    3.12           241
+     337    128     0   128     0    3.12           337
+     353    256     0   128   128    6.24           353
+     401    128     0     0   128    3.12           401
+     433    128     0   128     0    3.12           433
+     577    128     0     0   128    3.12          1154
+     881    128     0     0   128    3.12           881
+
+========================================================================
+P2  the hard cutoff: class 0 requires N >= 3p, and N <= w^{m/2} <= 4096
+========================================================================
+    predicted cutoff: class 0 empty for p > 1365.33
+    splitting primes above the cutoff with a class-0 accident: 0  -> CONFIRMED
+    below the cutoff: 11 primes, class-0 counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+========================================================================
+P3  is the deficit ENTIRELY size-mediated?
+========================================================================
+    For each p, compare the mod-3 split of S_p against the ambient split
+    RESTRICTED to vectors with |N| >= 3p (the only ones that could be
+    class-0 accidents for that p).
+
+       p  |S_p|        obs 0/1/2     size-matched exp 0/1/2     chi2
+      17   2560  (0, 1088, 1472)     (91.4, 1261.7, 1206.9)   173.60
+      97    512    (0, 256, 256)        (0.0, 282.5, 229.5)     5.54
+     113    512    (0, 128, 384)        (0.0, 265.5, 246.5)   147.87
+     193    256      (0, 256, 0)        (0.0, 153.6, 102.4)   170.67
+     241    128      (0, 128, 0)          (0.0, 68.9, 59.1)   109.71
+     337    128      (0, 128, 0)          (0.0, 54.9, 73.1)   170.67
+     353    256    (0, 128, 128)        (0.0, 109.7, 146.3)     5.33
+     401    128      (0, 0, 128)          (0.0, 76.8, 51.2)   192.00
+     433    128      (0, 128, 0)          (0.0, 76.8, 51.2)    85.33
+     577    128      (0, 0, 128)          (0.0, 128.0, 0.0)   128.00
+
+    mean chi^2 over 10 primes (2 dof): 118.872
+    (chi^2 with 2 dof has mean 2.0 under the null)
+
+========================================================================
+CONTROL: is N mod 3 independent of p | N across ALL splitting primes?
+========================================================================
+    aggregate over all (p, v) incidences: {1: 2240, 2: 2624}
+    observed fractions: 0: 0.000%  1: 46.053%  2: 53.947%
+    ambient fractions:  0: 2.439%  1: 48.780%  2: 48.780%
+
+========================================================================
+CHECK A -- does 3 | N force 3^f | N ?  (f = ord_16(3) = 4, so 81 | N)
+========================================================================
+   class-0 vectors: 160   violating 81 | N: 0  -> CONFIRMED
+   min |N| among class-0: 81   max: 162
+   v_3(N) values seen: v_3(N) distribution: {4: 160}
+
+========================================================================
+CHECK B -- the unit of independence is the ORBIT, not the vector
+========================================================================
+   p=  17:  2560 vectors = 22 orbits (sizes [(64, 4), (128, 18)])
+   p=  97:   512 vectors =  4 orbits (sizes [(128, 4)])
+   p= 113:   512 vectors =  4 orbits (sizes [(128, 4)])
+   p= 193:   256 vectors =  2 orbits (sizes [(128, 2)])
+   p= 241:   128 vectors =  1 orbits (sizes [(128, 1)])
+   p= 337:   128 vectors =  1 orbits (sizes [(128, 1)])
+   p= 353:   256 vectors =  2 orbits (sizes [(128, 2)])
+   p= 401:   128 vectors =  1 orbits (sizes [(128, 1)])
+   p= 433:   128 vectors =  1 orbits (sizes [(128, 1)])
+   p= 577:   128 vectors =  1 orbits (sizes [(128, 1)])
+   p= 881:   128 vectors =  1 orbits (sizes [(128, 1)])
+
+   TOTAL: 40 orbits, class1 19, class2 21
+   binomial(n=40, 1/2): expect 20.0 +- 3.2  ->  observed 19
+   z = -0.32   NO SIGNAL
+
+   the vector-level chi^2 of 118.9 divides by orbit size ~128 -> 0.93,
+   BELOW the null mean 2.0.  The apparent skew was orbit granularity.

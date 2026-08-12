@@ -19835,6 +19835,31 @@
       "status": "MEASURED",
       "track": "accident",
       "edges": []
+    },
+    "ACC.RESIDUEDEG": {
+      "cluster": "the wall",
+      "fence": "Exact and worthless: the class it applies to has density ~2*3^-64 = 2^-100.4 in the cube, and the expected number of accidents in it at the prize is 2^-149.7. It raises the floor by a factor 3 exactly where there was already nothing. ACC.MASSGAP.DEAD needs 58 to close the theta bound; 48 falls short anyway.",
+      "home": "notes/ORCH_the_two_place_route.md",
+      "id": "ACC.RESIDUEDEG",
+      "note": "Theorem 180. Confirmed exactly at m=8: all 160 class-0 vectors have v_3(N) = 4 precisely, min |N| = 81 = 3^4, no violations. Also sharpens the impossibility cutoff to 3^f p <= w^{m/2} (p <= 50.6 at m=8), a factor 3^{f-1} = 27 stronger than the naive 3p bound.",
+      "object": "accident count",
+      "statement": "Residue-degree amplification of the sparsity floor. With f = ord_u(3) and g = m/f, the primes above 3 have residue degree f, so 3 | N(v) implies 3^f | N(v) -- divisibility by 3 arrives in one block, never partially. Hence an accident with 3 | N needs 3^f p | N, and with N <= w^{m/2} the floor becomes w >= (3^f p)^{2/m} = 3^{2/g} * p^{2/m}. At the prize ord_256(3) = 64, so g = 2 and the amplification is exactly 3: such an accident needs w >= 48 against the ordinary 16.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.TWOPLACE.DEAD": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_two_place_route.md",
+      "id": "ACC.TWOPLACE.DEAD",
+      "note": "Closes a route I priced one round earlier as \"the only item that could move a bound\" -- wrongly, and for a reason visible in ACC.TRANSVERSAL itself. The apparent evidence for correlation was spectacular and entirely spurious: four primes with ALL accidents in one mod-3 class, aggregate 46/54 against ambient 49/49, vector-level chi^2 = 118.9 against a null mean of 2.0. But N is a G-invariant so N mod 3 is constant on orbits, and the accident set is a union of orbits: 40 orbits total, 19 vs 21, z = -0.32, and chi^2/128 = 0.93, BELOW the null. Seventh instance of the per-orbit vs per-vector mismatch (ACC.RATE.ORBIT), third this session -- now the corpus's most reliable source of false signal, and the first check any cube-vector statistic should face.",
+      "object": "accident count",
+      "statement": "The two-place equidistribution route is dead. The fibre version is structurally vacuous: ACC.TRANSVERSAL makes v -> v mod 3 a BIJECTION, so conditioning on the mod-3 class is conditioning on v and the fibres are singletons. The coarsened version (partition by N mod 3) yields no independent constraint: the mod-3 and mod-p structures interact ONLY through the size of N, i.e. only through the ledger and the sparsity floor. The mechanism: N(v) is a single integer and both places see only its divisibility; coprime divisibility conditions on one integer are independent by CRT, and the sole coupling is competition for the magnitude budget N <= w^{m/2} -- which IS the ledger, already banked.",
+      "status": "THM",
+      "terminal": true,
+      "track": "accident",
+      "why_closed": "The transversal is a bijection (no fibres to condition on), and the only coarse coupling is via |N|, which is the already-banked ledger. Measured correlation is zero once the unit of independence is the orbit.",
+      "edges": []
     }
   }
 }
