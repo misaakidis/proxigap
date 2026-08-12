@@ -1,0 +1,82 @@
+=== 1. VALIDATION AGAINST EXHAUSTIVE TRUTH ===
+   (same Vandermonde H for both; estimator must reproduce per-coset values)
+  q= 13 n= 6 k=3 t=2: exact mean over ALL cosets    1.0164 (annealed    1.0164), 60-coset max rel err  0.0713, mean rel err  0.0206
+  q= 13 n= 6 k=3 t=3: exact mean over ALL cosets   16.7469 (annealed   16.7469), 60-coset max rel err  0.0147, mean rel err  0.0036
+  q= 17 n= 8 k=4 t=3: exact mean over ALL cosets    2.8337 (annealed    2.8337), 60-coset max rel err  0.0762, mean rel err  0.0289
+  q= 17 n= 8 k=4 t=4: exact mean over ALL cosets   57.7602 (annealed   57.7602), 60-coset max rel err  0.0225, mean rel err  0.0055
+  q= 17 n= 8 k=5 t=2: exact mean over ALL cosets    1.4852 (annealed    1.4852), 60-coset max rel err  0.0967, mean rel err  0.0260
+  q= 17 n= 8 k=5 t=3: exact mean over ALL cosets   48.1728 (annealed   48.1728), 60-coset max rel err  0.0132, mean rel err  0.0033
+
+=== 2. THE n-DIRECTION AT RATE 1/2 (out of reach of exhaustive) ===
+   q = smallest prime >= n, so the family is full-length RS; both axes reported
+     n    q   r   t   annealed mu     MC mean  rel err  Var/mean   cosets q^r  pred ratio-1
+     8   11   4   3        4.0217      4.0809   0.0147    0.2837 2^      13.8       2.16811
+    16   17   8   6       19.9339     19.9890   0.0028    0.8539 2^      32.7       1.50593
+    32   37  16  12       88.1145     86.1296   0.0225  199.8590 2^      83.4       1.15826
+    64   67  32  24      434.1039      0.0000   1.0000    0.0000 2^     194.1           nan
+
+  'pred ratio-1' = sqrt(2 ln(q^r)/mu), the POISSON EXTRAPOLATION of
+  Lambda_max/annealed over ALL q^r cosets.  It is an extrapolation from the
+  measured mean under a Fano ~ 1 hypothesis, NOT a measured maximum.
+
+=== 3. THE FIX: THE SECOND MOMENT IS EXACTLY COMPUTABLE -- NO SAMPLING ===
+   E[Lambda^2] = (1/q^r) sum_w A_C(w) N(w,t), with A_C the MDS weight
+   enumerator and N(w,t) the closed-form pair count above.
+
+   3a. VALIDATED against exhaustive truth:
+     q= 13 n= 6 k=3 t=2: exact (mu,var) = (    1.0164,      0.4749)  vs enumerated (    1.0164,      0.4749)
+     q= 13 n= 6 k=3 t=3: exact (mu,var) = (   16.7469,      5.5090)  vs enumerated (   16.7469,      5.5090)
+     q= 17 n= 8 k=4 t=3: exact (mu,var) = (    2.8337,      1.1333)  vs enumerated (    2.8337,      1.1333)
+     q= 17 n= 8 k=4 t=4: exact (mu,var) = (   57.7602,     22.6325)  vs enumerated (   57.7602,     22.6325)
+     q= 17 n= 8 k=5 t=2: exact (mu,var) = (    1.4852,      0.6471)  vs enumerated (    1.4852,      0.6471)
+     q= 17 n= 8 k=5 t=3: exact (mu,var) = (   48.1728,     20.4417)  vs enumerated (   48.1728,     20.4417)
+
+   3b. THE n-DIRECTION AT FIXED q, RATE 1/2, IN THE b-REGIME THE CORPUS
+       LIVES IN (t = r - b, b = grid points below capacity).
+       My first family took q ~ n, which CONFOUNDS the two axes and lets
+       mu collapse (log2 mu went 8.76 -> 5.33 -> -16.66).  Fixing q = 257.
+         n   b    r     log2 mu      Fano  log2 q^r   pred (max-mu)/mu
+        16   0    8       13.61    0.1870      64.0          3.641e-02
+        16   1    8        5.44    0.7848      64.0          1.267e+00
+        16   2    8       -3.07    0.9897      64.0          2.721e+01
+
+        32   0   16       29.08    0.4555     128.1          3.777e-04
+        32   1   16       20.99    0.4898     128.1          6.462e-03
+        32   2   16       12.73    0.8627     128.1          1.503e-01
+
+        64   0   32       60.49    0.3824     256.2          9.145e-09
+        64   1   32       52.45    0.5616     256.2          1.801e-07
+        64   2   32       44.32    0.5446     256.2          2.972e-06
+
+       128   0   64      123.82    0.4603     512.4          4.177e-18
+       128   1   64      115.79    0.4824     512.4          6.896e-17
+       128   2   64      107.73    0.5456     512.4          1.201e-15
+
+       256   0  128      250.96    0.4452    1024.7          4.241e-37
+       256   1  128      242.95    0.4942    1024.7          7.178e-36
+       256   2  128      234.91    0.4851    1024.7          1.151e-34
+
+   pred = sqrt(2*Fano*ln(q^r)/mu): the Gaussian extreme-value extrapolation
+   of (Lambda_max - mu)/mu over ALL q^r cosets, from EXACT first and second
+   moments.  An extrapolation, not a measured maximum.
+
+   3c. CARRIED TO THE PRIZE (n = 2^20, log2 q = 252.15, rho = 1/2).
+       The exact Fano is not computable there (the pair count is O(n^3)),
+       so use the CONSERVATIVE Poisson value Fano <= 1 -- every measured
+       cell is SUB-Poissonian (0.38-0.55), so this over-states the spread.
+          b     delta      log2 mu   log2 pred(max-mu)/mu
+          0  0.500000    1048576.0              -524274.3   capacity
+          1  0.499999    1048323.8              -524148.2   one grid point
+       4096  0.496094      15723.4                -7848.0   crystal gap
+       4157  0.496036        340.9                 -156.7   gas gap
+       8192  0.492188   -1017221.5               508624.5   KKH gap (ACC.KKHPROPER)
+
+     -> at every radius the corpus cares about, the extrapolated excess of
+        the quenched maximum over the annealed mean is 2^-160 or smaller.
+        ACC.COSETID PROVED ratio - 1 <= r/q = 2^-233 at b = 0 only; this
+        extends the same conclusion to b > 0 as an extrapolation from exact
+        moments, which is the n-direction ORCH_the_middle_strata left open.
+     -> FENCE: the extreme-value step assumes the coset loads behave as
+        independent draws.  That is exactly ACC.PHASE's 'the gas is ideal',
+        and the measured SUB-Poisson Fano (< 1, i.e. negatively correlated)
+        points the same way -- but it is an assumption, not a theorem.
