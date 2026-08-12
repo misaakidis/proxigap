@@ -1,0 +1,27 @@
+(B) DOES p DIVIDE EVERY AUTOCORRELATION OF EVERY x IN M?
+    m      p  cosets tested   all A(d) = 0 mod p
+    4     17             16                 True
+    4     41             40                 True
+    4     73             72                 True
+    8     17             16                 True
+    8     97             96                 True
+    8    113            112                 True
+   16     97             96                 True
+   16    193            192                 True
+
+(C) ARE THERE SHORT FLAT VECTORS IN M?  (flat := A(d)=0 for all d != 0)
+    m      p  #flat found  min ||x|| flat        p  ratio vs floor  threshold
+    4     17            0              --       17              --     1.1473
+    4     41            0              --       41              --     1.1473
+    4     73            0              --       73              --     1.1473
+    8     17            0              --       17              --     1.1473
+    8     97            0              --       97              --     1.1473
+    8    113            0              --      113              --     1.1473
+
+(B) CONSEQUENCE, PRICED AT THE PRIZE RUNG
+  a non-flat x in M has sigma^2 >= p^2 (autocorrelations are multiples of p)
+  a (DG) VIOLATOR would have ||x||^2 <= 1.1473^2 p^{2(m-1)/m} ~ p^2
+  so its RELATIVE variance is only sigma^2/mean^2 >= p^-2 = 2^-504
+  Cartwright-Field then gives E >~ p^{-2+4/m}/(2m) = 2^-496 -- against the needed 0.2748.
+  VERDICT: the dichotomy KILLS the extremal (perfectly flat) case outright,
+  and is ~504 bits too weak to reach the near-flat case.
