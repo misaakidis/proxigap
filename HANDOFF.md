@@ -11,15 +11,14 @@ The prize asks for `δ*` with `ε_mca(RS[𝔽,ℒ,k], δ*) ≤ 2^{−128}`, two-
 `ρ ∈ {1/2,1/4,1/8,1/16}`, `|𝔽| < 2^{256}`. The **ceiling** is `min(r_E, coset-ladder rung)`:
 `r_E` (the `q`-ary Elias radius) is proved, and the ladder — an explicit construction, exactly
 counted — **beats it at `ρ = 1/4, 1/8, 1/16`**, so the long-standing headline `δ* = r_E − Θ̃(1/n)`
-is right only at `ρ = 1/2`. **At `ρ = 1/4` that is now unconditional for almost all admissible
-fields** (Theorem C: count *bad fields*, don't bound norms); `ρ = 1/8, 1/16` remain conditional by
-13 and 46 bits. The **floor** was Johnson; **Theorem B** (Galois/norm descent, proved
-and sharp) now carries the *model case* to within 0.032 of `r_E`, closing S-B outright whenever
-`h·log₂p > (n/2)log₂min(j,n−j)`. What is left is one question asked twice — **lattice points of
-the ideal lattice `∏𝔭_{(i)} ⊆ ℤ[ζ_n]` in the box `{−1,0,1}^{n/2}`**: few of them (the bound side,
-S-B″) and a large quotient (the attack side, L2). Both are blocked at the same determinant bound
-and both would fall to a counting bound; the attack side carries `2^{124}` of slack and is the
-soft target. A falsification experiment at `n = 16,32,64` found nothing that kills the picture,
+is right only at `ρ = 1/2`. **At all three lower rates that is now unconditional for all but a
+`2^{−20}` fraction of admissible fields** (Theorem C: count *bad fields*, don't bound norms). The
+**floor** was Johnson; **Theorem B** (Galois/norm descent, proved and sharp) now carries the *model
+case* to within 0.032 of `r_E`, closing S-B outright whenever `h·log₂p > (n/2)log₂min(j,n−j)`.
+**Exactly one statement is still open — S-B″:** count lattice points of the ideal lattice
+`𝔭 ∩ ℤ[ζ_n]` (negacyclic-invariant, index `p` in `ℤ^{n/2}`) in the box `{−1,0,1}^{n/2}`, *pointwise*
+rather than on average, closing a factor `log₂(δn)/(2log₂3) ≈ 6` between a determinant bound and a
+counting bound. A falsification experiment at `n = 16,32,64` found nothing that kills the picture,
 at 80/80 on the decisive test.
 
 ---
@@ -34,7 +33,9 @@ at 80/80 on the decisive test.
 | 4 | `notes/STEP_char0_rigidity_proved_20260812.md` | **The attack on the step.** Theorem A (proved), Theorem A′, the char-`p` measurement, the residual gap. |
 | 4b | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | S-B identified: the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** — attack and bound are one map, two questions. The second moment priced and closed out. |
 | 4c | `notes/THEOREM_B_norm_descent_20260812.md` | Theorem B (proved, sharp) closes S-B in an explicit range; the coset ladder is the explicit attack and **beats `r_E` at `ρ = 1/4, 1/8, 1/16`**. Read this before quoting any number from §8. |
-| 4d | `notes/L2_gamma_distinctness_20260812.md` | **The current front.** Theorem C: count *bad fields* instead of bounding norms. Discharges the ladder's L2 input at `ρ = 1/2, 1/4` for almost all admissible fields, so **the `ρ=1/4` improvement over `r_E` is unconditional**. `ρ = 1/8, 1/16` short by 13 / 46 bits, with the cause identified. |
+| 4d | `notes/L2_gamma_distinctness_20260812.md` | Theorem C: count *bad fields* instead of bounding norms. Read its header banner — the `ρ = 1/8, 1/16` shortfalls it reports were an artefact and are now closed. |
+| 4e | `notes/SYNTHESIS_three_certificates_20260812.md` | **START HERE for the current state.** One question, three certificates (degree / monomial-uniqueness / archimedean size) and why the prize's fixed smooth `ℒ` admits only the third. Theorem A in one line of cyclotomic divisibility; Lemma B2 as a resultant height bound; the map `Ψ` carrying three questions, two of them opposite. L2 closed at all four rates. |
+| 4f | `refs/DIGEST_gs99_guruswami_sudan.md`, `refs/DIGEST_glstw_treepacking.md` | `[GS99]` (Johnson is a Bézout coincidence) and `[GLSTW]` (tree packing, the hypergraph Nash-Williams–Tutte conjecture). The `ε ↔ h/n` dictionary lives in the second. |
 | 5 | `notes/RESULT_tube_falsification_20260812.md` | The experiment: what was searched, what survived, the automorphism correction. |
 | 6 | `notes/DIRECTIONS_crystal_to_prize.md` | Our own program (code-crystal) mapped onto the above; the entropy-radius unification. |
 | — | `refs/REFS_THE_LANDSCAPE.md` | Where every source and digest lives; the numbering cross-reference. |
@@ -61,7 +62,7 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×` (`n = 2^b`), `𝒞 = RS[𝔽_p,ℒ,k]`, `ρ = 
 | **S-B** | char-`p`: mod-`p` solutions = char-0 solutions, when `h·log₂p > (n/2)·log₂min(j,n−j)` — **Theorem B** | **PROVEN**, 0 failures / 108 cells; the key inequality is **attained**, so the method is sharp |
 | **S-B″** | the residual window: the same statement in the factor-`≈6` gap between the determinant bound and the lattice-point count | **OPEN — the whole remaining gap** |
 | **L1** | the coset ladder: explicit `f₁ = x^j`, `f₂ = x^{j−m}` with `ε_mca ≥ C(n/m, k/m+1)/q`, and **no correlated agreement** | **PROVEN** (construction + degree check) |
-| **L2** | its `γ`'s are distinct enough (`≥ q·2^{−128}` of them) — [KKH26] Lemma 1 | **PROVEN at `ρ = 1/2, 1/4` for all but `2^{−8}` of admissible fields** (Theorem C, field-averaging), whole range `\|𝔽\| < 2^{256}`, 8.5–10 bits spare; **short 13 / 46 bits at `ρ = 1/8, 1/16`** |
+| **L2** | its `γ`'s are distinct enough (`≥ q·2^{−128}` of them) — [KKH26] Lemma 1 | **PROVEN AT ALL FOUR RATES** for all but `2^{−20}` of admissible fields (Theorem C + the `t+a ≤ 2s_max` difference-set bound + generator choice), whole range `\|𝔽\| < 2^{256}`; margins **+17.5 / +17.1 / +5.0 / +5.5** bits |
 | **C** | *Theorem C:* `#{bad p ∈ (2^{B−1},2^B)} ≤ \|D\|·ν`, `ν = (d/2)log₂W/(B−1)`, for any family with difference set `D`, `‖η‖² ≤ W` | **PROVEN**, effective; beats the pointwise norm bound by `~2^{200}` by spending the *multiplicity of admissible fields* |
 
 **`STEP = S-A [PROVEN] + S-B [PROVEN in range] + S-B″ [OPEN in a factor-6 window]`.**
@@ -78,8 +79,10 @@ Reduction (Newton, valid as `p > h`): a tube codeword's agreement set `A` must s
 
 **Theorem A [PROVED].** For `A ⊆ ℤ/2^b`: `Â(i)=0` for `i=1..h` **⟺** `A` is a union of cosets of
 the subgroup of order `M = 2^{ν+1}` (`2^ν ≤ h < 2^{ν+1}`); the count of size `j` is exactly
-`C(n/M, j/M)`. *Proof: `Φ_n(x)=x^{n/2}+1` so `{ζ^e}_{e<n/2}` is a `ℤ`-basis and `ζ^{n/2}=−1`,
-giving `Â(1)=0 ⟺ A = A+n/2`; then descend.* **Theorem A′** (a free index at `m=2^μ`) stops the
+`C(n/M, j/M)`. *Proof (one line, `SYNTHESIS` §3): `Â(i)=0` ⟺ `Φ_{n/gcd(i,n)} | P_A`, so the whole
+hypothesis says `∏_{d ∈ D_T} Φ_d | P_A`; at `n = 2^b`, `T = {1..h}` that product is
+`(x^n−1)/(x^m−1)` = the indicator of the order-`M` subgroup. Holds for any `n`, any `T`, and free
+indices come for free. (The original induction is superseded.)* **Theorem A′** (a free index at `m=2^μ`) stops the
 chain at `m`, gives cosets of order `m` = the KKH fibre size, and **computes the extremal tube:
 `C(8,5)=56` at `n=16,k=8`, exactly the measured value.**
 
@@ -99,14 +102,15 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 
 ## 4. Next actions, in priority order
 
-1. **Close L2 at `ρ = 1/8, 1/16`** — the only rates where the ladder's improvement is still
-   conditional (shortfall **13** and **46** bits; `L2_gamma_distinctness` §4.3). The cause is
-   *not* the determinant bound this time: at rate `ρ` the vector `ε` is forced to have at most
-   `r = ρN+1` nonzeros out of `d = N/2`, capping the certifiable family. What is needed is a
-   family with better **dissociativity** — small difference set for its size — beating the
-   `log(a+1)/log(2a+1) = 0.631` exchange rate of a box. Theorem C's ceiling is `|D| < P ≈ p/n`,
-   the number of admissible fields; that is the resource being spent, and it is not yet exhausted
-   at `ρ = 1/8` (`|D| = 2^{217.6}` against `P = 2^{225.5}`).
+1. **S-B″ — the last open statement, and now the only one.** Bound
+   `#{η ∈ {−1,0,1}^{n/2} : Ψ(η) = 0}` **pointwise** for a given `p` (no averaging permitted on the
+   bound side). Equivalently: count lattice points of the **ideal lattice** `𝔭 ∩ ℤ[ζ_n]` — index `p`
+   in `ℤ^{n/2}`, **negacyclic-invariant**, the NTRU/Ring-LWE shape — in the box `{−1,0,1}^{n/2}`.
+   The proved (determinant) threshold is `h·log₂p > (n/2)log₂min(j,n−j)`; the truth is
+   `h·log₂p > n·log₂3`. **Residual factor `log₂(δn)/(2log₂3) ≈ 6`.**
+1b. **The cofactor case** (`deg f₁ > |A|`), which is where any genuine *list-decoding* statement on
+   the smooth domain would have to come from — the ladder is an **mca** counterexample only
+   (`SYNTHESIS` §5 records the withdrawal).
 1b. **Do NOT re-derive the second moment.** *It is spent*: `STEP_SB_is_KKH_lemma1` §4 plus the
    finished data show `√R = 425` against `N = 70`, with the zero fibre supplying only 2.7 % of
    `R` — Cauchy–Schwarz through `R` is **blind** to the fibre it must bound.
@@ -185,17 +189,17 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 |---|---|---|---|---|---|---|
 | 1/2 | 0.2929 | 0.46296 | **0.4960786** | 0.4960938 (+16 steps) | **proved** | 0.50000 |
 | 1/4 | 0.5000 | 0.71433 | 0.7467988 | **0.7460938 (−739)** | **proved** | 0.75000 |
-| 1/8 | 0.6465 | 0.84099 | **0.8728448** | 0.8710938 (−1836) | short 13 bits | 0.87500 |
-| 1/16 | 0.7500 | 0.90494 | **0.9361568** | 0.9355469 (−640) | short 46 bits | 0.93750 |
+| 1/8 | 0.6465 | 0.84099 | 0.8728448 | **0.8710938 (−1836)** | **proved** | 0.87500 |
+| 1/16 | 0.7500 | 0.90494 | 0.9361568 | **0.9355469 (−640)** | **proved** | 0.93750 |
 
 Bold = the best proved ceiling at that rate. **READ THE CORRECTION.** `δ* = r_E − Θ̃(1/n)` — the
-old headline — is **FALSE at `ρ = 1/4`** (for all but `2^{−8}` of admissible fields; Theorem C,
-note 4d) and believed false at `ρ = 1/8, 1/16`. The coset ladder (`THEOREM_B` §3, an explicit
+old headline — is **FALSE at `ρ = 1/4`, `1/8` and `1/16`** (for all but `2^{−20}` of admissible
+fields; Theorem C, notes 4d/4e). The coset ladder (`THEOREM_B` §3, an explicit
 construction with an exact count and **no correlated agreement**) puts `δ*` strictly below `r_E`
 at three of the four prize rates. Absent the power-of-two quantization of `N = n/m`, the ladder's
 deficit from capacity is `H₂(ρ)/(log₂|𝔽| − 128)` against Elias's `H₂(δ)/log₂|𝔽|` — i.e.
 **`255/127 = 2.008×` deeper at every rate**; the rounding is the only reason `ρ = 1/2` survives.
-Ceiling now = `min(r_E, rung)`, with the rung available at `ρ = 1/2, 1/4`.
+Ceiling now = `min(r_E, rung)`, with the rung available at **every** prize rate.
 
 `ρ = 1/2` is the only rate where ceiling and ladder agree — treat it as the calibration cell.
 `ρ = 1/8` shows the widest ladder-vs-Elias separation (1836 steps) — treat it as the diagnostic.

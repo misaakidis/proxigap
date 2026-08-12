@@ -13,6 +13,19 @@ Code `experiments/L2_gamma_distinctness.py`, data `notes/data_L2_gamma_distinctn
 > pointwise norm bound by `~2^{200}`. At `ρ = 1/8, 1/16` the same method is short by **13** and
 > **46** bits, and §4 says exactly why.
 
+> ### ⚠ SUPERSEDED — `ρ = 1/8` and `1/16` ALSO CLOSE. See `experiments/L2_close_low_rates.py`, `notes/data_L2_close_low_rates.txt`.
+> The two shortfalls below were **artefacts of a loose count**, not real obstructions. Three fixes:
+> **(1)** the difference set obeys **`t + a ≤ 2s_max`** (`t = |supp η|`, `a = #{|η_β| = 2}`) — a
+> coordinate reaches `|η_β| = 2` only when *both* `ε, ε'` are nonzero there, so disjointly-supported
+> sparse vectors differ by a `{−1,0,1}` vector. Correct count `2^{217.3}` versus the naive
+> `Σ_t C(128,t)4^t = 2^{256.5}` — **39.3 bits**. **(2)** *the generator is ours to choose*: `p` is
+> good as soon as **one** of the `φ(N)` primes above it misses the difference set, so
+> `#bad p ≤ (1/φ(N))·Σ_η ν(η)` — **7 bits**. **(3)** `ν` is an integer (`⌊·⌋`) and is `0` for short
+> `η`. **Result: all four rates fire**, with margins **+17.5 / +17.1 / +5.0 / +5.5** bits at a bad
+> fraction `≤ 2^{−20}`, across the whole range `|𝔽| < 2^{256}`. §4.3's "diagnosis" below is therefore
+> **wrong** — sparsity was not the obstruction; my difference-set bound was. §5's table is corrected
+> in `notes/SYNTHESIS_three_certificates_20260812.md` §6. Everything else in this note stands.
+
 ---
 
 ## 1. What L2 asks
