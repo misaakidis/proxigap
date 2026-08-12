@@ -8,15 +8,17 @@ State of the attack on the Ethereum Foundation **Proximity Prize** (ePrint 2026/
 ## 0. One-paragraph state
 
 The prize asks for `δ*` with `ε_mca(RS[𝔽,ℒ,k], δ*) ≤ 2^{−128}`, two-sidedly, for smooth `ℒ`,
-`ρ ∈ {1/2,1/4,1/8,1/16}`, `|𝔽| < 2^{256}`. **The answer is `δ* = r_E − Θ̃(1/n)`**, `r_E` the
-`q`-ary Elias radius. The **ceiling is proved** (annealed attack, optimal among first-moment
-arguments). The **floor is proved to the Johnson radius** by a new elementary route. The open
-window `(J, r_E)` closes iff one new theorem holds — the **Fiber-Rigidity Lemma** — and this
-session **proved its characteristic-zero half outright** and reduced the remainder to a single
-equidistribution statement whose first moment is, by definition, the annealed count that defines
-`r_E`. A falsification experiment at `n = 16,32,64` searched for the one thing that would kill
-the picture (a dense non-fiber attack below `r_E`) and found nothing, at 80/80 on the decisive
-test.
+`ρ ∈ {1/2,1/4,1/8,1/16}`, `|𝔽| < 2^{256}`. The **ceiling** is `min(r_E, coset-ladder rung)`:
+`r_E` (the `q`-ary Elias radius) is proved, and the ladder — an explicit construction, exactly
+counted — **beats it at `ρ = 1/4, 1/8, 1/16`**, so the long-standing headline `δ* = r_E − Θ̃(1/n)`
+is right only at `ρ = 1/2`. The **floor** was Johnson; **Theorem B** (Galois/norm descent, proved
+and sharp) now carries the *model case* to within 0.032 of `r_E`, closing S-B outright whenever
+`h·log₂p > (n/2)log₂min(j,n−j)`. What is left is one question asked twice — **lattice points of
+the ideal lattice `∏𝔭_{(i)} ⊆ ℤ[ζ_n]` in the box `{−1,0,1}^{n/2}`**: few of them (the bound side,
+S-B″) and a large quotient (the attack side, L2). Both are blocked at the same determinant bound
+and both would fall to a counting bound; the attack side carries `2^{124}` of slack and is the
+soft target. A falsification experiment at `n = 16,32,64` found nothing that kills the picture,
+at 80/80 on the decisive test.
 
 ---
 
@@ -28,6 +30,8 @@ test.
 | 2 | `notes/PRIZE_SYSTEMATIZATION_20260812.md` | The problem decomposed: normalizations N1–N4, the field-size phase diagram, the unconditional bracket, the necessary-and-sufficient list (A/Ω/T/M), the TUBE chain (§3b). |
 | 3 | `notes/DERIVATION_the_best_bound_20260812.md` | **The bound, derived from scratch**, every step tagged [PROVEN]/[PROVEN mod L]/[INVENTED]/[HEURISTIC]. §1b answers "how far from capacity". §5 states the Fiber-Rigidity Lemma. §5.3b states THE STEP. |
 | 4 | `notes/STEP_char0_rigidity_proved_20260812.md` | **The attack on the step.** Theorem A (proved), Theorem A′, the char-`p` measurement, the residual gap. |
+| 4b | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | S-B identified: the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** — attack and bound are one map, two questions. The second moment priced and closed out. |
+| 4c | `notes/THEOREM_B_norm_descent_20260812.md` | **The current front.** Theorem B (proved, sharp) closes S-B in an explicit range; the coset ladder is the explicit attack and **beats `r_E` at `ρ = 1/4, 1/8, 1/16`**. Read this before quoting any number from §8. |
 | 5 | `notes/RESULT_tube_falsification_20260812.md` | The experiment: what was searched, what survived, the automorphism correction. |
 | 6 | `notes/DIRECTIONS_crystal_to_prize.md` | Our own program (code-crystal) mapped onto the above; the entropy-radius unification. |
 | — | `refs/REFS_THE_LANDSCAPE.md` | Where every source and digest lives; the numbering cross-reference. |
@@ -50,9 +54,14 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×` (`n = 2^b`), `𝒞 = RS[𝔽_p,ℒ,k]`, `ρ = 
 | **F2** | the route stops at Johnson because `𝒟` is only distance-good | **PROVEN** |
 | **S** | **Fiber-Rigidity Lemma** ⟹ `δ* = r_E − Θ̃(1/n)` | **INVENTED**, tested, surviving |
 | **S-A** | char-0 rigidity: `Â(i)=0, i≤h` ⟺ `A` = union of cosets of order `2^{ν+1}`; count `= C(n/M, j/M)` | **PROVEN**, exhaustively verified 8/8 |
-| **S-B** | char-`p`: accidental count `≤ poly·max(1, annealed)` | **OPEN — the whole remaining gap** |
+| **S-B′** | S-B ⟺ the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`, is small. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** | **PROVEN equivalent** (exact iff, 12/12) |
+| **S-B** | char-`p`: mod-`p` solutions = char-0 solutions, when `h·log₂p > (n/2)·log₂min(j,n−j)` — **Theorem B** | **PROVEN**, 0 failures / 108 cells; the key inequality is **attained**, so the method is sharp |
+| **S-B″** | the residual window: the same statement in the factor-`≈6` gap between the determinant bound and the lattice-point count | **OPEN — the whole remaining gap** |
+| **L1** | the coset ladder: explicit `f₁ = x^j`, `f₂ = x^{j−m}` with `ε_mca ≥ C(n/m, k/m+1)/q`, and **no correlated agreement** | **PROVEN** (construction + degree check) |
+| **L2** | its `γ`'s are distinct enough (`≥ 2^{127}` of them) — [KKH26] Lemma 1 | **PROVEN only for `N = n/m ≤ 128`**, and every `N=128` rung is safe |
 
-**`STEP = S-A [PROVEN] + S-B [OPEN]`.**
+**`STEP = S-A [PROVEN] + S-B [PROVEN in range] + S-B″ [OPEN in a factor-6 window]`.**
+**`CEILING = min(r_E [PROVEN], ladder rung [PROVEN mod L2])` — and the ladder wins at `ρ<1/2`.**
 
 ---
 
@@ -86,12 +95,21 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 
 ## 4. Next actions, in priority order
 
-1. **Attack S-B directly — compute the second moment.** Let `N` count solutions. Show
-   `E[N²] ≤ E[N]² + E[N]·poly`. The pair correlation is a character sum over pairs `(A,A')` graded
-   by `|A ∩ A'|`; this is the same shape as `experiments/w1_coset_mcmc.py`'s exact `E[Λ²]` and as
-   [CS25] Lemma 2 (which computes exactly this for RS, by interpolation + independence). **Start
-   by reconciling those two derivations** — they compute the same object two ways and neither has
-   been checked against the other.
+1. **Attack the ladder's `γ`-distinctness (L2), NOT the second moment.** *The second moment is
+   spent*: `STEP_SB_is_KKH_lemma1` §4 plus the finished data show `√R = 425` against `N = 70`,
+   with the zero fibre supplying only 2.7 % of `R` — Cauchy–Schwarz through `R` is **blind** to
+   the fibre it must bound. Do not re-derive it. Instead take the **soft side of the same map**:
+   at the first unsafe rung (`N = 256`) the list is `2^{251}` and only `2^{127}` distinct `γ`'s
+   are needed, so the fibres of `B ↦ Σ_{b∈B}b` may collapse by `2^{124}` and the attack still
+   fires. That is a `2^{124}`-slack statement versus S-B's zero-slack one — **by far the softest
+   open target in the program.** Live tools: Stepanov/Weil on `Σ ε_e w^e` as a sparse polynomial,
+   the large sieve on `ℤ/n`, `notes/vanishing_sums_literature_verdict.md` (Lam–Leung), and
+   Glibichuk–Konyagin / the sumset literature around [BCHKS25] §1.4.3.
+1b. **Beat Lemma B2's determinant bound with a counting bound.** `THEOREM_B` §2.3: the residual
+   window is exactly the factor `log₂(δn)/(2log₂3) ≈ 6` between "an ideal of norm `p^{h/2}` has
+   no small-conjugate element" and "an index-`p^{h/2}` sublattice of `ℤ^{n/2}` misses the box
+   `{−1,0,1}^{n/2}`". The lattice is **negacyclic-invariant** (an ideal of `ℤ[x]/(x^{n/2}+1)` —
+   the NTRU/Ring-LWE shape); that structure is unexploited so far.
 2. **Extend Theorem A to the cofactor case.** The reduction in §1 of the STEP note assumes
    `deg f₁ = |A|`. When `deg f₁ > |A|` a cofactor appears and the conditions relax — this is why
    the measured optimum **132** exceeds the **56** Theorem A′ predicts for the pure KKH frame.
@@ -158,13 +176,20 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 
 ## 8. The numbers, for quick reference (`n = 2^20`, `log₂|𝔽| = 255`)
 
-| `ρ` | Johnson (proved floor) | **`δ*` = `r_E`** (proved ceiling) | capacity | gap to capacity | open window |
+| `ρ` | Johnson | **Theorem B floor** (model case) | `r_E` (Elias ceiling) | **coset-ladder ceiling** | capacity |
 |---|---|---|---|---|---|
-| 1/2 | 0.2929 | **0.49608** | 0.50000 | 0.00392 = 1/255 | 0.2032 |
-| 1/4 | 0.5000 | **0.74680** | 0.75000 | 0.00320 | **0.2468** (widest) |
-| 1/8 | 0.6465 | **0.87284** | 0.87500 | 0.00216 | 0.2264 |
-| 1/16 | 0.7500 | **0.93616** | 0.93750 | 0.00134 | 0.1862 |
+| 1/2 | 0.2929 | 0.46296 | **0.4960786** | 0.4960938 (+16 steps) | 0.50000 |
+| 1/4 | 0.5000 | 0.71433 | 0.7467988 | **0.7460938 (−739)** | 0.75000 |
+| 1/8 | 0.6465 | 0.84099 | 0.8728448 | **0.8710938 (−1836)** | 0.87500 |
+| 1/16 | 0.7500 | 0.90494 | 0.9361568 | **0.9355469 (−640)** | 0.93750 |
 
-`δ_min − δ* = H₂(δ*)/log₂|𝔽|`, exactly `1/log₂|𝔽|` at `ρ = 1/2`. Since the prize needs
-`|𝔽| > 2^{128}` for `δ*` to exist, the gap to capacity is `< 1/128` on every admissible instance.
-Hardest cell to resolve: **`ρ = 1/4`**. Easiest to calibrate on: `ρ = 1/16`.
+**READ THE CORRECTION.** `δ* = r_E − Θ̃(1/n)` — the old headline, and the row this table used to
+carry — is **believed FALSE at `ρ < 1/2`**. The coset ladder (`THEOREM_B` §3, an explicit
+construction with an exact count and **no correlated agreement**) puts `δ*` strictly below `r_E`
+at three of the four prize rates. Absent the power-of-two quantization of `N = n/m`, the ladder's
+deficit from capacity is `H₂(ρ)/(log₂|𝔽| − 128)` against Elias's `H₂(δ)/log₂|𝔽|` — i.e.
+**`255/127 = 2.008×` deeper at every rate**; the rounding is the only reason `ρ = 1/2` survives.
+The ladder's *consequence* for `δ*` is conditional on L2 (§2). Ceiling now = `min(r_E, rung)`.
+
+`ρ = 1/2` is the only rate where ceiling and ladder agree — treat it as the calibration cell.
+`ρ = 1/8` shows the widest ladder-vs-Elias separation (1836 steps) — treat it as the diagnostic.

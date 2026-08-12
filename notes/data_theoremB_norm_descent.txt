@@ -1,0 +1,165 @@
+==============================================================================
+(V1)+(V2)  THE NORM, EXACTLY, AND THE AM-GM BOUND
+==============================================================================
+  vectors eps != 0 checked           : 6560
+  AM-GM bound violations             : 0   (must be 0)
+  max |Norm| over eps != 0           : 2401   at eps = (-1, -1, -1, 0, -1, 1, -1, -1)
+  AM-GM surrogate (n/2)^(n/4) = 8^4  : 4096
+  tightest case  |Norm|/bound        : 1.0000  at (-1, -1, -1, 0, -1, 1, -1, -1)
+
+  max |Norm| by weight ||eps||^2 vs bound (w2)^(n/4):
+     ||eps||^2 =  1   max|Norm| =      1   bound =      1   ratio = 1.0000
+     ||eps||^2 =  2   max|Norm| =     16   bound =     16   ratio = 1.0000
+     ||eps||^2 =  3   max|Norm| =     81   bound =     81   ratio = 1.0000
+     ||eps||^2 =  4   max|Norm| =    196   bound =    256   ratio = 0.7656
+     ||eps||^2 =  5   max|Norm| =    529   bound =    625   ratio = 0.8464
+     ||eps||^2 =  6   max|Norm| =   1154   bound =   1296   ratio = 0.8904
+     ||eps||^2 =  7   max|Norm| =   2401   bound =   2401   ratio = 1.0000
+     ||eps||^2 =  8   max|Norm| =   2176   bound =   4096   ratio = 0.5312
+
+  det-vs-analytic spot check (must match):
+     eps=(1, 1, 0, 0, 1, 0, 0, 0)  det=    17  analytic=    17.000
+     eps=(1, -1, 1, 0, 0, 0, 0, 1)  det=     8  analytic=     8.000
+     eps=(1, 1, 1, 1, 1, 1, 1, 1)  det=   128  analytic=   128.000
+
+==============================================================================
+(V3)  THEOREM B, TESTED ON EVERY CELL
+==============================================================================
+  hypothesis:  p^ceil(h/2) > (min(j, n-j, n/2))^(n/4)
+      p   j  h  min    bound    p^ceil(h/2)  hyp      N   N_0  N_acc    verdict
+     17   6  1    6     1296             17 False    472    56    416  silent(acc)
+     17   6  2    6     1296             17 False     32     0     32  silent(acc)
+     17   6  3    6     1296            289 False      0     0      0       silent
+     17   6  4    6     1296            289 False      0     0      0       silent
+     17   6  6    6     1296           4913  True      0     0      0     confirms
+     17   6  8    6     1296          83521  True      0     0      0     confirms
+     17   8  1    8     4096             17 False    758    70    688  silent(acc)
+     17   8  2    8     4096             17 False     54     6     48  silent(acc)
+     17   8  3    8     4096            289 False      6     6      0       silent
+     17   8  4    8     4096            289 False      2     2      0       silent
+     17   8  6    8     4096           4913  True      2     2      0     confirms
+     17   8  8    8     4096          83521  True      0     0      0     confirms
+     17  10  1    6     1296             17 False    472    56    416  silent(acc)
+     17  10  2    6     1296             17 False     32     0     32  silent(acc)
+     17  10  3    6     1296            289 False      0     0      0       silent
+     17  10  4    6     1296            289 False      0     0      0       silent
+     17  10  6    6     1296           4913  True      0     0      0     confirms
+     17  10  8    6     1296          83521  True      0     0      0     confirms
+     97   6  1    6     1296             97 False    136    56     80  silent(acc)
+     97   6  2    6     1296             97 False      0     0      0       silent
+     97   6  3    6     1296           9409  True      0     0      0     confirms
+     97   6  4    6     1296           9409  True      0     0      0     confirms
+     97   6  6    6     1296         912673  True      0     0      0     confirms
+     97   6  8    6     1296       88529281  True      0     0      0     confirms
+     97   8  1    8     4096             97 False    198    70    128  silent(acc)
+     97   8  2    8     4096             97 False      6     6      0       silent
+     97   8  3    8     4096           9409  True      6     6      0     confirms
+     97   8  4    8     4096           9409  True      2     2      0     confirms
+     97   8  6    8     4096         912673  True      2     2      0     confirms
+     97   8  8    8     4096       88529281  True      0     0      0     confirms
+     97  10  1    6     1296             97 False    136    56     80  silent(acc)
+     97  10  2    6     1296             97 False      0     0      0       silent
+     97  10  3    6     1296           9409  True      0     0      0     confirms
+     97  10  4    6     1296           9409  True      0     0      0     confirms
+     97  10  6    6     1296         912673  True      0     0      0     confirms
+     97  10  8    6     1296       88529281  True      0     0      0     confirms
+    193   6  1    6     1296            193 False     72    56     16  silent(acc)
+    193   6  2    6     1296            193 False      0     0      0       silent
+    193   6  3    6     1296          37249  True      0     0      0     confirms
+    193   6  4    6     1296          37249  True      0     0      0     confirms
+    193   6  6    6     1296        7189057  True      0     0      0     confirms
+    193   6  8    6     1296     1387488001  True      0     0      0     confirms
+    193   8  1    8     4096            193 False    102    70     32  silent(acc)
+    193   8  2    8     4096            193 False      6     6      0       silent
+    193   8  3    8     4096          37249  True      6     6      0     confirms
+    193   8  4    8     4096          37249  True      2     2      0     confirms
+    193   8  6    8     4096        7189057  True      2     2      0     confirms
+    193   8  8    8     4096     1387488001  True      0     0      0     confirms
+    193  10  1    6     1296            193 False     72    56     16  silent(acc)
+    193  10  2    6     1296            193 False      0     0      0       silent
+    193  10  3    6     1296          37249  True      0     0      0     confirms
+    193  10  4    6     1296          37249  True      0     0      0     confirms
+    193  10  6    6     1296        7189057  True      0     0      0     confirms
+    193  10  8    6     1296     1387488001  True      0     0      0     confirms
+    641   6  1    6     1296            641 False     56    56      0       silent
+    641   6  2    6     1296            641 False      0     0      0       silent
+    641   6  3    6     1296         410881  True      0     0      0     confirms
+    641   6  4    6     1296         410881  True      0     0      0     confirms
+    641   6  6    6     1296      263374721  True      0     0      0     confirms
+    641   6  8    6     1296   168823196161  True      0     0      0     confirms
+    641   8  1    8     4096            641 False     70    70      0       silent
+    641   8  2    8     4096            641 False      6     6      0       silent
+    641   8  3    8     4096         410881  True      6     6      0     confirms
+    641   8  4    8     4096         410881  True      2     2      0     confirms
+    641   8  6    8     4096      263374721  True      2     2      0     confirms
+    641   8  8    8     4096   168823196161  True      0     0      0     confirms
+    641  10  1    6     1296            641 False     56    56      0       silent
+    641  10  2    6     1296            641 False      0     0      0       silent
+    641  10  3    6     1296         410881  True      0     0      0     confirms
+    641  10  4    6     1296         410881  True      0     0      0     confirms
+    641  10  6    6     1296      263374721  True      0     0      0     confirms
+    641  10  8    6     1296   168823196161  True      0     0      0     confirms
+   1153   6  1    6     1296           1153 False     56    56      0       silent
+   1153   6  2    6     1296           1153 False      0     0      0       silent
+   1153   6  3    6     1296        1329409  True      0     0      0     confirms
+   1153   6  4    6     1296        1329409  True      0     0      0     confirms
+   1153   6  6    6     1296     1532808577  True      0     0      0     confirms
+   1153   6  8    6     1296  1767328289281  True      0     0      0     confirms
+   1153   8  1    8     4096           1153 False     70    70      0       silent
+   1153   8  2    8     4096           1153 False      6     6      0       silent
+   1153   8  3    8     4096        1329409  True      6     6      0     confirms
+   1153   8  4    8     4096        1329409  True      2     2      0     confirms
+   1153   8  6    8     4096     1532808577  True      2     2      0     confirms
+   1153   8  8    8     4096  1767328289281  True      0     0      0     confirms
+   1153  10  1    6     1296           1153 False     56    56      0       silent
+   1153  10  2    6     1296           1153 False      0     0      0       silent
+   1153  10  3    6     1296        1329409  True      0     0      0     confirms
+   1153  10  4    6     1296        1329409  True      0     0      0     confirms
+   1153  10  6    6     1296     1532808577  True      0     0      0     confirms
+   1153  10  8    6     1296  1767328289281  True      0     0      0     confirms
+   3169   6  1    6     1296           3169  True     56    56      0     confirms
+   3169   6  2    6     1296           3169  True      0     0      0     confirms
+   3169   6  3    6     1296       10042561  True      0     0      0     confirms
+   3169   6  4    6     1296       10042561  True      0     0      0     confirms
+   3169   6  6    6     1296    31824875809  True      0     0      0     confirms
+   3169   6  8    6     1296 100853031438721  True      0     0      0     confirms
+   3169   8  1    8     4096           3169 False     70    70      0       silent
+   3169   8  2    8     4096           3169 False      6     6      0       silent
+   3169   8  3    8     4096       10042561  True      6     6      0     confirms
+   3169   8  4    8     4096       10042561  True      2     2      0     confirms
+   3169   8  6    8     4096    31824875809  True      2     2      0     confirms
+   3169   8  8    8     4096 100853031438721  True      0     0      0     confirms
+   3169  10  1    6     1296           3169  True     56    56      0     confirms
+   3169  10  2    6     1296           3169  True      0     0      0     confirms
+   3169  10  3    6     1296       10042561  True      0     0      0     confirms
+   3169  10  4    6     1296       10042561  True      0     0      0     confirms
+   3169  10  6    6     1296    31824875809  True      0     0      0     confirms
+   3169  10  8    6     1296 100853031438721  True      0     0      0     confirms
+
+  THEOREM B FAILURES: 0   (must be 0)
+
+==============================================================================
+(V4)  SHARP vs SURROGATE THRESHOLD AT h = 1
+==============================================================================
+  Theorem B needs p > (n/2)^(n/4) = 4096
+  the SHARP barrier is p > max|Norm| = 2401
+  loss factor in p: 1.71x   (in log2 p: 0.77 bits)
+  observed empirical transition (data_step_SB_second_moment): between
+  p = 193 (32 accidentals) and p = 641 (0) -- w-dependent, so below the
+  worst case over w, as it must be.
+
+==============================================================================
+(V5)  WHAT THEOREM B GIVES AT THE PRIZE
+==============================================================================
+  h = n(1 - delta - rho),  j = n(1 - delta),  min(j,n-j) = n*min(delta,1-delta)
+  condition:  1 - delta - rho  >  log2( n*min(delta,1-delta) ) / (2 log2 p)
+
+  n = 2^20, log2|F| = 255
+     rho   Johnson  ThmB floor       r_E  gap to r_E  window/1e-3
+  0.5000   0.29289     0.46296   0.49608     0.03312        33.12
+  0.2500   0.50000     0.71433   0.74680     0.03247        32.47
+  0.1250   0.64645     0.84099   0.87284     0.03186        31.86
+  0.0625   0.75000     0.90494   0.93616     0.03122        31.22
+
+  (Johnson was the previous unconditional floor; ThmB floor is the new one,
+   IN THE MODEL CASE deg f1 = |A|.  r_E is the proved ceiling.)

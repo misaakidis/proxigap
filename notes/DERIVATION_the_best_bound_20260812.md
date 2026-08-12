@@ -14,6 +14,19 @@ with `ε_mca(𝒞,δ*) ≤ ε* = 2^{−128}`.
 
 ## 0. The answer, stated first
 
+> ### ⚠ SUPERSEDED IN PART — read `notes/THEOREM_B_norm_descent_20260812.md` first (2026-08-12, later same day)
+> Two changes to what follows:
+> 1. **The ceiling below rate 1/2 is not `r_E`.** The coset ladder (`THEOREM_B` §3) is an
+>    explicit `f₁ = x^j`, `f₂ = x^{j−m}` with exact list `C(n/m, k/m+1)` and *no correlated
+>    agreement*; its first biting rung sits **739 / 1836 / 640 grid steps below `r_E`** at
+>    `ρ = 1/4 / 1/8 / 1/16` (conditional on the `γ`-distinctness input L2). So
+>    **`δ* = r_E − Θ̃(1/n)` below is correct only at `ρ = 1/2`**, where the power-of-two
+>    quantization of `N = n/m` overshoots `r_E` by 16 steps. Ceiling = `min(r_E, rung)`.
+> 2. **The floor in the model case is far above Johnson.** Theorem B (Galois/norm descent,
+>    proved and *sharp* — the AM–GM step is attained) gives 0.46296 / 0.71433 / 0.84099 / 0.90494,
+>    versus Johnson's 0.29289 / 0.5 / 0.64645 / 0.75. §3–§4's Johnson route stands but is no
+>    longer the best available for the structured frame.
+>
 > **Best bound.** `δ* = r_E − Θ̃(1/n)`, an integer `j*/n` with `j* = round(n·r_E)`.
 > - **Ceiling `δ* ≤ r_E`: [PROVEN]** (annealed attack; §1).
 > - **Floor `δ* ≥ J(δ_min) = 1−√ρ`: [PROVEN]**, by a new elementary route (§3–§4).

@@ -1,0 +1,69 @@
+====================================================================================================
+THE COSET LADDER AT THE PRIZE   (n = 2^20, log2|F| = 255, eps* = 2^-128)
+====================================================================================================
+  rung N = n/m:  delta_N = 1 - rho - 1/N,  list = C(N, rho*N + 1),  unsafe iff list > 2^127
+  distinctness of the gamma's is PROVED iff p > (N/2)^(N/4), i.e. (N/4)*log2(N/2) < 255
+
+  rho = 0.5   (r_E = 0.4960786,  Johnson = 0.2928932)
+         N     delta_N     vs r_E  log2 list  log2 eps_mca  Q1 unsafe  log2 p needed  Q2 proved
+         2   0.0000000      below        0.0        -255.0      False            1.0       True
+         4   0.2500000      below        2.0        -253.0      False            1.0       True
+         8   0.3750000      below        5.8        -249.2      False            4.0       True
+        16   0.4375000      below       13.5        -241.5      False           12.0       True
+        32   0.4687500      below       29.1        -225.9      False           32.0       True
+        64   0.4843750      below       60.6        -194.4      False           80.0       True
+       128   0.4921875      below      124.1        -130.9      False          192.0       True
+       256   0.4960938      ABOVE      251.7          -3.3       True          448.0      False
+       512   0.4980469      ABOVE      507.2         252.2       True         1024.0      False
+      1024   0.4990234      ABOVE     1018.7         763.7       True         2304.0      False
+
+  rho = 0.25   (r_E = 0.7467988,  Johnson = 0.5000000)
+         N     delta_N     vs r_E  log2 list  log2 eps_mca  Q1 unsafe  log2 p needed  Q2 proved
+         4   0.5000000      below        2.6        -252.4      False            1.0       True
+         8   0.6250000      below        5.8        -249.2      False            4.0       True
+        16   0.6875000      below       12.1        -242.9      False           12.0       True
+        32   0.7187500      below       24.7        -230.3      False           32.0       True
+        64   0.7343750      below       50.3        -204.7      False           80.0       True
+       128   0.7421875      below      101.8        -153.2      False          192.0       True
+       256   0.7460938      below      205.1         -49.9       True          448.0      False
+       512   0.7480469      ABOVE      412.3         157.3       True         1024.0      False
+      1024   0.7490234      ABOVE      827.2         572.2       True         2304.0      False
+
+  rho = 0.125   (r_E = 0.8728448,  Johnson = 0.6464466)
+         N     delta_N     vs r_E  log2 list  log2 eps_mca  Q1 unsafe  log2 p needed  Q2 proved
+         8   0.7500000      below        4.8        -250.2      False            4.0       True
+        16   0.8125000      below        9.1        -245.9      False           12.0       True
+        32   0.8437500      below       17.6        -237.4      False           32.0       True
+        64   0.8593750      below       34.7        -220.3      False           80.0       True
+       128   0.8671875      below       69.1        -185.9      False          192.0       True
+       256   0.8710938      below      138.2        -116.8       True          448.0      False
+       512   0.8730469      ABOVE      276.9          21.9       True         1024.0      False
+      1024   0.8740234      ABOVE      554.7         299.7       True         2304.0      False
+
+  rho = 0.0625   (r_E = 0.9361568,  Johnson = 0.7500000)
+         N     delta_N     vs r_E  log2 list  log2 eps_mca  Q1 unsafe  log2 p needed  Q2 proved
+        16   0.8750000      below        6.9        -248.1      False           12.0       True
+        32   0.9062500      below       12.3        -242.7      False           32.0       True
+        64   0.9218750      below       22.9        -232.1      False           80.0       True
+       128   0.9296875      below       44.1        -210.9      False          192.0       True
+       256   0.9335938      below       86.9        -168.1      False          448.0      False
+       512   0.9355469      below      172.8         -82.2       True         1024.0      False
+      1024   0.9365234      ABOVE      345.0          90.0       True         2304.0      False
+
+====================================================================================================
+READING
+====================================================================================================
+  * Q1 (counting) first fires one rung EARLIER than Q2 (distinctness) can certify.
+    The largest rung whose gamma-distinctness Theorem B proves is N = 128 -- and every
+    N = 128 rung is SAFE.  The first UNSAFE rung is N = 256 (N = 512 at rho = 1/16),
+    where the distinctness needed is p > 2^448 (2^1152), against the prize's p < 2^256.
+
+  * So 'the step to capacity' is literally ONE RUNG OF THIS LADDER.
+
+  * The margin available is enormous: at the first unsafe rung the list is ~2^251 while
+    only 2^127 distinct gammas are needed, so the sum map may collapse by a factor 2^124
+    and the attack still fires.  We do NOT need [KKH26] Lemma 1's injectivity -- only
+    that the fibres of B -> sum_B are below 2^124.  That is a far weaker statement, and
+    it is the SAME object as S-B's zero-fibre, from the other side.
+
+  * Where the rung lands relative to r_E is rate-dependent -- see the 'vs r_E' column.
