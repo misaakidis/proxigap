@@ -1,0 +1,34 @@
+==========================================================================
+ACCIDENTAL vs PROTECTED DEGENERACY   u=32, m=16, weight<=6
+==========================================================================
+
+1. THE GROUND-STATE PAIR
+   dilated 577-state  N =    1331716   perfect square?  True   v2 = 2
+   partner state     N =    1331714   perfect square? False   v2 = 1
+   difference in norm: 2   (= the doubling recursion)
+
+   N is a G-INVARIANT (shift, sign and Galois all preserve it).
+   The two states have DIFFERENT N, so NO symmetry can relate them.
+   -> the degeneracy is ACCIDENTAL, not symmetry-protected.
+
+   1331714 is not a perfect square, and every lift from rung 16
+   has square norm, so the partner is PROVABLY new at this rung
+   (stronger than the earlier all-even-support computation).
+
+   splitting  dE = (2/m) log(N_dil/N_new) = 1.877e-07 nats
+   predicted general form  dE ~ (2/m)*(2/N)  = 1.877e-07
+
+2. INHERITED vs NEW, BY SQUARENESS OF |N|
+   vectors: 122027
+   |N| a perfect square (can be inherited):    4994 (4.09%)
+   |N| not a square (PROVABLY new at u=32):  117024 (95.90%)
+   min E among square-norm  : 0.029012
+   min E among nonsquare-norm: 0.029012
+   -> the ground state is INHERITED, the intruder sits 1.877e-07 nats above
+
+3. LEVEL STATISTICS OF THE ACCIDENT SPECTRUM
+   reference: <r> = 0.386 Poisson (integrable, no repulsion)
+              <r> = 0.536 GOE, 0.603 GUE (chaotic, repulsion)
+   all vectors, distinct E:  <r> = 0.3910  over 888 spacings   -> POISSON-like
+   square-norm sector     :  <r> = 0.3434  over 63 spacings   -> POISSON-like
+   nonsquare-norm sector  :  <r> = 0.3974  over 823 spacings   -> POISSON-like
