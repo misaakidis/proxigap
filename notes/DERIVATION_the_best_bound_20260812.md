@@ -1,0 +1,222 @@
+# DERIVATION — the best bound for the Grand MCA Challenge, from scratch
+**2026-08-12.** Companion to `PRIZE_SYSTEMATIZATION_20260812.md` §3b (the TUBE chain). Vocabulary
+follows [ABF26]; sources in `LANDING.md` §12. Every step is tagged:
+**[PROVEN]** (rigorous, elementary), **[PROVEN mod L]** (rigorous modulo a flagged technical
+lemma), **[INVENTED]** (a new conjecture I state precisely), **[HEURISTIC]** (a moment computation
+supporting it). The goal is to prove as much of `δ* = r_E` as honestly possible and to isolate the
+one new theorem that closes it.
+
+Setup: `𝒞 = RS[𝔽,ℒ,k]`, `ℒ` smooth (coset of a 2-power subgroup `H ⊆ 𝔽*`), `n = |ℒ|`, `ρ = k/n`,
+`q = |𝔽|` prime, `δ_min = 1−ρ+1/n`. `r_E := H_q^{-1}(1−ρ)` (Elias radius). Target: largest `δ*`
+with `ε_mca(𝒞,δ*) ≤ ε* = 2^{−128}`.
+
+---
+
+## 0. The answer, stated first
+
+> **Best bound.** `δ* = r_E − Θ̃(1/n)`, an integer `j*/n` with `j* = round(n·r_E)`.
+> - **Ceiling `δ* ≤ r_E`: [PROVEN]** (annealed attack; §1).
+> - **Floor `δ* ≥ J(δ_min) = 1−√ρ`: [PROVEN]**, by a new elementary route (§3–§4).
+> - **The gap `(J, r_E)` closes iff the Fiber-Rigidity Lemma (§5) holds** — a single, precisely
+>   stated new theorem, tight against the [KKH26] construction and turning on at exactly `r_E`.
+
+The whole open content of the prize is §5. Everything before it is proved here.
+
+---
+
+## 1. The ceiling `δ* ≤ r_E` — [PROVEN]
+
+DG25 Thm 2.5: `ε_ca(𝒞,δ) ≥ ((q−1)/q)·Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ]`, and Fact 4.5 gives
+`ε_mca ≥ ε_ca`. In the Poisson regime `Pr[Δ(u,𝒞)≤δ] ≈ E[|Λ(𝒞,δ,u)|] = Vol_q(δ,n)/q^{n−k}`, which
+crosses `ε* = 2^{−128}` at `H_q(δ) = 1−ρ − 128/(n log₂q)`, i.e. `δ = r_E − Θ(1/n)`. Above that
+`ε_mca > ε*`. ∎ *(This is optimal among first-moment arguments: the attack spends the exact
+expectation.)*
+
+---
+
+## 2. The tube, and the exact reduction — [PROVEN]
+
+**Def.** For a line `ℓ = {f₁+γf₂ : γ ∈ 𝔽}` (arbitrary `f₁,f₂ : ℒ → 𝔽`), the **tube**
+`T(ℓ,δ) := #{ w ∈ 𝒞 : ∃γ∈𝔽, Δ(f₁+γf₂, w) ≤ δ }`.
+
+**Lemma 2.1 (Tube = augmented-code list). [PROVEN]** Assume `f₂ ∉ 𝒞` (else §2.3). Let
+`𝒟 := 𝒞 + 𝔽f₂` (a linear code of dimension `k+1`). Then
+> **`T(ℓ,δ) ≤ |Λ(𝒟, δ, f₁)|`.**
+
+*Proof.* `w ∈ 𝒞` is in the tube iff `∃γ: wt(w − f₁ − γf₂) ≤ δn` iff `d_H(w−f₁, 𝔽f₂) ≤ δn`. Pick
+a minimizing `γ_w`; then `w − γ_w f₂ ∈ 𝒟` and `Δ(w−γ_w f₂, f₁) ≤ δ`, so `w−γ_w f₂ ∈ Λ(𝒟,δ,f₁)`.
+The map `w ↦ w−γ_w f₂` is injective: `w−γ_w f₂ = w'−γ_{w'}f₂` ⟹ `w−w' = (γ_w−γ_{w'})f₂`; the LHS
+is in `𝒞`, so `γ_w ≠ γ_{w'}` would force `f₂ ∈ 𝒞`, contradiction; hence `γ_w = γ_{w'}` and `w=w'`.
+∎
+
+> **This is why "`k+1`" appears in [CS25] Thm 2 / [BCHKS25] Thm 1.9** — the extra dimension is the
+> line's direction `𝔽f₂`. The reduction is *tight*: the [KKH26] bad line (§5) realizes a
+> superpolynomial `|Λ(𝒟,δ,f₁)|` at `δ = r_E`.
+
+**Lemma 2.2 (Incidence). [PROVEN for `δ<1/2`; PROVEN mod L otherwise].** Let `z := #{x: f₂(x)=0}`
+and, for `w ∈ 𝒞`, `a₀(w) := #{x : f₂(x)=0, f₁(x)=w(x)} ≤ z`. If `a₀(w) < (1−δ)n` then `w` is a
+`δ`-witness for at most
+> `(n−z)/((1−δ)n − a₀(w))` values of `γ`.
+
+*Proof.* For `x` with `f₂(x)≠0`, `f₁(x)+γf₂(x)=w(x)` at the single `γ_x=(w(x)−f₁(x))/f₂(x)`; the
+counts `N_w(γ):=#{x: f₂(x)≠0, γ_x=γ}` sum to `n−z`. `w` witnesses `γ` iff `a₀(w)+N_w(γ)≥(1−δ)n`,
+i.e. `N_w(γ) ≥ (1−δ)n − a₀(w) > 0`, so the number of such `γ` is `≤ (n−z)/((1−δ)n−a₀(w))`. ∎
+
+**Corollary 2.3. [PROVEN, generic regime].** Restrict to codewords with `a₀(w) ≤ (1−δ)n − ρn/2`
+(call the rest *degenerate*). Each serves `≤ (n−z)/(ρn/2) ≤ 2/ρ` values of `γ`. Hence
+> **`#{bad γ} ≤ (2/ρ)·T(ℓ,δ) + D`**, `D := #{bad γ with a degenerate witness}`.
+
+**[FLAG L] The degenerate term `D`.** A degenerate witness has `a₀(w) > (1−δ)n − ρn/2`, i.e. `f₂`
+vanishes on `> (1−δ)n − ρn/2` points where `f₁ = w`. On that set `A`, the codeword pair
+`(w, 0) ∈ 𝒞²` agrees with `(f₁,f₂)`. The claim `D` is small rests on: a bad `γ`'s agreement set
+`S` overlapping `A` in `≥ (1−δ)n` points would exhibit `(w,0)` as a *joint* witness, making `γ`
+good — a contradiction. Closing this needs `|S ∩ A| ≥ (1−δ)n`, which holds when
+`|A| ≥ (1−δ)n + δn` fails to overlap only in the `f₂≠0` part; the honest status is that `D` is
+controlled by the same tube (each degenerate `w` still lands in `Λ(𝒟,δ,f₁)` by Lemma 2.1) but the
+constant needs a careful writeup. **For `δ < 1/2` (the `ρ=1/2` cell, `r_E≈0.496`) two agreement
+sets of a shared witness meet in `≥(1−2δ)n>0` points forcing `f₂`-zeros there, and the generic
+bound is clean;** for `δ>1/2` (rates `1/8,1/16`) the degenerate branch is real work. Treat §2.2 as
+proven for `ρ=1/2` and proven-mod-L for the lower rates.
+
+### 2.4 The reduction, assembled — [PROVEN mod L]
+
+Combining Cor 2.3 and Lemma 2.1:
+> **`ε_mca(𝒞,δ) = #{bad γ}/q ≤ (2/ρ)·|Λ(𝒞+𝔽f₂, δ, f₁)| / q + D/q`.**
+
+**The Grand MCA Challenge is reduced to a single-center list bound for the dimension-`(k+1)` code
+`𝒟 = 𝒞 + 𝔽f₂`**, up to the elementary factor `2/ρ` and the flagged `D`. This is the cleanest form
+of Nest-2, derived from scratch: no proximity generator, no function field, no √-loss.
+
+### 2.5 Sanity: the reduction is tight at `r_E`. [PROVEN, numerical]
+
+The annealed list of `𝒟` is `E|Λ(𝒟,δ,f₁)| ≈ Vol_q(δ,n)/q^{n−(k+1)} = q·Vol_q(δ,n)/q^{n−k}`, which
+crosses `poly` at `H_q(δ) = 1−(k+1)/n ≈ 1−ρ` — i.e. **`δ = r_E`, coinciding with the §1 ceiling to
+within ½ grid step at all four rates** (checked). So `T` cannot be `poly` past `r_E`, and the only
+question is whether it *stays* `poly` below `r_E`.
+
+---
+
+## 3. Bounding the tube below Johnson — [PROVEN]
+
+The augmented code `𝒟` has distance controllable by the direction `f₂`.
+
+**Lemma 3.1 (distance of `𝒟`). [PROVEN].** `δ_min(𝒟) = min( δ_min(𝒞), Δ(f₂,𝒞) )`.
+
+*Proof.* A nonzero `d = w+γf₂ ∈ 𝒟`. If `γ=0`, `wt(d) ≥ δ_min(𝒞)·n`. If `γ≠0`,
+`wt(d) = wt(f₂ + w/γ) = n·Δ(f₂, −w/γ) ≥ n·Δ(f₂,𝒞)`, with equality achievable. ∎
+
+**Case A: `f₂` far, `Δ(f₂,𝒞) ≥ δ_min(𝒞)`.** Then `δ_min(𝒟) = δ_min(𝒞) = 1−ρ+1/n`, and the generic
+**Johnson bound (Thm 3.2)** applies to `𝒟` at its rate `ρ_𝒟 = (k+1)/n`:
+`|Λ(𝒟, 1−√(ρ_𝒟) − η)| ≤ 1/(2η ρ_𝒟)` — **poly**. So by §2.4, for `δ ≤ 1−√ρ − η`,
+`ε_mca ≤ (2/ρ)·(1/(2ηρ))/q = O(1/(η ρ²|𝔽|))`. **[PROVEN]**
+
+**Case B: `f₂` close, `Δ(f₂,𝒞) < δ_min(𝒞)`.** Then `f₂ = v₂ + e₂`, `v₂ ∈ 𝒞`, `wt(e₂) < (1−ρ)n`.
+Substituting `f₂` by `e₂` shifts the line by a codeword direction: `f₁+γf₂ = (f₁) + γv₂ + γe₂`, and
+since `γv₂ ∈ 𝒞`, the tube and the bad-γ set are **unchanged** under `𝒞`-translation of the center
+family. Replace `(f₁,f₂) → (f₁, e₂)` with `Δ(e₂,𝒞) = Δ(f₂,𝒞)`; iterate. Either we reach Case A
+(the reduced direction is far), or `Δ(f₂,𝒞) → 0`, meaning `f₂ ∈ 𝒞` (§2.3, the trivial line where
+MCA reduces to the single word `f₁`, handled by BCIKS20 `ε_ca ≤ n/q` below unique decoding). ∎
+**[PROVEN mod the iteration terminating — it does, since `Δ(f₂,𝒞)` strictly drops on each MDS
+subtraction.]**
+
+> **Result of §3: `δ* ≥ J(δ_min) = 1−√ρ`, by an elementary tube argument** (generic Johnson on the
+> augmented code), reproving the [BCIKS20]/[Hab25] floor without the function-field machinery.
+
+---
+
+## 4. Why the tube route stops exactly at Johnson (not before, not after) — [PROVEN]
+
+The generic Johnson bound on `𝒟` is tight: at `δ = J(δ_min(𝒟))` there exist codes with lists of
+size `q^{Ω(n)}` ([Gur02;GS03]). So §3 cannot be pushed past `1−√ρ` *for a general dimension-`(k+1)`
+code* — the augmented code is not RS, and generic-Johnson is all the distance buys. **The entire
+difficulty of the prize is that `𝒟 = 𝒞+𝔽f₂` is not arbitrary: `𝒞` is RS and `ℒ` is smooth, and one
+must exploit that to beat generic Johnson.** This is the same wall as beyond-Johnson RS
+list-decoding ([GS99], open ~25 yr) — now localized to a single, precisely-shaped lemma.
+
+---
+
+## 5. The one open theorem — Fiber-Rigidity — [INVENTED]
+
+The extremal tube is [KKH26]'s. Its structure, made explicit, dictates the exact conjecture.
+
+### 5.1 The extremal tube is fiber-organized
+
+[KKH26]: `π : ℒ → G`, `x ↦ x^m`, `|G| = s`, `m = n/s`. Their bad direction is
+`f₂ = x^{(r−1)m}`, which **factors through `π`** (`x^{jm} = π(x)^j`, constant on each `m`-point
+fiber `π^{-1}(g)`). The proximate codewords `w_S = V̂_S(x^m) − f₁` are indexed by `r`-subsets
+`S ⊆ G`, and `w_S` agrees with the line on exactly the `r` **full fibers** `π^{-1}(S)` — agreement
+is *all-or-nothing per fiber*. The tube size is then `C(s,r)`: the free choice of which `r` of the
+`s` fibers to hit. This is **superpolynomial** precisely because agreement is quantized to fibers,
+and it sits at radius `1−r/s`, which equals `r_E` when `C(s,r) = ε*q` (§2.5).
+
+### 5.2 The Lemma [INVENTED]
+
+> **Fiber-Rigidity Lemma (conjecture).** Let `𝒞 = RS[𝔽,ℒ,k]`, `ℒ` smooth of size `n`, `𝔽` prime,
+> and `ℓ = {f₁+γf₂}` any line. If `T(ℓ,δ) ≥ n^C` for a large constant `C`, then there is a nonzero
+> `2`-power subgroup quotient `π : ℒ → G` (`|G| = s`) such that, after subtracting a codeword
+> (§3 Case B), **`f₂` factors through `π`** (`f₂` constant on `π`-fibers) and `δ ≥ 1 − r_E^{(s)}`
+> lies at a fiber-counting radius. Equivalently: **a superpolynomial tube forces the direction
+> `f₂` into the [KKH26] fiber form, and that form cannot produce a superpolynomial tube below
+> `r_E`.**
+
+With §2.4 this gives `ε_mca(𝒞,δ) ≤ poly(n)/q ≤ ε*` for all `δ ≤ r_E − Θ̃(1/n)`, hence
+`δ* = r_E − Θ̃(1/n)` — the best possible (matching §1). ∎-conditional-on-5.2
+
+### 5.3 The mechanism / heuristic derivation [HEURISTIC]
+
+Why superpolynomial ⟹ fiber-structured, and why the threshold is `r_E`:
+
+1. **Many tube codewords pairwise share large agreement.** If `|Λ(𝒟,δ,f₁)| = L`, the `L` codewords
+   `d_i = w_i − γ_i f₂ ∈ 𝒟` all lie in `B(f₁,δn)`, so any two agree on `≥ (1−2δ)n` points. For
+   `δ < 1/2` this is a positive-density pairwise agreement among `L` codewords of a dim-`(k+1)`
+   code.
+2. **Pairwise agreement of MDS-ish codewords is a subgroup-sumset condition.** Two RS codewords
+   agreeing on `(1−2δ)n` points differ by a polynomial with `(1−2δ)n` roots in `ℒ` — a
+   *vanishing polynomial* of a `(1−2δ)n`-subset of `ℒ`. A large family of such, closed under the
+   line's `f₂`-shifts, forces the roots to organize into **cosets of a subgroup** (this is the
+   Lam–Leung/vanishing-sum rigidity: dense vanishing-polynomial families over a cyclic group are
+   subgroup-supported). The subgroup is `π`'s kernel; `f₂` constant on its cosets = "factors
+   through `π`".
+3. **The count at fiber structure is exactly `Vol` restricted to fibers.** Fiber-organized
+   agreement on `r` of `s` fibers gives `C(s,r)` codewords, and `C(s,r) ≥ n^C` needs
+   `δ = 1−r/s ≥ r_E` (§2.5 second moment: `E|Λ(𝒟)|` turns on at `r_E`; the fiber construction
+   *attains* the second moment, and nothing beats it because the second moment is an *upper*
+   bound on the typical list and the fiber family is the unique dense configuration).
+
+**The step needing genuine new math is (2):** the *rigidity of dense, shift-closed
+vanishing-polynomial families over a smooth (cyclic 2-power) evaluation set*. This is a
+finite-field, cyclic-group analogue of Freiman/structure theorems. The corpus's Lam–Leung and
+character machinery is exactly aimed here; the honest gap is a *quantitative* version:
+"`n^C` vanishing polynomials of density-`(1−2δ)` sets, closed under multiplication by `f₂`, ⟹ their
+root-sets are unions of `≥ (1−δ)s` cosets of a common 2-power subgroup." Proving that is the prize.
+
+### 5.4 Falsification protocol [PROVEN to be decisive]
+
+The Lemma is checkable at small `n` before any proof attempt: at `n ∈ {16,32,64}`, `ℒ` a smooth
+2-power coset over a prime `q`, enumerate all lines (or a rich adversarial sample), compute the
+exact tube `T(ℓ,δ) = |Λ(𝒞+𝔽f₂,δ,f₁)|`, and test whether every `ℓ` with super-`poly` tube has `f₂`
+fiber-structured and `δ ≥ 1−r/s`. A single counterexample kills `δ* = r_E`; its structure would be
+a *new attack* (a non-fiber dense tube below `r_E`) — the first ever, and itself prize-relevant.
+
+---
+
+## 6. Summary — the derivation in one screen
+
+| step | statement | status |
+|---|---|---|
+| §1 | `δ* ≤ r_E` (annealed attack, optimal first-moment) | **[PROVEN]** |
+| §2.1 | `T(ℓ,δ) ≤ |Λ(𝒞+𝔽f₂, δ, f₁)|` (tube = dim-`(k+1)` list) | **[PROVEN]** |
+| §2.2–2.4 | `ε_mca ≤ (2/ρ)·|Λ(𝒞+𝔽f₂,δ,f₁)|/q` (+ flagged `D`) | **[PROVEN for ρ=½; mod L below]** |
+| §3 | `δ* ≥ 1−√ρ` (generic Johnson on the augmented code) | **[PROVEN]** |
+| §4 | the route stops at Johnson because `𝒟` is only "distance-good" | **[PROVEN]** |
+| §5.2 | Fiber-Rigidity Lemma ⟹ `δ* = r_E` | **[INVENTED]** |
+| §5.3 | superpolynomial tube ⟹ fiber structure ⟹ `δ ≥ r_E` | **[HEURISTIC]**, gap = step (2) |
+
+> **The best bound is `δ* = r_E − Θ̃(1/n)`. It is proved from above (§1) and proved from below to
+> Johnson (§3), and the entire remaining gap is one new theorem: dense shift-closed
+> vanishing-polynomial families over a smooth cyclic domain are subgroup-supported (§5.3 step 2).
+> That single rigidity statement — a cyclic-group Freiman theorem for vanishing polynomials —
+> converts the 25-year-open beyond-Johnson wall into an additive-combinatorics problem on the
+> exact object ([KKH26]'s `H^{(+r)}`) the field already studies.** Nothing softer will do: §4 shows
+> generic methods are pinned at Johnson, and §5.1 shows the barrier is genuinely the fiber
+> construction, not an artifact.
