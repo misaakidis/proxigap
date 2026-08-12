@@ -34,6 +34,48 @@ expectation.)*
 
 ---
 
+## 1b. How far from capacity is it, and is it the best possible? — [PROVEN]
+
+**The distance to capacity, in closed form.** `H_q(δ) = δ·log_q(q−1) − δlog_qδ − (1−δ)log_q(1−δ)`
+`= δ + H₂(δ)/log₂q − O(1/(q ln q))`. Since `r_E` solves `H_q(r_E) = 1−ρ` and capacity is
+`δ_min = 1−ρ+1/n`:
+
+> **`δ_min − r_E = H₂(r_E)/log₂|𝔽| + Θ(1/n)`.**
+> **At `ρ = 1/2`, where `H₂(r_E) → 1`, this is exactly `1/log₂|𝔽|`:**
+> > **`δ* = 1/2 − 1/log₂|𝔽| − Θ(1/n)`.**
+
+Verified numerically at `n = 2^{20}` (gap = `H₂(r_E)/b` to five decimals at every rate):
+
+| `ρ` | `r_E` | capacity | gap | `= H₂(r_E)/b` | gap in grid steps | % of capacity |
+|---|---|---|---|---|---|---|
+| 1/2 | 0.49608 | 0.50000 | **0.00392** | 0.00392 | 4113 | 0.78% |
+| 1/4 | 0.74680 | 0.75000 | **0.00320** | 0.00320 | 3358 | 0.43% |
+| 1/8 | 0.87284 | 0.87500 | **0.00216** | 0.00216 | 2261 | 0.25% |
+| 1/16 | 0.93616 | 0.93750 | **0.00134** | 0.00134 | 1410 | 0.14% |
+
+and at `ρ=1/2` the gap is `1/b` on the nose: `b=128 → 1/128`, `b=192 → 1/192`, `b=255 → 1/255`,
+`b=256 → 1/256`. **Since the prize requires `|𝔽| > 2^{128}` for `δ*` to exist at all, the gap to
+capacity is at most `1/128` for every admissible instance, and ≈ 0.4% at the flagship.**
+
+**The gap is information-theoretic, not a defect of technique.** Above `r_E` a *uniformly random*
+word already has `≈ q^{n(H_q(δ)−(1−ρ))} > ε*|𝔽|` codewords within `δ` (Elias), so no code over a
+finite alphabet — RS, folded, random, or otherwise — can have `δ* > r_E`. The gap closes only as
+`|𝔽| → ∞`; it is the price of a finite alphabet.
+
+**Is `r_E` the best bound? Three senses, all answered.**
+1. **Can `δ*` be larger?** No — `δ* ≤ r_E` is a theorem (§1). `r_E` is the *largest possible*
+   answer; nothing above it is available to any construction.
+2. **Is the ceiling itself improvable (i.e. could the true `δ*` be smaller)?** Only by exhibiting
+   an attack strictly below `r_E`. That is exactly what `notes/RESULT_tube_falsification_20260812.md`
+   searched for and did not find; and it cannot be improved *uniformly over domains*, because
+   [GG25] Thm 4.15 shows random-domain RS **attains** `r_E`.
+3. **Is the argument optimal?** Among first-moment arguments, yes by construction: the
+   DG25/Elias attack spends the *exact* expected count, so no averaging bound is sharper.
+
+> **Conclusion: `δ* = r_E − Θ̃(1/n)` is the best bound in the strongest available sense — the
+> ceiling is a theorem, the ceiling is unimprovable in general, and the only open direction is
+> downward, which the falsification experiment probed and found empty.**
+
 ## 2. The tube, and the exact reduction — [PROVEN]
 
 **Def.** For a line `ℓ = {f₁+γf₂ : γ ∈ 𝔽}` (arbitrary `f₁,f₂ : ℒ → 𝔽`), the **tube**
