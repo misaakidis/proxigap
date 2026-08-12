@@ -1,0 +1,35 @@
+==========================================================================
+A. SYSTEMATIC EXTINCTION forced by the glide S^m = -1
+==========================================================================
+   read v as f on Z/u with f(j+m) = -f(j); then
+   f^(r) = (1 - (-1)^r) * sum_{j<m} f(j) zeta^{-jr}  ->  ZERO for every even r.
+   even-row amplitudes nonzero in 200 random configurations: 0  -> CONFIRMED (all even reflections systematically absent)
+
+==========================================================================
+B. GALOIS-SPECIAL POSITIONS: v fixed by sigma_b  =>  N is a perfect d-th power
+   and if p | N then p^d | N, so w >= (p^d)^{2/m} = (p^{2/m})^d
+==========================================================================
+   |G| = u*phi(u) = 128
+
+       p  |S_p|            orbit sizes  special?   v_p(N) on short orbits
+      17   2560   [(64, 4), (128, 18)]      True                      [2]
+      97    512             [(128, 4)]     False                        -
+     113    512             [(128, 4)]     False                        -
+     193    256             [(128, 2)]     False                        -
+     241    128             [(128, 1)]     False                        -
+     337    128             [(128, 1)]     False                        -
+     353    256             [(128, 2)]     False                        -
+     401    128             [(128, 1)]     False                        -
+     433    128             [(128, 1)]     False                        -
+     577    128             [(128, 1)]     False                        -
+     881    128             [(128, 1)]     False                        -
+
+   PREDICTION: a G-orbit of size |G|/d (Galois stabiliser of order d) forces
+   p^d | N.  Check above: short orbits should show v_p(N) >= 2.
+
+==========================================================================
+C. THE PRIZE CUT: 16^d > m kills special positions at m=128
+==========================================================================
+   m=8,  p=17     floor p^(2/m) =    2.031   d=2 needs w >=       4.12   m =    8   feasible
+   m=8,  p=881    floor p^(2/m) =    5.448   d=2 needs w >=      29.68   m =    8   IMPOSSIBLE
+   PRIZE m=128    floor p^(2/m) =   16.000   d=2 needs w >=     256.00   m =  128   IMPOSSIBLE
