@@ -1,0 +1,38 @@
+=== (A) POISSON CHECK: the two sides must give the SAME number ===
+    m     p   Theta* dual  Theta* primal   agree?
+    4    17      1.303964       1.303964      YES
+    4    41      1.341263       1.341263      YES
+    4    73      1.360498       1.360498      YES
+    4    97      1.289163       1.289163      YES
+
+=== (B) THE BANKED CELLS, RE-VERDICTED AGAINST THE SUM ===
+  banked per-vector threshold  sqrt(ln(1/eps)/pi)   = 1.1473
+  sufficient sum threshold     sqrt(ln(2m/eps)/pi)  = see column
+
+     m      p   ratio   banked  sum thr  2m*e^-pi r^2   vs eps  CORRECTED
+     4     17  1.1012    fails   1.4065     1.773e-01        >      FAILS
+     4     97  1.1489   CLEARS   1.4065     1.265e-01        >      FAILS
+     8     17  1.1972   CLEARS   1.4828     1.772e-01        >      FAILS
+     8     97  1.1517   CLEARS   1.4828     2.480e-01        >      FAILS
+     8    241  1.1995   CLEARS   1.4828     1.742e-01        >      FAILS
+    16     97  1.3310   CLEARS   1.5555     1.225e-01        >      FAILS
+    16    353  1.1972   CLEARS   1.5555     3.545e-01        >      FAILS
+    16    641  1.3772   CLEARS   1.5555     8.267e-02        >      FAILS
+    32    193  1.7615   CLEARS   1.6248     3.738e-03        <     CLEARS
+    32   1217  1.7146   CLEARS   1.6248     6.239e-03        <     CLEARS
+    64    257  2.4678   CLEARS   1.6914     6.282e-07        <     CLEARS
+    64   2689  2.2631   CLEARS   1.6914     1.316e-05        <     CLEARS
+
+=== (C) THE PRIZE RUNG m = 128 ===
+  measured mean ratio by m: {4: 1.125, 8: 1.183, 16: 1.302, 32: 1.738, 64: 2.365}
+  ratio/sqrt(m) by m:      {4: 0.5625, 8: 0.4182, 16: 0.3255, 32: 0.3072, 64: 0.2957}
+  -> NOT constant at small m (0.563 -> 0.296): the sqrt(m) law is asymptotic,
+     so fit on the LARGE-m tail only (m >= 32), not the mean over all m.
+  fit on m >= 32: c = 0.3015  ->  m = 128 gives 3.411
+  banked per-vector threshold : 1.1473
+  sufficient  sum  threshold : 1.7554   (grows only like sqrt(ln m))
+  margin at the prize        : 1.943x
+
+  -> the ratio grows like sqrt(m), the threshold only like sqrt(ln m),
+     so (DG) survives the max->sum correction ASYMPTOTICALLY with margin
+     ~ sqrt(m / ln m).  But the CROSSOVER MOVES: see (B).
