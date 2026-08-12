@@ -1,0 +1,17 @@
+family = unions of t cosets of the order-2^c translation subgroup, plus a FIXED remainder R
+s= 16  |T|=2^1= 2  |R|=0  r=  8  |F|=     70   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 16  |T|=2^1= 2  |R|=1  r=  7  |F|=     35   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 16  |T|=2^1= 2  |R|=2  r=  8  |F|=     20   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 16  |T|=2^2= 4  |R|=0  r=  8  |F|=      6   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 16  |T|=2^2= 4  |R|=1  r=  5  |F|=      3   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 16  |T|=2^2= 4  |R|=2  r=  6  |F|=      2   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 16  |T|=2^3= 8  |R|=0  r=  8  |F|=      2   pinned lambda_1..lambda_7  (predicted q= 7)   OK
+s= 32  |T|=2^1= 2  |R|=0  r= 16  |F|=  12870   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 32  |T|=2^1= 2  |R|=1  r= 15  |F|=   6435   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 32  |T|=2^1= 2  |R|=2  r= 16  |F|=   3432   pinned lambda_1..lambda_1  (predicted q= 1)   OK
+s= 32  |T|=2^2= 4  |R|=0  r= 16  |F|=     70   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 32  |T|=2^2= 4  |R|=1  r= 13  |F|=     35   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 32  |T|=2^2= 4  |R|=2  r= 14  |F|=     20   pinned lambda_1..lambda_3  (predicted q= 3)   OK
+s= 32  |T|=2^3= 8  |R|=0  r= 16  |F|=      6   pinned lambda_1..lambda_7  (predicted q= 7)   OK
+s= 32  |T|=2^3= 8  |R|=1  r=  9  |F|=      3   pinned lambda_1..lambda_7  (predicted q= 7)   OK
+s= 32  |T|=2^3= 8  |R|=2  r= 10  |F|=      2   pinned lambda_1..lambda_7  (predicted q= 7)   OK
