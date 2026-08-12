@@ -1,0 +1,304 @@
+# SYSTEMATIZATION — the prize reframed as a necessary-and-sufficient list
+**2026-08-12.** Companion to `LANDING.md`. Vocabulary, notation and numbering follow the prize
+paper [ABF26] and the key references ([BCIKS20], [BCHKS25], [CS25], [KKH26], [GG25], [DG25],
+[GCXK25], [Jo26], [BCFW25], [GGR11]); see `LANDING.md` §12 for sources and conventions.
+
+Everything here is either (i) a published statement, cited, or (ii) an **[elementary
+derivation]** assembled from published statements — flagged as such, with the arithmetic shown
+or checkable in one line. No unpublished techniques are assumed anywhere.
+
+---
+
+## 1. The target, normalized
+
+**The Grand MCA Challenge** ([ABF26] §1): for `𝒞 := RS[𝔽,ℒ,k]`, `ℒ` smooth, `n := |ℒ|`,
+`ρ := k/n ∈ {1/2, 1/4, 1/8, 1/16}`, `ε* = 2^{−128}`, determine
+> `δ*_𝒞 := max{ δ ∈ [0,1] : ε_mca(𝒞,δ) ≤ ε* }`, **two-sidedly** (prove `ε_mca(𝒞,δ) > ε*`
+> for every `δ > δ*_𝒞`). Regime: `k ≤ 2^40`, `|𝔽| < 2^256`.
+
+**The Grand List-Decoding Challenge**: determine
+`δ^Λ_𝒞(m) := max{ δ : |Λ(𝒞^{≡m},δ)| ≤ ε*·|𝔽| }` for constant `m`, two-sidedly, purely
+combinatorially.
+
+Four normalizations, all elementary or published, that fix the *actual* object of study:
+
+- **(N1) Well-posedness.** `ε_mca(𝒞,δ)` (Def 4.3 of [ABF26]) is nondecreasing in `δ`: enlarging
+  `δ` enlarges the family of admissible `S` (`|S| ≥ (1−δ)n`), so the bad event only gains
+  witnesses. Hence `{δ : ε_mca ≤ ε*}` is an interval and `δ*_𝒞` is well defined. *(Same for
+  `|Λ|`, noted at [ABF26] Def 2.8.)* **[elementary derivation]**
+- **(N2) Interleaving reduces away.** `ε_mca(𝒞^{≡t},δ) = ε_mca(𝒞,δ)` ([Jo26], Thm 4.7 in
+  [ABF26]) — the MCA challenge is an `m = 1` question exactly. For lists, [GGR11] (Lemma 2.10)
+  gives `|Λ(𝒞^{≡m},δ)| ≤ C(b+r,r)·|Λ(𝒞,δ)|^r`; **[elementary derivation]** at the radii that
+  matter here (`η = δ_min − δ ≈ 2^{−8}`, see §2) `r = ⌈log(δ_min/η)⌉ ≈ 7`, so the `m`-interleaved
+  list challenge reduces to `m = 1` with a 7th-power/poly loss — enough to locate `δ^Λ` to
+  `o(1)`, not enough for exact constants. Tightness of Lemma 2.10 is [ABF26] open direction §7.3.
+- **(N3) Extension fields reduce away.** `|Λ(𝒞_𝔽,δ)| = |Λ(𝒞_𝔹^{≡e},δ)|` ([BCFW25] Lemma D.3,
+  Lemma 2.21 in [ABF26]). With (N2): **only the smallest subfield `𝔹` containing `ℒ` matters.**
+  Since `ℒ` smooth forces `2^{v₂(n)} | |𝔹*|`, the characteristic is odd and the binary-field
+  pathologies ([BKR06]; [BCHKS25] Thm 1.6) never apply directly — only through a small base
+  field, via (N3).
+- **(N4) The budget is polynomial slack, not a fine constant.** **[elementary derivation]**
+  Define the *budget* `B := log₂(ε*·|𝔽|) = log₂|𝔽| − 128` and the *tolerance*
+  `τ_max := B/log₂ n`. Any error or list of size `≤ n^{τ_max}` is invisible to the prize. At
+  `|𝔽| ≈ 2^{254}`, `n = 2^{20}`: `B = 126`, `τ_max ≈ 6.3`; at the regime ceiling `n = 2^{44}`
+  (`k = 2^{40}, ρ = 1/16`): `τ_max ≈ 2.9`. So "polynomial error" conjectures with any exponent
+  `≤ τ_max` pin the same `δ*` — the fight is over *where counts become superpolynomial*, not
+  over fine polynomial factors.
+
+**The canonical instance** after (N1)–(N4): a single unfolded RS code over the base field `𝔹`,
+lines only, `m = 1`, four rate cells, budget `B` bits.
+
+---
+
+## 2. What is already a theorem — the unconditional bracket
+
+### 2.1 The ceiling: counting (attack side, both challenges)
+
+- **General.** For any linear `𝒞 ⊆ 𝔽ⁿ` and `δ` below the covering radius ([DG25] Thm 2.5 =
+  Lemma 4.20 in [ABF26]):
+  `ε_ca(𝒞,δ) ≥ ((q−1)/q)·Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ]`, and ([Eli57], Lemma 3.7 in [ABF26])
+  `|Λ(𝒞,δ)| ≥ Vol_q(δ,n)/q^{n−k}`. [CS25] Thm 1/Lemma 1 give the same with explicit two-sided
+  constants (`g(·)`); Fact 4.5 lifts the first to `ε_mca`.
+- **Define the annealed frontier** `δ_ann(𝒞)` := the largest `δ` with
+  `((q−1)/q)·Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ] ≤ ε*` — a finite, instance-computable quantity
+  (`≈ H_q^{-1}(1 − ρ − B/(n log₂ q))` to leading order; the `g(·)` corrections are exact and
+  finite). Then, **unconditionally**:
+  > **`δ*_𝒞 ≤ δ_ann(𝒞)` and `δ^Λ_𝒞 ≤ δ_ann^Λ(𝒞)`** (the analogous crossing for `Vol/q^{n−k}`).
+- **[elementary derivation] The structured constructions do not beat counting at prize fields.**
+  [KKH26]'s families (App. C of [ABF26]) need count `≈ 2^{sH₂(ρ)} ≥ 2^B`, i.e. `s ≥ B/H₂(ρ)`,
+  reaching radius `≈ δ_min − Θ(1/s)`; at `ρ = 1/2, B = 126` that is `s ≥ 128`, radius
+  `≈ 0.4922` — *below* `δ_ann ≈ 0.4961`. The annealed attack dominates whenever
+  `log₂|𝔽| ≫ log n`; the structured families dominate in the `|𝔽| = poly(n)` regime of
+  [KKH26]'s theorems. Both live at "counting radii"; **no known attack of any kind beats
+  `δ_ann` at the prize's field sizes.**
+- Calibration **[elementary]**: at `δ = δ_min − 2/n` the word `x^{k+1}` (prize-paper `k` =
+  dimension) has `|Λ| = C(n,k+1)` — every `(k+1)`-subset interpolates. So `δ^Λ < δ_min − 1/n`
+  trivially, and any candidate answer must degrade gracefully into this classical fact.
+
+### 2.2 The floor: Johnson (safety side)
+
+[BCHKS25] Thm 4.6 / [Hab25] (Thm 4.12 in [ABF26]): `ε_mca(𝒞,δ) ≤ O_ρ(n/(η⁵|𝔽|))` for
+`δ ≤ 1 − √(ρ⁺) − η`. **[elementary derivation]** Solving `O_ρ(n/(η⁵|𝔽|)) ≤ ε*` at
+`n = 2^{20}, |𝔽| ≈ 2^{254}` gives `η ≈ 2^{−20}`: the proven-safe frontier is
+> **`δ_safe = J(δ_min) − ≈2^{−20}`** — Johnson, essentially exactly.
+
+### 2.3 The bracket, and the nesting of the two challenges
+
+> **State of the art, as a single line:**
+> `J(δ_min) − 2^{−20} ≤ δ*_𝒞 ≤ δ_ann(𝒞)`, with both ends instance-computable.
+> At `ρ = 1/2`, `|𝔽| ≈ 2^{254}`: `0.2929 ≲ δ* ≤ ≈0.4961`. **The prize is the ≈0.2-wide interior.**
+
+Two published reductions nest the challenges **[with elementary instantiation]**:
+
+- **(Nest-1) MCA safety ⟹ list safety.** [CS25] Thm 2: if `ε_ca(𝒞,δ) ≤ η(1/k − n/(k|𝔽|))` then
+  `|Λ(RS[𝔽,ℒ,k+1],δ)| ≤ |𝔽|·ε_ca/(1−η)`. At the prize instance `ε* = 2^{−128} ≪ 1/k = 2^{−19}`,
+  so: *prize-level MCA safety at `δ` implies* `|Λ(RS[𝔽,ℒ,k+1],δ)| ≤ ≈ε*|𝔽| = 2^{B}` — i.e.
+  **resolving the MCA challenge safe-side at `δ` resolves the list challenge safe-side at `δ`
+  (for `k+1`, `m = 1`).** Hence `δ*_𝒞 ≤ δ^Λ_{𝒞⁺} + O(1/n)`.
+- **(Nest-2) Beyond Johnson, list bounds are prerequisite.** [BCHKS25] Thm 1.9 (Thm 5.2 in
+  [ABF26]): `ε_ca(𝒞, δ+2/n, 1−ρ−1/n) < 1/(2n)` ⟹ `|Λ(𝒞,δ)| < |𝔽|`. Since
+  `ε* ≪ 1/(2n)` and proximity loss only shrinks `ε_ca`: *prize-level safety at `δ*` forces*
+  `|Λ(𝒞,δ*−2/n)| < |𝔽|`.
+
+**Consequence: the two grand challenges are one problem at the prize instance** — the MCA
+answer is sandwiched by the list answer, and any MCA resolution implicitly contains a list
+resolution. The converse direction (list ⟹ MCA) is exactly where the open conjectures live (§3).
+
+### 2.4 The transfer-saturation identity **[elementary derivation, load-bearing]**
+
+The only published black-box transfer list ⟹ MCA is [GCXK25] Thm 3 (Thm 5.1 in [ABF26]):
+`|Λ(𝒞,δ)| ≤ L ⟹ ε_mca(𝒞, 1−√(1−δ)+η) ≤ O_δ(L²n/(η|𝔽|))` — a square-root proximity loss
+`x = 1−√(1−δ) ⟺ δ = 1−(1−x)²`. Setting `x = J(δ_min) = 1−√(1−δ_min)` gives `δ = δ_min`
+**exactly**:
+
+> **The √-loss transfer maps the Johnson radius to capacity — it is exactly saturated at
+> Johnson, at every rate.** To certify MCA at any `x > J(δ_min)` via this route one would need
+> list bounds at `δ > δ_min`, which cannot exist.
+
+So *no* transfer with square-root loss can move the safety frontier past Johnson, ever; a
+transfer strictly better than √-loss (or a direct MCA argument) is **necessary** for any
+`δ* > J(δ_min)` claim. The obstruction to loss-free transfer is [BGKS20] Lemma 3.3 (Thm 5.4 in
+[ABF26]) — but that witness is full-domain (`ℒ = 𝔽`) characteristic 2; [BCHKS25] itself notes
+the SNARK regime `|𝔽| ≫ n` may still allow it.
+
+---
+
+## 3. The necessary-and-sufficient list
+
+Resolving the Grand MCA Challenge at an instance `𝒞` is equivalent to settling the following
+four items. **A** is a computation; **Ω, T, M** are conjectures/problems, stated generally
+first, then instantiated. Sufficiency: `A ∧ Ω ∧ T ∧ M ⟹` the full two-sided answer.
+Necessity: any resolution must implicitly decide each item's instance-level content — `A` fixes
+the ceiling every answer must respect; `Ω` is forced by (Nest-1)/(Nest-2); a `T`-type statement
+(or a direct substitute) is forced by §2.4; `M` is forced because the prize asks for `ε_mca`
+while every known attack bounds only `ε_ca` (Remark 6.14 of [ABF26]).
+
+### A — the exact annealed frontier *(computation; no research risk)*
+
+**General.** For linear `𝒞 ⊆ 𝔽ⁿ`, compute `δ_ann(𝒞)` and `δ_ann^Λ(𝒞)` exactly from
+`Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ]` with [CS25]'s two-sided constants (Lemma 1, `g(·)`), not the leading
+entropy term.
+
+**Instantiated.** For each of the four rate cells and each relevant base field
+(`|𝔹| ≈ 2^{254}` prime; and the deployed small bases via (N3), e.g. 31-bit), produce the exact
+crossing `δ` where the annealed count passes `2^{B}`. Leading-order values at
+`log₂|𝔽| = 255, n = 2^{20}`: **0.4961 / 0.7468 / 0.8728 / 0.9362**; at a 31-bit base
+(cf. [ABF26] Table 9): ≈ **0.468** at `ρ = 1/2`. This is the unconditional upper half of the
+answer. *Status: the literature states the asymptotics; nobody has published the exact
+finite-`n` numbers with the `g(·)` corrections.*
+
+### Ω — list pseudorandomness for explicit smooth domains *(the core)*
+
+**General (quenched = annealed + poly).** For `𝒞 = RS[𝔽,ℒ,k]` with `ℒ` smooth and `𝔽` prime
+(or `𝔹` after (N3)): for every `δ < δ_min(𝒞)`,
+> **`|Λ(𝒞,δ)| ≤ poly(n) · max( 1, Vol_q(δ,n)/q^{n−k} )`.**
+
+Equivalently: the worst-case list exceeds the average-case (Elias) count by at most a
+polynomial factor at every radius. This is the entropy-form family of [CS25] ("Our
+Conjectures" 1/4) sharpened to the instance; by (N4), any polynomial with exponent `≤ τ_max`
+gives the same `δ*`.
+
+**Instantiated.** `|Λ(RS[𝔽,ℒ,k],δ)| ≤ n^{6}` for all `δ ≤ δ_ann^Λ − Θ̃(1/n)` at the four prize
+cells. **Necessary** (Nest-1/2: any MCA resolution above Johnson contains such a bound) **and
+sufficient for the list challenge** — `Ω ∧ A` *is* the two-sided list-challenge answer:
+`δ^Λ_𝒞 = δ_ann^Λ(𝒞) − Θ̃(1/n)`.
+
+**Evidence for:** random domains achieve it ([AGL24] Thm 3.6; [GG25] Thm 4.15 with `c₁=c₂=1`
+up to the Elias radius); every known structured family ([KKH26], App. C of [ABF26]) sits *at*
+the counting boundary, not below it; second-moment computations ([CS25] Lemma 2) show
+concentration. **Evidence against:** none currently in odd characteristic; the only
+sub-counting families known anywhere are the char-2 subspace-polynomial ones ([BKR06];
+[BCHKS25] Thm 1.6), which (N3) confines to small-characteristic base fields.
+**Difficulty:** implies beyond-Johnson combinatorial list bounds for an explicit RS code —
+open since [GS99]. This is the hard core of the prize and is *shared by both challenges*.
+
+### T — a transfer better than √-loss *(list ⟹ line)*
+
+**General.** For RS codes with `|𝔽| ≥ poly(n)` (the SNARK regime): exhibit `c < ∞` and a loss
+function `λ(δ) = δ − o_n(1)` (as opposed to `1−√(1−δ)`) with
+> `|Λ(𝒞,δ)| ≤ L ⟹ ε_ca(𝒞, λ(δ)) ≤ L^c·poly(n)/|𝔽|`.
+
+By §2.4 this — or a direct MCA argument playing its role — is **necessary** for any safety
+claim past Johnson. Known: true with √-loss ([GCXK25]); false in general (full-domain char 2,
+[BGKS20] Lemma 3.3); **open in the prize regime**, and the separation witness does not apply
+there. Candidate routes named by the community: **line decoding** ([GG25] Def 4.21/Thm 4.22;
+conjectures in [CGHLL26] App. A) — line decodability at `δ` with `β = (n+1)/|𝔽|` gives
+`ε_mca(𝒞,δ) ≤ α` *with no radius loss at all*, subsuming both `T` and `M`; and derandomizing
+[GG25] Thm 4.15 ([ABF26] §7.6).
+
+**Instantiated.** Any `λ(δ) ≥ δ − 2^{−8}` and `c ≤ 6/…` suffices at the prize cells (budget
+arithmetic (N4)): the transfer may be extremely lossy in the polynomial factors and still
+resolve the prize.
+
+### M — mutuality closure *(the empty quadrant of the literature)*
+
+**General.** Decide, for RS codes, whether MCA exceeds CA:
+> either **(M⁺)** prove `ε_mca(𝒞,δ) ≤ poly(n)·( ε_ca(𝒞,δ') + |Λ(𝒞^{≡2},δ)|/|𝔽| )` for some
+> `δ' = δ − o(1)` — extending [ACFY25] Lemma 4.10 (equality below unique decoding) into the
+> list-decoding regime — or **(M⁻)** exhibit `f₁,f₂` with `ε`-mass of `γ` that are
+> `(S,δ)`-close pointwise while the line is not, at `δ < δ_ann`, beating every CA attack.
+
+**Necessary**: the challenge is about `ε_mca`; the two-sided requirement cannot be met while
+the `ε_ca`-vs-`ε_mca` gap is undetermined ([ABF26] Remark 6.14: *no attack reaching `ε_mca` is
+known*; Fact 4.5 converses unknown). **Status: both directions are open and untouched** — the
+only MCA-native lower bound in print is the linear floor (Lemma 4.16, `⌊δn⌋/|𝔽|`, far below
+`ε*` here); the only MCA-native equality is inside unique decoding (Lemma 4.6). The natural
+(M⁻) attempt: amplify Lemma 4.16's mechanism (an indicator vector supported off an information
+set, distinct `γ_x` values) with the vanishing-polynomial machinery of App. C.
+
+### The assembled answer
+
+> **Theorem-schema (conditional).** `A ∧ Ω ∧ T ∧ M⁺ ⟹`
+> **`δ*_𝒞 = δ_ann(𝒞) − Θ̃(1/n)`** and `δ^Λ_𝒞 = δ_ann^Λ(𝒞) − Θ̃(1/n)`,
+> with the attack half already unconditional (§2.1) and exact via `A`.
+>
+> Conversely each failure is itself a resolution-shaped event: `¬Ω` (a structured family below
+> the counting radius) lowers `δ^Λ` and, through Nest-1, `δ*`; `¬T`-with-`¬(direct MCA)` leaves
+> `δ*` at Johnson; `M⁻` lowers `δ*` below every CA-based prediction. **In every branch, the
+> quantity to determine is pinned by the four items — that is the sense in which the list is
+> necessary and sufficient.**
+
+Candidate closed form, generalized then instantiated (the single conjecture unifying [CS25]'s
+six):
+
+> **`δ*_𝒞 = r_E^{𝔹}(ρ) − Θ̃(1/n)`, where `𝔹` is the smallest subfield containing `ℒ` and
+> `r_E^{𝔹}(ρ) = max{θ : ρ + H_{|𝔹|}(θ) ≤ 1}`** (the base-field Elias radius, budget-shifted by
+> `B/(n log₂|𝔹|)`).
+
+| cell (`n = 2^{20}`) | ρ=1/2 | ρ=1/4 | ρ=1/8 | ρ=1/16 |
+|---|---|---|---|---|
+| proven floor `δ_safe` (Johnson − 2^{−20}) | 0.2929 | 0.5000 | 0.6464 | 0.7500 |
+| **candidate `δ*`** (`log₂|𝔹| = 255`) | **0.4961** | **0.7468** | **0.8728** | **0.9362** |
+| unconditional ceiling `δ_ann` | ≈ same | ≈ same | ≈ same | ≈ same |
+| capacity `δ_min` | 0.5000 | 0.7500 | 0.8750 | 0.9375 |
+
+(Values are leading-order; item `A` replaces them with exact finite-`n` numbers. For
+extension-field instances with `ℒ` in a small base, substitute `H_{|𝔹|}`: e.g. `≈ 0.468` at
+`ρ = 1/2` over a 31-bit base, cf. [ABF26] Table 9.)
+
+---
+
+## 4. Refutation paths — where the candidate answer could break
+
+Ranked by my estimate of risk to the `δ* = r_E` picture (all mechanisms named in the sources):
+
+1. **(vs M⁺) An MCA-specific attack.** Zero literature either way; the Lemma 4.16 mechanism is
+   the seed and composes naturally with smooth-domain structure. If `ε_mca ≫ ε_ca` anywhere in
+   the window, every CA-based prediction (including `r_E`) is wrong for the MCA challenge.
+   *Cheapest genuinely-new result available on the attack side.*
+2. **(vs Ω) A prime-field analogue of the Johnson jump.** [BCHKS25] Cor 1.7 shows `ε_ca` jumps
+   to `Ω(n²/|𝔽|)` *exactly at* `J(δ_min)` in char 2 — by (N4) even `n²/|𝔽|` is invisible at the
+   prize budget, so the jump itself is harmless; the risk is the *mechanism* (subspace
+   polynomials + second moment) having a multiplicative-coset analogue that scales beyond
+   `n^{τ_max}`. The smooth domain's subgroup lattice is a chain (only `2^j | n`), which
+   restricts the candidate substructures; the known coset families land exactly at counting.
+3. **(vs T) A separation in the SNARK regime.** Extend [BGKS20] Lemma 3.3 from full-domain
+   char 2 to `|𝔽| ≫ n`, odd characteristic, smooth `ℒ`. If it extends, list bounds do not
+   transfer, and `δ*` may sit at Johnson while `δ^Λ` sits at `r_E` — the challenges *separate*.
+
+## 5. Path list with status
+
+| # | path | decides | status / difficulty |
+|---|---|---|---|
+| P1 | **exact `δ_ann` at the 4×2 cells** (item A) | the unconditional ceiling, exactly | computation; days |
+| P2 | **√-loss removal for RS, `|𝔽| ≫ n`** (item T) | safety past Johnson possible at all | open lemma; separation witness inapplicable |
+| P3 | **MCA vs CA** (item M, either direction) | whether the prize is a CA question | untouched in the literature |
+| P4 | **line decoding** ([GG25] Thm 4.22; [CGHLL26] App. A conjectures) | T and M simultaneously, loss-free | the community's own named route |
+| P5 | prime-field Johnson-jump mechanism hunt | risk 2 above | bounded experiment + theory |
+| P6 | **beyond-Johnson list bounds for explicit smooth RS** (item Ω) | the core; both challenges | open since [GS99]; the prize's true difficulty |
+| P7 | second-moment / concentration program ([CS25] Lemma 2 refined) | quantitative evidence for Ω; possibly `Ω` up to `n^{τ_max}` | partial tools exist |
+| P8 | derandomize [GG25] Thm 4.15 ([ABF26] §7.6) | Ω+T+M in one stroke for *some* explicit `ℒ` | stated open direction |
+
+## 6. Fine print — consistency checks any resolution must pass
+
+1. **`ρ = 1/2` is covered only by the quotienting route.** [KKH26] Lemma 1 requires `r ≤ s/2`,
+   excluding the flagship rate from the §2 (distinct-sums) route — [ABF26] Thm 4.17's stated
+   range `ρ ∈ (0,1/2)` reflects this; Appendix A / Prop 3–4 of [KKH26] cover `δ ∈ (0,1)`.
+2. **Lemma C.2's field condition fails at the prize.** `p > s^{s/2}` needs `p > 2^{448}` at
+   `s = 128`; within `|𝔽| < 2^{256}` the lemma applies only for `s ≤ 64`. Attack-side claims at
+   the prize instance must route through Appendix A (Lemma 3 needs no field condition) or the
+   annealed bound.
+3. **Corollary C.6's degree window is empty at exact prize rates.** With `ρs ∈ ℕ` and `k = ρn`,
+   `(r−1)m < k ≤ rm` forces `r = ρs` (radius `1−ρ`, trivial); sub-capacity families use C.7's
+   wider window.
+4. **The deep-hole calibration** (§2.1): any claimed list bound must reproduce
+   `|Λ| = C(n,k+1)` at `δ = δ_min − 2/n`.
+5. **[CS25] Conjectures 2/5 as printed contain a typo** (`δ ≤ 1−H_q(δ)−1/n−η`); target the
+   intended entropy form `H_q(δ) ≤ 1−ρ−1/n−η`.
+6. **Off-by-one conventions**: [BCIKS20] `k` = degree (`ρ = (k+1)/n`); [ABF26]/[CS25] `k` =
+   dimension. All statements above use the prize paper's convention.
+7. **"Capacity" is overloaded**: `δ_min ≈ 1−ρ` (CA ceiling) vs the Elias radius
+   `r_E = H_q^{-1}(1−ρ)` (counting ceiling). They differ by `≈ H₂(δ)/log₂|𝔹|` — `≈ 0.004` at a
+   254-bit field, `≈ 0.032` at a 31-bit base — and the prize's answer lives precisely on this
+   distinction.
+
+---
+
+**Summary in three sentences.** Unconditionally, `δ*` lies in `[J(δ_min) − 2^{−20},
+δ_ann]`, both ends computable, and the two grand challenges are nested (Nest-1/2) so they stand
+or fall together. The full resolution is equivalent to one computation (A) plus three
+independent open problems — list pseudorandomness for explicit smooth domains (Ω), a
+better-than-√ transfer or direct MCA argument (T), and the mutuality question (M) — with the
+candidate answer `δ* = r_E^{𝔹}(ρ) − Θ̃(1/n)`. The cheapest new results available are the exact
+frontier (P1, computation), the mutuality question (P3, empty in the literature), and the
+transfer question (P2, whose known obstruction does not apply in the prize regime).
