@@ -52,25 +52,88 @@ lines only, `m = 1`, four rate cells, budget `B` bits.
 
 ## 2. What is already a theorem — the unconditional bracket
 
-### 2.1 The ceiling: counting (attack side, both challenges)
+### 2.0 The field-size phase diagram — `δ*` is a function of `b := log₂|𝔽|`, and two of its three regimes are already solved
+
+`δ*_𝒞` is not a single number; it is a curve `δ*(b, ρ)` at fixed `n`. Writing it out
+analytically collapses most of the challenge. Two published bounds sandwich `ε_mca` below unique
+decoding:
+- **lower** ([ABF26] Lemma 4.16): `ε_mca(𝒞,δ) ≥ ⌊δn⌋/|𝔽|`, valid for **all** `δ ∈ (0,δ_min)`;
+- **upper** ([ABF26] Thm 4.8, [AHIV17]): `ε_mca(𝒞,δ) = ε_ca(𝒞,δ) ≤ (nδ+1)/|𝔽|` for `δ ≤ δ_min/3`.
+
+So for `δ ≤ δ_min/3`, `ε_mca(𝒞,δ)·|𝔽| ∈ [δn−1,\ δn+1]` — **pinned to ±1**. The `ε*`-crossing is
+therefore, **[elementary derivation, two-sided]**,
+
+> **`δ*_𝒞 = round(|𝔽|·2^{−128})/n`**, unconditional to within one grid step, valid while that
+> value stays `≤ δ_min/3`.
+
+Because the lower bound `δn/|𝔽|` holds up to `δ_min`, it also gives an unconditional **ceiling**
+`δ*_𝒞 ≤ |𝔽|·2^{−128}/n` whenever the RHS `< δ_min`. Set the two matching boundaries
+(`n = 2^{20}`, taking `δ_min ≈ 1−ρ`):
+
+| threshold | equation | ρ=1/2 | ρ=1/4 | ρ=1/8 | ρ=1/16 |
+|---|---|---|---|---|---|
+| `b_exist` (δ* exists at all: `1/|𝔽| ≤ ε*`) | `b = 128` | 128 | 128 | 128 | 128 |
+| `b_solved` (floor reaches `δ_min/3`, ±1-step region ends) | `148 + log₂((1−ρ)/3)` | 145.4 | 146.0 | 146.2 | 146.3 |
+| `b_open` (Lemma-4.16 ceiling hits capacity; annealed takes over) | `148 + log₂(1−ρ)` | 147.0 | 147.6 | 147.8 | 147.9 |
+
+> **The transition from "fully solved" to "genuinely open" happens in a ≈2-bit-wide field
+> window around `|𝔽| ≈ 2^{146}`** — because in the floor regime `δ*·n = 2^{b−128}` is
+> *exponential in `b`*, so one bit of `b` is one bit of `δ*n`, and the floor line races through
+> the whole range `[δ_min/3, r_E]` in `log₂(r_E/(δ_min/3)) ≈ 1.6` bits.
+
+**The three regimes** (`n = 2^{20}`), each `δ*` two-sided:
+
+1. **`b < 128`:** `δ*` does not exist.
+2. **`128 ≤ b ≲ 146` — SOLVED.** `δ* = round(2^{b−128})/n`, unconditionally, `±1` grid step
+   (a constant-factor strip extends to `b ≈ 148` via [BCHKS25] Thm 1.3 to `δ_min/2` and
+   Thm 4.12 to Johnson). Here `δ*` rises linearly-in-`2^b` from `1/n` up through `δ_min/3`.
+   **The binding constraint is the mutuality floor (Lemma 4.16), not counting.**
+3. **`148 ≲ b < 256` — OPEN.** The mutuality floor is vacuous (`|𝔽|2^{−128}/n > δ_min`), the
+   annealed count binds the ceiling, and safety is stuck at Johnson (§2.2). This is the entire
+   prize: **an open field window exactly `256 − 148 ≈ 108` bits wide.**
+
+**Consequence — the two grand challenges genuinely diverge at small fields.** In regime 2 the
+**list** challenge is *not* solved: Elias (§2.1) still puts `δ^Λ` at `≈ r_E` (its ceiling is
+`H_q(δ) = 1−ρ + (b−128)/(nb) ≈ 1−ρ` for all `b`), and Johnson still puts its floor at `≈ 1−√ρ`,
+so the list open-interval `(Johnson, r_E)` is **field-size-independent**. Meanwhile the MCA
+answer `δ* = 2^{b−128}/n` is dragged far below Johnson by the mutuality floor (e.g. `δ* ≈ 0.004`
+at `b = 140, ρ = 1/2`, against `δ^Λ ≈ 0.496`). **The two challenges coincide only in the
+large-field limit `b → 256`; the "one problem" identity of §2.3 is a large-field statement, and
+mutuality (`ε_mca > ε_ca`) is exactly the small-field wedge between them.**
+
+### 2.1 The ceiling: counting (attack side, both challenges) — closed, and razor-sharp
 
 - **General.** For any linear `𝒞 ⊆ 𝔽ⁿ` and `δ` below the covering radius ([DG25] Thm 2.5 =
   Lemma 4.20 in [ABF26]):
   `ε_ca(𝒞,δ) ≥ ((q−1)/q)·Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ]`, and ([Eli57], Lemma 3.7 in [ABF26])
   `|Λ(𝒞,δ)| ≥ Vol_q(δ,n)/q^{n−k}`. [CS25] Thm 1/Lemma 1 give the same with explicit two-sided
   constants (`g(·)`); Fact 4.5 lifts the first to `ε_mca`.
-- **Define the annealed frontier** `δ_ann(𝒞)` := the largest `δ` with
-  `((q−1)/q)·Pr_{u←𝔽ⁿ}[Δ(u,𝒞) ≤ δ] ≤ ε*` — a finite, instance-computable quantity
-  (`≈ H_q^{-1}(1 − ρ − B/(n log₂ q))` to leading order; the `g(·)` corrections are exact and
-  finite). Then, **unconditionally**:
-  > **`δ*_𝒞 ≤ δ_ann(𝒞)` and `δ^Λ_𝒞 ≤ δ_ann^Λ(𝒞)`** (the analogous crossing for `Vol/q^{n−k}`).
-- **[elementary derivation] The structured constructions do not beat counting at prize fields.**
-  [KKH26]'s families (App. C of [ABF26]) need count `≈ 2^{sH₂(ρ)} ≥ 2^B`, i.e. `s ≥ B/H₂(ρ)`,
-  reaching radius `≈ δ_min − Θ(1/s)`; at `ρ = 1/2, B = 126` that is `s ≥ 128`, radius
-  `≈ 0.4922` — *below* `δ_ann ≈ 0.4961`. The annealed attack dominates whenever
-  `log₂|𝔽| ≫ log n`; the structured families dominate in the `|𝔽| = poly(n)` regime of
-  [KKH26]'s theorems. Both live at "counting radii"; **no known attack of any kind beats
-  `δ_ann` at the prize's field sizes.**
+- **The two ceilings, exactly, and one grid step apart.** **[elementary derivation]** In the
+  Poisson regime (`E[|Λ|] ≪ 1`, disjoint balls), `Pr[Δ(u,𝒞)≤δ] ≈ E[|Λ|] = Vol_q(δ,n)/q^{n−k}
+  ≈ q^{n(H_q(δ)−(1−ρ))}`. Writing `b := log₂|𝔽| = log₂ q`:
+  - **CA/MCA ceiling** (DG25 crossing `Pr = ε*`): `H_q(δ^ca_ann) = (1−ρ) − 128/(nb)`.
+  - **List ceiling** (Elias crossing `E[|Λ|] = ε*|𝔽|`): `H_q(δ^Λ_ann) = (1−ρ) + (b−128)/(nb)`.
+  Since `H_q'(δ) = log_q((q−1)(1−δ)/δ) ≈ 1` near capacity at every rate, their gap is
+  > **`δ^Λ_ann − δ^ca_ann = ( (b−128) + 128 )/(nb) · 1/H_q' = 1/n` — exactly one grid step**,
+  with the CA answer the *lower* one, precisely as (Nest-1) predicts. Both `≈ r_E(ρ) := H_q^{-1}(1−ρ)`.
+- **The annealed ceiling is razor-sharp — sub-grid.** **[elementary derivation]** With
+  `d/dδ · log_q E[|Λ|] = n·H_q'(δ) ≈ n`, the whole transition of `ε_ca` from `ε*` to `O(1)`
+  occupies `Δδ = (128/b)/(n H_q') ≈ 128/(nb)` in `δ` — `≈ 0.50` grid steps at `b = 256`, and
+  `< 1` grid step for the entire open window `b > 147`. So **the attack side pins `δ*` to within
+  one integer `j* := round(n·δ_ann)` — the ceiling is not "approximately `r_E`", it is one
+  specific grid point.**
+- **Correction to a coincidence, not a competition: KKH's count IS the Elias volume on the
+  subgroup.** [KKH26]'s explicit families (App. C of [ABF26]) at rate `ρ` give
+  `|Λ| ≥ C(s/2, r/2) ≈ 2^{(s/2)·(\cdots)}` at radius `δ_min − 1/s`; solving `2^{s/2} = ε*|𝔽|`
+  at `ρ=1/2` gives `s ≈ 252`, radius `≈ 0.4960` — **the same `r_E`** the averaging bound gives.
+  This is not a coincidence: the subset-sum count is the entropy volume `Vol_q(δ,n)/q^{n−k}`
+  restricted to the smooth subgroup. So the structured and annealed attacks **realize the same
+  frontier**; KKH's value is that it is an **explicit, constructive** witness over the *required*
+  smooth domain (which averaging only shows to exist), **quantized** to radii `δ_min − 1/s` for
+  `s` a power of two dividing `n`. The continuous Elias bound pins the exact threshold; KKH
+  confirms it at the lattice points. *(The `p > s^{s/2}` field condition of Lemma C.2 is only
+  for the line/proximity-gap version; the list-size count uses "distinct subsets → distinct
+  polynomials", [KKH26] Remark 5, with no field condition — so it holds at the prize's `|𝔽|`.)*
 - Calibration **[elementary]**: at `δ = δ_min − 2/n` the word `x^{k+1}` (prize-paper `k` =
   dimension) has `|Λ| = C(n,k+1)` — every `(k+1)`-subset interpolates. So `δ^Λ < δ_min − 1/n`
   trivially, and any candidate answer must degrade gracefully into this classical fact.
@@ -84,9 +147,21 @@ lines only, `m = 1`, four rate cells, budget `B` bits.
 
 ### 2.3 The bracket, and the nesting of the two challenges
 
-> **State of the art, as a single line:**
-> `J(δ_min) − 2^{−20} ≤ δ*_𝒞 ≤ δ_ann(𝒞)`, with both ends instance-computable.
-> At `ρ = 1/2`, `|𝔽| ≈ 2^{254}`: `0.2929 ≲ δ* ≤ ≈0.4961`. **The prize is the ≈0.2-wide interior.**
+> **State of the art, as a single line** (open regime, `b ≳ 148`):
+> `J(δ_min) − 2^{−20} ≤ δ*_𝒞 ≤ δ_ann(𝒞)`, both ends instance-computable, the ceiling pinned to
+> one grid step (§2.1) and the floor to `2^{−20}` (§2.2). The open interval, per rate
+> (`b ≈ 254`): both ends are theorems; the answer is one of the ≈`n·(r_E − J)` integers between.
+
+| ρ | floor `J(δ_min)` | ceiling `δ_ann ≈ r_E` | open width `r_E − J` | candidate integers `n(r_E−J)` |
+|---|---|---|---|---|
+| 1/2 | 0.2929 | 0.4961 | 0.2032 | ≈ 213,000 |
+| **1/4** | 0.5000 | 0.7468 | **0.2468** | **≈ 258,800** |
+| 1/8 | 0.6465 | 0.8728 | 0.2264 | ≈ 237,400 |
+| 1/16 | 0.7500 | 0.9362 | 0.1862 | ≈ 195,200 |
+
+> **The hardest cell is `ρ = 1/4`, not the flagship `ρ = 1/2`** — it has the widest gap between
+> proven-safe and proven-attack. A resolution effort should calibrate on `ρ = 1/16` (narrowest)
+> and stress on `ρ = 1/4`.
 
 Two published reductions nest the challenges **[with elementary instantiation]**:
 
@@ -100,9 +175,11 @@ Two published reductions nest the challenges **[with elementary instantiation]**
   `ε* ≪ 1/(2n)` and proximity loss only shrinks `ε_ca`: *prize-level safety at `δ*` forces*
   `|Λ(𝒞,δ*−2/n)| < |𝔽|`.
 
-**Consequence: the two grand challenges are one problem at the prize instance** — the MCA
-answer is sandwiched by the list answer, and any MCA resolution implicitly contains a list
-resolution. The converse direction (list ⟹ MCA) is exactly where the open conjectures live (§3).
+**Consequence: at *large* fields the two grand challenges are one problem** — the MCA answer is
+sandwiched by the list answer (Nest-1) and any MCA resolution contains a list resolution
+(Nest-2). But this is a large-field statement only: §2.0 shows that for `b ≲ 146` the MCA answer
+sits far below the list answer (mutuality floor), so the identity is asymptotic in `b`. The
+converse direction (list ⟹ MCA) is exactly where the open conjectures live (§3).
 
 ### 2.4 The transfer-saturation identity **[elementary derivation, load-bearing]**
 
@@ -198,13 +275,23 @@ resolve the prize.
 > list-decoding regime — or **(M⁻)** exhibit `f₁,f₂` with `ε`-mass of `γ` that are
 > `(S,δ)`-close pointwise while the line is not, at `δ < δ_ann`, beating every CA attack.
 
-**Necessary**: the challenge is about `ε_mca`; the two-sided requirement cannot be met while
-the `ε_ca`-vs-`ε_mca` gap is undetermined ([ABF26] Remark 6.14: *no attack reaching `ε_mca` is
-known*; Fact 4.5 converses unknown). **Status: both directions are open and untouched** — the
-only MCA-native lower bound in print is the linear floor (Lemma 4.16, `⌊δn⌋/|𝔽|`, far below
-`ε*` here); the only MCA-native equality is inside unique decoding (Lemma 4.6). The natural
-(M⁻) attempt: amplify Lemma 4.16's mechanism (an indicator vector supported off an information
-set, distinct `γ_x` values) with the vanishing-polynomial machinery of App. C.
+**Necessary**: the challenge is about `ε_mca`; the two-sided requirement needs *some* handle on
+`ε_mca` past Johnson, and the only published attacks bound `ε_ca` ([ABF26] Remark 6.14: *no
+attack reaching `ε_mca` is known*; Fact 4.5 converses unknown). **But `M` and `T` are not
+independent**: line decoding ([GG25] Thm 4.22) bounds `ε_mca` *directly*, discharging both at
+once — so the truly independent open axis is "an `ε_mca` upper bound at `δ_ann`", however
+obtained, and `M⁺` is one route to it, `T`∘(list) another, line decoding a third that does both.
+
+**Status — and a directional update from §2.0.** The only MCA-native lower bound is the linear
+floor (Lemma 4.16, `⌊δn⌋/|𝔽|`); the only MCA-native equality is inside unique decoding
+(Lemma 4.6). §2.0 shows the floor is exactly the term that **dominates at small fields and
+vanishes at large ones** (`δn/|𝔽| = 2^{−236} ≪ ε*` at `b = 256`). So mutuality is structurally a
+**small-`|𝔽|` phenomenon**, and at prize-scale fields the expectation shifts toward **`M⁺`
+holding** (`ε_mca ≈ ε_ca`). The natural (M⁻) attempt — amplify Lemma 4.16's mechanism (an
+indicator off an information set, distinct `γ_x`) with the App. C vanishing polynomials — must
+overcome that the mechanism's mass is `δn/|𝔽|`, invisible at `b = 254`; it is nonetheless the
+**cheapest place a genuinely new attack-side result could land**, precisely because the quadrant
+is empty.
 
 ### The assembled answer
 
@@ -225,16 +312,30 @@ six):
 > `r_E^{𝔹}(ρ) = max{θ : ρ + H_{|𝔹|}(θ) ≤ 1}`** (the base-field Elias radius, budget-shifted by
 > `B/(n log₂|𝔹|)`).
 
+**This candidate answer is only for the *open* field regime `b ≳ 148` (§2.0). For `b ≲ 146` the
+answer is already the theorem `δ* = round(2^{b−128})/n`, and the two regimes meet in a ≈2-bit
+crossover around `|𝔽| ≈ 2^{146}`.** Full surface `δ*(b, ρ)` at `n = 2^{20}`:
+
+| regime | `δ*(b,ρ)` | status |
+|---|---|---|
+| `b < 128` | undefined | — |
+| `128 ≤ b ≲ 146` | `round(2^{b−128})/n` (rises `1/n → δ_min/3`) | **theorem, ±1 step** |
+| `146 ≲ b ≲ 148` | `∈ (δ_min/3, r_E)`, crossing Johnson | constant-factor pinned |
+| `148 ≲ b < 256` | `∈ (Johnson, r_E]`, **conjecturally `r_E`** | **open** |
+
+Candidate `δ*` in the open regime (`log₂|𝔹| = 255`), with the proven bracket:
+
 | cell (`n = 2^{20}`) | ρ=1/2 | ρ=1/4 | ρ=1/8 | ρ=1/16 |
 |---|---|---|---|---|
-| proven floor `δ_safe` (Johnson − 2^{−20}) | 0.2929 | 0.5000 | 0.6464 | 0.7500 |
-| **candidate `δ*`** (`log₂|𝔹| = 255`) | **0.4961** | **0.7468** | **0.8728** | **0.9362** |
-| unconditional ceiling `δ_ann` | ≈ same | ≈ same | ≈ same | ≈ same |
+| proven floor `δ_safe` (Johnson − 2^{−20}) | 0.2929 | 0.5000 | 0.6465 | 0.7500 |
+| **candidate `δ*` = `δ_ann` = `r_E`** (ceiling pinned to `±1` step) | **0.4961** | **0.7468** | **0.8728** | **0.9362** |
 | capacity `δ_min` | 0.5000 | 0.7500 | 0.8750 | 0.9375 |
+| open gap `r_E − Johnson` (integers to decide) | 0.2032 | **0.2468** | 0.2264 | 0.1862 |
 
-(Values are leading-order; item `A` replaces them with exact finite-`n` numbers. For
-extension-field instances with `ℒ` in a small base, substitute `H_{|𝔹|}`: e.g. `≈ 0.468` at
-`ρ = 1/2` over a 31-bit base, cf. [ABF26] Table 9.)
+(Values are leading-order; item `A` replaces the ceiling with exact finite-`n` numbers — but
+§2.1 already pins it to `±1` grid step. The widest open gap is `ρ = 1/4`. For extension-field
+instances with `ℒ` in a small base, substitute `H_{|𝔹|}`: e.g. `≈ 0.468` at `ρ = 1/2` over a
+31-bit base, cf. [ABF26] Table 9.)
 
 ---
 
@@ -294,11 +395,19 @@ Ranked by my estimate of risk to the `δ* = r_E` picture (all mechanisms named i
 
 ---
 
-**Summary in three sentences.** Unconditionally, `δ*` lies in `[J(δ_min) − 2^{−20},
-δ_ann]`, both ends computable, and the two grand challenges are nested (Nest-1/2) so they stand
-or fall together. The full resolution is equivalent to one computation (A) plus three
-independent open problems — list pseudorandomness for explicit smooth domains (Ω), a
-better-than-√ transfer or direct MCA argument (T), and the mutuality question (M) — with the
-candidate answer `δ* = r_E^{𝔹}(ρ) − Θ̃(1/n)`. The cheapest new results available are the exact
-frontier (P1, computation), the mutuality question (P3, empty in the literature), and the
-transfer question (P2, whose known obstruction does not apply in the prize regime).
+**Summary in four sentences.** As a function of `b = log₂|𝔽|` the answer `δ*(b,ρ)` is **already
+a theorem for `b ≲ 146`** (the mutuality-floor regime, `δ* = round(2^{b−128})/n`, two-sided to
+`±1` step) and open only in a ≈108-bit window `b ∈ (148, 256)`, where the *attack* side is also
+closed — the annealed count pins the ceiling to a single grid point `j* = round(n·r_E)` (§2.1),
+so the entire open content is the *safety* side, one of the ≈`n·(r_E−J)` integers between
+Johnson and `r_E`. The full resolution is one computation (A, exact constants inside a
+razor-thin ceiling) plus three problems that collapse toward one — list pseudorandomness for
+explicit smooth domains (Ω, the hard core, shared by both challenges), and an `ε_mca` upper
+bound past Johnson obtained via a better-than-√ transfer (T), a direct line-decoding argument,
+or a mutuality-closure (M⁺) — with candidate `δ* = r_E^{𝔹}(ρ) − Θ̃(1/n)`. The two grand
+challenges are one problem only in the large-field limit (§2.0): at small fields the MCA answer
+sits far below the list answer, and mutuality is precisely that small-field wedge, which shifts
+the intuition toward `M⁺` (and `δ* = r_E`) at the prize's fields. The cheapest genuinely new
+results are the exact ceiling (P1, days of computation), the empty mutuality quadrant (P3), and
+the transfer question (P2, whose only known obstruction is full-domain char-2 and inapplicable
+here).
