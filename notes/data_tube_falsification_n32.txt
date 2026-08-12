@@ -47,3 +47,8 @@ CELL  n=32  q=193  k=4  rho=0.125   |subsets|=35960
 
 --- t=12  delta=0.6250  below Johnson
     FIBER: no construction lands on this t
+    RANDOM lines (150): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
+    HILL restart 0: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=0      fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=0  fiber_gcd=1  jointly_close=False  vs fiber-max=0 random-max=0  ==> consistent (non-fiber but tube not large)

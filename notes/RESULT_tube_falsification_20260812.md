@@ -128,7 +128,14 @@ smaller `s`.
 |---|---|---|---|---|---|---|
 | 7 | 0.7812 | above `r_E` | — | 80.7 | **80.72** | 128 |
 | 8 | 0.7500 | in window | 8 | 1.31 | 1.15 | 9 (non-fiber) |
-| 9 | 0.7188 | in window | — | 0.018 | 0.02 | 0 |
+| 9 | 0.7188 | in window | *(none lands)* | 0.018 | 0.02 | **0** |
+| 10 | 0.6875 | in window | *(none lands)* | 2.2e−4 | 0.000 | **0** |
+| 11 | 0.6562 | in window | *(none lands)* | 2.3e−6 | 0.000 | **0** |
+| 12 | 0.6250 | below Johnson | *(none lands)* | 2.1e−8 | 0.000 | **0** |
+
+**The quantization prediction is reproduced independently here:** `t = 9, 10, 11, 12` admit no
+fiber construction, and *every* line tested — 150 random plus 2 hill-climb restarts at each —
+gives tube exactly `0`. Four more radii, four more zeros.
 
 - At `t=7` the random mean **80.72** matches the annealed prediction **80.7** to three digits —
   an independent validation of the whole annealed model.
@@ -163,6 +170,13 @@ attack does not exist at these cells.
    between two fiber radii have tube `0` for all lines.
 3. The optimal fiber tube exceeds KKH's `C(s,r)`-style count by a constant factor `> 1`
    (measured 2.16 at `n=16, ρ=1/2`).
+
+**Still running at commit time.** The `tube_rigidity_probe.py` parts (P2) 2-sparse monomial
+sweep — all `(f₁,f₂) = (x^a, x^b + c·x^j)`, `a,b,j ≥ k`, 25 sampled `c` (11 200 exact tube
+evaluations) — and (P3) a 6×500-step monomial-basis hill-climb are mid-flight; their output
+will append to `notes/data_tube_rigidity_probe.txt`. **Neither can change the P1/P1b verdict
+above**, which is already complete and is the decisive test; they can only add a
+better-searched non-fiber maximum to compare against the fiber 56/121.
 
 **Fences.** `n ∈ {16, 32}` only; hill-climbing is a weak adversary (a few hundred steps in a
 `2n`-dimensional space over `𝔽_q`) and the 2-sparse monomial sweep, while natural, is not
