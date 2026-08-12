@@ -21,6 +21,15 @@ exhibits `2^250.67` codewords."* **False.** At `j = 520193` that number is a *cl
 > **The real bracket is `δ* ∈ [0.29289…, 0.498046875)`. The window between the conjecture and the
 > proved ceiling is 2048 grid points wide, not one.** Everything below is what fills that window.
 
+> **CORRECTION (2026-08-12) — the bracket above is STALE, by 2047 grid points, against our own
+> machine-checked Lean.** `Proxigap/Domain/Tower.lean : isDeltaStarGrid_lt_coset` (the general
+> coset family, `c | n`, of which §1's antipodal staircase is the `c = 2` case) refutes at
+> `j < 520193`, i.e. **`δ* ≤ 0.49609375`**, cited as such at `ROUTES.md:1256`. The window between
+> the conjecture and the proved ceiling is **1 grid point**, not 2048. The `0.498046875` here is
+> merely the `u = 512` rung of §1's own table. See `notes/ORCH_the_extinction_family.md` for the
+> tower and the proof that it stops exactly one grid point above the conjecture, and
+> `notes/ORCH_the_rung_ladder.md` for what §1's table implies about the ST20 rungs.
+
 ---
 
 ## 1. The staircase
