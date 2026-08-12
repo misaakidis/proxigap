@@ -114,9 +114,22 @@ doubling recursion
 > `H_{2n} = 2H_n² − 1`  (verified: `2·17²−1 = 577`, `2·577²−1 = 665857`).
 
 Their levels obey **`v₂(H_{2^k} − 1) = 2k`** exactly for `k = 2,3,4,5` (4, 6, 8, 10).
-`577` is the prime the corpus already banked as "the numerator", with `577² − 2·408² = 1`
-— its Pell partner is `408`, the banked universe-prime depth. The √2 face is not an
-analogy here; it is where the ground state actually sits.
+`577` is the prime the corpus banked as "the numerator" (R173), being the defect-1 Pell
+unit `577 + 408√2 = (1+√2)^8`, i.e. `577² − 2·408² = 1`. The √2 face is not an analogy
+here; it is where the ground state actually sits.
+
+> **CORRECTION (2026-08-12).** An earlier version of this line called `408` "the banked
+> universe-prime depth". **That was a numerical false friend and is withdrawn.** The `408`
+> in `(1+√2)^8 = 577 + 408√2` is a **Pell denominator**; the `408` in the cosmological
+> instance is a **2-adic valuation**, `v₂(p*−1) = 408` for `p* = 3·2^408 + 1`. Same
+> integer, unrelated roles. The corpus had already priced this exact confusion —
+> `WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE`
+> (R134) says in its own title that **`v` is an exponent, not a magnitude** — and I
+> imported a cosmological object into the prize track without consulting it. **The prize
+> crystal's depth is `8`, not `408`** (rung `u = 256 = 2^8`, so `v₂(p−1) ≥ 8`), its
+> universe-prime value is `F(8) = 257`, and its field prime is `p ≈ 2^252.15` with
+> `|𝔽| < 2^256` — a different prime, a different depth, and 157 bits smaller than `p*`.
+> See `ACC.PRIZE.DEPTH`.
 
 **Theorem 173 (the lift law) [P].** The correct lift up the tower is the **dilation**
 `v(x) ↦ v(x²)`, not zero-padding:

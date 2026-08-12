@@ -92,12 +92,38 @@ This is a transfer of *method*, not imagery: "test the extinction condition" bec
 **(c) Defect energetics (Frenkel/Schottky pairs, split interstitials) — a rhyme, and
 here is why it fails.** Two point defects of near-equal formation energy do share a zone,
 and a dumbbell interstitial is literally two atoms on one site. But what makes defect
-degeneracy informative in solids is the **interaction energy** between the two
-occupants and the level repulsion it induces. **We have neither: `E` is defined per orbit
-with no coupling term, and the crystal has no Hamiltonian** (consistent with the banked
-no-kinetic-term result, R119). So the **von Neumann–Wigner non-crossing theorem** —
-accidental degeneracies have codimension ≥ 2, hence generic levels repel — simply does
-not apply to us. That is *why* two states can sit `1.9e−07` apart and stay there.
+degeneracy informative in solids is the **interaction energy** between the two occupants
+and the level repulsion it induces, and neither survives transfer here.
+
+> **CORRECTION (2026-08-12).** The first version of this paragraph said "the crystal has
+> no Hamiltonian". **That is false and is withdrawn.** The crystal has *two*, both banked:
+> the **boundary** Hamiltonian `H(M) = Σ_{r ≤ q} |1̂_M(r)|²`, and the **bulk (radial)**
+> Hamiltonian of one fold step, with the exact conservation law
+> `capacity = agr + BulkHamiltonian` machine-checked in `Proxigap/univ/Bulk.lean` and
+> `univ/Hamiltonian.lean` accepted (energy nonneg, zero iff `VanishesUpTo`). What I was
+> half-remembering was R119's *no-kinetic-term* Hamiltonian — which **asserts** a
+> Hamiltonian and denies it a kinetic term. No kinetic term ≠ no Hamiltonian; the
+> inference was a scope error on my part.
+
+**The repaired mechanism, and it is the corpus's, not mine.** Von Neumann–Wigner is a
+statement about *genericity within a parametrized family* of Hermitian operators:
+accidental degeneracies have codimension ≥ 2 **in parameter space**. Two banked results
+say the crystal supplies no such space.
+
+- **`FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS`** — the model has **no free
+  couplings**. The boundary Hamiltonian gives every band-row coefficient exactly `1`, the
+  bulk conservation law carries coefficient `1` on each side, and the only coupling ratio
+  in the object is `1:1`. **With no free parameters there is no family to be generic in**,
+  so no codimension argument runs and nothing *forces* repulsion. The theorem does not
+  fail; it has nothing to act on.
+- **`DISORDER.IS.BOUNDARY.NOT.COUPLINGS`** — the domain, the band rows and the couplings
+  are fixed and identical for every instance; only the boundary condition varies.
+  Wigner–Dyson statistics arise from **coupling** randomness (Sherrington–Kirkpatrick
+  draws the Hamiltonian itself at random). Fixed couplings ⟹ no random-matrix ensemble ⟹
+  no reason to expect repulsion.
+
+So the defect analogy fails, but for a sharper and already-banked reason than the one I
+gave. That is *why* two states can sit `1.9e−07` apart and stay there.
 
 ## 4. Theorem 177 — the spectrum does not repel, and that is bad news **[M]**
 
@@ -116,10 +142,23 @@ unfolding — reference values `⟨r⟩ = 0.386` Poisson, `0.536` GOE, `0.603` G
 
 Two consequences, one interpretive and one that matters for the prize.
 
-*Interpretive:* this is the arithmetic-quantum-chaos signature. Arithmetic systems
-produce Poisson statistics through large multiplicities rather than through integrable
-dynamics, and our multiplicities come from the norm form's `G`-orbits. The mechanism is
-named, not mysterious.
+*Interpretive:* **this is now a confirmation, not an anomaly.** Given §3(c)'s repaired
+mechanism — no free couplings, disorder in the boundary rather than the couplings — a
+Poisson spectrum is exactly what the banked structure predicts, and `⟨r⟩ = 0.3910` is the
+program's first *spectral-statistics* confirmation of
+`DISORDER.IS.BOUNDARY.NOT.COUPLINGS`. The arithmetic-quantum-chaos reading is the same
+statement from the other side: arithmetic systems reach Poisson through large
+multiplicities rather than integrable dynamics, and our multiplicities come from the norm
+form's `G`-orbits.
+
+> **Scope, stated precisely.** What was measured is the level statistics of the **energy
+> functional `E` on accident orbits** (Thm 168), *not* the spectrum of the banked
+> Hamiltonian operator `H(M)`. The two are built from the same raw material — sums of
+> squared Fourier coefficients over a frequency set — but **they have not been shown to
+> be the same object**, and this note does not claim they are. Establishing (or refuting)
+> `spec(E) ≅ spec(H)` is a clean open ticket, and it is the thing that would let the
+> Poisson result be quoted as a statement about the crystal's Hamiltonian rather than
+> about `E`.
 
 *For the prize:* **a Poisson spectrum has number variance equal to its mean — maximal
 fluctuations, no spectral rigidity.** Had the spectrum been Wigner–Dyson, the number of
