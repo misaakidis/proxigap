@@ -19607,16 +19607,16 @@
     "ACC.POISSON": {
       "cluster": "the wall",
       "emp_flag": true,
-      "fence": "Scope: this is the level statistics of the ENERGY FUNCTIONAL E on accident orbits (ACC.ENERGY), NOT the spectrum of the crystal's banked Hamiltonian H(M). The two are built from the same raw material (sums of squared Fourier coefficients) but have NOT been shown to be the same object. Also one rung (u=32), weight <= 6; the r-statistic needs no unfolding, which is why it was chosen.",
+      "fence": "THE INFERENTIAL HALF IS RETRACTED. The number stands; the reading does not. A matched null (iid resampled from E's own marginal) gives <r> = 0.3481 against the observed 0.3492 -- difference +0.0011 -- so the statistic is fully explained by the marginal and carries NO information about repulsion. The category error: level repulsion is a property of EIGENVALUES of an operator, and E is a value of a functional on configurations, not an eigenvalue. Do not cite this row as evidence for anything.",
       "home": "notes/ORCH_the_intruder_state.md",
       "id": "ACC.POISSON",
-      "note": "Theorem 177. CORRECTED 2026-08-12: the first version explained this by \"the crystal has no Hamiltonian\", which is FALSE -- the crystal has two (boundary H(M) = sum_{r<=q}|1hat_M(r)|^2, and the bulk/radial one, with capacity = agr + BulkHamiltonian machine-checked in univ/Bulk.lean). The repaired mechanism is the corpus's and is sharper: von Neumann-Wigner is genericity within a PARAMETER FAMILY, and FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS says there are no free couplings (every coefficient exactly 1, only ratio 1:1), so there is no family to be generic in. DISORDER.IS.BOUNDARY.NOT.COUPLINGS says the couplings are fixed and identical across instances, so there is no random-matrix ensemble. Poisson is therefore PREDICTED, and this measurement is the program's first spectral-statistics confirmation of that banked claim. Open ticket: establish or refute spec(E) = spec(H).",
+      "note": "REFUTED 2026-08-12 by the null model I failed to run when banking it (notes/ORCH_spec_E_vs_spec_H.md section 4). Also withdraws the claim that this was \"the program's first spectral-statistics confirmation\" of DISORDER.IS.BOUNDARY.NOT.COUPLINGS -- it confirmed nothing. The no-rigidity CONCLUSION may still be true, but it rests entirely on the structural rows (DISORDER.IS.BOUNDARY.NOT.COUPLINGS, FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS), not on this measurement. Banked lesson, sibling of the (RIG) and H_32 lessons: before reading a statistic as structure, run the null that would produce it without structure.",
       "object": "accident count",
-      "statement": "The accident energy spectrum does NOT repel: the r-statistic gives <r> = 0.3910 over 888 spacings against Poisson 0.386, GOE 0.536, GUE 0.603, with the inherited (0.3434) and intruder (0.3974) sectors separately Poisson. A Poisson spectrum has number variance equal to its mean -- maximal fluctuations, no spectral rigidity -- so NO spectral-rigidity argument can bound N. This is the spectral-statistics form of the P2 barrier, reached independently of it.",
-      "status": "MEASURED",
+      "statement": "REFUTED AS A STRUCTURAL FINDING. The measured r-statistic on the accident energy spectrum is <r> = 0.3492 over 2661 spacings (earlier reported 0.3910 on a slightly different series), but a MATCHED NULL -- iid draws resampled from E's own marginal -- gives 0.3481, reproducing it to 0.001. The statistic is an artifact of the marginal distribution and says nothing about repulsion or about the crystal. The original inference (\"the spectrum does not repel, therefore no spectral-rigidity argument can bound N\") was never earned by this measurement.",
+      "status": "REFUTED",
       "terminal": true,
       "track": "accident",
-      "why_closed": "Spectral rigidity is the mechanism by which level statistics could have capped a count; the spectrum is Poisson, so that mechanism is absent.",
+      "why_closed": "A structureless control reproduces the observed statistic, so the measurement is uninformative. Level repulsion is a property of eigenvalues; E is a functional value on configurations.",
       "edges": []
     },
     "ACC.LEDGER8": {
@@ -19777,6 +19777,36 @@
       "note": "Corrects a false friend in my own note: I had called the Pell denominator 408 in (1+sqrt2)^8 = 577 + 408*sqrt2 \"the banked universe-prime depth\". Same integer, unrelated roles -- one is a Pell denominator, the other a 2-adic valuation. R134's title already says v is an EXPONENT not a MAGNITUDE; I imported a cosmological object into the prize track without consulting it. Seventh logged regime/false-friend mismatch.",
       "object": "accident count",
       "statement": "The prize crystal's prime is NOT the cosmological one, and its depth is 8, not 408. The prize rung is u = 256 = 2^8, so its admissible primes have 2-adic depth v2(p-1) >= 8, its universe-prime-function value is F(8) = 257 (a Fermat prime), and its field prime is p ~ 2^252.15 with |F| < 2^256. The cosmological instance is p* = 3*2^408 + 1, 124 decimal digits, log2 p* = 409.585, v2(p*-1) = 408 with odd part 3 -- a different prime at a different depth, 157 bits larger. The two must never be conflated.",
+      "status": "THM",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.SPEC.SPLIT": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_spec_E_vs_spec_H.md",
+      "id": "ACC.SPEC.SPLIT",
+      "note": "Theorem 178, closing the spec(E) vs spec(H) ticket NEGATIVE. Source read: Proxigap/univ/Hamiltonian.lean gives H_q(M) = sum_{r in Icc 1 q} ||psum M r||^2 over C, and for M inside mu_u the power sums ARE the Fourier coefficients, psum M r = V(zeta^r). Structural reason: E factors through the quotient by the Galois permutation action (it sees only the unordered intensity multiset -- RADIAL); H depends on which rows lie in the band (ANGULAR). Same blindness ACC.WRONGSIGN identified: radial floors cannot see the signed trace.",
+      "object": "accident count",
+      "statement": "spec(E) is NOT spec(H). Both are functionals of one substrate, the intensity vector I_r = |V(zeta^r)|^2, but different ones: H_q(v) = sum_{r=1}^{q} I_r is linear and band-selective, while E(v) = log(mean_prim I) - mean_prim(log I) is nonlinear and permutation-symmetric. Galois separates them decisively: under sigma_b for b = 3,5,7 the measured max|dE| = 1.1e-15 (invariant to machine precision) while H changes on 98.3-99.99% of 122027 vectors. Collisions occur in bulk both ways (same-H-different-E: 3945-23166 pairs; same-E-different-H: 56726-59468), and corr(H,E) = +0.006 to +0.013. Neither is a function of the other.",
+      "status": "THM",
+      "terminal": true,
+      "track": "accident",
+      "why_closed": "E is a class function on Galois orbits and H is not; a single Galois automorphism is a counterexample to either being a function of the other.",
+      "edges": [
+        {
+          "to": "ACC.ENERGY",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "ACC.VANISH1": {
+      "cluster": "the wall",
+      "fence": "A placement, not a bound. The q=1 case is the weakest of the VanishesUpTo family and buys nothing on its own.",
+      "home": "notes/ORCH_spec_E_vs_spec_H.md",
+      "id": "ACC.VANISH1",
+      "note": "Places the accident set inside the crystal's own Hamiltonian vocabulary, and explains structurally why E and H never met: they are at different places of the three-place ledger (ACC.UNITWINDOW, Thm 123). Sourced to Hamiltonian.lean's own header, which fixes the field to C because \"the translation needs a genuine complex norm\" and keeps VanishesUpTo field-agnostic precisely so it reaches F_p.",
+      "object": "accident count",
+      "statement": "An accident is exactly VanishesUpTo 1 over F_p: the condition sum_j v_j omega^j = 0 mod p is the vanishing of the FIRST power sum of the signed multiset v, i.e. the q=1 case of the crystal's own vacuum condition (the vacuum sector is the intersection over rows 1..q; the accident set is the first row alone). But over F_p there is no norm, so the C-valued Hamiltonian is not defined there -- hamiltonian_eq_zero_iff is a C-only bridge. The accident lives at the finite place, exactly where the Hamiltonian is defined not to reach.",
       "status": "THM",
       "track": "accident",
       "edges": []

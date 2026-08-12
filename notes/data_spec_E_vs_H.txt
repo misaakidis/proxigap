@@ -1,0 +1,69 @@
+census: 122027 canonical vectors at u=32, m=16, weight<=6
+  usable (no vanishing conjugate): 122027
+
+======================================================================
+T1  FFT route for E vs the exact integer form (1/m) log(w^m / N^2)
+======================================================================
+   w= 1  N=           1  E_exact=0.000000000  E_fft=0.000000000  d=0.00e+00
+   w= 5  N=      172961  E_exact=0.101835236  E_fft=0.101835236  d=0.00e+00
+   w= 6  N=      475138  E_exact=0.157839398  E_fft=0.157839398  d=2.22e-16
+   w= 6  N=      253444  E_exact=0.236397198  E_fft=0.236397198  d=0.00e+00
+   w= 6  N=       39554  E_exact=0.468581706  E_fft=0.468581706  d=0.00e+00
+   w= 6  N=        3394  E_exact=0.775538914  E_fft=0.775538914  d=0.00e+00
+   w= 6  N=      403714  E_exact=0.178201721  E_fft=0.178201721  d=0.00e+00
+   mismatches: 0
+
+======================================================================
+T2  Galois sigma_b: rows r -> b*r mod u.  E invariant?  H invariant?
+======================================================================
+
+   band q=2:
+     b=3:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9999
+     b=5:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9999
+     b=7:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9989
+
+   band q=4:
+     b=3:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9994
+     b=5:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9994
+     b=7:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9987
+
+   band q=8:
+     b=3:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9837
+     b=5:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9837
+     b=7:  max|dE| = 1.110e-15   fraction of vectors with H changed = 0.9830
+
+======================================================================
+T3  collisions: is either a function of the other?
+======================================================================
+   q=2:  same-H different-E pairs:    3945   same-E different-H pairs:   56726   corr(H,E) = +0.0057
+   q=4:  same-H different-E pairs:    3965   same-E different-H pairs:   59468   corr(H,E) = +0.0075
+   q=8:  same-H different-E pairs:   23166   same-E different-H pairs:   57313   corr(H,E) = +0.0130
+
+======================================================================
+T4  level statistics -- WITH THE NULL MODEL I OWED
+======================================================================
+   reference: 0.386 Poisson (no repulsion) | 0.536 GOE | 0.603 GUE
+
+   E  (accident energy)          <r> = 0.3492  over 2661 spacings
+   H_q=2 (crystal Hamiltonian)   <r> = 0.1179  over 90635 spacings
+   H_q=4 (crystal Hamiltonian)   <r> = 0.1400  over 86531 spacings
+   H_q=8 (crystal Hamiltonian)   <r> = 0.1701  over 57725 spacings
+
+   NULL MODELS (same sample size, no crystal structure at all):
+   iid uniform              <r> = 0.3860  over 122025 spacings
+   iid Gaussian             <r> = 0.3864  over 122025 spacings
+   iid resampled from E      <r> = 0.3482  over 2657 spacings
+   iid exponential          <r> = 0.3852  over 122025 spacings
+
+   MATCHED NULLS FOR H (resampled from each H's own marginal):
+   H_q=2:  observed <r> = 0.1179   matched null <r> = 0.2162   difference = -0.0983
+   H_q=4:  observed <r> = 0.1400   matched null <r> = 0.2425   difference = -0.1025
+   H_q=8:  observed <r> = 0.1701   matched null <r> = 0.2220   difference = -0.0519
+
+   VERDICT ON THE DIAGNOSTIC:
+   E: observed 0.3492 vs matched null 0.3481 -> difference +0.0011
+   A matched null reproduces the observed statistic, so the r-statistic on
+   VALUES OF A FUNCTIONAL over a combinatorial set carries no information
+   about repulsion.  Repulsion is a property of EIGENVALUES of an operator;
+   E and H are function values, not eigenvalues.  Last round's Thm 177 read
+   an artifact of the marginal as a structural finding.
