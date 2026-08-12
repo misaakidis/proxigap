@@ -1,0 +1,84 @@
+
+==============================================================================
+CELL  n=16  q=1153  k=8  rho=0.5   |subsets|=12870
+  Johnson  delta=0.2929 (t>=12)   Elias r_E=0.4043 (t<=9)   capacity=0.5625
+  testing agreement thresholds t = [9, 10, 11, 12]  (delta = [0.4375, 0.375, 0.3125, 0.25])
+  E[tube] for a RANDOM dim-9 code: {9: '1.14e+04', 10: '6.91', 11: '0.00327', 12: '1.18e-06'}
+
+--- t=9  delta=0.4375  ABOVE r_E
+    FIBER s= 16 m= 1 r= 9: tube=11440   #close_gamma=1152  jointly_close=False  fiber_gcd=8   [predicted C(s,r)=11440]
+    RANDOM lines (300): mean tube=11369.090  max tube=11423
+      best random: fiber_gcd=1  #close_gamma=1153  jointly_close=False
+    HILL restart 0: tube=11434  fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=11427  fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=11431  fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=11434  fiber_gcd=1  jointly_close=False  vs fiber-max=11440 random-max=11423  ==> consistent (non-fiber but tube not large)
+
+--- t=10  delta=0.3750  IN WINDOW (Johnson,r_E)
+    FIBER s=  8 m= 2 r= 5: tube=56      #close_gamma=40    jointly_close=False  fiber_gcd=8   [predicted C(s,r)=56]
+    RANDOM lines (300): mean tube=7.060  max tube=16
+      best random: fiber_gcd=1  #close_gamma=15  jointly_close=False
+    HILL restart 0: tube=19     fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=17     fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=14     fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=19  fiber_gcd=1  jointly_close=False  vs fiber-max=56 random-max=16  ==> consistent (non-fiber but tube not large)
+
+--- t=11  delta=0.3125  IN WINDOW (Johnson,r_E)
+    FIBER: no construction lands on this t
+    RANDOM lines (300): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
+    HILL restart 0: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=0      fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=0  fiber_gcd=1  jointly_close=False  vs fiber-max=0 random-max=0  ==> consistent (non-fiber but tube not large)
+
+--- t=12  delta=0.2500  below Johnson
+    FIBER s=  4 m= 4 r= 3: tube=4       #close_gamma=4     jointly_close=False  fiber_gcd=8   [predicted C(s,r)=4]
+    RANDOM lines (300): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
+    HILL restart 0: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=0      fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=0  fiber_gcd=1  jointly_close=False  vs fiber-max=4 random-max=0  ==> consistent (non-fiber but tube not large)
+
+==============================================================================
+CELL  n=16  q=1153  k=4  rho=0.25   |subsets|=1820
+  Johnson  delta=0.5000 (t>=8)   Elias r_E=0.6591 (t<=5)   capacity=0.8125
+  testing agreement thresholds t = [5, 6, 7, 8]  (delta = [0.6875, 0.625, 0.5625, 0.5])
+  E[tube] for a RANDOM dim-5 code: {5: '4.33e+03', 6: '6.89', 7: '0.00855', 8: '8.34e-06'}
+
+--- t=5  delta=0.6875  ABOVE r_E
+    FIBER s= 16 m= 1 r= 5: tube=4368    #close_gamma=1104  jointly_close=False  fiber_gcd=4   [predicted C(s,r)=4368]
+    RANDOM lines (300): mean tube=4330.137  max tube=4361
+      best random: fiber_gcd=1  #close_gamma=1129  jointly_close=False
+    HILL restart 0: tube=4363   fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=4363   fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=4365   fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=4365  fiber_gcd=1  jointly_close=False  vs fiber-max=4368 random-max=4361  ==> consistent (non-fiber but tube not large)
+
+--- t=6  delta=0.6250  IN WINDOW (Johnson,r_E)
+    FIBER s=  8 m= 2 r= 3: tube=56      #close_gamma=40    jointly_close=False  fiber_gcd=4   [predicted C(s,r)=56]
+    RANDOM lines (300): mean tube=6.770  max tube=14
+      best random: fiber_gcd=1  #close_gamma=14  jointly_close=False
+    HILL restart 0: tube=24     fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=21     fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=23     fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=24  fiber_gcd=1  jointly_close=False  vs fiber-max=56 random-max=14  ==> consistent (non-fiber but tube not large)
+
+--- t=7  delta=0.5625  IN WINDOW (Johnson,r_E)
+    FIBER: no construction lands on this t
+    RANDOM lines (300): mean tube=0.003  max tube=1
+      best random: fiber_gcd=1  #close_gamma=1  jointly_close=False
+    HILL restart 0: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=1      fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=1      fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=1  fiber_gcd=1  jointly_close=False  vs fiber-max=0 random-max=1  ==> consistent (non-fiber but tube not large)
+
+--- t=8  delta=0.5000  IN WINDOW (Johnson,r_E)
+    FIBER s=  4 m= 4 r= 2: tube=4       #close_gamma=5     jointly_close=False  fiber_gcd=4   [predicted C(s,r)=6]
+    RANDOM lines (300): mean tube=0.000  max tube=0
+      best random: fiber_gcd=1  #close_gamma=0  jointly_close=False
+    HILL restart 0: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 1: tube=0      fiber_gcd=1  jointly_close=False
+    HILL restart 2: tube=0      fiber_gcd=1  jointly_close=False
+    HILL BEST: tube=0  fiber_gcd=1  jointly_close=False  vs fiber-max=4 random-max=0  ==> consistent (non-fiber but tube not large)
