@@ -1,0 +1,19 @@
+=== (A) THE BANKED WITNESS CELL: log2 p = 199.9, n = 2^41 ===
+      rho  entropy radius  banked C-S  match?
+      0.5          0.4950      0.4950     YES
+     0.25          0.7459      0.7459     YES
+    0.125          0.8722      0.8722     YES
+   0.0625          0.9358      0.9358     YES
+
+=== (B) THE PRIZE CELL: n = 2^20, log2 q in {254, 255, 256} ===
+      rho     L=254     L=255     L=256
+      0.5   0.49606   0.49608   0.49609
+     0.25   0.74679   0.74680   0.74681
+    0.125   0.87284   0.87284   0.87285
+   0.0625   0.93615   0.93616   0.93616
+
+=== (C) THE COMB COMPARISON at rho = 1/2 ===
+  comb-period conjecture 1/2 - 1/256 - 1/n = 0.4960928
+  entropy radius at the boundary L = 256   = 0.4960934
+  difference = +6.49e-07   (the conjecture's -1/n is a finite-size
+  correction below the leading entropy solve; the 128/(nL) term is 4.77e-07)
