@@ -19980,6 +19980,138 @@
         "ACC.EXTINCTION"
       ],
       "edges": []
+    },
+    "ACC.THETASTAR": {
+      "id": "ACC.THETASTAR",
+      "statement": "The theta constant is not free -- it is the wall's dual-side twin. For L_p = {v in Z^m : &lt;v,omega&gt; = 0 mod p}, the dual is exactly L_p* = Z^m + Z*(omega/p) (one extra generator), so Theta_{L_p*}(s) - 1 = [Z^m tail: 2m e^{-pi s^2} = 2.95e-19, free] + sum_{j=1}^{p-1} e^{-pi s^2 d_j^2} with d_j = ||(j omega^i mod± p)||_2 / p. At the critical rung (s = p^{1/m} = 3.9175), Thm 185's shell count needs Theta* &lt; 1.016, which holds IFF every d_j &gt; 0.2929 -- i.e. iff no j &lt; p makes (j, j*omega, ..., j*omega^127) a 128-dimensional simultaneous Diophantine approximation with all coordinates within 2.59% of a multiple of p. Expected violator count 2^-164.9, and the Gaussian heuristic gives lambda_1(L_p*) ~ 0.7154 hence Theta* = 1 + 4.9e-9, 22 bits of margin. But this is a MAX-over-one-modulus statement with mean far below proof -- structurally identical to the wall (N &lt;= 1023 against E[N] = 2^-49.3), transposed to the dual lattice. VERDICT: Theta* is not discharge-able by computation and must be carried as a named, quantified, falsifiable hypothesis rather than a technical caveat.",
+      "status": "THM",
+      "home": "notes/ORCH_the_theta_star_verdict.md",
+      "home_anchor": "the theta constant is the wall's dual-side twin",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "accident count",
+      "technique": "Poisson summation; dual lattice; simultaneous Diophantine approximation",
+      "note": "Priority (2) of the closing plan, run to a negative verdict. Every unconditional fallback was priced and every one is dead: packing (1+2r/lambda_1)^m gives 2^353.3 at r=sqrt(m) (worse than trivial 3^m = 2^202.9), 2^205.5 at the shell ||x||^2 &lt;= 16 and 2^239.2 at ||x||^2 &lt;= 27 (need &lt; 2^8); the orbit argument alone gives 256 points of norm &lt;= 5.196 with pairwise distance &gt;= 3.917, i.e. angular separation &gt;= 44.3 deg, against ~2^100 available caps in dimension 128 -- no contradiction. What IS unconditional: lambda_1(L_p) &gt;= p^{1/m} (||x||^2 &gt;= 16), from |N(v)| &lt;= ||v||^m and p | N(v). A short dual vector is not absurd, merely rare -- and would say L_p lies in widely spaced hyperplanes, which would help the count while breaking this bound, so there is no contradiction to exploit, only a rarity to assume. Consequence for publication: the crystal-side theorems go to referee grade as conditional theorems with a named hypothesis, which is a better shape than a lattice bound with an unexamined constant (what ACC.THETA has carried since it was banked).",
+      "fence": "THIS CLAIM FENCES OTHERS. Theta*-CONDITIONAL (must carry the hypothesis): ACC.ORBITFLOOR (lambda_1^2 &gt;= 28), ACC.DAMAGE (the harith closure), ACC.UPPERSIDE (the crystal-phase upper side), and the pre-existing ACC.THETA (the 2^37.8 bound). Theta*-FREE (untouched): the gas side and the flagship refutation (CS25 Thm 4.18 is pure counting); all coset constructions and lower bounds; the rung-ladder identity and every rung refutation; lambda_1(L_p)^2 &gt;= 16; the quenched/annealed measurement. Do NOT state Theta* is false -- every estimate says it is true with 22 bits to spare. Do NOT claim no other route to the shell counts exists -- only that packing, orbits and the sparsity floor do not give one.",
+      "used_by": [
+        "ACC.THETA"
+      ],
+      "edges": []
+    },
+    "ACC.PHASE": {
+      "id": "ACC.PHASE",
+      "statement": "THE PHASE DIAGRAM OF delta*. The MCA break radius is the minimum of two competing mechanisms, which are phases of one system. GAS = annealed covering, governed by the prize paper's own Theorem 4.18 ([CS25] Thm 3): eps_ca(C,delta) &gt;= 1 - |F| |B|^{n(1-rho-delta)} g(delta(1-delta)n^2/|B|) / C(n, delta n). Break condition in one line: agreement-gap b = n(1-rho-delta) is broken when b*log2|B| &lt;~ n H_2(delta) - 128 -- each agreed position costs log2|B| bits of coincidence, paid from n H_2(delta) bits of positional entropy. Continuous, arithmetic-free, blind to smoothness. CRYSTAL = the coset/comb construction, Lam-Leung-rigid, dyadic, breaking at gap n/u* with C(u*/2-1, rho u*/2) codewords on one comb center. The binding mechanism is whichever breaks farther below capacity. At n = 2^20, log2 p = 252.15 the gas/crystal gaps are 4156/4096 (rho=1/2), 3393/4096 (1/4), 2284/4096 (1/8), 1423/2048 (1/16). CONSEQUENCE: rho = 1/2 is the unique gas-phase rate, and the corpus's flagship conjecture delta* = 1/2 - 1/256 - 1/n is REFUTED for every prime field with p &lt; 2^255.955 (at the conjectured safe point eps_ca &gt;= 1 - 2^-15209 at the critical rung); at rho = 1/4, 1/8, 1/16 and in the top field sliver the crystal binds and the conjecture stands. Corrected conjecture: delta*(C) = min(gas, crystal) - 1/n, a rate schedule in log2|B| with dyadic structure only in the crystal phase. Why only rate 1/2 is gas: the gas wins iff H_2 &gt; u* log2(p)/n = 0.985, and only maximal entropy clears that bar -- the self-dual rate.",
+      "status": "THM",
+      "home": "notes/ORCH_the_phase_diagram.md",
+      "home_anchor": "THE PHASE DIAGRAM OF δ*: gas versus crystal",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "delta star",
+      "technique": "annealed covering vs coset construction; entropy/coincidence exchange rate",
+      "note": "Theta*-FREE on the binding claim: the gas side is pure counting and all constructions are explicit, so the phase table does not inherit ACC.THETASTAR. Thm 4.18 was verified VERBATIM against 2026-680.pdf (lines 1145-1157) and the implementation CALIBRATED against the paper's own Table 6: predicted 0.4678 vs printed 0.468. The paper states at line 1949 that it cannot instantiate the KKH attack ('we do not know a large family of sets F so that Lambda_F is large') -- ACC.UPPERSIDE supplies exactly that for prime fields with smooth domains. Why the crystal cannot condense the gas: MDS forces min distance n-k+1, hard spheres of diameter half the box, so pair correlations cap at (k-1)/n, the second moment closes and the gas is ideal -- the same Singleton rigidity that makes the code a perfect crystal makes its covering statistics Poisson, as measured in ACC.CONCENTRATION. The gas radius is an informational horizon with area law a*log2|B| = n H_2 + 128. The coset staircase's 'continuum crossing u_c = 265.7' was this gas bound trying to be noticed two sessions early (n/4156 = 252.3 = log2 p, continuous, no dyadic rounding).",
+      "fence": "The refutation is of the CORPUS's own conjecture, not of anything in the literature. It rests on CS25 Thm 4.18 as CITED AND USED NUMERICALLY BY THE PRIZE PAPER ITSELF; the CS25 preprint (ePrint 2025/2046) is proxy-blocked and its proof has NOT been read here -- reading it is the top verification ticket, and its abstract ('minimal modifications to these conjectures up to the list-decoding capacity bound') suggests the GAS half of the corrected conjecture may already be theirs. Assume so until read. The genuinely novel increments are: the crystal min at large prime fields, the phase boundary 2^255.955, ACC.UPPERSIDE, and the rate table. 'Stands at rho = 1/4, 1/8, 1/16' means SURVIVES ALL ATTACKS IN HAND, not proved two-sided -- a mechanism between gas and crystal is not excluded by anything principled (the obvious hybrid, comb nucleus plus gas accretion, is dead: each extra coincidence costs 252 bits against ~10 bits of entropy). The refutation uses eps_ca =&gt; eps_mca (Fact 4.5, correct direction) but does NOT transfer to eps_pg: in the deep covering regime every point of every line is delta-close, so no line violates the DICHOTOMY and eps_pg may stay small where eps_ca ~ 1. The grand challenge is eps_mca, so this does not bite, but any restatement in pg terms would be false.",
+      "edges": []
+    },
+    "ACC.DAMAGE": {
+      "id": "ACC.DAMAGE",
+      "statement": "THE DAMAGE-GRADED FIBRE METHOD, and the wall bypassed. The wall N &lt;= 1023 prices every accident vector UNIFORMLY at M_v = leftover/1024 = 2^113.1 codewords. The true damage of a colliding class of odd weight t is f_t = C(m-t, (m+1-t)/2), which DECAYS ~1 bit per unit weight, while the theta shell bound on the number of weight-t collisions GROWS only ~0.30 bits per unit weight. Multiplying the two slopes -- never done before this round -- gives a convergent sum. Thm 186' (the harith closure): with the floor of ACC.ORBITFLOOR forcing t &gt;= 19, total fibre inflation &lt;= sum_t shell((sqrt t + 1)^2) f_t = 2^114.5 against leftover eps* p - C(127,64) = 2^123.1, so Lambda_max &lt;= C(127,64)(1 + 2^-8.63) = 2^123.175 &lt;= eps* p for every p &gt;= 2^251.175 -- the corpus's own target inequality -- AND NO BOUND ON N APPEARS ANYWHERE IN THE PROOF. THE WALL IS BYPASSED: it was the uniform-priced sufficient condition for this same inequality, and its famous 27.8-bit gap was the distance between the theta bound and a statement that was never necessary. The count N is dominated by weight-85 accidents, which are harmless (f_85 = 2^39.9); the damaging accidents are the LIGHT ones, and light is exactly what the Gaussian suppresses exponentially.",
+      "status": "THM",
+      "home": "notes/ORCH_the_hcomb_audit.md",
+      "home_anchor": "the wall is bypassed",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "accident count",
+      "technique": "weight-graded damage function against theta shell counts",
+      "note": "The object was misnamed in the first pass (ORCH_the_weighted_wall.md, corrected in place): the budget eps*|F| prices the harith max-fibre Lambda_max of the comb reduction at (256,129,1), NOT 'the list' -- the plain list challenge is dead at these radii (Elias average 2^15,700; the paper's own Table 9 caps the list-challenge delta* at 0.468, and the corpus's delta* is the MCA challenge's). The arithmetic was unaffected by the renaming. The method has standalone value beyond the prize: it INSTANTIATES KKH-type attacks where the prize paper says it cannot (line 1949), and EXCLUDES them elsewhere. Also withdrawn in the correction: the first pass's registered 'sliver of 2^49 critically-loaded primes', a wrong-frame artifact -- in the corrected frame the upper-side margin is minimized at LARGE p and is never negative.",
+      "fence": "CONDITIONAL ON ACC.THETASTAR (the shell counts are theta-based and Theta* is not discharge-able -- see that claim). Also conditional on (H-COMB): that the budgeted object is the comb max-fibre, i.e. the completeness of the comb-fibre reduction at the top grid point. That is the program's OWN standing accounting -- it is where B = 1024 came from -- and is inherited equally by the old wall and the new argument, but it is not proved. The m=16 validation of the inflation bound HOLDS but is very loose (predicted &lt;= 142x, measured max 1.080x); looseness at small m is expected because p^{2/m} is small there, and the prize's exponent geometry (p^{2/m} = 15.3 against m = 128) is what makes it sharp. Do not quote the m=16 looseness as evidence against the prize-scale bound, nor the prize-scale bound as validated by m=16.",
+      "used_by": [
+        "ACC.WALL.N1023",
+        "ACC.THETA"
+      ],
+      "edges": []
+    },
+    "ACC.ORBITFLOOR": {
+      "id": "ACC.ORBITFLOOR",
+      "statement": "THE FULL-ORBIT LEMMA AND THE FLOOR AT 28. Lemma [P, elementary, unconditional]: for any nonzero x in L_p (integer vector of degree &lt; m), S^k x = x forces V(zeta)(zeta^k - 1) = 0, and V(zeta) != 0 since deg V &lt; m = deg of the minimal polynomial, so zeta^k = 1 and 2m | k. Hence EVERY nonzero lattice vector has a full orbit of size 2m = 256 under the signed shifts, and the orbit preserves both ||x||^2 and membership in L_p. Thm 185: combining this with the theta shell bound #{x in L_p : ||x||^2 &lt;= q} &lt;= exp(pi q / p^{2/m}) * Theta*, at the critical rung shell(27) = 251.4 &lt; 256 &lt;= shell(28), and a nonempty shell set is a union of full 256-orbits, so a count below 256 is a count of zero: lambda_1(L_p)^2 &gt;= 28 (&gt;= 27 at p = 2^251.17, &gt;= 29 at 2^256). The banked sparsity floor was 16. VALIDATED: the same computation at m = 16, p ~ 2e6 with orbit quantum 32 predicts a floor of 7; the measured minimum support over the ten worst primes in the exceptional-primes campaign is exactly 7 -- a tight match on data collected before this argument existed.",
+      "status": "THM",
+      "home": "notes/ORCH_the_weighted_wall.md",
+      "home_anchor": "nonzero lattice vector has a full orbit of `2m = 256`",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "accident count",
+      "technique": "orbit quantization of shell counts under the signed shift group",
+      "note": "The full-orbit lemma itself is unconditional and frame-free; it survived the (H-COMB) reframing untouched. It is the mechanism that converts a fractional theta count into an integer zero, and it is the reason the shell argument beats the raw bound. The theta-floor no-go (ACC.THETA.FLOOR) is untouched: reaching the N = 0 threshold lambda_1^2 &gt;= 121 would need shell(120) = 2^35.4 &lt; 256, hopeless, exactly as banked.",
+      "fence": "The floor 28 is CONDITIONAL ON ACC.THETASTAR; only the full-orbit lemma and the sparsity floor lambda_1^2 &gt;= 16 are unconditional. No unconditional route to the shell counts exists: packing at the shell ||x||^2 &lt;= 27 gives 2^239.2 against the 2^8 needed, and the orbit argument alone gives 256 points of norm &lt;= 5.196 with pairwise distance &gt;= 3.917, i.e. angular separation &gt;= 44.3 degrees against ~2^100 available caps -- no contradiction.",
+      "used_by": [
+        "ACC.DAMAGE"
+      ],
+      "edges": []
+    },
+    "ACC.UPPERSIDE": {
+      "id": "ACC.UPPERSIDE",
+      "statement": "THE CRYSTAL-PHASE UPPER SIDE (Thm 187). By pigeonhole on the elementary-symmetric map e_1 at the comb reduction (256,129,1): #image(e_1) &gt;= C(256,129)/Lambda_max = 2^{251.662 - 123.175} = 2^128.487 distinct bad gamma at radius 127/256, each realized by the paper's own Lemma C.5 line attack (the free e_1 is absorbed into gamma; no useful-family condition is needed). Since 2^128.487 &gt; 2^128 &gt; eps* p for EVERY p &lt; 2^256, and eps_mca &gt;= eps_ca &gt;= #bad gamma / p, monotonicity in delta gives delta*_MCA &lt; 127/256, i.e. delta* &lt;= 127/256 - 1/n, for every admissible prime field, with MINIMUM MARGIN 0.487 bits attained as p -&gt; 2^256. Two structural remarks: (i) the uniform-priced wall could NOT have delivered this -- N &lt;= 1023 at pricing f_1 gives Lambda_max &lt;= 2 f_1 and image &gt;= 2^127.49 &lt; 2^128, failing for p &gt; 2^255.5, so the damage grading of ACC.DAMAGE is necessary even on the refutation side; (ii) this supplies exactly the ingredient the prize paper says it lacks at line 1949 ('we do not know a large family of sets F so that Lambda_F is large'), for prime fields with smooth domains.",
+      "status": "THM",
+      "home": "notes/ORCH_the_hcomb_audit.md",
+      "home_anchor": "the refutation half of the flagship closes",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "delta star",
+      "technique": "pigeonhole on the symmetric-function image; Lemma C.5 line attack",
+      "note": "In the phase diagram (ACC.PHASE) this is the CRYSTAL-side upper bound, binding at rho = 1/4, 1/8, 1/16 and, at rho = 1/2, only in the top field sliver p &gt; 2^255.955 where the gas horizon has retreated behind it. Below that sliver at rho = 1/2 the gas bound (CS25 Thm 4.18) is far stronger and is Theta*-free. Together with the damage-graded method this is the session's most publishable unit independent of the prize outcome.",
+      "fence": "CONDITIONAL ON ACC.THETASTAR (via the Lambda_max upper bound of ACC.DAMAGE) and on (H-COMB) (the comb-fibre reduction). The 0.487-bit minimum margin means the two ceilings are within half a bit at the largest fields -- any loosening of the Lambda_max bound by more than 0.487 bits destroys the conclusion there, so this must never be quoted with a rounded Lambda_max. The C.5 attack is the paper's own Appendix C machinery but has NOT been written out to referee standard here. Nothing is claimed about extension fields: |F| = p^e reaches the challenge via interleaving (Lemma 2.21), unexamined.",
+      "used_by": [
+        "ACC.PHASE"
+      ],
+      "edges": []
+    },
+    "ACC.CONCENTRATION": {
+      "id": "ACC.CONCENTRATION",
+      "statement": "RS COVERING IS CONCENTRATED AT THE CROSSOVER, AND SMOOTHNESS IS NOT A CONDENSATION MECHANISM. Exact measurement at the scale where exhaustion is possible: RS[F_p, D, 8] on |D| = 16, all C(16,8) = 12870 interpolating codewords enumerated per uniformly random word (so Pr[X &gt; 0] is exact per word -- no decoder, no within-word sampling), seven primes p = 1 mod 16 sweeping the annealed count E_1 = C(16,9)/p across its crossover from 7.65 to 0.10, 2500 words per cell, with two controls: domain = mu_16 (smooth, the crystal) versus a random 16-subset of F_p^*, and calibration by the identity E[X_1] = E_1 (immune to the concentration question, so it certifies the machinery before the verdict is read). RESULT: Pr_obs / Pr_ann is in [0.96, 1.10] across all fourteen cells, both domains, where Pr_ann = 1 - exp(-E_1) is the Poisson null; the calibration identity holds in every cell; the single |z| &gt; 2 cell (smooth, E_1 = 0.1, z = -2.6) DIED on an independent-seed re-check at 3.2x the sample (ratio 0.993, z = -0.20); Pr_2 also tracks E_2 where measurable. CONCLUSION: the codewords near random words do not pile onto rare centers -- balls do not condense, Pr[X &gt; 0] = 1 - exp(-E), and the comb pile-ups (real, at special centers) carry too little measure to move quenched probability. This is the first direct test of the mechanism the corpus's flagship conjecture requires, and it fails: R309 recorded condensation as required and never observed; R293 banked that a concentration proof would DISPROVE harith.",
+      "status": "THM",
+      "home": "notes/ORCH_the_quenched_annealed_measurement.md",
+      "home_anchor": "RS covering is CONCENTRATED at the crossover",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "delta star",
+      "technique": "exhaustive per-word interpolation census; smooth-vs-random domain control; calibration by exact-mean identity",
+      "emp_flag": true,
+      "note": "Theta*-free (purely empirical). The MECHANISM is identified in ACC.PHASE: MDS forces minimum distance n-k+1, so codewords are hard spheres of diameter half the box, pair correlations cap at (k-1)/n, the second moment closes and the gas is ideal -- the same Singleton rigidity that makes the code a perfect crystal makes its covering statistics Poisson. This also explains why the m=4 prime-dependence study found 'no bad primes in the arithmetic sense': the crystal keeps declining to condense. Escalation path registered: the scaling of Pr_obs/Pr_ann with n at FIXED E is the decisive curve -- n = 32, k = 16 needs C(32,16) = 6e8 interpolations per word (feasible for ~50 words, enough for the E ~ 1 cell); n = 32, k = 8 reaches rate 1/4 cheaply. Flat at 1 means concentration holds; falling with n would be the first observation of harith's mechanism.",
+      "fence": "SCOPE, HARD: n = 16 against the flagship's 2^20, and one agreement condition against the prize window's 4097. What is ruled out is SCALE-FREE condensation, and specifically smoothness as the mechanism -- NOT condensation at scale. Concentration at small n does not preclude condensation emerging at scale. Do not quote this as proving the annealed delta*: DG25 (Lemma 4.20 of the prize paper) plus concentration would give it, and concentration is MEASURED here, not proved.",
+      "used_by": [
+        "ACC.PHASE"
+      ],
+      "edges": []
+    },
+    "ACC.RUNGLADDER": {
+      "id": "ACC.RUNGLADDER",
+      "statement": "THE RUNG LADDER: delta*, the block count and the ST20 rung are one coordinate. Exact identity: delta_{C.7}(s) = (1-rho) - 1/s equals the Shangguan-Tamo radius delta_ell = (ell/(ell+1))(1-rho) IF AND ONLY IF ell + 1 = (1-rho)s. So the coset family's block count s, the sublattice index c = n/s, and the rung index ell are the same integer in three charts (at rho=1/2, n=2^20: c = 4096 &lt;-&gt; s = 256 &lt;-&gt; ell = 127). CONSEQUENCE: Corollary C.7 at block size s does not merely approach rung ell = (1-rho)s - 1, it sits EXACTLY on the largest grid point that rung covers (verified at every dyadic s and all four rates against the rung formula j_ell = floor((n-k+1) ell/(ell+1))), carrying C(s/2-1, rho s/2) codewords there. Since C(ell, (ell+1)/2) &gt; ell for ell &gt;= 7, EVERY ST20 rung ell &gt;= 7 fails for mu_{2^20} at rho = 1/2 (refuted ranges are contiguous, union [7, 2^524277]); the largest rung this family leaves standing is 6. At the other rates the first refuted rungs are 11, 27, 59. Nothing published is contradicted: ST20 Thm 3.9 is the implication small-list =&gt; small-radius, a theorem; 'rung ell holds' is its CONVERSE (the evaluation configuration attaining the generalized Singleton bound, i.e. higher-order MDS), known to fail for structured domains.",
+      "status": "THM",
+      "home": "notes/ORCH_the_rung_ladder.md",
+      "home_anchor": "are one coordinate, and ST20 rung 127 is refuted",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "delta star",
+      "technique": "exact identification of the coset radius with the generalized-Singleton rung",
+      "note": "Theta*-free: constructions only. This CORRECTS ROUTES.md R2, which states that the grand list challenge at rho = 1/2 IS the statement 'ST20 rung 127 holds for mu_{2^20}', that 127 is 'the last conceivably-true rung', and that 'the budget 2^128 is irrelevant -- the prize is a radius question, not a counting question'. Rung 127 is FALSE (the corpus's own u=256 antipodal family sits at exactly j = 520192 with 2^123.17 codewords against the rung's claim of &lt;= 127); the last standing rung is 6; and the budget is not irrelevant but is the ONLY margin -- 4.83 bits. Diagnosis of the error, which is the transferable part: the two ladders are the same ladder, so they must be compared rung by rung; R2 optimised radius (the top rung) and concluded about rungs. ROUTES.md belongs to another track and has NOT been edited -- flagged for its owner. Also in this round: ORCH_the_coset_staircase.md's headline bracket was stale by 2047 grid points against our own machine-checked Tower.lean bound, corrected in place.",
+      "fence": "'Every rung &gt;= 7 fails' is about the CONVERSE of ST20 (higher-order MDS of the evaluation set), never about ST20 itself, which is a theorem. Consequence for strategy: the ST20 / higher-order-MDS route cannot deliver delta* -- a rung bound |Lambda| &lt;= ell with ell &lt;= 2^128 cannot come from ST20 attainment at any ell &gt;= 7, so that route is closed rather than merely hard. Rung 6 is not claimed TRUE, only that this family does not reach it.",
+      "edges": []
+    },
+    "ACC.EXTFAMILY": {
+      "id": "ACC.EXTFAMILY",
+      "statement": "USEFUL FAMILIES ARE SYSTEMATIC EXTINCTIONS, AND THE COSET TOWER IS EXHAUSTED ONE GRID POINT ABOVE THE CONJECTURE. Crystallographic reading of the prize paper's Appendix C: a (G,r,q)-useful family (first q elementary symmetric functions pinned) is exactly a family of configurations with PRESCRIBED LOW-ORDER STRUCTURE FACTORS, since p_j(S) = sum_{alpha in S} alpha^j is the diffraction amplitude of 1_S at row j; q is a resolution cutoff and Lemma C.5's degree window is that cutoff read as a band of rates. The systematic way to prescribe low rows is a SUBLATTICE, whose centering extinctions kill them: for S = R + (t cosets of mu_c) with a FIXED remainder R, |R| = e &lt; c, the factorization prod_{alpha in beta*T}(Y - alpha) = Y^c - beta^c gives V_S(Y) = V_R(Y) Y^{r-e} + (deg &lt;= r-c), so the top c coefficients are pinned by R alone: the family is (G, r, c-1)-useful, and Corollary C.7 is the c = 2 rung. NO-GO: the coset family cannot reach the conjectured delta* at any prize rate. It stops exactly ONE GRID POINT above, because c | n = 2^20 forces the next admissible c to halve the block count, collapsing the list to C(127, rho*128); the shortfalls are 4.83/28.19/61.85/45.03 bits at rho = 1/2, 1/4, 1/8, 1/16 -- digit for digit the coset staircase's own shortfall column, so the staircase's quantization artifact and the tower's exhaustion are ONE FACT (the c that would reach delta* is exactly the one whose block count is u*/2).",
+      "status": "THM",
+      "home": "notes/ORCH_the_extinction_family.md",
+      "home_anchor": "what \"useful\" means crystallographically",
+      "track": "accident",
+      "cluster": "the wall",
+      "object": "delta star",
+      "technique": "systematic extinction from a sublattice; polynomial factorization over coset orbits",
+      "note": "Theta*-free. ADJUDICATION: the tower is NOT new -- it is Proxigap/Domain/Tower.lean : isDeltaStarGrid_lt_coset, machine-checked and strictly more general (every c | n, not just 2-powers), whose own docstring already identifies the antipodal family as the c = 2 case. An independent re-derivation here reproduced it exactly (c=4096, C(255,128) = 2^250.67, refuting at j = 520193). What IS new is the crystallographic mechanism (why it works) and the no-go. Verified numerically two ways: the pinned run of lambda_i is exactly c-1, never more, in 16/16 configurations at s = 16, 32 and c = 2,4,8; the factorization identity holds in all 640 cases tested at s = 16,32,64. The fixed remainder R is what evades the divisibility that killed Corollary C.6. Where the last grid point lives: the strict inequality in Lemma C.5's window (r-q-1)m &lt; k, which is nothing but Reed-Solomon's deg &lt; k -- buying that unit means pinning one more row (fixing sum_i beta_i^c over the chosen cosets), which is the antipodal trick on the BLOCK lattice, and that two-level family is exactly the coset staircase, arriving at j = 520192 with C(127,64) = 2^123.17.",
+      "fence": "METHOD NOTE, recorded because it recurred three times in one session: read the repo before believing a construction is new. This one took a round to build and one grep to find already machine-checked. The crystallographic reading remains correct and is the round's actual contribution -- it supplies a MECHANISM for a theorem the program previously had only as a computation -- but the arithmetic consequence was banked long ago.",
+      "used_by": [
+        "ACC.RUNGLADDER"
+      ],
+      "edges": []
     }
   }
 }
