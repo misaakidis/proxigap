@@ -19584,7 +19584,7 @@
       "cluster": "the wall",
       "home": "notes/ORCH_the_intruder_state.md",
       "id": "ACC.ACCIDENTAL.DEGEN",
-      "note": "Theorem 175. Hydrogen's n^2 degeneracy LOOKS accidental but is protected by the hidden SO(4) of the Laplace-Runge-Lenz vector; ours comes out the other way. Closes the \"crystal Runge-Lenz\" direction (R100) for the ground-state pair.",
+      "note": "Theorem 175. Hydrogen's n^2 degeneracy LOOKS accidental but is protected by the hidden SO(4) of the Laplace-Runge-Lenz vector; ours comes out the other way. Closes the \"crystal Runge-Lenz\" direction (R100) for the ground-state pair. NOTE (2026-08-12): this theorem is UNAFFECTED by ACC.DOUBLEGROUP. Its proof runs through N being a G-invariant that DIFFERS between the two states, and any symmetry -- linear or projective -- preserves N. What ACC.DOUBLEGROUP corrects is a separate, weaker re-derivation I gave in the categorization round (\"abelian point group => no protected degeneracy\"), which is valid for linear representations only.",
       "object": "accident count",
       "statement": "The ground-state degeneracy at rung u=32 is ACCIDENTAL, not symmetry-protected. N is a G-invariant (shift multiplies V(zeta) by a unit of norm +1; sign and Galois permute conjugates), and the two degenerate states have different N (1331716 vs 1331714). No symmetry of the crystal can relate them, so there is no hidden symmetry to find.",
       "status": "THM",
@@ -19859,6 +19859,107 @@
       "terminal": true,
       "track": "accident",
       "why_closed": "The transversal is a bijection (no fibres to condition on), and the only coarse coupling is via |N|, which is the already-banked ledger. Measured correlation is zero once the unit of independence is the orbit.",
+      "edges": []
+    },
+    "ACC.SPACEGROUP": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_crystallographic_categorization.md",
+      "id": "ACC.SPACEGROUP",
+      "note": "Derived from banked rows. The antiperiodicity is the banked flux-pi / odd-sector structure (R155, R197) given its crystallographic name. Symmorphic under the Z/u reading (semidirect product); NON-symmorphic under the physical Z/m reading, where -1 = S^m is an inversion realisable only with a half-period translation, i.e. a glide -- which is the reading that yields ACC.EXTINCTION.",
+      "object": "accident count",
+      "statement": "The code crystal's space group is Hol(Z/u) = Z/u semidirect (Z/u)^x, of order u*phi(u) = 2^{2t-1} (2^15 = 32768 at the prize, 2^815 cosmologically). Bravais lattice = the negacyclic shift group Z/u, ANTIPERIODIC since S^m = -1 (a Shubnikov / black-white lattice, i.e. a pi-flux boundary condition). Point group = Gal = (Z/u)^x = Z/2 x Z/2^{t-2}, order m, acting on translations by sigma_b(S) = S^b. The crystallographic restriction theorem is SATURATED EXACTLY: an n-fold rotation needs lattice rank >= phi(n), and here n = u with rank = phi(u), so equality -- 256-fold in rank 128, 2^408-fold in rank 2^407. The code crystal is the extremal case of that theorem, not an exception to it.",
+      "status": "DERIV",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.WYCKOFF": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_lecture_readout.md",
+      "id": "ACC.WYCKOFF",
+      "note": "The banked FoldNetwork dyadic-shell decomposition (depth-k sector = v_2 >= k shells) arriving as the standard crystallographic Wyckoff classification. Verified at t = 4, 5, 8. Registered ticket, not run: the sites carry a SCALAR degree of freedom, so the vibrational representation is just the permutation representation of (Z/u)^x on Z/u, which decomposes over these shells -- exact, cheap, uncomputed, and would give a shell-by-shell mode census with its own selection rules.",
+      "object": "accident count",
+      "statement": "The Wyckoff positions of the code crystal are the dyadic shells. Sites are j in Z/u and the point group acts by j -> bj, so the orbits are exactly the level sets of v_2(j): orbit size 2^{t-1-s} and site-symmetry order 2^s at v_2(j) = s, with t+1 orbits in all (9 at the prize, 409 cosmologically). The general position (trivial site symmetry) is the odd indices; the two fixed points are j = 0 and j = u/2.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.SPACEGROUP",
+          "kind": "needs"
+        }
+      ]
+    },
+    "ACC.EXTINCTION": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_extinction_round.md",
+      "id": "ACC.EXTINCTION",
+      "note": "Theorem 181. The standard non-symmorphic extinction, identified in our object -- not new mathematics. It sharpens ACC.SPEC.SPLIT: E and H_q do NOT differ by which rows they see (even rows contribute zero to both on our configurations), only by which functional.",
+      "object": "accident count",
+      "statement": "Systematic extinction forced by the glide. Reading v in Z[x]/(x^m+1) as f on Z/u with the antiperiodicity f(j+m) = -f(j), the amplitude factorises as f^(r) = (1 - (-1)^r) * sum_{j<m} f(j) zeta^{-jr}, so every EVEN-r reflection is systematically absent. The glide erases half the Brillouin zone; only the odd (primitive) rows are live. Confirmed: 0 nonzero even-row amplitudes in 200 random configurations.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.SPACEGROUP",
+          "kind": "needs"
+        }
+      ]
+    },
+    "ACC.GENERALPOS": {
+      "cluster": "the wall",
+      "emp_flag": true,
+      "fence": "Not a bit-gain: u | N was already banked. This removes a loophole rather than tightening a count.",
+      "home": "notes/ORCH_the_extinction_round.md",
+      "id": "ACC.GENERALPOS",
+      "note": "Theorem 182. VALIDATED IN BOTH DIRECTIONS, which is what makes it trustworthy: at m=8 the bound permits d=2 only for p=17, and that is exactly where short orbits occur -- p=17 has four orbits of size |G|/2 = 64 carrying v_p(N) = 2 exactly as predicted, while all ten larger primes have only full orbits of 128. Confirmed by the case that breaks it, not only by the ones that agree. Consequence: at the prize N is in {0, 256, 512, 768} and the first violation is exactly N = 1024, four full orbits.",
+      "object": "accident count",
+      "statement": "At the prize rung every accident sits at the GENERAL Wyckoff position. If v is Galois-special -- fixed by a subgroup of order d > 1 -- then V lies in the fixed field K and N(v) = Norm_{K/Q}(V)^d is a perfect d-th power, so p | N forces p^d | N and the sparsity floor gives w >= (p^{2/m})^d, the ordinary floor raised to the d-th power. At the prize p^{2/m} = 16, so d = 2 already demands w >= 256 against w <= m = 128: impossible. Hence no accident is fixed by any nontrivial Galois automorphism, which closes the short-orbit loophole in the wall's \"at most 3 negacyclic orbits\" reading.",
+      "status": "THM",
+      "track": "accident",
+      "edges": [
+        {
+          "to": "ACC.FLOOR.SPARSITY",
+          "kind": "needs"
+        },
+        {
+          "to": "ACC.WALL.N1023",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "ACC.CRYST.NOGO": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_extinction_round.md",
+      "id": "ACC.CRYST.NOGO",
+      "note": "The capstone of the crystallographic thread, stated in crystallography's own vocabulary. It explains the pattern the whole session kept hitting -- ACC.DESIGN (Delsarte LP IS Theorem 73), ACC.RHSCREEN (Thm 73 = the screen code's MacWilliams identity), ACC.SPEC.SPLIT, ACC.TWOPLACE.DEAD: every structural tool returns the identity the program started from, BECAUSE structure is exactly what Theorem 73 already encodes and the wall is about the residue. The frame's value was vocabulary and two theorems, never a bound.",
+      "object": "accident count",
+      "statement": "The crystallographic route cannot bound the wall, for a principled reason. Crystallography distinguishes SYSTEMATIC absences -- forced by the space group (glides, screws), predicted by symmetry, carrying no information about cell contents -- from ACCIDENTAL absences, where the structure factor happens to vanish at an allowed reflection. The accident is an ACCIDENTAL absence: V(omega) = 0 mod p at an allowed (odd) row, not forced by any symmetry. Space-group methods can only ever predict systematic absences. Therefore no space-group argument can bound the accidental ones.",
+      "status": "THM",
+      "terminal": true,
+      "track": "accident",
+      "why_closed": "Systematic absences are by definition the symmetry-forced ones; accidental absences are by definition not. The method and the target are disjoint by classification.",
+      "edges": []
+    },
+    "ACC.FLATBAND": {
+      "cluster": "the wall",
+      "home": "notes/ORCH_the_crystallographic_categorization.md",
+      "id": "ACC.FLATBAND",
+      "note": "One fact in four vocabularies. It also shows, without any appeal to statistics, why the repulsion question that produced the refuted ACC.POISSON was malformed: a flat band has no dispersion to repel.",
+      "object": "accident count",
+      "statement": "The code crystal's phonon band is FLAT. Every band row enters the Hamiltonian with coefficient exactly 1 (FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS), so the dispersion is omega(r) = 1 on [1,q] and 0 outside: zero group velocity, no propagation, no transport. This single statement unifies four banked results -- no kinetic term (R119), no free couplings, no continuous evolution, and DISORDER.IS.BOUNDARY.NOT.COUPLINGS -- as one fact in four vocabularies. Vibrational dictionary, exact: crystal momentum = the row index r, Brillouin zone = Z/u, I_r = |V(zeta^r)|^2 = occupation number, H_q = the boson number operator in the first q modes (Hamiltonian.lean's own docstring), VanishesUpTo q = the phonon vacuum, Umklapp = reduction mod u with the negacyclic sign as a pi-flux.",
+      "status": "DERIV",
+      "track": "accident",
+      "edges": []
+    },
+    "ACC.DOUBLEGROUP": {
+      "cluster": "the wall",
+      "fence": "SCOPE STAMP on a claim I made in ORCH_the_crystallographic_categorization section 5(i): \"the point group is abelian, so all irreps are 1-dimensional, so no degeneracy can be symmetry-protected\". That holds for LINEAR representations only. It does NOT touch ACC.ACCIDENTAL.DEGEN, whose proof runs through N being a G-invariant that DIFFERS between the two degenerate ground states -- any symmetry, linear or projective, preserves N.",
+      "home": "notes/ORCH_the_lecture_readout.md",
+      "id": "ACC.DOUBLEGROUP",
+      "note": "Supplied by the external lecture (refs/crystal_lecture_structure_and_symmetry.md), whose second half is about projective representations and universal covering groups. Fourth self-correction of the session and the first from an external source rather than a computation.",
+      "object": "accident count",
+      "statement": "The code crystal has a genuine double group. The Schur multiplier of the point group (Z/u)^x = Z/2 x Z/2^{t-2} is Z/gcd(2, 2^{t-2}) = Z/2 -- NONTRIVIAL at t = 4, 5, 8 and 408 alike -- so projective representations of the nontrivial class exist and are 2-DIMENSIONAL. Hence there IS a symmetry-protected 2-fold degeneracy in the projective (antiperiodic / spinorial) sector, even though every LINEAR irrep of an abelian point group is 1-dimensional.",
+      "status": "THM",
+      "track": "accident",
       "edges": []
     }
   }

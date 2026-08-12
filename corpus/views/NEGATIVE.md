@@ -12,6 +12,7 @@ Two kinds of entry, and they are not the same thing:
 | technique | verdict | what happened | status | home |
 |---|---|---|---|---|
 | **ACC.ACCIDENTAL.DEGEN** | TERMINAL | A symmetry would preserve the G-invariant N; N differs. No further search can change this. | THM | `notes/ORCH_the_intruder_state.md` |
+| **ACC.CRYST.NOGO** | TERMINAL | Systematic absences are by definition the symmetry-forced ones; accidental absences are by definition not. The method and the target are disjoint by classification. | THM | `notes/ORCH_the_extinction_round.md` |
 | **ACC.DESIGN** | TERMINAL | All four routes closed analytically, each for a different and non-repairable reason. | THM | `notes/ORCH_the_module_cage.md` |
 | **ACC.KILL.REFUTED** | REFUTED | Explicit counterexample. | REFUTED | `notes/ORCH_the_broken_gate.md` |
 | **ACC.MASSGAP.DEAD** | TERMINAL | Two independent closures: the uniform gap is bounded above by 0.029 by tower monotonicity, and weight/support structure is invisible to the l2 Gaussian majorant (the ACC.MINLAW pathology in a new costume). | THM | `notes/ORCH_the_energy_of_a_prime.md` |
