@@ -1,0 +1,21 @@
+m   p      N(M) check      lambda_1(M)   floor p^{(m-1)/m}   ratio   E_min(M)
+2   5      shift=True  N(M)=p^1        2.24             2.24    1.000    0.0000
+2   13     shift=True  N(M)=p^1        3.61             3.61    1.000    0.0000
+2   17     shift=True  N(M)=p^1        4.12             4.12    1.000    0.0000
+4   17     shift=True  N(M)=p^3        9.22             8.37    1.101    0.1928
+4   41     shift=True  N(M)=p^3       16.94            16.20    1.046    0.0891
+4   73     shift=True  N(M)=p^3       25.63            24.97    1.026    0.0520
+8   17     shift=True  N(M)=p^7       14.28            11.93    1.197    0.1867
+8   97     shift=True  N(M)=p^7       63.06            54.76    1.152    0.2825
+8   113    shift=True  N(M)=p^7       75.91            62.58    1.213    0.3863
+
+prize rung: p = 2^252.15, m = 128
+  unconditional floor  d_j >= p^(-1/m)      = 0.25527
+  Theta* < 1.016 needs d_j >  0.29286
+  shortfall factor 1.1473  ->  energy gap needed E > 2 ln(1.1473) = 0.2748
+
+  So (DG) is EXACTLY: every nonzero x in the dual ideal M has E(x) > 0.2748.
+  Compare ACC.MASSGAP.DEAD: on the ternary CUBE E_min(8) = 0.029012 and
+  E_min is non-increasing up the tower -- but M is a DIFFERENT set
+  (entries of size ~p, not ternary), so that no-go does not transfer
+  automatically. The E_min column above is the direct measurement.

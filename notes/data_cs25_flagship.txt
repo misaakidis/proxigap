@@ -1,0 +1,33 @@
+FLAGSHIP: n = 2^20, k = 2^19, rho = 1/2, prime field F_p, D = mu_n
+corpus conjectured safe point: j = 520191 (delta* = 1/2 - 1/256 - 1/n)
+
+(A) CS25 Thm 1 at the conjectured safe point
+     log2 p      b              eps_ca >=
+    251.171   4097          1 - 2^-19,472
+    252.150   4097          1 - 2^-15,461
+    254.000   4097           1 - 2^-7,881
+    255.000   4097           1 - 2^-3,784
+    255.955   4097       (vacuous, 2^128)
+    256.000   4097       (vacuous, 2^313)
+
+(B) CS25 Cor 1 -- where eps_ca = 1 EXACTLY (no epsilon at all)
+     log2 p  max f with Cor1   gap b   vs conj j=520191
+    251.171           520181    4107                -10 grid pts
+    252.150           520197    4091                 +6 grid pts
+    254.000           520227    4061                +36 grid pts
+    256.000           520259    4029                +68 grid pts
+
+(C) the Thm 1 break radius (eps_ca >= 1 - 2^-128) vs the crystal
+     log2 p  gas break j  crystal j   binding
+    251.171       520114     520192       GAS
+    252.150       520131     520192       GAS
+    254.000       520161     520192       GAS
+    255.000       520177     520192       GAS
+    255.955       520193     520192   CRYSTAL
+    256.000       520193     520192   CRYSTAL
+
+(D) rate table at log2 p = 252.15 (Thm 1)
+  rho=0.5     gas gap=  4157  crystal gap=  4096  binding: GAS      corpus delta* REFUTED
+  rho=0.25    gas gap=  3394  crystal gap=  4096  binding: CRYSTAL  corpus delta* stands
+  rho=0.125   gas gap=  2285  crystal gap=  4096  binding: CRYSTAL  corpus delta* stands
+  rho=0.0625  gas gap=  1424  crystal gap=  2048  binding: CRYSTAL  corpus delta* stands
