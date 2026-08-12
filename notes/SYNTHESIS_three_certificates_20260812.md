@@ -168,15 +168,15 @@ it misses the difference set, so `#bad p ≤ (1/φ(N))·Σ_η ν(η)`), and `ν`
 
 Exactly one thing is still open, and it is now a single sentence:
 
-> **S-B″.** Bound `#{η ∈ {−1,0,1}^{n/2} : Ψ(η) = 0}` *pointwise* for a given `p`, not on average.
-> Equivalently: count lattice points of the **ideal lattice** `𝔭 ∩ ℤ[ζ_n]` (index `p` in `ℤ^{n/2}`,
-> **negacyclic-invariant** — the NTRU/Ring-LWE shape) inside the box `{−1,0,1}^{n/2}`.
-
-The determinant certificate (C3, pointwise) proves emptiness only for `h·log₂p > (n/2)log₂min(j,n−j)`;
-the truth (Gaussian heuristic) is `h·log₂p > n·log₂3`. **The residual factor is
-`log₂(δn)/(2log₂3) ≈ 6`, and it is exactly the gap between a determinant bound and a lattice-point
-count.** Theorem C sidesteps it by averaging over fields, which is enough for the *attack* side but
-not for the *bound* side, where no averaging is permitted.
+> ### ⚠ THIS PARAGRAPH WAS AT THE WRONG LEVEL — see `notes/SBpp_gap_divisors_20260812.md`.
+> Posing S-B″ as "`ker Ψ` misses `{−1,0,1}^{n/2}`" is the **level-0** lattice, and at `δ ≈ r_E` that
+> lattice holds `≈ 2^{296 265}` box points while the true solution set is empty. Correct statement:
+> count **weight-`j` binary vectors in the codimension-`h` MDS code** `𝒟_h = {v : v̂(i)=0, i≤h}`;
+> equivalently classify the monic `F | x^n−1` with a **gap of length `h`** below the leading term.
+> `r_E` is *exactly* where the annealed count `C(n,j)/p^h` crosses 1 (verified to `10^{−16}`), and
+> the residual factor is **`9.49 = 1.585 × 5.99`**, not `6` — the first factor being the price of
+> reducing to level 0 at all. Four elementary characteristic-free theorems (D1–D4) and the reduction
+> `#{minimal solutions} = O(n/M) ⟹ S-B″` are in that note.
 
 **Fences.** §3–§4 are unconditional and elementary. §4's Parseval step is exact for `d = 2^s`; for
 general `d` the same argument gives `‖R‖₁^{φ(d)}` instead. §6's numbers are from

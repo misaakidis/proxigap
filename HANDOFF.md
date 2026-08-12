@@ -15,10 +15,11 @@ is right only at `ρ = 1/2`. **At all three lower rates that is now unconditiona
 `2^{−20}` fraction of admissible fields** (Theorem C: count *bad fields*, don't bound norms). The
 **floor** was Johnson; **Theorem B** (Galois/norm descent, proved and sharp) now carries the *model
 case* to within 0.032 of `r_E`, closing S-B outright whenever `h·log₂p > (n/2)log₂min(j,n−j)`.
-**Exactly one statement is still open — S-B″:** count lattice points of the ideal lattice
-`𝔭 ∩ ℤ[ζ_n]` (negacyclic-invariant, index `p` in `ℤ^{n/2}`) in the box `{−1,0,1}^{n/2}`, *pointwise*
-rather than on average, closing a factor `log₂(δn)/(2log₂3) ≈ 6` between a determinant bound and a
-counting bound. A falsification experiment at `n = 16,32,64` found nothing that kills the picture,
+**Exactly one statement is still open — S-B″:** count weight-`j` binary vectors in the
+codimension-`h` MDS code `𝒟_h`, i.e. classify divisors of `x^n−1` with a length-`h` gap. `r_E` is
+*exactly* where that count crosses 1, and the residual factor between the proved determinant bound
+and the counting truth is `9.49`. It reduces to bounding the number of **minimal** solutions by
+`O(n/M)`. A falsification experiment at `n = 16,32,64` found nothing that kills the picture,
 at 80/80 on the decisive test.
 
 ---
@@ -34,6 +35,7 @@ at 80/80 on the decisive test.
 | 4b | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | S-B identified: the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** — attack and bound are one map, two questions. The second moment priced and closed out. |
 | 4c | `notes/THEOREM_B_norm_descent_20260812.md` | Theorem B (proved, sharp) closes S-B in an explicit range; the coset ladder is the explicit attack and **beats `r_E` at `ρ = 1/4, 1/8, 1/16`**. Read this before quoting any number from §8. |
 | 4d | `notes/L2_gamma_distinctness_20260812.md` | Theorem C: count *bad fields* instead of bounding norms. Read its header banner — the `ρ = 1/8, 1/16` shortfalls it reports were an artefact and are now closed. |
+| 4g | `notes/SBpp_gap_divisors_20260812.md` | **THE CURRENT FRONT.** S-B″ restated correctly (my earlier version was at the wrong level); `r_E` identified as a pure counting threshold; D1–D4; the reduction to counting *minimal* solutions. |
 | 4e | `notes/SYNTHESIS_three_certificates_20260812.md` | **START HERE for the current state.** One question, three certificates (degree / monomial-uniqueness / archimedean size) and why the prize's fixed smooth `ℒ` admits only the third. Theorem A in one line of cyclotomic divisibility; Lemma B2 as a resultant height bound; the map `Ψ` carrying three questions, two of them opposite. L2 closed at all four rates. |
 | 4f | `refs/DIGEST_gs99_guruswami_sudan.md`, `refs/DIGEST_glstw_treepacking.md` | `[GS99]` (Johnson is a Bézout coincidence) and `[GLSTW]` (tree packing, the hypergraph Nash-Williams–Tutte conjecture). The `ε ↔ h/n` dictionary lives in the second. |
 | 5 | `notes/RESULT_tube_falsification_20260812.md` | The experiment: what was searched, what survived, the automorphism correction. |
@@ -60,7 +62,9 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×` (`n = 2^b`), `𝒞 = RS[𝔽_p,ℒ,k]`, `ρ = 
 | **S-A** | char-0 rigidity: `Â(i)=0, i≤h` ⟺ `A` = union of cosets of order `2^{ν+1}`; count `= C(n/M, j/M)` | **PROVEN**, exhaustively verified 8/8 |
 | **S-B′** | S-B ⟺ the zero-fibre of `Ψ : {−1,0,1}^{n/2} → 𝔽_p`, `ε ↦ Σ ε_e w^e`, is small. **[KKH26] Lemma 1 is the injectivity of the same `Ψ`** | **PROVEN equivalent** (exact iff, 12/12) |
 | **S-B** | char-`p`: mod-`p` solutions = char-0 solutions, when `h·log₂p > (n/2)·log₂min(j,n−j)` — **Theorem B** | **PROVEN**, 0 failures / 108 cells; the key inequality is **attained**, so the method is sharp |
-| **S-B″** | the residual window: the same statement in the factor-`≈6` gap between the determinant bound and the lattice-point count | **OPEN — the whole remaining gap** |
+| **S-B″** | the residual window: count weight-`j` binary vectors in the codimension-`h` MDS code `𝒟_h`; factor **`9.49`** between the determinant bound and the counting truth | **OPEN — the whole remaining gap** |
+| **D1–D4** | minimum-weight classification; decomposition into minimal solutions; reconstruction from any `s−h` elements; Schur/minor form | **PROVEN**, characteristic-free, 25/25 cells |
+| **R** | `r_E` **is exactly** where `C(n,j)/p^h` crosses 1 — the binary-in-MDS counting threshold | **PROVEN**, verified to `10^{−16}` |
 | **L1** | the coset ladder: explicit `f₁ = x^j`, `f₂ = x^{j−m}` with `ε_mca ≥ C(n/m, k/m+1)/q`, and **no correlated agreement** | **PROVEN** (construction + degree check) |
 | **L2** | its `γ`'s are distinct enough (`≥ q·2^{−128}` of them) — [KKH26] Lemma 1 | **PROVEN AT ALL FOUR RATES** for all but `2^{−20}` of admissible fields (Theorem C + the `t+a ≤ 2s_max` difference-set bound + generator choice), whole range `\|𝔽\| < 2^{256}`; margins **+17.5 / +17.1 / +5.0 / +5.5** bits |
 | **C** | *Theorem C:* `#{bad p ∈ (2^{B−1},2^B)} ≤ \|D\|·ν`, `ν = (d/2)log₂W/(B−1)`, for any family with difference set `D`, `‖η‖² ≤ W` | **PROVEN**, effective; beats the pointwise norm bound by `~2^{200}` by spending the *multiplicity of admissible fields* |
@@ -102,12 +106,16 @@ cells**. The norm bound `p > |A|^{n/2}` would settle it but is astronomically fa
 
 ## 4. Next actions, in priority order
 
-1. **S-B″ — the last open statement, and now the only one.** Bound
-   `#{η ∈ {−1,0,1}^{n/2} : Ψ(η) = 0}` **pointwise** for a given `p` (no averaging permitted on the
-   bound side). Equivalently: count lattice points of the **ideal lattice** `𝔭 ∩ ℤ[ζ_n]` — index `p`
-   in `ℤ^{n/2}`, **negacyclic-invariant**, the NTRU/Ring-LWE shape — in the box `{−1,0,1}^{n/2}`.
-   The proved (determinant) threshold is `h·log₂p > (n/2)log₂min(j,n−j)`; the truth is
-   `h·log₂p > n·log₂3`. **Residual factor `log₂(δn)/(2log₂3) ≈ 6`.**
+1. **S-B″ — the last open statement, and now the only one.** Reduced (`SBpp_gap_divisors` §3) to:
+   > **`#{minimal solutions} = O(n/M)` ⟹ S-B″**, where a *minimal* solution is a weight-`≥ h+1`
+   > binary vector of `𝒟_h` with no proper nonempty sub-solution. In char 0 there are exactly `n/M`
+   > (the `μ_M`-cosets), and that is measured exactly at `p = 641, 3169`.
+   Equivalently: classify the monic `F | x^n−1` with a **gap of length `h`** below the leading term
+   — *one long gap should force periodic gaps*, `F(x) = Q(x^M)`. Proved threshold
+   `h·b > (n/2)log₂(δn) = 9.50n`; truth `h·b > n·H₂(δ) = 1.00n`. **Residual factor `9.49`**, which
+   is `1.585` (reducing to level 0 at all) `× 5.99` (determinant vs counting within level 0).
+   Unconditional partial results in hand: **D1** closes excess `s−h = 1` outright (char-free);
+   **D3** gives `N_s ≤ C(n,s−h)/C(s,s−h)`, polynomial for any fixed excess.
 1b. **The cofactor case** (`deg f₁ > |A|`), which is where any genuine *list-decoding* statement on
    the smooth domain would have to come from — the ladder is an **mca** counterexample only
    (`SYNTHESIS` §5 records the withdrawal).

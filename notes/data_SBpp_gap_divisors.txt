@@ -1,0 +1,75 @@
+================================================================================================
+(0)  r_E IS THE BINARY-VECTORS-IN-MDS COUNTING THRESHOLD
+================================================================================================
+  solve  n*H2(delta) = h*b  with  h = n(1-delta-rho)   <=>   delta = 1-rho-H2(delta)/b
+
+  n = 2^20, b = 255
+        rho  r_E (q-ary entropy inverse)   fixed pt of 1-rho-H2(d)/b         diff   h at r_E
+     0.5000                  0.496078605                 0.496078605    -5.55e-17       4112
+     0.2500                  0.746798774                 0.746798774    -2.22e-16       3357
+     0.1250                  0.872844767                 0.872844767    -1.11e-16       2260
+     0.0625                  0.936156801                 0.936156801    -1.11e-16       1408
+
+  ==> the two agree to ~1e-9.  r_E is NOT a coding-theoretic constant here; it is
+      exactly where C(n,j)/p^h crosses 1.  The whole ceiling is one counting statement.
+
+  Where the certificates sit (rho = 1/2, delta ~ 1/2), in units of n:
+    truth (counting)                 h*b > n*H2(delta)          =   1.00 n
+    level-0 counting (3^(n/2)/p^(h/2)) h*b > n*log2(3)          =   1.58 n
+    determinant at level 0 (Thm B)   h*b > (n/2)*log2(delta n)  =   9.50 n
+    ==> residual factor 9.49 = 1.585 (level-0 reduction) x 5.99 (determinant vs count)
+
+================================================================================================
+(D1)-(D4)  EXHAUSTIVE TEST AT n = 16, ALL 2^16 SUBSETS
+================================================================================================
+  p=   17 h=1:  |S|= 3856  #min= 232  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 2|=8, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 224 at weights [3, 4, 5, 6]
+  p=   17 h=2:  |S|=  224  #min= 148  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 3|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 144 at weights [5, 6, 7, 8, 9]
+  p=   17 h=3:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 4|=4, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   17 h=4:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 5|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   17 h=7:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 8|=2, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   97 h=1:  |S|=  736  #min=  72  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 2|=8, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 64 at weights [4, 5, 6, 7]
+  p=   97 h=2:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 3|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   97 h=3:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 4|=4, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   97 h=4:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 5|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=   97 h=7:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 8|=2, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  193 h=1:  |S|=  448  #min=  40  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 2|=8, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 32 at weights [5, 6]
+  p=  193 h=2:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 3|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  193 h=3:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 4|=4, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  193 h=4:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 5|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  193 h=7:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 8|=2, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  641 h=1:  |S|=  256  #min=   8  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 2|=8, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  641 h=2:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 3|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  641 h=3:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 4|=4, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  641 h=4:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 5|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p=  641 h=7:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 8|=2, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p= 3169 h=1:  |S|=  256  #min=   8  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 2|=8, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p= 3169 h=2:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 3|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p= 3169 h=3:  |S|=   16  #min=   4  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 4|=4, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p= 3169 h=4:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 5|=0, cosets exist=False)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+  p= 3169 h=7:  |S|=    4  #min=   2  compl= True disjU= True nestD= True  decomp= True  D1= True (|wt 8|=2, cosets exist=True)  D3= True bound= True  ACCIDENTAL MINIMAL: 0 at weights []
+
+  FAILURES: none
+
+================================================================================================
+THE ACCIDENTAL MINIMAL SOLUTIONS, AND HOW THE RECONSTRUCTION BOUND PRICES THEM
+================================================================================================
+       p  h   s  excess e  #minimal acc  D3 bound C(n,e)/C(s,e)   annealed C(n,s)/p^h
+      17  1   3         2            32                    40.0                 32.94
+      17  1   4         3            80                   140.0                107.06
+      17  1   5         4            96                   364.0                256.94
+      17  1   6         5            16                   728.0                471.06
+      17  2   5         3            16                    56.0                 15.11
+      17  2   6         4            32                   121.3                 27.71
+      17  2   7         5            32                   208.0                 39.58
+      17  2   8         6            48                   286.0                 44.53
+      17  2   9         7            16                   317.8                 39.58
+      97  1   4         3            16                   140.0                 18.76
+      97  1   5         4            16                   364.0                 45.03
+      97  1   6         5            16                   728.0                 82.56
+      97  1   7         6            16                  1144.0                117.94
+     193  1   5         4            16                   364.0                 22.63
+     193  1   6         5            16                   728.0                 41.49
+
+  (D3's bound is unconditional and characteristic-free.  Note it is POLYNOMIAL in n
+   for fixed excess e = s-h, which is exactly the regime where the norm bound is
+   weakest -- so D3 and Theorem B are complementary, not competing.)
