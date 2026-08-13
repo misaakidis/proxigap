@@ -1,0 +1,39 @@
+====================================================================================================
+(1) THE PROVABILITY PHASE MAP OF TRANSVERSALITY AT THE PRIZE (n = 2^20, b = 255)
+====================================================================================================
+  HEIGHT zone: delta <= delta_B = 1 - rho - log2(n*min(delta,1-delta))/(2b)
+  FOURIER zone: delta >= r_E (+ Theta~(n^-d), BGK constants ineffective)
+  OPEN WINDOW: (delta_B, r_E) -- where neither mechanism can reach the budget exp(88).
+
+      rho  delta_B (height)  r_E (Fourier)  window width  in grid steps  h at delta_B   h at r_E
+   0.5000           0.46296        0.49608       0.03312          34724         38836       4112
+   0.2500           0.71433        0.74680       0.03247          34047         37404       3357
+   0.1250           0.84099        0.87284       0.03186          33407         35666       2260
+   0.0625           0.90494        0.93616       0.03122          32732         34140       1408
+
+  The budget comparison: Fourier floor >= exp(c n^{1-d}) with n^{1-d} >= ~5e5^{0.9}
+  ~ 2^17 nats even at d = 0.1, versus budget 2^{b-128} = exp(88).  4+ orders of
+  magnitude in the exponent: no BGK-type cancellation short of d -> 1 closes it.
+  Height's bite is SCALE-INVARIANT under the fold (h*b vs (n/2)log s both halve),
+  so descent alone cannot move delta_B either.
+
+====================================================================================================
+(2) MEASURED FOURIER DECOMPOSITION, n = 32, h = 1, j = 8
+====================================================================================================
+  N(j,0) = (1/p) sum_t S_j(t);  S_j(0) = C(n,j) (main term).
+  Measures: exact N (census), main/p, the error bound (1/p) sum_{t!=0} |S_j(t)|,
+  the max |S_j(t)| over t != 0, and whether the argmax t is crystal (t*a^2-type
+  directions have |sum_a e_p(ta)| with no cancellation).
+
+        p   N exact   C(n,j)/p   err bound  max|S|,t!=0    C(n,j)  floor ratio
+       97    108508  108436.08       79.05       199.96  10518300     0.000019
+      193     54876   54498.96      382.36       963.65  10518300     0.000092
+      353     31484   29796.88     1701.17     17180.61  10518300     0.001633
+      641     19420   16409.20     3023.47     59196.95  10518300     0.005628
+     1153     11548    9122.55     2450.31     50112.21  10518300     0.004764
+    12289      2652     855.91     1839.62    189669.73  10518300     0.018032
+
+  READING: the error bound (1/p)sum|S| exceeds the true |N - main| by a large
+  factor -- the Fourier mechanism is real but its floor (max_t |S_j(t)| stays a
+  fixed fraction of C(n,j), carried by near-crystal directions) does not shrink
+  with p, while the main term does.  This is the additive floor of (1) at small n.
