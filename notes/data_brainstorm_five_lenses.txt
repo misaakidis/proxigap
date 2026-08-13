@@ -1,0 +1,53 @@
+==============================================================================================
+(I) VINOGRADOV: R = sum_v f(v)^2 is the finite-field mean value; crystal's share of excess
+==============================================================================================
+       p  h  j   C(n,j)          R     R-diag crystal fibre f(0) f(0) share of (R-diag)
+      97  1  6     8008     675040     667032                136                 0.0277
+      97  1  8    12870    1731012    1718142                198                 0.0228
+      97  2  6     8008      17384       9376                  0                 0.0000
+      97  2  8    12870      36724      23854                  6                 0.0015
+     193  1  6     8008     335072     327064                 72                 0.0159
+     193  1  8    12870     862500     849630                102                 0.0122
+     193  2  6     8008       9736       1728                  0                 0.0000
+     193  2  8    12870      17652       4782                  6                 0.0075
+     641  1  6     8008     118608     110600                 56                 0.0284
+     641  1  8    12870     287972     275102                 70                 0.0178
+     641  2  6     8008       8536        528                  0                 0.0000
+     641  2  8    12870      14356       1486                  6                 0.0242
+
+==============================================================================================
+(II) CHARACTER SUM: the t with |G(t)| large are EXACTLY the coset-periodic directions
+==============================================================================================
+
+  p=97 h=2:  G(t) = sum_(a in mu_n) e_p(t_1 a + ... + t_h a^h),  sqrt(n)=4.00
+      |G(t)|  coset-period M of f_t   t
+       10.92                      2   (0, 46)
+       10.92                      2   (0, 42)
+       10.92                      2   (0, 69)
+       10.92                      2   (0, 55)
+       10.92                      2   (0, 51)
+       10.92                      2   (0, 34)
+    #flat directions |G|=n: 0   (all should be coset-periodic, M>1)
+
+  p=641 h=2:  G(t) = sum_(a in mu_n) e_p(t_1 a + ... + t_h a^h),  sqrt(n)=4.00
+      |G(t)|  coset-period M of f_t   t
+       13.74                      2   (0, 402)
+       13.74                      2   (0, 372)
+       13.74                      2   (0, 364)
+       13.74                      2   (0, 352)
+       13.74                      2   (0, 289)
+       13.74                      2   (0, 277)
+    #flat directions |G|=n: 0   (all should be coset-periodic, M>1)
+
+==============================================================================================
+(III) DILATION AVERAGING: does averaging f(0) over the phi(n) windows equidistribute?
+==============================================================================================
+  units mod 16: [1, 3, 5, 7, 9, 11, 13, 15]   (phi(n) = 8)
+       p  h  j  avg f(0) over dilations   flat pred C(n,j)/p^h  single-window f(0)
+      97  2  8                    6.000                  1.368                   6
+     193  2  8                    6.000                  0.346                   6
+     641  2  8                    6.000                  0.031                   6
+
+  (dilation by u just relabels mu_n by a -> a^u, an automorphism, so f(0) is INVARIANT
+   under it -- confirming the crystal is dilation-stable.  The real re-keying must move
+   the SUBGROUP or the coset, not the window; see note section III for the correct lever.)
