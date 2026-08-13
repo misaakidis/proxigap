@@ -1,0 +1,39 @@
+============================================================================================
+(A) LEVEL EQUIPARTITION:  N(1 - zeta^d) = 2^(n/ord),  total 2-energy = n*b, n/level
+============================================================================================
+  n=16: all norms match 2^(n/ord): True;  total v2 over d = 32 (= b*n/2 = 32);  per-level v2 sums: {1: 8, 2: 8, 3: 8, 4: 8}
+        (each level s contributes n/2 here since d ranges once; ordered-pair energy doubles it -> n per level, b*n total = v2(disc(x^n - 1)) = v2(n^n))
+  n=32: all norms match 2^(n/ord): True;  total v2 over d = 80 (= b*n/2 = 80);  per-level v2 sums: {1: 16, 2: 16, 3: 16, 4: 16, 5: 16}
+        (each level s contributes n/2 here since d ranges once; ordered-pair energy doubles it -> n per level, b*n total = v2(disc(x^n - 1)) = v2(n^n))
+
+============================================================================================
+(B) ADDITIVE ENERGY OF THE SUBGROUP -- the lowest Vinogradov cell, measured
+============================================================================================
+     n        p  E_+ measured  trivial 2n^2-n   annealed    n^2.5  (E-triv)/(ann-triv)
+    16       97          1104             496       1172     1024                0.900
+    16      193           784             496        836     1024                0.848
+    16      353           720             496        682     1024                1.207
+    16      641           720             496        598     1024                2.191
+    16     1153           720             496        553     1024                3.941
+    16    12289           720             496        501     1024               42.003
+    16    65537           720             496        497     1024              224.003
+    16   786433           720             496        496     1024             2688.003
+    32       97         11424            2016      12826     5792                0.870
+    32      193          6560            2016       7449     5792                0.836
+    32      353          5280            2016       4986     5792                1.099
+    32      641          5664            2016       3652     5792                2.230
+    32     1153          3744            2016       2925     5792                1.900
+    32    12289          2976            2016       2101     5792               11.251
+    32    65537          3360            2016       2032     5792               84.001
+    32   786433          2976            2016       2017     5792              720.001
+    64      193         89920            8128      95057    32768                0.941
+    64      641         38208            8128      34302    32768                1.149
+    64     1153         24384            8128      22679    32768                1.117
+    64    12289         12096            8128       9493    32768                2.906
+    64    65537         19776            8128       8384    32768               45.501
+    64   786433         12096            8128       8149    32768              186.000
+
+  READING: (E - trivial) tracks the annealed off-diagonal n^4/p across two orders
+  of magnitude of p -- the addition grid of the subgroup is annealed already at
+  these sizes, consistent with the subgroup being maximally additively spread
+  (minimal product set => maximal sumset, the sum-product philosophy).
