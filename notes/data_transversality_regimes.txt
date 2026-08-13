@@ -33,7 +33,11 @@
      1153     11548    9122.55     2450.31     50112.21  10518300     0.004764
     12289      2652     855.91     1839.62    189669.73  10518300     0.018032
 
-  READING: the error bound (1/p)sum|S| exceeds the true |N - main| by a large
-  factor -- the Fourier mechanism is real but its floor (max_t |S_j(t)| stays a
-  fixed fraction of C(n,j), carried by near-crystal directions) does not shrink
-  with p, while the main term does.  This is the additive floor of (1) at small n.
+  READING (corrected after the run -- the pre-registered text guessed the bound
+  was loose; the data says otherwise): the error bound (1/p)sum|S| is NEARLY TIGHT
+  at every p (within a few % of the true N - main).  The floor max|S| grows from
+  ~200 to ~190000 (1.8% of C(n,j)) as p grows while the main term collapses --
+  by p = 12289 the 'error' EXCEEDS the main term and is in fact mostly the crystal
+  arriving through the crystal-direction t's.  The Fourier mechanism is exact as an
+  identity, sharp as a bound, and structurally floored: it cannot see below the
+  crystal directions' mass.  This is the additive floor of (1), measured at n = 32.

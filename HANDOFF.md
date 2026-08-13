@@ -24,6 +24,12 @@ every rate**, where a two-mechanism no-go is now computed: Fourier has an additi
 The remaining mathematics is one **arithmetic transversality principle** — *away from their
 common ramification at 2, the multiplicative and additive structures of `𝔽_p` meet generically* —
 whose ramified side is fully computed (Theorems A, V, W) and whose split side is the open strip.
+**The newest structural fact** (2026-08-13, `AG_KNOTS_GRIDS_ULTRAMETRIC`): the open half is exactly
+*counting torsion points of `μ_n` on a codimension-`h` subvariety `V^{gap} ⊂ 𝔾_m^j`* — Laurent's
+theorem in char 0 (and Theorem A **is** that theorem for `V^{gap}`, computed exactly), unlikely
+intersections in char `p`. That identification names a **third mechanism, Stepanov's method**,
+which is neither Fourier nor height and therefore not covered by the no-go; fetching its exact
+statements is next action #1 (`notes/LIT_RESEARCH_PROMPT_20260813.md`).
 
 ## 1. Read in this order
 
@@ -35,24 +41,26 @@ whose ramified side is fully computed (Theorems A, V, W) and whose split side is
 | 2 | `notes/CLASSIFICATION_and_geometry_20260813.md` | **The fundamental question**, the geometry (fat point at 2, contact at ∞, the family `Spec ℤ[x]/(x^n−1)`), and Theorem W (the `v₂`-minima classification). |
 | 3 | `notes/DELTA_SANDWICH_20260813.md` | **The sandwich frame**: crystal staircase (proven, `n`-free) vs gas curve; the phase table; the `r' = ρN+1` pin; the unconditional sub-capacity attacks. |
 | 4 | `notes/TRANSVERSALITY_attack_20260813.md` | **The current front**: the provability phase map, the two-mechanism no-go, the measured Fourier floor, the hybrid ledger. |
-| 5 | `notes/UNIFICATION_moment_map_20260813.md` | One object (moment map; Newton = log), one principle (certificates = places of the product formula), one threshold (pigeonhole), one gap (first vs second moment over places). |
+| 5 | `notes/AG_KNOTS_GRIDS_ULTRAMETRIC_20260813.md` | **Where the problem lives in mathematics**: S-B″ = torsion points on `V^{gap} ⊂ 𝔾_m^j` (Laurent in char 0, unlikely intersections in char `p`) — and with it the **third mechanism (Stepanov)** that evades the no-go; the ultrametric dictionary (crystal = clopen, V/W tropical, level equipartition). |
+| 6 | `notes/UNIFICATION_moment_map_20260813.md` | One object (moment map; Newton = log), one principle (certificates = places of the product formula), one threshold (pigeonhole), one gap (first vs second moment over places). |
 
 **The chain that got here (read as needed):**
 
 | # | file | contribution |
 |---|---|---|
-| 6 | `notes/PRIZE_SYSTEMATIZATION_20260812.md` | N1–N4 normalizations; field-size phase diagram; the TUBE chain. |
-| 7 | `notes/DERIVATION_the_best_bound_20260812.md` | ⚠ has a supersession banner — read it first. The tagged derivation; Johnson floor by a new elementary route. |
-| 8 | `notes/STEP_char0_rigidity_proved_20260812.md` | Theorem A (crystal classification) + A′; the char-`p` gap isolated. |
-| 9 | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | The map `Ψ`; KKH Lemma 1 = its injectivity; second moment priced and closed. |
-| 10 | `notes/THEOREM_B_norm_descent_20260812.md` | Theorem B (Galois/norm descent, sharp); **the coset ladder** and its `2.008×` deficit law. |
-| 11 | `notes/L2_gamma_distinctness_20260812.md` | ⚠ banner — its shortfalls were artefacts. Theorem C (count bad *fields*). |
-| 12 | `notes/SBpp_gap_divisors_20260812.md` | S-B″ corrected statement; `r_E` = pure counting threshold (10⁻¹⁶); D1–D4. |
-| 13 | `notes/SBpp_minimal_count_20260812.md` | Theorem B′ (one-line resultant, sharp in weight); R2–R5; the measured threshold law; **Conjecture MW** (binary min distance of `𝒟_h` is `M`). |
-| 14 | `notes/BRAINSTORM_five_lenses_20260813.md` | Five-lens convergence: finite-field VMVT; BGK; the dilation-averaging correction. |
-| 15 | `notes/PFREE_universal_discriminant_20260813.md` | The universal discriminant `d_i(A)`; Conjecture R (crystal at the ramified prime); the arithmetic incidence divisor `𝒯` (the better tube). |
-| 16 | `notes/V2_iterated_fold_law_20260813.md` | **Theorem V**: `v₂(d₁(A)) = ord_{x=1}(P_A mod 2)` — the ramified fibre computed. |
+| 7 | `notes/PRIZE_SYSTEMATIZATION_20260812.md` | N1–N4 normalizations; field-size phase diagram; the TUBE chain. |
+| 8 | `notes/DERIVATION_the_best_bound_20260812.md` | ⚠ has a supersession banner — read it first. The tagged derivation; Johnson floor by a new elementary route. |
+| 9 | `notes/STEP_char0_rigidity_proved_20260812.md` | Theorem A (crystal classification) + A′; the char-`p` gap isolated. |
+| 10 | `notes/STEP_SB_is_KKH_lemma1_20260812.md` | The map `Ψ`; KKH Lemma 1 = its injectivity; second moment priced and closed. |
+| 11 | `notes/THEOREM_B_norm_descent_20260812.md` | Theorem B (Galois/norm descent, sharp); **the coset ladder** and its `2.008×` deficit law. |
+| 12 | `notes/L2_gamma_distinctness_20260812.md` | ⚠ banner — its shortfalls were artefacts. Theorem C (count bad *fields*). |
+| 13 | `notes/SBpp_gap_divisors_20260812.md` | S-B″ corrected statement; `r_E` = pure counting threshold (10⁻¹⁶); D1–D4. |
+| 14 | `notes/SBpp_minimal_count_20260812.md` | Theorem B′ (one-line resultant, sharp in weight); R2–R5; the measured threshold law; **Conjecture MW** (binary min distance of `𝒟_h` is `M`). |
+| 15 | `notes/BRAINSTORM_five_lenses_20260813.md` | Five-lens convergence: finite-field VMVT; BGK; the dilation-averaging correction. |
+| 16 | `notes/PFREE_universal_discriminant_20260813.md` | The universal discriminant `d_i(A)`; Conjecture R (crystal at the ramified prime); the arithmetic incidence divisor `𝒯` (the better tube). |
+| 17 | `notes/V2_iterated_fold_law_20260813.md` | **Theorem V**: `v₂(d₁(A)) = ord_{x=1}(P_A mod 2)` — the ramified fibre computed. |
 | — | `refs/REFS_THE_LANDSCAPE.md` + digests (incl. `DIGEST_gs99…`, `DIGEST_glstw…`) | Sources; the `ε ↔ h/n` dictionary; convention warnings. |
+| — | `notes/LIT_RESEARCH_PROMPT_20260813.md` | **Next action #1, ready to hand off.** Self-contained brief for a literature agent: the Stepanov/unlikely-intersections fetch, the [CS25]/[KKH26] novelty check, then circulants, equidistribution, pattern theorems, RM. |
 
 ## 2. The proof chain, with honest status
 
@@ -74,6 +82,9 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×`, `𝒞 = RS[𝔽_p,ℒ,k]`, `h = j − k`, `r_
 | **D1–D4, R2–R5** | min-weight, decomposition, reconstruction, Schur form; `m ≤ n·m₀/(h+1)`; no weight-`(h+1)` solutions at the prize | **PROVEN**, characteristic-free |
 | **V** | `v₂(d₁(A)) = ord_{x=1}(P_A mod 2)` — contact order with the char-2 fat point | **PROVEN**, 0 mismatches (exhaustive n=16, sampled n=32) |
 | **W** | classification of achievable `v₂` minima: anchored-run congruences + `min support = 2^{popcount(v)}` | **PROVEN**, 0 mismatches (all cells m=4, 71k checks m=5) |
+| **AG** | S-B″ = **torsion points of `μ_n` on `V^{gap} ⊂ 𝔾_m^j`** (codim `h`); char 0 = Laurent/Manin–Mumford, and **Theorem A *is* Laurent for `V^{gap}`, computed exactly**; char `p` = unlikely intersections / finite-field Zilber–Pink | **IDENTIFICATION** (exact; unlocks the third mechanism) |
+| **CLOPEN** | crystal = the clopen sets of the 2-adic ultrametric on `μ_{2^b}`; Theorems V/W are the tropical (unique-minimum) half; fold-balance = tree-profile equidistribution | **PROVEN** (restatement, exact) |
+| **EQUIPART** | `N(1−ζ^d) = 2^{n/ord}`, hence `Σ_{i≠j} v₂(ω^i−ω^j) = n·b = v₂(disc(x^n−1))`, **each fold level contributing exactly `n`** | **PROVEN**, verified exactly (n = 16, 32) |
 | **Conjecture MW** | binary minimum distance of `𝒟_h` is `M` (not `h+1`) | **MEASURED 32/32**, open (route: RM tower) |
 | **Threshold law** | accidentals ⟺ `h·log₂p < n(1−1/M)` | **MEASURED 4/4**, open |
 | **Conjecture R** | structure = ramification at 2; gas = split equidistribution | structural half **PROVEN** (V+W); gas half open |
@@ -101,6 +112,16 @@ target: the **fold-balance lemma** — Fourier control showing solutions have ba
 (`‖ε^{(ℓ)}‖² ≤ poly·s/2^ℓ`), which would let B′ bite at depth `ℓ` with `log s_ℓ = log s − ℓ`
 instead of `+2ℓ` (the entry-growth ledger is the obstruction bookkeeping).
 
+**The escape from the no-go (`AG_KNOTS_GRIDS_ULTRAMETRIC` §1):** the no-go is a no-go *for the two
+mechanisms we have*. The AG identification names a **third** — **Stepanov's method** (auxiliary
+polynomials with high-order vanishing, exploiting `x^{|H|} = 1`), which is neither Fourier nor
+height: its savings are polynomial in `|H|`, it works mod `p`, and it carries **no archimedean
+budget and no additive-error floor**, so neither leg of the no-go applies. It already has proven,
+pointwise, unconditional small-subgroup instances at our lowest Vinogradov cell (subgroup additive
+energy; linear equations in subgroups). The research question the prize poses in this language:
+extend Stepanov from curves / single equations to the codimension-`h` complete intersection
+`V^{gap}`, with the fold self-similarity as the auxiliary structure no generic variety has.
+
 Equivalent forms of the open statement (pick your dialect): pigeonhole-sharpness of `Φ_h` modulo
 the crystal; `m₀ = O(1)` minimal zero-sums through a point; flatness of the incidence divisor `𝒯`
 away from 2 up to annealed transversality; no large prime concentrating in the universal
@@ -109,30 +130,47 @@ discriminant `Δ_{n,j,h}` beyond annealed; finite-field VMVT for `μ_n`; BGK can
 
 ## 4. Next actions, in priority order
 
-1. **The hybrid: prove the fold-balance lemma.** The one route the no-go leaves open. Precise
-   want: for all but an annealed-small fraction of level-0 solutions, `‖ε^{(ℓ)}‖² ≤ poly(n)·s/2^ℓ`
-   for `ℓ` up to `≈ log(δn) − 2H₂(δ)` — then re-run Theorem B′ at depth `ℓ` and recompute `δ_B`.
-2. **Exhaustive `n = 24`** test of the threshold law (`accidental ⟺ h·log₂p < n(1−1/M)`) — the
+**Ordering changed 2026-08-13:** the third-mechanism literature moves to the top. Reason: the
+no-go of §3 is proved *against the two mechanisms in hand*, and the AG identification says the
+literature already contains a third one with unconditional instances at our lowest cell. Fetching
+it is cheap and it either supplies the missing tool or removes the last soft option — either way
+it outranks grinding the hybrid.
+
+1. **Run the literature research prompt** (`notes/LIT_RESEARCH_PROMPT_20260813.md`) — priority
+   items 1 and 2 first: the **Stepanov / unlikely-intersections family** (Vyugin–Shkredov on
+   linear equations in subgroups; Shkredov's `E_+(H) ≲ |H|^{5/2}`; Chang, Corvaja–Zannier on
+   points of `H × H` on curves) and the **[CS25]/[KKH26] novelty check**. Deliverable: exact
+   statements with hypotheses, so §1's "from memory, fetch to confirm" fences can be discharged
+   or corrected.
+2. **Attempt Stepanov on `V^{gap}`** with the fold as the auxiliary structure (blocked on item 1's
+   exact statements; start at `h = 1`, the case the literature already covers, and see what the
+   published proof's savings become at codimension `h`).
+3. **The hybrid: prove the fold-balance lemma.** The route the no-go leaves open *within* the two
+   known mechanisms. Precise want: for all but an annealed-small fraction of level-0 solutions,
+   `‖ε^{(ℓ)}‖² ≤ poly(n)·s/2^ℓ` for `ℓ` up to `≈ log(δn) − 2H₂(δ)` — then re-run Theorem B′ at
+   depth `ℓ` and recompute `δ_B`.
+4. **Exhaustive `n = 24`** test of the threshold law (`accidental ⟺ h·log₂p < n(1−1/M)`) — the
    cheapest decisive experiment on the strip's true shape.
-3. **Conjecture MW via the Reed–Muller tower** (self-contained coding theory; the most likely
+5. **Conjecture MW via the Reed–Muller tower** (self-contained coding theory; the most likely
    near-term full theorem; it is the factor-two making `C(128,64) = 2^{124}` fit the budget).
-4. **Novelty check before any claim:** re-read [CS25]'s conjecture quantifiers and [KKH26]'s
-   stated corollaries against the **unconditional sub-capacity attacks** (`DELTA_SANDWICH` §4:
-   `N = 64` rung, every admissible field, `η ≈ 1.2–1.4%`, lists `2^{23}–2^{61}`). If unstated
-   there, this plus the ladder-beats-`r_E` result is a publishable ceiling paper on its own.
-5. **Fetch the circulant-determinant literature** (Dedekind/Newman/Kaiblinger) for the universal
+6. **The Kesten pattern-theorem round** (`AG_KNOTS_GRIDS_ULTRAMETRIC` §2): prerequisites are
+   verified (the solution set is a monoid under disjoint union, D2; crystal pairs `{a, a+n/2}` are
+   an always-insertable local pattern). Target: *minimal solutions have a strictly smaller growth
+   rate* — a soft form of `m₀ = O(1)`. Expectations bounded: pattern theorems give rate
+   separation, not `O(1)`.
+7. **Fetch the circulant-determinant literature** (Dedekind/Newman/Kaiblinger) for the universal
    discriminant's factorization statistics; and the J. ACM version of BCI⁺20 (old item, still
-   open).
-6. **The cofactor case** (`deg f₁ > |A|`) — needed for any genuine *list-decoding* statement on
+   open). Folded into the prompt as items 3–4.
+8. **The cofactor case** (`deg f₁ > |A|`) — needed for any genuine *list-decoding* statement on
    the smooth domain (the ladder is mca-only), and it explains the measured 132 optimum.
-7. **Close FLAG L** (`DERIVATION` §2.2): the degenerate incidence term at rates 1/8, 1/16.
+9. **Close FLAG L** (`DERIVATION` §2.2): the degenerate incidence term at rates 1/8, 1/16.
 
 ## 5. Running / incomplete at handoff time
 
-- `experiments/transversality_regimes.py` part (2): the last primes (641, 1153, 12289) of the
-  `n = 32` Fourier decomposition may still be writing to
-  `notes/data_transversality_regimes.txt`; re-commit the data file when it finishes. Everything
-  else is committed and pushed through this handoff's commit.
+- Nothing running. `experiments/transversality_regimes.py` was re-run in full this round so that
+  `notes/data_transversality_regimes.txt` carries the **corrected** reading (the first run's
+  trailing prose was the pre-registered guess that the data refuted); the numbers were unchanged.
+  Everything is committed and pushed through this handoff's commit.
 
 ## 6. Hazards, and corrections already earned (do not re-make these)
 
@@ -156,6 +194,14 @@ discriminant `Δ_{n,j,h}` beyond annealed; finite-field VMVT for `μ_n`; BGK can
    committing.**
 10. **Name collision:** Theorem W (v₂-minima classification) vs Conjecture MW (binary min
     distance). Distinct statements.
+11. **High-`v₂(p−1)` primes are maximally accidental — Theorem C's exceptional set is not
+    uniform.** Measured (`data_ag_grids_ultrametric.txt`): the addition grid's additive energy
+    plateaus at exactly `n² − 2n` above trivial for every prime *except* the Fermat prime
+    `p = 65537`, which spikes (1344 vs 960 at `n = 32`; 11 648 vs 3968 at `n = 64`). There
+    `p − 1 = 2^{16}`: the whole multiplicative group is a 2-tower, the crystal floods the field.
+    **Consequence: never read an "all but `2^{−20}` of fields" statement as covering a *specific*
+    field of large `v₂(p−1)`** — the bad set concentrates there. Any prize-scale claim naming a
+    concrete `p` must check `v₂(p−1)` separately.
 
 ## 7. Standing instructions from the principal
 
