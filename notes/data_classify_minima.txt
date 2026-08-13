@@ -1,0 +1,48 @@
+================================================================================================
+(W0) m = 4: ALL 2^16 SUPPORTS -- direct V vs closed form
+================================================================================================
+  (s, v) grid checked: 272 cells; mismatches: 0
+
+  menus (m = 4):
+    |S| =  1:  V in [0]
+    |S| =  2:  V in [1, 2, 4, 8]
+    |S| =  3:  V in [0]
+    |S| =  4:  V in [1, 2, 3, 4, 5, 6, 9, 10, 12]
+    |S| =  5:  V in [0]
+    |S| =  6:  V in [1, 2, 3, 4, 5, 6, 8]
+    |S| =  7:  V in [0]
+    |S| =  8:  V in [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14]
+    |S| =  9:  V in [0]
+    |S| = 10:  V in [1, 2, 3, 4, 5, 6, 8]
+    |S| = 11:  V in [0]
+    |S| = 12:  V in [1, 2, 3, 4, 5, 6, 9, 10, 12]
+    |S| = 13:  V in [0]
+    |S| = 14:  V in [1, 2, 4, 8]
+    |S| = 15:  V in [0]
+    |S| = 16:  V in [15]
+
+================================================================================================
+(W1) m = 5: all |S| <= 4 exhaustive + 30000 random supports
+================================================================================================
+  forward tested 71448, violations of closed form: 0
+  converse (s <= 4): closed-form-achievable pairs missed by enumeration: 0
+  min-support corollary check: mu(v) = 2^popcount(v):
+    v= 1 (pc=1): min achievable s = 2  vs 2^pc = 2   OK
+    v= 3 (pc=2): min achievable s = 4  vs 2^pc = 4   OK
+    v= 5 (pc=2): min achievable s = 4  vs 2^pc = 4   OK
+    v= 7 (pc=3): min achievable s = 8  vs 2^pc = 8   OK
+    v= 6 (pc=2): min achievable s = 4  vs 2^pc = 4   OK
+    v=12 (pc=2): min achievable s = 4  vs 2^pc = 4   OK
+    v=15 (pc=4): min achievable s = 16  vs 2^pc = 16   OK
+    v=21 (pc=3): min achievable s = 8  vs 2^pc = 8   OK
+    v=31 (pc=5): min achievable s = 32  vs 2^pc = 32   OK
+
+================================================================================================
+(W2) THE AG IDENTITY:  V(supp(eps)) = ord_(x=1)(P_A mod 2)
+================================================================================================
+  n = 16, all subsets j = 3..8:  tested 38912, mismatches 0
+  n = 32, 2000 random subsets:  tested 1999, mismatches 0
+
+  ==> Theorem V in one sentence:  v_2 of the universal discriminant is the
+      INTERSECTION MULTIPLICITY of the subset divisor {P_A = 0} with the fat
+      point that the whole domain mu_n becomes in characteristic 2.
