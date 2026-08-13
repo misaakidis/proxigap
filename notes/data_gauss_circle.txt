@@ -1,0 +1,82 @@
+==============================================================================================================
+(A) WHICH CLASSICAL COUNTING THEORY IS OURS -- and how many bits of relative accuracy does each buy?
+==============================================================================================================
+  The binding boundary is prod_t x_t = p, which is asymptotically FLAT in the coordinate directions.  Flat directions
+  are the divisor problem's signature, not the circle problem's: at m = 2, {x1 x2 <= T} IS Dirichlet's divisor region.
+  CORRECTION to INFLATED_CONE sec.5, which named this the Gauss circle problem: the sphere half is Gauss circle, but
+  the BINDING half -- the one panel E showed the carriers sit against -- is PILTZ / LANDAU.
+
+               scale     d = m      log2 x |  Gauss circle  Landau ideals                 Piltz valid?
+     census (N = 16)         8          19 |        3.0 bits         4.3 bits             k = 8 vs limit 5
+         prize point 1,048,576   5,240,000 |       20.0 bits        10.0 bits k = 1,048,576 vs limit 240,451
+
+  REQUIRED: 128 bits (eps* = 2^-128).  Best classical exponent at the prize point: 20 bits (Gauss circle, applied
+  optimistically to a body that is not a ball) and 10 bits (Landau).  Short by 108 and 118 bits respectively.
+  Piltz is not merely weak, it is INAPPLICABLE: its asymptotic needs k = o(log x / log log x) and we sit ABOVE that
+  line at BOTH scales -- by 1.6x at the census and 4.4x at the prize.  That the two scales are on the same side of
+  the line is the one piece of good news here: the census is regime-faithful to the prize for this question.
+
+  The shape of the wall, in one line: every classical counting theorem delivers relative accuracy vol^{-Theta(1/d)},
+  and our instances have log(vol) = Theta(d), so vol^{-Theta(1/d)} = e^{-Theta(1)} -- a CONSTANT FACTOR, never a
+  power saving.  The classical machinery is dimensionally exhausted before it starts.
+
+==============================================================================================================
+(B) THE DISCRETE-VS-CONTINUOUS DISCREPANCY: sign patterns vs Gaussian coefficients, measured across dimension
+==============================================================================================================
+  KS distance between the law of log|N(alpha_w)| for w in {+-1}^m (the lattice points) and for w uniform on the
+  SAME SPHERE ||w|| = sqrt(m) (the volume).  Matching the radius is mandatory: an unconstrained Gaussian fluctuates
+  in ||w|| by a relative sqrt(2/m), which alone shifts log|N| by Theta(sqrt(m)) and would swamp the discrepancy we
+  are trying to measure.  With the radius matched this is exactly 'cube vertices vs sphere' at fixed radius, i.e.
+  the accident body's own cross-section -- the honest analogue of |N(R) - vol| / vol.
+        m    samples   KS distance  local slope   KS * vol^{2/(d+1)}
+        4    400,000       0.70636          nan                2.141
+        8    400,000       0.37971        -0.90                1.302
+       16    400,000       0.09690        -1.97                0.357
+       32    400,000       0.03320        -1.55                0.127
+       64    400,000       0.02247        -0.56                0.088
+      128    120,000       0.01476        -0.61                0.058
+
+  PRE-REGISTRATION (B) SAID Berry-Esseen, m^(-1/2).  The measured decay is FASTER and not a clean power: local
+  slopes run 0.56 to 1.97.  The speed-up is structural -- both the cube and the sphere have vanishing
+  odd moments, so the leading Berry-Esseen term cancels and the discrepancy starts at the next order.
+  The 'KS * vol^(2/(d+1))' column is not flat, so the volume is NOT the governing variable; the dimension is.
+
+  Taking the MOST FAVOURABLE observed rate, m^(-1.97), and extrapolating to m = 2^20 gives 39 bits of
+  relative accuracy against the 128 required -- short by 89 bits.  Same wall as panel A, different road,
+  and the conclusion survives a factor-3 error in the exponent.
+  (The 39 bits is deliberately generous: the TAIL slopes, m = 64 and 128, settle near -0.58, which would give
+  only 12 bits.  Either way the gap to 128 is the headline.)
+
+==============================================================================================================
+(C) THE OMEGA SIDE: does one configuration serve many primes, and are those the flat ones?  (size-matched)
+==============================================================================================================
+           deficit D         weight  mean log2|N|  mean omega  size-matched exp.    excess
+      exactly on ray        361,728          6.93       0.934              1.104    -0.171
+              (0, 1]      3,552,640         13.01       1.935              1.885    +0.050
+              (1, 2]      5,543,680         12.41       1.819              1.867    -0.049
+              (2, 4]     10,445,574         11.80       1.812              1.808    +0.004
+              (4, 8]     13,987,578         10.12       1.700              1.684    +0.016
+             (8, 16]      7,962,528          8.03       1.485              1.496    -0.011
+                > 16      1,186,432          3.82       1.040              1.062    -0.022
+  'omega' = number of DISTINCT primes dividing N(alpha_w) = number of primes this one configuration serves.
+  'size-matched exp.' removes the trivial effect that bigger norms have more prime factors: it is the mean omega
+  over all catalogue members of the same log2|N| (0.25-bit bins).
+
+  size-matched permutation null for the ray bin (200 shuffles): sd = 0.0178, observed excess = -0.1708  (-9.6 sigma)
+
+  the resonance ledger -- how concentrated is the service?  (null = the same omegas reshuffled within size bins)
+    top   1.0% by omega carry   1.77% of all prime-service     (null:   1.63%)
+    top   5.0% by omega carry   8.84% of all prime-service     (null:   8.05%)
+    top  10.0% by omega carry  17.04% of all prime-service     (null:  16.07%)
+    top  25.0% by omega carry  34.71% of all prime-service     (null:  35.30%)
+    top  50.0% by omega carry  64.17% of all prime-service     (null:  62.05%)
+  The null is a FULL reshuffle, so it retains the omega histogram and destroys any structure.  Observed vs null is the
+  whole test: any excess over the diagonal that the null reproduces is pure dispersion of omega, not resonance.
+
+  VERDICT ON (C): the pre-registered Hardy-Landau resonance is ABSENT, and the pre-registration was backwards.
+  The exactly-on-ray atom is a LOW-RADIUS object (mean log2|N| = 6.93 against 13.01 just off the ray): the flat
+  ternary vectors are the near-monomial ones, whose norms are tiny.  They therefore serve FEWER primes than
+  size-matched typical, not more.  This RETRACTS the causal clause in INFLATED_CONE sec.2, which called the ray atom
+  'the geometric source of the accident excess'.  The atom is real and the flatness excess is real, but the atom is
+  not where the accidents come from.  What is left as a candidate is the NEAR-ray band at large radius -- the (0,1]
+  row, the only one with a positive excess and the largest mean norm in the table.
