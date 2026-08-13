@@ -1,0 +1,59 @@
+============================================================================================================
+(A) THE DICTIONARY, VERIFIED AT (q=97, n=8, k=2, t=4): arrangement membership, secant flats, CA = line-in-member
+============================================================================================================
+  parity map H[j][i] = x_i^(j+1):  max |H . codeword| mod q = 0   (0 = H annihilates the code; columns lie on the
+  rational normal curve x_i * (1, x_i, ..., x_i^{n-k-1}) in P^{n-k-1} -- the SECANT picture is exact, not an analogy)
+  300 random words:  [delta-close]  vs  [syndrome on a t-secant flat of the marked points]:  0 mismatches
+  25 lines (half engineered pair-close):  [pair delta-close, Def 4.1]  vs  [both syndromes in ONE t-column span,
+  i.e. the line lies inside a member]:  0 mismatches
+  => 'correlated agreement' IS 'the line lies inside a member of the arrangement'.  Every member is linear, so the
+     line otherwise meets it in <= 1 point: CA-bad gammas are TRANSVERSAL INCIDENCES.  The definitions force this
+     picture; nothing was chosen.
+
+============================================================================================================
+(B) THE CENSUS AT the WINDOW cell (q=97, n=16, k=2, delta=11/16 -- beyond Johnson, below entropy radius):  close-gamma incidences, CA-bad, MCA-bad, per family
+============================================================================================================
+  annealed per line = q * coverage = 0.422   (coverage = Vol_q(delta,n)/q^(n-k) = 4.353e-03)
+                        family  #lines  mean close  max close  mean CA  mean MCA  max MCA  CA>MCA?
+           F0 monomial pencils      91       2.956         97    1.890     2.066       17        0
+        F1 binomial + monomial     200       1.860         44    1.860     1.860       44        0
+           F2 binomial pencils     200       1.010         40    1.010     1.010       40        0
+         F3 random dense lines    1500       0.415          4    0.415     0.415        4        0
+       F4 dense + monomial dir     200       0.375          4    0.375     0.375        4        0
+
+============================================================================================================
+(C) MONOMIAL STRUCTURE: richness against the subgroup geometry of the exponent set {a, b, 1, 0}
+============================================================================================================
+     gcd(a-b, n)  #pencils  mean close  max close
+               1        49       4.714         97
+               2        24       0.167          1
+               4        12       1.500          5
+               8         6       2.667          4
+
+    the champions ( a, b) with invariants:
+     close  CA-bad  MCA-bad    a    b  gcd(a-b,n)  gcd(a-1,n)  gcd(b-1,n)
+        97       0       16    9    8           1           8           1
+        17      17       17    9    4           1           8           1
+        17      17       17    8    5           1           1           4
+        16      16       16   13   12           1           4           1
+        16      16       16   13    8           1           4           1
+        16      16       16   13    4           1           4           1
+        16      16       16   12    9           1           1           8
+        16      16       16   12    5           1           1           4
+
+============================================================================================================
+(B) THE CENSUS AT the JOHNSON cell (q=97, n=8, k=2, delta=1/2):  close-gamma incidences, CA-bad, MCA-bad, per family
+============================================================================================================
+  annealed per line = q * coverage = 0.698   (coverage = Vol_q(delta,n)/q^(n-k) = 7.197e-03)
+                        family  #lines  mean close  max close  mean CA  mean MCA  max MCA  CA>MCA?
+           F0 monomial pencils      15      10.467         97    4.000     4.533        9        0
+        F1 binomial + monomial     200       1.265          8    1.265     1.265        8        0
+           F2 binomial pencils     200       0.850          5    0.850     0.850        5        0
+         F3 random dense lines     500       0.820          5    0.820     0.820        5        0
+       F4 dense + monomial dir     200       0.725          5    0.725     0.725        5        0
+
+============================================================================================================
+(D) VERDICTS ON THE PRE-REGISTRATIONS
+============================================================================================================
+  [ window] mono max 97  vs  random max 4 (mean 0.415, annealed 0.422);  F4 mean 0.375
+  [johnson] mono max 97  vs  random max 5 (mean 0.820, annealed 0.698);  F4 mean 0.725
