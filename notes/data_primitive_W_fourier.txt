@@ -1,0 +1,56 @@
+========================================================================================================
+W(S, {1}) in frequency space:  S subset of mu_64 in F_786433,  W = (1/p) sum_xi u(xi),  u(0) = 2^|S|
+========================================================================================================
+                 support  |S|   exact W   annealed  triangle bnd     tri/W  mean log2|u|      sd  max log2|u|
+        crystal (S = -S)   16       256      0.083         256.0       1.0        0.0000   7.401        16.00
+     generic (no +-pair)   16         0      0.083          47.4      47.4        0.0000   5.233        16.00
+        mu_4-coset union   16       256      0.083         256.0       1.0        0.0000   7.401        16.00
+        crystal (S = -S)   24     4,096     21.333       4,096.0       1.0        0.0000   9.064        24.00
+     generic (no +-pair)   24        22     21.333         338.0      15.4        0.0000   6.408        24.00
+        mu_4-coset union   24     4,160     21.333       4,160.0       1.0        0.0000   9.064        24.00
+        crystal (S = -S)   32    69,192   5461.326      69,192.0       1.0        0.0000  10.466        32.00
+     generic (no +-pair)   32     5,696   5461.326       7,495.7       1.3        0.0000   7.399        32.00
+        mu_4-coset union   32    67,136   5461.326      67,136.0       1.0        0.0000  10.465        32.00
+
+  positivity check (P): number of frequencies with u(xi) < 0
+          crystal (S = -S) |S| =  16:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+       generic (no +-pair) |S| =  16:  negative frequencies =  392,798 of 786,433   -> cancellation available   W/triangle = 0.000000
+          mu_4-coset union |S| =  16:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+          crystal (S = -S) |S| =  24:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+       generic (no +-pair) |S| =  24:  negative frequencies =  393,148 of 786,433   -> cancellation available   W/triangle = 0.065084
+          mu_4-coset union |S| =  24:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+          crystal (S = -S) |S| =  32:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+       generic (no +-pair) |S| =  32:  negative frequencies =  390,848 of 786,433   -> cancellation available   W/triangle = 0.759903
+          mu_4-coset union |S| =  32:  negative frequencies =        0 of 786,433   -> u >= 0 POINTWISE (no cancellation)   W/triangle = 1.000000
+
+  (M1) Mahler flatness: mean log2|u| should sit at 0 (not at |S|), with sd ~ sqrt(|S|):
+          crystal (S = -S) |S| =  16:  mean   0.0000  sd  7.401  sqrt(|S|) = 4.00  max   16.00  (2^|S| would be 16)
+       generic (no +-pair) |S| =  16:  mean   0.0000  sd  5.233  sqrt(|S|) = 4.00  max   16.00  (2^|S| would be 16)
+          mu_4-coset union |S| =  16:  mean   0.0000  sd  7.401  sqrt(|S|) = 4.00  max   16.00  (2^|S| would be 16)
+          crystal (S = -S) |S| =  24:  mean   0.0000  sd  9.064  sqrt(|S|) = 4.90  max   24.00  (2^|S| would be 24)
+       generic (no +-pair) |S| =  24:  mean   0.0000  sd  6.408  sqrt(|S|) = 4.90  max   24.00  (2^|S| would be 24)
+          mu_4-coset union |S| =  24:  mean   0.0000  sd  9.064  sqrt(|S|) = 4.90  max   24.00  (2^|S| would be 24)
+          crystal (S = -S) |S| =  32:  mean   0.0000  sd 10.466  sqrt(|S|) = 5.66  max   32.00  (2^|S| would be 32)
+       generic (no +-pair) |S| =  32:  mean   0.0000  sd  7.399  sqrt(|S|) = 5.66  max   32.00  (2^|S| would be 32)
+          mu_4-coset union |S| =  32:  mean   0.0000  sd 10.465  sqrt(|S|) = 5.66  max   32.00  (2^|S| would be 32)
+
+  (C) the triangle certificate  sum|u|/p  as a proof that W = 0:
+    generic |S| =  20:  W =       4  annealed =       1.33  triangle =        124.4  
+    generic |S| =  20:  W =       2  annealed =       1.33  triangle =        125.6  
+    generic |S| =  20:  W =       0  annealed =       1.33  triangle =        123.8  
+    generic |S| =  20:  W =       6  annealed =       1.33  triangle =        125.5  
+    generic |S| =  20:  W =       0  annealed =       1.33  triangle =        123.3  
+    generic |S| =  20:  W =       2  annealed =       1.33  triangle =        124.4  
+    generic |S| =  24:  W =      20  annealed =      21.33  triangle =        340.9  
+    generic |S| =  24:  W =       8  annealed =      21.33  triangle =        337.9  
+    generic |S| =  24:  W =      20  annealed =      21.33  triangle =        339.1  
+    generic |S| =  24:  W =      34  annealed =      21.33  triangle =        338.7  
+    generic |S| =  24:  W =      22  annealed =      21.33  triangle =        336.6  
+    generic |S| =  24:  W =      30  annealed =      21.33  triangle =        344.5  
+    generic |S| =  28:  W =     346  annealed =     341.33  triangle =      1,139.9  
+    generic |S| =  28:  W =     362  annealed =     341.33  triangle =      1,137.3  
+    generic |S| =  28:  W =     318  annealed =     341.33  triangle =      1,159.5  
+    generic |S| =  28:  W =     358  annealed =     341.33  triangle =      1,162.6  
+    generic |S| =  28:  W =     310  annealed =     341.33  triangle =      1,154.3  
+    generic |S| =  28:  W =     354  annealed =     341.33  triangle =      1,137.5  
+    triangle bound below 1 (hence a proof of W = 0) in 0/18 generic trials at these sizes

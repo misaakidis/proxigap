@@ -1,0 +1,192 @@
+========================================================================================================
+(A) W1 (Vandermonde floor) and W2 (critical support |S| = |D|+1, with the explicit kernel criterion)
+========================================================================================================
+  N =  32, p =     97, consecutive D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 120 supports: YES   (carrying supports: 0)
+  N =  32, p =     97, consecutive D =       [1, 2]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 560 supports: YES   (carrying supports: 0)
+  N =  32, p =     97, consecutive D =    [1, 2, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 1820 supports: YES   (carrying supports: 0)
+  N =  32, p =     97,         odd D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 120 supports: YES   (carrying supports: 0)
+  N =  32, p =     97,         odd D =       [1, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 560 supports: YES   (carrying supports: 0)
+  N =  32, p =     97,         odd D =    [1, 3, 5]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 1820 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289, consecutive D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 120 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289, consecutive D =       [1, 2]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 560 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289, consecutive D =    [1, 2, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 1820 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289,         odd D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 120 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289,         odd D =       [1, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 560 supports: YES   (carrying supports: 0)
+  N =  32, p =  12289,         odd D =    [1, 3, 5]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 1820 supports: YES   (carrying supports: 0)
+  N =  64, p =    193, consecutive D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 496 supports: YES   (carrying supports: 0)
+  N =  64, p =    193, consecutive D =       [1, 2]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 4960 supports: YES   (carrying supports: 0)
+  N =  64, p =    193, consecutive D =    [1, 2, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 35960 supports: YES   (carrying supports: 0)
+  N =  64, p =    193,         odd D =          [1]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 496 supports: YES   (carrying supports: 0)
+  N =  64, p =    193,         odd D =       [1, 3]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 4960 supports: YES   (carrying supports: 0)
+  N =  64, p =    193,         odd D =    [1, 3, 5]:  |S| <= r all zero: YES;  |S| = r+1 criterion exact on 35960 supports: YES   (carrying supports: 0)
+
+========================================================================================================
+(B) THE COMPLETE W-LANDSCAPE over all 2^16 supports: does excess imply structure?
+========================================================================================================
+
+  --- fold mu_16, D = {1}, p = 97 ---
+    sum rule  sum_{|S|=s} W(S) = #ternary dark with s nonzeros:  CONFIRMED for all s
+    W3 at m = 1  (W^2 <= E_1):  holds for 65536/65536 supports.  The diagonal b = 0 alone contributes 2^|S| to E_1: E_1 = 2^|S| exactly for 2,081/65,536 supports, mean E_1/2^|S| = 7.8236  -> the bound floors at 2^(|S|/2)
+     |S|  supports      W>0    annealed     mean W    max W             argmax structure
+       2       120        8      0.0412      0.133        2                   transl [8]
+       3       560        0      0.0825      0.000        0             NONE (amorphous)
+       4     1,820      156       0.165      0.202        4                   transl [8]
+       5     4,368      656        0.33      0.300        2             NONE (amorphous)
+       6     8,008    2,008        0.66      0.671        8                   transl [8]
+       7    11,440    5,360        1.32      1.354        4             NONE (amorphous)
+       8    12,870    9,094        2.64      2.595       18                   transl [8]
+       9    11,440    9,968        5.28      5.234       12             NONE (amorphous)
+      10     8,008    7,944        10.6     10.703       36                   transl [8]
+      11     4,368    4,368        21.1     21.172       32             NONE (amorphous)
+      12     1,820    1,820        42.2     41.591       88            transl [4, 8, 12]
+      13       560      560        84.5     84.971       98             NONE (amorphous)
+      14       120      120         169    172.400      226                   transl [8]
+      15        16       16         338    320.000      320             NONE (amorphous)
+      16         1        1         676    736.000      736 transl [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    top supports by excess W/annealed:
+      S = 0x02020  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [9]
+      S = 0x08080  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [9]
+      S = 0x00808  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [9]
+      S = 0x04040  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [5, 9, 13]
+      S = 0x00101  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x00404  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [5, 9, 13]
+      S = 0x01010  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x00202  |S| =  2  W =      2  excess =         48.5  translations [8]  dilations [9]
+    supports with W >= 4 and NO translation symmetry: 30,272
+      amorphous: S = 0x0f240 |S| = 6 W = 4 excess = 6.1 dilations []
+      amorphous: S = 0x0f042 |S| = 6 W = 4 excess = 6.1 dilations []
+      amorphous: S = 0x0ec40 |S| = 6 W = 4 excess = 6.1 dilations []
+      amorphous: S = 0x0ea20 |S| = 6 W = 4 excess = 6.1 dilations []
+      amorphous: S = 0x0e844 |S| = 6 W = 4 excess = 6.1 dilations []
+    total sum_S W(S) = 443,841;  carried by translation-symmetric supports: 8,481 (1.91%)  [structured supports are 256 of 65,536]
+
+  --- fold mu_16, D = {1}, p = 12289 ---
+    sum rule  sum_{|S|=s} W(S) = #ternary dark with s nonzeros:  CONFIRMED for all s
+    W3 at m = 1  (W^2 <= E_1):  holds for 65536/65536 supports.  The diagonal b = 0 alone contributes 2^|S| to E_1: E_1 = 2^|S| exactly for 6,561/65,536 supports, mean E_1/2^|S| = 2.5659  -> the bound floors at 2^(|S|/2)
+     |S|  supports      W>0    annealed     mean W    max W             argmax structure
+       2       120        8    0.000325      0.133        2                   transl [8]
+       3       560        0    0.000651      0.000        0             NONE (amorphous)
+       4     1,820       28      0.0013      0.062        4                   transl [8]
+       5     4,368        0      0.0026      0.000        0             NONE (amorphous)
+       6     8,008       56     0.00521      0.056        8                   transl [8]
+       7    11,440        0      0.0104      0.000        0             NONE (amorphous)
+       8    12,870       70      0.0208      0.087       16                   transl [8]
+       9    11,440        0      0.0417      0.000        0             NONE (amorphous)
+      10     8,008       56      0.0833      0.224       32                   transl [8]
+      11     4,368      256       0.167      0.117        2             NONE (amorphous)
+      12     1,820       28       0.333      0.985       64                   transl [8]
+      13       560        0       0.667      0.000        0             NONE (amorphous)
+      14       120        8        1.33      8.533      128                   transl [8]
+      15        16        0        2.67      0.000        0             NONE (amorphous)
+      16         1        1        5.33    256.000      256 transl [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    top supports by excess W/annealed:
+      S = 0x00404  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [5, 9, 13]
+      S = 0x00808  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [9]
+      S = 0x04040  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [5, 9, 13]
+      S = 0x02020  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [9]
+      S = 0x00101  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x01010  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x00202  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [9]
+      S = 0x08080  |S| =  2  W =      2  excess =      6,144.5  translations [8]  dilations [9]
+    supports with W >= 4 and NO translation symmetry: 0
+    total sum_S W(S) = 7,073;  carried by translation-symmetric supports: 6,561 (92.76%)  [structured supports are 256 of 65,536]
+
+  --- fold mu_16, D = {1,2}, p = 97 ---
+    sum rule  sum_{|S|=s} W(S) = #ternary dark with s nonzeros:  CONFIRMED for all s
+    W3 at m = 1  (W^2 <= E_1):  holds for 65536/65536 supports.  The diagonal b = 0 alone contributes 2^|S| to E_1: E_1 = 2^|S| exactly for 37,361/65,536 supports, mean E_1/2^|S| = 1.0690  -> the bound floors at 2^(|S|/2)
+     |S|  supports      W>0    annealed     mean W    max W             argmax structure
+       2       120        0    0.000425      0.000        0             NONE (amorphous)
+       3       560        0     0.00085      0.000        0             NONE (amorphous)
+       4     1,820        4      0.0017      0.004        2            transl [4, 8, 12]
+       5     4,368        0      0.0034      0.000        0             NONE (amorphous)
+       6     8,008       48      0.0068      0.012        2             NONE (amorphous)
+       7    11,440       48      0.0136      0.008        2             NONE (amorphous)
+       8    12,870      158      0.0272      0.025        4            transl [4, 8, 12]
+       9    11,440      272      0.0544      0.048        2             NONE (amorphous)
+      10     8,008      536       0.109      0.146        4             NONE (amorphous)
+      11     4,368      416       0.218      0.212        4             NONE (amorphous)
+      12     1,820      308       0.435      0.413        8            transl [4, 8, 12]
+      13       560      160       0.871      0.629        4             NONE (amorphous)
+      14       120       24        1.74      0.667        6                   transl [8]
+      15        16        0        3.48      0.000        0             NONE (amorphous)
+      16         1        1        6.97     16.000       16 transl [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    top supports by excess W/annealed:
+      S = 0x08888  |S| =  4  W =      2  excess =      1,176.1  translations [4, 8, 12]  dilations [5, 9, 13]
+      S = 0x02222  |S| =  4  W =      2  excess =      1,176.1  translations [4, 8, 12]  dilations [5, 9, 13]
+      S = 0x04444  |S| =  4  W =      2  excess =      1,176.1  translations [4, 8, 12]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x01111  |S| =  4  W =      2  excess =      1,176.1  translations [4, 8, 12]  dilations [3, 5, 7, 9, 11, 13, 15]
+      S = 0x04307  |S| =  6  W =      2  excess =        294.0  translations []  dilations [9]
+      S = 0x04271  |S| =  6  W =      2  excess =        294.0  translations []  dilations []
+      S = 0x0e284  |S| =  6  W =      2  excess =        294.0  translations []  dilations []
+      S = 0x03a18  |S| =  6  W =      2  excess =        294.0  translations []  dilations []
+    supports with W >= 4 and NO translation symmetry: 144
+      amorphous: S = 0x0fcb8 |S| = 10 W = 4 excess = 36.8 dilations [9]
+      amorphous: S = 0x0fa36 |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0f9ca |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0f971 |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0f46d |S| = 10 W = 4 excess = 36.8 dilations []
+    total sum_S W(S) = 4,369;  carried by translation-symmetric supports: 209 (4.78%)  [structured supports are 256 of 65,536]
+
+  --- classes of mu_32, D = {1,3}, p = 97 ---
+    sum rule  sum_{|S|=s} W(S) = #ternary dark with s nonzeros:  CONFIRMED for all s
+    W3 at m = 1  (W^2 <= E_1):  holds for 65536/65536 supports.  The diagonal b = 0 alone contributes 2^|S| to E_1: E_1 = 2^|S| exactly for 31,507/65,536 supports, mean E_1/2^|S| = 1.0985  -> the bound floors at 2^(|S|/2)
+     |S|  supports      W>0    annealed     mean W    max W             argmax structure
+       2       120        0    0.000425      0.000        0             NONE (amorphous)
+       3       560        0     0.00085      0.000        0             NONE (amorphous)
+       4     1,820        0      0.0017      0.000        0             NONE (amorphous)
+       5     4,368       32      0.0034      0.015        2             NONE (amorphous)
+       6     8,008       48      0.0068      0.012        2             NONE (amorphous)
+       7    11,440       32      0.0136      0.006        2             NONE (amorphous)
+       8    12,870      144      0.0272      0.022        2             NONE (amorphous)
+       9    11,440      384      0.0544      0.067        2             NONE (amorphous)
+      10     8,008      440       0.109      0.132        4             NONE (amorphous)
+      11     4,368      416       0.218      0.234        4             NONE (amorphous)
+      12     1,820      312       0.435      0.387        4             NONE (amorphous)
+      13       560      128       0.871      0.571        4             NONE (amorphous)
+      14       120       48        1.74      1.867        6             NONE (amorphous)
+      15        16       16        3.48     12.000       12             NONE (amorphous)
+      16         1        1        6.97     32.000       32 transl [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    top supports by excess W/annealed:
+      S = 0x00ae0  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x00057  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x00d28  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x02b80  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x0d280  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x0034a  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x0c015  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+      S = 0x0b802  |S| =  5  W =      2  excess =        588.1  translations []  dilations []
+    supports with W >= 4 and NO translation symmetry: 304
+      amorphous: S = 0x0fe1a |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0fd46 |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0fc35 |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0fa8d |S| = 10 W = 4 excess = 36.8 dilations []
+      amorphous: S = 0x0fa5a |S| = 10 W = 4 excess = 36.8 dilations []
+    total sum_S W(S) = 4,833;  carried by translation-symmetric supports: 97 (2.01%)  [structured supports are 256 of 65,536]
+
+========================================================================================================
+(A2) W2 CRITERION ON FULL-DOMAIN SUPPORTS (S drawn from all of mu_N, so positive instances exist)
+========================================================================================================
+  (N, p, kind, D, supports tested, disagreements with brute force, positive instances)
+  (16, 97, 'consecutive', (1,), 120, 0, 8)
+  (16, 97, 'odd', (1,), 112, 0, 0)
+  (16, 97, 'consecutive', (1, 2), 560, 0, 0)
+  (16, 97, 'odd', (1, 3), 448, 0, 0)
+  (16, 97, 'consecutive', (1, 2, 3), 1820, 0, 4)
+  (16, 97, 'odd', (1, 3, 5), 1120, 0, 0)
+  (16, 193, 'consecutive', (1,), 120, 0, 8)
+  (16, 193, 'odd', (1,), 112, 0, 0)
+  (16, 193, 'consecutive', (1, 2), 560, 0, 0)
+  (16, 193, 'odd', (1, 3), 448, 0, 0)
+  (16, 193, 'consecutive', (1, 2, 3), 1820, 0, 4)
+  (16, 193, 'odd', (1, 3, 5), 1120, 0, 0)
+  (32, 97, 'consecutive', (1,), 496, 0, 16)
+  (32, 97, 'odd', (1,), 480, 0, 0)
+  (32, 97, 'consecutive', (1, 2), 4960, 0, 0)
+  (32, 97, 'odd', (1, 3), 4480, 0, 0)
+  (32, 97, 'consecutive', (1, 2, 3), 35960, 0, 8)
+  (32, 97, 'odd', (1, 3, 5), 29120, 0, 0)
+  totals: 83,856 supports, 0 disagreements.  Positive instances are exactly the
+  antipodal pairs {x,-x} at r = 1 and the mu_4-cosets {x,ix,-x,-ix} at r = 3
+  (4 in mu_16, 8 in mu_32): the criterion picks out the minimal crystals.
+  Degenerate supports (repeated node in the relevant Vandermonde variable, i.e.
+  an antipodal pair when D is odd) are excluded, as the lemma's hypothesis requires.
