@@ -1,0 +1,86 @@
+============================================================================================================
+(A) THE EXACT FOURIER IDENTITY: the dual count is a sum over the PRIMAL code, one term per codeword
+============================================================================================================
+     W(M,D) = p^-D sum_{deg f < D} prod_c 2cos(2 pi f(z_c) x_c / p)     [f = 0 is the annealed term 2^M/p^D]
+          p     M   D    W (brute force)        W (Fourier)    rel err   annealed 2^M/p^D
+         97    32   1         44,278,048       44,278,048.0   1.68e-16       44,278,013.4
+         97    32   2            615,200          615,200.0   1.89e-16          456,474.4
+        193    32   2            169,856          169,856.0   1.71e-16          115,304.2
+        257    32   2            113,856          113,856.0   2.56e-16           65,027.0
+  The identity is exact; every discrepancy above is float rounding in a sum of ~10^5 terms of size 2^32.
+
+============================================================================================================
+(B) THE POLYNOMIAL METHOD (PM): T_B := #{c : |f(z_c)x_c| <= B} <= 2(B+1)(2D-1) for every f != 0
+============================================================================================================
+          p     M   D         #f |   T_0   bnd |   T_1   bnd |   T_3   bnd |  viol  ternary f
+         97    32   1         97 |     0     2 |     2     4 |     4     8 |     0          0
+         97    32   2      9,409 |     2     6 |     6    12 |     8    24 |     0          0
+         97    32   3    912,673 |     4    10 |    12    20 |    14    40 |     0          0
+        193    64   2     37,249 |     2     6 |     6    12 |    10    24 |     0          0
+        257    64   2     66,049 |     2     6 |     8    12 |    10    24 |     0          0
+        641   128   2    410,881 |     2     6 |     8    12 |    10    24 |     0          0
+        769   256   2    591,361 |     2     6 |     8    12 |    14    24 |     0          0
+     12,289  1024   1     12,289 |     0     2 |     2     4 |     4     8 |     0          0
+  'viol' must be 0 (PM is a theorem).  'ternary f' = nonzero f with ALL |v_c| <= 1; PM forbids these once M > 8D-4,
+  which holds in every row above.
+
+  -- tightness probe: PM forbids ternary codewords only for D <= (M+4)/8.  Where do they actually first appear?
+          p     M   D  PM safe?  #ternary f != 0
+         17    16   1       yes                0
+         17    16   2       yes                0
+         17    16   3        no                0
+         17    16   4        no                0
+         17    16   5        no                0
+        113    16   1       yes                0
+        113    16   2       yes                0
+        113    16   3        no                0
+  PM is SOUND but LOSSY: the true no-ternary-codeword threshold sits well past the M > 8D-4 line.
+
+============================================================================================================
+(C) THE CLOSURE LEDGER AT CENSUS SCALE: bits of decay from the worst f != 0, against the D log2 p the union costs
+============================================================================================================
+     available := -log2 max_{f != 0} prod_c |cos(pi v_c / p)|        needed := D log2 p        closes iff available > needed
+          p     M   D     avail  avail/M    needed  closes |  c fit |       min S2  /random  /PM bound
+         97    32   2      6.85    0.214     13.20      no |  1.224 |    8.148e+03    0.325       26.9
+         97    32   3      4.70    0.147     19.80      no |  1.084 |    5.626e+03    0.224       51.5
+        193    64   2     25.82    0.404     15.18     YES |  1.225 |    1.050e+05    0.528       43.3
+        257    64   2     25.21    0.394     16.01     YES |  1.212 |    1.861e+05    0.528       76.7
+        641   128   2     68.84    0.538     18.65     YES |  1.211 |    2.824e+06    0.644      145.4
+        769   256   2    170.61    0.666     19.17     YES |  1.219 |    9.317e+06    0.739       60.0
+     12,289  1024   1    916.36    0.895     13.59     YES |  0.913 |    1.193e+10    0.926      133.4
+
+  PRE-REGISTRATION (3) SAID avail/M ~ 1.  IT DOES NOT: avail/M runs 0.15 -> 0.90 and is scale-dependent.
+  What IS stable is the extreme-value law   avail = M - c sqrt(M D log2 p),  c fitted = 1.212  (spread 0.91-1.22),
+  exactly the max of 2^(D log2 p) samples of a sum of M mean-(-1) terms.  This is the calibration panel D uses.
+  'min S2' is the true minimum of sum_c |v_c|^2 over f != 0; '/random' compares it to the random model M p^2/12
+  and '/PM bound' to what (PM) can prove, M^3/(3(4D-2)^2) -- (PM) is sound but 27x to 145x weak on this statistic.
+
+============================================================================================================
+(D) PRIZE SCALE: the three closure thresholds against the banked strip
+============================================================================================================
+  domain n = 2^20, |F| < 2^255, so p ~ 2^255.  At level l the support is M_l = n/2^l and the number of odd-moment
+  constraints is D_l = ceil(h/2^(l+1)), so the ratio  M_l/D_l = 2n/h = 2/(1-rho-delta)  is LEVEL-INDEPENDENT:
+  every level of the recursion closes, or fails to close, at the SAME delta.
+
+  required M/D for closure:
+      naive heuristic        (M > D log2 p)                    255.0   = 2^7.99
+      calibrated heuristic   (M - 1.21 sqrt(M L) > L)          803.4   = 2^9.65
+      unconditional (PM)                                         -   = 2^173.58
+
+        rho  delta_frozen  delta_ceiling  M/D floor   M/D ceil |   d_naive   d_calib            closes?
+     0.5000       0.40625        0.49608       21.3      510.2 |   0.49216   0.49751   NOTHING in strip
+     0.2500       0.65625            nan       21.3        nan |   0.74216   0.74751 ceiling not banked
+     0.1250       0.78125            nan       21.3        nan |   0.86716   0.87251 ceiling not banked
+     0.0625       0.84375            nan       21.3        nan |   0.92966   0.93501 ceiling not banked
+
+  READ IT AT rho = 1/2.  The banked strip is [0.40625, 0.49608], where M/D runs 21.3 -> 510.2.
+  The calibrated Fourier route needs M/D >= 803, i.e. delta >= 0.49751 -- ABOVE the ceiling by +0.00143.
+  So the circle method misses the whole strip, and misses it by 1.6% of the strip's width -- narrowly, but everywhere.
+  The UNCONDITIONAL threshold needs delta > 1 - rho - 2^-172.6: closer to 1 - rho than any double can print.  It closes nothing at all.
+
+  SENSITIVITY (the whole verdict rides on one fitted constant).  The route reaches the banked ceiling iff kappa <= 2.001,
+  i.e. iff c <= 0.7075 (= 1/sqrt(2) at kappa = 2, the clean threshold M > 2 D log2 p).  Measured c = 1.212, i.e. 1.71x too large;
+  the seven configurations put c in [0.91, 1.23], every one of them above 0.7075.  For the strip to open here, c would have to
+  fall by 42% under a 10^3-fold extrapolation in M and a 19-fold one in log2 p -- possible, unmeasured, and the one number worth re-measuring.
+  The gap between them is the whole game: square-root cancellation for the twisted moment map f(z_c)x_c on mu_M
+  is exactly what Weil cannot supply here (|mu_n| = n = p^0.078, far below the p^(1/2) Weil needs).
