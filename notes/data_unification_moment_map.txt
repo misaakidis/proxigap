@@ -1,0 +1,27 @@
+============================================================================================
+(V1)  SOLUTION <=> PRODUCT = 1 IN  1 + tF_p[t]/(t^{h+1})   [Newton = logarithm]
+============================================================================================
+  p=   17 h=1:  mismatches=0   #solutions (both criteria)=3856
+  p=   17 h=2:  mismatches=0   #solutions (both criteria)=224
+  p=   17 h=3:  mismatches=0   #solutions (both criteria)=16
+  p=   97 h=2:  mismatches=0   #solutions (both criteria)=16
+  p=  193 h=1:  mismatches=0   #solutions (both criteria)=448
+  p= 3169 h=3:  mismatches=0   #solutions (both criteria)=16
+  TOTAL MISMATCHES: 0   (must be 0)
+
+============================================================================================
+(V2)+(V3)  THE FULL-SET AND COSET IDENTITIES, EXACT (untruncated)
+============================================================================================
+  p=   17:  prod_(mu_n)(1-at) = 1 - t^n : True   |   all coset products = 1 - a^M t^M : True
+  p=   97:  prod_(mu_n)(1-at) = 1 - t^n : True   |   all coset products = 1 - a^M t^M : True
+  p= 3169:  prod_(mu_n)(1-at) = 1 - t^n : True   |   all coset products = 1 - a^M t^M : True
+
+============================================================================================
+(V4)  DAVENPORT SANITY  --  Olson: D(F_p^h) = h(p-1)+1  >=  max minimal weight
+============================================================================================
+  measured max minimal weights (data_SBpp_minimal_count):
+    p=17 h=1: max minwt observed 6  <= D = 17          OK
+    p=17 h=2: max minwt observed 9  <= D = 33          OK
+  (vacuous at prize scale, but the STRUCTURAL home is right: minimal solutions ARE
+   minimal zero-sum subsets, and their theory -- Davenport, Olson, Savchev-Chen,
+   index/Property B -- is the native literature for m_0.)
