@@ -1,0 +1,66 @@
+========================================================================================================
+(A) DISPERSION: is the per-prime carrier count Poisson once counted in Galois blocks?
+========================================================================================================
+  536 carrier primes, 30,433 (prime, block) incidences over 24,661 catalogue blocks
+  counted over ALL primes = 1 mod 16 (non-carriers contribute 0) -- conditioning on carrying would bias every statistic:
+                 p band  #primes  #carry  mean fam       var  dispersion  Bernoulli null
+               17-2,999       49      49   59.6760 28409.0994     476.056           0.000
+            3,000-9,999       95      92    4.1474    4.2099       1.015           0.032
+          10,000-29,999      255     199    1.1098    0.6232       0.562           0.220
+          30,000-99,999      789     156    0.2066    0.1817       0.879           0.802
+        100,000-614,656    5,053      40    0.0079    0.0079       0.992           0.992
+  dispersion = Var/Mean; a Bernoulli(rate) process gives 1 - rate.  'fam' = blocks/8 = one Galois family.
+  every carrying prime above 10^5 carries EXACTLY 8 blocks = one family: in the sparse regime carriers carry one unit.
+
+========================================================================================================
+(B) THE CLUSTERING TEST: codegree spectrum vs configuration-model null, and vs the pair-W6 ceiling
+========================================================================================================
+  STRUCTURAL DEGENERACY FIRST: max |Norm| = 614,656, so two prime factors both above sqrt = 784 cannot coexist in one norm.
+  Hence every block has degree <= 1 above p = 784, the codegree is identically <= 1, and pair-W6's ceiling is VACUOUS there.
+  The clustering test is therefore only meaningful BELOW 784; run there:
+
+  --- p >= 784: 11,016 incidences, 520 primes, 11,016 blocks; block-degree spectrum {1: 11016} ---
+      block degrees all 1 => codegree identically <= 1: test degenerate, nothing to detect.
+
+  --- p >= 17: 30,433 incidences, 536 primes, 23,297 blocks; block-degree spectrum {1: 16161, 2: 7136} ---
+
+  READING (corrected): at N = 16 the codegree test is degenerate above sqrt(max norm) BY THE HEIGHT CEILING, so it
+  cannot detect clustering there -- the absence of clustering is forced, not measured.  Pair-W6 is vacuous at this scale;
+  its content appears only where a norm can host several large primes, i.e. at prize scale -- see panel (C).
+
+========================================================================================================
+(C) THE PRIZE-ZONE ACCOUNTING: per-embedding height budget (Parseval + AM-GM) vs the demand window
+========================================================================================================
+  n = 2^20, log2|F| = 255.  A dark configuration A (alpha_A != 0) obeys sum_sigma |sigma(alpha)|^2 <= n|A| (Parseval), so by AM-GM
+  log2|Norm| <= (n/4) log2(2 min(|A|,|A^c|)) <= (n/4) log2 n:  at most 10.00 BITS PER EMBEDDING.
+  Typical (Rayleigh spectrum) achieves 9.08 bits per embedding.  Solving costs h*log2(p)/n bits per embedding.
+
+        delta        h  required b/emb  avail/req (max)  avail/req (typ)                    verdict
+      0.45500   47,186          11.475            0.871            0.792  IMPOSSIBLE (no config has the height)
+      0.46080   41,104           9.996            1.000            0.909  only atypically flat configs
+      0.46440   37,329           9.078            1.102            1.001  typical configs suffice: open
+      0.46472   36,994           8.996            1.112            1.010  typical configs suffice: open
+      0.47952   21,475           5.222            1.915            1.739  typical configs suffice: open
+      0.49560    4,614           1.122            8.912            8.095  typical configs suffice: open
+
+  the height method dies at delta = 0.46078 (worst case) and 0.46438 (typical);
+  banked strip floor delta_B' = 0.46472 -- the typical-height limit misses it by 0.00034
+  = 1.1% of the strip's width.  THE STRIP BEGINS WHERE TYPICAL HEIGHT RUNS OUT.
+
+  PAIR-W6 AT PRIZE SCALE (the one place its content is not vacuous): serving one field costs ceil(h/2)*log2(p) bits of the
+  (n/4)log2(n) = 5.24M-bit height budget, so a configuration can serve at most floor(budget / cost) fields:
+        delta        h  cost/field (Mbit)   max fields servable
+      0.46472   36,994              4.717                     1
+      0.47000   31,457              4.011                     1
+      0.47500   26,214              3.342                     1
+      0.48039   20,563              2.622                     1
+      0.48500   15,729              2.006                     2
+      0.49000   10,486              1.337                     3
+      0.49560    4,614              0.588                     8
+  => NO configuration can be dark over TWO admissible fields when delta < 0.48039
+     — which covers [0.46472, 0.48039] = 50% of the strip, measured from its floor.
+
+  union bound over fields: #{p < 2^256 : 2^20 | p-1} ~ 2^229, so an average-over-fields statement costs 229 bits
+    delta = 0.46472:  annealed margin = h log2 p - n =  8,384,894 bits  vs 229 bits of union bound  ->     36,615x room
+    delta = 0.47952:  annealed margin = h log2 p - n =  4,427,549 bits  vs 229 bits of union bound  ->     19,334x room
+    delta = 0.4956:  annealed margin = h log2 p - n =    127,994 bits  vs 229 bits of union bound  ->        559x room
