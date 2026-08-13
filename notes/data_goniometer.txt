@@ -1,0 +1,53 @@
+============================================================================================================
+(A) GI1 MEASURED: c_p(t) over the full catalogue is EXACTLY constant in the orientation t
+============================================================================================================
+  p =     97:  c_p(t) over t in G = [437280, 437280, 437280, 437280, 437280, 437280, 437280, 437280]   constant: YES   (8 * c = 3,498,240; carriers 30,784)
+  p =    641:  c_p(t) over t in G = [62080, 62080, 62080, 62080, 62080, 62080, 62080, 62080]   constant: YES   (8 * c = 496,640; carriers 4,864)
+  p =  3,329:  c_p(t) over t in G = [8448, 8448, 8448, 8448, 8448, 8448, 8448, 8448]   constant: YES   (8 * c = 67,584; carriers 1,152)
+  p = 12,289:  c_p(t) over t in G = [512, 512, 512, 512, 512, 512, 512, 512]   constant: YES   (8 * c = 4,096; carriers 128)
+  p = 25,889:  c_p(t) over t in G = [2784, 2784, 2784, 2784, 2784, 2784, 2784, 2784]   constant: YES   (8 * c = 22,272; carriers 256)
+  => single-prime counts are gauge-invariant: ZERO angular content.  The per-prime (S1) fluctuations are
+     powder-channel orbit noise, NOT angular structure -- correcting the previous synthesis line.
+
+============================================================================================================
+(B) THE PAIR SPECTRUM C_delta: deterministic lines at delta = +-1, uniform elsewhere?
+============================================================================================================
+  536 carrier primes; Friedel identity T(w'') = -T(w) checked on every incidence.
+  Friedel identity holds on all incidences: YES;   incidences (p >= 1000): 166144
+
+     delta    pairs    share   (uniform over 8 classes would be 18,702,048 each)
+         1 18,556,672    0.124  <- self/antipode line
+         3 18,722,816    0.125
+         5 18,722,816    0.125
+         7 18,722,816    0.125
+         9 18,722,816    0.125
+        11 18,722,816    0.125
+        13 18,722,816    0.125
+        15 18,722,816    0.125  <- FRIEDEL line
+
+============================================================================================================
+(C) THE GONIOMETER READING s(p): sup-norm SVP of the syndrome lattice, all p = 1 mod 16 below 614,656
+============================================================================================================
+  6,241 primes;  s(p) <= 2  <=>  carried by the catalogue:  mismatches = 0  (EXACT)
+  pigeonhole FLOOR: all 99 primes below 3^8 = 6,561 have s <= 2: YES
+
+                 p band     #p  mean s  P[s<=2] meas  P annealed  0.5*p^(1/8)
+                 17-999     19    1.42         1.000       1.000         0.92
+            1,000-2,999     30    2.00         1.000       1.000         1.27
+            3,000-6,560     50    2.00         1.000       1.000         1.43
+           6,561-19,999    180    2.11         0.894       1.000         1.61
+          20,000-59,999    473    2.59         0.406       0.996         1.85
+         60,000-199,999  1,477    3.00         0.047       0.832         2.13
+        200,000-614,656  4,012    3.43         0.003       0.427         2.47
+  max reading s(p) = 5 (all readings <= 6: YES);  the collapse is the reading s(p) ~ p^(1/8) crossing the box radius 2.
+
+============================================================================================================
+(D) POINTED AT THE 12289 FAMILY: orientations and unit-reduced angular spectra
+============================================================================================================
+  128 members with Norm = 12289 exactly;  orientation census and reduced spectra:
+                               w  t(w)                            reduced log-embedding (by t in G)
+    [np.int64(-2), np.int64(-2), np.int64(-1), np.int64(-2), np.int64(-1), np.int64(1), np.int64(1), np.int64(-1)]   [5] +0.66 -0.35 +0.33 -0.64 -0.64 +0.33 -0.35 +0.66
+    [np.int64(-2), np.int64(-2), np.int64(-1), np.int64(1), np.int64(-1), np.int64(-1), np.int64(-2), np.int64(-1)]   [1] +0.33 +0.66 -0.64 -0.35 -0.35 -0.64 +0.66 +0.33
+    [np.int64(-2), np.int64(-2), np.int64(1), np.int64(-1), np.int64(-1), np.int64(1), np.int64(2), np.int64(1)]  [11] +0.66 -0.35 +0.33 -0.64 -0.64 +0.33 -0.35 +0.66
+    [np.int64(-2), np.int64(-2), np.int64(1), np.int64(2), np.int64(1), np.int64(1), np.int64(-1), np.int64(1)]  [15] +0.33 +0.66 -0.64 -0.35 -0.35 -0.64 +0.66 +0.33
+  orientation census over the family: [16, 16, 16, 16, 16, 16, 16, 16]  (uniform over the torsor: Galois equivariance, as GI1 demands)
