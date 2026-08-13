@@ -1,0 +1,41 @@
+========================================================================================================
+(A) THE SPHERE: Parseval is exact -- radius is fixed by the weight, with no arithmetic in it
+========================================================================================================
+  max |sum_t |sigma_t|^2  -  m*||w||^2|  over all 390,625 catalogue members:  2.842e-13   (EXACT)
+
+========================================================================================================
+(B) THE RAY AND THE ANGULAR DEFICIT: log2|Norm| = (m/2)log2(||w||^2) - D/2, D >= 0 with equality on the flat ray
+========================================================================================================
+  identity check: max |log2|Norm| - [(m/2)log2||w||^2 - D/2]| = 4.14e-13   (EXACT)
+  angular deficit D over the catalogue:  min -0.0000  (D = 0 <=> perfectly flat spectrum = ON the ray)
+    mean 5.5974   median 4.5048   90th pct 11.6656   max 35.60
+  per-embedding deficit D/m: mean 0.6997 bits   vs the Rayleigh (random-spectrum) prediction gamma/ln2 = 0.8327 bits
+  members exactly ON the ray (perfectly flat): 480  (0.1229%)
+
+========================================================================================================
+(C) THE CONE: is it necessary?  is it sufficient?  #carry(p) = #cone(p) x arithmetic density
+========================================================================================================
+           p   #cone(p)  #carry(p)  carry/cone        8/p    ratio  violations
+          97    380,032     30,784   8.100e-02  8.247e-02    0.982           0
+         641    345,584      4,864   1.407e-02  1.248e-02    1.128           0
+       3,329    275,728      1,152   4.178e-03  2.403e-03    1.739           0
+      12,289    179,840        128   7.117e-04  6.510e-04    1.093           0
+      40,961     80,512          0   0.000e+00  1.953e-04    0.000           0
+      65,537     46,336          0   0.000e+00  1.221e-04    0.000           0
+  'violations' = carriers OUTSIDE the cone; the cone bound is a theorem, so this must be 0.
+  'ratio' = measured density / the 8-primes-above-p heuristic: ~1 means the cone captures the
+  geometry and NOTHING of the divisibility.
+
+========================================================================================================
+(D) HOW MUCH OF THE PROBLEM IS THE SPHERE?  Bits of constraint, split geometric vs arithmetic
+========================================================================================================
+           p  log2(catalogue)   log2 #cone  geometric bits  arithmetic bits
+          97            25.36        25.19            0.17             3.48
+         641            25.36        24.79            0.57             5.87
+       3,329            25.36        24.00            1.36             7.95
+      12,289            25.36        22.76            2.60            10.76
+      40,961            25.36        20.69            4.66            20.69
+      65,537            25.36        19.41            5.95            19.41
+  geometric bits = what the sphere/ray (height) argument buys; arithmetic bits = what is left for divisibility.
+  At the prize point the same split is 5.24M bits available vs 2.74M required (ratio 1.9): the CONE IS NOT EMPTY,
+  so the sphere half is spent and every remaining bit is arithmetic.
