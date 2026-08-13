@@ -1,0 +1,67 @@
+====================================================================================================
+(F) + (SV):  n = 32 census with dyadic-rigidity predictions and the three-place squeeze
+====================================================================================================
+        p  h       N    sym   asym  annealed asym   ratio  crystal pred
+    12289  1  406783  65535 341248       349491.6   0.976         65535
+    12289  2     383    255    128           28.4   4.501           255
+    12289  3     255    255      0            0.0     nan           255
+    65537  1   65535  65535      0        65534.0   0.000         65535
+    65537  2     255    255      0            1.0   0.000           255
+    65537  3     255    255      0            0.0     nan           255
+   786433  1   76031  65535  10496         5461.2   1.922         65535
+   786433  2     255    255      0            0.0     nan           255
+   786433  3     255    255      0            0.0     nan           255
+
+  p = 65537: mu_32 == {+-2^k}: True   (2^16 = -1 mod p, ord(2) = 32)
+  => subset-sum 0 mod p lifts to a signed dyadic integer of |.| < p, hence 0 in Z,
+     hence symmetric; recursively (mu_16 = <4>) the whole tower is rigid.
+  => N(32, 65537, h) must be EXACTLY the crystal count for every h: see table. 
+
+  (SV) three-place squeeze  c*log2(p) + v2(N) <= (m/4)*log2(2|S|):
+                    cell  #asym     |S| histogram (S = A minus -A)  max v2  min slack  viol
+         (32,786433,h=1)  10496              8:8192 10:2048 13:256       5       9.99     0
+          (32,12289,h=2)    128                             12:128      10      13.09     0
+  (slack >= 0 everywhere is the theorem; max v2 measures how much the 2-adic place
+   already bites on realized solutions.)
+
+====================================================================================================
+(D) DEEP-SCALE CLOSURE -- small-scale check, then the prize profile
+====================================================================================================
+  closure predicate (m-form): 4*ceil(h'/2)*log2(p) > m*log2(m)  =>  N_asym(m,h') = 0
+     m   h       p  closed?  asym observed
+    16   1      17    False           3600
+    16   2      17    False            208
+    16   1      97    False            480
+    16   1     193    False            192
+    16   1     257    False              0
+    16   1   12289    False              0
+    16   1   65537     True              0
+    16   2   65537     True              0
+    16   1  786433     True              0
+  (closure never contradicted; where not closed, asym may still vanish -- truth stronger)
+
+  PRIZE PROFILE (n = 2^20, b = 255): scales l = 0..L, L = floor(log2 h);
+  closed scales: l > l* = 1 + log2(min(j, n-j)) - 2hb/n   (s-form)
+      rho    delta       h   L     l*  closed scales  open
+   0.5000  0.46296   38839  15    1.0             15     1
+   0.5000  0.47952   21475  14    9.5              5    10
+   0.5000  0.49608    4110  12   18.0              0    13
+   0.2500  0.71433   37403  15    1.0             14     2
+   0.2500  0.73057   20379  14    9.2              5    10
+   0.2500  0.74680    3355  11   17.4              0    12
+   0.1250  0.84099   35662  15    1.0             14     2
+   0.1250  0.85691   18963  14    9.0              6     9
+   0.1250  0.87284    2265  11   16.9              0    12
+   0.0625  0.90494   34142  15    1.0             15     1
+   0.0625  0.92055   17773  14    8.7              6     9
+   0.0625  0.93616    1405  10   16.3              0    11
+
+  Reading: symmetric descent has NO entry growth (v stays {0, 2^l} = a rescaled
+  subset), so the recursion applies Theorem S at each scale's own level 0 with a
+  clean +-1 object.  The no-go's 4^l ledger afflicts only asymmetric-then-descend
+  paths.  Closure truncates the census from below; at delta_B it closes everything
+  (recovering the height flank within one bit); at r_E it closes nothing.
+
+  DYADIC closure (special fields): scale (m,h') rigid when ord_p(2) = m and
+  2^{m/2} <= p: reaches m <= 2*log2(p) ~ 510, four scales deeper than the S-closure
+  m*log2(m) <= 4*ceil(h'/2)*b, but only on the ord_p(2) = m fiber of fields.
