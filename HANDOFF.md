@@ -28,8 +28,13 @@ whose ramified side is fully computed (Theorems A, V, W) and whose split side is
 *counting torsion points of `μ_n` on a codimension-`h` subvariety `V^{gap} ⊂ 𝔾_m^j`* — Laurent's
 theorem in char 0 (and Theorem A **is** that theorem for `V^{gap}`, computed exactly), unlikely
 intersections in char `p`. That identification names a **third mechanism, Stepanov's method**,
-which is neither Fourier nor height and therefore not covered by the no-go; fetching its exact
-statements is next action #1 (`notes/LIT_RESEARCH_PROMPT_20260813.md`).
+which is neither Fourier nor height and therefore not covered by the no-go. The literature brief
+has since been **executed** (`LITREVIEW_20260813_stepanov_novelty.md`): nothing exists past
+curves/codimension 1, so the third mechanism must be a new theorem; and the **tower round**
+(`TOWER_MASSGAP_20260813.md`) proved the gap diagonalizes along the fold tower (Theorem T), the
+per-level **asymmetry mass gap** (Theorem S: every non-crystal solution carries `≥ p^{2h/n}`
+antisymmetric mass at each asymmetric level, pointwise, every field), and the exact symmetric
+recursion — reducing the census to asymmetric-at-top counts at a single generic scale.
 
 ## 1. Read in this order
 
@@ -41,6 +46,9 @@ statements is next action #1 (`notes/LIT_RESEARCH_PROMPT_20260813.md`).
 | 2 | `notes/CLASSIFICATION_and_geometry_20260813.md` | **The fundamental question**, the geometry (fat point at 2, contact at ∞, the family `Spec ℤ[x]/(x^n−1)`), and Theorem W (the `v₂`-minima classification). |
 | 3 | `notes/DELTA_SANDWICH_20260813.md` | **The sandwich frame**: crystal staircase (proven, `n`-free) vs gas curve; the phase table; the `r' = ρN+1` pin; the unconditional sub-capacity attacks. |
 | 4 | `notes/TRANSVERSALITY_attack_20260813.md` | **The current front**: the provability phase map, the two-mechanism no-go, the measured Fourier floor, the hybrid ledger. |
+| 4b | `notes/TOWER_MASSGAP_20260813.md` | **Newest structure theorems**: Theorem T (gap diagonalizes along the fold tower by `v₂(frequency)`), U″ (Newton floor `\|S\| ≥ h+1` on the asymmetric part), **Theorem S (asymmetry mass gap `‖d_ℓ‖₂² ≥ p^{2h/n}`, every level, every field, pointwise)**, and the exact symmetric recursion `N(n,h) = N(n/2,⌊h/2⌋) + N_asym`. Zero violations, four forced-symmetry predictions confirmed. |
+| 4c | `notes/SUMMARY_elementary_chain_20260813.md` (+ its note map) | The parallel session's elementary chain: T1→gcd→U′→G→mixed cell; two candidate finishes killed; the Padé/Hankel form of the one-chord cell. |
+| 4d | `notes/LITREVIEW_20260813_stepanov_novelty.md` | **The executed literature brief**: Stepanov real at `h=1` (Garcia–Voloch/HBK, not Vyugin–Shkredov); **nothing past curves/codim 1 exists**; char-`p` ZP is conjectural (Leitner); **novelty of (a)+(b) confirmed absent** from CS25/KKH/BCH⁺25/BCI⁺20 (both versions); "BCI⁺20 Lemma 3" = BCH⁺25 Lemma 6.1, J. ACM has no such lemma. |
 | 5 | `notes/AG_KNOTS_GRIDS_ULTRAMETRIC_20260813.md` | **Where the problem lives in mathematics**: S-B″ = torsion points on `V^{gap} ⊂ 𝔾_m^j` (Laurent in char 0, unlikely intersections in char `p`) — and with it the **third mechanism (Stepanov)** that evades the no-go; the ultrametric dictionary (crystal = clopen, V/W tropical, level equipartition). |
 | 6 | `notes/UNIFICATION_moment_map_20260813.md` | One object (moment map; Newton = log), one principle (certificates = places of the product formula), one threshold (pigeonhole), one gap (first vs second moment over places). |
 
@@ -85,6 +93,10 @@ Setup: `ℒ = μ_n ⊂ 𝔽_p^×`, `𝒞 = RS[𝔽_p,ℒ,k]`, `h = j − k`, `r_
 | **AG** | S-B″ = **torsion points of `μ_n` on `V^{gap} ⊂ 𝔾_m^j`** (codim `h`); char 0 = Laurent/Manin–Mumford, and **Theorem A *is* Laurent for `V^{gap}`, computed exactly**; char `p` = unlikely intersections / finite-field Zilber–Pink | **IDENTIFICATION** (exact; unlocks the third mechanism) |
 | **CLOPEN** | crystal = the clopen sets of the 2-adic ultrametric on `μ_{2^b}`; Theorems V/W are the tropical (unique-minimum) half; fold-balance = tree-profile equidistribution | **PROVEN** (restatement, exact) |
 | **EQUIPART** | `N(1−ζ^d) = 2^{n/ord}`, hence `Σ_{i≠j} v₂(ω^i−ω^j) = n·b = v₂(disc(x^n−1))`, **each fold level contributing exactly `n`** | **PROVEN**, verified exactly (n = 16, 32) |
+| **T** | the gap **diagonalizes along the fold tower**: `p_k(A)=0, k≤h` ⟺ per level `ℓ`, odd `k ≤ h/2^ℓ`: odd moments of the difference vector `d_ℓ` vanish (`v₂(k)=ℓ` conditions constrain `d_ℓ` alone); char-0 per-level rigidity is one line (`deg E < deg Φ_m`) | **PROVEN**, 0 mismatches (all 65 535 masks) |
+| **U″** | asymmetric part `S = A\(−A)` has ALL odd power sums ≤ `h` vanishing (not just `e₁`); Newton ⟹ `\|S\| = 0` or `\|S\| ≥ h+1` (`= h+1` only for `h` even) | **PROVEN**; tight at `(17, h=2)` |
+| **S** | **asymmetry mass gap**: `d_ℓ = 0` or `‖d_ℓ‖₂² ≥ p^{4⌈h_ℓ/2⌉/m} ≈ p^{2h/n}` — every level, every field, pointwise (integrality + Parseval/AM–GM on the odd Galois package) | **PROVEN**; 4 forced-symmetry predictions confirmed |
+| **RECUR** | `N(n,j,h) = [j even]·N(n/2,j/2,⌊h/2⌋) + N_asym`; census telescopes to asymmetric-at-top counts across scales | **PROVEN**, verified exactly every cell |
 | **Conjecture MW** | binary minimum distance of `𝒟_h` is `M` (not `h+1`) | **MEASURED 32/32**, open (route: RM tower) |
 | **Threshold law** | accidentals ⟺ `h·log₂p < n(1−1/M)` | **MEASURED 4/4**, open |
 | **Conjecture R** | structure = ramification at 2; gas = split equidistribution | structural half **PROVEN** (V+W); gas half open |
@@ -130,27 +142,34 @@ discriminant `Δ_{n,j,h}` beyond annealed; finite-field VMVT for `μ_n`; BGK can
 
 ## 4. Next actions, in priority order
 
-**Ordering changed 2026-08-13:** the third-mechanism literature moves to the top. Reason: the
-no-go of §3 is proved *against the two mechanisms in hand*, and the AG identification says the
-literature already contains a third one with unconditional instances at our lowest cell. Fetching
-it is cheap and it either supplies the missing tool or removes the last soft option — either way
-it outranks grinding the hybrid.
+**Ordering changed twice on 2026-08-13.** The literature prompt was executed by the parallel
+session (`LITREVIEW_20260813_stepanov_novelty.md`): **novelty of the ceiling results is
+confirmed** (absent from CS25/KKH/BCH⁺25/BCI⁺20, both versions), and **no third mechanism exists
+off the shelf** — every Stepanov-type theorem stops at curves / single equations / one variable;
+char-`p` Zilber–Pink is conjectural. So the third mechanism must be a **new theorem**, and the
+tower round (`TOWER_MASSGAP`) produced its sharpest posed form.
 
-1. **Run the literature research prompt** (`notes/LIT_RESEARCH_PROMPT_20260813.md`) — priority
-   items 1 and 2 first: the **Stepanov / unlikely-intersections family** (Vyugin–Shkredov on
-   linear equations in subgroups; Shkredov's `E_+(H) ≲ |H|^{5/2}`; Chang, Corvaja–Zannier on
-   points of `H × H` on curves) and the **[CS25]/[KKH26] novelty check**. Deliverable: exact
-   statements with hypotheses, so §1's "from memory, fetch to confirm" fences can be discharged
-   or corrected.
-2. **Attempt Stepanov on `V^{gap}`** with the fold as the auxiliary structure (blocked on item 1's
-   exact statements; start at `h = 1`, the case the literature already covers, and see what the
-   published proof's savings become at codimension `h`).
+1. **The Dobrowolski-shaped level attack** (`TOWER_MASSGAP` §5): a level condition is exactly
+   *"`E ∈ ℤ[x]`, `deg E < m/2`, height ≤ `2^ℓ`, `E(w^k) ≡ 0 (mod p)` at the `⌈h_ℓ/2⌉` odd
+   powers `w^k`"* — one variable, one polynomial, vanishing points constrained by `x^m = 1`.
+   Attempt a Stepanov/Dobrowolski hybrid there (auxiliary polynomial exploiting the subgroup
+   relation among the vanishing points, targeting a *count* of such `E` below the box bound).
+   This is strictly cleaner than the `Q_d + f` cell of `SUMMARY_elementary_chain` §8.
+2. **Exploit the mass gap + recursion for counting.** Every non-crystal solution = symmetric
+   tower down to a first asymmetric level carrying a heavy set `S` (`|S| ≥ max(h_ℓ+1, ½p^{2h/n})`,
+   odd power sums vanishing). Count heavy-`S` configurations: the odd-gap problem at forced-large
+   support, where D3-type determinacy and the GV/HBK curve bounds have the most room. The
+   coupling (symmetric part solves the even-gap problem *sourced by* `fold(S)`) is the remaining
+   identity — quantify the source's crystal-direction mass.
 3. **The hybrid: prove the fold-balance lemma.** The route the no-go leaves open *within* the two
    known mechanisms. Precise want: for all but an annealed-small fraction of level-0 solutions,
    `‖ε^{(ℓ)}‖² ≤ poly(n)·s/2^ℓ` for `ℓ` up to `≈ log(δn) − 2H₂(δ)` — then re-run Theorem B′ at
-   depth `ℓ` and recompute `δ_B`.
+   depth `ℓ` and recompute `δ_B`. Restated in tower language: typical towers have per-level
+   difference supports near the annealed profile (Theorem S bounds them *below*; balance bounds
+   them *above*).
 4. **Exhaustive `n = 24`** test of the threshold law (`accidental ⟺ h·log₂p < n(1−1/M)`) — the
-   cheapest decisive experiment on the strip's true shape.
+   cheapest decisive experiment on the strip's true shape. (Note `n = 24` is not a 2-power; the
+   tower results T/U″/S apply verbatim only to the 2-part of the fold; use as an off-family probe.)
 5. **Conjecture MW via the Reed–Muller tower** (self-contained coding theory; the most likely
    near-term full theorem; it is the factor-two making `C(128,64) = 2^{124}` fit the budget).
 6. **The Kesten pattern-theorem round** (`AG_KNOTS_GRIDS_ULTRAMETRIC` §2): prerequisites are
@@ -158,9 +177,10 @@ it outranks grinding the hybrid.
    an always-insertable local pattern). Target: *minimal solutions have a strictly smaller growth
    rate* — a soft form of `m₀ = O(1)`. Expectations bounded: pattern theorems give rate
    separation, not `O(1)`.
-7. **Fetch the circulant-determinant literature** (Dedekind/Newman/Kaiblinger) for the universal
-   discriminant's factorization statistics; and the J. ACM version of BCI⁺20 (old item, still
-   open). Folded into the prompt as items 3–4.
+7. ~~Fetch the circulant-determinant literature; the J. ACM version of BCI⁺20~~ — **done by the
+   lit review**: Newman/Kaiblinger constrain value sets, not fixed-`p` multiplicity statistics
+   (the wanted statement is not in the literature); J. ACM BCI⁺20 has **no Lemma 3** — the
+   attributed lemma is BCH⁺25 Lemma 6.1. Both items closed.
 8. **The cofactor case** (`deg f₁ > |A|`) — needed for any genuine *list-decoding* statement on
    the smooth domain (the ladder is mca-only), and it explains the measured 132 optimum.
 9. **Close FLAG L** (`DERIVATION` §2.2): the degenerate incidence term at rates 1/8, 1/16.

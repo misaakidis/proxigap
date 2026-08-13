@@ -1,0 +1,73 @@
+====================================================================================================
+(A) n = 16 EXHAUSTIVE CENSUS -- diagonalization, Newton floor, mass gap, recursion
+====================================================================================================
+        p  h      N   sym  asym  N(8,h/2)  min|S| U'' floor S thr |S|>=  T ok  S ok
+       17  1   3855   255  3600       255       3         2           2   YES   YES
+       17  2    223    15   208        15       3         3           2   YES   YES
+       17  3     15    15     0        15    None         4           3   YES   YES
+       17  4      3     3     0         3    None         5           3   YES   YES
+        [T equivalence on all 65535 masks, h=2, p=17: 0 mismatches]
+       97  1    735   255   480       255       4         2           2   YES   YES
+       97  2     15    15     0        15    None         3           2   YES   YES
+       97  3     15    15     0        15    None         4           5   YES   YES
+       97  4      3     3     0         3    None         5           5   YES   YES
+      193  1    447   255   192       255       5         2           2   YES   YES
+      193  2     15    15     0        15    None         3           2   YES   YES
+      193  3     15    15     0        15    None         4           7   YES   YES
+      193  4      3     3     0         3    None         5           7   YES   YES
+      257  1    255   255     0       255    None         2           3   YES   YES
+      257  2     15    15     0        15    None         3           3   YES   YES
+      257  3     15    15     0        15    None         4           9   YES   YES
+      257  4      3     3     0         3    None         5           9   YES   YES
+    12289  1    255   255     0       255    None         2           6   YES   YES
+    12289  2     15    15     0        15    None         3           6   YES   YES
+    12289  3     15    15     0        15    None         4          56   YES   YES
+    12289  4      3     3     0         3    None         5          56   YES   YES
+    65537  1    255   255     0       255    None         2           9   YES   YES
+    65537  2     15    15     0        15    None         3           9   YES   YES
+    65537  3     15    15     0        15    None         4         129   YES   YES
+    65537  4      3     3     0         3    None         5         129   YES   YES
+   786433  1    255   255     0       255    None         2          15   YES   YES
+   786433  2     15    15     0        15    None         3          15   YES   YES
+   786433  3     15    15     0        15    None         4         444   YES   YES
+   786433  4      3     3     0         3    None         5         444   YES   YES
+
+  Columns: sym = solutions with d_0 = 0; N(8,h/2) = recursion reference (must equal sym);
+  min|S| over asymmetric solutions vs the two floors (Newton h+1; mass gap p^{4ceil(h/2)/n}/2).
+
+====================================================================================================
+(B) n = 32 MEET-IN-THE-MIDDLE CENSUS -- the mass-gap window at larger p
+====================================================================================================
+        p  h       N    sym   asym  min|S| S thr |S|>=  T ok  S ok
+    12289  1  406783  65535 341248       6           2   YES   YES
+    12289  2     383    255    128      12           2   YES   YES
+    12289  3     255    255      0    None           6   YES   YES
+    65537  1   65535  65535      0    None           3   YES   YES
+    65537  2     255    255      0    None           3   YES   YES
+    65537  3     255    255      0    None           9   YES   YES
+   786433  1   76031  65535  10496       8           3   YES   YES
+   786433  2     255    255      0    None           3   YES   YES
+   786433  3     255    255      0    None          15   YES   YES
+
+  Predictions: (65537, h=3) asymmetric-at-0 needs |S| >= 9; (786433, h=3) needs |S| >= 15 of max 16.
+
+====================================================================================================
+(C) THE MASS GAP AT THE PRIZE  (n = 2^20, b = 255): |S| >= p^{2h/n}/2 per level
+====================================================================================================
+      rho    delta       h   2hb/n    |S| floor
+   0.5000  0.46296   38839   18.89 2^17.9      
+   0.5000  0.47952   21475   10.44 2^9.4       
+   0.5000  0.49608    4110    2.00 2^1.0       
+   0.2500  0.71433   37403   18.19 2^17.2      
+   0.2500  0.73057   20379    9.91 2^8.9       
+   0.2500  0.74680    3355    1.63 2^0.6       
+   0.1250  0.84099   35662   17.35 2^16.3      
+   0.1250  0.85691   18963    9.22 2^8.2       
+   0.1250  0.87284    2265    1.10 2^0.1       
+   0.0625  0.90494   34142   16.61 2^15.6      
+   0.0625  0.92055   17773    8.64 2^7.6       
+   0.0625  0.93616    1405    0.68 2^-0.3      
+
+  Reading: every non-crystal solution on the strip carries, at each level
+  where it is asymmetric at all, an antisymmetric mass of at least p^{2h/n}.
+  Scale-invariant (h_l/m = h/n), so the same floor at every fold depth.
