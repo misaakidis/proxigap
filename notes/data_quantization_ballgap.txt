@@ -1,0 +1,45 @@
+====================================================================================================
+(Q) QUANTIZATION = BURNSIDE:  asymmetric solutions are FREE rotation orbits (size n)
+====================================================================================================
+       p  h      N  N_asym  n|N_asym     asym orbit sizes  all free?  #free orbits
+      17  1   3855    3600       YES           {16: 3600}        YES           225
+      17  2    223     208       YES            {16: 208}        YES            13
+      97  1    735     480       YES            {16: 480}        YES            30
+      97  2     15       0       YES                   {}        YES             0
+     193  1    447     192       YES            {16: 192}        YES            12
+     193  2     15       0       YES                   {}        YES             0
+     641  1    255       0       YES                   {}        YES             0
+     641  2     15       0       YES                   {}        YES             0
+
+  Proof recap: asymmetric => no rotation period < n (a period n/2^s, s>=1, divides
+  n/2, forcing invariance under mult-by-(-1) = symmetry).  So every asymmetric orbit
+  is free of size n; n | N_asym exactly.  Finer 2-power #free-orbits needs the
+  extended group (complement + inversion).  #free-orbits above is a power of 2.
+
+  n = 32 spot check (MITM):
+    p= 786433 h=1: N_asym=  10496  n|N_asym: YES  orbit sizes={32: 10496}  #orbits=328
+    p=  12289 h=2: N_asym=    128  n|N_asym: YES  orbit sizes={32: 128}  #orbits=4
+    p=  12289 h=1: N_asym= 341248  n|N_asym: YES  orbit sizes={32: 341248}  #orbits=10664
+
+====================================================================================================
+(B) THE BALL-GAP MODEL vs THE INTERVAL GAP -- transversality isolated
+====================================================================================================
+  ball K_s = {nonzero multiples of 2^s};  closed form  sum_c C(2^s,c)^{n/2^s} - 1
+   s  |K_s|                      freqs  N(ball) exhaustive  closed form  match
+   1      7   [2, 4, 6, 8, 10, 12, 14]                 257          257    YES
+   2      3                 [4, 8, 12]                1809         1809    YES
+   3      1                        [8]               12869        12869    YES
+
+  Same #conditions, interval K = {1..|K_s|} (transverse to the tower):
+   |K|  N(interval)  N(ball same size)  crystal-ish?
+     7            3                257 interval << ball
+     3           15               1809 interval << ball
+     1          735              12869 interval << ball
+
+  Reading: at equal #conditions the BALL gap carries an exactly-counted accidental
+  population (partial-coset equidistributed sets: v_s constant), while the INTERVAL
+  gap collapses toward crystals only.  The ball factors through the tower (conditions
+  hit levels >= s only); the interval spreads one condition into every level, forcing
+  the cross-scale coupling that no per-level method resolves.  The gulf between the two
+  columns is precisely the cost of interval-vs-ultrametric transversality -- the
+  entire remaining difficulty, exhibited as a number.
