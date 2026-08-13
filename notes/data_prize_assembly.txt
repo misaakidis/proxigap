@@ -1,0 +1,90 @@
+==========================================================================================================
+(A) P1: the freeze flank delta_frozen(b, rho) -- all-levels-frozen => crystal => exact count
+==========================================================================================================
+  n = 2^20;  freeze condition per level: ceil(h_l/2)*b > (m/4)(log2(m/2)+2l)
+       rho    b  delta_frozen       h*
+       0.5  255       0.40625   98,304
+       0.5  192       0.40625   98,304
+       0.5  128       0.31250  196,608
+      0.25  255       0.65625   98,304
+      0.25  192       0.65625   98,304
+      0.25  128       0.56250  196,608
+     0.125  255       0.78125   98,304
+     0.125  192       0.78125   98,304
+     0.125  128       0.68750  196,608
+    0.0625  255       0.84375   98,304
+    0.0625  192       0.84375   98,304
+    0.0625  128       0.75000  196,608
+
+==========================================================================================================
+(B) THE LEVEL TABLE at rho = 1/2, b = 255: the binding level, and P4's pigeonhole-guaranteed accidents
+==========================================================================================================
+
+  --- just above the flank (h = h* - 1, delta = 0.40625):  h = 98,303 ---
+      l         m     h_l  cost=odd*b  height cap  frozen  pigeonhole box  accidents?
+      0 1,048,576  98,303  12,533,760   4,980,736     YES         830,977           -
+      1   524,288  49,151   6,266,880   2,621,440     YES         608,680           -
+      2   262,144  24,575   3,133,440   1,376,256     YES         415,488           -
+      3   131,072  12,287   1,566,720     720,896     YES         267,876           -
+     15        32       2         255         272      NO             256  GUARANTEED
+     16        16       1         255         140     YES             136           -
+    unfrozen levels: [15];  pigeonhole-guaranteed accident levels: [15]
+
+  --- mid-strip:  h = 21,475 ---
+      l         m     h_l  cost=odd*b  height cap  frozen  pigeonhole box  accidents?
+      0 1,048,576  21,475   2,738,190   4,980,736      NO         830,977           -
+      1   524,288  10,737   1,369,095   2,621,440      NO         608,680           -
+      2   262,144   5,368     684,420   1,376,256      NO         415,488           -
+      3   131,072   2,684     342,210     720,896      NO         267,876           -
+      4    65,536   1,342     171,105     376,832      NO         165,295           -
+      5    32,768     671      85,680     196,608      NO          98,670  GUARANTEED
+      6    16,384     335      42,840     102,400      NO          57,436  GUARANTEED
+      7     8,192     167      21,420      53,248      NO          32,791  GUARANTEED
+      8     4,096      83      10,710      27,648      NO          18,438  GUARANTEED
+      9     2,048      41       5,355      14,336      NO          10,241  GUARANTEED
+     10     1,024      20       2,550       7,424      NO           5,632  GUARANTEED
+     11       512      10       1,275       3,840      NO           3,072  GUARANTEED
+     12       256       5         765       1,984      NO           1,664  GUARANTEED
+     13       128       2         255       1,024      NO             896  GUARANTEED
+     14        64       1         255         528      NO             480  GUARANTEED
+    unfrozen levels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];  pigeonhole-guaranteed accident levels: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+  --- strip floor delta_B':  h = 36,994 ---
+      l         m     h_l  cost=odd*b  height cap  frozen  pigeonhole box  accidents?
+      0 1,048,576  36,994   4,716,735   4,980,736      NO         830,977           -
+      1   524,288  18,497   2,358,495   2,621,440      NO         608,680           -
+      2   262,144   9,248   1,179,120   1,376,256      NO         415,488           -
+      3   131,072   4,624     589,560     720,896      NO         267,876           -
+      4    65,536   2,312     294,780     376,832      NO         165,295           -
+      5    32,768   1,156     147,390     196,608      NO          98,670           -
+      6    16,384     578      73,695     102,400      NO          57,436           -
+      7     8,192     289      36,975      53,248      NO          32,791           -
+      8     4,096     144      18,360      27,648      NO          18,438  GUARANTEED
+      9     2,048      72       9,180      14,336      NO          10,241  GUARANTEED
+     10     1,024      36       4,590       7,424      NO           5,632  GUARANTEED
+     11       512      18       2,295       3,840      NO           3,072  GUARANTEED
+     12       256       9       1,275       1,984      NO           1,664  GUARANTEED
+     13       128       4         510       1,024      NO             896  GUARANTEED
+     14        64       2         255         528      NO             480  GUARANTEED
+     15        32       1         255         272      NO             256  GUARANTEED
+    unfrozen levels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];  pigeonhole-guaranteed accident levels: [8, 9, 10, 11, 12, 13, 14, 15]
+
+==========================================================================================================
+(C) THE KNIFE EDGE: pigeonhole box vs demand cost at the deep levels, mid-strip (bits)
+==========================================================================================================
+    l = 11: box =   3072.1 bits vs cost =   1275.0 bits   margin =   +1797.1   ACCIDENTS GUARANTEED
+    l = 12: box =   1664.0 bits vs cost =    765.0 bits   margin =    +899.0   ACCIDENTS GUARANTEED
+    l = 13: box =    896.0 bits vs cost =    255.0 bits   margin =    +641.0   ACCIDENTS GUARANTEED
+    l = 14: box =    480.0 bits vs cost =    255.0 bits   margin =    +225.0   ACCIDENTS GUARANTEED
+  the prize parameters sit ON the pigeonhole edge of the deep tower (margins of a few bits either way).
+
+==========================================================================================================
+(D) THE OTHER FLANK AND THE BRACKET (rho = 1/2, b = 255, budget 2^-128)
+==========================================================================================================
+  gas/budget radius: annealed 2^n/p^h <= 2^-128 <=> h >= (n+128)/b  =>  r_E' = 0.496078
+  freeze flank (this round, unconditional):  delta_frozen = 0.40625
+
+  THE PIN:  delta*(prize point) is in [0.40625, 0.49608]  --
+    below 0.40625: PROVED  (all-levels freeze => crystals only => exact census => within budget);
+    above 0.49608: PROVED  (banked ladder conflicts + counting push epsilon_mca past the budget);
+    in between: the strip, width 0.08983 (94,191 rows), IRREDUCIBLY a counting problem by P4.
