@@ -1,0 +1,98 @@
+========================================================================================================
+(A) W7: the annealed value is a LOWER bound for the total mass  (positivity of the paired Fourier transform)
+========================================================================================================
+  identity  3 + 4cos t + 2cos 2t = (1 + 2cos t)^2  checked to 1.78e-15 on 997 points -> every frequency term is a square.
+            p         T(p)  annealed total  T/annealed  >= 1 ?
+           97      443,841       443,780.6      1.0001     YES
+          257      187,201       167,497.0      1.1176     YES
+          641       68,641        67,155.6      1.0221     YES
+        3,329       15,009        12,930.8      1.1607     YES
+       12,289        7,073         3,502.9      2.0192     YES
+       65,537        6,561           656.8      9.9889     YES
+      786,433        6,561            54.7    119.8648     YES
+
+========================================================================================================
+(B) THE STRONG PER-PRIME CLAIM  A(p) <= annealed(p): complete check at N = 16 up to the height ceiling
+========================================================================================================
+  height ceiling (max |Norm|) = 614,656;  primes = 1 mod 16 dividing at least one norm: 536
+  A(p) computed EXACTLY for all 536 of them (every other prime = 1 mod 16 has A(p) = 0).
+
+  EXCEPTIONS to A(p) <= annealed(p):  35
+            p         A(p)     annealed    ratio  ord_p(2)  N | ord?
+          257      180,640    167,471.4   1.0786        16 YES -- mu_N = <2>
+        1,217       37,024     35,365.8   1.0469       152        no
+        2,273       22,624     18,935.4   1.1948       568        no
+        2,689       18,464     16,006.0   1.1536       224        no
+        4,177       10,400     10,304.1   1.0093        87        no
+        7,793        5,856      5,522.9   1.0603      1948        no
+        8,081        5,664      5,326.1   1.0634      1010        no
+        8,209        5,312      5,243.0   1.0132      2052        no
+        9,377        4,896      4,590.0   1.0667      2344        no
+        9,473        4,800      4,543.5   1.0565      2368        no
+       11,057        4,032      3,892.6   1.0358      2764        no
+       12,577        3,456      3,422.1   1.0099      1572        no
+       13,009        3,456      3,308.5   1.0446      2168        no
+       13,681        3,456      3,146.0   1.0985      6840        no
+       15,073        3,168      2,855.4   1.1095       314        no
+       25,889        2,784      1,662.5   1.6746      3236        no
+       38,177        1,152      1,127.4   1.0218     19088        no
+       40,433        1,152      1,064.5   1.0822      2527        no
+       40,801        1,152      1,054.9   1.0921     20400        no
+       41,281        1,152      1,042.6   1.1049     20640        no
+       41,681        1,152      1,032.6   1.1156     10420        no
+       42,017        1,152      1,024.4   1.1246     21008        no
+       42,193        1,056      1,020.1   1.0352      1758        no
+       42,337        1,152      1,016.6   1.1332     21168        no
+       44,753        1,152        961.7   1.1978     22376        no
+       47,681        1,152        902.7   1.2762     23840        no
+       54,721          864        786.5   1.0985       380        no
+       55,681          864        773.0   1.1178     13920        no
+       64,817          864        664.0   1.3012      8102        no
+       67,409          864        638.5   1.3532      4213        no
+       71,761          864        599.8   1.4406      1495        no
+       78,929          864        545.3   1.5844     19732        no
+      115,057          384        374.1   1.0265     57528        no
+      116,177          384        370.5   1.0365     29044        no
+      122,497          384        351.4   1.0929      5104        no
+  => the strong per-prime claim is FALSE: 35 of 536 carriers violate it (6.5%), ratios 1.009-1.675.
+     Dyadic registration explains only 1 of them (p = 257, where mu_N = <2>): the hypothesis that the exceptions ARE the
+     registered primes is REFUTED.  The mechanism is quantization: A(p) is supported on a coarse value set, so it
+     cannot track a smooth 1/p curve and overshoots near the crossover.  Distinct A(p) values among carriers p >= 10^4:
+       [32, 64, 96, 128, 160, 192, 256, 288, 384, 416, 480, 512, 544, 576, 640, 672, 704, 768, 864, 896, 960, 992, 1024, 1056, 1152, 1216, 1248, 1280, 1344, 1408, 1440, 1536, 1632, 1664, 1728, 1792, 1920, 2016, 2112, 2208, 2304, 2368, 2784, 2880, 3168, 3232, 3456, 3488, 3648, 4032, 4096]
+
+========================================================================================================
+(E) W6' LOCALIZED: the tail bound, which PROVES the collapse above the Mahler scale
+========================================================================================================
+  sum_{p >= P} A(p) log p  <=  (1/phi(N)) sum_{u : |Norm| >= P} log|Norm(alpha_u)|   -- only eligible members can carry
+             P   measured tail   W6-prime bound   annealed tail  bound/annealed  proves <= ?
+         1,000      11,704,659       28,524,791      33,766,260          0.8448          YES
+         3,000       6,998,835       20,932,746      28,372,745          0.7378          YES
+        10,000       3,030,164       10,410,320      22,108,016          0.4709          YES
+        30,000         807,235        3,650,940      16,147,351          0.2261          YES
+       100,000          76,796          444,300       9,696,486          0.0458          YES
+       300,000           3,267           15,676       3,849,368          0.0041          YES
+
+========================================================================================================
+(C) W6 VERIFIED: the arithmetic-mass bound, with exact constants
+========================================================================================================
+  measured   sum_p A(p) log p              =       31,710,783.9
+  W6 bound   sum_u log|alpha_u|            =       39,058,555.0   (holds: YES)
+  Jensen     (3^N/2) log(2N/3)             =       50,948,454.9   (holds: YES)
+  annealed aggregate over p <= ceiling     =       54,254,202.5
+  ratios:  measured/annealed = 0.5845;   W6 bound/annealed = 0.7199;   Jensen/annealed = 0.9391
+  exceptional set: sum over exceptions of (log p)/p = 0.0490   vs the W6 ceiling 0.9074   (total over all p = 1 mod 16 below the ceiling: 1.2605)
+
+========================================================================================================
+(D) WHERE THE RATIO TURNS OVER: the Mahler scale
+========================================================================================================
+  predicted typical norm  (2N/3)^{N/4} = 12,945;  measured median norm = 9,826
+                p band  #carriers        sum A  sum annealed    ratio  p / typical
+                16-299          6    3,907,376   3,925,440.8   0.9954         0.01
+               300-999         13      960,976   1,025,709.3   0.9369         0.04
+           1,000-2,999         30      633,760     725,467.7   0.8736         0.13
+           3,000-9,999         92      465,952     731,358.5   0.6371         0.42
+         10,000-29,999        199      229,600     611,558.0   0.3754         1.34
+         30,000-99,999        156       68,096     591,999.6   0.1150         4.23
+       100,000-614,656         40        6,464     781,840.0   0.0083        19.15
+  the collapse begins exactly where p reaches the typical norm: a HEIGHT effect.
+  at prize scale (N = 2^19, p ~ 2^255) the typical norm is 2^{~2.4e6}, so p sits far BELOW it: this mechanism is inactive there.
