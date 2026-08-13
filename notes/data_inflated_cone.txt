@@ -1,0 +1,106 @@
+============================================================================================================
+(A) NOT A CONE, BUT A CONVEX BODY -- AND A PARABOLOID NEAR THE RAY
+============================================================================================================
+  scale test: x -> 2x multiplies prod x_t by 2^m = 256 and sum x_t^2 by 4.  A cone would be invariant; A is not.
+  convexity (chord test on 200,000 random pairs):  D(midpoint) > mean(D) in 0 cases   -- 0 = convex, as proved
+
+  the paraboloid law  D = ||u-1||^2/(2 ln 2) + O(||u-1||^3):
+       ||u-1|| range    members   median D    median rel err of the quadratic law
+        [0.00, 0.25)        128     0.0298                                 0.0026
+        [0.25, 0.50)      2,842     0.1172                                 0.0179
+        [0.50, 1.00)     22,506     0.5054                                 0.0840
+        [1.00, 2.00)    153,102     2.3404                                 0.2326
+        [2.00, 4.00)    201,902     6.8539                                 0.2466
+       [4.00, 99.00)      9,664    16.6885                                 0.1987
+  The law is exact to first order near the ray and degrades outward: the region is PARABOLIC where it matters
+  (the empty-limit, i.e. the freeze flank) and only becomes cone-like far from the ray.
+
+============================================================================================================
+(B) THE INFLATION EXPONENT: cross-section ~ theta^{(m-1)/2} (ball / paraboloid) vs theta^{m-1} (true cone)
+============================================================================================================
+       theta |  continuous model   slope |  ternary catalogue   slope   excess
+      0.0625 |         5.000e-07     nan |          8.708e-03     nan    17416x
+      0.1250 |         8.500e-06    4.09 |          1.236e-02    0.51     1454x
+      0.2500 |         9.200e-05    3.44 |          1.776e-02    0.52      193x
+      0.5000 |         8.775e-04    3.25 |          3.828e-02    1.11       44x
+      1.0000 |         8.205e-03    3.23 |          9.095e-02    1.25       11x
+      2.0000 |         6.038e-02    2.88 |          2.197e-01    1.27        4x
+      4.0000 |         3.010e-01    2.32 |          4.624e-01    1.07        2x
+      8.0000 |         7.793e-01    1.37 |          7.874e-01    0.77        1x
+  predicted slopes:  paraboloid/ball (m-1)/2 = 3.5      true cone m-1 = 7
+  The continuous model converges to the PARABOLOID exponent, not the cone exponent: the region inflates like
+  sqrt(theta), so a ray-on-cone picture undercounts its cross-section by a full factor of theta^{(m-1)/2}.
+
+  AND THE CATALOGUE IS NOT GENERIC.  It carries an ATOM exactly on the ray: weight 0.00840 at D = 0 (480 members),
+  against measure zero in the continuous model.  That atom is why the 'excess' column runs into the hundreds --
+  ternary vectors are far flatter than random spectra, and the flatness excess IS the accident excess seen in
+  DIVISIBILITY_HALF panel A (true count 35-75% above annealed).
+
+============================================================================================================
+(C) IS THE BOUNDARY A HYPERBOLOID?  Exactly at m = 2; a degree-m surface, not a quadric, for m > 2
+============================================================================================================
+       m  #quadric monomials    best-fit residual (smallest singular value)   is a quadric?
+       2                   6                                      2.597e-15             YES
+       3                  10                                      2.272e-02              no
+       4                  15                                      2.054e-02              no
+       6                  28                                      1.198e-02              no
+       8                  45                                      9.099e-03              no
+  m = 2 is the classical circle-and-rectangular-hyperbola picture.  For m > 2 the surface prod x_t = p has
+  algebraic degree m, so no quadric contains it: 'hyperboloid' is the right word only in the plane.
+
+============================================================================================================
+(D) WHAT CONVEXITY BUYS: every supporting half-space is a certificate.  Is the AM-GM one the best?
+============================================================================================================
+  A log-linear test is  sum_t lambda_t y_t >= c(lambda),  y_t = log|sigma_t|^2, lambda in the simplex, c(lambda) the exact
+  minimum over the convex region (KKT).  Uniform lambda IS the banked AM-GM/cone bound.  Power = fraction of the
+  catalogue certified NON-carrier.  Validity = no true carrier is ever excluded (must be 0).
+
+    p = 12,289
+                                    lambda   power (excluded)   valid?  carriers excluded
+         uniform (AM-GM / the banked cone)           0.835360      yes                  0
+                             perturbed 10%           0.774081      yes                  0
+                             perturbed 30%           0.677729      yes                  0
+                             perturbed 60%           0.707414      yes                  0
+                single embedding (extreme)           0.548050      yes                  0
+               Galois-breaking (0.30/0.02)           0.646877      yes                  0
+
+    p = 40,961
+                                    lambda   power (excluded)   valid?  carriers excluded
+         uniform (AM-GM / the banked cone)           0.960570      yes                  0
+                             perturbed 10%           0.939109      yes                  0
+                             perturbed 30%           0.899890      yes                  0
+                             perturbed 60%           0.911989      yes                  0
+                single embedding (extreme)           0.835970      yes                  0
+               Galois-breaking (0.30/0.02)           0.886588      yes                  0
+
+    p = 65,537
+                                    lambda   power (excluded)   valid?  carriers excluded
+         uniform (AM-GM / the banked cone)           0.983774      yes                  0
+                             perturbed 10%           0.972889      yes                  0
+                             perturbed 30%           0.953847      yes                  0
+                             perturbed 60%           0.959435      yes                  0
+                single embedding (extreme)           0.923898      yes                  0
+               Galois-breaking (0.30/0.02)           0.947408      yes                  0
+
+  THE THEOREM BEHIND THE TABLE.  For uniform lambda the statistic IS (2/m) log|N| and the threshold IS (2/m) log p,
+  so the uniform test is not an inequality bounding the region -- it is the region's DEFINITION, hence LOSSLESS.  Every
+  non-uniform lambda defines a half-space strictly containing the body, hence is strictly weaker; the table only
+  quantifies by how much.  Uniform is also the unique Galois-equivariant weight (the Galois group acts simply
+  transitively on the 8 embeddings, so its only fixed direction is the flat ray).  Consequence: there is ZERO
+  slack to recover on the geometric side.  The banked cone bound is not a lossy relaxation of the accident
+  condition -- it is that condition, exactly.  All remaining loss is in the step from 'lies in the body' to 'divides'.
+
+============================================================================================================
+(E) BOUNDARY LAYER OR BULK?  Where inside the convex body do the carriers actually sit?
+============================================================================================================
+           p  #carriers   median log2(|N|/p)  median log2|N|/log2 p  frac within 1 bit      max
+          97     30,784                 6.60                   2.00              0.083     12.1
+         641      4,864                 4.09                   1.44              0.289      8.2
+       3,329      1,152                 0.00                   1.00              0.667      5.1
+      12,289        128                 0.00                   1.00              1.000      0.0
+  The last column of the ledger is the RATIO of available norm to required norm.  At the prize point that ratio is
+  1.9 (5.24M bits available vs 2.74M required, CONCENTRATION_139 sec.C) -- which is the p = 97 row, ratio 2.00, NOT the
+  p = 12,289 row.  So at the prize's operating point carriers sit DEEP in the bulk (only 8% within one bit of the
+  boundary): the convex body's VOLUME is the relevant functional and surface/isoperimetric heuristics have nothing
+  to bite on.  The boundary layer only takes over at the very top of the height range (p = 12,289: every carrier has
+  |N| = p exactly), which is the frozen flank, not the strip.
