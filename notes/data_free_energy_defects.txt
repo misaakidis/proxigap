@@ -1,0 +1,90 @@
+============================================================================================================
+(A) THE MEASURED LANDSCAPE AT n = 32:  exact counts by defect class (l, sigma) vs the annealed functional
+============================================================================================================
+
+  p = 12289, h = 1:  N = 406,783,  crystal = 65,535,  defects = 341,248
+      l  sigma     measured  annealed model  meas/model floor sigma_min
+      0      6       65,536        42,705.9       1.535               2
+      0      7       81,920        61,008.4       1.343               2
+      0      8       49,152        68,634.4       0.716               2
+      0      9       69,632        61,008.4       1.141               2
+      0     10       40,960        42,705.9       0.959               2
+      0     11       20,480        23,294.1       0.879               2
+      0     12        9,216         9,705.9       0.950               2
+      0     13        3,328         2,986.4       1.114               2
+      0     14        1,024           639.9       1.600               2
+    aggregate over populated cells: measured 341,248 vs model 312,689  (ratio 1.091)
+
+  p = 12289, h = 2:  N = 383,  crystal = 255,  defects = 128
+      l  sigma     measured  annealed model  meas/model floor sigma_min
+      0     12          128             0.8     162.066               2
+    aggregate over populated cells: measured 128 vs model 1  (ratio 162.066)
+
+  p = 97, h = 1:  N = 44,278,047,  crystal = 65,535,  defects = 44,212,512
+      l  sigma     measured  annealed model  meas/model floor sigma_min
+      0      3      524,288       378,352.2       1.386               1
+      0      4    1,179,648     1,229,644.5       0.959               1
+      0      5    2,621,440     2,951,146.9       0.888               1
+      0      6    5,537,792     5,410,436.0       1.024               1
+      0      7    8,028,160     7,729,194.2       1.039               1
+      0      8    8,601,600     8,695,343.5       0.989               1
+      0      9    7,602,176     7,729,194.2       0.984               1
+      0     10    5,453,824     5,410,436.0       1.008               1
+      0     11    2,974,720     2,951,146.9       1.008               1
+      0     12    1,217,536     1,229,644.5       0.990               1
+      0     13      377,600       378,352.2       0.998               1
+      0     14       82,432        81,075.5       1.017               1
+      0     15       10,624        10,810.1       0.983               1
+      0     16          672           675.6       0.995               1
+    aggregate over populated cells: measured 44,212,512 vs model 44,185,452  (ratio 1.001)
+
+  p = 97, h = 2:  N = 455,743,  crystal = 255,  defects = 455,488
+      l  sigma     measured  annealed model  meas/model floor sigma_min
+      0      3        5,376         3,900.5       1.378               1
+      0      4       11,136        12,676.7       0.878               1
+      0      5       27,264        30,424.2       0.896               1
+      0      6       58,112        55,777.7       1.042               1
+      0      7       81,472        79,682.4       1.022               1
+      0      8       88,000        89,642.7       0.982               1
+      0      9       80,832        79,682.4       1.014               1
+      0     10       56,000        55,777.7       1.004               1
+      0     11       27,776        30,424.2       0.913               1
+      0     12       15,552        12,676.7       1.227               1
+      0     14        2,816           835.8       3.369               1
+      0     16          672             7.0      96.479               1
+      1      4          256           184.7       1.386               2
+      1      5          128           147.8       0.866               2
+      1      6           64            73.9       0.866               2
+      1      7           32            21.1       1.516               2
+    aggregate over populated cells: measured 455,488 vs model 451,936  (ratio 1.008)
+
+============================================================================================================
+(B) THE FUNCTIONAL AT PRIZE SCALE  (n = 2^20, b = 255, rho = 1/2): barrier landscape per scale
+============================================================================================================
+
+  delta_B': delta = 0.46472, h = 36,994
+      l         m     h_l  sigma_min (floor)  argmax sigma  max F (bits)  margin to budget
+      0 1,048,576  36,994            130,430       262,144     -8.38e+06          8.39e+06
+      2   262,144   9,248            130,343        65,536      -2.1e+06           2.1e+06
+      5    32,768   1,156 >m/2 (ALL FORBIDDEN)         8,192     -2.62e+05          2.62e+05
+      8     4,096     144 >m/2 (ALL FORBIDDEN)         1,024     -3.26e+04          3.28e+04
+     11       512      18 >m/2 (ALL FORBIDDEN)           128     -4.08e+03          4.21e+03
+     14        64       2 >m/2 (ALL FORBIDDEN)            16          -449               576
+    reading: F max sits at bulk sigma (~2/3 of m/2), scales as 1/2^l ->
+    the dominant defect is bulk-amorphous at the TOP scale; conditionally
+    (D1+D2) every cell is under budget by ~|F| bits.
+
+  mid-strip: delta = 0.47952, h = 21,475
+      l         m     h_l  sigma_min (floor)  argmax sigma  max F (bits)  margin to budget
+      0 1,048,576  21,475                698       262,144     -4.43e+06          4.43e+06
+      2   262,144   5,368                697        65,536     -1.11e+06          1.11e+06
+      5    32,768     671                704         8,192     -1.38e+05          1.38e+05
+      8     4,096      83                704         1,024     -1.71e+04          1.72e+04
+     11       512      10 >m/2 (ALL FORBIDDEN)           128     -2.04e+03          2.17e+03
+     14        64       1 >m/2 (ALL FORBIDDEN)            16          -194               321
+    reading: F max sits at bulk sigma (~2/3 of m/2), scales as 1/2^l ->
+    the dominant defect is bulk-amorphous at the TOP scale; conditionally
+    (D1+D2) every cell is under budget by ~|F| bits.
+
+  near r_E: delta = 0.4956, h = 4,614
+      l         m     h_l  sigma_min (floor)  argmax sigma  max F (bits)  margin to budget
