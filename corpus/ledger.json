@@ -20303,6 +20303,16 @@
         "ACC.THETASTAR"
       ],
       "edges": []
+    },
+    "HALO.IDENTITY.REGISTERED.SCREENS.ARE.OPTICALLY.FLAT": {
+      "id": "HALO.IDENTITY.REGISTERED.SCREENS.ARE.OPTICALLY.FLAT",
+      "statement": "THE HALO IDENTITY: on a strictly registered screen the full-domain flat-weight frequency landscape is EXACTLY flat at unit brightness, and the count is pinned. Statement: for u(xi) = prod_{x in mu_N} 2cos(2 pi xi x / p) with N | p-1 even, (a) u(c xi) = u(xi) for every c in mu_N, so EVERY screen diffracts in at most (p-1)/N rings -- measured saturated (degeneracy exactly 1.0, speckle across rings) on every generic screen tested, refining V.PHYSICS.FRESNEL to ring resolution; (b) if 2 in mu_N (ord_p(2) | N, STRICT registration) then u(xi) = +1 for EVERY xi != 0, hence W(mu_N, {1}) = (2^N + p - 1)/p EXACTLY. Proof: sum_{mu_N} x = 0 mod p gives u(xi) = prod_{c in C}(1 + zeta_p^c), C = 2 xi mu_N; 2 in mu_N makes c -> 2c a permutation of C, and the doubling telescope prod(1+zeta^c) = prod(1-zeta^{2c})/(1-zeta^c) closes to 1. Verified at (N,p) = (32,257),(32,65537),(16,17),(16,257): u = +1 at every nonzero frequency (max deviation 2.3e-11 over 65,536 frequencies); at (32,65537) the count is W = 2^{16} on the nose. TWO PRE-REGISTRATIONS CORRECTED BY THE DATA: (i) 641 (ord 64 = 2N, registered in the Z-lift sense) shows NO halo -- 20 rings, 20 classes -- so the halo identity and dyadic-registration rigidity are TWO DISTINCT registered-screen phenomena, previously conflated; (ii) the \"Fermat law\" guess is EQUIVALENT to the proved condition at 2-power N, not competing: ord_p(2) | N iff p | 2^N - 1, and 2^(2^k) - 1 = prod of Fermat numbers, so the strictly registered primes of a 2-power domain are exactly the Fermat primes dividing 2^N - 1. CROSS-LINK BANKED: T3.DELINEATION's melting boundary 1/(f gamma) and the 2026-08-13 phase-matching supply law P[q | N(eps)] = 1 - (1 - q^-f)^(L/f) (notes/HARMONICS_NONLINEAR_20260813.md, verified across f = 1,2,4,8) are the SAME angular lever measured twice: f = ord(q) is the Frobenius orbit length on the odd (angular) part of the moment index k = 2^a u, on which Frobenius acts purely angularly (a fixed) and the fold purely radially (u fixed), commuting exactly. The prize pins both dials to the hard end: f = 1 (maximal angular degeneracy) and n = 2^b (maximal radial tower). SYNTHESIS FENCE: every proved bound in the program is a Galois/angular AVERAGE (capacity S_B-invariant, W6's first step, the powder sum), while every failed sharp statement (the 35 per-prime A(p) violations, quantized in multiples of 32) lives in the angular variable those tools integrate out -- the program owns the powder diffractogram and lacks single-crystal goniometry. Bit-gain on the strip: 0 (one support, an exact pin, not a bound). Home: notes/ANGULAR_RADIAL_HALO_20260813.md, experiments/halo_rings_20260813.py, data notes/data_halo_rings.txt.",
+      "status": "THM",
+      "home": "notes/ANGULAR_RADIAL_HALO_20260813.md",
+      "object": "W(S,D) primitive",
+      "track": "census",
+      "technique": "doubling telescope on cyclotomic units; mu_N ring invariance; exact landscape census registered vs generic",
+      "edges": []
     }
   }
 }

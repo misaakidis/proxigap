@@ -1,0 +1,37 @@
+============================================================================================================
+THE HALO TEST at N = 32: ring structure of |u(xi)| over xi != 0, registered vs generic screens
+============================================================================================================
+  ring bound: #distinct |u| <= (p-1)/32 + 1 always (mu_N-invariance); the halo/speckle contrast is value degeneracy.
+
+        p  ord_p(2)  2 in mu_N   #rings  #distinct |u| classes  degeneracy  top-class mass
+      257        16        YES        8                      1         8.0           1.000
+      353        88         no       11                     11         1.0           0.995
+      449       224         no       14                     14         1.0           0.975
+      577       144         no       18                     18         1.0           0.990
+      641        64         no       20                     20         1.0           0.933
+      769       384         no       24                     24         1.0           0.904
+    1,153       288         no       36                     36         1.0           0.643
+   65,537        32        YES    2,048                      1      2048.0           1.000
+   40,961    10,240         no    1,280                  1,280         1.0           0.343
+   61,441     5,120         no    1,920                  1,920         1.0           0.298
+
+  reading: degeneracy = rings per magnitude class. A halo is degeneracy >> 1 with top-class mass O(1);
+  speckle is degeneracy ~ 1 (every ring its own brightness).
+  641 (ord 64, 2 NOT in mu_32) is dyadically registered in the ord | 2N sense and shows NO halo:
+  the halo condition is STRICT registration ord | N -- proved by the doubling telescope (see note).
+
+============================================================================================================
+FOLLOW-UP: the exact ring value on strictly registered screens (halo identity), and the law at N = 16
+============================================================================================================
+  N= 32 p=   257  ord_p(2)=   16  2 in mu_N: YES  u(xi)=+1 for all xi!=0: YES  max|u-round|=2.08e-14  W=(2^N+p-1)/p=16,711,936 vs annealed 16,711,935.0
+  N= 32 p= 65537  ord_p(2)=   32  2 in mu_N: YES  u(xi)=+1 for all xi!=0: YES  max|u-round|=2.33e-11  W=(2^N+p-1)/p=65,536 vs annealed 65,535.0
+  N= 16 p=    17  ord_p(2)=    8  2 in mu_N: YES  u(xi)=+1 for all xi!=0: YES  max|u-round|=5.33e-15  W=(2^N+p-1)/p=3,856 vs annealed 3,855.1
+  N= 16 p=    97  ord_p(2)=   48  2 in mu_N: no   u(xi)=+1 for all xi!=0: NO  max|u-round|=3.04e-01  (#distinct magnitude classes: 6)
+  N= 16 p=   193  ord_p(2)=   96  2 in mu_N: no   u(xi)=+1 for all xi!=0: NO  max|u-round|=4.81e-01  (#distinct magnitude classes: 12)
+  N= 16 p=   257  ord_p(2)=   16  2 in mu_N: YES  u(xi)=+1 for all xi!=0: YES  max|u-round|=3.06e-14  W=(2^N+p-1)/p=256 vs annealed 255.0
+  N= 16 p=   449  ord_p(2)=  224  2 in mu_N: no   u(xi)=+1 for all xi!=0: NO  max|u-round|=4.43e-01  (#distinct magnitude classes: 28)
+  N= 16 p=   577  ord_p(2)=  144  2 in mu_N: no   u(xi)=+1 for all xi!=0: NO  max|u-round|=4.95e-01  (#distinct magnitude classes: 36)
+
+  the identity: u(xi) = prod_(c in C)(1+zeta^c), C = 2 xi mu_N;  2 in mu_N => c -> 2c permutes C =>
+  prod(1+zeta^c) = prod(1-zeta^(2c))/(1-zeta^c) = 1 exactly.  Hence W(mu_N,{1}) = (2^N + p - 1)/p.
+  At 2-power N strict registration <=> p is a Fermat prime, since 2^(2^k)-1 = prod of Fermat numbers.
