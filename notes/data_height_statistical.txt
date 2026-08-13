@@ -1,0 +1,33 @@
+========================================================================================================
+HEIGHT USED STATISTICALLY  (n = 2^20, b = 255, budget 2^127)
+========================================================================================================
+  delta_B   : old pointwise height flank, |Res| <= s^{n/2}, s = min(j, n-j)
+  delta_B'  : sharpened -- separate the deterministic character, |Res| <= j*sigma^{(n-1)/2}
+  delta_LD  : large-deviation count  C(n,j)*exp(-n I(x_req)) <= 2^127
+  r_E       : the gas flank
+
+      rho   delta_B delta_B prime  delta_LD  delta_typ       r_E  old strip  new strip  closed
+   0.5000   0.46296    0.46472   0.46489    0.46635   0.49608    0.03312    0.03119   5.8%
+   0.2500   0.71433    0.71529   0.71550    0.71693   0.74680    0.03247    0.03130   3.6%
+   0.1250   0.84099    0.84148   0.84179    0.84314   0.87284    0.03186    0.03105   2.5%
+   0.0625   0.90494    0.90523   0.90566    0.90691   0.93616    0.03122    0.03049   2.3%
+
+  The counting bound along the strip at rho = 1/2 (how the mechanism dies):
+      delta     x_req   I(x_req)   log2 C(n,j)   log2 bound  vs budget
+    0.46400    0.2547        inf     1.045e+06         -inf      UNDER
+    0.46472    0.0000        inf     1.045e+06         -inf      UNDER
+    0.46500   -0.0991     0.4733     1.045e+06    3.288e+05       over
+    0.46550   -0.2760     0.1104     1.045e+06    8.779e+05       over
+    0.46600   -0.4528     0.0140     1.045e+06    1.024e+06       over
+    0.46635   -0.5767     0.0000     1.045e+06    1.045e+06       over
+    0.46700   -0.8066     0.0000     1.045e+06    1.045e+06       over
+    0.47000   -1.8679     0.0000     1.046e+06    1.046e+06       over
+    0.48000   -5.4049     0.0000     1.047e+06    1.047e+06       over
+    0.49608  -11.0908     0.0000     1.049e+06    1.049e+06       over
+
+  x_req >= 0 is impossible (mean log E <= 0 when mean E = 1): those delta are
+  EMPTY by the sharpened pointwise bound (delta <= delta_B').  As delta grows,
+  x_req falls toward the typical -gamma = -0.5772; at delta_typ the requirement
+  becomes typical, I = 0, and the count degrades to the trivial C(n,j).
+  So the statistical height mechanism lives ONLY on (delta_B', delta_typ), and
+  delta_LD is where inside that window the count first exceeds the budget.
