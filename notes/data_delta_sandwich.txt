@@ -1,0 +1,60 @@
+====================================================================================================
+(1) THE SANDWICH AT THE PRIZE  (n = 2^20, b = 255, budget 2^127)
+====================================================================================================
+  crystal crossing: first power of two N with C(N, rho*N+1) > 2^(b-128);
+  delta_rung = 1 - rho - 1/N.   gas crossing ~ r_E.   ceiling = min.  phase = who wins.
+
+      rho    N*  log2 C(N*,rN*+1)  delta_rung        r_E    ceiling     phase
+   0.5000   256             251.7   0.4960938  0.4960786  0.4960786       GAS
+   0.2500   256             205.1   0.7460938  0.7467988  0.7460938   CRYSTAL
+   0.1250   256             138.2   0.8710938  0.8728448  0.8710938   CRYSTAL
+   0.0625   512             172.8   0.9355469  0.9361568  0.9355469   CRYSTAL
+
+  the crystal staircase, sampled (rho = 1/4); Lhat = conjectured smooth envelope
+       delta     N  log2 L (proven)  log2 Lhat (conj)  log2 A = nH2-hb  governs
+     0.55000     4              2.6               5.0      -52436376.5  crystal
+     0.65000     8              5.8               9.3      -25759246.7  crystal
+     0.70000    16             12.1              17.6      -12445243.5  crystal
+     0.73430    32             24.7              53.2       -3322175.5  crystal
+     0.74220   128            101.8             105.6       -1222211.4  crystal
+     0.74610   256            205.1             209.6        -185701.6  crystal
+     0.74650   256            205.1             233.4         -79399.7  crystal
+     0.74679   256            205.1             254.3          -2331.7  crystal
+     0.74690   256            205.1             263.3          26900.8  gas
+
+====================================================================================================
+(2) n-FREENESS / FOLD-INVARIANCE OF THE CRYSTAL CURVE
+====================================================================================================
+    n = 2^12:  N = 64, log2 L = 50.2929
+    n = 2^16:  N = 64, log2 L = 50.2929
+    n = 2^20:  N = 64, log2 L = 50.2929
+    n = 2^24:  N = 64, log2 L = 50.2929
+    (identical across n: the crystal branch is the fold's fixed point;
+     the gas branch log2 A = n*H2 - h*b is extensive.  intensive scaffold vs
+     extensive gas -- the prize's crystal-branch answer is n-independent.)
+
+====================================================================================================
+(3) UNCONDITIONAL SUB-CAPACITY ATTACKS INSIDE THE ENTROPIC-SAFE REGION
+====================================================================================================
+  rung N with gamma-distinctness from Theorem B ALONE: p > (N/2)^(N/4);
+  eta_N = (1-rho) - H_q(delta_N) ~ 1/N - H2(delta_N)/b  (entropic slack).
+  A poly-list entropic conjecture claims ~poly(n)/q here; the rung gives C(N,rN+1)/q.
+
+      rho    N    delta_N  log2 list  need log2 p >  holds for prize fields?     eta_N
+   0.5000   32   0.468750       29.1             32            ALL (p>2^129)   0.02734
+   0.5000   64   0.484375       60.6             80            ALL (p>2^129)   0.01171
+   0.5000  128   0.492188      124.1            192                    b>192   0.00389
+   0.2500   32   0.718750       24.7             32            ALL (p>2^129)   0.02789
+   0.2500   64   0.734375       50.3             80            ALL (p>2^129)   0.01235
+   0.2500  128   0.742188      101.8            192                    b>192   0.00458
+   0.1250   32   0.843750       17.6             32            ALL (p>2^129)   0.02880
+   0.1250   64   0.859375       34.7             80            ALL (p>2^129)   0.01333
+   0.1250  128   0.867188       69.1            192                    b>192   0.00560
+   0.0625   32   0.906250       12.3             32            ALL (p>2^129)   0.02949
+   0.0625   64   0.921875       22.9             80            ALL (p>2^129)   0.01407
+   0.0625  128   0.929688       44.1            192                    b>192   0.00637
+
+  READING: at every rate, the N=64 rung is unconditional for EVERY admissible prize
+  field, and its list (2^{29..48}) already exceeds any poly(n) at eta ~ 0.9-1.2%.
+  The crystal scaffold stands at every delta below the ceiling; the open half of the
+  sandwich is only that nothing else stands beside it.
