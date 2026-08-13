@@ -1,0 +1,44 @@
+====================================================================================================
+THE COMPLETE NORM SUPPLY AT n = 32  (L = 16, 65536 sign vectors, 2048 orbits)
+====================================================================================================
+  orbits: 2048 (each free of size 32) -- confirms n | Z
+
+  norms: 2048 nonzero (0 vanishing -> char-0 rigidity holds: 0 zeros)
+    min = 32768,  geometric mean = 5.485e+07 = 2^25.71,  max = 2311094272 = 2^31.11
+    Parseval/AM-GM ceiling L^(L/2) = 4294967296 = 2^32
+
+  PRIMES = 1 mod 32 DIVIDING SOME NORM: 67 of them.
+    smallest [97, 193, 257, 353, 449, 577, 641, 673]
+    largest  [21121, 21313, 31489, 35393, 49121, 49409, 53441, 70529]
+    ==> Z(p) > 0 for EXACTLY these p.  For every other prime the cell is EMPTY.
+
+         p  orbits, p|N  /phi(n)=solutions  lambda=2048/p   obs/exp
+     17761           16               1.00         0.1153      8.67
+     19073           16               1.00         0.1074      9.31
+     21121           16               1.00         0.0970     10.31
+     21313           16               1.00         0.0961     10.41
+     31489           16               1.00         0.0650     15.38
+     35393           16               1.00         0.0579     17.28
+     49121           16               1.00         0.0417     23.98
+     49409           16               1.00         0.0414     24.13
+     53441           16               1.00         0.0383     26.09
+     70529           16               1.00         0.0290     34.44
+
+  ACCOUNTING OVER THE WHOLE DEVIATION REGIME (p > 2048, i.e. lambda < 1):
+    primes with a solution: 50;  total orbit-incidences: 864
+    primes carrying solutions: 50;  solution orbits: 54
+    annealed over ALL primes = 1 mod 32 in (2048, 70529]: ~48.81
+    ==> INSIDE the supply range the count tracks annealed: ratio 1.11
+    ==> BEYOND p = 70529 annealed keeps predicting forever, but the true
+        count is exactly 0: the supply of large prime factors is exhausted.
+
+  THE SUPPLY THRESHOLD (why n = 32 dies and n = 64 does not).
+    Mahler heuristic  log2|N| ~ (L/2)(log2 L - gamma/ln2) = 25.3;  measured 25.71.
+    Golomb-Dickman: the largest prime factor of a random X is ~X^0.624, so the
+    last prime carrying a solution should be ~2^16.0 = 6.75e+04;  measured 70529.
+    n = 64       L = 32      log2|N| ~ 66.68   supply threshold ~ 2^41.61
+    n = 1048576  L = 524288  log2|N| ~ 4.762e+06   supply threshold ~ 2^2.972e+06
+    n = 64: threshold ~2^41 >> the swept p ~ 2^28, so NO exhaustion -- and
+    indeed n = 64 matched Poisson exactly.  At the prize the threshold is
+    ~2^(3e6), astronomically above |F| < 2^256: exhaustion is a SMALL-n
+    artifact and cannot rescue the bound side at prize scale.

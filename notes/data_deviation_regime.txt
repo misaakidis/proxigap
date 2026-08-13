@@ -1,0 +1,36 @@
+========================================================================================================
+THE FLAT-WEIGHT CELL ACROSS THE DEVIATION THRESHOLD
+========================================================================================================
+
+  FULL SWEEP (every prime = 1 mod 32 up to 3e5):  n = 32, L = 16, lambda = 2^16/(32p), lambda = 1 at p = 2048
+       lambda band  #primes  sum lambda  observed  obs/exp  #p with hit  exp hits  hit ratio
+              >= 4        5       50.06        44    0.879            5      4.99      1.003
+            [1, 4)       13       25.79        29    1.124           12     10.64      1.128
+         [0.25, 1)       43       20.41        27    1.323           23     15.71      1.464
+      [0.06, 0.25)      170       19.68        22    1.118           22     18.41      1.195
+         [0, 0.06)     1391       24.01         5    0.208            5     23.70      0.211
+             TOTAL     1622      139.95       127    0.907
+  deviation regime only (lambda < 1): 1604 primes, sum lambda = 64.10
+     orbits k         0         1         2         3         4
+     observed      1554        46         4         0         0
+      Poisson   1546.18     52.51      4.51      0.68      0.11
+
+  Deviation-regime primes with a solution: 50  (largest p = 70529)
+  popcount(eps) histogram over 1408 witness vectors (L = 16):
+     popcount      4      5      6      7      8      9     10     11     12
+     observed     38     96    183    246    258    246    183     96     38
+     binomial   39.1   93.8  172.0  245.8  276.5  245.8  172.0   93.8   39.1
+
+  SAMPLED BANDS (primes = 1 mod 64 straddling lambda = 1):  n = 64, L = 32, lambda = 2^32/(64p), lambda = 1 at p = 67108864
+       lambda band  #primes  sum lambda  observed  obs/exp  #p with hit  exp hits  hit ratio
+            [1, 4)      150      273.01       259    0.949          117    114.09      1.026
+      [0.06, 0.25)       90       20.13        20    0.994           18     18.04      0.998
+             TOTAL      240      293.14       279    0.952
+  deviation regime only (lambda < 1): 90 primes, sum lambda = 20.13
+     orbits k         0         1         2         3         4
+     observed        72        16         2         0         0
+      Poisson     71.96     16.10      1.80      0.13      0.01
+
+  obs/exp = observed orbits / annealed orbits;  hit ratio = primes with a
+  solution / Poisson prediction.  Both = 1 means transversality holds INTO
+  the large-deviation regime -- the regime the prize actually lives in.
