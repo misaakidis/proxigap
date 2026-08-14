@@ -1,0 +1,17 @@
+P1  descended adversary (32,2,h=8): B = 70
+    twisted rank U = 59 (ambient 2(n-k) = 60);  deficiency = B*s - rank = 361  (forced >= 360)
+    S2 3-term law on 9 triples (union, predicted, kernel): [(25, 5, 5), (25, 5, 5), (25, 5, 5), (25, 5, 5)] ...  all equal: True
+    short syzygies present: 8/9 sampled triples carry 3-term syzygies (coset clusters)
+
+P2  entropy adversary (16,8,t=6, above threshold): B = 59  spine = 0
+    twisted rank U = 15 (ambient 2(n-k) = 16);  deficiency = 103
+    qualifying triples (|TuT'uT''| <= 7): 5 of 32509  (min union seen = 7)
+    -> the entropy adversary's 103 syzygies are ALL long (support >= 4): no short relations exist
+    S2 cross-check (sampled triples kernel == predicted == 0): True
+
+P3  boundary level h = k+s = 8: predicted B = M(M-1)h = 16
+    seed 91: B = 12  spine = 2
+    seed 92: B = 16  spine = 2
+    seed 93: B = 14  spine = 2
+
+  runtime 1s
