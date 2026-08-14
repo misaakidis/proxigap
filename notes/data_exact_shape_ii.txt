@@ -1,0 +1,32 @@
+(1) support-stratified norm bound at M=16: |Norm| <= s^4 (s = #support)
+      s  #vectors  max |Norm|  bound s^4  attained
+      1        16           1          1      True
+      2       112          16         16      True
+      3       448          81         81      True
+      4     1,120         196        256     False
+      5     1,792         529        625     False
+      6     1,792       1,154      1,296     False
+      7     1,024       2,401      2,401      True
+      8       256       2,176      4,096     False
+    global max |Norm| = 2,401  (naive triangle bound 8^8 = 16,777,216;  new bound 8^4 = 4,096)
+    AM-GM equality (flat) examples: [(1, (-1, 0, 0, 0, 0, 0, 0, 0)), (2, (-1, 0, 0, 0, -1, 0, 0, 0)), (3, (-1, 0, -1, 0, 0, 0, -1, 0)), (7, (-1, -1, -1, 0, -1, 1, -1, -1))]
+    flatness check for (-1, -1, -1, 0, -1, 1, -1, -1): |W(zeta^u)|^2 = [7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0]  (must all equal 7)
+
+(2) Gauss face: primes that are EXACT ternary norm values vs mere divisors
+    accident primes exactly represented (p = |Norm(W)|): [17, 97, 113, 193, 241, 337, 353, 401, 433, 881]
+    represented-but-only-as-divisors: [577]
+    non-spectrum split primes below P_max=881: [257, 449, 593, 641, 673, 769]  (241 in, 257 out, 337 in:
+     the l-infinity locus is NOT monotone in p -- an arithmetic, not size, condition)
+
+(3) cellular-automaton face: signed shift acts freely on ALL nonzero ternary states
+    nonzero states: 3^8 - 1 = 6560 = 16 * 410  (16 | 6560: True)
+    witness counts: {17: 384, 97: 64, 113: 64, 193: 32, 241: 16, 337: 16, 353: 32, 401: 16, 433: 16, 577: 16, 881: 16}
+    all multiples of 16: True  (now a theorem, was an observation)
+
+(4) P_max against the AM-GM bound (M/2)^(phi/2) -- the scaling fork resolved
+       M          P_max          bound  log2P/log2bound
+       8              1             16            0.000
+      16            881          4,096            0.815
+      32  1,568,247,649  4,294,967,296            0.955
+    the old naive bound was the SQUARE of this; yesterday's empirical
+    'P_max ~ bound^0.41-0.48' was measuring exactly the missing square root, now derived.
