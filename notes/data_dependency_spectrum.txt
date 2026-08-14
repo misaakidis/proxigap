@@ -1,0 +1,13 @@
+============================================================================================================
+E3: DEPENDENCY SPECTRUM at (q=97, n=16, k=2, t=11) -- dep beyond the ambient (C-perp)^2 cap vs support overlaps
+============================================================================================================
+  EXCESS = dependencies beyond what 2n -> 28-dim ambient forces;  overlap-pairs = #incidence pairs sharing >= 3 points.
+  fork: EXCESS tracked by overlaps => matroid fundamental;  skeleton EXCESS >> overlaps => arithmetic fundamental.
+
+          skeleton (9,4): R= 17  constraints= 54  rank=27  dep= 27  ambient-forced= 26  EXCESS=  1  overlap-pairs=  32  pair-far=True
+          skeleton (8,5): R= 17  constraints= 54  rank=27  dep= 27  ambient-forced= 26  EXCESS=  1  overlap-pairs=  32  pair-far=True
+         skeleton (13,4): R= 16  constraints= 48  rank=27  dep= 21  ambient-forced= 20  EXCESS=  1  overlap-pairs=  24  pair-far=True
+  hybrid (greedy from 9,4): R= 25  constraints= 78  rank=27  dep= 51  ambient-forced= 50  EXCESS=  1  overlap-pairs= 108  pair-far=True
+           random gas #1: R=  2  constraints=  6  rank= 6  dep=  0  ambient-forced=  0  EXCESS=  0  overlap-pairs=   0  pair-far=True
+           random gas #2: R=  3  constraints=  9  rank= 9  dep=  0  ambient-forced=  0  EXCESS=  0  overlap-pairs=   1  pair-far=True
+           random gas #3: R=  2  constraints=  6  rank= 6  dep=  0  ambient-forced=  0  EXCESS=  0  overlap-pairs=   0  pair-far=True

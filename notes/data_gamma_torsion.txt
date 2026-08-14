@@ -1,0 +1,11 @@
+E4: torsion structure of the bad gammas (q=97: orders divide 96; 2-power order means order | 32)
+            skeleton (9,4):  17 bad gammas, orders = [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96]
+                            2-power-order fraction = 0/16   (uniform baseline 1/3)
+            skeleton (8,5):  17 bad gammas, orders = [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96]
+                            2-power-order fraction = 0/16   (uniform baseline 1/3)
+           skeleton (13,4):  16 bad gammas, orders = [1, 2, 4, 4, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16]
+                            2-power-order fraction = 16/16   (uniform baseline 1/3)
+           hybrid (greedy):  97 bad gammas, orders = [1, 2, 3, 3, 4, 4, 6, 6, 8, 8, 8, 8, 12, 12, 12, 12, 16, 16, 16, 16, 16, 16, 16, 16, 24, 24, 24, 24, 24, 24, 24, 24, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96]
+                            2-power-order fraction = 32/96   (uniform baseline 1/3)
+
+  exact uniform baseline: 0.333 of F_97^* has 2-power order

@@ -1,0 +1,48 @@
+====================================================================================================
+(i) THE COMPLETE ACCIDENT SPECTRUM OF (M=16, D=1) -- every field, one finite computation
+====================================================================================================
+  catalogue: 6,560 nonzero ternary values, |Norm| <= 8^8 = 16,777,216
+  ALL accident primes (p = 1 mod 16 dividing some norm): 11 primes
+    min = 17,  max = P_max = 881
+    first 20: [17, 97, 113, 193, 241, 337, 353, 401, 433, 577, 881]
+
+(ii) the six measured accidents in the spectrum: [True, True, True, True, True, True]
+     spectrum predicts in the measured window (256, 8192): 6 accident primes;
+     beyond the six with A > 0 at D=1, also listed: []
+     (a listed prime can have A = 0 at the standard cell only if its norms come from other Galois orbits --
+      the direct checks below decide)
+
+(iii)/(iv) ORBIT QUANTIZATION + prediction vs direct count
+             p   A pred  A direct  match   A/32
+           337       32        32   True    1.0
+           353       96        96   True    3.0
+           401      128       128   True    4.0
+           433      128       128   True    4.0
+           577       64        64   True    2.0
+           881       32        32   True    1.0
+           881       32        32   True    1.0
+           577       64        64   True    2.0
+    control prime 1009 (not in spectrum): A direct = 0   (must be 0)
+
+(v) CLOSURE: for EVERY prime p > P_max = 881 with p = 1 mod 16:  W(16,1,p) = 256 exactly.
+    The model cell (16,1) is now two-sidedly resolved for ALL fields: comb for p > P_max, comb + listed
+    accidents otherwise.  'Almost all' became 'all', by a finite audit that terminates because norms are bounded.
+
+(vi) ACCIDENT DENSITY PER OCTAVE (the impurity band's tail)
+              octave  admissible  accidental   density
+    [2^ 8, 2^ 9)           6           4    0.6667
+    [2^ 9, 2^10)           9           2    0.2222
+    [2^10, 2^11)          15           0    0.0000
+    [2^11, 2^12)          31           0    0.0000
+    [2^12, 2^13)          56           0    0.0000
+    [2^13, 2^14)         113           0    0.0000
+    [2^14, 2^15)         195           0    0.0000
+    [2^15, 2^16)         384           0    0.0000
+    [2^16, 2^17)         691           0    0.0000
+    [2^17, 2^18)       1,347           0    0.0000
+    [2^18, 2^19)       2,550           0    0.0000
+    [2^19, 2^20)       4,819           0    0.0000
+    [2^20, 2^21)       9,233           0    0.0000
+    [2^21, 2^22)      17,468           0    0.0000
+    [2^22, 2^23)      33,500           0    0.0000
+    [2^23, 2^24)      64,169           0    0.0000
