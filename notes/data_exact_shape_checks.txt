@@ -1,0 +1,17 @@
+(a) even-support exclusion at M=16 (predicted: ZERO even-only witnesses)
+    p=  17: witnesses= 384, even-only support=0  (must be 0)
+    p=  97: witnesses=  64, even-only support=0  (must be 0)
+    p= 113: witnesses=  64, even-only support=0  (must be 0)
+    p= 193: witnesses=  32, even-only support=0  (must be 0)
+    p= 241: witnesses=  16, even-only support=0  (must be 0)
+    p= 337: witnesses=  16, even-only support=0  (must be 0)
+    p= 353: witnesses=  32, even-only support=0  (must be 0)
+    p= 401: witnesses=  16, even-only support=0  (must be 0)
+    p= 433: witnesses=  16, even-only support=0  (must be 0)
+    p= 577: witnesses=  16, even-only support=0  (must be 0)
+    p= 881: witnesses=  16, even-only support=0  (must be 0)
+
+(b) p=17: orbit structure of the 16 full-support (antisymmetric) witnesses
+    full-support witnesses: 16
+    signed-shift orbits: 1, sizes [16]
+    representative vertex (Littlewood coefficients): (-1, -1, -1, 1, -1, -1, 1, -1)
