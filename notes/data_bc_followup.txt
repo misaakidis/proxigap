@@ -1,0 +1,2 @@
+(F1) q-dependence of the deep/boundary blowups (random-line max, 120 lines each)
+              cell   q=97  q=257  q=577  q=1153

@@ -21,3 +21,12 @@ engine cross-check: skel(9,4) at (q=97, n=16, a=5): B = 17  (exp6 measured 17; m
 (C) ADVERSARIAL HILL-CLIMB for max-B (n=16, a=5; 1500 mutations per start; trying to refute BC)
 ====================================================================================================
         q        start  B start  B best  m2(f2) best  m2 typical
+       97       random        1      10            3           3
+       97     skeleton       17      28            4           3
+       97   skel+noise        1      15            3           3
+      257       random        0       5            2           3
+      257     skeleton       17      26            4           3
+      257   skel+noise        1       6            4           3
+
+  total runtime 365s
+  FORKS: P1 = column comparison in (A); P2 = flat flag in (B); P3 = hill-climb best vs structured best in (C).
