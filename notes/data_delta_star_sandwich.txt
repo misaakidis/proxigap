@@ -1,0 +1,31 @@
+n = 2^20 = 1048576, b = log2|F| = 255, security = 2^-128
+
+  rho    capacity   delta*(s*)      s*     GV(q-ary)  |GV-delta*|   Johnson    elementary
+  ---------------------------------------------------------------------------------------
+  0.5000  0.500000  0.496078    4113   0.496079   1.07e-06   0.292893  0.206299
+  0.2500  0.750000  0.746798    3358   0.746799   1.21e-06   0.500000  0.370039
+  0.1250  0.875000  0.872844    2261   0.872845   1.02e-06   0.646447  0.437500
+  0.0625  0.937500  0.936156    1409   0.936157   5.28e-07   0.750000  0.468750
+
+  SURPLUS RATES  sigma = s/n = 1 - rho - delta   (the codimension per coordinate)
+  rho     sigma at delta*   sigma at Johnson   sigma at elem    Johnson/delta*  elem/delta*
+  -----------------------------------------------------------------------------------------
+  0.5000   0.0039225        0.2071068        0.2937005         52.8x       74.9x
+  0.2500   0.0032024        0.2500000        0.3799605         78.1x      118.6x
+  0.1250   0.0021563        0.2285534        0.4375000        106.0x      202.9x
+  0.0625   0.0013437        0.1875000        0.4687500        139.5x      348.8x
+
+  THE OPEN BAND (the prize):  Johnson < delta < delta*
+    rho=0.5000:  (0.292893, 0.496078)   width 0.203184   = 40.64% of capacity
+    rho=0.2500:  (0.500000, 0.746798)   width 0.246798   = 32.91% of capacity
+    rho=0.1250:  (0.646447, 0.872844)   width 0.226397   = 25.87% of capacity
+    rho=0.0625:  (0.750000, 0.936156)   width 0.186156   = 19.86% of capacity
+
+  QUANTIZATION: surplus is an integer, so eps jumps by b = 255 bits per unit of s;
+  one unit of s is a delta-step of 1/n = 9.537e-07.
+    rho=0.5000: s*= 4113 -> log2(1/eps) =     285.6;  s*-1 ->      30.5   (jump 255.0)
+    rho=0.2500: s*= 3358 -> log2(1/eps) =     322.2;  s*-1 ->      68.7   (jump 253.4)
+    rho=0.1250: s*= 2261 -> log2(1/eps) =     270.9;  s*-1 ->      18.7   (jump 252.2)
+    rho=0.0625: s*= 1409 -> log2(1/eps) =     139.1;  s*-1 ->    -112.0   (jump 251.1)
+
+  diagram written to /home/user/proxigap/figures/delta_star_sandwich.svg
