@@ -1,0 +1,42 @@
+q=97 n=32 k=2  d=n-k+1=31   cube-root criterion holds while mu < d
+
+  TIGHTNESS PROFILE   (true = actual non-mono fraction)
+    line        t   B    M    true   F_markov F_floor F_cantelli   B<=(mk) B<=(fl) B<=(ca)
+    extremal     8   9    9   0.000    0.290  0.000   0.000   11.864  9.000  9.000
+    extremal    10  11   11   0.000    0.355  0.000   0.000   15.950 11.000 11.000
+    extremal    12  13   13   0.000    0.419  0.000   0.000   20.944 13.000 13.000
+    extremal    14  15   15   0.000    0.484  0.000   0.000   27.188 15.000 15.000
+    extremal    16  17   17   0.000    0.548  0.000   0.000   35.214 17.000 17.000
+    extremal    18  19   19   0.000    0.613  0.000   0.000   45.917 19.000 19.000
+    extremal    20  21   21   0.000    0.677  0.000   0.000   60.900 21.000 21.000
+    extremal    21  22   22   0.000    0.710  0.000   0.000   70.889 22.000 22.000
+    extremal    22  23   23   0.000    0.742  0.000   0.000   83.375 23.000 23.000
+    extremal    23  24   24   0.000    0.774  0.000   0.000   99.429 24.000 24.000
+    mono17,8    23  33    9   0.949    1.013  1.056    inf      inf    inf    inf 
+    extremal    24  25   25   0.000    0.806  0.000   0.000   120.833 25.000 25.000
+    mono17,8    24  33    9   0.949    1.013  1.056    inf      inf    inf    inf 
+    extremal    26  27   27   0.000    0.871  0.000   0.000   195.750 27.000 27.000
+    mono17,8    26  33    9   0.949    1.013  1.056    inf      inf    inf    inf 
+    extremal    28  75   27   0.953    1.014  1.142    inf      inf    inf    inf 
+    mono17,8    28  33    9   0.949    1.013  1.056    inf      inf    inf    inf 
+
+  T1 ordering F_cantelli <= F_floor <= F_markov: True
+  T1 all three are valid upper bounds on the true fraction: True
+  T2 inside the range (F<1): mean slack F_markov - true = 0.608  over 12 lines
+  T3 outside the range (F>=1): mean slack min(F,1) - true = 0.050  over 5 lines   [small slack => Markov is near-tight where it fails]
+
+  THE BARRIER CONFIGURATION
+    Is there a family of B t-sets with EVERY triple union >= d?
+      t= 20 B= 10:  min triple union  29  (d=31)  mean 30.62   every-triple-covers: False
+      t= 20 B= 20:  min triple union  27  (d=31)  mean 30.40   every-triple-covers: False
+      t= 22 B= 10:  min triple union  30  (d=31)  mean 31.36   every-triple-covers: False
+      t= 22 B= 20:  min triple union  28  (d=31)  mean 31.09   every-triple-covers: False
+      t= 24 B= 10:  min triple union  30  (d=31)  mean 31.45   every-triple-covers: False
+      t= 24 B= 20:  min triple union  30  (d=31)  mean 31.60   every-triple-covers: False
+      t= 26 B= 10:  min triple union  31  (d=31)  mean 31.78   every-triple-covers: True
+      t= 26 B= 20:  min triple union  30  (d=31)  mean 31.76   every-triple-covers: False
+    Where such a family exists, the union distribution is
+    consistent with 100% non-mono triples, so NO estimator
+    reading only the union statistics can bound #nonmono at all.
+
+  runtime 3s

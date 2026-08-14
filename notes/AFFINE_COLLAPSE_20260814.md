@@ -134,8 +134,13 @@ gives only `O(δn)`, with a constant blowing up as `F_∞ → 1`. Exactness does
 from the old one: (i) ~~the clique cap `2t ≤ n−k`~~ — **REMOVED the same day: the CLIQUE
 conjecture is now Theorem VII of `CLIQUE_UNCONDITIONAL_20260814.md`, so this note's range loses its
 cap and becomes `δ < 1−ρ^{1/3}` outright: 0.5000 at rate 1/8 (was 0.4375) and 0.6031 at rate 1/16
-(was 0.4688)**; (ii) Markov in Theorem VI, which is
-crude — a second-moment or a structural bound on the *distribution* of triple unions, rather than
+(was 0.4688)**; (ii) ~~Markov in Theorem VI~~ — **ADDRESSED the same day
+(`MARKOV_REFINED_20260814.md`): a two-point floor and one-sided Chebyshev drive `F` to exactly 0 on
+the extremal family, giving `B ≤ M` attained (vs `B ≤ 120.8` at `t=24`) — but Markov turns out to
+be near-tight *where it fails* (slack 0.050 outside the range vs 0.608 inside), and a barrier
+family exists in which every triple covers `≥ d`. So the refinement buys CONSTANT, not RANGE, and
+the cube-root criterion is intrinsic to the union-statistics route.** Original text: a
+second-moment or a structural bound on the *distribution* of triple unions, rather than
 its mean, is the natural next lever.
 
 ## 6. Fences
