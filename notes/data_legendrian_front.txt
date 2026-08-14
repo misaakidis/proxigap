@@ -1,0 +1,34 @@
+J^1(F,C) with alpha = dc - d dgamma;  q=97 n=32 k=2   front lives in F^3
+
+  FRONT CENSUS  (L1, L2, L3)
+  witness58        a= 8  B= 58  segments(>=2)= 1084  longest= 25  residual= 33
+      L1 cliques == maximal collinear sets: True   (collinear triples: colouring 3660, direct 3660)
+      L2 collinear triples 3660 of 30856   null model 3.28   EXCESS 1,116x
+      segment-length histogram (len:count) {25: 1, 17: 2, 2: 1081}
+  mono17,8         a= 8  B= 33  segments(>=2)=  404  longest=  9  residual= 24
+      L1 cliques == maximal collinear sets: True   (collinear triples: colouring 280, direct 280)
+      L2 collinear triples 280 of 5456   null model 0.58   EXCESS 483x
+      segment-length histogram (len:count) {9: 2, 8: 2, 2: 400}
+  mono3,1          a= 8  B=0  (too small)
+  extremal t=8     a=24  B=  9  segments(>=2)=    1  longest=  9  residual=  0
+      L1 cliques == maximal collinear sets: True   (collinear triples: colouring 84, direct 84)
+      L2 collinear triples 84 of 84   null model 0.01   EXCESS 9,409x
+      segment-length histogram (len:count) {9: 1}
+  extremal t=12    a=20  B= 13  segments(>=2)=    1  longest= 13  residual=  0
+      L1 cliques == maximal collinear sets: True   (collinear triples: colouring 286, direct 286)
+      L2 collinear triples 286 of 286   null model 0.03   EXCESS 9,409x
+      segment-length histogram (len:count) {13: 1}
+  extremal t=15    a=17  B= 16  segments(>=2)=    1  longest= 16  residual=  0
+      L1 cliques == maximal collinear sets: True   (collinear triples: colouring 560, direct 560)
+      L2 collinear triples 560 of 560   null model 0.06   EXCESS 9,409x
+      segment-length histogram (len:count) {16: 1}
+
+  REEB CHORDS  (L4 probe: witness multiplicity over one slope)
+  witness58        a= 8  bad slopes  58   slopes with >1 witness   4   Reeb chords    4
+  mono17,8         a= 8  bad slopes  33   slopes with >1 witness  33   Reeb chords   33
+  mono3,1          a= 8  bad slopes   0   slopes with >1 witness   0   Reeb chords    0
+  extremal t=8     a=24  bad slopes   9   slopes with >1 witness   0   Reeb chords    0
+  extremal t=12    a=20  bad slopes  13   slopes with >1 witness   0   Reeb chords    0
+  extremal t=15    a=17  bad slopes  16   slopes with >1 witness   0   Reeb chords    0
+
+  runtime 1s
