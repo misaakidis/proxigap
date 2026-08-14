@@ -1,0 +1,10 @@
+CAT TEST at (q=97, n=16, k=2, t=11): coset structure of witness agreement sets (fibre = size of exact residue classes)
+          skeleton (9,4):  34 sets | exact-fibre hist {8: 2, 1: 32} | within 1 of mod-4 union: 34/34, of mod-2 union: 2/34
+          skeleton (8,5):  34 sets | exact-fibre hist {8: 2, 1: 32} | within 1 of mod-4 union: 34/34, of mod-2 union: 2/34
+         skeleton (13,4):  48 sets | exact-fibre hist {1: 48} | within 1 of mod-4 union: 48/48, of mod-2 union: 0/48
+     inside-member (9,8):  18 sets | exact-fibre hist {8: 2, 1: 16} | within 1 of mod-4 union: 18/18, of mod-2 union: 18/18
+  gas (random lines x77):  41 sets | exact-fibre hist {1: 41} | within 1 of mod-4 union: 0/41, of mod-2 union: 0/41
+     planted-noise words:  40 sets | exact-fibre hist {1: 40} | within 1 of mod-4 union: 0/40, of mod-2 union: 0/40
+
+  FORK: skeleton dominated by fibre >= 2 (many 4/8) with gas at fibre 1  =>  CAT holds at this cell and Jo's
+  'structural information about agreement sets on smooth domains' is the coset law; otherwise CAT dies here.
