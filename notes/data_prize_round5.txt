@@ -1,0 +1,19 @@
+q=97 n=32 k=2  t=24  s=6  t+1-2s=13
+
+E1/E5  rank profile (expect rank s = 6, core t+1-2s = 13 generically)
+    line            rankA  rankB  dim C0   active (2s=12)?
+    random             6      6      13   active dim = 12
+    mono17,8           6      6      13   active dim = 12
+    extremal           6      6      13   active dim = 12
+    degenerate         6      6      19   active dim = 6
+
+E3  2s-compression: H_A (D + core) == H_A D
+    invariance under core shifts, all families x 10 trials: True
+
+E4  divisor identity: u_D + gamma v_D = 0  <=>  close via D
+    agreement on 400 sampled divisors: True
+
+E2  a torsion divisor in the core witnesses no badness
+    Lambda_T0 in core: True;  by construction both words are T0-close at every slope => any T0-witness is mutual
+
+  runtime 0s
