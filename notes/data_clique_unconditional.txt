@@ -1,0 +1,33 @@
+q=97 n=32 k=2;  capacity hypothesis t <= n-k = 30
+  old proof needed 2t <= n-k, i.e. t <= 15;  the payoff region is t = 16..30
+
+    t   a   old proof?   maxB  maxM   t+1   C1-C5   verdict
+     6  26      yes         7     7     7   True    ok
+     7  25      yes         8     8     8   True    ok
+     8  24      yes         9     9     9   True    ok
+     9  23      yes        10    10    10   True    ok
+    10  22      yes        11    11    11   True    ok
+    11  21      yes        12    12    12   True    ok
+    12  20      yes        13    13    13   True    ok
+    13  19      yes        14    14    14   True    ok
+    14  18      yes        15    15    15   True    ok
+    15  17      yes        16    16    16   True    ok
+    16  16      NO         17    17    17   True    ok
+    17  15      NO         18    18    18   True    ok
+    18  14      NO         19    19    19   True    ok
+    19  13      NO         20    20    20   True    ok
+    20  12      NO         21    21    21   True    ok
+    21  11      NO         22    22    22   True    ok
+    22  10      NO         23    23    23   True    ok
+    23   9      NO         33    24    24   True    ok
+    24   8      NO         58    25    25   True    ok
+    25   7      NO         58    26    26   True    ok
+    26   6      NO         58    27    27   True    ok
+    27   5      NO         59    28    28   True    ok
+    28   4      NO         95    29    29   True    ok
+    29   3      NO         97    25    30   True    ok
+
+  C1-C5 (the proof's structure) held everywhere: True
+  C6  M <= t+1 everywhere in 1 <= t <= n-k: True
+
+  runtime 14s

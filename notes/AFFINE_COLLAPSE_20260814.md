@@ -91,9 +91,15 @@ this gives `B = O(δn)`, hence `ε_mca = O(n/q)`.
 | 1/8  | 0.2917 | 0.5000 | 0.4375 | **0.4375** | 0.6464 |
 | 1/16 | 0.3125 | 0.6031 | 0.4688 | **0.4688** | 0.7500 |
 
+> **SUPERSEDED the same day.** The "clique cap" column is gone: Theorem VII of
+> `CLIQUE_UNCONDITIONAL_20260814.md` proves `M ≤ t+1` for all `t ≤ n−k`, so the effective range is
+> the `1−ρ^{1/3}` column throughout — **0.2063 / 0.3700 / 0.5000 / 0.6031**. The two low-rate rows
+> improve by 14.3% and 28.7%. The table is kept as the record of the intermediate state.
+
 Two things are worth reading off. At the **high** rate the cube-root criterion binds; at the **low**
-rates the clique bound binds, and the route then reaches exactly `(1−ρ)/2`, the unique-decoding
-radius — which is where the classical correlated-agreement results sit. And `j`-wise versions are
+rates the clique bound binds *(as of this note; see the box above — it no longer does)*, and the
+route then reaches exactly `(1−ρ)/2`, the unique-decoding radius — which is where the classical
+correlated-agreement results sit. And `j`-wise versions are
 strictly worse: the criterion becomes `(1−δ)^j > ρ`, decreasing in `j`, so **triples are optimal**
 — the mechanism cannot be improved by looking at more slopes at once.
 
@@ -125,8 +131,10 @@ gives only `O(δn)`, with a constant blowing up as `F_∞ → 1`. Exactness does
 
 **Still short.** The range remains below Johnson `1−√ρ` at every rate, and far below capacity
 `1−ρ`; the prize needs `δ → 1−ρ`. Two things now block further progress, and they are different
-from the old one: (i) the clique cap `2t ≤ n−k`, which would be removed by the registered CLIQUE
-conjecture (measured attained-but-never-exceeded at `t=24`); (ii) Markov in Theorem VI, which is
+from the old one: (i) ~~the clique cap `2t ≤ n−k`~~ — **REMOVED the same day: the CLIQUE
+conjecture is now Theorem VII of `CLIQUE_UNCONDITIONAL_20260814.md`, so this note's range loses its
+cap and becomes `δ < 1−ρ^{1/3}` outright: 0.5000 at rate 1/8 (was 0.4375) and 0.6031 at rate 1/16
+(was 0.4688)**; (ii) Markov in Theorem VI, which is
 crude — a second-moment or a structural bound on the *distribution* of triple unions, rather than
 its mean, is the natural next lever.
 

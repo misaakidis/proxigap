@@ -117,8 +117,15 @@ containing `𝒞`. So Lemma 5 says: **a long affine piece of the selector forces
 codeword gauge shift, onto a support of size `≤ t`** — precisely Theorem I's hypothesis.
 
 > **Corollary (clique bound).** If `2t ≤ n−k` then every clique has size `≤ t+1`.
+>
 > *Proof.* A clique of size `≥ t+2` localizes the pair (Lemma 5 + gauge), and then Theorem I gives
 > `B ≤ t`, contradicting `B ≥ m ≥ t+2`. ∎
+
+> **STRENGTHENED (same day, `CLIQUE_UNCONDITIONAL_20260814.md`, Theorem VII): the hypothesis
+> `2t ≤ n−k` comes off entirely — `M ≤ t+1` for all `t ≤ n−k`, i.e. up to capacity.** The slices
+> `T*_γ := S_γ ∩ T*` are pairwise disjoint (a point of `T*` misses at most one `T_γ`), so the MDS
+> step needs only the surplus `n−k−t ≥ 0` rather than `2t ≤ n−k`, and disjointness then supplies
+> the count directly: `m ≤ |T*| ≤ mt/(m−1)`.
 
 ## 3. The collapse, and the one inequality where capacity is lost
 
@@ -174,6 +181,9 @@ barrier: the pair mechanism's radius doubling is fatal exactly where the prize l
   So beyond the collapse the bad set is genuinely multi-clique, as the theory says, and the clique
   bound appears to survive well outside the range where it is proved.
 
+  > **RESOLVED — now Theorem VII of `CLIQUE_UNCONDITIONAL_20260814.md`, proved for all `t ≤ n−k`.
+  > The measured `25 = t+1` below is the theorem attained, not a coincidence.** Original text:
+  >
   > **Registered conjecture (CLIQUE).** Every clique has size `≤ ⌊δn⌋+1` unconditionally, i.e.
   > without `2t ≤ n−k`. Evidence: attained exactly (25 at `t=24`) and never exceeded in any line
   > measured. This would not by itself give BC — the *number* of cliques is unbounded (1084 here)
