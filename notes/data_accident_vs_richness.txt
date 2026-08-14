@@ -1,0 +1,18 @@
+====================================================================================================
+richness(p, L=5) vs accident status A(p) at M = 16, k = 2 monomial pencils
+====================================================================================================
+         p  A(p)=W-256  accident?  total hits  #witness sets
+        17       3,600       True         509            310
+        97         480       True         269             70
+       113         352       True         285             70
+       193         192       True         365             70
+       241         128       True         413             70
+       257           0      False         429             70
+
+  mean total-hits, accident primes (5): 368.2
+  mean total-hits, control primes  (1): 429.0
+
+  magnitude-matched adjacent pairs (accident, next control):
+Terminated
+
+[exited with code 143]
