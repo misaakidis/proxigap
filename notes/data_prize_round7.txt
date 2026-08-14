@@ -1,0 +1,23 @@
+q=97 n=32 k=2 t=24  k+s=8  level h=8  M=4 cosets  t+1=25
+
+E1  random line: slopes with a full-coset agreement: 0  (<= M per level);  B_ground = 0
+    one-coset-affine f1: slopes with full-coset agreement: 1  (the <=1-per-coset clause)
+
+E2  mono32 (x^17,x^8): |pred|=33 |ground|=33  pred==ground: True;  B=33 vs t+1=25
+
+E3  random descended lines at h=8:
+    trial 0: |pred|=64 |ground|=64  equal: True;  B=64 vs t+1=25
+    trial 1: |pred|=63 |ground|=63  equal: True;  B=63 vs t+1=25
+    trial 2: |pred|=64 |ground|=64  equal: True;  B=64 vs t+1=25
+
+E4  constant-crossing design: agreement extends to 9 pts at every slope but stays MUTUAL: True
+
+E5  triple charge recovers gamma from (pair,y) equation:  mono32 33/33: True;  descended 64/64: True
+
+prize-scale coset ladder (k = rho*n, n = 2^20, s* banked):
+  rate 1/2  k+s*= 528401  min all-close level h=None  coset-charge bound 2^21.0
+  rate 1/4  k+s*= 265502  min all-close level h=524288  coset-charge bound 2^22.6
+  rate 1/8  k+s*= 133333  min all-close level h=262144  coset-charge bound 2^23.8
+  rate 1/16 k+s*=  66945  min all-close level h=131072  coset-charge bound 2^24.9
+
+  runtime 1s
