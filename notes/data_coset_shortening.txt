@@ -1,0 +1,31 @@
+========================================================================================================
+(A) DECISIVE: does the CAT fibre size stay 4 (FINE, g fixed) or double with n (COARSE, n/g fixed)?
+========================================================================================================
+       n   L  T-K  #witness sets  max full-coset size         histogram of largest coset
+      16   5    3             70                    8                     {8: 18, 4: 52}
+      16   6    4             22                    8                      {8: 18, 4: 4}
+      32   5    3           4066                   16 {16: 34, 8: 104, 4: 760, 2: 704, 1: 2464}
+      32   9    7            134                   16                   {16: 34, 8: 100}
+      32  10    8             38                   16                     {16: 34, 8: 4}
+  FINE reading predicts max coset size 4 at BOTH n = 16 and n = 32.
+  COARSE reading (n/g = 4) predicts 4 at n = 16 and 8 at n = 32.
+
+========================================================================================================
+(B) PRIZE SCALE (n = 2^20, q < 2^256, target 2^-128): Jo's transfer vs COSET-RESTRICTED shortening
+========================================================================================================
+      rate                 method        blocks         t  log2 Phi   log2 J     delta   Johnson       gain
+       1/2     Jo (unconditional)             -         1       0.5    122.5  0.292893  0.292894  -4.83e-07
+               CAT minimal (>= s)    c=64, s=31   507,904      60.6     67.4  0.425577  0.292894    +0.1327   (64% of the way to capacity)
+            CAT strong (F blocks)   c=128, s=63   516,096      87.8     39.8  0.432233  0.292894    +0.1393   (67% of the way to capacity)
+       1/4     Jo (unconditional)             -         7       7.0    119.5  0.500002  0.500001  +9.54e-07
+               CAT minimal (>= s)    c=64, s=15   245,760      47.2     80.8  0.656186  0.500001    +0.1562   (62% of the way to capacity)
+            CAT strong (F blocks)   c=128, s=31   253,952      68.6     59.1  0.679688  0.500001    +0.1797   (72% of the way to capacity)
+       1/8     Jo (unconditional)             -        10      15.0    112.5  0.646452  0.646448  +3.99e-06
+               CAT minimal (>= s)   c=128, s=15   122,880      63.5     64.4  0.799115  0.646448    +0.1527   (67% of the way to capacity)
+            CAT strong (F blocks)   c=256, s=31   126,976      87.8     40.0  0.800791  0.646448    +0.1543   (68% of the way to capacity)
+      1/16     Jo (unconditional)             -         9      18.0    110.0  0.750010  0.750002  +7.63e-06
+               CAT minimal (>= s)   c=256, s=15    61,440      79.1     48.8  0.875259  0.750002    +0.1253   (67% of the way to capacity)
+            CAT strong (F blocks)   c=256, s=15    61,440      51.9     76.0  0.880651  0.750002    +0.1306   (70% of the way to capacity)
+
+  Jo's factor is ~(n/T)^t, so a 128-bit budget caps t at O(100) and the gain stays O(1/n).  A coset-restricted
+  shortening set costs only C(c,s) -- INDEPENDENT of n -- so t is a constant FRACTION of n and the gain is CONSTANT.
