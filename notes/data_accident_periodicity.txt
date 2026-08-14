@@ -1,0 +1,27 @@
+====================================================================================================
+(i) M = 16: periodicity scale of accident witnesses, support S = {c : eta_c = +1} in Z/16
+====================================================================================================
+               p  #witnesses      scales found (branch A)    scales (branch B)  all aperiodic?
+              17         384                          [1]                  [1]            True
+              97          64                          [1]                  [1]            True
+             113          64                          [1]                  [1]            True
+             193          32                          [1]                  [1]            True
+             241          16                          [1]                  [1]            True
+             337          16                          [1]                  [1]            True
+             353          32                          [1]                  [1]            True
+             401          16                          [1]                  [1]            True
+             433          16                          [1]                  [1]            True
+             577          16                          [1]                  [1]            True
+             881          16                          [1]                  [1]            True
+
+  checked 280 witness reconstructions across 11 primes; aperiodic (scale=1): 280/280
+
+  control prime 1,009 (not in the 16-spectrum): #nonzero witnesses = 0  (must be 0)
+====================================================================================================
+(ii) M = 32: periodicity scale of accident witnesses, support S = {c : eta_c = +1} in Z/32
+====================================================================================================
+               p  #witnesses      scales found (branch A)    scales (branch B)  all aperiodic?
+         262,337          96                          [1]                  [1]            True
+    1,568,247,649          32                          [1]                  [1]            True
+
+  checked 20 witness reconstructions across 2 primes; aperiodic (scale=1): 20/20
