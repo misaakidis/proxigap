@@ -1,0 +1,437 @@
+python3 exp3_comb_transition.py 
+/home/marios/source/proxigap/experiments/laptop/exp3_comb_transition.py:95: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+  """#\{eta in \{+-1\}^M : sum eta_c x_c^(2j+1) = 0 mod p, j < D\}, exactly."""
+EXP3 COMB TRANSITION -- testing  W = comb + gas  through the crossover b* = M/2D.
+  anchors: W(97,32,1) = 44,278,048 (want 44,278,048), W(97,32,2) = 615,200 (want 615,200)  -> OK
+REPORT|exp3|anchors_ok=True
+
+--- (M=16, D=1), comb = 2^8, crossover b* = 8.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           97              736          673.0   0.7132   0.7923   [0.0s]
+REPORT|exp3|M=16|D=1|b=6|p=97|W=736|comb=256|gasnc=673|supp=0.71324|ratio=0.79226
+       7          193              448          338.2   0.5676   0.7539   [0.0s]
+REPORT|exp3|M=16|D=1|b=7|p=193|W=448|comb=256|gasnc=338.2|supp=0.56765|ratio=0.75391
+       8          257              256          254.0   0.0000   0.5020   [0.0s]
+REPORT|exp3|M=16|D=1|b=8|p=257|W=256|comb=256|gasnc=254|supp=0.00000|ratio=0.50195
+       9          577              320          113.1   0.5657   0.8669   [0.0s]
+REPORT|exp3|M=16|D=1|b=9|p=577|W=320|comb=256|gasnc=113.1|supp=0.56569|ratio=0.86689
+      11        2,081              256           31.4   0.0000   0.8908   [0.0s]
+REPORT|exp3|M=16|D=1|b=11|p=2081|W=256|comb=256|gasnc=31.37|supp=0.00000|ratio=0.89084
+      13        8,209              256            8.0   0.0000   0.9699   [0.0s]
+REPORT|exp3|M=16|D=1|b=13|p=8209|W=256|comb=256|gasnc=7.952|supp=0.00000|ratio=0.96987
+      16       65,537              256            1.0   0.0000   0.9961   [0.0s]
+REPORT|exp3|M=16|D=1|b=16|p=65537|W=256|comb=256|gasnc=0.9961|supp=0.00000|ratio=0.99612
+REPORT|exp3|M=16|D=1|max supp above b* = 0.5657, max supp overall = 0.7132
+
+--- (M=16, D=2), comb = 2^8, crossover b* = 4.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           97              256            6.9   0.0000   0.9736   [0.0s]
+REPORT|exp3|M=16|D=2|b=6|p=97|W=256|comb=256|gasnc=6.938|supp=0.00000|ratio=0.97361
+       8          257              256            1.0   0.0000   0.9962   [0.0s]
+REPORT|exp3|M=16|D=2|b=8|p=257|W=256|comb=256|gasnc=0.9884|supp=0.00000|ratio=0.99615
+REPORT|exp3|M=16|D=2|max supp above b* = 0.0000, max supp overall = 0.0000
+
+--- (M=24, D=1), comb = 2^12, crossover b* = 12.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           73          230,536      229,768.8   0.9855   0.9858   [0.0s]
+REPORT|exp3|M=24|D=1|b=6|p=73|W=230536|comb=4096|gasnc=2.298e+05|supp=0.98551|ratio=0.98577
+       8          241           69,616       69,598.0   0.9414   0.9447   [0.0s]
+REPORT|exp3|M=24|D=1|b=8|p=241|W=69616|comb=4096|gasnc=6.96e+04|supp=0.94141|ratio=0.94466
+      10        1,009           20,224       16,623.5   0.9702   0.9761   [0.0s]
+REPORT|exp3|M=24|D=1|b=10|p=1009|W=20224|comb=4096|gasnc=1.662e+04|supp=0.97019|ratio=0.97608
+      12        4,129           10,864        4,062.3   1.6661   1.3317   [0.0s]
+REPORT|exp3|M=24|D=1|b=12|p=4129|W=10864|comb=4096|gasnc=4062|supp=1.66606|ratio=1.33165
+      14       16,369           10,000        1,024.7   5.7618   1.9529   [0.0s]
+REPORT|exp3|M=24|D=1|b=14|p=16369|W=10000|comb=4096|gasnc=1025|supp=5.76175|ratio=1.95286
+      16       65,521           10,000          256.0  23.0629   2.2978   [0.0s]
+REPORT|exp3|M=24|D=1|b=16|p=65521|W=10000|comb=4096|gasnc=256|supp=23.06285|ratio=2.29780
+      19      524,353           10,000           32.0 184.5679   2.4225   [0.0s]
+REPORT|exp3|M=24|D=1|b=19|p=524353|W=10000|comb=4096|gasnc=31.99|supp=184.56793|ratio=2.42249
+      24   16,777,441           10,000            1.0 5905.5210   2.4408   [0.0s]
+REPORT|exp3|M=24|D=1|b=24|p=16777441|W=10000|comb=4096|gasnc=0.9997|supp=5905.52096|ratio=2.44081
+REPORT|exp3|M=24|D=1|max supp above b* = 5905.5210, max supp overall = 5905.5210
+
+--- (M=24, D=2), comb = 2^12, crossover b* = 6.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           73            6,208        3,147.5   0.6710   0.8570   [0.0s]
+REPORT|exp3|M=24|D=2|b=6|p=73|W=6208|comb=4096|gasnc=3148|supp=0.67101|ratio=0.85704
+       7          193            4,480          450.3   0.8528   0.9854   [0.0s]
+REPORT|exp3|M=24|D=2|b=7|p=193|W=4480|comb=4096|gasnc=450.3|supp=0.85277|ratio=0.98542
+       8          241            4,096          288.8   0.0000   0.9341   [0.0s]
+REPORT|exp3|M=24|D=2|b=8|p=241|W=4096|comb=4096|gasnc=288.8|supp=0.00000|ratio=0.93414
+      10        1,009            4,096           16.5   0.0000   0.9960   [0.0s]
+REPORT|exp3|M=24|D=2|b=10|p=1009|W=4096|comb=4096|gasnc=16.48|supp=0.00000|ratio=0.99599
+      12        4,129            4,096            1.0   0.0000   0.9998   [0.0s]
+REPORT|exp3|M=24|D=2|b=12|p=4129|W=4096|comb=4096|gasnc=0.9838|supp=0.00000|ratio=0.99976
+REPORT|exp3|M=24|D=2|max supp above b* = 0.8528, max supp overall = 0.8528
+
+--- (M=32, D=1), comb = 2^16, crossover b* = 16.0 ---
+       b            p                W         gas_nc     supp    ratio
+       8          257       16,711,936   16,711,680.0   0.9961   0.9961   [0.0s]
+REPORT|exp3|M=32|D=1|b=8|p=257|W=16711936|comb=65536|gasnc=1.671e+07|supp=0.99609|ratio=0.99611
+      11        2,081        2,086,208    2,063,864.4   0.9791   0.9797   [0.0s]
+REPORT|exp3|M=32|D=1|b=11|p=2081|W=2086208|comb=65536|gasnc=2.064e+06|supp=0.97907|ratio=0.97972
+      14       16,417          374,368      261,613.1   1.1805   1.1443   [0.0s]
+REPORT|exp3|M=32|D=1|b=14|p=16417|W=374368|comb=65536|gasnc=2.616e+05|supp=1.18049|ratio=1.14433
+      16       65,537           65,536       65,534.0   0.0000   0.5000   [0.0s]
+REPORT|exp3|M=32|D=1|b=16|p=65537|W=65536|comb=65536|gasnc=6.553e+04|supp=0.00000|ratio=0.50001
+      18      262,337           73,728       16,371.7   0.5004   0.9001   [0.0s]
+REPORT|exp3|M=32|D=1|b=18|p=262337|W=73728|comb=65536|gasnc=1.637e+04|supp=0.50038|ratio=0.90014
+      22    4,194,433           65,536        1,024.0   0.0000   0.9846   [0.0s]
+REPORT|exp3|M=32|D=1|b=22|p=4194433|W=65536|comb=65536|gasnc=1024|supp=0.00000|ratio=0.98462
+      26   67,108,961           65,536           64.0   0.0000   0.9990   [0.0s]
+REPORT|exp3|M=32|D=1|b=26|p=67108961|W=65536|comb=65536|gasnc=64|supp=0.00000|ratio=0.99902
+REPORT|exp3|M=32|D=1|max supp above b* = 0.5004, max supp overall = 1.1805
+
+--- (M=32, D=2), comb = 2^16, crossover b* = 8.0 ---
+       b            p                W         gas_nc     supp    ratio
+       7          193          169,856      115,302.5   0.9048   0.9393   [0.0s]
+REPORT|exp3|M=32|D=2|b=7|p=193|W=169856|comb=65536|gasnc=1.153e+05|supp=0.90475|ratio=0.93927
+       8          257          113,856       65,026.0   0.7431   0.8720   [0.0s]
+REPORT|exp3|M=32|D=2|b=8|p=257|W=113856|comb=65536|gasnc=6.503e+04|supp=0.74309|ratio=0.87205
+       9          577           75,776       12,900.4   0.7938   0.9661   [0.0s]
+REPORT|exp3|M=32|D=2|b=9|p=577|W=75776|comb=65536|gasnc=1.29e+04|supp=0.79378|ratio=0.96608
+      11        2,081           65,536          991.8   0.0000   0.9851   [0.0s]
+REPORT|exp3|M=32|D=2|b=11|p=2081|W=65536|comb=65536|gasnc=991.8|supp=0.00000|ratio=0.98509
+      13        8,353           65,536           61.6   0.0000   0.9991   [0.0s]
+REPORT|exp3|M=32|D=2|b=13|p=8353|W=65536|comb=65536|gasnc=61.56|supp=0.00000|ratio=0.99906
+      16       65,537           65,536            1.0   0.0000   1.0000   [0.0s]
+REPORT|exp3|M=32|D=2|b=16|p=65537|W=65536|comb=65536|gasnc=1|supp=0.00000|ratio=0.99998
+REPORT|exp3|M=32|D=2|max supp above b* = 0.7938, max supp overall = 0.9048
+
+REPORT|exp3|SUMMARY|M16D1:worst=0.7132|M16D2:worst=0.0000|M24D1:worst=5905.5210|M24D2:worst=0.8528|M32D1:worst=1.1805|M32D2:worst=0.9048
+REPORT|exp3|FORK: worst|ratio-1| shrinking with M => S1 (W = comb + gas) is the model's law and delta_comb is the answer shape; growing near b* => a third population owns the prize zone.
+[marios@easy laptop]$ python3 exp3_comb_transition.py --big
+/home/marios/source/proxigap/experiments/laptop/exp3_comb_transition.py:95: SyntaxWarning: "\{" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\{"? A raw string is also an option.
+  """#\{eta in \{+-1\}^M : sum eta_c x_c^(2j+1) = 0 mod p, j < D\}, exactly."""
+EXP3 COMB TRANSITION -- testing  W = comb + gas  through the crossover b* = M/2D.
+  anchors: W(97,32,1) = 44,278,048 (want 44,278,048), W(97,32,2) = 615,200 (want 615,200)  -> OK
+REPORT|exp3|anchors_ok=True
+
+--- (M=16, D=1), comb = 2^8, crossover b* = 8.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           97              736          673.0   0.7132   0.7923   [0.0s]
+REPORT|exp3|M=16|D=1|b=6|p=97|W=736|comb=256|gasnc=673|supp=0.71324|ratio=0.79226
+       7          193              448          338.2   0.5676   0.7539   [0.0s]
+REPORT|exp3|M=16|D=1|b=7|p=193|W=448|comb=256|gasnc=338.2|supp=0.56765|ratio=0.75391
+       8          257              256          254.0   0.0000   0.5020   [0.0s]
+REPORT|exp3|M=16|D=1|b=8|p=257|W=256|comb=256|gasnc=254|supp=0.00000|ratio=0.50195
+       9          577              320          113.1   0.5657   0.8669   [0.0s]
+REPORT|exp3|M=16|D=1|b=9|p=577|W=320|comb=256|gasnc=113.1|supp=0.56569|ratio=0.86689
+      11        2,081              256           31.4   0.0000   0.8908   [0.0s]
+REPORT|exp3|M=16|D=1|b=11|p=2081|W=256|comb=256|gasnc=31.37|supp=0.00000|ratio=0.89084
+      13        8,209              256            8.0   0.0000   0.9699   [0.0s]
+REPORT|exp3|M=16|D=1|b=13|p=8209|W=256|comb=256|gasnc=7.952|supp=0.00000|ratio=0.96987
+      16       65,537              256            1.0   0.0000   0.9961   [0.0s]
+REPORT|exp3|M=16|D=1|b=16|p=65537|W=256|comb=256|gasnc=0.9961|supp=0.00000|ratio=0.99612
+REPORT|exp3|M=16|D=1|max supp above b* = 0.5657, max supp overall = 0.7132
+
+--- (M=16, D=2), comb = 2^8, crossover b* = 4.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           97              256            6.9   0.0000   0.9736   [0.0s]
+REPORT|exp3|M=16|D=2|b=6|p=97|W=256|comb=256|gasnc=6.938|supp=0.00000|ratio=0.97361
+       8          257              256            1.0   0.0000   0.9962   [0.0s]
+REPORT|exp3|M=16|D=2|b=8|p=257|W=256|comb=256|gasnc=0.9884|supp=0.00000|ratio=0.99615
+REPORT|exp3|M=16|D=2|max supp above b* = 0.0000, max supp overall = 0.0000
+
+--- (M=24, D=1), comb = 2^12, crossover b* = 12.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           73          230,536      229,768.8   0.9855   0.9858   [0.0s]
+REPORT|exp3|M=24|D=1|b=6|p=73|W=230536|comb=4096|gasnc=2.298e+05|supp=0.98551|ratio=0.98577
+       8          241           69,616       69,598.0   0.9414   0.9447   [0.0s]
+REPORT|exp3|M=24|D=1|b=8|p=241|W=69616|comb=4096|gasnc=6.96e+04|supp=0.94141|ratio=0.94466
+      10        1,009           20,224       16,623.5   0.9702   0.9761   [0.0s]
+REPORT|exp3|M=24|D=1|b=10|p=1009|W=20224|comb=4096|gasnc=1.662e+04|supp=0.97019|ratio=0.97608
+      12        4,129           10,864        4,062.3   1.6661   1.3317   [0.0s]
+REPORT|exp3|M=24|D=1|b=12|p=4129|W=10864|comb=4096|gasnc=4062|supp=1.66606|ratio=1.33165
+      14       16,369           10,000        1,024.7   5.7618   1.9529   [0.0s]
+REPORT|exp3|M=24|D=1|b=14|p=16369|W=10000|comb=4096|gasnc=1025|supp=5.76175|ratio=1.95286
+      16       65,521           10,000          256.0  23.0629   2.2978   [0.0s]
+REPORT|exp3|M=24|D=1|b=16|p=65521|W=10000|comb=4096|gasnc=256|supp=23.06285|ratio=2.29780
+      19      524,353           10,000           32.0 184.5679   2.4225   [0.0s]
+REPORT|exp3|M=24|D=1|b=19|p=524353|W=10000|comb=4096|gasnc=31.99|supp=184.56793|ratio=2.42249
+      24   16,777,441           10,000            1.0 5905.5210   2.4408   [0.0s]
+REPORT|exp3|M=24|D=1|b=24|p=16777441|W=10000|comb=4096|gasnc=0.9997|supp=5905.52096|ratio=2.44081
+REPORT|exp3|M=24|D=1|max supp above b* = 5905.5210, max supp overall = 5905.5210
+
+--- (M=24, D=2), comb = 2^12, crossover b* = 6.0 ---
+       b            p                W         gas_nc     supp    ratio
+       6           73            6,208        3,147.5   0.6710   0.8570   [0.0s]
+REPORT|exp3|M=24|D=2|b=6|p=73|W=6208|comb=4096|gasnc=3148|supp=0.67101|ratio=0.85704
+       7          193            4,480          450.3   0.8528   0.9854   [0.0s]
+REPORT|exp3|M=24|D=2|b=7|p=193|W=4480|comb=4096|gasnc=450.3|supp=0.85277|ratio=0.98542
+       8          241            4,096          288.8   0.0000   0.9341   [0.0s]
+REPORT|exp3|M=24|D=2|b=8|p=241|W=4096|comb=4096|gasnc=288.8|supp=0.00000|ratio=0.93414
+      10        1,009            4,096           16.5   0.0000   0.9960   [0.0s]
+REPORT|exp3|M=24|D=2|b=10|p=1009|W=4096|comb=4096|gasnc=16.48|supp=0.00000|ratio=0.99599
+      12        4,129            4,096            1.0   0.0000   0.9998   [0.0s]
+REPORT|exp3|M=24|D=2|b=12|p=4129|W=4096|comb=4096|gasnc=0.9838|supp=0.00000|ratio=0.99976
+REPORT|exp3|M=24|D=2|max supp above b* = 0.8528, max supp overall = 0.8528
+
+--- (M=32, D=1), comb = 2^16, crossover b* = 16.0 ---
+       b            p                W         gas_nc     supp    ratio
+       8          257       16,711,936   16,711,680.0   0.9961   0.9961   [0.0s]
+REPORT|exp3|M=32|D=1|b=8|p=257|W=16711936|comb=65536|gasnc=1.671e+07|supp=0.99609|ratio=0.99611
+      11        2,081        2,086,208    2,063,864.4   0.9791   0.9797   [0.0s]
+REPORT|exp3|M=32|D=1|b=11|p=2081|W=2086208|comb=65536|gasnc=2.064e+06|supp=0.97907|ratio=0.97972
+      14       16,417          374,368      261,613.1   1.1805   1.1443   [0.0s]
+REPORT|exp3|M=32|D=1|b=14|p=16417|W=374368|comb=65536|gasnc=2.616e+05|supp=1.18049|ratio=1.14433
+      16       65,537           65,536       65,534.0   0.0000   0.5000   [0.0s]
+REPORT|exp3|M=32|D=1|b=16|p=65537|W=65536|comb=65536|gasnc=6.553e+04|supp=0.00000|ratio=0.50001
+      18      262,337           73,728       16,371.7   0.5004   0.9001   [0.0s]
+REPORT|exp3|M=32|D=1|b=18|p=262337|W=73728|comb=65536|gasnc=1.637e+04|supp=0.50038|ratio=0.90014
+      22    4,194,433           65,536        1,024.0   0.0000   0.9846   [0.0s]
+REPORT|exp3|M=32|D=1|b=22|p=4194433|W=65536|comb=65536|gasnc=1024|supp=0.00000|ratio=0.98462
+      26   67,108,961           65,536           64.0   0.0000   0.9990   [0.0s]
+REPORT|exp3|M=32|D=1|b=26|p=67108961|W=65536|comb=65536|gasnc=64|supp=0.00000|ratio=0.99902
+REPORT|exp3|M=32|D=1|max supp above b* = 0.5004, max supp overall = 1.1805
+
+--- (M=32, D=2), comb = 2^16, crossover b* = 8.0 ---
+       b            p                W         gas_nc     supp    ratio
+       7          193          169,856      115,302.5   0.9048   0.9393   [0.0s]
+REPORT|exp3|M=32|D=2|b=7|p=193|W=169856|comb=65536|gasnc=1.153e+05|supp=0.90475|ratio=0.93927
+       8          257          113,856       65,026.0   0.7431   0.8720   [0.0s]
+REPORT|exp3|M=32|D=2|b=8|p=257|W=113856|comb=65536|gasnc=6.503e+04|supp=0.74309|ratio=0.87205
+       9          577           75,776       12,900.4   0.7938   0.9661   [0.0s]
+REPORT|exp3|M=32|D=2|b=9|p=577|W=75776|comb=65536|gasnc=1.29e+04|supp=0.79378|ratio=0.96608
+      11        2,081           65,536          991.8   0.0000   0.9851   [0.0s]
+REPORT|exp3|M=32|D=2|b=11|p=2081|W=65536|comb=65536|gasnc=991.8|supp=0.00000|ratio=0.98509
+      13        8,353           65,536           61.6   0.0000   0.9991   [0.0s]
+REPORT|exp3|M=32|D=2|b=13|p=8353|W=65536|comb=65536|gasnc=61.56|supp=0.00000|ratio=0.99906
+      16       65,537           65,536            1.0   0.0000   1.0000   [0.0s]
+REPORT|exp3|M=32|D=2|b=16|p=65537|W=65536|comb=65536|gasnc=1|supp=0.00000|ratio=0.99998
+REPORT|exp3|M=32|D=2|max supp above b* = 0.7938, max supp overall = 0.9048
+
+--- (M=40, D=1), comb = 2^20, crossover b* = 20.0 ---
+       b            p                W         gas_nc     supp    ratio
+      10        1,201      915,521,376  915,495,902.7   0.9989   0.9989   [0.4s]
+REPORT|exp3|M=40|D=1|b=10|p=1201|W=915521376|comb=1048576|gasnc=9.155e+08|supp=0.99888|ratio=0.99888
+      14       16,361       67,993,616   67,203,140.3   0.9962   0.9962   [0.6s]
+REPORT|exp3|M=40|D=1|b=14|p=16361|W=67993616|comb=1048576|gasnc=6.72e+07|supp=0.99616|ratio=0.99622
+      17      131,041        9,532,656    8,390,584.5   1.0111   1.0099   [1.0s]
+REPORT|exp3|M=40|D=1|b=17|p=131041|W=9532656|comb=1048576|gasnc=8.391e+06|supp=1.01114|ratio=1.00991
+      20    1,048,601        2,082,736    1,048,550.0   0.9863   0.9931   [0.5s]
+REPORT|exp3|M=40|D=1|b=20|p=1048601|W=2082736|comb=1048576|gasnc=1.049e+06|supp=0.98628|ratio=0.99314
+      23    8,388,761        1,812,496      131,069.5   5.8284   1.5365   [0.4s]
+REPORT|exp3|M=40|D=1|b=23|p=8388761|W=1812496|comb=1048576|gasnc=1.311e+05|supp=5.82836|ratio=1.53648
+      27  134,218,081        1,336,336        8,192.0  35.1271   1.2646   [0.7s]
+REPORT|exp3|M=40|D=1|b=27|p=134218081|W=1336336|comb=1048576|gasnc=8192|supp=35.12708|ratio=1.26455
+REPORT|exp3|M=40|D=1|max supp above b* = 35.1271, max supp overall = 35.1271
+
+--- (M=40, D=2), comb = 2^20, crossover b* = 10.0 ---
+       b            p                W         gas_nc     supp    ratio
+       7          241       19,752,696   18,930,641.3   0.9880   0.9887   [1.7s]
+REPORT|exp3|M=40|D=2|b=7|p=241|W=19752696|comb=1048576|gasnc=1.893e+07|supp=0.98803|ratio=0.98866
+       8          241       19,752,696   18,930,641.3   0.9880   0.9887   [1.6s]
+REPORT|exp3|M=40|D=2|b=8|p=241|W=19752696|comb=1048576|gasnc=1.893e+07|supp=0.98803|ratio=0.98866
+      10        1,201        1,819,696      762,278.0   1.0116   1.0049   [1.0s]
+REPORT|exp3|M=40|D=2|b=10|p=1201|W=1819696|comb=1048576|gasnc=7.623e+05|supp=1.01160|ratio=1.00488
+      12        4,201        1,354,896       62,300.9   4.9168   1.2197   [1.2s]
+REPORT|exp3|M=40|D=2|b=12|p=4201|W=1354896|comb=1048576|gasnc=6.23e+04|supp=4.91679|ratio=1.21966
+      14       16,361        1,336,336        4,107.5  70.0569   1.2695   [0.7s]
+REPORT|exp3|M=40|D=2|b=14|p=16361|W=1336336|comb=1048576|gasnc=4108|supp=70.05687|ratio=1.26946
+      16       65,521        1,336,336          256.1 1123.5491   1.2741   [0.7s]
+REPORT|exp3|M=40|D=2|b=16|p=65521|W=1336336|comb=1048576|gasnc=256.1|supp=1123.54908|ratio=1.27412
+      20    1,048,601        1,336,336            1.0 287773.9961   1.2744   [0.8s]
+REPORT|exp3|M=40|D=2|b=20|p=1048601|W=1336336|comb=1048576|gasnc=1|supp=287773.99607|ratio=1.27443
+REPORT|exp3|M=40|D=2|max supp above b* = 287773.9961, max supp overall = 287773.9961
+
+--- (M=48, D=1), comb = 2^24, crossover b* = 24.0 ---
+       b            p                W         gas_nc     supp    ratio
+      12        4,129   68,171,442,256 68,170,249,439.0   0.9998   0.9998   [33.7s]
+REPORT|exp3|M=48|D=1|b=12|p=4129|W=68171442256|comb=16777216|gasnc=6.817e+10|supp=0.99977|ratio=0.99977
+      17      131,041    2,202,088,768 2,147,991,544.1   1.0174   1.0172   [35.0s]
+REPORT|exp3|M=48|D=1|b=17|p=131041|W=2202088768|comb=16777216|gasnc=2.148e+09|supp=1.01737|ratio=1.01724
+      20    1,048,609      338,727,232  268,426,992.3   1.1994   1.1877   [32.3s]
+REPORT|exp3|M=48|D=1|b=20|p=1048609|W=338727232|comb=16777216|gasnc=2.684e+08|supp=1.19940|ratio=1.18767
+      24   16,777,441      121,191,040   16,776,990.0   6.2236   3.6118   [35.6s]
+REPORT|exp3|M=48|D=1|b=24|p=16777441|W=121191040|comb=16777216|gasnc=1.678e+07|supp=6.22363|ratio=3.61180
+      28  268,435,537      100,000,000    1,048,575.6  79.3675   5.6098   [36.2s]
+REPORT|exp3|M=48|D=1|b=28|p=268435537|W=100000000|comb=16777216|gasnc=1.049e+06|supp=79.36746|ratio=5.60985
+REPORT|exp3|M=48|D=1|max supp above b* = 79.3675, max supp overall = 79.3675
+
+--- (M=56, D=1), comb = 2^28, crossover b* = 28.0 ---
+       b            p                W         gas_nc     supp    ratio
+      14       16,633 4,332,209,451,224 4,332,206,683,670.6   0.9999   0.9999   [1002.7s]
+REPORT|exp3|M=56|D=1|b=14|p=16633|W=4332209451224|comb=268435456|gasnc=4.332e+12|supp=0.99994|ratio=0.99994
+      20    1,048,601   68,806,103,552 68,717,838,119.1   0.9974   0.9974   [864.5s]
+REPORT|exp3|M=56|D=1|b=20|p=1048601|W=68806103552|comb=268435456|gasnc=6.872e+10|supp=0.99738|ratio=0.99739
+      24   16,777,601    4,545,134,192 4,294,868,722.3   0.9958   0.9960   [784.0s]
+REPORT|exp3|M=56|D=1|b=24|p=16777601|W=4545134192|comb=268435456|gasnc=4.295e+09|supp=0.99577|ratio=0.99602
+      28  268,435,889      517,809,632  268,435,022.0   0.9290   0.9645   [761.1s]
+REPORT|exp3|M=56|D=1|b=28|p=268435889|W=517809632|comb=268435456|gasnc=2.684e+08|supp=0.92899|ratio=0.96450
+REPORT|exp3|M=56|D=1|max supp above b* = 0.0000, max supp overall = 0.9999
+
+REPORT|exp3|SUMMARY|M16D1:worst=0.7132|M16D2:worst=0.0000|M24D1:worst=5905.5210|M24D2:worst=0.8528|M32D1:worst=1.1805|M32D2:worst=0.9048|M40D1:worst=35.1271|M40D2:worst=287773.9961|M48D1:worst=79.3675|M56D1:worst=0.9999
+REPORT|exp3|FORK: worst|ratio-1| shrinking with M => S1 (W = comb + gas) is the model's law and delta_comb is the answer shape; growing near b* => a third population owns the prize zone.
+
+
+
+
+python3 exp1_harvest_scaling.py --big
+EXP1 HARVEST SCALING -- fork: H(n) growing vs flat.
+
+--- cell q=97 n=8 t=4 (delta=0.5000, Johnson=0.5000, annealed/line=0.698) ---
+  skeleton max CA = 9  at pencil (4, 3)   [1s]
+  random lines (2000): max 7, mean 0.668   [175s]
+    anneal run 1/7: best 6   [276s]
+    anneal run 2/7: best 9   [379s]
+    anneal run 3/7: best 12   [475s]
+    anneal run 4/7: best 9   [574s]
+    anneal run 5/7: best 11   [669s]
+    anneal run 6/7: best 11   [763s]
+    anneal run 7/7: best 9   [858s]
+  point-max list: skeleton 2, annealed 2
+REPORT|exp1|q=97|n=8|t=4|skel=9|harvest=12|H=1.333|randmax=7|randmean=0.668|annealed=0.698|ptskel=2|ptanneal=2
+
+--- cell q=97 n=16 t=11 (delta=0.6875, Johnson=0.6464, annealed/line=0.422) ---
+  skeleton max CA = 17  at pencil (8, 5)   [7s]
+  random lines (2000): max 4, mean 0.417   [155s]
+    anneal run 1/7: best 28   [267s]
+    anneal run 2/7: best 27   [379s]
+    anneal run 3/7: best 18   [491s]
+    anneal run 4/7: best 32   [604s]
+    anneal run 5/7: best 28   [717s]
+    anneal run 6/7: best 28   [830s]
+    anneal run 7/7: best 10   [942s]
+  point-max list: skeleton 2, annealed 3
+REPORT|exp1|q=97|n=16|t=11|skel=17|harvest=32|H=1.882|randmax=4|randmean=0.417|annealed=0.422|ptskel=2|ptanneal=3
+
+--- cell q=97 n=32 t=25 (delta=0.7812, Johnson=0.7500, annealed/line=0.030) ---
+  skeleton max CA = 25  at pencil (8, 4)   [47s]
+  random lines (1000): max 2, mean 0.028   [154s]
+    anneal run 1/6: best 24   [269s]
+    anneal run 2/6: best 25   [394s]
+    anneal run 3/6: best 24   [516s]
+    anneal run 4/6: best 25   [633s]
+    anneal run 5/6: best 25   [737s]
+    anneal run 6/6: best 4   [851s]
+  point-max list: skeleton 4, annealed 1
+REPORT|exp1|q=97|n=32|t=25|skel=25|harvest=25|H=1.000|randmax=2|randmean=0.028|annealed=0.030|ptskel=4|ptanneal=1
+
+--- cell q=97 n=32 t=26 (delta=0.8125, Johnson=0.7500, annealed/line=0.789) ---
+  skeleton max CA = 33  at pencil (8, 5)   [41s]
+  random lines (1000): max 6, mean 0.828   [126s]
+    anneal run 1/6: best 26   [239s]
+    anneal run 2/6: best 23   [356s]
+    anneal run 3/6: best 36   [463s]
+    anneal run 4/6: best 24   [581s]
+    anneal run 5/6: best 39   [694s]
+    anneal run 6/6: best 19   [799s]
+  point-max list: skeleton 4, annealed 4
+REPORT|exp1|q=97|n=32|t=26|skel=33|harvest=39|H=1.182|randmax=6|randmean=0.828|annealed=0.789|ptskel=4|ptanneal=4
+
+--- cell q=193 n=64 t=54 (delta=0.8438, Johnson=0.8232, annealed/line=0.000) ---
+  skeleton max CA = 25  at pencil (16, 8)   [1986s]
+  random lines (300): max 0, mean 0.000   [2298s]
+    anneal run 1/4: best 26   [3040s]
+    anneal run 2/4: best 26   [3790s]
+    anneal run 3/4: best 26   [4524s]
+    anneal run 4/4: best 0   [5247s]
+  point-max list: skeleton 4, annealed 0
+REPORT|exp1|q=193|n=64|t=54|skel=25|harvest=26|H=1.040|randmax=0|randmean=0.000|annealed=0.000|ptskel=4|ptanneal=0
+
+REPORT|exp1|SUMMARY|n=8:H=1.333|n=16:H=1.882|n=32,t=25:H=1.000|n=32,t=26:H=1.182|n=64:H=1.040
+REPORT|exp1|FORK: H growing with n => halo must be priced, banked ceiling at risk; H flat => S3 (basin + O(1) harvest).
+
+
+
+
+
+
+python3 exp4_points_vs_lines.py 
+EXP4 POINTS VS LINES -- is MCA an O(1) transfer away from the list-decoding geometry?
+
+--- cell q=97 n=8 k=2 t=4 ---
+  points: monomial max 2 (x^4), annealed 2, random 1   [14s]
+  Lemma-3 at best centre: list 2, max pairwise agreement A = 0, measured E|L(alpha)| = 2.00 vs bound 1.00
+  lines: skeleton 9 (4, 3), harvest 9;  line/point ratio 4.50
+  composition of skeleton champion: close-point lists mean 1.11, max 2   [426s]
+REPORT|exp4|q=97|n=8|t=4|ptmono=2|ptanneal=2|ptrand=1|lineskel=9|lineharvest=9|ratio=4.500|A=0|spread=2.00|compmean=1.11|compmax=2
+
+--- cell q=97 n=16 k=2 t=11 ---
+  points: monomial max 2 (x^8), annealed 3, random 1   [60s]
+  Lemma-3 at best centre: list 3, max pairwise agreement A = 1, measured E|L(alpha)| = 2.81 vs bound 1.50
+  lines: skeleton 17 (8, 5), harvest 28;  line/point ratio 9.33
+  composition of skeleton champion: close-point lists mean 2.00, max 2   [631s]
+REPORT|exp4|q=97|n=16|t=11|ptmono=2|ptanneal=3|ptrand=1|lineskel=17|lineharvest=28|ratio=9.333|A=1|spread=2.81|compmean=2.00|compmax=2
+
+--- cell q=97 n=32 k=2 t=25 ---
+  points: monomial max 4 (x^8), annealed 1, random 0   [52s]
+  Lemma-3 at best centre: list 4, max pairwise agreement A = 0, measured E|L(alpha)| = 4.00 vs bound 2.00
+  lines: skeleton 25 (8, 4), harvest 25;  line/point ratio 6.25
+  composition of skeleton champion: close-point lists mean 1.12, max 4   [614s]
+REPORT|exp4|q=97|n=32|t=25|ptmono=4|ptanneal=1|ptrand=0|lineskel=25|lineharvest=25|ratio=6.250|A=0|spread=4.00|compmean=1.12|compmax=4
+
+--- cell q=97 n=32 k=2 t=26 ---
+  points: monomial max 4 (x^8), annealed 4, random 1   [52s]
+  Lemma-3 at best centre: list 4, max pairwise agreement A = 1, measured E|L(alpha)| = 3.84 vs bound 2.00
+  lines: skeleton 33 (8, 5), harvest 38;  line/point ratio 9.50
+  composition of skeleton champion: close-point lists mean 1.09, max 4   [605s]
+REPORT|exp4|q=97|n=32|t=26|ptmono=4|ptanneal=4|ptrand=1|lineskel=33|lineharvest=38|ratio=9.500|A=1|spread=3.84|compmean=1.09|compmax=4
+
+REPORT|exp4|SUMMARY|ratios=4.50,9.33,6.25,9.50
+REPORT|exp4|FORK: stable O(1) ratio + poor-point composition => prove points, transfer with the aggregation lemma; rich-point composition => naive S2; drifting ratio => lines fundamental.
+
+
+
+
+
+
+
+python3 exp2_domain_structure.py 
+EXP2 DOMAIN STRUCTURE at (q=97, n=16, k=2, t=11); annealed/line = 0.422
+         D1 mu16: skeleton 17 (pencil (8, 5)), harvest 28, random max 6, tail>=3 {3: 8, 4: 2, 6: 1}   [963s]
+REPORT|exp2|D1 mu16|skel=17|harvest=28|randmax=6|tail={3: 8, 4: 2, 6: 1}
+        D2 coset: skeleton 17 (pencil (8, 5)), harvest 28, random max 4, tail>=3 {3: 9, 4: 1}   [979s]
+REPORT|exp2|D2 coset|skel=17|harvest=28|randmax=4|tail={3: 9, 4: 1}
+         D3 half: skeleton 23 (pencil (12, 5)), harvest 23, random max 4, tail>=3 {3: 11, 4: 1}   [881s]
+REPORT|exp2|D3 half|skel=23|harvest=23|randmax=4|tail={3: 11, 4: 1}
+        D4 rand0: skeleton 16 (pencil (13, 12)), harvest 18, random max 4, tail>=3 {3: 8, 4: 4}   [819s]
+REPORT|exp2|D4 rand0|skel=16|harvest=18|randmax=4|tail={3: 8, 4: 4}
+        D4 rand1: skeleton 16 (pencil (13, 12)), harvest 27, random max 3, tail>=3 {3: 5}   [692s]
+REPORT|exp2|D4 rand1|skel=16|harvest=27|randmax=3|tail={3: 5}
+        D4 rand2: skeleton 12 (pencil (13, 12)), harvest 18, random max 3, tail>=3 {3: 23}   [685s]
+REPORT|exp2|D4 rand2|skel=12|harvest=18|randmax=3|tail={3: 23}
+        D4 rand3: skeleton 2 (pencil (9, 8)), harvest 16, random max 4, tail>=3 {3: 11, 4: 1}   [686s]
+REPORT|exp2|D4 rand3|skel=2|harvest=16|randmax=4|tail={3: 11, 4: 1}
+        D4 rand4: skeleton 16 (pencil (13, 12)), harvest 19, random max 4, tail>=3 {3: 6, 4: 1}   [696s]
+REPORT|exp2|D4 rand4|skel=16|harvest=19|randmax=4|tail={3: 6, 4: 1}
+        D4 rand5: skeleton 13 (pencil (5, 4)), harvest 13, random max 4, tail>=3 {3: 13, 4: 2}   [691s]
+REPORT|exp2|D4 rand5|skel=13|harvest=13|randmax=4|tail={3: 13, 4: 2}
+          D5 AP0: skeleton 4 (pencil (13, 7)), harvest 17, random max 4, tail>=3 {3: 14, 4: 2}   [686s]
+REPORT|exp2|D5 AP0|skel=4|harvest=17|randmax=4|tail={3: 14, 4: 2}
+          D5 AP1: skeleton 13 (pencil (13, 12)), harvest 20, random max 4, tail>=3 {3: 12, 4: 1}   [690s]
+REPORT|exp2|D5 AP1|skel=13|harvest=20|randmax=4|tail={3: 12, 4: 1}
+          D5 AP2: skeleton 4 (pencil (12, 10)), harvest 10, random max 4, tail>=3 {3: 9, 4: 1}   [663s]
+REPORT|exp2|D5 AP2|skel=4|harvest=10|randmax=4|tail={3: 9, 4: 1}
+          D5 AP3: skeleton 4 (pencil (12, 10)), harvest 12, random max 4, tail>=3 {3: 15, 4: 1}   [567s]
+REPORT|exp2|D5 AP3|skel=4|harvest=12|randmax=4|tail={3: 15, 4: 1}
+    D6 bicrystal: skeleton 48 (pencil (12, 5)), harvest 48, random max 4, tail>=3 {3: 16, 4: 2}   [565s]
+REPORT|exp2|D6 bicrystal|skel=48|harvest=48|randmax=4|tail={3: 16, 4: 2}
+         D7 GP48: skeleton 16 (pencil (13, 12)), harvest 29, random max 5, tail>=3 {3: 7, 5: 1}   [569s]
+REPORT|exp2|D7 GP48|skel=16|harvest=29|randmax=5|tail={3: 7, 5: 1}
+    D8 rand107-0: skeleton 3 (pencil (14, 6)), harvest 14, random max 4, tail>=3 {3: 8, 4: 1}   [755s]
+REPORT|exp2|D8 rand107-0|skel=3|harvest=14|randmax=4|tail={3: 8, 4: 1}
+    D8 rand107-1: skeleton 4 (pencil (10, 6)), harvest 18, random max 3, tail>=3 {3: 8}   [762s]
+REPORT|exp2|D8 rand107-1|skel=4|harvest=18|randmax=3|tail={3: 8}
+    D8 rand107-2: skeleton 2 (pencil (9, 8)), harvest 13, random max 4, tail>=3 {3: 8, 4: 1}   [760s]
+REPORT|exp2|D8 rand107-2|skel=2|harvest=13|randmax=4|tail={3: 8, 4: 1}
+    D8 rand107-3: skeleton 3 (pencil (8, 7)), harvest 10, random max 3, tail>=3 {3: 9}   [766s]
+REPORT|exp2|D8 rand107-3|skel=3|harvest=10|randmax=3|tail={3: 9}
+    D8 rand107-4: skeleton 4 (pencil (11, 5)), harvest 16, random max 3, tail>=3 {3: 7}   [760s]
+REPORT|exp2|D8 rand107-4|skel=4|harvest=16|randmax=3|tail={3: 7}
+      D9 AP107-0: skeleton 3 (pencil (10, 9)), harvest 15, random max 3, tail>=3 {3: 7}   [769s]
+REPORT|exp2|D9 AP107-0|skel=3|harvest=15|randmax=3|tail={3: 7}
+      D9 AP107-1: skeleton 3 (pencil (14, 13)), harvest 11, random max 4, tail>=3 {3: 6, 4: 1}   [760s]
+REPORT|exp2|D9 AP107-1|skel=3|harvest=11|randmax=4|tail={3: 6, 4: 1}
+
+REPORT|exp2|SUMMARY|D1 mu16:17/28|D2 coset:17/28|D3 half:23/23|D4 rand0:16/18|D4 rand1:16/27|D4 rand2:12/18|D4 rand3:2/16|D4 rand4:16/19|D4 rand5:13/13|D5 AP0:4/17|D5 AP1:13/20|D5 AP2:4/10|D5 AP3:4/12|D6 bicrystal:48/48|D7 GP48:16/29|D8 rand107-0:3/14|D8 rand107-1:4/18|D8 rand107-2:2/13|D8 rand107-3:3/10|D8 rand107-4:4/16|D9 AP107-0:3/15|D9 AP107-1:3/11   (skeleton/harvest per domain)
+REPORT|exp2|FORK: the DECISIVE random control is D8 (q=107, q-1 = 2*53, no subgroup leakage).  D1=D2 >> D8 => S4 (excess <= multiplicative structure, incl. the ambient C_(q-1)); D8 rivaling D1 kills S4.  D6 bicrystal >> D1 (seen in smoke) says coset UNIONS out-richen the subgroup itself -- report its full-scale value.
+
+
+
+
+
+
+

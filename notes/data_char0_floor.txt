@@ -1,0 +1,6 @@
+char-0 solution counts of  sum eta_c zeta_M^c = 0,  eta in {+-1}^M
+     M  comb 2^(M/2)  char-0 count  measured plateau / theory  match
+    16           256           256           256 (2^8 (comb))   True
+    24         4,096        10,000      10,000 (EXP3 plateau)   True
+    32        65,536        65,536       65,536 (2^16 (comb))   True
+    40     1,048,576     1,336,336   1,336,336 (EXP3 plateau)   True

@@ -92,7 +92,7 @@ def primitive_root(q):
 
 
 def W_exact(p, M, D):
-    """#\{eta in \{+-1\}^M : sum eta_c x_c^(2j+1) = 0 mod p, j < D\}, exactly."""
+    r"""#{eta in {+-1}^M : sum eta_c x_c^(2j+1) = 0 mod p, j < D}, exactly."""
     w = pow(primitive_root(p), (p - 1) // M, p)
     x = [pow(w, c, p) for c in range(M)]
     Z = np.array([[pow(xx, 2 * j + 1, p) for j in range(D)] for xx in x],
