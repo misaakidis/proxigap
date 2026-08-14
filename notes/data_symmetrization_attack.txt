@@ -1,0 +1,84 @@
+============================================================================================================
+(A) WHAT DIMENSION COUNTING PERMITS: the generic-line ceilings that SL must beat
+============================================================================================================
+  toy window cell: coverage = 4.353e-03;  kernel law: engineering cap R <= (2n-5)/3 = 9
+  first moment over all q^(2n) lines crosses 1 at  R* = 38   (vs skeleton CA-max 17, random max 4)
+  => at TOY scale dimension counting leaves MORE room than the skeleton uses.  If search (panel C) reaches R*, SL is
+     FALSE here; if it stalls at the engineering cap, the annealed ceiling is arithmetically unreachable (S1-pattern).
+
+  PRIZE scale (rho = 1/2, b = 255): the same first moment collapses to R* ~ 2/(1 - rho - delta - H2(delta)/b):
+        delta  R* (generic-line cap)  needed for attack
+       0.4100                   23.2              2^127
+       0.4400                   35.6              2^127
+       0.4600                   55.4              2^127
+       0.4800                  124.4              2^127
+       0.4900                  329.0              2^127
+       0.4940                  962.1              2^127
+       0.4955                 3456.3              2^127
+  R* diverges exactly at the entropy ceiling 0.49608 and equals the M/D ratio of DIVISIBILITY_HALF.  Below the
+  ceiling, generic lines are O(10^3)-capped against the 2^127 an attack needs: 117+ bits must come from structure.
+  So at prize scale the first moment is FOR the lemma; the toy scale, where the moment permits 41 > 17, is the
+  adversarial regime -- the right place to attack SL.
+
+============================================================================================================
+(B) ENGINEERING NON-SKELETON LINES: the kernel law, the realized richness, and where the subgroup starts to matter
+============================================================================================================
+      R  trials  kernel>=5  mean d  lines ok  mean CA  max CA  pair-close
+      6      40         40   14.10        29     8.79      15          11
+      7      40         40   11.20        20     9.00      15          20
+      8      40         40    8.95         7    10.43      16          33
+      9      40         40    7.45         1    16.00      16          39
+
+  -- past the kernel wall: R = 10, 11, 12, random vs coset-structured supports (2000 trials each)
+      R    class  kernel>=5  best d
+     10   random       1888      11
+     10    coset       2000      15
+     11   random       1742      11
+     11    coset       2000      17
+     12   random       1466      10
+     12    coset       1436      15
+
+  the skeleton champion (a,b) = (9,4):  CA-bad = 17,  its own incidence system: 54 constraints on 32 unknowns,
+  kernel dim = 5  =>  DEPENDENCIES BEYOND GENERIC = 27.  Each dependency costs ~1/q for unstructured supports, so a
+  generic configuration replicating this line has probability ~ q^-27: the skeleton is a measure-~q^-27 miracle
+  manufactured deterministically by the subgroup.
+
+============================================================================================================
+(C) ADVERSARIAL SEARCH: simulated annealing on CA-bad, with skeleton fingerprints on every champion
+============================================================================================================
+          start  best CA  ratio score  nnz(DFT f1)  nnz(DFT f2)                verdict
+         random        8            2           15           16                generic
+         random        7            2           16           14                generic
+         random       12            3           16           16                generic
+         random       11            2           16           16                generic
+         random        8            2           15           16                generic
+         random        7            2           16           16                generic
+         random       10            3           15           16                generic
+         random       10            2           15           16                generic
+         skel+2       17            9           16           16                generic
+         skel+2       27            8           16           16                generic
+         skel+2       27            8           16           16                generic
+         skel+2       28            8           16           16                generic
+     engineered       20            3           16           16                generic
+     engineered       19            3           16           15                generic
+     engineered       16            2           16           14                generic
+
+  global champion: CA-bad = 28 (from skel+2 start), ratio score 8/16, DFT sizes (16, 16)
+  first-moment ceiling R* = 38; skeleton max = 17; engineering cap = 9.
+
+============================================================================================================
+(D) RIGIDITY OF THE SKELETON CHAMPION: CA-bad of (9,4) under random coordinate perturbations
+============================================================================================================
+    perturbed coords:      0 -> CA 17
+    perturbed coords:      1 -> CA mean 19.12  max 20  (25 samples)
+    perturbed coords:      2 -> CA mean 17.56  max 22  (25 samples)
+    perturbed coords:      3 -> CA mean 13.04  max 19  (25 samples)
+    perturbed coords:      4 -> CA mean 11.64  max 20  (25 samples)
+
+============================================================================================================
+(E) VERDICT ON THE SYMMETRIZATION LEMMA AT THIS SCALE
+============================================================================================================
+  ceilings: first-moment 38 | skeleton 17 | engineering 9 | random sampling 4
+  search achieved: 28
+  => a non-skeleton line matches/beats the skeleton: SL is IN TROUBLE at this scale.
+
