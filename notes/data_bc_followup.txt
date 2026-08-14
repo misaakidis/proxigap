@@ -1,2 +1,8 @@
 (F1) q-dependence of the deep/boundary blowups (random-line max, 120 lines each)
               cell   q=97  q=257  q=577  q=1153
+    (n= 8, a=3)     51     56     56     56
+    (n=16, a=4)     31     20      9      6
+    FORK: growth with q refutes BC's q-uniformity at that radius; flatness = big-constant boundary effect.
+
+(F2) is 28 a ceiling? repeated deeper hill-climbs from the skeleton (n=16, a=5, 3000 mutations, 3 seeds)
+    q=  97: best over 3 seeds x 3000 iters: [27, 27, 26]   (census found 28/26 with 1500)
