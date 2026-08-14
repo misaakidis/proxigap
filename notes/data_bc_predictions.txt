@@ -13,3 +13,7 @@
 (A) THE REGISTERED PREDICTIONS:  B_max = 2n - a + 1
 ========================================================================================================
        n   a  structured  predicted  best found       verdict   iters
+       8   4           9         13          12  inconclusive   24000
+      32   8          33         57          58       REFUTED    9000  (budget-limited)
+
+  runtime 464s of 520s budget
