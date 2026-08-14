@@ -1,0 +1,18 @@
+====================================================================================================
+M = 8: predicted deviation spectrum from norms (bound (M/2)^(phi/2) = 256)
+====================================================================================================
+  distinct nonzero |Norm| values: [1, 2, 4, 8, 9]
+  predicted spectrum: EMPTY   P_max(8) = 1  (no admissible prime divides any norm!)
+
+  exhaustive verification over all primes = 1 mod 8 below 20,000:
+    deviating primes found: []
+    A(p) at each:           []
+    mismatches with predicted spectrum: 0  (must be 0)   
+    orbit-theorem check: all A divisible by M = 8: True
+
+  P_max(M) scaling (with M = 16, 32 from the closed spectra):
+       M            P_max  log2 P_max  norm-bound bits  P_max as bound^x
+       8                1        0.00                8             0.000
+      16              881        9.78               24             0.408
+      32    1,568,247,649       30.55               64             0.477
+  FORK: exponent x stabilizing near 1/2 supports the sqrt-of-max-norm law; drifting x refutes it (need M=64 sample to decide -- laptop exp candidate, not run here).

@@ -1,0 +1,21 @@
+====================================================================================================
+M = 16: A(p) = 2M f + M t decomposition (2M = 32; antisym orbits t = b/M)
+====================================================================================================
+               p   A (census)   A (direct)       b  t=b/M         f  M|A  2M|A  t even  all exact
+              17        3,600         3600      16      1       112 True False   False       True
+              97          480          480       0      0        15 True  True    True       True
+             113          352          352       0      0        11 True  True    True       True
+             193          192          192       0      0         6 True  True    True       True
+             241          128          128       0      0         4 True  True    True       True
+             337           32           32       0      0         1 True  True    True       True
+             353           96           96       0      0         3 True  True    True       True
+             401          128          128       0      0         4 True  True    True       True
+             433          128          128       0      0         4 True  True    True       True
+             577           64           64       0      0         2 True  True    True       True
+             881           32           32       0      0         1 True  True    True       True
+====================================================================================================
+M = 32: A(p) = 2M f + M t decomposition (2M = 64; antisym orbits t = b/M)
+====================================================================================================
+               p   A (census)   A (direct)       b  t=b/M         f  M|A  2M|A  t even  all exact
+         262,337        8,192         8192       0      0       128 True  True    True       True
+    1,568,247,649           64           64       0      0         1 True  True    True       True
