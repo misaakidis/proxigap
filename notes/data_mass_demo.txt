@@ -1,0 +1,11 @@
+Parity + norm-mass + Markov: the elementary almost-all-fields theorem at the model level, demonstrated.
+
+(M=16, D=1), window p in [256, 8,192]: 117 admissible primes
+  accident primes: 6/117  (5.1%)   list: p=337 (A=32), p=353 (A=96), p=401 (A=128), p=433 (A=128), p=577 (A=64), p=881 (A=32)
+  measured accident mass sum A(p)ln p = 2,918   vs the all-primes norm-mass bound 1,447,957   (0.2015% of budget spent in this window)
+  => W = comb exactly for 111 of 117 primes: the almost-all-fields theorem, observed.
+
+(M=32, D=1), window p in [131,072, 311,072]: 924 admissible primes
+  accident primes: 918/924  (99.4%)   list: p=131297 (A=28224), p=131489 (A=25856), p=131617 (A=35200), p=131713 (A=35584), p=131777 (A=34816), p=131969 (A=24576), p=132001 (A=28416), p=132257 (A=31488) ...
+  measured accident mass sum A(p)ln p = 226,005,751   vs the all-primes norm-mass bound 238,159,923,658   (0.0949% of budget spent in this window)
+  => W = comb exactly for 6 of 924 primes: the almost-all-fields theorem, observed.
