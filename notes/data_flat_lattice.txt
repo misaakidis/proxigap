@@ -1,0 +1,39 @@
+q=97 n=32 k=2;  n-k=30;  V_S saturates at |S| > 30
+
+  X1  dim(V_A cap V_B) == k + |A cap B| + max(0, k+|A u B|-n)
+      mismatches over 300 random pairs: 0
+
+  X2  |U A_m| <= n-k  =>  ∩ V_{A_m} = V_{∩ A_m}
+      families with minimal meet: 60/60
+
+  X3/X4  on actual MCA lines
+      line             t    B   t+1  |U T_g|  n-k  hyp?  satur. pair frac   verdict
+      witness58        24   58    25      32    30  False          0.612   ok
+      mono17,8         24   33    25      32    30  False          0.636   ok
+      extremal t=6      6    7     7       7    30  True           0.000   ok
+      extremal t=10    10   11    11      11    30  True           0.000   ok
+      extremal t=14    14   15    15      15    30  True           0.000   ok
+      extremal t=15    15   16    16      16    30  True           0.000   ok
+      extremal t=16    16   17    17      17    30  True           0.000   ok
+      extremal t=18    18   19    19      19    30  True           0.000   ok
+      extremal t=22    22   23    23      23    30  True           0.000   ok
+      extremal t=26    26   32    27      32    30  False          0.222   ok
+
+      X3 (hypothesis => B <= t+1) held on every line: True
+
+  X4  saturation of the PAIR containment, by radius
+      t   2t   n-k   V_{T u T'} saturated?  (2t > n-k)
+       8   16    30   informative
+      10   20    30   informative
+      12   24    30   informative
+      14   28    30   informative
+      16   32    30   SATURATED - pair argument vacuous
+      18   36    30   SATURATED - pair argument vacuous
+      20   40    30   SATURATED - pair argument vacuous
+      22   44    30   SATURATED - pair argument vacuous
+      24   48    30   SATURATED - pair argument vacuous
+      26   52    30   SATURATED - pair argument vacuous
+      28   56    30   SATURATED - pair argument vacuous
+      30   60    30   SATURATED - pair argument vacuous
+
+  runtime 2s
