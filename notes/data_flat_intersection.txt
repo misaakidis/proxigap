@@ -1,0 +1,32 @@
+q=97 n=32 k=2;  dim C^perp = 30 (expect 30)
+  V_A + V_B = V_{A u B} is a free identity;  the question is
+  whether  ∩ V_{A_m}  =  V_{∩ A_m}  (higher-order MDS).
+
+    line            t    B   t+1   |T*|  dim D  dim V_T*  defect   I1    I3   consistent
+    witness58       24   58    25      0     17         2      15   True  True   True
+    mono17,8        24   33    25      0      8         2       6   True  True   True
+    mono9,5         24   25    25      0     16         2      14   True  True   True
+    extremal t=8     8    9     9      9     11        11       0   True  True   True
+    extremal t=12   12   13    13     13     15        15       0   True  True   True
+    extremal t=16   16   17    17     17     19        19       0   True  True   True
+    extremal t=20   20   21    21     21     23        23       0   True  True   True
+    extremal t=24   24   25    25     25     27        27       0   True  True   True
+
+  q-dependence of the defect (n=16, k=2, pencil (9,5), a=5)
+       q     B   |T*|  dim D  defect
+       17     5      0      8       6
+       97     5      0      8       6
+      113     5      0      8       6
+      193     5      0      8       6
+      241     5      0      8       6
+      257     5      0      8       6
+    -> defect is q-FLAT: field size does not supply the property
+       for the smooth domain.  The obstruction is the
+       multiplicative structure of L, not |F|.
+
+  I1 (W ⊆ V_(T u T'), the free identity): True
+  I3 (T* = points in >= B-1 of the T_gamma): True
+  I4 (defect 0 => B <= t+1) consistent on all lines: True
+     lines with defect 0 AND B > t+1 (would REFUTE): 0
+
+  runtime 11s
