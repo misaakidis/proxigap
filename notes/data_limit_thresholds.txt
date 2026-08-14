@@ -1,0 +1,45 @@
+THE THEORETICAL LIMIT: two mechanisms, one delta*
+
+  |F| < 2^256 (b = 255), eps* = 2^-128
+
+  (A) entropy / q-ary GV threshold: eta_A = H2(rho)/b
+      rho     H2(rho)    eta_A        delta*_A = 1-rho-eta_A
+     0.5000  1.00000  0.0039216     0.4960784
+     0.2500  0.81128  0.0031815     0.7468185
+     0.1250  0.54356  0.0021316     0.8728684
+     0.0625  0.33729  0.0013227     0.9361773
+
+  (B) roots-of-unity failure: n^{c_rho} close points at eta = Theta(1/log n)
+      breaches eps* iff  c_rho > c_crit := 127/log2(n)
+      log2 n     n          c_crit   comment
+          20  2^20          6.350   prize instance
+          24  2^24          5.292   
+          28  2^28          4.536   
+          32  2^32          3.969   
+          36  2^36          3.528   
+          40  2^40          3.175   top of allowed range (k <= 2^40)
+          41  2^41          3.098   top of allowed range (k <= 2^40)
+
+  WHICH BINDS?  (B) fixes delta* only if its construction
+  reaches down to eta_A; at eta = Theta(1/log n) it sits far
+  ABOVE eta_A, so at the prize instance it kills the CONJECTURE
+  without breaching the PRIZE.  Quantitatively, at n = 2^20:
+     rho=0.5000:  eta_A = 0.003922;  the two mechanisms coincide at constant a_rho = 0.4980
+     rho=0.2500:  eta_A = 0.003181;  the two mechanisms coincide at constant a_rho = 0.4040
+     rho=0.1250:  eta_A = 0.002132;  the two mechanisms coincide at constant a_rho = 0.2707
+     rho=0.0625:  eta_A = 0.001323;  the two mechanisms coincide at constant a_rho = 0.1680
+
+     i.e. (B) determines delta* iff its constant a_rho exceeds ~H2(rho)/2,
+     since a_cross = 127*H2(rho)/255 = 0.498*H2(rho).
+
+  MARGIN AGAINST (B) SHRINKS WITH n:
+      c_crit = 127/log2(n) falls from 6.35 at n=2^20 to 3.10 at
+      n=2^41, so the largest instances the prize allows are the
+      ones where the roots-of-unity exponent has least room.
+
+  STATUS OF THE FOUR PRIZE RATES under the corrected picture:
+      rho     delta*_A (= 1 - H_q(rho), CS25's proposed bound)
+     0.5000  0.496078
+     0.2500  0.746819
+     0.1250  0.872868
+     0.0625  0.936177
