@@ -52,6 +52,10 @@ Games-Chan `LC_2 ≥ n/2` on every residual: **holds** (already Proposition U′
 Unpaired iterated `⌊log₂ h⌋` times gives `s ≤ n/h < 256` against min weight
 `h+1 ≈ 4113` at `r_E`. Empty. Even iterated is the crystal. Mixed remains.
 
+**Coprime** (`COPRIME_for_the_prize`): unpaired = even-gap `T ⊂ μ_{n/2}` plus a
+signing `ε` on `Φ_n`. One folded coset is D1-empty (`M≤h`). The strip is still mixed
+`T` plus that signing; Theorem B’s range does not move.
+
 ---
 
 ## 3. Mixed, made explicit

@@ -193,6 +193,12 @@ bound side. Garcia–Voloch is used once, at degree 3, where it applies. Height 
 is the same last line at small support, already closed. The strip is this last line at
 large degree.
 
+**Coprime split** (`notes/COPRIME_for_the_prize_20260813.md`). An unpaired gap is a pair
+`(T,ε)`: `T ⊂ μ_{n/2}` carries the even half (Proposition G), `ε ∈ {±1}^T` is a height-1
+element of `ℤ[x]/(x^{n/2}+1)` vanishing on the odd window (the `Φ_n` / coprime orbit).
+If `T` is a single folded crystal coset then `|T|=M≤h < h+1`, empty by D1. Mixed is a
+signing of a mixed even-gap support on that orbit; Theorem B does not move.
+
 ---
 
 ## 7. What not to do next
