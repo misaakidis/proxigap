@@ -1,0 +1,34 @@
+# COLLAPSE EXTENSION -- banked output (2026-08-14)
+
+q=97 n=32 k=2  rho=0.0625  d=n-k+1=31
+  old collapse range : 3t <= n-k        -> t <= 10
+  new collapse range : (1-d)^3 > (k-1)/n -> t <= 21
+  clique bound needs : 2t <= n-k        -> t <= 15
+
+  audits
+  witness58      a= 8 t=24 B= 58 M= 25 | P1=True (min union  31 vs d=31) P2=True  | mean union 31.01 <= 31.58 P3=True  | F=1.000 bound=    inf P4=True 
+  mono17,8       a= 8 t=24 B= 33 M=  9 | P1=True (min union  31 vs d=31) P2=True  | mean union 31.39 <= 31.63 P3=True  | F=1.013 bound=    inf P4=True 
+  extremal t=6   a=26 t= 6 B=  7 M=  7 | P1=True (min union  33 vs d=31) P2=True  | mean union  7.00 <= 17.02 P3=True  | F=0.226 bound=    8.5 P4=True 
+  extremal t=8   a=24 t= 8 B=  9 M=  9 | P1=True (min union  33 vs d=31) P2=True  | mean union  9.00 <= 20.29 P3=True  | F=0.290 bound=   11.9 P4=True 
+  extremal t=10  a=22 t=10 B= 11 M= 11 | P1=True (min union  33 vs d=31) P2=True  | mean union 11.00 <= 23.08 P3=True  | F=0.355 bound=   16.0 P4=True 
+  extremal t=12  a=20 t=12 B= 13 M= 13 | P1=True (min union  33 vs d=31) P2=True  | mean union 13.00 <= 25.39 P3=True  | F=0.419 bound=   20.9 P4=True 
+  extremal t=14  a=18 t=14 B= 15 M= 15 | P1=True (min union  33 vs d=31) P2=True  | mean union 15.00 <= 27.26 P3=True  | F=0.484 bound=   27.2 P4=True 
+  extremal t=15  a=17 t=15 B= 16 M= 16 | P1=True (min union  33 vs d=31) P2=True  | mean union 16.00 <= 28.05 P3=True  | F=0.516 bound=   30.9 P4=True 
+  extremal t=18  a=14 t=18 B= 19 M= 19 | P1=True (min union  33 vs d=31) P2=True  | mean union 19.00 <= 29.89 P3=True  | F=0.613 bound=   45.9 P4=True 
+  extremal t=21  a=11 t=21 B= 22 M= 22 | P1=True (min union  33 vs d=31) P2=True  | mean union 22.00 <= 31.04 P3=True  | F=0.710 bound=   70.9 P4=True 
+  climb t=12/s7  a=20 t=12 B= 13 M= 13 | P1=True (min union  33 vs d=31) P2=True  | mean union 13.00 <= 25.39 P3=True  | F=0.419 bound=   20.9 P4=True 
+  climb t=12/s8  a=20 t=12 B= 13 M= 13 | P1=True (min union  33 vs d=31) P2=True  | mean union 13.00 <= 25.39 P3=True  | F=0.419 bound=   20.9 P4=True 
+  climb t=14/s7  a=18 t=14 B= 15 M= 15 | P1=True (min union  33 vs d=31) P2=True  | mean union 15.00 <= 27.26 P3=True  | F=0.484 bound=   27.2 P4=True 
+  climb t=14/s8  a=18 t=14 B= 15 M= 15 | P1=True (min union  33 vs d=31) P2=True  | mean union 15.00 <= 27.26 P3=True  | F=0.484 bound=   27.2 P4=True 
+  climb t=15/s7  a=17 t=15 B= 16 M= 16 | P1=True (min union  33 vs d=31) P2=True  | mean union 16.00 <= 28.05 P3=True  | F=0.516 bound=   30.9 P4=True 
+  climb t=15/s8  a=17 t=15 B= 16 M= 16 | P1=True (min union  33 vs d=31) P2=True  | mean union 16.00 <= 28.05 P3=True  | F=0.516 bound=   30.9 P4=True 
+  climb t=18/s7  a=14 t=18 B= 19 M= 19 | P1=True (min union  33 vs d=31) P2=True  | mean union 19.00 <= 29.89 P3=True  | F=0.613 bound=   45.9 P4=True 
+  climb t=18/s8  a=14 t=18 B= 19 M= 19 | P1=True (min union  33 vs d=31) P2=True  | mean union 19.00 <= 29.89 P3=True  | F=0.613 bound=   45.9 P4=True 
+
+  P1 (the engine)  holds on all 18 audits: True
+  P2 (bookkeeping) holds: True
+  P3 (Jensen)      holds: True
+  P4 (conclusion)  holds: True   [vacuous where F>=1, as expected outside the range]
+  clique structure consistent: True
+
+  runtime 59s

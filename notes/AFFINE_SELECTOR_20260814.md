@@ -141,6 +141,13 @@ codeword gauge shift, onto a support of size `≤ t`** — precisely Theorem I's
 at most `2t ≤ n−k`; the *triple* intersection in Theorem III is what costs the third. Buying the
 collapse with pairs instead is strictly worse: two size-2 cliques merge only when `4t ≤ n−k`.
 
+> **SUPERSEDED IN RANGE (same day).** `AFFINE_COLLAPSE_20260814.md` shows `3t ≤ n−k` is only the
+> *worst case* of Theorem III: the real statement is a covering dichotomy (a non-collapsing triple
+> must have `|T∪T∪T| ≥ n−k+1`), and `B` witness sets of size `t` in `[n]` cannot avoid each other,
+> so typical unions are `≈ n(1−(1−δ)³)` rather than `3δn`. That moves the range to
+> `δ < min(1−ρ^{1/3}, (1−ρ)/2)`. Theorem IV's **exact** constant `⌊δn⌋+1` still holds only in the
+> range below, where the collapse is unconditional; past it the bound is `O(δn)`.
+
 Beyond the collapse the structure survives in weakened form: distinct cliques of size `≥ 2` carry
 distinct pairs `(a,d)` (if two shared one, Lemma 3's formula would merge them), each explaining
 `f₁` and `f₂` *simultaneously* on `≥ n−2t` coordinates. Writing `L₂` for the number of such
