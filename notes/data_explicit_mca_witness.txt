@@ -1,0 +1,48 @@
+====================================================================================================
+(A) LEMMA A: f1 = 0 identically -> can gamma ever be MCA-bad? (Def 2.2, brute force)
+====================================================================================================
+    p=  97 K=1: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p=  97 K=2: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p=  97 K=3: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p=  97 K=4: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 337 K=1: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 337 K=2: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 337 K=3: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 337 K=4: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 881 K=1: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 881 K=2: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 881 K=3: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+    p= 881 K=4: MCA-bad slopes found among 30 random (f2,gamma,S) trials = 0  (must be 0)
+
+====================================================================================================
+(B) LEMMA B: witness S = a level set of f2 = eta itself -> self-defeating?
+====================================================================================================
+    p=881 K=1: MCA-bad found among 60 trials using real accident-witness level sets = 0  (must be 0)
+    p=881 K=2: MCA-bad found among 60 trials using real accident-witness level sets = 0  (must be 0)
+    p=881 K=3: MCA-bad found among 60 trials using real accident-witness level sets = 0  (must be 0)
+
+====================================================================================================
+(C) Cho26 Lemma 3.1's OWN construction (monomial pencil, a=2): does it ever escape the periodic bucket?
+====================================================================================================
+    p=  17 K=4: 56 subsets A enumerated, 16 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p=  17 K=8: 56 subsets A enumerated, 16 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p=  97 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p=  97 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 113 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 113 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 193 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 193 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 241 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 241 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 337 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 337 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 353 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 353 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 401 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 401 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 433 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 433 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 577 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 577 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 881 K=4: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
+    p= 881 K=8: 56 subsets A enumerated, 40 distinct z_A values, ALL witness supports periodic (union of 2-fibers) = True
