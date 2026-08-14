@@ -1,0 +1,65 @@
+W1  slope-pairwise independence  (t=27, 4000 pairs)
+    P[g1 close]=0.1568  P[g2 close]=0.1658  product=0.0260  joint=0.0275
+    |joint - product| = 0.0015   (~2 s.e. = 0.0050)
+W2  triple: product=0.00386  joint=0.00300   ratio=0.78x
+    NOTE: g3 is a deterministic function of (g1,g2) -- the
+    bijection argument STOPS at pairs; approximate numerical
+    triple-independence at this radius (2t > n) is not usable
+    as a proof device and is not relied on.
+
+W3  vacuity of the pair dichotomy at the prize
+    rho=0.5000: t*=520175, guaranteed pair-overlap n-2t* = 8226  -> 8226 coords (thin)
+    rho=0.2500: t*=783074, guaranteed pair-overlap n-2t* = -517572  -> VACUOUS
+    rho=0.1250: t*=915243, guaranteed pair-overlap n-2t* = -781910  -> VACUOUS
+    rho=0.0625: t*=981631, guaranteed pair-overlap n-2t* = -914686  -> VACUOUS
+
+W4  char-p sporadics that char 0 forbids
+    scan: primes p = 1 mod 16, odd-LENGTH vanishing sums of 16th roots of unity mod p
+       p    #len-3   #len-5   first exhibit
+       97        0       16   len-5 exps (0, 2, 4, 9, 13)
+      113        0       32   
+      193        0       16   
+      241        0       16   
+      257        0        0   
+      337        0        0   
+      353        0        0   
+      401        0       16   
+      433        0       16   
+      449        0        0   
+      577        0        0   
+      641        0        0   
+      673        0        0   
+      769        0        0   
+      929        0        0   
+      977        0        0   
+    EXHIBIT: p=97, length 5, exponents (0, 2, 4, 9, 13) -- an
+    ODD-length vanishing sum, impossible over C (Lam-Leung:
+    for N = 2^a all vanishing sums have even length).
+    In all cases p = 1 mod 16 => residue degree f = 1 => the
+    norm obstruction p^f <= m^phi(16) = m^8 is satisfied from
+    m = 2 on: norms cannot EXCLUDE char-p sporadics; whether
+    they occur is a counting question, not a height question.
+
+    R3 = Res(X^16-1, (X+1)^16-1) = -1562716604740038367719196682456673375
+    factorization: {3: 7, 5: 3, 7: 6, 17: 15, 257: 3}
+    THE 3-TERM LAW.  For p = 1 mod 16, a 3-term vanishing sum
+    of 16th roots (as a MULTISET) exists iff p | R3, since a
+    common root of the two polynomials lies in F_p once mu_16
+    does.  The = 1 mod 16 divisors of R3 are EXACTLY {17, 257}
+    -- the divisors of 2^16 - 1, i.e. the season's coboundary-
+    flat primes -- and their sums are the degenerate multisets
+    (u = -1/2 etc.), which is why the distinct-exponent scan
+    saw zero at p = 257.  Multiplicities check exactly:
+    at p=17 every u in mu_16\{-1} is a common root (15 = the
+    exponent of 17 in R3); at p=257 the roots are {1,-2,-1/2}
+    (3 = the exponent of 257).  For EVERY other admissible p,
+    3-term resonance is impossible -- a theorem, not a scan.
+
+W5  per-rate exceptional-measure table at the threshold s*
+    rho     log2 mu*   log2 E[B+]   log2 tail Pr[B+ >= 2^127]
+    0.5000     -285.6       -30.6       -284.6
+    0.2500     -322.2       -67.2       -321.2
+    0.1250     -270.9       -15.9       -269.9
+    0.0625     -139.1       115.9       -138.1
+
+  runtime 7s
