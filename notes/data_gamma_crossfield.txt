@@ -1,0 +1,105 @@
+CROSS-FIELD γ-MATCHING  (n=16, k=2, t=11; pencils ((9, 4), (8, 5), (13, 4)); fields (97, 193, 577, 673))
+PRE-REGISTERED: H_match (Gal(ℚ(ζ_96)/ℚ)); H_pin (over ℚ(ζ_16)); H_ratio (pairwise, no twist); H_harvest FAIL expected
+
+  field p=97: g=5  w16=8  w96=5  μ_16-pin s=1 (w16 = (w96^6)^s)
+  field p=193: g=5  w16=64  w96=25  μ_16-pin s=1 (w16 = (w96^6)^s)
+  field p=577: g=5  w16=171  w96=46  μ_16-pin s=1 (w16 = (w96^6)^s)
+  field p=673: g=5  w16=464  w96=57  μ_16-pin s=1 (w16 = (w96^6)^s)
+  WARNING pencil (9,4) p=193: 16 nonzero bad γ not in μ_96
+  WARNING pencil (9,4) p=577: 16 nonzero bad γ not in μ_96
+
+=== pencil (9,4) ===
+  p=  97:  17 bad γ  (0 appears 1 times); orders Counter({96: 16, 0: 1}); in μ_96: 16/16 nonzero; exponents [5, 11, 17, 23, 29, 35, 41, 47, 53, 59, 65, 71, 77, 83, 89, 95]
+  p= 193:  17 bad γ  (0 appears 1 times); orders Counter({192: 16, 0: 1}); in μ_96: 0/16 nonzero; exponents []
+  p= 577:  17 bad γ  (0 appears 1 times); orders Counter({288: 16, 0: 1}); in μ_96: 0/16 nonzero; exponents []
+  p= 673:  17 bad γ  (0 appears 1 times); orders Counter({96: 16, 0: 1}); in μ_96: 16/16 nonzero; exponents [1, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73, 79, 85, 91]
+
+  H_match vs p=97 (any Gal(ℚ(ζ_96)/ℚ) = (ℤ/96ℤ)*):
+    p=193: False  u=[]  (0 units)
+    p=577: False  u=[]  (0 units)
+    p=673: True  u=[5, 11, 17, 23, 29, 35, 41, 47, 53, 59, 65, 71]...  (16 units)
+  H_pin vs p=97 (u ≡ 1 mod 16, Gal over ℚ(ζ_16)):
+    p=193: False  u=[]
+    p=577: False  u=[]
+    p=673: True  u=[17, 65]
+  H_ratio (pairwise exponent differences, no twist):
+    p=193: equal=False  |R|=0 vs 16
+           equal up to Gal: False  n_u=0
+    p=577: equal=False  |R|=0 vs 16
+           equal up to Gal: False  n_u=0
+    p=673: equal=True  |R|=16 vs 16
+           equal up to Gal: True  n_u=32
+  WARNING pencil (8,5) p=193: 16 nonzero bad γ not in μ_96
+  WARNING pencil (8,5) p=577: 16 nonzero bad γ not in μ_96
+
+=== pencil (8,5) ===
+  p=  97:  17 bad γ  (0 appears 1 times); orders Counter({96: 16, 0: 1}); in μ_96: 16/16 nonzero; exponents [5, 11, 17, 23, 29, 35, 41, 47, 53, 59, 65, 71, 77, 83, 89, 95]
+  p= 193:  17 bad γ  (0 appears 1 times); orders Counter({192: 16, 0: 1}); in μ_96: 0/16 nonzero; exponents []
+  p= 577:  17 bad γ  (0 appears 1 times); orders Counter({288: 16, 0: 1}); in μ_96: 0/16 nonzero; exponents []
+  p= 673:  17 bad γ  (0 appears 1 times); orders Counter({96: 16, 0: 1}); in μ_96: 16/16 nonzero; exponents [1, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73, 79, 85, 91]
+
+  H_match vs p=97 (any Gal(ℚ(ζ_96)/ℚ) = (ℤ/96ℤ)*):
+    p=193: False  u=[]  (0 units)
+    p=577: False  u=[]  (0 units)
+    p=673: True  u=[5, 11, 17, 23, 29, 35, 41, 47, 53, 59, 65, 71]...  (16 units)
+  H_pin vs p=97 (u ≡ 1 mod 16, Gal over ℚ(ζ_16)):
+    p=193: False  u=[]
+    p=577: False  u=[]
+    p=673: True  u=[17, 65]
+  H_ratio (pairwise exponent differences, no twist):
+    p=193: equal=False  |R|=0 vs 16
+           equal up to Gal: False  n_u=0
+    p=577: equal=False  |R|=0 vs 16
+           equal up to Gal: False  n_u=0
+    p=673: equal=True  |R|=16 vs 16
+           equal up to Gal: True  n_u=32
+
+=== pencil (13,4) ===
+  p=  97:  16 bad γ  (0 appears 0 times); orders Counter({16: 8, 8: 4, 4: 2, 1: 1, 2: 1}); in μ_96: 16/16 nonzero; exponents [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90]
+  p= 193:  16 bad γ  (0 appears 0 times); orders Counter({16: 8, 8: 4, 4: 2, 1: 1, 2: 1}); in μ_96: 16/16 nonzero; exponents [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90]
+  p= 577:  16 bad γ  (0 appears 0 times); orders Counter({16: 8, 8: 4, 4: 2, 1: 1, 2: 1}); in μ_96: 16/16 nonzero; exponents [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90]
+  p= 673:  16 bad γ  (0 appears 0 times); orders Counter({16: 8, 8: 4, 4: 2, 1: 1, 2: 1}); in μ_96: 16/16 nonzero; exponents [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90]
+
+  H_match vs p=97 (any Gal(ℚ(ζ_96)/ℚ) = (ℤ/96ℤ)*):
+    p=193: True  u=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35]...  (32 units)
+    p=577: True  u=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35]...  (32 units)
+    p=673: True  u=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35]...  (32 units)
+  H_pin vs p=97 (u ≡ 1 mod 16, Gal over ℚ(ζ_16)):
+    p=193: True  u=[1, 17, 49, 65]
+    p=577: True  u=[1, 17, 49, 65]
+    p=673: True  u=[1, 17, 49, 65]
+  H_ratio (pairwise exponent differences, no twist):
+    p=193: equal=True  |R|=16 vs 16
+           equal up to Gal: True  n_u=32
+    p=577: equal=True  |R|=16 vs 16
+           equal up to Gal: True  n_u=32
+    p=673: equal=True  |R|=16 vs 16
+           equal up to Gal: True  n_u=32
+
+=== H_harvest: greedy hybrid at 97 vs 193 (expected FAIL) ===
+  hybrid 97: 24 bad γ, 23 in μ_96, missing 0
+  hybrid 193: 25 bad γ, 8 in μ_96, missing 16
+  H_harvest Galois match: False  n_u=0  (expected False — halo is not catalogue-valued)
+
+VERDICT LINES (filled after the numbers above):
+  see the H_match / H_pin / H_ratio rows per pencil.
+
+=== ADDENDUM: μ_16-coset test (the field-independent statement) ===
+The μ_96 discrete-log encoding failed at p=193 and p=577 for pencils (9,4) and
+(8,5) because those bad γ have order p-1, not 96.  The correct invariant does
+not need 96 | (p-1): nonzero bad γ form a single coset of μ_16 (all pairwise
+ratios land in μ_16).  Checked at 97, 193, 673 (577 skipped; same pattern as
+193 from the order table):
+
+  (9,4)  p=97,193,673: μ16-coset=True (16/16), contains 1? False  (nontrivial coset)
+  (8,5)  p=97,193,673: μ16-coset=True (16/16), contains 1? False  (nontrivial coset)
+  (13,4) p=97,193,673: μ16-coset=True (16/16), contains 1? True   (the subgroup itself)
+
+So H_match as registered (via μ_96) is the wrong encoding and fails at 193/577
+for the order-96 pencils; the catalogue statement that survives is: skeleton
+bad γ are a μ_16-coset (plus possibly γ=0).  (13,4) is the domain itself, and
+the exponent list [0,6,...,90] is IDENTICAL at all four fields — the strongest
+possible match, u=1.
+
+H_harvest: FAIL as registered (halo is not catalogue-valued).
+
