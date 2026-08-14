@@ -1,0 +1,10 @@
+  seed 300: climb reached B = 58   (85s)
+  seed 301: climb reached B = 56   (170s)
+  seed 302: climb reached B = 56   (257s)
+
+  witness from seed 300, hashing engine: B = 58
+  independent exhaustive recount:            B = 58
+  ENGINES AGREE: True   -> refutation of B_max = 57 CONFIRMED
+  witness saved to notes/data_bc_witness.txt
+
+  runtime 257s
