@@ -1,0 +1,19 @@
+KKH reach at prize parameters (n = 2^20, p < 2^256, eps* = 2^-128), best explicit constants:
+  beta_max = 12.75, tau = 11.75, achieved eps_ca = 2^-20  (>> 2^-128: budget satisfied with room)
+
+      rho  c (Prop1)  c (Prop3)   c best        eta  KKH reach  delta_comb  comb - KKH  grid steps
+   0.5000     0.5000     1.0000   0.5000   0.002128   0.495745    0.496078   +0.000334         350
+   0.2500     0.7500     0.8113   0.7500   0.003191   0.743617    0.746078   +0.002461        2581
+   0.1250     0.5306     0.5436   0.5306   0.002258   0.870484    0.871078   +0.000595         623
+   0.0625     0.3343     0.3373   0.3343   0.001422   0.934655    0.933578   -0.001077       -1129
+
+  READING: at rho = 1/2, 1/4, 1/8 the deepest constants-level KKH reach lands BELOW delta_comb (by 350-2600 grid
+  steps): the published 1/log n failure and the model's 1/log2 p crossover are CONSISTENT at matched budget there,
+  and delta_comb survives as the candidate answer with KKH as its approaching floor.  AT rho = 1/16 THE SIGN FLIPS:
+  KKH's reach CROSSES delta_comb by ~1129 grid steps -- c(delta*) shrinks at low rate while 1/log2 p does not, and
+  the crossing condition is c < tau*log2(n)/(2*log2 p) = 0.4608.  At the constants level, delta_comb is REFUTED as
+  the answer at rho = 1/16; the true delta* there is at most KKH's reach.  Boundary rate: where c(rho) = 0.46,
+  between rho = 1/8 (c = 0.53) and 1/16 (c = 0.33).
+
+  CAVEATS: (1+o(1)) factors and Theta-constants ignored; KKH is an infinitely-many-n statement; a sharpened KKH
+  with c/(tau log2 n) constants < ~0.55 of these would cross delta_comb at rho = 1/2 -- the number to watch.
