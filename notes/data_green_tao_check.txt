@@ -1,0 +1,22 @@
+GREEN-TAO STRUCTURE THEOREM (arXiv:1208.4714):
+  "if P has at most Kn ordinary lines then all but O(K) points
+   of P lie on a cubic curve, if n is sufficiently large
+   depending on K."   [n = |P|; here |P| = B]
+
+  H2/H3 on the fronts we actually have
+    front            B   ordinary  segments  longest      K     K/B   why Green-Tao says nothing here
+    witness58        58      1081      1084       25   18.64   0.321   K/B = 0.32 not small
+    mono17,8         33       400       404        9   12.12   0.367   K/B = 0.37 not small
+    extremal t=8      9         0         1        9    0.00   0.000   front IS one line (conclusion trivially true)
+    extremal t=12    13         0         1       13    0.00   0.000   front IS one line (conclusion trivially true)
+    extremal t=15    16         0         1       16    0.00   0.000   front IS one line (conclusion trivially true)
+
+  THE F_q COUNTEREXAMPLE (decides whether any such theorem could bound B)
+    full line as a front: B = 97 = q,  ALL 147440 triples collinear,  ordinary lines = 0
+    it is a graph over F (one point per gamma): True   -- so it lies in exactly the class our fronts inhabit
+    => 'many collinear triples => few points' is FALSE over F_q.
+       Nothing incidence-geometric bounds B here; the CLIQUE
+       BOUND M <= t+1 (a coding fact, MDS) is what excludes it.
+       At this instance M <= t+1 <= n = 32 < q = 97, so the full line is unrealizable as an MCA front.
+
+  runtime 0s

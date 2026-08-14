@@ -35,6 +35,16 @@ structure: the bad-slope set is a front, cliques are its segments, and the cover
 `AFFINE_COLLAPSE` says **vertices of the front are expensive** — each one costs a full
 minimum-distance covering `|T∪T∪T| ≥ n−k+1`.
 
+> **CORRECTION (same day, `GREEN_TAO_CHECK_20260814.md`).** The Green–Tao hypotheses were checked
+> over `𝔽_q` and **fail on three grounds**: Sylvester–Gallai has no finite-field analogue (any
+> `𝔽_p`-subspace has zero ordinary lines, so SG configurations have unbounded dimension); even
+> granting the field, our measured fronts give `K/B ≈ 1/3`, making the conclusion vacuous; and the
+> full-line front (`q` points, all triples collinear, zero ordinary lines, a graph over `𝔽`) shows
+> **"many collinear triples ⟹ few points" is false over `𝔽_q`**. So §2's "genuinely new direction"
+> is **retracted in its strong form** and §3's "Green–Tao picture" is a simile for the histogram
+> shape, not an invocation of the theorem. Theorem VI is unaffected (it never used Green–Tao), and
+> the check confirms its `M`-dependence is essential rather than an artifact.
+
 ## 2. The relocation: this is now an incidence problem
 
 Projecting to the front turns everything into a question about `B` points in `𝔽^{1+k}`:
