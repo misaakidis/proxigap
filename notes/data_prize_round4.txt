@@ -1,0 +1,21 @@
+q=97 n=32 k=2  t=24  s=6  L=30
+
+D1  Prony (annihilator dividing X^n-1) == closeness
+    agreement on the r<=s stratum, 6 lines x 14 slopes: True
+
+D2  Hankel kernel = multiples of Lambda_min when r <= s
+    kernel dimension == t+1-r on all planted windows: True
+
+D3/D4  class membership and the P-D bound  (bound (n+1)s = 198)
+    line          r*   in L_s?    B    bound ok?   bad slopes' Lambda | X^n-1?
+    mono17,8      16   False     33   True       n/a (out of class)
+    mono9,5        8   False     25   True       n/a (out of class)
+    mono3,1        2   True       0   True       True
+    extremal t=24  16   False   (out-of-class control)
+    random        15   False   (out-of-class control)
+
+D5  constant-branch innocence (mutually explained pencil)
+    both words corrupted on one core T0 (|T0|=6):  B = 6  (P-D constant branch: B <= s = 6, tight);  complexities seen: [5, 6]
+    bad slopes == core coordinate ratios: True  (bad [22, 32, 49, 60, 84, 96], ratios [22, 32, 49, 60, 84, 96])
+
+  runtime 0s
