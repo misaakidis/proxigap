@@ -1,0 +1,13 @@
+==============================================================================================================
+CERTIFIED UNSAFE GAP at the prize instance (p ~ 2^255 prime, n = 2^20, scale c = 2, N = 2^19, beta = 255)
+==============================================================================================================
+      rate   w_max   gap 2w/n  envelope H2/255     1/255  Cho26 printed  unsafe from delta =  margin bits
+       1/2   2,054   0.003920         0.003922  0.003922       0.001953             0.496080        248.9
+       1/4   1,677   0.003201         0.003181  0.003922       0.001953             0.746799        100.7
+       1/8   1,128   0.002153         0.002132  0.003922       0.001953             0.872847        250.6
+      1/16     703   0.001343         0.001323  0.003922       0.000977             0.936157         63.2
+
+  reading: 'unsafe from delta =' is the new certified upper boundary of delta*(2^-128) at each rate --
+  eps_mca > (1/2k)(1-n/q) ~ 2^-20..2^-17 >> 2^-128 for every delta at or above it (monotonicity).
+  at rho = 1/2 the reached gap should match BOTH the envelope H2/255 = 1/255 AND the season's delta_comb gap 1/log2 p.
+  delta_comb at rho=1/2:  0.496078   (compare the rho=1/2 'unsafe from' column)
