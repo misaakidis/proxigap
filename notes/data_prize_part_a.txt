@@ -1,0 +1,22 @@
+V1  saturated flats are EXACTLY pairwise independent
+    dim(V_T cap V_T') == 2(k+t)-n on every saturated pair: True
+    => Pr[g in both] = q^(-2s) = Pr x Pr, exactly
+
+V2  the correlated-overlap ledger nu (exact)
+     t     mu           nu           2tn/q   nu<=2tn/q
+    20   3.0619e-12   4.1104e+00   13.1959   True
+    24   1.2627e-05   2.9336e+00   15.8351   True
+    26   1.0236e-02   2.1859e+00   17.1546   True
+    28   3.8219e+00   1.3957e+00   18.4742   True
+
+V3/V4  Monte Carlo bad-density vs the formula and the bound
+     t     mu         PZ lower     measured    meas>=bound  meas/mu
+    25  3.920e-04    1.087e-04  2.343e-04   True       0.598   (10s)
+    26  1.024e-02    3.170e-03  7.685e-03   True       0.751   (19s)
+    27  2.206e-01    7.237e-02  1.621e-01   True       0.735   (29s)
+    28  3.822e+00    6.080e-01  9.638e-01   True       0.252   (42s)
+
+V5  badness is monotone in delta (witnesses transfer)
+    bad set at t contained in bad set at t+1, 25 lines x 4 radii: True
+
+  runtime 46s
