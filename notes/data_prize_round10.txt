@@ -1,0 +1,16 @@
+P-J1 pair-law check: n=16 k=8 t=6 s=2, 40000 random lines
+  predictions: distinct-slope joint = q(q-1)q^-2s = 1.052e-04
+  d=1 (|u|=7): P[T1 caught] = 9.875e-03 (pred q^(1-s)~1.031e-02)
+       joint distinct-slope = 7.500e-05  (independence pred 1.052e-04)
+       joint same-slope     = 1.000e-04  (pred q^(1-2s+d) = 1.063e-04)
+  d=0 (|u|=8): P[T1 caught] = 9.775e-03 (pred q^(1-s)~1.031e-02)
+       joint distinct-slope = 2.750e-04  (independence pred 1.052e-04)
+       joint same-slope     = 0.000e+00  (pred q^(1-2s+d) = 1.096e-06)
+  d=0 (disjoint): P[T1 caught] = 9.600e-03 (pred q^(1-s)~1.031e-02)
+       joint distinct-slope = 2.000e-04  (independence pred 1.052e-04)
+       joint same-slope     = 0.000e+00  (pred q^(1-2s+d) = 1.096e-06)
+  runtime 16s
+focused re-run, 400000 lines per case (10x)
+  d=0 adjacent: distinct-slope joint 41 events vs 42.1 predicted (ratio 0.97);  same-slope 0 (pred 0.44)
+  d=0 disjoint: distinct-slope joint 37 events vs 42.1 predicted (ratio 0.88);  same-slope 0 (pred 0.44)
+  runtime 96s
