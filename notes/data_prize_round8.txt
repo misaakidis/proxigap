@@ -1,0 +1,41 @@
+P1  pairing identity <Lambda X^i, W> = Hankel row: True
+    descended line: B = 66 (crossing calculus)
+    dim Z = 28  (n-k-2 = 28)
+    catch = containment in K_gamma (not Z): True;  trace law dim(M cap Z) = s-1 = 5: True
+    pairwise law dim(M cap M') = max(0, n-k-|TuT'|): True
+    PACKING PROFILE: 66 traces of dim 5 inside Z (dim 28):
+      total dim mass 330, span = 20 -> overfill x16.5
+      pairwise-intersection histogram (80 samples): {0: 63, 5: 17}
+
+P2  divisor-criterion sanity at k=8: planted witness recovered: True (#witnesses = 3)
+
+    instance A (n=16, k=4, s=2, t=10; h=8 nontrivial, all-close since 8 >= k+s = 6):  t+1 = 11
+      descended trial 0: B = 36  spine divisors = 56 (all-close)
+      descended trial 1: B = 38  spine divisors = 56 (all-close)
+      descended trial 2: B = 38  spine divisors = 56 (all-close)
+
+    instance B (n=16, k=8, s=2, t=6; NO nontrivial descent level -- all proper h <= k):  t+1 = 7
+      random line:          B = 55  spine = 0
+      planted t+1:          B = 50  spine = 0
+      half-circle trial 0: B = 56  spine = 0
+      half-circle trial 1: B = 54  spine = 0
+      half-circle trial 2: B = 59  spine = 0
+      -> rate-1/2 analog best structured B = 59; rate-1/4 analog descended B above
+
+  runtime 2s
+
+--- addendum: BELOW-threshold rate comparison (s=4 both) ---
+
+  instance A' rate-1/4: k=4 t=8 s=4  mu=C(n,t)q^-s = 1.45e-04  t+1=9
+    random line:  B = 0  spine = 0
+    planted t+1:  B = 9  spine = 0
+    descended h=8 trial 0: B = 16  spine = 2  (all-close boundary h = k+s)
+    descended h=8 trial 1: B = 16  spine = 2  (all-close boundary h = k+s)
+    descended h=8 trial 2: B = 16  spine = 2  (all-close boundary h = k+s)
+
+  instance B' rate-1/2: k=8 t=4 s=4  mu=C(n,t)q^-s = 2.06e-05  t+1=5
+    random line:  B = 0  spine = 0
+    planted t+1:  B = 5  spine = 0
+    half-circle trial 0: B = 0  spine = 0
+    half-circle trial 1: B = 0  spine = 0
+    half-circle trial 2: B = 0  spine = 0
