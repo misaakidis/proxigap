@@ -1,0 +1,19 @@
+============================================================================================================
+(A) COBOUNDARY + BULK ACTION + ORBIT RULE at M = 16
+============================================================================================================
+        p  max rel err S=G(4t)/G(2t)  prod_cosets G / p  max |log prod_orbit S|
+       97                   7.87e-14     1.000000000000                6.69e-13
+      337                   1.13e-13     1.000000000000                1.46e-13
+      449                   2.83e-13     1.000000000000                2.25e-12
+      881                   2.99e-13     1.000000000000                2.94e-13
+
+(B) MERSENNE CLASSIFICATION: flat  <=>  p | 2^16 - 1 = 65535 = 3*5*17*257  (scan all p = 1 mod 16 below 5000)
+    flat primes found: [17, 257]   predicted: [17, 257]   match: True
+    divisor check: 65535 % 17 = 0, 65535 % 257 = 0  (both must be 0)
+
+(C) M = 32 PREDICTIONS (2^32-1 = 3*5*17*257*65537):
+    p=   257 (forced): max|S-1| over sampled t = 4.36e-14 (flat), W predicted (2^32+p-1)/p = 16,711,936, W direct = 16,711,936, match = True
+    p= 65537 (critical/clean): max|S-1| over sampled t = 5.20e-11 (flat), W predicted (2^32+p-1)/p = 65,536, W direct = 65,536, match = True
+    critical-prime pattern: 65537 = 2^(M/2)+1 sits one above the positivity edge 2^16 and lands exactly on comb = 65,536.
+    remark: at M = 64 the critical prime 2^32+1 = 641*6700417 (Euler) is composite -- level 64 has NO clean-flat prime;
+    its flat primes (641, 6700417, 65537, ...) all sit below the edge 2^32, forced.
