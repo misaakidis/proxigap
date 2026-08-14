@@ -1,0 +1,12 @@
+Reproducing Jo Table 1 (K = 2^18, n = rK) with my implementation of
+Eq (6)-(7) and Cor 3.3.  His log2 B_C(E) values are certified by exact
+rational arithmetic; mine are float, so agreement to ~1e-4 is the test.
+
+   rate  budget          n          E    t          E_J   my log2 B        Jo <     diff  m_B mine    Jo m_B
+    1/2   first    524,288    153,562   29    153561.11  127.950275  127.950275  -0.0000   427,898   427,898
+    1/4   first  1,048,576    524,290   11    524289.00  124.377939  124.377940  -0.0000   299,571   299,571
+    1/8   first  2,097,152  1,355,699    6   1355698.21  124.091662  124.091663  -0.0000   268,638   268,638
+    1/8  second  2,097,152  1,355,700    8   1355698.21  126.631005  126.631006  -0.0000   252,017   252,017
+   1/16   first  4,194,304  3,145,731    5   3145730.00  126.367699  126.367700  -0.0000   226,714   226,714
+
+  (E_J column: Jo's E_r = floor(E_J) + 1 for 'first' budgets.)
