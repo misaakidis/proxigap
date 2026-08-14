@@ -1,0 +1,30 @@
+THE COMPLETE m-TERM LAW AT n = 16 (2-power domain, phi = 8)
+
+  m = 3, ceiling 3^8 = 6561  (cross-check vs Round 2's R3)
+    COMPLETE list of 3-term sporadic primes: [17, 257]
+    Round 2 resultant predicted {17, 257}: match = True   (0s)
+
+  m = 5, ceiling 5^8 = 390625  (the new complete law)
+    COMPLETE list of 5-term sporadic primes (32 of them):
+      17 97 113 193 241 257 337 353 401 433 449 577 593 641 673 769 
+      977 1009 1153 1201 1217 1249 1697 2017 2273 3361 6449 6577 7537 
+      8753 10193 65537 
+
+    largest sporadic prime: 65537
+    norm ceiling:           390625
+    sparseness: the true maximum is 6x below the ceiling
+    admissible primes scanned: 4119;  sporadic fraction 0.0078
+    CORRECTION of Round 2's extinction claim: that scan used
+    DISTINCT exponents; the law's natural object is MULTISETS
+    (repeated exponents = integer coefficients).  Under
+    multisets 257,337,353,449 ARE sporadic: [True, True, True, True]
+    the tail beyond 2000: [2017, 2273, 3361, 6449, 6577, 7537, 8753, 10193, 65537]
+    structure: the non-Fermat bulk dies by ~10^4; the unique
+    survivor above is 65537 = F_4 = 2^16+1, the tower's own
+    Fermat prime (17 = F_2 and 257 = F_3 are also in the list).
+    Mechanism at Fermat primes: |F_p*| = 2^16, so small
+    integers are themselves 2-power roots of unity (2 has
+    order 32 at p = 65537) -- additive relations become
+    multiplicative; the tower resonates with itself.
+
+  runtime 1s
