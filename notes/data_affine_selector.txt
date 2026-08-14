@@ -1,0 +1,49 @@
+# AFFINE SELECTOR round -- banked outputs (2026-08-14), q=97 n=32 k=2
+
+## affine_extremal_20260814.py -- the extremizer, in closed form
+q=97 n=32 k=2;  MDS step needs 2t <= n-k = 30  <=>  t <= 15
+  collapse (Thm II/III) needs 3t <= n-k  <=>  t <= 10
+
+   t   a=n-t   predicted B   measured B   distinct ratios   in Thm III range
+    2      30             2     2-2        True          True     
+    3      29             3     3-3        True          True     
+    4      28             4     4-4        True          True     
+    5      27             5     5-5        True          True     
+    6      26             6     6-6        True          True     
+    8      24             8     8-8        True          True     
+   10      22            10    10-10       True          True     
+   12      20            12    12-12       True          False    
+   15      17            15    15-15       True          False    
+
+  control: forced repeated ratios (bad set must shrink to the distinct ratios)
+    t= 8  distinct ratios=  3  measured B=  3   match=True
+    t=10  distinct ratios=  3  measured B=  3   match=True
+
+  the sharp extremizer: support t+1 (meets the proved ceiling)
+    t   |T*|   ceiling t+1   measured B   equals ratio set
+     2      3             3   3-3          True
+     3      4             4   4-4          True
+     4      5             5   5-5          True
+     5      6             6   6-6          True
+     6      7             7   7-7          True
+     8      9             9   9-9          True
+    10     11            11   11-11         True
+    ceiling attained in closed form at every t: True
+
+  Theorem III upper bound respected everywhere in range: True
+  runtime 8s
+
+## affine_falsify_20260814.py -- adversary seeded AT the extremizer
+q=97 n=32 k=2;  hypothesis 3t <= n-k = 30  <=>  t <= 10
+
+    t   ceiling t+1   start B   best B after climb   verdict
+    4             5         4                    5   ceiling attained   (27s)
+    6             7         6                    7   ceiling attained   (55s)
+    8             9         8                    9   ceiling attained   (83s)
+   10            11        10                   11   ceiling attained   (111s)
+   12            13        12                   13   (outside hypothesis)   (140s)
+
+  no line inside the hypothesis exceeded t+1
+  runtime 140s
+
+[exited with code 0]
