@@ -1,0 +1,82 @@
+{"kind": "start", "budget_s": 7200.0, "argv": ["experiments/prize_overnight_gapmap_20260815.py"]}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.5625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.6875, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 2, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.8125, "codewords": 901, "max_gammas_per_codeword": 4, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 7, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 4, "delta": 0.9375, "codewords": 901, "max_gammas_per_codeword": 14, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.5625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.6875, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 3, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.8125, "codewords": 901, "max_gammas_per_codeword": 4, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 7, "lemma_holds": false}
+{"kind": "onebody", "p": 17, "n": 16, "k": 8, "delta": 0.9375, "codewords": 901, "max_gammas_per_codeword": 14, "lemma_holds": false}
+{"kind": "onebody", "p": 41, "n": 8, "k": 2, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 41, "n": 8, "k": 2, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 41, "n": 8, "k": 2, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 3, "lemma_holds": false}
+{"kind": "onebody", "p": 41, "n": 8, "k": 2, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 8, "lemma_holds": false}
+{"kind": "onebody", "p": 41, "n": 8, "k": 4, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 41, "n": 8, "k": 4, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 41, "n": 8, "k": 4, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 3, "lemma_holds": false}
+{"kind": "onebody", "p": 41, "n": 8, "k": 4, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 8, "lemma_holds": false}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.5625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.6875, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.8125, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 4, "lemma_holds": false}
+{"kind": "onebody", "p": 97, "n": 16, "k": 4, "delta": 0.9375, "codewords": 901, "max_gammas_per_codeword": 16, "lemma_holds": false}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.5625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.6875, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.8125, "codewords": 901, "max_gammas_per_codeword": 2, "lemma_holds": false}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 4, "lemma_holds": false}
+{"kind": "onebody", "p": 97, "n": 16, "k": 8, "delta": 0.9375, "codewords": 901, "max_gammas_per_codeword": 16, "lemma_holds": false}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.5, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.5625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.625, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.6875, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.75, "codewords": 901, "max_gammas_per_codeword": 0, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.8125, "codewords": 901, "max_gammas_per_codeword": 1, "lemma_holds": true}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.875, "codewords": 901, "max_gammas_per_codeword": 4, "lemma_holds": false}
+{"kind": "onebody", "p": 193, "n": 16, "k": 4, "delta": 0.9375, "codewords": 901, "max_gammas_per_codeword": 16, "lemma_holds": false}
+{"kind": "gap", "n": 32, "p": 97, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.0005264176694011304, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.4418, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 193, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 3.3588310489308354e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.4381, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 257, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.0682795181165008e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.4366, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 353, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 3.0013633403435216e-06, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.4377, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 97, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.0024064807744051675, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.5624, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 193, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00015354656223683818, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.5657, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 257, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 4.883563511389718e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.56295, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 353, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.3720518127284669e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.5663, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 97, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 2.4809080148506883e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.56745, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 193, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 7.955780426779181e-07, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.56365, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 257, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.900219265132186e-07, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.5637, "secs": 0.1}
+{"kind": "gap", "n": 32, "p": 353, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 3.886832330675544e-08, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.56355, "secs": 0.1}
+{"kind": "gap", "n": 64, "p": 193, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.0010748259356578673, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.2288, "secs": 0.1}
+{"kind": "gap", "n": 64, "p": 257, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00034184944579728025, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.2292, "secs": 0.1}
+{"kind": "gap", "n": 64, "p": 449, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 3.669289764906206e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.22595, "secs": 0.1}
+{"kind": "gap", "n": 64, "p": 577, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.3454393361918708e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.23, "secs": 0.1}
+{"kind": "gap", "n": 64, "p": 193, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.009826979983157643, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.30535, "secs": 0.8}
+{"kind": "gap", "n": 64, "p": 257, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.0031254806472894195, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.30925, "secs": 0.7}
+{"kind": "gap", "n": 64, "p": 449, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00033547792136285313, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.3021, "secs": 0.7}
+{"kind": "gap", "n": 64, "p": 577, "w": 4, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00012301159645182819, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.3111, "secs": 0.8}
+{"kind": "gap", "n": 64, "p": 193, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 5.091699473138676e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.3065, "secs": 0.7}
+{"kind": "gap", "n": 64, "p": 257, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.216140329684599e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.31, "secs": 0.8}
+{"kind": "gap", "n": 64, "p": 449, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 7.471668627235037e-07, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.29865, "secs": 0.8}
+{"kind": "gap", "n": 64, "p": 577, "w": 5, "s": 7, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 2.1319167495984088e-07, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.3063, "secs": 0.8}
+{"kind": "gap", "n": 128, "p": 257, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.010939182265512968, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.11965, "secs": 0.5}
+{"kind": "gap", "n": 128, "p": 641, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00028267358946891394, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.1139, "secs": 0.5}
+{"kind": "gap", "n": 128, "p": 769, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.00013646208186907324, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.1113, "secs": 0.5}
+{"kind": "gap", "n": 128, "p": 1153, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 2.7002260493356937e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.1129, "secs": 0.5}
+{"kind": "gap", "n": 256, "p": 257, "w": 4, "s": 6, "d0": 8, "solutions": 256, "cosets": 0, "noncoset": 256, "point_groups": {"1": 256}, "tau_hist": {"0": 256}, "orbit_first_moment": 0.350053832496415, "orbits_measured": 1, "tau_ge1_frac_solutions": 0.0, "tau_ge1_frac_random": 0.0579, "secs": 6.3}
+{"kind": "gap", "n": 256, "p": 769, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 0.004366786619810344, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.0575, "secs": 5.8}
+{"kind": "gap", "n": 256, "p": 3329, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 1.2434036832108288e-05, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.0566, "secs": 5.7}
+{"kind": "gap", "n": 256, "p": 7681, "w": 4, "s": 6, "d0": 8, "solutions": 0, "cosets": 0, "noncoset": 0, "point_groups": {}, "tau_hist": {}, "orbit_first_moment": 4.387289267114956e-07, "orbits_measured": 0, "tau_ge1_frac_solutions": null, "tau_ge1_frac_random": 0.05665, "secs": 5.7}
+{"kind": "done", "elapsed": 40.3}
