@@ -1,0 +1,298 @@
+<title>The Proximity Prize in Reciprocal Space</title>
+<style>
+  :root{
+    --paper:#F1F3F6; --panel:#E7EAEF; --ink:#141821; --body:#2A303C;
+    --muted:#666F80; --rule:#CFD5DE; --hair:#DDE2E9;
+    --ox:#8A2E2E;        /* oxide red -- the accent, a Laue spot on film */
+    --teal:#2F5D62;      /* secondary, for the safe region */
+    --sans:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1218; --panel:#171C24; --ink:#E7EAF0; --body:#C3CAD6;
+      --muted:#7E8798; --rule:#252B35; --hair:#1D222B;
+      --ox:#D2705F; --teal:#6FA9AE;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1218; --panel:#171C24; --ink:#E7EAF0; --body:#C3CAD6;
+    --muted:#7E8798; --rule:#252B35; --hair:#1D222B;
+    --ox:#D2705F; --teal:#6FA9AE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--body);
+       font-family:var(--serif);font-size:17px;line-height:1.62}
+  .wrap{max-width:760px;margin:0 auto;padding:60px 26px 96px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+           text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  h1{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;color:var(--ink);
+     font-size:clamp(31px,5.4vw,47px);line-height:1.06;margin:0 0 22px;text-wrap:balance}
+  .stand{font-size:20px;line-height:1.5;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+  .stand b{font-weight:600;color:var(--ox)}
+  h2{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:21px;
+     letter-spacing:-.01em;margin:56px 0 4px;text-wrap:balance}
+  h2 .num{font-family:var(--mono);font-size:12px;color:var(--ox);letter-spacing:.1em;
+          display:block;margin-bottom:7px;font-weight:400}
+  h3{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--ink);margin:30px 0 2px}
+  p{margin:14px 0}
+  a{color:var(--ox)}
+  hr{border:0;border-top:1px solid var(--rule);margin:0}
+  .lead{border-left:2px solid var(--ox);padding-left:18px;margin:26px 0;
+        font-size:18px;color:var(--ink)}
+  code,.k{font-family:var(--mono);font-size:.88em;background:var(--panel);
+          padding:1px 5px;border-radius:2px}
+  .scroll{overflow-x:auto;margin:22px 0}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--hair);
+        vertical-align:top}
+  thead th{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+           color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink)}
+  td.x{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
+  .fig{margin:30px 0 8px}
+  .cap{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.6;
+       margin:10px 0 0}
+  svg{display:block;width:100%;height:auto}
+  .callout{background:var(--panel);padding:20px 22px;margin:30px 0;border-radius:3px}
+  .callout p{margin:0}
+  .callout p + p{margin-top:12px}
+  .stake{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
+         margin:24px 0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .stake div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+             padding:14px 16px}
+  .stake dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+            text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+  .stake dd{margin:0;font-family:var(--mono);font-size:19px;color:var(--ink)}
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--rule);
+         font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">An open problem, translated</p>
+<h1>The Proximity Prize in Reciprocal Space</h1>
+<p class="stand">A million-dollar problem in cryptography is, read carefully, a question about
+<b>how many band-limited structures fit a dataset</b> — and about whether mixing two datasets can
+manufacture a solution that neither supports.</p>
+
+<div class="lead">
+Everything below is one crystal: <code>2²⁰</code> sites on a ring, a resolution cutoff, and
+occupancies drawn from a finite field instead of the real numbers. That last substitution is where
+the difficulty lives, and it is worth the ten minutes even if you never touch a proof system.
+</div>
+
+<h2><span class="num">01</span>The lattice, and what counts as a structure</h2>
+
+<p>The sites are the <code>n = 2²⁰</code> complex <code>n</code>-th roots of unity — a perfectly
+periodic one-dimensional lattice, cyclic, with the fast Fourier transform available in the usual way.
+Cryptographers call this a <em>smooth domain</em>; you would call it a ring of <code>2²⁰</code>
+equivalent positions.</p>
+
+<p>An occupancy assignment <code>f</code> puts one value at each site. Its transform
+<code>f̂(r)</code> is the structure factor at frequency <code>r</code>. The distinguished
+structures — the <em>codewords</em> — are exactly those whose diffraction is confined to the inner
+<code>k</code> reflections:</p>
+
+<div class="callout"><p><b>A codeword is a band-limited structure.</b> Its structure factor vanishes
+above resolution <code>k</code>. The fraction <code>ρ = k/n</code> is the resolution of the model,
+and the prize fixes it at <code>1/2, 1/4, 1/8</code> and <code>1/16</code> — from half of reciprocal
+space down to a sixteenth.</p></div>
+
+<p>One substitution matters and it is not cosmetic: the occupancies live in a finite field
+<code>𝔽</code> with fewer than <code>2²⁵⁶</code> elements, not in <code>ℝ</code> or
+<code>ℂ</code>. There is no absolute value, no complex conjugate, no positivity. Hold that thought;
+§05 is about nothing else.</p>
+
+<h2><span class="num">02</span>The first question: how many models fit?</h2>
+
+<p>Take an observed assignment <code>u</code> and a tolerance <code>δ</code> — the fraction of sites
+you allow yourself to get wrong, your outlier budget. The <em>list</em> is</p>
+
+<div class="callout"><p><b>Λ(δ, u) = every band-limited structure agreeing with <code>u</code> at
+<code>(1−δ)n</code> sites.</b></p></div>
+
+<p>This is a familiar quantity wearing unfamiliar clothes: it is the number of models consistent with
+your data at a stated outlier level. At <code>δ</code> small the answer is one — unique refinement.
+As <code>δ</code> grows the count rises, and the whole subject is about <em>where</em> and
+<em>how fast</em>.</p>
+
+<h2><span class="num">03</span>The second question: can a mixture lie?</h2>
+
+<p>Now take two assignments <code>f₁, f₂</code> and form the one-parameter family
+<code>f₁ + γf₂</code> — a solid-solution series, composition <code>γ</code> running over the field.
+Call a composition <b>bad</b> when the mixture agrees with a band-limited structure on some large
+site set <code>S</code>, while the two components do <em>not</em> both agree with band-limited
+structures on that same <code>S</code>.</p>
+
+<p>A bad composition is a <b>spurious solution</b>: the mixture refines beautifully, and the fit is
+an accident of the mixing rather than a property of either component. The quantity
+<code>ε_mca(δ)</code> is the fraction of compositions that are bad.</p>
+
+<div class="callout"><p>If you have ever formed a difference map between two datasets and worried that
+the difference was telling you about the combination rather than about the structures — this is that
+worry, made exact and given a number.</p></div>
+
+<h2><span class="num">04</span>The dictionary</h2>
+
+<div class="scroll">
+<table>
+  <thead><tr><th style="width:36%">crystallography</th><th>the prize</th></tr></thead>
+  <tbody>
+    <tr><td>ring of <code>2²⁰</code> equivalent sites</td><td class="x">smooth evaluation domain ℒ = μ<sub>n</sub></td></tr>
+    <tr><td>structure factor <code>F(r)</code></td><td class="x">f̂(r), the discrete transform</td></tr>
+    <tr><td>band-limited structure (resolution cutoff)</td><td class="x">codeword of RS[𝔽, ℒ, k]</td></tr>
+    <tr><td>resolution of the model</td><td class="x">rate ρ = k/n</td></tr>
+    <tr><td>outlier fraction you allow</td><td class="x">proximity parameter δ</td></tr>
+    <tr><td>models consistent with the data</td><td class="x">the list Λ(𝒞, δ, u)</td></tr>
+    <tr><td>overdetermination limit for uniqueness</td><td class="x">the Johnson radius 1 − √ρ</td></tr>
+    <tr><td>the point where noise refines as well as signal</td><td class="x">the Elias radius</td></tr>
+    <tr><td>solid-solution series between two datasets</td><td class="x">the line f₁ + γf₂</td></tr>
+    <tr><td>spurious refinement from the mixture alone</td><td class="x">a bad γ</td></tr>
+    <tr><td>probability of a spurious refinement</td><td class="x">ε<sub>mca</sub>(δ)</td></tr>
+    <tr><td>periodic solution (a coset of a sublattice)</td><td class="x">the block family — the known attack</td></tr>
+    <tr><td>accidental coincidence at one wavelength</td><td class="x">a sporadic, alive only at particular field sizes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">05</span>The resolution ladder, and the gap</h2>
+
+<p>Four radii, drawn as an outlier-budget axis. Everything to the left is proved safe; everything to
+the right is proved to fail; the band between is the prize.</p>
+
+<div class="fig"><svg viewBox="0 0 700 268" role="img"
+  aria-label="Outlier budget axis for four model resolutions, showing unique decoding, Johnson, Elias and capacity radii, with the open window shaded between Johnson and Elias.">
+  <g id="ladder"></g>
+</svg></div>
+<p class="cap">Unique decoding = one model fits. Johnson = the count is still provably bounded; it is
+exactly the overdetermination argument, N(N−1)/2 pairwise relations against N unknowns. Elias = the
+count explodes for <em>any</em> structure, so noise refines as well as signal. Capacity = the
+distance between distinct band-limited structures.</p>
+
+<p>What is proved, and where it stops:</p>
+
+<div class="scroll">
+<table>
+  <thead><tr><th style="width:32%">region</th><th>status</th></tr></thead>
+  <tbody>
+    <tr><td>below unique decoding</td><td>one model; error <code>≤ n/|𝔽|</code>, and that is sharp</td></tr>
+    <tr><td>up to Johnson</td><td>bounded ambiguity, unconditionally</td></tr>
+    <tr><td><b>Johnson → Elias</b></td><td><b>no safety theorem exists, and no attack is known</b></td></tr>
+    <tr><td>beyond Elias</td><td>ambiguity explodes; attacks are explicit</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The prize asks for the exact crossing point <code>δ*</code> at which the spurious-refinement
+probability passes <code>2⁻¹²⁸</code> — <em>and</em> for a proof in both directions. An upper bound
+alone does not win it; neither does an attack alone.</p>
+
+<h2><span class="num">06</span>Why it is hard, in one step</h2>
+
+<p>Here is the cleanest place the difficulty shows itself, and it is a statement about polynomials
+with all roots on a circle — which is your territory.</p>
+
+<p>Ask for the smallest set of sites whose first <code>w</code> power sums all vanish: a
+configuration invisible to the innermost <code>w</code> reflections. Over <code>ℂ</code> the answer is
+a two-line theorem. If such a set has <code>w+2</code> elements, its vanishing polynomial has only
+three terms, <code>X^s + aX + b</code>; a monic polynomial with every root on <code>|z| = 1</code> is
+self-inversive, because <code>1/z̄ = z</code> there; comparing one coefficient forces
+<code>a = 0</code>; so the polynomial is <code>X^s + b</code> and the sites form a coset of a
+sublattice. <b>The only invisible configurations are periodic ones.</b></p>
+
+<div class="callout">
+<p>Over a finite field that proof evaporates. There is no conjugate and no modulus, so
+<code>x ∈ μ<sub>n</sub></code> tells you <code>xⁿ = 1</code> but never <code>x⁻¹ = x̄</code>. The
+root set and its reciprocal become two <em>different</em> subsets, the self-inversive step has no
+analogue, and non-periodic invisible configurations are no longer excluded.</p>
+<p><b>Every serious obstruction in this problem is a version of that one sentence.</b> The structure
+is intact; the metric is gone.</p>
+</div>
+
+<p>Exhaustive search finds no such configuration at any size tested — the periodic solutions really do
+seem to be the only ones. But "no counterexample found" is not the theorem, and the theorem is what
+the prize is for.</p>
+
+<h2><span class="num">07</span>What is at stake</h2>
+
+<p>These structures are the backbone of the proof systems that let one computer check another's work
+without redoing it. A verifier spot-checks a handful of sites; the soundness of that check is
+governed by exactly the two quantities above. Because the analysis must currently stop at Johnson,
+deployed systems get:</p>
+
+<div class="stake">
+  <div><dt>security wanted</dt><dd>128 bits</dd></div>
+  <div><dt>security provable</dt><dd>64 bits</dd></div>
+  <div><dt>if the gap closes</dt><dd>≈ 2× smaller proofs</dd></div>
+</div>
+
+<p>The rest is the same instinct you already have when a map refines a little too well: the question
+is not whether the model fits, but how many other models fit just as nicely — and whether the fit
+survived because the structure is there, or because there was enough freedom to manufacture it.</p>
+
+<footer>
+Definitions follow the reference document for the prize (Arnon, Boneh &amp; Fenzi, ePrint 2026/680)
+and its cited literature.<br>
+The dictionary is a translation of form, not a claim that any crystallographic theorem transfers —
+where a technique does transfer, it lands on results the coding literature already holds.
+</footer>
+</div>
+
+<script>
+const RATES=[
+ {name:"ρ = 1/2",  uniq:0.2500, john:0.2929, eli:0.4961, cap:0.5000},
+ {name:"ρ = 1/4",  uniq:0.3750, john:0.5000, eli:0.7468, cap:0.7500},
+ {name:"ρ = 1/8",  uniq:0.4375, john:0.6464, eli:0.8728, cap:0.8750},
+ {name:"ρ = 1/16", uniq:0.4688, john:0.7500, eli:0.9362, cap:0.9375}
+];
+const ns="http://www.w3.org/2000/svg";
+const E=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const g=document.getElementById("ladder");
+const L=88, R=676, top0=26, rowh=48;
+const X=v=>L+(R-L)*v;
+
+RATES.forEach((r,i)=>{
+  const y=top0+i*rowh;
+  const lab=E("text",{x:L-12,y:y+4,"text-anchor":"end","font-family":"var(--mono)",
+    "font-size":"12",fill:"var(--muted)"});
+  lab.textContent=r.name; g.appendChild(lab);
+  // safe span
+  g.appendChild(E("rect",{x:X(0),y:y-7,width:X(r.john)-X(0),height:14,
+    fill:"var(--teal)",opacity:.22}));
+  // the open window
+  g.appendChild(E("rect",{x:X(r.john),y:y-7,width:X(r.eli)-X(r.john),height:14,
+    fill:"var(--ox)",opacity:.20}));
+  g.appendChild(E("line",{x1:X(0),y1:y,x2:X(1),y2:y,stroke:"var(--rule)","stroke-width":1}));
+  const tick=(v,col,h)=>g.appendChild(E("line",{x1:X(v),y1:y-h,x2:X(v),y2:y+h,
+    stroke:col,"stroke-width":2}));
+  tick(r.uniq,"var(--teal)",8); tick(r.john,"var(--teal)",10);
+  tick(r.eli,"var(--ox)",10);   tick(r.cap,"var(--muted)",8);
+});
+// axis
+const ay=top0+4*rowh+6;
+g.appendChild(E("line",{x1:X(0),y1:ay,x2:X(1),y2:ay,stroke:"var(--rule)","stroke-width":1}));
+[0,0.25,0.5,0.75,1].forEach(v=>{
+  g.appendChild(E("line",{x1:X(v),y1:ay,x2:X(v),y2:ay+5,stroke:"var(--rule)","stroke-width":1}));
+  const t=E("text",{x:X(v),y:ay+19,"text-anchor":"middle","font-family":"var(--mono)",
+    "font-size":"11",fill:"var(--muted)"});
+  t.textContent=v.toFixed(2); g.appendChild(t);
+});
+const at=E("text",{x:X(0.5),y:ay+38,"text-anchor":"middle","font-family":"var(--mono)",
+  "font-size":"11",fill:"var(--muted)","letter-spacing":".1em"});
+at.textContent="OUTLIER FRACTION  δ"; g.appendChild(at);
+// legend
+const items=[["unique decoding","var(--teal)"],["Johnson","var(--teal)"],
+             ["Elias","var(--ox)"],["capacity","var(--muted)"]];
+let lx=L;
+items.forEach(([nm,c])=>{
+  g.appendChild(E("line",{x1:lx,y1:top0-16,x2:lx,y2:top0-8,stroke:c,"stroke-width":2}));
+  const t=E("text",{x:lx+7,y:top0-9,"font-family":"var(--mono)","font-size":"10.5",
+    fill:"var(--muted)"});
+  t.textContent=nm; g.appendChild(t);
+  lx+=nm.length*6.4+34;
+});
+const ow=E("text",{x:R,y:top0-9,"text-anchor":"end","font-family":"var(--mono)",
+  "font-size":"10.5",fill:"var(--ox)"});
+ow.textContent="shaded: the open window"; g.appendChild(ow);
+</script>
