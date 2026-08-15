@@ -292,3 +292,53 @@ two explained by R-Y and R-X, one white noise).
    is an open problem in the literature and not a technique this programme failed to import.
 
 **The prize is not proved.**
+
+---
+
+## 14. STATE AFTER ROUNDS 45–57 — **read this first, then §13**
+
+Full account: **`notes/SYNTHESIS_ROUNDS_45_57_20260815.md`**.
+
+**The arc's net effect: two theorems, three refutations — all of statements I had made myself — and
+three elementary reframings that reorganise most of the season's results.**
+
+**Proved.** **R-C′** (R47): `S ⊆ μ_n` band-vanishing with `s ≤ w+1` is a coset, hence `s ∣ n` and
+`s ≥ d₀` — this closes R-C mod `p` for every `w ∈ {2^j−1} ∪ {2^j−2}`. The **trinomial reduction**
+(R48): at `s = w+2` the vanishing polynomial is `X^s + aX + b`, decidable in `O(p²)`; 0 splittings in
+24/24 cells. The **rigidity law** (R57): `rank R = min(2w, s−1)`, `f = max(s−2w,1)`,
+`ss = max(2w−s+1,0)`, exhaustive with 0 failures at `n = 16,32,64`, `w = 1..8`.
+
+**Refuted — mine, all three.**
+1. **R-C mod `p` is FALSE** (R50). Witness `S = {17,58,115,164,172,245} ⊂ μ_256 ⊂ F_257^×`, root set
+   of `X^6+X+111`: six sites, `p_1..p_4 = 0`, `|S| = 6 < d₀ = 8`, not a coset. §13's "smallest
+   genuinely open statement in reach" is false as stated.
+2. **R50's first-moment criterion `n^s ≳ s!p^{s−2}`** — predicted 288 and 4.49 solutions, observed 0
+   and 0 (R51).
+3. **R51's replacement** ("no trinomial splits in a *proper* subgroup") — witness at index 3,
+   `S = {1,110329,185967,263059,341957,671553} ⊂ μ_{2^18} ⊂ F_786433^×`.
+   What survives is the **orbit** form, `n^{s−1}/(s!p^{s−2})`, 6/6 including both counterexamples —
+   **and it is a heuristic whose two predecessors were also heuristics that failed.**
+
+**Reframed (elementary, and the reframing that was missing all along).** The crystals **are** centred
+lattices: `F(r) = c^r d [d ∣ r]` is the undergraduate centring calculation, the band is the
+reflection condition, and **`d₀` is the centring index** (R55). The band's `w` **complex** conditions
+are `2w` **real** constraints — that, and not non-negativity, is the corpus's "MDS bound doubled",
+so `d₀ ≤ 2w` and **every minimal crystal is a self-stressed framework** (R57). Theorem R-A is
+**peak overlap** (R54), and crystallography's own answer to "do absences fix the symmetry?" is *no*,
+`230 → 99` extinction groups (R56).
+
+**Prize status: unchanged.** Attack half evaluated exactly (§13); safety half open, gated on a
+smooth-domain list bound. **The crystallographic route to that bound is closed three independent
+ways**: R43 (its upper-bound technique *is* the Johnson bound), R49 (three techniques deployed and
+saturated, the fourth needs `ℤ`), R56 (its absence analysis is a classification device, not a bound).
+
+**Ranked next.**
+1. **The symmetry-extended Maxwell rule** (Fowler & Guest 2000) — registered in R57 §5, untried. It
+   refines `f − ss = s − C` into an equation between group characters, splitting floppy modes and
+   self-stresses by irreducible representation. The discipline's own tool for our own question: **how
+   much of a framework's self-stress is forced by symmetry, and how much is accidental?**
+2. **The residue of R-C′**: `w+3 ≤ s ≤ d₀−1`, `O(p^{s−w−1})` per cell.
+3. **Do not re-attempt**: the crystallographic route to the safety half; the sporadic sector;
+   first-moment criteria for where R-C fails.
+
+**The prize is not proved.**
