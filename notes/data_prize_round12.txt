@@ -1,0 +1,46 @@
+K1  the repeated-exponent 3-term law (theorem check)
+    (3,32) sporadics: repeated-solution iff ord_p(2) is a 2-power <= 32:
+      p=97: ord(2)=48  predicted-repeated=False  measured-repeated=False  any-3-term=True
+      p=193: ord(2)=96  predicted-repeated=False  measured-repeated=False  any-3-term=True
+      p=257: ord(2)=16  predicted-repeated=True  measured-repeated=True  any-3-term=True
+      p=353: ord(2)=88  predicted-repeated=False  measured-repeated=False  any-3-term=True
+      p=449: ord(2)=224  predicted-repeated=False  measured-repeated=False  any-3-term=True
+      p=65537: ord(2)=32  predicted-repeated=True  measured-repeated=True  any-3-term=True
+    law holds on all six: True
+    chain witnesses are exactly zeta = -1/2:
+      p=641, n=64: ord(2)=64=2^6; (-1/2)^64 = 1: True; 1+2*(-1/2) = 0: True
+      p=6700417, n=64: ord(2)=64=2^6; (-1/2)^64 = 1: True; 1+2*(-1/2) = 0: True
+      p=274177, n=128: ord(2)=128=2^7; (-1/2)^128 = 1: True; 1+2*(-1/2) = 0: True
+
+K2  3-term gamma-independence vs 4-term gamma-coupling
+    fixed triple (|union|=29, predicted 3-syz dim = 1): dims over 6 slope draws = [1, 1, 1, 1, 1, 1]  gamma-independent: True
+    fixed quadruple: 4-syz dims over 6 slope draws = [5, 5, 5, 5, 5, 5]  gamma-DEPENDENT: False
+    cluster law: |union of 4|=30, common-module dim d=0, predicted syz >= 0; measured min = 5  holds: True
+
+K3  unified occupancy law  B = q(1 - exp(-(mu+nu)))
+    n  k  s family    load(mu+nu)  predicted  measured
+    16  4  3 desc8         0.177      15.8      14.0
+    16  4  4 desc8         0.165      14.8      15.0
+    16  4  5 desc8         0.165      14.8      16.0
+    32  4  4 desc8         1.109      65.0      69.0
+    32  4  5 desc8         0.993      61.1      63.0
+    32  4  4 desc16        0.449      35.1      28.0
+    32  4  5 desc16        0.333      27.5      26.0
+    16  4  2 random        0.851      55.6      53.7
+    16  8  2 random        0.851      55.6      55.1
+    32  4  4 random        0.119      10.9       8.2
+    mean relative error: 0.100
+
+K4  spanning window: B = 70, rank U = 59 (2L-1 = 59); minimal spanning prefix m0 = 70  (compression 70/70 = 1.0x)
+
+  runtime 3s
+--- follow-up (a): gamma_4 jump search on a fixed quadruple ---
+  dim spectrum over all gamma_4: {d: len for d, l in sorted(dims.items())} -> {6: 94}
+  no jumps: dimension fully lattice-determined at this quadruple
+
+--- follow-up (b): proper cluster quadruple (common dim d=2) ---
+  |union| = 28, common-module dim d = 2: predicted syz >= 2d = 4; measured = [4, 4, 4, 4]
+
+--- follow-up (c): greedy minimal spanning subset ---
+  B = 70, rank target = 59; greedy minimal spanning subset size = 19  (compression 3.7x; lower bound ceil(rank/s) = 10)
+  runtime 10s
