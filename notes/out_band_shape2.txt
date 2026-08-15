@@ -1,0 +1,33 @@
+CORRECTION TO ROUND 45's STATISTIC.  It ranked frequency sets by TOTAL solutions, which
+conflates crystals (char-0, present at every prime, the honest structure) with sporadics
+(mod-p accidents, the danger).  For the prize only the SPORADIC count matters.  Re-run
+with the two separated: a pair is a crystal for a row set R iff every row vanishes in
+Z[zeta_n], tested by exact norms.
+
+REGISTERED, before running: at (16,3,4) the band {1,2,3} had 6 solutions and the best
+3-level set had 8.  If the band's 6 are all CRYSTALS and the other's 8 are all SPORADIC,
+the band is far better than rank 1 suggested -- it would have ZERO sporadics.
+
+=== n=16 w=3 a=4 p=97   455 frequency sets
+    band (1, 2, 3): sporadics 0, crystals 6, total 6, levels 2   RANK BY SPORADICS 1 of 455
+    sets with ZERO sporadics: 283 of 455; band among them: YES
+     levels   sets  median sporadics    min       max  frac with 0
+          1     60                 0      0         0        1.000
+          2    275                 0      0       232        0.782
+          3    120                 8      0        88        0.067
+
+=== n=16 w=2 a=4 p=97   105 frequency sets
+    band (1, 2): sporadics 56, crystals 6, total 62, levels 2   RANK BY SPORADICS 74 of 105
+    sets with ZERO sporadics: 45 of 105; band among them: no
+     levels   sets  median sporadics    min       max  frac with 0
+          1     35                 0      0        16        0.886
+          2     70                40      0      1176        0.200
+
+=== n=16 w=3 a=4 p=193   455 frequency sets
+    band (1, 2, 3): sporadics 0, crystals 6, total 6, levels 2   RANK BY SPORADICS 65 of 455
+    sets with ZERO sporadics: 351 of 455; band among them: YES
+     levels   sets  median sporadics    min       max  frac with 0
+          1     60                 0      0         0        1.000
+          2    275                 0      0       128        0.796
+          3    120                 0      0        48        0.600
+
