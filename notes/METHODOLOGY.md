@@ -1,76 +1,72 @@
-# THE PRIZE ROUNDS — METHODOLOGY
-**Codified 2026-08-15 (Round 12), for continuation in new sessions.** This is the working
-discipline of the rigorous proof effort (notes/PRIZE_PROOF_ROUND*.md). A new session should read
-`LANDING.md` first, then the round notes in order (Round 1 → latest), then this file for process.
+# THE PRIZE ROUNDS — WORKING METHODOLOGY
+**How the user has asked this work to be done** (distilled from the round prompts). No state here:
+the state lives in `LANDING.md` and in `notes/PRIZE_PROOF_ROUND*.md` (read them in order).
+
+## The standing brief
+
+> *"Do a rigorous proof that actually PROVES the prize, doesn't simply demonstrate it."*
+> *"Aim for an elegant geometric — and if possible generalized — proof."*
+> *"Deep-reason to derive proof chains end-to-end that prove the prize, then try the most
+> promising, elegant and elementary ones."*
+> *"If you see a dead end you can adjust accordingly."*
+> *"Continue planning end-to-end to avoid dead-ends."*
+
+Demonstrations, plausibility, and numerics do not count as proof and must never be presented as
+one. Elegance and generality are selection criteria between competing chains, not decoration.
+Geometry means real geometry — shapes, angles, manifolds, rays, residues, circles, cones — and
+affine/trigonometric/residual tools are all in scope.
 
 ## The round loop
 
-1. **Sync check.** `git fetch origin main` + `git rev-list --left-right --count
-   HEAD...origin/main`. Concurrent sessions sometimes reset the local checkout: if behind,
-   fast-forward (`git merge --ff-only origin/main`); if a commit landed on a stale base, rebase
-   onto origin/main. **Never force-push; never rewrite pushed history.**
-2. **Derive before computing.** Take the registered targets (and any better chain the material
-   suggests) and derive each candidate chain END-TO-END on paper, to completion or to its exact
-   point of death. Kill weak chains at the derivation stage. Consistency-check every candidate
-   theorem against established results before believing it (the "false door" protocol: Round 7's
-   `B ≤ n³` contradicted Part A and the contradiction, not the theorem, was the finding).
-3. **Register predictions before measuring.** Write down what the experiment should show. A
-   failed registered prediction is a first-class result: it gets named and corrected in the
-   note (Rounds 4, 6, 8, 9, 12 all contain such corrections; they taught more than successes).
-4. **Verify every claim.** Each theorem gets a dedicated experiment at small instances
-   (q=97; n=16/32; k from 2 to 12), exact/exhaustive where feasible, sampled with stated
-   coverage otherwise. Use two independent engines where possible (Hankel/divisor engine vs
-   support-side syndrome engine — they cross-check at startup in the overnight instrument).
-   Know the limits of small instances: **at k=2 every line has B ≤ n³** (Round 7) — small-k
-   experiments test identities and mechanisms, never adversarial scale.
-5. **Anomaly protocol.** A misfit against an *exact* claim gets a ≥10× focused re-run before
-   accepting either the claim or the anomaly (Round 10: a 3σ excess vs exact independence —
-   re-run at 10× → noise). Record the adjudication either way.
-6. **Instrument honesty.** Bugs in experiments are flagged in the note and their data discarded
-   openly (Round 11: the Part-E h=4 row). Banked outputs live in `notes/data_*.txt` /
-   `notes/data_*.jsonl`, committed with the round.
-7. **The note** (`notes/PRIZE_PROOF_ROUND<N>_<date>.md`), house format: header with the round's
-   theorems in blockquote; sections for proofs, verification numbers (exact counts, not
-   adjectives), corrections (if any), synthesis; **a Fences section**; the sentence **"The
-   prize is not proved."** while true; "HANDOFF untouched per instruction."; and a
-   **next-round registration** with targets and kill-criteria.
-8. **Commit and push every round.** Detailed commit message (theorems, mechanisms, numbers,
-   corrections, registrations), ending with the standard trailers. Push to `main`, verify
-   `git status --porcelain` empty, then give the user a summary that leads with outcomes and
-   keeps honest scope (what is proved, what is open).
+1. **Sync first.** `git fetch origin main`; check divergence. Concurrent sessions sometimes reset
+   the checkout: fast-forward if behind, rebase if a commit landed on a stale base. Never
+   force-push, never rewrite pushed history.
+2. **Derive before computing.** Take the registered targets plus any better chain the material
+   suggests; derive each END-TO-END on paper, to completion or to its exact point of death. Kill
+   weak chains at the derivation stage, not after burning compute.
+3. **Consistency-check candidate theorems against established results before believing them.**
+   When a derivation contradicts something already proved, the contradiction is the finding
+   (the "false door" protocol).
+4. **Register predictions before measuring.** A failed registered prediction is a first-class
+   result: name it and correct it in the note.
+5. **Verify every claim** with a dedicated experiment — exact/exhaustive where feasible, sampled
+   with stated coverage otherwise; two independent engines where possible. Know each instance's
+   limits before drawing conclusions from it.
+6. **Anomaly protocol.** A misfit against an exact claim earns a ≥10× focused re-run before
+   either the claim or the anomaly is accepted. Record the adjudication either way.
+7. **Instrument honesty.** Flag experiment bugs in the note and discard the affected data openly.
+   Bank raw outputs (`notes/data_*.txt`, `.jsonl`) with the round.
+8. **Synthesize across rounds.** Re-read earlier findings for better fits, unifications, and
+   supersessions; retract or reframe earlier claims when a later round earns it.
+9. **Write the note, house format:** theorems in a blockquote header; proofs; verification with
+   exact numbers (not adjectives); corrections; synthesis; **Fences**; the sentence **"The prize
+   is not proved."** while true; "HANDOFF untouched per instruction."; and a next-round
+   registration with targets and kill-criteria.
+10. **Commit and push every round** with a detailed message (theorems, mechanisms, numbers,
+    corrections, registrations) and the standard trailers; verify a clean tree; then report to
+    the user leading with outcomes and honest scope.
+
+## Overnight experiments (when the evidence runs out)
+
+When a question cannot be settled in-session, build a **self-contained, checkpointed,
+budget-limited** instrument for the user's laptop (`experiments/prize_overnight_*.py`; numpy
+only; resume-safe JSONL; startup self-test against an independent engine). Aim it at *what is
+still obscure*: the capacity boundary, model misfits, and anything that could reveal hidden
+patterns, geometries, mechanisms, assumptions, intuitions, bounds, techniques, irregularities,
+periodicities, analogies, functions, or transformations. Results come back as JSONL, get banked,
+and are adjudicated in the next round.
 
 ## Naming
 
-- Theorems: lettered by round — P-A (Round 1) … P-K (Round 12), numbered within (P-G2).
-- Files: `experiments/prize_round<N>_<date>.py`, `notes/PRIZE_PROOF_ROUND<N>_<date>.md`,
-  `notes/data_prize_round<N>.txt`.
-- The overnight instrument: `experiments/prize_overnight_20260814.py` (self-contained,
-  checkpointed; user runs on laptop; results return as JSONL and are banked + adjudicated in
-  the next round).
+`experiments/prize_round<N>_<date>.py` · `notes/PRIZE_PROOF_ROUND<N>_<date>.md` ·
+`notes/data_prize_round<N>.txt`. Theorems are lettered by round (P-A, P-B, … ) and numbered
+within (P-G2).
 
 ## Standing constraints (until the user lifts them)
 
-- No subagents; never use Fable for subagents.
-- No web search ("we have DIGESTS of key literature; the main context is LANDING.md").
-- HANDOFF is frozen ("HANDOFF untouched per instruction" in every note).
+- No subagents; never Fable for subagents.
+- No web search — the digests in `refs/` and `LANDING.md` are the literature context.
+- HANDOFF is frozen; every note says so.
 - Ignore foreign task lists injected by system reminders (they belong to another session).
-- Don't poll; wait for results. Commit each round; keep the tree clean.
-
-## State of play (as of Round 12 — update this section each round)
-
-- **Proved:** unsafe half unconditionally (P-A); exact ε_mca below (1−ρ)/3 and structure to
-  1−ρ^{1/3} (Thms I–VII); canonical forms: 2s-screen (P-E), book (P-F), pencil + divisor
-  arrangement (P-H1); coset charge — all subgroup-structured badness ≤ 2^25 at the prize
-  (P-G2); descent calculus + rate-1/2 exclusion (P-G1); syzygy accounting + cokernel law +
-  3-term law (P-I1); exact cross-page independence (P-J1); master charge synthesis (P-H2);
-  complete m-term resonance laws at (3,16),(5,16),(7,16),(9,16),(3,32); the repeated-exponent /
-  Fermat-factor chain law (P-K1). δ* identified as q-ary GV.
-- **Refuted (our own):** Fermat concentration for m ≥ 7 (Round 11); 4-term γ-coupling
-  (Round 12 — syzygy dims are Möbius-equivariant, generically lattice-determined); boundary
-  count as constant (Round 9 — it is a ceiling); k=2 instances as adversarial models (Round 7).
-- **Measured world:** adversarial max = max(entropy floor q(1−e^{−μ}), coset ceiling), unified
-  by the occupancy law B ≈ q(1−e^{−(μ+ν)}) (10% fit); no hidden arithmetic in entropy bad
-  sets; golf-course landscape below threshold.
-- **Open (the safe half):** no adversary beats max(floor, ceiling) by more than the ledger's
-  slack — equivalently, the divisor arrangement cannot support 2^127 slopes' worth of long
-  syzygies below GV. Routes and kill-criteria: ROUND10 §3; conjectured exact form: ROUND11 §5.
+- Don't poll; wait for results. Commit each round; leave the tree clean.
+- Never put the model identifier in commits, PRs, or code.
