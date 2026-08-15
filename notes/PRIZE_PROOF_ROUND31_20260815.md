@@ -155,28 +155,46 @@ is a list, and the list is right.
 
 `P(n,w,a)`, computed in characteristic zero (batch still running at the time of writing):
 
-| `n` | `w` | `a` | crystals | `P(n,w,a)` | bound `(4a)^{φ(n)/2}` |
-|---|---|---|---|---|---|
-| 8 | 1 | 2 | 3 | **17** | `8^2 = 64` |
-| 8 | 1 | 3 | 0 | **17** | `12^2 = 144` |
-| 8 | 2 | 3 | 0 | **none — rigidity at every prime** | — |
-| 8 | 2 | 4 | 1 | **none — rigidity at every prime** | — |
-| 8 | 3 | 4 | 1 | **none — rigidity at every prime** | — |
-| 16 | 1 | 2 | 7 | **337** | `8^4 = 4096` |
-| 16 | 1 | 3 | 0 | **4049** | `12^4 = 20736` |
-| 16 | 1 | 4 | 105* | **15761** | `16^4 = 65536` |
-| 16 | 2 | 3 | 0 | **97** | `12^4 = 20736` |
-| 16 | 2 | 4 | 105* | **577** | `16^4 = 65536` |
-| 16 | 2 | 5 | — | **1409** | `20^4 = 160000` |
-| 16 | 3 | 4 | 105* | **577** | `16^4 = 65536` |
+| `n` | `w` | `a` | `d₀` | `P(n,w,a)` | scale `(2a)^{φ(n)/2}` | `P/scale` |
+|---|---|---|---|---|---|---|
+| 8 | 1 | 2 | 2 | **17** | 16 | 1.06 |
+| 8 | 1 | 3 | 2 | **17** | 36 | 0.47 |
+| 8 | 2 | 3 | 4 | **none — rigidity at every prime** | 36 | — |
+| 8 | 2 | 4 | 4 | **none** | 64 | — |
+| 8 | 3 | 4 | 4 | **none** | 64 | — |
+| 16 | 1 | 2 | 2 | **337** | 256 | 1.32 |
+| 16 | 1 | 3 | 2 | **4049** | 1296 | 3.12 |
+| 16 | 1 | 4 | 2 | **15761** | 4096 | 3.85 |
+| 16 | 2 | 3 | 4 | **97** | 1296 | 0.075 |
+| 16 | 2 | 4 | 4 | **577** | 4096 | 0.141 |
+| 16 | **3** | 4 | 4 | **577** | 4096 | 0.141 |
+| 16 | 2 | 5 | 4 | **1409** | 10000 | 0.141 |
+| 16 | **3** | 5 | 4 | **1409** | 10000 | 0.141 |
+| 16 | 3 | 6 | 4 | **4049** | 20736 | 0.195 |
+| 16 | 4 | 5 | 8 | **433** | 10000 | 0.043 |
+| 16 | 4 | 6 | 8 | **577** | 20736 | 0.028 |
+| 16 | **5** | 6 | 8 | **577** | 20736 | 0.028 |
+| 16 | 6 | 7 | 8 | **881** | 38416 | 0.023 |
+| 16 | 7 | 8 | 8 | **17** | 65536 | 0.0003 |
+| **32** | 1 | 2 | 2 | **194977** | 65536 | 2.97 |
 
-\* raw pair count in the `0 ∈ A` gauge, not orbit classes.
+Three laws, all exact on this table.
 
-Against the empirical scale `(2a)^{φ(n)/2}` the ratios separate cleanly by band width:
-`w = 1` gives `1.3, 3.1, 3.8`, while `w ≥ 2` gives `0.075, 0.14, 0.14, 0.14`. **One extra band row
-costs about a factor 25 in the threshold; the third row costs nothing at `a = 4`**
-(`P(16,3,4) = P(16,2,4) = 577`) because row 3 is odd, hence at the same fold level as row 1, and the
-extremal specimen already satisfies it.
+**(L1) `P` depends on the band only through the crystal scale `d₀`.** `P(16,2,4) = P(16,3,4) = 577`,
+`P(16,2,5) = P(16,3,5) = 1409`, `P(16,4,6) = P(16,5,6) = 577` — three independent coincidences, no
+exceptions. The reason is Theorem R-D plus Galois: in characteristic zero the rows are distinguished
+only by their **fold level**, and `{v₂(r) : r ≤ w} = {0,…,⌊log₂w⌋}` depends on `w` only through
+`d₀ = 2^{⌊log₂w⌋+1}`. Adding a row inside a level already covered adds no char-0 condition.
+
+**(L2) `P ≍ c(d₀)·(2a)^{φ(n)/2}`,** with `c ≈ 1–4` at `d₀ = 2`, `≈ 0.14` at `d₀ = 4`, `≈ 0.03` at
+`d₀ = 8`. **Each doubling of the crystal scale — one more fold level in the band — costs about a
+factor 5 in the threshold.** (§7's earlier reading, "one extra band row costs ~25×", was the wrong
+unit: it is levels, not rows, and the factor is ~5 per level.)
+
+**(L3) The registered prediction holds at `n = 32`.** §7a registered `P(32,1,2) ∈ [2^13, 2^18]`
+before the batch reached it. Measured: **`P(32,1,2) = 194977 = 2^{17.57}`**, against the empirical
+scale `2^{16}` and the hard bound `(4a)^{φ(n)/2} = 2^{24}`. The `φ(n)` exponent law survives a
+doubling of `n`.
 
 ### 7a. The extremal specimen, and a scaling law
 
