@@ -342,3 +342,49 @@ saturated, the fourth needs `ℤ`), R56 (its absence analysis is a classificatio
    first-moment criteria for where R-C fails.
 
 **The prize is not proved.**
+
+---
+
+## 15. STATE AFTER ROUNDS 58–76 — **read this first, then §14, then §13**
+
+Full account: **`notes/SYNTHESIS_ROUNDS_58_76_20260815.md`**.
+
+**Five theorems, every one a CLOSURE; six self-corrections including two retracted rounds; and one
+localisation that says where a proof must come from.**
+
+**Proved.** **R-M** (R58) symmetry-extended Maxwell, proving R57's law per irrep. **R-T** (R59) the
+complete metric/tensegrity SDP has dual value *exactly* Johnson. **R-K** (R67) the `K`-tuple moment
+threshold is Johnson *for every `K`*. **R-I** (R71) Shannon entropy carries no information about
+min-entropy. **R-A** (R76) `ε_mca` is exactly alphabet-invariant, so **no entropy quantity can be
+the mechanism of an MCA bound**.
+
+**The localisation (§4 of the synthesis).** `RS[μ_n,k]` **is** `(RS[μ_{n/2},k/2])^{≡2}` (verified
+240/240); interleaving is free for `ε_mca` (LANDING Thm 4.7); the two metrics differ by a factor in
+`[1,2]` (measured). **So every factor of two in the problem — Johnson vs capacity, [GCXK25]'s
+square-root loss, `α → α²`, `d₀ ≤ 2w`, unique decoding at `(1−ρ)/2` — is one metric distortion, and
+not the interleaving.** And `ε_mca` is a statement about agreement *sets*, where the fold relation
+is exact; the factor 2 appears only on converting back to a distance.
+
+**Retracted.** R58 §5's novelty claim; R73 §2/§5 and R74 §3/§4 (the operating point `m = k+q` sits
+**above** the Elias radius, so that ledger is attack-side and was misread as safety); R63 §3's
+`d_min = d₀` guess; R72's atom conjecture is recorded untested.
+
+**Four filters, which between them retrodict every closure.** (i) *Elias test* — compare the
+ledger's radius to Elias; above ⟹ attack side. (ii) *`q`-free test* — an MCA mechanism that improves
+with alphabet size is wrong. (iii) *incrementality test* — anything accumulating from sub-`k`
+statistics is refuted at design time (the information landscape is a Shamir cliff). (iv) *composition
+rule* — never compose corpus one-liners without an independent check.
+
+**Ranked next.**
+1. **Attack the metric distortion**: run the MCA recursion set-to-set, never through a distance.
+2. **Line decoding at `δ` not `2δ`**, using the one-bad-`γ`-per-`S` lemma instead of pairwise
+   intersections.
+3. **The rounding gap** `w+2 ≤ s ≤ d₀−1` — arithmetic, finite, `≤ w−2` sizes per `w`.
+4. **Profile entropy** — outside both R-I's and R-A's scope by construction; untested.
+5. **Two-out-of-three**: each hypothesis alone is solved, so a proof must use what the third adds.
+
+**Do not re-enter**: the metric/SDP world, any moment order, Shannon inequalities, entropy
+mechanisms for MCA, character sums (108 bits), heights (43 000×), automata (1000 bits), the domain's
+own dynamics, the spin-glass toolkit, crystallography.
+
+**The prize is not proved.**
