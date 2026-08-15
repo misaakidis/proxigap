@@ -96,6 +96,30 @@ partial (`q`-suppressed) terms. **Only the quotient term ever binds**, which is 
 thresholds are what they are. With all five terms the small-cell model tracks the measurement to
 within `1.0–1.55×` at every surplus and all three primes.
 
+
+### 4b. The binding rate, checked (added after the sweep completed)
+
+The rate-1/2 arm (`n=16, k=8`, `q = 97 / 193`) finished after this note was first written.
+`notes/data_prize_round17_P2_rate_half.txt`:
+
+| `σ` | `t` | floor | quotient | **`t+1`** | measured `97 / 193` | model incl. `t+1` | ratio |
+|---|---|---|---|---|---|---|---|
+| 1 | 7 | 1.14e4 | — | 8 | 98 / 194 `= q+1` | capped at `q+1` | saturates |
+| 2 | 6 | 82.6 | 56 | 7 | 81 / 72 | 82.6 / 56 | 0.98 / 1.29 |
+| 3 | 5 | 0.46 | 4 | **6** | 10 / 8 | 6 | 1.67 / 1.33 |
+| 4 | 4 | 0.002 | 4 | **5** | 5 / 4 | 5 | 1.00 / 0.80 |
+| 5 | 3 | 6e-6 | 0.0009 | **4** | 4 / 4 | 4 | **1.00** |
+| 6 | 2 | 1e-8 | 0.0009 | **3** | 3 / 3 | 3 | **1.00** |
+| 7 | 1 | 2e-11 | — | **2** | 2 / 2 | 2 | **1.00** |
+
+**Instrument correction.** The sweep script's model function omitted the localized term `t+1` and
+the trivial cap `B ≤ q+1`, so its printed ratios at `σ = 5,6,7` read `4.7×10³`, `3.5×10³`,
+`2×10⁹` — an artifact, not a finding. With the fifth term restored the localized sector accounts
+for `σ = 4,5,6,7` **exactly** (`5,4,3,2` predicted and measured at `q=97`), and the model tracks
+the binding rate to `0.80–1.67×`, comparable to the `1.0–1.55×` at rate 1/4. The one soft row is
+`σ=3` (`6` predicted, `10` measured, a factor `1.67`) — a constant-factor gap, not a new
+mechanism, and far below the hundreds of bits separating the terms at prize scale.
+
 ## 5. What is proved, and what is not
 
 **Proved this round:** T1 (the `σ=2` determinantal form), T2 (Padé), T3 (the locator fold, the
