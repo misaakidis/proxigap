@@ -424,6 +424,88 @@ It also puts a number on Round 29's doubt: mechanism-completeness in the *strong
 not merely unproved at prize scale — the only unconditional route to it is short by a factor `2^12`
 in bits.
 
+## 8b. The attempt to close it, and exactly where it stops
+
+Asked to prove the prize, the round produced one new theorem and one exact accounting of the
+remaining deficit. **The prize is not proved.**
+
+### 8b.1 What is new: the all-or-nothing level lemma
+
+> **Theorem R-A.** For `u` odd, `x_u = σ_u(x_1)` — the Galois group permutes the row index with the
+> pair held fixed. Hence within one fold level, a row is a characteristic-zero identity **iff every
+> row of that level is**: the per-level accident count satisfies
+>
+> > **`d_ℓ ∈ {0, D_ℓ}` with `D_ℓ = #{r ≤ w : v₂(r) = ℓ} = ⌈w/2^{ℓ+1}⌉`.**
+
+*Proof.* `F` has integer coefficients, so `σ_u(F(ζ^r)) = F(ζ^{ur})`; for `u` odd, `r ↦ ur` permutes
+`{r : v₂(r) = ℓ}`. An automorphism sends 0 to 0. ∎
+
+**Verified: 1760 (pair, level) instances across `(16,3,4), (16,3,5), (16,3,6), (32,3,4)`, zero
+violations.**
+
+Consequence: **the defect `δ` is not a free parameter.** A non-crystal pair with first accident
+level `L` has `δ = Σ_{ℓ ≥ L} D_ℓ = ⌊w/2^L⌋` — so at prize scale the minimum defect is not 1 but
+`⌊w/2^L⌋`, and the `δ = 1` stratum that §4 found last-to-die exists only when the accident sits at
+the **top of the band** (`L = ⌊log₂w⌋`). Combined with §7e, which kills `L ≥ 12` outright at rate
+1/2, the open window is `L ≤ 11`.
+
+### 8b.2 The two routes, and their exact deficits
+
+Both routes reduce to one inequality of the same shape — **field entropy versus configuration
+entropy** — and both fall short by a computable factor.
+
+| route | criterion for unconditional rigidity | at rate 1/2 | deficit |
+|---|---|---|---|
+| **archimedean** (R-S, §7c) | `b > (n/2w)·log₂(4a)` | 1792 bits vs 255 | **7.03×** |
+| **first moment** (counting) | `w·b > n·H(α)`, `α = a/n`, `H` the ternary entropy | 1661954 vs 1044480 bits | **1.59×** |
+
+The first-moment criterion is `L`-invariant — at first-accident level `L` the conditions number
+`⌊w/2^L⌋` and the shape space is the pullbacks from level `L`, of entropy `(n/2^L)H(α)`, so the two
+`2^L` cancel. It is therefore a single inequality for the whole tower, and it is the better of the
+two by a factor of 4.4. Evaluated at all four rates with `a ≤ m = k+σ`:
+
+| rate | `w` | `m = k+σ` | maximising `a*` | `n·H` bits | `w·b` bits | **deficit** |
+|---|---|---|---|---|---|---|
+| 1/2 | 4096 | 528401 | 349525 | 1661954 | 1044480 | **1.59×** |
+| 1/4 | 4096 | 266241 | 265989 | 1580391 | 1044480 | **1.51×** |
+| **1/8** | 4096 | 135169 | 134917 | 1132492 | 1044480 | **1.08×** |
+| 1/16 | 2048 | 67585 | 67458 | 715587 | 522240 | **1.37×** |
+
+> **The closest the prize comes to being provable is rate 1/8, where the first-moment criterion
+> misses by 8%** — 88012 bits out of 1132492. At rate 1/2 the maximiser is interior
+> (`a* = n/3`, the trinomial peak, `H = log₂3`) and the deficit is the clean constant
+> `(n/w)·log₂3 / b = 256·1.585/255 = 1.59`. At rates 1/4, 1/8, 1/16 the constraint `a ≤ m` binds, the
+> maximiser sits at the boundary `a* ≈ m`, and the deficit falls.
+
+### 8b.3 Why the two routes do not combine
+
+The natural move is to run the union bound only over shapes that survive the archimedean constraint.
+It does not help: at `b = 255` the archimedean constraint at `L = 0` reads
+`‖g^{(0)}‖² ≥ p^{2D₀/φ(n)} = 2^{1.99} ≈ 4`, i.e. *at least four coordinates fail antipodal pairing* —
+a condition satisfied by all but an exponentially small fraction of ternary vectors. It removes
+`O(log n)` bits from an entropy of `1.6·10^6`. The two currencies are not additive here, and the
+season's `W2` reading survives in the new coordinates: the archimedean bound prices a *single*
+configuration, the union bound prices the *space*, and neither prices what the other does.
+
+### 8b.4 What would close it
+
+The gap is now a single number per rate, and three things would move it:
+
+1. **A better shape count.** `n·H(a/n)` counts all ternary vectors of that density. The pairs that
+   actually arise are symmetric differences of two agreement sets of a *codeword-carrying* pair, and
+   nothing in the count uses that. A factor `2^{88012}` at rate 1/8 is `0.084` bits per coordinate —
+   **any structural restriction worth a twelfth of a bit per coordinate closes rate 1/8.**
+2. **A second moment.** The first moment is an upper bound on the expected count; the milestone needs
+   the count to be zero, and the corpus's own `SPORADIC.COLLAPSE.IS.CAPACITY` verifies the
+   zero/nonzero dichotomy 20/20 at small cells, i.e. the first moment is *empirically sharp*. Making
+   that rigorous is a concentration statement, not a new bound.
+3. **Dependence between the rows.** The count treats the `w` congruences as independent. Theorem R-A
+   says they come in `Galois orbits` of size `D_ℓ`, and the corpus measures the resultant-ideal
+   dependence as an `O(1)` correction. If the true dependence were even mildly super-constant it
+   would move the deficit — but nothing measured so far suggests it is.
+
+**None of these is available now, and the prize is not proved.**
+
 ## 9. The three registered jobs from `SESSION_SYNTHESIS` §8
 
 1. **Round 30 (partial pullback with `e = 2`, the MCA analogue of the corpus's non-block family) —
