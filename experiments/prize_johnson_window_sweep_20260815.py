@@ -45,13 +45,14 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prize_overnight_structure_20260815 import (  # noqa: E402
-    Cell, five_term_model, mu, search_maxB)
+    five_term_model, mu, search_maxB)
+from fast_cell_20260815 import FastCell as Cell  # noqa: E402  (validated identical)
 
 print = functools.partial(print, flush=True)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notes",
                    "data_johnson_window.jsonl")
-COST_CAP = 300_000          # max C(n, k+sigma) per cell for the exact engine
+COST_CAP = 500_000          # max C(n, k+sigma) per cell for the exact engine
 
 
 def primes_for(n, lo, hi):

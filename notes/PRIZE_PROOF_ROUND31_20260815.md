@@ -241,6 +241,45 @@ question on it.** The identification is real, the mechanism is derived, and the 
 the same sequence — which is the useful outcome, because it says the prize's sporadic sector is
 governed by a **shape-restricted** SVP in `Z[ζ_n]`, not by a length threshold.
 
+### 7c. The shape-restricted SVP is a TOWER, and the exponent halves at every fold
+
+Band-vanishing mod `p` is a **shortest-vector problem with a shape constraint**: the lattice is the
+index-`p` ideal `Λ(p) = {c : c(ω) ≡ 0 mod p} ⊂ Z[ζ_n]`, and the shape is
+`𝒮 = {1_A − 1_B : A,B disjoint a-sets}`. Unrestricted SVP always has a solution of norm `≈ p^{1/φ(n)}`
+(Minkowski); the content is entirely in the shape. What the bench shows is that the shape and the
+lattice **both** decompose over the fold tower, and the decomposition is what governs rigidity.
+
+> **Theorem R-S (the tower of shape-restricted SVPs).** Let `G^{(ℓ)}` be the `ℓ`-fold of `F`, an
+> element of `K_ℓ = Q(ζ_{n/2^ℓ})` of degree `φ(n)/2^ℓ`, and let
+> `d_ℓ = #{r ≤ w : v₂(r) = ℓ, row r an accident}`. The accident rows at level `ℓ` are **Galois
+> conjugates of one another** (`σ_u` for `u` odd permutes rows of equal `v₂`), so they place
+> `G^{(ℓ)}` in `d_ℓ` **distinct** primes above `p` in `K_ℓ`. Hence
+>
+> > **`p^{d_ℓ} ∣ N_{K_ℓ/Q}(G^{(ℓ)})`  and therefore  `p ≤ ‖g^{(ℓ)}‖^{φ(n)/(2^ℓ d_ℓ)}` for every `ℓ`,**
+>
+> `g^{(ℓ)}` being `G^{(ℓ)}` reduced mod `X^{φ(K_ℓ)}+1`. Band-vanishing is thus a **tower** of
+> shape-restricted SVPs — one per fold level, the ambient degree halving at each step and the
+> exponent divided again by the number of accident rows at that level.
+
+**Verified: 85 (level, shape) classes across `(16,1,2), (16,2,4), (16,3,4), (16,2,5)` and every
+prime `≤ 700` carrying a sporadic — `p^{d_ℓ} ∣ N` in all 85, and `p ≤ bound` in all 85, zero
+violations.** And the slack column reads the mechanism off directly:
+
+| stratum | level | `d` | degree | bound | slack `bound/p` at the last prime it survives |
+|---|---|---|---|---|---|
+| `(16,2,4)` row-2 accident | 1 | 1 | 4 | `‖g‖^4` | **2.02** at `p=97`, **2.87** at `p=113`, then dead |
+| `(16,3,4)` rows-{1,3} accident | 0 | **2** | 8 | `‖g‖^{4}` | **2.12** at `p=17`, then dead |
+| `(16,2,4)` row-1 accident | 0 | 1 | 8 | `‖g‖^8` | 35.9 at `p=577` — **not saturated** |
+
+> **The archimedean bound is saturated (slack ≈ 2) exactly for the strata that are about to die, and
+> loose for the one that survives longest.** Deep accidents and multi-row accidents die *because of
+> geometry*; the last surviving stratum dies for an *arithmetic* reason — no prime of the right size
+> happens to divide the norm. Two different mechanisms, separated by the instrument.
+
+Note the two ways the exponent shrinks, both visible in the table: **one fold halves it** (degree
+`φ(n)/2^ℓ`), and **one extra accident row at the same level halves it again** (`d_ℓ`), because odd
+rows are one Galois orbit — the corpus's `GALOIS.BAND.ORBIT.UNGATED`, here in quantitative form.
+
 Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
 the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at
 **every** prime, unconditionally, by finite computation. At `n = 16`, `w = 1 → 2` at `a = 3` takes
@@ -251,17 +290,32 @@ lives.
 
 ## 8. What this says about the prize
 
-Theorem R-F is the rigidity statement the programme has been asking for, and it comes with its own
-verdict on scale. Rigidity is unconditional exactly when
+Theorem R-F alone gives a level-0 criterion — rigidity when `b > (n/4)·log₂(4a)`, which at the prize
+is `≈ 2^18·log₂(4a) ≈ 2^{22}` bits against a budget of `255`, hopeless by a factor `2^{14}`.
+**Theorem R-S improves that enormously, and the improvement is the round's most useful number.**
+Minimising over the tower, the binding level is the deepest one, `ℓ_max = ⌊log₂ w⌋`, where `d = 1`
+and the exponent is
 
-> **`log₂ q  >  (φ(n)/2)·log₂‖F‖₂²`,   i.e.  `b > (n/4)·log₂(4a)`.**
+> **`E = φ(n)/2^{ℓ_max} ≈ n/(2w)`,   so rigidity is forced whenever  `b > E·log₂‖g^{(ℓ_max)}‖`.**
 
-At the prize (`n = 2^20`, `b = 255`) the right-hand side is `≈ 2^18·log₂(4a)` — on the order of
-`2^20` bits against a budget of `255`. So:
+At the prize's own band (`n = 2^20`, `w = 4096` at rate 1/2, `b = 255`): `E = 2^{19}/2^{12} = 128`,
+so the criterion is `255 > 64·log₂‖g^{(ℓ_max)}‖²`, i.e.
 
-> **The crystal-only regime is real, effective, and about `2^12` bits away from the prize.** The
-> prize's parameters sit deep inside the regime where sporadics are *permitted* by every
-> unconditional argument of this type; only a counting or typical-case statement can hold there.
+> **Every sporadic pair at prize scale must satisfy `‖g^{(ℓ_max)}‖² ≥ 16`** — its deepest-level ray
+> defect cannot be small. Anything with a nearly-balanced deepest fold is **provably impossible**.
+
+That is a genuine, unconditional, non-vacuous structural constraint on the adversary, and it is the
+first one this programme has produced at prize scale. What it does *not* do is close the problem:
+with the Newton floor `a ≥ w+1 = 4097`, mass `2a ≈ 8194` spread over the `2^8` coordinates of the
+deepest level gives a typical `‖g‖² ≈ 2^{19}`, hence a bound of `2^{64·19} = 2^{1216}` against
+`b = 255` — **short by a factor of about 4.8 in the exponent, not by `2^{14}`**.
+
+> **Correction to this note's own first draft**, which quoted the level-0 figure (`≈2^{12}` bits) as
+> the distance to the prize. The tower reduces it to a factor of ~5. The archimedean route is far
+> closer to the prize than the season has been assuming — and the remaining gap is not entropy
+> against field size (Round 23's `W2`, a ratio of `2^{180683}`) but a **single small factor in one
+> exponent**. That reframes what a rigidity proof at scale would have to supply: not a new currency,
+> just a better handle on `‖g^{(ℓ_max)}‖` for the pairs that actually occur.
 
 This is the same wall as Round 23's `W2` (`√q = 2^{127.5}` against `√C(n,t) = 2^{180810}`), now in
 its sharpest and most local form: the comparison is between the **field size** and an
