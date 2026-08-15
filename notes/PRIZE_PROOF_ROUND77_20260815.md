@@ -1,4 +1,11 @@
 # THE PRIZE — ROUND 77: the un-fold, and the prize needs a 1.011-body argument
+
+> **⚠ REFRAMED BY R78.** §1–§3 stand: `F^{-1}` **is** [GCXK25]'s loss, the ladder **is** the un-fold
+> orbit of capacity, and a `t`-body argument costs `log₂t` un-folds. But **`t = 1.011` is SLACK, not
+> a requirement**: R78 builds an explicit 1-body chain that already lands at the Elias radius to
+> within `4.8×10⁻⁷`. The headline sentence "the prize needs a 1.011-body argument" is **withdrawn**
+> and replaced by "an argument may be up to 1.1% of a pair more expensive than a first moment and
+> still reach Elias." See `notes/PRIZE_PROOF_ROUND78_20260815.md`.
 **2026-08-15.** Following the synthesis's direction #1 — attack the metric distortion — makes the
 whole ladder one dynamical orbit and turns the Johnson wall into a single number.
 
