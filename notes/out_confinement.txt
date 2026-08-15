@@ -1,0 +1,33 @@
+CONFINEMENT IN CHARACTERISTIC ZERO -- claim and verification
+CLAIM.  S subset Z_n, n = 2^nu, with sum_{x in S} x^r = 0 in Z[zeta_n] for r = 1..w.
+Then S is a union of mu_{d0}-cosets; hence |S| >= d0, equality iff S is one coset.
+PROOF.  Ray criterion R-D: the rows with v2(r) = l vanish iff the l-fold G^(l) obeys
+G_j = G_{j+m/2}, m = n/2^l.  At l = 0, G = 1_S, so S is antipodally invariant.  The fold
+then has G^(1) = 2*1_{S'} and level 1 repeats the argument on S'.  Rows 1..w cover levels
+0..floor(log2 w), so S is invariant under mu_{2^{J+1}} = mu_{d0}.  Nonnegativity is what
+makes this bite: it is the 0/1 hypothesis that turns 'G_j = G_{j+m/2}' into set equality.
+
+A. EXHAUSTIVE CHAR-0 VERIFICATION (every subset of Z_n tested for divisibility over Z)
+   n   w  d0  #neutral S  min |S|  min = d0  minimisers are single cosets  all are coset unions
+   8   1   2          15        2      True                          True                  True
+   8   2   4           3        4      True                          True                  True
+   8   3   4           3        4      True                          True                  True
+   8   4   8           1        8      True                          True                  True
+   8   5   8           1        8      True                          True                  True
+   8   6   8           1        8      True                          True                  True
+   8   7   8           1        8      True                          True                  True
+  16   1   2         255        2      True                          True                  True
+  16   2   4          15        4      True                          True                  True
+  16   3   4          15        4      True                          True                  True
+  16   4   8           3        8      True                          True                  True
+  16   5   8           3        8      True                          True                  True
+  16   6   8           3        8      True                          True                  True
+  16   7   8           3        8      True                          True                  True
+  16   8  16           1       16      True                          True                  True
+  16   9  16           1       16      True                          True                  True
+  16  10  16           1       16      True                          True                  True
+  16  11  16           1       16      True                          True                  True
+  16  12  16           1       16      True                          True                  True
+  16  13  16           1       16      True                          True                  True
+  16  14  16           1       16      True                          True                  True
+  16  15  16           1       16      True                          True                  True

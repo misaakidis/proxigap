@@ -1,0 +1,11 @@
+B. MOD-p: does the char-0 bound |S| >= d0 survive at SMALL primes?
+R-F says any exception lives at one of finitely many computable primes, so small p is
+exactly where to look.  A value BELOW d0 would mean confinement is a char-0 theorem only.
+   n   w  d0    p=17    p=97   p=113   p=193   p=257   p=353   p=401   p=577   verdict
+  16   1   2       2       2       2       2       2       2       2       2   = d0 everywhere
+  16   2   4       4       4       4       4       4       4       4       4   = d0 everywhere
+  16   3   4       4       4       4       4       4       4       4       4   = d0 everywhere
+  16   4   8       8       8       8       8       8       8       8       8   = d0 everywhere
+  16   5   8       8       8       8       8       8       8       8       8   = d0 everywhere
+  16   6   8       8       8       8       8       8       8       8       8   = d0 everywhere
+  16   7   8       8       8       8       8       8       8       8       8   = d0 everywhere
