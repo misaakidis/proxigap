@@ -1,4 +1,4 @@
-# HANDOFF — THE PRIZE PROOF PROGRAM (Rounds 1–14 + extras)
+# HANDOFF — THE PRIZE PROOF PROGRAM (Rounds 1–15 + extras)
 **2026-08-15.** Written to hand this work to a new session. Self-contained: read this, then
 `notes/METHODOLOGY.md` (how to work), then `LANDING.md` (the problem + published literature).
 The round notes `notes/PRIZE_PROOF_ROUND<N>_*.md` hold the derivations; the capstone
@@ -17,7 +17,7 @@ The round notes `notes/PRIZE_PROOF_ROUND<N>_*.md` hold the derivations; the caps
 | half | status |
 |---|---|
 | **unsafe** (`δ ≥ (t*+1)/n ⟹ ε_mca > 2^{−128}`) | **PROVED**, unconditionally, all four rates. Theorem P-A, Round 1. Margins **87.1 / 49.1 / 99.5 / 230.8** bits. |
-| **safe** (`ε_mca(t*) ≤ 2^{−128}`) | reduced to **one** open statement (★, §4). All structured sectors closed at `≤ 2^{25}` vs an allowance of `2^{127}`. |
+| **safe** (`ε_mca(t*) ≤ 2^{−128}`) | reduced to **one** open statement (★₂, §4). All structured sectors closed at `≤ 2^{25}` vs an allowance of `2^{127}`. |
 
 So half the prize is a theorem; the other half is a theorem modulo a named concentration
 inequality that coding theory does not currently contain.
@@ -58,16 +58,24 @@ All values `lgamma`-exact (`experiments/prize_round14`, `notes/data_delta_star_g
 
 ## 4. The one open statement
 
-> **(★)** For every 2-dimensional extension `W = 𝒞 + ⟨f₁,f₂⟩`, the number of classes of `W/𝒞`
-> whose coset contains a word of weight `≤ t*` is at most `2^{127}` — equivalently, the count
-> never exceeds its own mean by more than `2^{20.4}` (rate 1/16, `b=255`; 152–204 bits suffice
-> at the other rates).
+> **(★) — FALSE AS WRITTEN; superseded by (★₂), Round 15.** ~~For every 2-dimensional extension
+> `W = 𝒞 + ⟨f₁,f₂⟩`, the number of classes of `W/𝒞` whose coset contains a word of weight
+> `≤ t*` is at most `2^{127}`~~ — this drops the mutual-agreement exclusion and is false by
+> `2^{128}`: for `(f₁,f₂) = (e₁,e₂)` **every** one of the `q+1` classes contains a word of weight
+> `≤ 2`, while `B = 2` (Theorem P-N1). The correct statement keeps the exclusion:
+>
+> **(★₂)** For every 2-dimensional extension `W`, the number of directions of `W/𝒞` witnessed by
+> some `T`, `|T| ≤ t*`, with `dim W(T) = 1` — i.e. by a `t`-set that does **not** also explain the
+> partner — is at most `2^{127}`. Equivalently: the count never exceeds its own mean by more than
+> `2^{20.4}` (rate 1/16, `b=255`; 152–204 bits suffice at the other rates).
 
-This is a **max-versus-mean bound for RS coset weight distributions at the GV radius** — the
-covering-radius / deep-hole family, and the same assumption every ISD security estimate in
-code-based cryptography makes silently (see `refs/DIGEST_cavicchioni_isd_ring_linear.md`, whose
-Prop 3.3 *is* our `μ` and whose Def 3.4 *is* our threshold). (★) is not a gap in the argument; it
-is an open problem the argument isolated.
+This is a max-versus-mean bound at the GV radius for a **support-side** census of RS extensions —
+neighbouring the covering-radius / deep-hole family, and the same assumption every ISD security
+estimate in code-based cryptography makes silently (see
+`refs/DIGEST_cavicchioni_isd_ring_linear.md`, whose Prop 3.3 *is* our `μ` and whose Def 3.4 *is*
+our threshold). (★₂) is not a gap in the argument; it is an open problem the argument isolated.
+**It is not a weight-distribution statement** — Round 15 proves `B` does not factor through
+`A_w(W)`, which is what killed the coset-weight framing of (★).
 
 ## 5. Theorem ledger (each proved + verified in its round note)
 
@@ -99,6 +107,12 @@ is an open problem the argument isolated.
   the **entropy ledger** (per-slope cost vs witness entropy = `log(qμ)`).
 - **P-M1** (R14) **moment-method no-go**: works iff `s·log q ≤ log(β/(e·qμ))`; at the prize the
   left side is `3.6×10⁵`–`1.05×10⁶` bits and the right `9.7`–`193`. Fails by 4.1e3–3.7e4.
+- **P-N1/N2/N3/N4** (R15) **the support obstruction**: (★) refuted as written (`max B̃ = q+1`
+  with `B = 2`); the **shortening identity** `a₁(q−1)+a₂(q²−1) = Σ_w A_w C(n−w,t−w)`; the
+  **Delsarte-LP no-go** (every admissible majorant has mass `≥ q^{n−k}`, so the LP bound is the
+  trivial `B ≤ q+1`, and it is *attained* by an honest extension — plus the measured fact that
+  `B` is not a function of `A_w(W)`); weight rigidity under no-joint-explanation, and its exact
+  vacuity at the critical stratum `w = t`.
 
 ## 6. What the world looks like (measured, and the connection)
 
@@ -147,6 +161,12 @@ Galois-orbit count (`N₃` even part = 6 per orbit).
 
 ## 9. Corrections and retractions (so they are not repeated)
 
+**(★) as written is false — the mutual-agreement exclusion is not optional (R15, P-N1); the
+un-excluded coset-class count is `q+1` for `(e₁,e₂)` while `B = 2`. Round 13's P-L1 sparse-cone
+statement is correct; its "equivalently" clause and every restatement after it (synthesis §2,
+this file's §4, routes 1–2) were not.** · **the dual/MacWilliams and coset-rigidity routes are
+dead, not merely hard (R15, P-N3)** · **the synthesis's rate-1/16 slack `2^{11.1}` is stale; the
+corrected ledger gives `log₂ qμ = 106.6` and slack `20.4` bits (§3 here)** ·
 `δ* = GV` at integer resolution (§3) · Fermat concentration for `m ≥ 7` · Round-9 syzygy price ·
 boundary count `M(M−1)h` is a **ceiling**, not a constant (fresh seeds 12/16/14) · 4-term
 γ-coupling **refuted** (syzygy dims are Möbius-blind; the counting must lean on the lattice) ·
@@ -157,14 +177,15 @@ at 449" (distinct-exponent artifact) · Stirling term missing from the banked le
 
 ## 10. Files
 
-- **Rounds:** `notes/PRIZE_PROOF_ROUND{1..14}_*.md`; capstone `notes/PRIZE_SYNTHESIS_20260815.md`.
+- **Rounds:** `notes/PRIZE_PROOF_ROUND{1..15}_*.md`; capstone `notes/PRIZE_SYNTHESIS_20260815.md`
+  (**read Round 15 after it — it corrects the capstone's §2 and §5**).
 - **This thread's extras:** `notes/DELTA_STAR_GV_BRAINSTORM_20260815.md`,
   `notes/GV_CONNECTION_20260815.md`, `notes/OEIS_A390759_CHECK_20260815.md`,
   `refs/DIGEST_cavicchioni_isd_ring_linear.md`.
-- **Experiments:** `experiments/prize_round{2..14}_*.py`, `prize_part_a_*.py`,
+- **Experiments:** `experiments/prize_round{2..15}_*.py`, `prize_part_a_*.py`,
   `prize_gv_connection_*.py`; **the overnight instrument** `experiments/prize_overnight_20260814.py`
   (self-contained, checkpointed, resumable; run `--hours 8`, returns JSONL).
-- **Data:** `notes/data_prize_round*.txt`, `notes/data_overnight_20260815.jsonl`,
+- **Data:** `notes/data_prize_round*.txt` (R15: the exhaustive shortening-lattice run), `notes/data_overnight_20260815.jsonl`,
   `notes/data_gv_connection.txt`, `notes/data_delta_star_gv_brainstorm.txt`.
 - **Engines:** `prize_round6` (`line_scan` support-side, any `k`), `prize_round8`
   (`rref_rank`, `nullspace`, `highband`, `hankel`), `prize_round9` (`twisted_rows`),
@@ -182,17 +203,23 @@ never put the model identifier in commits/PRs/code. Commit trailers:
 The repo has **concurrent sessions**: always `git fetch origin main` + divergence check first;
 fast-forward or rebase, never force-push.
 
-## 12. If the program continues — ranked
+## 12. If the program continues — ranked (**re-ranked by Round 15**)
 
-1. **The dual route to (★).** `W^⊥` is a codimension-2 subcode of the MDS dual, whose weight
-   distribution is exact; `A_w(W)` = MDS mean + Krawtchouk-weighted character sums over MDS
-   weight shells. Bounding those shell sums *is* (★), and §7 blocks nothing here. **Only
-   unblocked route found.**
-2. **MDS coset rigidity** — does a coset's low-weight count depend only on its leader weight? If
-   yes, the list function is universal and the max is computable. Cheapest decisive experiment;
-   timed out at `q=97`, re-queue at a feasible cell (small `q`, exhaustive syndrome table).
-3. **Generic-part-only (★).** Given §6, (★) needs only the generic (non-smooth) part; a bound
+> ~~1. The dual route to (★)~~ and ~~2. MDS coset rigidity~~ are **retired** (Theorem P-N3 and its
+> corollary): both bound the *word/class count*, which is `≥ q²−1 = 2^{510}` for honest
+> extensions while `B` sits at the floor, and `B` provably does not factor through `A_w(W)`.
+> Coset rigidity survives as an *input*, never as the statement to be proved.
+
+1. **The divisor/locator form.** `B = #{distinct ratios −a/b}` over `Λ | X^n−1` of degree `t`,
+   with `(a,b) = (H_{σ₁}Λ, H_{σ₂}Λ)` the key-equation tails and the exclusion `(a,b) ≠ 0`;
+   verified as an exact identity at two cells (R15 §4). This is the only form in which the smooth
+   domain (`n = 2^{20}`, hence `Div_t(X^n−1)`) is the *sole* remaining structure — a
+   multiplicative condition against a linear one. Start at `s = 1`, climb in `s`.
+2. **A support-side handle that is not `a₁`.** `B ≤ a₁` is tight in the mean, but `a₁` is
+   inflatable (`a₁ = 4004` against `qμ = 82.6`, with `B = 2`, for `(e₁,e₂)`). Next candidate: the
+   census of *minimal* witnesses; kill criterion in R15 §8.2.
+3. **Generic-part-only (★₂).** Given §6, (★₂) needs only the generic (non-smooth) part; a bound
    proved for random evaluation points plus the `2^{25}` coset charge would compose.
 4. **The `(3,32)` residue** via Jacobi sums of order 32; invariant = Galois-orbit count.
-5. **Overnight instrument** — aim a fresh run at (★) directly: max over 2-dim extensions of the
-   low-weight coset count at the largest reachable `(n,k,s)`, with the fluctuation model as null.
+5. **Overnight instrument** — aim a fresh run at (★₂) directly (the *excluded* count, never the
+   coset-class count) at the largest reachable `(n,k,s)`, with the fluctuation model as null.

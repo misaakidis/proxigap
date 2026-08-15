@@ -1,0 +1,57 @@
+PRIZE ROUND 15 -- the support obstruction (exact, exhaustive)
+
+CELL q=17 n=8 k=2 s=2 t=4  L=6  entropy floor q*mu = 4.118  (q+1 = 18)
+  C2  (f1,f2) = (e_1,e_2)            B=2     Btil=18    N=sum A_w=288      a1=40      a2=15     
+                                     A_w(w<=t) = [0, 32, 256, 0, 0]   (q^2-1 = 288)
+  C3  common t-set support #0        B=5     Btil=18    N=sum A_w=304      a1=17      a2=1      
+                                     A_w(w<=t) = [0, 0, 0, 64, 240]   (q^2-1 = 288)
+  C3  common t-set support #1        B=6     Btil=18    N=sum A_w=320      a1=18      a2=1      
+  C3  common t-set support #2        B=6     Btil=18    N=sum A_w=320      a1=18      a2=1      
+  C1  random pair #0: B=3    Btil=3    identity 48 == 48 : OK
+      weight enumerator cross-checked by brute force: [0, 0, 0, 0, 48]
+  C1  random pair #1: B=3    Btil=3    identity 48 == 48 : OK
+      weight enumerator cross-checked by brute force: [0, 0, 0, 0, 48]
+  C1  random pair #2: B=5    Btil=5    identity 144 == 144 : OK
+      weight enumerator cross-checked by brute force: [0, 0, 0, 16, 64]
+  C1  random pair #3: B=4    Btil=4    identity 64 == 64 : OK
+      weight enumerator cross-checked by brute force: [0, 0, 0, 0, 64]
+  C5  locator form #0                B=3     Btil=3     N=sum A_w=48       a1=3       a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(8,4) = 70 sets: 0 mismatches;  B(locator) = 3
+  C5  locator form #1                B=2     Btil=2     N=sum A_w=32       a1=2       a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(8,4) = 70 sets: 0 mismatches;  B(locator) = 2
+  C5  locator form #2                B=3     Btil=3     N=sum A_w=48       a1=3       a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(8,4) = 70 sets: 0 mismatches;  B(locator) = 3
+
+CELL q=97 n=16 k=8 s=2 t=6  L=8  entropy floor q*mu = 82.557  (q+1 = 98)
+  C2  (f1,f2) = (e_1,e_2)            B=2     Btil=98    N=sum A_w=9408     a1=4004    a2=1001   
+                                     A_w(w<=t) = [0, 192, 9216, 0, 0, 0, 0]   (q^2-1 = 9408)
+  C3  common t-set support #0        B=51    Btil=98    N=sum A_w=15744    a1=136     a2=1      
+                                     A_w(w<=t) = [0, 0, 0, 0, 0, 672, 15072]   (q^2-1 = 9408)
+  C3  common t-set support #1        B=52    Btil=98    N=sum A_w=15072    a1=119     a2=1      
+  C3  common t-set support #2        B=56    Btil=98    N=sum A_w=17376    a1=153     a2=1      
+  C1  random pair #0: B=59   Btil=59   identity 8160 == 8160 : OK
+  C1  random pair #1: B=54   Btil=54   identity 8448 == 8448 : OK
+  C1  random pair #2: B=56   Btil=56   identity 8064 == 8064 : OK
+  C1  random pair #3: B=54   Btil=54   identity 7584 == 7584 : OK
+  C5  locator form #0                B=49    Btil=49    N=sum A_w=7008     a1=83      a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(16,6) = 8008 sets: 0 mismatches;  B(locator) = 49
+  C5  locator form #1                B=52    Btil=52    N=sum A_w=7296     a1=86      a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(16,6) = 8008 sets: 0 mismatches;  B(locator) = 52
+  C5  locator form #2                B=49    Btil=49    N=sum A_w=6624     a1=69      a2=0      
+      dim W(T) = 2 - rank[H_s1.Lam ; H_s2.Lam] over all C(16,6) = 8008 sets: 0 mismatches;  B(locator) = 49
+
+C4  search for W, W' with identical A_w (w <= t) but different B
+  widest B-spread at a fixed weight enumerator: [7, 8, 9] (A_w = [0, 0, 0, 16, 128])
+  C4  reference (e_1,e_2)            B=2     Btil=18    N=sum A_w=288      a1=40      a2=15     
+  distinct weight enumerators seen in 4000 random pairs: 41
+  COLLISION: A_w = [0, 0, 0, 0, 48]  with B = 2 and B = 3
+    W  = ([4, 16, 15, 10, 8, 6, 9, 3], [10, 4, 9, 12, 1, 15, 8, 7])
+    W' = ([12, 13, 2, 5, 12, 16, 5, 11], [7, 0, 8, 6, 1, 2, 4, 6])
+  => B does not factor through the weight enumerator of W.
+
+prize-scale arithmetic (b = 255, rate 1/16):
+  max_W sum_w A_w(W) = q^2 - 1 = 2^510 - 1
+  allowance for B <= 2^127 via N/(q-1): N <= (q-1)2^127 ~ 2^382
+  overshoot factor: 2^(510-382) = 2^128
+
+done.
