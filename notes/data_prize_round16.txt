@@ -1,0 +1,36 @@
+PRIZE ROUND 16 -- transfer arithmetic at the prize instance
+n = 2^20 = 1048576, b = log2 q = 255, eps* = 2^-128, target B <= 2^127
+
+ rate        k       t*     s*  log2(q mu)   banked   m=k+s     m^2/n  k n/m^2    L_S   1/eps   list@t*
+  1/2   524288   520175   4113       -40.9    -40.9  528401  266273.1     1.97    127   254.9    851190
+  1/4   262144   783074   3358       -77.3    -77.3  265502   67225.8     3.90    234   312.3    763083
+  1/8   131072   915243   2261       -25.7    -25.7  133333   16954.1     7.73    406   463.8    894255
+ 1/16    65536   981631   1409       106.6    106.6   66945    4274.0    15.33    698   744.2   1596021
+
+F2  Johnson admissibility, rate 1/16:
+    needs pairwise witness overlap a < m^2/n = 4274.0
+    covering radius of an MDS code forces a >= k = 65536
+    the Johnson radius is n*sqrt(rho) = 262144 agreement, vs the prize's m = 66945  (factor 3.92)
+
+F3/F1  the sharpness barrier, rate 1/16:
+    a code meeting the list-decoding Singleton bound would give B <= L_S = 698 = 2^9.4
+    the entropy floor is q*mu = 2^106.6
+    so any Singleton/LD-MDS-strength bound is FALSE here by 2^97.2
+    allowance 2^127 leaves only 20.4 bits above the floor
+
+F4  field size the capacity theorems need (gap to capacity eps = s/n):
+    rate  1/2: eps = 0.003922, 1/eps = 254.9; random-domain results need q >= 2^Omega(1/eps) = 2^Omega(255) at best, and 2^poly(1/eps) as stated;  the prize has q < 2^256
+    rate  1/4: eps = 0.003202, 1/eps = 312.3; random-domain results need q >= 2^Omega(1/eps) = 2^Omega(312) at best, and 2^poly(1/eps) as stated;  the prize has q < 2^256
+    rate  1/8: eps = 0.002156, 1/eps = 463.8; random-domain results need q >= 2^Omega(1/eps) = 2^Omega(464) at best, and 2^poly(1/eps) as stated;  the prize has q < 2^256
+    rate 1/16: eps = 0.001344, 1/eps = 744.2; random-domain results need q >= 2^Omega(1/eps) = 2^Omega(744) at best, and 2^poly(1/eps) as stated;  the prize has q < 2^256
+
+F5  the two grand challenges at the MCA threshold t* (rate 1/16):
+    single-word list size (first moment): ~2^20.6 = 1596021
+    MCA count floor:                       2^106.6
+    ratio: 2^86.0  -- the list challenge is not binding at the MCA threshold
+
+ball-volume top-term correction (next-term ratio), all rates:
+    rate  1/2: 2^-255.0
+    rate  1/4: 2^-253.4
+    rate  1/8: 2^-252.2
+    rate 1/16: 2^-251.1

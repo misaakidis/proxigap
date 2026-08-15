@@ -17,7 +17,7 @@ The round notes `notes/PRIZE_PROOF_ROUND<N>_*.md` hold the derivations; the caps
 | half | status |
 |---|---|
 | **unsafe** (`δ ≥ (t*+1)/n ⟹ ε_mca > 2^{−128}`) | **PROVED**, unconditionally, all four rates. Theorem P-A, Round 1. Margins **87.1 / 49.1 / 99.5 / 230.8** bits. |
-| **safe** (`ε_mca(t*) ≤ 2^{−128}`) | reduced to **one** open statement (★₂, §4). All structured sectors closed at `≤ 2^{25}` vs an allowance of `2^{127}`. |
+| **safe** (`ε_mca(t*) ≤ 2^{−128}`) | **FALSE at rates 1/4, 1/8, 1/16** — Round 16, Theorem P-O1 (the KKH family instantiated at the prize's parameters, verified exactly at four cells). At the **corrected** thresholds (§3) it is open, and at three rates it is now a *completeness* statement, not a concentration one. |
 
 So half the prize is a theorem; the other half is a theorem modulo a named concentration
 inequality that coding theory does not currently contain.
@@ -35,6 +35,20 @@ inequality that coding theory does not currently contain.
 ## 3. The threshold — numbers a new session should not have to recompute
 
 All values `lgamma`-exact (`experiments/prize_round14`, `notes/data_delta_star_gv_brainstorm.txt`):
+
+**CORRECTED IN ROUND 16.** The entropy floor is not the only mechanism: the KKH family
+(Theorem P-O1) reaches surplus `m` for every power of two `m | k`, with `≈ C(n/m, k/m+1)` bad
+slopes. The threshold surplus is `s* = max(entropy requirement, m_max + 1)`:
+
+| rate | `s*` entropy | `m_max` KKH | **`s*`** | **`t*`** | was | binds | `log₂(qμ)` at `t*` |
+|---|---|---|---|---|---|---|---|
+| 1/2 | 4113 | 4096 | **4113** | **520175** | 520175 | entropy | −40.9 (slack 167.9 b) |
+| 1/4 | 3358 | 4096 | **4097** | **782335** | 783074 | **KKH** | −187371 |
+| 1/8 | 2261 | 4096 | **4097** | **913407** | 915243 | **KKH** | −463124 |
+| 1/16 | 1409 | 2048 | **2049** | **980991** | 981631 | **KKH** | −160619 |
+
+These are upper bounds on `δ*`; the safe half at them is open. The *old* table (entropy only,
+now valid only at rate 1/2) was:
 
 | rate | `t*` | `s*` | `log₂(qμ)` at `t*` | slack under `2^127` | `t_GV` |
 |---|---|---|---|---|---|
@@ -105,6 +119,11 @@ our threshold). (★₂) is not a gap in the argument; it is an open problem the
   `p | F_j`. Parity form: `N₃(p)` odd ⟺ `p` is a Fermat factor.
 - **P-L1/L2** (R13) **the reduction** (→ coset weight distribution of a 2-dim RS extension) and
   the **entropy ledger** (per-slope cost vs witness entropy = `log(qμ)`).
+- **P-O1** (R16) **the KKH family at fixed parameters**: for every power of two `m | k`, an
+  explicit pair on `μ_n` with `≥ ½min(C(n/m,k/m+1), q/k)` MCA-bad slopes at surplus exactly `m`
+  (`u₀ = x^{rm}/(x^m−ζ)`, `u₁ = 1/(x^m−ζ)`, `r = k/m+1`; the partner `u₁` is provably far, so
+  nothing is jointly explained). Refutes the old `t*` at rates 1/4, 1/8, 1/16, and contradicts
+  P-G2's `2^{25}` coset charge (audit registered).
 - **P-M1** (R14) **moment-method no-go**: works iff `s·log q ≤ log(β/(e·qμ))`; at the prize the
   left side is `3.6×10⁵`–`1.05×10⁶` bits and the right `9.7`–`193`. Fails by 4.1e3–3.7e4.
 - **P-N1/N2/N3/N4** (R15) **the support obstruction**: (★) refuted as written (`max B̃ = q+1`
@@ -135,6 +154,9 @@ our threshold). (★₂) is not a gap in the argument; it is an open problem the
 
 ## 7. Barriers — do not re-attempt these
 
+0. **Small cells cannot see the binding mechanism.** At `n = 16, q = 97` the KKH family gives
+   `≤ 70` slopes against a trivial ceiling of `98`; at `n = 2^20` it gives `2^{137}`. Every
+   "mechanism completeness" claim from `n ∈ {16,32}` is void as an extrapolation.
 1. **Saturation.** Two bad slopes force `d(f₂,𝒞) ≤ 2t`, usable only when `2t ≤ n−k`; at the
    prize `2t ≈ 2(1−ρ)n`. **All pairwise / second-moment / correlation methods are dead.**
 2. **Moment / union-bound over lines** (P-M1): needs independence order `~4×10⁶`, the rank
@@ -161,6 +183,10 @@ Galois-orbit count (`N₃` even part = 6 per orbit).
 
 ## 9. Corrections and retractions (so they are not repeated)
 
+**The old threshold table is wrong at rates 1/4, 1/8, 1/16 (R16, P-O1)** — the KKH family beats
+the entropy floor there; the corrected table is §3 · **P-G2's `2^{25}` coset charge is
+contradicted** by that family and is under audit · **the season's "two mechanisms and nothing
+else" is a measurement at `n ≤ 32`, not an extrapolation** ·
 **(★) as written is false — the mutual-agreement exclusion is not optional (R15, P-N1); the
 un-excluded coset-class count is `q+1` for `(e₁,e₂)` while `B = 2`. Round 13's P-L1 sparse-cone
 statement is correct; its "equivalently" clause and every restatement after it (synthesis §2,
@@ -177,12 +203,12 @@ at 449" (distinct-exponent artifact) · Stirling term missing from the banked le
 
 ## 10. Files
 
-- **Rounds:** `notes/PRIZE_PROOF_ROUND{1..15}_*.md`; capstone `notes/PRIZE_SYNTHESIS_20260815.md`
+- **Rounds:** `notes/PRIZE_PROOF_ROUND{1..16}_*.md`; capstone `notes/PRIZE_SYNTHESIS_20260815.md`
   (**read Round 15 after it — it corrects the capstone's §2 and §5**).
 - **This thread's extras:** `notes/DELTA_STAR_GV_BRAINSTORM_20260815.md`,
   `notes/GV_CONNECTION_20260815.md`, `notes/OEIS_A390759_CHECK_20260815.md`,
   `refs/DIGEST_cavicchioni_isd_ring_linear.md`.
-- **Experiments:** `experiments/prize_round{2..15}_*.py`, `prize_part_a_*.py`,
+- **Experiments:** `experiments/prize_round{2..16}_*.py`, `prize_part_a_*.py`,
   `prize_gv_connection_*.py`; **the overnight instrument** `experiments/prize_overnight_20260814.py`
   (self-contained, checkpointed, resumable; run `--hours 8`, returns JSONL).
 - **Data:** `notes/data_prize_round*.txt` (R15: the exhaustive shortening-lattice run), `notes/data_overnight_20260815.jsonl`,
@@ -210,16 +236,19 @@ fast-forward or rebase, never force-push.
 > extensions while `B` sits at the floor, and `B` provably does not factor through `A_w(W)`.
 > Coset rigidity survives as an *input*, never as the statement to be proved.
 
-1. **The divisor/locator form.** `B = #{distinct ratios −a/b}` over `Λ | X^n−1` of degree `t`,
+1. **Audit P-G2 / P-H2 against the KKH family** (R16 §7.1) and re-establish what the structured
+   ceiling actually is: is `KKH(m) = ½C(n/m, k/m+1)` the maximum over all coset-structured
+   agreement sets? The corrected `δ*` is `max(entropy, KKH)` only if nothing beats it.
+2. **The divisor/locator form.** `B = #{distinct ratios −a/b}` over `Λ | X^n−1` of degree `t`,
    with `(a,b) = (H_{σ₁}Λ, H_{σ₂}Λ)` the key-equation tails and the exclusion `(a,b) ≠ 0`;
    verified as an exact identity at two cells (R15 §4). This is the only form in which the smooth
    domain (`n = 2^{20}`, hence `Div_t(X^n−1)`) is the *sole* remaining structure — a
    multiplicative condition against a linear one. Start at `s = 1`, climb in `s`.
-2. **A support-side handle that is not `a₁`.** `B ≤ a₁` is tight in the mean, but `a₁` is
+3. **A support-side handle that is not `a₁`.** `B ≤ a₁` is tight in the mean, but `a₁` is
    inflatable (`a₁ = 4004` against `qμ = 82.6`, with `B = 2`, for `(e₁,e₂)`). Next candidate: the
    census of *minimal* witnesses; kill criterion in R15 §8.2.
-3. **Generic-part-only (★₂).** Given §6, (★₂) needs only the generic (non-smooth) part; a bound
+4. **Generic-part-only (★₂).** Given §6, (★₂) needs only the generic (non-smooth) part; a bound
    proved for random evaluation points plus the `2^{25}` coset charge would compose.
-4. **The `(3,32)` residue** via Jacobi sums of order 32; invariant = Galois-orbit count.
-5. **Overnight instrument** — aim a fresh run at (★₂) directly (the *excluded* count, never the
+5. **The `(3,32)` residue** via Jacobi sums of order 32; invariant = Galois-orbit count.
+6. **Overnight instrument** — aim a fresh run at (★₂) directly (the *excluded* count, never the
    coset-class count) at the largest reachable `(n,k,s)`, with the fluctuation model as null.
