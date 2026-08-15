@@ -1,0 +1,226 @@
+# THE PRIZE, RIGOROUSLY — ROUND 31: the instrument bench, and rigidity as a finite line spectrum
+**2026-08-15.** Requested work: *build instruments inspired by physics — goniometer, spectrometer,
+tomographer, crystallography, interferometry — to study a rigidity theorem for band-vanishing PTE
+pairs*, reusing what the repository already owns, and using the **dots-and-rays** technique
+(vanishing sums of roots of unity).
+
+> **The prize is not proved.** What this round produces is a **rigidity theorem that is exact,
+> effective, and verified twice over**:
+>
+> > For every `(n, w, a)` the sporadic (non-crystal) band-vanishing pairs on `μ_n` form a **finite
+> > line spectrum in `p`**, computable **in characteristic zero without any prime sweep**, with an
+> > effective threshold `P(n,w,a) ≤ (4a)^{φ(n)/2}` beyond which **only crystals exist**.
+>
+> Measured: `P(16,2,4) = 577` and `P(16,1,2) = 337`. The char-0 prediction reproduces the mod-`p`
+> census **prime for prime, including its gaps** — at `(16,1,2)` the predicted lines are
+> `{17, 97, 113, 257, 337}` and the sweep finds sporadics at exactly those five primes and at none
+> of `193, 241, 353, 401, 433, 449`. Zero false positives, zero misses, two cells.
+
+`HANDOFF.md` untouched per instruction.
+
+---
+
+## 1. The bench, and why it is the missing instrument
+
+The repository already owns every modality as a separate one-off script:
+
+| modality | existing tool | what it reads |
+|---|---|---|
+| goniometer | `orbit_census`, `orbit_quantization`, `critical_pairs_mod_symmetry` | angles: rotation / affine stabiliser and orbit |
+| spectrometer | `pte_vanishing_stratum` | systematic absences: `S(F) = {d ∣ n : Φ_d ∣ F}` |
+| diffractometer | `vanishing_sums_census` | dots and rays: Lam–Leung / Conway–Jones decomposition |
+| interferometer | `resultant_dichotomy_check`, `nsp_bound_via_resultant_census` | the archimedean fringe: conjugates, norms, heights |
+| crystallographer | `r103_homometry_vs_fibre` | Patterson autocorrelation, homometry |
+| tomograph | `prize_overnight_structure`'s `fold_profile` | projections down the fold tower |
+
+What it does **not** own is a *bench* — the same specimen through every instrument, so that readings
+can be cross-correlated. Each script answers "is modality X interesting?". Only a bench can answer
+the rigidity question, which is: **is there one invariant that determines the others?**
+
+`experiments/pte_bench_20260815.py` is that bench. One specimen `F = 1_A − 1_B`, six readings, one
+line of output. It adds one instrument the repository did not have — §5's **mass spectrometer** —
+and that is the instrument that produces the theorem.
+
+## 2. Dots and rays: the diffractometer
+
+For `n = 2^ν` the only prime dividing `n` is 2, so by **Rédei–de Bruijn–Schoenberg / Lam–Leung** the
+only minimal vanishing sums of `n`-th roots of unity are the **antipodal pairs** `x + (−x)`. Made
+exact, with the plain fold `G^{(ℓ)}_j := Σ_{i ≡ j mod n/2^ℓ} F_i`:
+
+> **Theorem R-D (the ray criterion).** For `v₂(r) = ℓ`, the row `f_r := F(ζ^r)` vanishes
+> **identically in `Z[ζ_n]`** iff `Φ_{n/2^ℓ} ∣ G^{(ℓ)}`, iff
+>
+> > `G^{(ℓ)}_{j + n/2^{ℓ+1}} = G^{(ℓ)}_j` for every `j`
+>
+> — i.e. after `ℓ` folds the dots carry **equal charge at the two ends of every ray**, and cancel
+> because `ζ^{j+m/2} = −ζ^j`.
+
+*Proof.* `f_r = Σ_j G^{(ℓ)}_j ω^j` with `ω = ζ^{r}` of order `m = n/2^ℓ`; the `m/2` powers
+`ω^0..ω^{m/2−1}` are a `Q`-basis of `Q(ζ_m)`, and reducing mod `Φ_m(X) = X^{m/2}+1` sends the
+coefficient at `j` to `G_j − G_{j+m/2}`. ∎
+
+So the corpus's cyclotomic stratum (`pte_vanishing_stratum`'s locus) **is** the ray picture: the
+free rows are exactly the fold levels at which the configuration is antipodally balanced. The bench
+reports the **ray defect** `D_ℓ = Σ_j |G^{(ℓ)}_j − G^{(ℓ)}_{j+m/2}|`, zero iff level `ℓ` is a
+characteristic-zero identity.
+
+## 3. The goniometer theorem: symmetry forces crystallinity
+
+> **Theorem R-G.** If the rotation stabiliser `{t : A+t = A, B+t = B}` has order `m > w`, then
+> `A` and `B` are unions of cosets of `μ_m` and `p_r(A) = p_r(B) = 0` identically for `1 ≤ r ≤ w`.
+> Hence the pair is a **crystal** (char-0 band-vanishing at every prime). Contrapositive: **every
+> sporadic pair has rotation stabiliser of order `≤ w`**, so it sits in a rotation orbit of size
+> `≥ n/w`.
+
+*Proof.* `Σ_{x ∈ cμ_m} x^r = c^r Σ_{ζ ∈ μ_m} ζ^r = 0` whenever `m ∤ r`, which holds for all
+`1 ≤ r ≤ w < m`. ∎
+
+**Measured** (bench, `n=16, w=2, a=4`, primes 97/113/193/257): every one of the 56/64/16/16 sporadic
+pairs has rotation stabiliser of order **1**, against the permitted `≤ 2`. Their counts are
+correspondingly multiples of the orbit size — `56 = 32+16+8`, `64 = 32+16+16`, `16 = 16` — with the
+size-8 orbits being those where a rotation by `n/2` swaps `A` and `B`.
+
+## 4. The spectrometer: rigidity is graded by the defect
+
+`S(F) = {d ∣ n : Φ_d ∣ F}` and `δ = #{r ≤ w : n/gcd(n,r) ∉ S}` — the number of band rows that are
+genuine mod-`p` congruences rather than char-0 identities. `δ = 0` is a crystal; `δ = w` is a
+full-codimension accident. The bench's census at `(16,2,4)`:
+
+| `p` | sporadics | `δ = 2` | `δ = 1` |
+|---|---|---|---|
+| 97 | 56 | 32 | 24 |
+| 113 | 64 | 16 | 48 |
+| 193 | 16 | 0 | 16 |
+| 257 | 16 | 0 | 16 |
+| 353, 577 | 16 | 0 | 16 |
+| ≥ 593 | 0 | 0 | 0 |
+
+> **The higher-defect strata die first.** Full-codimension accidents are gone by `p = 193`; what
+> survives to the very end is the codimension-1 stratum, where all but one row is a char-0 identity.
+> **Rigidity fails last on the `δ = 1` stratum** — so a rigidity proof must handle that stratum, and
+> nothing else, at the end.
+
+## 5. The mass spectrometer, and the theorem
+
+> **Theorem R-F (finite line spectrum; effective rigidity).** Fix `n = 2^ν`, band `[1,w]`, size `a`.
+> For a disjoint pair `(A,B)` put `x_r = F(ζ_n^r) ∈ Z[ζ_n]` and let `I = (x_1,…,x_w)` be the **band
+> ideal**. Then exactly one of:
+> 1. `I = 0` — the pair is a **crystal** and is band-vanishing at *every* admissible prime; or
+> 2. `I ≠ 0` — the pair is band-vanishing at `(p, ω)` only if the degree-one prime
+>    `𝔭 = ker(Z[ζ_n] → F_p, ζ ↦ ω)` contains `I`, whence
+>
+>    > **`p ∣ N(I) ∣ gcd_r N(x_r) ≠ 0`.**
+>
+> Since there are finitely many pairs, the sporadic sector is a **finite set of primes**, and
+>
+> > **`P(n,w,a) := max{p : some non-crystal pair is band-vanishing mod p} ≤ min_r ‖x_r‖₂^{φ(n)} ≤ (4a)^{φ(n)/2}`,**
+>
+> the middle bound by AM–GM on the `φ(n)` conjugates (`Σ_u |σ_u(x)|² = φ(n)‖x‖²` for the power basis
+> of a 2-power cyclotomic). **For every `p > P(n,w,a)` the only band-vanishing pairs are crystals.**
+
+The point is not the existence of the bound — it is that `gcd_r N(x_r)` is a **characteristic-zero
+computation on a finite list**, so the entire mod-`p` sporadic sector can be predicted, primes and
+all, without ever running a census. That is what a mass spectrometer does: it measures the mass of
+the specimen and reads the lines off the factorisation.
+
+## 6. Verification: the char-0 prediction reproduces the sweep exactly
+
+Two independent computations — the char-0 mass spectrometer over all combinatorial pairs, and the
+mod-`p` Zeeman scan over every prime `p ≡ 1 mod n` in range:
+
+| cell | predicted lines (char 0, no sweep) | observed sporadic primes (census) | verdict |
+|---|---|---|---|
+| `(16,1,2)` | `17, 97, 113, 257, 337` | `17, 97, 113, 257, 337`; **zero** at `193, 241, 353, 401, 433, 449` | exact |
+| `(16,2,4)` | `17, 97, 113, 193, 257, 353, 577` | `17, 97, 113, 193, 257, 353, 577`; **zero** at `241, 337, 401, 433, 449, 593, …, 2417` | exact |
+
+**The gaps are the strong part.** A counting law can predict decay; only a structural law predicts
+that `241` and `337` are empty while `257` and `353` are not. The line spectrum is not a rate — it
+is a list, and the list is right.
+
+## 7. The threshold table
+
+`P(n,w,a)`, computed in characteristic zero (batch still running at the time of writing):
+
+| `n` | `w` | `a` | crystals | `P(n,w,a)` | bound `(4a)^{φ(n)/2}` |
+|---|---|---|---|---|---|
+| 8 | 1 | 2 | 3 | **17** | `8^2 = 64` |
+| 8 | 1 | 3 | 0 | **17** | `12^2 = 144` |
+| 8 | 2 | 3 | 0 | **none — rigidity at every prime** | — |
+| 8 | 2 | 4 | 1 | **none — rigidity at every prime** | — |
+| 8 | 3 | 4 | 1 | **none — rigidity at every prime** | — |
+| 16 | 1 | 2 | 7 | **337** | `8^4 = 4096` |
+| 16 | 1 | 3 | 0 | **4049** | `12^4 = 20736` |
+| 16 | 2 | 3 | 0 | **97** | `12^4 = 20736` |
+| 16 | 2 | 4 | 105* | **577** | `16^4 = 65536` |
+
+\* raw pair count in the `0 ∈ A` gauge, not orbit classes.
+
+Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
+the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at
+**every** prime, unconditionally, by finite computation. At `n = 16`, `w = 1 → 2` at `a = 3` takes
+`4049 → 97`, a factor of 42 for one extra row. **(ii) Size costs rigidity**, but only polynomially:
+`337 → 4049` for `a = 2 → 3` at `w = 1`. The effective bound `(4a)^{φ(n)/2}` is loose by one to two
+orders of magnitude and is dominated by `φ(n)` in the exponent — which is where the prize's problem
+lives.
+
+## 8. What this says about the prize
+
+Theorem R-F is the rigidity statement the programme has been asking for, and it comes with its own
+verdict on scale. Rigidity is unconditional exactly when
+
+> **`log₂ q  >  (φ(n)/2)·log₂‖F‖₂²`,   i.e.  `b > (n/4)·log₂(4a)`.**
+
+At the prize (`n = 2^20`, `b = 255`) the right-hand side is `≈ 2^18·log₂(4a)` — on the order of
+`2^20` bits against a budget of `255`. So:
+
+> **The crystal-only regime is real, effective, and about `2^12` bits away from the prize.** The
+> prize's parameters sit deep inside the regime where sporadics are *permitted* by every
+> unconditional argument of this type; only a counting or typical-case statement can hold there.
+
+This is the same wall as Round 23's `W2` (`√q = 2^{127.5}` against `√C(n,t) = 2^{180810}`), now in
+its sharpest and most local form: the comparison is between the **field size** and an
+**archimedean norm of a ternary vector**, and the exponent is `φ(n)`, not anything about the code.
+It also puts a number on Round 29's doubt: mechanism-completeness in the *strong, all-pairs* form is
+not merely unproved at prize scale — the only unconditional route to it is short by a factor `2^12`
+in bits.
+
+## 9. The three registered jobs from `SESSION_SYNTHESIS` §8
+
+1. **Round 30 (partial pullback with `e = 2`, the MCA analogue of the corpus's non-block family) —
+   ANSWERED, kill criterion met.** `experiments/prize_round30_partial_pullback_20260815.py`. For
+   pullback (adversarial) pairs, the direction set witnessed by the `e = 2` stratum **equals** the
+   level-`s` direction set in **40/40 trials** at `(q,n,k,m,a,e) = (97,32,8,4,3,2)` and
+   `(193,…)`, with **zero** extra directions at either level. The `e = 2` shape adds nothing beyond
+   the quotient functor; the corpus's non-block PTE family has **no MCA analogue at `n = 32`**.
+   *A first draft of that script measured the wrong thing* — it ran the stratum against **random**
+   pairs and compared with `N·q^{1−σ_s}`; but P-P3 is a construction whose descent needs
+   `f₁+γf₂` constant on each full coset, which a random pair satisfies with probability
+   `q^{−(m−1)a}`. Random pairs duly followed the **generic** law (measured 0 against a "pullback"
+   prediction of 11.5/trial and a generic prediction of `1.3·10^{−5}`). Corrected and recorded in
+   the script's docstring.
+2. **The `image` rows — LANDED, prediction upheld.** All 12 rows present (`424/424`, 0 errors).
+   `minvan_div = null` in **11 of 12**: no vanishing polynomial of degree `≤ 4` on the divisor image,
+   exactly the registered prediction *"no invariant"*. The single exception is
+   `(q,n,k,σ) = (97,16,8,3)`, which reports a **genuine degree-1** relation — one linear form
+   vanishing on all 4368 image points. That cell has `t = 5` and `n−k = 8`, so the syndrome window
+   is short; it is flagged, not explained, and is the one open row.
+3. **The Johnson-window sweep — RUNNING.** `experiments/prize_johnson_window_sweep_20260815.py`,
+   1198 cells sampled at random from `σ ∈ [1, σ_Johnson)` across `n ∈ {8,…,32}`, five processes,
+   checkpointed to `notes/data_johnson_window.jsonl`, self-test green (reproduces the banked
+   `B = 57` at `(97,16,4,2)`). It records `maxB/model`, the position `x = σ/σ_J` in the window, the
+   2-adic valuations of `σ, t, k+σ`, and the coset/fold profile of the argmax witness, so that "an
+   interesting radius" would show up as an outlier in the ratio. Report with `--report`.
+
+## 10. Fences
+
+Theorem R-D and Theorem R-G are proved above. Theorem R-F is proved above; its **bound** uses AM–GM
+and is loose (one to two orders of magnitude on the measured cells), and its **threshold values** in
+§7 are the output of an exhaustive char-0 computation whose necessary condition (`p ∣ gcd_r N(x_r)`)
+is a **superset** — so `P` as printed is an upper bound for the true threshold, and §6 shows it is
+*attained* at the two cells where the sweep was run. The `0 ∈ A` gauge over-counts rotation classes
+by a bounded factor; only the **set** of lines is claimed, never the multiplicities. The Zeeman
+scans are exhaustive censuses at every prime `p ≡ 1 mod n` in the stated range, so their zeros are
+genuine zeros. §8's bit ledger is arithmetic on the theorem, not a measurement. Round 30's Part B
+(exhaustive at `n = 16`) is reported in the script but not used here: its witness-shape classifier is
+too coarse at `m = 4` and needs the full occupancy profile before anything is read off it.
+**The prize is not proved.** `HANDOFF.md` untouched per instruction.
