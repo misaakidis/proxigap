@@ -1,0 +1,22 @@
+PRIZE ROUND 26 -- the two functors at arbitrary tower level
+
+A. QUOTIENT functor at every level m | gcd(n,k) -- INCLUDING ODD m
+    q   n   k   m  s=n/m   r   t  sig  C(s,r)  #lambda  closed  u1 agr  < n-t  verdict
+   13  12   6   2      6   4   4    2      15       11      15       7      8       OK coll=1
+   13  12   6   3      4   3   3    3       4        4       4       7      9       OK coll=0
+   73  12   6   2      6   4   4    2      15       14      15       7      8       OK coll=1
+   73  12   6   3      4   3   3    3       4        4       4       7      9       OK coll=0
+   73  24  12   2     12   7  10    2     792       72     792    None     14       OK coll=0
+   73  24  12   3      8   5   9    3      56       47      56    None     15       OK coll=9
+   73  24  12   4      6   4   8    4      15       14      15    None     16       OK coll=1
+   73  24  12   6      4   3   6    6       4        4       4    None     18       OK coll=0
+   97  24  12   2     12   7  10    2     792       96     792    None     14       OK coll=0
+   97  24  12   3      8   5   9    3      56       44      56    None     15       OK coll=12
+   97  24  12   4      6   4   8    4      15       14      15    None     16       OK coll=1
+   97  24  12   6      4   3   6    6       4        4       4    None     18       OK coll=0
+  241  20  10   2     10   6   8    2     210      144     210      11     12       OK coll=66
+  241  20  10   5      4   3   5    5       4        4       4      12     15       OK coll=0
+   97  16   8   2      8   5   6    2      56       44      56       9     10       OK coll=12
+   97  16   8   4      4   3   4    4       4        4       4       9     12       OK coll=0
+   73  24   6   2     12   4  16    2     495       72     495       7      8       OK coll=0
+   73  24   6   3      8   3  15    3      56       47      56       8      9       OK coll=9
