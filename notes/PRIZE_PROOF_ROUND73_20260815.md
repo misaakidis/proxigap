@@ -1,4 +1,10 @@
 # THE PRIZE — ROUND 73: the operating point, composed — and the open half is one theorem's mod-`p` transfer
+
+> **⚠ CORRECTED BY R75.** `m = k+q` sits **above** the Elias radius (`0.49609375` vs `0.49607861`),
+> so this is an **attack-side** ledger, not the safety half. §2's reading of `C(127,64)` as `Λ_max`
+> with "4.83 bits of headroom" and §5's "the safety half ⟸ the mod-`p` transfer" are **retracted**.
+> §3 (block-freeness = fold survival) and §4's composition stand. See
+> `notes/PRIZE_PROOF_ROUND75_20260815.md`.
 **2026-08-15.** R72 ended on a pointer: at the prize's own size the crystal is sub-average. Following
 it composes the whole thing, and the remaining gap turns out to be a single statement.
 

@@ -1,4 +1,11 @@
 # THE PRIZE — ROUND 74: the dominant term is closed over `𝔽_p`, and the residue is a multiplicity ≤ 27
+
+> **⚠ PARTIALLY RETRACTED BY R75.** §1 (the PTE bound is characteristic-free) and §2 (minimal seeds
+> are unique per syndrome over `𝔽_p`) **stand and are proved**. **§3's hockey-stick ledger and §4's
+> `M ≤ 27` target are retracted**: they assumed multiplicity 1 at every seed size, but the annealed
+> multiplicity crosses 1 near `j = 55` and reaches `2^{4040}` — the ledger is short by ~3900 bits,
+> and the whole computation sits above the Elias radius, hence on the attack side. See
+> `notes/PRIZE_PROOF_ROUND75_20260815.md`.
 **2026-08-15.** R73 concluded that the open half is the mod-`p` transfer of one theorem. Following
 that up refines it in **both** directions: the dominant term needs no transfer at all, and what the
 rest needs is far weaker than injectivity.
