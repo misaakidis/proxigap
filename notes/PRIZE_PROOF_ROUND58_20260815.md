@@ -249,3 +249,20 @@ against the primary source before being claimed as new. §5.1's table is the lis
 Lemma C.5 with budget `ε*|𝔽| = 2^{127}` at `|𝔽| = 2^255`; it is an **upper** bound on `δ*` (an
 attack), and R41 §1's MCA evaluation is a different computation which has **not** been re-run against
 C.7[g]. **The prize is not proved.**
+
+---
+
+## 8. CORRECTION (added in R59) — §5's novelty claim is WITHDRAWN
+
+**The `C_g` family is already in the corpus.** `UMIN.NOGO.COSET.CLASS` carries exactly this class —
+*"agreement sets differing by unions of full `μ_E`-cosets off one fixed broken coset, `E` = least
+2-power exceeding `q`"* — with the same count `C(n/E − 1, n/(2E))` and the same step values
+`2^{250.67}` at `u = n/E = 256` and `2^{123.17}` at `u = 128`, which are §5.1's `log₂C(255,128)` and
+`log₂C(127,64)`. It also proves the class is a **no-go** for the next doubling, with the shortfall
+identified exactly as the Stirling defect `½log₂(64π) + 1 = 4.83` bits.
+
+**Withdrawn:** "a new construction", and the reading of §5.1's table as improving `δ*`. The banked
+`δ*` values do not move; §5.1 reproduces them from the construction side.
+**Survives:** the identification of that class with [ABF26] **Cor C.7 as its `g = 2` case**, which
+gives it a published derivation through Lemma C.5; the one-line proof; and the 68/68 plus 4/4
+end-to-end verifications. See `notes/PRIZE_PROOF_ROUND59_20260815.md` §8.
