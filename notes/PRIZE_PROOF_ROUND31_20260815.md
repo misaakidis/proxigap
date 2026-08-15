@@ -200,6 +200,47 @@ vs `256` at `(16,1,2)`, `4049` vs `1296` at `(16,1,3)` — i.e. the *typical* ra
 norm `‖F‖² = 2a`. **Registered before the batch reaches it: `P(32,1,2) ∈ [2^13, 2^18]`**, against
 `(2a)^{φ(n)/2} = 4^8 = 65536` and the hard bound `(4a)^{φ(n)/2} = 8^8 = 1.7·10^7`.
 
+### 7b. The line spectrum is a shortest-vector statistic — and A184982 is the same statistic one fold down
+
+The user identified the small-cell line spectra with **OEIS A209078 / A184982**: `n` such that
+`x⁴ + y⁴ = n z²` has infinitely many solutions. There is a structural reason, and it is exact:
+
+> **`x⁴ + y⁴ = N_{Q(ζ_8)/Q}(x + ζ_8 y)`** (since `∏_{u odd}(T − ζ_8^u) = T⁴+1`).
+
+So A184982 is *"primes whose ideal in `Z[ζ_8]` has a **two-term** generator, up to squares"*, and
+Theorem R-F's spectrum is *"primes whose ideal in `Z[ζ_{16}]` has a generator that is a **ternary
+difference of two `a`-sets**"*. **Both are shortest-vector statistics of the same index-`p` ideal
+lattice `Λ₁(p) ⊂ Z[ζ_{2^k}]`, differing only in the required SHAPE of the short vector** — and the
+two lattices are one fold level apart. (`Λ₁` and its minimal vectors are the corpus's own object,
+`LAMBDA.ONE.IS.PRINCIPAL…`.)
+
+**Tested, with the null computed first.** Of my 154 lines below 4546, **98 lie in A184982** against a
+null density of `37/74 = 0.500` for primes `≡ 1 mod 16` in that range — binomial tail
+`4.5·10^{−4}`. But the agreement is **entirely carried by the small cells** and is not an equality:
+
+| cell | lines in A184982 |
+|---|---|
+| `(8,1,2)`, `(8,1,3)`, `(16,1,2)`, `(16,2,3)` | **5/5, 1/1, 1/1, 2/2 — perfect** |
+| `(16,2,4)`, `(16,3,4)` | 6/7 — the miss is **353** |
+| `(16,2,5)`, `(16,3,5)` | 11/15 |
+| `(16,1,4)` | **34/67 = 0.51 — exactly the null** |
+
+And even at `a = 2` it is **containment, not equality**: `193 ∈ A184982` is *not* a line of
+`(16,1,2)`. Direct computation of `λ₁(p)² = min‖c‖²` over `c ∈ {−2..2}^8` with `c(ω) ≡ 0 (p)`
+shows why — length alone does not decide:
+
+| `p` | 17 | 97 | 113 | 193 | 241 | 257 | 337 | 353 | 401 |
+|---|---|---|---|---|---|---|---|---|---|
+| `λ₁²` | 3 | 4 | 5 | 5 | 5 | 5 | 6 | 6 | 5 |
+| line of `(16,1,2)`? | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — | — |
+| in A184982? | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | — | — |
+
+At `λ₁² = 5` the four primes `113, 193, 241, 257` split two–two between the two sequences. **So the
+common object is the ideal lattice, and each sequence is a different shape-restricted shortest-vector
+question on it.** The identification is real, the mechanism is derived, and the sequences are *not*
+the same sequence — which is the useful outcome, because it says the prize's sporadic sector is
+governed by a **shape-restricted** SVP in `Z[ζ_n]`, not by a length threshold.
+
 Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
 the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at
 **every** prime, unconditionally, by finite computation. At `n = 16`, `w = 1 → 2` at `a = 3` takes
