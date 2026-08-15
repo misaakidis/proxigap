@@ -1,0 +1,15 @@
+THE ORBIT LAW, TESTED ACROSS THE TRANSITION.
+
+Solutions come in rotation orbits of size n, so the first moment must be taken over
+ORBITS, not over individual sets:
+        expected orbits  =  n^{s-1} / (s! p^{s-2}).
+Equivalently solutions appear once  n >~ (s!)^{1/(s-1)} p^{(s-2)/(s-1)}.
+This is the third criterion tried.  R50's n^s was wrong; R51's 'proper subgroup' was
+wrong.  Test: cells straddling orbit-null = 1, at several indices.
+
+        p        n  index  orbit null  root sets with 1   law?
+   114689    16384      7     0.00948                 0    yes
+  1179649   131072      9      0.0277                 0    yes
+  5767169   524288     11      0.0497                 0    yes
+   163841    32768      5      0.0728                 0    yes
+   786433   262144      3        4.49                30    yes

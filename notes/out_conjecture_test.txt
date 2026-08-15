@@ -1,0 +1,17 @@
+TESTING MY OWN R51 CONJECTURE BEFORE TRYING TO PROVE IT.
+
+The first moment counts INDIVIDUAL solutions, but solutions come in ROTATION ORBITS of
+size n (p_r(cS) = c^r p_r(S)).  So the right null is the expected number of ORBITS:
+        n^{s-1} / (s! p^{s-2}).
+Recomputed on R51's cells this predicts 0 everywhere except p=257 -- which is why the
+conjecture looked safe.  But it is > 1 once n >~ (s!)^{1/(s-1)} p^{(s-2)/(s-1)}, and for
+s = 6 that is n >~ 3.73 p^{0.8}, which IS achievable with n < p-1 for large enough p.
+If so, R51's conjecture is FALSE.
+
+validation on the known counterexample:
+   p=257 n=256 s=6  ->  30 solutions containing 1 (expected 6 from the direct search)
+
+        p       n  index   s  orbit null  solutions w/ 1 in S
+   786433  262144      3   6        4.49                  150   <<< NON-DEGENERATE COUNTEREXAMPLE
+  1179649  131072      9   6      0.0277                    0
+  5767169  524288     11   6      0.0497                    0
