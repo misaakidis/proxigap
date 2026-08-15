@@ -1,0 +1,114 @@
+=== D: the three complete laws ===
+  7_16: 193 sporadics / 49641 admissible  max=398129
+  9_16: 941 sporadics / 325755 admissible  max=5776129
+  3_32: 6 sporadics / 162808 admissible  max=65537
+
+  nesting: (3,16) in (5,16): True; (5,16) in (7,16): True; (7,16) in (9,16): True
+  65537=F4 in (7,16): True;  in (9,16): True
+  641 (factor of F5) in (7,16): True; in (3,32): False
+
+=== Fermat-concentration adjudication (ord of 2 mod p) ===
+  7_16 top sporadics:
+    p=94961: ord_2=47480 = 2^3*5935  Fermat-divisor: False
+    p=95089: ord_2=47544 = 2^3*5943  Fermat-divisor: False
+    p=98801: ord_2=49400 = 2^3*6175  Fermat-divisor: False
+    p=100129: ord_2=1043 = 2^0*1043  Fermat-divisor: False
+    p=106129: ord_2=53064 = 2^3*6633  Fermat-divisor: False
+    p=153889: ord_2=38472 = 2^3*4809  Fermat-divisor: False
+    p=159233: ord_2=9952 = 2^5*311  Fermat-divisor: False
+    p=398129: ord_2=199064 = 2^3*24883  Fermat-divisor: False
+  9_16 top sporadics:
+    p=1847537: ord_2=461884 = 2^2*115471  Fermat-divisor: False
+    p=1910369: ord_2=955184 = 2^4*59699  Fermat-divisor: False
+    p=1980929: ord_2=990464 = 2^8*3869  Fermat-divisor: False
+    p=1999969: ord_2=166664 = 2^3*20833  Fermat-divisor: False
+    p=2534689: ord_2=211224 = 2^3*26403  Fermat-divisor: False
+    p=5764817: ord_2=2882408 = 2^3*360301  Fermat-divisor: False
+    p=5765041: ord_2=360315 = 2^0*360315  Fermat-divisor: False
+    p=5776129: ord_2=120336 = 2^4*7521  Fermat-divisor: False
+
+  v2(p-1) of sporadics vs admissible baseline (elevated 2-adic depth?)
+  7_16: mean v2(p-1) = 5.12  (baseline for p=1 mod 16: ~5.0);  frac with v2 >= 6: 0.28
+  9_16: mean v2(p-1) = 5.06  (baseline for p=1 mod 16: ~5.0);  frac with v2 >= 6: 0.26
+  3_32: mean v2(p-1) = 7.67  (baseline for p=1 mod 32: ~6.0);  frac with v2 >= 7: 0.33
+
+=== A: detachment table (max structured vs floors vs charge ceiling) ===
+  n  k  s      mu     floor  Bmean  Var/mean  Bmax_r  best_str  ceiling M(M-1)h
+  16  4  1  4.50e+01   97.00  97.00    0.000     97       97  16
+  16  4  2  8.51e-01   55.59  53.70    0.413     69       52  16
+  16  4  3  1.25e-02    1.21   1.09    0.882      4       14  16
+  16  4  4  1.45e-04    0.01   0.02    1.268      2       15  16
+  16  4  5  1.33e-06    0.00   0.00      nan      0       16  16
+  16  4  6  9.61e-09    0.00   0.00      nan      0        7  16
+  16  8  1  1.18e+02   97.00  97.00    0.000     97       97  None
+  16  8  2  8.51e-01   55.59  55.06    0.384     69       65  None
+  16  8  3  4.79e-03    0.46   0.43    1.002      4        7  None
+  16  8  4  2.06e-05    0.00   0.00    0.998      1        5  None
+  16  8  5  6.52e-08    0.00   0.00      nan      0        4  None
+  16  8  6  1.44e-10    0.00   0.00      nan      0        3  None
+  16 12  1  5.77e+00   96.70  96.94    0.001     97       97  None
+  16 12  2  1.28e-02    1.23   1.27    0.888      5        3  None
+  32  4  1  2.08e+03   97.00  97.00    0.000     97       97  96
+  32  4  2  9.63e+01   97.00  97.00    0.000     97       97  96
+  32  4  3  3.69e+00   94.57  92.04    0.050     96       96  96
+  32  4  4  1.19e-01   10.87   8.17    0.680     12       69  96
+  32  4  5  3.27e-03    0.32   0.17    0.833      1       63  96
+
+=== C: census records (structured high-B lines) ===
+  A:16:4:1 planted: B=97 rankU=23/24 defic=74 qual3=0 antip/wit=0.9
+  A:16:4:1 half: B=97 rankU=23/24 defic=74 qual3=0 antip/wit=1.2
+  A:16:4:1 desc8: B=97 rankU=23/24 defic=74 qual3=0 antip/wit=0.9
+  A:16:4:3 planted: B=11 rankU=17/24 defic=16 qual3=120 antip/wit=3.1
+  A:16:4:3 desc8: B=14 rankU=19/24 defic=23 qual3=70 antip/wit=3.9
+  A:16:4:4 planted: B=9 rankU=15/24 defic=21 qual3=84 antip/wit=1.6
+  A:16:4:4 desc8: B=15 rankU=21/24 defic=39 qual3=91 antip/wit=6.0
+  A:16:4:5 planted: B=8 rankU=16/24 defic=24 qual3=56 antip/wit=5.0
+  A:16:4:5 desc8: B=16 rankU=23/24 defic=57 qual3=112 antip/wit=8.0
+  A:16:4:6 planted: B=7 rankU=17/24 defic=25 qual3=35 antip/wit=5.4
+  A:16:8:1 planted: B=97 rankU=15/16 defic=82 qual3=0 antip/wit=3.9
+  A:16:8:1 half: B=97 rankU=15/16 defic=82 qual3=0 antip/wit=3.9
+  A:16:8:3 planted: B=7 rankU=13/16 defic=8 qual3=20 antip/wit=7.4
+  A:16:8:4 planted: B=5 rankU=11/16 defic=9 qual3=10 antip/wit=9.2
+  A:16:8:5 planted: B=4 rankU=12/16 defic=8 qual3=4 antip/wit=10.0
+  A:16:12:1 planted: B=97 rankU=7/8 defic=90 qual3=0 antip/wit=10.1
+  A:16:12:1 half: B=97 rankU=7/8 defic=90 qual3=0 antip/wit=10.3
+  A:32:4:1 planted: B=97 rankU=52/56 defic=45 qual3=0 antip/wit=0.6
+  A:32:4:1 half: B=97 rankU=55/56 defic=42 qual3=0 antip/wit=0.5
+  A:32:4:1 desc8: B=97 rankU=55/56 defic=42 qual3=0 antip/wit=0.3
+  A:32:4:1 desc16: B=97 rankU=55/56 defic=42 qual3=0 antip/wit=0.4
+  A:32:4:2 planted: B=97 rankU=55/56 defic=139 qual3=9 antip/wit=0.9
+  A:32:4:2 half: B=97 rankU=55/56 defic=139 qual3=0 antip/wit=0.7
+  A:32:4:2 desc8: B=97 rankU=55/56 defic=139 qual3=0 antip/wit=0.8
+  A:32:4:2 desc16: B=97 rankU=55/56 defic=139 qual3=286 antip/wit=0.8
+  A:32:4:3 desc8: B=96 rankU=55/56 defic=233 qual3=560 antip/wit=2.1
+  A:32:4:4 planted: B=29 rankU=46/56 defic=70 qual3=2300 antip/wit=2.1
+  A:32:4:4 desc8: B=69 rankU=54/56 defic=222 qual3=1550 antip/wit=5.7
+  A:32:4:4 desc16: B=28 rankU=32/56 defic=80 qual3=780 antip/wit=0.0
+  A:32:4:5 planted: B=24 rankU=32/56 defic=88 qual3=2024 antip/wit=2.5
+  A:32:4:5 desc8: B=63 rankU=55/56 defic=260 qual3=1200 antip/wit=7.8
+  A:32:4:5 desc16: B=26 rankU=35/56 defic=95 qual3=572 antip/wit=0.0
+
+=== E: rank growth (h=4 row INVALID -- calculus outside M<k+s) ===
+  n=32 h=8: B=64 final rank 56 (2L-1=59) [ok]
+  n=32 h=4: B=82 final rank 60 (2L-1=59) [INVALID]
+  n=32 h=16: B=31 final rank 33 (2L-1=59) [ok]
+  n=16 h=8: B=39 final rank 23 (2L-1=23) [ok]
+=== the (3, 2^k) summit chain ===
+known: (3,16) summit 257 = F3;  (3,32) summit 65537 = F4
+F5 = 641 * 6700417 (composite). At (3,64):
+  p=641: 3-term vanishing sum of 64th roots exists: True
+  p=6700417: 3-term vanishing sum of 64th roots exists: True
+  p=65537: 3-term vanishing sum of 64th roots exists: True
+  p=257: 3-term vanishing sum of 64th roots exists: True
+  p=97: 3-term vanishing sum of 64th roots exists: None
+  p=193: 3-term vanishing sum of 64th roots exists: True
+At (3,128):  F6 = 274177 * 67280421310721
+  p=274177: 3-term at n=128: True
+  p=641: 3-term at n=128: True
+  p=6700417: 3-term at n=128: True
+
+effective exponents (max sporadic = m^alpha, phi(16)=8):
+  m=3: alpha = 5.05
+  m=5: alpha = 6.89
+  m=7: alpha = 6.63
+  m=9: alpha = 7.09
