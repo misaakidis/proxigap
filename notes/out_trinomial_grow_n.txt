@@ -1,0 +1,51 @@
+THE DECISIVE TEST: GROW n AT FIXED w.
+
+The open range s in [w+2, d0-1] depends only on w -- d0 is the least 2-power exceeding w,
+independent of n.  So the question 'is there S subset mu_n of size w+2 with p_1..p_w = 0'
+is well posed for every n, and mu_n is contained in mu_{2n}: SOLUTIONS ARE MONOTONE IN n.
+More room can only help.  If R-C mod p is true there are never any; if it is false, the
+first counterexample appears at some finite n, and this is where to look.
+
+REGISTERED: a single splitting at any (n,w,p) below REFUTES R-C mod p and overturns
+Rounds 47-49's picture.  Zero everywhere is evidence for it, monotone in n.
+
+    n   w   s  d0      p  (a,b) pairs  splittings
+   16   4   6   8     17          289           0
+   16   4   6   8     97         9409           0
+   16   4   6   8    113        12769           0
+   16   4   6   8    193        37249           0
+   16   5   7   8     17          289           0
+   16   5   7   8     97         9409           0
+   16   5   7   8    113        12769           0
+   16   5   7   8    193        37249           0
+   32   4   6   8     97         9409           0
+   32   4   6   8    193        37249           0
+   32   4   6   8    257        66049           0
+   32   4   6   8    353       124609           0
+   32   5   7   8     97         9409           0
+   32   5   7   8    193        37249           0
+   32   5   7   8    257        66049           0
+   32   5   7   8    353       124609           0
+   64   4   6   8    193        37249           0
+   64   4   6   8    257        66049           0
+   64   4   6   8    449       201601           0
+   64   4   6   8    577       332929           0
+   64   5   7   8    193        37249           0
+   64   5   7   8    257        66049           0
+   64   5   7   8    449       201601           0
+   64   5   7   8    577       332929           0
+  128   4   6   8    257        66049           0
+  128   4   6   8    641       410881           0
+  128   4   6   8    769       591361           0
+  128   4   6   8   1153      1329409           0
+  128   5   7   8    257        66049           0
+  128   5   7   8    641       410881           0
+  128   5   7   8    769       591361           0
+  128   5   7   8   1153      1329409           0
+  256   4   6   8    257        66049         256   <<< COUNTEREXAMPLE
+      first: (a,b) = (1, 111)
+  256   4   6   8    769       591361           0
+  256   5   7   8    257        66049           0
+  256   5   7   8    769       591361           0
+
+TOTAL SPLITTINGS ACROSS THE WHOLE SWEEP: 256
