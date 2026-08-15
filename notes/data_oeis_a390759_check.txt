@@ -1,0 +1,45 @@
+(3,32) sporadics vs A390759 (octic<quartic Gauss sum) and the
+solution count N3 = #{(u,v) in mu_32^2 : 1+u+v=0}
+
+   p     p=1mod32  N3   sporadic  A390759  ord_2(p)
+     97      yes    12    True    False    48
+    193      yes     6    True     True    96
+    257      yes     9    True    False    16
+    353      yes     6    True     True    88
+    449      yes     6    True     True    224
+    577      yes     0   False     True    144
+    641      yes     0   False    False    64
+    673      yes     0   False     True    48
+    769      yes     0   False     True    384
+    929      yes     0   False     True    464
+   1153      yes     0   False    False    288
+   1217      yes     0   False     True    152
+   1249      yes     0   False    False    156
+   1409      yes     0   False    False    704
+   1601      yes     0   False     True    400
+   1697      yes     0   False    False    848
+   1889      yes     0   False     True    472
+   2017      yes     0   False    False    336
+   2081      yes     0   False    False    1040
+   2113      yes     0   False    False    44
+   2273      yes     0   False    False    568
+   2593      yes     0   False    False    81
+   2657      yes     0   False     True    166
+   2689      yes     0   False    False    224
+   2753      yes     0   False     True    1376
+   3041      yes     0   False     True    1520
+   3137      yes     0   False     True    784
+   3169      yes     0   False     True    1584
+   3329      yes     0   False    False    1664
+   3361      yes     0   False    False    168
+   3457      yes     0   False    False    576
+   3617      yes     0   False     True    1808
+
+summary over p = 1 mod 32 below 4000:
+  sporadic (N3>0): [97, 193, 257, 353, 449]  (matches banked list restricted to <4000: [97, 193, 257, 353, 449])
+  of sporadics, in A390759: [193, 353, 449]
+  of non-sporadics, in A390759: [577, 673, 769, 929, 1217, 1601, 1889, 2657, 2753, 3041, 3137, 3169, 3617] of 27
+  A390759 density among non-sporadic p=1mod32: 0.48; among sporadic: 0.60
+
+N3 values are all even (u<->v symmetry) and:
+  distinct N3 values seen: [0, 6, 9, 12]
