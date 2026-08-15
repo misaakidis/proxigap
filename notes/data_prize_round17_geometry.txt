@@ -1,0 +1,72 @@
+PRIZE ROUND 17 -- tower geometry and the interpolation question
+
+P3  RESONANCE CONTROL (q=97 is (3,32)-sporadic; least r with r distinct elements of mu_n summing to 0)
+    q=   97  mu_8  : resonance depth None
+    q=   97  mu_16 : resonance depth 4
+    q=  113  mu_8  : resonance depth None
+    q=  113  mu_16 : resonance depth 5
+    q=  193  mu_8  : resonance depth None
+    q=  193  mu_16 : resonance depth 5
+    q=  241  mu_8  : resonance depth None
+    q=  241  mu_16 : resonance depth 5
+
+P1  PULLBACK, q=97: base (n=8,k=2) lifted by x->x^2 to (n=16,k=4)
+    base sigma=1 (t=5) -> lift sigma=2 (t=10): (B_base,B_lift) = [(40, 56), (43, 59), (44, 58), (40, 57), (43, 55), (47, 60), (48, 65), (40, 54)]
+       lift model max = 82.56 at (m,sigma')=(1, 2);  monotone: OK
+    base sigma=2 (t=4) -> lift sigma=4 (t=8): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (1, 1), (2, 2), (0, 0), (1, 1)]
+       lift model max = 6 at (m,sigma')=(4, 4);  monotone: OK
+    base sigma=3 (t=3) -> lift sigma=6 (t=6): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+       lift model max = 0.04124 at (m,sigma')=(4, 8);  monotone: OK
+
+P1  PULLBACK, q=113: base (n=8,k=2) lifted by x->x^2 to (n=16,k=4)
+    base sigma=1 (t=5) -> lift sigma=2 (t=10): (B_base,B_lift) = [(47, 65), (47, 58), (47, 63), (45, 58), (43, 55), (49, 69), (49, 67), (45, 62)]
+       lift model max = 70.87 at (m,sigma')=(1, 2);  monotone: OK
+    base sigma=2 (t=4) -> lift sigma=4 (t=8): (B_base,B_lift) = [(0, 0), (0, 0), (1, 1), (0, 0), (0, 0), (0, 0), (1, 1), (0, 0)]
+       lift model max = 6 at (m,sigma')=(4, 4);  monotone: OK
+    base sigma=3 (t=3) -> lift sigma=6 (t=6): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+       lift model max = 0.0354 at (m,sigma')=(4, 8);  monotone: OK
+
+P1  PULLBACK, q=193: base (n=8,k=2) lifted by x->x^2 to (n=16,k=4)
+    base sigma=1 (t=5) -> lift sigma=2 (t=10): (B_base,B_lift) = [(51, 62), (50, 65), (52, 64), (49, 66), (50, 72), (50, 60), (52, 64), (52, 55)]
+       lift model max = 56 at (m,sigma')=(2, 2);  monotone: OK
+    base sigma=2 (t=4) -> lift sigma=4 (t=8): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 1), (0, 0), (0, 0)]
+       lift model max = 6 at (m,sigma')=(4, 4);  monotone: OK
+    base sigma=3 (t=3) -> lift sigma=6 (t=6): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+       lift model max = 0.02073 at (m,sigma')=(4, 8);  monotone: OK
+
+P1  PULLBACK, q=241: base (n=8,k=2) lifted by x->x^2 to (n=16,k=4)
+    base sigma=1 (t=5) -> lift sigma=2 (t=10): (B_base,B_lift) = [(51, 55), (49, 57), (49, 59), (51, 62), (51, 56), (52, 62), (52, 67), (51, 58)]
+       lift model max = 56 at (m,sigma')=(2, 2);  monotone: OK
+    base sigma=2 (t=4) -> lift sigma=4 (t=8): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+       lift model max = 6 at (m,sigma')=(4, 4);  monotone: OK
+    base sigma=3 (t=3) -> lift sigma=6 (t=6): (B_base,B_lift) = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+       lift model max = 0.0166 at (m,sigma')=(4, 8);  monotone: OK
+
+P2  INTERPOLATION, q=97, n=16, k=4 (rate 4/16), gcd(n,k)=4
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model
+     1   11         0         4368     4368 (1, 1)        98    0.02x
+     2   10         1        82.56    82.56 (1, 2)        83    1.01x
+     3    9         0        1.216        6 (4, 4)        17    2.83x
+     4    8         2       0.0141        6 (4, 4)         7    1.17x
+     5    7         0    0.0001292  0.04124 (4, 8)         0    0.00x
+     6    6         1    9.325e-07  0.04124 (4, 8)         0    0.00x
+
+P2  INTERPOLATION, q=113, n=16, k=4 (rate 4/16), gcd(n,k)=4
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model
+     1   11         0         4368     4368 (1, 1)       114    0.03x
+     2   10         1        70.87    70.87 (1, 2)        86    1.21x
+     3    9         0       0.8959        6 (4, 4)        15    2.50x
+     4    8         2      0.00892        6 (4, 4)         6    1.00x
+     5    7         0    7.016e-05   0.0354 (4, 8)         0    0.00x
+     6    6         1    4.346e-07   0.0354 (4, 8)         0    0.00x
+
+P2  INTERPOLATION, q=193, n=16, k=4 (rate 4/16), gcd(n,k)=4
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model
+     1   11         0         4368     4368 (1, 1)       194    0.04x
+     2   10         1        41.49       56 (2, 2)        81    1.45x
+     3    9         0       0.3071        6 (4, 4)         8    1.33x
+     4    8         2      0.00179        6 (4, 4)         7    1.17x
+     5    7         0    8.245e-06  0.02073 (4, 8)         0    0.00x
+     6    6         1     2.99e-08  0.02073 (4, 8)         0    0.00x
+
+[exited with code 0]
