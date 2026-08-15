@@ -1,0 +1,50 @@
+A. PULLBACK MONOTONICITY  (B_lift >= B_base ?)
+
+  base (n=8,k=2,t=5,sigma=1) -> lift (n=16,k=4,t=10,sigma=2) [rate 2/8, delta 5/8 = 10/16]
+    12 random base pairs: B_base 41-49, B_lift 55-62;  strictly gained 12, LOST 0
+    pairs (B_base, B_lift): [(48, 62), (49, 60), (47, 59), (41, 58), (44, 60), (44, 58), (47, 62), (44, 58), (46, 57), (44, 62), (43, 55), (46, 60)]
+
+  base (n=8,k=4,t=3,sigma=1) -> lift (n=16,k=8,t=6,sigma=2) [rate 4/8, delta 3/8 = 6/16]
+    12 random base pairs: B_base 41-49, B_lift 52-65;  strictly gained 12, LOST 0
+    pairs (B_base, B_lift): [(47, 62), (49, 61), (47, 57), (46, 58), (41, 52), (47, 61), (48, 64), (42, 65), (41, 56), (47, 64), (44, 59), (47, 64)]
+
+  base (n=8,k=2,t=4,sigma=2) -> lift (n=16,k=4,t=8,sigma=4) [rate 2/8, delta 4/8 = 8/16]
+    12 random base pairs: B_base 0-2, B_lift 0-2;  strictly gained 0, LOST 0
+    pairs (B_base, B_lift): [(1, 1), (0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (2, 2), (0, 0), (1, 1), (0, 0), (2, 2), (0, 0)]
+
+  monotonicity: HOLDS on every pair
+
+B. THE TWO-CURRENCY LAW at q=97, n=16, k=4  (rate 1/4)
+
+ sigma    t        floor  coset ceiling   max(model)   measured
+     2   10        82.56             28        82.56 58 [random]
+     3    9        1.216              3            3 4 [random]
+     4    8       0.0141              3            3 6 [KKH(m=4)]
+     5    7    0.0001292              0    0.0001292      0 [-]
+
+C. THE PHASE DIAGRAM at the prize instance (n = 2^20, b = 255, lambda = 128)
+
+   eta_GV  = H2(delta)/b + lambda/(n b)      [field entropy per field bit]
+   eta_KKH = H2(rho)/(b - lambda)            [rate entropy per allowance bit]
+   ratio   = b/(b-lambda) * H2(rho)/H2(delta) ~ 255/127 = 2.0079
+
+ rate   eta_GV*n  s* banked  eta_KKH*n      m_max    ratio   H2(rho) H2(delta)
+  1/2     4112.4          -     8256.5       4096   2.0077   1.00000   0.99996
+  1/4     3357.2          -     6698.3       4096   1.9952   0.81128   0.81631
+  1/8     2260.4          -     4487.9       4096   1.9854   0.54356   0.54959
+ 1/16     1409.0          -     2784.8       2048   1.9765   0.33729   0.34252
+
+   granularity: the attack needs a level m | n with C(n/m, k/m+1) >= 2^(b-lambda).
+   n = 2^20 admits only powers of two, so eta_KKH is rounded DOWN to one:
+     rate  1/2: ideal level    8256.5  ->  usable power of two   4096   (loss factor 2.02)
+     rate  1/4: ideal level    6698.3  ->  usable power of two   4096   (loss factor 1.64)
+     rate  1/8: ideal level    4487.9  ->  usable power of two   4096   (loss factor 1.10)
+     rate 1/16: ideal level    2784.8  ->  usable power of two   2048   (loss factor 1.36)
+
+   crossover: eps* at which the two mechanisms coincide (H2(rho)/(b-lam) = H2(delta)/b):
+     rate  1/2: lambda_cross =    -0.01 bits (prize uses 128);  KKH dominates whenever lambda > -0.01
+     rate  1/4: lambda_cross =     1.57 bits (prize uses 128);  KKH dominates whenever lambda > 1.57
+     rate  1/8: lambda_cross =     2.79 bits (prize uses 128);  KKH dominates whenever lambda > 2.79
+     rate 1/16: lambda_cross =     3.89 bits (prize uses 128);  KKH dominates whenever lambda > 3.89
+
+DONE.  pullback monotonicity: HOLDS
