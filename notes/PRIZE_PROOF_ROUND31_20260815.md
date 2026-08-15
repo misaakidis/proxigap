@@ -326,6 +326,41 @@ identifies exactly what would close it: any improvement of the deepest-level bou
 `‖g^{(ℓ_max)}‖² ≤ 2a·2^{ℓ_max+1}` by a factor `2^{18}` — or, equivalently, any argument that the
 deepest fold of an adversarial witness cannot carry its full share of the energy.
 
+### 7e. The shortfall is linear in tower depth: `n/(2w)` bits per level
+
+§7d's "short by a factor 6.5" is a single number for a graded situation. Grading it identifies
+exactly which adversaries Theorem R-S **already kills** at prize parameters.
+
+An adversary whose accident sits at tower level `L` is a **pullback of depth `L`**: `F̂(r) = 0`
+unless `2^L ∣ r`, so `F = π^*(F')` with `F'` on `μ_{n/2^L}`, `a' = a/2^L`, `w' = ⌊w/2^L⌋`. Applying
+R-S at the descended level 0:
+
+> `E = φ(m)/d'_0 = (m/2)/(w'/2) = n/w` — **the exponent is the same at every level** — while the cap
+> `‖g'‖² ≤ 4a' = 4a/2^L` **halves at each level**. Hence
+>
+> > **`bits needed(L) = (n/(2w))·( log₂(4a) − L )`.**
+
+At `n = 2^20`, `b = 255`, `a = w+1`:
+
+| `L` | 0 | 2 | 4 | 6 | 8 | 10 | 11 | **12** |
+|---|---|---|---|---|---|---|---|---|
+| `w = 4096` (rate 1/2) | 1792 | 1536 | 1280 | 1024 | 768 | 512 | 384 | **128 — FORCED** |
+| `w = 2048` (rate 1/16) | 3328 | 2816 | 2304 | 1792 | 1280 | 768 | **256 — misses by 1 bit** | — |
+
+Three readings, all exact.
+
+1. **The slope is `n/(2w)` = 128 bits per tower level at rate 1/2** (256 at rate 1/16). Every level of
+   pullback depth the adversary is forced to have buys exactly that many bits of field.
+2. **The deepest stratum is already closed.** At rate 1/2 the depth-12 adversary needs 128 bits and
+   has 255: **Theorem R-S proves unconditionally that no band-vanishing pair at prize scale is a
+   pullback of depth `ℓ_max`**. At rate 1/16 the deepest admissible depth needs **256 bits against
+   255 — a one-bit miss**, which the *typical* rather than worst-case cap (`‖g‖² ≈ 2a'` instead of
+   `4a'`) closes outright.
+3. **So the route is short by exactly twelve tower levels**, not by an entropy ratio. The open
+   region is `L ≤ 11`: adversaries that keep their accident near the **top** of the tower. That is
+   the same object §4 measured as the last stratum to die (`δ = 1`) and §7c found *not*
+   archimedean-saturated — three instruments agreeing on which configuration is hard.
+
 Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
 the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at
 **every** prime, unconditionally, by finite computation. At `n = 16`, `w = 1 → 2` at `a = 3` takes

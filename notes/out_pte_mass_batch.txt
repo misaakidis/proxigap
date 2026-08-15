@@ -365,3 +365,78 @@ MASS SPECTROMETER   n=16 w=4 a=6   (char-0; no prime sweep)
      p =        577   carried by    48 pairs
   RIGIDITY THRESHOLD  P(16,4,6) = 577   => for every p > 577 the only band-vanishing pairs are crystals
 ### CELL 16 5 6
+====================================================================================================
+MASS SPECTROMETER   n=16 w=5 a=6   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 630630
+  char-0 crystals (band-vanishing at EVERY p) : 0
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by  4632 pairs
+     p =         97   carried by    48 pairs
+     p =        113   carried by    48 pairs
+     p =        193   carried by    48 pairs
+     p =        353   carried by    48 pairs
+     p =        577   carried by    48 pairs
+  RIGIDITY THRESHOLD  P(16,5,6) = 577   => for every p > 577 the only band-vanishing pairs are crystals
+### CELL 16 6 7
+====================================================================================================
+MASS SPECTROMETER   n=16 w=6 a=7   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 180180
+  char-0 crystals (band-vanishing at EVERY p) : 0
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by   700 pairs
+     p =         97   carried by    56 pairs
+     p =        113   carried by    56 pairs
+     p =        337   carried by    56 pairs
+     p =        353   carried by    56 pairs
+     p =        881   carried by    56 pairs
+  RIGIDITY THRESHOLD  P(16,6,7) = 881   => for every p > 881 the only band-vanishing pairs are crystals
+### CELL 16 7 8
+====================================================================================================
+MASS SPECTROMETER   n=16 w=7 a=8   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 6435
+  char-0 crystals (band-vanishing at EVERY p) : 1
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by    64 pairs
+  RIGIDITY THRESHOLD  P(16,7,8) = 17   => for every p > 17 the only band-vanishing pairs are crystals
+### CELL 32 1 2
+====================================================================================================
+MASS SPECTROMETER   n=32 w=1 a=2   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 13485
+  char-0 crystals (band-vanishing at EVERY p) : 15
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         97   carried by  1792 pairs
+     p =        193   carried by   832 pairs
+     p =        257   carried by   736 pairs
+     p =        353   carried by   576 pairs
+     p =        449   carried by   640 pairs
+     p =        577   carried by   608 pairs
+     p =        641   carried by   640 pairs
+     p =        673   carried by   384 pairs
+     p =        929   carried by   384 pairs
+     p =       1153   carried by   192 pairs
+     p =       1217   carried by   384 pairs
+     p =       1249   carried by   192 pairs
+     p =       1409   carried by   192 pairs
+     p =       2017   carried by    64 pairs
+     p =       2113   carried by   256 pairs
+     p =       2273   carried by   192 pairs
+     p =       2593   carried by   192 pairs
+     p =       2689   carried by   192 pairs
+     p =       3137   carried by   192 pairs
+     p =       3457   carried by   192 pairs
+     p =       4001   carried by   192 pairs
+     p =       4129   carried by   192 pairs
+     p =       4993   carried by   192 pairs
+     p =       5857   carried by   192 pairs
+     p =       7937   carried by   192 pairs
+     p =      10177   carried by    64 pairs
+     p =      11329   carried by    64 pairs
+     p =      26177   carried by    64 pairs
+     p =      32993   carried by   128 pairs
+     p =      37217   carried by    64 pairs
+     p =      50177   carried by    64 pairs
+     p =      51137   carried by    64 pairs
+     p =      65537   carried by    64 pairs
+     p =      68449   carried by    64 pairs
+     p =     156353   carried by    64 pairs
+### CELL 32 1 3
