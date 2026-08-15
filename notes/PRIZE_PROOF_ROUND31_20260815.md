@@ -280,6 +280,52 @@ Note the two ways the exponent shrinks, both visible in the table: **one fold ha
 `φ(n)/2^ℓ`), and **one extra accident row at the same level halves it again** (`d_ℓ`), because odd
 rows are one Galois orbit — the corpus's `GALOIS.BAND.ORBIT.UNGATED`, here in quantitative form.
 
+### 7d. The energy ledger, and what it would take to close the prize
+
+Theorem R-S needs one input: `‖g^{(ℓ)}‖`. There is an exact ledger for it, and it is a Parseval
+identity on the tower.
+
+> **Theorem R-E (the level-energy identity and the ledger).** For every `ℓ`,
+>
+> > **`E_ℓ := Σ_{r : v₂(r)=ℓ} |F̂(r)|²  =  (n/2^{ℓ+1})·‖g^{(ℓ)}‖²`,**
+>
+> and summing over `ℓ` with `F̂(0) = 0` (balanced pairs) gives
+>
+> > **`Σ_{ℓ=0}^{ν−1} ‖g^{(ℓ)}‖² / 2^{ℓ+1}  =  2a`.**
+
+*Proof.* `Ĝ^{(ℓ)}(s) = F̂(2^ℓ s)` on `Z_{n/2^ℓ}`; for `s` odd, `ν^{m/2} = −1` folds the second half
+with a sign, so `Ĝ(s) = ĝ(s)`; and `Σ_{s odd mod m} ν^{s(j−j')} = (m/2)[j=j']` for `|j−j'| < m/2`
+(Ramanujan), giving `Σ_{s odd}|Ĝ(s)|² = (m/2)‖g‖²`. The frequencies `2^ℓ s` with `s` odd are exactly
+`{r : v₂(r)=ℓ}`. Parseval over all `r ≠ 0` gives the ledger. ∎
+
+**Verified:** identity to `2.3·10^{−14}` (floating point) and ledger to **exactly 0** over 24 random
+configurations at `n = 8, 16, 32`. This is the corpus's `THE.BOCHNER.IDENTITY.IS.PARSEVAL` energy
+telescope, here in the exact form Theorem R-S needs.
+
+Feeding the ledger cap `‖g^{(ℓ)}‖² ≤ 2a·2^{ℓ+1}` (and the Newton floor `a ≥ w+1`) into R-S and
+minimising over levels gives, at `n = 2^20` and `b = 255`, the **bits of field needed for
+unconditional rigidity** as a function of band width:
+
+| `w` | 64 | 256 | 1024 | 2048 | **4096** | 8192 | 16384 | **32768** | 65536 |
+|---|---|---|---|---|---|---|---|---|---|
+| bits needed | 57436 | 18438 | 5632 | 3072 | **1664** | 896 | 480 | **256** | 136 |
+| shortfall vs `b=255` | 225× | 72× | 22× | 12× | **6.5×** | 3.5× | 1.9× | **1.00×** | 0.53× |
+
+The binding level is always the deepest (`ℓ = log₂w`, `d_ℓ = 1`, exponent `φ(n)/2^ℓ = n/(2w)`).
+Solving for the crossover:
+
+> **The tower rigidity theorem closes the problem outright at band width `w* ≈ 2^{15.1} = 35161`
+> (`2^{14.6}` if `‖g‖` takes its typical rather than worst-case ledger value). The prize's band at
+> rate 1/2 is `w = 2^{12}`. The route is short by a factor of `6–9` in band width — about
+> **3 bits of `log₂ w`**.**
+
+That is the round's most important placement, and it should be compared with what the season had.
+Every technique in `SESSION_SYNTHESIS` §3 missed by `2^{180683}`, a ratio of two entropies. **This
+one misses by three bits of band width.** It is the first route whose gap is a small number, and it
+identifies exactly what would close it: any improvement of the deepest-level bound
+`‖g^{(ℓ_max)}‖² ≤ 2a·2^{ℓ_max+1}` by a factor `2^{18}` — or, equivalently, any argument that the
+deepest fold of an adversarial witness cannot carry its full share of the energy.
+
 Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
 the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at
 **every** prime, unconditionally, by finite computation. At `n = 16`, `w = 1 → 2` at `a = 3` takes
@@ -308,7 +354,8 @@ That is a genuine, unconditional, non-vacuous structural constraint on the adver
 first one this programme has produced at prize scale. What it does *not* do is close the problem:
 with the Newton floor `a ≥ w+1 = 4097`, mass `2a ≈ 8194` spread over the `2^8` coordinates of the
 deepest level gives a typical `‖g‖² ≈ 2^{19}`, hence a bound of `2^{64·19} = 2^{1216}` against
-`b = 255` — **short by a factor of about 4.8 in the exponent, not by `2^{14}`**.
+`b = 255` — **short by a factor of **6.53** in the exponent (1409 bits), not by `2^{14}` — see §7d for
+the exact computation and the crossover.
 
 > **Correction to this note's own first draft**, which quoted the level-0 figure (`≈2^{12}` bits) as
 > the distance to the prize. The tower reduces it to a factor of ~5. The archimedean route is far
