@@ -1,0 +1,70 @@
+delta* vs GV at the prize instance, exactly (n = 2^20)
+mu(t) = C(n,t) q^{-s}, s = n-k-t;  GV: mu <= 1;  prize: q*mu <= 2^127
+
+== banked field size b = 255 ==
+  rate 1/2  b=255: t* = 520175  s* = 4113  t_GV = 520176  GAP = t_GV - t* = 1
+      log2(q*mu) at t*  =      -40.9   (slack under 2^127 =    167.9 bits)
+      log2(q*mu) at t*+1=     +214.1   (Part A margin     =     87.1 bits)
+      log2(mu)   at t*  =     -295.9   step per unit t     =    255.0 bits
+  rate 1/4  b=255: t* = 783074  s* = 3358  t_GV = 783075  GAP = t_GV - t* = 1
+      log2(q*mu) at t*  =      -77.3   (slack under 2^127 =    204.3 bits)
+      log2(q*mu) at t*+1=     +176.1   (Part A margin     =     49.1 bits)
+      log2(mu)   at t*  =     -332.3   step per unit t     =    253.4 bits
+  rate 1/8  b=255: t* = 915243  s* = 2261  t_GV = 915244  GAP = t_GV - t* = 1
+      log2(q*mu) at t*  =      -25.7   (slack under 2^127 =    152.7 bits)
+      log2(q*mu) at t*+1=     +226.5   (Part A margin     =     99.5 bits)
+      log2(mu)   at t*  =     -280.7   step per unit t     =    252.2 bits
+  rate 1/16 b=255: t* = 981631  s* = 1409  t_GV = 981631  GAP = t_GV - t* = 0
+      log2(q*mu) at t*  =     +106.6   (slack under 2^127 =     20.4 bits)
+      log2(q*mu) at t*+1=     +357.8   (Part A margin     =    230.8 bits)
+      log2(mu)   at t*  =     -148.4   step per unit t     =    251.1 bits
+
+== cross-check against banked s* values (4113/3358/2261/1409) ==
+   rate 1/2 : computed s* =  4113   banked =  4113   MATCH
+   rate 1/4 : computed s* =  3358   banked =  3358   MATCH
+   rate 1/8 : computed s* =  2261   banked =  2261   MATCH
+   rate 1/16: computed s* =  1409   banked =  1409   MATCH
+
+== field-size sensitivity: does delta* depend on b, not just rho? ==
+   b     rate  t*      s*    t_GV  gap  slack(bits under 2^127)
+   250   1/2     520093   4195  520093   0       109.8
+   250   1/16    981602   1438  981602   0       118.0
+   252   1/2     520126   4162  520127   1       181.0
+   252   1/16    981614   1426  981614   0        14.5
+   254   1/2     520159   4129  520159   0       120.2
+   254   1/16    981625   1415  981625   0       113.1
+   255   1/2     520175   4113  520176   1       167.9
+   255   1/16    981631   1409  981631   0        20.4
+   256   1/2     520191   4097  520192   1       183.5
+   256   1/16    981636   1404  981637   1       167.7
+
+== the half-step law ==
+   one unit of t multiplies q*mu by ~2^{log2 q + log2((n-t)/(t+1))}
+   the prize allowance 2^127 sits ~128/255 = 0.50 of a step below
+   the GV crossing (mu = 1), so delta*_cont = delta_GV - 0.50/n:
+     rate 1/2 : log2 mu(t*) =   -295.9, distance to GV = 1.160 steps -> t_GV - t* = 1
+     rate 1/4 : log2 mu(t*) =   -332.3, distance to GV = 1.311 steps -> t_GV - t* = 1
+     rate 1/8 : log2 mu(t*) =   -280.7, distance to GV = 1.113 steps -> t_GV - t* = 1
+     rate 1/16: log2 mu(t*) =   -148.4, distance to GV = 0.591 steps -> t_GV - t* = 0
+
+== the radius ladder at the prize (fractions of n) ==
+  rate   Johnson=1-sqrt(rho)   delta*=t*/n    GV=t_GV/n    capacity=1-rho
+  1/2    0.292893219      0.496077538  0.496078491  0.500000000
+  1/4    0.500000000      0.746797562  0.746798515  0.750000000
+  1/8    0.646446609      0.872843742  0.872844696  0.875000000
+  1/16   0.750000000      0.936156273  0.936156273  0.937500000
+
+== the Stirling correction that explains the 10.3-bit banked offset ==
+  rate 1/2  : log2 C(n,t*) exact =    1048519.1, leading nH2 =    1048529.4, diff =   -10.3  (predicted -1/2 log2(2 pi n d(1-d)) = -10.3)
+  rate 1/4  : log2 C(n,t*) exact =     855957.7, leading nH2 =     855967.8, diff =   -10.1  (predicted -1/2 log2(2 pi n d(1-d)) = -10.1)
+  rate 1/8  : log2 C(n,t*) exact =     576274.3, leading nH2 =     576284.1, diff =    -9.7  (predicted -1/2 log2(2 pi n d(1-d)) = -9.7)
+  rate 1/16 : log2 C(n,t*) exact =     359146.6, leading nH2 =     359155.9, diff =    -9.3  (predicted -1/2 log2(2 pi n d(1-d)) = -9.3)
+
+== is the knife-edge structural or phase? slack at rate 1/16 vs b ==
+   b     slack(bits)   b     slack(bits)
+   248       173.6    249   151.78988093748922
+   250       118.0    251   72.27134231064701
+   252        14.5    253   193.88225965155289
+   254       113.1    255   20.370072993275244
+   256       167.7
+   -> the binding rate and the slack are properties of (rho, q), not rho alone
