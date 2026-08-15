@@ -1,0 +1,12 @@
+THEOREM R-C, MOD p, AT n = 32.  Char-0 R-C is proved; the mod-p form is the corpus's
+harith_conf and was measured only at n = 16.  R-F allows exceptions at finitely many
+primes, so this tests the statement where it is most likely to fail.
+   n   w  d0     p=97    p=193    p=257    p=353    p=449   verdict
+  32   1   2        2        2        2        2        2   = d0 everywhere
+  32   2   4        4        4        4        4        4   = d0 everywhere
+  32   3   4        4        4        4        4        4   = d0 everywhere
+  32   4   8        8        8        8        8        8   = d0 everywhere
+  32   5   8        8        8        8        8        8   = d0 everywhere
+  32   6   8        8        8        8        8        8   = d0 everywhere
+  32   7   8        8        8        8        8        8   = d0 everywhere
+  32   8  16       16       16       16       16       16   = d0 everywhere

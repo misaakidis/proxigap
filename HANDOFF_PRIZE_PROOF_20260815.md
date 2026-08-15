@@ -252,3 +252,43 @@ fast-forward or rebase, never force-push.
 5. **The `(3,32)` residue** via Jacobi sums of order 32; invariant = Galois-orbit count.
 6. **Overnight instrument** — aim a fresh run at (★₂) directly (the *excluded* count, never the
    coset-class count) at the largest reachable `(n,k,s)`, with the fluctuation model as null.
+
+---
+
+## 13. STATE AFTER THE CRYSTALLOGRAPHY ARC (Rounds 30–44) — **read this first**
+
+Section 12's ranking is superseded. The full account is
+**`notes/SYNTHESIS_CRYSTALLOGRAPHY_ARC_20260815.md`**; the essentials:
+
+**Re-anchored on `LANDING.md`.** Rounds 15–30 worked `ε_mca` directly (`B = #bad γ` is exactly
+[ABF26] Def 4.3). Rounds 31–44 worked band-vanishing configurations, which R36 §2 identified with
+[KKH26]'s `(G,r,q)`-**useful families** (LANDING Def C.3, via Newton) — i.e. **list-decoding
+lower-bound machinery**, not MCA.
+
+**The prize's two halves.**
+- **Attack half — evaluated exactly** (R41 §1). At `n = 2^20`, `b = 255`, `ε* = 2^{−128}`:
+  `log₂B(t*+1) = 214.1 / 205.1 / 138.2 / 172.8` at rates `1/2, 1/4, 1/8, 1/16`, all above the
+  required `127`, from Lemma 4.20 [DG25] and Cor C.7 [KKH26]. Monotonicity of `B` in `t` closes the
+  `∀ δ > δ*` quantifier. **So `δ* = t*/n` is an upper bound on the true answer.**
+- **Safety half — open**, and gated on an upper bound for `|Λ(𝒞,δ)|` on smooth domains beyond
+  Johnson ([BCHKS25] Thm 1.9's named prerequisite). **This machinery cannot supply it** — it is
+  pointed at the lower-bound side, and R43 showed crystallography's upper-bound technique
+  (overdetermination) **is** the Johnson bound, reproducing `1−√ρ` to six decimals at all four rates.
+
+**Eleven theorems** (R-D, R-G, R-F, R-S, R-E, R-A, R-X, R-P, R-Y, R-C, plus the R41 evaluation).
+**R-C settles the corpus's `harith_conf` in characteristic zero**: the neutral sets are exactly the
+`2^{n/d₀}−1` coset unions, so `min|S| = d₀`. Its mod-`p` form is measured `96/96` at `n = 16, 32`
+across nine primes and is **the smallest genuinely open statement in reach**.
+
+**Closed, with numbers:** symmetry-based entropy reduction (`2200×` short), packing/kissing
+(`11002×`), sharpening the archimedean bound (AM–GM saturated at `S = 1.028`, irreducible), direct
+methods (magnitudes and phases), cut-and-project (both directions), line decoding (witnesses
+maximally non-affine, `d_min = B−1`, 6/6), and probing the sporadic sector (exhausted — three strata,
+two explained by R-Y and R-X, one white noise).
+
+**Ranked next:**
+1. Prove the mod-`p` form of R-C. Char-0 is proved; R-F bounds exceptions to finitely many primes.
+2. Nothing else in this arc moves the prize. The safety half needs a smooth-domain list bound, which
+   is an open problem in the literature and not a technique this programme failed to import.
+
+**The prize is not proved.**
