@@ -20,3 +20,21 @@ A. QUOTIENT functor at every level m | gcd(n,k) -- INCLUDING ODD m
    97  16   8   4      4   3   4    4       4        4       4       9     12       OK coll=0
    73  24   6   2     12   4  16    2     495       72     495       7      8       OK coll=0
    73  24   6   3      8   3  15    3      56       47      56       8      9       OK coll=9
+   73  24   6   6      4   2  12    6       6        6       6       9     12       OK coll=0
+  241  20   5   5      4   2  10    5       6        6       6       7     10       OK coll=0
+
+B. FIBRE functor at every level m | n with m >= k+sigma-1
+    q   n   k   m   M  sig   t  M(M-1)m  verified  distinct  verdict
+   73  12   3   4   3    2   7       24        24        20  partial
+   73  12   3   6   2    2   7       12        12        11  partial
+   73  12   3   6   2    3   6       12        12        11  partial
+   73  24   6   8   3    2  16       48        48        35  partial
+   73  24   6  12   2    2  16       24        24        20  partial
+   73  24   6   8   3    3  15       48        48        35  partial
+   73  24   6  12   2    3  15       24        24        20  partial
+   97  24   8  12   2    2  14       24        24        21  partial
+   97  24   8  12   2    3  13       24        24        21  partial
+  241  20   5  10   2    2  13       20        20        19  partial
+  241  20   5  10   2    3  12       20        20        19  partial
+   97  16   4   8   2    2  10       16        16        15  partial
+   97  16   4   8   2    3   9       16        16        15  partial

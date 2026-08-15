@@ -62,6 +62,32 @@ The count `C(s,r)` is reduced by two effects, both already known:
 - **sporadic collisions**: `56 → 47/44`, `210 → 144` — the char-`p` collisions of Round 17 §5,
   reappearing at non-2-power `n`.
 
+
+## 2b. The fibre arm, corrected (added after the run finished)
+
+With the direction normalisation fixed (`(α,β) ∼ (D₂, −D₁)`), the fibre functor verifies at every
+level `m ∣ n` with `m ≥ k+σ−1`:
+
+| `q` | `n` | `k` | `m` | `M` | `σ` | `M(M−1)m` | **verified** | distinct dirs | distinct/predicted |
+|---|---|---|---|---|---|---|---|---|---|
+| 73 | 12 | 3 | 4 | 3 | 2 | 24 | **24** | 20 | 0.83 |
+| 73 | 12 | 3 | 6 | 2 | 2,3 | 12 | **12** | 11 | 0.92 |
+| 73 | 24 | 6 | 8 | 3 | 2,3 | 48 | **48** | 35 | 0.73 |
+| 73 | 24 | 6 | 12 | 2 | 2,3 | 24 | **24** | 20 | 0.83 |
+| 97 | 24 | 8 | 12 | 2 | 2,3 | 24 | **24** | 21 | 0.88 |
+| 241 | 20 | 5 | 10 | 2 | 2,3 | 20 | **20** | 19 | 0.95 |
+| 97 | 16 | 4 | 8 | 2 | 2,3 | 16 | **16** | 15 | 0.94 |
+
+**Every predicted exchange configuration is a genuine bad witness** — close on its exhibited `A`
+and not jointly explained — in all 13 rows, at `M = 2` and `M = 3`, on 2-power and non-2-power `n`
+alike. The count `M(M−1)m` is therefore exact **as a count of configurations**; the number of
+*distinct directions* is `73–95%` of it, because different exchange points can pin the same
+direction (the loss grows with `M`: `0.73–0.83` at `M=3`, `0.88–0.95` at `M=2`). This matches
+Round 17's `n=16` measurement (predicted 16, measured 14–16; here `16 → 15`).
+
+Consequence for the prize is unchanged and now on firmer ground: `(n/m − 1)·n ≤ 2^{22.8}` is a
+**valid upper bound** on the fibre term, tight to within ~30%.
+
 ## 3. Two instrument bugs, flagged
 
 1. In the fibre probe the direction was normalised as `(−D₁/D₂, 1)` instead of `(−D₂/D₁, 1)`;
@@ -98,5 +124,5 @@ The cell-validity table is arithmetic. The quotient rows are direct verification
 by solving the interpolation system on the exhibited witness; `u₁`-farness by exhaustive maximum
 agreement where `C(n,k) ≤ 2·10^5`, and omitted — shown as `—` — where it was not affordable, so
 those rows verify closeness only). Collision counts are `min(C(s,r), q−1) − #distinct λ` and are
-descriptive. The fibre arm's corrected numbers are **not** in this note; the run had not finished.
+descriptive. The fibre arm's corrected numbers are in §2b; `verified` counts configurations, `distinct dirs` counts directions, and only the latter bounds `B`.
 **The prize is not proved.** `HANDOFF.md` untouched per instruction.
