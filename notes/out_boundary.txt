@@ -1,0 +1,18 @@
+IS THE FAILURE REALLY CONFINED TO THE DEGENERATE CASE?  R50 said so; the criterion says
+otherwise.  n^s >~ s! p^{s-2} is met once n >~ p^{1-2/s} -- for s = 6 that is n ~ p^{2/3},
+which is FAR below full length.  So non-degenerate counterexamples should exist.
+
+Fast complete search.  The solution set is rotation invariant (p_r(cS) = c^r p_r(S)), so
+WLOG 1 is in S.  Then any second root y gives the trinomial via
+   a = -(1 - y^s)/(1 - y),  b = -1 - a,
+so scanning y over mu_n is a COMPLETE search: O(n^2) instead of O(p^2 n).
+
+      p      n  index   s  degenerate?   n^s/(s! p^{s-2})  solutions
+    769    256      3   6        False               1.12          0
+    769    256      3   7        False             0.0532          0
+    257    256      1   6         True               89.6          6   <<< (degenerate)
+  12289   4096      3   6        False                288          0
+  12289   4096      3   7        False               13.7          0
+   3329    256     13   6        False            0.00318          0
+   7681    512     15   6        False            0.00719          0
+  12289   2048      6   6        False               4.49          0

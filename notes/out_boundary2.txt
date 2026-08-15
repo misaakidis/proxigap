@@ -1,0 +1,41 @@
+CORRECTION TO R50 SECTION 3.  The first-moment criterion n^s >~ s! p^{s-2} is REFUTED as
+a predictor: it says 288 solutions at (p,n) = (12289,4096) and 4.49 at (12289,2048), and
+both are ZERO.  It matched eleven cells only because ten of them had tiny ratios.
+
+SHARPER HYPOTHESIS: solutions require the domain to be the WHOLE multiplicative group,
+n = p-1 -- i.e. index (p-1)/n equal to 1, which forces p to be a FERMAT PRIME.  For any
+proper subgroup the roots must satisfy a genuine multiplicative condition.
+
+      p      n  index   s      ratio  solutions
+     17     16      1   6      0.279          0
+    257     64      4   6     0.0219          0
+    257    256      1   6       89.6          6   <<< SOLUTIONS (index 1)
+    449     64      7   6    0.00235          0
+    641    128      5   6     0.0362          0
+   1153    128      9   6    0.00346          0
+   1217     64     19   6   4.35e-05          0
+   2113     64     33   6   4.79e-06          0
+   2689     64     42   6   1.83e-06          0
+   2753     64     43   6   1.66e-06          0
+   3457    128     27   6   4.28e-05          0
+   4289     64     67   6   2.82e-07          0
+   6977     64    109   6   4.03e-08          0
+   7681     64    120   6   2.74e-08          0
+   7937     64    124   6   2.41e-08          0
+   7937    256     31   6   9.85e-05          0
+   9473    256     37   6   4.85e-05          0
+   9601     64    150   6   1.12e-08          0
+  11393    128     89   6   3.63e-07          0
+  11777    256     46   6   2.03e-05          0
+  12161     64    190   6   4.36e-09          0
+  13249     64    207   6    3.1e-09          0
+  14593    256     57   6   8.62e-06          0
+  15361     64    240   6   1.71e-09          0
+  15361    128    120   6    1.1e-07          0
+  17921    128    140   6   5.92e-08          0
+  18433    256     72   6   3.39e-06          0
+  19073    128    149   6   4.62e-08          0
+
+Fermat primes below 2^32: 3, 5, 17, 257, 65537 -- and no others are known at all.
+So index 1 requires the field to be one of a handful of exceptional primes AND the
+domain to be its entire multiplicative group.
