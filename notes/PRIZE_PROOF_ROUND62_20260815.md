@@ -1,4 +1,11 @@
 # THE PRIZE, RIGOROUSLY — ROUND 62: chaos — the fold is a dynamical system, and it is nilpotent
+
+> **⚠ §3 CORRECTED BY R79.** The crystal is **not** a center manifold. With the crystal content `c`
+> as a parameter the fold obeys `α' = c + (α−c)²` (R79 E2), whose Jacobian on `(c,α)` has eigenvalues
+> `1` tangential and `0` transverse to the fixed line `α = c` — a **normally attracting** invariant
+> manifold, hence robust, not structurally unstable. §3's inference "our difficulty is a
+> non-hyperbolicity" is **withdrawn**; §1, §2, §4, §5 stand. See
+> `notes/PRIZE_PROOF_ROUND79_20260815.md`.
 **2026-08-15.** R61 found that the band folds and that folding is an iterated map. So ask the
 dynamicist's questions of it. Every answer inverts the naive expectation.
 
