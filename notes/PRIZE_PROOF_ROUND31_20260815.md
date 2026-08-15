@@ -113,10 +113,24 @@ full-codimension accident. The bench's census at `(16,2,4)`:
 >
 > Since there are finitely many pairs, the sporadic sector is a **finite set of primes**, and
 >
-> > **`P(n,w,a) := max{p : some non-crystal pair is band-vanishing mod p} ≤ min_r ‖x_r‖₂^{φ(n)} ≤ (4a)^{φ(n)/2}`,**
+> > **`P(n,w,a) := max{p : some non-crystal pair is band-vanishing mod p} ≤ max_{(A,B)} |N(x_{r₀})| ≤ (4a)^{φ(n)/2}`,**
 >
-> the middle bound by AM–GM on the `φ(n)` conjugates (`Σ_u |σ_u(x)|² = φ(n)‖x‖²` for the power basis
-> of a 2-power cyclotomic). **For every `p > P(n,w,a)` the only band-vanishing pairs are crystals.**
+> `r₀` being the pair's **first accident row** (`x_{r₀} ≠ 0`). **For every `p > P(n,w,a)` the only
+> band-vanishing pairs are crystals.**
+
+*Proof of the bound.* For `n = 2^ν` and `x = Σ_{j<h} c_j ζ^j` with `h = φ(n) = n/2`, the Ramanujan
+sum `Σ_{u odd mod n} ζ^{ud}` vanishes for `0 < |d| < h`, so `Σ_u |σ_u(x)|² = h‖c‖²`; AM–GM on the
+`h` conjugates gives `|N(x)|² ≤ ((1/h)Σ_u|σ_u|²)^h`, i.e. **`|N(x)| ≤ ‖c‖^{φ(n)}`**. For `r₀ = 1`
+the reduced vector is `c_j = F_j − F_{j+h}`, so `‖c‖² = 2a − 2Σ_j F_jF_{j+h} ≤ 4a`. For
+`r₀ > 1` the row lives in the subfield `Q(ζ_{n/2^{ℓ}})`, `ℓ = v₂(r₀)`, of degree `φ(n)/2^ℓ`, and the
+same computation on the folded configuration gives a **smaller** bound — so `ℓ = 0` is the extreme
+case and `(4a)^{φ(n)/2}` covers every pair. ∎
+
+**The bound is nearly sharp as a bound on norms and very loose as a bound on `P`.** Over all
+`(16,·,4)` pairs, `max|N(x_1)| = 50176` against the bound `65536` (24% slack); but
+`P(16,2,4) = 577`, smaller by a factor of 87. The gap is *arithmetic, not archimedean*: a usable
+prime must not merely be small enough, it must **divide** the gcd of the norms and lie in the
+progression `1 mod n`. Size is necessary; divisibility is what actually decides.
 
 The point is not the existence of the bound — it is that `gcd_r N(x_r)` is a **characteristic-zero
 computation on a finite list**, so the entire mod-`p` sporadic sector can be predicted, primes and
@@ -150,10 +164,41 @@ is a list, and the list is right.
 | 8 | 3 | 4 | 1 | **none — rigidity at every prime** | — |
 | 16 | 1 | 2 | 7 | **337** | `8^4 = 4096` |
 | 16 | 1 | 3 | 0 | **4049** | `12^4 = 20736` |
+| 16 | 1 | 4 | 105* | **15761** | `16^4 = 65536` |
 | 16 | 2 | 3 | 0 | **97** | `12^4 = 20736` |
 | 16 | 2 | 4 | 105* | **577** | `16^4 = 65536` |
+| 16 | 2 | 5 | — | **1409** | `20^4 = 160000` |
+| 16 | 3 | 4 | 105* | **577** | `16^4 = 65536` |
 
 \* raw pair count in the `0 ∈ A` gauge, not orbit classes.
+
+Against the empirical scale `(2a)^{φ(n)/2}` the ratios separate cleanly by band width:
+`w = 1` gives `1.3, 3.1, 3.8`, while `w ≥ 2` gives `0.075, 0.14, 0.14, 0.14`. **One extra band row
+costs about a factor 25 in the threshold; the third row costs nothing at `a = 4`**
+(`P(16,3,4) = P(16,2,4) = 577`) because row 3 is odd, hence at the same fold level as row 1, and the
+extremal specimen already satisfies it.
+
+### 7a. The extremal specimen, and a scaling law
+
+The last pair to die — the one carrying the largest prime — is exhibited by the bench:
+
+| cell | `P` | `A` | `B` | defect | rot. stabiliser | fringe spread `max|σ_u|/min|σ_u|` |
+|---|---|---|---|---|---|---|
+| `(8,1,2)` | 17 | `{0,1}` | `{2,4}` | 1 | 1 | 1.272 |
+| `(16,1,2)` | 337 | `{0,1}` | `{4,8}` | 1 | 1 | 1.891 |
+| `(16,2,3)` | 97 | `{0,1,3}` | `{5,13,15}` | 2 | 1 | 1.648 |
+| `(16,2,4)` | 577 | `{0,1,2,4}` | `{3,9,10,15}` | 1 | 1 | 1.375 |
+
+Every extremal specimen has **trivial rotation stabiliser** (as Theorem R-G requires) and a fringe
+spread near 1 — a comparatively **flat** interference pattern, which is what maximises the norm at
+fixed mass and therefore what buys the largest prime. That is the same extremal shape the corpus's
+height round (`HEIGHT.FAMILY.IS.DIRECTION.WRONG`) identified as attaining its archimedean estimate:
+**the flattest fringe is the last sporadic to die.**
+
+Across the computed cells the thresholds track `(2a)^{φ(n)/2}` — `17` vs `16` at `(8,1,2)`, `337`
+vs `256` at `(16,1,2)`, `4049` vs `1296` at `(16,1,3)` — i.e. the *typical* rather than worst-case
+norm `‖F‖² = 2a`. **Registered before the batch reaches it: `P(32,1,2) ∈ [2^13, 2^18]`**, against
+`(2a)^{φ(n)/2} = 4^8 = 65536` and the hard bound `(4a)^{φ(n)/2} = 8^8 = 1.7·10^7`.
 
 Two readings. **(i) The band buys rigidity fast.** At `n = 8`, going from `w = 1` to `w = 2` takes
 the threshold from 17 to *nothing at all*: at `(8,2,·)` the only band-vanishing pairs are crystals at

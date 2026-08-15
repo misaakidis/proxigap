@@ -4,3 +4,4 @@ PART A -- does the e-loose-point stratum descend EXACTLY to level s?
     q    n   k   m  a  e   s sig_s  sig       N trials  D_n==D_s  extra@n  extra@s
    97   32   8   4  3  2   8     3    6    8960     40     40/40        0        0
   193   32   8   4  3  2   8     3    6    8960     40     40/40        0        0
+   97   32   8   4  2  2   8     2    2    6720     40     40/40        0        0

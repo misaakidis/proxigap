@@ -1,0 +1,3 @@
+  selftest: random pair at (97,16,4,2) -> B = 57  (banked 57 for the R15 pair)
+  selftest: sigma_J(16,4) = 4.000 (expect 4.000)  -> OK
+pool 1198 jobs pending (0 already done); budget 10.0 h on 5 procs

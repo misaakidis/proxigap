@@ -1,0 +1,19 @@
+selftest OK: random B=57, KKH B=70=C(8,4)
+424 jobs, 0 already done, 424 to run, 6 processes, budget 8.0 h
+  25/424 done, 8.00 h left
+  50/424 done, 8.00 h left
+  75/424 done, 8.00 h left
+  100/424 done, 8.00 h left
+  125/424 done, 8.00 h left
+  150/424 done, 8.00 h left
+  175/424 done, 7.90 h left
+  200/424 done, 7.85 h left
+  225/424 done, 7.84 h left
+  250/424 done, 7.83 h left
+  275/424 done, 7.83 h left
+  300/424 done, 7.76 h left
+  325/424 done, 7.62 h left
+  350/424 done, 7.43 h left
+  375/424 done, 7.20 h left
+  400/424 done, 7.06 h left
+finished 424 jobs -> notes/data_prize_structure.jsonl

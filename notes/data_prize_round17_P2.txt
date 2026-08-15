@@ -22,3 +22,8 @@ P2  INTERPOLATION, q=193, n=16, k=4 (rate 4/16), gcd(n,k)=4
      2   10         1        41.49       56 (2, 2)        87    1.55x
      3    9         0       0.3071       16 ('fibre', 8, 3)        23    1.44x
      4    8         2      0.00179       16 ('fibre', 8, 4)        18    1.12x
+     5    7         0    8.245e-06       16 ('fibre', 8, 5)        16    1.00x
+     6    6         1     2.99e-08  0.02073 (4, 8)         7  337.75x
+
+P2  INTERPOLATION, q=97, n=16, k=8 (rate 8/16), gcd(n,k)=8
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model

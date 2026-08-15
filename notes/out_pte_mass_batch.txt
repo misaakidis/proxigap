@@ -249,3 +249,51 @@ DEMO -- the bench on three specimens of known type
 [rays] two antipodal pairs at n=16 w=1
    a=  2 stratum=[1, 2, 4, 16] defect=0 idlev=[0, 2, 3] rot_stab=2 orbit=4 refl=1 homo=1 lam=[None] spec=None
 ### CELL 16 2 5
+====================================================================================================
+MASS SPECTROMETER   n=16 w=2 a=5   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 630630
+  char-0 crystals (band-vanishing at EVERY p) : 0
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by 53320 pairs
+     p =         97   carried by  1800 pairs
+     p =        113   carried by  1040 pairs
+     p =        193   carried by   280 pairs
+     p =        241   carried by   280 pairs
+     p =        257   carried by    80 pairs
+     p =        337   carried by    80 pairs
+     p =        401   carried by   200 pairs
+     p =        433   carried by   120 pairs
+     p =        449   carried by    80 pairs
+     p =        593   carried by    80 pairs
+     p =        641   carried by    80 pairs
+     p =        977   carried by    80 pairs
+     p =       1297   carried by    80 pairs
+     p =       1409   carried by    80 pairs
+  RIGIDITY THRESHOLD  P(16,2,5) = 1409   => for every p > 1409 the only band-vanishing pairs are crystals
+====================================================================================================
+DEMO -- the bench on three specimens of known type
+====================================================================================================
+
+[crystal] block pair, n=16 w=2, two cosets of mu_4
+   a=  4 stratum=[1, 8, 16] defect=0 idlev=[0, 1] rot_stab=4 orbit=4 refl=0 homo=1 lam=[None, None] spec=None
+
+[crystal] block pair, n=32 w=4, two cosets of mu_8
+   a=  8 stratum=[1, 8, 16, 32] defect=0 idlev=[0, 1, 2] rot_stab=8 orbit=4 refl=0 homo=1 lam=[None, None, None, None] spec=None
+
+[rays] two antipodal pairs at n=16 w=1
+   a=  2 stratum=[1, 2, 4, 16] defect=0 idlev=[0, 2, 3] rot_stab=2 orbit=4 refl=1 homo=1 lam=[None] spec=None
+### CELL 16 3 4
+====================================================================================================
+MASS SPECTROMETER   n=16 w=3 a=4   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 225225
+  char-0 crystals (band-vanishing at EVERY p) : 3
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by 17200 pairs
+     p =         97   carried by   288 pairs
+     p =        113   carried by   320 pairs
+     p =        193   carried by    64 pairs
+     p =        257   carried by    64 pairs
+     p =        353   carried by    64 pairs
+     p =        577   carried by    64 pairs
+  RIGIDITY THRESHOLD  P(16,3,4) = 577   => for every p > 577 the only band-vanishing pairs are crystals
+### CELL 16 3 5
