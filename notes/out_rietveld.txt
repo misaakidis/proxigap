@@ -1,0 +1,67 @@
+THE RIETVELD BENCH -- observed bad-direction classes vs the model's terms
+R_wp = sum|obs-calc| / sum obs over classes; the residual is the difference map.
+
+q=  97 n=16 k=4 sig=2 t=10   B=80
+    observed classes : generic 73 | fibre(m=8) 7
+    model terms      : entropy 82.6  quotient/partial 82.6  fibre 16.0  localized 11
+    R_free control   : generic 82.5% of 332 bad directions over 6 RANDOM pairs | fibre(m=8) 52 | partial(m=4,e=2) 4 | pullback(m=2) 2
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: -2.6   structured obs 7   -> excess explained by named mechanisms: yes
+    R_wp = 0.207   structured fraction: argmax 8.8%  vs random 17.5%
+
+q=  97 n=16 k=8 sig=2 t=6   B=74
+    observed classes : generic 73 | partial(m=4,e=2) 1
+    model terms      : entropy 82.6  quotient/partial 82.6  fibre 0.0  localized 7
+    R_free control   : generic 98.5% of 336 bad directions over 6 RANDOM pairs | partial(m=4,e=2) 4 | pullback(m=2) 1
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: -8.6   structured obs 1   -> excess explained by named mechanisms: yes
+    R_wp = 0.143   structured fraction: argmax 1.4%  vs random 1.5%
+
+q= 193 n=16 k=4 sig=2 t=10   B=85
+    observed classes : generic 72 | fibre(m=8) 11 | partial(m=4,e=2) 1 | pullback(m=2) 1
+    model terms      : entropy 41.5  quotient/partial 56.0  fibre 16.0  localized 11
+    R_free control   : generic 85.5% of 241 bad directions over 6 RANDOM pairs | fibre(m=8) 30 | partial(m=4,e=2) 1 | pullback(m=2) 4
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: +43.5   structured obs 13   -> excess explained by named mechanisms: NO
+    R_wp = 0.512   structured fraction: argmax 15.3%  vs random 14.5%
+
+q=  97 n=16 k=4 sig=3 t=9   B=22
+    observed classes : generic 2 | fibre(m=8) 20
+    model terms      : entropy 1.2  quotient/partial 6.0  fibre 16.0  localized 10
+    R_free control   : generic 100.0% of 12 bad directions over 6 RANDOM pairs
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: +20.8   structured obs 20   -> excess explained by named mechanisms: NO
+    R_wp = 0.945   structured fraction: argmax 90.9%  vs random 0.0%
+
+q= 193 n=16 k=6 sig=3 t=7   B=16
+    observed classes : generic 0 | partial(m=8,e=1) 16
+    model terms      : entropy 0.3  quotient/partial 0.3  fibre 16.0  localized 8
+    R_free control   : generic 100.0% of 1 bad directions over 6 RANDOM pairs
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: +15.7   structured obs 16   -> excess explained by named mechanisms: yes
+    R_wp = 1.019   structured fraction: argmax 100.0%  vs random 0.0%
+
+q= 257 n=16 k=4 sig=2 t=10   B=85
+    observed classes : generic 43 | fibre(m=8) 3 | pullback(m=2) 39
+    model terms      : entropy 31.2  quotient/partial 56.0  fibre 16.0  localized 11
+    R_free control   : generic 92.3% of 183 bad directions over 6 RANDOM pairs | fibre(m=8) 14
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: +53.8   structured obs 42   -> excess explained by named mechanisms: NO
+    R_wp = 0.633   structured fraction: argmax 49.4%  vs random 7.7%
+
+q=  97 n=16 k=6 sig=2 t=8   B=90
+    observed classes : generic 89 | pullback(m=8) 1
+    model terms      : entropy 98.0  quotient/partial 132.7  fibre 16.0  localized 9
+    R_free control   : generic 99.1% of 436 bad directions over 6 RANDOM pairs | fibre(m=8) 4
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: -8.0   structured obs 1   -> excess explained by named mechanisms: yes
+    R_wp = 0.111   structured fraction: argmax 1.1%  vs random 0.9%
+
+q= 113 n=16 k=4 sig=2 t=10   B=84
+    observed classes : generic 70 | fibre(m=8) 13 | partial(m=4,e=2) 1
+    model terms      : entropy 70.9  quotient/partial 70.9  fibre 16.0  localized 11
+    R_free control   : generic 86.6% of 314 bad directions over 6 RANDOM pairs | fibre(m=8) 39 | partial(m=4,e=2) 2 | pullback(m=2) 1
+    BACKGROUND-SUBTRACTED (the Rietveld pitfall: a high background makes the fit measure the background)
+      excess over entropy term: +13.1   structured obs 14   -> excess explained by named mechanisms: yes
+    R_wp = 0.177   structured fraction: argmax 16.7%  vs random 13.4%
+

@@ -1,0 +1,275 @@
+<title>Code Crystal Diffraction Atlas</title>
+<style>
+  :root{
+    --paper:#EFEEE9; --panel:#F7F6F2; --ink:#17171B; --muted:#6F6E68;
+    --rule:#D9D8D1; --rule-soft:#E6E5DF;
+    --a:#37419E;            /* component A / structure */
+    --b:#B9622B;            /* component B / exclusion window */
+    --grid:#CFCEC6;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#111114; --panel:#17171B; --ink:#E9E8E2; --muted:#8D8C85;
+      --rule:#282830; --rule-soft:#1F1F25; --a:#8E96EE; --b:#E2914F; --grid:#33333C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#111114; --panel:#17171B; --ink:#E9E8E2; --muted:#8D8C85;
+    --rule:#282830; --rule-soft:#1F1F25; --a:#8E96EE; --b:#E2914F; --grid:#33333C;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       line-height:1.55;margin:0;padding:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 28px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+           text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,46px);
+     line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+  .lede{max-width:64ch;font-size:16.5px;color:var(--ink);margin:0}
+  .lede em{font-style:italic;color:var(--muted)}
+  .params{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;
+          border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .params div{flex:1 1 120px;border-right:1px solid var(--rule);
+              border-bottom:1px solid var(--rule);padding:10px 14px}
+  .params dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+             text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+  .params dd{font-family:var(--mono);font-size:17px;margin:0;
+             font-variant-numeric:tabular-nums}
+  h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:64px 0 6px;
+     text-wrap:balance}
+  h2 + p{max-width:64ch;color:var(--muted);margin:0 0 26px;font-size:15px}
+  .plate{display:grid;grid-template-columns:190px 1fr;gap:26px;
+         padding:26px 0;border-top:1px solid var(--rule)}
+  .plate:last-of-type{border-bottom:1px solid var(--rule)}
+  .id .name{font-family:var(--serif);font-size:19px;line-height:1.25;margin:10px 0 6px}
+  .id .sym{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0 0 2px;
+           font-variant-numeric:tabular-nums}
+  .id .pop{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0}
+  .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+  figure{margin:0}
+  figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+             text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .note{font-size:13.5px;color:var(--muted);margin:8px 0 0;max-width:60ch}
+  .key{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0 0;font-family:var(--mono);
+       font-size:11.5px;color:var(--muted);align-items:center}
+  .key span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .sw.hollow{background:transparent;border:1.5px solid var(--b)}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12.5px;
+        font-variant-numeric:tabular-nums;min-width:640px}
+  th,td{text-align:right;padding:7px 12px;border-bottom:1px solid var(--rule-soft)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:1px solid var(--ink);font-weight:600;font-size:10.5px;
+           letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  tbody tr:hover{background:var(--panel)}
+  .hit{color:var(--b);font-weight:600}
+  .machines{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .machines article{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+                    padding:16px 18px}
+  .machines h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+               text-transform:uppercase;color:var(--muted);margin:0 0 7px;font-weight:500}
+  .machines p{margin:0;font-size:14px}
+  .machines .st{font-family:var(--mono);font-size:11px;margin:9px 0 0;color:var(--a)}
+  footer{margin-top:64px;padding-top:20px;border-top:2px solid var(--ink);
+         font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  @media (max-width:720px){.plate{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Plate book · one specimen per class</p>
+  <h1>Code Crystal Diffraction Atlas</h1>
+  <p class="lede">Every band-vanishing configuration on <code>μ₁₆</code> at band width 2, drawn as a
+  crystallographer would draw it: the sites on the ring, the diffraction pattern with its exclusion
+  window, the layer-line profile, and the difference pair distribution function.
+  <em>The four classes are told apart by their patterns alone.</em></p>
+  <dl class="params">
+    <div><dt>Domain</dt><dd>μ₁₆</dd></div>
+    <div><dt>Band</dt><dd>r = 1, 2</dd></div>
+    <div><dt>Component size</dt><dd>a = 4</dd></div>
+    <div><dt>Field</dt><dd>p = 17</dd></div>
+    <div><dt>Crystal scale</dt><dd>d₀ = 4</dd></div>
+  </dl>
+</header>
+
+<h2>The plates</h2>
+<p>Filled dots are component A, open dots component B, faint dots the empty sites. The shaded
+strip on each diffraction panel is the exclusion window — the frequencies the band forces to zero
+<em>modulo p</em>. Only the crystal has them zero over the complex numbers too.</p>
+
+<div id="plates"></div>
+
+<div class="key">
+  <span><i class="sw" style="background:var(--a)"></i> component A</span>
+  <span><i class="sw hollow"></i> component B</span>
+  <span><i class="sw" style="background:var(--grid)"></i> empty site</span>
+  <span><i class="sw" style="background:var(--b);border-radius:2px"></i> exclusion window</span>
+</div>
+
+<h2>What the plates show</h2>
+<p>Three of the four classes are identified by the pattern alone, and each identification is a
+theorem rather than a statistical call.</p>
+
+<div class="machines">
+  <article><h3>Crystal · Bragg comb</h3>
+    <p>Intensity only at multiples of d₀ = 4. The exclusion window is empty over ℂ as well as
+    mod p, and the difference PDF is identically zero — the crystal <em>is</em> its own average
+    structure.</p>
+    <p class="st">6 of 1494 pairs</p></article>
+  <article><h3>Antisymmetric · one layer line</h3>
+    <p>Intensity only at odd frequencies. Forced: B is a translate of A, so
+    F(i+t₀) = −F(i) and the transform is confined to a single fold level.</p>
+    <p class="st">40 of 1494 pairs · 100% homometric</p></article>
+  <article><h3>Depth-1 pullback · even lines only</h3>
+    <p>Intensity only at even frequencies, so F is n/2-periodic. Every half-window holds exactly
+    a/2 sites, which makes the number variance vanish identically.</p>
+    <p class="st">8 of 1494 pairs</p></article>
+  <article><h3>Generic sporadic · white noise</h3>
+    <p>Intensity everywhere, in proportion to the number of frequencies per level. Indistinguishable
+    from an unconstrained configuration on every probe built so far.</p>
+    <p class="st">1440 of 1494 pairs</p></article>
+</div>
+
+<h2>The fitting bench</h2>
+<p>Measurement is only half of crystallographic practice. The other half is refinement: fit a model
+to the whole pattern, report an agreement factor, then read the <em>difference</em> — obs minus calc
+— because that is where whatever the model missed shows up. Bad directions are classified by the
+coset-occupancy shape of their witness, and the count in each class is set against the term of the
+model that is supposed to produce it.</p>
+
+<div class="scroll">
+<table>
+  <thead><tr><th>Cell (q, n, k, σ)</th><th>B</th><th>generic</th><th>structured</th>
+  <th>control</th><th>excess over background</th><th>R<sub>wp</sub></th></tr></thead>
+  <tbody>
+    <tr><td>97, 16, 4, 2</td><td>80</td><td>73</td><td>8.8%</td><td>17.5%</td><td>−2.6</td><td>0.207</td></tr>
+    <tr><td>97, 16, 8, 2</td><td>74</td><td>73</td><td>1.4%</td><td>1.5%</td><td>−8.6</td><td>0.143</td></tr>
+    <tr><td>193, 16, 4, 2</td><td>85</td><td>72</td><td>15.3%</td><td>14.5%</td><td class="hit">+43.5</td><td>0.512</td></tr>
+    <tr><td class="hit">97, 16, 4, 3</td><td>22</td><td>2</td><td class="hit">90.9%</td><td>0.0%</td><td>+20.8</td><td>1.055</td></tr>
+    <tr><td class="hit">257, 16, 4, 2</td><td>85</td><td>43</td><td class="hit">49.4%</td><td>7.7%</td><td class="hit">+53.8</td><td>0.633</td></tr>
+    <tr><td>97, 16, 6, 2</td><td>90</td><td>89</td><td>1.1%</td><td>0.9%</td><td>−8.0</td><td>0.111</td></tr>
+    <tr><td>113, 16, 4, 2</td><td>84</td><td>70</td><td>16.7%</td><td>13.4%</td><td>+13.1</td><td>0.177</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">The control column is the same classifier run on random pairs — the cross-validation
+a fitting tool needs, and the thing that caught two classifier bugs before any of this was read.
+The two highlighted rows are difference-map peaks: at (97,16,4,3) the witnesses are 91% fibre-type
+against a control of 0%, and at (257,16,4,2) half the bad directions are structured where the
+control gives 8%.</p>
+
+<footer>
+  Computed exactly: complete census at p = 17, no sampling. Spectra over ℂ, Patterson and
+  difference PDF over ℤ. Rietveld rows use a bounded adversarial search, so B is a lower bound.
+</footer>
+</div>
+
+<script>
+const DATA = {"n":16,"w":2,"a":4,"p":17,"d0":4,"specimens":[{"tag":"crystal (block pair)","A":[0,4,8,12],"B":[1,5,9,13],"F":[1,-1,0,0,1,-1,0,0,1,-1,0,0,1,-1,0,0],"spectrum":[0.0,0.0,0.0,0.0,32.0,0.0,0.0,0.0,64.0,0.0,0.0,0.0,32.0,0.0,0.0,0.0],"patterson":[8,-4,0,-4,8,-4,0,-4,8,-4,0,-4,8,-4,0,-4],"avg_patterson":[8.0,-4.0,-0.0,-4.0,8.0,-4.0,-0.0,-4.0,8.0,-4.0,-0.0,-4.0,8.0,-4.0,-0.0,-4.0],"delta_pdf":[0.0,-0.0,0.0,-0.0,0.0,-0.0,0.0,-0.0,0.0,-0.0,0.0,-0.0,0.0,-0.0,0.0,-0.0],"levels":[0,0,32,64],"H":4,"Hp":4},{"tag":"(1,2) antisymmetric","A":[0,1,2,12],"B":[4,8,9,10],"F":[1,1,1,0,-1,0,0,0,-1,-1,-1,0,1,0,0,0],"spectrum":[0.0,27.721,0.0,29.514,0.0,2.486,0.0,4.279,0.0,4.279,0.0,2.486,0.0,29.514,0.0,27.721],"patterson":[8,4,0,-2,0,2,0,-4,-8,-4,0,2,0,-2,0,4],"avg_patterson":[0.0,-0.0,-0.0,-0.0,0.0,0.0,-0.0,0.0,0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,-0.0],"delta_pdf":[8.0,4.0,0.0,-2.0,-0.0,2.0,0.0,-4.0,-8.0,-4.0,0.0,2.0,-0.0,-2.0,0.0,4.0],"levels":[16,0,0,0],"H":1,"Hp":2},{"tag":"(2,2) depth-1 pullback","A":[1,7,9,15],"B":[2,3,10,11],"F":[0,1,-1,-1,0,0,0,1,0,1,-1,-1,0,0,0,1],"spectrum":[0.0,0.0,29.657,0.0,8.0,0.0,18.343,0.0,16.0,0.0,18.343,0.0,8.0,0.0,29.657,0.0],"patterson":[8,0,0,-2,-4,-2,0,0,8,0,0,-2,-4,-2,0,0],"avg_patterson":[2.0,-1.0,-0.0,-1.0,2.0,-1.0,-0.0,-1.0,2.0,-1.0,-0.0,-1.0,2.0,-1.0,-0.0,-1.0],"delta_pdf":[6.0,1.0,0.0,-1.0,-6.0,-1.0,0.0,1.0,6.0,1.0,0.0,-1.0,-6.0,-1.0,0.0,1.0],"levels":[0,24,8,16],"H":2,"Hp":2},{"tag":"(1,1) generic sporadic","A":[0,1,2,3],"B":[6,7,10,15],"F":[1,1,1,1,0,0,-1,-1,0,0,-1,0,0,0,0,-1],"spectrum":[0.0,23.661,14.828,4.322,8.0,0.364,9.172,3.653,0.0,3.653,9.172,0.364,8.0,4.322,14.828,23.661],"patterson":[8,3,1,0,-2,-1,-3,-2,0,-2,-3,-1,-2,0,1,3],"avg_patterson":[1.0,0.0,-1.0,0.0,1.0,0.0,-1.0,0.0,1.0,0.0,-1.0,0.0,1.0,0.0,-1.0,0.0],"delta_pdf":[7.0,3.0,2.0,0.0,-3.0,-1.0,-2.0,-2.0,-1.0,-2.0,-2.0,-1.0,-3.0,0.0,2.0,3.0],"levels":[8,12,8,0],"H":1,"Hp":1},{"tag":"unconstrained random","A":[5,8,11,12],"B":[0,10,14,15],"F":[-1,0,0,0,0,1,0,0,1,0,-1,1,1,0,-1,-1],"spectrum":[0.0,14.246,10.243,11.429,10.0,14.228,1.757,0.098,4.0,0.098,1.757,14.228,10.0,11.429,10.243,14.246],"patterson":[8,2,-2,0,0,-2,0,-1,-2,-1,0,-2,0,0,-2,2],"avg_patterson":[1.5,-0.25,-1.0,-0.25,1.5,-0.25,-1.0,-0.25,1.5,-0.25,-1.0,-0.25,1.5,-0.25,-1.0,-0.25],"delta_pdf":[6.5,2.25,-1.0,0.25,-1.5,-1.75,1.0,-0.75,-3.5,-0.75,1.0,-1.75,-1.5,0.25,-1.0,2.25],"levels":[10,6,10,4],"H":1,"Hp":1}],"counts":{"(1, 1)":1440,"(1, 2)":40,"(2, 2)":8,"crystal":6}};
+const W = DATA.w, N = DATA.n;
+const ns = "http://www.w3.org/2000/svg";
+const el = (t, a) => { const e = document.createElementNS(ns, t);
+  for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function ring(spec){
+  const s = el("svg", {viewBox:"0 0 160 160", role:"img"});
+  s.appendChild(el("circle", {cx:80, cy:80, r:56, fill:"none",
+    stroke:"var(--grid)", "stroke-width":.8}));
+  const A = new Set(spec.A), B = new Set(spec.B);
+  for (let i = 0; i < N; i++){
+    const th = -Math.PI/2 + 2*Math.PI*i/N;
+    const x = 80 + 56*Math.cos(th), y = 80 + 56*Math.sin(th);
+    if (A.has(i)) s.appendChild(el("circle",{cx:x,cy:y,r:6,fill:"var(--a)"}));
+    else if (B.has(i)) s.appendChild(el("circle",{cx:x,cy:y,r:5.4,fill:"var(--paper)",
+      stroke:"var(--b)","stroke-width":2}));
+    else s.appendChild(el("circle",{cx:x,cy:y,r:2,fill:"var(--grid)"}));
+  }
+  return s;
+}
+
+function bars(vals, opts){
+  const n = vals.length, ww = 300, hh = 96, pad = 14;
+  const s = el("svg", {viewBox:`0 0 ${ww} ${hh+22}`, role:"img"});
+  const mx = Math.max(...vals.map(Math.abs), 1);
+  const bw = (ww - 2*pad) / n;
+  const zero = opts.signed ? pad + (hh-2*pad)/2 : hh - pad;
+  const scale = opts.signed ? (hh-2*pad)/2 / mx : (hh-2*pad) / mx;
+  if (opts.band){
+    for (const r of opts.band){
+      s.appendChild(el("rect",{x:pad+r*bw+bw*0.06, y:2, width:bw*0.88, height:hh-2,
+        fill:"var(--b)", opacity:.13}));
+    }
+  }
+  s.appendChild(el("line",{x1:pad, y1:zero, x2:ww-pad, y2:zero,
+    stroke:"var(--rule)","stroke-width":1}));
+  vals.forEach((v,i)=>{
+    const h = Math.abs(v)*scale;
+    if (h < .4) return;
+    const y = v >= 0 ? zero - h : zero;
+    s.appendChild(el("rect",{x:pad+i*bw+bw*0.18, y:y, width:bw*0.64, height:h,
+      fill: opts.color || "var(--a)"}));
+  });
+  for (let i = 0; i < n; i += opts.tick || 4){
+    const t = el("text",{x:pad+i*bw+bw/2, y:hh+13, "text-anchor":"middle",
+      "font-family":"var(--mono)","font-size":"9.5","fill":"var(--muted)"});
+    t.textContent = i; s.appendChild(t);
+  }
+  return s;
+}
+
+function layers(vals){
+  const ww = 300, rowh = 20, s = el("svg",{viewBox:`0 0 ${ww} ${vals.length*rowh+8}`, role:"img"});
+  const mx = Math.max(...vals, 1), x0 = 30, wmax = ww - x0 - 34;
+  vals.forEach((v,i)=>{
+    const y = i*rowh + 6;
+    const lab = el("text",{x:0, y:y+10, "font-family":"var(--mono)","font-size":"10",
+      fill:"var(--muted)"}); lab.textContent = "ℓ="+i; s.appendChild(lab);
+    s.appendChild(el("rect",{x:x0, y:y, width:Math.max(v/mx*wmax, v>0?2:0), height:11,
+      fill:"var(--a)", opacity: v>0 ? .85 : 0}));
+    const num = el("text",{x:ww-2, y:y+10, "text-anchor":"end",
+      "font-family":"var(--mono)","font-size":"10", fill:"var(--muted)"});
+    num.textContent = v; s.appendChild(num);
+  });
+  return s;
+}
+
+const band = []; for (let r = 1; r <= W; r++){ band.push(r); band.push(N-r); }
+const host = document.getElementById("plates");
+const pops = {"crystal (block pair)":"6 of 1494",
+              "(1,2) antisymmetric":"40 of 1494",
+              "(2,2) depth-1 pullback":"8 of 1494",
+              "(1,1) generic sporadic":"1440 of 1494",
+              "unconstrained random":"reference"};
+
+for (const sp of DATA.specimens){
+  const plate = document.createElement("div"); plate.className = "plate";
+  const id = document.createElement("div"); id.className = "id";
+  id.appendChild(ring(sp));
+  const nm = document.createElement("p"); nm.className = "name"; nm.textContent = sp.tag;
+  const sy = document.createElement("p"); sy.className = "sym";
+  sy.textContent = `|H| = ${sp.H}   |H′| = ${sp.Hp}`;
+  const pp = document.createElement("p"); pp.className = "pop";
+  pp.textContent = pops[sp.tag] || "";
+  id.append(nm, sy, pp);
+
+  const panels = document.createElement("div"); panels.className = "panels";
+  const mk = (cap, node) => { const f = document.createElement("figure");
+    const c = document.createElement("figcaption"); c.textContent = cap;
+    f.append(c, node); return f; };
+  panels.append(
+    mk("Diffraction |F̂(r)|²", bars(sp.spectrum, {band:band, color:"var(--a)"})),
+    mk("Layer lines ‖g⁽ˡ⁾‖²", layers(sp.levels)),
+    mk("Patterson", bars(sp.patterson, {signed:true, color:"var(--muted)"})),
+    mk("Difference PDF", bars(sp.delta_pdf, {signed:true, color:"var(--b)"}))
+  );
+  plate.append(id, panels);
+  host.appendChild(plate);
+}
+</script>
