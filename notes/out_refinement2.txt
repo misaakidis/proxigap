@@ -1,0 +1,31 @@
+REFINEMENT, CORRECTED.  Two faults in the previous pass, both mine:
+ (1) the shape classifier tested 'partial' before 'fibre', and at m = n/2 the two shapes
+     COINCIDE -- 'one full coset plus one singleton' is both.  The 16 witnesses at
+     (193,16,6,3) were labelled partial, where the model predicts 0.3, when they are
+     fibre, where it predicts 16.  The 53x 'difference-map peak' was that mislabel.
+ (2) a witness must be assigned by which mechanism's HYPOTHESES it satisfies, not by
+     shape alone -- the crystallographic habit of assigning density only to a site that
+     is admissible there.  Fibre needs m >= k+sigma-1; partial needs m | k.
+
+            cell    B    generic   partial  pullback     fibre     (obs - bkg vs model)
+  (97, 16, 4, 2)   80     4/  83   -1/  56   -1/  56   -3/  16
+ (193, 16, 4, 2)   85    -1/  41    0/  56    0/  56    1/  16
+ (257, 16, 4, 2)   85   -30/  31   -1/  56   38/  56   -7/  16
+ (113, 16, 4, 2)   84    -3/  71    0/  56   -1/  56    3/  16
+  (97, 16, 6, 2)   90     0/  98    0/  70   -1/  70    0/  16
+  (97, 16, 8, 2)   74     0/  83    0/  56   -0/  56    0/   0
+  (97, 16, 4, 3)   22   -19/   1   -1/   1    0/   0   19/  16
+ (193, 16, 6, 3)   16   -16/   0    0/   0    0/   0   16/  16
+ (257, 16, 6, 3)   16   -16/   0    0/   0    0/   0   16/  16
+(193, 16, 10, 3)    5     0/   0    0/   0    0/   0    0/   0
+ (97, 16, 10, 3)    5     0/   0    0/   0    0/   0    0/   0
+  (97, 12, 4, 2)   27     0/  10    0/  20    0/  20   -0/   0
+
+    class  cells firing  refined occupancy
+  generic            12             -0.028
+  partial            12             -0.001
+ pullback             7              0.098
+    fibre             8              0.354
+
+R_wp, all occupancies 1 : 5.577
+R_wp, refined           : 1.243
