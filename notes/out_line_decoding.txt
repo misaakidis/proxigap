@@ -1,0 +1,15 @@
+LINE DECODING (LANDING 6.1 Thm 4.22 / Def 4.21, [GG25]) measured on extremal pairs.
+On a FIXED S the map gamma -> U(gamma) is affine by linearity of interpolation, so all
+the content is in how S_gamma moves.  Encode S_gamma by its locator Lambda_gamma and
+compute, per coefficient column, the degree of the unique interpolant through the bad
+gammas.  d_min = max over columns.  W3/line-decodability would give B <= n*d/t;
+unstructured witnesses give d_min = B-1.
+
+    q   n   k  sig   t     B  d_min   B-1  d/(B-1)     n*d/t       verdict
+   97  16   4    2  10    79     78    78    1.000     124.8  no structure
+   97  16   6    2   8    89     88    88    1.000     176.0  no structure
+  193  16   4    2  10    84     83    83    1.000     132.8  no structure
+   97  16   8    2   6    73     72    72    1.000     192.0  no structure
+   97  16   4    3   9    21     20    20    1.000      35.6  no structure
+  193  16   6    3   7    16     15    15    1.000      34.3  no structure
+  257  16   4    2  10    85     84    84    1.000     134.4  no structure
