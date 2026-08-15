@@ -1,0 +1,34 @@
+PROBING THE BAND ITSELF.  Vary the FREQUENCY SET, hold everything else fixed, and count
+solutions.  Crystallographic framing: which reflections you fail to measure matters --
+a contiguous missing shell (the beamstop) is far worse than scattered missing data of
+the same count, the missing-cone problem.
+
+REGISTERED PREDICTION, before running.  By Theorem R-A the rows at one fold level are
+Galois conjugates, so a frequency set imposes independent characteristic-zero conditions
+ONE PER LEVEL TOUCHED, not one per row.  The contiguous band [1,w] contains 2^l for every
+l <= log2 w, so it touches the MAXIMUM number of levels for its size, and should therefore
+be the MOST restrictive w-subset -- fewest solutions.  Prediction: solution count falls
+with the number of levels touched, and [1,w] sits at or near the minimum.
+
+=== n=16 w=2 a=4 p=97   105 frequency sets tested
+    contiguous band (1, 2): 62 pairs, 2 levels touched, rank 25 of 105 (1 = fewest solutions)
+     levels touched   sets  median pairs       min       max
+                  1     35           210       210     30780
+                  2     70           260        30     15660
+    among the 70 sets touching the maximum 2 levels: min 30, band 62, max 15660
+
+=== n=16 w=3 a=4 p=97   455 frequency sets tested
+    contiguous band (1, 2, 3): 6 pairs, 2 levels touched, rank 1 of 455 (1 = fewest solutions)
+     levels touched   sets  median pairs       min       max
+                  1     60           210       210      3830
+                  2    275            28         6     15660
+                  3    120             8         8       560
+    among the 120 sets touching the maximum 3 levels: min 8, band 6, max 560
+
+=== n=32 w=2 a=4 p=97   465 frequency sets tested
+    contiguous band (1, 2): 39228 pairs, 2 levels touched, rank 49 of 465 (1 = fewest solutions)
+     levels touched   sets  median pairs       min       max
+                  1    155         44756     40404  26137020
+                  2    310         49704     38364  13537468
+    among the 310 sets touching the maximum 2 levels: min 38364, band 39228, max 13537468
+
