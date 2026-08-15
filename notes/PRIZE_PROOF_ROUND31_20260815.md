@@ -397,6 +397,19 @@ in bits.
    `B = 57` at `(97,16,4,2)`). It records `maxB/model`, the position `x = σ/σ_J` in the window, the
    2-adic valuations of `σ, t, k+σ`, and the coset/fold profile of the argmax witness, so that "an
    interesting radius" would show up as an outlier in the ratio. Report with `--report`.
+   **Engine replaced mid-run** by `experiments/fast_cell_20260815.py`, which computes the syndrome
+   from the closed form for the dual of a shortened RS code — `H_{j,i} = x_i^j/π'_A(x_i)`, the
+   residue form of Round 24 `Y1` — instead of a Gaussian elimination per agreement set. Validated
+   against `Cell`: **identical bad-direction sets** on five cells, 14–21× faster build; the sweep
+   now runs on 7 processes.
+   **First correction, on 21 rows:** the raw ratio appeared to rise monotonically with position in
+   the window (`0.03` at `x ≈ 0.15` to `1.09` at `x ≈ 0.85`). That was an artifact — the five-term
+   model omits the trivial cap `B ≤ q+1`, and at `σ = 1` the measured `B` saturates it *exactly*
+   (`338 = q+1` at `q = 337`, `402` at `q = 401`, `114` at `q = 113`). That saturation is itself a
+   clean confirmation of Corollary `P-P3′`: at surplus 1 the rank-`≤1` condition on a `2×1` matrix
+   is vacuous, so every agreement set witnesses a direction and `B` fills the whole projective line.
+   With the cap applied the window is **flat** — mean ratio `0.98–1.13` in every decile bin and at
+   every `σ` and `v₂(σ)`. **On the evidence so far, no radius in the Johnson window is special.**
 
 ## 10. Fences
 
