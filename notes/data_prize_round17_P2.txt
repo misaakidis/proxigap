@@ -1,0 +1,11 @@
+P2  INTERPOLATION, q=97, n=16, k=4 (rate 4/16), gcd(n,k)=4
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model
+     1   11         0         4368     4368 (1, 1)        98    0.02x
+     2   10         1        82.56    82.56 (1, 2)        84    1.02x
+     3    9         0        1.216       16 ('fibre', 8, 3)        24    1.50x
+     4    8         2       0.0141       16 ('fibre', 8, 4)        18    1.12x
+     5    7         0    0.0001292       16 ('fibre', 8, 5)        16    1.00x
+     6    6         1    9.325e-07  0.04124 (4, 8)         7  169.75x
+
+P2  INTERPOLATION, q=113, n=16, k=4 (rate 4/16), gcd(n,k)=4
+ sigma    t v2(sigma)   floor(m=1) model max (m,s')  measured meas/model

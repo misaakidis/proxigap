@@ -1,0 +1,78 @@
+B. MAX FIBRE at n' = 8, r = 5: char-0 value C(3,2) = 3   (total C(8,5) = 56)
+      p    Lambda(p)    /char-0                    verdict
+     17            4      1.333               BEATS char-0
+     41            3      1.000                   = char-0
+     73            3      1.000                   = char-0
+     89            3      1.000                   = char-0
+     97            3      1.000                   = char-0
+    113            3      1.000                   = char-0
+    137            3      1.000                   = char-0
+    193            3      1.000                   = char-0
+    233            3      1.000                   = char-0
+    241            3      1.000                   = char-0
+    257            3      1.000                   = char-0
+    281            3      1.000                   = char-0
+    313            3      1.000                   = char-0
+    337            3      1.000                   = char-0
+  ... 101 admissible primes;  primes BEATING the char-0 maximum: 1
+
+B. MAX FIBRE at n' = 16, r = 9: char-0 value C(7,4) = 35   (total C(16,9) = 11440)
+      p    Lambda(p)    /char-0                    verdict
+     17          673     19.229               BEATS char-0
+     97          144      4.114               BEATS char-0
+    113          112      3.200               BEATS char-0
+    193           71      2.029               BEATS char-0
+    241           53      1.514               BEATS char-0
+    257           51      1.457               BEATS char-0
+    337           49      1.400               BEATS char-0
+    353           60      1.714               BEATS char-0
+    401           48      1.371               BEATS char-0
+    433           48      1.371               BEATS char-0
+    449           44      1.257               BEATS char-0
+    577           57      1.629               BEATS char-0
+    593           40      1.143               BEATS char-0
+    641           41      1.171               BEATS char-0
+  ... 49 admissible primes;  primes BEATING the char-0 maximum: 33
+
+C. SIGNED (+-1) CENSUS at n' = 8: char-0 floor = 3^4 = 81,  annealed extra = 3^8/p
+      p     N_0^signed    N_sp^signed       annealed    ratio
+     17            417            336          381.2    0.881
+     41            161             80          158.0    0.506
+     73            129             48           88.8    0.541
+     89             81              0           72.8    0.000
+     97             81              0           66.8    0.000
+    113             81              0           57.3    0.000
+    137             97             16           47.3    0.338
+    193             81              0           33.6    0.000
+    233             81              0           27.8    0.000
+    241             81              0           26.9    0.000
+    257             81              0           25.2    0.000
+    281             81              0           23.1    0.000
+    313             81              0           20.7    0.000
+    337             81              0           19.2    0.000
+    353             81              0           18.4    0.000
+    401             81              0           16.2    0.000
+  ... 101 primes;  SUM N_sp = 480  SUM annealed = 1526.8  ratio = 0.3144
+  primes with NO signed sporadic: 97/101
+
+C. SIGNED (+-1) CENSUS at n' = 16: char-0 floor = 3^8 = 6561,  annealed extra = 3^16/p
+      p     N_0^signed    N_sp^signed       annealed    ratio
+     17        2532161        2525600      2531774.1    0.998
+     97         443841         437280       443713.0    0.986
+    113         381281         374720       380886.4    0.984
+    193         223041         216480       223006.0    0.971
+    241         179217         172656       178589.9    0.967
+    257         187201         180640       167471.4    1.079
+    337         129809         123248       127715.6    0.965
+    353         124481         117920       121926.8    0.967
+    401         107569         101008       107332.1    0.941
+    433          99697          93136        99399.9    0.937
+    449          99105          92544        95857.8    0.965
+    577          75121          68560        74593.0    0.919
+    593          74049          67488        72580.4    0.930
+    641          68641          62080        67145.3    0.925
+    673          65217          58656        63952.7    0.917
+    769          58369          51808        55969.0    0.926
+  ... 49 primes;  SUM N_sp = 5502112  SUM annealed = 5676617.8  ratio = 0.9693
+  primes with NO signed sporadic: 0/49
+
