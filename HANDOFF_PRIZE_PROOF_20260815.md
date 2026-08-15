@@ -388,3 +388,50 @@ mechanisms for MCA, character sums (108 bits), heights (43 000×), automata (100
 own dynamics, the spin-glass toolkit, crystallography.
 
 **The prize is not proved.**
+
+---
+
+## 16. STATE AFTER ROUNDS 58–82 — **read this first**
+
+Full account: **`notes/SYNTHESIS_SESSION_58_82_20260816.md`** (supersedes §15).
+
+**Five theorems, every one a CLOSURE** — R-M (symmetry-extended Maxwell), **R-T** (the metric/
+tensegrity SDP has dual value *exactly* Johnson), **R-K** (every `K`-tuple moment threshold is
+Johnson), **R-I** (Shannon entropy says nothing about min-entropy), **R-A** (`ε_mca` is exactly
+alphabet-invariant, so no entropy quantity can be an MCA mechanism).
+
+**The localisation.** `RS[μ_n,k]` **is** `(RS[μ_{n/2},k/2])^{≡2}`; interleaving is free for `ε_mca`;
+the metrics differ by a factor in `[1,2]`. **Every factor of two — Johnson vs capacity, [GCXK25]'s
+loss, `α→α²`, `d₀ ≤ 2w` — is one metric distortion.** And `F^{-1}(δ) = 1−√(1−δ)` **is** that loss:
+the radii ladder is the un-fold orbit of capacity, a `t`-body argument costs `log₂t` un-folds, and
+Johnson is one un-fold, three times over.
+
+**The open half, in one sentence (R78):** *bound `|Λ(δ, L)|`, codewords within `δn` of a fixed line,
+by `ε*|𝔽|`, for `δ` up to Elias.* The chain to it is **loss-free** (each codeword is close to at most
+one line point), and its annealed value meets the budget at Elias to `4.8×10⁻⁷`.
+
+**The measurement (R81).** 226-cell parallel sweep of the rounding gap: populated at **exactly 2**
+cells, one rotation orbit each, both non-coset. R50's witness is the *unique* orbit at its cell; a
+second witness found at `(128,257,4,7)`. The orbit first moment passes across the transition
+(sharp between `0.011` and `0.20`, within 3–5×). **Ceiling: `p ≥ n+1` makes the gap empty by counting
+almost everywhere.**
+
+**Eight self-corrections**, including retracting R73 §2/§5 and R74 §3/§4 (the ledger sat *above*
+Elias, hence attack-side), R77's "1.011-body requirement" (t=1 suffices; it is slack), and R62 §3's
+center-manifold reading (it is *normally attracting*).
+
+**Four filters that retrodict every closure**: the Elias test, the `q`-free test, the incrementality
+test, the composition rule. **And: search the corpus's negative ledger before proposing a technique**
+— it pre-closed four routes this session.
+
+**Ranked next.** (1) Run the MCA recursion **set-to-set, never through a distance**. (2) Line decoding
+at `δ` not `2δ`, via the one-bad-`γ`-per-`S` lemma. (3) The rounding gap through E10/E11's exact
+recursion: *is `S₁ ≡ ∅` the only solution of the odd conditions?* (4) Profile entropy. (5)
+Two-out-of-three. **Named open sub-question**: R78's lemma is proved for `δ < 1/2` but measured to
+survive to `δ ≈ 0.69` — closing that extends the zero-loss chain to `ρ = 1/4`.
+
+**Do not re-enter**: the metric/SDP world, any moment order, Shannon inequalities, entropy mechanisms
+for MCA, the domain's dynamics, spin glass, crystallography, strange attractors in the fold;
+character sums (108 bits), heights (43 000×), automata (1000 bits).
+
+**The prize is not proved.**
