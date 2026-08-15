@@ -1,3 +1,6 @@
   selftest: random pair at (97,16,4,2) -> B = 57  (banked 57 for the R15 pair)
   selftest: sigma_J(16,4) = 4.000 (expect 4.000)  -> OK
 pool 1238 jobs pending (16 already done); budget 10.0 h on 7 procs
+  25 done, 3257s elapsed
+/usr/lib64/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-dwe7u5sa', '/mp-txm5q8te', '/mp-3vrjvjoz', '/mp-seg31dkw', '/mp-0wwf_uic', '/mp-2ogu9w5b'}
+  warnings.warn(

@@ -13,3 +13,7 @@ unstructured witnesses give d_min = B-1.
    97  16   4    3   9    21     20    20    1.000      35.6  no structure
   193  16   6    3   7    16     15    15    1.000      34.3  no structure
   257  16   4    2  10    85     84    84    1.000     134.4  no structure
+   97  16   4    1  11    97     96    96    1.000     139.6  no structure
+  113  16   4    2  10    83     82    82    1.000     131.2  no structure
+   97  12   4    2   6    26     25    25    1.000      50.0  no structure
+  193  16   8    3   5     7      6     6    1.000      19.2  no structure

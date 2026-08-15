@@ -440,3 +440,43 @@ MASS SPECTROMETER   n=32 w=1 a=2   (char-0; no prime sweep)
      p =      68449   carried by    64 pairs
      p =     156353   carried by    64 pairs
 ### CELL 32 1 3
+====================================================================================================
+MASS SPECTROMETER   n=32 w=1 a=3   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 1699110
+  char-0 crystals (band-vanishing at EVERY p) : 0
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         97   carried by 258096 pairs
+     p =        193   carried by 136416 pairs
+     p =        257   carried by 93984 pairs
+     p =        353   carried by 71808 pairs
+     p =        449   carried by 55920 pairs
+     p =        577   carried by 41472 pairs
+     p =        641   carried by 43008 pairs
+     p =        673   carried by 38256 pairs
+     p =        769   carried by 35568 pairs
+     p =        929   carried by 30672 pairs
+     p =       1153   carried by 23088 pairs
+     p =       1217   carried by 18720 pairs
+     p =       1249   carried by 20688 pairs
+     p =       1409   carried by 16848 pairs
+     p =       1601   carried by 14688 pairs
+     p =       1697   carried by 14112 pairs
+     p =       1889   carried by 13104 pairs
+     p =       2017   carried by 11424 pairs
+     p =       2081   carried by 12576 pairs
+     p =       2113   carried by 10272 pairs
+     p =       2273   carried by 12336 pairs
+     p =       2593   carried by 11424 pairs
+     p =       2657   carried by  8352 pairs
+     p =       2689   carried by  9840 pairs
+     p =       2753   carried by  8832 pairs
+     p =       3041   carried by  8256 pairs
+     p =       3137   carried by 12672 pairs
+     p =       3169   carried by  8544 pairs
+     p =       3329   carried by  7104 pairs
+     p =       3361   carried by  7488 pairs
+     p =       3457   carried by 12672 pairs
+     p =       3617   carried by  6912 pairs
+     p =       4001   carried by  9264 pairs
+     p =       4129   carried by 10848 pairs
+     p =       4289   carried by  5664 pairs
