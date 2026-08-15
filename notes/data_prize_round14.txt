@@ -1,0 +1,35 @@
+M1  independence ceiling (rank of the twisted constraint system)
+  n=16 k=8 s=2 t=6: L=8, 2L=16, predicted r_max = floor(2L/s) = 8
+    trial 0: first rank deficiency at r = ('sat', 8, 16); final ('sat', 8, 16)
+    trial 1: first rank deficiency at r = ('sat', 8, 16); final ('sat', 8, 16)
+    trial 2: first rank deficiency at r = ('sat', 8, 16); final ('sat', 8, 16)
+  n=32 k=2 s=6 t=24: L=30, 2L=60, predicted r_max = floor(2L/s) = 10
+    trial 0: first rank deficiency at r = 8; final ('sat', 15, 57)
+    trial 1: first rank deficiency at r = 8; final ('sat', 15, 58)
+
+M2  moment-method no-go, at the prize (banked s*, mu):
+  prize rate 1/2         q=2^255.0 s=4113   log2(q*mu)=    -30.6  excess=   156.2b
+      r_max = 2L/s =        254.9   r_needed =       1.71e+06   ratio =  6.72e+03   FAILS
+      criterion  s*log q = 1.049e+06 b   vs   excess = 156.2 b
+  prize rate 1/4         q=2^255.0 s=3358   log2(q*mu)=    -67.2  excess=   192.8b
+      r_max = 2L/s =        468.4   r_needed =       2.08e+06   ratio =  4.44e+03   FAILS
+      criterion  s*log q = 8.563e+05 b   vs   excess = 192.8 b
+  prize rate 1/8         q=2^255.0 s=2261   log2(q*mu)=    -15.9  excess=   141.5b
+      r_max = 2L/s =        811.6   r_needed =       3.31e+06   ratio =  4.08e+03   FAILS
+      criterion  s*log q = 5.766e+05 b   vs   excess = 141.5 b
+  prize rate 1/16        q=2^255.0 s=1409   log2(q*mu)=   +115.9  excess=     9.7b
+      r_max = 2L/s =       1395.4   r_needed =       5.19e+07   ratio =  3.72e+04   FAILS
+      criterion  s*log q = 3.593e+05 b   vs   excess = 9.657 b
+
+    and at measured small cells (beta = the measured max):
+  n=16,k=8,s=3           q=2^6.6   s=3      log2(q*mu)=     -1.1  excess=     2.7b
+      r_max = 2L/s =          5.3   r_needed =           39.7   ratio =      7.43   FAILS
+      criterion  s*log q = 19.8 b   vs   excess = 2.663 b
+  n=16,k=4,s=3           q=2^6.6   s=3      log2(q*mu)=     +0.3  excess=     2.2b
+      r_max = 2L/s =          8.0   r_needed =           72.5   ratio =      9.06   FAILS
+      criterion  s*log q = 19.8 b   vs   excess = 2.186 b
+  n=16,k=8,s=2           q=2^6.6   s=2      log2(q*mu)=     +6.4  excess=    -1.7b
+      r_max = 2L/s =          8.0   r_needed =       1.06e+11   ratio =  1.32e+10   FAILS
+      criterion  s*log q = 13.2 b   vs   excess = -1.66 b
+
+  runtime 0s
