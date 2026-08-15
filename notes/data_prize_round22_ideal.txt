@@ -1,0 +1,3 @@
+PRIZE ROUND 22 -- the ideal of the divisor image
+
+CELL q=97 n=16 k=4 sigma=2 t=10 L=12;  |Div_t| = C(16,10) = 8008;  ambient V = F^4
