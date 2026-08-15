@@ -1,7 +1,8 @@
 # THE PRIZE, RIGOROUSLY — ROUND 58: the symmetry-extended Maxwell rule, and the family it hands us
 **2026-08-15.** The item registered in R57 §5 and carried at the top of the handoff. Fowler &
 Guest's rule refines `f − ss = s − C` into an equation between **characters** of the symmetry group.
-It does four things here, and the fourth is the first result in this arc that moves a prize number.
+It does four things here. **The fourth is corrected in §8 — see R59 §8: the family was already in
+the corpus and no prize number moves.**
 
 > **1. It proves R57's law** — which R57 had only verified — and refines it per irreducible
 > representation: the unique floppy mode is always the **totally symmetric** one (rotation), and the
@@ -17,11 +18,11 @@ It does four things here, and the fourth is the first result in this arc that mo
 > divides by `n`; and the exponent is `w`, not `s−2`. Measured at `s = w+3`, where the two forms
 > differ by a factor `p`: **R58's form is within `5×` at every cell, R51's is off by `183–1603×`.**
 >
-> **4. It hands over a new construction.** [ABF26] **Cor C.7 — the antipodal family — is the `g = 2`
+> **4. It identifies a construction.** [ABF26] **Cor C.7 — the antipodal family — is the `g = 2`
 > case of a `C_g` family**, `(G,r,g−1)`-useful with `|F| = C(s/g−1, ρs/g)`. One-line proof, no
-> characteristic or field-size condition, verified end-to-end against Lemma C.5. At the prize's
-> parameters it **doubles the depth below capacity at all four rates**, lowering the `δ*` upper bound
-> at three of them.
+> characteristic or field-size condition, verified end-to-end against Lemma C.5. **CORRECTED (§8):
+> this class is already banked as the corpus's `G_E` (`UMIN.NOGO.COSET.CLASS`), which further proves
+> the next doubling is a no-go. No `δ*` moves; what survives is the identification with Cor C.7.**
 
 ---
 
