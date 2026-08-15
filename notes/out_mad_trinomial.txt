@@ -1,0 +1,20 @@
+THE CRYSTALLOGRAPHER'S EXPERIMENTAL INSTINCT, RUN AS A PROOF PROCEDURE.
+
+Faced with a phase ambiguity one dataset cannot resolve, a crystallographer collects at
+several WAVELENGTHS -- isomorphous replacement, MAD.  Our wavelength is the prime p.  A
+configuration invisible at EVERY p is characteristic-zero, hence periodic (R-C); one
+invisible at a single p is an accident.  So 'vary the wavelength' IS the char-0/mod-p
+separation, and Theorem R-F already says the accidents live at finitely many primes.
+
+Run: the R48 trinomial decision procedure across a wide sweep of wavelengths.
+A single splitting anywhere would be a counterexample of size w+2.
+
+n = 16:  17 primes tested, p = 17 .. 881
+      w  s=w+2  d0  open?  sum of (a,b) pairs  total splittings
+      4      6   8    YES             3887825                 0
+      5      7   8    YES             3887825                 0
+      8     10  16    YES             3887825                 0
+      9     11  16    YES             3887825                 0
+     10     12  16    YES             3887825                 0
+     11     13  16    YES             3887825                 0
+     12     14  16    YES             3887825                 0
