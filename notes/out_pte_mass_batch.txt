@@ -352,3 +352,16 @@ MASS SPECTROMETER   n=16 w=4 a=5   (char-0; no prime sweep)
      p =        433   carried by    40 pairs
   RIGIDITY THRESHOLD  P(16,4,5) = 433   => for every p > 433 the only band-vanishing pairs are crystals
 ### CELL 16 4 6
+====================================================================================================
+MASS SPECTROMETER   n=16 w=4 a=6   (char-0; no prime sweep)
+  disjoint pairs scanned (0 in A gauge) : 630630
+  char-0 crystals (band-vanishing at EVERY p) : 0
+  candidate sporadic lines (p = 1 mod n, p > n):
+     p =         17   carried by  4632 pairs
+     p =         97   carried by    48 pairs
+     p =        113   carried by    48 pairs
+     p =        193   carried by    48 pairs
+     p =        353   carried by    48 pairs
+     p =        577   carried by    48 pairs
+  RIGIDITY THRESHOLD  P(16,4,6) = 577   => for every p > 577 the only band-vanishing pairs are crystals
+### CELL 16 5 6

@@ -188,17 +188,23 @@ def selftest():
 def report():
     rows = [json.loads(l) for l in open(OUT)] if os.path.exists(OUT) else []
     good = [r for r in rows if "error" not in r and r.get("ratio")]
+    # B <= q+1 always: only q+1 directions exist.  The five-term model omits that cap, which
+    # makes every sigma = 1 cell look like a huge under-shoot.  Cap it here.
+    for r in good:
+        r["model_capped"] = min(r["model"]["max"], r["q"] + 1)
+        r["ratio"] = r["maxB"] / r["model_capped"]
+        r["saturates_q1"] = r["maxB"] >= r["q"] + 1
     print(f"rows {len(rows)}  usable {len(good)}  errors {len(rows) - len(good)}")
     if not good:
         return
     good.sort(key=lambda r: -r["ratio"])
     print("\nTOP 20 by maxB/model")
     print(f"{'q':>6} {'n':>3} {'k':>3} {'sig':>4} {'t':>3} {'x=s/sJ':>7} {'rho':>6} "
-          f"{'maxB':>7} {'model':>10} {'ratio':>7}")
+          f"{'maxB':>7} {'model^':>10} {'ratio':>7} {'sat':>4}")
     for r in good[:20]:
         print(f"{r['q']:>6} {r['n']:>3} {r['k']:>3} {r['sigma']:>4} {r['t']:>3} "
-              f"{r['x']:>7.3f} {r['rho']:>6.3f} {r['maxB']:>7} {r['model']['max']:>10.1f} "
-              f"{r['ratio']:>7.3f}")
+              f"{r['x']:>7.3f} {r['rho']:>6.3f} {r['maxB']:>7} {r['model_capped']:>10.1f} "
+              f"{r['ratio']:>7.3f} {'SAT' if r['saturates_q1'] else '':>4}")
     print("\nratio by position x in the window (decile bins)")
     bins = {}
     for r in good:
