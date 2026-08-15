@@ -1,0 +1,36 @@
+n=16 k=8 q=97: three codes, identical parameters
+
+=== s=2, t=6: mu = C(n,t)q^-s = 0.8511, entropy floor q(1-e^-mu) = 55.59 ===
+  RS / smooth mu_16: E[B] = 54.633  (floor 55.59)   max_random =  65   hill-climb max =  68
+  RS / random pts  : E[B] = 54.533  (floor 55.59)   max_random =  65   hill-climb max =  71
+  random linear    : E[B] = 53.008  (floor 55.59)   max_random =  66   hill-climb max =  74
+    structured family on smooth     : B =  56  spine = 0
+    structured family on random-pts : B =  49  spine = 0
+
+=== s=3, t=5: mu = C(n,t)q^-s = 0.0048, entropy floor q(1-e^-mu) = 0.46 ===
+  RS / smooth mu_16: E[B] =  0.492  (floor  0.46)   max_random =   3   hill-climb max =   3
+  RS / random pts  : E[B] =  0.458  (floor  0.46)   max_random =   3   hill-climb max =   4
+  random linear    : E[B] =  0.467  (floor  0.46)   max_random =   3   hill-climb max =   4
+    structured family on smooth     : B =   0  spine = 0
+    structured family on random-pts : B =   0  spine = 0
+
+  runtime 1165s
+
+=== DECISIVE: same parameters (n=16,k=4,q=97), same MDS-ness,
+    only the DOMAIN differs (smooth mu_16 vs random 16 points) ===
+  smooth domain: x^8 takes 2 values -> genuine mu_8 cosets of sizes [8, 8]
+  random points: x^8 takes 9 values -> class sizes [1, 1, 2, 2, 2, 3, 2, 1, 2]  (no subgroup structure)
+
+  s=3 t=9: mu=1.253e-02  floor=1.208
+    smooth  : E[B]= 0.960 (floor 1.208)   STRUCTURED family B =  16
+    randpts : E[B]= 1.160 (floor 1.208)   STRUCTURED family B =   2
+
+  s=4 t=8: mu=1.454e-04  floor=0.014
+    smooth  : E[B]= 0.000 (floor 0.014)   STRUCTURED family B =  16
+    randpts : E[B]= 0.000 (floor 0.014)   STRUCTURED family B =   0
+
+  s=5 t=7: mu=1.332e-06  floor=0.000
+    smooth  : E[B]= 0.000 (floor 0.000)   STRUCTURED family B =  16
+    randpts : E[B]= 0.000 (floor 0.000)   STRUCTURED family B =   0
+
+  runtime 102s
