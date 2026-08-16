@@ -234,13 +234,17 @@ meets the tube in `≤ ε*p` points or is correlated.*
 **Sufficient ladder (downstairs):** S1 list bound ⟸ S2 stratified apolar bound (strata
 `s ∈ [4,64]`; `s ≤ 3` by candidate 147-A) ⟸ **S3 the two-mechanism classification** (every
 excess-decomposition form is boundary-degenerate or cover-pulled — the geometric endgame) and,
-protocol-native, **S4 RG-rigidity — now SOLVED (R149)**: in the coefficient domain `fold_β(x^e) =
-β^{e mod 2}x^{⌊e/2⌋}` (bit-drop), so the fold-covariant families are exactly the **monomial
-clusters** `F_T` (T ⊆ exponents), folding by `T ↦ ⌊T/2⌋` with the R125 fiber recombination; the
-near-code ones are R147's border-rank strata (`|T∩high| = rung+1`), and their fibers union to the
-antipodal tower, **count `2^{126.895} < 2^{127}`** — derived, not posited. This reduces all-words
-safety (in the FRI-native framing) to **N4** alone: *a surviving attack must be fold-covariant*
-(per-round seed proved by Law 1; multi-round assembly + the CA↔MCA bridge open). **Upstairs:** U1
+protocol-native, **S4 RG-rigidity — classified at the family level (R149, corrected R150)**: in
+the coefficient domain `fold_β(x^e) = β^{e mod 2}x^{⌊e/2⌋}` (bit-drop), so **every** monomial
+cluster `F_T` is fold-covariant, `F_T → F_{⌊T/2⌋}` with the R125 fiber recombination; exponents
+merge at trie-collision time `msb(e⊕f)+1`; **high clusters are forever-high and trie width is
+monotone** (both proved) — the attack space is finite-dimensional and explicit at every level,
+with count ceiling `2^{126.895} < 2^{127}`. At the **word** level, a cluster word's fold-orbit is
+the explicit affine line `λ′_g(β) = A_g + B_g β`, and survival = incidence of that line with the
+good locus: **β-sweep (`B ∦ A`) survivable (C.5: 40/97 measured), β-freeze (`B ∥ A`, e.g.
+both-odd pairs) dead (0/96 measured)**. The remaining all-words content is **N4′**: the per-level
+incidence bound for these fold-lines — `ε_mca`-shaped one level down, iterating to a
+Johnson-provable base; self-similar, exact, in named coordinates. **Upstairs:** U1
 RSD (margin 2.85) ⟸ U2 = 140-A′ (rung 4, 122 bits of room) ⟸ U3 = the explicit shell-resultant
 non-divisibilities.
 
@@ -259,8 +263,8 @@ fold-covariance of any surviving attack (law 2's converse — what makes S4 the 
 | `δ*_{list}(m=1) = 126/256`, structured side | **RSD** (margin ~66 bits), same almost-all coverage |
 | char-0 qualitative all-words safety | **THEOREM** (Laurent), non-effective |
 | low-rank strata all-words safety (`s ≤ 3`, list ≤ 1) | **candidate** (147-A; normalization to pin) |
-| fold-covariant attack classification (S4) | **SOLVED** (149-A: covariant families = monomial clusters, count `2^{126.9} < 2^{127}`) |
-| full all-words safety (either challenge) | **OPEN** — residue 2, now reduced to N4 (+ CA↔MCA bridge) in the FRI frame |
+| fold-covariant attack classification (S4) | **family level SOLVED** (all clusters covariant; tries; monotone width; ceiling `2^{126.9}`); **word level = explicit affine-line incidence** (sweep/freeze dichotomy measured) [R149–R150] |
+| full all-words safety (either challenge) | **OPEN** — residue 2 = N4′: the per-level fold-line incidence bound (+ CA↔MCA bridge) |
 | unconditional given-field residual | **OPEN** — gap 99.6 bits (67.0 at rung 4) — residue 1 |
 
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
