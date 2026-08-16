@@ -548,13 +548,18 @@ prize's `μ_n`. Three items matter:
   research to extend the result to all `ρ ∈ (1/2,1)`, and to prove a similar result with the
   information rate positive and the relative radius less than 1."*
 
-> **[DERIV] That open problem is the prize's attack side.** The prize needs relative radius
-> `0.48828125/0.5 = 0.9765625 ∈ (2/3,1)` at rate exactly `1/2` — *"positive information rate and
-> relative radius less than 1"*, which [CW08] asked for in 2008 and could not do on the full
-> domain. **[KKH26] Cor C.7 answers it — on a smooth domain, using the antipodal structure that
-> `𝔽_q^*` does not usefully have at `n ≪ q`.** Worth recording: the corpus's attack side closes an
-> 18-year-old explicitly-posed question in the smooth-domain case, and the reason it closes there
-> and not on the full domain is exactly `−1 ∈ μ_n` with `n` small.
+> **[DERIV] That open problem is the shape of the prize's attack side.** The prize needs relative
+> radius `0.48828125/0.5 = 0.9765625 ∈ (2/3,1)` at rate exactly `1/2` — *"positive information rate
+> and relative radius less than 1"*. [CW08] could achieve positive rate only with relative radius
+> `→ 1` (their Thm 2), and constant relative radius only at rate `→ 1` (their Thm 3).
+>
+> **⚠ Corrected 2026-08-16 (see `notes/SUBAGENT_EXTERNAL_LEVERAGE_20260816.md` M6).** I first wrote
+> that [KKH26] Cor C.7 / the corpus's crystal *answers* this. That is too strong. **[CW08]'s question
+> is asymptotic in `n`**, and neither the crystal nor R125's word gives a family with relative radius
+> bounded away from 1 as `n → ∞`: R125's word has `δ/δ_min = (n−2)/(n+2) → 1`. What is true is the
+> weaker statement — at **fixed** `n = 256` the smooth domain supplies a constant-rate, relative-radius-
+> `0.9766` dense ball, which `𝔽_q^*` at `n ≪ q` does not, and the reason is `−1 ∈ μ_n` with `n` small.
+> **[CW08]'s asymptotic question remains open.**
 
 ### 9.5 Four techniques this framing actually suggests
 

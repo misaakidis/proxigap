@@ -11,7 +11,15 @@ not be handed to the literature:
 That is correct for a **generic** integral lattice. It is **false for `𝔭`**, and the reason is a
 theorem with a three-line proof.
 
-> ### A. THEOREM 132-A (proved here; rank-1 case = the corpus's AM–GM certificate)
+> ### A. THEOREM 132-A (rank-1 case = the corpus's AM–GM certificate)
+>
+> *Attribution, after the subagent's S1 check: every step is named. Present this as a corollary of
+> **Bost's Proposition 6.1** ([Bos96], quoted as Prop. 6.1 of Coulangeon, *On slopes of isodual
+> lattices*, arXiv:2206.00331 §6): "the automorphism group `Aut E` stabilizes the Grayson–Stuhler
+> filtration"; uniqueness of that filtration is Grayson [Gra84, Cor. 1.30] / Stuhler (1976). The
+> assembled statement below was **not found verbatim** in the literature, but it is a two-line
+> corollary of a recognised technique ([Bos96], [GR13], [CN20], [Rém19]) — **not new mathematics,
+> and that is exactly what makes the reduction citable.***
 >
 > Let `K = ℚ(ζ_N)`, `O = O_K = ℤ[ζ_N]`, `h = φ(N)`, and let `I` be **any** nonzero fractional ideal.
 > Then the lattice `ι(I) ⊂ ℝ^h` (coefficient embedding for `N = 2^k`; canonical embedding in
@@ -71,7 +79,7 @@ both equal it (if `A∩B = 0` the same computation gives `μ(A+B) ≥ μ_max` di
 maximal-slope saturated sublattices are closed under sum; ranks are bounded by `h`; therefore their
 sum `M₁` is the **unique maximal** one. ∎
 
-**Step 3 — `M₁` is canonical, hence `ζ`-invariant.**
+**Step 3 — `M₁` is canonical, hence `ζ`-invariant.** *(= Bost's Prop. 6.1.)*
 `M₁` was defined with no choices, from `L` alone. Any isometry `γ` of `ℝ^h` with `γL = L` permutes
 sublattices preserving rank and determinant, hence fixes `μ_max`, hence `γM₁ = M₁`. Multiplication
 by `ζ_N` is such an isometry: in the coefficient embedding it is the **negacyclic shift**
@@ -89,13 +97,20 @@ Therefore `μ_max = μ(L)`. ∎∎
   `‖r‖ ≥ p^{1/128}`, i.e. `‖r‖² ≥ p^{1/64} = 2^{3.984} = 15.83 → ≥ 16`. The corpus obtained this from
   AM–GM on the conjugates plus `|N(β)| ≥ p`; semistability delivers it as one line of a general
   statement, and extends it to every rank.
-- **Sharp.** `ℤ[i] ⊃ 𝔭 = (1+i)`: `det = 2`, `λ_1 = √2 = det^{1/2}` — equality. The numerics in §3
-  reach `1.0057` at rank 3, so the theorem is not merely true but *tight*: `𝔭` sits on the
-  semistability boundary, which is exactly why the rescaling is legitimate but not wasteful.
+- **Sharp, and exactly sharp at the prize's own field.** `ℤ[i] ⊃ 𝔭 = (1+i)`: `det = 2`,
+  `λ_1 = √2 = det^{1/2}` — equality. And for `ℚ(ζ_256)` itself: `‖ι_can(1)‖ = √128 = 11.3137` against
+  the threshold `det^{1/128} = (2^{448})^{1/128} = 2^{3.5} = 11.3137` — **equal to five decimals**.
+  `O_K` sits *on* the semistability boundary, not inside it. The numerics in §3 reach `1.0057` at
+  rank 3 for the same reason: the rescaling by `p^{−1/128}` is legitimate but has no slack to spare.
 - **The roots of unity do the work.** The argument needs `O = ℤ[μ_K]`, i.e. `K` cyclotomic. It fails
   otherwise, and *must*: for `K = ℚ(√d)`, `σ(O_K)` has `λ_1 ≤ ‖σ(1)‖ = √2` and `det = √disc`, so
-  `O_K` is **unstable for every `d ≥ 2`** — already at rank 2 (§3, teeth 2). Cyclotomic ideal
-  lattices are special, and the prize's `n = 2^8` is what makes them available.
+  semistability would need `disc ≤ 4` — **every real quadratic field is unstable**, already at rank 2
+  (§3, teeth 2; and this is a studied subject — Fukshansky, *Stability of ideal lattices from
+  quadratic number fields*, finds infinite families of both kinds).
+- **Balance is not a substitute.** Fukshansky's Lemma 1.1: all well-rounded lattices in `ℝ²` are
+  semistable, but **for every rank `≥ 3` there are infinitely many unstable well-rounded lattices**.
+  So R114-B (balance) does *not* deliver R132; only the `ζ`-orbit argument does. This also explains
+  retrospectively why 126-A needed balance *as an extra hypothesis* rather than deriving it.
 - **General `N`.** In the canonical embedding `|σ_j(ζ)| = 1` for every embedding, so `ζ·` is an
   isometry for all `N`, and `O_K = ℤ[ζ_N]` for all cyclotomic fields. The theorem holds for every
   `ℚ(ζ_N)`; `N = 2^k` merely makes the coefficient embedding a similarity of the canonical one.
@@ -163,9 +178,22 @@ below 1 somewhere in 12 lattices × 7 ranks; a vacuous one would have shown larg
 
 ## 5. What this does **not** do
 
-- **It does not improve the unconditional bound.** RSD's *theorem* needs `t ≥ 10(log n+2) ≈ 68.5`
-  against our `t = 1.855`; pushing it up with the standard `ρ_s(L)/s^n` monotonicity gives
-  `(0.5392·68.52)^{128}·1.5 = 2^{666.5}`, far worse than R119's `2^{102.46}`. Applying 132-A to
+- **It does not improve the unconditional bound — and the subagent quantified exactly how far off
+  we are.** At `(n,s) = (128, 0.5392)` we land in **RSD24 Theorem 1.3 case 2**, `ρ_s ≤ (Cst)^{n/2}`
+  with `st = 36.95`: the proved bound is **`≥ 2^{333.2}` against the `7.21` needed** (the conjecture
+  would give `1.00518`). Case 1 of that theorem applies only for `s ≤ 1/t = 0.0146`, 37× too small.
+  Scale-free: we need the smoothing ratio `η* ≲ 1.85`, RSD prove `≤ 68.52`, and the truth for
+  `ℤ^128` is `1.243`.
+  > **So closing the gap means improving the reverse-Minkowski constant from `Θ(log n)` to
+  > `Θ(√log n)` — which is essentially the conjecture itself, not a corollary of it.**
+  No post-2017 improvement to `10(log n+2)` was found. Kominers flags that the principal obstruction
+  in exactly this intermediate regime is the existence of **local maxima** of Gaussian mass (HMTVZ,
+  IMRN 2023), so soft arguments will not work here. Two further routes died: RSD26's shell bound
+  gives `Θ_{ι(𝔭)} ≤ 1.0055` at our nome but is **vacuous**, since `ι(𝔭) ⊆ ℤ^{128}` makes the
+  unweighted comparison trivially true — all content must come from the covolume `p`, and there the
+  nome returns to `0.505` where the shell series diverges. Also, the standard `ρ_s(L)/s^n`
+  monotonicity applied to RSD's theorem gives `(0.5392·68.52)^{128}·1.5 = 2^{666.5}`, far worse than
+  R119's `2^{102.46}`. Applying 132-A to
   `𝔭𝔭'` (norm `p²`, so `s_1 = 0.09583`) inside R119's coprime step gives `ρ(𝔭𝔭'∖0) = 0` to machine
   precision — which identifies R119's bound exactly:
   `½·128·log₂θ(e^{−π/2σ²}) = ½·204.9254 = ` **`102.4627`**, i.e. R119 *is* the one-step coprime
@@ -185,16 +213,24 @@ conjecture"* rather than *"assume a determinant-weighted inequality nobody has s
 **the `d = 2` rung provably carries no attack**, so the ladder terminates at `d = 1` and
 `δ* = 1−ρ−2/n = 0.4921875` is the attack half's final answer.
 
+**The trade, priced.** 126-A and the RSD conjecture are *not* the same statement (same-nome-with-
+`det`-multiplier versus different-parameter-no-multiplier), and at our nome **126-A is about seven
+orders of magnitude stronger** (`8.9e−80` against `7.7e−73`). Since §5 needs only `≤ 7.21` and RSD
+delivers `1.00520`, the swap is free here; it would not be free for anything downstream that used
+126-A's *strength* rather than its conclusion, and nothing in the corpus does.
+
 ## 6. Fences
 
-§1 is a proof, not a measurement, and I believe it is correct; the three inputs are standard (Stuhler
-submodularity — confirmed at source by the subagent as SD thesis Lemma 2.2.1; existence of the
-canonical/HN filtration; `ℤ[ζ_N] = O_K`). **I have not yet confirmed whether the statement is already
-in the literature** — Grayson's *Reduction theory using semistability* II computes canonical
-filtrations of rings of integers and may well contain it; a subagent is checking (S1–S6, sent this
-round). If it is known, the reduction only gets more citable. §1 Step 1's discreteness claim and Step
-2's `A∩B = 0` sub-case are stated, not written out in full detail. §3's `s`, `θ` and margin were
-recomputed from `q` independently of R111. §4 enumerates short vectors up to `C·det^{2/h}` with
+§1 is a proof, not a measurement. **The subagent checked it line by line and confirmed it, and
+found every step named**: Step 2 is Stuhler (1976) = SD thesis Lemma 2.2.1; Step 1's uniqueness is
+Grayson [Gra84, Cor. 1.30]; **Step 3 is Bost's Proposition 6.1**, quoted at source from Coulangeon
+arXiv:2206.00331 §6, where the "`Aut` acts irreducibly ⟹ semistable" argument is also run. The
+assembled statement was **[NOT FOUND]** verbatim, so it should be presented as a corollary of Bost,
+not as new. §1 Step 1's discreteness claim and Step 2's `A∩B = 0` sub-case are stated, not written
+out in full detail. §3's `s`, `θ` and margin were recomputed from `q` independently of R111.
+**Quantifiers checked (S3):** RSD24 Thm 1.2 requires only `det(L') ≥ 1` (not covolume 1); "stable"
+(`det(L) = 1` *and* `det(L') ≥ 1`) is their separate definition and is the one the **conjecture**
+uses — `L̃ = p^{−1/128}𝔭` satisfies it, so the application is legitimate. §4 enumerates short vectors up to `C·det^{2/h}` with
 `C = 6, 3, 2.2` and minimises over the shortest `20/16/12` of them, so it is an **upper** bound on
 the true minimum over sublattices — it can refute semistability but not confirm it; the value is that
 it did not refute it on 12 ideal lattices while refuting it on 10/10 controls. §B's conclusion is

@@ -361,11 +361,17 @@ does not resolve the 2008 Cheng–Wan question.
 
 ## What I could not establish
 
-1. **[UNVERIFIED, and it is the decisive item for M2]** Whether arXiv:2605.25126 or arXiv:2606.03482
-   already conjectures "`ℤⁿ` maximises Gaussian mass among **integral** lattices of fixed rank". I
-   read this in a search summary, not at source. If they state the *unweighted* version, M2 is a
-   strengthening worth writing up; if one of them states a **covolume-weighted** version, M2 is
-   subsumed. **Read both before doing anything with M2.**
+1. ~~**[UNVERIFIED, and it is the decisive item for M2]**~~ **RESOLVED 2026-08-16 — both read at
+   source; see `notes/SUBAGENT_SEMISTABILITY_20260816.md` §S4(a).** arXiv:2606.03482v2 (Kominers)
+   states verbatim: *"Regev and Stephens-Davidowitz conjectured that the integer lattice maximizes
+   Gaussian mass among **integral** lattices of a given rank"* — the **unweighted** form, and it is
+   attributed to RSD. arXiv:2605.25126 is a shell-equality classification, not a `Θ` bound. **Neither
+   states a covolume-weighted form. M2's status is unchanged and its verdict stands: the
+   `det`-weighted strengthening is [NOT FOUND] in the literature, and it remains the one live
+   candidate of the six.** New exact reference obtained for the unweighted conjecture's proved
+   fragments: [RSD26] *A simple proof of a reverse Minkowski theorem for integral lattices*,
+   **J. Number Theory 279 (2026) 256–266** (shell bound `N_{=k} ≤ 2C(n+2k−2,2k−1)`, integral
+   lattices, no stability hypothesis).
 2. **[UNVERIFIED]** Whether Fukshansky–Petersen or the sequel state well-roundedness for arbitrary
    fractional ideals (not just `O_K`). The `O_K` case is verified at source.
 3. **[NOT FOUND]** Any source stating the class-group certificate of M4's contrapositive

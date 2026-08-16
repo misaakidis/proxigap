@@ -225,8 +225,16 @@ quantifier: **structured words versus all words.**
 
 > `Σ_l (−1)^l e_l(B)·Ĝ(b−l+i) = 0`, `i = 0..j−1`, where `Ĝ` is the DFT of `g_v = v·w_v`.
 
-So `max_w|Λ|` is **the maximum number of the `C(n,b)` points `(e_1(B),…,e_b(B)) ∈ 𝔽_p^b` on a
-codimension-`j` affine subspace** — an incidence problem on the symmetric-function image.
+So `max_w|Λ|` is bounded by the number of the `C(n,b)` points `(e_1(B),…,e_b(B)) ∈ 𝔽_p^b` on a
+codimension-`j` affine subspace — an incidence problem on the symmetric-function image.
+**[CORRECTED, R133]** This is an *upper bound*, not an identification: the criterion counts subsets,
+and `#subsets = Σ_{c∈Λ}C(agree(w,c),k+j) ≥ |Λ|`. The incidence maximum is the trivial **ceiling
+`C(n,b)`, attained exactly on the code** — for `w = P ∈ 𝒞`, `Ĝ(m) = n·P_{n−m−1}` is supported on
+`{n−k,…,n−1}`, precisely the complement of the window `{0,…,n−k−1}` the criterion reads, so every
+condition is vacuous while `|Λ| = 1` (measured at `n=16`, `j=1,2,3`: `11440/11440`, `8008/8008`,
+`4368/4368` subsets against `|Λ| = 1`). **The incidence route is closed unless `w ∉ 𝒞` is imposed,
+and with it nothing has been reduced.** R125's `715` is *not* affected: measured, its subset count
+and its distinct-codeword count are both exactly `715`.
 At `j=1` the optimum is the word `w = x^{n−1} + x^k`, family `{A : ∏_{u∉A}u = const}`, size exactly
 `C(n, n−k−1)/n` (verified: 715, 66, 8398 at `n=16,12,20`). The factor `1/n` exists because
 `e_b(B) = ∏_{u∈B}u ∈ μ_n` takes only `n` values; **every other `e_l` ranges over `𝔽_p`, so the bonus
