@@ -442,7 +442,153 @@ LANDING §11 says: *"any safety theorem [beyond Johnson] must come with new list
 
 ---
 
-## 9. Fences
+## 9. Addendum — the underlying NP problem, read at source
+
+*Added on request. Round 27 identified this thread from search summaries and flagged "neither paper
+was read at source". Both are now read at source; two of its claims sharpen, one may need
+correcting, and a third paper it never saw is the important one.*
+
+### 9.1 The problem has a name, and it is R125's object verbatim
+
+**[GGG16]** V. Gandikota, B. Ghazi, E. Grigorescu, *NP-Hardness of Reed–Solomon Decoding, and the
+Prouhet–Tarry–Escott Problem*, **arXiv:1611.03069** (FOCS 2016). Read at source. Its Definition 2.3:
+
+> **Symmetric Subset-Sum, `SSS(d)`.** Given `A = {a_1,…,a_N} ⊆ 𝔽` distinct, an integer `k`, and
+> `E_1,…,E_d ∈ 𝔽`: decide whether some `S ⊆ A` with `|S| = k` has `e_i(S) = E_i` for all `i ∈ [d]`.
+
+**That is Round 125 §A, verbatim**, with `A = μ_n`, `k = b`, `d = j`, and coordinate-pinning
+relaxed to arbitrary linear conditions. [GGG16] Lemma 2.4 is the reduction `SSS(d) → RS-BDD(d)`;
+their Lemma 2.2 maps an `SSS(d)` instance on `N` points of size `k` to an RS code of length `N+1`,
+dimension `k−d+1`, at radius `(N−K)−d`. `MSS(d)` (prescribed power sums) `≡ SSS(d)` by Newton's
+identities whenever `char 𝔽 = Ω(d!)`. So:
+
+> **The underlying decision problem is `RS-BDD(d) ≡ SSS(d) ≡ MSS(d)`, and the prize's list-size
+> question is its counting version `#SSS(j)` at `A = μ_n`.** `d` is exactly the corpus's surplus:
+> radius `(N−K)−d` errors, so `δ = 1−ρ−d/n` and **the prize's binding rung `δ = 0.48828125` is
+> `d = 3`.**
+
+### 9.2 The ladder, with all four thresholds at the same place
+
+**[DERIV, arithmetic]** at `n = 256`, `k = 128`, `p ≈ 2^255`:
+
+| `d` | `δ = 1−ρ−d/n` | what sits there |
+|---|---|---|
+| **1** | 0.4960938 | ML-decoding radius. **[GV05]** NP-hard (`A` as input). Mean list size crosses 1 (R121: `log₂ mean = −3.34`). **Cheng–Wan's DL barrier begins** — their threshold "least `t` with `C(n,t)/q^{t−k} ≤ 1`" is `t = 129`, i.e. `d = 1`. Corpus attack already succeeds (R125 §1). |
+| **2** | 0.4921875 | **[GGG15]** NP-hard. Corpus's `δ* ≤ 0.4921875` sits exactly here. |
+| **3** | **0.4882812** | **[GGG15]** NP-hard — and `d = 3` was the *largest* surplus with a hardness proof before [GGG16]. **The prize's binding rung.** Corpus residue 2.85 bits. |
+| `≤ c·log N/log log N` | — | **[GGG16]** Thm 1.1 NP-hard, `K = N/2−d+1` (**rate exactly 1/2**), `\|𝔽\\| = 2^{poly(N)}`, `A` part of the input. **PTE is the stated barrier to going further.** |
+| `≈ 53` | 0.2929 (Johnson) | polynomial-time (**[GS99]**) |
+
+Four independent thresholds — ML decoding, the first-moment crossing, the Cheng–Wan discrete-log
+barrier, and [GV05]'s NP-hardness — **all land on `d = 1`**, because all four are the same counting
+inequality `C(n,t) ≷ p^{t−k}`. This is R121 §C's mean, rediscovered four ways in the literature.
+
+**⚠ Possible correction to Round 27 §2.** R27 concluded `σ_hard ≈ 5 ≪ σ_prize ≈ 2049–4113`, i.e.
+the prize is far outside the hardness window. That used `n = 2^20` and a δ\*-derived surplus. Under
+**this charge's parameters** (`n = 256`, `δ ≤ 1−ρ−3/n`) the surplus is `σ = d = 3`, which is
+**inside** [GGG15]'s window, not far above it. The two statements use different conventions for
+"the prize's radius"; whichever is authoritative, R27's inequality should not be quoted at
+`n = 256`.
+
+**What the hardness does and does not say — stated carefully.**
+- It **does not** forbid a combinatorial upper bound on `|Λ|`. `RS-BDD(d)` asks whether the list is
+  *non-empty*; the prize asks how *big* it is. No implication either way.
+- It **does** confirm R27 §1: a poly-in-`n` witness-enumeration engine is blocked, and this is a
+  hardness result, not an engineering gap.
+- **[DERIV] It is a second domain-blindness barrier, sharper than [GR06]'s.** [GR06] caps
+  domain-blind *methods* at Johnson. [GGG15]/[GGG16] say that at `d ≤ 3` — the prize's own rung —
+  the problem is NP-hard **once `A` is allowed to vary**. So any proof of a `d = 3` bound for `μ_n`
+  must consume arithmetic of `μ_n`; a uniform argument over evaluation sets cannot exist in
+  algorithmic form unless P = NP.
+- **The quantifier defect is identical to §1's.** [GGG16] needs `A` as input and `|𝔽| = 2^{poly(N)}`;
+  [BGM23]/[AGL24] need `A` random and `|𝔽|` huge. **The positive and the negative literatures fail
+  on the prize for the same reason: both quantify over the evaluation set, and the prize fixes it.**
+
+### 9.3 PTE — the corpus and the complexity literature are at the same barrier
+
+[GGG16] §1.1: extending Thm 1.2 past `d = ω(log N)` needs explicit PTE solutions of size
+`t = o(2^k)`, and none are known after 100 years; they cite **Erdős–Szekeres [ES59]** and
+**Borwein–Ingalls [BI94]** — *"problems about minimizing the norm of cyclotomic polynomials"*.
+
+The corpus's own residue is the same object: `notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md` and
+`notes/pte_bridge_and_pure_products.md` already identify block-free collisions
+`E_w(M) = E_w(M')` on `μ_n` as **generalized PTE solutions on `μ_n`**, and R98's archimedean
+`|N(β_d)| ≤ b^{n/4}` is an Erdős–Szekeres-type norm bound. So R27's headline stands and is now
+confirmed at source: *the two threads are at the same barrier from opposite sides.*
+
+**The new content is which way the barrier points.** The classical PTE folklore — that essentially
+all known ideal solutions are **symmetric** (obtained from an involution `x ↦ c−x`), with no
+asymmetric family found in 250 years — is, under the R125/`SSS` dictionary, **the exact analogue of
+the corpus's central open conjecture** ("no unstructured word beats the crystal", where the crystal
+is the antipodal involution `−1 ∈ μ_n`, R94/R98/R110). That is simultaneously:
+
+- **encouraging** — the conjecture is the μ_n-shadow of a statement that a large, old literature
+  believes and has tested hard; and
+- **discouraging** — the classical version is *itself open*, so an elementary proof of the corpus's
+  version would be surprising.
+
+### 9.4 The paper the corpus does not have: Cheng–Wan 2008, and its open problem
+
+**[CW08]** Q. Cheng, D. Wan, *Complexity of Decoding Positive-Rate Reed–Solomon Codes*,
+**arXiv:0802.1220**, ICALP 2008. Read at source. **Absent from the corpus** (grep for `0802.1220`
+and `positive-rate` returns nothing; the corpus has only the earlier `math/0405082` via a summary).
+Its `D = 𝔽_q` or `𝔽_q^* = μ_{q−1}` — **the full multiplicative group**, the structural cousin of the
+prize's `μ_n`. Three items matter:
+
+- **Thm 2 (explicit dense balls at positive rate).** For any `c ∈ (0,1)` there is a deterministic
+  `i^{O(1)}` algorithm outputting `q = Θ(i²log²i)`, `k = (c+o(1))q`, and `v ∈ 𝔽_q^q` such that the
+  ball of radius `q−k−q^{1/4+o(1)}` around `v` contains `exp(Ω(q))` codewords of `RS_q[q,k]`. This
+  is an **explicit large-list construction at constant rate on a full multiplicative domain** — the
+  full-domain analogue of the crystal. **Relative radius → 1**, so it lives at `d = q^{1/4+o(1)}`,
+  far above the prize's `d = 3`; and it needs `n = q`, whereas the prize has `n = 256 ≪ q = 2^255`.
+  **It does not threaten `δ* ≤ 0.4921875`.**
+- **Thm 3.** Relative radius any constant `ρ_rel ∈ (2/3,1)` with `q^i` codewords — but only at rate
+  `1−o(1)`.
+- **Their stated open problem, verbatim in substance:** *"It would be interesting for future
+  research to extend the result to all `ρ ∈ (1/2,1)`, and to prove a similar result with the
+  information rate positive and the relative radius less than 1."*
+
+> **[DERIV] That open problem is the prize's attack side.** The prize needs relative radius
+> `0.48828125/0.5 = 0.9765625 ∈ (2/3,1)` at rate exactly `1/2` — *"positive information rate and
+> relative radius less than 1"*, which [CW08] asked for in 2008 and could not do on the full
+> domain. **[KKH26] Cor C.7 answers it — on a smooth domain, using the antipodal structure that
+> `𝔽_q^*` does not usefully have at `n ≪ q`.** Worth recording: the corpus's attack side closes an
+> 18-year-old explicitly-posed question in the smooth-domain case, and the reason it closes there
+> and not on the full domain is exactly `−1 ∈ μ_n` with `n` small.
+
+### 9.5 Four techniques this framing actually suggests
+
+1. **Upgrade R125 §C from measurement to theorem, in two lines.** The "cheap" symmetric function is
+   `e_b(B) = ∏_{u∈B} u`, and in exponent coordinates it is `Σ_{i∈I_B} i mod n` — the **`ℤ/n`-grading
+   by exponent sum**. `Aut(𝒞)` acting by the cyclic shift `ζ` multiplies it by `ζ^b`, so the image
+   of the grading has size exactly `n/gcd(b,n)`. Hence **[DERIV]**: the R125 bonus is
+   `n/gcd(b,n)`, not `n`; it is `256` at `j=1` (`b=127`, `gcd=1`) and would be `128` at `j=2`
+   (`b=126`, `gcd=2`). And **there is exactly one such grading**, because the only small-image
+   invariants of `B` are characters of `μ_n` applied to `∏u`. This proves R125 §C's "exactly one
+   cheap symmetric function" rather than inferring it, and it makes a falsifiable prediction
+   (`gcd`-dependence) that is cheap to test at `n = 12, 16, 20`.
+2. **Use the `MSS ↔ SSS` dictionary deliberately.** [GGG16] Lemma 2.2 makes power sums and
+   elementary symmetric functions interchangeable whenever `char > Ω(d!)`; at the prize `d = 3` and
+   `p ≈ 2^255`, so the dictionary is free. The corpus's collision machinery lives in power sums
+   `E_w`; R125 lives in `e_l`. **R125 §D's open fence — "a dense `Ĝ` could beat the sparse
+   optimum" — should be re-run in power-sum coordinates**, where the corpus already has the
+   archimedean and Galois tools (R96, R98, R110) that the `e_l` coordinates lack.
+3. **Import the PTE constant, not the PTE size bound.** The size bound `t ≥ w+1` is just the MDS
+   bound and gives nothing. The Borwein–Ingalls constant `K_n` (`∏(z−u_i) − ∏(z−v_i) = K_n`) and
+   its forced prime divisors (Filaseta–Markovich, 2-adic valuations via Newton polygons) are the
+   part the corpus has only partially mined (`pte_bridge_and_pure_products.md` §33). The corpus's
+   R105 result ("`≤ 2^{−36.7}` of admissible primes are exceptional") is a *forced-prime-divisor*
+   statement in disguise; the PTE literature's version of it is sharper and worth transcribing.
+4. **Stop looking for a global certificate; the barrier predicts a sector union.** R99's
+   proof-complexity barrier (SoS_ℂ/PC_ℂ cannot capture divisibility) plus §9.2's hardness say a
+   single global bound is unlikely to be certifiable. The Spread Theorem already closes the main
+   sector; the framing predicts the safety proof must be **a finite union of sector-specific
+   certificates**, which is what the programme is in fact doing. That is a reason to keep going,
+   not to stop.
+
+---
+
+## 10. Fences
 
 - §2.2 is arithmetic on the corpus's transcription of ABF26 Thm 3.6; I did **not** open [AGL24]
   itself, so the constant `10ℓ/η` is taken on trust. If the true constant is `cℓ/η²` or similar the
@@ -464,4 +610,17 @@ LANDING §11 says: *"any safety theorem [beyond Johnson] must come with new list
   `ord(γ) ≥ k` or something weaker.
 - Every "[NOT FOUND]" in §3.3 is a statement that **my searches returned nothing**, not a proof of
   non-existence. Search was English-language web + arXiv/ePrint; no MathSciNet or zbMATH access.
+- §9: [GGG16] arXiv:1611.03069 and [CW08] arXiv:0802.1220 were read at source (PDF → text, clean).
+  **[GGG15]** (the `d ∈ {1,2,3}` predecessor) and **[GV05]** were **not** read at source — I take
+  their scope from [GGG16]'s own sentence *"Our results significantly extend [GV05, GGG15], which
+  only show NP-hardness for `d ∈ {1,2,3}`"*, and from [GGG16]'s statement that these results also
+  require exponential field size. The `d = 3` coincidence with the prize's binding rung therefore
+  rests on that sentence; **someone should read [GGG15] before the coincidence is relied on.**
+- §9.2's ⚠ is a flag, not a correction: I do not know which surplus convention Round 27 intended,
+  and the two are consistent if R27's `σ_prize` comes from a different `δ*`.
+- §9.3's "PTE folklore that ideal solutions are symmetric" is folklore as I state it — verified only
+  that [GGG16] cites [ES59, BI94] as the barrier, **not** that any source states the symmetry
+  folklore in that form. Treat as a hypothesis about the literature until checked.
+- §9.5 item 1 is a two-line derivation I believe but have not machine-checked; its `gcd(b,n)`
+  prediction is falsifiable at `n ≤ 20` with the corpus's existing exact-`|Λ|` tool (R121 §A).
 - **No bound on the prize is proved here. The prize is not proved.**
