@@ -1,0 +1,19 @@
+{"start": "round139 background", "tests": ["A tower nesting", "B 137-A LD"], "t": 0.0}
+{"test": "B", "m": 16, "mean_S": 141.64, "sd_S": 6.36, "skew": -0.268, "z": 33.33, "log2_P_norm": -807.9, "log2_shell": 82.3, "log2_Nm_bound": -725.6, "log2_qm_weight": -15.8, "t": 0.4}
+{"test": "B", "m": 18, "mean_S": 149.07, "sd_S": 6.26, "skew": -0.382, "z": 32.66, "log2_P_norm": -775.6, "log2_shell": 89.7, "log2_Nm_bound": -685.9, "log2_qm_weight": -17.7, "t": 0.9}
+{"test": "B", "m": 20, "mean_S": 155.69, "sd_S": 6.32, "skew": -0.36, "z": 31.29, "log2_P_norm": -712.3, "log2_shell": 96.7, "log2_Nm_bound": -615.7, "log2_qm_weight": -19.7, "t": 1.4}
+{"test": "B", "m": 22, "mean_S": 161.82, "sd_S": 6.22, "skew": -0.284, "z": 30.81, "log2_P_norm": -690.9, "log2_shell": 103.3, "log2_Nm_bound": -587.6, "log2_qm_weight": -21.7, "t": 1.9}
+{"test": "B", "m": 24, "mean_S": 167.36, "sd_S": 6.29, "skew": -0.38, "z": 29.57, "log2_P_norm": -637.0, "log2_shell": 109.6, "log2_Nm_bound": -527.3, "log2_qm_weight": -23.6, "t": 2.5}
+{"test": "B", "m": 26, "mean_S": 172.27, "sd_S": 6.31, "skew": -0.336, "z": 28.71, "log2_P_norm": -601.0, "log2_shell": 115.7, "log2_Nm_bound": -485.3, "log2_qm_weight": -25.6, "t": 3.1}
+{"test": "B", "m": 28, "mean_S": 176.63, "sd_S": 6.46, "skew": -0.346, "z": 27.38, "log2_P_norm": -546.9, "log2_shell": 121.5, "log2_Nm_bound": -425.5, "log2_qm_weight": -27.6, "t": 3.7}
+{"test": "B", "m": 30, "mean_S": 181.48, "sd_S": 6.28, "skew": -0.315, "z": 27.41, "log2_P_norm": -547.9, "log2_shell": 127.0, "log2_Nm_bound": -420.9, "log2_qm_weight": -29.6, "t": 4.4}
+{"test": "B", "m": 32, "mean_S": 185.73, "sd_S": 6.28, "skew": -0.301, "z": 26.72, "log2_P_norm": -521.1, "log2_shell": 132.2, "log2_Nm_bound": -388.9, "log2_qm_weight": -31.5, "t": 5.1}
+{"test": "B", "m": 34, "mean_S": 189.38, "sd_S": 6.28, "skew": -0.343, "z": 26.13, "log2_P_norm": -498.5, "log2_shell": 137.2, "log2_Nm_bound": -361.3, "log2_qm_weight": -33.5, "t": 5.8}
+{"test": "B", "m": 36, "mean_S": 193.01, "sd_S": 6.41, "skew": -0.388, "z": 25.06, "log2_P_norm": -458.9, "log2_shell": 142.0, "log2_Nm_bound": -316.8, "log2_qm_weight": -35.5, "t": 6.6}
+{"test": "B", "m": 38, "mean_S": 196.25, "sd_S": 6.42, "skew": -0.306, "z": 24.5, "log2_P_norm": -439.0, "log2_shell": 146.6, "log2_Nm_bound": -292.4, "log2_qm_weight": -37.4, "t": 7.4}
+{"test": "B", "m": 40, "mean_S": 199.89, "sd_S": 6.39, "skew": -0.375, "z": 24.06, "log2_P_norm": -423.4, "log2_shell": 151.0, "log2_Nm_bound": -272.5, "log2_qm_weight": -39.4, "t": 8.3}
+{"test": "B", "m": 42, "mean_S": 202.7, "sd_S": 6.4, "skew": -0.364, "z": 23.58, "log2_P_norm": -407.0, "log2_shell": 155.1, "log2_Nm_bound": -251.8, "log2_qm_weight": -41.4, "t": 9.1}
+{"test": "B", "m": 44, "mean_S": 205.76, "sd_S": 6.42, "skew": -0.376, "z": 23.02, "log2_P_norm": -388.1, "log2_shell": 159.1, "log2_Nm_bound": -229.0, "log2_qm_weight": -43.3, "t": 10.1}
+{"test": "A", "p": 1153, "word": "TOWER PREDICTION (antipodal sizes)", "list": 37, "profile": {"12": 28, "14": 8, "16": 1}, "t": 10.8}
+{"test": "A", "p": 12289, "word": "TOWER PREDICTION (antipodal sizes)", "list": 37, "profile": {"12": 28, "14": 8, "16": 1}, "t": 11.5}
+{"done": true, "t": 11.5}
