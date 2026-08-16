@@ -1,0 +1,97 @@
+# THE ANSWERS
+### The programme's answers to the two Grand Challenges, in their own terms
+**2026-08-16.** Companion to `THE_REDUCTION.md`. The challenges are quoted from the prize
+statement ([ABF26], ePrint 2026/680); parameters `𝒞 = RS[𝔽, μ_{256}, 128]`, `ρ = 1/2`,
+`ε* = 2^{−128}`, `|𝔽| = p ≈ 2^{255}`, `p ≡ 1 (mod 256)`. Status tags: **[PROVED]** (this
+programme, unconditional), **[RSD]** (conditional on the Regev–Stephens-Davidowitz stable-lattice
+conjecture, applicable by Theorem 132-A), **[OPEN]**.
+
+---
+
+## 1. The Grand MCA Challenge
+
+> *Determine the largest `δ*` such that `ε_mca(𝒞, δ*) ≤ ε*`.*
+
+### Answer: `δ*_mca = 125/256 = 0.48828125` — conditionally, with the following two-sided status.
+
+**Attack side (`δ > 125/256` ⟹ `ε_mca > ε*`): essentially PROVED.**
+For `δ ∈ (125/256, 126/256]` the agreement threshold is 130, and the C.5/C.7 ladder family at
+`t = 2` — all size-129 sets sharing a syndrome, `2^{251.66}` of them — exceeds `ε*|𝔽| = 2^{127}`
+by 124 bits. The attack is executable and was reproduced at `n = 16` with C.7's constants exact
+(R122–R123). Monotonicity in `δ` extends it upward. **[PROVED** in the programme's class framing,
+which is LANDING C.5–C.7's own**]**
+
+**Safety side (`ε_mca(125/256) ≤ ε*`): [RSD] on classes, [OPEN] in full.**
+At threshold 131 every coset-structured family is a syndrome class; Theorem B + Theorem 132-A +
+RSD give `max_λ N₃(λ) ≤ C(128,65)·1.0052 = 2^{124.16}` — **margin 2.85 bits**, robust for all
+`log₂ p ≥ 181` (R132). The remaining distance to a full proof:
+1. **[RSD]** itself — named, proved through rank 32 unimodular (Kominers 2026), open in general;
+   unconditionally the residual stands at `ρ_{0.505}(𝔭) ≤ 2^{102.46}` vs needed `2^{2.85}`.
+2. **[OPEN]** the all-words quantifier: that no *unstructured* word beats the classes. The exact
+   bookkeeping is R136's excess profile; the fold-induction scheme (R139) localises it to one
+   boundary lemma; nothing above Johnson is proved for any fixed domain, and R135 shows any proof
+   must extract ≈100 bits from the domain beyond its distance distribution.
+
+**Why exactly this value.** `n = 256` is the last power of two with `δ* = 1−ρ−3/n` rather than
+`1−ρ−2/n`: the `t = 2` crystal misses `2^{127}` by exactly the Gaussian normalisation
+`√(πn/4) = 2^{3.83}` (the availability law, R111). The design edges (`n ≈ log₂|𝔽|`, `ε*` two
+rungs' worth above the crystal, the MacWilliams fixed rate `ρ = 1/2`) all sit on this coincidence.
+
+---
+
+## 2. The Grand List-Decoding Challenge
+
+> *For a constant `m`, determine the largest `δ*` such that `|Λ(𝒞^{≡m}, δ*)| ≤ ε*·|𝔽|`.*
+
+### Answer (m = 1): `δ*_list = 126/256 = 0.4921875` — **one rung above the MCA answer**, conditionally.
+
+This split is new to the programme (found 2026-08-16, this round) and the reason is sharp:
+
+**Attack side (`δ > 126/256`): PROVED.** At threshold 129 the word `w = x^{n−1} + x^{k}` has
+`2^{243.66}` *distinct codewords* at agreement exactly 129 (R125's family; verified as a genuine
+list, 715 elements at `n = 16`, delta profile `{9: 715}`). `2^{243.66} > 2^{127}`. **[PROVED]**
+
+**Safety side (`|Λ(𝒞, 126/256)| ≤ 2^{127}`): [RSD] on the structured side, [OPEN] in full — with
+a ~66-bit margin instead of 2.85.** A list element at agreement 130 for a word with top
+coefficients `(1, −λ, ν)` requires its agreement set `S` (size 130) to satisfy **two** pinned
+symmetric conditions `e₁(S) = λ` **and** `e₂(S) = ν` — the `x^{129}` and `x^{128}` coefficient
+matches. So the `t = 2` list family is a *two-pinned class at `s = 130`*, exactly the object of
+the two-level Theorem A/B (R140–141): under RSD it is `≈ 2^{61}`, not `2^{251.66}`.
+**Measured confirmation** (`n = 16`): at the generic prime `p = 1153`, *every* tested word
+(~60: C.5 with matched `λ, ν`, R125 words, monomials) has an **empty** list at agreement ≥ 10,
+while at `p = 17` the best is 32 ≈ the background `C(16,10)/p² = 27.7` — identifying R122's "35"
+as a small-`p` background artifact, exactly as the two-pinned analysis predicts.
+
+**Why the two challenges differ by one rung.** The MCA attack at `t = 2` counts *sets* (no word
+must realise them simultaneously); the list attack at `t = 2` must realise them against one word,
+which costs a second symmetric-function condition, and R125's `μ_n`-fiber bonus — the only known
+way to win a condition for free — **is one-shot** (R125: `e_b(B) ∈ μ_n` has only `n` values;
+every other `e_l` ranges over `𝔽_p`). One free condition = one rung of difference.
+
+### Answer (constant m ≥ 2): conjecturally the same `δ* = 126/256`. [OPEN]
+
+Evidence: (i) interleaving with a common word does not square delta-profile lists (their agreement
+sets overlap in ≈ `τ²/n < τ` positions — R139's measured profiles); (ii) the fold embedding
+`(a,b) ↦ a(x²) + x·b(x²)` maps `Λ(RS[μ_{n/2}]^{≡2}, δ)` *injectively* into `Λ(RS[μ_n], δ)` — the
+`m = 2` challenge over `μ_{128}` embeds in the `m = 1` challenge over `μ_{256}` exactly, so
+interleaved structure is already priced into the plain answer one level up; (iii) [GGR11]
+Lemma 2.10 bounds the blow-up by constants for `δ` bounded away from `δ_min`. A proof for all
+constant `m` is open. ([Jo26]'s interleaving-stability would help but is unreviewed and is kept
+off the critical path — R141.)
+
+---
+
+## 3. The one-table summary
+
+| challenge | answer | attack side | safety: structured | safety: all words |
+|---|---|---|---|---|
+| MCA | **`125/256`** | [PROVED], `2^{251.66}` at `t=2` | [RSD], margin **2.85 bits** | [OPEN] |
+| list, `m=1` | **`126/256`** | [PROVED], `2^{243.66}` at `t=1` | [RSD], margin **~66 bits** (two-pinned classes `≈ 2^{61}`) | [OPEN] |
+| list, `m≥2` | `126/256` conj. | inherited | inherited + fold embedding | [OPEN] |
+
+Both answers are conditional on the same single named conjecture (RSD) for their structured
+sides, and on the same single open quantifier (all words past Johnson) for their full statements.
+The unconditional frontier: `ρ_{0.505}(𝔭) ≤ 2^{2.85}` (needed, MCA rung) against `2^{102.46}`
+(proved); the relaxed rung-4 form `ρ_{0.707}(𝔭) ≤ 2^{63}` (Open 140-A′) against `2^{133.8}`.
+
+**The prize — either challenge, fully — is not proved.**
