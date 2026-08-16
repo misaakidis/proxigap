@@ -234,10 +234,15 @@ meets the tube in `≤ ε*p` points or is correlated.*
 **Sufficient ladder (downstairs):** S1 list bound ⟸ S2 stratified apolar bound (strata
 `s ∈ [4,64]`; `s ≤ 3` by candidate 147-A) ⟸ **S3 the two-mechanism classification** (every
 excess-decomposition form is boundary-degenerate or cover-pulled — the geometric endgame) and,
-protocol-native, **S4 RG-rigidity**: classify the **line-towers** (`fold_β(ℓ_k) ⊆ ℓ_{k−1}` for
-all `β` — finite-dimensional linear algebra), show they are the C.5 hierarchy, count them
-(`≤ 2^{126.9}`, proved). **Upstairs:** U1 RSD (margin 2.85) ⟸ U2 = 140-A′ (rung 4, 122 bits of
-room) ⟸ U3 = the explicit shell-resultant non-divisibilities.
+protocol-native, **S4 RG-rigidity — now SOLVED (R149)**: in the coefficient domain `fold_β(x^e) =
+β^{e mod 2}x^{⌊e/2⌋}` (bit-drop), so the fold-covariant families are exactly the **monomial
+clusters** `F_T` (T ⊆ exponents), folding by `T ↦ ⌊T/2⌋` with the R125 fiber recombination; the
+near-code ones are R147's border-rank strata (`|T∩high| = rung+1`), and their fibers union to the
+antipodal tower, **count `2^{126.895} < 2^{127}`** — derived, not posited. This reduces all-words
+safety (in the FRI-native framing) to **N4** alone: *a surviving attack must be fold-covariant*
+(per-round seed proved by Law 1; multi-round assembly + the CA↔MCA bridge open). **Upstairs:** U1
+RSD (margin 2.85) ⟸ U2 = 140-A′ (rung 4, 122 bits of room) ⟸ U3 = the explicit shell-resultant
+non-divisibilities.
 
 **Necessary tests:** N1 condensate subcritical (holds, 2.85 bits); N2 the ternary sub-residual
 (genuinely necessary); N3 no mechanism-stacking (supported by the tower refutation); N4
@@ -254,7 +259,8 @@ fold-covariance of any surviving attack (law 2's converse — what makes S4 the 
 | `δ*_{list}(m=1) = 126/256`, structured side | **RSD** (margin ~66 bits), same almost-all coverage |
 | char-0 qualitative all-words safety | **THEOREM** (Laurent), non-effective |
 | low-rank strata all-words safety (`s ≤ 3`, list ≤ 1) | **candidate** (147-A; normalization to pin) |
-| full all-words safety (either challenge) | **OPEN** — residue 2 |
+| fold-covariant attack classification (S4) | **SOLVED** (149-A: covariant families = monomial clusters, count `2^{126.9} < 2^{127}`) |
+| full all-words safety (either challenge) | **OPEN** — residue 2, now reduced to N4 (+ CA↔MCA bridge) in the FRI frame |
 | unconditional given-field residual | **OPEN** — gap 99.6 bits (67.0 at rung 4) — residue 1 |
 
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
