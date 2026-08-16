@@ -178,8 +178,9 @@ special relative to the torsion arc.** The corpus's complete list of specialness
 boundary-hiding (rank at the poles; buys rungs one-per-rank-unit) and cover-pulling (the
 crystal). The safety half at rung 3 = *the stratified apolar problem*: for each border rank
 `s ∈ [4,64]`, essential torsion decompositions of `(g_s, g_{129−s})`-forms at length `≤ 125`
-number `≤ 2^{127}`. Candidate Theorem 147-A settles the strata `s ≤ 3` (list `≤ 1`; pending the
-apolarity normalization). The needed general input is **effective positive-dimensional torsion
+number `≤ 2^{127}`. **Theorem 151-A settles the strata `r ≤ a` at every rung `a` (list `≤ 1`, unconditional,
+verified — the first all-words statement above Johnson for a fixed smooth domain; sharp at the
+border-rank ladder, where the C.5 words sit at `r = a+1`).** The needed general input is **effective positive-dimensional torsion
 rigidity** — quantitative Laurent / effective Manin–Mumford for interval-spectrum varieties,
 uniform in the form — the variety-chirality partner of the point-chirality Bogomolov property
 (Amoroso–Dvornicich) that the attack half already uses. [R145, R147]
@@ -262,7 +263,7 @@ fold-covariance of any surviving attack (law 2's converse — what makes S4 the 
 | rung-4 closure `N₄ ≤ 2^{65.5}` | **RSD**, Jo26-free, margin 61.5 bits (141-A) |
 | `δ*_{list}(m=1) = 126/256`, structured side | **RSD** (margin ~66 bits), same almost-all coverage |
 | char-0 qualitative all-words safety | **THEOREM** (Laurent), non-effective |
-| low-rank strata all-words safety (`s ≤ 3`, list ≤ 1) | **candidate** (147-A; normalization to pin) |
+| low-rank strata all-words safety (`r ≤ a` at rung `a`, list ≤ 1) | **PROVED** (Theorem 151-A, Prony form; verified incl. far-from-code empty lists; sharp at the border-rank ladder) |
 | fold-covariant attack classification (S4) | **family level SOLVED** (all clusters covariant; tries; monotone width; ceiling `2^{126.9}`); **word level = explicit affine-line incidence** (sweep/freeze dichotomy measured) [R149–R150] |
 | full all-words safety (either challenge) | **OPEN** — residue 2 = N4′: the per-level fold-line incidence bound (+ CA↔MCA bridge) |
 | unconditional given-field residual | **OPEN** — gap 99.6 bits (67.0 at rung 4) — residue 1 |
