@@ -205,7 +205,45 @@ uniform in the form — the variety-chirality partner of the point-chirality Bog
 > point — the prize asks whether the semiclassical expansion of the fold instanton is one-loop
 > exact.
 
-## 6. Status ledger
+## 6. FRI, run: the protocol as geometry (three verified laws) [R148]
+
+FRI was executed at prize shape (`μ_16 → μ_8 → μ_4`, full challenge sweeps, exact distances):
+
+1. **Bad challenges lie ON the arc** (exact): a half-agreed pair collapses under folding iff the
+   challenge `β` equals the surviving arc point (measured: exactly one `β`, the predicted one).
+   Generic words have **zero** bad challenges out of `p`, and folding *increases* their distance
+   to capacity-max. FRI is sound because the verifier samples projection centers off a
+   measure-`n/p` torsion arc.
+2. **The attack is the RG-covariant solution** (exact): `fold_β(x^r − λx^{r−1}) =
+   y^{r/2} − (λβ)y^{r/2−1}` identically — the C.5 family is the self-similar family of the FRI
+   dynamics, surviving every challenge with the pinned value flowing `λ ↦ λβ`, and dying exactly
+   at the blind level the availability law predicts.
+3. **MCA is line–tube incidence**: the fold sends a word to a *line* in the downstairs space;
+   `ε_mca`-failure = a line carrying `> ε*p` points of the `δ`-tube of the code. The prize's MCA
+   challenge is an incidence theorem between affine lines and tubes around arc-secant strata —
+   generic lines miss the tube entirely (law 1); covariant lines run along it (law 2).
+
+## 7. Sufficient and necessary statements, in the frame [R148]
+
+**Equivalence spine:** `δ*_{mca} = 125/256` ⟺ crystal class + residual under budget — with the
+**ternary sub-residual bound necessary** and the full `ρ_σ(𝔭∖0) ≤ 6.2147` sufficient (the gap is
+only the Banaszczyk relaxation; both hold under RSD). `δ*_{list} = 126/256` ⟺ two-pinned classes
+`≤ 2^{127}` (Theorem 141-A machinery). Protocol-native: the prize = *every affine line either
+meets the tube in `≤ ε*p` points or is correlated.*
+
+**Sufficient ladder (downstairs):** S1 list bound ⟸ S2 stratified apolar bound (strata
+`s ∈ [4,64]`; `s ≤ 3` by candidate 147-A) ⟸ **S3 the two-mechanism classification** (every
+excess-decomposition form is boundary-degenerate or cover-pulled — the geometric endgame) and,
+protocol-native, **S4 RG-rigidity**: classify the **line-towers** (`fold_β(ℓ_k) ⊆ ℓ_{k−1}` for
+all `β` — finite-dimensional linear algebra), show they are the C.5 hierarchy, count them
+(`≤ 2^{126.9}`, proved). **Upstairs:** U1 RSD (margin 2.85) ⟸ U2 = 140-A′ (rung 4, 122 bits of
+room) ⟸ U3 = the explicit shell-resultant non-divisibilities.
+
+**Necessary tests:** N1 condensate subcritical (holds, 2.85 bits); N2 the ternary sub-residual
+(genuinely necessary); N3 no mechanism-stacking (supported by the tower refutation); N4
+fold-covariance of any surviving attack (law 2's converse — what makes S4 the right target).
+
+## 8. Status ledger
 
 | statement | status |
 |---|---|
