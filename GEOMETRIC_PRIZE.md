@@ -1,0 +1,231 @@
+# GEOMETRIC_PRIZE
+### The Proximity Prize as geometry: the stage, the shapes, the proved theorems, and the two residues
+**2026-08-16.** Companion to `THE_REDUCTION.md` (the analytic chain) and `THE_ANSWERS.md` (the
+formal answers). This document is the geometric frame: everything this session proved or
+measured, organised as shapes. Round references (R111–R147) point to `notes/`. Conventions:
+`𝒞 = RS[𝔽_p, μ_{256}, 128]`, `ρ = 1/2`, `ε* = 2^{−128}`, `p ≡ 1 (mod 256)`, `p ≈ 2^{255}`,
+`d = n−k−1 = 127`, agreement written `128 + a` (the rung `a`).
+
+---
+
+## 0. The thesis
+
+> The prize is a single rigidity question about **torsion points on two dual stages** — a torsion
+> arc on the rational normal curve (downstairs, char `p`) and an ideal lattice near a Clifford
+> torus (upstairs, char 0) — connected by a tower of double covers (the fold). Every attack ever
+> found is one of **two geometric mechanisms**: *hiding rank at the boundary of the torus* or
+> *pulling families back along the covers*. The prize's `ε*` sits exactly one loop above the
+> cover-pulled family, and the two open residues are the two dimensions of torsion rigidity:
+> **points** (heights, upstairs) and **varieties** (torsion cosets, downstairs).
+
+---
+
+## 1. The stage: three spaces and the tower connecting them
+
+**(i) `ℙ¹` and the torus.** The domain `μ_{256}` is the 256-torsion of `𝔾_m = ℙ¹ ∖ {0, ∞}`.
+The two missing points — **the boundary of the torus** — are where the domain is blind, and
+(§4) where the strongest attacks hide.
+
+**(ii) The torsion arc on the rational normal curve (downstairs).** The syndrome space of `𝒞` is
+the space of **binary forms of degree 127**; the parity-check columns are the points
+`[ℓ_x^{127}]`, `x ∈ μ_{256}` — 256 torsion points on the rational normal curve in `ℙ^{127}`.
+**MDS is the classical statement that the RNC is an arc** (any 128 points in general position),
+with a 2-adic refinement (§3.6). [R147]
+
+**(iii) The ideal lattice near the Clifford torus (upstairs).** The prime `𝔭 ⊂ ℤ[ζ_{256}]` in
+the coefficient embedding is a lattice in `ℝ^{128}` whose near-minimal vectors are **pinned to a
+thin shell around the Clifford torus** `(S¹(√m))^{64}` (Parseval `Σ_j|r(x_j)|² = 64m` + the norm
+floor `∏_j|r(x_j)|² ≥ p`; total log₂-slack `< 1` across all 64 moduli at the certificate).
+Short vectors of `𝔭` are **flat Littlewood polynomials**: ternary, flat on the geometric circle,
+vanishing on the arithmetic circle. `𝔭` is literally the kernel of the comparison map between
+the two circles. [R137]
+
+**(iv) The tower.** `x ↦ x²` is simultaneously: a degree-2 **covering of rational normal
+curves** `RNC_{127} → RNC_{63}` (downstairs), a **block-spin renormalization step** whose exact
+list/class recursions were verified operationally (715/715 lift, R139/R140), and descent on the
+2-adic tree whose boundary is the domain. Its exactness downstairs is **Maschke** (2 invertible
+mod `p`: the involution's Tate cohomology vanishes); upstairs **2 is the unique ramified prime**,
+so every rigidity statement lives at 2 (Vandermonde norms are 2-powers; `disc = 2^{896}`;
+forbidden flatness). One line: *the prize lives in the discrepancy between the 2-cohomology of
+the tower in char 0 (certificates) and its vanishing in char `p` (free folding for the
+adversary).* [R136, R139, R146]
+
+The one ring behind both stages: `RS_k` is an **ideal** of `𝔽_p[ℤ/n]` (spectral intervals are
+convolution ideals), `𝔭` an ideal of `ℤ[ζ_n]`; both rings are reductions of `ℤ[x]/(x^n−1)`,
+split by the same coincidence `p ≡ 1 (mod n)`. **The prize is one question — how many sparse
+elements can an ideal coset contain — asked on both sides of one reduction.** [R145]
+
+---
+
+## 2. The objects as shapes
+
+| object | its shape |
+|---|---|
+| a word `w` | a point of `ℙ^{127}` — a binary form `F` of degree 127 (its syndrome) |
+| a list element at agreement `128+a` | an **essential Waring decomposition** of `F`: length `≤ 128−a`, all nodes on the torsion arc, all coefficients nonzero (essential = divisibility-minimal apolar divisor; R133's "padding" degeneracy = non-essentiality) [R147] |
+| R125's interpolation criterion | the **apolarity lemma**: `F^⊥` is a complete intersection `(g_s, g_{129−s})`, and **`deg g₁ + deg g₂ = 129` is the MDS distance**; the product-fiber condition `∏T = const` is apolarity to `xy` [R147] |
+| an attack class `N(λ)` | a coset of the ideal lattice, weighted by a Gaussian (Theorem A); its bound is **Gaussian domination** = Banaszczyk = reflection positivity's first tool [R111, R146] |
+| the crystal | the **pullback along the RNC double cover** of the complete decomposition family downstairs; equivalently a **Bose condensate**: occupation `2^{124.149}` of one mid-dimensional flat whose induced sub-code is the folded RS [R145–R147] |
+| the kissing configuration (512) | one free `μ_{512}`-orbit = a **circulant frame whose Gram spectrum is the modulus profile on the circle** (verified exactly); 512 **symmetry-protected midgap states** in the spectral gap `[16, 126]` [R137, R146] |
+| the band `(Johnson, capacity)` | the **critical window of a packing-to-covering transition**; `δ*` is a finite-size crossover, the `1/n` rungs are level spacing [R146] |
+| `ε* = 2^{−128}` | one loop above the condensate: `√(πn/4) = 2^{3.83}` is the **one-loop determinant** around the antipodal saddle, and the 2.85-bit margin is what remains of it [R111, R146] |
+
+---
+
+## 3. The proved geometry (the theorem ledger, recast)
+
+**3.1 Semistability of the ideal lattice (Theorem 132-A).** For any fractional ideal `I` of
+`ℚ(ζ_N)`, every rank-`j` sublattice of `ι(I)` has `det ≥ det(ι(I))^{j/h}`. *Proof shape:* the
+Grayson–Stuhler filtration is canonical, hence invariant under the isometry `ζ·` (a signed
+permutation), hence an `O_K`-module, hence full-rank — a corollary of **Bost's Prop. 6.1**
+(Coulangeon §6). The rank-1 case is the product-formula certificate `‖r‖² ≥ p^{2/64} = 15.83`.
+Sharp *exactly* at the prize's own field: `‖ι(1)‖ = √128 = 11.3137 =` the threshold
+`(2^{448})^{1/128}` to five decimals. Consequence: `p^{−1/128}𝔭` is a **stable** covolume-1
+lattice, so the RSD conjecture applies verbatim, giving the residual `0.0052` against the needed
+`6.2147` — margin 2.85 bits, robust down to `log₂p ≥ 181`. Non-example: every real quadratic
+field is unstable (needs `disc ≤ 4`) — the roots of unity do real work. [R132]
+
+**3.2 Torus pinning and forbidden flatness.** Near-minimal vectors are torus-pinned (§1.iii),
+and exact flatness is forbidden **twice**: 2-adically (`β\barβ = m` forces `(β)(\barβ) = (m)`,
+divisible by the odd `𝔭` — impossible) and by rank (a flat profile makes the 512-orbit an
+orthogonal system in dimension 128). Frame corollary, measured: **single orbits cannot be tight
+frames — the frame defect *is* the profile variance — while multi-orbit shells approach
+tightness** (Welch ratios 1.010–1.024 at `h = 8`). Packing, in this problem, is
+**spectral-measure balancing on the circle**. [R137, R146]
+
+**3.3 The rung ladder is the border-rank stratification.** The second apolar generator lives in
+degrees `≥ 129 − s`, so an attack at rung `a` (support `≤ 128−a`) requires border rank
+`s ≥ a+1` — and extremal words minimize: `s = a+1` exactly. Measured at `n = 16`: random words
+have the generic rank; the R125 word is rank-degenerate **with its nodes at the poles** and its
+availability begins at exactly its rung. **The best attacks hide their rank at the boundary of
+the torus; each unit of hidden rank buys one rung.** The two Grand Challenges differ by exactly
+one rung (`δ*_{mca} = 125/256`, `δ*_{list} = 126/256`) because a *list* element at rung 2 must
+pin **two** coefficients of the form (`e₁` and `e₂` — the `x^{129}` and `x^{128}` matches) and
+the boundary/fiber bonus is **one-shot**: one free condition = one rung. [R125, R142, R147]
+
+**3.4 The fold recursion, exact.** `c(x) = a(x²) + x·b(x²)` agrees with `w` at both `±v` iff
+`(a,b)` agrees with `(w_e, w_o)` at `v²`: pair-agreement at level `n` **is** interleaved
+(`𝒞^{≡2}`) agreement at level `n/2`, in LANDING Def 2.9's error model, verified 715/715. Its
+two-level class form (rung 4) is exact and verified cell-by-cell; the level-2 factor is
+**certificate-killed** (`Σ_{m≥250} N_m q^m ≤ 2^{−57.9}` — halving dimension squares the
+certificate exponent), giving Theorem 141-A:
+`N₄ ≤ 2^{64.0}·ρ_{2^{−1/2}}(𝔭)`, hence `≤ 2^{65.5}` under RSD — the second-last rung closed
+conditionally with 61.5 bits of margin, Jo26-free. The nome law `q_t = 2^{−1/(t−2)}` is the
+coupling flow along the tower; **one rung back is the unconditional sweet spot** (gap
+99.6 → 67.0 bits; two rungs overshoot). [R139–R141]
+
+**3.5 The tower conjecture — refuted, and the refutation is geometric.** The full antipodal
+tower (`Σ_{j>64}C(128,j) = 2^{126.895}`, 0.105 bits under `ε*|𝔽|`) does **not** nest in one
+list: extremal profiles are **deltas** (`{9: 715}` exactly), and the lift preserves delta-ness
+(715/715 at exactly `2×9`). The condensate is sharp: all occupation at one level. [R139]
+
+**3.6 The 2-adic arc refinement.** Every consecutive-column minor of the `μ_{2^m}`-DFT is a
+Vandermonde whose entry-differences have 2-power norm — **no such minor vanishes mod any odd
+`p`**. The char-`p` accidents cannot live in the Vandermondes; they live in **Schur values**
+`e_l(B)` on arc subsets — which is where the apolarity criterion put them. Measured inversion:
+antipodal node-sets are the *best*-conditioned minors over `ℂ` (exact powers of 2); the crystal
+is archimedean-regular — **the attack is a mod-`p` coincidence on maximally well-conditioned
+shapes**. [R136]
+
+**3.7 Flats and code-side semistability.** The dictionary row completing 132-A: the
+**generalized Hamming weight hierarchy** `d_j = n−k+j` — MDS = the flattest slope profile =
+Harder–Narasimhan-extremality for codes. `r` list elements spanning `j` dimensions share
+agreement `≤ k−j` (decaying ceilings). Measured flat occupancy of the extremal 715-list:
+`F₁ = 1` (projectively generic), `F₂ = 9` = the Bézout scale — **`μ_n` is flat-generic at low
+dimensions; its genericity failure is one mid-dimensional condensate flat**, whose induced code
+is the folded RS. [R145]
+
+**3.8 Why pure incidence stops at Johnson (Lemma 144-B).** The full collision-moment hierarchy —
+all orders `r` — is void above Johnson, and `r = 2` was always its best case
+(`τ > n((n−d)/n)^{1/r}` is weakest at `r = 2`). Its weighted completion (the coset LP =
+"Banaszczyk for codes", exactly solved) loses `(4/3)^n`; the involution-refined (pair-profile)
+LP adds **nothing** (identical optima at `n=16`). **The ~100 domain bits are not in any
+symmetry-refined weight statistic — they are algebraic.** [R135, R144]
+
+**3.9 The almost-all-fields theorem (143-A, unconditional).** For all primes in
+`[2^{254}, 2^{256}]`, `≡ 1 (mod 256)`, outside density `≤ 2^{−101.7}`:
+`max_λ N₃(λ) ≤ 2^{127}`, hence (with the every-`p` rung-≤2 attacks) **the class-framing answer
+`δ*_{mca} = 125/256` is two-sided and unconditional on that set**. Geometric content of the
+proof: the divisor bound `#{P : r ∈ 𝔭_P} ≤ ⌊64log₂m/254⌋` is a **degree bound on arc-secant
+resultants**, whose `D = 0` band *is* the certificate; then exact `θ₃^{128}` shells + PNT + Markov.
+[R143]
+
+**3.10 The char-0 qualitative safety theorem (Laurent).** List membership is polynomial
+conditions on torsion points of `𝔾_m^N`; **Laurent's theorem** confines the solutions to
+finitely many maximal torsion cosets — the crystal-type families. *"Nothing beats the coset
+structures" is a theorem over `ℂ`, uniform in the word.* The gaps: effectivity (ESS-type counts
+are `deg^{poly(N³)}`) and the mod-`p` transfer against the `w`-union. [R145]
+
+---
+
+## 4. The two residues, as geometry
+
+**Residue 1 — upstairs (points).** For the *given* field: `ρ_σ(𝔭∖0) ≤ 6.2147`. Geometrically:
+`ρ_σ` is a function on the compact abelian group `Pic⁰(O_K)` (class group `2^{63.18}` extended by
+a 63-dim log-unit torus); primes **Hecke-equidistribute** on it; every proved statement is an
+average, and the prize evaluates at one point. The frozen-REM phase diagram (exact: entropy edge
+`m* = 126`, saddle `m_{ann} = 92`, `E[Z] = 2^{−114.07}` reproduced independently) shows the
+annealed mass sits entirely in typically-empty shells — **no moment method crosses from density
+to pointwise**. Physics form: the certificate opens a spectral gap `[16,126]`; units are the 512
+symmetry-protected midgap states; **RSD = "no accidental impurities in the gap" = "among stable
+flat tori, the cubic torus is hottest at every time"** (Kac's question in the needed category).
+Arithmetic tools cover `m ≤ 31` of the gap; the saddle sits at 92. Routes: RSD (margin 2.85);
+Open 140-A′ (`ρ_{0.707} ≤ 2^{63}`, gap 70.8, needing only `N_m ≤ 2^{m/2+66}` on `[20,400]`);
+or the explicit non-divisibilities `p ∤ 𝒩_m` (shell resultants). [R111–R143]
+
+**Residue 2 — downstairs (varieties).** The all-words statement: **classify the forms that are
+special relative to the torsion arc.** The corpus's complete list of specialness mechanisms:
+boundary-hiding (rank at the poles; buys rungs one-per-rank-unit) and cover-pulling (the
+crystal). The safety half at rung 3 = *the stratified apolar problem*: for each border rank
+`s ∈ [4,64]`, essential torsion decompositions of `(g_s, g_{129−s})`-forms at length `≤ 125`
+number `≤ 2^{127}`. Candidate Theorem 147-A settles the strata `s ≤ 3` (list `≤ 1`; pending the
+apolarity normalization). The needed general input is **effective positive-dimensional torsion
+rigidity** — quantitative Laurent / effective Manin–Mumford for interval-spectrum varieties,
+uniform in the form — the variety-chirality partner of the point-chirality Bogomolov property
+(Amoroso–Dvornicich) that the attack half already uses. [R145, R147]
+
+---
+
+## 5. The endgame, stated in the frame
+
+> **To prove the prize geometrically:**
+> 1. *(points)* Show the ideal-lattice point of `Pic⁰` is not an impurity: `ρ_σ(𝔭∖0) ≤ 6.2147`
+>    — via RSD (now applicable by semistability), or the shell inequality 140-A′, or the
+>    non-divisibility list. Unconditionally proved today for all but `2^{−101.7}` of admissible
+>    fields (143-A).
+> 2. *(varieties)* Show boundary-hiding and cover-pulling are the **only** specialness mechanisms
+>    at quantitative strength: every binary form of degree 127 has `≤ 2^{127}` essential
+>    torsion-node decompositions of length `≤ 125`, with the cover-pulled condensate
+>    (`2^{124.149}`) extremal — one loop (`2^{2.85}`) to spare.
+>
+> Both are torsion rigidity; the first is 0-dimensional (heights of arc points), the second
+> positive-dimensional (torsion cosets of decomposition varieties). The fold transports each
+> statement between levels exactly (Maschke downstairs, ramification-at-2 upstairs), the base of
+> the tower is inside Johnson (a theorem), and `ε*` was set at the one-loop value of the fixed
+> point — the prize asks whether the semiclassical expansion of the fold instanton is one-loop
+> exact.
+
+## 6. Status ledger
+
+| statement | status |
+|---|---|
+| attack sides, both challenges (`2^{251.66}` sets at `t=2`; `2^{243.66}` list at `t=1`) | **PROVED**, executable, every `p` |
+| `δ*_{mca} = 125/256` (class framing), almost all admissible fields | **PROVED unconditionally** (143-A, density `≤ 2^{−101.7}`) |
+| given-field class safety at `125/256` | **RSD** (margin 2.85 bits; RSD applicable by 132-A) |
+| rung-4 closure `N₄ ≤ 2^{65.5}` | **RSD**, Jo26-free, margin 61.5 bits (141-A) |
+| `δ*_{list}(m=1) = 126/256`, structured side | **RSD** (margin ~66 bits), same almost-all coverage |
+| char-0 qualitative all-words safety | **THEOREM** (Laurent), non-effective |
+| low-rank strata all-words safety (`s ≤ 3`, list ≤ 1) | **candidate** (147-A; normalization to pin) |
+| full all-words safety (either challenge) | **OPEN** — residue 2 |
+| unconditional given-field residual | **OPEN** — gap 99.6 bits (67.0 at rung 4) — residue 1 |
+
+**The prize, for a given field and in full quantifier strength, is not proved.** The geometry
+says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
+stages joined by a tower of double covers.
+
+---
+
+*Sources: rounds R111–R147 in `notes/PRIZE_PROOF_ROUND*.md`; the analytic chain in
+`THE_REDUCTION.md`; formal answers in `THE_ANSWERS.md`; experiments in `experiments/`. Fences
+and verification scope for every claim are in the respective round notes; candidate/measured
+items are marked as such above.*
