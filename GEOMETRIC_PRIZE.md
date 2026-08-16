@@ -223,6 +223,19 @@ FRI was executed at prize shape (`μ_16 → μ_8 → μ_4`, full challenge sweep
    `ε_mca`-failure = a line carrying `> ε*p` points of the `δ`-tube of the code. The prize's MCA
    challenge is an incidence theorem between affine lines and tubes around arc-secant strata —
    generic lines miss the tube entirely (law 1); covariant lines run along it (law 2).
+4. **FRI is an FFT with a randomized twiddle** [R154]: each fold is a butterfly stage with the
+   rotation replaced by one random global `β`; **the bad challenges are the honest twiddles**
+   (the twiddle alphabet *is* the torsion — Law 1 upgraded). The tower implements bit-reversal
+   one stage at a time: the R149 spectral tries and the domain-side crystal tower are
+   **bit-reversal duals**. The two attack mechanisms are the two twiddle-invariances: the
+   crystal has *zero angular content* (`p_odd ≡ 0` — nothing to destroy), the fiber has
+   *torsion-valued angular content* (`e_b ∈ μ_n` — mapped within its own value set,
+   `λ ↦ λβ`). Angular = archimedean chirality; radial = 2-adic chirality. One variable unifies
+   both halves: `H` (half-pairs) `= k(u)` (Theorem A's Gaussian energy) `=` the angular
+   deviation `=` the descent-escape parameter — the classes-side residual and the words-side
+   remainder are weighted counts over the same variable. Proposed lever: the **all-words
+   Banaszczyk** `Σ_c q^{H(c)} ≤` budget (the `q^H` weight is exactly what R144's unweighted LP
+   lacked).
 
 ## 7. Sufficient and necessary statements, in the frame [R148]
 
