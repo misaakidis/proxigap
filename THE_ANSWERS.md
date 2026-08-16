@@ -85,9 +85,14 @@ off the critical path — R141.)
 
 | challenge | answer | attack side | safety: structured | safety: all words |
 |---|---|---|---|---|
-| MCA | **`125/256`** | [PROVED], `2^{251.66}` at `t=2` | [RSD], margin **2.85 bits** | [OPEN] |
-| list, `m=1` | **`126/256`** | [PROVED], `2^{243.66}` at `t=1` | [RSD], margin **~66 bits** (two-pinned classes `≈ 2^{61}`) | [OPEN] |
+| MCA | **`125/256`** | [PROVED], `2^{251.66}` at `t=2` | **[PROVED for all but `≤ 2^{−101.7}` of admissible fields** (Thm 143-A)**]**; for a *given* field [RSD], margin **2.85 bits** | [OPEN] |
+| list, `m=1` | **`126/256`** | [PROVED], `2^{243.66}` at `t=1` | same almost-all coverage (inherited); for a given field [RSD], margin **~66 bits** | [OPEN] |
 | list, `m≥2` | `126/256` conj. | inherited | inherited + fold embedding | [OPEN] |
+
+**Theorem 143-A** (R143): by a first-moment over the prime window `[2^{254}, 2^{256}]` with the
+divisor bound `#{P : r ∈ 𝔭_P} ≤ ⌊64log₂‖r‖²/254⌋` (whose `D = 0` band *is* the norm certificate)
+and exact `θ₃^{128}` shell counts, the exceptional-prime density is `≤ 2^{−101.7}` —
+**unconditional**, every constant explicit.
 
 Both answers are conditional on the same single named conjecture (RSD) for their structured
 sides, and on the same single open quantifier (all words past Johnson) for their full statements.
