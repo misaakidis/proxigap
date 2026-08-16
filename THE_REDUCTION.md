@@ -127,8 +127,9 @@ Everything else in the attack half is settled. **This single number is the whole
 | 4 | **balance.** `β, ζβ, …, ζ^{h−1}β` are equinorm and independent, so `λ_1 = ⋯ = λ_h` | — | R114-B |
 | 5 | **class-group bound.** every unramified prime ideal has norm `≡ 1 (mod 256)`, so the only ideals of norm `< 257` are `𝔮_2^e`; with `h⁻(ℚ(ζ_{256})) = 10{,}449{,}592{,}865{,}393{,}414{,}737 = 2^{63.18}` and Chebyshev–Chebotarev | `λ_1² ≥ 18` off density `2^{−60.37}` | R115-A |
 | 6 | **density of bad primes.** each `r` kills `≤ log\|N(β_r)\|/log P` primes | `≤ 2^{−107.53}` | R111-C |
-| 7 | **best unconditional bound.** the coprime inequality `ρ_σ(A)ρ_σ(B) ≤ ρ_{σ√2}(A+B)ρ_{σ/√2}(A∩B)` applied to two conjugate primes (coprime, isometric, meeting in `𝔭𝔭'` of norm `p²`) | `ρ_σ(𝔭) ≤ 2^{102.46}` | R119 |
-| 8 | random-lattice value (heuristic) | `2^{−114.07}` | R111 |
+| 7 | **best unconditional bound.** the coprime inequality `ρ_σ(A)ρ_σ(B) ≤ ρ_{σ√2}(A+B)ρ_{σ/√2}(A∩B)` applied to two conjugate primes (coprime, isometric, meeting in `𝔭𝔭'` of norm `p²`) — exactly `½·h·log₂θ(e^{−π/2σ²})` with the second factor `= 1` | `ρ_σ(𝔭) ≤ 2^{102.46}` | R119 |
+| 8 | **semistability.** every rank-`j` sublattice of `𝔭` has `det ≥ p^{j/128}`; equivalently `p^{−1/128}𝔭` is a **stable** lattice of covolume 1. Proof: the maximal destabilising sublattice is canonical, hence invariant under `ζ·` (a signed permutation), hence an `O_K`-module, hence of full rank. **Item 1 is the rank-1 case.** | — | **R132** |
+| 9 | random-lattice value (heuristic) | `2^{−114.07}` | R111 |
 
 **Gap: `2^{102.46}` proved against `2^{2.64}` needed — 99.8 bits.**
 
@@ -138,7 +139,29 @@ units, class group — stop at `‖r‖² ≲ 16, 16.13, 31` respectively (R115 
 
 ---
 
-## 7. Step 4 — the conjecture that closes it [conjectured; heavily tested]
+## 7. Step 4 — the conjecture that closes it [conjectured]
+
+### 7a. The primary route: semistability + Regev–Stephens-Davidowitz [R132]
+
+> **Theorem 132-A (proved).** For `K = ℚ(ζ_N)` and any nonzero fractional ideal `I`, the lattice
+> `ι(I)` is **semistable**. In particular `L̃ := p^{−1/128}𝔭` has covolume 1 and every sublattice has
+> covolume `≥ 1` — it is *stable* in the sense of Shapira–Weiss / RSD / Kominers.
+
+This removes the one obstruction to handing §5 to the literature (the objection that rescaling to
+covolume 1 destroys stability is generic-lattice-true and **ideal-lattice-false**). The **named**
+RSD/Dadush conjecture — `ℤ^n` maximises `Θ_L(t)` over stable lattices, every `t > 0`; proved through
+rank 32 for integral unimodular `L` (Kominers, arXiv:2606.01347) — then applies verbatim at
+`s = σ/p^{1/128} = 0.539163`:
+
+> `ρ_σ(𝔭∖0) = ρ_s(L̃∖0) ≤ θ(e^{−π/s²})^{128} − 1 = ` **`0.00519854`** against the needed `6.2147` —
+> ### 10.22 bits of slack, and `max_λ N(λ) ≤ 2^{124.1565} < 2^{127}` with margin 2.8435 bits.
+
+Robust: the closure holds for every `log₂p ≥ 181.141`, so the prize's `255` has 74 bits of headroom.
+Verified numerically (12 ideal lattices, `N = 8,16,32`, ranks 1..7 — **0 violations**, ratios as
+tight as `1.0057`; controls: 10/10 random index-`p` sublattices violate, and non-cyclotomic ideal
+lattices are unstable at rank 2).
+
+### 7b. The alternative route: Conjecture 126-A [superseded on the critical path]
 
 > **Conjecture 126-A.** For an **integral** lattice `L` of rank `h` that is **balanced**
 > (`λ_1(L) = λ_h(L)`):
@@ -253,9 +276,13 @@ isometric).
 | 3 | Theorem A | **proved**; verified 44 primes |
 | 4 | Theorem B | **proved**; Banaszczyk standard |
 | 5 | residual `ρ_σ(𝔭∖0) ≤ 6.2147` | **exact restatement** |
-| 6 | items 1–7 | **proved**; items 5–6 are density statements about *most* primes, not the prize's field |
-| 7 | 126-A | **conjectured**; tested, never violated; sharp form implies an open conjecture |
+| 6 | items 1–8 | **proved**; items 5–6 are density statements about *most* primes, not the prize's field |
+| **7a** | **Theorem 132-A (semistability of `ι(I)`)** | **proved**; verified 12 lattices × 7 ranks, 0 violations; controls 10/10 violate |
+| **7a** | RSD/Dadush stable-lattice conjecture | **conjectured, named, external**; proved to rank 32 (unimodular). Closes §5 with 10.22 bits of slack |
+| 7b | 126-A | **conjectured**; tested, never violated — **no longer needed** for `𝔭` |
 | 8 | safety half | **open**; no theorem above `1−√ρ` |
 
-**The prize is not proved.** The attack half is reduced to §5, and §5 to §7. The safety half is
+**The prize is not proved.** The attack half is reduced to §5, and §5 to a *named external
+conjecture* — under RSD the `d = 2` rung provably carries no attack, so the ladder terminates at
+`d = 1` and `δ* = 1−ρ−2/n = 0.4921875` is the attack half's final answer. The safety half is
 untouched: the reduction says what it would take, not that it can be done.
