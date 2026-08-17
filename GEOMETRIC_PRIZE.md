@@ -344,6 +344,34 @@ chaotic set to lose information into. Three consequences:
   standing belief that short vectors of `𝔭` are flat Littlewood polynomials is *not* supported:
   they are flatness-typical.
 
+## 12. The elementary layer and the extremal classification [R171–R177]
+
+The criterion, in three lines: `⟨f,g⟩ = Σ_x f(x)g(x)x` is the dual pairing for `RS[μ_n,k]`, so
+the dual codewords supported on `S` are `P_T·h` with `T = μ_n∖S`, and **`w` agrees with a codeword
+on `S` iff `Σ_j c_j(T)·W_{j+1+l} = 0`, `l = 0…a−1`** — a *linear condition on the coefficients of
+a monic degree-`d` divisor of `X^n − 1`*. Everything below follows.
+
+- **The crystal, built (R172):** at rung 1, `|T|` is odd, so `P_T = (X−y₀)Q(X²)`; imposing the
+  `(n−k)/2` conditions `W_{2i+2} = y₀W_{2i+1}` makes every antipodal `T` valid — list
+  `C(127,63) ≈ 2^{125}`, hence `δ*_list ≤ 126/256`, with no Johnson bound. **Rung 2 dies by
+  parity:** `|T|` even ⟹ fully pairable ⟹ the two conditions force `deg W ≤ k+1` ⟹ the attack
+  collapses into the code.
+- **Proximity gaps are arc geometry (R171, Thm 171-A):** the syndrome map is linear and sends a
+  single error to a point of the moment curve, an **arc** (= MDS = maximal spark); hence if
+  `3t ≤ n−k` a line is fully `t`-close or has at most `t+1` `t`-close points — optimal constant.
+  The classical arguments are one family indexed by *order*; the prize is the `∞`-order version.
+- **The crystal is not unique (R174, classified in R177-B):** there are exactly `1+n` degree-2
+  pullback structures — the fold and `n` Joukowski/Chebyshev maps — because the Möbius stabiliser
+  of `μ_n` is **dihedral of order `2n`**. All the same size, all pure.
+- **Purity is the right functional (R176):** the T-count is maximised by a single spike (5005,
+  143× the crystal) whose list is **1**; in the *list* the crystal is isolated by ~6×. So
+  stability splits as **151-A/177-C (impure ⟹ list ≤ 1) [proved] + 174-A′ (pure and large ⟹
+  pullback) [open]**.
+- **Sierpiński, placed exactly:** the *count* is Pascal for all `1+n` crystals; the *invariant* is
+  "degree-2 Möbius pullback"; the dyadic/bit-reversal geometry is that invariant's shadow in the
+  **fold coordinate only** — the inversion crystals' basis `X^{m−i}(X²+c)^i` puts Pascal in the
+  change of basis instead. The hidden structure is the quotient, not the dyadic tree.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
 stages joined by a tower of double covers.
