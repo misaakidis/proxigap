@@ -87,9 +87,16 @@ carrying*:
 > `‖d‖₁ < 2m`", i.e. no ℤ-relation among the `αⁱ` with small support and small entries.**
 
 The certificate we have is ℓ² (`‖d‖² ≥ p^{2/h}`, from `|N(d)| ≥ p` + AM–GM) and yields only
-`m ≤ 3`. An ℓ¹ bound is a **sparse-relation statement**, and downstairs it is exactly the
-arc/MDS property: a short-support relation among the domain points is a degenerate configuration
-on the rational normal curve. This is the first time the safety-side input has been stated as a
+`m ≤ 3`. An ℓ¹ bound is a **sparse-relation statement**. ~~Downstairs it is exactly the arc/MDS
+property: a short-support relation among the domain points is a degenerate configuration on the
+rational normal curve.~~
+
+> **[STRUCK — R178 §2.]** That identification is **false**. The code's spark (MDS) holds for
+> *every* domain and *every* `p`, while small-support relations of `𝔭` genuinely exist for a
+> positive density of primes (R173b: 4/60 at `μ ≤ 4`), so the former cannot imply the latter.
+> They are different ℓ⁰ minima — one over `𝔽_p` about vectors `v(x)`, one over `ℤ` about
+> bounded integer coefficients. The certificate's real home is **sparse-resultant/height theory**
+> (`p | Res(D, Φ_256)` for sparse height-≤2 `D`), and it has **no downstairs counterpart**. This is the first time the safety-side input has been stated as a
 *sparsity* certificate rather than a minimum-distance one, and it explains why the ℓ²
 certificate has been so weak — it is measuring the wrong ball.
 
