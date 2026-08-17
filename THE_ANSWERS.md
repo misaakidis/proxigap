@@ -100,3 +100,27 @@ The unconditional frontier: `ρ_{0.505}(𝔭) ≤ 2^{2.85}` (needed, MCA rung) a
 (proved); the relaxed rung-4 form `ρ_{0.707}(𝔭) ≤ 2^{63}` (Open 140-A′) against `2^{133.8}`.
 
 **The prize — either challenge, fully — is not proved.**
+
+## 4. The two-gate conditional form [added R217, 2026-08-17]
+
+After the analytic campaign (rounds 187–216; syntheses `SYNTHESIS_SESSION_187_211`, notes
+R212–R216), the conditional content of both answers compresses to exactly two gates:
+
+> **(G1) The concentration gate** *(downstairs / all-words)*: no 16-point set `S ⊂ 𝔽_p` captures
+> more than `2^{66}` of the deterministic `2^{214}` band-residue incidences
+> `{(K, S) : S ⊆ roots(G_K)}` — equivalently, the crystal-band coset partition of the `±`-free
+> split locus has no heavy nonzero class. Measured true at `n = 16` with ~10 bits of room.
+>
+> **(G2) The unit-theta evaluation** *(upstairs / given field)*: the log-unit-lattice theta term
+> at the dualised temperature `t′ = 4.6` is below `log 7.18` at the given field's Hecke point.
+> Holds for all admissible fields outside an explicit `2^{−125}`-grade-measure neighbourhood of
+> the unit lattice on the log-unit torus (the Archimedean twin of 143-A's exceptional set).
+
+**Theorem (conditional).** (G1) + (G2) ⟹ both Grand Challenges at their exact values
+`δ*_mca = 125/256`, `δ*_list = 126/256`, via the proved reduction chains of rounds 111–216
+(upstairs: 189-A → 195-C → 197-B → 196-A → 191-A → 193-A → 194-B → 196-B → 211-A → 196-C;
+downstairs: 172 → 192-A → 198 → 199/200 → 201 → 202 → 203 → 204/205 (as corrected in R214) →
+215-A/B/C → 216-A/B → 217-A). Grade-level constants and the boundary strata are catalogued
+debts (see the round fences); the two gates are the entire conditional content.
+
+**The prize is not proved. It is two gates wide.**
