@@ -296,6 +296,28 @@ increment-space inverse-LO stability at `(1+2^{−2.85})`-precision, with rung 4
 Halász). Companion documents: `THE_ANSWERS.md`, `THE_REDUCTION.md`, `INTUITIONS.md`; rounds
 R111–R166 in `notes/`.
 
+## 10. The self-similar picture and the ℓ¹ correction [R167–R169]
+
+The safety half's geometry, in its final and most elementary form: the fiber landscape
+`λ ↦ N_m(λ)` is the counting measure of a **self-similar set with overlaps** — the IFS
+`x ↦ (x+ε)/α` with ternary digits, of which the Sierpiński gasket is the `α = 2` member and
+balanced ternary (`α = 3`) is the separated member. The fold is the IFS, the relations are the
+overlaps, **and the fiber is the multiplicity of the coding map**. Two consequences:
+
+- **The right norm is ℓ¹ (Thm 169-A, proved).** A same-weight collision needs an even number of
+  odd coordinates, and a relation `d` first collides at weight `μ(d) = ‖d‖₁/2` — not `‖d‖²/4`.
+  Fibers are exactly 1 below `½·min‖d‖₁`. This is the tiling/taxicab bound that gives
+  space-filling curves their bounded multiplicity, and it is exact at the threshold where the
+  ℓ² criterion is not. At prize scale it moves the fiber-1 range from `m ≤ 35` to `m ≤ 49`, and
+  it re-poses the needed certificate as a **sparsity** statement — *no ℤ-relation among the `αⁱ`
+  of small support and small entries* — whose downstairs form is the arc/MDS property.
+- **The two rungs are two frontiers of the same classical theory.** Rung 4 is Hochman's
+  exponential-separation theorem (our certificate *is* its hypothesis) awaiting effectivisation;
+  rung 3 is the `L^q, q → ∞` endpoint of Shmerkin's theorem, open even for Bernoulli
+  convolutions. A fourth anchor, and the sharpest: the last lattice spacing of the prize is the
+  gap between the **entropy dimension** and the **`L^∞` dimension** of a self-similar measure
+  with overlaps.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
 stages joined by a tower of double covers.
