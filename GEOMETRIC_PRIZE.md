@@ -318,6 +318,32 @@ overlaps, **and the fiber is the multiplicity of the coding map**. Two consequen
   gap between the **entropy dimension** and the **`L^∞` dimension** of a self-similar measure
   with overlaps.
 
+## 11. The dynamical frame [R170]
+
+The fold `f(z) = z²` is a **power map** — one of the three exceptional families whose Julia set
+is smooth, not fractal — and `J(f)` is the unit circle. **The FRI domain is `f^{−k}(1)`, the
+backward orbit of the fixed point**, which equidistributes to the Brolin–Lyubich measure of
+maximal entropy (Haar on the circle); equivalently the domain is the Fekete point set,
+`disc(xⁿ−1) = ±nⁿ`. *This is why the fold recursion is exact and lossless:* a power map has no
+chaotic set to lose information into. Three consequences:
+
+- **The fold is also a Newton map.** `N_{z²−1}(z) = (z+z^{−1})/2` is conjugate to `f` by the
+  Cayley transform, which carries the roots `{1,−1}` to `{0,∞}`. So the two Newton/Fatou basins
+  *are* the boundary strata, and the two attack chiralities have one dynamical name:
+  **Fatou-escape (boundary-hiding) versus Julia-covering (the crystal).** Degree 2 is the unique
+  degree where a Newton map is also a power map (Cayley 1879).
+- **The involution quotient is Chebyshev**, `T₂` on `[−1,1]`, and the quotient node set is
+  Chebyshev–Lobatto — the classical optimal interpolation nodes. The domain is LO-optimal
+  upstairs and Chebyshev-optimal on the quotient.
+- **The certificate is AM–GM on a discrete Mahler measure, and its looseness is exactly `e^γ`.**
+  Relations are sparse height-≤2 polynomials `D` with `p | Res(D,Φ_{2h}) = ∏_j D(ζ^j)`, and the
+  roots of unity are the fold's equilibrium sample, so `log|Res| = h⟨log|D|⟩`. Measured: the
+  index term `Res/p` is **1** (the shortest relation generates `𝔭`), so *all* the looseness is
+  the AM–GM flatness defect, whose value is the random-polynomial Mahler gap `e^γ = 1.781`.
+  **The ℓ² certificate route is thereby priced and closed at 0.83 bits/coordinate** — and the
+  standing belief that short vectors of `𝔭` are flat Littlewood polynomials is *not* supported:
+  they are flatness-typical.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
 stages joined by a tower of double covers.
