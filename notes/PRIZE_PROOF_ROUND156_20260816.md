@@ -5,19 +5,22 @@ pairs and `F ≤ 65`; (upstairs) the given-field residual. Brainstormed to verdi
 
 ## 1. The positivity framework is now COMPLETELY mapped — a no-go proposition
 
-> **Proposition 156-A (positivity proves exactly `n₂ = 0`).** Any coset-domination bound
-> (PD `f`, `Σ_{coset} f ≤ Σ_𝒞 f`) must give each doubly-nonzero pair weight `≤ O(1/p)`: the
-> code contains `~p^{128}` words that are type-2 at every pair, so a per-pair type-2 weight `C`
-> contributes `(pC)^{128}·p^{−...}`-scale `≈ (pC)^{128}/p^{128}`-normalized… precisely, the
-> full-type-2 bulk contributes `p^{128}C^{128}` to the code side, and the budget `2^{127}`
-> forces `C ≤ 2^{1}/p`. Consequently every list element is discounted by `p^{−n₂}`, and
-> converting weighted bounds to counts at slice `n₂ = s` costs `p^{s}` — vacuous for every
-> `s ≥ 1`. **The Kraft certificate (155-A) is the entire reach of the
-> positivity/coset-domination method**, and this is structural, not a failure of cleverness.
+> **Proposition 156-A (corrected scope, R157: positivity with PRODUCT certificates proves
+> exactly `n₂ = 0`).** Any *per-pair factorized* coset-domination bound must give the type-2
+> symbol weight `C ≤ 2/p` (the code's `~p^{128}` full-type-2 bulk against the `2^{127}` budget),
+> so factorized bounds discount every element by `p^{−n₂}` and count-conversion at slice `s`
+> costs `p^{s}` — vacuous for `s ≥ 1`. **The Kraft certificate (155-A) is the entire reach of
+> the *product* positivity method.**
+>
+> **Corrected (R157):** for **general** (profile-radial, non-product) certificates the argument
+> does *not* apply: the ball profiles satisfy `n₂ ≤ n₀ − 3` while every nonzero-codeword profile
+> satisfies `n₂ ≥ n₀ + 1` — **disjoint regions with a two-profile buffer** — so a general `f`
+> may vanish on all code profiles while majorizing the weighted ball. Whether the PD cone admits
+> such an `f` with small `f(0)` is exactly the weighted pair-LP question (run in R157).
 
-(The one-parameter kernel family `(2q, q, t)` is PD for `0 ≤ t ≲ q` and interpolates cleanly —
-`Σ_𝒞 f_t ≈ (2q + pt)^{128}`-scale — but the conversion always pays `p^{n₂}`. The middle band
-needs non-positivity mathematics.)
+(The one-parameter kernel family `(2q, q, t)` is PD for `0 ≤ t ≲ q`; product-form conversion
+always pays `p^{n₂}`. The middle band needs either non-product positivity — testable — or
+non-positivity mathematics.)
 
 ## 2. Three routes priced
 
@@ -82,7 +85,7 @@ of the "no third mechanism" principle (N3), now with every adjective a proved sl
 | `F ≥ 66` | **PROVED** (153-A descent) |
 | rank `≤ 3` | **PROVED** (151-A); candidate extension to `r ≲ 13` (§2c) |
 | classes, almost all fields | **PROVED** (143-A) |
-| positivity beyond `n₂ = 0` | **impossible** (156-A) |
+| *product* positivity beyond `n₂ = 0` | **impossible** (156-A); general PD open — the weighted pair-LP (R157) is the test |
 | pair-doubled ∩ high-rank ∩ incoherent, given field | = the class zone: **RSD** (2.85 bits) — the irreducible core |
 
 ## 6. Fences
