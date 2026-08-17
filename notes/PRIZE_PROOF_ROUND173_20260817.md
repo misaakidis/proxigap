@@ -48,8 +48,11 @@ Let `n = 256`, `k = h = 128`, and call `p` **admissible** if `p` is prime, `p �
 | 43 | `2^{248.3}` | `2^{240.3}` | `2^{−0.8}` | `m ≤ 43` (last nonvacuous) |
 
 **Validation.** The same first-moment count at `h = 16` predicts `min μ ≈ 5, 6, 7, 9` at
-`p ≈ 10⁶,10⁷,10⁸,10⁹`; R169b **measured** `4, 5, 7, 8` — tracking within 1 everywhere, and
-sitting just below the prediction exactly as a minimum-over-many-candidates should.
+`p ≈ 10⁶,10⁷,10⁸,10⁹`; R169b **measured** `4, 5, 7, 8` — tracking within 1 everywhere.
+*(R173b: the systematic `−1` is a ceiling-vs-median convention — the median of `min μ` sits where
+`λ = ln 2`, not `λ = 1`; recalibrated the predictor gives `4, 5, 7, 9`, exact on three of four.
+R173b also measures that the exceptional set is **real and the union bound tight to ~12 %**, so
+the densities above are approximately the true bad-prime densities.)*
 
 ## Where this leaves the tower
 
