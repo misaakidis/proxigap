@@ -107,20 +107,29 @@ After the analytic campaign (rounds 187–216; syntheses `SYNTHESIS_SESSION_187_
 R212–R216), the conditional content of both answers compresses to exactly two gates:
 
 > **(G1) The concentration gate** *(downstairs / all-words)*: no 16-point set `S ⊂ 𝔽_p` captures
-> more than `2^{66}` of the deterministic `2^{214}` band-residue incidences
+> more than `2^{98}`-grade of the deterministic `2^{214}` band-residue incidences
 > `{(K, S) : S ⊆ roots(G_K)}` — equivalently, the crystal-band coset partition of the `±`-free
-> split locus has no heavy nonzero class. Measured true at `n = 16` with ~10 bits of room.
+> split locus has no heavy nonzero class. *(Budget softened `2^{66} → 2^{98}` by the pair-level
+> mass law, R218.)* **Proved unconditionally: `N₁₆ ≤ 2^{105.2}`** (refined packing, R226-C:
+> `±`-freeness + node-root avoidance spent against R225-A's baseline) — the gate owes **≤ 7.2
+> bits**, characterized as one pencil-incidence statement (rigidity radius `32 → 38`; tails of
+> size 17–19 with Wronskian `S·(deg ≤ 2)` must be divisor-sparse, R226-D). Measured true at
+> `n = 16` with ~10 bits of room.
 >
-> **(G2) The unit-theta evaluation** *(upstairs / given field)*: the log-unit-lattice theta term
-> at the dualised temperature `t′ = 4.6` is below `log 7.18` at the given field's Hecke point.
-> Holds for all admissible fields outside an explicit `2^{−125}`-grade-measure neighbourhood of
-> the unit lattice on the log-unit torus (the Archimedean twin of 143-A's exceptional set).
+> **(G2) The unit-theta evaluation** *(upstairs)*, in two quantifier strengths (split R226):
+> **(G2-given)** — for the given field, the log-unit-lattice theta at `t′ = 4.6` is below
+> `log 7.18` at its Hecke point; *finitely certifiable* (truncation + AD-floored tail schema,
+> R226-E). **(G2-uniform)** — the same for every admissible field: holds outside an explicit
+> `2^{−125}`-grade-measure neighbourhood of the unit lattice on the log-unit torus (the
+> Archimedean twin of 143-A's exceptional set); sits at R211's knife edge (`1.93` vs `1.97`), so
+> only a sharp-constant page (189-B) or the effective-Hecke route (R225 §5) can close it.
 
 **Theorem (conditional).** (G1) + (G2) ⟹ both Grand Challenges at their exact values
 `δ*_mca = 125/256`, `δ*_list = 126/256`, via the proved reduction chains of rounds 111–216
 (upstairs: 189-A → 195-C → 197-B → 196-A → 191-A → 193-A → 194-B → 196-B → 211-A → 196-C;
 downstairs: 172 → 192-A → 198 → 199/200 → 201 → 202 → 203 → 204/205 (as corrected in R214) →
-215-A/B/C → 216-A/B → 217-A). Grade-level constants and the boundary strata are catalogued
-debts (see the round fences); the two gates are the entire conditional content.
+215-A/B/C → 216-A/B → 217-A, softened by 218, baselined by 225-A/226-C). Grade-level constants
+and the boundary strata are catalogued debts (see the round fences); the two gates are the
+entire conditional content.
 
 **The prize is not proved. It is two gates wide.**
