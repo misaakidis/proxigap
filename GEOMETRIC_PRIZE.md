@@ -372,9 +372,48 @@ a monic degree-`d` divisor of `X^n − 1`*. Everything below follows.
   **fold coordinate only** — the inversion crystals' basis `X^{m−i}(X²+c)^i` puts Pascal in the
   change of basis instead. The hidden structure is the quotient, not the dyadic tree.
 
+## 13. The placement layer: one LP at two scales, on one flag [R178–R186]
+
+The last arc turned outward, and the geometry closed into a single picture.
+
+- **The certificate is rank-1 stability.** After normalising `𝔭̃ = p^{−1/h}𝔭`, the AM–GM
+  certificate `‖d‖² ≥ p^{2/h}` *is* `λ₁(𝔭̃) ≥ 1` — the rank-1 case of 132-A's semistability. One
+  condition, two ranks. And `ℤⁿ` sits exactly on that stability floor (`λ₁ = 1`), so **RSD says
+  the worst stable packer is the hottest torus**; the prize's lattice sits a bounded `e^γ` above
+  the floor with the *same kissing number* (`2h`: one free Galois orbit versus the coordinate
+  cross), and its heat deficit is **one shell at two radii** — measured, `corr(λ₁², Θ) = −0.946`.
+  `e^γ` is thereby one constant with two signs: the cap on the certificate route (§11) and the
+  fuel for the RSD route. What the prize needs is **local RSD at one point with factor 7.18**
+  (Conjecture 181-A), verified at rank 8 with thin margin.
+- **Both open halves are sphere-packing LP.** The discrete side lives on the **Johnson scheme**
+  of the slice (Eberlein → Gegenbauer, the sphere), the continuous side in `ℝ^{128}`
+  (Hermite/Gaussian, Cohn–Elkies); both assert *the `n`-fold convolution of the 1-D case is the
+  maximum* — Sperner's middle layer discretely (the crystal **is** that layer, and `ρ = 1/2` is
+  what centres it), `θ₃ⁿ` continuously. The hinge is Vandermonde (`ΣC² = C(2n,n)` = the LO second
+  moment = a lattice count), the bridge is Banaszczyk, the joining limit Krawtchouk → Hermite —
+  which *is* Johnson's `√ρ`.
+- **Generic tools are priced and dead.** Extremal set theory is vacuous by 128 bits; the Li–Wan
+  sieve's expansion *is* Theorem A and its dense telescoping is measurably absent sparsely
+  (3.4× cancellation, not `√`; assembly 54× incoherent — the extremum is constructive
+  interference at `b = 0`); the ℓ⁰/sparse-flatness flank reproduces `e^γ` and closes. The
+  crystal meanwhile arrives independently from every formalism — Sperner layer, `b = 0`
+  interference (`70 = C(8,4)`, Lam–Leung), level-1 dyadic σ-algebra — the extremal
+  classification (177-B) is over-determined.
+- **The substrate is one flag.** `𝔽₂[ℤ/2^v] = 𝔽₂[u]/(u^{2^v})` is a local **chain ring** whose
+  unique composition series contains the fold kernels at the dyadic positions
+  (`x^{2^j}−1 = u^{2^j}`); the Boolean lattice, the additive CA, the Sierpiński gasket and the
+  Sierpiński curve are its containment order, regular nilpotent, multiplication table and flag
+  traversal. In char `p` the flag **shatters into `2^v` character lines** — the adversary's
+  freedom and the certificate's rigidity are the two reductions of one ℤ-algebra. The tower's
+  entropy ledger is exact (*emit one, drop the ruler*: `s₂(t+1) = s₂(t)+1−v₂(t+1)`), and the
+  `1+n` crystals are `1+n` space-filling curves permuted by the dihedral group — only the fold's
+  is the FFT/bit-reversal one.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
-stages joined by a tower of double covers.
+stages joined by a tower of double covers — now recognisable as the **discrete and continuous
+cases of one sphere-packing linear program** (174-A′ on the sphere, 181-A in `ℝ^{128}`), with
+R168's alignment/clique bound as the rung-4 combinatorial core.
 
 ---
 
