@@ -409,6 +409,37 @@ The last arc turned outward, and the geometry closed into a single picture.
   `1+n` crystals are `1+n` space-filling curves permuted by the dihedral group — only the fold's
   is the FFT/bit-reversal one.
 
+## 14. The analytic chain and the two completions [R187–R211]
+
+The final arc (analytic-only) proved twenty-six reductions ending at one object seen at its two
+places — the cyclotomic unit structure of `ℤ[ζ_{256}]`:
+
+- **Upstairs**: the ideal lattice is a free lattice field on `ℤ/h` (189-A); stability is
+  *automatic* (`Q_c ≥ |N|^{1/m} ≥ 1`, 195-C); the principal class is extremal (197-B); the
+  moduli of twists is a compact torus (Dirichlet, 196-A); Poisson makes the cold side
+  sufficient (191-A); the Gibbs variational principle plus floor localization (193-A/194-B)
+  reduce everything to the **floor layer = torsion × units × the `(1−ζ)`-chain** (196-B); the
+  budget is a theta of the **log-unit lattice**, convergent by Amoroso–Dvornicich (196-C), with
+  the exact defect law linear (`v_min ≈ (R−1)/m`, 211-A). Given field: closes for Hecke-typical
+  profiles with `e^{−9}`-grade room, exceptional measure `2^{−125}`-grade (210-B). Uniform:
+  saturates at the knife edge `1.93` vs `1.97` (211-B).
+- **Downstairs**: the fold transfer is exact and type-preserving (192-A) with the crystal as its
+  Vandermonde fixed point (198-A); the transfer reweights Prony nodes (199-A); balance is a
+  conserved quantity (200-A); the count is one linear form on subset-products (201-A); the
+  assembly reduces to Möbius-twisted subset-product fibers (202-B) with **local rigidity**
+  proved (203-B: differences ≤ 64 are antipodal exchanges) and **the crystal's fiber pure,
+  unconditionally** (205-B: `1+63 ≤ 2·(s/2)` — the rigidity threshold is the prize's own `d`);
+  fibers' skeletons live in a pinned 32-dim space (206-A); cliques cap at 32 modulo one
+  **torsion-evaluation determinant** (207-A), whose non-vanishing is a **parity of tropical
+  assignments on the dyadic tree** (208-B) — pure `v₂`-combinatorics in the chain ring, to which
+  the whole split locus degenerates mod `𝔮` (209-B).
+
+**The knife-edge triad**: the crystal margin (one loop, R111), the rigidity threshold
+(`d = 2(s/2)−1`, R205), the unit-shell budget (`1.93/1.97`, R211) — the prize sits exactly one
+loop above every structure found, three independent ways. **The two open gates**: the parity
+gate at the ramified prime 2; the regulator/covolume at the archimedean places — the two
+completions of one unit group, with the product formula between them.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
 stages joined by a tower of double covers — now recognisable as the **discrete and continuous
