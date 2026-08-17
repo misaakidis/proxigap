@@ -281,6 +281,21 @@ fold-covariance of any surviving attack (law 2's converse — what makes S4 the 
 | full all-words safety (either challenge) | **OPEN** — residue 2 = N4′: the per-level fold-line incidence bound (+ CA↔MCA bridge) |
 | unconditional given-field residual | **OPEN** — gap 99.6 bits (67.0 at rung 4) — residue 1 |
 
+## 9. Terminal synthesis [R150–R166]
+
+The campaign's last arc: **Kraft** (155-A: pair-spread elements satisfy `Σ2^{−H} ≤ 1`, the
+positivity method's entire yield); positivity **closed on both flanks** (156-A proof + the
+limit-cone infeasibility at `n ≥ 48`, whose generators are Pascal's row `(1,−2,1)`); the
+**Littlewood–Offord unification** (both terminal statements are max-fiber problems; the crystal
+is the Erdős/Sperner extremal = Pascal's middle layer; the certificate is Halász's dispersion
+input; fibers are exactly 1 for `m ≤ 3`); the **three-anchor placement** (RSD, effective
+Laurent, effective measure rigidity — one shared pointwise-vs-average edge, passing between the
+prize's last two rungs, one lattice spacing wide); and the closures with reasons (compression is
+categorically impossible in word space; the sharp-constant program is single-tracked to
+increment-space inverse-LO stability at `(1+2^{−2.85})`-precision, with rung 4 first via sparse
+Halász). Companion documents: `THE_ANSWERS.md`, `THE_REDUCTION.md`, `INTUITIONS.md`; rounds
+R111–R166 in `notes/`.
+
 **The prize, for a given field and in full quantifier strength, is not proved.** The geometry
 says exactly what remains: two torsion-rigidity statements, one per dimension, on two dual
 stages joined by a tower of double covers.
