@@ -14,6 +14,11 @@ The crystal works because antipodal `T` give `P_T = (X−y₀)·Q(X²)` — a fa
 is the set of divisors pulled back along the fold*, which is exactly the campaign's
 "cover-pulling" / R170's "Julia-covering" made literal.
 
+> **Attribution (added R175):** this pullback family is the corpus's **condensate**
+> (`notes/converse_condensate_2power.md`: *"the locator is a pullback along the `t`-fold FRI fold
+> `x ↦ x^{2^t}`"*, with a converse theorem and Lean files). §1 is a **rediscovery**; credit belongs
+> there. What is new below is §2.
+
 ## 2. The finding: `x ↦ −x` is not the only involution
 
 The Möbius maps preserving `μ_n` are the rotations `x ↦ ζx` and the **inversions `x ↦ c/x`**.
