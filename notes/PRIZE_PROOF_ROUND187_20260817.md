@@ -55,9 +55,12 @@ corpus: primes Hecke-equidistribute on it). For fixed `t`,
 
 `Θ(u) = Σ_{x∈𝔭} exp(−πt Σ_j e^{u_j}|x_j|²)`
 
-is a sum of log-convex functions of `u`, hence **log-convex on the torus coordinates**. So its
-maximum over any convex region is on the **boundary** — and the natural region is the *stable*
-region, whose boundary is "some sublattice has det 1", i.e. where the **Grayson–Stuhler
+~~is a sum of log-convex functions of `u`, hence log-convex on the torus coordinates~~
+**[STRUCK — R188 §2: each term is log-CONCAVE in `u` (the exponent is minus a convex function),
+the sum has no convexity either way, and measurement shows 262/400 midpoint violations. The
+max-on-wall conclusion itself is CONFIRMED empirically; the working mechanism is R182's one-shell
+dominance, not convexity.]** The maximum over the *stable*
+region sits on the **boundary** (measured, R188), whose walls are where the **Grayson–Stuhler
 filtration degenerates**. That sets up exactly the induction RSD's own proof uses: theta max
 pushed to a stability wall; on the wall a canonical sublattice splits off; recurse in lower rank;
 rank-1 base = `θ₃`. **For the ideal family the walls are `O_K`-submodules (132-A's argument), so
