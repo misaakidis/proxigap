@@ -106,15 +106,18 @@ The unconditional frontier: `ρ_{0.505}(𝔭) ≤ 2^{2.85}` (needed, MCA rung) a
 After the analytic campaign (rounds 187–216; syntheses `SYNTHESIS_SESSION_187_211`, notes
 R212–R216), the conditional content of both answers compresses to exactly two gates:
 
-> **(G1) The concentration gate** *(downstairs / all-words)*: no 16-point set `S ⊂ 𝔽_p` captures
-> more than `2^{98}`-grade of the deterministic `2^{214}` band-residue incidences
-> `{(K, S) : S ⊆ roots(G_K)}` — equivalently, the crystal-band coset partition of the `±`-free
-> split locus has no heavy nonzero class. *(Budget softened `2^{66} → 2^{98}` by the pair-level
-> mass law, R218.)* **Proved unconditionally: `N₁₆ ≤ 2^{105.2}`** (refined packing, R226-C:
-> `±`-freeness + node-root avoidance spent against R225-A's baseline) — the gate owes **≤ 7.2
-> bits**, characterized as one pencil-incidence statement (rigidity radius `32 → 38`; tails of
-> size 17–19 with Wronskian `S·(deg ≤ 2)` must be divisor-sparse, R226-D). Measured true at
-> `n = 16` with ~10 bits of room.
+> **(G1) The concentration gate** *(downstairs / all-words)*, final one-line form (R227-0d): for
+> every marked point `y₀` and 16-set `{σ_j} ⊂ μ_64`,
+> `#{T ⊂ μ_256, |T| = 63 : G_{P_T} ≠ 0, S | G_{P_T}} ≤ 2^{126}`-grade — equivalently, **no
+> nonzero coset of the crystal band contains `2^{68}`-grade divisors** (`N₁₆ ≤ 2^{68}`).
+> *(R218's softening to `2^{98}` was withdrawn by the balance audit R227-0: budget-critical
+> fibers are automatically resonant — balance is the fiber's entry fee, paid once by the
+> crystal, so every planted exotic carries full completion mass; the `2^{98}` demand survives
+> only on the dissonant stratum, where everything is light.)* **Proved unconditionally:
+> `N₁₆ ≤ 2^{105.2}`** (refined packing, R226-C: `±`-freeness + node-root avoidance) — the gate
+> is **≈ 37 bits wide (resonant stratum) / ≈ 7 bits (dissonant)**. Cluster structure: companions
+> over a core form the split locus of an explicit `(q−16)`-dim linear system; `M₁₇ ≤ 6`
+> (R227-A). Measured true at `n = 16` with ~10 bits of room.
 >
 > **(G2) The unit-theta evaluation** *(upstairs)*, in two quantifier strengths (split R226):
 > **(G2-given)** — for the given field, the log-unit-lattice theta at `t′ = 4.6` is below
