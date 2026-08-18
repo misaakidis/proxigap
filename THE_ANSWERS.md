@@ -19,6 +19,9 @@ conjecture, applicable by Theorem 132-A), **[OPEN]**.
 > rank-1 bound (T4). Also: §2's `m ≥ 2` GGR11 evidence is provably insufficient at the prize
 > point (needs `|Λ| ≤ 2^{17.2}`; census gives `2^{124.15}`). The body below is kept as written
 > for the record. See `notes/PRIZE_PROOF_ROUND331_20260819.md`.
+> **Source-validated in R332 (2026-08-19)** against `2026-680.pdf` itself: Lemma C.1's bad-challenge
+> set is `Λ_ℱ = {Σ_{α∈S}α : S ∈ ℱ}` — distinct *values*, one per class — and Remark 6.14 states no
+> attack beyond `ε_ca`-level value-counting is known. See `notes/PRIZE_PROOF_ROUND332_20260819.md`.
 
 ## 1. The Grand MCA Challenge
 
