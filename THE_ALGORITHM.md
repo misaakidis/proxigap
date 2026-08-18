@@ -41,6 +41,15 @@ structured given-field gate closes as soon as the *even-weight* ternary part of 
 
 ## 1. Algorithm E — certified enumeration (classical, per field)
 
+> **ROUND 317 — Algorithm E is costed.** The certified enumeration tree at the floor radius is
+> **measured** (`10, 84, 506` nodes at `h = 8, 16, 32`; the Gaussian-heuristic node model reproduces
+> it to `1.05\times` and converging) and extrapolates with the standard GSA to **`2^{28.63}` nodes at
+> `h = 128` on a BKZ-40 basis** — minutes, negligible memory. That beats R312's classical MITM by
+> `2^{37}` and R316's Grover route by `2^{8.6}`. Also `λ_1^2` **exact** at three levels (`17, 27,
+> 38`), extrapolating to `≈126` at `h = 128` against the threshold `16` — **R170's `λ_1^2 ≈ 28` is
+> corrected; it is the `h = 16` value, not the asymptote.** The remaining gap between *computation*
+> and *proof* is the enumerator's floating-point GSO; see `notes/PRIZE_PROOF_ROUND317_20260818.md`.
+
 > **ROUND 312.** Two updates. (a) `𝔭` is, matrix for matrix, an instance of the **TU Darmstadt Ideal
 > Lattice Challenge** (Plantard–Schneider, ePrint 2013/039, Algorithm 1) with the determinant turned
 > down from `2^{10d}` to `2^{2d}` — see `LATTICE_CHALLENGE_ATTEMPT.md`. (b) Algorithm E is
