@@ -173,3 +173,28 @@ identical up to inserted comments).  Rebuilt from scratch: **0 sorries,
 0 warnings**, and the three new theorems verify with the standard axioms.
 
 **The prize is not proved.**
+
+---
+
+# Addendum: `MuCard` and `MuSmooth` discharged
+
+*2026-08-19, later still.*  The first two instance obligations are now
+theorems (`PrizeField.muCard`, `PrizeField.muSmooth` in `Instance.lean`),
+via `exists_primitiveRoot`: `(F_p)ˣ` is cyclic of order `p - 1` (mathlib's
+finite-integral-domain instance + `ZMod.card_units`), `256 ∣ p - 1` from
+`p ≡ 1 (mod 256)` (`dvd_sub_one`), a generator's `(p-1)/256`-th power has
+order 256 (`orderOf_pow` + gcd arithmetic), and
+`IsPrimitiveRoot.card_rootsOfUnity` gives `|rootsOfUnity 256 F_p| = 256`.
+The identification `coe_mu_eq` (`μ₂₅₆` = the unit-coercion image of that
+subgroup, via `rootsOfUnity.mkOfPowEq` one way and `mem_rootsOfUnity'` the
+other) then yields both the count and the smoothness witness
+(`H = rootsOfUnity 256 F_p`, `a = 1`, `t = 8`).  Corollary `card_domain`:
+the code's index set has exactly 256 positions — §4.1's conditionality is
+discharged, and the rung constants `129/130` in `Obligations` now mean
+`δ = 127/256, 126/256` unconditionally for every `PrizeField`.
+
+Axioms: all new theorems check with `propext, Classical.choice, Quot.sound`
+only; build remains 0 sorries, 0 warnings.  Remaining stated-but-unproved:
+`PrizeFieldInhabited` (needs a kernel-certified 255-bit prime).
+
+**The prize is not proved.**

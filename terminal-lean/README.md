@@ -39,7 +39,7 @@ minimal.
 | `List` | `Λ` at threshold `s`, interleaving, antitonicity, diagonal embedding (proved) | no sorries |
 | `MCA` | Definition 4.3 (both the literal fractional form and the grid form, equal by theorem), bad-γ counts, **count form of 331-A1 proved** (`mcaBadCount_le_ncard_witness`), antitonicity, mutual-deletes-rank-0 | no sorries |
 | `RS` | `RS v k` as a submodule, membership iff (proved), smooth domains | no sorries |
-| `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; obligations `MuCard`, `MuSmooth` | no sorries |
+| `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; **`MuCard` and `MuSmooth` proved** (`muCard`, `muSmooth`, via a primitive 256th root from cyclicity of `(F_p)ˣ`), `card_domain : |ι| = 256` | no sorries |
 | `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries (proved) | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
@@ -51,9 +51,9 @@ T2  MCA  attack  @ agreement 129                 paper: proved-grade (331-C)
 T3  list safety  @ agreement 130 (δ = 126/256)   OPEN — the S2 program
 T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 bound
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
-MuCard : |μ₂₅₆| = 256                            first proof obligation
-MuSmooth : μ₂₅₆ is smooth (Def 2.12)             second proof obligation
-PrizeFieldInhabited : an admissible prime exists  third proof obligation (Pratt certificate)
+MuCard : |μ₂₅₆| = 256                            PROVED (muCard)
+MuSmooth : μ₂₅₆ is smooth (Def 2.12)             PROVED (muSmooth)
+PrizeFieldInhabited : an admissible prime exists  open (needs a Pratt certificate)
 ```
 
 If T3–T5 land, both grand challenges resolve at `δ* = 126/256` for this
