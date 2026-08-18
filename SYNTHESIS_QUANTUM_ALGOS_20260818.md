@@ -24,7 +24,8 @@ The net effect on the prize program is **one lever removed and one constant corr
 | | before | after |
 |---|---|---|
 | Algorithm S levers | four (norm window, fold, log-unit CVP, **flatness climb**) | **three** — the flatness climb is refuted |
-| normalised minimum `λ₁²/det^{2/d}` at `h = 128` | contested: `≈124` (§2 of the challenge note) vs `→ e^γ = 1.78` (§A3, from R311) | **`124.3`**; the `e^γ` reading is a `d < 26` artefact |
+| `λ₁²` at `h = 128` (Gaussian heuristic) | contested: `≈124` (§2 of the challenge note) vs `→ e^γ = 1.78` (§A3, from R311) | **`124.3`**; the `e^γ` reading is a `d < 26` artefact |
+| normalised minimum `λ₁²/det^{2/d}` at `h = 128` | read as `→ e^γ = 1.78` | **`7.85`** — the same number as the headroom row below, since `det^{2/d} = 15.83 ≈ 16` |
 | headroom above the prize target `‖v‖² = 16` | read as `1.8×` | **`7.8×`** |
 | I1 floor `‖v‖² ≥ det^{2/d}` | proved, checked internally | proved, **checked on ~24 000 foreign vectors**, 0 violations |
 | the relation lattice | believed to be a Darmstadt instance (read from a PDF) | **verified** to be one, on downloaded files |
@@ -198,3 +199,38 @@ Four sentences worth carrying forward.
 older ones, produced a legal but modest public-challenge result, and spent its best finding on
 removing a lever the campaign had been carrying. That is a fair session, and it is not progress on
 the prize.
+
+---
+
+## Merge note (round 324, 2026-08-18)
+
+Reviewed and merged into `main`. Two notes recorded at merge time.
+
+**One label corrected.** The summary row above originally read *"normalised minimum `λ₁²/det^{2/d}`
+at `h = 128` … `124.3`"*. `124.3` is `λ₁²` itself; the **normalised** minimum is
+`124.3/15.83 = 7.85`, which is exactly what the next row already reported as the headroom. The row
+has been split so the two quantities carry their own names. The finding is unaffected — the `e^γ`
+reading is a `d < 26` artefact either way.
+
+**Independent corroboration of the corrected constant.** Round 317 (main line, same day) measured
+`λ_1^2` **exactly** on the relation lattice at the design scaling by all-integer LLL plus full
+unpruned Fincke–Pohst: `17, 27, 38` at `h = 8, 16, 32`, with the ratio to the Gaussian heuristic
+falling `1.508 → 1.408 → 1.097`. That extrapolates to `≈126` at `h = 128` against this note's
+`124.3` — **the same constant from a different method**, and it independently kills the `e^γ`
+reading (`λ_1^2/\det^{2/d}` is already `2.375` at `h = 32`, past `1.781` and still climbing).
+
+**What this round removes and what it confirms, as merged:**
+
+- **T4 is refuted** — `\mathrm{corr}(Δ, \log\|v\|) = +0.011`, `6/6` losses, and the structural reason
+  (`Δ` is scale-invariant, so it can never order by length). `LATTICE_TRANSFER.md`'s four levers
+  become three, and `QUANTUM_DIRECTIONS.md` §Q3 (coherent flatness filtering) loses its premise.
+- **312-E is upgraded from a reading to a verification** — the basis identity was read from
+  ePrint 2013/039's PDF in round 312 and is now checked against downloaded challenge files. That
+  closes experiment A1 as specified in `LATTICE_CHALLENGE_ATTEMPT.md`.
+- **The I1 floor is checked on ~24 000 foreign vectors**, 0 violations.
+- **Round 312 §3's "no realistic Hall-of-Fame entry" is corrected in the right way**: right about the
+  algorithms, wrong about the challenge's bookkeeping. The note is explicit that no lever from
+  `LATTICE_TRANSFER.md` was used and that nothing was submitted.
+- **QA-1 (the Fiber Lemma) proves round 314-A and generalises it off radix 2.** 314-A measured
+  `\mathrm{rank}_k = \min(2^k, 2^{v-k-e}, m, S)` at `351/351`; QA-1 proves the mixed-radix statement
+  and verifies it at `12036/12036`. **The measured law is now a theorem.**
