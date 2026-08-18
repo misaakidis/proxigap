@@ -25,13 +25,15 @@ def listAt (C : Set (ι → α)) (s : ℕ) (f : ι → α) : Set (ι → α) :=
 noncomputable def listSizeAt (C : Set (ι → α)) (s : ℕ) (f : ι → α) : ℕ :=
   (listAt C s f).ncard
 
+omit [DecidableEq ι] [Fintype α] in
 /-- Lists grow as the agreement threshold drops: `s ≤ s'` ⟹ the threshold-`s'`
 list is inside the threshold-`s` list.  This is the monotonicity that lets one
 attacked grid point cover every larger radius (R332 §4). -/
 theorem listAt_antitone (C : Set (ι → α)) {s s' : ℕ} (h : s ≤ s') (f : ι → α) :
     listAt C s' f ⊆ listAt C s f :=
-  fun c hc => ⟨hc.1, h.trans hc.2⟩
+  fun _c hc => ⟨hc.1, h.trans hc.2⟩
 
+omit [DecidableEq ι] in
 theorem listSizeAt_antitone (C : Set (ι → α)) {s s' : ℕ} (h : s ≤ s') (f : ι → α) :
     listSizeAt C s' f ≤ listSizeAt C s f :=
   Set.ncard_le_ncard (listAt_antitone C h f) (Set.toFinite _)
@@ -51,6 +53,7 @@ def mListAt (C : Set (ι → α)) (m s : ℕ) (u : ι → Fin m → α) :
 noncomputable def mListSizeAt (C : Set (ι → α)) (m s : ℕ) (u : ι → Fin m → α) : ℕ :=
   (mListAt C m s u).ncard
 
+omit [DecidableEq ι] in
 /-- The diagonal embedding: a list element of `C` around `w` is an
 `m`-interleaved list element around the repeated word.  Hence the `m ≥ 1`
 interleaved attack is inherited from the plain one ([ABF26] Def 2.9's
@@ -73,6 +76,5 @@ theorem listSizeAt_le_mListSizeAt (C : Set (ι → α)) {m : ℕ} (hm : 0 < m)
     exact hcard
   · intro c₁ _ c₂ _ h
     exact congrFun h ⟨0, hm⟩
-  · exact Set.toFinite _
 
 end TerminalLean

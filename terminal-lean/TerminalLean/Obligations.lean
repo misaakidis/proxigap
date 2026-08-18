@@ -51,34 +51,34 @@ def sAnswer : ℕ := 130
 exceeds `ε*·|F|`.  Paper status: PROVED (R125). -/
 def T1 : Prop :=
   ∃ w : P.Domain → P.Fp,
-    P.ExceedsAllowance (listSizeAt (P.code : Set (P.Domain → P.Fp)) P.sAttack w)
+    P.ExceedsAllowance (listSizeAt (P.code : Set (P.Domain → P.Fp)) sAttack w)
 
 /-- **T2** (attack, MCA, δ = 127/256): some line has more than `ε*·|F|` bad
 challenges in the sense of Definition 4.3.  Paper status: proved-grade,
 write-up owed (331-C; CA-level badness transfers to MCA by Fact 4.5). -/
 def T2 : Prop :=
   ∃ f₁ f₂ : P.Domain → P.Fp,
-    P.ExceedsAllowance (mcaBadCount (P.code : Set (P.Domain → P.Fp)) P.sAttack f₁ f₂)
+    P.ExceedsAllowance (mcaBadCount (P.code : Set (P.Domain → P.Fp)) sAttack f₁ f₂)
 
 /-- **T3** (safety, list, δ = 126/256): every word's list at agreement ≥ 130
 is within `ε*·|F|`.  OPEN — the S2 program's target. -/
 def T3 : Prop :=
   ∀ w : P.Domain → P.Fp,
-    P.WithinAllowance (listSizeAt (P.code : Set (P.Domain → P.Fp)) P.sAnswer w)
+    P.WithinAllowance (listSizeAt (P.code : Set (P.Domain → P.Fp)) sAnswer w)
 
 /-- **T4** (safety, MCA, δ = 126/256): every line has at most `ε*·|F|` bad
 challenges at agreement ≥ 130.  OPEN — the per-pencil rank-1 bound; strictly
 contains T3 (quotient lines). -/
 def T4 : Prop :=
   ∀ f₁ f₂ : P.Domain → P.Fp,
-    P.WithinAllowance (mcaBadCount (P.code : Set (P.Domain → P.Fp)) P.sAnswer f₁ f₂)
+    P.WithinAllowance (mcaBadCount (P.code : Set (P.Domain → P.Fp)) sAnswer f₁ f₂)
 
 /-- **T5** (safety, `m`-interleaved list, δ = 126/256), one statement per
 constant `m`.  OPEN; the attack side is inherited from T1 through the
 diagonal (`listSizeAt_le_mListSizeAt`). -/
 def T5 (m : ℕ) : Prop :=
   ∀ u : P.Domain → Fin m → P.Fp,
-    P.WithinAllowance (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m P.sAnswer u)
+    P.WithinAllowance (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m sAnswer u)
 
 /-! ### Resolutions, on the grid -/
 
@@ -93,15 +93,15 @@ def McaResolvedAt126 : Prop := P.T2 ∧ P.T4
 `δ* = 126/256`. -/
 def MListResolvedAt126 (m : ℕ) : Prop :=
   (∃ u, P.ExceedsAllowance
-    (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m P.sAttack u)) ∧ P.T5 m
+    (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m sAttack u)) ∧ P.T5 m
 
 /-- The branch rule's other arm: MCA resolved at `δ* = 125/256`, live only
 if some pencil beats the allowance at threshold 130. -/
 def McaResolvedAt125 : Prop :=
   (∃ f₁ f₂, P.ExceedsAllowance
-      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) P.sAnswer f₁ f₂)) ∧
+      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) sAnswer f₁ f₂)) ∧
   (∀ f₁ f₂, P.WithinAllowance
-      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) (P.sAnswer + 1) f₁ f₂))
+      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) (sAnswer + 1) f₁ f₂))
 
 /-! ### Grid-covering corollaries (why one attacked point suffices) -/
 
@@ -123,7 +123,7 @@ theorem exceeds_mcaBadCount_of_le {C : Set (P.Domain → P.Fp)} {s s' : ℕ}
 /-- T1 hands every constant `m ≥ 1` its interleaved attack side. -/
 theorem mList_attack_of_T1 {m : ℕ} (hm : 0 < m) (h : P.T1) :
     ∃ u, P.ExceedsAllowance
-      (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m P.sAttack u) := by
+      (mListSizeAt (P.code : Set (P.Domain → P.Fp)) m sAttack u) := by
   obtain ⟨w, hw⟩ := h
   refine ⟨fun i _ => w i, lt_of_lt_of_le hw (Nat.mul_le_mul_left _ ?_)⟩
   exact listSizeAt_le_mListSizeAt _ hm _ w

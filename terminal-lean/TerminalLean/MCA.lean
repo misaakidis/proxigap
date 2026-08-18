@@ -26,6 +26,7 @@ def mcaBadSet (C : Set (ι → F)) (s : ℕ) (f₁ f₂ : ι → F) : Set F :=
 noncomputable def mcaBadCount (C : Set (ι → F)) (s : ℕ) (f₁ f₂ : ι → F) : ℕ :=
   (mcaBadSet C s f₁ f₂).ncard
 
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
 /-- Badness is easier at smaller thresholds (larger radii): one attacked grid
 point covers everything above it (R332 §4). -/
 theorem mcaBadSet_antitone (C : Set (ι → F)) {s s' : ℕ} (h : s ≤ s')
@@ -33,10 +34,12 @@ theorem mcaBadSet_antitone (C : Set (ι → F)) {s s' : ℕ} (h : s ≤ s')
   rintro γ ⟨S, hS, hA, hP⟩
   exact ⟨S, h.trans hS, hA, hP⟩
 
+omit [Fintype ι] [DecidableEq ι] [DecidableEq F] in
 theorem mcaBadCount_antitone (C : Set (ι → F)) {s s' : ℕ} (h : s ≤ s')
     (f₁ f₂ : ι → F) : mcaBadCount C s' f₁ f₂ ≤ mcaBadCount C s f₁ f₂ :=
   Set.ncard_le_ncard (mcaBadSet_antitone C h f₁ f₂) (Set.toFinite _)
 
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
 /-- The mutual clause at work: if the pair agrees on every large set, no `γ`
 is bad — the rank-0 stratum certifies nothing (331-A1, easy half). -/
 theorem mcaBadSet_eq_empty_of_pairAgrees (C : Set (ι → F)) (s : ℕ)
@@ -48,6 +51,7 @@ theorem mcaBadSet_eq_empty_of_pairAgrees (C : Set (ι → F)) (s : ℕ)
   rintro S ⟨hS, _, hP⟩
   exact hP (h S hS)
 
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
 /-- **331-A1, count form.**  For a *linear* code, a single set `S` on which
 the pair does not jointly agree can witness badness of at most one `γ`.
 (The safety side of T4 therefore reduces to counting the rank-exactly-1

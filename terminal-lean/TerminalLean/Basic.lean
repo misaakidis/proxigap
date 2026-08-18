@@ -76,6 +76,7 @@ def RankLeOneAt (C : Set (ι → F)) (S : Finset ι) (f₁ f₂ : ι → F) : Pr
 
 /-! ### The one-γ-per-set lemma (331-A1, the terminal chain's base) -/
 
+omit [Fintype ι] [DecidableEq ι] in
 /-- **331-A1, core step.** If two *distinct* members `f₁ + γ•f₂`, `f₁ + γ'•f₂`
 of a line both agree with codewords of a *linear* code on the same set `S`,
 then the pair `(f₁, f₂)` itself agrees on `S` — i.e. `S` is in the rank-0
@@ -98,7 +99,7 @@ theorem pairAgreesOn_of_two_combos {C : Submodule F (ι → F)} {S : Finset ι}
     have h1 := hfc i hi
     have h2 := hfc' i hi
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h1 h2
-    have hsub : c i - c' i = (γ - γ') * f₂ i := by linear_combination h1 - h2
+    have hsub : c i - c' i = (γ - γ') * f₂ i := by linear_combination h2 - h1
     rw [hc₂def]
     simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
     rw [hsub, inv_mul_cancel_left₀ hd]
@@ -109,6 +110,7 @@ theorem pairAgreesOn_of_two_combos {C : Submodule F (ι → F)} {S : Finset ι}
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   linear_combination h1 - γ * hf2i
 
+omit [Fintype ι] [DecidableEq ι] in
 /-- **331-A1.** On a fixed line over a linear code, a set `S` on which the
 pair does *not* jointly agree witnesses at most one `γ`: distinct members of
 the line cannot both agree on `S`.  (This is what makes Definition 4.3 count

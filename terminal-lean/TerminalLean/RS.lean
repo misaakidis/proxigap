@@ -23,6 +23,7 @@ polynomials of degree `< k`. -/
 noncomputable def RS (v : ι → F) (k : ℕ) : Submodule F (ι → F) :=
   (Polynomial.degreeLT F k).map (LinearMap.pi fun i => Polynomial.leval (v i))
 
+omit [Fintype ι] [DecidableEq ι] in
 /-- Membership in `RS v k` is the paper's own clause: agreement with a
 polynomial of degree `< k` at every evaluation point. -/
 theorem mem_RS_iff {v : ι → F} {k : ℕ} {f : ι → F} :
