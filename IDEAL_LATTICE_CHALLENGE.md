@@ -5,7 +5,13 @@
 successful challenge result.* Plan being executed:
 [`LATTICE_CHALLENGE_ATTEMPT.md`](LATTICE_CHALLENGE_ATTEMPT.md) §4 (experiments A1, A2, A3).
 
-> ### Round 312 concluded "**we have no edge on the posted Hall of Fame**" and recommended not entering. That conclusion was **right about the algorithms and wrong about the challenge**: the bar is per-instance, the rules permit any seed, and three dimensions below the record have no SVP entry at all. Vectors under the posted SVP bar were found and **exactly verified** in all three — and separately, two unfilled Approx-SVP dimensions fall to a single LLL run on the *official* instance. Nothing was submitted.
+> ### Round 312 concluded "**we have no edge on the posted Hall of Fame**" and recommended not entering. That conclusion was **right about the algorithms and wrong about the challenge**: the bar is per-instance, the rules permit any seed, and three dimensions below the record have no SVP entry at all. Vectors under the posted SVP bar were found and **exactly verified** in all three — and separately, three unfilled Approx-SVP dimensions fall to a single LLL run on the *official* instance. Nothing was submitted.
+>
+> **On going higher (§6):** the top of the challenge is out of reach and now measurably so. `d = 1020`
+> needs BKZ-90–100 in dimension 1020, and plain LLL — 17 days there on this box, by a fitted `d^{6.1}`
+> cost curve — still overshoots the bar by **1.9 × 10⁶**. The LLL-only frontier is `d ≈ 266`,
+> bracketed by measurement (`d = 256` clears, `d = 300` misses). The reachable ceiling here is
+> `d ≈ 480–520`, an overnight job.
 
 Tooling: [`experiments/quantum_algos_ilc_challenge_20260818.py`](experiments/quantum_algos_ilc_challenge_20260818.py) ·
 [`experiments/quantum_algos_T4_flatness_on_challenge_20260818.py`](experiments/quantum_algos_T4_flatness_on_challenge_20260818.py) ·
@@ -126,7 +132,7 @@ one re-verified from the challenge file by exact integer arithmetic — membersh
 | **70** | 71 | 11 | **2100.56** | 2141.9 | 0.9807 | 2249.0 | ✓ | ✓ |
 
 For scale, the shortest vectors previously published in those dimensions are `1975`, `2082`, `2257`
-— ours are 6.9 %–7.4 % shorter, though **in a different instance of the same dimension** (see §7).
+— ours are 6.9 %–7.4 % shorter, though **in a different instance of the same dimension** (see §8).
 275 further verified sub-bar vectors were found across the sweep; none failed the membership test.
 
 ### 5.1 Approx-SVP, with no instance selection at all
@@ -147,7 +153,70 @@ All three dimensions are unfilled in the Approx-SVP hall. The LLL quality measur
 up to `d ≈ 290`** — which covers 17 of the unfilled Approx-SVP dimensions. Those gaps are unfilled
 because nobody filed them, not because they are hard.
 
-## 6. A2 — T4 tested and refuted
+## 6. How high can this go? The frontier, measured
+
+The obvious follow-up is *"attempt the highest dimension."* The challenge offers **276 dimensions up
+to 1020** (a `dim1024` file also exists), and the Approx-SVP hall is unclaimed at **199 of them** —
+including **everything above the `d = 796` record**, so any solve up there takes position 1 outright.
+
+The answer is **no**, and it is worth writing down with numbers rather than as an impression. Two
+independent walls, both measured on this box (4 cores, stock fplll 0.6.4, no BKZ pruning strategies).
+
+### 6.1 Wall 1 — reduction quality
+
+Approx-SVP needs root-Hermite factor `δ ≤ d^{1/d}`. Measured `δ` from LLL on challenge bases:
+
+| `d` | LLL `δ` | bar | result |
+|---|---|---|---|
+| 196 | 1.02065 | `d^{1/d}` = 1.02733 | clears, 3.57× margin |
+| 256 | 1.02123 | 1.02190 | **clears, 1.18× margin** |
+| 300 | 1.02091 | 1.01919 | **misses, overshoots 1.66×** |
+
+So `δ_LLL ≈ 1.021` and **plain LLL clears Approx-SVP up to `d ≈ 266`** — a frontier bracketed by
+measurement, not extrapolated. Above it you need block reduction. Reach of BKZ-`β`, from the standard
+`δ(β)`:
+
+| `β` | 8 | 16 | 20 | 25 | 28 | 30 | 40 | 50 | 60 | 70 | 90 | 100 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| reaches `d ≤` | 335 | 437 | 486 | 519 | 588 | 614 | 700 | 777 | 845 | 912 | 1005 | 1040 |
+
+> The top dimension needs **BKZ-90 to BKZ-100 in dimension 1020** — the regime where the `d = 796`
+> record holders used G6K-class GPU sieving. At `d = 1020` plain LLL overshoots the bar by a factor
+> of **1.9 × 10⁶**.
+
+### 6.2 Wall 2 — runtime
+
+Determinants are `10d` bits, so entries grow *with* the dimension. Measured LLL wall-clock:
+**63 s** (`d=196`), **304 s** (`d=256`), **850 s** (`d=300`) — a log-log fit of **`≈ d^{6.1}`**.
+Extrapolating that fit:
+
+| `d` | 400 | 480 | 512 | 600 | 700 | 796 | 900 | **1020** |
+|---|---|---|---|---|---|---|---|---|
+| LLL alone | 1.3 h | 4.0 h | 6.0 h | 16 h | 40 h | 3.7 d | 7.7 d | **17 d** |
+
+And that is the *preprocessing*, at a quality 1.9 million× short of what the bar needs. Nothing about
+the seed freedom in §4 helps: instance selection moves `λ₁`, not our ability to find it, and the
+spread of `λ₁/GH` narrows as `d` grows.
+
+### 6.3 What is actually reachable here
+
+The honest ceiling for this hardware is **`d ≈ 480–520`**: LLL (4–6 h) plus BKZ-20/25, which is cheap
+once LLL has shrunk the entries. Both are unclaimed, as is every unfilled dimension between 292 and
+796. That is an overnight job rather than a session job, and this container is ephemeral — so the
+durable deliverable is the method and the cost curve above, not a vector.
+
+> **Recorded so nobody re-derives it:** the challenge's high dimensions are not unclaimed because
+> they were overlooked. They are unclaimed because they cost `β ≈ 60–100` sieving in dimension
+> 800–1020, which is a GPU-cluster research project. The *low* dimensions were overlooked; that is a
+> different fact and it is §3.
+
+One tempting shortcut, closed: descend to the index-2 subfield, where the ideal contracts to a
+`d/2`-dimensional lattice of the *same* determinant. Its algebraic floor is `det^{2/d} = 2^{20}`,
+against an Approx-SVP bar of `d·2^{10}` — equal exactly at `d = 1024`, and the realistic `λ₁` there is
+`GH(512) ≈ 5.5 × 10⁶`, still **5× above** the bar. The subfield route is marginal at the floor and
+dead in practice.
+
+## 7. A2 — T4 tested and refuted
 
 The decisive experiment of round 312, run on these instances: scoring by the AM–GM defect loses to
 scoring by length 6/6, `corr(Δ, log‖v‖) = +0.011`, and the variance lives in the norm index
@@ -157,7 +226,7 @@ by length. Full account and the scope of the retraction: [`QUANTUM_ALGOS.md`](QU
 Bonus from the same run: the **I1 floor `ι ≥ 0` held on all ~24 000 candidate vectors**, zero
 violations — an external check of the campaign's unconditional norm window.
 
-## 7. What this is, stated plainly
+## 8. What this is, stated plainly
 
 **It is not an algorithmic advance.** No lever from `LATTICE_TRANSFER.md` was used; the reductions
 are stock fplll LLL/BKZ. Round 312's arithmetic was correct — T1–T5 give a constant, not an

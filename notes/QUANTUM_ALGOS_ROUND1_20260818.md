@@ -75,6 +75,12 @@ conditioned. Low-degree states are *more* compressible than the bound.
   on the official seed-0 file**, no selection at all; those dimensions are simply unclaimed.
 - **Nothing was submitted.** Vectors recorded submission-ready in
   `data/quantum_algos_ilc_results_20260818.json`.
+- **The top of the challenge is out of reach, measurably.** 199 of 276 offered dimensions are
+  unclaimed in the Approx-SVP hall, everything above the `d = 796` record included — but `d = 1020`
+  needs BKZ-90–100 in dimension 1020, and plain LLL (fitted cost `d^{6.1}`: 63 s at 196, 304 s at
+  256, 850 s at 300 → **17 days** at 1020) still overshoots the bar by `1.9 × 10⁶`. LLL-only frontier
+  `d ≈ 266`, bracketed by measurement. Reachable ceiling on this hardware `d ≈ 480–520`. The high
+  dimensions are unclaimed because they cost GPU sieving; only the *low* ones were overlooked.
 
 ## 6. Two things we owed and paid
 

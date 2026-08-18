@@ -103,7 +103,7 @@ Lean-checkable bound — not key recovery.
 > `corr(Δ, \log\|v\|) = +0.011` — `Δ` is scale-invariant and cannot order candidates by length.
 > Retracted as a search/pruning score; the *distinguisher* use below is a different claim and remains
 > untested. See [`QUANTUM_ALGOS.md`](QUANTUM_ALGOS.md) §3.2 and
-> [`IDEAL_LATTICE_CHALLENGE.md`](IDEAL_LATTICE_CHALLENGE.md) §6.
+> [`IDEAL_LATTICE_CHALLENGE.md`](IDEAL_LATTICE_CHALLENGE.md) §7.
 
 
 **T4 — score by flatness, not length.** An honest Gaussian LWE error is flat in the canonical
