@@ -597,3 +597,36 @@ list margin exactly `C(128,64)/2`), and the same objects surfacing in every lang
   cannot bound. [R276]
 
   **8. The two mechanisms are two)
+  
+  
+  
+  #####################
+    **5. The subgroup flag is the qubit factorisation.** `ℤ/2^v` saturates the Donoho–Stark p
+  bound on subgroup cosets while `ℤ/p` has Tao's sum bound; the flag *is* the tensor decomposition
+  into qubits, so choosing a 2-power domain for the FFT hands the adversary a stabilizer fo
+  Design and attack, one structure, seen twice. [R276]
+  #######################
+  
+  
+    from math import log, log2, comb
+  # cofactor thresholds: w^64 <= c * p, p >= 2^254
+  for w in (16,18,20,24,32,40):
+      print(f'w={w}: |N| <= w^64 = 2^{64*log2(w):.1f}; cofactor <= 2^{max(0,64*log2(w)-254):.1f}')
+  print()
+  print('unit height bound at w=16: h(u) <= 2*log(16) =', 2*log(16), '=', 2*log2(16)*0.693, 'nats; per-coord log-box ~', 2*log(16))
+  print('W(16)/W(0) contribution: C(112,57)/C(128,65): log2 =', log2(comb(112,57))-log2(comb(128,65)))
+  print('one weight-16 orbit adds 256*W(16): 2^%.1f vs crystal 2^124.15'%(8+log2(comb(112,57))))
+  print('orbits needed to reach 2^126.4 gap:', 2**(126.4-(8+log2(comb(112,57)))))
+  ")
+w=16: |N| <= w^64 = 2^256.0; cofactor <= 2^2.0
+w=18: |N| <= w^64 = 2^266.9; cofactor <= 2^12.9
+w=20: |N| <= w^64 = 2^276.6; cofactor <= 2^22.6
+w=24: |N| <= w^64 = 2^293.4; cofactor <= 2^39.4
+w=32: |N| <= w^64 = 2^320.0; cofactor <= 2^66.0
+w=40: |N| <= w^64 = 2^340.6; cofactor <= 2^86.6
+
+unit height bound at w=16: h(u) <= 2*log(16) = 5.545177444479562 = 5.544 nats; per-coord log-box ~ 5.545177444479562
+W(16)/W(0) contribution: C(112,57)/C(128,65): log2 = -15.907247263665326
+one weight-16 orbit adds 256*W(16): 2^116.2 vs crystal 2^124.15
+orbits needed to reach 2^126.4 gap: 1142.6603170321728
+  
