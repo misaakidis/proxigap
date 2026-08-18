@@ -201,7 +201,11 @@ spread of `λ₁/GH` narrows as `d` grows.
 ### 6.3 What is actually reachable here
 
 The honest ceiling for this hardware is **`d ≈ 480–520`**: LLL (4–6 h) plus BKZ-20/25, which is cheap
-once LLL has shrunk the entries. Both are unclaimed, as is every unfilled dimension between 292 and
+once LLL has shrunk the entries — **but that estimate assumes a working BKZ, and our first attempt to
+run BKZ above `d = 256` on these bases failed.** At `d = 300`, after a clean 845 s LLL, `BKZ-8` threw
+fplll's `infinite loop in babai`: insufficient GSO precision at this entry size, not a mathematical
+obstruction. The standard remedy is an explicit high-precision float type; until that is run, treat
+the `480–520` figure as unvalidated. Both are unclaimed, as is every unfilled dimension between 292 and
 796. That is an overnight job rather than a session job, and this container is ephemeral — so the
 durable deliverable is the method and the cost curve above, not a vector.
 
