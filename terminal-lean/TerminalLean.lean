@@ -11,5 +11,6 @@ import TerminalLean.Basic
 import TerminalLean.List
 import TerminalLean.MCA
 import TerminalLean.RS
+import TerminalLean.Pencil
 import TerminalLean.Instance
 import TerminalLean.Obligations

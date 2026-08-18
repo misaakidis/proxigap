@@ -41,6 +41,7 @@ minimal.
 | `RS` | `RS v k` as a submodule, membership iff (proved), smooth domains | no sorries |
 | `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; **`MuCard` and `MuSmooth` proved** (`muCard`, `muSmooth`, via a primitive 256th root from cyclicity of `(F_p)ˣ`), `card_domain : |ι| = 256` | no sorries |
 | `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved) | no sorries |
+| `Pencil` | **T2's engine, proved**: the deep hole (`not_agreesOn_inv_sub`), the quotient transfer (`quotient_transfer`: every list element hands the pencil the bad challenge `-q(z)`), and the count corollary | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:
@@ -53,7 +54,8 @@ T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 boun
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
 MuCard : |μ₂₅₆| = 256                            PROVED (muCard)
 MuSmooth : μ₂₅₆ is smooth (Def 2.12)             PROVED (muSmooth)
-PrizeFieldInhabited : an admissible prime exists  open (needs a Pratt certificate)
+PrizeFieldInhabited : an admissible prime exists  open (mathlib has lucas_primality; needs a
+                                                  ~255-step modular-square ladder for a 255-bit p)
 ```
 
 If T3–T5 land, both grand challenges resolve at `δ* = 126/256` for this

@@ -242,3 +242,38 @@ every one uses at most `propext, Classical.choice, Quot.sound`.  Build:
 Remaining stated-but-unproved: `PrizeFieldInhabited`, `T1`–`T5`.
 
 **The prize is not proved.**
+
+---
+
+# Addendum 2: `Pencil.lean` — T2's engine machine-checked
+
+*2026-08-19, continuing.*  New module `Pencil` proves the algebraic heart of
+331-C, uniform in the evaluation domain (no finiteness of `ι`, no size
+hypotheses beyond `k < s`):
+
+* `not_agreesOn_inv_sub` — **the deep hole**: `1/(x-z)` (with `z` off the
+  injective evaluation domain) agrees with no codeword on more than `k`
+  points.  Proof: `(X-z)·q - 1` has degree `≤ k`, vanishes on `> k` distinct
+  points (mathlib's `eq_zero_of_natDegree_lt_card_of_eval_eq_zero'`), hence
+  is zero — but evaluates to `-1` at `z`.
+* `quotient_transfer` — **the transfer**: every polynomial `q` of degree
+  `< k` agreeing with `w` on `≥ s > k` points makes `γ = -q(z)` a bad
+  challenge (Def 4.3) of the pencil `(w/(x-z), 1/(x-z))`: the member at `γ`
+  agrees on the same set with the codeword `(q - q(z))/(X - z)`
+  (`mul_divByMonic_eq_iff_isRoot` + `degree_divByMonic_lt`), and the mutual
+  clause never deletes the witness because the direction is the deep hole.
+* `quotient_badValues_subset` / `ncard_badValues_le` — the counting form:
+  the pencil's bad-challenge count dominates the number of distinct values
+  `-q(z)` over the list.
+
+What remains of T2 is analytic, not algebraic: [ABF26] Claim B.1's
+averaging over `z` (there exists a `z` where the list separates), and
+instantiating `w` with T1's word.  On `PrizeFieldInhabited`: mathlib has
+`lucas_primality`; certifying a concrete 255-bit prime needs a manual
+modular-square ladder (~255 `norm_num` steps per Fermat/factor check) —
+recorded as feasible-but-deferred.
+
+Axioms: the four new theorems use the standard three only; build 0 sorries,
+0 warnings (3005 jobs).
+
+**The prize is not proved.**
