@@ -123,4 +123,42 @@ theorem badGamma_unique {C : Submodule F (ι → F)} {S : Finset ι}
   by_contra hne
   exact hpair (pairAgreesOn_of_two_combos h h' hne)
 
+/-! ### The dictionary: fractional radii ⟷ grid thresholds
+
+The bridge that makes the grid-native library faithful to the paper's
+`δ`-forms.  `gridThreshold` converts exactly ([ABF26] Remark 4.2; R332 §4). -/
+
+omit [DecidableEq ι] in
+theorem card_agreeSet_add_card_ne (f g : ι → α) :
+    (agreeSet f g).card + (univ.filter fun i => f i ≠ g i).card = Fintype.card ι := by
+  simpa [agreeSet, ne_eq] using
+    Finset.card_filter_add_card_filter_not (s := (univ : Finset ι))
+      (p := fun i => f i = g i)
+
+omit [DecidableEq ι] in
+/-- The paper's set-size clause `|S| ≥ (1-δ)·n` is exactly the grid clause
+`gridThreshold δ ≤ |S|`. -/
+theorem gridThreshold_le_iff {δ : ℚ} {m : ℕ} :
+    gridThreshold ι δ ≤ m ↔ (1 - δ) * (Fintype.card ι : ℚ) ≤ (m : ℚ) := by
+  rw [gridThreshold]; exact Nat.ceil_le
+
+omit [DecidableEq ι] in
+/-- The paper's distance clause `Δ(f,g) ≤ δ` is exactly the grid clause
+`gridThreshold δ ≤ |agreeSet f g|` (for `δ ≥ 0`). -/
+theorem relDist_le_iff {f g : ι → α} {δ : ℚ} (hδ : 0 ≤ δ) :
+    relDist f g ≤ δ ↔ gridThreshold ι δ ≤ (agreeSet f g).card := by
+  have hsum := card_agreeSet_add_card_ne f g
+  rw [relDist, relDistOn, Finset.card_univ, gridThreshold_le_iff]
+  rcases Nat.eq_zero_or_pos (Fintype.card ι) with hn | hn
+  · have h0 : (agreeSet f g).card = 0 := by omega
+    have hne0 : (univ.filter fun i => f i ≠ g i).card = 0 := by omega
+    rw [hn, hne0, h0]
+    simp [hδ]
+  · have hn' : (0 : ℚ) < (Fintype.card ι : ℚ) := by exact_mod_cast hn
+    have hcast : ((agreeSet f g).card : ℚ) +
+        ((univ.filter fun i => f i ≠ g i).card : ℚ) = (Fintype.card ι : ℚ) := by
+      exact_mod_cast hsum
+    rw [div_le_iff₀ hn', sub_mul, one_mul]
+    constructor <;> intro h <;> linarith
+
 end TerminalLean

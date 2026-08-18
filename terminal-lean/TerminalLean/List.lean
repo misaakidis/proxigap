@@ -77,4 +77,14 @@ theorem listSizeAt_le_mListSizeAt (C : Set (ι → α)) {m : ℕ} (hm : 0 < m)
   · intro c₁ _ c₂ _ h
     exact congrFun h ⟨0, hm⟩
 
+omit [DecidableEq ι] [Fintype α] in
+/-- Faithfulness to Definition 2.8 of [ABF26]: at the grid threshold of `δ`,
+`listAt` is literally the paper's list `Λ(C, δ, f)`. -/
+theorem listAt_gridThreshold (C : Set (ι → α)) {δ : ℚ} (hδ : 0 ≤ δ) (f : ι → α) :
+    listAt C (gridThreshold ι δ) f = {c ∈ C | relDist f c ≤ δ} := by
+  ext c
+  simp only [listAt, Set.mem_setOf_eq, and_congr_right_iff]
+  intro _
+  exact (relDist_le_iff hδ).symm
+
 end TerminalLean

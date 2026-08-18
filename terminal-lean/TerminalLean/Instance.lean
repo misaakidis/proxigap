@@ -51,6 +51,12 @@ First proof obligation of the scaffold — every rung constant below assumes
 it. -/
 def MuCard : Prop := P.mu.card = 256
 
+/-- The domain is smooth in the sense of Definition 2.12 — `μ₂₅₆` is itself a
+two-power-order subgroup of `F_p^×` (a coset with `a = 1`).  The grand
+challenges are stated for smooth domains only; second stated proof
+obligation (with `MuCard`). -/
+def MuSmooth : Prop := IsSmoothDomain P.mu
+
 /-- The prize code: `RS[F_p, μ₂₅₆, 128]`, rate 1/2 once `MuCard` holds. -/
 noncomputable def code : Submodule (Fp P) (P.Domain → Fp P) :=
   RS (fun x => (x : Fp P)) 128

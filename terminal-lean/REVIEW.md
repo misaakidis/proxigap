@@ -1,0 +1,124 @@
+# Review: does TerminalLean capture the objects the prize means?
+
+*2026-08-19.  Definition-by-definition correctness review of the scaffold,
+in the tradition of the parent repo's `lean_definitions_audit.md`: not the
+proof steps (the type-checker owns those) but whether each defined object
+**equals** the object [ABF26]/R331 means, and whether any constraint was
+silently dropped.  Checked against the PDF loci re-verified in round R332
+(`notes/PRIZE_PROOF_ROUND332_20260819.md` of the parent repo).  Tags:
+✓ faithful; **[FIXED]** found-and-repaired this review; [scope] acknowledged
+limitation.*
+
+## 0. Build / axiom status (prerequisite to any "machine-checked" claim)
+
+`lake build`: **0 sorries, 0 warnings, 3004 jobs.**  Every proved theorem
+checked with `#print axioms`: standard axioms only
+(`propext, Classical.choice, Quot.sound`) — no `native_decide`, no `sorry`:
+`badGamma_unique`, `pairAgreesOn_of_two_combos`, `mcaBadCount_le_ncard_witness`,
+`mcaBadSetFrac_eq`, `relDist_le_iff`, `listAt_gridThreshold`,
+`listSizeAt_le_mListSizeAt`, `mem_RS_iff`, `mList_attack_of_T1`, the
+antitonicity lemmas.
+
+## 1. The objects are the right ones (Lean ↔ [ABF26])
+
+| Lean | paper | verdict |
+|---|---|---|
+| `relDistOn`/`relDist` | Def 2.3 (`Δ_T`, `Δ`) | ✓ (`0/0 = 0` convention at `T = ∅`, harmless: dictionary handles `n = 0`) |
+| `AgreesOn` | `Δ_S(f, C) = 0` | ✓ |
+| `PairAgreesOn` = row-wise | `Δ_S((f₁,f₂), C^{≡2}) = 0` | ✓ — equivalent because the two rows' codewords are chosen independently (§2.1) |
+| `listAt`/`listSizeAt` | Def 2.8 `Λ(C,δ,f)` grid form | ✓ — **faithful by theorem**: `listAt_gridThreshold` **[FIXED §3.1]** |
+| `mListAt`/`mListSizeAt` | Def 2.8 applied to Def 2.9's `C^{≡m}` | ✓ — tuples with a common agreement set; error = any row disagrees |
+| `mcaBadSet`/`mcaBadCount` | Def 4.3 grid form | ✓ — **faithful by theorem**: `mcaBadSetFrac` (the literal Def 4.3 set) `= mcaBadSet` at `gridThreshold δ` (`mcaBadSetFrac_eq`) **[FIXED §3.1]** |
+| `RS v k` | Def 2.11 (degree `< k`, dimension `k`) | ✓ via `mem_RS_iff`; packaged as a submodule (linearity is 331-A1's only input) |
+| `IsSmoothDomain` | Def 2.12 | ✓ (coset of a `2^t`-order subgroup of `Fˣ`) |
+| `PrizeField` + `mu` | the campaign's instance of the per-code challenge | ✓ in-regime (`k = 128 ≤ 2^40`, `2^254 < p < 2^256`, `p ≡ 1 mod 256`); `0 ∉ mu` since `0^256 ≠ 1` |
+| `WithinAllowance`/`ExceedsAllowance` | `count ≤ ε*·|F|` at `ε* = 2^{-128}`, `|F| = p` | ✓ exact: `2^128·count ≤ p` ⟺ `count ≤ p/2^128`; the two are complementary |
+| `T1…T5`, `sAttack = 129`, `sAnswer = 130` | the R332 §5 obligations | ✓ — thresholds are `(1-δ)n` at `δ = 127/256, 126/256` **conditional on `MuCard`** (§4.1) |
+| `RankZeroAt`/`RankLeOneAt` | R331-A window-matrix strata | ✓ as characterisations (no quotient built); rank ≤ 1 = some nonzero pencil member agrees |
+
+## 2. Subtle faithfulness points — where a dropped constraint would hide
+
+1. **MCA uses the same `S` for point and pair.**  `mcaBadSet`'s witness is one
+   `S` with `AgreesOn … (f₁ + γ•f₂)` **and** `¬ PairAgreesOn … f₁ f₂` — the
+   exact clause separating MCA from CA.  Present. ✓
+2. **`PairAgreesOn` as a conjunction.**  Def 4.3's pair clause is joint
+   agreement with a codeword *pair*; since the pair `(c₁, c₂)` is free in both
+   coordinates, `∃(c₁,c₂), ∀i∈S, (f₁ i, f₂ i) = (c₁ i, c₂ i)` ⟺
+   `AgreesOn f₁ ∧ AgreesOn f₂`.  The conjunction form is faithful. ✓
+3. **Counting values, not sets.**  `mcaBadCount` is `ncard` of a set of
+   `γ ∈ F` — the challenge's own object per Lemma C.1 (R331/R332).  The
+   set→value collapse is now *proved*: `mcaBadCount_le_ncard_witness`. ✓
+4. **The grid convention is a theorem, not a convention.**
+   `gridThreshold_le_iff` and `relDist_le_iff` show `|S| ≥ (1-δ)n` and
+   `Δ ≤ δ` are *literally* the integer clauses at `⌈(1-δ)n⌉₊`; so every
+   `δ ∈ [j/n, (j+1)/n)` gives the same objects, which is why `sAttack`,
+   `sAnswer` may be integers. ✓
+5. **Attack/safety split is exhaustive.**  `ExceedsAllowance` is the strict
+   negation of `WithinAllowance` (`<` vs `≤` on the same integers). ✓
+6. **All counts are finite.**  Every `ncard` is over a subset of a finite
+   type (`Fintype F`, `Fintype ι`), so `ncard = 0` for infinite sets never
+   triggers. ✓
+
+## 3. Findings
+
+### 3.1 [FIXED] The dictionary was orphaned
+`relDistOn`, `relDist`, `gridThreshold` existed but nothing connected them to
+the grid-native definitions — the faithfulness of the whole grid design was
+asserted in comments only.  Fixed by proving the dictionary:
+`card_agreeSet_add_card_ne`, `gridThreshold_le_iff`, `relDist_le_iff`
+(Basic); `listAt_gridThreshold` (List); `mcaBadSetFrac` + `mcaBadSetFrac_eq`
+(MCA).  The literal Def 2.8/4.3 objects are now definitions in the library
+and *equal* the grid forms by theorem.
+
+### 3.2 [FIXED] Smoothness was never asserted
+The grand challenges are stated **for smooth domains** (Def 2.12); the
+instance's `μ₂₅₆` is smooth but the scaffold did not even state it.  Added
+`PrizeField.MuSmooth : Prop := IsSmoothDomain P.mu` as the second stated
+proof obligation (with `MuCard`).
+
+### 3.3 [FIXED] A dead-weight theorem replaced by the real corollary
+`badGamma_unique_of_witness` restated `badGamma_unique` with an unused
+threshold hypothesis.  Replaced by the actual count form,
+**`mcaBadCount_le_ncard_witness`** (proved): the number of bad challenges of
+a line over a linear code is at most the number of its non-correlated
+witness sets — the reduction that makes T4 a count of rank-exactly-1 sets.
+
+## 4. [scope] Acknowledged limitations
+
+1. **`MuCard` and `MuSmooth` are stated, not proved.**  Until `MuCard`
+   (`|μ₂₅₆| = 256`, provable from `p ≡ 1 mod 256` via cyclicity of
+   `(ZMod p)ˣ`), the integers `129/130` in T1–T5 *mean* the rungs
+   `127/256`, `126/256` only conditionally.  First proof targets.
+2. **T1/T2's paper proofs are not formalized** — the scaffold states the
+   obligations; R125's construction and 331-C's quotient pencil are the next
+   substantive formalization targets after `MuCard`.
+3. **CA (Def 4.1) and Fact 4.5 are not in the library.**  T2 is stated
+   directly in MCA form, so nothing on the T-path needs them; formalizing
+   331-C may want CA as a lemma-level way station.
+4. `RankLeOneAt` is documentation-grade (defined, characterised, not yet
+   used by a proof); the witness family in `mcaBadCount_le_ncard_witness`
+   is its affine slice.
+5. General `RS v k` does not require `v` injective (the instance's `v` is,
+   being a subtype coercion).  Harmless: a non-injective `v` just repeats
+   columns; the paper's `ℒ` is a set.
+6. `mListAt` at `m = 0` is degenerate (one empty tuple); the challenge's
+   "constant `m`" means `m ≥ 1`, which every lemma requiring `0 < m` states.
+7. The count corollary is one-directional (≤); exactness of the value/set
+   correspondence is the attack side's distinctness question, deliberately
+   not claimed.
+
+## 5. Next targets, in order
+
+1. `MuCard`, `MuSmooth` (number theory of `(ZMod p)ˣ`; mathlib has
+   `rootsOfUnity`).
+2. The `n = 256` specialisations: `Fintype.card P.Domain = 256` from
+   `MuCard`, and restated T-props with `gridThreshold` to close the loop of
+   §4.1 unconditionally.
+3. T1: formalize R125's family (`w = x^{255} + x^{128}`, the product-fiber
+   condition, distinct codewords).
+4. 331-A2 (tuples ↔ rank-0 sets, the exactly-agreement layering) — the
+   `m`-row analogue of the dictionary.
+5. T2: the quotient/deep-hole pencil (deep-hole degree count is five lines
+   of `Polynomial` API).
+
+**The prize is not proved.**

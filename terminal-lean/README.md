@@ -35,11 +35,11 @@ minimal.
 
 | module | content | status |
 |---|---|---|
-| `Basic` | Δ-distances, agreement predicates, window-matrix strata, **331-A1 proved** | no sorries |
+| `Basic` | Δ-distances, agreement predicates, window-matrix strata, **331-A1 proved**, the grid dictionary proved (`relDist_le_iff`, `gridThreshold_le_iff`) | no sorries |
 | `List` | `Λ` at threshold `s`, interleaving, antitonicity, diagonal embedding (proved) | no sorries |
-| `MCA` | Definition 4.3 grid form, bad-γ counts, antitonicity, mutual-deletes-rank-0 (proved) | no sorries |
+| `MCA` | Definition 4.3 (both the literal fractional form and the grid form, equal by theorem), bad-γ counts, **count form of 331-A1 proved** (`mcaBadCount_le_ncard_witness`), antitonicity, mutual-deletes-rank-0 | no sorries |
 | `RS` | `RS v k` as a submodule, membership iff (proved), smooth domains | no sorries |
-| `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance | no sorries |
+| `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; obligations `MuCard`, `MuSmooth` | no sorries |
 | `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries (proved) | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
@@ -52,10 +52,13 @@ T3  list safety  @ agreement 130 (δ = 126/256)   OPEN — the S2 program
 T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 bound
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
 MuCard : |μ₂₅₆| = 256                            first proof obligation
+MuSmooth : μ₂₅₆ is smooth (Def 2.12)             second proof obligation
 ```
 
 If T3–T5 land, both grand challenges resolve at `δ* = 126/256` for this
 instance; the branch rule (`McaResolvedAt125`) keeps the other arm honest.
+
+See `REVIEW.md` for the definition-by-definition faithfulness review.
 
 ## Building
 

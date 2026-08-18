@@ -52,18 +52,55 @@ theorem mcaBadSet_eq_empty_of_pairAgrees (C : Set (ι → F)) (s : ℕ)
   exact hP (h S hS)
 
 omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
-/-- **331-A1, count form.**  For a *linear* code, a single set `S` on which
-the pair does not jointly agree can witness badness of at most one `γ`.
-(The safety side of T4 therefore reduces to counting the rank-exactly-1
-witness sets of the pencil; the attack side must additionally realise
-*distinct* values, which is [ABF26] Lemma C.1's `Λ_ℱ`.) -/
-theorem badGamma_unique_of_witness {C : Submodule F (ι → F)} {S : Finset ι}
-    {f₁ f₂ : ι → F} {γ γ' : F} {s : ℕ}
-    (_hS : s ≤ S.card)
-    (hγ : AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂))
-    (hγ' : AgreesOn (C : Set (ι → F)) S (f₁ + γ' • f₂))
-    (hpair : ¬ PairAgreesOn (C : Set (ι → F)) S f₁ f₂) :
-    γ = γ' :=
-  badGamma_unique hγ hγ'  hpair
+theorem mem_mcaBadSet {C : Set (ι → F)} {s : ℕ} {f₁ f₂ : ι → F} {γ : F} :
+    γ ∈ mcaBadSet C s f₁ f₂ ↔ ∃ S : Finset ι, s ≤ S.card ∧
+      AgreesOn C S (f₁ + γ • f₂) ∧ ¬ PairAgreesOn C S f₁ f₂ := Iff.rfl
+
+/-- Definition 4.3 of [ABF26], literally: the fractional-threshold bad set. -/
+def mcaBadSetFrac (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F) : Set F :=
+  {γ | ∃ S : Finset ι, (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+    AgreesOn C S (f₁ + γ • f₂) ∧ ¬ PairAgreesOn C S f₁ f₂}
+
+omit [DecidableEq ι] [Fintype F] [DecidableEq F] in
+/-- Faithfulness to Definition 4.3: the grid form at `gridThreshold δ` is the
+paper's own bad set. -/
+theorem mcaBadSetFrac_eq (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F) :
+    mcaBadSetFrac C δ f₁ f₂ = mcaBadSet C (gridThreshold ι δ) f₁ f₂ := by
+  ext γ
+  simp only [mcaBadSetFrac, mcaBadSet, Set.mem_setOf_eq]
+  refine exists_congr fun S => and_congr_left fun _ => ?_
+  exact gridThreshold_le_iff.symm
+
+omit [DecidableEq ι] [Fintype F] [DecidableEq F] in
+/-- **331-A1, count form (proved).**  Over a *linear* code, the number of bad
+challenges of a line is at most the number of its witness sets — the
+non-correlated sets on which some member of the line fully agrees.  This is
+the reduction that makes T4 a count of rank-exactly-1 sets; the attack side
+must additionally realise *distinct* values ([ABF26] Lemma C.1's `Λ_ℱ`). -/
+theorem mcaBadCount_le_ncard_witness (C : Submodule F (ι → F)) (s : ℕ)
+    (f₁ f₂ : ι → F) :
+    mcaBadCount (C : Set (ι → F)) s f₁ f₂ ≤
+      {S : Finset ι | s ≤ S.card ∧ ¬ PairAgreesOn (C : Set (ι → F)) S f₁ f₂ ∧
+        ∃ γ : F, AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂)}.ncard := by
+  classical
+  apply Set.ncard_le_ncard_of_injOn
+    (fun γ => if h : γ ∈ mcaBadSet (C : Set (ι → F)) s f₁ f₂
+      then (mem_mcaBadSet.mp h).choose else ∅)
+  · intro γ hγ
+    show (if h : γ ∈ mcaBadSet (C : Set (ι → F)) s f₁ f₂
+      then (mem_mcaBadSet.mp h).choose else ∅) ∈ _
+    rw [dif_pos hγ]
+    obtain ⟨hcard, hagree, hpair⟩ := (mem_mcaBadSet.mp hγ).choose_spec
+    exact ⟨hcard, hpair, γ, hagree⟩
+  · intro γ hγ γ' hγ' h
+    have h' : (if hh : γ ∈ mcaBadSet (C : Set (ι → F)) s f₁ f₂
+        then (mem_mcaBadSet.mp hh).choose else ∅) =
+        (if hh : γ' ∈ mcaBadSet (C : Set (ι → F)) s f₁ f₂
+        then (mem_mcaBadSet.mp hh).choose else ∅) := h
+    rw [dif_pos hγ, dif_pos hγ'] at h'
+    obtain ⟨_, ha, hp⟩ := (mem_mcaBadSet.mp hγ).choose_spec
+    obtain ⟨_, ha', hp'⟩ := (mem_mcaBadSet.mp hγ').choose_spec
+    rw [h'] at ha
+    exact badGamma_unique ha ha' hp'
 
 end TerminalLean
