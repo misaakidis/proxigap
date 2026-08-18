@@ -42,6 +42,15 @@ matrix, a TU Darmstadt Ideal Lattice Challenge instance — verified against dow
 | safety, structured, **given** field | **OPEN — 287-B** | §3 |
 | safety, **all words** | **OPEN — S2 rank-`≥3`** | §4 |
 
+> **⚠ R331 AUDIT (2026-08-19).** Read `notes/PRIZE_PROOF_ROUND331_20260819.md` before using this
+> table's MCA rows: under [ABF26] Def 4.3 (bad-`γ` counting, one `γ` per set) the MCA attack
+> stands at `δ = 127/256` (unconditional, quotient/deep-hole pencil 331-C), **nothing attacks
+> `126/256`**, and the candidate answers coincide: `δ*_mca = δ*_list = 126/256`. Both challenges
+> and interleaving are rank strata of one window matrix (331-A); the necessary-and-sufficient
+> terminals are T3 (list, = the S2 program), T4 (MCA, per-pencil rank-1 — strictly contains T3),
+> T5 (`m`-row rank-0; GGR11 is provably insufficient). §§3–5 below remain the working instruments,
+> aimed at T3/T4's accident half.
+
 ---
 
 ## 3. Half A — the structured chain, terminal at **Open 287-B**

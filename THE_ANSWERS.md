@@ -8,6 +8,18 @@ conjecture, applicable by Theorem 132-A), **[OPEN]**.
 
 ---
 
+> ### ⚠ AUDIT NOTICE — ROUND 331 (2026-08-19)
+> This document's **MCA attack-side tag does not survive [ABF26] Def 4.3**, under which `ε_mca`
+> counts **bad `γ` for one fixed pair** and each agreement set certifies **at most one** `γ`
+> (Lemma 331-A1). The `2^{251.66}` family attacks `δ = 127/256` (both challenges: R125's list,
+> and the quotient/deep-hole pencil 331-C — unconditional), **not** `126/256`; at threshold 130
+> the best known pencil (antipodal) yields `≤ C(128,65) = 2^{124.15}` bad `γ`, under every
+> admissible allowance. R142-A's premise "MCA needs no realisation" is retracted.
+> **Candidate correction: `δ*_mca = 126/256 = δ*_list`**, decided either way by the per-pencil
+> rank-1 bound (T4). Also: §2's `m ≥ 2` GGR11 evidence is provably insufficient at the prize
+> point (needs `|Λ| ≤ 2^{17.2}`; census gives `2^{124.15}`). The body below is kept as written
+> for the record. See `notes/PRIZE_PROOF_ROUND331_20260819.md`.
+
 ## 1. The Grand MCA Challenge
 
 > *Determine the largest `δ*` such that `ε_mca(𝒞, δ*) ≤ ε*`.*
