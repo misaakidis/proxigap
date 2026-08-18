@@ -18,6 +18,12 @@ Matching coefficients from the **top** down, `x^{n-1}` to `x^{s}`, determines `g
 
 the `x^{k+1}` and `x^{k}` matches (`Z_S = x^s - e_1x^{s-1} + e_2x^{s-2} - \dots`). Hence:
 
+> **[CORRECTED IN ROUND 320.]** 319-A below is **wrong as a general statement**. The residual
+> conditions live on the **complement** `S^c` via `h_m(S) = (-1)^me_m(S^c)` (`m<n`), and the
+> `(e_1,e_2)` form holds only for words with top coefficients `(1,-λ,ν)`. Measured gap at
+> `n=16, s=9`: max `e_1`-fibre `35` against R125's `715`. See
+> `notes/PRIZE_PROOF_ROUND320_20260818.md`. The connectivity lemma of §5–6 **is** verified.
+
 > ### **319-A.** `\;|Λ(w)| \;=\; \#\{\,S ⊂ μ_n : |S| = s,\ e_1(S) = λ,\ e_2(S) = ν\,\}\;` and **the all-words quantifier is exactly `\max_{(λ,ν)}` of the fibre of `S \mapsto (e_1(S), e_2(S))`.** No word remains in the statement — `w` enters only through `(λ,ν)`.
 
 The budget, computed:
