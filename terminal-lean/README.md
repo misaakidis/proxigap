@@ -40,7 +40,7 @@ minimal.
 | `MCA` | Definition 4.3 (both the literal fractional form and the grid form, equal by theorem), bad-γ counts, **count form of 331-A1 proved** (`mcaBadCount_le_ncard_witness`), antitonicity, mutual-deletes-rank-0 | no sorries |
 | `RS` | `RS v k` as a submodule, membership iff (proved), smooth domains | no sorries |
 | `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; **`MuCard` and `MuSmooth` proved** (`muCard`, `muSmooth`, via a primitive 256th root from cyclicity of `(F_p)ˣ`), `card_domain : |ι| = 256` | no sorries |
-| `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries (proved) | no sorries |
+| `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved) | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:

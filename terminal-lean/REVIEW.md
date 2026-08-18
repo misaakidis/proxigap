@@ -109,11 +109,9 @@ witness sets — the reduction that makes T4 a count of rank-exactly-1 sets.
 
 ## 5. Next targets, in order
 
-1. `MuCard`, `MuSmooth` (number theory of `(ZMod p)ˣ`; mathlib has
-   `rootsOfUnity`).
-2. The `n = 256` specialisations: `Fintype.card P.Domain = 256` from
-   `MuCard`, and restated T-props with `gridThreshold` to close the loop of
-   §4.1 unconditionally.
+1. ~~`MuCard`, `MuSmooth`~~ — **done** (see Addendum and Round 3).
+2. ~~The `n = 256` specialisations~~ — **done**: `card_domain`,
+   `gridThreshold_attack`, `gridThreshold_answer` (Round 3).
 3. T1: formalize R125's family (`w = x^{255} + x^{128}`, the product-fiber
    condition, distinct codewords).
 4. 331-A2 (tuples ↔ rank-0 sets, the exactly-agreement layering) — the
@@ -196,5 +194,51 @@ discharged, and the rung constants `129/130` in `Obligations` now mean
 Axioms: all new theorems check with `propext, Classical.choice, Quot.sound`
 only; build remains 0 sorries, 0 warnings.  Remaining stated-but-unproved:
 `PrizeFieldInhabited` (needs a kernel-certified 255-bit prime).
+
+**The prize is not proved.**
+
+---
+
+# Review round 3 (the `MuCard`/`MuSmooth` discharge)
+
+*2026-08-19, later still.  Adversarial re-read of the six new theorems in
+`Instance.lean` as compiled, plus the loop the discharge newly enables.*
+
+## Checked sound (line-by-line re-read)
+
+* `exists_primitiveRoot` — generator order = `Nat.card = p−1 = 256m`
+  (`ZMod.card_units`), `m > 0` from `p` prime, and
+  `orderOf (g^m) = 256m/\gcd(256m,m) = 256` with the gcd/div steps by
+  named core lemmas, no numeral tricks.  Non-vacuous (a witness is
+  produced, not assumed).
+* `coe_mu_eq` — both inclusions explicit; the lift uses
+  `rootsOfUnity.mkOfPowEq` (so invertibility of `x` is *derived*, not
+  assumed), the projection uses `mem_rootsOfUnity'`.
+* `muCard` — the transport chain
+  `Finset.card → Fintype.card → Nat.card → Set.ncard` is by four named
+  bridges; the count comes from `IsPrimitiveRoot.card_rootsOfUnity` and
+  injectivity of `Units.val`.
+* `muSmooth` — witness `(rootsOfUnity 256 F_p, a = 1, t = 8)`;
+  the coset-image equality reduces to `1·h = h`.
+* `card_domain` — one bridge on top of `muCard`.
+* Nothing uses `upper` (`p < 2^256`) — it remains regime documentation, as
+  intended; `lower` is likewise unused (primality alone gives `p > 1`).
+
+## R3.1 [ADDED] The loop-closers
+With `card_domain` proved, the "`↔ δ = 127/256`" annotations on
+`sAttack`/`sAnswer` became provable and are now theorems:
+`gridThreshold_attack : gridThreshold P.Domain (127/256) = 129` and
+`gridThreshold_answer : gridThreshold P.Domain (126/256) = 130`.
+Composed with the dictionary (`relDist_le_iff`, `listAt_gridThreshold`,
+`mcaBadSetFrac_eq`), the integer thresholds in T1–T5 are now *formally*
+the paper's radii — the last documented-but-unproved identification in the
+library is gone.
+
+## R3.2 Full axiom sweep
+All 30 theorems of the library checked with `#print axioms` in one sweep:
+every one uses at most `propext, Classical.choice, Quot.sound`.  Build:
+0 sorries, 0 warnings.
+
+Remaining stated-but-unproved: `PrizeFieldInhabited`, `T1`–`T5`.
 
 **The prize is not proved.**

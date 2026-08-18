@@ -50,6 +50,22 @@ def sAttack : ℕ := 129
 /-- The candidate answer grid point: agreement `130` ↔ `δ = 126/256`. -/
 def sAnswer : ℕ := 130
 
+/-- The `↔` in the two definitions above is now a *theorem*: with
+`|ι| = 256` proved (`card_domain`), the attacked threshold is exactly the
+grid threshold of the radius `127/256`.  Together with the dictionary
+(`relDist_le_iff`, `mcaBadSetFrac_eq`), the integer `129` in T1/T2 *is* the
+paper's `δ = 127/256`. -/
+theorem gridThreshold_attack : gridThreshold P.Domain (127 / 256 : ℚ) = sAttack := by
+  have h : ((1 : ℚ) - 127 / 256) * (Fintype.card P.Domain : ℚ) = ((129 : ℕ) : ℚ) := by
+    rw [P.card_domain]; norm_num
+  simp only [gridThreshold, h, Nat.ceil_natCast, sAttack]
+
+/-- Likewise the answer threshold `130` *is* the paper's `δ = 126/256`. -/
+theorem gridThreshold_answer : gridThreshold P.Domain (126 / 256 : ℚ) = sAnswer := by
+  have h : ((1 : ℚ) - 126 / 256) * (Fintype.card P.Domain : ℚ) = ((130 : ℕ) : ℚ) := by
+    rw [P.card_domain]; norm_num
+  simp only [gridThreshold, h, Nat.ceil_natCast, sAnswer]
+
 /-! ### The five obligations -/
 
 /-- **T1** (attack, list, `δ = 127/256`): some word's list at agreement
