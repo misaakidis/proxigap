@@ -60,6 +60,59 @@ That is the coordinate's whole justification: `δ` hides the structure in the fo
   earliest use in `notes/PRIZE_PROOF_ROUND2*`; now in 628 files. First defined in
   `GEOMETRIC_PRIZE.md`'s conventions line: *"agreement written `128 + a` (the rung `a`)"*.
 
+## 3½. What [ABF26] actually does — the paper, read
+
+*(Added after reading `2026-680.pdf` in full text. Verbatim evidence, so the naming question is
+settled against the source rather than against memory.)*
+
+**(a) They have no name for it.** `rung`: **0** occurrences. `ladder`: **0**. `tier`: 0. There is no
+integer index for the gap anywhere in the paper.
+
+**(b) They use `η`, and they use it in *both* conventions, in the same paper.** Capacity-referenced
+in §3 — Corollary 3.3: *"`|Λ(C, 1−ρ−η)| ≤ 1/(2ηρ)`"*, Theorem 3.6, and throughout the list-decoding
+section. Johnson-referenced in §6.4 — *"Let `η > 0` and set `δ := 1 − √ρ − η`"*. **The convention
+hazard flagged in §1 is not a hazard we invented; it is in the source, ten pages apart.**
+
+**(c) They see the lattice and use it only defensively.** Remark 4.2 (verbatim):
+
+> *"For every `f, g ∈ (F^s)^n` it holds that `Δ(f,g) ∈ {0, 1/n, …, (n−1)/n, 1}`. As a result, for any
+> `β, β′ ∈ [0,1/n)` we have `ε_ca(C, δ, δ+β) = ε_ca(C, δ, δ+β′) = ε_ca(C, δ)`."*
+
+That is exactly the quantisation the rung coordinate is built on — and it is used for one purpose
+only: to say that a proximity loss smaller than one unit is free. **It is never turned into a
+coordinate.**
+
+**(d) They land on rung 1 and walk past it.** Table 2's caption:
+
+> *"`η` refers to the value of `η` which minimises the soundness error, **which in this case is
+> `η = 1/n`**. The horizontal line marks the point after which the argument size monotonically
+> increases."*
+
+and in the text, *"the value of `η` which minimizes the above is `η = 1/n`, as the second term
+dominates the soundness error."* At their instance (`k = 2^{20}`, `ρ = 1/2`, so `n = 2^{21}`) the
+table indeed reports `η = 2^{−21} = 1/n`. **The paper's own optimisation lands on one unit of the
+lattice — one rung — states it numerically, and gives it no name.**
+
+**(e) The `t` collision is theirs too.** Theorem 3.16 ([CW07]) reads *"let `t` be the smallest
+integer such that `C(n,t)/q^{t−k} ≤ 1` and let `δ := 1 − t/n`"* — there `t` is the **agreement
+count**. In §6 (Lemma 6.6, Construction 6.2, Table 3) `t` is the **number of verifier queries**,
+`(1−δ)^t`. Both appear in the same document. §5's fix is not pedantry.
+
+**(f) Appendix C is integer-indexed, but by a different integer.** The explicit constructions are
+parametrised by `(r, s, q)` on the projected subgroup — windows `(r−q−1)m < k ≤ rm`, radius
+`1 − r/s`. That integer counts elements of `G = μ_s` in the pulled-back subset; it is not the
+agreement-minus-dimension offset, and the two coincide only after the substitutions of §5.3 of
+`LANDING.md`.
+
+**(g) A genuine wrinkle the coordinate removes.** Both Grand Challenges read *"determine the largest
+`δ*_C ∈ [0,1]`"*. But `ε_mca(C,δ)` is defined through `|S| ≥ (1−δ)n` with `|S|` an integer, so it
+depends only on `⌊δn⌋` — a step function. The feasible set is therefore a **half-open** interval
+`[0, (j+1)/n)`, whose supremum is not attained, and "the largest `δ*`" is literally ill-posed at the
+boundary. Naming the answer as an integer (`the answer is rung 3`) removes the wrinkle; writing it
+as a real (`δ* = 0.48828125`) preserves it.
+
+> ### Verdict from the source: **the object is theirs (`η`), the integer index is nobody's.** The paper observes the quantisation, optimises straight onto it, uses `η` in two incompatible conventions, and re-uses `t` for two different things — which is a fairly strong argument that an unambiguous name for the integer is worth having, and that ours does not collide with anything they use.
+
 ## 4. Alternative names, with their collisions
 
 | candidate | case for | case against |
@@ -129,8 +182,11 @@ coordinate is the right one.
 ## Fences
 
 The identity `a = ηn` is exact for the capacity-referenced `η = 1−ρ−δ` and false for the
-Johnson-referenced one; §1 says so. Provenance counts are `grep` results over this repository at
-the date of writing (628 files containing "rung"; 0 in `LANDING.md` and the prize-paper digest).
+Johnson-referenced one; §1 says so, and §3½(b) shows [ABF26] uses both. §3½ is from the full text of
+`2026-680.pdf` (extracted with `pdftotext -layout`); the quotations are verbatim from that
+extraction, and the zero-counts for "rung"/"ladder"/"tier" are over it. Provenance counts are `grep`
+results over this repository at the date of writing (628 files containing "rung"; 0 in `LANDING.md`
+and the prize-paper digest).
 The landmark table's rung values are exact arithmetic (`Johnson: 1−√(1/2) → 74.98` errors →
 rung `53.02`; `Elias: 126.996` → rung `1.004`). `δ*_mca` and `δ*_list` are **this program's
 conjectural answers**, not established results, and the rung coordinate is a naming convenience,
