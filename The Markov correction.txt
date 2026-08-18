@@ -600,24 +600,24 @@ list margin exactly `C(128,64)/2`), and the same objects surfacing in every lang
   
   
   
-  #####################
-    **5. The subgroup flag is the qubit factorisation.** `ℤ/2^v` saturates the Donoho–Stark p
-  bound on subgroup cosets while `ℤ/p` has Tao's sum bound; the flag *is* the tensor decomposition
-  into qubits, so choosing a 2-power domain for the FFT hands the adversary a stabilizer fo
-  Design and attack, one structure, seen twice. [R276]
-  #######################
-  
-  
-    from math import log, log2, comb
-  # cofactor thresholds: w^64 <= c * p, p >= 2^254
-  for w in (16,18,20,24,32,40):
-      print(f'w={w}: |N| <= w^64 = 2^{64*log2(w):.1f}; cofactor <= 2^{max(0,64*log2(w)-254):.1f}')
-  print()
-  print('unit height bound at w=16: h(u) <= 2*log(16) =', 2*log(16), '=', 2*log2(16)*0.693, 'nats; per-coord log-box ~', 2*log(16))
-  print('W(16)/W(0) contribution: C(112,57)/C(128,65): log2 =', log2(comb(112,57))-log2(comb(128,65)))
-  print('one weight-16 orbit adds 256*W(16): 2^%.1f vs crystal 2^124.15'%(8+log2(comb(112,57))))
-  print('orbits needed to reach 2^126.4 gap:', 2**(126.4-(8+log2(comb(112,57)))))
-  ")
+  ```bash
+python3 -c "
+from math import log, log2, comb
+# cofactor thresholds: w^64 <= c * p, p >= 2^254
+for w in (16,18,20,24,32,40):
+    print(f'w={w}: |N| <= w^64 = 2^{64*log2(w):.1f}; cofactor <= 2^{max(0,64*log2(w)-254):.1f}')
+print()
+print('unit height bound at w=16: h(u) <= 2*log(16) =', 2*log(16), '=', 2*log2(16)*0.693, 'nats; per-coord log-box ~', 2*log(16))
+print('W(16)/W(0) contribution: C(112,57)/C(128,65): log2 =', log2(comb(112,57))-log2(comb(128,65)))
+print('one weight-16 orbit adds 256*W(16): 2^%.1f vs crystal 2^124.15'%(8+log2(comb(112,57))))
+print('orbits needed to reach 2^126.4 gap:', 2**(126.4-(8+log2(comb(112,57)))))
+"
+```
+
+
+### [2026-08-18 14:58:06] OUTPUT
+
+```
 w=16: |N| <= w^64 = 2^256.0; cofactor <= 2^2.0
 w=18: |N| <= w^64 = 2^266.9; cofactor <= 2^12.9
 w=20: |N| <= w^64 = 2^276.6; cofactor <= 2^22.6
@@ -629,4 +629,29 @@ unit height bound at w=16: h(u) <= 2*log(16) = 5.545177444479562 = 5.544 nats; p
 W(16)/W(0) contribution: C(112,57)/C(128,65): log2 = -15.907247263665326
 one weight-16 orbit adds 256*W(16): 2^116.2 vs crystal 2^124.15
 orbits needed to reach 2^126.4 gap: 1142.6603170321728
+```
   
+  
+  #####################
+    **5. The subgroup flag is the qubit factorisation.** `ℤ/2^v` saturates the Donoho–Stark p
+  bound on subgroup cosets while `ℤ/p` has Tao's sum bound; the flag *is* the tensor decomposition
+  into qubits, so choosing a 2-power domain for the FFT hands the adversary a stabilizer fo
+  Design and attack, one structure, seen twice. [R276]
+  #######################
+  
+  
+```bash
+cat > /home/marios/source/proxigap/notes/PRIZE_PROOF_ROUND304_20260818.md <<'MDEOF'
+# THE PRIZE — ROUND 304 (brainstorm): seven directions at the selection problem, ranked — led by a candidate theorem with real teeth: **304-A (the generator/conspiracy lemma): a weight-16 relation has norm `≤ 16^{64} = 2^{256} ≤ 4p`, so its ideal is `𝔭𝔮^{≤2}` — every low-weight relation *generates* `𝔭` up to the ramified prime — hence any two weight-16 relations at the same prime differ by a unit of height `≤ 2\log 16`, and the number of weight-16 orbits per prime is bounded by a **char-0, `p`-independent unit count**; since moving the prize's answer needs `≈ 1143` such orbits, **low-weight dirt can never move the answer — uniformly in `p`**; plus: the answer-as-function framing (a profile-conditional determination is a legitimate resolution, and 304-A restores uniformity at low weight anyway); the three-band certificate split for 301-A; the tower-monotonicity of dirtiness (deployed Proth fields are exposed at every level — R117's band ladder *is* the tower of relation risks); four routes priced dead; and the Lean note
+
+**2026-08-18.** Brainstorm round: generation, ranked, each with what it needs and what kills it.
+Everything aims at the one wall (selection), which after R303 lives in the weight band of the seam.
+
+---
+
+## 1. ★ 304-A — the generator/conspiracy lemma (candidate theorem, top of the queue)
+
+**The cofactor computation (exact).** For a ternary relation `ε` of weight `w` at an admissible
+prime `p ≥ 2^{254}`: `p \mid N(D_ε)` and `|N(D_ε)| ≤ w^{64}`. So the ideal `(D_ε(ζ)) = 𝔭\,𝔠` with
+`N(𝔠) ≤ w^{64}/p`:
+
