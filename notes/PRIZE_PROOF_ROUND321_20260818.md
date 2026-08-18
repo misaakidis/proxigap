@@ -51,6 +51,12 @@ Measured at `n = 16`, rung 2 (`|T| = 6`, `8008` points in `ℙ^6`, codimension 2
 | span of five points **of the variety** (120 trials) | up to **300** |
 | the free condition alone, `\prod_{x∈T}x = \text{const}` | 16 classes, max **504** (`C(16,6)/16 = 500.5`) |
 
+> **[CORRECTED IN ROUND 322.]** The section count is `\sum_c\binom{|A_c|}{s}` — agreement **sets**,
+> not codewords. The window-constrained search then found `1001` sets that are **one** codeword (a
+> word at Hamming distance 2 from the code), with the mechanism identified exactly: a rank-`r` Prony
+> top window forces `\mu_i^{-1} ∈ T`. Deep sections are degenerate and do **not** bound the list.
+> 321-A and 321-B stand. See `notes/PRIZE_PROOF_ROUND322_20260818.md`.
+
 > ### **321-D.** The sanity check is the point: a random codimension-2 space meets the variety in **nothing**, while sections through its own points meet it in **300 of 8008**. **The symmetric-function image of `\binom{μ_n}{n-s}` has enormous linear sections, and that — not any property of words — is the mechanism that makes long lists possible.**
 
 This is also the frame the campaign's existing census results were written for: 295-A (extremal
