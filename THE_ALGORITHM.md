@@ -41,6 +41,15 @@ structured given-field gate closes as soon as the *even-weight* ternary part of 
 
 ## 1. Algorithm E — certified enumeration (classical, per field)
 
+> **ROUND 312.** Two updates. (a) `𝔭` is, matrix for matrix, an instance of the **TU Darmstadt Ideal
+> Lattice Challenge** (Plantard–Schneider, ePrint 2013/039, Algorithm 1) with the determinant turned
+> down from `2^{10d}` to `2^{2d}` — see `LATTICE_CHALLENGE_ATTEMPT.md`. (b) Algorithm E is
+> **reinstated as the only feasible certified route**: round 312 recomputed Algorithm S's cost
+> honestly at `2^{66.5}`, so for a certificate of emptiness the lattice geometry beats alphabet
+> enumeration by `≈2^{30}` (312-D). S keeps a distinct role — it is arithmetic-only, with no
+> floating point and no basis-quality assumption, which is what a *formal* proof wants.
+
+
 The direct route: the target is a short vector of `𝔭`, and (I1) puts the search radius **at the
 proved minimum**, so this is a proof-of-emptiness, not a deep search.
 

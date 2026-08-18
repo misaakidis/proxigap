@@ -136,6 +136,14 @@ ALGORITHM S (new): four levers generic SVP lacks --
 
 ## Fences
 
+> **CORRECTED IN ROUND 312.** The Algorithm-S cost table below quotes `≈2^{45.2}` for the "4-way
+> fold tree, complete". That figure is `C(32,16)2^{16}`, the **size of one 32-coordinate block
+> list**, not the cost of the certificate. The certificate costs `2^{66.5}` (time), the fold buys
+> `2^{16.4}` over brute force rather than `2^{37}`, and the prize-scale exhaustive certificate is
+> out of reach by about `2^{30}`. See `notes/PRIZE_PROOF_ROUND312_20260818.md` §3. Round 312 also
+> **implemented and ran S-2**, settling `h = 32`: zero ternary relations over all `3^{32}` vectors.
+
+
 §1's exhaustive results are complete searches (direct at `h = 8`, meet-in-the-middle at `h = 16`)
 and are certificates for those instances. The LLL minima are **upper** bounds on `λ_1` from a
 Fraction-exact textbook LLL — no claim that `17` and `27` are the true minima. The normalised-trend
