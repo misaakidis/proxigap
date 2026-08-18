@@ -1,6 +1,6 @@
 # GEOMETRIC_PRIZE
 ### The Proximity Prize as geometry: the stage, the shapes, the proved theorems, and the two residues
-**2026-08-16.** Companion to `THE_REDUCTION.md` (the analytic chain) and `THE_ANSWERS.md` (the
+**2026-08-16, expanded 2026-08-18 (§§15–21).** Companion to `THE_REDUCTION.md` (the analytic chain) and `THE_ANSWERS.md` (the
 formal answers). This document is the geometric frame: everything this session proved or
 measured, organised as shapes. Round references (R111–R147) point to `notes/`. Conventions:
 `𝒞 = RS[𝔽_p, μ_{256}, 128]`, `ρ = 1/2`, `ε* = 2^{−128}`, `p ≡ 1 (mod 256)`, `p ≈ 2^{255}`,
@@ -446,9 +446,252 @@ stages joined by a tower of double covers — now recognisable as the **discrete
 cases of one sphere-packing linear program** (174-A′ on the sphere, 181-A in `ℝ^{128}`), with
 R168's alignment/clique bound as the rung-4 combinatorial core.
 
+
+## 15. The sphere-packing frame: the rung, the ruler, and the cliff [R274–R275]
+
+**15.1 The coordinate.** Stop measuring distance and measure **agreement minus dimension**:
+`a := (n − δn) − k = (1−ρ)n − δn`. This is not a new object — it is the literature's gap-to-capacity
+`η = 1−ρ−δ` in integer units, `a = ηn`, quantised because [ABF26] Rem. 4.2 says distances are
+multiples of `1/n`. In this coordinate the whole prize is four integers wide: capacity `= 0`,
+Elias `= 1`, `δ*_list = 2`, `δ*_mca = 3`, **Johnson `= 53`**. Everything the community has proved
+sits at rung `≥ 53`.
+
+**15.2 The list is a packing.** Two codewords agree in `≤ k−1` places, so the agreement sets of one
+word are `(k+a)`-subsets pairwise meeting in `≤ k−1` points:
+
+> the rung-`a` list **is** a binary constant-weight code `A(n,\,2a+2,\,k+a)`; at `a = 1` it is an
+> **independent set in the Johnson graph** `J(n,k+1)`.
+
+Three classical bounds coincide here to within `0.02` bits — Hoffman's ratio bound on `J(n,w)`
+(`C(n,w)/(n−w+1)`), the clique–coclique bound, and the shadow count `C(n,w−1)/w` are the *same
+number*. The packing picture is exact and its bound is essentially tight.
+
+**15.3 The combinatorial floor — why packing is the wrong problem.** Label the ground set by `𝔽_q`,
+`q` the least prime `≥ n`, and pin the first `a` power sums; Newton's identities make every fibre a
+code of distance `2a+2`. Hence `A(n,2a+2,k+a) ≥ C(n,k+a)/q^a` — at the prize, `2^{235.62}` at rung 2,
+within `3` bits of the packing bound and **`108.62` bits above the allowance `2^{127}`**.
+
+> ### The packing bound is not weak; the packing **problem** is the wrong problem. Of the `116.66`-bit cliff between rung 1 and rung 2, **at least `108.62` bits are invisible to every combinatorial method** — LP, SDP at any level, exact clique — because a family that large genuinely exists. It just is not anyone's list. **The 108 bits are the price of the word.**
+
+**15.4 The cliff, drawn.** In the coefficient coordinates `(e_1,…,e_m)` the divisor cloud is flat in
+exactly one direction — `e_m = ∏T` takes `n` values, not `p` — so it is a stack of `n` **pancakes**.
+Rung 1 lays a hyperplane parallel to a pancake and takes all of it (`2^{243.66}`). Rung 2 must cut
+across, at a full field element — except along the **ridge** inside each pancake, the
+antipodally-symmetric divisors, where `e_1` is also `μ_n`-valued: the crystal, `2^{123.17}`.
+
+> ### **The cliff is pancake → ridge: a `120.49`-bit face, with the prize's allowance sitting `3.83` bits up it.** The whole open question is whether that face is empty.
+
 ---
 
-*Sources: rounds R111–R147 in `notes/PRIZE_PROOF_ROUND*.md`; the analytic chain in
+## 16. The branch divisor: the moduli of an attack [R279–R280]
+
+**16.1 What a branch divisor is.** A degree-`d` map of curves is `d`-to-1 over almost every point;
+over finitely many it folds. Those images are the **branch points**, and the **branch divisor** is
+their formal sum with multiplicities. Riemann–Hurwitz for `ℙ^1 → ℙ^1` of degree 2 reads
+`−2 = 2(−2) + Σ(e_i−1)`, so `Σ(e_i−1) = 2`: **exactly two branch points**, and for a quotient by an
+involution they are its two fixed points. Concretely `z ↦ z^2` branches over `\{0,∞\}`, and the
+Joukowski map `z ↦ z + ζ/z` — the quotient by `z ↦ ζ/z` — branches over `\{\pm\sqrt ζ\}`. *Fold a
+sphere onto itself and the crease has two endpoints; where you put them is the entire freedom of the
+fold.*
+
+**16.2 Where it comes from here.** Extend an `(m−2)`-set `B` by a **pair**. The membership condition
+becomes bilinear,
+
+> `Λ(P_{B+y_1+y_2}) = γ − β(y_1+y_2) + α\,y_1y_2`, `(α,β,γ) := (Λ P_B,\;Λ zP_B,\;Λ z^2P_B)`,
+
+so `y_2 = σ_B(y_1)` with `σ_B = \begin{pmatrix}β&−γ\\ α&−β\end{pmatrix}` — **trace zero, hence an
+involution** (as it must be: the condition is symmetric). Its fixed points solve
+`αy^2 − 2βy + γ = 0`, so
+
+> `(α:β:γ) = \big(1 : \tfrac12(y_++y_-) : y_+y_-\big)` — **the point of `ℙ^2` *is* the fixed pair**,
+> and `ℙ^2 = \mathrm{Sym}^2(ℙ^1)` is the moduli space of degree-2 covers of the line.
+
+Hence `Ψ_Λ : B ↦ \{y_+,y_-\}` is the **branch-divisor map**, and R278's determination map
+`φ(B) = Λ(zP_B)/Λ(P_B)` is that pair's **centre of gravity**. First order gives the mean; second
+order gives the pair.
+
+**16.3 The classification, as a statement about where a crease may lie.**
+
+> ### **Theorem (280-A).** `σ_B` preserves `μ_n` — i.e. `B` is one of the free structures — **iff its branch divisor is either an antipodal pair (`y_+ + y_- = 0`, i.e. `β = 0`) or the polar pair `\{0,∞\}` (`α = γ = 0`).**
+>
+> | branch divisor | mechanism | the crystals |
+> |---|---|---|
+> | antipodal, **centre of gravity `0`** | **cover-pulling** | the `n` Joukowski/inversion crystals |
+> | `\{0,∞\}`, **at the removed poles** | **boundary-hiding** | the fold crystal |
+
+This is §4's two-mechanism classification, derived in six lines from a sum of reciprocals. The two
+mechanisms are not two ideas: they are **the two ways a pair of points can have a degenerate centre
+of gravity** — vanishing, or escaping to the boundary. And `1+n` is not a coincidence: it is the
+number of involutions in the dihedral stabiliser of `μ_n` (R177-B), each a single explicit point of
+`ℙ^2` — `(0:1:0)` and `(1:0:−ζ)`.
+
+**16.4 One object, three old names.** The `g`-invariant `P(ρ)/P(−ρ)` (R202/R226-A), the Joukowski
+crystals (R174) and the Chebyshev quotient (R170) are the involution, its branch divisor, and its
+quotient map. Summing `y` with its reciprocal *is* the quotient; the branch points are where that
+sum is stationary; on the circle the quotient lands on Chebyshev–Lobatto nodes.
+
+---
+
+## 17. The vanishing sum: the crystal classified, and the two gates made one [R281]
+
+**17.1 The complex form.** On the circle `\bar t = t^{-1}`, so `\overline{e_1} = e_{m−1}/e_m` and
+`|e_m| = 1`. The crystal's reciprocal identity `e_1e_{m−1} = e_m` therefore reads
+
+> ### `|e_1(T)| = 1` — **the crystal is the locus where the centre of gravity lies *on* the unit circle.** Generic `T` has `|e_1| ≍ \sqrt m` (a random walk); the crystal cancels every vector but one.
+
+**17.2 The classification, unconditional and two lines.**
+
+> **Theorem 281-A.** For `n = 2^v` and `a : ℤ/n → ℤ_{≥0}`: `\sum_i a_iζ^i = 0` **iff**
+> `a_i = a_{i+n/2}` for all `i`. *Proof:* `[ℚ(ζ):ℚ] = φ(2^v) = n/2` makes `\{1,…,ζ^{n/2−1}\}` a
+> `ℤ`-basis, and `ζ^{n/2} = −1`; group terms and read off coefficients. ∎
+>
+> **Corollary 281-B.** `T ⊆ μ_{2^v}` has `\sum_{t∈T}t ∈ μ_n ∪ \{0\}` **iff `T` is a crystal.**
+
+*(The `p = 2` case of Conway–Jones/Lam–Leung; the general theorem is not needed.)* This settles
+**Open 174-A′ at the archimedean place** — the statement the campaign carried for a hundred rounds —
+with no averaging, no moment, no theta. And it explains why every moment method failed: **the true
+statement is a vanishing-sum classification, and vanishing sums are invisible to any bound that sees
+only magnitudes.**
+
+**17.3 The transfer, named.**
+
+> **Corollary 281-C.** In `𝔽_p`, `e_1(T) ∈ μ_n` holds **either** because `T` is a crystal (the char-`0`
+> reason) **or** because `𝔭` divides a nonzero height-one element of `ℤ[ζ]` of support `≤ |T|+1`.
+
+> ### **The two gates were never two.** The downstairs all-words gate reduces to the upstairs certificate: the classification is a theorem of characteristic zero, and the adversary's only escape is a sparse `𝔭`-divisibility — precisely what the certificate forbids. Prove the sparse-relation statement and **both halves close together**.
+
+---
+
+## 18. The exceptional point: where angular meets radial [R281]
+
+With `n−k` even, `|T| = n−k−a` has the parity of the rung: **odd rungs carry an exceptional point,
+even rungs do not.** That is the alternation the campaign kept meeting — crystal at rung 1, parity
+death at rung 2, crystal again at rung 3.
+
+For an odd crystal `T = \{y_0\} ⊔ \{\text{pairs}\}`, with `P_T = (z−y_0)\,Q(z^2)`:
+
+| | the pairs | the exceptional `y_0` |
+|---|---|---|
+| angular (archimedean) | cancel exactly; contribute `0` to `e_1` | carries the **whole** phase, `e_1 = y_0` |
+| radial (2-adic) | contribute `∏(−t^2)`, a **square** — the fold's image | one unpaired factor |
+| ultrametric (the tree) | matched sibling pairs at level 1 | **the unique unmatched leaf** |
+
+> ### The odd point is the **defect of a perfect matching** on the dyadic tree and, at the same time, the **unit-modulus centre of gravity** on the circle. The two topologies meet at exactly one point of `T`.
+
+And the one-loop split falls out of that meeting: **`\log_2 n` bits of angular freedom** (which leaf
+is unmatched, i.e. which phase) against a **Gaussian `\sqrt{πn/4}` of radial freedom** (which pairs).
+The prize's margin is one angular degree of freedom weighed against a Gaussian of radial ones.
+
+---
+
+## 19. Pascal: the arithmetic of the radial face
+
+Every constant in this problem is a binomial coefficient evaluated somewhere on Pascal's triangle,
+and each of Pascal's classical identities plays one structural role.
+
+| identity | where it acts |
+|---|---|
+| **Pascal's rule** `C(n,k) = C(n−1,k−1)+C(n−1,k)` | the fold: include or exclude one point; the binary tree's branching |
+| **Vandermonde flag identity** `C(n,k{+}a)C(k{+}a,k) = C(n,k)C(n{-}k,a)` | R274's shadow bound and the `C(n{-}k,a)/n` legality criterion — *the attacker's free ride is legal iff `C(n{-}k,a) ≤ n`, i.e. only at `a = 1`* |
+| **Vandermonde convolution** `\sum_k C(a,k)C(b,r{-}k) = C(a{+}b,r)` | the assembly mass (R264's two-pool sum; R192's `35 = \sum C(4,k)C(3,3{-}k)`) |
+| **Sperner's middle layer** | the crystal itself — and `ρ = 1/2` is exactly what centres it |
+| **central binomial** `C(2m,m) = 4^m/\sqrt{πm}` | **the one loop**: `2^{127}/C(127,63) = \sqrt{πn/4} = 2^{3.83}` — the entire margin |
+| **`\sum_k C(n,k)^2 = C(2n,n)`** | the hinge between the discrete and continuous LPs; the Littlewood–Offord second moment; a lattice point count |
+| **Lucas/Kummer, Pascal mod 2** | the Sierpiński gasket = a picture of the Boolean containment order; fixes the 2-adic valuations (`v_2C(128,64) = 1`, so the margin is odd) |
+
+> ### Pascal's triangle is the **radial** face's arithmetic in the same way the circle is the angular face's geometry. The crystal is its middle layer, the margin is its central-binomial fluctuation, the fold is its recursion rule, and its mod-2 shadow is the tree.
+
+---
+
+## 20. One object, eight domains
+
+The same problem, told once in each language it has turned out to speak. In every row the object is
+identical; only the vocabulary changes.
+
+**Coding theory.** `𝒞` is MDS, so two codewords agree in `< k` places; the rung-`a` list is a
+constant-weight code `A(n,2a+2,k+a)` — a packing of the Johnson scheme by the shadows of
+`(k+a)`-sets. Unique decoding is the packing radius; Johnson is where the provable region stops;
+Elias is where the balls stop being a packing. *The prize: the maximum overlap multiplicity of an
+almost-empty ball packing, at the last radius before the covering transition.*
+
+**Complex analysis.** The domain is the unit circle; `P_T` is **self-inversive with phase `∏T ∈ μ_n`**;
+the list is the set of divisors of `z^n−1` **orthogonal to one signed measure** `dν_w` and to `a−1` of
+its rotations. That is OPUC (Szegő/Verblunsky), and the rung is the **quadrature order**: `T` is
+admissible iff it is the node set of an `m`-point rule exact to degree `a`. The free condition is a
+*phase*, not a coefficient — `n` values rather than `p`.
+
+**Arithmetic geometry.** `\mathrm{Sym}^m(𝔾_m)`, coordinates `e_1,…,e_m`; the list is a
+codimension-`a` flat's torsion points. The only `S_m`-invariant character is `e_m` (Lemma 278-C), so
+exactly one condition is free — **that single fact is why the two Grand Challenges differ by one
+rung**. Positive-dimensional excess means a torsion coset, and the cosets are classified: character
+fibres and degree-2 isogeny pullbacks. What remains is effective Manin–Mumford on an explicit,
+low-degree variety.
+
+**Lattice theory.** `𝔭 ⊂ ℤ[ζ_{2^v}]` in the Minkowski embedding; the certificate is
+`λ_1(\tilde{𝔭}) ≥ 1`, i.e. rank-1 semistability; the gate is a theta value at one point. Every shell
+has multiplicity divisible by `2h`, and `N_1(\tilde{𝔭}) = N_1(ℤ^h) = 2h` **exactly**, so the kissing
+numbers cancel and the gate is a **shells-`≥2` statement with a first-shell credit**
+`Δ_1(t) = 2he^{−πt}(1−e^{−πt(λ_1^2−1)})`. On the Hermite axis, `ℤ^h = 1 < \tilde{𝔭} ≈ e^γ ≪ BW_h = 8`:
+**the prize's lattice is `ℤ^h`, not a Leech.**
+
+**Quantum / stabilizer.** `ℂ[μ_{2^v}]` is `v` qubits; the code is a band projector (Fourier-diagonal)
+and the error support a position projector (computation-diagonal), so a list element is a
+**two-projector** condition — Grover's own structure, with MDS restating as "no principal angle is
+zero". The free operations are **turn** (a diagonal phase) and **fold** (a butterfly): a Clifford
+group. `τ(BW_{2^m}) = ∏_{i=1}^m(2^i+2)` is exactly the number of **real stabilizer states** on `m`
+qubits, so the fold's lattice side is the stabilizer polytope. Gottesman–Knill explains why every
+attack ever found is enumerable in closed form; the open half asks whether **the adversary has
+magic**.
+
+**Statistics / regression.** List decoding *is* sparse recovery: design `= H`, response `= w`,
+residual `= e` sparse, `\mathrm{spark}(H) = n−k+1` is **exactly MDS**, and `ℓ^0` uniqueness is exactly
+unique decoding — the prize sits at **twice** the spark bound. The determination map is a **LARS
+step** and a double point is a **tie**, the degeneracy the Lasso literature assumes away. And the two
+halves are the two penalties: **upstairs is Ridge** (Gaussian theta, smooth, no corners),
+**downstairs is Lasso** (`ℓ^1`, all corners) — which is exactly why an `ℓ^2` certificate applied to
+the downstairs problem loses the flatness defect and caps at `e^γ` (R170). *Rule: never certify the
+downstairs half with a smooth `ℓ^2` object.*
+
+**Combinatorics.** Boolean lattice on the `n/2` antipodal pairs; the crystal is its **middle layer**
+(Sperner), the count is Pascal, the margin is the central-binomial fluctuation, and the extremal
+question is **Littlewood–Offord**. For `n = 2^v` the *inverse* LO theorem is not existential but
+**explicit**: by 281-A the only additive structure in `μ_{2^v}` is the antipodal pairing, so the only
+"GAP" is the pairing, of rank one — strictly stronger than the general theorems, and available only
+because `n` is a prime power.
+
+**Dynamics and computation.** `z ↦ z^2` is a power map, so its Julia set is the circle and the fold
+loses nothing; the domain is the backward orbit of the fixed point, the Fekete/equilibrium sample.
+In char 2 the same fold is a **nilpotent additive cellular automaton** on the chain ring
+`𝔽_2[u]/(u^{2^v})`, which is *why* the recursion terminates exactly, and Pascal mod 2 draws the
+Sierpiński gasket — the containment order of the Boolean lattice. **These explain the radial face
+completely and the open problem not at all**: char `0` is settled by 281-A, char `2` by the automaton,
+and the residue is char `p` — the third fibre of one `ℤ`-algebra.
+
+---
+
+## 21. The endgame, restated after this session
+
+> **What is proved.** The attack sides of both challenges. The rung-1 classification, exhaustively at
+> every scale that can be decided, with the maximum equal to `C(n,n{-}k{-}1)/n` and every maximiser a
+> product class. The one-free-condition law (Lemma 278-C). The two-mechanism classification as a
+> statement about branch divisors (280-A). **The crystal, classified unconditionally in characteristic
+> zero (281-B).** The first-shell reduction of the upstairs gate (277-H).
+>
+> **What is priced and closed.** Every combinatorial certificate, by `108.62` bits (R274). Magic
+> functions and Leech-grade extremality, by the wrong end of the Hermite axis (R273). The `ℓ^2`
+> certificate route, at `e^γ` — the Ridge–Lasso mismatch (R170/R279). Separation-based
+> super-resolution certificates, vacuously (R279). Principal angles, by the subgroup flag (R276).
+>
+> **What remains.** One arithmetic question, now stated twice in the same words from both sides:
+> **can `𝔭` divide a nonzero sparse element of `ℤ[ζ_{2^v}]` of height one?** Downstairs it is the
+> escape route of Corollary 281-C; upstairs it is the certificate that has been the campaign's object
+> since round 111. Everything else — the ledger's `+3.32` bits, the design half's `≤0.65`, the
+> landing half's `≥1.22` — sits on top of that one question.
+
+
+---
+
+*Sources: rounds R111–R281 in `notes/PRIZE_PROOF_ROUND*.md`; the analytic chain in
 `THE_REDUCTION.md`; formal answers in `THE_ANSWERS.md`; experiments in `experiments/`. Fences
 and verification scope for every claim are in the respective round notes; candidate/measured
 items are marked as such above.*
