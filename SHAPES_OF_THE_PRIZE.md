@@ -208,6 +208,15 @@ Two corollaries worth drawing on the same axes:
   condition is *forced*, not chosen.
 - Consequently the cliff's *first* 5 bits are free (pure Johnson). The remaining `≈ 111` are not,
   and no distance-distribution method has ever produced them (§14).
+- **The combinatorial floor [R274].** The packing problem itself has a known answer: labelling `ℒ`
+  by `𝔽_{257}` and pinning the first `a` power sums (Graham–Sloane) gives a legal packing of size
+  `C(256,128+a)/257^a`, i.e. `2^{243.66} / 2^{235.62} / 2^{227.56} / 2^{219.47}` at rungs 1–4 —
+  within `1.0 / 3.0 / 5.6 / 8.7` bits of the packing bound. **So at rung 2 the true combinatorial
+  maximum is at least `2^{235.62}`, which is `108.62` bits above the allowance.** No certificate of
+  any combinatorial kind can ever go below it. Of the cliff's `116.66` bits, **`≥ 108.62` are
+  invisible to the whole category, and `≤ 8.04` is all that packing arguments could ever own.**
+  The 108 bits are the price of one word: Graham–Sloane's family is a legal packing but is not the
+  interpolation family of *anything*.
 
 > **Draw:** two lines on a log-count axis versus rung — a shallow one (packing) and one that falls
 > off a cliff (truth) — with the allowance `2^127` as a horizontal rule that the shallow line never
@@ -426,9 +435,12 @@ empty shells**. No moment method crosses from density to pointwise.
 
 Honesty about the frame, because a good picture can mislead:
 
-1. **The packing bound is 106–116 bits weak** and no refinement of it has ever been better than
-   `0.1` bits at model scale (§11). Anything that only knows "pairwise intersections `≤ 127`"
-   is out by more than a hundred bits.
+1. **It is not that the packing bound is weak — it is that the packing *problem* is the wrong
+   problem [corrected R274].** Hoffman on `J(256,129)`, the clique–coclique bound and the shadow
+   count all coincide to within `0.02` bits, and an explicit construction sits `1–9` bits under
+   them at every rung. The bound is nearly tight. What is `108.62` bits away is the combinatorial
+   relaxation's own answer. Anything that only knows "pairwise intersections `≤ 127`" is out by a
+   hundred bits **because a family that big genuinely exists** — just not as anyone's list.
 2. **The distance distribution of the domain is not enough.** R135/R144: the full collision-moment
    hierarchy is void above Johnson, `r = 2` was always its best case, and the involution-refined LP
    adds *nothing* (identical optima at `n = 16`). The missing `≈ 100` domain bits are algebraic,
