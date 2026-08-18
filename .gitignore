@@ -3,3 +3,5 @@
 __pycache__/
 rust/target/
 scratchpad/
+eczoo/
+rs-mca/

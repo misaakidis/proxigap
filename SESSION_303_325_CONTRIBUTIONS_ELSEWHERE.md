@@ -1,5 +1,7 @@
 # WHAT THIS SESSION GAVE OTHER FIELDS
-### Contributions outside the prize — rounds 312–325 and PR #4
+### Contributions outside the prize — rounds 303–325 and PR #4
+
+*(The last synthesis closed at round 302. This one opens at 303.)*
 
 **2026-08-18.** Everything here is separable from the proximity prize: it would stand (or fall) on
 its own. Graded **[PROVED]** / **[MEASURED]** / **[PROPOSED]** / **[NEGATIVE]**, with the prior-art
@@ -49,7 +51,25 @@ distance to the code.
 > cost. Anything that narrows the `\ell_2 →` Hamming conversion is worth more to a proximity test
 > than a better sieve.
 
-### 1.4 Magic-state distillation **[PROPOSED, untested]**
+### 1.4 Bond dimension across a cut **is** Prony rank **[STRUCTURAL]** *(round 307-A)*
+
+For a state whose amplitudes are a sum of `R` exponentials, the Schmidt rank across a cut is `R`.
+Stated in one line it is a dictionary — MPS bond dimension `\leftrightarrow` Hankel rank
+`\leftrightarrow` number of frequencies — and it is what makes §1.1 provable. It appeared four times
+this session: as the quantum-resource measure (§1.1), as the campaign's `8`-versus-`255` bits, as the
+FRI fold's cut, and as the **degeneracy classifier** for Reed–Solomon words (§3.3).
+
+### 1.5 Short-PIP as the right home for a flatness bound **[APPLICATION]** *(round 308)*
+
+The seam's low band is a **Short-PIP** instance, decided in quantum polynomial time by
+Biasse–Song + CDPR — and the hypothesis CDPR needs is *exactly* a flatness bound
+(`\|\mathrm{Log}(d)\|_2 ≈ 1.17`, deep inside the cyclotomic-unit rounding radius). The transferable
+observation: **a norm-window/AM–GM bound is CDPR's precondition in disguise**, so any problem that
+produces one has a quantum ideal-SVP route available. Sharpened by **Lemma P** (Amoroso–Dvornicich):
+the flat representative is unique up to the `2h` torsion units, with a `29\%` margin — which would
+replace CDPR's probabilistic rounding by a deterministic `2h`-element sweep.
+
+### 1.6 Magic-state distillation **[PROPOSED, untested]**
 
 The fold `D(z) = A(z^2)+zB(z^2)` is the `(u\,|\,u+v)` Plotkin recursion that builds Reed–Muller codes
 and Barnes–Wall lattices (`τ(BW_{2^m}) = \prod_i(2^i+2)` = # real stabilizer states). Quantum RM
@@ -121,6 +141,38 @@ exists and is short*.
 
 ---
 
+## 2A. Sequences, autocorrelation and statistical mechanics *(rounds 305, 306, 309, 310)*
+
+### 2A.1 The minimum autocorrelation energy of sparse ternary sequences is exactly `w/2` **[MEASURED, exhaustive]**
+
+For a `\{0,\pm1\}` sequence of weight `w`, `\min\sum_{t≠0}c_t(ε)^2 = w/2`, measured exhaustively at
+`w = 4,6,8,10` (round 310). A clean extremal statement about sparse ternary autocorrelation, of the
+Barker/Golay/merit-factor family, and **independent of everything else here**.
+
+### 2A.2 Flatness forces an autocorrelation budget **[PROVED, with a repaired constant]**
+
+An algebraic norm window `p ≤ |N(D)| ≤ w^{d/2}` forces the AM–GM defect below
+`Δ_w = 128\log_2 w - 508` and hence `\sum_{t≠0}c_t^2 \lesssim \ln2\,w^2Δ_w/64`, with an exact
+crossover (binding below, vacuous above) at `w = 26` (305-A; the honest form carries a cross term,
+repaired in 310). A norm constraint converted into a **flatness/autocorrelation** constraint — the
+transferable move, not the constant.
+
+### 2A.3 Esseen's inequality is an identity exactly at fugacity `1/2` **[STRUCTURAL]**
+
+Reading the relation count as a Littlewood–Offord concentration function makes Esseen's bound the
+magnitude bound, and the two coincide **exactly** at the Lee–Yang / Plancherel threshold `x ≤ 1/2`.
+"Cancellation versus magnitude" is the gap between Fourier inversion and Esseen, and it **opens at
+`x = 1/2` on the nose** (309). A sharp statement about where the classical LO bound stops discarding
+information.
+
+### 2A.4 The central binomial as a symmetry-sector density of states **[STRUCTURAL]**
+
+`\binom{128}{64}/2^{128} = 1/\sqrt{64π} = 2^{-3.826}` exactly: the one-loop margin is the density of
+the **zero-magnetisation sector** in the full space (306). Pascal supplies the Gibbs weights —
+`W(k{+}2)/W(k) → 1/4`, one Pascal step per unit of relation weight, with `β_c = \log 2` (309).
+
+---
+
 ## 3. Coding theory
 
 ### 3.1 The complement identity **[PROVED, elementary]**
@@ -151,7 +203,12 @@ Confirmed `5005/2002/715/220/55/10/1` and `3003/1001/286/66/11/1` against `C(16-
 `C(16-r,6-r)` on the nose. **A complete classification of one family of RS words by the Prony rank
 of their top coefficients.**
 
-### 3.4 Agreement sets vs codewords **[STRUCTURAL]**
+### 3.4 MDS codes attain the *maximum* trellis state complexity **[STRUCTURAL]** *(round 307-D)*
+
+The free families attain the minimum, so the prize reads *"can a high-state-complexity family of
+agreement sets be large?"*. A restatement of list-decoding difficulty in trellis-complexity terms.
+
+### 3.5 Agreement sets vs codewords **[STRUCTURAL]**
 
 `\#\{\text{agreement sets}\} = \sum_c\binom{|A_c|}{s}` while `|Λ(w)| = \#\{c:|A_c| ≥ s\}` — the set
 count is the **binomial transform** of the agreement-weight profile, the list is its **support**.
@@ -195,7 +252,9 @@ quantum place-value structure and additive structure runs through this one ident
 5. **The explicit inverse-LO theorem** (§4.1) — sharp, but it is a reading of a classical
    classification and the framing is what is new.
 6. **The negatives** (§2.2, §2.6) — cheap to state, and they save someone a month.
-7. **Magic-state distillation** (§1.4) — the highest upside and entirely untested.
+7. **The minimum autocorrelation energy law** (§2A.1) — `w/2`, exhaustively measured, and
+   entirely separable from everything else in this document.
+8. **Magic-state distillation** (§1.6) — the highest upside and entirely untested.
 
 ---
 
@@ -206,6 +265,7 @@ quantum place-value structure and additive structure runs through this one ident
   semiclassical QFT, skewness-as-flatness in NFS polynomial selection, the algebraic-norm lower bound
   on `λ_1`, and the prime-power vanishing-sum classification. **What is offered is the exact form and
   the derivation, not the discovery.**
+- §2A.1 is measured at `w = 4,6,8,10` only.
 - §1.1's proof is from PR #4 (merged `1b907263`), whose own fences flag the prior-art gap.
 - §2.4's `2^{28.63}` is a GSA extrapolation validated only to `d = 32`.
 - §3.3 and §3.4 are measured at `n = 16`, one prime, exhaustive.
