@@ -122,3 +122,54 @@ witness sets — the reduction that makes T4 a count of rank-exactly-1 sets.
    of `Polynomial` API).
 
 **The prize is not proved.**
+
+---
+
+# Review round 2 (code-only)
+
+*2026-08-19, later.  Fresh adversarial pass over the Lean alone: vacuity and
+degeneracy hunting, plus — per instruction — a full annotation rewrite so
+the files read like a paper (module headers state the mathematics in prose;
+every theorem carries a paper proof in its docstring; every proof script is
+narrated line by line; `README.md` gains a "How to read the Lean" primer).*
+
+## Findings
+
+### R2.1 [FIXED] Non-degeneracy was asserted, not demonstrated
+Nothing showed the definitions are *exercisable*.  Added and proved:
+* `self_mem_listAt` — a codeword lies in its own list (lists are inhabited);
+* `mcaBadSet_eq_empty_of_right_mem` — a line whose direction `f₂` is a
+  **codeword** has no bad challenge at all: agreement transfers to the pair
+  by linearity.  This machine-checks the paper's degeneracy structure (why
+  Lemma 6.13/331-C need `f₂` to be a deep hole) and doubles as a soundness
+  check that `mcaBadSet` is not trivially large;
+* `mcaResolved_exclusive` — the two MCA branch arms (`δ* = 126/256` vs
+  `125/256`) are mutually exclusive: the ledger cannot equivocate.
+
+### R2.2 [stated] `PrizeField` inhabitation
+All obligations quantify over an instance `P`; the library never exhibits
+one, and kernel-certifying a 255-bit prime requires a Pratt/Pocklington
+certificate.  Added `PrizeFieldInhabited : Prop` as the third stated
+obligation so the gap is on the ledger rather than implicit.
+
+### R2.3 Checked clean (no action)
+* `f₂ = 0` and `f₂ ∈ C` lines have empty bad sets — now a theorem (R2.1),
+  matching Def 4.3's semantics rather than contradicting them;
+* `ExceedsAllowance` is the exact negation of `WithinAllowance`;
+* `sAttack`/`sAnswer` are namespace constants (no accidental `P`-capture);
+* the `choose`-based injection in `mcaBadCount_le_ncard_witness` uses each
+  bad `γ`'s own witness and `badGamma_unique` for injectivity — re-read and
+  sound;
+* `mListAt` at `m = 0` degenerates to one empty tuple; every lemma that
+  needs `m ≥ 1` says so;
+* thresholds `129/130` mean the rungs `127/256`, `126/256` only through
+  `MuCard` — documented in `Instance` and `Obligations` headers.
+
+## Annotation pass
+
+All seven files rewritten with paper-style narration; content of every
+definition and proof unchanged (byte-level identical statements; proofs
+identical up to inserted comments).  Rebuilt from scratch: **0 sorries,
+0 warnings**, and the three new theorems verify with the standard axioms.
+
+**The prize is not proved.**

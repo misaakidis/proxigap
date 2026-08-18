@@ -53,12 +53,47 @@ T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 boun
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
 MuCard : |μ₂₅₆| = 256                            first proof obligation
 MuSmooth : μ₂₅₆ is smooth (Def 2.12)             second proof obligation
+PrizeFieldInhabited : an admissible prime exists  third proof obligation (Pratt certificate)
 ```
 
 If T3–T5 land, both grand challenges resolve at `δ* = 126/256` for this
 instance; the branch rule (`McaResolvedAt125`) keeps the other arm honest.
 
 See `REVIEW.md` for the definition-by-definition faithfulness review.
+
+## How to read the Lean (for readers new to Lean)
+
+Every module's header comment explains its mathematics in prose, every
+definition and theorem carries a mathematical docstring (`/-- … -/`), and
+every proof is narrated line by line with `--` comments — the files are
+meant to read like a paper with the formal text inlined.  The recurring
+syntax:
+
+| Lean | read as |
+|---|---|
+| `def X … : Prop := …` | "let X be the *statement* that …" — named, **not asserted** |
+| `theorem X … : G := by …` | "Proposition G.  Proof. …" — checked by the kernel |
+| `variable {ι : Type*} [Fintype ι]` | "throughout, ι is a finite index set (the positions)" |
+| `f : ι → F` | a word: one field element per position |
+| `Finset ι`, `S.card` | a finite set of positions; its size |
+| `Set X`, `s.ncard` | a collection; its size as a natural number |
+| `∃ c ∈ C, ∀ i ∈ S, f i = c i` | "some codeword agrees with `f` at every position of `S`" |
+| `Submodule F (ι → F)` | a linear code: a subspace of the word space |
+| `f₁ + γ • f₂` | the line through `f₁` with direction `f₂` (`•` = scalar action) |
+| `⌈x⌉₊`, `(x : ℚ)` | ceiling as a natural number; a number viewed as a rational |
+| `⟨a, b, c⟩` | packaging facts/objects ("take …, note …, check …") |
+| `omit […] in` | bookkeeping: the next theorem skips some standing assumptions |
+| `noncomputable` | defined by counting, not by an algorithm — no bearing on truth |
+| `sorry` | an admitted gap — **this library contains none** |
+
+Tactic glossary (the vocabulary of the proof scripts): `intro` = assume;
+`obtain`/`rintro` = unpack; `refine`/`exact` = supply the proof;
+`constructor` = split the goal; `ext` = compare collections element by
+element; `rw`/`simp only` = rewrite by known equations; `by_contra` =
+argue by contradiction; `omega`/`linarith` = integer/linear arithmetic;
+`linear_combination e` = "the goal is exactly the stated combination of
+the given equations"; `classical` = permit choice.
+
 
 ## Building
 
