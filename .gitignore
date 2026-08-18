@@ -5,3 +5,17 @@ rust/target/
 scratchpad/
 eczoo/
 rs-mca/
+*.log
+overnight_results.jsonl
+session_log_*.txt
+.ipynb_checkpoints/
+textbook/main.aux
+textbook/main.bbl
+textbook/main.bcf
+textbook/main.blg
+textbook/main.out
+textbook/main.pdf
+textbook/main.run.xml
+textbook/main.toc
+*.pid
+tail_parallel_session.py
