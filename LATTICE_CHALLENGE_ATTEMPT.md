@@ -3,6 +3,13 @@
 
 **2026-08-18, round 312.** Instruction: *find a challenge online and suggest how to attempt.*
 
+> **UPDATE (QUANTUM_ALGOS round 1, 2026-08-18).** A1, A2 and A3 have now been **run**; results in
+> [`IDEAL_LATTICE_CHALLENGE.md`](IDEAL_LATTICE_CHALLENGE.md). Three things below did not survive:
+> §6's "do not enter" recommendation (the SVP hall is *empty* at `d = 52, 58, 70` and the bar is
+> per-instance, so 51% of `d = 52` seeds clear it); §4's A2, which **refutes T4** rather than
+> confirming it; and §A3's `e^\gamma` normalised-minimum reading, corrected there. §2's basis
+> identity is now **verified on downloaded files** rather than read from the paper.
+
 ---
 
 ## 1. The challenge
