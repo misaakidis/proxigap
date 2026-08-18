@@ -64,6 +64,12 @@ naming it a **theta series** is what this round adds, because it fixes which ins
 | 92 | `2^{77.86}` |
 | 128 | `2^{91.31}` |
 
+> **[CORRECTED IN ROUND 329.]** "Certified enumeration is not the instrument for 287-B" is too
+> strong. The *emptiness* statement (`N_w = 0` for **all** `w`) makes 287-B's sum empty and proves
+> it outright, so the certificate is a **partial step on a sufficient route** — it just covers the
+> `16` weights that carry no mass, buying `0.00` bits of the budget. See
+> `notes/PRIZE_PROOF_ROUND329_20260818.md` §2.
+
 > ### **326-D.** Reaching the theta mass by enumeration costs `2^{64.70}`–`2^{77.86}`. **Certified enumeration is not the instrument for 287-B** — and, sharper: **317-B's `2^{28.63}` certificate at radius² `= 16` proves exactly what the AM–GM floor `w ≥ 15.83` already proves.** It is a genuine certificate of the *zero-relation* statement (288-A/301-A's form), and it does nothing for the *mass* statement.
 
 This is the uncomfortable half of the recalibration, and it is stated plainly because the session
