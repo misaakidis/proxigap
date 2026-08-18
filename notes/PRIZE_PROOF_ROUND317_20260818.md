@@ -35,6 +35,13 @@ And the second half, which we have been under-weighting:
 
 > *"Resolving is two-sided: one must specify `δ^*_𝒞` **and prove that for all `δ > δ^*_𝒞`, `ε_{mca}(𝒞,δ) > ε^*`.** An upper bound alone, or an attack alone, does not resolve the challenge."*
 
+> **[CORRECTED IN ROUND 318 — 317-D IS WRONG.]** Both attack sides are already **PROVED**
+> (`THE_ANSWERS.md` §3): `2^{243.66}` at rung 1 for the list challenge and `2^{251.67}` `t=2` sets
+> for MCA, against an allowance of `2^{127}`, and the attack is monotone in `δ`. The claim below was
+> asserted without checking `THE_ANSWERS.md`, which contained the refutation. What survives is only
+> the reading of the challenge statement (two-sidedness; `δ^*_𝒞` per-code). See
+> `notes/PRIZE_PROOF_ROUND318_20260818.md`.
+
 > ### **317-D.** Half the prize is an **attack**. Every round from 111 to 316 has been on the safety side. The same three algorithms serve both halves — the fold-MITM, Grover with the norm oracle, and certified enumeration are all "search this set"; safety runs them to exhaustion, the attack runs them to first hit. **The instrument is built; it has only ever been pointed one way.**
 
 ---
