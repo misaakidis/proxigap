@@ -88,6 +88,11 @@ standard GSA `\|b^*_j\| = δ^{\,d-2j+1}\det^{1/d}` at `d = 128`, `\det = 2^{255}
 | BKZ-60 | 1.0084 | `2^{24.99}` | `i = 24` |
 | GH/HKZ | 1.0 | `2^{5.54}` | `i = 5` |
 
+> **[RELABELLED IN ROUND 326.]** The `2^{28.63}` certificate at radius² `= 16` proves the
+> **zero-relation** form (301-A / 288-A), which is what a given field needs for the density chain.
+> It does **not** feed the terminal statement 287-B, whose theta mass sits at weight `≈64`;
+> reaching that by enumeration costs `2^{64.70}`. See `notes/PRIZE_PROOF_ROUND326_20260818.md`.
+
 > ### **317-B.** On a **BKZ-40** basis the certified emptiness proof at the prize scale is **`2^{28.63}` enumeration nodes** — minutes, with negligible memory. BKZ-40 in dimension 128 is routine. **312-D's "the tree is nearly empty" was right, and now it has a number.**
 
 ---
