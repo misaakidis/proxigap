@@ -96,7 +96,15 @@ That distinction matters for exactly one audience: anyone who needs a *machine-c
 a lattice region is empty. Parameter justification, formal verification of a security claim, a
 Lean-checkable bound — not key recovery.
 
-### 4.3 The one genuinely offensive idea, and it is untested
+### 4.3 The one genuinely offensive idea — **now tested, and refuted**
+
+> **UPDATE (QUANTUM_ALGOS round 1, 2026-08-18).** `LATTICE_CHALLENGE_ATTEMPT.md` §A2 was run on real
+> Ideal Lattice Challenge instances. Scoring by `Δ` **loses 6/6** to scoring by length, and
+> `corr(Δ, \log\|v\|) = +0.011` — `Δ` is scale-invariant and cannot order candidates by length.
+> Retracted as a search/pruning score; the *distinguisher* use below is a different claim and remains
+> untested. See [`QUANTUM_ALGOS.md`](QUANTUM_ALGOS.md) §3.2 and
+> [`IDEAL_LATTICE_CHALLENGE.md`](IDEAL_LATTICE_CHALLENGE.md) §6.
+
 
 **T4 — score by flatness, not length.** An honest Gaussian LWE error is flat in the canonical
 embedding (AM–GM defect at its random value, `\tfrac d2\log_2 e^γ`, measured `51.9` against a
