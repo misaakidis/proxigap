@@ -1,6 +1,16 @@
 # LATTICE TRANSFER
 ### What the proximity-prize campaign actually gives to LWE, BDD, SIVP, CVP and SVP — and what it does not
 
+
+> **UPDATED BY ROUND 349 (2026-08-19).** This file is the *transfer* ledger (what we give to
+> LWE/BDD/SIVP/CVP/SVP). For the fuller picture — the five equivalent forms of the prize's own
+> lattice question (`ℓ_∞`-SVP, cube emptiness, ternary Ring-SIS, density-`0.502` modular
+> knapsack, theta), the **certify-absence direction** that makes the standard toolkit point the
+> wrong way, and the post-337 exportable results (337-B's unconditional `ℓ_∞` bound for the
+> family; 338-A/340-A's exact theta identities; 338-B's proved no-go for ternary Weyl-sum
+> cancellation; `(H)` recognized as a smoothing-parameter statement) — see
+> `notes/PRIZE_PROOF_ROUND349_20260819.md`. Nothing below is retracted.
+
 **2026-08-18, round 312.** Question: *how can we leverage our discovery for lattice challenges like
 LWE, BDD, SIVP, CVP and SVP?*
 
