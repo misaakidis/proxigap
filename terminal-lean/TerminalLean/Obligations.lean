@@ -37,6 +37,7 @@ this is the library's honest frontier.  Nothing in this repository proves
 the prize.
 -/
 import TerminalLean.Instance
+import TerminalLean.Pencil
 
 namespace TerminalLean
 
@@ -165,6 +166,128 @@ theorem mcaResolved_exclusive : ¬ (P.McaResolvedAt126 ∧ P.McaResolvedAt125) :
   rintro ⟨⟨-, h4⟩, ⟨⟨f₁, f₂, hx⟩, -⟩⟩
   exact absurd (h4 f₁ f₂) (not_le.mpr hx)
 
+
+/-! ### The chain below the leaves — and its completeness
+
+The ledger so far states the challenge-shaped obligations T1–T5.  Two of
+them (the attack sides) sit on machinery this library has already proved,
+so they are *not* leaves: this section names the genuine leaves beneath
+them and proves the compositions.  The full chain:
+
+```
+O1  R125FamilyCount     some word has ≥ 2^136 codewords at agreement 129
+                        (paper: PROVED — R125's product-fiber family,
+                         2^{243.66} elements; formalizing it = the T1 pack)
+        │  T1_of_R125FamilyCount   (proved below; uses p < 2^256)
+        ▼
+T1  list attack @129 ────────────────────────────┐
+        │  mList_attack_of_T1 (proved)           │
+        ▼                                        ▼
+   m-interleaved attack @129            ListResolvedAt126 = T1 ∧ T3
+
+O2  Separation          some word and off-domain z realise ≥ 2^136
+                        DISTINCT bad values -q(z)
+                        (paper: from O1's witness via [ABF26] Claim B.1's
+                         averaging over z, with ~116 bits to spare;
+                         formalizing the averaging = the T2 pack)
+        │  T2_of_Separation   (proved below; through `Pencil`)
+        ▼
+T2  MCA attack @129 ─────────────────► McaResolvedAt126 = T2 ∧ T4
+```
+
+The safety leaves T3/T4/T5 are not decomposed further *here*: their
+paper-side decomposition (the S2 program, the cleanliness gate 287-B, the
+per-pencil rank bound) lives in a different mathematical layer — the
+arithmetic of `ℤ[ζ₂₅₆]` — and is a formalization package of its own.
+`resolved_of_obligations` below certifies that the five leaves suffice. -/
+
+/-- **O1 — R125's family, in count form**: some word has at least `2^136`
+codewords at agreement `≥ 129`.  Paper status: PROVED (R125: the word
+`w = x^255 + x^128` has `C(256,127)/256 = 2^{243.66}` such codewords,
+verified as distinct codewords at `n = 16`); stated here with `107` bits of
+its margin discarded, since `2^136` is all the composition needs. -/
+def R125FamilyCount : Prop :=
+  ∃ w : P.Domain → P.Fp,
+    2 ^ 136 ≤ listSizeAt (P.code : Set (P.Domain → P.Fp)) sAttack w
+
+/-- O1 closes T1: `2^128 · 2^136 = 2^264 > 2^256 > p`.  (The first genuine
+use of the regime bound `upper`.) -/
+theorem T1_of_R125FamilyCount (h : P.R125FamilyCount) : P.T1 := by
+  obtain ⟨w, hw⟩ := h
+  refine ⟨w, ?_⟩
+  calc P.p < 2 ^ 256 := P.upper
+    _ ≤ 2 ^ 128 * 2 ^ 136 := by norm_num
+    _ ≤ 2 ^ 128 * listSizeAt (P.code : Set (P.Domain → P.Fp)) sAttack w :=
+        Nat.mul_le_mul_left _ hw
+
+/-- The bad-value set of the quotient pencil at `z` for the word `w` — the
+instance form of the set `Pencil` counts. -/
+def badValues (w : P.Domain → P.Fp) (z : P.Fp) : Set P.Fp :=
+  {γ : P.Fp | ∃ q : Polynomial P.Fp, q.degree < (128 : WithBot ℕ) ∧
+    (∃ S : Finset P.Domain, sAttack ≤ S.card ∧
+      ∀ i ∈ S, w i = q.eval (i : P.Fp)) ∧
+    γ = -q.eval z}
+
+/-- **O2 — separation** ([ABF26] Claim B.1's output at the instance): some
+word and some off-domain point realise at least `2^136` *distinct* bad
+values.  Paper status: follows from O1's witness by the averaging over `z`
+(collision probability `≤ 127/(p-256)` between any two list elements), with
+`≈ 116` bits to spare; the averaging argument is T2's remaining
+formalization step, and this leaf is what it must produce. -/
+def Separation : Prop :=
+  ∃ (w : P.Domain → P.Fp) (z : P.Fp),
+    (∀ i : P.Domain, (i : P.Fp) ≠ z) ∧ 2 ^ 136 ≤ (P.badValues w z).ncard
+
+/-- O2 closes T2, through the machine-checked pencil: the quotient line at
+`z` has at least as many bad challenges as there are distinct values. -/
+theorem T2_of_Separation (h : P.Separation) : P.T2 := by
+  obtain ⟨w, z, hz, hcount⟩ := h
+  refine ⟨fun i => w i * ((i : P.Fp) - z)⁻¹, fun i => ((i : P.Fp) - z)⁻¹, ?_⟩
+  -- `Pencil`'s counting form, instantiated at the prize:
+  have hle := ncard_badValues_le (k := 128) (s := sAttack)
+    P.val_injective hz (by norm_num [sAttack]) w
+  calc P.p < 2 ^ 256 := P.upper
+    _ ≤ 2 ^ 128 * 2 ^ 136 := by norm_num
+    _ ≤ 2 ^ 128 * (P.badValues w z).ncard := Nat.mul_le_mul_left _ hcount
+    _ ≤ 2 ^ 128 * mcaBadCount (P.code : Set (P.Domain → P.Fp)) sAttack
+          (fun i => w i * ((i : P.Fp) - z)⁻¹) (fun i => ((i : P.Fp) - z)⁻¹) :=
+        Nat.mul_le_mul_left _ hle
+
+/-- Constructor for the branch arm, for ledger symmetry: its two conjuncts
+are its leaves. -/
+theorem mcaResolvedAt125_of
+    (ha : ∃ f₁ f₂, P.ExceedsAllowance
+      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) sAnswer f₁ f₂))
+    (hs : ∀ f₁ f₂, P.WithinAllowance
+      (mcaBadCount (P.code : Set (P.Domain → P.Fp)) (sAnswer + 1) f₁ f₂)) :
+    P.McaResolvedAt125 := ⟨ha, hs⟩
+
+/-! ### The completeness theorem -/
+
+/-- **The chain is complete.**  Discharging the five leaf obligations — O1
+(`R125FamilyCount`), O2 (`Separation`), T3, T4, T5 — resolves the grand
+list-decoding challenge, the grand MCA challenge, and every constant-`m`
+interleaved instance, all at `δ* = 126/256`, for any admissible field. -/
+theorem resolved_of_obligations
+    (h1 : P.R125FamilyCount) (h2 : P.Separation)
+    (h3 : P.T3) (h4 : P.T4) (h5 : ∀ m, P.T5 m) :
+    P.ListResolvedAt126 ∧ P.McaResolvedAt126 ∧
+      ∀ m, 0 < m → P.MListResolvedAt126 m := by
+  have t1 := P.T1_of_R125FamilyCount h1
+  exact ⟨⟨t1, h3⟩, ⟨P.T2_of_Separation h2, h4⟩,
+    fun m hm => ⟨P.mList_attack_of_T1 hm t1, h5 m⟩⟩
+
 end PrizeField
+
+/-- With an admissible field exhibited (`PrizeFieldInhabited`), the ledger
+discharges to an absolute existence statement. -/
+theorem exists_resolved_of_obligations (h0 : PrizeFieldInhabited)
+    (h : ∀ P : PrizeField, P.R125FamilyCount ∧ P.Separation ∧
+      P.T3 ∧ P.T4 ∧ ∀ m, P.T5 m) :
+    ∃ P : PrizeField, P.ListResolvedAt126 ∧ P.McaResolvedAt126 ∧
+      ∀ m, 0 < m → P.MListResolvedAt126 m := by
+  obtain ⟨P⟩ := h0
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h P
+  exact ⟨P, P.resolved_of_obligations h1 h2 h3 h4 h5⟩
 
 end TerminalLean

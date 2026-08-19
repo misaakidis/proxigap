@@ -319,3 +319,32 @@ sorries, 0 warnings.  Remaining for T2: Claim B.1's averaging over `z`;
 then T1's word.
 
 **The prize is not proved.**
+
+---
+
+# Addendum 3: the ledger completed (`resolved_of_obligations`)
+
+*2026-08-19, continuing.*  The chain below the attack-side T's is now on the
+ledger and the compositions are machine-checked:
+
+* **O1 `R125FamilyCount`** (≥ `2^136` codewords at agreement 129) with
+  `T1_of_R125FamilyCount : O1 → T1` — the margin argument
+  `2^128·2^136 = 2^264 > 2^256 > p` is the first genuine use of the regime
+  bound `upper`.
+* **O2 `Separation`** (≥ `2^136` distinct bad values at an off-domain `z`)
+  with `T2_of_Separation : O2 → T2`, composed through `Pencil`'s
+  `ncard_badValues_le` and the instance witnesses `val_injective`.
+* **`resolved_of_obligations`**: O1 ∧ O2 ∧ T3 ∧ T4 ∧ (∀ m, T5 m) implies
+  `ListResolvedAt126 ∧ McaResolvedAt126 ∧ ∀ m > 0, MListResolvedAt126 m` —
+  the statement that the five leaves suffice is itself a theorem, not a
+  README claim.  `exists_resolved_of_obligations` adds `PrizeFieldInhabited`
+  for the absolute form; `mcaResolvedAt125_of` keeps the branch arm's
+  constructor on the ledger.
+
+The safety leaves T3/T4/T5 are deliberately not decomposed further in Lean:
+their paper decomposition (S2, the cleanliness gate 287-B, the per-pencil
+rank bound) lives in the arithmetic of `ℤ[ζ₂₅₆]` and is its own future
+package.  Axioms: all five new theorems standard-three only; build 0
+sorries, 0 warnings.
+
+**The prize is not proved.**

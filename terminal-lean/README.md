@@ -47,11 +47,18 @@ Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:
 
 ```
-T1  list attack  @ agreement 129 (δ = 127/256)   paper: PROVED (R125)
-T2  MCA  attack  @ agreement 129                 paper: proved-grade (331-C)
+LEAVES (the complete ledger — discharging these resolves the instance,
+by the machine-checked `resolved_of_obligations`):
+O1  R125FamilyCount: ≥ 2^136 codewords @ 129     paper: PROVED (R125) — the T1 workpackage
+O2  Separation: ≥ 2^136 distinct bad values      paper: O1 + Claim B.1 — the T2 workpackage
 T3  list safety  @ agreement 130 (δ = 126/256)   OPEN — the S2 program
 T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 bound
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
+PROVED COMPOSITIONS: O1 → T1 (`T1_of_R125FamilyCount`), O2 → T2
+(`T2_of_Separation`, through `Pencil`), T1 → m-attacks, and
+`resolved_of_obligations` / `exists_resolved_of_obligations`: the five
+leaves resolve both grand challenges and every interleaved instance at
+δ* = 126/256; the branch arm keeps its own constructor.
 MuCard : |μ₂₅₆| = 256                            PROVED (muCard)
 MuSmooth : μ₂₅₆ is smooth (Def 2.12)             PROVED (muSmooth)
 PrizeFieldInhabited : an admissible prime exists  open (mathlib has lucas_primality; needs a
