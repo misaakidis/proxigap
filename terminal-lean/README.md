@@ -38,9 +38,10 @@ minimal.
 | `Basic` | Δ-distances, agreement predicates, window-matrix strata, **331-A1 proved**, the grid dictionary proved (`relDist_le_iff`, `gridThreshold_le_iff`) | no sorries |
 | `List` | `Λ` at threshold `s`, interleaving, antitonicity, diagonal embedding (proved) | no sorries |
 | `MCA` | Definition 4.3 (both the literal fractional form and the grid form, equal by theorem), bad-γ counts, **count form of 331-A1 proved** (`mcaBadCount_le_ncard_witness`), antitonicity, mutual-deletes-rank-0 | no sorries |
+| `Filtration` | **the pg/ca/mca hierarchy** ([ABF26] §1) as questions about the window-matrix strata: the close set of a line (`certifiedSet`), the proximity-gap **dichotomy** proved (`certifiedSet_dichotomy`: all of `F` or exactly the Definition-4.3 bad set), and the **pigeonhole collapse** proved (`certifiedSet_eq_univ_iff`: `C(n,s) < \|F\|` ⟹ "all close" ⟺ "common correlated witness", i.e. `ε_pg = ε_ca` with no loss, via 331-A1) | no sorries |
 | `RS` | `RS v k` as a submodule, membership iff (proved), smooth domains | no sorries |
 | `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; **`MuCard` and `MuSmooth` proved** (`muCard`, `muSmooth`, via a primitive 256th root from cyclicity of `(F_p)ˣ`), `card_domain : |ι| = 256` | no sorries |
-| `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved) | no sorries |
+| `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved); **the collapse at the prize** (`certified_collapse`, every threshold — `C(256,128) < 2^254 < p` kernel-checked by `decide` on the descending factorial) | no sorries |
 | `Pencil` | **T2's engine, proved**: the deep hole (`not_agreesOn_inv_sub`), the quotient transfer (`quotient_transfer`: every list element hands the pencil the bad challenge `-q(z)`), and the count corollary | no sorries |
 | `R125` | **O1 proved** (`r125FamilyCount`): the word `X^{255}+X^{128}` has `≥ 2^{136}` list elements at agreement 129 (product fibre of 127-sets with product 1); **T1 proved** (`t1`) | no sorries |
 

@@ -38,6 +38,7 @@ Nothing in this repository proves the prize.
 -/
 import TerminalLean.Instance
 import TerminalLean.Pencil
+import TerminalLean.Filtration
 
 namespace TerminalLean
 
@@ -262,6 +263,60 @@ theorem mcaResolvedAt125_of
     (hs : ∀ f₁ f₂, P.WithinAllowance
       (mcaBadCount (P.code : Set (P.Domain → P.Fp)) (sAnswer + 1) f₁ f₂)) :
     P.McaResolvedAt125 := ⟨ha, hs⟩
+
+
+/-! ### The pigeonhole collapse at the prize (R370; `THE_FILTRATION.md`)
+
+The general theory is `Filtration`; here it is instantiated.  On the prize
+instance the field outnumbers the candidate witness sets at **every** grid
+threshold — `C(256, s) ≤ C(256, 128) < 2^254 < p` — so for every line of
+the prize code, at every radius (both `sAttack` and `sAnswer` included):
+"all of `F_p` is close" is *equivalent* to "one common correlated witness
+exists".  The proximity-gap and correlated-agreement errors coincide with
+no proximity loss, and the hierarchy `ε_pg ≤ ε_ca ≤ ε_mca` of [ABF26] §1
+is two numbers, not three. -/
+
+set_option maxRecDepth 8000 in
+/-- `C(256,128) < 2^254`: even the *largest* binomial coefficient of the
+domain size is below the prize field's floor (`2^251.67` against `2^254`).
+Kernel-checked: the identity `choose = descFactorial / factorial` turns the
+Pascal recursion (astronomically many additions) into 256 multiplications
+of literals, which `decide` hands to the kernel's bignum arithmetic. -/
+theorem choose_256_128_lt : Nat.choose 256 128 < 2 ^ 254 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  decide
+
+/-- The pigeonhole room at the prize: `C(256, s) ≤ C(256, 128) < 2^254 < p`
+for every threshold `s`. -/
+theorem choose_lt_card (s : ℕ) :
+    Nat.choose (Fintype.card P.Domain) s < Fintype.card P.Fp := by
+  rw [P.card_domain, ZMod.card]
+  calc Nat.choose 256 s ≤ Nat.choose 256 (256 / 2) := Nat.choose_le_middle s 256
+    _ = Nat.choose 256 128 := by norm_num
+    _ < 2 ^ 254 := choose_256_128_lt
+    _ < P.p := P.lower
+
+/-- **The pigeonhole collapse at the prize** (`ε_pg = ε_ca`, proved).  For
+every line and every grid threshold of the prize instance: the line is
+fully close **iff** it has a single common (correlated) witness set.  The
+conclusion of the proximity gap and the conclusion of correlated agreement
+are line-by-line equivalent — by 331-A1, a non-correlated set certifies at
+most one challenge, and `C(256,s) < p` sets cannot certify `p` challenges. -/
+theorem certified_collapse (s : ℕ) (f₁ f₂ : P.Domain → P.Fp) :
+    certifiedSet (P.code : Set (P.Domain → P.Fp)) s f₁ f₂ = Set.univ ↔
+      ∃ S : Finset P.Domain, s ≤ S.card ∧
+        PairAgreesOn (P.code : Set (P.Domain → P.Fp)) S f₁ f₂ :=
+  certifiedSet_eq_univ_iff P.code s f₁ f₂ (P.choose_lt_card s)
+
+/-- The proximity-gap dichotomy at the prize, census form: every line's
+close set is either all of `F_p` or exactly its Definition-4.3 bad set —
+so on every non-correlated line the three errors are ONE census, and T4's
+rank-1 count is simultaneously the `pg` and `ca` count of that line. -/
+theorem certified_dichotomy (s : ℕ) (f₁ f₂ : P.Domain → P.Fp) :
+    certifiedSet (P.code : Set (P.Domain → P.Fp)) s f₁ f₂ = Set.univ ∨
+      certifiedSet (P.code : Set (P.Domain → P.Fp)) s f₁ f₂ =
+        mcaBadSet (P.code : Set (P.Domain → P.Fp)) s f₁ f₂ :=
+  certifiedSet_dichotomy P.code s f₁ f₂
 
 /-! ### The completeness theorem -/
 

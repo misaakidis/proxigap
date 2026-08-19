@@ -10,6 +10,7 @@ each module's header explains its mathematics in prose, and `README.md`
 import TerminalLean.Basic
 import TerminalLean.List
 import TerminalLean.MCA
+import TerminalLean.Filtration
 import TerminalLean.RS
 import TerminalLean.Pencil
 import TerminalLean.Instance
