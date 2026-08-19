@@ -120,7 +120,11 @@ ten orders. **P1, P2, P3, P4 all confirmed**; P5 untested.
 > exact on all ten orders (`2^{n/2}`, `2^{n/3}`, and **`10^{n/6}`** at `n = 2^a3^b`). The crystal
 > count is **multiplicative over the radical tower**. This is the general form of the campaign's
 > availability law and the first quantitative result the generalization produced that the
-> Reed–Solomon instance could not have suggested. **Unproved — the natural next theorem.**
+> Reed–Solomon instance could not have suggested. **PROVED in round 352** (Theorem 352-A, three
+> lines of Galois theory: the cosets of the radical subgroup are the `ℚ(ζ_r)`-basis directions of
+> `ℚ(ζ_n)`, so a vanishing sum cannot borrow across them), in the stronger size-enumerator form
+> `𝒦_n(x) = 𝒦_{rad}(x)^{n/rad}`. The campaign's own crystal count, Sperner layer, Pascal triangle
+> and the loop are its `r = 2` corollary.
 
 **Consequence for the theory.** The crystal is a function of `(G, Φ)` alone; A3 (the band) and A4
 (the ray) are instance data, as the definition claims. And the prize's `n = 2^v` is the
@@ -134,6 +138,6 @@ The definition is this round's; nothing in the campaign's results depends on it.
 an existence claim backed by one worked instance. §3's Lam–Leung and Conway–Jones attributions are
 **flagged** (from memory, not re-verified against the sources); the campaign's own 281-A is proved
 and is the `n = 2^v` case. §4's polar-coding and AG rows are **flagged** literature readings, not
-campaign results. §5's predictions are stated before testing; P1–P4 were tested in `notes/PRIZE_PROOF_ROUND351_20260819.md` and all four held (§6); P5 is not tested. §6's radical law is an exact empirical match on ten orders, **not proved**. Nothing here bears on the prize's open items.
+campaign results. §5's predictions are stated before testing; P1–P4 were tested in `notes/PRIZE_PROOF_ROUND351_20260819.md` and all four held (§6); P5 is not tested. §6's radical law is **proved** in `notes/PRIZE_PROOF_ROUND352_20260819.md` (Theorem 352-A) and verified exactly on thirteen orders. Nothing here bears on the prize's open items.
 
 **The prize is not proved.**
