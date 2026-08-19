@@ -1,0 +1,114 @@
+# Part I proof chains — elegant, elementary, fundamental
+**2026-08-19.** Design note for "Decoding Capacity of Smooth Domains", Part I (*The Capacity*:
+any linear code, no domain structure). Register per the locked dictionary: **line** (not pencil),
+challenges/censuses, syndrome length. Goal: every lemma one line of mathematics, every proof one
+mechanism, the whole part ≈ 14 lemmas in five chains — nine already machine-checked in
+`terminal-lean`. Novelty lives in the *statements* (the framing), not the mechanisms; adjacency
+to [ABF26] Remark 4.2 and Lemma C.1 is cited where it exists.
+
+---
+
+## 0. The headline reframing that organizes all of Part I
+
+> ### **Certification is a function, not a relation.** For a line over a linear code, a window `S` on which the pair does not jointly agree certifies **at most one** challenge (331-A1). So the assignment `S ↦ γ(S)` is a **partial function from windows to challenges**, and Part I is its bookkeeping: `ε_{\rm mca}` is the size of its **image**; a word's list lives in one **fibre**; the correlated windows are where it is **undefined** (they certify everything); the capacity is where a census of it crosses the reliability target.
+
+One mechanism (subtract two agreements, divide by `γ - γ'`) turns both grand challenges into
+counting questions about one partial function *before any domain structure exists*.
+
+## 1. Chain A — quantization: the capacity is an integer
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| A1 | distances are multiples of `1/n` | counting | trivial |
+| A2 | the fractional clauses `Δ ≤ δ`, `\|S\| ≥ (1-δ)n` **equal** the grid clauses at `s = ⌈(1-δ)n⌉` | ceiling arithmetic | ✓ `relDist_le_iff`, `gridThreshold_le_iff`, `…Frac_eq` |
+| A3 | every error `ε_x(𝒞, ·)` is a right-continuous step function with jumps only at grid points; hence `δ^*_x` is attained on the grid | A1 + A2 | to write (2 lines) |
+| A4 | **the capacity profile is a finite vector** `(ε_x(s))_{s=0}^{n}`, and "determine `δ^*`" = locate one threshold crossing of a finite monotone sequence | A3 + Chain F | to write |
+
+*Why fundamental*: it converts "determine the largest real `δ^*`" — ill-posed at the boundary —
+into "name an integer", which is the form every later closed form takes. ([ABF26] Remark 4.2,
+elevated from a remark to the organizing definition.)
+
+## 2. Chain B — the certificate function
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| B1 | two members of a line agreeing on `S` ⟹ the pair agrees on `S` | subtract; divide by `γ-γ'` (linearity of `𝒞`) | ✓ `pairAgreesOn_of_two_combos` |
+| B2 | **(331-A1)** a non-correlated window certifies at most one challenge — `S ↦ γ(S)` is a partial function | B1, contrapositive | ✓ `badGamma_unique` |
+| B3 | `ε_{\rm mca}·\|𝔽\|` = size of the image ≤ number of witness windows | choice + injectivity from B2 | ✓ `mcaBadCount_le_ncard_witness` |
+| B4 | reparametrization: translating the line (`f_1 \mapsto f_1 - σf_2`) translates the certificate function (`γ \mapsto γ + σ`); scaling scales it | one-line algebra | to write |
+
+*Why elementary*: everything is subtraction and one division. *Why fundamental*: B4 is what
+later (Part II) makes "the list challenge maximizes over fibres" a theorem — sliding the word
+slides the fibre.
+
+## 3. Chain C — the filtration: three errors, two strata
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| C1 | window matrix: `W_S = [R_S(f_1) \mid R_S(f_2)]` with `R_S` the syndrome on `S`; `S` certifies `γ` ⟺ `W_S\binom{1}{γ}=0` | definition | prose (Lean stays agreement-level by design) |
+| C2 | rank `0` ⟺ pair agrees ⟺ **every** `γ` certified | linearity, both directions | ✓ `agreesOn_combo_of_pairAgreesOn` (+B1) |
+| C3 | rank classification for lines: certified-count is `\|𝔽\|` / `≤1` / `0` at rank `0/1/2`; **strata born at the window's syndrome length**: rank `≤ \min(a(S),2)`, `a(S) = \|S\| - \dim 𝒞\|_S` | 2-column linear algebra | prose + B2 |
+| C4 | **the dichotomy**: a line's close set is *everything* or *exactly* its Definition-4.3 bad set | C2 else vacuous mutual clause | ✓ `certifiedSet_dichotomy` |
+| C5 | the hierarchy `ε_{\rm pg} ≤ ε_{\rm ca} ≤ ε_{\rm mca}` re-derived in one line each from the strata reading | C2–C4 | to write (named lemmas) |
+| C6 | **general families**: for `ℓ`-spaces the certified set of a window is an **affine flat** of the challenge space (codim = rank); for degree-`ℓ` curves, an algebraic set of size `≤ ℓ` — B2 generalizes to "`≤ ℓ` per window" | linear algebra / polynomial roots | to write (4 lines) |
+
+*Why fundamental*: C3 is the sentence "the strata are born rung by rung", which Part III's
+answer-at-rung-2 instantiates; C6 is where every batching loss in the literature comes from.
+
+## 4. Chain D — the collapse: two numbers, not three
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| D1 | agreement is monotone; every certified challenge has a witness of size exactly `s` | restriction | ✓ `AgreesOn.mono`, `exists_witness_card_eq` |
+| D2 | **pigeonhole**: no correlated window ⟹ `\#\{\text{close }γ\} ≤ \binom ns` | inject via B2 into size-`s` windows | ✓ `ncard_certifiedSet_le_choose` |
+| D3 | **collapse**: `\binom ns < \|𝔽\|` ⟹ ("all close" ⟺ "common correlated window"), i.e. `ε_{\rm pg} = ε_{\rm ca}` with no loss | D2, counting | ✓ `certifiedSet_eq_univ_iff` |
+| D4 | corollary: the crude unconditional CA bound `ε_{\rm ca} ≤ \binom ns/\|𝔽\|`; automatic whenever `\|𝔽\| ≥ 2^n` | D2 | ✓ (same lemma, read off) |
+
+*Why elegant*: the entire proof is "there are fewer windows than challenges". *Why fundamental*:
+in the cryptographic regime one of the paper's three notions is redundant — the hierarchy is a
+dichotomy, and Part II/III only ever compute two numbers.
+
+## 5. Chain E — the bridges: codewords vs windows, and the two censuses
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| E1 | below `δ_{\min}`: two codewords agreeing on `\|S\| > n-d` are equal | distance | to write (2 lines) |
+| E2 | ⟹ codeword ↦ agreement window is injective: **list size ≤ number of full-agreement windows** | E1 | to write (2 lines) |
+| E3 | **the two censuses**: for a line, the close pairs `(γ, S)` split as rank-0 (the pair's joint list) ⊔ rank-1 (the certificate function's graph); *any* soundness-style union bound is the sum of the two censuses | C3 | to write (prose + 3 lines) |
+
+*Why fundamental*: E3 is the abstract form of "the two grand challenges are the two additive
+terms of one soundness error" ([ABF26] Lemma 6.8) — stated *before* protocols exist, so Part III
+can quote it rather than re-derive it.
+
+## 6. Chain F — resolution shape: two adjacent integers
+
+| # | statement | proof mechanism | status |
+|---|---|---|---|
+| F1 | attack at `s` propagates to all `s' ≤ s` | a witness stays a witness | ✓ `mcaBadSet_antitone`, `exceeds_…_of_le` |
+| F2 | safety at `s` propagates to all `s' ≥ s` | contrapositive of F1 | to write (1 line) |
+| F3 | **resolution ⟺ two adjacent grid points**: `δ^*_x = j/n` ⟺ (safety at `s = n-j`) ∧ (attack at `s = n-j-1`)…, i.e. the whole two-sided challenge is exactly two entries of A4's finite vector | A3 + F1 + F2 | to write (3 lines) |
+
+## 7. Presentation order and the closing theorem of Part I
+
+Order: **A → B → C → D → E → F** (quantize; the function; the strata; the collapse; the
+bridges; the shape). Each chain ends in a displayed sentence; the part ends in one theorem that
+hands off to Part II:
+
+> ### **Theorem (census form of the challenges).** For any linear code, threshold `s` with `\binom ns < \|𝔽\|`, and any line: `\;ε_{\rm pg} = ε_{\rm ca} ≤ ε_{\rm mca}`, and `\;ε_{\rm mca}\|𝔽\|\;` is the image size of the certificate function; every word's list at `δ < δ_{\min}` lies in one fibre plus the correlated stratum. **Both grand challenges ask for the location of one threshold crossing of censuses of one partial function** — and computing those censuses is what a domain's structure is *for* (Part II).
+
+## 8. The Lean delta (to make Part I 100 % machine-checked)
+
+Already checked: A2, B1–B3, C2, C4, D1–D4, F1 (eleven statements). To add — all small:
+`A3/A4` (step-function + profile, ~20 lines), `B4` (translation equivariance, ~10),
+`C5` (named hierarchy lemmas, ~15), `C6` (affine-flat lemma, ~25), `E1/E2` (list-window bridge,
+~20), `E3` (census split, ~20), `F2/F3` (resolution shape, ~15). Estimated total ≈ 125 lines on
+the existing base; no new imports.
+
+## Fences
+
+Every mechanism here is elementary and most are folklore-adjacent; the contribution claimed for
+Part I is the *organization* (the certificate function; strata-born-by-rung; the collapse;
+census form) and the machine-checking, not the difficulty. C1/C3 are presented in prose with the
+Lean deliberately staying at agreement level (no quotient construction — `Basic.lean`'s design
+note). E3's protocol reading is deferred to Part III. Nothing in Part I touches the open
+universal halves. **The prize is not proved.**
