@@ -65,7 +65,9 @@ matrix, a TU Darmstadt Ideal Lattice Challenge instance — verified against dow
 > the narrowest known form; parity halves the gate, one half diagonal-free), 340-A (duplication,
 > `⟨T,T̃⟩ = p2^{-64}` exact, signed stratum `= 0`). Read
 > `notes/PRIZE_PROOF_ROUND340_20260819.md` §2 for the consolidated chain and the updated
-> graveyard; §§3–5 below remain correct as the pre-337 formulation.
+> graveyard, and **`SYNTHESIS_SESSION_331_356_20260819.md` for the whole session** (the Def-4.3
+> audit, the Merkle collapse, the conversion theorem, the Lean ledger, and the Information
+> Crystals theory); §§3–5 below remain correct as the pre-337 formulation.
 
 ```
 281-B/C   for n = 2^v, non-negative vanishing sums of roots of unity are antipodally
