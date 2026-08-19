@@ -11,13 +11,13 @@ limitation.*
 
 ## 0. Build / axiom status (prerequisite to any "machine-checked" claim)
 
-`lake build`: **0 sorries, 0 warnings, 3004 jobs.**  Every proved theorem
+`lake build`: **0 sorries, 0 warnings, 3006 jobs.**  Every proved theorem
 checked with `#print axioms`: standard axioms only
 (`propext, Classical.choice, Quot.sound`) — no `native_decide`, no `sorry`:
 `badGamma_unique`, `pairAgreesOn_of_two_combos`, `mcaBadCount_le_ncard_witness`,
 `mcaBadSetFrac_eq`, `relDist_le_iff`, `listAt_gridThreshold`,
-`listSizeAt_le_mListSizeAt`, `mem_RS_iff`, `mList_attack_of_T1`, the
-antitonicity lemmas.
+`listSizeAt_le_mListSizeAt`, `mem_RS_iff`, `mList_attack_of_T1`,
+`r125FamilyCount` (O1), `t1` (T1), the antitonicity lemmas.
 
 ## 1. The objects are the right ones (Lean ↔ [ABF26])
 
@@ -112,12 +112,11 @@ witness sets — the reduction that makes T4 a count of rank-exactly-1 sets.
 1. ~~`MuCard`, `MuSmooth`~~ — **done** (see Addendum and Round 3).
 2. ~~The `n = 256` specialisations~~ — **done**: `card_domain`,
    `gridThreshold_attack`, `gridThreshold_answer` (Round 3).
-3. T1: formalize R125's family (`w = x^{255} + x^{128}`, the product-fiber
-   condition, distinct codewords).
+3. ~~T1 / O1~~ — **done** (`r125FamilyCount`, `t1`).
 4. 331-A2 (tuples ↔ rank-0 sets, the exactly-agreement layering) — the
    `m`-row analogue of the dictionary.
-5. T2: the quotient/deep-hole pencil (deep-hole degree count is five lines
-   of `Polynomial` API).
+5. T2 / O2: Claim B.1 averaging (distinct interpolants → distinct
+   bad values `-q(z)` at some off-domain `z`).
 
 **The prize is not proved.**
 
@@ -327,10 +326,10 @@ then T1's word.
 *2026-08-19, continuing.*  The chain below the attack-side T's is now on the
 ledger and the compositions are machine-checked:
 
-* **O1 `R125FamilyCount`** (≥ `2^136` codewords at agreement 129) with
-  `T1_of_R125FamilyCount : O1 → T1` — the margin argument
-  `2^128·2^136 = 2^264 > 2^256 > p` is the first genuine use of the regime
-  bound `upper`.
+* **O1 `R125FamilyCount`** (≥ `2^136` codewords at agreement 129) —
+  **proved** (`r125FamilyCount`); `T1_of_R125FamilyCount : O1 → T1` and
+  `t1` close T1.  The margin argument `2^128·2^136 = 2^264 > 2^256 > p`
+  is the first genuine use of the regime bound `upper`.
 * **O2 `Separation`** (≥ `2^136` distinct bad values at an off-domain `z`)
   with `T2_of_Separation : O2 → T2`, composed through `Pencil`'s
   `ncard_badValues_le` and the instance witnesses `val_injective`.
@@ -346,5 +345,21 @@ their paper decomposition (S2, the cleanliness gate 287-B, the per-pencil
 rank bound) lives in the arithmetic of `ℤ[ζ₂₅₆]` and is its own future
 package.  Axioms: all five new theorems standard-three only; build 0
 sorries, 0 warnings.
+
+**The prize is not proved.**
+
+---
+
+# Addendum 4: O1 machine-checked (`r125FamilyCount`)
+
+*2026-08-19, continuing.*  Obligation O1 is no longer a named `Prop` waiting
+on paper: `r125FamilyCount` exhibits the word `X^{255}+X^{128}` and injects
+the product fibre `{T ⊆ μ₂₅₆ : |T| = 127, ∏T = 1}` into the list at
+agreement 129.  Distinct interpolants follow from the union of complements
+having size `≥ 130` whenever two 127-sets differ.  The fibre is at least
+`C(256,127)/256 ≥ 2^{136}` (binomial central-term bound; no evaluation of
+`choose 256 128`).  Composition `t1` closes T1.  Axioms: standard-three
+only.  T2 still needs O2 (Claim B.1 averaging); T3–T5 and
+`PrizeFieldInhabited` remain open.
 
 **The prize is not proved.**

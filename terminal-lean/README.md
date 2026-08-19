@@ -42,6 +42,7 @@ minimal.
 | `Instance` | `PrizeField` (255-bit `p ≡ 1 mod 256`), `μ₂₅₆`, the prize code, the integer allowance; **`MuCard` and `MuSmooth` proved** (`muCard`, `muSmooth`, via a primitive 256th root from cyclicity of `(F_p)ˣ`), `card_domain : |ι| = 256` | no sorries |
 | `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved) | no sorries |
 | `Pencil` | **T2's engine, proved**: the deep hole (`not_agreesOn_inv_sub`), the quotient transfer (`quotient_transfer`: every list element hands the pencil the bad challenge `-q(z)`), and the count corollary | no sorries |
+| `R125` | **O1 proved** (`r125FamilyCount`): the word `X^{255}+X^{128}` has `≥ 2^{136}` list elements at agreement 129 (product fibre of 127-sets with product 1); **T1 proved** (`t1`) | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:
@@ -49,12 +50,12 @@ builds clean and the proof frontier is explicit:
 ```
 LEAVES (the complete ledger — discharging these resolves the instance,
 by the machine-checked `resolved_of_obligations`):
-O1  R125FamilyCount: ≥ 2^136 codewords @ 129     paper: PROVED (R125) — the T1 workpackage
+O1  R125FamilyCount: ≥ 2^136 codewords @ 129     PROVED (`r125FamilyCount`) — closes T1
 O2  Separation: ≥ 2^136 distinct bad values      paper: O1 + Claim B.1 — the T2 workpackage
 T3  list safety  @ agreement 130 (δ = 126/256)   OPEN — the S2 program
 T4  MCA  safety  @ agreement 130                 OPEN — per-pencil rank-1 bound
 T5  m-interleaved safety @ 130, constant m       OPEN — m-row rank-0 bound
-PROVED COMPOSITIONS: O1 → T1 (`T1_of_R125FamilyCount`), O2 → T2
+PROVED COMPOSITIONS: O1 (`r125FamilyCount`), O1 → T1 (`t1` / `T1_of_R125FamilyCount`), O2 → T2
 (`T2_of_Separation`, through `Pencil`), T1 → m-attacks, and
 `resolved_of_obligations` / `exists_resolved_of_obligations`: the five
 leaves resolve both grand challenges and every interleaved instance at

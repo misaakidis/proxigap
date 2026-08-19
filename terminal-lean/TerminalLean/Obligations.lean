@@ -15,11 +15,12 @@ are
 The ledger (rounds R331/R332 of the parent repo — see
 `notes/PRIZE_PROOF_ROUND331_20260819.md`, `…ROUND332_20260819.md`):
 
-  T1  list attack at 129   — proved on paper (R125: `2^{243.66}` distinct
-                             codewords of the word `w = x^{255} + x^{128}`);
+  T1  list attack at 129   — proved (`t1`, via O1 / `r125FamilyCount`:
+                             `w = X^{255} + X^{128}` has `≥ 2^{136}`
+                             codewords at agreement 129);
   T2  MCA attack at 129    — proved-grade on paper (331-C: quotient/deep-hole
                              line built from T1's list, `≥ 2^{243.59}` bad
-                             `γ`, unconditional);
+                             `γ`, unconditional); needs O2;
   T3  list safety at 130   — OPEN (the S2 program: rank-0 strata);
   T4  MCA safety at 130    — OPEN (all pencils, rank-exactly-1 count;
                              known extremal: the antipodal pencil at
@@ -32,9 +33,8 @@ If T3–T5 land, both grand challenges resolve at `δ* = 126/256` for this
 instance; the branch arm `McaResolvedAt125` keeps the other possibility
 honest, and `mcaResolved_exclusive` proves the two arms cannot both hold.
 
-Each `T·` below is a `def … : Prop` — a *named statement*, asserted nowhere:
-this is the library's honest frontier.  Nothing in this repository proves
-the prize.
+Each `T·` below is a `def … : Prop`.  T1 is asserted (`t1`); T2–T5 are not.
+Nothing in this repository proves the prize.
 -/
 import TerminalLean.Instance
 import TerminalLean.Pencil
@@ -70,7 +70,7 @@ theorem gridThreshold_answer : gridThreshold P.Domain (126 / 256 : ℚ) = sAnswe
 /-! ### The five obligations -/
 
 /-- **T1** (attack, list, `δ = 127/256`): some word's list at agreement
-`≥ 129` exceeds the allowance `ε*·|F|`.  Paper status: PROVED (R125). -/
+`≥ 129` exceeds the allowance `ε*·|F|`.  **Proved** (`t1`, via O1). -/
 def T1 : Prop :=
   ∃ w : P.Domain → P.Fp,
     P.ExceedsAllowance (listSizeAt (P.code : Set (P.Domain → P.Fp)) sAttack w)
@@ -176,9 +176,9 @@ them and proves the compositions.  The full chain:
 
 ```
 O1  R125FamilyCount     some word has ≥ 2^136 codewords at agreement 129
-                        (paper: PROVED — R125's product-fiber family,
-                         2^{243.66} elements; formalizing it = the T1 pack)
-        │  T1_of_R125FamilyCount   (proved below; uses p < 2^256)
+                        (proved: `r125FamilyCount` — R125's product-fiber
+                         family, counted at the 2^136 threshold)
+        │  T1_of_R125FamilyCount   (proved; uses p < 2^256)
         ▼
 T1  list attack @129 ────────────────────────────┐
         │  mList_attack_of_T1 (proved)           │
@@ -202,10 +202,11 @@ arithmetic of `ℤ[ζ₂₅₆]` — and is a formalization package of its own.
 `resolved_of_obligations` below certifies that the five leaves suffice. -/
 
 /-- **O1 — R125's family, in count form**: some word has at least `2^136`
-codewords at agreement `≥ 129`.  Paper status: PROVED (R125: the word
-`w = x^255 + x^128` has `C(256,127)/256 = 2^{243.66}` such codewords,
-verified as distinct codewords at `n = 16`); stated here with `107` bits of
-its margin discarded, since `2^136` is all the composition needs. -/
+codewords at agreement `≥ 129`.  Proved (`r125FamilyCount`): the word
+`w = X^255 + X^128` has at least that many distinct interpolants from
+127-sets of product 1.  The paper's actual fibre is
+`C(256,127)/256 = 2^{243.66}`; the `2^136` threshold keeps 107 bits of
+margin unused, which is all `T1_of_R125FamilyCount` needs. -/
 def R125FamilyCount : Prop :=
   ∃ w : P.Domain → P.Fp,
     2 ^ 136 ≤ listSizeAt (P.code : Set (P.Domain → P.Fp)) sAttack w
