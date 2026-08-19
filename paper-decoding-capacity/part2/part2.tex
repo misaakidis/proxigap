@@ -1,0 +1,620 @@
+% ------------------------------------------------------------------
+% Smooth domains: sections 10-16
+% ------------------------------------------------------------------
+
+\section{Smooth domains: the filtration and the syndromes}\label{sec:smooth}
+
+For the remainder of the paper the evaluation domain carries multiplicative
+structure. Fix $n=2^k$, let $K$ be a field of characteristic $\neq2$
+containing a primitive $n$-th root of unity, and let $\mu_n\subseteq
+K^\times$ denote the group of $n$-th roots of unity, so $|\mu_n|=n$. Words
+are functions $f\colon\mu_n\to K$, and for $1\le\kappa\le n$ the code is
+\[
+\mathrm{RS}_\kappa \;=\;
+\{\,t\mapsto p(t)\ :\ p\in K[x],\ \deg p<\kappa\,\}\ \subseteq\ K^{\mu_n},
+\]
+of rate $\rho=\kappa/n$. For $S\subseteq\mu_n$ write
+$V_S(x)=\prod_{t\in S}(x-t)$, and let $e_j(S)$ and $h_j(S)$ denote the
+elementary and complete homogeneous symmetric functions of the elements of
+$S$ (so $V_S(x)=\sum_{j}(-1)^je_j(S)x^{|S|-j}$), with $e_0=h_0=1$ and
+$e_j(S)=0$ for $j>|S|$ or $j<0$.
+
+\begin{lemma}[uniform syndrome length]\label{lem:mds}
+For every $S$ with $|S|\ge\kappa$, $\dim\mathrm{RS}_\kappa|_S=\kappa$;
+hence the syndrome length of Section~\ref{sec:strata} is uniform,
+$a(S)=|S|-\kappa$, and the stratification there depends on $S$ only
+through the radius.
+\end{lemma}
+
+\begin{proof}
+A polynomial of degree $<\kappa$ vanishing at $\kappa$ distinct points is
+zero, so restriction to $S$ is injective on $\mathrm{RS}_\kappa$.
+\end{proof}
+
+Accordingly we speak of \emph{the} rung $a=s-\kappa$ of a threshold $s$.
+For $|S|=s$ the interpolant of a word $f$ on $S$ is the unique polynomial
+of degree $<s$ agreeing with $f$ on $S$, and $f$ agrees with
+$\mathrm{RS}_\kappa$ on $S$ if and only if its interpolant has degree
+$<\kappa$; the syndrome $R_S(f)$ is realized concretely as the coefficient
+vector of the interpolant in degrees $\kappa,\dots,s-1$.
+
+\begin{definition}[the $2$-adic filtration]\label{def:tree}
+The subgroups $\mu_1\subset\mu_2\subset\dots\subset\mu_n$ form a tower;
+the \emph{cells at height $h$} are the cosets of $\mu_{2^h}$, and a set is
+\emph{cell-closed at height $h$} if it is a union of such cells. The
+squaring map $t\mapsto t^2$ carries $\mu_{2^j}$ onto $\mu_{2^{j-1}}$,
+two-to-one, with fibres the antipodal pairs $\{t,-t\}$ (distinct, as
+$\operatorname{char}K\neq2$).
+\end{definition}
+
+\begin{remark}\label{rem:carry}
+No choice of one element from each antipodal pair can be equivariant for
+the rotation action: such a choice is a splitting of
+$1\to\{\pm1\}\to\mu_{2^j}\to\mu_{2^{j-1}}\to1$, which is nonsplit for
+$j\ge2$ because $\mu_{2^j}$ is cyclic while a split extension would have
+exponent $2^{j-1}$. Any set-theoretic section fails to be a homomorphism
+by the carry cocycle of binary addition. All constructions below are
+therefore symmetric in each pair; nothing depends on an orientation.
+\end{remark}
+
+Two classical identities express the syndromes of the monomial words in
+symmetric functions.
+
+\begin{lemma}\label{lem:interp}
+Let $|S|=s$. Then:
+\begin{enumerate}
+\item $x^{s}\bmod V_S \;=\; x^{s}-V_S(x)
+       \;=\;\sum_{i\ge1}(-1)^{i+1}e_i(S)\,x^{\,s-i}$;
+\item for every $m\ge0$,
+      $\bigl[x^{s-1}\bigr]\bigl(x^{m}\bmod V_S\bigr)=h_{m-s+1}(S)$;
+\item (complement identity) for $0\le r<n$,\quad
+      $h_r(S)=(-1)^r\,e_r\bigl(\mu_n\setminus S\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is the division $x^s=1\cdot V_S+(x^s-V_S)$, the remainder having
+degree $<s$. (2) By Lagrange interpolation the remainder is
+$\sum_{t\in S}t^m\,V_S(x)/\bigl((x-t)V_S'(t)\bigr)$, whose top coefficient
+is $\sum_{t}t^m/V_S'(t)$; expanding the partial fractions of
+$\prod_{t\in S}(1-tz)^{-1}=\sum_t B_t(1-tz)^{-1}$ gives
+$B_t=t^{\,s-1}/V_S'(t)$, so
+$h_r(S)=\sum_tB_tt^r=\sum_tt^{\,s-1+r}/V_S'(t)$; take $r=m-s+1$ (for
+$0\le m<s-1$ both sides vanish). (3) From
+$\prod_{t\in\mu_n}(1-tz)=1-z^n$,
+\[
+\sum_{r\ge0}h_r(S)z^r=\frac{1}{\prod_{t\in S}(1-tz)}
+=\frac{\prod_{t\notin S}(1-tz)}{1-z^{n}}
+=\Bigl(\sum_j(-1)^je_j(\mu_n\setminus S)z^j\Bigr)\Bigl(\sum_{i\ge0}z^{ni}\Bigr),
+\]
+and comparing coefficients below $z^n$ gives the claim.
+\end{proof}
+
+\begin{proposition}[availability]\label{prop:availability}
+Let $S$ be cell-closed at height $h$, with image $\bar S\subseteq
+\mu_{n/2^h}$ under $t\mapsto t^{2^h}$, $|\bar S|=|S|/2^h$. Then
+$V_S(x)=V_{\bar S}\bigl(x^{2^h}\bigr)$; consequently
+\[
+e_i(S)=0\ \text{ for }\ 2^h\nmid i,
+\qquad\text{and}\qquad
+e_{2^h i}(S)=e_i(\bar S)\ \text{ for all }i .
+\]
+\end{proposition}
+
+\begin{proof}
+Each cell $u\mu_{2^h}$ contributes
+$\prod_{\zeta\in\mu_{2^h}}(x-u\zeta)=x^{2^h}-u^{2^h}$, and $u^{2^h}$
+ranges over $\bar S$. The coefficient statements read off
+$V_{\bar S}(x^{2^h})$.
+\end{proof}
+
+A cell-closed set thus has no syndrome content in the coordinates its
+height does not divide: the height of closure plays the role of the rung.
+
+\section{Torsion symmetry: orbits and equidistribution}\label{sec:torsion}
+
+The rotations $\rho_\zeta\colon t\mapsto\zeta t$ ($\zeta\in\mu_n$) permute
+the domain, and $p(\zeta x)$ has the degree of $p$, so
+$f\mapsto f\circ\rho_\zeta$ maps $\mathrm{RS}_\kappa$ onto itself: the
+rotations are code automorphisms in the sense of
+Lemma~\ref{lem:functorial}. Monomial words are eigenwords,
+$x^d\circ\rho_\zeta=\zeta^d x^d$, so Remark~\ref{rem:eigenwords} applies
+and yields:
+
+\begin{theorem}[orbit structure of the image]\label{thm:orbits}
+Let $(f_1,f_2)=(x^{d_1},x^{d_2})$ with $d_1\not\equiv d_2\pmod n$, let
+$s$ be a threshold, and set $w=d_1-d_2$ and $g=\gcd(w,n)$. Then for every
+witness $S$,
+\[
+\cert(\zeta S)\;=\;\zeta^{\,w}\,\cert(S)\qquad(\zeta\in\mu_n),
+\]
+so $\Bad_s\setminus\{0\}$ is a union of cosets of $\mu_{n/g}$ and
+\[
+|\Bad_s|\;=\;\varepsilon_0+\tfrac ng\cdot N,
+\qquad \varepsilon_0\in\{0,1\},\ N\in\mathbb{Z}_{\ge0}.
+\]
+This holds over every field containing $\mu_n$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:functorial} with $\sigma=\rho_\zeta$ and
+Lemma~\ref{lem:equivariance} (scalings by $\zeta^{d_1}$ and
+$\zeta^{d_2}$), witnesses map to witnesses under $S\mapsto\zeta S$ and the
+certificate transforms by $\zeta^{d_1}/\zeta^{d_2}=\zeta^{w}$. The set
+$\{\zeta^w:\zeta\in\mu_n\}$ is $\mu_{n/g}$, and $0$ is the unique fixed
+value.
+\end{proof}
+
+\begin{proposition}[equidistribution of equivariant fibres]\label{prop:equi}
+Let $\Phi$ map the $r$-subsets of $\mu_n$ to $\mu_n$ with
+$\Phi(\zeta S)=\zeta^{w}\Phi(S)$ and $\gcd(w,n)=1$. Then all fibres of
+$\Phi$ have the same size $\binom nr\big/n$. In particular the product
+map $S\mapsto\prod_{t\in S}t$ (weight $r$) has all fibres of size exactly
+$\binom nr/n$ whenever $\gcd(r,n)=1$. This holds over every field
+containing $\mu_n$.
+\end{proposition}
+
+\begin{proof}
+$S\mapsto\zeta S$ is a bijection of $r$-subsets carrying the fibre over
+$v$ to the fibre over $\zeta^wv$; since $\zeta\mapsto\zeta^w$ is onto
+$\mu_n$, all $n$ fibres are equinumerous and partition the
+$\binom nr$ subsets.
+\end{proof}
+
+\section{Ternary-generic fields}\label{sec:generic}
+
+The counts of images---as opposed to families---require that the domain
+carry no unexpected additive relations. We isolate the needed property as
+a hypothesis, prove it in characteristic zero and for large positive
+characteristic, and exhibit its failure off the two-power case.
+
+\begin{definition}\label{def:generic}
+The pair $(K,\mu_n)$ is \emph{ternary-generic} if every function
+$c\colon\mu_n\to\{-1,0,1\}$ with $\sum_{t\in\mu_n}c_t\,t=0$ satisfies
+$c_t=c_{-t}$ for all $t$.
+\end{definition}
+
+\begin{theorem}\label{thm:char0}
+If $\operatorname{char}K=0$ and $n=2^k$, then $(K,\mu_n)$ is
+ternary-generic.
+\end{theorem}
+
+\begin{proof}
+The relation lives in the subfield generated by a primitive root
+$\omega$, which is isomorphic to $\mathbb{Q}(\zeta_n)$; there
+$1,\zeta,\dots,\zeta^{n/2-1}$ are linearly independent (the minimal
+polynomial is $x^{n/2}+1$) and $\zeta^{n/2+i}=-\zeta^{i}$. Writing each
+$t\in\mu_n$ as $\pm\zeta^i$ with $0\le i<n/2$, the relation reads
+$\sum_{i<n/2}(c_{\zeta^i}-c_{-\zeta^i})\zeta^i=0$, so every coefficient
+vanishes.
+\end{proof}
+
+\begin{corollary}[the antipodal family]\label{cor:antipodal}
+In every field of characteristic $\neq2$: if $T=-T$ then $e_1(T)=0$.
+Over a ternary-generic pair the converse holds, and for even $m$
+\[
+\#\{\,T\subseteq\mu_n:\ |T|=m,\ e_1(T)=0\,\}\;=\;\binom{n/2}{m/2},
+\]
+the antipodal sets; for odd $m$ the family is empty.
+\end{corollary}
+
+\begin{proof}
+If $T=-T$ the terms of $e_1(T)=\sum_{t\in T}t$ cancel in pairs. For the
+converse apply Definition~\ref{def:generic} to $c=\mathbf 1_T$: antipodal
+symmetry of $\mathbf 1_T$ is $T=-T$. Such $T$ are unions of $m/2$ of the
+$n/2$ antipodal pairs.
+\end{proof}
+
+\begin{proposition}[failure at odd primes]\label{prop:oddfail}
+If an odd prime $q$ divides $n$, then $(K,\mu_n)$ is not ternary-generic:
+$\sum_{u\in\mu_q}u=0$, and $\mu_q\cap(-\mu_q)=\emptyset$. Accordingly,
+for $m\ge q$ the family $\{e_1(T)=0\}$ contains non-antipodal sets and
+Corollary~\ref{cor:antipodal}'s count fails.
+\end{proposition}
+
+\begin{proof}
+$\sum_{u\in\mu_q}u$ is the coefficient sum of $x^q-1$ save the leading
+one, i.e.\ zero; $-1\notin\mu_q$ for odd $q$, so the indicator of
+$\mu_q$ is not antipodally symmetric. Adjoining antipodal pairs to a
+$\mu_q$-coset produces non-antipodal members of the family in every
+even size $\ge q+1$ and odd size $\ge q$.
+\end{proof}
+
+\begin{proposition}[large characteristic]\label{prop:largep}
+If $\operatorname{char}K=p>n^{\,n/2}$, then $(K,\mu_n)$ is
+ternary-generic.
+\end{proposition}
+
+\begin{proof}
+Let $\omega\in K$ be the chosen primitive root and
+$\zeta=e^{2\pi i/n}$. Since $p\nmid n$, $\omega$ is a root of the image
+of the cyclotomic polynomial $\Phi_n$, so $x\mapsto\omega$ defines a ring
+homomorphism $\pi\colon\mathbb{Z}[\zeta]\to K$. Given a ternary relation
+$\sum c_t\,t=0$ in $K$, lift it to
+$D=\sum c_{\,\omega^j}\,\zeta^{j}\in\mathbb{Z}[\zeta]$, so $\pi(D)=0$. If
+$D\neq0$ then its norm satisfies
+$0\neq|N(D)|\le\prod_\sigma|\sigma(D)|\le n^{\varphi(n)}=n^{n/2}$, while
+$N(D)\in D\,\mathbb{Z}[\zeta]\cap\mathbb{Z}$ gives
+$\pi(N(D))=0$, i.e.\ $p\mid N(D)$ and $p\le n^{n/2}$, a contradiction.
+Hence $D=0$, and Theorem~\ref{thm:char0} applied in
+$\mathbb{Q}(\zeta)$ yields the antipodal symmetry of $c$.
+\end{proof}
+
+The challenge regime has $|\F|<2^{256}\le n^{n/2}$ at the lengths of
+interest, so Proposition~\ref{prop:largep} does not cover it: there,
+ternary-genericity is a genuine per-prime hypothesis, and we carry it
+explicitly. Family counts, Theorem~\ref{thm:orbits}, and
+Proposition~\ref{prop:equi} are unconditional.
+
+\section{Subset sums: cores, images, and fibres}\label{sec:sums}
+
+Throughout this section $(K,\mu_n)$ is ternary-generic and
+$1\le r\le n$.
+
+\begin{lemma}[cores]\label{lem:core}
+Every $A\subseteq\mu_n$ decomposes uniquely as $A=F\sqcup P$ with $F$
+\emph{pair-free} ($F\cap(-F)=\emptyset$) and $P$ a union of antipodal
+pairs; and $\sum A=\sum F$.
+\end{lemma}
+
+\begin{proof}
+$P$ consists of the pairs contained in $A$; each contributes
+$t+(-t)=0$ to the sum.
+\end{proof}
+
+\begin{theorem}[the image]\label{thm:image}
+Distinct pair-free cores have distinct sums. Consequently the subset-sum
+image on $r$-sets satisfies
+\[
+\#\Bigl\{\,\textstyle\sum A\ :\ A\subseteq\mu_n,\ |A|=r\,\Bigr\}
+\;=\;\sum_{\substack{0\le\ell\le\min(r,\,n-r)\\ \ell\equiv r\ (2)}}
+\binom{n/2}{\ell}\,2^{\ell},
+\]
+and when $|\,r-n/2\,|\le1$ the right side equals
+$\bigl(3^{n/2}+(-1)^r\bigr)/2$.
+\end{theorem}
+
+\begin{proof}
+If $\sum F=\sum F'$ then $c=\mathbf 1_F-\mathbf 1_{F'}$ is a vanishing
+ternary combination, hence antipodally symmetric; but $t\in F\setminus F'$
+gives $c_t=1$, so $c_{-t}=1$, so $-t\in F$, contradicting pair-freeness,
+and symmetrically---so $F=F'$. A core $F$ with $|F|=\ell$ occurs in an
+$r$-set if and only if $\ell\equiv r\pmod2$, $\ell\le r$, and the
+$(r-\ell)/2$ completing pairs can be chosen among the $n/2-\ell$ pairs
+disjoint from $F$, i.e.\ $\ell\le n-r$; there are $\binom{n/2}{\ell}$
+choices of the $\ell$ pairs met by $F$ times $2^{\ell}$ orientations.
+When $|\,r-n/2\,|\le1$, every $\ell\le n/2$ of the right parity obeys
+both caps, and
+$\sum_{\ell\equiv r(2)}\binom{n/2}{\ell}2^{\ell}
+=\tfrac12\bigl[(1+2)^{n/2}+(-1)^r(1-2)^{n/2}\bigr]$.
+\end{proof}
+
+\begin{theorem}[the fibres]\label{thm:fibres}
+For a realizable core $F$, the sets with sum $\sum F$ are exactly those
+with core $F$, in number $\binom{n/2-|F|}{(r-|F|)/2}$; the maximum over
+realizable cores is attained at $|F|=0$ ($r$ even) or $|F|=1$ ($r$ odd):
+\[
+\max_{v}\ \#\Bigl\{A:\ |A|=r,\ \textstyle\sum A=v\Bigr\}
+=\binom{n/2}{\lfloor r/2\rfloor}
+\quad\text{shifted by one pair when $r$ is odd, i.e. }
+\binom{(n-2)/2}{(r-1)/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:image} the sum determines the core; the completions
+count the pairs. The binomial $\binom{n/2-\ell}{(r-\ell)/2}$ is
+nonincreasing in $\ell$ along each parity class (each step removes one
+available pair and half a requirement), so the smallest realizable
+$\ell$ maximizes it.
+\end{proof}
+
+\begin{remark}\label{rem:C6C7}
+The maximizing configurations are precisely the two constructions
+of~\cite[Cor.~C.6, C.7]{ABF26}---all unions of $r/2$ antipodal pairs when
+$r$ is even; a fixed element together with $(r-1)/2$ pairs when $r$ is
+odd. Theorem~\ref{thm:fibres} shows these are optimal among the fibres of
+the subset-sum map, over any ternary-generic pair.
+\end{remark}
+
+\begin{remark}\label{rem:fourthree}
+Summing the fibres recovers $\binom nr$; comparing with
+Theorem~\ref{thm:image}, the average fibre near $r\approx n/2$ has size
+of order $(4/3)^{n/2}$ up to polynomial factors. The mechanism is local:
+each antipodal pair takes four states in a set (absent, positive element,
+negative element, both) but only three values in the sum ($0,+t,-t,0$).
+The family--image gap is thus exponential, with the antipodal pairing
+itself as its kernel.
+\end{remark}
+
+\section{Binomial lines and the ladder}\label{sec:ladder}
+
+Fix the threshold $s$, the rung $a=s-\kappa\ge1$, and consider the
+\emph{binomial lines} $\bigl(x^{s},\,x^{\,s-j}\bigr)$ for $1\le j\le a$;
+the members $x^{s}+\gamma x^{\,s-j}$ are binomials.
+
+\begin{theorem}[realization]\label{thm:realization}
+Let $|S|=s$. The member at $\gamma$ agrees with $\mathrm{RS}_\kappa$ on
+$S$ if and only if
+\[
+e_i(S)=0\quad\text{for all }1\le i\le a,\ i\neq j,
+\qquad\text{and}\qquad
+\gamma=(-1)^{j}e_j(S).
+\]
+Moreover $R_S\bigl(x^{\,s-j}\bigr)\neq0$ for every $S$, so the pair never
+agrees on any set: by Proposition~\ref{prop:dichotomy}, the close set of
+a binomial line equals its bad-challenge set, and the three errors of
+Definition~\ref{def:errors} have one census on these lines.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:interp}(1) the interpolant of the member is
+\[
+x^{s}-V_S(x)+\gamma x^{\,s-j}
+=\sum_{i\ge1}\Bigl[(-1)^{i+1}e_i(S)+\gamma\,[\,i=j\,]\Bigr]x^{\,s-i},
+\]
+and agreement means degree $<\kappa=s-a$: the coefficients at
+$x^{s-1},\dots,x^{s-a}$ vanish, which is the displayed system. The word
+$x^{\,s-j}$ has degree $s-j\ge\kappa$ and is its own interpolant, so its
+syndrome has a $1$ in the degree-$(s-j)$ coordinate for every $S$; a pair
+agreement would force it to vanish.
+\end{proof}
+
+\begin{proposition}[availability dichotomy]\label{prop:dichotomy2}
+Let $\kappa$ be a power of two and $1\le a<\kappa$. Cell-closed sets of
+size $s=\kappa+a$ at height $h$ exist iff $2^h\mid s$, and
+$v_2(s)=v_2(a)$. Consequently the cell-closed route satisfies the
+rung-$a$ system $\{e_i=0,\ i<a\}$ if and only if $a$ is a power of two
+(take $h=v_2(a)$, so $2^h=a$); and it never satisfies the rung-$a$ list
+system $\{e_i=0,\ i\le a\}$, which would need $2^{v_2(a)}\ge a+1$.
+\end{proposition}
+
+\begin{proof}
+A union of height-$h$ cells has size a multiple of $2^h$, and any
+multiple $\le n$ is realized. Since $a<\kappa$ and $\kappa$ is a
+two-power, $v_2(a)<v_2(\kappa)$, so $v_2(\kappa+a)=v_2(a)$. If $S$ is
+cell-closed at height $h$ with $2^h\ge a$, Proposition~\ref{prop:availability}
+kills $e_i(S)$ for all $0<i<2^h$, in particular for all $i<a$; the
+constraint $2^h\mid s$ forces $2^h\le2^{v_2(a)}\le a$, so equality, i.e.
+$a=2^h$. The list system needs $e_a(S)=0$ as well, i.e.\ $2^h\ge a+1$,
+which $2^h\le a$ forbids.
+\end{proof}
+
+\begin{theorem}[the ladder]\label{thm:ladder}
+Let $(K,\mu_n)$ be ternary-generic and $\kappa$ a power of two.
+\begin{enumerate}
+\item (rung $1$, exact) For the line $(x^{s},x^{s-1})$ at $s=\kappa+1$,
+  the witnesses are \emph{all} $s$-sets and $\cert(S)=-e_1(S)$; hence
+  $|\Bad_s|$ equals the subset-sum image count of
+  Theorem~\ref{thm:image} with $r=s$. At $\rho=1/2$ (where $r=n/2+1$)
+  this is $\bigl(3^{n/2}-1\bigr)/2$.
+\item (rung $a=2^h\ge2$) For the line $(x^{s},x^{s-a})$ at $s=\kappa+a$,
+  every set cell-closed at height $h$ is a witness, with
+  $\cert(S)=(-1)^{a}e_1(\bar S)$; the certificates obtained are the
+  subset sums of $\mu_{n/2^h}$ over $(s/2^h)$-sets, so
+  \[
+  |\Bad_s|\ \ge\ \sum_{\substack{\ell\equiv s/2^h\ (2)\\
+     \ell\le\min\left(s/2^h,\ n/2^h-s/2^h\right)}}
+     \binom{n/2^{h+1}}{\ell}2^{\ell},
+  \]
+  with equality of the right side to
+  $\bigl(3^{\,n/2^{h+1}}+(-1)^{s/2^h}\bigr)/2$ at $\rho=1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) At $a=1$ the system of Theorem~\ref{thm:realization} is empty and the
+certificate is $-e_1(S)$; Theorem~\ref{thm:image} counts its values. (2)
+By Proposition~\ref{prop:dichotomy2} the cell-closed sets at height $h$
+satisfy the system; by Proposition~\ref{prop:availability},
+$e_a(S)=e_1(\bar S)$, and $\bar S$ ranges over all $(s/2^h)$-subsets of
+$\mu_{n/2^h}$, a two-power domain of the quotient, to which
+Theorem~\ref{thm:image} applies. At $\rho=1/2$,
+$s/2^h=n/2^{h+1}+1$ is within one of half the quotient order.
+\end{proof}
+
+\begin{proposition}[the list side]\label{prop:listside}
+Let $s=\kappa+a$.
+\begin{enumerate}
+\item For the monomial word $x^{s}$ and any codeword $c$,
+  $\deg(x^{s}-c)=s$, so agreement holds on at most $s$ positions and
+  $S\mapsto(\text{interpolant on }S)$ is a bijection from
+  $\{S:|S|=s,\ e_i(S)=0\ \forall i\le a\}$ onto
+  $\List(\mathrm{RS}_\kappa,\delta,x^{s})$ at the radius of threshold
+  $s$. At $a=1$, over a ternary-generic pair, this list is the zero
+  fibre: empty for odd $s$, of size $\binom{n/2}{s/2}$ for even $s$; and
+  along the line, the word $x^{s}+\sigma x^{s-1}$ has list the fibre of
+  the subset-sum map over $-\sigma$, maximized as in
+  Theorem~\ref{thm:fibres}.
+\item (the product word) Let $w(t)=t^{\,n-1}+t^{\kappa}$ and
+  $s=\kappa+1$. For any codeword $c$, the function $w-c$ vanishes at
+  $t\in\mu_n$ iff $t\,(w-c)(t)=1+t^{\,s}-t\,c(t)=0$, a polynomial of
+  degree $s$: agreement is on at most $s$ positions, sets map
+  bijectively to codewords, and the agreement condition on an $s$-set is
+  the single equation $\prod S=(-1)^{s}$. Hence, over \emph{every} field
+  containing $\mu_n$,
+  \[
+  \bigl|\List(\mathrm{RS}_\kappa,\delta,w)\bigr|\;=\;\binom{n}{s}\Big/\,n
+  \]
+  at the radius of threshold $s$ (equidistribution,
+  Proposition~\ref{prop:equi}; $\gcd(s,n)=1$ since $s$ is odd).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The degree count shows the agreement set of a close codeword has size
+exactly $s$, so it is the unique witness and the interpolant map is a
+bijection onto the list; the conditions on $S$ are
+Theorem~\ref{thm:realization} at $\gamma=0$ (equivalently
+Lemma~\ref{lem:interp}(1)), and at $a=1$ the family is
+$\{e_1(S)=0\}$---the zero fibre---while the translated words shift the
+fibre by Lemma~\ref{lem:equivariance}. (2) On $\mu_n$, $t^n=1$, so
+$t(w-c)(t)=1+t^{s}-tc(t)$, of degree $s$ with constant term $1$;
+vanishing on an $s$-set $S$ means $1+t^{s}-tc(t)=V_S(t)$, and comparing
+constant terms gives $(-1)^{s}\prod S=1$, while the remaining
+coefficients determine $c$ (degrees $1,\dots,\kappa$ of $tc$); every $S$
+in the fibre so arises. The fibre count is
+Proposition~\ref{prop:equi} for the product map at weight $s$.
+\end{proof}
+
+\begin{remark}[one level apart]\label{rem:onelevel}
+The list system at rung $a$ is $\{e_i=0,\ i\le a\}$; the binomial line's
+witnesses at $j=a$ satisfy $\{e_i=0,\ i<a\}$ with $e_a$ read off as the
+challenge. The direction word absorbs the deepest vanishing condition
+into $\gamma$: the mutual-correlated-agreement problem at a rung is the
+list problem one condition earlier, with the freed coordinate as the
+challenge---the fibre/image relation of Theorem~\ref{thm:census} in its
+smooth-domain form. On the $2$-adic filtration the two systems sit one
+level apart (Proposition~\ref{prop:dichotomy2}), which is why the
+cell-closed route reaches the first and never the second.
+\end{remark}
+
+\section{Two further families}\label{sec:families2}
+
+The families of Section~\ref{sec:ladder} are rotation-structured. Two
+further sources of vanishing exist and are needed for the honest
+accounting of the instantiation: the reflections of the domain, and a
+self-similarity that organizes everything the closed forms do not cover.
+
+\begin{proposition}[the dihedral symmetries]\label{prop:dihedral}
+The permutations of $\mu_n$ of the forms $t\mapsto ct$ and
+$\sigma_c\colon t\mapsto c/t$ ($c\in\mu_n$) form a dihedral group of
+order $2n$ containing exactly $1+n$ involutions: the rotation
+$t\mapsto-t$ and the $n$ reflections $\sigma_c$. A reflection has fixed
+points in $\mu_n$ iff $c\in\mu_{n/2}$ (then exactly the two square roots
+$\pm t_0$, $t_0^2=c$): $n/2$ reflections with two poles, $n/2$ with none.
+\end{proposition}
+
+\begin{proof}
+Composition laws are immediate; $t\mapsto ct$ is an involution iff
+$c^2=1$, $c\neq1$ gives $c=-1$; every $\sigma_c$ is an involution; fixed
+points solve $t^2=c$, solvable in $\mu_n$ iff $c$ is a square in the
+cyclic group $\mu_n$, i.e.\ $c\in\mu_{n/2}$.
+\end{proof}
+
+\begin{theorem}[middle vanishing]\label{thm:middle}
+Let $T\subseteq\mu_n$ with $|T|=m$ even, $T=\sigma_c(T)$, and both poles
+$\pm t_0\in T$. Then $e_{m/2}(T)=0$.
+\end{theorem}
+
+\begin{proof}
+From $T=\sigma_c(T)$: $e_i(T)=e_i(\{c/t\})=c^{\,i}e_{m-i}(T)/e_m(T)$ for
+all $i$ (elementary symmetric functions of reciprocals). At $i=m/2$ this
+reads $e_{m/2}(T)\bigl(1-c^{\,m/2}/e_m(T)\bigr)=0$. The product
+$e_m(T)=\prod T$ receives $c$ from each of the $(m-2)/2$ swapped pairs
+$\{t,c/t\}$ and $t_0\cdot(-t_0)=-c$ from the poles, so
+$e_m(T)=-c^{\,m/2}$ and the bracket is $2\neq0$.
+\end{proof}
+
+\begin{proposition}\label{prop:reflcount}
+For each of the $n/2$ reflections with poles, the family of
+$\sigma_c$-symmetric $m$-sets containing both poles has size
+$\binom{(n-2)/2}{(m-2)/2}$, and lies in $\{e_{m/2}=0\}$ by
+Theorem~\ref{thm:middle}. A set symmetric under two distinct reflections
+is invariant under their composite rotation, so the overlaps of these
+families are indexed by the subgroup tower of Section~\ref{sec:smooth}.
+\end{proposition}
+
+\begin{proof}
+$\sigma_c$ acts on $\mu_n\setminus\{\pm t_0\}$ freely by pairs; choose
+$(m-2)/2$ of the $(n-2)/2$ pairs. $\sigma_c\sigma_{c'}(t)=(c/c')\,t$ is a
+rotation.
+\end{proof}
+
+At the middle index these reflection families are not contained in the
+cell-closed stratum, and their challenge images admit no closed form of
+the ternary type; they enter the instantiation as explicitly separate
+terms.
+
+\begin{theorem}[peeling identity]\label{thm:peeling}
+Decompose $T\subseteq\mu_n$ as $T=F\sqcup\bigsqcup_b\{x_b,-x_b\}$ per
+Lemma~\ref{lem:core}, and let $X=\{x_b^2\}\subseteq\mu_{n/2}$. Then for
+every $j$,
+\[
+e_j(T)\;=\;\sum_{i\ge0}(-1)^{i}\,e_i(X)\;e_{j-2i}(F).
+\]
+\end{theorem}
+
+\begin{proof}
+$\prod_{t\in T}(1+tz)=\Bigl(\prod_{f\in F}(1+fz)\Bigr)
+\prod_b(1+x_bz)(1-x_bz)
+=\Bigl(\sum_ie_i(F)z^i\Bigr)\Bigl(\sum_i(-1)^ie_i(X)z^{2i}\Bigr)$;
+compare coefficients of $z^j$.
+\end{proof}
+
+\begin{corollary}[stratification by cores]\label{cor:peelstrata}
+Over a ternary-generic pair, the family $\{T:|T|=m,\ e_j(T)=0\}$ fibres
+over pair-free cores $F$, the stratum of each $F$ being a
+level-down family on $\mu_{n/2}$ for the condition
+$\sum_i(-1)^ie_i(X)e_{j-2i}(F)=0$. In particular:
+\begin{enumerate}
+\item $|F|=0$: for odd $j$ the condition is vacuous---the entire
+  antipodal family lies in $\{e_j=0\}$; for even $j$ it is
+  $e_{j/2}(X)=0$, the same problem one level down.
+\item $|F|=2$: for odd $j$ the condition is $e_{(j-1)/2}(X)=0$ (using
+  $e_1(F)\neq0$, valid since a pair-free two-element core is not
+  antipodal); for even $j$ it is a two-term condition
+  linking $e_{j/2}(X)$ and $e_{(j-2)/2}(X)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Sums over cores partition the family; specializing
+Theorem~\ref{thm:peeling}: for $|F|=0$ only $i=j/2$ contributes (nothing
+for odd $j$); for $|F|=2$, $e_1(F)$ multiplies the odd-$j$ term and
+Corollary~\ref{cor:antipodal} gives $e_1(F)\neq0$; the even case retains
+$e_0(F)$ and $e_2(F)$.
+\end{proof}
+
+The recursion explains why no fixed symmetry class exhausts these
+families: each stratum is a full family one level down for a modified
+condition, and the tower repeats. It is the organizing principle for
+whatever the closed forms of Section~\ref{sec:ladder} do not reach.
+
+\section{The smooth-domain census theorem}\label{sec:census2}
+
+\begin{theorem}\label{thm:census2}
+Let $n=2^k$, let $\kappa\le n/2$ be a power of two, and let
+$(K,\mu_n)$ be ternary-generic. For the binomial lines of
+$\mathrm{RS}_\kappa$, the partial function of Theorem~\ref{thm:census}
+is computed: its witnesses are located by
+Theorem~\ref{thm:realization} and Proposition~\ref{prop:dichotomy2}; its
+image at the power-of-two rungs is bounded below by the ladder of
+Theorem~\ref{thm:ladder}, exactly at rung $1$; its fibres are the
+binomials of Theorem~\ref{thm:fibres}, with
+\cite[Cor.~C.6, C.7]{ABF26} as the maximal ones; its symmetry is the
+orbit decomposition of Theorem~\ref{thm:orbits}, over every field; and
+its residual strata are organized by the recursion of
+Corollary~\ref{cor:peelstrata}.
+\end{theorem}
+
+\begin{corollary}[capacity upper bounds]\label{cor:upper}
+Let $s=\kappa+1$ and $\eps^\ast\in(0,1]$.
+\begin{enumerate}
+\item Over every field containing $\mu_n$: if
+  $\binom ns/n>\eps^\ast|\F|$, then
+  $\delta^\ast_{\mathrm{list},1}\le1-(\kappa+2)/n$
+  (Proposition~\ref{prop:listside}(2) is a list attack at the radius of
+  threshold $s$, and Proposition~\ref{prop:shape} propagates it).
+\item Over a ternary-generic pair: if the rung-$1$ image count of
+  Theorem~\ref{thm:ladder}(1) exceeds $\eps^\ast|\F|$, then
+  $\delta^\ast_{\mathrm{mca}}\le1-(\kappa+2)/n$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Each hypothesis exhibits one word (resp.\ one line) whose census at the
+radius $1-s/n$ exceeds the target, so the capacity lies strictly below
+that admissible radius; the next grid point down is $1-(\kappa+2)/n$.
+\end{proof}
+
+The instantiation of these bounds and of the full ladder at the challenge
+parameters---$n$ a two-power, $\rho\in\{1/2,1/4,1/8,1/16\}$,
+$\eps^\ast=2^{-128}$, $|\F|<2^{256}$---together with the two-sided
+analysis at the candidate answer radii, occupies the remainder of the
+paper. We note here only the shape of what remains: the upper halves of
+the capacities follow from the closed forms above, while the lower
+(safety) halves require bounding the images of \emph{all} lines at the
+answer radius, where the reflection families of
+Section~\ref{sec:families2} and the residual strata of
+Corollary~\ref{cor:peelstrata} are exactly the objects to be priced.

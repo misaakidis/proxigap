@@ -275,3 +275,36 @@ The eigenwords remark in the paper states the mechanism without the smooth-domai
 sections. J3's exactness uses `\gcd(n - s_0, n) = 1`, which at rung `1` follows from `n, κ`
 even; at other rungs the product-map weight need not be coprime to `n` and no such claim is
 made. **The prize is not proved.**
+
+---
+
+## 13. Writing round (the sections are drafted): three corrections found by writing
+
+Drafted as `paper-decoding-capacity/part2/part2.tex` (sections 10--16, compiles into the paper,
+19 pp total). Writing forced three corrections to this note's claims:
+
+* **W1 (the ternary count needs its feasibility caps).** A core of size `ℓ` occurs in an
+  `r`-set only when `ℓ ≤ r` **and** `ℓ ≤ n − r` (the completing pairs must avoid the core), so
+  the image count is the *truncated* sum `Σ_{ℓ ≡ r (2), ℓ ≤ min(r, n−r)} C(n/2, ℓ) 2^ℓ`; it
+  simplifies to `(3^{n/2} + (−1)^r)/2` exactly when `|r − n/2| ≤ 1` — which holds at **rate
+  `1/2` at every rung** (`r = M/2 + 1` in the quotient) but at no other challenge rate. K3/J2's
+  tidy form was rate-`1/2`-specific; the paper states the truncated form with the rate-`1/2`
+  simplification as a corollary.
+* **W2 (the product word gets the bijection for free).** On the domain, `t^n = 1`, so for
+  `w = x^{n−1} + x^{κ}`: `t(w − c)(t) = 1 + t^s − t c(t)` has degree `s` — agreement is on at
+  most `s` positions and sets biject with codewords by the same degree count as the monomial
+  case. R125's union-of-complements lemma is not needed, and the list count `C(n,s)/n` is
+  **exact and field-free** — so the list-side capacity upper bound (T1-shaped,
+  `δ*_list ≤ 1 − (κ+2)/n`) is **unconditional**, while the MCA-side one carries
+  ternary-genericity. The asymmetry matches the campaign ledger (T1 unconditional, T2
+  conditional).
+* **W3 (the realization proof is one subtraction).** `x^s mod V_S = x^s − V_S(x)`, so K1's
+  system is read off a single line — no hook/Schur coefficients needed anywhere; the
+  `h`-coefficient lemma (Lagrange/partial fractions) is used only for the product word's
+  family condition via the complement identity.
+
+Also placed in the tex: the carry remark (G2) as a formal remark; the one-level-apart remark
+(K4) as the smooth-domain form of the census theorem's fibre/image relation; L and M merged
+into one section ("two further families") with the honest closing sentence that their images
+have no ternary closed form and are the instantiation's objects to price. **The prize is not
+proved.**
