@@ -1,5 +1,12 @@
 # THE PRIZE — ROUND 335 (analytic): the seam attacked in the address-collision framing — **one unconditional theorem, one rigorous ledger entry, one proved vacuity, one priced dichotomy**: (335-C) **the rank-`≥2` address lattices contain no nonzero ternary vector at all** — a ternary collision can serve at most one *address* of the given prime, by the norm window pointed inward (`w^{64} ≤ 128^{64} = 2^{448} < 2^{508} ≤ p^2`), so **every accident channel above rank 1 is unconditionally empty and the seam is irreducibly a rank-1 object**; (335-A, assembled) the **first term of 287-B is rigorous**: `N_{16} ≤ 512` (R114-A's torsion-orbit collapse) gives `N_{16}2^{-16} ≤ 2^{-7} = 0.0078125`, `117×` below the `0.918` demand, so the certificate shell cannot threaten the gate even at its kissing maximum; (335-B) **the ultrametric tree is a strong antichain, and a strong antichain has no residual kissing**: equal-radius dyadic balls are pairwise disjoint (Wikipedia: *strong downwards antichain* = no two share a lower bound = pairwise disjoint, when ordered by inclusion), which is a perfect packing, not a hash; **accidents are kissing numbers of the Euclidean embedding of `𝔭`**, and the tree cannot donate any; (335-D) **the priced dichotomy**: after C/B/A the seam is exactly the rank-1 even-weight ternary content of `𝔮𝔭` at the named prime — emptiness at `w ≥ 18` closes 287-B with `0.910` of the budget unused, or the mass at `w = 64` remains the open bound — **no third arm, no higher-rank hiding place**
 
+> **CORRECTED IN ROUND 337 (2026-08-19).** 335-C's *theorem* stands; its application "every
+> accident channel above rank 1 is empty" is valid only across **odd (Galois) address rows**.
+> The rung-2 address pairs an odd row with the even row `p_2`, which is a **tree** (fold-level)
+> condition, not a norm-`p^2` ideal of the top ring. See R337 §0 (C1), §1–§3: the even-row
+> channel is closed instead by the tower-cleanliness theorem 337-B, up to a named height-2
+> exceptional stratum.
+
 **2026-08-19.** Analytic; no computation run. Instruction: continue the address-collision framing
 of the seam (R334's open cell). Accidents are always kissing numbers / sphere packing, never hash
 collisions; the graph configuration lives at the horizon (rung 0); the tree in the ultrametric

@@ -1,5 +1,11 @@
 # THE PRIZE — ROUND 336 (analytic, framing-synthesis): **two primes, one object each** — **`𝔮 = (1−ζ)` is the tree** (binary merge of cells, the rate, the strong antichain, unique decoding); **`𝔭 ∣ p` is the crystal** (the Euclidean packing of those pairs, the occupation `C(n/2, s/2)`, first shell the torsion orbit); **accidents are defects of the crystal**, not hash collisions and not a third substance; the graph lives at the horizon; Johnson is torsion-invisible and is not a node of the tree
 
+> **CORRECTED IN ROUND 337 (2026-08-19).** §2's "one ramified prime and one split prime above
+> the deployed `p`" is misstated: `𝔮` lies above `2`, and `p` splits into **128** conjugate
+> primes. The corrected form is sharper: the two relevant fibers of `\mathrm{Spec}` are over
+> `2` (the tree) and over `p` (the crystal's Galois orbit), and R337 §1 shows these fibers are
+> exactly the even and odd address rows.
+
 **2026-08-19.** Analytic; no computation run. Instruction: synthesize the framing of R334–R335
 with the corrections that rate is the merge, that the crystal *is* the (split) prime, and that
 accidents are kissing of that crystal. Tags: **[cited]**; **[fresh]** = this assembly.
