@@ -1,7 +1,8 @@
 # GRAPH_PRIZE
 ### The prize as extremal combinatorics: the graphs, the four imports, the free orbit of every cell, and the exact edge of the graph-theoretic regime
 **2026-08-19, round 333 (brainstorm).** Companion to `GEOMETRIC_PRIZE.md` (the geometric frame) and
-`SHAPES_OF_THE_PRIZE.md`. Instruction: recast the prize in the language of the hypergraph
+`SHAPES_OF_THE_PRIZE.md`. Framing synthesis with the tree/crystal identification:
+`notes/PRIZE_PROOF_ROUND336_20260819.md` (`𝔮` = tree, `𝔭` = crystal). Instruction: recast the prize in the language of the hypergraph
 regularity method, extremal (hyper)graph theory and antichains; identify the free torsion orbit of
 each cell of the descent; say what happens at rung 53 (Johnson); give the geometric framing.
 Conventions as always: `𝒞 = RS[𝔽_p, μ_{256}, 128]`, rung `a = (n-δn)-k`, allowance `ε^*|𝔽| ≈ 2^{127}`.

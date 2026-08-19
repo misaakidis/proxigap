@@ -10,6 +10,7 @@ elementary but unaudited as a *named* theorem.
 Parent frames: `GRAPH_PRIZE.md` (the three graphs; regularity cells = the dyadic tree;
 quasirandomness of a cell = cleanliness), `notes/PRIZE_PROOF_ROUND334_20260819.md` (address =
 window coefficients; the seam = fiber overload at the named prime), R289–R291 (horizon program).
+Framing synthesis: `notes/PRIZE_PROOF_ROUND336_20260819.md` (`𝔮` = tree, `𝔭` = crystal).
 
 ---
 
