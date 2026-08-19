@@ -321,3 +321,15 @@ the monotone ones).
 This review is of the *design note*, not of drafted prose; the fixes are applied to the tables
 above so no stale form survives in this document. `THE_FILTRATION.md`'s overcautious fence is
 noted here, not edited there (it errs in the safe direction). **The prize is not proved.**
+
+---
+
+## 12. Addendum from the joint round (see PAPER_PART2_CHAINS §12)
+
+Chain B gains **B5 (functoriality)**: a code automorphism `σ` (permutation with `𝒞∘σ = 𝒞`)
+transports agreements, witnesses, and the certificate map (`\cert_{f∘σ}(S) = \cert_f(σ(S))`);
+with the extended reparametrization lemma (scaling of `f_1` included), the **eigenwords
+remark** follows: automorphisms scaling both words make the certificate map equivariant of
+weight `λ_1/λ_2`. This is the domain-free ancestor of the smooth-domain equivariance (H2) and
+is now in the drafted LaTeX (`lem:functorial`, `rem:eigenwords`). Also applied there: the
+census theorem's item-(3) wording, the MDS hinge sentence, and the genericity hedge.

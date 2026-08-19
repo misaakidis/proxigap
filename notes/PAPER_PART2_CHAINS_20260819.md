@@ -30,6 +30,7 @@ becomes a remark under this definition.
 
 | # | statement | mechanism | source |
 |---|---|---|---|
+| G0 | **the hinge from the domain-free layer**: RS is MDS, so the syndrome length is uniform — `a(S) = \|S\| - κ` for every `\|S\| ≥ κ`; the per-set stratification of the domain-free layer becomes a function of the radius alone (the *rung*) | Vandermonde | new (interface) |
 | G1 | the subgroup tower `μ_1 ⊂ μ_2 ⊂ ⋯ ⊂ μ_n`; cells at height `h` = cosets of `μ_{2^h}`; squaring is `2`-to-`1` with fibres the antipodal pairs | group theory | — |
 | G2 | *(remark)* no equivariant orientation of the pairs exists: `1 → \{\pm1\} → μ_{2^k} → μ_{2^{k-1}} → 1` is nonsplit; the obstruction cocycle of any set-section is the carry | element orders | R371-B |
 | G3 | syndromes of monomial words are symmetric functions: coefficients of `x^{s_0+r} \bmod V_S` in degrees `≥ κ` are (signed) `h`'s and hooks of `S`; and `h_r(S) = (-1)^r e_r(S^c)` for `0 < r < n` (from `V_S V_{S^c} = x^n - 1`) | generating functions | R364-A, R320 |
@@ -43,7 +44,7 @@ becomes a remark under this definition.
 | # | statement | mechanism | source |
 |---|---|---|---|
 | H1 | `μ_n` acts on sets by rotation; `e_r(ζS) = ζ^r e_r(S)`; `RS_κ` is invariant under the induced substitution action | homogeneity | — |
-| H2 | for binomial lines the certificate map is **equivariant of weight `w`**: `\cert(ζS) = ζ^w\cert(S)`; hence image `∖\{0\}` is an exact union of `μ_{n/g}`-cosets, `g = \gcd(w, n)` — **field-free** | character image | R364-B |
+| H2 | for binomial lines the certificate map is **equivariant of weight `w`**: `\cert(ζS) = ζ^w\cert(S)`; hence image `∖\{0\}` is an exact union of `μ_{n/g}`-cosets, `g = \gcd(w, n)` — **field-free** | part-1 functoriality + eigenwords (monomials scale under rotation) | R364-B; mechanism now inherited |
 | H3 | counting form: `\#\text{bad} = ε_0 + \tfrac ng \cdot \#\text{orbits}`, `ε_0 ∈ \{0,1\}` — the image is quantized to orbit size | H2 | R364-B/C |
 
 *Carries*: the γ-image lives upstairs in `K^×` and its spheres are torsion cosets; "grain"
@@ -88,7 +89,7 @@ exactly at I4's criterion) — cite as computations, prove as theorems.
 | K1 | **realization**: for the binomial line `(x^{s_0}, x^{s_0-j})`, `1 ≤ j ≤ a`: `S` is a witness at `γ` **iff** `e_i(S) = 0` for `i ≤ a, i ≠ j` and `γ = (-1)^j e_j(S)`; `R_S(x^{s_0-j}) ≠ 0` for *every* `S`, so the rank-`0` stratum is empty and (Part-1 collapse) `pg = ca = mca` censuses coincide on these lines | interpolant coefficients (G3) | R361-A |
 | K2 | **availability dichotomy, all rates**: `κ` a two-power, `a < κ` ⟹ `v_2(s_0) = v_2(a)`; cell-closed witnesses at rung `a` exist iff `a` is a power of two, and the list-side condition (one more vanishing) is met at no rung | `2`-adic valuation | R366-C |
 | K3 | **the ladder, two tiers**: *(i, rung `1`, exact)* the family of the line `(x^{s_0}, x^{s_0-1})` is *all* `s_0`-sets and `γ = -e_1(S)`, so over ternary-generic `K` its bad-challenge set has size **exactly** `\dfrac{3^{n/2} + (-1)^{s_0}}{2}` — a full `ε_{\rm mca}`-census of one explicit line, not a stratum bound; *(ii, rung `a = 2^h ≥ 2`)* the cell-closed stratum maps by `γ = ±e_1(\bar S)` onto subset sums of `μ_{n/2^h}`, `\|\bar S\| = s_0/2^h`, giving `\;\#\text{bad }γ ≥ \dfrac{3^{\,n/2^{h+1}} + (-1)^{s_0/2^h}}{2}` (exact on the stratum) — **closed forms at every power-of-two rung, every rate** | G4 + H2 + J2 | R366-D, tier (i) sharpened here |
-| K3′ | **list side in closed form**: for the word `x^{s_0}`, `\deg(x^{s_0} - c) = s_0` for every codeword `c`, so agreement is on *at most* `s_0` positions and `S \mapsto` (interpolant) is a **bijection** between the vanishing family and the list at threshold `s_0` — no injection detour; the zero-fibre has the parity form `\binom{n/2}{s_0/2}` (`s_0` even) or `∅` (`s_0` odd), the maximal fibre is J3's, and the **product-fibre word** (top-coefficient condition, `\prod T = 1`) has list exactly `\binom{n}{s_0-1}\big/n`-scale by J5 — the [ABF26]-regime list attack in two lines (set-to-codeword distinctness there by the union-of-complements lemma) | degree count + J3/J5 | R361-A, R125/O1 |
+| K3′ | **list side in closed form**: for the word `x^{s_0}`, `\deg(x^{s_0} - c) = s_0` for every codeword `c`, so agreement is on *at most* `s_0` positions and `S \mapsto` (interpolant) is a **bijection** between the vanishing family and the list at threshold `s_0` — no injection detour; the zero-fibre has the parity form `\binom{n/2}{s_0/2}` (`s_0` even) or `∅` (`s_0` odd), the maximal fibre is J3's, and the **product-fibre word** (top-coefficient condition, `\prod T = 1`) has family exactly `\binom{n}{s_0}\big/n` by J5 — the complement size `n - s_0` is odd at rung `1` for every two-power rate, so `\gcd = 1` and `\binom{n}{n-s_0} = \binom{n}{s_0}` exactly — the [ABF26]-regime list attack in two lines (set-to-codeword distinctness there by the union-of-complements lemma) | degree count + J3/J5 | R361-A, R125/O1 |
 | K4 | **level separation**: the list-side condition at rung `a` is the MCA-side condition at rung... the binomial line's second word absorbs the deepest vanishing into `γ`; fibre vs image of one map, one level of the tree apart | K1 read twice | R365-D, R366-B |
 | K5 | **the named bridge (stated, open)**: mod-`p` image bounds — ternary-genericity of `(𝔽_p, μ_n)` outside an explicit set of primes, or an averaging substitute (the O2-shaped step). Floor without it: H2's orbit quantization (field-free) | — | R143, O2 |
 
@@ -126,12 +127,13 @@ viewpoint, witnessed by the corpus's 51 %-dihedral computation, cited as a compu
 
 ## 8. Chain N — assembly
 
-**N1 (the smooth-domain census theorem).** For `RS_κ` over `μ_{2^k}`, any two-power `κ`, any
-rung `a = 2^h < κ`, over a ternary-generic field: the cell-closed stratum's family, image, and
-fibres are the closed forms of K3/J3; the image is quantized to `μ_{n/g}`-orbits (H2,
-field-free); every vanishing family stratifies by the peeling recursion (M2); and consequently
-the capacity profile of the binomial-line stratum is computable in closed form at every
-power-of-two rung and every rate. **N1′ (capacity upper bounds — the attack side in closed
+**N1 (the smooth-domain census theorem).** The theorem *computes the domain-free layer's
+partial function* on the binomial stratum: for `RS_κ` over `μ_{2^k}`, any two-power `κ`, any
+rung `a = 2^h < κ`, over a ternary-generic field — its **domain** is located by availability
+(G4/K2), its **image** is the ladder (K3), its **fibres** are J3's binomials, its **symmetry**
+is the orbit quantization (H2, field-free), and its **residual strata** are organized by the
+peeling recursion (M2). Consequently the capacity profile of the binomial-line stratum is
+computable in closed form at every power-of-two rung and every rate. **N1′ (capacity upper bounds — the attack side in closed
 form).** Over a ternary-generic field, whenever `\;\tfrac{3^{n/2} + (-1)^{s_0}}{2} > ε^\ast|𝔽|\;`
 at `s_0 = κ+1`, K3(i) is an MCA attack at radius `1 - (κ+1)/n`, hence
 `\;δ^\ast_{\rm mca} ≤ 1 - (κ+2)/n\;` — the T2-shaped conclusion by the ladder alone, no
@@ -228,3 +230,48 @@ localize the open hypothesis to the window, not to cover it. The general-`m` exa
 criterion for J2 (beyond two-power) is deliberately not claimed: two-power is proved (I2),
 odd-prime failure is proved (I4), and the boundary in between is a computation, not a theorem.
 **The prize is not proved.**
+
+---
+
+## 12. Joint round (parts 1 + 2 considered together)
+
+Applied to the LaTeX and to these notes in one pass:
+
+* **J1 (interface, new G0).** The hinge was implicit: Part 1's syndrome length is per-set,
+  `a(S)`; the smooth-domain layer silently used a uniform rung. Now stated where it belongs —
+  **RS is MDS, so `a(S) = \|S\| - κ` uniformly** — one Vandermonde line, added as G0 here and
+  as a sentence in the paper's closing paragraph.
+* **J2 (mechanism inheritance).** H2's equivariance is no longer proved from scratch: the paper
+  gains two domain-free lemmas — the extended reparametrization lemma (now including
+  `\cert_{uf_1,f_2} = u\,\cert`) and a **functoriality lemma** (code automorphisms transport
+  witnesses and certificates) — plus an **eigenwords remark**: an automorphism scaling the two
+  words by `λ_1, λ_2` makes the certificate map equivariant with weight `λ_1/λ_2`. The
+  smooth-domain layer then obtains H2 by observing that domain rotations are RS automorphisms
+  and monomials are eigenwords. One mechanism moved to its natural level of generality.
+* **J3 (exactness fix in K3′).** The product-fibre family count is exactly
+  `\binom{n}{s_0}/n` (not "`\binom{n}{s_0-1}/n`-scale"): the complement size `n - s_0` is odd
+  at rung `1` for every two-power rate, so J5 applies with `\gcd = 1`, and
+  `\binom{n}{n-s_0} = \binom{n}{s_0}` by symmetry.
+* **J4 (honesty hedge, abstract + closing paragraph).** "Closed form" over finite fields is
+  conditional: both places now read "exactly in characteristic zero, and over finite fields
+  outside an explicit set of primes" (I2 + I5), so the abstract no longer overpromises for bad
+  primes.
+* **J5 (unification, N1 rephrased).** The smooth-domain census theorem is now stated as the
+  *computation of the domain-free layer's partial function* on the binomial stratum — domain,
+  image, fibres, symmetry, residual strata — so the two layers end on the same object.
+* **J6 (wording).** The census theorem's item (3) had an ambiguous "which in turn bounds";
+  now explicit about direction (the rank-`0` census bounds the joint list from above).
+
+Checked and left alone: threshold/radius notation is coherent across layers (`s_δ` vs the
+uniform rung); the census theorem's `δ < δ_{\min}` hypothesis covers every rung (`a ≥ 1` ⟹
+`δ ≤ δ_{\min} - 2/n`); Part 1's families remark scopes the spaces/curves extensions and the
+smooth-domain layer deliberately does not treat them; the regime remark's long-code honesty
+(from the all-rates round) is consistent with K2's `a < κ` scope.
+
+## Fences (§12)
+
+The eigenwords remark in the paper states the mechanism without the smooth-domain constants
+(weights, gcds) — those remain here in H2/H3 and enter the paper with the smooth-domain
+sections. J3's exactness uses `\gcd(n - s_0, n) = 1`, which at rung `1` follows from `n, κ`
+even; at other rungs the product-map weight need not be coprime to `n` and no such claim is
+made. **The prize is not proved.**

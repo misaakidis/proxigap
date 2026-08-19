@@ -365,23 +365,59 @@ is, iff $\gamma\in\cert_{f_1,f_2}(\Wit_s)$.
 \end{proof}
 
 \begin{lemma}[equivariance]\label{lem:equivariance}
-Fix $\beta\in\F$ and $t\in\F^\times$. The lines $(f_1,f_2)$,
-$(f_1+\beta f_2,\,f_2)$ and $(f_1,\,tf_2)$ have the same witnesses, and on
-them
+Fix $\beta\in\F$ and $t,u\in\F^\times$. The lines $(f_1,f_2)$,
+$(f_1+\beta f_2,\,f_2)$, $(f_1,\,tf_2)$, and $(uf_1,\,f_2)$ have the same
+witnesses, and on them
 \[
 \cert_{f_1+\beta f_2,\,f_2}=\cert_{f_1,f_2}-\beta,
 \qquad
-\cert_{f_1,\,tf_2}=t^{-1}\,\cert_{f_1,f_2}.
+\cert_{f_1,\,tf_2}=t^{-1}\,\cert_{f_1,f_2},
+\qquad
+\cert_{uf_1,\,f_2}=u\,\cert_{f_1,f_2}.
 \]
 \end{lemma}
 
 \begin{proof}
 $(f_1+\beta f_2)+\gamma f_2=f_1+(\beta+\gamma)f_2$ and
-$f_1+\gamma(tf_2)=f_1+(\gamma t)f_2$, so the members of the three lines
-coincide as sets of words and the reparametrizations are as displayed;
-joint agreement of $(f_1+\beta f_2,f_2)$ or $(f_1,tf_2)$ on $S$ is
-equivalent to that of $(f_1,f_2)$ by linearity.
+$f_1+\gamma(tf_2)=f_1+(\gamma t)f_2$, so the members of the first three
+lines coincide as sets of words and the reparametrizations are as
+displayed; and $uf_1+\gamma f_2=u\bigl(f_1+(\gamma/u)f_2\bigr)$ agrees
+with $\code$ on $S$ if and only if $f_1+(\gamma/u)f_2$ does, since
+agreement with a codeword $c$ is agreement of the scaled word with
+$uc\in\code$. Joint agreement on $S$ is preserved in every case by
+linearity.
 \end{proof}
+
+\begin{lemma}[functoriality]\label{lem:functorial}
+Let $\sigma$ be a permutation of $[n]$ such that $f\mapsto f\circ\sigma$
+maps $\code$ onto $\code$. Then $f$ agrees with $\code$ on $\sigma(S)$ if
+and only if $f\circ\sigma$ agrees with $\code$ on $S$; likewise for pair
+agreement. Consequently $S\mapsto\sigma(S)$ is a bijection from the
+witnesses of $(f_1\circ\sigma,\,f_2\circ\sigma)$ onto those of
+$(f_1,f_2)$, and
+$\cert_{f_1\circ\sigma,\,f_2\circ\sigma}(S)
+ =\cert_{f_1,f_2}\bigl(\sigma(S)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+$(f\circ\sigma)|_S=(c\circ\sigma)|_S$ if and only if
+$f|_{\sigma(S)}=c|_{\sigma(S)}$, and $c\circ\sigma$ ranges over $\code$ as
+$c$ does.
+\end{proof}
+
+\begin{remark}[eigenwords]\label{rem:eigenwords}
+Combining the two lemmas: if a code automorphism $\sigma$ scales the two
+words, $f_1\circ\sigma=\lambda_1f_1$ and $f_2\circ\sigma=\lambda_2f_2$,
+then
+$\cert_{f_1,f_2}(\sigma(S))
+ =(\lambda_1/\lambda_2)\,\cert_{f_1,f_2}(S)$:
+the certificate map is equivariant, and its image is a union of orbits of
+the subgroup $\{\lambda_1/\lambda_2\}\subseteq\F^\times$ generated as
+$\sigma$ ranges over the automorphisms fixing the line projectively. For
+Reed--Solomon codes over a multiplicative evaluation domain, the domain
+rotations are such automorphisms and monomial words are eigenwords; this
+is the mechanism by which the counting problems become computable there.
+\end{remark}
 
 Thus $\emca$ is invariant under affine reparametrization of lines, and
 the fibres of the certificate map are permuted accordingly; this
@@ -746,7 +782,8 @@ $\binom{n}{s}<|\F|$. Then:
   maximal number of witnesses;
 \item for every line and every $\sigma\in\F$, the list of the member
   $f_1+\sigma f_2$ is bounded by the fibre of the certificate map over
-  $\sigma$ together with the rank-$0$ census, which in turn bounds the
+  $\sigma$ together with the rank-$0$ census; the rank-$0$ census itself
+  bounds from above the
   joint list of the pair.
 \end{enumerate}
 Consequently, both grand challenges of~\cite{ABF26} ask for the location
@@ -763,15 +800,20 @@ computable.
 Theorem~\ref{thm:two-censuses}(2)--(3).
 \end{proof}
 
-The remainder of the paper develops this structure: over a smooth
-(two-power) evaluation domain the witnesses organize along the $2$-adic
-filtration of the domain, the certificate map becomes equivariant for the
-torsion action---so that its image decomposes into orbits---and the
-censuses of Theorem~\ref{thm:census} admit closed forms at power-of-two
-syndrome lengths. The resulting ladder is then instantiated for
-Reed--Solomon codes at the constant rates
-$\rho\in\{1/2,1/4,1/8,1/16\}$ of the challenges and reliability target
-$\eps^\ast=2^{-128}$, the setting of the Proximity Prize.
+The remainder of the paper develops this structure. For Reed--Solomon
+codes the syndrome length is uniform---$a(S)=|S|-\kappa$ for every $S$
+with $|S|\ge\kappa$, by maximum-distance separability---so the per-set
+stratification above becomes a function of the radius alone. Over a
+smooth (two-power) evaluation domain the witnesses then organize along
+the $2$-adic filtration of the domain, the certificate map is equivariant
+for the torsion action (Remark~\ref{rem:eigenwords})---so that its image
+decomposes into orbits---and the censuses of Theorem~\ref{thm:census}
+admit closed forms at power-of-two syndrome lengths: exactly in
+characteristic zero, and over finite fields outside an explicit set of
+primes. The resulting ladder is then instantiated for Reed--Solomon codes
+at the constant rates $\rho\in\{1/2,1/4,1/8,1/16\}$ of the challenges
+and reliability target $\eps^\ast=2^{-128}$, the setting of the
+Proximity Prize.
 
 \paragraph{Acknowledgements.} To be added.
 
