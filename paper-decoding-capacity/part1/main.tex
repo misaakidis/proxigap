@@ -1,0 +1,935 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{lmodern} % scalable fonts; this machine has no metafont, bitmap CM (TS1/tcrm) fails on demand
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\epg}{\eps_{\mathrm{pg}}}
+\newcommand{\eca}{\eps_{\mathrm{ca}}}
+\newcommand{\emca}{\eps_{\mathrm{mca}}}
+\newcommand{\code}{\mathcal{C}}
+\newcommand{\List}{\Lambda}
+\newcommand{\agr}{\mathrm{agr}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\cert}{\mathsf{cert}}
+\newcommand{\Wit}{\mathcal{W}}
+\newcommand{\dmin}{\delta_{\min}}
+\newcommand{\sdelta}{s_{\delta}}
+
+\title{Decoding Capacity of Smooth Domains\\[0.5em]
+  \Large Part I: The Capacity}
+\author{Marios Isaakidis\thanks{\texttt{marios@infotropic.tech}}}
+\date{August 19, 2026\\[0.3em]\small Draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by the list-decoding and mutual-correlated-agreement challenges of
+Arnon, Boneh, and Fenzi (ePrint 2026/680), we introduce the \emph{decoding
+capacity} of a linear code at a reliability target: the largest radius at
+which a specified error quantity---proximity-gap, correlated-agreement,
+mutual-correlated-agreement, or list-size---stays below the target. This
+first part develops the theory that requires no structure on the evaluation
+domain. We show that all four capacities are attained on the grid of
+admissible radii, so that each is an integer in disguise; that over any
+linear code a witnessing set certifies at most one challenge, making
+certification a partial \emph{function} from sets to challenges whose image
+and fibres are, respectively, the mutual-correlated-agreement count and the
+list sizes along a line; that the witnesses of a line are stratified by the
+rank of a $2$-column syndrome matrix, with the three error notions
+distinguished by how they treat the two nontrivial strata; and that when the
+number of candidate witness sets is smaller than the field---as it is at
+every radius of the cryptographic parameter regimes---the proximity-gap and
+correlated-agreement errors coincide exactly. All proofs are elementary;
+eleven of the statements are machine-checked in Lean~4. Parts~II and~III
+compute the resulting counting problems in closed form over smooth
+(two-power) evaluation domains and instantiate them for Reed--Solomon codes
+at the parameters of the Ethereum Foundation Proximity Prize.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Recent succinct proof systems have given rise to a family of coding-theoretic
+notions---proximity gaps~\cite{RVW13,BCIKS20}, correlated agreement
+(CA)~\cite{BCIKS20}, and mutual correlated agreement
+(MCA)~\cite{ACFY25}---alongside the classical list-decoding
+bounds~\cite{Eli57,Woz58} that their soundness analyses consume. Arnon,
+Boneh, and Fenzi~\cite{ABF26} survey this landscape and pose two ``grand
+challenges'': for a Reed--Solomon code over a smooth evaluation domain and a
+reliability target $\eps^\ast$ (say $2^{-128}$), \emph{determine the largest
+radius} $\delta^\ast$ at which, respectively, the MCA error and the
+interleaved list size remain below the target. Both challenges are
+two-sided: a resolution must exhibit the bound at $\delta^\ast$ and its
+failure at every larger radius.
+
+The present paper is the first of three parts. Its purpose is to isolate
+everything about these questions that does not depend on the evaluation
+domain---indeed, not even on the code beyond linearity---and to organize it
+into short, elementary statements that the later parts can consume. We
+work throughout with an arbitrary $\F$-linear code $\code\subseteq\F^n$ and
+the family of lines $\{f_1+\gamma f_2\}_{\gamma\in\F}$, the setting in which
+the challenges of~\cite{ABF26} are posed.
+
+\paragraph{Contributions.} The results of this part are organized in five
+groups.
+
+\begin{enumerate}
+\item \emph{Grid semantics} (Section~\ref{sec:grid}). Relative distances
+  over a length-$n$ code are multiples of $1/n$, so all four error
+  quantities are right-continuous step functions of the radius, constant
+  between \emph{admissible radii} $j/n$. Consequently each capacity, when
+  it exists, is attained at an admissible radius: the object the challenges
+  ask for is an integer. We record the finite \emph{capacity profile}
+  $\bigl(\eps_x(\code,j/n)\bigr)_{j=0}^{n}$, an analogue for the challenges
+  of the weight distribution of a code, and settle existence of the
+  capacities by evaluating the profiles at radius zero.
+\item \emph{The certificate map} (Section~\ref{sec:cert}). Over a linear
+  code, a set on which the pair $(f_1,f_2)$ does not jointly agree can
+  witness the closeness of at most one member of the line
+  (Theorem~\ref{thm:one-per-set}). Certification is therefore a partial
+  \emph{function} from witnessing sets to challenges. Its image is the
+  MCA bad set; its fibres control list sizes along the line; translations
+  and scalings of the line act on it by affine reparametrization.
+\item \emph{A rank stratification} (Section~\ref{sec:strata}). The
+  witnesses of a line at a set $S$ are governed by the rank of a
+  $2$-column matrix of syndromes. Rank~$0$ (the pair agrees) certifies
+  every challenge; rank~$1$ certifies at most one; rank~$2$ certifies
+  none. The three error notions are three questions about the first two
+  strata, and the classical chain
+  $\epg\le\eca\le\emca$ of~\cite{ABF26} falls out of the stratification
+  in one line per inequality. The stratum of rank $r$ can be populated
+  only when the syndrome length of $S$ is at least $r$; this observation,
+  trivial here, becomes the organizing principle of Parts~II--III.
+\item \emph{A pigeonhole collapse} (Section~\ref{sec:collapse}). If
+  $\binom{n}{\sdelta}<|\F|$, then a line all of whose members are
+  $\delta$-close must possess a single common agreement set
+  (Theorem~\ref{thm:collapse}); hence the proximity-gap and
+  correlated-agreement errors \emph{coincide},
+  $\epg(\code,\delta)=\eca(\code,\delta)$, with no proximity loss. The
+  hypothesis holds at every radius of the parameter regimes of interest
+  (for $n=256$ and $|\F|>2^{254}$ it holds with room to spare at every
+  $s$), and it is sharp: a four-point example over $\F_2$ realizes
+  $\binom{n}{s}=|\F|$ and separates the two notions
+  (Example~\ref{ex:sharp}).
+\item \emph{Counting forms} (Sections~\ref{sec:bridges}
+  and~\ref{sec:census}). Below the minimum distance, distinct close
+  codewords have distinct agreement sets, so list sizes are bounded by
+  counts of sets; and the closeness incidences of a line split exactly
+  into the rank-$0$ census (the joint list of the pair) and the rank-$1$
+  census (the graph of the certificate map). The concluding census
+  theorem (Theorem~\ref{thm:census}) packages the part: both grand
+  challenges ask for the location of a threshold crossing of censuses of
+  one partial function.
+\end{enumerate}
+
+\paragraph{What this part does not do.} Nothing here bears on the
+resolution of either grand challenge: no estimate of the counting problems
+is attempted, and the universal (safety) sides of the challenges are
+untouched. The mechanisms are deliberately elementary---subtraction and
+division in $\F$, the linear algebra of a two-column matrix, restriction of
+agreements to subsets, and the pigeonhole principle---and several
+statements are adjacent to folklore or to results already in the
+literature; adjacencies are indicated where we are aware of them
+(notably \cite[Remark~4.2]{ABF26} for the grid semantics
+and \cite[Lemma~C.1]{ABF26} for Theorem~\ref{thm:one-per-set}). The
+contribution claimed is the organization---the certificate map, the
+stratification, the collapse, and the counting forms---together with
+machine-checked proofs: eleven of the statements below are verified in
+Lean~4 over the mathlib library~\cite{mathlib}, and
+Section~\ref{sec:lean} records the correspondence.
+
+\paragraph{Organization.} Section~\ref{sec:prelim} fixes definitions,
+faithful to~\cite{ABF26}. Sections~\ref{sec:grid}--\ref{sec:census}
+develop the five groups above. Section~\ref{sec:lean} records the
+machine-checked statements.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\F$ is a finite field, $n\ge 1$ an integer, $[n]=\{1,\dots,n\}$,
+and $\code\subseteq\F^n$ an $\F$-linear code; $\code$ is \emph{proper} if
+$0\ne\code\ne\F^n$. Words are functions $f\colon[n]\to\F$. For
+$f,g\in\F^n$ the \emph{agreement set} is
+$\agr(f,g)=\{i\in[n]: f_i=g_i\}$, and the relative Hamming distance is
+$\Delta(f,g)=1-|\agr(f,g)|/n$; as usual
+$\Delta(f,\code)=\min_{c\in\code}\Delta(f,c)$ and
+$\dmin(\code)=\min_{0\neq c\in\code}\Delta(c,0)$ (for linear codes the
+minimum distance). For $\delta\in[0,1]$, a word $f$ is
+\emph{$\delta$-close} to $\code$ if $\Delta(f,\code)\le\delta$.
+
+For $S\subseteq[n]$ we say $f$ \emph{agrees with $\code$ on $S$} if there
+is $c\in\code$ with $f|_S=c|_S$. Following~\cite{ABF26}, $f$ is
+\emph{$(S,\delta)$-close} to $\code$ if $|S|\ge(1-\delta)n$ and $f$ agrees
+with $\code$ on $S$; thus $f$ is $\delta$-close iff it is
+$(S,\delta)$-close for some $S$ (take $S=\agr(f,c)$ for a closest
+codeword). The \emph{pair} $(f_1,f_2)$ \emph{agrees on $S$} if both $f_1$
+and $f_2$ agree with $\code$ on $S$; by linearity this is the same as the
+tuple $(f_1,f_2)$ agreeing with $\code^{\otimes 2}:=\code\times\code$ on
+$S$ coordinate-wise.
+
+A \emph{line} is a pair $(f_1,f_2)\in\F^n\times\F^n$, regarded as the
+parametrized family $L=\{f_1+\gamma f_2\}_{\gamma\in\F}$; this is the
+family $\mathcal F_{\mathrm{lines}}$ of~\cite{ABF26}. We write
+\[
+  p_\delta(f_1,f_2)\;=\;\frac{1}{|\F|}\,
+  \bigl|\{\gamma\in\F:\ f_1+\gamma f_2\text{ is }\delta\text{-close to }\code\}\bigr| .
+\]
+The line $L$ is \emph{$\delta$-close} if every member is, and
+\emph{$(S,\delta)$-close} if $|S|\ge (1-\delta)n$ and every member agrees
+with $\code$ on $S$.
+
+\begin{lemma}[span remark]\label{lem:span}
+Let $|S|\ge(1-\delta)n$. The line $L$ is $(S,\delta)$-close if and only if
+the pair $(f_1,f_2)$ agrees on $S$.
+\end{lemma}
+
+\begin{proof}
+If $f_1$ and $f_2$ agree on $S$ with codewords $c_1,c_2$, then
+$f_1+\gamma f_2$ agrees on $S$ with $c_1+\gamma c_2\in\code$. Conversely,
+choose distinct $\gamma\neq\gamma'$ (possible since $|\F|\ge2$) with
+$f_1+\gamma f_2=c$ and $f_1+\gamma' f_2=c'$ on $S$; then
+$f_2=(\gamma-\gamma')^{-1}(c-c')$ and
+$f_1=c-\gamma\,(\gamma-\gamma')^{-1}(c-c')$ on $S$, and both right-hand
+sides are codewords.
+\end{proof}
+
+\begin{definition}[the four errors; {\cite[\S1, Def.~4.3]{ABF26}}]\label{def:errors}
+Fix $\delta\in[0,1]$. With maxima over lines $(f_1,f_2)\in\F^n\times\F^n$
+and the convention $\max\emptyset=0$:
+\begin{enumerate}
+\item \emph{Proximity-gap error:}\;
+  $\epg(\code,\delta)=\max\{\,p_\delta(L):\ L\text{ is not }\delta\text{-close}\,\}$.
+\item \emph{Correlated-agreement error:}\;
+  $\eca(\code,\delta)=\max\{\,p_\delta(L):\ L\text{ is }(S,\delta)\text{-close for no }S\,\}$.
+\item \emph{Mutual-correlated-agreement error:} a challenge $\gamma$ is
+  \emph{bad} for $(f_1,f_2)$ at radius $\delta$ if there exists $S$ such
+  that $f_1+\gamma f_2$ is $(S,\delta)$-close while $L$ is not
+  $(S,\delta)$-close; then
+  $\emca(\code,\delta)=\max_{(f_1,f_2)}
+  \bigl|\Bad_\delta(f_1,f_2)\bigr|/|\F|$, where $\Bad_\delta(f_1,f_2)$
+  is the set of bad challenges.
+\item \emph{List size:} $\List(\code,\delta,w)=\{c\in\code:\Delta(w,c)\le\delta\}$
+  and $\List(\code,\delta)=\max_{w\in\F^n}|\List(\code,\delta,w)|$; for
+  $m\ge1$ the interleaved code $\code^{\equiv m}$ consists of $m$-tuples
+  of codewords over the alphabet $\F^m$, a position being an error if any
+  row disagrees.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}\label{rem:faithful}
+Items (1)--(2) are the least thresholds satisfying the dichotomies
+of~\cite{ABF26}: for instance, $p_\delta(L)>\epg(\code,\delta)$ forces $L$
+to be $\delta$-close, and $\epg$ is the least value with this property.
+Item (3) is Definition~4.3 of~\cite{ABF26} in its loss-free form (the
+conclusion is at the same radius $\delta$ as the hypothesis); by
+Lemma~\ref{lem:span}, ``$L$ is not $(S,\delta)$-close'' may be read
+``the pair does not agree on $S$''. The chain
+$\epg\le\eca\le\emca$ holds for every linear code and radius
+(\cite{ABF26}; re-proved as Corollary~\ref{cor:chain} below).
+\end{remark}
+
+\section{Grid semantics and the capacity}\label{sec:grid}
+
+\begin{lemma}[grid dictionary]\label{lem:grid}
+For $f,g\in\F^n$ and $\delta\in[0,1]$, writing
+$\sdelta=\lceil(1-\delta)n\rceil$:
+\[
+\Delta(f,g)\le\delta \iff |\agr(f,g)|\ge \sdelta,
+\qquad\text{and}\qquad
+|S|\ge(1-\delta)n \iff |S|\ge \sdelta .
+\]
+\end{lemma}
+
+\begin{proof}
+$\Delta(f,g)\le\delta$ iff the number of disagreements is at most
+$\delta n$, iff $|\agr(f,g)|\ge(1-\delta)n$; an integer $m$ satisfies
+$m\ge(1-\delta)n$ iff $m\ge\lceil(1-\delta)n\rceil$.
+\end{proof}
+
+We call $s=\sdelta$ the \emph{agreement threshold} of the radius $\delta$
+and $\{j/n: 0\le j\le n\}$ the \emph{admissible radii}. All notions of
+Definition~\ref{def:errors} will freely be used in threshold form; e.g.\
+$\Bad_s(f_1,f_2)$ is the set of $\gamma$ admitting $S$ with $|S|\ge s$ on
+which $f_1+\gamma f_2$ agrees with $\code$ while the pair does not.
+
+\begin{proposition}[step functions]\label{prop:step}
+Each of $\epg(\code,\cdot)$, $\eca(\code,\cdot)$, $\emca(\code,\cdot)$,
+and $\List(\code^{\equiv m},\cdot)$ is a right-continuous step function of
+$\delta$ whose discontinuities lie among the admissible radii.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:grid}, every clause in Definition~\ref{def:errors}
+depends on $\delta$ only through the integer $\sdelta$. For
+$\delta\in[j/n,(j+1)/n)$ one has $(1-\delta)n\in(n-j-1,\,n-j]$, hence
+$\sdelta=n-j$; so each quantity is constant on these half-open intervals.
+\end{proof}
+
+\begin{definition}[capacity]\label{def:capacity}
+Fix a reliability target $\eps^\ast\in(0,1]$. The \emph{MCA capacity} of
+$\code$ is
+\[
+\delta^\ast_{\mathrm{mca}}(\code,\eps^\ast)
+ = \max\bigl\{\delta\in\{0,\tfrac1n,\dots,1\}\ :\
+   \emca(\code,\delta)\le\eps^\ast\bigr\},
+\]
+when the set is nonempty; the \emph{list capacity}
+$\delta^\ast_{\mathrm{list},m}$ is defined analogously by
+$\List(\code^{\equiv m},\delta)\le\eps^\ast|\F|$, and
+$\delta^\ast_{\mathrm{pg}},\delta^\ast_{\mathrm{ca}}$ by the respective
+errors. By Proposition~\ref{prop:step} the maximum over admissible radii
+equals the supremum over all of $[0,1]$, so no generality is lost.
+\end{definition}
+
+The two grand challenges of~\cite{ABF26} ask, for Reed--Solomon codes over
+smooth domains at $\eps^\ast=2^{-128}$, for the values of
+$\delta^\ast_{\mathrm{mca}}$ and $\delta^\ast_{\mathrm{list},m}$. In this
+form the point of Proposition~\ref{prop:step} is that each answer is an
+integer $j$ (equivalently a threshold $s=n-j$), a fact observed
+in~\cite[Remark~4.2]{ABF26} and taken here as the organizing convention.
+
+\begin{proposition}[monotonicity of the challenge quantities]\label{prop:monotone}
+$\emca(\code,\delta)$ and $\List(\code^{\equiv m},\delta)$ are
+nondecreasing in $\delta$.
+\end{proposition}
+
+\begin{proof}
+In threshold form: a witnessing set with $|S|\ge s'$ also satisfies
+$|S|\ge s$ for $s\le s'$, and a codeword $\delta$-close is
+$\delta'$-close for $\delta'\ge\delta$.
+\end{proof}
+
+\begin{remark}
+No such monotonicity is claimed for $\epg$ or $\eca$: as $\delta$ grows
+the class of violating lines shrinks while $p_\delta$ grows, and the
+maximum of a growing quantity over a shrinking class need not be
+monotone. This is immaterial for the challenges, which concern the two
+monotone quantities; the capacities of item~(1)--(2) are simply defined
+as maxima of their (finite) good sets.
+\end{remark}
+
+\begin{definition}[capacity profile]
+The \emph{capacity profile} of $\code$ for the notion $x$ is the finite
+vector $\bigl(\eps_x(\code,j/n)\bigr)_{j=0}^{n}$ (for the list,
+$\List(\code^{\equiv m},j/n)/|\F|$). By
+Propositions~\ref{prop:step}--\ref{prop:monotone}, determining
+$\delta^\ast_{\mathrm{mca}}$ or $\delta^\ast_{\mathrm{list},m}$ is
+locating the unique threshold crossing of a monotone finite sequence.
+\end{definition}
+
+\begin{remark}
+The profile is an analogue, for the challenges, of the weight
+distribution of the code: both are finite vectors indexed by an integer
+radius, and Part~II computes the former from (a refinement of) the
+latter on smooth domains.
+\end{remark}
+
+\begin{proposition}[radius zero]\label{prop:exist}
+Let $\code$ be proper. Then $\List(\code^{\equiv m},0)=1$ and
+$\emca(\code,0)=1/|\F|$ exactly. Consequently
+the capacities $\delta^\ast_{\mathrm{list},m}$ and
+$\delta^\ast_{\mathrm{mca}}$ exist precisely when $|\F|\ge 1/\eps^\ast$.
+\end{proposition}
+
+\begin{proof}
+At $\delta=0$ the threshold is $s=n$ and the only admissible set is
+$S=[n]$; agreement on $[n]$ is membership in $\code$. For the list:
+$\List(\code,0,w)=\{w\}\cap\code$, of size at most $1$, with equality for
+$w\in\code$; the interleaved case is identical. For MCA: if
+$f_2\in\code$, then $f_1+\gamma f_2\in\code$ iff $f_1\in\code$, in which
+case the pair agrees on $[n]$ and no challenge is bad; if
+$f_2\notin\code$, then at most one $\gamma$ has $f_1+\gamma f_2\in\code$
+(two would give $f_2\in\code$ by subtraction), so at most one challenge
+is bad. For equality choose $c\in\code$, $f_2\notin\code$ (possible,
+$\code$ proper), $\gamma_0\in\F$, and $f_1=c-\gamma_0f_2$: exactly the
+challenge $\gamma_0$ is bad. Existence: by
+Proposition~\ref{prop:monotone} the good set of radii is nonempty iff it
+contains $0$, i.e.\ iff $1/|\F|\le\eps^\ast$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:exist} recovers the first row of
+\cite[Table~1]{ABF26} ($\emca(\code,0)=1/|\F|$) from the present
+definitions, and settles the proviso ``assuming $|\F|$ is sufficiently
+large that $\delta^\ast$ exists'' in the challenge statements: the
+condition is exactly $|\F|\ge 1/\eps^\ast$.
+\end{remark}
+
+\section{The certificate map}\label{sec:cert}
+
+The engine of everything that follows is the observation that over a
+\emph{linear} code, a set on which the pair does not jointly agree can
+witness the closeness of at most one member of the line. Certification is
+a function, not a relation.
+
+\begin{lemma}\label{lem:two-members}
+Let $\code$ be linear, $S\subseteq[n]$, and $\gamma\neq\gamma'$. If both
+$f_1+\gamma f_2$ and $f_1+\gamma'f_2$ agree with $\code$ on $S$, then the
+pair $(f_1,f_2)$ agrees on $S$.
+\end{lemma}
+
+\begin{proof}
+Say $f_1+\gamma f_2=c$ and $f_1+\gamma'f_2=c'$ on $S$ with
+$c,c'\in\code$. Subtracting, $(\gamma-\gamma')f_2=c-c'$ on $S$, so $f_2$
+agrees on $S$ with $c_2:=(\gamma-\gamma')^{-1}(c-c')\in\code$; and then
+$f_1=(f_1+\gamma f_2)-\gamma f_2$ agrees on $S$ with
+$c-\gamma c_2\in\code$.
+\end{proof}
+
+\begin{theorem}[one witness, one challenge]\label{thm:one-per-set}
+Let $\code$ be linear and suppose the pair $(f_1,f_2)$ does not agree on
+$S$. Then there is at most one $\gamma\in\F$ such that $f_1+\gamma f_2$
+agrees with $\code$ on $S$.
+\end{theorem}
+
+\begin{proof}
+Two distinct such challenges would contradict
+Lemma~\ref{lem:two-members}.
+\end{proof}
+
+Theorem~\ref{thm:one-per-set} is the mechanism behind
+\cite[Lemma~C.1]{ABF26}; we will use it as a definition-maker.
+
+\begin{definition}[certificate map]\label{def:cert}
+Fix a line $(f_1,f_2)$ and a threshold $s$. A \emph{witness} is a set $S$
+with $|S|\ge s$ on which the pair does not agree while some member
+$f_1+\gamma f_2$ agrees with $\code$; write $\Wit_s(f_1,f_2)$ for the set
+of witnesses. The \emph{certificate map}
+\[
+  \cert_{f_1,f_2}\colon\ \Wit_s(f_1,f_2)\ \longrightarrow\ \F
+\]
+assigns to each witness the unique challenge it certifies
+(Theorem~\ref{thm:one-per-set}).
+\end{definition}
+
+\begin{corollary}[counting form of MCA]\label{cor:mca-image}
+$\Bad_s(f_1,f_2)$ is the image of $\cert_{f_1,f_2}$; in particular
+$|\Bad_s(f_1,f_2)|\le|\Wit_s(f_1,f_2)|$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:span}, $\gamma$ is bad iff some $S$ with $|S|\ge s$ has
+$f_1+\gamma f_2$ agreeing on $S$ and the pair not agreeing on $S$---that
+is, iff $\gamma\in\cert_{f_1,f_2}(\Wit_s)$.
+\end{proof}
+
+\begin{lemma}[equivariance]\label{lem:equivariance}
+Fix $\beta\in\F$ and $t\in\F^\times$. The lines $(f_1,f_2)$,
+$(f_1+\beta f_2,\,f_2)$ and $(f_1,\,tf_2)$ have the same witnesses, and on
+them
+\[
+\cert_{f_1+\beta f_2,\,f_2}=\cert_{f_1,f_2}-\beta,
+\qquad
+\cert_{f_1,\,tf_2}=t^{-1}\,\cert_{f_1,f_2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$(f_1+\beta f_2)+\gamma f_2=f_1+(\beta+\gamma)f_2$ and
+$f_1+\gamma(tf_2)=f_1+(\gamma t)f_2$, so the members of the three lines
+coincide as sets of words and the reparametrizations are as displayed;
+joint agreement of $(f_1+\beta f_2,f_2)$ or $(f_1,tf_2)$ on $S$ is
+equivalent to that of $(f_1,f_2)$ by linearity.
+\end{proof}
+
+Thus $\emca$ is invariant under affine reparametrization of lines, and
+the fibres of the certificate map are permuted accordingly; this
+elementary fact is what lets Part~II normalize lines before counting.
+
+\section{A rank stratification of witnesses}\label{sec:strata}
+
+\begin{definition}[syndromes]\label{def:syndrome}
+For $S\subseteq[n]$ let $\code|_S=\{c|_S:c\in\code\}\subseteq\F^S$,
+let $Q_S=\F^S/\code|_S$, and let $R_S\colon\F^n\to Q_S$ send $f$ to the
+class of $f|_S$. We call $R_S(f)$ the \emph{syndrome of $f$ on $S$} (the
+coordinates of $R_S$ in any basis are parity checks supported on $S$)
+and $a(S)=\dim_\F Q_S$ the \emph{syndrome length} of $S$. Thus $f$
+agrees with $\code$ on $S$ iff $R_S(f)=0$, and $f_1+\gamma f_2$ agrees
+on $S$ iff
+\begin{equation}\label{eq:window}
+R_S(f_1)+\gamma\,R_S(f_2)=0 .
+\end{equation}
+The \emph{syndrome matrix} of the line at $S$ is the pair
+$W_S=\bigl(R_S(f_1),R_S(f_2)\bigr)$, of rank
+$\operatorname{rk}W_S=\dim\operatorname{span}\{R_S(f_1),R_S(f_2)\}\le\min(a(S),2)$.
+\end{definition}
+
+\begin{proposition}[stratification]\label{prop:strata}
+Fix $S$ and count the solutions $\gamma$ of \eqref{eq:window}:
+\[
+\#\{\gamma\}=
+\begin{cases}
+|\F| & \text{if } \operatorname{rk}W_S=0
+       \quad(\text{the pair agrees on }S),\\[2pt]
+1 & \text{if } \operatorname{rk}W_S=1 \text{ and } R_S(f_2)\ne0,\\[2pt]
+0 & \text{if } \operatorname{rk}W_S=1 \text{ and } R_S(f_2)=0,\\[2pt]
+0 & \text{if } \operatorname{rk}W_S=2 .
+\end{cases}
+\]
+In particular the rank-$r$ stratum can be nonempty only when
+$a(S)\ge r$; and if $a(S)=0$ (equivalently $\code|_S=\F^S$) then every
+word agrees with $\code$ on $S$ and every notion of
+Definition~\ref{def:errors} is vacuous at $S$.
+\end{proposition}
+
+\begin{proof}
+If $R_S(f_2)\neq0$, equation \eqref{eq:window} has a solution iff
+$R_S(f_1)\in\operatorname{span} R_S(f_2)$, i.e.\ iff
+$\operatorname{rk}W_S\le1$, and the solution
+$\gamma=-\lambda$, $R_S(f_1)=\lambda R_S(f_2)$, is then unique. If
+$R_S(f_2)=0$, the equation reads $R_S(f_1)=0$: all $\gamma$ if
+$\operatorname{rk}W_S=0$, none if $\operatorname{rk}W_S=1$.
+\end{proof}
+
+\begin{remark}[the determinantal picture]\label{rem:determinantal}
+In coordinates $W_S\in\F^{a(S)\times2}$, the locus
+$\operatorname{rk}W_S\le1$ is cut by the $2\times2$ minors of $W_S$---one
+fewer vanishing condition than the rank-$0$ locus $W_S=0$. The witnesses
+of Definition~\ref{def:cert} are exactly the sets in this determinantal
+locus \emph{minus} its two degenerate strata: rank $0$, where the
+certificate map is undefined because everything is certified, and the
+stratum $R_S(f_2)=0\neq R_S(f_1)$, where nothing is certified (the member
+$f_1+\gamma f_2$ has syndrome $R_S(f_1)\neq0$ for every $\gamma$; when
+$f_2\in\code$ this happens at every $S$, and the line has no bad
+challenge at all). On the witnesses,
+$\cert(S)=-\lambda(S)$ where $R_S(f_1)=\lambda(S)R_S(f_2)$---a ratio of
+proportional syndromes---and each fibre $\cert^{-1}(\gamma)$ is cut
+inside the witness locus by the one further linear condition
+\eqref{eq:window}. Thus, already at this level of generality, the MCA
+family is ``one condition cheaper'' than the list family, and each list
+fibre is ``one condition dearer'' than the family: the quantitative form
+of this slogan is the business of Parts~II--III.
+\end{remark}
+
+\begin{proposition}[dichotomy]\label{prop:dichotomy}
+Fix a line and a threshold $s$, and let
+$\Cl_s(f_1,f_2)=\{\gamma: \exists S,\ |S|\ge s,\ f_1+\gamma f_2
+\text{ agrees with }\code\text{ on }S\}$ be the set of close challenges.
+Then either some $S$ with $|S|\ge s$ has the pair agreeing on $S$, in
+which case $\Cl_s=\F$; or no such $S$ exists, in which case
+$\Cl_s=\Bad_s$.
+\end{proposition}
+
+\begin{proof}
+In the first case every $\gamma$ is certified by that $S$
+(Proposition~\ref{prop:strata}, rank $0$). In the second, the defining
+clause of $\Bad_s$ (``the pair does not agree on $S$'') is automatic, so
+the two sets have identical membership conditions.
+\end{proof}
+
+\begin{corollary}[the chain, re-proved]\label{cor:chain}
+For every linear code and radius,
+$\epg(\code,\delta)\le\eca(\code,\delta)\le\emca(\code,\delta)$.
+\end{corollary}
+
+\begin{proof}
+If $L$ is not $\delta$-close it can be $(S,\delta)$-close for no $S$
+(Lemma~\ref{lem:span} would make all members close); hence the
+pg-violating lines are among the ca-violating ones and
+$\epg\le\eca$. If $L$ is $(S,\delta)$-close for no $S$, then by
+Proposition~\ref{prop:dichotomy} (second case, via
+Lemma~\ref{lem:span}) $\Cl_{\sdelta}=\Bad_{\sdelta}$, so
+$p_\delta(L)=|\Bad_\delta(L)|/|\F|\le\emca(\code,\delta)$; taking the
+maximum over such lines gives $\eca\le\emca$.
+\end{proof}
+
+\begin{remark}[larger families]\label{rem:families}
+For the family of $\ell$-dimensional affine spaces
+$\{f_0+\gamma_1f_1+\dots+\gamma_\ell f_\ell\}$ the analogue of
+\eqref{eq:window} is an affine system in
+$(\gamma_1,\dots,\gamma_\ell)$, so the certified set at any $S$ is an
+affine flat (possibly empty) of codimension
+$\operatorname{rk}(R_S(f_1),\dots,R_S(f_\ell))$; for the power curves
+$\{f_0+\gamma f_1+\dots+\gamma^\ell f_\ell\}$ it is the root set of a
+degree-$\le\ell$ polynomial vector, hence of size at most $\ell$ unless
+all the syndromes vanish. In particular Theorem~\ref{thm:one-per-set}
+degrades gracefully: for curves, a non-degenerate set certifies at most
+$\ell$ challenges---the source of the familiar factor-$\ell$ batching
+losses. Similarly, the $m$-interleaved list problem concerns the
+$m$-column syndrome matrix, whose rank is bounded by $\min(a(S),m)$; we
+return to this in Section~\ref{sec:bridges}.
+\end{remark}
+
+\section{A pigeonhole collapse}\label{sec:collapse}
+
+\begin{lemma}[shrinking witnesses]\label{lem:shrink}
+If $f$ agrees with $\code$ on $S$ and $T\subseteq S$, then $f$ agrees
+with $\code$ on $T$. Consequently every $\gamma\in\Cl_s(f_1,f_2)$ admits
+an agreement set of size exactly $s$.
+\end{lemma}
+
+\begin{proof}
+Restriction of the same codeword; then choose any $s$-subset of a
+witnessing set.
+\end{proof}
+
+\begin{theorem}[pigeonhole]\label{thm:pigeonhole}
+Suppose no $S$ with $|S|\ge s$ has the pair $(f_1,f_2)$ agreeing on $S$.
+Then
+\[
+|\Cl_s(f_1,f_2)|\ \le\ \binom{n}{s}.
+\]
+\end{theorem}
+
+\begin{proof}
+For each $\gamma\in\Cl_s$ choose, by Lemma~\ref{lem:shrink}, a set
+$S_\gamma$ of size exactly $s$ on which $f_1+\gamma f_2$ agrees with
+$\code$. If $S_\gamma=S_{\gamma'}$ for $\gamma\neq\gamma'$, then two
+members of the line agree on this common set, so by
+Lemma~\ref{lem:two-members} the pair agrees on it, contradicting the
+hypothesis (its size is $s\ge s$). Hence $\gamma\mapsto S_\gamma$ is
+injective into the $s$-subsets of $[n]$.
+\end{proof}
+
+\begin{theorem}[collapse]\label{thm:collapse}
+Let $\delta$ be such that $\binom{n}{\sdelta}<|\F|$. Then for every line
+$L$:
+\[
+L\text{ is }\delta\text{-close}
+\iff
+L\text{ is }(S,\delta)\text{-close for some }S .
+\]
+Consequently the pg-violating and ca-violating lines coincide, and
+\[
+\epg(\code,\delta)\;=\;\eca(\code,\delta).
+\]
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) is Lemma~\ref{lem:span}. ($\Rightarrow$) If $L$ is
+$(S,\delta)$-close for no $S$, then by Lemma~\ref{lem:span} no $S$ with
+$|S|\ge\sdelta$ has the pair agreeing on it, so by
+Theorem~\ref{thm:pigeonhole}
+$|\Cl_{\sdelta}|\le\binom{n}{\sdelta}<|\F|$ and some member of $L$ is
+not $\delta$-close. The identity of the errors follows since the two
+maxima in Definition~\ref{def:errors} run over the same class of lines
+and the same quantity $p_\delta$.
+\end{proof}
+
+\begin{corollary}\label{cor:crude-ca}
+Unconditionally,
+$\eca(\code,\delta)\le\binom{n}{\sdelta}\big/|\F|$ for every linear
+code and radius.
+\end{corollary}
+
+\begin{proof}
+A ca-violating line satisfies the hypothesis of
+Theorem~\ref{thm:pigeonhole} by Lemma~\ref{lem:span}, so
+$p_\delta(L)\le\binom{n}{\sdelta}/|\F|$.
+\end{proof}
+
+\begin{remark}[the regime, and the price]\label{rem:regime}
+For $n=256$ one has $\binom{256}{s}\le\binom{256}{128}<2^{252}$ for
+every $s$, so over any field with $|\F|>2^{252}$---in particular
+throughout the parameter regime of the Proximity Prize, where
+$|\F|>2^{254}$---the hypothesis of Theorem~\ref{thm:collapse} holds at
+\emph{every} radius, and the three-notion hierarchy is a two-notion
+hierarchy. Corollary~\ref{cor:crude-ca} itself is crude: at
+$(n,s)=(256,130)$ and $|\F|\approx2^{255}$ it gives
+$\eca\le2^{-3.4}$, many orders of magnitude above the conjectured
+behaviour; its content here is the collapse, not the constant.
+\end{remark}
+
+\begin{example}[sharpness]\label{ex:sharp}
+The hypothesis $\binom{n}{\sdelta}<|\F|$ cannot be dropped. Take
+$\F=\F_2$, $n=2$, $\code=\{0\}$, $\delta=1/2$ (so $s=1$), and the line
+$f_1=(1,0)$, $f_2=(1,1)$. The two members are $f_1=(1,0)$, agreeing with
+$0$ on $\{2\}$, and $f_1+f_2=(0,1)$, agreeing with $0$ on $\{1\}$: every
+member is $\delta$-close, so the line is $\delta$-close and the
+proximity-gap conclusion holds with $p_\delta(L)=1$. But
+$f_2=(1,1)$ agrees with $0$ nowhere, so by Lemma~\ref{lem:span} the line
+is $(S,\delta)$-close for \emph{no} $S$: the correlated-agreement
+conclusion fails. Here $\binom{n}{s}=\binom21=2=|\F|$, and the
+certificate map is a bijection
+$\{2\}\mapsto0$, $\{1\}\mapsto1$ from the two witnesses onto the two
+challenges: the injection of Theorem~\ref{thm:pigeonhole} is saturated,
+so the bound $|\Cl_s|\le\binom ns$ is also tight.
+\end{example}
+
+\section{Counting forms: codewords, sets, and the two censuses}\label{sec:bridges}
+
+\begin{lemma}\label{lem:interleaved-distance}
+For $0\neq\code$ and $m\ge1$,
+$\dmin(\code^{\equiv m})=\dmin(\code)$.
+\end{lemma}
+
+\begin{proof}
+A nonzero $m$-tuple of codewords errs at the union of the supports of
+its rows, which has relative size at least that of any nonzero row,
+hence at least $\dmin(\code)$; the tuple $(c,0,\dots,0)$ with $c$ of
+minimal weight attains it.
+\end{proof}
+
+\begin{lemma}\label{lem:distinct-codewords}
+Distinct codewords of $\code$ agree on at most
+$n-d$ positions, where $d=n\,\dmin(\code)$.
+\end{lemma}
+
+\begin{proof}
+If $c\neq c'$ agree on more than $n-d$ positions, then $c-c'$ is a
+nonzero codeword of weight less than $d$.
+\end{proof}
+
+\begin{proposition}[lists inject into sets]\label{prop:list-sets}
+Let $\delta<\dmin(\code)$ and $w\in\F^n$. The assignment sending
+$c\in\List(\code,\delta,w)$ to any chosen subset of $\agr(w,c)$ of size
+exactly $\sdelta$ is injective; consequently
+\[
+|\List(\code,\delta,w)|\ \le\ \binom{n}{\sdelta},
+\]
+and likewise for $\code^{\equiv m}$ via
+Lemma~\ref{lem:interleaved-distance}.
+\end{proposition}
+
+\begin{proof}
+$\delta<d/n$ gives $(1-\delta)n>n-d$, so $\sdelta\ge n-d+1>n-d$. If two
+close codewords $c\ne c'$ received the same $\sdelta$-set, they would
+agree with $w$, hence with each other, on more than $n-d$ positions,
+contradicting Lemma~\ref{lem:distinct-codewords}. (Each $\agr(w,c)$ has
+size at least $\sdelta$ by Lemma~\ref{lem:grid}, so the choice is
+possible.)
+\end{proof}
+
+\begin{theorem}[the two censuses]\label{thm:two-censuses}
+Fix a line $(f_1,f_2)$ and a threshold $s$, and consider the incidence
+set
+\[
+  I \;=\; \bigl\{(\gamma,S)\ :\ |S|\ge s,\ f_1+\gamma f_2
+  \text{ agrees with }\code\text{ on }S\bigr\}.
+\]
+Then $I=I_0\sqcup I_1$, where
+$I_0=\F\times\{S: \text{the pair agrees on }S,\ |S|\ge s\}$
+and $I_1$ is the graph of the certificate map. Moreover, for
+$\delta<\dmin(\code)$ and $s=\sdelta$:
+\begin{enumerate}
+\item $\Bad_s(f_1,f_2)$ is the image of the certificate map
+  (the rank-$1$ census; Corollary~\ref{cor:mca-image});
+\item $|\List(\code^{\equiv2},\delta,(f_1,f_2))|$ is at most the number
+  of sets on which the pair agrees (the rank-$0$ census);
+\item for every $\sigma\in\F$,
+  $|\List(\code,\delta,f_1+\sigma f_2)|\le
+  |\cert_{f_1,f_2}^{-1}(\sigma)| + \#\{S: \text{pair agrees on }S\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The splitting restates Proposition~\ref{prop:strata}: at a set where the
+pair agrees, all challenges are incident (rank $0$); at any other
+incident set, exactly the challenge $\cert(S)$ is (rank $1$; the two
+zero-count strata contribute no incidences). For (2): a codeword pair
+$(c_1,c_2)$ close to $(f_1,f_2)$ agrees with it on a set of size at
+least $\sdelta$ \emph{in the interleaved sense}, i.e.\ both rows agree
+there, so its agreement set is one on which the pair agrees; the
+assignment is injective by Proposition~\ref{prop:list-sets} applied to
+$\code^{\equiv2}$. For (3): each $c\in\List(\code,\delta,f_1+\sigma f_2)$
+yields the set $\agr(f_1+\sigma f_2,c)$, of size $\ge\sdelta$, on which
+the member at $\sigma$ agrees; that set either carries pair agreement,
+or is a witness certifying $\sigma$, and $c\mapsto\agr(\cdot,c)$ is
+injective below the minimum distance as in
+Proposition~\ref{prop:list-sets}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:two-censuses} is the domain-free form of the soundness
+accounting of the protocols that motivate the challenges (e.g.\
+\cite[Lemma~6.8]{ABF26}, where the round-by-round error of a toy
+batching protocol is exactly
+$\emca+|\List(\code^{\equiv2},\delta)|/|\F|$ plus a query term): the two
+additive terms are the two strata censuses of one incidence set. The
+protocol reading belongs to Part~III; here we record only that rank $2$
+contributes nothing, rank $1$ contributes the MCA term, and rank $0$
+contributes the list term.
+\end{remark}
+
+\section{Monotonicity and the shape of a resolution}\label{sec:shape}
+
+\begin{proposition}\label{prop:shape}
+Let $x\in\{\mathrm{mca}\}\cup\{(\mathrm{list},m):m\ge1\}$ and suppose the
+capacity exists. For $0\le j<n$:
+\[
+\delta^\ast_x(\code,\eps^\ast)=j/n
+\iff
+\eps_x(\code,j/n)\le\eps^\ast
+\ \text{ and }\
+\eps_x(\code,(j+1)/n)>\eps^\ast,
+\]
+where $\eps_{\mathrm{list},m}:=\List(\code^{\equiv m},\cdot)/|\F|$; and
+$\delta^\ast_x=1$ iff $\eps_x(\code,1)\le\eps^\ast$. In particular a
+resolution in the sense of~\cite{ABF26}---the bound at $\delta^\ast$
+together with its failure beyond---is exactly the determination of two
+adjacent entries of the capacity profile against the target.
+\end{proposition}
+
+\begin{proof}
+Immediate from Proposition~\ref{prop:monotone}: the good set of
+admissible radii is an initial segment, and $j/n$ is its maximum iff
+$j/n$ is good and $(j+1)/n$ is not.
+\end{proof}
+
+\begin{remark}
+The existential (attack) half of a resolution is the single inequality
+$\eps_x(\code,(j+1)/n)>\eps^\ast$ and propagates automatically to all
+larger radii; the universal (safety) half is
+$\eps_x(\code,j/n)\le\eps^\ast$ and propagates to all smaller radii.
+Nothing in this part addresses how either inequality is to be
+established for a specific code; that is the subject of
+Parts~II--III.
+\end{remark}
+
+\section{The census theorem}\label{sec:census}
+
+\begin{theorem}[census form of the challenges]\label{thm:census}
+Let $\code\subseteq\F^n$ be a proper linear code, let
+$\delta<\dmin(\code)$ have threshold $s=\sdelta$, and suppose
+$\binom{n}{s}<|\F|$. Then:
+\begin{enumerate}
+\item $\epg(\code,\delta)=\eca(\code,\delta)\le\emca(\code,\delta)$;
+\item $\emca(\code,\delta)\,|\F|$ is the maximum, over lines, of the
+  image size of the certificate map, and this maximum is at most the
+  maximal number of witnesses;
+\item for every line and every $\sigma\in\F$, the list of the member
+  $f_1+\sigma f_2$ is bounded by the fibre of the certificate map over
+  $\sigma$ together with the rank-$0$ census, which in turn bounds the
+  joint list of the pair.
+\end{enumerate}
+Consequently, both grand challenges of~\cite{ABF26} ask for the location
+of a threshold crossing (Proposition~\ref{prop:shape}) of censuses of
+one partial function per line---its image for MCA, its fibres and the
+correlated stratum for the list---and the role of structure on the
+evaluation domain, taken up in Part~II, is to make these censuses
+computable.
+\end{theorem}
+
+\begin{proof}
+(1) is Theorem~\ref{thm:collapse} with Corollary~\ref{cor:chain};
+(2) is Corollary~\ref{cor:mca-image} maximized over lines; (3) is
+Theorem~\ref{thm:two-censuses}(2)--(3).
+\end{proof}
+
+Part~II develops the promised structure: over a smooth (two-power)
+evaluation domain the witnesses organize along the $2$-adic filtration of
+the domain, the certificate map becomes equivariant for the torsion
+action---so that its image decomposes into orbits---and the censuses of
+Theorem~\ref{thm:census} admit closed forms at power-of-two syndrome
+lengths. Part~III instantiates the resulting ladder for Reed--Solomon
+codes at rate $1/2$ and $\eps^\ast=2^{-128}$, the setting of the
+Proximity Prize.
+
+\section{Machine-checked statements}\label{sec:lean}
+
+Eleven statements of this part are formalized and machine-checked in
+Lean~4 over mathlib~\cite{mathlib}, in a self-contained library
+(\texttt{TerminalLean}) accompanying this paper; the checked theorems
+depend only on the standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with
+no use of native code reflection. Table~\ref{tab:lean} records the
+correspondence; the remaining statements of this part are elementary
+consequences of the checked ones and are scheduled for the same
+treatment.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+statement & Lean identifier \\
+\midrule
+Lemma~\ref{lem:grid} (grid dictionary) &
+  \texttt{relDist\_le\_iff}, \texttt{gridThreshold\_le\_iff} \\
+Definition~\ref{def:errors}(3), grid $=$ fractional &
+  \texttt{mcaBadSetFrac\_eq}, \texttt{certifiedSetFrac\_eq} \\
+Lemma~\ref{lem:two-members} &
+  \texttt{pairAgreesOn\_of\_two\_combos} \\
+Theorem~\ref{thm:one-per-set} &
+  \texttt{badGamma\_unique} \\
+Corollary~\ref{cor:mca-image} (counting form) &
+  \texttt{mcaBadCount\_le\_ncard\_witness} \\
+Proposition~\ref{prop:strata}, rank-$0$ row &
+  \texttt{agreesOn\_combo\_of\_pairAgreesOn}, \\
+ & \texttt{mcaBadSet\_eq\_empty\_of\_pairAgrees} \\
+Remark~\ref{rem:determinantal}, degenerate stratum &
+  \texttt{mcaBadSet\_eq\_empty\_of\_right\_mem} \\
+Proposition~\ref{prop:dichotomy} &
+  \texttt{certifiedSet\_dichotomy} \\
+Lemma~\ref{lem:shrink} &
+  \texttt{AgreesOn.mono}, \texttt{exists\_witness\_card\_eq} \\
+Theorem~\ref{thm:pigeonhole} &
+  \texttt{ncard\_certifiedSet\_le\_choose} \\
+Theorem~\ref{thm:collapse} &
+  \texttt{certifiedSet\_eq\_univ\_iff}, \\
+ & \texttt{forall\_certified\_iff\_pairAgreesOn} \\
+Proposition~\ref{prop:monotone} (MCA case) &
+  \texttt{mcaBadSet\_antitone}, \texttt{mcaBadCount\_antitone} \\
+\bottomrule
+\end{tabular}
+\caption{Machine-checked statements and their identifiers.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{Acknowledgements.} To be added.
+
+\begin{thebibliography}{ABF26}
+
+\bibitem[ABF26]{ABF26}
+G.~Arnon, D.~Boneh, and G.~Fenzi.
+\newblock Open problems in list decoding and correlated agreement.
+\newblock Cryptology ePrint Archive, Paper 2026/680, 2026.
+
+\bibitem[ACFY25]{ACFY25}
+G.~Arnon, A.~Chiesa, G.~Fenzi, and E.~Yogev.
+\newblock {WHIR}: Reed--Solomon proximity testing with super-fast
+  verification.
+\newblock Cryptology ePrint Archive, Paper 2024/1586, 2024.
+
+\bibitem[BBHR18]{BBHR18}
+E.~Ben-Sasson, I.~Bentov, Y.~Horesh, and M.~Riabzev.
+\newblock Fast {R}eed--{S}olomon interactive oracle proofs of proximity.
+\newblock In \emph{ICALP 2018}, LIPIcs 107, pp.~14:1--14:17, 2018.
+
+\bibitem[BCIKS20]{BCIKS20}
+E.~Ben-Sasson, D.~Carmon, Y.~Ishai, S.~Kopparty, and S.~Saraf.
+\newblock Proximity gaps for {R}eed--{S}olomon codes.
+\newblock In \emph{FOCS 2020}, pp.~900--909; \emph{J.~ACM} 70(5), 2023.
+
+\bibitem[Eli57]{Eli57}
+P.~Elias.
+\newblock List decoding for noisy channels.
+\newblock Technical Report 335, Research Laboratory of Electronics, MIT,
+  1957.
+
+\bibitem[mathlib]{mathlib}
+The mathlib Community.
+\newblock The {L}ean mathematical library.
+\newblock In \emph{CPP 2020}, pp.~367--381, 2020.
+
+\bibitem[RVW13]{RVW13}
+G.~N. Rothblum, S.~Vadhan, and A.~Wigderson.
+\newblock Interactive proofs of proximity: delegating computation in
+  sublinear time.
+\newblock In \emph{STOC 2013}, pp.~793--802, 2013.
+
+\bibitem[Woz58]{Woz58}
+J.~M. Wozencraft.
+\newblock List decoding.
+\newblock Quarterly Progress Report 48, Research Laboratory of
+  Electronics, MIT, 1958.
+
+\end{thebibliography}
+
+\end{document}
