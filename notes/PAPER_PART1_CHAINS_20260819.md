@@ -193,3 +193,70 @@ codimension readings ("one condition fewer/more") are exact as statements about 
 equations, and are **not** claims that the conditions are independent (that is precisely what
 the domain structure settles in Part II). All added items keep the one-mechanism rule.
 **The prize is not proved.**
+
+---
+
+## 10. The audit: sufficient, necessary, non-vacuous?
+
+Verdicts first: **sufficient after four small additions** (found by this audit, added below);
+**necessary**, with two items justified by downstream use and the collapse's hypothesis proved
+sharp by an explicit `2×2` example; **non-vacuous**, with every census object realized in a
+one-line example and every inequality evaluated at the prize numbers (method 24: check bounds
+against the known extremal before believing them).
+
+### Sufficiency — four gaps found, four elementary items added
+
+| # | new item | why the chain was insufficient without it |
+|---|---|---|
+| **A4′** | *existence clause*: the capacity `δ^*_x` exists iff the profile starts under the target, `ε_x(𝒞, 0) ≤ ε^*` — at radius `0` a line has at most one bad challenge (`\|S\| = n` and B2), so `ε_x(𝒞,0) ≤ 1/\|𝔽\|`, and existence ⟺ `\|𝔽\| ≥ 1/ε^*` | [ABF26] says "assuming `\|𝔽\|` is large enough that `δ^*` exists"; the chain must *prove* the proviso, not inherit it |
+| **D5** | *the `ε`-level packaging*: define `ε_{\rm pg}(𝒞,δ) = \max\{p(L) : L\text{ not }δ\text{-close}\}`, `ε_{\rm ca} = \max\{p(L) : L\text{ has no common agreement set}\}`; D3 says the two classes of lines coincide, hence the maxima are **equal** | D3 is a statement about configurations; the closing theorem asserts an identity of *error quantities* — two lines given D3, but they must exist |
+| **E0** | `δ_{\min}(𝒞^{≡m}) = δ_{\min}(𝒞)` (a position errs if any row errs; the diagonal embedding realizes the minimum) | E1/E2's list–window bridge must apply to the *interleaved* challenge (T5's object), not only `m = 1` |
+| **S1** | *sanity row*: Table 1's trivial entries reproduced from the chain — `ε_{\rm mca}(𝒞, 0) ≤ 1/\|𝔽\|` (B2 at `S = [n]`), and monotonicity of the profile (F1) | the definitions must *bite*: recovering the literature's known rows is the cheapest proof the formalization is the right one |
+
+With A4′/D5/E0/S1 the chain proves the closing census theorem in full and covers every Part
+II/III quotation (checked item by item: Part II uses A2, B, C, D, E3; Part III uses E0–E3, F,
+D3-instantiated).
+
+### Necessity — no dead weight, two external justifications, one sharp hypothesis
+
+* Every item is used downstream except two, whose necessity is external and declared: **B4**
+  (equivariance seed — used by Part II's sliding-fibre argument, not by Part I itself) and
+  **C5** (the hierarchy one-liners — needed for faithfulness to [ABF26] *outside* the collapse
+  regime, i.e. small fields, where the three notions genuinely differ).
+* **The collapse's hypothesis is sharp.** Take `n = 2`, `𝔽 = 𝔽_2`, `𝒞 = \{0\}`, `s = 1`,
+  `f_1 = (1,0)`, `f_2 = (1,1)`. The two members `(1,0)` and `(0,1)` are each close (on `\{2\}`
+  and `\{1\}`), so the pg conclusion holds with `p(L) = 1`; but `f_2 = (1,1)` agrees with `0`
+  nowhere, so **no common agreement set exists** — the ca conclusion fails. Here
+  `\binom ns = \binom21 = 2 = \|𝔽\|`: the pigeonhole hypothesis fails *by equality*, and so does
+  the collapse. Moreover the certificate map is a **bijection** here (`\{2\} \mapsto 0`,
+  `\{1\} \mapsto 1`): D2's injection is *saturated*, so the bound `\#\text{close} ≤ \binom ns` is
+  tight. One `2×2` example proves the hypothesis necessary and the pigeonhole sharp.
+
+### Non-vacuity — every object realized, every bound priced
+
+| object / bound | realization or price |
+|---|---|
+| rank-`1` window, nonempty bad set | `𝒞 = \{0\} ⊂ 𝔽^2`, `f_1 = (1,0)`, `f_2 = (0,1)`, `s = 1`: the set `\{2\}` certifies exactly `γ = 0`; `\mathrm{mcaBadSet} = \{0\}` |
+| rank-`2` window (certifies nothing) | same data, `S = \{1,2\}`: syndrome matrix `= I_2` |
+| horizon `a(S) = 0` (C3″) | `𝒞 = 𝔽^n`: every notion trivializes, as stated |
+| dichotomy's first branch | any `f_1, f_2 ∈ 𝒞` |
+| E2's boundary `δ < δ_{\min}` | the challenges live at `126/256 < δ_{\min} = 1/2` — the bridge applies **at the answer point**, with two grid points to spare |
+| D4's crude CA bound at the prize | `\binom{256}{130}/p = 2^{-3.4}` — nonempty (`< 1`) but `≈ 124` bits above the conjectured truth; **flagged as crude-but-nonvacuous, content = the collapse** (the 338-C lesson: state the price, or the bound is decoration) |
+| D3 at the prize | hypothesis holds at *every* radius (`2^{251.67} < p`), so the collapse is a theorem about the instance, not about a corner of it |
+
+### The one-sentence audit result
+
+> The chain **plus A4′/D5/E0/S1** proves exactly the closing census theorem, quotes forward
+> without gaps, contains no removable item, has its one counting hypothesis proved sharp by a
+> `2×2` example that also saturates the pigeonhole, and realizes every object it counts in
+> examples small enough to check by eye — elementary and fundamental, with the vacuity
+> discipline of method 24 applied to every inequality.
+
+## Fences (§10)
+
+Sufficiency is audited against the *declared* scope (the census theorem + Part II/III
+quotations), not against the prize; the universal halves are untouched. The `2×2` example
+separates the *conclusions* of pg and ca on one line at `\binom ns = \|𝔽\|`; it is not a
+separation of the error thresholds for RS codes at large fields (there the collapse holds).
+D4's 124-bit gap is the price of generality, stated so nobody mistakes the crude bound for the
+conjectured value. **The prize is not proved.**
