@@ -277,3 +277,45 @@ Axioms: the four new theorems use the standard three only; build 0 sorries,
 0 warnings (3005 jobs).
 
 **The prize is not proved.**
+
+---
+
+# Review round 4 (`Pencil.lean`)
+
+*2026-08-19, continuing.  Full adversarial re-read of the compiled T2-engine
+module, plus the two gaps it exposed, both closed.*
+
+## Checked sound
+
+* `not_agreesOn_inv_sub` — the injectivity hypothesis `hv` is genuinely
+  load-bearing (it converts `|S| > k` positions into `> k` *distinct field
+  points* via `card_image_of_injective`); the `q = 0` degeneracy is handled
+  separately (it would force `(v i - z)⁻¹ = 0`); the contradiction
+  `r(z) = -1 ≠ 0` is explicit, not simp-magic.
+* `quotient_transfer` — the `k = 0` degeneracy is covered by the
+  numerator-zero branch of the degree split; the witness set is exactly the
+  hypothesis's `S` (Def 4.3 needs *some* set, and only agreement on it);
+  the mutual clause is defeated by the deep hole alone, independent of `w`.
+* `quotient_badValues_subset` — the value set intentionally quantifies over
+  *polynomials*, so equal values `-q(z)` collapse: the count is of distinct
+  challenges, never of list elements, exactly [ABF26] Lemma C.1's semantics.
+
+## R4.1 [FIXED] Instance witnesses for the pencil's hypotheses
+`Pencil` demands distinct evaluation points avoiding `z`; nothing showed the
+prize instance supplies them.  Added and proved (`Instance.lean`):
+`val_injective` (the evaluation map is the subtype inclusion) and
+`exists_off_domain` (the field exceeds `2^254` elements, the domain has
+256, so a quotient point exists).  Every hypothesis of every `Pencil`
+theorem is now instantiated at the prize.
+
+## R4.2 [FIXED] The Definition 2.8 bridge
+The transfer consumes `(q, S)` pairs while the list challenge speaks of
+codewords.  Added and proved (`Pencil.lean`): `exists_poly_of_mem_listAt` —
+every element of `listAt` supplies its interpolant and its agreement set,
+making the chain `listAt → (q, S) → -q(z) ∈ mcaBadSet` compositional.
+
+Axioms: the three new theorems use the standard three only; build 0
+sorries, 0 warnings.  Remaining for T2: Claim B.1's averaging over `z`;
+then T1's word.
+
+**The prize is not proved.**

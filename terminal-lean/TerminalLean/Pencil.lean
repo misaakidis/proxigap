@@ -32,6 +32,7 @@ This module needs no finiteness of the index set and no size hypotheses
 beyond `k < s`: the algebra is uniform in the domain.
 -/
 import TerminalLean.RS
+import TerminalLean.List
 import TerminalLean.MCA
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Roots
@@ -179,5 +180,20 @@ theorem ncard_badValues_le [Fintype F] (hv : Function.Injective v)
       mcaBadCount (RS v k : Set (ι → F)) s
         (fun i => w i * (v i - z)⁻¹) (fun i => (v i - z)⁻¹) :=
   Set.ncard_le_ncard (quotient_badValues_subset hv hz hks w) (Set.toFinite _)
+
+/-- Bridge to Definition 2.8: every element of the list of `w` at threshold
+`s` supplies the polynomial the transfer consumes — its own interpolant,
+with the agreement set as the witness set.  This makes the T2 chain
+compositional: `listAt → (q, S) → -q(z) ∈ mcaBadSet`. -/
+theorem exists_poly_of_mem_listAt [Fintype ι] [DecidableEq ι] {w c : ι → F}
+    (hc : c ∈ listAt (RS v k : Set (ι → F)) s w) :
+    ∃ q : Polynomial F, q.degree < (k : WithBot ℕ) ∧
+      ∃ S : Finset ι, s ≤ S.card ∧ ∀ i ∈ S, w i = q.eval (v i) := by
+  obtain ⟨hcC, hcard⟩ := hc
+  obtain ⟨q, hq, hcq⟩ := mem_RS_iff.mp hcC
+  refine ⟨q, hq, agreeSet w c, hcard, fun i hi => ?_⟩
+  -- On the agreement set, `w` equals `c`, which is the evaluation of `q`.
+  have hwi : w i = c i := by simpa [agreeSet] using hi
+  rw [hwi, hcq i]
 
 end TerminalLean

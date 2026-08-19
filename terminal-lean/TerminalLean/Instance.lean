@@ -200,6 +200,34 @@ every rung computation in `Obligations`. -/
 theorem card_domain : Fintype.card P.Domain = 256 := by
   rw [Fintype.card_coe]; exact P.muCard
 
+/-! ### Satisfiability of the pencil hypotheses (for T2's instantiation)
+
+`Pencil` needs two facts about the instance: the evaluation points are
+distinct, and a quotient point `z` off the domain exists.  Both hold. -/
+
+/-- The evaluation map of the prize code is injective — it is the subtype
+inclusion of `μ₂₅₆`. -/
+theorem val_injective : Function.Injective (fun x : P.Domain => (x : Fp P)) :=
+  Subtype.val_injective
+
+/-- A quotient point exists: some field element lies outside the evaluation
+domain (the field has more than `2^254` elements, the domain only 256). -/
+theorem exists_off_domain : ∃ z : Fp P, ∀ i : P.Domain, (i : Fp P) ≠ z := by
+  have hcardF : Fintype.card (Fp P) = P.p := ZMod.card P.p
+  have h256 : P.mu.card = 256 := P.muCard
+  -- The domain is smaller than the field …
+  have hlt : P.mu.card < Fintype.card (Fp P) := by
+    rw [hcardF, h256]
+    have h1 : (256 : ℕ) < 2 ^ 254 := by norm_num
+    exact lt_trans h1 P.lower
+  -- … so its complement is nonempty; any of its members serves as `z`.
+  have hpos : 0 < P.muᶜ.card := by
+    rw [Finset.card_compl]
+    omega
+  obtain ⟨z, hz⟩ := Finset.card_pos.mp hpos
+  refine ⟨z, fun i hiz => ?_⟩
+  exact Finset.mem_compl.mp hz (hiz ▸ i.prop)
+
 end PrizeField
 
 end TerminalLean
