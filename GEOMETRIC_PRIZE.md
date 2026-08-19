@@ -208,6 +208,15 @@ uniform in the form — the variety-chirality partner of the point-chirality Bog
 
 ## 6. FRI, run: the protocol as geometry (three verified laws) [R148]
 
+> **UPDATED BY ROUND 357 (2026-08-19).** Read `notes/PRIZE_PROOF_ROUND357_20260819.md` with
+> this section. In the current language an FRI round **is** the MCA pencil (so 331-A1 gives *one
+> bad `β` per witness set*, generalizing law 1); **all conditionality lives in round 1** — after
+> one fold the relation lattice is provably ternary-free (337-B) and the antipodal family has
+> dropped `66` bits below the allowance; law 2's covariant attack keeps its torsion discount only
+> with probability `≈ n/2p = 2^{-248}`; T4 is the **line-decoding** object in counting
+> coordinates; and [ABF26] Table 5's `δ^* = 0.492` belongs to the *deployed* instance, not to ours.
+
+
 FRI was executed at prize shape (`μ_16 → μ_8 → μ_4`, full challenge sweeps, exact distances):
 
 1. **Bad challenges lie ON the arc** (exact): a half-agreed pair collapses under folding iff the
