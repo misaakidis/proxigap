@@ -22,7 +22,7 @@ counting questions about one partial function *before any domain structure exist
 | A1 | distances are multiples of `1/n` | counting | trivial |
 | A2 | the fractional clauses `Δ ≤ δ`, `\|S\| ≥ (1-δ)n` **equal** the grid clauses at `s = ⌈(1-δ)n⌉` | ceiling arithmetic | ✓ `relDist_le_iff`, `gridThreshold_le_iff`, `…Frac_eq` |
 | A3 | every error `ε_x(𝒞, ·)` is a right-continuous step function with jumps only at grid points; hence `δ^*_x` is attained on the grid | A1 + A2 | to write (2 lines) |
-| A4 | **the capacity profile is a finite vector** `(ε_x(s))_{s=0}^{n}`, and "determine `δ^*`" = locate one threshold crossing of a finite monotone sequence | A3 + Chain F | to write |
+| A4 | **the capacity profile is a finite vector** `(ε_x(s))_{s=0}^{n}`; for the two challenge quantities (`list`, `mca`) it is **monotone** (F1) and "determine `δ^*`" = locate its one threshold crossing; for `pg`/`ca` the capacity is defined as a supremum, with **no** crossing-uniqueness claimed (§11-F2) | A3 + Chain F | to write |
 
 *Why fundamental*: it converts "determine the largest real `δ^*`" — ill-posed at the boundary —
 into "name an integer", which is the form every later closed form takes. ([ABF26] Remark 4.2,
@@ -163,7 +163,7 @@ Three intuitions were **not yet carried**; each gets an elementary carrier, adde
 
 | # | added item | intuition carried | mechanism |
 |---|---|---|---|
-| **C3′** | the certificate map's domain is the **rank-`≤1` determinantal locus** of the syndrome matrix — cut by the `2×2` minors, *one fewer* vanishing condition than the rank-`0` (list) stratum; each **fibre** is cut by exactly *one more* linear condition (`γ` fixed) | **"MCA sits one level below list"**, stated generically: family = one condition fewer, fibre = one condition more | determinantal locus; linear algebra |
+| **C3′** | the certificate map lives on the **rank-`≤1` determinantal locus** of the syndrome matrix (the `2×2` minors — *one fewer* vanishing condition than the rank-`0` (list) stratum); precisely, its domain is that locus **minus** rank `0` (undefined there: everything certified) **and minus** the direction-degenerate stratum `R_S(f_2) = 0 ≠ R_S(f_1)` (empty there: nothing certified — the local form of `mcaBadSet_eq_empty_of_right_mem`); each **fibre** is cut by exactly *one more* linear condition (`γ` fixed) | **"MCA sits one level below list"**, stated generically: family = one condition fewer, fibre = one condition more | determinantal locus; linear algebra |
 | **C3″** (remark) | at `a(S) = 0` every agreement set has full restriction (`𝒞\|_S = 𝔽^S`): all strata collapse to rank `0`, the certificate map is nowhere defined, every notion trivializes | **the horizon** (rung 0), generically | dimension count |
 | **C6′** (remark) | interleaving `𝒞^{≡m}` = the `m`-column syndrome matrix: the `m`-interleaved list is its rank-`0` counting form; strata born at `\min(a, m)` | **the T5 shape**, and why batching/interleaving losses are column counts | same linear algebra |
 
@@ -260,3 +260,64 @@ separates the *conclusions* of pg and ca on one line at `\binom ns = \|𝔽\|`; 
 separation of the error thresholds for RS codes at large fields (there the collapse holds).
 D4's 124-bit gap is the price of generality, stated so nobody mistakes the crude bound for the
 conjectured value. **The prize is not proved.**
+
+---
+
+## 11. Review round (requested): the design reviewed as the Lean was
+
+Line-by-line re-read of chains A–F, §9, §10, each claim re-derived. Two real findings (fixed in
+place above), one relaxation, one free strengthening, four nits; and the items that were
+*re-verified and stand*.
+
+### Findings
+
+* **F1 (fixed in C3′).** "The certificate map's domain is the rank-`≤1` locus" overstated: that
+  locus also contains rank `0` (map undefined — everything certified) and the
+  direction-degenerate stratum `R_S(f_2) = 0 ≠ R_S(f_1)`, where **nothing** is certified — the
+  member `f_1 + γf_2` has syndrome `R_S(f_1) ≠ 0` for every `γ`. The domain is the rank-exactly-`1`
+  stratum with nonvanishing direction syndrome. The degenerate stratum is not a nuisance: it is
+  the *local* form of the machine-checked `mcaBadSet_eq_empty_of_right_mem` (`f_2 ∈ 𝒞` makes it
+  global), and the paper should say so.
+* **F2 (fixed in A4).** "Locate one crossing of a finite *monotone* sequence" was claimed for
+  all four `ε_x`; monotonicity in the radius is *proved* only for the two challenge quantities
+  (`list`, `mca`, via F1's antitone censuses). For `pg`/`ca` the violating class *shrinks* as
+  `δ` grows while `p(L)` *grows* — max of a growing quantity over a shrinking class, not
+  obviously monotone. The paper defines `δ^*_{\rm pg/ca}` as suprema (well-defined regardless)
+  and claims the crossing picture only where it is proved. Note the challenges themselves are
+  exactly the two monotone cases, so nothing prize-facing is weakened.
+* **F3 (relaxation).** The span remark ("the line is `(S,δ)`-close iff both `f_1, f_2` are")
+  needs only **two distinct members**, i.e. `|𝔽| ≥ 2` — always true. `THE_FILTRATION.md`'s
+  "`|𝔽| ≥ 3`" fence was overcautious; weaken when quoting.
+* **F4 (free strengthening of E2).** Below `δ_{\min}` the codeword↦window map stays injective
+  after *shrinking to size exactly `s`* — two codewords agreeing on any `s > n-d` positions are
+  equal — so `\;\text{list} ≤ \binom ns\;` directly, aligning E with D's counting target. At the
+  prize `s = 130 > 128 = n-d`: applies at the answer point.
+* **Nits** (to carry into drafting): D5's maxima need the convention `\max ∅ = 0`; A4′'s
+  "existence ⟺ `|𝔽| ≥ 1/ε^*`" needs `𝒞` proper (a non-codeword direction realizes
+  `ε_{\rm mca}(0) = 1/|𝔽|` exactly); the syndrome-*ratio* alias is a ratio of *proportional*
+  vectors — well-defined precisely on the corrected domain; B4's scaling is by `1/c`
+  (direction bookkeeping).
+
+### Re-verified and standing
+
+A3's right-continuity (the threshold `⌈(1-δ)n⌉` is constant on `[j/n, (j+1)/n)`); C3's rank-`1`
+row correctly says `≤ 1` (the degenerate stratum is the `0` case — consistent with F1); the
+`2×2` sharpness example re-checked coordinate-wise (members `(1,0)`, `(0,1)`; certificate map
+`\{2\}\mapsto 0`, `\{1\}\mapsto 1`, a bijection; pg holds, ca fails, pigeonhole saturated); the
+closing theorem's "fibre + correlated stratum" split (each close codeword's window either
+certifies the word's own `σ` or is correlated; injectivity from E1 regardless of stratum); E0's
+interleaved distance (union-of-supports ≥ `d`, diagonal attains); the eleven machine-checked
+statements of §8, recounted.
+
+### Verdict
+
+The chain survives its own audit with two wording-level corrections, no structural change, and
+one free strengthening; the sufficiency/necessity/non-vacuity verdicts of §10 are unaffected
+(the census theorem never used C3′'s overstated form, and the challenge capacities were always
+the monotone ones).
+
+## Fences (§11)
+
+This review is of the *design note*, not of drafted prose; the fixes are applied to the tables
+above so no stale form survives in this document. `THE_FILTRATION.md`'s overcautious fence is
+noted here, not edited there (it errs in the safe direction). **The prize is not proved.**
