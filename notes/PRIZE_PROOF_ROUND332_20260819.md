@@ -110,8 +110,8 @@ its own constancy interval. The only coherent reading — matching Remark 4.2 an
 ```
 T1  |Λ(C, 127/256, w*)| > eps*|F|                 PROVED   (R125: 2^{243.66} distinct codewords;
                                                             also covers every m >= 1 by Def 2.9)
-T2  eps_mca(C, 127/256) > 2^{-128}                PROVED-GRADE, write-up owed  (331-C = R125 +
-                                                   KKH App. A quotient + Claim B.1; >= 2^{-12.4})
+T2  eps_mca(C, 127/256) > 2^{-128}                PROVED   (R333: 331-C written; >= 2^{-12.38}
+                                                   for every admissible p)
 T3  max_w |Λ(C, 126/256, w)| <= eps*|F|           OPEN     (the S2 program; rank-0 strata, 288-B)
 T4  eps_mca(C, 126/256) <= 2^{-128}               OPEN     (all pencils, rank-exactly-1 count;
                                                             extremal known: antipodal 2^{124.15})
@@ -139,8 +139,9 @@ errors on unchecked minor items (§§3–5 of the paper's survey material, the F
 possible — every item *on the campaign's critical path* was checked directly and is listed in §1.
 C.1/C.5–C.7 were re-derived line by line above at our instance; the instantiation arithmetic
 (`r = 129`, `\binom{127}{64} = 2^{123.13}`, `\binom{256}{129}/p = 2^{-3.3}`) is hand arithmetic.
-331-C's write-up at theorem grade is still owed (the round-331 fence stands); nothing here
-discharges T3, T4 or T5. [Jo26]'s Thm 4.7 now appears in the reference document but stays off the
+331-C's write-up at theorem grade is `notes/PRIZE_PROOF_ROUND333_20260819.md` (T2 proved).
+T3/T4/T5 assembly is R334–R335; T3 and T4 are not proved (debts: Lemma M at codeword-precision,
+Open 287-B). The verification below is unchanged. [Jo26]'s Thm 4.7 now appears in the reference document but stays off the
 critical path. The `2^{243.59}` constant assumes `p ≥ 2^{254}`; the attack margin holds for every
 admissible `p ≤ 2^{256}`. No computation was run.
 

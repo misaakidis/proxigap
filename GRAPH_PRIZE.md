@@ -16,7 +16,10 @@ reading, elementary but unaudited; **[dead]** = priced and closed by a cited rou
 `(k+a)`-subsets of the domain. Edges: pairs meeting in `≥ k` points (two codewords cannot share
 `k` agreements — MDS). A rung-`a` list is an **independent set**; the packing number is the
 independence number, and Hoffman's ratio bound, clique–coclique, and the shadow count coincide on
-it to `0.02` bits. Everything below rung 53 lives here.
+it to `0.02` bits. Everything below rung 53 lives here. **The configuration itself lives at the
+horizon:** at rung 0 the graph is edgeless (MDS balls of unique-decoding radius are a strong
+antichain — pairwise disjoint — and max = mean is an identity, R289). Higher rungs are that
+packing after balls acquire overlaps; the graph is not a tree configuration.
 
 **G2 — the arrangement (words as hyperplane selections) [fresh].** A codeword is a point of
 `𝔽_p^{128}`; the condition `c(x) = w(x)` is an affine hyperplane `H_x`. A word is thus a choice of
@@ -158,6 +161,7 @@ What is *happening* there, in the campaign's coordinates:
 | forbidden configuration (Turán) | heavy pair, agreement `≥ k` | long secant of the rational normal curve |
 | independent set in G1 | the list | ball packing in the Johnson scheme; overlap-free secant families |
 | antichain / Sperner layer | the crystal; delta-profile lists | horizontal slice of the dyadic tree; level set of the radial coordinate |
+| **strong** antichain (pairwise disjoint) | horizon packing at rung 0; the dyadic cells at each level | ultrametric equal-radius balls: disjoint or equal, residual kissing zero (R335) |
 | LYM | Kraft 155-A | entropy/one-bit-per-pair budget |
 | shadow (Kruskal–Katona) | per-rung 288-B conversion; memory recursion | projection one level down the tower |
 | stability theorem | S2 / 174-A′ / planes-in-the-zoo | rigidity of torsion cosets (effective Manin–Mumford) |

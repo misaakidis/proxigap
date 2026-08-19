@@ -22,6 +22,11 @@ conjecture, applicable by Theorem 132-A), **[OPEN]**.
 > **Source-validated in R332 (2026-08-19)** against `2026-680.pdf` itself: Lemma C.1's bad-challenge
 > set is `Λ_ℱ = {Σ_{α∈S}α : S ∈ ℱ}` — distinct *values*, one per class — and Remark 6.14 states no
 > attack beyond `ε_ca`-level value-counting is known. See `notes/PRIZE_PROOF_ROUND332_20260819.md`.
+>
+> **T2 written, R333 (2026-08-19).** `ε_mca(𝒞, 127/256) ≥ 2^{-12.38}` unconditionally, for every
+> admissible `p`: `notes/PRIZE_PROOF_ROUND333_20260819.md`. Address mechanism: `…ROUND334…`.
+> Seam as address-collision, rank-1 (335-C/B/A/D): `notes/PRIZE_PROOF_ROUND335_20260819.md`.
+> T3/T4/T5 not proved.
 
 ## 1. The Grand MCA Challenge
 

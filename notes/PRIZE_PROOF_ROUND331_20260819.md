@@ -189,7 +189,7 @@ For the instance `𝒞 = RS[𝔽_p, μ_{256}, 128]`, on the grid, at threshold 1
 ```
 T1  (attack, list, 127/256)    PROVED: R125's word, 2^{243.66} distinct codewords.  [unconditional]
 T2  (attack, MCA,  127/256)    331-C: quotient/deep-hole pencil, >= 2^{243.59} bad gamma.
-                               [unconditional; write-up owed at theorem grade]
+                               [unconditional; write-up: ROUND 333]
 T3  (safety, list, 126/256)    all words: rank-0 sets of every 1-row system, converted by 288-B,
                                <= eps*|F|.  = the S2 program exactly as specified (D, M, mixture,
                                planes-in-zoo, cleanliness/287-B for the accidents).
