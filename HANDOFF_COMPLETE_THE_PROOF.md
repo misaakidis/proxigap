@@ -55,6 +55,18 @@ matrix, a TU Darmstadt Ideal Lattice Challenge instance — verified against dow
 
 ## 3. Half A — the structured chain, terminal at **Open 287-B**
 
+> **⚠ R333–R340 UPDATE (2026-08-19).** §3's terminal has been reshaped since this handoff was
+> written. The chain now continues: 337-A/B/C (address rows = Spec over `{2,p}`; the tower below
+> the root is provably clean for every admissible `p`, making the `h ≤ 32` computations
+> corollaries; the seam collapses to the **root glue**), 338-A/B (the glue is a positive
+> involution correlation with `‖T‖₁ = p` exact and the `2^{-127}` heuristic as the `λ = 0`
+> diagonal; pointwise cancellation and `L²` bounds are **proved** dead), 339-B/E (the conversion
+> theorem: **287-B ⟸ (H): `T(α^{-1}Λ_{0.9}) ≤ p·2^{-64}`** — the seam as a 64-bit mass saving,
+> the narrowest known form; parity halves the gate, one half diagonal-free), 340-A (duplication,
+> `⟨T,T̃⟩ = p2^{-64}` exact, signed stratum `= 0`). Read
+> `notes/PRIZE_PROOF_ROUND340_20260819.md` §2 for the consolidated chain and the updated
+> graveyard; §§3–5 below remain correct as the pre-337 formulation.
+
 ```
 281-B/C   for n = 2^v, non-negative vanishing sums of roots of unity are antipodally
           symmetric -- the crystal is classified UNCONDITIONALLY in characteristic zero,
