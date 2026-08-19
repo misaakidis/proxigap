@@ -112,3 +112,84 @@ census form) and the machine-checking, not the difficulty. C1/C3 are presented i
 Lean deliberately staying at agreement level (no quotient construction — `Basic.lean`'s design
 note). E3's protocol reading is deferred to Part III. Nothing in Part I touches the open
 universal halves. **The prize is not proved.**
+
+---
+
+## 9. Revision (same day): terminology verdicts, radius/orbit/vector, and the intuition audit
+
+### Are "image" and "certificate function" conventional?
+
+**"Image"** — fully conventional (image of a map); keep. **"Certificate"** — conventional in
+complexity theory (witness/certificate for NP), and [ABF26] itself speaks of witnessing sets, so
+the morphemes are established; the compound is a light coinage. Verdict: call it the
+**certificate map** (map > function in math idiom), introduce it with its coordinate alias —
+the **syndrome-ratio map**, `\;γ(S) = -R_S(f_1)/R_S(f_2)\;` — so the coding register has it under
+a fully conventional name, and note "witness map" as the synonym. Its domain gets the classical
+name: the **rank-`≤1` determinantal locus** of the syndrome matrix (determinantal varieties are
+textbook algebraic geometry; at `a = 2` the one determinant is the Wronskian condition).
+
+### Other term improvements (sweep)
+
+| draft term | verdict |
+|---|---|
+| window (the set `S`) | → **agreement set** ([ABF26]'s own concept); "window" only informally |
+| window matrix | → **syndrome matrix** `W_S` (fully conventional morphemes) |
+| close set / `certifiedSet` | avoid "close set" (collides with *closed set* in print and speech) → **the set of close challenges** (pg's object), **bad-challenge set** (mca's, the paper's own "bad" language) |
+| census | keep in prose, sparingly; theorem names say **counting form** |
+| grain (Part II) | → **orbit size** / index of the stabilizer — see below |
+| dichotomy | keep — [ABF26] literally says "dichotomic gap" |
+| capacity profile | keep — sits naturally beside the conventional *distance/weight distribution* (see below) |
+
+### `δ`: vector, radius, orbit
+
+* **Radius — yes, everywhere.** `δ` *is* a relative decoding radius (unique-decoding radius,
+  Johnson radius, list-decoding radius are all standard). The grid points are the **admissible
+  radii** `j/n`; the capacity is *the largest safe radius*. Use "radius" as `δ`'s standing noun.
+* **Vector — yes, with a conventional anchor.** A4's profile `(ε_x(s))_{s=0}^n` is a finite
+  vector indexed by admissible radii — the exact analogue of a code's **weight distribution**
+  (also a finite vector indexed by a radius-like integer). State the analogy once: *the capacity
+  profile is to the challenges what the weight distribution is to the code*; both are censuses
+  indexed by radius, and Part II computes one from the other on smooth domains.
+* **Orbit — yes, but not for `δ`.** "Orbit" is group-action vocabulary; attaching it to the
+  radius would confuse. Its correct home is the **image of the certificate map** (Part II): the
+  torsion action makes the image a union of **orbits**, and the counting form is
+  `\;\#\text{bad} = ε + (\text{orbit size}) × (\text{number of orbits})\;` — this is where the
+  corpus word "grain" retires in favour of the conventional *orbit size*. Part I seeds it with
+  B4 (equivariance under translation/scaling); the torsion equivariance arrives with the domain.
+
+### Does the chain carry all intuition? (audit)
+
+Three intuitions were **not yet carried**; each gets an elementary carrier, added now:
+
+| # | added item | intuition carried | mechanism |
+|---|---|---|---|
+| **C3′** | the certificate map's domain is the **rank-`≤1` determinantal locus** of the syndrome matrix — cut by the `2×2` minors, *one fewer* vanishing condition than the rank-`0` (list) stratum; each **fibre** is cut by exactly *one more* linear condition (`γ` fixed) | **"MCA sits one level below list"**, stated generically: family = one condition fewer, fibre = one condition more | determinantal locus; linear algebra |
+| **C3″** (remark) | at `a(S) = 0` every agreement set has full restriction (`𝒞\|_S = 𝔽^S`): all strata collapse to rank `0`, the certificate map is nowhere defined, every notion trivializes | **the horizon** (rung 0), generically | dimension count |
+| **C6′** (remark) | interleaving `𝒞^{≡m}` = the `m`-column syndrome matrix: the `m`-interleaved list is its rank-`0` counting form; strata born at `\min(a, m)` | **the T5 shape**, and why batching/interleaving losses are column counts | same linear algebra |
+
+With these, the audit closes:
+
+| intuition (domain-free) | carrier |
+|---|---|
+| one map, three functionals | B + E3 |
+| MCA one level below list | **C3′** |
+| strata born by rung; horizon | C3 + **C3″** |
+| dichotomy; collapse; two numbers | C4; D |
+| answers-coincide seed (fibre vs image) | B4 + E |
+| batching and interleaving losses | C6 + **C6′** |
+| two-sided = two adjacent integers | F3 |
+| profile ↔ weight distribution | A4 remark |
+
+**Deliberately not carried** (they *need* the domain, and belong to Part II): torsion orbits of
+the image, the tree and cell-closure, the ternary counting form, the `(4/3)^{n/4}` collapse, the
+carry, the peeling recursion. Part I carries every domain-free intuition of the corpus; the
+boundary is exactly "does the statement mention `μ_n`".
+
+## Fences (§9)
+
+The determinantal-locus description (C3′) is definitional dressing on C1–C3, not new content —
+its value is that it names the "one level below" intuition inside classical vocabulary. The
+codimension readings ("one condition fewer/more") are exact as statements about defining
+equations, and are **not** claims that the conditions are independent (that is precisely what
+the domain structure settles in Part II). All added items keep the one-mechanism rule.
+**The prize is not proved.**
