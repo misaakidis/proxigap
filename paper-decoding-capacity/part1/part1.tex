@@ -1,69 +1,3 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.15in]{geometry}
-\usepackage{lmodern} % scalable fonts; this machine has no metafont, bitmap CM (TS1/tcrm) fails on demand
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
-
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\epg}{\eps_{\mathrm{pg}}}
-\newcommand{\eca}{\eps_{\mathrm{ca}}}
-\newcommand{\emca}{\eps_{\mathrm{mca}}}
-\newcommand{\code}{\mathcal{C}}
-\newcommand{\List}{\Lambda}
-\newcommand{\agr}{\mathrm{agr}}
-\newcommand{\Cl}{\mathrm{Cl}}
-\newcommand{\Bad}{\mathrm{Bad}}
-\newcommand{\cert}{\mathsf{cert}}
-\newcommand{\Wit}{\mathcal{W}}
-\newcommand{\dmin}{\delta_{\min}}
-\newcommand{\sdelta}{s_{\delta}}
-
-\title{Decoding Capacity of Smooth Domains\\[0.5em]
-  \Large Part I: The Capacity}
-\author{Marios Isaakidis\thanks{\texttt{marios@infotropic.tech}}}
-\date{August 19, 2026\\[0.3em]\small Draft}
-
-\begin{document}
-\maketitle
-
-\begin{abstract}
-Motivated by the list-decoding and mutual-correlated-agreement challenges of
-Arnon, Boneh, and Fenzi (ePrint 2026/680), we introduce the \emph{decoding
-capacity} of a linear code at a reliability target: the largest radius at
-which a specified error quantity---proximity-gap, correlated-agreement,
-mutual-correlated-agreement, or list-size---stays below the target. This
-first part develops the theory that requires no structure on the evaluation
-domain. We show that all four capacities are attained on the grid of
-admissible radii, so that each is an integer in disguise; that over any
-linear code a witnessing set certifies at most one challenge, making
-certification a partial \emph{function} from sets to challenges whose image
-and fibres are, respectively, the mutual-correlated-agreement count and the
-list sizes along a line; that the witnesses of a line are stratified by the
-rank of a $2$-column syndrome matrix, with the three error notions
-distinguished by how they treat the two nontrivial strata; and that when the
-number of candidate witness sets is smaller than the field---as it is at
-every radius of the cryptographic parameter regimes---the proximity-gap and
-correlated-agreement errors coincide exactly. All proofs are elementary;
-eleven of the statements are machine-checked in Lean~4. Parts~II and~III
-compute the resulting counting problems in closed form over smooth
-(two-power) evaluation domains and instantiate them for Reed--Solomon codes
-at the parameters of the Ethereum Foundation Proximity Prize.
-\end{abstract}
-
 \section{Introduction}\label{sec:intro}
 
 Recent succinct proof systems have given rise to a family of coding-theoretic
@@ -84,8 +18,8 @@ everything about these questions that does not depend on the evaluation
 domain---indeed, not even on the code beyond linearity---and to organize it
 into short, elementary statements that the later parts can consume. We
 work throughout with an arbitrary $\F$-linear code $\code\subseteq\F^n$ and
-the family of lines $\{f_1+\gamma f_2\}_{\gamma\in\F}$, the setting in which
-the challenges of~\cite{ABF26} are posed.
+the family of affine lines $\{f_1+\gamma f_2\}_{\gamma\in\F}$, the setting
+in which the challenges of~\cite{ABF26} are posed.
 
 \paragraph{Contributions.} The results of this part are organized in five
 groups.
@@ -183,9 +117,15 @@ and $f_2$ agree with $\code$ on $S$; by linearity this is the same as the
 tuple $(f_1,f_2)$ agreeing with $\code^{\otimes 2}:=\code\times\code$ on
 $S$ coordinate-wise.
 
-A \emph{line} is a pair $(f_1,f_2)\in\F^n\times\F^n$, regarded as the
-parametrized family $L=\{f_1+\gamma f_2\}_{\gamma\in\F}$; this is the
-family $\mathcal F_{\mathrm{lines}}$ of~\cite{ABF26}. We write
+An \emph{affine line} (henceforth simply a \emph{line}) is a pair
+$(f_1,f_2)\in\F^n\times\F^n$, regarded as the parametrized family
+$L=\{f_1+\gamma f_2\}_{\gamma\in\F}$; this is the family
+$\mathcal F_{\mathrm{lines}}$ of~\cite{ABF26}. The same role is played
+in~\cite{ABF26} by richer families of sets---the \emph{affine spaces}
+$\{f_0+\gamma_1f_1+\dots+\gamma_\ell f_\ell\}$ and the \emph{power
+curves} $\{f_0+\gamma f_1+\dots+\gamma^\ell f_\ell\}$---and all the
+structural statements below extend to them with the modifications recorded
+in Remark~\ref{rem:families}; we work throughout with affine lines. We write
 \[
   p_\delta(f_1,f_2)\;=\;\frac{1}{|\F|}\,
   \bigl|\{\gamma\in\F:\ f_1+\gamma f_2\text{ is }\delta\text{-close to }\code\}\bigr| .
@@ -884,52 +824,3 @@ Proposition~\ref{prop:monotone} (MCA case) &
 
 \paragraph{Acknowledgements.} To be added.
 
-\begin{thebibliography}{ABF26}
-
-\bibitem[ABF26]{ABF26}
-G.~Arnon, D.~Boneh, and G.~Fenzi.
-\newblock Open problems in list decoding and correlated agreement.
-\newblock Cryptology ePrint Archive, Paper 2026/680, 2026.
-
-\bibitem[ACFY25]{ACFY25}
-G.~Arnon, A.~Chiesa, G.~Fenzi, and E.~Yogev.
-\newblock {WHIR}: Reed--Solomon proximity testing with super-fast
-  verification.
-\newblock Cryptology ePrint Archive, Paper 2024/1586, 2024.
-
-\bibitem[BBHR18]{BBHR18}
-E.~Ben-Sasson, I.~Bentov, Y.~Horesh, and M.~Riabzev.
-\newblock Fast {R}eed--{S}olomon interactive oracle proofs of proximity.
-\newblock In \emph{ICALP 2018}, LIPIcs 107, pp.~14:1--14:17, 2018.
-
-\bibitem[BCIKS20]{BCIKS20}
-E.~Ben-Sasson, D.~Carmon, Y.~Ishai, S.~Kopparty, and S.~Saraf.
-\newblock Proximity gaps for {R}eed--{S}olomon codes.
-\newblock In \emph{FOCS 2020}, pp.~900--909; \emph{J.~ACM} 70(5), 2023.
-
-\bibitem[Eli57]{Eli57}
-P.~Elias.
-\newblock List decoding for noisy channels.
-\newblock Technical Report 335, Research Laboratory of Electronics, MIT,
-  1957.
-
-\bibitem[mathlib]{mathlib}
-The mathlib Community.
-\newblock The {L}ean mathematical library.
-\newblock In \emph{CPP 2020}, pp.~367--381, 2020.
-
-\bibitem[RVW13]{RVW13}
-G.~N. Rothblum, S.~Vadhan, and A.~Wigderson.
-\newblock Interactive proofs of proximity: delegating computation in
-  sublinear time.
-\newblock In \emph{STOC 2013}, pp.~793--802, 2013.
-
-\bibitem[Woz58]{Woz58}
-J.~M. Wozencraft.
-\newblock List decoding.
-\newblock Quarterly Progress Report 48, Research Laboratory of
-  Electronics, MIT, 1958.
-
-\end{thebibliography}
-
-\end{document}
