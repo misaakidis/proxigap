@@ -363,3 +363,69 @@ only.  T2 still needs O2 (Claim B.1 averaging); T3–T5 and
 `PrizeFieldInhabited` remain open.
 
 **The prize is not proved.**
+
+---
+
+# Review round 5 (the `Filtration` module and its `Obligations` instantiation)
+
+*2026-08-19, after R370.*  Scope: `Filtration.lean` (new) and the
+`Obligations.lean` delta (`choose_256_128_lt`, `choose_lt_card`,
+`certified_collapse`, `certified_dichotomy`).  Method: line-by-line
+re-read against [ABF26] §1's prose definitions of the three errors, the
+Definition-4.3 grid semantics already reviewed in rounds 1–2, an axiom
+audit, and a full rebuild.
+
+## Faithfulness checks (passed)
+
+* **The pg object.**  `certifiedSet` is the set of `γ` whose member is
+  `(S,δ)`-close for some `S` — by round 1's dictionary
+  (`relDist_le_iff`, taking `S = agreeSet`) this is *exactly* the set of
+  `δ`-close members whose fraction `p(L)` the paper's proximity gap
+  measures.  The grid/fractional bridge is now a theorem
+  (`certifiedSetFrac_eq`, added this round — finding F2).
+* **The ca conclusion.**  Formalized as `∃ S, s ≤ |S| ∧ PairAgreesOn` —
+  the paper's own span remark ("a line is `(S,δ)`-close iff both `f₁`
+  and `f₂` are") makes this the correct lines-form; recorded limitation:
+  the lossy Definition-4.1 hierarchy (conclusion at `δ′ < δ`) is not
+  formalized, as stated in R370's fences.
+* **The ordered pair `(f₁, f₂)`.**  Definition 4.3 takes a *parametrized*
+  line, i.e. an ordered pair: the member "pure `f₂`" sits at `γ = ∞` and
+  is counted by neither the paper nor the Lean.  Swapping `(f₁,f₂)`
+  changes the affine chart and can change the bad count by at most that
+  one excluded member; `ε_mca` maximizes over all lines, hence over all
+  charts, so the notion is chart-independent.  The formalization is
+  faithful on this point; nothing to fix.
+* **The `hno` hypothesis.**  `¬PairAgreesOn` does **not** descend to
+  subsets (pair agreement gets easier on smaller sets), so shrinking a
+  witness can land on a correlated set.  The pigeonhole proof is immune:
+  injectivity needs `¬Pair` only on the *shared chosen* set of size
+  exactly `s`, which `hno` supplies directly.  Checked deliberately;
+  correct as written.  (Corollary of the check: the analogous bound
+  `mcaBadCount ≤ C(n,s)` is *not* provable by this shrinking argument,
+  and is correctly not claimed.)
+* **The kernel numeric.**  `choose_256_128_lt` was re-audited: `decide`
+  on the `descFactorial/factorial` form, `maxRecDepth 8000`, and
+  `#print axioms` shows the standard three — no `ofReduceBool`, so the
+  computation was checked by the kernel, not by compiled code.
+
+## Findings (both fixed this round)
+
+* **F1 (docstring, wrong number).**  The module header claimed the
+  pigeonhole room at the prize is "~127 bits against `C(256,130)`".
+  That figure is the *allowance* comparison (`2^{127}` vs the census),
+  not the pigeonhole room; the true rooms are `2.3` bits at the worst
+  threshold (`C(256,128) = 2^{251.67}` vs `2^{254}`) and `3.4` bits at
+  the answer point.  Header corrected.
+* **F2 (missing faithfulness lemma).**  `MCA` carries
+  `mcaBadSetFrac_eq`; `Filtration` lacked the analogous bridge for the
+  close set.  Added `certifiedSetFrac` and `certifiedSetFrac_eq`
+  (proved by the same dictionary), so every set the module counts now
+  has a verbatim fractional form.
+
+## Status after fixes
+
+Build: `lake build` — 3007 jobs, 0 sorries, 0 warnings.  Axioms:
+`certifiedSetFrac_eq`, `forall_certified_iff_pairAgreesOn`, and R370's
+five all `[propext, Classical.choice, Quot.sound]`.
+
+**The prize is not proved.**

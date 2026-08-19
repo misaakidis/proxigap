@@ -23,9 +23,11 @@ This file proves the campaign's structural account of that hierarchy
    three errors count one and the same set.
 2. **The pigeonhole collapse** (`certifiedSet_eq_univ_iff`): when the
    field is larger than the number of candidate witness sets
-   (`C(n,s) < |F|` — true at the prize with 3 bits to spare against
-   `2^254`, and with ~127 bits against `C(256,130)`), a line with *every*
-   challenge close must possess a common correlated witness.  Reason: by
+   (`C(n,s) < |F|` — true at the prize at *every* threshold: the worst
+   case is `C(256,128) = 2^{251.67}` against `p > 2^{254}`, a room of
+   `2.3` bits; the answer point `C(256,130) = 2^{251.63}` has `3.4`), a
+   line with *every* challenge close must possess a common correlated
+   witness.  Reason: by
    331-A1 (`badGamma_unique`) a non-correlated set certifies at most one
    challenge, and there are not enough sets.  Hence the conclusions of
    `pg` and `ca` are *equivalent* — `ε_pg = ε_ca`, with no proximity
@@ -60,6 +62,23 @@ omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
 theorem mem_certifiedSet {C : Set (ι → F)} {s : ℕ} {f₁ f₂ : ι → F} {γ : F} :
     γ ∈ certifiedSet C s f₁ f₂ ↔
       ∃ S : Finset ι, s ≤ S.card ∧ AgreesOn C S (f₁ + γ • f₂) := Iff.rfl
+
+/-- The paper's fractional form of the close set, verbatim: the size
+clause is `|S| ≥ (1-δ)·n` as a rational inequality.  (Faithfulness
+companion, mirroring `mcaBadSetFrac`.) -/
+def certifiedSetFrac (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F) : Set F :=
+  {γ | ∃ S : Finset ι, (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+    AgreesOn C S (f₁ + γ • f₂)}
+
+omit [DecidableEq ι] [Fintype F] [DecidableEq F] in
+/-- Faithfulness: the grid form at `gridThreshold δ` **is** the paper's
+close set — same dictionary as `mcaBadSetFrac_eq`. -/
+theorem certifiedSetFrac_eq (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F) :
+    certifiedSetFrac C δ f₁ f₂ = certifiedSet C (gridThreshold ι δ) f₁ f₂ := by
+  ext γ
+  simp only [certifiedSetFrac, certifiedSet, Set.mem_setOf_eq]
+  refine exists_congr fun S => and_congr_left fun _ => ?_
+  exact gridThreshold_le_iff.symm
 
 omit [Fintype ι] [DecidableEq ι] [Field F] [Fintype F] [DecidableEq F] in
 /-- Agreement restricts to subsets: a codeword matching `f` on `S` matches
