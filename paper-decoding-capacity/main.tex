@@ -5,9 +5,6 @@
 \usepackage{booktabs}
 
 \usepackage{xcolor}
-\usepackage[backend=biber,style=alphabetic,maxalphanames=5,maxbibnames=9]{biblatex}
-\addbibresource{bib.bib}
-\AtBeginBibliography{\sloppy}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -35,9 +32,9 @@
 \newcommand{\dmin}{\delta_{\min}}
 \newcommand{\sdelta}{s_{\delta}}
 
-\title{Decoding Capacity of Smooth Domains\\[0.5em]
-  \Large Part I: The Capacity}
-\author{Marios Isaakidis\thanks{\texttt{marios@infotropic.tech}}}
+\title{Decoding Capacity of Smooth Domains}
+\author{Marios Isaakidis\\[0.3em]
+  \normalsize\texttt{marios@infotropic.tech}}
 \date{August 19, 2026\\[0.3em]\small Draft}
 
 \begin{document}
@@ -47,30 +44,32 @@
 We introduce the \emph{decoding capacity} of a linear code at a reliability
 target: the largest radius at which a specified error
 quantity---proximity-gap, correlated-agreement,
-mutual-correlated-agreement, or list-size---stays below the target. Part~I
-develops the theory that requires no structure on the evaluation domain.
-All four capacities are attained on the grid of admissible radii, so that
-each is an integer in disguise; over any linear code, a witnessing set
-certifies at most one challenge of an affine line, making certification a
-partial \emph{function} from sets to challenges, whose image and fibres
-are, respectively, the mutual-correlated-agreement count and the list
-sizes along the line; the witnesses of a line are stratified by the rank
-of a $2$-column syndrome matrix, and the three error notions are
-distinguished by how they treat the two nontrivial strata; and when the
-number of candidate witness sets is smaller than the field, the
-proximity-gap and correlated-agreement errors coincide exactly. All proofs
-are elementary, and eleven of the statements are machine-checked in
-Lean~4. Part~II computes the resulting counting problems in closed form
-over smooth (two-power) evaluation domains, where the witnesses organize
-along the $2$-adic filtration of the domain and the certificate map is
-equivariant for the torsion action. Part~III instantiates the counts for
-Reed--Solomon codes at rate one half and reliability target
+mutual-correlated-agreement, or list-size---stays below the target. We
+first develop the layer of the theory that requires no structure on the
+evaluation domain. All four capacities are attained on the grid of
+admissible radii, so that each is an integer in disguise; over any linear
+code, a witnessing set certifies at most one challenge of an affine line,
+making certification a partial \emph{function} from sets to challenges,
+whose image and fibres are, respectively, the mutual-correlated-agreement
+count and the list sizes along the line; the witnesses of a line are
+stratified by the rank of a $2$-column syndrome matrix, and the three
+error notions are distinguished by how they treat the two nontrivial
+strata; and when the number of candidate witness sets is smaller than the
+field, the proximity-gap and correlated-agreement errors coincide
+exactly. Over smooth (two-power) evaluation domains we then compute the
+resulting counting problems in closed form: the witnesses organize along
+the $2$-adic filtration of the domain, and the certificate map is
+equivariant for the torsion action, so that its image decomposes into
+orbits. Finally, we instantiate the counts for Reed--Solomon codes at the
+constant rates $\rho\in\{1/2,1/4,1/8,1/16\}$ and reliability target
 $2^{-128}$---the setting of the two grand challenges of Arnon, Boneh, and
 Fenzi (ePrint 2026/680) and of the Ethereum Foundation Proximity Prize.
 \end{abstract}
 
 \input{part1/part1}
 
-\printbibliography
+{\sloppy
+\bibliographystyle{alpha}
+\bibliography{bib}}
 
 \end{document}

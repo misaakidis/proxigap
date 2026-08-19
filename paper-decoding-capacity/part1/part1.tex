@@ -13,15 +13,14 @@ interleaved list size remain below the target. Both challenges are
 two-sided: a resolution must exhibit the bound at $\delta^\ast$ and its
 failure at every larger radius.
 
-The present paper is the first of three parts. Its purpose is to isolate
-everything about these questions that does not depend on the evaluation
-domain---indeed, not even on the code beyond linearity---and to organize it
-into short, elementary statements that the later parts can consume. We
-work throughout with an arbitrary $\F$-linear code $\code\subseteq\F^n$ and
+We begin by isolating everything about these questions that does not
+depend on the evaluation domain---indeed, not even on the code beyond
+linearity---and organizing it into short, elementary statements for the
+domain-specific analysis to consume. We work throughout with an arbitrary $\F$-linear code $\code\subseteq\F^n$ and
 the family of affine lines $\{f_1+\gamma f_2\}_{\gamma\in\F}$, the setting
 in which the challenges of~\cite{ABF26} are posed.
 
-\paragraph{Contributions.} The results of this part are organized in five
+\paragraph{Contributions.} The domain-free results are organized in five
 groups.
 
 \begin{enumerate}
@@ -50,7 +49,8 @@ groups.
   $\epg\le\eca\le\emca$ of~\cite{ABF26} falls out of the stratification
   in one line per inequality. The stratum of rank $r$ can be populated
   only when the syndrome length of $S$ is at least $r$; this observation,
-  trivial here, becomes the organizing principle of Parts~II--III.
+  trivial here, becomes the organizing principle of the smooth-domain
+  analysis later in the paper.
 \item \emph{A pigeonhole collapse} (Section~\ref{sec:collapse}). If
   $\binom{n}{\sdelta}<|\F|$, then a line all of whose members are
   $\delta$-close must possess a single common agreement set
@@ -68,31 +68,25 @@ groups.
   counts of sets; and the closeness incidences of a line split exactly
   into the rank-$0$ census (the joint list of the pair) and the rank-$1$
   census (the graph of the certificate map). The concluding census
-  theorem (Theorem~\ref{thm:census}) packages the part: both grand
+  theorem (Theorem~\ref{thm:census}) packages this opening layer: both grand
   challenges ask for the location of a threshold crossing of censuses of
   one partial function.
 \end{enumerate}
 
-\paragraph{What this part does not do.} Nothing here bears on the
-resolution of either grand challenge: no estimate of the counting problems
-is attempted, and the universal (safety) sides of the challenges are
-untouched. The mechanisms are deliberately elementary---subtraction and
-division in $\F$, the linear algebra of a two-column matrix, restriction of
-agreements to subsets, and the pigeonhole principle---and several
-statements are adjacent to folklore or to results already in the
-literature; adjacencies are indicated where we are aware of them
-(notably \cite[Remark~4.2]{ABF26} for the grid semantics
-and \cite[Lemma~C.1]{ABF26} for Theorem~\ref{thm:one-per-set}). The
-contribution claimed is the organization---the certificate map, the
-stratification, the collapse, and the counting forms---together with
-machine-checked proofs: eleven of the statements below are verified in
-Lean~4 over the mathlib library~\cite{mathlib}, and
-Section~\ref{sec:lean} records the correspondence.
+\paragraph{Scope.} Nothing in this opening layer bears on the resolution
+of either grand challenge: no estimate of the counting problems is
+attempted here, and the universal (safety) sides of the challenges enter
+only later. Several statements are adjacent to folklore or to results already in the
+literature; adjacencies are indicated where we are aware of them (notably
+\cite[Remark~4.2]{ABF26} for the grid semantics and
+\cite[Lemma~C.1]{ABF26} for Theorem~\ref{thm:one-per-set}). The
+contribution claimed for this layer is the organization: the certificate
+map, the stratification, the collapse, and the counting forms.
 
 \paragraph{Organization.} Section~\ref{sec:prelim} fixes definitions,
 faithful to~\cite{ABF26}. Sections~\ref{sec:grid}--\ref{sec:census}
-develop the five groups above. Section~\ref{sec:lean} records the
-machine-checked statements.
+develop the five groups above; the closing Section~\ref{sec:census}
+states the census theorem and the plan of the domain-specific analysis.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -237,8 +231,9 @@ errors. By Proposition~\ref{prop:step} the maximum over admissible radii
 equals the supremum over all of $[0,1]$, so no generality is lost.
 \end{definition}
 
-The two grand challenges of~\cite{ABF26} ask, for Reed--Solomon codes over
-smooth domains at $\eps^\ast=2^{-128}$, for the values of
+The two grand challenges of~\cite{ABF26} ask, for Reed--Solomon codes of
+the constant challenge rates over smooth domains at $\eps^\ast=2^{-128}$,
+for the values of
 $\delta^\ast_{\mathrm{mca}}$ and $\delta^\ast_{\mathrm{list},m}$. In this
 form the point of Proposition~\ref{prop:step} is that each answer is an
 integer $j$ (equivalently a threshold $s=n-j$), a fact observed
@@ -276,8 +271,8 @@ locating the unique threshold crossing of a monotone finite sequence.
 \begin{remark}
 The profile is an analogue, for the challenges, of the weight
 distribution of the code: both are finite vectors indexed by an integer
-radius, and Part~II computes the former from (a refinement of) the
-latter on smooth domains.
+radius, and over smooth domains the former is computed from (a refinement
+of) the latter later in the paper.
 \end{remark}
 
 \begin{proposition}[radius zero]\label{prop:exist}
@@ -390,7 +385,8 @@ equivalent to that of $(f_1,f_2)$ by linearity.
 
 Thus $\emca$ is invariant under affine reparametrization of lines, and
 the fibres of the certificate map are permuted accordingly; this
-elementary fact is what lets Part~II normalize lines before counting.
+elementary fact is what lets the smooth-domain analysis normalize lines
+before counting.
 
 \section{A rank stratification of witnesses}\label{sec:strata}
 
@@ -454,7 +450,7 @@ inside the witness locus by the one further linear condition
 \eqref{eq:window}. Thus, already at this level of generality, the MCA
 family is ``one condition cheaper'' than the list family, and each list
 fibre is ``one condition dearer'' than the family: the quantitative form
-of this slogan is the business of Parts~II--III.
+of this slogan is the business of the smooth-domain sections to come.
 \end{remark}
 
 \begin{proposition}[dichotomy]\label{prop:dichotomy}
@@ -576,11 +572,15 @@ $p_\delta(L)\le\binom{n}{\sdelta}/|\F|$.
 
 \begin{remark}[the regime, and the price]\label{rem:regime}
 For $n=256$ one has $\binom{256}{s}\le\binom{256}{128}<2^{252}$ for
-every $s$, so over any field with $|\F|>2^{252}$---in particular
-throughout the parameter regime of the Proximity Prize, where
+every $s$, so over any field with $|\F|>2^{252}$---for instance the
+length-$256$ instances of the Proximity Prize regime, where
 $|\F|>2^{254}$---the hypothesis of Theorem~\ref{thm:collapse} holds at
 \emph{every} radius, and the three-notion hierarchy is a two-notion
-hierarchy. Corollary~\ref{cor:crude-ca} itself is crude: at
+hierarchy. For longer codes in the challenge regime (message lengths up
+to $2^{40}$, hence block lengths up to $2^{44}$ at rate $1/16$, against
+$|\F|<2^{256}$) the hypothesis holds only at radii with
+$\binom{n}{\sdelta}<|\F|$: the collapse is a phenomenon of fields large
+relative to the length, exact where it applies and silent elsewhere. Corollary~\ref{cor:crude-ca} itself is crude: at
 $(n,s)=(256,130)$ and $|\F|\approx2^{255}$ it gives
 $\eca\le2^{-3.4}$, many orders of magnitude above the conjectured
 behaviour; its content here is the collapse, not the constant.
@@ -692,7 +692,7 @@ accounting of the protocols that motivate the challenges (e.g.\
 batching protocol is exactly
 $\emca+|\List(\code^{\equiv2},\delta)|/|\F|$ plus a query term): the two
 additive terms are the two strata censuses of one incidence set. The
-protocol reading belongs to Part~III; here we record only that rank $2$
+protocol reading is deferred to the instantiation; here we record only that rank $2$
 contributes nothing, rank $1$ contributes the MCA term, and rank $0$
 contributes the list term.
 \end{remark}
@@ -727,9 +727,9 @@ The existential (attack) half of a resolution is the single inequality
 $\eps_x(\code,(j+1)/n)>\eps^\ast$ and propagates automatically to all
 larger radii; the universal (safety) half is
 $\eps_x(\code,j/n)\le\eps^\ast$ and propagates to all smaller radii.
-Nothing in this part addresses how either inequality is to be
-established for a specific code; that is the subject of
-Parts~II--III.
+Nothing in this layer addresses how either inequality is to be
+established for a specific code; that is the subject of the remainder of
+the paper.
 \end{remark}
 
 \section{The census theorem}\label{sec:census}
@@ -752,7 +752,7 @@ Consequently, both grand challenges of~\cite{ABF26} ask for the location
 of a threshold crossing (Proposition~\ref{prop:shape}) of censuses of
 one partial function per line---its image for MCA, its fibres and the
 correlated stratum for the list---and the role of structure on the
-evaluation domain, taken up in Part~II, is to make these censuses
+evaluation domain, taken up next, is to make these censuses
 computable.
 \end{theorem}
 
@@ -762,65 +762,15 @@ computable.
 Theorem~\ref{thm:two-censuses}(2)--(3).
 \end{proof}
 
-Part~II develops the promised structure: over a smooth (two-power)
-evaluation domain the witnesses organize along the $2$-adic filtration of
-the domain, the certificate map becomes equivariant for the torsion
-action---so that its image decomposes into orbits---and the censuses of
-Theorem~\ref{thm:census} admit closed forms at power-of-two syndrome
-lengths. Part~III instantiates the resulting ladder for Reed--Solomon
-codes at rate $1/2$ and $\eps^\ast=2^{-128}$, the setting of the
-Proximity Prize.
-
-\section{Machine-checked statements}\label{sec:lean}
-
-Eleven statements of this part are formalized and machine-checked in
-Lean~4 over mathlib~\cite{mathlib}, in a self-contained library
-(\texttt{TerminalLean}) accompanying this paper; the checked theorems
-depend only on the standard axioms
-(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with
-no use of native code reflection. Table~\ref{tab:lean} records the
-correspondence; the remaining statements of this part are elementary
-consequences of the checked ones and are scheduled for the same
-treatment.
-
-\begin{table}[ht]
-\centering
-\footnotesize
-\begin{tabular}{ll}
-\toprule
-statement & Lean identifier \\
-\midrule
-Lemma~\ref{lem:grid} (grid dictionary) &
-  \texttt{relDist\_le\_iff}, \texttt{gridThreshold\_le\_iff} \\
-Definition~\ref{def:errors}(3), grid $=$ fractional &
-  \texttt{mcaBadSetFrac\_eq}, \texttt{certifiedSetFrac\_eq} \\
-Lemma~\ref{lem:two-members} &
-  \texttt{pairAgreesOn\_of\_two\_combos} \\
-Theorem~\ref{thm:one-per-set} &
-  \texttt{badGamma\_unique} \\
-Corollary~\ref{cor:mca-image} (counting form) &
-  \texttt{mcaBadCount\_le\_ncard\_witness} \\
-Proposition~\ref{prop:strata}, rank-$0$ row &
-  \texttt{agreesOn\_combo\_of\_pairAgreesOn}, \\
- & \texttt{mcaBadSet\_eq\_empty\_of\_pairAgrees} \\
-Remark~\ref{rem:determinantal}, degenerate stratum &
-  \texttt{mcaBadSet\_eq\_empty\_of\_right\_mem} \\
-Proposition~\ref{prop:dichotomy} &
-  \texttt{certifiedSet\_dichotomy} \\
-Lemma~\ref{lem:shrink} &
-  \texttt{AgreesOn.mono}, \texttt{exists\_witness\_card\_eq} \\
-Theorem~\ref{thm:pigeonhole} &
-  \texttt{ncard\_certifiedSet\_le\_choose} \\
-Theorem~\ref{thm:collapse} &
-  \texttt{certifiedSet\_eq\_univ\_iff}, \\
- & \texttt{forall\_certified\_iff\_pairAgreesOn} \\
-Proposition~\ref{prop:monotone} (MCA case) &
-  \texttt{mcaBadSet\_antitone}, \texttt{mcaBadCount\_antitone} \\
-\bottomrule
-\end{tabular}
-\caption{Machine-checked statements and their identifiers.}
-\label{tab:lean}
-\end{table}
+The remainder of the paper develops the promised structure: over a smooth
+(two-power) evaluation domain the witnesses organize along the $2$-adic
+filtration of the domain, the certificate map becomes equivariant for the
+torsion action---so that its image decomposes into orbits---and the
+censuses of Theorem~\ref{thm:census} admit closed forms at power-of-two
+syndrome lengths. The resulting ladder is then instantiated for
+Reed--Solomon codes at the constant rates
+$\rho\in\{1/2,1/4,1/8,1/16\}$ of the challenges and reliability target
+$\eps^\ast=2^{-128}$, the setting of the Proximity Prize.
 
 \paragraph{Acknowledgements.} To be added.
 
