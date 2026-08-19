@@ -270,7 +270,7 @@ of the rung-2 construction**, which is why three separate accountings of the res
    `…ROUND300…` (the rank dichotomy).
 5. `notes/PRIZE_PROOF_ROUND326/327/328/329_20260818.md` — the theta reading, the divergence audit,
    the reconnection, and the two-routes finding. **Read 329 before writing any new bound.**
-6. `INSIGHTS.md` (27 + 3 added in 327), `GEOMETRIC_PRIZE.md`, `SHAPES_OF_THE_PRIZE.md`, `GRAPH_PRIZE.md`, `THE_TORSION.md`, `THE_OBJECTS.md`, `THE_ADDRESS_ROWS.md`.
+6. `INSIGHTS.md` (27 + 3 added in 327), `GEOMETRIC_PRIZE.md`, `SHAPES_OF_THE_PRIZE.md`, `GRAPH_PRIZE.md`, `THE_TORSION.md`, `THE_OBJECTS.md`, `THE_ADDRESS_ROWS.md`, `THE_LOOP.md`.
 7. `SESSION_303_325_CONTRIBUTIONS_ELSEWHERE.md` — everything that is *not* about the prize.
 
 ---
