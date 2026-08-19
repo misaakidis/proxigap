@@ -96,3 +96,90 @@ paper to *define* the quantity and to state explicitly that the safety side (hen
 exact value at the prize) is open — the paper determines the capacity **of the tree/monomial
 stratum** in closed form and bounds the rest empirically. Title #1 names an object, not a
 theorem. **The prize is not proved.**
+
+---
+
+## 4. Revision (same day, after discussion): the head noun
+
+**Decision inherited**: *"capacity of smooth domains" stays.* Question: is "proximity" generally
+understood? **No — it is SNARK-era coinage** (proximity testing [RVW13; BBHR18], proximity gaps
+[BCIKS20], IOPP), standard only inside that literature since ~2017. Classical information and
+coding theory say *distance to the code*, *decoding radius*, *agreement*. And "information
+proximity" / "code proximity" are not terms of art — the first is unattested, the second an
+awkward compound. So the head noun should come from the conventional stack, in the agreed
+precedence (IT > coding > mathematics > physics > CS):
+
+| # | title | register |
+|---|---|---|
+| **1** | **The Capacity of Smooth Domains** | ⭐ the user's fixed phrase, unmodified — boldest and cleanest. Justified by the thesis (one ladder, several readings: list/pg/ca/mca are functionals of one object), disambiguated by the subtitle. |
+| 2 | **The Decoding Capacity of Smooth Domains** | one conservative word more; "combinatorial list decoding" makes *decoding* correct without algorithms. |
+| 3 | **The Agreement Capacity of Smooth Domains** | most accurate-general: both challenges are agreement censuses (the filtration theorem); plain English in every field; slight novelty cost. |
+| 4 | **The List-Decoding Capacity of Smooth Domains** | maximally conventional (Elias–Wozencraft lineage), but hides the MCA half. |
+
+> **Recommended full form (revised).**
+> **The Capacity of Smooth Domains**
+> *List decoding and correlated agreement at fixed reliability, with the Reed–Solomon instance
+> of the Proximity Prize*
+>
+> "Proximity" survives only inside the Prize's proper name, where it belongs.
+
+## 5. The conventional-terminology dictionary (IT > coding > math > physics > CS)
+
+The paper adopts one register per layer; corpus-internal coinages are translated at first use.
+
+| corpus / niche term | conventional term (register) |
+|---|---|
+| `ε^*`, the allowance `ε^*\|F\|` | **reliability target**; reliability budget (IT) |
+| margins "in bits" | **error exponents** (IT) |
+| the two-sidedness attack/safety | the **existential and universal halves** of a coding theorem — an achievability–converse pair, whose labels swap with the point of view (adversary's vs code's) (IT) |
+| `δ`-close, `(S,δ)`-close | distance to the code `≤ δ`; **agreement `≥ (1-δ)n`** (coding) |
+| rung `a = s_0 - k` | **syndrome length** of the agreement window (coding; the window matrix's rows *are* syndromes) |
+| crystal count / enumerator | **weight enumerator** of the antipodal (self-inverse) family over the quotient domain (coding) |
+| proximity gap | **distance preservation under random linear combinations** ([BCIKS20]'s own abstract phrasing) (coding) |
+| horizon (rung 0) | the **interpolation radius** (`s_0 = k`: every window is syndrome-free, MDS) (coding) |
+| the tree, cells | the **2-adic filtration** of `μ_{2^k}`; the subgroup/FFT tower (math; CS in Part III) |
+| gauge (ternary coordinates) | **choice of section** / coset representatives; the obstruction cocycle is the **carry** (math) |
+| torsion, kissing number, lattice `𝔭` | already conventional (math — number theory / sphere packing) |
+| crystal, defect (physics register) | kept as *defined analogies*, flagged at first use; "defect" = nonzero syndrome coordinate (physics → coding) |
+| FRI round/fold, Merkle, batching | only in Part III (CS), each mapped to its Part I/II object (round = line; fold = quotient by the bottom cell; batching = the line family) |
+
+Rule of thumb: **quantities get IT names, objects get coding names, structures get math names,
+analogies get physics names and a definition, protocols get CS names and stay in Part III.**
+"Correlated agreement" itself is kept: it is the literature's term for the object, and the paper
+must be findable by it.
+
+## 6. What "the full safety side" is, precisely
+
+Each grand challenge is **two-sided** ([ABF26]; `LANDING.md` §1.1). At the prize instance:
+
+* **Existential half (attack)** — at `δ = 127/256` the error *exceeds* `ε^*`: T1 proved
+  (machine-checked via O1); T2 paper-grade (needs O2's averaging).
+* **Universal half (safety)** — at `δ = 126/256` the error is `≤ ε^*` **for every instance**:
+  * **T3**: every word `f ∈ F^n` — not only monomials — has list size `≤ ε^*|F|`;
+  * **T4**: every line `(f_1, f_2)` — not only monomial pencils; general lines reduce at rung 2
+    to the Wronskian locus (R361-D) but with arbitrary words behind them;
+  * **T5**: every constant interleaving `m`.
+
+"**Full**" = those universal quantifiers. What the corpus has: the **tree/monomial stratum in
+closed form** (the ladder; antipodal margin `26.6` bits exact conditional on O1-at-`p`) and the
+max over monomial pencils `≈` the crystal (measured at six orders, `2.2`–`2.85` bits — **not a
+bound**). What the full half still needs, named exactly:
+
+1. **all-words** (T3's quantifier): the fold recursion + Lemma M / (H)=287-B route — the
+   campaign's oldest open kernel;
+2. **all-lines** (T4's quantifier): the sporadic species — non-cell-closed sets; by the peeling
+   recursion these are the same problem one rung below under core-modified words (T4-b: the
+   middle-family count at `n = 256`), *named but unbounded*;
+3. **char-`p` cleanliness**: every closed form is char-`0`; a dirty prime could enlarge the
+   counts (O1 at char `p`; the certified-computation gate 301-A);
+4. **T5** for every constant `m` (GGR11 provably insufficient).
+
+In one sentence: *the full safety side is the universal half of both coding theorems at
+`126/256`, and its open kernel is three quantifiers (words, lines, `m`) plus one prime.*
+
+## Fences (revision)
+
+§4's recommendation upgrades boldness at the cost of breadth ("The Capacity of Smooth Domains"
+claims the definite article; the one-ladder thesis licenses it, the subtitle must earn it). §5's
+dictionary is a writing convention, not a claim that the translated statements are known under
+those names. §6 restates the ledger; nothing moved. **The prize is not proved.**
