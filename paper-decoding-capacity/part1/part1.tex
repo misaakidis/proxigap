@@ -46,8 +46,8 @@ groups.
   every challenge; rank~$1$ certifies at most one; rank~$2$ certifies
   none. The three error notions are three questions about the first two
   strata, and the classical chain
-  $\epg\le\eca\le\emca$ of~\cite{ABF26} falls out of the stratification
-  in one line per inequality. The stratum of rank $r$ can be populated
+  $\epg\le\eca\le\emca$ of~\cite{ABF26} follows directly from the
+  stratification. The stratum of rank $r$ can be populated
   only when the syndrome length of $S$ is at least $r$; this observation,
   trivial here, becomes the organizing principle of the smooth-domain
   analysis later in the paper.
@@ -58,7 +58,7 @@ groups.
   correlated-agreement errors \emph{coincide},
   $\epg(\code,\delta)=\eca(\code,\delta)$, with no proximity loss. The
   hypothesis holds at every radius of the parameter regimes of interest
-  (for $n=256$ and $|\F|>2^{254}$ it holds with room to spare at every
+  (for $n=256$ and $|\F|>2^{254}$ it holds at every
   $s$), and it is sharp: a four-point example over $\F_2$ realizes
   $\binom{n}{s}=|\F|$ and separates the two notions
   (Example~\ref{ex:sharp}).
@@ -68,7 +68,7 @@ groups.
   counts of sets; and the closeness incidences of a line split exactly
   into the rank-$0$ census (the joint list of the pair) and the rank-$1$
   census (the graph of the certificate map). The concluding census
-  theorem (Theorem~\ref{thm:census}) packages this opening layer: both grand
+  theorem (Theorem~\ref{thm:census}) summarizes the domain-free layer: both grand
   challenges ask for the location of a threshold crossing of censuses of
   one partial function.
 \end{enumerate}
@@ -235,7 +235,7 @@ The two grand challenges of~\cite{ABF26} ask, for Reed--Solomon codes of
 the constant challenge rates over smooth domains at $\eps^\ast=2^{-128}$,
 for the values of
 $\delta^\ast_{\mathrm{mca}}$ and $\delta^\ast_{\mathrm{list},m}$. In this
-form the point of Proposition~\ref{prop:step} is that each answer is an
+form, Proposition~\ref{prop:step} states that each answer is an
 integer $j$ (equivalently a threshold $s=n-j$), a fact observed
 in~\cite[Remark~4.2]{ABF26} and taken here as the organizing convention.
 
@@ -308,10 +308,10 @@ condition is exactly $|\F|\ge 1/\eps^\ast$.
 
 \section{The certificate map}\label{sec:cert}
 
-The engine of everything that follows is the observation that over a
-\emph{linear} code, a set on which the pair does not jointly agree can
-witness the closeness of at most one member of the line. Certification is
-a function, not a relation.
+The results below rest on the following observation: over a \emph{linear}
+code, a set on which the pair does not jointly agree can witness the
+closeness of at most one member of the line, so that certification
+defines a partial function rather than a relation.
 
 \begin{lemma}\label{lem:two-members}
 Let $\code$ be linear, $S\subseteq[n]$, and $\gamma\neq\gamma'$. If both
@@ -339,7 +339,7 @@ Lemma~\ref{lem:two-members}.
 \end{proof}
 
 Theorem~\ref{thm:one-per-set} is the mechanism behind
-\cite[Lemma~C.1]{ABF26}; we will use it as a definition-maker.
+\cite[Lemma~C.1]{ABF26}; here it justifies the following definition.
 
 \begin{definition}[certificate map]\label{def:cert}
 Fix a line $(f_1,f_2)$ and a threshold $s$. A \emph{witness} is a set $S$
@@ -433,7 +433,7 @@ $R_S(f_2)=0$, the equation reads $R_S(f_1)=0$: all $\gamma$ if
 $\operatorname{rk}W_S=0$, none if $\operatorname{rk}W_S=1$.
 \end{proof}
 
-\begin{remark}[the determinantal picture]\label{rem:determinantal}
+\begin{remark}[a determinantal description]\label{rem:determinantal}
 In coordinates $W_S\in\F^{a(S)\times2}$, the locus
 $\operatorname{rk}W_S\le1$ is cut by the $2\times2$ minors of $W_S$---one
 fewer vanishing condition than the rank-$0$ locus $W_S=0$. The witnesses
@@ -447,10 +447,11 @@ challenge at all). On the witnesses,
 $\cert(S)=-\lambda(S)$ where $R_S(f_1)=\lambda(S)R_S(f_2)$---a ratio of
 proportional syndromes---and each fibre $\cert^{-1}(\gamma)$ is cut
 inside the witness locus by the one further linear condition
-\eqref{eq:window}. Thus, already at this level of generality, the MCA
-family is ``one condition cheaper'' than the list family, and each list
-fibre is ``one condition dearer'' than the family: the quantitative form
-of this slogan is the business of the smooth-domain sections to come.
+\eqref{eq:window}. Thus, already at this level of generality, the witness
+locus is defined by one fewer vanishing condition than the rank-$0$
+(list) locus, and each fibre of the certificate map by one further linear
+condition than the witness locus; the corresponding counting statements
+are established over smooth domains later in the paper.
 \end{remark}
 
 \begin{proposition}[dichotomy]\label{prop:dichotomy}
@@ -579,11 +580,11 @@ $|\F|>2^{254}$---the hypothesis of Theorem~\ref{thm:collapse} holds at
 hierarchy. For longer codes in the challenge regime (message lengths up
 to $2^{40}$, hence block lengths up to $2^{44}$ at rate $1/16$, against
 $|\F|<2^{256}$) the hypothesis holds only at radii with
-$\binom{n}{\sdelta}<|\F|$: the collapse is a phenomenon of fields large
-relative to the length, exact where it applies and silent elsewhere. Corollary~\ref{cor:crude-ca} itself is crude: at
-$(n,s)=(256,130)$ and $|\F|\approx2^{255}$ it gives
-$\eca\le2^{-3.4}$, many orders of magnitude above the conjectured
-behaviour; its content here is the collapse, not the constant.
+$\binom{n}{\sdelta}<|\F|$: the identity $\epg=\eca$ requires the field
+to be large relative to the length. Corollary~\ref{cor:crude-ca} is far
+from tight: at $(n,s)=(256,130)$ and $|\F|\approx2^{255}$ it gives
+$\eca\le2^{-3.4}$, well above the conjectured behaviour; its role in
+this paper is Theorem~\ref{thm:collapse}, not the numerical value.
 \end{remark}
 
 \begin{example}[sharpness]\label{ex:sharp}
@@ -697,7 +698,7 @@ contributes nothing, rank $1$ contributes the MCA term, and rank $0$
 contributes the list term.
 \end{remark}
 
-\section{Monotonicity and the shape of a resolution}\label{sec:shape}
+\section{Monotonicity and resolutions}\label{sec:shape}
 
 \begin{proposition}\label{prop:shape}
 Let $x\in\{\mathrm{mca}\}\cup\{(\mathrm{list},m):m\ge1\}$ and suppose the
@@ -762,7 +763,7 @@ computable.
 Theorem~\ref{thm:two-censuses}(2)--(3).
 \end{proof}
 
-The remainder of the paper develops the promised structure: over a smooth
+The remainder of the paper develops this structure: over a smooth
 (two-power) evaluation domain the witnesses organize along the $2$-adic
 filtration of the domain, the certificate map becomes equivariant for the
 torsion action---so that its image decomposes into orbits---and the
