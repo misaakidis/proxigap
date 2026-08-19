@@ -92,12 +92,27 @@ challenges of one line, so $\emca(\mathrm{RS}_{128},127/256)
 >\eps^\ast$; Proposition~\ref{prop:shape} propagates the attack.
 \end{proof}
 
+\begin{corollary}[all rates]\label{cor:allratesattack}
+Let $n$ be a two-power, $\kappa=n/2^t$ ($t\ge1$), $s=\kappa+1$, and let
+$p$ be any prime with $\mu_n\subseteq\F_p^\times$ and
+$\binom ns/n>\eps^\ast|\F|$ (satisfied throughout the challenge menu).
+The same two constructions --- the product word $w(t)=t^{n-1}+t^{\kappa}$
+and its quotient line --- give
+$\delta^\ast_{\mathrm{list},1}\le1-(\kappa+2)/n$ and
+$\delta^\ast_{\mathrm{mca}}\le1-(\kappa+2)/n$, unconditionally.
+\end{corollary}
+
+\begin{proof}
+Verbatim as above: $n-s$ is odd, so the equidistribution count and the
+degree bijection are unchanged; the averaging over off-domain $z$ needs
+only $\binom{|\mathcal N|}{2}\cdot(\kappa-1)/(p-n)<|\mathcal N|/2$ for a
+sub-list of size $2\eps^\ast|\F|$, amply satisfied in the regime.
+\end{proof}
+
 \begin{remark}
 Both attacks are unconditional --- no genericity hypothesis enters: the
 list count is field-free (equidistribution), and the averaging over $z$
-replaces any distinctness hypothesis on the values. At general two-power
-rates the same construction applies with $w(t)=t^{n-1}+t^{\kappa}$,
-$s=\kappa+1$, and list size $\binom ns/n$.
+replaces any distinctness hypothesis on the values.
 \end{remark}
 
 \section{The answer radius: the dyadic line, in closed form}\label{sec:dyadic}
@@ -205,6 +220,49 @@ computation for a named prime. This is strictly weaker than every
 previously required form of the hypothesis (emptiness of the shells, or
 ternary-genericity itself).
 \end{remark}
+
+\section{All rates: the dyadic brackets}\label{sec:allrates}
+
+The rate menu $\rho=2^{-t}$ has a structural reading on the tree: the
+code's band occupies a $2^{-t}$ fraction of the spectrum, and the
+availability arithmetic (Proposition~\ref{prop:dichotomy2}) is unchanged
+--- the cell-closed route exists exactly at the power-of-two rungs. At
+each such rung the ladder value is the truncated ternary sum of
+Theorem~\ref{thm:ladder}, and comparing it with the allowance brackets
+the capacity between consecutive dyadic rungs. At $\kappa=128$ and
+$\eps^\ast|\F|<2^{128}$:
+
+\begin{center}
+\begin{tabular}{lcccccc c}
+\toprule
+rate ($n$) & \multicolumn{6}{c}{$\log_2$ ladder value at rung $a$} &
+  bracket\\
+ & $a{=}1$ & $2$ & $4$ & $8$ & $16$ & $32$ & \\
+\midrule
+$1/2$\ (256)   & $201.9$ & $100.4$ & $49.7$ & $24.4$ & $11.7$ & $5.3$ & $(1,2]$\\
+$1/4$\ (512)   & $381.1$ & $189.5$ & $94.0$ & $46.4$ & $22.8$ & $11.1$ & $(2,4]$\\
+$1/8$\ (1024)  & $541.4$ & $270.2$ & $134.8$ & $67.3$ & $33.8$ & $17.1$ & $(4,8]$\\
+$1/16$ (2048)  & $683.7$ & $341.9$ & $171.2$ & $86.1$ & $43.7$ & $22.6$ & $(4,8]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two observations. First, the failing rungs are attacks: at every rate the
+rung-$1$ (and, where applicable, rung-$2$ and rung-$4$) censuses exceed
+the allowance, so the capacity lies strictly inside the bracket ---
+these lower bounds hold over ternary-generic fields, and
+unconditionally in the forms of Section~\ref{sec:attacks}. Second,
+\emph{the rate-$1/2$ instance is the unique one of the menu whose
+bracket is tight}: its crossing falls between the adjacent integers $1$
+and $2$, so the scheduled ladder alone pins the dyadic-stratum capacity
+exactly; at the lower rates the bracket contains non-dyadic rungs
+(e.g.\ rung $3$ at rate $1/4$), where the cell-closed route does not
+exist (Proposition~\ref{prop:dichotomy2}) and the family is governed by
+the residual strata of Corollary~\ref{cor:peelstrata} --- empty or small
+in characteristic zero in the cases resolved by the classification, and
+otherwise the same combinatorial question named in
+Section~\ref{sec:remaining}. The challenge's canonical rate is thus
+exactly the one where the smooth domain answers with no further input.
 
 \section{What remains}\label{sec:remaining}
 

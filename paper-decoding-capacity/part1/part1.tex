@@ -250,6 +250,19 @@ $|S|\ge s$ for $s\le s'$, and a codeword $\delta$-close is
 $\delta'$-close for $\delta'\ge\delta$.
 \end{proof}
 
+\begin{corollary}[one rung suffices]\label{cor:onerung}
+If $\emca(\code,\delta_0)\le\eps^\ast$ (resp.\
+$\List(\code^{\equiv m},\delta_0)\le\eps^\ast|\F|$) at one admissible
+radius $\delta_0$, the same holds at every $\delta\le\delta_0$.
+Consequently the guarantee half of either challenge is a statement about a
+\emph{single} grid point --- the largest radius at which it holds --- and
+the capacity of Definition~\ref{def:capacity} is a one-sided notion: no
+statement about larger radii enters its verification. (The challenges
+of~\cite{ABF26} additionally ask for the failure at the next radius,
+which pins the capacity's exact value; our attack theorems supply that
+failure, but no result below depends on the two-sided reading.)
+\end{corollary}
+
 \begin{remark}
 No such monotonicity is claimed for $\epg$ or $\eca$: as $\delta$ grows
 the class of violating lines shrinks while $p_\delta$ grows, and the

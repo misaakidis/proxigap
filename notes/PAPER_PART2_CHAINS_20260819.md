@@ -308,3 +308,42 @@ Also placed in the tex: the carry remark (G2) as a formal remark; the one-level-
 into one section ("two further families") with the honest closing sentence that their images
 have no ternary closed form and are the instantiation's objects to price. **The prize is not
 proved.**
+
+---
+
+## 14. Simplification round (per the user): one-sided capacity, all rates, the tight bracket
+
+Applied to the paper in one pass:
+
+* **One-sided capacity (new Corollary `onerung`, §3).** Safety propagates from a single radius
+  by the machine-checked monotonicity, so the capacity's *verification* never involves larger
+  radii; [ABF26]'s two-sided "resolution" is demoted to a remark — our attack theorems supply
+  the failure that pins the exact value, but no result depends on the two-sided reading. The
+  paper's spine is now: definitions → certificate map → one rung → the ladder → the census
+  composition → the capacity theorems.
+* **All rates, unconditionally (new Corollary `allratesattack`, §18).** The product word and
+  its quotient line give `δ^*_{list}, δ^*_{mca} ≤ 1 - (κ+2)/n` at every two-power rate of the
+  menu, for every prime in the regime — no genericity anywhere on the attack side.
+* **The bracket section (new §19.5 "All rates: the dyadic brackets").** The truncated ladder at
+  `κ = 128`:
+
+  | rate (n) | a=1 | 2 | 4 | 8 | 16 | 32 | bracket |
+  |---|---|---|---|---|---|---|---|
+  | 1/2 (256) | 201.9 | 100.4 | 49.7 | 24.4 | 11.7 | 5.3 | **(1, 2] — tight** |
+  | 1/4 (512) | 381.1 | 189.5 | 94.0 | 46.4 | 22.8 | 11.1 | (2, 4] |
+  | 1/8 (1024) | 541.4 | 270.2 | 134.8 | 67.3 | 33.8 | 17.1 | (4, 8] |
+  | 1/16 (2048) | 683.7 | 341.9 | 171.2 | 86.1 | 43.7 | 22.6 | (4, 8] |
+
+  **The rate-`1/2` instance is the unique one of the menu whose dyadic bracket is tight** —
+  its crossing falls between adjacent integers, so the scheduled ladder alone pins the
+  dyadic-stratum capacity exactly; lower rates leave non-dyadic in-gap rungs (rung 3, rungs
+  5–7) governed by the residual strata — empty-or-small in char 0 where the classification
+  resolves them, otherwise the named combinatorial question.
+* **Abstract updated** accordingly (one-sided propagation; brackets at every rate; rate 1/2
+  tight).
+
+The user's reading of the rate menu — "1/2, 1/4, … show how many cells a fold is merging" —
+enters as the band fraction `2^{-t}` with the availability arithmetic unchanged; the
+per-rate structural difference is *where the crossing falls relative to the dyadic rungs*,
+and the challenge's canonical rate is exactly the one where the domain answers with no
+further input. **The prize is not proved.**
