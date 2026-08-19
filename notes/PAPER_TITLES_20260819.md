@@ -183,3 +183,67 @@ In one sentence: *the full safety side is the universal half of both coding theo
 claims the definite article; the one-ladder thesis licenses it, the subtitle must earn it). §5's
 dictionary is a writing convention, not a claim that the translated statements are known under
 those names. §6 restates the ledger; nothing moved. **The prize is not proved.**
+
+---
+
+## 7. Decisions locked (same day, later) + two renamings + the T1/T2 question
+
+**Locked**: title = **"Decoding Capacity of Smooth Domains"**. **"Proximity gap" is kept** as-is
+(the searchable term of art; strike its row from §5's dictionary — the paper uses the
+literature's term and defines it).
+
+### "Crystal" → split by register (and the coinage saved for the follow-up)
+
+The corpus uses one word for three objects. In the main paper each gets its conventional name;
+the coinage is reserved for the follow-up paper, where it *is* the contribution:
+
+| corpus "crystal" | main-paper term | register |
+|---|---|---|
+| the family `\{T : T = -T\}` | **antipodal family** (antipodally symmetric sets) | coding/combinatorics |
+| its count/generating function `\binom{n/2}{m/2}`, `𝒦_n(x)` | **antipodal (weight) enumerator** | coding |
+| the lattice `ι(𝔭) ⊂ ℝ^{128}`, theta, kissing | **ideal lattice** (cyclotomic ideal lattice — fully standard) | math |
+| the general package `𝒳 = (G, Φ, ι, 𝔭, B)` | follow-up paper only: **Information Crystals** | its own coinage |
+
+**Warning that decides it**: bare "crystal" collides in mathematics with **Kashiwara crystal
+bases** and **crystalline cohomology** — a large established field. The compound "information
+crystal" disambiguates and the physics analogy (diffraction = theta, defects, bands,
+criticality) is the follow-up's actual content, so the compound survives *there*, with a
+first-page disambiguation note; bare "crystal" appears in neither paper.
+
+### "Pencil" → "line" (the literature's own word), three-way
+
+| corpus term | paper term | note |
+|---|---|---|
+| pencil `\{f_1 + γf_2\}` (parametrized) | **line** | [ABF26]'s own `ℱ_{\rm lines}` — no coinage needed |
+| monomial pencil `(x^{d_1}, x^{d_2})` | **binomial line** | the words on it are binomials `x^{d_1} + γx^{d_2}` — precise and conventional morphemes |
+| the projective object (charts, `γ = ∞`) | **pencil** | *kept only here*, where it is the standard mathematical term for the projectivization |
+
+### "If we close T1, T2 — are we all good?"
+
+**No — and precisely this much yes.** Both challenges are two-sided (`LANDING.md` §1.1). T1 and
+T2 are the **existential half** only:
+
+* **What closing them buys, unconditionally**: attacks at `127/256`, which by grid antitonicity
+  (`exceeds_listSizeAt_of_le`, `exceeds_mcaBadCount_of_le` — proved) cover every larger radius:
+  > `\;δ^*_{\rm list} ≤ 126/256\;` and `\;δ^*_{\rm mca} ≤ 126/256\;` — **the capacity pinned from
+  > above, both readings, unconditionally.**
+  With the tree-stratum closed forms below, that is a complete, honest, publishable paper: the
+  decoding capacity determined from above, and from below exactly on the structured stratum.
+* **Status**: T1 is already **proved and machine-checked** (`t1`, via O1). "Closing T2" = one
+  remaining leaf, **O2** (the Claim B.1 averaging over the off-domain point, `≈ 116` bits of
+  room — paper-grade argument, formalization pending). So the existential half is one averaging
+  argument from done.
+* **What it does not buy**: the prize. Resolution requires the **universal half** at `126/256` —
+  T3 (every word), T4 (every line), T5 (every constant `m`) — whose open kernel is §6's three
+  quantifiers plus one prime; and the absolute (non-per-instance) statement additionally needs
+  `PrizeFieldInhabited` (exhibit one admissible 255-bit prime with a kernel-checkable primality
+  certificate — engineering, not mathematics).
+
+One sentence: **T1 + T2 finish the "at most" theorem; the prize is the "exactly" theorem, and
+its missing half is entirely the universal one.**
+
+## Fences (§7)
+
+The renamings are writing conventions; no statement changes. The "capacity pinned from above"
+claim is conditional on O2 exactly as stated (T1's half is unconditional and machine-checked).
+**The prize is not proved.**
