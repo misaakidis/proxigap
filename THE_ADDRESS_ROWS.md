@@ -1,7 +1,8 @@
 # THE_ADDRESS_ROWS
 ### The address-row language: the program's coordinate system for words, classes, and accidents — and the theorem that its rows are the prime spectrum
 **2026-08-19, round 344.** Companion to `THE_TORSION.md` and `THE_OBJECTS.md` (the vocabulary),
-`GRAPH_PRIZE.md` (the frame it grew out of). Origin: R334 (the address mechanism), sharpened in
+`GRAPH_PRIZE.md` (the frame it grew out of). Physics transfer of this language:
+`THE_PHYSICS.md` (round 345). Origin: R334 (the address mechanism), sharpened in
 R337 (rows = `\mathrm{Spec}`), worked in R338–R341. Synthesis with citations; no new claims.
 
 ---
