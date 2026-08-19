@@ -1,0 +1,251 @@
+% ------------------------------------------------------------------
+% The instantiation: sections 17-20
+% ------------------------------------------------------------------
+
+\section{The instantiation: parameters and resolutions}\label{sec:inst}
+
+We now evaluate the theory at the parameters of the grand challenges. Fix
+\[
+n=256,\qquad \kappa=128\ \ (\rho=1/2),\qquad \eps^\ast=2^{-128},
+\]
+and call a prime \emph{admissible} if $p\equiv1\pmod{256}$ and
+$2^{254}<p<2^{256}$; then $\F=\F_p$ contains $\mu_{256}$ and
+$\eps^\ast|\F|\in(2^{126},2^{128})$. The relevant radii are the grid points
+$\delta=127/256$ (threshold $s=129$, the rung-$1$ radius) and
+$\delta=126/256$ (threshold $s=130$, the rung-$2$ radius). By
+Proposition~\ref{prop:shape}, a resolution of either challenge at
+$\delta^\ast=126/256$ consists of exactly two statements: the error bound
+at $126/256$ and its failure at $127/256$. This section proves the failure
+half unconditionally for both challenges (Section~\ref{sec:attacks}), and
+the bound half for the dyadic line family --- exactly, in closed form, at
+every admissible prime outside an explicit exceptional set
+(Section~\ref{sec:dyadic}). Section~\ref{sec:remaining} states what
+remains.
+
+Other rates $\rho\in\{1/4,1/8,1/16\}$ and lengths are treated by the same
+formulas; we fix $\rho=1/2$, $n=256$ for concreteness and record the
+general statements where they differ.
+
+\section{The existential half: both capacities are at most
+  $126/256$}\label{sec:attacks}
+
+\begin{theorem}[list attack]\label{thm:listattack}
+For every admissible $p$:
+$\List(\mathrm{RS}_{128},\,127/256)\;\ge\;\binom{256}{129}\big/256
+\;=\;2^{243.66\ldots}\;>\;\eps^\ast|\F|$, hence
+$\delta^\ast_{\mathrm{list},1}\le126/256$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:listside}(2) with $s=129$: the word
+$w(t)=t^{255}+t^{128}$ has list size exactly $\binom{256}{129}/256$ at
+threshold $129$, over every field containing $\mu_{256}$. Since
+$\eps^\ast|\F|<2^{128}$, the list exceeds it, and
+Proposition~\ref{prop:shape} propagates the attack.
+\end{proof}
+
+The mutual-correlated-agreement attack uses a quotient line built from the
+same list. For $z\in\F\setminus\mu_{256}$ define
+\[
+f_1(t)=\frac{w(t)}{t-z},\qquad f_2(t)=\frac{1}{t-z}\qquad(t\in\mu_{256}).
+\]
+
+\begin{lemma}[the quotient line]\label{lem:quotient}
+Fix $z\notin\mu_{256}$ and the threshold $s=129$.
+\begin{enumerate}
+\item $f_2$ agrees with $\mathrm{RS}_{128}$ on no set of size $129$; in
+  particular the pair $(f_1,f_2)$ agrees on no such set, and every
+  certified challenge of this line is bad.
+\item If $q$ (of degree $<128$) agrees with $w$ on $S$, $|S|\ge129$, then
+  the member at $\gamma=-q(z)$ agrees with a codeword on $S$. Hence
+  $\{-q(z):q\in\List(\mathrm{RS}_{128},127/256,w)\}\subseteq
+  \Bad_{129}(f_1,f_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $1/(t-z)=c(t)$ on $S$ with $\deg c<128$, then $(t-z)c(t)-1$, of
+degree $\le128$, vanishes at $129$ points, so $(t-z)c(t)=1$ identically ---
+impossible. (2) On $S$,
+$f_1(t)+\gamma f_2(t)=\bigl(w(t)-q(z)\bigr)/(t-z)
+=\bigl(q(t)-q(z)\bigr)/(t-z)$, and $(q(t)-q(z))/(t-z)$ is a polynomial of
+degree $<127$: a codeword.
+\end{proof}
+
+\begin{theorem}[MCA attack]\label{thm:mcaattack}
+For every admissible $p$:
+$\emca(\mathrm{RS}_{128},\,127/256)>\eps^\ast$, hence
+$\delta^\ast_{\mathrm{mca}}\le126/256$.
+\end{theorem}
+
+\begin{proof}
+Choose any $\mathcal N\subseteq\List(\mathrm{RS}_{128},127/256,w)$ with
+$|\mathcal N|=2^{130}$ (possible by Theorem~\ref{thm:listattack}).
+Distinct $q\neq q'\in\mathcal N$ have $\deg(q-q')<128$, so
+$q(z)=q'(z)$ for at most $127$ values of $z$. Summing over pairs and
+averaging over the $p-256>2^{253.99}$ off-domain points: some
+$z^\ast\notin\mu_{256}$ has at most
+$\binom{2^{130}}{2}\cdot127/(p-256)\le2^{12.1}$ colliding pairs, whence
+$\#\{-q(z^\ast):q\in\mathcal N\}\ge2^{130}-2^{12.1}>2^{128}
+>\eps^\ast|\F|$. By Lemma~\ref{lem:quotient} these are distinct bad
+challenges of one line, so $\emca(\mathrm{RS}_{128},127/256)
+>\eps^\ast$; Proposition~\ref{prop:shape} propagates the attack.
+\end{proof}
+
+\begin{remark}
+Both attacks are unconditional --- no genericity hypothesis enters: the
+list count is field-free (equidistribution), and the averaging over $z$
+replaces any distinctness hypothesis on the values. At general two-power
+rates the same construction applies with $w(t)=t^{n-1}+t^{\kappa}$,
+$s=\kappa+1$, and list size $\binom ns/n$.
+\end{remark}
+
+\section{The answer radius: the dyadic line, in closed form}\label{sec:dyadic}
+
+At the radius $126/256$ (threshold $s=130$, rung $2$) we analyze the
+\emph{dyadic line} $(x^{130},x^{128})$, whose witnesses satisfy
+$e_1(S)=0$ with certificate $\gamma=e_2(S)$
+(Theorem~\ref{thm:realization}); on the family, Newton's identity
+$p_2=e_1p_1-2e_2$ gives $\gamma=-\tfrac12p_2(S)=-\tfrac12\sum_{t\in S}t^2$
+--- linear in the indicator of the squares.
+
+Throughout, a \emph{core vector} is a nonzero
+$c\colon\{0,\dots,127\}\to\{-1,0,1\}$, of weight $w(c)=\#\{i:c_i\neq0\}$,
+with $D_c=\sum_{i<128}c_i\zeta^i\in\mathbb{Z}[\zeta_{256}]$ (so $D_c\neq0$:
+the $\zeta^i$, $i<128$, are a basis). For an admissible $p$ let $\mathfrak
+p$ be the prime of $\mathbb{Z}[\zeta_{256}]$ above $p$ determined by the
+chosen root $\omega$, and define the \emph{dirt numbers}
+\[
+N_w(p)=\#\{c:\ w(c)=w,\ \mathfrak p\mid D_c\},
+\qquad
+N_0(p)=\sum_{w\ge1}N_w(p).
+\]
+
+\begin{lemma}[integer-coefficient classification]\label{lem:intfree}
+In characteristic $0$, every function $c\colon\mu_{256}\to\mathbb{Z}$ with
+$\sum_t c_t\,t=0$ satisfies $c_t=c_{-t}$. (The proof of
+Theorem~\ref{thm:char0} never used the ternary restriction.)
+\end{lemma}
+
+\begin{lemma}[census composition]\label{lem:composition}
+For every admissible $p$,
+\[
+\bigl|\Bad_{130}(x^{130},x^{128})\bigr|
+\;\le\;\bigl(1+N_0(p)\bigr)\cdot\frac{3^{64}+1}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+A witness $S$ decomposes (Lemma~\ref{lem:core}) into a pair-free core $F$
+and full pairs; $e_1(S)=\sum F$ in every field, so membership forces
+$\sum F\equiv0\pmod{\mathfrak p}$. If $\sum F=0$ in characteristic zero
+then $F=\emptyset$ by Lemma~\ref{lem:intfree} (a pair-free set is not
+antipodally symmetric unless empty); otherwise $F$ folds to a core vector
+in $\mathfrak p$, so the number of nonempty admissible cores is at most
+$N_0(p)$. For a fixed core, $p_2(S)=p_2(F)+2\sum\tilde B$ where $\tilde B$
+ranges over $(130-|F|)/2$-subsets of the free squares in $\mu_{128}$;
+same quotient core, same sum (in every field), so the values per core
+number at most the realizable quotient cores, which is at most
+$(3^{64}+1)/2$ (Theorem~\ref{thm:image}'s count, used here only as the
+field-free upper bound ``values $\le$ cores'').
+\end{proof}
+
+\begin{lemma}[one vector, one prime]\label{lem:onevector}
+$|N(D_c)|\le w(c)^{64}\le128^{64}=2^{448}$; hence $D_c\in\mathfrak p$ for
+at most one admissible prime, and for every $w$,
+$\sum_{p\ \mathrm{admissible}}N_w(p)\le\binom{128}{w}2^{w}$.
+\end{lemma}
+
+\begin{proof}
+For the $128$ embeddings $\sigma_a$ ($a$ odd mod $256$),
+$\sum_a|\sigma_a(D_c)|^2=128\,w(c)$ (orthogonality of the $\zeta^{a\Delta}$
+over odd $a$ for $|\Delta|<128$), so by AM--GM
+$|N(D_c)|^2=\prod_a|\sigma_a(D_c)|^2\le w(c)^{128}$. Two admissible primes
+would give $p\,p'\le|N(D_c)|$, but $p\,p'>2^{508}>2^{448}$.
+\end{proof}
+
+\begin{theorem}[almost every admissible prime]\label{thm:almostall}
+Let $B_w=2^{26.4}\,\binom{128}{w}2^{w}\!\big/3^{128}$. The admissible
+primes with $N_w(p)>B_w$ for some $w$ number at most
+$63\cdot3^{128}\,2^{-26.4}=2^{182.5}$. For every other admissible prime,
+$N_0(p)\le2^{26.4}$ and
+\[
+\bigl|\Bad_{130}(x^{130},x^{128})\bigr|\;\le\;2^{126.84}\;<\;2^{127}
+\;\le\;\eps^\ast|\F|:
+\]
+the mutual-correlated-agreement bound holds at the answer radius for the
+dyadic line. By the prime number theorem in progressions the exceptional
+set has relative density at most $2^{-58}$ among admissible primes.
+\end{theorem}
+
+\begin{proof}
+Markov per weight from Lemma~\ref{lem:onevector}
+($\#\{p:N_w(p)>B_w\}\le\binom{128}{w}2^w/B_w=3^{128}2^{-26.4}$, summed
+over the $63$ even weights); then Lemma~\ref{lem:composition} with
+$N_0\le\sum_wB_w=2^{26.4}$.
+\end{proof}
+
+\begin{theorem}[unconditional above the norm bound]\label{thm:largep}
+If $p>n^{n/2}$ ($=2^{1024}$ at $n=256$) and $\mu_n\subseteq\F_p^\times$,
+then $N_0(p)=0$ (Proposition~\ref{prop:largep}) and the dyadic line's
+bad-challenge count at the answer radius equals the ladder value
+exactly: the bound holds unconditionally, with the census a function of
+$(n,\rho)$ alone.
+\end{theorem}
+
+\begin{remark}[the trichotomy]\label{rem:trichotomy}
+All prime dependence of the smooth-domain theory is carried by the single
+integer $N_0(p)$ per line family: it vanishes for every $p>n^{n/2}$; it
+fits the budget for all admissible primes outside an explicit set of at
+most $2^{182.5}$ (each exceptional prime divides $N(D_c)$ for a
+budget-violating core vector); and at the remaining primes it is a
+per-instance quantity --- a bounded \emph{dirt allowance} of roughly
+$2^{19}$ vectors per weight shell, in principle certifiable by
+computation for a named prime. This is strictly weaker than every
+previously required form of the hypothesis (emptiness of the shells, or
+ternary-genericity itself).
+\end{remark}
+
+\section{What remains}\label{sec:remaining}
+
+The two challenges, at these parameters, now stand as follows.
+
+\begin{enumerate}
+\item \emph{Upper halves (proved, unconditional).}
+  $\delta^\ast_{\mathrm{list},1}\le126/256$ and
+  $\delta^\ast_{\mathrm{mca}}\le126/256$ for every admissible prime
+  (Theorems~\ref{thm:listattack} and~\ref{thm:mcaattack}).
+\item \emph{Lower halves (partial).} At the answer radius the bound is
+  proved for the dyadic line at every admissible prime outside an
+  explicit set of density $\le2^{-58}$
+  (Theorem~\ref{thm:almostall}), and unconditionally above the norm
+  bound (Theorem~\ref{thm:largep}). The full bound quantifies over
+  \emph{all} words (the list side) and \emph{all} lines (the MCA side);
+  three ingredients remain open:
+  \begin{enumerate}
+  \item the characteristic-zero census of the non-dyadic line families
+    (the higher-index binomial lines and general lines through the
+    determinantal locus of Remark~\ref{rem:determinantal}) --- a
+    prime-free combinatorial question about the smooth domain, organized
+    by the recursion of Corollary~\ref{cor:peelstrata};
+  \item the dirt scalar $N_0(p)$ at a given named prime within the
+    window --- a property of the prime, not of the domain, by
+    Lemma~\ref{lem:onevector};
+  \item the interleaved analogues ($m\ge2$).
+  \end{enumerate}
+\item \emph{Conjecture.} For every admissible prime,
+  $\delta^\ast_{\mathrm{mca}}=\delta^\ast_{\mathrm{list},1}=126/256$.
+  The upper halves are the theorems above; the lower halves hold for the
+  strata analyzed here, with margins ($2^{100.44}$ against $2^{126}$ for
+  the scheduled census) that leave substantial room for the remaining
+  families.
+\end{enumerate}
+
+The division of labour is now exact: the smooth domain contributes
+field-free structure (the filtration, the surgeries, the orbit and fibre
+counts, the closed forms), the archimedean place contributes the norm
+windows that localize and ration the dirt, and the prime contributes one
+integer. Determining the two capacities at a named prime in the
+cryptographic window is, at this point, the problem of bounding that
+integer and the characteristic-zero census --- the first arithmetic, the
+second combinatorial, and neither any longer entangled with the other.

@@ -9,6 +9,11 @@ LaTeX source for the paper. Structure:
   equidistribution, ternary-generic fields, subset-sum counting forms, binomial lines
   and the ladder, reflection and peeling families, smooth-domain census theorem with
   the capacity upper bounds)
+- `part3/part3.tex` — the instantiation (admissible primes; both capacities ≤ 126/256
+  unconditionally: the list attack via the product word and the MCA attack via the
+  quotient line + averaging; the dyadic family at the answer radius: dirt numbers,
+  census composition, one-vector-one-prime, the almost-all-primes theorem and the
+  unconditional large-characteristic theorem; the trichotomy; what remains)
 - `bib.bib` — references
 
 Build: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
@@ -18,5 +23,4 @@ fonts fail to build on demand).
 Sources of truth in the parent repository: design and audits in
 `notes/PAPER_TITLES_20260819.md` and `notes/PAPER_PART1_CHAINS_20260819.md`;
 the corresponding machine-checked statements live in `terminal-lean/` (not
-cited in the paper for now). The instantiation sections
-(evaluating the ladder at the challenge parameters, all rates) are not yet drafted.
+cited in the paper for now). All three layers are drafted (22 pp); open items are stated in the closing section.
