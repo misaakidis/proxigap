@@ -51,7 +51,7 @@ Pascal governs everything *radial* about the address map **[cited: GEOMETRIC_PRI
 - the generic fiber has `\binom{n}{s}/p^a` sets; the parity-discounted fiber `\binom{n/2}{s/2}`;
   the torsion-discounted one `\binom{n}{s}/n` — every constant in the prize is a binomial
   evaluated somewhere on the triangle;
-- **Pascal's rule is one fold step acting on fibers [cited §19, sharpened fresh]**: "include the
+- **Pascal's rule is the *point* recursion on fibers** *(**corrected in R346**: the original text here read "one fold step"; Pascal is the additive within-level move, the fold is the quadratic between-level move — see `notes/PRIZE_PROOF_ROUND346_20260819.md` §1)*: "include the
   point or exclude it" — `\binom{n}{s} = \binom{n-1}{s-1} + \binom{n-1}{s}` — is exactly the
   transfer of an address fiber under adjoining one domain point, i.e. the elementary move of the
   descent; iterated, it is the binomial transform the memory recursion counts;

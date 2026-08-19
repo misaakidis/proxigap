@@ -591,7 +591,7 @@ and each of Pascal's classical identities plays one structural role.
 
 | identity | where it acts |
 |---|---|
-| **Pascal's rule** `C(n,k) = C(n−1,k−1)+C(n−1,k)` | the fold: include or exclude one point; the binary tree's branching |
+| **Pascal's rule** `C(n,k) = C(n−1,k−1)+C(n−1,k)` | the **point** recursion: include or exclude one domain point — additive, within-level. *(**Corrected R346**: this is NOT the fold. The fold is the level recursion `θ_h = θ_{h/2}²+ξ_h` — quadratic, between-level, the `2^j`-th power of the CA generator `1+σ`. Pascal adds; the fold squares.)* |
 | **Vandermonde flag identity** `C(n,k{+}a)C(k{+}a,k) = C(n,k)C(n{-}k,a)` | R274's shadow bound and the `C(n{-}k,a)/n` legality criterion — *the attacker's free ride is legal iff `C(n{-}k,a) ≤ n`, i.e. only at `a = 1`* |
 | **Vandermonde convolution** `\sum_k C(a,k)C(b,r{-}k) = C(a{+}b,r)` | the assembly mass (R264's two-pool sum; R192's `35 = \sum C(4,k)C(3,3{-}k)`) |
 | **Sperner's middle layer** | the crystal itself — and `ρ = 1/2` is exactly what centres it |
