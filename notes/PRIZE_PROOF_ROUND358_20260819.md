@@ -1,5 +1,14 @@
 # THE PRIZE — ROUND 358 (analytic + computed): **FRI's rounds split at the certificate horizon, and the two-power domain is load-bearing for soundness** — (358-A, **scope correction to 357-B**) the right statement is not "all conditionality is in round 1" but **"all conditionality is above the certificate horizon"** `h_{\rm crit}(p)`, the root of `h\log_2 h = 2\log_2 p`: rounds whose folded dimension exceeds it can carry arithmetic accidents, rounds below it **provably cannot** (337-B); at the prize's instance `h_{\rm crit} = 80.5` and `k = 128`, so `\log_2(k/h_{\rm crit}) = 0.7` — **exactly one risky round**, which is why 357-B read true there — but at deployed parameters (`\log_2 q = 31`, `k/s = 2^{17}`) the horizon is `15.6` and there are `≈13`–`16` risky rounds, so 357-B **does not transfer**; (358-B) hence a **design principle**: putting the code's dimension just above the horizon makes FRI a one-round soundness problem, and `k/h_{\rm crit} = 1.59` at the prize is the design coincidence wearing its fourth face; (358-C, the finding) **the two-power domain is load-bearing for soundness, not merely for FFT speed** — by the proved crystal enumerators, the adversary's free family grows at rate `\tfrac12` per coordinate on `μ_{2^v}` but at `\tfrac{\log_2 10}{6} = 0.5537` on a `3`-smooth domain, a gap of `0.0537n = 13.74` bits at `n = 256` **against a total margin of `2.85` bits**: a mixed-radix FRI at the same parameters would be *broken*, by five times its own margin; (358-D) what a deployment can actually obtain from this program, and (358-E) the verifier as a walk down the torsion tower
 
+> **CORRECTED IN ROUND 359 (2026-08-19).** §3 (358-C) compares *maximal single-size crystal
+> coefficients*, which is a **rung-1** quantity, and then sets the resulting `13.74` bits against
+> the prize's `2.85`-bit **rung-2** margin. That comparison is invalid and the conclusion
+> ("a mixed-radix FRI … would be broken by about eleven bits") is **withdrawn**. The rates
+> `0.5000` vs `0.5537` and the `0.0537n` gap stand (proved and measured); what fails is their
+> transfer to the prize's rung. R359-A proves the realization half exactly
+> (`|Λ(x^r)| = [x^r]𝒦_n`), and the surviving design claim is one-directional: a `3`-smooth domain
+> is **strictly better for the attacker at rung 1 and never worse at rung 2**.
+
 **2026-08-19.** Analytic + computed (`experiments/fri_horizon_radix_20260819.py`). Continues
 R357. Tags: **[cited]**, **[fresh]**, **[corrected]**.
 
