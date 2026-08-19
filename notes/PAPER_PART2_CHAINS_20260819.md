@@ -59,6 +59,7 @@ ternary-genericity — it is the floor under K5.
 | I2 | **char-`0` fields are ternary-generic for `n = 2^k`**: `1, ζ, …, ζ^{n/2-1}` are linearly independent over `ℚ` and `ζ^{n/2} = -1` | `x^{n/2}+1` irreducible | R281-A, R365-A |
 | I3 | **the antipodal family**: in any `char ≠ 2` field, `T = -T ⟹ e_1(T) = 0` (pairs cancel — field-free); over ternary-generic fields the converse holds, and `\#\{T : \|T\| = m,\ e_1(T) = 0\} = \binom{n/2}{m/2}` | I2 | R366-G |
 | I4 | *(necessity of two-power)* if an odd prime `q` divides `n`, the `μ_q`-cosets are non-antipodal vanishing sums and I3's converse fails | `1+ζ_q+⋯ = 0` | R361-B, R365-A table |
+| I5 | **large primes are generic (proved partial bridge for K5)**: a nonzero ternary relation `D` has `0 ≠ \|N(D)\| ≤ n^{n/2}`, so `𝔭 \mid D` forces `p ≤ n^{n/2}`; hence `(𝔽_p, μ_n)` is ternary-generic for every `p > n^{n/2}` | norm of an algebraic integer | new (INSIGHT 20 as a theorem) |
 
 *Carries*: INSIGHT 4 (the domain is the unique one whose relations are all antipodal); O1 in
 char `0`; the failure mode at odd primes as a *theorem*, not an anomaly.
@@ -70,9 +71,10 @@ the experiments are its instances.
 | # | statement | mechanism | source |
 |---|---|---|---|
 | J1 | unique pair-free-core decomposition `A = F ⊔ (\text{pairs})`, `Σ A = Σ F` | pairing | R365-A |
-| J2 | **image**: over ternary-generic `K`, distinct same-parity cores give distinct sums; hence `\#\{Σ_A : A ⊂ μ_m, \|A\| = r\} = \sum_{s ≡ r (2)} \binom{m/2}{s} 2^s = \dfrac{3^{m/2} + (-1)^r}{2}` | I1 applied to the difference | R365-A |
+| J2 | **image**: over ternary-generic `K`, **distinct cores give distinct sums** (no parity clause: the difference indicator is ternary and pair-free on each side); hence `\#\{Σ_A : A ⊂ μ_m, \|A\| = r\} = \sum_{s ≡ r (2)} \binom{m/2}{s} 2^s = \dfrac{3^{m/2} + (-1)^r}{2}` | I1 applied to the difference | R365-A |
 | J3 | **fibres**: `\#\{A : \|A\| = r,\ Σ A = Σ F\} = \binom{m/2 - \|F\|}{(r-\|F\|)/2}`, decreasing in `\|F\|`; the maximum sits at `\|F\| ∈ \{0,1\}` — **[ABF26] Cor. C.6/C.7's construction is exactly the largest fibre** | count pairs around a core | R367-F |
 | J4 | *(remark)* total `= \binom{m}{r}`; average fibre `≈ (4/3)^{m/2}\!/\sqrt{\pi m/2}` — four states per pair in the family, three in the image | `\{∅,+,-,\text{both}\} \mapsto \{0,+,-,0\}` | R365-B |
+| J5 | **equidistribution of equivariant fibres**: any `μ_n`-equivariant map of weight `w` with `\gcd(w,n) = 1` on the `r`-subsets has all fibres over `μ_n` of equal size; in particular the product map `S \mapsto \prod S` (weight `r`, `\gcd(r,n)=1`) has every fibre exactly `\binom nr / n` — **field-free** | rotation permutes fibres transitively | new (closes O1's count in two lines) |
 
 *Carries*: the ternary cube; the kissing pair as the kernel of the image; the literature's
 construction proven optimal among fibres.
@@ -85,7 +87,8 @@ exactly at I4's criterion) — cite as computations, prove as theorems.
 |---|---|---|---|
 | K1 | **realization**: for the binomial line `(x^{s_0}, x^{s_0-j})`, `1 ≤ j ≤ a`: `S` is a witness at `γ` **iff** `e_i(S) = 0` for `i ≤ a, i ≠ j` and `γ = (-1)^j e_j(S)`; `R_S(x^{s_0-j}) ≠ 0` for *every* `S`, so the rank-`0` stratum is empty and (Part-1 collapse) `pg = ca = mca` censuses coincide on these lines | interpolant coefficients (G3) | R361-A |
 | K2 | **availability dichotomy, all rates**: `κ` a two-power, `a < κ` ⟹ `v_2(s_0) = v_2(a)`; cell-closed witnesses at rung `a` exist iff `a` is a power of two, and the list-side condition (one more vanishing) is met at no rung | `2`-adic valuation | R366-C |
-| K3 | **the ladder**: at rung `a = 2^h`, the cell-closed stratum maps by `γ = ±e_1(\bar S)` onto subset sums of `μ_{n/2^h}` with `\|\bar S\| = s_0/2^h`; over ternary-generic `K`: `\;\#\text{bad }γ \ \ge\ \dfrac{3^{\,n/2^{h+1}} + (-1)^{s_0/2^h}}{2}\;` (exact on the stratum), and the list sizes of the shifted words are bounded below by J3's fibres — **closed-form lower bounds for `ε_{\rm mca}` and for list sizes at every power-of-two rung, every rate** | G4 + H2 + J2/J3 | R366-D |
+| K3 | **the ladder, two tiers**: *(i, rung `1`, exact)* the family of the line `(x^{s_0}, x^{s_0-1})` is *all* `s_0`-sets and `γ = -e_1(S)`, so over ternary-generic `K` its bad-challenge set has size **exactly** `\dfrac{3^{n/2} + (-1)^{s_0}}{2}` — a full `ε_{\rm mca}`-census of one explicit line, not a stratum bound; *(ii, rung `a = 2^h ≥ 2`)* the cell-closed stratum maps by `γ = ±e_1(\bar S)` onto subset sums of `μ_{n/2^h}`, `\|\bar S\| = s_0/2^h`, giving `\;\#\text{bad }γ ≥ \dfrac{3^{\,n/2^{h+1}} + (-1)^{s_0/2^h}}{2}` (exact on the stratum) — **closed forms at every power-of-two rung, every rate** | G4 + H2 + J2 | R366-D, tier (i) sharpened here |
+| K3′ | **list side in closed form**: for the word `x^{s_0}`, `\deg(x^{s_0} - c) = s_0` for every codeword `c`, so agreement is on *at most* `s_0` positions and `S \mapsto` (interpolant) is a **bijection** between the vanishing family and the list at threshold `s_0` — no injection detour; the zero-fibre has the parity form `\binom{n/2}{s_0/2}` (`s_0` even) or `∅` (`s_0` odd), the maximal fibre is J3's, and the **product-fibre word** (top-coefficient condition, `\prod T = 1`) has list exactly `\binom{n}{s_0-1}\big/n`-scale by J5 — the [ABF26]-regime list attack in two lines (set-to-codeword distinctness there by the union-of-complements lemma) | degree count + J3/J5 | R361-A, R125/O1 |
 | K4 | **level separation**: the list-side condition at rung `a` is the MCA-side condition at rung... the binomial line's second word absorbs the deepest vanishing into `γ`; fibre vs image of one map, one level of the tree apart | K1 read twice | R365-D, R366-B |
 | K5 | **the named bridge (stated, open)**: mod-`p` image bounds — ternary-genericity of `(𝔽_p, μ_n)` outside an explicit set of primes, or an averaging substitute (the O2-shaped step). Floor without it: H2's orbit quantization (field-free) | — | R143, O2 |
 
@@ -114,7 +117,7 @@ one level down) — the family count is the theorem; the image is Part-3/computa
 | # | statement | mechanism | source |
 |---|---|---|---|
 | M1 | **peeling identity**: `T = F ⊔ \bigsqcup\{x_b, -x_b\}`, `X = \{x_b^2\} ⊂ μ_{n/2}` ⟹ `\;e_j(T) = \sum_i (-1)^i e_i(X)\, e_{j-2i}(F)` | `(1+xz)(1-xz) = 1-x^2z^2` | R369-A |
-| M2 | **stratification**: `\{e_j = 0\}` fibres over pair-free cores; the `\|F\| ∈ \{0, 2\}` strata are the *same index* problem one level down (over ternary-generic `K`, a pair-free `2`-core has `e_1(F) ≠ 0`), and the general stratum is the level-down family of a core-modified word | M1 + I2 | R369-B |
+| M2 | **stratification**: `\{e_j = 0\}` fibres over pair-free cores; the `\|F\| = 0` stratum is the index-`j/2` problem one level down for even `j` and is *automatic* for odd `j`; the `\|F\| = 2` stratum is the index-`(j-1)/2` problem one level down for odd `j` (over ternary-generic `K` a pair-free `2`-core has `e_1(F) ≠ 0`) and a two-term modified condition for even `j`; the general stratum is the level-down family of a core-modified word | M1 + I2 | R369-B, corrected here |
 | M3 | parity corollary: `j` odd ⟹ the entire antipodal family lies in `\{e_j = 0\}` (the `\|F\| = 0` stratum is automatic) | `e_{\text{odd}}` of pairs `= 0` | R369-C |
 
 *Carries*: INSIGHTS 15/16 as theorems — the degeneracy of each level is the next level; why no
@@ -128,8 +131,14 @@ rung `a = 2^h < κ`, over a ternary-generic field: the cell-closed stratum's fam
 fibres are the closed forms of K3/J3; the image is quantized to `μ_{n/g}`-orbits (H2,
 field-free); every vanishing family stratifies by the peeling recursion (M2); and consequently
 the capacity profile of the binomial-line stratum is computable in closed form at every
-power-of-two rung and every rate. **N2 (handoff)**: evaluating the ladder against the
-reliability target is the instantiation.
+power-of-two rung and every rate. **N1′ (capacity upper bounds — the attack side in closed
+form).** Over a ternary-generic field, whenever `\;\tfrac{3^{n/2} + (-1)^{s_0}}{2} > ε^\ast|𝔽|\;`
+at `s_0 = κ+1`, K3(i) is an MCA attack at radius `1 - (κ+1)/n`, hence
+`\;δ^\ast_{\rm mca} ≤ 1 - (κ+2)/n\;` — the T2-shaped conclusion by the ladder alone, no
+averaging; likewise K3′'s product-fibre count gives the list-side attack and
+`δ^\ast_{\rm list} ≤ 1 - (κ+2)/n` when it exceeds `ε^\ast|𝔽|`. (At the length-`256`, rate-`1/2`
+instance: `2^{201.87} > 2^{127}` and `2^{243.66} > 2^{127}`.) **N2 (handoff)**: locating the
+crossing of the ladder against the reliability target is the instantiation.
 
 ## 9. The audit
 
@@ -137,9 +146,12 @@ reliability target is the instantiation.
   instantiation's needs: the rung-`1` and rung-`2` ladder values (K3), the dichotomy (K2), the
   list fibres (J3), the ternary-generic hypothesis to *state* the char-`p` condition (I1), and
   the two extra witness families (L, M) for the honesty section. One named gap, deliberately
-  open and stated as such: **K5** (mod-`p` image bounds) — without it the instantiation's
-  attack-side numbers carry the ternary-generic hypothesis, with H2's orbit floor as the
-  unconditional statement.
+  open and stated as such: **K5** (mod-`p` image bounds) — now *narrowed* by I5: primes above
+  `n^{n/2}` are proved generic, so the hypothesis is genuinely open only in the cryptographic
+  window `|𝔽| < 2^{256} < n^{n/2}`; H2's orbit quantization and J5's equidistribution are the
+  field-free floor. With N1′, the design also supplies the attack-side capacity upper bounds
+  (`δ^\ast ≤ 1 - (κ+2)/n`, both challenges) in closed form under the hypothesis — the
+  T1/T2-shaped halves of the instantiation.
 * **Necessary** — G is used by everything; I by J by K (the spine); H is the only field-free
   image statement (K5's floor); L and M are not needed by the ladder but are the carriers of
   the involution and self-similarity insights, and the instantiation's honesty section needs
@@ -168,3 +180,51 @@ Chains G–J and L–M are proved in the corpus at the stated generality (two-po
 hypothesis-plus-remark, never silently. The parity sign in K3 corrects R366-D's rung-`1` entry
 per R371-G. Writing order: G → I → J → H → K → L → M → N (I before H so the hypothesis exists
 before the first conditional theorem). **The prize is not proved.**
+
+---
+
+## 11. Improvement round (requested): one fix, two sharpenings, three additions
+
+* **R1 (fix, applied to M2).** The stratification's low-core collapse was stated imprecisely:
+  the `\|F\| = 0` stratum is the index-`j/2` problem one level down *for even `j`* and
+  automatic for odd `j`; the `\|F\| = 2` stratum is the index-`(j-1)/2` problem *for odd `j`*
+  (and a two-term modified condition for even `j`). The corrected parities are exactly R369's
+  table; the note's earlier compression lost them.
+* **R2 (sharpening, applied to J2).** Core distinctness needs no parity clause — the difference
+  of two core indicators is ternary and pair-free on each side, so ternary-genericity kills it
+  outright. Parity only selects which cores occur at a given size.
+* **R3 (sharpening, applied to K3).** The rung-`1` ladder value is **exact for the whole
+  line**, not a stratum bound: at `a = 1` there are no vanishing conditions, the family is all
+  `s_0`-sets, and the census is the full subset-sum image. Consequence (N1′): the attack halves
+  of *both* challenges follow from the ladder in closed form over ternary-generic fields —
+  `δ^\ast ≤ 1 - (κ+2)/n` — replacing the averaging route on the MCA side.
+* **R4 (addition, J5 + K3′).** *Equidistribution of equivariant fibres*: a weight-`w` map with
+  `\gcd(w,n) = 1` has all fibres equal, so the product map's fibres are exactly
+  `\binom nr/n` — field-free, one mechanism — and the corpus's O1 count (`2^{243.66}` at the
+  instance) becomes a two-line theorem. K3′ also records that monomial words have agreement
+  `≤ s_0` by a degree count, making set `\leftrightarrow` codeword a bijection at rung `1` (no
+  Part-1 injection detour), and the zero-fibre parity form.
+* **R5 (addition, I5).** A proved partial bridge for K5: `p > n^{n/2}` forces ternary-genericity
+  (a nonzero ternary relation has nonzero norm at most `n^{n/2}`) — INSIGHT 20 as a theorem.
+  The hypothesis is now open only inside the cryptographic window, and the design says so.
+* **R6 (worked example, for the paper).** `n = 8`, `κ = 4`, `s_0 = 5`, rung `1`: family
+  `\binom 85 = 56` sets, image `(3^4 - 1)/2 = 40` bad challenges, orbit size `8`
+  (`g = \gcd(1,8) = 1`), fibres `\binom{4-\|F\|}{(5-\|F\|)/2}` with maximum `\binom 42 = 6`
+  at `\|F\| = 1` — every number checkable by hand; designate as the running example.
+
+Re-verified and standing: K1's realization (with the empty rank-`0` stratum hook to Part 1),
+K2's all-rates valuation argument (`a < κ`, `κ` a two-power ⟹ `v_2(s_0) = v_2(a)`), H2's
+field-free equivariance, L2's pole computation, M1's identity, and the parity sign in K3
+(consistent with R371-G).
+
+## Fences (§11)
+
+R3's exactness claim is for the stated line and threshold-`s_0` census over ternary-generic
+fields; radii below (larger sets) add witnesses monotonically, as in Part 1. R4's product-fibre
+*list* statement still cites R125's union-of-complements lemma for set-to-codeword
+distinctness at the product word (degree `> s_0` there); only the additive families get the
+bijection for free. I5's bound `n^{n/2}` is crude and deliberately so — its role is to
+localize the open hypothesis to the window, not to cover it. The general-`m` exactness
+criterion for J2 (beyond two-power) is deliberately not claimed: two-power is proved (I2),
+odd-prime failure is proved (I4), and the boundary in between is a computation, not a theorem.
+**The prize is not proved.**
