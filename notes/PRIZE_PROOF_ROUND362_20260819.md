@@ -1,5 +1,11 @@
 # THE PRIZE — ROUND 362 (long computational run): **the antipodal pencil is NOT T4's extremal, and T4's true margin may be ~0.4 bits rather than 2.85** — a search over pencils at rung 2 (`n = 14,16,18,20`, exact, `p > 10^6`) finds monomial pencils beating the antipodal one at **every** order, by `1.65`–`5.46` bits; the winners decode uniformly: `(x^{s_0+j-1},\,x^{k})` with `j = m/2` — **they read the *middle* elementary symmetric function of the complement** (`h_j(S) = (-1)^je_j(S^c)`, R320), a family the campaign has never studied, versus the crystal's `j = 1`; **`\mathrm{argmax}_j` is the middle in 5 of 5 smooth orders** (`n = 12,16,20,24,28 \Rightarrow j = 3,4,5,6,7`), with family/crystal ratios `3.8, 10.4, 13.2, 16.5` growing in `n`; **random pencils give at most `1` bad `γ`** — all structure is in sparse pencils, as the campaign always claimed; the mitigating discovery is that **collisions collapse the family unpredictably** (`84.6\%` of the family becomes distinct `γ` at `n=16`, `24.5\%` at `n=20`, and **`0.1\%` at `n=18`**), so family size is a very loose bound; but the *gap* between extremal and antipodal bad-`γ` counts is **stable at `2.46` and `2.43` bits** (`n=16, 20`), and extrapolating it to the prize gives `2^{126.6}` against an allowance of `2^{127}` — **a margin of `≈0.4` bits where R331 assumed `2.85`**; consequently **R331's nomination of the antipodal pencil as T4's extremal candidate is retracted**, and R361's obligation T4-b is generalized from `j = 2` to **all `j`, plus the distinct-value image**
 
+> **CORRECTED IN ROUND 364 (2026-08-19).** The pencil landscape measured here fixes `m = n/2`,
+> i.e. `s_0 = n/2`, `k = n/2-2` — rate `1/2 - 2/n`, **not** the prize's rate `1/2`. R364-C shows
+> the `γ`-image is quantised to a grain `n/\gcd(j+1,n)`, which at the middle index is `n` for
+> that shape but **exactly `4`** at the prize's shape (`m = n/2-2`). The "middle pencil beats
+> the antipodal at 4/4 orders" finding is therefore *shape-specific*: re-measured at rate `1/2`
+> the antipodal pencil **wins** at `n = 12, 16` and the gap does not grow.
 **2026-08-19.** Long computational round, at the user's invitation to run hypothesis tests.
 Scripts: `experiments/t4_extremal_search_20260819.py`, `ej_families_20260819.py`,
 `ej_big_20260819.py`. All arithmetic exact over `𝔽_p`, `p ≡ 1 \bmod n`, `p > 10^6` (chosen to

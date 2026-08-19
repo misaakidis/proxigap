@@ -3,6 +3,11 @@
 **2026-08-19.** Successor to `SYNTHESIS_SESSION_331_356_20260819.md`. Seven rounds, one arc, and
 an outcome nobody was looking for.
 
+> **CORRECTED IN ROUND 364 (2026-08-19).** §2 and §3 of this synthesis report the middle-`e`
+> discovery at the shape `m = n/2` (rate `1/2 - 2/n`). At the prize's own shape (rate exactly
+> `1/2`, `m = n/2-2`) the `γ`-image's grain collapses from `n` to `4` and the gain cancels; see
+> `notes/PRIZE_PROOF_ROUND364_20260819.md`. The claim "T4's margin is `≈0.4` bits or negative"
+> is withdrawn.
 > ### **The one paragraph.** The arc began as a re-reading of FRI in the session's new language and ended somewhere else entirely: **the `2.85`-bit safety margin the campaign has quoted since round 111 was measured against the wrong object.** T4's extremal pencil is not the antipodal one; it is a pencil reading the **middle** elementary symmetric function, whose family is built on the **`n` reflection involutions** that R177-B classified in round 177 and that no round since has used. Measured like-for-like, the true extremal beats the antipodal pencil by `0.00, 2.46, 2.43, 4.16` bits at `n = 12,16,20,24` — **already more than the entire margin at `n = 24`** — and the structural count predicts `\log_2(n/4) = 6` bits at `n = 256`, which would make **T4 false** and `δ^*_{\rm mca} = 125/256`. Four new theorems were proved along the way, three of my own claims were retracted, and the deciding computation (`n = 32`) is still running.
 
 ---
