@@ -8,6 +8,12 @@
 > transfer to the prize's rung. R359-A proves the realization half exactly
 > (`|Λ(x^r)| = [x^r]𝒦_n`), and the surviving design claim is one-directional: a `3`-smooth domain
 > is **strictly better for the attacker at rung 1 and never worse at rung 2**.
+>
+> **FURTHER DEFLATED IN ROUND 360.** The radix choice turns out to be **irrelevant to the list
+> challenge's answer**: rung 1 is attacked on *every* domain (R125's product-fiber word,
+> `2^{243.66}`, needs no crystal), and at rung `≥ 2` every domain's family is far below the
+> allowance (`2^{n/4}` two-power vs `2^{n/3}` `3`-smooth — `63` and `42` bits short at `n = 256`).
+> The surviving radix question is confined to the MCA antipodal *pencil* and is unanalysed.
 
 **2026-08-19.** Analytic + computed (`experiments/fri_horizon_radix_20260819.py`). Continues
 R357. Tags: **[cited]**, **[fresh]**, **[corrected]**.
