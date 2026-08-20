@@ -3,6 +3,18 @@
 # Atlas — objects, their signatures and their formulations
 
 
+## `O.K_kernel` — the kernel K(mu_n) of vanishing sums
+
+- **of** ['n'] → the lattice of integer relations among the n-th roots of unity
+- **NOT** the family F_j -- K is the ambient relation module, F_j a locus inside it
+- definition: `FORMAL` at `6e60f7af`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.radical_law | K(mu_n) = K(mu_rad)^{n/rad} | PROVED | LIVE |
+
 ## `O.N_0` — the dirt count N_0(p)
 
 - **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
@@ -42,6 +54,7 @@
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
+| M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
@@ -67,6 +80,7 @@
 | K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, s | PROVED | LIVE |
 | K.lattice.dirt_is_modular | Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1),  | PROVED | LIVE |
 | K.lattice.norm_route_saturated | The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence | PROVED | LIVE |
+| K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptines | PROVED | LIVE |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTR | PROVED | LIVE |
 | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. | DERIV | SUPERSEDED |
 
@@ -91,6 +105,7 @@
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
+| M.two_primes | q is the tree, p is the crystal | PROVED | LIVE |
 
 **Claims**
 
@@ -102,6 +117,7 @@
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
 | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED |
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED |
+| K.coding.one_object_six_languages | The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattic | DERIV | LIVE |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
 
 ## `O.delta_star` — capacity delta*
@@ -144,6 +160,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.residue_was_renamed_not_eliminated | The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only fie | PROVED | LIVE |
+| K.coding.terminal_chain_machine_checked | A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, | THM | LIVE |
 | K.lattice.dichotomy_theorem | Modulo the Keystone: every smooth domain together with an admissible prime either satisfie | DERIV | LIVE |
 
 ## `O.domain` — the smooth domain D = mu_n
@@ -313,6 +330,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE |
+| M.elias_edge | rung 1 IS the Elias edge | PROVED | LIVE |
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
 | M.one_rung | safety at rung a propagates upward to every deeper radius (antitonicity) | THM | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |

@@ -23,6 +23,10 @@
   "gloss": "a configuration that is a union of complete antipodal cells; the torsion locus, and the stratum the crystal counts",
   "name": "cell-closedness"
  },
+ "C.certify_absence": {
+  "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
+  "name": "certifying absence"
+ },
  "C.correlated_agreement": {
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
@@ -42,6 +46,10 @@
  "C.gram_convexity": {
   "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
   "name": "Gram / convexity counting"
+ },
+ "C.information_crystal": {
+  "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
+  "name": "the information crystal"
  },
  "C.joukowski": {
   "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",
@@ -78,6 +86,14 @@
  "C.peeling": {
   "gloss": "fibring a family by splitting the configuration into its antipodal pairs and its pair-free core, so every family is graded by core size",
   "name": "peeling over pair-free cores"
+ },
+ "C.power_map": {
+  "gloss": "the fold read dynamically: a full shift, lossless, with no attractor -- the opposite of a dissipative system",
+  "name": "the fold as a power map"
+ },
+ "C.radical_law": {
+  "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",
+  "name": "the radical law"
  },
  "C.reciprocity": {
   "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",

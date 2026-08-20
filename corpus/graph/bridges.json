@@ -1,4 +1,51 @@
 {
+ "B.coding_dynamics.lorenz": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "fence": "WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics.",
+  "provenance": [
+   {
+    "commit": "727c4273",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND348_20260819.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The fold resembles a chaotic map, so dissipative-chaos tools should apply."
+ },
+ "B.coding_dynamics.power_map": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "727c4273",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND348_20260819.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The fold IS a power map on the domain: full shift, lossless, no attractor."
+ },
+ "B.coding_graph.sperner": {
+  "domains": [
+   "D.coding",
+   "D.graph"
+  ],
+  "provenance": [
+   {
+    "commit": "bd2a5e51",
+    "date": "2026-08-19",
+    "file": "GRAPH_PRIZE.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The free orbit of every cell is its own Sperner layer, putting the census in an extremal-combinatorics frame."
+ },
  "B.coding_lattice.ntru": {
   "domains": [
    "D.coding",
@@ -65,5 +112,21 @@
   ],
   "type": "ISOMORPHISM",
   "what": "The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first. Tree depth and digit depth are one coordinate."
+ },
+ "B.coding_physics.crystal": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it.",
+  "provenance": [
+   {
+    "commit": "c062174a",
+    "date": "2026-08-19",
+    "file": "THE_ADDRESS_ROWS.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The configuration read as a crystal: species, orders, partition functions, Bragg peaks, forbidden symmetries."
  }
 }

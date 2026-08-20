@@ -262,6 +262,38 @@
   "status": "PROVED",
   "verified_how": "the AM-GM equality case"
  },
+ "K.lattice.prize_is_certified_absence": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "says exactly which lattice tools apply and which (smoothing) must be refused",
+  "provenance": [
+   {
+    "commit": "3b05c083",
+    "date": "2026-08-19",
+    "file": "LATTICE_TRANSFER.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness.",
+  "status": "PROVED",
+  "verified_how": "349's three-register reading"
+ },
  "K.lattice.ring_sis_not_ntru": {
   "concepts": [],
   "domains": [
@@ -285,6 +317,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3b05c083",
+    "date": "2026-08-19",
+    "file": "LATTICE_TRANSFER.md"
    }
   ],
   "read_depth": "NOTE",

@@ -427,6 +427,33 @@
   },
   "verified_how": "369"
  },
+ "M.radical_law": {
+  "area": "digital",
+  "expr": "K(mu_n) = K(mu_rad)^{n/rad}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "every n; rad = the squarefree radical. Proved by a Galois degree count",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "6e60f7af",
+    "date": "2026-08-19",
+    "file": "INFORMATION_CRYSTALS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": "O.K_kernel",
+   "n": {
+    "range": "any n",
+    "role": "order"
+   }
+  },
+  "verified_how": "352-A; enumerator form verified on 13 orders"
+ },
  "M.reciprocity": {
   "area": "digital",
   "expr": "e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS",

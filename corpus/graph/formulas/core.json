@@ -128,6 +128,29 @@
   },
   "verified_how": "a negative theorem: no design-theoretic argument can finish"
  },
+ "M.elias_edge": {
+  "area": "core",
+  "expr": "rung 1 IS the Elias edge",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the one-rung collapse coincides with the Elias-Bassalygo boundary -- the design coincidence, in its third independent appearance",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "5d6d9edf",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung"
+  },
+  "verified_how": "341"
+ },
  "M.expected_overlap": {
   "area": "core",
   "expr": "E[overlap] = s^2/n for random sets of size s",

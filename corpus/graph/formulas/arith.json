@@ -88,5 +88,32 @@
    }
   },
   "verified_how": "classical; cyclotomic factorisation"
+ },
+ "M.two_primes": {
+  "area": "arith",
+  "expr": "q is the tree, p is the crystal",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the two primes do different jobs and are blind to each other: q (over 2) carries the tree and the digits, p carries the arithmetic accidents",
+  "kind": "DEFINITION",
+  "provenance": [
+   {
+    "commit": "d594337d",
+    "date": "2026-08-19",
+    "file": "GRAPH_PRIZE.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "336"
  }
 }

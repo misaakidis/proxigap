@@ -319,3 +319,56 @@ and getting it wrong would have deleted a correct identity from the live graph.
 - `M.grain` and `M.ladder_count` gained their originating attestations (R364,
   R365) — both were banked from `LANDING_DIGITAL` in the spine and now reach back
   to where they were derived.
+
+---
+
+## Batch 5 — `809b5ab` (R355) → `9a70cb5` (synthesis 303-325) — 2026-08-20
+
+45 commits, a third of them Lean development. **+4 formulas, +4 claims, +4
+bridges, +3 domains, +1 object, +4 concepts.**
+
+### This is the range the unification lives in
+
+Three new domains registered — `D.physics`, `D.dynamics`, `D.graph` — because
+R342–350 is where the program deliberately reached outward, and the spine (built
+from `LANDING_DIGITAL`, a deliberately narrow re-founding) had no vocabulary for
+any of it. **The registries being open is what made this batch possible**; a
+fixed six-domain list would have forced this material into the wrong bucket or
+dropped it.
+
+**Four bridges, and two of them are fences** — which is the point of typing them:
+
+| bridge | type | why |
+|---|---|---|
+| `B.coding_dynamics.power_map` | ISOMORPHISM | the fold *is* a power map: full shift, lossless, no attractor |
+| `B.coding_graph.sperner` | SHARED-MECHANISM | every cell's free orbit is its own Sperner layer |
+| `B.coding_physics.crystal` | **ANALOGY, fenced** | vocabulary only — barred from theorem hypotheses, and there are zero occurrences of "crystal" in the Lean development |
+| `B.coding_dynamics.lorenz` | **ANALOGY, fenced** | wrong bridge: ours is *anti*-Lorenz, so dissipative-chaos tools import nothing, and R348 proved the naive mixing form false |
+
+The Lorenz entry is the pattern worth keeping: a cross-domain reading that looks
+compelling, was tested, and failed. Deleted it gets re-invented; recorded with its
+fence it stays dead, and the round even names the live replacement — the
+*parameter* problem rather than the dynamics.
+
+### On the unification itself
+
+`K.coding.one_object_six_languages` records THE_UNIFICATION's claim — six
+languages for one object — with the author's own framing that this is **a table of
+contents, not a source of deductions**. The code-crystal coda is fenced as
+explicit speculation in the commit itself. That self-fencing is the ideal case:
+recorded, not inferred.
+
+### Also banked
+
+- `M.radical_law` (R352) — `K(mu_n) = K(mu_rad)^{n/rad}` by Galois degree count,
+  verified on 13 orders. Reduces every order to its squarefree part, and feeds
+  `M.exotic_dichotomy` from batch 4.
+- `M.elias_edge` (R341) — rung 1 *is* the Elias edge, the design coincidence in
+  its third independent appearance.
+- `K.lattice.prize_is_certified_absence` (R349) — the field question in four
+  registers (l∞-SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack),
+  every one of them **certifying absence rather than proving hardness**. That is
+  what says which lattice tools apply and which (smoothing) must be refused.
+- `K.coding.terminal_chain_machine_checked` — the `terminal-lean` development
+  across five review rounds, with the Definition-2.8 bridge *proved* rather than
+  assumed.

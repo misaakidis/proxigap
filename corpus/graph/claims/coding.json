@@ -447,6 +447,18 @@
     ],
     "standing": "LIVE",
     "to": "M.spread_lemma"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "5d6d9edf",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.elias_edge"
    }
   ],
   "holds_in": [
@@ -703,6 +715,40 @@
   "status": "PROVED",
   "verified_how": "derived from the octave ratio"
  },
+ "K.coding.one_object_six_languages": {
+  "concepts": [
+   "C.information_crystal"
+  ],
+  "domains": [
+   "D.coding",
+   "D.physics",
+   "D.lattice",
+   "D.dynamics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "tells you which vocabulary to read a result in, and forbids arguing from the analogy",
+  "provenance": [
+   {
+    "commit": "f895d6fd",
+    "date": "2026-08-19",
+    "file": "HANDOFF_COMPLETE_THE_PROOF.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattice, physical and dynamical -- and the unification is a table of contents rather than a source of deductions.",
+  "status": "DERIV",
+  "verified_how": "THE_UNIFICATION.md; the code-crystal coda is fenced by its own author as explicit speculation"
+ },
  "K.coding.one_rung_suffices": {
   "concepts": [
    "C.antitonicity"
@@ -774,6 +820,11 @@
     "commit": "56e1c317",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND370_20260819.md"
+   },
+   {
+    "commit": "d11d0414",
+    "date": "2026-08-19",
+    "file": "terminal-lean/README.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -964,6 +1015,11 @@
     "commit": "b67ba50c",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND366_20260819.md"
+   },
+   {
+    "commit": "5d6d9edf",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -997,6 +1053,43 @@
   "states": "M.expected_overlap",
   "status": "PROVED",
   "verified_how": "a negative theorem"
+ },
+ "K.coding.terminal_chain_machine_checked": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "323051da",
+      "date": "2026-08-19",
+      "file": "terminal-lean/TerminalLean/Basic.lean"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.one_rung"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "the machine-checked floor under the terminal chain",
+  "provenance": [
+   {
+    "commit": "323051da",
+    "date": "2026-08-19",
+    "file": "terminal-lean/TerminalLean/Basic.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
+  "status": "THM",
+  "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [

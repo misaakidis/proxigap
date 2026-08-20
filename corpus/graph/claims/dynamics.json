@@ -1,0 +1,34 @@
+{
+ "K.dynamics.fold_is_a_lossless_power_map": {
+  "concepts": [
+   "C.power_map",
+   "C.fold"
+  ],
+  "domains": [
+   "D.dynamics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_dynamics.lorenz"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "closes the chaos analogy as a source and reopens it as a parameter problem",
+  "provenance": [
+   {
+    "commit": "727c4273",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND348_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Dynamically the fold is a power map: a full shift, lossless, with no attractor -- anti-Lorenz. That is why the skeleton is solvable, and it is why Lorenz-style chaos imports nothing.",
+  "status": "PROVED",
+  "verified_how": "348; the naive mixing form was proved FALSE in the same round"
+ }
+}

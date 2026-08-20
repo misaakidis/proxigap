@@ -205,7 +205,7 @@ N_0 <= 2^26.4
 - regimes: G.prize
 - verified: 386-C, itself correcting 385-B's 2^126 slip
 - derivations: 1 path(s), **1 independent**
-  - [M.dirt_observable] via C.markov_prime_counting
+  - [M.two_primes] via C.total_ramification → [M.dirt_observable] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dirt_observable`
@@ -217,7 +217,31 @@ N_0 <= 2^26.4
 - holds when: unconditional. Xi_p is the per-prime dirt observable
 - regimes: G.smooth
 - verified: 386-A; corrects 385's citation
+- derivations: 1 path(s), **1 independent**
+  - [M.two_primes] via C.total_ramification
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
+
+### `M.duplication`
+
+```
+<T, T~> = p * 2^{-64} exact;  the signed stratum is 0
+```
+- IDENTITY, PROVED
+- holds when: the duplication identity on the shifted spike set
+- regimes: G.prize
+- verified: 340, consolidating the Half-A chain 281-340
+- `0ee85491` HANDOFF_COMPLETE_THE_PROOF.md
+
+### `M.elias_edge`
+
+```
+rung 1 IS the Elias edge
+```
+- IDENTITY, PROVED
+- holds when: the one-rung collapse coincides with the Elias-Bassalygo boundary -- the design coincidence, in its third independent appearance
+- regimes: G.smooth
+- verified: 341
+- `5d6d9edf` notes/PRIZE_PROOF_ROUND341_20260819.md
 
 ### `M.engine`
 
@@ -254,6 +278,8 @@ K(mu_n) has exotics  <=>  n has at least 3 distinct prime factors
 - holds when: the kernel of vanishing sums; at n = 2^k there are NO exotics, which is why the 2-power case is the clean one
 - regimes: G.general
 - verified: 356-A gives an explicit line-free construction for every such n; the odd 3-prime case settled at r=105 with a minimal size-14 certificate verified three ways
+- derivations: 1 path(s), **1 independent**
+  - [M.radical_law] via C.radical_law,C.vanishing_sums
 - `5db284b0` INFORMATION_CRYSTALS.md
 
 ### `M.expected_overlap`
@@ -634,6 +660,17 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
   - [M.inverse_set_identity] via C.reciprocity → [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.radical_law`
+
+```
+K(mu_n) = K(mu_rad)^{n/rad}
+```
+- IDENTITY, PROVED
+- holds when: every n; rad = the squarefree radical. Proved by a Galois degree count
+- regimes: G.general
+- verified: 352-A; enumerator form verified on 13 orders
+- `6e60f7af` INFORMATION_CRYSTALS.md
+
 ### `M.reciprocity`
 
 ```
@@ -713,6 +750,17 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
 - regimes: G.smooth
 - verified: classical; cyclotomic factorisation
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.two_primes`
+
+```
+q is the tree, p is the crystal
+```
+- DEFINITION, PROVED
+- holds when: the two primes do different jobs and are blind to each other: q (over 2) carries the tree and the digits, p carries the arithmetic accidents
+- regimes: G.smooth
+- verified: 336
+- `d594337d` GRAPH_PRIZE.md
 
 ### `M.weight_floor`
 

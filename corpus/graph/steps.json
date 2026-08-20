@@ -528,5 +528,42 @@
    "C.peeling",
    "C.pair_free"
   ]
+ },
+ {
+  "from": [
+   "M.radical_law"
+  ],
+  "provenance": [
+   {
+    "commit": "6e60f7af",
+    "date": "2026-08-19",
+    "file": "INFORMATION_CRYSTALS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exotic_dichotomy",
+  "verified_how": "the radical law reduces every order to its squarefree part",
+  "via": [
+   "C.radical_law",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.two_primes"
+  ],
+  "provenance": [
+   {
+    "commit": "d594337d",
+    "date": "2026-08-19",
+    "file": "GRAPH_PRIZE.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_observable",
+  "verified_how": "p carries the accidents, q the tree",
+  "via": [
+   "C.total_ramification"
+  ]
  }
 ]

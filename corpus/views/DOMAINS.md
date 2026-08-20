@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 31 claim(s)
+- 34 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,7 +19,7 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 2 claim(s)
+- 3 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
@@ -27,17 +27,35 @@ Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric th
 
 - 8 claim(s)
 
+## `D.dynamics` — dynamical systems / arithmetic chaos
+
+shifts, power maps, attractors, parameter problems. Reached for when asking what kind of map the fold is.
+
+- 2 claim(s)
+
+## `D.graph` — extremal combinatorics
+
+Sperner layers, antichains, orbit structure on the cell lattice.
+
+- 0 claim(s)
+
 ## `D.lattice` — lattice cryptography
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 11 claim(s)
+- 13 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
 - 6 claim(s)
+
+## `D.physics` — statistical physics
+
+partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
+
+- 1 claim(s)
 
 ## Regimes
 
@@ -52,7 +70,11 @@ q-adic valuation, the ultrametric, digit expansions, the tree.
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
+| B.coding_dynamics.lorenz | ANALOGY | D.coding ↔ D.dynamics | The fold resembles a chaotic map, so dissipative-chaos tools should apply. | WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics. |
+| B.coding_dynamics.power_map | ISOMORPHISM | D.coding ↔ D.dynamics | The fold IS a power map on the domain: full shift, lossless, no attractor. |  |
+| B.coding_graph.sperner | SHARED-MECHANISM | D.coding ↔ D.graph | The free orbit of every cell is its own Sperner layer, putting the census in an  |  |
 | B.coding_lattice.ntru | ANALOGY | D.coding ↔ D.lattice | TIV resembles NTRU — a short vector in a ring — and it is not one. | WRONG-BRIDGE. Ours is a rank-1 ideal, NTRU a rank-2 module, so overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP do NOT transfer. Recorded so the resemblance is not re-used. |
 | B.coding_lattice.same_condition | SHARED-MECHANISM | D.coding ↔ D.lattice | FRI needs n \| p-1; SWIFFT needs q = 1 mod 2n. The SAME condition — which is why  |  |
 | B.coding_lattice.tiv_is_ringsis | ISOMORPHISM | D.coding ↔ D.lattice | The program's whole characteristic-p dependence IS one Ring-SIS instance: a shor |  |
 | B.coding_padic.fold_is_the_tree | ISOMORPHISM | D.coding ↔ D.padic | The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certifica |  |
+| B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |

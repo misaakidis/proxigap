@@ -1,4 +1,20 @@
 {
+ "O.K_kernel": {
+  "defined_at": {
+   "commit": "6e60f7af",
+   "date": "2026-08-19",
+   "file": "INFORMATION_CRYSTALS.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the kernel K(mu_n) of vanishing sums",
+  "signature": {
+   "NOT": "the family F_j -- K is the ambient relation module, F_j a locus inside it",
+   "of": [
+    "n"
+   ],
+   "returns": "the lattice of integer relations among the n-th roots of unity"
+  }
+ },
  "O.N_0": {
   "defined_at": {
    "commit": "d98f1006",

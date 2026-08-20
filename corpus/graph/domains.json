@@ -15,6 +15,14 @@
   "gloss": "Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.",
   "name": "cyclotomic arithmetic"
  },
+ "D.dynamics": {
+  "gloss": "shifts, power maps, attractors, parameter problems. Reached for when asking what kind of map the fold is.",
+  "name": "dynamical systems / arithmetic chaos"
+ },
+ "D.graph": {
+  "gloss": "Sperner layers, antichains, orbit structure on the cell lattice.",
+  "name": "extremal combinatorics"
+ },
  "D.lattice": {
   "gloss": "ideal lattices, Ring-SIS, SWIFFT, short-vector questions.",
   "name": "lattice cryptography"
@@ -22,5 +30,9 @@
  "D.padic": {
   "gloss": "q-adic valuation, the ultrametric, digit expansions, the tree.",
   "name": "p-adic / ultrametric analysis"
+ },
+ "D.physics": {
+  "gloss": "partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.",
+  "name": "statistical physics"
  }
 }
