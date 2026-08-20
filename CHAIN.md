@@ -120,6 +120,12 @@ builder's reachable set at the verifier's resolution; **M4 = the binding propert
 a commitment**. The transfer matrices collapse to **one self-similar matrix**; M4 = its
 block-diagonality.
 
+**Revision (q), same day.** Round 448 (user directive: O1 without combinatorics): **B60** —
+binding by the product formula: E1 polygon separation, E2 Kronecker (*symmetries are exactly the
+valuation-neutral moves*, proved), E3 the census as a closed recursion. The remaining membrane
+is archimedean neutrality — **the flatness problem — where O1 and O2 merge into one elementary
+question**: a bounded algebraic object neutral at every place is torsion.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -785,6 +791,26 @@ verifier's resolution; the pair asymmetries are the two ends' native behavior.
 Consequence: the per-level transfer matrices of B58 are **one self-similar matrix** (shrinking
 with level); the census is its telescoping power; **M4 = block-diagonality of a single
 matrix.** ⟨R447⟩
+
+**B60 · O1 without combinatorics: binding by the product formula** `[E2 P; E1/E3 routes; the
+∞-bridge O]` O1 restated as three mechanism-statements — no lists, no casework, no matrices:
+> **E1 (separation)**: the certificate's Newton polygon separates tree levels strictly except on
+> the **valuation-neutral locus** (𝔮-side from B3/B21/B42) — where it separates, the first
+> discrepancy survives to the root: no collision, by ultrametric arithmetic alone.
+> **E2 (Kronecker)** `[P]`: the 2-move, ε-move and cell moves each cost at their own place;
+> **only rotations cost nothing anywhere** — the only units of `ℤ[ζ]` flat at every archimedean
+> place are roots of unity. *Symmetries are exactly the valuation-neutral moves; binding is the
+> product formula.*
+> **E3 (recursion)**: every tie mechanism renormalizes (B44/B54/B57), so the census obeys a
+> closed recursion `census(n) = orbit-count(n) + f(census(n/2))` — the dual list is *generated*,
+> never enumerated.
+
+**The bridge — and the merger of O1 with O2**: the remaining content is that a collision forces
+archimedean neutrality of its intermediate ratios — which is C4's equality case, the
+**flatness problem** (R404/R405's recurring object), i.e. K3's boundary. **O1 and O2 converge on
+one elementary question: a bounded algebraic object, valuation-neutral at every place, is
+torsion** — Kronecker proved, the forcing of its hypotheses open. The combinatorial form of O1
+stays as fallback and machine harness; the E-form is paper-grade. ⟨R448⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
