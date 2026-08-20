@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 39 claim(s)
+- 40 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -25,13 +25,13 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 9 claim(s)
+- 10 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
 shifts, power maps, attractors, parameter problems. Reached for when asking what kind of map the fold is.
 
-- 2 claim(s)
+- 3 claim(s)
 
 ## `D.graph` — extremal combinatorics
 
@@ -86,4 +86,5 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 | B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
+| B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistr |  |
 | B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for |  |

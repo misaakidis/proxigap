@@ -364,6 +364,18 @@
     ],
     "standing": "LIVE",
     "to": "M.crystal_count"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "8196f558",
+      "date": "2026-08-17",
+      "file": "notes/PRIZE_PROOF_ROUND205_20260817.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_fiber_pure"
    }
   ],
   "holds_in": [
@@ -495,6 +507,35 @@
   "statement": "At n = 512 the antipodal pencil alone already exceeds the allowance, so safety at (n-kappa-2)/n is outright false there.",
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
+ },
+ "K.coding.gate_era_correction_density": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "a rate to expect when reading anything from this range: assume the next round revised it",
+  "provenance": [
+   {
+    "commit": "a9a13354",
+    "date": "2026-08-17",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold, a factor-2 conflation, a void softening, a scope error and a sign-versus-field-condition confusion all inside R210-231.",
+  "status": "DERIV",
+  "verified_how": "R210 (R197's 2^230 mis-graded), R214 (factor-2 conflation), R227 (R218's 32-bit softening VOID), R231 (R228-230 scope), R213 (sign vs field condition)"
  },
  "K.coding.infinity_is_exhausted_not_weak": {
   "concepts": [

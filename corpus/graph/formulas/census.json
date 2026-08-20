@@ -184,6 +184,30 @@
   },
   "verified_how": "four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal"
  },
+ "M.crystal_fiber_pure": {
+  "area": "census",
+  "expr": "the Phi-fibre of the crystal is pure, unconditionally",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "no field input, no genericity assumption",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "8196f558",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND205_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "crystal": "O.crystal"
+  },
+  "verified_how": "Theorem 205-B"
+ },
  "M.crystal_involutions": {
   "area": "census",
   "expr": "exactly 129 crystals = antipode + 128 even reflections",
@@ -459,6 +483,32 @@
    }
   },
   "verified_how": "one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)"
+ },
+ "M.parseval_bound": {
+  "area": "census",
+  "expr": "N(g) <= sqrt(P2(g)), exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "character orthogonality plus Cauchy-Schwarz, with phases KEPT (not bounded away)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "bea8043b",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND239_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Theorem 239, the Parseval theorem"
  },
  "M.pencil_realization": {
   "area": "census",

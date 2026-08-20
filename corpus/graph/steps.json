@@ -637,5 +637,62 @@
   "via": [
    "C.antitonicity"
   ]
+ },
+ {
+  "from": [
+   "M.valuation_is_tree_metric"
+  ],
+  "provenance": [
+   {
+    "commit": "372e934b",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND208_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.merkle_depth",
+  "verified_how": "the entry valuation and the tree depth are the same distance",
+  "via": [
+   "C.ultrametric",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.graeffe"
+  ],
+  "provenance": [
+   {
+    "commit": "594cf117",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND242_20260818.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.half_adder",
+  "verified_how": "root-squaring is what squaring-is-doubling does to the generating polynomial",
+  "via": [
+   "C.graeffe",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.cube_local_max"
+  ],
+  "introduces_hypothesis": "LOCAL maximality only -- R190-A is not a global statement",
+  "provenance": [
+   {
+    "commit": "3e1a0a42",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND190_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the crystal as the dispersion extremal",
+  "via": [
+   "C.dispersion"
+  ]
  }
 ]

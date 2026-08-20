@@ -478,3 +478,56 @@ exactly at `x = 1/2`, which is a **Lee–Yang transition**, and the campaign's
 weight `q = 0.5` sits on it. Banked as SHARED-MECHANISM rather than ANALOGY —
 this explains *why the half is the extremal point* rather than merely resembling
 a physical phenomenon.
+
+---
+
+## Batch 8 — `594cf11` (R242) → `3e1a0a4` (R190) — 2026-08-20
+
+55 commits, the **gate / crystal-fibre / Siegel-unit / adelic** era.
+**+6 formulas, +2 claims, +1 bridge, +4 concepts, and the first quarantine entry.**
+
+### The orthogonal case, handled as the plan says
+
+This is the first range the spine can neither confirm nor retire.
+`LANDING_DIGITAL`'s omission list **names** the window/cylinder/gravity taxonomy,
+the codeword-routing detour, prime-counting Markov, design counting and sporadics
+— it says nothing about the gate chain. So Gate 2 returns "orthogonal", which the
+plan calls the dangerous case.
+
+Handled as written: **bank the self-contained mathematics, quarantine the
+chain-as-a-whole.** Six identities went in live because each stands alone and
+nothing later contradicts them:
+
+- `M.valuation_is_tree_metric` (208-A) — `v(ζ^a − ζ^b) = 2^{v₂(a−b)}`. **The
+  entry valuations *are* the dyadic tree metric**: the arithmetic and the tree are
+  one distance, not two. This is the ancestor of the spine's `M.merkle_depth`, now
+  stepped.
+- `M.graeffe` (242) — the Pell norm **is** the root-squaring transform, so the
+  descent is classical Graeffe rather than a new operation. Stepped into
+  `M.half_adder`: root-squaring is what squaring-is-doubling does to the
+  generating polynomial.
+- `M.parseval_bound` (239), `M.dispersion_torus` (196-A, Dirichlet's unit theorem
+  supplying the topology), `M.cube_local_max` (190-A, **local** maximality only —
+  recorded as the step's hypothesis), `M.crystal_fiber_pure` (205-B).
+
+The quarantine entry states the question that would settle it: **are R224's "two
+gates" the same obligations as `LANDING_DIGITAL`'s Keystone and TIV, or different
+ones?** — and names where to look (R417, the merge commit that adopted
+`LANDING_DIGITAL`). That is a commit I have already passed, so this is resolvable
+without waiting.
+
+### A rate worth knowing before reading this range
+
+`K.coding.gate_era_correction_density`: R210–231 corrects itself roughly every
+third round — a mis-graded 2^230 threshold, a factor-2 conflation, a *void* 32-bit
+softening, a scope error, and a sign-versus-field-condition confusion. Banked as a
+claim because it is the honest reading instruction for the whole era: **assume the
+next round revised it.**
+
+### And one genuine unification
+
+`K.cyclotomic.both_halves_live_in_one_group` (R219): every object in both halves
+lives in the **cyclotomic Siegel units**, and R221 identifies both completions of
+that group as the Chambert–Loir adelic equidistribution setting. The 187–211
+synthesis counts twenty-six proved reductions ending there. Bridged
+`D.cyclotomic ↔ D.dynamics` as SHARED-MECHANISM.

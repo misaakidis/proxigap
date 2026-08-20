@@ -4,11 +4,11 @@
  "backfill": {
   "_comment": "Walking HEAD -> genesis, newest first, so every correction is read before the thing it corrects. 'cursor' is the OLDEST commit parsed so far; the next batch is the commits immediately older than it. Done when cursor == target.",
   "started_from_head": "bdd0790",
-  "cursor": "a69c791",
+  "cursor": "3e1a0a4",
   "target": "d083cd1",
   "commits_total": 3669,
-  "commits_processed": 258,
-  "commits_remaining": 3411
+  "commits_processed": 313,
+  "commits_remaining": 3356
  },
  "incremental": {
   "_comment": "For runs AFTER the backfill completes. New commits land on top of a corpus that already holds all their history, so they are processed FORWARD, oldest-first, from this watermark to the new HEAD. A new commit that retracts something applies the retraction to the node that already exists - which is why forward is correct here and wrong for the backfill.",
@@ -16,7 +16,7 @@
   "watermark_date": "2026-08-20"
  },
  "phase": "2-traversal",
- "batch": 8,
+ "batch": 9,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -24,24 +24,24 @@
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": 10,
  "counts": {
-  "claims": 55,
-  "formulas": 75,
-  "steps": 34,
+  "claims": 57,
+  "formulas": 81,
+  "steps": 37,
   "objects": 20,
-  "concepts": 41,
+  "concepts": 45,
   "domains": 10,
   "regimes": 4,
-  "bridges": 11,
+  "bridges": 12,
   "questions": 3,
   "literature": 3,
-  "quarantined": 0,
+  "quarantined": 1,
   "closed": 12
  },
  "saturation": {
-  "new_claims_last_batch": 4,
+  "new_claims_last_batch": 2,
   "consecutive_dry_batches": 0,
   "bound_that_ended_batch": "commits",
-  "note": "R306-316 is the quantum divergence, closed TERMINAL; R288-305 is the selection-problem era"
+  "note": "first orthogonal range: gate chain quarantined, its self-contained identities banked live"
  },
  "open_contradictions": [],
  "deferred": [
@@ -56,6 +56,10 @@
   {
    "what": "R425-D's superseded dirt figure: R386 CLOSED (M.dirt_demand_26_4)",
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached"
+  },
+  {
+   "what": "quarantine: the gate chain (R190-242) vs the digital re-founding",
+   "action": "read R417 (5d11286), the merge commit that adopted LANDING_DIGITAL, and decide whether R224's two gates are the Keystone + TIV or different obligations"
   }
  ]
 }

@@ -4,4 +4,6 @@
 
 *Each entry names the question that would settle it. A smaller trustworthy corpus beats a larger uncertain one.*
 
-*(none yet)*
+| subject | why | question that settles it | commit |
+|---|---|---|---|
+| the gate / band / crystal-fibre / Siegel-unit / adelic chain of rounds | GATE 2, THE ORTHOGONAL CASE. LANDING_DIGITAL's omission list does not  | Does the digital re-founding SUPERSEDE the gate chain, or run beside i | 0e1acc6f |

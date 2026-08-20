@@ -15,6 +15,12 @@
 |---|---|---|---|
 | M.radical_law | K(mu_n) = K(mu_rad)^{n/rad} | PROVED | LIVE |
 
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.cyclotomic.both_halves_live_in_one_group | Every object in both halves of the chain lives in a single group: the cyclotomic Siegel un | PROVED | LIVE |
+
 ## `O.N_0` — the dirt count N_0(p)
 
 - **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
@@ -57,6 +63,7 @@
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
+| M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
@@ -106,7 +113,9 @@
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
 | M.census_exponent | X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d)) | PROVED | LIVE |
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
+| M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.crystal_involutions | exactly 129 crystals = antipode + 128 even reflections | PROVED | LIVE |
+| M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
@@ -121,6 +130,7 @@
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal | MEASURED | LIVE |
 | K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit w | PROVED | TERMINAL |
 | K.coding.crystal_classified_unconditionally | The crystal is classified unconditionally in two lines, by cancellation rather than averag | PROVED | LIVE |
+| K.coding.gate_era_correction_density | The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold | DERIV | LIVE |
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
 | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED |
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED |
@@ -265,6 +275,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.census_map | #{bad gamma} = \|Phi(F_j)\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
+| M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE |
 | M.keystone_bound | \|F_j\| <= sum_{C horizon} 2^{\|A(C)\| - rho(C)} | DERIV | LIVE |
 | M.pinned_count | \|F_j\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE |

@@ -1,4 +1,37 @@
 {
+ "K.cyclotomic.both_halves_live_in_one_group": {
+  "concepts": [
+   "C.siegel_units",
+   "C.equidistribution"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.dynamics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.cyclotomic_dynamics.equidistribution"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.K_kernel",
+  "payoff": "one algebraic home for objects that had looked unrelated",
+  "provenance": [
+   {
+    "commit": "91297bad",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND219_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every object in both halves of the chain lives in a single group: the cyclotomic Siegel units. The two completions of that group are where the analytic chain terminates, as adelic equidistribution.",
+  "status": "PROVED",
+  "verified_how": "R219's unified chain; R221 identifies both completions as the Chambert-Loir setting, and the synthesis of 187-211 counts twenty-six proved reductions ending there"
+ },
  "K.cyclotomic.coarse_statistics_blind": {
   "concepts": [
    "C.total_ramification"

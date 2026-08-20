@@ -160,6 +160,21 @@
   "type": "ANALOGY",
   "what": "The code is a one-qubit projector and FRI is the de-entangled QFT."
  },
+ "B.cyclotomic_dynamics.equidistribution": {
+  "domains": [
+   "D.cyclotomic",
+   "D.dynamics"
+  ],
+  "provenance": [
+   {
+    "commit": "5b3bc1bb",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND221_20260817.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement."
+ },
  "B.lattice_factoring.nfs": {
   "domains": [
    "D.lattice",

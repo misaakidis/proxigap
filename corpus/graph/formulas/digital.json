@@ -197,6 +197,29 @@
   },
   "verified_how": "the FRI tower and the pencil address are the same shift register"
  },
+ "M.graeffe": {
+  "area": "digital",
+  "expr": "the Pell norm IS the root-squaring (Graeffe) transform",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the descent theorem, computed: M_K = prod of squared roots, so the descent is classical root-squaring rather than a new operation",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "594cf117",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND242_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "242, computed"
+ },
  "M.half_adder": {
   "area": "digital",
   "expr": "h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r",

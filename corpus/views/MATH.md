@@ -12,9 +12,10 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - holds when: exponential in n; 2^23.7 at n = 256
 - regimes: G.smooth
 - verified: Stirling
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.cube_local_max] via C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -116,8 +117,9 @@ e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/
 - holds when: j odd, so m-j is odd and only ODD s survive the convolution. Different pencils are different FIR taps on the same folded signal
 - regimes: G.smooth
 - verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
+  - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.census_exponent`
@@ -176,11 +178,23 @@ s^2 > n(s-1) is FALSE for every constant rate
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
-- derivations: 2 path(s), **2 independent**
+- derivations: 3 path(s), **3 independent**
   - [M.census_exponent] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing
+  - [M.cube_local_max] via C.dispersion
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
+
+### `M.crystal_fiber_pure`
+
+```
+the Phi-fibre of the crystal is pure, unconditionally
+```
+- IDENTITY, PROVED
+- holds when: no field input, no genericity assumption
+- regimes: G.smooth
+- verified: Theorem 205-B
+- `8196f558` notes/PRIZE_PROOF_ROUND205_20260817.md
 
 ### `M.crystal_involutions`
 
@@ -192,6 +206,17 @@ exactly 129 crystals = antipode + 128 even reflections
 - regimes: G.prize
 - verified: 246, inventory completed
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
+
+### `M.cube_local_max`
+
+```
+the cube is a strict local maximum of the dispersion problem, at every temperature
+```
+- INEQUALITY, PROVED
+- holds when: every temperature; a local statement, not a global one
+- regimes: G.smooth
+- verified: Theorem 190-A
+- `3e1a0a42` notes/PRIZE_PROOF_ROUND190_20260817.md
 
 ### `M.digital_theorem`
 
@@ -216,9 +241,10 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.dirt_demand_26_4` — **SUPERSEDED**
@@ -248,6 +274,17 @@ N_0 <= 2^26.4
   - [M.two_primes] via C.total_ramification
   - [M.one_vector_one_prime] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
+
+### `M.dispersion_torus`
+
+```
+the dispersion moduli is a COMPACT TORUS
+```
+- IDENTITY, PROVED
+- holds when: Dirichlet's unit theorem supplies the topology
+- regimes: G.general
+- verified: Theorem 196-A
+- `1a116d07` notes/PRIZE_PROOF_ROUND196_20260817.md
 
 ### `M.duplication`
 
@@ -365,8 +402,9 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
 - holds when: cell-paired configurations only; the pencil index HALVES as the domain folds
 - regimes: G.smooth
 - verified: the FRI tower and the pencil address are the same shift register
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
+  - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.four_ceilings`
@@ -390,6 +428,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.graeffe`
+
+```
+the Pell norm IS the root-squaring (Graeffe) transform
+```
+- IDENTITY, PROVED
+- holds when: the descent theorem, computed: M_K = prod of squared roots, so the descent is classical root-squaring rather than a new operation
+- regimes: G.smooth
+- verified: 242, computed
+- `594cf117` notes/PRIZE_PROOF_ROUND242_20260818.md
 
 ### `M.graham_sloane_window`
 
@@ -423,8 +472,9 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
 - holds when: mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry
 - regimes: G.smooth
 - verified: the odd multiplicities ARE the carry bits
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.butterfly] via C.butterfly,C.frobenius
+  - [M.graeffe] via C.graeffe,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.half_line_theorem`
@@ -599,6 +649,8 @@ v_q(1 - zeta_{2^a}) = n/2^a
 - holds when: n = 2^k; q the prime over 2
 - regimes: G.smooth
 - verified: antipodal points are the closest pairs, generic points the farthest
+- derivations: 1 path(s), **1 independent**
+  - [M.valuation_is_tree_metric] via C.ultrametric,C.fold
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.movable`
@@ -698,6 +750,17 @@ ord_u(x^c - 1) = lowbit(c)
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.parseval_bound`
+
+```
+N(g) <= sqrt(P2(g)), exactly
+```
+- INEQUALITY, PROVED
+- holds when: character orthogonality plus Cauchy-Schwarz, with phases KEPT (not bounded away)
+- regimes: G.smooth
+- verified: Theorem 239, the Parseval theorem
+- `bea8043b` notes/PRIZE_PROOF_ROUND239_20260818.md
+
 ### `M.peeling`
 
 ```
@@ -729,9 +792,10 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
@@ -859,6 +923,17 @@ q is the tree, p is the crystal
 - regimes: G.smooth
 - verified: 336
 - `d594337d` GRAPH_PRIZE.md
+
+### `M.valuation_is_tree_metric`
+
+```
+v(zeta^a - zeta^b) = 2^{v_2(a-b)}
+```
+- IDENTITY, PROVED
+- holds when: n = 2^k. The entry valuations ARE the dyadic tree metric -- the arithmetic and the tree are one distance, not two
+- regimes: G.smooth
+- verified: Theorem 208-A
+- `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
 
 ### `M.weight_floor`
 
