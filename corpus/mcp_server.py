@@ -77,6 +77,13 @@ def t_ask(a):
              "holds_in": v.get("holds_in"), "holds_when": v.get("holds_when"),
              "provenance": v.get("provenance"),
              "read_depth": v.get("read_depth")}
+        if v.get("read_depth") == "COMMIT" and v.get("status") in ("THM", "PROVED"):
+            h["sourcing"] = ("mined from the commit message; the note was not read "
+                             "in context")
+        for t in (v.get("provenance") or [])[:1]:
+            w = C.sampling_warning(g, t["commit"])
+            if w:
+                h["era_warning"] = w
         if v.get("standing") in C.NOT_CITABLE:
             h["warning"] = (f"standing is {v['standing']} — "
                             f"may not be used as support")
@@ -119,8 +126,11 @@ def t_ask(a):
                  key=lambda x: -x["score"])[:6]
     quar = [x for x in g["quarantine"]
             if C.jaccard(q, C.tokens(x.get("subject", ""))) > 0.05]
+    cov = C.coverage(g, "month")
     return {"hits": hits, "closed_nearby": closed, "literature": lit,
             "open_in_quarantine": quar,
+            "coverage": {b: f"{c['pct']}% of {c['commits']} commits cited"
+                         for b, c in cov.items()},
             "note": ("`closed_nearby`, `open_in_quarantine` and `literature` "
                      "are the point: 'that was tried, here is where it died' "
                      "and 'nobody knows, as of this date'.")}
@@ -344,6 +354,25 @@ def t_at_commit(a):
              if any(t.get("commit", "").startswith(sha)
                     for t in s.get("provenance", []))]
     return {"commit": sha, "asserts": out, "derivation_steps": steps}
+
+
+def t_coverage(a):
+    """How densely the corpus actually represents each stretch of history."""
+    g = C.load()
+    cov = C.coverage(g, a.get("bucket", "week"))
+    thin = [b for b, c in cov.items() if c["pct"] < C.THIN]
+    import collections
+    dom = collections.Counter(x for v in g["claims"].values()
+                              for x in v.get("domains", []))
+    return {"by_period": cov, "sampled_not_swept": thin,
+            "claims_per_domain": dict(dom.most_common()),
+            "note": "The traversal READ every commit and BANKED from a fraction: "
+                    "round-level commits were mined, the notes/WIP/experiments "
+                    "mass was skimmed. Early eras work in many small commits and "
+                    "are therefore SAMPLED. In a sampled stretch, absence of a "
+                    "result means UNSEARCHED, not absent. Claims per domain are "
+                    "included for the same reason: D.coding dominates, and the "
+                    "satellite domains are lightly covered rather than balanced."}
 
 
 def t_bridges(a):
@@ -713,6 +742,10 @@ TOOLS = [
      S, t_frontier),
     ("at_commit", "What does the corpus record from this commit?",
      obj(commit="string", _required=["commit"]), t_at_commit),
+    ("coverage", "How densely is each stretch of history actually represented, "
+     "and how are claims distributed across domains? Read this before treating "
+     "an absence as a negative result.",
+     obj(bucket="string"), t_coverage),
     ("bridges", "What connects two domains, and is the connection proved or "
      "decoration? ISOMORPHISM/SPECIALIZATION may carry deduction; ANALOGY may "
      "never, and carries a fence saying why.",

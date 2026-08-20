@@ -601,6 +601,13 @@ def notices(g):
     if unpinned:
         out.append(f"{unpinned} provenance tuple(s) with no anchor pinned yet — "
                    f"pin lazily, when the claim is actually reasoned about")
+    cov = coverage(g, "month")
+    thin = [b for b, c in cov.items() if c["pct"] < THIN and c["commits"] > 100]
+    if thin:
+        out.append("SAMPLED (not swept) stretches: "
+                   + ", ".join(f"{b} {cov[b]['pct']}% of {cov[b]['commits']}"
+                               for b in thin)
+                   + " — absence of a result from these is UNSEARCHED, not absent")
     conn = connectivity(g)
     hard = {t: n for t, (_, n) in conn.items()
             if n and t not in ("literature", "bridge")}
@@ -656,6 +663,76 @@ def connectivity(g):
         if deg == 0 and ref[k] == 0:
             out[v["_type"]][1] += 1
     return dict(out)
+
+
+_cov_cache = {}
+
+
+def coverage(g, bucket="week"):
+    """How densely each stretch of history is actually represented.
+
+    The backfill traversed every commit; it did NOT bank from every commit.
+    Round-level commits were mined and the `notes:` / `WIP` / `experiments:`
+    mass was skimmed, so early eras -- which work in many small commits -- are
+    SAMPLED rather than swept.  That is a defensible choice and a silent one
+    unless it is measured, so it is measured here and surfaced by `ask`.
+
+    Returns {bucket: {commits, cited, pct}}, newest first."""
+    key = bucket
+    if key in _cov_cache:
+        return _cov_cache[key]
+    from collections import Counter
+    cited = Counter()
+    for v in nodes(g).values():
+        for t in v.get("provenance", []):
+            cited[t["commit"][:7]] += 1
+        if v.get("defined_at"):
+            cited[v["defined_at"]["commit"][:7]] += 1
+        for e in edges_of(v):
+            for t in e.get("provenance", []) or []:
+                cited[t["commit"][:7]] += 1
+    for st in g["steps"]:
+        for t in st.get("provenance", []):
+            cited[t["commit"][:7]] += 1
+    out = subprocess.run(["git", "log", "--format=%h|%cs"], cwd=ROOT,
+                         capture_output=True, check=True).stdout.decode()
+    tot, hit = Counter(), Counter()
+    for line in out.strip().split("\n"):
+        h, d = line.split("|")
+        b = d[:7] if bucket == "month" else _week(d)
+        tot[b] += 1
+        if h[:7] in cited:
+            hit[b] += 1
+    res = {b: {"commits": tot[b], "cited": hit[b],
+               "pct": round(100 * hit[b] / tot[b], 1)}
+           for b in sorted(tot, reverse=True)}
+    _cov_cache[key] = res
+    return res
+
+
+def _week(d):
+    import datetime
+    dt = datetime.date.fromisoformat(d)
+    return (dt - datetime.timedelta(days=dt.weekday())).isoformat()
+
+
+THIN = 4.0        # below this %, an era is SAMPLED and answers should say so
+
+
+def sampling_warning(g, commit):
+    """If this commit sits in a thinly-sampled stretch, say so."""
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", commit],
+                           cwd=ROOT, capture_output=True,
+                           check=True).stdout.decode().strip()
+    except subprocess.CalledProcessError:
+        return None
+    c = coverage(g).get(_week(d))
+    if c and c["pct"] < THIN:
+        return (f"SAMPLED ERA: the week of {_week(d)} has {c['commits']} commits "
+                f"and only {c['pct']}% are cited here. Treat absence of a result "
+                f"from this stretch as UNSEARCHED, not as absence.")
+    return None
 
 
 def similar_ids(name, registry, threshold=0.55):

@@ -1256,3 +1256,50 @@ reason:
 | `fri_is_qft` | exact enough to compute with, not a proof route |
 
 Deleted, each of these gets re-invented. Recorded with its fence, each stays dead.
+
+---
+
+# IMPROVEMENT 1 — coverage honesty
+
+The traversal **read** all 3669 commits and **banked from 201 of them (5.5%)**.
+That is a defensible ratio — round-level commits were mined and the
+`notes:`/`WIP`/`experiments:` mass was skimmed — and it was **silent**, which is
+the failure mode this corpus exists to prevent.
+
+Worse, it is skewed against where the commits are:
+
+| week | commits | cited | |
+|---|---|---|---|
+| 2026-08-17 | 380 | 92 | **24.2%** |
+| 2026-08-10 | 533 | 52 | 9.8% |
+| 2026-08-03 | 510 | 16 | 3.1% |
+| 2026-07-27 | 833 | 20 | 2.4% |
+| 2026-07-20 | 1034 | 15 | **1.5%** |
+| 2026-07-13 | 404 | 6 | **1.5%** |
+
+**Four of six weeks are below 4%.** The harith, Domain/TOE, Conj:SA and condensate
+eras are *sampled*, not swept — and I had been describing the traversal as a
+sweep.
+
+### What is now true instead
+
+`coverage()` is in `corpuslib`, cached, computed from git and the graph. Three
+consequences:
+
+1. **`ask` returns a `coverage` block on every answer**, and each hit from a thin
+   stretch carries an `era_warning`: *"the week of 2026-07-27 has 833 commits and
+   only 2.4% are cited here. Treat absence of a result from this stretch as
+   UNSEARCHED, not as absence."*
+2. **A `coverage` tool** reports density by week or month, names the sampled
+   stretches, and returns **claims per domain** alongside — because that is
+   lopsided the same way: `D.coding` 66, then lattice 20, combinatorics 17,
+   cyclotomic 16, and a tail down to `D.signal` 1. Eleven domains is not eleven
+   *covered* domains.
+3. **A lint notice** names any month under 4% with more than 100 commits.
+
+Every hit now also flags **`sourcing`** when a PROVED/THM node was mined from a
+commit message without the note being read.
+
+The rule this encodes: **in a sampled stretch, absence is UNSEARCHED, not
+absent.** A knowledge base that cannot tell those apart will be confidently wrong
+in exactly the places it has looked least.
