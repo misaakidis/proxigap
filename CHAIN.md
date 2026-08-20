@@ -27,6 +27,11 @@ adopted (head of B27–B37): pin the elementary mechanism — move, symmetry, or
 renormalization-closed (its one named obstacle: depth bookkeeping); Block 3 is Arf; the rate menu
 is put inside the machinery (survivor law, parity descent, the dyadic-top conjecture).
 
+**Revision (d), same day.** Adds method rule **R7** (the two-place method), B41–B42 and C19 from
+round 434: sums die at the origin, structure lives at the horizon, the ultrametric is a strong
+antichain — giving the depth bookkeeping its skeleton (B42) and pinning "the smooth lattice" as
+the cubic lattice (C19).
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -338,6 +343,13 @@ K1. ⟨LANDING_DIGITAL §9; 0 violations / 480 lines⟩
 **move** (the subtraction lemma A6/B25 in configuration space), a **symmetry**, or a **valuation**.
 A binomial manipulation alone is not a finished proof.*
 
+*Method rule **R7** (the two-place method; R434): route sums, averages, residues and products to
+the **complex place**, where sums of roots of unity vanish about the origin and structure survives
+at the horizon (`z ↦ 1/z`); route rigidity, ties and classification to the **𝔮-adic place**, where
+the tree is a strong antichain (no cross-branch cancellation — vanishing forces co-branch ties,
+which are structure). Never sum where the metric is an antichain; never classify where the metric
+cancels.*
+
 **B27 · Shell rigidity** `[P]` For an **integer** vector `v` on `μ_n`, `φ_v(y) = Σ v_c y^c`: one
 null `φ_v(ζ^r) = 0` forces `Φ_{2^{k−v₂(r)}} | φ_v`, hence nulls at *every* `r′` with
 `v₂(r′) = v₂(r)`. **The null set of an integer vector is a union of 2-adic valuation shells** —
@@ -440,6 +452,24 @@ Reed–Muller order `r−1`: RM(1) = the kernel law, RM(2) = Arf — exactly the
 orders. **The safety direction may truncate at Block 3**: deeper blocks only cut, so an upper
 bound is MacWilliams (horizon) × rank (kernel law) × Arf — finite, classical, identity-only.
 ⟨R433 §2⟩
+
+**B41 · The two anchors** `[P]` `z ↦ 1/z` swaps origin and horizon and on indices is reciprocity
+(B8). Origin anchor: small `j` — shells/Lam–Leung (B27/B28) classify everything anchored at 1.
+Horizon anchor: `j` near `m` — the leading coefficient from infinity is `e_m(T) = ∏T`, so **the
+attack C6 is the horizon's own census** (its equidistribution is the grain B7). The open items
+live at the equator `j* = m/2`, the swap's fixed point; under one fold *both* anchor-distances
+halve — the descent squeezes the equator symmetrically, one bit per fold. B34's dual form is the
+local version: when the head resists, read it from the horizon via a global vanishing. ⟨R434 §3⟩
+
+**B42 · The antichain triangularization** `[P for steps 1–2; route]` `𝔽₂[u]/(u^h)` has one-bit
+graded pieces, so for any resummation of a kernel condition into terms: (1) vanishing is
+**parity-per-order**; (2) **distinct leading orders forbid kernels** (the strong-antichain
+principle: cross-branch terms cannot interfere); (3) hence a kernel forces **leading-order
+collisions**, and leading orders are tree data (B36) — each digit of vanishing costs one more
+2-adic coincidence of addresses = one more local fold symmetry; (4) the dimension gap — `~h` bits
+of agreement demanded against `O(t log n)` address bits of freedom — is why the kernel law must
+hold: only the family structure itself (B38) can generate the needed dependence. The skeleton of
+K1's depth bookkeeping. ⟨R434 §4⟩
 
 ---
 
@@ -619,6 +649,19 @@ the bracket attacked via descended images). The index as a program: the descent 
 LSB-first (trailing ones = descent depth; `j ≡ 1 mod 4` pinned, `≡ 3 mod 4` free, the crystal =
 the longest program). ⟨R433 §4–5⟩
 
+**C19 · The three faces of smoothness** `[P]` Sparsity of `Z_𝒟 = x^n − 1`, `n = 2^k`, degenerates
+each place maximally, and each face powers one third of the chain:
+| place | face | powers |
+|---|---|---|
+| `𝔮` | total ramification — one point ×`n` | the digit calculus (B1–B5) |
+| `∞` | **the canonical lattice is cubic**: `⟨ζ^i,ζ^j⟩ = (n/2)δ_{ij}`, `ℤ[ζ_{2^k}] ≅ √(n/2)·ℤ^{h}` | the floor and every theta/Parseval step (C4) |
+| `𝔭` | total splitting — trivial Frobenius | the rigidity-free place (C17) |
+
+Cubicity is three lines of trace orthogonality (`Tr(ζ^c) = 0`, `0 < c < h`) and is **special to
+2-powers** (odd prime `n`: `Tr(ζ^Δ) = −1`). "The smooth lattice" is literally the cubic lattice
+`ℤ^h` cut by one index-`p` congruence sublattice — the ideal-lattice questions have no hidden
+geometry. ⟨R434 §2⟩
+
 ---
 
 ## Part D — what is open, parametrically
@@ -634,9 +677,12 @@ K1   THE KERNEL LAW ("kernel = symmetries") — the remaining mathematics, now i
        done:  t = 1 (B34);  t = 2 in closed form, all supports (B39; classification
               write-out owed);  Block 3 structured (B40: symplectic rank + Arf of the
               pair-law Gram — safety may truncate there)
-       open:  THE DEPTH BOOKKEEPING of B38's (n, t)-induction — now the single named
-              obstacle of the linear part;  the Arf data on the strata (B40; does the
-              quadratic factor ever increase a stratum count?)
+       open:  THE DEPTH BOOKKEEPING of B38's (n, t)-induction — the single named obstacle
+              of the linear part, now with a skeleton (B42: parity-per-order; distinct
+              leading orders forbid kernels; collisions = tree coincidences = local
+              symmetries; the h-vs-O(t log n) dimension gap) — what remains is composing
+              B42 into B38 and making the gap a rank statement;  the Arf data on the
+              strata (B40; does the quadratic factor ever increase a stratum count?)
      then:  the horizon (Block-1) count — an 𝔽₂ weight-enumerator computation, with
             MacWilliams identities the licensed summation device (identities pass A15–A18);
      and:   general lines ride the banded category (B30–B32) — the parity dichotomy
@@ -673,9 +719,9 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 * **Correct** — every item is proved except K1–K5, all named; `[P₀]` items are fenced against the
   prime by the scope box; the four vacuity theorems (A15–A18) are stated as theorems, not as
   apologies.
-* **Sufficient** — A1–A18, B1–B40 and C1–C18 give Theorem A outright, and Theorem B modulo K1+K3;
+* **Sufficient** — A1–A18, B1–B42 and C1–C19 give Theorem A outright, and Theorem B modulo K1+K3;
   K1 is now a closed-form finite question (the kernel law), renormalization-closed by B38, with
-  its base cases proved and one named obstacle (depth bookkeeping).
+  its base cases proved and one named obstacle (depth bookkeeping, skeleton in B42).
 * **Necessary** — the answer point is forced three independent ways (A12 geometry, B11 arithmetic,
   B18 dynamics) and pinned from above by C6; each domain axiom (`Z_D` sparse, `n = 2^k`,
   `κ = n/2^τ`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
