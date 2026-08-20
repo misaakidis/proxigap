@@ -40,6 +40,14 @@ image-level by the two-horn rule — and K2 is restated (family-level decay is f
 the true law is image-weighted). The rate-cell principle added to C18; the minimal chain
 (D1–D12) drafted in the round note.
 
+**Revision (f), same day — the machine round.** Round 436 (exhaustive, exact, `n = 16, 32`):
+B34/B38/B39 identities 100%; B43's congruence and B44's counts confirmed; B20's descent formula
+exact at both sizes; every corpus F1 number reproduced (`3280`, `15900`, `11440`, `+0.475` bits).
+Family-level K2 definitively dead (measured profile: no decay through `t = 3`); stratum 0 holds
+only ~13% of the image; 88% of deep solutions at `n = 32` have no reflection symmetry (the
+recursive banded tower — the third species appears between 16 and 32). **K6, the fibre law,
+added**: per-stratum image bounds are the other half of the budget, alongside K1.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -325,7 +333,11 @@ R365; R426-I⟩
 The mechanism is local: an antipodal pair has four states in a set but only three values in the sum.
 `[M]` The measured maximum `max_j |cert(ℱ_j)|` tracks the **enumerator**, not the ladder
 (`−0.21, −0.49, −0.18, +0.61, +0.13, +0.475` bits over it at `n = 12…32`, no trend). **So the census
-target is the enumerator, and a lossy classification does not suffice.** ⟨R417 F1⟩
+target is the enumerator, and a lossy classification does not suffice.** *Composition correction
+(R436, exact at `n = 32`): the tracking is a coincidence of scale, not stratum-0 dominance —
+stratum 0 contributes only ~13% of the image at the crystal pencil (`2004` of `15900`); the image
+lives in the deep strata, whose per-stratum collapse (`~86×` at `t=2`, exactly `≈8` at `t≥4`) is
+K6's subject.* ⟨R417 F1; R436 §3⟩
 
 **B24 · Rungs are nested, not independent** `[P]` `e_j^{(b)} ≡ (e_j^{(b+1)})² (mod 2)`, so rung
 `b+1` implies rung `b`: the rungs are a chain and the content is the top rung alone — not
@@ -489,7 +501,8 @@ The strata are the isotropy filtration refined by the displacement `|T Δ (−T)
 is equivariant (B7): **the census architecture is one group action and two class equations —
 configurations upstairs, certificates downstairs — compared through `cert`.** Both congruence
 families (`|ℱ_j| ≡` crystal mod `n`; `|Bad∖{0}| ≡ 0` mod `n/g`) are free correctness tests for
-any candidate census formula. ⟨R435 §1⟩
+any candidate census formula. `[M]` verified exhaustively at `n = 16, 32`, every odd pencil
+(R436). ⟨R435 §1⟩
 
 **B44 · The reflection stratum at the crystal pencil** `[P for count; route for image]`
 part2 `thm:middle` — proved there, **dropped in the carry-grading transition, restored here**: a
@@ -500,7 +513,13 @@ instance `2^{130.2} > 2^A` — sitting at **deep carry grade** `t ≈ m/2` (`σ_
 `c/x`, not `−x`). Their **images collapse**: a `σ_c`-symmetric configuration is a point of the
 Joukowski quotient — a half-size instance — so its certificate image is a lower-level census
 `≈ 2^{(h/2)H}` `[route; M-supported at n ≤ 32: F1's images tracked the crystal against a `2^3`
-family excess]`. ⟨R435 §2–3; part2 thm:middle, prop:reflcount⟩
+family excess]`. **`[M]` R436, exhaustive at `n = 32`:** the `16·C(15,6) = 80080` pole-reflection
+solutions are all present and pairwise disjoint (thm:middle sharp); per-family image `2064/5005`.
+**But the symmetric strata are a shrinking minority**: 88% of the `641k` deep solutions at `n=32`
+carry no reflection symmetry (0% at `n=16` — the third species appears between the two sizes) —
+the deep strata are the **recursive banded tower** (the `t`-stratum is a width-`t` banded family
+one level down, B14/B31). The dominant open image question is K6, not D9.
+⟨R435 §2–3; part2 thm:middle, prop:reflcount; R436⟩
 
 ---
 
@@ -739,14 +758,23 @@ K1   THE KERNEL LAW ("kernel = symmetries") — the remaining mathematics, now i
      Prouhet–Tarry–Escott pairs (= ternary BCH-type codewords in char 0, classified
      anchored by B28); the kernel law is PROUHET RIGIDITY on 2-power domains.
 
-K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          RESTATED (R435): as a FAMILY-level law it
-                              is FALSE at deep t — B44's reflection stratum has
-                              Ξ_{t≈m/2} ≈ (n/4)·Ξ₀ at the crystal pencil.  The true decay
-                              is the IMAGE-weighted law, implied by K1 (asymmetric horn)
-                              plus the quotient collapse (symmetric horn, B44).  Machine
-                              re-check owed: the family stratum profile at j = m/2,
-                              n = 16, 32 (settles whether the original measurement was
-                              image-level or missed the middle pencil).
+K2   the weight law — SETTLED as a question of form (R436, measured exhaustively): the
+                              family stratum profile at j* has NO decay through t = 3
+                              (n=32: 11440, 70560, 299648, 280960, 41728, 11776, 7168 —
+                              peak at t = 2).  Family-level K2 is dead; the original
+                              measured law can only have been image-level.  The image
+                              decay is K6's subject.
+
+K6   THE FIBRE LAW (image side; surfaced by R435–R436) — with K1, the other half of the
+     budget: per-stratum IMAGE bounds for the asymmetric deep strata.  Measured at n=32:
+     per-stratum collapse ~86× (t=2), ~62× (t=3), exactly ≈8 (t≥4); stratum 0 holds only
+     ~13% of the total image; family excess grows ≈ +3.2 bits per doubling (7× → 63×)
+     while image excess stays flat — so the budget CANNOT close on K1 alone.
+     Mechanism: cert-fibres are TIES of the length-2 mid-index window — anchor transport
+     (B28 classifies anchored ties; the mid-index pair is the open case).  D9 (the
+     Joukowski quotient collapse) is K6's symmetric component, covering the shrinking
+     reflection minority.  First targets: the t≥4 fibre-8 structure; the j=3 vs j=11
+     image asymmetry (horizon-anchored certs quantize more — B41 in data).
 
 K3   cleanness at the named prime (C2)             [O] decidable per instance; unconditional above
                               the weight floor (C4); no averaging over primes may be used (C5).
@@ -800,4 +828,5 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 
 ---
 
-**The prize is not proved.** K1 and K3 are the mathematics; K2, K4, K5 the remainder.
+**The prize is not proved.** K1 (families), K6 (fibres/images) and K3 (the prime) are the
+mathematics; K4, K5 the remainder.
