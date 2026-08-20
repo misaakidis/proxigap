@@ -1,0 +1,163 @@
+{
+ "M.answer_point": {
+  "area": "core",
+  "canonical": true,
+  "expr": "delta* = (n - kappa - 2)/n",
+  "holds_in": [
+   "G.smooth",
+   "G.rate_half"
+  ],
+  "holds_when": "smooth domain; the CA reduction needs the pigeonhole C(n,s) < |F|, which holds at rate 1/2 and not below",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`δ^\\ast = \\dfrac{n − κ − 2}{n}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta*": "O.delta_star",
+   "kappa": {
+    "range": "kappa = rho*n",
+    "role": "parameter"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate"
+ },
+ "M.answer_point_rung": {
+  "area": "core",
+  "canonical": false,
+  "expr": "delta* <=> s = kappa + 2 <=> rung a = 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "same as M.answer_point; a restatement, not a second result",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "i.e. `s = κ + 2`, i.e. **rung `a = 2`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "kappa": {
+    "range": "kappa = rho*n",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "algebraic restatement of M.answer_point"
+ },
+ "M.counting_vacuous": {
+  "area": "core",
+  "expr": "s^2 > n(s-1) is FALSE for every constant rate",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "non-correlation bounds pairwise intersection of two agreement sets only by s-1, while a double count needs s^2/n > s-1",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "i.e. `s^2 > n(s−1)` — false for every constant rate",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "a negative theorem: no design-theoretic argument can finish"
+ },
+ "M.expected_overlap": {
+  "area": "core",
+  "expr": "E[overlap] = s^2/n for random sets of size s",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the random baseline; Johnson bites only where the CODE forces overlaps below it, i.e. below radius 1 - sqrt(rho)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "the expected overlap is",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "|S| = s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "elementary"
+ },
+ "M.rung": {
+  "area": "core",
+  "expr": "a := s - kappa",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any code and radius; s = (1-delta)n is the witness size",
+  "kind": "DEFINITION",
+  "provenance": [
+   {
+    "anchor": "**Rung.** `a := s − κ`. This one integer runs the whole program.",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DEFINITION",
+  "symbols": {
+   "a": "O.rung",
+   "kappa": {
+    "range": "kappa = rho*n",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "definitional"
+ }
+}

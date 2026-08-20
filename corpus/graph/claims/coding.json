@@ -1,0 +1,346 @@
+{
+ "K.coding.attack_finished": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "anchor": "**The attack side is finished**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so capacity <= delta* unconditionally for every admissible field. What remains is the safety side at delta*.",
+  "states": "M.answer_point",
+  "status": "PROVED",
+  "verified_how": "explicit construction, every rate"
+ },
+ "K.coding.census_target_is_crystal": {
+  "concepts": [
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "anchor": "**So the census target is the crystal.**",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   },
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "anchor": "overstates the margin by",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.D_ratio"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bfc20210",
+    "file": "LANDING_DIGITAL.md",
+    "kind": "COMPUTATION",
+    "measures": "max_j |Phi(F_j)|, the census extremal over pencils",
+    "null": "the crystal C(n/2, n/4-1) — and, as the rival null, the ladder (3^{n/4}-1)/2",
+    "scale": "n = 12, 16, 20, 24, 28, 32",
+    "verdict": "-0.21, -0.49, -0.18, +0.61, +0.13, +0.475 bits over the crystal with NO trend; against the ladder the same data climbs as log2 D. At n=32 the max is 15900 vs crystal 11440, ladder 3280."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "honest margin at n=256 is ~2.4 bits",
+  "provenance": [
+   {
+    "anchor": "**So the census target is the crystal.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The census target is the crystal, not the ladder: the measured extremal tracks the crystal with no trend, and using the ladder overstates the margin by log2 D — 23.7 bits at n = 256.",
+  "status": "MEASURED",
+  "verified_how": "measured at n = 12,16,20,24,28,32: -0.21 to +0.61 bits over the crystal, no trend; against the ladder the same data climbs as log2 D"
+ },
+ "K.coding.counting_is_vacuous": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.witness",
+  "provenance": [
+   {
+    "anchor": "**Counting agreement sets is vacuous at every rate.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate.",
+  "states": "M.counting_vacuous",
+  "status": "PROVED",
+  "verified_how": "a negative theorem that forces the shape of any proof"
+ },
+ "K.coding.false_at_n512": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "at `n = 512` the antipodal pencil alone already exceeds the allowance",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_count"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.ladder",
+  "provenance": [
+   {
+    "anchor": "at `n = 512` the antipodal pencil alone already exceeds the allowance",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At n = 512 the antipodal pencil alone already exceeds the allowance, so safety at (n-kappa-2)/n is outright false there.",
+  "status": "PROVED",
+  "verified_how": "the ladder count against eps*|F| ~ 2^127"
+ },
+ "K.coding.identities_not_counting": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Below the Johnson radius, distance beats counting.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.counting_is_vacuous"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "At capacity, only identities do.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.second_moment_blind"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.programme",
+  "provenance": [
+   {
+    "anchor": "Below the Johnson radius, distance beats counting. At capacity, only identities do.",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Below the Johnson radius distance beats counting; at capacity only identities do. Any proof at capacity must be identity-driven, not estimate-driven.",
+  "status": "DERIV",
+  "verified_how": "the operative consequence of the two negative theorems"
+ },
+ "K.coding.keystone_must_be_exact": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The honest margin there is `≈ 2.4` bits",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.census_target_is_crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "anchor": "the Keystone must be near-exact, not lossy",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice: the Keystone must be near-exact.",
+  "status": "DERIV",
+  "verified_how": "follows from the crystal census and the 2^127 allowance"
+ },
+ "K.coding.margin_is_a_cliff": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "the census grows with `n`",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.census_target_is_crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "a free falsification test for any candidate safety proof",
+  "provenance": [
+   {
+    "anchor": "Any argument that proves safety *robustly in `n`* is therefore wrong",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof.",
+  "status": "PROVED",
+  "verified_how": "the census grows with n while the allowance does not"
+ },
+ "K.coding.second_moment_blind": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "anchor": "**The second moment is blind at capacity.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it.",
+  "states": "M.expected_overlap",
+  "status": "PROVED",
+  "verified_how": "a negative theorem"
+ },
+ "K.programme.state": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.programme",
+  "provenance": [
+   {
+    "anchor": "**Nothing else is open.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved.",
+  "status": "DERIV",
+  "verified_how": "the document's own four-line summary"
+ }
+}

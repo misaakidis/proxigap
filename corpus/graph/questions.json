@@ -1,0 +1,73 @@
+{
+ "Q.keystone": {
+  "about": [
+   "O.family",
+   "O.crystal"
+  ],
+  "asks": "Bound |F_j| for ODD j. Two missing inequalities: (K1) the number of horizon-passing cell-sets, (K2) a lower bound on rho(C).",
+  "buys": "the safety half of the prize, domain-only and prime-free",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.keystone_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### 10.1 The Keystone",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "settled_by": "Two identities. By the vacuity theorem neither can be a counting argument: deficiency of rho is a Prouhet-Tarry-Escott coincidence in characteristic 2."
+ },
+ "Q.pinned_converse": {
+  "about": [
+   "O.family"
+  ],
+  "asks": "Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number?",
+  "buys": "closes a quarter of the pencils outright",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pinned_count"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "the converse is open, see R418-F",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "settled_by": "a proof, or a counterexample at n = 64"
+ },
+ "Q.tiv": {
+  "about": [
+   "O.TIV"
+  ],
+  "asks": "Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis?",
+  "buys": "removes all characteristic-p dependence from the chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weight_floor"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### **`TIV(n, 𝔭)`.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4."
+ }
+}

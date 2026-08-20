@@ -1,0 +1,124 @@
+{
+ "K.cyclotomic.coarse_statistics_blind": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Everything the domain knows is in the digits above.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.cyclotomic.domain_is_one_point"
+   },
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "§3 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.counting_is_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "provenance": [
+   {
+    "anchor": "**Any coarse-resolution statistic is measuring a single point.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity.",
+  "status": "DERIV",
+  "verified_how": "derived from the one-point fact"
+ },
+ "K.cyclotomic.domain_is_one_point": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "provenance": [
+   {
+    "anchor": "The domain is one point of multiplicity `n`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above.",
+  "states": "M.total_ramification",
+  "status": "PROVED",
+  "verified_how": "follows from total ramification and F_2^x = {1}"
+ },
+ "K.cyclotomic.two_powers_only": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "if and only if `n` is a power of two",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.total_ramification"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "R1: extrapolate only through 2-powers",
+  "provenance": [
+   {
+    "anchor": "Small non-2-power\n   orders are not miniature versions of this problem",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably.",
+  "status": "PROVED",
+  "verified_how": "at n = 20, 24, 28 the residue fields are F_16, F_4, F_8 and nothing transfers"
+ }
+}

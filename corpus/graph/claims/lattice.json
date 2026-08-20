@@ -1,0 +1,136 @@
+{
+ "K.lattice.absence_not_hardness": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "compute it for a named prime; do not assume it",
+  "provenance": [
+   {
+    "anchor": "Nothing is asked to be *hard*; something is asked to be",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "It is genericity, not hardness: the ternary ball is smaller than p in the regime of interest, so absence is the generic case. Nothing is asked to be hard; something is asked to be absent, and absence for a fixed instance is decidable.",
+  "status": "DERIV",
+  "verified_how": "a counting observation plus decidability"
+ },
+ "K.lattice.dirt_is_modular": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "anchor": "**Dirt is a purely modular phenomenon.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1), so a pair-free ternary vector is never zero. Dirt is a purely modular phenomenon.",
+  "status": "PROVED",
+  "verified_how": "the kernel computation"
+ },
+ "K.lattice.norm_route_saturated": {
+  "concepts": [
+   "C.canonical_embedding"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Its equality case is spectral flatness",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "anchor": "so the norm route is saturated and the residual deficit is structural",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence regime — so the norm route is saturated and the residual deficit is structural, not a missing trick.",
+  "status": "PROVED",
+  "verified_how": "the AM-GM equality case"
+ },
+ "K.lattice.ring_sis_not_ntru": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_lattice.tiv_is_ringsis"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "rules out a family of attacks that would otherwise look applicable",
+  "provenance": [
+   {
+    "anchor": "**It is Ring-SIS, not NTRU.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer.",
+  "status": "PROVED",
+  "verified_how": "structural: rank-1 ideal of determinant p vs rank-2 module"
+ }
+}

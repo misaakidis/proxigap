@@ -1,0 +1,68 @@
+{
+ "K.combinatorics.trichotomy": {
+  "concepts": [
+   "C.lucas",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "**half are dead**",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.even_pencils_empty"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "a quarter are pinned",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.pinned_count"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bfc20210",
+    "file": "LANDING_DIGITAL.md",
+    "kind": "COMPUTATION",
+    "measures": "|F_j| by the residue of j mod 4",
+    "null": "the cell-closed / torsion count C(n/2, n/4-1)",
+    "scale": "n = 16 and n = 32, exhaustive (471,435,600 configurations at 32)",
+    "verdict": "even j empty; j = 1 mod 4 equals the torsion locus exactly; j = 3 mod 4 carries extra non-torsion solutions"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.family",
+  "provenance": [
+   {
+    "anchor": "**The trichotomy [P + M].**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter.",
+  "status": "MEASURED",
+  "verified_how": "verified at n = 16, 32; the pinned converse is open (R418-F)"
+ }
+}

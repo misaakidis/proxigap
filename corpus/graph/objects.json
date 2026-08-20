@@ -1,0 +1,262 @@
+{
+ "O.T": {
+  "defined_at": {
+   "anchor": "Let `T` be the error support of a bad configuration",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the error support T",
+  "signature": {
+   "of": [
+    "configuration"
+   ],
+   "returns": "a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS"
+  }
+ },
+ "O.TIV": {
+  "defined_at": {
+   "anchor": "Does the prime ideal `𝔭 ⊂ ℤ[ζ_n]` contain a nonzero",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the ternary ideal vector question TIV(n, p)",
+  "signature": {
+   "of": [
+    "n",
+    "p"
+   ],
+   "returns": "a yes/no: does the prime ideal contain a short nonzero ternary vector"
+  }
+ },
+ "O.code": {
+  "defined_at": {
+   "anchor": "evaluations of polynomials of degree `< κ`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the code C = RS[F, mu_n, kappa]",
+  "signature": {
+   "of": [
+    "F",
+    "n",
+    "kappa"
+   ],
+   "returns": "a linear code of rate rho = kappa/n"
+  }
+ },
+ "O.crystal": {
+  "defined_at": {
+   "anchor": "**crystal** | `\\binom{n/2}{\\,n/4−1\\,}`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.ladder"
+  ],
+  "name": "the crystal",
+  "separation": "D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4",
+  "signature": {
+   "NOT": "the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)",
+   "of": [
+    "n"
+   ],
+   "returns": "a count: C(n/2, n/4 - 1); the number of cell-closed configurations"
+  }
+ },
+ "O.delta_star": {
+  "defined_at": {
+   "anchor": "the largest radius at which \"more than `ε^\\ast|𝔽|` bad challenges\"",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "capacity delta*",
+  "signature": {
+   "NOT": "a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement",
+   "of": [
+    "n",
+    "kappa",
+    "eps_star"
+   ],
+   "returns": "a radius, as a fraction of n"
+  }
+ },
+ "O.domain": {
+  "defined_at": {
+   "anchor": "the `n`-th roots of unity, with **`n = 2^k`**",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the smooth domain D = mu_n",
+  "signature": {
+   "of": [
+    "n",
+    "F"
+   ],
+   "returns": "the n-th roots of unity in F^x"
+  }
+ },
+ "O.e_j": {
+  "defined_at": {
+   "anchor": "let `e_j(T)` be the",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the elementary symmetric function e_j(T)",
+  "signature": {
+   "of": [
+    "T",
+    "j"
+   ],
+   "returns": "a ring element of Z[zeta_n]; its vanishing defines the family"
+  }
+ },
+ "O.eps_star": {
+  "defined_at": {
+   "anchor": "`ε^\\ast = 2^{-128}` in the application",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the MCA error parameter eps*",
+  "signature": {
+   "of": [
+    "F"
+   ],
+   "returns": "a probability; 2^-128 in the application"
+  }
+ },
+ "O.family": {
+  "defined_at": {
+   "anchor": "`ℱ_j = \\{T ⊂ μ_n : |T| = m,\\ e_j(T) = 0\\}`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the family F_j",
+  "signature": {
+   "of": [
+    "n",
+    "m",
+    "j"
+   ],
+   "returns": "the set of error supports on which e_j vanishes"
+  }
+ },
+ "O.grain": {
+  "defined_at": {
+   "anchor": "the **grain** [P]",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the grain g",
+  "signature": {
+   "of": [
+    "j",
+    "n"
+   ],
+   "returns": "gcd(j+1, n)"
+  }
+ },
+ "O.ladder": {
+  "defined_at": {
+   "anchor": "**ladder** | `(3^{n/4} ± 1)/2`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crystal"
+  ],
+  "name": "the ladder",
+  "signature": {
+   "of": [
+    "n"
+   ],
+   "returns": "a count: (3^{n/4} +- 1)/2, the antipodal pencil's exact count"
+  }
+ },
+ "O.line": {
+  "defined_at": {
+   "anchor": "`\\{u + γv : γ ∈ 𝔽\\}` for two fixed words `u, v`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "a line {u + gamma v}",
+  "signature": {
+   "of": [
+    "u",
+    "v"
+   ],
+   "returns": "a one-parameter family of words"
+  }
+ },
+ "O.programme": {
+  "defined_at": {
+   "anchor": "## 12. How to work here",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the research programme itself",
+  "signature": {
+   "of": [],
+   "returns": "meta-facts: method, state, scope"
+  }
+ },
+ "O.rung": {
+  "defined_at": {
+   "anchor": "**Rung.** `a := s − κ`. This one integer runs the whole program.",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the rung a",
+  "signature": {
+   "of": [
+    "s",
+    "kappa"
+   ],
+   "returns": "an integer, a = s - kappa"
+  }
+ },
+ "O.witness": {
+  "defined_at": {
+   "anchor": "A set `S` of positions on which a word agrees exactly with some codeword",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "a witness set S",
+  "signature": {
+   "of": [
+    "word",
+    "codeword"
+   ],
+   "returns": "the set of positions where a word agrees exactly with a codeword"
+  }
+ }
+}

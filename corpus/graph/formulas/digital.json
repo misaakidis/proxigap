@@ -1,0 +1,188 @@
+{
+ "M.digital_theorem": {
+  "area": "digital",
+  "expr": "e_j(T) = C(m, j) mod q, for EVERY T",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^k; every domain point is 1 mod q, so every monomial is 1",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`e_j(T) ≡ \\binom{m}{j} \\pmod{𝔮}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "seven lines, no computation, no prime, no estimate"
+ },
+ "M.engine": {
+  "area": "digital",
+  "expr": "Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "over F_2, theta = z/(1+z), phi_c = x^c - 1; squaring is doubling",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\bar E_j = \\sum_{r\\ge0}\\binom{m-r}{j-r}\\,h_r",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_r": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified 15000/15000"
+ },
+ "M.even_pencils_empty": {
+  "area": "digital",
+  "expr": "F_j = empty set for every even j",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "2-power smooth domain at rate 1/2, where m = n/2 - 2 = 1...10 in binary, so every even j <= m is a submask",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "the family is **empty for every even `j`.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "verified exhaustively at n=16 and n=32 (471,435,600 configurations)"
+ },
+ "M.kummer_mask": {
+  "area": "digital",
+  "expr": "C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Kummer's theorem; the mask is FIXED, independent of r",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "is odd `\\iff \\mathrm{bits}(j-r)\\cap\\mathrm{bits}(m-j) = ∅`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   },
+   "r": {
+    "range": "r >= 0",
+    "role": "index"
+   }
+  },
+  "verified_how": "Kummer, applied to the engine's weights"
+ },
+ "M.lucas_criterion": {
+  "area": "digital",
+  "expr": "C(m, j) odd <=> bits(j) subset of bits(m)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any m, j (Lucas' theorem mod 2)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "is odd exactly when `\\mathrm{bits}(j) ⊆ \\mathrm{bits}(m)`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "classical (Lucas / the Sierpinski pattern)"
+ },
+ "M.ord_u": {
+  "area": "digital",
+  "expr": "ord_u(x^c - 1) = lowbit(c)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the u-adic order of a domain difference reads the address's low bit",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\mathrm{ord}_u(x^c − 1) = \\mathrm{lowbit}(c)",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "c in Z/(n/2)",
+    "role": "address"
+   }
+  },
+  "verified_how": "verified"
+ }
+}

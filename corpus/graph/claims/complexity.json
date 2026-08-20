@@ -1,0 +1,32 @@
+{
+ "K.complexity.tiv_in_np": {
+  "concepts": [],
+  "domains": [
+   "D.complexity",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "anchor": "`TIV ∈ NP` (the witness is the vector, checked by one evaluation)",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation.",
+  "status": "PROVED",
+  "verified_how": "immediate from the witness"
+ }
+}

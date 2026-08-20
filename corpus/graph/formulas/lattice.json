@@ -1,0 +1,68 @@
+{
+ "M.lambda1": {
+  "area": "lattice",
+  "expr": "lambda_1(I) >= sqrt(d) * N(I)^{1/d}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "orthogonality of the canonical embedding plus AM-GM; any ideal I",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "λ_1(I) ≥ \\sqrt d\\,N(I)^{1/d}",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I": {
+    "range": "any ideal of Z[zeta_n]",
+    "role": "ideal"
+   },
+   "d": {
+    "range": "d = deg of the field",
+    "role": "degree"
+   }
+  },
+  "verified_how": "classical"
+ },
+ "M.weight_floor": {
+  "area": "lattice",
+  "expr": "w >= p^{2/d};  no accident once p > (n/4)^{n/4}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ideal-lattice minimum applied to the ternary vector; unconditional above the floor",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**`w ≥ p^{2/d}`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   },
+   "w": {
+    "range": "w = weight of the ternary vector",
+    "role": "weight"
+   }
+  },
+  "verified_how": "derived from M.lambda1"
+ }
+}

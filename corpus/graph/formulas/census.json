@@ -1,0 +1,184 @@
+{
+ "M.D_ratio": {
+  "area": "census",
+  "expr": "D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exponential in n; 2^23.7 at n = 256",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "anchor": "D := \\text{crystal}/\\text{ladder}",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "P = n/4",
+    "role": "parameter"
+   },
+   "crystal": "O.crystal",
+   "ladder": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Stirling"
+ },
+ "M.census_map": {
+  "area": "census",
+  "expr": "#{bad gamma} = |Phi(F_j)|, Phi(T) = (-1)^j e_{j+1}(T)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "rung-2 pencils; the bad set is the image of one map on one locus",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\#\\{\\text{bad }γ\\} = |Φ(ℱ_j)|",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "stated as [P]"
+ },
+ "M.crystal_count": {
+  "area": "census",
+  "expr": "|crystal| = C(n/2, n/4 - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**crystal** | `\\binom{n/2}{\\,n/4−1\\,}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal"
+ },
+ "M.grain": {
+  "area": "census",
+  "expr": "g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Phi is mu_n-equivariant of weight j+1, so its image is a union of mu_{n/g}-cosets",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`g = \\gcd(j+1, n)`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "g": "O.grain",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "grain measured 4/4 at every order tested"
+ },
+ "M.ladder_count": {
+  "area": "census",
+  "expr": "|ladder| = (3^{n/4} - 1)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "Hence exactly `(3^{n/4}−1)/2` values",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "ladder": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "exact and classical: the 2-power case of the classification of vanishing sums of roots of unity"
+ },
+ "M.pinned_count": {
+  "area": "census",
+  "expr": "|F_j| = C(n/2, n/4 - 1) for j = 1 mod 4",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "rate 1/2; the family is EXACTLY the cell-closed/torsion locus. The CONVERSE is open (R418-F)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`|ℱ_j| = \\binom{n/2}{n/4−1}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "F_j": "O.family",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified at n = 16, 32"
+ }
+}

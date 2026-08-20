@@ -1,0 +1,37 @@
+{
+ "G.general": {
+  "name": "any code, any domain",
+  "params": {
+   "scope": "unrestricted — any code, any domain, any characteristic"
+  }
+ },
+ "G.prize": {
+  "name": "the prize instance",
+  "params": {
+   "allowance": "2^127",
+   "eps_star": "2^-128",
+   "field": "2^256",
+   "kappa": 524288,
+   "n": "2^20"
+  },
+  "parent": "G.rate_half"
+ },
+ "G.rate_half": {
+  "name": "rate 1/2",
+  "params": {
+   "kappa": "n/2",
+   "m": "n/2 - 2",
+   "rho": "1/2"
+  },
+  "parent": "G.smooth"
+ },
+ "G.smooth": {
+  "name": "smooth domain",
+  "params": {
+   "D": "mu_n",
+   "condition": "n | |F^x|",
+   "n": "2^k"
+  },
+  "parent": "G.general"
+ }
+}

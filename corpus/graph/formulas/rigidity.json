@@ -1,0 +1,60 @@
+{
+ "M.balance": {
+  "area": "rigidity",
+  "expr": "sum_{a in T} a * e_{j-1}(T \\ a) = j * e_j(T) = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "on any solution: every solution is a vanishing sum of the domain's own roots of unity, weighted by its lower-degree defects",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\sum_{a∈T} a·e_{j−1}(T∖a) = j·e_j(T) = 0",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "the certificate has its own centre of gravity"
+ },
+ "M.movable": {
+  "area": "rigidity",
+  "expr": "a in T movable <=> e_{j-1}(T \\ a) = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "movability is a property of the point alone; a movable point moves anywhere",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "e_{j−1}(T∖a) = 0`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "verified at n = 16"
+ }
+}

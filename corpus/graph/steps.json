@@ -1,0 +1,139 @@
+[
+ {
+  "from": [
+   "M.total_ramification"
+  ],
+  "provenance": [
+   {
+    "anchor": "Since every point is `1` mod `𝔮`, every monomial is `1`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.digital_theorem",
+  "verified_how": "seven lines, elementary",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.digital_theorem",
+   "M.lucas_criterion"
+  ],
+  "introduces_hypothesis": "rate 1/2, so m = n/2 - 2 and every even j <= m is a submask",
+  "provenance": [
+   {
+    "anchor": "By **Lucas**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.even_pencils_empty",
+  "verified_how": "verified exhaustively at n = 16 and n = 32",
+  "via": [
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.engine",
+   "M.kummer_mask"
+  ],
+  "provenance": [
+   {
+    "anchor": "The theorem above\nis the case `r = 0`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.digital_theorem",
+  "verified_how": "the digital theorem is the r = 0 term of the engine",
+  "via": [
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.lambda1"
+  ],
+  "provenance": [
+   {
+    "anchor": "Orthogonality of the canonical embedding plus AM–GM",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.weight_floor",
+  "verified_how": "AM-GM on the canonical embedding",
+  "via": [
+   "C.canonical_embedding"
+  ]
+ },
+ {
+  "from": [
+   "M.crystal_count",
+   "M.ladder_count"
+  ],
+  "provenance": [
+   {
+    "anchor": "**exponential in `n`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.D_ratio",
+  "verified_how": "Stirling",
+  "via": [
+   "C.cell_closed"
+  ]
+ },
+ {
+  "from": [
+   "M.block2"
+  ],
+  "provenance": [
+   {
+    "anchor": "So surviving sign-patterns form an **affine `𝔽_2`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.keystone_bound",
+  "verified_how": "structure proved; the two inequalities remain open",
+  "via": [
+   "C.cell_closed"
+  ]
+ },
+ {
+  "from": [
+   "M.answer_point"
+  ],
+  "provenance": [
+   {
+    "anchor": "i.e. `s = κ + 2`, i.e. **rung `a = 2`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point_rung",
+  "verified_how": "algebraic restatement — NOT an independent derivation",
+  "via": [
+   "C.correlated_agreement"
+  ]
+ }
+]

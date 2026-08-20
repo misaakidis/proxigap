@@ -6,11 +6,18 @@ only in git history (last present at `076d3bb7`, under `corpus/bk/`).*
 
 ---
 
-## Part 0 — If you are resuming, read only this
+## Part 0 — If you are resuming
 
-Everything after Part 0 is *rationale* — read it once, or when a decision surprises you. To
-continue the work you need this page, `STATE.json`, the last few `LOG.md` entries, and the three
-registries.
+> ### **Read this entire document, every time, before doing any work.**
+>
+> Not this page — **all of it**. It is ~900 lines and costs a few minutes once per context; the
+> failure it prevents is the expensive one. Every rule here exists because something specific went
+> wrong, and a resuming context that reads only the checklist will keep the letter of the
+> procedure while losing the reason — which is exactly how v1 drifted into 938 claims that lint
+> clean and cannot be trusted. The parts that look like background (Part I on how v1 failed, Part
+> III on the gates) are the parts that stop you repeating it.
+
+Then, and only then, the operational loop:
 
 1. `cat corpus/STATE.json` → `last_processed_commit`, `phase`, `next_coherence_sweep_after_batch`.
 2. `tail -60 corpus/LOG.md` → what the previous batches decided, and why.
@@ -19,11 +26,18 @@ registries.
    something that already exists.
 4. Next batch = the commits immediately *older* than `last_processed_commit`, up to the batch bound
    in Part VI.
-5. For each substantive commit: read the note (**not** the commit message — Gate 0), gather
-   candidates, then **confront each against its neighbourhood before writing anything** (Gate 4).
-   Bank / attest / close / quarantine, with edges.
+5. For each substantive commit: read the **commit message**, gather candidates, then **confront
+   each against its neighbourhood before writing anything** (Gate 4). Bank / attest / close /
+   quarantine, with edges.
 6. `python3 corpus/build.py --lint` must pass. Then commit, rewrite `STATE.json`, append to
    `LOG.md`.
+
+**Reading budget.** Read the *commit message*, not the note — they are dense, structured
+abstracts, and 2145 notes is not affordable. Provenance at write time is `{commit, date, file}`;
+the **anchor is pinned lazily** (`pin_anchor`) at the moment you actually reason about a claim,
+because that grep is only worth paying then. Open a note in full only when the message is unclear,
+two commits appear to disagree, or something is contested. `read_depth` records which happened, so
+a claim never read in context is never mistaken for one that was.
 
 **The five refusals, which are the whole discipline.** Do not bank a claim whose object is not
 registered. Do not bank on a commit message's authority. Do not re-run a computation. Do not mint
@@ -32,6 +46,12 @@ cannot source; quarantine both.
 
 **When in doubt, quarantine.** A smaller trustworthy corpus beats a larger uncertain one, and one
 confident wrong row destroys more value than fifty quarantined ones.
+
+**The registries are open.** If a topic does not fit an existing domain, regime, object or
+concept, *register a new one* — the initial list was seeded from the HEAD documents and cannot
+anticipate 3661 commits of material. Budgets are advisory: they exist only so the registries stay
+small enough to reload every batch. The one guard is against re-minting something that already
+exists under a different name, and `register` checks that for you.
 
 ---
 
@@ -60,15 +80,20 @@ provenance:
   - commit: 5940b46
     date:   2026-08-20
     file:   notes/....md
-    anchor: "E_T(z) = prod (1 - zeta^{2a} z^2)"   # verbatim, in that blob
+    anchor: "E_T(z) = prod (1 - zeta^{2a} z^2)"   # OPTIONAL, pinned lazily
 ```
 
-Verification is `git show <commit>:<file> | grep -F <anchor>`, run by the linter. The tuple names
-a frozen blob, so it cannot rot; commit order is a total order, so the time axis is free.
+`commit` + `file` are required and are already immutable: the tuple names a frozen blob, so it
+cannot rot, and commit order is a total order, so the time axis is free.
 
-> **Anchors must resolve in a file blob, never in a commit message.** A commit message is
-> evidence that something was *asserted*; the note is the content. The commit supplies identity
-> and time, nothing else. (See Part III.)
+**The `anchor` is optional and pinned lazily.** Verifying one costs a
+`git show <commit>:<file> | grep -F` — cheap individually, but not worth paying across thousands
+of rows written from commit messages. Pin it (`pin_anchor`, or `build.py --anchors`) at the moment
+you actually reason about the claim, which is when the extra precision earns its cost. Until then
+the tuple still pins *which blob* the claim came from.
+
+> **An anchor, when pinned, must resolve in a file blob — never in a commit message.** A commit
+> message is evidence that something was *asserted*; the note is the artifact.
 
 Multiple tuples per claim are the normal case: the same result re-derived in three commits is
 **one claim with three attestations, never three claims**.
@@ -96,12 +121,27 @@ written by whoever was mid-thought at the time; the program's worst errors — t
 object, an incomplete understanding stated confidently — were all committed in exactly that voice.
 Five gates, in order.
 
-### Gate 0 — the commit is a pointer, never a source
+### Gate 0 — read the commit message; anchor in the note
 
-Claims are mined from **note files**, and the anchor must resolve in the file blob. Commit
-messages are read to find *where to look* and to date the assertion; nothing is banked on their
-authority. This alone removes the largest slice of the risk, because commit prose is where the
-overconfidence lives.
+Reading all 2145 notes is not affordable and would not be a good use of the budget even if it
+were. So the working rule is:
+
+1. **Read the commit message.** These are dense — already structured abstracts, often several
+   hundred words with labelled sub-results. This is the content source.
+2. **Record `{commit, date, file}`.** Do not grep. The tuple already pins the blob.
+3. **Open the note, and pin the anchor, when you need to reason** — the message is unclear, two
+   commits appear to disagree, something is contested, or the claim is load-bearing enough that
+   its exact wording matters. That is where the whole reading budget should go, and it is a small
+   fraction of the commits.
+
+The original concern is handled honestly rather than by reading everything: commit prose is where
+overconfidence lives, so each node records **`read_depth`** — `COMMIT` (mined from the message) or
+`NOTE` (the note was read in context). `ask` surfaces the distinction, and the linter notices when
+a `PROVED`/`THM` node is still at `COMMIT` depth. A claim never read in context is therefore never
+mistaken for one that was — and upgrading is a deliberate act, done for the claims that earn it.
+
+> The rule that does not bend: **an anchor that resolves only in a commit message is rejected.**
+> A commit message is a self-report; the note is the artifact.
 
 ### Gate 1 — the object gate: no claim without a defined object
 
@@ -542,8 +582,8 @@ scale, the verdict — and neither gets nodes. **Nothing is re-run.**
 
 ### Linter invariants
 
-1. Every provenance tuple verifies: commit exists, file exists at that commit, anchor is in that
-   blob. Anchors resolving only in a commit message are rejected.
+1. Every provenance tuple names a real commit and a file present at it. A pinned `anchor` must
+   appear verbatim in that blob (`--anchors`); an unpinned one is a notice, not an error.
 2. Every claim's `object` is registered and has a `defined_at`; every claim has ≥1 `domain`.
    **Zero orphans.**
 3. `statement` ≤ 3 sentences and ≤ 400 chars.
@@ -733,8 +773,9 @@ de-coheres at every surviving pencil at once, and there are
 C(128, 63) = C(128, 65) = 2^124.1491 of them: the crystal.
 ```
 
-**Gate 0.** The commit message is a fine summary but is not the source; the anchors below all
-resolve in the *note* blob.
+**Gate 0.** Worked here at `read_depth: NOTE` with anchors pinned, because this is the spine and
+its exact wording is the reference frame for everything else. A typical traversal commit is mined
+from its message at `read_depth: COMMIT` with `{commit, date, file}` only.
 
 **Gate 1.** Objects touched: `O.E_T` (the generating polynomial of the error support),
 `O.crystal`, `O.census`. Each must already carry a signature and `defined_at`. `O.crystal` is the

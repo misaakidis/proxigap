@@ -1,0 +1,90 @@
+{
+ "M.block2": {
+  "area": "keystone",
+  "expr": "e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Block 2: where signs first appear, and they appear LINEARLY, so surviving sign-patterns form an affine F_2 subspace",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "e_j(T) ≡ Ē_j(C) − 2\\sum_c δ_c\\,Φ_C(x^c) \\pmod 4",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "one universal polynomial Phi_C"
+ },
+ "M.horizon": {
+  "area": "keystone",
+  "expr": "Ebar_j(C) = 0 <=> N_r is even for every r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Block 1, mod 2: sign-blind, hence a condition on the CELL-SET alone. N_r counts j-sub-multisets of the cell-multiset with cell-sum = r",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**`N_r` is even for every `r`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_r": {
+    "range": "r in Z/(n/2)",
+    "role": "count"
+   },
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "a cell-set failing this kills all its sign-patterns at once"
+ },
+ "M.keystone_bound": {
+  "area": "keystone",
+  "expr": "|F_j| <= sum_{C horizon} 2^{|A(C)| - rho(C)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "follows from Block 2's affine structure; needs (K1) the number of horizon-passing cell-sets and (K2) a lower bound on rho(C) to be useful",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "|ℱ_j| ≤ \\sum_{C\\ \\mathrm{horizon}} 2^{\\,|A(C)| − ρ(C)}",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "F_j": "O.family",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "structure proved; both inequalities OPEN"
+ }
+}
