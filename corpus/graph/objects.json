@@ -112,7 +112,11 @@
    "file": "LANDING_DIGITAL.md"
   },
   "definition_quality": "FORMAL",
+  "kin": [
+   "O.delta_star.LD"
+  ],
   "name": "capacity delta*",
+  "separation": "the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.",
   "signature": {
    "NOT": "a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement",
    "of": [
@@ -121,6 +125,27 @@
     "eps_star"
    ],
    "returns": "a radius, as a fraction of n"
+  }
+ },
+ "O.delta_star.LD": {
+  "defined_at": {
+   "commit": "65d41199",
+   "date": "2026-08-16",
+   "file": "THE_ANSWERS.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.delta_star"
+  ],
+  "name": "delta* in the LIST-DECODING sense",
+  "separation": "exactly one rung, per R142's THE_ANSWERS",
+  "signature": {
+   "NOT": "the MCA capacity O.delta_star, which is STRICTLY SMALLER. Conflating them is the error that cost the earlier corpus a factor of 2^128.8: the list threshold is not an MCA threshold.",
+   "of": [
+    "n",
+    "rho"
+   ],
+   "returns": "a radius, as a fraction of n -- the occupancy-1 / list threshold"
   }
  },
  "O.dichotomy": {

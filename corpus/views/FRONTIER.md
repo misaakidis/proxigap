@@ -6,7 +6,7 @@
 
 | id | asks | buys | volatility |
 |---|---|---|---|
-| Q.keystone | Bound \|F_j\| for ODD j. Two missing inequalities: (K1) the number of horizon-passing cell-sets, (K2) a lower bo | the safety half of the prize, domain-only and prime-free | 0 |
+| Q.keystone | Bound \|F_j\| for ODD j. Two missing inequalities: (K1) the number of horizon-passing cell-sets, (K2) a lower bo | the safety half of the prize, domain-only and prime-free | 1 |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright | 0 |
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain | 0 |
 

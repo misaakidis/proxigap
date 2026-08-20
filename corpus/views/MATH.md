@@ -12,10 +12,11 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - holds when: exponential in n; 2^23.7 at n = 256
 - regimes: G.smooth
 - verified: Stirling
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.cube_local_max] via C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.crystal_is_sperner_layer] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -52,6 +53,17 @@ delta* <=> s = kappa + 2 <=> rung a = 2
 - derivations: 1 path(s), **1 independent**
   - [M.answer_point] via C.correlated_agreement
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.arc_gap`
+
+```
+proximity gaps on the smooth domain are arc geometry, with a sharp gap at the optimal constant
+```
+- INEQUALITY, PROVED
+- holds when: the smooth domain's arcs; the constant is optimal, not merely admissible
+- regimes: G.smooth
+- verified: Theorem 171-A
+- `796fd739` notes/PRIZE_PROOF_ROUND171_20260817.md
 
 ### `M.balance`
 
@@ -107,6 +119,7 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
 - regimes: G.smooth
 - verified: 376
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
+- `6a8ac017` GEOMETRIC_PRIZE.md
 
 ### `M.carry_formula`
 
@@ -178,10 +191,11 @@ s^2 > n(s-1) is FALSE for every constant rate
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
-- derivations: 3 path(s), **3 independent**
+- derivations: 4 path(s), **4 independent**
   - [M.census_exponent] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing
   - [M.cube_local_max] via C.dispersion
+  - [M.crystal_is_sperner_layer] via C.sperner
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
 
@@ -205,7 +219,31 @@ exactly 129 crystals = antipode + 128 even reflections
 - holds when: the involution inventory at the prize instance; ODD reflections die
 - regimes: G.prize
 - verified: 246, inventory completed
+- derivations: 1 path(s), **1 independent**
+  - [M.crystal_per_involution] via C.joukowski
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
+
+### `M.crystal_is_sperner_layer`
+
+```
+the crystal IS Sperner's extremal layer;  rho picks which layer
+```
+- IDENTITY, PROVED
+- holds when: the census read on the Boolean lattice of cells
+- regimes: G.smooth
+- verified: 183; Lucas draws the Sierpinski gasket on the same object
+- `152e7163` notes/PRIZE_PROOF_ROUND183_20260817.md
+
+### `M.crystal_per_involution`
+
+```
+one crystal per Mobius involution of mu_n
+```
+- IDENTITY, PROVED
+- holds when: the crystal is NOT unique -- the involutions are the fold's own symmetries
+- regimes: G.smooth
+- verified: 174
+- `b7dbc603` notes/PRIZE_PROOF_ROUND174_20260817.md
 
 ### `M.cube_local_max`
 
@@ -241,10 +279,11 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.dirt_demand_26_4` — **SUPERSEDED**
@@ -499,6 +538,17 @@ Ebar_j(C) = 0 <=> N_r is even for every r
 - verified: a cell-set failing this kills all its sign-patterns at once
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.ideal_is_free_lattice_field`
+
+```
+a principal ideal lattice IS a free lattice field on Z/h
+```
+- IDENTITY, PROVED
+- holds when: verified isomorphism
+- regimes: G.general
+- verified: Theorem 189-A
+- `cd7926e1` notes/PRIZE_PROOF_ROUND189_20260817.md
+
 ### `M.inverse_set_identity`
 
 ```
@@ -629,6 +679,17 @@ C(m, j) odd <=> bits(j) subset of bits(m)
 - verified: classical (Lucas / the Sierpinski pattern)
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.mca_almost_all_fields`
+
+```
+the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible fields
+```
+- INEQUALITY, PROVED
+- holds when: an almost-every-field statement; says nothing about a NAMED field
+- regimes: G.smooth
+- verified: Theorem 143-A
+- `6bef1bea` THE_ANSWERS.md
+
 ### `M.memory_recursion`
 
 ```
@@ -710,9 +771,10 @@ safety at rung a propagates upward to every deeper radius (antitonicity)
 - holds when: machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack
 - regimes: G.smooth
 - verified: machine-checked antitonicity
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.memory_recursion] via C.antitonicity
   - [M.one_condition_one_rung] via C.antitonicity
+  - [M.two_challenges_one_rung] via C.antitonicity
 - `3fd5a82f` notes/PRIZE_PROOF_ROUND389_20260819.md
 
 ### `M.one_surviving_term`
@@ -792,10 +854,11 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
@@ -912,6 +975,17 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
 - regimes: G.smooth
 - verified: classical; cyclotomic factorisation
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.two_challenges_one_rung`
+
+```
+delta*_LD and delta*_MCA differ by exactly one rung
+```
+- IDENTITY, PROVED
+- holds when: the two Grand Challenges are different questions with different answers; the list problem needs one tree level deeper than MCA
+- regimes: G.smooth
+- verified: THE_ANSWERS.md, R142
+- `65d41199` THE_ANSWERS.md
 
 ### `M.two_primes`
 

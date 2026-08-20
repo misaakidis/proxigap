@@ -23,6 +23,11 @@
     "commit": "88bb450d",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   },
+   {
+    "commit": "6bef1bea",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -302,6 +307,11 @@
     "commit": "f57d4b51",
     "date": "2026-08-18",
     "file": "SHAPES_OF_THE_PRIZE.md"
+   },
+   {
+    "commit": "294a1127",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -430,6 +440,48 @@
   "status": "DERIV",
   "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
   "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
+ },
+ "K.coding.elementary_routes_priced_and_closed": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "c70ffb04",
+      "date": "2026-08-17",
+      "file": "GEOMETRIC_PRIZE.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.counting_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "c70ffb0",
+  "object": "O.crystal",
+  "payoff": "six named routes that do not need re-running",
+  "provenance": [
+   {
+    "commit": "c70ffb04",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The elementary routes are priced and closed with exact constants: the log-convexity mechanism, the compression lemma, naive symmetrisation, plurality moments at every order, and the naive fibre tower all fail, most by measurement rather than by argument.",
+  "status": "PROVED",
+  "verified_how": "R165 (compression REFUTED by measurement), R188 (log-convexity REFUTED by measurement), R161 (symmetrisation killed by a rung-1 counterexample), R144-B (plurality moments void at EVERY order), R168 (fibre tower loose by 2910x), R158 (the limit LP INFEASIBLE at n >= 48)",
+  "why_closed": "every one of these is a correct computation and a closed route. Cite to stop them being retried; never build on them."
  },
  "K.coding.eps_ca_is_the_pigeonhole": {
   "concepts": [
@@ -1323,6 +1375,38 @@
   "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
   "status": "THM",
   "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_two_challenges_are_different_questions": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.delta_star.LD"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the single most expensive confusion available here -- conflating them costs a factor of 2^128.8 at rate 1/2",
+  "provenance": [
+   {
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other.",
+  "states": "M.two_challenges_one_rung",
+  "status": "PROVED",
+  "verified_how": "THE_ANSWERS.md, R142; R366 fixes the offset at one tree level"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [

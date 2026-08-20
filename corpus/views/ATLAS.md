@@ -115,6 +115,8 @@
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.crystal_involutions | exactly 129 crystals = antipode + 128 even reflections | PROVED | LIVE |
+| M.crystal_is_sperner_layer | the crystal IS Sperner's extremal layer;  rho picks which layer | PROVED | LIVE |
+| M.crystal_per_involution | one crystal per Mobius involution of mu_n | PROVED | LIVE |
 | M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
@@ -130,12 +132,14 @@
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal | MEASURED | LIVE |
 | K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit w | PROVED | TERMINAL |
 | K.coding.crystal_classified_unconditionally | The crystal is classified unconditionally in two lines, by cancellation rather than averag | PROVED | LIVE |
+| K.coding.elementary_routes_priced_and_closed | The elementary routes are priced and closed with exact constants: the log-convexity mechan | PROVED | TERMINAL |
 | K.coding.gate_era_correction_density | The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold | DERIV | LIVE |
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
 | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED |
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED |
 | K.coding.one_object_six_languages | The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattic | DERIV | LIVE |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
+| K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sper | PROVED | LIVE |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's | DERIV | LIVE |
 
 ## `O.delta_star` — capacity delta*
@@ -143,6 +147,7 @@
 - **of** ['n', 'kappa', 'eps_star'] → a radius, as a fraction of n
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210`
+- kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
 
 **Formulas**
 
@@ -150,9 +155,12 @@
 |---|---|---|---|
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE |
 | M.answer_point_drift | delta*_t = 1 - rho - 2/n_t | PROVED | LIVE |
+| M.arc_gap | proximity gaps on the smooth domain are arc geometry, with a sharp gap at the optimal cons | PROVED | LIVE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontri | PROVED | LIVE |
+| M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible f | PROVED | LIVE |
+| M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
 
 **Claims**
 
@@ -164,8 +172,22 @@
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band  | PROVED | LIVE |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2) | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlap | PROVED | LIVE |
+| K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshol | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies i | PROVED | LIVE |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to | DERIV | LIVE |
+
+## `O.delta_star.LD` — delta* in the LIST-DECODING sense
+
+- **of** ['n', 'rho'] → a radius, as a fraction of n -- the occupancy-1 / list threshold
+- **NOT** the MCA capacity O.delta_star, which is STRICTLY SMALLER. Conflating them is the error that cost the earlier corpus a factor of 2^128.8: the list threshold is not an MCA threshold.
+- definition: `WORKING` at `65d41199`
+- kin: O.delta_star — separation: exactly one rung, per R142's THE_ANSWERS
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
 
 ## `O.dichotomy` — the dichotomy (MCA-or-witness)
 
@@ -177,6 +199,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.gate_chain_refounded_digitally | The gate chain's obligations were not carried forward but RE-FOUNDED: R417 re-derives the  | PROVED | SUPERSEDED |
 | K.coding.residue_was_renamed_not_eliminated | The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only fie | PROVED | LIVE |
 | K.coding.terminal_chain_machine_checked | A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, | THM | LIVE |
 | K.lattice.dichotomy_theorem | Modulo the Keystone: every smooth domain together with an admissible prime either satisfie | DERIV | LIVE |
@@ -358,6 +381,7 @@
 | M.rung_is_eta_n | rung a = eta * n | PROVED | LIVE |
 | M.rung_value | X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2) | PROVED | LIVE |
 | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell | DERIV | REFUTED |
+| M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
 
 **Claims**
 

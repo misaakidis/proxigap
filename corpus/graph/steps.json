@@ -694,5 +694,59 @@
   "via": [
    "C.dispersion"
   ]
+ },
+ {
+  "from": [
+   "M.crystal_is_sperner_layer"
+  ],
+  "provenance": [
+   {
+    "commit": "152e7163",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND183_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "Sperner's extremal layer at the rate's index IS the binomial",
+  "via": [
+   "C.sperner"
+  ]
+ },
+ {
+  "from": [
+   "M.crystal_per_involution"
+  ],
+  "provenance": [
+   {
+    "commit": "b7dbc603",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND174_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_involutions",
+  "verified_how": "one crystal per involution, counted at the prize instance as 129",
+  "via": [
+   "C.joukowski"
+  ]
+ },
+ {
+  "from": [
+   "M.two_challenges_one_rung"
+  ],
+  "provenance": [
+   {
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_rung",
+  "verified_how": "one rung apart is what makes a single grid point sufficient for one of them",
+  "via": [
+   "C.antitonicity"
+  ]
  }
 ]

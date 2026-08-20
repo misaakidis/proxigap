@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 40 claim(s)
+- 44 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 9 claim(s)
+- 11 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 10 claim(s)
+- 11 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -37,7 +37,7 @@ shifts, power maps, attractors, parameter problems. Reached for when asking what
 
 Sperner layers, antichains, orbit structure on the cell lattice.
 
-- 1 claim(s)
+- 2 claim(s)
 
 ## `D.lattice` — lattice cryptography
 
@@ -76,7 +76,9 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
+| B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentra |  |
 | B.coding_dynamics.lorenz | ANALOGY | D.coding ↔ D.dynamics | The fold resembles a chaotic map, so dissipative-chaos tools should apply. | WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics. |
+| B.coding_dynamics.newton | SHARED-MECHANISM | D.coding ↔ D.dynamics | The fold is a Newton map as well as a power map, and the certificate's entire lo |  |
 | B.coding_dynamics.power_map | ISOMORPHISM | D.coding ↔ D.dynamics | The fold IS a power map on the domain: full shift, lossless, no attractor. |  |
 | B.coding_graph.sperner | SHARED-MECHANISM | D.coding ↔ D.graph | The free orbit of every cell is its own Sperner layer, putting the census in an  |  |
 | B.coding_lattice.ntru | ANALOGY | D.coding ↔ D.lattice | TIV resembles NTRU — a short vector in a ring — and it is not one. | WRONG-BRIDGE. Ours is a rank-1 ideal, NTRU a rank-2 module, so overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP do NOT transfer. Recorded so the resemblance is not re-used. |

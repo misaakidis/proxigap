@@ -546,3 +546,57 @@ not** — the two gates became the digital K1 and K2, and the field question bec
 TIV as Ring-SIS. An era is worth its identities, not its framing.
 
 Quarantine back to empty.
+
+---
+
+## Batch 9 — `cd7926e` (R189) → `9456a47` (R140) — 2026-08-20
+
+60 commits, the **geometric / Littlewood-Offord / Sperner** campaign.
+**+6 formulas, +3 claims, +2 bridges, +3 literature records, +1 object.**
+
+### The distinction the earlier corpus got wrong, finally with a source
+
+R142's `THE_ANSWERS.md`: **the two Grand Challenges have different answers,
+exactly one rung apart.** That is the origin of the `δ*` confusion that cost v1 a
+factor of 2^128.8 — banking a *list-decoding* threshold as an *MCA* threshold.
+
+`O.delta_star.LD` is now registered as kin to `O.delta_star`, with the `NOT:` line
+naming the confusion at the point of definition, and `M.two_challenges_one_rung`
+records the separation. R366 (batch 5) already fixed the offset at exactly one
+tree level, so the two ends agree.
+
+**This is the payoff for typing objects.** The error is now unrepresentable: a
+claim about `O.delta_star.LD` cannot be silently used as one about
+`O.delta_star`, because the linter checks kin compatibility.
+
+### The census's classical name
+
+`K.combinatorics.crystal_is_the_littlewood_offord_extremal` (R160, R183, R186):
+both terminal statements **are** Littlewood–Offord problems, the crystal is the
+**Erdős/Sperner extremal layer** with the rate picking the layer, and the Boolean
+lattice, the cellular automaton and the Sierpinski curve are *one object* — Lucas
+being what draws the gasket. Bridged `D.coding ↔ D.combinatorics` as an
+ISOMORPHISM, on the proof path.
+
+This is the most useful kind of entry the corpus can hold: it names the classical
+problem the census actually is, so the literature becomes searchable.
+
+### Six routes closed with one claim
+
+`K.coding.elementary_routes_priced_and_closed` is TERMINAL and covers: the
+log-convexity mechanism (R188, refuted **by measurement**), the compression lemma
+(R165, likewise), naive symmetrisation (R161, killed by a rung-1 counterexample),
+plurality moments (R144-B, void at *every* order), the naive fibre tower (R168,
+loose by 2910×), and the limit LP (R158, infeasible at n ≥ 48).
+
+Note how many died by *measurement* rather than argument — R5 in the method claim
+(*"claims here die from being written in full or run at n = 16, 32"*) is visibly
+true of this range.
+
+### Three literature verdicts, all with mechanisms
+
+Kleitman/Kruskal–Katona **vacuous** (the shadow machinery bounds the wrong
+direction for this layer, and the reason corrected R182's dictionary); Coulangeon
+**partial** (the design machinery runs the cold direction, which is ours, but does
+not reach the hot side); Li–Wan **found but redundant** (its key quantity *is* the
+campaign's Theorem A).

@@ -1,4 +1,21 @@
 {
+ "L.coulangeon_designs": {
+  "about": [
+   "C.sphere_packing",
+   "C.dispersion"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "5e302dfc",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND187_20260817.md"
+   }
+  ],
+  "scope": "Does Coulangeon's design machinery apply to the dispersion problem?",
+  "summary": "The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs.",
+  "verdict": "PARTIAL"
+ },
  "L.green_character_sums": {
   "about": [
    "C.gram_convexity",
@@ -15,6 +32,40 @@
   "scope": "Does the Green/character-sum literature give leverage on the coincidence count?",
   "summary": "ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267.",
   "verdict": "NOT-FOUND"
+ },
+ "L.kleitman_kruskal_katona": {
+  "about": [
+   "C.sperner",
+   "O.crystal"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "8af8269c",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND184_20260817.md"
+   }
+  ],
+  "scope": "Do Kleitman / Kruskal-Katona shadow bounds settle the crystal's classification?",
+  "summary": "VACUOUS for the conjecture as posed, and the reason corrected R182's dictionary: the shadow machinery bounds the wrong direction for this layer.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.li_wan_sieve": {
+  "about": [
+   "C.second_moment",
+   "O.family"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "45ef1fb5",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND185_20260817.md"
+   }
+  ],
+  "scope": "Does the Li-Wan sieve give the sparse cancellation in the mean-one regime?",
+  "summary": "Its key quantity IS the campaign's Theorem A, so the sieve reproduces what is already in hand rather than extending it.",
+  "verdict": "FOUND"
  },
  "L.mason_abc": {
   "about": [

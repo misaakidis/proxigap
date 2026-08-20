@@ -1,4 +1,20 @@
 {
+ "B.coding_combinatorics.littlewood_offord": {
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "77337724",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND160_20260817.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal."
+ },
  "B.coding_dynamics.lorenz": {
   "domains": [
    "D.coding",
@@ -14,6 +30,21 @@
   ],
   "type": "ANALOGY",
   "what": "The fold resembles a chaotic map, so dissipative-chaos tools should apply."
+ },
+ "B.coding_dynamics.newton": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "provenance": [
+   {
+    "commit": "e3078b02",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The fold is a Newton map as well as a power map, and the certificate's entire looseness is the escape rate."
  },
  "B.coding_dynamics.power_map": {
   "domains": [

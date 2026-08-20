@@ -78,6 +78,41 @@
   "status": "PROVED",
   "verified_how": "delta = 0 kills every odd s"
  },
+ "K.combinatorics.crystal_is_the_littlewood_offord_extremal": {
+  "concepts": [
+   "C.littlewood_offord",
+   "C.sperner",
+   "C.sierpinski"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding",
+   "D.graph"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_combinatorics.littlewood_offord"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "names the extremal problem the census actually is, and its classical solution",
+  "provenance": [
+   {
+    "commit": "77337724",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND160_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object.",
+  "status": "PROVED",
+  "verified_how": "160 and 183; 186 identifies the three pictures; the measured max/mean collapse runs 2083 -> 4.25"
+ },
  "K.combinatorics.pinned_converse_falls_in_pieces": {
   "concepts": [
    "C.reciprocity",
