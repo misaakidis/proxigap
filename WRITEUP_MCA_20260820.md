@@ -23,6 +23,14 @@ Every counting step below is an instance of one proof shape:
 > **rigidify** (the difference is too constrained to be nonzero) —
 > **count** (witnesses are counted combinatorially; the field enters only through its size).
 
+> **GENERALITY REPAIR (ROUND 412, 2026-08-20).** This section's hypothesis — a line with a
+> correlated stratum, both words on a common `|T_0| ≤ 126` — does not cover arbitrary lines.
+> The general case is repaired by R412-B's vote dichotomy: per adjacent codeword `c`, either
+> `|Z_c| ≥ 130` (mutual correlation with `(c,0)` — the theorem's other horn) or at most
+> `(n-|Z_c|)/(130-|Z_c|) ≤ 127` challenges are pinned to `c`. The general census is
+> `127·N_adj = 2^{111.1} < 2^{127}`; the Keystone object (weight-`≤126` pinned errors) is
+> unchanged; §§3, 407's no-cylinder results are scoped to the correlated-stratum case.
+
 ## 2. Lines: translation, the voted channel, the vote cap
 
 Fix a line through `(u_0, v_0)` with a correlated stratum: after translating by the certified
