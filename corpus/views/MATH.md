@@ -128,6 +128,8 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - holds when: rung-2 pencils; the bad set is the image of one map on one locus
 - regimes: G.smooth
 - verified: stated as [P]
+- derivations: 1 path(s), **1 independent**
+  - [M.window_moments] via C.entropy_census
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.counting_vacuous`
@@ -323,6 +325,19 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
   - [M.block2] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.keystone_spectral_gap`
+
+```
+solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap
+```
+- EQUATION, PROVED
+- holds when: the Keystone as one sentence about a Fourier window. Symmetry reflects the spectrum and HALVES the codimension — the ladder's mechanism
+- regimes: G.smooth
+- verified: proved, verified 400/400
+- derivations: 1 path(s), **1 independent**
+  - [M.norm_vanishing] via C.spectral_gap,C.pair_free
+- `f72ef872` notes/PRIZE_PROOF_ROUND406_20260820.md
+
 ### `M.kummer_mask`
 
 ```
@@ -424,6 +439,17 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.norm_vanishing`
+
+```
+e(x) e(-x) = P(x^2)
+```
+- IDENTITY, PROVED
+- holds when: norm-vanishing characterises the pair-free / scheduled shape
+- regimes: G.smooth
+- verified: R402: halves the Keystone by one line
+- `09185e28` notes/PRIZE_PROOF_ROUND402_20260820.md
+
 ### `M.octave`
 
 ```
@@ -483,7 +509,20 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: rate 1/2; the family is EXACTLY the cell-closed/torsion locus. The CONVERSE is open (R418-F)
 - regimes: G.rate_half
 - verified: verified at n = 16, 32
+- derivations: 1 path(s), **1 independent**
+  - [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.reciprocity`
+
+```
+e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS
+```
+- IDENTITY, PROVED
+- holds when: every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class
+- regimes: G.rate_half
+- verified: one line; confirmed exactly by the n=32 ledger: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j=7 self-paired
+- `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
 
 ### `M.rung`
 
@@ -507,6 +546,18 @@ X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
 - verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
+### `M.scheduled_margin_rung_squared` — **REFUTED**
+
+```
+on the scheduled family the Johnson margin is exactly the rung squared per cell
+```
+- IDENTITY, DERIV
+- holds when: WITHDRAWN. R411: the scheduled mean overlap IS the Johnson threshold identically, so this 'margin' was a DROPPED TERM, not a surplus
+- regimes: G.smooth
+- verified: asserted at R410 (410-D), withdrawn at R411
+- derivations: 0 path(s), **0 independent**
+- `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
+
 ### `M.smoothness_is_ramification`
 
 ```
@@ -517,6 +568,17 @@ Z_D = X^n - 1 = (X-1)^n mod 2
 - regimes: G.smooth
 - verified: restates the smoothness axiom: smoothness IS total ramification at 2
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.spread_lemma`
+
+```
+any spread family is bounded by n^2/16
+```
+- INEQUALITY, PROVED
+- holds when: forces the extremal (ladder) family to be CLUSTERED, so the Keystone reduces to one cluster
+- regimes: G.smooth
+- verified: stated as the Spread Lemma
+- `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
 
 ### `M.total_ramification`
 
@@ -554,3 +616,14 @@ w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
 - derivations: 1 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding → [M.weight_floor] via C.fold
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.window_moments`
+
+```
+sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n
+```
+- IDENTITY, PROVED
+- holds when: the group supplies this identity, so ALL window moments are exact resultants — equidistribution is replaced by an identity
+- regimes: G.smooth
+- verified: R409's replacement of an equidistribution assumption
+- `3b747b97` notes/PRIZE_PROOF_ROUND409_20260820.md

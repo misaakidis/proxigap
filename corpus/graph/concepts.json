@@ -35,6 +35,10 @@
   "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
   "name": "Gram / convexity counting"
  },
+ "C.joukowski": {
+  "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",
+  "name": "the Joukowski quotient"
+ },
  "C.kummer": {
   "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",
   "name": "Kummer's theorem"
@@ -51,6 +55,10 @@
   "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",
   "name": "pair-freeness"
  },
+ "C.reciprocity": {
+  "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",
+  "name": "reciprocity on the configuration"
+ },
  "C.rigidity": {
   "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",
   "name": "rigidity / movability"
@@ -58,6 +66,14 @@
  "C.second_moment": {
   "gloss": "double counting on agreement-set overlaps; the classical route to list bounds below the Johnson radius",
   "name": "second-moment / counting arguments"
+ },
+ "C.spectral_gap": {
+  "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",
+  "name": "the spectral gap of a Fourier window"
+ },
+ "C.spread_vs_cluster": {
+  "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",
+  "name": "spread versus clustered families"
  },
  "C.subtraction": {
   "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",

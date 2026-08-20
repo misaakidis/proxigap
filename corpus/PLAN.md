@@ -101,7 +101,32 @@ Multiple tuples per claim are the normal case: the same result re-derived in thr
 No round numbers. Rounds are a session artifact — 415 numbers over 442 commits, with gaps and
 collisions, and thousands of commits carry none.
 
-### 2. Claims are small; integration lives in the graph
+### 2a. Granularity: the MATH ledger is fine-grained, the claim ledger is not
+
+Two different rules, because the two layers have different natural atoms.
+
+**Formulas stay fine-grained.** An identity is genuinely atomic — it has its own
+`holds_when`, its own symbols, its own derivation, and it either holds or does not.
+Splitting `M.reciprocity` from `M.pinned_count` costs nothing and gains a graph you can
+actually walk. Expect a few hundred.
+
+**Claims are coarse: one per FINDING, not one per sentence.** A claim earns a node only
+if it changes what you would *do* — a route closed, a scope narrowed, an operational
+conclusion reversed. Restating the same finding from a second angle is an **attestation**
+to the existing claim, not a new one.
+
+The failure mode is real and I walked into it: batch 1 minted 16 claims from 10 commits,
+which extrapolates to thousands and reproduces the pile the corpus replaces. Four of them
+— *Johnson is a rung-Θ(n) theorem*, *infinity is exhausted not weak*, *the square root is
+a price*, *ours is quantitative and Johnson's is not* — are **one finding**: at capacity
+the archimedean place is exhausted. The distinctions between them belong in the formulas
+(`M.johnson_nonvacuous`, `M.expected_overlap`) and the edges, not in four sibling nodes.
+
+**Working target: at most one claim per content commit, and usually zero** — a typical
+commit contributes formulas plus attestations. If a batch of 25 commits produces more
+than a handful of new claims, the granularity has slipped; consolidate before moving on.
+
+### 2b. Claims are small; integration lives in the graph
 
 One assertion, **≤ 3 sentences, ≤ 400 characters**, enforced. No summary field, no narrative
 field, nothing to write a paragraph into. A claim that only makes sense alongside four others

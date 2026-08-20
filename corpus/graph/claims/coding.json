@@ -56,6 +56,11 @@
     "commit": "a14df528",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   },
+   {
+    "commit": "51e0b0d9",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND405_20260820.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -122,6 +127,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
    }
   ],
   "read_depth": "NOTE",
@@ -148,6 +158,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3b747b97",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
    }
   ],
   "read_depth": "NOTE",
@@ -234,58 +249,6 @@
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
  },
- "K.coding.identities_not_counting": {
-  "concepts": [
-   "C.second_moment"
-  ],
-  "domains": [
-   "D.coding"
-  ],
-  "edges": [
-   {
-    "kind": "derives-from",
-    "provenance": [
-     {
-      "anchor": "Below the Johnson radius, distance beats counting.",
-      "commit": "bfc20210",
-      "date": "2026-08-20",
-      "file": "LANDING_DIGITAL.md"
-     }
-    ],
-    "standing": "LIVE",
-    "to": "K.coding.counting_is_vacuous"
-   },
-   {
-    "kind": "derives-from",
-    "provenance": [
-     {
-      "anchor": "At capacity, only identities do.",
-      "commit": "bfc20210",
-      "date": "2026-08-20",
-      "file": "LANDING_DIGITAL.md"
-     }
-    ],
-    "standing": "LIVE",
-    "to": "K.coding.second_moment_blind"
-   }
-  ],
-  "holds_in": [
-   "G.general"
-  ],
-  "provenance": [
-   {
-    "anchor": "Below the Johnson radius, distance beats counting. At capacity, only identities do.",
-    "commit": "bfc20210",
-    "date": "2026-08-20",
-    "file": "LANDING_DIGITAL.md"
-   }
-  ],
-  "read_depth": "NOTE",
-  "standing": "LIVE",
-  "statement": "Below the Johnson radius distance beats counting; at capacity only identities do. Any proof at capacity must be identity-driven, not estimate-driven.",
-  "status": "DERIV",
-  "verified_how": "the operative consequence of the two negative theorems"
- },
  "K.coding.infinity_is_exhausted_not_weak": {
   "concepts": [
    "C.gram_convexity",
@@ -307,6 +270,30 @@
     ],
     "standing": "LIVE",
     "to": "M.expected_overlap"
+   },
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "a14df528",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.johnson_nonvacuous"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "9738b502",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.spread_lemma"
    }
   ],
   "holds_in": [
@@ -318,38 +305,23 @@
     "commit": "e7b8671d",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   },
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   },
+   {
+    "commit": "9738b502",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
    }
   ],
   "read_depth": "COMMIT",
   "standing": "LIVE",
-  "statement": "The Johnson radius is a crossing between two places: below it the code forces sub-random overlaps and convexity converts the surplus into a list bound; above it the surplus is negative. Capacity is above it, so infinity is not weak there — it is exhausted, and only q remains.",
+  "statement": "At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains.",
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
- },
- "K.coding.johnson_is_a_rung_theta_n_theorem": {
-  "concepts": [
-   "C.gram_convexity"
-  ],
-  "domains": [
-   "D.coding"
-  ],
-  "holds_in": [
-   "G.smooth"
-  ],
-  "object": "O.rung",
-  "provenance": [
-   {
-    "commit": "e7b8671d",
-    "date": "2026-08-20",
-    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
-   }
-  ],
-  "read_depth": "COMMIT",
-  "standing": "LIVE",
-  "statement": "Johnson is a theorem at rung Theta(n) while capacity is the smallest rung that can work at all — a separation of a factor of n in the program's own coordinate.",
-  "states": "M.johnson_nonvacuous",
-  "status": "PROVED",
-  "verified_how": "from the non-vacuity threshold"
  },
  "K.coding.keystone_must_be_exact": {
   "concepts": [],
@@ -381,6 +353,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
    }
   ],
   "read_depth": "NOTE",
@@ -388,6 +365,67 @@
   "statement": "The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice: the Keystone must be near-exact.",
   "status": "DERIV",
   "verified_how": "follows from the crystal census and the 2^127 allowance"
+ },
+ "K.coding.lossy_keystone_suffices": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "9081877",
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices.",
+  "status": "DERIV",
+  "superseded_by": "K.coding.keystone_must_be_exact",
+  "verified_how": "409-D's conclusion, quoted by the AUDIT as its most consequential victim",
+  "why_closed": "AUDIT F1: the slack was computed against the ladder census. Against the crystal the margin is ~2.4 bits and the Keystone must be essentially exact — the opposite operational conclusion."
+ },
+ "K.coding.margin_17_5_bits": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "9081877",
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The census margin at the prize instance is 17.5 bits.",
+  "status": "DERIV",
+  "verified_how": "quoted from R400 and the write-up",
+  "why_closed": "AUDIT finding F1: the figure was priced against the ANTIPODAL LADDER 2^100.44, which R365-A/C/F identify as the ladder and not the census. Against the measured CRYSTAL 2^124.15 the honest margin is 2.2-2.85 bits. R400's 2^109.47, R412's 2^111.1 and skeleton item 60 carry the same error, 15-24 bits optimistic."
  },
  "K.coding.margin_is_a_cliff": {
   "concepts": [],
@@ -507,46 +545,10 @@
   "status": "PROVED",
   "verified_how": "derived from the octave ratio"
  },
- "K.coding.ours_is_quantitative_johnson_is_not": {
-  "concepts": [
-   "C.gram_convexity"
-  ],
-  "domains": [
-   "D.coding"
-  ],
-  "edges": [
-   {
-    "kind": "bounds",
-    "provenance": [
-     {
-      "commit": "a14df528",
-      "date": "2026-08-20",
-      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
-     }
-    ],
-    "standing": "LIVE",
-    "to": "M.johnson_nonvacuous"
-   }
-  ],
-  "holds_in": [
-   "G.smooth"
-  ],
-  "object": "O.delta_star",
-  "provenance": [
-   {
-    "commit": "a14df528",
-    "date": "2026-08-20",
-    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
-   }
-  ],
-  "read_depth": "COMMIT",
-  "standing": "LIVE",
-  "statement": "Johnson's conclusion is qualitative (poly(n), clearing the allowance by ~120 bits) and ours is quantitative (2^124.6 vs 2^127): change eps* by 100 bits and Johnson is unmoved, by 3 and we are gone. Same kind of object, different kind of theorem.",
-  "status": "PROVED",
-  "verified_how": "the audit's comparison"
- },
  "K.coding.problem_collapses_to_one_point": {
-  "concepts": [],
+  "concepts": [
+   "C.entropy_census"
+  ],
   "domains": [
    "D.coding"
   ],
@@ -578,6 +580,18 @@
    {
     "kind": "about",
     "to": "Q.keystone"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.rung_value"
    }
   ],
   "holds_in": [
@@ -594,9 +608,38 @@
   ],
   "read_depth": "COMMIT",
   "standing": "LIVE",
-  "statement": "The whole open problem collapses to a single instance, (n, rho) = (256, 1/2): everything below is provably clean and everything above is provably unsafe.",
+  "statement": "The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point.",
   "status": "DERIV",
   "verified_how": "from the ceilings and the octave theorem"
+ },
+ "K.coding.residue_was_renamed_not_eliminated": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "names what is actually left, against what the chain claims to have removed",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only field content — is structurally achieved and honest on the ideal side, but the combinatorial residue was not eliminated: it was renamed 'the Keystone'.",
+  "status": "PROVED",
+  "verified_how": "the AUDIT's read-only verdict over rounds 390-413"
  },
  "K.coding.rung2_census_only": {
   "concepts": [
@@ -650,44 +693,6 @@
   "status": "PROVED",
   "verified_how": "a scope caveat stated so the equations are not misused"
  },
- "K.coding.rungs_are_not_currency": {
-  "concepts": [
-   "C.entropy_census"
-  ],
-  "domains": [
-   "D.coding"
-  ],
-  "edges": [
-   {
-    "kind": "derives-from",
-    "provenance": [
-     {
-      "commit": "d98f1006",
-      "date": "2026-08-20",
-      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
-     }
-    ],
-    "standing": "LIVE",
-    "to": "M.rung_value"
-   }
-  ],
-  "holds_in": [
-   "G.prize"
-  ],
-  "object": "O.rung",
-  "provenance": [
-   {
-    "commit": "d98f1006",
-    "date": "2026-08-20",
-    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
-   }
-  ],
-  "read_depth": "COMMIT",
-  "standing": "LIVE",
-  "statement": "Rungs and primes are not exchangeable currencies near capacity: the rung is quadratic and worth ~0.02 bits at the answer point, and the entire gap from the answer point to Johnson is worth only ~16 bits. Cleanness cannot be bought with radius, nor radius with cleanness.",
-  "status": "PROVED",
-  "verified_how": "from the exchange rates"
- },
  "K.coding.second_moment_blind": {
   "concepts": [
    "C.second_moment"
@@ -714,9 +719,9 @@
   "status": "PROVED",
   "verified_how": "a negative theorem"
  },
- "K.coding.square_root_is_a_price": {
+ "K.coding.universal_half_is_linear_geometry": {
   "concepts": [
-   "C.second_moment"
+   "C.correlated_agreement"
   ],
   "domains": [
    "D.coding"
@@ -726,31 +731,117 @@
     "kind": "derives-from",
     "provenance": [
      {
-      "commit": "e7b8671d",
+      "commit": "cdaaf427",
       "date": "2026-08-20",
-      "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+      "file": "notes/PRIZE_PROOF_ROUND408_20260820.md"
      }
     ],
     "standing": "LIVE",
-    "to": "M.expected_overlap"
+    "to": "M.answer_point"
    }
   ],
   "holds_in": [
    "G.smooth"
   ],
   "object": "O.delta_star",
+  "payoff": "the shortest statement of the proved half",
   "provenance": [
    {
-    "commit": "e7b8671d",
+    "commit": "cdaaf427",
     "date": "2026-08-20",
-    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+    "file": "notes/PRIZE_PROOF_ROUND408_20260820.md"
    }
   ],
   "read_depth": "COMMIT",
   "standing": "LIVE",
-  "statement": "The square root in the Johnson radius is a price: a degree-2 statistic costs exactly one square root, rho -> sqrt(rho). Identities cost nothing.",
+  "statement": "The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss.",
+  "status": "PROVED",
+  "verified_how": "R408's step back; the incidence condition is one rank-4 quadric and the count is a subset-product in a torus"
+ },
+ "K.method.discipline": {
+  "concepts": [
+   "C.second_moment",
+   "C.total_ramification",
+   "C.subtraction",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Below the Johnson radius, distance beats counting.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.counting_is_vacuous"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "At capacity, only identities do.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.second_moment_blind"
+   },
+   {
+    "kind": "uses",
+    "to": "C.total_ramification"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ultrametric"
+   },
+   {
+    "kind": "uses",
+    "to": "C.subtraction"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "a cheap filter on candidate arguments",
+  "provenance": [
+   {
+    "anchor": "Below the Johnson radius, distance beats counting. At capacity, only identities do.",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "**R2 — a claim about a digit must be proved digitally.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "**R3 — the metric chooses the method.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "b22c3564",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie.",
   "status": "DERIV",
-  "verified_how": "quantifies R411"
+  "verified_how": "the operative consequence of the two negative theorems"
  },
  "K.programme.state": {
   "concepts": [],

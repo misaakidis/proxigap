@@ -342,5 +342,81 @@
   "via": [
    "C.vanishing_sums"
   ]
+ },
+ {
+  "from": [
+   "M.expected_overlap"
+  ],
+  "killed_by": "b22c356",
+  "provenance": [
+   {
+    "commit": "9738b502",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.scheduled_margin_rung_squared",
+  "verified_how": "R410's double count on the scheduled family",
+  "via": [
+   "C.second_moment",
+   "C.spread_vs_cluster"
+  ],
+  "why_closed": "A DROPPED TERM. The scheduled mean overlap IS the Johnson threshold identically, so the comparison had no surplus to convert into a margin. Both endpoints of this step are fine; the step is not."
+ },
+ {
+  "from": [
+   "M.reciprocity"
+  ],
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pinned_count",
+  "verified_how": "pairs j <-> m-j, so the pinned count is symmetric about m/2",
+  "via": [
+   "C.reciprocity"
+  ]
+ },
+ {
+  "from": [
+   "M.norm_vanishing"
+  ],
+  "provenance": [
+   {
+    "commit": "09185e28",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND402_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.keystone_spectral_gap",
+  "verified_how": "R402 halves the Keystone",
+  "via": [
+   "C.spectral_gap",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.window_moments"
+  ],
+  "provenance": [
+   {
+    "commit": "3b747b97",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_map",
+  "verified_how": "all window moments become exact resultants",
+  "via": [
+   "C.entropy_census"
+  ]
  }
 ]

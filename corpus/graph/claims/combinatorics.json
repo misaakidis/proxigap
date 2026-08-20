@@ -78,6 +78,41 @@
   "status": "PROVED",
   "verified_how": "delta = 0 kills every odd s"
  },
+ "K.combinatorics.pinned_converse_falls_in_pieces": {
+  "concepts": [
+   "C.reciprocity",
+   "C.pair_free",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.pinned_converse"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.family",
+  "payoff": "halves the remaining classification work and closes one case",
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil.",
+  "states": "M.reciprocity",
+  "status": "PROVED",
+  "verified_how": "reciprocity verified against the n=32 ledger; a=2 replaces R419-C's earlier term-count argument"
+ },
  "K.combinatorics.trichotomy": {
   "concepts": [
    "C.lucas",

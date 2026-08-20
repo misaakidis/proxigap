@@ -23,6 +23,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. | DERIV | REFUTED |
 | K.lattice.bls12_381_condition | BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it c | DERIV | LIVE |
 
 ## `O.T` — the error support T
@@ -42,7 +43,9 @@
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
+| M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+| M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
 
@@ -59,6 +62,7 @@
 | K.lattice.dirt_is_modular | Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1),  | PROVED | LIVE |
 | K.lattice.norm_route_saturated | The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence | PROVED | LIVE |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTR | PROVED | LIVE |
+| K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. | DERIV | SUPERSEDED |
 
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
@@ -88,6 +92,8 @@
 | K.coding.bound_is_domain_invariant | The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) con | PROVED | LIVE |
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal | MEASURED | LIVE |
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
+| K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED |
+| K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
 
 ## `O.delta_star` — capacity delta*
@@ -104,20 +110,33 @@
 | M.answer_point_drift | delta*_t = 1 - rho - 2/n_t | PROVED | LIVE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
+| M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontri | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so | PROVED | LIVE |
-| K.coding.infinity_is_exhausted_not_weak | The Johnson radius is a crossing between two places: below it the code forces sub-random o | PROVED | LIVE |
+| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extr | PROVED | LIVE |
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety ro | PROVED | LIVE |
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band  | PROVED | LIVE |
-| K.coding.ours_is_quantitative_johnson_is_not | Johnson's conclusion is qualitative (poly(n), clearing the allowance by ~120 bits) and our | PROVED | LIVE |
-| K.coding.problem_collapses_to_one_point | The whole open problem collapses to a single instance, (n, rho) = (256, 1/2): everything b | DERIV | LIVE |
+| K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2) | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlap | PROVED | LIVE |
-| K.coding.square_root_is_a_price | The square root in the Johnson radius is a price: a degree-2 statistic costs exactly one s | DERIV | LIVE |
+| K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies i | PROVED | LIVE |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to | DERIV | LIVE |
+
+## `O.dichotomy` — the dichotomy (MCA-or-witness)
+
+- **of** ['domain', 'prime'] → one of two outcomes: MCA holds at the answer point, or an explicit ternary lattice witness
+- **NOT** a probabilistic statement — the outcome is determined for a named prime
+- definition: `WORKING` at `85af366d`
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.residue_was_renamed_not_eliminated | The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only fie | PROVED | LIVE |
+| K.lattice.dichotomy_theorem | Modulo the Keystone: every smooth domain together with an admissible prime either satisfie | DERIV | LIVE |
 
 ## `O.domain` — the smooth domain D = mu_n
 
@@ -156,7 +175,9 @@
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
+| M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+| M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
 **Claims**
 
@@ -209,12 +230,14 @@
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE |
 | M.keystone_bound | \|F_j\| <= sum_{C horizon} 2^{\|A(C)\| - rho(C)} | DERIV | LIVE |
 | M.pinned_count | \|F_j\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE |
+| M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so t | PROVED | LIVE |
+| K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pe | PROVED | LIVE |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mo | MEASURED | LIVE |
 
 ## `O.grain` — the grain g
@@ -278,18 +301,18 @@
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |
 | M.rung_value | X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2) | PROVED | LIVE |
-
-**Claims**
-
-| id | statement | status | standing |
-|---|---|---|---|
-| K.coding.johnson_is_a_rung_theta_n_theorem | Johnson is a theorem at rung Theta(n) while capacity is the smallest rung that can work at | PROVED | LIVE |
-| K.coding.rungs_are_not_currency | Rungs and primes are not exchangeable currencies near capacity: the rung is quadratic and  | PROVED | LIVE |
+| M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell | DERIV | REFUTED |
 
 ## `O.witness` — a witness set S
 
 - **of** ['word', 'codeword'] → the set of positions where a word agrees exactly with a codeword
 - definition: `FORMAL` at `bfc20210`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontri | PROVED | LIVE |
 
 **Claims**
 

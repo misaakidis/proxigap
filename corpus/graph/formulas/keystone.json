@@ -86,5 +86,108 @@
    }
   },
   "verified_how": "structure proved; both inequalities OPEN"
+ },
+ "M.keystone_spectral_gap": {
+  "area": "keystone",
+  "expr": "solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Keystone as one sentence about a Fourier window. Symmetry reflects the spectrum and HALVES the codimension — the ladder's mechanism",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "f72ef872",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND406_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.witness",
+   "delta": "O.delta_star"
+  },
+  "verified_how": "proved, verified 400/400"
+ },
+ "M.norm_vanishing": {
+  "area": "keystone",
+  "expr": "e(x) e(-x) = P(x^2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "norm-vanishing characterises the pair-free / scheduled shape",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "09185e28",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND402_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "R402: halves the Keystone by one line"
+ },
+ "M.scheduled_margin_rung_squared": {
+  "area": "keystone",
+  "expr": "on the scheduled family the Johnson margin is exactly the rung squared per cell",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "WITHDRAWN. R411: the scheduled mean overlap IS the Johnson threshold identically, so this 'margin' was a DROPPED TERM, not a surplus",
+  "killed_by": "b22c356",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "9738b502",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "a": "O.rung",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "asserted at R410 (410-D), withdrawn at R411",
+  "why_closed": "the scheduled mean overlap equals the Johnson threshold identically — the claimed margin was a term dropped from the comparison"
+ },
+ "M.spread_lemma": {
+  "area": "keystone",
+  "expr": "any spread family is bounded by n^2/16",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "forces the extremal (ladder) family to be CLUSTERED, so the Keystone reduces to one cluster",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "9738b502",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "stated as the Spread Lemma"
  }
 }

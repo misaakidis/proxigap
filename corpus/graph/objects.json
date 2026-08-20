@@ -107,6 +107,23 @@
    "returns": "a radius, as a fraction of n"
   }
  },
+ "O.dichotomy": {
+  "defined_at": {
+   "commit": "85af366d",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the dichotomy (MCA-or-witness)",
+  "signature": {
+   "NOT": "a probabilistic statement — the outcome is determined for a named prime",
+   "of": [
+    "domain",
+    "prime"
+   ],
+   "returns": "one of two outcomes: MCA holds at the answer point, or an explicit ternary lattice witness"
+  }
+ },
  "O.domain": {
   "defined_at": {
    "anchor": "the `n`-th roots of unity, with **`n = 2^k`**",

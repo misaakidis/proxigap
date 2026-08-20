@@ -317,5 +317,34 @@
    }
   },
   "verified_how": "verified"
+ },
+ "M.reciprocity": {
+  "area": "digital",
+  "expr": "e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "one line; confirmed exactly by the n=32 ledger: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j=7 self-paired"
  }
 }

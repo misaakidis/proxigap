@@ -4,4 +4,11 @@
 
 *Refuted is false. Terminal is true and leads nowhere — cite it freely, never build on it. Superseded has a successor.*
 
-*(none yet)*
+| standing | id | statement | via | killed by | successor/why |
+|---|---|---|---|---|---|
+| SUPERSEDED | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. |  | 9081877 | K.coding.keystone_must_be_exact |
+| REFUTED | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. |  | 9081877 | AUDIT finding F1: the figure was priced against th |
+| REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
+| SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |
+| REFUTED | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell |  | b22c356 | the scheduled mean overlap equals the Johnson thre |
+| STEP | M.expected_overlap→M.scheduled_margin_rung_squared |  | C.second_moment, C.spread_vs_cluster | b22c356 | A DROPPED TERM. The scheduled mean overlap IS the  |

@@ -456,5 +456,39 @@
    }
   },
   "verified_how": "1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson"
+ },
+ "M.window_moments": {
+  "area": "census",
+  "expr": "sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the group supplies this identity, so ALL window moments are exact resultants — equidistribution is replaced by an identity",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "3b747b97",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "t": {
+    "range": "generating variable",
+    "role": "formal variable"
+   },
+   "x": {
+    "range": "the domain coordinate",
+    "role": "variable"
+   }
+  },
+  "verified_how": "R409's replacement of an equidistribution assumption"
  }
 }

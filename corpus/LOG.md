@@ -145,3 +145,74 @@ rather than chosen). Both at `COMMIT` depth.
 **Nine orphans again**, fixed in the same batch. The pattern is now clear: claims
 mined from a commit message arrive without their edges, and drawing them is where
 the reasoning actually happens.
+
+---
+
+## Batch 2 — `d56ea83` (R419) → `277f777` (R401) — 2026-08-20
+
+25 commits. **+6 formulas, +8 claims, +4 steps, +1 object, +4 concepts, +4
+attestations.** Totals 53 / 38 / 22, with 5 nodes now closed.
+
+### GRANULARITY RULE — set mid-batch, and batches 1 + spine retro-consolidated
+
+Batch 1 minted 16 claims from 10 commits. Extrapolated over 3600 commits that
+reproduces the pile this corpus replaces. The rule now, in `PLAN.md` §2a:
+
+- **Formulas stay fine-grained.** An identity is genuinely atomic — its own
+  `holds_when`, its own symbols, its own derivation. Splitting them costs nothing
+  and gives a graph you can walk.
+- **Claims are coarse: one per FINDING, not one per sentence.** A claim earns a
+  node only if it changes what you would *do*. Restating a finding from another
+  angle is an **attestation**, not a new node. Target ≤1 per content commit, and
+  usually zero.
+
+Retro-consolidated 36 → 30 claims. The clearest case: *Johnson is a rung-Θ(n)
+theorem*, *infinity is exhausted not weak*, *the square root is a price*, and
+*ours is quantitative and Johnson's is not* were **one finding** — at capacity
+the archimedean place is exhausted. The distinctions between them live in
+`M.johnson_nonvacuous` and `M.expected_overlap` and the edges, which is where
+they belong. Also merged the three method rules (R1–R3) into `K.method.discipline`
+and folded the budget consequences into `K.coding.problem_collapses_to_one_point`.
+
+Batch 2 then ran at the new rate: **8 claims from 19 content commits**, with four
+commits (R405, R409, R410, R411) restating already-banked findings and recorded
+as attestations.
+
+### The negative ledger opens — five closed nodes
+
+The AUDIT commit `9081877` is unusually valuable because it *names its victims*,
+so closed routes could be banked before reaching the rounds that made them:
+
+- `M.scheduled_margin_rung_squared` — **REFUTED** by `b22c356`. R410-D claimed
+  the scheduled family carried a Johnson margin of the rung squared per cell;
+  R411 found the scheduled mean overlap **is** the Johnson threshold identically,
+  so the margin was a **dropped term**. Recorded also as a **refuted derivation
+  step**: both endpoints are fine, the step is not. This is the case the schema's
+  step-level standing exists for.
+- `K.coding.margin_17_5_bits` — REFUTED (AUDIT F1). Priced against the antipodal
+  **ladder** 2^100.44 when the census is the **crystal** 2^124.15. R400's
+  2^109.47, R412's 2^111.1 and skeleton item 60 carry the same error, 15–24 bits
+  optimistic.
+- `K.coding.lossy_keystone_suffices` — SUPERSEDED by
+  `K.coding.keystone_must_be_exact`. 409-D's "26.6 bits of slack" was the same
+  ladder-vs-crystal error, and it inverted the *operational* conclusion: lossy
+  suffices → must be essentially exact.
+- `K.lattice.N0_at_most_524` — REFUTED (AUDIT F2). R399-C is retracted, yet
+  R412-B's headline census silently re-imports it.
+- `K.lattice.tiv_is_an_ntru_object` — SUPERSEDED by
+  `K.lattice.ring_sis_not_ntru`. R413 named TIV an NTRU object; R417 corrected it
+  to Ring-SIS. This is why `B.coding_lattice.ntru` was banked as a fenced ANALOGY
+  in the spine — the wrong bridge is now attached to the claim that made it.
+
+### Worth inheriting
+
+**One AUDIT verdict is the most useful claim in the batch:**
+`K.coding.residue_was_renamed_not_eliminated` — the architecture is honest on the
+ideal side, but the combinatorial residue was not eliminated, it was **renamed
+"the Keystone"**. That is what is actually left, against what the chain claims to
+have removed.
+
+**Several commits in this range have empty message bodies** (subject + co-author
+only): R405, R408, R410, R411, R413. Their subjects are dense enough to mine, but
+they are the first candidates for a `read_depth: NOTE` upgrade if anything
+resting on them turns load-bearing.

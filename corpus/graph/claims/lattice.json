@@ -1,4 +1,34 @@
 {
+ "K.lattice.N0_at_most_524": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.N_0"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "9081877",
+  "object": "O.N_0",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime.",
+  "status": "DERIV",
+  "verified_how": "R399-C's bound, re-imported by R412-B",
+  "why_closed": "AUDIT finding F2: R399-C is RETRACTED (write-up section 9), yet R412-B's headline census 2^111.1 = 525 * 2^100.44 * 2^1.6 silently re-imports it. The live bound is N_0 <= 6 (M.dirt_bound)."
+ },
  "K.lattice.absence_not_hardness": {
   "concepts": [],
   "domains": [
@@ -124,6 +154,42 @@
   "status": "PROVED",
   "verified_how": "a floor computation, not a heuristic"
  },
+ "K.lattice.dichotomy_theorem": {
+  "concepts": [
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "reduces all field-dependence to producing or excluding one witness",
+  "provenance": [
+   {
+    "commit": "85af366d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Modulo the Keystone: every smooth domain together with an admissible prime either satisfies MCA at the answer point, or hands over an explicit ternary lattice witness. There is no third outcome.",
+  "status": "DERIV",
+  "verified_how": "conditional on the Keystone"
+ },
  "K.lattice.dirt_is_modular": {
   "concepts": [
    "C.vanishing_sums"
@@ -226,5 +292,36 @@
   "statement": "The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer.",
   "status": "PROVED",
   "verified_how": "structural: rank-1 ideal of determinant p vs rank-2 module"
+ },
+ "K.lattice.tiv_is_an_ntru_object": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "5d11286",
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "commit": "85af366d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "The ternary ideal vector is an NTRU object.",
+  "status": "DERIV",
+  "superseded_by": "K.lattice.ring_sis_not_ntru",
+  "verified_how": "asserted when TIV was first named at R413",
+  "why_closed": "corrected at R417 / LANDING_DIGITAL: ours is one short element of a rank-1 IDEAL of determinant p, NTRU a short vector in a rank-2 MODULE. The distinction matters because overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP transfer to one and not the other."
  }
 }
