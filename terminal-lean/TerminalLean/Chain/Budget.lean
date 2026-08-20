@@ -64,7 +64,17 @@ noncomputable def badImage (D : Finset F) (m j : ℕ) : Finset F :=
 witnesses `γ` for the rung-2 binomial line `(x^{κ+1+j}, x^κ)`.
 
 So the census target is not a proxy: it is the Definition-4.3 bad set of that
-line, by B6 (`binomial_line_rung_two`) and A7. -/
+line, by B6 (`binomial_line_rung_two`) and A7.
+
+**Why this is rightly unconditional, and would not be for a general line.**
+A7's `Bad = im(cert)` needs a *no-correlated-agreement* fence: on a rank-0
+witness set every `γ` is certified, so `cert` is not a function there and `Bad`
+is not an image at all.  (That fence is not stated in CHAIN's A7 and is a
+finding for the file.)  For the **rung-2 binomial line** it is automatic: by B6
+the direction word `x^κ` has syndrome `(0,…,0,1)` at *every* `S`
+(`BinomialLine.coeff_vanish_mul_X_pow_kappa`), so the pair never agrees, the
+rank-0 stratum is empty, and `cert` is total.  Hence no hypothesis here — and
+hence, for a general line, `general` in `McaSafety` must stay visible. -/
 theorem mem_badImage_iff {D : Finset F} {n κ m j : ℕ} {γ : F}
     (hcyc : vanish D = (Polynomial.X : F[X]) ^ n - 1) (hn : D.card = n)
     (hnm : n = m + κ + 2) (hj : j ≤ m) :

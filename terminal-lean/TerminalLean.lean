@@ -26,5 +26,6 @@ import TerminalLean.Chain.BinomialLine
 import TerminalLean.Chain.Carry
 import TerminalLean.Chain.CarryCount
 import TerminalLean.Chain.Budget
+import TerminalLean.Chain.Crystal
 import TerminalLean.Chain.Census
 import TerminalLean.Chain.Ceilings
