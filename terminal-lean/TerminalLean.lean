@@ -20,3 +20,5 @@ import TerminalLean.Obligations
 import TerminalLean.R125
 import TerminalLean.Chain.Esymm
 import TerminalLean.Chain.Locator
+import TerminalLean.Chain.Digital
+import TerminalLean.Chain.Ceilings

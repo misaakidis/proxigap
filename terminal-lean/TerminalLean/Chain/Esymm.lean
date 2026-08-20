@@ -349,6 +349,7 @@ is the global involution `T ↦ −T`.*  Flipping **every** cell is the map
 is the one kernel vector K1 may never hope to eliminate, and the reason CHAIN
 states the kernel law as "rank `≤ 2t − 1`" rather than "rank `= 2t`". -/
 
+omit [DecidableEq ι] in
 /-- `e_j` only sees the weights on `T`. -/
 theorem esymmOn_congr {α β : ι → R} {T : Finset ι} (h : ∀ c ∈ T, α c = β c) (j : ℕ) :
     esymmOn α T j = esymmOn β T j := by
