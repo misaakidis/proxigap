@@ -6,7 +6,7 @@ archimedean) and whose Parts 2–3 are replaced.
 
 **Every item is an equation in the parameters.** No field, no prime, no domain size, no census
 constant appears in Parts A–B; the instance is a corollary, computed once, in Part C. The prize's
-own numbers are *derived* here (C13), not assumed.
+own numbers are *derived* here (C9–C11), not assumed.
 
 **Reading rule.** A later statement always wins. Nothing in the supersession ledger of
 `notes/SYSTEMATIZATION_410_430.md` §3 may be quoted forward. This file supersedes, in form and
@@ -35,24 +35,26 @@ translated here once and then used in their conventional form.
 
 ```
 0.1   n = 2^k                       domain μ_n ⊂ 𝔽^×, smooth
-0.2   κ = ρn = n/2^t                code dimension; ρ the rate
+0.2   κ = ρn = n/2^τ                code dimension; ρ the rate, τ its exponent
 0.3   a                             the RUNG;   s = κ + a   the agreement threshold
 0.4   m = n − s = (1−ρ)n − a        the error-support size
 0.5   δ = m/n = 1 − ρ − a/n         the radius
 0.6   h = n/2                       the number of cells (antipodal pairs)
 0.7   Q = log₂|𝔽| ,  E = −log₂ε* ,  A = Q − E        the ALLOWANCE, in bits
 0.8   H(·) binary entropy;  R = ℤ[ζ_n];  𝔮 | 2;  𝔭 | p
+0.9   t                             RESERVED: the carry grade |U|/2 (B13)
 ```
 
 Standing objects: a line `(f₁,f₂)`; a witness `S`, `|S| = s`; the error support `T = μ_n ∖ S`,
 `|T| = m`; `V_X(x) = ∏_{t∈X}(x−t)`; `e_j`, `h_j` the elementary and complete symmetric functions.
-Parity hypothesis where used: `m` even (automatic for `ρ = 2^{−t}`, `a` even).
+Parity hypothesis where used: `m` even (automatic for `ρ = 2^{−τ}`, `a` even).
 
 ---
 
 ## Part A — the reduction
 
-*Any `𝔽`-linear code. No domain structure, no arithmetic. This part is `part1/part1.tex` in
+*Any `𝔽`-linear code — except A8's uniformity and A9, which specialize to Reed–Solomon, the only
+narrowing in this part. No domain structure, no arithmetic. This part is `part1/part1.tex` in
 current form; it is what makes the rest a counting problem, and it already fixes the answer point.*
 
 **A1 · The grid** `[P]` Distances are multiples of `1/n`; every clause depends on `δ` only through
@@ -86,13 +88,14 @@ vanishing. ⟨part1 lem:two-members⟩
 member at `γ` agrees ⟺ `R_S(f₁) + γR_S(f₂) = 0`. For MDS (Reed–Solomon) the syndrome length is
 uniform: `dim = |S| − κ = a`. The rung is the codimension. ⟨part1 def:syndrome; part2 lem:mds⟩
 
-**A9 · The locator dictionary** `[P]` *(the concrete form of A8, and the bridge to Part B)*
-> `R_S(f)` = the top `a` coefficients (degrees `n−1, …, n−a`) of `V_T(x)·f̂(x) mod (x^n − 1)`.
+**A9 · The locator dictionary** `[P]` *(the concrete form of A8 for RS over any domain `𝒟`, with
+`Z_𝒟 = ∏_{d∈𝒟}(x−d)`; the bridge to Part B)*
+> `R_S(f)` = the top `a` coefficients (degrees `n−1, …, n−a`) of `V_T(x)·f̂(x) mod Z_𝒟(x)`.
 
 Certification is one convolution of the word with its error locator. Proof: `f` agrees with `c`,
-`deg c < κ`, on `S` ⟺ `V_S | (f̂−c)` ⟺ `V_T f̂ ≡ V_T c (mod x^n−1)` with `deg(V_T c) < n − a`; and
-conversely `V_T | P` forces `c = P/V_T` of degree `< κ`. ⟨derived here; = part2 lem:interp,
-complemented⟩
+`deg c < κ`, on `S` ⟺ `V_S | (f̂−c)` ⟺ `V_T f̂ ≡ V_T c (mod Z_𝒟)` with `deg(V_T c) < n − a`;
+conversely `Z_𝒟 = V_S V_T` forces `V_T | P` and `c = P/V_T` of degree `< κ`. On the smooth domain
+`Z_𝒟 = x^n − 1` and the convolution is cyclic. ⟨derived here; = part2 lem:interp, complemented⟩
 
 **A10 · Rank stratification** `[P]` At each `S` the syndrome matrix `W_S = (R_S f₁, R_S f₂)` has
 rank 0 (the pair agrees — every `γ` certified), rank 1 (exactly one `γ`), or rank 2 (none). The
@@ -105,9 +108,12 @@ codimension-2 subspace (`a = 2`).** ⟨LANDING_DIGITAL §2; part1 prop:strata⟩
 
 **A12 · The answer point, first derivation** `[P]` Hence at rung 1 *every* set of size `s` with
 `R_S(f₂) ≠ 0` fires, and safety is conceivable only from rung 2:
-> `δ* = 1 − ρ − a/n` with `a ≥ 2`; `a = 1` is an attack at every rate, over every field.
+> `δ* = 1 − ρ − a/n` with `a ≥ 2` — domain-free.
 
-Domain-free. ⟨LANDING_DIGITAL §2; notes/PAPER_DOMAIN_AXIOMS §0⟩
+What is domain-free is the **witness geometry**: at `a = 1` every set fires, at `a = 2` a generic
+set does not. Turning the firing witnesses into `> ε*|𝔽|` *distinct* bad challenges — the attack —
+is the image largeness of C6, which uses the domain. ⟨LANDING_DIGITAL §2;
+notes/PAPER_DOMAIN_AXIOMS §0; scope split here⟩
 
 **A13 · Collapse** `[P]` If `C(n,s) < |𝔽|` then a `δ`-close line is `(S,δ)`-close for some `S`, so
 `ε_pg = ε_ca` with no proximity loss. Parametrically `nH(ρ) ≲ Q`: a hypothesis, not a footnote —
@@ -116,7 +122,8 @@ it binds at `ρ = 1/2` and fails below (C12). Sharp (a `2×2` example over `𝔽
 
 **A14 · Two counting forms** `[P]` The incidence set `{(γ,S)}` splits as rank-0 (the pair's joint
 list) ⊔ rank-1 (the graph of `cert`). The two additive terms of the soundness formula
-`ε_mca + |Λ(𝒞^{≡2},δ)|/|𝔽| + (1−δ)^t` are the two strata of one incidence set.
+`ε_mca + |Λ(𝒞^{≡2},δ)|/|𝔽| + (1−δ)^{t_q}` (`t_q` the query count) are the two strata of one
+incidence set.
 ⟨part1 thm:two-censuses; LANDING §3 Lemma 6.6⟩
 
 **A15 · Vacuity I — the pigeonhole is vacuous** `[P]` The only domain-free bound is
@@ -194,13 +201,20 @@ exhaustively over all witnesses and all `j` at `(p,n,κ,a)` = (17,8,2,1), (17,8,
 **B7 · Grain** `[P]` `cert(ζT) = ζ^{j+a−1}cert(T)`, so the bad set is a union of `μ_{n/g}`-cosets,
 `g = gcd(j+a−1, n)`. Field-free. ⟨part1 rem:eigenwords; part2 thm:orbits⟩
 
-**B8 · Reciprocity** `[P]` `e_{m−j}(T) = e_m(T)·e_j(T^{−1})` and `e_m(T) ∈ μ_n`, so inversion
-carries the index-`j` family onto the index-`(m−j)` family: `|ℱ_j| = |ℱ_{m−j}|`. The vanishing set
-`V(T) = {j : e_j(T) = 0}` is symmetric about `m/2`. Field-free. ⟨R419-A, from R377-A⟩
+**B8 · Reciprocity** `[P/P₀]` `e_{m−j}(T) = e_m(T)·e_j(T^{−1})` is a polynomial identity (the
+reversal of `V_T`) and `e_m(T) ∈ μ_n` is a unit, so `T ↦ T^{−1}` is a bijection
+`ℱ_j → ℱ_{m−j}`: **`|ℱ_j| = |ℱ_{m−j}|`, field-free** `[P]`. The *per-configuration* statement —
+`V(T) = {j : e_j(T) = 0}` symmetric about `m/2` — needs `e_j(T) = 0 ⟺ e_j(T^{−1}) = 0` for the
+*same* `T`: true in characteristic zero, where complex conjugation is a field automorphism `[P₀]`,
+and **not in general over `𝔽_p`**, where `ζ ↦ ζ^{−1}` is no field automorphism. ⟨R419-A, from
+R377-A; scope split here⟩
 
 **B9 · Closed form and the Kummer subcube** `[P]` With `θ = z/(1+z)`, `φ_c = x^c − 1`:
-`E_T(z) = ∏(1+x^cz) = (1+z)^m ∏_c(1+θφ_c)`, hence
-`e_j(T) = Σ_ν (−1)^ν C(m−ν, j−ν) h_ν`, `h_ν = e_ν({φ_c})`. By Kummer, `C(m−ν, j−ν)` is odd ⟺
+`E_T(z) = ∏(1+x^cz) = (1+z)^m ∏_c(1+θφ_c)`, hence — since `θ^ν(1+z)^m = z^ν(1+z)^{m−ν}` —
+`e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν`, `h_ν = e_ν({φ_c})`, **with no sign** (check `m = 1`:
+`1 + (x−1) = x`). *(Corrects `CHAIN_PARAMETRIC` II.2, whose `(−1)^ν` is inconsistent with
+`φ_c = x^c − 1`; the error is invisible mod 2 — every downstream use — which is how it survived.)*
+By Kummer, `C(m−ν, j−ν)` is odd ⟺
 `bits(j−ν) ∩ bits(m−j) = ∅`: **the live index set is a subcube with a mask fixed by `(m,j)` alone.**
 ⟨R418-A (= part2 chain M1); R426-P⟩
 
@@ -215,8 +229,8 @@ is empty unless **none** of `j, …, j+a−2` is a submask of `m`, so higher run
 `[M]` verified exhaustively at `n = 16` and `n = 32` (471,435,600 configurations). ⟨LANDING_DIGITAL
 §7; R416-A⟩
 
-**B11 · The radius is where the binomials turn odd** `[P₀]` `m = 2^t − 2` are exactly the integers
-whose even submasks are *all* the even numbers below them; one step out (`m = 2^t − 1`) every index
+**B11 · The radius is where the binomials turn odd** `[P₀]` `m = 2^r − 2` are exactly the integers
+whose even submasks are *all* the even numbers below them; one step out (`m = 2^r − 1`) every index
 dies, consistent with rung 1 carrying no condition at all. **Third derivation of the answer point,
 and the only arithmetic one.** Special to `ρ = 1/2`. ⟨LANDING_DIGITAL §7⟩
 
@@ -235,8 +249,10 @@ exactly `t` terms, since the paired part carries only even `z`-degrees. **The un
 entire support of the condition.** ⟨R430-A⟩
 
 **B15 · Stratum `t = 0`: the antipodal family** `[P]` `t = 0 ⟺ E_T ∈ 𝔽[z²] ⟺ e_j(T) = 0` for every
-odd `j`. Its size `Ξ₀ = C(h, m/2)` is therefore *contained in* every odd family:
-**the census is tight from below — no argument can push it down.** ⟨R429-E (= part2
+odd `j`. Its size `Ξ₀ = C(h, m/2)` is therefore *contained in* every odd family: **the family
+census is tight from below** `[P]` — no argument can push the family count down. At *image* level
+(bad `γ` = values of `cert`) the tightness is B23's measured law `[M]`: a sharper image-level
+accounting is not foreclosed here, only unpromising by measurement. ⟨R429-E (= part2
 cor:antipodal); ledger #5⟩
 
 **B16 · The enumerator's two hats coincide** `[P]` Cell-closed witnesses number `C(h, s/2)` and
@@ -268,9 +284,9 @@ stratum is exponentially thinner than the antipodal one, by *half the census exp
 (V.8); shape confirmed here by direct count⟩
 
 **B21 · The layer stack is the fold tower** `[P]` With `ℓ = log₂(m/2+1)` (an integer exactly at
-`a = 2, ρ = 1/2`): `v₂(C(m−ν, j*−ν)) = ℓ − v₂(j*−ν)` gives `ℓ+1` dyadic layers, `2^{r−1}` terms in
-layer `r`; layer `r`'s minimal index is `2^{ℓ−r} − 1`, which is the middle index folded down `r`
-times. The Newton valley `f(r) = r·v_𝔮(2) + Λ_T(2^{ℓ−r}−1)`, strictly minimised with a unit leading
+`a = 2, ρ = 1/2`): `v₂(C(m−ν, j*−ν)) = ℓ − v₂(j*−ν)` gives `ℓ+1` dyadic layers — the unit term `ν = j*` alone in
+layer `0` (convention `v₂(0) = ∞`, capped at `ℓ`), `2^{r−1}` terms in layer `r ≥ 1`; layer `r`'s
+minimal index is `2^{ℓ−r} − 1`, which is the middle index folded down `r` times. The Newton valley `f(r) = r·v_𝔮(2) + Λ_T(2^{ℓ−r}−1)`, strictly minimised with a unit leading
 coefficient, certifies `e_{j*}(T) ≠ 0`; the leading coefficient is `C(M₁,ν) mod 𝔮` (Lucas again),
 `M₁ = #{odd addresses}`. **This is the machinery aimed at K1.** ⟨R429-A/B/C⟩
 
@@ -289,7 +305,7 @@ target is the enumerator, and a lossy classification does not suffice.** ⟨R417
 
 **B24 · Rungs are nested, not independent** `[P]` `e_j^{(b)} ≡ (e_j^{(b+1)})² (mod 2)`, so rung
 `b+1` implies rung `b`: the rungs are a chain and the content is the top rung alone — not
-`Σ_b 2^{b−1}` conditions. With level-uniformity (`e_j(π^tT) ≡ 0 mod 2` at every level) this
+`Σ_b 2^{b−1}` conditions. With level-uniformity (`e_j(π^bT) ≡ 0 mod 2` at every level `b`) this
 **retires the rung-counting route**. ⟨R428-A; ledger #2⟩
 
 **B25 · Rigidity** `[P]` A point `α ∈ T` is movable iff `e_{j−1}(T∖α) = 0`, and then it moves
@@ -321,7 +337,10 @@ invariant whenever accidents are absent.** ⟨R405-C, R422⟩
 `TIV ∈ NP` (the witness is the vector, checked by one evaluation). It is **Ring-SIS** — one short
 element of a rank-1 ideal — **not NTRU**, so neither overstretched-NTRU nor CDPR-style ideal-SVP
 attacks transfer. FRI needs `n | p−1`; SWIFFT needs `q ≡ 1 mod 2n`: the same condition, which is why
-proximity at capacity and lattice cryptography meet at all. ⟨LANDING_DIGITAL §10.2; R413, R417⟩
+proximity at capacity and lattice cryptography meet at all. **Fence: the weight threshold `n/4` is
+inherited (LANDING_DIGITAL §10.2) and not derived in this document** — which accident weights can
+actually perturb the census, via the carry word `|U| = 2t` (B13), is bookkeeping owed jointly by
+K1 and K3; C4's floor is calibrated to `n/4`. ⟨LANDING_DIGITAL §10.2; R413, R417⟩
 
 **C3 · Characteristic zero is a theorem** `[P]` `ker(ℤ[x]/(x^n−1) ↠ R) = (x^h+1)`, so a pair-free
 ternary vector never vanishes: distinct pair-free cores have distinct sums. **Dirt is a purely
@@ -342,7 +361,7 @@ not average over primes: a Markov bound over a family says nothing about a named
 ⟨LANDING_DIGITAL §10.2; retires part3 thm:almostall as an instance statement⟩
 
 **C6 · Theorem A — the attack** `[P]` *Unconditional; every rate; every field containing `μ_n`;
-no genericity, no prime condition.* Let `s = κ+1` (odd, since `κ = n/2^t`).
+no genericity, no prime condition.* Let `s = κ+1` (odd, since `κ = n/2^τ`).
 1. The product word `w = x^{n−1} + x^{κ}` has `|Λ(𝒞, δ, w)| = C(n,s)/n` **exactly** at threshold
    `s`, by equivariance of the product map (all fibres equal). ⟨part2 prop:listside(2)⟩
 2. Its quotient line `f₁ = w/(x−z)`, `f₂ = 1/(x−z)` for `z ∉ μ_n` has no correlated agreement, and
@@ -355,15 +374,21 @@ no genericity, no prime condition.* Let `s = κ+1` (odd, since `κ = n/2^t`).
 
 ⟨part3 thm:listattack, thm:mcaattack, cor:allratesattack⟩
 
-**C7 · The census and the budget** `[P,D]` For the safety half at rung 2, with
-`Ξ_t` the carry-graded strata of B13:
+**C7 · The census and the budget** `[P,D]` For the safety half at rung 2 (odd `j` — the even
+families are empty, B10), define the **per-stratum solution counts**
 ```
-X  := log₂ Ξ₀ = log₂ C(h, m/2) = (n/2)·H(ρ) − ½log₂(π n ρ(1−ρ)) + o(1)
+Ξ_t := #{ T ∈ ℱ_j : |U(T)| = 2t }       SOLUTIONS by carry grade — not all configurations:
+                                        graded over all configurations the ratio Ξ₁/Ξ₀ is
+                                        POLYNOMIAL; it is the solution grading that makes B20
+                                        exponential (Ξ₁ = |ℱ^{(n/2)}_{(j−1)/2}|·C(h−m/2+1,2)·4)
+X  := log₂ Ξ₀ = log₂ C(h, m/2) = (n/2)·H(ρ) − ½log₂(π n ρ(1−ρ)) + o(1)       (Ξ₀ by B15)
 Θ  := Σ_{t ≥ 1} Ξ_t / Ξ₀                                       the EXCESS RATIO
-safety  ⟺  X + log₂(1 + Θ) ≤ A          i.e.   1 + Θ ≤ 2^{A − X}
+safety  ⟸  X + log₂(1 + Θ) ≤ A          i.e.   1 + Θ ≤ 2^{A − X}
 ```
-The budget is a **ratio**, not a difference: there is no additive slack to spend, and no `N₀`-style
-allowance survives. ⟨R424 (ACC.X), R429-F; ledger #3, #4⟩
+The implication is **one-way** `[P]`: the budget counts the family, and safety needs only the image
+(`|Bad| = |im cert| ≤ Σ_t Ξ_t`); the near-converse is B23's measured tightness `[M]`. The budget is
+a **ratio**, not a difference: there is no additive slack to spend, and no `N₀`-style allowance
+survives. ⟨R424 (ACC.X), R429-F; ledger #3, #4; `Ξ_t` pinned here⟩
 
 **C8 · The dyadic bracket** `[P]` The same accounting at rung `a = 2^b`: the safety target is
 `C(n/2^b, m/2^b)` (cell-closure at height `b`) and the proved attack census is `3^{n/2^{b+1}}/2`
@@ -378,24 +403,38 @@ power-of-two rungs (`v₂(s) = v₂(a)` for `κ` a 2-power), which is why the la
 ```
 collapse    n ≤ Q / H(ρ)                        ε_pg = ε_ca                       (A13)
 census      n ≤ 2A / H(ρ)                       safety at rung 2 conceivable      (C7)
-attack      n > 2(A+1)/log₂3   kills rung 1;    n > 4(A+1)/log₂3 kills rung 2     (C6, B22)
+attack      nH(ρ) − log₂n > A + 1               rung 1 killed, unconditionally    (C6)
 cleanness   (n/4)·log₂(n/4) ≤ Q                 no accident, unconditionally      (C4)
 ```
-The first two are the leading-order forms; the exact statements are `log₂C(n,s) < Q` and
-`log₂C(h,m/2) ≤ A`, each smaller by `½log₂(πn·)`. **That correction is not cosmetic — it is what
-decides the instance**: at `(n,ρ,Q,E) = (256,½,255,128)` the leading forms give `256 ≤ 255` and
-`256 ≤ 254`, both false, while the exact ones give `251.63 < 255` and `124.15 ≤ 127`, both true.
-The prize's entire margin is the Stirling correction of a central binomial coefficient.
-⟨R424, R420; re-derived and checked here⟩
+The ladder thresholds `n > 2(A+1)/log₂3` (rung 1) and `n > 4(A+1)/log₂3` (rung 2) are the `[P₀]`
+antipodal attacks (B22): at rung 1 exponentially weaker than C6 (`3^{n/2}` against `2^{nH(ρ)}/n`)
+and **not the binding edge**; at rung 2 the strongest attack known, and what sets the cliff (C13).
+*(Corrects this file's first form, which quoted the ladder as the rung-1 edge.)*
+
+The rows are leading-order; the exact statements are `log₂C(n,s) < Q`, `log₂C(h,m/2) ≤ A` and
+`log₂[C(n,κ+1)/n] > A+1`, each carrying a `½log₂(πn·)` Stirling term. **That correction is not
+cosmetic — it is what decides the instance**: at `(n,ρ,Q,E) = (256,½,255,128)` the leading forms of
+the first two give `256 ≤ 255` and `256 ≤ 254`, both false, while the exact ones give
+`251.63 < 255` and `124.15 ≤ 127`, both true. The prize's entire margin is the Stirling correction
+of a central binomial coefficient. ⟨R424, R420; re-derived and checked here⟩
 
 **C10 · The band** `[P]` Rung 2 is the answer exactly on
-> `2(A+1)/log₂3 < n ≤ n_max(A)`, `n_max` = the largest `n` with `C(h,m/2) ≤ 2^A`,
+> `n_min(A) < n ≤ n_max(A)`:  `n_min` = the largest `n` with `C(n,κ+1)/n ≤ 2^{A+1}` (C6's edge —
+> below it rung 1 survives), `n_max` = the largest `n` with `C(h,m/2) ≤ 2^A` (C7's edge). C6's side
+> condition `E ≥ log₂κ + 2` never binds in range.
 
-a band of ratio `log₂3/H(ρ) ≈ 1.585` in leading order and `≈ 1.62` exactly. **A band of ratio `< 2`
-contains at most one power of two**: for a given `(Q,E,ρ)` there is essentially one length at which
-the question is live — which is why the open problem contracts to a single `(n,ρ)`. `[M]` Checked at
-`(Q,E)` = (255,128), (256,128), (255,100), (200,100), (384,192), (128,64), (255,64): ratio
-`1.61–1.65`, exactly one power of two inside in every case. ⟨R424, the octave theorem⟩
+**The octave: `n_max < 2n_min`, so the band contains at most one power of two.** Proof from the two
+exact edges (up to grid rounding): `n_max·H = 2A + log₂(πn_{max}ρ(1−ρ))` and
+`2n_min·H = 2A + 2 + 2log₂n_min + log₂(2πn_{min}ρ(1−ρ))`, so `n_max < 2n_min` reduces to
+`n_max < 8n_min³` — always true in range. The octave is shaved by the two Stirling/`1/n`
+corrections, not by any exponent gap. For a given `(Q,E,ρ)` there is essentially one length at
+which the question is live — why the open problem contracts to a single `(n,ρ)`. At the instance
+calibration `(255,128,½)`: `n_min ≈ 139` (Stirling; grid-exact within one), `n_max = 261`, ratio
+`≈ 1.9`, unique 2-power `256` (`128` is not attacked: `≈ 117 < 129`). *(Corrects this file's first
+form: the lower edge was quoted as the ladder's `2(A+1)/log₂3 ≈ 161.5`, ratio `1.62`, and the
+seven-calibration check ran on that edge. The unconditional edge is C6's; the widened stretch
+`(n_min, 2(A+1)/log₂3]` contains no 2-power at any of the seven calibrations, so their conclusion —
+exactly one 2-power each — stands.)* ⟨R424, the octave theorem; edges corrected here⟩
 
 **C11 · The prize's parameters are derived** `[P]` To leading order the collapse and census ceilings
 coincide — `Q/H = 2(Q−E)/H` — exactly when `E = Q/2`. **`ε* = 2^{−128}` over a field below `2^{256}`
@@ -409,8 +448,9 @@ straddles non-power-of-two rungs at which cell-closure does not exist. **Rate `1
 rate of the menu that the smooth domain answers with no further input.** ⟨R412; part3 §allrates⟩
 
 **C13 · The cliff** `[P]` Safety at the answer point is **not** robust in `n`: by C7 it requires
-`n ≲ 2A/H(ρ)`, and at twice that length the antipodal family alone exceeds the allowance, so
-the statement is outright false there.
+`n ≲ 2A/H(ρ)`, and at twice that length the antipodal pencil's *image* — the ladder `3^{n/4}/2`
+(B22), a proved bad-challenge count — alone exceeds the allowance, so the statement is outright
+false there.
 > **A margin of `x` bits is really a distance `Δn` to a cliff.** Any argument that proves safety
 > *robustly in `n`* is therefore wrong — a free correctness test for every candidate proof.
 
@@ -421,10 +461,10 @@ the statement is outright false there.
 reads the last coordinate as the challenge. The attack half is C6.1, unconditional. ⟨part2
 rem:onelevel; part3⟩
 
-**C15 · Interleaving** `[P]` `ε_mca(𝒞^{≡t}, δ) = ε_mca(𝒞, δ)` for every `𝔽`-additive code — MCA is
-exactly interleaving-invariant, so the MCA challenge needs no separate `m`. The *list* challenge
-does: `|Λ(𝒞^{≡m},δ)|` is controlled only by [GGR11], whose factor blows up as `δ → δ_min`. ⟨LANDING
-§2.2 Thm 4.7 [Jo26], Lemma 2.10 [GGR11]⟩
+**C15 · Interleaving** `[P]` `ε_mca(𝒞^{≡d}, δ) = ε_mca(𝒞, δ)` for every `𝔽`-additive code and
+every interleaving degree `d` — MCA is exactly interleaving-invariant, so the MCA challenge needs
+no separate degree. The *list* challenge does: `|Λ(𝒞^{≡d},δ)|` is controlled only by [GGR11],
+whose factor blows up as `δ → δ_min`. ⟨LANDING §2.2 Thm 4.7 [Jo26], Lemma 2.10 [GGR11]⟩
 
 **C16 · What the chain establishes** `[P, as scoped]`
 * **Theorem A** (C6): `δ*_mca, δ*_list ≤ 1 − ρ − 2/n`, unconditionally, every rate, every admissible
@@ -439,22 +479,28 @@ does: `|Λ(𝒞^{≡m},δ)|` is controlled only by [GGR11], whose factor blows u
 ## Part D — what is open, parametrically
 
 ```
-K1   Σ_{t ≥ 2} Ξ_t / Ξ₀       the excess beyond the descent stratum: B19 gives its exact form,
-                              B21 the machinery; its measure is not bounded here.
-                              Equivalently: the non-cell-closed witnesses of a general line (T4).
-                              Domain-only, characteristic zero, prime-free.
-                              By A16–A18 it CANNOT be a counting argument. It must be an identity.
+K1   the excess beyond what B17/B20 and B26 close — two pieces, one object:
+       (i)  binomial lines:  Σ_{t ≥ 2} Ξ_t / Ξ₀        (t = 1 is closed by B17/B20);
+       (ii) general lines:   the t ≥ 1 witnesses       (B26 closes only t = 0; this chain has
+            no descent for a general line's t = 1 stratum — R412's vote-dichotomy census was
+            superseded, ledger #1. An earlier form of this file called (i) and (ii)
+            "equivalent"; they differ by exactly general-line t = 1.)
+     B19 gives the exact form, B21 the machinery; the measure is not bounded here.
+     Domain-only, characteristic zero, prime-free.
+     By A16–A18 it CANNOT be a counting argument. It must be an identity.
 
-K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          [M] measured, not proved — the only measured
-                              load-bearing input in the accounting (C7).
+K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          [M] measured, not proved — the standing
+                              evidence that Θ is small; subsumed by a proof of K1 in the
+                              stated form, so it is evidence, not a separate dependency of
+                              Theorem B.
 
 K3   cleanness at the named prime (C2)             [O] decidable per instance; unconditional above
                               the weight floor (C4); no averaging over primes may be used (C5).
 
 K4   the list side's universal half (T3): every WORD, not only the monomials of B6.
 
-K5   the interleaved list, every constant m (T5)   — open for the list challenge only; the MCA
-                              challenge is closed by C15.
+K5   the interleaved list, every constant degree d (T5)   — open for the list challenge only;
+                              the MCA challenge is closed by C15.
 ```
 
 Everything else in Parts A–C is unconditional and instance-free, in the scope stated.
@@ -468,16 +514,17 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
   integer (the rung) is simultaneously codimension, spectral gap, untouched cells, and the fold's
   fixed point. Nothing else is used anywhere.
 * **Correct** — every item is proved except K1–K5, all named; `[P₀]` items are fenced against the
-  prime by the scope box; the three vacuity theorems are stated as theorems, not as apologies.
+  prime by the scope box; the four vacuity theorems (A15–A18) are stated as theorems, not as
+  apologies.
 * **Sufficient** — A1–A18, B1–B26 and C1–C16 give Theorem A outright, and Theorem B modulo K1+K3.
 * **Necessary** — the answer point is forced three independent ways (A12 geometry, B11 arithmetic,
   B18 dynamics) and pinned from above by C6; each domain axiom (`Z_D` sparse, `n = 2^k`,
-  `κ = n/2^t`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
+  `κ = n/2^τ`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
   only inputs the chain cannot supply itself.
 * **Non-vacuous** — the pigeonhole is *provably* vacuous and overlap counting *provably* vacuous at
   every rate, so the theorem is not a repackaged triviality; the radius is attained by an explicit
   unconditional attack; the antipodal family is nonempty and its count is exactly realised (B15), so
-  the census is tight; and the band C10 is nonempty.
+  the family census is tight (image level: `[M]`, B23); and the band C10 is nonempty.
 
 ## What changed from `paper-decoding-capacity/`
 

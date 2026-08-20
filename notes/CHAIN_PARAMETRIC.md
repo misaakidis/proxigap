@@ -1,5 +1,10 @@
 # The proof chain, parametrized
 
+> **SUPERSEDED (2026-08-20) by `/CHAIN.md`**, the end-to-end chain. Known errors, corrected there:
+> **II.2**'s `(−1)^ν` is inconsistent with `φ_c = x^c − 1` — the identity is signless (CHAIN B9);
+> **II.6**'s per-configuration `V(T)` symmetry is characteristic-zero only — the field-free part is
+> the family bijection `|ℱ_j| = |ℱ_{m−j}|` (CHAIN B8). Do not quote this file forward.
+
 Every item is an equation in the parameters. **No instance appears anywhere in this document** — no
 field, no prime, no domain size, no census constant. Instantiation is a separate act.
 
