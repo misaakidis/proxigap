@@ -948,3 +948,52 @@ rung and gamma are the same gap in two normalisations.
 conclusion does *not* follow: the crystal is **not** aromatic and no one-body
 translation-invariant reading survives. Fenced so the energy identity is not
 re-imported with aromaticity attached.
+
+---
+
+## Batch 16 — `5280bca` → `60d0458` — 2026-08-20
+
+450 commits, the **"Domain" physics-dictionary** era. **+5 formulas, +3 claims,
++1 bridge, +3 concepts.**
+
+### An era that dismantled itself, honestly
+
+This range builds a complete physical reading of the domain — particles, gravity,
+Lorentz structure, instantons, branes, cosmological constants — and then **audits
+it to nearly nothing**: the particle table has **no fermions**, there is **no 137
+and none should exist**, mirror symmetry **dies twice**, Langlands is GL(1) and
+already spent, and the validation table has **no load-bearing row** because
+flatness is *a fit or a tautology*.
+
+`K.physics.the_toe_dictionary_has_no_referents` is TERMINAL and records that
+verdict. `B.coding_physics.toe` is the fenced bridge, with the fence naming what
+survived.
+
+**What survived is banked as mathematics, not physics** — and it is not nothing:
+
+- `M.fold_is_symplectic_reduction` — the fold **is** linear symplectic reduction
+  by Z/2, with **frequency parity as the moment map**. The fold as a group
+  quotient rather than a map someone chose.
+- `M.radial_filtration_is_v2` — the fold network's radial filtration **is** the
+  `v₂` filtration. Stepped into `M.valuation_is_tree_metric` from batch 8: three
+  eras, one filtration.
+- `M.shell_is_ramification_depth` — the shell **is** the ramification depth at 2.
+- `M.honest_completion_is_Z2` — the honest completion is `Z_2`; the continuum adds
+  nothing.
+
+### The barrier worth the whole batch
+
+`K.cyclotomic.no_finite_place_only_proof_can_exist` (R44) — the adelic payoff is a
+**prohibition**: no proof of the accident bound using only the finite places can
+exist. A barrier on **proof shape**, not a difficulty.
+
+That is the third independent barrier in the corpus (with PTE and SoS/PC), and it
+is the one that explains a pattern visible across the whole traversal — why the
+archimedean place keeps reappearing in a programme that would plainly rather work
+digitally.
+
+### And an absence with a proof
+
+`K.physics.the_absence_of_boosts_is_a_theorem` — there are no boosts, and this is
+a theorem, not a poverty of the model: the ultrametric's isometry group has none.
+An absence with a proof is the only kind worth recording.

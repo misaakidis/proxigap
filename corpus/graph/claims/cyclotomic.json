@@ -37,6 +37,11 @@
     "commit": "987b8ec1",
     "date": "2026-08-15",
     "file": "notes/PRIZE_PROOF_ROUND17_20260815.md"
+   },
+   {
+    "commit": "67b8eff1",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/DEEP.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -158,6 +163,38 @@
   "states": "M.total_ramification",
   "status": "PROVED",
   "verified_how": "follows from total ramification and F_2^x = {1}"
+ },
+ "K.cyclotomic.no_finite_place_only_proof_can_exist": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "rules out an entire proof shape in advance -- and explains why the archimedean place keeps reappearing in a programme that would rather avoid it",
+  "provenance": [
+   {
+    "commit": "3832642c",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite places can exist. That is a barrier on proof shape, not a difficulty.",
+  "status": "PROVED",
+  "verified_how": "R44 (Domain track)"
  },
  "K.cyclotomic.two_powers_only": {
   "concepts": [

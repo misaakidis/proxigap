@@ -837,6 +837,29 @@
   },
   "verified_how": "1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson"
  },
+ "M.sliver_identity": {
+  "area": "census",
+  "expr": "C(128,64) = 2 * C(127,63)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "an IDENTITY, not a numerical agreement -- the distinction the round was making",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "ab3cd8c9",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "crystal": "O.crystal"
+  },
+  "verified_how": "R61 (Domain track)"
+ },
  "M.window_moments": {
   "area": "census",
   "expr": "sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n",

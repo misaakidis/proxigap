@@ -130,6 +130,7 @@
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
 | M.rule_60 | the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit | PROVED | LIVE |
+| M.sliver_identity | C(128,64) = 2 * C(127,63) | THM | LIVE |
 | M.two_primes | q is the tree, p is the crystal | PROVED | LIVE |
 
 **Claims**
@@ -245,6 +246,8 @@
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidist | DERIV | LIVE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. E | PROVED | LIVE |
 | K.cyclotomic.two_powers_only | 2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are n | PROVED | LIVE |
+| K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrame | PROVED | LIVE |
+| K.physics.the_toe_dictionary_has_no_referents | The physics-dictionary transfer audits itself to nearly nothing: the particle table has no | PROVED | TERMINAL |
 | K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the  | PROVED | LIVE |
 
 ## `O.e_j` — the elementary symmetric function e_j(T)
@@ -381,6 +384,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.cyclotomic.no_finite_place_only_proof_can_exist | The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite p | PROVED | LIVE |
 | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the | PROVED | TERMINAL |
 | K.harith.four_closures_and_a_circular_retraction | Four routes at the accident count close: the resultant route is dead because monoprime sat | PROVED | TERMINAL |
 | K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonanc | MEASURED | LIVE |

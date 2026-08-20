@@ -1005,5 +1005,60 @@
   "via": [
    "C.angular_radial"
   ]
+ },
+ {
+  "from": [
+   "M.radial_filtration_is_v2"
+  ],
+  "provenance": [
+   {
+    "commit": "e31c6674",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain.lean"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.valuation_is_tree_metric",
+  "verified_how": "the radial filtration and the valuation coincide",
+  "via": [
+   "C.fold",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_is_symplectic_reduction"
+  ],
+  "provenance": [
+   {
+    "commit": "7da6b700",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/PREDICTIONS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fold_is_quotient_schedule",
+  "verified_how": "reduction by Z/2 is the quotient taken at each level",
+  "via": [
+   "C.symplectic_reduction"
+  ]
+ },
+ {
+  "from": [
+   "M.shell_is_ramification_depth"
+  ],
+  "provenance": [
+   {
+    "commit": "c83095e4",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.total_ramification",
+  "verified_how": "the shell index reads the ramification",
+  "via": [
+   "C.total_ramification"
+  ]
  }
 ]

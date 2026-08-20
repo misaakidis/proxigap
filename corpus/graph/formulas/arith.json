@@ -111,6 +111,32 @@
   },
   "verified_how": "69"
  },
+ "M.honest_completion_is_Z2": {
+  "area": "arith",
+  "expr": "the honest completion is Z_2; the continuum adds nothing",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "d_0 as a SET is computable, and no real completion is needed",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "9d72a24f",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R43 (Domain track)"
+ },
  "M.merkle_depth": {
   "area": "arith",
   "expr": "v_q(1 - zeta_{2^a}) = n/2^a",
@@ -224,6 +250,58 @@
    }
   },
   "verified_how": "115"
+ },
+ "M.radial_filtration_is_v2": {
+  "area": "arith",
+  "expr": "the fold network's radial filtration IS the v_2 filtration",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the tower's depth and the 2-adic valuation are the same filtration",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "e31c6674",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Domain track, task 88"
+ },
+ "M.shell_is_ramification_depth": {
+  "area": "arith",
+  "expr": "the shell IS the ramification depth at 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the geometric shell index and the arithmetic depth coincide",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "c83095e4",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R42 (Domain track)"
  },
  "M.slater_is_unit": {
   "area": "arith",

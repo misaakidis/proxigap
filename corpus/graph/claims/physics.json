@@ -112,6 +112,73 @@
   "status": "PROVED",
   "verified_how": "34, correcting 33's quasicrystal identification in the next round"
  },
+ "K.physics.the_absence_of_boosts_is_a_theorem": {
+  "concepts": [
+   "C.ultrametric",
+   "C.toe_transfer"
+  ],
+  "domains": [
+   "D.physics",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.domain"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "an absence with a proof, which is the only kind worth recording",
+  "provenance": [
+   {
+    "commit": "5280bca1",
+    "date": "2026-07-30",
+    "file": "Proxigap/Domain/PREDICTIONS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none.",
+  "status": "PROVED",
+  "verified_how": "R62 (Domain track)"
+ },
+ "K.physics.the_toe_dictionary_has_no_referents": {
+  "concepts": [
+   "C.toe_transfer"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.toe"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "7a857b8",
+  "object": "O.domain",
+  "payoff": "stops the physical reading being rebuilt; the surviving pieces are named",
+  "provenance": [
+   {
+    "commit": "7a857b87",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The physics-dictionary transfer audits itself to nearly nothing: the particle table has no fermions, there is no 137 and none should exist, mirror symmetry dies twice, Langlands is GL(1) and already spent, and the validation table has NO load-bearing row -- flatness is a fit or a tautology.",
+  "status": "PROVED",
+  "verified_how": "the track's own adjudications: R50 (no fermions), R54 (no load-bearing row), R41 (mirror symmetry dies twice), R45 (Langlands spent), the alpha verdict",
+  "why_closed": "an unusually honest negative: the programme built the dictionary and then dismantled it row by row, keeping only what survived audit. What DID survive is banked separately as mathematics (symplectic reduction, the v_2 filtration, the ramification depth, the adelic prohibition) -- so the era's value is its identities, not its dictionary."
+ },
  "K.physics.tower_is_a_ttn_not_a_mera": {
   "concepts": [
    "C.tensor_network"
@@ -137,6 +204,11 @@
     "commit": "60f4beff",
     "date": "2026-08-05",
     "file": "Proxigap/Domain/ROUTES.md"
+   },
+   {
+    "commit": "810ea0cd",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/DEEP.md"
    }
   ],
   "read_depth": "COMMIT",

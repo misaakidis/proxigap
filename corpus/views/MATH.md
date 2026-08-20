@@ -319,7 +319,7 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - regimes: G.smooth
 - verified: seven lines, no computation, no prime, no estimate
 - derivations: 2 path(s), **2 independent**
-  - [M.total_ramification] via C.total_ramification
+  - [M.shell_is_ramification_depth] via C.total_ramification → [M.total_ramification] via C.total_ramification
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
@@ -457,9 +457,9 @@ F_j = empty set for every even j
 - regimes: G.rate_half
 - verified: verified exhaustively at n=16 and n=32 (471,435,600 configurations)
 - derivations: 3 path(s), **2 independent**
-  - [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
+  - [M.shell_is_ramification_depth] via C.total_ramification → [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
-  - [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
+  - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.exotic_dichotomy`
@@ -544,7 +544,20 @@ the fold tower is an exact QUOTIENT SCHEDULE, not a phase transition
 - holds when: the vacuum never chooses: each level is a quotient taken on schedule, so nothing is spontaneously broken
 - regimes: G.smooth
 - verified: R260 (harith track)
+- derivations: 1 path(s), **1 independent**
+  - [M.fold_is_symplectic_reduction] via C.symplectic_reduction
 - `4b653cdb` Proxigap/Domain/ROUTES.md
+
+### `M.fold_is_symplectic_reduction`
+
+```
+the fold IS linear symplectic reduction by Z/2, with moment map = frequency parity
+```
+- IDENTITY, PROVED
+- holds when: the fold as a group quotient rather than a map choice
+- regimes: G.smooth
+- verified: R59 (Domain track)
+- `7da6b700` Proxigap/Domain/PREDICTIONS.md
 
 ### `M.four_ceilings`
 
@@ -682,6 +695,17 @@ q log2 p = n, exactly
 - verified: 69
 - `eab89c08` notes/PRIZE_PROOF_ROUND69_20260815.md
 
+### `M.honest_completion_is_Z2`
+
+```
+the honest completion is Z_2; the continuum adds nothing
+```
+- IDENTITY, PROVED
+- holds when: d_0 as a SET is computable, and no real completion is needed
+- regimes: G.smooth
+- verified: R43 (Domain track)
+- `9d72a24f` Proxigap/Domain/ROUTES.md
+
 ### `M.horizon`
 
 ```
@@ -803,7 +827,7 @@ e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t
 - regimes: G.smooth
 - verified: the exact lemma the opening audit was told to hunt for
 - derivations: 1 path(s), **1 independent**
-  - [M.fold_is_quotient_schedule] via C.fold
+  - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 
 ### `M.lambda1`
@@ -884,7 +908,7 @@ v_q(1 - zeta_{2^a}) = n/2^a
 - regimes: G.smooth
 - verified: antipodal points are the closest pairs, generic points the farthest
 - derivations: 1 path(s), **1 independent**
-  - [M.valuation_is_tree_metric] via C.ultrametric,C.fold
+  - [M.radial_filtration_is_v2] via C.fold,C.ultrametric → [M.valuation_is_tree_metric] via C.ultrametric,C.fold
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.movable`
@@ -1092,6 +1116,17 @@ every prime ideal has norm 1 mod 256
 - verified: 115
 - `d36a52e1` notes/PRIZE_PROOF_ROUND115_20260816.md
 
+### `M.radial_filtration_is_v2`
+
+```
+the fold network's radial filtration IS the v_2 filtration
+```
+- IDENTITY, PROVED
+- holds when: the tower's depth and the 2-adic valuation are the same filtration
+- regimes: G.smooth
+- verified: Domain track, task 88
+- `e31c6674` Proxigap/Domain.lean
+
 ### `M.radical_law`
 
 ```
@@ -1198,6 +1233,17 @@ cyclotomic ideal lattices are semistable
 - verified: Theorem 132-A
 - `e7bbaf84` THE_REDUCTION.md
 
+### `M.shell_is_ramification_depth`
+
+```
+the shell IS the ramification depth at 2
+```
+- IDENTITY, PROVED
+- holds when: the geometric shell index and the arithmetic depth coincide
+- regimes: G.smooth
+- verified: R42 (Domain track)
+- `c83095e4` Proxigap/Domain/ROUTES.md
+
 ### `M.slater_is_unit`
 
 ```
@@ -1208,6 +1254,17 @@ the Slater determinant is a UNIT at every admissible instance
 - regimes: G.smooth
 - verified: R271 (harith track)
 - `9e04816b` Proxigap/Domain/ROUTES.md
+
+### `M.sliver_identity`
+
+```
+C(128,64) = 2 * C(127,63)
+```
+- IDENTITY, THM
+- holds when: an IDENTITY, not a numerical agreement -- the distinction the round was making
+- regimes: G.prize
+- verified: R61 (Domain track)
+- `ab3cd8c9` Proxigap/Domain/ROUTES.md
 
 ### `M.smoothness_is_ramification`
 
@@ -1286,6 +1343,8 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
 - holds when: n = 2^k exactly; fails at n = 20, 24, 28 where residue fields are F_16, F_4, F_8
 - regimes: G.smooth
 - verified: classical; cyclotomic factorisation
+- derivations: 1 path(s), **1 independent**
+  - [M.shell_is_ramification_depth] via C.total_ramification
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.two_challenges_one_rung`
@@ -1341,6 +1400,8 @@ v(zeta^a - zeta^b) = 2^{v_2(a-b)}
 - holds when: n = 2^k. The entry valuations ARE the dyadic tree metric -- the arithmetic and the tree are one distance, not two
 - regimes: G.smooth
 - verified: Theorem 208-A
+- derivations: 1 path(s), **1 independent**
+  - [M.radial_filtration_is_v2] via C.fold,C.ultrametric
 - `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
 
 ### `M.weight_floor`

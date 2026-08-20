@@ -21,6 +21,7 @@
 | REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
 | SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |
 | TERMINAL | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own | C.crystallography, C.gram_convexity | bfc20210 | TRUE, and a genuinely useful translation -- the di |
+| TERMINAL | K.physics.the_toe_dictionary_has_no_referents | The physics-dictionary transfer audits itself to nearly nothing: the particle table has no | C.toe_transfer | 7a857b8 | an unusually honest negative: the programme built  |
 | TERMINAL | K.quantum.divergence_returned_almost_nothing | The qubit-factorisation divergence proved one thing and retracted three: it is not an alte | C.bond_dimension | 50bb08e | TRUE and worth having run -- the cost curve is mea |
 | SUPERSEDED | M.coboundary_holography | the coboundary theorem: holography lands exactly; flat primes = Mersenne divisors |  | eab89c0 | M.holography_is_capacity |
 | SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |

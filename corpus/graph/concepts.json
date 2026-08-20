@@ -3,6 +3,10 @@
   "gloss": "ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict",
   "name": "the absence taxonomy"
  },
+ "C.adelic_prohibition": {
+  "gloss": "a product-formula argument showing no proof using only the finite places can exist -- a barrier, not a difficulty",
+  "name": "the adelic prohibition"
+ },
  "C.aliasing": {
   "gloss": "an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise",
   "name": "the accident as aliasing"
@@ -251,6 +255,10 @@
   "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",
   "name": "the subtraction lemma"
  },
+ "C.symplectic_reduction": {
+  "gloss": "quotienting a symplectic space by a group action with a moment map; the fold is reduction by Z/2 with frequency parity as the moment map",
+  "name": "linear symplectic reduction"
+ },
  "C.tensor_network": {
   "gloss": "the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means",
   "name": "tree tensor networks / MERA"
@@ -258,6 +266,10 @@
  "C.tiling_rigidity": {
   "gloss": "Newman 1977, Coven-Meyerowitz T1/T2, Sands: the classification of tilings at n = p^k by a sequence of digit choices — the same ladder shape as the fold",
   "name": "prime-power tiling rigidity"
+ },
+ "C.toe_transfer": {
+  "gloss": "the attempt to read the domain as a complete physical theory: particles, gravity, Lorentz structure, instantons, branes",
+  "name": "the physics-dictionary transfer"
  },
  "C.total_ramification": {
   "gloss": "for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q",

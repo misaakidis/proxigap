@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 57 claim(s)
+- 58 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,13 +19,13 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 5 claim(s)
+- 6 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 13 claim(s)
+- 14 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,13 +49,13 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 6 claim(s)
+- 7 claim(s)
 
 ## `D.physics` — statistical physics
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
 
-- 6 claim(s)
+- 8 claim(s)
 
 ## `D.quantum` — quantum algorithms
 
@@ -102,6 +102,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
 | B.coding_physics.tensor_network | ISOMORPHISM | D.coding ↔ D.physics | The fold tower is a TREE tensor network (TTN); the absence of disentanglers is w |  |
+| B.coding_physics.toe | ANALOGY | D.coding ↔ D.physics | The domain read as a complete physical theory -- particles, gravity, Lorentz str | DISMANTLED BY ITS OWN AUDIT. No fermions, no 137, no load-bearing validation row, mirror symmetry dead twice, Langlands spent. The pieces that survived are banked as MATHEMATICS, not as physics: symplectic reduction, the v_2 filtration, the ramification-depth shell, the adelic prohibition. |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIA |  |
 | B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |

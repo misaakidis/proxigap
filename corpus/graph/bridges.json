@@ -316,6 +316,22 @@
   "type": "ISOMORPHISM",
   "what": "The fold tower is a TREE tensor network (TTN); the absence of disentanglers is what makes the banked C(k) flat."
  },
+ "B.coding_physics.toe": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "DISMANTLED BY ITS OWN AUDIT. No fermions, no 137, no load-bearing validation row, mirror symmetry dead twice, Langlands spent. The pieces that survived are banked as MATHEMATICS, not as physics: symplectic reduction, the v_2 filtration, the ramification-depth shell, the adelic prohibition.",
+  "provenance": [
+   {
+    "commit": "7a857b87",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The domain read as a complete physical theory -- particles, gravity, Lorentz structure, instantons, branes, cosmological constants."
+ },
  "B.coding_quantum.fri_is_qft": {
   "domains": [
    "D.coding",
