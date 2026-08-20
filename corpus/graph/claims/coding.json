@@ -255,6 +255,11 @@
     "commit": "71898c9b",
     "date": "2026-08-19",
     "file": "SYNTHESIS_SESSION_357_363_20260819.md"
+   },
+   {
+    "commit": "5d11286d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
    }
   ],
   "read_depth": "NOTE",
@@ -507,6 +512,53 @@
   "statement": "At n = 512 the antipodal pencil alone already exceeds the allowance, so safety at (n-kappa-2)/n is outright false there.",
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
+ },
+ "K.coding.gate_chain_refounded_digitally": {
+  "concepts": [
+   "C.siegel_units"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "5d11286d",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_fiber_pure"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "5d11286",
+  "object": "O.dichotomy",
+  "payoff": "resolves what an entire analytic era is worth: its identities, not its architecture",
+  "provenance": [
+   {
+    "commit": "5d11286d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "The gate chain's obligations were not carried forward but RE-FOUNDED: R417 re-derives the Keystone digitally as K1+K2 and corrects TIV to Ring-SIS/SWIFFT. The chain's self-contained identities survive; its two gates do not.",
+  "status": "PROVED",
+  "superseded_by": "Q.keystone",
+  "verified_how": "R417's merge commit, which adopted LANDING_DIGITAL and re-priced the margins",
+  "why_closed": "Superseded rather than refuted: the analytic machinery of R190-242 was correct enough to survive as identities (M.valuation_is_tree_metric, M.graeffe, M.parseval_bound, M.dispersion_torus, M.crystal_fiber_pure are all LIVE), but its OBLIGATIONS were replaced. The two gates became the digital K1 (count of horizon-passing cell-sets) and K2 (lower bound on rho(C)); the field question became TIV as Ring-SIS."
  },
  "K.coding.gate_era_correction_density": {
   "concepts": [],

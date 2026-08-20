@@ -1,14 +1,1 @@
-[
- {
-  "provenance": [
-   {
-    "commit": "0e1acc6f",
-    "date": "2026-08-17",
-    "file": "notes/PRIZE_PROOF_ROUND224_20260817.md"
-   }
-  ],
-  "question": "Does the digital re-founding SUPERSEDE the gate chain, or run beside it? Specifically: are the 'two gates' of R224's one-page proof the same obligations as LANDING_DIGITAL's Keystone (K1/K2) and TIV, or different ones? Settle by reading R417's merge commit, which is where LANDING_DIGITAL was adopted.",
-  "subject": "the gate / band / crystal-fibre / Siegel-unit / adelic chain of rounds 190-242",
-  "why": "GATE 2, THE ORTHOGONAL CASE. LANDING_DIGITAL's omission list does not name this machinery, so the spine neither confirms nor retires it -- unlike the window/cylinder/gravity taxonomy, which it names explicitly. The chain is large (twenty-six proved reductions per the 187-211 synthesis, a claimed one-page proof modulo two gates at R224) and its own rounds correct each other every ~3 rounds. Banking it live would import that instability; refuting it would be unsourced."
- }
-]
+[]

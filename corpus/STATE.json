@@ -56,10 +56,6 @@
   {
    "what": "R425-D's superseded dirt figure: R386 CLOSED (M.dirt_demand_26_4)",
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached"
-  },
-  {
-   "what": "quarantine: the gate chain (R190-242) vs the digital re-founding",
-   "action": "read R417 (5d11286), the merge commit that adopted LANDING_DIGITAL, and decide whether R224's two gates are the Keystone + TIV or different obligations"
   }
  ]
 }

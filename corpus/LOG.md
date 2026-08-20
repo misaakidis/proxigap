@@ -531,3 +531,18 @@ lives in the **cyclotomic Siegel units**, and R221 identifies both completions o
 that group as the Chambert–Loir adelic equidistribution setting. The 187–211
 synthesis counts twenty-six proved reductions ending there. Bridged
 `D.cyclotomic ↔ D.dynamics` as SHARED-MECHANISM.
+
+### Quarantine resolved, same session
+
+R417's merge commit answers it in six words: **"Keystone re-founded digitally
+(K1+K2)"**, plus *"TIV corrected to Ring-SIS/SWIFFT"*. So the gate chain was
+**superseded, not refuted** — `K.coding.gate_chain_refounded_digitally`.
+
+The distinction is the whole value of the batch: the analytic machinery of
+R190–242 was correct enough that **its identities survive live**
+(`M.valuation_is_tree_metric`, `M.graeffe`, `M.parseval_bound`,
+`M.dispersion_torus`, `M.crystal_fiber_pure`), while **its architecture did
+not** — the two gates became the digital K1 and K2, and the field question became
+TIV as Ring-SIS. An era is worth its identities, not its framing.
+
+Quarantine back to empty.
