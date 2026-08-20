@@ -260,6 +260,33 @@
   },
   "verified_how": "R59 (Domain track)"
  },
+ "M.fold_on_exponents_is_nilpotent": {
+  "area": "digital",
+  "expr": "on EXPONENTS the fold is r -> 2r mod n;  at n = 2^m it is nilpotent, topological entropy ZERO, and 2-adically a CONTRACTION",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^m. Chaotic at other n. Cylinder sets are cosets, and Theorem R-C says the only fold-invariant agreement sets are cylinders",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "THE FOLD IS NILPOTENT",
+    "commit": "24f7220c",
+    "date": "2026-08-15",
+    "file": "experiments/prize_round62_chaos_20260815.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R62 section 1, note read; entropy tabulated per orbit"
+ },
  "M.graeffe": {
   "area": "digital",
   "expr": "the Pell norm IS the root-squaring (Graeffe) transform",
@@ -597,20 +624,22 @@
  },
  "M.rule_60": {
   "area": "digital",
-  "expr": "the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit",
+  "expr": "Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d}",
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the elementary cellular automaton is Rule 60, and it must be ADDITIVE -- only 8 of the 256 elementary rules are, so Rule 30 is the wrong picture",
+  "holds_when": "n = 2^k. Rule 90 = x^{-1}(1+x)^2 is Rule 60 SQUARED, with nilpotency n/2. Our automaton must be ADDITIVE -- only 8 of the 256 elementary rules are -- which is why Rule 30 is the wrong picture",
   "kind": "IDENTITY",
+  "payoff": "an exact closed form for the crystal indicator, and the nilpotency index that fixes the tower's depth",
   "provenance": [
    {
+    "anchor": "the crystal is a row of Pascal mod 2",
     "commit": "b3a4adc5",
     "date": "2026-08-15",
     "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -620,6 +649,6 @@
     "role": "parameter"
    }
   },
-  "verified_how": "63-64; the measured gap is linear"
+  "verified_how": "nilpotency verified n = 4..512, all pass; the crystal identity 1_{mu_d} = (1+x)^{n-n/d} verified 27/27"
  }
 }

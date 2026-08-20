@@ -47,7 +47,7 @@
     "file": "Proxigap/Char0Assembly.lean"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "THM",
   "symbols": {
@@ -60,7 +60,7 @@
     "role": "parameter"
    }
   },
-  "verified_how": "Lean, unconditional; the log-vs-power verdict flipped on it"
+  "verified_how": "Lean, unconditional; the log-vs-power verdict flipped on it (Lean source read: Proxigap/Char0Assembly.lean)"
  },
  "M.K_growth_logarithmic": {
   "area": "census",
@@ -77,7 +77,7 @@
     "file": "Proxigap/D3Assembly.lean"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "THM",
   "symbols": {
@@ -86,7 +86,7 @@
     "role": "parameter"
    }
   },
-  "verified_how": "Lean, unconditional"
+  "verified_how": "Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)"
  },
  "M.budget": {
   "area": "census",
@@ -138,14 +138,16 @@
   ],
   "holds_when": "Stirling; d the relative radius. GENERALISES the crystal count to any d",
   "kind": "ASYMPTOTIC",
+  "payoff": "makes domain size, soundness and field size commensurable in bits, which is what turns four separate ceilings into one comparison",
   "provenance": [
    {
+    "anchor": "X(n,d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -159,7 +161,7 @@
     "role": "parameter"
    }
   },
-  "verified_how": "checked at the instance to the bit: X = 124.15"
+  "verified_how": "424-A; X is exact to the displayed precision by Stirling, and Y is R365-A, proved -- the round states both provenances itself"
  },
  "M.census_factorization": {
   "area": "census",
@@ -878,20 +880,22 @@
  },
  "M.parseval_bound": {
   "area": "census",
-  "expr": "N(g) <= sqrt(P2(g)), exactly",
+  "expr": "N(g) <= sqrt(P_2(g)), exactly;  P_2(g) = #{(K,K') : prod_{y in K} phi_j(y) = prod_{y in K'} phi_j(y) for all j = 1..16}  (ORDERED pairs, diagonal included)",
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "character orthogonality plus Cauchy-Schwarz, with phases KEPT (not bounded away)",
+  "holds_when": "character orthogonality plus Cauchy-Schwarz, with phases KEPT. Exact -- no constants lost. The off-diagonal is a THETA FUNCTION of the coincidence lattice with Gaussian (binomial-tail) weights ~ 2^{-1.46 s}",
   "kind": "INEQUALITY",
+  "payoff": "N_16 <= 2^{93.7} sqrt(1 + Theta_off) -- TWENTY-TWO BITS below the packing bound 2^{116.2}, for EVERY p and arbitrary nodes; the largest unconditional gain since R226",
   "provenance": [
    {
+    "anchor": "N(g) ≤ √{P₂(g)}",
     "commit": "bea8043b",
     "date": "2026-08-18",
     "file": "notes/PRIZE_PROOF_ROUND239_20260818.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -900,7 +904,7 @@
     "role": "parameter"
    }
   },
-  "verified_how": "Theorem 239, the Parseval theorem"
+  "verified_how": "Theorem 239-A, proved; the diagonal is 2^{187.3}"
  },
  "M.pencil_realization": {
   "area": "census",

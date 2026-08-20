@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 66 claim(s)
+- 67 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -31,7 +31,7 @@ Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric th
 
 shifts, power maps, attractors, parameter problems. Reached for when asking what kind of map the fold is.
 
-- 3 claim(s)
+- 4 claim(s)
 
 ## `D.graph` — extremal combinatorics
 

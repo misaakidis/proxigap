@@ -41,7 +41,7 @@ E_C = 15 s^3 - 45 s^2 + 40 s
 - IDENTITY, THM
 - holds when: closed UNCONDITIONALLY in Lean; all three fibre values proved
 - regimes: G.general
-- verified: Lean, unconditional; the log-vs-power verdict flipped on it
+- verified: Lean, unconditional; the log-vs-power verdict flipped on it (Lean source read: Proxigap/Char0Assembly.lean)
 - `8abf86f7` Proxigap/Char0Assembly.lean
 
 ### `M.K_growth_logarithmic`
@@ -52,7 +52,7 @@ K's growth is LOGARITHMIC, not a power
 - ASYMPTOTIC, THM
 - holds when: D_3 closed unconditionally in Lean
 - regimes: G.general
-- verified: Lean, unconditional
+- verified: Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)
 - `214d1794` Proxigap/D3Assembly.lean
 
 ### `M.answer_point`
@@ -189,7 +189,7 @@ X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))
 - ASYMPTOTIC, PROVED
 - holds when: Stirling; d the relative radius. GENERALISES the crystal count to any d
 - regimes: G.smooth
-- verified: checked at the instance to the bit: X = 124.15
+- verified: 424-A; X is exact to the displayed precision by Stirling, and Y is R365-A, proved -- the round states both provenances itself
 - derivations: 2 path(s), **1 independent**
   - [M.parseval_bound] via C.entropy_census
   - [M.distinct_value_growth] via C.entropy_census
@@ -664,6 +664,17 @@ the fold IS linear symplectic reduction by Z/2, with moment map = frequency pari
 - regimes: G.smooth
 - verified: R59 (Domain track)
 - `7da6b700` Proxigap/Domain/PREDICTIONS.md
+
+### `M.fold_on_exponents_is_nilpotent`
+
+```
+on EXPONENTS the fold is r -> 2r mod n;  at n = 2^m it is nilpotent, topological entropy ZERO, and 2-adically a CONTRACTION
+```
+- IDENTITY, PROVED
+- holds when: n = 2^m. Chaotic at other n. Cylinder sets are cosets, and Theorem R-C says the only fold-invariant agreement sets are cylinders
+- regimes: G.smooth
+- verified: R62 section 1, note read; entropy tabulated per orbit
+- `24f7220c` experiments/prize_round62_chaos_20260815.py
 
 ### `M.four_ceilings`
 
@@ -1190,12 +1201,12 @@ ord_u(x^c - 1) = lowbit(c)
 ### `M.parseval_bound`
 
 ```
-N(g) <= sqrt(P2(g)), exactly
+N(g) <= sqrt(P_2(g)), exactly;  P_2(g) = #{(K,K') : prod_{y in K} phi_j(y) = prod_{y in K'} phi_j(y) for all j = 1..16}  (ORDERED pairs, diagonal included)
 ```
 - INEQUALITY, PROVED
-- holds when: character orthogonality plus Cauchy-Schwarz, with phases KEPT (not bounded away)
+- holds when: character orthogonality plus Cauchy-Schwarz, with phases KEPT. Exact -- no constants lost. The off-diagonal is a THETA FUNCTION of the coincidence lattice with Gaussian (binomial-tail) weights ~ 2^{-1.46 s}
 - regimes: G.smooth
-- verified: Theorem 239, the Parseval theorem
+- verified: Theorem 239-A, proved; the diagonal is 2^{187.3}
 - `bea8043b` notes/PRIZE_PROOF_ROUND239_20260818.md
 
 ### `M.peeling`
@@ -1345,12 +1356,12 @@ rho_sigma(p-nonzero) <= 6.2147
 ### `M.rule_60`
 
 ```
-the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit
+Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d}
 ```
 - IDENTITY, PROVED
-- holds when: the elementary cellular automaton is Rule 60, and it must be ADDITIVE -- only 8 of the 256 elementary rules are, so Rule 30 is the wrong picture
+- holds when: n = 2^k. Rule 90 = x^{-1}(1+x)^2 is Rule 60 SQUARED, with nilpotency n/2. Our automaton must be ADDITIVE -- only 8 of the 256 elementary rules are -- which is why Rule 30 is the wrong picture
 - regimes: G.smooth
-- verified: 63-64; the measured gap is linear
+- verified: nilpotency verified n = 4..512, all pass; the crystal identity 1_{mu_d} = (1+x)^{n-n/d} verified 27/27
 - `b3a4adc5` notes/PRIZE_PROOF_ROUND63_20260815.md
 
 ### `M.rung`

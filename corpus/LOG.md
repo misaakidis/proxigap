@@ -1303,3 +1303,50 @@ commit message without the note being read.
 The rule this encodes: **in a sampled stretch, absence is UNSEARCHED, not
 absent.** A knowledge base that cannot tell those apart will be confidently wrong
 in exactly the places it has looked least.
+
+---
+
+# IMPROVEMENT 2 — read_depth upgrade, and a contradiction resolved by it
+
+144 of 179 LIVE PROVED/THM nodes were at `read_depth: COMMIT`. Ranked by
+transitive `downstream` count, the top ones were read properly. The point was
+verification, not relabelling — and reading changed the content in every case:
+
+**`M.parseval_bound`** (17 downstream) — the commit message said
+`N(g) ≤ √P₂(g)`. The note gives `P₂` explicitly (**ordered** pairs, diagonal
+included), says the off-diagonal is a **theta function of the coincidence lattice
+with Gaussian weights ≈ 2^−1.46s**, and carries a payoff I had missed entirely:
+**`N₁₆ ≤ 2^93.7·√(1+Θ_off)` — twenty-two bits below the packing bound 2^116.2, for
+every p and arbitrary nodes**, the largest unconditional gain since R226.
+
+**`M.rule_60`** (13 downstream) — the commit said "the crystal is a row of Pascal
+mod 2". The note gives the automaton as **multiplication by (1+x), nilpotent of
+index exactly n**, verified n = 4…512; the crystal identity
+`1_{μ_d} = (1+x)^{n−n/d}` verified **27/27**; and Rule 90 as Rule 60 **squared**
+with nilpotency n/2.
+
+**`M.census_exponent`** (16) — confirmed, and the note states its own provenance:
+X exact by Stirling, Y is R365-A, proved.
+
+### And the quarantined contradiction resolved — from the sources
+
+Batch 11 quarantined R62's *nilpotent, entropy zero* against R348's *full shift,
+entropy log 2*, refusing to bank my guess that it was the angular/radial split.
+
+Reading both notes settles it, and **each round states its own domain explicitly**:
+
+- **R62 §1:** *"On exponents the fold is r → 2r mod n"* — nilpotent at 2-power n,
+  topological entropy **zero**, 2-adically a contraction.
+- **R348 §1:** *"f(z) = z²"* — full 2-shift, entropy **log 2**, Haar, no attractor.
+
+**Two different maps share the name "fold."** One acts on exponents, one on
+points. It was a *terminology* collision, not a mathematical one — the angular and
+radial faces of one construction, each with its own dynamics.
+
+Banked as `K.dynamics.two_maps_share_the_name_fold` at `read_depth: NOTE`, with
+`M.fold_on_exponents_is_nilpotent` added so both maps are now in the graph.
+Quarantine down to one.
+
+*The instinct was right and banking it would still have been wrong.* The
+difference between "probably the angular/radial split" and "both rounds say so in
+their first line" is the difference this corpus is built on.
