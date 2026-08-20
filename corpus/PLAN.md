@@ -1,308 +1,343 @@
 # The corpus — plan, schema, and resumable methodology
 
-*HEAD `5940b46`, 3661 commits, genesis `d083cd1b` (2026-07-19). Scope: **the whole program, all
-domains, HEAD → genesis.** v1 is parked unmodified in `corpus/bk/`.*
+*HEAD `5940b46`, 3661 commits, genesis `d083cd1b` (2026-07-19).
+Scope: the whole program, all domains, HEAD → genesis. Fresh start; v1 is deleted and lives
+only in git history (last present at `076d3bb7`, under `corpus/bk/`).*
 
 ---
 
-## Part I — Why v1 failed
+## Part I — What went wrong before, in one paragraph
 
-v1 was 938 claims, 16 objects, 1015 edges. It was well engineered and it lints clean, so the
-failure is in the design. Six causes, each tied to a symptom.
+v1 was 938 claims, 16 objects, 1015 edges, and it lints clean. It had no temporal field of any
+kind, so *"has anything since overturned this?"* could not be asked mechanically — it holds 37
+REFUTED against a history containing 237 retractions and 732 refutations. Provenance pointed at
+working-tree paths and line numbers, which rot. 304 of its 938 claims were fully isolated, and
+there was no node for a **domain** or a **concept**, so the program's unification thesis was
+structurally unrepresentable. Objects were bare strings with no type signature, which is how `δ*`
+came to be banked as an MCA threshold when it is a list-side threshold — a factor of 2^128.8, one
+bit more than the prize's entire allowance. Statements were unbounded prose.
 
-**Claims went stale and wrong — because there was no time axis.** v1's claim record has 27 fields
-and not one is temporal: no commit, no date. So *"has anything since overturned this?"* could not
-be asked mechanically, only re-derived by reading — which is what a ledger exists to avoid. The
-result is measurable: v1 holds **37 REFUTED and 9 supersessions**, against a history whose commit
-bodies contain **237 retractions, 145 withdrawals, 732 refutations, 86 supersessions**. The
-retraction record was always in git; the ledger never joined to it.
-
-**Provenance pointed at mutable files.** `home: notes/X.md#L318` names a working-tree path. Notes
-get rewritten; the line moves; the anchor rots silently. v1 added a `home_anchor` substring check
-to compensate, which catches a *missing* anchor but still cannot say *when* the claim was true.
-
-**The graph is barely a graph.** 440 of 938 claims (47%) have no outgoing edge; **304 (32%) are
-fully isolated** — no edge in, no edge out. 61% of all edges are one kind (`needs`).
-
-**No domain layer, no concept layer.** The schema had `object`, a free-text `track` (30 values, 89
-nulls) and `cluster`. There was no node for a *field* — coding theory, statistical physics,
-quantum, lattice crypto, arithmetic geometry, p-adic analysis, information theory — and none for a
-*concept or mechanism*; `technique` was a string on 374 rows, not a citable node. This program's
-thesis is that these fields are one object seen from different sides. In v1 that thesis is
-structurally unrepresentable: there was nothing to draw the connection between.
-
-**Objects were bare strings, so wrong-object errors were invisible.** 16 registered objects but 25+
-distinct `object` values in use, including near-duplicates (`delta_star` / `delta star`, `fold` /
-`the fold`). `corpus/bk/PROPOSAL_object_registry_normalization.md` diagnosed this on 2026-07-30 and
-was never executed. Worse, nothing was typed: `δ*` was banked as an MCA threshold when it is a
-**list-side** threshold — a factor of 2^128.8, one bit more than the prize's entire allowance —
-and `OPEN.SPORADIC.N256` was posed for the wrong object outright. Both were caught by hand, in a
-note, months later.
-
-**Statements were unbounded prose.** No length discipline; one `lean` field is a 900-character
-paragraph with a refutation buried inside it. The claim and the discussion of the claim became the
-same object.
-
-*And the scope froze:* declared as "paper sections 00–13", last written 2026-08-19. The whole
-recent frontier — LANDING_DIGITAL, the digital theorem, the pencil kill, the carry law, the
-crystal identification, the collapse to (n, ρ) = (256, 1/2) — is absent.
+Everything below is designed against those six failures **and** against the two risks that
+remain even after they are fixed, which are the subject of Parts III and V.
 
 ---
 
-## Part II — Design
+## Part II — The two structural fixes
 
-### 1. Provenance is a commit and a file. Nothing else is bookkeeping.
-
-Every claim carries one or more provenance tuples:
+### 1. Provenance is a commit and a file blob
 
 ```yaml
 provenance:
-  - commit: 5940b46          # immutable, verifiable: git cat-file -e
+  - commit: 5940b46
     date:   2026-08-20
-    file:   notes/....md     # verifiable: git show 5940b46:notes/....md
-    anchor: "E_T(z) = prod (1 - zeta^{2a} z^2)"   # verbatim, must appear in that blob
+    file:   notes/....md
+    anchor: "E_T(z) = prod (1 - zeta^{2a} z^2)"   # verbatim, in that blob
 ```
 
-Three properties follow, and they are the whole point:
+Verification is `git show <commit>:<file> | grep -F <anchor>`, run by the linter. The tuple names
+a frozen blob, so it cannot rot; commit order is a total order, so the time axis is free.
 
-- **It cannot rot.** The tuple names a blob that is frozen forever. A later rewrite of the note
-  does not invalidate it; it just means the claim needs a *new* tuple.
-- **It gives the time axis for free.** Commit order is a total order. "Is anything after
-  `5940b46` retracting this?" is a query, not a judgement.
-- **It is checkable without reading.** `git show <commit>:<file> | grep -F <anchor>` is the
-  verification, and the linter runs it.
+> **Anchors must resolve in a file blob, never in a commit message.** A commit message is
+> evidence that something was *asserted*; the note is the content. The commit supplies identity
+> and time, nothing else. (See Part III.)
 
-Multiple tuples on one claim are the norm, not the exception: the same result re-derived in three
-commits is **one claim with three attestations**, never three claims. That is the mechanical fix
-for v1's lens double-counting.
+Multiple tuples per claim are the normal case: the same result re-derived in three commits is
+**one claim with three attestations, never three claims**.
 
-> No round numbers anywhere. Rounds are a session artifact — 415 numbers over 442 commits, with
-> gaps and collisions, and thousands of commits carry none. Commits and files are what the
-> repository actually guarantees.
+No round numbers. Rounds are a session artifact — 415 numbers over 442 commits, with gaps and
+collisions, and thousands of commits carry none.
 
-### 2. Claims are small. Integration lives in the graph.
+### 2. Claims are small; integration lives in the graph
 
-A claim is **one assertion, at most three sentences**. Hard cap enforced by the linter. If it
-needs a paragraph, it is either two claims or it is a claim plus discussion — and the discussion
-stays in the note, which the provenance already points at.
+One assertion, **≤ 3 sentences, ≤ 400 characters**, enforced. No summary field, no narrative
+field, nothing to write a paragraph into. A claim that only makes sense alongside four others
+says so with four typed edges, not four sentences of context.
 
-There is no summary field, no narrative field, no synthesis field. **The systematization is the
-edges.** A claim that only makes sense alongside four others says so with four typed edges, not
-with four sentences of context. This is what makes the corpus queryable rather than re-readable.
+This is not only about size. In v1 the prose grew *precisely where the edges should have* — it
+had unbounded statements and 32% fully isolated claims at the same time. Capping the prose forces
+the connection to be made as structure, which is the thing that can then be queried.
 
-| field | rule |
-|---|---|
-| `statement` | ≤ 3 sentences, ≤ 400 chars, one assertion, no hedging prose |
-| `precise` | the formula/inequality verbatim, optional, no prose |
-| `status` | see below |
-| `object` | required, must be a registered `OBJECT` id |
-| `domains` | required, ≥1 registered `DOMAIN` id |
-| `concepts` | registered `CONCEPT` ids used |
-| `provenance` | required, ≥1 tuple |
-| `scale`, `null` | required when `status: MEASURED` |
-| `edges` | typed, see below |
-| `killed_by` | required when `REFUTED` / `SUPERSEDED`: the commit that did it |
+---
 
-### 3. Node types
+## Part III — Why the corpus will not just re-bank the old mistakes
 
-| type | id | what it is |
-|---|---|---|
-| `DOMAIN` | `D.statmech` | a scientific field the program touches. Closed set, ~12 |
-| `OBJECT` | `O.delta_star.LD` | a mathematical object, **with a type signature**. Registry |
-| `CONCEPT` | `C.fold`, `C.annealed_null` | a reusable mechanism/technique/idea. Registry |
-| `CLAIM` | `K.<domain>.<slug>` | one assertion. The atom |
-| `BRIDGE` | `B.<domA>.<domB>.<slug>` | a typed cross-domain link |
-| `QUESTION` | `Q.<slug>` | an open obligation + what would settle it + what it buys |
+This is the real risk and it deserves a mechanism, not a promise. **Provenance establishes that a
+claim was made. It says nothing about whether it is true.** A commit message is a self-report
+written by whoever was mid-thought at the time; the program's worst errors — targeting the wrong
+object, an incomplete understanding stated confidently — were all committed in exactly that voice.
+Four gates, in order.
 
-`REFUTED` and `TERMINAL` are **statuses on a claim**, not a separate store — a closed route stays
-on the map with its killing commit attached, visible everywhere and citable nowhere.
+### Gate 0 — the commit is a pointer, never a source
 
-`BRIDGE` and `CONCEPT` are the node types v1 lacked, and they are the ones that carry the
-unification work this program is actually about.
+Claims are mined from **note files**, and the anchor must resolve in the file blob. Commit
+messages are read to find *where to look* and to date the assertion; nothing is banked on their
+authority. This alone removes the largest slice of the risk, because commit prose is where the
+overconfidence lives.
 
-### 4. Objects carry type signatures
+### Gate 1 — the object gate: no claim without a defined object
+
+A claim cannot be written until its object exists in `graph/objects.json` **with a type
+signature whose source is a definition found in the repo** — not inferred from how the object was
+used. If the definition cannot be located, the claim does not enter the graph; it goes to
+`quarantine.json` with the question that would resolve it.
 
 ```yaml
 id: O.delta_star.LD
-name: "δ* (list-decoding)"
 signature:
   of: [n, rho]
   returns: "radius, as a fraction of n"
   NOT: "the MCA threshold — that is O.delta_star.MCA and is strictly smaller"
+defined_at: {commit: ..., file: ..., anchor: ...}     # required
 kin: [O.delta_star.MCA]
 separation: "2^128.8 at rate 1/2 on the level-4096 coset family"
 ```
 
-The `NOT:` line is the field v1 lacked. A claim declares `object: O.delta_star.LD`; the linter
-refuses one whose statement measures a kin object instead. This is the check that would have
-caught both known wrong-object errors at write time.
+This is aimed squarely at "we were targeting the wrong object". In v1 objects were minted as bare
+strings on the fly, so a wrong-object claim entered silently and was caught by hand months later.
+Here, minting an object is a deliberate act with a citation, and the `NOT:` line makes the
+confusable neighbour explicit at the point of definition.
 
-### 5. Bridges are typed, and only some may carry deduction
+### Gate 2 — the HEAD-spine gate: adjudicate against current understanding, not against the commit
 
-| type | in a proof path? |
+The traversal does not ask *"was this commit right?"* — that question has no reliable answer from
+inside the commit. It asks **"does this survive what the program now understands?"**
+
+So the first work is to build the reference frame from the HEAD tree — `LANDING_DIGITAL.md`,
+`STATE.md`, `THE_REDUCTION.md`, `INSIGHTS.md`, `INTUITIONS.md` and the newest synthesis documents
+— because those *are* the program's current best understanding, already corrected. That gives the
+spine: the live objects, the live concepts, the live results.
+
+Every earlier commit is then adjudicated against the spine, with four outcomes:
+
+| outcome | action |
 |---|---|
-| `ISOMORPHISM` | yes — proved identification across domains |
-| `SPECIALIZATION` | yes, hypotheses printed inline |
-| `SHARED-MECHANISM` | intuition only; must name the shared `CONCEPT` |
-| `ANALOGY` | **no** — decoration; requires a `fence` saying why |
+| **consistent with the spine** | add a provenance tuple to the existing claim, or mint if genuinely new content |
+| **contradicts the spine** | closed route: `REFUTED` / `SUPERSEDED`, both commits recorded. Never live |
+| **the spine's ancestor** | the earlier, weaker form of a live claim → `SUPERSEDED`, chained to its successor |
+| **orthogonal — a topic the spine does not cover** | **the dangerous case.** See below |
 
-### 6. Status
+The orthogonal case is where wrong information actually enters, because there is nothing to check
+it against. The rule: bank it only if its object passes Gate 1 *and* it is self-contained *and*
+nothing later contradicts it. Otherwise → quarantine. Being explicit about this case is the
+honest answer; pretending the spine covers everything is how v1 got its confident wrong rows.
 
-`THM` (Lean-checked or paper-rigorous, no known gap) · `PROVED` (rigorous, not formalised) ·
-`MEASURED` (computed at stated scale, with a stated null) · `DERIV` (heuristic step) ·
-`OPEN` · `TERMINAL` (true, verified, leads nowhere — cite freely, never build on) ·
-`REFUTED` (false — visible everywhere, citable nowhere) · `SUPERSEDED` (names its successor).
+### Gate 3 — record the verification, or admit there is none
 
-### 7. Linter invariants
+Two axes, never collapsed into one:
 
-1. Every provenance tuple verifies: commit exists, file exists at that commit, anchor appears in
-   that blob.
-2. **No commit later than a claim's newest provenance retracts it** — checked against the
-   retraction index (Part III step 1). *The v1 killer, now mechanical.*
-3. Every claim has ≥1 registered `object` and ≥1 registered `domain`. **Zero orphans.**
-4. `statement` ≤ 3 sentences and ≤ 400 chars.
-5. `MEASURED` without `null` and `scale` is an error.
-6. No support edge onto `REFUTED`, `TERMINAL`, or `SUPERSEDED`.
-7. No `ANALOGY` bridge on a proof path.
-8. `object` must be type-compatible with what the statement measures (kin check).
-9. Supersession chains acyclic; every non-head names its successor and its killing commit.
-10. A restatement attaches as an extra provenance tuple, never as a new claim.
+- `status` — what kind of thing it is: `THM` · `PROVED` · `MEASURED` · `DERIV` · `CONJ` · `OPEN`
+- `standing` — whether it currently stands: `LIVE` · `SUPERSEDED` · `REFUTED` · `TERMINAL` ·
+  **`UNVERIFIED`**
+
+and a required `verified_how` naming the concrete check: *"Lean, 0 sorry"* · *"re-derived
+independently at 3 commits"* · *"measured, n=32, 267 primes, against annealed null"* ·
+**`"none — asserted once, not rechecked"`**.
+
+`UNVERIFIED` claims are visible, searchable, and **may never be used as support** — the linter
+refuses the edge. This is what lets the corpus hold the program's less-settled material without
+that material silently becoming load-bearing. v1's equivalent failure mode (a `MEASURED` premise
+carried downstream as though proved) was its own most common lint violation.
+
+### Gate 4 — confrontation: no claim is added without being reasoned against its neighbours
+
+A candidate is never written straight in. Before minting, retrieve its **neighbourhood** — every
+existing claim sharing its object, sharing a concept, or overlapping its statement — and reason
+about the candidate *against that set*, explicitly, in the batch log:
+
+| finding | action |
+|---|---|
+| **contradicts** a live claim | resolve or quarantine. Never bank both silently |
+| **implied by** an existing claim | do not mint — it is a restatement. Add a provenance tuple |
+| **implies** or strengthens an existing claim | mint, and edge `implies` / `supersedes` to it |
+| **conditions** an existing claim (adds a hypothesis, narrows scope) | mint, edge `refines` |
+| **consistent and genuinely new** | mint, with the edges the confrontation just revealed |
+
+Contradictions are **recorded, not silently resolved**: a `contradicts` edge is a first-class
+edge. Resolution needs a reason — later commit, stronger `verified_how`, or an explicit
+retraction — and that reason goes in `killed_by`. Where no reason is available, *both* go to
+quarantine and the question is written down. Two live claims that contradict each other is a lint
+error, so this cannot be deferred by accident.
+
+> **The confrontation and the edge-drawing are the same act.** Asking "what does this contradict,
+> imply, restate, or refine?" is how a claim gets verified *and* how it gets connected. v1
+> separated them, did the first informally and the second not at all, and ended with 32% of its
+> claims isolated. Doing them together means a claim cannot enter without being both checked and
+> attached — and the graph gets denser exactly where the reasoning was hardest.
+
+Cost is bounded: the neighbourhood is a query against a registry-indexed store, not a re-read of
+the corpus, and by construction it is small — that is what the object and concept registries are
+for.
+
+### The quarantine is a feature
+
+`graph/quarantine.json` holds what could not be adjudicated: unpinnable object, unclear whether
+superseded, contradicts something but unclear which side is right. Each entry carries the
+question that would settle it. **A smaller trustworthy corpus beats a larger uncertain one** —
+the point of this rebuild is that you can trust a query's answer without re-reading the notes,
+and one confident wrong row destroys more value than fifty quarantined ones.
 
 ---
 
-## Part III — Methodology (resumable)
+## Part IV — Schema
 
-### Step 1 (once, mechanical) — build the retraction index
+| type | id | notes |
+|---|---|---|
+| `DOMAIN` | `D.statmech` | a scientific field. Closed set, budget ~12 |
+| `OBJECT` | `O.delta_star.LD` | typed, with `defined_at`. Budget ~80 |
+| `CONCEPT` | `C.fold` | a reusable mechanism/technique/idea. Budget ~100 |
+| `CLAIM` | `K.<domain>.<slug>` | the atom |
+| `BRIDGE` | `B.<domA>.<domB>.<slug>` | typed cross-domain link |
+| `QUESTION` | `Q.<slug>` | open obligation + what would settle it + what it buys |
 
-One pass over all 3661 commit bodies, scripted, no judgement. Extract every sentence carrying
-retraction language (`RETRACT`, `WITHDRAW`, `CORRECT`, `REFUT`, `SUPERSED`, `was wrong`,
-`self-correct` — ~3100 hits) into `corpus/graph/retractions.json`:
+Claim fields: `statement` (≤3 sentences/400 chars) · `precise` (formula, optional) · `status` ·
+`standing` · `verified_how` · `object` · `domains[]` · `concepts[]` · `provenance[]` ·
+`scale`+`null` (required when `MEASURED`) · `edges[]` · `killed_by` (required when `REFUTED`/
+`SUPERSEDED`).
 
-```json
-{"commit": "b22c356", "date": "...", "text": "410-D withdrawn: the scheduled mean overlap IS the Johnson threshold identically", "targets_text": "..."}
-```
+**Bridge types** — `ISOMORPHISM` (proved identification) and `SPECIALIZATION` (hypotheses inline)
+may carry deduction; `SHARED-MECHANISM` is intuition only and must name the shared `CONCEPT`;
+`ANALOGY` is decoration, requires a `fence`, and is **barred from every proof path**.
 
-Built **first**, before any claim is written, so invariant 2 is enforceable from the first batch.
-Its entries are raw text — matching them to claims is the curator's job during traversal, and each
-match is recorded as `killed_by`.
+**Not in the corpus:** Lean modules (self-contained; `Proxigap/` is its own artifact) and
+experiment scripts (they ride in the same commit as the note, so provenance already reaches them).
+A claim may name either in `verified_how` as evidence. Neither gets nodes.
 
-### Step 2 — traverse commits, newest → oldest
+### Linter invariants
 
-`git rev-list HEAD` descending. **Batch = 25 commits.** ~146 batches.
+1. Every provenance tuple verifies: commit exists, file exists at that commit, anchor is in that
+   blob. Anchors resolving only in a commit message are rejected.
+2. Every claim's `object` is registered and has a `defined_at`; every claim has ≥1 `domain`.
+   **Zero orphans.**
+3. `statement` ≤ 3 sentences and ≤ 400 chars.
+4. `MEASURED` requires `null` and `scale`; every claim requires `verified_how`.
+5. No support edge onto `REFUTED`, `SUPERSEDED`, `TERMINAL`, or **`UNVERIFIED`**.
+6. No `ANALOGY` bridge on a proof path.
+7. `object` type-compatible with what the statement measures (kin check).
+8. Supersession chains acyclic; every non-head names its successor and its killing commit.
+9. Near-duplicate detection: a new claim with high statement overlap against an existing one is
+   **refused**, with the candidates reported (see Part V).
+10. **Two `LIVE` claims may not contradict each other.** A `contradicts` edge between two live
+    claims is an error; one must be closed with a reason, or both quarantined.
+11. Registry budgets not exceeded without an explicit consolidation pass.
 
-Most commits are small: 2298 of 3661 touch 1–2 files, 868 touch 3–5. Two speeds:
+---
 
-- **Full read** — a commit that adds or substantially rewrites a `.md` note. The note is the
-  content; read it, mine it.
-- **Skim** — WIP, experiment-only, `tex/`-only, figure-only commits. Read the commit body only.
-  Harvest any retraction language and any number that pins a claim; move on.
+## Part V — Staying consistent across context resets
 
-For each substantive commit:
+The traversal is long and will cross many context boundaries. Drift is the expected failure, so
+none of the defences may rely on my remembering anything.
 
-1. Read the commit body (these are dense — they read as abstracts) and the file(s) it touched.
-2. For each assertion in it, ask: **is it still true given everything already processed** — which,
-   going backwards, is *everything later*?
-   - **retracted later** (the index knows) → record as `REFUTED`/`SUPERSEDED` with `killed_by`, or
-     attach the killing commit to the existing claim. Never bank it live.
-   - **survives, new** → mint a claim. ≤3 sentences. Register any new object/concept/domain/bridge.
-   - **survives, already banked** → add a provenance tuple to the existing claim. Do not mint.
-   - **open** → `QUESTION`, unless something later settled it.
-3. Draw the edges — to objects, domains, concepts, and to other claims. *This is the work.* A
-   claim banked without edges is a claim that will not be found again.
-4. Lint. Commit. Update `STATE.json`.
+**1. The registries are the shared memory, and they are small on purpose.**
+`domains.json` + `objects.json` + `concepts.json` are budgeted (~12 / ~80 / ~100) so they can be
+**read in full at the start of every batch**. That is the anchor. If a registry outgrows its
+budget, that is the signal to consolidate — not to keep growing. A registry too large to reload
+is a registry that will fork.
 
-### Step 3 — why backwards is right, and not stylistic
+**2. Duplicate prevention is a tool, not a memory.** `add_claim` computes statement overlap
+against every existing claim and **refuses** on a near-match, returning the candidates so the
+right action (add a provenance tuple to the existing claim) is the easy one. This is the single
+most important anti-drift mechanism, because re-minting under a new name is what a fresh context
+does by default.
 
-Going HEAD → genesis, **every correction is read before the thing it corrects.** A wrong claim is
-therefore never banked and later repaired — it is never banked. It goes straight in as closed,
-with its killer already in hand. Forward traversal has the opposite property, and forward
-traversal is what produced v1.
+**3. Objects and concepts are append-mostly and renaming is a migration.** A rename touches every
+claim referencing it and is done by a script with a lint run, never by hand. v1's
+`delta_star` / `delta star` / `fold` / `the fold` split is exactly what happens without this.
 
-The 16 root `SYNTHESIS_*.md` documents are pre-digested range summaries. Each is read as the prior
-for the commit range it covers, when the traversal reaches it.
+**4. A decision log, not just counters.** `corpus/LOG.md` gets a short entry per batch: what was
+banked, what was quarantined and why, what was renamed or consolidated, what contradiction was
+found. The next context reads the last few entries and inherits the reasoning, not just the
+totals. Counters tell you where you are; the log tells you what the previous batches decided.
 
-### Step 4 — the cursor: `corpus/STATE.json`
+**5. Coherence sweeps every 10 batches.** A pass that mints nothing and only checks: contradictory
+live claims, objects that should be merged, statements that have drifted above the cap, claims
+whose `standing` is stale given later commits, quarantine entries now resolvable. Logged like any
+other batch.
 
-Rewritten after **every** batch. A fresh session reads `PLAN.md` + `STATE.json` and resumes with no
-other context.
+**6. `STATE.json` is rewritten after every batch.** A fresh session reads `PLAN.md`, `STATE.json`,
+the last few `LOG.md` entries, and the three registries — and resumes with nothing else.
 
 ```json
 {
   "head_at_start": "5940b46",
-  "last_processed_commit": "5940b46",
+  "last_processed_commit": null,
   "commits_processed": 0,
   "commits_remaining": 3661,
   "batch_size": 25,
-  "counts": {"claims": 0, "objects": 0, "concepts": 0, "domains": 0, "bridges": 0, "questions": 0, "refuted": 0},
+  "phase": "0-scaffold",
+  "counts": {"claims": 0, "objects": 0, "concepts": 0, "domains": 0,
+             "bridges": 0, "questions": 0, "quarantined": 0, "closed": 0},
   "saturation": {"new_claims_last_batch": null, "consecutive_dry_batches": 0},
-  "open_contradictions": [],
-  "deferred": []
+  "next_coherence_sweep_after_batch": 10
 }
 ```
 
-### Step 5 — saturation
+---
 
-Expect claims to accumulate fast near HEAD and flatten sharply going back: the early history's
-value is mostly closed routes and provenance for results already banked. When a batch of 25 yields
-**0 new claims and 0 new bridges**, log it. After three consecutive dry batches, switch to
-*provenance-and-negatives-only* mode for the remainder, which is several times faster.
+## Part VI — Procedure
 
-### Step 6 — v1 is a candidate list, not an import
+### Phase 0 — scaffold
+Schema, sharded store, linter, MCP server with the invariants enforced at write time.
 
-v1's 938 claims live in `corpus/bk/ledger.json` and **nothing is imported wholesale**. A v1 claim
-enters only by being re-attested against a commit during traversal. Its 37 REFUTED rows and 4
-terminology collisions are worth consulting directly — v1 was right about those.
+### Phase 1 — the spine, from the HEAD tree
+Read the current-understanding documents (`LANDING_DIGITAL.md`, `STATE.md`, `THE_REDUCTION.md`,
+`INSIGHTS.md`, `INTUITIONS.md`, newest synthesis docs). Seed `domains`, `objects`, `concepts` with
+definitions cited to commits. Bank the live spine claims. **This is the reference frame for
+everything that follows** (Gate 2), so it is done carefully and reviewed before the traversal
+starts.
+
+### Phase 2 — traverse, HEAD → genesis
+`git rev-list HEAD`, descending, **25 commits per batch**, ~146 batches. Two speeds: full read for
+commits that add or rewrite a note; commit-body skim for WIP, experiment-only, `tex/`-only and
+figure-only commits (2298 of 3661 commits touch only 1–2 files).
+
+Per substantive commit: read the note → for each assertion apply Gates 0–3 → **confront it against
+its neighbourhood (Gate 4)** → bank, attest, close, or quarantine, with the edges the
+confrontation revealed → lint → commit → update `STATE.json` and `LOG.md`.
+
+A batch is therefore not "read 25 commits and write down what they said". It is: gather the
+candidates, then reason over them against the existing graph before any of them is written.
+Drawing the edges is the work, not the afterthought — a claim banked without edges will not be
+found again, and that was v1's 32%.
+
+### Phase 3 — sweeps
+Bridges, contradictions, quarantine resolution, views.
+
+### Why backwards
+Every correction is read before the thing it corrects, so a wrong claim is never banked and later
+repaired — it is never banked. Forward traversal has the opposite property, and forward traversal
+is what produced v1.
+
+### Retraction index — an aid, not a gate
+A scripted harvest of retraction language across commit bodies (~3100 hits: `RETRACT`, `WITHDRAW`,
+`CORRECT`, `REFUT`, `SUPERSED`, `was wrong`) is available on demand as
+`graph/retractions.json`, useful for orienting in an unfamiliar stretch of history. It is **not**
+a prerequisite: starting from HEAD, the spine already encodes the corrections that survived, and
+Gate 2 is the real check. Build it when it earns its keep.
 
 ---
 
-## Part IV — On disk
+## Part VII — On disk
 
 ```
 corpus/
-  PLAN.md                 this document — methodology, resumable
-  SCHEMA.md               normative field and invariant reference
-  STATE.json              the cursor
+  PLAN.md         this document
+  SCHEMA.md       normative field reference
+  STATE.json      the cursor
+  LOG.md          per-batch decision log
   graph/
-    domains.json          ~12
-    objects.json          registry, with type signatures
-    concepts.json         registry
-    bridges.json
-    questions.json
-    claims/<domain>.json  sharded by domain
-    retractions.json      built once in step 1
-  build.py                regenerates views; --lint runs the invariants
-  mcp_server.py           extended; invariants enforced at write time
-  views/                  generated, never hand-edited
-  bk/                     v1, frozen, unmodified
+    domains.json  objects.json  concepts.json
+    bridges.json  questions.json  quarantine.json
+    claims/<domain>.json
+    retractions.json        (optional, on demand)
+  build.py        views + --lint
+  mcp_server.py   invariants enforced at write time
+  views/          generated
 ```
 
-Sharded deliberately: v1's `ledger.json` was a single 5 MB file, so every write rewrote it and
-every read loaded all of it. A batch here touches 2–3 small files.
+## Part VIII — MCP surface
 
-## Part V — MCP surface
-
-All twelve v1 tools are kept — write-time invariant enforcement is v1's best property and the
-reason it lints clean. Retargeted at the new schema, plus:
-
-| tool | question |
-|---|---|
-| `ask` | **the RAG entry point** — free text → claims + objects + concepts + bridges + closed routes, ranked, with provenance |
-| `domain_map` | what does the program say about *statistical physics* / *lattices* / *quantum*? |
-| `concept` | where does *the fold* / *the annealed null* appear, across every domain? |
-| `bridges` | what connects domain X to domain Y — proved, or decoration? |
-| `provenance` | which commits attest this claim, and has anything later touched it? |
-| `at_commit` | what did commit `<sha>` assert? |
-| `contradictions` | which live claims disagree? |
-
-## Part VI — Sequencing
-
-| phase | work |
-|---|---|
-| 0 | schema, sharded store, linter, extended MCP server |
-| 1 | retraction index over all 3661 commits (mechanical, one shot) |
-| 2 | domain / object / concept registries seeded from the first few batches + the 16 synthesis docs |
-| 3 | **backwards traversal, HEAD → genesis**, 25 commits per batch, committing each |
-| 4 | bridge sweep, contradiction sweep, views |
-
-Phase 1 before phase 3 is deliberate: with every retraction extracted up front, the
-"nothing later kills this" invariant is enforceable from the very first claim written.
+`ask` (the RAG entry point: free text → claims, objects, concepts, bridges, closed routes, ranked,
+with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicate refusal) ·
+`update_claim` · `add_link` · `remove_link` · `supersede` · `refute` · `quarantine` ·
+`resolve_claim` · `object_forms` · `domain_map` · `concept` · `bridges` · `provenance` ·
+`at_commit` · `contradictions` · `frontier` · `negative_ledger` · `lint_ledger`.
