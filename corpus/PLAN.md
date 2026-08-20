@@ -408,21 +408,44 @@ statement, with:
 `INFERRED` objects are visible in a view of their own. That is where wrong-object errors will be
 hiding, and naming them beats pretending the registry is clean.
 
-### 4. Literature sweeps, and `[NOT FOUND]` as a positive result
+### 4. Literature is banked by **subject**, one record per question asked
 
-There are 35+ literature sweeps in this repo and the `[NOT FOUND]` verdicts are the valuable
-half: each is evidence that a tool *does not exist*, which is what a referee asks and what the
-next person re-searches from scratch. They get an evidence kind, attached to the question or
-concept they were searching on behalf of:
+There are 35+ literature sweeps here and the `[NOT FOUND]` verdicts are the valuable half: each is
+evidence that a tool *does not exist* — what a referee asks, and what the next person re-searches
+from scratch.
+
+**The unit is the question that was asked, not the sweep.** Sweeps are session artifacts, exactly
+like round numbers: `lit_sweep24` bundles four unrelated questions and reaches four different
+verdicts — *"MM partial FOUND; subgroup Hua / tower-EC / FF BD-decoupling all [NOT FOUND]"*. Bank
+that as one record and the partial FOUND is lost inside a NOT-FOUND, which is precisely the kind
+of error the corpus exists to prevent. One sweep decomposes into as many records as it asked
+questions.
 
 ```yaml
-evidence:
-  - kind: LITERATURE
-    commit: ...
-    query:   "subgroup Hua / tower-EC / FF Bourgain–Demeter decoupling"
-    verdict: NOT-FOUND          # FOUND | NOT-FOUND | PARTIAL
-    note:    "MM partial FOUND; the three targets absent as of 2026-08"
+# graph/literature.json — indexed by `about`
+about:   [C.hua_inequality, O.subgroup_energy]   # REQUIRED — the retrieval key
+asked:   "Does a subgroup analogue of Hua's inequality exist over F_p?"
+verdict: NOT-FOUND                                # FOUND | NOT-FOUND | PARTIAL
+found:   -                                        # citation(s), when FOUND/PARTIAL
+as_of:   2026-08-18                               # REQUIRED — a negative decays
+queries: ["subgroup Hua", "Vinogradov mean value on multiplicative subgroups"]
+provenance: [{commit: ..., file: notes/lit_sweep24_....md, anchor: "..."}]
 ```
+
+Three rules follow:
+
+- **`about` is required and is the key.** The next person searches by subject — *"has anyone
+  bounded this energy on a subgroup?"* — never by sweep number or by the raw query string. Raw
+  queries are kept, but as data, not as the index. This is v1's one genuinely good retrieval
+  decision (its negative ledger was keyed by technique name so a literature search would hit it),
+  applied to literature.
+- **`as_of` is required, because a negative is perishable.** *"No such theorem exists"* is a claim
+  about a date. A `NOT-FOUND` from 2026-07 is weaker evidence than the same verdict from last week,
+  and without the date it silently hardens into fact.
+- **A `NOT-FOUND` attaches to the `QUESTION` it was searching on behalf of**, as support for that
+  question being *genuinely open* rather than merely unsolved here. That distinction is worth a
+  great deal — it is the difference between a gap in the program and a gap in the field — and it
+  is currently spread across 35 notes with no index.
 
 ### 5. `payoff` restored; `volatility` derived, not stored
 
@@ -632,6 +655,7 @@ corpus/
   graph/
     domains.json  regimes.json  objects.json  concepts.json
     formulas/<area>.json    the mathematics: identities, equations, relations
+    literature.json         lit records, indexed by subject
     bridges.json  questions.json  quarantine.json
     claims/<domain>.json
     retractions.json        (optional, on demand)
@@ -648,7 +672,8 @@ with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicat
 `resolve_claim` · `object_forms` · `domain_map` · `regime` (everything holding at a parameter
 setting, and everything used outside the regime it was proved in) · `concept` · `bridges` ·
 `provenance` ·
-`at_commit` · `contradictions` · `frontier` · `negative_ledger` · `lint_ledger`.
+`at_commit` · `contradictions` · `frontier` · `negative_ledger` · `literature`
+(has this been searched for, what was the verdict, and how old is it) · `lint_ledger`.
 
 For the mathematics: `add_formula` · `get_formula` · `search_formulas` (by symbol, object, or
 expression fragment) · `identities_for` (every relation involving an object) · `add_step` /
