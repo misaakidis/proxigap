@@ -12,12 +12,42 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - holds when: exponential in n; 2^23.7 at n = 256
 - regimes: G.smooth
 - verified: Stirling
-- derivations: 4 path(s), **1 independent**
+- derivations: 12 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.census_exponent] via C.entropy_census → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.graham_sloane_window] via C.sphere_packing → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.cube_local_max] via C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.cube_local_max] via C.dispersion → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.melting_curve] via C.rem,C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.melting_curve] via C.rem,C.dispersion → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.E_C_exact`
+
+```
+E_C = 15 s^3 - 45 s^2 + 40 s
+```
+- IDENTITY, THM
+- holds when: closed UNCONDITIONALLY in Lean; all three fibre values proved
+- regimes: G.general
+- verified: Lean, unconditional; the log-vs-power verdict flipped on it
+- `8abf86f7` Proxigap/Char0Assembly.lean
+
+### `M.K_growth_logarithmic`
+
+```
+K's growth is LOGARITHMIC, not a power
+```
+- ASYMPTOTIC, THM
+- holds when: D_3 closed unconditionally in Lean
+- regimes: G.general
+- verified: Lean, unconditional
+- `214d1794` Proxigap/D3Assembly.lean
 
 ### `M.answer_point`
 
@@ -171,9 +201,20 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - regimes: G.smooth
 - verified: stated as [P]
 - derivations: 2 path(s), **2 independent**
-  - [M.gauss_periods_are_eigenvalues] via C.butterfly → [M.window_moments] via C.entropy_census
+  - [M.larsen_SL2] via C.equidistribution → [M.gauss_periods_are_eigenvalues] via C.butterfly → [M.window_moments] via C.entropy_census
   - [M.pencil_realization] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.circle_field_budget`
+
+```
+the covered-strip field budget is log2(p^2) = 62 bits, not 31
+```
+- IDENTITY, PROVED
+- holds when: the circle transfer at f = 2; the earlier 31-bit reading halved the budget
+- regimes: G.general
+- verified: Judge D: SOUND-WITH-CORRECTIONS, the 62-bit reading survives as arithmetic
+- `5dbbe441` notes/circle_covered_strip_transfer.md
 
 ### `M.clique_bound`
 
@@ -196,6 +237,17 @@ the coboundary theorem: holography lands exactly; flat primes = Mersenne divisor
 - regimes: G.smooth
 - verified: the coboundary theorem
 - `38408783` notes/DEEP_ROUND_HOLOGRAPHY_20260814.md
+
+### `M.condensate_is_coset_count`
+
+```
+X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max
+```
+- IDENTITY, PROVED
+- holds when: the condensate pinned: the maximum sits on the z = 0 stratum, not in the bulk
+- regimes: G.smooth
+- verified: measured across the moment ladder r = 2..5, with the tail suppressed more than the variance
+- `fd2af4b9` experiments/condensate_exact_formula.py
 
 ### `M.counting_vacuous`
 
@@ -228,11 +280,13 @@ the critical line is OCCUPANCY ONE
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
-- derivations: 4 path(s), **4 independent**
+- derivations: 6 path(s), **5 independent**
   - [M.census_exponent] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing
   - [M.cube_local_max] via C.dispersion
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner
+  - [M.melting_curve] via C.rem,C.dispersion
+  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
 - `cf86ca8e` notes/PRIZE_PROOF_ROUND94_20260816.md
@@ -332,11 +386,13 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 5 path(s), **1 independent**
+- derivations: 7 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.melting_curve] via C.rem,C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census
   - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
@@ -614,6 +670,8 @@ the Gauss periods ARE the Cayley-graph eigenvalues;  max_x|K| ~ sqrt(n log n)
 - holds when: which REFUTES the targets R103/R104 set: the power sums were already subsumed
 - regimes: G.smooth
 - verified: 108
+- derivations: 1 path(s), **1 independent**
+  - [M.larsen_SL2] via C.equidistribution
 - `d48e938b` notes/PRIZE_PROOF_ROUND108_20260816.md
 
 ### `M.graeffe`
@@ -825,10 +883,12 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 - holds when: the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs. Exact, but NOT the census maximum -- middle-e monomial pencils exceed it (K.coding.antipodal_pencil_is_not_extremal), which is the whole ladder-vs-crystal correction
 - regimes: G.smooth
 - verified: exact and classical: the 2-power case of the classification of vanishing sums of roots of unity
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.fibre_degeneracy] via C.vanishing_sums
+  - [M.subset_sum_law] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 - `59167b56` notes/PRIZE_PROOF_ROUND365_20260819.md
+- `33c9c483` Proxigap/Instances/F97.lean
 
 ### `M.ladder_exponent`
 
@@ -864,6 +924,17 @@ lambda_1(I) >= sqrt(d) * N(I)^{1/d}
 - regimes: G.general
 - verified: classical
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.larsen_SL2`
+
+```
+the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2
+```
+- IDENTITY, PROVED
+- holds when: A2, completing the monodromy identification
+- regimes: G.general
+- verified: A2 completed
+- `b4ba1049` notes/a2_finite_branch.md
 
 ### `M.log_D`
 
@@ -910,6 +981,17 @@ the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of ad
 - regimes: G.smooth
 - verified: Theorem 143-A
 - `6bef1bea` THE_ANSWERS.md
+
+### `M.melting_curve`
+
+```
+the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem
+```
+- IDENTITY, DERIV
+- holds when: the Hamiltonian reading of the crystal's melting
+- regimes: G.smooth
+- verified: derived, then audited
+- `d2a5641c` notes/our_hamiltonian.md
 
 ### `M.memory_recursion`
 
@@ -1108,11 +1190,13 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 5 path(s), **1 independent**
+- derivations: 7 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.melting_curve] via C.rem,C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
@@ -1395,6 +1479,17 @@ the prize IS the square-root line;  the barrier is the ratio of two square roots
 - verified: R23
 - `9a1c218f` notes/PRIZE_PROOF_ROUND23_20260815.md
 
+### `M.subset_sum_law`
+
+```
+the exact 3^{s/2} subset-sum law
+```
+- IDENTITY, THM
+- holds when: antipodal families; GENESIS-ERA and Lean-formalised in the repository's first week. The ANCESTOR of the ladder count (3^{n/4} +- 1)/2
+- regimes: G.general
+- verified: Corollary C.7, with the law documented exactly
+- `33c9c483` Proxigap/Instances/F97.lean
+
 ### `M.total_ramification`
 
 ```
@@ -1514,5 +1609,5 @@ sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n
 - regimes: G.smooth
 - verified: R409's replacement of an equidistribution assumption
 - derivations: 1 path(s), **1 independent**
-  - [M.gauss_periods_are_eigenvalues] via C.butterfly
+  - [M.larsen_SL2] via C.equidistribution → [M.gauss_periods_are_eigenvalues] via C.butterfly
 - `3b747b97` notes/PRIZE_PROOF_ROUND409_20260820.md

@@ -1,4 +1,44 @@
 {
+ "K.cyclotomic.a_lam_leung_overstatement_corrected": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "e68bb94e",
+      "date": "2026-07-19",
+      "file": "Proxigap/Condensate.lean"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.radical_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.K_kernel",
+  "payoff": "the programme correcting the published literature, and then immediately fencing its own correction by characteristic",
+  "provenance": [
+   {
+    "commit": "e68bb94e",
+    "date": "2026-07-19",
+    "file": "Proxigap/Condensate.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The converse holds on 2-power domains, which corrects a Lam-Leung overstatement -- and it is FALSE in general, with a sharp classification of which s admit it. The converse is also characteristic 0 and does not prove the F_p formula.",
+  "status": "PROVED",
+  "verified_how": "proved on 2-power domains; the general falsity classified at 29581b5 and the characteristic caveat added at a1d1421"
+ },
  "K.cyclotomic.angular_is_galois_radial_is_fold": {
   "concepts": [
    "C.angular_radial",
@@ -236,5 +276,37 @@
   "statement": "2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably.",
   "status": "PROVED",
   "verified_how": "at n = 20, 24, 28 the residue fields are F_16, F_4, F_8 and nothing transfers"
+ },
+ "K.method.norm_residue_is_a_naming_collision": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "a terminology collision recorded rather than tripped over; the same hazard as delta_star, harith/N_0/Exc and the round-number clash",
+  "provenance": [
+   {
+    "commit": "c6233b1f",
+    "date": "2026-07-22",
+    "file": "notes/norm_residue_naming_guard.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live.",
+  "status": "PROVED",
+  "verified_how": "the naming-guard commit"
  }
 }

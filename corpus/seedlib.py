@@ -17,8 +17,11 @@ def P(sha):
         fs = [x for x in subprocess.run(
             ["git", "show", "--stat", "--format=", "--name-only", sha],
             cwd=C.ROOT, capture_output=True, check=True).stdout.decode().split("\n")
-            if x.strip() and (x.endswith(".md") or x.endswith(".lean"))]
-        _meta[sha] = {"commit": o[0], "date": o[1], "file": fs[0] if fs else ""}
+            if x.strip() and x.endswith((".md", ".lean", ".py", ".tex"))]
+        if not fs:
+            raise SystemExit(f"seedlib: {sha} touches no citable file -- "
+                             f"provenance needs a real blob, not an empty string")
+        _meta[sha] = {"commit": o[0], "date": o[1], "file": fs[0]}
     return [dict(_meta[sha])]
 
 

@@ -104,6 +104,11 @@
     "commit": "7159e3c5",
     "date": "2026-08-15",
     "file": "notes/PRIZE_PROOF_ROUND34_20260815.md"
+   },
+   {
+    "commit": "8111fca4",
+    "date": "2026-07-23",
+    "file": "notes/physical_crystal_of_the_domain.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -242,6 +247,11 @@
     "commit": "85a1b711",
     "date": "2026-08-15",
     "file": "notes/PRIZE_PROOF_ROUND60_20260815.md"
+   },
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
    }
   ],
   "read_depth": "COMMIT",

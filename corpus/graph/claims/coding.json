@@ -1,4 +1,45 @@
 {
+ "K.census.the_maximum_sits_on_the_condensate": {
+  "concepts": [
+   "C.condensate",
+   "C.rem"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "fd2af4b9",
+      "date": "2026-07-19",
+      "file": "experiments/condensate_exact_formula.py"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.condensate_is_coset_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.condensate",
+  "payoff": "the earliest form of the finding that runs through the whole programme -- the extremal is a condensate, so averaging misses it",
+  "provenance": [
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The maximum is not in the bulk: X(z=0) is exactly the mu_{d0}-coset count and it IS Lambda_max, with the gas maximum staying below the condensate as s grows.",
+  "status": "PROVED",
+  "verified_how": "measured across the moment ladder r = 2..5; the tail is suppressed more than the variance, and a 'heavy tail' reading was RETRACTED when direct measurement showed under-dispersion"
+ },
  "K.census.the_self_averaging_programme_corrected_itself_repeatedly": {
   "concepts": [],
   "domains": [
@@ -499,6 +540,43 @@
   "status": "DERIV",
   "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
   "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
+ },
+ "K.coding.deployments_already_price_queries_at_capacity": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "8e5e77a0",
+      "date": "2026-07-23",
+      "file": "notes/fri_deployment_benchmark.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "names who is affected by the answer, in deployed systems rather than in principle",
+  "provenance": [
+   {
+    "commit": "8e5e77a0",
+    "date": "2026-07-23",
+    "file": "notes/fri_deployment_benchmark.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every high-performance FRI deployment already prices its queries at capacity, so the capacity question is not academic: the ethSTARK absolute-bit calibration passes its own validation gate in the system's own units.",
+  "status": "PROVED",
+  "verified_how": "the FRI deployment benchmark; Judge A reproduced the spine"
  },
  "K.coding.elementary_routes_priced_and_closed": {
   "concepts": [
@@ -1411,6 +1489,11 @@
     "commit": "9081877f",
     "date": "2026-08-20",
     "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   },
+   {
+    "commit": "c683f665",
+    "date": "2026-07-23",
+    "file": "notes/FLAGSHIP_PROOF_LEDGER.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -1588,6 +1671,16 @@
     "commit": "bce99294",
     "date": "2026-08-05",
     "file": "Proxigap/Domain.lean"
+   },
+   {
+    "commit": "f664fd75",
+    "date": "2026-07-15",
+    "file": "Proxigap.lean"
+   },
+   {
+    "commit": "8abf86f7",
+    "date": "2026-07-20",
+    "file": "Proxigap/Char0Assembly.lean"
    }
   ],
   "read_depth": "COMMIT",
@@ -1857,6 +1950,68 @@
   "statement": "Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie.",
   "status": "DERIV",
   "verified_how": "the operative consequence of the two negative theorems"
+ },
+ "K.method.every_track_went_through_an_adversarial_judge": {
+  "concepts": [
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the strongest self-audit discipline in the repository, and the reason this era's rows need less re-checking than the eras around it",
+  "provenance": [
+   {
+    "commit": "2d9099c4",
+    "date": "2026-07-23",
+    "file": "notes/judge_fri_deployment.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "This era ran each track past an independent judge instructed to referee rather than summarise. All five verdicts came back SOUND-WITH-CORRECTIONS, and each track was then corrected in place with a dated CORRECTION block.",
+  "status": "PROVED",
+  "verified_how": "Judges A-E on the FRI benchmark, the Diamantane note, the transformations survey, the circle transfer and the open-attack bundle; one MAJOR finding (a regime conflation) and errors clustering in the HARSH direction"
+ },
+ "K.method.identities_survive_mechanisms_die": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the single most useful reading rule for this repository, and the empirical case for a corpus whose MATH ledger is fine-grained and whose claim ledger is coarse",
+  "provenance": [
+   {
+    "commit": "e63caa9d",
+    "date": "2026-07-19",
+    "file": "notes/SESSION_2026-07-19_FINDINGS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not.",
+  "status": "PROVED",
+  "verified_how": "the post-retraction reassessment, written against a full ledger of 12 withdrawn items and the outcomes of four handoff ideas"
  },
  "K.programme.state": {
   "concepts": [],

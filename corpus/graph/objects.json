@@ -118,6 +118,26 @@
    "returns": "a linear code of rate rho = kappa/n"
   }
  },
+ "O.condensate": {
+  "defined_at": {
+   "commit": "fd2af4b9",
+   "date": "2026-07-19",
+   "file": "experiments/condensate_exact_formula.py"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crystal"
+  ],
+  "name": "the condensate (the z = 0 stratum)",
+  "signature": {
+   "NOT": "the 'condensate' of the later physics framing, which is a phase and not a count; this is a specific stratum with an exact cardinality",
+   "of": [
+    "n",
+    "s"
+   ],
+   "returns": "the coset count that realises Lambda_max"
+  }
+ },
  "O.crystal": {
   "defined_at": {
    "anchor": "**crystal** | `\\binom{n/2}{\\,n/4−1\\,}`",

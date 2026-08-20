@@ -27,6 +27,11 @@
     "commit": "7adf3749",
     "date": "2026-08-05",
     "file": "Proxigap/Domain/ROUTES.md"
+   },
+   {
+    "commit": "74b65c39",
+    "date": "2026-07-23",
+    "file": "notes/ads_cft_connection.md"
    }
   ],
   "read_depth": "COMMIT",

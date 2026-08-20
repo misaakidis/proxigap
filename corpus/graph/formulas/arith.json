@@ -137,6 +137,29 @@
   },
   "verified_how": "R43 (Domain track)"
  },
+ "M.larsen_SL2": {
+  "area": "arith",
+  "expr": "the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "A2, completing the monodromy identification",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "b4ba1049",
+    "date": "2026-07-20",
+    "file": "notes/a2_finite_branch.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family"
+  },
+  "verified_how": "A2 completed"
+ },
  "M.merkle_depth": {
   "area": "arith",
   "expr": "v_q(1 - zeta_{2^a}) = n/2^a",

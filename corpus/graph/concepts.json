@@ -7,6 +7,10 @@
   "gloss": "a product-formula argument showing no proof using only the finite places can exist -- a barrier, not a difficulty",
   "name": "the adelic prohibition"
  },
+ "C.adversarial_judging": {
+  "gloss": "handing each track to a judge instructed to referee rather than summarise, and requiring a dated CORRECTION block in the track itself",
+  "name": "independent adversarial judging"
+ },
  "C.aliasing": {
   "gloss": "an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise",
   "name": "the accident as aliasing"
@@ -50,6 +54,10 @@
  "C.certify_absence": {
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
+ },
+ "C.condensate": {
+  "gloss": "the z = 0 stratum that carries the maximum: exactly the mu_{d0}-coset count, and the extremal rather than a typical configuration",
+  "name": "the condensate"
  },
  "C.constant_weight_code": {
   "gloss": "codes whose words all have the same weight; the fibre turns out to be one, which is why the packing bound IS its Johnson bound",
@@ -171,6 +179,10 @@
   "gloss": "the pencils whose bad set is read off a single symmetric function of the complement; the family among which the census extremal actually lives",
   "name": "monomial pencils"
  },
+ "C.naming_guard": {
+  "gloss": "an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects",
+  "name": "the naming guard"
+ },
  "C.newton_map": {
   "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
   "name": "the fold as a Newton map"
@@ -214,6 +226,10 @@
  "C.resonance": {
   "gloss": "the physical reading: paucity of resonant triples for free particles with quadratic dispersion",
   "name": "3-to-3 resonances"
+ },
+ "C.retraction_ledger": {
+  "gloss": "keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible",
+  "name": "the retraction ledger"
  },
  "C.rigidity": {
   "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",

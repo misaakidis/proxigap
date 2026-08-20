@@ -1056,3 +1056,106 @@ computed against the wrong divisor, an off-diagonal half that was circular, a
 proposed salvage refuted by its own run, and a clustering bound that closed with a
 proof **going the other way**. This is why v1's rows from this era could not be
 trusted without re-attestation.
+
+---
+
+## Batch 19 — `a1d1421` → `d083cd1` (GENESIS) — 2026-08-20
+
+412 commits, the **condensate / gas / Lean-formalisation** era, ending at the
+repository's first commit. **+6 formulas, +3 claims, +1 object, +2 concepts.**
+
+### The programme's own meta-law
+
+`K.method.identities_survive_mechanisms_die` — written at Findings §14 against a
+**twelve-item retraction ledger**:
+
+> **Identities survive, mechanisms die.**
+
+Exact relations keep their value across reversals; the explanatory stories built
+on them do not. That is the empirical case for this corpus's central design
+decision — a **fine-grained mathematics ledger and a coarse claim ledger** — and
+the programme reached it by itself, from its own retraction history, before any of
+this was built.
+
+Everything the traversal saw supports it. The eras that dissolved
+(cylinder/gravity, the gate chain, the TOE dictionary, the sphere-packing route)
+lost their *architecture* and kept their *identities* — `M.valuation_is_tree_metric`,
+`M.graeffe`, `M.fold_is_symplectic_reduction`, `M.parseval_bound` are all still
+live, banked out of eras that were otherwise closed.
+
+### Genesis still reaches HEAD
+
+`M.subset_sum_law` — the exact `3^{s/2}` subset-sum law, Lean-formalised in the
+repository's **first week** (Corollary C.7). It is the ancestor of
+`M.ladder_count = (3^{n/4} − 1)/2`, still live at HEAD 3669 commits later, and the
+step is now drawn.
+
+The very first mathematical content in the repository is still load-bearing. Two
+further genesis-week results are Lean-checked and unconditional: `M.E_C_exact`
+(`E_C = 15s³ − 45s² + 40s`) and `M.K_growth_logarithmic`.
+
+### And a correction to the literature, immediately fenced
+
+`K.cyclotomic.a_lam_leung_overstatement_corrected` — the converse holds on 2-power
+domains, which **corrects a Lam–Leung overstatement**; it is FALSE in general with
+a sharp classification of which `s` admit it; and it is characteristic 0, so it
+does **not** prove the `F_p` formula. Correcting the published literature and
+fencing your own correction by characteristic, within three commits.
+
+### One more defect, caught at the last batch
+
+Commit `fd2af4b` touches only `experiments/condensate_exact_formula.py`, and
+`seedlib` filtered provenance files to `.md`/`.lean` — so `file` came back empty
+and six records were written with unusable provenance. The linter refused all six.
+`seedlib` now accepts `.py`/`.tex` **and raises** if a commit yields no citable
+file, rather than silently writing an empty string.
+
+---
+
+# BACKFILL COMPLETE — `d083cd1` (genesis) reached
+
+**3669 / 3669 commits, 19 batches, lint clean with `--anchors`.**
+
+| | count |
+|---|---|
+| claims | 91 |
+| formulas | 133 |
+| derivation steps | 64 |
+| objects | 27 |
+| concepts | 78 |
+| domains | 11 |
+| regimes | 4 |
+| bridges | 27 |
+| literature records | 14 |
+| closed (REFUTED / SUPERSEDED / TERMINAL) | 20 |
+| quarantined | 2 |
+
+**Budgets held.** Formulas landed at 133 against a budget of 250 — the batch-10
+checkpoint worried they would overshoot on a linear extrapolation to ~775, and
+saturation cut it as the plan predicted. Objects 27/80, concepts 78/100, domains
+11/12.
+
+**Mode switched to `incremental`.** The watermark is the starting HEAD. New
+commits are now processed **forward**, oldest-first — correct precisely *because*
+the history is banked, so a new retraction applies to a node that already exists.
+
+### What the traversal caught in its own work
+
+The gates fired on me, repeatedly, and that is the evidence they work: 17 orphan
+claims in the spine and 9 more in batch 1; `G.prize` carrying `n = 2^20` when it
+is 256 (SPINE-REVISION 1); a claim granularity 4× too fine until flagged; a
+`contradicts` edge that should have been `refines`; a `killed` key the schema
+never reads; an edge drawn in the wrong direction twice before the linter forced
+the third, correct version; and provenance with an empty filename.
+
+None of those would have been caught by a corpus that recorded what commits said.
+
+### Still open
+
+- **2 quarantine entries** — the fold's entropy (nilpotent at R62 vs full shift at
+  R348, probably the angular/radial split but *not stated by either round*), and
+  the round-number collision between the prize and harith tracks (a reading
+  warning, not a defect).
+- **242 unpinned anchors** — by design; pin lazily when reasoning about a claim.
+- **153 PROVED/THM nodes at `read_depth: COMMIT`** — candidates for upgrade to
+  `NOTE` if anything resting on them turns load-bearing.

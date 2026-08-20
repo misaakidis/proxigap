@@ -1114,5 +1114,80 @@
   "via": [
    "C.incidence"
   ]
+ },
+ {
+  "from": [
+   "M.melting_curve"
+  ],
+  "introduces_hypothesis": "a Hamiltonian reading, audited but DERIV -- not a proof route, and the physical framing was later dismantled (batch 16)",
+  "provenance": [
+   {
+    "commit": "d2a5641c",
+    "date": "2026-07-23",
+    "file": "notes/our_hamiltonian.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the melting curve reads the same extremal the census counts",
+  "via": [
+   "C.rem",
+   "C.dispersion"
+  ]
+ },
+ {
+  "from": [
+   "M.subset_sum_law"
+  ],
+  "provenance": [
+   {
+    "commit": "33c9c483",
+    "date": "2026-07-16",
+    "file": "Proxigap/Instances/F97.lean"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ladder_count",
+  "verified_how": "the genesis-era subset-sum law IS the ladder count, in the first normalisation the repository used",
+  "via": [
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.condensate_is_coset_count"
+  ],
+  "provenance": [
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the condensate stratum is what the crystal counts",
+  "via": [
+   "C.condensate",
+   "C.cell_closed"
+  ]
+ },
+ {
+  "from": [
+   "M.larsen_SL2"
+  ],
+  "provenance": [
+   {
+    "commit": "b4ba1049",
+    "date": "2026-07-20",
+    "file": "notes/a2_finite_branch.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gauss_periods_are_eigenvalues",
+  "verified_how": "the monodromy identification is what makes the spectrum readable",
+  "via": [
+   "C.equidistribution"
+  ]
  }
 ]

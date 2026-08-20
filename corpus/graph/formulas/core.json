@@ -124,6 +124,32 @@
   },
   "verified_how": "Theorem 171-A"
  },
+ "M.circle_field_budget": {
+  "area": "core",
+  "expr": "the covered-strip field budget is log2(p^2) = 62 bits, not 31",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the circle transfer at f = 2; the earlier 31-bit reading halved the budget",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "5dbbe441",
+    "date": "2026-07-23",
+    "file": "notes/circle_covered_strip_transfer.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "Judge D: SOUND-WITH-CORRECTIONS, the 62-bit reading survives as arithmetic"
+ },
  "M.clique_bound": {
   "area": "core",
   "expr": "M <= t + 1, up to capacity",

@@ -39,6 +39,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.cyclotomic.a_lam_leung_overstatement_corrected | The converse holds on 2-power domains, which corrects a Lam-Leung overstatement -- and it  | PROVED | LIVE |
 | K.cyclotomic.both_halves_live_in_one_group | Every object in both halves of the chain lives in a single group: the cyclotomic Siegel un | PROVED | LIVE |
 
 ## `O.N_0` — the dirt count N_0(p)
@@ -144,6 +145,25 @@
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
 - definition: `FORMAL` at `bfc20210`
 
+## `O.condensate` — the condensate (the z = 0 stratum)
+
+- **of** ['n', 's'] → the coset count that realises Lambda_max
+- **NOT** the 'condensate' of the later physics framing, which is a phase and not a count; this is a specific stratum with an exact cardinality
+- definition: `FORMAL` at `fd2af4b9`
+- kin: O.crystal
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.condensate_is_coset_count | X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.census.the_maximum_sits_on_the_condensate | The maximum is not in the bulk: X(z=0) is exactly the mu_{d0}-coset count and it IS Lambda | PROVED | LIVE |
+
 ## `O.crystal` — the crystal
 
 - **of** ['n'] → a count: C(n/2, n/4 - 1); the number of cell-closed configurations
@@ -157,6 +177,7 @@
 |---|---|---|---|
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
 | M.census_exponent | X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d)) | PROVED | LIVE |
+| M.condensate_is_coset_count | X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max | PROVED | LIVE |
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.crystal_involutions | exactly 129 crystals = antipode + 128 even reflections | PROVED | LIVE |
@@ -168,6 +189,7 @@
 | M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
+| M.melting_curve | the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem | DERIV | LIVE |
 | M.rule_60 | the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit | PROVED | LIVE |
 | M.sliver_identity | C(128,64) = 2 * C(127,63) | THM | LIVE |
 | M.two_primes | q is the tree, p is the crystal | PROVED | LIVE |
@@ -190,6 +212,8 @@
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS | THM | LIVE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sper | PROVED | LIVE |
+| K.method.every_track_went_through_an_adversarial_judge | This era ran each track past an independent judge instructed to referee rather than summar | PROVED | LIVE |
+| K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SUR | PROVED | LIVE |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's | DERIV | LIVE |
 | K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals | The sporadics are stealthy hyperuniform glasses, not quasicrystals: the cut-and-project ro | PROVED | LIVE |
 | K.physics.universality_class_is_grem | The universality class is settled by the fold: REM is the random domain, GREM the smooth o | PROVED | LIVE |
@@ -224,6 +248,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so | PROVED | LIVE |
+| K.coding.deployments_already_price_queries_at_capacity | Every high-performance FRI deployment already prices its queries at capacity, so the capac | PROVED | LIVE |
 | K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extr | PROVED | LIVE |
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety ro | PROVED | LIVE |
 | K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half i | PROVED | LIVE |
@@ -368,6 +393,7 @@
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE |
 | M.keystone_bound | \|F_j\| <= sum_{C horizon} 2^{\|A(C)\| - rho(C)} | DERIV | LIVE |
+| M.larsen_SL2 | the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2 | PROVED | LIVE |
 | M.pinned_count | \|F_j\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
@@ -446,6 +472,7 @@
 | K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonanc | MEASURED | LIVE |
 | K.lattice.a_sporadic_is_a_short_lattice_vector | A sporadic solution IS a nonzero short lattice vector. That identification is where the en | PROVED | LIVE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, no | PROVED | LIVE |
+| K.method.norm_residue_is_a_naming_collision | 'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphis | PROVED | LIVE |
 
 ## `O.ladder` — the ladder
 

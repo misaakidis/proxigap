@@ -1,22 +1,23 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then this file, then the tail of LOG.md, then the four registries.",
- "mode": "backfill",
+ "mode": "incremental",
  "backfill": {
-  "_comment": "Walking HEAD -> genesis, newest first, so every correction is read before the thing it corrects. 'cursor' is the OLDEST commit parsed so far; the next batch is the commits immediately older than it. Done when cursor == target.",
+  "_comment": "COMPLETE. Walked HEAD -> genesis in 19 batches, newest first, so every correction was read before the thing it corrects. cursor == target == genesis.",
   "started_from_head": "bdd0790",
-  "cursor": "8de6cf3",
+  "cursor": "d083cd1",
   "target": "d083cd1",
   "commits_total": 3669,
-  "commits_processed": 2707,
-  "commits_remaining": 962
+  "commits_processed": 3669,
+  "commits_remaining": 0,
+  "completed": true
  },
  "incremental": {
-  "_comment": "For runs AFTER the backfill completes. New commits land on top of a corpus that already holds all their history, so they are processed FORWARD, oldest-first, from this watermark to the new HEAD. A new commit that retracts something applies the retraction to the node that already exists - which is why forward is correct here and wrong for the backfill.",
+  "_comment": "ACTIVE MODE. The backfill is done, so the corpus holds all history. New commits land on top of it and are processed FORWARD, oldest-first, from `watermark` to the new HEAD, advancing the watermark. Forward is correct here precisely because the history is already banked: a new commit that retracts something applies the retraction to a node that already exists. Do NOT process new commits backwards.",
   "watermark": "bdd0790",
   "watermark_date": "2026-08-20"
  },
- "phase": "2-traversal",
- "batch": 18,
+ "phase": "3-sweeps",
+ "batch": 20,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -24,11 +25,11 @@
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": "PASSED at batch 10 — see LOG.md",
  "counts": {
-  "claims": 85,
-  "formulas": 126,
-  "steps": 60,
-  "objects": 26,
-  "concepts": 74,
+  "claims": 91,
+  "formulas": 133,
+  "steps": 64,
+  "objects": 27,
+  "concepts": 78,
   "domains": 11,
   "regimes": 4,
   "bridges": 27,
@@ -40,8 +41,7 @@
  "saturation": {
   "new_claims_last_batch": 3,
   "consecutive_dry_batches": 0,
-  "bound_that_ended_batch": "commits",
-  "note": "pre-prize eras run at 300-350 commits/batch; density per commit is ~10x lower"
+  "note": "no dry batch ever occurred -- every one of the 19 batches yielded claims or closures"
  },
  "open_contradictions": [
   "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, batch 11",
