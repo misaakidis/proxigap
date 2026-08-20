@@ -58,6 +58,29 @@
   },
   "verified_how": "108"
  },
+ "M.hard_cap": {
+  "area": "arith",
+  "expr": "v_0 = pi^2/9, exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the hard cap on the extreme value; the trace is pinched two-sided",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d28bef05",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_hard_cap.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "harith": "O.harith"
+  },
+  "verified_how": "the extreme-value threat dead"
+ },
  "M.holography_is_capacity": {
   "area": "arith",
   "expr": "q log2 p = n, exactly",
@@ -144,6 +167,33 @@
    }
   },
   "verified_how": "110, verified 1999/1999"
+ },
+ "M.period_unit": {
+  "area": "arith",
+  "expr": "the accident count has an exact Gauss/Ramanujan period-unit formula",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the count is a period unit, not an estimate -- an exact closed form",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "c4b42a73",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_period_unit.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "harith": "O.harith",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "the period-unit formula"
  },
  "M.prime_norm_mod_256": {
   "area": "arith",

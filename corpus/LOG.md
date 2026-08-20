@@ -786,3 +786,56 @@ and neither has been retired by anything later.
 Also `K.coding.moment_method_closed_with_an_exact_criterion` — TERMINAL, closed in
 *both* forms (P-M1 at R14 and the conditioned second moment at R88), so the method
 never needs re-running: cite the criterion.
+
+---
+
+## Batch 13 — `2ebb184` → `1431201` — 2026-08-20
+
+300 commits, the **harith / accident-count / crystal-spectroscopy** era — the
+earlier programme, before the prize rounds. **+4 formulas, +3 claims, +2 bridges,
++3 literature, +1 domain, +1 object.**
+
+### The scoping fact the whole programme answers
+
+`K.coding.the_prize_intends_reading_A` — determined **from the source**: the prize
+intends a **given field**, and "every code" over it. Not a family statement, not
+an average over fields.
+
+That is why `K.coding.T4_holds_for_almost_every_prime` is TERMINAL rather than
+live, and the two are now linked. I first drew that edge as `contradicts`, which
+is wrong — the theorem is *true*. What reading A bounds is its **sufficiency**.
+Re-drawn as `refines` with the distinction spelled out in the edge's `under`.
+
+Getting this wrong in the other direction is how a corpus ends up either deleting
+a correct theorem or quietly treating it as a proof.
+
+### A kin pair that must not be conflated
+
+`O.harith` (the accident count, this era's "wall") is registered kin to `O.N_0`
+(the later dirt count) with an explicit `NOT:` — **they are different objects**.
+One counts arithmetic coincidences, the other ternary ideal vectors. Related in
+spirit, and bounds do **not** transfer between them without re-derivation. The
+step from `M.period_unit` to `M.dirt_observable` carries that as its
+`introduces_hypothesis`.
+
+This is the same shape as the `δ*` error, caught before it could happen rather
+than after.
+
+### Four routes closed, one of them against a whole class
+
+`K.harith.accident_count_barriers` is TERMINAL and covers: the almost-periodic
+(Bohr) route — *the trivial bound in disguise*; the fourth-moment route — closed,
+and it **caught a tautology in the campaign's own measurements**; sign coherence —
+a **no-go against a whole class of proofs**, the strongest of the four; and JL/RIP
+— addressing **the wrong axis entirely**, which is now a fenced ANALOGY bridge to
+`D.signal` rather than a lingering idea.
+
+The live signal-processing bridge is worth keeping: mutual coherence zero, Nyquist
+exact, so **an arithmetic accident is aliasing rather than noise**, and accidents
+read as undetected errors.
+
+### And a number that stood
+
+`M.hard_cap`: `v_0 = pi^2/9` **exactly**, with the trace pinched two-sided — and
+the wall survives its most credible published attack by **75 bits**, with the
+resonance-method lead retired by measurement.

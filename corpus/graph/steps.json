@@ -895,5 +895,42 @@
   "via": [
    "C.gv"
   ]
+ },
+ {
+  "from": [
+   "M.period_unit"
+  ],
+  "introduces_hypothesis": "O.harith and O.N_0 are DIFFERENT objects -- the accident count and the ternary-vector count. Do not transfer bounds without re-deriving.",
+  "provenance": [
+   {
+    "commit": "c4b42a73",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_period_unit.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_observable",
+  "verified_how": "the exact period-unit count is the ancestor of the per-prime observable",
+  "via": [
+   "C.markov_prime_counting"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_flat_face"
+  ],
+  "provenance": [
+   {
+    "commit": "0c91cdbb",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_newton_polygon.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kummer_mask",
+  "verified_how": "the flat face is where the mask criterion is read",
+  "via": [
+   "C.kummer"
+  ]
  }
 ]

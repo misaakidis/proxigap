@@ -305,6 +305,26 @@
    "returns": "complete homogeneous symmetric function of the configuration, mod 2 — the signal the fold acts on"
   }
  },
+ "O.harith": {
+  "defined_at": {
+   "commit": "c90000f0",
+   "date": "2026-08-11",
+   "file": "notes/ORCH_the_closed_loop.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.N_0"
+  ],
+  "name": "the arithmetic accident count (harith / the wall)",
+  "signature": {
+   "NOT": "the dirt count N_0 of the later programme, which counts TERNARY IDEAL VECTORS. Related in spirit, different objects; do not transfer bounds between them without re-deriving.",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a count of arithmetic coincidences at a prime -- the object the earlier programme called the wall"
+  }
+ },
  "O.ladder": {
   "defined_at": {
    "anchor": "**ladder** | `(3^{n/4} ± 1)/2`",

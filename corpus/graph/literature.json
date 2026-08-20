@@ -34,6 +34,40 @@
   "summary": "It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it.",
   "verdict": "FOUND"
  },
+ "L.extreme_values_resonance": {
+  "about": [
+   "O.harith",
+   "C.almost_periodic"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "f920e420",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_extreme_values_literature.md"
+   }
+  ],
+  "scope": "Do extreme-value / resonance methods reach the wall?",
+  "summary": "The most credible published attack falls 75 bits short, and the sweep's top lead was retired by measurement.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.gauss_periods_units": {
+  "about": [
+   "O.harith",
+   "C.vanishing_sums"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "7729ecf0",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_period_unit_literature.md"
+   }
+  ],
+  "scope": "Do Gauss periods / cyclotomic unit traces give the accident count?",
+  "summary": "The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate.",
+  "verdict": "FOUND"
+ },
  "L.green_character_sums": {
   "about": [
    "C.gram_convexity",
@@ -84,6 +118,22 @@
   "scope": "Do Kleitman / Kruskal-Katona shadow bounds settle the crystal's classification?",
   "summary": "VACUOUS for the conjecture as posed, and the reason corrected R182's dictionary: the shadow machinery bounds the wrong direction for this layer.",
   "verdict": "NOT-FOUND"
+ },
+ "L.korobov_power_generator": {
+  "about": [
+   "O.harith"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "ccacc4c1",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_power_generator_literature.md"
+   }
+  ],
+  "scope": "Does the power-generator / Korobov lattice literature bound N(p, omega)?",
+  "summary": "The literature addresses the same quantity but at the wrong uniformity for a named prime.",
+  "verdict": "PARTIAL"
  },
  "L.li_wan_sieve": {
   "about": [

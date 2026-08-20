@@ -38,5 +38,9 @@
  "D.quantum": {
   "gloss": "QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.",
   "name": "quantum algorithms"
+ },
+ "D.signal": {
+  "gloss": "Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when asking what an arithmetic accident looks like as a measurement failure.",
+  "name": "signal processing / compressed sensing"
  }
 }

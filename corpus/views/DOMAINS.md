@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 52 claim(s)
+- 53 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -43,7 +43,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 16 claim(s)
+- 18 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
@@ -60,6 +60,12 @@ partition functions, Bragg peaks, forbidden symmetries, crystallography. The voc
 ## `D.quantum` — quantum algorithms
 
 QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.
+
+- 1 claim(s)
+
+## `D.signal` — signal processing / compressed sensing
+
+Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when asking what an arithmetic accident looks like as a measurement failure.
 
 - 1 claim(s)
 
@@ -94,5 +100,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
+| B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIA |  |
+| B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |
 | B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistr |  |
 | B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for |  |

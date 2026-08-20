@@ -284,6 +284,37 @@
   "type": "ANALOGY",
   "what": "The code is a one-qubit projector and FRI is the de-entangled QFT."
  },
+ "B.coding_signal.aliasing": {
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "provenance": [
+   {
+    "commit": "ffd1846d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_sampling_reading.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIASING rather than noise -- and accidents read as undetected errors."
+ },
+ "B.coding_signal.rip": {
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "fence": "WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import.",
+  "provenance": [
+   {
+    "commit": "f3e96eb7",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_sparse_recovery_axis.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "Sparse recovery (JL / RIP) should bound the sparse arithmetic object."
+ },
  "B.cyclotomic_dynamics.equidistribution": {
   "domains": [
    "D.cyclotomic",

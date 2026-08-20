@@ -1,4 +1,12 @@
 {
+ "C.aliasing": {
+  "gloss": "an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise",
+  "name": "the accident as aliasing"
+ },
+ "C.almost_periodic": {
+  "gloss": "approximating the orbit sum by an almost-periodic function; here it collapses to the trivial bound",
+  "name": "almost-periodic / Bohr methods"
+ },
  "C.angular_radial": {
   "gloss": "angular = Galois, radial = fold: the two independent directions the domain offers, and the reason one cannot substitute for the other",
   "name": "the angular/radial split"
@@ -202,6 +210,10 @@
  "C.sierpinski": {
   "gloss": "the self-similar pattern Lucas' theorem draws in Pascal's triangle mod 2; the same object as the Boolean lattice and the cellular automaton",
   "name": "the Sierpinski gasket / dyadic substitution"
+ },
+ "C.sign_coherence": {
+  "gloss": "whether the signs of a signed sum conspire; the axis a whole class of proofs needs and cannot have",
+  "name": "sign coherence"
  },
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",

@@ -1,4 +1,87 @@
 {
+ "K.harith.accident_count_barriers": {
+  "concepts": [
+   "C.almost_periodic",
+   "C.sign_coherence",
+   "C.moment_method"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "0076ca0",
+  "object": "O.harith",
+  "payoff": "four named routes that need no re-running",
+  "provenance": [
+   {
+    "commit": "12eca79b",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_bohr_barrier.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "Four independent routes at the accident count are closed: the almost-periodic route is the trivial bound in disguise, the fourth-moment route is shut, sign coherence has a no-go against a whole class of proofs, and JL/RIP address the wrong axis entirely.",
+  "status": "PROVED",
+  "verified_how": "the Bohr barrier; the moment ceiling (which also caught a tautology in the campaign's own measurements); the stratification no-go; the sparse-recovery axis",
+  "why_closed": "each is a correct closure and none is a route. Cite them to stop the four being retried; the sign-coherence one is the strongest, being a no-go against a CLASS of proofs rather than one attempt."
+ },
+ "K.harith.wall_survives_its_best_published_attack": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "3889526e",
+      "date": "2026-08-11",
+      "file": "notes/ORCH_the_resonance_probe.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.hard_cap"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ab92d27",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "the wall against the resonance-method construction",
+    "null": "the published resonance/extreme-value bound",
+    "scale": "the wall's own parameters",
+    "verdict": "survives by 75 bits; the sign lead retired and the genre corrected"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "provenance": [
+   {
+    "commit": "3889526e",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_resonance_probe.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The wall's truth survives its most credible published attack, by 75 bits, and the resonance-method lead from the literature sweep was retired by measurement.",
+  "status": "MEASURED",
+  "verified_how": "the resonance probe; the sweep's top lead retired by measurement and the wall's genre corrected"
+ },
  "K.lattice.C0_and_northcott_closed": {
   "concepts": [],
   "domains": [
@@ -87,6 +170,11 @@
     "commit": "20361aa7",
     "date": "2026-08-18",
     "file": "notes/PRIZE_PROOF_ROUND311_20260818.md"
+   },
+   {
+    "commit": "c90000f0",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_closed_loop.md"
    }
   ],
   "read_depth": "NOTE",

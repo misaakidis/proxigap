@@ -181,6 +181,7 @@
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band  | PROVED | LIVE |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2) | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlap | PROVED | LIVE |
+| K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' | PROVED | LIVE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshol | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies i | PROVED | LIVE |
 | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own | PROVED | TERMINAL |
@@ -349,6 +350,27 @@
 |---|---|---|---|
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+
+## `O.harith` — the arithmetic accident count (harith / the wall)
+
+- **of** ['p', 'n'] → a count of arithmetic coincidences at a prime -- the object the earlier programme called the wall
+- **NOT** the dirt count N_0 of the later programme, which counts TERNARY IDEAL VECTORS. Related in spirit, different objects; do not transfer bounds between them without re-deriving.
+- definition: `WORKING` at `c90000f0`
+- kin: O.N_0
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.hard_cap | v_0 = pi^2/9, exactly | PROVED | LIVE |
+| M.period_unit | the accident count has an exact Gauss/Ramanujan period-unit formula | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the | PROVED | TERMINAL |
+| K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonanc | MEASURED | LIVE |
 
 ## `O.ladder` — the ladder
 

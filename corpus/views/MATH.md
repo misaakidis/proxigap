@@ -298,7 +298,7 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - verified: seven lines, no computation, no prime, no estimate
 - derivations: 2 path(s), **2 independent**
   - [M.total_ramification] via C.total_ramification
-  - [M.engine+M.kummer_mask] via C.kummer
+  - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.dirt_bound`
@@ -327,9 +327,10 @@ N_0 <= 2^26.4
 - holds when: priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44
 - regimes: G.prize
 - verified: 386-C, itself correcting 385-B's 2^126 slip
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.two_primes] via C.total_ramification → [M.dirt_observable] via C.markov_prime_counting
   - [M.one_vector_one_prime] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
+  - [M.period_unit] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dirt_observable`
@@ -341,9 +342,10 @@ N_0 <= 2^26.4
 - holds when: unconditional. Xi_p is the per-prime dirt observable
 - regimes: G.smooth
 - verified: 386-A; corrects 385's citation
-- derivations: 2 path(s), **2 independent**
+- derivations: 3 path(s), **2 independent**
   - [M.two_primes] via C.total_ramification
   - [M.one_vector_one_prime] via C.markov_prime_counting
+  - [M.period_unit] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dispersion_torus`
@@ -423,7 +425,7 @@ F_j = empty set for every even j
 - verified: verified exhaustively at n=16 and n=32 (471,435,600 configurations)
 - derivations: 3 path(s), **2 independent**
   - [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
-  - [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
+  - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
@@ -592,6 +594,17 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
+### `M.hard_cap`
+
+```
+v_0 = pi^2/9, exactly
+```
+- IDENTITY, PROVED
+- holds when: the hard cap on the extreme value; the trace is pinched two-sided
+- regimes: G.smooth
+- verified: the extreme-value threat dead
+- `d28bef05` notes/ORCH_the_hard_cap.md
+
 ### `M.holography_is_capacity`
 
 ```
@@ -684,6 +697,8 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 - holds when: Kummer's theorem; the mask is FIXED, independent of r
 - regimes: G.smooth
 - verified: Kummer, applied to the engine's weights
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_flat_face] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.ladder_count`
@@ -814,6 +829,17 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.newton_flat_face`
+
+```
+defect 4 collapses to a quadratic; roots of unity live on the flat face of the Newton polygon
+```
+- IDENTITY, PROVED
+- holds when: the Newton-polygon reading of the defect ladder
+- regimes: G.smooth
+- verified: the Newton polygon round
+- `0c91cdbb` notes/ORCH_the_newton_polygon.md
+
 ### `M.norm_step_is_fermat`
 
 ```
@@ -887,7 +913,7 @@ e_63(T) = +- h_63(T) mod 2 at the prize instance
 - regimes: G.prize
 - verified: the pencil with the largest mask popcount has the fewest terms — hardest by census is simplest by expansion
 - derivations: 1 path(s), **1 independent**
-  - [M.engine+M.kummer_mask] via C.kummer
+  - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 
 ### `M.one_vector_one_prime`
@@ -944,6 +970,17 @@ a monomial pencil's bad set is exactly the set of distinct e_j values on the com
 - regimes: G.smooth
 - verified: proved, 10/10 against brute force
 - `5e75c05b` notes/PRIZE_PROOF_ROUND361_20260819.md
+
+### `M.period_unit`
+
+```
+the accident count has an exact Gauss/Ramanujan period-unit formula
+```
+- IDENTITY, PROVED
+- holds when: the count is a period unit, not an estimate -- an exact closed form
+- regimes: G.general
+- verified: the period-unit formula
+- `c4b42a73` notes/ORCH_the_period_unit.md
 
 ### `M.phase_boundary`
 
@@ -1100,6 +1137,17 @@ Z_D = X^n - 1 = (X-1)^n mod 2
 - regimes: G.smooth
 - verified: restates the smoothness axiom: smoothness IS total ramification at 2
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.sparsity_floor_hadamard`
+
+```
+the sparsity floor is Hadamard, and it is sharp-in-method
+```
+- INEQUALITY, PROVED
+- holds when: the flatness barrier: no method of this kind beats the Hadamard floor
+- regimes: G.general
+- verified: the flatness barrier
+- `08f152c1` notes/ORCH_the_flatness_barrier.md
 
 ### `M.spread_lemma`
 
