@@ -8,16 +8,14 @@ DIR=/home/marios/source/proxigap
 
 case "$1" in
   start)
-    N=$(wc -l < "$SRC"); START=$(( N > 4 ? N-4 : 1 ))
-    { echo; echo "###############################################################"
-      echo "# TRACKING STARTED $(date -Is) — transcript from record $START; session outputs watched"
+    { echo "###############################################################"
+      echo "# TRACKING STARTED $(date -Is) — full transcript, dedup by record uuid; session outputs watched"
       echo "###############################################################"; } >> "$OUT"
-    setsid nohup bash -c "tail -n +$START -F '$SRC' | python3 $DIR/tail_parallel_session.py >> '$OUT' 2>&1" </dev/null >/dev/null 2>&1 &
+    setsid nohup python3 "$DIR/follow_transcript.py" </dev/null >/dev/null 2>&1 &
     setsid nohup python3 "$DIR/watch_session_outputs.py" </dev/null >/dev/null 2>&1 &
     sleep 2
     : > "$PIDF"
-    for p in $(ps -eo pid=,cmd= | awk -v s="$SESS" '$0 ~ s && $2 == "tail" {print $1}'); do echo "$p" >> "$PIDF"; done
-    ps -eo pid=,cmd= | awk -v d="$DIR" '$2 == "python3" && ($3 == d"/tail_parallel_session.py" || $3 == d"/watch_session_outputs.py") {print $1}' >> "$PIDF"
+    ps -eo pid=,cmd= | awk -v d="$DIR" '$2 == "python3" && ($3 == d"/follow_transcript.py" || $3 == d"/watch_session_outputs.py") {print $1}' >> "$PIDF"
     sort -u "$PIDF" -o "$PIDF"
     echo "started: $(tr '\n' ' ' < "$PIDF")"
     ;;
