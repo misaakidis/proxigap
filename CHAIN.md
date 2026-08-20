@@ -22,6 +22,11 @@ facts. The organizing discovery: **the whole 𝔮-adic block structure is the su
 applied to antipodal moves** (B33), and K1 becomes the kernel law (Part D). Method rule **R6**
 adopted (head of B27–B37): pin the elementary mechanism — move, symmetry, or valuation.
 
+**Revision (c), same day.** Adds B38–B40 and C18, amends C12 and K1, from rounds 432–433
+(`notes/PRIZE_PROOF_ROUND43{2,3}_20260820.md`): the kernel functional law makes K1
+renormalization-closed (its one named obstacle: depth bookkeeping); Block 3 is Arf; the rate menu
+is put inside the machinery (survivor law, parity descent, the dyadic-top conjecture).
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -407,7 +412,34 @@ cancellation; (ii) `ord_u p₁(B) = min{i : #{a ∈ B : bits(i) ⊆ bits(a)} odd
 `σ₁q_J + σ₃q_{J−1} = 0`. For `q_{J−1} = 0`: the horizon forces `ord q_J ≥ h − ord σ₁`, and kernels
 are exactly the even `B` **pairing to 2-adic depth `≥ h − ord q_J`** — local fold symmetries at the
 depth the horizon certifies; the universal element included; **no exotic kernels**. Subcase
-`q_{J−1} ≠ 0`: open, same calculus. ⟨R431 §7⟩
+`q_{J−1} ≠ 0`: open, same calculus. *(Superseded in method by B38–B39, which close the subcase.)*
+⟨R431 §7⟩
+
+**B38 · The kernel functional law** `[P]` For every support `B ⊆ U`, by the logarithmic
+derivative (`Σ_{c∈B}α_c/(1+α_cz) = D_B′/D_B`, `E_{T̂}/D_B = E_{T̂∖B}`, char-2 derivative keeps odd
+indices):
+> `Σ_{c∈B} Φ_C(α_c) ≡ Σ_{i odd} e_i(B)·e_{j−i}(T̂∖B) (mod 2)`.
+
+Subsumes the pair law (`|B| = 2`: `(α+α′)e_{j−1}(T̂∖pair)`) and the universal kernel (`B = U`
+gives B14's selection rule = the horizon). **The right side is the family condition itself with
+`(U, P)` replaced by `(B, T̂∖B)`: a kernel support is a smaller-grade family degeneracy — K1 is
+renormalization-closed.** Induction (lexicographic in `(n, t)`, base B34): `[P-route]`, the depth
+bookkeeping open. ⟨R433 §1; R432 §1⟩
+
+**B39 · `t = 2` closed** `[P; classification write-out owed]` Via B38 every support size at
+`t = 2` is a closed form; in particular the pair condition is
+`(α_c+α_{c′})·(q_J + α_{c″}α_{c‴}q_{J−1}) ≡ 0` — the *other* pair's product enters — verified
+against R431 §7's direct computation. The `q_{J−1} ≠ 0` subcase is no longer blocked; each row is
+an `ord`-reading (B36), each vanishing names a structure. ⟨R433 §3⟩
+
+**B40 · The jet hierarchy is Reed–Muller; Block 3 is Arf** `[P for the form]` Mod 8 the move
+expansion gives an affine-quadratic condition over `𝔽₂` whose quadratic part is **alternating**
+with Gram `G_{cc′} = α_cα_{c′}e_{j−2}(T̂∖{c,c′})` — the pair-law invariants are the Hessian.
+Solution counts: symplectic rank + **Arf invariant** (classical, exact). Digit depth `r` =
+Reed–Muller order `r−1`: RM(1) = the kernel law, RM(2) = Arf — exactly the completely-classified
+orders. **The safety direction may truncate at Block 3**: deeper blocks only cut, so an upper
+bound is MacWilliams (horizon) × rank (kernel law) × Arf — finite, classical, identity-only.
+⟨R433 §2⟩
 
 ---
 
@@ -533,7 +565,10 @@ instance: it explains the challenge's own numbers rather than consuming them. �
 **C12 · Scope — the rate** `[P]` The collapse ceiling `n ≤ Q/H(ρ)` binds at `ρ = 1/2` and fails at
 the lower rates of the challenge menu, where `ε_pg = ε_ca` is not available and the bracket of C8
 straddles non-power-of-two rungs at which cell-closure does not exist. **Rate `1/2` is the unique
-rate of the menu that the smooth domain answers with no further input.** ⟨R412; part3 §allrates⟩
+rate where pg = ca collapses and the Lucas kill is the clean odd/even split.** *Rescope (R433):
+neither grand challenge needs the collapse — `Bad = im(cert)` (A7) and the budget (C7) are
+rate-free, so MCA and list stay census questions at every menu rate; what lower rates need is
+C18's intermediate-rung machinery, not a new theory.* ⟨R412; part3 §allrates; R433 §5⟩
 
 **C13 · The cliff** `[P]` Safety at the answer point is **not** robust in `n`: by C7 it requires
 `n ≲ 2A/H(ρ)`, and at twice that length the antipodal pencil's *image* — the ladder `3^{n/4}/2`
@@ -569,24 +604,44 @@ rigidity loss — **per-instance certification (K3) is forced, not a concession*
 clean-for-all-admissible-`p` theorem cannot come from Galois structure, only from size (C4) or
 computation. Complements A18. ⟨R431 §9⟩
 
+**C18 · The rates, parametrized** `[P + O]` At rate `ρ = 2^{−τ}`, rung `a = 2^b`:
+> `m = 2^k − 2^{k−τ} − 2^b` has binary `(1^{τ−1})·0·(1^{k−τ−b−1})·(0^b)` — two one-runs split by
+> the **wall** at bit `k−τ` (the rate's position), with `b` trailing zeros (the rung's position).
+
+Survivor law (B10 + Lucas, parametrized): `ℱ_j ≠ ∅` requires `j ≢ 0 (mod 2^b)` **or**
+`bit_{k−τ}(j) = 1`; at `(τ,b) = (1,1)` this is "`j` odd". At rung `2^b` the parity roles are
+played by residues mod `2^b` (the level-`b` carry grading, B24/B31). Non-dyadic rungs are
+width-`(a−1)` banded systems (B6) telescoping by parity descent — the menu's lower rates are
+inside the machinery. **Dyadic-top conjecture** `[O]`: C8's bracket resolves at its top,
+`a* =` least `2^b` with `C(n/2^b, m/2^b) ≤ 2^A` — at the menu (`κ = 128, A = 127`): rungs
+`{2, 4, 8, 8}`; missing input, named: the **intermediate-rung attack** (every non-dyadic `a` in
+the bracket attacked via descended images). The index as a program: the descent reads `j`
+LSB-first (trailing ones = descent depth; `j ≡ 1 mod 4` pinned, `≡ 3 mod 4` free, the crystal =
+the longest program). ⟨R433 §4–5⟩
+
 ---
 
 ## Part D — what is open, parametrically
 
 ```
 K1   THE KERNEL LAW ("kernel = symmetries") — the remaining mathematics, now in closed form
-     via B33–B36: the Block-2 generators are moves, Φ_C(α_c) = α_c·e_{j−1}(T̂∖α_c), and the
-     horizon kernel always contains the universal element (B35, the global −1).  PROVE:
-     every kernel vector is a symmetry (a deep pairing of addresses = a local fold
-     structure), i.e. rank = 2t − 1 − #(independent local symmetries), each deficiency
+     via B33–B39: the Block-2 generators are moves, Φ_C(α_c) = α_c·e_{j−1}(T̂∖α_c); the
+     horizon kernel always contains the universal element (B35, the global −1); and by the
+     kernel functional law (B38) a kernel support B is exactly a SMALLER-GRADE FAMILY
+     DEGENERACY — the law is renormalization-closed.  PROVE: every kernel vector is a
+     symmetry, i.e. rank = 2t − 1 − #(independent local symmetries), each deficiency
      re-embedding the configuration one stratum deeper — then the excess Θ telescopes.
-       done:  t = 1 (B34);  t = 2, q_{J−1} = 0 (B37)
-       open:  t = 2, q_{J−1} ≠ 0;  general t (route: peel the deepest address pair via
-              B36(ii));  Blocks ≥ 3 where needed, via B33's |W| ≥ 2 terms
+       done:  t = 1 (B34);  t = 2 in closed form, all supports (B39; classification
+              write-out owed);  Block 3 structured (B40: symplectic rank + Arf of the
+              pair-law Gram — safety may truncate there)
+       open:  THE DEPTH BOOKKEEPING of B38's (n, t)-induction — now the single named
+              obstacle of the linear part;  the Arf data on the strata (B40; does the
+              quadratic factor ever increase a stratum count?)
      then:  the horizon (Block-1) count — an 𝔽₂ weight-enumerator computation, with
             MacWilliams identities the licensed summation device (identities pass A15–A18);
      and:   general lines ride the banded category (B30–B32) — the parity dichotomy
-            replaces the former K1(ii) (whose two-piece form this supersedes).
+            replaces the former K1(ii) (whose two-piece form this supersedes); the menu's
+            lower rates ride C18's parity descent.
      Domain-only, characteristics zero and two, prime-free.  Classical names: ties are
      Prouhet–Tarry–Escott pairs (= ternary BCH-type codewords in char 0, classified
      anchored by B28); the kernel law is PROUHET RIGIDITY on 2-power domains.
@@ -618,8 +673,9 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 * **Correct** — every item is proved except K1–K5, all named; `[P₀]` items are fenced against the
   prime by the scope box; the four vacuity theorems (A15–A18) are stated as theorems, not as
   apologies.
-* **Sufficient** — A1–A18, B1–B37 and C1–C17 give Theorem A outright, and Theorem B modulo K1+K3;
-  K1 is now a closed-form finite question (the kernel law) with its base cases proved.
+* **Sufficient** — A1–A18, B1–B40 and C1–C18 give Theorem A outright, and Theorem B modulo K1+K3;
+  K1 is now a closed-form finite question (the kernel law), renormalization-closed by B38, with
+  its base cases proved and one named obstacle (depth bookkeeping).
 * **Necessary** — the answer point is forced three independent ways (A12 geometry, B11 arithmetic,
   B18 dynamics) and pinned from above by C6; each domain axiom (`Z_D` sparse, `n = 2^k`,
   `κ = n/2^τ`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
