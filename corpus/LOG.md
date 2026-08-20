@@ -1203,3 +1203,56 @@ they are leaves by design, retrieved through the `literature`, `bridges` and
 `domain_map` tools rather than by being pointed at.
 
 **Residue: 2 genuine isolates out of 388.**
+
+---
+
+# PHASE 3 — the query surface, tested and repaired
+
+Two defects, both found by actually running the tools rather than by reading them.
+
+**1. Registry rows outranked real content.** Asking *"can a counting or
+second-moment argument prove safety at capacity"* returned `C.second_moment` and
+`C.littlewood_offord` above the claim that answers it. A concept's gloss is one
+short line, so raw Jaccard scores it higher than a full claim. Fixed with a
+type weighting — claims and formulas at 1.0, registry rows at 0.4–0.5. The same
+query now returns, in order:
+
+1. `K.coding.counting_is_vacuous` (PROVED/LIVE)
+2. `K.coding.second_moment_blind` (PROVED/LIVE)
+3. `M.census_factorization` (PROVED/LIVE)
+4. `K.coding.moment_method_closed_with_an_exact_criterion` (PROVED/**TERMINAL**)
+
+The two negative theorems, then the identity, then the closed route with its
+status visible. That is the answer, and it is the answer grep cannot give.
+
+**2. Three tools were documented and never registered.** `bridges`, `domain_map`
+and `concept` were in the plan's tool list and absent from `TOOLS`. Now
+implemented — 32 tools.
+
+`concept` is the one that matters for the unification: `C.fold` returns 4 claims
+and 6 derivation steps across coding, p-adic analysis, physics and dynamics. **A
+concept appearing across several domains is where the unification actually
+lives**, and that is now a query.
+
+### The bridge census
+
+27 bridges: **7 ISOMORPHISM, 2 SPECIALIZATION, 9 SHARED-MECHANISM, 9 fenced
+ANALOGY.**
+
+The nine fences are the corpus's most distinctive asset — nine cross-domain
+readings that looked compelling, were tested, and failed, each recorded with the
+reason:
+
+| bridge | why it is fenced |
+|---|---|
+| `ntru` | rank-1 ideal vs rank-2 module — the attacks do not transfer |
+| `lorenz` | ours is *anti*-Lorenz: lossless, no attractor |
+| `holography` | `q log2 p = n` is capacity, not an area law |
+| `rip` | JL/RIP constrain the wrong axis |
+| `huckel` | the energy identity holds, the aromaticity conclusion does not |
+| `crystal` | vocabulary only — zero occurrences in the Lean development |
+| `desitter` | only the rate survives; the two deltas are different objects |
+| `toe` | dismantled by its own audit |
+| `fri_is_qft` | exact enough to compute with, not a proof route |
+
+Deleted, each of these gets re-invented. Recorded with its fence, each stays dead.

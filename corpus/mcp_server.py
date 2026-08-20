@@ -61,7 +61,11 @@ def t_ask(a):
                          "asks", "holds_when", "payoff"))
         return C.jaccard(q, C.tokens(text))
 
-    ranked = sorted(((score(v), k, v) for k, v in ns.items()),
+    WEIGHT = {"claim": 1.0, "formula": 1.0, "question": 0.9, "bridge": 0.7,
+              "object": 0.5, "concept": 0.45, "domain": 0.4, "regime": 0.4,
+              "literature": 0.5}
+    ranked = sorted(((score(v) * WEIGHT.get(v["_type"], 0.5), k, v)
+                     for k, v in ns.items()),
                     key=lambda x: -x[0])[:a.get("limit", 12)]
     hits = []
     for s, k, v in ranked:
@@ -340,6 +344,52 @@ def t_at_commit(a):
              if any(t.get("commit", "").startswith(sha)
                     for t in s.get("provenance", []))]
     return {"commit": sha, "asserts": out, "derivation_steps": steps}
+
+
+def t_bridges(a):
+    g = C.load()
+    d = a.get("domain")
+    out = [{"id": k, "type": v.get("type"), "domains": v.get("domains"),
+            "what": v.get("what"), "fence": v.get("fence"),
+            "deductive": v.get("type") in C.BRIDGE_DEDUCTIVE,
+            "on_proof_path": bool(v.get("on_proof_path"))}
+           for k, v in g["bridges"].items()
+           if not d or d in (v.get("domains") or [])]
+    return {"bridges": sorted(out, key=lambda x: (not x["deductive"], x["id"])),
+            "note": "ISOMORPHISM and SPECIALIZATION may carry deduction. "
+                    "SHARED-MECHANISM is intuition only. ANALOGY is decoration "
+                    "and carries a fence saying why."}
+
+
+def t_domain_map(a):
+    g = C.load()
+    d = a["domain"]
+    ns = C.nodes(g)
+    return {"domain": d, "meta": g["domains"].get(d),
+            "claims": [{"id": k, "statement": v["statement"],
+                        "status": v.get("status"), "standing": v.get("standing")}
+                       for k, v in g["claims"].items()
+                       if d in (v.get("domains") or [])],
+            "bridges": [k for k, v in g["bridges"].items()
+                        if d in (v.get("domains") or [])],
+            "concepts": sorted({c for v in g["claims"].values()
+                                if d in (v.get("domains") or [])
+                                for c in (v.get("concepts") or [])})}
+
+
+def t_concept(a):
+    g = C.load()
+    c = a["concept"]
+    return {"concept": c, "meta": g["concepts"].get(c),
+            "claims": [k for k, v in g["claims"].items()
+                       if c in (v.get("concepts") or [])],
+            "derivation_steps": [f"{'+'.join(s['from'])} -> {s['to']}"
+                                 for s in g["steps"] if c in (s.get("via") or [])],
+            "formulas_using_it": [k for k, v in g["formulas"].items()
+                                  if any(e.get("to") == c
+                                         for e in C.edges_of(v))],
+            "note": "a concept appearing across several DOMAINS is where the "
+                    "unification actually lives"}
 
 
 def t_lint(a):
@@ -663,6 +713,16 @@ TOOLS = [
      S, t_frontier),
     ("at_commit", "What does the corpus record from this commit?",
      obj(commit="string", _required=["commit"]), t_at_commit),
+    ("bridges", "What connects two domains, and is the connection proved or "
+     "decoration? ISOMORPHISM/SPECIALIZATION may carry deduction; ANALOGY may "
+     "never, and carries a fence saying why.",
+     obj(domain="string"), t_bridges),
+    ("domain_map", "What does the programme say about one scientific field: its "
+     "claims, its bridges, its concepts.",
+     obj(domain="string", _required=["domain"]), t_domain_map),
+    ("concept", "Where does one mechanism appear -- across claims, derivation "
+     "steps and formulas, and across domains.",
+     obj(concept="string", _required=["concept"]), t_concept),
     ("lint_ledger", "Run every invariant. Pass anchors:true to also verify "
      "pinned anchors (slow).", obj(deep="boolean", anchors="boolean"), t_lint),
     ("pin_anchor", "Pin (or verify) a provenance anchor NOW — the one grep, "
