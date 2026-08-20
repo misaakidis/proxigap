@@ -129,9 +129,13 @@ Two axes, never collapsed into one:
 - `standing` — whether it currently stands: `LIVE` · `SUPERSEDED` · `REFUTED` · `TERMINAL` ·
   **`UNVERIFIED`**
 
-and a required `verified_how` naming the concrete check: *"Lean, 0 sorry"* · *"re-derived
-independently at 3 commits"* · *"measured, n=32, 267 primes, against annealed null"* ·
-**`"none — asserted once, not rechecked"`**.
+and a required `verified_how` naming the concrete check **that the repo already contains**, cited
+to its commit: *"Lean, 0 sorry"* · *"re-derived independently at 3 commits"* · *"measured, n=32,
+267 primes, against annealed null (b297d36)"* · **`"none — asserted once, not rechecked"`**.
+
+`verified_how` reports history; it is never a check performed while building the corpus. The
+corpus systematises what the program did — it does not re-execute it, and it does not produce new
+results.
 
 `UNVERIFIED` claims are visible, searchable, and **may never be used as support** — the linter
 refuses the edge. This is what lets the corpus hold the program's less-settled material without
@@ -243,7 +247,7 @@ via:  [C.linear_geometry]           # the CONCEPT(s) the step used
 introduces_hypothesis: "rate 1/2; C(n,s) < |F|"
 provenance: [{commit: ..., file: ..., anchor: "..."}]   # WHERE THE STEP WAS MADE
 standing: LIVE                       # LIVE | REFUTED | SUPERSEDED | UNVERIFIED
-verified_how: "re-derived independently at 3 commits; checked numerically at n=32"
+verified_how: "re-derived independently at 3 commits; checked at n=32 in 919279f"
 killed_by: -                         # commit, when REFUTED
 ```
 
@@ -307,15 +311,43 @@ confirmation.
 
 Beyond `holds_when` and symbol binding:
 
-- **Check it numerically when it is checkable.** Much of this is over finite fields at small `n`,
-  where an identity is a computation. `verified_how: "checked at n=8,16,32 over 267 admissible
-  primes"`, citing the commit whose script did it. A checkable-but-unchecked identity is not
-  banked as verified — it becomes a `QUESTION`, and a cheap one to close.
+- **Evidence is recorded, never reproduced.** The corpus does not re-run computations. It records
+  **what was already computed, where, and in what context** — see *Evidence records* below.
 - **Type consistency.** An identity equating a count to a probability, or a radius to an integer
-  index, is a type error caught by the symbol bindings.
+  index, is a type error caught by the symbol bindings — a reading check, not a run.
 - **Same confrontation as claims (Gate 4).** Before a formula is added, retrieve every formula
   sharing a symbol or object and reason against it: is this a specialization of one already
   banked? An equivalent restatement? A contradiction?
+
+### Evidence records — the context is the asset, not the number
+
+The corpus is an **index of the evidence**, not a generator of it. A computation's value here is
+its *context*: what it measured, against what null, at what scale, and what it concluded. A bare
+verdict without those is unusable, and re-running is both wasteful and a way to accidentally bank
+new results under the guise of systematisation.
+
+```yaml
+evidence:
+  - kind: COMPUTATION
+    commit: b297d36                       # the script and its result ride in this commit
+    file:   experiments/prize_round18_sporadic_census_20260815.py
+    measures: "N_sp — non-antipodal zero-sum subsets of mu_n'"
+    null:     "annealed 2^{n'}/p"
+    scale:    "n' = 8, 16, 32; 129 / 167 / 267 admissible primes"
+    verdict:  "ratio 0.000 / 0.53 / 0.996 — annealed model exact by n' = 32"
+```
+
+`null` and `scale` are the two fields v1 got most right and they are kept verbatim: nearly every
+measurement failure in this program traced to the *null*, not the data — the wrong-null "lower
+half of window" signal, the `k=3` threshold clean at 30 primes per cell and dissolved at 400, the
+`1/p²` "Fermat maximiser". A measurement recorded without its null is a measurement that will
+mislead someone later.
+
+Where **no computational evidence exists in the repo**, that is recorded honestly —
+`verified_how: "none — asserted once, no computation in repo"` — and, if the identity looks
+cheaply checkable, a `QUESTION` says so with the script that would do it. **Whether to run it is
+your call, not the corpus's.** The corpus's job is to make sure you know exactly which commit and
+which script to reach for.
 
 Budget ~250 formulas. Views: an identity index by object, and the derivation DAG per headline
 result with independent paths marked.
@@ -345,7 +377,8 @@ may carry deduction; `SHARED-MECHANISM` is intuition only and must name the shar
 
 **Not in the corpus:** Lean modules (self-contained; `Proxigap/` is its own artifact) and
 experiment scripts (they ride in the same commit as the note, so provenance already reaches them).
-A claim may name either in `verified_how` as evidence. Neither gets nodes.
+Either may be cited in an `evidence` record with its context — what it measured, the null, the
+scale, the verdict — and neither gets nodes. **Nothing is re-run.**
 
 ### Linter invariants
 
@@ -354,7 +387,9 @@ A claim may name either in `verified_how` as evidence. Neither gets nodes.
 2. Every claim's `object` is registered and has a `defined_at`; every claim has ≥1 `domain`.
    **Zero orphans.**
 3. `statement` ≤ 3 sentences and ≤ 400 chars.
-4. `MEASURED` requires `null` and `scale`; every claim requires `verified_how`.
+4. `MEASURED` requires an `evidence` record carrying `null`, `scale` and `verdict`, cited to a
+   commit; every claim and formula requires `verified_how`. The linter checks that these are
+   *present and sourced*, never by executing anything.
 5. No support edge onto `REFUTED`, `SUPERSEDED`, `TERMINAL`, or **`UNVERIFIED`**.
 6. No `ANALOGY` bridge on a proof path.
 7. `object` type-compatible with what the statement measures (kin check).
