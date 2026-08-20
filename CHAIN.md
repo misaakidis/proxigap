@@ -103,6 +103,12 @@ determine `T` up to rate-cell surgery, uniquely once the depth clears `≈ m/2`;
 by one sparse factor (any characteristic), converse by shells. The zipper's sides are rigid up
 to finite surgery groups; the census becomes a transfer count with two named finite gaps.
 
+**Revision (o), same day.** Round 446 (user correction: *the builds meet at every rung*): B58 —
+the **rigidity profile** `ρ(j)` derives the extremal pencil (`j* = m/2` = the profile's minimum;
+the measured image profile is its shadow), and level-wise the zipper closes **one splice per
+fold**: R437's multiplicative fibre law = the tower of meetings, and the census's final form is
+a **product of per-level transfer matrices**, block-diagonal up to the listed units (= M4).
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -725,6 +731,25 @@ surgery groups*, so `#Bad` is a **transfer count indexed by the surgery groups**
 gaps: co-realizability of the two half-classes, and the spliced middle conditions in closed
 form (both finite). Feeds O4: a word pinning an anchored depth-`≳ m/2` window has a unique
 witness configuration up to quarter-swaps. ⟨R445⟩
+
+**B58 · The zipper meets at every rung** `[P for the profile; architecture]` (User correction,
+R446.) **Pencil-wise**: every index `j` is a meeting front, with ambiguity governed by the
+weaker side's rigidity —
+> `ρ(j) = 2^{⌊log₂ min(j−1, m−j−1)⌋+1}` — maximal exactly at the equator:
+
+**the extremal pencil `j* = m/2` is derived** (F1's measured argmax = the profile's minimum),
+the measured image profile (`3280, 5208, 8016, 15900, 8496, 1832, 16` at `n=32`) is the
+profile's shadow, meetings pair `j ↔ m−j` with the equator self-conjugate, and the ends quantize
+(`j = 13`: image = one grain coset — one build arrives unique). **Level-wise**: both
+anchor-distances halve per fold (B41), so the zipper closes **one splice per rung of the
+ladder**; each level's splice carries its own finite ambiguity, so fibres are **products over
+levels** — R437's measured multiplicative law identified structurally. Final counting form:
+> **the census is a product of per-level transfer matrices** — one per rung, finite, indexed by
+> that level's surgery/rotation units; **M4 = each level's matrix is block-diagonal up to the
+> listed units**; B24's nesting makes the product telescope (content = the top rung alone).
+
+Supersedes B57's single-splice phrasing; R445's two finite gaps become per-level (one fold's
+compatibility each). ⟨R446⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
