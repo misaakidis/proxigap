@@ -359,6 +359,17 @@ the dispersion moduli is a COMPACT TORUS
 - verified: Theorem 196-A
 - `1a116d07` notes/PRIZE_PROOF_ROUND196_20260817.md
 
+### `M.distinct_value_growth`
+
+```
+V(n,t,q) is a POWER of M,  b ~ 0.63
+```
+- ASYMPTOTIC, MEASURED
+- holds when: so the suppression is a CONSTANT rather than a growing gain
+- regimes: G.general
+- verified: R287 (harith track), measured
+- `e29479d8` Proxigap/Domain/ROUTES.md
+
 ### `M.duplication`
 
 ```
@@ -426,7 +437,7 @@ F_j = empty set for every even j
 - derivations: 3 path(s), **2 independent**
   - [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
-  - [M.ladder_levels] via C.vanishing_sums
+  - [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.exotic_dichotomy`
@@ -490,6 +501,17 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
   - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
   - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
+### `M.fold_is_quotient_schedule`
+
+```
+the fold tower is an exact QUOTIENT SCHEDULE, not a phase transition
+```
+- IDENTITY, PROVED
+- holds when: the vacuum never chooses: each level is a quotient taken on schedule, so nothing is spontaneously broken
+- regimes: G.smooth
+- verified: R260 (harith track)
+- `4b653cdb` Proxigap/Domain/ROUTES.md
 
 ### `M.four_ceilings`
 
@@ -735,6 +757,8 @@ e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t
 - holds when: level-uniformity down the fold tower, DERIVED by evaluating the mask at eta of order 2^a < n. Rung 1 is 416-A; rung 2 is 418-E; rungs 3..k-1 untouched
 - regimes: G.smooth
 - verified: the exact lemma the opening audit was told to hunt for
+- derivations: 1 path(s), **1 independent**
+  - [M.fold_is_quotient_schedule] via C.fold
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 
 ### `M.lambda1`
@@ -1126,6 +1150,17 @@ cyclotomic ideal lattices are semistable
 - regimes: G.general
 - verified: Theorem 132-A
 - `e7bbaf84` THE_REDUCTION.md
+
+### `M.slater_is_unit`
+
+```
+the Slater determinant is a UNIT at every admissible instance
+```
+- IDENTITY, PROVED
+- holds when: mu_n at admissible primes
+- regimes: G.smooth
+- verified: R271 (harith track)
+- `9e04816b` Proxigap/Domain/ROUTES.md
 
 ### `M.smoothness_is_ramification`
 

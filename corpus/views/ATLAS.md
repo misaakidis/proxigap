@@ -236,6 +236,7 @@
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidist | DERIV | LIVE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. E | PROVED | LIVE |
 | K.cyclotomic.two_powers_only | 2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are n | PROVED | LIVE |
+| K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the  | PROVED | LIVE |
 
 ## `O.e_j` — the elementary symmetric function e_j(T)
 
@@ -371,6 +372,7 @@
 |---|---|---|---|
 | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the | PROVED | TERMINAL |
 | K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonanc | MEASURED | LIVE |
+| K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, no | PROVED | LIVE |
 
 ## `O.ladder` — the ladder
 
@@ -397,6 +399,12 @@
 
 - **of** ['u', 'v'] → a one-parameter family of words
 - definition: `FORMAL` at `bfc20210`
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations | The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configura | MEASURED | LIVE |
 
 ## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
 

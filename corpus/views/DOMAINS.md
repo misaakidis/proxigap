@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 53 claim(s)
+- 56 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -55,13 +55,13 @@ q-adic valuation, the ultrametric, digit expansions, the tree.
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
 
-- 5 claim(s)
+- 6 claim(s)
 
 ## `D.quantum` — quantum algorithms
 
 QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.
 
-- 1 claim(s)
+- 2 claim(s)
 
 ## `D.signal` — signal processing / compressed sensing
 
@@ -95,10 +95,12 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_padic.fold_is_the_tree | ISOMORPHISM | D.coding ↔ D.padic | The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certifica |  |
 | B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |
 | B.coding_physics.crystallography | SPECIALIZATION | D.coding ↔ D.physics | Systematic absences, extinction groups and Wilson statistics translate exactly o |  |
+| B.coding_physics.desitter | ANALOGY | D.coding ↔ D.physics | A de Sitter triple identity appeared to match the tower. | FENCED RHYME, by the round's own verdict. Only the RATE survives; the delta = 0 leg was demoted because the two deltas are different objects. Kept so the resemblance is not re-imported whole. |
 | B.coding_physics.grem | SHARED-MECHANISM | D.coding ↔ D.physics | REM is the random domain and GREM the smooth one, with the fold tower as the hie |  |
 | B.coding_physics.holography | ANALOGY | D.coding ↔ D.physics | The tower resembles a holographic bulk with the domain as its boundary. | WRONG-BRIDGE. q log2 p = n exactly, so the relation is CAPACITY and not an AREA LAW, and the Bruhat-Tits tree has the wrong boundary. R69 ran it and killed it. |
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
+| B.coding_physics.tensor_network | ISOMORPHISM | D.coding ↔ D.physics | The fold tower is a TREE tensor network (TTN); the absence of disentanglers is w |  |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIA |  |
 | B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |

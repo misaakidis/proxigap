@@ -842,3 +842,57 @@ read as undetected errors.
 `M.hard_cap`: `v_0 = pi^2/9` **exactly**, with the trace pinched two-sided — and
 the wall survives its most credible published attack by **75 bits**, with the
 resonance-method lead retired by measurement.
+
+---
+
+## Batch 14 — `cbb2370` → `5f205e5` — 2026-08-20
+
+350 commits, the **harith / QFT-transfer** era. **+3 formulas, +3 claims, +2
+bridges, +3 concepts, +1 quarantine.**
+
+### The round-number collision, found in the data
+
+This batch's rounds are numbered **R254–289**. So are the ones in batch 7 — the
+kissing catalogue, the Musin cap, the Baker certification, the parity
+supersession. **They are different tracks.** Batch 7's are the prize programme;
+these are the earlier *harith* programme, committed months before. Same numbers,
+unrelated content.
+
+Nothing is mis-banked: every node is anchored to a commit, so the two sets never
+touched. But this is the concrete vindication of dropping round numbers as
+bookkeeping — a corpus keyed on "R254" would have silently merged two unrelated
+research tracks, and the merge would have looked clean.
+
+Recorded as a quarantine entry that is a **reading warning** rather than an open
+question: when a source cites a bare round number, resolve it by commit date
+before trusting the reference.
+
+### A methodology this corpus is a coarser version of
+
+`K.method.absence_is_graded_not_binary` (R261, harith): the earlier programme
+graded absence into **ten kinds with attested exemplars and six discrimination
+tests** — refuted, not-posable, *refused at typing*, not invoked, not supplied.
+
+My `REFUTED / TERMINAL / SUPERSEDED / UNVERIFIED` split is a blunter version of
+the same instinct, and the source is worth knowing about: this programme had
+already worked out that *"we do not have it"* must never be one undifferentiated
+verdict.
+
+### Three physical pictures, one kept
+
+`K.physics.tower_is_a_ttn_not_a_mera` — the tower is a **tree** tensor network,
+and the missing disentanglers are what make the banked flatness flat. Meanwhile
+R259 demotes the de Sitter triple identity to a **fenced rhyme** keeping only its
+rate (the two deltas are different objects), R262 finds exactly **one spent loop**
+in the LQG inventory, and R276 **refuses the holography name outright** while
+banking the underlying three-legged fact without it.
+
+That last move — *bank the fact, refuse the name* — is the same discipline as this
+corpus's fenced bridges, arrived at independently.
+
+### And a finding that is a mixture
+
+`K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations`: gamma is
+unobservable on words and controlling on configurations, and **the mixture IS the
+finding** rather than a defect in the measurement. Recorded with its evidence,
+whose null was full invariance.

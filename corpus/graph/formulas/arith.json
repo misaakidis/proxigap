@@ -225,6 +225,36 @@
   },
   "verified_how": "115"
  },
+ "M.slater_is_unit": {
+  "area": "arith",
+  "expr": "the Slater determinant is a UNIT at every admissible instance",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "mu_n at admissible primes",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "9e04816b",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "R271 (harith track)"
+ },
  "M.smoothness_is_ramification": {
   "area": "arith",
   "expr": "Z_D = X^n - 1 = (X-1)^n mod 2",

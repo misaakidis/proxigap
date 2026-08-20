@@ -1,4 +1,8 @@
 {
+ "C.absence_taxonomy": {
+  "gloss": "ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict",
+  "name": "the absence taxonomy"
+ },
  "C.aliasing": {
   "gloss": "an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise",
   "name": "the accident as aliasing"
@@ -78,6 +82,10 @@
  "C.frobenius": {
   "gloss": "in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain",
   "name": "Frobenius / squaring-is-doubling"
+ },
+ "C.gauge_vs_dial": {
+  "gloss": "a parameter that is unobservable on one object and controlling on another; gamma is gauge on words and a dial on configurations",
+  "name": "gauge versus dial"
  },
  "C.graeffe": {
   "gloss": "squaring the roots of a polynomial; the classical name for what the fold does to the configuration's generating polynomial",
@@ -234,6 +242,10 @@
  "C.subtraction": {
   "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",
   "name": "the subtraction lemma"
+ },
+ "C.tensor_network": {
+  "gloss": "the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means",
+  "name": "tree tensor networks / MERA"
  },
  "C.tiling_rigidity": {
   "gloss": "Newman 1977, Coven-Meyerowitz T1/T2, Sands: the classification of tilings at n = p^k by a sequence of digit choices — the same ladder shape as the fold",

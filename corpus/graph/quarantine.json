@@ -10,5 +10,17 @@
   "question": "In which metric is each statement made? Confirm by reading R62 and R348 in full (both are single-file commits). If the split is right, the two are compatible and K.cyclotomic.angular_is_galois_radial_is_fold is the node that reconciles them; if not, one is superseded and R348 is the later.",
   "subject": "the fold's dynamical entropy: NILPOTENT (R62) vs FULL SHIFT (R348)",
   "why": "APPARENT CONTRADICTION between two live readings, 286 rounds apart. R62 calls the fold nilpotent -- zero entropy, 2-adic contraction, cosets as cylinder sets. R348 calls it a lossless power map -- full shift, no attractor, anti-Lorenz. Zero entropy and full shift cannot both describe one map in one metric. The likely reconciliation is the angular/radial split (R97): contraction in the q-adic RADIAL direction, full shift in the multiplicative ANGULAR one -- but that is my inference, not either round's statement, and banking it would be exactly the kind of plausible bridge this corpus exists to refuse."
+ },
+ {
+  "provenance": [
+   {
+    "commit": "cbb23700",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "question": "No action needed for the corpus itself -- this is recorded as a READING WARNING. When a source cites a bare round number, resolve it by commit date before trusting the reference.",
+  "subject": "ROUND-NUMBER COLLISION: two tracks both number rounds 254-289",
+  "why": "The prize track's R254-289 (kissing catalogue, Musin cap, Baker certification, the parity supersession) are in batch 7. This batch's R254-289 (absence taxonomy, TTN-not-MERA, gamma gauge, the t-vs-q conflation sweep) are a DIFFERENT track entirely -- the harith programme -- committed months earlier. Same numbers, unrelated content. Nothing is mis-banked: every node here is anchored to a commit, so the two sets never touched. But any note or commit message citing 'R254' without a track is ambiguous."
  }
 ]

@@ -107,6 +107,39 @@
   "status": "PROVED",
   "verified_how": "34, correcting 33's quasicrystal identification in the next round"
  },
+ "K.physics.tower_is_a_ttn_not_a_mera": {
+  "concepts": [
+   "C.tensor_network"
+  ],
+  "domains": [
+   "D.physics",
+   "D.quantum",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.tensor_network"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "fixes which physical picture the tower actually is, and demotes three that it is not",
+  "provenance": [
+   {
+    "commit": "60f4beff",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme.",
+  "status": "PROVED",
+  "verified_how": "R263 (harith track); R259 demotes the de Sitter reading, R262 finds exactly one spent loop in the LQG inventory, R276 refuses the holography name outright"
+ },
  "K.physics.universality_class_is_grem": {
   "concepts": [
    "C.grem",

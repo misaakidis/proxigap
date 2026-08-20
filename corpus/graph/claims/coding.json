@@ -595,6 +595,47 @@
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
  },
+ "K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations": {
+  "concepts": [
+   "C.gauge_vs_dial"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "26bd453",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "gamma-invariance across words and configurations",
+    "null": "full invariance (gamma unobservable everywhere)",
+    "scale": "the gamma-invariance sweep",
+    "verdict": "MIXED -- invariant on words, controlling on configurations"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "provenance": [
+   {
+    "commit": "5e98d775",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configurations. The mixture IS the finding, not a defect in the measurement.",
+  "status": "MEASURED",
+  "verified_how": "R277 (harith track), a mixed sweep"
+ },
  "K.coding.gate_chain_refounded_digitally": {
   "concepts": [
    "C.siegel_units"
@@ -1483,6 +1524,16 @@
     "commit": "323051da",
     "date": "2026-08-19",
     "file": "terminal-lean/TerminalLean/Basic.lean"
+   },
+   {
+    "commit": "c7aa184c",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain.lean"
+   },
+   {
+    "commit": "bce99294",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain.lean"
    }
   ],
   "read_depth": "COMMIT",
@@ -1590,6 +1641,37 @@
   "statement": "The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss.",
   "status": "PROVED",
   "verified_how": "R408's step back; the incidence condition is one rank-4 quadric and the count is a subset-product in a torus"
+ },
+ "K.method.absence_is_graded_not_binary": {
+  "concepts": [
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "the discipline this corpus's REFUTED / TERMINAL / SUPERSEDED / UNVERIFIED split is a coarser version of",
+  "provenance": [
+   {
+    "commit": "4de878c5",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict.",
+  "status": "PROVED",
+  "verified_how": "R261 (harith track) banks the taxonomy closed at ten grades with six discrimination tests"
  },
  "K.method.discipline": {
   "concepts": [

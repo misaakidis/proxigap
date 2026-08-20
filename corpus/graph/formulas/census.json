@@ -304,6 +304,36 @@
   },
   "verified_how": "174"
  },
+ "M.distinct_value_growth": {
+  "area": "census",
+  "expr": "V(n,t,q) is a POWER of M,  b ~ 0.63",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "so the suppression is a CONSTANT rather than a growing gain",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "e29479d8",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "q": {
+    "range": "q >= 2",
+    "role": "alphabet"
+   }
+  },
+  "verified_how": "R287 (harith track), measured"
+ },
  "M.fibre_degeneracy": {
   "area": "census",
   "expr": "D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3",

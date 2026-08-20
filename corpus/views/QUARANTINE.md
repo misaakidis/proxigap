@@ -7,3 +7,4 @@
 | subject | why | question that settles it | commit |
 |---|---|---|---|
 | the fold's dynamical entropy: NILPOTENT (R62) vs FULL SHIFT (R348) | APPARENT CONTRADICTION between two live readings, 286 rounds apart. R6 | In which metric is each statement made? Confirm by reading R62 and R34 | 24f7220c |
+| ROUND-NUMBER COLLISION: two tracks both number rounds 254-289 | The prize track's R254-289 (kissing catalogue, Musin cap, Baker certif | No action needed for the corpus itself -- this is recorded as a READIN | cbb23700 |

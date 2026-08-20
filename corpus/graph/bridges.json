@@ -207,6 +207,22 @@
   "type": "SPECIALIZATION",
   "what": "Systematic absences, extinction groups and Wilson statistics translate exactly onto band vanishing -- and the translated upper bound IS Johnson."
  },
+ "B.coding_physics.desitter": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "FENCED RHYME, by the round's own verdict. Only the RATE survives; the delta = 0 leg was demoted because the two deltas are different objects. Kept so the resemblance is not re-imported whole.",
+  "provenance": [
+   {
+    "commit": "d4186d7f",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "A de Sitter triple identity appeared to match the tower."
+ },
  "B.coding_physics.grem": {
   "domains": [
    "D.coding",
@@ -267,6 +283,22 @@
   ],
   "type": "SHARED-MECHANISM",
   "what": "The residual is a FROZEN Random Energy Model: the extremal is a condensate, not a typical configuration, which is why averaging arguments miss it."
+ },
+ "B.coding_physics.tensor_network": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "60f4beff",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The fold tower is a TREE tensor network (TTN); the absence of disentanglers is what makes the banked C(k) flat."
  },
  "B.coding_quantum.fri_is_qft": {
   "domains": [

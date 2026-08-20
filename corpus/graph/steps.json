@@ -932,5 +932,23 @@
   "via": [
    "C.kummer"
   ]
+ },
+ {
+  "from": [
+   "M.fold_is_quotient_schedule"
+  ],
+  "provenance": [
+   {
+    "commit": "4b653cdb",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ladder_levels",
+  "verified_how": "a quotient schedule is what makes the level-uniformity derivable",
+  "via": [
+   "C.fold"
+  ]
  }
 ]
