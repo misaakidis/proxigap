@@ -1350,3 +1350,46 @@ Quarantine down to one.
 *The instinct was right and banking it would still have been wrong.* The
 difference between "probably the angular/radial split" and "both rounds say so in
 their first line" is the difference this corpus is built on.
+
+---
+
+# IMPROVEMENTS 4–6 — made detectable rather than bulk-filled
+
+Two of the six gaps could have been closed by writing content into empty fields.
+That would have been the wrong fix: `payoff` and `evidence` must come from what a
+source *states*, and inventing 128 payoffs would put unsourced prose into the one
+place the corpus is supposed to be trustworthy.
+
+So both are now **lint notices**, closable incrementally as sources are read:
+
+- **22 nodes describe a measurement in `verified_how`** — *"verified at n=32"*,
+  *"400/400"*, *"exhaustive"*, *"267 primes"* — **but are not filed `MEASURED` and
+  carry no evidence record**, so they have no `null` and no `scale`. Only 10 nodes
+  are filed MEASURED, 7 with full records. Nearly every measurement failure in
+  this programme traced to the **null**, not the data, so this is the discipline
+  that most needs exercising and is least exercised.
+- **128 LIVE formulas have no `payoff`** — nothing indexes them by what they buy.
+  I restored that field arguing it was the only one that does, then used it on 62
+  claims and 6 formulas.
+
+`ask` ranking was fixed earlier in this pass (type weighting, so a one-line
+concept gloss no longer outranks the claim that answers the question). Its
+remaining weakness stands and is worth naming: **it is token Jaccard**, so
+"anticoncentration" will not match "Littlewood–Offord" unless both strings appear.
+The `about`-keyed literature index and the concept registry mitigate this — a
+subject search finds the review even when the wording differs — but a synonym
+layer is the obvious next improvement.
+
+## Where the corpus stands after this pass
+
+| | |
+|---|---|
+| claims / formulas / steps | 92 / 134 / 91 |
+| questions | **8** (was 3) |
+| quarantined | **1** (was 2) |
+| isolated | 2 of 388 |
+| lint | **0 problems, 7 notices** |
+
+The seven notices are the honest to-do list, and every one of them names a real
+gap rather than a stylistic preference. That is the state I would rather hand over
+than a clean board.

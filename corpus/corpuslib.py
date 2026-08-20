@@ -601,6 +601,25 @@ def notices(g):
     if unpinned:
         out.append(f"{unpinned} provenance tuple(s) with no anchor pinned yet — "
                    f"pin lazily, when the claim is actually reasoned about")
+    # A node whose verified_how describes a MEASUREMENT but which is not filed
+    # MEASURED has no null and no scale recorded -- and nearly every measurement
+    # failure in this programme traced to the null, not the data.
+    meas = re.compile(r"\b(measured|verified at|checked at|n\s*=\s*\d|\d+\s*/\s*\d+"
+                      r"|exhaustive|primes)\b", re.I)
+    mislabelled = [k for k, v in {**g["claims"], **g["formulas"]}.items()
+                   if v.get("status") not in ("MEASURED",)
+                   and meas.search(v.get("verified_how", ""))
+                   and not v.get("evidence")]
+    if mislabelled:
+        out.append(f"{len(mislabelled)} node(s) describe a measurement in "
+                   f"verified_how but are not filed MEASURED and carry no evidence "
+                   f"record -- so no null and no scale: "
+                   f"{', '.join(sorted(mislabelled)[:4])} ...")
+    nopay = [k for k, v in g["formulas"].items()
+             if v.get("standing") == "LIVE" and not v.get("payoff")]
+    if nopay:
+        out.append(f"{len(nopay)} LIVE formula(s) with no `payoff` -- nothing "
+                   f"indexes them by what they buy")
     cov = coverage(g, "month")
     thin = [b for b, c in cov.items() if c["pct"] < THIN and c["commits"] > 100]
     if thin:
