@@ -32,6 +32,14 @@ round 434: sums die at the origin, structure lives at the horizon, the ultrametr
 antichain — giving the depth bookkeeping its skeleton (B42) and pinning "the smooth lattice" as
 the cubic lattice (C19).
 
+**Revision (e), same day — a correction.** Round 435: the class equation gives the free-orbit
+congruence `|ℱ_j| ≡ C(h,m/2) (mod n)` (B43); part2's **reflection stratum is restored** (B44 —
+the carry-grading transition had dropped it) and it **breaks the family-level budget** at the
+crystal pencil (`≈ (n/4)·Ξ₀` deep-stratum solutions): C7 is amended — the operative budget is
+image-level by the two-horn rule — and K2 is restated (family-level decay is false at deep `t`;
+the true law is image-weighted). The rate-cell principle added to C18; the minimal chain
+(D1–D12) drafted in the round note.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -471,6 +479,29 @@ of agreement demanded against `O(t log n)` address bits of freedom — is why th
 hold: only the family structure itself (B38) can generate the needed dependence. The skeleton of
 K1's depth bookkeeping. ⟨R434 §4⟩
 
+**B43 · The class equation and the free-orbit congruence** `[P]` `μ_n` acts on every family
+(`e_j(ζT) = ζ^je_j(T)`); every nontrivial subgroup of `μ_{2^k}` contains `−1`, so any solution
+with a nontrivial rotation symmetry is antipodal and every non-antipodal solution has a **free
+orbit of size `n`**. Hence for odd `j`:
+> `|ℱ_j| ≡ C(h, m/2) (mod n)` — the family equals the crystal modulo `n`, exactly.
+
+The strata are the isotropy filtration refined by the displacement `|T Δ (−T)|`; the certificate
+is equivariant (B7): **the census architecture is one group action and two class equations —
+configurations upstairs, certificates downstairs — compared through `cert`.** Both congruence
+families (`|ℱ_j| ≡` crystal mod `n`; `|Bad∖{0}| ≡ 0` mod `n/g`) are free correctness tests for
+any candidate census formula. ⟨R435 §1⟩
+
+**B44 · The reflection stratum at the crystal pencil** `[P for count; route for image]`
+part2 `thm:middle` — proved there, **dropped in the carry-grading transition, restored here**: a
+`σ_c`-symmetric `T` with both poles has `e_{m/2}(T) = 0`. At the crystal pencil this contributes,
+per pole-reflection, `C(h−1, m/2−1)` solutions; overlaps force rotation-invariance ⟹ antipodality
+(B43), so off stratum 0 the `h` families are essentially disjoint: total `≈ (n/4)·Ξ₀` — at the
+instance `2^{130.2} > 2^A` — sitting at **deep carry grade** `t ≈ m/2` (`σ_c` pairs `x` with
+`c/x`, not `−x`). Their **images collapse**: a `σ_c`-symmetric configuration is a point of the
+Joukowski quotient — a half-size instance — so its certificate image is a lower-level census
+`≈ 2^{(h/2)H}` `[route; M-supported at n ≤ 32: F1's images tracked the crystal against a `2^3`
+family excess]`. ⟨R435 §2–3; part2 thm:middle, prop:reflcount⟩
+
 ---
 
 ## Part C — the field, the budget, the theorems
@@ -539,6 +570,15 @@ The implication is **one-way** `[P]`: the budget counts the family, and safety n
 (`|Bad| = |im cert| ≤ Σ_t Ξ_t`); the near-converse is B23's measured tightness `[M]`. The budget is
 a **ratio**, not a difference: there is no additive slack to spend, and no `N₀`-style allowance
 survives. ⟨R424 (ACC.X), R429-F; ledger #3, #4; `Ξ_t` pinned here⟩
+
+> **Amendment (R435): the family-level budget cannot close.** B44's reflection stratum puts
+> `≈ (n/4)·Ξ₀` solutions in the deep strata at the crystal pencil, so `log₂(1+Θ) ≈ log₂(n/4) ≈ 6`
+> bits `≫ A − X ≈ 2.85`: the inequality above is true but insufficient. The operative budget is
+> **image-level, by the two-horn rule** (B32): asymmetric strata pay digit-bits (K1), symmetric
+> strata pay quotient dimension — their image is a *smaller instance's* census (B44). Both horns
+> are renormalization-closed; the census satisfies a divide-and-conquer recurrence dominated by
+> the crystal. Ledger #5's "census is tight" stands at image level `[M]`, and at family level
+> only for stratum 0.
 
 **C8 · The dyadic bracket** `[P]` The same accounting at rung `a = 2^b`: the safety target is
 `C(n/2^b, m/2^b)` (cell-closure at height `b`) and the proved attack census is `3^{n/2^{b+1}}/2`
@@ -647,7 +687,14 @@ inside the machinery. **Dyadic-top conjecture** `[O]`: C8's bracket resolves at 
 `{2, 4, 8, 8}`; missing input, named: the **intermediate-rung attack** (every non-dyadic `a` in
 the bracket attacked via descended images). The index as a program: the descent reads `j`
 LSB-first (trailing ones = descent depth; `j ≡ 1 mod 4` pinned, `≡ 3 mod 4` free, the crystal =
-the longest program). ⟨R433 §4–5⟩
+the longest program). **The rate-cell principle** (R435 §4b): the rate is how many cells the
+horizon fold merges — `x ↦ x^{2^τ}` merges `μ_{2^τ}`-cosets onto the interpolation horizon
+(`n/2^τ = κ`); full rate-cells contribute `1 − (uz)^{2^τ}`, so the general-rate crystal is
+`E_T ∈ 𝔽[z^{2^τ}]` (B15 = the `τ = 1` case) and the whole grading/class-equation/two-horn
+machinery generalizes with cell group `μ_{2^τ}`. The structural answer point is `a = 1/ρ` (one
+full rate-cell spared; folds to rung 1 downstairs), matching the menu at `{1/2, 1/4, 1/8}`;
+`1/16` is allowance-limited — C10's band has two regimes, structural and allowance-limited.
+⟨R433 §4–5; R435 §4b⟩
 
 **C19 · The three faces of smoothness** `[P]` Sparsity of `Z_𝒟 = x^n − 1`, `n = 2^k`, degenerates
 each place maximally, and each face powers one third of the chain:
@@ -692,9 +739,14 @@ K1   THE KERNEL LAW ("kernel = symmetries") — the remaining mathematics, now i
      Prouhet–Tarry–Escott pairs (= ternary BCH-type codewords in char 0, classified
      anchored by B28); the kernel law is PROUHET RIGIDITY on 2-power domains.
 
-K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          [M] — evidence, not a dependency: the
-                              kernel law implies it (generic rank 2t−1, the universal
-                              element being the ±T double count).
+K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          RESTATED (R435): as a FAMILY-level law it
+                              is FALSE at deep t — B44's reflection stratum has
+                              Ξ_{t≈m/2} ≈ (n/4)·Ξ₀ at the crystal pencil.  The true decay
+                              is the IMAGE-weighted law, implied by K1 (asymmetric horn)
+                              plus the quotient collapse (symmetric horn, B44).  Machine
+                              re-check owed: the family stratum profile at j = m/2,
+                              n = 16, 32 (settles whether the original measurement was
+                              image-level or missed the middle pencil).
 
 K3   cleanness at the named prime (C2)             [O] decidable per instance; unconditional above
                               the weight floor (C4); no averaging over primes may be used (C5).
@@ -719,9 +771,10 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 * **Correct** — every item is proved except K1–K5, all named; `[P₀]` items are fenced against the
   prime by the scope box; the four vacuity theorems (A15–A18) are stated as theorems, not as
   apologies.
-* **Sufficient** — A1–A18, B1–B42 and C1–C19 give Theorem A outright, and Theorem B modulo K1+K3;
-  K1 is now a closed-form finite question (the kernel law), renormalization-closed by B38, with
-  its base cases proved and one named obstacle (depth bookkeeping, skeleton in B42).
+* **Sufficient** — A1–A18, B1–B44 and C1–C19 give Theorem A outright, and Theorem B modulo
+  K1 + K3 **+ the quotient collapse of B44's symmetric horn** (the two-horn image budget, C7
+  amendment); K1 is a closed-form finite question (the kernel law), renormalization-closed by
+  B38, base cases proved, one named obstacle (depth bookkeeping, skeleton in B42).
 * **Necessary** — the answer point is forced three independent ways (A12 geometry, B11 arithmetic,
   B18 dynamics) and pinned from above by C6; each domain axiom (`Z_D` sparse, `n = 2^k`,
   `κ = n/2^τ`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
