@@ -60,6 +60,13 @@ equation equivalent to the collision, M4 named as key-equation structure at capa
 **complement-inversion law** (B49 — deep streams are inverses of small complements; anchor
 transport dissolves at depth; base cases worked). M4's digit architecture assembled.
 
+**Revision (i), same day.** Round 439: the **G-calculus** (B50 — `G_i(d) = 0 ⟺ 2H_v | i+1`;
+`|B|=2` membership closed at every pencil) and the **address-readout theorem** (first certificate
+digit = a single monomial reading the complement's address — B5 literal); the certificate kernel
+discharged as the **twisted family kernel** (B51, one line via the deletion identity). M4's
+remaining content: sign-digit discrimination at `|B| ∈ {2,3,4}` + the fold-until-deep
+composition.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -568,6 +575,24 @@ arithmetic progression of `j+1` monomials with step `d`; membership at the cryst
 emptiness/population is a tree-depth condition on the complement, consistent with the empty
 `t = 7` at `n = 32`) `[P]`; the collision classification is dilated-interval parity combinatorics
 via B36 `[route, finite]`. ⟨R438 §3–4⟩
+
+**B50 · The G-calculus and the address-readout theorem** `[P]` For step `d`, `v = v₂(d)`,
+`H_v = h/2^v`: the AP sum obeys `G_i(d) ≡ (Q mod 2)S_v + G_{R−1}(d)` (`i+1 = QH_v + R`), and a
+proper prefix never cancels the full subgroup, so **`G_i(d) = 0 ⟺ 2H_v | i+1`** — closing
+`|B| = 2` membership at *every* pencil: `e_j(A) ≡ 0 (mod 2) ⟺ v₂(d) ≥ k − v₂(j+1)`. On
+membership `G_{j+1} ≡ 1`, hence at the fully pair-free stratum
+> `cert ≡ x^{(j+1)b₂} (mod 2)` — **a single monomial: the first certificate digit reads the
+> complement's address** (resolution `b₂ mod h/2^{v₂(j+1)}`). B5's Merkle path made literal.
+
+The mod-2 readout is coarse ⟹ M4-deep's injectivity lives in the **sign digits** (mod ≥ 4, move
+expansion); consistently, char 0 empties `t = m/2` at `n = 32`, and the deepest populated strata
+(`|B| ∈ {3,4}`, one doubled address) obey the same calculus with one extra factor. ⟨R439 §1–2⟩
+
+**B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
+horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
+**`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
+at index `j+1` (correction `σ₁(B)e_j(T̂)` absorbed by the horizon). **One kernel machine covers
+both indices**; every kernel statement (B34–B42) transfers by the twist. ⟨R439 §3⟩
 
 **B44 · The reflection stratum at the crystal pencil** `[P for count; route for image]`
 part2 `thm:middle` — proved there, **dropped in the carry-grading transition, restored here**: a
