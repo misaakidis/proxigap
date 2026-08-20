@@ -272,6 +272,14 @@ All characteristic-`p` dependence collapses to one question. Every condition in 
   *absent* — and absence, for a fixed instance, is **decidable**. Compute it; do not assume it.
   Prime-intrinsic form (no choice of prime above `p`): `p \nmid \mathrm{Res}(x^{n/2}+1, ε(x))` for
   every nonzero ternary `ε` of weight `≤ n/4`.
+* **Run, for BLS12-381 [M, round 417].** The scalar-field modulus `r` (255 bits, `2`-adicity
+  exactly `32`, checked prime) makes the weight floor's crossover `p > (n/4)^{n/4}` land exactly
+  between `n = 128` (holds, 94.9 bits to spare) and `n = 256` (fails, 129.14-bit deficit) —
+  **unconditional cleanness for this named field at every 2-power `n ≤ 128`**, sharper than the
+  generic `ε^\ast|𝔽|` estimate. Independently spot-checked by exhaustive meet-in-the-middle search
+  (not the floor argument) at `n = 16, 32, 64`: all **CLEAN**. `n = 256`, the prize-relevant scale,
+  is reached by neither method — the floor's deficit there is the already-known structural
+  saturation (§5 of the audit synthesis), not a new gap. See `notes/PRIZE_PROOF_ROUND417_20260820.md`.
 
 ---
 
