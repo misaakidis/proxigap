@@ -75,6 +75,13 @@ the exact second half is governed by the new **universal product law** (B52:
 `P = (1+z^h) + O(u^{h/2})`, dual-number/Frobenius recursion, corrections tree-structured).
 B47/B48/B51 audited independent and safe. R2/R5 vindicated again.
 
+**Revision (k), same day.** Round 441: B52's correction identified — **the ε-move** (B53: the
+digit calculus is bigraded by two moves, the 2-move and the half-rotation `ε = u^{h/2}`; the
+universal correction is the level's **resolvent**, exact via the G-calculus) — and the **M4
+induction skeleton** completed (B54: deep readout / shallow descent / termination; a fixed-`U`
+collision is a level-down banded collision). M4 = two finite obligations: the `|B| ∈ {2,3,4}`
+casework at half precision, and the multiplicity composition over the tree.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -609,6 +616,30 @@ level's correction of `u`-order `≥ 2^b·(h/2^{b+1}) = h/2`:
 Mechanism: Frobenius + nilpotency. Hand-verified `h = 2, 4`. **The universal object of the level
 is `1 + z^h` to half precision, and its second half is the Merkle tree of the full domain.**
 ⟨R440 §2⟩
+
+**B53 · The ε-move and the bigraded digit calculus** `[P]` `x^{h/2} = 1 + ε` (`ε = u^{h/2}`,
+Frobenius), so B52's pairing is `(1+x^{c+h/2}z) = (1+x^cz) + ε·x^cz` — **a move with the
+nilpotent `ε` as infinitesimal**; B33 applies verbatim with `−2δ ↦ ε`, and `ε² = 0` truncates at
+first order, which is the log-derivative:
+> `P = P₁(z²)·(1 + ε·D(z))`, `D = Σ_c x^cz/(1+x^cz) = Σ_r p_r(half-level)z^r` — **the universal
+> correction is the level's resolvent**, evaluated exactly by the G-calculus (`p_r = 0` for
+> `v₂(r) ≥ 2`; half-slab for odd `r`; even-subgroup indicator for `v₂(r) = 1`).
+
+The digit calculus is **bigraded**: 𝔮-digit `= r·h + (u`-order`)`; the **2-move** (antipodal
+flip) costs one 2-layer, the **ε-move** (half-rotation) costs `u^{h/2}` within a layer; the
+tower's uniformizers are `u_b = u^{2^b}`. One mechanism, two infinitesimals, the whole
+expansion. ⟨R441 §1⟩
+
+**B54 · The M4 induction skeleton** `[structure P; two finite obligations]`
+(a) **Deep readout**: half precision pins the carry word up to rotation + listed coincidences
+(B49/B50 corrected; exact tail explicit via B53). *Obligation: `|B| ∈ {2,3,4}` casework.*
+(b) **Shallow descent** `[P]`: for fixed carry word `U`, the family condition and certificate
+are banded windows in the folded coefficients (family: width `t`, normal `(d₁,d₃,…)`; cert:
+width `t+1`, weights `(1,d₂,d₄,…)`) — **a fixed-`U` collision is a level-down collision in the
+banded category**; B14/B31 close the step. (c) **Termination**: B31 contracts width, depth grows
+relative to the level; every branch reaches a deep stratum. **M4 = (a)'s finite casework + the
+multiplicity composition over B45's bijection** — two finite holes, all coefficients in closed
+form. ⟨R441 §2⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
