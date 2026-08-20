@@ -225,11 +225,65 @@ And across layers: a `CLAIM` **states** a `FORMULA`; a formula's derivation **us
 its symbols **bind** to `OBJECT`s. A formula may exist with no claim (pure machinery — Kummer,
 Newton polygon) and a claim may exist with no formula.
 
-### Derivations are paths, not nodes
+### Derivation steps are first-class, provenance-bearing, and refutable
 
-A derivation is a chain of `derives-from` edges, each naming the `CONCEPT` it used. Walking the
-chain transitively reconstructs the full derivation on demand, so there is no heavy `DERIVATION`
-node to maintain and no chance of it disagreeing with its own edges.
+A derivation is still a path — but **each hop is an assertion in its own right**, made at a
+particular commit, and it can be wrong on its own. This repo has the canonical example: R410's
+margin was withdrawn at R411 because *"the scheduled mean overlap IS the Johnson threshold
+identically, so R410's margin was a dropped term."* Both endpoints were fine. **The step was
+wrong.** A structure that only records "B follows from A" cannot represent that, and cannot
+retract it.
+
+So a `derives-from` edge carries the same apparatus a node does:
+
+```yaml
+from: M.window_moment_exact
+to:   M.answer_point
+via:  [C.linear_geometry]           # the CONCEPT(s) the step used
+introduces_hypothesis: "rate 1/2; C(n,s) < |F|"
+provenance: [{commit: ..., file: ..., anchor: "..."}]   # WHERE THE STEP WAS MADE
+standing: LIVE                       # LIVE | REFUTED | SUPERSEDED | UNVERIFIED
+verified_how: "re-derived independently at 3 commits; checked numerically at n=32"
+killed_by: -                         # commit, when REFUTED
+```
+
+Two consequences worth stating plainly:
+
+**A formula can be `LIVE` while a step to it is `REFUTED`.** That is the correct-result-broken-proof
+situation, it is common here, and a corpus that cannot express it forces a false choice between
+keeping a bad proof and discarding a good result.
+
+**Refuting a step propagates to the conclusion's standing, mechanically.** If a formula's *only*
+surviving derivation path contains a refuted step, the formula is automatically downgraded —
+`PROVED` → `CONJ`, `standing` → `UNVERIFIED` — and flagged. This is the exact failure v1's own
+audit named: *"the corpus catches its own errors and the catch does not propagate."* Here the
+catch propagates because the graph, not a person, does the propagating.
+
+The path is still reconstructed by walking, so there is no separate derivation node to drift out
+of agreement with its own edges. `derivation(M.x)` returns the chain with every step's concept,
+provenance, and standing.
+
+### Formulas are wrong as often as claims, and get the same machinery
+
+`status` (`DEFINITION` / `THM` / `PROVED` / `MEASURED` / `DERIV` / `CONJ`) and `standing`
+(`LIVE` / `SUPERSEDED` / `REFUTED` / `TERMINAL` / `UNVERIFIED`) are separate axes for formulas
+exactly as for claims, with `verified_how` required and `killed_by` naming the commit.
+
+- A **refuted** formula keeps its id forever as a tombstone naming what replaced it. A wrong
+  identity that gets silently deleted is the single most dangerous thing in a corpus like this,
+  because it will be rederived and re-cited; a wrong identity that is *visible and marked* stays
+  dead. Same rule as claims: visible everywhere, citable nowhere.
+- **Superseded** formulas chain to their successor — the corrected constant, the added
+  hypothesis, the sharpened bound. This repo corrects constants constantly (the census
+  re-pricings, the `h_max` target moving four times), and each is a supersession, not a deletion.
+- No `LIVE` formula may `substitutes-into` or `derives-from` a `REFUTED`, `SUPERSEDED`, or
+  `UNVERIFIED` one. The linter refuses the edge, which is what stops a retracted constant
+  travelling downstream.
+
+**A formula's `provenance` is where it was *stated*; its derivation edges are where it was
+*derived*.** Those are different commits and both are recorded — the second is what your question
+was about, and it is the one that lets you ask *how did we get here, and does that path still
+hold?*
 
 ### The independence check — the payoff of doing it this way
 
@@ -241,7 +295,7 @@ same bound because they were not eight routes.
 In a formula graph, independence stops being a judgement call and becomes **computable**:
 
 > Two derivation paths to the same formula are **independent** iff they share no intermediate
-> formula and no `CONCEPT`.
+> formula and no `CONCEPT` — and a path counts only if every step in it is `LIVE`.
 
 So `independence(M.answer_point)` is a query. It answers *"is this genuinely triple-confirmed, or
 is it one argument in three costumes?"* — which is the question that most often decides whether a
@@ -313,7 +367,12 @@ A claim may name either in `verified_how` as evidence. Neither gets nodes.
     declared a parameter with a range.
 12. `equivalent-to` clusters have exactly one `canonical: true` member, and equivalent forms may
     never be counted as independent confirmation of each other.
-13. Registry budgets not exceeded without an explicit consolidation pass.
+13. Every `derives-from` edge has its own `provenance`, `via`, `standing` and `verified_how`.
+14. **Propagation:** a formula whose every derivation path contains a non-`LIVE` step may not
+    hold `PROVED`/`THM` status. The linter downgrades and flags it rather than waiting to be told.
+15. No `LIVE` node derives from, substitutes into, or is supported by a `REFUTED`, `SUPERSEDED`,
+    or `UNVERIFIED` one.
+16. Registry budgets not exceeded without an explicit consolidation pass.
 
 ---
 
@@ -444,7 +503,8 @@ with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicat
 `at_commit` · `contradictions` · `frontier` · `negative_ledger` · `lint_ledger`.
 
 For the mathematics: `add_formula` · `get_formula` · `search_formulas` (by symbol, object, or
-expression fragment) · `identities_for` (every relation involving an object) · `derivation`
-(the chain to a formula, with each step's concept) · `independence` (are the paths to this
-formula genuinely independent, or restatements) · `specializations` · `substitute` (what fills
-this slot, and what this fills).
+expression fragment) · `identities_for` (every relation involving an object) · `add_step` /
+`refute_step` (a derivation hop, with its own provenance and standing) · `derivation` (the chain
+to a formula — every step's concept, commit, and standing) · `independence` (are the live paths
+genuinely independent, or restatements) · `downstream` (what breaks if this step or formula
+falls) · `specializations` · `substitute`.
