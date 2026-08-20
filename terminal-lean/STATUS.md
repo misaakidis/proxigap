@@ -77,7 +77,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B34 | **the Block-2 generator** | **P** **[new]** | `Chain/Esymm.blockGen` + `blockTwo`: `Φ_C(α_c) = α_c·e_{j−1}(T̂∖c)` is the single-flip coefficient of B33.  The product and dual/tail forms are not stated; their mechanism (`gen_insert`) is |
 | B35 | the universal kernel | half **P** **[new]** | `Chain/Esymm.universal_kernel`: at odd `j` the all-ones sign vector is a symmetry (`e_j(−T) = −e_j(T)`), unconditionally.  The *paired cancellation* (`Σ_{c∈U} Φ_C ≡ j·e_j(T̂) mod 2`) is absent |
 | B36–B37 | ultrametric toolkit, `t = 2` | — | |
-| B38–B44 | kernel functional law, `t = 2` closed, jet hierarchy, the two anchors, antichain triangularization, the class equation, the reflection stratum | — | added to CHAIN by rounds 434/435 *during* this session; not yet mapped.  B43's input — the crystal lies inside every odd family — **is** proved (`Chain/Digital.esymmOn_antipodal_odd_eq_zero`) |
+| B38–B46 | kernel functional law, `t = 2` closed, jet hierarchy, the two anchors, antichain triangularization, the class equation, the reflection stratum, the Merkle chain | — | added to CHAIN by rounds 434–437 *during* this session; not yet mapped.  B43's input — the crystal lies inside every odd family — **is** proved (`Chain/Digital.esymmOn_antipodal_odd_eq_zero`) |
 
 ## Part C — the field, the budget, the theorems
 
@@ -105,6 +105,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | K3 cleanness at the named prime | — |
 | K4 the list side's universal half | — (instance cousin: `Obligations.T3`, **S**) |
 | K5 the interleaved list | — (instance cousin: `Obligations.T5`, **S**) |
+| K6 the fibre law (added round 436) | — |
 
 Also **S**: `Instance.PrizeFieldInhabited` (a 255-bit admissible prime exists —
 mathlib has `lucas_primality`, but the certificate needs a ~255-step modular
@@ -119,8 +120,8 @@ square ladder), `Obligations.R125FamilyCount` (**proved**, `R125.r125FamilyCount
 core plus an instance shadow of A9/B6/C6 inside `R125.lean` and `Pencil.lean`;
 all of Part B and all of the budget (C7–C13) were absent.
 
-**A note on concurrency.**  CHAIN.md advanced (rounds 434/435, items B38–B44,
-C18–C19, and an amendment to C7) while this session was formalizing.  Nothing
+**A note on concurrency.**  CHAIN.md advanced (rounds 434–437: items B38–B46,
+C18–C19, K6, and an amendment to C7) while this session was formalizing.  Nothing
 proved here is affected: the C7 amendment says the *family-level* budget is
 insufficient, not wrong, and the C9 rows are unchanged.  `Chain/Ceilings`'
 census bracket is re-worded to say what it now measures — the room the
