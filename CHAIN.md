@@ -67,6 +67,14 @@ discharged as the **twisted family kernel** (B51, one line via the deletion iden
 remaining content: sign-digit discrimination at `|B| ∈ {2,3,4}` + the fold-until-deep
 composition.
 
+**Revision (j), same day — a correction.** Round 440: writing out the mod-4 computation exposed
+that B49/B50 used a field identity in the local ring (`P ≢ 1+z^h` mod 2; counterexample at
+`h = 2`). **Corrected in place**: the complement inversion and the address readout hold **at
+half precision** `(mod 2, u^{h/2})` — still `h/2` explicit digits, still overdetermined — and
+the exact second half is governed by the new **universal product law** (B52:
+`P = (1+z^h) + O(u^{h/2})`, dual-number/Frobenius recursion, corrections tree-structured).
+B47/B48/B51 audited independent and safe. R2/R5 vindicated again.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -561,12 +569,13 @@ then *equivalent* to the collision — no extra linear content, as A15–A18 dem
 decides. M4's classical name: **the structure of key-equation solutions at capacity**; the
 Euclid/Padé ladder is the tree. ⟨R438 §2⟩
 
-**B49 · The complement-inversion law** `[P]` Deep stratum ⟺ small address-complement
-`B = ℤ/h ∖ A`; mod 2, `Ẽ_A·Ẽ_B ≡ 1 + z^h`, so
-> `e_i(A) ≡ h_i(B) (mod 2)` — **the deep stream is the inverse of its small complement's
-> stream**, an *anchored* object in `~|B|` parameters: anchor transport dissolves at depth —
-> which is exactly where M4 is measured exact (R437). *The deep configuration is its complement
-> seen from the horizon* (R7 realized).
+**B49 · The complement-inversion law** `[P at half precision — CORRECTED by R440]` Deep stratum
+⟺ small address-complement `B = ℤ/h ∖ A`; with the universal product law (B52),
+> `e_i(A) ≡ h_i(B) (mod 2, u^{h/2})` — **the deep stream is the inverse of its small
+> complement's stream through the top half of the digits**; the second half carries B52's tree
+> corrections (exact form: `e_i(A) = Σ_r e_r(F)h_{i−r}(B)`). Anchor transport still dissolves at
+> depth — `h/2` explicit digits in `~|B|` parameters. *(R438's original full-precision claim
+> used a field identity in the local ring and is retracted; R440 §1.)*
 
 Base cases: `|B| = 1` — no family members at all (`e_j ≡ x^{jb} ≠ 0`), and ties force `b = b′`
 (one of `j, j+1` is odd, hence invertible mod the 2-power) `[P]`. `|B| = 2` — `h_j(B)` is an
@@ -576,17 +585,30 @@ emptiness/population is a tree-depth condition on the complement, consistent wit
 `t = 7` at `n = 32`) `[P]`; the collision classification is dilated-interval parity combinatorics
 via B36 `[route, finite]`. ⟨R438 §3–4⟩
 
-**B50 · The G-calculus and the address-readout theorem** `[P]` For step `d`, `v = v₂(d)`,
-`H_v = h/2^v`: the AP sum obeys `G_i(d) ≡ (Q mod 2)S_v + G_{R−1}(d)` (`i+1 = QH_v + R`), and a
-proper prefix never cancels the full subgroup, so **`G_i(d) = 0 ⟺ 2H_v | i+1`** — closing
-`|B| = 2` membership at *every* pencil: `e_j(A) ≡ 0 (mod 2) ⟺ v₂(d) ≥ k − v₂(j+1)`. On
-membership `G_{j+1} ≡ 1`, hence at the fully pair-free stratum
-> `cert ≡ x^{(j+1)b₂} (mod 2)` — **a single monomial: the first certificate digit reads the
-> complement's address** (resolution `b₂ mod h/2^{v₂(j+1)}`). B5's Merkle path made literal.
+**B50 · The G-calculus and the address-readout theorem** `[G-calculus P; the rest P at half
+precision — CORRECTED by R440]` For step `d`, `v = v₂(d)`, `H_v = h/2^v`: the AP sum obeys
+`G_i(d) ≡ (Q mod 2)S_v + G_{R−1}(d)`, and a proper prefix never cancels the full subgroup, so
+**`G_i(d) = 0 ⟺ 2H_v | i+1`** — this AP dichotomy stands `[P]`. Via the corrected B49:
+`v₂(d) ≥ k − v₂(j+1)` is a **necessary condition for `|B|=2` membership at half precision**
+(exact membership couples to B52's corrections), and at the fully pair-free stratum
+> `cert ≡ x^{(j+1)b₂} (mod 2, u^{h/2})` — the first `h/2` certificate digits read the
+> complement's address, determining `(j+1)b₂ mod h/2` (Lucas) — still massively overdetermined
+> for injectivity-mod-rotation; the finer digits are B52's universal tree data, as a Merkle path
+> should be.
 
-The mod-2 readout is coarse ⟹ M4-deep's injectivity lives in the **sign digits** (mod ≥ 4, move
-expansion); consistently, char 0 empties `t = m/2` at `n = 32`, and the deepest populated strata
-(`|B| ∈ {3,4}`, one doubled address) obey the same calculus with one extra factor. ⟨R439 §1–2⟩
+M4-deep's residual injectivity lives in the **sign digits** (mod ≥ 4, move expansion) and the
+half-precision tail; the deepest populated strata (`|B| ∈ {3,4}`, one doubled address) obey the
+same calculus with one extra factor. ⟨R439 §1–2; R440 §3⟩
+
+**B52 · The universal product law** `[P]` Fold the full-level product pairwise:
+`(1+x^cz)(1+x^{c+h/2}z) = 1 + εx^cz + (1+ε)x^{2c}z²` with `ε = u^{h/2}`, `ε² = 0` — **dual
+numbers** — so `P(z) = ∏_{c∈ℤ/h}(1+x^cz)` obeys `P = P₁(z²)(1+εD(z))` recursively, every
+level's correction of `u`-order `≥ 2^b·(h/2^{b+1}) = h/2`:
+> `P(z) = (1 + z^h) + O(u^{h/2})`, corrections explicitly tree-recursive.
+
+Mechanism: Frobenius + nilpotency. Hand-verified `h = 2, 4`. **The universal object of the level
+is `1 + z^h` to half precision, and its second half is the Merkle tree of the full domain.**
+⟨R440 §2⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
