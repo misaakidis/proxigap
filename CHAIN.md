@@ -98,6 +98,11 @@ evading families; the dihedral class equation is the master census). Routes: the
 **horizon expansion** (attack = zeroth term, safety = first correction — one series). Fenced
 conjecture: dual numerals = real-subfield degeneracies.
 
+**Revision (n), same day.** Round 445: **half-window rigidity** (B57) — anchored windows
+determine `T` up to rate-cell surgery, uniquely once the depth clears `≈ m/2`; forward direction
+by one sparse factor (any characteristic), converse by shells. The zipper's sides are rigid up
+to finite surgery groups; the census becomes a transfer count with two named finite gaps.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -704,6 +709,22 @@ Conjecture (fenced by R438's 0/400 dihedral pairs): the dual numerals (O1b′) a
 *individually* near the horizon tree's closed cells — real-subfield degeneracies; machine test
 queued. The horizon also supplies the root build's termination (SCO.NORTH — the numeral is
 finite because the archimedean size caps it). ⟨R444⟩
+
+**B57 · Half-window rigidity** `[P₀; forward direction any characteristic]` Anchored windows are
+rigid up to **rate-cell surgery**: depth-`d` agreement of `e_1..e_d` determines `T` up to swaps
+of full `μ_{2^{⌊log₂d⌋+1}}`-cosets (tie telescoping B28 + ternary/support: a nonzero
+coset-constant difference forces a full coset inside `T`), and
+> once `2^{⌊log₂d⌋+1} > m` — `d ≳ m/2` at rate ½ — **the window determines `T` uniquely**; at
+> `d = j* = m/2` the only ambiguity is quarter-coset swaps.
+
+Mechanism (forward, two lines, any char): a full cell contributes the sparse factor
+`1 − (uz)^{2^b}`, so cell surgery changes no `e_i` with `i < 2^b`; the converse (nothing else is
+blind) is shell rigidity. **Every reading's blind spot is a move**: digits ↦ ε/sign moves;
+windows ↦ cell moves. Consequence for the zipper (B56): both sides are rigid up to *finite
+surgery groups*, so `#Bad` is a **transfer count indexed by the surgery groups** — remaining
+gaps: co-realizability of the two half-classes, and the spliced middle conditions in closed
+form (both finite). Feeds O4: a word pinning an anchored depth-`≳ m/2` window has a unique
+witness configuration up to quarter-swaps. ⟨R445⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
