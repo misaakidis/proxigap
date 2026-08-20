@@ -23,4 +23,5 @@ import TerminalLean.Chain.Esymm
 import TerminalLean.Chain.Locator
 import TerminalLean.Chain.Digital
 import TerminalLean.Chain.BinomialLine
+import TerminalLean.Chain.Census
 import TerminalLean.Chain.Ceilings

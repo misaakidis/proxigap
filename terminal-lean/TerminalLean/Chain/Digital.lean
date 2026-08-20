@@ -107,13 +107,18 @@ theorem digital_theorem (φ : R →+* ZMod 2) {α : ι → R} {T : Finset ι}
 omit [DecidableEq ι] in
 /-- **B10, rung-`a` corollary** (CHAIN: "*higher rungs die faster*").  The
 rung-`a` witness locus at `j` asks `e_j(T) = ⋯ = e_{j+a−2}(T) = 0`; it is empty
-as soon as **one** of those binomial coefficients is odd. -/
+as soon as **one** of those binomial coefficients is odd.
+
+Written in the rung parametrization `a = b + 1` of `Chain/BinomialLine`, so the
+conclusion is the literal negation of `binomial_line_exists_challenge`'s
+right-hand side.  (The two cannot be *composed*: this lives over a ring with an
+`𝔽₂`-point, that one over the code's field — see `Chain/Census`.) -/
 theorem rung_family_empty (φ : R →+* ZMod 2) {α : ι → R} {T : Finset ι}
-    (hφ : ∀ c ∈ T, φ (α c) = 1) {j a i : ℕ} (hi : i < a - 1)
-    (hodd : Odd (T.card.choose (j + i))) :
-    ¬ (∀ r, r < a - 1 → esymmOn α T (j + r) = 0) := by
+    (hφ : ∀ c ∈ T, φ (α c) = 1) {j b u : ℕ} (hu : u < b)
+    (hodd : Odd (T.card.choose (j + u))) :
+    ¬ (∀ u', u' < b → esymmOn α T (j + u') = 0) := by
   intro hall
-  exact digital_theorem φ hφ hodd (hall i hi)
+  exact digital_theorem φ hφ hodd (hall u hu)
 
 /-! ### B15 — the antipodal stratum
 

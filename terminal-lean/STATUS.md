@@ -30,6 +30,63 @@ New CHAIN targets follow the same rule.
 
 ---
 
+## The audit, in four lines
+
+*CHAIN's own criteria, applied to the Lean.*
+
+**Correct.**  0 sorries, 0 warnings, no `native_decide`; every theorem
+`#print axioms`-clean.  Beyond the kernel, each statement was checked against
+independent computation: **A9 and B6** against brute-force Reed–Solomon
+agreement at five `(p, n, κ, a)` settings covering rungs 1, 2, 3 and two primes
+(~22 000 `(S, j, γ)` cases, 0 mismatches, and the witness counts match CHAIN's
+readings — at rung 1 exactly one `γ` per set, at rung 2 only 22 of 5950);
+**B25, B33, blockTwo** on 900 random configurations over `ℤ`; **B10** against
+the char-0 criterion B12 at `n = 16`, `m = 10`, where the families at
+`j = 2, 8` are empty on the nose and those at `j = 1, 3, 5` are not.
+Two defects found by self-review and fixed: A16's hypothesis excluded the
+prize's own threshold, and A15 was compared against the wrong side of the
+allowance.
+
+**Scope is load-bearing, and it holds.**  `digital_theorem` is stated over a
+ring with an `𝔽₂`-point, never over the code's field — and that is not
+pedantry: over `𝔽₉₇` (`n = 16`, `m = 10`) the families at `j = 2, 8` have **32**
+members each while characteristic zero has none.  Stating B10 over `𝔽_p` would
+have been *false*.  Those 32 are CHAIN's accidents, and `97` is below C4's
+weight floor `(n/4)^{n/4} = 256`, so they are expected.
+
+**Sufficient — the pieces compose.**  `Chain/Census.antipodal_is_witness`
+chains A9 → B6 → B15 into one theorem over the field: *every cell-closed
+configuration is a witness at every odd `j`, certifying `(−1)^j e_{j+1}(T)`*.
+They do **not** compose across characteristic: B6 lives over `𝔽_p`, B10 over a
+ring with an `𝔽₂`-point, and nothing joins them but C1's reduction principle and
+C2's cleanness, neither formalized.  That is not a gap in the Lean — it is
+CHAIN **A18** ("the division of labour is forced") appearing as a type error.
+What is here is *not* sufficient for anything CHAIN calls a theorem: Theorem A
+holds only at the instance (pre-existing `Obligations.t1`), Theorem B needs
+K1 + K3.
+
+**Necessary — what is redundant, and it is labelled.**  `ceiling_collapse` is
+strictly weaker than the pre-existing `Obligations.choose_lt_card`;
+`ceiling_census` is weaker than its own `census_upper`.  Both are kept as C9's
+*nominal* forms and say so.  `binomial_line_witness` carries `hn : |𝒟| = n`,
+which `hcyc` already implies — harmless, since it does not weaken the theorem.
+One genuinely unused lemma: `Chain/Esymm.esymmOn_insert` (Pascal), kept because
+it is the tool B35's missing half needs.  `rung_family_empty` used the `a − 1`
+convention where `Chain/BinomialLine` uses `b`; realigned so the two statements
+are literal negations of each other.
+
+**Non-vacuous, with one standing caveat.**  Every composed hypothesis set is
+satisfiable and was exhibited: at `(17, 8, κ=2)` there are 12 cell-closed-and-odd
+`(S, j)` pairs and all 12 fire; `blockTwo`'s congruence is non-trivial in
+110 of 300 random cases (it is not silently asserting `4 ∣ 0`).  **The caveat:**
+`pigeonhole_exceedsAllowance` and `census_within_allowance` are universally
+quantified over `PrizeField`, and this library still does **not** prove one
+exists — `Instance.PrizeFieldInhabited` is an open `Prop` (a 255-bit prime needs
+a Pocklington certificate).  Every `P : PrizeField` statement in the library,
+old and new, is conditional on that.
+
+---
+
 ## Part A — the reduction
 
 | id | item | status | Lean |
@@ -68,7 +125,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B7–B9 | grain, reciprocity, closed form | — | |
 | B10 | **the digital theorem** | **P**, *modulo B1* **[new]** | the *existence* of the ring hom `φ : R → 𝔽₂` killing every domain point is a **hypothesis**, not proved: it is B1/B2 (total ramification at 2), which the handoff explicitly puts out of scope.  Given `φ`: `Chain/Digital.digital_congruence` (`φ(e_j(T)) = C(\|T\|,j)` for every `T`) and `digital_theorem` (`C(m,j)` odd ⟹ `ℱ_j = ∅`), plus `rung_family_empty`.  The Lucas description of *which* `j` (`bits(j) ⊆ bits(m)`) is a fact about `C(m,j)` alone and is not formalized |
 | B11–B14 | radius, exact criterion, carry grading, selection rule | — | |
-| B15 | **the antipodal stratum** | **P** **[new]** | `Chain/Digital.esymmOn_antipodal` (`e_j = (−1)^j e_j` on a cell-closed configuration, by re-indexing the `j`-subsets — a symmetry, not a computation), `two_esymmOn_antipodal_odd`, `esymmOn_antipodal_odd_eq_zero`.  The *count* `Ξ₀ = C(h, m/2)` is absent |
+| B15 | **the antipodal stratum** | **P** **[new]** | composed with A9/B6 in `Chain/Census.antipodal_is_witness` (cell-closed ⟹ witness at every odd `j`).  `Chain/Digital.esymmOn_antipodal` (`e_j = (−1)^j e_j` on a cell-closed configuration, by re-indexing the `j`-subsets — a symmetry, not a computation), `two_esymmOn_antipodal_odd`, `esymmOn_antipodal_odd_eq_zero`.  The *count* `Ξ₀ = C(h, m/2)` is absent |
 | B16 | the enumerator's two hats | **P** **[new]** | `Chain/Digital.choose_complement` |
 | B17–B26 | descent, fold fixed point, hyperplane, stratum ratio, layer stack, ladder, nesting, rigidity, cell-closed injection | — | B25 is proved (below) |
 | B25 | **the balance identity** | **P** **[new]** | `Chain/Esymm.balance`, proved as the **derivative of a product** (`derivative_gen`) — R6's "pin the mechanism: a move" |

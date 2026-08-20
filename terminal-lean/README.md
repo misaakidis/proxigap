@@ -52,6 +52,7 @@ minimal.
 | `Chain/Locator` | **A9**, the locator dictionary — `R_S(f)` = the top `a` coefficients of `V_T·f̂ mod Z_𝒟`, for RS on any domain in any field | no sorries |
 | `Chain/Digital` | **B10** the digital theorem (via a ring hom to `𝔽₂`, no valuations), **B15** the antipodal stratum (odd `e_j` vanish, by symmetry), **B16** the enumerator's two hats | no sorries |
 | `Chain/BinomialLine` | **B6**, the binomial-line formula in error-support form, with the rung-1 and rung-2 readings and **C14** (MCA at rung `a` = the list problem at rung `a−1`) | no sorries |
+| `Chain/Census` | **the composition**: A9 → B6 → B15 in one theorem — every cell-closed configuration is a witness at every odd `j`, certifying `(−1)^j e_{j+1}(T)` | no sorries |
 | `Chain/Ceilings` | **C9**'s four ceilings and **C10**'s octave at the prize calibration, as exact integer inequalities — three hold, the cleanness row **fails** by 129 bits | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
