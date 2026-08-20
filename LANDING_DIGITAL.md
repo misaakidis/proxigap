@@ -246,6 +246,15 @@ on `ρ(C)`. Deficiency of `ρ` means `\sum_{t} Ē_{j−t}(C)\,p_t(L) = 0` — a 
 coincidence in characteristic 2**. By §3, neither can be a counting argument. **Both must be
 identities.**
 
+**A cleaner route to the easy half [P, round 418].** The cell-closed (ladder) configurations'
+odd-vanishing needs no prime `2` at all: `(1+xz)(1-xz)=1-x^2z^2` for each antipodal pair makes their
+generating polynomial a function of `z^2` alone, so `e_j = 0` for every odd `j` **exactly, over any
+ring** — the Pairing Lemma, `notes/PRIZE_PROOF_ROUND418_20260820.md` §1. It reproduces the mod-`2`
+route's easy half more elementarily but does not touch K1 or K2: measured at the smallest
+instructive instance (`n=16, j=3`, one multiplicity pattern), horizon-passing cuts `280 → 40` (K1
+at this instance) and realizability further cuts `40 → 24` (K2), with no pattern found separating
+the surviving `24` from the failing `16` — see the round for what was tried.
+
 ### 10.2 The field — one NP problem [O; ideal-only]
 
 All characteristic-`p` dependence collapses to one question. Every condition in the chain is
