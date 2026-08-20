@@ -83,6 +83,10 @@
   "gloss": "Derrida's Generalised REM: energies correlated along a tree. The fold tower is the hierarchy, which is what distinguishes the smooth domain from a random one",
   "name": "GREM / hierarchical energy models"
  },
+ "C.gv": {
+  "gloss": "the classical random-coding threshold; the boundary delta* was first measured against",
+  "name": "the Gilbert-Varshamov radius"
+ },
  "C.horizon": {
   "gloss": "the dual face on which a word lives, one symbol per dimension, where rung 0 is exactly solvable",
   "name": "the horizon"
@@ -127,6 +131,10 @@
   "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",
   "name": "the Merkle readout"
  },
+ "C.moment_method": {
+  "gloss": "bounding a list by matching moments of the agreement distribution; closed here with an exact criterion",
+  "name": "the moment method"
+ },
  "C.monomial_pencil": {
   "gloss": "the pencils whose bad set is read off a single symmetric function of the complement; the family among which the census extremal actually lives",
   "name": "monomial pencils"
@@ -150,6 +158,10 @@
  "C.proof_complexity": {
   "gloss": "lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a route being merely hard",
   "name": "proof-complexity barriers"
+ },
+ "C.pte": {
+  "gloss": "equal sums of like powers; the barrier that appears on both sides of the campaign, and the shape a rank deficiency takes in characteristic 2",
+  "name": "Prouhet-Tarry-Escott"
  },
  "C.radical_law": {
   "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",

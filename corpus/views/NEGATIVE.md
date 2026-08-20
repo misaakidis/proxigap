@@ -13,12 +13,14 @@
 | SUPERSEDED | K.coding.gate_chain_refounded_digitally | The gate chain's obligations were not carried forward but RE-FOUNDED: R417 re-derives the  | C.siegel_units | 5d11286 | Q.keystone |
 | SUPERSEDED | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. |  | 9081877 | K.coding.keystone_must_be_exact |
 | REFUTED | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. |  | 9081877 | AUDIT finding F1: the figure was priced against th |
+| TERMINAL | K.coding.moment_method_closed_with_an_exact_criterion | The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned se | C.moment_method, C.second_moment | 673d980 | TRUE and exactly criterioned. Closed in both forms |
 | REFUTED | K.coding.prony_rank_conjecture_refuted | The Prony-rank conjecture is refuted by its own experiment: at the same section depth the  |  | 863731b | refuted by the experiment designed to confirm it - |
 | REFUTED | K.lattice.C0_and_northcott_closed | C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on |  | 39d958e | the constant is far too large for the Northcott ro |
 | REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
 | SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |
 | TERMINAL | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own | C.crystallography, C.gram_convexity | bfc20210 | TRUE, and a genuinely useful translation -- the di |
 | TERMINAL | K.quantum.divergence_returned_almost_nothing | The qubit-factorisation divergence proved one thing and retracted three: it is not an alte | C.bond_dimension | 50bb08e | TRUE and worth having run -- the cost curve is mea |
+| SUPERSEDED | M.coboundary_holography | the coboundary theorem: holography lands exactly; flat primes = Mersenne divisors |  | eab89c0 | M.holography_is_capacity |
 | SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |
 | REFUTED | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell |  | b22c356 | the scheduled mean overlap equals the Johnson thre |
 | STEP | M.expected_overlap→M.scheduled_margin_rung_squared |  | C.second_moment, C.spread_vs_cluster | b22c356 | A DROPPED TERM. The scheduled mean overlap IS the  |

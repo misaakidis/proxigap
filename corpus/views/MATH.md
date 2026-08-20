@@ -28,6 +28,8 @@ delta* = (n - kappa - 2)/n
 - holds when: smooth domain; the CA reduction needs the pigeonhole C(n,s) < |F|, which holds at rate 1/2 and not below
 - regimes: G.smooth, G.rate_half
 - verified: three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate
+- derivations: 1 path(s), **1 independent**
+  - [M.gv_half_coordinate] via C.gv
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point_drift`
@@ -51,7 +53,7 @@ delta* <=> s = kappa + 2 <=> rung a = 2
 - regimes: G.smooth
 - verified: algebraic restatement of M.answer_point
 - derivations: 1 path(s), **1 independent**
-  - [M.answer_point] via C.correlated_agreement
+  - [M.gv_half_coordinate] via C.gv → [M.answer_point] via C.correlated_agreement
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.arc_gap`
@@ -118,6 +120,8 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
 - holds when: addresses ARE the Fourier spectrum of the configuration's indicator, and the tower is the transform
 - regimes: G.smooth
 - verified: 376
+- derivations: 1 path(s), **1 independent**
+  - [M.two_functors] via C.angular_radial,C.fold
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
 
@@ -131,7 +135,7 @@ e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/
 - regimes: G.smooth
 - verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
 - derivations: 2 path(s), **1 independent**
-  - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
+  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
   - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
@@ -170,6 +174,28 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
   - [M.gauss_periods_are_eigenvalues] via C.butterfly → [M.window_moments] via C.entropy_census
   - [M.pencil_realization] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.clique_bound`
+
+```
+M <= t + 1, up to capacity
+```
+- INEQUALITY, PROVED
+- holds when: unconditional; the clique bound on the agreement structure
+- regimes: G.smooth
+- verified: Theorem VII
+- `7eb72efa` notes/AFFINE_COLLAPSE_20260814.md
+
+### `M.coboundary_holography` — **SUPERSEDED**
+
+```
+the coboundary theorem: holography lands exactly; flat primes = Mersenne divisors
+```
+- IDENTITY, DERIV
+- holds when: an early holographic reading of the tower
+- regimes: G.smooth
+- verified: the coboundary theorem
+- `38408783` notes/DEEP_ROUND_HOLOGRAPHY_20260814.md
 
 ### `M.counting_vacuous`
 
@@ -459,7 +485,7 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
 - regimes: G.smooth
 - verified: the FRI tower and the pencil address are the same shift register
 - derivations: 2 path(s), **1 independent**
-  - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
+  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
   - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
@@ -530,6 +556,17 @@ g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4
 - `bfc20210` LANDING_DIGITAL.md
 - `3c92eaea` SYNTHESIS_SESSION_357_363_20260819.md
 
+### `M.gv_half_coordinate`
+
+```
+delta* and the q-ary GV radius differ by a half-coordinate law
+```
+- IDENTITY, PROVED
+- holds when: the two-currency law: the THRESHOLD is a parameter and the DIFFICULTY is the domain -- they are not the same currency
+- regimes: G.general
+- verified: the delta*-GV connection, with a correction to the season's identification
+- `33a87752` notes/DELTA_STAR_GV_BRAINSTORM_20260815.md
+
 ### `M.half_adder`
 
 ```
@@ -540,7 +577,7 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
 - regimes: G.smooth
 - verified: the odd multiplicities ARE the carry bits
 - derivations: 2 path(s), **1 independent**
-  - [M.butterfly] via C.butterfly,C.frobenius
+  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius
   - [M.graeffe] via C.graeffe,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
@@ -1084,7 +1121,20 @@ the prize's threshold sits 0.50 bits BELOW sqrt|F|
 - holds when: the square-root barrier in two variables; the prize is just inside it, which is why square-root-strength tools nearly work and do not
 - regimes: G.prize
 - verified: 101, apolarity
+- derivations: 1 path(s), **1 independent**
+  - [M.square_root_line] via C.gram_convexity
 - `65f831f9` notes/PRIZE_PROOF_ROUND101_20260816.md
+
+### `M.square_root_line`
+
+```
+the prize IS the square-root line;  the barrier is the ratio of two square roots
+```
+- IDENTITY, PROVED
+- holds when: the earliest statement of the barrier later sharpened to 0.50 bits below sqrt|F| (M.sqrt_barrier)
+- regimes: G.smooth
+- verified: R23
+- `9a1c218f` notes/PRIZE_PROOF_ROUND23_20260815.md
 
 ### `M.total_ramification`
 
@@ -1107,6 +1157,17 @@ delta*_LD and delta*_MCA differ by exactly one rung
 - regimes: G.smooth
 - verified: THE_ANSWERS.md, R142
 - `65d41199` THE_ANSWERS.md
+
+### `M.two_functors`
+
+```
+the tower carries exactly two functors: radial (the fold) and angular (Galois)
+```
+- IDENTITY, PROVED
+- holds when: the granularity is a theorem, not a modelling choice
+- regimes: G.smooth
+- verified: R17; the corpus's own falsifier run positive at fd51037
+- `987b8ec1` notes/PRIZE_PROOF_ROUND17_20260815.md
 
 ### `M.two_primes`
 

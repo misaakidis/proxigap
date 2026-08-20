@@ -839,5 +839,61 @@
   "via": [
    "C.gram_convexity"
   ]
+ },
+ {
+  "from": [
+   "M.two_functors"
+  ],
+  "provenance": [
+   {
+    "commit": "987b8ec1",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND17_20260815.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.butterfly",
+  "verified_how": "the two functors are the angular and radial axes of the butterfly",
+  "via": [
+   "C.angular_radial",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.square_root_line"
+  ],
+  "provenance": [
+   {
+    "commit": "9a1c218f",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND23_20260815.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.sqrt_barrier",
+  "verified_how": "the early statement, later sharpened to 0.50 bits below sqrt|F|",
+  "via": [
+   "C.gram_convexity"
+  ]
+ },
+ {
+  "from": [
+   "M.gv_half_coordinate"
+  ],
+  "introduces_hypothesis": "threshold-as-parameter vs difficulty-as-domain: the two are different currencies and the half-coordinate law is the exchange rate",
+  "provenance": [
+   {
+    "commit": "33a87752",
+    "date": "2026-08-15",
+    "file": "notes/DELTA_STAR_GV_BRAINSTORM_20260815.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point",
+  "verified_how": "the GV comparison is where the answer point was first located",
+  "via": [
+   "C.gv"
+  ]
  }
 ]

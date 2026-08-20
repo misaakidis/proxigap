@@ -134,6 +134,11 @@
     "commit": "29b9c966",
     "date": "2026-08-18",
     "file": "notes/PRIZE_PROOF_ROUND317_20260818.md"
+   },
+   {
+    "commit": "e00a1533",
+    "date": "2026-08-14",
+    "file": "notes/PRIZE_PROOF_ROUND1_20260814.md"
    }
   ],
   "read_depth": "NOTE",
@@ -317,6 +322,11 @@
     "commit": "0eb19053",
     "date": "2026-08-16",
     "file": "notes/PRIZE_PROOF_ROUND114_20260816.md"
+   },
+   {
+    "commit": "7eb72efa",
+    "date": "2026-08-14",
+    "file": "notes/AFFINE_COLLAPSE_20260814.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -479,6 +489,11 @@
     "commit": "c70ffb04",
     "date": "2026-08-17",
     "file": "GEOMETRIC_PRIZE.md"
+   },
+   {
+    "commit": "f8bffae6",
+    "date": "2026-08-15",
+    "file": "notes/SESSION_SYNTHESIS_20260815.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -884,6 +899,86 @@
   "statement": "A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof.",
   "status": "PROVED",
   "verified_how": "the census grows with n while the allowance does not"
+ },
+ "K.coding.mca_up_to_capacity_is_disproved": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "9984582d",
+      "date": "2026-08-14",
+      "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the whole programme's starting point: there IS a gap, and the domain is what makes it",
+  "provenance": [
+   {
+    "commit": "9984582d",
+    "date": "2026-08-14",
+    "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius.",
+  "status": "PROVED",
+  "verified_how": "the founding result; R1 proves the unsafe half unconditionally and reduces the safe half to one radius"
+ },
+ "K.coding.moment_method_closed_with_an_exact_criterion": {
+  "concepts": [
+   "C.moment_method",
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "673d9802",
+      "date": "2026-08-15",
+      "file": "notes/PRIZE_SYNTHESIS_20260815.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.expected_overlap"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "673d980",
+  "object": "O.witness",
+  "provenance": [
+   {
+    "commit": "673d9802",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_SYNTHESIS_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned second moment is the same statement -- so the method is shut in both of its forms.",
+  "status": "PROVED",
+  "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
+  "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
  },
  "K.coding.no_purely_digital_eps_bound": {
   "concepts": [

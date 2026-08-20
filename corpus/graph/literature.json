@@ -51,6 +51,23 @@
   "summary": "ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267.",
   "verdict": "NOT-FOUND"
  },
+ "L.green_tao": {
+  "about": [
+   "C.second_moment",
+   "O.witness"
+  ],
+  "as_of": "2026-07-20",
+  "provenance": [
+   {
+    "commit": "d55b93e5",
+    "date": "2026-08-14",
+    "file": "notes/GREEN_TAO_CHECK_20260814.md"
+   }
+  ],
+  "scope": "Do the Green-Tao hypotheses hold over F_q for this configuration?",
+  "summary": "They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit.",
+  "verdict": "NOT-FOUND"
+ },
  "L.kleitman_kruskal_katona": {
   "about": [
    "C.sperner",

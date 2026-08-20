@@ -734,3 +734,55 @@ radius is the strongest evidence in the corpus that the radius is real.
 Also `K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals` — R33 said
 quasicrystals, R34 corrected it to stealthy hyperuniform glasses in the very next
 round. The corrected identification is banked *with the wrong one named*.
+
+---
+
+## Batch 12 — `de7c4f6` (R31) → `a9100fa` — 2026-08-20
+
+200 commits, and **the regime changes here.** Everything older than round 31 is a
+different working style: hundreds of small `notes:` / `Domain:` / `WIP` /
+`experiments:` commits rather than one dense round per commit. Density per commit
+falls by an order of magnitude, so batches from here run at 200–300.
+
+**+5 formulas, +3 claims, +1 literature, +3 concepts.**
+
+### The founding results
+
+`K.coding.mca_up_to_capacity_is_disproved` — **MCA up to capacity is DISPROVED,
+and the smooth domain is the mechanism.** Round 1 proves the unsafe half
+unconditionally and reduces the safe half to a single radius. That is the whole
+programme's starting point, and the shape has held for 429 rounds: an attack side
+that closes early and a safety side that is one radius.
+
+`M.two_functors` (R17) — the tower carries exactly two functors, radial (the fold)
+and angular (Galois), **and the granularity is a theorem rather than a modelling
+choice**. This is the origin of `C.angular_radial` and of R97's later "angular =
+Galois, radial = fold", now stepped into `M.butterfly`.
+
+`M.square_root_line` (R23) — *the prize IS the square-root line, and the barrier
+is the ratio of two square roots*. Stepped into `M.sqrt_barrier` (R101), which
+sharpens it to **0.50 bits below sqrt|F|**. Eighty rounds apart, same object,
+better constant — the kind of chain the formula graph exists to make visible.
+
+### A supersession found by reading backwards
+
+`M.coboundary_holography` — *"holography lands exactly; flat primes = Mersenne
+divisors"*. Superseded by R69's `M.holography_is_capacity`, banked last batch:
+`q log2 p = n` exactly, so the relation is **capacity, not an area law**, and the
+Bruhat–Tits tree has the wrong boundary.
+
+Worth noting what is *not* refuted: the Mersenne-divisor observation stands. Only
+the holographic framing around it dies. Recorded that way, because deleting the
+whole node would lose a correct arithmetic fact.
+
+### Two barriers, both still live
+
+`K.complexity.pte_is_the_barrier_on_both_sides` (R27) — PTE appears on *both*
+halves, and the blocking instrument meant to get past it is itself blocked by an
+NP-hardness result. Together with `K.complexity.sos_and_pc_cannot_capture_divisibility`
+(batch 10), the corpus now holds two independent complexity-theoretic barriers,
+and neither has been retired by anything later.
+
+Also `K.coding.moment_method_closed_with_an_exact_criterion` — TERMINAL, closed in
+*both* forms (P-M1 at R14 and the conditioned second moment at R88), so the method
+never needs re-running: cite the criterion.

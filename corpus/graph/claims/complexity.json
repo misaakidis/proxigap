@@ -1,4 +1,37 @@
 {
+ "K.complexity.pte_is_the_barrier_on_both_sides": {
+  "concepts": [
+   "C.pte",
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "names the single obstruction that recurs on both halves, decades old and still open",
+  "provenance": [
+   {
+    "commit": "8ee3fc5d",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND27_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "PTE is the barrier on both sides of the campaign, and the blocking instrument meant to get past it is itself blocked by an NP-hardness result.",
+  "status": "PROVED",
+  "verified_how": "R27"
+ },
  "K.complexity.sos_and_pc_cannot_capture_divisibility": {
   "concepts": [
    "C.proof_complexity"
