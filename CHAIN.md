@@ -1068,6 +1068,19 @@ Cubicity is three lines of trace orthogonality (`Tr(ζ^c) = 0`, `0 < c < h`) and
 `ℤ^h` cut by one index-`p` congruence sublattice — the ideal-lattice questions have no hidden
 geometry. ⟨R434 §2⟩
 
+**C20 · The assumption ledger** `[P as audit; requirement]` The chain contains **no
+computational-hardness assumptions and no conjecture-conditional steps**: retired routes —
+`[RSD]`/reverse-Minkowski (superseded), Markov-over-primes (C5), assumed-hard TIV (inverted to a
+decidable absence check, forced per-instance by C17). Every `[P]` is unconditional; the deep
+inputs are classical (Kronecker, class equation, product formula, Lucas, polyphase). Hence the
+chain's incompleteness is **open work, not open assumptions** — and if the membrane closes, the
+conclusion is an assumption-free, information-theoretic determination of `δ*` with
+**unconditional binding** of the fold (a hash Merkle tree is only computationally binding; M4's
+binding is algebraic). **Standing requirement (with C13's cliff test): the membrane must be
+closed without importing circulant-Hadamard** — only the specific forcing of our hypotheses
+(weight- and valuation-restricted, ternary, fold-symmetric) may be used. FRI's IT-security at
+capacity is *not yet proved*. ⟨R450⟩
+
 ---
 
 ## Part D — what is open, parametrically
