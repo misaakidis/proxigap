@@ -6,6 +6,35 @@ only in git history (last present at `076d3bb7`, under `corpus/bk/`).*
 
 ---
 
+## Part 0 — If you are resuming, read only this
+
+Everything after Part 0 is *rationale* — read it once, or when a decision surprises you. To
+continue the work you need this page, `STATE.json`, the last few `LOG.md` entries, and the three
+registries.
+
+1. `cat corpus/STATE.json` → `last_processed_commit`, `phase`, `next_coherence_sweep_after_batch`.
+2. `tail -60 corpus/LOG.md` → what the previous batches decided, and why.
+3. Load `graph/domains.json`, `regimes.json`, `objects.json`, `concepts.json` **in full**. They are
+   budgeted to stay loadable; this is what stops a fresh context inventing a second name for
+   something that already exists.
+4. Next batch = the commits immediately *older* than `last_processed_commit`, up to the batch bound
+   in Part VI.
+5. For each substantive commit: read the note (**not** the commit message — Gate 0), gather
+   candidates, then **confront each against its neighbourhood before writing anything** (Gate 4).
+   Bank / attest / close / quarantine, with edges.
+6. `python3 corpus/build.py --lint` must pass. Then commit, rewrite `STATE.json`, append to
+   `LOG.md`.
+
+**The five refusals, which are the whole discipline.** Do not bank a claim whose object is not
+registered. Do not bank on a commit message's authority. Do not re-run a computation. Do not mint
+a second node for something already banked — attest instead. Do not resolve a contradiction you
+cannot source; quarantine both.
+
+**When in doubt, quarantine.** A smaller trustworthy corpus beats a larger uncertain one, and one
+confident wrong row destroys more value than fifty quarantined ones.
+
+---
+
 ## Part I — What went wrong before, in one paragraph
 
 v1 was 938 claims, 16 objects, 1015 edges, and it lints clean. It had no temporal field of any
@@ -414,38 +443,40 @@ There are 35+ literature sweeps here and the `[NOT FOUND]` verdicts are the valu
 evidence that a tool *does not exist* — what a referee asks, and what the next person re-searches
 from scratch.
 
-**The unit is the question that was asked, not the sweep.** Sweeps are session artifacts, exactly
-like round numbers: `lit_sweep24` bundles four unrelated questions and reaches four different
-verdicts — *"MM partial FOUND; subgroup Hua / tower-EC / FF BD-decoupling all [NOT FOUND]"*. Bank
-that as one record and the partial FOUND is lost inside a NOT-FOUND, which is precisely the kind
-of error the corpus exists to prevent. One sweep decomposes into as many records as it asked
-questions.
+**One record per review, keyed by subject.** The sweep is not decomposed into per-reference or
+per-question rows — that would be copying the note rather than indexing it, and the note is
+already in the repo with provenance pointing at it. What the corpus owes you is the ability to
+find the review by what it was *about*, and to see its verdict without opening it.
 
 ```yaml
-# graph/literature.json — indexed by `about`
-about:   [C.hua_inequality, O.subgroup_energy]   # REQUIRED — the retrieval key
-asked:   "Does a subgroup analogue of Hua's inequality exist over F_p?"
-verdict: NOT-FOUND                                # FOUND | NOT-FOUND | PARTIAL
-found:   -                                        # citation(s), when FOUND/PARTIAL
-as_of:   2026-08-18                               # REQUIRED — a negative decays
-queries: ["subgroup Hua", "Vinogradov mean value on multiplicative subgroups"]
+# graph/literature.json
+id:      L.subgroup_energy_bounds
+about:   [C.hua_inequality, C.decoupling, O.subgroup_energy]   # REQUIRED — the retrieval key
+scope:   "Do subgroup analogues of Hua / VMVT / EC-along-mu_{2^v} / FF Bourgain-Demeter exist?"
+verdict: MIXED                       # FOUND | NOT-FOUND | PARTIAL | MIXED
+summary: "MM partially FOUND; subgroup Hua, tower-EC and FF BD-decoupling all absent."
+as_of:   2026-08-18                  # REQUIRED — a negative decays
 provenance: [{commit: ..., file: notes/lit_sweep24_....md, anchor: "..."}]
 ```
 
-Three rules follow:
+Three rules:
 
-- **`about` is required and is the key.** The next person searches by subject — *"has anyone
-  bounded this energy on a subgroup?"* — never by sweep number or by the raw query string. Raw
-  queries are kept, but as data, not as the index. This is v1's one genuinely good retrieval
-  decision (its negative ledger was keyed by technique name so a literature search would hit it),
-  applied to literature.
+- **`about` is required and is the index.** The next person searches by subject — *"has anyone
+  bounded this energy on a subgroup?"* — never by sweep number. Sweep numbers are session
+  artifacts, exactly like round numbers. This is v1's one genuinely good retrieval decision (its
+  negative ledger was keyed by technique name so a literature search would hit it), applied to
+  literature.
+- **`verdict: MIXED` exists so a split result is not flattened.** `lit_sweep24` reached four
+  different verdicts; collapsing it to a single `NOT-FOUND` would bury the partial FOUND. The
+  summary carries the split in one sentence; the note carries the detail.
 - **`as_of` is required, because a negative is perishable.** *"No such theorem exists"* is a claim
-  about a date. A `NOT-FOUND` from 2026-07 is weaker evidence than the same verdict from last week,
-  and without the date it silently hardens into fact.
-- **A `NOT-FOUND` attaches to the `QUESTION` it was searching on behalf of**, as support for that
-  question being *genuinely open* rather than merely unsolved here. That distinction is worth a
-  great deal — it is the difference between a gap in the program and a gap in the field — and it
-  is currently spread across 35 notes with no index.
+  about a date. A `NOT-FOUND` from 2026-07 is weaker evidence than the same verdict from last
+  week, and without the date it silently hardens into fact.
+
+A `NOT-FOUND` also attaches to the `QUESTION` it was searching on behalf of, as support for that
+question being *genuinely open* rather than merely unsolved here — the difference between a gap in
+the program and a gap in the field. That is 35 notes' worth of accumulated search effort that
+currently has no index at all.
 
 ### 5. `payoff` restored; `volatility` derived, not stored
 
@@ -630,6 +661,51 @@ found again, and that was v1's 32%.
 ### Phase 3 — sweeps
 Bridges, contradictions, quarantine resolution, views.
 
+### Batch size is bounded by work, not by commit count
+
+"25 commits" is a ceiling, not a quota. A batch ends at **whichever comes first**: 25 commits, or
+8 substantive notes read, or the lint/commit cycle taking more context than the reading did.
+Two-thirds of commits are skims, so a typical batch will hit the commit ceiling; a dense stretch
+of the history will hit the note ceiling and that is correct behaviour, not slippage. Record which
+bound ended the batch in `LOG.md` — a run of note-bounded batches means the stretch is rich and
+worth slowing down for.
+
+### The checkpoint after batch 10 — is this working?
+
+The first ~10 batches cover the newest ~250 commits, which is the highest-value material in the
+repository and the part you most need queryable. **Stop there and assess before continuing**, on
+evidence rather than intent:
+
+- Does `ask` answer a real research question better than grepping the notes? If not, the schema is
+  wrong and 136 more batches will not fix it.
+- What fraction went to quarantine? Very high means the gates are too strict; near zero means they
+  are not biting and wrong rows are entering.
+- Are the registry budgets holding, or is the object count already past 80?
+- New claims per batch — still climbing, or already flattening?
+
+This is a genuine decision point, including the option of stopping the traversal early and
+declaring the recent-history corpus the deliverable. 3661 commits is a long way to go on an
+untested design, and the checkpoint is what keeps the cost proportional to the value.
+
+### If the spine turns out to be wrong
+
+The HEAD spine is the reference frame (Gate 2), so an error in it propagates to every judgement
+made against it. It will happen — the HEAD documents are themselves the program's latest
+understanding, not its final one.
+
+Protocol, because doing this ad hoc is how a knowledge base becomes incoherent:
+
+1. **Never edit a spine node silently.** Supersede it, with the commit that showed it wrong.
+2. **Log it as a `SPINE-REVISION`** in `LOG.md`, naming what changed and which part of the spine
+   it touched.
+3. **Re-check what was judged against the changed part.** `downstream(node)` returns the claims
+   whose adjudication used it; each is re-examined, not assumed still correct.
+4. If the revision affects a registered object's signature, **every claim about that object is
+   re-checked**, since that is a wrong-object error at the root.
+
+A spine revision is expected, maybe several times. What must not happen is a spine revision that
+leaves earlier judgements standing on the old frame without anyone noticing.
+
 ### Why backwards
 Every correction is read before the thing it corrects, so a wrong claim is never banked and later
 repaired — it is never banked. Forward traversal has the opposite property, and forward traversal
@@ -641,6 +717,94 @@ A scripted harvest of retraction language across commit bodies (~3100 hits: `RET
 `graph/retractions.json`, useful for orienting in an unfamiliar stretch of history. It is **not**
 a prerequisite: starting from HEAD, the spine already encodes the corrections that survived, and
 Gate 2 is the real check. Build it when it earns its keep.
+
+---
+
+## Part VIb — One commit, worked end to end
+
+Real material, so the shape is unambiguous. Commit `5940b46` adds
+`notes/PRIZE_PROOF_ROUND429_20260820.md`, whose §429-E reads:
+
+```
+E_T(z) = ∏_{a∈A} (1 + ζ^a z)(1 − ζ^a z) = ∏_{a∈A} (1 − ζ^{2a} z²)
+… so e_j(T) = 0 for every odd j — exactly and automatically.
+And 416-A already gives ℱ_j = ∅ for every even j. So a cell-closed T
+de-coheres at every surviving pencil at once, and there are
+C(128, 63) = C(128, 65) = 2^124.1491 of them: the crystal.
+```
+
+**Gate 0.** The commit message is a fine summary but is not the source; the anchors below all
+resolve in the *note* blob.
+
+**Gate 1.** Objects touched: `O.E_T` (the generating polynomial of the error support),
+`O.crystal`, `O.census`. Each must already carry a signature and `defined_at`. `O.crystal` is the
+interesting one — the same commit *identifies* it with the cell-closed stratum, so its
+registry entry needs `definition_quality` set honestly and its `NOT:` line kept accurate.
+
+**Gate 2.** This is HEAD, so it *is* the spine; it needs no adjudication, but it fixes the frame
+that rounds 428 and earlier will be judged against.
+
+**Two formulas, not two claims** (Part IIIc §1 — these are equations, so no shadow claims):
+
+```yaml
+- id: M.cell_closed_even
+  kind: IDENTITY
+  expr: "E_T(z) = prod_{a in A} (1 - zeta^{2a} z^2)   [T cell-closed]"
+  symbols: {E_T: O.E_T, A: {role: index set, range: "cells of T"}, zeta: {role: root of unity, range: "mu_256"}}
+  holds_when: "T a union of complete cells; zeta^{a+128} = -zeta^a"
+  holds_in: [G.prize]
+  status: PROVED
+  standing: LIVE
+  verified_how: "two lines, elementary; stated and proved in the note"
+  provenance: [{commit: 5940b46, date: 2026-08-20,
+                file: notes/PRIZE_PROOF_ROUND429_20260820.md,
+                anchor: "E_T(z)  =  ∏_{a∈A} (1 + ζ^a z)(1 − ζ^a z)"}]
+
+- id: M.crystal_census
+  kind: IDENTITY
+  expr: "|crystal| = C(128,63) = C(128,65) = 2^124.1491"
+  holds_when: "n = 2^20, rate 1/2, m = n - s = 126"
+  holds_in: [G.prize]
+  status: PROVED
+  standing: LIVE
+  provenance: [{commit: 5940b46, ..., anchor: "C(128, 63) = C(128, 65) = 2^124.1491"}]
+```
+
+**One derivation step, carrying its own provenance and standing:**
+
+```yaml
+- from: [M.cell_closed_even, M.pencil_kill_416A]
+  to:   M.crystal_census
+  via:  [C.kummer, C.parity_split]
+  standing: LIVE
+  verified_how: "the note's two-line argument; 416-A verified at n=32 in 919279f"
+  provenance: [{commit: 5940b46, ..., anchor: "de-coheres at **every"}]
+```
+
+**One claim** — because it is *not* reducible to an equation:
+
+```yaml
+- id: K.coding.census_is_tight
+  statement: "The 2^124.15 census is tight, not an over-estimate: that many configurations
+              genuinely de-cohere, so no argument can push the bound below it."
+  status: PROVED
+  standing: LIVE
+  object: O.census
+  domains: [D.coding]
+  holds_in: [G.prize]
+  verified_how: "follows from M.cell_closed_even; stated as a boxed consequence in the note"
+  states: M.crystal_census
+  provenance: [{commit: 5940b46, ..., anchor: "No argument can reduce the census below"}]
+```
+
+**Gate 4, the confrontation.** Neighbourhood = everything on `O.crystal` and `O.census`. The
+earlier census claims from rounds 400 and 417 are **superseded, not refuted** — they were
+over-estimates of a quantity now known exactly — so each chains to `M.crystal_census` with the
+killing commit recorded. Had any of them been banked as a *bound* rather than an estimate, it
+would instead be a live `bounds` edge. That distinction is the entire job.
+
+**Net for this commit:** 2 formulas, 1 step, 1 claim, ~3 supersessions, 0 quarantined. A rich
+commit; most will yield less.
 
 ---
 
@@ -665,6 +829,30 @@ corpus/
 ```
 
 ## Part VIII — MCP surface
+
+### `ask` — what a good answer looks like
+
+This is the point of the whole exercise, so its answer shape is a design decision, not an
+implementation detail. A search box returns hits; a knowledge base returns a **position**. For any
+query, `ask` returns:
+
+1. **The direct hits** — claims and formulas, each with `status`, `standing`, and the regime it
+   holds in. Never a hit without its standing: an answer that does not say *"this is UNVERIFIED"*
+   is worse than no answer.
+2. **What they rest on** — the derivation chain or supporting claims, one level, with any
+   non-`LIVE` step flagged.
+3. **What contradicts or bounds them** — including anything currently in quarantine on the same
+   subject, because *"we are not sure"* is a legitimate and important answer.
+4. **What is closed nearby** — `REFUTED` and `TERMINAL` neighbours, so the reply says *"that was
+   tried, here is where it died"* rather than silently omitting it.
+5. **Whether the literature was searched** — the `about`-keyed review, its verdict and `as_of`.
+6. **Provenance** — commits and files for everything above.
+
+Items 3, 4 and 5 are what separate this from grep. The corpus's most valuable answers are
+*"no — and here is the commit that killed it"* and *"nobody knows, and here is the search that
+established that as of August"*.
+
+### The tools
 
 `ask` (the RAG entry point: free text → claims, objects, concepts, bridges, closed routes, ranked,
 with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicate refusal) ·
