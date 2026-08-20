@@ -1081,6 +1081,22 @@ closed without importing circulant-Hadamard** — only the specific forcing of o
 (weight- and valuation-restricted, ternary, fold-symmetric) may be used. FRI's IT-security at
 capacity is *not yet proved*. ⟨R450⟩
 
+**C21 · The membrane's rigidity is proved territory on the smooth domain** `[chain-mechanism
+proof mod classical citations; cite-checks owed]` Circulant Hadamard at `n = 2^k` is a
+**five-step corollary of the chain's mechanisms** (R451): (1) ramification uniqueness — every
+`v̂(r)` generates the same ideal `𝔮^{kh/2}`; (2) **Galois permutes frequencies**, so spectral
+flatness = place flatness of the ratios; (3) Kronecker — the spectrum is a torsion phase;
+(4) `v̂(0) ∈ ℤ` ⟹ `n` square; (5) binary values ⟹ quadratic phase ⟹ Gauss sum in `μ_4` ⟹ only
+`n = 4` survives. (Turyn's self-conjugacy method, rediscovered from inside; general `n` is hard
+exactly by R1 — no unique self-conjugate prime, no clean orbit.) **Transfer to the membrane**:
+the floor's exact equality dies by integrality (`p^{2/h} ∉ ℤ`); the near-flat case has a proved
+quantitative Kronecker because the field is **abelian** — the Amoroso–Dvornicich height gap
+(`≥ log 5/12`, absolute). Hence:
+> **Rigidity: done, by classical mathematics. The membrane's entire remaining content is the
+> FORCING** — that a collision (O1-door) or a floor accident (O2-door) produces the flat
+> configuration. C20's fence is not merely satisfiable; on the smooth domain the neighbor was
+> never open. ⟨R451⟩
+
 ---
 
 ## Part D — what is open, parametrically
