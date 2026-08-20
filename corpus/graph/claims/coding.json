@@ -263,6 +263,49 @@
   "status": "MEASURED",
   "verified_how": "measured at n = 12,16,20,24,28,32: -0.21 to +0.61 bits over the crystal, no trend; against the ladder the same data climbs as log2 D"
  },
+ "K.coding.combinatorial_packing_route_is_dead": {
+  "concepts": [
+   "C.sphere_packing",
+   "C.delsarte_lp"
+  ],
+  "domains": [
+   "D.coding",
+   "D.graph"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "f57d4b51",
+      "date": "2026-08-18",
+      "file": "SHAPES_OF_THE_PRIZE.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.counting_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.crystal",
+  "payoff": "closes roughly forty rounds of sphere-packing work with a number",
+  "provenance": [
+   {
+    "commit": "f57d4b51",
+    "date": "2026-08-18",
+    "file": "SHAPES_OF_THE_PRIZE.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity.",
+  "status": "PROVED",
+  "verified_how": "274 for the gap; 271-272 ran the full LP on the signed-Johnson scheme (18 classes, exact orbit decomposition) and the exact clique computation",
+  "why_closed": "TRUE and exhaustively computed -- the LP, the SDP level 1, the clique bound and the Graham-Sloane window all agree -- and it leads nowhere: 108.6 bits short. LANDING_DIGITAL retires design/Fisher/Johnson counting as proved vacuous. Cite it to stop the packing question being reopened; never build on it."
+ },
  "K.coding.counting_is_vacuous": {
   "concepts": [
    "C.second_moment"
@@ -286,6 +329,11 @@
     "commit": "3b747b97",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
+   },
+   {
+    "commit": "2d8b3c68",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND270_20260818.md"
    }
   ],
   "read_depth": "NOTE",
@@ -294,6 +342,47 @@
   "states": "M.counting_vacuous",
   "status": "PROVED",
   "verified_how": "a negative theorem that forces the shape of any proof"
+ },
+ "K.coding.crystal_classified_unconditionally": {
+  "concepts": [
+   "C.cell_closed",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "0e20e848",
+      "date": "2026-08-18",
+      "file": "notes/PRIZE_PROOF_ROUND281_20260818.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the classification the census rests on, with no field input",
+  "provenance": [
+   {
+    "commit": "0e20e848",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND281_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The crystal is classified unconditionally in two lines, by cancellation rather than averaging, and the two ways the reciprocals cancel ARE the two attack mechanisms.",
+  "status": "PROVED",
+  "verified_how": "281, two lines"
  },
  "K.coding.cylinder_gravity_taxonomy_dissolved": {
   "concepts": [],
@@ -1066,6 +1155,11 @@
     "commit": "5d6d9edf",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
+   },
+   {
+    "commit": "e4cbe042",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND277_20260818.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -1253,6 +1347,11 @@
     "commit": "b22c3564",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   },
+   {
+    "commit": "5ca54001",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND280_20260818.md"
    }
   ],
   "read_depth": "NOTE",

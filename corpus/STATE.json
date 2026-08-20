@@ -4,11 +4,11 @@
  "backfill": {
   "_comment": "Walking HEAD -> genesis, newest first, so every correction is read before the thing it corrects. 'cursor' is the OLDEST commit parsed so far; the next batch is the commits immediately older than it. Done when cursor == target.",
   "started_from_head": "bdd0790",
-  "cursor": "6d88bb7",
+  "cursor": "a69c791",
   "target": "d083cd1",
   "commits_total": 3669,
-  "commits_processed": 208,
-  "commits_remaining": 3461
+  "commits_processed": 258,
+  "commits_remaining": 3411
  },
  "incremental": {
   "_comment": "For runs AFTER the backfill completes. New commits land on top of a corpus that already holds all their history, so they are processed FORWARD, oldest-first, from this watermark to the new HEAD. A new commit that retracts something applies the retraction to the node that already exists - which is why forward is correct here and wrong for the backfill.",
@@ -16,7 +16,7 @@
   "watermark_date": "2026-08-20"
  },
  "phase": "2-traversal",
- "batch": 7,
+ "batch": 8,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -24,18 +24,18 @@
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": 10,
  "counts": {
-  "claims": 52,
-  "formulas": 71,
-  "steps": 32,
+  "claims": 55,
+  "formulas": 75,
+  "steps": 34,
   "objects": 20,
-  "concepts": 38,
+  "concepts": 41,
   "domains": 10,
   "regimes": 4,
-  "bridges": 10,
+  "bridges": 11,
   "questions": 3,
-  "literature": 1,
+  "literature": 3,
   "quarantined": 0,
-  "closed": 11
+  "closed": 12
  },
  "saturation": {
   "new_claims_last_batch": 4,

@@ -1,4 +1,38 @@
 {
+ "L.green_character_sums": {
+  "about": [
+   "C.gram_convexity",
+   "O.e_j"
+  ],
+  "as_of": "2026-08-19",
+  "provenance": [
+   {
+    "commit": "52805c6e",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND267_20260818.md"
+   }
+  ],
+  "scope": "Does the Green/character-sum literature give leverage on the coincidence count?",
+  "summary": "ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.mason_abc": {
+  "about": [
+   "C.vanishing_sums",
+   "O.K_kernel"
+  ],
+  "as_of": "2026-08-19",
+  "provenance": [
+   {
+    "commit": "44f43cb3",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND244_20260818.md"
+   }
+  ],
+  "scope": "Does Mason/abc bound the torsion support in the Ritt program?",
+  "summary": "VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies.",
+  "verdict": "NOT-FOUND"
+ },
  "L.prime_power_tiling": {
   "about": [
    "C.tiling_rigidity",

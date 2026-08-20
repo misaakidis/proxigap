@@ -35,6 +35,10 @@
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
  },
+ "C.delsarte_lp": {
+  "gloss": "linear and semidefinite programming bounds on packings in an association scheme; the standard tool for kissing-number-shaped questions",
+  "name": "Delsarte LP / SDP hierarchy"
+ },
  "C.entropy_census": {
   "gloss": "reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits",
   "name": "entropy counting of the census"
@@ -70,6 +74,10 @@
  "C.kummer": {
   "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",
   "name": "Kummer's theorem"
+ },
+ "C.lee_yang": {
+  "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
+  "name": "Lee-Yang transition"
  },
  "C.lucas": {
   "gloss": "C(m,j) is odd exactly when bits(j) are a submask of bits(m)",
@@ -126,6 +134,10 @@
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",
   "name": "the spectral gap of a Fourier window"
+ },
+ "C.sphere_packing": {
+  "gloss": "reading the census as a packing on the Johnson scheme, with kissing numbers and deep holes as the vocabulary",
+  "name": "the sphere-packing frame"
  },
  "C.spread_vs_cluster": {
   "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",

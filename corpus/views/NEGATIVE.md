@@ -7,6 +7,7 @@
 | standing | id | statement | via | killed by | successor/why |
 |---|---|---|---|---|---|
 | TERMINAL | K.coding.T4_holds_for_almost_every_prime | T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at mos | C.markov_prime_counting | bfc20210 | TRUE and verified, but it leads nowhere for the qu |
+| TERMINAL | K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit w | C.sphere_packing, C.delsarte_lp | bfc20210 | TRUE and exhaustively computed -- the LP, the SDP  |
 | REFUTED | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together  |  | bfc20210 | Superseded wholesale by the digital re-founding. S |
 | SUPERSEDED | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. |  | 9081877 | K.coding.keystone_must_be_exact |
 | REFUTED | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. |  | 9081877 | AUDIT finding F1: the figure was priced against th |

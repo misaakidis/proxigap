@@ -12,8 +12,9 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - holds when: exponential in n; 2^23.7 at n = 256
 - regimes: G.smooth
 - verified: Stirling
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -175,9 +176,22 @@ s^2 > n(s-1) is FALSE for every constant rate
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.census_exponent] via C.entropy_census
+  - [M.graham_sloane_window] via C.sphere_packing
 - `bfc20210` LANDING_DIGITAL.md
+- `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
+
+### `M.crystal_involutions`
+
+```
+exactly 129 crystals = antipode + 128 even reflections
+```
+- IDENTITY, PROVED
+- holds when: the involution inventory at the prize instance; ODD reflections die
+- regimes: G.prize
+- verified: 246, inventory completed
+- `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
 
 ### `M.digital_theorem`
 
@@ -202,8 +216,9 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.dirt_demand_26_4` — **SUPERSEDED**
@@ -375,6 +390,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.graham_sloane_window`
+
+```
+Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits
+```
+- INEQUALITY, PROVED
+- holds when: the sphere-packing framing of the census, at the prize instance
+- regimes: G.prize
+- verified: 274, provably
+- `f57d4b51` SHAPES_OF_THE_PRIZE.md
 
 ### `M.grain`
 
@@ -612,6 +638,17 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
   - [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.one_condition_one_rung`
+
+```
+one free condition = one rung
+```
+- IDENTITY, PROVED
+- holds when: the rung-1 half reduces to a single elementary inequality
+- regimes: G.smooth
+- verified: 278
+- `7c0f8fe8` notes/PRIZE_PROOF_ROUND278_20260818.md
+
 ### `M.one_rung`
 
 ```
@@ -621,8 +658,9 @@ safety at rung a propagates upward to every deeper radius (antitonicity)
 - holds when: machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack
 - regimes: G.smooth
 - verified: machine-checked antitonicity
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.memory_recursion] via C.antitonicity
+  - [M.one_condition_one_rung] via C.antitonicity
 - `3fd5a82f` notes/PRIZE_PROOF_ROUND389_20260819.md
 
 ### `M.one_surviving_term`
@@ -691,8 +729,9 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
@@ -742,6 +781,17 @@ a := s - kappa
 - regimes: G.general
 - verified: definitional
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.rung_is_eta_n`
+
+```
+rung a = eta * n
+```
+- DEFINITION, PROVED
+- holds when: TERMINOLOGY. The rung is the literature's gap-to-capacity eta, in integer units. The campaign introduced the NAME, not the object -- eta is ABF26's, and the integer index is nobody's
+- regimes: G.general
+- verified: checked against ABF26 itself
+- `e45f6e88` notes/NOTE_THE_RUNG_20260818.md
 
 ### `M.rung_value`
 

@@ -6,4 +6,6 @@
 
 | id | about | scope | verdict | as of |
 |---|---|---|---|---|
+| L.green_character_sums | C.gram_convexity, O.e_j | Does the Green/character-sum literature give leverage on the coincidence count? | NOT-FOUND | 2026-08-19 |
+| L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
 | L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k e | FOUND | 2026-08-20 |

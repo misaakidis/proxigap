@@ -426,3 +426,55 @@ fenced ANALOGY pointing at that verdict.
 lattice. R315 says the adjustment for factoring is exact, so this is an
 ISOMORPHISM rather than a resemblance, and it is the second genuinely deductive
 cross-domain bridge in the corpus.
+
+---
+
+## Batch 7 — `5ac03ff` (R287) → `a69c791` (R243) — 2026-08-20
+
+50 commits, the **sphere-packing / kissing-number / Delsarte era**.
+**+4 formulas, +3 claims, +2 literature records, +1 bridge, +3 concepts.**
+
+`batch.py next` now prints the advance command with the batch's oldest sha, and
+`advance` warns if it moved fewer than five commits — after batch 6's cursor was
+set to the batch's *newest* sha and moved one commit instead of fifty.
+
+### Forty rounds closed with a number
+
+`K.coding.combinatorial_packing_route_is_dead` is **TERMINAL** and covers the
+bulk of this range: Graham–Sloane pins the packing problem to a 3-bit window,
+leaving the route **short by 108.6 bits**, and the machinery agrees from every
+side — the full Delsarte LP on the signed-Johnson scheme (18 classes, exact orbit
+decomposition), the exact clique computation, and level-1 SDP which **is**
+Delsarte by Schrijver's identity.
+
+TERMINAL rather than REFUTED, and the distinction is the whole point: every one of
+those computations is correct and worth citing. What is dead is the *route*.
+`LANDING_DIGITAL` retires design/Fisher/Johnson counting as proved vacuous, so
+Gate 2 confirms the closure from the other end.
+
+### A terminology fact worth a node
+
+`M.rung_is_eta_n` — the rung is `eta * n`, the literature's gap-to-capacity in
+integer units. The campaign's own note is exact about it: **"we introduced the
+name, not the object"**; `eta` is ABF26's and the integer index is nobody's.
+Recorded because a corpus that cannot tell a coined name from a coined object
+will eventually claim credit for the wrong one.
+
+### Two `[NOT FOUND]`s with reasons
+
+- `L.green_character_sums` — the Green/character-sum literature gives **zero**
+  leverage, *for a nameable reason*: companion matrices are a conjugation, so the
+  machinery sees nothing the orbit structure already gives.
+- `L.mason_abc` — Mason/abc is **vacuous** here because torsion support defeats
+  it, so arrow B of the Ritt program dies while arrow A survives at rank ≥ log₃T.
+
+A negative with a mechanism is worth far more than a bare one, and both of these
+carry theirs.
+
+### And a physics bridge that is not decoration
+
+`K.physics.signs_vanish_at_a_lee_yang_point` (R284–285): the signs disappear
+exactly at `x = 1/2`, which is a **Lee–Yang transition**, and the campaign's
+weight `q = 0.5` sits on it. Banked as SHARED-MECHANISM rather than ANALOGY —
+this explains *why the half is the extremal point* rather than merely resembling
+a physical phenomenon.

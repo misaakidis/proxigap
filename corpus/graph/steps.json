@@ -601,5 +601,41 @@
   "via": [
    "C.antitonicity"
   ]
+ },
+ {
+  "from": [
+   "M.graham_sloane_window"
+  ],
+  "provenance": [
+   {
+    "commit": "f57d4b51",
+    "date": "2026-08-18",
+    "file": "SHAPES_OF_THE_PRIZE.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the packing frame reaches the same object and falls 108.6 bits short",
+  "via": [
+   "C.sphere_packing"
+  ]
+ },
+ {
+  "from": [
+   "M.one_condition_one_rung"
+  ],
+  "provenance": [
+   {
+    "commit": "7c0f8fe8",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND278_20260818.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_rung",
+  "verified_how": "one free condition per rung is what makes the ladder step uniform",
+  "via": [
+   "C.antitonicity"
+  ]
  }
 ]

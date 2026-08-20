@@ -129,6 +129,21 @@
   "type": "ANALOGY",
   "what": "The configuration read as a crystal: species, orders, partition functions, Bragg peaks, forbidden symmetries."
  },
+ "B.coding_physics.lee_yang": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "d3083dd5",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND284_20260818.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit is a quasicrystal's modular shadow."
+ },
  "B.coding_quantum.fri_is_qft": {
   "domains": [
    "D.coding",

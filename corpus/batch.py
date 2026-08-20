@@ -52,6 +52,9 @@ def cmd_next(n=25):
         out.append({"sha": sha[:7], "date": date, "subject": subj,
                     "files": files[:6], "n_files": len(files)})
     print(json.dumps(out, indent=1, ensure_ascii=False))
+    if out:
+        print(f"\n# advance to the OLDEST of these when done: "
+              f"python3 corpus/batch.py advance {out[-1]['sha']}")
 
 
 def cmd_body(sha):
@@ -63,12 +66,18 @@ def cmd_body(sha):
 def cmd_advance(sha):
     st = state()
     total = st["backfill"]["commits_total"]
+    before = st["backfill"]["commits_processed"]
     left = int(git("rev-list", "--count", sha).strip()) - 1
     st["backfill"]["cursor"] = sha[:7]
     st["backfill"]["commits_processed"] = total - left
     st["backfill"]["commits_remaining"] = left
+    moved = (total - left) - before
     st["batch"] = st.get("batch", 0) + 1
     put(st)
+    if moved < 5:
+        print(f"  !! WARNING: this advance moved only {moved} commit(s). "
+              f"`advance` takes the batch's OLDEST sha (the LAST row of "
+              f"`next`), not its newest.")
     print(f"cursor -> {sha[:7]}; processed {total - left}/{total}; "
           f"{left} remaining; batch {st['batch']}")
 

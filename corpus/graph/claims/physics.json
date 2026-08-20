@@ -1,0 +1,35 @@
+{
+ "K.physics.signs_vanish_at_a_lee_yang_point": {
+  "concepts": [
+   "C.lee_yang",
+   "C.information_crystal"
+  ],
+  "domains": [
+   "D.physics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.lee_yang"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "explains why the half is the extremal point rather than an arbitrary choice",
+  "provenance": [
+   {
+    "commit": "d3083dd5",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND284_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow.",
+  "status": "DERIV",
+  "verified_how": "284-285, analytic"
+ }
+}
