@@ -54,6 +54,12 @@ the fold-hash is collision-resistant modulo its own symmetries — measured *exa
 strata (every class rotation-closed; fibre exactly 8 at `t ≥ 5`). The Merkle chain M1–M6 is the
 new six-item compression; the open set contracts to **B46 + K3**.
 
+**Revision (h), same day.** Round 438 attacks M4: the collision dichotomy (B47, `[P+M]` sharp in
+both directions, no dihedral collisions), the horizon reversal (B48 — `g* = [Ẽ_T]_{<j}`, the key
+equation equivalent to the collision, M4 named as key-equation structure at capacity), and the
+**complement-inversion law** (B49 — deep streams are inverses of small complements; anchor
+transport dissolves at depth; base cases worked). M4's digit architecture assembled.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -526,7 +532,42 @@ all 15,900 classes rotation-closed; the deepest strata **exactly** collision-fre
 orbit unit with small multiplicity (level-down ties). K1 is this law's differential form (sign
 kernels), K6 its integral form (value collisions); K4/K5 are the same law with more windows.
 Proof mechanism: antichain digit-telescoping (B42) + Merkle readout (B5) level by level; base
-cases B34 and the measured-exact deep strata. ⟨R437 §3–4⟩
+cases B34 and the measured-exact deep strata. **Proof architecture (R438): digit 1 = complement
+ties (B49); digits ≥ 2 = the certificate-generator kernel (B34's machinery at index `j+1`);
+shallow strata fold until deep (B31); the base mechanism is proved.** ⟨R437 §3–4; R438⟩
+
+**B47 · The collision dichotomy** `[P + M]` A certificate collision means one member word has two
+witnesses: either **same-codeword** (excess agreement — a rung-`(2+ε)` event; fibres =
+`m`-supersets of the true disagreement set = whole-orbit multiplicities, counted by higher-rung
+families) or **two-codeword**, and then `c₁ − c₂` vanishes off `T ∪ T′`, forcing
+`|T∩T′| ≤ m−3`, with the **key equation** `V_{S₁}g₁ ≡ V_{S₂}g₂ (mod x^κ)`, `deg gᵢ = j−1`.
+Mechanism: A6, applied to the collision. `[M]` sharp in both directions at `n = 32` (R438 §6:
+`|T∩T′| > m−3` ⟹ same-cw 2/2; `≤ m−3` ⟹ two-cw 145/145; **no dihedral collision pairs,
+400/400** — the multiplicities are key-equation coincidences, not reflections). ⟨R438 §1, §6⟩
+
+**B48 · The horizon reversal** `[P]` `V_S*·V_T* ≡ 1 (mod x^n)` — the two locators are mutual
+inverses at the horizon, `V_T* = Ẽ_T` the locator stream. Reversing the division:
+`g* ≡ (1+γx^{j+1})Ẽ_T (mod x^{j+2})` with `deg g* ≤ j−1`, whose two overflow coefficients ARE the
+witness theory (`[x^j]`: the family condition; `[x^{j+1}]`: the certificate), whence
+**`g* = [Ẽ_T]_{<j}`** — B6 re-derived from the horizon in two lines (R7). The key equation is
+then *equivalent* to the collision — no extra linear content, as A15–A18 demand: the arithmetic
+decides. M4's classical name: **the structure of key-equation solutions at capacity**; the
+Euclid/Padé ladder is the tree. ⟨R438 §2⟩
+
+**B49 · The complement-inversion law** `[P]` Deep stratum ⟺ small address-complement
+`B = ℤ/h ∖ A`; mod 2, `Ẽ_A·Ẽ_B ≡ 1 + z^h`, so
+> `e_i(A) ≡ h_i(B) (mod 2)` — **the deep stream is the inverse of its small complement's
+> stream**, an *anchored* object in `~|B|` parameters: anchor transport dissolves at depth —
+> which is exactly where M4 is measured exact (R437). *The deep configuration is its complement
+> seen from the horizon* (R7 realized).
+
+Base cases: `|B| = 1` — no family members at all (`e_j ≡ x^{jb} ≠ 0`), and ties force `b = b′`
+(one of `j, j+1` is odd, hence invertible mod the 2-power) `[P]`. `|B| = 2` — `h_j(B)` is an
+arithmetic progression of `j+1` monomials with step `d`; membership at the crystal pencil forces
+`v₂(d) ≥ k−ℓ` (**the missing addresses must be 2-adically deep neighbours** — stratum
+emptiness/population is a tree-depth condition on the complement, consistent with the empty
+`t = 7` at `n = 32`) `[P]`; the collision classification is dilated-interval parity combinatorics
+via B36 `[route, finite]`. ⟨R438 §3–4⟩
 
 **B44 · The reflection stratum at the crystal pencil** `[P for count; route for image]`
 part2 `thm:middle` — proved there, **dropped in the carry-grading transition, restored here**: a
