@@ -804,7 +804,10 @@ an average over fields.
 That is why `K.coding.T4_holds_for_almost_every_prime` is TERMINAL rather than
 live, and the two are now linked. I first drew that edge as `contradicts`, which
 is wrong — the theorem is *true*. What reading A bounds is its **sufficiency**.
-Re-drawn as `refines` with the distinction spelled out in the edge's `under`.
+Re-drawn — and the *second* attempt was wrong too: `refines` is a support edge, and
+the linter refused a LIVE node leaning on a TERMINAL one. Correct on the third try:
+the edge belongs on the **closed** node, pointing at the reason it is closed. T4
+now carries `about → reading A`, and its `why_closed` names the claim.
 
 Getting this wrong in the other direction is how a corpus ends up either deleting
 a correct theorem or quietly treating it as a proof.
