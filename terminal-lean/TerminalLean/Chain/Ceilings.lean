@@ -38,17 +38,25 @@ previous power of two is **not attacked** and the next one **fails the census**,
 so `256` is the only length at which the question is live.
 -/
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
+import TerminalLean.Instance
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
 
 namespace TerminalLean.Chain
+
+open TerminalLean
 
 /-! ### C9 — the four ceilings at `(n, ρ, Q, E) = (256, ½, 255, 128)` -/
 
 set_option maxRecDepth 8000 in
 /-- **C9, collapse row.**  `log₂ C(n, s) < Q` at `s = 130`: the pigeonhole of
 A13 has room, so `ε_pg = ε_ca` with no proximity loss.  (CHAIN's `251.63 < 255`;
-the leading-order form `n ≤ Q/H(ρ)` reads `256 ≤ 255` and is *false*.) -/
+the leading-order form `n ≤ Q/H(ρ)` reads `256 ≤ 255` and is *false*.)
+
+*Redundancy note.*  This is C9's **nominal** form (`Q = 255`).  The row is
+already discharged *robustly* — for every admissible `p`, at every threshold —
+by the pre-existing `Obligations.choose_lt_card` (`C(256,s) < p`), which is
+what `Obligations.certified_collapse` actually uses. -/
 theorem ceiling_collapse : Nat.choose 256 130 < 2 ^ 255 := by
   rw [Nat.choose_eq_descFactorial_div_factorial]
   decide
@@ -57,7 +65,11 @@ set_option maxRecDepth 8000 in
 /-- **C9, census row.**  `log₂ C(h, m/2) ≤ A` at `h = 128`, `m/2 = 63`,
 `A = 127`: the antipodal enumerator of B15 fits inside the allowance, so safety
 at rung 2 is *conceivable*.  (CHAIN's `124.15 ≤ 127`; the leading-order form
-reads `256 ≤ 254` and is *false*.) -/
+reads `256 ≤ 254` and is *false*.)
+
+*Robustness.*  `2^A` here is the nominal `2^127`; the true allowance is
+`p/2^128 > 2^126`.  `census_within_allowance` below states the row against the
+actual allowance, for every admissible prime. -/
 theorem ceiling_census : Nat.choose 128 63 < 2 ^ 127 := by
   rw [Nat.choose_eq_descFactorial_div_factorial]
   decide
@@ -119,6 +131,24 @@ theorem census_margin_lt_three : 4 * Nat.choose 128 63 < 2 ^ 127 := by
 theorem census_margin_gt_two : 2 ^ 126 < 4 * Nat.choose 128 63 := by
   calc (2 : ℕ) ^ 126 = 4 * 2 ^ 124 := by norm_num
     _ < 4 * Nat.choose 128 63 := by exact (Nat.mul_lt_mul_left (by norm_num)).2 census_lower
+
+/-- **The census row against the real allowance.**  For *every* admissible
+prize field — not just the nominal `Q = 255` — the antipodal enumerator
+`Ξ₀ = C(h, m/2) = C(128,63)` is **within** the allowance `ε*·|𝔽| = p/2^128`:
+
+`2^128 · C(128,63) ≤ p`.
+
+This is C9's census row in the library's own predicate, and it is the precise
+sense in which "safety at rung 2 is conceivable" at the prize.  It does *not*
+say safety holds: by C7's R435 amendment the family-level budget also has to
+absorb `log₂(1+Θ)`, and B44 puts `≈ 6` bits there against the `2`-to-`3` bits
+of headroom bracketed above. -/
+theorem census_within_allowance (P : PrizeField) :
+    P.WithinAllowance (Nat.choose 128 63) := by
+  refine le_trans ?_ (le_of_lt P.lower)
+  calc 2 ^ 128 * Nat.choose 128 63 ≤ 2 ^ 128 * 2 ^ 125 :=
+        Nat.mul_le_mul_left _ (le_of_lt census_upper)
+    _ ≤ 2 ^ 254 := by norm_num
 
 /-! ### C10 — the octave, at this calibration
 

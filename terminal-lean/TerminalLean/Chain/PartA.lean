@@ -39,6 +39,7 @@ constrain the method: the census must be **exact** and it must be
 -/
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.MCA
+import TerminalLean.Instance
 import Mathlib.Data.Nat.Choose.Basic
 
 namespace TerminalLean.Chain
@@ -110,31 +111,56 @@ theorem exists_capacity_threshold (C : Submodule F (ι → F)) (f₁ f₂ : ι �
 set_option maxRecDepth 8000 in
 /-- **A15 · vacuity I.**  At the prize instance the *only* domain-free bound —
 `|Bad| ≤ C(n, s)` (`Filtration.ncard_certifiedSet_le_choose`) — is
-`C(256,130) ≈ 2^251.6`, against an allowance of `≈ 2^127`.  It exceeds the
-allowance by more than 124 bits: **at the answer point the pigeonhole says
-nothing.** -/
-theorem pigeonhole_vacuous : 2 ^ 127 < Nat.choose 256 130 := by
+`C(256,130) ≈ 2^251.6`, while the allowance `ε*·|𝔽| = p/2^128` is below `2^128`
+for every admissible `p`.  So the bound overshoots by more than 123 bits:
+**at the answer point the pigeonhole says nothing.**
+
+Stated against `2^128` rather than the nominal `2^A = 2^127`, so that it is
+independent of where `p` sits in `(2^254, 2^256)`. -/
+theorem pigeonhole_vacuous : 2 ^ 128 ≤ Nat.choose 256 130 := by
   rw [Nat.choose_eq_descFactorial_div_factorial]
   decide
+
+/-- **A15 in the library's own terms.**  The pigeonhole bound *exceeds the
+allowance* at the prize's answer threshold, for every admissible prime: it is
+on the attack side of `WithinAllowance`, hence useless for safety. -/
+theorem pigeonhole_exceedsAllowance (P : PrizeField) :
+    P.ExceedsAllowance (Nat.choose 256 130) :=
+  lt_of_lt_of_le P.upper
+    (by calc (2 : ℕ) ^ 256 = 2 ^ 128 * 2 ^ 128 := by norm_num
+      _ ≤ 2 ^ 128 * Nat.choose 256 130 := Nat.mul_le_mul_left _ pigeonhole_vacuous)
 
 /-! ### A16 — overlap counting is vacuous, at every rate -/
 
 /-- **A16 · vacuity II, parametrically.**  Non-correlation bounds the pairwise
 intersection of two witnesses only by `s − 1`, while the Fisher/Johnson double
-count needs `s²/n > s − 1`.  Writing `s = t + 1`, at every rate `≤ 1/2`
-(`2s ≤ n`) and every `s ≥ 3` the *reverse* inequality holds:
+count needs `s²/n > s − 1`.  For **every** threshold `2 ≤ s ≤ n − 2` (`n ≥ 5`)
+the *reverse* inequality holds:
 
 `s² < n(s − 1)`.
 
 So the double count's hypothesis fails outright — **no design-theoretic
-argument can finish**, at any constant rate and any large length.  (CHAIN A16;
-A17 explains why: for random `s`-sets the expected overlap is exactly `s²/n`,
-so at capacity the second moment forbids nothing.) -/
-theorem overlap_counting_vacuous {n t : ℕ} (hn : 2 * (t + 1) ≤ n) (ht : 2 ≤ t) :
-    (t + 1) * (t + 1) < n * t := by
-  nlinarith
+argument can finish**, at any rate and any length.  This is CHAIN A16's "at
+every rate", and the range is *sharp*: at `s = n − 1` the inequality reverses
+(`(n−1)² > n(n−2)`).  The prize's answer threshold `s = 130`, `n = 256` is
+comfortably inside.
 
-/-- **A16 at the prize instance.**  `s = 130`, `n = 256`: `16900 < 33024`. -/
-theorem overlap_counting_vacuous_prize : 130 * 130 < 256 * (130 - 1) := by decide
+(CHAIN A17 explains why: for random `s`-sets the expected overlap is exactly
+`s²/n`, so at capacity the second moment forbids nothing.) -/
+theorem overlap_counting_vacuous {n s : ℕ} (hn : 5 ≤ n) (hs : 2 ≤ s) (hsn : s + 2 ≤ n) :
+    s * s < n * (s - 1) := by
+  obtain ⟨t, rfl⟩ : ∃ t, s = t + 1 := ⟨s - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  rcases Nat.lt_or_ge t 2 with h | h
+  · have ht : t = 1 := by omega
+    subst ht
+    omega
+  · have hnt : t + 3 ≤ n := by omega
+    nlinarith [Nat.mul_le_mul_right t hnt]
+
+/-- **A16 at the prize instance**, as an instance of the parametric statement:
+`s = 130`, `n = 256`, `16900 < 33024`. -/
+theorem overlap_counting_vacuous_prize : 130 * 130 < 256 * (130 - 1) :=
+  overlap_counting_vacuous (by norm_num) (by norm_num) (by norm_num)
 
 end TerminalLean.Chain
