@@ -28,6 +28,7 @@ integer.  What the file states twice under two names is one constant.
 -/
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.Chain.CarryCount
+import TerminalLean.Chain.Digital
 
 namespace TerminalLean.Chain
 
@@ -130,5 +131,70 @@ theorem card_crystal_compl {r : ℕ} (hr : r ≤ Fintype.card K) :
     (crystal (Fintype.card K - r) : Finset (Finset (K × Bool))).card
       = (crystal r : Finset (Finset (K × Bool))).card := by
   rw [card_crystal, card_crystal, Nat.choose_symm hr]
+
+/-! ### Reduction only *adds* solutions — the prime-side risk is one-directional
+
+Because `crystal_subset_cellFamily` needs **no hypothesis on the ring**, it holds
+over `𝔽_p` verbatim (`μ_n ⊆ 𝔽_p^×` with `n ∣ p−1` gives `x^{c+h} = −x^c`, which
+is all B13 uses).  Together with `cellFamily_subset_map` below — a vanishing in
+`ℤ[ζ_n]` reduces to a vanishing mod `𝔭` — the two bounds on the mod-`p` family
+are **asymmetric**:
+
+```text
+  LOWER   |ℱ_j^(p)| ≥ |ℱ_j^(0)| ≥ Ξ₀ = C(h, m/2)     unconditional, no cleanness
+  UPPER   |ℱ_j^(p)| ≤ |ℱ_j^(0)|                       only under cleanness
+```
+
+Safety needs the **upper** one.  So the whole prime-side risk points one way, and
+K3's operative content is *"no **new** solutions mod `𝔭`"* — a strictly stronger
+reading than "the reduction is faithful", and the one that matters: an accident
+that *adds* family members is dangerous and is invisible to C4's weight floor,
+while one that *removes* image values is harmless (and coexists with primes that
+are clean in C2's sense).
+
+The lower bound is therefore a **free correctness test**: any census measurement
+coming in below `C(h, m/2)` at an odd pencil is a bug, in the code or in the
+model.  *(Checked at `n = 16`, `κ = 4`, `m = 10`: crystal `C(8,5) = 56`,
+char-0 `|ℱ₁| = 56` — the family **is** the crystal there — and the rows for
+`p = 17, 97, 193, 257` are `472, 136, 72, 56`, the last attaining the bound.
+No entry, at any index or prime, falls below characteristic zero.)* -/
+
+omit [DecidableEq K] [Fintype K] [DecidableEq R] in
+theorem ptOf_map {S : Type*} [CommRing S] (φ : R →+* S) (β : K → R) (p : K × Bool) :
+    φ (ptOf β p) = ptOf (fun k => φ (β k)) p := by
+  obtain ⟨k, b⟩ := p
+  cases b <;> simp [ptOf]
+
+omit [DecidableEq K] in
+/-- **Reduction adds, never removes.**  A ring homomorphism carries solutions to
+solutions, so the family can only grow: `ℱ_j(β) ⊆ ℱ_j(φ ∘ β)`.  With
+`φ : ℤ[ζ_n] ↠ 𝔽_p` this is the unconditional half of the prime-side
+comparison — no cleanness, no genericity, no hypothesis on `p`. -/
+theorem cellFamily_subset_map {S : Type*} [CommRing S] [DecidableEq S] (φ : R →+* S)
+    (β : K → R) (m j : ℕ) :
+    cellFamily β m j ⊆ cellFamily (fun k => φ (β k)) m j := by
+  intro T hT
+  rw [cellFamily, Finset.mem_filter] at hT ⊢
+  refine ⟨hT.1, ?_⟩
+  have hfun : (fun c => φ (ptOf β c)) = ptOf (fun k => φ (β k)) := funext (ptOf_map φ β)
+  have h := esymmOn_map φ (ptOf β) T j
+  rw [hfun, hT.2, map_zero] at h
+  exact h.symm
+
+omit [DecidableEq K] in
+theorem card_cellFamily_le_map {S : Type*} [CommRing S] [DecidableEq S] (φ : R →+* S)
+    (β : K → R) (m j : ℕ) :
+    (cellFamily β m j).card ≤ (cellFamily (fun k => φ (β k)) m j).card :=
+  Finset.card_le_card (cellFamily_subset_map φ β m j)
+
+omit [DecidableEq R] in
+/-- **The unconditional lower bound, after reduction.**  `Ξ₀ = C(h, m/2)` bounds
+the family below over the *target* ring too — the crystal survives any
+reduction, so no cleanness hypothesis is needed on this side.  This is the free
+correctness test described above. -/
+theorem card_crystal_le_cellFamily_map {S : Type*} [CommRing S] [DecidableEq S]
+    (φ : R →+* S) (β : K → R) (r i : ℕ) :
+    Nat.choose (Fintype.card K) r ≤ (cellFamily (fun k => φ (β k)) (2 * r) (2 * i + 1)).card :=
+  card_crystal_le_cellFamily _ r i
 
 end TerminalLean.Chain
