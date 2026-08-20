@@ -65,7 +65,7 @@ This is the real risk and it deserves a mechanism, not a promise. **Provenance e
 claim was made. It says nothing about whether it is true.** A commit message is a self-report
 written by whoever was mid-thought at the time; the program's worst errors — targeting the wrong
 object, an incomplete understanding stated confidently — were all committed in exactly that voice.
-Four gates, in order.
+Five gates, in order.
 
 ### Gate 0 — the commit is a pointer, never a source
 
@@ -76,10 +76,10 @@ overconfidence lives.
 
 ### Gate 1 — the object gate: no claim without a defined object
 
-A claim cannot be written until its object exists in `graph/objects.json` **with a type
-signature whose source is a definition found in the repo** — not inferred from how the object was
-used. If the definition cannot be located, the claim does not enter the graph; it goes to
-`quarantine.json` with the question that would resolve it.
+A claim cannot be written until its object exists in `graph/objects.json` with a type signature
+and a `defined_at` citation. The citation is **graded, not gated** (Part IIIc §3): a hard
+"formal definition or nothing" rule would quarantine most of a program whose objects were built
+up informally across 2145 notes, and a gate that blocks everything gets quietly relaxed.
 
 ```yaml
 id: O.delta_star.LD
@@ -88,9 +88,15 @@ signature:
   returns: "radius, as a fraction of n"
   NOT: "the MCA threshold — that is O.delta_star.MCA and is strictly smaller"
 defined_at: {commit: ..., file: ..., anchor: ...}     # required
+definition_quality: FORMAL                            # FORMAL | WORKING | INFERRED
 kin: [O.delta_star.MCA]
 separation: "2^128.8 at rate 1/2 on the level-4096 coset family"
 ```
+
+If no citation at all can be found, the claim does not enter the graph — it goes to
+`quarantine.json` with the question that would resolve it. If only a usage can be found, the
+object is registered `INFERRED` and **every claim about it is flagged**, because that is where
+wrong-object errors will be hiding.
 
 This is aimed squarely at "we were targeting the wrong object". In v1 objects were minted as bare
 strings on the fly, so a wrong-object claim entered silently and was caught by hand months later.
@@ -354,13 +360,113 @@ result with independent paths marked.
 
 ---
 
+## Part IIIc — Schema decisions that are easy to get wrong
+
+### 1. If it can be written as an equation, it is a FORMULA — not a claim about a formula
+
+The dangerous ambiguity: is *"δ\* = (n−κ−2)/n is the answer point [PROVED]"* a claim, or a
+formula? If both, every formula grows a shadow claim and the corpus doubles for nothing.
+
+**Rule.** A `FORMULA` carries a `status`, so *the formula node with `status: PROVED` is already
+the whole statement.* No claim is minted for it. `CLAIM` is reserved for assertions **not
+reducible to an equation**: scope and closure statements (*"the attack side is finished at every
+rate"*), negative results about techniques, program-level facts, interpretations.
+
+A claim `states` a formula only when it says something the formula does not — e.g. that it is the
+*only* remaining obligation, or that it is what a competing approach fails to reach.
+
+### 2. `REGIME` — a named parameter setting, because scope errors are this program's signature
+
+`holds_when` as free text is unqueryable, and scope is exactly where this program's errors live.
+`LANDING_DIGITAL` §2 warns in its own voice: *"the reduction … is a pigeonhole needing C(n,s) <
+|F|. In the application's parameter range this holds at rate 1/2 and not below; treat it as a
+hypothesis, not a footnote."* The history carries the same lesson — *"rate scope flagged (collapse
+pigeonhole only at rate 1/2)"*.
+
+```yaml
+id: G.prize
+name: "the prize instance"
+params: {n: "2^20", field: "2^256", eps_star: "2^-128", rate: "1/2", kappa: 524288}
+parent: G.rate_half
+```
+
+Regimes nest (`G.general` ⊃ `G.smooth_domain` ⊃ `G.rate_half` ⊃ `G.prize`). Every formula and
+claim declares `holds_in: [G.…]` alongside its free-text `holds_when`. Two queries this unlocks
+and nothing else does: *"what do we know at the prize instance?"* and *"which results are being
+used outside the regime they were proved in?"* — the second is a lint check.
+
+### 3. Object definitions are graded, not gated
+
+A hard "no claim without a formal definition" gate would quarantine most of a program whose
+objects were built up informally across 2145 notes — and a gate that blocks everything gets
+quietly relaxed, which is worse than one that grades. So `defined_at` cites the best available
+statement, with:
+
+`definition_quality: FORMAL` (a real definition) · `WORKING` (a usable characterisation) ·
+`INFERRED` (reconstructed from usage — **flags every claim about it**).
+
+`INFERRED` objects are visible in a view of their own. That is where wrong-object errors will be
+hiding, and naming them beats pretending the registry is clean.
+
+### 4. Literature sweeps, and `[NOT FOUND]` as a positive result
+
+There are 35+ literature sweeps in this repo and the `[NOT FOUND]` verdicts are the valuable
+half: each is evidence that a tool *does not exist*, which is what a referee asks and what the
+next person re-searches from scratch. They get an evidence kind, attached to the question or
+concept they were searching on behalf of:
+
+```yaml
+evidence:
+  - kind: LITERATURE
+    commit: ...
+    query:   "subgroup Hua / tower-EC / FF Bourgain–Demeter decoupling"
+    verdict: NOT-FOUND          # FOUND | NOT-FOUND | PARTIAL
+    note:    "MM partial FOUND; the three targets absent as of 2026-08"
+```
+
+### 5. `payoff` restored; `volatility` derived, not stored
+
+`payoff` — what the result *buys* (`104 → 74` queries at 100 bits; `15–27%` recovery of the
+factor 2) — is the only field that indexes mathematics by consequence, and with prose citing ids
+a corrected number propagates by construction. Kept, optional.
+
+`volatility` was v1's other good idea (*"a claim that has reversed three times is different
+evidence from one that has never moved, even at identical status"*) but it was **stored**, so it
+drifted. Here it is **computed**: the length of the supersession chain behind a node. Sort the
+frontier by it descending and you get the list of things not to build on yet.
+
+### 6. Deductive edges carry provenance; organisational edges do not
+
+Generalising the derivation-step decision: **any edge asserting a deduction is itself an
+assertion that can be wrong**, so `derives-from`, `implies`, `bounds`, `equivalent-to` and
+`contradicts` require `provenance` + `standing` + `verified_how`. Organisational edges — `about`,
+`lives-in`, `states`, `uses` — do not; they are filing, not reasoning.
+
+### 7. Required core vs optional enrichment
+
+Every required field is a tax paid a thousand times. The required core is deliberately small, and
+a batch may move at core speed; enrichment happens in the sweeps.
+
+| | required at write time | enrichment |
+|---|---|---|
+| `CLAIM` | `statement`, `status`, `standing`, `object`, `domains`, `provenance`, `verified_how` | `concepts`, `payoff`, `holds_in`, `precise` |
+| `FORMULA` | `expr`, `kind`, `status`, `standing`, `holds_when`, `symbols`, `provenance`, `verified_how` | `latex`, `holds_in`, `payoff`, `canonical` |
+| `step` | `from`, `to`, `via`, `provenance`, `standing` | `introduces_hypothesis`, `verified_how` |
+| `OBJECT` | `signature`, `defined_at`, `definition_quality` | `NOT`, `kin`, `separation` |
+
+Nothing else is mandatory. If a batch cannot fill a required field, the item goes to quarantine —
+that is the field's purpose.
+
+---
+
 ## Part IV — Schema
 
 | type | id | notes |
 |---|---|---|
 | `DOMAIN` | `D.statmech` | a scientific field. Closed set, budget ~12 |
-| `OBJECT` | `O.delta_star.LD` | typed, with `defined_at`. Budget ~80 |
-| `CONCEPT` | `C.fold` | a reusable mechanism/technique/idea. Budget ~100 |
+| `REGIME` | `G.prize` | a named parameter setting; nests. Budget ~15 |
+| `OBJECT` | `O.delta_star.LD` | typed, with graded `defined_at`. Budget ~80 |
+| `CONCEPT` | `C.fold` | a reusable mechanism/technique/idea, **including literature techniques that were tried**. Budget ~100 |
 | `FORMULA` | `M.answer_point` | an identity/equation/relation. Typed symbols, mandatory `holds_when`. Budget ~250 |
 | `CLAIM` | `K.<domain>.<slug>` | the atom |
 | `BRIDGE` | `B.<domA>.<domB>.<slug>` | typed cross-domain link |
@@ -407,7 +513,12 @@ scale, the verdict — and neither gets nodes. **Nothing is re-run.**
     hold `PROVED`/`THM` status. The linter downgrades and flags it rather than waiting to be told.
 15. No `LIVE` node derives from, substitutes into, or is supported by a `REFUTED`, `SUPERSEDED`,
     or `UNVERIFIED` one.
-16. Registry budgets not exceeded without an explicit consolidation pass.
+16. **Regime containment:** a node may not be used as support outside the regime it holds in,
+    unless an edge states the widening and carries its own provenance. *(the scope error this
+    program makes most often)*
+17. Every deductive edge (`derives-from`, `implies`, `bounds`, `equivalent-to`, `contradicts`)
+    carries `provenance` and `standing`.
+18. Registry budgets not exceeded without an explicit consolidation pass.
 
 ---
 
@@ -519,7 +630,7 @@ corpus/
   STATE.json      the cursor
   LOG.md          per-batch decision log
   graph/
-    domains.json  objects.json  concepts.json
+    domains.json  regimes.json  objects.json  concepts.json
     formulas/<area>.json    the mathematics: identities, equations, relations
     bridges.json  questions.json  quarantine.json
     claims/<domain>.json
@@ -534,7 +645,9 @@ corpus/
 `ask` (the RAG entry point: free text → claims, objects, concepts, bridges, closed routes, ranked,
 with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicate refusal) ·
 `update_claim` · `add_link` · `remove_link` · `supersede` · `refute` · `quarantine` ·
-`resolve_claim` · `object_forms` · `domain_map` · `concept` · `bridges` · `provenance` ·
+`resolve_claim` · `object_forms` · `domain_map` · `regime` (everything holding at a parameter
+setting, and everything used outside the regime it was proved in) · `concept` · `bridges` ·
+`provenance` ·
 `at_commit` · `contradictions` · `frontier` · `negative_ledger` · `lint_ledger`.
 
 For the mathematics: `add_formula` · `get_formula` · `search_formulas` (by symbol, object, or
