@@ -179,6 +179,30 @@
   },
   "verified_how": "four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal"
  },
+ "M.fibre_degeneracy": {
+  "area": "census",
+  "expr": "D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the crystal's own kissing pair; this collapse is what produces the 3^{n/4} in the ladder count",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "59167b56",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND365_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "ladder": "O.ladder"
+  },
+  "verified_how": "365"
+ },
  "M.four_ceilings": {
   "area": "census",
   "expr": "collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q",
@@ -231,6 +255,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3c92eaea",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_357_363_20260819.md"
    }
   ],
   "read_depth": "NOTE",
@@ -255,7 +284,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs",
+  "holds_when": "the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs. Exact, but NOT the census maximum -- middle-e monomial pencils exceed it (K.coding.antipodal_pencil_is_not_extremal), which is the whole ladder-vs-crystal correction",
   "kind": "IDENTITY",
   "provenance": [
    {
@@ -263,6 +292,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "59167b56",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND365_20260819.md"
    }
   ],
   "read_depth": "NOTE",
@@ -366,6 +400,33 @@
    }
   },
   "verified_how": "one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)"
+ },
+ "M.pencil_realization": {
+  "area": "census",
+  "expr": "a monomial pencil's bad set is exactly the set of distinct e_j values on the complement",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "monomial pencils; makes the census a count of distinct symmetric-function values",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "5e75c05b",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND361_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "proved, 10/10 against brute force"
  },
  "M.phase_boundary": {
   "area": "census",

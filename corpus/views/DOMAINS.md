@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 28 claim(s)
+- 31 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 7 claim(s)
+- 8 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -37,7 +37,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 5 claim(s)
+- 6 claim(s)
 
 ## Regimes
 

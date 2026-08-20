@@ -50,6 +50,7 @@
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+| M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
@@ -88,12 +89,14 @@
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
 | M.census_exponent | X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d)) | PROVED | LIVE |
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
+| M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.antipodal_pencil_is_not_extremal | The antipodal pencil is NOT the census extremal: monomial pencils reading the middle symme | MEASURED | LIVE |
 | K.coding.bound_is_domain_invariant | The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) con | PROVED | LIVE |
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal | MEASURED | LIVE |
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
@@ -184,6 +187,8 @@
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+| M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
+| M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 
 **Claims**
@@ -205,6 +210,7 @@
 |---|---|---|---|
 | K.coding.eps_ca_is_the_pigeonhole | eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement i | PROVED | LIVE |
 | K.coding.no_purely_digital_eps_bound | No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains n | PROVED | LIVE |
+| K.coding.pigeonhole_collapse_machine_checked | The proximity-gap dichotomy is machine-checked: a close set is either everything or exactl | THM | LIVE |
 
 ## `O.eps_mca` — the mutual-correlated-agreement error eps_mca
 
@@ -282,6 +288,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
+| M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.ladder_count | \|ladder\| = (3^{n/4} - 1)/2 | PROVED | LIVE |
 | M.ladder_exponent | Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free | PROVED | LIVE |
 
@@ -317,6 +324,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.one_rung_suffices | Safety propagates upward from a single rung, so the safety half needs exactly one grid poi | THM | LIVE |
+| K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equall | PROVED | LIVE |
 
 ## `O.witness` — a witness set S
 

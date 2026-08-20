@@ -473,5 +473,60 @@
   "via": [
    "C.markov_prime_counting"
   ]
+ },
+ {
+  "from": [
+   "M.fibre_degeneracy"
+  ],
+  "provenance": [
+   {
+    "commit": "59167b56",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND365_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ladder_count",
+  "verified_how": "the 4-to-3 collapse per pair is the 3 in 3^{n/4}",
+  "via": [
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.pencil_realization"
+  ],
+  "provenance": [
+   {
+    "commit": "5e75c05b",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND361_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_map",
+  "verified_how": "the bad set is the image of one symmetric function",
+  "via": [
+   "C.monomial_pencil"
+  ]
+ },
+ {
+  "from": [
+   "M.peeling"
+  ],
+  "provenance": [
+   {
+    "commit": "85026ce2",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND369_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.norm_vanishing",
+  "verified_how": "peeling grades the family by pair-free core",
+  "via": [
+   "C.peeling",
+   "C.pair_free"
+  ]
  }
 ]

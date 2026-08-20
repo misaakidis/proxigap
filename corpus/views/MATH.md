@@ -13,7 +13,7 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - regimes: G.smooth
 - verified: Stirling
 - derivations: 1 path(s), **1 independent**
-  - [M.census_exponent] via C.entropy_census → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -139,8 +139,9 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - holds when: rung-2 pencils; the bad set is the image of one map on one locus
 - regimes: G.smooth
 - verified: stated as [P]
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.window_moments] via C.entropy_census
+  - [M.pencil_realization] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.counting_vacuous`
@@ -244,6 +245,17 @@ F_j = empty set for every even j
   - [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.exotic_dichotomy`
+
+```
+K(mu_n) has exotics  <=>  n has at least 3 distinct prime factors
+```
+- EQUATION, PROVED
+- holds when: the kernel of vanishing sums; at n = 2^k there are NO exotics, which is why the 2-power case is the clean one
+- regimes: G.general
+- verified: 356-A gives an explicit line-free construction for every such n; the odd 3-prime case settled at r=105 with a minimal size-14 certificate verified three ways
+- `5db284b0` INFORMATION_CRYSTALS.md
+
 ### `M.expected_overlap`
 
 ```
@@ -254,6 +266,17 @@ E[overlap] = s^2/n for random sets of size s
 - regimes: G.general
 - verified: elementary
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.fibre_degeneracy`
+
+```
+D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3
+```
+- IDENTITY, PROVED
+- holds when: the crystal's own kissing pair; this collapse is what produces the 3^{n/4} in the ladder count
+- regimes: G.smooth
+- verified: 365
+- `59167b56` notes/PRIZE_PROOF_ROUND365_20260819.md
 
 ### `M.field_requirement`
 
@@ -313,6 +336,7 @@ g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4
 - regimes: G.smooth
 - verified: grain measured 4/4 at every order tested
 - `bfc20210` LANDING_DIGITAL.md
+- `3c92eaea` SYNTHESIS_SESSION_357_363_20260819.md
 
 ### `M.half_adder`
 
@@ -394,7 +418,7 @@ solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the short
 - regimes: G.smooth
 - verified: proved, verified 400/400
 - derivations: 1 path(s), **1 independent**
-  - [M.norm_vanishing] via C.spectral_gap,C.pair_free
+  - [M.peeling] via C.peeling,C.pair_free → [M.norm_vanishing] via C.spectral_gap,C.pair_free
 - `f72ef872` notes/PRIZE_PROOF_ROUND406_20260820.md
 
 ### `M.kummer_mask`
@@ -414,10 +438,13 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 |ladder| = (3^{n/4} - 1)/2
 ```
 - IDENTITY, PROVED
-- holds when: the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs
+- holds when: the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs. Exact, but NOT the census maximum -- middle-e monomial pencils exceed it (K.coding.antipodal_pencil_is_not_extremal), which is the whole ladder-vs-crystal correction
 - regimes: G.smooth
 - verified: exact and classical: the 2-power case of the classification of vanishing sums of roots of unity
+- derivations: 1 path(s), **1 independent**
+  - [M.fibre_degeneracy] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
+- `59167b56` notes/PRIZE_PROOF_ROUND365_20260819.md
 
 ### `M.ladder_exponent`
 
@@ -507,6 +534,8 @@ e(x) e(-x) = P(x^2)
 - holds when: norm-vanishing characterises the pair-free / scheduled shape
 - regimes: G.smooth
 - verified: R402: halves the Keystone by one line
+- derivations: 1 path(s), **1 independent**
+  - [M.peeling] via C.peeling,C.pair_free
 - `09185e28` notes/PRIZE_PROOF_ROUND402_20260820.md
 
 ### `M.octave`
@@ -556,6 +585,28 @@ ord_u(x^c - 1) = lowbit(c)
 - regimes: G.smooth
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.peeling`
+
+```
+e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F)
+```
+- IDENTITY, PROVED
+- holds when: X the antipodal pairs, F the pair-free core; fibres EVERY family over its pair-free cores
+- regimes: G.smooth
+- verified: 369
+- `85026ce2` notes/PRIZE_PROOF_ROUND369_20260819.md
+
+### `M.pencil_realization`
+
+```
+a monomial pencil's bad set is exactly the set of distinct e_j values on the complement
+```
+- IDENTITY, PROVED
+- holds when: monomial pencils; makes the census a count of distinct symmetric-function values
+- regimes: G.smooth
+- verified: proved, 10/10 against brute force
+- `5e75c05b` notes/PRIZE_PROOF_ROUND361_20260819.md
 
 ### `M.phase_boundary`
 

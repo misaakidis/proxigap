@@ -32,6 +32,71 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime, and the prize is posed at a named field. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.antipodal_pencil_is_not_extremal": {
+  "concepts": [
+   "C.monomial_pencil",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "5acfd58d",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "5acfd58d",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_count",
+    "under": "the ladder count is EXACT and stays live -- what this narrows is its ROLE: it is the antipodal pencil's count, not the census maximum"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2414153",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "the census extremal over monomial pencils, against the antipodal image",
+    "null": "the antipodal (ladder) count (3^{n/4}-1)/2",
+    "scale": "n = 32; small-p background 480 vs predicted 471",
+    "verdict": "the antipodal image is exactly 3280 = (3^8-1)/2 as predicted, but middle-e monomial pencils exceed it -- so the ladder is not the maximum"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "this is the overturning that made the census the CRYSTAL rather than the LADDER, and it is why the margin fell from ~17.5 bits to ~2.4",
+  "provenance": [
+   {
+    "commit": "5acfd58d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The antipodal pencil is NOT the census extremal: monomial pencils reading the middle symmetric function of the complement beat it, and the middle-e family is the domain's other n involutions.",
+  "status": "MEASURED",
+  "verified_how": "measured over monomial pencils; the n=32 run landed at 480 against a predicted 471, validating the closed form for the true antipodal image 3280 = (3^8-1)/2"
+ },
  "K.coding.attack_finished": {
   "concepts": [
    "C.correlated_agreement"
@@ -54,6 +119,11 @@
     "commit": "3fd5a82f",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+   },
+   {
+    "commit": "05b7525c",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND372_20260819.md"
    }
   ],
   "read_depth": "NOTE",
@@ -175,6 +245,11 @@
     "commit": "9081877f",
     "date": "2026-08-20",
     "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   },
+   {
+    "commit": "71898c9b",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_357_363_20260819.md"
    }
   ],
   "read_depth": "NOTE",
@@ -276,6 +351,11 @@
     "commit": "dc98856e",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   },
+   {
+    "commit": "09ed33c8",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND367_20260819.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -663,6 +743,45 @@
   "status": "THM",
   "verified_how": "machine-checked antitonicity"
  },
+ "K.coding.pigeonhole_collapse_machine_checked": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "56e1c317",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND370_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_map"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "the one part of the chain that is machine-checked",
+  "provenance": [
+   {
+    "commit": "56e1c317",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND370_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The proximity-gap dichotomy is machine-checked: a close set is either everything or exactly the fibre, so the pigeonhole collapse holds without a size condition.",
+  "status": "THM",
+  "verified_how": "Lean, module Filtration (R370); review round 5 corrected the docstring's '~127-bit pigeonhole room' to 2.3/3.4 bits"
+ },
  "K.coding.problem_collapses_to_one_point": {
   "concepts": [
    "C.entropy_census"
@@ -810,6 +929,48 @@
   "statement": "X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched.",
   "status": "PROVED",
   "verified_how": "a scope caveat stated so the equations are not misused"
+ },
+ "K.coding.rung_is_the_height_of_cell_closure": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "b67ba50c",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND366_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.one_rung"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "fixes the list-vs-MCA offset at exactly one tree level",
+  "provenance": [
+   {
+    "commit": "b67ba50c",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND366_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA.",
+  "status": "PROVED",
+  "verified_how": "R366 and R360, exact 8/8"
  },
  "K.coding.second_moment_blind": {
   "concepts": [

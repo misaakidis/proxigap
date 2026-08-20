@@ -270,3 +270,52 @@ at a named field. Cite it freely as a density result; never build safety on it.
 **`M.inverse_set_identity`** (377-A) turns out to be the parent of `M.reciprocity`
 banked last batch — R419-A is 377-A applied to `T` itself. The step is now drawn,
 so the derivation reaches back two batches.
+
+---
+
+## Batch 4 — `e916958` (R375) → `5db284b` (R356) — 2026-08-20
+
+40 commits, roughly half of them LaTeX drafting (skipped — no new mathematics).
+**+4 formulas, +4 claims, +3 steps, +3 concepts, +5 attestations.**
+
+### The origin of the correction that reorganised everything
+
+`K.coding.antipodal_pencil_is_not_extremal` (R362, synthesis at `71898c9`) is
+**where the ladder→crystal correction was born**. Monomial pencils reading the
+*middle* symmetric function of the complement beat the antipodal pencil, so the
+census maximum is not the ladder. Everything downstream — the AUDIT's F1, the
+17.5→2.4 bit margin collapse, R425's 24-bit dirt tightening — descends from this
+one measurement.
+
+The evidence record is worth reading: R368's n=32 run *confirmed* R365's closed
+form for the antipodal image (3280 = (3^8−1)/2, exactly as predicted) **and**
+found middle-e pencils above it. The prediction was right and the conclusion drawn
+from it was wrong — a good illustration of why `null` is a required field.
+
+### A mis-drawn edge, caught by the linter
+
+I first linked that claim to `M.ladder_count` with **`contradicts`**, which made
+two LIVE nodes contradict and failed lint. The linter was right and I was wrong:
+**the ladder count is exact and stays live.** (3^{n/4}−1)/2 *is* the antipodal
+pencil's count. What the claim narrows is its **role** — it is not the census
+maximum. Re-drawn as `refines`, with the distinction written into the formula's
+own `holds_when` so a reader meets it there.
+
+This is the difference between refuting a formula and refuting a formula's scope,
+and getting it wrong would have deleted a correct identity from the live graph.
+
+### Also banked
+
+- `M.peeling` (R369) — `e_j(T) = Σ_i (−1)^i e_i(X) e_{j−2i}(F)`, fibring every
+  family over its pair-free cores. The structural parent of the pair-free
+  discipline that runs through the whole later program.
+- `M.exotic_dichotomy` (R356) — `K(mu_n)` has exotics iff `n` has ≥3 distinct
+  primes. **At `n = 2^k` there are none**, which is a clean statement of why the
+  2-power case is the tractable one.
+- `K.coding.pigeonhole_collapse_machine_checked` (R370) — the one Lean-checked
+  link in the chain. Its own review round corrected the docstring's "~127-bit
+  pigeonhole room" to 2.3/3.4 bits, which is the same ladder-vs-crystal error
+  appearing in a docstring.
+- `M.grain` and `M.ladder_count` gained their originating attestations (R364,
+  R365) — both were banked from `LANDING_DIGITAL` in the spine and now reach back
+  to where they were derived.

@@ -59,13 +59,25 @@
   "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
   "name": "per-size Markov over primes"
  },
+ "C.maschke": {
+  "gloss": "the group algebra being semisimple at an admissible prime, so the fold is an isomorphism and carries no loss",
+  "name": "Maschke / semisimplicity of the fold"
+ },
  "C.merkle_readout": {
   "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",
   "name": "the Merkle readout"
  },
+ "C.monomial_pencil": {
+  "gloss": "the pencils whose bad set is read off a single symmetric function of the complement; the family among which the census extremal actually lives",
+  "name": "monomial pencils"
+ },
  "C.pair_free": {
   "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",
   "name": "pair-freeness"
+ },
+ "C.peeling": {
+  "gloss": "fibring a family by splitting the configuration into its antipodal pairs and its pair-free core, so every family is graded by core size",
+  "name": "peeling over pair-free cores"
  },
  "C.reciprocity": {
   "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",

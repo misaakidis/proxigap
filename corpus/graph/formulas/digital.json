@@ -147,6 +147,32 @@
   },
   "verified_how": "verified exhaustively at n=16 and n=32 (471,435,600 configurations)"
  },
+ "M.exotic_dichotomy": {
+  "area": "digital",
+  "expr": "K(mu_n) has exotics  <=>  n has at least 3 distinct prime factors",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the kernel of vanishing sums; at n = 2^k there are NO exotics, which is why the 2-power case is the clean one",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "5db284b0",
+    "date": "2026-08-19",
+    "file": "INFORMATION_CRYSTALS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "any n",
+    "role": "order"
+   }
+  },
+  "verified_how": "356-A gives an explicit line-free construction for every such n; the odd 3-prime case settled at r=105 with a minimal size-14 certificate verified three ways"
+ },
  "M.fold_halves_the_pencil": {
   "area": "digital",
   "expr": "e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]",
@@ -372,6 +398,34 @@
    }
   },
   "verified_how": "verified"
+ },
+ "M.peeling": {
+  "area": "digital",
+  "expr": "e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "X the antipodal pairs, F the pair-free core; fibres EVERY family over its pair-free cores",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "85026ce2",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND369_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "369"
  },
  "M.reciprocity": {
   "area": "digital",
