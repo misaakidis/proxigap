@@ -73,6 +73,17 @@ e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4
 - verified: one universal polynomial Phi_C
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.bond_dimension_is_odd_part`
+
+```
+bond dimension of the period state = the ODD part of the period;  RS states have bond dimension deg+1
+```
+- IDENTITY, PROVED
+- holds when: tensor-network reading; the period's entanglement is its Pohlig-Hellman residue
+- regimes: G.general
+- verified: QUANTUM_ALGOS round 1, with a measured cost curve
+- `edbe493d` CRYPTANALYTIC_REACH.md
+
 ### `M.budget`
 
 ```
@@ -204,8 +215,9 @@ N_0 <= 2^26.4
 - holds when: priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44
 - regimes: G.prize
 - verified: 386-C, itself correcting 385-B's 2^126 slip
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.two_primes] via C.total_ramification → [M.dirt_observable] via C.markov_prime_counting
+  - [M.one_vector_one_prime] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dirt_observable`
@@ -217,8 +229,9 @@ N_0 <= 2^26.4
 - holds when: unconditional. Xi_p is the per-prime dirt observable
 - regimes: G.smooth
 - verified: 386-A; corrects 385's citation
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.two_primes] via C.total_ramification
+  - [M.one_vector_one_prime] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.duplication`
@@ -253,6 +266,17 @@ Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})
 - regimes: G.smooth
 - verified: verified 15000/15000
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.esseen_identity`
+
+```
+Esseen's inequality is an IDENTITY exactly at x = 1/2
+```
+- IDENTITY, PROVED
+- holds when: inverse Littlewood-Offord, Pascal and flatness are one object, and the extremal point is the half
+- regimes: G.general
+- verified: 309, connective
+- `212d928d` notes/PRIZE_PROOF_ROUND309_20260818.md
 
 ### `M.even_pencils_empty`
 
@@ -529,6 +553,17 @@ C(m, j) odd <=> bits(j) subset of bits(m)
 - verified: classical (Lucas / the Sierpinski pattern)
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.memory_recursion`
+
+```
+m|Z_a| = P' + (n - m + 1)|Z_{a+1}|
+```
+- RECURRENCE, PROVED
+- holds when: the transfer law down the rung ladder, read from the horizon
+- regimes: G.smooth
+- verified: 290; rung 0 is exactly solvable four ways and the transfer laws are exact and classical
+- `7530dc52` notes/PRIZE_PROOF_ROUND290_20260818.md
+
 ### `M.merkle_depth`
 
 ```
@@ -586,6 +621,8 @@ safety at rung a propagates upward to every deeper radius (antitonicity)
 - holds when: machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack
 - regimes: G.smooth
 - verified: machine-checked antitonicity
+- derivations: 1 path(s), **1 independent**
+  - [M.memory_recursion] via C.antitonicity
 - `3fd5a82f` notes/PRIZE_PROOF_ROUND389_20260819.md
 
 ### `M.one_surviving_term`
@@ -600,6 +637,17 @@ e_63(T) = +- h_63(T) mod 2 at the prize instance
 - derivations: 1 path(s), **1 independent**
   - [M.engine+M.kummer_mask] via C.kummer
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
+
+### `M.one_vector_one_prime`
+
+```
+one ternary vector serves at most one prime (density 2^-113)
+```
+- INEQUALITY, PROVED
+- holds when: the accident is not shared: a given short vector can be an accident for a single prime only
+- regimes: G.smooth
+- verified: Theorem 288-A, correcting and repairing 278-A
+- `6d88bb7f` notes/PRIZE_PROOF_ROUND288_20260818.md
 
 ### `M.ord_u`
 

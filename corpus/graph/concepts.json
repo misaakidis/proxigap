@@ -7,6 +7,10 @@
   "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
   "name": "digital blindness to field size"
  },
+ "C.bond_dimension": {
+  "gloss": "the tensor-network width of a state; for RS states it is deg+1, and for the period state it is the odd part",
+  "name": "bond dimension"
+ },
  "C.butterfly": {
   "gloss": "the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform",
   "name": "the radix-2 NTT butterfly"
@@ -35,6 +39,10 @@
   "gloss": "reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits",
   "name": "entropy counting of the census"
  },
+ "C.esseen": {
+  "gloss": "anticoncentration read as flatness of a characteristic function; at x = 1/2 the inequality is an identity",
+  "name": "Esseen / inverse Littlewood-Offord"
+ },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
   "name": "the fold"
@@ -46,6 +54,10 @@
  "C.gram_convexity": {
   "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
   "name": "Gram / convexity counting"
+ },
+ "C.horizon": {
+  "gloss": "the dual face on which a word lives, one symbol per dimension, where rung 0 is exactly solvable",
+  "name": "the horizon"
  },
  "C.information_crystal": {
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
@@ -106,6 +118,10 @@
  "C.second_moment": {
   "gloss": "double counting on agreement-set overlaps; the classical route to list bounds below the Johnson radius",
   "name": "second-moment / counting arguments"
+ },
+ "C.selection_problem": {
+  "gloss": "the campaign's name for the wall: choosing, among a haystack of candidates, the one that certifies -- as opposed to bounding the haystack",
+  "name": "the selection problem"
  },
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",

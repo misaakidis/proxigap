@@ -31,6 +31,7 @@
 | M.dirt_demand_26_4 | N_0 <= 2^26.4 | DERIV | SUPERSEDED |
 | M.dirt_observable | \|\|T_{1/2}\|\|_1 = p (1 + Xi_p);  'exact = p' IS cleanliness | PROVED | LIVE |
 | M.field_requirement | log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3 | PROVED | LIVE |
+| M.one_vector_one_prime | one ternary vector serves at most one prime (density 2^-113) | PROVED | LIVE |
 | M.phase_boundary | n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0) | PROVED | LIVE |
 
 **Claims**
@@ -76,12 +77,14 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleannes | PROVED | LIVE |
+| K.lattice.C0_and_northcott_closed | C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on | DERIV | REFUTED |
 | K.lattice.absence_not_hardness | It is genericity, not hardness: the ternary ball is smaller than p in the regime of intere | DERIV | LIVE |
 | K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, s | PROVED | LIVE |
 | K.lattice.dirt_is_modular | Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1),  | PROVED | LIVE |
 | K.lattice.norm_route_saturated | The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence | PROVED | LIVE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptines | PROVED | LIVE |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTR | PROVED | LIVE |
+| K.lattice.selection_problem_is_the_wall | The wall's final name is the SELECTION problem: the difficulty is not bounding the haystac | PROVED | LIVE |
 | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. | DERIV | SUPERSEDED |
 
 ## `O.code` — the code C = RS[F, mu_n, kappa]
@@ -332,6 +335,7 @@
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE |
 | M.elias_edge | rung 1 IS the Elias edge | PROVED | LIVE |
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
+| M.memory_recursion | m\|Z_a\| = P' + (n - m + 1)\|Z_{a+1}\| | PROVED | LIVE |
 | M.one_rung | safety at rung a propagates upward to every deeper radius (antitonicity) | THM | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |
 | M.rung_value | X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2) | PROVED | LIVE |
@@ -361,3 +365,4 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.counting_is_vacuous | Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, | PROVED | LIVE |
+| K.coding.prony_rank_conjecture_refuted | The Prony-rank conjecture is refuted by its own experiment: at the same section depth the  | MEASURED | REFUTED |

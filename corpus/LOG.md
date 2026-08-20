@@ -372,3 +372,53 @@ recorded, not inferred.
 - `K.coding.terminal_chain_machine_checked` — the `terminal-lean` development
   across five review rounds, with the Definition-2.8 bridge *proved* rather than
   assumed.
+
+---
+
+## Batch 6 — `401c68f` (synthesis 312-325) → `6d88bb7` (R288) — 2026-08-20
+
+50 commits. **+4 formulas, +4 claims, +2 bridges, +1 domain, +4 concepts.**
+
+### A helper bug, and why it mattered
+
+`seedlib.c(killed=...)` stored a key called `killed`, which the linter never
+reads — so a REFUTED claim silently lacked its `killed_by`. The linter caught the
+missing field, not the typo, which is the right order. Fixed by giving `seedlib`
+an explicit alias table (`killed → killed_by`, `why → why_closed`, `sup →
+superseded_by`, …) so a batch script **cannot** store a key the schema ignores,
+and normalised the six records already written.
+
+Worth noting because it is the class of error that makes a corpus quietly wrong:
+the write succeeds, the field looks present, and nothing points at it.
+
+### The quantum divergence, closed as TERMINAL
+
+Rounds 306–316 left the prize entirely for a qubit-factorisation reading.
+`K.quantum.divergence_returned_almost_nothing` is **TERMINAL, not refuted**: the
+session's own synthesis says it *"proved one thing and retracted three"*, R313
+states plainly that this is **not an alternative to Shor and RSA is untouched**,
+and R327's audit found it returned one channel, one framing and a mis-aimed
+flagship.
+
+The measurements are real (`M.bond_dimension_is_odd_part` — the period state's
+bond dimension is the odd part of the period, RS states are `deg+1`), so the work
+is cited freely and built on never. `B.coding_quantum.fri_is_qft` is banked as a
+fenced ANALOGY pointing at that verdict.
+
+### Two closures worth their nodes
+
+- `K.coding.prony_rank_conjecture_refuted` (R323) — **refuted by the experiment
+  designed to confirm it**: same section depth, opposite list size, and deep
+  linear sections turn out degenerate (1001 agreement sets carrying one codeword).
+  The cleanest kind of closure this campaign produces.
+- `K.lattice.C0_and_northcott_closed` (R305) — `C_0 = 2^222.6` makes Northcott
+  useless and refutes the heuristic resting on it. Kept because **the evaluation
+  is what named the selection problem**, which is now `K.lattice.selection_problem_is_the_wall`
+  (R300): the difficulty is not bounding the haystack but selecting from it.
+
+### And one bridge that is not an analogy
+
+`B.lattice_factoring.nfs` — the seam's lattice **is** the NFS polynomial-selection
+lattice. R315 says the adjustment for factoring is exact, so this is an
+ISOMORPHISM rather than a resemblance, and it is the second genuinely deductive
+cross-domain bridge in the corpus.

@@ -128,5 +128,36 @@
   ],
   "type": "ANALOGY",
   "what": "The configuration read as a crystal: species, orders, partition functions, Bragg peaks, forbidden symmetries."
+ },
+ "B.coding_quantum.fri_is_qft": {
+  "domains": [
+   "D.coding",
+   "D.quantum"
+  ],
+  "fence": "EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route.",
+  "provenance": [
+   {
+    "commit": "9eabf80d",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND306_20260818.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The code is a one-qubit projector and FRI is the de-entangled QFT."
+ },
+ "B.lattice_factoring.nfs": {
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "provenance": [
+   {
+    "commit": "0b45ce8b",
+    "date": "2026-08-18",
+    "file": "FACTORING_ADJUSTED.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy."
  }
 }

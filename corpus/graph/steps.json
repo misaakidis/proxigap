@@ -565,5 +565,41 @@
   "via": [
    "C.total_ramification"
   ]
+ },
+ {
+  "from": [
+   "M.one_vector_one_prime"
+  ],
+  "provenance": [
+   {
+    "commit": "6d88bb7f",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND288_20260818.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_observable",
+  "verified_how": "one vector one prime is what makes the per-prime observable well posed",
+  "via": [
+   "C.markov_prime_counting"
+  ]
+ },
+ {
+  "from": [
+   "M.memory_recursion"
+  ],
+  "provenance": [
+   {
+    "commit": "7530dc52",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND290_20260818.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_rung",
+  "verified_how": "the transfer law is what propagates safety upward",
+  "via": [
+   "C.antitonicity"
+  ]
  }
 ]

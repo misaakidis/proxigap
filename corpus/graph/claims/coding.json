@@ -124,6 +124,11 @@
     "commit": "05b7525c",
     "date": "2026-08-19",
     "file": "notes/PRIZE_PROOF_ROUND372_20260819.md"
+   },
+   {
+    "commit": "29b9c966",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND317_20260818.md"
    }
   ],
   "read_depth": "NOTE",
@@ -899,6 +904,47 @@
   "statement": "The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point.",
   "status": "DERIV",
   "verified_how": "from the ceilings and the octave theorem"
+ },
+ "K.coding.prony_rank_conjecture_refuted": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.witness"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2dc5c56",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "list size against section depth",
+    "null": "the Prony-rank prediction",
+    "scale": "deep linear sections; 1001 agreement sets",
+    "verdict": "same depth, OPPOSITE list size; the sections are degenerate, one codeword"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "863731b",
+  "object": "O.witness",
+  "provenance": [
+   {
+    "commit": "863731bf",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND323_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The Prony-rank conjecture is refuted by its own experiment: at the same section depth the list size goes the opposite way, and deep linear sections are degenerate -- 1001 agreement sets carrying ONE codeword.",
+  "status": "MEASURED",
+  "verified_how": "323, computed; the mechanism is Prony degeneracy",
+  "why_closed": "refuted by the experiment designed to confirm it -- the cleanest kind of closure the campaign produces"
  },
  "K.coding.residue_was_renamed_not_eliminated": {
   "concepts": [],

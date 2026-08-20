@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 34 claim(s)
+- 37 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -43,7 +43,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 13 claim(s)
+- 15 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
@@ -54,6 +54,12 @@ q-adic valuation, the ultrametric, digit expansions, the tree.
 ## `D.physics` — statistical physics
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
+
+- 1 claim(s)
+
+## `D.quantum` — quantum algorithms
+
+QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.
 
 - 1 claim(s)
 
@@ -78,3 +84,5 @@ partition functions, Bragg peaks, forbidden symmetries, crystallography. The voc
 | B.coding_lattice.tiv_is_ringsis | ISOMORPHISM | D.coding ↔ D.lattice | The program's whole characteristic-p dependence IS one Ring-SIS instance: a shor |  |
 | B.coding_padic.fold_is_the_tree | ISOMORPHISM | D.coding ↔ D.padic | The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certifica |  |
 | B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |
+| B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
+| B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for |  |

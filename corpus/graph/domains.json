@@ -34,5 +34,9 @@
  "D.physics": {
   "gloss": "partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.",
   "name": "statistical physics"
+ },
+ "D.quantum": {
+  "gloss": "QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.",
+  "name": "quantum algorithms"
  }
 }

@@ -1,4 +1,34 @@
 {
+ "K.lattice.C0_and_northcott_closed": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "39d958e",
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "commit": "39d958ea",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND305_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on it is refuted -- but the evaluation is what exposed the real obstruction.",
+  "status": "DERIV",
+  "verified_how": "305, computed",
+  "why_closed": "the constant is far too large for the Northcott route to bite. Kept because the evaluation is what named the selection problem."
+ },
  "K.lattice.N0_at_most_524": {
   "concepts": [],
   "domains": [
@@ -52,6 +82,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "20361aa7",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND311_20260818.md"
    }
   ],
   "read_depth": "NOTE",
@@ -286,6 +321,11 @@
     "commit": "3b05c083",
     "date": "2026-08-19",
     "file": "LATTICE_TRANSFER.md"
+   },
+   {
+    "commit": "d84ca347",
+    "date": "2026-08-18",
+    "file": "THE_ALGORITHM.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -329,6 +369,38 @@
   "statement": "The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer.",
   "status": "PROVED",
   "verified_how": "structural: rank-1 ideal of determinant p vs rank-2 module"
+ },
+ "K.lattice.selection_problem_is_the_wall": {
+  "concepts": [
+   "C.selection_problem"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "separates the part that is hard from the part that only looks hard",
+  "provenance": [
+   {
+    "commit": "fb17d267",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND300_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem.",
+  "status": "PROVED",
+  "verified_how": "300, a milestone round; 302 shows the residual is free of it"
  },
  "K.lattice.tiv_is_an_ntru_object": {
   "concepts": [],

@@ -22,6 +22,16 @@ def P(sha):
     return [dict(_meta[sha])]
 
 
+# convenience aliases -> the real field names, so a batch script cannot store a
+# `killed` key that the linter never looks at (this bit once).
+_ALIAS = {"killed": "killed_by", "why": "why_closed", "sup": "superseded_by",
+          "obj": "object", "ev": "evidence", "con": "concepts"}
+
+
+def _kw(d):
+    return {_ALIAS.get(k, k): v for k, v in d.items() if v}
+
+
 N = {"role": "parameter", "range": "n = 2^k"}
 J = {"role": "index", "range": "0 <= j <= m"}
 RHO = {"role": "rate", "range": "0 < rho < 1"}
@@ -66,7 +76,7 @@ class Batch:
             {"expr": expr, "kind": kind, "status": status, "standing": standing,
              "holds_when": holds, "holds_in": list(reg), "symbols": syms,
              "provenance": P(sha), "verified_how": vh, "read_depth": "COMMIT",
-             "area": area}, **{k: v for k, v in kw.items() if v})
+             "area": area}, **_kw(kw))
 
     def c(self, i, stmt, status, doms, sha, vh, reg=("G.smooth",),
           standing="LIVE", con=(), **kw):
@@ -74,17 +84,16 @@ class Batch:
             {"statement": stmt, "status": status, "standing": standing,
              "domains": list(doms), "concepts": list(con), "holds_in": list(reg),
              "provenance": P(sha), "verified_how": vh, "read_depth": "COMMIT"},
-            **{k: v for k, v in kw.items() if v})
+            **_kw(kw))
 
     def step(self, src, dst, via, sha, vh, **kw):
         self.g["steps"].append(dict(
             {"from": list(src), "to": dst, "via": list(via),
              "provenance": P(sha), "standing": "LIVE", "verified_how": vh},
-            **{k: v for k, v in kw.items() if v}))
+            **_kw(kw)))
 
     def link(self, src, dst, kind, sha=None, **kw):
-        e = dict({"to": dst, "kind": kind},
-                 **{k: v for k, v in kw.items() if v})
+        e = dict({"to": dst, "kind": kind}, **_kw(kw))
         if kind in C.DEDUCTIVE_EDGES:
             e["provenance"] = P(sha)
             e["standing"] = "LIVE"
@@ -107,7 +116,7 @@ class Batch:
         self.g["literature"][i] = dict(
             {"about": about, "scope": scope, "verdict": verdict,
              "summary": summary, "as_of": as_of, "provenance": P(sha)},
-            **{k: v for k, v in kw.items() if v})
+            **_kw(kw))
 
     def quarantine(self, subject, why, question, sha=None):
         q = {"subject": subject, "why": why, "question": question}
