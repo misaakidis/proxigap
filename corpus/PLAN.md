@@ -178,6 +178,96 @@ and one confident wrong row destroys more value than fifty quarantined ones.
 
 ---
 
+## Part IIIb — The mathematics as a graph
+
+Claims are statements *about* the program. The identities, equations and relations are the
+program's actual content and they are **a different kind of node with a different edge
+structure** — a formula is reusable machinery: it specializes, substitutes, composes, inverts.
+Storing it as a string inside a claim would duplicate the master identity across every claim that
+uses it, which is the double-counting failure in another costume.
+
+### The `FORMULA` node
+
+```yaml
+id: M.answer_point
+kind: IDENTITY              # DEFINITION | IDENTITY | EQUATION | INEQUALITY |
+                            # RECURRENCE | ASYMPTOTIC | GENERATING-FUNCTION
+expr:  "delta* = (n - kappa - 2)/n"        # ASCII, greppable — the repo's own idiom
+latex: "\\delta^\\ast = \\frac{n-\\kappa-2}{n}"
+symbols:                    # every free symbol declared and bound
+  delta*: O.delta_star.LD
+  n:      {role: parameter, range: "n = 2^k"}
+  kappa:  {role: parameter, range: "kappa = n/2^t"}
+holds_when: "smooth domain mu_n, n | |F^x|; pigeonhole C(n,s) < |F| for the CA reduction"
+status: PROVED
+standing: LIVE
+verified_how: "three independent derivations; attack side explicit at every rate"
+provenance: [{commit: ..., file: LANDING_DIGITAL.md, anchor: "delta^\\ast = ..."}]
+canonical: true
+```
+
+**`holds_when` is mandatory.** An identity without its domain of validity is exactly how wrong
+mathematics propagates — mechanically, through substitution, which is worse than a wrong claim
+because nobody re-reads it. `δ*` being banked at the wrong scope was a scope error; identity
+scope errors are the same disease with a faster vector.
+
+**Symbols are bound, not free text.** Each symbol resolves to an `OBJECT` id or is declared a
+parameter with a range. This catches the same-letter-different-object collision, which this repo
+genuinely has — two distinct objects called *condensate*, *fold depth* used two ways.
+
+### Edges between formulas
+
+`specializes` / `generalizes` (set or free a parameter) · `equivalent-to` (algebraically equal,
+proved) · `derives-from` (carrying `via:` a `CONCEPT`) · `substitutes-into` (this fills that
+slot) · `implies` · `limit-of` / `asymptotic-to` · `contradicts`.
+
+And across layers: a `CLAIM` **states** a `FORMULA`; a formula's derivation **uses** a `CONCEPT`;
+its symbols **bind** to `OBJECT`s. A formula may exist with no claim (pure machinery — Kummer,
+Newton polygon) and a claim may exist with no formula.
+
+### Derivations are paths, not nodes
+
+A derivation is a chain of `derives-from` edges, each naming the `CONCEPT` it used. Walking the
+chain transitively reconstructs the full derivation on demand, so there is no heavy `DERIVATION`
+node to maintain and no chance of it disagreeing with its own edges.
+
+### The independence check — the payoff of doing it this way
+
+`LANDING_DIGITAL` §2 states the answer point three ways — `δ* = (n−κ−2)/n` ⟺ `s = κ+2` ⟺ `a = 2`
+— and gives three derivations: linear geometry, tree, spectrum. That pattern is everywhere in this
+program, and it is precisely where v1 failed: *"eight independent routes"* that all stopped at the
+same bound because they were not eight routes.
+
+In a formula graph, independence stops being a judgement call and becomes **computable**:
+
+> Two derivation paths to the same formula are **independent** iff they share no intermediate
+> formula and no `CONCEPT`.
+
+So `independence(M.answer_point)` is a query. It answers *"is this genuinely triple-confirmed, or
+is it one argument in three costumes?"* — which is the question that most often decides whether a
+result is as solid as it reads. Equivalent restatements (`⟺` chains) are linked by `equivalent-to`
+with exactly one form marked `canonical: true`, so restatement can never be mistaken for
+confirmation.
+
+### Keeping the mathematics correct
+
+Beyond `holds_when` and symbol binding:
+
+- **Check it numerically when it is checkable.** Much of this is over finite fields at small `n`,
+  where an identity is a computation. `verified_how: "checked at n=8,16,32 over 267 admissible
+  primes"`, citing the commit whose script did it. A checkable-but-unchecked identity is not
+  banked as verified — it becomes a `QUESTION`, and a cheap one to close.
+- **Type consistency.** An identity equating a count to a probability, or a radius to an integer
+  index, is a type error caught by the symbol bindings.
+- **Same confrontation as claims (Gate 4).** Before a formula is added, retrieve every formula
+  sharing a symbol or object and reason against it: is this a specialization of one already
+  banked? An equivalent restatement? A contradiction?
+
+Budget ~250 formulas. Views: an identity index by object, and the derivation DAG per headline
+result with independent paths marked.
+
+---
+
 ## Part IV — Schema
 
 | type | id | notes |
@@ -185,6 +275,7 @@ and one confident wrong row destroys more value than fifty quarantined ones.
 | `DOMAIN` | `D.statmech` | a scientific field. Closed set, budget ~12 |
 | `OBJECT` | `O.delta_star.LD` | typed, with `defined_at`. Budget ~80 |
 | `CONCEPT` | `C.fold` | a reusable mechanism/technique/idea. Budget ~100 |
+| `FORMULA` | `M.answer_point` | an identity/equation/relation. Typed symbols, mandatory `holds_when`. Budget ~250 |
 | `CLAIM` | `K.<domain>.<slug>` | the atom |
 | `BRIDGE` | `B.<domA>.<domB>.<slug>` | typed cross-domain link |
 | `QUESTION` | `Q.<slug>` | open obligation + what would settle it + what it buys |
@@ -218,7 +309,11 @@ A claim may name either in `verified_how` as evidence. Neither gets nodes.
    **refused**, with the candidates reported (see Part V).
 10. **Two `LIVE` claims may not contradict each other.** A `contradicts` edge between two live
     claims is an error; one must be closed with a reason, or both quarantined.
-11. Registry budgets not exceeded without an explicit consolidation pass.
+11. Every `FORMULA` has a non-empty `holds_when` and every free symbol is bound to an `OBJECT` or
+    declared a parameter with a range.
+12. `equivalent-to` clusters have exactly one `canonical: true` member, and equivalent forms may
+    never be counted as independent confirmation of each other.
+13. Registry budgets not exceeded without an explicit consolidation pass.
 
 ---
 
@@ -281,9 +376,14 @@ Schema, sharded store, linter, MCP server with the invariants enforced at write 
 ### Phase 1 — the spine, from the HEAD tree
 Read the current-understanding documents (`LANDING_DIGITAL.md`, `STATE.md`, `THE_REDUCTION.md`,
 `INSIGHTS.md`, `INTUITIONS.md`, newest synthesis docs). Seed `domains`, `objects`, `concepts` with
-definitions cited to commits. Bank the live spine claims. **This is the reference frame for
-everything that follows** (Gate 2), so it is done carefully and reviewed before the traversal
-starts.
+definitions cited to commits, and bank the **live formulas** — the answer point, the master
+identity, the fold recursion, the census bounds — with their `holds_when` and symbol bindings.
+Then the live spine claims. **This is the reference frame for everything that follows** (Gate 2),
+so it is done carefully and reviewed before the traversal starts.
+
+The formulas come before the claims deliberately: `LANDING_DIGITAL` opens by fixing the objects
+and then states the mathematics, and a claim whose formula is not yet pinned is a claim whose
+object is not yet pinned (Gate 1).
 
 ### Phase 2 — traverse, HEAD → genesis
 `git rev-list HEAD`, descending, **25 commits per batch**, ~146 batches. Two speeds: full read for
@@ -326,6 +426,7 @@ corpus/
   LOG.md          per-batch decision log
   graph/
     domains.json  objects.json  concepts.json
+    formulas/<area>.json    the mathematics: identities, equations, relations
     bridges.json  questions.json  quarantine.json
     claims/<domain>.json
     retractions.json        (optional, on demand)
@@ -341,3 +442,9 @@ with provenance) · `search_claims` · `get_claim` · `add_claim` (with duplicat
 `update_claim` · `add_link` · `remove_link` · `supersede` · `refute` · `quarantine` ·
 `resolve_claim` · `object_forms` · `domain_map` · `concept` · `bridges` · `provenance` ·
 `at_commit` · `contradictions` · `frontier` · `negative_ledger` · `lint_ledger`.
+
+For the mathematics: `add_formula` · `get_formula` · `search_formulas` (by symbol, object, or
+expression fragment) · `identities_for` (every relation involving an object) · `derivation`
+(the chain to a formula, with each step's concept) · `independence` (are the paths to this
+formula genuinely independent, or restatements) · `specializations` · `substitute` (what fills
+this slot, and what this fills).
