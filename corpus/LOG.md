@@ -997,3 +997,62 @@ digitally.
 `K.physics.the_absence_of_boosts_is_a_theorem` — there are no boosts, and this is
 a theorem, not a poverty of the model: the ultrametric's isometry group has none.
 An absence with a proof is the only kind worth recording.
+
+---
+
+## Batch 17 — `089f218` → `8de6cf3` — 2026-08-20
+
+500 commits, the **Conj:SA / self-averaging / excess** era — *this is the material
+v1's ledger was scoped to* ("sections 00–13, through self-averaging").
+**+6 formulas, +3 claims, +2 literature, +3 objects, +1 bridge.**
+
+### Where v1's wrong rows came from
+
+`K.census.h_max_equals_2_is_false` — **h_max = 2 at every n = 2^v is FALSE**:
+h_max = 3 at n = 1024, p = 1492993, **with the witness exhibited and verified**.
+v1's own schema notes that the `h_max` target moved *four times*; here is the
+commit that settled it, and it settled it with a single counterexample rather than
+more estimation.
+
+Its evidence record states the scale honestly: *one witness, exhaustive search not
+needed, because one counterexample settles a universal claim.* That is the right
+shape for a refutation and the wrong shape for a confirmation, and the field
+records which it is.
+
+### A third counting object, kept apart from the other two
+
+`O.Exc` is registered kin to **both** `O.harith` and `O.N_0`, with a `NOT:` saying
+plainly that it is a **third, distinct** counting object. Three eras, three counts,
+routinely conflated in prose. Bounds do not transfer.
+
+### The structural result of the era
+
+`K.census.conj_SA_is_beyond_every_pointwise_bound` — Conj:SA is a **large-values**
+estimate, and the pointwise ceiling `n^3 log n` **is** the interval, so the
+conjecture lies strictly beyond *every* pointwise bound. It also has an exact
+incidence form: `Conj:SA ⟺ I(Q_G, L(Q_G)) = O(N)` on an explicit **self-dual**
+point-line configuration, measured at n = 128 and 256.
+
+Saying in advance that no pointwise method can close it retires a whole class of
+attempts — the same service `K.coding.counting_is_vacuous` performs for the later
+programme.
+
+### A literature verdict that reads very differently now
+
+`L.padic_newton_polygon_sweep` — the p-adic Newton-polygon method was ruled
+**structurally inapplicable**, for a stated reason: *"the ramification is backwards
+— 2 is totally ramified."*
+
+**The later digital programme makes that exact fact its central theorem.** Same
+observation, opposite conclusion, ~300 rounds apart. I have recorded both without
+adjudicating: they are about different objects (`O.Exc` vs the pencil families),
+so this is not formally a contradiction — but it is the single most interesting
+thing the backwards traversal has surfaced, and it is now visible in one place.
+
+### And the era's reading instruction
+
+`K.census.the_self_averaging_programme_corrected_itself_repeatedly`: a sup/mean
+computed against the wrong divisor, an off-diagonal half that was circular, a
+proposed salvage refuted by its own run, and a clustering bound that closed with a
+proof **going the other way**. This is why v1's rows from this era could not be
+trusted without re-attestation.

@@ -17,4 +17,6 @@
 | L.li_wan_sieve | C.second_moment, O.family | Does the Li-Wan sieve give the sparse cancellation in the mean-one regime? | FOUND | 2026-08-17 |
 | L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
 | L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
+| L.padic_newton_polygon_sweep | C.total_ramification, O.Exc | Does a p-adic Newton-polygon method apply to the excess? | NOT-FOUND | 2026-07-25 |
 | L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k e | FOUND | 2026-08-20 |
+| L.voloch_corvaja_zannier_osv | O.Exc, C.incidence | What is the published record for the excess bound, and can we beat it? | FOUND | 2026-07-25 |

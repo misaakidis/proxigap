@@ -384,6 +384,33 @@
   },
   "verified_how": "R287 (harith track), measured"
  },
+ "M.exc_bound": {
+  "area": "census",
+  "expr": "Exc <= 512 n^{11/3} + O(n^2),  n >= 1024",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "via Vinogradov-Mordell Thm 2 on the bidegree-(2,2) conic",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "0f598708",
+    "date": "2026-07-26",
+    "file": "notes/GAP_LEDGER.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Exc": "O.Exc",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "M7, banked"
+ },
  "M.fibre_degeneracy": {
   "area": "census",
   "expr": "D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3",
@@ -536,6 +563,37 @@
    }
   },
   "verified_how": "grain measured 4/4 at every order tested"
+ },
+ "M.h_max_is_3": {
+  "area": "census",
+  "expr": "h_max = 3 at n = 1024, p = 1492993",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an explicit exhibited witness. REFUTES 'h_max = 2 at every n = 2^v'",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "9cfe1796",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "h_max": "O.h_max",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "witness exhibited and verified"
  },
  "M.ladder_count": {
   "area": "census",
@@ -810,6 +868,33 @@
   },
   "verified_how": "verified at n = 16, 32"
  },
+ "M.pointwise_ceiling": {
+  "area": "census",
+  "expr": "the pointwise ceiling is n^3 log n, which IS the interval",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so Conj:SA lies strictly beyond EVERY pointwise bound -- a structural statement about what kind of estimate can reach it",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "9b3a570f",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the layer-cake endpoint corrected in the same round"
+ },
  "M.rung_value": {
   "area": "census",
   "expr": "X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)",
@@ -837,6 +922,56 @@
   },
   "verified_how": "1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson"
  },
+ "M.sa_incidence": {
+  "area": "census",
+  "expr": "Conj:SA  <=>  I(Q_G, L(Q_G)) = O(N),  for an explicit SELF-DUAL point-line configuration",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the incidence-geometry form; the incidence collapses to a hyperbola",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "02b0abc6",
+    "date": "2026-07-26",
+    "file": "notes/THE_OBJECT_AND_THE_GAP.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA"
+  },
+  "verified_how": "measured at n = 128 and 256 by a vectorised counter"
+ },
+ "M.sa_is_large_values": {
+  "area": "census",
+  "expr": "Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "equivalently: the quadratic Weyl sum is Gaussian at the sixth moment",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "0ea7dac5",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "restated at f685ce2 in moment form"
+ },
  "M.sliver_identity": {
   "area": "census",
   "expr": "C(128,64) = 2 * C(127,63)",
@@ -859,6 +994,33 @@
    "crystal": "O.crystal"
   },
   "verified_how": "R61 (Domain track)"
+ },
+ "M.voloch_is_corvaja_zannier": {
+  "area": "census",
+  "expr": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "two published bounds that are one bound in two normalisations",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "f544eb60",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Exc": "O.Exc",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "and its lossiness is measured"
  },
  "M.window_moments": {
   "area": "census",

@@ -1,4 +1,87 @@
 {
+ "K.census.conj_SA_is_beyond_every_pointwise_bound": {
+  "concepts": [
+   "C.large_values",
+   "C.incidence"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "9b3a570f",
+      "date": "2026-07-27",
+      "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.sa_incidence"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.SA",
+  "payoff": "says in advance that no pointwise method can close it, which retires a whole class of attempts",
+  "provenance": [
+   {
+    "commit": "9b3a570f",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Conj:SA is a large-values estimate, and the pointwise ceiling n^3 log n is exactly the interval -- so the conjecture lies strictly beyond every pointwise bound. It also has an exact incidence form on a self-dual configuration.",
+  "status": "PROVED",
+  "verified_how": "the layer-cake endpoint, corrected in the same round from n^3 to n^3 log n; the incidence equivalence measured at n = 128, 256"
+ },
+ "K.census.h_max_equals_2_is_false": {
+  "concepts": [],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.h_max"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "9cfe179",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "h_max, the maximum fibre size of phi_z over mu_n",
+    "null": "the standing conjecture h_max = 2 at every n = 2^v",
+    "scale": "a single exhibited witness at n = 1024, p = 1492993 -- exhaustive search was not needed, because one counterexample settles a universal claim",
+    "verdict": "h_max = 3. The universal claim is FALSE."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.h_max",
+  "payoff": "kills a target the programme moved four separate times; a single witness settles what repeated estimation could not",
+  "provenance": [
+   {
+    "commit": "9cfe1796",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "h_max = 2 at every n = 2^v is FALSE: h_max = 3 at n = 1024, p = 1492993, with the witness exhibited and verified.",
+  "states": "M.h_max_is_3",
+  "status": "MEASURED",
+  "verified_how": "an explicit witness, not a statistical argument"
+ },
  "K.combinatorics.416A_is_lam_leung": {
   "concepts": [
    "C.vanishing_sums",

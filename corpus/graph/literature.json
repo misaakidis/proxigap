@@ -186,6 +186,23 @@
   "summary": "Six candidate bridges checked, NONE load-bearing. The check was worth running because it corrected a claim elsewhere.",
   "verdict": "NOT-FOUND"
  },
+ "L.padic_newton_polygon_sweep": {
+  "about": [
+   "C.total_ramification",
+   "O.Exc"
+  ],
+  "as_of": "2026-07-25",
+  "provenance": [
+   {
+    "commit": "60684417",
+    "date": "2026-07-26",
+    "file": "notes/padic_sweep_the_ramification_is_backwards.md"
+   }
+  ],
+  "scope": "Does a p-adic Newton-polygon method apply to the excess?",
+  "summary": "STRUCTURALLY INAPPLICABLE, and for a stated reason: 'the ramification is backwards -- 2 is totally ramified'. Worth reading against the later digital programme, which makes that same total ramification its CENTRAL fact.",
+  "verdict": "NOT-FOUND"
+ },
  "L.prime_power_tiling": {
   "about": [
    "C.tiling_rigidity",
@@ -202,6 +219,23 @@
   ],
   "scope": "Does a classification of vanishing sums / tilings at prime-power order n = p^k exist in the literature, matching the fold ladder?",
   "summary": "Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected.",
+  "verdict": "FOUND"
+ },
+ "L.voloch_corvaja_zannier_osv": {
+  "about": [
+   "O.Exc",
+   "C.incidence"
+  ],
+  "as_of": "2026-07-25",
+  "provenance": [
+   {
+    "commit": "7b2066cc",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "scope": "What is the published record for the excess bound, and can we beat it?",
+  "summary": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it.",
   "verdict": "FOUND"
  }
 }

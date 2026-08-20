@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 58 claim(s)
+- 61 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 13 claim(s)
+- 15 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -101,6 +101,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_physics.holography | ANALOGY | D.coding ↔ D.physics | The tower resembles a holographic bulk with the domain as its boundary. | WRONG-BRIDGE. q log2 p = n exactly, so the relation is CAPACITY and not an AREA LAW, and the Bruhat-Tits tree has the wrong boundary. R69 ran it and killed it. |
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
+| B.coding_physics.resonances | SHARED-MECHANISM | D.coding ↔ D.physics | Conj:SA is paucity of 3-to-3 resonances for free particles with quadratic disper |  |
 | B.coding_physics.tensor_network | ISOMORPHISM | D.coding ↔ D.physics | The fold tower is a TREE tensor network (TTN); the absence of disentanglers is w |  |
 | B.coding_physics.toe | ANALOGY | D.coding ↔ D.physics | The domain read as a complete physical theory -- particles, gravity, Lorentz str | DISMANTLED BY ITS OWN AUDIT. No fermions, no 137, no load-bearing validation row, mirror symmetry dead twice, Langlands spent. The pieces that survived are banked as MATHEMATICS, not as physics: symplectic reduction, the v_2 filtration, the ramification-depth shell, the adelic prohibition. |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |

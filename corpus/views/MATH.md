@@ -462,6 +462,19 @@ F_j = empty set for every even j
   - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.exc_bound`
+
+```
+Exc <= 512 n^{11/3} + O(n^2),  n >= 1024
+```
+- INEQUALITY, PROVED
+- holds when: via Vinogradov-Mordell Thm 2 on the bidegree-(2,2) conic
+- regimes: G.general
+- verified: M7, banked
+- derivations: 1 path(s), **1 independent**
+  - [M.voloch_is_corvaja_zannier] via C.incidence
+- `0f598708` notes/GAP_LEDGER.md
+
 ### `M.exotic_dichotomy`
 
 ```
@@ -647,6 +660,17 @@ delta* and the q-ary GV radius differ by a half-coordinate law
 - regimes: G.general
 - verified: the delta*-GV connection, with a correction to the season's identification
 - `33a87752` notes/DELTA_STAR_GV_BRAINSTORM_20260815.md
+
+### `M.h_max_is_3`
+
+```
+h_max = 3 at n = 1024, p = 1492993
+```
+- IDENTITY, MEASURED
+- holds when: an explicit exhibited witness. REFUTES 'h_max = 2 at every n = 2^v'
+- regimes: G.smooth
+- verified: witness exhibited and verified
+- `9cfe1796` COORDINATION.md
 
 ### `M.half_adder`
 
@@ -1105,6 +1129,19 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
   - [M.inverse_set_identity] via C.reciprocity → [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.pointwise_ceiling`
+
+```
+the pointwise ceiling is n^3 log n, which IS the interval
+```
+- INEQUALITY, PROVED
+- holds when: so Conj:SA lies strictly beyond EVERY pointwise bound -- a structural statement about what kind of estimate can reach it
+- regimes: G.smooth
+- verified: the layer-cake endpoint corrected in the same round
+- derivations: 1 path(s), **1 independent**
+  - [M.sa_incidence] via C.incidence → [M.sa_is_large_values] via C.large_values
+- `9b3a570f` notes/THE_LARGE_VALUES_REFORMULATION.md
+
 ### `M.prime_norm_mod_256`
 
 ```
@@ -1209,6 +1246,30 @@ X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
 - regimes: G.prize
 - verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.sa_incidence`
+
+```
+Conj:SA  <=>  I(Q_G, L(Q_G)) = O(N),  for an explicit SELF-DUAL point-line configuration
+```
+- EQUATION, PROVED
+- holds when: the incidence-geometry form; the incidence collapses to a hyperbola
+- regimes: G.smooth
+- verified: measured at n = 128 and 256 by a vectorised counter
+- `02b0abc6` notes/THE_OBJECT_AND_THE_GAP.md
+
+### `M.sa_is_large_values`
+
+```
+Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n
+```
+- EQUATION, PROVED
+- holds when: equivalently: the quadratic Weyl sum is Gaussian at the sixth moment
+- regimes: G.smooth
+- verified: restated at f685ce2 in moment form
+- derivations: 1 path(s), **1 independent**
+  - [M.sa_incidence] via C.incidence
+- `0ea7dac5` notes/THE_LARGE_VALUES_REFORMULATION.md
 
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
 
@@ -1403,6 +1464,17 @@ v(zeta^a - zeta^b) = 2^{v_2(a-b)}
 - derivations: 1 path(s), **1 independent**
   - [M.radial_filtration_is_v2] via C.fold,C.ultrametric
 - `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
+
+### `M.voloch_is_corvaja_zannier`
+
+```
+Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}
+```
+- IDENTITY, PROVED
+- holds when: two published bounds that are one bound in two normalisations
+- regimes: G.general
+- verified: and its lossiness is measured
+- `f544eb60` notes/THE_LARGE_VALUES_REFORMULATION.md
 
 ### `M.weight_floor`
 

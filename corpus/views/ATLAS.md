@@ -3,6 +3,26 @@
 # Atlas — objects, their signatures and their formulations
 
 
+## `O.Exc` — the excess Exc
+
+- **of** ['n'] → a count of excess collinearities / accidental coincidences on the domain
+- **NOT** the accident count harith and NOT the dirt count N_0 -- a third, distinct counting object belonging to the self-averaging programme
+- definition: `WORKING` at `0f598708`
+- kin: O.harith, O.N_0
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.exc_bound | Exc <= 512 n^{11/3} + O(n^2),  n >= 1024 | PROVED | LIVE |
+| M.voloch_is_corvaja_zannier | Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.census.the_self_averaging_programme_corrected_itself_repeatedly | The self-averaging programme runs on self-correction: a claimed sup/mean was computed agai | PROVED | LIVE |
+
 ## `O.K_kernel` — the kernel K(mu_n) of vanishing sums
 
 - **of** ['n'] → the lattice of integer relations among the n-th roots of unity
@@ -47,6 +67,25 @@
 | K.coding.T4_holds_for_almost_every_prime | T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at mos | PROVED | TERMINAL |
 | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. | DERIV | REFUTED |
 | K.lattice.bls12_381_condition | BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it c | DERIV | LIVE |
+
+## `O.SA` — the self-averaging conjecture Conj:SA
+
+- **of** ['n'] → the conjecture that the excess self-averages; equivalently a large-values estimate on a quadratic Weyl sum
+- definition: `WORKING` at `0ea7dac5`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.pointwise_ceiling | the pointwise ceiling is n^3 log n, which IS the interval | PROVED | LIVE |
+| M.sa_incidence | Conj:SA  <=>  I(Q_G, L(Q_G)) = O(N),  for an explicit SELF-DUAL point-line configuration | PROVED | LIVE |
+| M.sa_is_large_values | Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.census.conj_SA_is_beyond_every_pointwise_bound | Conj:SA is a large-values estimate, and the pointwise ceiling n^3 log n is exactly the int | PROVED | LIVE |
 
 ## `O.T` — the error support T
 
@@ -363,6 +402,23 @@
 |---|---|---|---|
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+
+## `O.h_max` — h_max
+
+- **of** ['n', 'p'] → the maximum fibre size of the cubic phi_z over mu_n
+- definition: `WORKING` at `9cfe1796`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.h_max_is_3 | h_max = 3 at n = 1024, p = 1492993 | MEASURED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.census.h_max_equals_2_is_false | h_max = 2 at every n = 2^v is FALSE: h_max = 3 at n = 1024, p = 1492993, with the witness  | MEASURED | LIVE |
 
 ## `O.harith` — the arithmetic accident count (harith / the wall)
 

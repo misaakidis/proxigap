@@ -119,6 +119,10 @@
   "gloss": "point patterns with suppressed long-wavelength density fluctuations, without quasicrystalline order",
   "name": "stealthy hyperuniformity"
  },
+ "C.incidence": {
+  "gloss": "counting point-line incidences; Conj:SA is equivalent to a linear incidence bound on a self-dual configuration",
+  "name": "incidence geometry"
+ },
  "C.information_crystal": {
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
   "name": "the information crystal"
@@ -130,6 +134,10 @@
  "C.kummer": {
   "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",
   "name": "Kummer's theorem"
+ },
+ "C.large_values": {
+  "gloss": "bounding how often an exponential sum is large, rather than bounding it pointwise; strictly stronger than any pointwise ceiling",
+  "name": "large-values estimates"
  },
  "C.lee_yang": {
   "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
@@ -202,6 +210,10 @@
  "C.rem": {
   "gloss": "Derrida's REM; the residual read as a frozen spin glass, where the extremal is a condensate rather than a typical configuration",
   "name": "the Random Energy Model"
+ },
+ "C.resonance": {
+  "gloss": "the physical reading: paucity of resonant triples for free particles with quadratic dispersion",
+  "name": "3-to-3 resonances"
  },
  "C.rigidity": {
   "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",

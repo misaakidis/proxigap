@@ -1,4 +1,24 @@
 {
+ "O.Exc": {
+  "defined_at": {
+   "commit": "0f598708",
+   "date": "2026-07-26",
+   "file": "notes/GAP_LEDGER.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.harith",
+   "O.N_0"
+  ],
+  "name": "the excess Exc",
+  "signature": {
+   "NOT": "the accident count harith and NOT the dirt count N_0 -- a third, distinct counting object belonging to the self-averaging programme",
+   "of": [
+    "n"
+   ],
+   "returns": "a count of excess collinearities / accidental coincidences on the domain"
+  }
+ },
  "O.K_kernel": {
   "defined_at": {
    "commit": "6e60f7af",
@@ -30,6 +50,21 @@
     "n"
    ],
    "returns": "a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p"
+  }
+ },
+ "O.SA": {
+  "defined_at": {
+   "commit": "0ea7dac5",
+   "date": "2026-07-27",
+   "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the self-averaging conjecture Conj:SA",
+  "signature": {
+   "of": [
+    "n"
+   ],
+   "returns": "the conjecture that the excess self-averages; equivalently a large-values estimate on a quadratic Weyl sum"
   }
  },
  "O.T": {
@@ -303,6 +338,22 @@
     "nu"
    ],
    "returns": "complete homogeneous symmetric function of the configuration, mod 2 — the signal the fold acts on"
+  }
+ },
+ "O.h_max": {
+  "defined_at": {
+   "commit": "9cfe1796",
+   "date": "2026-07-27",
+   "file": "COORDINATION.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "h_max",
+  "signature": {
+   "of": [
+    "n",
+    "p"
+   ],
+   "returns": "the maximum fibre size of the cubic phi_z over mu_n"
   }
  },
  "O.harith": {

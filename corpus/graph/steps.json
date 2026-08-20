@@ -1060,5 +1060,59 @@
   "via": [
    "C.total_ramification"
   ]
+ },
+ {
+  "from": [
+   "M.sa_is_large_values"
+  ],
+  "provenance": [
+   {
+    "commit": "9b3a570f",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pointwise_ceiling",
+  "verified_how": "the large-values form is what puts it beyond the pointwise ceiling",
+  "via": [
+   "C.large_values"
+  ]
+ },
+ {
+  "from": [
+   "M.sa_incidence"
+  ],
+  "provenance": [
+   {
+    "commit": "02b0abc6",
+    "date": "2026-07-26",
+    "file": "notes/THE_OBJECT_AND_THE_GAP.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.sa_is_large_values",
+  "verified_how": "the incidence form and the large-values form are the same statement",
+  "via": [
+   "C.incidence"
+  ]
+ },
+ {
+  "from": [
+   "M.voloch_is_corvaja_zannier"
+  ],
+  "provenance": [
+   {
+    "commit": "f544eb60",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exc_bound",
+  "verified_how": "the published bound, re-derived on the bidegree-(2,2) conic",
+  "via": [
+   "C.incidence"
+  ]
  }
 ]

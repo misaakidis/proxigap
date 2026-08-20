@@ -300,6 +300,21 @@
   "type": "SHARED-MECHANISM",
   "what": "The residual is a FROZEN Random Energy Model: the extremal is a condensate, not a typical configuration, which is why averaging arguments miss it."
  },
+ "B.coding_physics.resonances": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "cce5d524",
+    "date": "2026-07-27",
+    "file": "notes/THE_PHYSICS_IT_IS.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Conj:SA is paucity of 3-to-3 resonances for free particles with quadratic dispersion."
+ },
  "B.coding_physics.tensor_network": {
   "domains": [
    "D.coding",
