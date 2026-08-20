@@ -209,15 +209,13 @@ def unpairedCells (T : Finset (K × Bool)) : Finset K :=
 
 /-- `Ξ_t` at carry grade `t = 1`: the size-`m` solutions of `e_j = 0` with
 exactly two unpaired cells. -/
-noncomputable def XiOne (β : K → R) (m j : ℕ) : ℕ := by
-  classical
-  exact ((Finset.univ.powersetCard m : Finset (Finset (K × Bool))).filter
+noncomputable def XiOne [DecidableEq R] (β : K → R) (m j : ℕ) : ℕ :=
+  ((Finset.univ.powersetCard m : Finset (Finset (K × Bool))).filter
     fun T => esymmOn (ptOf β) T j = 0 ∧ (unpairedCells T).card = 2).card
 
 /-- The family one level down, on the half-size domain `P̄ = {β_k²}`. -/
-noncomputable def subFamily (β : K → R) (r i : ℕ) : ℕ := by
-  classical
-  exact (((Finset.univ : Finset K).powersetCard r).filter
+noncomputable def subFamily [DecidableEq R] (β : K → R) (r i : ℕ) : ℕ :=
+  (((Finset.univ : Finset K).powersetCard r).filter
     fun P => esymmOn (fun k => (β k) ^ 2) P i = 0).card
 
 /-- **The `Ξ₁` recursion** (open here; `descent_iff` is its algebraic half).
@@ -227,7 +225,7 @@ Writing `m = 2r + 2` and `j = 2i + 1`:
 
 the three factors being: the sub-configuration one level down, the choice of the
 two cells broken by the carry, and the sign in each. -/
-def XiOneRecursion (β : K → R) (r i : ℕ) : Prop :=
+def XiOneRecursion [DecidableEq R] (β : K → R) (r i : ℕ) : Prop :=
   XiOne β (2 * r + 2) (2 * i + 1)
     = subFamily β r i * Nat.choose (Fintype.card K - r) 2 * 4
 
