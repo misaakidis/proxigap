@@ -90,6 +90,14 @@ positional numeral; O1 restated as per-level unit diagonals (O1a′) + the dual-
 (O1b′); the certificate's `α`-twist removes the universal kernel; **B21 restored to
 load-bearing** (the Newton valley is the unit-diagonal condition).
 
+**Revision (m), same day.** Round 444 (horizon-build brainstorm): **the second tree** (B56) —
+the horizon fold is Joukowski/Chebyshev, its closed cells are the reflection strata, and the two
+trees are the **CM pair** `ℚ(ζ_n)/ℚ(ζ_n)⁺` (root tree counts images, horizon tree generates the
+evading families; the dihedral class equation is the master census). Routes: the **zipper**
+(census = splice count of two anchored half-expansions at the certificate window) and the
+**horizon expansion** (attack = zeroth term, safety = first correction — one series). Fenced
+conjecture: dual numerals = real-subfield degeneracies.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -676,6 +684,26 @@ only unavoidable branching — exactly the measured deep fibres `= 8`. Census, r
 reconstruction count**. O1 restated as O1a′ (per-level unit diagonal off the symmetry locus) +
 O1b′ (the dual-numeral list); O1c = the same loop on two tapes (the general line's ratio of
 windows). ⟨R443⟩
+
+**B56 · The two trees are the CM pair; the zipper; the horizon expansion** `[identification P;
+routes]` The root build folds by squaring (the cyclotomic/𝔮-adic tree); **from the horizon the
+same circle-doubling is the Joukowski/Chebyshev fold** (`x ↦ x + c/x`), whose closed cells are
+B44's reflection strata, and
+> reflection-symmetric `T` ⟺ self-reciprocal locator ⟺ **real-subfield (`ℚ(ζ_n)⁺`) coefficients**
+> (up to a monomial twist) `[P]` — **root tree = cyclotomic tower, horizon tree = its real
+> subfield: the CM structure of the domain.**
+
+Division of labour: the root tree counts **images** (Hensel/fibres, B55); the horizon tree
+generates the **families** that evade it (B44); the dihedral group is both trees jointly, with
+B43's class equation over it as the master census — the two-horn budget's final form. Two
+routes: **the zipper** — `#Bad` = the splice count of two anchored half-expansions meeting at
+the certificate window (a finite transfer-matrix count; anchor transport = "the zipper closes
+deterministically"); **the horizon expansion** — the attack (C6) is the census's zeroth term
+from infinity, the rung-2 safety its first correction: the prize's two halves are one series.
+Conjecture (fenced by R438's 0/400 dihedral pairs): the dual numerals (O1b′) are configurations
+*individually* near the horizon tree's closed cells — real-subfield degeneracies; machine test
+queued. The horizon also supplies the root build's termination (SCO.NORTH — the numeral is
+finite because the archimedean size caps it). ⟨R444⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
