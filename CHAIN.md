@@ -82,6 +82,14 @@ induction skeleton** completed (B54: deep readout / shallow descent / terminatio
 collision is a level-down banded collision). M4 = two finite obligations: the `|B| ∈ {2,3,4}`
 casework at half precision, and the multiplicity composition over the tree.
 
+**Revision (l), same day.** Round 442 (the five-criterion audit): B20's closed asymptotic
+corrected (exact recursion only), B47's gloss corrected (two-codeword dominant), B18 scoped, and
+Part D replaced by the definitive open list **O1–O4** with M4's quantitative bar priced. Round
+443: **M4 root-first** (B55) — equivariant Hensel lifting; the certificate is a carry-free
+positional numeral; O1 restated as per-level unit diagonals (O1a′) + the dual-numeral list
+(O1b′); the certificate's `α`-twist removes the universal kernel; **B21 restored to
+load-bearing** (the Newton valley is the unit-diagonal condition).
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -649,6 +657,25 @@ banded category**; B14/B31 close the step. (c) **Termination**: B31 contracts wi
 relative to the level; every branch reaches a deep stratum. **M4 = (a)'s finite casework + the
 multiplicity composition over B45's bijection** — two finite holes, all coefficients in closed
 form. ⟨R441 §2⟩
+
+**B55 · M4 root-first: equivariant Hensel lifting** `[P for §3's twist; reframe]` Building the
+tree from the root = greedy 𝔮-adic reconstruction (read / subtract / divide / recurse) —
+**Hensel lifting**, possible because the ultrametric is **carry-free** (the antichain):
+> the certificate is a **positional numeral** of the configuration in the two-radix system
+> `(2, ε)` (B53), and **M4 says the numeral is faithful**: uniqueness of expansion = unit
+> diagonals along the Newton polygon (Hensel nondegeneracy, per level, local — B21 returns to
+> load-bearing as exactly this condition); the multiplicities = the **dual numerals**
+> (`0.111… = 1.000…` phenomena), finite, at polygon ties.
+
+**The twist removes the universal kernel** `[P]`: the joint derivative rows are
+`(Φ_a, α_aΦ_a)`; the all-ones vector kills the first on the horizon (B35) but the second only if
+the *certificate's* horizon vanished — not imposed — so the joint derivative can be fully
+nondegenerate on the sign directions, with the rotation orbit (containing the all-flip) as the
+only unavoidable branching — exactly the measured deep fibres `= 8`. Census, root-first:
+`#Bad = #trees mod the tower's symmetries + dual corrections` — **the census is the
+reconstruction count**. O1 restated as O1a′ (per-level unit diagonal off the symmetry locus) +
+O1b′ (the dual-numeral list); O1c = the same loop on two tapes (the general line's ratio of
+windows). ⟨R443⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
