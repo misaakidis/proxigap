@@ -126,6 +126,15 @@ valuation-neutral moves*, proved), E3 the census as a closed recursion. The rema
 is archimedean neutrality — **the flatness problem — where O1 and O2 merge into one elementary
 question**: a bounded algebraic object neutral at every place is torsion.
 
+**Revision (r), same day — the close.** Round 449: **verification has a formula** (B61) — the
+polyphase matrix `M_U = [[A, yB],[B, A]]` with `det M_U = V_{Ū}(y)` (the folded carry word's
+locator): full verification is the telescoping product down the tower — the self-similar
+transfer matrix owed since R446, explicit; rigidity = `det ≠ 0`; **the exception list = the
+poles of the inverse chain**; the fold tower is a two-channel FIR filter bank and binding =
+perfect reconstruction up to the listed poles. Capstone distillation:
+**`THE_BEAUTIFUL_CHAIN.md`** (repo root) — the ten-line chain, the five mechanisms, the
+membrane, and the kept insights.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -812,6 +821,23 @@ one elementary question: a bounded algebraic object, valuation-neutral at every 
 torsion** — Kronecker proved, the forcing of its hypotheses open. The combinatorial form of O1
 stays as fallback and machine harness; the E-form is paper-grade. ⟨R448⟩
 
+**B61 · Verification has a formula: the polyphase matrix** `[P]` One verification level: with
+`V_T(x) = V_{P̄}(x²)·D_U(x)` and `D_U(x) = A(x²) + xB(x²)`, the syndrome splits by parity into
+two level-down syndromes of derived words, i.e. the **polyphase matrix**
+> `M_U = [[A, yB], [B, A]]` acting on `(f_e, f_o)`, with **`det M_U = V_{Ū}(y)`** — the folded
+> carry word's own locator (three-line derivation; `y = x²`, the modulus folds:
+> `x^n − 1 = y^h − 1`).
+
+Full verification = the telescoping product `∏_b M_{U_b}` — **the self-similar transfer matrix
+of B58/B59, explicit**; the rung-halving schedule falls out word-side. **Rigidity is
+`det ≠ 0`**: each level invertible exactly off its carry support; the inverse divides by the
+carry locator, so **the exception list (dual numerals, multiplicities) = the poles of the
+inverse verification chain**, and M4 = the pole-residue analysis of one rational matrix product.
+E1's polygon = the valuation profile of `det = ∏V_{Ū_b}` (B21's valley in matrix form). FRI's
+`f₁ = f_e + βf_o` is the `(1,β)`-specialization; as engineering, the fold tower is a
+**two-channel FIR filter bank** (filters = carry words) and binding = perfect reconstruction up
+to the listed poles. ⟨R449⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
@@ -1167,3 +1193,38 @@ O4  the list challenge's assembly (K4/K5 ride the same law — a route, not a di
 The Merkle chain M1–M6 (R437 §5) remains the operative compression: M1–M3 proved one-liners,
 M6 proved/decidable, M5 `[P-form given O1]`, M4 = O1. Rate `1/2` at the instance needs O1 + O2;
 the menu O3; the second grand challenge O4.
+
+
+
+Unfinished direction:
+❯ does the building/verifying make the chain proof more elegant? what is the digital framing and formulas of verifying? (i guess the FIR verification). connect their identities, that could also provide rigidity
+
+Yes — and more than elegance: asking for verification's formulas forces the one object the chain has owed since R446 (the explicit self-similar transfer matrix), and it comes out with a determinant identity that is itself the rigidity statement. Let me derive it.
+
+1. The verifying identity, digitally
+
+FRI's verification step is the even/odd fold check: f(x) = f_e(x²) + x·f_o(x²), verifier tests f₁(x²) = f_e(x²) + β·f_o(x²) on sampled cells. The chain-side counterpart: the locator factors through the tree (B45), whose first step in x-coordinates is
+
+V_T(x) = V_{P̄}(x²)·D_U(x) — folded paired part × carry word.
+
+Split the carry word into its even/odd parts, D_U(x) = A(x²) + x·B(x²), and push the word through the locator dictionary (A9): with y = x² (and the modulus folding cleanly, x^n − 1 = y^h − 1):
+
+▎ V_T·f̂ = V_{P̄}(y)·[ (A f_e + yB f_o)(y) + x·(B f_e + A f_o)(y) ]
+
+— the syndrome's even- and odd-indexed coordinates are level-down syndromes of two derived words against the folded locator. One FRI verification level, as a formula, is the 2×2 polyphase matrix
+
+▎ M_U = [[A, yB], [B, A]], acting on (f_e, f_o), followed by level-down certification —
+
+and the whole verification is the product ∏_b M_{U_b} down the tower: the self-similar transfer matrix of B58/B59, now explicit, its entries the carry words' polyphase components. (The rung-halving schedule falls out word-side: the a-window splits by parity into ⌈a/2⌉ + ⌊a/2⌋.)
+
+2. The determinant is the rigidity
+
+D_U(x)D_U(−x) = ∏(x² − τ²) gives, for even |U|:
+
+▎ det M_U = A² − yB² = V_{Ū}(y) — the folded carry word's own locator.
+
+So each verification level is invertible exactly away from the carry support: information is lost only at the carry points — which is precisely where the strata's freedom lives. Rigidity stops being a conjecture-shaped property and becomes det ≠ 0; the inverse level is adj(M_U)/V_{Ū}, so p carry locator, and therefore:
+                                                                                                                                                                                                                 ▎ the exception list (dual numerals, multiplicities) = the poles of the inverse verificatry supports. M4/binding = the pole-residue analysis of one explicit rational matrixproduct: the poles generate only the listed units. And E1's Newton polygon is now the valuation profile of det = ∏_b V_{Ū_b} — carry lowbits again, B21's valley in matrix clothing.                           
+3. Connecting the identities — FRI, and FIR
+FRI's f₁ = f_e + βf_o is the (1, β)-line specialization of M_U's action; our pencils are such lines with monomial data — the protocol's soundness and the chain's census are cokernel statements about the same  matrix product. And your "FIR" reading is apt as written: M_U is the polyphase matrix of  (the carry words are the filters), and the classical perfect-reconstruction criterion —unimodular polyphase determinant — fails here exactly at the carry zeros: the fold tower is a filter bank; binding = perfect reconstruction up to the listed poles. The elementary engineering home of the whole structure.
+
