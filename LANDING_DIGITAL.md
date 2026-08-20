@@ -158,6 +158,26 @@ submask**:
 Seven lines, no computation, no prime, no estimate. **[M]** verified exhaustively at `n = 16` and
 at `n = 32` (471,435,600 configurations; every even `j` empty).
 
+**The engine, in closed form.** Over `𝔽_2`, with `θ = z/(1+z)` and `φ_c = x^c − 1`, one has
+`1 + x^cz = (1+z)(1+θφ_c)` and — because squaring *is* doubling in characteristic 2 —
+`(1+θφ_c)^2 = 1 + θ^2φ_{2c}`. Hence `F(z) = (1+z)^m\prod_c(1+θφ_c)^{μ_c}` and
+
+> ### `\;\bar E_j = \sum_{r\ge0}\binom{m-r}{j-r}\,h_r,\qquad h_r = e_r\bigl(\{φ_c\}^{μ_c}\bigr)` [P, verified `15000/15000`]
+
+**The configuration enters only through a multiset; the pencil only through a row of binomial
+coefficients.** By Kummer the weights are one condition with a *fixed* mask:
+`\binom{m-r}{j-r}` is odd `\iff \mathrm{bits}(j-r)\cap\mathrm{bits}(m-j) = ∅`. The theorem above
+is the case `r = 0`: for even `j` the term `h_0 = 1` survives while all others lie in `(u)`, so
+`\bar E_j ≡ 1 \bmod u`. And for **odd** `j` the same criterion forces `r` odd, while
+`H = αβ^2` makes odd `r` require an odd-size subset of the **singles** — so `A = ∅ ⟹ \bar E_j = 0`:
+**the torsion locus is automatically in the family, derived digitally.**
+
+**The digits read the addresses.** `\mathrm{ord}_u(x^c − 1) = \mathrm{lowbit}(c)` [P, verified], so
+with `N_i = \#\{c ∈ A : \text{bit } i\}`: digit `1` is `N_0\binom{m-1}{j-1}` and digit `2` is
+`N_1\binom{m-1}{j-1}`. Since `m−1 = 2^{k−1}−3` has bit 1 clear, `\binom{m-1}{j-1}` is odd exactly
+for `j ≡ 1 \bmod 4` — **which constrains the singles' bit-0 and bit-1 counts to be even, and
+leaves `j ≡ 3 \bmod 4` entirely free.** (Round 418.)
+
 **It also pins the radius arithmetically.** `m = 2^t − 2` are precisely the integers whose even
 submasks are *all* the even numbers below them. One step out (`m = 2^{k−1} − 1 = 1\cdots1`) every
 `j` would be killed — consistent, since at rung 1 there is no residual condition and every witness
@@ -176,6 +196,8 @@ For the rung-2 pencils the bad set is the image of one map on one locus [P]:
 `Φ` is `μ_n`-equivariant of weight `j+1`, so its image is a union of `μ_{n/g}`-cosets with
 `g = \gcd(j+1, n)` — the **grain** [P]. At rate `1/2` the middle index is `j = m/2 = n/4 − 1`, so
 `j+1 = n/4`, `g = n/4`, and the grain is `4` at every order [M, `4/4`].
+
+> ### **The trichotomy [P + M].** The pencils split three ways: **half are dead** (`j` even — the family is empty, §7); **a quarter are pinned** (`j ≡ 1 \bmod 4` — the family is *exactly* the cell-closed/torsion locus, `|ℱ_j| = \binom{n/2}{n/4−1}`, verified at `n = 16, 32`; the converse is open, see R418-F); **a quarter are free** (`j ≡ 3 \bmod 4` — extra non-torsion solutions appear). **The capacity is decided in the free quarter**, and the prize's own middle pencil `j = m/2 = 63` lies there.
 
 Two numbers matter, and they are not the same number:
 
