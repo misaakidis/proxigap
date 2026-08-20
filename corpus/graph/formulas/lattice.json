@@ -318,6 +318,30 @@
   },
   "verified_how": "the flatness barrier"
  },
+ "M.sporadic_is_a_short_vector": {
+  "area": "lattice",
+  "expr": "a sporadic solution IS a nonzero short lattice vector",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in dimensions 16 and 32; the ORIGIN of the whole lattice framing that later becomes TIV",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "bd5a33d9",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "TIV": "O.TIV",
+   "harith": "O.harith"
+  },
+  "verified_how": "harith track"
+ },
  "M.weight_floor": {
   "area": "lattice",
   "expr": "w >= p^{2/d};  no accident once p > (n/4)^{n/4}",

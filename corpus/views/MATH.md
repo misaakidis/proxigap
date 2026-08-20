@@ -208,6 +208,17 @@ s^2 > n(s-1) is FALSE for every constant rate
 - verified: a negative theorem: no design-theoretic argument can finish
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.critical_line_occupancy_one`
+
+```
+the critical line is OCCUPANCY ONE
+```
+- IDENTITY, PROVED
+- holds when: it predicts the bad n and the bad m INDEPENDENTLY, which is what makes it a line rather than a fit
+- regimes: G.smooth
+- verified: harith track
+- `1204ea24` corpus/views/ATLAS.md
+
 ### `M.crystal_count`
 
 ```
@@ -286,6 +297,17 @@ the cube is a strict local maximum of the dispersion problem, at every temperatu
 - regimes: G.smooth
 - verified: Theorem 190-A
 - `3e1a0a42` notes/PRIZE_PROOF_ROUND190_20260817.md
+
+### `M.delsarte_dual_witnesses`
+
+```
+the Delsarte improvement holds with exact rational dual witnesses at all 98 cells
+```
+- INEQUALITY, THM
+- holds when: certified: exact rational witnesses, not numerical
+- regimes: G.smooth
+- verified: verified at all 98 cells
+- `c3d4df87` corpus/views/ATLAS.md
 
 ### `M.digital_theorem`
 
@@ -475,6 +497,17 @@ D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair 
 - verified: 365
 - `59167b56` notes/PRIZE_PROOF_ROUND365_20260819.md
 
+### `M.fibre_is_constant_weight`
+
+```
+the fibre IS a constant-weight code, and the packing bound IS its Johnson bound
+```
+- IDENTITY, PROVED
+- holds when: the one live technique of the crystallography closure
+- regimes: G.smooth
+- verified: the technique fires
+- `058136ff` corpus/views/ATLAS.md
+
 ### `M.field_requirement`
 
 ```
@@ -534,6 +567,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.gamma_is_w_over_n`
+
+```
+gamma = w/n, so w = 2 is the STRONGEST end
+```
+- IDENTITY, PROVED
+- holds when: a bound at w = 2 gives every gamma, Johnson included
+- regimes: G.general
+- verified: harith track
+- `e2648b97` corpus/views/ATLAS.md
 
 ### `M.gauss_periods_are_eigenvalues`
 
@@ -680,8 +724,9 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
 - holds when: the separation between Johnson and capacity, in the program's own coordinate
 - regimes: G.smooth
 - verified: 0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.unfold] via C.gram_convexity
+  - [M.fibre_is_constant_weight] via C.constant_weight_code,C.gram_convexity
 - `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
 
 ### `M.keystone_bound`
@@ -1115,6 +1160,8 @@ rung a = eta * n
 - holds when: TERMINOLOGY. The rung is the literature's gap-to-capacity eta, in integer units. The campaign introduced the NAME, not the object -- eta is ABF26's, and the integer index is nobody's
 - regimes: G.general
 - verified: checked against ABF26 itself
+- derivations: 1 path(s), **1 independent**
+  - [M.gamma_is_w_over_n] via C.angular_radial
 - `e45f6e88` notes/NOTE_THE_RUNG_20260818.md
 
 ### `M.rung_value`
@@ -1183,6 +1230,17 @@ the sparsity floor is Hadamard, and it is sharp-in-method
 - regimes: G.general
 - verified: the flatness barrier
 - `08f152c1` notes/ORCH_the_flatness_barrier.md
+
+### `M.sporadic_is_a_short_vector`
+
+```
+a sporadic solution IS a nonzero short lattice vector
+```
+- IDENTITY, PROVED
+- holds when: in dimensions 16 and 32; the ORIGIN of the whole lattice framing that later becomes TIV
+- regimes: G.smooth
+- verified: harith track
+- `bd5a33d9` corpus/views/ATLAS.md
 
 ### `M.spread_lemma`
 
@@ -1294,8 +1352,9 @@ w >= p^{2/d};  no accident once p > (n/4)^{n/4}
 - holds when: the ideal-lattice minimum applied to the ternary vector; unconditional above the floor
 - regimes: G.smooth
 - verified: derived from M.lambda1
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding
+  - [M.sporadic_is_a_short_vector] via C.canonical_embedding
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.weight_floor_by_level`
@@ -1307,8 +1366,9 @@ w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
 - holds when: at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends
 - regimes: G.smooth
 - verified: at the prize levels 128, 64, 32 are provably clean for EVERY admissible prime; only n_t = 256 is open
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding → [M.weight_floor] via C.fold
+  - [M.sporadic_is_a_short_vector] via C.canonical_embedding → [M.weight_floor] via C.fold
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
 ### `M.window_moments`

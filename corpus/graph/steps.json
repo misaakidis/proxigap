@@ -950,5 +950,60 @@
   "via": [
    "C.fold"
   ]
+ },
+ {
+  "from": [
+   "M.fibre_is_constant_weight"
+  ],
+  "provenance": [
+   {
+    "commit": "058136ff",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.johnson_nonvacuous",
+  "verified_how": "the fibre's Johnson bound IS the packing bound",
+  "via": [
+   "C.constant_weight_code",
+   "C.gram_convexity"
+  ]
+ },
+ {
+  "from": [
+   "M.sporadic_is_a_short_vector"
+  ],
+  "provenance": [
+   {
+    "commit": "bd5a33d9",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.weight_floor",
+  "verified_how": "the short-vector identification is what makes a lattice floor apply",
+  "via": [
+   "C.canonical_embedding"
+  ]
+ },
+ {
+  "from": [
+   "M.gamma_is_w_over_n"
+  ],
+  "provenance": [
+   {
+    "commit": "e2648b97",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.rung_is_eta_n",
+  "verified_how": "gamma and the rung are the same gap in two normalisations",
+  "via": [
+   "C.angular_radial"
+  ]
  }
 ]

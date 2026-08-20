@@ -1,4 +1,20 @@
 {
+ "B.coding_chemistry.huckel": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached.",
+  "provenance": [
+   {
+    "commit": "2388954d",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The syndrome equals the Huckel energy of the configuration's graph."
+ },
  "B.coding_combinatorics.littlewood_offord": {
   "domains": [
    "D.coding",

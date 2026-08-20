@@ -896,3 +896,55 @@ corpus's fenced bridges, arrived at independently.
 unobservable on words and controlling on configurations, and **the mixture IS the
 finding** rather than a defect in the measurement. Recorded with its evidence,
 whose null was full invariance.
+
+---
+
+## Batch 15 — `3f2d5e8` → `0ebdac1` — 2026-08-20
+
+400 commits, the **harith accident-count** era. **+5 formulas, +3 claims, +1
+bridge, +2 concepts.**
+
+### The origin of TIV, three hundred rounds early
+
+`K.lattice.a_sporadic_is_a_short_lattice_vector` — *a sporadic solution **is** a
+nonzero short lattice vector*, in dimensions 16 and 32. That single
+identification is where the entire lattice framing begins, and it is what
+eventually becomes the ternary ideal vector of `Q.tiv`. Stepped into
+`M.weight_floor`: the short-vector reading is what makes a lattice minimum apply
+at all.
+
+Reading backwards makes this legible in a way reading forwards would not — the
+node at HEAD (`TIV ∈ NP`, Ring-SIS, decidable) now has a visible ancestor 300
+rounds back that says only "this is a short vector".
+
+### The one classical technique that fires
+
+`K.coding.the_fibre_is_a_constant_weight_code` — the fibre **is** a
+constant-weight code, so the packing bound **is** its Johnson bound, and the
+Delsarte improvement on it is a THEOREM with **exact rational dual witnesses at
+all 98 cells**. Schrijver's SDP level 1 provably adds nothing, confirmed here and
+again independently at prize-track R272.
+
+Two tracks, months apart, running the same computation and getting the same
+answer, is the strongest form of attestation in the corpus.
+
+### A retraction worth reading twice
+
+`K.harith.four_closures_and_a_circular_retraction` is TERMINAL and covers four
+dead ends, but one of them earns its own note: a local recursion **verified at 13
+of 50 cells and was CIRCULAR at the other 37**. Partial verification concealed
+it entirely.
+
+That is a warning the corpus should carry explicitly, and it is exactly why
+`verified_how` records *scale* rather than a bare "verified".
+
+### Also
+
+`M.gamma_is_w_over_n` — gamma = w/n, so **w = 2 is the strongest end**: a bound
+there gives every gamma, Johnson included. Stepped to `M.rung_is_eta_n`, since the
+rung and gamma are the same gap in two normalisations.
+
+`B.coding_chemistry.huckel` — the syndrome **equals** the Hückel energy, and the
+conclusion does *not* follow: the crystal is **not** aromatic and no one-body
+translation-invariant reading survives. Fenced so the energy identity is not
+re-imported with aromaticity attached.

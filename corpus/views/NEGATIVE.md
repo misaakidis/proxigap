@@ -16,6 +16,7 @@
 | TERMINAL | K.coding.moment_method_closed_with_an_exact_criterion | The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned se | C.moment_method, C.second_moment | 673d980 | TRUE and exactly criterioned. Closed in both forms |
 | REFUTED | K.coding.prony_rank_conjecture_refuted | The Prony-rank conjecture is refuted by its own experiment: at the same section depth the  |  | 863731b | refuted by the experiment designed to confirm it - |
 | TERMINAL | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the | C.almost_periodic, C.sign_coherence, C.moment_method | 0076ca0 | each is a correct closure and none is a route. Cit |
+| TERMINAL | K.harith.four_closures_and_a_circular_retraction | Four routes at the accident count close: the resultant route is dead because monoprime sat |  | 63c3e02 | four correct closures, none a route. The circular- |
 | REFUTED | K.lattice.C0_and_northcott_closed | C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on |  | 39d958e | the constant is far too large for the Northcott ro |
 | REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
 | SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |

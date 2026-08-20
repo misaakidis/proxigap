@@ -79,6 +79,12 @@
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210`
 
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE |
+
 **Claims**
 
 | id | statement | status | standing |
@@ -118,7 +124,9 @@
 | M.crystal_is_sperner_layer | the crystal IS Sperner's extremal layer;  rho picks which layer | PROVED | LIVE |
 | M.crystal_per_involution | one crystal per Mobius involution of mu_n | PROVED | LIVE |
 | M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE |
+| M.delsarte_dual_witnesses | the Delsarte improvement holds with exact rational dual witnesses at all 98 cells | THM | LIVE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
+| M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
 | M.rule_60 | the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit | PROVED | LIVE |
@@ -140,6 +148,7 @@
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED |
 | K.coding.one_object_six_languages | The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattic | DERIV | LIVE |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
+| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS | THM | LIVE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sper | PROVED | LIVE |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's | DERIV | LIVE |
 | K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals | The sporadics are stealthy hyperuniform glasses, not quasicrystals: the cut-and-project ro | PROVED | LIVE |
@@ -363,15 +372,19 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.critical_line_occupancy_one | the critical line is OCCUPANCY ONE | PROVED | LIVE |
 | M.hard_cap | v_0 = pi^2/9, exactly | PROVED | LIVE |
 | M.period_unit | the accident count has an exact Gauss/Ramanujan period-unit formula | PROVED | LIVE |
+| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
 | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the | PROVED | TERMINAL |
+| K.harith.four_closures_and_a_circular_retraction | Four routes at the accident count close: the resultant route is dead because monoprime sat | PROVED | TERMINAL |
 | K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonanc | MEASURED | LIVE |
+| K.lattice.a_sporadic_is_a_short_lattice_vector | A sporadic solution IS a nonzero short lattice vector. That identification is where the en | PROVED | LIVE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, no | PROVED | LIVE |
 
 ## `O.ladder` — the ladder

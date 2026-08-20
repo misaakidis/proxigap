@@ -47,6 +47,10 @@
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
  },
+ "C.constant_weight_code": {
+  "gloss": "codes whose words all have the same weight; the fibre turns out to be one, which is why the packing bound IS its Johnson bound",
+  "name": "constant-weight codes"
+ },
  "C.correlated_agreement": {
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
@@ -158,6 +162,10 @@
  "C.newton_map": {
   "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
   "name": "the fold as a Newton map"
+ },
+ "C.occupancy": {
+  "gloss": "the line at which each cell is expected to be hit once; it predicts the bad n and the bad m independently",
+  "name": "the occupancy-one critical line"
  },
  "C.pair_free": {
   "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",

@@ -25,6 +25,11 @@
     "commit": "a8f407c8",
     "date": "2026-08-15",
     "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   },
+   {
+    "commit": "e68e84b5",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
    }
   ],
   "read_depth": "COMMIT",

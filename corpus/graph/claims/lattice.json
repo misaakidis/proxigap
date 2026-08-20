@@ -35,6 +35,37 @@
   "verified_how": "the Bohr barrier; the moment ceiling (which also caught a tautology in the campaign's own measurements); the stratification no-go; the sparse-recovery axis",
   "why_closed": "each is a correct closure and none is a route. Cite them to stop the four being retried; the sign-coherence one is the strongest, being a no-go against a CLASS of proofs rather than one attempt."
  },
+ "K.harith.four_closures_and_a_circular_retraction": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "63c3e02",
+  "object": "O.harith",
+  "payoff": "four named dead ends, and a warning about partial verification",
+  "provenance": [
+   {
+    "commit": "63c3e02f",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "Four routes at the accident count close: the resultant route is dead because monoprime saturation is generic, C1.RESIDUE fails on its sparseness clause as the exceptional set densifies, the fixed-m reduction cannot reach the open window, and one local recursion was retracted as CIRCULAR at 37 of 50 cells.",
+  "status": "PROVED",
+  "verified_how": "the retraction is the campaign catching its own circularity by measurement; the exceptional set densifies at 27%, 48%, 53% for n = 16, 32, 64",
+  "why_closed": "four correct closures, none a route. The circular-recursion retraction is the most instructive: a bound that verified at 13 of 50 cells was CIRCULAR at the other 37, so partial verification concealed it."
+ },
  "K.harith.wall_survives_its_best_published_attack": {
   "concepts": [],
   "domains": [
@@ -141,6 +172,36 @@
   "status": "DERIV",
   "verified_how": "R399-C's bound, re-imported by R412-B",
   "why_closed": "AUDIT finding F2: R399-C is RETRACTED (write-up section 9), yet R412-B's headline census 2^111.1 = 525 * 2^100.44 * 2^1.6 silently re-imports it. The live bound is N_0 <= 6 (M.dirt_bound)."
+ },
+ "K.lattice.a_sporadic_is_a_short_lattice_vector": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "the origin of TIV, three hundred rounds before it is named",
+  "provenance": [
+   {
+    "commit": "bd5a33d9",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A sporadic solution IS a nonzero short lattice vector. That identification is where the entire lattice framing begins, and it is what later becomes the ternary ideal vector.",
+  "status": "PROVED",
+  "verified_how": "harith track, in dimensions 16 and 32"
  },
  "K.lattice.absence_not_hardness": {
   "concepts": [],

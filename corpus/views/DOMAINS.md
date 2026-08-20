@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 56 claim(s)
+- 57 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 12 claim(s)
+- 13 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 12 claim(s)
+- 13 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -43,7 +43,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 18 claim(s)
+- 20 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
@@ -82,6 +82,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
+| B.coding_chemistry.huckel | ANALOGY | D.coding ↔ D.physics | The syndrome equals the Huckel energy of the configuration's graph. | The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached. |
 | B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentra |  |
 | B.coding_complexity.sos_barrier | SPECIALIZATION | D.coding ↔ D.complexity | Every condition in the chain has the shape SoS and Polynomial Calculus are prove |  |
 | B.coding_dynamics.lorenz | ANALOGY | D.coding ↔ D.dynamics | The fold resembles a chaotic map, so dissipative-chaos tools should apply. | WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics. |
