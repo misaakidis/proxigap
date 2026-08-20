@@ -6,9 +6,12 @@
 
 | standing | id | statement | via | killed by | successor/why |
 |---|---|---|---|---|---|
+| TERMINAL | K.coding.T4_holds_for_almost_every_prime | T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at mos | C.markov_prime_counting | bfc20210 | TRUE and verified, but it leads nowhere for the qu |
+| REFUTED | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together  |  | bfc20210 | Superseded wholesale by the digital re-founding. S |
 | SUPERSEDED | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. |  | 9081877 | K.coding.keystone_must_be_exact |
 | REFUTED | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. |  | 9081877 | AUDIT finding F1: the figure was priced against th |
 | REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
 | SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |
+| SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |
 | REFUTED | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell |  | b22c356 | the scheduled mean overlap equals the Johnson thre |
 | STEP | M.expected_overlap→M.scheduled_margin_rung_squared |  | C.second_moment, C.spread_vs_cluster | b22c356 | A DROPPED TERM. The scheduled mean overlap IS the  |

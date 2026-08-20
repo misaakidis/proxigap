@@ -1,4 +1,37 @@
 {
+ "K.coding.T4_holds_for_almost_every_prime": {
+  "concepts": [
+   "C.markov_prime_counting"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.N_0",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at most 2^182.5 primes, a density of 2^-58.",
+  "status": "PROVED",
+  "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
+  "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime, and the prize is posed at a named field. Cite it freely as a density result; never build the safety argument on it."
+ },
  "K.coding.attack_finished": {
   "concepts": [
    "C.correlated_agreement"
@@ -16,6 +49,11 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3fd5a82f",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
    }
   ],
   "read_depth": "NOTE",
@@ -61,6 +99,11 @@
     "commit": "51e0b0d9",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND405_20260820.md"
+   },
+   {
+    "commit": "25a1129e",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND388_20260819.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -171,6 +214,36 @@
   "states": "M.counting_vacuous",
   "status": "PROVED",
   "verified_how": "a negative theorem that forces the shape of any proof"
+ },
+ "K.coding.cylinder_gravity_taxonomy_dissolved": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.family",
+  "provenance": [
+   {
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed.",
+  "status": "DERIV",
+  "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
+  "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
  },
  "K.coding.eps_ca_is_the_pigeonhole": {
   "concepts": [
@@ -315,6 +388,11 @@
     "commit": "9738b502",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   },
+   {
+    "commit": "f0b6f84e",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND377_20260819.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -544,6 +622,46 @@
   "statement": "eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime.",
   "status": "PROVED",
   "verified_how": "derived from the octave ratio"
+ },
+ "K.coding.one_rung_suffices": {
+  "concepts": [
+   "C.antitonicity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "3fd5a82f",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rung",
+  "payoff": "localises all difficulty and all dirt into one rung -- but cannot dissolve it",
+  "provenance": [
+   {
+    "commit": "3fd5a82f",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point.",
+  "states": "M.one_rung",
+  "status": "THM",
+  "verified_how": "machine-checked antitonicity"
  },
  "K.coding.problem_collapses_to_one_point": {
   "concepts": [

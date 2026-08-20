@@ -1,7 +1,15 @@
 {
+ "C.antitonicity": {
+  "gloss": "safety at one radius propagating upward to every deeper radius, so a guarantee needs a single grid point rather than a curve",
+  "name": "antitonicity / one-rung monotonicity"
+ },
  "C.blindness": {
   "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
   "name": "digital blindness to field size"
+ },
+ "C.butterfly": {
+  "gloss": "the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform",
+  "name": "the radix-2 NTT butterfly"
  },
  "C.canonical_embedding": {
   "gloss": "orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice minimum from below",
@@ -46,6 +54,10 @@
  "C.lucas": {
   "gloss": "C(m,j) is odd exactly when bits(j) are a submask of bits(m)",
   "name": "Lucas' theorem"
+ },
+ "C.markov_prime_counting": {
+  "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
+  "name": "per-size Markov over primes"
  },
  "C.merkle_readout": {
   "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",

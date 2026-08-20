@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 25 claim(s)
+- 28 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -31,7 +31,7 @@ Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric th
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 10 claim(s)
+- 11 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 

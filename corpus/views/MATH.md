@@ -84,6 +84,17 @@ Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))
 - verified: makes every resource commensurable in bits
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
+### `M.butterfly`
+
+```
+the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
+```
+- IDENTITY, PROVED
+- holds when: addresses ARE the Fourier spectrum of the configuration's indicator, and the tower is the transform
+- regimes: G.smooth
+- verified: 376
+- `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
+
 ### `M.carry_formula`
 
 ```
@@ -94,7 +105,7 @@ e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/
 - regimes: G.smooth
 - verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
 - derivations: 1 path(s), **1 independent**
-  - [M.half_adder] via C.carry_law,C.frobenius
+  - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.census_exponent`
@@ -183,6 +194,30 @@ e_j(T) = C(m, j) mod q, for EVERY T
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
+### `M.dirt_demand_26_4` — **SUPERSEDED**
+
+```
+N_0 <= 2^26.4
+```
+- INEQUALITY, DERIV
+- holds when: priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44
+- regimes: G.prize
+- verified: 386-C, itself correcting 385-B's 2^126 slip
+- derivations: 1 path(s), **1 independent**
+  - [M.dirt_observable] via C.markov_prime_counting
+- `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
+
+### `M.dirt_observable`
+
+```
+||T_{1/2}||_1 = p (1 + Xi_p);  'exact = p' IS cleanliness
+```
+- IDENTITY, PROVED
+- holds when: unconditional. Xi_p is the per-prime dirt observable
+- regimes: G.smooth
+- verified: 386-A; corrects 385's citation
+- `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
+
 ### `M.engine`
 
 ```
@@ -243,7 +278,7 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
 - regimes: G.smooth
 - verified: the FRI tower and the pencil address are the same shift register
 - derivations: 1 path(s), **1 independent**
-  - [M.half_adder] via C.carry_law,C.pair_free
+  - [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.four_ceilings`
@@ -288,7 +323,20 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
 - holds when: mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry
 - regimes: G.smooth
 - verified: the odd multiplicities ARE the carry bits
+- derivations: 1 path(s), **1 independent**
+  - [M.butterfly] via C.butterfly,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
+### `M.half_line_theorem`
+
+```
+e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
+```
+- IDENTITY, PROVED
+- holds when: char-0 only. The middle image is confined to n half-phase lines (a rank-halved twisted-real sublattice), the imaginary part cancelling about the multiplicative centre of gravity
+- regimes: G.general
+- verified: 377-B, a new char-0 theorem
+- `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
 ### `M.horizon`
 
@@ -300,6 +348,17 @@ Ebar_j(C) = 0 <=> N_r is even for every r
 - regimes: G.smooth
 - verified: a cell-set failing this kills all its sign-patterns at once
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.inverse_set_identity`
+
+```
+e_{m-i}(T) = e_m(T) * e_i(T^{-1})
+```
+- IDENTITY, PROVED
+- holds when: field-free, every T and every i. Families are inversion-invariant with mirrored vanishing bands
+- regimes: G.general
+- verified: 377-A, field-free
+- `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
 ### `M.johnson_nonvacuous`
 
@@ -463,6 +522,17 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
   - [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.one_rung`
+
+```
+safety at rung a propagates upward to every deeper radius (antitonicity)
+```
+- INEQUALITY, THM
+- holds when: machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack
+- regimes: G.smooth
+- verified: machine-checked antitonicity
+- `3fd5a82f` notes/PRIZE_PROOF_ROUND389_20260819.md
+
 ### `M.one_surviving_term`
 
 ```
@@ -510,7 +580,7 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - regimes: G.rate_half
 - verified: verified at n = 16, 32
 - derivations: 1 path(s), **1 independent**
-  - [M.reciprocity] via C.reciprocity
+  - [M.inverse_set_identity] via C.reciprocity → [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.reciprocity`
@@ -522,6 +592,8 @@ e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} 
 - holds when: every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class
 - regimes: G.rate_half
 - verified: one line; confirmed exactly by the n=32 ledger: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j=7 self-paired
+- derivations: 1 path(s), **1 independent**
+  - [M.inverse_set_identity] via C.reciprocity
 - `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
 
 ### `M.rung`

@@ -214,6 +214,29 @@
   },
   "verified_how": "0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2"
  },
+ "M.one_rung": {
+  "area": "core",
+  "expr": "safety at rung a propagates upward to every deeper radius (antitonicity)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "3fd5a82f",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "a": "O.rung"
+  },
+  "verified_how": "machine-checked antitonicity"
+ },
  "M.rung": {
   "area": "core",
   "expr": "a := s - kappa",

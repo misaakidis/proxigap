@@ -216,3 +216,57 @@ have removed.
 only): R405, R408, R410, R411, R413. Their subjects are dense enough to mine, but
 they are the first candidates for a `read_depth: NOTE` upgrade if anything
 resting on them turns load-bearing.
+
+---
+
+## Batch 3 — `778113c` (write-up) → `c1f5f4a` (R376) — 2026-08-20
+
+30 commits. **+6 formulas, +3 claims, +3 steps, +3 concepts.** Ran at the new
+granularity: 3 claims from ~28 content commits.
+
+### Saturation arrives, in the form the plan predicted
+
+Most of this range is the **window / cylinder / gravity / sporadic** machinery of
+R390–400, and `LANDING_DIGITAL`'s omission list retires all of it by name. So
+almost nothing here is banked live: one claim,
+`K.coding.cylinder_gravity_taxonomy_dissolved`, **REFUTED**, covers roughly ten
+rounds of machinery in a single node. That is the right density for a dissolved
+era — the value is "do not re-derive this", not the machinery itself.
+
+This is the first batch where **Gate 2 did the work on its own**: the spine
+already knew this era was dead, so the traversal only had to record the closure
+rather than adjudicate anything.
+
+### A deferred item closed
+
+`M.dirt_demand_26_4` — R386-C's `N_0 <= 2^26.4` — is now **SUPERSEDED** by
+`M.dirt_bound` (`N_0 <= 6`), with `killed_by: d98f100`. This is the first of the
+three victims R425-D named. R386 also corrects R385-B's `2^126` in place, so that
+slip never needs a node of its own. **Two of the three deferred victims remain:
+R400 and R412.**
+
+### The most valuable survivor
+
+`K.coding.one_rung_suffices` (R389, machine-checked antitonicity): safety
+propagates *upward* from a single rung, so the safety half needs exactly one grid
+point. **The prize reduces to two integers** — `eps(129) > 2^-128` done,
+`eps(130) <= 2^-128` remaining. It also states its own limit honestly:
+monotonicity localises all difficulty and all dirt into the one rung but cannot
+dissolve it, and rung 1 cannot be the base because its overflow *is* the attack.
+
+### Two entries worth their fences
+
+**`M.half_line_theorem`** (377-B) carries an explicit `fence: ARCHIMEDEAN` — it
+is an input to char-0 *image* bounds and never a mod-p count. The round states
+that fence itself, which is the corpus's ideal case: the author fenced it, so the
+fence is recorded rather than inferred.
+
+**`K.coding.T4_holds_for_almost_every_prime`** (R386) is **TERMINAL, not
+refuted** — the distinction the schema exists for. The theorem is true and
+verified (density `2^-58`), but `LANDING_DIGITAL` retires prime-counting Markov
+arguments because *they say nothing about a named prime*, and the prize is posed
+at a named field. Cite it freely as a density result; never build safety on it.
+
+**`M.inverse_set_identity`** (377-A) turns out to be the parent of `M.reciprocity`
+banked last batch — R419-A is 377-A applied to `T` itself. The step is now drawn,
+so the derivation reaches back two batches.

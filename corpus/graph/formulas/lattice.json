@@ -22,6 +22,59 @@
   },
   "verified_how": "a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits"
  },
+ "M.dirt_demand_26_4": {
+  "area": "lattice",
+  "expr": "N_0 <= 2^26.4",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44",
+  "killed_by": "d98f100",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "status": "DERIV",
+  "superseded_by": "M.dirt_bound",
+  "symbols": {
+   "N_0": "O.N_0"
+  },
+  "verified_how": "386-C, itself correcting 385-B's 2^126 slip",
+  "why_closed": "the ladder is not the census. Re-priced against the CRYSTAL 2^124.15 at R425-D the demand is N_0 <= 6 -- a 24-bit tightening, and the margin against the heuristic max_p N_0 ~ 3 becomes a factor of two rather than 24 bits."
+ },
+ "M.dirt_observable": {
+  "area": "lattice",
+  "expr": "||T_{1/2}||_1 = p (1 + Xi_p);  'exact = p' IS cleanliness",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "unconditional. Xi_p is the per-prime dirt observable",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "386-A; corrects 385's citation"
+ },
  "M.field_requirement": {
   "area": "lattice",
   "expr": "log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3",

@@ -418,5 +418,60 @@
   "via": [
    "C.entropy_census"
   ]
+ },
+ {
+  "from": [
+   "M.inverse_set_identity"
+  ],
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.reciprocity",
+  "verified_how": "R419-A applies 377-A to T itself, using T^{-1} = conj(T)",
+  "via": [
+   "C.reciprocity"
+  ]
+ },
+ {
+  "from": [
+   "M.butterfly"
+  ],
+  "provenance": [
+   {
+    "commit": "c1f5f4a5",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND376_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.half_adder",
+  "verified_how": "the butterfly stage is the fold",
+  "via": [
+   "C.butterfly",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.dirt_observable"
+  ],
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_demand_26_4",
+  "verified_how": "386-C's census composition",
+  "via": [
+   "C.markov_prime_counting"
+  ]
  }
 ]

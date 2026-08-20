@@ -28,6 +28,31 @@
   },
   "verified_how": "the certificate has its own centre of gravity"
  },
+ "M.half_line_theorem": {
+  "area": "rigidity",
+  "expr": "e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T",
+  "fence": "ARCHIMEDEAN. An input to char-0 IMAGE bounds, never a mod-p count — the round states this fence itself.",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "char-0 only. The middle image is confined to n half-phase lines (a rank-halved twisted-real sublattice), the imaginary part cancelling about the multiplicative centre of gravity",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "60ff500d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND377_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "377-B, a new char-0 theorem"
+ },
  "M.movable": {
   "area": "rigidity",
   "expr": "a in T movable <=> e_{j-1}(T \\ a) = 0",
