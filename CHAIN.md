@@ -338,16 +338,24 @@ parameters by `n ↦ n/2`, `ρ ↦ ρ`, `j ↦ (j−1)/2`, `a ↦ a/2 + 1`, i.e.
 
 So `δ* = 1 − ρ − 2/n` is the radius at which the problem **reproduces itself under one fold**. The
 answer point is derived, not posited — and A12, B11, B18 derive it three independent ways (geometry,
-arithmetic, dynamics). ⟨R430 (V.6–V.7)⟩
+arithmetic, dynamics). *Scope (R442): the dynamics is rate-free, but the identification of the
+fixed point with the answer point holds exactly where the budget admits rung 2 (the band C10 —
+rate `1/2` on the menu); at lower rates the answer sits at higher rungs (C8, C18).* ⟨R430
+(V.6–V.7); scoped R442⟩
 
 **B19 · Stratum `t ≥ 2`: the hyperplane, named** `[P]` For `t ≥ 2` the condition is one linear
 relation on `t` consecutive `G`-coefficients, with normal `(d₁, −d₃, d₅, …)` — the odd elementary
 symmetric vector of the unpaired part. **A11's codimension-`a` subspace now has a name.** Its
 measure is K1. ⟨R430-E; names R408's `V_S`⟩
 
-**B20 · The stratum ratio** `[P]` `log₂(Ξ₁/Ξ₀) = −(n/4)H(ρ) + 2log₂(ρn) − ½ + o(1)`: the descent
-stratum is exponentially thinner than the antipodal one, by *half the census exponent*. ⟨R430
-(V.8); shape confirmed here by direct count⟩
+**B20 · The descent-stratum recursion** `[P exact; asymptotic CORRECTED, R442]` Exact:
+`Ξ₁(n,j) = |ℱ^{(n/2)}_{(j−1)/2}|·C(h−m/2+1, 2)·4` — verified on the nose at `n = 16, 32`
+(`240`; `70560`), with the level-down **family** (including its own deep strata) as input: the
+recursion composes. The closed asymptotic `−(n/4)H(ρ)+2log₂(ρn)−½` (R430 V.8) implicitly
+replaced the level-down family by its crystal and is **false as stated** (level-down excess is
+polynomial — R435/R436; at `n=32` it predicts `0.7·Ξ₀` against measured `6.2·Ξ₀`). The
+exponential thinness stands (`−(n/4)H` dominates); the polynomial factor must be taken from the
+recursion, never the closed form. ⟨R430 (V.8); R436; corrected R442⟩
 
 **B21 · The layer stack is the fold tower** `[P]` With `ℓ = log₂(m/2+1)` (an integer exactly at
 `a = 2, ρ = 1/2`): `v₂(C(m−ν, j*−ν)) = ℓ − v₂(j*−ν)` gives `ℓ+1` dyadic layers — the unit term `ν = j*` alone in
@@ -560,8 +568,9 @@ shallow strata fold until deep (B31); the base mechanism is proved.** ⟨R437 §
 
 **B47 · The collision dichotomy** `[P + M]` A certificate collision means one member word has two
 witnesses: either **same-codeword** (excess agreement — a rung-`(2+ε)` event; fibres =
-`m`-supersets of the true disagreement set = whole-orbit multiplicities, counted by higher-rung
-families) or **two-codeword**, and then `c₁ − c₂` vanishes off `T ∪ T′`, forcing
+`m`-supersets of the true disagreement set; **rare in data**: 2/147 at `n=32`) or
+**two-codeword** — **the dominant multiplicity source measured (R442 gloss correction)** —
+and then `c₁ − c₂` vanishes off `T ∪ T′`, forcing
 `|T∩T′| ≤ m−3`, with the **key equation** `V_{S₁}g₁ ≡ V_{S₂}g₂ (mod x^κ)`, `deg gᵢ = j−1`.
 Mechanism: A6, applied to the collision. `[M]` sharp in both directions at `n = 32` (R438 §6:
 `|T∩T′| > m−3` ⟹ same-cw 2/2; `≤ m−3` ⟹ two-cw 145/145; **no dihedral collision pairs,
@@ -971,8 +980,28 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 
 ---
 
-**The prize is not proved.** After R437 the open set is **two items**: the **collision law**
-(B46 = K1 ⊔ K6 unified; K4/K5 are the same law with more windows) and **K3** (one TIV
-certificate at the named prime). The Merkle chain M1–M6 (R437 §5) is the operative six-item
-compression: M1–M3 proved one-liners, M5–M6 arithmetic and existing theorems, M4 = the collision
-law = all remaining mathematics.
+**The prize is not proved.** The definitive open list (R442 audit — supersedes the earlier
+"two items" compression, which hid sub-obligations):
+
+```
+O1  M4, QUANTITATIVE, at general Q (the collision law WITH its multiplicity lists):
+      O1a  the |B| ∈ {2,3,4} deep-readout casework at half precision (B54a; coefficients
+           closed-form via B52/B53)
+      O1b  the multiplicity composition over the tree (B54; two-codeword events dominant,
+           B47 as corrected)
+      O1c  the general-Q deep readout (B50's readout is binomial-specific; B47's dichotomy
+           is line-generic — extend (a) to arbitrary windows)
+      Quantitative bar: at n = 256 the family excess extrapolates to ~2^15.6 over the
+      crystal against a 2.85-bit allowance; rotation supplies 2^6 of fibre — the tie
+      multiplicities must average ≳ 2^6.75.  Qualitative M4 does NOT close the budget;
+      M4-with-lists does (M5's tag reads accordingly).
+O2  K3 + the C2 weight-threshold derivation (which accident weights matter — the n/4
+      fence, still inherited, owed jointly with O1b's bookkeeping).
+O3  the full menu: the intermediate-rung attack (C18's dyadic-top conjecture).
+O4  the list challenge's assembly (K4/K5 ride the same law — a route, not a discharge:
+      fibres of words = same-codeword multiplicities = B47 case (i) quantified).
+```
+
+The Merkle chain M1–M6 (R437 §5) remains the operative compression: M1–M3 proved one-liners,
+M6 proved/decidable, M5 `[P-form given O1]`, M4 = O1. Rate `1/2` at the instance needs O1 + O2;
+the menu O3; the second grand challenge O4.
