@@ -109,6 +109,17 @@ the measured image profile is its shadow), and level-wise the zipper closes **on
 fold**: R437's multiplicative fibre law = the tower of meetings, and the census's final form is
 a **product of per-level transfer matrices**, block-diagonal up to the listed units (= M4).
 
+**Revision (p), same day — a correction and a capstone.** Round 447: B58's window-rigidity
+explanation of the pencil profile **falsified by the conjugate pairs** (205× at `(1,13)`) and
+corrected (B59): **all rungs are equally rigid** (self-similar, Merkle-true); the census is
+governed by **path length** (family depth = trailing-ones of `j`; certificate fold depth and
+orientation); the middle pencil is the **root certificate**. And the two stream directions are
+**commit and verify** (user): the horizon is the Merkle root; building = origin→horizon (free —
+families, the attack's end), verifying = horizon→origin (rigid — images); the census = the
+builder's reachable set at the verifier's resolution; **M4 = the binding property of the fold as
+a commitment**. The transfer matrices collapse to **one self-similar matrix**; M4 = its
+block-diagonality.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -750,6 +761,30 @@ levels** — R437's measured multiplicative law identified structurally. Final c
 
 Supersedes B57's single-splice phrasing; R445's two finite gaps become per-level (one fold's
 compatibility each). ⟨R446⟩
+
+**B59 · Uniform rigidity; commit and verify** `[P for the invariants; correction of B58's
+profile narrative]` (R447; user question + correction.) **All rungs are equally rigid** — the
+per-level structure is one self-similar object (B5/B49/B52 scale-invariant), exactly as in a
+Merkle tree; B58's two-sided-window explanation of the pencil profile is **falsified by the
+conjugate pairs** (`(1,13)`: images `3280` vs `16` — 205×) and corrected: the census at pencil
+`j` is governed by **path length** — the family depth (trailing-ones of `j`,
+reciprocity-invariant) and the certificate's fold depth and *orientation* (`v₂(j+1)` + which
+anchor it reads). The equator maximizes both: **the middle pencil is the root certificate**, the
+full-depth path; internal pencils are shallow exposures with quantized images.
+
+And the two stream directions are **commit and verify**: the stream runs leaf-to-root (`e_1` the
+sum → `e_m` the product = the hash of all leaves — the horizon IS the Merkle root);
+**building = origin → horizon** (prover: free, enumerative — the attack's native end; families =
+the builder's count); **verifying = horizon → origin** (rigid, quantized — Hensel/decoding;
+images = the verifier's resolution). The census = the builder's reachable set counted at the
+verifier's resolution; the pair asymmetries are the two ends' native behavior.
+> **The prize in one line: the attack lower-bounds what the builder can reach; the safety
+> upper-bounds it by the verifier's rigidity; M4 is the BINDING property of the fold as a
+> commitment — FRI is sound at capacity iff its own fold is binding up to its symmetries.**
+
+Consequence: the per-level transfer matrices of B58 are **one self-similar matrix** (shrinking
+with level); the census is its telescoping power; **M4 = block-diagonality of a single
+matrix.** ⟨R447⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
