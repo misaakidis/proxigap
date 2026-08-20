@@ -12,9 +12,11 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - holds when: exponential in n; 2^23.7 at n = 256
 - regimes: G.smooth
 - verified: Stirling
-- derivations: 12 path(s), **1 independent**
-  - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
-  - [M.census_exponent] via C.entropy_census → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+- derivations: 18 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.cube_local_max] via C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
@@ -23,8 +25,12 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.melting_curve] via C.rem,C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.melting_curve] via C.rem,C.dispersion → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
-  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
-  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate → [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate → [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.max_class_law] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.max_class_law] via C.sperner → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.sliver_identity] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.sliver_identity] via C.sperner → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.E_C_exact`
@@ -58,8 +64,11 @@ delta* = (n - kappa - 2)/n
 - holds when: smooth domain; the CA reduction needs the pigeonhole C(n,s) < |F|, which holds at rate 1/2 and not below
 - regimes: G.smooth, G.rate_half
 - verified: three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate
-- derivations: 1 path(s), **1 independent**
+- derivations: 4 path(s), **3 independent**
   - [M.gv_half_coordinate] via C.gv
+  - [M.rung] via C.correlated_agreement
+  - [M.arc_gap] via C.correlated_agreement
+  - [M.critical_line_occupancy_one] via C.occupancy
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point_drift`
@@ -82,8 +91,11 @@ delta* <=> s = kappa + 2 <=> rung a = 2
 - holds when: same as M.answer_point; a restatement, not a second result
 - regimes: G.smooth
 - verified: algebraic restatement of M.answer_point
-- derivations: 1 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.gv_half_coordinate] via C.gv → [M.answer_point] via C.correlated_agreement
+  - [M.rung] via C.correlated_agreement → [M.answer_point] via C.correlated_agreement
+  - [M.arc_gap] via C.correlated_agreement → [M.answer_point] via C.correlated_agreement
+  - [M.critical_line_occupancy_one] via C.occupancy → [M.answer_point] via C.correlated_agreement
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.arc_gap`
@@ -151,7 +163,7 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
 - regimes: G.smooth
 - verified: 376
 - derivations: 1 path(s), **1 independent**
-  - [M.two_functors] via C.angular_radial,C.fold
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
 
@@ -165,8 +177,8 @@ e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/
 - regimes: G.smooth
 - verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
 - derivations: 2 path(s), **1 independent**
-  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
-  - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
+  - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.census_exponent`
@@ -178,6 +190,9 @@ X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))
 - holds when: Stirling; d the relative radius. GENERALISES the crystal count to any d
 - regimes: G.smooth
 - verified: checked at the instance to the bit: X = 124.15
+- derivations: 2 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
 ### `M.census_factorization`
@@ -200,9 +215,10 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - holds when: rung-2 pencils; the bad set is the image of one map on one locus
 - regimes: G.smooth
 - verified: stated as [P]
-- derivations: 2 path(s), **2 independent**
+- derivations: 3 path(s), **2 independent**
   - [M.larsen_SL2] via C.equidistribution → [M.gauss_periods_are_eigenvalues] via C.butterfly → [M.window_moments] via C.entropy_census
   - [M.pencil_realization] via C.monomial_pencil
+  - [M.grain] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.circle_field_budget`
@@ -247,6 +263,8 @@ X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max
 - holds when: the condensate pinned: the maximum sits on the z = 0 stratum, not in the bulk
 - regimes: G.smooth
 - verified: measured across the moment ladder r = 2..5, with the tail suppressed more than the variance
+- derivations: 1 path(s), **1 independent**
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate
 - `fd2af4b9` experiments/condensate_exact_formula.py
 
 ### `M.counting_vacuous`
@@ -280,13 +298,16 @@ the critical line is OCCUPANCY ONE
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
-- derivations: 6 path(s), **5 independent**
-  - [M.census_exponent] via C.entropy_census
+- derivations: 9 path(s), **5 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing
   - [M.cube_local_max] via C.dispersion
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner
   - [M.melting_curve] via C.rem,C.dispersion
-  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate → [M.condensate_is_coset_count] via C.condensate,C.cell_closed
+  - [M.max_class_law] via C.sperner
+  - [M.sliver_identity] via C.sperner
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
 - `cf86ca8e` notes/PRIZE_PROOF_ROUND94_20260816.md
@@ -302,6 +323,8 @@ the Phi-fibre of the crystal is pure, unconditionally
 - holds when: no field input, no genericity assumption
 - regimes: G.smooth
 - verified: Theorem 205-B
+- derivations: 1 path(s), **1 independent**
+  - [M.movable+M.balance] via C.rigidity
 - `8196f558` notes/PRIZE_PROOF_ROUND205_20260817.md
 
 ### `M.crystal_involutions`
@@ -372,9 +395,11 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: n = 2^k; every domain point is 1 mod q, so every monomial is 1
 - regimes: G.smooth
 - verified: seven lines, no computation, no prime, no estimate
-- derivations: 2 path(s), **2 independent**
+- derivations: 4 path(s), **2 independent**
   - [M.shell_is_ramification_depth] via C.total_ramification → [M.total_ramification] via C.total_ramification
+  - [M.smoothness_is_ramification] via C.total_ramification → [M.total_ramification] via C.total_ramification
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
+  - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.dirt_bound`
@@ -386,14 +411,18 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 7 path(s), **1 independent**
-  - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
+- derivations: 11 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
   - [M.melting_curve] via C.rem,C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
-  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census
-  - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate → [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.max_class_law] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.sliver_identity] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.ideal_is_free_lattice_field] via C.semistability → [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census
+  - [M.duplication] via C.semistability → [M.residual_is_one_number] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.dirt_demand_26_4` — **SUPERSEDED**
@@ -405,10 +434,12 @@ N_0 <= 2^26.4
 - holds when: priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44
 - regimes: G.prize
 - verified: 386-C, itself correcting 385-B's 2^126 slip
-- derivations: 3 path(s), **1 independent**
+- derivations: 5 path(s), **1 independent**
   - [M.two_primes] via C.total_ramification → [M.dirt_observable] via C.markov_prime_counting
   - [M.one_vector_one_prime] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
   - [M.period_unit] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
+  - [M.slater_is_unit] via C.siegel_units → [M.prime_norm_mod_256] via C.total_ramification → [M.dirt_observable] via C.markov_prime_counting
+  - [M.mca_almost_all_fields] via C.markov_prime_counting → [M.dirt_observable] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dirt_observable`
@@ -420,10 +451,12 @@ N_0 <= 2^26.4
 - holds when: unconditional. Xi_p is the per-prime dirt observable
 - regimes: G.smooth
 - verified: 386-A; corrects 385's citation
-- derivations: 3 path(s), **2 independent**
+- derivations: 5 path(s), **2 independent**
   - [M.two_primes] via C.total_ramification
   - [M.one_vector_one_prime] via C.markov_prime_counting
   - [M.period_unit] via C.markov_prime_counting
+  - [M.slater_is_unit] via C.siegel_units → [M.prime_norm_mod_256] via C.total_ramification
+  - [M.mca_almost_all_fields] via C.markov_prime_counting
 - `88bb450d` notes/PRIZE_PROOF_ROUND385_20260819.md
 
 ### `M.dispersion_torus`
@@ -435,6 +468,8 @@ the dispersion moduli is a COMPACT TORUS
 - holds when: Dirichlet's unit theorem supplies the topology
 - regimes: G.general
 - verified: Theorem 196-A
+- derivations: 1 path(s), **1 independent**
+  - [M.half_line_theorem] via C.dispersion
 - `1a116d07` notes/PRIZE_PROOF_ROUND196_20260817.md
 
 ### `M.distinct_value_growth`
@@ -512,9 +547,11 @@ F_j = empty set for every even j
 - holds when: 2-power smooth domain at rate 1/2, where m = n/2 - 2 = 1...10 in binary, so every even j <= m is a submask
 - regimes: G.rate_half
 - verified: verified exhaustively at n=16 and n=32 (471,435,600 configurations)
-- derivations: 3 path(s), **2 independent**
+- derivations: 5 path(s), **2 independent**
   - [M.shell_is_ramification_depth] via C.total_ramification → [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
+  - [M.smoothness_is_ramification] via C.total_ramification → [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
+  - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
@@ -600,8 +637,8 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
 - regimes: G.smooth
 - verified: the FRI tower and the pencil address are the same shift register
 - derivations: 2 path(s), **1 independent**
-  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
-  - [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
+  - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.fold_is_quotient_schedule`
@@ -637,6 +674,8 @@ collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RA
 - holds when: Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24
 - regimes: G.smooth
 - verified: rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured
+- derivations: 1 path(s), **1 independent**
+  - [M.circle_field_budget] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
 ### `M.fri_round_error`
@@ -648,6 +687,8 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - holds when: ABF26 Lemma 6.10; Remark 6.7 insists on MUTUAL correlated agreement. The fold is literally the line u + gamma v
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
+- derivations: 1 path(s), **1 independent**
+  - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
 ### `M.gamma_is_w_over_n`
@@ -683,6 +724,8 @@ the Pell norm IS the root-squaring (Graeffe) transform
 - holds when: the descent theorem, computed: M_K = prod of squared roots, so the descent is classical root-squaring rather than a new operation
 - regimes: G.smooth
 - verified: 242, computed
+- derivations: 1 path(s), **1 independent**
+  - [M.norm_step_is_fermat] via C.graeffe
 - `594cf117` notes/PRIZE_PROOF_ROUND242_20260818.md
 
 ### `M.graham_sloane_window`
@@ -740,8 +783,8 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
 - regimes: G.smooth
 - verified: the odd multiplicities ARE the carry bits
 - derivations: 2 path(s), **1 independent**
-  - [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius
-  - [M.graeffe] via C.graeffe,C.frobenius
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius
+  - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
 ### `M.half_line_theorem`
@@ -830,9 +873,10 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
 - holds when: the separation between Johnson and capacity, in the program's own coordinate
 - regimes: G.smooth
 - verified: 0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.unfold] via C.gram_convexity
   - [M.fibre_is_constant_weight] via C.constant_weight_code,C.gram_convexity
+  - [M.clique_bound] via C.gram_convexity
 - `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
 
 ### `M.keystone_bound`
@@ -870,8 +914,9 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 - holds when: Kummer's theorem; the mask is FIXED, independent of r
 - regimes: G.smooth
 - verified: Kummer, applied to the engine's weights
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.newton_flat_face] via C.kummer
+  - [M.ord_u] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.ladder_count`
@@ -945,8 +990,9 @@ log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n
 - holds when: the crystal-over-ladder gap, in bits
 - regimes: G.smooth
 - verified: checked: log2 D = 23.73 at n = 256
-- derivations: 1 path(s), **1 independent**
-  - [M.census_exponent+M.ladder_exponent] via C.entropy_census
+- derivations: 2 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
 ### `M.lucas_criterion`
@@ -1013,8 +1059,9 @@ v_q(1 - zeta_{2^a}) = n/2^a
 - holds when: n = 2^k; q the prime over 2
 - regimes: G.smooth
 - verified: antipodal points are the closest pairs, generic points the farthest
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.radial_filtration_is_v2] via C.fold,C.ultrametric → [M.valuation_is_tree_metric] via C.ultrametric,C.fold
+  - [M.honest_completion_is_Z2] via C.ultrametric → [M.valuation_is_tree_metric] via C.ultrametric,C.fold
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.movable`
@@ -1072,8 +1119,9 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
 - holds when: n_clean = 4x with x log2 x = Q; n_max = 2A/H. The band is safe-below, undecided-inside, unsafe-above
 - regimes: G.prize
 - verified: one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)
-- derivations: 1 path(s), **1 independent**
-  - [M.census_exponent+M.ladder_exponent] via C.entropy_census
+- derivations: 2 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
 ### `M.one_condition_one_rung`
@@ -1096,10 +1144,11 @@ safety at rung a propagates upward to every deeper radius (antitonicity)
 - holds when: machine-checked. The base is horizon-shaped: the answer rung's scheduled census IS the rung-1 statement of the quotient domain. Rung 1 CANNOT be the base — its overflow is a theorem, namely the attack
 - regimes: G.smooth
 - verified: machine-checked antitonicity
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.memory_recursion] via C.antitonicity
   - [M.one_condition_one_rung] via C.antitonicity
   - [M.two_challenges_one_rung] via C.antitonicity
+  - [M.answer_point_drift] via C.antitonicity,C.fold
 - `3fd5a82f` notes/PRIZE_PROOF_ROUND389_20260819.md
 
 ### `M.one_surviving_term`
@@ -1111,8 +1160,9 @@ e_63(T) = +- h_63(T) mod 2 at the prize instance
 - holds when: m = 126, j = 63, m - j = 63 = 2^6 - 1, so Kummer's subcube has exactly one element and every other term is deleted by an even coefficient
 - regimes: G.prize
 - verified: the pencil with the largest mask popcount has the fewest terms — hardest by census is simplest by expansion
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
+  - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 
 ### `M.one_vector_one_prime`
@@ -1190,14 +1240,18 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 7 path(s), **1 independent**
-  - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+- derivations: 11 path(s), **1 independent**
+  - [M.parseval_bound] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.melting_curve] via C.rem,C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
-  - [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
-  - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate → [M.condensate_is_coset_count] via C.condensate,C.cell_closed → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.max_class_law] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.sliver_identity] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.ideal_is_free_lattice_field] via C.semistability → [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.duplication] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
@@ -1235,6 +1289,8 @@ every prime ideal has norm 1 mod 256
 - holds when: harmonics compute the class number at the prize instance
 - regimes: G.prize
 - verified: 115
+- derivations: 1 path(s), **1 independent**
+  - [M.slater_is_unit] via C.siegel_units
 - `d36a52e1` notes/PRIZE_PROOF_ROUND115_20260816.md
 
 ### `M.radial_filtration_is_v2`
@@ -1281,8 +1337,9 @@ rho_sigma(p-nonzero) <= 6.2147
 - holds when: the whole residual of the safety half, reduced to a single number
 - regimes: G.prize
 - verified: the 111-131 synthesis; STILL LIVE at HEAD -- R429 computes the allowance as 2^2.851 = 7.2147 = 1 + 6.2147 exactly
-- derivations: 1 path(s), **1 independent**
-  - [M.semistable] via C.semistability
+- derivations: 2 path(s), **1 independent**
+  - [M.ideal_is_free_lattice_field] via C.semistability → [M.semistable] via C.semistability
+  - [M.duplication] via C.semistability
 - `421eb147` SYNTHESIS_SESSION_111_131_20260816.md
 
 ### `M.rule_60`
@@ -1376,6 +1433,8 @@ cyclotomic ideal lattices are semistable
 - holds when: every cyclotomic ideal lattice; puts the residual inside the RSD conjecture
 - regimes: G.general
 - verified: Theorem 132-A
+- derivations: 1 path(s), **1 independent**
+  - [M.ideal_is_free_lattice_field] via C.semistability
 - `e7bbaf84` THE_REDUCTION.md
 
 ### `M.shell_is_ramification_depth`
@@ -1431,6 +1490,8 @@ the sparsity floor is Hadamard, and it is sharp-in-method
 - holds when: the flatness barrier: no method of this kind beats the Hadamard floor
 - regimes: G.general
 - verified: the flatness barrier
+- derivations: 1 path(s), **1 independent**
+  - [M.esseen_identity] via C.littlewood_offord
 - `08f152c1` notes/ORCH_the_flatness_barrier.md
 
 ### `M.sporadic_is_a_short_vector`
@@ -1499,8 +1560,9 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
 - holds when: n = 2^k exactly; fails at n = 20, 24, 28 where residue fields are F_16, F_4, F_8
 - regimes: G.smooth
 - verified: classical; cyclotomic factorisation
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.shell_is_ramification_depth] via C.total_ramification
+  - [M.smoothness_is_ramification] via C.total_ramification
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.two_challenges_one_rung`
@@ -1523,6 +1585,8 @@ the tower carries exactly two functors: radial (the fold) and angular (Galois)
 - holds when: the granularity is a theorem, not a modelling choice
 - regimes: G.smooth
 - verified: R17; the corpus's own falsifier run positive at fd51037
+- derivations: 1 path(s), **1 independent**
+  - [M.bond_dimension_is_odd_part] via C.angular_radial
 - `987b8ec1` notes/PRIZE_PROOF_ROUND17_20260815.md
 
 ### `M.two_primes`
@@ -1556,8 +1620,9 @@ v(zeta^a - zeta^b) = 2^{v_2(a-b)}
 - holds when: n = 2^k. The entry valuations ARE the dyadic tree metric -- the arithmetic and the tree are one distance, not two
 - regimes: G.smooth
 - verified: Theorem 208-A
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.radial_filtration_is_v2] via C.fold,C.ultrametric
+  - [M.honest_completion_is_Z2] via C.ultrametric
 - `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
 
 ### `M.voloch_is_corvaja_zannier`
@@ -1580,9 +1645,10 @@ w >= p^{2/d};  no accident once p > (n/4)^{n/4}
 - holds when: the ideal-lattice minimum applied to the ternary vector; unconditional above the floor
 - regimes: G.smooth
 - verified: derived from M.lambda1
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding
   - [M.sporadic_is_a_short_vector] via C.canonical_embedding
+  - [M.esseen_identity] via C.littlewood_offord → [M.sparsity_floor_hadamard] via C.canonical_embedding
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.weight_floor_by_level`
@@ -1594,9 +1660,10 @@ w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
 - holds when: at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends
 - regimes: G.smooth
 - verified: at the prize levels 128, 64, 32 are provably clean for EVERY admissible prime; only n_t = 256 is open
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding → [M.weight_floor] via C.fold
   - [M.sporadic_is_a_short_vector] via C.canonical_embedding → [M.weight_floor] via C.fold
+  - [M.esseen_identity] via C.littlewood_offord → [M.sparsity_floor_hadamard] via C.canonical_embedding → [M.weight_floor] via C.fold
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
 ### `M.window_moments`

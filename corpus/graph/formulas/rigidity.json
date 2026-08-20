@@ -1,6 +1,12 @@
 {
  "M.balance": {
   "area": "rigidity",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.rigidity"
+   }
+  ],
   "expr": "sum_{a in T} a * e_{j-1}(T \\ a) = j * e_j(T) = 0",
   "holds_in": [
    "G.smooth"
@@ -104,6 +110,12 @@
  },
  "M.movable": {
   "area": "rigidity",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.rigidity"
+   }
+  ],
   "expr": "a in T movable <=> e_{j-1}(T \\ a) = 0",
   "holds_in": [
    "G.smooth"

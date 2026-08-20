@@ -162,6 +162,12 @@
  },
  "M.merkle_depth": {
   "area": "arith",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.merkle_readout"
+   }
+  ],
   "expr": "v_q(1 - zeta_{2^a}) = n/2^a",
   "holds_in": [
    "G.smooth"
@@ -193,6 +199,12 @@
  },
  "M.norm_step_is_fermat": {
   "area": "arith",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.maschke"
+   }
+  ],
   "expr": "the fold's norm step IS Fermat's two-squares",
   "holds_in": [
    "G.general"

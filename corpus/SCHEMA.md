@@ -14,7 +14,7 @@
 ## Required at write time
 
 - **bridge** — `type`, `domains`, `provenance`
-- **claim** — `statement`, `status`, `standing`, `object`, `domains`, `provenance`, `verified_how`, `read_depth`
+- **claim** — `statement`, `status`, `standing`, `domains`, `provenance`, `verified_how`, `read_depth`
 - **concept** — `name`
 - **domain** — `name`
 - **formula** — `expr`, `kind`, `status`, `standing`, `holds_when`, `symbols`, `provenance`, `verified_how`, `read_depth`

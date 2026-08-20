@@ -104,6 +104,12 @@
  },
  "M.esseen_identity": {
   "area": "lattice",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.esseen"
+   }
+  ],
   "expr": "Esseen's inequality is an IDENTITY exactly at x = 1/2",
   "holds_in": [
    "G.general"
@@ -320,6 +326,12 @@
  },
  "M.sporadic_is_a_short_vector": {
   "area": "lattice",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.aliasing"
+   }
+  ],
   "expr": "a sporadic solution IS a nonzero short lattice vector",
   "holds_in": [
    "G.smooth"

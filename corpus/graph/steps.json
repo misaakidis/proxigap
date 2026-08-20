@@ -1189,5 +1189,494 @@
   "via": [
    "C.equidistribution"
   ]
+ },
+ {
+  "from": [
+   "M.rung"
+  ],
+  "provenance": [
+   {
+    "commit": "cdaaf427",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND408_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point",
+  "verified_how": "delta* is stated in rung units; a = 2 is the answer point",
+  "via": [
+   "C.correlated_agreement"
+  ]
+ },
+ {
+  "from": [
+   "M.smoothness_is_ramification"
+  ],
+  "provenance": [
+   {
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.total_ramification",
+  "verified_how": "smoothness restated as ramification is the same statement",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.grain"
+  ],
+  "provenance": [
+   {
+    "commit": "3c92eaea",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_357_363_20260819.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_map",
+  "verified_how": "the grain is what makes the image a union of cosets",
+  "via": [
+   "C.monomial_pencil"
+  ]
+ },
+ {
+  "from": [
+   "M.ord_u"
+  ],
+  "provenance": [
+   {
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kummer_mask",
+  "verified_how": "the address digit is what the mask criterion reads",
+  "via": [
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.movable",
+   "M.balance"
+  ],
+  "provenance": [
+   {
+    "commit": "8196f558",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND205_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_fiber_pure",
+  "verified_how": "movability and the balance identity together pin the fibre",
+  "via": [
+   "C.rigidity"
+  ]
+ },
+ {
+  "from": [
+   "M.half_line_theorem"
+  ],
+  "provenance": [
+   {
+    "commit": "1a116d07",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND196_20260817.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dispersion_torus",
+  "verified_how": "the half-line confinement is the char-0 face of the compact-torus moduli",
+  "via": [
+   "C.dispersion"
+  ]
+ },
+ {
+  "from": [
+   "M.parseval_bound"
+  ],
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_exponent",
+  "verified_how": "Parseval bounds the count the exponent measures",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.clique_bound"
+  ],
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.johnson_nonvacuous",
+  "verified_how": "the clique bound is the classical envelope Johnson sharpens",
+  "via": [
+   "C.gram_convexity"
+  ]
+ },
+ {
+  "from": [
+   "M.arc_gap"
+  ],
+  "provenance": [
+   {
+    "commit": "796fd739",
+    "date": "2026-08-17",
+    "file": "experiments/prize_round171_arcbound_20260817.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point",
+  "verified_how": "the sharp arc gap is an earlier, optimal-constant form of the answer point",
+  "via": [
+   "C.correlated_agreement"
+  ]
+ },
+ {
+  "from": [
+   "M.max_class_law"
+  ],
+  "provenance": [
+   {
+    "commit": "993acd7d",
+    "date": "2026-08-16",
+    "file": "experiments/prize_round87_maxclass_recursion_20260816.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the max-class law at the binding alphabet is the crystal",
+  "via": [
+   "C.sperner"
+  ]
+ },
+ {
+  "from": [
+   "M.critical_line_occupancy_one"
+  ],
+  "provenance": [
+   {
+    "commit": "1204ea24",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point",
+  "verified_how": "occupancy one is where the answer point sits",
+  "via": [
+   "C.occupancy"
+  ]
+ },
+ {
+  "from": [
+   "M.esseen_identity"
+  ],
+  "provenance": [
+   {
+    "commit": "212d928d",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND309_20260818.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.sparsity_floor_hadamard",
+  "verified_how": "the Esseen identity at the half is where the flatness floor is attained",
+  "via": [
+   "C.littlewood_offord"
+  ]
+ },
+ {
+  "from": [
+   "M.sparsity_floor_hadamard"
+  ],
+  "provenance": [
+   {
+    "commit": "08f152c1",
+    "date": "2026-08-11",
+    "file": "experiments/accident_weight.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.weight_floor",
+  "verified_how": "the Hadamard floor and the lattice floor bound the same weight",
+  "via": [
+   "C.canonical_embedding"
+  ]
+ },
+ {
+  "from": [
+   "M.answer_point_drift"
+  ],
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_rung",
+  "verified_how": "the drift down the tower is why a single rung suffices",
+  "via": [
+   "C.antitonicity",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.eps_mca_alphabet_invariant"
+  ],
+  "provenance": [
+   {
+    "commit": "bb0c32ef",
+    "date": "2026-08-15",
+    "file": "experiments/prize_round76_alphabet_nogo_20260815.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fri_round_error",
+  "verified_how": "alphabet invariance is what lets one round's error be quoted plainly",
+  "via": [
+   "C.correlated_agreement"
+  ]
+ },
+ {
+  "from": [
+   "M.prime_norm_mod_256"
+  ],
+  "provenance": [
+   {
+    "commit": "d36a52e1",
+    "date": "2026-08-16",
+    "file": "experiments/prize_round115_classnumber_20260816.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_observable",
+  "verified_how": "the norm congruence is what makes the per-prime observable exact",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.slater_is_unit"
+  ],
+  "provenance": [
+   {
+    "commit": "9e04816b",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.prime_norm_mod_256",
+  "verified_how": "unit-ness at every admissible instance underlies the norm congruence",
+  "via": [
+   "C.siegel_units"
+  ]
+ },
+ {
+  "from": [
+   "M.duplication"
+  ],
+  "provenance": [
+   {
+    "commit": "421eb147",
+    "date": "2026-08-16",
+    "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.residual_is_one_number",
+  "verified_how": "the duplication identity is one of the terms the residual collects",
+  "via": [
+   "C.semistability"
+  ]
+ },
+ {
+  "from": [
+   "M.sliver_identity"
+  ],
+  "provenance": [
+   {
+    "commit": "ab3cd8c9",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the sliver identity relates the central binomial to the crystal's index",
+  "via": [
+   "C.sperner"
+  ]
+ },
+ {
+  "from": [
+   "M.ideal_is_free_lattice_field"
+  ],
+  "provenance": [
+   {
+    "commit": "e7bbaf84",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.semistable",
+  "verified_how": "the free-lattice-field structure is what makes semistability available",
+  "via": [
+   "C.semistability"
+  ]
+ },
+ {
+  "from": [
+   "M.honest_completion_is_Z2"
+  ],
+  "provenance": [
+   {
+    "commit": "9d72a24f",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.valuation_is_tree_metric",
+  "verified_how": "Z_2 is the completion the tree metric lives in",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.norm_step_is_fermat"
+  ],
+  "provenance": [
+   {
+    "commit": "cecbef21",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND110_20260816.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.graeffe",
+  "verified_how": "the two-squares step is the norm the Graeffe transform takes",
+  "via": [
+   "C.graeffe"
+  ]
+ },
+ {
+  "from": [
+   "M.distinct_value_growth"
+  ],
+  "provenance": [
+   {
+    "commit": "e29479d8",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_exponent",
+  "verified_how": "the growth law prices the suppression the exponent assumes",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.circle_field_budget"
+  ],
+  "provenance": [
+   {
+    "commit": "5dbbe441",
+    "date": "2026-07-23",
+    "file": "experiments/circle_strip_check.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.four_ceilings",
+  "verified_how": "the corrected field budget feeds the ceiling comparison",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.mca_almost_all_fields"
+  ],
+  "provenance": [
+   {
+    "commit": "6bef1bea",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_observable",
+  "verified_how": "the almost-all-fields theorem is the density form of the observable",
+  "via": [
+   "C.markov_prime_counting"
+  ]
+ },
+ {
+  "from": [
+   "M.E_C_exact",
+   "M.K_growth_logarithmic"
+  ],
+  "provenance": [
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.condensate_is_coset_count",
+  "verified_how": "the exact fibre polynomial and the growth rate pin the condensate's size",
+  "via": [
+   "C.condensate"
+  ]
+ },
+ {
+  "from": [
+   "M.bond_dimension_is_odd_part"
+  ],
+  "provenance": [
+   {
+    "commit": "edbe493d",
+    "date": "2026-08-18",
+    "file": "CRYPTANALYTIC_REACH.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_functors",
+  "verified_how": "the odd part is the angular content the two-functor split names",
+  "via": [
+   "C.angular_radial"
+  ]
  }
 ]

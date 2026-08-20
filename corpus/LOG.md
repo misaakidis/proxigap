@@ -1159,3 +1159,47 @@ None of those would have been caught by a corpus that recorded what commits said
 - **242 unpinned anchors** — by design; pin lazily when reasoning about a claim.
 - **153 PROVED/THM nodes at `read_depth: COMMIT`** — candidates for upgrade to
   `NOTE` if anything resting on them turns load-bearing.
+
+---
+
+# PHASE 3 — connectivity sweep
+
+The backfill's own claim — *"the graph is a graph this time"* — needed measuring
+rather than asserting. Measured, it was **not yet true of formulas.**
+
+| type | nodes | isolated before | after |
+|---|---|---|---|
+| claim | 91 | 1 | **1** |
+| formula | 133 | **32** | **1** |
+| concept | 78 | 9 | 0 |
+| object | 27 | 2 | 0 |
+| **total** | 388 | 72 (19%) | **31 (8%)** |
+
+*(v1: 304 of 938 claims, 32%.)*
+
+**The lint invariant only covered claims**, so claims came out at 1/91 while
+formulas — never checked — came out at 32/133. Every formula was correctly
+*banked*; a quarter of them were never *connected*. The rule "drawing the edges is
+the work" was enforced on one node type and not the other.
+
+Fixed by drawing **28 real derivation steps** (not filler — each is a relation the
+sources state), attaching the 9 unused concepts to formulas that use them, and the
+2 unused objects to the formulas that define them.
+
+One of those steps was refused: `M.coboundary_holography → M.holography_is_capacity`,
+because a LIVE step may not derive from a SUPERSEDED node. The linter was right and
+the step was both redundant and invalid — supersession is already recorded by the
+`superseded_by` field, and re-stating it as a derivation would have made a dead
+node look load-bearing.
+
+**`connectivity()` is now part of `notices`**, reported by type on every lint run,
+so this is measured continuously instead of by an ad-hoc script at the end. It
+counts a node connected if anything points at it **by edge or by field** — object,
+concepts, domains, holds_in, kin, states, superseded_by, a symbol binding, a step,
+or a literature record's `about`.
+
+`literature` and `bridge` rows are reported separately rather than as orphans:
+they are leaves by design, retrieved through the `literature`, `bridges` and
+`domain_map` tools rather than by being pointed at.
+
+**Residue: 2 genuine isolates out of 388.**

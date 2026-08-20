@@ -90,6 +90,12 @@
  },
  "M.budget": {
   "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "O.eps_star"
+   }
+  ],
   "expr": "Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))",
   "holds_in": [
    "G.smooth"
@@ -233,6 +239,12 @@
  },
  "M.critical_line_occupancy_one": {
   "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.occupancy"
+   }
+  ],
   "expr": "the critical line is OCCUPANCY ONE",
   "holds_in": [
    "G.smooth"
@@ -1059,6 +1071,12 @@
  },
  "M.sa_is_large_values": {
   "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.resonance"
+   }
+  ],
   "expr": "Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n",
   "holds_in": [
    "G.smooth"

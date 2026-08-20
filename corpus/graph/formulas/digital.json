@@ -1,6 +1,12 @@
 {
  "M.butterfly": {
   "area": "digital",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.newton_map"
+   }
+  ],
   "expr": "the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)",
   "holds_in": [
    "G.smooth"

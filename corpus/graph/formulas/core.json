@@ -2,6 +2,12 @@
  "M.answer_point": {
   "area": "core",
   "canonical": true,
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "O.code"
+   }
+  ],
   "expr": "delta* = (n - kappa - 2)/n",
   "holds_in": [
    "G.smooth",
@@ -422,6 +428,12 @@
  },
  "M.memory_recursion": {
   "area": "core",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.horizon"
+   }
+  ],
   "expr": "m|Z_a| = P' + (n - m + 1)|Z_{a+1}|",
   "holds_in": [
    "G.smooth"

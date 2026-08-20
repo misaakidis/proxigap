@@ -601,10 +601,61 @@ def notices(g):
     if unpinned:
         out.append(f"{unpinned} provenance tuple(s) with no anchor pinned yet — "
                    f"pin lazily, when the claim is actually reasoned about")
+    conn = connectivity(g)
+    hard = {t: n for t, (_, n) in conn.items()
+            if n and t not in ("literature", "bridge")}
+    if hard:
+        out.append("isolated nodes (no edge or field reference): "
+                   + ", ".join(f"{n} {t}" for t, n in sorted(hard.items()))
+                   + " — v1's headline failure was 32% of claims")
     if g["quarantine"]:
         out.append(f"{len(g['quarantine'])} item(s) in quarantine awaiting "
                    f"adjudication")
     return out
+
+
+def connectivity(g):
+    """Isolation by node type -- v1's headline failure was 304 of 938 claims
+    (32%) with no edge in or out.  Counted honestly: a node is connected if
+    anything points at it by EDGE or by FIELD (`object`, `concepts`, `domains`,
+    `holds_in`, `kin`, `states`, `superseded_by`, a symbol binding, a step, or a
+    literature record's `about`).
+
+    `literature` and `bridge` rows are expected to be leaves: they are retrieved
+    by their own tools (`literature`, `bridges`, `domain_map`), not by being
+    pointed at, so they are reported separately rather than counted as orphans."""
+    from collections import Counter, defaultdict
+    ns = nodes(g)
+    ref = Counter()
+    for k, v in ns.items():
+        for e in edges_of(v):
+            ref[e["to"]] += 1
+        for f in ("concepts", "domains", "holds_in", "kin"):
+            for x in (v.get(f) or []):
+                ref[x] += 1
+        for f in ("object", "states", "superseded_by"):
+            if v.get(f):
+                ref[v[f]] += 1
+        for sym in (v.get("symbols") or {}).values():
+            if isinstance(sym, str):
+                ref[sym] += 1
+    for s in g["steps"]:
+        ref[s["to"]] += 1
+        for f in s["from"]:
+            ref[f] += 1
+        for c in (s.get("via") or []):
+            ref[c] += 1
+    for v in g["literature"].values():
+        for a in v.get("about", []):
+            ref[a] += 1
+    out = defaultdict(lambda: [0, 0])
+    for k, v in ns.items():
+        deg = len(edges_of(v)) + sum(1 for s in g["steps"]
+                                     if k in s["from"] or s["to"] == k)
+        out[v["_type"]][0] += 1
+        if deg == 0 and ref[k] == 0:
+            out[v["_type"]][1] += 1
+    return dict(out)
 
 
 def similar_ids(name, registry, threshold=0.55):
