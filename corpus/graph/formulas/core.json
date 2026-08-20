@@ -178,6 +178,29 @@
   },
   "verified_how": "341"
  },
+ "M.eps_mca_alphabet_invariant": {
+  "area": "core",
+  "expr": "eps_mca is exactly alphabet-invariant",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "while every information-theoretic quantity is not -- so the alphabet cannot be the source of the difficulty",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "bb0c32ef",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND76_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "eps_mca": "O.eps_mca"
+  },
+  "verified_how": "Theorem R-A, from LANDING Thm 4.7"
+ },
  "M.expected_overlap": {
   "area": "core",
   "expr": "E[overlap] = s^2/n for random sets of size s",
@@ -478,5 +501,28 @@
    "delta*_LD": "O.delta_star.LD"
   },
   "verified_how": "THE_ANSWERS.md, R142"
+ },
+ "M.unfold": {
+  "area": "core",
+  "expr": "F^{-1} = 1 - sqrt(1 - delta)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the un-fold IS the GCXK25 loss, and it maps capacity exactly onto Johnson",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "98361dae",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND77_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta*": "O.delta_star"
+  },
+  "verified_how": "77"
  }
 }

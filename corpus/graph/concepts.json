@@ -39,6 +39,10 @@
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
  },
+ "C.crystallography": {
+  "gloss": "systematic absences, extinction groups, Wilson statistics, Rietveld refinement -- the discipline that already solves 'infer the structure from which reflections vanish'",
+  "name": "crystallographic method"
+ },
  "C.delsarte_lp": {
   "gloss": "linear and semidefinite programming bounds on packings in an association scheme; the standard tool for kissing-number-shaped questions",
   "name": "Delsarte LP / SDP hierarchy"
@@ -75,9 +79,17 @@
   "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
   "name": "Gram / convexity counting"
  },
+ "C.grem": {
+  "gloss": "Derrida's Generalised REM: energies correlated along a tree. The fold tower is the hierarchy, which is what distinguishes the smooth domain from a random one",
+  "name": "GREM / hierarchical energy models"
+ },
  "C.horizon": {
   "gloss": "the dual face on which a word lives, one symbol per dimension, where rung 0 is exactly solvable",
   "name": "the horizon"
+ },
+ "C.hyperuniformity": {
+  "gloss": "point patterns with suppressed long-wavelength density fluctuations, without quasicrystalline order",
+  "name": "stealthy hyperuniformity"
  },
  "C.information_crystal": {
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
@@ -154,6 +166,10 @@
  "C.rigidity": {
   "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",
   "name": "rigidity / movability"
+ },
+ "C.rule_60": {
+  "gloss": "the elementary CA that draws Pascal mod 2; ours must be additive (only 8 of 256 are), which is why Rule 30 is the wrong picture",
+  "name": "Rule 60 / additive cellular automata"
  },
  "C.second_moment": {
   "gloss": "double counting on agreement-set overlaps; the classical route to list bounds below the Johnson radius",

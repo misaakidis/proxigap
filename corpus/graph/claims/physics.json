@@ -1,4 +1,39 @@
 {
+ "K.physics.crystallography_reaches_johnson_and_stops": {
+  "concepts": [
+   "C.crystallography",
+   "C.gram_convexity"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.crystallography"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.delta_star",
+  "payoff": "prices an entire discipline's toolkit against the problem, with a number",
+  "provenance": [
+   {
+    "commit": "a8f407c8",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply.",
+  "status": "PROVED",
+  "verified_how": "43; R49 prices the four techniques, R56 records crystallography's own verdict that absences are not enough",
+  "why_closed": "TRUE, and a genuinely useful translation -- the discipline that already solves 'infer structure from which reflections vanish' was worth asking. It reaches Johnson and no further, which is exactly where the archimedean place is exhausted. Cite it; never expect capacity from it."
+ },
  "K.physics.signs_vanish_at_a_lee_yang_point": {
   "concepts": [
    "C.lee_yang",
@@ -31,5 +66,78 @@
   "statement": "The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow.",
   "status": "DERIV",
   "verified_how": "284-285, analytic"
+ },
+ "K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals": {
+  "concepts": [
+   "C.hyperuniformity"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "7159e3c5",
+      "date": "2026-08-15",
+      "file": "notes/PRIZE_PROOF_ROUND34_20260815.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "a corrected cross-domain identification, with the wrong one named",
+  "provenance": [
+   {
+    "commit": "7159e3c5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND34_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The sporadics are stealthy hyperuniform glasses, not quasicrystals: the cut-and-project route is closed and the Barlow reading was run and killed.",
+  "status": "PROVED",
+  "verified_how": "34, correcting 33's quasicrystal identification in the next round"
+ },
+ "K.physics.universality_class_is_grem": {
+  "concepts": [
+   "C.grem",
+   "C.rem"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.grem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "says why averaging arguments miss the extremal, in one word: condensation",
+  "provenance": [
+   {
+    "commit": "85a1b711",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND60_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The universality class is settled by the fold: REM is the random domain, GREM the smooth one with the fold tower as its hierarchy. The residual is a FROZEN model, so its extremal is a condensate rather than a typical configuration.",
+  "status": "PROVED",
+  "verified_how": "60; 138 identifies the frozen phase"
  }
 }

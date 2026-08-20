@@ -78,6 +78,22 @@
   "type": "ISOMORPHISM",
   "what": "The fold IS a power map on the domain: full shift, lossless, no attractor."
  },
+ "B.coding_dynamics.rule60": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "b3a4adc5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The crystal IS a row of Pascal mod 2 -- the orbit of elementary cellular automaton Rule 60, which is additive as ours must be."
+ },
  "B.coding_graph.sperner": {
   "domains": [
    "D.coding",
@@ -175,6 +191,52 @@
   ],
   "type": "ANALOGY",
   "what": "The configuration read as a crystal: species, orders, partition functions, Bragg peaks, forbidden symmetries."
+ },
+ "B.coding_physics.crystallography": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "a8f407c8",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   }
+  ],
+  "type": "SPECIALIZATION",
+  "what": "Systematic absences, extinction groups and Wilson statistics translate exactly onto band vanishing -- and the translated upper bound IS Johnson."
+ },
+ "B.coding_physics.grem": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "85a1b711",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND60_20260815.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "REM is the random domain and GREM the smooth one, with the fold tower as the hierarchy; the residual sits in the FROZEN phase."
+ },
+ "B.coding_physics.holography": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "WRONG-BRIDGE. q log2 p = n exactly, so the relation is CAPACITY and not an AREA LAW, and the Bruhat-Tits tree has the wrong boundary. R69 ran it and killed it.",
+  "provenance": [
+   {
+    "commit": "eab89c08",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND69_20260815.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The tower resembles a holographic bulk with the domain as its boundary."
  },
  "B.coding_physics.lee_yang": {
   "domains": [

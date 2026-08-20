@@ -4,11 +4,11 @@
  "backfill": {
   "_comment": "Walking HEAD -> genesis, newest first, so every correction is read before the thing it corrects. 'cursor' is the OLDEST commit parsed so far; the next batch is the commits immediately older than it. Done when cursor == target.",
   "started_from_head": "bdd0790",
-  "cursor": "f6e0e0b",
+  "cursor": "9cd0363",
   "target": "d083cd1",
   "commits_total": 3669,
-  "commits_processed": 433,
-  "commits_remaining": 3236
+  "commits_processed": 503,
+  "commits_remaining": 3166
  },
  "incremental": {
   "_comment": "For runs AFTER the backfill completes. New commits land on top of a corpus that already holds all their history, so they are processed FORWARD, oldest-first, from this watermark to the new HEAD. A new commit that retracts something applies the retraction to the node that already exists - which is why forward is correct here and wrong for the backfill.",
@@ -16,7 +16,7 @@
   "watermark_date": "2026-08-20"
  },
  "phase": "2-traversal",
- "batch": 11,
+ "batch": 12,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -24,26 +24,28 @@
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": "PASSED at batch 10 — see LOG.md",
  "counts": {
-  "claims": 64,
-  "formulas": 93,
-  "steps": 43,
+  "claims": 67,
+  "formulas": 98,
+  "steps": 45,
   "objects": 22,
-  "concepts": 53,
+  "concepts": 57,
   "domains": 10,
   "regimes": 4,
-  "bridges": 16,
+  "bridges": 20,
   "questions": 3,
   "literature": 8,
-  "quarantined": 0,
-  "closed": 14
+  "quarantined": 1,
+  "closed": 15
  },
  "saturation": {
   "new_claims_last_batch": 3,
   "consecutive_dry_batches": 0,
   "bound_that_ended_batch": "commits",
-  "watch": "formulas 93 at 12% of history vs budget 250 — prefer attestation; consolidation sweep at batch 20"
+  "watch": "formulas 98 vs budget 250; consolidation sweep at batch 20"
  },
- "open_contradictions": [],
+ "open_contradictions": [
+  "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, see LOG batch 11"
+ ],
  "deferred": [
   {
    "what": "the three derivations of the answer point (linear geometry, tree, spectrum)",

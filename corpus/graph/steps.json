@@ -802,5 +802,42 @@
   "via": [
    "C.butterfly"
   ]
+ },
+ {
+  "from": [
+   "M.rule_60"
+  ],
+  "provenance": [
+   {
+    "commit": "b3a4adc5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_is_sperner_layer",
+  "verified_how": "Pascal mod 2 draws the layer Sperner picks",
+  "via": [
+   "C.rule_60",
+   "C.sierpinski"
+  ]
+ },
+ {
+  "from": [
+   "M.unfold"
+  ],
+  "provenance": [
+   {
+    "commit": "98361dae",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND77_20260815.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.johnson_nonvacuous",
+  "verified_how": "the un-fold maps capacity onto Johnson, which is where the separation is read",
+  "via": [
+   "C.gram_convexity"
+  ]
  }
 ]

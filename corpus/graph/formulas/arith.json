@@ -25,6 +25,36 @@
   },
   "verified_how": "108"
  },
+ "M.holography_is_capacity": {
+  "area": "arith",
+  "expr": "q log2 p = n, exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "NOT an area law: the relation is capacity, and the Bruhat-Tits tree has the wrong boundary for a holographic reading",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "eab89c08",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND69_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "69"
+ },
  "M.merkle_depth": {
   "area": "arith",
   "expr": "v_q(1 - zeta_{2^a}) = n/2^a",

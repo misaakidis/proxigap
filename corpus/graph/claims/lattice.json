@@ -326,6 +326,11 @@
     "commit": "d84ca347",
     "date": "2026-08-18",
     "file": "THE_ALGORITHM.md"
+   },
+   {
+    "commit": "c3a68ace",
+    "date": "2026-08-16",
+    "file": "notes/BRAINSTORM_PACKING_SPHERES_HOLES_20260816.md"
    }
   ],
   "read_depth": "COMMIT",

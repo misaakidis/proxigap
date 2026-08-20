@@ -17,6 +17,7 @@
 | REFUTED | K.lattice.C0_and_northcott_closed | C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on |  | 39d958e | the constant is far too large for the Northcott ro |
 | REFUTED | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. |  | 9081877 | AUDIT finding F2: R399-C is RETRACTED (write-up se |
 | SUPERSEDED | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. |  | 5d11286 | K.lattice.ring_sis_not_ntru |
+| TERMINAL | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own | C.crystallography, C.gram_convexity | bfc20210 | TRUE, and a genuinely useful translation -- the di |
 | TERMINAL | K.quantum.divergence_returned_almost_nothing | The qubit-factorisation divergence proved one thing and retracted three: it is not an alte | C.bond_dimension | 50bb08e | TRUE and worth having run -- the cost curve is mea |
 | SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |
 | REFUTED | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell |  | b22c356 | the scheduled mean overlap equals the Johnson thre |

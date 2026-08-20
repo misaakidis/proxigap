@@ -683,3 +683,54 @@ Replaced with a real relevance score. The same query now returns
 The design is doing what it was built for, the failure modes it targets are being
 caught in my own work, and the cost is ~10k tokens per 50-60 commits. Continuing
 to genesis.
+
+---
+
+## Batch 11 — `1a31856` (R87) → `9cd0363` (R31) — 2026-08-20
+
+70 commits, the **crystallography / physics-transfer** era — where "information
+crystals" came from. **+5 formulas, +3 claims, +4 bridges, +4 concepts, +1
+quarantine.**
+
+### A contradiction, quarantined rather than reconciled
+
+R62 calls the fold **nilpotent** — zero entropy, 2-adic contraction, cosets as
+cylinder sets. R348 (banked in batch 5) calls it a **lossless power map** — full
+shift, no attractor, anti-Lorenz. **Zero entropy and full shift cannot both
+describe one map in one metric.**
+
+The obvious reconciliation is the angular/radial split from R97: contraction in
+the q-adic *radial* direction, full shift in the multiplicative *angular* one. It
+is probably right — and it is **my inference, not either round's statement**, so
+banking it would be exactly the plausible-bridge move this corpus exists to
+refuse. Quarantined with the question (*in which metric is each statement made?*)
+and the two single-file commits to read.
+
+This is the first genuine cross-batch contradiction the traversal has produced,
+286 rounds apart, and it was caught by the graph rather than by memory.
+
+### Four bridges, spanning the full range of the type system
+
+| bridge | type | |
+|---|---|---|
+| `B.coding_dynamics.rule60` | **ISOMORPHISM** | the crystal **is** a row of Pascal mod 2 — Rule 60's orbit, additive as ours must be (only 8 of 256 elementary rules are, so Rule 30 was the wrong picture) |
+| `B.coding_physics.crystallography` | **SPECIALIZATION** | systematic absences, extinction groups and Wilson statistics translate exactly onto band vanishing |
+| `B.coding_physics.grem` | **SHARED-MECHANISM** | REM is the random domain, GREM the smooth one with the fold tower as hierarchy; the residual sits in the **frozen** phase |
+| `B.coding_physics.holography` | **ANALOGY, fenced** | wrong bridge: `q log2 p = n` exactly, so the relation is *capacity*, not an area law, and the Bruhat–Tits tree has the wrong boundary |
+
+### The most useful closure in the batch
+
+`K.physics.crystallography_reaches_johnson_and_stops` — **crystallography's own
+upper bound IS the Johnson bound**. The discipline that already solves *"infer the
+structure from which reflections vanish"* was exactly the right thing to ask, its
+four techniques come back three saturated and one needing an input the domain does
+not supply, and crystallography's own verdict (R56) is that **absences are not
+enough**.
+
+TERMINAL: a genuinely useful translation that terminates precisely where the
+archimedean place is exhausted. That two independent disciplines stop at the same
+radius is the strongest evidence in the corpus that the radius is real.
+
+Also `K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals` — R33 said
+quasicrystals, R34 corrected it to stealthy hyperuniform glasses in the very next
+round. The corrected identification is banked *with the wrong one named*.

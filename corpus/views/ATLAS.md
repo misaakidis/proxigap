@@ -121,6 +121,7 @@
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse t | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
+| M.rule_60 | the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit | PROVED | LIVE |
 | M.two_primes | q is the tree, p is the crystal | PROVED | LIVE |
 
 **Claims**
@@ -141,6 +142,8 @@
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sper | PROVED | LIVE |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's | DERIV | LIVE |
+| K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals | The sporadics are stealthy hyperuniform glasses, not quasicrystals: the cut-and-project ro | PROVED | LIVE |
+| K.physics.universality_class_is_grem | The universality class is settled by the fold: REM is the random domain, GREM the smooth o | PROVED | LIVE |
 
 ## `O.delta_star` — capacity delta*
 
@@ -162,6 +165,7 @@
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible f | PROVED | LIVE |
 | M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\|F\| | PROVED | LIVE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
+| M.unfold | F^{-1} = 1 - sqrt(1 - delta) | PROVED | LIVE |
 
 **Claims**
 
@@ -175,6 +179,7 @@
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlap | PROVED | LIVE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshol | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies i | PROVED | LIVE |
+| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own | PROVED | TERMINAL |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to | DERIV | LIVE |
 
 ## `O.delta_star.LD` — delta* in the LIST-DECODING sense
@@ -284,6 +289,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.eps_mca_alphabet_invariant | eps_mca is exactly alphabet-invariant | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
 
 ## `O.eps_star` — the MCA error parameter eps*

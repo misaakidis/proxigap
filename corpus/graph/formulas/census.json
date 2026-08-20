@@ -180,6 +180,11 @@
     "commit": "5445a37b",
     "date": "2026-08-16",
     "file": "notes/PRIZE_PROOF_ROUND90_20260816.md"
+   },
+   {
+    "commit": "cf86ca8e",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND94_20260816.md"
    }
   ],
   "read_depth": "NOTE",
@@ -513,6 +518,40 @@
    }
   },
   "verified_how": "checked: log2 D = 23.73 at n = 256"
+ },
+ "M.max_class_law": {
+  "area": "census",
+  "expr": "M(n,s,q) = C(n/d0, s/d0),  d0 = the least power of two EXCEEDING q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the max-class law over the smooth domain",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "993acd7d",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND87_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "q": {
+    "range": "q >= 2",
+    "role": "alphabet"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "87, 31/31 exact"
  },
  "M.octave": {
   "area": "census",

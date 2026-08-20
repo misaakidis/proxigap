@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "provenance": [
+   {
+    "commit": "24f7220c",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND62_20260815.md"
+   }
+  ],
+  "question": "In which metric is each statement made? Confirm by reading R62 and R348 in full (both are single-file commits). If the split is right, the two are compatible and K.cyclotomic.angular_is_galois_radial_is_fold is the node that reconciles them; if not, one is superseded and R348 is the later.",
+  "subject": "the fold's dynamical entropy: NILPOTENT (R62) vs FULL SHIFT (R348)",
+  "why": "APPARENT CONTRADICTION between two live readings, 286 rounds apart. R62 calls the fold nilpotent -- zero entropy, 2-adic contraction, cosets as cylinder sets. R348 calls it a lossless power map -- full shift, no attractor, anti-Lorenz. Zero entropy and full shift cannot both describe one map in one metric. The likely reconciliation is the angular/radial split (R97): contraction in the q-adic RADIAL direction, full shift in the multiplicative ANGULAR one -- but that is my inference, not either round's statement, and banking it would be exactly the kind of plausible bridge this corpus exists to refuse."
+ }
+]

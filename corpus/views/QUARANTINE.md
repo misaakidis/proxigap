@@ -4,4 +4,6 @@
 
 *Each entry names the question that would settle it. A smaller trustworthy corpus beats a larger uncertain one.*
 
-*(none yet)*
+| subject | why | question that settles it | commit |
+|---|---|---|---|
+| the fold's dynamical entropy: NILPOTENT (R62) vs FULL SHIFT (R348) | APPARENT CONTRADICTION between two live readings, 286 rounds apart. R6 | In which metric is each statement made? Confirm by reading R62 and R34 | 24f7220c |

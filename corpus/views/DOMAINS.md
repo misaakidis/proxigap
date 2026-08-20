@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 47 claim(s)
+- 50 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -55,7 +55,7 @@ q-adic valuation, the ultrametric, digit expansions, the tree.
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
 
-- 2 claim(s)
+- 5 claim(s)
 
 ## `D.quantum` — quantum algorithms
 
@@ -81,12 +81,16 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 | B.coding_dynamics.lorenz | ANALOGY | D.coding ↔ D.dynamics | The fold resembles a chaotic map, so dissipative-chaos tools should apply. | WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics. |
 | B.coding_dynamics.newton | SHARED-MECHANISM | D.coding ↔ D.dynamics | The fold is a Newton map as well as a power map, and the certificate's entire lo |  |
 | B.coding_dynamics.power_map | ISOMORPHISM | D.coding ↔ D.dynamics | The fold IS a power map on the domain: full shift, lossless, no attractor. |  |
+| B.coding_dynamics.rule60 | ISOMORPHISM | D.coding ↔ D.dynamics | The crystal IS a row of Pascal mod 2 -- the orbit of elementary cellular automat |  |
 | B.coding_graph.sperner | SHARED-MECHANISM | D.coding ↔ D.graph | The free orbit of every cell is its own Sperner layer, putting the census in an  |  |
 | B.coding_lattice.ntru | ANALOGY | D.coding ↔ D.lattice | TIV resembles NTRU — a short vector in a ring — and it is not one. | WRONG-BRIDGE. Ours is a rank-1 ideal, NTRU a rank-2 module, so overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP do NOT transfer. Recorded so the resemblance is not re-used. |
 | B.coding_lattice.same_condition | SHARED-MECHANISM | D.coding ↔ D.lattice | FRI needs n \| p-1; SWIFFT needs q = 1 mod 2n. The SAME condition — which is why  |  |
 | B.coding_lattice.tiv_is_ringsis | ISOMORPHISM | D.coding ↔ D.lattice | The program's whole characteristic-p dependence IS one Ring-SIS instance: a shor |  |
 | B.coding_padic.fold_is_the_tree | ISOMORPHISM | D.coding ↔ D.padic | The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certifica |  |
 | B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |
+| B.coding_physics.crystallography | SPECIALIZATION | D.coding ↔ D.physics | Systematic absences, extinction groups and Wilson statistics translate exactly o |  |
+| B.coding_physics.grem | SHARED-MECHANISM | D.coding ↔ D.physics | REM is the random domain and GREM the smooth one, with the fold tower as the hie |  |
+| B.coding_physics.holography | ANALOGY | D.coding ↔ D.physics | The tower resembles a holographic bulk with the domain as its boundary. | WRONG-BRIDGE. q log2 p = n exactly, so the relation is CAPACITY and not an AREA LAW, and the Bruhat-Tits tree has the wrong boundary. R69 ran it and killed it. |
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
 | B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |

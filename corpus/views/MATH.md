@@ -16,7 +16,7 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
   - [M.census_exponent] via C.entropy_census → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.graham_sloane_window] via C.sphere_packing → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
   - [M.cube_local_max] via C.dispersion → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
-  - [M.crystal_is_sperner_layer] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.fibre_degeneracy] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -195,11 +195,12 @@ s^2 > n(s-1) is FALSE for every constant rate
   - [M.census_exponent] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing
   - [M.cube_local_max] via C.dispersion
-  - [M.crystal_is_sperner_layer] via C.sperner
+  - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
 - `cf86ca8e` notes/PRIZE_PROOF_ROUND94_20260816.md
 - `5445a37b` notes/PRIZE_PROOF_ROUND90_20260816.md
+- `cf86ca8e` notes/PRIZE_PROOF_ROUND94_20260816.md
 
 ### `M.crystal_fiber_pure`
 
@@ -234,6 +235,8 @@ the crystal IS Sperner's extremal layer;  rho picks which layer
 - holds when: the census read on the Boolean lattice of cells
 - regimes: G.smooth
 - verified: 183; Lucas draws the Sierpinski gasket on the same object
+- derivations: 1 path(s), **1 independent**
+  - [M.rule_60] via C.rule_60,C.sierpinski
 - `152e7163` notes/PRIZE_PROOF_ROUND183_20260817.md
 
 ### `M.crystal_per_involution`
@@ -285,7 +288,7 @@ e_j(T) = C(m, j) mod q, for EVERY T
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
-  - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
   - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
@@ -360,6 +363,17 @@ Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})
 - regimes: G.smooth
 - verified: verified 15000/15000
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.eps_mca_alphabet_invariant`
+
+```
+eps_mca is exactly alphabet-invariant
+```
+- IDENTITY, PROVED
+- holds when: while every information-theoretic quantity is not -- so the alphabet cannot be the source of the difficulty
+- regimes: G.smooth
+- verified: Theorem R-A, from LANDING Thm 4.7
+- `bb0c32ef` notes/PRIZE_PROOF_ROUND76_20260815.md
 
 ### `M.esseen_identity`
 
@@ -541,6 +555,17 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
+### `M.holography_is_capacity`
+
+```
+q log2 p = n, exactly
+```
+- IDENTITY, PROVED
+- holds when: NOT an area law: the relation is capacity, and the Bruhat-Tits tree has the wrong boundary for a holographic reading
+- regimes: G.smooth
+- verified: 69
+- `eab89c08` notes/PRIZE_PROOF_ROUND69_20260815.md
+
 ### `M.horizon`
 
 ```
@@ -583,6 +608,8 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
 - holds when: the separation between Johnson and capacity, in the program's own coordinate
 - regimes: G.smooth
 - verified: 0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2
+- derivations: 1 path(s), **1 independent**
+  - [M.unfold] via C.gram_convexity
 - `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
 
 ### `M.keystone_bound`
@@ -692,6 +719,17 @@ C(m, j) odd <=> bits(j) subset of bits(m)
 - regimes: G.general
 - verified: classical (Lucas / the Sierpinski pattern)
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.max_class_law`
+
+```
+M(n,s,q) = C(n/d0, s/d0),  d0 = the least power of two EXCEEDING q
+```
+- IDENTITY, PROVED
+- holds when: the max-class law over the smooth domain
+- regimes: G.smooth
+- verified: 87, 31/31 exact
+- `993acd7d` notes/PRIZE_PROOF_ROUND87_20260816.md
 
 ### `M.mca_almost_all_fields`
 
@@ -883,7 +921,7 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
-  - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.rule_60] via C.rule_60,C.sierpinski → [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
@@ -947,6 +985,17 @@ rho_sigma(p-nonzero) <= 6.2147
 - derivations: 1 path(s), **1 independent**
   - [M.semistable] via C.semistability
 - `421eb147` SYNTHESIS_SESSION_111_131_20260816.md
+
+### `M.rule_60`
+
+```
+the crystal is a row of Pascal mod 2;  1_mu_d = the Rule-60 orbit
+```
+- IDENTITY, PROVED
+- holds when: the elementary cellular automaton is Rule 60, and it must be ADDITIVE -- only 8 of the 256 elementary rules are, so Rule 30 is the wrong picture
+- regimes: G.smooth
+- verified: 63-64; the measured gap is linear
+- `b3a4adc5` notes/PRIZE_PROOF_ROUND63_20260815.md
 
 ### `M.rung`
 
@@ -1069,6 +1118,17 @@ q is the tree, p is the crystal
 - regimes: G.smooth
 - verified: 336
 - `d594337d` GRAPH_PRIZE.md
+
+### `M.unfold`
+
+```
+F^{-1} = 1 - sqrt(1 - delta)
+```
+- IDENTITY, PROVED
+- holds when: the un-fold IS the GCXK25 loss, and it maps capacity exactly onto Johnson
+- regimes: G.smooth
+- verified: 77
+- `98361dae` notes/PRIZE_PROOF_ROUND77_20260815.md
 
 ### `M.valuation_is_tree_metric`
 
