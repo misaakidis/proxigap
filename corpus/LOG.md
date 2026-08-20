@@ -377,6 +377,10 @@ recorded, not inferred.
 
 ## Batch 6 — `401c68f` (synthesis 312-325) → `6d88bb7` (R288) — 2026-08-20
 
+*(Cursor note: first `advance` call passed the batch's newest sha instead of its
+oldest and moved the cursor one commit. Corrected to `6d88bb7`; no content was
+affected, since the batch had already been read and written.)*
+
 50 commits. **+4 formulas, +4 claims, +2 bridges, +1 domain, +4 concepts.**
 
 ### A helper bug, and why it mattered
