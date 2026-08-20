@@ -1,11 +1,42 @@
 {
+ "Q.dust_list": {
+  "about": [
+   "O.dichotomy",
+   "O.N_0"
+  ],
+  "asks": "The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2.",
+  "buys": "the universal half's last combinatorial step",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "kind": "about",
+    "to": "M.spread_lemma"
+   }
+  ],
+  "provenance": [
+   {
+    "commit": "68952f5f",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_364_389_20260819.md"
+   }
+  ],
+  "settled_by": "one lemma. The 364-389 synthesis compresses the entire residue to this plus one integer N_0(p), plus T5 and the kernel certificate."
+ },
  "Q.keystone": {
   "about": [
    "O.family",
    "O.crystal"
   ],
-  "asks": "Bound |F_j| for ODD j. Two missing inequalities: (K1) the number of horizon-passing cell-sets, (K2) a lower bound on rho(C).",
-  "buys": "the safety half of the prize, domain-only and prime-free",
+  "asks": "Bound |F_j| for ODD j -- the combinatorial residue of the safety half. Splits into exactly two missing inequalities, K1 and K2.",
+  "blocked_by": "the margin is ~2.4 bits (K.coding.keystone_must_be_exact), so a LOSSY classification does not suffice",
+  "buys": "the safety half, domain-only and prime-free",
   "edges": [
    {
     "kind": "about",
@@ -14,6 +45,14 @@
    {
     "kind": "about",
     "to": "M.horizon"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone.K1"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone.K2"
    }
   ],
   "provenance": [
@@ -24,7 +63,124 @@
     "file": "LANDING_DIGITAL.md"
    }
   ],
-  "settled_by": "Two identities. By the vacuity theorem neither can be a counting argument: deficiency of rho is a Prouhet-Tarry-Escott coincidence in characteristic 2."
+  "settled_by": "Both K1 and K2. By the vacuity theorem (K.coding.counting_is_vacuous) NEITHER can be a counting argument: both must be IDENTITIES."
+ },
+ "Q.keystone.K1": {
+  "about": [
+   "O.family",
+   "M.horizon"
+  ],
+  "asks": "How many cell-sets pass the horizon condition -- i.e. how many satisfy Ebar_j(C) = 0, equivalently N_r even for every r?",
+  "buys": "half of the Keystone",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon"
+   }
+  ],
+  "provenance": [
+   {
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "settled_by": "a count, which must be an identity rather than an estimate. The condition is SIGN-BLIND, so it is a condition on the cell-set alone, and it decomposes down the tree under Frobenius: one condition at level k splits into two of the same shape at level k-1."
+ },
+ "Q.keystone.K2": {
+  "about": [
+   "O.family",
+   "M.block2",
+   "M.keystone_bound"
+  ],
+  "asks": "A lower bound on rho(C) = rank_F2 {Phi_C(x^c)} -- the rank that controls how many sign-patterns survive Block 2.",
+  "buys": "the other half of the Keystone",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   },
+   {
+    "kind": "about",
+    "to": "K.complexity.pte_is_the_barrier_on_both_sides"
+   },
+   {
+    "kind": "about",
+    "to": "M.block2"
+   }
+  ],
+  "provenance": [
+   {
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "settled_by": "an identity. A deficiency of rho means sum_t Ebar_{j-t}(C) p_t(L) = 0, which is a PROUHET-TARRY-ESCOTT COINCIDENCE IN CHARACTERISTIC 2 -- so K2 is a PTE statement, and PTE is a barrier the programme already named on both sides (K.complexity.pte_is_the_barrier_on_both_sides)."
+ },
+ "Q.ladder_rungs": {
+  "about": [
+   "M.ladder_levels",
+   "O.family"
+  ],
+  "asks": "The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give?",
+  "buys": "unknown -- and that is the point: the range was never touched, and the ladder's own round says reciprocity is what makes its range sufficient",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   },
+   {
+    "kind": "about",
+    "to": "M.ladder_levels"
+   }
+  ],
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "settled_by": "working the ladder down; the lemma is DERIVED, so this is execution rather than discovery"
+ },
+ "Q.n256_decision": {
+  "about": [
+   "O.delta_star",
+   "M.octave"
+  ],
+  "asks": "Is the single undecided instance (n, rho) = (256, 1/2) safe? Everything below 256 is provably clean and everything above is provably unsafe.",
+  "buys": "the prize",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.delta_star"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave"
+   }
+  ],
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it."
  },
  "Q.pinned_converse": {
   "about": [
@@ -36,6 +192,10 @@
    {
     "kind": "about",
     "to": "M.pinned_count"
+   },
+   {
+    "kind": "about",
+    "to": "K.combinatorics.pinned_converse_falls_in_pieces"
    }
   ],
   "provenance": [
@@ -53,11 +213,17 @@
    "O.TIV"
   ],
   "asks": "Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis?",
+  "blocked_by": "nothing structural -- absence is DECIDABLE for a named prime (K.lattice.absence_not_hardness). It is a computation nobody has run.",
   "buys": "removes all characteristic-p dependence from the chain",
+  "concrete_instance": "BLS12-381 is safe at (256,1/2) iff N_0(r) <= 3: it clears by 0.23 bits at 3 and fails at 4 (K.lattice.bls12_381_condition).",
   "edges": [
    {
     "kind": "about",
     "to": "M.weight_floor"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.bls12_381_condition"
    }
   ],
   "provenance": [

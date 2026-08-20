@@ -330,15 +330,49 @@ def t_negative(a):
 
 
 def t_frontier(a):
+    """What is open -- and, for each, what has already been ruled out on it.
+    An open question without its closed routes attached invites re-running them."""
     g = C.load()
-    qs = [{"id": k, **v, "volatility": C.volatility(g, k)}
-          for k, v in g["questions"].items()]
+    ns = C.nodes(g)
+    # A subject shared by most questions (O.family, O.delta_star) carries no
+    # discriminating information: matching on it attaches the same generic
+    # closures to everything. Keep only subjects that are actually specific.
+    from collections import Counter
+    freq = Counter(x for v in g["questions"].values()
+                   for x in (set(v.get("about") or [])
+                             | {e["to"] for e in C.edges_of(v)}))
+    ubiquitous = {x for x, n in freq.items() if n > len(g["questions"]) / 2}
+    qs = []
+    for k, v in g["questions"].items():
+        subj = (set(v.get("about") or [])
+                | {e["to"] for e in C.edges_of(v)}) - ubiquitous
+        tok = C.tokens(v.get("asks", "") + " " + v.get("settled_by", ""))
+        closed = [{"id": ck, "standing": cv["standing"],
+                   "text": (cv.get("statement") or cv.get("expr"))[:150],
+                   "why": (cv.get("why_closed") or "")[:200]}
+                  for ck, cv in ns.items()
+                  if cv.get("standing") in ("REFUTED", "TERMINAL", "SUPERSEDED")
+                  and (subj & (set(cv.get("about") or [])
+                               | {e["to"] for e in C.edges_of(cv)}
+                               | {cv.get("object")})
+                       or C.jaccard(tok, C.tokens(cv.get("statement")
+                                                  or cv.get("expr") or "")) > 0.14)]
+        lit = [{"id": lk, "verdict": lv["verdict"], "as_of": lv["as_of"],
+                "summary": lv.get("summary", "")[:150]}
+               for lk, lv in g["literature"].items()
+               if subj & set(lv.get("about") or [])]
+        qs.append({"id": k, **v, "volatility": C.volatility(g, k),
+                   "already_closed_on_this": closed[:6],
+                   "literature_searched": lit})
     unver = [{"id": k, "text": (v.get("statement") or v.get("expr"))[:160],
               "verified_how": v.get("verified_how")}
              for k, v in {**g["claims"], **g["formulas"]}.items()
              if v.get("standing") == "UNVERIFIED"]
     return {"questions": sorted(qs, key=lambda x: -x["volatility"]),
-            "unverified": unver, "quarantine": g["quarantine"]}
+            "unverified": unver, "quarantine": g["quarantine"],
+            "note": "`already_closed_on_this` and `literature_searched` are the "
+                    "point: an open question shown without its closed routes "
+                    "invites re-running them."}
 
 
 def t_at_commit(a):
