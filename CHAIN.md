@@ -16,6 +16,12 @@ scope: `notes/CHAIN_PARAMETRIC.md` (which is Part B alone, entered mid-route) an
 **Status tags.** `[P]` proved · `[M]` measured · `[O]` open · `[C]` clerical · `[D]` definition.
 `[P₀]` means *proved in characteristic zero* — see the scope box before Part B.
 
+**Revision (b), same day.** Adds the digit calculus (B27–B37, C17) from round 431 —
+`notes/PRIZE_PROOF_ROUND431_20260820.md` carries the full derivations and the banked intermediate
+facts. The organizing discovery: **the whole 𝔮-adic block structure is the subtraction lemma
+applied to antipodal moves** (B33), and K1 becomes the kernel law (Part D). Method rule **R6**
+adopted (head of B27–B37): pin the elementary mechanism — move, symmetry, or valuation.
+
 **Terminology.** Locked in `notes/PAPER_TITLES_20260819.md` §5, §7; the corpus's coinages are
 translated here once and then used in their conventional form.
 
@@ -321,6 +327,88 @@ correlated agreement, `#{γ bad via a cell-closed witness} ≤ C(h, s/2)` = the 
 is what carries B6's binomial-line analysis to arbitrary lines on the `t = 0` stratum; the rest is
 K1. ⟨LANDING_DIGITAL §9; 0 violations / 480 lines⟩
 
+### Part B, continued — the digit calculus (revision b; derivations in `notes/PRIZE_PROOF_ROUND431_20260820.md`)
+
+*Method rule **R6**: pin the elementary mechanism — every digit identity below is exhibited as a
+**move** (the subtraction lemma A6/B25 in configuration space), a **symmetry**, or a **valuation**.
+A binomial manipulation alone is not a finished proof.*
+
+**B27 · Shell rigidity** `[P]` For an **integer** vector `v` on `μ_n`, `φ_v(y) = Σ v_c y^c`: one
+null `φ_v(ζ^r) = 0` forces `Φ_{2^{k−v₂(r)}} | φ_v`, hence nulls at *every* `r′` with
+`v₂(r′) = v₂(r)`. **The null set of an integer vector is a union of 2-adic valuation shells** —
+mechanism: the divisor lattice of `x^n−1` over `ℚ` is the chain `Φ_1|Φ_2|⋯|Φ_{2^k}`. Null on the
+odd shell ⟺ `v_c = v_{c+h}` ⟺ `v` is a fold pullback. Non-2-powers have rich lattices — R1 as a
+theorem. ⟨R431 §1⟩
+
+**B28 · Tie telescoping** `[P]` `e_i(T) = e_i(T′)` for `i ≤ d` ⟺ (Newton over `ℚ`) power-sum ties
+⟹ (B27) `1_T − 1_{T′}` is a **pullback along `⌊log₂d⌋+1` folds**: one fold per doubling of tie
+depth. Derives the fold tower (Galois descent, not ansatz); classifies every *anchored* fibre
+(crystal, ladder) in one line. The pencil condition is unanchored — K1's content is **anchor
+transport** (B21/B24 move the anchor; the residue is B33–B37). ⟨R431 §1⟩
+
+**B29 · The master object** `[D,P]` `𝔈_T(z,y) := ∏_{c∈T}(1+z y^c) ∈ ℤ[z,y]/(y^n−1)`. At `y = ζ`:
+the pencil calculus; at `(2, y−1)`: the digital theorem; under `y ↦ y²`: the fold; its
+`y`-coefficients: B12's count vectors. Family condition: `Φ_n(y) | [z^j]𝔈_T`. The three places are
+the three reductions of one ring element. ⟨R431 §10⟩
+
+**B30 · Banded families; the digital theorem for the class** `[P]` For `q ∈ ℤ[ζ][z]` of width
+`ω = deg q + 1`: `ℱ_{q,j} := {T : [z^j](q·E_T) = 0}`. Binomial pencils are `ω = 1`; by A9 a general
+word's rung-2 witness locus is two consecutive such conditions (`q` = a window of the word); list
+(K4) and interleaved (K5) systems are the same class with more rows. Mod `𝔮`,
+`[z^j](qE_T) ≡ [z^j](q(1+z)^m)` for every `T`: **a `𝔮`-unit there empties the family** — B10 for
+every band. *Fence: `q` integral; `𝔽_p`-coefficient lines enter through C1.* ⟨R431 §2⟩
+
+**B31 · Banded descent; the width law** `[P]` `E_T = D_U(z)G(z²)` gives
+`[z^j](qE_T) = Σ_r g_r(P)·[z^{j−2r}](qD_U)` — the same class one level down, width
+`ω′ = ⌊(ω−1)/2⌋ + t + 1`. Fixed widths `ω* ∈ {2t, 2t+1}`: **the width is eaten down to the carry's
+own contribution** — at `t = 0` the attractor is the binomial. B18 extended from the rung to the
+whole line. ⟨R431 §2⟩
+
+**B32 · Parity dichotomy** `[P]` On the antipodal stratum `E_T` is even, so only the
+parity-`(j mod 2)` half of `q` acts: **either** it vanishes — the witness locus contains the whole
+stratum, the line is fold-structured, and B7 quantizes its certificates — **or** the stratum is cut
+by a width-`⌈ω/2⌉` condition one level down. *Family smallness and image collapse trade off through
+the line's symmetry; the budget is the sum of the two horns.* Replaces the former route to general
+lines. ⟨R431 §2⟩
+
+**B33 · The move expansion — the digit mechanism** `[P]` Exact, characteristic-free: with gauge
+`T̂`, sign bits `δ` (a flip = an antipodal move), distributing
+`1 + (1−2δ_c)α_cz = (1+α_cz) − 2δ_cα_cz`:
+> `e_j(T^δ) = Σ_{W ⊆ supp δ} (−2)^{|W|}·(∏_{c∈W}α_c)·e_{j−|W|}(T̂∖W)`.
+
+**Every 𝔮-adic block is a truncation of this one identity** (`|W| = 0`: the sign-blind horizon;
+`|W| ≤ 1`: mod 4; `|W| ≤ 2`: mod 8; each flip costs one factor `2 = 𝔮^h`). Mechanism: B25's move
+identity with `b = −a`, iterated — the digit calculus **is** the subtraction lemma in configuration
+space. Subsumes LANDING_DIGITAL §10.1's Block 2. ⟨R431 §3⟩
+
+**B34 · The generator is the move coefficient** `[P]` Three equal forms of the Block-2 generator,
+mod 2 (gauge-independent):
+> `Φ_C(α) = α·e_{j−1}(T̂∖α) = α·Σ_{l≥0} q_{J−l}·e_{2l}(U∖α) = Σ_{s≥j} Ē_s α^{j−s}`
+
+(move form; product form by removing the factor `(1+αz)` and one telescoping; dual/tail form since
+`(1+αz) | Ē` kills the full Laurent sum at `α`). **Block 2 is the descent, uniformly in `t`**: at
+`t = 1`, `Φ_C(α) = q_J·α`, so total sign-degeneracy ⟺ the descent — B17 is the rank-0 case of one
+formula. ⟨R431 §3⟩
+
+**B35 · The universal kernel is the antipodal symmetry** `[P]` The balance identity mod 2 (each
+double's two terms cancel in gauge pairs) gives `Σ_{c∈U} Φ_C(α_c) ≡ j·e_j(T̂) ≡ Ē_j`, which
+vanishes on the horizon: for odd `j` the all-ones sign vector is always in the kernel — it is the
+global involution `T ↦ −T` — and **rank ≤ 2t − 1 always**. Kernel principle (= what K1 must prove):
+**every kernel vector is a symmetry.** ⟨R431 §4⟩
+
+**B36 · The ultrametric toolkit** `[P]` In `𝔽₂[u]/(u^h)`, `u = x+1`: (i) `p₁(B) = Σ_{a∈B}x^a ≠ 0`
+for `B ≠ ∅` — kernels arise only from annihilator depth (`xy = 0 ⟺ ord x + ord y ≥ h`), never
+cancellation; (ii) `ord_u p₁(B) = min{i : #{a ∈ B : bits(i) ⊆ bits(a)} odd}` — units for `|B|` odd,
+`lowbit(a−b)` for pairs: **valuations are tree distances** (B3 internalized); (iii) odd twists
+`p_r(B) = p₁(rB)` preserve the tree geometry; even power sums are Frobenius squares. ⟨R431 §6⟩
+
+**B37 · `t = 2`, leading case: kernel = deep pairings** `[P]` Kernel supports solve
+`(q_J + q_{J−1}σ₂)p₁(B) + q_{J−1}σ₁p₁(B)² + q_{J−1}p₁(3B) = 0` under the horizon
+`σ₁q_J + σ₃q_{J−1} = 0`. For `q_{J−1} = 0`: the horizon forces `ord q_J ≥ h − ord σ₁`, and kernels
+are exactly the even `B` **pairing to 2-adic depth `≥ h − ord q_J`** — local fold symmetries at the
+depth the horizon certifies; the universal element included; **no exotic kernels**. Subcase
+`q_{J−1} ≠ 0`: open, same calculus. ⟨R431 §7⟩
+
 ---
 
 ## Part C — the field, the budget, the theorems
@@ -474,25 +562,38 @@ whose factor blows up as `δ → δ_min`. ⟨LANDING §2.2 Thm 4.7 [Jo26], Lemma
 * **Theorem C** (instance): for a named prime, K3 is a finite computation (C5), and Theorem B
   becomes a statement about that field.
 
+**C17 · The rigidity-free place** `[P]` `p ≡ 1 (mod n)` ⟺ Frobenius acts trivially on `μ_n` ⟺ the
+mod-`p` place has **no Galois rigidity**: the mechanism that classifies characteristic zero (B27)
+is structurally absent exactly at the admissible primes. The FRI condition `n | p−1` is maximal
+rigidity loss — **per-instance certification (K3) is forced, not a concession**: a
+clean-for-all-admissible-`p` theorem cannot come from Galois structure, only from size (C4) or
+computation. Complements A18. ⟨R431 §9⟩
+
 ---
 
 ## Part D — what is open, parametrically
 
 ```
-K1   the excess beyond what B17/B20 and B26 close — two pieces, one object:
-       (i)  binomial lines:  Σ_{t ≥ 2} Ξ_t / Ξ₀        (t = 1 is closed by B17/B20);
-       (ii) general lines:   the t ≥ 1 witnesses       (B26 closes only t = 0; this chain has
-            no descent for a general line's t = 1 stratum — R412's vote-dichotomy census was
-            superseded, ledger #1. An earlier form of this file called (i) and (ii)
-            "equivalent"; they differ by exactly general-line t = 1.)
-     B19 gives the exact form, B21 the machinery; the measure is not bounded here.
-     Domain-only, characteristic zero, prime-free.
-     By A16–A18 it CANNOT be a counting argument. It must be an identity.
+K1   THE KERNEL LAW ("kernel = symmetries") — the remaining mathematics, now in closed form
+     via B33–B36: the Block-2 generators are moves, Φ_C(α_c) = α_c·e_{j−1}(T̂∖α_c), and the
+     horizon kernel always contains the universal element (B35, the global −1).  PROVE:
+     every kernel vector is a symmetry (a deep pairing of addresses = a local fold
+     structure), i.e. rank = 2t − 1 − #(independent local symmetries), each deficiency
+     re-embedding the configuration one stratum deeper — then the excess Θ telescopes.
+       done:  t = 1 (B34);  t = 2, q_{J−1} = 0 (B37)
+       open:  t = 2, q_{J−1} ≠ 0;  general t (route: peel the deepest address pair via
+              B36(ii));  Blocks ≥ 3 where needed, via B33's |W| ≥ 2 terms
+     then:  the horizon (Block-1) count — an 𝔽₂ weight-enumerator computation, with
+            MacWilliams identities the licensed summation device (identities pass A15–A18);
+     and:   general lines ride the banded category (B30–B32) — the parity dichotomy
+            replaces the former K1(ii) (whose two-piece form this supersedes).
+     Domain-only, characteristics zero and two, prime-free.  Classical names: ties are
+     Prouhet–Tarry–Escott pairs (= ternary BCH-type codewords in char 0, classified
+     anchored by B28); the kernel law is PROUHET RIGIDITY on 2-power domains.
 
-K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          [M] measured, not proved — the standing
-                              evidence that Θ is small; subsumed by a proof of K1 in the
-                              stated form, so it is evidence, not a separate dependency of
-                              Theorem B.
+K2   the weight law  W(2t)/W(0) ≈ 2^{−2t}          [M] — evidence, not a dependency: the
+                              kernel law implies it (generic rank 2t−1, the universal
+                              element being the ±T double count).
 
 K3   cleanness at the named prime (C2)             [O] decidable per instance; unconditional above
                               the weight floor (C4); no averaging over primes may be used (C5).
@@ -509,14 +610,16 @@ Everything else in Parts A–C is unconditional and instance-free, in the scope 
 
 ## The audit, in five lines
 
-* **Cohesive** — one lemma (subtraction, A6) drives every reduction; one dictionary (the locator,
-  A9) turns certification into symmetric functions; one map (the fold, B4) drives every descent; one
-  integer (the rung) is simultaneously codimension, spectral gap, untouched cells, and the fold's
-  fixed point. Nothing else is used anywhere.
+* **Cohesive** — one lemma (subtraction, A6) drives every reduction, *including the digit calculus,
+  which is the same lemma applied to antipodal moves* (B33); one dictionary (the locator, A9) turns
+  certification into symmetric functions; one map (the fold, B4) drives every descent — and is
+  derived, not posited (B28); one integer (the rung) is simultaneously codimension, spectral gap,
+  untouched cells, and the fold's fixed point. Nothing else is used anywhere.
 * **Correct** — every item is proved except K1–K5, all named; `[P₀]` items are fenced against the
   prime by the scope box; the four vacuity theorems (A15–A18) are stated as theorems, not as
   apologies.
-* **Sufficient** — A1–A18, B1–B26 and C1–C16 give Theorem A outright, and Theorem B modulo K1+K3.
+* **Sufficient** — A1–A18, B1–B37 and C1–C17 give Theorem A outright, and Theorem B modulo K1+K3;
+  K1 is now a closed-form finite question (the kernel law) with its base cases proved.
 * **Necessary** — the answer point is forced three independent ways (A12 geometry, B11 arithmetic,
   B18 dynamics) and pinned from above by C6; each domain axiom (`Z_D` sparse, `n = 2^k`,
   `κ = n/2^τ`) breaks a named step if dropped; A15–A18 show the open items are not decoration but the
