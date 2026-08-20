@@ -18,7 +18,9 @@ import TerminalLean.Pencil
 import TerminalLean.Instance
 import TerminalLean.Obligations
 import TerminalLean.R125
+import TerminalLean.Chain.PartA
 import TerminalLean.Chain.Esymm
 import TerminalLean.Chain.Locator
 import TerminalLean.Chain.Digital
+import TerminalLean.Chain.BinomialLine
 import TerminalLean.Chain.Ceilings

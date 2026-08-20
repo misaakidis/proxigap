@@ -7,6 +7,9 @@ Self-contained Lean 4 + mathlib formalization of the **prize definitions**
 obligations **T1–T5** whose resolution decides both grand challenges for the
 campaign's instance.
 
+`STATUS.md` maps every item of the repo root's `CHAIN.md` to its Lean, and is
+the place to look for what is and is not machine-checked.
+
 This directory is deliberately independent of the parent repo's historical
 `Proxigap` library (60+ modules): it has its own lakefile, toolchain and
 manifest, and can be built (or copied out) on its own.  The `Proxigap`
@@ -44,6 +47,12 @@ minimal.
 | `Obligations` | **T1–T5**, resolutions on the grid, branch rule, grid-covering corollaries, `gridThreshold_attack`/`_answer` (the thresholds *are* the paper's radii — proved); **the collapse at the prize** (`certified_collapse`, every threshold — `C(256,128) < 2^254 < p` kernel-checked by `decide` on the descending factorial) | no sorries |
 | `Pencil` | **T2's engine, proved**: the deep hole (`not_agreesOn_inv_sub`), the quotient transfer (`quotient_transfer`: every list element hands the pencil the bad challenge `-q(z)`), and the count corollary | no sorries |
 | `R125` | **O1 proved** (`r125FamilyCount`): the word `X^{255}+X^{128}` has `≥ 2^{136}` list elements at agreement 129 (product fibre of 127-sets with product 1); **T1 proved** (`t1`) | no sorries |
+| `Chain/PartA` | CHAIN Part A's remaining items: **A2** capacity is an integer (`exists_capacity_threshold`), **A4** existence (`mcaBadCount_full_le_one`), **A15** the pigeonhole is vacuous, **A16** overlap counting is vacuous *at every rate* (parametric) | no sorries |
+| `Chain/Esymm` | **the digit calculus**, in any commutative ring: `coeff_gen`, Pascal, **B25** the balance identity (as the derivative of a product), **B33** the move expansion, its blocks **B34**, and **B35**'s universal kernel element | no sorries |
+| `Chain/Locator` | **A9**, the locator dictionary — `R_S(f)` = the top `a` coefficients of `V_T·f̂ mod Z_𝒟`, for RS on any domain in any field | no sorries |
+| `Chain/Digital` | **B10** the digital theorem (via a ring hom to `𝔽₂`, no valuations), **B15** the antipodal stratum (odd `e_j` vanish, by symmetry), **B16** the enumerator's two hats | no sorries |
+| `Chain/BinomialLine` | **B6**, the binomial-line formula in error-support form, with the rung-1 and rung-2 readings and **C14** (MCA at rung `a` = the list problem at rung `a−1`) | no sorries |
+| `Chain/Ceilings` | **C9**'s four ceilings and **C10**'s octave at the prize calibration, as exact integer inequalities — three hold, the cleanness row **fails** by 129 bits | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:

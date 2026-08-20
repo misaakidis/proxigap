@@ -1,9 +1,14 @@
 # STATUS — CHAIN.md item ↦ Lean
 
-*2026-08-20.  Step 0 of `notes/LEAN_HANDOFF_20260820.md`: the machine-checked
-frontier, item by item, against `CHAIN.md` (repo root, the source of truth).*
+*2026-08-20.  `notes/LEAN_HANDOFF_20260820.md`: the machine-checked frontier,
+item by item, against `CHAIN.md` (repo root, the source of truth).  Revision (b),
+same day — the session's new work under `TerminalLean/Chain/` is folded in; the
+rows it changed are marked **[new]**.*
 
-**Baseline.** `lake build` in this directory: **0 sorries, 3007 jobs, clean.**
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3013 jobs,
+clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
+was checked with `#print axioms` and depends only on
+`propext, Classical.choice, Quot.sound`.
 The parent repo's historical `Proxigap/` library (60+ modules) carries **116
 `sorry`s** and is *not* a trust anchor; it is cited below only where a module
 plainly shadows a CHAIN item, and every such citation is marked `[Proxigap,
@@ -30,39 +35,48 @@ New CHAIN targets follow the same rule.
 | id | item | status | Lean |
 |---|---|---|---|
 | A1 | the grid | **P** | `Basic.gridThreshold`, `gridThreshold_le_iff`, `relDist_le_iff`; `List.listAt_gridThreshold`; `MCA.mcaBadSetFrac_eq`; `Filtration.certifiedSetFrac_eq` — the *dictionary* (every `δ` in a grid cell gives the same object) is proved for all three primitives; the words "right-continuous step function" are not themselves a Lean statement |
-| A2 | capacity is an integer | — | no `δ*_x` definition exists; `Obligations.sAttack/sAnswer` are the instance's two grid points, not the `max` |
+| A2 | capacity is an integer | **P** **[new]** | `Chain/PartA.exists_least_safe_threshold` (abstract: a nonincreasing count has a *least* safe threshold) and `exists_capacity_threshold` (its instance for `mcaBadCount`, using A3 + A4) |
 | A3 | one-sidedness | **P** | `List.listAt_antitone`, `listSizeAt_antitone`; `MCA.mcaBadSet_antitone`, `mcaBadCount_antitone`; `Obligations.exceeds_listSizeAt_of_le`, `exceeds_mcaBadCount_of_le` (the upward propagation of an attack) |
-| A4 | existence, `ε_mca(𝒞,0) = 1/\|𝔽\|` | — | |
+| A4 | existence, `ε_mca(𝒞,0) = 1/\|𝔽\|` | half **P** **[new]** | `Chain/PartA.mcaBadCount_full_le_one`: at `δ = 0` a line has at most one bad challenge, so `ε_mca(𝒞,0) ≤ 1/\|𝔽\|`.  The matching `≥` (an explicit line attaining it) is absent |
 | A5 | span | **P** | `Filtration.forall_certified_iff_pairAgreesOn`, `certifiedSet_eq_univ_of_pairAgreesOn`, `agreesOn_combo_of_pairAgreesOn` |
 | A6 | subtraction — the only lemma | **P** | `Basic.pairAgreesOn_of_two_combos` (331-A1's engine) |
 | A7 | the certificate map / MCA is an image count | **P** | `Basic.badGamma_unique`; `MCA.mcaBadCount_le_ncard_witness` (the count form) |
 | A8 | syndrome, and the rung | — | no `R_S` and no MDS uniformity |
-| A9 | **the locator dictionary** | **P·i** | `R125.coeff_vanishing_mul_r125Poly_card_add_128`, `coeff_vanishing_mul_r125Poly_255` are A9 for the one word `x²⁵⁵+x¹²⁸`; the general `R_S(f) = top a coeffs of V_T·f̂ mod Z_𝒟` is absent.  `[Proxigap, unaudited]` `Proxigap/Locator.lean` proves the *max-fibre* correspondence, a different statement |
+| A9 | **the locator dictionary** | **P** **[new]** | `Chain/Locator.locator_dictionary` (degree form) and `locator_dictionary_coeff` (the "top `a` coefficients" form), for RS of any dimension on any finite domain in any field; with `vanish_split` (`Z_𝒟 = V_S·V_T`) and the degree bookkeeping.  The instance shadow `R125.coeff_vanishing_mul_r125Poly_255` is now a special case |
 | A10 | rank stratification | partial **P** | `Basic.RankZeroAt`, `RankLeOneAt` (definitions); `MCA.mcaBadSet_eq_empty_of_pairAgrees` (rank 0 deletes the stratum); `Filtration.mcaBadSet_subset_certifiedSet`, `certifiedSet_dichotomy`.  The chain `ε_pg ≤ ε_ca ≤ ε_mca` is not stated as an inequality of three numbers |
 | A11 | the geometry of the rung | — | needs A8 |
 | A12 | the answer point, 1st derivation | **P·i** | `Obligations.gridThreshold_attack/_answer` pin `s = 129, 130` to `δ = 127/256, 126/256`; the parametric `δ* = 1−ρ−a/n` is absent |
 | A13 | **collapse** | **P** | `Filtration.exists_pairAgreesOn_of_choose_lt`, `certifiedSet_eq_univ_iff`; instance: `Obligations.certified_collapse` with `choose_lt_card` |
 | A14 | two counting forms | partial **P** | `Filtration.certifiedSet_dichotomy` is the rank-0 ⊔ rank-1 split; the two-term soundness formula is absent |
-| A15 | vacuity I — the pigeonhole | partial **P** | the *bound* is proved (`Filtration.ncard_certifiedSet_le_choose`); its **vacuity** (`C(n,s) > 2^A` at the answer point) is absent |
-| A16 | vacuity II — overlap counting | — | |
-| A17 | vacuity III — the second moment | — | |
+| A15 | vacuity I — the pigeonhole | **P** **[new]** | the bound is `Filtration.ncard_certifiedSet_le_choose`; its **vacuity** at the answer point is `Chain/PartA.pigeonhole_vacuous` (`2¹²⁷ < C(256,130)` — the domain-free bound overshoots the allowance by >124 bits) |
+| A16 | vacuity II — overlap counting | **P** **[new]** | `Chain/PartA.overlap_counting_vacuous`: **parametrically**, at every rate `≤ 1/2` and every `s ≥ 3`, `s² < n(s−1)` — the Fisher/Johnson double count's hypothesis fails outright.  Instance form: `overlap_counting_vacuous_prize` |
+| A17 | vacuity III — the second moment | — | (A16 is the operative half; A17's "expected overlap is exactly `s²/n`" is not stated) |
 | A18 | vacuity IV — digital blindness | — | |
 
 ## Part B — the domain
 
-Nothing in Part B is formalized.  The only Lean that touches it is
-instance-level and lives in `R125.lean`, where the word `x²⁵⁵ + x¹²⁸` is a
-binomial line (B6) at `n = 256` and the product fibre (`card_productFibre`,
-`r125FamilyCount`) is its list census.
+Part B is now formalized in the *scope CHAIN gives it* — every item below is
+proved in an **arbitrary commutative ring**, with no field, no prime and no
+domain structure, exactly as Part B's scope box demands.  The domain enters
+only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
+`𝔽₂` for B10; an antipodal involution for B15).
 
-| id | item | status |
-|---|---|---|
-| B1–B5 | ramification at 2, mod-`𝔮` collapse, lowbit law, fold = Frobenius, Merkle readout | — |
-| B6 | the binomial-line formula | **P·i** (shadow only: `R125.interpolant_mem_listAt`, `not_agrees_r125_of_card_ge_130`) |
-| B7–B9 | grain, reciprocity, closed form | — |
-| B10 | the digital theorem | — |
-| B11–B26 | radius/criterion/carry grading/strata/ladder/rigidity/cell-closed injection | — |
-| B27–B37 | the digit calculus (shell rigidity, tie telescoping, master object, banded families, **move expansion**, generator, universal kernel, ultrametric toolkit, `t = 2`) | — |
+| id | item | status | Lean |
+|---|---|---|---|
+| B1–B5 | ramification at 2, mod-`𝔮` collapse, lowbit law, fold = Frobenius, Merkle readout | — | B1/B2's *consequence* is the hypothesis of `Chain/Digital.digital_congruence`; the ramification itself is not formalized (and, per the handoff, deliberately not: "avoid formalizing valuations of `ℤ[ζ]`") |
+| B6 | **the binomial-line formula** | **P** **[new]** | `Chain/BinomialLine.binomial_line_witness` (rung `a = b+1`, in full), `binomial_line_rung_one` (the attack: no condition), `binomial_line_rung_two` (the answer point: `e_j(T) = 0`, `cert = (−1)^j e_{j+1}(T)`), `binomial_line_exists_challenge` (= C14: MCA at rung `a` is the list problem at rung `a−1`).  Supporting: `coeff_vanish` (Vieta), `coeff_modByMonic_X_pow_sub_one` (the wrap lemma), `coeff_vanish_mul_X_pow_kappa` (the direction word's syndrome `(0,…,0,1)`) |
+| B7–B9 | grain, reciprocity, closed form | — | |
+| B10 | **the digital theorem** | **P** **[new]** | `Chain/Digital.digital_congruence` (`φ(e_j(T)) = C(\|T\|,j)` for every `T`) and `digital_theorem` (`C(m,j)` odd ⟹ `ℱ_j = ∅`), plus `rung_family_empty`.  The Lucas description of *which* `j` (`bits(j) ⊆ bits(m)`) is a fact about `C(m,j)` alone and is not formalized |
+| B11–B14 | radius, exact criterion, carry grading, selection rule | — | |
+| B15 | **the antipodal stratum** | **P** **[new]** | `Chain/Digital.esymmOn_antipodal` (`e_j = (−1)^j e_j` on a cell-closed configuration, by re-indexing the `j`-subsets — a symmetry, not a computation), `two_esymmOn_antipodal_odd`, `esymmOn_antipodal_odd_eq_zero`.  The *count* `Ξ₀ = C(h, m/2)` is absent |
+| B16 | the enumerator's two hats | **P** **[new]** | `Chain/Digital.choose_complement` |
+| B17–B26 | descent, fold fixed point, hyperplane, stratum ratio, layer stack, ladder, nesting, rigidity, cell-closed injection | — | B25 is proved (below) |
+| B25 | **the balance identity** | **P** **[new]** | `Chain/Esymm.balance`, proved as the **derivative of a product** (`derivative_gen`) — R6's "pin the mechanism: a move" |
+| B27–B32 | shell rigidity, tie telescoping, master object, banded families, width law, parity dichotomy | — | |
+| B33 | **the move expansion** | **P** **[new]** | `Chain/Esymm.gen_flip` (generating-function form) and `esymmOn_flip` (CHAIN's own statement).  Its truncations: `blockOne` (the sign-blind horizon, mod 2) and `blockTwo` (mod 4) |
+| B34 | **the Block-2 generator** | **P** **[new]** | `Chain/Esymm.blockGen` + `blockTwo`: `Φ_C(α_c) = α_c·e_{j−1}(T̂∖c)` is the single-flip coefficient of B33.  The product and dual/tail forms are not stated; their mechanism (`gen_insert`) is |
+| B35 | the universal kernel | half **P** **[new]** | `Chain/Esymm.universal_kernel`: at odd `j` the all-ones sign vector is a symmetry (`e_j(−T) = −e_j(T)`), unconditionally.  The *paired cancellation* (`Σ_{c∈U} Φ_C ≡ j·e_j(T̂) mod 2`) is absent |
+| B36–B37 | ultrametric toolkit, `t = 2` | — | |
 
 ## Part C — the field, the budget, the theorems
 
@@ -72,9 +86,10 @@ binomial line (B6) at `n = 256` and the product fibre (`card_productFibre`,
 | C6 | **Theorem A — the attack** | **P·i** | both halves at the instance: (1) `R125.r125FamilyCount` = `≥ 2¹³⁶` list elements at `s = 129` (the product-fibre count, with `card_productFibre` and `choose_256_127_ge_two_pow_144`); (2) `Pencil.quotient_transfer`, `quotient_badValues_subset`, `ncard_badValues_le` = the quotient line hands each `q ∈ Λ` the bad challenge `−q(z)`, plus `Pencil.not_agreesOn_inv_sub` (no correlated agreement).  Assembled as `Obligations.t1`, `T2_of_Separation`.  The *parametric* C6 (any `n`, any rate) is absent, as is the separation step O2 |
 | C7 | the census and the budget | — | |
 | C8 | the dyadic bracket | — | |
-| C9 | the four ceilings | partial **P·i** | `Obligations.choose_256_128_lt` (`C(256,128) < 2²⁵⁴`, kernel `decide`), `R125.choose_256_127_ge_two_pow_144`.  The four rows themselves, and `C(128,63) < 2¹²⁷`, `C(256,129) > 256·2¹²⁸`, `C(256,130) < 2²⁵⁵`, are absent |
-| C10–C13 | the band, the derived parameters, rate scope, the cliff | — | |
-| C14 | the list side | **S** | `Obligations.T3` (instance form) |
+| C9 | **the four ceilings** | **P·i** **[new]** | `Chain/Ceilings`: `ceiling_collapse` (`C(256,130) < 2²⁵⁵`), `ceiling_census` (`C(128,63) < 2¹²⁷`), `ceiling_attack` (`256·2¹²⁸ < C(256,129)`) — all three **hold**; and `ceiling_cleanness_fails` (`64·6 ≤ 255` is **false**), so C4's weight floor does **not** discharge cleanness at the prize.  Plus `census_lower/upper` pinning `log₂C(128,63) ∈ (124,125)` and `census_margin_gt_two/lt_three` pinning the safety margin strictly between 2 and 3 bits |
+| C10 | the band (the octave) | **P·i** **[new]** | `Chain/Ceilings.band_below` (`n = 128` is not attacked) and `band_above` (`n = 512` fails the census) — the two neighbouring powers of two are excluded, for different reasons.  The *octave theorem itself* (`n_max < 2n_min` parametrically) is absent |
+| C11–C13 | the derived parameters, rate scope, the cliff | — | |
+| C14 | the list side | **P** **[new]** | `Chain/BinomialLine.binomial_line_exists_challenge`: MCA at rung `a` is the list problem at rung `a−1`, the freed coordinate being the challenge.  The instance obligation is `Obligations.T3` (**S**) |
 | C15 | interleaving | partial **P** | `List.listSizeAt_le_mListSizeAt`, `Obligations.mList_attack_of_T1`, `MListResolvedAt126`; the invariance `ε_mca(𝒞^{≡d}) = ε_mca(𝒞)` itself is absent |
 | C16 | what the chain establishes | partial **P·i** | `Obligations.resolved_of_obligations`, `exists_resolved_of_obligations` — the instance-level assembly |
 | C17 | the rigidity-free place | — | |
@@ -98,13 +113,35 @@ square ladder), `Obligations.R125FamilyCount` (**proved**, `R125.r125FamilyCount
 
 ## Reading of the map
 
-The formalized spine is exactly **Part A's domain-free core** — A1, A3, A5, A6,
-A7, A10 (partly), A13, A14 (partly) — plus the **instance** shadow of A9/B6/C6
-in `R125.lean` and `Pencil.lean`.  Every parametric statement about the *domain*
-(all of Part B) and every statement about the *budget* (C7–C13) is absent.
+**Before this session** the formalized spine was exactly Part A's domain-free
+core plus an instance shadow of A9/B6/C6 inside `R125.lean` and `Pencil.lean`;
+all of Part B and all of the budget (C7–C13) were absent.
 
-So the frontier for new work is where the handoff puts it: A9 (the bridge from
-the reduction to symmetric functions), then B6, then the digit calculus B33/B25,
-which are elementary identities in a commutative ring and carry no open input.
+**Now** the chain is machine-checked from A1 to B6, i.e. *the whole reduction
+and the whole bridge*: the grid (A1), monotonicity (A3), span/subtraction/
+certificate (A5–A7), the collapse (A13), capacity-as-an-integer (A2), existence
+(A4 half), the two vacuity theorems that constrain the method (A15, A16), the
+locator dictionary (A9), the binomial-line formula (B6 = C14), the digital
+theorem (B10), the antipodal stratum (B15/B16), the digit calculus (B25, B33,
+B34, half of B35), and the instance arithmetic that decides the ceilings
+(C9, C10).
 
-New CHAIN-facing modules land under `TerminalLean/Chain/`.
+**What remains, in the handoff's own priority order:**
+
+1. **B35's paired cancellation** — `Σ_{c∈U} Φ_C(α_c) ≡ j·e_j(T̂) (mod 2)` for a
+   gauge-paired configuration.  Route: `Finset.sum_involution` in `R ⧸ (2)`,
+   using `Chain/Esymm.esymmOn_insert` (Pascal) for the pair difference
+   `−2α_c e_{j−1}(A)`.  All the pieces are present.
+2. **B27/B28** — shell rigidity and tie telescoping.  Needs
+   `Polynomial.cyclotomic.irreducible` and Mathlib's Newton identities; this is
+   the first item that leaves elementary algebra.
+3. **B15's count** `Ξ₀ = C(h, m/2)` — a bijection between cell-closed supports
+   of size `m` and `m/2`-subsets of the cell set.  Combinatorial, not deep, but
+   it needs the cell structure built as an object.
+4. **A4's `≥` half**, **A17**, **B7–B9**, **B11–B14**, **B17–B24**, **B26**,
+   **B29–B32**, **B36–B37**, **C1–C8**, **C11–C13**, **C15's invariance**,
+   **C17** — absent.
+5. **K1–K5** — open mathematics, not formalization targets.
+
+New CHAIN-facing modules live under `TerminalLean/Chain/`:
+`PartA`, `Esymm`, `Locator`, `Digital`, `BinomialLine`, `Ceilings`.
