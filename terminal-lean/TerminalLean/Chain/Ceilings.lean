@@ -83,8 +83,16 @@ theorem ceiling_cleanness_fails : ¬ (64 * 6 ≤ 255) := by decide
 
 CHAIN C7's budget is a **ratio**: safety needs `X + log₂(1+Θ) ≤ A` with
 `X = log₂ C(h, m/2)`.  Pinning `X` between consecutive powers of two turns
-CHAIN's `124.15` into a machine-checked bracket, and the honest margin
-`A − X ∈ (2, 3)` bits into an integer statement. -/
+CHAIN's `124.15` into a machine-checked bracket, and the honest headroom
+`A − X ∈ (2, 3)` bits into an integer statement.
+
+**This headroom is the quantity C7's R435 amendment measures against.**  B44's
+reflection stratum contributes `log₂(1+Θ) ≈ log₂(n/4) ≈ 6` bits at the crystal
+pencil, which is `≫` the `2`-to-`3` bits proved here: so the *family-level*
+budget is true but **insufficient**, and the operative budget is image-level by
+the two-horn rule (B32/B44).  The bracket below is therefore not "the safety
+margin" — it is the exact size of the room the two-horn accounting has to work
+in. -/
 
 set_option maxRecDepth 8000 in
 /-- `2¹²⁴ < C(128,63)`: the enumerator is not smaller than CHAIN says. -/
@@ -94,14 +102,15 @@ theorem census_lower : 2 ^ 124 < Nat.choose 128 63 := by
 
 set_option maxRecDepth 8000 in
 /-- `C(128,63) < 2¹²⁵`: so `X = log₂ C(128,63) ∈ (124, 125)` — CHAIN's
-`124.15` — and the whole safety margin at the prize is `A − X < 3` bits.
+`124.15` — and the headroom at the prize is `A − X < 3` bits.
 (CHAIN C13: *"a margin of `x` bits is really a distance `Δn` to a cliff"*.) -/
 theorem census_upper : Nat.choose 128 63 < 2 ^ 125 := by
   rw [Nat.choose_eq_descFactorial_div_factorial]
   decide
 
-/-- The margin is strictly between 2 and 3 bits: `2¹²⁴·2² < 2¹²⁷` and
-`C(128,63)·2² > 2¹²⁵` — i.e. `2 < A − X < 3`. -/
+/-- The headroom is strictly between 2 and 3 bits: `2 < A − X < 3`.  Compare
+B44's `≈ 6` bits of deep-stratum excess — the gap the two-horn budget must
+close. -/
 theorem census_margin_lt_three : 4 * Nat.choose 128 63 < 2 ^ 127 := by
   calc 4 * Nat.choose 128 63 < 4 * 2 ^ 125 := by
         exact (Nat.mul_lt_mul_left (by norm_num)).2 census_upper

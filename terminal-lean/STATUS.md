@@ -77,6 +77,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B34 | **the Block-2 generator** | **P** **[new]** | `Chain/Esymm.blockGen` + `blockTwo`: `Φ_C(α_c) = α_c·e_{j−1}(T̂∖c)` is the single-flip coefficient of B33.  The product and dual/tail forms are not stated; their mechanism (`gen_insert`) is |
 | B35 | the universal kernel | half **P** **[new]** | `Chain/Esymm.universal_kernel`: at odd `j` the all-ones sign vector is a symmetry (`e_j(−T) = −e_j(T)`), unconditionally.  The *paired cancellation* (`Σ_{c∈U} Φ_C ≡ j·e_j(T̂) mod 2`) is absent |
 | B36–B37 | ultrametric toolkit, `t = 2` | — | |
+| B38–B44 | kernel functional law, `t = 2` closed, jet hierarchy, the two anchors, antichain triangularization, the class equation, the reflection stratum | — | added to CHAIN by rounds 434/435 *during* this session; not yet mapped.  B43's input — the crystal lies inside every odd family — **is** proved (`Chain/Digital.esymmOn_antipodal_odd_eq_zero`) |
 
 ## Part C — the field, the budget, the theorems
 
@@ -89,6 +90,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | C9 | **the four ceilings** | **P·i** **[new]** | `Chain/Ceilings`: `ceiling_collapse` (`C(256,130) < 2²⁵⁵`), `ceiling_census` (`C(128,63) < 2¹²⁷`), `ceiling_attack` (`256·2¹²⁸ < C(256,129)`) — all three **hold**; and `ceiling_cleanness_fails` (`64·6 ≤ 255` is **false**), so C4's weight floor does **not** discharge cleanness at the prize.  Plus `census_lower/upper` pinning `log₂C(128,63) ∈ (124,125)` and `census_margin_gt_two/lt_three` pinning the safety margin strictly between 2 and 3 bits |
 | C10 | the band (the octave) | **P·i** **[new]** | `Chain/Ceilings.band_below` (`n = 128` is not attacked) and `band_above` (`n = 512` fails the census) — the two neighbouring powers of two are excluded, for different reasons.  The *octave theorem itself* (`n_max < 2n_min` parametrically) is absent |
 | C11–C13 | the derived parameters, rate scope, the cliff | — | |
+| C18–C19 | the rates parametrized, the three faces of smoothness | — | added by rounds 434/435; not yet mapped |
 | C14 | the list side | **P** **[new]** | `Chain/BinomialLine.binomial_line_exists_challenge`: MCA at rung `a` is the list problem at rung `a−1`, the freed coordinate being the challenge.  The instance obligation is `Obligations.T3` (**S**) |
 | C15 | interleaving | partial **P** | `List.listSizeAt_le_mListSizeAt`, `Obligations.mList_attack_of_T1`, `MListResolvedAt126`; the invariance `ε_mca(𝒞^{≡d}) = ε_mca(𝒞)` itself is absent |
 | C16 | what the chain establishes | partial **P·i** | `Obligations.resolved_of_obligations`, `exists_resolved_of_obligations` — the instance-level assembly |
@@ -116,6 +118,13 @@ square ladder), `Obligations.R125FamilyCount` (**proved**, `R125.r125FamilyCount
 **Before this session** the formalized spine was exactly Part A's domain-free
 core plus an instance shadow of A9/B6/C6 inside `R125.lean` and `Pencil.lean`;
 all of Part B and all of the budget (C7–C13) were absent.
+
+**A note on concurrency.**  CHAIN.md advanced (rounds 434/435, items B38–B44,
+C18–C19, and an amendment to C7) while this session was formalizing.  Nothing
+proved here is affected: the C7 amendment says the *family-level* budget is
+insufficient, not wrong, and the C9 rows are unchanged.  `Chain/Ceilings`'
+census bracket is re-worded to say what it now measures — the room the
+two-horn image budget has to work in, `2`–`3` bits against B44's `≈ 6`.
 
 **Now** the chain is machine-checked from A1 to B6, i.e. *the whole reduction
 and the whole bridge*: the grid (A1), monotonicity (A3), span/subtraction/
