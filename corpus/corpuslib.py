@@ -63,7 +63,13 @@ BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
 
 # required-at-write-time core (PLAN Part IIIc section 7)
 REQUIRED = {
-    "claim":   ["statement", "status", "standing", "object", "domains",
+    # `object` is NOT required: a claim may anchor to an OBJECT or to a
+    # CONCEPT.  Requiring an object forced method-level claims ("a claim about a
+    # digit must be proved digitally") to invent a signature-less container
+    # object, which is a junk drawer with a lint-shaped lock on it -- v1 had
+    # exactly that node and it accumulated 46 claims.  `anchor` (below) enforces
+    # that one of the two is present.
+    "claim":   ["statement", "status", "standing", "domains",
                 "provenance", "verified_how", "read_depth"],
     "formula": ["expr", "kind", "status", "standing", "holds_when", "symbols",
                 "provenance", "verified_how", "read_depth"],
@@ -361,8 +367,13 @@ def lint(g, deep=True, anchors=False):
         if n_sentences(s) > STATEMENT_MAX_SENTENCES:
             p.append(f"{k}: statement {n_sentences(s)} sentences > "
                      f"{STATEMENT_MAX_SENTENCES}")
+        if not v.get("object") and not v.get("concepts"):
+            p.append(f"{k}: must anchor to a registered OBJECT or CONCEPT")
         if v.get("object") and v["object"] not in g["objects"]:
             p.append(f"{k}: object {v['object']} not registered")
+        if v.get("object") and not (g["objects"][v["object"]]
+                                    .get("signature", {}).get("of") is not None):
+            p.append(f"{k}: object {v['object']} has no signature")
         for d in v.get("domains", []):
             if d not in g["domains"]:
                 p.append(f"{k}: domain {d} not registered")
@@ -549,7 +560,7 @@ def lint(g, deep=True, anchors=False):
 
     # -- orphans ----------------------------------------------------------
     for k, v in g["claims"].items():
-        if not v.get("object") or not v.get("domains"):
+        if not v.get("domains"):
             continue
         if not edges_of(v) and not v.get("states"):
             inbound = any(e.get("to") == k for o in ns.values()

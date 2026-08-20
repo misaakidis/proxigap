@@ -33,6 +33,37 @@
   },
   "verified_how": "three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate"
  },
+ "M.answer_point_drift": {
+  "area": "core",
+  "expr": "delta*_t = 1 - rho - 2/n_t",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts and exactly one requirement binds at the bottom",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta": "O.delta_star",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "rho": {
+    "range": "invariant down the tower",
+    "role": "rate"
+   }
+  },
+  "verified_how": "E1 binds at the smallest level, E2-E4 at the largest"
+ },
  "M.answer_point_rung": {
   "area": "core",
   "canonical": false,
@@ -127,6 +158,61 @@
    }
   },
   "verified_how": "elementary"
+ },
+ "M.fri_round_error": {
+  "area": "core",
+  "expr": "err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "ABF26 Lemma 6.10; Remark 6.7 insists on MUTUAL correlated agreement. The fold is literally the line u + gamma v",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta": "O.delta_star",
+   "eps_mca": "O.eps_mca"
+  },
+  "verified_how": "read off ABF26 sections 6/8"
+ },
+ "M.johnson_nonvacuous": {
+  "area": "core",
+  "expr": "Johnson is non-vacuous iff a > n(sqrt(rho) - rho)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the separation between Johnson and capacity, in the program's own coordinate",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "rho": {
+    "range": "0 < rho < 1",
+    "role": "rate"
+   }
+  },
+  "verified_how": "0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2"
  },
  "M.rung": {
   "area": "core",

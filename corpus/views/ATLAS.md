@@ -3,6 +3,28 @@
 # Atlas — objects, their signatures and their formulations
 
 
+## `O.N_0` — the dirt count N_0(p)
+
+- **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
+- **NOT** a probability or a density; it is an integer for a NAMED prime
+- definition: `WORKING` at `d98f1006`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
+| M.census_factorization | census <= (1 + N_0(p)) * (a pure domain quantity) | PROVED | LIVE |
+| M.dirt_bound | (1 + N_0) * 2^124.15 <= 2^127  =>  N_0(p) <= 6 | PROVED | LIVE |
+| M.field_requirement | log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3 | PROVED | LIVE |
+| M.phase_boundary | n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0) | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.lattice.bls12_381_condition | BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it c | DERIV | LIVE |
+
 ## `O.T` — the error support T
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
@@ -14,8 +36,13 @@
 |---|---|---|---|
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
+| M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
+| M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
+| M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
+| M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
+| M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
 
@@ -28,6 +55,7 @@
 |---|---|---|---|
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleannes | PROVED | LIVE |
 | K.lattice.absence_not_hardness | It is genericity, not hardness: the ternary ball is smaller than p in the regime of intere | DERIV | LIVE |
+| K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, s | PROVED | LIVE |
 | K.lattice.dirt_is_modular | Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1),  | PROVED | LIVE |
 | K.lattice.norm_route_saturated | The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence | PROVED | LIVE |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTR | PROVED | LIVE |
@@ -49,14 +77,18 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
+| M.census_exponent | X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d)) | PROVED | LIVE |
 | M.crystal_count | \|crystal\| = C(n/2, n/4 - 1) | PROVED | LIVE |
+| M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.bound_is_domain_invariant | The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) con | PROVED | LIVE |
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal | MEASURED | LIVE |
 | K.coding.keystone_must_be_exact | The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice | DERIV | LIVE |
+| K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above th | PROVED | LIVE |
 
 ## `O.delta_star` — capacity delta*
 
@@ -69,14 +101,23 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE |
+| M.answer_point_drift | delta*_t = 1 - rho - 2/n_t | PROVED | LIVE |
+| M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
+| M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so | PROVED | LIVE |
+| K.coding.infinity_is_exhausted_not_weak | The Johnson radius is a crossing between two places: below it the code forces sub-random o | PROVED | LIVE |
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety ro | PROVED | LIVE |
+| K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band  | PROVED | LIVE |
+| K.coding.ours_is_quantitative_johnson_is_not | Johnson's conclusion is qualitative (poly(n), clearing the allowance by ~120 bits) and our | PROVED | LIVE |
+| K.coding.problem_collapses_to_one_point | The whole open problem collapses to a single instance, (n, rho) = (256, 1/2): everything b | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlap | PROVED | LIVE |
+| K.coding.square_root_is_a_price | The square root in the Johnson radius is a price: a degree-2 statistic costs exactly one s | DERIV | LIVE |
+| K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to | DERIV | LIVE |
 
 ## `O.domain` — the smooth domain D = mu_n
 
@@ -108,10 +149,47 @@
 |---|---|---|---|
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
+| M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.census_map | #{bad gamma} = \|Phi(F_j)\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE |
+| M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
+| M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
+| M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k,  | PROVED | LIVE |
+| K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactl | PROVED | LIVE |
+
+## `O.eps_ca` — the correlated-agreement error eps_ca
+
+- **of** ['code', 'delta'] → an error probability over the challenge
+- definition: `WORKING` at `dc98856e`
+- kin: O.eps_mca
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.eps_ca_is_the_pigeonhole | eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement i | PROVED | LIVE |
+| K.coding.no_purely_digital_eps_bound | No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains n | PROVED | LIVE |
+
+## `O.eps_mca` — the mutual-correlated-agreement error eps_mca
+
+- **of** ['code', 'delta'] → an error probability over the challenge
+- **NOT** eps_ca — mutual CA is the stronger conclusion FRI's Remark 6.7 insists on
+- definition: `WORKING` at `a1a8503c`
+- kin: O.eps_ca
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
 
 ## `O.eps_star` — the MCA error parameter eps*
 
@@ -136,6 +214,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so t | PROVED | LIVE |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mo | MEASURED | LIVE |
 
 ## `O.grain` — the grain g
@@ -149,6 +228,18 @@
 |---|---|---|---|
 | M.grain | g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4 | PROVED | LIVE |
 
+## `O.h_level` — the level vector h_nu(T)
+
+- **of** ['T', 'nu'] → complete homogeneous symmetric function of the configuration, mod 2 — the signal the fold acts on
+- definition: `WORKING` at `769537b0`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
+| M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
+
 ## `O.ladder` — the ladder
 
 - **of** ['n'] → a count: (3^{n/4} +- 1)/2, the antipodal pencil's exact count
@@ -161,6 +252,7 @@
 |---|---|---|---|
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
 | M.ladder_count | \|ladder\| = (3^{n/4} - 1)/2 | PROVED | LIVE |
+| M.ladder_exponent | Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free | PROVED | LIVE |
 
 **Claims**
 
@@ -173,20 +265,6 @@
 - **of** ['u', 'v'] → a one-parameter family of words
 - definition: `FORMAL` at `bfc20210`
 
-## `O.programme` — the research programme itself
-
-- **of** [] → meta-facts: method, state, scope
-- definition: `WORKING` at `bfc20210`
-
-**Claims**
-
-| id | statement | status | standing |
-|---|---|---|---|
-| K.coding.identities_not_counting | Below the Johnson radius distance beats counting; at capacity only identities do. Any proo | DERIV | LIVE |
-| K.programme.digits_need_digital_proofs | A claim about a digit must be proved digitally: there is no approximately right about a pa | DERIV | LIVE |
-| K.programme.metric_chooses_method | The metric chooses the method: in an ultrametric only differences inform, so subtract and  | DERIV | LIVE |
-| K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to | DERIV | LIVE |
-
 ## `O.rung` — the rung a
 
 - **of** ['s', 'kappa'] → an integer, a = s - kappa
@@ -197,7 +275,16 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE |
+| M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |
+| M.rung_value | X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2) | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.johnson_is_a_rung_theta_n_theorem | Johnson is a theorem at rung Theta(n) while capacity is the smallest rung that can work at | PROVED | LIVE |
+| K.coding.rungs_are_not_currency | Rungs and primes are not exchangeable currencies near capacity: the rung is quadratic and  | PROVED | LIVE |
 
 ## `O.witness` — a witness set S
 

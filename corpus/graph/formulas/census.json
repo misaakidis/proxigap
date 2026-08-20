@@ -32,6 +32,96 @@
   },
   "verified_how": "Stirling"
  },
+ "M.budget": {
+  "area": "census",
+  "expr": "Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "safety as a single budget: income Q, tax E, rent (n/2)H, Stirling rebate, arithmetic surcharge log2(1+N_0)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "E = -log2 eps*",
+    "role": "soundness demand"
+   },
+   "N_0": "O.N_0",
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "delta": "O.delta_star",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "makes every resource commensurable in bits"
+ },
+ "M.census_exponent": {
+  "area": "census",
+  "expr": "X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Stirling; d the relative radius. GENERALISES the crystal count to any d",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "d": {
+    "range": "0 < d < 1",
+    "role": "relative radius"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "checked at the instance to the bit: X = 124.15"
+ },
+ "M.census_factorization": {
+  "area": "census",
+  "expr": "census <= (1 + N_0(p)) * (a pure domain quantity)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cleanness is exactly the statement that the second factor is 1; modulo cleanness the capacity IS a domain invariant",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0"
+  },
+  "verified_how": "R405-C made formal"
+ },
  "M.census_map": {
   "area": "census",
   "expr": "#{bad gamma} = |Phi(F_j)|, Phi(T) = (-1)^j e_{j+1}(T)",
@@ -88,6 +178,44 @@
    }
   },
   "verified_how": "four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal"
+ },
+ "M.four_ceilings": {
+  "area": "census",
+  "expr": "collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance in bits"
+   },
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "rho": {
+    "range": "0 < rho < 1",
+    "role": "rate"
+   }
+  },
+  "verified_how": "rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured"
  },
  "M.grain": {
   "area": "census",
@@ -149,6 +277,127 @@
   },
   "verified_how": "exact and classical: the 2-power case of the classification of vanishing sums of roots of unity"
  },
+ "M.ladder_exponent": {
+  "area": "census",
+  "canonical": false,
+  "expr": "Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the antipodal pencil; independent of rate",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Y": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "checked: Y = 100.44 at the instance"
+ },
+ "M.log_D": {
+  "area": "census",
+  "canonical": false,
+  "expr": "log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the crystal-over-ladder gap, in bits",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "checked: log2 D = 23.73 at n = 256"
+ },
+ "M.octave": {
+  "area": "census",
+  "expr": "n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty once E >= Q(1 - 2H/log2 Q)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "n_clean = 4x with x log2 x = Q; n_max = 2A/H. The band is safe-below, undecided-inside, unsafe-above",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance"
+   },
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)"
+ },
+ "M.phase_boundary": {
+  "area": "census",
+  "expr": "n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "each dirt doubling costs 2 in domain size",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance"
+   },
+   "N_0": "O.N_0",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "N_0 = 6 lands exactly on n = 256"
+ },
  "M.pinned_count": {
   "area": "census",
   "expr": "|F_j| = C(n/2, n/4 - 1) for j = 1 mod 4",
@@ -180,5 +429,32 @@
    }
   },
   "verified_how": "verified at n = 16, 32"
+ },
+ "M.rung_value": {
+  "area": "census",
+  "expr": "X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "because H'(1/2) = 0 the rung is QUADRATIC, worth ~0.02 bits at the answer point",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson"
  }
 }

@@ -4,4 +4,6 @@
 
 *A NOT-FOUND is evidence a tool does not exist. It is also perishable: read `as_of` before relying on it.*
 
-*(none yet)*
+| id | about | scope | verdict | as of |
+|---|---|---|---|---|
+| L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k e | FOUND | 2026-08-20 |

@@ -135,5 +135,212 @@
   "via": [
    "C.correlated_agreement"
   ]
+ },
+ {
+  "from": [
+   "M.census_exponent"
+  ],
+  "introduces_hypothesis": "rung 2 only — at rung a there are a-1 conditions (K.coding.rung2_census_only)",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crystal_count",
+  "verified_how": "the crystal is the census exponent at the answer point",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.census_exponent",
+   "M.ladder_exponent"
+  ],
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.log_D",
+  "verified_how": "difference of the two exponents",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.census_exponent",
+   "M.ladder_exponent"
+  ],
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.octave",
+  "verified_how": "the ratio n_max/n_clean",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.budget",
+   "M.crystal_count"
+  ],
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_bound",
+  "verified_how": "the crystal census against the 2^127 allowance",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.budget"
+  ],
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.field_requirement",
+  "verified_how": "rearrangement",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.dirt_bound"
+  ],
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.phase_boundary",
+  "verified_how": "solving the budget for n",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.weight_floor"
+  ],
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.weight_floor_by_level",
+  "verified_how": "residue degree 1 at every level gives d_t = n_t/2",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.engine",
+   "M.kummer_mask"
+  ],
+  "introduces_hypothesis": "the prize instance m = 126, j = 63",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_surviving_term",
+  "verified_how": "m-j = 63 = 2^6-1 leaves a one-element subcube",
+  "via": [
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.half_adder"
+  ],
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.carry_formula",
+  "verified_how": "verified symbolically two ways against the independent 426-P route",
+  "via": [
+   "C.carry_law",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.half_adder"
+  ],
+  "introduces_hypothesis": "delta = 0 (cell-paired)",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fold_halves_the_pencil",
+  "verified_how": "delta = 0 collapses the substitution",
+  "via": [
+   "C.carry_law",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.ladder_levels"
+  ],
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.even_pencils_empty",
+  "verified_how": "416-A is rung 1 of the ladder",
+  "via": [
+   "C.vanishing_sums"
+  ]
  }
 ]

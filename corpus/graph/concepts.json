@@ -1,7 +1,15 @@
 {
+ "C.blindness": {
+  "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
+  "name": "digital blindness to field size"
+ },
  "C.canonical_embedding": {
   "gloss": "orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice minimum from below",
   "name": "the canonical embedding"
+ },
+ "C.carry_law": {
+  "gloss": "splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter",
+  "name": "the carry law / half-adder"
  },
  "C.cell_closed": {
   "gloss": "a configuration that is a union of complete antipodal cells; the torsion locus, and the stratum the crystal counts",
@@ -11,6 +19,10 @@
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
  },
+ "C.entropy_census": {
+  "gloss": "reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits",
+  "name": "entropy counting of the census"
+ },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
   "name": "the fold"
@@ -18,6 +30,10 @@
  "C.frobenius": {
   "gloss": "in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain",
   "name": "Frobenius / squaring-is-doubling"
+ },
+ "C.gram_convexity": {
+  "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
+  "name": "Gram / convexity counting"
  },
  "C.kummer": {
   "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",
@@ -31,6 +47,10 @@
   "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",
   "name": "the Merkle readout"
  },
+ "C.pair_free": {
+  "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",
+  "name": "pair-freeness"
+ },
  "C.rigidity": {
   "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",
   "name": "rigidity / movability"
@@ -42,6 +62,10 @@
  "C.subtraction": {
   "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",
   "name": "the subtraction lemma"
+ },
+ "C.tiling_rigidity": {
+  "gloss": "Newman 1977, Coven-Meyerowitz T1/T2, Sands: the classification of tilings at n = p^k by a sequence of digit choices — the same ladder shape as the fold",
+  "name": "prime-power tiling rigidity"
  },
  "C.total_ramification": {
   "gloss": "for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q",

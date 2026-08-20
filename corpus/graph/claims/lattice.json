@@ -30,6 +30,100 @@
   "status": "DERIV",
   "verified_how": "a counting observation plus decidability"
  },
+ "K.lattice.bls12_381_condition": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.field_requirement"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.dirt_bound"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "a concrete, checkable condition on a deployed curve",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it clears by 0.23 bits at N_0 = 3 and fails at 4. This is what a kernel certificate should target.",
+  "status": "DERIV",
+  "verified_how": "254.857 - 128 - 124.63 = 2.227, so 1 + N_0 <= 4.68"
+ },
+ "K.lattice.cleanness_is_single_level": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "a1a8503c",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor_by_level"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.TIV",
+  "payoff": "confines all characteristic-p risk to one level",
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open.",
+  "status": "PROVED",
+  "verified_how": "a floor computation, not a heuristic"
+ },
  "K.lattice.dirt_is_modular": {
   "concepts": [
    "C.vanishing_sums"

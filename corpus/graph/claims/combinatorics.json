@@ -1,4 +1,83 @@
 {
+ "K.combinatorics.416A_is_lam_leung": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.even_pencils_empty"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all.",
+  "status": "PROVED",
+  "verified_how": "the classification of vanishing sums at prime-power order"
+ },
+ "K.combinatorics.cell_paired_is_the_kernel": {
+  "concepts": [
+   "C.pair_free",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "769537b0",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.fold_halves_the_pencil"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.family",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience.",
+  "status": "PROVED",
+  "verified_how": "delta = 0 kills every odd s"
+ },
  "K.combinatorics.trichotomy": {
   "concepts": [
    "C.lucas",

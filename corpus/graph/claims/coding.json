@@ -25,6 +25,45 @@
   "status": "PROVED",
   "verified_how": "explicit construction, every rate"
  },
+ "K.coding.bound_is_domain_invariant": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "a14df528",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_factorization"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*|F| is archimedean. The object is produced entirely by q; infinity only measures it.",
+  "status": "PROVED",
+  "verified_how": "a dependency audit of every input to the chain"
+ },
  "K.coding.census_target_is_crystal": {
   "concepts": [
    "C.cell_closed"
@@ -118,6 +157,45 @@
   "status": "PROVED",
   "verified_how": "a negative theorem that forces the shape of any proof"
  },
+ "K.coding.eps_ca_is_the_pigeonhole": {
+  "concepts": [
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_map"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "justifies the whole census campaign as forced rather than chosen",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement in two lines, with no size condition, no Johnson and no field size. So the census route is not one strategy among several — it is the pigeonhole, and the census constant is L.",
+  "status": "PROVED",
+  "verified_how": "two lines"
+ },
  "K.coding.false_at_n512": {
   "concepts": [],
   "domains": [
@@ -157,7 +235,9 @@
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
  },
  "K.coding.identities_not_counting": {
-  "concepts": [],
+  "concepts": [
+   "C.second_moment"
+  ],
   "domains": [
    "D.coding"
   ],
@@ -192,7 +272,6 @@
   "holds_in": [
    "G.general"
   ],
-  "object": "O.programme",
   "provenance": [
    {
     "anchor": "Below the Johnson radius, distance beats counting. At capacity, only identities do.",
@@ -206,6 +285,71 @@
   "statement": "Below the Johnson radius distance beats counting; at capacity only identities do. Any proof at capacity must be identity-driven, not estimate-driven.",
   "status": "DERIV",
   "verified_how": "the operative consequence of the two negative theorems"
+ },
+ "K.coding.infinity_is_exhausted_not_weak": {
+  "concepts": [
+   "C.gram_convexity",
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "e7b8671d",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.expected_overlap"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The Johnson radius is a crossing between two places: below it the code forces sub-random overlaps and convexity converts the surplus into a list bound; above it the surplus is negative. Capacity is above it, so infinity is not weak there — it is exhausted, and only q remains.",
+  "status": "PROVED",
+  "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
+ },
+ "K.coding.johnson_is_a_rung_theta_n_theorem": {
+  "concepts": [
+   "C.gram_convexity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Johnson is a theorem at rung Theta(n) while capacity is the smallest rung that can work at all — a separation of a factor of n in the program's own coordinate.",
+  "states": "M.johnson_nonvacuous",
+  "status": "PROVED",
+  "verified_how": "from the non-vacuity threshold"
  },
  "K.coding.keystone_must_be_exact": {
   "concepts": [],
@@ -284,6 +428,266 @@
   "status": "PROVED",
   "verified_how": "the census grows with n while the allowance does not"
  },
+ "K.coding.no_purely_digital_eps_bound": {
+  "concepts": [
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.fri_round_error"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "tells you which half of every bound the digital machinery can supply",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains no p, so a digital argument concludes eps <= 1 or eps = 0, and eps = 0 is false. Digital produces the numerator of eps <= L/|F|, never the denominator.",
+  "status": "PROVED",
+  "verified_how": "the blindness lemma"
+ },
+ "K.coding.octave_explains_the_parameters": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.octave"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "payoff": "explains why the prize's parameters are what they are",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime.",
+  "status": "PROVED",
+  "verified_how": "derived from the octave ratio"
+ },
+ "K.coding.ours_is_quantitative_johnson_is_not": {
+  "concepts": [
+   "C.gram_convexity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "a14df528",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.johnson_nonvacuous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Johnson's conclusion is qualitative (poly(n), clearing the allowance by ~120 bits) and ours is quantitative (2^124.6 vs 2^127): change eps* by 100 bits and Johnson is unmoved, by 3 and we are gone. Same kind of object, different kind of theorem.",
+  "status": "PROVED",
+  "verified_how": "the audit's comparison"
+ },
+ "K.coding.problem_collapses_to_one_point": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.octave"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.four_ceilings"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "payoff": "reduces an open problem to one decidable instance",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The whole open problem collapses to a single instance, (n, rho) = (256, 1/2): everything below is provably clean and everything above is provably unsafe.",
+  "status": "DERIV",
+  "verified_how": "from the ceilings and the octave theorem"
+ },
+ "K.coding.rung2_census_only": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_exponent"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "stops the census equations being applied outside rung 2",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched.",
+  "status": "PROVED",
+  "verified_how": "a scope caveat stated so the equations are not misused"
+ },
+ "K.coding.rungs_are_not_currency": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.rung_value"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rung",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Rungs and primes are not exchangeable currencies near capacity: the rung is quadratic and worth ~0.02 bits at the answer point, and the entire gap from the answer point to Johnson is worth only ~16 bits. Cleanness cannot be bought with radius, nor radius with cleanness.",
+  "status": "PROVED",
+  "verified_how": "from the exchange rates"
+ },
  "K.coding.second_moment_blind": {
   "concepts": [
    "C.second_moment"
@@ -310,6 +714,44 @@
   "status": "PROVED",
   "verified_how": "a negative theorem"
  },
+ "K.coding.square_root_is_a_price": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "e7b8671d",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.expected_overlap"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The square root in the Johnson radius is a price: a degree-2 statistic costs exactly one square root, rho -> sqrt(rho). Identities cost nothing.",
+  "status": "DERIV",
+  "verified_how": "quantifies R411"
+ },
  "K.programme.state": {
   "concepts": [],
   "domains": [
@@ -328,7 +770,7 @@
   "holds_in": [
    "G.prize"
   ],
-  "object": "O.programme",
+  "object": "O.delta_star",
   "provenance": [
    {
     "anchor": "**Nothing else is open.**",

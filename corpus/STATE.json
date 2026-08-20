@@ -1,46 +1,57 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then this file, then the tail of LOG.md, then the four registries.",
-
  "mode": "backfill",
-
  "backfill": {
   "_comment": "Walking HEAD -> genesis, newest first, so every correction is read before the thing it corrects. 'cursor' is the OLDEST commit parsed so far; the next batch is the commits immediately older than it. Done when cursor == target.",
   "started_from_head": "bdd0790",
-  "cursor": "bdd0790",
+  "cursor": "e7b8671",
   "target": "d083cd1",
   "commits_total": 3669,
-  "commits_processed": 1,
-  "commits_remaining": 3668
+  "commits_processed": 19,
+  "commits_remaining": 3650
  },
-
  "incremental": {
   "_comment": "For runs AFTER the backfill completes. New commits land on top of a corpus that already holds all their history, so they are processed FORWARD, oldest-first, from this watermark to the new HEAD. A new commit that retracts something applies the retraction to the node that already exists - which is why forward is correct here and wrong for the backfill.",
   "watermark": "bdd0790",
   "watermark_date": "2026-08-20"
  },
-
- "phase": "1-spine-seeded",
- "batch": 0,
- "batch_size_ceiling": {"commits": 25, "substantive_notes": 8},
+ "phase": "2-traversal",
+ "batch": 1,
+ "batch_size_ceiling": {
+  "commits": 25,
+  "substantive_notes": 8
+ },
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": 10,
-
  "counts": {
- "bridges": 4,
- "claims": 20,
- "closed": 0,
- "concepts": 14,
- "domains": 6,
- "formulas": 27,
- "literature": 0,
- "objects": 15,
- "quarantined": 0,
- "questions": 3,
- "regimes": 4,
- "steps": 7
-},
-
- "saturation": {"new_claims_last_batch": null, "consecutive_dry_batches": 0},
+  "claims": 36,
+  "formulas": 47,
+  "steps": 18,
+  "objects": 18,
+  "concepts": 20,
+  "domains": 6,
+  "regimes": 4,
+  "bridges": 4,
+  "questions": 3,
+  "literature": 1,
+  "quarantined": 0,
+  "closed": 0
+ },
+ "saturation": {
+  "new_claims_last_batch": 16,
+  "consecutive_dry_batches": 0,
+  "bound_that_ended_batch": "commits"
+ },
  "open_contradictions": [],
- "deferred": []
+ "deferred": [
+  {
+   "what": "N_0 <= 2^26.5 superseded by N_0 <= 6 (M.dirt_bound, 24-bit tightening)",
+   "action": "when the traversal reaches R386, R400 and R412, close their dirt figures against M.dirt_bound",
+   "named_in": "d98f100 (R425-D)"
+  },
+  {
+   "what": "the three derivations of the answer point (linear geometry, tree, spectrum)",
+   "action": "enter as independent steps once the notes behind LANDING_DIGITAL section 2 are reached"
+  }
+ ]
 }

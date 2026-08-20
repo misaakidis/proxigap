@@ -79,3 +79,69 @@ The spine is the reference frame for all ~146 later batches. **If it is wrong,
 everything downstream inherits the error** — so it is worth your review before
 the traversal starts. `corpus/views/MATH.md` and `ATLAS.md` are the readable
 forms.
+
+---
+
+## Batch 1 — `5940b46` (R429) → `e7b8671` (R420) — 2026-08-20
+
+18 commits: 8 were this corpus's own work (skipped — no program content), 10
+carried mathematics. All at `read_depth: COMMIT`, anchors unpinned.
+
+**Banked:** +16 formulas, +16 claims, +11 steps, +4 objects, +6 concepts, +1
+literature record. Totals 47 / 36 / 18.
+
+### SPINE-REVISION 1 — `G.prize` was wrong
+
+`G.prize` carried `n = 2^20, kappa = 524288`. **Both wrong.** I imported them
+from the `mu_{2^20}` KKH coset family in an older synthesis note, not from this
+program's prize instance, and `LANDING_DIGITAL` never states them.
+
+Two independent sources settle it at **n = 256**: R429's pinned dictionary
+(ambient ring `Z[zeta_256]`, `m = n - s = 126`, `v(2) = 128`, so `kappa = 128`,
+`s = 130`, rung `a = 2`), and R424's octave theorem (the undecided band is one
+octave wide and contains exactly one power of two, 256 — with 128 provably clean
+and 512 provably unsafe).
+
+Corrected, with the old values recorded in the regime's `note`. Nothing had yet
+been adjudicated against the wrong values, so no downstream re-check was needed —
+this is the cheapest a spine revision will ever be, and it is the argument for
+finding them early.
+
+*This is the wrong-object failure mode appearing in my own work within one batch,
+and being caught by the traversal. Exactly what Gate 2 is for.*
+
+### Decisions worth inheriting
+
+**`M.crystal_count` gained a hypothesis it did not have in the spine.** R424-D:
+*"X is the rung-2 census ONLY"* — at rung `a` there are `a-1` conditions, and
+above the ceiling capacity moves to a larger rung whose census was never
+computed. That is why Johnson, a rung-Θ(n) theorem, is untouched. Recorded as
+`K.coding.rung2_census_only` and as the step's `introduces_hypothesis`.
+`LANDING_DIGITAL` does not say this; the traversal supplied it.
+
+**A pending supersession, deferred.** R425-D corrects the dirt demand from
+`N_0 <= 2^26.5` to `N_0 <= 6` — a 24-bit tightening, because the old figure was
+computed against the *ladder* census and the right one is the *crystal*. The
+commit names three victims still carrying the old figure: **R386, R400, R412**.
+None is banked yet (all older). `M.dirt_bound` records the supersession in its
+`holds_when`; when the traversal reaches those rounds, close them against it. See
+`STATE.json` → `deferred`.
+
+**`M.ladder_exponent` and `M.log_D` are `canonical: false`** — they are the log
+forms of `M.ladder_count` and `M.D_ratio` already in the spine. Same content, and
+`independence()` must not read them as separate confirmation.
+
+**First literature record.** `L.prime_power_tiling` — Newman 1977,
+Coven–Meyerowitz T1/T2, Sands classify vanishing sums at `n = p^k` by a sequence
+of digit choices, *the same ladder shape as the fold*. R426 flags it as a pointer
+**the campaign has not connected**. Banked by subject, verdict FOUND.
+
+**Two claims that are load-bearing and worth reading properly later:**
+`K.coding.no_purely_digital_eps_bound` (the blindness lemma — digital supplies
+the numerator of an error bound and never the denominator) and
+`K.coding.eps_ca_is_the_pigeonhole` (which makes the whole census campaign forced
+rather than chosen). Both at `COMMIT` depth.
+
+**Nine orphans again**, fixed in the same batch. The pattern is now clear: claims
+mined from a commit message arrive without their edges, and drawing them is where
+the reasoning actually happens.

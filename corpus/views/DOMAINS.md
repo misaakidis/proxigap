@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 11 claim(s)
+- 24 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 3 claim(s)
+- 6 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,26 +25,26 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 5 claim(s)
+- 7 claim(s)
 
 ## `D.lattice` — lattice cryptography
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 5 claim(s)
+- 7 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 3 claim(s)
+- 7 claim(s)
 
 ## Regimes
 
 | id | name | params | parent |
 |---|---|---|---|
 | G.general | any code, any domain | {"scope": "unrestricted \u2014 any code, any domain, any characteristic"} |  |
-| G.prize | the prize instance | {"allowance": "2^127", "eps_star": "2^-128", "field": "2^256", "kappa": 524288, "n": "2^20"} | G.rate_half |
+| G.prize | the prize instance | {"allowance": "2^127", "eps_star": "2^-128", "field": "~2^255 (a 255-bit prime)", "kappa": 128, "m": 126, "n": 256, "ring": "Z[zeta_256], v(2) = 128", "rung_a": 2, "s": 130} | G.rate_half |
 | G.rate_half | rate 1/2 | {"kappa": "n/2", "m": "n/2 - 2", "rho": "1/2"} | G.smooth |
 | G.smooth | smooth domain | {"D": "mu_n", "condition": "n \| \|F^x\|", "n": "2^k"} | G.general |
 

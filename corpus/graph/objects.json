@@ -1,4 +1,21 @@
 {
+ "O.N_0": {
+  "defined_at": {
+   "commit": "d98f1006",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the dirt count N_0(p)",
+  "signature": {
+   "NOT": "a probability or a density; it is an integer for a NAMED prime",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p"
+  }
+ },
  "O.T": {
   "defined_at": {
    "anchor": "Let `T` be the error support of a bad configuration",
@@ -124,6 +141,45 @@
    "returns": "a ring element of Z[zeta_n]; its vanishing defines the family"
   }
  },
+ "O.eps_ca": {
+  "defined_at": {
+   "commit": "dc98856e",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.eps_mca"
+  ],
+  "name": "the correlated-agreement error eps_ca",
+  "signature": {
+   "of": [
+    "code",
+    "delta"
+   ],
+   "returns": "an error probability over the challenge"
+  }
+ },
+ "O.eps_mca": {
+  "defined_at": {
+   "commit": "a1a8503c",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.eps_ca"
+  ],
+  "name": "the mutual-correlated-agreement error eps_mca",
+  "signature": {
+   "NOT": "eps_ca — mutual CA is the stronger conclusion FRI's Remark 6.7 insists on",
+   "of": [
+    "code",
+    "delta"
+   ],
+   "returns": "an error probability over the challenge"
+  }
+ },
  "O.eps_star": {
   "defined_at": {
    "anchor": "`ε^\\ast = 2^{-128}` in the application",
@@ -175,6 +231,22 @@
    "returns": "gcd(j+1, n)"
   }
  },
+ "O.h_level": {
+  "defined_at": {
+   "commit": "769537b0",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the level vector h_nu(T)",
+  "signature": {
+   "of": [
+    "T",
+    "nu"
+   ],
+   "returns": "complete homogeneous symmetric function of the configuration, mod 2 — the signal the fold acts on"
+  }
+ },
  "O.ladder": {
   "defined_at": {
    "anchor": "**ladder** | `(3^{n/4} ± 1)/2`",
@@ -209,20 +281,6 @@
     "v"
    ],
    "returns": "a one-parameter family of words"
-  }
- },
- "O.programme": {
-  "defined_at": {
-   "anchor": "## 12. How to work here",
-   "commit": "bfc20210",
-   "date": "2026-08-20",
-   "file": "LANDING_DIGITAL.md"
-  },
-  "definition_quality": "WORKING",
-  "name": "the research programme itself",
-  "signature": {
-   "of": [],
-   "returns": "meta-facts: method, state, scope"
   }
  },
  "O.rung": {

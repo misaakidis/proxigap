@@ -13,7 +13,7 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
 - regimes: G.smooth
 - verified: Stirling
 - derivations: 1 path(s), **1 independent**
-  - [M.crystal_count+M.ladder_count] via C.cell_closed
+  - [M.census_exponent] via C.entropy_census → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.answer_point`
@@ -26,6 +26,17 @@ delta* = (n - kappa - 2)/n
 - regimes: G.smooth, G.rate_half
 - verified: three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.answer_point_drift`
+
+```
+delta*_t = 1 - rho - 2/n_t
+```
+- IDENTITY, PROVED
+- holds when: down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts and exactly one requirement binds at the bottom
+- regimes: G.smooth
+- verified: E1 binds at the smallest level, E2-E4 at the largest
+- `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
 ### `M.answer_point_rung`
 
@@ -62,6 +73,52 @@ e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4
 - verified: one universal polynomial Phi_C
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.budget`
+
+```
+Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))
+```
+- INEQUALITY, PROVED
+- holds when: safety as a single budget: income Q, tax E, rent (n/2)H, Stirling rebate, arithmetic surcharge log2(1+N_0)
+- regimes: G.smooth
+- verified: makes every resource commensurable in bits
+- `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.carry_formula`
+
+```
+e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2
+```
+- IDENTITY, PROVED
+- holds when: j odd, so m-j is odd and only ODD s survive the convolution. Different pencils are different FIR taps on the same folded signal
+- regimes: G.smooth
+- verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
+- derivations: 1 path(s), **1 independent**
+  - [M.half_adder] via C.carry_law,C.frobenius
+- `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
+### `M.census_exponent`
+
+```
+X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))
+```
+- ASYMPTOTIC, PROVED
+- holds when: Stirling; d the relative radius. GENERALISES the crystal count to any d
+- regimes: G.smooth
+- verified: checked at the instance to the bit: X = 124.15
+- `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
+
+### `M.census_factorization`
+
+```
+census <= (1 + N_0(p)) * (a pure domain quantity)
+```
+- INEQUALITY, PROVED
+- holds when: cleanness is exactly the statement that the second factor is 1; modulo cleanness the capacity IS a domain invariant
+- regimes: G.smooth
+- verified: R405-C made formal
+- `a14df528` notes/PRIZE_PROOF_ROUND422_20260820.md
+
 ### `M.census_map`
 
 ```
@@ -93,6 +150,8 @@ s^2 > n(s-1) is FALSE for every constant rate
 - holds when: the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)
 - regimes: G.smooth
 - verified: four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal
+- derivations: 1 path(s), **1 independent**
+  - [M.census_exponent] via C.entropy_census
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.digital_theorem`
@@ -108,6 +167,19 @@ e_j(T) = C(m, j) mod q, for EVERY T
   - [M.total_ramification] via C.total_ramification
   - [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.dirt_bound`
+
+```
+(1 + N_0) * 2^124.15 <= 2^127  =>  N_0(p) <= 6
+```
+- INEQUALITY, PROVED
+- holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
+- regimes: G.prize
+- verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
+- derivations: 1 path(s), **1 independent**
+  - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
+- `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.engine`
 
@@ -129,9 +201,10 @@ F_j = empty set for every even j
 - holds when: 2-power smooth domain at rate 1/2, where m = n/2 - 2 = 1...10 in binary, so every even j <= m is a submask
 - regimes: G.rate_half
 - verified: verified exhaustively at n=16 and n=32 (471,435,600 configurations)
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **2 independent**
   - [M.total_ramification] via C.total_ramification → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
+  - [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
 
 ### `M.expected_overlap`
@@ -145,6 +218,54 @@ E[overlap] = s^2/n for random sets of size s
 - verified: elementary
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.field_requirement`
+
+```
+log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
+```
+- INEQUALITY, PROVED
+- holds when: rearranged budget; tightens D2 from 'p > 2^254' to 'p is a 255-bit prime'
+- regimes: G.prize
+- verified: the bottom ~18% of the admissible window is excluded once N_0 >= 3
+- derivations: 1 path(s), **1 independent**
+  - [M.budget] via C.entropy_census
+- `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.fold_halves_the_pencil`
+
+```
+e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
+```
+- IDENTITY, PROVED
+- holds when: cell-paired configurations only; the pencil index HALVES as the domain folds
+- regimes: G.smooth
+- verified: the FRI tower and the pencil address are the same shift register
+- derivations: 1 path(s), **1 independent**
+  - [M.half_adder] via C.carry_law,C.pair_free
+- `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
+### `M.four_ceilings`
+
+```
+collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q
+```
+- INEQUALITY, PROVED
+- holds when: Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24
+- regimes: G.smooth
+- verified: rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured
+- `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
+
+### `M.fri_round_error`
+
+```
+err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
+```
+- IDENTITY, PROVED
+- holds when: ABF26 Lemma 6.10; Remark 6.7 insists on MUTUAL correlated agreement. The fold is literally the line u + gamma v
+- regimes: G.smooth
+- verified: read off ABF26 sections 6/8
+- `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
 ### `M.grain`
 
 ```
@@ -156,6 +277,17 @@ g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4
 - verified: grain measured 4/4 at every order tested
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.half_adder`
+
+```
+h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
+```
+- IDENTITY, PROVED
+- holds when: mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry
+- regimes: G.smooth
+- verified: the odd multiplicities ARE the carry bits
+- `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
 ### `M.horizon`
 
 ```
@@ -166,6 +298,17 @@ Ebar_j(C) = 0 <=> N_r is even for every r
 - regimes: G.smooth
 - verified: a cell-set failing this kills all its sign-patterns at once
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.johnson_nonvacuous`
+
+```
+Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
+```
+- INEQUALITY, PROVED
+- holds when: the separation between Johnson and capacity, in the program's own coordinate
+- regimes: G.smooth
+- verified: 0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2
+- `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
 
 ### `M.keystone_bound`
 
@@ -202,6 +345,28 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 - verified: exact and classical: the 2-power case of the classification of vanishing sums of roots of unity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.ladder_exponent`
+
+```
+Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free
+```
+- ASYMPTOTIC, PROVED
+- holds when: the antipodal pencil; independent of rate
+- regimes: G.smooth
+- verified: checked: Y = 100.44 at the instance
+- `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
+
+### `M.ladder_levels`
+
+```
+e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t
+```
+- EQUATION, PROVED
+- holds when: level-uniformity down the fold tower, DERIVED by evaluating the mask at eta of order 2^a < n. Rung 1 is 416-A; rung 2 is 418-E; rungs 3..k-1 untouched
+- regimes: G.smooth
+- verified: the exact lemma the opening audit was told to hunt for
+- `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
+
 ### `M.lambda1`
 
 ```
@@ -212,6 +377,19 @@ lambda_1(I) >= sqrt(d) * N(I)^{1/d}
 - regimes: G.general
 - verified: classical
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.log_D`
+
+```
+log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n
+```
+- ASYMPTOTIC, PROVED
+- holds when: the crystal-over-ladder gap, in bits
+- regimes: G.smooth
+- verified: checked: log2 D = 23.73 at n = 256
+- derivations: 1 path(s), **1 independent**
+  - [M.census_exponent+M.ladder_exponent] via C.entropy_census
+- `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
 ### `M.lucas_criterion`
 
@@ -246,6 +424,32 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.octave`
+
+```
+n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty once E >= Q(1 - 2H/log2 Q)
+```
+- ASYMPTOTIC, PROVED
+- holds when: n_clean = 4x with x log2 x = Q; n_max = 2A/H. The band is safe-below, undecided-inside, unsafe-above
+- regimes: G.prize
+- verified: one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)
+- derivations: 1 path(s), **1 independent**
+  - [M.census_exponent+M.ladder_exponent] via C.entropy_census
+- `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
+
+### `M.one_surviving_term`
+
+```
+e_63(T) = +- h_63(T) mod 2 at the prize instance
+```
+- IDENTITY, PROVED
+- holds when: m = 126, j = 63, m - j = 63 = 2^6 - 1, so Kummer's subcube has exactly one element and every other term is deleted by an even coefficient
+- regimes: G.prize
+- verified: the pencil with the largest mask popcount has the fewest terms — hardest by census is simplest by expansion
+- derivations: 1 path(s), **1 independent**
+  - [M.engine+M.kummer_mask] via C.kummer
+- `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
+
 ### `M.ord_u`
 
 ```
@@ -256,6 +460,19 @@ ord_u(x^c - 1) = lowbit(c)
 - regimes: G.smooth
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.phase_boundary`
+
+```
+n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
+```
+- IDENTITY, PROVED
+- holds when: each dirt doubling costs 2 in domain size
+- regimes: G.smooth
+- verified: N_0 = 6 lands exactly on n = 256
+- derivations: 1 path(s), **1 independent**
+  - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+- `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
 
@@ -278,6 +495,17 @@ a := s - kappa
 - regimes: G.general
 - verified: definitional
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.rung_value`
+
+```
+X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
+```
+- ASYMPTOTIC, PROVED
+- holds when: because H'(1/2) = 0 the rung is QUADRATIC, worth ~0.02 bits at the answer point
+- regimes: G.prize
+- verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
+- `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.smoothness_is_ramification`
 
@@ -313,3 +541,16 @@ w >= p^{2/d};  no accident once p > (n/4)^{n/4}
 - derivations: 1 path(s), **1 independent**
   - [M.lambda1] via C.canonical_embedding
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.weight_floor_by_level`
+
+```
+w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
+```
+- INEQUALITY, PROVED
+- holds when: at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends
+- regimes: G.smooth
+- verified: at the prize levels 128, 64, 32 are provably clean for EVERY admissible prime; only n_t = 256 is open
+- derivations: 1 path(s), **1 independent**
+  - [M.lambda1] via C.canonical_embedding → [M.weight_floor] via C.fold
+- `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
