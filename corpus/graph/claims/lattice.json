@@ -334,6 +334,38 @@
   "status": "PROVED",
   "verified_how": "349's three-register reading"
  },
+ "K.lattice.residual_is_a_single_number": {
+  "concepts": [
+   "C.semistability"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rho_sigma",
+  "payoff": "the whole field-dependence, as one comparison",
+  "provenance": [
+   {
+    "commit": "421eb147",
+    "date": "2026-08-16",
+    "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The entire arithmetic residual of the safety half is one number, rho_sigma(p-nonzero) <= 6.2147, and the census budget compares against 1 + rho.",
+  "status": "DERIV",
+  "verified_how": "the 111-131 synthesis; the number survives 300 rounds unchanged and reappears at HEAD as R429's 2^2.851 = 7.2147 = 1 + 6.2147"
+ },
  "K.lattice.ring_sis_not_ntru": {
   "concepts": [],
   "domains": [

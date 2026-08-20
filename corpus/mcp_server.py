@@ -103,11 +103,16 @@ def t_ask(a):
               for k, v in ns.items()
               if v.get("standing") in ("REFUTED", "TERMINAL", "SUPERSEDED")
               and score(v) > 0.05]
-    lit = [{"id": k, "about": v.get("about"), "scope": v.get("scope"),
-            "verdict": v.get("verdict"), "as_of": v.get("as_of"),
-            "summary": v.get("summary")}
-           for k, v in g["literature"].items()
-           if score(v) > 0.05 or (q & C.tokens(" ".join(v.get("about", []))))]
+    def _lit_score(v):
+        return max([C.jaccard(q, C.tokens(v.get("scope", "") + " "
+                                          + v.get("summary", "")))]
+                   + [C.jaccard(q, C.tokens(a)) for a in v.get("about", [])])
+    lit = sorted(({"id": k, "about": v.get("about"), "scope": v.get("scope"),
+                   "verdict": v.get("verdict"), "as_of": v.get("as_of"),
+                   "summary": v.get("summary"),
+                   "score": round(_lit_score(v), 3)}
+                  for k, v in g["literature"].items() if _lit_score(v) > 0.06),
+                 key=lambda x: -x["score"])[:6]
     quar = [x for x in g["quarantine"]
             if C.jaccard(q, C.tokens(x.get("subject", ""))) > 0.05]
     return {"hits": hits, "closed_nearby": closed, "literature": lit,

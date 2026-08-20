@@ -427,6 +427,33 @@
   },
   "verified_how": "checked against ABF26 itself"
  },
+ "M.sqrt_barrier": {
+  "area": "core",
+  "expr": "the prize's threshold sits 0.50 bits BELOW sqrt|F|",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the square-root barrier in two variables; the prize is just inside it, which is why square-root-strength tools nearly work and do not",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "65f831f9",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND101_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta*": "O.delta_star",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "101, apolarity"
+ },
  "M.two_challenges_one_rung": {
   "area": "core",
   "expr": "delta*_LD and delta*_MCA differ by exactly one rung",

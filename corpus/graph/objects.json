@@ -341,6 +341,23 @@
    "returns": "a one-parameter family of words"
   }
  },
+ "O.rho_sigma": {
+  "defined_at": {
+   "commit": "421eb147",
+   "date": "2026-08-16",
+   "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the residual rho_sigma(p-nonzero)",
+  "signature": {
+   "NOT": "a density or a probability -- it is a multiplicative allowance, and 1+rho is what the census budget compares against",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a single real number: the whole arithmetic residual of the safety half"
+  }
+ },
  "O.rung": {
   "defined_at": {
    "anchor": "**Rung.** `a := s − κ`. This one integer runs the whole program.",

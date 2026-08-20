@@ -7,8 +7,10 @@
 | id | about | scope | verdict | as of |
 |---|---|---|---|---|
 | L.coulangeon_designs | C.sphere_packing, C.dispersion | Does Coulangeon's design machinery apply to the dispersion problem? | PARTIAL | 2026-08-17 |
+| L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel | Is the ternary criterion a known problem? | FOUND | 2026-08-16 |
 | L.green_character_sums | C.gram_convexity, O.e_j | Does the Green/character-sum literature give leverage on the coincidence count? | NOT-FOUND | 2026-08-19 |
 | L.kleitman_kruskal_katona | C.sperner, O.crystal | Do Kleitman / Kruskal-Katona shadow bounds settle the crystal's classification? | NOT-FOUND | 2026-08-17 |
 | L.li_wan_sieve | C.second_moment, O.family | Does the Li-Wan sieve give the sparse cancellation in the mean-one regime? | FOUND | 2026-08-17 |
 | L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
+| L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
 | L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k e | FOUND | 2026-08-20 |

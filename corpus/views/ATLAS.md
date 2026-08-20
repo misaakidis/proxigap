@@ -160,6 +160,7 @@
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \|Lambda(C_t^{=2}, delta)\|/\|F\| | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontri | PROVED | LIVE |
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible f | PROVED | LIVE |
+| M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\|F\| | PROVED | LIVE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
 
 **Claims**
@@ -202,6 +203,7 @@
 | K.coding.gate_chain_refounded_digitally | The gate chain's obligations were not carried forward but RE-FOUNDED: R417 re-derives the  | PROVED | SUPERSEDED |
 | K.coding.residue_was_renamed_not_eliminated | The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only fie | PROVED | LIVE |
 | K.coding.terminal_chain_machine_checked | A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, | THM | LIVE |
+| K.complexity.sos_and_pc_cannot_capture_divisibility | There is a proof-complexity barrier here, not merely a hard route: Bonacina-Galesi-Lauria  | PROVED | LIVE |
 | K.lattice.dichotomy_theorem | Modulo the Keystone: every smooth domain together with an admissible prime either satisfie | DERIV | LIVE |
 
 ## `O.domain` — the smooth domain D = mu_n
@@ -219,6 +221,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That  | PROVED | LIVE |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidist | DERIV | LIVE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. E | PROVED | LIVE |
 | K.cyclotomic.two_powers_only | 2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are n | PROVED | LIVE |
@@ -361,6 +364,24 @@
 
 - **of** ['u', 'v'] → a one-parameter family of words
 - definition: `FORMAL` at `bfc20210`
+
+## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
+
+- **of** ['p', 'n'] → a single real number: the whole arithmetic residual of the safety half
+- **NOT** a density or a probability -- it is a multiplicative allowance, and 1+rho is what the census budget compares against
+- definition: `WORKING` at `421eb147`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.residual_is_one_number | rho_sigma(p-nonzero) <= 6.2147 | DERIV | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.lattice.residual_is_a_single_number | The entire arithmetic residual of the safety half is one number, rho_sigma(p-nonzero) <= 6 | DERIV | LIVE |
 
 ## `O.rung` — the rung a
 

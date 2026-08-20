@@ -1,4 +1,36 @@
 {
+ "K.complexity.sos_and_pc_cannot_capture_divisibility": {
+  "concepts": [
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_complexity.sos_barrier"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "rules out an entire class of automated approaches before they are tried",
+  "provenance": [
+   {
+    "commit": "bb5d32d4",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND99_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "There is a proof-complexity barrier here, not merely a hard route: Bonacina-Galesi-Lauria show SoS and Polynomial Calculus cannot capture divisibility, which is the shape of every condition in the chain.",
+  "status": "PROVED",
+  "verified_how": "99, cited from the literature as a fourth barrier class"
+ },
  "K.complexity.tiv_in_np": {
   "concepts": [],
   "domains": [

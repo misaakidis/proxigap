@@ -16,6 +16,24 @@
   "summary": "The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs.",
   "verdict": "PARTIAL"
  },
+ "L.dvornicich_zannier": {
+  "about": [
+   "C.vanishing_sums",
+   "O.TIV",
+   "O.K_kernel"
+  ],
+  "as_of": "2026-08-16",
+  "provenance": [
+   {
+    "commit": "cb6edad8",
+    "date": "2026-08-16",
+    "file": "notes/LITSEARCH_TERNARY_CRITERION_20260816.md"
+   }
+  ],
+  "scope": "Is the ternary criterion a known problem?",
+  "summary": "It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it.",
+  "verdict": "FOUND"
+ },
  "L.green_character_sums": {
   "about": [
    "C.gram_convexity",
@@ -82,6 +100,23 @@
   ],
   "scope": "Does Mason/abc bound the torsion support in the Ritt program?",
   "summary": "VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.mmp_singularities": {
+  "about": [
+   "O.crystal",
+   "C.semistability"
+  ],
+  "as_of": "2026-08-16",
+  "provenance": [
+   {
+    "commit": "075e40b5",
+    "date": "2026-08-16",
+    "file": "notes/CHECK_MMP_SINGULARITIES_20260816.md"
+   }
+  ],
+  "scope": "Do MMP / minimal-model singularities bear on the prize?",
+  "summary": "Six candidate bridges checked, NONE load-bearing. The check was worth running because it corrected a claim elsewhere.",
   "verdict": "NOT-FOUND"
  },
  "L.prime_power_tiling": {

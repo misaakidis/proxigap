@@ -167,7 +167,7 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - regimes: G.smooth
 - verified: stated as [P]
 - derivations: 2 path(s), **2 independent**
-  - [M.window_moments] via C.entropy_census
+  - [M.gauss_periods_are_eigenvalues] via C.butterfly → [M.window_moments] via C.entropy_census
   - [M.pencil_realization] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
 
@@ -198,6 +198,8 @@ s^2 > n(s-1) is FALSE for every constant rate
   - [M.crystal_is_sperner_layer] via C.sperner
 - `bfc20210` LANDING_DIGITAL.md
 - `bf23d29f` notes/PRIZE_PROOF_ROUND246_20260818.md
+- `cf86ca8e` notes/PRIZE_PROOF_ROUND94_20260816.md
+- `5445a37b` notes/PRIZE_PROOF_ROUND90_20260816.md
 
 ### `M.crystal_fiber_pure`
 
@@ -279,11 +281,12 @@ e_j(T) = C(m, j) mod q, for EVERY T
 - holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
-- derivations: 4 path(s), **1 independent**
+- derivations: 5 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census
   - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census
+  - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.dirt_demand_26_4` — **SUPERSEDED**
@@ -467,6 +470,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.gauss_periods_are_eigenvalues`
+
+```
+the Gauss periods ARE the Cayley-graph eigenvalues;  max_x|K| ~ sqrt(n log n)
+```
+- IDENTITY, PROVED
+- holds when: which REFUTES the targets R103/R104 set: the power sums were already subsumed
+- regimes: G.smooth
+- verified: 108
+- `d48e938b` notes/PRIZE_PROOF_ROUND108_20260816.md
 
 ### `M.graeffe`
 
@@ -725,6 +739,17 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.norm_step_is_fermat`
+
+```
+the fold's norm step IS Fermat's two-squares
+```
+- IDENTITY, PROVED
+- holds when: over the Gaussian integers
+- regimes: G.general
+- verified: 110, verified 1999/1999
+- `cecbef21` notes/PRIZE_PROOF_ROUND110_20260816.md
+
 ### `M.norm_vanishing`
 
 ```
@@ -854,11 +879,12 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - holds when: each dirt doubling costs 2 in domain size
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
-- derivations: 4 path(s), **1 independent**
+- derivations: 5 path(s), **1 independent**
   - [M.census_exponent] via C.entropy_census → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.graham_sloane_window] via C.sphere_packing → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.cube_local_max] via C.dispersion → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.crystal_is_sperner_layer] via C.sperner → [M.budget+M.crystal_count] via C.entropy_census → [M.dirt_bound] via C.entropy_census
+  - [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
 ### `M.pinned_count`
@@ -873,6 +899,17 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity → [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.prime_norm_mod_256`
+
+```
+every prime ideal has norm 1 mod 256
+```
+- IDENTITY, PROVED
+- holds when: harmonics compute the class number at the prize instance
+- regimes: G.prize
+- verified: 115
+- `d36a52e1` notes/PRIZE_PROOF_ROUND115_20260816.md
 
 ### `M.radical_law`
 
@@ -897,6 +934,19 @@ e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} 
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity
 - `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
+
+### `M.residual_is_one_number`
+
+```
+rho_sigma(p-nonzero) <= 6.2147
+```
+- INEQUALITY, DERIV
+- holds when: the whole residual of the safety half, reduced to a single number
+- regimes: G.prize
+- verified: the 111-131 synthesis; STILL LIVE at HEAD -- R429 computes the allowance as 2^2.851 = 7.2147 = 1 + 6.2147 exactly
+- derivations: 1 path(s), **1 independent**
+  - [M.semistable] via C.semistability
+- `421eb147` SYNTHESIS_SESSION_111_131_20260816.md
 
 ### `M.rung`
 
@@ -943,6 +993,17 @@ on the scheduled family the Johnson margin is exactly the rung squared per cell
 - derivations: 0 path(s), **0 independent**
 - `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
 
+### `M.semistable`
+
+```
+cyclotomic ideal lattices are semistable
+```
+- IDENTITY, PROVED
+- holds when: every cyclotomic ideal lattice; puts the residual inside the RSD conjecture
+- regimes: G.general
+- verified: Theorem 132-A
+- `e7bbaf84` THE_REDUCTION.md
+
 ### `M.smoothness_is_ramification`
 
 ```
@@ -964,6 +1025,17 @@ any spread family is bounded by n^2/16
 - regimes: G.smooth
 - verified: stated as the Spread Lemma
 - `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
+
+### `M.sqrt_barrier`
+
+```
+the prize's threshold sits 0.50 bits BELOW sqrt|F|
+```
+- INEQUALITY, PROVED
+- holds when: the square-root barrier in two variables; the prize is just inside it, which is why square-root-strength tools nearly work and do not
+- regimes: G.prize
+- verified: 101, apolarity
+- `65f831f9` notes/PRIZE_PROOF_ROUND101_20260816.md
 
 ### `M.total_ramification`
 
@@ -1044,4 +1116,6 @@ sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n
 - holds when: the group supplies this identity, so ALL window moments are exact resultants — equidistribution is replaced by an identity
 - regimes: G.smooth
 - verified: R409's replacement of an equidistribution assumption
+- derivations: 1 path(s), **1 independent**
+  - [M.gauss_periods_are_eigenvalues] via C.butterfly
 - `3b747b97` notes/PRIZE_PROOF_ROUND409_20260820.md

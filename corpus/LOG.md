@@ -600,3 +600,86 @@ direction for this layer, and the reason corrected R182's dictionary); Coulangeo
 **partial** (the design machinery runs the cold direction, which is ours, but does
 not reach the hot side); Li–Wan **found but redundant** (its key quantity *is* the
 campaign's Theorem A).
+
+---
+
+## Batch 10 — `5ab2a82` (R139) → `f6e0e0b` (R88) — 2026-08-20
+
+60 commits. **+7 formulas, +3 claims, +2 bridges, +2 literature, +1 object.**
+
+Best find: `M.residual_is_one_number` — the whole arithmetic residual of the
+safety half is a single number, `rho_sigma(p-nonzero) <= 6.2147`, from the 111–131
+synthesis. **It survives 300 rounds unchanged and reappears at HEAD**: R429
+computes the allowance as `2^2.851 = 7.2147 = 1 + 6.2147` exactly. A number that
+old and that stable is the opposite of the volatile ones the corpus is built to
+track.
+
+Also: `L.dvornicich_zannier` — the ternary criterion **is** the classical problem
+of *sums of roots of unity vanishing modulo a prime*. R96 reads them and finds the
+gap **structural and doubly forced** by the prize's own hypotheses, so the
+literature names the object without closing it. And
+`K.complexity.sos_and_pc_cannot_capture_divisibility` — a genuine proof-complexity
+**barrier**, not a hard route: SoS and Polynomial Calculus provably cannot capture
+divisibility, which is the shape of every condition in the chain.
+
+---
+
+# CHECKPOINT (planned, after batch 10)
+
+**433 / 3669 commits (12%).** Lint clean. Counts: 64 claims, 93 formulas, 43
+steps, 22 objects, 53 concepts, 10 domains, 16 bridges, 8 literature records, 14
+closed nodes, 0 quarantined (1 raised, 1 resolved same session).
+
+### Does `ask` beat grepping the notes? — Yes, and demonstrably
+
+Query *"what is the census and is the margin safe"* returns, in order: the
+**REFUTED** `margin_17_5_bits` **marked refuted**, then the live
+`census_target_is_crystal` — i.e. you see the wrong answer *labelled wrong*
+rather than not seeing it. Alongside: four closed-nearby nodes each with its
+`killed_by` commit, and the relevant literature. Grep gives you the 17.5 figure
+with no indication it died.
+
+`independence(M.crystal_count)` = **4 independent of 4 paths** —
+*"genuinely independent confirmation"*. `derivation(M.dirt_bound)` = **1
+independent of 5** — five paths that all funnel through the same
+`M.budget + M.crystal_count` hop, correctly reported as *not* independent. This is
+the query v1 could not express, and it is working.
+
+### Quarantine rate — healthy
+
+One entry raised (the gate chain), one resolved in the same session. The gates are
+biting without blocking: the linter refused 17 orphan claims in the spine, 9 more
+in batch 1, a mis-drawn `contradicts` edge in batch 4, and a mis-keyed `killed_by`
+in batch 6.
+
+### Budgets — one is on track to overshoot
+
+| registry | now | budget | note |
+|---|---|---|---|
+| domains | 10 | 12 | fine |
+| objects | 22 | 80 | fine |
+| concepts | 53 | 100 | **watch** |
+| formulas | 93 | 250 | **on track to overshoot** |
+
+At 12% of history, 93 formulas extrapolates linearly to ~775. Saturation will cut
+that hard — batches 3, 7 and 8 were already mostly closures — but linear is not
+the right model and I should not assume saturation rescues it.
+
+**Mitigation, from here:** prefer attestation over new formulas whenever a round
+restates an identity already banked, and run a formula-consolidation sweep at
+batch 20 rather than waiting for the cap. The rule that a formula is atomic stays;
+what needs discipline is not minting the *same* identity twice under two rounds'
+notations.
+
+### Defect found and fixed at the checkpoint
+
+`ask` was returning **all eight** literature records for any query — the filter
+`q & tokens(about)` fired on any shared token in an id like `C.vanishing_sums`.
+Replaced with a real relevance score. The same query now returns
+`L.dvornicich_zannier` (0.167) and `L.prime_power_tiling` (0.10) and nothing else.
+
+### Verdict: continue
+
+The design is doing what it was built for, the failure modes it targets are being
+caught in my own work, and the cost is ~10k tokens per 50-60 commits. Continuing
+to genesis.

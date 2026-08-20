@@ -1,4 +1,30 @@
 {
+ "M.gauss_periods_are_eigenvalues": {
+  "area": "arith",
+  "expr": "the Gauss periods ARE the Cayley-graph eigenvalues;  max_x|K| ~ sqrt(n log n)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "which REFUTES the targets R103/R104 set: the power sums were already subsumed",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d48e938b",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND108_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "108"
+ },
  "M.merkle_depth": {
   "area": "arith",
   "expr": "v_q(1 - zeta_{2^a}) = n/2^a",
@@ -29,6 +55,62 @@
    }
   },
   "verified_how": "antipodal points are the closest pairs, generic points the farthest"
+ },
+ "M.norm_step_is_fermat": {
+  "area": "arith",
+  "expr": "the fold's norm step IS Fermat's two-squares",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "over the Gaussian integers",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "cecbef21",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND110_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "110, verified 1999/1999"
+ },
+ "M.prime_norm_mod_256": {
+  "area": "arith",
+  "expr": "every prime ideal has norm 1 mod 256",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "harmonics compute the class number at the prize instance",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d36a52e1",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND115_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "115"
  },
  "M.smoothness_is_ramification": {
   "area": "arith",

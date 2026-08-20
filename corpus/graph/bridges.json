@@ -15,6 +15,22 @@
   "type": "ISOMORPHISM",
   "what": "Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal."
  },
+ "B.coding_complexity.sos_barrier": {
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "bb5d32d4",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND99_20260816.md"
+   }
+  ],
+  "type": "SPECIALIZATION",
+  "what": "Every condition in the chain has the shape SoS and Polynomial Calculus are proved unable to capture (divisibility)."
+ },
  "B.coding_dynamics.lorenz": {
   "domains": [
    "D.coding",
@@ -174,6 +190,21 @@
   ],
   "type": "SHARED-MECHANISM",
   "what": "The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit is a quasicrystal's modular shadow."
+ },
+ "B.coding_physics.rem": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "e81a4595",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND138_20260816.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The residual is a FROZEN Random Energy Model: the extremal is a condensate, not a typical configuration, which is why averaging arguments miss it."
  },
  "B.coding_quantum.fri_is_qft": {
   "domains": [

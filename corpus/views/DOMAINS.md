@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 44 claim(s)
+- 47 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,13 +19,13 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 3 claim(s)
+- 4 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 11 claim(s)
+- 12 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -43,7 +43,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 15 claim(s)
+- 16 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
@@ -77,6 +77,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
 | B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentra |  |
+| B.coding_complexity.sos_barrier | SPECIALIZATION | D.coding ↔ D.complexity | Every condition in the chain has the shape SoS and Polynomial Calculus are prove |  |
 | B.coding_dynamics.lorenz | ANALOGY | D.coding ↔ D.dynamics | The fold resembles a chaotic map, so dissipative-chaos tools should apply. | WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics. |
 | B.coding_dynamics.newton | SHARED-MECHANISM | D.coding ↔ D.dynamics | The fold is a Newton map as well as a power map, and the certificate's entire lo |  |
 | B.coding_dynamics.power_map | ISOMORPHISM | D.coding ↔ D.dynamics | The fold IS a power map on the domain: full shift, lossless, no attractor. |  |
@@ -87,6 +88,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 | B.coding_padic.fold_is_the_tree | ISOMORPHISM | D.coding ↔ D.padic | The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certifica |  |
 | B.coding_physics.crystal | ANALOGY | D.coding ↔ D.physics | The configuration read as a crystal: species, orders, partition functions, Bragg | VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it. |
 | B.coding_physics.lee_yang | SHARED-MECHANISM | D.coding ↔ D.physics | The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit i |  |
+| B.coding_physics.rem | SHARED-MECHANISM | D.coding ↔ D.physics | The residual is a FROZEN Random Energy Model: the extremal is a condensate, not  |  |
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistr |  |
 | B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for |  |

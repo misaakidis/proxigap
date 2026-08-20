@@ -1,4 +1,45 @@
 {
+ "K.cyclotomic.angular_is_galois_radial_is_fold": {
+  "concepts": [
+   "C.angular_radial",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "0915a5cf",
+      "date": "2026-08-16",
+      "file": "notes/PRIZE_PROOF_ROUND97_20260816.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.butterfly"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "says in advance which direction a proposed tool can move",
+  "provenance": [
+   {
+    "commit": "0915a5cf",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND97_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools.",
+  "status": "PROVED",
+  "verified_how": "97, the transfer"
+ },
  "K.cyclotomic.both_halves_live_in_one_group": {
   "concepts": [
    "C.siegel_units",

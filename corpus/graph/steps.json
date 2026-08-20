@@ -748,5 +748,59 @@
   "via": [
    "C.antitonicity"
   ]
+ },
+ {
+  "from": [
+   "M.semistable"
+  ],
+  "provenance": [
+   {
+    "commit": "e7bbaf84",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.residual_is_one_number",
+  "verified_how": "semistability is what confines the residual to one number",
+  "via": [
+   "C.semistability"
+  ]
+ },
+ {
+  "from": [
+   "M.residual_is_one_number"
+  ],
+  "provenance": [
+   {
+    "commit": "421eb147",
+    "date": "2026-08-16",
+    "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dirt_bound",
+  "verified_how": "the budget compares 1 + rho against the census margin",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.gauss_periods_are_eigenvalues"
+  ],
+  "provenance": [
+   {
+    "commit": "d48e938b",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND108_20260816.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.window_moments",
+  "verified_how": "the periods are the spectrum the window moments read",
+  "via": [
+   "C.butterfly"
+  ]
  }
 ]
