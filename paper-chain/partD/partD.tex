@@ -1,0 +1,110 @@
+\section{What remains}
+\label{sec:partD}
+
+Theorem~\ref{thm:A} is unconditional. Theorem~\ref{thm:summary}(B)---the
+matching lower bound, and with it the determination of $\delta^\star$---is not
+proved. This section states exactly what is missing, in the form in which it is
+open, so that the boundary between theorem and programme is visible.
+
+\subsection{The kernel law}
+
+\begin{question}[The kernel law]\label{q:K1}
+Prove that every kernel vector of the deep-stratum hyperplane
+(Proposition~\ref{prop:hyperplane}) is a symmetry: that
+\[
+  \mathrm{rank}=2t-1-\#\{\text{independent local symmetries}\},
+\]
+each deficiency re-embedding the configuration one stratum deeper, so that the
+excess ratio $\Theta$ of Part~C telescopes.
+\end{question}
+
+What is proved: the case $t=1$; the case $t=2$ in closed form, in all supports;
+the functional law making the statement renormalization-closed---a kernel support
+is exactly a smaller-grade family degeneracy (Proposition~\ref{prop:kernellaw});
+and the structure of the next block, whose rank is symplectic with an Arf
+invariant attached to the pair-law Gram form.
+
+What is open: the depth bookkeeping of the $(n,t)$-induction. It has a skeleton
+---parity per order, distinct leading orders forbidding kernels, collisions as
+tree coincidences and hence local symmetries, and the gap between $h$ and
+$O(t\log n)$ dimensions---and what remains is composing that skeleton into the
+functional law and turning the dimension gap into a rank statement. The
+statement is domain-only, in characteristics zero and two, and prime-free.
+Classically the ties are Prouhet--Tarry--Escott pairs---ternary BCH-type
+codewords in characteristic zero---so Question~\ref{q:K1} is a rigidity
+statement for Prouhet pairs on two-power domains.
+
+\begin{question}[The fibre law]\label{q:K6}
+Bound the image, stratum by stratum, for the asymmetric deep strata.
+\end{question}
+
+This is the other half of the budget, and it cannot be dispensed with:
+measurement at $n=32$ gives a per-stratum collapse of about $86\times$ at $t=2$,
+about $62\times$ at $t=3$, and exactly $\approx 8$ for $t\ge4$; the bottom
+stratum holds only about $13\%$ of the total image; and family excess grows by
+about $3.2$ bits per doubling while image excess stays flat. Hence the budget
+\emph{cannot} close on Question~\ref{q:K1} alone. The mechanism is identified:
+certificate fibres are ties of the length-two mid-index window, and anchored
+ties are classified---the mid-index pair is the open case.
+
+\begin{remark}[A settled question, negatively]
+An earlier weight law---decay of the family stratum profile---is dead as stated.
+Exhaustive computation at $n=32$ gives the profile
+$11440,\ 70560,\ 299648,\ 280960,\ 41728,\ 11776,\ 7168$, peaking at $t=2$ with
+no decay through $t=3$. Any surviving decay law is image-level, which is the
+subject of Question~\ref{q:K6}.
+\end{remark}
+
+\subsection{The itemized open list}
+
+\begin{itemize}
+\item[\textbf{O1}] The collision law with its multiplicity lists, quantitatively,
+  at general parameters: (a) the deep-readout casework for kernel supports of
+  size two, three and four, at half precision, with coefficients in closed form;
+  (b) the multiplicity composition over the fold tree, two-codeword events being
+  dominant; (c) the general readout for arbitrary windows, the current readout
+  being specific to binomial lines. The quantitative bar is explicit: at $n=256$
+  the family excess extrapolates to about $2^{15.6}$ over the bottom stratum
+  against a $2.85$-bit allowance, and rotation supplies $2^{6}$ of fibre, so tie
+  multiplicities must average at least about $2^{6.75}$. A qualitative collision
+  law does \emph{not} close the budget; the law with its lists does.
+\item[\textbf{O2}] Cleanness at the named prime (Definition~\ref{def:tiv}),
+  together with a derivation of the weight threshold---which accident weights
+  actually matter. Decidable per instance; unconditional above the weight floor
+  of Proposition~\ref{prop:floor}; no averaging over primes is admissible.
+\item[\textbf{O3}] The full rate menu: the intermediate-rung attack, i.e.\ the
+  conjecture that the dyadic bracket of Proposition~\ref{prop:bracket} resolves
+  at its top, every non-dyadic rung in the bracket being attacked via descended
+  images.
+\item[\textbf{O4}] The list challenge's assembly: the universal half over all
+  words rather than monomials, and the interleaved list at every constant degree.
+  Both ride the same law---fibres of words are same-codeword multiplicities---so
+  this is a route, not a discharge.
+\end{itemize}
+
+\subsection{On the shape of a completion}
+
+Two constraints bound any completion, and both are theorems rather than
+heuristics. First, the vacuity theorems of Part~A: pigeonhole,
+overlap counting and the second moment are provably vacuous at capacity, at
+every constant rate, and no purely digital argument can bound the error, so the
+census must be exact and algebraic. Second, the cliff (Remark~\ref{rem:cliff}):
+safety at the answer radius is false at twice the length, so any argument that
+proves it robustly in $n$ is thereby known to be wrong.
+
+The rigidity side of the remaining membrane is, on the smooth domain, classical
+territory. The exact-equality case of the weight floor dies by integrality,
+since $p^{2/h}\notin\Z$; and the near-flat case has a quantitative Kronecker
+theorem available because the field is abelian, by the Amoroso--Dvornicich
+height gap. What remains is not rigidity but \emph{forcing}: that a collision, or
+a floor accident, actually produces the flat configuration.
+
+\subsection*{Status}
+
+The two grand challenges of \cite{ABF26} ask for the determination of
+$\delta^\star$. This paper determines it from above, unconditionally
+(Theorem~\ref{thm:A}); reduces the determination from below to
+Questions~\ref{q:K1} and~\ref{q:K6} plus one decidable per-instance check; and
+derives the parameters of the instance, including the calibration
+$\eps^*=|\F|^{-1/2}$ and the octave that isolates a single length. \emph{The
+determination is not complete, and the prize is not claimed.}

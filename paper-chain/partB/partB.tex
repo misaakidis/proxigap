@@ -1,0 +1,419 @@
+\section{The domain layer: smooth evaluation sets}
+\label{sec:partB}
+
+Throughout this section the evaluation domain is the group of $n$-th roots of
+unity, $\dom=\mu_n$, with
+\[
+  n=2^k,\qquad h=n/2,\qquad \kappa=\rho n=n/2^\tau,\qquad
+  s=\kappa+a,\qquad m=n-s,\qquad \delta=m/n .
+\]
+We write $R=\Z[\zeta_n]$, $\q$ for a prime of $R$ above $2$, and
+$V_X(x)=\prod_{t\in X}(x-t)$. The \emph{rung} $a$ is the codimension of
+Definition~\ref{def:capacity}'s syndrome space (Part~A); the
+\emph{error support} is $T=\mu_n\setminus S$, $|T|=m$.
+
+Every statement in this section is an identity in $R$: characteristic zero,
+domain only, no prime and no field. Section~\ref{sec:partC} carries them to
+$\F_p$ at the cost of exactly one hypothesis. We mark by $[P_0]$ those items
+proved in characteristic zero which are \emph{not} automatic modulo $p$: an
+elementary symmetric function may be a unit at $\q$ and still lie in $\p$.
+
+\begin{scope}
+Three facts do all of the work. The domain is one point modulo $\q$; the
+squaring fold is the Frobenius; and the rung halves under the fold and has a
+fixed point.
+\end{scope}
+
+\subsection{Total ramification, and why coarse statistics are blind}
+
+\begin{lemma}[Smoothness is total ramification at $2$]\label{lem:ram}
+$\Phi_n(x)=x^{h}+1\equiv(x+1)^{h}\pmod 2$. Hence $2$ is totally ramified in
+$R$: there is a single prime $\q$ above it, with $e(\q\mid 2)=v_\q(2)=h$ and
+residue field $R/\q=\F_2$. Equivalently
+$Z_\dom(x)=x^n-1\equiv(x-1)^n \pmod 2$: \emph{modulo $\q$ the evaluation domain
+is one point of multiplicity $n$.}
+\end{lemma}
+
+\begin{proof}
+$\Phi_{2^k}(x)=x^{2^{k-1}}+1$ and the Frobenius endomorphism of $\F_2[x]$ gives
+$x^{h}+1=(x+1)^{h}$ for $h$ a power of two. Totality of the ramification is the
+equality $\deg\Phi_n=e$, and $x^n-1=\prod_{d\mid n}\Phi_d(x)\equiv(x-1)^n$
+follows by the same Frobenius.
+\end{proof}
+
+This is special to two-power lengths: at $n=20,24,28$ the residue fields at $2$
+are $\F_{16},\F_4,\F_8$ and nothing below transfers.
+
+\begin{corollary}[Digital blindness of coarse statistics]\label{cor:blind}
+Every monomial in domain points is $\equiv 1 \pmod\q$. Consequently any
+statistic of the evaluation set that is invariant under the residue map---a
+density, an average, an equidistribution or a second moment---is measuring a
+single point.
+\end{corollary}
+
+Corollary~\ref{cor:blind} is the arithmetic cause of the vacuity theorems of
+Part~A: those arguments are not merely lossy at capacity, they are
+evaluated at a resolution at which the domain has no structure at all.
+
+\begin{lemma}[The lowbit law]\label{lem:lowbit}
+For $0<c<n$, $\;v_\q(x^c-1)=2^{v_2(c)}=c\,\&\,(-c)$, where $x$ denotes a
+generator of $\mu_n$ and $\&$ is bitwise conjunction. The address \emph{is} the
+valuation: antipodal points---addresses differing by $h$---are the closest
+pairs, and odd addresses the farthest.
+\end{lemma}
+
+\begin{lemma}[The fold is the Frobenius]\label{lem:fold}
+The squaring map $x\mapsto x^2$ reduces to the Frobenius modulo $\q$; on
+addresses it is $c\mapsto 2c$, a left shift merging $c$ with $c+h$. In
+characteristic two $(1+xz)^2=1+x^2z^2$, whereas a full antipodal cell gives
+$(1+xz)(1-xz)=1-x^2z^2$: \emph{doubling a cell is squaring}, so signs are
+invisible in the first $h$ digits.
+\end{lemma}
+
+\begin{proposition}[Merkle readout]\label{prop:merkle}
+Two error supports agreeing to level $b$ of the fold tree have certificates
+agreeing to $\q$-adic depth $n/2^b$. The $\q$-adic expansion of a certificate is
+the Merkle path of its configuration, read root-first.
+\end{proposition}
+
+\subsection{The locator dictionary, and the digital theorem}
+
+Part~A reduces certification to a syndrome map; the following lemma---the bridge
+between the two layers---identifies that map concretely for Reed--Solomon codes
+over an arbitrary evaluation set $\dom$, writing
+$Z_\dom(x)=\prod_{d\in\dom}(x-d)$.
+
+\begin{lemma}[The locator dictionary]\label{lem:locator}
+For $\code=\mathrm{RS}[\F,\dom,\kappa]$ and $|S|=s=\kappa+a$,
+\[
+  R_S(f)\;=\;\text{the top $a$ coefficients (degrees $n-1,\dots,n-a$) of }\;
+  V_T(x)\,\hat f(x) \bmod Z_\dom(x).
+\]
+Certification is one convolution of the word with its error locator; on the
+smooth domain $Z_\dom=x^n-1$ and the convolution is cyclic.
+\end{lemma}
+
+\begin{proof}
+$f$ agrees with some $c$ of degree $<\kappa$ on $S$ if and only if
+$V_S\mid(\hat f-c)$, equivalently $V_T\hat f\equiv V_Tc \pmod{Z_\dom}$ with
+$\deg(V_Tc)<n-a$. Conversely $Z_\dom=V_SV_T$ forces $V_T\mid P$ for the reduced
+product $P$, and then $c=P/V_T$ has degree $<\kappa$.
+\end{proof}
+
+Specializing Lemma~\ref{lem:locator} to monomial pairs turns certification into
+elementary symmetric functions of the error support.
+
+\begin{theorem}[Binomial lines in error-support form]\label{thm:binomial}
+For the rung-$a$ binomial line $(x^{s-1+j},\,x^{\kappa})$, a set $S$ is a
+witness if and only if
+\[
+  e_j(T)=e_{j+1}(T)=\cdots=e_{j+a-2}(T)=0,
+  \qquad\text{and then}\qquad
+  \cert(S)=(-1)^{j+a}\,e_{j+a-1}(T).
+\]
+\end{theorem}
+
+The direction word $x^{\kappa}$---the first word outside the code---has syndrome
+$(0,\dots,0,1)$ at every $S$, so the pair never agrees and every certified
+challenge is bad: the line sits in rank-one position everywhere
+(Proposition~\ref{prop:strata}). Two readings follow. At $a=1$ there is
+\emph{no} condition, which is the attack of Part~C; at $a=2$ there is
+exactly one, $e_j(T)=0$, with $\cert=(-1)^je_{j+1}(T)$. And in general:
+
+\begin{corollary}[One level of shift]\label{cor:onelevel}
+MCA at rung $a$ is the list problem at rung $a-1$ with the freed coordinate read
+as the challenge.
+\end{corollary}
+
+\begin{definition}[Families]
+$\fam_j:=\{T\subseteq\mu_n:\ |T|=m,\ e_j(T)=0\}$, the \emph{index-$j$ family} of
+the rung-two binomial line.
+\end{definition}
+
+\begin{proposition}[Grain]\label{prop:grain}
+$\cert(\zeta T)=\zeta^{\,j+a-1}\cert(T)$ for $\zeta\in\mu_n$. Hence the bad set
+is a union of $\mu_{n/g}$-cosets with $g=\gcd(j+a-1,n)$. Field-free.
+\end{proposition}
+
+\begin{proposition}[Reciprocity]\label{prop:recip}
+$e_{m-j}(T)=e_m(T)\,e_j(T^{-1})$ is a polynomial identity---the reversal of
+$V_T$---and $e_m(T)\in\mu_n$ is a unit. Hence $T\mapsto T^{-1}$ is a bijection
+$\fam_j\to\fam_{m-j}$ and $|\fam_j|=|\fam_{m-j}|$, field-free. The
+\emph{per-configuration} statement, that the vanishing set
+$V(T)=\{j:e_j(T)=0\}$ is symmetric about $m/2$, requires
+$e_j(T)=0\Leftrightarrow e_j(T^{-1})=0$ for the same $T$; this holds in
+characteristic zero, where complex conjugation is a field automorphism $[P_0]$,
+and fails in general over $\F_p$, where $\zeta\mapsto\zeta^{-1}$ is not one.
+\end{proposition}
+
+\begin{proposition}[Closed form and the Kummer subcube]\label{prop:kummer}
+With $\theta=z/(1+z)$ and $\varphi_c=x^c-1$,
+\[
+  E_T(z)=\prod_{c\in T}(1+x^cz)=(1+z)^m\prod_{c\in T}(1+\theta\varphi_c),
+  \qquad\text{so}\qquad
+  e_j(T)=\sum_\nu \binom{m-\nu}{\,j-\nu\,}h_\nu ,
+\]
+with $h_\nu=e_\nu(\{\varphi_c\})$ and no sign. By Kummer's theorem
+$\binom{m-\nu}{j-\nu}$ is odd if and only if
+$\mathrm{bits}(j-\nu)\cap\mathrm{bits}(m-j)=\varnothing$: the live index set is a
+subcube whose mask is fixed by $(m,j)$ alone.
+\end{proposition}
+
+\begin{theorem}[The digital theorem]\label{thm:digital}
+$[P_0]$ Since every domain point is $1$ modulo $\q$, so is every monomial in
+them, whence
+\[
+  e_j(T)\equiv\binom{m}{j}\pmod\q\quad\text{for \emph{every} }T,
+  \qquad\text{so}\qquad
+  \binom{m}{j}\ \text{odd}\ \Longrightarrow\ \fam_j=\varnothing .
+\]
+By Lucas' theorem $\binom{m}{j}$ is odd exactly when
+$\mathrm{bits}(j)\subseteq\mathrm{bits}(m)$: \emph{$2^{\mathrm{popcount}(m)}$ of
+the $m+1$ index families are identically empty}, determined by the binary shape
+of $m$ alone. At $\rho=1/2$, $a=2$---where $m=2^{k-1}-2$ has bits
+$\{1,\dots,k-2\}$---this is every even $j$: half the families die. At general
+rung the family at $j$ is empty unless none of $j,\dots,j+a-2$ is a submask of
+$m$, so higher rungs die faster.
+\end{theorem}
+
+The proof is seven lines, uses no computation, no prime and no estimate, and is
+the reading of Lam--Leung's classification of vanishing sums of roots of unity at
+a prime power, seen at $\q$. It has been verified exhaustively at $n=16$ and
+$n=32$ ($471{,}435{,}600$ configurations).
+
+\begin{proposition}[The radius is where the binomials turn odd]\label{prop:B11}
+$[P_0]$ The integers $m=2^r-2$ are exactly those whose even submasks are all the
+even numbers below them; one step out, at $m=2^r-1$, every index dies, which is
+consistent with rung one carrying no condition at all. This is the arithmetic
+derivation of the answer radius, and is special to $\rho=1/2$.
+\end{proposition}
+
+\begin{proposition}[The exact criterion]\label{prop:B12}
+$[P_0]$ $e_j(T)=0$ if and only if $N_\sigma(T,j)=N_{\sigma+h}(T,j)$ for every
+$\sigma$, where $N_\sigma$ counts the $j$-subsets of $T$ whose addresses sum to
+$\sigma \bmod n$. This is because $\ker\big(\Z[x]/(x^n-1)\twoheadrightarrow
+R\big)=(x^h+1)$. \emph{The condition is a balance of addresses, never a size.}
+\end{proposition}
+
+\subsection{The carry grading}
+
+\begin{definition}[Carry grading]\label{def:carry}
+Write $T=P\uplus U$ where $P$ is the union of the fully paired antipodal cells
+of $T$ and $U$ the unpaired points, and set $t:=|U|/2$. Then
+\[
+  E_T(z)=G(z^2)\,D(z),\qquad
+  G(y)=\prod_{c\in P}(1-x^{2c}y),\qquad
+  D(z)=\prod_{u\in U}(1+x^uz).
+\]
+\end{definition}
+
+The single XOR row $T[c]\oplus T[c+h]$ is simultaneously the carry word, the
+unpaired set $U$, and the ternary vector of Part~C: one object under
+three names.
+
+\begin{lemma}[The selection rule]\label{lem:selection}
+For odd $j$,
+$e_j(T)=\sum_{i<t}\pm\,d_{2i+1}(U)\,g_{(j-2i-1)/2}(P)$---exactly $t$ terms, since
+the paired part carries only even $z$-degrees. The unpaired part is the entire
+support of the condition.
+\end{lemma}
+
+\begin{theorem}[Stratum $t=0$: the antipodal family]\label{thm:antipodal}
+$t=0\iff E_T\in\F[z^2]\iff e_j(T)=0$ for every odd $j$. Its size is
+\[
+  \Xis_0=\binom{h}{m/2},
+\]
+and it is therefore contained in every odd family: the family census is tight
+from below, and no argument can push the family count below $\Xis_0$.
+\end{theorem}
+
+\begin{remark}[The enumerator's two hats coincide]
+Cell-closed witnesses number $\binom{h}{s/2}$ and cell-closed supports
+$\binom{h}{m/2}$; these are equal because $s/2+m/2=h$. What appears as two
+constants is one, by complementation.
+\end{remark}
+
+\begin{theorem}[Stratum $t=1$: descent]\label{thm:descent}
+For $t=1$ one has $x^{u_1}+x^{u_2}\neq0$---vanishing would force $u_2=u_1+h$,
+i.e.\ a full cell---so
+\[
+  e_j(T)=0\iff e_{(j-1)/2}(\bar P)=0 \ \text{ on } \mu_{n/2}:
+\]
+the same problem one level down.
+\end{theorem}
+
+\begin{theorem}[The answer point as the fold's fixed point]\label{thm:fixedpoint}
+Theorem~\ref{thm:descent} acts on the parameters by $n\mapsto n/2$,
+$\rho\mapsto\rho$, $j\mapsto(j-1)/2$ and $a\mapsto a/2+1$, that is
+\[
+  a'-2=\tfrac{a-2}{2},
+\]
+rate-independent and field-independent, with unique attracting fixed point
+$a=2$. Hence $\delta^\star=1-\rho-2/n$ is the radius at which the problem
+reproduces itself under one fold.
+\end{theorem}
+
+Together with the witness geometry of Part~A and
+Proposition~\ref{prop:B11}, the answer radius is now derived three independent
+ways: geometrically, arithmetically, and dynamically. (The dynamics is
+rate-free; the identification of the fixed point with the answer point holds
+where the budget admits rung two---the band of Part~C. At lower
+rates the answer sits at higher rungs.)
+
+\begin{proposition}[Stratum $t\ge2$: the hyperplane]\label{prop:hyperplane}
+For $t\ge2$ the condition $e_j(T)=0$ is one linear relation on $t$ consecutive
+coefficients of $G$, with normal vector $(d_1,-d_3,d_5,\dots)$---the odd
+elementary symmetric vector of the unpaired part. The codimension-$a$ subspace
+of Part~A thereby acquires a name; its measure is the open kernel law
+of Part~D.
+\end{proposition}
+
+\begin{proposition}[The descent-stratum recursion]\label{prop:B20}
+Exactly,
+$\Xis_1(n,j)=\big|\fam^{(n/2)}_{(j-1)/2}\big|\cdot\binom{h-m/2+1}{2}\cdot4$,
+with the level-down family---including its own deep strata---as input, so the
+recursion composes. Verified on the nose at $n=16$ ($240$) and $n=32$
+($70{,}560$).
+\end{proposition}
+
+\begin{remark}[A corrected asymptotic]
+An earlier closed form for $\Xis_1$ replaced the level-down family by its
+bottom stratum and is false as stated: level-down excess is polynomial, and at
+$n=32$ the closed form predicts $0.7\,\Xis_0$ against a measured $6.2\,\Xis_0$.
+The exponential thinness stands; the polynomial factor must be taken from the
+recursion.
+\end{remark}
+
+\begin{proposition}[Rungs are nested]\label{prop:nested}
+$e^{(b)}_j\equiv\big(e^{(b+1)}_j\big)^2 \pmod 2$, so rung $b+1$ implies rung $b$:
+the rungs form a chain and the content is the top rung alone, not
+$\sum_b2^{b-1}$ independent conditions.
+\end{proposition}
+
+\begin{proposition}[Rigidity]\label{prop:rigid}
+A point $\alpha\in T$ is movable---replaceable by any other domain point without
+leaving $\fam_j$---if and only if $e_{j-1}(T\setminus\alpha)=0$, and there are at
+most $j-1$ such points. The balance identity
+$\sum_{\alpha\in T}\alpha\,e_{j-1}(T\setminus\alpha)=j\,e_j(T)=0$ exhibits every
+solution as a vanishing sum of the domain's own roots of unity weighted by its
+lower defects. Solutions are isolated.
+\end{proposition}
+
+\begin{theorem}[The cell-closed injection; general lines]\label{thm:cellclosed}
+On a cell-closed witness the annihilator of $\code|_S$ is spanned by two divided
+differences, so a bad challenge is unique unless all four functionals vanish,
+which is correlated agreement. Hence for \emph{any} line with no correlated
+agreement,
+\[
+  \#\{\gamma\ \text{bad via a cell-closed witness}\}\ \le\ \binom{h}{s/2},
+\]
+the enumerator of Theorem~\ref{thm:antipodal}. This carries the binomial-line
+analysis to arbitrary lines on the bottom stratum.
+\end{theorem}
+
+\subsection{The ladder, and why it is not the census}
+
+\begin{proposition}[The ladder is classical]\label{prop:ladder}
+$[P_0]$ At rung one the certificate is a subset sum, and two subsets share a sum
+exactly when their symmetric difference splits into antipodal pairs---the
+two-power case of the classification of vanishing sums of roots of unity, the
+kernel being $(x^h+1)$. Hence exactly $(3^{h}\pm1)/2$ values at $\rho\approx1/2$,
+and $(3^{\,n/2^{b+1}}\pm1)/2$ at rung $2^b$.
+\end{proposition}
+
+\begin{proposition}[Ladder $\neq$ enumerator]\label{prop:laddercensus}
+$D:=\binom{h}{m/2}\big/\big(3^{n/4}/2\big)\approx(4/3)^{n/4}\cdot\mathrm{poly}$,
+which is exponential: an antipodal pair has four states in a set but only three
+values in the sum. Measured maxima of $\max_j|\cert(\fam_j)|$ track the
+\emph{enumerator}, not the ladder ($-0.21,-0.49,-0.18,+0.61,+0.13,+0.475$ bits
+over it at $n=12,\dots,32$, with no trend). The census target is therefore the
+enumerator, and a lossy classification does not suffice.
+\end{proposition}
+
+\begin{remark}[Composition, corrected]
+Exhaustive computation at $n=32$ shows the tracking of
+Proposition~\ref{prop:laddercensus} is a coincidence of scale rather than
+dominance of the bottom stratum: stratum $0$ contributes only about $13\%$ of the
+image at the crystal pencil ($2004$ of $15900$). The image lives in the deep
+strata, whose per-stratum collapse ($\approx86\times$ at $t=2$, exactly
+$\approx8$ at $t\ge4$) is the fibre law of Part~D.
+\end{remark}
+
+\subsection{The digit calculus}
+
+The remaining structure of this section is a calculus of $\q$-adic digits. Two
+method rules organize it. First, every identity is exhibited as an elementary
+\emph{move} (the subtraction lemma of Part~A in configuration
+space), a \emph{symmetry}, or a \emph{valuation}; a binomial manipulation alone
+is not a finished proof. Second---the two-place rule---sums, averages and
+products are routed to the complex place, where sums of roots of unity vanish
+about the origin and structure survives at the horizon $z\mapsto1/z$, while
+rigidity, ties and classification are routed to the $\q$-adic place, where the
+fold tree is a strong antichain and vanishing forces co-branch ties. One never
+sums where the metric is an antichain, nor classifies where the metric cancels.
+
+We record the load-bearing statements.
+
+\begin{proposition}[Shell rigidity]\label{prop:shell}
+For an integer vector $v$ on $\mu_n$ with $\varphi_v(y)=\sum_cv_cy^c$, a single
+null $\varphi_v(\zeta^r)=0$ forces $\Phi_{2^{k-v_2(r)}}\mid\varphi_v$, hence
+nulls at every $r'$ with $v_2(r')=v_2(r)$: the null set of an integer vector is a
+union of two-adic valuation shells.
+\end{proposition}
+
+\begin{proposition}[The move expansion]\label{prop:move}
+The whole $\q$-adic block structure is the subtraction lemma applied to
+antipodal moves; the Block-2 generators are moves, with
+$\Phi_C(\alpha_c)=\alpha_c\,e_{j-1}(\hat T\setminus\alpha_c)$, and the horizon
+kernel always contains the universal element, the global $-1$.
+\end{proposition}
+
+\begin{proposition}[The kernel functional law]\label{prop:kernellaw}
+A kernel support $B$ is exactly a smaller-grade family degeneracy; the law is
+therefore renormalization-closed, and the excess ratio telescopes if every
+kernel vector is a symmetry. The case $t=1$ is proved, and $t=2$ is closed in
+all supports.
+\end{proposition}
+
+\begin{proposition}[Tree factorization and the collision law]\label{prop:tree}
+A configuration is its Merkle tree of carry words, and the fold-hash is
+collision-resistant modulo its own symmetries. Measured exactly at the deepest
+strata: every class rotation-closed, with fibre exactly $8$ at $t\ge5$.
+\end{proposition}
+
+\begin{theorem}[Verification has a formula: the polyphase matrix]\label{thm:polyphase}
+Split the carry word into even and odd parts,
+$D_U(x)=A(x^2)+x\,B(x^2)$, and push it through the locator dictionary. With
+$y=x^2$, so that $x^n-1=y^h-1$ folds cleanly,
+\[
+  V_T\hat f=V_{\bar P}(y)\Big[\big(Af_e+yBf_o\big)(y)
+  \;+\;x\,\big(Bf_e+Af_o\big)(y)\Big],
+\]
+so that one level of verification is the $2\times2$ polyphase matrix
+\[
+  M_U=\begin{pmatrix}A & yB\\ B & A\end{pmatrix}
+  \qquad\text{with}\qquad
+  \det M_U=A^2-yB^2=V_{\bar U}(y),
+\]
+the folded carry word's own locator, and full verification is the telescoping
+product $\prod_bM_{U_b}$ down the fold tower.
+\end{theorem}
+
+\begin{corollary}[Rigidity is a determinant]\label{cor:rigiddet}
+Each verification level is invertible exactly away from the carry support:
+information is lost only at the carry points, which is precisely where the
+strata's freedom lives. The inverse level is $\mathrm{adj}(M_U)/V_{\bar U}$, so
+the exception list---dual numerals and multiplicities---is the set of poles of
+the inverse chain, and the Newton valley of Part~B is the valuation
+profile of $\det=\prod_bV_{\bar U_b}$.
+\end{corollary}
+
+\begin{remark}[Two readings]
+The fold check of FRI, $f_1=f_e+\beta f_o$, is the $(1,\beta)$-line
+specialization of the action of $M_U$: the protocol's soundness and this
+paper's census are cokernel statements about the same matrix product. In signal
+processing terms $M_U$ is the polyphase matrix of a two-channel filter bank
+whose filters are the carry words, and the classical perfect-reconstruction
+criterion---unimodular polyphase determinant---fails here exactly at the carry
+zeros. Binding is perfect reconstruction up to the listed poles.
+\end{remark}

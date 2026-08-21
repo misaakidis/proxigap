@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{lmodern} % scalable fonts; this machine has no metafont, bitmap CM (TS1/tcrm) fails on demand
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\epg}{\eps_{\mathrm{pg}}}
+\newcommand{\eca}{\eps_{\mathrm{ca}}}
+\newcommand{\emca}{\eps_{\mathrm{mca}}}
+\newcommand{\code}{\mathcal{C}}
+\newcommand{\List}{\Lambda}
+\newcommand{\agr}{\mathrm{agr}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\cert}{\mathsf{cert}}
+\newcommand{\Wit}{\mathcal{W}}
+\newcommand{\dmin}{\delta_{\min}}
+\newcommand{\sdelta}{s_{\delta}}
+\newcommand{\fam}{\mathcal{F}}
+\newcommand{\q}{\mathfrak{q}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\dom}{\mathcal{D}}
+\newcommand{\Xis}{\Xi}
+
+\title{Decoding Capacity of Smooth Domains:\\
+  the Domain Layer}
+\author{Marios Isaakidis\\[0.3em]
+  \normalsize\texttt{marios@infotropic.tech}}
+\date{August 21, 2026\\[0.3em]\small Draft --- successor to \emph{Decoding Capacity of Smooth Domains} (August 19)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The \emph{decoding capacity} of a linear code at a reliability target is the
+largest radius at which a specified error quantity---proximity-gap,
+correlated-agreement, mutual-correlated-agreement (MCA), or list-size---stays
+below the target. We develop the theory in two layers. The first requires no
+structure on the evaluation domain: all four capacities are attained on the
+grid of admissible radii and are therefore specified by an integer, the
+\emph{rung}; a witnessing set certifies at most one challenge of an affine
+line, so certification is a partial function and \emph{MCA is an image count};
+and the witnesses of a line are stratified by the rank of a two-column
+syndrome matrix. In this layer we prove four \emph{vacuity theorems}: the
+pigeonhole bound, overlap (Fisher/Johnson) counting, and the second moment are
+each provably vacuous at capacity, at every constant rate, and no purely
+digital argument can bound the error. They are not failed attempts but
+constraints on the method: at capacity a census must be exact and algebraic.
+
+The second layer is the smooth (two-power) domain $\mu_n\subset\F^\times$,
+$n=2^k$. Here $2$ is totally ramified in $\Z[\zeta_n]$, so \emph{modulo the
+prime above $2$ the whole domain is a single point of multiplicity $n$}---which
+is exactly why coarse statistics are blind---and the squaring fold is the
+Frobenius. Three consequences drive everything: a \emph{digital theorem}
+(Lucas) killing $2^{\mathrm{popcount}(m)}$ of the $m+1$ index families outright,
+in seven lines and with no prime; a \emph{carry grading} of error supports by
+their unpaired part, whose bottom stratum is an antipodal family of size
+exactly $\binom{h}{m/2}$, $h=n/2$; and the fact that the rung halves under the
+fold with unique attracting fixed point $a=2$. The answer radius
+$\delta^\star=1-\rho-2/n$ is thereby derived three independent ways---from the
+witness geometry, from the arithmetic of binomial coefficients, and as the
+fixed point of the fold.
+
+We prove unconditionally, at every rate, over every field containing $\mu_n$
+and with no prime condition, that the MCA and list capacities are at most
+$1-\rho-2/n$ (\emph{Theorem A}); the matching lower bound reduces to a census
+of one explicit family, for which we give the budget in closed parametric form,
+together with a reduction principle showing that capacity is a
+\emph{domain invariant} except for \emph{accidents}, and that an accident is
+exactly one decidable lattice question---a Ring-SIS instance, absent
+unconditionally once $p>(n/4)^{n/4}$. Finally the instance is a corollary
+rather than an input: four inequalities in $(n,\rho,\log_2|\F|,-\log_2\eps^*)$
+determine the live regime; the two binding walls coincide precisely when
+$\eps^*=|\F|^{-1/2}$, which \emph{derives} the calibration $\eps^*=2^{-128}$
+over a field below $2^{256}$; and the live band contains at most one power of
+two (\emph{the octave theorem}), so for given parameters there is essentially
+one length at which the question is open. This is the setting of the two grand
+challenges of Arnon, Boneh and Fenzi (ePrint 2026/680) and of the Ethereum
+Foundation Proximity Prize. The determination is \emph{not} complete: the
+remaining content is a single kernel law, stated in closed form, together with
+one per-instance certification; both are itemized.
+\end{abstract}
+
+\tableofcontents
+
+\input{partA/partA}
+
+\input{partB/partB}
+
+\input{partC/partC}
+
+\input{partD/partD}
+
+{\sloppy
+\bibliographystyle{alpha}
+\bibliography{bib}}
+
+\end{document}

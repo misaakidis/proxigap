@@ -1,0 +1,310 @@
+\section{The field: reduction, budget, and theorems}
+\label{sec:partC}
+
+Section~\ref{sec:partB} works entirely in $R=\Z[\zeta_n]$. This section carries
+its statements to $\F_p$, at the cost of exactly one hypothesis, and then
+instantiates. Throughout,
+\[
+  Q=\log_2|\F|,\qquad E=-\log_2\eps^*,\qquad A=Q-E,
+\]
+so $A$ is the \emph{allowance} in bits: the error target is met exactly when the
+count of bad challenges is at most $2^{A}$.
+
+\subsection{The reduction principle, and what an accident is}
+
+\begin{theorem}[Reduction principle]\label{thm:reduction}
+Every condition of Section~\ref{sec:partB} is $\Z[\zeta_n]$-polynomial. Hence
+the bad set modulo $\p$ is the faithful reduction of a characteristic-zero,
+\emph{domain-only} object, together with \emph{accidents}---and an accident is
+exactly a failure of injectivity of the reduction. Capacity is a domain
+invariant whenever accidents are absent.
+\end{theorem}
+
+\begin{definition}[The ternary ideal-vector question]\label{def:tiv}
+$\mathrm{TIV}(n,\p)$: does $\p\subset\Z[\zeta_n]$ contain a nonzero
+$\{0,\pm1\}$ vector of weight at most $n/4$ in the power basis? \emph{Cleanness}
+is $\neg\mathrm{TIV}$. Prime-intrinsically: $p\nmid\mathrm{Res}(x^{h}+1,\eps(x))$
+for every such ternary $\eps$.
+\end{definition}
+
+$\mathrm{TIV}$ lies in NP---the witness is the vector, checked by one
+evaluation---and is a Ring-SIS question: one short element of a rank-one ideal.
+It is \emph{not} an NTRU instance, so neither overstretched-NTRU nor
+CDPR-style ideal-SVP attacks transfer. We note the coincidence of hypotheses
+that makes the two subjects meet at all: FRI requires $n\mid p-1$ and SWIFFT
+requires $q\equiv1 \bmod 2n$.
+
+\begin{remark}[Fence]
+The weight threshold $n/4$ in Definition~\ref{def:tiv} is inherited from the
+design of the census and is not derived in this paper: which accident weights
+can actually perturb the census, through the carry word $|U|=2t$ of
+Definition~\ref{def:carry}, is bookkeeping owed jointly with the kernel law of
+Part~D. Proposition~\ref{prop:floor} is calibrated to $n/4$.
+\end{remark}
+
+\begin{theorem}[Characteristic zero is clean]\label{thm:char0}
+$\ker\big(\Z[x]/(x^n-1)\twoheadrightarrow R\big)=(x^{h}+1)$, so a pair-free
+ternary vector never vanishes and distinct pair-free cores have distinct sums.
+Accidents are a purely modular phenomenon.
+\end{theorem}
+
+\begin{proposition}[The weight floor]\label{prop:floor}
+The power basis is orthogonal under the canonical embedding, so a ternary vector
+of weight $w$ has norm $\sqrt{dw}$ with $d=\varphi(n)=h$; AM--GM applied to
+$\prod_\sigma|\sigma(x)|\ge N(\p)=p$ gives
+$\lambda_1(\p)\ge\sqrt{d}\,p^{1/d}$, hence
+\[
+  w\ \ge\ p^{2/d}=p^{4/n}:
+  \qquad\text{no accident at all once } p>(n/4)^{n/4}.
+\]
+\end{proposition}
+
+The equality case of Proposition~\ref{prop:floor} is spectral flatness---the
+perfect-sequence regime---so the norm route is saturated: the residual deficit
+is structural rather than a missing estimate.
+
+\begin{remark}[Genericity, not hardness]\label{rem:generic}
+In the regime of interest the ternary ball is smaller than $p$, so absence of an
+accident is the generic case. Nothing is asked to be \emph{hard}; something is
+asked to be \emph{absent}---and absence, for a fixed instance, is
+\emph{decidable}. It should be computed, not assumed, and in particular not
+averaged: a Markov bound over a family of primes says nothing about a named $p$.
+\end{remark}
+
+\subsection{Theorem A: the attack, unconditionally}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $s=\kappa+1$. Then, unconditionally---at every rate, over every field
+containing $\mu_n$, with no genericity and no prime condition---provided
+\[
+  \binom{n}{\kappa+1}\Big/n>2^{A+1}
+  \qquad\text{and}\qquad
+  E\ \ge\ \log_2\kappa+2,
+\]
+one has
+\[
+  \delta^\star_{\mathrm{list}}\ \le\ 1-\frac{\kappa+2}{n},
+  \qquad
+  \delta^\star_{\mathrm{mca}}\ \le\ 1-\frac{\kappa+2}{n},
+\]
+that is, the capacity lies at rung at least two.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Two steps. First, the product word $w=x^{n-1}+x^{\kappa}$ has
+$|\List(\code,\delta,w)|=\binom{n}{s}/n$ \emph{exactly} at threshold $s$, by
+equivariance of the product map---all fibres are equal. Second, its quotient
+line $f_1=w/(x-z)$, $f_2=1/(x-z)$ for $z\notin\mu_n$ has no correlated
+agreement, and each $q\in\List$ contributes the bad challenge $-q(z)$; distinct
+$q$ collide for at most $\kappa-1$ values of $z$, so averaging over the at least
+$|\F|-n$ off-domain points separates them.
+\end{proof}
+
+Theorem~\ref{thm:A} uses nothing open. Together with the three derivations of
+the answer radius (Part~A, Proposition~\ref{prop:B11},
+Theorem~\ref{thm:fixedpoint}) it pins the capacity from above at exactly the
+radius the domain layer predicts.
+
+\subsection{The census and the budget}
+
+For the safety half at rung two---odd $j$, the even families being empty by
+Theorem~\ref{thm:digital}---define the per-stratum solution counts
+\[
+  \Xis_t:=\#\{T\in\fam_j:\ |U(T)|=2t\},
+  \qquad
+  X:=\log_2\Xis_0=\log_2\binom{h}{m/2},
+  \qquad
+  \Theta:=\sum_{t\ge1}\Xis_t/\Xis_0 ,
+\]
+so that
+\[
+  X=\tfrac{n}{2}H(\rho)-\tfrac12\log_2\big(\pi n\rho(1-\rho)\big)+o(1),
+  \qquad\text{and}\qquad
+  \text{safety}\ \Longleftarrow\ X+\log_2(1+\Theta)\ \le\ A .
+\]
+
+\begin{remark}[The budget is a ratio]
+The implication is one-way: the budget counts the \emph{family}, whereas safety
+needs only the \emph{image}, $|\Bad|=|\mathrm{im}\,\cert|\le\sum_t\Xis_t$. And
+the budget is a ratio, not a difference: there is no additive slack to spend.
+\end{remark}
+
+\begin{remark}[The family-level budget cannot close]\label{rem:twohorn}
+The reflection stratum places $\approx(n/4)\,\Xis_0$ solutions in the deep strata
+at the crystal pencil, so $\log_2(1+\Theta)\approx\log_2(n/4)\approx6$ bits
+against $A-X\approx2.85$: the displayed inequality is true but insufficient. The
+operative budget is therefore \emph{image-level}, by a two-horn rule: asymmetric
+strata pay digit-bits (the kernel law), symmetric strata pay quotient
+dimension---their image is a smaller instance's census. Both horns are
+renormalization-closed, and the census satisfies a divide-and-conquer recurrence
+dominated by the bottom stratum.
+\end{remark}
+
+\begin{proposition}[The dyadic bracket]\label{prop:bracket}
+At rung $a=2^b$ the safety target is $\binom{n/2^b}{m/2^b}$ (cell-closure at
+height $b$) and the proved attack census is $3^{\,n/2^{b+1}}/2$. Hence $a^\star$
+is the least power of two with $\binom{n/2^b}{m/2^b}\le2^A$, and
+$\delta^\star=1-\rho-a^\star/n$, the rung being \emph{proved} only when the next
+rung down is attacked. Cell-closure exists exactly at the power-of-two rungs
+($v_2(s)=v_2(a)$ for $\kappa$ a two-power), which is why the ladder is dyadic.
+\end{proposition}
+
+\subsection{The instance is a corollary}
+
+\begin{theorem}[The four ceilings]\label{thm:ceilings}
+The whole instance question is four inequalities in $(n,\rho,Q,E)$:
+\[
+\begin{array}{llll}
+  \text{collapse} & n\le Q/H(\rho) & \epg=\eca & \\[2pt]
+  \text{census}   & n\le 2A/H(\rho) & \text{safety at rung two conceivable} & \\[2pt]
+  \text{attack}   & nH(\rho)-\log_2n>A+1 & \text{rung one killed, unconditionally} & \\[2pt]
+  \text{cleanness}& (n/4)\log_2(n/4)\le Q & \text{no accident, unconditionally.} &
+\end{array}
+\]
+\end{theorem}
+
+The rows are leading-order; the exact statements are
+$\log_2\binom{n}{s}<Q$, $\log_2\binom{h}{m/2}\le A$ and
+$\log_2\big[\binom{n}{\kappa+1}/n\big]>A+1$, each carrying a
+$\tfrac12\log_2(\pi n\,\cdot)$ Stirling term.
+
+\begin{remark}[The Stirling term decides the instance]
+At $(n,\rho,Q,E)=(256,\tfrac12,255,128)$ the leading forms of the first two rows
+give $256\le255$ and $256\le254$, both false, while the exact forms give
+$251.63<255$ and $124.15\le127$, both true. The entire margin of the instance is
+the Stirling correction of a central binomial coefficient.
+\end{remark}
+
+\begin{theorem}[The band, and the octave]\label{thm:octave}
+Rung two is the answer exactly on $n_{\min}(A)<n\le n_{\max}(A)$, where
+$n_{\min}$ is the largest $n$ with $\binom{n}{\kappa+1}/n\le2^{A+1}$
+(Theorem~\ref{thm:A}'s edge, below which rung one survives) and $n_{\max}$ the
+largest $n$ with $\binom{h}{m/2}\le2^{A}$ (the census edge). Then
+\[
+  n_{\max}<2\,n_{\min}:
+\]
+\emph{the band contains at most one power of two.}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+From the two exact edges, up to grid rounding,
+$n_{\max}H=2A+\log_2(\pi n_{\max}\rho(1-\rho))$ and
+$2n_{\min}H=2A+2+2\log_2n_{\min}+\log_2(2\pi n_{\min}\rho(1-\rho))$, so
+$n_{\max}<2n_{\min}$ reduces to $n_{\max}<8n_{\min}^3$, always true in range.
+\end{proof}
+
+The octave is shaved by the two Stirling and $1/n$ corrections, not by any
+exponent gap. For given $(Q,E,\rho)$ there is thus essentially one length at
+which the question is live---which is why the open problem contracts to a single
+$(n,\rho)$. At the calibration $(255,128,\tfrac12)$: $n_{\min}\approx139$,
+$n_{\max}=261$, ratio $\approx1.9$, and the unique two-power in the band is
+$256$ (the length $128$ is not attacked: $\approx117<129$).
+
+\begin{theorem}[The calibration is derived]\label{thm:calibration}
+To leading order the collapse and census ceilings coincide,
+$Q/H=2(Q-E)/H$, exactly when $E=Q/2$. Hence $\eps^*=2^{-128}$ over a field below
+$2^{256}$ is the unique calibration at which the two walls bind together: below
+it the census wall binds first and the collapse is free, above it the reverse.
+No prime and no instance enters this statement.
+\end{theorem}
+
+Theorem~\ref{thm:calibration} explains the challenge's own numbers rather than
+consuming them: the instance is a corollary of the theory, computed once.
+
+\begin{remark}[The cliff]\label{rem:cliff}
+Safety at the answer point is \emph{not} robust in $n$: it requires
+$n\lesssim2A/H(\rho)$, and at twice that length the antipodal pencil's image
+alone---the ladder $3^{n/4}/2$, a proved bad-challenge count---exceeds the
+allowance, so the statement is outright false there. A margin of $x$ bits is
+really a distance $\Delta n$ to a cliff, and \emph{any argument that proves
+safety robustly in $n$ is therefore wrong}: a free correctness test for every
+candidate proof.
+\end{remark}
+
+\subsection{Scope, and the two challenges}
+
+\begin{proposition}[Interleaving]\label{prop:interleave}
+$\emca(\code^{\equiv d},\delta)=\emca(\code,\delta)$ for every $\F$-additive code
+and every interleaving degree $d$: MCA is exactly interleaving-invariant, so the
+MCA challenge needs no separate treatment of degree. The list challenge does.
+\end{proposition}
+
+\begin{proposition}[The list side]\label{prop:listside}
+The second grand challenge is the same census one condition earlier: by
+Corollary~\ref{cor:onelevel} the list family at rung $a$ is
+$\{e_j=\cdots=e_{j+a-1}=0\}$, where MCA has $a-1$ conditions and reads the last
+coordinate as the challenge. Its attack half is Theorem~\ref{thm:A}.
+\end{proposition}
+
+\begin{remark}[Rate]\label{rem:rate}
+The collapse ceiling $n\le Q/H(\rho)$ binds at $\rho=1/2$ and fails at the lower
+rates of the challenge menu, where $\epg=\eca$ is not available and the bracket
+of Proposition~\ref{prop:bracket} straddles non-power-of-two rungs at which
+cell-closure does not exist. Neither grand challenge \emph{needs} the collapse,
+however: $\Bad=\mathrm{im}(\cert)$ and the budget are rate-free, so MCA and list
+remain census questions at every menu rate. What the lower rates require is
+intermediate-rung machinery, not a new theory. At rate $\rho=2^{-\tau}$ and rung
+$a=2^b$ the error size $m=2^k-2^{k-\tau}-2^b$ has binary form
+$(1^{\tau-1})\,0\,(1^{k-\tau-b-1})\,(0^b)$---two runs of ones split by the wall
+at bit $k-\tau$, with $b$ trailing zeros---and the survivor law reads:
+$\fam_j\neq\varnothing$ requires $j\not\equiv0\ (\mathrm{mod}\ 2^b)$ or
+$\mathrm{bit}_{k-\tau}(j)=1$. The structural answer point is $a=1/\rho$, matching
+the menu at $\{1/2,1/4,1/8\}$; the rate $1/16$ is allowance-limited.
+\end{remark}
+
+\begin{proposition}[The rigidity-free place]\label{prop:rigidfree}
+$p\equiv1\ (\mathrm{mod}\ n)$ if and only if Frobenius acts trivially on $\mu_n$,
+if and only if the mod-$p$ place has no Galois rigidity. The mechanism that
+classifies characteristic zero is therefore structurally absent exactly at the
+admissible primes. The FRI condition $n\mid p-1$ is maximal rigidity loss:
+per-instance certification is forced, not conceded---a clean-for-all-admissible-$p$
+theorem cannot come from Galois structure, only from size
+(Proposition~\ref{prop:floor}) or from computation.
+\end{proposition}
+
+\begin{proposition}[Three faces of smoothness]\label{prop:threefaces}
+Sparsity of $Z_\dom=x^n-1$ with $n=2^k$ degenerates each place maximally, and
+each face powers one third of the theory:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+place & face & powers \\
+\midrule
+$\q$ & total ramification: one point of multiplicity $n$ & the digit calculus \\
+$\infty$ & the canonical lattice is cubic, $\Z[\zeta_{2^k}]\cong\sqrt{n/2}\cdot\Z^{h}$ & the weight floor \\
+$\p$ & total splitting: trivial Frobenius & the rigidity-free place \\
+\bottomrule
+\end{tabular}
+\end{center}
+Cubicity is three lines of trace orthogonality ($\mathrm{Tr}(\zeta^c)=0$ for
+$0<c<h$) and is special to two-powers; for odd prime $n$ one has
+$\mathrm{Tr}(\zeta^\Delta)=-1$. The ``smooth lattice'' is literally the cubic
+lattice $\Z^{h}$ cut by one index-$p$ congruence sublattice: the ideal-lattice
+questions carry no hidden geometry.
+\end{proposition}
+
+\subsection{What is established}
+
+\begin{theorem}[Summary]\label{thm:summary}
+\emph{(A)} $\delta^\star_{\mathrm{mca}},\delta^\star_{\mathrm{list}}\le1-\rho-2/n$,
+unconditionally, at every rate and over every admissible field
+(Theorem~\ref{thm:A}); nothing open is used.
+\emph{(B)} At a clean prime, and modulo the kernel law of Part~D,
+$\delta^\star_{\mathrm{mca}}=1-\rho-2/n$ for $n$ in the band of
+Theorem~\ref{thm:octave}---a domain invariant, with no arithmetic input beyond
+cleanness.
+\emph{(C)} For a named prime, cleanness is a finite computation
+(Remark~\ref{rem:generic}), and \emph{(B)} becomes a statement about that field.
+\end{theorem}
+
+\begin{remark}[Assumption ledger]\label{rem:ledger}
+The development contains no computational-hardness assumptions and no
+conjecture-conditional steps. Three routes were retired in reaching this state:
+reverse-Minkowski style bounds (superseded), Markov-over-primes
+(Remark~\ref{rem:generic}), and an assumed-hard $\mathrm{TIV}$---inverted here
+into a decidable absence check, and forced to be per-instance by
+Proposition~\ref{prop:rigidfree}. Every proved item is unconditional; the deep
+inputs are classical (Kronecker, the class equation, the product formula, Lucas,
+polyphase decomposition). The incompleteness recorded in Part~D is
+therefore \emph{open work, not open assumptions}.
+\end{remark}
