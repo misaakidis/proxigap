@@ -602,14 +602,40 @@ genericity, no prime condition.* If `C(n, κ+1)/n > 2^{A+1}` and `E ≥ log₂κ
 room; at `(n, ρ, Q, E) = (256, ½, 255, 128)` the list census is `2^{243.7}` against an allowance
 below `2^{128}`.
 
-**67 · Theorem B (safety, at the answer point).** *Modulo the collision law (item 68) and
-cleanness (item 62), in the band of item 58:*
-> `δ*_mca = 1 − ρ − 2/n` — **a domain invariant**, with no arithmetic input beyond cleanness.
+**67 · Theorem B (safety, at the answer point).** *Modulo the census law (item 68) and cleanness
+(item 62), in the band of item 58:*
+> `δ*_mca = 1 − ρ − a^*/n` — **a domain invariant**, with no arithmetic input beyond cleanness,
+> where `a^*` is the least admissible rung whose census fits the allowance.
+
+**Exact safety identity, and the direction of the census law.** For a binomial line the bad set
+*is* the certificate's image, so
+> `|Bad| = |ℱ_j| / ⟨fibre⟩` **exactly**, with `⟨fibre⟩ = g·μ`, `g = gcd(j+1,n)` from equivariance
+> (item 27) and `μ` the excess collapse.
+
+Hence **safety is a lower bound on fibres, not an upper bound**: if fibres were *exactly* the
+symmetry orbits ("binding"), then `|Bad| = |ℱ_j|/g` exactly — an evaluation, and an **attack**
+whenever it exceeds the allowance. So the census law's operative half is **collision abundance**
+(the image-collapse horn of item 31), whose understood mechanism is that on the antipodal stratum
+`cert(T) = ±e_{(j+1)/2}(πT)` — *the certificate factors through the fold*, so all configurations
+with a common folded image collide. Identically,
+> `log₂(|Bad|/X) = log₂(|ℱ_j|/X) − log₂ g − log₂ μ`, `X = C(h, m/2)` the crystal,
+
+so the answer point is rung 2 **iff** `μ` grows at the family's rate; otherwise the rung-2
+binomial line is an explicit unconditional attack and the answer moves to a higher rung, where
+cell-closure makes the census a level-`b` object (`C(n/2^b, m/2^b)`-scale, falling by roughly a
+square root per level). `[M]` exhaustive at 2-power orders `n = 16, 32`: family `+3.18` bits per
+doubling, `g` `+1.00`, `μ` `+1.06`, so the image drifts `+1.11` bits over the crystal — two clean
+points, flat-trend readings at non-2-power orders being inadmissible by item 32. **The answer
+point is therefore bracketed, not pinned**, and the deciding computation is the middle-pencil
+image at the next 2-power. ⟨R453⟩
 
 Numerically at `(256, ½, 255, 128)`: the antipodal scale is `X = 124.15` against `A = 127`, the
 collapse wall `251.63 < 255`, the band `(≈139, 261]` containing the single power of two `256`, and
 the cliff at `n ≈ 512`, where the antipodal pencil's image alone exceeds the allowance and safety
-at this radius is **false**.
+at this radius is **false**. Under the drift of R453 the rung-2 image extrapolates to `≈ 2^{128}`,
+one bit over the allowance; the fallback rungs are safe with room (rung 4: census `2^{60.6}`,
+ladder `2^{49.7}`), so the instance's answer is one of the three adjacent grid points
+`(n−κ−2)/n`, `(n−κ−3)/n`, `(n−κ−4)/n`, decided by the drift and the rung-3 attack.
 
 **68 · The collision law** `[O]` *The one open mathematical statement.*
 > **Every kernel vector and every certificate collision of the tree product's window functionals
