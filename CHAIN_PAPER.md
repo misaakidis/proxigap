@@ -731,6 +731,31 @@ structural answer point is `a = 1/ρ` (one full rate-cell spared, folding to run
 rate `1/2` is canonical because its rate-cell is the antipodal pair, i.e. its cell group is the
 centre.
 
+**57a · The Pascal rule per rate, and the gasket** `[P + M]` The zero-bits of `m` are exactly the
+**wall** (bit `k−τ`) and the **rung's trailing zeros** (bits `0…b−1`), so
+> alive ⟺ `j` has the wall bit set **or** `j ≢ 0 (mod 2^b)`, dead fraction `= 1/(2^{b+1}(1−ρ))`:
+
+`1/2` at rate ½ (a single parity class — the wall lies above `j`'s range), `1/3` at ¼, `2/7` at ⅛,
+`4/15` at 1/16, each of the latter a **union** of two conditions — a two-scale pattern, not a parity
+class. `[M]` exact at rates ½ and ¼ to `n = 256`. **The digital kill is strongest exactly at rate
+½** — a third independent reason that rate is canonical. Pascal mod 2's 3-branch recursion
+(`C(2a,2b) ≡ C(2a+1,2b) ≡ C(2a+1,2b+1) ≡ C(a,b)`, `C(2a,2b+1) ≡ 0`) makes **`m` even, `j` odd the
+one branch that never dies**: *the answer point sits on the gasket's free branch.* And since the
+XOR layer is Rule 60 at scale `2^b` with composite **rank 1** (47c), all census mass comes from the
+carry layer — **the census is a count of carry patterns**, with Kummer as the carries↔valuations
+dictionary (the polygon's ruler sequence `ℓ − v₂(j−ν)`, item 21). ⟨R464⟩
+
+**57b · The telescope's law, and the drift reduced to a bounded target** `[M]` The root-side
+telescope (48b⁗) now has four links, `J = 4,\ 20,\ 2004,\ 66{,}581{,}060` (the last computed
+exactly over all `C(32,15) = 565{,}722{,}720` subsets), fitting
+> `J(M) ≈ 2^M/(2M)` within 2%, i.e. `J/\text{crystal} ≈ 0.63/\sqrt M`.
+
+**The minimal-stratum image is a `1/\sqrt M` fraction of the crystal** — shrinking (17.5% → 11.8%),
+so it is *not* the source of the census drift. At the instance it is `2^{119.98}`, leaving the
+**non-minimal strata a budget of exactly `2^{7.0}`**; their measured weight is `2^{0.85}` at
+`n = 16` and `2^{2.99}` at `n = 32`. So the answer point turns on one bounded question — *is the
+non-minimal weight below `128×`?* — rather than on an asymptotic. ⟨R464⟩
+
 **58 · The census, the budget, and the walls** `[P for the accounting; identity-only]` Safety at a
 radius requires `|Bad| ≤ ε*|𝔽| = 2^A` for every line. By item 7 the census is an **image** count,
 and by items 54–56 it is a **reconstruction count**:

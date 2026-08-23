@@ -65,14 +65,34 @@ bits ⟹ carries propagate further). So the open term is a **carry-pattern count
 the tools it admits are the gasket's own: Kummer/Lucas digit conditions and the 3-branch
 renormalisation — not estimates (items 15, 15′).
 
-## 5. Pending computation
+## 5. `J_8(32,15) = 66{,}581{,}060` `[M, exact]` — and the law it fixes
 
-`J_8(32,15)` — the fourth link of the root-side telescope (`4, 20, 2004, ?`) and, equivalently,
-**the `n = 64` minimal-stratum image**, hence a decisive data point for R453's drift: with the
-measured total/minimal ratio (`≈7.9` at `n = 32`), `J_8 ≈ 2·10^8` would confirm the drift
-(`≈ +1.5` bits over the crystal at `n = 64`, matching the projection) while `J_8 ≈ 5·10^7` would
-contradict it. Run in progress (`experiments/prize_round464_J8.c`, exact, `C(32,15) = 5.66·10^8`
-leaves; at 52M leaves the distinct count was already 40M, so the large branch looks likely).
+Computed exactly (leaf count matched `C(32,15) = 565{,}722{,}720`; 3m50s). The root-side telescope
+is now four links long, and four points fit a clean law:
+
+| `M` | `J_i(M,p)` | crystal `C(M,p)` | `J/X` | `2^M/(2M)` | ratio to fit |
+|---|---|---|---|---|---|
+| 4 | 4 | 4 | 1.0000 | 2 | 2.00 |
+| 8 | 20 | 56 | 0.3571 | 16 | 1.25 |
+| 16 | 2004 | 11,440 | 0.1752 | 2048 | 0.979 |
+| 32 | **66,581,060** | 565,722,720 | **0.1177** | 67,108,864 | **0.992** |
+
+> ### `J(M) ≈ 2^M/(2M)` — within 2% at `M = 16, 32`; hence `J/\text{crystal} ≈ \sqrt{π/(2M)}/2 = 0.63/\sqrt M`.
+
+**So the minimal-stratum image is a `1/\sqrt M` fraction of the crystal** — it keeps shrinking
+(17.5% → 11.8%), and shrinks forever rather than converging. The minimal stratum is therefore *not*
+the source of R453's drift.
+
+**The drift question, reduced to a bounded target.** At the instance the minimal stratum lives at
+`M = n/2 = 128`, giving `0.0554 × 2^{124.15} = 2^{119.98}`. Against the allowance `2^{127}`:
+
+> ### the **non-minimal strata** may contribute at most a factor `2^{7.0}`.
+
+Measured non-minimal weight (total/minimal): `1.80 = 2^{0.85}` at `n = 16`, `7.93 = 2^{2.99}` at
+`n = 32`. If that keeps growing at `+2.14` bits per doubling it reaches `2^{11.6}` at `n = 256` and
+**rung 2 fails**; if it saturates near `2^{3–4}` **rung 2 holds**. Either way the question is now a
+*bounded* one — "is the non-minimal weight below 128×?" — rather than an asymptotic, and it is the
+same wide-stratum term as R457.
 
 ## Fences
 
