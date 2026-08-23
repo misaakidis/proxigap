@@ -586,6 +586,28 @@ prescribed window* — with coprimality as the rigidity, the same polyphase pair
 > strata** — where the mass sits — against R464's bounded budget of `2^{7.0}`. Not an asymptotic:
 > a squeeze. ⟨R466⟩
 
+**49b · The horizon end reduced** `[P + M]` Since `2xB(x²) = V_T(x) − V_{−T}(x)` and
+`e_j(−T) = (−1)^je_j(T)`, the odd polyphase part's coefficients are `±e_j(T)` for **odd `j`** only,
+so
+> horizon-end emptiness ⟺ **no odd-index elementary symmetric function of a fully pair-free
+> configuration vanishes**,
+
+whose ends are classical (`e_1 ≠ 0` by the pair-free vanishing-sum theorem, item 60;
+`e_{m−1} = e_m·e_1(T^{−1}) ≠ 0` by reciprocity, item 28) — **the content is the middle**, at the
+equator the single statement `e_{m/2}(T) ≠ 0`.
+
+**A sixth face of the rung** `[P + M]`: with `m = h − a`, a fully pair-free configuration occupies
+`h − a` cells, so its folded image **misses exactly `a` points** of `μ_h` (verified at
+`(n,a) = (8,2), (16,2), (16,3)`) — hence the Pell equation is explicit in exactly `a` parameters,
+`G(y) = (1 − y^h)/∏_{i≤a}(1 − b_iy)`. *At the horizon the fold data is `a` numbers.*
+
+**The cascade proves a sub-case** `[P + M]`: `h` even ⟹ each chosen address ≡ its cell mod 2 ⟹
+`σ(T) ≡ −(b_1+⋯+b_a) (mod 2)`; the level-1 digit of `e_j(T)` is `C(m−1,j−1)σ(T)`, odd exactly for
+`j ≡ 1 (mod 4)` (68b's gate). So **if the missing cells have odd total, `e_j(T) ≠ 0` for every
+`j ≡ 1 (mod 4)`.** Residue: the `j ≡ 3 (mod 4)` / even-`σ` case, via the cascade's level-2 digit on
+an `a`-parameter equation — the smallest open statement in the chain, and the same object as the
+main open term (the equator, the root certificate). ⟨R467⟩
+
 **48b′ · The parity law and the level-down certificate** `[P + M]` The pencils left alive by the
 digital theorem satisfy **`j + a` odd** (measured at rungs 2, 3, 4), so the certificate index
 `j+a−1` is even. When `m` is odd the minimal carry stratum has `|U| = 1`, whence `D_e = 1`,
