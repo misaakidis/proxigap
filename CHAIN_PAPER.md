@@ -633,6 +633,40 @@ Status of its parts: `[P]` E2, and the base cases — `t = 1` (item 37), the dee
 are exactly collision-free modulo rotation, and every excess is a whole orbit unit with small
 multiplicity; the remaining content is **the forcing** (item 69).
 
+**68a · The collision cascade** `[P]` For colliding `T ≠ T′` with `ε = 1_T − 1_{T′}`, expanding
+`x^c = (1+u)^c` exactly gives `e_j(T) − e_j(T′) = Σ_l Λ_l(j)u^l` with
+`Λ_l(j) = Σ_{|B|=j} C(σ(B),l)` differenced (`σ(B)` = address sum). `Λ_0 = 0` by the digital
+theorem, and since `v_𝔮(2) = h` the leading digit is the first odd `Λ_l`, so **a collision forces
+`Λ_l(j) ≡ Λ_l(j+1) ≡ 0 (mod 2)` for every `l < h`** — `2h` exact parity conditions, with
+> `Λ_l(j) ≡ Σ_{t≤\min(l,j)} C(m−t, j−t)·Δν_{l,t} (mod 2)`,
+
+`Δν_{l,t}` the degree-`t` address-invariant differences: the level-`L` digit polynomial is
+`Σ_{t≤L} Δν_t z^t(1+z)^{m−t}` and **the binomial rows `C(m−t,j−t)` are the gate.**
+
+**68b · Level 1: the forcing theorem** `[P + M]` Only `t = 1` contributes at `l = 1`, with
+`Δν_{1,1} = Σ_c ε_c c =: Δσ`, so `δ₁(z) = Δσ·z(1+z)^{m−1}` and
+> **`Δσ·C(m−1, j−1) ≡ Δσ·C(m−1, j) ≡ 0 (mod 2)`** — where the gate is odd, every collision has
+> **even address-sum difference**.
+
+At rate `1/2` the gate is odd exactly for `j ≡ 1 (mod 4)`. `[M]` exhaustive at `n = 32`: **0 odd
+`Δσ` in 25,952 pairs where the gate is open**; 297,438 of 756,436 (39%) where it is closed — the
+gate is the exact boundary. At the crystal pencil the rows are even for every `t < j*` and odd at
+`t = j*` (`n = 16…128`): **the cascade is silent until level `j*`**, then reads one condition per
+level on the degree-`j*` invariant — the anchor-transport obstruction, quantified.
+
+**68c · The cap, and the residue** `[P; then O]` `𝔮` is the unique Galois-stable prime above 2, so
+`v_2(N(α)) = v_𝔮(α)`, while `|σ(ε(x))| ≤ w(ε)` everywhere; hence for `ε(x) ≠ 0`
+> **`v_𝔮(ε(x)) ≤ h·log₂ w(ε)`** — the cascade cannot run deeper without `ε(x) = 0` **exactly**,
+
+and exact vanishing is a ternary vanishing sum of roots of unity: `ε` is antipodally symmetric
+(kernel `(x^h+1)`), whence the difference descends (item 32) and the argument repeats one level
+down. **Forcing = cascade → gate → cap → exact vanishing → classification → descent**, and its
+residue is one finite question: *is `ε ↦ (Λ_l(j), Λ_l(j+1))_{l<h}` injective over `𝔽₂` modulo the
+tower's symmetries?* — `2h ≈ n` conditions against `≤ 2m ≈ n` unknowns, overdetermined at parity,
+with the rotation orbit as the expected kernel. Elementary restatement, no rings: *if two
+`m`-subsets of `ℤ/2^k` have antipodally balanced `j`- and `(j+1)`-subset-sum count differences,
+they differ by a rotation (or a listed symmetry).*
+
 **69 · What remains.**
 ```
 THE FORCING   [O]  that a collision (item 68's door) or an accident at the floor (item 62's
@@ -641,6 +675,10 @@ THE FORCING   [O]  that a collision (item 68's door) or an accident at the floor
                    PLACE, IS TORSION.  Its rigidity half is classical on this domain (item 64);
                    only the forcing is ours to prove.  Quantitative bar: the reconstruction
                    count must telescope to the antipodal scale within A − X bits.
+                   REDUCED (items 68a–68c): the cascade, the gate and the cap are proved, and
+                   the residue is ONE FINITE 𝔽₂-RANK — injectivity of ε ↦ (Λ_l(j), Λ_l(j+1))
+                   modulo the tower's symmetries, overdetermined at parity, with the gate's
+                   silence below the crystal pencil as the one structural obstacle.
 THE CERTIFICATE    cleanness at the named prime (item 62) — a finite computation, forced to be
                    per-instance by item 63; unconditional above the floor (item 61).
 THE MENU      [O]  the intermediate-rung attack: at rates below 1/2 every non-dyadic rung in the
