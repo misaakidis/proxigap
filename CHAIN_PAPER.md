@@ -1,0 +1,711 @@
+# CHAIN_PAPER — the proof chain, final form
+
+**2026-08-23.** The chain as it should be written: every statement in its correct form, in
+logical order, each with its mechanism named. This document carries **no history** — no
+supersessions, no retractions, no dead ends, no revision log. It is the spine the paper is
+written from.
+
+`CHAIN.md` remains the ledger of record (per-item provenance, the corrections that produced
+these forms, the measurement log); `THE_BEAUTIFUL_CHAIN.md` is the ten-line distillation. A
+concordance to both is at the end.
+
+**Status.** `[P]` proved · `[P₀]` proved in characteristic zero · `[M]` machine-verified
+exhaustively · `[O]` open · `[D]` definition. Parts I–V are **instance-free**: no field, no
+prime, no length, no census constant. Every number appears in Part VI, once.
+
+**Method — two rules, both load-bearing.**
+
+- **Mechanism first.** Every identity below is an instance of a **move** (the subtraction lemma
+  in configuration space), a **symmetry**, or a **valuation**. A manipulation that names no
+  mechanism is not a finished proof.
+- **Two places.** Route sums, averages, residues and products to the **complex place**, where
+  sums of roots of unity vanish about the origin and only structure survives at the horizon;
+  route rigidity, ties and classification to the **`𝔮`-adic place**, where the tree is a strong
+  antichain and vanishing forces co-branch ties. *Never sum where the metric is an antichain;
+  never classify where the metric cancels.*
+
+---
+
+## Part 0 — Parameters and objects
+
+```
+n = 2^k                   the domain μ_n ⊂ 𝔽^×, smooth
+κ = ρn = n/2^τ            the code dimension; ρ the rate, τ its exponent
+a                         the RUNG;   s = κ + a   the agreement threshold
+m = n − s                 the error-support size          δ = m/n   the radius
+h = n/2                   the number of cells (antipodal pairs)
+Q = log₂|𝔽|, E = −log₂ε*, A = Q − E                      the allowance, in bits
+t                         the carry grade |U|/2 (Part IV)
+R = ℤ[ζ_n];  𝔮 | 2;  𝔭 | p;  u = x + 1;  ε = u^{h/2};  H(·) binary entropy
+```
+
+A **line** is a pair `(f₁, f₂)`, read as `{f₁ + γf₂ : γ ∈ 𝔽}`. A **witness** is a set `S`,
+`|S| = s`, on which some member agrees with a codeword while the pair does not. `T = μ_n ∖ S` is
+the **error support**, `|T| = m`; `V_X(x) = ∏_{t∈X}(x − t)`; `e_j`, `h_j` are the elementary and
+complete symmetric functions; `E_T(z) = ∏_{c∈T}(1 + x^c z)`. Parity hypothesis where used: `m`
+even.
+
+---
+
+## Part I — The reduction
+
+*Any `𝔽`-linear code; items 8–9 specialize to Reed–Solomon. No domain structure, no arithmetic.
+This part turns both grand challenges into one counting problem and already fixes the answer
+point.*
+
+**1 · The grid** `[P]` Distances are multiples of `1/n`, and every clause depends on `δ` only
+through `s = ⌈(1−δ)n⌉`; so `ε_pg, ε_ca, ε_mca, |Λ|` are right-continuous step functions of `δ`.
+— *Mechanism: integrality of Hamming distance.*
+
+**2 · Capacity is an integer** `[D,P]` `δ*_x(𝒞, ε*) := max{δ ∈ {0, 1/n, …, 1} : ε_x(𝒞, δ) ≤ ε*}`.
+The challenge asks for an integer `s`, equivalently a rung `a`.
+
+**3 · One-sidedness** `[P]` `ε_mca` and `|Λ|` are nondecreasing in `δ`: the safety half is a
+statement about **one** grid point and propagates downward; the attack half about one grid point
+and propagates upward. A resolution is two adjacent entries of one monotone vector.
+
+**4 · Existence** `[P]` `ε_mca(𝒞, 0) = 1/|𝔽|` exactly; the capacities exist iff `A ≥ 0`. This
+discharges the literature's proviso "`|𝔽|` sufficiently large".
+
+**5 · Span** `[P]` For `|S| ≥ s`: the whole line agrees with `𝒞` on `S` ⟺ the *pair* does.
+Correlated agreement is a property of the pair, not of the parametrization.
+
+**6 · Subtraction — the only lemma** `[P]` If two distinct members of a line agree with `𝒞` on
+one set `S`, the pair agrees on `S`. — *Every later reduction is an instance: one witness
+certifies one challenge; one window determines one codeword; two configurations a move apart
+force a lower-degree vanishing.*
+
+**7 · The certificate map** `[P]` Hence `cert : Wit_s(f₁,f₂) → 𝔽` is a partial **function** and
+`Bad_s = im(cert)`. **MCA is an image count.**
+
+**8 · Syndrome and rung** `[D,P]` `R_S : 𝔽^n → 𝔽^S/𝒞|_S`; `f` agrees on `S` ⟺ `R_S(f) = 0`; the
+member at `γ` agrees ⟺ `R_S(f₁) + γR_S(f₂) = 0`. For Reed–Solomon the syndrome length is uniform,
+`= |S| − κ = a`: **the rung is the codimension.**
+
+**9 · The locator dictionary** `[P]` For `𝒞 = RS[𝔽, 𝒟, κ]` with `Z_𝒟 = V_S·V_T`:
+> `R_S(f)` = the top `a` coefficients (degrees `n−1, …, n−a`) of `V_T(x)·f̂(x) mod Z_𝒟(x)`.
+
+*Proof.* `f` agrees on `S` with `c`, `deg c < κ` ⟺ `V_S | (f̂ − c)` ⟺ `V_T f̂ ≡ V_T c (mod Z_𝒟)`
+with `deg(V_T c) < n − a`; conversely `V_T f̂ ≡ P`, `deg P < n − a`, gives `V_T | P` and
+`c = P/V_T` of degree `< κ`. ∎ — *Certification is one convolution of the word with its error
+locator; on a smooth domain the convolution is cyclic (`Z_𝒟 = x^n − 1`).*
+
+**10 · Rank stratification** `[P]` At each `S` the syndrome matrix `W_S = (R_Sf₁, R_Sf₂)` has
+rank 0 (the pair agrees — every `γ` certified), rank 1 (exactly one `γ`), or rank 2 (none);
+whence `ε_pg ≤ ε_ca ≤ ε_mca`.
+
+**11 · The geometry of the rung** `[P]` The certified set at `S` solves one affine equation valued
+in `𝔽^a`: **a line always meets a hyperplane (`a = 1`) and generically misses a codimension-2
+subspace (`a = 2`).**
+
+**12 · The answer point, first derivation** `[P]` Hence at rung 1 every set of size `s` with
+`R_S(f₂) ≠ 0` fires, and safety is conceivable only from rung 2:
+> `δ* = 1 − ρ − a/n` with `a ≥ 2` — **domain-free.**
+
+*(The witness geometry is domain-free; realizing rung 1 as an attack — turning firing witnesses
+into distinct bad challenges — is item 48, which uses the domain.)*
+
+**13 · Collapse** `[P]` If `C(n,s) < |𝔽|` then a `δ`-close line is `(S,δ)`-close for some `S`, so
+`ε_pg = ε_ca` with no proximity loss; sharp (a `2×2` example over `𝔽₂` saturates it). —
+*Mechanism: item 6 plus pigeonhole.*
+
+**14 · Two counting forms** `[P]` The incidence set `{(γ,S)}` splits as rank-0 (the pair's joint
+list) ⊔ rank-1 (the graph of `cert`): the two additive terms of the soundness formula
+`ε_mca + |Λ(𝒞^{≡2},δ)|/|𝔽| + (1−δ)^{t_q}` are the two strata of one incidence set.
+
+**15 · Four vacuity theorems — the method is forced** `[P]`
+- **Pigeonhole is vacuous.** The only domain-free bound is `|Bad| ≤ |Wit| ≤ C(n,s)`, which
+  exceeds the allowance whenever `nH(ρ) > A`.
+- **Overlap counting is vacuous at every rate.** Non-correlation bounds the pairwise intersection
+  of two witnesses only by `s−1`, while the Fisher/Johnson double count needs `s²/n > s−1`, i.e.
+  `ρ²n > ρn − 1` — false for every constant rate. *No design-theoretic argument can finish.*
+- **The second moment is blind at capacity.** For random `s`-sets the expected overlap is exactly
+  `s²/n`; Johnson bites only because the code forces overlaps *below* that baseline, which
+  happens exactly below `1 − √ρ`. The Johnson radius is a **crossing**, not a tool.
+- **Digital blindness.** Every error quantity is `≥ 1/|𝔽|`, and `𝔮` carries no `p`: no purely
+  digital argument can bound `ε`. The division of labour is forced — the digital half produces
+  the numerator `L` in `ε ≤ L/|𝔽|`, the field the denominator.
+
+> **Consequence.** The census must be **exact** and it must be **algebraic**. *Below Johnson,
+> distance beats counting; at capacity, only identities do.*
+
+---
+
+## Part II — The domain
+
+*`n = 2^k`. Every item is a statement in `R = ℤ[ζ_n]`: characteristic zero (or two), domain only,
+no prime. A `[P₀]` item is not automatically true mod `p` — `e_j(T)` may be a `𝔮`-unit and still
+lie in `𝔭`; Part V pays exactly that price.*
+
+**16 · The three faces of smoothness** `[P]` Sparsity of `Z_𝒟 = x^n − 1` at `n = 2^k` degenerates
+every place maximally, and each face powers one third of the chain:
+
+| place | face | powers |
+|---|---|---|
+| `𝔮` | **total ramification** — `Φ_n ≡ (x+1)^h (mod 2)`: one prime, `v_𝔮(2) = h`, `R/𝔮 = 𝔽₂` | the digit calculus (Part III) |
+| `∞` | **the canonical lattice is cubic** — `⟨ζ^i, ζ^j⟩ = Tr(ζ^{i−j}) = h·δ_{ij}`, so `ℤ[ζ_{2^k}] ≅ √h·ℤ^h` | the floor and every Parseval step (item 50) |
+| `𝔭` | **total splitting** — `p ≡ 1 (mod n)`: trivial Frobenius | the rigidity-free place (item 52) |
+
+Cubicity is three lines of trace orthogonality and is **special to 2-powers** (odd prime `n`
+gives `Tr(ζ^Δ) = −1`). *"The smooth lattice" is literally `ℤ^h` cut by one index-`p` congruence
+sublattice: the ideal-lattice questions have no hidden geometry.*
+
+**17 · Mod `𝔮` the domain is one point** `[P]` `Z_𝒟 ≡ (x−1)^n (mod 2)`: every domain point is `1`,
+every monomial is `1`, and any coarse statistic — density, average, equidistribution, second
+moment — is measuring a single point. **This is the arithmetic cause of item 15.**
+
+**18 · The lowbit law** `[P]` `v_𝔮(x^c − 1) = 2^{v₂(c)} = c & (−c)`: the address *is* the
+valuation; antipodal points are the closest pairs, generic points the farthest.
+
+**19 · The fold is the Frobenius** `[P]` `x ↦ x²` is Frobenius mod `𝔮`; on addresses `c ↦ 2c`, a
+left shift merging `c` and `c+h`. In characteristic 2, `(1+xz)² = 1+x²z²` while a doubled cell
+gives `(1+xz)(1−xz) = 1−x²z²`: **doubling a cell is squaring**, and signs are invisible in the
+first `h` digits.
+
+**20 · Merkle readout** `[P]` Two configurations agreeing to tree level `b` have certificates
+agreeing to `𝔮`-depth `n/2^b`: **the `𝔮`-adic expansion of a certificate is the Merkle path of its
+configuration, read root-first.**
+
+**21 · The master object** `[D,P]` `𝔈_T(z,y) := ∏_{c∈T}(1 + z y^c) ∈ ℤ[z,y]/(y^n−1)`. At `y = ζ`:
+the pencil calculus. At `(2, y−1)`: the digital theorem. Under `y ↦ y²`: the fold. Its
+`y`-coefficients: the address counts of item 25. Family condition: `Φ_n(y) | [z^j]𝔈_T`. *The three
+places are three reductions of one ring element.*
+
+**22 · Closed form and the Kummer subcube** `[P]` With `θ = z/(1+z)`, `φ_c = x^c − 1`:
+`E_T(z) = (1+z)^m∏_c(1+θφ_c)`, and since `θ^ν(1+z)^m = z^ν(1+z)^{m−ν}`,
+> `e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν`,  `h_ν = e_ν({φ_c})` — **signless.**
+
+By Kummer, `C(m−ν, j−ν)` is odd ⟺ `bits(j−ν) ∩ bits(m−j) = ∅`: the live index set is a
+**subcube** with a mask fixed by `(m, j)` alone.
+
+**23 · The digital theorem** `[P₀]` `e_j(T) ≡ C(m,j) (mod 𝔮)` for **every** `T`; hence
+> `C(m,j)` odd ⟹ `ℱ_j := {T : |T| = m, e_j(T) = 0} = ∅`.
+
+By Lucas, `C(m,j)` is odd ⟺ `bits(j) ⊆ bits(m)`: `2^{popcount(m)}` indices are identically empty,
+from the binary shape of `m` alone. At `ρ = 1/2, a = 2` — where `m = 2^{k−1} − 2` has bits
+`{1,…,k−2}` — this is *every even `j`*: **half the families die.** Seven lines, no computation, no
+prime, no estimate. `[M]` exhaustive at `n = 16, 32`.
+
+**24 · The answer point, second derivation** `[P₀]` `m = 2^r − 2` are exactly the integers whose
+even submasks are *all* the even numbers below them; one step out (`m = 2^r − 1`) every index
+dies, consistent with rung 1 carrying no condition at all. **The answer point is where the
+binomial coefficients turn odd** — the arithmetic derivation.
+
+**25 · The exact criterion** `[P₀]` `e_j(T) = 0 ⟺ N_σ(T,j) = N_{σ+h}(T,j)` for every `σ`, where
+`N_σ` counts the `j`-subsets of `T` with address-sum `≡ σ` — because
+`ker(ℤ[x]/(x^n−1) ↠ R) = (x^h + 1)`. **The condition is a balance of addresses, never a size.**
+
+**26 · The binomial lines in support form** `[P]` *(item 9 at monomials)* For the rung-`a` line
+`(x^{s−1+j}, x^κ)`:
+> `S` is a witness ⟺ `e_j(T) = e_{j+1}(T) = ⋯ = e_{j+a−2}(T) = 0`, and then
+> `cert(S) = (−1)^{j+a}·e_{j+a−1}(T)`.
+
+The direction word `x^κ` — the first word outside the code — has syndrome `(0,…,0,1)` at every
+`S`, so the pair never agrees and every certified challenge is bad. At `a = 1` there is **no
+condition** (the attack); at `a = 2` exactly one, `e_j(T) = 0`, with `cert = (−1)^je_{j+1}(T)`.
+**MCA at rung `a` is the list problem at rung `a−1` with the freed coordinate as the challenge.**
+`[M]` verified over all witnesses and all `j` at seven `(p,n,κ,a)` settings.
+
+**27 · Grain** `[P]` `cert(ζT) = ζ^{j+a−1}cert(T)`, so the bad set is a union of `μ_{n/g}`-cosets,
+`g = gcd(j+a−1, n)`. Field-free. — *Mechanism: equivariance.*
+
+**28 · Reciprocity** `[P/P₀]` `e_{m−j}(T) = e_m(T)·e_j(T^{−1})` with `e_m(T) ∈ μ_n` a unit, so
+`T ↦ T^{−1}` is a bijection `ℱ_j → ℱ_{m−j}`: **`|ℱ_j| = |ℱ_{m−j}|`, field-free** `[P]`. The
+per-configuration statement — `V(T) = {j : e_j(T) = 0}` symmetric about `m/2` — holds in
+characteristic zero, where complex conjugation is a field automorphism `[P₀]`.
+
+**29 · The banded category** `[P]` For `q ∈ ℤ[ζ][z]` of width `ω = deg q + 1`:
+`ℱ_{q,j} := {T : [z^j](q·E_T) = 0}`. Binomial lines are `ω = 1`; by item 9 a general word's
+rung-2 witness locus is two consecutive such conditions with `q` a coefficient window of the
+word; list and interleaved systems are the same class with more rows. **One category carries
+every witness locus in the program.** Item 23 extends verbatim: mod `𝔮`,
+`[z^j](qE_T) ≡ [z^j](q(1+z)^m)` for every `T`, so a `𝔮`-unit there empties the family.
+
+**30 · Banded descent and the width law** `[P]` With the carry grading (item 36),
+`[z^j](qE_T) = Σ_r g_r(P)·[z^{j−2r}](q·D_U)` — the same class one level down, of width
+`ω′ = ⌊(ω−1)/2⌋ + t + 1`. Fixed widths `ω* ∈ {2t, 2t+1}`: **the width is eaten down to the
+carry's own contribution**; at `t = 0` the attractor is the binomial.
+
+**31 · The parity dichotomy** `[P]` On the antipodal stratum `E_T` is even, so only the
+parity-`(j mod 2)` half of `q` acts: **either** that half vanishes — the witness locus contains
+the whole stratum, the line is fold-structured, and item 27 quantizes its certificates —
+**or** the stratum is cut by a width-`⌈ω/2⌉` condition one level down. *Family size and image
+size trade off through the line's symmetry.*
+
+**32 · Shell rigidity and tie telescoping** `[P₀]` For an **integer** vector `v` on `μ_n`,
+`φ_v(y) = Σ v_c y^c`: one null `φ_v(ζ^r) = 0` forces `Φ_{2^{k−v₂(r)}} | φ_v`, hence nulls at every
+`r′` with `v₂(r′) = v₂(r)` — **the null set of an integer vector is a union of 2-adic valuation
+shells** (the divisor lattice of `x^n−1` over `ℚ` is the chain `Φ_1|Φ_2|⋯|Φ_{2^k}`). Consequently,
+by Newton's identities,
+> `e_i(T) = e_i(T′)` for all `i ≤ d` ⟹ `1_T − 1_{T′}` is a **pullback along `⌊log₂d⌋+1 folds`**.
+
+**The fold tower is derived, not posited** — it is Galois descent. Null on the odd shell ⟺ `v` is
+fold-constant; and this fails for composite `n`, where the divisor lattice is rich: *non-2-power
+orders are different problems, not small ones.*
+
+**33 · Half-window rigidity** `[P₀]` Two size-`m` configurations sharing the anchored window
+`e_1..e_d` differ by a coset-constant ternary vector (item 32), which — being ternary of bounded
+support — forces a **full coset inside `T`**. Hence
+> anchored windows determine `T` **up to rate-cell surgery** (swaps of full
+> `μ_{2^{⌊log₂d⌋+1}}`-cosets), and once `2^{⌊log₂d⌋+1} > m` — `d ≳ m/2` at rate `1/2` — the
+> window determines `T` **uniquely**.
+
+Forward mechanism, any characteristic, two lines: a full `μ_{2^b}`-coset with base `u`
+contributes the sparse factor `1 − (uz)^{2^b}`, so cell surgery changes no `e_i` with `i < 2^b`.
+By reciprocity the same holds for the top window. — *Every reading's blind spot is a move: the
+window reading is blind exactly to cell moves.*
+
+**34 · The two trees are the CM pair** `[P]` The root fold is squaring — the cyclotomic, `𝔮`-adic
+tree, in which antipodes are nearest. Seen from the horizon the same circle-doubling is the
+**Joukowski/Chebyshev fold** `x ↦ x + c/x`, whose cells are reflection pairs `{x, c/x}` and whose
+closed configurations are the reflection strata (item 43), because
+> reflection-symmetric `T` ⟺ self-reciprocal locator ⟺ **coefficients in the real subfield
+> `ℚ(ζ_n)⁺`** (up to a monomial twist).
+
+**Root tree = the cyclotomic tower; horizon tree = its real subfield — the CM structure of the
+domain.** The dihedral group is both trees jointly. Division of labour: *the root tree counts
+images; the horizon tree generates the families that evade it.*
+
+---
+
+## Part III — The digit calculus
+
+*One mechanism — the move — with two infinitesimals, `2` and `ε = u^{h/2}`. Everything in this
+part is an expansion of item 35.*
+
+**35 · The move expansion** `[P, exact, characteristic-free]` Fix a gauge `T̂` (one representative
+per touched cell) and sign bits `δ_c` (a flip moves the point to its antipode). Distributing
+`1 + (1−2δ_c)α_cz = (1+α_cz) − 2δ_cα_cz`:
+> `e_j(T^δ) = Σ_{W ⊆ supp δ} (−2)^{|W|}·(∏_{c∈W} α_c)·e_{j−|W|}(T̂ ∖ W)`.
+
+**Every `𝔮`-adic block is a truncation of this one identity** — `|W| = 0`: the sign-blind horizon;
+`|W| ≤ 1`: mod 4; `|W| ≤ 2`: mod 8 — each flip costing one factor `2 = 𝔮^h`. — *Mechanism: item 6
+(subtraction) applied to an antipodal move, iterated. Digits are derivatives: the digit calculus
+is calculus at the infinitesimal 2.*
+
+**36 · The carry grading** `[P]` `T = P ⊎ U` with `P` the fully-paired cells and `U` the unpaired
+points, `t := |U|/2`; then `E_T(z) = G(z²)·D(z)` with `G(y) = ∏_{c∈P}(1 − x^{2c}y)` and
+`D(z) = ∏_{u∈U}(1 + x^uz)`. The single XOR row `T[c] ⊕ T[c+h]` is simultaneously the carry word,
+the unpaired set, and the ternary vector of item 51 — one object, three names.
+
+**37 · The generator is the move coefficient** `[P]` Three equal forms, mod 2 (gauge-independent):
+> `Φ_C(α) = α·e_{j−1}(T̂∖α) = α·Σ_{l≥0} q_{J−l}·e_{2l}(U∖α) = Σ_{s≥j} Ē_s·α^{j−s}`
+
+(move form; product form by removing the factor `(1+αz)` and one telescoping; tail form because
+`(1+αz) | Ē` kills the full Laurent sum at `α`). **Block 2 is the descent, uniformly in `t`**: at
+`t = 1`, `Φ_C(α) = q_J·α`, so total sign-degeneracy ⟺ the descent condition of item 40.
+`[M]` verified.
+
+**38 · The universal kernel is the antipodal symmetry** `[P]` The balance identity mod 2 (each
+double's two terms cancel in gauge pairs) gives `Σ_{c∈U}Φ_C(α_c) ≡ j·e_j(T̂) ≡ Ē_j`, which
+vanishes on the horizon: for odd `j` the all-ones sign vector is always in the kernel — it is the
+global involution `T ↦ −T` — so **rank ≤ 2t − 1**, always.
+
+**39 · The kernel functional law** `[P]` By the logarithmic derivative
+(`Σ_{c∈B}α_c/(1+α_cz) = D_B′/D_B`, `E_{T̂}/D_B = E_{T̂∖B}`, and the char-2 derivative keeping odd
+indices), for **every** support `B ⊆ U`:
+> `Σ_{c∈B} Φ_C(α_c) ≡ Σ_{i odd} e_i(B)·e_{j−i}(T̂∖B) (mod 2)`.
+
+`|B| = 2` is the pair law `(α+α′)·e_{j−1}(T̂∖{α,α′})`; `B = U` is item 38. **The right side is the
+family condition itself with `(U,P)` replaced by `(B, T̂∖B)`: a kernel support is a smaller-grade
+family degeneracy — the kernel law is renormalization-closed.** `[M]` verified.
+
+**40 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
+horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's generators are
+`Φ′_a ≡ α_a·Φ_a` — the family's, twisted by the diagonal — and item 39 holds verbatim at index
+`j+1`. **One kernel machine covers both indices.**
+
+**41 · Jets are Reed–Muller; the quadratic level is Arf** `[P]` Mod 8 the move expansion gives an
+affine-quadratic condition over `𝔽₂` whose quadratic part is **alternating**, with Gram
+`G_{cc′} = α_cα_{c′}·e_{j−2}(T̂∖{c,c′})` — the pair-law invariants are the Hessian. Solution counts
+are then classical: symplectic rank plus the **Arf invariant**. Digit depth `r` is Reed–Muller
+order `r−1`: order 1 is the kernel law, order 2 is Arf — exactly the completely classified
+orders. **The safety direction may truncate here**: deeper blocks only cut.
+
+**42 · The ultrametric toolkit** `[P]` In `A = 𝔽₂[u]/(u^h)`, `u = x+1`:
+- `p₁(B) = Σ_{a∈B}x^a ≠ 0` for `B ≠ ∅` — kernels arise only from **annihilator depth**
+  (`xy = 0 ⟺ ord x + ord y ≥ h`), never from cancellation;
+- `ord_u p₁(B) = min\{i : \#\{a ∈ B : bits(i) ⊆ bits(a)\}` odd `\}` — units for `|B|` odd,
+  `lowbit(a−b)` for a pair: **valuations are tree distances**;
+- odd twists `p_r(B) = p₁(rB)` preserve the tree geometry; even power sums are Frobenius squares.
+
+**43 · The antichain principle** `[P]` The graded pieces of `A` are one bit each, so: vanishing is
+**parity-per-order**; **distinct leading orders forbid kernels** (branches cannot interfere);
+hence a kernel forces **leading-order collisions**, and leading orders are tree data — each digit
+of vanishing costs one more 2-adic coincidence of addresses, i.e. one more local fold symmetry.
+Against `~h` bits of demanded agreement, `O(t log n)` address bits of freedom: only the family
+structure itself (item 39) can supply the dependence.
+
+**44 · The universal product law** `[P]` Since `x^{h/2} = (1+u)^{h/2} = 1 + ε` (Frobenius) with
+`ε = u^{h/2}`, `ε² = 0` — **dual numbers** — pairing the full-level product gives
+`(1+x^{c+h/2}z) = (1+x^cz) + ε·x^cz`, i.e. a move with `ε` as infinitesimal, and hence
+`P(z) := ∏_{c∈ℤ/h}(1+x^cz) = P₁(z²)·(1 + ε·D(z))` recursively, with
+> `P(z) = (1 + z^h) + O(u^{h/2})`, `D(z) = Σ_c \frac{x^cz}{1+x^cz} = Σ_r p_r z^r` — **the
+> correction is the level's resolvent**, evaluated exactly by item 46.
+
+*The universal object of a level is `1 + z^h` to half precision, and its second half is the
+Merkle tree of the full domain.* **The digit calculus is bigraded**: `𝔮`-digit `= r·h + (u`-order`)`;
+the 2-move costs a layer, the `ε`-move costs `u^{h/2}` within a layer, and the tower's
+uniformizers are `u_b = u^{2^b}`.
+
+**45 · Complement inversion** `[P at half precision]` Deep strata have a **small
+address-complement** `B = ℤ/h ∖ A`; with item 44,
+> `e_i(A) ≡ h_i(B) (mod 2, u^{h/2})` — the deep stream is the inverse of its small complement's
+> stream through the top half of the digits (exact form `e_i(A) = Σ_r e_r(F)h_{i−r}(B)`, `e_r(F)`
+> read off item 44's recursion).
+
+`h_i(B)` is **anchored**: every index explicit in `~|B|` parameters. *The deep configuration is
+its complement seen from the horizon.*
+
+**46 · The G-calculus and the address readout** `[P]` For step `d`, `v = v₂(d)`, `H_v = h/2^v`, the
+AP sum `G_i(d) = Σ_{p≤i}x^{pd}` reduces subgroup-plus-prefix, and a proper prefix never cancels a
+full subgroup:
+> **`G_i(d) = 0 ⟺ 2H_v | i+1`.**
+
+With `h_i(\{b_1,b_2\}) = x^{ib_2}G_i(d)`: `v₂(d) ≥ k − v₂(j+1)` is the membership condition at
+half precision, and on membership `G_{j+1} ≡ 1`, so at the fully pair-free stratum
+> `cert ≡ x^{(j+1)b_2} (mod 2, u^{h/2})` — **a single monomial: the certificate's digits read the
+> complement's address**, pinning `(j+1)b_2 mod h/2`.
+
+Item 20's Merkle path made literal; the finer digits are item 44's universal tree data, as a
+Merkle path should be.
+
+**47 · The horizon reversal** `[P]` Reversal is multiplicative and `V_SV_T = x^n − 1`, so
+`V_S^*V_T^* ≡ 1 (mod x^n)`: **the two locators are mutual inverses at the horizon**, with
+`V_T^* = Ẽ_T = Σ(−1)^ie_ix^i` the locator stream. Reversing the division `ŵ = V_Sg + ĉ`:
+> `g^* ≡ (1 + γx^{j+1})·Ẽ_T (mod x^{j+2})`, `deg g^* ≤ j−1`,
+
+whose two overflow coefficients **are** the witness theory (`[x^j]`: the family condition;
+`[x^{j+1}]`: the certificate), whence `g^* = [Ẽ_T]_{<j}` — item 26 re-derived from the horizon in
+two lines. *The key equation is equivalent to a collision: no extra linear content, exactly as
+item 15 demands.*
+
+---
+
+## Part IV — The tree, the strata, the census
+
+**48 · The attack is the horizon's own census** `[P]` Let `s = κ + 1` (odd, since `κ = n/2^τ`).
+1. The **product word** `w = x^{n−1} + x^κ` has `|Λ(𝒞, δ, w)| = C(n,s)/n` **exactly** at threshold
+   `s`: on `μ_n`, `t(w−c)(t) = 1 + t^s − tc(t)` has degree `s`, so agreement sets have size
+   exactly `s` and the condition on an `s`-set is `∏S = (−1)^s` — one fibre of the product map,
+   equidistributed by item 27.
+2. Its **quotient line** `f₁ = w/(x−z)`, `f₂ = 1/(x−z)` (`z ∉ μ_n`) has no correlated agreement,
+   and each `q ∈ Λ` contributes the bad challenge `−q(z)`; distinct `q` collide for at most `κ−1`
+   values of `z`, so averaging over the off-domain points separates them.
+
+*Mechanism: the leading coefficient from infinity is `e_m(T) = ∏T` — the attack is the census's
+zeroth term, read at the horizon; equidistribution is grain.*
+
+**49 · The strata** `[P]` Graded by the carry grade `t` (item 36); write `Ξ_t` for the number of
+**solutions** of the family condition with `|U| = 2t`.
+- **`t = 0` — the antipodal stratum.** `t = 0 ⟺ E_T ∈ 𝔽[z²] ⟺ e_j(T) = 0` for every odd `j`; its
+  size `Ξ₀ = C(h, m/2)` is contained in every odd family, so **the family census is exactly
+  realized from below**. Cell-closed witnesses number `C(h, s/2) = C(h, m/2)`: the two
+  enumerators coincide by complementation.
+- **`t = 1` — the descent.** `x^{u_1} + x^{u_2} ≠ 0` (vanishing would force a full cell), so
+  `e_j(T) = 0 ⟺ e_{(j−1)/2}(P̄) = 0` on `μ_{n/2}` — **the same problem one level down** — with the
+  exact recursion `Ξ₁ = |ℱ^{(n/2)}_{(j−1)/2}|·C(h − m/2 + 1, 2)·4`, whose input is the level-down
+  family *including its own deep strata*: the recursion composes. `[M]` exact at `n = 16, 32`.
+- **`t ≥ 2` — the banded stratum.** For odd `j`,
+  `e_j(T) = Σ_{i<t} ± d_{2i+1}(U)·g_{(j−2i−1)/2}(P)`: exactly `t` terms, since the paired part
+  carries only even `z`-degrees — **the unpaired part is the entire support of the condition** —
+  one linear relation on `t` consecutive folded coefficients, with normal the odd elementary
+  symmetric vector of `U`. This names item 11's codimension-`a` subspace, and by item 30 the
+  stratum is a width-`t` banded family one level down.
+
+**50 · The answer point, third derivation** `[P]` The `t = 1` descent acts on the parameters by
+`n ↦ n/2`, `ρ ↦ ρ`, `j ↦ (j−1)/2`, `a ↦ a/2 + 1`, i.e.
+> `a′ − 2 = (a − 2)/2` — rate-free, field-free, **unique attracting fixed point `a = 2`**.
+
+`δ* = 1 − ρ − 2/n` is the radius at which the problem **reproduces itself under one fold**.
+Together with items 12 and 24: three independent derivations — geometry, arithmetic, dynamics.
+*(Where the budget admits rung 2 — item 58's band, rate `1/2` on the challenge menu — this fixed
+point is the answer; at lower rates the answer sits at higher rungs, item 57.)*
+
+**51 · The class equation** `[P]` `μ_n` acts on every family (`e_j(ζT) = ζ^je_j(T)`), and every
+nontrivial subgroup of `μ_{2^k}` contains `−1`, so any solution with a nontrivial rotation
+symmetry is antipodal and every non-antipodal solution has a **free orbit of size `n`**:
+> `|ℱ_j| ≡ C(h, m/2) (mod n)` — the family equals the antipodal stratum modulo `n`, exactly.
+
+The strata are the isotropy filtration refined by displacement; the certificate is equivariant.
+**The census architecture is one group action and two class equations — configurations upstairs,
+certificates downstairs — compared through `cert`.** `[M]` verified at every odd pencil,
+`n = 16, 32`.
+
+**52 · The reflection stratum** `[P]` A `σ_c`-symmetric `T` containing both poles has
+`e_{m/2}(T) = 0`: at the middle pencil each of the `h` pole-reflections contributes
+`C(h−1, m/2−1)` solutions, essentially disjoint (two symmetries force rotation-invariance, hence
+antipodality by item 51), and these sit at **deep carry grade** — `σ_c` pairs `x` with `c/x`, not
+`−x`. `[M]` exactly `16·C(15,6)` present and pairwise disjoint at `n = 32`. By item 34 these are
+the horizon tree's closed cells, so a `σ_c`-symmetric configuration is a point of the Joukowski
+quotient — **a half-size instance, whose certificate image is a lower-level census.**
+
+**53 · Rigidity of solutions** `[P]` A point `α ∈ T` is movable iff `e_{j−1}(T∖α) = 0`, and then it
+moves anywhere; `r` movable points force `e_{j−1} = ⋯ = e_{j−r} = 0`, so there are at most `j−1`.
+The balance identity `Σ_{α∈T}α·e_{j−1}(T∖α) = j·e_j(T) = 0` says every solution is a vanishing sum
+of the domain's own roots of unity weighted by its lower defects: **solutions are isolated.**
+
+**54 · The tree factorization** `[P]` Peeling carry words level by level,
+> `E_T(z) = ∏_b D_{U^b}(A_b)`,  `A_0 = z`,  `A_b = −z^{2^b}`
+
+— **a configuration is its Merkle tree of carry words**, canonically (`T ↔ (U⁰, U¹, …)`, pair-free
+per level, nested-disjoint, `m = Σ_b 2^b|U^b|`; reconstruction by full preimages, no gauge). All
+symmetries act level-wise; the strata are the carry profiles.
+
+**55 · Commit and verify** `[P]` The stream `e_1 → e_m` runs **leaf to root**: `e_1` is the sum
+(the shallowest mix), `e_m` the product — the hash of all leaves. *The horizon is the Merkle
+root.*
+- **Building = origin → horizon.** The prover's direction: free, enumerative; the attack lives
+  here natively (item 48). **Families are the builder's count.**
+- **Verifying = horizon → origin.** Rigid, quantized, deterministic up to listed units — greedy
+  `𝔮`-adic reconstruction, i.e. **Hensel lifting**, possible because the ultrametric is
+  **carry-free** (item 43). **Images are the verifier's resolution.**
+
+Hence the certificate is a **positional numeral** of its configuration in the two-radix system
+`(2, ε)`, and faithfulness of that numeral = uniqueness of expansion = **unit diagonals along the
+Newton polygon**, with the exceptions being the finite **dual-numeral** list at polygon ties. The
+`α`-twist of item 40 removes the universal kernel: the joint derivative rows `(Φ_a, α_aΦ_a)` can
+be fully nondegenerate on the sign directions, leaving the rotation orbit as the only unavoidable
+branching.
+
+**All rungs are equally rigid** — the per-level structure is one self-similar object. What varies
+with the pencil is **path length**: the family depth (trailing ones of `j` — the descent runs
+while `j` stays odd) and the certificate's fold depth and orientation. **The pencil ladder is a
+Merkle tree with certificates exposed at every internal level**: internal certificates walk short
+paths and quantize; the middle pencil is the **root certificate**, the full-depth path.
+`[M]` the measured image profile at `n = 32` is exactly this shape, from `3280` (leaf-side
+certificate = the ladder) to `16` (root-side certificate = one grain coset).
+
+**56 · Verification has a formula** `[P]` With `V_T(x) = V_{P̄}(x²)·D_U(x)` and the polyphase split
+`D_U(x) = A(x²) + x·B(x²)`, the syndrome splits by parity into two level-down syndromes of derived
+words: one verification level **is** the matrix
+> `M_U = [[A, yB], [B, A]]` acting on `(f_e, f_o)`, with **`det M_U = A² − yB² = V_{Ū}(y)`** —
+
+the folded carry word's own locator (`y = x²`; the modulus folds, `x^n − 1 = y^h − 1`). Full
+verification is the telescoping product `∏_b M_{U_b}` down the tower — **one self-similar transfer
+matrix**, its entries the carry words' polyphase components; the rung-halving schedule falls out
+word-side. **Rigidity is `det ≠ 0`**: each level is invertible exactly away from its carry
+support, the inverse divides by the carry locator, and therefore **the exception list is the pole
+set of the inverse chain**. As engineering: the fold tower is a **two-channel FIR filter bank**
+whose filters are the carry words, and *binding is perfect reconstruction up to the listed poles*.
+FRI's own `f₁ = f_e + βf_o` is the `(1,β)`-specialization: protocol soundness and this census are
+cokernel statements about one object.
+
+**57 · The rates** `[P]` The rate is how many cells the horizon fold merges: at `ρ = 2^{−τ}` the
+fold `x ↦ x^{2^τ}` merges `μ_{2^τ}`-cosets onto the interpolation horizon (`n/2^τ = κ`). A full
+rate-cell contributes `1 − (uz)^{2^τ}`, so the general-rate antipodal stratum is `E_T ∈ 𝔽[z^{2^τ}]`
+(item 49 is `τ = 1`) and the grading, class equation and census machinery generalize with cell
+group `μ_{2^τ}`. Parametrically, `m = 2^k − 2^{k−τ} − 2^b` has binary `(1^{τ−1})·0·(1^{k−τ−b−1})·(0^b)`
+— two one-runs split by the **wall** at the rate's bit, with the rung's trailing zeros — so item
+23's survivor law reads: `ℱ_j ≠ ∅` requires `j ≢ 0 (mod 2^b)` **or** the wall bit set. The
+structural answer point is `a = 1/ρ` (one full rate-cell spared, folding to rung 1 downstairs);
+rate `1/2` is canonical because its rate-cell is the antipodal pair, i.e. its cell group is the
+centre.
+
+**58 · The census, the budget, and the walls** `[P for the accounting; identity-only]` Safety at a
+radius requires `|Bad| ≤ ε*|𝔽| = 2^A` for every line. By item 7 the census is an **image** count,
+and by items 54–56 it is a **reconstruction count**:
+> `#Bad = #{trees mod the tower's symmetries} + (dual corrections)`,
+
+with the two horns of item 31 supplying its shape — asymmetric strata pay digit-bits (the kernel
+law), symmetric strata pay quotient dimension (item 52: their image is a smaller instance's
+census) — and both horns renormalization-closed, so the count telescopes down the tower with the
+antipodal scale `X := log₂ C(h, m/2) = (n/2)H(ρ) − ½log₂(πnρ(1−ρ)) + o(1)` as its leading term.
+The instance question is then four inequalities in `(n, ρ, Q, E)`:
+```
+collapse      log₂C(n, κ+a) < Q                ε_pg = ε_ca                      (item 13)
+census        log₂C(h, m/2) ≤ A                safety at rung a conceivable
+attack        log₂[C(n, κ+1)/n] > A + 1        rung 1 killed, unconditionally   (item 48)
+cleanness     (n/4)·log₂(n/4) ≤ Q              no accident, unconditionally     (item 61)
+```
+Three consequences:
+- **The octave.** Rung 2 is the answer exactly on `n_min(A) < n ≤ n_max(A)` (the attack and census
+  edges), and eliminating `A` gives `n_max < 2n_min`: **the band contains at most one power of
+  two** — for given `(Q, E, ρ)` there is essentially one live length.
+- **The calibration.** To leading order the collapse and census walls coincide exactly when
+  `E = Q/2`: that calibration is where the two walls bind together, below it the census binds
+  first and above it the collapse — *the challenge's own parameters, derived*.
+- **The cliff.** Safety is **not** robust in `n`: at twice the census wall the antipodal pencil's
+  image alone exceeds the allowance, so the statement is outright false there. **A margin of `x`
+  bits is a distance `Δn` to a cliff — any argument that proves safety robustly in `n` is wrong.**
+  A free correctness test for every candidate proof.
+
+---
+
+## Part V — The field
+
+**59 · The reduction principle** `[P]` Every condition in Parts II–IV is `ℤ[ζ_n]`-polynomial, so
+the mod-`𝔭` bad set is the faithful reduction of a characteristic-zero, **domain-only** object,
+together with *accidents* — and an accident is exactly a failure of injectivity. **Capacity is a
+domain invariant whenever accidents are absent.**
+
+**60 · Characteristic zero is a theorem** `[P]` `ker(ℤ[x]/(x^n−1) ↠ R) = (x^h+1)`, so a pair-free
+ternary vector never vanishes and distinct pair-free cores have distinct sums: **accidents are a
+purely modular phenomenon.**
+
+**61 · The weight floor** `[P]` By cubicity (item 16), a ternary vector of weight `w` has
+`‖·‖² = hw`; AM–GM on `∏_σ|σ(x)|² ≥ N(𝔭)² = p²` gives
+> `w ≥ p^{2/h} = p^{4/n}` — **no accident at all once `p > (n/4)^{n/4}`.**
+
+Its equality case is spectral flatness, so the norm route is saturated: the residual deficit is
+structural, not a missing trick.
+
+**62 · The accident is one decidable question** `[D]`
+> `TIV(n, 𝔭)`: does `𝔭` contain a nonzero `{0, ±1}` vector of weight `≤ n/4` in the power basis?
+> Prime-intrinsic form: `p ∤ Res(x^h + 1, ε(x))` for every such `ε`.
+
+`TIV ∈ NP`; cleanness is its negation. It is **Ring-SIS** — one short element of a rank-1 ideal —
+**not NTRU**, so neither overstretched-NTRU nor CDPR-style ideal-SVP attacks transfer. (FRI needs
+`n | p−1`; SWIFFT needs `q ≡ 1 mod 2n`: the same condition — which is why proximity at capacity
+and lattice cryptography meet at all.) **Nothing is assumed hard; something is asked to be
+absent** — and in the regime of interest the ternary ball is smaller than `p`, so absence is
+generic, and for a fixed instance **decidable**. Compute it; never average over primes.
+
+**63 · The rigidity-free place** `[P]` `p ≡ 1 (mod n)` ⟺ Frobenius acts trivially on `μ_n` ⟺ the
+mod-`p` place has **no Galois rigidity**: the mechanism that classifies characteristic zero (item
+32) is structurally absent exactly at the admissible primes. **The FRI condition is maximal
+rigidity loss, so per-instance certification is forced, not a concession** — a
+clean-for-all-admissible-`p` theorem cannot come from Galois structure, only from size (item 61)
+or computation.
+
+**64 · The flatness rigidity is classical on this domain** `[P mod cited classical inputs]` At
+`n = 2^k` the circulant-Hadamard-type rigidity is a five-step corollary of the chain's own
+mechanisms: (i) one Galois-invariant, self-conjugate prime above 2 forces every Fourier
+coefficient of a flat `±1` vector to generate the same ideal; (ii) **Galois permutes frequencies**
+(`σ_a(v̂(r)) = v̂(ar)`), so spectral flatness *is* place-flatness of the ratios; (iii) **Kronecker**
+— an algebraic integer all of whose conjugates have absolute value 1 is a root of unity — makes
+the spectrum a torsion phase; (iv) `v̂(0) ∈ ℤ` with `|v̂(0)| = √n` forces `n` square; (v) binary
+values force a quadratic phase, a Gauss sum with values in `μ_4`, leaving only `n = 4`. For the
+*near*-flat regime the quantitative form is available because `ℚ(ζ_n)` is **abelian**: non-torsion
+elements of abelian extensions have absolute height bounded below by an absolute constant
+(Amoroso–Dvornicich). And the floor's exact equality case dies by integrality alone
+(`p^{2/h} ∉ ℤ`). *(General `n` is hard for the reason item 32 gives: no unique self-conjugate
+prime, no clean frequency orbit.)*
+
+**65 · The assumption ledger** `[P as audit]` The chain contains **no computational-hardness
+assumption and no conjecture-conditional step**. Every `[P]` is unconditional; the deep inputs are
+classical (Kronecker, Lucas, Newton, the class equation, the product formula, MacWilliams,
+Amoroso–Dvornicich). Consequently the chain's incompleteness is **open work, not open
+assumptions**, and the binding of item 56 would be **information-theoretic**: a hash Merkle
+commitment is only computationally binding, whereas collisions beyond the listed units here do
+not exist rather than being hard to find.
+
+---
+
+## Part VI — The theorems
+
+**66 · Theorem A (the attack).** *Unconditional; every rate; every field containing `μ_n`; no
+genericity, no prime condition.* If `C(n, κ+1)/n > 2^{A+1}` and `E ≥ log₂κ + 2`, then
+> `δ*_mca ≤ 1 − (κ+2)/n` and `δ*_list ≤ 1 − (κ+2)/n`
+
+— the capacity is at rung `≥ 2`. *(Items 48, 3.)* At the challenge menu the hypotheses hold with
+room; at `(n, ρ, Q, E) = (256, ½, 255, 128)` the list census is `2^{243.7}` against an allowance
+below `2^{128}`.
+
+**67 · Theorem B (safety, at the answer point).** *Modulo the collision law (item 68) and
+cleanness (item 62), in the band of item 58:*
+> `δ*_mca = 1 − ρ − 2/n` — **a domain invariant**, with no arithmetic input beyond cleanness.
+
+Numerically at `(256, ½, 255, 128)`: the antipodal scale is `X = 124.15` against `A = 127`, the
+collapse wall `251.63 < 255`, the band `(≈139, 261]` containing the single power of two `256`, and
+the cliff at `n ≈ 512`, where the antipodal pencil's image alone exceeds the allowance and safety
+at this radius is **false**.
+
+**68 · The collision law** `[O]` *The one open mathematical statement.*
+> **Every kernel vector and every certificate collision of the tree product's window functionals
+> is generated by the tower's symmetries and level-down ties** — the fold, used as a commitment,
+> is binding modulo its own symmetry groupoid.
+
+Its differential form is the sign-kernel statement (items 37–41), its integral form the collision
+statement (items 47, 55–56); the list challenge's analogue is the same law with more windows.
+Elementary form, with no combinatorics: **(E1) separation** — the certificate's Newton polygon
+separates tree levels except on the valuation-neutral locus, where the first discrepancy survives
+to the root (items 42–43); **(E2) Kronecker** `[P]` — the 2-move, the `ε`-move and cell moves each
+cost at their own place, while **only rotations cost nothing anywhere**, since the only units of
+`ℤ[ζ]` flat at every archimedean place are roots of unity: *symmetries are exactly the
+valuation-neutral moves, and binding is the product formula*; **(E3) recursion** — every tie
+mechanism renormalizes (items 30, 49, 52, 33), so the census obeys a closed recursion
+`census(n) = orbit-count(n) + f(census(n/2))` and the exception list is **generated, never
+enumerated**.
+
+Status of its parts: `[P]` E2, and the base cases — `t = 1` (item 37), the deep-stratum readout
+(items 45–46); `[M]` at `n = 32` every certificate class is rotation-closed, the deepest strata
+are exactly collision-free modulo rotation, and every excess is a whole orbit unit with small
+multiplicity; the remaining content is **the forcing** (item 69).
+
+**69 · What remains.**
+```
+THE FORCING   [O]  that a collision (item 68's door) or an accident at the floor (item 62's
+                   door) forces valuation-neutrality at every place — the two doors into one
+                   elementary question: A BOUNDED ALGEBRAIC OBJECT, VALUATION-NEUTRAL AT EVERY
+                   PLACE, IS TORSION.  Its rigidity half is classical on this domain (item 64);
+                   only the forcing is ours to prove.  Quantitative bar: the reconstruction
+                   count must telescope to the antipodal scale within A − X bits.
+THE CERTIFICATE    cleanness at the named prime (item 62) — a finite computation, forced to be
+                   per-instance by item 63; unconditional above the floor (item 61).
+THE MENU      [O]  the intermediate-rung attack: at rates below 1/2 every non-dyadic rung in the
+                   bracket of item 57 must be attacked so the answer sits at the bracket's top.
+THE LIST SIDE [O]  the universal half for every word (not only the monomial family) and every
+                   interleaving degree — the same law with more windows (items 29, 33); MCA needs
+                   no separate degree, being exactly interleaving-invariant.
+```
+
+**Sufficiency, once:** `[the forcing] + [the certificate] ⟹` Theorem B and Theorem C at rate
+`1/2` at a named instance; `+ [the menu] ⟹` the full rate menu; `+ [the list side] ⟹` the second
+grand challenge.
+
+---
+
+## The audit, in five lines
+
+- **Correct.** Every item is proved in the scope stated, except item 68's forcing and the three
+  peripheral items of 69; `[P₀]` items are fenced against the prime by Part II's preamble; the
+  four vacuity results are stated as theorems, not apologies.
+- **Cohesive.** One lemma (subtraction) drives every reduction — including the digit calculus,
+  which is that lemma applied to antipodal moves; one dictionary (the locator) turns certification
+  into symmetric functions; one map (the fold) drives every descent, and is derived rather than
+  posited; one integer (the rung) is simultaneously codimension, spectral gap, untouched cells,
+  and the fold's fixed point. Nothing else is used anywhere.
+- **Necessary.** The answer point is forced three independent ways (items 12, 24, 50) and pinned
+  from above by item 66; each face of smoothness (item 16) powers a third of the chain and breaks
+  a named step if dropped; item 15 is what forces the identity-only method; item 63 makes the
+  per-instance treatment of the prime forced rather than chosen; the open items are exactly the
+  difference between the proved "at most" and the sought "exactly".
+- **Sufficient.** Items 1–65 give Theorem A outright and Theorem B modulo item 68's forcing and
+  item 62's certificate, with the cascade of item 69 stated once.
+- **Non-vacuous.** The pigeonhole is *provably* vacuous and overlap counting *provably* vacuous at
+  every rate, so nothing here is a repackaged triviality; the radius is attained by an explicit
+  unconditional attack; the antipodal stratum is nonempty and exactly realized; the band is
+  nonempty and holds one length; the cliff is a built-in falsifier.
+
+**The prize is not proved.** Its remaining mathematics is one forcing statement whose rigidity is
+classical; its remaining arithmetic is one finite computation.
+
+---
+
+## Concordance
+
+Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and the measurement log)
+↦ round notes (derivations).
+
+| paper | CHAIN | notes |
+|---|---|---|
+| 1–15 | A1–A18 | `paper-decoding-capacity/part1` |
+| 16 | C19 | R434 |
+| 17–20 | B1–B5 | R417, LANDING_DIGITAL |
+| 21–25 | B29, B9, B10, B11, B12 | R418, R426, R433 |
+| 26–28 | B6, B7, B8 | R431 |
+| 29–31 | B30, B31, B32 | R433 |
+| 32–33 | B27, B28, B57 | R431, R445 |
+| 34 | B56 | R444 |
+| 35–41 | B33, B13, B34, B35, B38, B51, B40 | R431, R433, R439 |
+| 42–44 | B36, B42, B52, B53 | R431, R434, R440, R441 |
+| 45–47 | B49, B50, B48 | R438, R439, R440 |
+| 48 | C6 | R372, `part2`/`part3` |
+| 49–53 | B13–B19, B43, B44, B25 | R429, R430, R435 |
+| 54–56 | B45, B55, B59, B61 | R437, R443, R447, R449 |
+| 57 | C18 | R433, R435 |
+| 58 | C7–C13 | R424, R435, R442 |
+| 59–63 | C1–C5, C17 | R405, R404, R413, R431 |
+| 64–65 | C21, C20 | R450, R451 |
+| 66–69 | C16, B46, B60, O-list | R437, R442, R448 |
