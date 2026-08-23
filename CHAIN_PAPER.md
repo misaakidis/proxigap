@@ -438,6 +438,27 @@ image collide, and the `(h−p)·2` choices of the unpaired point are free. `[M]
 from 9 at `n = 16`), and the fibre jumps `45.5 → 1,731` (excess collapse `5.7 → 216`). Rung 4:
 image `36`, with two pencils **empty** exactly as the digital theorem predicts. ⟨R455⟩
 
+**48b″ · Polyphase non-degeneracy: the Merkle step is rank-maximal** `[P + M]` For a fixed carry
+word, the rung-`a` conditions are functionals on the level-down window with coefficient vectors
+the polyphase components `E_e, E_o` of `D_U`. They degenerate iff `E_o ∝ E_e`, i.e.
+`D_U(z) = (1+λz)D_e(z²)`, and since `D_e(z²) = ∏_j(1−√v_jz)(1+√v_jz)`:
+> `E_o ∝ E_e` ⟺ `U` = (antipodal pairs) + (at most one extra point) ⟺ (for pair-free `U`)
+> `|U| ≤ 1`.
+
+**Pair-freeness forces non-degeneracy at every `|U| ≥ 2`.** The mechanism is elementary — at
+`|U| = 3` the determinant is `e_1e_2 − e_3 = (u_1+u_2)(u_1+u_3)(u_2+u_3)`, *a product of pairwise
+sums*, and a pairwise sum vanishes iff two points are antipodal: the subtraction lemma again.
+`[M]` exact-ring checks at `n = 32`: `0/300` proportional at each pair-free size 2–6, `300/300` at
+`|U| = 1`. **Codimension law:** at rung `a` every stratum with `|U| ≥ 2` imposes `a−1`
+*independent* conditions on the level-down window, while the minimal stratum collapses to
+`⌈(a−1)/2⌉` — **the minimal stratum is the only place where conditions are lost.** In the tree
+reading: each level's carry word is the sibling, the level-down window the child hash, and 48b′'s
+identity the value passed up, so **every Merkle step constrains fully except at `|U| ≤ 1`**, which
+is precisely why the census is a level-down object and where its abundance comes from. Census
+decomposition: `I_a(N) = I_{a−1}(N/2) ⊔ \{\text{new values from } |U| ≥ 2\}`, the second term being
+the one open quantity — **cross-sibling collapse** (distinct siblings, one root; measured factor
+`≈2500` at `n = 32`, where `4480` size-3 carry words add only `≈64` values). ⟨R456⟩
+
 **48c · The answer point, two constraints** `[P]`
 > `a^* = max(2, \text{least rung whose census fits the allowance})`,
 
@@ -749,16 +770,17 @@ they differ by a rotation (or a listed symmetry).*
 
 **69 · What remains.**
 ```
-THE FORCING   [O]  that a collision (item 68's door) or an accident at the floor (item 62's
-                   door) forces valuation-neutrality at every place — the two doors into one
-                   elementary question: A BOUNDED ALGEBRAIC OBJECT, VALUATION-NEUTRAL AT EVERY
-                   PLACE, IS TORSION.  Its rigidity half is classical on this domain (item 64);
-                   only the forcing is ours to prove.  Quantitative bar: the reconstruction
-                   count must telescope to the antipodal scale within A − X bits.
-                   REDUCED (items 68a–68c): the cascade, the gate and the cap are proved, and
-                   the residue is ONE FINITE 𝔽₂-RANK — injectivity of ε ↦ (Λ_l(j), Λ_l(j+1))
-                   modulo the tower's symmetries, overdetermined at parity, with the gate's
-                   silence below the crystal pencil as the one structural obstacle.
+THE CENSUS    [O]  ONE lossy counting statement: CROSS-SIBLING COLLAPSE (item 48b″) — bound
+                   the certificate values contributed by carry words with |U| ≥ 2 by a
+                   polynomial factor times the level-down image.  Everything around it is
+                   structural: the level-down certificate and parity law (48b′), rank-maximality
+                   of every other Merkle step (48b″), the width law (30), the strata (49).
+                   At an odd rung this target carries ~60 bits of head-room, so LOSSY SUFFICES.
+                   (The rung-2 reading demanded near-exactness; that demand was its own.)
+                   The former "forcing/binding" formulation is superseded: binding is an
+                   attack statement (item 67), and the collision cascade of 68a–68c bounds
+                   fibres from the wrong side for safety.  It remains the right tool for the
+                   ATTACK half and for the list side.
 THE CERTIFICATE    cleanness at the named prime (item 62) — a finite computation, forced to be
                    per-instance by item 63; unconditional above the floor (item 61).
 THE MENU      [O]  the intermediate-rung attack: at rates below 1/2 every non-dyadic rung in the
