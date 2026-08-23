@@ -421,8 +421,30 @@ at even→odd steps. **Consequence: if the rung-2 census fails the answer moves 
 rung, whose census is smaller by an exponential factor — tens of bits of slack, so a lossy
 classification suffices.** Near-exactness was a demand of the rung-2 reading alone.
 
+**48b′ · The parity law and the level-down certificate** `[P + M]` The pencils left alive by the
+digital theorem satisfy **`j + a` odd** (measured at rungs 2, 3, 4), so the certificate index
+`j+a−1` is even. When `m` is odd the minimal carry stratum has `|U| = 1`, whence `D_e = 1`,
+`D_o = u` and `e_{2s} = ±e_s(P̄)`, `e_{2s+1} = ±u·e_s(P̄)`: **the two consecutive conditions
+collapse to one level-down condition and**
+> `cert = ±e_{(j+a−1)/2}(P̄)` — *the certificate is a level-down certificate.*
+
+So **rung `a` at level `N` restricts on its minimal stratum to rung `a−1` at level `N/2`**:
+`image(a,N) ⊇ image(a−1,N/2)`, with equality there. **Each rung of ascent buys one level of
+descent.** This also supplies the abundance the census needs (item 67): on that stratum the
+certificate depends only on the *folded* paired part, so all configurations with a common folded
+image collide, and the `(h−p)·2` choices of the unpaired point are free. `[M]` exhaustive at
+`n = 32`: rung 3's minimal stratum is `392 × 20` configurations with image exactly `36` = the
+`n = 16` rung-2 image; the full rung-3 image is `100` against rung 2's `15,900` (factor 159, up
+from 9 at `n = 16`), and the fibre jumps `45.5 → 1,731` (excess collapse `5.7 → 216`). Rung 4:
+image `36`, with two pencils **empty** exactly as the digital theorem predicts. ⟨R455⟩
+
 **48c · The answer point, two constraints** `[P]`
-> `a^* = max(2, \text{least rung whose census fits the allowance})`.
+> `a^* = max(2, \text{least rung whose census fits the allowance})`,
+
+and by 48b′ the candidate rungs are separated by a **level of the tower**, not a constant: if
+rung 2 is over budget the answer is rung 3, whose census is the rung-2 census one level down —
+projected `≈2^{63}` at the instance against an allowance of `2^{127}`, i.e. **~64 bits of
+head-room, where a lossy classification suffices.**
 
 The geometry (items 11–12) and its arithmetic and dynamical companions (24, 50) are a *lower*
 bound on the answer rung — they establish that safety is **conceivable** from rung 2; the
