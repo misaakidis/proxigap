@@ -592,6 +592,27 @@ spread lives.** `[M]` at `n = 32`, rung 3, square stratum `|U| = 3`: of 250 rand
 the last term the only open one (measured factor `≈2.8` at `n = 32`, needing only a `poly(n)`
 bound against ~60 bits of head-room). ⟨R457⟩
 
+**48b⁗ · The two telescopes, per rung** `[P + M]` With `J_i(M,p) := #\{e_i(P) : P ⊆ μ_M, |P| = p\}`
+the **free level image**:
+- **Verifying — the root-side telescope.** On the minimal stratum `e_{j+1}(T) = ±e_{(j+1)/2}(T̄)`, so
+  > `I(N,j) ⊇ J_{(j+1)/2}(N/2) ⊇ J_{(j+1)/4}(N/4) ⊇ ⋯ ⊇ J_1 = \text{subset sums}`,
+
+  the **index halving with the level**, for `v₂(j+1)` steps — the full tower exactly at the crystal
+  pencil (which is why that pencil is the root certificate, 48b′). `[M]` the chain computes to
+  `J_1(4,1) = 4`, `J_2(8,3) = 20`, `J_4(16,7) = 2004`, matching the measured `t = 0` images at
+  `n = 16` and `n = 32`, with containment exact (20/20 index-doubled values inside, up to sign).
+  The minimal stratum is a *shrinking* share of the crystal (36% → 17.5%), so the census's growth
+  lives entirely in the non-minimal strata.
+- **Building — the horizon-side telescope.** The family count halves the **level** and pays a
+  sibling count per step (48a), exact at `t = 0, 1`.
+
+> **Two telescopes, two directions:** building halves the level and pays siblings (the prover's free
+> enumeration); verifying halves the index *and* the level and pays increments (the verifier's
+> resolution). They meet at the rung — which is why the rung is the one integer appearing in every
+> guise. The two open columns are the same object from opposite ends: the non-minimal strata of the
+> first are the sibling-weighted terms of the second, and 48b‴ collapses them totally on the square
+> strata. ⟨R463⟩
+
 **48c · The answer point, two constraints** `[P]`
 > `a^* = max(2, \text{least rung whose census fits the allowance})`,
 
