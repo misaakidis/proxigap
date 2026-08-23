@@ -485,6 +485,29 @@ admissibility of `w` being the whole content, with two untried handles: inductio
 index `j` (the entries obey the same relations one index down — the question is self-referential)
 and the CA bound by reachable state count per level. ⟨R460⟩
 
+**47d · The moment ladder, and antipodal annihilation** `[P + M]`
+- **Ladder** (double counting: each `j`-subset contains `C(j,r)` sub-`r`-sets):
+  > `C(j,r)·e_j(T) = Σ_{|S|=r} x^{σ(S)}·e_{j−r}(T∖S)` for every `r`,
+
+  so condition and certificate are the `r`-th order moments of one family of deleted invariants at
+  two adjacent indices — **an induction axis in the index, independent of the tower.** `[M]`
+  confirmed at `r = 1,2,3`.
+- **Antipodal annihilation.** At `r = 2`, with `v_{cc'} = e_{j−2}(T∖\{c,c'\})`:
+  > condition `Σ_{c<c'}x^{c+c'}v_{cc'} = 0`,  `(j²−1)·cert = −Σ_{c<c'}x^{c+c'}(x^c+x^{c'})v_{cc'}`,
+
+  and `x^c + x^{c'}` vanishes **exactly on antipodal pairs**. Hence **the certificate is a sum over
+  cross-cell pairs only — the cells contribute exactly zero.** `[M]` 317/317 on genuine family
+  members. *This is the abundance mechanism (item 67) in its most elementary form: whatever a
+  configuration does inside its cells is invisible to the certificate, so such configurations
+  collide* — and it is why the certificate factors through the fold on the antipodal stratum
+  (48b′). The weight `x^c+x^{c'}` is the same pairwise-sum invariant as 48b″'s determinant:
+  **pairwise sums, vanishing exactly on cells, are the chain's recurring object.**
+- **Split.** The condition's antipodal part is `−Σ_{cells}x^{2c}v_{c,c+h}` — a level-down sum — so
+  the condition reads *(level-down sum) = (cross sum)* while the certificate is a *reweighted*
+  cross sum: the recursion at the level of **pairs**. The open term of 48b‴ becomes: *how many
+  reweighted cross-pair sums arise given the unweighted one equals a prescribed level-down value?*
+  — the two-row question of item 9 on the pair index set. ⟨R462⟩
+
 **48a · Parity decoupling, and the census recursion** `[P]` Splitting the carry word into
 polyphase components `D_U(z) = D_e(z²) + z·D_o(z²)` (item 56):
 > `E_T(z) = G(z²)·[D_e(z²) + z·D_o(z²)]`, so `e_{2s}(T) = [y^s](G·D_e)`, `e_{2s+1}(T) = [y^s](G·D_o)`
