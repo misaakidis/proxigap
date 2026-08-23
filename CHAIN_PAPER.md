@@ -459,6 +459,34 @@ and untried: Möbius/Reed–Muller (the jet hierarchy one level up), compression
 (the two levels are shadow-related), and the boolean lattice's `sl₂` structure (in which the
 up-operator above is the raising operator, twisted by the address grading). ⟨R459⟩
 
+**47e · The spectral form: power sums are the indicator's Fourier coefficients** `[P + M]`
+> `p_r(T) = Σ_{c∈T}x^{rc} = \widehat{1_T}(r)`,
+
+so by Newton's identities (`r·e_r = Σ_i(−1)^{i−1}e_{r−i}p_i`, `[M]` confirmed in the ring) **the
+family condition and the certificate are polynomials in the low spectrum of the indicator**, with
+the new coefficient `\hat 1(j+1)` entering *linearly*. Consequences: the **fold is frequency
+doubling**, so the tree's levels are the **2-adic frequency shells** — which are the Galois orbits,
+whence *shell rigidity (item 32) says an integer vector's spectrum vanishes on whole shells*, its
+cleanest form; the `j = 1` case is the ladder in one line (`\hat1(1) = 0`, then `p_2` is
+automatically even and `cert = −p_2/2 = −` the folded subset sum, `[M]` 14876/14876); and **Newton
+degenerates exactly at the digits** (the factor `r` dies for even `r` in characteristic 2) — *the
+QFT and the digit calculus are one statement read at two places.* Two character groups act — the
+cyclic QFT (`ℤ/2^k`: rotation, grain, power sums) and Walsh–Hadamard (`(ℤ/2)^k`: the level
+structure, the carry butterfly) — and **the fold is the butterfly between them.**
+
+*Named tool, unused:* **Strassmann/Weierstrass** — a nonzero `𝔮`-adic power series has at most
+`N` zeros in the unit ball, `N` the Newton-polygon index. Item 53's movability is the
+one-parameter case; the `d`-parameter version bounds solution counts along families and is
+admissible under 15–15′ (it constrains conditions, not outputs).
+
+*Excluded, provably:* the **uncertainty principle** — on `ℤ/2^k`, `|supp f||supp \hat f| ≥ n` gives
+only `|supp \hat 1| ≥ 2` at weight `m ≈ n/2`, and its weakness *is* the subgroup structure
+(sparse–sparse pairs are the cells), so no Fourier-sparsity bound can replace the structural
+analysis. Spectrally the open term reads: *how many values can `\hat 1(j+1)` take, given a
+polynomial relation among `\hat 1(1..j)` and that `1_T` is 0/1 of weight `m`?* — the 0/1 constraint
+being the whole content, i.e. the classical flat-spectrum/0-1 tension that also governs the
+flatness membrane (item 64): **the chain's two open items meet in one language.** ⟨R465⟩
+
 **47c · The moment form, and the tree as a cellular automaton** `[P + M]`
 - **Moment form.** For `T` in the family put `w_c := e_{j−1}(T∖c)`. Then by the balance identity
   and 47b's up-operator identity,
