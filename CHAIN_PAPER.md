@@ -420,6 +420,30 @@ confirmed exactly at `n = 32`. In this language the open term of 48b‴ reads: *
 convolutions arise from vanishing level-`j` convolutions?* — a **matching count on the tree**,
 which is the form items 15–18 demand. ⟨R458⟩
 
+**47b · The boolean layer: half-adder, Möbius sum, up/down certificate** `[P + M]`
+- **The tree is a ripple-carry adder.** With `σ_h` the antipodal shift, `U = 1_T ⊕ σ_h1_T` (XOR =
+  sum bit = the carry word) and `P = 1_T ∧ σ_h1_T` (AND = carry bit = the paired part); iterating
+  gives exactly the tree factorization (item 54). *The configuration's Merkle tree is the
+  carry-propagation chain of the binary addition `1_T + σ_h1_T`.* `[M]` 500/500 at `n = 32`.
+- **The imbalance is a Möbius sum on a boolean lattice.** Per cell the multiplicity is `{0,1,2}`
+  and the pairing lemma (47a) kills every `1`, leaving the boolean sublattice `2^{cells}` with each
+  chosen cell contributing the doubled address `2c` *and* the carry `h` (a sign): the level-`j`
+  imbalance is `Σ_{S}(−1)^{|S|}x^{2σ(S)}` convolved with the carry-word subsets, and vanishing is
+  a **Möbius-zero condition on a graded boolean lattice**, transform `∏_c(1 − x^{2c}y)`.
+- **The certificate is the fold of the up-operator.** The graded up-operator identity
+  `Σ_{c∈T}x^c e_j(T∖c) = (j+1)e_{j+1}(T)` plus `e_j(T∖c) = −x^ce_{j−1}(T∖c)` on the family give
+  > `(j+1)·cert = −Σ_{c∈T} x^{2c}·e_{j−1}(T∖c)`
+
+  — the fold's doubled addresses appear from **boolean up/down alone**, no polyphase algebra.
+  `[M]` 484/484 on antipodal and 25/25 on genuine `t=1` family members. *(Structural: `j+1` is even
+  by the parity law, so it is not a division formula.)*
+
+In this language the open term of 48b‴ is: *how many level-`(j+1)` alternating sums arise from cell
+families whose level-`j` alternating sum vanishes?* — with three identity-grade tools in position
+and untried: Möbius/Reed–Muller (the jet hierarchy one level up), compression/shifting
+(the two levels are shadow-related), and the boolean lattice's `sl₂` structure (in which the
+up-operator above is the raising operator, twisted by the address grading). ⟨R459⟩
+
 **48a · Parity decoupling, and the census recursion** `[P]` Splitting the carry word into
 polyphase components `D_U(z) = D_e(z²) + z·D_o(z²)` (item 56):
 > `E_T(z) = G(z²)·[D_e(z²) + z·D_o(z²)]`, so `e_{2s}(T) = [y^s](G·D_e)`, `e_{2s+1}(T) = [y^s](G·D_o)`
