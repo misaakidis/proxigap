@@ -444,6 +444,32 @@ and untried: Möbius/Reed–Muller (the jet hierarchy one level up), compression
 (the two levels are shadow-related), and the boolean lattice's `sl₂` structure (in which the
 up-operator above is the raising operator, twisted by the address grading). ⟨R459⟩
 
+**47c · The moment form, and the tree as a cellular automaton** `[P + M]`
+- **Moment form.** For `T` in the family put `w_c := e_{j−1}(T∖c)`. Then by the balance identity
+  and 47b's up-operator identity,
+  > `Σ_{c∈T}x^c w_c = j·e_j(T) = 0`  and  `(j+1)·cert = −Σ_{c∈T}x^{2c}w_c`:
+
+  **the certificate is the second moment of a weight vector whose first moment vanishes** — the
+  shape of item 9 one scale down, with the second row being the **fold** rather than an arbitrary
+  next row (*the moment ladder is the tower*), and classically the syndrome/key-equation structure
+  of BCH–RS decoding with rows separated by squaring. `[M]` 525/525 on genuine family members.
+- **CA form.** The level update is `A_{b+1} = A_b ∧ σA_b`, `U_b = A_b ⊕ σA_b` with the shift
+  halving, so the XOR layer is multiplication by `(1+x^s)` and the whole chain multiplies by
+  `∏_i(1+x^{2^i}) = 1 + x + ⋯ + x^{n−1}` `[M]` — the Sierpinski identity: **the linear part of the
+  tree computes total parity, and all nonlinearity sits in the carry (AND) layer.** Addresses are
+  binary words and the fold is a shift, so the tree is an LSB-first *scan* — a shift-doubling CA
+  (a carry-lookahead network), and
+  > `#Bad = #\{\text{distinct outputs of the adder } 1_T + σ_h1_T \text{ with one intermediate output forced to vanish}\}`,
+
+  which factorizes over levels: item 58's transfer matrix *is* the adder's state transition, with
+  per-level state the pair (sum bits, carry bits).
+
+In this form the open term of 48b‴ reads: *how many second moments can a weight vector have, given
+a vanishing first moment and entries that are the deletion invariants of one configuration?* — the
+admissibility of `w` being the whole content, with two untried handles: induction on the moment
+index `j` (the entries obey the same relations one index down — the question is self-referential)
+and the CA bound by reachable state count per level. ⟨R460⟩
+
 **48a · Parity decoupling, and the census recursion** `[P]` Splitting the carry word into
 polyphase components `D_U(z) = D_e(z²) + z·D_o(z²)` (item 56):
 > `E_T(z) = G(z²)·[D_e(z²) + z·D_o(z²)]`, so `e_{2s}(T) = [y^s](G·D_e)`, `e_{2s+1}(T) = [y^s](G·D_o)`
