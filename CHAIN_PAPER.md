@@ -126,8 +126,23 @@ list) ⊔ rank-1 (the graph of `cert`): the two additive terms of the soundness 
   digital argument can bound `ε`. The division of labour is forced — the digital half produces
   the numerator `L` in `ε ≤ L/|𝔽|`, the field the denominator.
 
-> **Consequence.** The census must be **exact** and it must be **algebraic**. *Below Johnson,
-> distance beats counting; at capacity, only identities do.*
+**15′ · Vacuity V — the certificate is a unit, so no depth bound can work** `[P]` By the digital
+theorem (item 23), `cert = ±e_{j+1}(T) ≡ C(m,j+1) (mod 𝔮)`, so `v_𝔮(cert) = 0` whenever
+`C(m,j+1)` is odd — and at rate `1/2`, rung 2, that holds on **every** alive pencil: `m = 2^{k−1}−2`
+has bits `{1,…,k−2}`, an alive `j` is odd (which is why `C(m,j)` is even and the family survives),
+so `j+1` is even with all bits inside `{1,…,k−2}`, making `C(m,j+1)` odd by Lucas. `[M]` depth 0 on
+every family member tested at `n = 16`.
+> **The certificate carries zero `𝔮`-depth**, so the product formula says nothing about it and the
+> lattice-point/volume route is vacuous (the image is a thin algebraic set in a `2^{15000}`-scale
+> ball). **The Newton polygon constrains the conditions, never the output.**
+
+This retires depth, norm, volume and theta arguments for the census in one line — the sharpest of
+the five method restrictions. *(Archimedean convexity is likewise excluded; tropical convexity —
+valuations, Newton polygons — remains, and applies to the conditions.)* ⟨R461⟩
+
+> **Consequence.** The census must be **exact**, **algebraic**, and **structural**: after 15–15′
+> the admissible tools are identities and combinatorial structure only. *Below Johnson, distance
+> beats counting; at capacity, only identities do.*
 
 ---
 
