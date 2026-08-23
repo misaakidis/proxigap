@@ -459,6 +459,27 @@ decomposition: `I_a(N) = I_{a−1}(N/2) ⊔ \{\text{new values from } |U| ≥ 2\
 the one open quantity — **cross-sibling collapse** (distinct siblings, one root; measured factor
 `≈2500` at `n = 32`, where `4480` size-3 carry words add only `≈64` values). ⟨R456⟩
 
+**48b‴ · The product form, and total collapse at the square strata** `[P + M]` With `C = D_e` the
+sibling's even polyphase polynomial and `G` the child's locator, the alive pencils give
+> condition `[y^s](C·G) = 0`, certificate `[y^{s+1}](C·G)`
+
+— two consecutive coefficients of **one product**: the census is self-similar under multiplication
+by the sibling, and since `C(0) = 1` **the sibling acts by a unit.** Expanding, the certificates
+reachable from one child lie in `g_{s+1} + M(G)` with `M(G) = ⟨g_s, g_{s−1}, …⟩` the ideal of the
+child's **lower window** — so spread is governed by that window's depth (item 21 in counting
+role). **Stratum trichotomy** (`a−1` conditions against window width `t+1`):
+`t < a−2` overdetermined; `t = a−2` **square**, where the determinant is a product of pairwise
+sums of sibling points (48b″), nonzero by pair-freeness, so the window vanishes identically and
+> **`cert = g_{s+1}`: a pure level-down certificate, independent of the sibling — total collapse;**
+
+`t > a−2` underdetermined, the child confined to a codimension-`(a−1)` locus — **the only place
+spread lives.** `[M]` at `n = 32`, rung 3, square stratum `|U| = 3`: of 250 random children only
+**5** admit any sibling — exactly those with `e_2(P̄) = e_3(P̄) = 0`, as forced — and each has all
+**1320 siblings returning one certificate**. Census decomposition:
+`I_a(N) = I_{a−1}(N/2) + (\text{level-down image, } a−1 \text{ vanishings}) + Σ_{t>a−2}(\text{spread})`,
+the last term the only open one (measured factor `≈2.8` at `n = 32`, needing only a `poly(n)`
+bound against ~60 bits of head-room). ⟨R457⟩
+
 **48c · The answer point, two constraints** `[P]`
 > `a^* = max(2, \text{least rung whose census fits the allowance})`,
 
@@ -770,11 +791,12 @@ they differ by a rotation (or a listed symmetry).*
 
 **69 · What remains.**
 ```
-THE CENSUS    [O]  ONE lossy counting statement: CROSS-SIBLING COLLAPSE (item 48b″) — bound
-                   the certificate values contributed by carry words with |U| ≥ 2 by a
-                   polynomial factor times the level-down image.  Everything around it is
-                   structural: the level-down certificate and parity law (48b′), rank-maximality
-                   of every other Merkle step (48b″), the width law (30), the strata (49).
+THE CENSUS    [O]  ONE lossy counting statement, now confined to ONE stratum class: bound the
+                   WIDE-STRATUM SPREAD (t > a−2 in item 48b‴) by poly(n) times the level-down
+                   image.  Everything else is proved: the level-down certificate and parity law
+                   (48b′), rank-maximality and the codimension law (48b″), the product form,
+                   the coset structure and TOTAL collapse at the square strata (48b‴), the
+                   width law (30), the strata (49).
                    At an odd rung this target carries ~60 bits of head-room, so LOSSY SUFFICES.
                    (The rung-2 reading demanded near-exactness; that demand was its own.)
                    The former "forcing/binding" formulation is superseded: binding is an
