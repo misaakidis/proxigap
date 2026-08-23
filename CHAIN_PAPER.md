@@ -396,6 +396,38 @@ item 15 demands.*
 *Mechanism: the leading coefficient from infinity is `e_m(T) = ∏T` — the attack is the census's
 zeroth term, read at the horizon; equidistribution is grain.*
 
+**48a · Parity decoupling, and the census recursion** `[P]` Splitting the carry word into
+polyphase components `D_U(z) = D_e(z²) + z·D_o(z²)` (item 56):
+> `E_T(z) = G(z²)·[D_e(z²) + z·D_o(z²)]`, so `e_{2s}(T) = [y^s](G·D_e)`, `e_{2s+1}(T) = [y^s](G·D_o)`
+
+— **even- and odd-index conditions decouple into two independent convolutions against the same
+level-down `G`** (`deg D_o = t−1`, `deg D_e = t`). Hence the census recursion: the rung-2 family's
+stratum `t` is one linear condition on a width-`t` window of the level-down configuration, whose
+**nested branch** is `C(h−p_t, 2t)·2^{2t}·F_t(N/2)` with `F_r` the level-down count for `r`
+consecutive vanishings (`p_t = M/2 − t`). Exact at both known strata: `t = 0` gives the crystal
+(`D_o ≡ 0`, the odd conditions vacuous) and `t = 1` gives `C(10,2)·4·392 = 70560` — the measured
+value. Saddle: `Σ_t C(N/4,2t)2^{2t} ≈ 3^{N/4}` against `X(N/2)/X(N) ≈ 2^{−N/4}`, so **the
+family/crystal excess grows linearly in `N` in bits** while `g ≤ n` and `μ` grows ~1 bit per
+doubling — the census must eventually fail, which is item 58's cliff with a rate.
+
+**48b · Odd rungs are safer by a level-down condition** `[P]` `|U| ≡ m (mod 2)`, so at **odd rung
+there is no antipodal stratum**: the minimal stratum has one unpaired point (`D_o = u`,
+`D_e = 1`), and its two consecutive conditions read `e_s(P̄) = e_{s+1}(P̄) = 0` — *two* level-down
+vanishings. So the rung-2 census starts at the crystal with no level-down condition while the
+rung-3 census starts at `2(h−p)·F_2(N/2)`; generally **rung `a`'s census is a level-down count
+with `≈⌈a/2⌉` nested conditions** (item 30's width law in counting form). This is the dyadic
+bracket from the inside, and it is consistent with monotonicity (item 3), the large drops falling
+at even→odd steps. **Consequence: if the rung-2 census fails the answer moves to the next odd
+rung, whose census is smaller by an exponential factor — tens of bits of slack, so a lossy
+classification suffices.** Near-exactness was a demand of the rung-2 reading alone.
+
+**48c · The answer point, two constraints** `[P]`
+> `a^* = max(2, \text{least rung whose census fits the allowance})`.
+
+The geometry (items 11–12) and its arithmetic and dynamical companions (24, 50) are a *lower*
+bound on the answer rung — they establish that safety is **conceivable** from rung 2; the
+**census** determines the value. ⟨R454⟩
+
 **49 · The strata** `[P]` Graded by the carry grade `t` (item 36); write `Ξ_t` for the number of
 **solutions** of the family condition with `|U| = 2t`.
 - **`t = 0` — the antipodal stratum.** `t = 0 ⟺ E_T ∈ 𝔽[z²] ⟺ e_j(T) = 0` for every odd `j`; its
