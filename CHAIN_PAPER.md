@@ -561,6 +561,31 @@ at even→odd steps. **Consequence: if the rung-2 census fails the answer moves 
 rung, whose census is smaller by an exponential factor — tens of bits of slack, so a lossy
 classification suffices.** Near-exactness was a demand of the rung-2 reading alone.
 
+**49a · The horizon end is empty; the Pell identity; squeeze from both ends** `[M strong; P for the
+identity]` The strata run `t = 0` (fully paired — the crystal) to `t = m/2` (**fully pair-free**:
+one point from each of `m` distinct cells). At the horizon end the classical theory is complete — by
+Lam–Leung a vanishing `±1`-sum of 2-power roots of unity decomposes into antipodal pairs, nothing
+else — and measurement says that end is **empty**: 0 family members at any pencil among all fully
+pair-free configurations, at `(n,m) = (8,2), (8,3), (16,6), (16,7)` and **1,966,080** at `(32,14)`.
+This matches the measured profiles stopping before `t = m/2` and the near-horizon strata already
+being small (`7168` at `t = 6` vs `299648` at `t = 2`).
+
+**The Pell identity** `[P]`: writing the locator in polyphase form `V_T(x) = A(x²) + xB(x²)`,
+> `A(y)² − y·B(y)² = ±W(y)`, `W` the folded locator, and **pair-freeness ⟺ `W` squarefree** ⟹
+> `gcd(A,B) = 1`.
+
+The family conditions are coefficient vanishings of `A` or `B` (selected by parity, 47a/48a), so
+horizon-end emptiness is: *a Pell solution with squarefree `W` has no vanishing coefficient in the
+prescribed window* — with coprimality as the rigidity, the same polyphase pair as 48b″. Mechanism:
+**a configuration with no cells has nothing to cancel with** (pairwise sums vanish exactly on cells,
+47d/48b″).
+
+> **Consequence — the shape of the remaining work.** `t = 0` (crystal), `t = 1` (descent) and
+> `t = a−2` (square stratum) are proved; `t = m/2` is empty and the near-horizon strata are small
+> and classically classified. **Both ends are closed; the open region is a finite interval of middle
+> strata** — where the mass sits — against R464's bounded budget of `2^{7.0}`. Not an asymptotic:
+> a squeeze. ⟨R466⟩
+
 **48b′ · The parity law and the level-down certificate** `[P + M]` The pencils left alive by the
 digital theorem satisfy **`j + a` odd** (measured at rungs 2, 3, 4), so the certificate index
 `j+a−1` is even. When `m` is odd the minimal carry stratum has `|U| = 1`, whence `D_e = 1`,
