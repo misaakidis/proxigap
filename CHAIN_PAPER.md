@@ -396,6 +396,30 @@ item 15 demands.*
 *Mechanism: the leading coefficient from infinity is `e_m(T) = ∏T` — the attack is the census's
 zeroth term, read at the horizon; equidistribution is grain.*
 
+**47a · The census with no ring: antipodal balance and the pairing lemma** `[P + M]` *(the
+elementary foundation of Part IV; items 36, 48a and their algebra are corollaries)* For
+`T ⊆ ℤ/n` write `N^{(j)}_σ(T) = #\{B ⊆ T : |B| = j, σ(B) ≡ σ\}`. Since
+`ker(ℤ[x]/(x^n−1) ↠ ℤ[ζ_n]) = (x^h+1)`:
+> family: `N^{(j)}_σ = N^{(j)}_{σ+h}` (**antipodal balance**); certificate: the imbalance vector
+> `M^{(j+1)}_σ = N^{(j+1)}_σ − N^{(j+1)}_{σ+h}`.
+
+**The strong antichain in sharpest form: the only available relation is antipodal** — `x^h+1` is
+the antipodal-difference operator, so a vanishing sum of domain monomials is a perfect antipodal
+matching and nothing else. **Pairing lemma:** if `B` uses exactly one point of some full cell,
+swap that point (in the smallest such cell) for its antipode; this involution preserves `|B|` and
+shifts `σ(B)` by exactly `h`, so **all half-used subsets cancel in the imbalance**. Hence only
+cell-closed paired parts survive, each full cell contributing
+> `σ(\{c,c+h\}) = 2c + h` — *a doubled address plus the carry* (and this `+h` is exactly the sign
+> in `(1+x^cz)(1−x^cz) = 1 − x^{2c}z²`: **the carry is a shift, and the sign is the carry**).
+
+From this one involution follow, combinatorially: the carry grading; the parity decoupling (the
+imbalance is *(cell-closed part at doubled addresses)* ⊛ *(subsets of the carry word)*, i.e.
+`G(z²)·D_U(z)` with no algebra); the antipodal stratum (odd imbalances vanish identically); and
+the level-down certificate (the survivors are indexed by folded addresses). `[M]` both statements
+confirmed exactly at `n = 32`. In this language the open term of 48b‴ reads: *how many level-`j+1`
+convolutions arise from vanishing level-`j` convolutions?* — a **matching count on the tree**,
+which is the form items 15–18 demand. ⟨R458⟩
+
 **48a · Parity decoupling, and the census recursion** `[P]` Splitting the carry word into
 polyphase components `D_U(z) = D_e(z²) + z·D_o(z²)` (item 56):
 > `E_T(z) = G(z²)·[D_e(z²) + z·D_o(z²)]`, so `e_{2s}(T) = [y^s](G·D_e)`, `e_{2s+1}(T) = [y^s](G·D_o)`
