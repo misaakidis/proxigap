@@ -962,10 +962,10 @@ below `2^{128}`.
 
 Hence **safety is a lower bound on fibres, not an upper bound**: if fibres were *exactly* the
 symmetry orbits ("binding"), then `|Bad| = |ℱ_j|/g` exactly — an evaluation, and an **attack**
-whenever it exceeds the allowance. So the census law's operative half is **collision abundance**
-(the image-collapse horn of item 31), whose understood mechanism is that on the antipodal stratum
-`cert(T) = ±e_{(j+1)/2}(πT)` — *the certificate factors through the fold*, so all configurations
-with a common folded image collide. Identically,
+whenever it exceeds the allowance. But abundance is *not* the replacement target either: it holds
+only where the family is large. The operative statement is the **stratified** one (item 67a), whose
+understood mechanism on the antipodal stratum is `cert(T) = ±e_{(j+1)/2}(πT)` — *the certificate
+factors through the fold*, so all configurations with a common folded image collide. Identically,
 > `log₂(|Bad|/X) = log₂(|ℱ_j|/X) − log₂ g − log₂ μ`, `X = C(h, m/2)` the crystal,
 
 so the answer point is rung 2 **iff** `μ` grows at the family's rate; otherwise the rung-2
@@ -981,14 +981,57 @@ Numerically at `(256, ½, 255, 128)`: the antipodal scale is `X = 124.15` agains
 collapse wall `251.63 < 255`, the band `(≈139, 261]` containing the single power of two `256`, and
 the cliff at `n ≈ 512`, where the antipodal pencil's image alone exceeds the allowance and safety
 at this radius is **false**. Under the drift of R453 the rung-2 image extrapolates to `≈ 2^{128}`,
-one bit over the allowance; the fallback rungs are safe with room (rung 4: census `2^{60.6}`,
-ladder `2^{49.7}`), so the instance's answer is one of the three adjacent grid points
-`(n−κ−2)/n`, `(n−κ−3)/n`, `(n−κ−4)/n`, decided by the drift and the rung-3 attack.
+one bit over the allowance; the independent crystal-*image* route of item 67a gives `2^{129.4}`
+(ratio `|Bad|/\text{image}(t{=}0) = 2^{0}, 2^{0.85}, 2^{2.99}` at `n = 8,16,32`). **Both readings
+put rung 2 over the allowance**, so the rung-2 line is an attack at the instance and `a^* ≥ 3`; the
+fallback rungs are safe with room (rung 4: census `2^{60.6}`, ladder `2^{49.7}`). The instance's
+answer is therefore the middle of the three adjacent grid points the chain had bracketed,
+`(n−κ−3)/n`, pending the rung-3 census — where a *lossy* bound suffices.
+
+**67a · The census is stratified, and the strata are the widths** `[P + M]` *(the operative form of
+the census law; supersedes the global "abundance" reading)* Grade the family by the carry index
+`t = m/2 − #\{\text{full cells}\}` (item 36). Since
+`E_T(z) = \big(Σ_r(−1)^re_r(πP)z^{2r}\big)·D_U(z)` with `|U| = 2t`, matching parities gives
+> **parity separation**: for odd `j` the family condition `[z^j]` involves **only the odd**
+> `e_i(U)`, the certificate `[z^{j+1}]` **only the even** ones.
+
+Hence *stratum `t` at order `n` is the width-`t` banded problem (items 29–30) at order `n/2`*, with
+`q` = the odd half of `D_U`, and the census is the single inequality
+> `|Bad| ≤ Σ_t |ℱ^{(t)}|/\text{fibre}(t)`, `\text{fibre}` **decreasing** in `t`, the family peaked in the middle.
+
+Three regimes, each with its own mechanism, `[M]` exact and exhaustive at `n = 8, 16, 32`:
+- **`t = 0`** (width 0, no condition): `cert = ±e_{(j+1)/2}(πT)`, so the image is the
+  *unconditioned* level-down image — `4, 20, 2004` `[M]`, independently reproduced at level `n/2`.
+- **`t = 1`** (width 1, the band is a **unit** and divides out) `[P]`:
+  `e_j(T) = 0 ⟺ e_{(j−1)/2}(πP) = 0` and then `cert = e_{(j+1)/2}(πP)` — *verbatim the rung-2
+  middle pencil at order `n/2`*. With `f = h − m/2 + 1` free cells,
+  > `|ℱ^{(1)}_n| = 4\binom f2|ℱ_{n/2}|`, `\text{image}(t{=}1)_n = \text{Bad}_{n/2}` **as sets**, `\text{fibre}(1)_n = 4\binom f2\text{fibre}_{n/2}`.
+
+  `[M]` exact at both orders (`240`, `70{,}560`; `4`, `36` verified as literal sets under
+  `y ↦ x²`; `60.000`, `1960.000`). **This is the abundance mechanism with nothing left over: the
+  free placement of the unpaired pair is invisible to the certificate because the only thing either
+  functional sees of `U` is a unit.** The recursion *contracts* — the self-similar stratum
+  contributes `2` of `15900` per mille.
+- **`t ≥ 2`** (width ≥ 2, the band **couples** level-down coefficients): fibre falls to `g`
+  **exactly** at the width attractor (`8.68 → 8.18 → 8.000` at `n = 32`), and the top stratum is
+  **empty** (item 60). There is no abundance here and there cannot be: those strata need a
+  **family** bound, not a fibre bound.
+
+`[M]` the deep strata `t ≥ 4` hold 8.4 % of the family but **44.9 % of the bad set**, the crystal
+1.6 % and 12.6 %: **the census is dominated by the strata where the certificate is rigid.** So the
+two horns of item 31 are not alternatives — they are the two ends of this grading, and the open
+region is the intermediate widths. ⟨R470⟩
 
 **68 · The collision law** `[O]` *The one open mathematical statement.*
-> **Every kernel vector and every certificate collision of the tree product's window functionals
-> is generated by the tower's symmetries and level-down ties** — the fold, used as a commitment,
-> is binding modulo its own symmetry groupoid.
+> **At every width, either the band divides out (and the level-down family is the whole content) or
+> it separates the level-down coefficients (and the fibre is the symmetry orbit alone)** — the fold,
+> used as a commitment, is binding modulo its own symmetry groupoid *exactly where its band is
+> non-degenerate*, and blind exactly where the band is a unit.
+
+The width-0 and width-1 cases are proved (item 67a); the residue is **width ≥ 2**, i.e. one
+level down from where it appears. Equivalently, in the earlier formulation: every kernel vector and
+every certificate collision of the tree product's window functionals is generated by the tower's
+symmetries and level-down ties.
 
 Its differential form is the sign-kernel statement (items 37–41), its integral form the collision
 statement (items 47, 55–56); the list challenge's analogue is the same law with more windows.
@@ -1123,3 +1166,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 59–63 | C1–C5, C17 | R405, R404, R413, R431 |
 | 64–65 | C21, C20 | R450, R451 |
 | 66–69 | C16, B46, B60, O-list | R437, R442, R448 |
+| 67a | B62–B64 | R470 |

@@ -126,6 +126,19 @@ valuation-neutral moves*, proved), E3 the census as a closed recursion. The rema
 is archimedean neutrality — **the flatness problem — where O1 and O2 merge into one elementary
 question**: a bounded algebraic object neutral at every place is torsion.
 
+**Revision (s), 2026-08-24 — the abundance framing audited and stratified.** Round 470 (user
+challenge: "are you sure about the collision abundance?"): measured the certificate's fibre
+**stratum by stratum**, exhaustively and exactly at `n = 8, 16, 32` — **B64**: fibre falls
+monotonically in the carry index, is `g` **exactly** at the deep end (binding is a *theorem* there),
+and the census is dominated by the *rigid* strata (`t ≥ 4`: 8.4 % of the family, 44.9 % of `Bad`).
+So R453's "safety needs abundance, not binding" is corrected to **one trade-off along the carry
+grading**: abundance where the family is large, family bounds where the certificate is rigid, and an
+**empty** top stratum. **B62** gives the mechanism — the condition and the certificate read
+complementary parities of the carry word — and **B63** proves the width-1 case exactly: the
+`t = 1` stratum *is* the whole problem at order `n/2`, with `image = Bad_{n/2}` as a set and fibre
+`4\binom f2·fibre_{n/2}`. Consequence for the instance: both budget routes put rung 2 over the
+allowance, so `a^* ≥ 3`.
+
 **Revision (r), same day — the close.** Round 449: **verification has a formula** (B61) — the
 polyphase matrix `M_U = [[A, yB],[B, A]]` with `det M_U = V_{Ū}(y)` (the folded carry word's
 locator): full verification is the telescoping product down the tower — the self-similar
@@ -837,6 +850,49 @@ E1's polygon = the valuation profile of `det = ∏V_{Ū_b}` (B21's valley in mat
 `f₁ = f_e + βf_o` is the `(1,β)`-specialization; as engineering, the fold tower is a
 **two-channel FIR filter bank** (filters = carry words) and binding = perfect reconstruction up
 to the listed poles. ⟨R449⟩
+
+**B62 · Parity separation: the condition and the certificate read complementary halves of the
+carry word** `[P]` At grading `t`, `E_T(z) = \big(Σ_r(−1)^re_r(πP)z^{2r}\big)·D_U(z)` with
+`D_U(z) = Σ_ie_i(U)z^i`, `|U| = 2t`. Matching parities: for **odd** `j` the family condition
+`[z^j]` involves **only the odd** `e_i(U)`, and the certificate `[z^{j+1}]` **only the even** ones.
+Hence the condition at grading `t` is `Σ_{i\ odd}±e_{(j−i)/2}(πP)e_i(U) = 0` — a linear form in the
+**level-down** elementary symmetric functions whose coefficients are the odd symmetric functions of
+the carry word: *this is the mechanism behind B44's "the `t`-stratum is a width-`t` banded family"*,
+and it makes the census a recursion inside the banded category (B29–B32) rather than over lines.
+⟨R470⟩
+
+**B63 · The width-1 renormalization** `[P + M]` At `t = 1` the odd half of `D_U` is the **single**
+term `e_1(U) = ζ^{u_1}+ζ^{u_2}`, nonzero exactly because the two unpaired points lie in distinct
+cells (which is what `t = 1` means). Being a unit it **divides out of the condition**:
+> `e_j(T) = 0 ⟺ e_{(j−1)/2}(πP) = 0`, and then `cert(T) = e_{(j+1)/2}(πP)`
+
+— *verbatim the rung-2 middle-pencil problem at order `n/2`* (`|πP| = h/2 − 2`). With `f = h −
+m/2 + 1` free cells: `|ℱ^{(1)}_n| = 4\binom f2|ℱ_{n/2}|`, `image(t{=}1)_n = Bad_{n/2}` **as sets**
+under `ℤ[ζ_{n/2}] ↪ ℤ[ζ_n]`, `fibre(1)_n = 4\binom f2·fibre_{n/2}`. `[M]` exact at `n = 16, 32`:
+families `240`, `70{,}560`; images `4`, `36` (verified as literal sets); fibres `60.000`,
+`1960.000`. **The abundance mechanism with nothing left over**: the free placement of the unpaired
+pair is invisible to both functionals. *The recursion contracts* — `image(t{=}1) = Bad_{n/2} ≪
+Bad_n` (36 of 15,900), so the self-similar stratum is negligible and the census mass sits in the
+strata that are **not** copies. ⟨R470⟩
+
+**B64 · The fibre profile, and the correction of the abundance framing** `[M exhaustive; P for the
+two ends]` Exact at `n = 8, 16, 32` (`experiments/prize_round470_stratum_fibres.c`). At `n = 32`
+(`|ℱ| = 723{,}280`, `|Bad| = 15{,}900`, `g = 8`), by stratum `t = 0…7`: family `11440, 70560,
+299648, 280960, 41728, 11776, 7168, 0`; image `2004, 36, 3476, 4564, 4808, 1440, 896, 0`; fibre
+`5.71, 1960, 86.2, 61.6, 8.68, 8.18, 8.000, —`.
+> **Fibre is decreasing in `t`; the family peaks in the middle; `fibre = g` exactly at the deep end
+> and the top stratum is empty.** So `|Bad| ≤ Σ_t|ℱ^{(t)}|/fibre(t)` is **one trade-off along the
+> carry grading**, and the two horns of B31/item 31 are its two ends, not alternatives.
+
+This **corrects R453's positive half**: binding is not the wrong target because it is false — at the
+deep end it is a *theorem* (`fibre = g` on the nose) — but because it is an *evaluation*. And
+abundance is not the replacement: it exists only where the family is large. Measured, the deep
+strata `t ≥ 4` hold 8.4 % of the family and **44.9 % of the bad set**, the crystal 1.6 % and 12.6 %:
+**the census is dominated by the strata where the certificate is rigid**, which need a *family*
+bound. Budget consequence: `|Bad|/image(t{=}0) = 2^{0}, 2^{0.85}, 2^{2.99}`, so with R453's
+`|Bad|/crystal` drift both routes put the rung-2 middle pencil **over** the allowance at `n = 256`
+(`2^{127.96}` and `2^{129.4}` against `2^{127}`) ⟹ **`a^* ≥ 3` at the instance** `[two/three-point
+extrapolation — a bracket, not a determination]`. ⟨R470⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are

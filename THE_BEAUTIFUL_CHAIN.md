@@ -1,14 +1,16 @@
 # THE BEAUTIFUL CHAIN — the proof as it wants to be written
 
-**Revision 2 — 2026-08-24.** The distillation of rounds R431–R469: the most elegant, elementary
+**Revision 3 — 2026-08-24.** The distillation of rounds R431–R470: the most elegant, elementary
 form the proof chain has reached, with what is proved, what is measured, and what remains.
 Statuses are honest; nothing here outruns `CHAIN_PAPER.md` (the forward-only spine) or `CHAIN.md`
 (the ledger with provenance). **The prize is not proved.**
 
-> **Revision 2 corrects revision 1's headline.** R453 showed that *binding is an attack statement,
-> not a safety one*: `|Bad| = |ℱ_j|/⟨	ext{fibre}⟩` exactly, so an upper bound on the census needs a
-> **lower** bound on fibres. Safety therefore requires collision **abundance**, and the fold
-> supplies it. Revision 1's §0 is superseded accordingly.
+> **Revision 2 corrected revision 1's headline** — binding is an *attack* statement, not a safety
+> one: `|Bad| = |ℱ_j|/⟨fibre⟩` exactly, so an upper bound on the census needs a **lower** bound on
+> fibres. **Revision 3 corrects revision 2's body.** R470 measured the fibre stratum by stratum and
+> found it *falls* to the symmetry orbit exactly at the deep end — where 45 % of the bad set lives.
+> So abundance is not the safety mechanism either; the **carry grading** is, and the two are its
+> two ends. The headline stands; the paragraph under it is replaced.
 
 ---
 
@@ -17,13 +19,23 @@ Statuses are honest; nothing here outruns `CHAIN_PAPER.md` (the forward-only spi
 > **FRI is sound at capacity if and only if its own fold collapses more than it creates:** the
 > builder's reachable set, counted at the verifier's resolution, must fit the allowance.
 
-Exactly, for a binomial line, `|Bad| = |ℱ_j| / ⟨	ext{fibre}⟩`. The attack half lower-bounds what a
-prover can build; the safety half needs the *fibres to be large* — so the protocol is safe not
-because its fold is collision-resistant but because it is **collision-rich in a controlled way**.
-The mechanism is exact: on the minimal stratum the certificate factors through the fold, so every
-configuration sharing a folded image collides. The problem remains self-referential in the most
-satisfying way — the protocol's security at its hardest radius is the collapse structure of its own
-hash.
+Exactly, for a binomial line, `|Bad| = |ℱ_j| / ⟨fibre⟩` — and the honest form of that is graded by
+the carry index `t` (how much of the configuration is *pairs*, which fold up, versus *singles*,
+which stay):
+
+> ### `|Bad| ≤ Σ_t |ℱ^{(t)}| / \text{fibre}(t)`, with **fibre falling** in `t` and the **family peaked** in the middle.
+
+The verifier's resolution is set by the **width** of the band the stratum presents. Where the width
+is 0 or 1 the band divides out and the certificate cannot see the configuration at all — the
+`t = 1` stratum *is* the whole problem one octave down, proved exactly, with the free placement of
+the unpaired pair invisible to both the condition and the certificate. Where the width is large the
+certificate sees everything, the fibre is the symmetry orbit and nothing more — and there the
+families are small, ending in a top stratum that is **empty** because pair-free vanishing sums do
+not exist. Safety is neither collision-resistance nor collision-richness: it is that **these two
+regimes leave no room in between**, which is a statement about one grading of one tree.
+
+The self-reference is unchanged and still the best part: the protocol's security at its hardest
+radius is the collapse structure of its own hash, read at its own resolution.
 
 ## 1. The objects, each in one line
 
