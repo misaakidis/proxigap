@@ -1197,6 +1197,31 @@ reformulation for §3–4]` The right theory for a **rooted** tree is self-simil
   radius **is** the contraction coefficient, a standard invariant rather than a fitted slope; and the
   owed safety bound is the standard contraction certificate (one common norm). ⟨R481⟩
 
+**B80 · Group vs semigroup, Young–Deruyts, and modular invariant theory** `[P for §1,§4;
+correction for §2; identification for §3]`
+- **§1** `Aut(T)` and the rotations act invertibly; the **fold does not** (2-to-1). They intertwine by
+  `π ∘ ρ_a = ρ_{2a} ∘ π`, so the tower carries `ℤ/2^ν ⋊ ℕ` with `ℕ` acting by **doubling** — nilpotent
+  on `ℤ/2^ν`, which is why the tower has finite depth. A **semigroup action does not partition**:
+  group orbits are an equivalence, semigroup fibres only a preorder.
+- **§2 — this CORRECTS B79.** Abundance is not purely a subgroup phenomenon. Group collisions are
+  **within** a stratum (rotations preserve the carry grading); semigroup collisions are **across**
+  strata (the fold does not). `[M]` at `n = 32`: of 15,900 certificate classes, **1,084 (6.8 %)**
+  occur in more than one stratum. So B79's subgroup framing covers ~93 % of the phenomenon and is
+  *not* a complete account; the residue has a non-group mechanism.
+- **§3** R477/B72's descent — `e_j(T)` (an invariant of `m` points) rewritten via invariants of `u`
+  and `p_1 = (m−u)/2` points, with `u+p_1 = (m+u)/2 ≤ m` — is a **Young–Deruyts development**:
+  reduce the number of arguments, terminate in a canonical form. B71's uniqueness is then a
+  **straightening law**: *the carry tree is the standard form of the invariant*, which is exactly what
+  B78's automaton needs its states to be.
+- **§4** The group has order `2^ν` and the residue characteristic is 2, so we are in **modular
+  invariant theory**: (a) `|G|` is not invertible mod `𝔮`, so **there is no Reynolds operator** — no
+  averaging map onto invariants exists *as algebra*. This is the standing rule R7 as a theorem. And
+  (b) mod `𝔮` every root of unity is 1, so **the group acts trivially on the residue field** and
+  residue invariant theory is vacuous — which is "the first digit is blind" (B71/B77) with a one-line
+  reason: *in the residue field the group is trivial.* Together: the hardest corner of invariant
+  theory, and a structural explanation for why only exact 2-adic identities have ever decided
+  anything here. ⟨R482⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
