@@ -1,21 +1,29 @@
 # THE BEAUTIFUL CHAIN — the proof as it wants to be written
 
-**2026-08-20.** The distillation of rounds R431–R449 and `CHAIN.md` (revisions a–r): the most
-elegant, elementary form the proof chain has reached, with what is proved, what is measured, and
-the one membrane that remains. Statuses are honest; nothing here outruns `CHAIN.md`, which stays
-the ledger of record. **The prize is not proved.**
+**Revision 2 — 2026-08-24.** The distillation of rounds R431–R469: the most elegant, elementary
+form the proof chain has reached, with what is proved, what is measured, and what remains.
+Statuses are honest; nothing here outruns `CHAIN_PAPER.md` (the forward-only spine) or `CHAIN.md`
+(the ledger with provenance). **The prize is not proved.**
+
+> **Revision 2 corrects revision 1's headline.** R453 showed that *binding is an attack statement,
+> not a safety one*: `|Bad| = |ℱ_j|/⟨	ext{fibre}⟩` exactly, so an upper bound on the census needs a
+> **lower** bound on fibres. Safety therefore requires collision **abundance**, and the fold
+> supplies it. Revision 1's §0 is superseded accordingly.
 
 ---
 
 ## 0. What the prize is, in one sentence
 
-> **FRI is sound at capacity if and only if its own fold, used as a commitment, is binding up to
-> its symmetries.**
+> **FRI is sound at capacity if and only if its own fold collapses more than it creates:** the
+> builder's reachable set, counted at the verifier's resolution, must fit the allowance.
 
-The attack half lower-bounds what a prover can build; the safety half upper-bounds it by what a
-verifier can distinguish; the census is *the builder's reachable set counted at the verifier's
-resolution*. The problem is self-referential in the most satisfying way: the protocol's security
-at its hardest radius is exactly the collision structure of its own hash.
+Exactly, for a binomial line, `|Bad| = |ℱ_j| / ⟨	ext{fibre}⟩`. The attack half lower-bounds what a
+prover can build; the safety half needs the *fibres to be large* — so the protocol is safe not
+because its fold is collision-resistant but because it is **collision-rich in a controlled way**.
+The mechanism is exact: on the minimal stratum the certificate factors through the fold, so every
+configuration sharing a folded image collides. The problem remains self-referential in the most
+satisfying way — the protocol's security at its hardest radius is the collapse structure of its own
+hash.
 
 ## 1. The objects, each in one line
 
@@ -24,12 +32,13 @@ at its hardest radius is exactly the collision structure of its own hash.
   (C19 — one axiom, three faces, each powering a third of the chain).
 - **Certification is one convolution**: the syndrome of a word is a coefficient window of
   (word × error locator), and configurations are **divisors of `x^n − 1`** (A9).
-- **The answer point is `codim 2`** — a line always meets a hyperplane and generically misses a
-  codimension-2 subspace — derived independently by geometry, by Lucas (`m = 2^t − 2` is where
-  the binomials turn odd), and by dynamics (`a = 2` is the fold's unique attracting fixed
-  point). The prize's own parameters (`ε* = 2^{−128}`, `|𝔽| < 2^{256}`, one live 2-power length)
-  are *derived*, not assumed: the collapse and census walls bind together exactly at `E = Q/2`,
-  and the band holds one octave.
+- **The answer point is `a^* = max(2, \text{least rung whose census fits})`.** Geometry, Lucas and
+  the fold's fixed point all give `codim 2` as a *lower* bound — safety is *conceivable* only from
+  rung 2 — while the **census decides the value**. Rung 2 is marginal at the instance (`2.85` bits,
+  and the measured census drifts `+1.1` bits per doubling), and each rung of ascent buys one
+  *level* of descent, so the fallback rung 3 carries ~60 bits of room. The prize's own parameters
+  (`ε* = 2^{−128}`, `|𝔽| < 2^{256}`, one live 2-power length) are *derived*, not assumed: the
+  collapse and census walls bind exactly at `E = Q/2`, and the band holds one octave.
 
 ## 2. The five mechanisms — everything in the chain is an instance of one of these
 
@@ -105,19 +114,32 @@ soundness and this census are cokernel statements about one object.
                      exceptions = poles                                              [P]
  7  ONE IMPOSSIBILITY  Kronecker: symmetries are exactly the valuation-neutral
                      moves; binding is the product formula                           [P]
- 8  ONE RECURSION    every tie renormalizes (descent, quotient, surgery);
-                     the census is a closed recursion, never an enumeration         [route]
- 9  ONE MEMBRANE     the flatness problem: collisions/accidents must force
-                     archimedean neutrality — where O1 and O2 are one question      [O]
+ 8  ONE RECURSION    two telescopes — building halves the level and pays siblings,
+                     verifying halves index and level and pays increments; the
+                     free-image law J(M) ≈ 2^M/(2M) fixes the minimal stratum      [P]
+ 9  ONE SQUEEZE      both ends of the strata are closed — origin end proved
+                     (crystal, descent, square stratum), horizon end empty and
+                     half of it proved — leaving a finite middle interval with a
+                     bounded budget (2^{7.0} at the instance)                       [O]
 10  ONE CERTIFICATE  the named prime — per-instance by necessity (the admissible
-                     primes are exactly the rigidity-free ones)                     [decidable]
+                     primes are exactly the rigidity-free ones), with the flatness
+                     membrane as its boundary                                       [decidable]
 ```
 
-Lines 1–7 are proved. Line 8 is assembled from proved parts. Lines 9–10 are the prize.
+Lines 1–8 are proved. Line 9 is the census — a bounded, two-sided squeeze. Line 10 is the prime.
 
-## 6. The membrane
+## 6. The squeeze, and the membrane
 
-Everything open converges on one elementary question:
+**The census (line 9).** The strata run from fully paired (the crystal) to fully pair-free, and
+*both ends are now closed*: the origin end exactly (crystal count, descent recursion, and total
+sibling collapse on the square stratum), the horizon end empty by measurement — 0 of 1,966,080 at
+`n = 32` — and proved outright whenever the missing cells lie at odd 2-adic distance, at **every**
+pencil. What is left is a finite interval of middle strata against a bounded budget: at the instance
+the minimal stratum contributes `2^{119.98}`, so the rest may contribute at most `2^{7.0}`. Not an
+asymptotic — a squeeze, with the sharpest open statement being a *depth* question on a
+two-parameter explicit object.
+
+**The membrane (line 10).** The prime's question converges on one elementary statement:
 
 > **A bounded algebraic object that is valuation-neutral at every place is torsion.**
 
@@ -149,13 +171,24 @@ membrane decides — the architecture is falsifiable, two-sided, and honest.
    full or by the chain's own measurements. R2/R5/R6/R7 are not etiquette; they are the immune
    system, and twice they converted an error into the next theorem (the universal product law;
    the exact recursion).
-7. **The problem is its own instrument.** The fold that defines FRI is the Frobenius that
+7. **Safety is collapse, not resistance.** The census is a quotient, so the theorem needs the fold
+   to *lose* information — and it does, structurally: the certificate cannot see inside a cell
+   (antipodal pairs annihilate its weights), so cell-internal structure is invisible and collides.
+   The one place conditions are lost is the minimal stratum; everywhere else the Merkle step is
+   rank-maximal by pair-freeness.
+8. **Both ends are easier than the middle, and the fold swaps them.** Fully pair-free at one level
+   is nearly fully paired at the next, so a proof at either end transports to the other; the
+   equator is hard because it is the *root certificate* — the longest path — not because it is
+   weak.
+9. **The problem is its own instrument.** The fold that defines FRI is the Frobenius that
    collapses the domain, the Merkle tree that carries the digits, the filter bank that verifies,
    and the renormalization that closes the induction. Nothing external was ever needed — the
    prize question, pushed hard enough, answers in its own vocabulary.
 
 ---
 
-*Ledger of record: `CHAIN.md` (B1–B61, C1–C19, O-list). Derivations: `notes/PRIZE_PROOF_ROUND431`
-through `ROUND449`. Machine evidence: exhaustive and exact at `n = 16, 32`, every corpus number
-reproduced. The prize is not proved; the membrane is named.*
+*Spine: `CHAIN_PAPER.md` (forward-only, 69 items + revisions). Ledger with provenance: `CHAIN.md`.
+Derivations: `notes/PRIZE_PROOF_ROUND431` through `ROUND469`. Machine evidence: exhaustive and exact
+at `n = 16, 32`, plus `J_8(32,15) = 66{,}581{,}060` over all 565,722,720 subsets and the horizon end
+at 1,966,080 configurations; every corpus number reproduced. The prize is not proved; the census is
+a bounded squeeze and the prime is one certificate.*
