@@ -7,6 +7,24 @@ collisions inverts here**. Nothing new is claimed; this is the reader's bridge o
 
 ---
 
+## 0′. The one-page dictionary (see also `notes/PRIZE_PROOF_ROUND472_20260824.md` §1)
+
+| our term | [ABF26] / standard term |
+|---|---|
+| configuration `T` | the **error support** `T = ℒ ∖ S`; **error locator** `V_T(X) = ∏_{α∈T}(X−α)` |
+| family `ℱ` | candidate agreement sets `S` for which the punctured interpolation is **consistent** |
+| certificate | the **forced batching coefficient** `γ` |
+| image / `Bad` | the **bad set** `B ⊆ 𝔽` of Def 4.3; `ε_mca = |B|/|𝔽|` |
+| fibre | the **multiplicity** of `γ` |
+| rung `a` | `a = |S| − k = n(1−ρ−δ)`: the **gap to capacity in coordinates**; `a−1` excess constraints |
+| cell | a **fibre of the FRI fold** `x ↦ x²`, i.e. a sibling pair `{x,−x}` |
+| carry grading `t` | (number of unpaired positions)/2 — the error support's **symmetry type under negation** |
+| crystal | the **negation-invariant** error supports |
+| horizon | the **last FRI layer** |
+| teleport | the exact **self-reduction** to `RS[𝔽, ℒ², k/2]` |
+| rigidity | `(error support) ↦ (forced γ)` **injective mod `Aut(ℒ)`** |
+| width | the **rank of the stratum's linear condition** (`= t`) |
+
 ## 0. Two different trees, and only one of them is ours
 
 | | the **cryptographic** Merkle tree | the **algebraic** fold tower |
