@@ -1064,6 +1064,21 @@ With `|U| = 2t`: `deg A = t`, **`deg B = t − 1`**, `A² − yB² = V_{ar U}`.
 budget `Σ_b(t_b−1)` is linear in `m` while the census is `≈2^m`, so the poles *are* the census: the
 open item is **the cost of one pole**, and no bound loose by a constant per pole can survive.
 
+**The cost of one pole, paid** `[P + M 10/10]` `(R474)` Three facts about the half-used part `U`
+(`|U| = 2t`, no two elements antipodal): `D_U` is **self-inversive** (`|u| = 1` and `σ_{−1}` is
+Galois), so every root of `B` is on the unit circle at every place — the poles are automatically
+flat; `ε_1(U) ≠ 0` always, since minimal vanishing sums here are antipodal pairs (item 47a) and `U`
+has none; and `v_𝔮` is Galois-invariant, `𝔮` being the unique prime over 2. Hence at `t = 2` the
+condition `ε_1W_{ρ−1} = −ε_4σ_{−1}(ε_1)W_ρ` gives, on taking `v_𝔮`, the **cancellation of `ε_1`**:
+> ### `v(W_{ρ−1}) = v(W_ρ)`, so by the digital theorem the stratum is **empty** unless `C(p,k) ≡ C(p,k+1) (mod 2)`, `p = (m−4)/2`, `k = (j−3)/2`;
+> ### and at `t = 1`, where `B` is a nonzero **constant**, the stratum is **empty** whenever `C(p′,k′)` is odd, `p′ = (m−2)/2`, `k′ = (j−1)/2`.
+
+Both are *descend one level, then apply Lucas*. `[M]` exhaustive: 7/7 pencils at `n = 32`, 3/3 at
+`n = 16`, at both widths. Measured beyond: `\max\{t : ℱ_j^{(t)} ≠ ∅\} = 2^{τ(j)} − 2` with `τ(j)` the
+trailing ones of `j` (C18's invariant, made sharp). **Since `ε_mca` is a maximum over lines, not a
+sum, the census is therefore decided by the single pencil of greatest depth — the all-ones index,
+the equator.** The open item is the mixtures at *one* pencil.
+
 Its differential form is the sign-kernel statement (items 37–41), its integral form the collision
 statement (items 47, 55–56); the list challenge's analogue is the same law with more windows.
 Elementary form, with no combinatorics: **(E1) separation** — the certificate's Newton polygon
@@ -1200,3 +1215,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 67a | B62–B64 | R470 |
 | 67a, 68 | B65, B66 | R471 |
 | 68 | B67 | R473 |
+| 68 | B68, B69 | R474 |

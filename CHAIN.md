@@ -955,6 +955,37 @@ Consequences:
 - **Plan consequence:** do not try to make `t = 2` divide out — it cannot. **Compose**: what one
   level appears to lose, `M_{U'}` transports. The open item becomes *the cost of one pole*. ⟨R473⟩
 
+**B68 · Descend-then-Lucas: the width-1 and width-2 kills** `[P + M 10/10]` Three facts about the
+half-used part `U` (`|U| = 2t`, no two elements antipodal): **(i)** `D_U` is **self-inversive**
+(`e_{2t−i}(U) = ε_{2t}σ_{−1}(ε_i)`, since `|u| = 1` and `σ_{−1}` is Galois), so `A`, `B` are too and
+**every root of `B` lies on the unit circle at every archimedean place** — R473's poles are
+automatically flat; **(ii)** `ε_1(U) ≠ 0` always, since minimal vanishing sums on `μ_{2^ν}` are
+antipodal pairs (item 47a) and `U` has none — **`B` never degenerates**; **(iii)** `v_𝔮` is
+Galois-invariant (`𝔮` unique over 2). Reading condition and certificate at the same index
+`ρ = (m−j−1)/2`:
+> `t = 2`: the condition is `ε_1W_{ρ−1} = −ε_4σ_{−1}(ε_1)W_ρ`; taking `v_𝔮` the `ε_1` terms
+> **cancel** by (ii)+(iii), forcing **`v(W_{ρ−1}) = v(W_ρ)`** with no arithmetic input. With the
+> digital theorem (`e_i ≡ C(p,i) mod 𝔮`): **the stratum is EMPTY unless `C(p,k) ≡ C(p,k+1) (mod 2)`,
+> `p = (m−4)/2`, `k = (j−3)/2`.**
+> `t = 1`: `B = −ε_1` is a nonzero **constant**, so the condition is `W_ρ = 0` outright: **EMPTY
+> whenever `C(p′,k′)` is odd**, `p′ = (m−2)/2`, `k′ = (j−1)/2`.
+
+Both are the same two moves — *descend one level, then apply Lucas*. `[M]` exhaustive and exact:
+**7/7 pencils at `n = 32` and 3/3 at `n = 16`, at both widths.** ⟨R474⟩
+
+**B69 · The depth law, and the census as a single-pencil problem** `[M; t ≤ 2 proved by B68]`
+Exhaustively at `n = 16, 32`, with `τ(j)` = the number of **trailing ones** of `j`:
+> ### `\max\{t : ℱ_j^{(t)} ≠ ∅\} = 2^{τ(j)} − 2`
+
+(`n = 32`: `j = 1,5,9,13 ↦ 0`; `j = 3,11 ↦ 2`; `j = 7 ↦ 6`). This is C18's "the index is a program"
+and R447's family-depth invariant, made **sharp**; B68 proves its `t ≤ 2` cases, and the general case
+is the same two moves iterated (descend `b` levels, Lucas at level `b` — R452's cascade).
+**Consequence:** `ε_mca` is a **max over lines**, not a sum, so the census is decided by the pencil of
+greatest depth — the **all-ones index, i.e. the equator**. Every other pencil is killed above `t = 0`
+(its bad set is then *exactly* the negation-invariant stratum's image, closed form `4, 20, 2004, …`)
+or above `t = 2`. **The open item is no longer "the mixtures at every pencil" but "the mixtures at
+one pencil".** ⟨R474⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
