@@ -1121,6 +1121,26 @@ digit), and `|R|` grows with the 1-bits of `w−1` — at `w = 2^k`, `w−1` is 
 and the criterion almost never fires. It is sharpest at small `w` and blunt exactly where the census
 mass sits, which points to the **second-order profile** (Pascal row `w−2`, weight `e_2(δ)`). ⟨R478⟩
 
+**B77 · The power-sum tower, and the additive picture's blindness** `[P + M 4,752/4,752; §2 a
+negative]` Taking logs, `\log F_T(z) = Σ_r(−1)^{r−1}p_r(T)z^r/r`, and the fold is **diagonal** on
+power sums: a full sibling pair contributes `c^r+(−c)^r`, zero for odd `r` and `2(c²)^{r/2}` for
+even. Iterating:
+> ### `p_r(T) = Σ_{b=0}^{v_2(r)} 2^b·p_{r/2^b}(U_b)` — exact, `v_2(r)+1` terms.
+
+The tower's **product** becomes a **weighted sum**, with the same `2^b` weights as the mass numeral
+`m = Σ_b2^b|U_b|` (B71). Corollaries: *`r` odd ⟹ `p_r(T) = p_r(U_0)`* (the additive form of B62);
+**`p_r(T) ≡ |U_0| (mod 𝔮)` for every `r`** — every Fourier coefficient has the *same* first digit, the
+additive form of B71's blindness; and `v(p_r(T)) = \min_b[b·h + v(p_{r/2^b}(U_b))]`, so **to depth
+`< h` every Fourier coefficient is controlled by `U_0` alone**.
+
+**But the additive picture cannot carry the census** `[P]`: the conditions live in the `e`'s, and
+while `e → p` is integral, `p → e` costs `v_2(r!) = r − s_2(r)` powers of 2, i.e. `(r−s_2(r))·h` in
+`v_𝔮`. At the prize band's middle pencil `r = 63` that is **`57h = 7296` units of valuation, against
+a certificate of valuation `0`** (a `𝔮`-unit, item 15′). The transform's denominators exceed the
+phenomenon by four orders of magnitude, so Fourier/additive methods are blind here — a **sixth
+vacuity-type result**, and a *precision* obstruction rather than a counting one. *The multiplicative
+picture is a necessity, not a habit.* ⟨R479⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
