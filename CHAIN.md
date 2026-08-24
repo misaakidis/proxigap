@@ -1089,6 +1089,38 @@ the condition vanishes*) — and in general
 the level-down census times **the number of values one bilinear form takes on the constrained
 window**: R473's "cost of one pole" in closed form, and the only factor between the levels. ⟨R477⟩
 
+**B75 · K1's profile: the valuation profile of a pair-free set is Pascal row `w−1`** `[P under a
+stated non-degeneracy hypothesis; M 36,624 sets, 0 violations]` *(the object R477/B73 reduced the
+general depth law to)* **Exact valuation formula** `[P]`: since `1,u,…,u^{h−1}` (`u = x−1`) is a
+`ℤ`-basis and the values `i + h·v_2(c_i)` are pairwise distinct for `i < h`,
+> `v_𝔮(y) = \min_{c_i≠0}(i + h·v_2(c_i))`, `c_i = Σ_k y_k\binom ki` — `O(h²)`, no norms.
+
+**The law.** With `δ_i = u_i − 1`, `D = Σδ_i`, `E_U(z) = (1+z)^wΣ_ke_k(δ)(z/(1+z))^k`, so
+`ε_r = Σ_k\binom{w−k}{r−k}e_k(δ)`, and to first order `ε_r ≡ \binom wr + D\binom{w−1}{r−1}`. For `r`
+odd and `w` even `\binom wr` is always **even** (Kummer), so the `k=1` term governs:
+> ### for odd `r`: `v(ε_r) = v(ε_1)` **iff** `\binom{w−1}{r−1}` is odd, else `v(ε_r) > v(ε_1)`.
+
+*The leading-order profile is Pascal's row `w−1`, and its tie pattern is that row mod 2 — a slice of
+the same Sierpiński gasket that is the census's first digit (B71).* Tie sets
+`R := \{i : \binom{w−1}{2i}\ \text{odd}\}`: `w=2→\{0\}`, `4→\{0,1\}`, `6→\{0,2\}`,
+`8→\{0,1,2,3\}`, `10→\{0,4\}`, `12→\{0,1,4,5\}`. `[M]` exhaustive at eight `(n,w)` settings
+including the law's non-obvious `w = 8` all-tie prediction. ⟨R478⟩
+
+**B76 · The general kill** `[P modulo B75; M 0 false positives / 58 strata]` A vanishing sum attains
+its minimum valuation twice; by B75 the `ε`-valuations are minimal exactly on `R`, and by the digital
+theorem `v(e_s(T_1)) = 0 ⟺ \binom{p_1}{s}` odd. Every other term is strictly larger. Hence
+> ### if **exactly one** `i ∈ R` has `\binom{p_1}{j_1−i}` odd, then `ℱ_j^{(t)} = ∅`
+
+(`p_1 = (m−w)/2`, `j_1 = (j−1)/2`). **Subsumes B68 verbatim**: `w=2` gives `R=\{0\}` and the
+criterion "`\binom{p_1}{j_1}` odd ⟹ empty"; `w=4` gives `R=\{0,1\}` and "exactly one of
+`\binom{p_1}{j_1},\binom{p_1}{j_1−1}` odd ⟹ empty". One criterion, **every** symmetry type, pencil
+and length, from two Lucas evaluations, no arithmetic hypothesis, no genericity. `[M]` 58 strata at
+`n = 16, 32`: **0 false positives**, emptiness caught in 32 of 46.
+**Honest limits:** *sufficient, not necessary* (misses 14 empties whose emptiness lives in a deeper
+digit), and `|R|` grows with the 1-bits of `w−1` — at `w = 2^k`, `w−1` is all-ones, `R` is everything
+and the criterion almost never fires. It is sharpest at small `w` and blunt exactly where the census
+mass sits, which points to the **second-order profile** (Pascal row `w−2`, weight `e_2(δ)`). ⟨R478⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
