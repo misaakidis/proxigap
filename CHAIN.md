@@ -1045,6 +1045,50 @@ readout survives exactly `τ(j)` descents and each descent doubles the depth it 
 the most iterations of the same move* (R447's principle, iteration count named). B70's norm/reality
 dichotomy dissolves into level-1 shadows of this one formula. ⟨R476⟩
 
+**B72 · The general descent identity — both halves in one line** `[P + M 2824/2824]` With
+`T = 𝒫 ⊔ U_0`, `u = |U_0|` even, `T_1 = π𝒫`, `p_1 = (m−u)/2`, `ε_i = e_i(U_0)`, `L = u/2 − 1` and
+`j_1 = (j−1)/2`:
+> ### `e_j(T) = (−1)^{j+j_1+1}Σ_{i=0}^{L}(−1)^iε_{2i+1}(U_0)e_{j_1−i}(T_1)`
+> ### `e_{j+1}(T) = (−1)^{j+j_1}Σ_{i=0}^{L+1}(−1)^iε_{2i}(U_0)e_{j_1+1−i}(T_1)`
+
+Two windows on the **same** level-1 configuration, lengths `L+1` and `L+2`, weighted by the **odd**
+and **even** symmetric functions of the half-used set — B62's parity separation with every index and
+sign pinned. The certificate's window is the condition's extended by one at the top, which is why
+*MCA at gap `a` is the list problem at gap `a−1`*. `[M]` exact at `n = 16, 32`, 2824 `(T,j)` pairs.
+Specialises to B63 (`u = 2`: `ε_1 ≠ 0` ⟹ `e_{j_1}(T_1) = 0`, certificate `= ±e_{j_1+1}(T_1)`) and to
+B68/B70 (`u = 4`). ⟨R477⟩
+
+**B73 · Why exactly `τ(j)` descents, and the `j = 1` kill** `[P]` Mod `𝔮`, `D_{U_0} ≡ (X+1)^u`, so
+the odd polyphase half satisfies `B ≡ Σ_{i\ odd}C(u,i)y^{(i−1)/2}`; for `u` **even** Kummer makes
+every `C(u,\text{odd})` even, hence
+> ### `B ≡ 0 (mod 𝔮)` — **an odd readout index is digitally blind**, while an even one reads `A ≢ 0`.
+
+So while the index is odd the first digit carries nothing and one must descend, and the index halves
+as `j ↦ (j−1)/2`, stripping one trailing 1: **the first even index arrives after exactly `τ(j)`
+descents**, which is the mechanism behind B71's iteration count. Immediate corollary, **all `n`, all
+`u`**: if `j_1 = 0` the condition collapses to `±ε_1(U_0) = 0`, impossible (B68(ii)) — so
+> ### `j = 1` ⟹ every stratum with `u ≥ 2` is empty, at every length. `[P]`
+
+**The general bound reduces to K1** `[O]`: by the ultrametric principle a vanishing sum attains its
+minimum valuation twice, so with `C(p_1,j_1)` odd the stratum is empty unless
+`v(ε_1) ≥ v(ε_{2i+1}) + v(e_{j_1−i}(T_1))` for some `i ≥ 1`. **Everything turns on the `𝔮`-valuation
+profile `\{v(ε_{2i+1}(U_0))\}` of a pair-free set** — `u` numbers, no configuration, no pencil, no
+length. Self-inversivity makes the profile palindromic (`v(ε_{u−r}) = v(ε_r)`), which is exactly why
+`u = 4` ties (`v(ε_3) = v(ε_1)`) and needed B70's ideal argument while `u = 2` kills outright. ⟨R477⟩
+
+**B74 · The image recursion** `[P]` From B72's second line, with `c_1 = ±e_{j_1+1}(T_1)` the
+level-down certificate,
+> ### `cert(T) = c_1 + Σ_{i≥1}(−1)^i(±)ε_{2i}(U_0)e_{j_1+1−i}(T_1)`,
+
+whose correction indices `j_1, j_1−1, …` are **exactly the window the condition constrains**. Hence
+at `u = 2` the correction is `±ε_2e_{j_1}(T_1)` and the condition kills it — recovering B63's
+measured **set** identity with its mechanism visible (*the correction is supported precisely where
+the condition vanishes*) — and in general
+> ### `|Bad^{(u)}| ≤ |Bad(\text{level }1)| · \max_w \#\{⟨\text{even }ε(U_0), w⟩\}`,
+
+the level-down census times **the number of values one bilinear form takes on the constrained
+window**: R473's "cost of one pole" in closed form, and the only factor between the levels. ⟨R477⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
