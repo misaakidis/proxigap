@@ -1049,6 +1049,21 @@ incidence*. For `t ≥ 2` the constrained window is a `(t−1)`-plane, and the w
 
 This is not a count, so no vacuity theorem (item 15′) touches it. ⟨R471⟩
 
+**And the obstruction has a degree** `[P]` `(R473)` Writing `D_U(X) = A(X²) + XB(X²)` for the
+half-used part, the polyphase halves of the full locator are `V_{πP}·A` and `V_{πP}·B`, so the
+condition rides `B` and the certificate rides `A`; one level of descent transports the window pair by
+`M_{U′} = [[A′, zB′],[B′, A′]]` (item 56's matrix), so the tower is the single product `∏_b M_{U_b}`.
+With `|U| = 2t`: `deg A = t`, **`deg B = t − 1`**, `A² − yB² = V_{ar U}`. Hence
+> `t = 1`: `B` is a **unit**, the condition *is* the level-down condition, and
+> `cert = u₁u₂·(	ext{level-down cert})` — item 67a's theorem in two lines, with the leftover a unit
+> that grain absorbs (which is why the image was the level-down bad set *as a set*).
+> `t ≥ 2`: `deg B = t−1 ≥ 1`, and the free ratio that stalls the reduction is a **root of `B`**, at
+> which `V_{ar U}` takes a **square** value.
+
+**Rigidity is uniform in form at every level; only the number of poles, `t−1`, grows.** The pole
+budget `Σ_b(t_b−1)` is linear in `m` while the census is `≈2^m`, so the poles *are* the census: the
+open item is **the cost of one pole**, and no bound loose by a constant per pole can survive.
+
 Its differential form is the sign-kernel statement (items 37–41), its integral form the collision
 statement (items 47, 55–56); the list challenge's analogue is the same law with more windows.
 Elementary form, with no combinatorics: **(E1) separation** — the certificate's Newton polygon
@@ -1184,3 +1199,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 66–69 | C16, B46, B60, O-list | R437, R442, R448 |
 | 67a | B62–B64 | R470 |
 | 67a, 68 | B65, B66 | R471 |
+| 68 | B67 | R473 |

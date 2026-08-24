@@ -928,6 +928,33 @@ every cancellation admits a sign-reversing involution. Set-theoretic form of the
 `ℱ ⊆ ⋂_{b≤d} I_b`, `I_b` = supports whose `b`-th fold contains a full cell — a containment of ideals
 with no counting in it, and the natural Lean target. ⟨R471⟩
 
+**B67 · The window transfer: one matrix carries the whole problem, and the obstruction is
+`deg B = t − 1`** `[P]` *(R447's principle executed: rigidity uniform in form, only the path length
+varies)* From `V_T(X) = V_{πP}(X²)·D_U(X)` and `D_U(X) = A(X²) + X·B(X²)`, the polyphase halves of
+the full locator are `V_{πP}·A` (even) and `V_{πP}·B` (odd), so for odd `j`
+> **condition** `[y^{(j−1)/2}](V_{πP}B) = 0`; **certificate** `[y^{(j+1)/2}](V_{πP}A)`
+
+— *the condition rides `B`, the certificate rides `A`* (B62 with the windows named). Decomposing the
+window as well, `B = B_e(y²)+yB_o(y²)`, one level of descent sends
+`(B_e,B_o) ↦ M_{U'}(B_e,B_o)` with **`M_{U'} = [[A′, zB′],[B′, A′]]`** — B61's polyphase matrix, now
+transporting the *window pair*; the tower is the single product `∏_bM_{U_b}` (R447 §3's "one
+matrix"). Degrees: `deg A = t`, **`deg B = t−1`**, and `A² − yB² = V_{\bar U}` (Pell, B49).
+Consequences:
+- **`t = 1` ⟹ `B` is a nonzero constant, i.e. a unit** ⟹ the condition *is* the level-down
+  condition and `cert = e₂·(\text{level-down cert})` — **B63 in two lines**, and the leftover
+  `e₂ = u₁u₂` is a *unit*, so by grain (item 27) it permutes the level-down bad set: this is why
+  R470's measured **set** identity holds and why the `4\binom f2` placements are invisible.
+- **`t ≥ 2` ⟹ `deg B = t−1 ≥ 1`**: the "free ratio `e₁:e₃`" that stalls the recursion is exactly a
+  **root of `B`**. Rigidity is uniform in form; only the **number of poles**, `t−1` per level, grows.
+  At a root `y₀` of `B`, `V_{\bar U}(y₀) = A(y₀)²` — **the folded half-used locator takes a square
+  value** (the quadratic phenomenon of B40).
+- **Calibration:** the pole budget `Σ_b(t_b−1) ≤ m/2 − ν` is *linear in `m`* (≤ 55 at the band) while
+  the census is `≈2^{m}` — one bit per error position. **The poles are not a correction term, they
+  are the census**, which is the structural reason no coarse bound can work (the vacuity theorems)
+  and why progress has always come from exact identities.
+- **Plan consequence:** do not try to make `t = 2` divide out — it cannot. **Compose**: what one
+  level appears to lose, `M_{U'}` transports. The open item becomes *the cost of one pole*. ⟨R473⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
