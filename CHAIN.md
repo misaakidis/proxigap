@@ -894,6 +894,40 @@ bound. Budget consequence: `|Bad|/image(t{=}0) = 2^{0}, 2^{0.85}, 2^{2.99}`, so 
 (`2^{127.96}` and `2^{129.4}` against `2^{127}`) ⟹ **`a^* ≥ 3` at the instance** `[two/three-point
 extrapolation — a bracket, not a determination]`. ⟨R470⟩
 
+**B65 · Every stratum is an incidence variety** `[P; two lines from B62]` At grading `t` write the
+carry word's two polyphase halves and the base's level-down window:
+`ν(U) = (e_1,e_3,…,e_{2t−1})(U) ∈ 𝔽^t` (sign isotypic), `η(U) = (e_0,e_2,…,e_{2t})(U) ∈ 𝔽^{t+1}`
+(trivial isotypic), `w(P) = ((−1)^{(j−i)/2}e_{(j−i)/2}(πP))_{i\ odd} ∈ 𝔽^t`. Then B62 is exactly
+> **family** `⟨ν(U), w(P)⟩ = 0`; **certificate** `cert = e_{(j+1)/2}(πP) + ⟨η(U)_{≥2}, w(P)⟩`.
+
+So `ℱ^{(t)}` is the classical **incidence variety** `\{ν ⊥ w\} ⊆ ℙ^{t−1}×(ℙ^{t−1})^∨` (a
+`ℙ^{t−2}`-bundle, codimension 1), and `Bad^{(t)}` is the image of one functional on its edge set.
+**`t = 1` is the degenerate case**: the ambient is `ℙ⁰`, orthogonality forces the base datum to
+*vanish*, and the correction term dies with it — which is precisely B63. **`t ≥ 2`**: the constrained
+window is a `(t−1)`-dimensional hyperplane and the correction survives, so the open census is exactly
+> *how far does `⟨η(U), w⟩` move as `w` ranges over `ν(U)^⊥`?*
+
+— equivalently, since `D_U(z) = η_U(z²) + zν_U(z²)` is the polyphase decomposition of B61 with
+`\det M_U = η² − yν² = V_{\bar U}(y)`: **how much can the even half of a carry word vary with its odd
+half pinned** — the Pell/continued-fraction step of B49/B61/R468, now attached to the right index.
+*Strata = widths = incidence varieties = polyphase pairs = Pell solutions: one object.* ⟨R471⟩
+
+**B66 · One nilpotent runs both sides; the ideal lattice is a chain** `[P, restatement]` In char 2
+Frobenius gives `(x−1)^{2^i} = x^{2^i}−1`, so with `u = x−1` the support side is
+`𝔽₂[ℤ/n] = 𝔽₂[u]/(u^n)` — **local**, one nilpotent direction — and `1 + σ_{2^i} = u^{2^i}`: *the
+antipodal involution is a power of the fundamental nilpotent, and the fold tower IS the `u`-adic
+filtration sampled at the dyadic exponents.* The carry grading is `u`-divisibility
+(`t = 0 ⟺ u^h \mid 1_T`), refined by the totally ordered `ord_u(1_T)`. The same `u` is the
+uniformizer on the value side (`𝔮 \mid 2` totally ramified), so **support and value sides are one
+filtration; smoothness = the group algebra is local.** Corollaries: (i) the ideal lattice is the
+**chain** `R ⊃ uR ⊃ ⋯`, so the Möbius function is a first difference and *every inclusion–exclusion
+telescopes* — the precise content of "the ultrametric is a strong antichain", and the reason the
+chain's arguments are recursions in `k`, never poset sums; (ii) by item 47a the algebraic matroid of
+`μ_{2^k}` is a **partition matroid** (all circuits of size 2), so every relation is a matching and
+every cancellation admits a sign-reversing involution. Set-theoretic form of the census:
+`ℱ ⊆ ⋂_{b≤d} I_b`, `I_b` = supports whose `b`-th fold contains a full cell — a containment of ideals
+with no counting in it, and the natural Lean target. ⟨R471⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
