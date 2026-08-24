@@ -1141,6 +1141,38 @@ phenomenon by four orders of magnitude, so Fourier/additive methods are blind he
 vacuity-type result**, and a *precision* obstruction rather than a counting one. *The multiplicative
 picture is a necessity, not a habit.* ⟨R479⟩
 
+**B78 · The census is a weighted walk in a finite graph, and its drift is a joint spectral radius**
+`[P for §1–§2; reformulation for §4]` *(executing "building and verifying act together on every
+rung")* At each rung R477's identity supplies exactly two things — **verify**, the constraint
+`Σ_i±ε_{2i+1}(U_b)e_{j_b−i}(T_{b+1}) = 0`, and **build**, the free choice of `U_b` — acting on the
+same data, so the rung's operator is their **product**:
+> ### `M_d =` (constraint projector) ∘ (multiplicity weight), one per digit `d` of `j`, and the census is `u^⊤M_{d_1}⋯M_{d_ν}v`.
+
+The digits are the pencil index's because one descent sends `j ↦ (j−1)/2` (B73). **The state space is
+finite, and that is exactly the width law** (item 30: the band width flows to the attractor
+`ω^* ∈ \{2t,2t+1\}`) — so the tower is a **finite automaton reading the binary digits of `j`**, and
+the census a weighted walk in its transition graph. Three classical theorems then apply:
+- **Christol**: a series over `𝔽_2` is algebraic over `𝔽_2(x)` iff its coefficients are 2-automatic.
+  Every mod-2 datum here is 2-automatic (Lucas, B75's tie set, B76's criterion, `τ(j)`), so **the
+  census's mod-2 pattern is algebraic of bounded degree** — precisely the "one object with a degree"
+  the BCIKS transfer ranked first, supplied free in the digital frame.
+- **Furstenberg–Deligne**: Pascal mod 2 is the coefficient array of the *rational* `1/(1−x(1+y))`,
+  and coefficient extraction is a **diagonal**; diagonals of rational series are algebraic.
+- **Allouche–Shallit**: counts are not automatic but are **2-regular** — a matrix product over
+  digits, which is §1's shape.
+
+**The payoff** `[reformulation]`: a 2-regular sequence's `\log` grows linearly in the number of
+digits with slope `\log_2ρ_{JSR}(\{M_0,M_1\})`. The chain's central empirical quantity is exactly a
+per-digit slope — the **`+1.11` bits per doubling** of R453. So *the census drift is
+`\log_2` of a **joint spectral radius** of an explicit finite matrix family.* Consequences: the
+extrapolated bracket becomes an intrinsic **computation** (JSR is approximable from both sides); **a
+lossy upper bound suffices** at the answer rung, where there are tens of bits of room; and this is
+**not blocked by the vacuity theorems**, which forbid rate estimates on the *field* objects
+(marginally stable) — these are the **counting** matrices, nonnegative integers with a genuine rate.
+*The arithmetic is neutral; the combinatorics is not.* Owed: write the matrices (finite bookkeeping),
+exhibit one common norm in which each `M_d` contracts (= safety, lossy), and a periodic product
+realising the lower bound (= the attack, a construction). ⟨R480⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
