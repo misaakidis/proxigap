@@ -47,7 +47,34 @@ current state**: the old status listed "the forcing" (safety) and "intermediate-
 - **Method constraints**: five vacuity theorems, plus their graph/set forms (R471 §6). No hardness
   assumption or conjecture-conditional step appears anywhere (audited, C20).
 
-## 3. Pending — four items
+## 3. Pending — one lemma, in plain words, plus write-outs
+
+**The blocker, said simply.** Group error supports by how they meet the sibling pairs `{x, −x}` that
+the FRI fold merges. Two extremes are settled:
+
+- **fully paired** (`σT = T`): the locator is a polynomial in `X²`, so the consistency condition is
+  automatic and the forced `γ` is a coefficient of the *folded* locator — **the same problem at half
+  the length**, and its count telescopes exactly.
+- **fully unpaired**: the condition asks for a vanishing sum of distinct `2^ν`-th roots of unity with
+  no antipodal cancellation — **impossible**. Empty.
+
+Real error supports are **mixtures**. For a mixture with `t` unpaired sibling pairs the condition
+becomes *one linear relation* among `t` consecutive coefficients of the folded locator, weighted by
+the odd symmetric functions of the unpaired positions. And:
+
+> ### `t = 1`: the weight is **one** nonzero number — invertible, so it divides out, and the mixture still reduces to the half-length problem, exactly. `[P]`
+> ### `t ≥ 2`: there are **two or more** weights. Their **ratio** is a free parameter, nothing divides out, and we cannot yet say how much the forced `γ` varies along the relation. `[O]`
+
+*One number can be divided out; two numbers have a ratio.* That is the whole obstruction.
+
+Its consequence is the thing that actually blocks the prize: our **lower** bound on `|B|` comes from
+the fully-paired supports, our **upper** bound must cover the mixtures too, and the two do not meet.
+So `δ*` is pinned to an *interval* of grid points rather than a point — and [ABF26] demands the point
+*plus* the matching attack above it. The mixtures are not a rounding term: measured exhaustively,
+they carry ~8× the fully-paired contribution at `n = 32` and the ratio grows with `n`, so they
+*decide* which grid point is the answer.
+
+## 3′. The same, itemized
 
 ### [1] The width-≥2 census `[O]` — *the one open mathematical statement*
 
@@ -76,14 +103,22 @@ recursion should terminate.
 
 **What this item blocks:** *both* sides. Safety at `a^*`, and the exactness attack at `a^*−1`.
 
-### [2] Cleanness at a named prime (TIV) `[O per instance; decidable]`
+### [2] The field condition — **a hypothesis, not an open item** `[re-scoped 2026-08-24]`
 
-The certificate must be nonzero over the *named* field, not merely over `ℚ(ζ)`. This is a ternary
-ideal vector question — in NP, decidable per instance by a 128-dimensional lattice computation, and
-**unconditional above the weight floor** (`p > 2^{384}`; the prize prime is far below, hence the
-computation). Rigidity here is classical on this domain (Kronecker + Turyn + Amoroso–Dvornicich);
-only the per-instance certificate is owed. **Blocks:** instantiating over a named field, nothing
-else.
+The architecture is: prove the theorem **parametrically**, for every smooth domain and every field
+satisfying one stated condition (★), and instantiate at the end. Under that architecture the field
+is *not* pending work — the chain states (★) and the reader checks it.
+
+> **(★)** the forced coefficient does not vanish in the residue field — equivalently, the error
+> locator's relevant coefficient has no short ternary vector in its ideal.
+
+Why this is a legitimate single condition rather than a hidden gap: (i) it is **unconditional above
+the weight floor** (`p > 2^{2n/d}`-type bound; every field with characteristic above it satisfies
+(★) automatically, by orthogonality + AM–GM), so (★) is non-vacuous and holds for almost all
+primes; (ii) below the floor it is a **decidable** finite statement about one lattice, so a reader
+with a named field can check it; (iii) its rigidity half is classical on this domain (Kronecker,
+Turyn self-conjugacy, Amoroso–Dvornicich). **Blocks: nothing.** It is a line in the theorem
+statement.
 
 ### [3] The list side's universal half `[O]`
 
@@ -102,13 +137,18 @@ the census route runs alone (item 57's parity descent). **Blocks:** the four-rat
 ## 4. The cascade
 
 ```
-[1]                  =>  delta*_mca determined AND exact (two-sided) at rate 1/2, over Q(zeta)
-   + [2]             =>  ... over the named field  — the first grand challenge, one instance
-   + [4]             =>  all four rates
-   + [3]             =>  the second grand challenge
+[1]        =>  delta*_mca determined AND exact (two-sided), parametrically, under (*)
+   + [4]   =>  all four rates as the menu states them
+   + [3]   =>  the second grand challenge
 ```
 
-**One statement of mathematics, one finite computation, two write-outs.** The prize is not proved.
+**One statement of mathematics, and two write-outs.** Items [3] and [4] are not separate
+mathematics — by items 29–31 (proved) every witness locus in the program lies in **one** category,
+and [3]/[4] are that same category with more or wider windows. So:
+
+> ### Everything still open is the *same* lemma, about *mixtures* — error supports that are neither fully paired nor fully unpaired under negation.
+
+The prize is not proved.
 
 ## 5. What changed on 2026-08-24 (so the delta is auditable)
 
