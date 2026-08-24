@@ -1173,6 +1173,30 @@ lossy upper bound suffices** at the answer rung, where there are tens of bits of
 exhibit one common norm in which each `M_d` contracts (= safety, lossy), and a periodic product
 realising the lower bound (= the attack, a construction). ⟨R480⟩
 
+**B79 · Group actions on the tree: the odometer, and abundance as a subgroup** `[P for §1–2;
+reformulation for §3–4]` The right theory for a **rooted** tree is self-similar/automata groups
+(Grigorchuk–Nekrashevych), not Bass–Serre.
+- **`Aut(T_ν) = Isom(ultrametric)`**, the ν-fold iterated wreath product of `ℤ/2`, order
+  `2^{2^ν−1} = 2^{n−1}` `[P]`. *That is the content of "the ultrametric is a strong antichain": the
+  metric admits the largest symmetry group `n` points can have* — `2^{n−1}` against a configuration
+  space of `2^n`.
+- **The rotations act as the binary odometer**, wreath recursion `a = (1,a)σ` — *swap the two
+  subtrees, act trivially on one and by `a` on the other* `[P]`. **That recursion is literally carry
+  propagation**, so B45's ripple-carry adder is a group-theoretic fact, and the carry grading is the
+  odometer's own coordinate.
+- **Abundance is a subgroup.** The certificate is equivariant for `μ_n` (order `n`, item 27) but not
+  for `Aut(T)` (order `2^{n−1}`), so its invariance group satisfies `μ_n ≤ G_{cert} ≤ Aut(T)` and
+  > ### abundance `= G_{cert}/μ_n`; **binding `= (G_{cert} = μ_n)`**.
+
+  Matches B64 exactly: at `t = 0` the certificate factors through the fold, i.e. a **rigid
+  stabiliser** lies in `G_{cert}`; at deep `t` the measured fibre is `g = gcd(j+a−1,n)` precisely,
+  i.e. `G_{cert}` has collapsed to the rotations. *Abundance is a subgroup to identify, not a number
+  to estimate.*
+- **B78's automaton = a CONTRACTING self-similar action with a finite nucleus.** Hence: "write the
+  matrices" **is** the standard nucleus computation (a terminating algorithm); B78's joint spectral
+  radius **is** the contraction coefficient, a standard invariant rather than a fitted slope; and the
+  owed safety bound is the standard contraction certificate (one common norm). ⟨R481⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
