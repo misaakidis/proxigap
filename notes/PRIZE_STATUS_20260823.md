@@ -1,5 +1,10 @@
 # PRIZE STATUS — what is pending, against the challenge as stated
 
+> **SUPERSEDED (2026-08-24) by `notes/PRIZE_STATUS_20260824.md`.** §1's deployed-length table and
+> §2's "not pending" list stand. **§3 is reorganized**: items #1 (the forcing) and #3
+> (intermediate-rung attacks) merge — R470/R471 showed both sides are the *same* census read at two
+> adjacent rungs — and the open statement is now the width-≥2 census in incidence coordinates.
+
 **2026-08-23.** The chain (`CHAIN_PAPER.md`) read against [ABF26]'s two grand challenges
 (`LANDING.md` §1): four rates `ρ ∈ {1/2,1/4,1/8,1/16}`, `ε* = 2^{−128}`, regime `k ≤ 2^40`,
 `|𝔽| < 2^256`, **two-sided** in each case.
