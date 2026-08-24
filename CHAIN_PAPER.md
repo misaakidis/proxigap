@@ -1093,6 +1093,19 @@ a twisted conjugation, of dimension exactly `φ(n)/2`.
 `[M]` exact at `n = 32`: 299,648 at the fixed point, 6,528 at distance 2 (all with `e_1` a unit, 0
 exceptions), 0 elsewhere.
 
+**And both are shadows of one telescope** `[P + M]` `(R476)` Iterating the factorization to the
+singularity gives `V_T(X) = ∏_b D_{U_b}(X^{2^b})` (hence `m = Σ_b2^b|U_b|`), so
+> `[X^d]V_T = Σ_{d=Σ_b2^bd_b,\ 0≤d_b≤|U_b|}∏_b(−1)^{d_b}e_{d_b}(U_b)`,
+
+with the condition at depth `d = m−j` and the certificate at depth `d−1` **for every pencil alike**:
+no index is distinguished, and the fixed-point dichotomy above is what that formula looks like when
+the descent is truncated at level 1. Mod `𝔮` the product collapses to `(1+X)^m`, so the first digit
+kills only even `j` and **all pencil-separation lives from the second digit onward**. One descent
+sends the readout index `j ↦ (j−1)/2`, so the readout survives exactly `τ(j)` descents (`τ` = trailing
+ones) and dies when `C(p_b, j_b)` is odd — giving item 67a's depth law `max t = 2^{τ(j)} − 2` from a
+**single move iterated**. *The equator is not a special rung; it is the index that survives the most
+iterations.*
+
 Its differential form is the sign-kernel statement (items 37–41), its integral form the collision
 statement (items 47, 55–56); the list challenge's analogue is the same law with more windows.
 Elementary form, with no combinatorics: **(E1) separation** — the certificate's Newton polygon
@@ -1231,3 +1244,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 68 | B67 | R473 |
 | 68 | B68, B69 | R474 |
 | 68 | B70 | R475 |
+| 68 | B71 | R476 |

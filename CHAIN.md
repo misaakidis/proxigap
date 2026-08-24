@@ -1018,6 +1018,33 @@ point, no constraint) → 299,648; `j = 3` (constraint `N(e_1) = 1`, i.e. `e_1` 
 passing; `j = 1,5,9,13` → 0. Independently reproduces B68/B69's counts from the factorization
 itself. ⟨R475⟩
 
+**B71 · The horizon telescope: one product formula covers every rung** `[P + M 200/200, 500/500]`
+*(supersedes B70's fixed-point dichotomy as a case distinction — the equator is NOT special)*
+Iterating `V_T(X) = V_{π𝒫}(X²)D_U(X)` to the singularity:
+> ### `V_T(X) = ∏_{b≥0} D_{U_b}(X^{2^b})`,  hence `m = Σ_b 2^b|U_b|`
+
+(`U_b` = the level-`b` half-used set). B45 made explicit: *support and carry tree determine each
+other*, and the weight is a **numeral whose digits are the half-used counts**. Expanding,
+> `[X^d]V_T = Σ_{d = Σ_b 2^bd_b,\ 0≤d_b≤|U_b|} ∏_b (−1)^{d_b}e_{d_b}(U_b)`
+
+— a sum over base-2 representations of `d` with digits bounded by the `|U_b|`. **Condition at depth
+`d = m−j`, certificate at depth `d−1`, at every pencil alike**: no distinguished index exists here,
+so B70's fixed point was an artifact of truncating the descent at level 1.
+
+**Why the first digit is blind.** Mod `𝔮`, `D_{U_b}(X^{2^b}) ≡ (1+X^{2^b})^{|U_b|} = (1+X)^{2^b|U_b|}`,
+so the product **collapses** to `(1+X)^m` — the plain digital theorem, which is why digit 1 kills only
+*even* `j`. **The level structure, hence everything separating pencils, lives from digit 2 onward.**
+
+**"Descend then Lucas" is one move iterated.** One descent sends the readout index
+`j ↦ (j−1)/2` (strip a trailing 1 and shift), so after `b` descents the index is `j_b`, even exactly
+after `τ(j)` steps. The kill at level `b` is: **empty if `C(p_b, j_b)` is odd**. `[M]` at `n = 32`
+(`p_1 = 6`): the odd binomials are exactly the even `j_1`, killing precisely `j = 1,5,9,13` — the
+`τ = 1` pencils — with no exceptions. Hence B69's depth law `max t = 2^{τ(j)} − 2` **because the
+readout survives exactly `τ(j)` descents and each descent doubles the depth it can certify**.
+*Nothing about the equator is special: it is the index with the most trailing ones, so it survives
+the most iterations of the same move* (R447's principle, iteration count named). B70's norm/reality
+dichotomy dissolves into level-1 shadows of this one formula. ⟨R476⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
