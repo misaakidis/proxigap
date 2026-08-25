@@ -2489,6 +2489,52 @@ is **prime-dependent** (fails at 97/193/353/577, holds at 257/449), tracking div
 expected count `2^{−53}`. The residue is now concrete: *does `p` divide the norm of some flat-ish
 ternary vector of weight `≥ 16` at rank 128?* ⟨R534⟩
 
+**B138 · The decomposition: `Bad = (base rung-1 image) ∪ (free-strata values)`; the tower ends
+where nothing is open; the mass-constrained base census verified exactly** `[P for the pinned
+half; free half = the residue]` **Rung = number of parity checks.** Rung 0: the incidence matrix
+is `2×0`, rank 0 always, `L ⊆ W_S` always — correlated agreement trivially, nothing claimed:
+**the vacuum**. Rung 1: `2×1`, `rank ≤ 1` automatic, every configuration contributes one
+challenge; the first rung with content and a **fixed point of `a ↦ (a+u)/2`**. By B136 each fold
+consumes the odd half of the window and passes the even half down, so after `⌈\log_2a⌉` folds the
+block is exhausted and what remains is **rung 1 with no conditions** — no admissibility question,
+no cancellative branch, no residue. **Base census, mass-constrained** `[P; verified]`:
+> ### `|\{e_1(B) : |B| = M\}| = \sum_{w ≡ M (2),\ w ≤ \min(M,N/2)} \binom{N/2}{w}2^w`
+
+measured **3281 / 3025 / 2256** = predicted at `(N,M) = (16,8), (16,6), (16,5)`. **Fence**: this is
+the *integral* count and holds mod `p` only when `p ≫ (\text{count})^2` — at `p = 7681` the same
+counts fell to 2673 / 2497, a shortfall of exactly birthday size (predicted 700, observed 608);
+at deployed parameters the margin is `2^{−54}`. **Decomposition**: `u = 0` ⟹ `A ≡ 1` ⟹ the
+locator *is* the descendant's ⟹ the certificate descends untouched; iterating, **pinned at every
+level ⟺ coset union ⟺ the certificate is a base rung-1 value**, so
+`Bad = \{±e_1(B)\} ∪ \{\text{free-strata values}\}`. "Pinned" must be read **at every level** —
+explicit witness `T'' = \{0,1,3,7\} ⊂ μ_{16}` lifted to `μ_{32}` has carry 0 at level 0 and
+carry `4 > a''=2` at level 1. Deployed: pinned `2^{128}` configurations → `2^{101.4}` values
+(fibre `2^{26.6}`); free expected `≈ 1`. **Fences on the free half**: the converse is
+**prime-dependent** (B137, fails 97/193/353/577, holds 257/449); every toy-scale free-half
+measurement sits in the regime where Poisson is locally meaningless (0 vs 21, 32 vs 3, 16 vs 19);
+so "free contributes `≈1`" rests on the **asymptotic** regime that none of our checks can test.
+⟨R535⟩
+
+**B139 · The list half: the same accounting one condition longer; MCA binds at every rate; both
+bounds verified** `[P as marked; M both directions]` MCA sweeps a **line** and counts **values**
+(`a−1` conditions, `γ` free as the rank-1 ratio, B128); the list fixes **one word** and counts
+**configurations** (all `a` functionals vanish — no free parameter). **MCA pays `a−1`, the list
+pays `a`** — same bill, one line longer — so
+`\mathrm{list} ≈ \binom{n}{k+a}/p^a` and `a_{\mathrm{list}} = H_2(1−ρ)n/\log_2|F|`:
+`4096 / 3323 / 2226` at `ρ = ½, ¼, ⅛` against `a^*_{\mathrm{MCA}} = 4097` — **MCA binds at every
+rate**, one rung apart at `ρ = ½`. *So `δ^*` is set by MCA and the list bound follows* — the
+explanation for the chain's old measurement `δ^*_{list} = δ^*_{mca}`. **DEEP comes free**: its
+error is `\mathrm{list}/|F|`, needing `\mathrm{list} ≤ 2^A`, which lands at the same rung.
+**Upper bound verified**: predicted 117.9 at `a = 1` vs measured **121, 98**; predicted 0.85 at
+`a = 2` vs **0, 1**; deep hole `x^k` has list **0**, `x^{k+1}` has 64. **Lower bound verified**:
+the attack word's list **is the `e_1` fibre** — fibres of size 3 gave exactly 3 agreement sets in
+every case (`n=16, k=8, m=2, p = 10^9+33`) — so the two-sided list requirement needs no machinery
+beyond B127. **Structural note**: MCA is **structured-dominated** (census `3^{N/2}`,
+`p`-independent, from the periodic configurations), the list is **generic-dominated** (fixing `f`
+kills the free family) — two mechanisms, near-coincident thresholds. **The residue is shared**:
+the list's upper bound above Johnson is the same generic estimate the safety half depends on, so
+**the list half is not a second open problem** — closing the safety residue closes both. ⟨R536⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

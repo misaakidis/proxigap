@@ -1304,3 +1304,5 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the base, exact | B135 | R532 |
 | the fold identity | B136 | R533 |
 | prime accidents | B137 | R534 |
+| the decomposition | B138 | R535 |
+| the list half | B139 | R536 |
