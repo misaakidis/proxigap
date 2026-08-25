@@ -1,4 +1,4 @@
-# The Lean side of `THE_PROOF.md` — §5, §7, §8 landed
+# The Lean side of `THE_PROOF.md` — §2¾, §5, §7, §8 landed
 
 *2026-08-25.  `THE_PROOF.md` (assembled R517, audited R522–R527) is now the
 proof core, and its §11 ledger lists, among the remaining work, "**Lean (~8
@@ -30,7 +30,7 @@ axioms`-clean.*
 | **§8** | **corner-carry law**: a corner is carry-free iff `a = 2^k` | **`Chain/Gate.corner_carry_free`** | **P** *(new)* |
 | **§1 scope** | `δ^*` **above Johnson** at `ρ = ½, ¼, ⅛`; band width `< 4·10^{−3}` | **`Chain/Scope`** | **P** *(new)* |
 | §9 | `δ^* = 1 − ρ − a^*/n` **is** the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` | **P** |
-| §2¾ | the bridge `Bad(L) = image(S ↦ γ_S)` | `Basic.badGamma_unique`, `Filtration.certifiedSet_dichotomy`, `Chain/Budget.mem_badImage_iff` | **P** for binomial lines; the **general-pair** rank form is absent |
+| **§2¾** | **the bridge `Bad(L) = image(S ↦ γ_S)` — every pair** | **`Chain/Bridge.mcaBadSet_eq_image`, `mcaBadCount_eq_ncard_image`, `set_trichotomy`** | **P** *(new)* |
 
 ## 2 · What landed today, and why each is short
 
@@ -89,18 +89,33 @@ The second pass added §8's remaining two rows and §1's scope claim:
 Verified outside the kernel: sign law 2393/2393 (`m < 300` even), corner-carry
 law 199/199 (`a < 200`), and the three scope rows numerically.
 
-## 5 · What the Lean ask still contains
+## 5 · The bridge, for every pair
 
-Of THE_PROOF §11's `[P]` list, three items remain unformalized, none deep:
+`Chain/Bridge` proves §2¾ in the library's own language, for an arbitrary
+submodule `C` and an arbitrary pair:
+
+* `set_trichotomy` — at one set, exactly one of: the **pair** agrees (rank 0, the
+  good event); it does not and exactly one challenge is certified (rank 1); none
+  is (rank 2).
+* `existsUnique_cert` — hence the certificate is a genuine **function** on
+  witness sets.
+* **`mcaBadSet_eq_image`** — `Bad(L) = cert '' {S : S is a witness}`, an
+  *equality*; and `mcaBadCount_eq_ncard_image` counts it.
+
+The mechanism is the subtraction lemma once: two certified challenges at one set
+would put it in the correlated stratum, which Definition 4.3's mutual clause
+deletes.  **No smoothness, no domain, no prime** — exactly THE_PROOF's "two lines
+of rank algebra, no smoothness, no counting, every pair".
+
+What is *not* formalized is THE_PROOF's **packaging** of the same content through
+the classical GRS dual `λ_i(f) = Σ x^i f(x)/V_S'(x)`; the library expresses the
+syndrome in locator coordinates instead (`Chain/Locator`'s A9), which is where
+the rest of the chain computes.
+
+## 6 · What the Lean ask still contains
+
+Two items, neither deep:
 
 1. **§6's step theorem** — the rank/dimension clauses (`F = max(0,(u−a)/2)`,
    pinned vs free).
 2. **§7's slack law** — `σ′ = σ/2 − u` and the `⌈log₂σ₀⌉` termination count.
-3. **§2¾'s bridge in general-pair form** — the `2×a` incidence matrix, its rank
-   trichotomy, and `Bad(L) = image(S ↦ γ_S)` for *every* pair.  The library has
-   this for the monomial family and has the uniqueness half (`badGamma_unique`)
-   in general; what is missing is the GRS-dual packaging.
-
-Item 3 is the one with content for the paper: it is what makes "the census **is**
-the error" a theorem about arbitrary lines rather than about the family the rest
-of the chain computes with.

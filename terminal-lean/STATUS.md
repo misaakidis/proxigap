@@ -24,7 +24,7 @@ and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
 form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3035 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3036 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -134,12 +134,13 @@ library discharges.*
 | **§8** | **sign law** (even mass ⟹ live index odd) and **corner-carry law** (a corner is carry-free iff `a = 2^k`) | `Chain/Gate.sign_law`, `corner_carry_free` |
 | **§1 scope** | `δ^*` is **above the Johnson bound** at `ρ = ½, ¼, ⅛`, and the attack band has relative width `< 4·10^{−3}` | `Chain/Scope.above_johnson_half/_quarter/_eighth`, `attack_band_width` — checked against `Real.sqrt`, no decimals |
 | §9 | `δ^* = 1 − ρ − a^*/n` is the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` |
-| §2¾ | the bridge `Bad(L) = image(S ↦ γ_S)` | binomial lines: `Chain/Budget.mem_badImage_iff`; uniqueness in general: `Basic.badGamma_unique`.  **The general-pair rank form is absent** |
+| **§2¾** | **the bridge `Bad(L) = image(S ↦ γ_S)`, for every line** | `Chain/Bridge.mcaBadSet_eq_image` (set equality) and `mcaBadCount_eq_ncard_image` (the count), with `set_trichotomy` and `existsUnique_cert`.  Any submodule — no smoothness, no domain, no prime.  *Not* formalized: THE_PROOF's GRS-dual packaging of the same content (`Chain/Locator`'s A9 is the locator-coordinate version) |
 
-**Still absent from the Lean ask** (none deep): §6's rank/dimension clauses;
-§7's slack law `σ′ = σ/2 − u` and its termination count; and §2¾'s general-pair
-incidence-matrix packaging — the last being the one with content for the paper.
-(§8 is now complete: row, window, sign and corner-carry laws all proved.)
+**Still absent from the Lean ask** (none deep): §6's rank/dimension clauses, and
+§7's slack law `σ′ = σ/2 − u` with its termination count.  §8 is complete (row,
+window, sign, corner-carry) and §2¾ is proved **for every pair**; what remains of
+§2¾ is only THE_PROOF's GRS-dual *packaging*, which the library expresses in
+locator coordinates instead.
 
 **A hypothesis the prose omits, found by formalizing:** §7's corner statement is
 false at `a = 0` (`V_∅ = 1`), so `Chain/Corner` carries `0 < a` explicitly.
