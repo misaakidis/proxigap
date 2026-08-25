@@ -1,13 +1,13 @@
-# The polyphase round, in Lean — `CHAIN_PAPER` 27, 28, 31, 48b″, 49a/49b/49c, 53, 56, 67a(`t=1`)
+# The polyphase round, in Lean — `CHAIN_PAPER` 27, 28, 31, 48b″, 48b‴, 49, 49a/49b/49c, 53, 56, 67a, 68
 
 *2026-08-25.  A formalization round (it follows R487 in the round stream but
 adds no new mathematics of its own): `terminal-lean` now machine-checks the
 algebra `CHAIN_PAPER.md` uses at its live frontier — item 68's "most economical
 form", which is stated in terms of a carry word's two polyphase halves — together
 with the one stratum where the chain's fibre mechanism is understood (item 67a,
-`t = 1`).  Three new modules, `TerminalLean/Chain/Polyphase.lean`,
-`TerminalLean/Chain/Symmetry.lean` and `TerminalLean/Chain/WidthOne.lean`;
-`lake build` clean at **3021 jobs, 0 sorries, 0 warnings**, every theorem
+`t = 1`).  Five new modules — `TerminalLean/Chain/Polyphase.lean`,
+`Symmetry.lean`, `WidthOne.lean`, `Stratum.lean` and `SquareStratum.lean`;
+`lake build` clean at **3023 jobs, 0 sorries, 0 warnings**, every theorem
 `#print axioms`-clean (`propext, Classical.choice, Quot.sound`).  Ledger:
 `terminal-lean/STATUS.md`, revision (c).*
 
@@ -27,6 +27,8 @@ for its polyphase split (`evenHalf`, `oddHalf`, built on `Polynomial.contract 2`
 | **28** | B8 | `esymmOn_inv`, `esymmOn_inv_eq_zero_iff` — `e_m(T)·e_j(T^{−1}) = e_{m−j}(T)` | invertible points; **no field** |
 | **53** | B25′ | `esymmOn_update`, `movable_iff`, `movable_descends` | any commutative ring |
 | **67a (`t=1`)** | B63 | `certificate_widthOne` (exact), `certificate_widthOne_of_family`, `widthOne_renormalization`, **`cert_eq_of_family`** (the fibre) | any commutative ring; the `⟺` needs a domain |
+| **49, 68** | B62 | **`esymmOn_carry`** — `e_j(T) = Σ_r w_r(P)e_{j−2r}(U)` for any carry word; `esymmOn_carry_odd` / `esymmOn_carry_succ` = item 68's two forms; `crystal_certificate` = the `t = 0` end | any commutative ring |
+| **48b″, 48b‴** | B81 | `esymmOn_triple_det` (`e₁e₂ − e₃ = ∏(u+u')`), `square_stratum_certificate(_triple)`, `square_stratum_cert_eq_zero_iff` | any commutative ring; the `⟺` needs a domain; `\|U\| = 3` only |
 
 **The mechanism, as R6 demands.**  The whole Polyphase file is *one* symmetry,
 `z ↦ −z`:
@@ -54,6 +56,10 @@ Brute-force expansion over `ℚ`, random configurations:
   mechanism behind those 126.
 * Grain **1000/1000**; reciprocity **1740/1740**; movability criterion
   **2000/2000**.
+* Carry convolution **397/397** over `ℚ`, and both of item 68's forms
+  **397/397** each; the `|U| = 3` expansions and the pairwise-sum determinant
+  **388/388**; the square-stratum conclusion on **30/30 genuine solutions** of
+  the condition over `𝔽₉₇`.
 * Width-1 certificate identity **520/520** over `ℚ` (and B17's descent
   **520/520** alongside it); and on **40 genuine family members over `𝔽₉₇`** the
   certificate is constant across *all* choices of unpaired pair and both signs,
@@ -84,6 +90,15 @@ Brute-force expansion over `ℚ`, random configurations:
    pair of unrelated cases.  The intermediate widths — the paper's open region —
    are precisely the configurations that are neither.
 
+5. **One defect found and fixed by the build.**  `Chain/Stratum` re-proved
+   `esymmOn_eq_zero_of_card_lt`, which already existed in `Chain/BinomialLine`;
+   the duplicate name broke the root module.  Both copies are now gone and the
+   lemma lives with the other basics in `Chain/Esymm`, together with
+   `esymmOn_one_eq_sum` (`e_1` is the sum — paper 55's leaf end).  Worth
+   recording as the library grows: the audit criterion "necessary — nothing
+   redundant" is enforced by the module system only for *name* clashes, not for
+   duplicated content.
+
 4. **What is *not* proved, and should not be read as proved.**  The
    classification `E_o ∝ E_e ⟺ U =` (antipodal pairs) `+` (at most one point)
    is only proved in the direction the census uses (pair-free ⟹ not
@@ -91,7 +106,10 @@ Brute-force expansion over `ℚ`, random configurations:
    (B81) and its valuation law are absent, as is the telescoping product
    `∏_b M_{U_b}` over levels and the pole/exception reading of B61.  Item 28's
    per-configuration `[P₀]` half (`V(T)` symmetric about `m/2`) is likewise
-   absent — only the field-free counting half is formalized.
+   absent — only the field-free counting half is formalized.  In
+   `Chain/SquareStratum` the collapse is proved at `|U| = 3`, **not** for the
+   general square stratum `t = a−2`: the general statement needs B81's
+   resultant, which is absent.
 
 ## 4 · What `WidthOne` adds, and why it is the frontier's best case
 
@@ -113,10 +131,42 @@ mix level-down coefficients, and the movement is zero.  Width `≥ 2` is open fo
 exactly the complementary reason — `Chain/Polyphase.polyphase_not_proportional`
 says `ν` never degenerates back to a scalar multiple of `η` there.
 
-## 5 · Next formalizable steps, in the paper's order
+## 5 · The convolution, and the open question in the library's own language
 
-* **48b‴'s square stratum** — `cert = g_{s+1}` independent of the sibling.  The
-  determinant that forces it is now available (`det_transferMatrix_gen`).
-* **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')`, the width-`t`
-  generalization of `ε_1`.  Mathlib has `Polynomial.resultant`-adjacent
-  machinery; this is the first item here that needs it.
+`Chain/Stratum` proves the one identity every stratum is a case of,
+
+```
+    e_j(T) = Σ_r w_r(P)·e_{j−2r}(U),      w_r(P) = (−1)^r e_r(πP),
+```
+
+in any commutative ring, for **any** carry word — no pair-freeness, no bound on
+`t`.  Read at an odd pencil and its successor it *is* item 68's most economical
+form: the family condition is `⟨ν(U), w(P)⟩ = 0` and the certificate is
+`w_{(j+1)/2}(P) + ⟨η(U)_{≥2}, w(P)⟩`.  So the open question — *how far does the
+second form move as `w` ranges over the kernel of the first* — is now a question
+about two named Lean objects, and cannot drift as the prose is rewritten.  Both
+ends are theorems: `t = 0` (`crystal_certificate`, no correction) and `t = 1`
+(`Chain/WidthOne`, correction annihilated by the condition).
+
+`Chain/SquareStratum` does the first genuinely non-degenerate case, `|U| = 3`:
+the band leaves a `2 × 2` system, eliminating the shared unknown gives
+
+```
+    cert = −w_i(P)·(e₁e₂ − e₃)(U) = −w_i(P)·(u₁+u₂)(u₁+u₃)(u₂+u₃),
+```
+
+so **the sibling enters only through the product of its pairwise sums and the
+child only through one window entry** — item 48b‴'s total collapse, with the
+leftover named rather than dropped.  For a pair-free sibling in a domain that
+factor is a unit, so `cert = 0 ⟺ w_i(P) = 0`.
+
+## 6 · Next formalizable steps, in the paper's order
+
+* **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
+  width-`t` generalization of the `|U| = 3` determinant proved here.  This is
+  the first item on this line that needs mathlib's resultant machinery.
+* **The general square stratum** `t = a−2` — the `|U| = 3` case is done; the
+  general one is an `(a−1) × (a−1)` elimination whose determinant is that
+  resultant.
+* **The counting halves** — `XiOneRecursion` and the census bijections, still
+  stated-not-proved.

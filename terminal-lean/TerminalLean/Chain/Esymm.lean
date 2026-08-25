@@ -116,6 +116,21 @@ omit [DecidableEq ι] in
 @[simp] theorem esymmOn_zero (α : ι → R) (T : Finset ι) : esymmOn α T 0 = 1 := by
   simp [esymmOn]
 
+omit [DecidableEq ι] in
+/-- `e_l(T) = 0` beyond the size of `T`: there are no `l`-subsets.  (This is what
+makes every convolution against a carry word *banded*.) -/
+theorem esymmOn_eq_zero_of_card_lt (α : ι → R) {T : Finset ι} {l : ℕ} (h : T.card < l) :
+    esymmOn α T l = 0 := by
+  rw [esymmOn, Finset.powersetCard_eq_empty.2 h, Finset.sum_empty]
+
+omit [DecidableEq ι] in
+/-- `e_1(T) = Σ_{c ∈ T} α_c` — the leaf end of the stream (CHAIN's B55/paper 55:
+"`e_1` is the sum, the shallowest mix; `e_m` the product, the hash of all
+leaves"). -/
+theorem esymmOn_one_eq_sum (α : ι → R) (T : Finset ι) : esymmOn α T 1 = ∑ c ∈ T, α c := by
+  rw [esymmOn, Finset.powersetCard_one, Finset.sum_map]
+  simp
+
 /-! ### B25 — the balance identity is the derivative of a product
 
 CHAIN B25 (`LANDING_DIGITAL §9`): *`Σ_{α∈T} α·e_{j−1}(T∖α) = j·e_j(T)` says

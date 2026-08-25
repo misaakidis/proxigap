@@ -41,10 +41,7 @@ variable {F : Type*} [Field F] [DecidableEq F]
 
 /-! ### Vieta: the locator's coefficients are the symmetric functions -/
 
-/-- `e_l(T) = 0` beyond the size of `T`: there are no `l`-subsets. -/
-theorem esymmOn_eq_zero_of_card_lt {ι R : Type*} [CommRing R]
-    (α : ι → R) {T : Finset ι} {l : ℕ} (h : T.card < l) : esymmOn α T l = 0 := by
-  rw [esymmOn, Finset.powersetCard_eq_empty.2 h, Finset.sum_empty]
+-- (`esymmOn_eq_zero_of_card_lt` lives in `Chain/Esymm`, with the other basics.)
 
 omit [DecidableEq F] in
 /-- **Vieta.**  `[x^k] V_T = (−1)^l e_l(T)` whenever `k + l = |T|`: the locator's

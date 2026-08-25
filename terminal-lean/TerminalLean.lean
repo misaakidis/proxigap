@@ -32,3 +32,5 @@ import TerminalLean.Chain.Ceilings
 import TerminalLean.Chain.Polyphase
 import TerminalLean.Chain.Symmetry
 import TerminalLean.Chain.WidthOne
+import TerminalLean.Chain.Stratum
+import TerminalLean.Chain.SquareStratum

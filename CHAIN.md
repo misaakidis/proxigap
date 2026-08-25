@@ -851,6 +851,14 @@ E1's polygon = the valuation profile of `det = ∏V_{Ū_b}` (B21's valley in mat
 **two-channel FIR filter bank** (filters = carry words) and binding = perfect reconstruction up
 to the listed poles. ⟨R449⟩
 
+*Machine-checked (`terminal-lean/Chain/Stratum`): the **carry convolution**
+`e_j(T) = Σ_r w_r(P)·e_{j−2r}(U)` (`w_r(P) = (−1)^r e_r(πP)`) for **any** carry word in any
+commutative ring, with the band, and — read at an odd pencil and its successor — item 68's
+*most economical form* as two theorems: family `⟨ν(U), w(P)⟩ = 0`, certificate
+`w_{(j+1)/2}(P) + ⟨η(U)_{≥2}, w(P)⟩`. The `t = 0` and `t = 1` ends are corollaries. **The open
+question is now a statement about two named objects in the library**, so it cannot drift with
+the prose; what is open is the *range* of the second form over the kernel of the first.*
+
 **B62 · Parity separation: the condition and the certificate read complementary halves of the
 carry word** `[P]` At grading `t`, `E_T(z) = \big(Σ_r(−1)^re_r(πP)z^{2r}\big)·D_U(z)` with
 `D_U(z) = Σ_ie_i(U)z^i`, `|U| = 2t`. Matching parities: for **odd** `j` the family condition
@@ -1250,9 +1258,11 @@ R447's uniform rigidity as a computed determinant. *Collisions need depth; depth
 proximity; a spread carry word has none.* Ring-SIS reading: a product of `C(2t,2)` short-vector
 values — B70's ideal object at width `t`. ⟨R483⟩
 
-*Machine-checked (`terminal-lean/Chain/Polyphase`, `notes/LEAN_POLYPHASE_20260825.md`): the Pell
-identity `A² − yB² = V_{Ū}`, B61's `det M_U = V_{Ū}`, B62's parity separation, and the
-coprimality half above — pair-free with `|U| ≥ 2` ⟹ the halves are never proportional, sharply
+*Machine-checked (`terminal-lean/Chain/Polyphase`, `Chain/SquareStratum`,
+`notes/LEAN_POLYPHASE_20260825.md`): the Pell
+identity `A² − yB² = V_{Ū}`, B61's `det M_U = V_{Ū}`, B62's parity separation, the `|U| = 3`
+determinant `e_1e_2 − e_3 = ∏(u+u')` (the resultant's first case) with 48b‴'s collapse
+`cert = −w_i(P)·∏(u+u')` on the condition, and the coprimality half above — pair-free with `|U| ≥ 2` ⟹ the halves are never proportional, sharply
 (a full cell is the counterexample). Two scope refinements the formalization forced: (i) the
 **Pell identity itself needs no hypothesis** — it holds in any commutative ring at every stratum,
 pair-freeness entering only to make `V_{Ū}` squarefree, which is what lets the recursion descend

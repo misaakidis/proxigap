@@ -25,9 +25,10 @@ what item 67a actually uses:
 
 **The mechanism.**  There is no new one: it is the same factorization
 `E_T(z) = G(z²)·D_U(z)` that gives B17, read at the *even* index instead of the
-odd one.  With `|U| = 2` the carry word is `D_U(z) = 1 + e₁z + e₂z²`, whose two
-polyphase halves are `η = 1 + e₂y` and `ν = e₁` — and `ν` is a **unit**
-(`Chain/Polyphase`: `deg ν = t − 1 = 0`).  Item 67a's "the band is a unit and
+odd one.  With `|U| = 2` the carry word is `D_U(z) = 1 + e₁z + e₂z²`, so its two
+polyphase halves (`Chain/Polyphase`'s `evenHalf`, `oddHalf`) are `η = 1 + e₂y`
+and `ν = e₁` — and `ν` is a **scalar**, nonzero exactly by the non-degeneracy
+B17 already assumes (`α_{u₁} + α_{u₂} ≠ 0`).  Item 67a's "the band is a unit and
 divides out" is exactly that: the odd half is a scalar, so it cannot mix the
 level-down coefficients, and the even half's only surviving term on the family
 is the one the condition did not kill.

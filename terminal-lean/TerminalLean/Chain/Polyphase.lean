@@ -55,9 +55,11 @@ for one.  In the chain's slogan: **a common root of `A` and `B` would force an
 antipodal pair.**
 
 **Scope.**  `Squarefree`, and with it the whole rigidity half, is a statement
-about factorization, so the last three theorems name a field.  Everything up to
-and including the determinant is characteristic-free and ring-free, as Part II's
-scope box demands.
+about factorization, so the three rigidity theorems (`squarefree_gen_fold`,
+`isRelPrime_polyphase_gen`, `polyphase_not_proportional`) name a field.
+Everything else — the split, the Pell identity, the determinant, parity
+separation, and the cell-closed horn — is characteristic-free and ring-free, as
+Part II's scope box demands.
 -/
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.Chain.Carry
@@ -311,7 +313,11 @@ CHAIN B61 reads this as *rigidity of one Merkle step*: the two rows of the
 verification matrix are independent, so the rung-`a` conditions it imposes on
 the level-down window are independent.  CHAIN's own degeneracy list —
 `E_o ∝ E_e ⟺ U =` (antipodal pairs) `+` (at most one point) — is this statement
-plus the observation that a pair-free `U` has no antipodal pairs to spend. -/
+plus the observation that a pair-free `U` has no antipodal pairs to spend.
+
+**Only the direction the census needs is proved here** — pair-free ⟹ not
+proportional.  The converse (reading `U` off a proportionality) would factor
+`D_U` over a splitting field, and is not formalized. -/
 theorem polyphase_not_proportional {F : Type*} [Field F] (α : ι → F) (U : Finset ι)
     (h0 : ∀ u ∈ U, α u ≠ 0)
     (hpf : ∀ u ∈ U, ∀ v ∈ U, u ≠ v → (α u) ^ 2 ≠ (α v) ^ 2)

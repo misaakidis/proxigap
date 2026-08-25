@@ -12,11 +12,14 @@ the **Pell identity** and the **polyphase determinant** (paper 49a/49c/56 =
 CHAIN B61), **parity separation** (paper 49b/67a = B62), **non-degeneracy at
 every `|U| ≥ 2`** (paper 48b″ = B81's coprimality half), the cell-closed horn of
 the **parity dichotomy** (paper 31), the **width-1 renormalization's certificate
-half and its fibre** (paper 67a `t = 1` = CHAIN B63), and **grain**,
-**reciprocity** and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′).  Rows changed by
+half and its fibre** (paper 67a `t = 1` = CHAIN B63), the **carry convolution**
+that carries every stratum at once (paper 49 = B62) with item **68**'s two
+forms written as theorems, the **square stratum**'s total collapse at the first
+odd rung (paper 48b‴/48b″ = B81's determinant), and **grain**, **reciprocity**
+and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′).  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3020 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3023 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -152,6 +155,8 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B35 | the universal kernel | half **P** **[new]** | `Chain/Esymm.universal_kernel`: at odd `j` the all-ones sign vector is a symmetry (`e_j(−T) = −e_j(T)`), unconditionally.  The *paired cancellation* (`Σ_{c∈U} Φ_C ≡ j·e_j(T̂) mod 2`) is absent |
 | B36–B37 | ultrametric toolkit, `t = 2` | — | |
 | B61 | **the polyphase matrix** (paper 56) | **P** **[c]** | `Chain/Polyphase`: the split `p = A(z²) + zB(z²)` (`polyphase_split`), the **Pell identity** `A² − yB² = p(z)p(−z)` (`pell_identity`) and its carry-word form **`D_e(y)² − y·D_o(y)² = ∏_u(1 − α_u²y)`** (`pell_gen` — paper 49c, `[M] 1792/1792` in the file, now `[P]` in any commutative ring), the matrix `M_U = [[A, yB],[B, A]]` and **`det M_U = V_{Ū}(y)`** (`det_transferMatrix_gen`).  *Mechanism: the symmetry `z ↦ −z`.*  The telescoping product over levels, and the pole/exception reading, are **not** formalized |
+| B62 (full form) | **the carry convolution and item 68's two forms** (paper 49, 68) | **P** **[c]** | `Chain/Stratum`: `esymmOn_carry` — `e_j(T) = Σ_r w_r(P)·e_{j−2r}(U)` for **any** carry word in any commutative ring (`gen_carry` is its generating-function half); `esymmOn_carry_term_eq_zero` is the **band** (paper 30); `esymmOn_carry_odd` and `esymmOn_carry_succ` are item 68's *most economical form* verbatim — the family condition is a linear form in the level-down window `w(P)` with the **odd** `e_i(U)` as coefficients, the certificate is `w_{(j+1)/2}(P)` plus a linear form with the **even** ones, `i ≥ 2`.  `crystal_certificate`/`crystal_family` are the `t = 0` end (paper 67a).  What is **open** is the *range* of the second form over the kernel of the first — the algebra is now pinned so the open question cannot drift.  Cross-checked in-file: the convolution reproduces `Chain/WidthOne.certificate_widthOne` independently |
+| B81 (determinant), 48b‴ | **the square stratum's total collapse** | **P·i** **[c]** | `Chain/SquareStratum`: `esymmOn_triple_det` — `e₁e₂ − e₃ = (u₁+u₂)(u₁+u₃)(u₂+u₃)`, CHAIN's *product of pairwise sums*; `carry_three_condition`/`carry_three_certificate` — the band leaves a `2×2` system at `\|U\| = 3`; `square_stratum_certificate(_triple)` — on the condition, `cert = −w_i(P)·∏(u+u')`, **one** level-down coefficient times a sibling constant; `square_stratum_cert_eq_zero_iff` — for a pair-free sibling in a domain, `cert = 0 ⟺ w_i(P) = 0`.  **Instance-level**: proved at `\|U\| = 3` (the first odd rung, where the phenomenon is not vacuous), not for general `t = a−2`; the general determinant is B81's resultant, absent |
 | B63 | **the width-1 renormalization** (paper 67a, `t = 1`) | **P** **[c]** | `Chain/WidthOne`: `certificate_widthOne` — `e_{2i+2}(T) = (−1)^{i+1}e_{i+1}(P̄) + α_{u₁}α_{u₂}·(−1)^i e_i(P̄)`, exact and unconditional (the *even*-index companion of B17's `Chain/Carry.descent`); `certificate_widthOne_of_family` — **on the family the unpaired pair drops out**, `cert = (−1)^{i+1}e_{i+1}(P̄)`; `widthOne_renormalization` — condition and certificate together, one level down; and `cert_eq_of_family`, the **fibre**: two width-1 configurations over the same paired part have the *same* certificate.  This is CHAIN's "abundance mechanism with nothing left over", **proved** rather than measured.  The *counts* (`\|ℱ^{(1)}\| = 4C(f,2)\|ℱ_{n/2}\|`, `fibre(1) = 4C(f,2)fibre_{n/2}`) still need the counting bijection, which is `Chain/Carry.XiOneRecursion` (**S**) |
 | B62 | **parity separation** (paper 49b, 67a) | **P** **[c]** | `Chain/Polyphase.coeff_evenHalf_gen`/`coeff_oddHalf_gen`: the halves' coefficients are the **even** and **odd** `e_i(U)` exactly.  The consequence CHAIN draws — condition reads one half, certificate the other — needs B6's dictionary and is not composed here |
 | B81 (coprimality half) | **non-degeneracy** (paper 48b″) | **P** **[c]** | `Chain/Polyphase.isRelPrime_polyphase` (a common factor squares into the Pell form — any commutative ring), `squarefree_gen_fold` (**pair-free ⟹ the folded locator is squarefree**, over a field), `isRelPrime_polyphase_gen`, and `polyphase_not_proportional`: for pair-free `U` with `\|U\| ≥ 2` the halves are **never proportional**, in either direction.  **Sharp**: `oddHalf_eq_C_mul_evenHalf_fullCells` exhibits the failure at a full cell.  The *classification* CHAIN states (`E_o ∝ E_e ⟺ U =` pairs `+` at most one point) needs splitting fields and is not formalized; the resultant `Res(A,B) = ±∏(u+u')` and its valuation law are absent |
@@ -244,9 +249,9 @@ revision (c) — `Polyphase`, `Symmetry`.
 **What revision (c) leaves next, in the paper's own order.**  The frontier item
 (paper 68, the collision law) asks *how far `⟨η(U), w⟩` moves as `w` ranges over
 `ν(U)^⊥`*; `Chain/Polyphase` now supplies both objects (`evenHalf`, `oddHalf`)
-and the determinant that makes the question well posed, so the next formalizable
-step is **paper 48b‴'s square-stratum collapse** (`cert = g_{s+1}`, independent
-of the sibling — the determinant that forces it is `det_transferMatrix_gen`),
-and then B81's resultant `Res(A,B) = ±∏(u+u')`.  Paper 67a's `t = 1` case landed
-in this revision (`Chain/WidthOne`); its *counting* half is still
-`XiOneRecursion` (**S**).  None of it needs a prime.
+and the determinant that makes the question well posed, so the open question can now be
+*stated* in the library (`Chain/Stratum`) rather than only in prose.  What is
+left on this line: **B81's resultant** `Res(A,B) = ±∏_{u<u'}(u+u')` in general
+`t` (`Chain/SquareStratum` has the `\|U\| = 3` case), the **general square
+stratum** `t = a−2`, and the *counting* halves — `XiOneRecursion` (**S**) and
+the census bijections.  None of it needs a prime.
