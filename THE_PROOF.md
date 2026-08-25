@@ -234,19 +234,31 @@ The attack is **constructive and elementary**: the spread numeral — `T_ε` = t
 menu). The number-theoretic input drops from Weber's conjecture to **`h^+(256) = 1`, a theorem
 (Miller)**; safety needs nothing (char-free).
 
+**The attack, explicit (R524, B127)** `[P — degree counts; verified end-to-end]`: pair =
+**two monomials** `(x^{k+m}, x^k)`, `m = a^*−1` (the classical deep holes); `g_γ = x^k(x^m+γ)`;
+witness for the numeral `γ`: `u = g_γ − V_S` with `S` the spread agreement set — `\deg u < k`
+iff `γ` = the numeral, agreement `k+m = κ+(a^*−1)`, radius just above `δ^*`; **CA fails by one
+degree count** (`x^k` agrees with no codeword on `> k = ρn` points). The attack half is three
+paragraphs; its only prime input is numeral distinctness mod `p`.
+
 **Open, and the only opens:**
-1. **★ off the radix family**: for a named prime without the radix congruence
-   (`r^{256} ≡ 1 ≢ r^{128}` for some small `r`), base distinctness at conductor 256 — a
-   Fermat-quotient–type non-divisibility (elementary in kind; frame proved via Bass/Ennola +
-   `h^+(256) = 1`; the exact finite integer set is the remaining write-out).
-2. **The `ρ = ½` edge**: structurally undecidable (the three-term ledger nets to `≈ −1` bit,
-   inside the dust's own `≈ 1.6`) — decided only by the exact finite base evaluation
-   (conductor `≤ 512`, small), or stated as the two-case form; `ρ = ¼, ⅛` immune.
-3. **Writing**: the paper (skeleton = the four moves; safety by the staircase, attack by the
-   spread numeral — each half three lines); the corollary write-outs (banded = translated
-   windows; rates = `μ`-cascade; list = alignment multiplicity; small-`n` = the dust table;
-   F1's budget dictionary `A = \log_2(ε^*|F|)` + the rung-union paragraph); Lean (~6 + 2
-   elementary lemmas).
+1. **★ at the named prime** (the attack's distinctness input): elementary iff the radix
+   congruence holds (`\mathrm{ord}_p(r) = 256`, small `r ≥ 5` — one instant check per menu
+   prime; includes all Fermat-number-factor primes via `r = 8`); else the conductor-256
+   Fermat-quotient route (frame proved: Bass/Ennola + `h^+(256) = 1`; integer set unwritten) or
+   the finite `N_2`-certificate (a computation). A general-split-prime *elementary* certificate
+   is provably adjacent to hard territory (short-vector counts / small-subgroup Gauss periods).
+2. **The `ρ = ½` edge**: structurally undecidable (`≈ ±1` bit); only the exact finite base
+   evaluation (conductor `≤ 512`) names that row's `δ^*` — else the two-case form; `ρ = ¼, ⅛`
+   immune.
+3. **The safety write-out**: the staircase's Bellman composition written once with uniform
+   constants (free-step images along numerals; Lemma B's tie clause; the entry-dust `O(1)`s) —
+   no known gap, but `[P as marked]` is not yet `[P written]`.
+4. **The list-decoding half** (the prize demands MCA *and* list): the alignment-multiplicity
+   corollary written out, both sides (the attack transfers verbatim; the safety adds
+   `+O(\log n)`).
+5. **Writing**: the paper (four moves; safety by the staircase, attack by §above); rates
+   (`H(μ_ρ)` bookkeeping per menu row); small-`n` dust table; Lean (~8 elementary lemmas).
 
 **The prize is not proved.** The distance, as of R521: one lattice certificate, and writing.
 Every constant is pinned, every mechanism proved as marked, verified where computed; the

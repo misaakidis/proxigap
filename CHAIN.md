@@ -2200,6 +2200,20 @@ conductor-`≤512` base evaluation decides, or state two-case. Remaining: ★ of
 (Fermat-quotient-type at conductor 256 — route framed by Bass/Ennola + `h^+(256)=1`, integer
 set unwritten), the edge evaluation, F1 paragraphs, writing. ⟨R523⟩
 
+**B127 · The attack is two monomials: `(x^{k+m}, x^k)`; challenges = the numerals verbatim;
+CA-failure by one degree count** `[P — degree counts; verified end-to-end at (17,8,2,2)]` With
+`m = a^*−1`, `k = ρn`: `g_γ = x^k(x^m+γ)`; for a spread agreement set `S` (preimage of a base
+agreement set), `V_S(X) = V_{S'}(X^m)` has the gap automatically, and `u = g_γ − V_S` is a
+codeword **iff `γ` = the base numeral** — witness exact, agreement `k+m = κ+(a^*−1)`, radius
+just above `δ^*`. `f_1 = x^k` is the classical deep hole: any codeword agrees with it on
+`≤ k = ρn` points ⟹ **no correlated agreement at the radius, unconditionally**. One challenge
+per witness, distinct ⟸ numeral distinctness mod `p` (radix family: `3^{84} ≥ 2^A` distinct
+integers, elementary; else ★). **Two-sidedness is no longer census-existential anywhere**:
+safety = the staircase (char-free), attack = this construction (explicit); B118's census stays
+as the reason the answer sits at `a^*`. Also stated: F1's budget dictionary
+(`A = \log_2(ε^*|F|)` + composition log) and the rung-union bound (`≤ 2^{β(a^*)+s^*}`, first
+bracket dominates). ⟨R524⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
