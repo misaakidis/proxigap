@@ -5,9 +5,10 @@ adds no new mathematics of its own): `terminal-lean` now machine-checks the
 algebra `CHAIN_PAPER.md` uses at its live frontier — item 68's "most economical
 form", which is stated in terms of a carry word's two polyphase halves — together
 with the one stratum where the chain's fibre mechanism is understood (item 67a,
-`t = 1`).  Seven new modules — `TerminalLean/Chain/Polyphase.lean`,
+`t = 1`).  Eight new modules — `TerminalLean/Chain/Polyphase.lean`,
 `Symmetry.lean`, `WidthOne.lean`, `Stratum.lean`, `SquareStratum.lean`,
-`Lucas.lean` and `ClosedForm.lean` (plus A12's parametric row in `PartA`);
+`Lucas.lean`, `ClosedForm.lean` and `Moments.lean` (plus A12's parametric row in
+`PartA` and the graded composition in `Census`);
 `lake build` clean at **3030 jobs, 0 sorries, 0 warnings**, every theorem
 `#print axioms`-clean (`propext, Classical.choice, Quot.sound`).  Ledger:
 `terminal-lean/STATUS.md`, revision (c).*
@@ -264,9 +265,16 @@ and the weight `α_c + α_{c'}` **vanishes exactly on antipodal pairs**
 That is the abundance mechanism in its most elementary form, and it is the same
 pairwise-sum invariant `Chain/SquareStratum` computes as a determinant.
 
-Checked outside the kernel over `𝔽₉₇`: the ladder 4000/4000 unconditionally, the
-second moment 984/984 and the annihilation identity 2433/2433 on genuine family
-members.
+The **ladder now holds at every `r`** (`deletionSum_eq`): peeling `r` weighted
+points multiplies `e_{i+r}` by the falling factorial `(i+r)(i+r−1)⋯(i+1)`.  That
+is CHAIN's `C(j,r)·e_j(T) = Σ_{|S|=r}α^S·e_{j−r}(T∖S)` with the `r!` counting
+orderings kept explicit — division-free, so it holds in any commutative ring;
+`balance` is its `r = 1` case and `ladder_two` its `r = 2` shape (cross-checked
+in-file by unfolding the recursion).
+
+Checked outside the kernel over `𝔽₉₇`: the general ladder 600/600 for `r ≤ 4`,
+the `r = 2` form 4000/4000 unconditionally, the second moment 984/984 and the
+annihilation identity 2433/2433 on genuine family members.
 
 ## 10 · B81's pairwise sums, without resultants
 

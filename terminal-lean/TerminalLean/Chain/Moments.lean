@@ -118,6 +118,64 @@ theorem ladder_two (α : ι → R) (T : Finset ι) (i : ℕ) :
   rw [hpull, balance α T (i + 1)]
 
 
+/-! ### The ladder at every `r`
+
+`Chain/Esymm.balance` is the ladder at `r = 1` and `ladder_two` at `r = 2`.
+Both are instances of one recursion: peel one point, weight it, and repeat.
+Writing the `r`-fold peel as a recursive sum keeps the statement division-free —
+the paper's `C(j,r)·e_j(T) = Σ_{|S|=r} α^S·e_{j−r}(T∖S)` multiplied by `r!`,
+which over `ℤ` is the same content and over an arbitrary ring is the only
+honest form. -/
+
+/-- The `r`-fold weighted deletion sum: peel a point, weight it by `α`, recurse.
+`deletionSum α T i 0 = e_i(T)`; `deletionSum α T i 1 = Σ_c α_c·e_i(T∖c)`. -/
+noncomputable def deletionSum (α : ι → R) (T : Finset ι) (i : ℕ) : ℕ → R
+  | 0 => esymmOn α T i
+  | r + 1 => ∑ c ∈ T, α c * deletionSum α (T.erase c) i r
+
+@[simp] theorem deletionSum_zero (α : ι → R) (T : Finset ι) (i : ℕ) :
+    deletionSum α T i 0 = esymmOn α T i := rfl
+
+theorem deletionSum_succ (α : ι → R) (T : Finset ι) (i r : ℕ) :
+    deletionSum α T i (r + 1) = ∑ c ∈ T, α c * deletionSum α (T.erase c) i r := rfl
+
+/-- **The ladder, at every `r`** (paper 47d).  Peeling `r` points with their
+weights multiplies `e_{i+r}` by the falling factorial:
+
+`deletionSum α T i r = (i+r)(i+r−1)⋯(i+1)·e_{i+r}(T)`.
+
+*Mechanism: B25, iterated* — nothing else.  At `r = 1` this **is** B25; at
+`r = 2` it is `ladder_two`; and `Nat.descFactorial (i+r) r = r!·C(i+r, r)`, so
+over `ℤ` it is CHAIN's `C(j,r)·e_j(T) = Σ_{|S|=r}α^S·e_{j−r}(T∖S)` with the
+`r!` that counts the orderings kept explicit. -/
+theorem deletionSum_eq (α : ι → R) (T : Finset ι) (i : ℕ) :
+    ∀ r : ℕ, deletionSum α T i r = ((i + r).descFactorial r : ℕ) * esymmOn α T (i + r) := by
+  intro r
+  induction r generalizing T with
+  | zero => simp
+  | succ r ih =>
+      rw [deletionSum_succ]
+      have hstep : ∀ c ∈ T, α c * deletionSum α (T.erase c) i r
+          = ((i + r).descFactorial r : ℕ) * (α c * esymmOn α (T.erase c) (i + r)) := by
+        intro c _
+        rw [ih (T.erase c)]
+        ring
+      rw [Finset.sum_congr rfl hstep, ← Finset.mul_sum, balance α T (i + r),
+        show i + (r + 1) = (i + r) + 1 by omega, Nat.succ_descFactorial_succ]
+      push_cast
+      ring
+
+/-- Cross-check: `ladder_two` is this recursion at `r = 2`, unfolded — the two
+statements are the same identity in two shapes (`(i+2).descFactorial 2` is
+`(i+2)(i+1)`). -/
+example (α : ι → R) (T : Finset ι) (i : ℕ) :
+    deletionSum α T i 2
+      = ∑ c ∈ T, ∑ c' ∈ T.erase c, α c * α c' * esymmOn α ((T.erase c).erase c') i := by
+  rw [deletionSum_succ]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [deletionSum_succ, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun c' _ => by rw [deletionSum_zero]; ring
+
 /-! ### Item 47d — antipodal annihilation
 
 At `r = 2` the certificate carries the weight `α_c + α_{c'}` — a **pairwise
