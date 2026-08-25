@@ -2017,6 +2017,25 @@ overshoot, not a kill; collisions = the stack's kernel = the resultant again; R5
 elimination. *The chain in four words: gap → stack → pin-or-pay → corner.* Remaining: the gate's
 general bookkeeping, the Bellman evaluation (the ladder arithmetic), write-outs. ⟨R515⟩
 
+**B118 · The Bellman evaluation: the census is a staircase; the telescope's one eigenvalue is
+½; the answer in two lines** `[P from the step theorem; union-domination as marked]` Pinned steps
+preserve value sets; free steps pay slack at rate two and land corner-early (corner-sized `O(1)`
+factors, only at bracket-entry rungs — measured ×≈3 at rung 3, ≡ 0 at rung 4 by overshoot); hence
+> ### `β(a,n) = β_{free}(n/2^{⌈\log_2a⌉}) + O(1)` — **the census is a staircase**: constant on dyadic rung-brackets, halving its exponent at each edge.
+
+**Base**: `β_{free}(N) = c·N`, `c ∈ [0.82, H(μ)]` (floor = the staged engine, cap = entropy,
+equality with the cap measured) — the bracket on `c` is *smaller than one staircase step*, so the
+geometry is determined before `c` is pinned. **The answer in two lines**:
+`s^* = ⌈\log_2(cn/A)⌉`, `a^* = 2^{s^*−1}+1`, `δ^* = 1 − ρ − a^*/n` — deficit `∈ [c/2A, c/A]` of
+capacity, inversely proportional to the security parameter. **Two-sidedness is automatic**: at
+`a^*−1` the census is the previous stair — exponent twice the fitting one — so the attack margin
+is `2β − A > 0` for generic `A`, the dust breaking degenerate ties. *The two sides are the two
+ends of one stair.* **One-liners**: the telescope's counting operator has one eigenvalue — the
+fold's ratio `½` (the staircase is its geometric decay); the dust is the numeral generating
+function `∏(1 + corner·t^{2^{b+1}u_b})`; the only determinant anywhere is `Res = ±∏(u_i+u_j)`.
+Remaining: the gate bookkeeping (union-domination general), optional base pinning (`c` — needed
+for absolute placement, not the bracket), write-outs. ⟨R516⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
