@@ -1499,6 +1499,27 @@ needs the **coarse-stage band nondegeneracy** — one lemma per band, the new ow
 the per-stage Lucas-bit family, pair-move bookkeeping (strata as degenerate moves, re-booked by
 B85), a non-sign-stage verification run. ⟨R490⟩
 
+**B93 · Non-sign stages verified; the two Lucas bits; one honest digit per trie node**
+`[M exact + P]` The staged linearization (B92) is **verified exactly beyond the sign stage** —
+stages 0, 1, 2 at `N = 16`, all stage bits × all finer digits: finer-independence and band-affinity
+OK in every instance. The first run's near-empty bands exposed the occupancy mechanism: a cell
+move's increment is `x(ζ^{2^s}−1)R(x)` with `R` the **full** tail, leading digit
+`Σ_{e>d}\binom me`, and by `(1+X)^m/(1+X) = (1+X)^{m−1}`:
+> ### `β_{cell}(m,d) = \binom{m−1}d \bmod 2` governs **all cell stages at once**; `β_{sign}(m,d) = \binom{m−2}{d−1} \bmod 2` is R487's bit in closed form (`X(1+X)^{m−2}`).
+
+Both identities proved and verified (`m ≤ 20`); the on/off contrast measured (`d = 3` off: band
+collapses; `d = 5` on: fills). **Rank law** `[P long tails + M]`: with `β_{cell} = 1` the stage-`s`
+additive kernel is **class-pairing** (`Σ_I(1+u)^{a_i} ≡ 0` mod `u^{2^s}` ⟺ every mod-`2^s` class
+hit evenly — truncated Sierpiński), so `rank_s = \#\{\text{occupied mod-}2^s\text{ classes}\}`
+(measured: exact at `d = 5` both stages; deficit exactly 1 at `d = 4`, tail degree 2). Summing:
+> ### `Σ_s rank_s = \#\{\text{internal nodes of the configuration's 2-adic trie}\}` — **one honest digit per trie node**: the Merkle statement as a proved rank count (modulo movability bookkeeping and R487's residues).
+
+Parametric floor ladder: `0.356 (G) → 0.5 (deep stages) → ≈ 0.82n` (all stages, `μ = ½`) toward
+the measured `γ_{base} ≈ 1`; remainder = within-class multiplicities. Owed: movability/pair-move
+bookkeeping (at the sign stage it gives exactly `l`, recovering R487), the `β = 0` cascade for the
+closed-form bit pair, the assembled `Q_{free} ≤ 2^{−\#\text{trie nodes}+\text{deficits}}`, and
+scale-up. ⟨R491⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
