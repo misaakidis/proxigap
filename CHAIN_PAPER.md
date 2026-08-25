@@ -1292,3 +1292,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the reframe | B123 | R520 |
 | the splices | B124 | R521 |
 | the audit | B125 | R522 |
+| the collapse | B126 | R523 |

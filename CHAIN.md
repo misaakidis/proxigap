@@ -2176,6 +2176,30 @@ Weber's `h^+_{2^k} = 1` (verified small; Fukuda–Komatsu: prime factors `> 10^9
 = the feasible certificate. Remaining: non-collapse ⟸ index write-out, the certificate, the
 edge-orbit determination, F1's paragraphs, writing. ⟨R522⟩
 
+**B126 · Audit II + the ★ collapse: the tower is mod-`p` faithful for free; ★ lives at
+conductor `2A/H`; the attack is elementary — the spread numeral** `[P as marked]` **(i) tower
+faithfulness** `[P — one line, unconditional]`: every pinned twist factor is `u_i(1+ω^e)` with
+`e ≠ n/2` (pair-freeness) and the domain embeds injectively ⟹ nonzero mod `𝔭` automatically ⟹
+every tower map injective mod `p`. **(ii) the conductor collapse**: ★ = base distinctness in
+`ℤ[ζ_{N^*}]`, `N^* = n/2^{s^*−1} = 2A/H` — **the budget sets the certificate's dimension, not
+the domain**; at the menu `N^* = 256`, rank 128 = the old ledger's "128-dim feasible
+certificate at the named instance" — three threads (R412 cert, R413 TIV, this collapse) are
+ONE object; the Weber input drops to **`h^+(256) = 1`, a theorem (Miller)** — the conjecture is
+no longer cited. **(iii) the spread numeral** `[P — identity, verified]`:
+`T = ` preimage of base `B` under `x ↦ x^{2^{s^*−1}}` ⟹ `V_T(X) = V_B(X^{2^{s^*−1}})`: gap
+`= a^*−2` exactly, rung `a^*−1`, certificate `= ±e_1(B)` **verbatim** (cell-closed lift, no
+twist). With `B_ε = \{ε_jr^j\}_{j<84}` for a small integer `r ≥ 5` of order 256 mod `p`: the
+`3^{84} = 2^{133} ≥ 2^A` challenges `Σε_jr^j` are distinct **integers** `< p` (radix ≥ 5
+carries height-2 uniquely; needs `p > 2^{194}` ⟸ `\log_2|F| ≥ 1.55A`, true at the menu):
+**the attack half is constructive and elementary — one congruence certifies the prime**
+(`r^{256} ≡ 1 ≢ r^{128}`). **(iv) audit verdicts**: attack now constructive (non-vacuity
+explicit); the sides decouple (safety = staircase char-free; attack = exhibited); census
+two-sidedness demoted to structure; **the `ρ = ½` edge declared structurally undecidable**
+(refined ledger `+12 − 3.8 − 9 ≈ −0.8` bits, inside the dust's `≈ 1.6`) — only the finite
+conductor-`≤512` base evaluation decides, or state two-case. Remaining: ★ off the radix family
+(Fermat-quotient-type at conductor 256 — route framed by Bass/Ennola + `h^+(256)=1`, integer
+set unwritten), the edge evaluation, F1 paragraphs, writing. ⟨R523⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

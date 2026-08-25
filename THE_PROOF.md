@@ -222,21 +222,31 @@ corner-sized** — the gate's last joint discharged.
 nondegeneracy (simple poles = unit diagonals, by pair-freeness); one claim retracted — the
 `ρ = ½` edge (above); the chain compresses to four moves — **CODE · FOLD · BUDGET · CROSSING**.
 
+**★ collapsed at R523 (B126):** the tower above the base is mod-`p` faithful **for free**
+(twists `= u_i(1+ω^e)`, `e ≠ n/2` by pair-freeness — one line, unconditional), so ★ lives at
+the **base ring, conductor `2A/H = 256`, rank `A = 128`** — the budget sets the dimension, not
+the domain; the old ledger's 128-dim certificate and the deployed menu's are the same object.
+The attack is **constructive and elementary**: the spread numeral — `T_ε` = the preimage of
+`B_ε = \{ε_j r^j\}_{j<84}` under `x ↦ x^{2^{s^*−1}}` has `V_{T_ε}(X) = V_{B_ε}(X^{2^{s^*−1}})`
+(gap `= a^*−2` exactly, certificate `= ±e_1(B_ε) = ±Σε_jr^j` verbatim) — for any small integer
+`r ≥ 5` with `\mathrm{ord}_p(r) = 256`, the `3^{84} ≥ 2^A` challenges are distinct *integers*
+`< p`: **positional arithmetic, no computation** (needs `\log_2|F| ≥ 1.55A` — true at the
+menu). The number-theoretic input drops from Weber's conjecture to **`h^+(256) = 1`, a theorem
+(Miller)**; safety needs nothing (char-free).
+
 **Open, and the only opens:**
-1. **★, now exact** (attack half only; safety is char-free): *non-collapse* of the rung-`(a^*−1)`
-   value family under `ℤ[ζ_n] → 𝔽_p` (max-fibre `≤ 2^A`). The prime family is forced: **split**
-   (`p ≡ 1 \bmod n` — the domain must embed) **∧ Weber-clean** (no extra small-exponent
-   relations among the reduced cyclotomic numbers — the obstruction lives in the real subfield
-   `ℚ(ζ_n)^+`'s unit index; automatic under Weber's conjecture `h^+_{2^k} = 1`; per-instance:
-   the feasible lattice certificate at the named instance). The raw ternary-cube form provably
-   fails at deployed `n` (pigeonhole) — the receipt structure is load-bearing. Remaining: the
-   non-collapse ⟸ index write-out + the finite certificate.
-2. **The `ρ = ½` edge ledger**: the deployed-scale unit-orbit size (one determination; the other
-   two terms are exact).
-3. **Writing**: the paper (skeleton = the four moves); the corollary-level write-outs (banded =
-   translated windows; rates = `μ`-cascade; list = alignment multiplicity in the defect;
-   small-`n` = the dust-numeral table; F1's budget dictionary + the rung-union paragraph); Lean
-   (~6 + 2 elementary lemmas).
+1. **★ off the radix family**: for a named prime without the radix congruence
+   (`r^{256} ≡ 1 ≢ r^{128}` for some small `r`), base distinctness at conductor 256 — a
+   Fermat-quotient–type non-divisibility (elementary in kind; frame proved via Bass/Ennola +
+   `h^+(256) = 1`; the exact finite integer set is the remaining write-out).
+2. **The `ρ = ½` edge**: structurally undecidable (the three-term ledger nets to `≈ −1` bit,
+   inside the dust's own `≈ 1.6`) — decided only by the exact finite base evaluation
+   (conductor `≤ 512`, small), or stated as the two-case form; `ρ = ¼, ⅛` immune.
+3. **Writing**: the paper (skeleton = the four moves; safety by the staircase, attack by the
+   spread numeral — each half three lines); the corollary write-outs (banded = translated
+   windows; rates = `μ`-cascade; list = alignment multiplicity; small-`n` = the dust table;
+   F1's budget dictionary `A = \log_2(ε^*|F|)` + the rung-union paragraph); Lean (~6 + 2
+   elementary lemmas).
 
 **The prize is not proved.** The distance, as of R521: one lattice certificate, and writing.
 Every constant is pinned, every mechanism proved as marked, verified where computed; the
