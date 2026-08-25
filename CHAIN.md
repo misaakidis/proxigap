@@ -2036,6 +2036,36 @@ function `∏(1 + corner·t^{2^{b+1}u_b})`; the only determinant anywhere is `Re
 Remaining: the gate bookkeeping (union-domination general), optional base pinning (`c` — needed
 for absolute placement, not the bracket), write-outs. ⟨R516⟩
 
+**B119 · The gate is Lucas: alive runs have length `2^{v₂(m)}`; a rung-`a` window forces
+`⌈log₂a⌉` clean folds — the staircase is Pascal's triangle mod 2** `[P as marked]` **(i) row
+law**: alive readouts at mass `m` (bits `\binom{m−1}d`, R491/R498) are the odd entries of Pascal
+row `m−1`; trailing-ones`(m−1) = v₂(m)`, so they form runs of length **exactly** `2^{v₂(m)}`
+(three lines; checked m < 600, every maximal run). **(ii) window law**: the rung-`a` window (gap
++ certificate, bits `\binom{m−1}{j−1}`, `j = 1..a`) is fully alive **⟺ `2^{⌈log₂a⌉} ∣ m`** — the
+mass must fold cleanly `⌈log₂a⌉` times; Lucas runs = carry-free renormalization (`u_b = 0`,
+`b < s`), Kummer the dictionary (delays = carries = paid slack). *Derives B118's staircase
+modulus from the domain's leading arithmetic.* **(iii) sign law**: live masses even ⟹ sign bit
+`\binom{m−2}{d−1}` forces `d` odd — R512's measured law in one line; B110's even-`d` obstruction
+off the live set. **(iv) corners & forced carries**: corner `m = a` carry-free ⟺ `a = 2^k` (rung
+4 exact, measured); odd rungs pay forced carries (`u ≡ a`), entry rung `2^{s−1}+1` pays `s−1` —
+its bracket's thinnest (rung 3 dust ×≈3, measured); mass-6 alive set `{0,1,4,5}` = the measured
+R491 pattern verbatim. **(v) union-domination general**: off-lattice masses break the run, fall
+to the Pascal column (never silent, `t^* ≤ m−d`), land corner-early by the slack law:
+corner-sized entry dust. **Discharges B117(v)** (`[computed; mechanical]` → `[P as marked]`);
+soft joint remaining: "delayed ⟹ corner-sized" rides B116 + the measured entry factors. Seven
+laws verified exact (`experiments/prize_round517_gate_lucas.py`, zero failures). ⟨R517⟩
+
+**B120 · THE PROOF assembled: six steps, one chart, one determinant, one budget, one Pascal
+triangle** `[assembly; statuses inline]` `THE_PROOF.md` — the complete argument in final elegant
+form: (1) the chart `x = 1+u` (Pascal is the leading theory; the antichain is the one
+determinant; signs cost `h`); (2) a lie is a gapped locator; (3) the fold preserves the gap
+(full rank, two lines); (4) pin or pay (`F = max(0,(u−a)/2)`); (5) the slack law (corners or
+emptiness); (6) the gate (B119) and the staircase: `β(a,n) = β_{free}(n/2^{⌈log₂a⌉}) + O(1)`,
+`a^* = 2^{s^*−1}+1`, `δ^* = 1−ρ−a^*/n`, two-sided as the two ends of one stair. The one-breath
+paragraph (§2) is the paper's abstract-in-waiting. **Open, and the only opens: the base constant
+`c ∈ [0.82, H]` (absolute placement; the `ρ = ½` menu edge) and write-outs (banded, rates, list,
+★, Lean, paper).** The prize is not proved; the distance is one constant and writing. ⟨R517⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

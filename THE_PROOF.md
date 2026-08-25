@@ -1,0 +1,184 @@
+# THE PROOF — unique decoding of smooth domains, and the prize point
+
+**2026-08-25, assembled at R517.** The complete argument, in its most elegant form: six steps,
+one chart, one determinant, one budget, one Pascal triangle. Every step carries its status
+inline; §11 is the honest ledger. This document is the proof core of the paper; `CHAIN.md`
+(B1–B120) remains the ledger of record, `THE_DIGITAL_PROOF.md` the historical capstone.
+
+---
+
+## 1. The claim
+
+Reed–Solomon codes of rate `ρ` on a smooth domain `D` (`|D| = n = 2^h`) with the FRI fold. Name
+the two-sided proximity threshold `δ^*` for mutual correlated agreement at soundness
+`ε^* = 2^{−λ}`: **below** `δ^*` correlated agreement holds with error `< ε^*`; **above** it there
+is an attack. (ePrint 2026/680.)
+
+## 2. The proof in one breath
+
+> Seen 2-adically, every point of a smooth domain is `1 + (small)`, so the leading arithmetic of
+> all its symmetric functions is **Pascal's triangle mod 2**. A proximity lie is a locator with a
+> **gap** — a window of consecutive alive readouts one longer than its rung. Alive readouts come
+> in runs of length exactly `2^{v₂(mass)}`, so a rung-`a` lie must fold cleanly `⌈log₂a⌉` times.
+> The **fold preserves the gap** — the transfer has full rank by one determinant,
+> `Res = ±∏(u_i+u_j) ≠ 0`, the strong antichain — while **halving the mass**; carries break the
+> run and are taxed by slack, `σ′ = σ/2 − u`, into corner-sized dust; so every lie telescopes, in
+> `log₂` many folds, to a **coset** (rigid: a torsor of values) or to **nothing**. The census at
+> rung `a` is therefore the free census of the `⌈log₂a⌉`-times-folded domain — a **staircase**,
+> halving at 2-powers — and the answer sits at the bracket-entry rung:
+> `a^* = 2^{s^*−1}+1`, `s^* = ⌈log₂(cn/A)⌉`, **`δ^* = 1 − ρ − a^*/n`** — two-sided
+> automatically, because attack and safety are the two ends of one stair.
+
+Everything below is this paragraph, one clause at a time.
+
+## 3. The chart: everything is `1 + small` `[P]`
+
+Fix the prime `𝔮` above 2 in `ℤ[ζ_n]`. Every domain point is `x = 1 + u_x` with `v(u_x) > 0`
+(`v(u_x) = 2^{v₂(\mathrm{pos})}` — the shells); `v(2) = h`. Three immediate consequences:
+
+- **Pascal is the leading theory.** For any `m` points, `e_j(T) ≡ \binom mj` mod `𝔮`, and every
+  readout is the unitriangular binomial transform (`X = 1+u`) of the digit line: the alive bits
+  of the whole program — `\binom{m−1}d` (cells), `\binom{m−2}{d−1}` (signs), the Pascal column
+  `\binom{m−1−t}{d−1}` — are rows of this one matrix.
+- **The ultrametric is a strong antichain.** Minimal vanishing sums of domain points are
+  antipodal pairs `x + (−x)`; a pair-free set has **no** vanishing sub-sums. Concretely: for a
+  pair-free `U`, `\ \mathrm{Res}(A_U, B_U) = ±∏_{i<j}(u_i+u_j) ≠ 0` — **the one determinant of
+  the proof** (a factor vanishes iff `u_j = −u_i`, an antipodal pair).
+- **Signs cost `h` digits.** `−1 ≡ 1` mod `𝔮^h` and not deeper: the residue field forgets signs;
+  remembering one costs exactly `h` — the source of every two-scale phenomenon (the sign stage,
+  the `2Δ`-invisibility, the count-digit ladder).
+
+## 4. Step one — a lie is a gapped locator `[P]`
+
+The domain is a binary tree of involutions `x ↦ −x`; folding is squaring, `μ_n → μ_{n/2}`. Any
+disagreement set `T` factors canonically along the tree,
+
+> `V_T(X) = ∏_b D_{U_b}(X^{2^b})`, `U_b` pair-free — **the carry tree**; mass numeral
+> `m = Σ_b 2^b|U_b|`.
+
+A rung-`a` failure of correlated agreement is exactly a locator whose window — the top `a`
+coefficients of `V_T` (A9: the locator dictionary) — has its first `a−1` entries vanishing
+(`e_1 = ⋯ = e_{a−1} = 0`, **the gap**) and the next one as certificate (`γ = ±e_a`). Rung
+`= gap + 1`; `a = 1` is always available (`e_1` alive at every mass — hyperplanes are always
+met: the attack line below the threshold).
+
+## 5. Step two — the fold preserves the gap `[P]`
+
+Split the level-0 factor by parity, `D_U(X) = A_U(X²) + X·B_U(X²)`; the paired part descends as
+the **shared locator**: `(A_T, B_T) = V_{π𝒫}·(A_U, B_U)`, with the Pell coupling
+`A_U² − yB_U² = ±V_{Ū}` on the domain. The gap's `a−1` conditions become the **truncated band
+stack** of the coprime pair `(A_U, B_U)` acting on the shared locator. A row dependency is a pair
+`(p, q)` of bounded degrees with `pB_U + qA_U = 0`; coprimality (`Res ≠ 0`, §3) forces
+`A_U ∣ p` with `\deg p < \deg A_U`, so `p = q = 0`:
+
+> **full row rank at every truncation — two lines.** The entire gap transfers onto the
+> half-length shared locator, and the certificate rides along as its next coefficient: *the same
+> problem, one level down, half the mass.* (At `u = 0` the stack is the `A`-rows alone: the
+> cell-closed halving `a ↦ a/2`.)
+
+All rungs are rigid because the same resultant is nonzero at every rung. No counting: the descent
+is linear algebra whose determinant is a theorem.
+
+## 6. Step three — pin or pay `[P]`
+
+Stratify by the level's carry `u = |U|` (`u ≡ a` mod 2, the parity law). The stack touches
+`(a−1) + F` window slots with
+
+> `F = \max\big(0, \tfrac{u−a}2\big)`.
+
+**Pinned** (`u ≤ a`): the window is zero — the gap descends intact; rung renormalizes
+`a ↦ (a+u)/2`. **Free** (`u > a`): the certificate is an affine functional on `F` level-down
+coordinates, and the slack pays for it at rate two: `σ′ = σ/2 − a − 2F`.
+
+## 7. Step four — the slack law: corners or emptiness `[P]`
+
+Let `σ = m − a` (mass minus rung). The renormalization reads
+
+> ### `σ′ = σ/2 − u` — every fold at least halves the slack, and carry eats it further.
+
+So within `⌈log₂σ_0⌉` folds every telescope terminates: at `σ = 0` — the **corner**, `V = X^a+c`,
+a coset `t·μ_a`, its value a **torsor coordinate** `±t^a` (maximal gap ⟹ coset: the corner
+theorem) — or at `σ < 0` — **overshoot**, `V = X^{m'}`, roots off the domain: **empty** (the
+horizon corner; the vanishing-sum theorem in the slack coordinate). Witnesses are exactly the
+carry numerals that land the slack on the diagonal; heaviness buys earliness buys tininess — the
+dust digests itself.
+
+## 8. Step five — the gate: the staircase is Lucas `[P as marked]` *(R517)*
+
+Which strata are alive is not case analysis; it is one Pascal row.
+
+- **Row law.** Alive readouts at mass `m` are the odd entries of row `m−1`; trailing-ones
+  `(m−1) = v₂(m)`, so they form runs of length **exactly** `2^{v₂(m)}`.
+- **Window law.** The rung-`a` window (gap + certificate = `a` consecutive readouts, bits
+  `\binom{m−1}{j−1}`) is fully alive **iff `2^{⌈log₂a⌉} ∣ m`** — iff the mass folds cleanly
+  `⌈log₂a⌉` times. Lucas runs and carry-free renormalization are the same condition in two
+  charts; Kummer is the dictionary (delays = carries).
+- **Sign law.** Live masses are even, and the sign bit `\binom{m−2}{d−1}` then forces `d` odd:
+  the live eliminations are exactly the odd-`d` ones (the gap propagates; appending degenerates);
+  the even-`d` obstruction (R508) lies off the live set.
+- **Corners and forced carries.** A corner `m = a` is carry-free iff `a = 2^k` (rung 4: census
+  exact, measured). Odd rungs pay forced carries (`u ≡ a`): the bracket-entry rung `2^{s−1}+1`
+  pays `s−1` of them — it is its bracket's thinnest, dustiest rung (rung 3: dust ×≈3, measured).
+- **Union-domination.** Off-lattice masses break the run, fall to the Pascal column (never
+  silent, `t^* ≤ m−d`), land deeper, and by the slack law land corner-early: corner-sized dust,
+  at bracket-entry rungs only. The census is carried by the `v₂`-lattice.
+
+## 9. Step six — the staircase and the answer `[P given §8's marked residues]`
+
+The gap pins `⌈log₂a⌉` mass digits; each pinned digit halves the census; so
+
+> ### `β(a, n) = β_{free}\big(n/2^{⌈log₂a⌉}\big) + O(1)` — constant on dyadic brackets `(2^{s−1}, 2^s]`, halving at each edge, dust only at entries.
+
+with base `β_{free}(N) = c·N`, `c ∈ [0.82, H(μ)]` (floor: the staged engine; cap: entropy;
+equality with the cap measured). The bracket on `c` is smaller than one staircase step, so the
+geometry is `c`-free. Setting the census against the soundness budget `A = λ`:
+
+> ### `s^* = ⌈log₂(c\,n/A)⌉`, `a^* = 2^{s^*−1}+1`, **`δ^* = 1 − ρ − \dfrac{2^{s^*−1}+1}{n}`** — deficit from capacity `∈ [c/2A, c/A]`, inversely proportional to the security parameter.
+
+**Two-sidedness is automatic.** At `a^*−1 = 2^{s^*−1}` — the previous bracket's last rung — the
+census is the previous stair, exponent twice the fitting one: the attack has margin `2β − A > 0`
+(generic `A`; at degenerate positions the entry dust breaks the tie). The answer rung is where
+the staircase's edge and the forced-carry cliff coincide — both are the same `v₂` arithmetic.
+*The two sides are the two ends of one stair*: the builder lifts a coset up the tree through
+units; the verifier strips every lie down the tree to a coset or to nothing; they meet at every
+rung by uniqueness of the descent.
+
+## 10. The toolbox (nothing floats)
+
+- **Pell** — `A² − yB² = ±V_{Ū}`: the channel coupling whose coprimality is the one determinant.
+- **Pascal** — the binomial transform: alive bits, delays, the gate, the staircase.
+- **Ideal lattice / primes** — the chain `(u^K)`: depth is one number; cancellation costs
+  parity; coset extremals; "a smooth domain can only collide with itself."
+- **Symmetries / isometries** — values transport by units (grain); corner values are torsors.
+- **Merkle** — build and verify are the two evaluation orders of one telescope (Bellman); rigid
+  at every rung because the same resultant is nonzero at every rung.
+- **The eigenvalue** — the telescope's counting operator has one relevant eigenvalue, the fold's
+  ratio ½; the staircase is its geometric decay.
+
+## 11. Statuses — the honest ledger
+
+**Proved outright `[P]`:** the chart and the antichain (§3); gapped-locator normal form (§4); the
+fold's full-rank transfer (§5, two lines); the step theorem's rank/dimension clauses (§6); the
+slack law, termination, corner theorem, overshoot-emptiness (§7); the gate's row/window/sign/
+corner laws (§8 — three-line arithmetic, verified exhaustively; R517).
+
+**Proved as marked:** §8's "delayed ⟹ corner-sized" rides the slack law plus the measured entry
+factors (rung 3 ×≈3; rung 4 ≡ 0); §9's staircase inherits it. The free-step value bookkeeping
+(affine images composed along numerals) is structural (B117–B118), its boundary constants
+measured.
+
+**Measured, exact, exhaustive `[M]`:** rung-4 census exact (zero exceptions); rung-3 leak
+= `u = 5` corner dust only; 100 % witness containment; live ⟹ odd `d`; mass-6 alive pattern
+`{0,1,4,5}` = the row law verbatim.
+
+**Open, and the only opens:**
+1. **The base constant `c ∈ [0.82, H]`** — needed for the staircase's absolute placement (the
+   `ρ = ½` menu edge `a^* ∈ {4097, 8193}`), not for the bracket or the geometry.
+2. **Write-outs:** the banded category in general words (same stack), base-`2^τ` rates (rate =
+   readout depth; `2^τ`-fold = `τ` binary folds), the list/interleaved side (more windows, same
+   calculus), the field hypothesis (★) for the named prime, small-`n` sharpness, Lean
+   (`notes/LEAN_HANDOFF_20260820.md`), the paper.
+
+**The prize is not proved.** The distance, as of R517: one constant, and writing. Every
+mechanism is named, proved at its leading digit, and verified where computed; the statuses above
+are the source of truth.
