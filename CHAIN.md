@@ -1676,6 +1676,29 @@ coordinates, per-stage bit families, and the odd/even split all collapse; P1 = t
 of one Pascal matrix; the failure groupoid (B99) unchanged, its generators now inside one
 equation. ⟨R498⟩
 
+**B101 · The transport isometry: the certificate prices the cheapest move; two-sidedness is one
+ball count** `[P-structure; the seam is the one owed item]` Telescoping the product over any
+pairing of `A = T∖T′` with `B = T′∖T`:
+> ### `V_A − V_B = Σ_i(x_{b_i} − x_{a_i})·V_{A_{<i}}·V_{B_{>i}}`
+
+— B33's move identity in product form, all `k` at once. Taking the **hierarchical
+(ultrametric-optimal) matching** (whose cost profile is exactly the trie imbalance — R497's
+coordinates recovered as the transport plan): every term is at least its pair's meet scale
+(transport-close ⟹ value-close, immediate); the cheapest-scale terms cannot cancel unless the
+mismatched leaves carry **coset structure** (B96/B97 — ties are the fold's cells, re-booked by
+B85); attribution is the `h`-shifted sign sheet (R498). Hence
+> ### **the transport isometry**: modulo grain, strata re-bookings, and the attribution sheet, `v_𝔮(F(T) − F(T′)) =` the 2-adic transport cost scale of `(T, T′)` — *the first digit where two commitments differ is the cheapest move between them; the certificate prices differences at the tree's own exchange rate.*
+
+**Two-sidedness collapses**: both metrics are ultrametric, balls **partition**, covering numbers
+are exact, and an isometry transports partitions: `#\{value balls at 𝔮^K\} = #\{transport balls
+at the matching radius\}` — an **equality**; safety and attack are the same count read against
+the same partition. *In a partitioned world there is nothing for an inequality to say* — the
+structural root of all six vacuity results. The census = the trie-profile ball count (R491
+derived metrically; R493's Cantor dimension made exact); the prize: `δ^* = 1 − ρ − a^*/n` at the
+rung where the ball count at resolution `A` first fits, telescoping by isometric strata copies to
+the root. **The single remaining item**: the seam — that the two sheets and the re-booked copies
+compose isometrically level by level (finite, structural, per level). ⟨R499⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
