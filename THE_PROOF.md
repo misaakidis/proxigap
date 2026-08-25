@@ -1,10 +1,10 @@
 # THE PROOF — unique decoding of smooth domains, and the prize point
 
-**2026-08-25, assembled at R517; the principle named at R518; the base evaluated at R519.** The
+**2026-08-25; assembled R517, principle R518, base R519, splices R521, bridge R525.** The
 complete argument, in its most elegant form: six steps, one chart, one determinant, one budget,
 one Pascal triangle — all under one cause (§2½), all constants pinned (§9). Every step carries
 its status inline; §11 is the honest ledger. This document is the proof core of the paper;
-`CHAIN.md` (B1–B122) remains the ledger of record.
+`CHAIN.md` (B1–B128) remains the ledger of record.
 
 ---
 
