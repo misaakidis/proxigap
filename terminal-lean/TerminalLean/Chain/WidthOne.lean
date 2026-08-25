@@ -48,6 +48,7 @@ statement that it never degenerates back).
 -/
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.Chain.Carry
+import Mathlib.Data.ZMod.Basic
 
 namespace TerminalLean.Chain
 
@@ -162,5 +163,29 @@ theorem cert_eq_of_family (β : K → R) (P : Finset K) (i : ℕ)
       = esymmOn (ptOf β) (fullCells P ∪ {(k₁', b₁'), (k₂', b₂')}) (2 * i + 2) := by
   rw [certificate_widthOne_of_family β P k₁ k₂ b₁ b₂ i hk h₁ h₂ hfam,
     certificate_widthOne_of_family β P k₁' k₂' b₁' b₂' i hk' h₁' h₂' hfam]
+
+
+/-! ### Non-vacuity: two configurations, one certificate
+
+The fibre statement is only interesting if its hypothesis — a paired part that
+*solves* the level-down condition — can be met, and over `ℚ` it cannot at
+`i = 1` (a sum of squares vanishes only trivially).  Over `𝔽₉₇`, where `−1 = 22²`,
+it can: the cells `{0,1}` with `β = (1, 22)` give `e₁(P̄) = 1 + (−1) = 0`.  The
+two configurations below differ in *which antipode* the unpaired point takes,
+and `cert_eq_of_family` says they carry the **same** certificate — the collision
+the census lives on, exhibited. -/
+
+private def βZ : Fin 4 → ZMod 97 := ![1, 22, 3, 5]
+
+private def PZ : Finset (Fin 4) := {0, 1}
+
+example :
+    esymmOn (ptOf βZ) (fullCells PZ ∪ {((2 : Fin 4), false), ((3 : Fin 4), false)}) (2 * 1 + 2)
+      = esymmOn (ptOf βZ) (fullCells PZ ∪ {((2 : Fin 4), true), ((3 : Fin 4), false)}) (2 * 1 + 2) := by
+  have hfam : esymmOn (fun k => (βZ k) ^ 2) PZ 1 = 0 := by
+    rw [esymmOn_one_eq_sum, PZ, Finset.sum_insert (by decide), Finset.sum_singleton]
+    decide
+  exact cert_eq_of_family βZ PZ 1 (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) hfam
 
 end TerminalLean.Chain

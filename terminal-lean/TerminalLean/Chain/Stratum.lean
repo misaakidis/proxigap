@@ -50,6 +50,7 @@ the two derivations agree, which is a cross-check rather than a duplication.
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.Chain.Carry
 import TerminalLean.Chain.Symmetry
+import TerminalLean.Chain.Polyphase
 
 namespace TerminalLean.Chain
 
@@ -187,6 +188,50 @@ theorem esymmOn_carry_succ (β : K → R) (P : Finset K) (U : Finset (K × Bool)
   rw [Finset.mem_range] at hr
   congr 2
   omega
+
+/-! ### The coefficients *are* `ν(U)` and `η(U)`
+
+Item 68 writes its two forms against the carry word's polyphase halves.  This
+section proves that the coefficient vectors above are exactly those halves — so
+the identification is a theorem, not a reading. -/
+
+omit [DecidableEq K] in
+/-- The odd `e_i(U)` are the coefficients of `ν(U) = oddHalf D_U`. -/
+theorem esymmOn_odd_eq_oddHalf_coeff (α : ι → R) (U : Finset ι) (k : ℕ) :
+    esymmOn α U (2 * k + 1) = (oddHalf (gen α U)).coeff k :=
+  (coeff_oddHalf_gen α U k).symm
+
+omit [DecidableEq K] in
+/-- The even `e_i(U)` are the coefficients of `η(U) = evenHalf D_U`. -/
+theorem esymmOn_even_eq_evenHalf_coeff (α : ι → R) (U : Finset ι) (k : ℕ) :
+    esymmOn α U (2 * k) = (evenHalf (gen α U)).coeff k :=
+  (coeff_evenHalf_gen α U k).symm
+
+/-- **Item 68's family form, against `ν(U)`.**  `⟨ν(U), w(P)⟩ = 0` is the
+family condition, with `ν` the carry word's *odd* polyphase half. -/
+theorem esymmOn_carry_odd_nu (β : K → R) (P : Finset K) (U : Finset (K × Bool))
+    (hdisj : Disjoint (fullCells P) U) (i : ℕ) :
+    esymmOn (ptOf β) (fullCells P ∪ U) (2 * i + 1)
+      = ∑ r ∈ Finset.range (i + 1),
+          levelDownWindow β P r * (oddHalf (gen (ptOf β) U)).coeff (i - r) := by
+  rw [esymmOn_carry_odd β P U hdisj i]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [esymmOn_odd_eq_oddHalf_coeff]
+
+/-- **Item 68's certificate form, against `η(U)`.**
+`cert = w_{(j+1)/2}(P) + ⟨η(U)_{≥2}, w(P)⟩`, with `η` the carry word's *even*
+polyphase half — and the correction indeed reads `η` only from its **second**
+coefficient on (`i − r + 1 ≥ 1`), which is the paper's `η(U)_{≥2}`. -/
+theorem esymmOn_carry_succ_eta (β : K → R) (P : Finset K) (U : Finset (K × Bool))
+    (hdisj : Disjoint (fullCells P) U) (i : ℕ) :
+    esymmOn (ptOf β) (fullCells P ∪ U) (2 * i + 2)
+      = levelDownWindow β P (i + 1)
+        + ∑ r ∈ Finset.range (i + 1),
+            levelDownWindow β P r * (evenHalf (gen (ptOf β) U)).coeff (i - r + 1) := by
+  rw [esymmOn_carry_succ β P U hdisj i]
+  congr 1
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [show 2 * (i - r) + 2 = 2 * (i - r + 1) by omega, esymmOn_even_eq_evenHalf_coeff]
 
 /-! ### The two ends -/
 

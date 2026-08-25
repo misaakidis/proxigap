@@ -111,6 +111,57 @@ old and new, is conditional on that.
 
 ---
 
+## Revision (c)'s own audit, in five lines
+
+*CHAIN's criteria, applied to the six modules added on 2026-08-25.*
+
+**Correct.**  `lake build`: 3029 jobs, 0 sorries, 0 warnings, no `native_decide`;
+every new theorem `#print axioms`-clean.  Every identity was checked against
+independent brute-force computation before or after being proved: the Pell
+identity 2000/2000 and parity separation 300/300 over `ℚ`; non-degeneracy 0 of
+2002 pair-free configurations against **126 of 1401** that contain an antipodal
+or repeated pair (so the hypothesis is load-bearing, not decorative); grain
+1000/1000, reciprocity 1740/1740, movability 2000/2000; the width-1 certificate
+520/520; the carry convolution and each of item 68's two forms 397/397; the
+`|U| = 3` expansions and the pairwise-sum determinant 388/388; the square-stratum
+conclusion on **30/30 genuine solutions** over `𝔽₉₇`; and the Lucas criterion on
+all `(m,j)` with `m < 200` (20100/20100) and all `m = 2^r − 2`, `r ≤ 11`.
+
+**Cohesive.**  The modules are one object seen from several sides, and the
+identifications are *theorems*: `Chain/Stratum`'s coefficient vectors are proved
+to **be** `Chain/Polyphase`'s `ν` and `η` (`esymmOn_carry_odd_nu`,
+`esymmOn_carry_succ_eta`); the convolution reproduces
+`Chain/WidthOne.certificate_widthOne` independently (an `example` in
+`Chain/Stratum`); `Chain/Lucas` composes with `Chain/Digital` to **derive** the
+odd-index restriction the rest of Part B had assumed.
+
+**Necessary.**  No duplicate declaration names library-wide (356 declarations,
+75 of them new).  Two redundancies were found by this audit and removed:
+`esymmOn_eq_zero_of_card_lt` was proved twice (it now lives in `Chain/Esymm`
+with `esymmOn_one_eq_sum`), and `Chain/Stratum`'s `ν`/`η` identification was a
+docstring claim until it became a theorem.  One knowing wrapper is kept:
+`Chain/Polyphase.evenHalf_expand` is mathlib's `contract_expand`, kept because
+the cell-closed horn reads through it.
+
+**Sufficient — for the statements, not the census.**  What these modules give is
+the *algebra* of the strata: the convolution, its band, its two ends, the
+determinant that makes width-1 collapse and width-3 collapse, and the criterion
+that says which pencils exist at all.  What they do **not** give, and must not be
+read as giving: B81's resultant at general `t`, the general square stratum
+`t = a−2`, the classification behind `E_o ∝ E_e`, and every *count* (`Ξ₁`, the
+census, the fibre sizes) — those remain `[O]` or **S**.  The chain's open
+question is now a statement about named Lean objects; it is not closer to being
+answered.
+
+**Non-vacuous.**  Three witnesses are exhibited in-library: a pair-free carry
+word `{1,2}` over `ℚ` (`Chain/Polyphase`); a genuine solution of the rung's
+condition, the sibling `(3,6,−2)` over `ℚ`, on which the collapse theorem
+concludes a nonzero certificate (`Chain/SquareStratum`); and two configurations
+over `𝔽₉₇` differing in one antipode that carry the **same** certificate
+(`Chain/WidthOne`) — the collision the census lives on, in the kernel.
+
+---
+
 ## Part A — the reduction
 
 | id | item | status | Lean |
