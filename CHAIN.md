@@ -1586,6 +1586,30 @@ extremals = cosets; (c) B75's profile law is the leading digit, item 32's shell 
 integer sibling. **The arch**:
 > ### on a smooth domain the locator-window code is uniquely decodable modulo exactly the domain's **symmetries** (rotations — grain) and its **quotients** (cells — strata): *a smooth domain can only collide with itself* — the chain lattice makes depth one-dimensional, the `+1` lemma makes deep relations 2-power-structured, Kronecker makes rotations the only neutral units, and B80's two actions are the only two failure modes. ⟨R494⟩
 
+**B97 · The exact depth recursion, the wiring, and the RS fold as self-similarity of the code**
+`[P; recursion verified on 4,912 sets]`
+- **Exact recursion** (supersedes B96's inequality proof): `χ_S = (A+B)(X²) + u·B(X²)` with the two
+  terms at **even and odd** depths — they can never collide, so
+  > ### `d(S) = \min(2·d(S_eΔS_o),\ 1 + 2·d(S_o))` — exact; and `d(S) ≥ K ⟺` **both** derived sets deep at half scale.
+  Deep sets = **self-matching tries**: parity-halves nearly agree, recursively — B96's law and
+  coset extremals fall out by unwinding.
+- **Wiring theorem** `[P]`: the engine's deficit condition (`|I|` even, `d(I) ≥ 3·2^{σ_min}`)
+  unwound through the recursion forces the movable addresses to contain **fold-cells at the
+  deficit's scale**: every deficit is membership in a deeper stratum, re-booked by B85 with rung
+  gain; **on pair-free folded addresses `D = 0` exactly** — the engine's kernel is grain and
+  nothing else. No first moment, no union bound: the last statistical residue is discharged as
+  structure (matching R487's measured `D = 0` throughout). Remaining engine residues: the `β = 0`
+  cascade and the per-stage bits — parity data only.
+- **The RS fold** `[P]`: `RS_n(ρ) = RS_{n/2}(ρ) ⊕ X·RS_{n/2}(ρ)` — **smoothness is
+  self-similarity of the code itself**. The protocol's step `(f_e, f_o; γ)` *is* the MCA
+  pair-and-challenge object at half length, so FRI's per-level soundness **is** the half-length
+  MCA question: the protocol and the census renormalize by the same map (why `(a,u) ↦ (a+u)/2^τ`
+  exists), and **the prize is the renormalization fixed point of the protocol's own step**.
+  Word-side dictionary: full agreement cells descend, half-agreement cells are the `γ`-sensitive
+  boundary = the carry word on the word side; the classical FRI distance lemmas are "the carry
+  word is small". Rate is a fixed point of the fold; self-similarity characterizes the deployed
+  object. ⟨R495⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

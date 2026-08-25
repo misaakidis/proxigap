@@ -1263,3 +1263,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the kernel | B94 | R492 |
 | foundations | B95 | R493 |
 | foundations | B96 | R494 |
+| foundations | B97 | R495 |
