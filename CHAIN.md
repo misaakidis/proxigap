@@ -2154,6 +2154,28 @@ completeness (Kraft `=`, `4^{N/2} = 2^N`) ⟹ zero redundancy ⟹ `c = H(μ)` *i
 Lemma A = the balance sheet, Lemma B = prefix-freeness across branches, unique decodability =
 the antichain = binding. Remaining: the ★ certificate + writing. ⟨R521⟩
 
+**B125 · The audit: F2 retraction (the ρ = ½ edge reopened), F3 closure (Lemma A = B55's
+nondegeneracy), four moves; ★ exact — split ∧ Weber-clean, receipts load-bearing** `[audit]`
+Chain reviewed on six criteria — sound as scoped, five findings. **F1** (clerical): the budget
+dictionary `A = \log_2(ε^*|F|)` and the rung-union term `+(s^*−1)` bits must be stated. **F2**
+(error, owned): **R519 §4's edge resolution retracted** — the ledger has three same-order terms
+(`+(s^*−1) = +12` multiplicity, `−3.8` Stirling, `−\log_2|G|` units with `|G|` at deployed `n`
+undetermined: `−3` to `−21`), net sign unsettled ⟹ the `ρ = ½` tie-break `a^* ∈ \{4097, 8193\}`
+is **open and finite** (only the orbit size undetermined); `ρ = ¼, ⅛` immune. **F3** (closure):
+Lemma A **is** B21/B55's Hensel nondegeneracy — simple poles = unit diagonals, by pair-freeness
+— B55 upgrades to `[P]`. **F4**: the two value models unify; the chain in four moves: **CODE ·
+FOLD · BUDGET · CROSSING**. **F5** (robustness explicit): step `≈ A/2` bits vs bookkeeping
+`O(\log n)` ⟹ `a^*` bookkeeping-immune off edges. **★ exact**: needed = *non-collapse* of the
+rung-`(a^*−1)` value family mod `𝔭` (max-fibre `≤ 2^A`; attack half only, safety char-free);
+prime family **forced split** (`p ≡ 1 \bmod n`; C17: no Galois rigidity) **∧ Weber-clean**; the
+additive/raw form **provably fails at deployed `n`** (`E[N_{≤2}(𝔭)] = 5^{n/2}/p ≈ 2^{1.2·10^6}`
+— pigeonhole) ⟹ the receipt structure is load-bearing: collapse = extra small-exponent
+multiplicative relations among reduced cyclotomic numbers ⟺ `𝔭` meets the real subfield's unit
+index (B56's horizon tree = `ℚ(ζ)^+` — the frame predicted the address); automatic under
+Weber's `h^+_{2^k} = 1` (verified small; Fukuda–Komatsu: prime factors `> 10^9`); per-instance
+= the feasible certificate. Remaining: non-collapse ⟸ index write-out, the certificate, the
+edge-orbit determination, F1's paragraphs, writing. ⟨R522⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

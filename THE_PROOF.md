@@ -159,7 +159,15 @@ assemble by the numeral normal form (B55) with fibre = the unit orbit (B46/B47).
 `[0.82, H]` was the leading band read alone — the counting shadow of this bijection. Setting the
 census against the soundness budget `A = λ`:
 
-> ### `s^* = ⌈log₂(H(μ)\,n/A)⌉`, `a^* = 2^{s^*−1}+1`, **`δ^* = 1 − ρ − \dfrac{2^{s^*−1}+1}{n}`** — all constants pinned; deficit from capacity `≈ H/A`, inversely proportional to the security parameter. At edges (`H·n/A` a 2-power) the **strict** `Θ(\log N)` defect resolves the ceiling **down** — the `ρ = ½` menu straddle closes at `a^* = 4097` (`n = 2^{20}`), the same rung as `ρ = ¼, ⅛`; `δ^*(½) ≈ 0.496093`, `δ^*(¼) ≈ 0.746093`, `δ^*(⅛) ≈ 0.871093`, deficit `≈ 3.9·10^{−3}`.
+> ### `s^* = ⌈log₂(H(μ)\,n/A)⌉`, `a^* = 2^{s^*−1}+1`, **`δ^* = 1 − ρ − \dfrac{2^{s^*−1}+1}{n}`** — all constants pinned; deficit from capacity `≈ H/A`, inversely proportional to the security parameter (`A = \log_2(ε^*|F|)`, the budget dictionary). `ρ = ¼: δ^* ≈ 0.746093`, `ρ = ⅛: δ^* ≈ 0.871093` at `n = 2^{20}` (`a^* = 4097`), deficit `≈ 3.9·10^{−3}`.
+
+**Robustness and the one edge** *(audited, R522)*: the staircase's step is `≈ A/2` bits while
+all finite-size bookkeeping is `O(\log n)` — so `a^*` is bookkeeping-immune **except exactly at
+bracket edges**. The `ρ = ½` row sits on an edge (`H·n/A` a 2-power), and its tie-break
+`a^* ∈ \{4097, 8193\}` is a finite exact three-term ledger — rung multiplicity `+(s^*−1)`,
+Stirling `−\tfrac12\log_2(πN/2)`, unit orbit `−\log_2|G|` — of which only the deployed-scale
+orbit size is undetermined. *(R519's "resolves down" is retracted as incomplete — it omitted the
+multiplicity term; the tie-break is open and computable.)*
 
 **Two-sidedness is automatic.** At `a^*−1 = 2^{s^*−1}` — the previous bracket's last rung — the
 census is the previous stair, exponent twice the fitting one: the attack has margin `2β − A > 0`
@@ -210,12 +218,25 @@ generator); B97's recursion computes the grade cell-wise with B96's coset extrem
 ties; `v(Δe_j) = h + v(\text{weighted moment})` off ties (verified exact). Hence **delayed ⟹
 corner-sized** — the gate's last joint discharged.
 
+**Audited at R522 (B125):** one caveat closed for free — Lemma A **is** B55/B21's Hensel
+nondegeneracy (simple poles = unit diagonals, by pair-freeness); one claim retracted — the
+`ρ = ½` edge (above); the chain compresses to four moves — **CODE · FOLD · BUDGET · CROSSING**.
+
 **Open, and the only opens:**
-1. **The ★ certificate** at the named prime: "B122(i) survives reduction mod `𝔭`" — the TIV
-   object, one feasible lattice computation (safety is char-free).
-2. **Writing**: the paper; the corollary-level write-outs (banded = translated windows; rates =
-   `μ`-cascade; list = alignment multiplicity in the defect; small-`n` = the dust-numeral
-   table); Lean (~6 + 2 elementary lemmas).
+1. **★, now exact** (attack half only; safety is char-free): *non-collapse* of the rung-`(a^*−1)`
+   value family under `ℤ[ζ_n] → 𝔽_p` (max-fibre `≤ 2^A`). The prime family is forced: **split**
+   (`p ≡ 1 \bmod n` — the domain must embed) **∧ Weber-clean** (no extra small-exponent
+   relations among the reduced cyclotomic numbers — the obstruction lives in the real subfield
+   `ℚ(ζ_n)^+`'s unit index; automatic under Weber's conjecture `h^+_{2^k} = 1`; per-instance:
+   the feasible lattice certificate at the named instance). The raw ternary-cube form provably
+   fails at deployed `n` (pigeonhole) — the receipt structure is load-bearing. Remaining: the
+   non-collapse ⟸ index write-out + the finite certificate.
+2. **The `ρ = ½` edge ledger**: the deployed-scale unit-orbit size (one determination; the other
+   two terms are exact).
+3. **Writing**: the paper (skeleton = the four moves); the corollary-level write-outs (banded =
+   translated windows; rates = `μ`-cascade; list = alignment multiplicity in the defect;
+   small-`n` = the dust-numeral table; F1's budget dictionary + the rung-union paragraph); Lean
+   (~6 + 2 elementary lemmas).
 
 **The prize is not proved.** The distance, as of R521: one lattice certificate, and writing.
 Every constant is pinned, every mechanism proved as marked, verified where computed; the
