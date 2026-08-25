@@ -43,6 +43,7 @@ not apply to `𝔽₉₇` — which is why it stays true.
 -- Targeted imports (the monolithic `import Mathlib` OOMs 16 GB machines).
 import TerminalLean.Chain.BinomialLine
 import TerminalLean.Chain.Digital
+import TerminalLean.Chain.Stratum
 
 namespace TerminalLean.Chain
 
@@ -91,5 +92,75 @@ theorem antipodal_certifies
       ∀ x ∈ S,
         ((Polynomial.X : F[X]) ^ (κ + 1 + j) + C γ * Polynomial.X ^ κ).eval x = c.eval x :=
   ⟨_, antipodal_is_witness hSD hn hS hcyc hj hodd h2 hclosed⟩
+
+
+/-! ### The graded composition: the bad challenge, in level-down coordinates
+
+`antipodal_is_witness` above is the `t = 0` case: a *cell-closed* support fires
+at every odd pencil.  The general case is `Chain/Stratum`'s convolution, and
+composing it with B6 puts the paper's frontier statement (item 68's two forms)
+over the code's own field, about the code's own bad challenges:
+
+> for a rung-2 binomial line whose error support is a graded configuration
+> `T = P ⊎ U`, **`S` is a witness iff `⟨ν(U), w(P)⟩ = 0`**, and then the
+> certified challenge is **`−(w_{i+1}(P) + ⟨η(U)_{≥2}, w(P)⟩)`**.
+
+Both sides of the census — the family condition and the image — are thereby
+statements about the *level-down* window `w(P)` and the carry word's two
+polyphase halves, exactly as CHAIN B62/B65 assert.  What is open is unchanged:
+the range of the second form over the kernel of the first. -/
+
+/-- Relabelling invariance: `e_j` sees only the multiset of points, so a
+configuration presented as an injective image may be computed upstairs. -/
+theorem esymmOn_image {K : Type*} [DecidableEq K] (α : K → F) (T : Finset K)
+    (hinj : ∀ x ∈ T, ∀ y ∈ T, α x = α y → x = y) (j : ℕ) :
+    esymmOn id (T.image α) j = esymmOn α T j := by
+  classical
+  rw [← coeff_gen, ← coeff_gen, gen, gen, Finset.prod_image hinj]
+  simp
+
+/-- **The graded witness/certificate law** (CHAIN B6 ∘ B62; paper 26 ∘ 68).
+Let the rung-2 binomial line's error support be the image of a graded cell
+configuration `P ⊎ U`.  Then at the odd pencil `j = 2i+1`:
+
+* `S` is a **witness** iff the level-down linear form `Σ_r w_r(P)·e_{2(i−r)+1}(U)`
+  vanishes — the carry word's **odd** half paired with the window;
+* and then the **bad challenge** is `−(w_{i+1}(P) + Σ_r w_r(P)·e_{2(i−r)+2}(U))`
+  — the level-down certificate plus the **even** half's correction.
+
+Over the code's field, for the code's own challenges.  (`levelDownWindow β P r`
+is `(−1)^r e_r(πP)`.) -/
+theorem binomial_line_graded {K : Type*} [DecidableEq K] (β : K → F)
+    (P : Finset K) (U : Finset (K × Bool)) {D S : Finset F} (hSD : S ⊆ D) {n κ i : ℕ}
+    (hn : D.card = n) (hS : S.card = κ + 2)
+    (hcyc : vanish D = (Polynomial.X : F[X]) ^ n - 1)
+    (hdisj : Disjoint (fullCells P) U)
+    (hinj : ∀ x ∈ fullCells P ∪ U, ∀ y ∈ fullCells P ∪ U, ptOf β x = ptOf β y → x = y)
+    (hT : D \ S = (fullCells P ∪ U).image (ptOf β))
+    (hj : 2 * i + 1 ≤ (D \ S).card) (γ : F) :
+    (∃ c : F[X], c.degree < (κ : WithBot ℕ) ∧
+        ∀ x ∈ S, ((Polynomial.X : F[X]) ^ (κ + 1 + (2 * i + 1)) + C γ * Polynomial.X ^ κ).eval x
+          = c.eval x)
+      ↔ ((∑ r ∈ Finset.range (i + 1),
+              levelDownWindow β P r * esymmOn (ptOf β) U (2 * (i - r) + 1)) = 0
+          ∧ γ = -(levelDownWindow β P (i + 1)
+              + ∑ r ∈ Finset.range (i + 1),
+                  levelDownWindow β P r * esymmOn (ptOf β) U (2 * (i - r) + 2))) := by
+  classical
+  have hodd : Odd (2 * i + 1) := ⟨i, by ring⟩
+  -- B6 at rung 2, then transport the two symmetric functions into the cell model
+  rw [binomial_line_rung_two hSD hn hS hcyc hj γ, hT, esymmOn_image _ _ hinj,
+    esymmOn_image _ _ hinj, esymmOn_carry_odd β P U hdisj i]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rw [h2, show 2 * i + 1 + 1 = 2 * i + 2 by omega, esymmOn_carry_succ β P U hdisj i,
+      hodd.neg_one_pow]
+    ring
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rw [h2, show 2 * i + 1 + 1 = 2 * i + 2 by omega, esymmOn_carry_succ β P U hdisj i,
+      hodd.neg_one_pow]
+    ring
 
 end TerminalLean.Chain

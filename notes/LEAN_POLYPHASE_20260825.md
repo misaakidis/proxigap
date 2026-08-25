@@ -214,7 +214,27 @@ equator (`m = 126`, `j = 63`) the mask is `111111`, leaving a *single* live row
 Checked outside the kernel: the closed form 3000/3000 over `ℚ`, and A12's grid
 dictionary on all `(n,s)` with `n < 300` (45149/45149).
 
-## 8 · Next formalizable steps, in the paper's order
+## 8 · The frontier statement, over the code's own field
+
+`Chain/Census.binomial_line_graded` composes B6 (the binomial-line formula)
+with the carry convolution.  For a rung-2 binomial line whose error support is
+a graded configuration `T = P ⊎ U`, at the odd pencil `j = 2i+1`:
+
+> **`S` is a witness ⟺ `Σ_r w_r(P)·e_{2(i−r)+1}(U) = 0`**, and then the
+> **bad challenge is `−(w_{i+1}(P) + Σ_r w_r(P)·e_{2(i−r)+2}(U))`**.
+
+That is item 68's pair of forms — `⟨ν(U), w(P)⟩` and
+`w_{(j+1)/2}(P) + ⟨η(U)_{≥2}, w(P)⟩` — stated about the *code's own* bad
+challenges rather than about symmetric functions.  Brute-forced end to end at
+`(p, n, κ) = (97, 16, 4)`, `s = 6`, `m = 10`: **1185/1185** cases agree, 52 of
+them genuine witnesses where the predicted certificate is exactly the unique
+bad `γ` found by interpolation.
+
+The census question is unchanged by this — it is now simply phrased in the
+right variables: *how far does the second form move as `w(P)` ranges over the
+kernel of the first, when `(P,U)` runs over actual configurations?*
+
+## 9 · Next formalizable steps, in the paper's order
 
 * **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
   width-`t` generalization of the `|U| = 3` determinant proved here.  This is
@@ -224,7 +244,5 @@ dictionary on all `(n,s)` with `n < 300` (45149/45149).
   resultant.
 * **The counting halves** — `XiOneRecursion` and the census bijections, still
   stated-not-proved.
-* **The field-side bridge** — `Chain/Stratum`'s two forms composed with
-  `Chain/BinomialLine` over the code's field, so the census objects and the
-  actual bad challenges are one statement (`Chain/Census` does this for the
-  crystal only).
+* **B81's resultant** at general `t` (the `|U| = 3` case is done), and with it
+  the general square stratum `t = a−2`.
