@@ -5,9 +5,9 @@ item by item, against `CHAIN.md` (repo root, the source of truth).  Revision (b)
 same day — the session's new work under `TerminalLean/Chain/` is folded in; the
 rows it changed are marked **[new]**.*
 
-*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Five modules
+*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Six modules
 added — `Chain/Polyphase`, `Chain/Symmetry`, `Chain/WidthOne`, `Chain/Stratum`,
-`Chain/SquareStratum` — formalizing the items
+`Chain/SquareStratum`, `Chain/Lucas` — formalizing the items
 `CHAIN_PAPER.md` (the paper's final numbering) leans on at its live frontier:
 the **Pell identity** and the **polyphase determinant** (paper 49a/49c/56 =
 CHAIN B61), **parity separation** (paper 49b/67a = B62), **non-degeneracy at
@@ -16,11 +16,12 @@ the **parity dichotomy** (paper 31), the **width-1 renormalization's certificate
 half and its fibre** (paper 67a `t = 1` = CHAIN B63), the **carry convolution**
 that carries every stratum at once (paper 49 = B62) with item **68**'s two
 forms written as theorems, the **square stratum**'s total collapse at the first
-odd rung (paper 48b‴/48b″ = B81's determinant), and **grain**, **reciprocity**
-and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′).  Rows changed by
+odd rung (paper 48b‴/48b″ = B81's determinant), **grain**, **reciprocity**
+and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), and the
+**Lucas step** (paper 23/24) that says *which* pencils B10 kills.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3023 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3029 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -148,6 +149,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B7 | **grain** (paper 27) | **P** **[c]** | `Chain/Symmetry.esymmOn_smul` (`e_j(ζT) = ζ^j e_j(T)`), `esymmOn_smul_eq_zero_iff` (the family is rotation-invariant — item 51's group action), `esymmOn_smul_of_pow_eq_one` (**the certificate is constant along `{ζ : ζ^d = 1}`**, `d = j+a−1`: item 67's fibre factor `g`).  *Mechanism: equivariance.*  Field-free |
 | B8 | **reciprocity** (paper 28) | **P** **[c]** | `Chain/Symmetry.esymmOn_inv`: `e_m(T)·e_j(T^{−1}) = e_{m−j}(T)` for invertible points, by the complementation bijection `W ↦ T∖W`; `esymmOn_inv_eq_zero_iff` is the counting half `\|ℱ_j\| = \|ℱ_{m−j}\|`.  Field-free, as CHAIN's `[P]` half claims; the per-configuration `[P₀]` half (`V(T)` symmetric about `m/2`) is *not* formalized |
 | B9 | closed form / Kummer subcube | — | |
+| B10 (Lucas half) | **which `j` die** (paper 23, 24) | **P** **[c]** | `Chain/Lucas.odd_choose_iff` — `C(m,j)` odd ⟺ every bit of `j` is a bit of `m` (Lucas at `p = 2`, by strong induction on mathlib's `choose_modEq_choose_mod_mul_choose_div_nat`); `odd_choose_two_pow_sub_two` — at the answer point `m = 2^r − 2`, odd ⟺ `j` **even**; `even_family_empty` — composed with B10, **every even pencil is empty at the answer point**, so Part B's standing odd-index hypothesis is *derived*, not assumed; `filter_odd_choose` is "half the families die" as a set equality.  Checked against brute force on all `(m,j)` with `m < 200` and all `m = 2^r − 2`, `r ≤ 11` |
 | B10 | **the digital theorem** | **P**, *modulo B1* **[new]** | the *existence* of the ring hom `φ : R → 𝔽₂` killing every domain point is a **hypothesis**, not proved: it is B1/B2 (total ramification at 2), which the handoff explicitly puts out of scope.  Given `φ`: `Chain/Digital.digital_congruence` (`φ(e_j(T)) = C(\|T\|,j)` for every `T`) and `digital_theorem` (`C(m,j)` odd ⟹ `ℱ_j = ∅`), plus `rung_family_empty`.  The Lucas description of *which* `j` (`bits(j) ⊆ bits(m)`) is a fact about `C(m,j)` alone and is not formalized |
 | B11, B12, B14 | radius, exact criterion, selection rule | — | |
 | B13 | **the carry grading** | **P** **[new]** | `Chain/Carry.gen_fullCells` (`E_P(z) = G(z²)`, via `Polynomial.expand`) and `esymmOn_fullCells` (`e_{2i}(P) = (−1)^i e_i(P̄)`, `e_{2i+1}(P) = 0`).  Domain modelled as `K × Bool` — one cell, two antipodal points |

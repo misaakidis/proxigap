@@ -5,9 +5,9 @@ adds no new mathematics of its own): `terminal-lean` now machine-checks the
 algebra `CHAIN_PAPER.md` uses at its live frontier — item 68's "most economical
 form", which is stated in terms of a carry word's two polyphase halves — together
 with the one stratum where the chain's fibre mechanism is understood (item 67a,
-`t = 1`).  Five new modules — `TerminalLean/Chain/Polyphase.lean`,
-`Symmetry.lean`, `WidthOne.lean`, `Stratum.lean` and `SquareStratum.lean`;
-`lake build` clean at **3023 jobs, 0 sorries, 0 warnings**, every theorem
+`t = 1`).  Six new modules — `TerminalLean/Chain/Polyphase.lean`,
+`Symmetry.lean`, `WidthOne.lean`, `Stratum.lean`, `SquareStratum.lean` and
+`Lucas.lean`; `lake build` clean at **3029 jobs, 0 sorries, 0 warnings**, every theorem
 `#print axioms`-clean (`propext, Classical.choice, Quot.sound`).  Ledger:
 `terminal-lean/STATUS.md`, revision (c).*
 
@@ -28,6 +28,7 @@ for its polyphase split (`evenHalf`, `oddHalf`, built on `Polynomial.contract 2`
 | **53** | B25′ | `esymmOn_update`, `movable_iff`, `movable_descends` | any commutative ring |
 | **67a (`t=1`)** | B63 | `certificate_widthOne` (exact), `certificate_widthOne_of_family`, `widthOne_renormalization`, **`cert_eq_of_family`** (the fibre) | any commutative ring; the `⟺` needs a domain |
 | **49, 68** | B62 | **`esymmOn_carry`** — `e_j(T) = Σ_r w_r(P)e_{j−2r}(U)` for any carry word; `esymmOn_carry_odd` / `esymmOn_carry_succ` = item 68's two forms; `crystal_certificate` = the `t = 0` end | any commutative ring |
+| **23, 24** | B10's Lucas half | `odd_choose_iff` (`C(m,j)` odd ⟺ bits(`j`) ⊆ bits(`m`)), `odd_choose_two_pow_sub_two`, **`even_family_empty`** (at the answer point every even pencil is empty), `filter_odd_choose` | ℕ; the composition needs B10's `𝔽₂`-point |
 | **48b″, 48b‴** | B81 | `esymmOn_triple_det` (`e₁e₂ − e₃ = ∏(u+u')`), `square_stratum_certificate(_triple)`, `square_stratum_cert_eq_zero_iff` | any commutative ring; the `⟺` needs a domain; `\|U\| = 3` only |
 
 **The mechanism, as R6 demands.**  The whole Polyphase file is *one* symmetry,
@@ -165,7 +166,26 @@ child only through one window entry** — item 48b‴'s total collapse, with the
 leftover named rather than dropped.  For a pair-free sibling in a domain that
 factor is a unit, so `cert = 0 ⟺ w_i(P) = 0`.
 
-## 6 · Next formalizable steps, in the paper's order
+## 6 · The odd-index restriction is now derived, not assumed
+
+`Chain/Digital`'s B10 says an odd `C(m,j)` empties the family; its docstring
+said the *Lucas step* — which `j` those are — "is not needed for the theorem
+itself", and `STATUS.md` carried that as a gap.  `Chain/Lucas` closes it:
+
+```
+    C(m,j) odd  ⟺  every bit of j is a bit of m           (Lucas at p = 2)
+    m = 2^r − 2 ⟹  C(m,j) odd ⟺ j even   (j ≤ m)          (the answer point)
+```
+
+so at the answer point **every even pencil is empty** (`even_family_empty`).
+That matters beyond bookkeeping: B15's antipodal stratum, B17's descent,
+`Chain/WidthOne` and `Chain/Stratum`'s two forms all restrict to odd `j`, and
+the restriction was an assumption in the library until now.  At the prize
+instance `m = 126 = 2^7 − 2`, so the surviving pencils are exactly the 63 odd
+indices — checked against brute force for all `m < 200` and all `m = 2^r − 2`,
+`r ≤ 11`.
+
+## 7 · Next formalizable steps, in the paper's order
 
 * **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
   width-`t` generalization of the `|U| = 3` determinant proved here.  This is
@@ -175,3 +195,6 @@ factor is a unit, so `cert = 0 ⟺ w_i(P) = 0`.
   resultant.
 * **The counting halves** — `XiOneRecursion` and the census bijections, still
   stated-not-proved.
+* **Paper 22's closed form** `e_j(T) = Σ_ν C(m−ν, j−ν)h_ν` (B9) — the exact
+  refinement of the digital theorem, whose `ν = 0` term is `C(m,j)`; with
+  `Chain/Lucas` in place it would give the Kummer subcube reading.
