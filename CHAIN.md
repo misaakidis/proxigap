@@ -2457,6 +2457,38 @@ DERIVED**; **B117(iii)** follows in one line (`u = 0` ⟹ `A ≡ 1` ⟹ the loca
 unknowns; the freedom is in **this level's carry** and is combinatorial. The pinned/free boundary
 — where the residue sits — now rests on a derivation. ⟨R533⟩
 
+**B137 · Prime accidents are norm divisibility: `|N(v)| ≤ w^{L/2}` (Parseval + AM-GM), the
+weight floor DERIVED, equality = FLATNESS — R404 + R405 + R413 are one mechanism**
+`[P; verified attained; one calibration finding]` A configuration admissible mod `𝔭` but not over
+`ℤ[ζ]` ⟺ **`p \mid N(v)`** for a nonzero short `v`. The norms are a **fixed finite set of
+integers determined by the ring alone**, `p`-independent — so accidents are **pure divisibility of
+a precomputed list**, not a stochastic process. *(This is why the clean census is exactly
+`p`-independent — a clean build never wraps — while the dirty one is erratic.)* **The bound**:
+Parseval gives `Σ_σ|σ(v)|^2 = L·w` (verified at `L = 4, 8`); AM-GM then gives
+> ### `|N(v)| ≤ w^{L/2}` — **attained** (measured `\max|N(v)|/w^{L/2} = 1.0000`; `w{=}2→2^4`, `w{=}3→3^4`, `w{=}7→7^4` at `L{=}8`).
+
+**Three consequences.** (i) **`w ≥ p^{2/L}` — R404's weight floor, DERIVED** in two lines. (ii)
+`p > L^{L/2}` ⟹ **zero accidents**, rigorously (`L = 8`: bound 4096, largest actual norm 2401).
+(iii) **AM-GM equality ⟺ all conjugates of equal modulus ⟺ `v` spectrally FLAT** ⟹ *large primes
+need flat vectors, because only flatness maximises the norm* — **R405's flatness requirement
+explained**; R404 + R405 + R413 are one mechanism seen from three sides. **Data** (exhaustive,
+rank 8, all `3^8−1 = 6560` vectors; norms `1…2401`; **no vector of norm 0**, the antichain
+confirmed): accidents per prime — `17`: 2560 (**Fermat, 6.6× excess**), `97`: 512, `193`: 256,
+**`257`: 0 (Fermat)**, `353`: 256, **`449`: 0**, `577`: 128, `641/673/769/929/977`: 0.
+**Independent cross-check**: non-antipodal zero-sum subsets of `μ_{16}` = 480/192/**0**/96/**0**/64
+at 97/193/**257**/353/**449**/577 — **zero exactly at the primes dividing no norm**, with the
+antipodally-closed count **255 at every prime**. **CALIBRATION** `[important]`: `3^L` vectors with
+norms in `[1, L^{L/2}]` — at toy sizes the counts are comparable so divisibility is lumpy (Fermat
+primes at both extremes), at large `L` the range dwarfs the count and Poisson becomes accurate.
+**The Poisson heuristic is asymptotically right and locally meaningless**, and *every toy-scale
+measurement of the dirty side in this program sits in the regime where it fails* — all such
+claims must be fenced. Corrects a discussion claim: the **converse** ("admissible ⟹ coset union")
+is **prime-dependent** (fails at 97/193/353/577, holds at 257/449), tracking divisibility exactly
+— neither definitively false nor a vanishing small-prime artifact. **Deployed** (`L = 128`): bound
+`2^{448} > p = 2^{256}` so accidents are possible; typical norm `(w/e^γ)^{L/2} ≈ 2^{394}`;
+expected count `2^{−53}`. The residue is now concrete: *does `p` divide the norm of some flat-ish
+ternary vector of weight `≥ 16` at rank 128?* ⟨R534⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

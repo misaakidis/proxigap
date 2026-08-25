@@ -1303,3 +1303,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the other vectors | B134 | R531 |
 | the base, exact | B135 | R532 |
 | the fold identity | B136 | R533 |
+| prime accidents | B137 | R534 |
