@@ -1959,6 +1959,24 @@ into absorbed territory: the recursion can eat its own boundary; caution: rung-4
 candidate is empty at `n = 32` by a *kill*, so large-`n` exactness rests on the recursion, not
 smallness. ⟨R512⟩
 
+**B115 · The mechanism, cleanly: the gap telescopes between two corners** `[consolidation; one
+law, two edges, one rigidity]`
+> ### **Gap telescoping**: a witness is a gapped locator (rung = gap + 1); the fold **preserves the gap and halves the mass** — the channel conditions, coupled by `Res(A_U,B_U) = ±∏(u_i+u_j) ≠ 0` (the pair-free theorem = the strong antichain), transfer the whole gap onto the shared half-length locator with the certificate riding as its next coefficient. *The same problem, one level down.* Iterating, every witness telescopes until mass meets gap — **a corner**.
+
+**Two corners, both proved**: the **root corner** (all paired, mass = gap+1): `V = X^a + c` ⟹ a
+coset, value a torsor coordinate (B113); the **horizon corner** (all unpaired): empty by the
+vanishing-sum theorem. **Two-way teleport**: carry ≤ rung → root corner (gap descends intact —
+absorption, proved at the computed strata); carry > rung → horizon corner (thinned per level by
+the same pair-free rigidity — boundary dust; measured 512/101,888). *All rungs rigid because the
+same resultant is nonzero at every rung; no counting anywhere — the descent is linear algebra
+whose determinant is a theorem.* **The chain in five lines**: (1) gapped locator `[P]`; (2) the
+fold preserves the gap `[P computed; general = the same three lines]`; (3) corners: coset/torsor
+and empty `[P]`; (4) carry-heavy dust digested toward the horizon corner `[the one remaining
+piece — the mirror of (2)]`; (5) census = the corner ladder, `δ^* = 1−ρ−a^*/n`, two-sided because
+build and verify run the same telescope from the two ends `[P given (2)+(4)]`. Every named tool
+seated: Pell = the coupling; Pascal = the alive bits; the ideal chain = the indicator-side twin;
+grain/isometry = unit transport; Merkle = the two evaluation orders. ⟨R513⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
