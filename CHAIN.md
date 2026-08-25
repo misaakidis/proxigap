@@ -1520,6 +1520,27 @@ bookkeeping (at the sign stage it gives exactly `l`, recovering R487), the `β =
 closed-form bit pair, the assembled `Q_{free} ≤ 2^{−\#\text{trie nodes}+\text{deficits}}`, and
 scale-up. ⟨R491⟩
 
+**B94 · The movability audit closes the loop: the parity layer IS the carry tree; the
+parity-layer theorem** `[P modulo the standing residues]` Points are unlabeled, so stage-`s` data
+is the vector of **left-counts** `k_{left}(ν)` per depth-`s` trie node (a bijective coordinate).
+Three one-line facts: within a node all points share the increment at band precision
+(`v(x−x′) ≥ 2^{s+1}` ⟹ same `R`-evaluation), so `F ≡ C + Σ_νk_{left}(ν)Δ_ν` in the band; the band
+sees only the **parity** of each count (`2Δ` sits `h` deeper, `v(2) = h`; higher count digits emit
+at `+h, +2h, …`); the kernel is even change — R491's class-pairing with no overcounting,
+`rank_s = \#\{ν : Δ_ν ≠ 0\}`. **And the band-visible datum at stage `s` — the count parities —
+is the level-`s` carry word `U_s`** (odd count ⟺ half-used cell): *the staged engine's parity
+layer is B45's carry tree; the deep count digits are the pair multiplicities; the certificate is
+the tree's count-numeral written parity-first (B55), literally.* Assembled (bands tile, stages
+telescope):
+> ### `Q_{free}(N) ≤ 2^{−Σ_s\#\{\text{active depth-}s\text{ nodes}\} + \text{deficits}}` — one bit of anticoncentration per active trie node; `J(N) ≥` the reciprocal (the attack floor, `≈ 0.82n` at `μ = ½`).
+
+The residual `≈ 0.18n` to losslessness is named and shaped: the **count-digit ranks** — the
+`+jh`-delayed digits of the per-node counts, band-disjoint by the `h`-ladder, one per-node lemma.
+**CS reading**: the encoder is a one-pass coarse→fine stream (the fold), the `β`-bits are sync
+marks, `β = 0` stages are stuffing; a family condition is a **parity check on the emitted
+stream**, and the copy/degenerate strata are exactly *the positions where the check lands on
+stuffing* — the cleanest statement yet of why the strata exist. ⟨R492⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
