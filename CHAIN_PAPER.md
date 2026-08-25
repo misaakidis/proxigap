@@ -1301,3 +1301,5 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | quantum scope | B132 | R529 |
 | the FS hypothesis | B133 | R530 |
 | the other vectors | B134 | R531 |
+| the base, exact | B135 | R532 |
+| the fold identity | B136 | R533 |

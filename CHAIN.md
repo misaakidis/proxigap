@@ -2088,7 +2088,7 @@ witnessing, B119(iii) + B114). **Route to `c`**: the floor-to-cap gap `[0.82, H]
 higher-digit factors of the same Pascal rows — `c` is a distribution evaluation, not a bound.
 ⟨R518⟩
 
-**B122 · The base evaluated: `c = H(μ)` — a pair-free configuration IS its value's coordinates;
+**B122 · [RETRACTED by B135: c = log_2(3)/2, not H(mu); family vs image conflated] The base evaluated: `c = H(μ)` — a pair-free configuration IS its value's coordinates;
 the free census is full entropy, strictly below cap at finite `N`** `[P as marked]` **(i)
 horizon** `[P — two lines; verified exhaustive N = 8, 16, incl. all 3^{16} ternary vectors]`:
 the kernel of `ℤ[X]/(X^N−1) → ℤ[ζ_N]` is exactly the antipodally symmetric vectors (`d_i =
@@ -2411,6 +2411,51 @@ optimum. **(4) Multiplicity codes** `[P]`: alphabet `\{−m..m\}` ⟹ `c = \log_
 multiplicity-1 constant. **(5) Coset domains free** `[P]`: `e_a(gT) = g^a e_a(T)`, a unit. **(6)
 Convergence**: classical margin, post-quantum (B132), and batching all point to the same
 operating point — **one bracket below `δ*`**, under 1.5 % proof-size cost. ⟨R531⟩
+
+**B135 · The base evaluated exactly: `c = \log_23/2`, NOT `H(μ)` — B122's constant RETRACTED**
+`[P; verified exhaustively; one retraction]` Reduction mod `X^{N/2}+1` sends `B ⊆ μ_N` to its
+ternary difference vector; `\{1,ζ,…,ζ^{N/2−1}\}` is a `ℤ`-basis so distinct vectors give distinct
+values, and all are realized ⟹ **`|\{e_1(B)\}| = 3^{N/2}` exactly** (verified **81** at `N=8`,
+**6561** at `N=16`, zero collisions) ⟹ **`c = \log_23/2 = 0.792481`**, exact and rate-independent
+for `ρ ≤ ½`. **RETRACTS B122**: `c = H(μ)`, `β_{free} = H(μ)N − Θ(\log N)`, and "fibre = the unit
+orbit" are all wrong, from one conflation — **family** `4^{N/2} = 2^N` vs **image**
+`3^{N/2} = 2^{0.7925N}`, with fibre `2^{\#zeros(c)}` (**exponential**, average `2^{0.2075N}`), and
+**no `Θ(\log N)` defect at all** (it is an exact integer). R519 §1 had the right object; §§3–4
+inflated it. **New support — the structured count is exactly `p`-independent**: antipodally-closed
+zero-sum subsets of `μ_{16}` = **255 at every prime** (97, 193, 257, 353, 449, 577); `μ_4`-cosets
+at `(32, a{=}4)` = **8 at every prime**; coset certificate values at `(32, a{=}4, |T|{=}8)` =
+**25 at every prime**. *A clean build never wraps, so its arithmetic never touches `p`.*
+**Scope** `[fence]`: `3^{N/2}` needs `M/(N/2) = 2(1−ρ) − 4a/n ≥ 1` — `ρ = ½`: 0.992, binds
+trivially (excludes only the all-nonzero vectors, relative `2^{−37}`); `¼`: 1.492, `⅛`: 1.742,
+free; **`ρ = ¾`: 0.492 — binds hard, `c` smaller, NOT computed here**. **Consequences**: `a^*`
+unmoved (`s^* = ⌈12.6644⌉ = 13`, `a^* = 4097`); since `n/A = 2^{13}` exactly, frac `= −\log_2c`
+so **margin `= A(1−c) = 26.56` bits** (`14.6` after rung-union, `14.6 − \log_2ℓ` after batching,
+B134); **the `ρ = ½` row loses its *special* status** — the resonance is gone, so it is exactly as
+conditional as `¼` and `⅛`, no more (this does **not** close it). "Safety needs no ★" withdrawn:
+the structured *image* is bounded unconditionally, the **total** census is not. ⟨R532⟩
+
+**B136 · The fold in one identity: `A(z)B(z²) ≡ 1 mod z^a`; the carry dichotomy from the
+antichain; `F` DERIVED — B117's fitted formula closed** `[P; verified]` An antipodal pair gives
+`(1−ω^iz)(1+ω^iz) = 1−ω^{2i}z²`, so `∏_{t∈T}(1−tz) = A(z)·B(z²)` with `A` the **pair-free carry**
+and `B` the descendant. `A(0) = 1` ⟹ `A` invertible ⟹ the condition reads `A ≡ B(z²)^{−1}`, and
+that inverse is a series in `z²` — **even**. Hence
+> ### condition ⟺ (i) `A`'s **odd** coefficients vanish up to order `a`, and (ii) `Ā(y)B(y) ≡ 1 \bmod y^{⌈a/2⌉}`.
+
+**The fold, derived exactly** — odd half consumed here, even half descends as the same problem at
+rung `⌈a/2⌉`, half length. **(2) Carry dichotomy** `[P; verified]`: `u ≤ a−1` ⟹ all of `A`'s odd
+coefficients are killed ⟹ `A` **even** ⟹ roots closed under negation ⟹ contradicts pair-freeness
+⟹ `U = ∅`. So **`u = 0` or `u ≥ a` (`a` odd) / `u ≥ a+2` (`a` even)** — *the carry spectrum has a
+void*. Verified (no `0 < u < a` at four points); explains the measured carries `\{0,4\}` at
+`a = 2` (`u = 2` would force `α_2 = −α_1`). **Supersedes R530/B133's BCH gap** (`u ≥ a/2`):
+stronger, and the mechanism is the **strong antichain**, not BCH — *an even polynomial has
+antipodal roots*. **(3) `F` derived**: for `u ≥ a`, `A` has `⌈u/2⌉` odd-indexed coefficients, the
+conditions kill `⌈(a−1)/2⌉`, and for `a` odd one further survivor is the certificate (`e_a` is
+odd-indexed) ⟹ **`F = ⌈u/2⌉ − ⌈(a−1)/2⌉ − [a\text{ odd}] = (u−a)/2`** using `u ≡ a (2)`. Checked
+for all `a ∈ [2,8]`, all admissible `u`, and all eight B117 data points. **B117(ii): fitted →
+DERIVED**; **B117(iii)** follows in one line (`u = 0` ⟹ `A ≡ 1` ⟹ the locator *is* `B(z²)`).
+*Method note*: three band-counting attempts failed because they counted the descendant's
+unknowns; the freedom is in **this level's carry** and is combinatorial. The pinned/free boundary
+— where the residue sits — now rests on a derivation. ⟨R533⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
