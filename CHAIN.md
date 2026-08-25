@@ -1760,6 +1760,26 @@ instance); the write-outs (general words = same telescope in the banded category
 side; (★); small `n`; Lean; paper). *The closed system is no longer "to be solved": it is solved
 as an induction scheme whose validity rests on an enumerated finite condition list.* ⟨R502⟩
 
+**B105 · Conditions are flatness: the capacity equation** `[audit + P mechanism; the
+quantization is the open step]` **Audit, owned**: B104's safety half (`Bad ≤ ℱ` + family
+telescope) is valid only near the base — at deployed `n = 2^{41}` the family at the answer rung is
+`≈ 2^{0.8n}` and the required collapse to `2^{127}` needs **image stability across ~34 levels**,
+which B104 did not prove; the deployed table's "stable radius" was always this unproved belief.
+**The mechanism** `[P]`: by the third-generator identity, a move changes the certificate by
+`(x′−x)e_{j+a−2}(V∖x)`; on the rung-`a` family `e_{j+a−2}(V) = 0` is a condition and the deletion
+recurses through the remaining ones:
+> ### every move-derivative of order `< a−1` vanishes on the family — **each excess condition kills one derivative; the rung-`a` certificate is flat to order `a−1` along the move graph.**
+
+Flatness is image rigidity: per-move variation carries `(a−1)`-fold depth, so new values cannot
+accumulate shallowly — the elementary reason the census stops growing above the marginal rung.
+**The capacity equation** (target): for `a ≥ 3`, `Bad(n,a) = (\text{units})·Bad(n/2, ⌈a/2⌉)` —
+*above the marginal rung the census is exactly its own fold*. `⊇` proved (B85); `⊆` = the
+quantization step (flat certificates cannot leave the copy's value lattice; depth via B96) — **the
+one open item**, with its mechanism proved. With the equation: no per-level factors, no (G), no
+positioning — census(a ≥ 3) = the exact ladder, rung 2 the only marginal case, and safety/attack
+are the two sides of one equality. **Smallest test, queued**: `Bad(3,32) =? units·Bad(2,16)`
+(rung-3 at `n = 32` exactly 36 up to units; `u = 3` strata contributing nothing new). ⟨R503⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
