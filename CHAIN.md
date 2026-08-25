@@ -1824,6 +1824,27 @@ that size); discriminators queued: **rung 5 and 6 at `n = 32`** (129M/64M leaves
 one target]`; (3) the boundary layer `a = 2,3` at the base — the engine lives only here, so (R)
 exits the critical path `[finite]`; (4) the ladder `[P given 2–3]`. ⟨R505⟩
 
+**B108 · The two-channel fold lemma: the gap halves into both channels; the telescope needs only
+the lowest rung** `[P for §§1–2; the u ≥ 3 convolution is the one open case]` *(direction
+corrected: no rung-climbing — higher rungs are fold-images of the lowest; the rung-5/6
+discriminators are cancelled as off-axis)* **Gap-split lemma** `[P]`: the rung-`a` gap (`a−1`
+consecutive zero coefficients) splits by parity under the polyphase decomposition into the pair
+`(⌈(a−1)/2⌉, ⌊(a−1)/2⌋)` on the two channels, certificate at the top of one remainder (`a = 2 →
+(1,0)`: B63/B67 ✓; `a = 4 → (2,1)` ✓ matching R504). **Shared-locator factorization** `[P]`:
+`(A_T, B_T) = V_{π𝒫}·(A_U, B_U)` with `A_U² − yB_U² = ±V_{Ū}` — the channels share one genuine
+`μ_N`-locator, and **the Pell norm is itself an on-domain locator**: smoothness enters exactly
+twice (on-domain coupling at every fold; antichain separates the channels digit-wise). **The fold
+lemma** (the one object): one fold of rung `a` = shared `V_{π𝒫}` + carry pair + gap `⌈(a−1)/2⌉`
+on channel `A` (level-down conditions, `A_U`-twisted) + gap `⌊(a−1)/2⌋` on channel `B` +
+**certificate = (window of `V_{π𝒫}`) ∗ `B_U`**;
+> ### target: the `B`-window's value set over the coupled system = the plain rung-`⌈a/2⌉` value set at `N`, up to units. Proved at `u ≤ 2` (`B_U` unit/constant — grain absorbs); **open exactly at the `u ≥ 3` convolution, at one fold of the lowest admissible rung** — the only place it must ever be analyzed.
+
+Architecture: base = rung 2 (in place; rung 1 = the attack), one fold lemma, telescope — R504's
+measurements are the lemma's first iteration seen from above (consistency data, not separate
+problems); the rung-3 deep-pencil leak should re-derive from the `(1,1)` split's short `A`-gap.
+No quantization, no (R) in the critical path, no per-rung analysis: **one base, one fold lemma,
+one iteration.** ⟨R506⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

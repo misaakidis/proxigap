@@ -1274,3 +1274,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the equation | B105 | R503 |
 | the equation | B106 | R504 |
 | the equation | B107 | R505 |
+| the fold lemma | B108 | R506 |
