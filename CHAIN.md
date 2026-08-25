@@ -1411,6 +1411,35 @@ band. Residue: the `β = 0` half (first unit deeper Hasse coefficient — the ca
 first-moment bound on `D`, the `±` bookkeeping of the flip kernel, and scale-up of the checks.
 ⟨R487⟩
 
+**B89 · The rate is the readout depth: composed renormalization and the layered engine** `[P]`
+A `μ_{2^τ}`-cell is a **depth-`τ` subtree** (`∏_{ω∈μ_{2^τ}}(X−ωx) = X^{2^τ}−x^{2^τ}`: full cells
+invisible), so the `2^τ`-ary fold is `τ` binary folds and **all rate-dependence is positional** —
+the window sits `τ` levels above the leaves. Composing B85 over `τ` levels:
+> ### `a′ = (a+w)/2^τ`, `w = Σ_{b<τ}2^bu_b` the **weighted carry mass**, `w ≡ −a (mod 2^τ)`;
+
+minimal stratum `⌈a/2^τ⌉`; brackets in base `2^τ`; and **the rate-cell principle is a theorem**:
+every rung `a ≤ 2^τ = 1/ρ` contains the free problem one fold down — the ladder's structural base
+is `1/ρ`. **The layered sign engine**: a within-cell swap by `ω` of order `2^s` perturbs at depth
+`v(1−ω) = 2^{ν−s}`, so the deck filtration grades the freedom — finest moves shallowest, the sign
+deepest — and revealing shallow-to-deep, **each layer is affine-linear in its own digit band**
+`[2^{ν−s}, 2^{ν−s+1})` (R487's three lines, applied `τ` times), with one Lucas-type unit bit per
+layer and grain in the kernel. Each partial cell writes `≈ τ` digits against `≈ τ` bits of pattern
+entropy: **capacity-tight at every rate** — the mechanism of the constant deficit `a^*/n`. ⟨R488⟩
+
+**B90 · The capacity dichotomy across the menu** `[P-shape + M-fits; one flag]` Census
+`≈ \min(\text{family entropy } nH(m/n),\ \text{digit capacity } m)`; the cross is at `H(x) = x`,
+`x^* ≈ 0.7729`. **The menu splits 2+2**: `m/n = 0.492, 0.744` (rates 1/2, 1/4) are
+**capacity-governed** (image ≈ `2^m`, excess entropy forced into fibres); `0.871, 0.935` (rates
+1/8, 1/16) are **family-governed** (near-injective, census ≈ family). Fits against the deployed
+table (`c = 127/N_c`): `ρ = 1/4`: 0.738 vs `m/n` 0.744 ✓; `1/8`: 0.525 vs `H` 0.544 ✓; `1/16`:
+0.332 vs `H` 0.337 ✓; `1/2`: 0.794 ✗ — that row used the **ternary** (`E = Q/2`) normalization,
+flagged for re-derivation, while the fibre side fits: predicted excess `H−m/n−\text{cut} ≈ 0.21`
+vs measured `54/256 = 0.21` ✓. Consequences: **the low-rate half of the menu is the easy half** —
+at `ρ ∈ \{1/8,1/16\}` no fibre/abundance subtlety exists and the prize there reduces to `Q`
+alone; the program's hard experiences were all at `ρ = 1/2`, the deepest capacity-governed point —
+*the difficulty was rate-specific*. Falsifiable: fibre exponent at `ρ = 1/4` `≤ 0.078n` before
+cuts, an order below `ρ = 1/2`'s `0.21n`. ⟨R488⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
