@@ -2176,7 +2176,7 @@ Weber's `h^+_{2^k} = 1` (verified small; Fukuda–Komatsu: prime factors `> 10^9
 = the feasible certificate. Remaining: non-collapse ⟸ index write-out, the certificate, the
 edge-orbit determination, F1's paragraphs, writing. ⟨R522⟩
 
-**B126 · Audit II + the ★ collapse: the tower is mod-`p` faithful for free; ★ lives at
+**B126 · [QUALIFIED by B131: the radix certificate is prime-special — needs a small integer of exactly the base 2-power order, generic primes lack it] Audit II + the ★ collapse: the tower is mod-`p` faithful for free; ★ lives at
 conductor `2A/H`; the attack is elementary — the spread numeral** `[P as marked]` **(i) tower
 faithfulness** `[P — one line, unconditional]`: every pinned twist factor is `u_i(1+ω^e)` with
 `e ≠ n/2` (pair-freeness) and the domain embeds injectively ⟹ nonzero mod `𝔭` automatically ⟹
@@ -2287,6 +2287,42 @@ hypotheses) or **(B)** a **section-free** uniform bound — how many configurati
 `a−1` independent conditions *at all*, regardless of which coordinates express them; (B) is the
 more elegant and matches what the fold/gate/slack machinery actually proves. This is now the one
 mathematical residue on the safety side. ⟨R527⟩
+
+**B131 · TIV named in the current frame: two determinants, Bellman's provable blindness, the
+Ring-SIS/SWIFFT dictionary — and B126 qualified** `[consolidation + one correction]` **TIV** =
+nonzero `c ∈ \{−1,0,1\}^{N/2}` with `Σc_iζ^i ∈ 𝔭`. In the R519 coordinatization it is exactly
+**the failure mode of base injectivity**: over `ℤ[ζ]` the ternary alphabet *is* the antichain
+quotient, so injectivity is what the alphabet means; TIV asks whether **reduction mod `𝔭` lowers
+the minimum distance below the antichain floor**. Safety meets it at height 1 (cancellative
+solutions), the attack at height 2 (value collisions) — both want scarcity. **Cryptographers'
+dictionary**: this is **Ring-SIS in the SWIFFT ring** — same ring (`ℤ[x]/(x^{64}+1)` at the
+safety rung), but `m = 1` ring element, ternary rather than binary witness, `p ≈ 2^{256}` rather
+than `q = 257`, and **the regime is inverted**: SWIFFT compresses (`2^{1024} → 2^{512}`,
+collisions must exist, hardness is finding them) whereas our map **expands**
+(`3^{64} = 2^{101.4} → 2^{256}`) and we need **non-existence**. Hence Ring-SIS *hardness is the
+wrong tool* (coNP-type statement needed); the governing parameter is the **covolume**
+(`𝔭` has index `p` in `ℤ^L`; expected count `3^L/p`, crossing at `L^* = \log_2p/\log_23 =
+161.5`); BKZ/root-Hermite metrics do not apply. **Two determinants** `[P]`: the *transfer*
+determinant `∏(u_i+u_j)` is a **unit mod `𝔭` unconditionally** (each factor `u_i(1+ω^e)`,
+`e ≠ n/2`) — TIV-blind, since it certifies **two-term** relations only while a TIV is a long
+one; the governing determinant is the *lattice* one, `N(𝔭) = p`. **Bellman blind** `[P]`:
+enriching the state with `v_𝔭` gives a **conserved** coordinate (every step multiplies by a unit
+twist), so no DP refinement can emit a value in `𝔭`;
+`census = Bellman − collisions + cancellative`, both corrections TIV counts, **non-TIV ⟺ Bellman
+exact** (safety's upper bound is TIV-robust; the attack's lower bound is not — hence ★ sits on
+the attack side). **Horizon**: `p` is not a horizon object, so **a TIV is a carry out of the top
+digit** — the wrap at `p`; the radix certificate works by putting `p` on the horizon (`5^K < p`
+= the register is wide enough). **Flow**: `E ↦ (E+P)/2 − P`, eigenvalue ½, fixed point
+`−\log_2p`; crossing at 11.66 folds and **the attack base (12 folds, rank 128) is the first
+TIV-free level** — forced, since both threshold and base are set by `A`. **B126 QUALIFIED**: the
+radix certificate needs a small integer of *exactly* the base 2-power order — probability
+`≈2^{−249}` for a generic prime, so it is **prime-special, not generic**. Checked `r ≤ 64`: only
+**Goldilocks** has one (`8`, order 64; `64`, order 32); BabyBear's are order `2^{24}, 2^{26}`
+(too large); KoalaBear/Mersenne31/Stark252/BN254/BLS12-381 none. Reason: production primes are
+**sparse for speed**, and sparsity *is* a short relation — Goldilocks has the explicit 3-term
+height-4 relation `2·8^{21} − 4·8^{10} + 1 ≡ 0` among its own domain points (verified; no
+ternary relation of support ≤ 4). *The optimization that makes a prime fast seeds short vectors
+in its ideal.* ⟨R528⟩
 
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are

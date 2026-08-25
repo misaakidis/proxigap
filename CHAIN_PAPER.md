@@ -1297,3 +1297,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the bridge | B128 | R525 |
 | the section | B129 | R526 |
 | the test | B130 | R527 |
+| the residue | B131 | R528 |
