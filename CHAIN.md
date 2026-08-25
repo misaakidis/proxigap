@@ -1866,6 +1866,25 @@ of the two-equation system in ≥ 2 appended `μ_N`-points (equivariant, grain r
 one coset): *the single remaining mathematical statement*; (iii) the `a = 3` boundary term is then
 computed, not bounded — the cokernel of the one-unknown completion. ⟨R507⟩
 
+**B110 · The appending completion falsified; the fold lemma moves to the root** `[symbolic
+falsification, exact; corrected scheme]` The completion system (`V′ = V·(y²−σy+π)`, gap + value)
+solves uniquely in the field with **closed forms** `σ` (degree-3 symmetric) and
+`π = ±e_4(U)(e_1(U) ∓ 1)` — and both candidate mechanisms fail **identically**: `(σ,π)` is no
+fold-section pair, and `|π| = |e_1 ∓ 1| ≠ 1` — off the unit circle **by exactly the
+augmentation**: the first-digit object. *The base witness of a stratum value does not, in
+general, contain the stratum's shared locator*: level-local witnessing of the fold lemma is
+dead; R507's "solvable ⟹ exact" direction is withdrawn (field-solvability ≠ domain-solvability —
+that gap is the whole point), while its pinning lemma and leak-pattern count stand. **Corrected
+scheme — compare at the root**: the stratum value's scalar `w_1` has its own descent; both
+stratum and base values are digit streams of the same self-similar program (B99–B102); the fold
+lemma's equality = *the two descents enumerate the same root data modulo the same groupoid*
+(grain × strata × adjacent moves, B103), matched by the Bellman uniqueness (B102). One recursion
+evaluated twice; no witnessing, no counting — the "prove at the lowest rung, telescope to the
+root" architecture, now forced rather than chosen. Kept from the falsification: the obstruction
+to locality is the augmentation (first-digit blindness — level-local constructions die where the
+digits don't yet exist); the thin locus `|e_1 ∓ 1| ≡ 1` where appending works is an optimization,
+not the proof. ⟨R508⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
