@@ -1222,6 +1222,41 @@ correction for §2; identification for §3]`
   theory, and a structural explanation for why only exact 2-adic identities have ever decided
   anything here. ⟨R482⟩
 
+**B81 · The polyphase resultant: closed form, valuation law, and cross-pencil rigidity**
+`[P + M exact t = 1,2,3]` With `D_U(X) = ∏_{u∈U}(X−u) = A(X²)+XB(X²)`, `|U| = 2t` pair-free:
+> ### `Res(B,A)² = Res(B, V_{Ū})` (three lines from Pell), and `Res(A,B) = ±∏_{u<u'∈U}(u+u')`
+
+— the **product of the pairwise sums of the carry word** (via `B(u²) = −D_U(−u)/(2u)`). At `t = 1`
+it degenerates to `−ε_1`: *the resultant is the width-`t` generalisation of `ε_1`*, the quantity
+B75's profile law is keyed to. Valuation: `v(u+u') = 2^{v_2(Δ)}` (`Δ = ` exponent difference,
+`∉\{0,h\}`), so
+> ### `v_𝔮(Res(A,B)) = Σ_{u<u'}2^{v_2(Δ_{uu'})}` — the total **2-adic self-proximity** of the carry word,
+
+never `0` a zero divisor (a common root of `A,B` would force an antipodal pair — B49's coprimality,
+now with its size), floor `t(3t−2)` (parity pigeonhole + balanced parity), ceiling `C(2t,2)h/2`.
+**Sylvester reading**: `Syl(A,B)` is exactly the stack of `t` consecutive condition windows and
+`t−1` consecutive certificate windows (B72 shifted), so **consecutive pencils are jointly
+nonsingular with determinant `±∏(u+u')` and conditioning depth `Σ2^{v_2(Δ)}`** — B58's zipper and
+R447's uniform rigidity as a computed determinant. *Collisions need depth; depth needs 2-adic
+proximity; a spread carry word has none.* Ring-SIS reading: a product of `C(2t,2)` short-vector
+values — B70's ideal object at width `t`. ⟨R483⟩
+
+**B82 · The γ-eliminant is provably circular, and Johnson in matrix terms** `[P]` A formal (BCIKS)
+solution over `𝔽(γ)` cannot exist: `X^n−1` **splits over `𝔽`**, so any `V(γ) | X^n−1` is constant
+in `γ`; the binomial condition window is then `γ`-free and the certificate pins `γ` — contradiction.
+A general line admits ≤ 1 bad `γ` per agreement set unless both windows vanish = common agreement =
+excluded by Def 4.3's mutuality (the old vote dichotomy, recovered as the degenerate BCIKS
+dichotomy). Hence the eliminant `P_j(γ) = ∏_{T∈ℱ_j}(γ−cert(T))` never vanishes identically, has
+degree `|ℱ_j|`, fibre multiplicities, and a **flat** Newton polygon (the certificate is a `𝔮`-unit):
+every determinant-in-`γ` route reproduces `|Bad| = |ℱ|/⟨fibre⟩` verbatim. **Matrix reason Johnson is
+Johnson**: decoder linearisations of ∃T are overdetermined exactly up to the Johnson radius; past it
+the only exact encoding is the bilinear `V·V̄ = X^n−1` (square), whose overdetermination after the
+window rows is `a−1` — **the rung**. The missing lemma is a *bilinear Polishchuk–Spielman with a
+valuation budget*, and by B78/B79 that is the same object as the digit-matrix contraction
+certificate: one owed object, two classical names. **Plan of record**: R483 §3 (seven steps; open
+kernels = the common norm (safety) and the periodic product + spread-family injectivity (attack),
+both metered by B81's resultant). ⟨R483⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
