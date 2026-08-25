@@ -1476,6 +1476,29 @@ answer-point law** `[P for the floors modulo B88's residues; P-shape for the lan
   target, by the same linearization one conditioning level up (cell moves perturb at
   `2^{v_2(Δ)}`, the shell filtration in place of sign bits). ⟨R489⟩
 
+**B92 · The staged engine: every shell linearizes in its own band; abundance is band arithmetic**
+`[P for §1–2; split proved; floors conditional]` Reveal positions **binary digit by digit, coarse to
+fine** (stage `s` = position mod `2^{s+1}` given mod `2^s`; stage `ν−1` = R487's sign). A stage-`s`
+move perturbs at depth `2^s`; same-stage interactions and all unrevealed finer stages sit at
+`≥ 2^{s+1}`; the band coefficient is determined by revealed data (`v(x−x′) ≥ 2^{s+1} ⟹ R(x) ≡ R(x′)`
+mod `𝔮^{2^{s+1}}`). Hence
+> ### conditioned on coarser digits, the readout is **affine-linear in the stage-`s` bits in the band `[2^s, 2^{s+1})`** — R487 at every shell — and the stages telescope: `P[F = c] ≤ ∏_s 2^{−rank_s}`, `rank_s` = the band-projected `𝔽₂`-rank (dimension `2^s`).
+
+Capacity identity: `Σ_s\min(m, 2^s) ≈ \log_2\binom nm + O(m)` — the staged bands hold the entire
+configuration entropy: **the certificate map is an arithmetic coding of the tree** (coarse position
+digits ↦ shallow value digits, fine ↦ deep — a prefix code; binding = decodability). **Abundance
+located**: deep stages (`2^s ≥` freedom) inherit R487's full-rank-minus-grain machinery (one
+Lucas-type bit per stage; sign stage proved); coarse stages (`2^s <` freedom) have
+`rank_s ≤ 2^s` — **collisions forced by arithmetic**: fibres exactly where the band is narrower
+than the freedom. R470's measured profile (fibre huge at shallow strata, exactly grain at deep) is
+`\min(l_s, 2^s)` read stage by stage — the collision-vs-binding dichotomy was never about the
+adversary. **Floor upgrade**: deep stages alone give `γ ≥ ½` per length at the free level (up from
+`G = .356`), which moves R489's boundary to `2·½ ≥ γ_{base}`: **one bracket suffices at every
+rate** once the per-stage bits are certified; full `γ → 1` (the measured `J ≈ \binom Nr/`poly)
+needs the **coarse-stage band nondegeneracy** — one lemma per band, the new owed object. Also owed:
+the per-stage Lucas-bit family, pair-move bookkeeping (strata as degenerate moves, re-booked by
+B85), a non-sign-stage verification run. ⟨R490⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

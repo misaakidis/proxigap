@@ -1258,3 +1258,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the kernel | B88 | R487 |
 | rates | B89, B90 | R488 |
 | parametric | B91 | R489 |
+| the kernel | B92 | R490 |
