@@ -1743,6 +1743,23 @@ the closed system parametrically** — the census under `2^A` at the answer rung
 slack), over `2^A` one rung below (squared margins at bracket edges) — one bounded induction on
 one system. ⟨R501⟩
 
+**B104 · The parametric induction: the closed system solved modulo (R) and (G)** `[conditional
+theorem; conditions enumerated]` **Safety** by the exact, union-free **family telescope**
+(configurations partition by carry word): `ℱ(N,a) = Σ_u\#U(u)·ℱ^{banded}(N/2,(a+u)/2)`; an extra
+carry unit costs `≈\log_2N` bits of multiplicity and buys half a rung = extra conditions at length
+`N/2`, each cutting `2^{−χN/2}` (engine at 0, `χ ≥ μ(1−μ)`), and `χN/2 ≫ \log_2N` at every level —
+minimal strata dominate, so `\log_2ℱ(n,a) ≤ \log_2ℱ(n/2^{s(a)−1},2) + O(\log^2n)` and
+`Bad ≤ ℱ` closes safety wherever the telescoped base family fits `A − O(\log^2n)`. **Attack** by
+the exact copies (B85) + the staged floor `β_2(N) ≥ f_c·N` (`f_c ≥ ½` deep stages, `≈0.82` all
+stages).
+> ### **Theorem.** With `s^* = \min\{s : β_2(n/2^{s−1}) ≤ A − C\log^2n\}` and `a^* = 2^{s^*−1}+1`, assuming **(R)** the engine's finite residue list (alive bits, delays, banded slice uniformity, wiring — mechanical, verified at checked lengths) and **(G)** `A` not in the top `(1 − f_c/γ_{base})` (`≈18\%`) of its bracket: `δ^*(𝒞) = 1 − ρ − a^*/n`. Off (G): pinned to one of two adjacent rungs.
+
+**What survives**: (R) as a written appendix; the (G)-band, removable by raising `f_c → γ_{base}`
+(= the count-digit ranks — the P2 remnant, needed only on that band, and (G) checkable per menu
+instance); the write-outs (general words = same telescope in the banded category; `τ > 1`; list
+side; (★); small `n`; Lean; paper). *The closed system is no longer "to be solved": it is solved
+as an induction scheme whose validity rests on an enumerated finite condition list.* ⟨R502⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
