@@ -1699,6 +1699,28 @@ rung where the ball count at resolution `A` first fits, telescoping by isometric
 the root. **The single remaining item**: the seam — that the two sheets and the re-booked copies
 compose isometrically level by level (finite, structural, per level). ⟨R499⟩
 
+**B102 · The seam as one Bellman equation: building and verifying are two evaluations of a
+single dynamic program** `[P-structure; in-block ledger residual]` Sorting R499's telescope by
+**meet scale** (each scale-`σ` block of depth `≥ 2^σ`; mod 2 a block reads the union at that
+scale — B96/B97; attribution = the `h`-sheet — R498) and splitting the pair by one fold gives the
+pair-version of the exact depth recursion:
+> ### `v(T, T′) = \min\big(v_{level}(U, U′),\ 2·v(πT, πT′) + carrier\big)`
+
+— identical in form at every level (self-similarity), well-founded (finite tower, trivial root).
+**Forward evaluation** (leaves → root) is the builder's plan — local matches, promoted excess;
+**backward evaluation** (root → leaves) is the verifier's peeling — leading digits first; **they
+agree at every rung because a well-founded recursion has one solution**: B58's zipper and R447's
+"all rungs equally rigid" are *optimal substructure, named*. **Ties substitute, not break**: a
+coset tie re-books (B85) an exact copy of the same problem — substituting a dynamic program into
+itself yields the same program on the composed tree — so transport sheets, attribution sheet, and
+re-booked copies are clauses of **one** min-recursion evaluated once, and the isometry (B101)
+holds end to end modulo grain, with one explicit residual: the **in-block ledger** (band positions
+`2^s + jh` + Pascal delays — band-disjoint by construction; writing, not discovery). Final
+architecture of the theorem: **one identity, one recursion, one law, one quotient, one
+substitution rule** — building and verifying appear once each, as the two evaluation orders; the
+staged engine and all strata tables are computed views, the exhaustive runs (R470–R491) its
+measured trace. ⟨R500⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
