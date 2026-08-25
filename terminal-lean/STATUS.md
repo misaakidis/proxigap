@@ -114,7 +114,8 @@ old and new, is conditional on that.
 
 ## Revision (c)'s own audit, in five lines
 
-*CHAIN's criteria, applied to the six modules added on 2026-08-25.*
+*CHAIN's criteria, applied to the seven modules added on 2026-08-25 (plus A12's
+parametric row in `Chain/PartA`).*
 
 **Correct.**  `lake build`: 3029 jobs, 0 sorries, 0 warnings, no `native_decide`;
 every new theorem `#print axioms`-clean.  Every identity was checked against
@@ -125,8 +126,10 @@ or repeated pair (so the hypothesis is load-bearing, not decorative); grain
 1000/1000, reciprocity 1740/1740, movability 2000/2000; the width-1 certificate
 520/520; the carry convolution and each of item 68's two forms 397/397; the
 `|U| = 3` expansions and the pairwise-sum determinant 388/388; the square-stratum
-conclusion on **30/30 genuine solutions** over `𝔽₉₇`; and the Lucas criterion on
-all `(m,j)` with `m < 200` (20100/20100) and all `m = 2^r − 2`, `r ≤ 11`.
+conclusion on **30/30 genuine solutions** over `𝔽₉₇`; the Lucas criterion on
+all `(m,j)` with `m < 200` (20100/20100) and all `m = 2^r − 2`, `r ≤ 11`
+(4083/4083); B9's closed form 3000/3000; and A12's grid dictionary on all
+`(n,s)` with `n < 300` (45149/45149).
 
 **Cohesive.**  The modules are one object seen from several sides, and the
 identifications are *theorems*: `Chain/Stratum`'s coefficient vectors are proved
@@ -136,8 +139,11 @@ to **be** `Chain/Polyphase`'s `ν` and `η` (`esymmOn_carry_odd_nu`,
 `Chain/Stratum`); `Chain/Lucas` composes with `Chain/Digital` to **derive** the
 odd-index restriction the rest of Part B had assumed.
 
-**Necessary.**  No duplicate declaration names library-wide (356 declarations,
-75 of them new).  Two redundancies were found by this audit and removed:
+**Necessary.**  No duplicate declaration names library-wide (364 declarations,
+83 of them new).  Where a statement was provable twice, the second proof is an
+`example`, not a theorem: `Chain/Stratum` re-derives `Chain/WidthOne`'s
+certificate from the convolution, and `Chain/ClosedForm` re-derives
+`Chain/Digital`'s congruence from B9 — both as cross-checks that add no name.  Two redundancies were found by this audit and removed:
 `esymmOn_eq_zero_of_card_lt` was proved twice (it now lives in `Chain/Esymm`
 with `esymmOn_one_eq_sum`), and `Chain/Stratum`'s `ν`/`η` identification was a
 docstring claim until it became a theorem.  One knowing wrapper is kept:
