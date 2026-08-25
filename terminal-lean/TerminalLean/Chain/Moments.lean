@@ -117,4 +117,85 @@ theorem ladder_two (α : ι → R) (T : Finset ι) (i : ℕ) :
     exact Finset.sum_congr rfl fun c _ => by ring
   rw [hpull, balance α T (i + 1)]
 
+
+/-! ### Item 47d — antipodal annihilation
+
+At `r = 2` the certificate carries the weight `α_c + α_{c'}` — a **pairwise
+sum**, which vanishes exactly on antipodal pairs.  So *the cells contribute
+nothing to the certificate*: whatever a configuration does inside its own cells
+is invisible downstream.  CHAIN calls this the abundance mechanism in its most
+elementary form, and it is the same pairwise-sum invariant that
+`Chain/SquareStratum.esymmOn_triple_det` computes as a determinant. -/
+
+/-- Swapping the two deletions: the off-diagonal double sum is symmetric. -/
+private theorem sum_offDiag_comm (f : ι → ι → R) (T : Finset ι) :
+    ∑ c ∈ T, ∑ c' ∈ T.erase c, f c c' = ∑ c ∈ T, ∑ c' ∈ T.erase c, f c' c := by
+  classical
+  refine Finset.sum_comm' ?_
+  intro x y
+  simp only [Finset.mem_erase]
+  constructor
+  · rintro ⟨hx, hyx, hy⟩; exact ⟨⟨fun h => hyx (h ▸ rfl), hx⟩, hy⟩
+  · rintro ⟨⟨hxy, hx⟩, hy⟩; exact ⟨hx, fun h => hxy (h ▸ rfl), hy⟩
+
+/-- **Antipodal annihilation** (paper 47d).  On the family at `j = i+2`, the
+`r = 2` reading of the certificate carries the pairwise-sum weight:
+
+`Σ_{c∈T} Σ_{c'∈T∖c} α_c·α_{c'}·(α_c + α_{c'})·e_i((T∖c)∖c') = −2(i+1)(i+3)·e_{i+3}(T)`,
+
+i.e. `−2(j²−1)·cert` in the paper's indexing.  Since `α_c + α_{c'}` vanishes
+exactly when `c'` is `c`'s antipode, **the certificate is a sum over cross-cell
+pairs only** — configurations that differ inside their cells collide.
+
+*Mechanism: the `r = 2` ladder, then `second_moment`.* -/
+theorem antipodal_annihilation {α : ι → R} {T : Finset ι} {i : ℕ}
+    (hfam : esymmOn α T (i + 2) = 0) :
+    ∑ c ∈ T, ∑ c' ∈ T.erase c, α c * α c' * (α c + α c') * esymmOn α ((T.erase c).erase c') i
+      = -(2 * (((i : ℕ) + 1 : ℕ) * (((i : ℕ) + 3 : ℕ) * esymmOn α T (i + 3)))) := by
+  classical
+  -- split the weight, and fold the second half onto the first by the swap
+  have hsplit : ∀ c ∈ T, ∑ c' ∈ T.erase c,
+        α c * α c' * (α c + α c') * esymmOn α ((T.erase c).erase c') i
+      = (∑ c' ∈ T.erase c, (α c) ^ 2 * α c' * esymmOn α ((T.erase c).erase c') i)
+        + ∑ c' ∈ T.erase c, α c * (α c') ^ 2 * esymmOn α ((T.erase c).erase c') i := by
+    intro c _
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun c' _ => by ring
+  rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib]
+  -- the two halves are equal: swap `c ↔ c'` (the deleted pair is unordered)
+  have hswap : ∑ c ∈ T, ∑ c' ∈ T.erase c, α c * (α c') ^ 2 * esymmOn α ((T.erase c).erase c') i
+      = ∑ c ∈ T, ∑ c' ∈ T.erase c, (α c) ^ 2 * α c' * esymmOn α ((T.erase c).erase c') i := by
+    rw [sum_offDiag_comm (fun c c' => α c * (α c') ^ 2 * esymmOn α ((T.erase c).erase c') i)]
+    refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun c' _ => ?_
+    rw [Finset.erase_right_comm]
+    ring
+  rw [hswap]
+  -- each half is `(i+1)·Σ_c α_c²·e_{i+1}(T∖c)`, which `second_moment` evaluates
+  have hhalf : ∑ c ∈ T, ∑ c' ∈ T.erase c, (α c) ^ 2 * α c' * esymmOn α ((T.erase c).erase c') i
+      = ((i : ℕ) + 1 : ℕ) * ∑ c ∈ T, (α c) ^ 2 * esymmOn α (T.erase c) (i + 1) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    calc ∑ c' ∈ T.erase c, (α c) ^ 2 * α c' * esymmOn α ((T.erase c).erase c') i
+        = (α c) ^ 2 * ∑ c' ∈ T.erase c, α c' * esymmOn α ((T.erase c).erase c') i := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun c' _ => by ring
+      _ = (α c) ^ 2 * (((i : ℕ) + 1 : ℕ) * esymmOn α (T.erase c) (i + 1)) := by
+          rw [balance α (T.erase c) i]
+      _ = ((i : ℕ) + 1 : ℕ) * ((α c) ^ 2 * esymmOn α (T.erase c) (i + 1)) := by ring
+  have hsec := second_moment (α := α) (T := T) (i := i + 1) (by simpa using hfam)
+  have h3 : i + 1 + 2 = i + 3 := by omega
+  rw [h3] at hsec
+  rw [hhalf]
+  linear_combination (2 * ((i + 1 : ℕ) : R)) * hsec
+
+/-- **The cells are invisible** (paper 47d's mechanism).  A term of the sum
+above whose two points are antipodal (`α_{c'} = −α_c`) is **zero**: the
+pairwise-sum weight kills it.  This is why configurations differing only inside
+their cells carry the same certificate. -/
+theorem antipodal_term_eq_zero (α : ι → R) (T : Finset ι) (i : ℕ) {c c' : ι}
+    (hanti : α c' = -α c) :
+    α c * α c' * (α c + α c') * esymmOn α ((T.erase c).erase c') i = 0 := by
+  rw [hanti]
+  ring
+
 end TerminalLean.Chain

@@ -252,8 +252,21 @@ rather than an arbitrary next row — the tower appearing at the level of a sing
 configuration.  `ladder_two` is the `r = 2` ladder in ordered form (B25 twice),
 so no binomial coefficient is divided by.
 
-Checked outside the kernel over `𝔽₉₇`: the ladder 4000/4000 unconditionally, and
-the second moment 984/984 on genuine family members.
+Item 47d's **antipodal annihilation** follows in three lines from those two
+(`antipodal_annihilation`): on the family,
+
+```
+    Σ_{c≠c'} α_cα_{c'}(α_c + α_{c'})·e_{j−2}((T∖c)∖c') = −2(j²−1)·cert,
+```
+
+and the weight `α_c + α_{c'}` **vanishes exactly on antipodal pairs**
+(`antipodal_term_eq_zero`) — so the cells contribute nothing to the certificate.
+That is the abundance mechanism in its most elementary form, and it is the same
+pairwise-sum invariant `Chain/SquareStratum` computes as a determinant.
+
+Checked outside the kernel over `𝔽₉₇`: the ladder 4000/4000 unconditionally, the
+second moment 984/984 and the annihilation identity 2433/2433 on genuine family
+members.
 
 ## 10 · Next formalizable steps, in the paper's order
 

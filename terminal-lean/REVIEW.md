@@ -36,6 +36,26 @@ checked with `#print axioms`: standard axioms only
 | `T1…T5`, `sAttack = 129`, `sAnswer = 130` | the R332 §5 obligations | ✓ — thresholds are `(1-δ)n` at `δ = 127/256, 126/256` **conditional on `MuCard`** (§4.1) |
 | `RankZeroAt`/`RankLeOneAt` | R331-A window-matrix strata | ✓ as characterisations (no quotient built); rank ≤ 1 = some nonzero pencil member agrees |
 
+## 1b. The objects revision (c) adds (2026-08-25)
+
+*Eight modules were added under `Chain/` on 2026-08-25.  Reviewed here on the
+same criterion: does each **defined object** equal the object `CHAIN_PAPER.md`
+means?  The short answer is that the trust surface barely moved — the new work
+introduces **three** definitions, all internal to Part B's algebra, and **none**
+on the path from the prize's definitions to the obligations.*
+
+| Lean | paper | verdict |
+|---|---|---|
+| `Chain/Polyphase.evenHalf`, `oddHalf` | item 56/68's `η(U)`, `ν(U)` — the carry word's polyphase halves | ✓ — **faithful by theorem**: `coeff_evenHalf_gen`/`coeff_oddHalf_gen` prove the coefficients are exactly the even and odd `e_i(U)`, which is the paper's definition of the halves |
+| `Chain/Polyphase.transferMatrix` | B61's `M_U = [[A, yB], [B, A]]` | ✓ literal, and its determinant is proved to be the folded carry locator (`det_transferMatrix_gen`), which is what B61 asserts |
+| `Chain/Stratum.levelDownWindow` | item 68's window `w(P)_r = (−1)^r e_r(πP)` | ✓ literal; the signs are the fold's own (`gen_fullCells`), and `esymmOn_carry` shows the window enters exactly as the paper's convolution says |
+
+Everything else the eight modules prove is stated in objects that already
+existed (`esymmOn`, `gen`, `fullCells`, `ptOf`, `vanish`, `gridThreshold`) or in
+`ℕ` (`Chain/Lucas`).  In particular **no prize-facing definition changed**, so
+§1's verdicts stand unaltered: `mcaBadSet`, `listAt`, `RS`, `PrizeField`,
+`WithinAllowance` and the obligations `T1…T5` are untouched by this revision.
+
 ## 2. Subtle faithfulness points — where a dropped constraint would hide
 
 1. **MCA uses the same `S` for point and pair.**  `mcaBadSet`'s witness is one
