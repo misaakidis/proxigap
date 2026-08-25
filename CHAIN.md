@@ -1565,6 +1565,27 @@ extremals — one mechanism for attack floor, fibre bound, and deficit count. Co
 `D`-count is a subtree-packing enumeration with the lemma's per-packing price — a calculation, not
 an open mechanism. ⟨R493⟩
 
+**B96 · The depth–weight law: `d(S) ≤ h − h/2^{v_2(|S|)}`; cancellation costs parity; a smooth
+domain can only collide with itself** `[P — half a page, by the fold; M 0 violations, tight]`
+In `𝔽_2[X]/(X^h−1) = 𝔽_2[u]/(u^h)` define `d(S) = v_u(χ_S)` (one number — the ideal lattice is a
+chain, B66). **The `+1` lemma**: splitting by parity, `χ_S = A(X²) + XB(X²)`; if the two halves'
+depths differ, `d = \min`; if they agree and the leading digits cancel, the odd part
+`B(u²) + uB(u²)` **repeats its leading digit at the next position**, so
+> `d(S) ≤ 2\min(d_e, d_o) + 1` — cancellation buys exactly one digit, never more.
+
+**The law**: `d(S) ≤ h − h/2^{v_2(|S|)}` — the depth of a subset's indicator depends on its size
+**only through the 2-adic valuation**; equality at (unions of) cosets of the 2-adic subgroups —
+the fold's own fibres. *Proof*: induction on `κ`; odd size ⟹ depth 0; one parity class = pullback,
+doubles; mixed unequal = min; the `+1` case forces `v_2(|S_e|) = v_2(|S_o|)`, hence
+**`v_2(|S|)` increases — cancellation costs parity**, and `2(h/2 − h/2^{a+1}) + 1 ≤ h − h/2^{a+1}`
+closes. `[M]` exact at `h = 8, 16`: 0 violations, bound attained at every fully-enumerated size.
+**Closes**: (a) the engine's deficits `D` — deep balance ⟺ `(1+X)^K | χ_I` ⟹ `v_2(|I|)` large with
+coset extremals **= full cells of some fold level**: *every deficit is a stratum, re-booked by
+B85; the last statistical residue becomes a transition, not a count*; (b) R493's separation
+extremals = cosets; (c) B75's profile law is the leading digit, item 32's shell rigidity the
+integer sibling. **The arch**:
+> ### on a smooth domain the locator-window code is uniquely decodable modulo exactly the domain's **symmetries** (rotations — grain) and its **quotients** (cells — strata): *a smooth domain can only collide with itself* — the chain lattice makes depth one-dimensional, the `+1` lemma makes deep relations 2-power-structured, Kronecker makes rotations the only neutral units, and B80's two actions are the only two failure modes. ⟨R494⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
