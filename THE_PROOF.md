@@ -1,11 +1,10 @@
 # THE PROOF — unique decoding of smooth domains, and the prize point
 
-**2026-08-25, assembled at R517; the principle named at R518.** The complete argument, in its
-most elegant form: six steps, one chart, one determinant, one budget, one Pascal triangle — all
-under one cause (§2½). Every step carries its status inline; §11 is the honest ledger. This
-document is the proof core of the paper; `CHAIN.md` (B1–B121) remains the ledger of record,
-`THE_DIGITAL_PROOF.md` the historical capstone (superseded; its receipt calculus survives as the
-value half below).
+**2026-08-25, assembled at R517; the principle named at R518; the base evaluated at R519.** The
+complete argument, in its most elegant form: six steps, one chart, one determinant, one budget,
+one Pascal triangle — all under one cause (§2½), all constants pinned (§9). Every step carries
+its status inline; §11 is the honest ledger. This document is the proof core of the paper;
+`CHAIN.md` (B1–B122) remains the ledger of record.
 
 ---
 
@@ -27,8 +26,9 @@ is an attack. (ePrint 2026/680.)
 > run and are taxed by slack, `σ′ = σ/2 − u`, into corner-sized dust; so every lie telescopes, in
 > `log₂` many folds, to a **coset** (rigid: a torsor of values) or to **nothing**. The census at
 > rung `a` is therefore the free census of the `⌈log₂a⌉`-times-folded domain — a **staircase**,
-> halving at 2-powers — and the answer sits at the bracket-entry rung:
-> `a^* = 2^{s^*−1}+1`, `s^* = ⌈log₂(cn/A)⌉`, **`δ^* = 1 − ρ − a^*/n`** — two-sided
+> halving at 2-powers, its base **full entropy** (a pair-free configuration *is* its value's
+> coordinates) — and the answer sits at the bracket-entry rung:
+> `a^* = 2^{s^*−1}+1`, `s^* = ⌈log₂(H(μ)\,n/A)⌉`, **`δ^* = 1 − ρ − a^*/n`** — two-sided
 > automatically, because attack and safety are the two ends of one stair.
 
 Everything below is this paragraph, one clause at a time.
@@ -149,11 +149,17 @@ The gap pins `⌈log₂a⌉` mass digits; each pinned digit halves the census; s
 
 > ### `β(a, n) = β_{free}\big(n/2^{⌈log₂a⌉}\big) + O(1)` — constant on dyadic brackets `(2^{s−1}, 2^s]`, halving at each edge, dust only at entries.
 
-with base `β_{free}(N) = c·N`, `c ∈ [0.82, H(μ)]` (floor: the staged engine; cap: entropy;
-equality with the cap measured). The bracket on `c` is smaller than one staircase step, so the
-geometry is `c`-free. Setting the census against the soundness budget `A = λ`:
+with base **evaluated** *(R519)*: `β_{free}(N) = H(μ)·N − Θ(\log N)` — **full entropy, strictly
+below the cap at finite `N`**. Mechanism, from the horizon: the reduction mod `X^{N/2}+1` sends
+a pair-free configuration to a ternary vector of the value ring itself — *the configuration is
+its value's coordinates* (kernel = antipodal symmetry = the antichain; two lines, verified
+exhaustively); the four class-states (`∅/+/−/`pair, `4^{N/2} = 2^N`) make the carry tree a
+bijective re-coding, each level's pair/∅ ambiguity being the next level's occupancy; the bands
+assemble by the numeral normal form (B55) with fibre = the unit orbit (B46/B47). The old bracket
+`[0.82, H]` was the leading band read alone — the counting shadow of this bijection. Setting the
+census against the soundness budget `A = λ`:
 
-> ### `s^* = ⌈log₂(c\,n/A)⌉`, `a^* = 2^{s^*−1}+1`, **`δ^* = 1 − ρ − \dfrac{2^{s^*−1}+1}{n}`** — deficit from capacity `∈ [c/2A, c/A]`, inversely proportional to the security parameter.
+> ### `s^* = ⌈log₂(H(μ)\,n/A)⌉`, `a^* = 2^{s^*−1}+1`, **`δ^* = 1 − ρ − \dfrac{2^{s^*−1}+1}{n}`** — all constants pinned; deficit from capacity `≈ H/A`, inversely proportional to the security parameter. At edges (`H·n/A` a 2-power) the **strict** `Θ(\log N)` defect resolves the ceiling **down** — the `ρ = ½` menu straddle closes at `a^* = 4097` (`n = 2^{20}`), the same rung as `ρ = ¼, ⅛`; `δ^*(½) ≈ 0.496093`, `δ^*(¼) ≈ 0.746093`, `δ^*(⅛) ≈ 0.871093`, deficit `≈ 3.9·10^{−3}`.
 
 **Two-sidedness is automatic.** At `a^*−1 = 2^{s^*−1}` — the previous bracket's last rung — the
 census is the previous stair, exponent twice the fitting one: the attack has margin `2β − A > 0`
@@ -191,17 +197,18 @@ measured.
 = `u = 5` corner dust only; 100 % witness containment; live ⟹ odd `d`; mass-6 alive pattern
 `{0,1,4,5}` = the row law verbatim.
 
+**Closed at R519:** the base constant — `c = H(μ)`, by horizon injectivity (§9); no open
+constants remain, no open mechanisms remain.
+
 **Open, and the only opens:**
-1. **The base constant `c ∈ [0.82, H]`** — needed for the staircase's absolute placement (the
-   `ρ = ½` menu edge `a^* ∈ {4097, 8193}`), not for the bracket or the geometry. Route (R518):
-   `c` is a **distribution evaluation, not a bound** — the floor-to-cap gap is the higher-digit
-   factors of the same Pascal rows (the within-class multiplicities); evaluate the full Lucas
-   product's density.
-2. **Write-outs:** the banded category in general words (same stack), base-`2^τ` rates (rate =
+1. **Write-outs:** the banded category in general words (same stack), base-`2^τ` rates (rate =
    readout depth; `2^τ`-fold = `τ` binary folds), the list/interleaved side (more windows, same
    calculus), the field hypothesis (★) for the named prime, small-`n` sharpness, Lean
    (`notes/LEAN_HANDOFF_20260820.md`), the paper.
+2. **The standing marked joints** (named, not hidden): B61's listed poles / half-precision
+   resolvent corrections in the band assembly; "delayed ⟹ corner-sized" (B119's joint, riding
+   the slack law + the measured entry factors).
 
-**The prize is not proved.** The distance, as of R517: one constant, and writing. Every
-mechanism is named, proved at its leading digit, and verified where computed; the statuses above
-are the source of truth.
+**The prize is not proved.** The distance, as of R519: the write-outs and the marked joints.
+Every constant is pinned, every mechanism named and proved at its leading digit, verified where
+computed; the statuses above are the source of truth.

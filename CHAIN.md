@@ -2088,6 +2088,28 @@ witnessing, B119(iii) + B114). **Route to `c`**: the floor-to-cap gap `[0.82, H]
 higher-digit factors of the same Pascal rows — `c` is a distribution evaluation, not a bound.
 ⟨R518⟩
 
+**B122 · The base evaluated: `c = H(μ)` — a pair-free configuration IS its value's coordinates;
+the free census is full entropy, strictly below cap at finite `N`** `[P as marked]` **(i)
+horizon** `[P — two lines; verified exhaustive N = 8, 16, incl. all 3^{16} ternary vectors]`:
+the kernel of `ℤ[X]/(X^N−1) → ℤ[ζ_N]` is exactly the antipodally symmetric vectors (`d_i =
+d_{i+N/2}` — the antichain as a kernel); a pair-free difference is never symmetric (`x ∈ T∖T′` ⟹
+`−x ∈ T∖T′` ⟹ a pair) — so the reduction mod `X^{N/2}+1` embeds the pair-free family in the
+value ring as the ternary cube `{−1,0,1}^{N/2}`: `e_1` **exactly** injective, the census
+question dissolved (the family *is* a subset of the lattice). **(ii) the tree is an arithmetic
+coding** `[P — bijection]`: four states per antipodal class (`∅/+/−/`pair; `4^{N/2} = 2^N`);
+ternary part = the level's horizon datum, the pair descends; each level's pair/∅ ambiguity = the
+next level's occupancy — unique decodability = binding (R492's form, code now explicit). **(iii)
+band assembly** `[P as marked]`: the certificate is a carry-free positional numeral (B55),
+corrections below half precision (B49/B52), poles listed (B61), fibre = unit orbit (B46/B47);
+orbit–stabilizer (an identity) gives `β_{free}(N) = H(μ)·N − Θ(\log N)`. **(iv) consequences**:
+the bracket `[0.82, H]` closes at the cap (the floor was the leading band alone — the counting
+shadow of the bijection; the measured `γ_{base} ≈ 1` was the theorem); `s^* = ⌈\log_2(Hn/A)⌉`
+with **edges resolving down** by the strict defect (Stirling + units, both exact, both
+negative): the `ρ = ½` straddle closes at `a^* = 4097` (`n = 2^{20}`), same rung as `ρ = ¼, ⅛`;
+`δ^*(½) ≈ 0.496093`, deficit `≈ 3.9·10^{−3}` — R516's arithmetic now unconditional. **No open
+constants; no open mechanisms.** Remaining: write-outs + the standing marked joints (poles;
+delayed ⟹ corner-sized). ⟨R519⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
