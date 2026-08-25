@@ -2263,6 +2263,31 @@ one (its conditions are the gate's pinned mass-digits); a transverse section bre
 pays slack. Evidence thin/honest: rung 4 (unsaturated) generic **0** vs monomial **4**; rung 2
 saturated, uninformative. ⟨R526⟩
 
+**B130 · Extremality tested and NOT confirmed: the bracket appears from the pair side, but the
+coordinate section is not always maximal — B129's closing clause RETRACTED** `[M exact; one
+retraction]` Exact scan over **all** monomial pairs + random pairs at six parameter points, with
+the **correlated-agreement filter** (a pair with any rank-0 configuration *provides* correlated
+agreement ⟹ not an attack; brute force confirmed: at `(16,4,4)` three pairs show 97/97 close —
+all rank-0, the good event; an unfiltered count is meaningless). **Confirmed**: winner spread =
+the **bracket modulus** `2^{⌈\log_2a⌉}` at 4/6 points, and at `n = 16` rungs 3 and 4 give the
+**same** maximum (4) at the **same** spread (4) while the anchored spread-3 pair gives **0** —
+*the staircase's defining property (census constant on a dyadic bracket) appearing independently
+in the attack's coordinates*; B127's pair (`m = a^*−1 = 2^{s^*−1}`, a 2-power) is exactly this
+optimum. Random pairs are far weaker throughout (0–6 vs 4–65): **the threat is structured pairs,
+not generic ones.** **Retracted**: B129/R526's "no codim-`(a−1)` section carries more admissible
+configurations than the coordinate one" is **false as a general statement** — `(16,4,4)`:
+winners at spreads 2 and 6 with count 9 > the spread-4 count; `(32,25,3)`: winner spread 2,
+count 65. R526's evidence compared the coordinate section against **random** sections, not other
+**structured** ones; the generalization was unsupported. Both failing points are far from the
+deployed regime (`a/n = 0.25, 0.09` vs `4·10^{−3}`; one near saturation) so the deployed claim is
+not falsified — but it is unsupported and needs the regime as a hypothesis. **Attack half
+unaffected** (needs one pair; more attackers only help). **Safety half's residue restated**:
+either **(A)** extremality *in the deployed regime* (`a/n → 0` + Lucas alignment as explicit
+hypotheses) or **(B)** a **section-free** uniform bound — how many configurations can satisfy
+`a−1` independent conditions *at all*, regardless of which coordinates express them; (B) is the
+more elegant and matches what the fold/gate/slack machinery actually proves. This is now the one
+mathematical residue on the safety side. ⟨R527⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

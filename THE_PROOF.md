@@ -275,11 +275,15 @@ paragraphs; its only prime input is numeral distinctness mod `p`.
    functional is a **linear form in the locator coefficients**, so for any pair
    `\mathrm{Bad}(L)` is the image of the locator variety under a codimension-`(a−1)` **linear
    section**. General pairs then cost only the fibre (`≤ 2^{β(a)+O(\log n)}`, inside the
-   standing defect) — **no new census**. The one open statement: **extremality** — no
-   codim-`(a−1)` linear section carries more admissible configurations than the coordinate one
-   (equivalently: the deep-hole pair is the adversary's optimum — the same sentence the attack
-   needs for tightness, so both halves rest on it). Plus the Bellman-composition write-out
-   (bookkeeping under it).
+   standing defect) — **no new census**. The one open statement *(R527: general extremality
+   **retracted** — the coordinate section is not always maximal; two counterexample points, both
+   far from the deployed regime)*: either **(A)** extremality **in the deployed regime**
+   (`a/n → 0` + Lucas alignment as explicit hypotheses), or **(B)** a **section-free** uniform
+   bound — how many configurations can satisfy `a−1` independent conditions at all, regardless of
+   which coordinates express them ((B) is the more elegant, and is what the fold/gate/slack
+   machinery actually proves). Plus the Bellman-composition write-out (bookkeeping under it).
+   *The attack half is unaffected: it needs one pair, and the scan confirms B127's spread is
+   optimal wherever the menu's rates were tested.*
 4. **The list-decoding half** (the prize demands MCA *and* list): the alignment-multiplicity
    corollary written out, both sides (the attack transfers verbatim; the safety adds
    `+O(\log n)`).
