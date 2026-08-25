@@ -1362,6 +1362,35 @@ critical path: item 68, the image recursion as separate machinery, the kill taxo
 transition list). Smoothness used exactly thrice: the group algebra is local (A-axis); the norm
 tower exists (`n = 2^ν`); Lucas/profile nondegeneracy. ⟨R486⟩
 
+**B88 · The sign engine: linearization, the Hasse/Frobenius rank, and Q on the `β = 1` half**
+`[P + M exact; one falsification owned]` Condition on the profile (`l` lone cells, sign bits
+`δ_i`). Since the sign is 2-adically deep (`v(−1−1) = h`), all sign-interaction terms fall below
+precision `𝔮^{2h}`, and with `P = W(X²)D_L` the all-plus locator, `R(Y) = Σ_{e>d}p_eY^{e−d}` its
+tail:
+> ### `F(δ) ≡ [X^d]P + 2Σ_iδ_iR(x_i) (mod 𝔮^{2h})` — **the coefficient map is affine-linear in the sign bits**
+
+`[M: 30 profiles × all sign vectors, exact mod 4]`; hence `P_δ[F = c] ≤ 2^{−rank_{𝔽₂}\{R(x_i)\}}`.
+*(A first rank criterion treating the tail as scalar-supported was **falsified 0/7** by its own
+check — the coefficients are ring elements; corrected below.)* **The engine**: substitute
+`Y = 1+s` (`s_i = (1+u)^{a_i}−1`, `v(s_i) = 2^{v_2(a_i)}` — the shells); `R(η_i) = Σ_tT_ts_i^t`
+with Hasse derivatives `T_t = Σ_j\binom jtp̄_{d+j}`; the 2-power terms are **additive** (Frobenius)
+and the linear term dominates them ultrametrically, so **if `T_1 = Σ_{j odd}p̄_{d+j}` is a unit**
+the additive part is injective and (Sierpiński unitriangularity) `\{Λ(s_i)\}` has full rank `l`;
+any deficit needs a **deep cancellation** `v(Σ_Is_i) ≥ 3·2^{σ_{min}(I)}` (nonlinear terms sit at
+triple depth): rank `≥ l − D`. **The unit test is one Lucas bit, profile-independent**
+(`p_e ≡ \binom re` mod `(2,u)`):
+> ### `T_1` unit ⟺ `β = Σ_{j odd}\binom{r}{d+j} ≡ 1 (mod 2)` `[M 200/200]`; at `r = 2^s`, `β = [k` odd`]`.
+
+**Measured at `β = 1`: deficit exactly 1 in 53/53, kernel = the global antipodal flip** (`σ` on the
+lone part; `e_k(σV) = (−1)^ke_k(V)`): *at the linearized level, fibres = symmetries on the nose.*
+**Theorem (Q, `β = 1` half):** `Q_k(N) ≤ P[l ≤ \bar l] + 2^{−(\bar l−1−D)}`, the first term an
+elementary hypergeometric tail, `D = 0` observed. Corollaries: **K-A** `J(N) ≥ 1/Q ≥ 2^{Θ(N)}` on
+`β = 1` readouts (the copy chain's last input); **K-S** bands are linear combinations of readouts,
+the linearization adds, and the unit test becomes finitely many Lucas-type bits, one per nucleus
+band. Residue: the `β = 0` half (first unit deeper Hasse coefficient — the cascade), the
+first-moment bound on `D`, the `±` bookkeeping of the flip kernel, and scale-up of the checks.
+⟨R487⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
