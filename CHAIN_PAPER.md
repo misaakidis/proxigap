@@ -1272,3 +1272,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the system | B103 | R501 |
 | the theorem | B104 | R502 |
 | the equation | B105 | R503 |
+| the equation | B106 | R504 |

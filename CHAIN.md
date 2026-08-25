@@ -1780,6 +1780,28 @@ positioning — census(a ≥ 3) = the exact ladder, rung 2 the only marginal cas
 are the two sides of one equality. **Smallest test, queued**: `Bad(3,32) =? units·Bad(2,16)`
 (rung-3 at `n = 32` exactly 36 up to units; `u = 3` strata contributing nothing new). ⟨R503⟩
 
+**B106 · The capacity equation measured: exact from rung 4 up; the quantization threshold**
+`[M exhaustive, two runs; the threshold theorem is the open item]` Rung 3 at `n = 32` (alive
+`j ∈ \{2,6,10\}`): the equation holds **exactly** at the shallow pencils (40 = 40, 8 = 8 — their
+`u ≥ 3` strata are *empty*), **fails at the deep pencil**: 100 vs 36 — 64 new values from
+`u ∈ \{3,5\}` (families 63,360 + 101,888), growth `×2.8` against family growth `×441` (fibre
+collapse ≈ 2500: order-2 flatness quantizes but leaks). **Rung 4 at `n = 32`** (alive
+`j ∈ \{1,5,9\}`): the equation holds **on the nose at every pencil** — 40/36/8 distinct certs,
+each matching ±embedded rung-2 certs with **zero exceptions**, the deep pencil's family exceeding
+its copy `×109` with image *exactly* the copy's. **The law**:
+> ### `Bad(n,a) = units·Bad(n/2, ⌈a/2⌉)` **exactly for `a ≥ 4`**; at `a = 3` exact at shallow pencils with a `×2.8` deep-pencil boundary; `a = 2` the marginal base.
+
+Reading: order-2 flatness leaks, **order-3 flatness quantizes totally** — the threshold. The
+requested architecture is what the data draws: the horizon/base = the boundary layer (rungs 2–3,
+where all marginal analysis lives); the telescope is **exact** above it (each fold a bijection of
+censuses up to units, nothing accumulating); `δ^* = 1−ρ−a^*/n` off the exact ladder with the
+rung-2/3 base — repairing B105 §1's deployed-scale hole *by the measured law*. The antichain's
+role, sharply: algebra gives flatness (conditions kill derivatives), the **antichain converts
+flatness into quantization** (deep variation cannot create shallow values; balls partition); the
+threshold's position is the interplay with the copy lattice's spacing. **Open: the quantization
+theorem** (order-`(a−1)` flatness, `a ≥ 4` ⟹ the certificate lies in the copy's value lattice) +
+the rung-3 boundary's scaling (`n = 64` spot-check queued) + the rung-2 base. ⟨R504⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
