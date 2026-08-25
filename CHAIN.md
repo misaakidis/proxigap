@@ -2066,6 +2066,28 @@ paragraph (§2) is the paper's abstract-in-waiting. **Open, and the only opens: 
 `c ∈ [0.82, H]` (absolute placement; the `ρ = ½` menu edge) and write-outs (banded, rates, list,
 ★, Lean, paper).** The prize is not proved; the distance is one constant and writing. ⟨R517⟩
 
+**B121 · The distribution principle: smoothness = the fold distributes — counts by Lucas,
+values by the distribution relation; carries the one error; residues corner-local**
+`[consolidation; identifications as marked]` The two capstones are the two halves of one
+principle. **L1 (counts)**: `\binom mj ≡ ∏_b\binom{m_b}{j_b}` mod 2 — in the chart
+(`e_j ≡ \binom mj`), the leading census is the product of the tree levels' censuses. **L2
+(values)**: receipts factor along folds by `(1−ζ_{2N})(1+ζ_{2N}) = 1−ζ_N` (complete calculus,
+Bass/Ennola — B112's thesis verbatim). **R**: the one determinant makes each step of both exact.
+**Bellman mod 2 = Lucas** `[P — identification]`: on carry-free numerals the recursion's
+leading-digit evaluation is Lucas's product; numeral carries are Kummer's carries
+(`v_2\binom mj = \#\text{carries}`, verified) — **Kummer is the counting shadow of the slack
+tax** (same carries, counted on the census instead of the budget); the gate (B119), the
+staircase modulus, and the slack law are one error calculus. **The residue principle** `[P for
+carries; delays ride B119's joint]`: every failure of distribution is corner-local — a deviation
+spends budget, so it terminates early (torsor-sized or empty); exceptionals cannot accumulate —
+"prove at the horizon, then telescope" as a theorem. **Merkle literal**: hash = fold, binding =
+determinant, leaf census = Lucas, openings = receipts, build/verify = two evaluation orders
+meeting by uniqueness (B102). **Subsumes**: v2's confluence `[T]` dissolved (B117 — no
+confluence question); R508's root comparison re-scoped to dust strata (live ⟹ odd `d` ⟹ local
+witnessing, B119(iii) + B114). **Route to `c`**: the floor-to-cap gap `[0.82, H]` is the
+higher-digit factors of the same Pascal rows — `c` is a distribution evaluation, not a bound.
+⟨R518⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

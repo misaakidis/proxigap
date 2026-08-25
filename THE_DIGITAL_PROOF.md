@@ -1,5 +1,14 @@
 # THE DIGITAL PROOF — the receipt, the fold, and the audit (v2)
 
+> **Supersession notice (R518, 2026-08-25).** This capstone is superseded as the proof's
+> presentation by `THE_PROOF.md` (R513–R517) under the **distribution principle** (R518): the
+> receipt thesis below survives *whole* as the value half (L2) of that principle; item 7's
+> confluence target `[T]` dissolved into the step theorem (B117 — one elimination per step, full
+> rank, no confluence question); the root comparison forced by R508 is re-scoped to dust strata
+> only (live pencils have odd `d` — B119(iii) — where local witnessing works, R512); item 8's
+> boundary is derived (rung 3 = forced carry, rung 4 = carry-free corner — B119(iv)). Kept for
+> the corrections ledger and the receipt-calculus details.
+
 **2026-08-25, version 2** — consolidating rounds R487–R509 (the sign engine through the receipt
 calculus). Version 1's ten statements stand where marked; this version absorbs the fold lemma,
 the pinning eliminations, the falsifications that redirected the chain, and the receipt

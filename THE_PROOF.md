@@ -1,9 +1,11 @@
 # THE PROOF — unique decoding of smooth domains, and the prize point
 
-**2026-08-25, assembled at R517.** The complete argument, in its most elegant form: six steps,
-one chart, one determinant, one budget, one Pascal triangle. Every step carries its status
-inline; §11 is the honest ledger. This document is the proof core of the paper; `CHAIN.md`
-(B1–B120) remains the ledger of record, `THE_DIGITAL_PROOF.md` the historical capstone.
+**2026-08-25, assembled at R517; the principle named at R518.** The complete argument, in its
+most elegant form: six steps, one chart, one determinant, one budget, one Pascal triangle — all
+under one cause (§2½). Every step carries its status inline; §11 is the honest ledger. This
+document is the proof core of the paper; `CHAIN.md` (B1–B121) remains the ledger of record,
+`THE_DIGITAL_PROOF.md` the historical capstone (superseded; its receipt calculus survives as the
+value half below).
 
 ---
 
@@ -30,6 +32,24 @@ is an attack. (ePrint 2026/680.)
 > automatically, because attack and safety are the two ends of one stair.
 
 Everything below is this paragraph, one clause at a time.
+
+## 2½. The principle *(R518)*
+
+> **Smoothness means the fold exists — and the whole proof is that everything distributes over
+> it.** Counts distribute by **Lucas** (`\binom mj ≡ ∏_b\binom{m_b}{j_b}` — the leading census
+> is the product of the tree levels' censuses); values distribute by the **distribution
+> relation** (`(1−ζ_{2N})(1+ζ_{2N}) = 1−ζ_N` — value = root-unit × ∏ emitted twists, the
+> receipt calculus, complete by Bass/Ennola); **one determinant** makes each step of both laws
+> exact. The shared error of both is **carries** (Kummer's theorem is the counting shadow of the
+> slack tax — the same carries, counted on the census instead of the budget), and **every
+> failure of distribution is corner-local** (the residue principle: the budget that creates a
+> deviation also terminates it early — torsor-sized or empty). Merkle, literally: the hash is
+> the fold, binding is the determinant, the leaf census is Lucas, the openings are receipts,
+> and building/verifying are the two evaluation orders of one Bellman recursion — whose
+> leading-digit evaluation **is** Lucas's product formula.
+
+The six steps below are this principle unfolded: §§3–7 are the count half and its error
+calculus; the value half rides along as the torsor/receipt bookkeeping at every corner.
 
 ## 3. The chart: everything is `1 + small` `[P]`
 
@@ -173,7 +193,10 @@ measured.
 
 **Open, and the only opens:**
 1. **The base constant `c ∈ [0.82, H]`** — needed for the staircase's absolute placement (the
-   `ρ = ½` menu edge `a^* ∈ {4097, 8193}`), not for the bracket or the geometry.
+   `ρ = ½` menu edge `a^* ∈ {4097, 8193}`), not for the bracket or the geometry. Route (R518):
+   `c` is a **distribution evaluation, not a bound** — the floor-to-cap gap is the higher-digit
+   factors of the same Pascal rows (the within-class multiplicities); evaluate the full Lucas
+   product's density.
 2. **Write-outs:** the banded category in general words (same stack), base-`2^τ` rates (rate =
    readout depth; `2^τ`-fold = `τ` binary folds), the list/interleaved side (more windows, same
    calculus), the field hypothesis (★) for the named prime, small-`n` sharpness, Lean

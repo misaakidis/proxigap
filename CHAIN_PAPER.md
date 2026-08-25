@@ -1287,3 +1287,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the ladder | B118 | R516 |
 | the gate | B119 | R517 |
 | the proof | B120 | R517 |
+| the principle | B121 | R518 |
