@@ -15,6 +15,13 @@ the two-sided proximity threshold `δ^*` for mutual correlated agreement at soun
 `ε^* = 2^{−λ}`: **below** `δ^*` correlated agreement holds with error `< ε^*`; **above** it there
 is an attack. (ePrint 2026/680.)
 
+**Scope.** `δ^*` sits **above the Johnson bound** in every menu row (`ρ = ½`: `0.4961` vs
+`0.2929`; `¼`: `0.7461` vs `0.5`; `⅛`: `0.8711` vs `0.6464`), so the safety half *strengthens*
+the classical guarantee, and the attack band `(δ^*, 1−ρ)` is a sliver of relative width
+`a^*/n ≈ 3.9·10^{−3}` immediately below capacity. Deployed STARK/FRI parameters lie at or below
+Johnson: **the construction is a tightness counterexample for capacity-seeking proposals, not an
+exploit against systems in use** (`notes/PRIZE_SCOPE_ATTACK_APPLICABILITY_20260825.md`).
+
 ## 2. The proof in one breath
 
 > Seen 2-adically, every point of a smooth domain is `1 + (small)`, so the leading arithmetic of
