@@ -162,6 +162,111 @@ theorem odd_choose_two_pow_sub_two {r j : ℕ} (hr : 1 ≤ r) (hj : j ≤ 2 ^ r 
         rw [Nat.testBit_eq_false_of_lt hlt] at hi
         exact Bool.false_ne_true hi
 
+/-! ### Kummer at `p = 2`: the closed form's live indices are a subcube
+
+`Chain/ClosedForm` writes `e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν`.  Which of those rows
+survive mod 2 is Kummer's theorem — *the binomial is odd iff the addition
+carries nowhere* — and at `p = 2` "carries nowhere" is one bitwise condition.
+With `m − ν = (j − ν) + (m − j)`, the mask `m − j` is fixed by `(m, j)` alone,
+so the live `ν` form a **subcube**, exactly as paper 22 says. -/
+
+/-- Splitting a bit-wise statement into its lowest bit and the rest. -/
+private theorem forall_testBit_split (P : Bool → Bool → Prop) (x y : ℕ) :
+    (∀ i, P (x.testBit i) (y.testBit i))
+      ↔ P (x.testBit 0) (y.testBit 0) ∧ ∀ i, P ((x / 2).testBit i) ((y / 2).testBit i) := by
+  constructor
+  · intro h
+    exact ⟨h 0, fun i => by simpa [Nat.testBit_add_one] using h (i + 1)⟩
+  · rintro ⟨h0, hs⟩ i
+    cases i with
+    | zero => exact h0
+    | succ i => simpa [Nat.testBit_add_one] using hs i
+
+/-- **No carries** (Kummer's condition at `p = 2`).  The bits of `K` survive
+addition of `B` exactly when `K` and `B` share no bit — the carry-free
+condition, proved by halving: at the lowest bit either both are set (and both
+sides fail at once) or the addition does not carry and the statement descends. -/
+private theorem testBit_add_subset_iff : ∀ (K B : ℕ),
+    (∀ i, K.testBit i = true → (K + B).testBit i = true)
+      ↔ ∀ i, ¬ (K.testBit i = true ∧ B.testBit i = true) := by
+  intro K
+  induction K using Nat.strong_induction_on with
+  | _ K ih =>
+    intro B
+    rcases Nat.eq_zero_or_pos K with rfl | hK
+    · simp
+    · have hK0 : K.testBit 0 = decide (K % 2 = 1) := Nat.testBit_zero K
+      have hB0 : B.testBit 0 = decide (B % 2 = 1) := Nat.testBit_zero B
+      have hS0 : (K + B).testBit 0 = decide ((K + B) % 2 = 1) := Nat.testBit_zero (K + B)
+      rw [forall_testBit_split (fun a b => a = true → b = true) K (K + B),
+        forall_testBit_split (fun a b => ¬ (a = true ∧ b = true)) K B]
+      by_cases hc : K % 2 = 1 ∧ B % 2 = 1
+      · -- the carry case: both lowest-bit clauses are false
+        obtain ⟨hk, hb⟩ := hc
+        constructor
+        · rintro ⟨h0, -⟩
+          exact absurd (h0 (by rw [hK0, hk]; simp)) (by rw [hS0]; simp; omega)
+        · rintro ⟨h0, -⟩
+          exact absurd ⟨by rw [hK0, hk]; simp, by rw [hB0, hb]; simp⟩ h0
+      · -- no carry: the lowest-bit clauses hold, and the rest descends
+        have hhalf : (K + B) / 2 = K / 2 + B / 2 := by omega
+        have hlow : (K.testBit 0 = true → (K + B).testBit 0 = true) := by
+          rw [hK0, hS0]
+          simp only [decide_eq_true_eq]
+          omega
+        have hlow' : ¬ (K.testBit 0 = true ∧ B.testBit 0 = true) := by
+          rw [hK0, hB0]
+          simp only [decide_eq_true_eq, not_and]
+          omega
+        rw [hhalf]
+        have hIH := ih (K / 2) (Nat.div_lt_self hK one_lt_two) (B / 2)
+        constructor
+        · rintro ⟨-, ht⟩
+          exact ⟨hlow', hIH.1 ht⟩
+        · rintro ⟨-, ht⟩
+          exact ⟨hlow, hIH.2 ht⟩
+
+/-- **Kummer at `p = 2`.**  `C(K+B, K)` is odd exactly when `K` and `B` share no
+binary digit — the addition carries nowhere. -/
+theorem odd_choose_add_iff (K B : ℕ) :
+    Odd ((K + B).choose K) ↔ ∀ i, ¬ (K.testBit i = true ∧ B.testBit i = true) := by
+  rw [odd_choose_iff]
+  exact testBit_add_subset_iff K B
+
+/-- **The Kummer subcube** (paper 22).  In the closed form
+`e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν`, the row at `ν` is odd exactly when `j − ν`
+avoids every bit of the **fixed mask** `m − j`:
+
+`C(m−ν, j−ν)` odd ⟺ `bits(j−ν) ∩ bits(m−j) = ∅`.
+
+The mask depends on `(m, j)` alone, so the live indices are a subcube — CHAIN's
+"*the live index set is a subcube with a mask fixed by `(m,j)` alone*". -/
+theorem odd_choose_row_iff {m j ν : ℕ} (hν : ν ≤ j) (hj : j ≤ m) :
+    Odd ((m - ν).choose (j - ν))
+      ↔ ∀ i, ¬ ((j - ν).testBit i = true ∧ (m - j).testBit i = true) := by
+  have hsplit : m - ν = (j - ν) + (m - j) := by omega
+  rw [hsplit, odd_choose_add_iff]
+
+/-- The subcube condition as a single bitwise equation: `(j−ν) &&& (m−j) = 0`. -/
+theorem odd_choose_row_iff_land {m j ν : ℕ} (hν : ν ≤ j) (hj : j ≤ m) :
+    Odd ((m - ν).choose (j - ν)) ↔ (j - ν) &&& (m - j) = 0 := by
+  rw [odd_choose_row_iff hν hj]
+  constructor
+  · intro h
+    refine Nat.zero_of_testBit_eq_false fun i => ?_
+    rw [Nat.testBit_and]
+    by_cases h1 : (j - ν).testBit i = true
+    · by_cases h2 : (m - j).testBit i = true
+      · exact absurd ⟨h1, h2⟩ (h i)
+      · simp only [Bool.not_eq_true] at h2
+        simp [h2]
+    · simp only [Bool.not_eq_true] at h1
+      simp [h1]
+  · intro h i ⟨h1, h2⟩
+    have : ((j - ν) &&& (m - j)).testBit i = true := by rw [Nat.testBit_and, h1, h2]; rfl
+    rw [h] at this
+    simp at this
+
 /-! ### The consequence: at the answer point, the even pencils are empty -/
 
 variable {ι : Type*} {R : Type*} [CommRing R]

@@ -31,9 +31,9 @@ so the `z^j`-coefficient is the sum over `V` of `∏_V φ` times `C(m−|V|, j�
   `α_c = (1+u)^{a_c}` in the uniformizer turns `φ_c` into `u`-adic data and the
   binomial rows `C(m−t, j−t)` into that item's *gate*.
 * With `Chain/Lucas` it gives item 22's **Kummer subcube**: the live indices are
-  those `ν` with `C(m−ν, j−ν)` odd, a set cut out by the bits of `(m, j)` alone.
-  (The bit criterion for that row is Kummer's theorem, one step past Lucas, and
-  is *not* formalized here.)
+  those `ν` with `C(m−ν, j−ν)` odd, and `Chain/Lucas.odd_choose_row_iff_land`
+  says that is exactly `(j−ν) &&& (m−j) = 0` — a mask fixed by `(m,j)` alone, so
+  the live set is a subcube.
 
 **Scope.**  Any commutative ring; no domain, no prime, no characteristic
 hypothesis.  The base point is `1` because that is where a smooth domain

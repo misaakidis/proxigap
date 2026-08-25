@@ -18,8 +18,9 @@ This is CHAIN B15's operative role — *"its size `Ξ₀ = C(h, m/2)` is therefo
 contained in every odd family: the family census is tight from below — no
 argument can push the family count down"* — with the containment now machine
 checked rather than asserted.  (The **count** `Ξ₀ = C(h, m/2)` is a separate
-combinatorial statement and is not proved here; what is proved is that every
-member of the antipodal stratum really does fire.)
+combinatorial statement, proved in the cell model as
+`Chain/Crystal.card_crystal`; what is proved *here* is that every member of the
+antipodal stratum really does fire.)
 
 **A scope warning, which the composition makes visible.**  B15 needs only
 `2 ≠ 0` and no zero divisors, so it holds over the code's field `𝔽_p` and

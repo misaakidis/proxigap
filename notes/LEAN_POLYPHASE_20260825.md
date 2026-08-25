@@ -30,6 +30,7 @@ for its polyphase split (`evenHalf`, `oddHalf`, built on `Polynomial.contract 2`
 | **67a (`t=1`)** | B63 | `certificate_widthOne` (exact), `certificate_widthOne_of_family`, `widthOne_renormalization`, **`cert_eq_of_family`** (the fibre) | any commutative ring; the `⟺` needs a domain |
 | **49, 68** | B62 | **`esymmOn_carry`** — `e_j(T) = Σ_r w_r(P)e_{j−2r}(U)` for any carry word; `esymmOn_carry_odd` / `esymmOn_carry_succ` = item 68's two forms; `crystal_certificate` = the `t = 0` end | any commutative ring |
 | **22** | B9 | `gen_shift`, **`esymmOn_shift`** (`e_j = Σ_ν C(m−ν,j−ν)h_ν`, signless), `esymmOn_sub_choose` (the `ν = 0` term isolated); `digital_congruence` re-derived from it | any commutative ring |
+| **22 (subcube)** | B9 | **`odd_choose_add_iff`** (Kummer at `p = 2`: `C(K+B,K)` odd ⟺ `K &&& B = 0`), `odd_choose_row_iff(_land)` — the live rows are `(j−ν) &&& (m−j) = 0`, a mask fixed by `(m,j)` | ℕ |
 | **12** | A12 | `gridThreshold_answer_point` — `δ* = 1 − ρ − a/n` **is** the grid point with threshold `κ + a`, parametrically | any finite domain |
 | **23, 24** | B10's Lucas half | `odd_choose_iff` (`C(m,j)` odd ⟺ bits(`j`) ⊆ bits(`m`)), `odd_choose_two_pow_sub_two`, **`even_family_empty`** (at the answer point every even pencil is empty), `filter_odd_choose` | ℕ; the composition needs B10's `𝔽₂`-point |
 | **48b″, 48b‴** | B81 | `esymmOn_triple_det` (`e₁e₂ − e₃ = ∏(u+u')`), `square_stratum_certificate(_triple)`, `square_stratum_cert_eq_zero_iff` | any commutative ring; the `⟺` needs a domain; `\|U\| = 3` only |
@@ -203,8 +204,12 @@ with every correction carrying a displacement — which is exactly what the
 `𝔽₂`-point of a totally ramified domain kills.  The file re-derives
 `Chain/Digital.digital_congruence` from it in five lines as a cross-check (two
 independent proofs of one statement; the named theorem stays where it was).
-The remaining half of item 22, the **Kummer subcube**, needs the bit criterion
-for `C(m−ν, j−ν)` — one step past `Chain/Lucas` — and is not formalized.
+Item 22's other half, the **Kummer subcube**, is proved too: `Chain/Lucas` now
+carries Kummer at `p = 2` (`C(K+B,K)` odd ⟺ `K &&& B = 0`, the carry-free
+condition, by halving), hence `C(m−ν, j−ν)` odd ⟺ `(j−ν) &&& (m−j) = 0` — a
+mask fixed by `(m,j)` alone, so the live rows are a **subcube**.  At the prize's
+equator (`m = 126`, `j = 63`) the mask is `111111`, leaving a *single* live row
+— the sharp form of "the cascade is silent until level `j*`".
 
 Checked outside the kernel: the closed form 3000/3000 over `ℚ`, and A12's grid
 dictionary on all `(n,s)` with `n < 300` (45149/45149).
@@ -219,5 +224,7 @@ dictionary on all `(n,s)` with `n < 300` (45149/45149).
   resultant.
 * **The counting halves** — `XiOneRecursion` and the census bijections, still
   stated-not-proved.
-* **Kummer's bit criterion** for `C(m−ν, j−ν)`, which turns `Chain/ClosedForm`'s
-  identity into item 22's *subcube* reading.
+* **The field-side bridge** — `Chain/Stratum`'s two forms composed with
+  `Chain/BinomialLine` over the code's field, so the census objects and the
+  actual bad challenges are one statement (`Chain/Census` does this for the
+  crystal only).
