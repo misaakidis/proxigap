@@ -1,5 +1,9 @@
 # THE BEAUTIFUL CHAIN — the proof as it wants to be written
 
+> **Narrative superseded (2026-08-25):** the current capstone is **`THE_DIGITAL_PROOF.md`** —
+> the argument told forward, intuition first, through R487 (renormalization formula, copy chain,
+> sign engine, one-kernel `Q`). This file remains as the rev-3 snapshot.
+
 **Revision 3 — 2026-08-24.** The distillation of rounds R431–R470: the most elegant, elementary
 form the proof chain has reached, with what is proved, what is measured, and what remains.
 Statuses are honest; nothing here outruns `CHAIN_PAPER.md` (the forward-only spine) or `CHAIN.md`
