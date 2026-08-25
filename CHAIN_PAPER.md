@@ -1306,3 +1306,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | prime accidents | B137 | R534 |
 | the decomposition | B138 | R535 |
 | the list half | B139 | R536 |
+| the residue located | B140 | R537 |

@@ -2535,6 +2535,36 @@ kills the free family) — two mechanisms, near-coincident thresholds. **The res
 the list's upper bound above Johnson is the same generic estimate the safety half depends on, so
 **the list half is not a second open problem** — closing the safety residue closes both. ⟨R536⟩
 
+**B140 · The residue located exactly: a small-subgroup Gauss sum below the cube's smoothing
+scale — general theorem blocked for principled reasons, per-instance cheaply decidable**
+`[P for §§1,5; diagnosis for §3]` **Exact count** (orthogonality):
+`\#\{v : v(ω) ≡ 0\} = \frac1p\sum_{λ}\prod_{i<L}(1 + 2\cos(2πλω^i/p))`; the `λ = 0` term is
+`3^L/p` and **the error is governed entirely by exponential sums over the multiplicative subgroup
+`μ_N`** (the product is large only when every `λω^i` is small — a Bohr set of the domain).
+**Refinement**: only `|N(v)| ≥ p` can be divisible, so
+`\#\text{accidents} ≈ \#\{v : |N(v)| ≥ p\}/p`, interpolating between B137's hard threshold
+(`p > L^{L/2}` ⟹ zero) and the naive `3^L/p`. **Effective weight floor** `[M — model checked at
+rank 8]`: `|σ(v)|^2 ≈ \mathrm{Exp}(w)` gives `\log_2|N(v)|` mean `(L/2)\log_2(w/e^γ)`, SD `≈10.5`
+at `L = 128`; so `\log_2p = 256` sits at `+5.1` SD for `w = 16`, `−0.2` SD at `w = 29`, `−13.3`
+at `w = 128` ⟹ **the effective floor is `w ≈ 29`, not the AM-GM floor 16** (weight-16 accidents
+need the extreme flat tail). **TWO OBSTRUCTIONS to a general theorem**: (i) the base domain is
+`μ_{256}` in a field with `\log_2p = 256`, so `N = p^{1/32}`, whereas nontrivial subgroup
+Gauss-sum bounds need `|G| > p^{δ}`, `δ ≈ 1/4` — the *hard* regime of a long-standing analytic
+problem; (ii) `𝔭 ⊂ ℤ^L` ⟹ `𝔭^* ⊇ ℤ^L` ⟹ `λ_1(𝔭^*) ≤ 1` ⟹ smoothing parameter
+`η_ε(𝔭) ≳ 1.3 > 1` = the cube's per-coordinate spread, so **the volume heuristic is not
+justified** — which *explains* B137's calibration finding (erratic at every measurable scale).
+*Two independent structural reasons; the count is a discrepancy question in exactly the regime
+where discrepancy is uncontrolled.* **Near-miss**: exactly flat ternary vectors are
+circulant-Hadamard-type objects, conjecturally nonexistent — so the *extremal* accidents are
+conjecturally absent, but §2 shows the ones that matter are only **near**-flat (`w ≈ 29`) where no
+rigidity is known; flatness explains the residue's shape without bounding it. **NOT BLOCKED**:
+the per-instance question has density `128\log_23/256 = 0.79 < 0.9408` — **low-density
+subset-sum, decided by one BKZ run at rank 128**, classically cheaper than any quantum method.
+> ### Honest final form — the **dichotomy**: MCA holds at `δ^*` unless the named prime admits a short ternary vector at rank 128, and that is decidable per instance, cheaply.
+
+R413's dichotomy, now with the general-theorem side blocked for *stated* reasons rather than
+merely unfinished. ⟨R537⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
