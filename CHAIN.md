@@ -2382,6 +2382,36 @@ state the ROM as an explicit hypothesis — this is the one place it is load-bea
 result is what makes oracle substitution hazardous. **No claim that any full-round hash meets
 the criterion.** ⟨R530⟩
 
+**B134 · The other vectors: the bridge generalizes to a gcd, batching costs `\log_2ℓ` bits,
+the binary fold is optimal, multiplicity codes cost a bracket** `[P as marked; one ledger
+correction]` **Why ternary** (identification): ternary is *binary seen through the involution* —
+a configuration is a set, `x ↦ −x` pairs positions, and reduction mod `X^{n/2}+1` gives
+`c_i = [i∈T]−[i+n/2∈T]`; four states per class read as **three** values because `∅` and pair both
+read 0. *Ternary is what one level sees; the fourth state is what it defers* (`4^{n/2} = 2^n`).
+So the alphabet follows from exactly two facts — the configuration is a **set**, the fold has
+**order 2** — and changing either changes the constant. **(1) Batching curve** `[P]`: with
+`P_i(γ) = λ_i(g_γ)` of degree `≤ ℓ−1`, all `P_i ≡ 0` ⟺ correlated agreement;
+`\deg\gcd(P_0,…,P_{a−1}) = d` ⟺ **exactly `d` bad challenges**; `\gcd = 1` ⟺ none — **B128 is
+the `ℓ = 2` case** (linear `P_i`, gcd nonconstant ⟺ rank ≤ 1). *Correction (discussion-only
+claim, never banked)*: "`ℓ > a` collapses the analysis" is **wrong** — dimension is not the
+quantity, the **fraction** is; independent challenges give `p^{−\mathrm{rank}}`, dominated by
+rank-1 at `1/p`, identical to the line. **(2) The powers optimization costs `\log_2ℓ`**
+`[P — worst-case bound, likely loose]`: a rank-1 configuration yields up to `ℓ−1` roots instead
+of one. **LEDGER CORRECTION**: the safety margin at `δ*` is `14.6 − \log_2ℓ`, not 14.6 — `+8.6`
+at `ℓ = 64`, **`+4.6` at `ℓ = 1024`, `+2.6` at `ℓ = 4096`**; this is a **third budget term**
+beside census and rung-union, previously carried only as "alignment multiplicity" and never
+priced. One bracket down restores it (**+54.3 / +52.3 bits**). **(3) Binary fold optimal** `[P —
+three lines]`: a `p`-ary fold's difference map collapses exactly the pair (all-zeros, all-ones),
+so the alphabet is `2^p−1` and `c_p = \log_2(2^p−1)/p` — `0.7925, 0.9358, 0.9767, 0.9993` for
+`p = 2,3,4,8`, `→1`. *Mechanism*: the collapse is always 2 of `2^p`, so the **fraction** deferred
+to the next level is greatest at `p = 2`; binary defers the most, and deferred information is
+information this level's census doesn't carry. FRI's `2^τ`-fold = `τ` binary folds, at the
+optimum. **(4) Multiplicity codes** `[P]`: alphabet `\{−m..m\}` ⟹ `c = \log_2(2m+1)/2`;
+`m = 2` gives `c = 1.161`, `a^* = 8193` — **exactly one bracket**; our constant is the
+multiplicity-1 constant. **(5) Coset domains free** `[P]`: `e_a(gT) = g^a e_a(T)`, a unit. **(6)
+Convergence**: classical margin, post-quantum (B132), and batching all point to the same
+operating point — **one bracket below `δ*`**, under 1.5 % proof-size cost. ⟨R531⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

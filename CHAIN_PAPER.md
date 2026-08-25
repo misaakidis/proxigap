@@ -1300,3 +1300,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the residue | B131 | R528 |
 | quantum scope | B132 | R529 |
 | the FS hypothesis | B133 | R530 |
+| the other vectors | B134 | R531 |
