@@ -2110,6 +2110,28 @@ negative): the `ρ = ½` straddle closes at `a^* = 4097` (`n = 2^{20}`), same ru
 constants; no open mechanisms.** Remaining: write-outs + the standing marked joints (poles;
 delayed ⟹ corner-sized). ⟨R519⟩
 
+**B123 · The pending list reframed: the two joints are the fold's laws on the value side; ★ on
+one line; the arch literal — a smooth domain is its own code** `[reframe; splices named, not
+discharged]` **(i)** B61's poles ⟵ the fold's full rank: in coordinates the deeper levels live
+in the even coordinates (`ℤ[ζ_{N/2}]`), so **the odd channel reads level-0 cleanly, pole-free**;
+only the even channel recurses, and the obstruction is the same one determinant — poles = its
+unit-orbit artifacts; splice = the even-channel induction. **(ii)** "delayed ⟹ corner-sized" ⟵
+the slack law: a delayed direction's values sit `t` shells deep; the depth–weight law (`[P]`) +
+coset extremals (B96/97 `[P]`) make deep bounded-height values coset-extremal = corner
+configurations; splice = the moment-difference reading at general `k` (R498's routed move
+calculus). *Both splices are the same two-channel structure — L2 inherits L1's laws because both
+are one fold.* **(iii) write-outs collapsed**: banded = translated windows of one Pascal row,
+width law `⌊(ω−1)/2⌋+t+1 = ⌈ω/2⌉+t` = window-halving + carry slots (identity, checked); rates =
+`μ`-cascade bookkeeping; list side = alignment multiplicity `+O(\log n)`, absorbed by the
+`Θ(\log N)` defect (consistent with `δ^*_{list} = δ^*_{mca}`); **★ located**: the chain is
+char-free except B122(i) used by the attack half — ★ = "B122(i) survives mod `𝔭`" = the TIV
+object, one feasible lattice certificate (safety char-free); small-`n` = finite dust-numeral
+table; Lean critical path ≈ 6 elementary lemmas (engine + receipts off the spine). **(iv) the
+arch literal**: the antipodal 4-state structure is a canonical arithmetic code on the domain —
+the fold its decoder, unique decodability the antichain, capacity `H(μ)`, gapped-codeword census
+one Pascal row, `δ^*` the crossing. **EMBED — FILTER — CROSS.** Remaining: two splices, one
+certificate, writing. ⟨R520⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

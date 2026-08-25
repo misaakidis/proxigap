@@ -200,15 +200,23 @@ measured.
 **Closed at R519:** the base constant — `c = H(μ)`, by horizon injectivity (§9); no open
 constants remain, no open mechanisms remain.
 
-**Open, and the only opens:**
-1. **Write-outs:** the banded category in general words (same stack), base-`2^τ` rates (rate =
-   readout depth; `2^τ`-fold = `τ` binary folds), the list/interleaved side (more windows, same
-   calculus), the field hypothesis (★) for the named prime, small-`n` sharpness, Lean
-   (`notes/LEAN_HANDOFF_20260820.md`), the paper.
-2. **The standing marked joints** (named, not hidden): B61's listed poles / half-precision
-   resolvent corrections in the band assembly; "delayed ⟹ corner-sized" (B119's joint, riding
-   the slack law + the measured entry factors).
+**Open, and the only opens** *(reframed at R520 — see B123)*:
+1. **Two short splices**, each the fold's own law applied on the value side: (a) the
+   even-channel induction (the odd coordinates read level-0 cleanly — pole-free; only the even
+   channel recurses, on the same determinant) — discharges B61's poles; (b) the
+   moment-difference reading at general `k` (R498's routed move calculus), which puts delayed
+   directions under the depth–weight law + coset extremals — discharges "delayed ⟹
+   corner-sized".
+2. **Write-outs, now corollaries**: banded = translated windows of the same Pascal row (width
+   law = window-halving + carry slots, an identity); rates = the `μ`-cascade bookkeeping; list
+   side = alignment multiplicity absorbed by the `Θ(\log N)` defect; ★ = one line — "B122(i)
+   survives reduction mod `𝔭`" = the TIV object, one feasible lattice certificate at the named
+   prime (safety is char-free); small-`n` = the finite dust-numeral table; Lean = ~6 elementary
+   lemmas (the engine and the receipts left the critical path); the paper.
 
-**The prize is not proved.** The distance, as of R519: the write-outs and the marked joints.
-Every constant is pinned, every mechanism named and proved at its leading digit, verified where
-computed; the statuses above are the source of truth.
+**The prize is not proved.** The distance, as of R520: two splices, one certificate, and
+writing. Every constant is pinned, every mechanism named and proved at its leading digit,
+verified where computed; the statuses above are the source of truth. And the arch is literal:
+**a smooth domain is its own code** — unique decodability is the antichain, its capacity is
+`H(μ)`, and `δ^*` is where its gapped-codeword census crosses the budget. EMBED — FILTER —
+CROSS.
