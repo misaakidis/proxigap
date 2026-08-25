@@ -1802,6 +1802,28 @@ threshold's position is the interplay with the copy lattice's spacing. **Open: t
 theorem** (order-`(a−1)` flatness, `a ≥ 4` ⟹ the certificate lies in the copy's value lattice) +
 the rung-3 boundary's scaling (`n = 64` spot-check queued) + the rung-2 base. ⟨R504⟩
 
+**B107 · The quantization-free brainstorm: gap alignment, flows, and the kills-accident
+hypothesis** `[candidates + one honest warning]` R504 measured **set equality**, and equalities
+want factorizations or flows, not bounds — the quantization framing was the wrong *shape*.
+**Candidate A — gap alignment** (the lead): the rung-`a` conditions are a coefficient **gap** of
+length `a−1` in the locator (the problem = lacunary divisors of `X^n−1`); proposed: *the fold of a
+gappy locator is a gappy locator* — `A_T` is (unit ×) a `μ_h`-locator carrying the folded gap and
+`cert(T) = ±cert(A_T`'s roots`)`: the census equality by factorization. Checked at `u = 0`
+(trivial) and `u = 2` (locator-hood ⟺ the lone exponents' sum is even — a **parity obstruction**
+the conditions must kill, B68's shape). The threshold arithmetic is right: `a′ = (a+u)/2 ≥ a/2`,
+so `a ≥ 4` ⟺ every stratum stays overdetermined after one fold — *the gap survives folding*;
+`a = 3`'s folded gap degenerates ⟹ the measured leak is structurally expected. **Candidate B —
+certificate-preserving flows**: a move preserves all conditions and the certificate iff the
+deletion lies in the **shifted (list-side) window** `e_{j−1..j+a−3}(V∖x) = 0` (item 26 again);
+richness of movable points ⟹ equality by transport, and the fibres (`×109`) are the flow's
+orbits. **The warning — the kills-accident hypothesis**: R504's rung-4 exactness may be a
+small-size accident (the leak-candidate strata descend to `n = 16` systems that are Lucas-dead at
+that size); discriminators queued: **rung 5 and 6 at `n = 32`** (129M/64M leaves — cheap; rung
+6's `u = 0` descends to the *binomial* rung-3@16, alive at `j = 2`: divergent predictions).
+**The rethought chain**: (1) rung 1 free `[P]`; (2) gap alignment or the flow for `a ≥ 4` `[the
+one target]`; (3) the boundary layer `a = 2,3` at the base — the engine lives only here, so (R)
+exits the critical path `[finite]`; (4) the ladder `[P given 2–3]`. ⟨R505⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
