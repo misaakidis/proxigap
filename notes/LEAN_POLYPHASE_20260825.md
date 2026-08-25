@@ -148,6 +148,11 @@ about two named Lean objects, and cannot drift as the prose is rewritten.  Both
 ends are theorems: `t = 0` (`crystal_certificate`, no correction) and `t = 1`
 (`Chain/WidthOne`, correction annihilated by the condition).
 
+Both files carry a Lean-level non-vacuity witness, per the library's own audit
+rule: a pair-free pair `{1,2}` over `ℚ` for the non-degeneracy theorem, and a
+*solution* of the rung's condition — the sibling `(3,6,−2)`, pairwise sums
+`9, 1, 4` — on which the collapse theorem concludes a nonzero certificate.
+
 `Chain/SquareStratum` does the first genuinely non-degenerate case, `|U| = 3`:
 the band leaves a `2 × 2` system, eliminating the shared unknown gives
 

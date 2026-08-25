@@ -68,20 +68,26 @@ theorem esymmOn_pair_two (α : ι → R) {b c : ι} (h : b ≠ c) :
 points are antipodal, so this determinant is the chain's test for pair-freeness
 — and the width-`t` generalization CHAIN B81 states is
 `Res(A,B) = ±∏_{u<u'}(u+u')`. -/
+theorem esymmOn_triple_one (α : ι → R) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    esymmOn α {a, b, c} 1 = α a + (α b + α c) := by
+  rw [esymmOn_one_eq_sum, Finset.sum_insert (by simp [hab, hac]),
+    Finset.sum_insert (by simpa using hbc), Finset.sum_singleton]
+
+theorem esymmOn_triple_two (α : ι → R) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    esymmOn α {a, b, c} 2 = α b * α c + α a * (α b + α c) := by
+  rw [show (2 : ℕ) = 1 + 1 from rfl, esymmOn_insert (by simp [hab, hac]) 1,
+    esymmOn_pair_two α hbc, esymmOn_pair_one α hbc]
+
+theorem esymmOn_triple_three (α : ι → R) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    esymmOn α {a, b, c} 3 = α a * (α b * α c) := by
+  rw [show (3 : ℕ) = 2 + 1 from rfl, esymmOn_insert (by simp [hab, hac]) 2,
+    esymmOn_eq_zero_of_card_lt _ (by simp [hbc]), esymmOn_pair_two α hbc, zero_add]
+
 theorem esymmOn_triple_det (α : ι → R) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     esymmOn α {a, b, c} 1 * esymmOn α {a, b, c} 2 - esymmOn α {a, b, c} 3
       = (α a + α b) * (α a + α c) * (α b + α c) := by
-  have ha : a ∉ ({b, c} : Finset ι) := by simp [hab, hac]
-  have h1 : esymmOn α {a, b, c} 1 = α a + (α b + α c) := by
-    rw [esymmOn_one_eq_sum, Finset.sum_insert ha, Finset.sum_insert (by simpa using hbc),
-      Finset.sum_singleton]
-  have h2 : esymmOn α {a, b, c} 2 = α b * α c + α a * (α b + α c) := by
-    rw [show (2 : ℕ) = 1 + 1 from rfl, esymmOn_insert ha 1, esymmOn_pair_two α hbc,
-      esymmOn_pair_one α hbc]
-  have h3 : esymmOn α {a, b, c} 3 = α a * (α b * α c) := by
-    rw [show (3 : ℕ) = 2 + 1 from rfl, esymmOn_insert ha 2,
-      esymmOn_eq_zero_of_card_lt _ (by simp [hbc]), esymmOn_pair_two α hbc, zero_add]
-  rw [h1, h2, h3]
+  rw [esymmOn_triple_one α hab hac hbc, esymmOn_triple_two α hab hac hbc,
+    esymmOn_triple_three α hab hac hbc]
   ring
 
 /-! ### The band at `|U| = 3`
@@ -183,5 +189,44 @@ theorem square_stratum_cert_eq_zero_iff [NoZeroDivisors R] (β : K → R) (P : F
     · exact absurd h hpf₁₃
     · exact absurd h hpf₂₃
   · intro h; exact Or.inl h
+
+
+/-! ### Non-vacuity
+
+The library's audit rule: exhibit every composed hypothesis set.  Take the
+empty paired part and the sibling `(3, 6, −2)` over `ℚ` — pair-free (its
+pairwise sums are `9, 1, 4`) and satisfying the rung's condition on the nose,
+since `e₂ = 6·(−2) + 3·(6−2) = 0`.  The collapse theorem then *concludes*
+something: the certificate is nonzero, because the level-down window's entry is
+`w₀ = 1`. -/
+
+private def β₀ : Fin 3 → ℚ := fun i => if i = 0 then 3 else if i = 1 then 6 else -2
+
+private def q₁ : Fin 3 × Bool := (0, false)
+private def q₂ : Fin 3 × Bool := (1, false)
+private def q₃ : Fin 3 × Bool := (2, false)
+
+example : esymmOn (ptOf β₀) (fullCells (∅ : Finset (Fin 3)) ∪ {q₁, q₂, q₃}) 3 ≠ 0 := by
+  have h₁₂ : q₁ ≠ q₂ := by decide
+  have h₁₃ : q₁ ≠ q₃ := by decide
+  have h₂₃ : q₂ ≠ q₃ := by decide
+  have hdisj :
+      Disjoint (fullCells (∅ : Finset (Fin 3))) ({q₁, q₂, q₃} : Finset (Fin 3 × Bool)) := by
+    simp [fullCells]
+  have hempty : fullCells (∅ : Finset (Fin 3)) = ∅ := by simp [fullCells]
+  -- the rung's condition holds: the sibling's `e₂` vanishes
+  have hcond :
+      esymmOn (ptOf β₀) (fullCells (∅ : Finset (Fin 3)) ∪ {q₁, q₂, q₃}) (2 * 0 + 2) = 0 := by
+    rw [show (2 * 0 + 2 : ℕ) = 2 from rfl, hempty, Finset.empty_union,
+      esymmOn_triple_two (ptOf β₀) h₁₂ h₁₃ h₂₃]
+    norm_num [ptOf, β₀, q₁, q₂, q₃, Fin.ext_iff]
+  have key : esymmOn (ptOf β₀) (fullCells (∅ : Finset (Fin 3)) ∪ {q₁, q₂, q₃}) 3 = 0
+      ↔ levelDownWindow β₀ ∅ 0 = 0 :=
+    square_stratum_cert_eq_zero_iff β₀ ∅ h₁₂ h₁₃ h₂₃ hdisj 0 hcond
+      (by norm_num [ptOf, β₀, q₁, q₂, Fin.ext_iff])
+      (by norm_num [ptOf, β₀, q₁, q₃, Fin.ext_iff])
+      (by norm_num [ptOf, β₀, q₂, q₃, Fin.ext_iff])
+  rw [ne_eq, key]
+  simp [levelDownWindow]
 
 end TerminalLean.Chain

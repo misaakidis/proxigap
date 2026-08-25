@@ -5,8 +5,9 @@ item by item, against `CHAIN.md` (repo root, the source of truth).  Revision (b)
 same day — the session's new work under `TerminalLean/Chain/` is folded in; the
 rows it changed are marked **[new]**.*
 
-*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Two modules
-added, `Chain/Polyphase` and `Chain/Symmetry`, formalizing the items
+*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Five modules
+added — `Chain/Polyphase`, `Chain/Symmetry`, `Chain/WidthOne`, `Chain/Stratum`,
+`Chain/SquareStratum` — formalizing the items
 `CHAIN_PAPER.md` (the paper's final numbering) leans on at its live frontier:
 the **Pell identity** and the **polyphase determinant** (paper 49a/49c/56 =
 CHAIN B61), **parity separation** (paper 49b/67a = B62), **non-degeneracy at
@@ -88,6 +89,14 @@ One genuinely unused lemma: `Chain/Esymm.esymmOn_insert` (Pascal), kept because
 it is the tool B35's missing half needs.  `rung_family_empty` used the `a − 1`
 convention where `Chain/BinomialLine` uses `b`; realigned so the two statements
 are literal negations of each other.
+
+**Non-vacuous — the revision (c) witnesses.**  `Chain/Polyphase` exhibits a
+pair-free carry word over `ℚ` (`{1,2}`, so `polyphase_not_proportional`'s
+hypotheses are satisfiable) and `Chain/SquareStratum` exhibits a *solution* of
+the rung's condition — the sibling `(3,6,−2)` over `ℚ`, pair-free with
+`e₂ = 0` — on which the collapse theorem concludes a **nonzero** certificate.
+The `𝔽₉₇` search behind the second (30 genuine solutions, all matching) is in
+the round note.  The older caveat still stands:
 
 **Non-vacuous, with one standing caveat.**  Every composed hypothesis set is
 satisfiable and was exhibited: at `(17, 8, κ=2)` there are 12 cell-closed-and-odd
