@@ -1920,6 +1920,23 @@ toolbox of seven laws, the three corrections kept visible (deployed-scale `Bad �
 rung-3/4 measured dichotomy; the falsified level-local witnessing), and the complete remaining
 list: **one rewriting theorem, one finite boundary computation, and writing.** ⟨R510⟩
 
+**B113 · The corner column proved: maximal gap ⟹ coset; the horizon corner telescopes exactly**
+`[P; verified at three sizes]` At the corner `m = a` the conditions collapse the locator:
+`V_T = X^a + (−1)^ae_a` ⟹ **`T = t·μ_a`, a coset** — the family is exactly the `n/a` cosets, the
+value set one `μ_{n/a}`-torsor (*maximal gap ⟹ coset*: the coefficient-side twin of B96's
+"maximal depth ⟹ coset"). The corner maps to the corner under the fold, and both value sets are
+`μ_{n/a}`-torsors:
+> ### `Bad_{corner}(n, a) = unit·Bad_{corner}(n/2, a/2)` — **exactly, unconditionally, at every length and every 2-power rung**: the fold lemma's first complete parametric column, telescoping to the root with nothing emitted but units — the receipt calculus's fixed point.
+
+**The gap/depth duality**: indicator chart (mod 2) — the depth–weight law; coefficient chart
+(char 0) — gap rigidity; **one extremal family: the fold's own fibres are simultaneously the
+deepest indicators and the gappiest locators**. "A smooth domain can only collide with itself"
+holds in both charts; the corner theorem is the multiplicative chart's base case, the partial-gap
+interior its open region. **Off the corner**: the witness map is provably nonlocal (B110), so the
+rewriting must be *discovered* before proved — the witness-structure extraction run is the
+instrument (queued), and `m = a+2` (one free pair) is the first symbolically-eliminable
+partial-gap case. ⟨R511⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
