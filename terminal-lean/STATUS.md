@@ -24,7 +24,7 @@ and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
 form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3031 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3034 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -111,6 +111,36 @@ quantified over `PrizeField`, and this library still does **not** prove one
 exists — `Instance.PrizeFieldInhabited` is an open `Prop` (a 255-bit prime needs
 a Pocklington certificate).  Every `P : PrizeField` statement in the library,
 old and new, is conditional on that.
+
+---
+
+## THE_PROOF.md ↦ Lean *(revision (d), 2026-08-25)*
+
+*The campaign's proof core is now `THE_PROOF.md` (assembled R517, audited
+R522–R527), whose §11 ledger asks for "**Lean (~8 elementary lemmas)**".  The
+map is `notes/LEAN_THE_PROOF_20260825.md`; the rows below are the ones this
+library discharges.*
+
+| THE_PROOF | statement | Lean |
+|---|---|---|
+| §3 | the chart (`e_j ≡ C(m,j)`), and *which* `j` survive | `Chain/Digital.digital_congruence`; `Chain/Lucas` |
+| §3 | the antichain — `Res = ±∏(u_i+u_j) ≠ 0`, root-by-root | `Chain/Polyphase.two_mul_oddHalf_eval`, `oddHalf_eval_ne_zero` |
+| §4 | a lie is a gapped locator, `cert = ±e_a` | `Chain/Locator` + `Chain/BinomialLine` (monomial pair) |
+| **§5** | **the fold preserves the gap** — full row rank, in two lines | `Chain/Transfer.no_row_dependency`, `polyphase_no_row_dependency` |
+| §5 | the Pell coupling `A² − yB² = ±V_Ū` | `Chain/Polyphase.pell_gen` |
+| **§7** | **corner**: `V = X^a + c`, hence a `μ_a`-coset | `Chain/Corner.locator_corner`, `corner_coset` |
+| **§7** | **overshoot ⟹ empty** | `Chain/Corner.overshoot_empty` |
+| **§8** | **row law** (runs of length exactly `2^{v₂(m)}`) and **window law** (`2^{⌈log₂a⌉} ∣ m`) | `Chain/Gate.run_law`, `window_law` |
+| §9 | `δ^* = 1 − ρ − a^*/n` is the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` |
+| §2¾ | the bridge `Bad(L) = image(S ↦ γ_S)` | binomial lines: `Chain/Budget.mem_badImage_iff`; uniqueness in general: `Basic.badGamma_unique`.  **The general-pair rank form is absent** |
+
+**Still absent from the Lean ask** (none deep): §6's rank/dimension clauses;
+§7's slack law `σ′ = σ/2 − u` and its termination count; §8's sign law and
+corner-carry law; and §2¾'s general-pair incidence-matrix packaging — the last
+being the one with content for the paper.
+
+**A hypothesis the prose omits, found by formalizing:** §7's corner statement is
+false at `a = 0` (`V_∅ = 1`), so `Chain/Corner` carries `0 < a` explicitly.
 
 ---
 
