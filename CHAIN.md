@@ -1333,6 +1333,35 @@ needs only
 exactly. Building and verifying, one elementary lemma each: K-A the builder's injection, K-S the
 verifier's rarity. ⟨R485⟩
 
+**B87 · The reorganization: one kernel, one calculus, one correspondence** `[P for the parts so
+marked; assembly owed]` **(1) One kernel.** `Σ_c|F^{−1}(c)| = |Ω|`, so the concentration function
+`Q_k(N) = \max_c P_{|V|=r}[e_k(V) = c]` decides **both** halves: safety = `Q` at `0` on nucleus
+bands (union bound exact on families, B86); attack = `Q` at level sets with the proved family floor
+`|ℱ| ≥ C(h, m/2)` (item 47a/B31), telescoped to rung 2 by the copy chain (B85). **K-S at all values
+⟹ K-A**: R485's two kernels are one Lévy-concentration statement read at `0` (verify: the condition
+is rare) and at level sets (build: no value is popular). `k = 1` proved exactly (shell rigidity:
+fibres = full-cell freedom); middle `k` open; caveat: at tight instances the attack needs max-fibre
+≈ average-fibre, where the injection route (B55) is the fallback. **(2) One calculus.** The fold is
+the **norm map** (`V_T(X)V_T(−X) = ±V_{π_*T}(X²)`), the Pell identity is the layer's **norm
+equation** (`N(D_U) = ±V_Ū`), the polyphase split is trace/anti-trace, carry words over a common
+folded image are the norm map's fibre (a Hilbert-90-type torsor, as a reading), `Res(A,B)` is the
+layer's different-type invariant, and `(a,u) ↦ (a+u)/2` is conservation of mass under the norm:
+**the whole of Part B is trace/norm calculus of the cyclotomic 2-tower.** **(3) One
+correspondence.** The level-`b` value group is `2^bℤ`, so term valuations are numerals over levels
+— *level `b` writes at `2^b`-grained digit positions* — and the digit capacity `Θ(m)` **equals**
+the tree entropy `Θ(n)` up to constants: the certificate map is a capacity-achieving code (R473's
+one-bit-per-error-position, with mechanism), which is *why* only exact identities have ever moved
+the census. Proof scheme for `Q`: a **martingale down the tree** — reveal coarse-to-fine; each
+level moves its digit block nondegenerately off the proved degeneracy list (B75 profile, B76
+kills, B81 resultant); degenerate steps are transitions re-booked by `(a,u) ↦ (a+u)/2`; `Θ(n)`
+effective steps give `Q ≤ 2^{−αn}`. **The five-line chain**: (i) subset = carry tree `[P]`; (ii)
+trace/norm calculus + renormalization `[P]`; (iii) digits scan levels, steps nondegenerate `[P
+inputs; assembly owed]`; (iv) one `Q` decides both halves `[the one open kernel]`; (v)
+`δ* = 1 − ρ − a*/n` off the bracket ladder, field via (★) `[P modulo (iv)]`. Eliminated from the
+critical path: item 68, the image recursion as separate machinery, the kill taxonomy (now the
+transition list). Smoothness used exactly thrice: the group algebra is local (A-axis); the norm
+tower exists (`n = 2^ν`); Lucas/profile nondegeneracy. ⟨R486⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

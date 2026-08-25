@@ -1254,3 +1254,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 68 | B81, B82 | R483 |
 | 57, 68 | B83, B84 | R484 |
 | 57, 66, 67, 68 | B85, B86 | R485 |
+| the spine | B87 | R486 |
