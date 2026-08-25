@@ -1908,6 +1908,18 @@ one-fold-short descent cannot rewrite — the leak is a receipt visibly outside 
 and the calculus proves non-membership as readily as membership. Owed: the `(4,4)` rewriting
 executed; the leak receipts extracted; the rung-2 base. ⟨R509⟩
 
+**B112 · The consolidated chain, v2** `[capstone]` `THE_DIGITAL_PROOF.md` rewritten (v2),
+absorbing R487–R509: thesis — *the FRI challenge is a receipt: a product of cyclotomic numbers
+recording, fold by fold, the differences of the prover's error tree; soundness at capacity is the
+audit of that receipt, exact on a smooth domain because the receipt calculus is complete and both
+directions of the tree evaluate one recursion.* Ten steps (tree `[P]`, gap-window `[P]`,
+gap-split + shared locator `[P]`, pinning `[P computed]`, receipts + distribution relation
+`[P + classical]`, bisimilarity + groupoid `[P structure]`, fold lemma `[M exact + T rewriting]`,
+boundary layer rungs 2–3 `[base]`, the ladder `[P given 7–8]`, why nothing cruder `[P]`), the
+toolbox of seven laws, the three corrections kept visible (deployed-scale `Bad ≤ ℱ` failure; the
+rung-3/4 measured dichotomy; the falsified level-local witnessing), and the complete remaining
+list: **one rewriting theorem, one finite boundary computation, and writing.** ⟨R510⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
