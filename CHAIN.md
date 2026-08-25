@@ -2349,6 +2349,39 @@ leaf* is a hash-layer break (or, realistically, grinding the queries to miss it)
 a coarse-scale break**: our open item is at the top of the tree, leaf binding is the hash's job.
 ⟨R529⟩
 
+**B133 · The algebraic Fiat–Shamir risk: the bad set is a low-degree target, the ROM
+assumption is load-bearing, and the exposure is the recursion layers** `[scope; criterion, not
+an attack]` The census result says the bad-challenge set is **not pseudorandom**:
+`B = \{Σc_iω^i : c ∈ \{−1,0,1\}^L\}`, `|B| = 3^{64} = 2^{101.4}` of `2^{256}`. Directly `B`
+is not low-degree (vanishing ideal of degree `3^L`), but it has a **low-degree parametrization**:
+with auxiliary `c_i`, grinding becomes one polynomial system = hash rounds + **64 cubics**
+(`c_i^3 = c_i`) + **1 linear** coupling. **Two routes**: forward grinding costs
+`2^{\text{spare}} = 2^{154.6}` (membership testing is *cheap* — low-density subset-sum,
+density 0.40, one lattice reduction in dim 64 — but cheap testing doesn't change the hit rate);
+backward = pick `c` free, then invert the hash, cost = preimage/CICO. `attack = min(·,·)`, so
+**the soundness claim tacitly assumes preimage resistance > spare width** — invisible in the
+usual write-up. **Why the shape is favourable**: huge (`2^{101.4}` equally good targets),
+degree-3 parametrization (doesn't raise the degree of regularity), linear coupling (friendliest
+for Gröbner/hybrid) ⟹ **101 bits of output freedom for 64 cubics**, and output freedom is what
+CICO attacks exploit. **CRITERION** `[operative]`: with `C(s)` = cost of solving the hash system
+with output constrained to `s` bits, the algebraic route wins **iff `C(\text{spare}) <
+2^{\text{spare}}`**; the ROM buys exactly `2^s` per `s` bits — **break-even** — so *any
+arithmetic hash where output relaxation helps super-linearly is exposed*, with 154.6 bits of
+margin at `δ*`. **Quantum**: both routes halve (`2^{77.3}` vs `2^{128}`), ordering unchanged —
+Grover neither creates nor worsens this. **Exposure** (early 2026, configurable): outer proofs
+use non-algebraic hashes (StarkWare Keccak/Blake2s; Halo2 Blake2b; Groth16/Plonk stacks
+Keccak/SHA) while **recursion layers use algebraic ones** — **Plonky2 (Poseidon/Goldilocks),
+Miden (RPO/RPX), Boojum (Poseidon2)**, RISC Zero and Plonky3 mixed. Precedent: Jarvis/Friday fell
+to Gröbner; what this adds is the *target* — such attacks previously had to hit a prescribed
+value, here any of `2^{101.4}` cubically parametrized ones. **Mitigations**: (1) derive the
+challenge with a non-algebraic hash even when the tree hash is algebraic — the roles are
+separable and it is one value per round; (2) keep challenges in a large extension (`B` lies in
+the **base field**, so a subfield constraint costs the solver `(d−1)\log_2p ≈ 93` bits at
+`d = 4`) — *already deployed, adopted for challenge-space size, right defence by accident*; (3)
+state the ROM as an explicit hypothesis — this is the one place it is load-bearing, and our own
+result is what makes oracle substitution hazardous. **No claim that any full-round hash meets
+the criterion.** ⟨R530⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
