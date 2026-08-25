@@ -875,6 +875,15 @@ pair is invisible to both functionals. *The recursion contracts* — `image(t{=}
 Bad_n` (36 of 15,900), so the self-similar stratum is negligible and the census mass sits in the
 strata that are **not** copies. ⟨R470⟩
 
+*Machine-checked (`terminal-lean/Chain/WidthOne`, `notes/LEAN_POLYPHASE_20260825.md`): the
+**certificate** half, `e_{2i+2}(T) = (−1)^{i+1}e_{i+1}(πP) + α_{u_1}α_{u_2}(−1)^ie_i(πP)` exactly —
+so the unpaired pair reaches **only** the coefficient the condition annihilates, whence
+`cert = ±e_{(j+1)/2}(πP)` on the family and **all `4C(f,2)` placements collide**
+(`cert_eq_of_family`). The condition half is B17 (`Chain/Carry.descent_iff`); the two *counts*
+still need the counting bijection (`XiOneRecursion`, open). This is the chain's abundance
+mechanism proved rather than measured, and it is item 68's `t = 1` answer: at width 1 the odd
+half is a scalar, so it cannot mix level-down coefficients.*
+
 **B64 · The fibre profile, and the correction of the abundance framing** `[M exhaustive; P for the
 two ends]` Exact at `n = 8, 16, 32` (`experiments/prize_round470_stratum_fibres.c`). At `n = 32`
 (`|ℱ| = 723{,}280`, `|Bad| = 15{,}900`, `g = 8`), by stratum `t = 0…7`: family `11440, 70560,
@@ -1240,6 +1249,17 @@ nonsingular with determinant `±∏(u+u')` and conditioning depth `Σ2^{v_2(Δ)}
 R447's uniform rigidity as a computed determinant. *Collisions need depth; depth needs 2-adic
 proximity; a spread carry word has none.* Ring-SIS reading: a product of `C(2t,2)` short-vector
 values — B70's ideal object at width `t`. ⟨R483⟩
+
+*Machine-checked (`terminal-lean/Chain/Polyphase`, `notes/LEAN_POLYPHASE_20260825.md`): the Pell
+identity `A² − yB² = V_{Ū}`, B61's `det M_U = V_{Ū}`, B62's parity separation, and the
+coprimality half above — pair-free with `|U| ≥ 2` ⟹ the halves are never proportional, sharply
+(a full cell is the counterexample). Two scope refinements the formalization forced: (i) the
+**Pell identity itself needs no hypothesis** — it holds in any commutative ring at every stratum,
+pair-freeness entering only to make `V_{Ū}` squarefree, which is what lets the recursion descend
+through non-pair-free strata; (ii) "**pair-free**" must be read as "no two points equal **or**
+antipodal" — injectivity of the labelling is what the folded points' distinctness needs, and the
+fold is precisely the map that destroys it, so it must be re-established at each level. The
+resultant `Res(A,B) = ±∏(u+u')` and its valuation law are **not** formalized.*
 
 **B82 · The γ-eliminant is provably circular, and Johnson in matrix terms** `[P]` A formal (BCIKS)
 solution over `𝔽(γ)` cannot exist: `X^n−1` **splits over `𝔽`**, so any `V(γ) | X^n−1` is constant

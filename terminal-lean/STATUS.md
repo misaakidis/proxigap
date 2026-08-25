@@ -5,7 +5,18 @@ item by item, against `CHAIN.md` (repo root, the source of truth).  Revision (b)
 same day — the session's new work under `TerminalLean/Chain/` is folded in; the
 rows it changed are marked **[new]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3013 jobs,
+*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Two modules
+added, `Chain/Polyphase` and `Chain/Symmetry`, formalizing the items
+`CHAIN_PAPER.md` (the paper's final numbering) leans on at its live frontier:
+the **Pell identity** and the **polyphase determinant** (paper 49a/49c/56 =
+CHAIN B61), **parity separation** (paper 49b/67a = B62), **non-degeneracy at
+every `|U| ≥ 2`** (paper 48b″ = B81's coprimality half), the cell-closed horn of
+the **parity dichotomy** (paper 31), the **width-1 renormalization's certificate
+half and its fibre** (paper 67a `t = 1` = CHAIN B63), and **grain**,
+**reciprocity** and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′).  Rows changed by
+that revision are marked **[c]**.*
+
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3020 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -122,7 +133,9 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 |---|---|---|---|
 | B1–B5 | ramification at 2, mod-`𝔮` collapse, lowbit law, fold = Frobenius, Merkle readout | — | B1/B2's *consequence* is the hypothesis of `Chain/Digital.digital_congruence`; the ramification itself is not formalized (and, per the handoff, deliberately not: "avoid formalizing valuations of `ℤ[ζ]`") |
 | B6 | **the binomial-line formula** | **P** **[new]** | smoothness enters as the single hypothesis `vanish D = X^n − 1` (i.e. `𝒟 = μ_n`), which the library proves attainable elsewhere (`Instance.mu_eq_nthRoots`, `muCard`) but is not wired to.  `Chain/BinomialLine.binomial_line_witness` (rung `a = b+1`, in full), `binomial_line_rung_one` (the attack: no condition), `binomial_line_rung_two` (the answer point: `e_j(T) = 0`, `cert = (−1)^j e_{j+1}(T)`), `binomial_line_exists_challenge` (= C14: MCA at rung `a` is the list problem at rung `a−1`).  Supporting: `coeff_vanish` (Vieta), `coeff_modByMonic_X_pow_sub_one` (the wrap lemma), `coeff_vanish_mul_X_pow_kappa` (the direction word's syndrome `(0,…,0,1)`) |
-| B7–B9 | grain, reciprocity, closed form | — | |
+| B7 | **grain** (paper 27) | **P** **[c]** | `Chain/Symmetry.esymmOn_smul` (`e_j(ζT) = ζ^j e_j(T)`), `esymmOn_smul_eq_zero_iff` (the family is rotation-invariant — item 51's group action), `esymmOn_smul_of_pow_eq_one` (**the certificate is constant along `{ζ : ζ^d = 1}`**, `d = j+a−1`: item 67's fibre factor `g`).  *Mechanism: equivariance.*  Field-free |
+| B8 | **reciprocity** (paper 28) | **P** **[c]** | `Chain/Symmetry.esymmOn_inv`: `e_m(T)·e_j(T^{−1}) = e_{m−j}(T)` for invertible points, by the complementation bijection `W ↦ T∖W`; `esymmOn_inv_eq_zero_iff` is the counting half `\|ℱ_j\| = \|ℱ_{m−j}\|`.  Field-free, as CHAIN's `[P]` half claims; the per-configuration `[P₀]` half (`V(T)` symmetric about `m/2`) is *not* formalized |
+| B9 | closed form / Kummer subcube | — | |
 | B10 | **the digital theorem** | **P**, *modulo B1* **[new]** | the *existence* of the ring hom `φ : R → 𝔽₂` killing every domain point is a **hypothesis**, not proved: it is B1/B2 (total ramification at 2), which the handoff explicitly puts out of scope.  Given `φ`: `Chain/Digital.digital_congruence` (`φ(e_j(T)) = C(\|T\|,j)` for every `T`) and `digital_theorem` (`C(m,j)` odd ⟹ `ℱ_j = ∅`), plus `rung_family_empty`.  The Lucas description of *which* `j` (`bits(j) ⊆ bits(m)`) is a fact about `C(m,j)` alone and is not formalized |
 | B11, B12, B14 | radius, exact criterion, selection rule | — | |
 | B13 | **the carry grading** | **P** **[new]** | `Chain/Carry.gen_fullCells` (`E_P(z) = G(z²)`, via `Polynomial.expand`) and `esymmOn_fullCells` (`e_{2i}(P) = (−1)^i e_i(P̄)`, `e_{2i+1}(P) = 0`).  Domain modelled as `K × Bool` — one cell, two antipodal points |
@@ -132,11 +145,16 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B18–B19, B21–B24, B26 | fold fixed point, hyperplane, layer stack, ladder, nesting, cell-closed injection | — | B25 is proved (below) |
 | B20 | the stratum ratio | **refuted; replacement PROVED** **[new]** | B20 is refuted by the file's own R436 profile (`2^{+2.63}` at `n = 32` against the formula's `2^{−0.50}` — wrong sign, error growing); the mechanism was identified in review (B20 substitutes the crystal for the sub-family, i.e. assumes family-level K2, which R436 killed), and an independent exhaustive `n = 16` run gives `Ξ₀ = 56`, `Ξ₁ = 240`, `\|ℱ₃\| = 392`.  **Its replacement is proved in full**: `Chain/CarryCount.xiOneRecursion` — `Ξ₁ = \|ℱ^{(n/2)}_i\|·C(h−r,2)·4`.  Algebraic half `Chain/Carry.descent_iff` (B17); counting half `Chain/CarryCount` — the unique decomposition `T = P ⊎ U` plus `card_validCarries` (`C(2s,2) − s = 4·C(s,2)`, so the unordered pair and the two signs are counted together and no factor is inserted by hand) |
 | B25 | **the balance identity** | **P** **[new]** | `Chain/Esymm.balance`, proved as the **derivative of a product** (`derivative_gen`) — R6's "pin the mechanism: a move" |
-| B27–B32 | shell rigidity, tie telescoping, master object, banded families, width law, parity dichotomy | — | |
+| B25′ | **rigidity of solutions** (paper 53) | **P** **[c]** | `Chain/Symmetry.esymmOn_update` (`e_{i+1}` is **affine in one point's value**) and `movable_iff`: a point is movable *anywhere* iff deleting it kills two consecutive invariants, `movable_descends` being the index-and-size drop.  Any commutative ring.  The counting corollary ("at most `j−1` movable points") is not stated |
+| B27–B32 | shell rigidity, tie telescoping, master object, banded families, width law, parity dichotomy | one horn **P** **[c]** | B31/paper 31's *cell-closed* horn is `Chain/Polyphase.oddHalf_gen_fullCells` — on the antipodal stratum the odd half of `D_T` is **identically zero**, so only the parity-`(j mod 2)` half of a band acts; the other horn (the stratum cut one level down) is the width law, absent.  B27–B30, B32 absent |
 | B33 | **the move expansion** | **P** **[new]** | `Chain/Esymm.gen_flip` (generating-function form) and `esymmOn_flip` (CHAIN's own statement).  Its truncations: `blockOne` (the sign-blind horizon, mod 2) and `blockTwo` (mod 4) |
 | B34 | **the Block-2 generator** | **P** **[new]** | `Chain/Esymm.blockGen` + `blockTwo`: `Φ_C(α_c) = α_c·e_{j−1}(T̂∖c)` is the single-flip coefficient of B33.  The product and dual/tail forms are not stated; their mechanism (`gen_insert`) is |
 | B35 | the universal kernel | half **P** **[new]** | `Chain/Esymm.universal_kernel`: at odd `j` the all-ones sign vector is a symmetry (`e_j(−T) = −e_j(T)`), unconditionally.  The *paired cancellation* (`Σ_{c∈U} Φ_C ≡ j·e_j(T̂) mod 2`) is absent |
 | B36–B37 | ultrametric toolkit, `t = 2` | — | |
+| B61 | **the polyphase matrix** (paper 56) | **P** **[c]** | `Chain/Polyphase`: the split `p = A(z²) + zB(z²)` (`polyphase_split`), the **Pell identity** `A² − yB² = p(z)p(−z)` (`pell_identity`) and its carry-word form **`D_e(y)² − y·D_o(y)² = ∏_u(1 − α_u²y)`** (`pell_gen` — paper 49c, `[M] 1792/1792` in the file, now `[P]` in any commutative ring), the matrix `M_U = [[A, yB],[B, A]]` and **`det M_U = V_{Ū}(y)`** (`det_transferMatrix_gen`).  *Mechanism: the symmetry `z ↦ −z`.*  The telescoping product over levels, and the pole/exception reading, are **not** formalized |
+| B63 | **the width-1 renormalization** (paper 67a, `t = 1`) | **P** **[c]** | `Chain/WidthOne`: `certificate_widthOne` — `e_{2i+2}(T) = (−1)^{i+1}e_{i+1}(P̄) + α_{u₁}α_{u₂}·(−1)^i e_i(P̄)`, exact and unconditional (the *even*-index companion of B17's `Chain/Carry.descent`); `certificate_widthOne_of_family` — **on the family the unpaired pair drops out**, `cert = (−1)^{i+1}e_{i+1}(P̄)`; `widthOne_renormalization` — condition and certificate together, one level down; and `cert_eq_of_family`, the **fibre**: two width-1 configurations over the same paired part have the *same* certificate.  This is CHAIN's "abundance mechanism with nothing left over", **proved** rather than measured.  The *counts* (`\|ℱ^{(1)}\| = 4C(f,2)\|ℱ_{n/2}\|`, `fibre(1) = 4C(f,2)fibre_{n/2}`) still need the counting bijection, which is `Chain/Carry.XiOneRecursion` (**S**) |
+| B62 | **parity separation** (paper 49b, 67a) | **P** **[c]** | `Chain/Polyphase.coeff_evenHalf_gen`/`coeff_oddHalf_gen`: the halves' coefficients are the **even** and **odd** `e_i(U)` exactly.  The consequence CHAIN draws — condition reads one half, certificate the other — needs B6's dictionary and is not composed here |
+| B81 (coprimality half) | **non-degeneracy** (paper 48b″) | **P** **[c]** | `Chain/Polyphase.isRelPrime_polyphase` (a common factor squares into the Pell form — any commutative ring), `squarefree_gen_fold` (**pair-free ⟹ the folded locator is squarefree**, over a field), `isRelPrime_polyphase_gen`, and `polyphase_not_proportional`: for pair-free `U` with `\|U\| ≥ 2` the halves are **never proportional**, in either direction.  **Sharp**: `oddHalf_eq_C_mul_evenHalf_fullCells` exhibits the failure at a full cell.  The *classification* CHAIN states (`E_o ∝ E_e ⟺ U =` pairs `+` at most one point) needs splitting fields and is not formalized; the resultant `Res(A,B) = ±∏(u+u')` and its valuation law are absent |
 | B38–B46 | kernel functional law, `t = 2` closed, jet hierarchy, the two anchors, antichain triangularization, the class equation, the reflection stratum, the Merkle chain | — | added to CHAIN by rounds 434–437 *during* this session; not yet mapped.  B43's input — the crystal lies inside every odd family — **is** proved (`Chain/Digital.esymmOn_antipodal_odd_eq_zero`) |
 
 ## Part C — the field, the budget, the theorems
@@ -213,10 +231,22 @@ B34, half of B35), and the instance arithmetic that decides the ceilings
 4. **B1/B2** — the existence of the mod-`𝔮` hom that B10 assumes.  Out of the
    handoff's scope by design, but it is the one hypothesis standing between
    `digital_theorem` and an unconditional statement about `ℤ[ζ_{2^k}]`.
-5. **A4's `≥` half**, **A17**, **B7–B9**, **B11–B14**, **B17–B24**, **B26**,
+5. **A4's `≥` half**, **A17**, **B9**, **B11–B14**, **B17–B24**, **B26**,
    **B29–B32**, **B36–B37**, **C1–C8**, **C11–C13**, **C15's invariance**,
-   **C17** — absent.
+   **C17** — absent.  (**B7**, **B8** and **B25′** landed in revision (c);
+   **B61**, **B62** and **B81**'s coprimality half likewise.)
 6. **K1–K5** — open mathematics, not formalization targets.
 
 New CHAIN-facing modules live under `TerminalLean/Chain/`:
-`PartA`, `Esymm`, `Locator`, `Digital`, `BinomialLine`, `Ceilings`.
+`PartA`, `Esymm`, `Locator`, `Digital`, `BinomialLine`, `Ceilings`, and — from
+revision (c) — `Polyphase`, `Symmetry`.
+
+**What revision (c) leaves next, in the paper's own order.**  The frontier item
+(paper 68, the collision law) asks *how far `⟨η(U), w⟩` moves as `w` ranges over
+`ν(U)^⊥`*; `Chain/Polyphase` now supplies both objects (`evenHalf`, `oddHalf`)
+and the determinant that makes the question well posed, so the next formalizable
+step is **paper 48b‴'s square-stratum collapse** (`cert = g_{s+1}`, independent
+of the sibling — the determinant that forces it is `det_transferMatrix_gen`),
+and then B81's resultant `Res(A,B) = ±∏(u+u')`.  Paper 67a's `t = 1` case landed
+in this revision (`Chain/WidthOne`); its *counting* half is still
+`XiOneRecursion` (**S**).  None of it needs a prime.

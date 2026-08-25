@@ -29,3 +29,6 @@ import TerminalLean.Chain.Budget
 import TerminalLean.Chain.Crystal
 import TerminalLean.Chain.Census
 import TerminalLean.Chain.Ceilings
+import TerminalLean.Chain.Polyphase
+import TerminalLean.Chain.Symmetry
+import TerminalLean.Chain.WidthOne

@@ -54,6 +54,9 @@ minimal.
 | `Chain/BinomialLine` | **B6**, the binomial-line formula in error-support form, with the rung-1 and rung-2 readings and **C14** (MCA at rung `a` = the list problem at rung `a−1`) | no sorries |
 | `Chain/Census` | **the composition**: A9 → B6 → B15 in one theorem — every cell-closed configuration is a witness at every odd `j`, certifying `(−1)^j e_{j+1}(T)` | no sorries |
 | `Chain/Ceilings` | **C9**'s four ceilings and **C10**'s octave at the prize calibration, as exact integer inequalities — three hold, the cleanness row **fails** by 129 bits | no sorries |
+| `Chain/Polyphase` | **the carry word's two halves**: the polyphase split, the **Pell identity** `A(y)² − y·B(y)² = ∏_u(1 − α_u²y)` (`CHAIN_PAPER` 49a/49c), the transfer matrix and its determinant **B61** (`det M_U = V_{Ū}`), parity separation **B62**, and **48b″** — pair-freeness makes the halves relatively prime, hence never proportional at `\|U\| ≥ 2`, sharply (a full cell is the counterexample) | no sorries |
+| `Chain/WidthOne` | **B63** the width-1 renormalization, the certificate half: `e_{2i+2}(T) = (−1)^{i+1}e_{i+1}(P̄) + α_{u₁}α_{u₂}(−1)^i e_i(P̄)` exactly, so **on the family the unpaired pair drops out** and `cert` is the level-down certificate — with the fibre statement (`cert_eq_of_family`: same paired part ⟹ same certificate), the chain's abundance mechanism *proved* rather than measured | no sorries |
+| `Chain/Symmetry` | **grain** **B7** (`e_j(ζT) = ζ^j e_j(T)`, and the certificate's coset structure), **reciprocity** **B8** (`e_m(T)e_j(T^{−1}) = e_{m−j}(T)`, whence `\|ℱ_j\| = \|ℱ_{m−j}\|`), and **rigidity of solutions** (`CHAIN_PAPER` 53): `e_{i+1}` is affine in one point's value, so a movable point forces two consecutive lower vanishings | no sorries |
 
 Open statements are stated as named `Prop`s (never `sorry`), so the library
 builds clean and the proof frontier is explicit:
