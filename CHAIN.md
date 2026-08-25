@@ -1885,6 +1885,29 @@ to locality is the augmentation (first-digit blindness — level-local construct
 digits don't yet exist); the thin locus `|e_1 ∓ 1| ≡ 1` where appending works is an optimization,
 not the proof. ⟨R508⟩
 
+**B111 · The root comparison formalized: descent bisimulation and receipts in the
+cyclotomic-number lattice** `[definitions + P one-liners; the rewriting is the target]` **The
+dynamics**: states `(N, D, θ)` (length, seed, accumulated twist); transitions = the pinning
+eliminations, each **emitting** its twist (`θ ↦ θ·twist`); silent moves = the groupoid (grain,
+strata, adjacent moves); termination at the root (residual = a unit). **Value = root-unit ×
+∏ emitted twists**; two seeds have equal values ⟺ **bisimilar** (step-matched descents, silent
+moves allowed, equal accumulated twists up to units, meeting at the root) — "meet at every rung"
+is the coinduction, B102's Bellman uniqueness the engine. **The receipts are cyclotomic numbers**
+`[P]`: `u_i + u_j = unit·(1 − ζ^{Δ+n/2})`, and the level-shifting rule is the fold's own
+**distribution relation** `(1−ζ_{2N}^e)(1+ζ_{2N}^e) = 1−ζ_N^e` — a level-`2N` factor and its
+antipodal twin fuse into one level-`N` factor. So a receipt is an **exponent vector over the
+cyclotomic-number lattice**, the comparison is receipt equality modulo the relation lattice, and
+the classical completeness theorem (Bass/Ennola: distribution + Galois relations generate all
+multiplicative relations up to units/torsion) anchors the calculus; the `ε`-denominators
+(`Res/ε_1`) couple levels through the family's integrality — the third generator's algebraic
+face. **The fold lemma, receipt form**: the base program emits one carry-resultant per fold
+(standard form); the stratum program emits a large twist early; equality of value sets = the
+**rewriting confluence** between the two emission patterns. The rung-3 leak in these terms: the
+`(1,1)` split's early twist contains `ε_3` (a *sum*, not a cyclotomic product) that the
+one-fold-short descent cannot rewrite — the leak is a receipt visibly outside the base pattern,
+and the calculus proves non-membership as readily as membership. Owed: the `(4,4)` rewriting
+executed; the leak receipts extracted; the rung-2 base. ⟨R509⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
