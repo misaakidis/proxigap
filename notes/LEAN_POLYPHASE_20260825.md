@@ -268,14 +268,36 @@ Checked outside the kernel over `𝔽₉₇`: the ladder 4000/4000 unconditional
 second moment 984/984 and the annihilation identity 2433/2433 on genuine family
 members.
 
-## 10 · Next formalizable steps, in the paper's order
+## 10 · B81's pairwise sums, without resultants
+
+CHAIN B81 states the obstruction as `Res(A,B) = ±∏_{u<u'}(u+u')`.  Formalizing
+a resultant is a large project; the *mechanism* behind that formula needs none.
+On the monic locator `V_U(X) = ∏(X − α_u)`, evaluating the polyphase split at a
+point and at its antipode and subtracting gives, for every `u ∈ U`,
+
+```
+    2·α_u·B(α_u²) = −V_U(−α_u) = (−1)^{|U|+1}·∏_{u'∈U}(α_u + α_{u'}),
+```
+
+which is the resultant's product formula **root by root** — exactly the factors
+the resultant would multiply.  Pair-freeness makes each factor nonzero, so
+neither half vanishes at any folded point (`oddHalf_eval_ne_zero`,
+`evenHalf_eval_ne_zero`): CHAIN's *"a common root of `A,B` would force an
+antipodal pair"*, now with its value.  Checked over `𝔽₉₇`: the evaluation
+3000/3000, the non-vanishing 2929/2929.
+
+What is still absent is the resultant **as an object** (and B81's valuation law
+`v_𝔮(Res) = Σ 2^{v₂(Δ)}`), which is what a genuine `Polynomial.resultant`
+development would add.
+
+## 11 · Next formalizable steps, in the paper's order
 
 * **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
   width-`t` generalization of the `|U| = 3` determinant proved here.  This is
   the first item on this line that needs mathlib's resultant machinery.
 * **The general square stratum** `t = a−2` — the `|U| = 3` case is done; the
-  general one is an `(a−1) × (a−1)` elimination whose determinant is that
-  resultant.
+  general one is an `(a−1) × (a−1)` elimination whose determinant is the
+  resultant whose *values* are now available.
 * **The counting halves** — `XiOneRecursion` and the census bijections, still
   stated-not-proved.
 * **B81's resultant** at general `t` (the `|U| = 3` case is done), and with it

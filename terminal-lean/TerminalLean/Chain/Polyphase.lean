@@ -404,6 +404,104 @@ theorem oddHalf_eq_C_mul_evenHalf_fullCells (β : K → R) (P : Finset K) :
 
 end Cells
 
+/-! ### B81's pairwise sums, without resultants
+
+CHAIN B81 states the obstruction as a resultant, `Res(A,B) = ±∏_{u<u'}(u+u')`.
+The mechanism behind that formula is **pointwise**, and needs no resultant
+machinery at all: evaluate the split at a point and at its antipode and
+subtract.  On the *monic* locator `V_U(X) = ∏_{u∈U}(X − α_u)` this gives, at
+each `u ∈ U`,
+
+```text
+    2·α_u·B(α_u²) = −V_U(−α_u) = (−1)^{|U|+1}·∏_{u'∈U}(α_u + α_{u'}),
+```
+
+so **the odd half's value at a folded point is the product of that point's
+pairwise sums** — the root-by-root form of B81, and exactly what the resultant's
+product formula would multiply together.  Pair-freeness then says every factor
+is nonzero, whence *neither half vanishes at any folded point*: CHAIN's "a
+common root of `A, B` would force an antipodal pair", now with its value. -/
+
+/-- The monic locator `V_U(X) = ∏_{u ∈ U}(X − α_u)`. -/
+noncomputable def locator (α : ι → R) (U : Finset ι) : R[X] :=
+  ∏ u ∈ U, (X - C (α u))
+
+omit [DecidableEq ι] in
+theorem eval_locator (α : ι → R) (U : Finset ι) (x : R) :
+    (locator α U).eval x = ∏ u ∈ U, (x - α u) := by
+  rw [locator, Polynomial.eval_prod]
+  exact Finset.prod_congr rfl fun u _ => by simp
+
+omit [DecidableEq ι] in
+theorem eval_locator_eq_zero {α : ι → R} {U : Finset ι} {u : ι} (hu : u ∈ U) :
+    (locator α U).eval (α u) = 0 := by
+  rw [eval_locator]
+  exact Finset.prod_eq_zero hu (by ring)
+
+omit [DecidableEq ι] in
+/-- **The pairwise-sum evaluation** (paper 48b″, CHAIN B81, root-by-root).  For
+`u ∈ U`:
+
+`2·α_u·B(α_u²) = (−1)^{|U|+1}·∏_{u'∈U}(α_u + α_{u'})`,
+
+with `B = oddHalf (V_U)`.  *Mechanism: the antipodal symmetry again* — the
+value at `α_u` minus the value at `−α_u` is `2α_u·B(α_u²)`, and the first term
+vanishes because `u` is a root. -/
+theorem two_mul_oddHalf_eval (α : ι → R) (U : Finset ι) {u : ι} (hu : u ∈ U) :
+    2 * α u * (oddHalf (locator α U)).eval ((α u) ^ 2)
+      = (-1) ^ (U.card + 1) * ∏ u' ∈ U, (α u + α u') := by
+  have hsplit := polyphase_split (locator α U)
+  have hpos := congrArg (fun q : R[X] => q.eval (α u)) hsplit
+  have hneg := congrArg (fun q : R[X] => q.eval (-α u)) hsplit
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
+    Polynomial.expand_eval] at hpos hneg
+  rw [show (-α u) ^ 2 = (α u) ^ 2 by ring] at hneg
+  rw [eval_locator_eq_zero hu] at hpos
+  have hval : (locator α U).eval (-α u) = (-1) ^ U.card * ∏ u' ∈ U, (α u + α u') := by
+    rw [eval_locator, ← Finset.prod_const, ← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl fun u' _ => by ring
+  rw [hval] at hneg
+  have hkey : (2 : R) * α u * (oddHalf (locator α U)).eval ((α u) ^ 2)
+      = -((-1) ^ U.card * ∏ u' ∈ U, (α u + α u')) := by
+    linear_combination hneg - hpos
+  rw [hkey, pow_succ]
+  ring
+
+omit [DecidableEq ι] in
+/-- **Pair-freeness ⟹ the odd half does not vanish at a folded point.**  In a
+domain, if no two points of `U` are antipodal *and* no point is its own
+antipode (`α_u + α_{u'} ≠ 0` for every `u' ∈ U`, the case `u' = u` being
+`2α_u ≠ 0`), then `B(α_u²) ≠ 0`. -/
+theorem oddHalf_eval_ne_zero [NoZeroDivisors R] [Nontrivial R] {α : ι → R} {U : Finset ι} {u : ι}
+    (hu : u ∈ U)
+    (hpf : ∀ u' ∈ U, α u + α u' ≠ 0) :
+    (oddHalf (locator α U)).eval ((α u) ^ 2) ≠ 0 := by
+  intro h
+  have h0 := two_mul_oddHalf_eval α U hu
+  rw [h, mul_zero] at h0
+  have hprod : ∏ u' ∈ U, (α u + α u') ≠ 0 := Finset.prod_ne_zero_iff.2 hpf
+  rcases mul_eq_zero.1 h0.symm with h1 | h2
+  · exact (pow_ne_zero (U.card + 1) (neg_ne_zero.2 one_ne_zero)) h1
+  · exact hprod h2
+
+omit [DecidableEq ι] in
+/-- **Neither half vanishes at a folded point** — CHAIN B81's "*a common root of
+`A, B` would force an antipodal pair*", with the value named.  From the split at
+`α_u`: `0 = A(α_u²) + α_u·B(α_u²)`. -/
+theorem evenHalf_eval_ne_zero [NoZeroDivisors R] [Nontrivial R] {α : ι → R} {U : Finset ι} {u : ι}
+    (hu : u ∈ U)
+    (hpf : ∀ u' ∈ U, α u + α u' ≠ 0) (hu0 : α u ≠ 0) :
+    (evenHalf (locator α U)).eval ((α u) ^ 2) ≠ 0 := by
+  have hsplit := congrArg (fun q : R[X] => q.eval (α u)) (polyphase_split (locator α U))
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
+    Polynomial.expand_eval] at hsplit
+  rw [eval_locator_eq_zero hu] at hsplit
+  intro h
+  rw [h, zero_add] at hsplit
+  rcases mul_eq_zero.1 hsplit.symm with h1 | h2
+  · exact hu0 h1
+  · exact oddHalf_eval_ne_zero hu hpf h2
+
 /-! ### Non-vacuity
 
 The hypotheses of `polyphase_not_proportional` are satisfiable: `{1, 2} ⊆ ℚ` is
