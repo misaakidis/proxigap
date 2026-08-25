@@ -1252,3 +1252,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | 68 | B79 | R481 |
 | 68, 15′ | B80 | R482 |
 | 68 | B81, B82 | R483 |
+| 57, 68 | B83, B84 | R484 |

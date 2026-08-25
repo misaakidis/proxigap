@@ -1257,6 +1257,38 @@ certificate: one owed object, two classical names. **Plan of record**: R483 §3 
 kernels = the common norm (safety) and the periodic product + spread-family injectivity (attack),
 both metered by B81's resultant). ⟨R483⟩
 
+**B83 · The parity law, odd carry words, and the uniform resultant** `[P + M symbolic]`
+`m = n − n/2^τ − a` with `n − n/2^τ` even ⟹ **`m ≡ a (mod 2)`**: even rungs live on even carry
+words, odd rungs on odd ones (odd sizes never analysed before — all prior strata work had `a = 2`).
+For `|U| = u` **odd**: `deg A = deg B = (u−1)/2` (equal) and the Pell identity flips sign,
+`A² − yB² = −V_{Ū}`. **The resultant formula is uniform**: `Res(A,B) = ±∏_{u<u'}(u+u')` for every
+`|U| ≥ 2` (at `u = 3` it is the classical `(u_1+u_2)(u_1+u_3)(u_2+u_3) = e_1e_2 − e_3`), so B81's
+valuation law and non-vanishing hold at odd sizes verbatim. ⟨R484⟩
+
+**B84 · The Sylvester–Habicht stack: the rung system's rank calculus, and the minimal-carry
+renormalization `a ↦ ⌈(a+1)/2⌉`** `[P]` `[X^d]V_T` is a `B`-shift row (`d` odd) or `A`-shift row
+(`d` even) on the level-down window, so the rung-`a` system (conditions + certificate at `a`
+consecutive `d`) is the **`a`-row Sylvester–Habicht band stack of `(A,B)`**. Two rules run the
+automaton: **(i)** effective codimension = rank of the condition rows; **(ii)** total collapse
+(certificate constant) ⟺ certificate row ∈ span of condition rows. Rank data of such stacks =
+**subresultants** = the Euclidean remainder sequence = the **continued fraction of `A/B`**: *within
+a level the rung ladder is the CF of the polyphase pair (partial quotients); across levels the tower
+is the CF with partial numerators `V_{Ū_b}` (B81) — two axes, one Euclidean scheme.* First minors
+never vanish (`u = 3`: the 2×2 condition minor is `±Res(A,B) ≠ 0` by pair-freeness) — **rigidity
+with no exceptional locus at these ranks**; exceptions only at deeper subresultants (Sylvester
+double sums, next objects to write). **Minimal-carry renormalization** (row calculus: `u = 0` odd
+rows automatic; `u = 1` rows merge in parity pairs; `u = 2` every second `B`-row dependent):
+> ### shallowest stratum of rung `a` = level-down rung `a/2` (`u = 0`; item 57 recovered, `a = 2` ↦ the free/attack stratum) or `⌈(a+1)/2⌉` (`u = 1, 2`; `a = 2` ↦ B63, `a = 3` ↦ rung 2, `a = 4` ↦ rung 3)
+
+— *"each rung of ascent buys one level of descent", proved stratum-wise for every rung.* Interior
+rule: a consecutive-triple `u = 2` system topped by a `B`-row totally collapses (`cert ≡ 0`); the
+parity law forbids it at top level, but banded descendants present it. **Rung-3 landscape**
+(`ρ = 1/2`, `m = n/2−3`): alive pencils = double-Lucas pairs (`n = 32`: `j ∈ \{2,6,10\}`);
+**`u = 1` is a rung-2 copy at `n/2`**, so `Bad_{a=3}(n) ⊇ Bad_{a=2}(n/2)` — the chain's `≈2^{60.6}`
+rung-3 figure is the one-octave-down rung-2 census (`C(64,31) ≈ 2^{60.9}`), derived structurally;
+the open kernel at `a^* = 3` is the `u ≥ 3` image bound: one explicit functional on a rank-2 slice
+(independence guaranteed by the resultant), summed over `≈C(h,3)·2³` carry words. ⟨R484⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
