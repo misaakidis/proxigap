@@ -1648,6 +1648,34 @@ grain (order `n/g`) × strata re-bookings (each an identification of level-down 
 level-down count, recursively): P2 is now a self-similar renormalization bookkeeping with proved
 base cases, not a statistical question; P1 is its band ledger. ⟨R497⟩
 
+**B100 · Odd δ was a shadow: the common-factor identity, the u-chart, and one mechanism for
+every parity** `[P for §1–2; the general-k law is the surviving item]` **The identity** (two
+lines, verified symbolically): with `A = T∖T′`, `B = T′∖T` disjoint,
+> ### `V_T − V_{T′} = V_{T∩T′}·(V_A − V_B)`, and in the **u-chart** (`u = X−1`, shifted roots `s_x = x−1`): `V_A − V_B = Σ_k(−1)^k[e_k(s_A) − e_k(s_B)]u^{w−k}`
+
+— the difference of two commitments **is** the moment-difference vector of the shifted roots on the
+`u`-digit line; the readout `[X^d]` is its **unitriangular binomial transform**. Consequences:
+- **at the leaves there are no even `δ`** (disjoint sets: every difference `±1`) — R497's
+  even branch was a node-coordinate artifact;
+- **mod 2 the signs vanish**: `Δe_1 ≡ Σ_{A∪B}s` — the first digit sees only the **union** (even
+  size), whose depth is B97's exact recursion with B96's coset extremals: *parity phenomena are
+  the `𝔽₂` shadow of the union*;
+- **attribution costs `h`**: which side a leaf is on is a sign, and `v(−1−1) = h` — the sign
+  stage, the count-digit `h`-ladder, and `2Δ`-invisibility are ONE statement: *the residue field
+  forgets signs; remembering one costs `h` digits*;
+- **the Lucas bits are the change of basis**: `\binom{m−1}d` and the Pascal column are entries of
+  the `X ↔ u` binomial transform — "alive readout" = the transform row meets the `u`-leading term
+  oddly. The bits were never a separate mechanism; they are the matrix.
+
+**The simplified chain**: (1) the identity + chart `[P]`; (2) the **moment-difference law** — the
+vector `(Δe_k)` cannot be uniformly deep: depth profile = the union's trie (k = 1 proved = the
+depth–weight law), attribution `h`-deep, coset ties re-book to strata `[P at k=1; general k via
+B33's move calculus — the one surviving mathematical item, = P2 renamed into a single equation's
+law]`; (3) the readout inherits separation through the transform `[bookkeeping]`. Stages, node
+coordinates, per-stage bit families, and the odd/even split all collapse; P1 = the parity pattern
+of one Pascal matrix; the failure groupoid (B99) unchanged, its generators now inside one
+equation. ⟨R498⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
