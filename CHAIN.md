@@ -2238,6 +2238,31 @@ rung 4 for generic pairs — the staircase's decay visible, monomial extremal). 
 the *general-pair* census (Cauchy-weighted proportionality — the vote dichotomy, R412) whose
 statement §1 makes exact but does not evaluate. ⟨R525⟩
 
+**B129 · The dual is the locator: `h_j(S) = (−1)^je_j(T)` ⟹ every line is a linear section;
+the safety half reduces to ONE extremality statement** `[P for the identities; the residue
+stated]` **(i)** `λ_i(X^d) = h_{i+d−|S|+1}(S)` (GRS dual ↦ complete homogeneous of the agreement
+set); **(ii)** on a smooth domain `∏_{x∈D}(1−xz) = 1−z^n` ⟹ `H_S(z) = V_T(z)/(1−z^n)` ⟹
+**`h_j(S) = (−1)^je_j(T)`, `j < n`**; **(iii)** hence
+`λ_i(f) = Σ_e c_{k+e}(−1)^{i+e−a+1}e_{i+e−a+1}(T)` — **each dual functional is a linear form in
+the locator coefficients**, the pair entering only as weights `(c_{k+e})`. *(All verified exact,
+`p = 97, n = 16, k = 8, a = 3`.)* **B6 derived**: for `(x^{k+a},x^k)`, `Λ_{f_1} = ±z^{a−1}` and
+`Λ_{f_0} = Σ(−1)^{i+1}e_{i+1}(T)z^i`, so proportionality **forces** `e_1 = ⋯ = e_{a−1} = 0` with
+`γ = ±e_a(T)`. **With B128**: for any pair,
+`\mathrm{Bad}(L) = \{\ell_0(V_T)/\ell_1(V_T) : T\ \text{adm.},\ \ell^{(1)}(V_T) = ⋯ =
+\ell^{(a−1)}(V_T) = 0\}` — the image of the **locator variety** under a codim-`(a−1)` **linear
+section** read through one linear-fractional coordinate. **(a)** General-pair safety costs only
+the fibre: one bad challenge per admissible configuration ⟹ `\#bad ≤ 2^{β(a)+O(\log n)}`,
+inside the standing `Θ(\log N)` defect — *no new census needed*. **(b) THE RESIDUE**: the chain
+evaluates the **coordinate** section (the gap — where the fold/gate/staircase live); a general
+pair gives another section. Open statement: **no codim-`(a−1)` linear section of the locator
+variety carries more admissible configurations than the coordinate one** ⟺ **the deep-hole
+(monomial) pair is the adversary's optimum** — the same assertion the attack needs for tightness,
+so **both halves now rest on one shared sentence** (supersedes R412's vote dichotomy as the
+canonical residue). Frame's reason: the coordinate section is the fold-aligned = most degenerate
+one (its conditions are the gate's pinned mass-digits); a transverse section breaks the run and
+pays slack. Evidence thin/honest: rung 4 (unsaturated) generic **0** vs monomial **4**; rung 2
+saturated, uninformative. ⟨R526⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

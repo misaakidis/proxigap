@@ -1295,3 +1295,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the collapse | B126 | R523 |
 | the attack | B127 | R524 |
 | the bridge | B128 | R525 |
+| the section | B129 | R526 |

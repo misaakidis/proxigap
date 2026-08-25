@@ -271,12 +271,15 @@ paragraphs; its only prime input is numeral distinctness mod `p`.
 2. **The `ρ = ½` edge**: structurally undecidable (`≈ ±1` bit); only the exact finite base
    evaluation (conductor `≤ 512`) names that row's `δ^*` — else the two-case form; `ρ = ¼, ⅛`
    immune.
-3. **The safety write-out**: (a) the staircase's Bellman composition written once with uniform
-   constants (free-step images along numerals; Lemma B's tie clause; the entry-dust `O(1)`s) —
-   no known gap, but `[P as marked]` is not yet `[P written]`; (b) the **general-pair census** —
-   §2¾ makes the statement exact for every pair (the image of the Cauchy-weighted proportionality
-   stratum), and the chain evaluates it for the structured windows; the general line rides the
-   vote dichotomy (R412), which this write-out must contain.
+3. **The safety half** *(sharpened at R526, B129)*: since `h_j(S) = (−1)^je_j(T)`, every dual
+   functional is a **linear form in the locator coefficients**, so for any pair
+   `\mathrm{Bad}(L)` is the image of the locator variety under a codimension-`(a−1)` **linear
+   section**. General pairs then cost only the fibre (`≤ 2^{β(a)+O(\log n)}`, inside the
+   standing defect) — **no new census**. The one open statement: **extremality** — no
+   codim-`(a−1)` linear section carries more admissible configurations than the coordinate one
+   (equivalently: the deep-hole pair is the adversary's optimum — the same sentence the attack
+   needs for tightness, so both halves rest on it). Plus the Bellman-composition write-out
+   (bookkeeping under it).
 4. **The list-decoding half** (the prize demands MCA *and* list): the alignment-multiplicity
    corollary written out, both sides (the attack transfers verbatim; the safety adds
    `+O(\log n)`).
