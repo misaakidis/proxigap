@@ -37,3 +37,6 @@ import TerminalLean.Chain.SquareStratum
 import TerminalLean.Chain.Lucas
 import TerminalLean.Chain.ClosedForm
 import TerminalLean.Chain.Moments
+import TerminalLean.Chain.Gate
+import TerminalLean.Chain.Corner
+import TerminalLean.Chain.Transfer
