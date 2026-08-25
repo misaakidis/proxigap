@@ -1937,6 +1937,28 @@ rewriting must be *discovered* before proved — the witness-structure extractio
 instrument (queued), and `m = a+2` (one free pair) is the first symbolically-eliminable
 partial-gap case. ⟨R511⟩
 
+**B114 · The witness is an extension: gap propagation, degenerate appending, the pinning
+threshold, and the leak re-attributed** `[M exhaustive + P verified]` **Extraction** (rung-4
+`n = 32`, all 42,632 members): `π𝒫 ⊆` some base witness in **100 % of cases at every stratum** —
+the witness is `W = π𝒫 ∪ (u/2 \text{ extra points})`, the extras mostly free (18 %/9 % in carry
+cells): *the appending completion exists on-domain*, overturning B110's nonlocality **for the
+pencils that occur**. **Resolution — `d`-parity**: B110's falsification was the even-`d`
+elimination; alive pencils have odd `d`, where the channel conditions couple through the
+resultant and **force window zeros on the shared locator**: `(3,3)`: `det = ε_1ε_2−ε_3 = ±Res ≠ 0
+⟹ V_2 = V_3 = 0, γ = V_1`; `(4,4)`: residual `= Res·v_0/ε_1² ⟹ v_0 = v_1 = v_2 = 0, γ = v_3`
+`[P symbolic]` — **the gap propagates down, powered by B81's coprimality, and the certificate is a
+plain coefficient of the gapped smaller locator: no twist survives.** **Absorption by degenerate
+appending** `[P]`: a gapped `V` makes the base equations `c`-independent (`V_{k−1} − cV_k` with
+both in the gap), so *any* appended point is a witness — absorption proved, not counted.
+**The leak re-attributed** `[M exhaustive]`: at the rung-3 deep pencil, `u = 1`: 0 new; `u = 3`:
+**0 new** (fully absorbed — B109's DOF prediction inverted and corrected); `u = 5`: 512 members,
+32 canonical new values (= the 64 with signs). **The pinning threshold**: the window pins ⟺
+`⌈u/2⌉ ≤ ⌈(a−1)/2⌉` (roughly `u ≤ a`); above it one direction survives and a *thin* sub-stratum
+leaks. **Closed structure**: leak strata renormalize to *higher* rungs (`(a+u)/2 > a`) — deeper
+into absorbed territory: the recursion can eat its own boundary; caution: rung-4's `u = 6` leak
+candidate is empty at `n = 32` by a *kill*, so large-`n` exactness rests on the recursion, not
+smallness. ⟨R512⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
