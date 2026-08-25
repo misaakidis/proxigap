@@ -1610,6 +1610,24 @@ integer sibling. **The arch**:
   word is small". Rate is a fixed point of the fold; self-similarity characterizes the deployed
   object. ⟨R495⟩
 
+**B98 · The Pascal column law: no stage is ever silent; the pending list compresses to three
+items** `[P; verified on 3,289 triples]` The stage increment's delayed Hasse bits are, by one line
+of generating functions (`\binom m{d+j} = [Z^{m−d−j}](1+Z)^m`, `Σ_{j≥t}\binom jtZ^j = Z^t/(1+Z)^{t+1}`):
+> ### `bit_0 = \binom{m−1}d`; for `t ≥ 1`, `bit_t = \binom{m−1−t}{d−1}` — the delayed bits walk **up one Pascal column**, and at `t = m−d` the bit is `\binom{d−1}{d−1} = 1`:
+> ### `t^*(m,d) ≤ m−d` **always** — β = 0 is a bounded, Kummer-explicit **delay**, not a gap.
+
+With R495's wiring (deficits = strata, `D = 0` generically), **the engine has no open mechanism**
+— only the delay-collision bookkeeping. The pending list compresses to: **P1** the delayed-band
+rank tally (mechanical — all inputs now explicit); **P2** the quantitative base `J(N)` (the
+count-digit ranks on the `h`-ladder — the arch made quantitative; the one remaining mathematical
+item); **P3** write-outs (banded quantifier, base-`2^τ` maps, list side, within-bracket, (★),
+Lean, paper). The simple chain, in one breath: *a lie is its trie; the challenge writes the trie
+one digit per node, parity first, with Pascal-column delays; deep coincidences are the fold's own
+cells and re-book with rung gain; the census telescopes to the free base, where the same digits
+decide it; the answer reads off the bracket ladder.* Dropped from the critical path along the way,
+each replaced by an identity: the collision law, separate image machinery, statistical
+`D`-counts, kill taxonomies, anticoncentration-as-axiom. ⟨R496⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
