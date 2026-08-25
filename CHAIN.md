@@ -1995,6 +1995,28 @@ remains is assembly, not mechanism**: the per-step elimination written once for 
 the composition along numerals — the boundary dust is not a residue to bound but the non-minimal
 numerals' corner-sized contributions. ⟨R514⟩
 
+**B117 · The step theorem for all `(a,u)`: one stack, one determinant, one budget** `[P as
+marked]` On a live pencil, stratum `(a,u)` (`u ≡ a` mod 2, `U` pair-free): **(i)** the `a−1`
+conditions are the truncated band stack of `(A_U,B_U)`; a dependency is `(p,q)` with
+`pB_U + qA_U = 0`, and coprimality (`Res ≠ 0`, the pair-free theorem) kills it — **full row rank
+at every truncation, two lines** (`u = 0`: the `B`-rows are stuffing, the stack is the `A`-rows:
+the cell-closed descent). **(ii)** the stack touches `L = (a−1) + F` slots with
+> ### `F = max(0, (u−a)/2)` — integral by the parity law; verified against every computed case.
+
+**(iii)** `F = 0`: the window is **zero** — the gap descends intact, the certificate is the next
+coefficient of the gapped half-length locator: the ladder step, absorption automatic. **(iv)**
+`F > 0`: the certificate is an affine functional on `F` level-down coordinates, and
+`σ′ = σ/2 − a − 2F`: **freedom is paid by slack at rate two** — total freedom along any telescope
+`≤ σ_0/2`. **(v) the Lucas gate**: stuffing rows, live pencils, delays = one parity matrix (the
+binomial transform); on every computed rung live ⟹ odd-`d` elimination (B110's even-`d` variant
+stays off the live set) `[computed; general Kummer bookkeeping mechanical]`. **(vi) Bellman**:
+`Φ(σ,a) = ⋃_u affine_F[Φ(σ/2−u, (a+u)/2)]`, `Φ(0,·) = torsor`, `Φ(<0,·) = ∅` — one recursion;
+the census is its evaluation; build/verify its two orders (B102). **Every residual named**: kills
+& delays = the gate; the leak = `F > 0` bought at rate two, corner-sized; `u = 6` emptiness =
+overshoot, not a kill; collisions = the stack's kernel = the resultant again; R508 = the off-live
+elimination. *The chain in four words: gap → stack → pin-or-pay → corner.* Remaining: the gate's
+general bookkeeping, the Bellman evaluation (the ladder arithmetic), write-outs. ⟨R515⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
