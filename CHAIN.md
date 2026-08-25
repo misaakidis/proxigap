@@ -1541,6 +1541,30 @@ marks, `β = 0` stages are stuffing; a family condition is a **parity check on t
 stream**, and the copy/degenerate strata are exactly *the positions where the check lands on
 stuffing* — the cleanest statement yet of why the strata exist. ⟨R492⟩
 
+**B95 · Unique decodability, fundamentally: the separation lemma and the Cantor reading**
+`[P for the lemma; reformulation for the rest]` Three nested layers: **unique factorization** (a
+monic polynomial *is* its root multiset — the source is lossless before any digit is read);
+**separation** (new theorem below); **partial reading** (one coefficient keeps exactly the staged
+ranks — B92–B94). Mod `𝔮` all roots collapse to 1, Hensel fails at the residue, and the tower is
+the digit-by-digit repair of unique factorization: *the trie is the ramification tree, and "one
+honest digit per trie node" is factorization becoming visible one root-separation at a time.*
+> ### **Separation lemma** `[P, five lines]`: for `m`-subsets `T ≠ T′` of `μ_n`, some coefficient of `V_T − V_{T′}` has `v_𝔮 ≤ h(⌈\log_2(m+1)⌉+1)`.
+
+*Proof:* evaluate at `x ∈ T∖T′`; `v(V_{T′}(x)) = Σ2^{v_2(Δ)}` is a sum of `m` proximities, and the
+discrete domain's shells (2^t points at depth `n/2^{t+1}`, ≤ `h` per shell) cap a greedy packing at
+`⌈\log_2(m+1)⌉+1` shells. **The 2-adic degree bound**: archimedean "degree `m` ⟹ ≤ `m` roots"
+becomes "a locator difference cannot be deep everywhere". The full-window code is uniquely
+decodable within `h(\log_2m+2)` digits (≪ the product-formula cap). Tight at `h` for an antipodal
+swap; the log factor is realized only by **subtree-packing** configurations — *the separation
+extremals are the ties*, the same objects that bound the engine's deficits `D`. The proof reads
+the difference **at a root** — building supplies the zero, verifying reads there: the horizon
+move, in one line. **Cantor reading**: the bad set is a 2-adic self-similar set whose branching is
+the trie statistics; census = box count at the working resolution; census exponent = its Minkowski
+dimension = the cascade's partition function; fibres = branch collisions = the separation
+extremals — one mechanism for attack floor, fibre bound, and deficit count. Consequence: the
+`D`-count is a subtree-packing enumeration with the lemma's per-packing price — a calculation, not
+an open mechanism. ⟨R493⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
