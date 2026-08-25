@@ -37,8 +37,9 @@ Verified: at four parameter points every admissible configuration had carry `0`,
 `0 < u < a`. It also explains an earlier measurement exactly — at `a = 2` the observed carries
 were `\{0, 4\}` and never `2`, because `u = 2` would force `α_2 = −α_1`.
 
-**This supersedes R530's BCH carry gap** (`u ≥ ⌈(a−1)/2⌉+1`): stronger bound, and by a better
-mechanism — not BCH but the **strong antichain**, appearing here as *an even polynomial has
+**This supersedes the BCH carry gap** derived earlier in discussion but never banked
+(`u ≥ ⌈(a−1)/2⌉+1`, via `d(X) = c(ωX)` and consecutive powers of `ω²`): stronger bound, and by a
+better mechanism — not BCH but the **strong antichain**, appearing here as *an even polynomial has
 antipodal roots*. The same fact that powers the determinant, one more time.
 
 ## 3. `F` derived — B117(ii) closed `[P; checked against every case]`
@@ -74,7 +75,7 @@ bookkeeping does not.
 
 - B117(ii): fitted → **derived**.
 - B117(iii): inherited → **one-line consequence**.
-- R530's BCH gap: **superseded** by a stronger bound with a cleaner mechanism.
+- The (unbanked) BCH carry gap: **superseded** by a stronger bound with a cleaner mechanism.
 - The pinned/free boundary — which is where the residue sits — now rests on a derivation rather
   than on eight data points.
 

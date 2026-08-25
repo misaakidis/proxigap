@@ -2446,7 +2446,7 @@ rung `⌈a/2⌉`, half length. **(2) Carry dichotomy** `[P; verified]`: `u ≤ a
 coefficients are killed ⟹ `A` **even** ⟹ roots closed under negation ⟹ contradicts pair-freeness
 ⟹ `U = ∅`. So **`u = 0` or `u ≥ a` (`a` odd) / `u ≥ a+2` (`a` even)** — *the carry spectrum has a
 void*. Verified (no `0 < u < a` at four points); explains the measured carries `\{0,4\}` at
-`a = 2` (`u = 2` would force `α_2 = −α_1`). **Supersedes R530/B133's BCH gap** (`u ≥ a/2`):
+`a = 2` (`u = 2` would force `α_2 = −α_1`). **Supersedes the unbanked BCH gap** (`u ≥ a/2`, via `d(X) = c(ωX)`):
 stronger, and the mechanism is the **strong antichain**, not BCH — *an even polynomial has
 antipodal roots*. **(3) `F` derived**: for `u ≥ a`, `A` has `⌈u/2⌉` odd-indexed coefficients, the
 conditions kill `⌈(a−1)/2⌉`, and for `a` odd one further survivor is the certificate (`e_a` is
