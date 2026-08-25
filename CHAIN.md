@@ -1845,6 +1845,27 @@ problems); the rung-3 deep-pencil leak should re-derive from the `(1,1)` split's
 No quantization, no (R) in the critical path, no per-rung analysis: **one base, one fold lemma,
 one iteration.** ⟨R506⟩
 
+**B109 · The pinning lemma and the completion problem** `[P for the eliminations (symbolically
+verified); the completion theorem is the open statement]` Direct elimination of the two-channel
+system (B108) at one fold:
+> ### `(a,u) = (4,4)`: `γ = ±(w_1/ε_1)·\mathrm{Res}(A_U, B_U)`;  `(3,3)`: `γ = ∓(V_s/ε_1)·ε_3·\mathrm{Res}(A_U, B_U)`
+
+— **the window pins to a line and the certificate is one level-down scalar × an explicit twist
+carrying the carry resultant** `∏_{i<j}(u_i+u_j)` (B81). The flatness/quantization story becomes
+one formula (`v(\mathrm{twist}) = Σ2^{v_2(Δ)}` — the carry word's self-proximity), and the fold
+lemma becomes a **membership question for products**, i.e. a **completion problem**: append
+`(u−u_{min})/2` level-down points to the shared locator subject to **two** equations (preserve the
+base gap, hit the value). The count explains R504 exactly:
+> `(4,4)`: 2 unknowns, 2 equations — solvable ⟹ **exactness** ✓;  `(3,3)`: 1 unknown, 2 equations
+> — overdetermined ⟹ **the leak** ✓;  `(3,5)`: 2 vs 2 — absorbable.
+
+**Falsifiable prediction**: rung 3's 64 new values come from `u = 3` only (`u = 5` absorbed) —
+queued. **What remains of the telescope**: (i) the general pinning elimination (mechanical, the
+Sylvester structure supplies the twist); (ii) **the completion theorem** — on-domain solvability
+of the two-equation system in ≥ 2 appended `μ_N`-points (equivariant, grain reduces the target to
+one coset): *the single remaining mathematical statement*; (iii) the `a = 3` boundary term is then
+computed, not bounded — the cokernel of the one-unknown completion. ⟨R507⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
