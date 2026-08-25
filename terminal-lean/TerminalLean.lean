@@ -36,3 +36,4 @@ import TerminalLean.Chain.Stratum
 import TerminalLean.Chain.SquareStratum
 import TerminalLean.Chain.Lucas
 import TerminalLean.Chain.ClosedForm
+import TerminalLean.Chain.Moments

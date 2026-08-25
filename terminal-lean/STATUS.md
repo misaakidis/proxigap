@@ -22,7 +22,7 @@ and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
 form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3030 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3031 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -117,8 +117,12 @@ old and new, is conditional on that.
 *CHAIN's criteria, applied to the seven modules added on 2026-08-25 (plus A12's
 parametric row in `Chain/PartA`).*
 
-**Correct.**  `lake build`: 3029 jobs, 0 sorries, 0 warnings, no `native_decide`;
-every new theorem `#print axioms`-clean.  Every identity was checked against
+**Correct.**  `lake build`: 3031 jobs, 0 sorries, 0 warnings, no `native_decide`.
+The axiom check is now **exhaustive, not sampled**: all **279** public theorems
+in the library were `#print axioms`-ed in one pass — 256 report exactly
+`propext, Classical.choice, Quot.sound` and the remaining 23 report a strict
+*subset* (`[propext, Quot.sound]`, `[propext]`, or none).  Nothing anywhere
+depends on `sorryAx` or on `native_decide`.  Every identity was checked against
 independent brute-force computation before or after being proved: the Pell
 identity 2000/2000 and parity separation 300/300 over `ℚ`; non-degeneracy 0 of
 2002 pair-free configurations against **126 of 1401** that contain an antipodal
@@ -221,6 +225,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B18–B19, B21–B24, B26 | fold fixed point, hyperplane, layer stack, ladder, nesting, cell-closed injection | — | B25 is proved (below) |
 | B20 | the stratum ratio | **refuted; replacement PROVED** **[new]** | B20 is refuted by the file's own R436 profile (`2^{+2.63}` at `n = 32` against the formula's `2^{−0.50}` — wrong sign, error growing); the mechanism was identified in review (B20 substitutes the crystal for the sub-family, i.e. assumes family-level K2, which R436 killed), and an independent exhaustive `n = 16` run gives `Ξ₀ = 56`, `Ξ₁ = 240`, `\|ℱ₃\| = 392`.  **Its replacement is proved in full**: `Chain/CarryCount.xiOneRecursion` — `Ξ₁ = \|ℱ^{(n/2)}_i\|·C(h−r,2)·4`.  Algebraic half `Chain/Carry.descent_iff` (B17); counting half `Chain/CarryCount` — the unique decomposition `T = P ⊎ U` plus `card_validCarries` (`C(2s,2) − s = 4·C(s,2)`, so the unordered pair and the two signs are counted together and no factor is inserted by hand) |
 | B25 | **the balance identity** | **P** **[new]** | `Chain/Esymm.balance`, proved as the **derivative of a product** (`derivative_gen`) — R6's "pin the mechanism: a move" |
+| paper 47b–47d (R459–R462) | **the moment form**: condition = first moment, certificate = second | **P** **[c]** | `Chain/Moments`: `esymmOn_erase_of_family` (on the family, deleting a point turns `e_j` into `−α_c e_{j−1}` — Pascal), **`second_moment`** — `(j+1)e_{j+1}(T) = −Σ_c α_c²·e_{j−1}(T∖c)`, so *the certificate is the second moment of a weight vector whose first moment vanishes*, the second row being the **fold** of the first; `first_moment_eq_zero`; and `ladder_two`, CHAIN's `C(j,r)e_j = Σ_{\|S\|=r}α^S e_{j−r}(T∖S)` at `r = 2` in ordered form (B25 applied twice, no division).  The general-`r` ladder and 47d's antipodal-annihilation reading are absent |
 | B25′ | **rigidity of solutions** (paper 53) | **P** **[c]** | `Chain/Symmetry.esymmOn_update` (`e_{i+1}` is **affine in one point's value**) and `movable_iff`: a point is movable *anywhere* iff deleting it kills two consecutive invariants, `movable_descends` being the index-and-size drop.  Any commutative ring.  The counting corollary ("at most `j−1` movable points") is not stated |
 | B27–B32 | shell rigidity, tie telescoping, master object, banded families, width law, parity dichotomy | one horn **P** **[c]** | B31/paper 31's *cell-closed* horn is `Chain/Polyphase.oddHalf_gen_fullCells` — on the antipodal stratum the odd half of `D_T` is **identically zero**, so only the parity-`(j mod 2)` half of a band acts; the other horn (the stratum cut one level down) is the width law, absent.  B27–B30, B32 absent |
 | B33 | **the move expansion** | **P** **[new]** | `Chain/Esymm.gen_flip` (generating-function form) and `esymmOn_flip` (CHAIN's own statement).  Its truncations: `blockOne` (the sign-blind horizon, mod 2) and `blockTwo` (mod 4) |

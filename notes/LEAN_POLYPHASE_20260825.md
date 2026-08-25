@@ -30,6 +30,7 @@ for its polyphase split (`evenHalf`, `oddHalf`, built on `Polynomial.contract 2`
 | **67a (`t=1`)** | B63 | `certificate_widthOne` (exact), `certificate_widthOne_of_family`, `widthOne_renormalization`, **`cert_eq_of_family`** (the fibre) | any commutative ring; the `⟺` needs a domain |
 | **49, 68** | B62 | **`esymmOn_carry`** — `e_j(T) = Σ_r w_r(P)e_{j−2r}(U)` for any carry word; `esymmOn_carry_odd` / `esymmOn_carry_succ` = item 68's two forms; `crystal_certificate` = the `t = 0` end | any commutative ring |
 | **22** | B9 | `gen_shift`, **`esymmOn_shift`** (`e_j = Σ_ν C(m−ν,j−ν)h_ν`, signless), `esymmOn_sub_choose` (the `ν = 0` term isolated); `digital_congruence` re-derived from it | any commutative ring |
+| **47b–47d** | R459–R462 | `esymmOn_erase_of_family`, **`second_moment`** (`(j+1)e_{j+1} = −Σ_c α_c²e_{j−1}(T∖c)` on the family), `first_moment_eq_zero`, `ladder_two` | any commutative ring |
 | **22 (subcube)** | B9 | **`odd_choose_add_iff`** (Kummer at `p = 2`: `C(K+B,K)` odd ⟺ `K &&& B = 0`), `odd_choose_row_iff(_land)` — the live rows are `(j−ν) &&& (m−j) = 0`, a mask fixed by `(m,j)` | ℕ |
 | **12** | A12 | `gridThreshold_answer_point` — `δ* = 1 − ρ − a/n` **is** the grid point with threshold `κ + a`, parametrically | any finite domain |
 | **23, 24** | B10's Lucas half | `odd_choose_iff` (`C(m,j)` odd ⟺ bits(`j`) ⊆ bits(`m`)), `odd_choose_two_pow_sub_two`, **`even_family_empty`** (at the answer point every even pencil is empty), `filter_odd_choose` | ℕ; the composition needs B10's `𝔽₂`-point |
@@ -234,7 +235,27 @@ The census question is unchanged by this — it is now simply phrased in the
 right variables: *how far does the second form move as `w(P)` ranges over the
 kernel of the first, when `(P,U)` runs over actual configurations?*
 
-## 9 · Next formalizable steps, in the paper's order
+## 9 · The certificate as a second moment
+
+`Chain/Moments` proves items 47b–47d's reading, which was `[M] 525/525` in the
+file and is now `[P]`.  With `w_c := e_{j−1}(T∖c)`:
+
+```
+    Σ_c α_c ·w_c = j·e_j(T) = 0          (first moment — the family condition)
+    Σ_c α_c²·w_c = −(j+1)·e_{j+1}(T)     (second moment — the certificate)
+```
+
+Both rows are B25 (the balance identity); what turns the first into the second
+is Pascal read on the family, `e_j(T∖c) = −α_c·e_{j−1}(T∖c)`.  The point the
+chain draws from it: **the second row is the *fold* of the first** (`α_c ↦ α_c²`)
+rather than an arbitrary next row — the tower appearing at the level of a single
+configuration.  `ladder_two` is the `r = 2` ladder in ordered form (B25 twice),
+so no binomial coefficient is divided by.
+
+Checked outside the kernel over `𝔽₉₇`: the ladder 4000/4000 unconditionally, and
+the second moment 984/984 on genuine family members.
+
+## 10 · Next formalizable steps, in the paper's order
 
 * **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
   width-`t` generalization of the `|U| = 3` determinant proved here.  This is
