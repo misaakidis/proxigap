@@ -1298,3 +1298,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the section | B129 | R526 |
 | the test | B130 | R527 |
 | the residue | B131 | R528 |
+| quantum scope | B132 | R529 |

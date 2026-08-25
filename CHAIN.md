@@ -2324,6 +2324,31 @@ height-4 relation `2·8^{21} − 4·8^{10} + 1 ≡ 0` among its own domain point
 ternary relation of support ≤ 4). *The optimization that makes a prime fast seeds short vectors
 in its ideal.* ⟨R528⟩
 
+**B132 · Quantum safety at Johnson and `δ*`: Grover halves the spare, the query count binds,
+one bracket below `δ*` is the PQ optimum** `[scope; exact arithmetic]` A quantum prover's only
+lever is **Fiat–Shamir** (interactive FRI keeps classical soundness; FS loses half of every
+exponent). Three surfaces: **proximity** — grinding the challenge, cost = the **spare width**
+`\log_2|F| − \text{numeral}`, halved; **queries** — `α^{−ℓ}`, `α = 1−δ`, halved (so `ℓ` must
+meet `2λ_q`); **hash** — `2^{h/2}`, not binding at `h = 256`. Grover gives nothing else:
+horizon configurations are *constructed* (no search), accidental ones cost `2^{n/2}`, and TIV is
+**low-density subset-sum** where classical lattice reduction wins. **Table** (`n = 2^{20}`,
+`ρ = ½`, `|F| = 2^{256}`): Johnson — spare 252.8, **PQ 126.4**, 0.500 bits/query, 400 queries at
+`λ_q = 100`; **`δ*`** — spare 154.6, **PQ 77.3 (fails)**, 0.989 bits/query; **one bracket down
+(`a = 8193`, `δ = 0.4922`)** — spare 205.3, **PQ 102.6 ✓**, **205 queries**; unique decoding —
+PQ 127.2 (the maximum) but 482 queries. **Findings**: (i) **128-bit PQ proximity is unreachable
+with a 256-bit field** (max 127.2, at `δ = ¼`, 617 queries); (ii) Johnson is within 1 bit of
+PQ-optimal on proximity but pays `2×` in proof size; (iii) **`δ*` as published is
+classical-only** and must be quoted as such; (iv) **the near-capacity gain survives Grover** —
+one bracket of back-off gives *half the proof at equal PQ security*. **Design rule**:
+`λ_{PQ} = \min(\text{spare}/2,\ ℓ\log_2(1/α)/2,\ h/2)`; proximity and query-informativeness
+move oppositely in `δ`, the optimum is interior and sits one bracket below `δ*`, and the
+**query count is the binding term**. **Layered binding**: the arithmetic fold compresses at fine
+scales and is injective at coarse ones, crossing at density 1 (rank 161.5, level 11.66) —
+**levels 0–11 only the Merkle hash binds; levels 12+ the arithmetic binds too**. So a *false
+leaf* is a hash-layer break (or, realistically, grinding the queries to miss it) while **TIV is
+a coarse-scale break**: our open item is at the top of the tree, leaf binding is the hash's job.
+⟨R529⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
