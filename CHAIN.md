@@ -1289,6 +1289,50 @@ rung-3 figure is the one-octave-down rung-2 census (`C(64,31) ≈ 2^{60.9}`), de
 the open kernel at `a^* = 3` is the `u ≥ 3` image bound: one explicit functional on a rank-2 slice
 (independence guaranteed by the resultant), summed over `≈C(h,3)·2³` carry words. ⟨R484⟩
 
+**B85 · The renormalization in one formula, and the exact copy chain** `[P]` Mass bookkeeping
+alone (`m = n − n/2^τ − a`, `m_1 = (m−u)/2`) forces the per-stratum descent law
+> ### `(a, u) ↦ a′ = (a+u)/2` — stratum `u` of rung `a` descends to (a banded form of) rung `(a+u)/2` at half the length, mass- and condition-exact, at every rate.
+
+Recovers item 57 (`u=0`), R484 (`u=1`), B63 (`u=2`: `2 ↦ 2`, `4 ↦ 3`). Corollaries: **descent never
+lowers the rung** (`a′ ≥ ⌈a/2⌉`, equality only at minimal carry) — deep-carry strata land at higher
+rungs with exponentially smaller censuses, so *the recursion contracts toward safe territory and
+only the shallow strata are marginal*; and **the rung ladder and carry grading are conjugate** —
+the carry generated at a level is the rung occupied below (the Merkle statement as a formula).
+Galois reading: the polyphase split is the trace/anti-trace decomposition for
+`Gal(ℚ(ζ_n)/ℚ(ζ_{n/2}))`: *verify reads the trace (descends), build writes the anti-trace (stays)*.
+At `u ≤ 2` the descent is **verbatim binomial** with certificate a unit times the level-down
+certificate, giving at every alive pencil the exact set containment
+> ### `Bad(a,n) ⊇ (unit)·Bad(⌈a/2⌉, n/2) ⊇ ⋯ ⊇ Bad(2, n/2^{⌈\log_2a⌉−1}) ⊇ (unit)·J(n/2^{⌈\log_2a⌉})`
+
+(`J` = the free image, `4, 20, 2004, …`). Instance: `Bad(3,256) ⊇ ±Bad(2,128)` (alive `j ≡ 2 (4)`
+↦ alive odd `j/2`, masses `125 ↦ 62` exact); `Bad(4,256) ⊇ Bad(2,128)`. With item 3's monotonicity
+the census is squeezed between consecutive **dyadic-bracket** copies (each edge a square root); at a
+bracket-edge answer rung the attack margin is the *square* of the safe census — the instance's
+7-bit tightness is a small-`n` artifact. ⟨R485⟩
+
+**B86 · The two kernels; the collision law exits the critical path** `[route + feasibility]`
+Forfeiting all fibre information (`fibre ≥ 1`), the family **partitions** over `(U_0, T_1)`, so the
+union bound over carry words is exact on families, and by B85 each stratum's conditions number
+`(a+u)/2 − 1` (minus computed merges). One lemma then closes safety:
+> **(K-S) family anticoncentration**: every non-degenerate nucleus band vanishes on `≤ 2^{−αN}` of
+> configurations, `α > 0` uniform over the finitely many band types.
+
+Feasibility at `a^* = 3`, `n = 256`: `u=1` term = the exact rung-2 copy at 128 (`≈2^{62}`); `u=3`
+term `≈ 2^{21.6+124.4−2·56.5} ≈ 2^{34}` with the *measured* anticoncentration; deeper `u` decay
+geometrically — total `≪ 2^{127}` with ~50 bits of slack absorbing the union bound and the
+forfeited grain. Degenerate bands (identically zero on substrata) are *transitions*, not
+exceptions: the condition is free there and B85 re-books the stratum a level down. The attack side
+needs only
+> **(K-A) free binding**: the free image `J(N) ≥ 2^{βN}` — distinct subsets, distinct `k`-th
+> antipodal-imbalance vectors up to rotation and bounded fibre. Proved: `k = 1` **exactly** (shell
+> rigidity: `e_1(V) = e_1(V′) ⟺` identical lone parts; image `= Σ_l C(h,l)2^l` on the nose);
+> `k = r−1` by reciprocity (`e_{r−c} = e_r·e_c(V^{−1})`); `k ↔ r−k` symmetric; middle `k` open
+> (R464's `J(M) ≈ 2^M/2M`).
+
+**The collision law (item 68) is no longer needed to decide `δ^*`** — only to pin the census
+exactly. Building and verifying, one elementary lemma each: K-A the builder's injection, K-S the
+verifier's rarity. ⟨R485⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
