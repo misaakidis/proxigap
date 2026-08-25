@@ -40,3 +40,4 @@ import TerminalLean.Chain.Moments
 import TerminalLean.Chain.Gate
 import TerminalLean.Chain.Corner
 import TerminalLean.Chain.Transfer
+import TerminalLean.Chain.Scope

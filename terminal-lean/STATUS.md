@@ -24,7 +24,7 @@ and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
 form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3034 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3035 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -131,13 +131,15 @@ library discharges.*
 | **§7** | **corner**: `V = X^a + c`, hence a `μ_a`-coset | `Chain/Corner.locator_corner`, `corner_coset` |
 | **§7** | **overshoot ⟹ empty** | `Chain/Corner.overshoot_empty` |
 | **§8** | **row law** (runs of length exactly `2^{v₂(m)}`) and **window law** (`2^{⌈log₂a⌉} ∣ m`) | `Chain/Gate.run_law`, `window_law` |
+| **§8** | **sign law** (even mass ⟹ live index odd) and **corner-carry law** (a corner is carry-free iff `a = 2^k`) | `Chain/Gate.sign_law`, `corner_carry_free` |
+| **§1 scope** | `δ^*` is **above the Johnson bound** at `ρ = ½, ¼, ⅛`, and the attack band has relative width `< 4·10^{−3}` | `Chain/Scope.above_johnson_half/_quarter/_eighth`, `attack_band_width` — checked against `Real.sqrt`, no decimals |
 | §9 | `δ^* = 1 − ρ − a^*/n` is the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` |
 | §2¾ | the bridge `Bad(L) = image(S ↦ γ_S)` | binomial lines: `Chain/Budget.mem_badImage_iff`; uniqueness in general: `Basic.badGamma_unique`.  **The general-pair rank form is absent** |
 
 **Still absent from the Lean ask** (none deep): §6's rank/dimension clauses;
-§7's slack law `σ′ = σ/2 − u` and its termination count; §8's sign law and
-corner-carry law; and §2¾'s general-pair incidence-matrix packaging — the last
-being the one with content for the paper.
+§7's slack law `σ′ = σ/2 − u` and its termination count; and §2¾'s general-pair
+incidence-matrix packaging — the last being the one with content for the paper.
+(§8 is now complete: row, window, sign and corner-carry laws all proved.)
 
 **A hypothesis the prose omits, found by formalizing:** §7's corner statement is
 false at `a = 0` (`V_∅ = 1`), so `Chain/Corner` carries `0 < a` explicitly.

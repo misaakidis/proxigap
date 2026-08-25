@@ -26,7 +26,9 @@ axioms`-clean.*
 | §7 | the slack law `σ′ = σ/2 − u` and termination | — | absent |
 | **§8** | **row law: alive runs have length exactly `2^{v₂(m)}`** | **`Chain/Gate.alive_run`, `le_two_pow_of_run`, `run_law`** | **P** *(new)* |
 | **§8** | **window law: a rung-`a` window is alive iff `2^{⌈log₂a⌉} ∣ m`** | **`Chain/Gate.window_law`** | **P** *(new)* |
-| §8 | sign law (`C(m−2,d−1)` forces `d` odd); corner-carry law | — | absent |
+| **§8** | **sign law** (even mass ⟹ live index odd) | **`Chain/Gate.sign_law`** | **P** *(new)* |
+| **§8** | **corner-carry law**: a corner is carry-free iff `a = 2^k` | **`Chain/Gate.corner_carry_free`** | **P** *(new)* |
+| **§1 scope** | `δ^*` **above Johnson** at `ρ = ½, ¼, ⅛`; band width `< 4·10^{−3}` | **`Chain/Scope`** | **P** *(new)* |
 | §9 | `δ^* = 1 − ρ − a^*/n` **is** the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` | **P** |
 | §2¾ | the bridge `Bad(L) = image(S ↦ γ_S)` | `Basic.badGamma_unique`, `Filtration.certifiedSet_dichotomy`, `Chain/Budget.mem_badImage_iff` | **P** for binomial lines; the **general-pair** rank form is absent |
 
@@ -68,21 +70,37 @@ gate.  The window law then reads `a ≤ 2^{v₂(m)} ⟺ 2^{⌈log₂a⌉} ∣ m`
   pairwise-sum evaluation 3000/3000; the graded witness/certificate law
   brute-forced end to end at `(97,16,4)`, 1185/1185.)
 
-## 4 · What the Lean ask still contains
+## 4 · §8 is complete; the scope claim is checked
 
-Of THE_PROOF §11's `[P]` list, four items remain unformalized, and none of them
-is deep — they are bookkeeping the prose does in a line:
+The second pass added §8's remaining two rows and §1's scope claim:
+
+* **Sign law** — at an even mass `m − 2` has bit `0` clear, so no submask has it
+  set: the live elimination indices are exactly the odd ones.  Three lines on
+  top of `odd_choose_iff`.
+* **Corner-carry law** — the window law at `m = a` says the corner window is
+  alive iff `2^{⌈log₂a⌉} ∣ a`, and divisibility plus `a ≤ 2^{⌈log₂a⌉}` forces
+  equality: *a corner is carry-free iff the rung is a power of two.*
+* **Scope** (`Chain/Scope`) — THE_PROOF §1 claims `δ^*` sits above the Johnson
+  bound in every menu row.  That is checked here **against `Real.sqrt` itself**,
+  not against a decimal: `1 − ρ − x > 1 − √ρ` is `(ρ + x)² < ρ`, which `norm_num`
+  settles exactly at `ρ = ½, ¼, ⅛` with `n = 2^20`, `a^* = 4097`.  The attack
+  band's relative width `a^*/n < 4·10^{−3}` is the same arithmetic.
+
+Verified outside the kernel: sign law 2393/2393 (`m < 300` even), corner-carry
+law 199/199 (`a < 200`), and the three scope rows numerically.
+
+## 5 · What the Lean ask still contains
+
+Of THE_PROOF §11's `[P]` list, three items remain unformalized, none deep:
 
 1. **§6's step theorem** — the rank/dimension clauses (`F = max(0,(u−a)/2)`,
    pinned vs free).
 2. **§7's slack law** — `σ′ = σ/2 − u` and the `⌈log₂σ₀⌉` termination count.
-3. **§8's sign law** — live masses even, `C(m−2,d−1)` forcing `d` odd; and the
-   corner-carry law (`m = a` carry-free iff `a = 2^k`).
-4. **§2¾'s bridge in general-pair form** — the `2×a` incidence matrix, its rank
+3. **§2¾'s bridge in general-pair form** — the `2×a` incidence matrix, its rank
    trichotomy, and `Bad(L) = image(S ↦ γ_S)` for *every* pair.  The library has
    this for the monomial family and has the uniqueness half (`badGamma_unique`)
    in general; what is missing is the GRS-dual packaging.
 
-Item 4 is the one with content for the paper: it is what makes "the census **is**
+Item 3 is the one with content for the paper: it is what makes "the census **is**
 the error" a theorem about arbitrary lines rather than about the family the rest
 of the chain computes with.

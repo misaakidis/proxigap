@@ -162,4 +162,47 @@ theorem window_law {m a v : ℕ} (hm : 0 < m) (hv : 2 ^ v ∣ m) (hv' : ¬ 2 ^ (
     (∃ d, ∀ t < a, Odd ((m - 1).choose (d + t))) ↔ 2 ^ Nat.clog 2 a ∣ m := by
   rw [run_law hm hv hv', pow_dvd_iff_le hv hv', Nat.clog_le_iff_le_pow (by norm_num)]
 
+
+/-! ### The sign law and the corner-carry law
+
+Two more rows of §8, both corollaries of what is already here. -/
+
+/-- **The sign law** (THE_PROOF §8).  At an **even** mass the sign bit
+`C(m−2, d−1)` forces the elimination index `d` to be **odd**: `m − 2` is even,
+so its bit `0` is clear, so no submask of it has bit `0` set.
+
+*"The live eliminations are exactly the odd-`d` ones."* -/
+theorem sign_law {m d : ℕ} (hm : 2 ∣ m) (hd : 1 ≤ d) (halive : Odd ((m - 2).choose (d - 1))) :
+    Odd d := by
+  rw [odd_choose_iff] at halive
+  rcases Nat.even_or_odd d with he | ho
+  · -- `d` even ⟹ `d − 1` odd ⟹ bit `0` of `d − 1` is set, which `m − 2` cannot match
+    exfalso
+    have hb : (d - 1).testBit 0 = true := by
+      rw [Nat.testBit_zero]
+      rw [Nat.even_iff] at he
+      simp only [decide_eq_true_eq]
+      omega
+    have := halive 0 hb
+    rw [Nat.testBit_zero] at this
+    simp only [decide_eq_true_eq] at this
+    obtain ⟨c, hc⟩ := hm
+    omega
+  · exact ho
+
+/-- **The corner-carry law** (THE_PROOF §8).  At a corner — mass equal to rung —
+the window is alive **iff the rung is a power of two**: `2^{⌈log₂a⌉} ∣ a` forces
+`a = 2^{⌈log₂a⌉}`.  *"A corner `m = a` is carry-free iff `a = 2^k`."*
+
+An immediate corollary of the window law, at `m = a`. -/
+theorem corner_carry_free {a v : ℕ} (ha : 0 < a) (hv : 2 ^ v ∣ a) (hv' : ¬ 2 ^ (v + 1) ∣ a) :
+    (∃ d, ∀ t < a, Odd ((a - 1).choose (d + t))) ↔ ∃ k, a = 2 ^ k := by
+  rw [window_law ha hv hv']
+  constructor
+  · intro hdvd
+    refine ⟨Nat.clog 2 a, le_antisymm ?_ (Nat.le_of_dvd ha hdvd)⟩
+    exact Nat.le_pow_clog (by norm_num) a
+  · rintro ⟨k, rfl⟩
+    rw [Nat.clog_pow 2 k (by norm_num)]
+
 end TerminalLean.Chain
