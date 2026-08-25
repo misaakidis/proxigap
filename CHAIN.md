@@ -1450,6 +1450,32 @@ alone; the program's hard experiences were all at `ρ = 1/2`, the deepest capaci
 *the difficulty was rate-specific*. Falsifiable: fibre exponent at `ρ = 1/4` `≤ 0.078n` before
 cuts, an order below `ρ = 1/2`'s `0.21n`. ⟨R488⟩
 
+**B91 · The parametric mechanism: the squaring cascade, the proved floors, the landscape, and the
+answer-point law** `[P for the floors modulo B88's residues; P-shape for the landscape]`
+- **The cascade**: cell full ⟺ all `2^τ` leaves present ⟹ `μ_{b+1} = μ_b^{2^τ}` — the fold's
+  population dynamics is the **squaring map**. Typical trees die in `\log\log` depth (level 3 at
+  the band) — *why 2–3 levels of exact strata kept capturing the phenomenon*; the strata are the
+  cascade's **large deviations**; `u_b/n = 2^{−b}μ_b(1−μ_b)` exact.
+- **Proved floors** (β = 1, mod `D`): `Q(μ) ≤ 2^{−nμ(1−μ)(1−o(1))}` and
+  `image ≥ 2^{nG(μ)(1−o(1))}`, `G(μ) = Σ_b2^{−b}μ^{2^b}(1−μ^{2^b})` — every level's sign bits
+  write jointly. Menu values: cut floors `.250/.190/.112/.061`, digit floors `.356/.378/.299/.209`
+  vs family `H` `1.00/.821/.555/.347` and capacity `μ`. Measured cut `.29` and image `.48` at
+  `ρ = ½` sit above their floors ✓; the gap `μ − G` = the **profile digits**, the one unwritten
+  exponent.
+- **The landscape**: `census(a,n) ≈ \max[\min(2^{γ_{cap}n}, 2^{n(H−(a−1)χ)}),\ census(⌈a/2⌉, n/2)]`
+  — cuts multiply only on generic strata (on minimal-carry strata conditions are automatic, B85),
+  which resolves the false paradox "the family empties at `a ≈ H/χ+1 ≈ 4`": past there the census
+  IS its own telescope. Three regimes: capacity-, family- (B90), copy-governed.
+- **The answer-point law**: thresholds are met in the copy regime, so
+  > ### `a^*/n = γ_{base}(ρ)/A·(1+o(1))` — the deficit below capacity is **inversely proportional to the security parameter** (`N_c = A/γ_{base}`, the deployed table's row); doubling the security bits halves the distance to capacity.
+- **Two-sidedness, as provable today**: the proved floor gives `2^sG(½)N^*` bits `s` brackets up:
+  `δ^*` is pinned within **one bracket** (factor ≤ 2 in the deficit) at every rate — one bracket
+  exactly when `2G > γ_{base}` (the family-governed rates), two otherwise. **The last quantitative
+  object is the profile digits** `γ_{base} − G(μ)` (≈ 0.12 at `ρ = ½`): certificate injectivity on
+  the which-cells freedom, beyond the which-sibling freedom the engine writes — next round's
+  target, by the same linearization one conditioning level up (cell moves perturb at
+  `2^{v_2(Δ)}`, the shell filtration in place of sign bits). ⟨R489⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
