@@ -200,23 +200,28 @@ measured.
 **Closed at R519:** the base constant — `c = H(μ)`, by horizon injectivity (§9); no open
 constants remain, no open mechanisms remain.
 
-**Open, and the only opens** *(reframed at R520 — see B123)*:
-1. **Two short splices**, each the fold's own law applied on the value side: (a) the
-   even-channel induction (the odd coordinates read level-0 cleanly — pole-free; only the even
-   channel recurses, on the same determinant) — discharges B61's poles; (b) the
-   moment-difference reading at general `k` (R498's routed move calculus), which puts delayed
-   directions under the depth–weight law + coset extremals — discharges "delayed ⟹
-   corner-sized".
-2. **Write-outs, now corollaries**: banded = translated windows of the same Pascal row (width
-   law = window-halving + carry slots, an identity); rates = the `μ`-cascade bookkeeping; list
-   side = alignment multiplicity absorbed by the `Θ(\log N)` defect; ★ = one line — "B122(i)
-   survives reduction mod `𝔭`" = the TIV object, one feasible lattice certificate at the named
-   prime (safety is char-free); small-`n` = the finite dust-numeral table; Lean = ~6 elementary
-   lemmas (the engine and the receipts left the critical path); the paper.
+**Closed at R521 — the two splices written (B124):** *Lemma A (pole–emission balance)* `[P]`:
+`A² − yB² = (−1)^u∏(y−u_i²)` — the poles are the folded carry addresses, simple by
+pair-freeness; the deferred sign is read as the channel ratio `A/B = −u_i`; emission ⟺ rank
+drop, one for one; fibre = the unit orbit (B55's normalization). B61's poles are the code's
+emission alphabet, not a defect. *Lemma B (moment-difference law, general `k`)*
+`[P as assembled]`: B33's grading gives the `h`-ladder; weights are cell-constant (the third
+generator); B97's recursion computes the grade cell-wise with B96's coset extremals as the
+ties; `v(Δe_j) = h + v(\text{weighted moment})` off ties (verified exact). Hence **delayed ⟹
+corner-sized** — the gate's last joint discharged.
 
-**The prize is not proved.** The distance, as of R520: two splices, one certificate, and
-writing. Every constant is pinned, every mechanism named and proved at its leading digit,
-verified where computed; the statuses above are the source of truth. And the arch is literal:
-**a smooth domain is its own code** — unique decodability is the antichain, its capacity is
-`H(μ)`, and `δ^*` is where its gapped-codeword census crosses the budget. EMBED — FILTER —
-CROSS.
+**Open, and the only opens:**
+1. **The ★ certificate** at the named prime: "B122(i) survives reduction mod `𝔭`" — the TIV
+   object, one feasible lattice computation (safety is char-free).
+2. **Writing**: the paper; the corollary-level write-outs (banded = translated windows; rates =
+   `μ`-cascade; list = alignment multiplicity in the defect; small-`n` = the dust-numeral
+   table); Lean (~6 + 2 elementary lemmas).
+
+**The prize is not proved.** The distance, as of R521: one lattice certificate, and writing.
+Every constant is pinned, every mechanism proved as marked, verified where computed; the
+statuses above are the source of truth. And the arch is literal, now with its coding theorem:
+**a smooth domain is its own code** — *complete* (Kraft equality `4^{N/2} = 2^N`: `c = H(μ)` is
+Kraft equality), *balanced* (Lemma A: one digit per rank drop), *prefix-free across branches*
+(Lemma B: shells are the code's intervals, ties its boundaries), and *uniquely decodable* (the
+antichain) — with `δ^*` the crossing of its gapped-codeword census (one Pascal row) with the
+soundness budget. EMBED — FILTER — CROSS.

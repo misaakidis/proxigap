@@ -2132,6 +2132,28 @@ the fold its decoder, unique decodability the antichain, capacity `H(μ)`, gappe
 one Pascal row, `δ^*` the crossing. **EMBED — FILTER — CROSS.** Remaining: two splices, one
 certificate, writing. ⟨R520⟩
 
+**B124 · The two splices written: pole–emission balance + the moment-difference law; the code
+is complete — `c = H` is Kraft equality** `[Lemma A: P; Lemma B: P as assembled]` **Lemma A
+(discharges B61's poles).** `D_U(−x) = A(x²) − xB(x²)` ⟹
+`A(y)² − yB(y)² = (−1)^u∏(y − u_i²)`: det `M_U` vanishes **exactly at the folded carry
+addresses**, each **simple** (a double root ⟹ `u_j = −u_i`, a pair — excluded); at the pole
+`B(u_i²) ≠ 0` (else double) and the channel ratio `A/B = −u_i` **reads the deferred sign**;
+emission ⟺ rank drop one-for-one, per-level signs composed by B55's α-twist into the global
+unit orbit ⟹ the composed tower faithful, **fibre = units**; the "listed poles" are the 4-state
+code's emission addresses. *(Three lines + one line; verified symbolically 6/6, `B` nonzero at
+every pole.)* **Lemma B (discharges B119's "delayed ⟹ corner-sized").** B33's expansion grades
+`Δe_j` by flips: grade `|W|` at depth `≥ |W|h` (the `h`-ladder — attribution costs `h`); grade-1
+weights `e_{j−1}(T̂∖c)` are **cell-constant one shell deep** (third generator, verified exact);
+grain-constant weights preserve depth parity ⟹ B97's exact recursion computes the grade
+cell-wise, ties = B96's coset extremals; off ties `v(Δe_j) = h + v(\text{weighted moment})`
+**exactly** (verified; the deferred instances are ladder ties = the extremal clause). Hence the
+depth profile of `(Δe_k)_k` = the union's trie profile shifted `h` per attribution digit with
+cell-wise coset extremals (R498 §5.1 assembled) ⟹ delayed directions are cell-wise
+coset-extremal = **corner configurations** ⟹ corner-sized. **The coding frame closes**:
+completeness (Kraft `=`, `4^{N/2} = 2^N`) ⟹ zero redundancy ⟹ `c = H(μ)` *is* Kraft equality;
+Lemma A = the balance sheet, Lemma B = prefix-freeness across branches, unique decodability =
+the antichain = binding. Remaining: the ★ certificate + writing. ⟨R521⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

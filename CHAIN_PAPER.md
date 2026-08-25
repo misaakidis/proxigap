@@ -1290,3 +1290,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the principle | B121 | R518 |
 | the base | B122 | R519 |
 | the reframe | B123 | R520 |
+| the splices | B124 | R521 |
