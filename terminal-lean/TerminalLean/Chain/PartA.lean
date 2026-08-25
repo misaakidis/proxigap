@@ -163,4 +163,52 @@ theorem overlap_counting_vacuous {n s : ℕ} (hn : 5 ≤ n) (hs : 2 ≤ s) (hsn 
 theorem overlap_counting_vacuous_prize : 130 * 130 < 256 * (130 - 1) :=
   overlap_counting_vacuous (by norm_num) (by norm_num) (by norm_num)
 
+
+/-! ### A12 — the answer point, parametrically
+
+`Obligations.gridThreshold_attack/_answer` pin the prize's two radii to their
+integer thresholds by arithmetic on `256`.  The dictionary behind them is
+parametric, and CHAIN A12's `δ* = 1 − ρ − a/n` is one instance of it: *the grid
+point whose threshold is `s` is the radius `(n − s)/n`.* -/
+
+/-- **The grid dictionary, parametrically.**  On a domain of size `n`, the
+radius `δ = (n − s)/n` is exactly the grid point with agreement threshold `s`.
+(At `n = 0` both sides are `0`, since `ℚ`-division by zero is `0`.) -/
+theorem gridThreshold_sub_div {ι : Type*} [Fintype ι] {n s : ℕ}
+    (hn : Fintype.card ι = n) (hs : s ≤ n) :
+    gridThreshold ι (((n : ℚ) - s) / n) = s := by
+  have h : ((1 : ℚ) - ((n : ℚ) - s) / n) * (Fintype.card ι : ℚ) = ((s : ℕ) : ℚ) := by
+    rw [hn]
+    rcases Nat.eq_zero_or_pos n with rfl | hpos
+    · have : s = 0 := by omega
+      subst this
+      norm_num
+    · have hn0 : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+      field_simp
+      ring
+  rw [gridThreshold, h, Nat.ceil_natCast]
+
+/-- **A12 · the answer point, parametrically** (CHAIN: `δ* = 1 − ρ − a/n`,
+*domain-free*).  With `κ = ρn` the dimension and `a` the rung, the radius
+`1 − κ/n − a/n` is the grid point whose agreement threshold is `s = κ + a`.
+
+The prize's two rows are the instances `a = 1` (`δ = 127/256`, `s = 129`) and
+`a = 2` (`δ = 126/256`, `s = 130`), proved separately in `Obligations`. -/
+theorem gridThreshold_answer_point {ι : Type*} [Fintype ι] {n κ a : ℕ}
+    (hn : Fintype.card ι = n) (hs : κ + a ≤ n) :
+    gridThreshold ι (1 - (κ : ℚ) / n - (a : ℚ) / n) = κ + a := by
+  rcases Nat.eq_zero_or_pos n with rfl | hpos
+  · -- the empty domain: both sides are `0`
+    have hκ : κ = 0 := by omega
+    have ha : a = 0 := by omega
+    subst hκ; subst ha
+    rw [gridThreshold, hn]
+    norm_num
+  · have hn0 : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+    have hrw : (1 : ℚ) - (κ : ℚ) / n - (a : ℚ) / n = ((n : ℚ) - ((κ + a : ℕ) : ℚ)) / n := by
+      push_cast
+      field_simp
+      ring
+    rw [hrw, gridThreshold_sub_div hn hs]
+
 end TerminalLean.Chain

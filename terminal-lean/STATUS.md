@@ -5,9 +5,9 @@ item by item, against `CHAIN.md` (repo root, the source of truth).  Revision (b)
 same day — the session's new work under `TerminalLean/Chain/` is folded in; the
 rows it changed are marked **[new]**.*
 
-*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Six modules
+*Revision (c), 2026-08-25 — `notes/LEAN_POLYPHASE_20260825.md`.  Seven modules
 added — `Chain/Polyphase`, `Chain/Symmetry`, `Chain/WidthOne`, `Chain/Stratum`,
-`Chain/SquareStratum`, `Chain/Lucas` — formalizing the items
+`Chain/SquareStratum`, `Chain/Lucas`, `Chain/ClosedForm` — formalizing the items
 `CHAIN_PAPER.md` (the paper's final numbering) leans on at its live frontier:
 the **Pell identity** and the **polyphase determinant** (paper 49a/49c/56 =
 CHAIN B61), **parity separation** (paper 49b/67a = B62), **non-degeneracy at
@@ -17,11 +17,12 @@ half and its fibre** (paper 67a `t = 1` = CHAIN B63), the **carry convolution**
 that carries every stratum at once (paper 49 = B62) with item **68**'s two
 forms written as theorems, the **square stratum**'s total collapse at the first
 odd rung (paper 48b‴/48b″ = B81's determinant), **grain**, **reciprocity**
-and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), and the
-**Lucas step** (paper 23/24) that says *which* pencils B10 kills.  Rows changed by
+and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
+**Lucas step** (paper 23/24) that says *which* pencils B10 kills, the **closed
+form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3029 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3030 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -177,7 +178,7 @@ over `𝔽₉₇` differing in one antipode that carry the **same** certificate
 | A9 | **the locator dictionary** | **P** **[new]** | `Chain/Locator.locator_dictionary` (degree form) and `locator_dictionary_coeff` (the "top `a` coefficients" form), for RS of any dimension on any finite domain in any field; with `vanish_split` (`Z_𝒟 = V_S·V_T`) and the degree bookkeeping.  The instance shadow `R125.coeff_vanishing_mul_r125Poly_255` is now a special case |
 | A10 | rank stratification | partial **P** | `Basic.RankZeroAt`, `RankLeOneAt` (definitions); `MCA.mcaBadSet_eq_empty_of_pairAgrees` (rank 0 deletes the stratum); `Filtration.mcaBadSet_subset_certifiedSet`, `certifiedSet_dichotomy`.  The chain `ε_pg ≤ ε_ca ≤ ε_mca` is not stated as an inequality of three numbers |
 | A11 | the geometry of the rung | — | needs A8 |
-| A12 | the answer point, 1st derivation | **P·i** | `Obligations.gridThreshold_attack/_answer` pin `s = 129, 130` to `δ = 127/256, 126/256`; the parametric `δ* = 1−ρ−a/n` is absent |
+| A12 | the answer point, 1st derivation | **P** **[c]** | `Chain/PartA.gridThreshold_answer_point`: on a domain of size `n`, the radius `1 − κ/n − a/n` **is** the grid point with threshold `s = κ + a` — CHAIN's `δ* = 1 − ρ − a/n`, parametrically, with `gridThreshold_sub_div` as the general dictionary.  The instance rows (`s = 129, 130` at `δ = 127/256, 126/256`) stay in `Obligations`.  The *geometric* half of A12 — that rung 1 always fires and safety is conceivable only from rung 2 — is B6's `binomial_line_rung_one` |
 | A13 | **collapse** | **P** | `Filtration.exists_pairAgreesOn_of_choose_lt`, `certifiedSet_eq_univ_iff`; instance: `Obligations.certified_collapse` with `choose_lt_card` |
 | A14 | two counting forms | partial **P** | `Filtration.certifiedSet_dichotomy` is the rank-0 ⊔ rank-1 split; the two-term soundness formula is absent |
 | A15 | vacuity I — the pigeonhole | **P** **[new]** | the bound is `Filtration.ncard_certifiedSet_le_choose`; its **vacuity** is `Chain/PartA.pigeonhole_vacuous` (`2¹²⁸ ≤ C(256,130)`) and, in the library's own predicate, `pigeonhole_exceedsAllowance` — the domain-free bound is on the *attack* side of `WithinAllowance` for **every** admissible prime |
@@ -199,7 +200,7 @@ only through explicit hypotheses (`vanish D = X^n − 1` for B6; a ring hom to
 | B6 | **the binomial-line formula** | **P** **[new]** | smoothness enters as the single hypothesis `vanish D = X^n − 1` (i.e. `𝒟 = μ_n`), which the library proves attainable elsewhere (`Instance.mu_eq_nthRoots`, `muCard`) but is not wired to.  `Chain/BinomialLine.binomial_line_witness` (rung `a = b+1`, in full), `binomial_line_rung_one` (the attack: no condition), `binomial_line_rung_two` (the answer point: `e_j(T) = 0`, `cert = (−1)^j e_{j+1}(T)`), `binomial_line_exists_challenge` (= C14: MCA at rung `a` is the list problem at rung `a−1`).  Supporting: `coeff_vanish` (Vieta), `coeff_modByMonic_X_pow_sub_one` (the wrap lemma), `coeff_vanish_mul_X_pow_kappa` (the direction word's syndrome `(0,…,0,1)`) |
 | B7 | **grain** (paper 27) | **P** **[c]** | `Chain/Symmetry.esymmOn_smul` (`e_j(ζT) = ζ^j e_j(T)`), `esymmOn_smul_eq_zero_iff` (the family is rotation-invariant — item 51's group action), `esymmOn_smul_of_pow_eq_one` (**the certificate is constant along `{ζ : ζ^d = 1}`**, `d = j+a−1`: item 67's fibre factor `g`).  *Mechanism: equivariance.*  Field-free |
 | B8 | **reciprocity** (paper 28) | **P** **[c]** | `Chain/Symmetry.esymmOn_inv`: `e_m(T)·e_j(T^{−1}) = e_{m−j}(T)` for invertible points, by the complementation bijection `W ↦ T∖W`; `esymmOn_inv_eq_zero_iff` is the counting half `\|ℱ_j\| = \|ℱ_{m−j}\|`.  Field-free, as CHAIN's `[P]` half claims; the per-configuration `[P₀]` half (`V(T)` symmetric about `m/2`) is *not* formalized |
-| B9 | closed form / Kummer subcube | — | |
+| B9 | **the closed form** (paper 22) | **P** **[c]** | `Chain/ClosedForm.esymmOn_shift` — `e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν` in the displacements `φ_c = α_c − 1`, **signless**, in any commutative ring (`gen_shift` is its generating-function half); `esymmOn_sub_choose` isolates the `ν = 0` term, so **B10's congruence is this identity's leading term with the corrections named**.  The file re-derives `Chain/Digital.digital_congruence` from it as a cross-check.  The **Kummer subcube** — the bit criterion for `C(m−ν, j−ν)` — is one step past `Chain/Lucas` and is *not* formalized |
 | B10 (Lucas half) | **which `j` die** (paper 23, 24) | **P** **[c]** | `Chain/Lucas.odd_choose_iff` — `C(m,j)` odd ⟺ every bit of `j` is a bit of `m` (Lucas at `p = 2`, by strong induction on mathlib's `choose_modEq_choose_mod_mul_choose_div_nat`); `odd_choose_two_pow_sub_two` — at the answer point `m = 2^r − 2`, odd ⟺ `j` **even**; `even_family_empty` — composed with B10, **every even pencil is empty at the answer point**, so Part B's standing odd-index hypothesis is *derived*, not assumed; `filter_odd_choose` is "half the families die" as a set equality.  Checked against brute force on all `(m,j)` with `m < 200` and all `m = 2^r − 2`, `r ≤ 11` |
 | B10 | **the digital theorem** | **P**, *modulo B1* **[new]** | the *existence* of the ring hom `φ : R → 𝔽₂` killing every domain point is a **hypothesis**, not proved: it is B1/B2 (total ramification at 2), which the handoff explicitly puts out of scope.  Given `φ`: `Chain/Digital.digital_congruence` (`φ(e_j(T)) = C(\|T\|,j)` for every `T`) and `digital_theorem` (`C(m,j)` odd ⟹ `ℱ_j = ∅`), plus `rung_family_empty`.  The Lucas description of *which* `j` (`bits(j) ⊆ bits(m)`) is a fact about `C(m,j)` alone and is not formalized |
 | B11, B12, B14 | radius, exact criterion, selection rule | — | |

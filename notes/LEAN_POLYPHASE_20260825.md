@@ -5,9 +5,10 @@ adds no new mathematics of its own): `terminal-lean` now machine-checks the
 algebra `CHAIN_PAPER.md` uses at its live frontier — item 68's "most economical
 form", which is stated in terms of a carry word's two polyphase halves — together
 with the one stratum where the chain's fibre mechanism is understood (item 67a,
-`t = 1`).  Six new modules — `TerminalLean/Chain/Polyphase.lean`,
-`Symmetry.lean`, `WidthOne.lean`, `Stratum.lean`, `SquareStratum.lean` and
-`Lucas.lean`; `lake build` clean at **3029 jobs, 0 sorries, 0 warnings**, every theorem
+`t = 1`).  Seven new modules — `TerminalLean/Chain/Polyphase.lean`,
+`Symmetry.lean`, `WidthOne.lean`, `Stratum.lean`, `SquareStratum.lean`,
+`Lucas.lean` and `ClosedForm.lean` (plus A12's parametric row in `PartA`);
+`lake build` clean at **3030 jobs, 0 sorries, 0 warnings**, every theorem
 `#print axioms`-clean (`propext, Classical.choice, Quot.sound`).  Ledger:
 `terminal-lean/STATUS.md`, revision (c).*
 
@@ -28,6 +29,8 @@ for its polyphase split (`evenHalf`, `oddHalf`, built on `Polynomial.contract 2`
 | **53** | B25′ | `esymmOn_update`, `movable_iff`, `movable_descends` | any commutative ring |
 | **67a (`t=1`)** | B63 | `certificate_widthOne` (exact), `certificate_widthOne_of_family`, `widthOne_renormalization`, **`cert_eq_of_family`** (the fibre) | any commutative ring; the `⟺` needs a domain |
 | **49, 68** | B62 | **`esymmOn_carry`** — `e_j(T) = Σ_r w_r(P)e_{j−2r}(U)` for any carry word; `esymmOn_carry_odd` / `esymmOn_carry_succ` = item 68's two forms; `crystal_certificate` = the `t = 0` end | any commutative ring |
+| **22** | B9 | `gen_shift`, **`esymmOn_shift`** (`e_j = Σ_ν C(m−ν,j−ν)h_ν`, signless), `esymmOn_sub_choose` (the `ν = 0` term isolated); `digital_congruence` re-derived from it | any commutative ring |
+| **12** | A12 | `gridThreshold_answer_point` — `δ* = 1 − ρ − a/n` **is** the grid point with threshold `κ + a`, parametrically | any finite domain |
 | **23, 24** | B10's Lucas half | `odd_choose_iff` (`C(m,j)` odd ⟺ bits(`j`) ⊆ bits(`m`)), `odd_choose_two_pow_sub_two`, **`even_family_empty`** (at the answer point every even pencil is empty), `filter_odd_choose` | ℕ; the composition needs B10's `𝔽₂`-point |
 | **48b″, 48b‴** | B81 | `esymmOn_triple_det` (`e₁e₂ − e₃ = ∏(u+u')`), `square_stratum_certificate(_triple)`, `square_stratum_cert_eq_zero_iff` | any commutative ring; the `⟺` needs a domain; `\|U\| = 3` only |
 
@@ -185,7 +188,28 @@ instance `m = 126 = 2^7 − 2`, so the surviving pencils are exactly the 63 odd
 indices — checked against brute force for all `m < 200` and all `m = 2^r − 2`,
 `r ≤ 11`.
 
-## 7 · Next formalizable steps, in the paper's order
+## 7 · The digital theorem, exactly
+
+`Chain/ClosedForm` proves paper 22 (B9) — the signless closed form in the
+displacements `φ_c = α_c − 1`:
+
+```
+    e_j(T) = Σ_ν C(m−ν, j−ν)·h_ν,     h_ν = e_ν(φ),
+```
+
+and isolates its `ν = 0` term.  That reorganizes B10: the congruence
+`e_j(T) ≡ C(m,j)` is not a separate fact but this identity's **leading term**,
+with every correction carrying a displacement — which is exactly what the
+`𝔽₂`-point of a totally ramified domain kills.  The file re-derives
+`Chain/Digital.digital_congruence` from it in five lines as a cross-check (two
+independent proofs of one statement; the named theorem stays where it was).
+The remaining half of item 22, the **Kummer subcube**, needs the bit criterion
+for `C(m−ν, j−ν)` — one step past `Chain/Lucas` — and is not formalized.
+
+Checked outside the kernel: the closed form 3000/3000 over `ℚ`, and A12's grid
+dictionary on all `(n,s)` with `n < 300` (45149/45149).
+
+## 8 · Next formalizable steps, in the paper's order
 
 * **B81's resultant** — `Res(A,B) = ±∏_{u<u'}(u + u')` for general `t`, the
   width-`t` generalization of the `|U| = 3` determinant proved here.  This is
@@ -195,6 +219,5 @@ indices — checked against brute force for all `m < 200` and all `m = 2^r − 2
   resultant.
 * **The counting halves** — `XiOneRecursion` and the census bijections, still
   stated-not-proved.
-* **Paper 22's closed form** `e_j(T) = Σ_ν C(m−ν, j−ν)h_ν` (B9) — the exact
-  refinement of the digital theorem, whose `ν = 0` term is `C(m,j)`; with
-  `Chain/Lucas` in place it would give the Kummer subcube reading.
+* **Kummer's bit criterion** for `C(m−ν, j−ν)`, which turns `Chain/ClosedForm`'s
+  identity into item 22's *subcube* reading.
