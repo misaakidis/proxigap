@@ -2214,6 +2214,30 @@ as the reason the answer sits at `a^*`. Also stated: F1's budget dictionary
 (`A = \log_2(ε^*|F|)` + composition log) and the rung-union bound (`≤ 2^{β(a^*)+s^*}`, first
 bracket dominates). ⟨R524⟩
 
+**B128 · The bridge: bad challenges = the ratio image, exactly — correlated agreement is
+rank 0, the gap is rank ≤ 1, the certificate is the proportionality constant** `[P — elementary;
+verified exhaustively]` For any code `RS_k(D)`, radius `δ = 1−ρ−a/n`, and any line
+`L = \{f_0 + γf_1\}`: with `W_S = \{g : g|_S ∈ C|_S\}` (codimension `a`) and the classical GRS
+dual `λ_i(f) = Σ_{x∈S}x^if(x)/V_S'(x)`, form the **2×`a` incidence matrix**
+`M(S) = [λ(f_0); λ(f_1)]`. Then `\mathrm{rank}\,M = 0` ⟺ `L ⊆ W_S` = **correlated agreement on
+`S`**; `\mathrm{rank}\,M = 1` with `λ(f_1) ≠ 0` ⟺ **exactly one** bad challenge
+`γ_S = −λ_i(f_0)/λ_i(f_1)`; else none. In syndrome-polynomial form: **the gap is the
+proportionality `Λ_{f_0} = −γΛ_{f_1}`; the certificate is the constant.** Hence
+> ### `\mathrm{Bad}(L) = \mathrm{image}(S ↦ γ_S)` — an **equality**: the MCA error of `L` is exactly `|image|/|F|`.
+
+**The census IS the error** — the chain's last structural bookkeeping becomes rank algebra, valid
+for every pair, no smoothness/counting/genericity. Sharpens R408 ("meets few" → "meets exactly
+at the certificate"); `a = 1` (2×1, rank ≤ 1 automatic) = hyperplanes always met = the attack
+line; the **fibre** of the ratio map *is* the image-vs-family distinction (measured 1.5–1.7
+generic, 2.4 monomial). **Specialization verified** (`p = 97`, `n = 16`, `k = 8`): monomial pair
+`(x^{k+a},x^k)` at `a = 2` — 136 admissible, gap `e_1(T) = 0` always, cert `= ±e_2(T)`, 56
+challenges; at `a = 4` — gap `e_1=e_2=e_3=0`, cert `= ±e_4(T)`, and `|T| = a` with the
+admissible `T` **exactly the four `μ_4`-cosets**, `n/a = 4` challenges: **B6 derived and B113's
+corner/torsor live**; brute force equals the ratio image in every trial (63/50 at rung 2, 0 at
+rung 4 for generic pairs — the staircase's decay visible, monomial extremal). **Not closed**:
+the *general-pair* census (Cauchy-weighted proportionality — the vote dichotomy, R412) whose
+statement §1 makes exact but does not evaluate. ⟨R525⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

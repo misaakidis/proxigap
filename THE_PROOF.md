@@ -51,6 +51,26 @@ Everything below is this paragraph, one clause at a time.
 The six steps below are this principle unfolded: §§3–7 are the count half and its error
 calculus; the value half rides along as the torsor/receipt bookkeeping at every corner.
 
+## 2¾. The bridge: the census **is** the error `[P — R525, B128]`
+
+Before any smoothness: for a code `RS_k(D)`, a radius `δ = 1−ρ−a/n`, and any line
+`L = \{f_0+γf_1\}`, let `W_S = \{g : g|_S ∈ C|_S\}` (codimension `a`) and take the classical GRS
+dual `λ_i(f) = Σ_{x∈S}x^if(x)/V_S'(x)`, `i < a`. The **2×`a` incidence matrix**
+`M(S) = [λ(f_0); λ(f_1)]` decides everything:
+
+> `\mathrm{rank}\,M(S) = 0` ⟺ `L ⊆ W_S` — **correlated agreement on `S`** (the good event);
+> `\mathrm{rank}\,M(S) = 1` (with `λ(f_1) ≠ 0`) ⟺ **exactly one** bad challenge,
+> `γ_S = −λ_i(f_0)/λ_i(f_1)`; otherwise none. In syndrome polynomials: **the gap is
+> proportionality `Λ_{f_0} = −γΛ_{f_1}`, the certificate is the constant.**
+
+> ### Hence `\mathrm{Bad}(L) = \mathrm{image}(S ↦ γ_S)` — an equality: **the MCA error is exactly the census of certificate values divided by `|F|`.**
+
+Two lines of rank algebra, no smoothness, no counting, every pair. This is why the rest of the
+document computes a census: *it is the error.* (Verified exhaustively against brute force;
+specializing to the monomial pair it re-derives the gap `e_1=⋯=e_{a−1}=0` with certificate
+`±e_a(T)`, and at the corner the admissible `T` are exactly the `μ_a`-cosets — §7's corner
+theorem, live.)
+
 ## 3. The chart: everything is `1 + small` `[P]`
 
 Fix the prime `𝔮` above 2 in `ℤ[ζ_n]`. Every domain point is `x = 1 + u_x` with `v(u_x) > 0`
@@ -251,9 +271,12 @@ paragraphs; its only prime input is numeral distinctness mod `p`.
 2. **The `ρ = ½` edge**: structurally undecidable (`≈ ±1` bit); only the exact finite base
    evaluation (conductor `≤ 512`) names that row's `δ^*` — else the two-case form; `ρ = ¼, ⅛`
    immune.
-3. **The safety write-out**: the staircase's Bellman composition written once with uniform
+3. **The safety write-out**: (a) the staircase's Bellman composition written once with uniform
    constants (free-step images along numerals; Lemma B's tie clause; the entry-dust `O(1)`s) —
-   no known gap, but `[P as marked]` is not yet `[P written]`.
+   no known gap, but `[P as marked]` is not yet `[P written]`; (b) the **general-pair census** —
+   §2¾ makes the statement exact for every pair (the image of the Cauchy-weighted proportionality
+   stratum), and the chain evaluates it for the structured windows; the general line rides the
+   vote dichotomy (R412), which this write-out must contain.
 4. **The list-decoding half** (the prize demands MCA *and* list): the alignment-multiplicity
    corollary written out, both sides (the attack transfers verbatim; the safety adds
    `+O(\log n)`).
