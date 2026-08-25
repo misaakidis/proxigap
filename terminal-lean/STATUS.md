@@ -136,6 +136,8 @@ library discharges.*
 | **§8** | **sign law** (even mass ⟹ live index odd) and **corner-carry law** (a corner is carry-free iff `a = 2^k`) | `Chain/Gate.sign_law`, `corner_carry_free` |
 | **§1 scope** | `δ^*` is **above the Johnson bound** at `ρ = ½, ¼, ⅛`, and the attack band has relative width `< 4·10^{−3}` | `Chain/Scope.above_johnson_half/_quarter/_eighth`, `attack_band_width` — checked against `Real.sqrt`, no decimals |
 | §9 | `δ^* = 1 − ρ − a^*/n` is the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` |
+| §9 ∘ §8 | the answer rung is a **bracket entry**: `⌈log₂a^*⌉ = s`, so its window demands `2^s ∣ m` | `Chain/Gate.clog_bracket_entry`, `answer_rung_window` |
+| §2¾ ∘ §7 | **the corner theorem, live**: a corner witness's support is a `μ_a`-coset, certificate `±∏T` | `Chain/Corner.corner_witness_coset`, `corner_cert_eq_prod` |
 | **§2¾** | **the bridge `Bad(L) = image(S ↦ γ_S)`, for every line** | `Chain/Bridge.mcaBadSet_eq_image` (set equality) and `mcaBadCount_eq_ncard_image` (the count), with `set_trichotomy` and `existsUnique_cert`.  Any submodule — no smoothness, no domain, no prime.  *Not* formalized: THE_PROOF's GRS-dual packaging of the same content (`Chain/Locator`'s A9 is the locator-coordinate version) |
 
 **The named Lean ask is now discharged.**  THE_PROOF §11's "~8 elementary

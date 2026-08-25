@@ -205,4 +205,36 @@ theorem corner_carry_free {a v : ℕ} (ha : 0 < a) (hv : 2 ^ v ∣ a) (hv' : ¬ 
   · rintro ⟨k, rfl⟩
     rw [Nat.clog_pow 2 k (by norm_num)]
 
+
+/-! ### The answer rung is a bracket entry
+
+THE_PROOF §9 puts the answer at `a^* = 2^{s^*−1}+1` — the *first* rung of its
+dyadic bracket.  That is exactly the statement `⌈log₂a^*⌉ = s^*`, and through
+the window law it says: **at the answer rung the mass must fold cleanly `s^*`
+times.** -/
+
+/-- `⌈log₂(2^{s−1}+1)⌉ = s`: the bracket-entry rung is the first one needing
+`s` folds. -/
+theorem clog_bracket_entry {s : ℕ} (hs : 1 ≤ s) : Nat.clog 2 (2 ^ (s - 1) + 1) = s := by
+  refine le_antisymm ?_ ?_
+  · rw [Nat.clog_le_iff_le_pow (by norm_num)]
+    have : (2 : ℕ) ^ (s - 1) + 1 ≤ 2 ^ (s - 1) + 2 ^ (s - 1) := by
+      have : 1 ≤ (2 : ℕ) ^ (s - 1) := Nat.one_le_two_pow
+      omega
+    calc (2 : ℕ) ^ (s - 1) + 1 ≤ 2 ^ (s - 1) + 2 ^ (s - 1) := this
+      _ = 2 ^ (s - 1 + 1) := by ring
+      _ = 2 ^ s := by rw [show s - 1 + 1 = s by omega]
+  · have hlt : (2 : ℕ) ^ (s - 1) < 2 ^ (s - 1) + 1 := by omega
+    have := (Nat.lt_clog_iff_pow_lt (by norm_num : 1 < 2)).2 hlt
+    omega
+
+/-- **The answer rung's gate** (THE_PROOF §8 ∘ §9).  At the bracket-entry rung
+`a^* = 2^{s−1}+1` the window law reads: the rung-`a^*` window is fully alive
+**iff `2^s ∣ m`** — the mass must fold cleanly `s` times, one more than the
+previous bracket demands. -/
+theorem answer_rung_window {m s v : ℕ} (hs : 1 ≤ s) (hm : 0 < m) (hv : 2 ^ v ∣ m)
+    (hv' : ¬ 2 ^ (v + 1) ∣ m) :
+    (∃ d, ∀ t < 2 ^ (s - 1) + 1, Odd ((m - 1).choose (d + t))) ↔ 2 ^ s ∣ m := by
+  rw [window_law hm hv hv', clog_bracket_entry hs]
+
 end TerminalLean.Chain

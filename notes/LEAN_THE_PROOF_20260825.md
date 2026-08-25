@@ -137,7 +137,35 @@ itself** — §9's `β_free(N) = H(μ)N − Θ(log N)` is mathematics, not bookk
 and everything in §11's open list (★ at the named prime, the `ρ = ½` edge, the
 safety half's extremality/uniform bound, the list-decoding half).
 
-**Library state at the close of this note:** 34 modules, 423 declarations, 325
+## 7 · The corner theorem, live — and two gates that coincide
+
+`Chain/Corner.corner_witness_coset` composes B6's witness criterion with the
+corner theorem, which is THE_PROOF §2¾'s closing parenthetical made literal: at
+the corner, a witness set's error support **is** a `μ_a`-coset, and
+`corner_cert_eq_prod` gives its certificate as `±∏_{x∈T}x` — the torsor
+coordinate `±t^a`.  `Chain/Gate.clog_bracket_entry` and `answer_rung_window` add
+§9's reading: at the answer rung `a^* = 2^{s−1}+1` the window law demands
+`2^s ∣ m`, one fold more than the previous bracket.
+
+**Brute-forced end to end over `𝔽₉₇`, `n = 16`** (every witness support of a
+corner binomial line, by interpolation):
+
+| rung `a` | witness supports | all `μ_a`-cosets? | certificate `= ±∏T`? |
+|---|---|---|---|
+| 2 | 8 | 8/8 | 8/8 |
+| 3 | **0** | — | — |
+| 4 | 4 | 4/4 | 4/4 |
+
+The zero at `a = 3` is the corner theorem biting: a `μ_3`-coset cannot sit inside
+`μ_16`, so no corner witness exists.  **And that is the same gate the corner-carry
+law states from the other side** — `Chain/Gate.corner_carry_free` says a corner
+is carry-free iff `a = 2^k`.  On a smooth domain the two conditions are
+*identical* (`a ∣ 2^h ⟺ a` is a power of two), so the mod-`𝔮` gate and the
+coset-divisibility gate are one condition proved twice, by unrelated arguments —
+bit arithmetic on one side, Vieta on the other.  (Off a smooth domain they part
+company, which is why the digital theorem is fenced to rings with an `𝔽₂`-point.)
+
+**Library state at the close of this note:** 34 modules, 431 declarations, 329
 public theorems — all `#print axioms`-clean in one exhaustive pass (300 report
 exactly `propext, Classical.choice, Quot.sound`; the other 25 a strict subset);
 no duplicate names; every documented citation resolves; `lake build` 3037 jobs,
