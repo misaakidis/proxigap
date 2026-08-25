@@ -42,3 +42,4 @@ import TerminalLean.Chain.Corner
 import TerminalLean.Chain.Transfer
 import TerminalLean.Chain.Scope
 import TerminalLean.Chain.Bridge
+import TerminalLean.Chain.Slack

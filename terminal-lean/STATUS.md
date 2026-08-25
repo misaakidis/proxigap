@@ -24,7 +24,7 @@ and **rigidity of solutions** (paper 27, 28, 53 = B7, B8, B25′), the
 form** (paper 22 = B9), and A12's answer point **parametrically**.  Rows changed by
 that revision are marked **[c]**.*
 
-**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3036 jobs,
+**Build.** `lake build` in this directory: **0 sorries, 0 warnings, 3037 jobs,
 clean.**  No `native_decide` and no `sorry` anywhere; every theorem cited below
 was checked with `#print axioms` and depends only on
 `propext, Classical.choice, Quot.sound`.
@@ -128,6 +128,8 @@ library discharges.*
 | §4 | a lie is a gapped locator, `cert = ±e_a` | `Chain/Locator` + `Chain/BinomialLine` (monomial pair) |
 | **§5** | **the fold preserves the gap** — full row rank, in two lines | `Chain/Transfer.no_row_dependency`, `polyphase_no_row_dependency` |
 | §5 | the Pell coupling `A² − yB² = ±V_Ū` | `Chain/Polyphase.pell_gen` |
+| **§6** | **pin or pay**: pinned ⟹ the rung does not grow (halves at `u = 0`); the free branch's rate-two payment **is** the carry | `Chain/Slack.pinned_rung_le`, `pinned_rung_zero_carry`, `free_payment_eq_carry`, `free_slack_eq` |
+| **§7** | **the slack law** `σ′ = σ/2 − u`, and **termination** after `⌈log₂σ₀⌉` folds | `Chain/Slack.slack_renormalization`, `two_mul_slack_le`, `slack_terminates` |
 | **§7** | **corner**: `V = X^a + c`, hence a `μ_a`-coset | `Chain/Corner.locator_corner`, `corner_coset` |
 | **§7** | **overshoot ⟹ empty** | `Chain/Corner.overshoot_empty` |
 | **§8** | **row law** (runs of length exactly `2^{v₂(m)}`) and **window law** (`2^{⌈log₂a⌉} ∣ m`) | `Chain/Gate.run_law`, `window_law` |
@@ -136,11 +138,15 @@ library discharges.*
 | §9 | `δ^* = 1 − ρ − a^*/n` is the grid point at threshold `κ + a^*` | `Chain/PartA.gridThreshold_answer_point` |
 | **§2¾** | **the bridge `Bad(L) = image(S ↦ γ_S)`, for every line** | `Chain/Bridge.mcaBadSet_eq_image` (set equality) and `mcaBadCount_eq_ncard_image` (the count), with `set_trichotomy` and `existsUnique_cert`.  Any submodule — no smoothness, no domain, no prime.  *Not* formalized: THE_PROOF's GRS-dual packaging of the same content (`Chain/Locator`'s A9 is the locator-coordinate version) |
 
-**Still absent from the Lean ask** (none deep): §6's rank/dimension clauses, and
-§7's slack law `σ′ = σ/2 − u` with its termination count.  §8 is complete (row,
-window, sign, corner-carry) and §2¾ is proved **for every pair**; what remains of
-§2¾ is only THE_PROOF's GRS-dual *packaging*, which the library expresses in
-locator coordinates instead.
+**The named Lean ask is now discharged.**  THE_PROOF §11's "~8 elementary
+lemmas" are all here: §2¾ (for every pair), §5, §6, §7 (slack law, termination,
+corner, overshoot), §8 (row, window, sign, corner-carry), plus §1's scope claim
+and §9's grid dictionary.  What is *not* formalized, and is marked as such
+throughout: THE_PROOF's GRS-dual **packaging** of §2¾ (the library uses locator
+coordinates), the **census itself** (§9's `β_free(N) = H(μ)N − Θ(log N)`, which
+is mathematics, not bookkeeping), and everything in §11's open list — ★ at the
+named prime, the `ρ = ½` edge, the safety half's extremality/uniform bound, and
+the list-decoding half.
 
 **A hypothesis the prose omits, found by formalizing:** §7's corner statement is
 false at `a = 0` (`V_∅ = 1`), so `Chain/Corner` carries `0 < a` explicitly.

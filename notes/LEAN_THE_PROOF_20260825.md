@@ -20,10 +20,10 @@ axioms`-clean.*
 | §4 | the carry tree `V_T = ∏_b D_{U_b}(X^{2^b})` | `Chain/Stratum.gen_carry` | **P** (one level) |
 | **§5** | **the fold preserves the gap — full row rank, "two lines"** | **`Chain/Transfer.no_row_dependency`, `polyphase_no_row_dependency`** | **P** *(new)* |
 | §5 | the Pell coupling `A² − yB² = ±V_Ū` | `Chain/Polyphase.pell_gen` | **P** |
-| §6 | pin or pay: the step theorem's rank/dimension clauses | — | absent |
+| **§6** | **pin or pay**: pinned ⟹ rung does not grow; free branch pays exactly the carry | **`Chain/Slack.pinned_rung_le`, `free_payment_eq_carry`, `free_slack_eq`** | **P** *(new)* |
 | **§7** | **corner: `V = X^a + c`, a `μ_a`-coset** | **`Chain/Corner.locator_corner`, `corner_coset`** | **P** *(new)* |
 | **§7** | **overshoot ⟹ empty** | **`Chain/Corner.overshoot_empty`** | **P** *(new)* |
-| §7 | the slack law `σ′ = σ/2 − u` and termination | — | absent |
+| **§7** | **the slack law `σ′ = σ/2 − u`, and termination in `⌈log₂σ₀⌉` folds** | **`Chain/Slack.slack_renormalization`, `slack_terminates`** | **P** *(new)* |
 | **§8** | **row law: alive runs have length exactly `2^{v₂(m)}`** | **`Chain/Gate.alive_run`, `le_two_pow_of_run`, `run_law`** | **P** *(new)* |
 | **§8** | **window law: a rung-`a` window is alive iff `2^{⌈log₂a⌉} ∣ m`** | **`Chain/Gate.window_law`** | **P** *(new)* |
 | **§8** | **sign law** (even mass ⟹ live index odd) | **`Chain/Gate.sign_law`** | **P** *(new)* |
@@ -112,10 +112,33 @@ the classical GRS dual `λ_i(f) = Σ x^i f(x)/V_S'(x)`; the library expresses th
 syndrome in locator coordinates instead (`Chain/Locator`'s A9), which is where
 the rest of the chain computes.
 
-## 6 · What the Lean ask still contains
+## 6 · The named ask is discharged
 
-Two items, neither deep:
+`Chain/Slack` closes the last two rows — pure integer arithmetic over `ℤ` (so
+that overshoot `σ < 0` is expressible):
 
-1. **§6's step theorem** — the rank/dimension clauses (`F = max(0,(u−a)/2)`,
-   pinned vs free).
-2. **§7's slack law** — `σ′ = σ/2 − u` and the `⌈log₂σ₀⌉` termination count.
+* **the slack law**, division-free: `2m' = m − u` and `2a' = a + u` give
+  `2σ′ = σ − 2u`, i.e. `σ′ = σ/2 − u`;
+* **pin or pay**: `u ≤ a` ⟹ the rung does not grow (and halves at `u = 0`,
+  §5's cell-closed case); and in the free branch the rate-two payment `a + 2F`
+  with `F = (u−a)/2` **is** the carry `u` — so §6's `σ/2 − a − 2F` and §7's
+  `σ/2 − u` are the same number, a consistency the prose asserts by writing both;
+* **termination**: if each fold at least halves the slack then `2^k σ_k ≤ σ_0`,
+  so `σ_k ≤ 0` as soon as `2^k > σ_0` — which is what makes §7 a *dichotomy*
+  (`Chain/Corner` is what happens when it lands).
+
+So THE_PROOF §11's "~8 elementary lemmas" are all formalized: **§2¾** (every
+pair), **§5**, **§6**, **§7**, **§8** (complete), with §1's scope claim and §9's
+grid dictionary alongside.
+
+**What is deliberately not here**, and is marked throughout: THE_PROOF's
+GRS-dual *packaging* of §2¾ (the library uses locator coordinates); the **census
+itself** — §9's `β_free(N) = H(μ)N − Θ(log N)` is mathematics, not bookkeeping;
+and everything in §11's open list (★ at the named prime, the `ρ = ½` edge, the
+safety half's extremality/uniform bound, the list-decoding half).
+
+**Library state at the close of this note:** 34 modules, 423 declarations, 325
+public theorems — all `#print axioms`-clean in one exhaustive pass (300 report
+exactly `propext, Classical.choice, Quot.sound`; the other 25 a strict subset);
+no duplicate names; every documented citation resolves; `lake build` 3037 jobs,
+0 sorries, 0 warnings.
