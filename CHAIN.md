@@ -1977,6 +1977,24 @@ build and verify run the same telescope from the two ends `[P given (2)+(4)]`. E
 seated: Pell = the coupling; Pascal = the alive bits; the ideal chain = the indicator-side twin;
 grain/isometry = unit transport; Merkle = the two evaluation orders. ⟨R513⟩
 
+**B116 · The slack law: `σ′ = σ/2 − u` — every telescope ends at a corner or in emptiness**
+`[P — one line + three-line corollaries]` With the **slack** `σ = m − a` (mass minus rung), the
+renormalization reads `σ′ = σ/2 − u`: every descent at least halves the slack and carry eats it
+further. **Termination** within `⌈\log_2σ_0⌉` folds at exactly two terminals: `σ = 0` — the root
+corner (`V = X^a + c`: a coset, torsor value, B113); `σ < 0` — overshoot: `V = X^{m′}`, roots off
+the domain, **empty**. *Every witness telescopes to a coset or to nothing; emptiness is generic;
+the census is carried by the carry numerals landing exactly on the diagonal.* **The two corners
+are one attractor** — landing vs overshooting; the fully pair-free horizon corner is maximal
+overshoot, its emptiness the vanishing-sum theorem in the slack coordinate. **Dust digests
+itself**: heaviness buys earliness (fewer folds to the diagonal), earliness buys tininess (corner
+terms are torsors, size `n′/a′`). **Witnesses are numerals**: the landing condition is
+`σ_0 = 2Σ2^bu_b + \text{residue}` — B71's mass numeral re-coordinatized; numerals filtered by the
+alive bits (Pascal); values = torsor coordinates composed backward through the pinned maps, free
+directions per step `\max(0, ⌈u/2⌉ − ⌈(a−1)/2⌉)` bounded by the slack that step eats. **What
+remains is assembly, not mechanism**: the per-step elimination written once for all `(a,u)` and
+the composition along numerals — the boundary dust is not a residue to bound but the non-minimal
+numerals' corner-sized contributions. ⟨R514⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
