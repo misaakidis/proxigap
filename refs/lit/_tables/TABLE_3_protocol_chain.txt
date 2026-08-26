@@ -39,6 +39,22 @@ THE CHAIN
  5. FRI SOUNDNESS.  [BCIKS20] Thm 8.3 (batched FRI): acceptance > eps_C + alpha^s
     implies correlated agreement of density alpha.  Needs the WEIGHTED versions
     (§7, Thms 7.1-7.4) for round-by-round accounting.
+    FULL FORM: [Hab22] Theorem 2, with
+      eps = (L - 1/2)((m+1/2)^7/(3 sqrt(rho)^3))|D_0|^2/|F|
+            + (2m+1)(|D_0|+1)(sum_i a_i)/(sqrt(rho)|F|)
+            + (1 - theta)^s
+    split as eps_C (commit phase, the systematic CA error) + eps_Q = (1-theta)^s
+    (query phase).  *** THIS IS THE EQUATION A LARGER delta* ACTS ON. ***
+    *** UPGRADE, AND IT IS RECENT: [BCHKS25] COROLLARY 4.4 gives weighted
+    correlated agreement in "a SIMPLER FORM than stated by [BCI+20, Theorem 7.2],
+    and WITH NO RESTRICTION ON THE WEIGHTS", and its error bound "REPLACES THE
+    O(n^2)-BOUND FROM [BCI+20], USED IN ANY ROUND-BY-ROUND ANALYSIS OF FRI IN THE
+    LIST-DECODING REGIME ... YIELDING SIGNIFICANTLY SMALLER SOUNDNESS ERRORS."
+    Its engine is [BCHKS25] Thm 4.3 (CA with GIVEN agreement sets).  USE Cor 4.4's
+    FORM FOR ANY DEPLOYED-PARAMETER CLAIM. ***
+    For BaseFold-shaped protocols the relevant statement is [BCHKS25] Thm 4.5
+    (weighted CA for SUBSPACES); WHIR and FRI-Binius need its non-linear
+    generalisation, per [Hab24].
     [BBHR18a]'s own analysis: negligible ADDITIVE soundness loss per round only
     BELOW UNIQUE DECODING; above it the loss was multiplicative, which is why
     §§7-8 of [BCIKS20] had to be built.
