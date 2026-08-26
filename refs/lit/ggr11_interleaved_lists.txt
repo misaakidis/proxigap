@@ -1,0 +1,50 @@
+================================================================================
+[GGR11]  Gopalan, Guruswami, Raghavendra — LIST DECODING TENSOR PRODUCTS AND
+         INTERLEAVED CODES
+================================================================================
+TIER 2 — Spine A, list-decoding ring (compact entry).
+ROLE    The one bound tying the INTERLEAVED code's list to the base code's — the
+        list-side counterpart of [Jo26]'s MCA-side interleaving theorem.  It is
+        needed because the Grand List-Decoding Challenge is stated for C^{=m}.
+
+BIB
+  @article{GGR11,
+    author  = {Parikshit Gopalan and Venkatesan Guruswami and Prasad Raghavendra},
+    title   = {List Decoding Tensor Products and Interleaved Codes},
+    journal = {SIAM Journal on Computing}, volume = {40}, number = {5},
+    pages   = {1432--1462}, year = {2011},
+    note    = {Preliminary version STOC 2009, pp. 13--22},
+  }
+
+THE STATEMENT ([ABF26] Lemma 2.10)
+  For delta in [0, delta_min(C)), set eta := delta_min(C) - delta,
+  b := ceil(delta/eta), r := ceil(log(delta_min/eta)).  Then
+      *** |Lambda(C^{=m}, delta)|  <=  C(b+r, r) * |Lambda(C, delta)|^r. ***
+  INDEPENDENT OF m — the interleaving width does not appear.  But the factor
+  C(b+r,r) |Lambda|^r BLOWS UP AS delta -> delta_min(C), since r ~ log(delta_min/eta).
+  Trivially, |Lambda(C,delta)| <= |Lambda(C^{=m},delta)| <= |Lambda(C,delta)|^m
+  ([ABF26] Def 2.9), so this sits strictly inside the trivial range.
+
+LIMITATIONS
+  L1. *** THE BOUND DEGRADES EXACTLY WHERE THE PRIZE LIVES.  At
+      delta = 1 - rho - a*/n the gap to capacity is eta = a*/n ~ 2^{-8}, so
+      r ~ log(delta_min n/a*) ~ 8-13 and the factor is |Lambda|^r — a large power
+      of the base list. ***
+  L2. Whether it is TIGHT is open: [ABF26] §7.3 asks "are there linear codes for
+      which Lemma 2.10 is met with equality for all delta in (0,delta_min)?" and
+      proposes settling it as a research direction.
+  L3. Not local; quoted through [ABF26] Lemma 2.10.
+
+RELATION TO THE_PROOF
+  * *** THE GRAND LIST-DECODING CHALLENGE IS STATED FOR C^{=m} WITH m CONSTANT
+    ([ABF26] §1.2), SO ANY LIST-HALF CLAIM MUST SAY HOW IT HANDLES INTERLEAVING.
+    Two options, and the paper should pick one explicitly:
+      (a) prove the base-code list bound and pay Lemma 2.10's C(b+r,r)|Lambda|^r;
+      (b) prove the interleaved bound directly.
+    THE_PROOF §11 item 4 says the list half "adds +O(log n)" — that is consistent
+    with (b) but NOT with (a), where the loss is a power. ***
+  * Contrast with [Jo26]/[ABF26] Thm 4.7: on the MCA side interleaving is EXACTLY
+    FREE.  On the list side it is not known to be.  *** THAT ASYMMETRY IS WORTH A
+    SENTENCE: it is the reason the two halves of the prize behave differently
+    under batching, and it is a published open question ([ABF26] §7.3) that a
+    census-based argument might settle as a by-product. ***
