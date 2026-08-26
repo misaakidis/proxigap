@@ -118,6 +118,71 @@ CASE. ***
 (for example, when the quotient is replaced by (f(X) - alpha)/(X - beta)), but we
 did not investigate this further."
 
+--------------------------------------------------------------------------------
+§§3.5-4.2 READ — THE DERIVATION BEHIND THE NUMBERS  [ACTION ITEM C16, DISCHARGED]
+--------------------------------------------------------------------------------
+LEMMA 3.5 is [BCFW25] Lemma D.3 restated with its proof: for an extension field
+presentation (B,F,e,psi,phi) and every delta,  |Lambda(C_F,delta)| = |Lambda(C_B^e,delta)|.
+*** COROLLARY 3.6 IS THE STEP TABLE 1 CASE B ACTUALLY USES, and this paper states
+it as a named corollary: "Let C : F^k -> F^n be the extension code of a linear
+code C_B : B^k -> B^n.  Then for any delta in (0,1) we have that
+    |Lambda(C, delta)|  >=  |Lambda(C_B, delta)|."
+So the base-field chain is now sourced twice — [BCFW25] Lemma D.3 for the
+equality, [FS25] Cor 3.6 for the inequality in the direction needed. ***
+
+DEFINITION 4.1 (THE TOY RELATION).  The relation is about CONSTRAINED CODES —
+codewords whose underlying MESSAGES satisfy a linear constraint:
+    R_o := { ((v, mu_1, mu_2), (f_1, f_2), (f_1, f_2))  :
+             (f_1,f_2) = C^{=2}(f_1,f_2)  AND  <f_1,v> = mu_1  AND  <f_2,v> = mu_2 }.
+
+CONSTRUCTION 4.2 (the protocol).  C : F^k -> F^n linear.
+  INPUTS.  Verifier: explicit x = (v, mu_1, mu_2), implicit y = f_1, f_2 : L -> F.
+    Honest prover additionally w = f_1, f_2 in F^k with <f_i, v> = mu_i.
+  INTERACTIVE PHASE.
+    1. COMBINATION RANDOMNESS: verifier samples and sends gamma <- F.
+    2. Prover sends g in F^k; honestly g := f_1 + gamma f_2.
+    3. IN-DOMAIN RANDOMNESS: verifier samples and sends x_1,...,x_t <- L.
+  DECISION.  Verifier computes g := C(g) and checks
+    (1) <g, v> = mu_1 + gamma mu_2;
+    (2) g(x_i) = f_1(x_i) + gamma f_2(x_i) for every i in [t].
+  *** NOTE THAT THE CONSTRAINT IS ON THE MESSAGE, NOT THE CODEWORD.  That is
+  exactly why MUTUAL correlated agreement is the right notion here and plain CA
+  is not — cf. [ABF26] Remark 6.7 ("CA proves the words are close to SOME
+  codewords but does not let one prove properties of the encoded MESSAGES"). ***
+
+LEMMA 4.3 (stated without proof; the proof is in [ABF26]).  Construction 4.2 has
+round-by-round knowledge soundness with errors
+    *** min_{delta in (0,1)} { eps_mca(C,delta) + |Lambda(C,delta)|/|F| ,  (1-delta)^t }. ***
+
+LEMMA 4.4 (THE LIST-DECODING ATTACK).  The soundness error of Construction 4.2 is
+at least
+    *** max_{delta in (0,1)}  [ |Lambda(C,delta)| / ( |F| + |Lambda(C,delta)| - 1 ) ] * (1-delta)^t. ***
+  THE ATTACK, in full (it is six lines and worth having):
+    1. Let f attain the maximal list size, and S := {f : C(f) in Lambda(C,f,delta)}
+       be the MESSAGES underlying the codewords in the list.
+    2. Let v in F^k MAXIMISE |S_v| where S_v := {<f,v> : f in S}, and pick
+       mu in F \ S_v.
+    3. Run Construction 4.2 on x = (v, 0, mu) and implicit input y = (0^n, f).
+    4. Verifier samples gamma <- F.
+    5. If there is g in S with <g,v> = gamma * mu, reply with g; else reply 0.
+    6. Verifier samples x_1..x_t; accepts iff C(g)(x_i) = f(x_i) for all i.
+  ANALYSIS.  By construction Delta(y, R_C[x]) > delta, so the instance is false.
+  The prover succeeds at step 5 exactly when gamma is in {1/mu' : mu' in S_v};
+  *** by CLAIM 2.3 applied to the IDENTITY ZERO-EVADER,
+      |S_v|  >=  |F| |Lambda(C,delta)| / ( |F| + |Lambda(C,delta)| - 1 ), ***
+  so that event has probability >= |Lambda|/(|F| + |Lambda| - 1).  Conditioned on
+  it, the chosen g is in the list, hence agrees with f on a (1-delta)-fraction,
+  and all t queries land in the agreement set with probability (1-delta)^t.
+  *** THE ATTACK'S WHOLE CONTENT: ONCE gamma IS FIXED, A LARGE LIST LETS THE
+  ADVERSARY PICK WHICHEVER CODEWORD SATISFIES THE MESSAGE CONSTRAINT.  This is
+  [ABF26] Lemma 6.12's mechanism, made concrete and with the zero-evader
+  supplying the count. ***
+  COMPARING 4.3 AND 4.4: the upper bound carries eps_mca + |Lambda|/|F|, the
+  lower bound carries |Lambda|/(|F| + |Lambda| - 1) — *** SO THE LIST TERM IS
+  ESSENTIALLY TIGHT, AND ONLY THE eps_mca TERM IS UNMATCHED.  That is [ABF26]
+  Remark 6.14 ("no attack reaching eps_mca is currently known") in concrete
+  form. ***
+
 TOOLS IT INTRODUCES
   Lemma 2.1 (Ore-DeMillo-Lipton-Schwartz-Zippel).
   Definition 2.2 (ZERO-EVADER): ZE : D_ZE -> F^m with
@@ -133,9 +198,11 @@ LIMITATIONS
   L2. It is specific to EXTENSION codes over small base fields.  Over a PRIME
       field of the prize's size the base-field amplification does not occur —
       which is exactly the Case A / Case B split of Table 1.
-  L3. §4.3 is now read (above).  Still unread: Construction 4.2 and the chain
-      Lemma 4.3 -> Lemma 4.4 -> Corollary 4.5 that produces the bound.  The
-      NUMBERS are safe to quote; the DERIVATION is not yet checked here.
+  L3. §§3.5-3.6, 4.1-4.3 are now read (above): Lemma 3.5, Cor 3.6, Def 4.1,
+      Construction 4.2, Lemma 4.3, Lemma 4.4 and the §4.3 estimates.  Corollary
+      4.5 (which combines Lemma 4.4 with the Elias bound to give the displayed
+      max-expression) is inferred from its use in §4.3 rather than read verbatim.
+      LEMMA 4.3 IS STATED WITHOUT PROOF in this paper — the proof is in [ABF26].
   L5. Their n = 2^21, k = 2^20 (so rho = 1/2 with n = 2^21).  THE_PROOF's menu
       uses n = 2^20.  The ceiling is essentially n-insensitive (it is set by
       H_{|B|}(delta) = 1 - rho), but state which n when quoting.
