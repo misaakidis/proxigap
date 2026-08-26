@@ -80,6 +80,7 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 
 | file | covers | why it matters |
 |---|---|---|
+| `lms25_local_equivalence.txt` | [LMS25] | the probabilistic engine [YZ26] and [GG25] both run on — and the source of the caveat that **proximity gaps are not local properties**, so the transfer machinery cannot reach them |
 | `yz26_syndrome_space_approach.txt` | [YZ26] | **Tier 1, was missing entirely.** Proximity gaps and CA **without list decoding as the engine** — a syndrome reformulation, a low-weight witness matrix, and a rank-reduction argument. Structurally what §2¾ and §5 do. Poses THE_PROOF's own question in print |
 | `jlr26_withdrawn.txt` | [JLR26] | **withdrawn by the authors** — do not cite as a result; `LANDING.md` §12 lists it without status |
 | `gyxk26_listdecoding_counterexamples_to_mca.txt` | [GYXK26] | **Tier 1, found on the local shelf.** List-decoding counterexamples ⟹ MCA error lower bounds, **constructively**, with explicit witness pairs and a structure-preserving version. Absent from `LANDING.md` |
@@ -193,7 +194,21 @@ cites.
    the undigested shelf.
 14. **[JLR26] is withdrawn.** `LANDING.md` §12 and [ABF26] Thm 4.14's
    "independently in part [JLR26]" both carry it without status.
-15. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+15. **The two-monomial witness pair is the field's template, not any one paper's.**
+   Six constructions share it — [BCHKS25] §5 (char 2, certificate `Λ(W)` = the
+   first non-leading coefficient of a *subspace* polynomial), [BCHKS25] §7
+   (prime fields, `z = s − Σeᵢ`), [KKH26] §2 and §3, [ABF26] Cor C.7, and
+   THE_PROOF R524. Always two monomials whose exponent gap is the fold/coset
+   size, always the certificate read off the first non-leading coefficient of a
+   vanishing polynomial. The differentiator is only the arithmetic input.
+16. **"Proximity gaps and correlated agreement are not local properties"** — said
+   independently by [YZ26] §1.1 and [GG25] §5.3. That is exactly why [LMS25]'s
+   random-ensemble equivalence, powerful as it is, cannot deliver them, and why
+   each proximity-gaps paper builds its own bridge to it.
+17. **[BCHKS25] Lemma 6.1 is tight**, with an explicit witness family — so the
+   repository's "W4" aim (capping [KKH26] by an upper bound on the same
+   expectation) is closed.
+18. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
@@ -216,7 +231,8 @@ Not obtained: [JLR26] arXiv 2601.10047 (404).
 `INVENTORY_local_shelf.md`. Two promoted to full entries, four folded into
 existing ones, nine identified as other threads of the repository.
 
-**Remaining.** The reading gaps in `ACTION_ITEMS.md` — chiefly
+**Reading gaps.** Eleven of nineteen discharged, including every one originally
+named as highest-value. What remains is listed in `ACTION_ITEMS.md` — chiefly
 [BCHKS25] §§6–7 (the value-distribution lemma and the construction [KKH26]
 inherits), [GG25] §§3–5, and locating [YZ26] and [JLR26].
 
