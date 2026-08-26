@@ -3221,6 +3221,30 @@ Fermat-quotient family `Ψ_j = (z^j − σ_j z)/j` through B155's recurrences [p
 the first sign-sensitive rung at depth `h` (retain the 2-carry in the expansion — the ladder
 meets the different); code min-weights at 256; the flatness rung. ⟨R557⟩
 
+**B161 · THE PELL LADDER IS THE UNIT TOWER'S BASE CAMP: `η = 1+√2` = ternary weight-3 unit at
+the `ζ₈`-floor, `σ₃(η) = −η⁻¹`; half-companion primes (17, 577, 665857) carry pure-2-order
+PROTH-SHAPED certificates; the per-prime certificate's basis is the unit ladder** `[P as marked]`
+*(R558; verified; banked context: PELL_CFRAC tower = continued fraction, R217's 577/408 = Galois
+halves of `η⁸`, ACCIDENT_PRIMES' Proth refutation respected)*
+**(i)** `[P]` `η = 1 + ζ₈ + ζ₈⁻¹ = e₁({0,1,−1})` — the B159(iv) small-unit family at the floor;
+`σ₃(η)η = −1` exactly (⟨3⟩ acts on the Pell line by Joukowski inversion `x ↦ −1/x`); the fold =
+squaring: `η^{2^s} = H_{2^s} + P_{2^s}√2` (cosmological pair = octave 3: `η⁸ = 577 + 408√2`);
+**units of `ℤ[ζ₈]` = `⟨±ζ₈⟩ × ⟨η⟩`** — at the floor the whole unit world IS the Pell ladder, and
+cyclotomic units norm-telescope down the `(1−ζ)` family into it.
+**(ii) Ladder-prime law** `[P; verified]`: `H² − 2P² = 1` ⟹ `η^{2^{s+1}} ≡ −1 mod H_{2^s}`:
+> ### the half-companion primes are exactly where the Pell unit has PURE 2-power order — a Proth-style one-exponentiation certificate with base `η` (`ord_{577}η = 32`; ladder primes are generalized-Fermat: 17 = 4²+1, 577 = 24²+1, 665857 = 816²+1; 577 is Proth-admissible for n = 64). Measured across conductor-64 split primes: rank of apparition = `ord(η)/2` in every row.
+
+**(iii) Certificate dictionary**: admissibility = Proth form (forced); Proth's theorem, ★'s radix
+(B126), the Pell-rank condition, and Fermat-quotient non-degeneracy (Wieferich/WSS-type) are ONE
+GENRE — full-2-order + one-digit-deeper nondegeneracy; the nondegeneracy clause is the mod-`p`
+face of B160's `Ψ₃`-ladder. **The conjecture made exact: the per-prime certificate's natural
+basis is the unit ladder — Pell at the floor, cyclotomic units above.** Banked refutation
+respected: Proth-cofactor SIZE ≠ accident predictor (backwards — structured ⟹ rigid); the claim
+is form/basis, not statistics. **(iv)** Quasicrystal loop closed: `η` = the silver ratio =
+Ammann–Beenker inflation; crystal/quasicrystal/glass = torsion/Prouhet/dirty at the floor. Next:
+base-camp reduction of TIV/★ into `(±ζ₈^a, η^m)`-coordinates; Fermat-quotient checks at menu
+primes; then B160's three instruments. ⟨R558⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
