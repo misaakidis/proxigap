@@ -282,3 +282,69 @@ LEAVING THEIR SOUNDNESS UNCERTAIN. ***"
   TO FETCH  [Fis05] Fischlin's transformation — the alternative whose white-box
             security is "largely unexplored" — C46
             [RT24], [Pas03] — the other de-interaction transforms — C46
+
+================================================================================
+APPENDIX — THE ALTERNATIVE DE-INTERACTION TRANSFORMS  (discharges C46)
+================================================================================
+PRIMARY NOT OBTAINED: Fischlin, "Communication-Efficient Non-Interactive Proofs
+of Knowledge with Online Extractors", CRYPTO 2005 (Springer; not on ePrint).
+Sourced through [AY25] §1.1 and [ARU14] §8, both read.
+  @inproceedings{Fis05, author = {Marc Fischlin}, title = {Communication-Efficient
+    Non-Interactive Proofs of Knowledge with Online Extractors},
+    booktitle = {CRYPTO 2005}, series = {LNCS}, volume = {3621},
+    pages = {152--168}, year = {2005}}
+  Also named alongside it: [Pas03] Pass, and [RT24].
+
+  WHAT [AY25] SAYS ABOUT THE ALTERNATIVES (§1.1, "Applicability"):
+  "Our transformation serves as a replacement for the FS transformation and is
+  applicable IN THE SAME SETTINGS (namely, PUBLIC-COIN protocols).  Other
+  transformations (e.g., [Pas03; Fis05; RT24]) for removing interaction have MORE
+  LIMITED APPLICABILITY.  For example, FISCHLIN'S TRANSFORMATION [Fis05] IS
+  SECURE ONLY FOR PROTOCOLS THAT SATISFY SPECIAL SOUNDNESS, even when analyzed in
+  the random oracle model.  In contrast, DIAGONALIZATION ATTACKS APPLY TO
+  PROTOCOLS OVER A RICH AND EXPRESSIVE CIRCUIT FAMILY, WHICH TYPICALLY DO NOT
+  SATISFY SPECIAL SOUNDNESS.  We remark that white-box attacks on Fischlin's
+  protocol REMAIN LARGELY UNEXPLORED, making it an interesting open question to
+  identify suitable attack strategies against this transformation."
+  Fischlin's selling point, for the record: an ONLINE (straight-line, no
+  rewinding) extractor, which is why it recurs whenever extraction is the
+  problem.
+
+  *** BUT THE OPEN QUESTION [AY25] POSES IS NARROWER THAN IT LOOKS, AND THIS
+  CORPUS CAN NOW SAY SO: WHITE-BOX ATTACKS ON FISCHLIN MAY BE UNEXPLORED, BUT
+  *QUANTUM* ATTACKS ON IT ARE NOT.  [ARU14] §8 IS TITLED "ATTACKING FISCHLIN'S
+  SCHEME", and its abstract lists it explicitly: "sigma-protocols, THE FIAT–SHAMIR
+  CONSTRUCTION, AND FISCHLIN'S PROOF SYSTEM ARE QUANTUM INSECURE under assumptions
+  that are sufficient for classical security."  The mechanism is the PICK-ONE
+  TRICK — and it bites Fischlin for the same reason it bites everything else in
+  that paper: FISCHLIN *REQUIRES* SPECIAL SOUNDNESS, AND SPECIAL SOUNDNESS IS
+  EXACTLY WHAT THE PICK-ONE TRICK DEFEATS (one accepting conversation obtainable,
+  two not).  See quantum_security_ring.txt A1. ***
+
+  ==> *** THE NET STATEMENT ABOUT FISCHLIN, WHICH IS WORTH HAVING BECAUSE IT IS
+      A NATURAL "WHY NOT JUST USE SOMETHING ELSE?" REBUTTAL:
+        - Fischlin dodges diagonalization attacks BECAUSE it demands special
+          soundness, which the expressive circuit families those attacks target
+          do not have.
+        - But that same requirement is what makes it QUANTUM-INSECURE relative to
+          an oracle ([ARU14] §8), since the pick-one trick converts "special
+          sound" into "answers one challenge, not two".
+        - AND IT DOES NOT APPLY TO THE PROTOCOLS IN THIS CORPUS ANYWAY: FRI,
+          STIR, WHIR and multi-table FRI are multi-round public-coin IOPs, not
+          special-sound Σ-protocols.
+      SO FISCHLIN IS NOT AN ESCAPE HATCH FROM THE FIAT–SHAMIR PROBLEM HERE, ON
+      THREE INDEPENDENT GROUNDS.  ONE SENTENCE, THREE CITATIONS. ***
+
+  UPDATED SCORECARD OF FS DEFENCES IN THIS CORPUS (supersedes R5's list):
+    1. RESTRICT THE CIRCUIT ([KRS25] §5) — rebutted in print by [AY25] as
+       "highly impractical" and of unclear benefit.
+    2. XFS PROOF-OF-WORK ([AY25]) — proved in a relativized ROM, but
+       *** 3-MESSAGE PROTOCOLS ONLY ***, so it covers no system here; and
+       [KRS25] says its model does not capture their attack.
+    3. NON-ALGEBRAIC CHALLENGE HASH (Round 530 mitigation 1) — restricts the
+       HASH, not the circuit, so [AY25]'s objection does not reach it; deployable
+       today; *** the only one both uncontested and applicable. ***
+    4. EXTENSION-FIELD CHALLENGES (Round 530 mitigation 2) — already deployed,
+       free, and structurally motivated.
+    5. FISCHLIN / [Pas03] / [RT24] — inapplicable to multi-round public-coin
+       IOPs, and quantum-insecure relative to an oracle.  *** NOT AN OPTION. ***

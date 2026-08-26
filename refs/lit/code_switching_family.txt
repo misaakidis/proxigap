@@ -361,3 +361,81 @@ LOCAL  refs/lit/_pdf/rr25_proving_as_fast_as_computing.pdf  (ePrint 2021/1673)
        size at most O(λ√n)").  *** THE OUTER CODE IS LINEAR-TIME; THE INNER
        CODES ARE REED–SOLOMON.  THAT IS THE MECHANISM BY WHICH AN RS PROXIMITY
        RESULT REACHES A SYSTEM THAT DOES NOT ENCODE WITH RS. *** ***
+
+--------------------------------------------------------------------------------
+11. QUASI-ABELIAN CODES  (discharges C47) — and this one matters beyond SwitchFold
+--------------------------------------------------------------------------------
+  @misc{LLXY26, author = {Zhe Li and Hongqing Liu and Chaoping Xing and
+    Yizhou Yao and others},
+    title = {More Efficient {SNARKs} via {Quasi-Abelian} Codes: Faster, Smaller,
+             and Field-Agnostic},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/939}, year = {2026}}
+  LOCAL  refs/lit/_pdf/qa26_snarks_quasi_abelian.pdf.  Abstract read.
+  (Lineage: quasi-Abelian codes entered cryptography via ePrint 2023/845,
+  "Correlated Pseudorandomness from the Hardness of Quasi-Abelian Decoding".)
+
+  *** THE PROBLEM STATEMENT IS THE CLEANEST IN THIS CORPUS, AND IT IS THE PRIZE'S
+  PROBLEM SEEN FROM THE CODE-DESIGN SIDE:
+    "the key to practical efficiency is a linear code with a CONCRETELY FAST
+    ENCODING and a HIGH MINIMUM DISTANCE.  However, to date, NONE OF THE
+    CANDIDATE CODES ACHIEVES THE BEST OF THE TWO WORLDS: codes with PROVABLE high
+    minimum distance, e.g., REED–SOLOMON codes, suffer from QUASI-LINEAR TIME
+    ENCODING, while LINEAR-TIME ENCODABLE codes, e.g., SPIELMAN'S code, have LOW
+    PROVABLE MINIMUM DISTANCE." ***
+  THE CONSTRUCTION: an explicit family of QA codes over ARBITRARILY LARGE PRIME
+  FIELDS, via "a fine-grained analysis on the concrete minimum distance of random
+  QA codes of rank 1 and index c over the GROUP RING F_p[Z_2^n]".  "We show that
+  in practical regimes it ATTAINS THE WELL-KNOWN GILBERT–VARSHAMOV BOUND UP TO A
+  SMALL CONSTANT GAP n/(c·log₂ p)."
+  *** THE NUMBERS, AND THEY ARE THE POINT.  With probability >= 1 − 2^{-127},
+  over a 128-BIT PRIME FIELD with n = 20, the random QA code achieves RELATIVE
+  MINIMUM DISTANCE at least
+        0.4142  at rate 1/2,
+        0.6070  at rate 1/3,
+        0.7040  at rate 1/4,
+  "In comparison, SPIELMAN'S CODE ONLY ACHIEVES A MINIMUM DISTANCE 0.1 FOR CODE
+  RATE 1/2 in the same setting by the state-of-the-art analyses." ***
+  ENCODING: via the WALSH–HADAMARD TRANSFORM; for code length c·2^n and rate 1/c,
+  "our encoding only needs c·n·2^n additions/subtractions and (c−1)·2^n
+  multiplications over F_p, which turns out to be CONCRETELY FASTER THAN
+  SPIELMAN'S CODE."
+
+  *** WHY THIS BELONGS IN *THIS* CORPUS AND NOT ONLY IN SWITCHFOLD'S FOOTNOTES:
+   (i) PUT THE NUMBERS SIDE BY SIDE AT RATE 1/2 OVER A LARGE PRIME FIELD:
+         Reed–Solomon  minimum distance  δ = 1 − ρ = 0.5      (MDS, exact)
+         QA code       PROVABLE          δ >= 0.4142          (GV up to a gap)
+         Spielman      PROVABLE          δ >= 0.1
+       AND FOR CONTEXT, THE RADII THIS CORPUS COMPUTES FOR RS AT ρ = 1/2:
+         Johnson       1 − √ρ            ≈ 0.2929
+         Elias r_E over a 128-bit prime  ≈ 0.4922  (TABLE_1's method)
+       *** SO A LINEAR-TIME-ENCODABLE QA CODE'S *PROVABLE MINIMUM DISTANCE*
+       (0.4142) ALREADY EXCEEDS REED–SOLOMON'S *JOHNSON RADIUS* (0.2929) BY A
+       WIDE MARGIN — AND SITS BELOW ITS ELIAS RADIUS.  THAT IS A STRIKING
+       COMPARISON AND IT REFRAMES WHAT THE PRIZE BUYS: for a system willing to
+       use a QA code, unique decoding alone reaches δ/2 ≈ 0.207, and a
+       1.5-Johnson-type argument on a code of distance 0.4142 competes with RS
+       beyond Johnson.  THE PRIZE'S VALUE IS SPECIFIC TO SYSTEMS COMMITTED TO
+       REED–SOLOMON — WHICH IS EXACTLY WHAT THE THREE-TIER SCOPE CLAIM (B58)
+       SAYS, NOW WITH NUMBERS. ***
+   (ii) BUT THE COMPARISON IS NOT LIKE FOR LIKE, AND THE PAPER MUST SAY SO:
+       *** MINIMUM DISTANCE IS NOT A PROXIMITY-GAP RADIUS.  A code of minimum
+       distance 0.4142 gives unique decoding to 0.2071 and, via
+       [BGKS20]/[GKL24]/[Zei24], correlated agreement to the 1.5-Johnson bound —
+       NOT to 0.4142.  Reed–Solomon's advantage is that its list-decoding and
+       correlated-agreement theory reaches much further relative to δ.  SO THE
+       HONEST STATEMENT IS: QA codes buy DISTANCE cheaply; Reed–Solomon buys
+       THEORY.  The prize is about extending the theory, and no amount of
+       distance substitutes for it. ***
+   (iii) "FIELD-AGNOSTIC" AND "ARBITRARILY LARGE PRIME FIELDS" PUTS QA CODES ON
+       THE SAME AXIS AS [BSCKL22] ECFFT II (any large field, no smoothness) and
+       SwitchFold (any code, any field).  *** THREE INDEPENDENT ROUTES OUT OF THE
+       SMOOTH-DOMAIN/RS CORNER, ALL PUBLISHED IN THE LAST FOUR YEARS. ***
+   (iv) GILBERT–VARSHAMOV IS THE RIGHT BENCHMARK FOR A *RANDOM* CODE FAMILY, and
+       the gap n/(c·log₂ p) shrinks as the field grows — *** ANOTHER APPEARANCE
+       OF "A BIGGER FIELD BUYS BETTER PARAMETERS", the same shape as [Hab22]
+       §3.5.1's m = 1,427 and as the Elias-ceiling dependence on log₂|B|. ***
+  ==> AND IT COMPLETES THE OBSERVATION IN §9: Blaze's RAA codes, Bolt's
+      "proof-system friendly" code, and now QA codes — *** FOUR new code families
+      in eighteen months, each introduced because Reed–Solomon's encoding cost or
+      its proximity theory is the bottleneck.  QA codes are the first of them
+      with a PROVABLE distance guarantee competitive with RS. ***
