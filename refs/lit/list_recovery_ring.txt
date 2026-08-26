@@ -1,0 +1,220 @@
+================================================================================
+THE PRUNING / LIST-RECOVERY RING — WHERE "CONSTANT LIST SIZE" COMES FROM
+  [KRSW23] Kopparty, Ron-Zewi, Saraf, Wootters
+  [Tam24]  Tamo
+  [Sri25]  Srivastava
+  [CZ25]   Chen, Zhang
+  [AHS25]  Ashvinkumar, Habib, Srivastava
+  [BCDZ25a][BCDZ25b] Brakensiek, Chen, Dhar, Zhang
+  [JS25]   Jeronimo, Shagrithaya
+================================================================================
+TIER 2 — list-decoding ring, GROUPED ENTRY (compact, by design).
+ROLE    *** REQUIREMENT (2) OF [CGHLL26] APPENDIX A.5 — "combinatorial
+        list-decodability with SMALL LIST SIZES ... asymptotically constant,
+        i.e. independent of the domain size, and the constants should be
+        reasonably small" — IS THE OUTPUT OF THIS LINE OF WORK.  And [ABF26]'s
+        Grand List-Decoding Challenge is its structured-domain analogue. ***
+STATUS  Sourced through [GG25] §§1.2, 4.2, 5 and its bibliography; [AGGZ25] §1;
+        [LMS25] §1.  PRIMARIES NOT INDIVIDUALLY FETCHED — see LIMITATIONS L0.
+        Discharges C40 at the level this literature review needs.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRIES (all verified against [GG25]'s bibliography)
+--------------------------------------------------------------------------------
+@article{KRSW23, author = {Swastik Kopparty and Noga Ron-Zewi and
+  Shubhangi Saraf and Mary Wootters}, title = {Improved list decoding of Folded
+  {Reed--Solomon} and Multiplicity codes}, journal = {SIAM J. Comput.},
+  volume = {52}, number = {3}, pages = {794--840}, year = {2023},
+  note = {Preliminary version in 59th FOCS, 2018}}
+
+@article{Tam24, author = {Itzhak Tamo}, title = {Tighter list-size bounds for
+  list-decoding and recovery of folded {Reed--Solomon} and multiplicity codes},
+  journal = {IEEE Trans. Inform. Theory}, volume = {70}, number = {12},
+  pages = {8659--8668}, year = {2024}}
+
+@inproceedings{Sri25, author = {Shashank Srivastava}, title = {Improved list
+  size for folded {Reed--Solomon} codes}, booktitle = {SODA 2025},
+  pages = {2040--2050}, year = {2025}}
+
+@inproceedings{CZ25, author = {Yeyuan Chen and Zihan Zhang}, title = {Explicit
+  folded {Reed--Solomon} and multiplicity codes achieve relaxed generalized
+  {Singleton} bound}, booktitle = {STOC 2025}, year = {2025}}
+
+@misc{AHS25, author = {Vikrant Ashvinkumar and Mursalin Habib and
+  Shashank Srivastava}, title = {Algorithmic improvements to list decoding of
+  folded {Reed--Solomon} codes}, howpublished = {arXiv:2508.12548}, year = {2025},
+  note = {To appear in SODA 2026}}
+
+@misc{BCDZ25a, author = {Joshua Brakensiek and Yeyuan Chen and Manik Dhar and
+  Zihan Zhang}, title = {Combinatorial bounds for list recovery via discrete
+  {Brascamp--Lieb} inequalities}, howpublished = {arXiv:2510.13775}, year = {2025}}
+
+@misc{BCDZ25b, author = {Joshua Brakensiek and Yeyuan Chen and Manik Dhar and
+  Zihan Zhang}, title = {From random to explicit via subspace designs with
+  applications to local properties and matroids},
+  howpublished = {arXiv:2510.13777}, year = {2025}}
+
+@misc{JS25, author = {Fernando Granha Jeronimo and Nikhil Shagrithaya},
+  title = {Probabilistic guarantees to explicit constructions: Local properties
+  of linear codes}, howpublished = {arXiv:2510.06185}, year = {2025}}
+
+  *** NOTE [JS25]'s AUTHOR OVERLAP.  Jeronimo is the author who WITHDREW
+  [JLR26] (arXiv 2601.10047 — see jlr26_withdrawn.txt), and Shagrithaya is the
+  S of [LMS25] Levi–Mosheiff–Shagrithaya.  [JS25] and [LMS25] are the two
+  2025 papers pushing local properties from random ensembles toward explicit
+  constructions.  [YZ26] cites them together: "[GK16, LMS25, BCDZ25, JS25]". ***
+
+--------------------------------------------------------------------------------
+2. THE STORY IN ONE PAGE
+--------------------------------------------------------------------------------
+THE PROBLEM.  Folded Reed–Solomon codes were the first EXPLICIT codes shown to
+achieve list-decoding capacity (Guruswami–Rudra 2008), but with list sizes
+POLYNOMIAL, later quasi-polynomial, in n.  A list size growing with n is useless
+for a proof system, because every out-of-domain-sampling step pays ℓ(θ)/|F|
+(see pcs_ring_the_commitment_layer.txt §9 A3).  *** THE WHOLE POINT OF THIS LINE
+IS TO DRIVE ℓ(θ) DOWN TO A CONSTANT DEPENDING ONLY ON THE GAP TO CAPACITY. ***
+
+THE LADDER, IN ORDER:
+  [KRSW23]  FIRST CONSTANT-SIZE LIST BOUNDS for folded RS and multiplicity
+            codes, via a PRUNING argument (see §3).  ([GG25] §4.2: "Earlier
+            pruning arguments: [KRSW23, Tam24], same structure but with the
+            UNIFORM distribution on coordinates; they work for general codes.")
+  [Tam24]   Tighter list-size bounds for the same families, for both
+            list-decoding and list-RECOVERY.
+  [Sri25]   Improved list size for folded RS.
+  [CZ25]    EXPLICIT folded RS and multiplicity codes achieving the RELAXED
+            generalized Singleton bound.  Together with [Sri25] this is the
+            source of "subspace-design codes achieve list-decoding capacity with
+            OPTIMAL LIST SIZE O(1/η)" as [GG25] states it.
+  [AHS25]   ALGORITHMIC improvements: an EFFICIENT list-decoding algorithm via
+            step-by-step pruning "with a MORE JUDICIOUS DISTRIBUTION for choosing
+            the next coordinate" ([GG25] §1.2 (iv)).  This is the algorithm
+            [GG25] §4.2 modifies.
+  [BCDZ25a] *** LIST RECOVERY VIA DISCRETE BRASCAMP–LIEB INEQUALITIES. ***
+            [GG25] Remark 4.3: "There has been exciting progress on the
+            list-recovery problem via a STRIKING CONNECTION TO DISCRETE
+            BRASCAMP–LIEB INEQUALITIES in [BCDZ25a] to get NEAR OPTIMAL LIST
+            SIZES for subspace-design codes."
+  [BCDZ25b] "From random to explicit via subspace designs" — the transfer
+            framework.  [GG25] Remark 4.3 continues: "They then use the
+            framework of [LMS25, BCDZ25b] to carry these optimal list bounds
+            EVEN TO RANDOM LINEAR AND RANDOM REED–SOLOMON CODES."
+  [JS25]    "Probabilistic guarantees to explicit constructions: local
+            properties of linear codes" — the same transfer direction, run the
+            other way: from what holds for random ensembles to what can be
+            exhibited explicitly.
+
+  *** THE SHAPE OF THE WHOLE LADDER: PROVE IT FOR SUBSPACE-DESIGN CODES (WHICH
+  ARE EXPLICIT AND HAVE THE RIGHT DIMENSION-DROP PROPERTY), THEN TRANSFER TO
+  RANDOM LINEAR AND RANDOM RS VIA A LOCAL-PROPERTY EQUIVALENCE.  [GG25] runs
+  exactly this route for CURVE-DECODABILITY rather than list size, which is why
+  its §5 and [LMS25] are the load-bearing joint. ***
+
+--------------------------------------------------------------------------------
+3. THE PRUNING ARGUMENT, WHICH IS THE ONE TECHNIQUE WORTH CARRYING
+--------------------------------------------------------------------------------
+SUBSPACE-DESIGN CODES ([GG25]'s statement).  "a rate-R code C ⊆ (F^s)^n is a
+good subspace-design code if for every low-dimensional subspace A of C, the
+AVERAGE DIMENSION of A ∩ C_i for random i ∈ [n] DROPS TO ~ R·dim(A), where
+C_i = {c ∈ C : c_i = 0}."
+  *** ONE SHOULD READ THIS AS: PINNING A RANDOM COORDINATE TO ZERO CUTS THE
+  DIMENSION OF ANY SMALL SUBSPACE BY A FACTOR R.  IT IS A DIMENSION-DECAY
+  CONDITION, AND IT IS THE ONLY PROPERTY THE PRUNING ARGUMENT USES. ***
+
+THE ARGUMENT ([GG25] §1.2, reproduced because it is short and it is the ring's
+common core):
+  (ii) Given a linear space H of dimension r, randomly sample a set
+       S = {s_1,...,s_r} of r coordinates.  If H ∩ (∩_{j=1}^r C_{s_j}) = {0},
+       then for any y ∈ Σ^n and c ∈ H with Δ(y,c) <= δ_C - η,
+             y|_S = c|_S    with probability at least  η^r.
+       *** THIS IS THE IDEA BEHIND [KRSW23, Tam24], the first constant-size
+       list bounds for FRS codes. ***
+  (iii) *** THE KEY OBSERVATION [GG25] ADDS: the pruning algorithm can be run to
+       produce a set S INDEPENDENT OF y AND c.  So it can be run for ALL (y,c)
+       PAIRS WITH THE SAME SHARED RANDOMNESS. ***  One S on which many pairs
+       agree ⟹ complete agreement on a single set ⟹ line-decodability ⟹
+       proximity gaps.
+  (iv) The naive version has low success probability.  [AHS25] fixes that with a
+       judicious next-coordinate distribution.  [GG25]'s change on top: PIN
+       POSITIONS WITHOUT FIXING CODEWORD VALUES AT THOSE POSITIONS — where
+       [AHS25] restricts to the subspace of H equal to y_i at coordinate i,
+       [GG25] always fixes coordinates to 0 and only at the END looks for
+       codewords agreeing with y on the fixed set.
+
+  [GG25] ALGORITHM 1 (the [AHS25] shape) vs ALGORITHM 2 (the [GG25] shape):
+    PRUNED(H, y):  H_i = {h ∈ H : h_i = y_i}; if dim H = 0 output the unique
+                   element, else sample i ~ D(H,y) and recurse on H_i.
+    PRUNED(H):     H_i = {h ∈ H : h_i = 0}; if dim H = 0 output ∅, else sample
+                   i ~ D(H) and return {i} ∪ PRUNED(H_i).
+  "We make a key change ... to work ONLY ON LINEAR SPACES H and making the
+  algorithm OBLIVIOUS OF THE CODEWORD y and just to output a set S ⊆ [n]."
+  THEOREM 4.5 (the payoff): for a τ-subspace-design additive code C, H ⊆ C
+  linear of dimension r, y ∈ Σ^n, c ∈ C ∩ H with Δ(c,y) <= 1 - τ(r) - ε,
+        Pr_S[ c_i = y_i for all i ∈ S  AND  dim H_S = 0 ]  >=  ε/(r + ε).
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L0. *** SOURCED SECONDARILY.  Every statement above is quoted from [GG25]
+      (§§1.2, 4.2, Remark 4.3, bibliography) or from [AGGZ25] §1.  THE PRIMARIES
+      HAVE NOT BEEN READ.  Do not attribute a precise constant or a theorem
+      number to any of these papers on the strength of this entry; fetch first.
+      This is a deliberate depth choice: the ring's OUTPUT (constant list sizes
+      for structured codes, and the transfer machinery) is what this literature
+      needs, not its internal parameters. ***
+  L1. *** EVERYTHING HERE IS ABOUT FOLDED RS, MULTIPLICITY, SUBSPACE-DESIGN,
+      RANDOM LINEAR, AND RANDOMLY PUNCTURED RS CODES.  NOTHING IS ABOUT
+      PLAIN RS ON A SMOOTH DOMAIN.  Folded RS is a DIFFERENT CODE — the folding
+      is the source of the capacity-achieving behaviour, and a deployed FRI
+      instance does not use it.  A citation of "explicit codes achieve capacity
+      with constant list size" that does not say WHICH codes is misleading. ***
+  L2. THE TRANSFER STEP ([BCDZ25b], [LMS25], [JS25]) REQUIRES A RANDOM ENSEMBLE
+      AT ITS DESTINATION.  It carries a bound from subspace-design codes to
+      RANDOM linear / RANDOM RS.  It does not carry it to one fixed structured
+      code.  Same wall as everywhere else in this corpus.
+  L3. LIST-RECOVERY THRESHOLDS ARE STILL OPEN in the LCL framework — [LMS25]
+      Thm 3.8 only bounds the RLC threshold from ABOVE, and [LMS25] §1.4.1 lists
+      it as an open problem.  [BCDZ25a]'s Brascamp–Lieb route is the current
+      best combinatorial answer, and it is weeks old relative to this review.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THIS RING IS WHY "CONSTANT LIST SIZE" IS A REASONABLE THING TO ASK
+      FOR, AND WHY [CGHLL26] CONJECTURE 1 IS SHAPED THE WAY IT IS
+      (ℓ(θ) <= c_1·2^{c_2 H(ρ)/η} — a constant in n, exponential in 1/η).  The
+      folded-RS ladder shows the shape is achievable for SOME explicit codes;
+      the conjecture asks whether plain RS over a prime field behaves the same.
+      SAYING THIS IN ONE SENTENCE SITUATES THE GRAND LIST-DECODING CHALLENGE
+      PROPERLY: it is not a wish, it is an ASK-FOR-THE-SAME-THING. ***
+  R2. THE PRUNING ARGUMENT IS A COUNTING ARGUMENT WITH SHARED RANDOMNESS, AND
+      §1.2 (iii)'s move — run the sampler ONCE, obliviously, and reuse the
+      output for every pair — is the same reuse-the-witness move that a census
+      makes when it exhibits ONE configuration good for a whole family.  If the
+      paper wants a published precedent for "one set S works for everything at
+      once", this is it.
+  R3. THE SUBSPACE-DESIGN CONDITION IS A DIMENSION-DECAY CONDITION UNDER
+      COORDINATE PINNING.  Compare [LMS25]'s Φ(V,U,R) = Σ_i dim(V_i ∩ U) -
+      (1-R)n·dim U (a dimension count under per-coordinate constraints) and
+      [YZ26]'s rank-reduction lemma (rank t → t-1 keeping >= K(d-E)/d columns).
+      *** FOUR FRAMEWORKS, ONE CURRENCY: HOW FAST DOES A DIMENSION/RANK DECAY
+      WHEN YOU CONSTRAIN COORDINATES?  That observation is worth a paragraph of
+      the related-work section, and it is the honest way to place a census-based
+      method among them. ***
+  R4. L1 IS AN ACTION ITEM.  If the paper cites capacity-achieving list sizes,
+      it must say FOLDED RS / SUBSPACE-DESIGN, not "RS".  The distinction is
+      exactly the one [ABF26] draws by restricting its Grand Challenge to plain
+      RS on smooth domains.
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  gg25_optimal_proximity_gaps.txt        (§§1.2, 4.2, Remark 4.3 — the source;
+                                          and its CORRECTION section on §5/§6)
+  folded_rs_subspace_designs_multiplicity.txt
+  aggz25_random_rs_linear_alphabets.txt  (the random-RS half of the same story)
+  lms25_local_equivalence.txt            (the transfer machinery, in full)
+  yz26_syndrome_space_approach.txt       (rank reduction — the fourth framework)
+  cghll26_stwo_whitepaper.txt            (A.5 requirement (2); Conjecture 1)
+  kr26_survey_list_decoding_polynomial_codes.txt
+  jlr26_withdrawn.txt                    (Jeronimo, cf. [JS25])

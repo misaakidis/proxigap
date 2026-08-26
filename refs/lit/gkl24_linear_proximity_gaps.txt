@@ -1,0 +1,54 @@
+================================================================================
+[GKL24]  Gao, Kan, Li — LINEAR PROXIMITY GAPS FOR LINEAR CODES WITHIN THE
+         1.5 JOHNSON BOUND
+================================================================================
+TIER 2 — Spine A (second ring).
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2024-1810.pdf   (Yiwen Gao, Haibin Kan, Yuan Li; 30 Mar 2025)
+
+BIB
+  @misc{GKL24,
+    author = {Yiwen Gao and Haibin Kan and Yuan Li},
+    title  = {Linear Proximity Gaps for Linear Codes within the 1.5 {Johnson} Bound},
+    howpublished = {Cryptology ePrint Archive, Paper 2024/1810}, year = {2024},
+  }
+
+WHAT IT DOES (abstract, in substance)
+  A proximity gap for LINEAR codes within the 1.5 Johnson bound: any affine
+  subspace is either entirely delta-close to the code, or nearly all its members
+  are delta-far.  In the latter case the paper bounds the number of delta-close
+  members, and *** THE BOUND IS LINEAR IN THE CODEWORD LENGTH. ***
+  Comparison the authors draw themselves: [BCIKS20] works on RS codes and proves
+  a LINEAR bound within the unique-decoding bound and a QUADRATIC bound within
+  the Johnson bound.  Note that when the minimum relative distance exceeds 0.77,
+  the 1.5 Johnson bound is better than the unique-decoding bound.
+  "Our results support this stronger property [correlated agreement].
+  Furthermore, MUTUAL correlated agreement, the further strengthening property,
+  is also supported."
+
+AS CITED DOWNSTREAM
+  * [ABF26] Theorem 4.11: for linear C and delta <= 1 - cbrt(1-delta_min) + eta,
+    [GKL24 Thm 3] gives eps_mca = O(n/(eta |F|)).
+  * [Hab25] §1: [GKL24] showed MCA "even up to theta = 1 - (1-delta)^{1/3} (the
+    'one-and-a-half' Johnson bound)", concurrently with an early [Zei24].
+  * [BCHKS25] §1.5 groups [Zei24] and [GKL24] as giving [BKS18]/[BGKS20] in the
+    MCA form.
+  * [BCGM25] §1.1: directly applying its Theorem 1 to the affine space generator
+    RECOVERS the best prior bounds, which are [GKL24]'s.
+
+LIMITATIONS
+  L1. 1.5 Johnson for general linear codes.  For RS at the prize's rates this is
+      WORSE than Johnson (rho = 1/2: 0.2063 vs 0.2929; rho = 1/4: 0.3700 vs 0.5).
+      It is the record only for codes of very high minimum distance (> 0.77).
+  L2. Superseded in generality by [BCGM25] (all polynomial generators, matching
+      or improving all prior bounds).
+  L3. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * Cite in the historical chain and in the "general linear codes" row of any
+    comparison table, with the ladder caveat in L1 stated — otherwise "1.5
+    Johnson" sounds like an improvement on Johnson, which at the prize's rates it
+    is not.
+  * Its method (set-intersection games; see [Hab25] footnote 2) is the third
+    published route to CA, alongside function-field decoding ([BCIKS20]) and
+    pruning ([GG25]).

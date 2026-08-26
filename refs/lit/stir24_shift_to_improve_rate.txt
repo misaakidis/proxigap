@@ -1,0 +1,62 @@
+================================================================================
+[ACFY24a]  Arnon, Chiesa, Fenzi, Yogev — STIR: REED-SOLOMON PROXIMITY TESTING
+           WITH FEWER QUERIES
+================================================================================
+TIER 2 — Spine A, protocol layer.
+ROLE    The FRI successor that reduces query complexity by RECURSIVELY IMPROVING
+        THE RATE of the tested code — a different lever on the same soundness
+        budget that a larger delta* pulls.  Direct predecessor of WHIR.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2024-390.pdf   (CRYPTO 2024; this version 27 Jan 2025)
+
+BIB
+  @inproceedings{ACFY24a,
+    author = {Gal Arnon and Alessandro Chiesa and Giacomo Fenzi and Eylon Yogev},
+    title  = {{STIR}: {Reed--Solomon} Proximity Testing with Fewer Queries},
+    booktitle = {CRYPTO 2024}, pages = {380--413}, year = {2024},
+    note = {Cryptology ePrint Archive, Paper 2024/390},
+  }
+  STIR = "Shift To Improve Rate".  Cited as [ACFY24a]; its successor WHIR is
+  [ACFY25] / [ACFY24b].
+
+WHAT IT DOES (abstract, verbatim in substance)
+  "an interactive oracle proof of proximity (IOPP) for Reed-Solomon codes that
+  achieves THE BEST KNOWN QUERY COMPLEXITY of any concretely efficient IOPP for
+  this problem.  For lambda bits of security, STIR has query complexity
+      *** O(log d + lambda log log d), ***
+  while FRI, a popular protocol, has query complexity
+      *** O(lambda log d) *** (INCLUDING VARIANTS OF FRI BASED ON CONJECTURED
+  SECURITY ASSUMPTIONS).  STIR relies on A NEW TECHNIQUE FOR RECURSIVELY
+  IMPROVING THE RATE OF THE TESTED REED-SOLOMON CODE."
+IMPLEMENTATION.  Compiled to a SNARK and compared against a highly-optimised FRI:
+argument-size improvement of 1.25x to 2.46x depending on parameters, with similar
+prover and verifier times.  *** CONCRETE EXAMPLE: 128 bits of security, degree
+2^26, rate 1/4 — STIR argument size 114 KiB against 211 KiB for FRI. ***
+
+LIMITATIONS
+  L1. Abstract only, here.  The soundness analysis (and which proximity-gap
+      inputs it consumes) is unread.
+  L2. It is an IOPP for RS codes, so it inherits the same proximity-gap
+      dependence; the rate-shifting technique changes the code being tested, not
+      the underlying combinatorial question.
+  L3. Superseded in verifier time by WHIR [ACFY25], which is the protocol
+      [ABF26] §6.4 analyses at deployed parameters.
+
+RELATION TO THE_PROOF.md
+  * *** IT IS THE OTHER LEVER, AND NAMING IT MAKES THE PAPER'S MOTIVATION
+    HONEST.  Argument size is driven by t with (1-delta)^t <= 2^{-lambda}
+    ([FS25] §1).  There are two ways to shrink it: RAISE delta (the prize), or
+    LOWER THE RATE OF THE TESTED CODE (STIR).  STIR already delivers 1.25x-2.46x
+    by the second route.  A paper claiming the first route is worth "a factor ~2
+    in argument size" ([ABF26] §6.4) should say that a comparable factor is
+    already available by the second, and that the two compose. ***
+  * The query-complexity contrast O(log d + lambda log log d) vs O(lambda log d)
+    is the cleanest available statement of how much of the argument size is
+    query-driven — useful in the introduction alongside [DG25] §1.5's table and
+    ethSTARK's formula (19).
+  * STIR's rate-shifting means the tested rate CHANGES ACROSS ROUNDS.  A delta*
+    stated per-rate (as the prize's menu is) therefore has to hold across the
+    whole schedule of rates a STIR-style protocol touches, not just at one.
+    *** THAT IS A REAL SCOPE POINT FOR ANY DEPLOYMENT CLAIM, and it is an
+    argument for wanting the rate-dependence of delta* written out (ACTION_ITEMS
+    B2) rather than left rate-independent. ***

@@ -1,0 +1,166 @@
+================================================================================
+BAD WORDS FOR STRUCTURED REED-SOLOMON CODES — the negative list-decoding results
+[BKR06] Ben-Sasson-Kopparty-Radhakrishnan · [GHSZ02] Guruswami-Håstad-Sudan-
+Zuckerman · [JH01] Justesen-Høholdt · [CW07] Cheng-Wan
+================================================================================
+TIER 2 — Spine A, list-decoding ring.
+ROLE    *** THE PRE-[KKH26] EVIDENCE THAT STRUCTURE HURTS.  Together they say:
+        for structured RS codes, lists blow up well before the Elias radius —
+        but every one of them misses the prize's cell, and understanding exactly
+        HOW each one misses is the cleanest way to explain why [KKH26] mattered. ***
+
+BIB
+  @inproceedings{BKR06,
+    author = {Eli Ben-Sasson and Swastik Kopparty and Jaikumar Radhakrishnan},
+    title  = {Subspace Polynomials and List Decoding of {Reed--Solomon} Codes},
+    booktitle = {FOCS 2006}, pages = {207--216}, year = {2006},
+  }
+  Journal version, RETITLED: "Subspace Polynomials and Limits to List Decoding of
+  Reed-Solomon Codes", IEEE Trans. Inform. Theory 56 (2010) 113-120.
+  @article{GHSZ02,
+    author = {Venkatesan Guruswami and Johan H\r{a}stad and Madhu Sudan and
+              David Zuckerman},
+    title  = {Combinatorial bounds for list decoding},
+    journal = {IEEE Trans. Inform. Theory}, volume = {48}, number = {5},
+    pages = {1021--1034}, year = {2002},
+  }
+  @article{JH01,
+    author = {J{\o}rn Justesen and Tom H{\o}holdt},
+    title  = {Bounds on list decoding of {MDS} codes},
+    journal = {IEEE Trans. Inform. Theory}, volume = {47}, number = {4},
+    pages = {1604--1609}, year = {2001},
+  }
+  @article{CW07,
+    author = {Qi Cheng and Daqing Wan},
+    title  = {On the List and Bounded Distance Decodability of {Reed--Solomon} Codes},
+    journal = {SIAM J. Comput.}, volume = {37}, number = {1}, pages = {195--209},
+    year = {2007}, note = {Preliminary version FOCS 2004, pp. 335--341},
+  }
+  *** LABEL DISAMBIGUATION (three Cheng–Wan items, one of which is two items). ***
+    [CW07] = [CW04].  ONE PAPER, TWO LABELS.  `LANDING.md` §5.2 cites the SIAM
+      J. Comput. 37(1) journal version as [CW07]; `hardness_of_decoding_rs.txt`
+      cites the FOCS'04 / arXiv version as [CW04].  Same result, same authors,
+      same ĝ threshold.  The corpus holds the primary
+      (`_pdf/chengwan_list_bdd_rs.pdf`).  *** PICK ONE LABEL BEFORE THE PAPER'S
+      BIBLIOGRAPHY IS FROZEN; [CW07] is the citable one. ***
+    [CW08] IS A DIFFERENT PAPER — "Complexity of decoding positive-rate
+      Reed–Solomon codes" (ICALP 2008; IEEE-IT 2010), which REMOVES [CW04]'s
+      rate→0 restriction.  `_pdf/chengwan_positive_rate_rs.pdf`.  It is NOT in
+      `LANDING.md` at all.
+    A THIRD Cheng–Wan-adjacent item, `_pdf/dlog_via_rs_codes.pdf`, is shelved in
+      `hardness_of_decoding_rs.txt`; do not conflate.
+
+THE FOUR STATEMENTS ([ABF26] §3.2)
+  THM 3.12 ([BKR06] Cor 2.2).  Fix 0 < alpha < beta < 1.  For infinitely many
+    prime powers q there is w : F_q -> F_q with, for C := RS[F_q, F_q, floor(q^alpha)],
+      |Lambda(C, 1 - q^{beta-1}, w)|  >=  q^{(alpha - beta^2) log q}
+                                      =  2^{(alpha - beta^2)(log q)^2},
+    SUPERPOLYNOMIAL in the block length — so no efficient list decoder exists for
+    such RS codes.  *** MECHANISM: SUBSPACE POLYNOMIALS.  Relies heavily on
+    EXTENSION-FIELD structure; DOES NOT APPLY TO PRIME FIELDS. ***
+  THM 3.13 ([GHSZ02] Cor 20).  *** PRIMARY NOW LOCAL AND READ IN FULL —
+    see `ghsz02_combinatorial_bounds_list_decoding.txt`, which supersedes this
+    one-line rendering.  Three things that entry adds and this one cannot:
+    (i) Cor 20 is NON-CONSTRUCTIVE, a first-moment consequence of [GHSZ02]
+    Lemma 19's LOWER bound — there is no explicit bad word, which is the
+    cleanest contrast with [KKH26];  (ii) the domain is n = q, THE WHOLE FIELD,
+    which cannot be smooth since n ∤ q−1;  (iii) [GHSZ02] Lemma 19 is the
+    TWO-SIDED version of the ĝ count, (1/e)C(n,a)q^{k−a} <= E <= C(n,a)q^{k−a},
+    which pins the annealed threshold to within 1/20 of one coordinate at
+    deployed parameters. ***  Fix 0 < alpha, beta < 1.  For all large primes p
+    there are C := RS[F_p, F_p, floor(p^alpha)] and w with
+      |Lambda(C, 1 - ((1-beta)/alpha) p^{alpha-1}, w)|  >  Omega(p^{p^alpha beta/2}).
+    *** PRIME-FIELD version, LOW-RATE regime; slightly worse distance, far larger
+    lists. ***
+  THM 3.14 ([JH01] Thm 2).  Fix j >= 2.  For infinitely many prime powers
+    q = 1 mod (j+1) there is C := RS[F_q, L, k] with |L| = j+1, rate
+    rho ~ (j-1)/(j+1), and a word w with |Lambda(C, 1/(j+1), w)| > j.
+    *** HIGH-RATE regime, prime fields included — but the block length is
+    CONSTANT (|L| = j+1). ***
+    *** [ABF26] §3.2 QUOTES ONLY HALF OF [JH01].  (Found 2026-08-26 by reading
+    [CW04]'s own text; C55.)  The same paper carries TWO MORE RESULTS that no
+    secondary in this corpus reports:
+      (i) THE AVERAGED COUNTING BOUND.  For any integer g < n there is at least
+          one Hamming ball of radius n − g containing at least
+              C(n,g) / q^{g−k}   *** on the average ***
+          codewords.  This is the bound [CW04] calls "a simple bound given by
+          Justesen and Hoholdt [10]", from which it defines ĝ(n,k,q) — and it is
+          THE SAME first-moment threshold as [ABF26] Cor 3.8's annealed count,
+          `LANDING.md` §5.2's t, and `_tables/TABLE_1_deficit.txt`'s Elias
+          ceiling.  *** THE CORPUS HAS BEEN ATTRIBUTING IT TO CHENG–WAN.  IT IS
+          JUSTESEN–HØHOLDT, 2001. ***
+      (ii) A POSITIVE DIRECTION.  [CW04]: "In the same paper, Justesen and
+          Hoholdt also gave AN UPPER BOUND FOR THE RADIUS OF THE HAMMING BALLS
+          CONTAINING A CONSTANT OR LESS NUMBER OF CODEWORDS."  *** That is the
+          shape of the GRAND LIST-DECODING CHALLENGE itself, for MDS codes,
+          twenty-five years early. ***
+    So [JH01] is MIS-SHELVED HERE: it is not purely a "bad words" paper.  It is
+    the earliest two-sided list-decoding-of-MDS paper in the corpus, and its
+    Theorem 2 (above) is only its negative half.
+    AND [GHSZ02] §II-B STATES THE POSITIVE RESULT (found 2026-08-26 on fetching
+    the [GHSZ02] primary): "Justesen and Høholdt [16] demonstrate some MDS code
+    families C of distance δ with *** Rad(C, c) <= (1 − sqrt(1−δ)) for every
+    constant c ***, for certain values of δ, but this does not apply for codes
+    over any fixed size alphabet, and in particular for binary codes."
+    1 − sqrt(1−δ) IS THE q-ARY JOHNSON RADIUS.  So [JH01] exhibits MDS families
+    on which JOHNSON IS TIGHT FOR CONSTANT LISTS — an upper bound of exactly the
+    Grand List-Decoding Challenge's shape, in 2001 — and the escape clause is
+    FIXED alphabet size, which the prize's |F| < 2^256 does not enjoy in the
+    relevant sense (n/q < 2^-216, the growing-alphabet side).
+    ALSO, THE PUBLISHER'S ABSTRACT: "the performance of Reed–Solomon (RS) codes,
+    for certain parameter values, is limited by WORST CASE CODEWORD
+    CONFIGURATIONS, but that with RANDOMLY CHOSEN codes over LARGE ALPHABETS,
+    more errors can be corrected."  *** THE STRUCTURED-VS-RANDOM DICHOTOMY OF
+    THE ENTIRE MODERN LITERATURE, IN A 2001 ABSTRACT, LARGE-ALPHABET QUALIFIER
+    INCLUDED. ***
+    STATUS: STILL NOT LOCAL — IEEE-IT 47(4); confirmed CLOSED ACCESS everywhere
+    (OpenAlex oa_status "closed", no repository full text; Crossref's only link
+    is an IEEE staging URL returning 418).  Everything above is quoted through
+    [GHSZ02] §§I and II-B, [CW04], [ABF26] and the publisher's abstract — which
+    together cover its content.  C56 remains open only for its "certain values
+    of δ", i.e. whether the menu rates fall inside its tightness window.
+  THM 3.16 ([CW07]).  Fix q, C := RS[F_q,L,k], |L| = n.  Let t be least with
+    C(n,t)/q^{t-k} <= 1 and delta := 1 - t/n.  A polynomial-time algorithm
+    outputting Lambda(C,delta,f) for every f yields a RANDOMIZED POLYNOMIAL-TIME
+    DISCRETE-LOG ALGORITHM in F_{q^{t-k}}.
+    *** A WARNING ABOUT ALGORITHMS, NOT COMBINATORICS.  [ABF26] stresses this is
+    not a major obstruction here, since modern SNARKs do not need efficient list
+    decoding. ***  Note the t in its statement is exactly the Elias/annealed
+    threshold C(n,t)/q^{t-k} <= 1.
+
+HOW EACH ONE MISSES THE PRIZE'S CELL
+  [BKR06]: extension fields (subspace polynomials), and FULL DOMAIN L = F_q.
+  [GHSZ02]: prime fields but LOW RATE (k = p^alpha, alpha < 1) and full domain.
+  [JH01]: constant block length.
+  [CW07]: about algorithms; the prize is combinatorial.
+  *** THAT IS PRECISELY THE GAP [KKH26] CLOSED: prime fields, SMOOTH domains,
+  constant rate, growing n. ***
+
+LIMITATIONS
+  L1. [GHSZ02] IS NOW LOCAL AND FULLY READ
+      (`ghsz02_combinatorial_bounds_list_decoding.txt`), and [CW07]'s primary
+      this corpus holds under the [CW04] label (`_pdf/chengwan_list_bdd_rs.pdf`; see
+      `hardness_of_decoding_rs.txt` §2).  The rest are quoted through [ABF26]
+      §3.2 — and for [JH01] that is now known to be a REAL loss, not a
+      formality: [ABF26] reports its Theorem 2 and omits both its counting bound
+      and its positive radius bound (see the inset under Thm 3.14).
+  L2. [BKR06]'s dependence on extension-field structure is the single most
+      important caveat in this group and is stated by [ABF26] explicitly.
+  L3. [CW07]'s conclusion is conditional on the discrete-log assumption being
+      hard — it is a hardness transfer, not an impossibility.
+
+RELATION TO THE_PROOF
+  * *** THE MISS-TABLE ABOVE IS THE BEST ONE-PARAGRAPH RELATED-WORK FOR THE
+    ATTACK SIDE.  It shows the prize's cell was reached only in 2026, and by one
+    construction ([KKH26], with [Kam26] as the explicit companion) — which is
+    exactly the construction R524 must be positioned against
+    (_tables/TABLE_2_attacks.txt). ***
+  * [ABF26] §2.2 + Lemma 2.21 note that small-characteristic BASE fields import
+    the binary pathologies of [BKR06] into extension codes.  That is the same
+    base-field mechanism as Table 1's Case B and [FS25].  *** So [BKR06] is not
+    irrelevant to deployment even though it is char-2: through Lemma 2.21 it
+    bounds extension codes over small base fields.  Worth one sentence. ***
+  * [CW07]'s threshold "least t with C(n,t)/q^{t-k} <= 1" IS the Elias/annealed
+    count in the shortfall coordinate — the same quantity as Table 1's ceiling
+    column.  A reader who knows [CW07] will recognise it; naming the coincidence
+    costs nothing.

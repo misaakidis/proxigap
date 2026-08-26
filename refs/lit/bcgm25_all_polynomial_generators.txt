@@ -1,0 +1,92 @@
+================================================================================
+[BCGM25]  Bordage, Chiesa, Guan, Manzur — ALL POLYNOMIAL GENERATORS PRESERVE
+          DISTANCE WITH MUTUAL CORRELATED AGREEMENT
+================================================================================
+TIER 2 — Spine A (second ring).
+ROLE    *** THE MOST GENERAL POSITIVE MCA RESULT: every polynomial generator has
+        MCA for every linear code, with errors matching or improving all prior
+        bounds.  It also isolates the RIGHT NECESSARY CONDITION — zero-evasion —
+        and asks whether it is sufficient. ***
+STATUS  Abstract + §1.1 read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-2051.pdf   (Bordage, Chiesa, Guan, Manzur — EPFL;
+        PDF dated 19 May 2026)
+
+BIB
+  @misc{BCGM25,
+    author = {Sarah Bordage and Alessandro Chiesa and Ziyi Guan and Ignacio Manzur},
+    title  = {All Polynomial Generators Preserve Distance with Mutual Correlated
+              Agreement},
+    howpublished = {Cryptology ePrint Archive, Paper 2025/2051}, year = {2025},
+  }
+
+THE FRAMEWORK
+  A GENERATOR is a function mapping a random seed to a list of coefficients.
+  DEFINITION 2 (POLYNOMIAL GENERATOR).  For S_1,...,S_s subset F,
+  G : S_1 x ... x S_s -> F^l is a polynomial generator if
+  G(x) = (P_j(x))_{j in [l]} with P_1,...,P_l LINEARLY INDEPENDENT polynomials in
+  F[X_1,...,X_s].  "a rich class that includes ALL examples of generators
+  considered in the distance preservation literature."
+  ZERO-EVADING ERROR:
+      eps_ZE := max_{v in F^l \ {0}}  Pr_{x in S}[ G(x) . v^T = 0 ].
+  *** eps_ZE <= min_gamma eps_MCA(gamma) (Lemmas 3.16, 3.18), so zero-evasion is
+  NECESSARY.  The paper's organising question: DO ALL ZERO-EVADING GENERATORS
+  HAVE MUTUAL CORRELATED AGREEMENT? ***
+
+THEOREM 1 (informal).  Let G be a polynomial generator with
+d_i := max_j deg_{X_i}(P_j).  Then for every linear code C subset F^n with
+relative distance delta_C and tradeoff parameter eta in (0,1), G has MCA with
+      eps_MCA(gamma) =
+        max{n gamma, 1} * sum_i d_i/|S_i|          if gamma <= delta_C/(max_i d_i + 2)
+        O(n/eta) * sum_i d_i/|S_i|                 if gamma <= 1 - (1-delta_C+eta)^{1/(max_i d_i + 2)}
+  Both bounds are THE ZERO-EVADING ERROR WITH A MULTIPLICATIVE OVERHEAD; the two
+  are incomparable in applicability and in the error achieved.  The
+  unique-decoding bound is proved TIGHT for the univariate powers generator
+  G(x) = (1, x, ..., x^s).
+  Applied to the AFFINE SPACE GENERATOR G(x_1..x_s) = (1,x_1,...,x_s)
+  (eps_ZE = 1/|F|), Theorem 1 RECOVERS the best prior bounds [GKL24].
+
+FURTHER RESULTS
+  * For REED-SOLOMON codes specifically: all polynomial generators satisfy MCA
+    UP TO THE JOHNSON BOUND, improving [BCIKS20] and answering a question posed
+    there.  ([ABF26] Table 1 row 3 cites [BCGM25] among the Johnson-radius MCA
+    results, and §4.2 notes it extends MCA to general polynomial generators
+    f_0 + G(gamma) f_1.)
+  * A TOOLBOX for MCA generators (§4): closure under LINEAR TRANSFORMATIONS,
+    TENSOR PRODUCTS, and MATRIX-VECTOR COMPOSITION.  [Jo26] uses these closure
+    lemmas to transfer its interleaving result to polynomial generators.
+  * §5 two counting lemmas; §6 MCA for MDS generators (unique decoding and list
+    decoding); §7 the affine space generator; §3.4 a Corradi lemma.
+  * §A: LIST-DECODING COMMUTATIVITY — for a good seed x, the list of codewords
+    close to the combined word u_x = sum_j G(x)_j u_j EQUALS the G(x)-combination
+    of the codewords in the individual lists.  "linearly combine and then list
+    decode" = "list decode and then linearly combine".  *** This is the cleanest
+    statement of what MCA buys, and it is why MCA has become "the gold standard"
+    for distance preservation. ***
+  * [ABF26] open direction §7.5 records: a code with MCA for BOTH affine and
+    univariate combinations has MCA for EVERY polynomial generator.
+
+LIMITATIONS
+  L1. *** "all known analyses that establish distance preservation for generators
+      (INCLUDING THOSE IN THIS PAPER) ARE LIMITED BY THE LIST-DECODING BOUND OF
+      THE GIVEN CODE C." ***  The paper says so itself, and immediately notes
+      that going beyond it for RS is what the Ethereum prize is about.
+  L2. Zero-evasion is proved NECESSARY but not proved SUFFICIENT; the general
+      question is left open.
+  L3. §1.1 read only.
+
+RELATION TO THE_PROOF
+  * *** L1 IS THE SINGLE BEST ONE-SENTENCE STATEMENT OF THE BARRIER THE PAPER
+    CLAIMS TO CROSS, IN THE FIELD'S OWN WORDS, FROM A 2026 PAPER.  Quote it in
+    the introduction. ***
+  * Theorem 1's shape — MCA error = zero-evading error times an overhead — is the
+    natural frame in which to state any new MCA bound.  If THE_PROOF's safety
+    half can be phrased as "eps_MCA <= (census) / |F|", the comparison to
+    "eps_MCA <= eps_ZE x overhead" is immediate and favourable, because the
+    census is a finer object than a zero-evading error.
+  * The §4 TOOLBOX (linear transformations, tensor products, matrix-vector
+    composition) is what would extend a two-word result to the batched and
+    powers-of-gamma generators actually deployed — the same job THE_PROOF's own
+    batching ledger does by hand.  Cite it rather than redoing it.
+  * §A's list-decoding commutativity is the property THE_PROOF §2¾'s bridge makes
+    exact: Bad(L) = image(S |-> gamma_S) says precisely which seeds fail to
+    commute.  Worth one sentence.

@@ -1,0 +1,405 @@
+================================================================================
+COMBINATORIAL BOUNDS FOR LIST DECODING — [GHSZ02] Guruswami, Håstad, Sudan,
+Zuckerman.  *** THE PRIMARY, FETCHED 2026-08-26.  Previously in this corpus only
+through [ABF26] §3.2's one-line Theorem 3.13. ***
+================================================================================
+TIER 1 — Spine A, list-decoding ring.  FULL DEPTH.
+ROLE    *** IT CONTAINS THE TWO-SIDED VERSION OF THE COUNTING BOUND THE WHOLE
+        CORPUS RESTS ON (Lemma 19), AND IT NAMES THE PRIZE'S TWO QUESTIONS,
+        IN 2002, AS ITS TWO MAIN DEFINITIONS (U_ℓ and L_ℓ). ***
+        It also turns out to be the paper that carries [JH01]'s statement in a
+        form no other secondary in this corpus does — see §6.
+
+BIB
+  @article{GHSZ02,
+    author  = {Venkatesan Guruswami and Johan H\r{a}stad and Madhu Sudan and
+               David Zuckerman},
+    title   = {Combinatorial Bounds for List Decoding},
+    journal = {IEEE Trans. Inform. Theory},
+    volume  = {48}, number = {5}, pages = {1021--1034}, year = {2002},
+    note    = {Preliminary version: 38th Allerton Conf., 2000},
+  }
+  LOCAL: `_pdf/ghsz02_combinatorial_bounds_list_decoding.pdf`
+         (journal version, 14 pp., from D. Zuckerman's page; the 10-page
+         conference version is at people.kth.se/~johanh/ghszlist.pdf).
+STATUS  §§I–III and V read in full; §IV (Thm 5's probabilistic argument) and
+        §III-D/E (the Fourier/BCH machinery for Thm 13) read at statement depth.
+        FETCHED 2026-08-26 while chasing C56 ([JH01]).
+
+--------------------------------------------------------------------------------
+1. THE TWO DEFINITIONS — *** THEY ARE THE PRIZE'S TWO CHALLENGES, IN 2002. ***
+--------------------------------------------------------------------------------
+  The paper's whole frame is two functions.  Fix a list-size function ℓ.
+  For a code C, radius(C,ℓ) = max e such that EVERY ball of radius e holds ≤ ℓ
+  codewords; Rad(C,ℓ) = lim inf_i radius(C_i, ℓ(n_i))/n_i for a family C.
+
+    DEF 3.  U_ℓ(R)  =  sup   Rad(C, ℓ)      over families of RATE >= R.
+    DEF 7.  L_ℓ(δ)  =  inf   Rad(C, ℓ)      over families of DISTANCE >= δ.
+
+  U is "the BEST code of this rate"; L is "the WORST code of this distance".
+  Specialisations: ℓ ≡ c constant gives U^const_c, L^const_c; ℓ polynomial gives
+  U^poly_c, L^poly_c; c → ∞ gives U^const, U^poly, L^const, L^poly.
+
+  *** THE GRAND LIST-DECODING CHALLENGE OF [ABF26] IS AN L-QUESTION, NOT A
+  U-QUESTION, AND SAYING SO IS WORTH A SENTENCE IN THE PAPER. ***
+  The prize asks: for THE Reed–Solomon family on smooth domains — one specific
+  family, whose distance is 1−ρ+1/n by Singleton — how large can δ* be with
+  |Λ(C^{≡m}, δ*)| ≤ ε*|F|?  That is asking for Rad of ONE family with a
+  particular ℓ, i.e. a point on the L-side of the ledger: the code is given, the
+  radius is the unknown.  The literature that says "random RS reaches capacity"
+  ([BGM23], [AGL24], [AGGZ25]) is answering the U-question — the best code of
+  this rate — which is why those results are existential and do not transfer.
+  GHSZ02 built exactly this distinction and it has been re-derived informally in
+  the modern papers without the vocabulary.
+
+  ZYABLOV–PINSKER, quoted here (§II-A): *** U^const(R) = U^poly(R) = H^{-1}(1−R). ***
+  That is the LIST-DECODING CAPACITY THEOREM in the corpus's
+  `information_theory_capacity_and_list_decoding.txt`, in U-notation: the best
+  code of rate R list-decodes exactly to the Elias radius, and constant lists
+  suffice.  GHSZ02's Theorem 5 refines the c-dependence:
+        THM 5.  U^const_c(R)  >=  H^{-1}(1 − R − 1/c).
+  and Theorem 6 (from Blinovsky) gives the strict separation
+        U^const_c(R)  <  H^{-1}(1 − R)   for every constant c.
+  *** SO CONSTANT LISTS NEVER REACH THE ELIAS RADIUS EXACTLY; ONLY c → ∞ DOES.
+  THAT IS THE SAME PHENOMENON AS ε_mca's ℓ(θ) BLOWING UP AT r_E. ***
+
+--------------------------------------------------------------------------------
+2. *** LEMMA 19 — THE COUNTING BOUND, TWO-SIDED, FOR MDS CODES. ***
+   THIS IS THE CENTRAL RESULT OF THIS ENTRY.
+--------------------------------------------------------------------------------
+  VERBATIM.  "Lemma 19: For any MDS [n,k]_q code C and a >= k,
+        (1/e) · C(n,a) · q^{k−a}   <=   E_x[ |B(x, n−a) ∩ C| ]   <=   C(n,a) · q^{k−a}."
+
+  *** C(n,a)·q^{k−a} = C(n,a)/q^{a−k} IS EXACTLY THE ĝ COUNT.  It is [JH01]'s
+  bound, it is what [CW04] calls "a simple bound given by Justesen and Hoholdt",
+  it is `LANDING.md` §5.2's C(n,t)/q^{t−k}, and it is the annealed/first-moment
+  count of [ABF26] Cor 3.8 and `_tables/TABLE_1_deficit.txt`. ***
+  *** AND GHSZ02 GIVES THE MATCHING LOWER BOUND, WITHIN A FACTOR OF e.  NO
+  SECONDARY IN THIS CORPUS RECORDED THAT THE BOUND IS TWO-SIDED. ***
+
+  THE PROOF, IN FULL (it is fifteen lines, and worth reproducing because the
+  paper may want it):
+    UPPER.  Fix any set S_a of a positions.  Fix S_k ⊆ S_a with |S_k| = k.  For
+      each x there is a UNIQUE codeword w_x agreeing with x on S_k (MDS: any k
+      positions are an information set).  Pr[w_x agrees with x on all of S_a]
+      = q^{k−a}.  So the expected number of codewords agreeing with x on S_a is
+      <= q^{k−a}; sum over the C(n,a) choices of S_a.
+    LOWER.  Same w_x.  Pr[w_x agrees on S_a AND disagrees off S_a]
+      = q^{k−a}·(1 − 1/q)^{n−a}.  For an MDS code n < q + k − 1, so
+      n − a <= n − k < q − 1, hence (1 − 1/q)^{n−a} > 1/e.  These events are
+      disjoint across choices of S_a, so no overcounting.
+    *** THE ONLY HYPOTHESIS IS  n < q + k − 1  — THE MDS SINGLETON WINDOW.
+    In the prize's regime (n <= 2^40, |F| < 2^256) it holds by 200+ bits. ***
+
+  VERIFIED HERE (2026-08-26).  For a linear code, translation invariance gives
+  the EXACT value in closed form,
+        E_x[|B(x,r) ∩ C|]  =  q^k · V_q(n,r) / q^n,   V_q(n,r) = Σ_{i<=r} C(n,i)(q−1)^i,
+  so Lemma 19 can be checked without enumeration.  Both inequalities hold at
+  every radius for RS[6,3]_7, RS[10,4]_11 and RS[16,4]_17; the upper bound's
+  slack ratio runs 1.00–1.77 and is EXACTLY 1 at a = n.  The factor e is not
+  attained — the true worst slack in those runs is ~1.77, well inside e = 2.718.
+
+  *** THE CONSEQUENCE THAT MATTERS FOR THE PAPER: ĝ IS NOT MERELY AN UPPER
+  BOUND, IT IS THE TRUTH TO SUB-INTEGER PRECISION AT DEPLOYED PARAMETERS. ***
+  A factor of e is 1.443 bits.  One integer rung of a changes the count by
+  log2( q·(a+1)/(n−a) ) ≈ 27–31 bits at n = 2^20, q = 2^31−1.  So the entire
+  two-sided gap of Lemma 19 is worth
+        0.046 – 0.053 OF ONE RUNG   ( ≈ 5·10^{−8} in relative radius ),
+  computed here at all four menu rates.  *** THE FIRST-MOMENT THRESHOLD AND THE
+  TRUE EXPECTED COUNT AGREE TO WITHIN A TWENTIETH OF ONE COORDINATE. ***
+
+  AND THE THRESHOLD IS THE ELIAS RADIUS, CONFIRMED NUMERICALLY FROM A SECOND,
+  INDEPENDENT DEFINITION.  Solving  C(n,a)·q^{k−a} < 1  by bisection at
+  n = 2^20, q = 2^31−1 gives  (n − ĝ)/n  =
+        ρ = 1/2   :  0.467838      ρ = 1/4   :  0.722516
+        ρ = 1/8   :  0.855803      ρ = 1/16  :  0.925117
+  `_tables/TABLE_1_deficit.txt` Case B, computed from  ρ = 1 − H_q(r_E),  has
+  0.4678 / 0.7225 / 0.8558 / 0.9251.  *** AGREEMENT AT EVERY DECIMAL COMPUTED.
+  THE 2001 COUNTING THRESHOLD AND THE 1957 ENTROPY RADIUS ARE ONE NUMBER, AND
+  THE CORPUS NOW HAS BOTH DERIVATIONS AND A PROOF THAT THEY CANNOT SEPARATE BY
+  MORE THAN 1/20 OF A COORDINATE. ***  (Case B validated a FOURTH way; cf.
+  README finding 25 and the S-two Table 6 cross-check.)
+
+--------------------------------------------------------------------------------
+3. COROLLARY 20 — WHAT [ABF26]'s THEOREM 3.13 ACTUALLY IS
+--------------------------------------------------------------------------------
+  VERBATIM.  "Corollary 20: For any constants ε, γ > 0, for large enough n,
+        L^poly_n( 1 − n^{ε−1} )  <=  1 − (1−γ)·n^{ε−1}/ε,
+   where L^poly_q denotes the analog of L^poly for q-ary codes."
+  PROOF (verbatim, four lines): "Use an MDS [n,k]_q code with n = q and k = n^ε,
+   such as a Reed–Solomon code.  Then C(n,a)q^{k−a} >= (n/a)^a n^{k−a} = n^k/a^a.
+   Letting a = (1−γ)n^ε/ε, for large enough n we have a^a <= n^{(1−γ/2)n^ε}, and
+   the expected number of codewords in a ball of radius n−a is Ω(n^{(γ/2)n^ε})."
+
+  *** THREE CORRECTIONS/SHARPENINGS TO HOW THE CORPUS HAS BEEN CARRYING THIS. ***
+  (a) IT IS AN L-STATEMENT, NOT A CONSTRUCTION.  There is no explicit bad word.
+      Lemma 19's LOWER bound says the AVERAGE ball at that radius is
+      superpolynomially populated, so SOME ball is.  The witness is
+      non-constructive by first moment — exactly the [CS25]-style annealed
+      argument, in 2002.  *** THIS IS THE CLEANEST CONTRAST WITH [KKH26], WHICH
+      IS FULLY EXPLICIT (its Appendix C construction). ***
+  (b) THE DOMAIN IS THE WHOLE FIELD:  n = q.  `LANDING.md` §5.2 calls it "a
+      prime-field analogue" and `bad_words_for_structured_rs.txt` renders it as
+      RS[F_p, F_p, ⌊p^α⌋].  BOTH ARE FAITHFUL — q is an arbitrary prime power,
+      primes included, and the evaluation set is all of F_q.  But say the
+      domain out loud: *** IT IS NOT A SMOOTH DOMAIN, AND CANNOT BE, BECAUSE
+      n = q IS NOT A DIVISOR OF q − 1. ***  That is a stronger miss than "full
+      domain": Corollary 20's parameters are structurally incompatible with the
+      prize's cell, not merely different from it.
+  (c) THE RATE GOES TO ZERO:  k = n^ε with ε < 1, so ρ = n^{ε−1} → 0.  The
+      radius 1 − (1−γ)n^{ε−1}/ε → 1.  *** SO IT LIVES AT ρ → 0, δ → 1 — THE
+      OPPOSITE CORNER OF THE MENU FROM ρ ∈ {½,¼,⅛,1/16}. ***
+
+  Corollary 20 is used to prove THEOREM 10, which is about a CONCATENATED code
+  (RS ∘ Hadamard, binary, blocklength n with the RS part of length √n).  Do not
+  quote Theorem 10 as an RS statement.
+
+--------------------------------------------------------------------------------
+4. CONJECTURE 9 — *** THE JOHNSON BOUND, CONJECTURED TIGHT, IN 2002. ***
+--------------------------------------------------------------------------------
+  VERBATIM.  "Conjecture 9: For every 0 < δ < 1/2,
+        L^const(δ)  =  L^poly(δ)  =  ½·( 1 − √(1 − 2δ) )."
+  The right-hand side is the BINARY JOHNSON RADIUS.  Read through Def 7, the
+  conjecture says: *** FOR EVERY BINARY CODE OF DISTANCE δ, THE JOHNSON RADIUS
+  IS EXACTLY WHERE BOUNDED LISTS STOP — AND THERE IS A CODE THAT STOPS THERE. ***
+  Known frame around it: L_1(δ) = δ/2 (unique decoding); L^poly(δ) <= δ; and
+        L^poly(δ)  >=  ½(1 − √(1−2δ)),      L^const_c(δ)  >=  ½(1 − √(1−2δ+2δ/c)),
+  the Johnson bound and its list-size-c refinement, so "all lower bounds of
+  interest lie in [δ/2, δ]".
+  PROGRESS REPORTED: Theorem 11 gives L^poly_c(δ) < δ for every c and every
+  0 < δ < 1/2 UNCONDITIONALLY (the first proof that linear codes with
+  polynomially many codewords strictly inside the distance exist); Theorem 12
+  gets to ½[1 − (1−2δ)^{½+ε}] for δ = ½(1 − Θ((log n)^{ε−1})), i.e. "almost"
+  Conjecture 9 at δ → ½; and §VI reports that Guruswami [11] resolves
+  Conjecture 9 outright *** UNDER A WIDELY BELIEVED NUMBER-THEORETIC
+  CONJECTURE ***.
+
+  *** C57 CHASED AND ANSWERED, 2026-08-26.  CONJECTURE 9 IS ESSENTIALLY A
+  THEOREM, AND UNCONDITIONALLY SO. ***
+    [Gur02] V. Guruswami, "Limits to list decodability of linear codes",
+      STOC 2002, pp. 802-811 (the "[11] Manuscript, November 2001" of §VI).
+      Proves Conjecture 9 *** UNDER ARTIN'S CONJECTURE ON PRIMITIVE ROOTS ***
+      — that a fixed non-square integer a ≠ −1 is a primitive root mod
+      infinitely many primes.  So the number-theoretic hypothesis §VI leaves
+      unstated is Artin, and the corpus's Spine B already carries the
+      surrounding number theory (`prime_selection_thornerzaman_linnik_dirichlet
+      .txt`): Artin sits in the same family as the primitive-root/Dirichlet
+      statements [KKH26] §2.3 needs, and Hooley proved it under GRH.
+    [GS03] V. Guruswami, I. Shparlinski, "Unconditional proof of tightness of
+      Johnson bound", SODA 2003, pp. 754-755 (two pages).  *** REMOVES THE
+      ASSUMPTION, at the cost of an additive slack: L(δ) <= J(δ) + γ_0 for a
+      "very small absolute constant" γ_0, where J is the Johnson bound. ***
+    NET:  *** FOR BINARY LINEAR CODES, THE JOHNSON BOUND IS TIGHT UP TO AN
+    ABSOLUTE ADDITIVE CONSTANT, UNCONDITIONALLY, SINCE 2003. ***
+    THE CAVEAT THAT KEEPS THE PRIZE ALIVE, AND IT MUST BE STATED WITH THE
+    CLAIM: this whole line is BINARY LINEAR codes.  The prize's codes are q-ary
+    with q up to 2^256 and n/q < 2^-216, and §II-B's own remark plus [JH01]'s
+    "does not apply for codes over any fixed size alphabet" both flag the
+    alphabet as the operative variable.  So the correct sentence is: *** the
+    Johnson ceiling is a theorem in the binary linear world and a conjecture-
+    plus-MDS-instance in the large-alphabet world, and the prize lives entirely
+    in the second. ***  Neither [Gur02] nor [GS03] is local; both are ACM-only
+    (SODA'03 is 2 pages).  Statements above are from the published abstracts.
+
+  *** WHY THIS MATTERS TO THE PRIZE, IN ONE SENTENCE.  The general-code answer
+  to the prize's L-question was conjectured in 2002 to be JOHNSON, not capacity
+  — so any δ* above Johnson must come from Reed–Solomon-on-smooth-domains being
+  special, and the burden of the Grand Challenges is precisely to exhibit that
+  specialness. ***  This is a better framing for THE_PROOF §1's scope paragraph
+  than "capacity-seeking proposals": the classical expectation is Johnson, the
+  deployed proven configurations are at or below Johnson (S-two Table 5), and
+  everything above Johnson is conjecture-backed on both the positive side
+  ([BCIKS20] Conj 8.4, [CS25]'s entropy repairs, [CGHLL26] Conj 1–2) and the
+  negative side (Conjecture 9 here).
+
+--------------------------------------------------------------------------------
+5. THE REMARK ON q-ARY CODES — *** BEATING GV IMPLIES BAD LIST DECODING. ***
+--------------------------------------------------------------------------------
+  VERBATIM (§II-B Remark).  "For codes over an alphabet of size q for large
+  enough q, it turns out that L^poly_q(δ) < δ for certain values of δ can be
+  easily deduced from existing results on codes that beat the Gilbert–Varshamov
+  bound. ... it is easy to show that for any code that lies ABOVE the GV bound,
+  the expected number of codewords at a Hamming distance of at most d from a
+  random received word, where d is the minimum distance of the code, is
+  EXPONENTIAL.  Since q-ary codes that beat the GV bound are known for all
+  square prime powers q >= 49 (specifically certain algebraic-geometric codes
+  [21]), it follows that for certain q >= 49 and certain values of δ, we indeed
+  have L^poly_q(δ) < δ."
+
+  *** A STRUCTURAL IMPLICATION THE CORPUS HAD NOT RECORDED: RATE-DISTANCE
+  EXCELLENCE AND LIST-DECODING EXCELLENCE ARE IN TENSION.  A code above GV is
+  necessarily bad at the distance radius, by a one-line first-moment count. ***
+  RS is MDS, hence far above GV at every rate — so this remark applies to RS
+  with maximum force, and it is the same first-moment engine as Lemma 19.
+  Cross-reference `classical_rate_distance_bounds.txt` (GV, Singleton, EB) and
+  `reed_solomon_mds_and_weight_enumerators.txt`.  This also explains, without
+  any new machinery, WHY the attack band sits immediately below 1−ρ: MDS
+  saturates Singleton, so its balls at the distance radius are maximally
+  crowded.
+
+--------------------------------------------------------------------------------
+6. WHAT THIS PAPER SAYS ABOUT [JH01] — *** THE C56 SUBSTITUTE. ***
+--------------------------------------------------------------------------------
+  [JH01] Justesen–Høholdt, "Bounds on list decoding of MDS codes", IEEE-IT
+  47(4):1604–1609, May 2001, is CLOSED ACCESS EVERYWHERE (OpenAlex:
+  oa_status "closed", no repository full text; Crossref's only link is an IEEE
+  staging URL that returns 418).  GHSZ02 is its reference [16] and reports it
+  twice, and between the two reports plus the publisher's abstract the corpus
+  now has its content without the PDF.
+
+  (a) THE HISTORICAL ROLE (§I).  VERBATIM: "investigations of the tightness of
+      the algorithms have led *** Høholdt and Justesen [16] to RE-INITIATE the
+      investigation of the combinatorial bounds on list decoding. ***"
+      So [JH01] is the paper that restarted this line after Sudan/GS made
+      list decoding algorithmic.  That is a clean opening sentence for a
+      related-work section.
+
+  (b) THE RESULT (§II-B).  VERBATIM: "Upper bounds on L^poly and L^const are not
+      as well studied.  *** Justesen and Høholdt [16] demonstrate some MDS code
+      families C of distance δ with  Rad(C, c) <= ( 1 − √(1−δ) )  for every
+      constant c, for certain values of δ, *** but this does not apply for codes
+      over any fixed size alphabet, and in particular for binary codes."
+      READ IT CAREFULLY.  1 − √(1−δ) is the q-ARY JOHNSON RADIUS at distance δ.
+      Rad(C,c) is the radius at which lists of size c still hold.  So:
+      *** [JH01] EXHIBITS MDS FAMILIES WHOSE CONSTANT-LIST RADIUS IS AT MOST
+      JOHNSON — I.E. JOHNSON IS TIGHT, AND CANNOT BE BEATEN WITH CONSTANT
+      LISTS, ON THOSE FAMILIES.  THAT IS AN UPPER BOUND OF EXACTLY THE GRAND
+      LIST-DECODING CHALLENGE'S SHAPE, FOR MDS CODES, IN 2001. ***
+      This is the "upper bound for the radius of the Hamming balls containing a
+      constant or less number of codewords" that [CW04] attributes to the same
+      paper (see `hardness_of_decoding_rs.txt` §2), now with its statement.
+
+  (c) THE ESCAPE HATCH, AND IT IS THE PRIZE'S OWN REGIME.  "*** this does not
+      apply for codes over any fixed size alphabet ***".  [JH01]'s tightness
+      needs the alphabet to GROW.  The prize fixes |F| < 2^256 with n <= 2^40 —
+      a large but BOUNDED alphabet, and n/q < 2^{-216}.  So the prize's codes
+      sit on the side where [JH01]'s obstruction is asserted, not the side
+      where it is excluded.  *** BEFORE ANY δ* ABOVE JOHNSON IS CLAIMED, [JH01]
+      IS THE RESULT THAT MUST BE CHECKED FOR OVERLAP.  Which parameter values
+      are its "certain values of δ", and do the menu rates fall in them, is the
+      single unanswered question left by C56. ***
+
+  (d) THE PUBLISHER'S ABSTRACT, VERBATIM (via OpenAlex): "We derive upper bounds
+      on the number of errors that can be corrected by list decoding of
+      maximum-distance separable (MDS) codes using small lists.  We show that
+      *** the performance of Reed–Solomon (RS) codes, for certain parameter
+      values, is limited by WORST CASE CODEWORD CONFIGURATIONS, but that with
+      RANDOMLY CHOSEN codes over LARGE ALPHABETS, more errors can be
+      corrected. ***"
+      *** THE STRUCTURED-VS-RANDOM DICHOTOMY THAT ORGANISES THE ENTIRE MODERN
+      LITERATURE — [BGM23], [AGL24], [AGGZ25], [ABF26] §3.1 vs §3.2 — IS THE
+      SECOND SENTENCE OF A 2001 ABSTRACT, INCLUDING THE "LARGE ALPHABETS"
+      QUALIFIER THAT [AGL24] Thm 1.1 STILL CARRIES AS
+      |F| >= n + k·2^{10ℓ/η}. ***
+
+--------------------------------------------------------------------------------
+7. THE REST OF THE PAPER, IN BRIEF (not load-bearing here)
+--------------------------------------------------------------------------------
+  * THM 13 / §III-E.  Existence of multiplicative subgroups S of GF(2^t), |S| = s,
+    with a Boolean f whose Fourier mass on every coset β·S is >= √(s/3).  Built
+    from a BCH code of distance >= 5, whose generator h gives S = {1,X,...,X^{s−1}}
+    inside F_2[X]/(h) with NO FOUR DISTINCT ELEMENTS SUMMING TO ZERO.
+    *** NOTE FOR SPINE B: "no four distinct elements of S sum to 0" IS A
+    PAIR-FREE/SUM-FREE CONDITION ON A MULTIPLICATIVE SUBGROUP — the same species
+    of object as `lamleung2000_conwayjones1976_vanishing_sums.txt`,
+    `zhuwan2011_liwan2008_subset_sums.txt` and THE_PROOF §4's gap condition,
+    obtained here from BCH distance rather than from cyclotomy.  Different
+    field (GF(2^t) not F_p) and different target, but the SAME move. ***
+  * LEMMA 14 / THM 12.  The bad-word construction: codewords P(x) = R(x)^p for
+    random R of degree <= ⌊ℓ/p⌋, p = (n−1)/s, so every RS symbol lands in
+    S ∪ {0} — *** THE POWER MAP ONTO A MULTIPLICATIVE SUBGROUP, which is
+    [ABF26] Def C.3's ψ : x ↦ x^m and THE_PROOF §5's fold, used in 2002 to
+    make codewords whose Hadamard images correlate with a fixed vector. ***
+    The pairwise independence of the symbols is what makes the second-moment
+    step work.
+  * THM 5 / §IV.  U^const_c(R) >= H^{-1}(1 − R − 1/c), by the probabilistic
+    method; non-constructive, no high-probability version (open question in §VI).
+  * §V.  Concatenation application: binary linear codes of rate Ω(ε^4), distance
+    >= ½−ε, efficiently list-decodable from ½−ε errors with lists O(ε^{-2}).
+
+--------------------------------------------------------------------------------
+8. METHODOLOGY
+--------------------------------------------------------------------------------
+  First and second moments over random received words (Lemmas 19, 14); the
+  probabilistic method over random linear codes (Thm 5); discrete Fourier
+  analysis over F_2^t with group characters (§III-A, Thm 13); BCH minimum
+  distance as a sum-free certificate (Lemma 18); concatenation (Thms 10, and §V).
+  *** NO ALGEBRAIC-GEOMETRY, NO LIST-DECODING ALGORITHM.  THE PAPER IS PURELY
+  COMBINATORIAL AND ITS TOOLS ARE THE ONES THIS CORPUS ALREADY USES. ***
+
+--------------------------------------------------------------------------------
+9. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. Everything binary except Lemma 19, Cor 20 and the §II-B remark.  The
+      headline conjecture (Conj 9) and Theorems 5, 10, 11, 12 are about binary
+      codes; the q-ary statements are the incidental ones — which happen to be
+      the ones this corpus needs.
+  L2. Corollary 20 is non-constructive (first moment) and sits at ρ → 0, δ → 1,
+      with n = q.  It is not an attack on any deployed parameter set.
+  L3. *** C57 RESOLVED (see §4): the unstated conjecture is ARTIN'S PRIMITIVE-
+      ROOT CONJECTURE ([Gur02] STOC'02), and [GS03] (SODA'03) removes it at the
+      cost of an additive γ_0.  BUT the whole line is BINARY LINEAR codes; no
+      q-ary or MDS version is known to this corpus, and [JH01]'s MDS instance
+      (§6b) is the only large-alphabet evidence.  Neither [Gur02] nor [GS03] is
+      local — both ACM-only; §4's statements are from published abstracts. ***
+  L4. Lemma 19's constant is e, not 1.  It is an average over received words,
+      not a statement about any particular word, and says nothing about the
+      MAXIMUM ball occupancy — which is what a proximity-gaps attack needs.
+      The gap between "the average ball is crowded" and "here is a crowded ball"
+      is exactly the gap between Corollary 20 and [KKH26].
+  L5. [JH01] itself remains unread (C56); §6 above is entirely second-hand from
+      [GHSZ02], [CW04] and the publisher's abstract.
+
+--------------------------------------------------------------------------------
+10. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** LEMMA 19 IS THE CITABLE FORM OF THE ANNEALED COUNT, AND IT IS
+      TWO-SIDED.  Wherever the paper writes the first-moment threshold, cite
+      [GHSZ02] Lemma 19 (two-sided, with proof) and [JH01] (origin), NOT
+      [CW04] (which only quotes it).  The two-sidedness is worth stating:
+      §9's census is not chasing an upper bound that might be loose — at
+      deployed parameters the annealed count is the true expected count to
+      within 1/20 of one coordinate (§2). ***
+  R2. *** CONJECTURE 9 REFRAMES THE SCOPE PARAGRAPH OF §1.  The classical
+      expectation for the worst code of a given distance is JOHNSON.  So a
+      δ* = 1−ρ−a*/n far above Johnson is not "strengthening a classical
+      guarantee" against a neutral background — it is asserting that RS on a
+      smooth domain escapes a conjectured general-code ceiling.  That is a
+      STRONGER and more interesting claim than the current phrasing, and it
+      makes the two-sidedness of δ* the point: the same stair that gives the
+      attack is what licenses the safety half above Johnson. ***
+  R3. [JH01]'s "randomly chosen codes over large alphabets do better" (§6d) is
+      the 2001 statement of the corpus's central structural fact, and its
+      "worst case codeword configurations" is the 2001 name for [KKH26]'s
+      construction.  *** ONE SENTENCE OF RELATED WORK, TWENTY-FIVE YEARS OF
+      RANGE: Justesen–Høholdt 2001 said RS is limited by worst-case codeword
+      configurations while random codes over large alphabets are not; that
+      sentence is still the state of the art, and the prize is the request to
+      make it quantitative on smooth domains. ***
+  R4. §7's Theorem 13 (a multiplicative subgroup with no four distinct elements
+      summing to zero, certified by BCH distance >= 5) is a PAIR-FREE CONDITION
+      OBTAINED FROM A CODE, not from cyclotomy.  Spine B currently gets its
+      pair-free/vanishing-sum facts from Lam–Leung, Sivek, Conway–Jones and
+      Zhu–Wan.  *** WORTH ONE PARAGRAPH: BCH/cyclic-code distance is a
+      certificate for sum-free structure in a multiplicative subgroup, which is
+      an entirely different route to §4's gap condition. ***  Cross-reference
+      `cyclic_bounds_bch_ht_roos_shift.txt`.
+  R5. §5's remark (above GV ⟹ crowded balls at the distance radius, by first
+      moment) is a one-line explanation of WHY the attack band hugs 1−ρ for
+      MDS codes, and it costs no new machinery.  Good material for §1 or §11.
+  R6. The U/L vocabulary (§1) is worth adopting for one paragraph.  It
+      separates, cleanly and with a 2002 citation, the existential capacity
+      results (U-side, random domains) from the prize's question (L-side, one
+      given structured family) — a distinction the modern papers make
+      informally and repeatedly.
+
+SEE ALSO
+  bad_words_for_structured_rs.txt                (where [GHSZ02] was shelved)
+  hardness_of_decoding_rs.txt   §2               ([CW04]'s ĝ; [JH01] attribution)
+  eli57_johnson62_the_classical_radii.txt        (r_E and the Johnson radius)
+  information_theory_capacity_and_list_decoding.txt (Zyablov–Pinsker, annealed)
+  classical_rate_distance_bounds.txt             (GV, and §5's tension)
+  reed_solomon_mds_and_weight_enumerators.txt    (MDS, Singleton, first moments)
+  random_rs_reaches_capacity.txt                 ([BGM23], [AGL24] — the U-side)
+  kkh26_*.txt                                    (the explicit attack Cor 20 is not)
+  _tables/TABLE_1_deficit.txt                    (Case B, now confirmed 4 ways)

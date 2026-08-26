@@ -1,0 +1,525 @@
+================================================================================
+[ABF26]  Arnon, Boneh, Fenzi — OPEN PROBLEMS IN LIST DECODING AND CORRELATED
+         AGREEMENT                                     *** THE PRIZE DOCUMENT ***
+================================================================================
+TIER 1 — Spine A.
+ROLE    Defines the Ethereum Foundation Proximity Prize (proximityprize.org,
+        created by Justin Drake; called the "1 Million Dollar Proximity Prize" in
+        [KKH26]'s front-page footnote).  Fixes the notation of the whole area,
+        surveys every relevant bound, and states the two grand challenges.
+        THIS IS THE PAPER THE_PROOF.md ANSWERS.
+STATUS  READ IN FULL.  Local digest: notes/DIGEST_the_prize_paper.md (737 lines)
+LOCAL   2026-680.pdf  (repo root, 55 pp., 6 July 2026)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{ABF26,
+  author       = {Gal Arnon and Dan Boneh and Giacomo Fenzi},
+  title        = {Open Problems in List Decoding and Correlated Agreement},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/680},
+  year         = {2026}, month = jul,
+  note         = {\url{https://eprint.iacr.org/2026/680}},
+}
+Acknowledged in the paper: Justin Drake (created the prize); Yeyuan Chen,
+Alessandro Chiesa, Elizabeth Crites, Rohan Goyal, Venkatesan Guruswami, Ulrich
+Haböck, Alex Hicks, Antonio Kambiré, Dmitry Krachun, Swastik Kopparty, Abdullah
+Talayhan, Eylon Yogev.
+
+--------------------------------------------------------------------------------
+2. THE TWO GRAND CHALLENGES (§1)
+--------------------------------------------------------------------------------
+Throughout, C := RS[F, L, k] over a SMOOTH evaluation domain L subset F
+(Definition 2.12), n := |L|, rate rho := k/n.
+
+GRAND MCA CHALLENGE.
+  "Given C := RS[F,L,k] over a smooth evaluation domain L subset F, of constant
+   rate rho(C) := k/|L| in {1/2, 1/4, 1/8, 1/16}.  For a given eps*, say
+   eps* = 2^{-128}, DETERMINE THE LARGEST delta*_C in [0,1] SUCH THAT
+   eps_mca(C, delta*_C) <= eps*, assuming |F| is sufficiently large that such a
+   delta*_C exists."
+  *** RESOLVING IS TWO-SIDED: one must specify delta*_C AND PROVE that for all
+  delta > delta*_C, eps_mca(C,delta) > eps*.  An upper bound alone, or an attack
+  alone, does not resolve the challenge. ***
+  REGIME OF INTEREST: smooth L, k <= 2^40, |F| < 2^256.
+
+GRAND LIST-DECODING CHALLENGE.
+  "Same C.  For a given eps* (say 2^{-128}) and a CONSTANT m, determine the
+   largest delta*_C such that |Lambda(C^{=m}, delta*_C)| <= eps* * |F|."
+  Again two-sided: prove |Lambda(C^{=m},delta)| > eps*|F| for all delta > delta*_C.
+  *** NO EFFICIENT LIST-DECODING ALGORITHM IS REQUIRED — the question is purely
+  combinatorial.  Modern SNARKs never run a decoder; the list size enters
+  soundness bounds directly. ***
+
+TABLE 1 — the MCA landscape, the paper's own map:
+  distance delta                          error eps_mca(C,delta)      reference
+  delta = 0                               = 1/|F|                     trivial
+  delta < delta_min(C)/2 (below UD)       <= O(n)/|F|                 [ACFY25;BCIKS20]
+  delta = J(delta_min) - eta (-> Johnson) <= n poly(1/eta)/|F|        [BCHKS25;Hab25;BCGM25;BCIKS20]
+  delta ~ delta_min - 1/Omega(log n)      >= n^{Omega(1)}/|F|         [BCHKS25;KKH26;CGHLL26;Kam26]
+    (approaching capacity)                 for large enough F
+*** THE CHALLENGE IS EXACTLY THE GAP BETWEEN ROWS 3 AND 4: is delta*_C bigger
+than the Johnson radius, and for which RS codes is it close to capacity? ***
+Here delta_min(C) is called the CAPACITY of the code and J(delta) = 1-sqrt(1-delta)
+the JOHNSON function; always J(delta_min) <= delta_min.
+
+--------------------------------------------------------------------------------
+3. PRELIMINARIES (§2) — the definitions to import verbatim
+--------------------------------------------------------------------------------
+LEMMA 2.1 (polynomial identity lemma).  Nonzero phat in F^{<d}[X_1..X_m] =>
+  Pr[phat(alpha)=0] <= dm/|F|.
+DEF 2.2 (q-ary entropy).  H_q(x) = x log_q(q-1) - x log_q x - (1-x) log_q(1-x).
+DEF 2.3 (RESTRICTED HAMMING DISTANCE).  For f,g : S -> Sigma and T subset S:
+  Delta_T(f,g) = Pr_{i <- T}[f(i) != g(i)];  Delta(f,g) = Delta_S(f,g);
+  Delta_T(f,C) = min_{g in C} Delta_T(f,g).
+  *** THE delta-BALL IS ONE-SIDED: agreement >= (1-delta)n. ***
+DEF 2.4 (ball volume).  Vol_q(delta,n) = sum_{i=0}^{floor(delta n)} C(n,i)(q-1)^i.
+DEF 2.5.  delta_min(C) := min_{f != g in C} Delta(f,g);  rho(C) := log_{|Sigma|}|C| / n.
+LEMMA 2.6 (SINGLETON [Sin64]).  |C| <= |Sigma|^{n(1-delta_min+1/n)}, i.e.
+  rho <= 1 - delta_min + 1/n;  EQUALITY IFF MDS.
+DEF 2.7.  C is F-ADDITIVE if Sigma = F^s and C is an F-linear subspace.
+DEF 2.8 (THE LIST).  Lambda(C,delta,f) := {g in C : Delta(f,g) <= delta};
+  |Lambda(C,delta)| := MAX_f |Lambda(C,delta,f)|.  delta_min/2 is the
+  UNIQUE-DECODING RADIUS.
+DEF 2.9 (INTERLEAVED CODE).  C^{=m} := {(u_1,...,u_m) : u_i in C} read as a
+  length-n word over Sigma^m; A POSITION IS AN ERROR IF ANY ROW DISAGREES.
+  Trivially |Lambda(C,delta)| <= |Lambda(C^{=m},delta)| <= |Lambda(C,delta)|^m.
+LEMMA 2.10 ([GGR11]).  For delta < delta_min(C), eta := delta_min - delta,
+  b := ceil(delta/eta), r := ceil(log(delta_min/eta)):
+      |Lambda(C^{=m},delta)| <= C(b+r, r) * |Lambda(C,delta)|^r
+  — INDEPENDENT OF m, but the factor blows up as delta -> delta_min.  Whether
+  this is tight is an open direction (§7.3).
+DEF 2.11 (RS).  RS[F,L,k] := {f : L -> F | exists fhat in F^{<k}[X], fhat|_L = f};
+  n := |L|, rho := k/n;  *** delta_min = 1 - rho + 1/n (RS is MDS). ***
+DEF 2.12 (SMOOTH).  L subset F is SMOOTH if it is a multiplicative COSET OF A
+  SUBGROUP H <= F* WHOSE ORDER IS A POWER OF TWO.  Motivation: quasi-linear FFT
+  encoding.  This is the deployed setting of FRI/STARK systems and the prize's.
+DEF 2.13 (interleaved RS).  IRS[F,L,k,s] := (RS[F,L,k/s])^{=s} — encodes via s FFTs.
+DEF 2.14 (admissible omega).  omega is (L,s)-admissible if for all alpha,beta in L,
+  alpha omega^i != beta for i in [s-1].
+DEF 2.15 (FOLDED RS, [GR08]);  DEF A.7 (univariate multiplicity codes,
+  [GW13;KSY14], needs char(F) >= k and |F| >= n).
+DEF 2.16 ([GX13]) tau-SUBSPACE-DESIGN CODE;  LEMMA 2.17 ([GG25]) such a code of
+  rate rho has min_r tau(r) >= rho - 1/n.
+THEOREM 2.18 ([GK16]).  If |F| > n and C is folded RS or a univariate
+  multiplicity code, then ... (list decoding up to capacity).
+  *** Folded RS and univariate multiplicity codes achieve list decoding AND MCA
+  UP TO CAPACITY (Thm 2.18 + [CZ25] Cor 3.5 + [GG25] Cor 4.10).  THE PRIZE IS
+  SPECIFICALLY ABOUT THE UNFOLDED REED-SOLOMON CODE, where this is open. ***
+DEFS 2.19/2.20 (extension field presentation; extension code).
+LEMMA 2.21 ([BCFW25], Lemma D.3).  For every delta,
+      |Lambda(C_F, delta)| = |Lambda(C_B^{=e}, delta)|
+  — AN EXTENSION CODE'S LIST IS THE INTERLEAVED BASE CODE'S LIST.  So base-field
+  structure governs, and small-characteristic base fields import the binary
+  pathologies.
+
+--------------------------------------------------------------------------------
+4. THE THREE NOTIONS (§4.1) — pg, CA, MCA
+--------------------------------------------------------------------------------
+Fix C and the family of LINES L = {f_1 + gamma f_2 : gamma in F} (everything
+restates for affine spaces and low-degree curves).  Say g is delta-CLOSE to C if
+some codeword is within relative distance delta; g is (S,delta)-CLOSE if
+|S| >= (1-delta)n and some codeword agrees with g on all of S.  Let p(L) =
+fraction of g in L that are delta-close.
+
+  PROXIMITY GAP eps_pg(C,delta): for every line with p(L) > eps_pg, EVERY point
+     of L is delta-close (a dichotomy: p(L) <= eps_pg or p(L) = 1).
+  CORRELATED AGREEMENT eps_ca(C,delta): for every line with p(L) > eps_ca, there
+     is ONE COMMON S with the whole line (S,delta)-close.
+  MUTUAL CORRELATED AGREEMENT eps_mca(C,delta): at most an eps_mca fraction of
+     gamma are BAD, where gamma is bad if f_1 + gamma f_2 is (S,delta)-close for
+     some S for which the LINE is NOT (S,delta)-close.  (The agreement set is
+     forced to be the same S the individual point uses.)
+
+DEFINITION 4.1 (CA ERROR).  For F-additive C subset (F^s)^n and delta_fld <= delta_int:
+  eps_ca(C, delta_fld, delta_int) :=
+    max_{f_1,f_2} Pr_{gamma <- F}[ Delta(f_1 + gamma f_2, C) <= delta_fld
+                                   AND Delta((f_1,f_2), C^{=2}) > delta_int ],
+  with delta_int - delta_fld the PROXIMITY LOSS (zero loss written eps_ca(C,delta)).
+REMARK 4.2.  Distances are multiples of 1/n, so eps_ca(C,delta,delta+beta) =
+  eps_ca(C,delta) for beta < 1/n.
+DEFINITION 4.3 (MCA ERROR).
+  eps_mca(C,delta) := max_{f_1,f_2} Pr_{gamma <- F}
+     [ exists S, |S| >= (1-delta)n :  Delta_S(f_1 + gamma f_2, C) = 0
+                                      AND Delta_S((f_1,f_2), C^{=2}) > 0 ].
+REMARK 4.4.  An MCA-with-proximity-loss variant is conceivable but is NOT
+  defined in this paper.
+FACT 4.5.  eps_pg(C,delta) <= eps_ca(C,delta) <= eps_mca(C,delta).
+  *** THE CONVERSES (pg => CA, CA => MCA) ARE UNKNOWN. ***
+LEMMA 4.6 ([ACFY25] Lemma 4.10).  For delta < delta_min(C)/2:
+  eps_mca(C,delta) = eps_ca(C,delta) — the notions COINCIDE inside unique decoding.
+THEOREM 4.7 ([Jo26]).  For any F-additive C, t in N, delta in (0,1):
+  *** eps_mca(C^{=t}, delta) = eps_mca(C, delta) — INTERLEAVING IS EXACTLY FREE
+  FOR MCA. ***
+[BCIKS20] §1.3 open problem: whether correlated agreement is NECESSARY for a
+  proximity gap is open; if not, proximity gaps beyond 1-sqrt(rho) might be
+  obtainable while bypassing CA.
+
+--------------------------------------------------------------------------------
+5. LIST DECODING (§3) — the full ladder
+--------------------------------------------------------------------------------
+POSITIVE
+  DEF 3.1 (three Johnson bounds).
+    J_{q,l}(delta) = 1 - (1/q)(1 - sqrt(1 - (q/(q-1))((l-1)/l) delta))
+    J_q(delta)     = lim_{l->inf} = 1 - (1/q)(1 - sqrt(1 - (q/(q-1))delta))
+    J(delta)       = lim_{q->inf} = 1 - sqrt(1-delta)
+  THM 3.2 ([Joh62]).  |Lambda(C, J_{q,l}(delta_min(C)))| <= l for any C.
+  COR 3.3.  For every MDS code of rate rho and every eta > 0:
+    *** |Lambda(C, 1 - sqrt(rho) - eta)| <= 1/(2 eta rho) — constant lists up to
+    Johnson. ***
+    ALGORITHMICS: Guruswami-Sudan [GS99] finds the list in polynomial time
+    whenever it is polynomial (deterministically by [CHK25]).  UP TO JOHNSON,
+    COMBINATORIAL AND ALGORITHMIC LIST DECODING OF RS COINCIDE.  Beyond Johnson
+    the Johnson bound is tight for general/linear codes ([Gur02;GS03]) — but not
+    for special families.
+  THM 3.4 ([CZ25] Thm B.5), COR 3.5 ([CZ25] Cor 2.21): subspace-design / folded
+    RS list bounds; in particular eta >= sqrt(3/s) => |Lambda(C,1-rho-eta)| <= 1/eta.
+  THM 3.6 ([AGL24] Thm 1.1 — RANDOM EVALUATION DOMAINS REACH CAPACITY).  For
+    l >= 2, eta in (0,1), |F| >= n + k 2^{10 l/eta}:
+    Pr[ |Lambda(C, (l/(l+1))(1-rho-eta))| <= l ] >= 1 - 2^{-l n}, for L a uniform
+    n-subset of F.  Taking l = 2(1-rho-eta)/eta gives |Lambda(C,1-rho-eta)| <=
+    2(1-rho-eta)/eta.  Line of work: [RW14;ST20;FKS22;GLS+24;BGM23;GZ23;AGL24].
+    *** EXISTENTIAL — NOT for structured (smooth) domains. ***
+
+LIMITATIONS
+  LEMMA 3.7 ([Eli57]).  For any code C : Sigma^k -> Sigma^n, q := |Sigma|:
+    *** |Lambda(C,delta)| >= Vol_q(delta,n) / q^{n-k}. ***
+    (Proof: averaging — some g beats the mean, and the mean is
+     sum_{u in C} Vol_q(delta,n)/q^n.)
+  COROLLARY 3.8 (THE ELIAS / "ANNEALED" LOWER BOUND).  For a rate-rho code over
+    an alphabet of size q:
+    *** |Lambda(C,delta)| >= q^{n(rho - 1 + H_q(delta))} / sqrt(8 n delta(1-delta)). ***
+    Beyond the ELIAS RADIUS r_E(rho) := max{theta : rho + H_q(theta) <= 1}, lists
+    grow like q^{Omega(n)} for EVERY code.  [DG25] refines the analysis.  When C
+    is an extension code, Lemma 2.21 + Cor 3.8 applied to the BASE code show
+    superpolynomial list growth at a SMALLER distance.
+  THM 3.9 ([ST20] Thm 1.2 — GENERALIZED SINGLETON).  For linear C of rate rho,
+    if |Lambda(C,delta)| <= l then |C| <= |F|^{n - floor(((l+1)/l) delta n)};
+    consequently delta <= (l/(l+1))(1-rho).
+  THM 3.10 ([BDG24;AGL23]).  Hitting the generalized Singleton bound exactly
+    requires EXPONENTIAL ALPHABET (|Sigma| >= 2^{alpha/eta}).
+  THM 3.11 ([GLMRSW22] Thm 4.1).  Random linear codes just below capacity.
+  THM 3.12 ([BKR06] Cor 2.2).  Over BINARY extension fields there are full-domain
+    RS codes and words with list 2^{(alpha-beta^2)(log q)^2} at radius 1-q^{beta-1}
+    — SUPERPOLYNOMIAL in the block length, well below the Elias radius.  *Relies
+    heavily on extension-field (subspace-polynomial) structure; DOES NOT APPLY TO
+    PRIME FIELDS.*
+  THM 3.13 ([GHSZ02] Cor 20).  Prime-field analogue in the LOW-RATE regime:
+    |Lambda(RS[F_p,F_p,p^alpha], 1 - ((1-beta)/alpha) p^{alpha-1}, w)| > Omega(p^{p^alpha beta/2}).
+  THM 3.14 ([JH01] Thm 2).  HIGH-RATE examples, prime fields included: |L| = j+1,
+    rho ~ (j-1)/(j+1), |Lambda(C, 1/(j+1), w)| > j.
+  THM 3.15 ([KKH26]).  For constants rho in (0,1), c in N there are RS codes of
+    rate rho (over prime fields, smooth domains) and a word w with
+    *** |Lambda(C, delta_min(C) - O_{rho,c}(1/log n), w)| >= n^c. ***
+    Proved as an asymptotic consequence of Cor C.6: set C := 2(c+1)/H_2(rho),
+    m := 2^{floor(s/C - log_2 s)}, n := m s, L the subgroup of size n, k with
+    |k - rho n| <= 1, r := ceil(k/m); Cor C.6 gives list >= C(s,r) =
+    2^{H_2(rho)s - O_rho(log s)} >= n^c, with radius loss (rm-k+1)/n <= 1/s + 1/n.
+  THM 3.16 ([CW07]).  Efficiently list decoding RS at radius 1 - t/n (t minimal
+    with C(n,t)/q^{t-k} <= 1) would give a fast discrete-log algorithm.  A warning
+    about ALGORITHMS, not relevant to the combinatorial challenges.
+
+--------------------------------------------------------------------------------
+6. CORRELATED AGREEMENT — POSITIVE (§4.2)
+--------------------------------------------------------------------------------
+  THM 4.8 ([AHIV17] App. A).  Any linear code, delta <= delta_min/3:
+    eps_mca = eps_ca <= (n delta + 1)/|F|.
+  THM 4.9 (RS up to unique decoding), delta_fld <= (1-rho)/2:
+    1. [BCIKS20 Thm 1.4]: eps_mca = eps_ca <= n/|F| — AND THIS IS SHARP
+       ([BCIKS20] Remark 1.1 exhibits an explicit line showing q*eps cannot be
+       sublinear in n).
+    2. [BCHKS25 Thm 1.3]: for delta_min/3 <= delta_fld < delta_int,
+       eps_ca <= max( (1-rho-delta_fld)/(delta_fld(1-rho-2delta_fld)|F|),
+                      delta_int/((delta_int-delta_fld)|F|) )
+       — CONSTANT-size error where [BCIKS20] needed n/|F|.
+  REMARK 4.10.  Using Remark 4.2 with delta_int - delta_fld = gamma/n (gamma<1).
+  THM 4.11 (general linear codes, "1.5 JOHNSON").  For delta <= 1 - cbrt(1-delta_min) + eta:
+    [GKL24 Thm 3] eps_mca = O(n/(eta|F|));  [BGKS20 Lemma 3.2] eps_ca(delta,delta+eta)
+    <= 2/(eta^2 |F|).  ([BCGM25] extends MCA to general polynomial generators
+    f_0 + G(gamma) f_1.)
+  THM 4.12 ([BCHKS25] Thm 4.6 — RS UP TO JOHNSON).  rho+ := rho + 1/n,
+    delta < 1 - sqrt(rho+) - eta:
+      eps_mca(C,delta) <= (1/|F|)[ ((2(m+1/2)^5 + 3(m+1/2) delta rho+)/(3 rho+^{3/2})) n
+                                   + (m+1/2)/sqrt(rho+) ]  =  O_rho(n/(eta^5 |F|)),
+      m = max{ceil(sqrt(rho+)/(2 eta)), 3}.
+    The chain of RS improvements: [BKS18] (double Johnson) -> [BCIKS20] (Johnson
+    1-sqrt(rho)) -> error refined in [BCHKS25; Hab25].
+    *** [Hab25]: RS CODES HAVE *MUTUAL* CORRELATED AGREEMENT UP TO THE JOHNSON
+    RADIUS — the strongest current positive result for the prize's code. ***
+  THMS 4.13/4.14 ([GG25] Cors 4.9/4.10).  Subspace-design codes, and FOLDED RS,
+    have MCA UP TO CAPACITY:  eps_mca(FRS, 1-rho-eta) <= 2n/(eta|F|) + 24/(eta^3|F|)
+    for s > 16/eta^2.  (Independently in part [JLR26].)
+  THM 4.15 ([GG25] Thm 5.15 — RANDOM-DOMAIN RS REACHES CAPACITY FOR MCA) over
+    prime fields: for L a uniform n-subset, w.p. >= 2/3,
+      eps_mca(C, 1-rho-eta) <= (2n(1-rho) + O(1/eta^4))/(eta |F|).
+    In [KKH26]'s summary: [GG25] gives random-domain RS OPTIMAL PROXIMITY GAPS UP
+    TO THE ELIAS RADIUS, i.e. c_1 = c_2 = 1 in Conjecture 8.4's notation.
+    *** MCA does not appear to be a "local property", so this does NOT transfer
+    black-box to explicit domains; derandomizing it is open direction §7.6. ***
+  DEF 4.21 / THM 4.22 ([GG25] Def 3.1 / Thm 3.5 — LINE DECODING).  C is
+    (delta,alpha,beta) LINE-DECODABLE if any codeword-valued function
+    gamma |-> U(gamma) that traces the line's decodings with probability alpha
+    must be AFFINE in gamma with probability >= beta.  If C is
+    (delta, alpha, (n+1)/|F|)-line-decodable then eps_mca(C,delta) <= alpha.
+    *** [ABF26] NAMES LINE DECODING AS A CONCRETE ROUTE INTO THE GRAND MCA
+    CHALLENGE. ***  (Haböck's "collinearity of proximates" [Hab24;Hab25] is a
+    similar independent notion.)
+
+--------------------------------------------------------------------------------
+7. CORRELATED AGREEMENT — NEGATIVE (§4.3)
+--------------------------------------------------------------------------------
+  LEMMA 4.16 (THE LINEAR FLOOR).  For every linear C and every delta in (0,delta_min):
+    *** eps_mca(C,delta) >= min( floor(delta n)/|F|, 1 ) ***
+    — MCA error is AT LEAST LINEAR IN n, all the way from 0 to capacity.  (For
+    eps_ca such floors are known only inside unique decoding.)
+  THM 4.17 ([KKH26]).  For every c > 0 and rate rho in (0,1/2) there are RS codes
+    with |F| = poly(n) PRIME and L SMOOTH such that
+    *** eps_ca(C, 1 - rho - Theta(1/log n)) >= n^c/|F|. ***
+    THIS COVERS EXACTLY THE DEPLOYED SETTING: for prime fields and smooth domains,
+    distance from capacity must be Omega(1/log n) for any general asymptotic
+    safety statement.
+  THM 4.18 ([CS25] Thm 3).  For B subset F fields, L subset B, delta in (0,1-rho):
+    eps_ca(C,delta) >= 1 - |F| |B|^{n(1-rho-delta)} g(delta(1-delta)n^2/|B|)/C(n,delta n)
+    — close to 1 once H_{|B|}(delta) >~ 1-rho + (log_{|B|}|F| + log_{|B|} g)/n,
+    i.e. ROUGHLY THE ELIAS RADIUS OF THE BASE CODE.
+    *** [CS25]'s source theorem has standing hypothesis d >= 2 (proper extension).
+    For single-field / prime-field instances use [CS25] THEOREM 1 instead. ***
+  THM 4.19 ([BCHKS25] Cor 1.7 — THE JUMP AT JOHNSON).  In characteristic 2 there
+    are RS codes with delta_min = 15/16, n = |F|^{(1+eps)/2}, and
+      eps_ca(J(delta_min), J(delta_min) + 1/8 + 1/n) >= n^{2(1-eps)}/|F|.
+    EXACTLY AT JOHNSON the error jumps to Omega(n^2/|F|) against O(n/(eta^5|F|))
+    just below — so [BCHKS25] Thm 1.5's linear-in-n bound is tight.
+    *Characteristic 2 only; prime fields over smooth domains OPEN at Johnson.*
+  LEMMA 4.20 ([DG25] Thm 2.5).  For any linear code and delta below the covering
+    radius:
+    *** eps_ca(C,delta) >= ((q-1)/q) * Pr_{u <- F^n}[ Delta(u,C) <= delta ] ***
+    — CA error is at least (roughly) the probability that a RANDOM word is
+    delta-close.  This is the engine of both [DG25]'s and [CS25]'s lower bounds,
+    and it links the CA attack radius to the Elias count of §5.
+
+--------------------------------------------------------------------------------
+8. CONNECTIONS BETWEEN THE TWO CHALLENGES (§5)
+--------------------------------------------------------------------------------
+  THM 5.1 ([GCXK25] Thm 3 — LIST DECODING => MCA).  Linear C, |Lambda(C,delta)| <= L:
+    eps_mca(C, 1 - sqrt(1-delta) + eta) <= (L^2 delta n + 1/eta)/|F|.
+    Black-box, but with a SQUARE-ROOT PROXIMITY LOSS (delta |-> 1-sqrt(1-delta));
+    removing the loss cannot be done in general (Thm 5.4).
+  THM 5.2 ([BCHKS25] Thm 1.9 — CA => LIST DECODING).  C = RS, delta in (0,1-rho):
+    if eps_ca(C, delta+2/n, 1-rho-1/n) < 1/(2n) then |Lambda(C,delta)| < |F|.
+    [BCHKS25]'s own gloss: "improved bounds on the list-decoding radius of
+    Reed-Solomon codes is a PREREQUISITE for any new proximity gaps results
+    beyond the Johnson radius."
+  THM 5.3 ([CS25] Thm 2).  If eps_ca(RS[F,L,k],delta) <= eta(1/k - n/(k|F|)) then
+    |Lambda(RS[F,L,k+1],delta)| <= (|F|/(1-eta)) eps_ca(C,delta).
+    *** TOGETHER WITH 5.2: small CA error requires list bounds of roughly field
+    size; large lists force large CA error. ***
+  THM 5.4 ([BGKS20] Lemma 3.3 — A SEPARATION).  In characteristic 2 the
+    full-domain code RS[F,F,|F|/8] has eps_ca(C, 1-rho^{1/3}) >= 1 - 1/|F| although
+    the Johnson bound gives constant list size at that distance.  LIST
+    DECODABILITY DOES NOT TIGHTLY IMPLY CA — though this witness is full-domain
+    (L = F), while the SNARK setting has |F| >> n, so the implication may still
+    hold there.
+  WHETHER THE TWO CHALLENGES COLLAPSE INTO ONE IS OPEN.
+
+--------------------------------------------------------------------------------
+9. THE TOY PROBLEM AND THE SOUNDNESS FORMULA (§6) — why these are the right
+   questions
+--------------------------------------------------------------------------------
+§6 gives a minimal ("toy") interactive reduction reproducing the analysis
+difficulties of WHIR/Ligerito/accumulation schemes [ACFY25;NA25;BCFW25].  The
+prover is committed to f_1,f_2, claims their messages satisfy a public linear
+constraint; the verifier sends gamma <- F, receives the claimed combined message,
+and spot-checks t positions of f_1 + gamma f_2.
+
+  DEF 6.1 (toy relation);  DEF 6.3 (relaxed relation);  DEF 6.4/LEMMA 6.5 ([GRS12])
+    erasure correction.
+  LEMMA 6.6 (THE SOUNDNESS FORMULA).  For delta in (0,delta_min(C)) the protocol
+    has knowledge soundness error
+    *** eps_mca(C,delta)  +  |Lambda(C^{=2},delta)|/|F|  +  (1-delta)^t. ***
+    THIS FORMULA IS WHAT MAKES BOTH GRAND CHALLENGES THE RIGHT QUESTIONS: the
+    first term is the MCA challenge, the second the list-decoding challenge, the
+    third pushes toward large delta.
+  REMARK 6.7.  The argument relies on MUTUAL CA; plain CA does not suffice — CA
+    proves the words are close to SOME codewords but does not let one prove
+    properties of the encoded MESSAGES.  (This pattern appears in BaseFold
+    [ZCF24;Zei24;Hab24] and WHIR [ACFY25].)
+  LEMMA 6.8 round-by-round version;  CONSTRUCTION 6.9 / LEMMA 6.10;
+    DEF 6.11 (winning set).
+  LEMMA 6.12 (LIST-DECODING ATTACK).  If |Lambda(C^{=2},delta)| < |F|, soundness
+    error is at least |Lambda(C^{=2},delta)| / (|F| + 2|Lambda(C^{=2},delta)|)
+    — once gamma is fixed the adversary picks whichever nearby codeword is most
+    convenient.  (Pigeonhole in Claim B.1.)
+  LEMMA 6.13 (CA ATTACK).  Soundness error is at least eps_ca(C,delta).
+  REMARK 6.14.  Upper bound eps_mca, lower bound eps_ca:
+    *** NO ATTACK REACHING eps_mca IS CURRENTLY KNOWN (assuming eps_mca > eps_ca). ***
+
+§6.4 CONCRETE PARAMETRIZATIONS.  F a SEXTIC EXTENSION of B = F_q,
+q = 2^31 - 2^24 + 1 (KOALABEAR); k = 2^20, s*n = 2^21 so rho = 1/2; t = 128.
+With messages over B sharing the Merkle tree, the proof size is
+128(256 log n + 2*31*s) bits, minimized at n = 2^18, s = 2^3 -> 79.75 KiB.
+  6.4.1 INTERLEAVED RS.  Using Thm 4.7 + Thm 4.12 and Thm 3.2 for the list, the
+    round-by-round errors are bounded by
+    min_eta ( (2m^5 + 3 m delta rho)/(2^165 s) + m/2^{185.5} + 2^{-186.5}/eta ,
+              (1/sqrt2 + eta)^t )
+    with delta = 1 - sqrt(rho) - eta, m = max{ceil(sqrt(rho)/(2eta)),3} + 1/2.
+    *** BECAUSE (1/sqrt 2)^{128} = 2^{-64}, THIS ANALYSIS PROVABLY DELIVERS AT
+    MOST 64 BITS OF SECURITY WHERE 128 ARE WANTED. ***  E.g. s = 20 gives
+    ~ (2^{-71.5}, 2^{-64.00}).  Proving MCA at larger delta (with small error) is
+    worth a factor ~2 in argument size across the deployed stack; that is what
+    the prize buys.
+  6.4.2 FOLDED RS + TABLE 9.  For the folded instantiation, Table 9 gives the
+    SMALLEST delta* AT WHICH THE ELIAS LOWER BOUND (Cor 3.8) ALREADY PROVES
+    SOUNDNESS ERROR >= 2^{-128}, at rho = 1/2:
+       s        delta*    bits (t=128)   t     size
+       2^0      0.468     2^{-116.49}    141   93.6 KiB
+       2^1      0.484     2^{-122.14}    135   86.4 KiB
+       2^2      0.492     2^{-125.05}    132   82.4 KiB
+       2^3      0.496     2^{-126.52}    130   81.0 KiB
+       2^4      0.498     2^{-127.26}    129   84.2 KiB
+       2^5      0.499     2^{-127.63}    129   95.7 KiB
+       2^6      0.499     2^{-127.81}    129   123.0 KiB
+       2^7      0.500     2^{-127.91}    129   181.4 KiB
+       2^8      0.500     2^{-127.95}    129   302.3 KiB
+       2^9      0.500     2^{-127.98}    129   548.2 KiB
+       2^10     0.500     2^{-127.99}    129   1.02 MiB
+       2^11     0.500     2^{-127.99}    129   1.99 MiB
+       2^12     0.500     2^{-128.00}    129   3.94 MiB
+    *** TABLE 9 IS THE PAPER'S OWN "HOW FAR CAN delta POSSIBLY GO" CEILING AT
+    rho = 1/2, DERIVED PURELY FROM THE ELIAS/ANNEALED COUNT.  The s = 2^0 row is
+    the UNFOLDED code.  The argument-size column is why larger s does not pay. ***
+    ANY CLAIMED delta* AT rho = 1/2 SHOULD BE PLACED AGAINST THIS TABLE
+    EXPLICITLY — it is the paper's own published ceiling, in the paper's own
+    deployed field, and a referee will reach for it first.
+
+--------------------------------------------------------------------------------
+10. APPENDIX C — the constructive lower-bound machinery (restating [KKH26])
+--------------------------------------------------------------------------------
+This appendix is the paper's own explicit list-decoding CONSTRUCTION, and is the
+most directly relevant part of the document for an attack-side claim.
+
+SETUP (C.1).  For f_0,f_1 and C, Lambda_F collects the gamma in F with
+  Delta(f_0 + gamma f_1, C) <= 1 - r/s.
+LEMMA C.2 ([KKH26] Lemma 1).  G <= F_q* multiplicative in a PRIME field,
+  |G| = s a power of two, q > s^{s/2}: for 1 <= r <= s/2, with F = the family of
+  r-subsets and Lambda_F := {sum_{alpha in S} alpha : S in F}:
+    *** |Lambda_F| >= 2^r * C(s/2, r). ***
+  Stronger versions with weaker requirements on q exist in [KKH26] but, per the
+  authors, DO NOT APPLY TO THE RS CODES OF §6.4.
+DEFINITION C.3 ((G,r,q)-USEFUL FAMILY).  For 0 <= q < r, a family F is
+  (G,r,q)-useful if there exist lambda_1,...,lambda_q in F such that every S in F
+  satisfies S subset G, |S| = r, and for each i in [q]:
+    sum_{A subset S, |A| = i} prod_{alpha in A} alpha = lambda_i.
+  (I.e. THE FIRST q ELEMENTARY SYMMETRIC FUNCTIONS OF S ARE PINNED.)
+CLAIM C.4.  For F a (G,r,q)-useful family with lambda_0 := 1, every S in F has
+    Vhat_S(Y) := prod_{alpha in S}(Y - alpha)
+               = sum_{i=0}^{q} (-1)^i lambda_i Y^{r-i} + p_S(Y),  deg p_S <= r-q-1.
+LEMMA C.5 (THE CONSTRUCTION).  L subset F smooth, n := |L| = m s,
+  psi : x |-> x^m mapping L onto the smooth subgroup G of size s; F a
+  (G,r,q)-useful family; k with (r-q-1)m < k <= rm.  Then for C := RS[F,L,k]
+  there is a word f in F^L with
+    *** |Lambda(C, 1 - r/s, f)| >= |F|. ***
+  PROOF (the paper's, in full): take f(x) := sum_{i=0}^{q} (-1)^i lambda_i x^{(r-i)m}.
+  For any h in C, f - h has degree <= rm and is nonzero (since k <= rm), so
+  Delta(f,C) >= 1 - rm/n = 1 - r/s.  For each S in F set
+  u_S(x) := Vhat_S(x^m) - f(x); by Claim C.4 deg u_S <= (r-q-1)m < k, so u_S in C,
+  and u_S - f = Vhat_S(x^m) vanishes exactly on the |S| m = rm points with
+  psi(x) in S.  Hence Delta(f,u_S) = 1 - r/s for every S, and S != S' => u_S != u_{S'}.
+COROLLARY C.6 (ALL r-SUBSETS).  1 <= r < s, (r-1)m < k <= rm:
+    *** |Lambda(C, delta_min(C) - (rm-k+1)/n)| >= C(s, r). ***
+  (Take F = ALL r-subsets of G; VACUOUSLY (G,r,0)-useful.)
+COROLLARY C.7 (ANTIPODAL PAIRS).  Same with s EVEN and the WIDER degree window
+  (r-2)m < k <= rm:
+    *** |Lambda(...)| >= C(s/2, r/2) if r even, C(s/2 - 1, (r-1)/2) if r odd. ***
+  (s even => alpha in G <=> -alpha in G.  Partition G into antipodal pairs.  For
+  r = 2t take all unions of t pairs, common sum 0; for odd r, unions of (r-1)/2
+  pairs plus a fixed element.  Both are (G,r,1)-USEFUL.)
+THE TRADE IN APPENDIX C, PLAINLY: Cor C.6 has the LARGER COUNT C(s,r) but the
+  NARROWER degree window (r-1)m < k <= rm (only lambda_0 pinned).  Cor C.7 has
+  the SMALLER count ~ C(s/2,r/2) but a degree window TWICE AS WIDE (pinning the
+  SUM buys one more degree of freedom in k).
+ARITHMETIC REMARK ON THE WINDOWS: when rho*s is an integer and k = rho n exactly
+  (as at the prize rates), C.6's window forces r = rho s, i.e. radius exactly
+  1 - rho — the trivial regime.  SUB-CAPACITY FAMILIES AT EXACT PRIZE RATES ARISE
+  FROM C.7's WIDER WINDOW (r = rho s + 1).
+
+--------------------------------------------------------------------------------
+11. §7 — SIX NAMED OPEN DIRECTIONS (the community's own route list)
+--------------------------------------------------------------------------------
+  1. MCA FOR NON-POLYNOMIAL CODES.  Linear-time-encodable families (expander,
+     turbo, sketched) currently only have the general-linear-code bounds.
+     [GG25] shows random LDPC and AEL codes have MCA up to capacity.
+  2. CHARACTERIZATION OF DEGENERATE CODES.  Some general bounds are tight but the
+     witnesses are degenerate; which codes are "well behaved" is open-ended.
+  3. THE EFFECT OF INTERLEAVING.  Lemma 2.10 and Thm 4.7 tie C^{=s} to C, but the
+     list-decoding factor GROWS EXPONENTIALLY as delta -> delta_min.  "We do not
+     know whether this bound is tight in general; are there linear codes for
+     which Lemma 2.10 is met with equality for all delta?"
+  4. IMPROVED PARAMETERS FOR SUBSPACE-DESIGN CODES.  [CZ25;GG25] need alphabet
+     s = O(1/eta^2), and §6.4 shows the alphabet growth EATS THE ARGUMENT-SIZE
+     GAIN.  [BCDZ26 Thm 1.11] shows the quadratic alphabet dependency is INHERENT
+     over algebraically closed fields.
+  5. MCA FOR UNIVARIATE POWERS.  Curve MCA for sum_{i=0}^{l} gamma^i f_i.
+     [BCGM25]: a code with MCA for BOTH affine and univariate combinations has
+     MCA for EVERY polynomial generator.
+  6. DERANDOMIZING THE RS RESULTS.  Thm 4.15 gives capacity-regime properties for
+     a RANDOM L.  Can one impose structure on L and keep them?
+
+--------------------------------------------------------------------------------
+12. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. A SURVEY: every quantitative theorem is someone else's, and the
+      restatements RENUMBER.  Always quote the original numbering alongside.
+  L2. Table 1's row 4 is asymptotic, for |F| = poly(n); it does not directly
+      apply at the prize's |F| < 2^256 with n = 2^20.
+  L3. The challenge is stated for eps* = 2^{-128} "say" — the exponent is a
+      PARAMETER, and delta* moves with it.  Any answer must carry its
+      A-dependence, where A = log_2(eps*|F|).
+  L4. Leaves open whether the two challenges collapse into one (§5, §7.3).
+  L5. Theorem 4.18's restatement of [CS25] Thm 3 reads as permitting B = F, which
+      the source does not support (d >= 2 is a standing hypothesis there).
+
+--------------------------------------------------------------------------------
+13. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * THE_PROOF §1's claim IS the Grand MCA Challenge.  Cite [ABF26] §1 for the
+    statement and for the TWO-SIDEDNESS requirement, and Def 4.3 for eps_mca.
+  * THE_PROOF §9's budget dictionary A = log_2(eps*|F|) is exactly the (eps*,|F|)
+    pair of §1; cite §6.4 when justifying the deployed menu row and the "worth a
+    factor ~2 in argument size" claim (the 64-vs-128-bit gap is §6.4.1's).
+  * THE_PROOF §11 open item 4 is §1.2; cite Lemma 6.6 for why both terms appear
+    in ONE soundness bound, and Remark 6.14 for the fact that NO attack reaching
+    eps_mca is currently known — which is what an attack half would supply.
+  * THE_PROOF §§2¾/4 (the incidence matrix; "a lie is a gapped locator") is a
+    NORMAL FORM for the event inside Def 4.3.  [ABF26] quantifies over (f_1,f_2)
+    and S, not over locators; THE TRANSLATION MUST BE WRITTEN OUT EXPLICITLY in
+    the paper, because a referee will check exactly that step.
+  * LEMMA 4.16 (linear floor) is the sanity bound every claimed delta* must
+    respect: eps_mca >= delta n/|F| everywhere below capacity.  Quote it as the
+    trivial lower bound the attack half improves on.
+  * TABLE 9 (§6.4.2) is the paper's own Elias ceiling at rho = 1/2 in the
+    deployed field, with the UNFOLDED code at s = 2^0.  Any delta* claim at
+    rho = 1/2 should be tabulated against it in the paper.
+  * APPENDIX C IS THE CLOSEST PUBLISHED RELATIVE OF THE_PROOF R524's "SPREAD
+    NUMERAL" ATTACK.  Both take a preimage under x |-> x^m and read the
+    certificate off an elementary symmetric function of the small set.  Lemma C.5
+    and Corollary C.7 must be positioned against explicitly — including the
+    arithmetic remark on the windows, which is exactly why C.7's (G,r,1) family
+    (a PINNED SUM) is the one that survives at exact prize rates.  THE_PROOF's
+    gap condition e_1 = ... = e_{a-1} = 0 is a (G,r,a-1)-useful family in
+    Def C.3's language: SAY SO.  That single sentence gives the whole §4 normal
+    form a published name.
+
+--------------------------------------------------------------------------------
+14. CONVENTION WARNINGS
+--------------------------------------------------------------------------------
+  * [ABF26] k = DIMENSION, degree < k, rho = k/n.  [BCIKS20] k = DEGREE,
+    dimension k+1, rho = (k+1)/n.  [KKH26] k = degree.  State your convention
+    once, in the preliminaries.
+  * "CAPACITY" here means the code's distance delta_min ~ 1-rho (the
+    correlated-agreement ceiling), NOT the list-decoding capacity /
+    Elias radius r_E(rho) — which is strictly smaller and is where the counting
+    attacks live.  BOTH USAGES APPEAR IN THE CITED LITERATURE; watch which is meant.
+  * m is overloaded: interleaving degree here; Guruswami-Sudan multiplicity in
+    [BCIKS20]/[BCHKS25]; coset size n/s in [KKH26] and in Appendix C.
+  * delta vs theta: [KKH26] tests at theta = delta - eta with delta* the code's
+    distance; [BCIKS20] uses delta for the tested radius throughout.

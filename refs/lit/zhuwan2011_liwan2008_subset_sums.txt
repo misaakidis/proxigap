@@ -1,0 +1,113 @@
+================================================================================
+[ZW11] Zhu, Wan — AN ASYMPTOTIC FORMULA FOR COUNTING SUBSET SUMS OVER SUBGROUPS
+                  OF FINITE FIELDS
+[LW08] Li, Wan — ON THE SUBSET SUM PROBLEM OVER FINITE FIELDS
+================================================================================
+TIER 1 — Spine B.
+ROLE    *** THIS IS THE PUBLISHED THEORY OF THE EXACT QUANTITY [KKH26] LEMMA 1
+        AND [BCHKS25] DEFINITION 1.11 (ADMISSIBILITY) NEED: the number of
+        k-element subsets of a MULTIPLICATIVE SUBGROUP of F_q that sum to a
+        given b.  [KKH26] proves a lower bound on the SIZE OF THE IMAGE by a
+        resultant argument; Zhu-Wan give a SHARP ASYMPTOTIC FORMULA for the
+        FIBRE SIZE by character sums.  Neither [KKH26] nor [BCHKS25] cites this
+        line of work.  It is LOCAL here and UNDIGESTED. ***
+STATUS  [ZW11] abstract + §1 read from the local PDF.  [LW08] not local.
+LOCAL   refs/zhu-wan_1101.0289.pdf   (arXiv 1101.0289v1, 31 Dec 2010)
+        Guizhen Zhu (IAS, Tsinghua) and Daqing Wan (UC Irvine).
+
+--------------------------------------------------------------------------------
+1. BIB ENTRIES
+--------------------------------------------------------------------------------
+@misc{ZhuWan2011,
+  author = {Guizhen Zhu and Daqing Wan},
+  title  = {An Asymptotic Formula For Counting Subset Sums Over Subgroups of
+            Finite Fields},
+  howpublished = {arXiv:1101.0289}, year = {2010},
+}
+@article{LiWan2008,
+  author  = {Jiyou Li and Daqing Wan},
+  title   = {On the subset sum problem over finite fields},
+  journal = {Finite Fields and Their Applications},
+  volume  = {14}, number = {4}, year = {2008}, pages = {911--929},
+}
+Follow-ups worth knowing: Li-Wan, "The k-subset sum problem over finite fields",
+FFA 51 (2018) 204-217; and "... of characteristic 2", FFA 59 (2019) 175-184.
+
+--------------------------------------------------------------------------------
+2. THE PROBLEM AND THE STATEMENT
+--------------------------------------------------------------------------------
+Let F_q be the finite field of q elements, H subset F_q^* a subset, 1 <= k <= |H|,
+b in F_q.  Let
+    M_H(k, b) := #{ S subset H : |S| = k,  sum_{a in S} a = b }.
+The decision version ("is M_H(k,b) > 0?") is the k-SUBSET SUM PROBLEM for H.
+"This problem arises naturally from a number of important applications in CODING
+THEORY AND CRYPTOGRAPHY.  It is a well known NP-complete problem" in full
+generality — the difficulty being "the combinatorial flexibility in choosing the
+subset H and thus the LACK OF ALGEBRAIC STRUCTURE for the subset H."
+
+WHAT IS KNOWN, as the paper lays it out:
+  * If H = F_q, or F_q^*, or any ADDITIVE subgroup of F_q, an EXPLICIT FORMULA
+    for M_H(k,b) with NO ERROR TERM is in [LW08] and its companion.
+  * If F_q \ H is a small set, a good asymptotic formula is in [LW08].
+  * *** THE MULTIPLICATIVE CASE IS HARDER: "A multiplicative subgroup is far from
+    the additive structure.  The subset sum problem in this case becomes a HIGHLY
+    NON-LINEAR ALGEBRAIC PROBLEM WITH COMBINATORIAL CONSTRAINTS." ***
+THIS PAPER: H a multiplicative subgroup of F_q^* of INDEX m, so |H| = (q-1)/m.
+It obtains a SHARP ASYMPTOTIC FORMULA for M_H(k,b) when the index m is reasonably
+small.  The number of k-subsets of H is C((q-1)/m, k), and the sum could be any
+element of F_q, so the expected value is C((q-1)/m, k)/q; the theorem controls the
+deviation.
+MAIN TOOL: "the new SIEVE FORMULA from [LW08] (the DISTINCT COORDINATE SIEVE)
+together with standard CHARACTER SUM arguments over finite fields."
+MSC/keywords the paper itself gives: 05A15, 11T24, 11T99, 12E20; "distinct
+coordinate sieve, subset sum problem, finite fields, character sum,
+inclusive-exclusive principle".
+
+--------------------------------------------------------------------------------
+3. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** THE INDEX MUST BE SMALL. ***  The asymptotic is useful when
+      m = [F_q^* : H] is small, i.e. H is a LARGE subgroup.  [KKH26]'s regime is
+      the opposite extreme: |G| = s ~ log n with q = Theta(n^beta), so the index
+      is enormous.  THE RESULTS DO NOT TRANSFER DIRECTLY, and this must be said
+      plainly if the line of work is invoked.
+  L2. It counts the FIBRE M_H(k,b) for a fixed b; [KKH26] Lemma 1 lower-bounds
+      the SUPPORT |{b : M_H(k,b) > 0}|.  These are different quantities (support
+      >= total/max-fibre), and a fibre asymptotic gives support control only when
+      the fibre bound is uniform.
+  L3. Character-sum error terms carry sqrt(q) factors; in the small-subgroup
+      regime the main term is dwarfed by the error (this is the standard
+      "Gauss-sum bounds need |H| > q^{1/4}" barrier).
+  L4. The problem is NP-complete in general; no formula can be expected for
+      arbitrary H.
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * *** THE_PROOF §11 OPEN ITEM 1 IS A k-SUBSET-SUM DISTINCTNESS QUESTION, AND
+    NAMING IT AS ONE IS THE SINGLE MOST USEFUL THING THE PAPER CAN DO FOR ITS
+    READERS. ***  R523's requirement is that the spread numeral's certificate
+    values +/- sum_j eps_j r^j be DISTINCT INTEGERS mod p.  In the vocabulary of
+    this literature, that is a statement about the SUPPORT of a subset-sum map on
+    a structured set.  [BCHKS25] Def 1.10/1.11 already names the coding-theory
+    version (E^{(+l)}, admissibility); [ZW11]/[LW08] name the number-theory
+    version and give the sieve/character-sum toolkit.  Cite both vocabularies
+    once, in the preliminaries, and the reader knows exactly what class of
+    statement the open item belongs to.
+  * IT ALSO TELLS THE READER WHY THE OPEN ITEM IS HARD, WITHOUT THE PAPER HAVING
+    TO CONCEDE ANYTHING.  Zhu-Wan need a SMALL INDEX; [KKH26] needs q > s^{s/2};
+    THE_PROOF R523 sidesteps both by fixing the conductor at 256 and asking only
+    for ord_p(r) = 256 with a small r >= 5 — turning the question into positional
+    arithmetic on integers below p.  *** PRESENTED AGAINST THIS BACKGROUND, THE
+    R523 SUBSTITUTION IS VISIBLY A SIMPLIFICATION RATHER THAN AN ASSUMPTION.
+    Presented without it, it reads as an unexplained hypothesis. ***
+  * The repository's notes/vanishing_sums_literature_verdict.md already
+    identified the level-1 object as the ADDITIVE ENERGY E(G) of a multiplicative
+    subgroup (#{x_1+x_2+x_3 = x_4 : x_i in G}, since -1 in G), with truth ~ n^2,
+    trivial upper bound n^3, and the degenerate part 3n^2 - 2n.  That is the
+    k = 4 case of exactly this problem.  Both facts belong in the same paragraph.
+  * [LW08]'s DISTINCT COORDINATE SIEVE is the natural published tool for
+    THE_PROOF §7's "witnesses are exactly the carry numerals that land the slack
+    on the diagonal" — a distinct-coordinate count with a linear constraint.  If
+    the write-up wants a second, independent derivation of a census, this is
+    where to look.

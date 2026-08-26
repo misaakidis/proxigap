@@ -1,0 +1,350 @@
+================================================================================
+THE FIAT–SHAMIR DEFENCE LINE — [AY25] XFS, and [BBH+19] FSKM
+  Arnon, Yogev — TOWARDS A WHITE-BOX SECURE FIAT–SHAMIR TRANSFORMATION
+  Bartusek, Bronfman, Holmgren, Ma, Rothblum — ON THE (IN)SECURITY OF
+                                               KILIAN-BASED SNARGs
+================================================================================
+TIER 2 — protocol layer.  The two ends of the attack recorded in
+        krs25_fiat_shamir_attack_gkr.txt: [BBH+19] is its nearest prior art,
+        [AY25] is the proposed defence.  Discharges C31 and C32.
+STATUS  [AY25] §§1–1.2 read; [BBH+19] abstract.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/ay25_white_box_fiat_shamir.pdf   (ePrint 2025/329)
+        refs/lit/_pdf/bbh19_insecurity_kilian_snargs.pdf  (ePrint 2019/997)
+        *** BIB CORRECTION: [KRS25] cites this as "IACR Cryptol. ePrint Arch.,
+        page 329, 2025", and cites [BBH+19] as TCC 2019.  The BBH+19 ePrint is
+        2019/**997**, not 2019/1013 (a different paper entirely). ***
+
+BIB
+  @misc{AY25, author = {Gal Arnon and Eylon Yogev},
+    title  = {Towards a White-Box Secure {Fiat--Shamir} Transformation},
+    howpublished = {Cryptology ePrint Archive, Paper 2025/329}, year = {2025}}
+  @inproceedings{BBHMR19, author = {James Bartusek and Liron Bronfman and
+    Justin Holmgren and Fermi Ma and Ron D. Rothblum},
+    title = {On the (In)security of {Kilian}-Based {SNARGs}},
+    booktitle = {TCC 2019}, series = {LNCS}, volume = {11892},
+    pages = {522--551}, year = {2019}, note = {ePrint 2019/997}}
+
+================================================================================
+1. [BBH+19] — WHY THE PRIOR ART MATTERED, AND WHY IT WAS NOT ENOUGH
+================================================================================
+The target is "FIAT-SHAMIR-KILIAN-MICALI" (FSKM): Kilian's four-message argument
+for NP from a CRHF and a PCP, Fiat–Shamir'd.  *** "an application of the
+Fiat-Shamir transform to Kilian's protocol is AT THE HEART OF both theoretical
+results (e.g., Micali's CS proofs) as well as LEADING PRACTICAL APPROACHES of
+highly efficient non-interactive proof-systems (e.g., SNARKs AND STARKs)." ***
+
+  TWO RESULTS:
+   1. A CONTRIVED CRHF for which FSKM is unsound "for a VERY LARGE CLASS OF PCPs
+      and for ANY Fiat-Shamir hash function."  Collision resistance rests on
+      "very strong but plausible cryptographic assumptions."  *** TIGHT in a
+      precise sense: "any PCP OUTSIDE the scope of our result TRIVIALLY IMPLIES
+      A SNARK, eliminating the need for FSKM in the first place." ***
+   2. A CONTRIVED PCIP/IOP for NP for which FSKM is unsound "NO MATTER WHAT CRHF
+      AND FIAT-SHAMIR HASH FUNCTION IS USED."  *** THIS RESULT IS UNCONDITIONAL. ***
+  THE CONCLUSION THEY DRAW: "the soundness of FSKM MUST RELY ON SOME SPECIAL
+  STRUCTURE OF BOTH THE CRHF AND PCP that underlie Kilian's protocol."
+
+  *** WHERE IT SITS RELATIVE TO [KRS25].  [KRS25] §1 places it exactly: "The
+  closest attempt at a more practical attack was given by Bartusek et al.
+  [BBH+19] who showed that the standard approach for constructing hash-based
+  proofs (à la [Kil92, Mic00, BCS16]) becomes insecure when applying the FS
+  transform.  Still, EVEN THEIR RESULT IS ONLY APPLICABLE WHEN AT LEAST ONE OF
+  THE UNDERLYING COMPONENTS IN THE SYSTEM (i.e., either the IOP, or the
+  polynomial commitment scheme) IS CONTRIVED." ***
+  ==> SO THE 2019→2025 STEP IS "ONE CONTRIVED COMPONENT" → "NO CONTRIVED
+      COMPONENT AT ALL, ONLY A CONTRIVED *CIRCUIT* THE PROVER CHOOSES".  That is
+      the whole delta, and it is why [KRS25] is the one [CGHLL26] §5.4 names.
+
+  *** AND IT IS THE RESULT THAT SPECIFICALLY IMPLICATES THE BCS TRANSFORM —
+  THE TOP RUNG OF _tables/TABLE_3.  Result 2 is unconditional and applies to the
+  IOP+Merkle recipe of [BCS16].  bcs16_cms19_cch18_the_transform_layer.txt L1
+  should be read with this: the ROM proof is fine, and there is a 2019
+  unconditional counterexample to any instantiation of it for SOME IOP. ***
+
+================================================================================
+2. [AY25] — THE XFS TRANSFORMATION
+================================================================================
+THE PROBLEM RESTATED.  "A growing body of work has given theoretical examples of
+protocols that remain secure under the Fiat–Shamir transformation in the random
+oracle model but become insecure when instantiated with ANY WHITE-BOX
+implementation of the hash function. ... These attacks rely on a GENERAL
+DIAGONALIZATION TECHNIQUE, where the protocol exploits its access to the
+white-box implementation of the hash function.  *** These attacks CAST SERIOUS
+DOUBT ON THE SECURITY OF CRYPTOGRAPHIC SYSTEMS DEPLOYED IN PRACTICE TODAY,
+LEAVING THEIR SOUNDNESS UNCERTAIN. ***"
+
+  THE REJECTED ALTERNATIVE, and it is [KRS25]'s own proposed mitigation:
+  restricting circuit expressiveness so the circuit cannot compute the FS hash.
+  *** [AY25] §1: "While this approach is theoretically appealing, IT IS HIGHLY
+  IMPRACTICAL.  In real-world applications, hash functions are designed to be
+  simple and efficient, whereas proof systems are built to verify large and
+  complex circuits.  Moreover, regardless of practical considerations, IT
+  REMAINS UNCLEAR WHETHER RESTRICTING THE EXPRESSIVENESS OF CIRCUITS PROVIDES
+  ANY MEANINGFUL SECURITY BENEFITS." ***
+  ==> A DIRECT, PUBLISHED REBUTTAL OF [KRS25] §5's MITIGATION.  Record both.
+
+  *** THE IDEA: A PROOF-OF-WORK THAT RAISES THE HASH'S *DETERMINISTIC* COMPLEXITY
+  WITHOUT RAISING ITS *NON-DETERMINISTIC* COMPLEXITY.  "the proof-of-work
+  increases the complexity of the Fiat–Shamir hash function, making it resistant
+  to diagonalization attacks.  However, SINCE THE VERIFIER IS PROVIDED WITH THE
+  SOLUTION UPFRONT, THE VERIFICATION COMPLEXITY REMAINS UNCHANGED.  In this
+  sense, THE NON-DETERMINISTIC COMPLEXITY OF THE HASH REMAINS LOW, WHILE THE
+  DETERMINISTIC COMPLEXITY OF THE HASH IS HIGH." ***
+  The diagonalization attack needs the CIRCUIT to compute the FS hash; if doing
+  so requires solving a proof-of-work of hardness ℓ larger than the circuit's own
+  complexity, the circuit cannot embed it.
+
+  CONSTRUCTION 1.1 (XFS), for a 3-message Sigma protocol (P,V) and a
+  proof-of-work (Solve, Check), with hash h:
+    PROVER, on (x,w):
+      1. m_1 = P(x,w)
+      2. *** z = h(x, m_1)                    [the PUZZLE] ***
+      3. *** s = Solve(z)                     [the SOLUTION] ***
+      4. τ = 0^{|⟨V⟩|}                        [the PAD, |⟨V⟩| = circuit size of V]
+      5. *** ρ = h(τ, x, m_1, s)              [verifier randomness — note s] ***
+      6. m_2 = P(x, w, ρ)
+      7. output (m_1, s, m_2)
+    VERIFIER, on (x, (m_1,s,m_2)): recompute z and ρ the same way; accept iff
+      Check(z,s) = 1 AND V(x, m_1, ρ, m_2) = 1.
+
+  THE FOUR DESIGN NOTES, each load-bearing:
+   * PREPROCESSING.  The prover may choose the circuit C representing the
+     language, and the verifier holds only a short digest from a trusted indexer.
+     "This generalization IS USED BY SOME OF THE ATTACKS (e.g., [KRS25])."
+   * PROOF-OF-WORK HARDNESS.  *** "the hardness parameter ℓ for the proof-of-work
+     MUST BE LARGER THAN THE CIRCUIT COMPLEXITY OF THE CIRCUIT C representing the
+     language." ***  So the cost scales with the statement being proved.
+   * MULTI-ROUND IS OPEN.  "The construction above is defined for 3-message
+     protocols.  It is desirable to have a generalization of XFS to multi-round
+     protocols ... (observe that for standard FS, the stronger notion of
+     ROUND-BY-ROUND SOUNDNESS is required).  However, for simplicity, we focus on
+     the 3-message case, which is challenging on its own, and LEAVE THE
+     MULTI-ROUND CASE FOR FUTURE WORK."
+     *** THIS IS THE LIMITATION THAT MATTERS FOR THIS CORPUS.  FRI, STIR, WHIR,
+     multi-table FRI and S-two are ALL multi-round and ALL rely on round-by-round
+     soundness.  XFS DOES NOT YET COVER THEM. ***
+   * BLACK-BOX IN THE CIRCUITS.  "our construction treats all circuits as
+     BLACK-BOXES ... the construction does not rely on any ability to identify
+     when a circuit is computing the hash function h, nor does it modify the
+     given circuits in any way.  Consequently, OUR TRANSFORMATION REMAINS FULLY
+     FUNCTIONAL EVEN IF AN ADVERSARY SUBMITS AN OBFUSCATED VERSION OF ITS
+     CIRCUIT."  ==> exactly the obfuscation worry [KRS25] Theorem 2 raises.
+   * PADDING.  τ = 0^{|⟨V⟩|} "disallows the verifier V to make queries to the
+     Fiat–Shamir hash function, as this is longer than the code of the verifier.
+     (In fact, if the verifier is an AND of many V_i's, then it suffices for the
+     pad to be longer than each V_i.)"  It can be dropped when the verifier
+     provably does not compute h (Remark 5.4).
+
+  THEIR PROOF-OF-WORK IS *NOT* BITCOIN'S.  "any algorithm that runs in time
+  significantly less than ℓ can solve the puzzle only with negligible probability
+  (EVEN IF IT HAS A LONG PREPROCESSING PHASE before the puzzle is sampled).
+  [fn 1: In the proof-of-work used in Bitcoin, the solution is some s that hashes
+  to an output that begins with log ℓ many 0's.  SUCH A SCHEME CAN BE SOLVED IN
+  CONSTANT TIME WITH PROBABILITY 1/ℓ SIMPLY BY GUESSING.]"
+  *** THIS DISTINCTION MATTERS FOR THIS CORPUS: [CGHLL26] §5.3's GRINDING IS
+  EXACTLY THE BITCOIN-STYLE LEADING-ZEROS PROOF-OF-WORK.  GRINDING REDUCES A
+  ROUND'S SOUNDNESS ERROR; IT DOES *NOT* DEFEND AGAINST DIAGONALIZATION.  Two
+  different uses of "proof of work", and conflating them would be an error. ***
+
+  §1.2 — THE MODEL, AND WHERE THE ROM PROOF BREAKS.
+  In the ROM, FS is proved sound by fixing the protocol FIRST and introducing the
+  oracle AFTERWARDS: "the interactive protocol has NO KNOWLEDGE about the random
+  oracle.  Even if the interactive protocol was defined in the random oracle
+  model, THE FS TRANSFORMATION WILL INTRODUCE A NEW ORACLE INDEPENDENT of the one
+  used for the protocol.  In this case, the prover, the verifier of the protocol,
+  and the circuit C ... DO NOT HAVE ACCESS to the random oracle for the
+  Fiat–Shamir transformation.  *** This completely breaks down when instantiating
+  the random oracle with any white-box implementation.  In particular, now the
+  random oracle is replaced with a SMALL CIRCUIT that can be computed by the
+  verifier or the circuit C.  Indeed, this is exactly what the white-box attacks
+  exploit. *** "
+  *** THAT IS THE CLEANEST ONE-PARAGRAPH DIAGNOSIS OF THE ROM GAP IN THE ENTIRE
+  CORPUS.  IT IS NOT THAT THE ORACLE IS "NOT RANDOM ENOUGH"; IT IS THAT THE
+  QUANTIFIER ORDER IS WRONG — the model fixes the protocol before the oracle,
+  and instantiation reverses that. ***
+
+  THE RELATIVIZED MODEL.  "we consider compiling protocols in a RELATIVIZED WORLD
+  [CT10; CCS22; CCGOS23; CGSY24; BCG24].  In this model, ALL PARTIES have oracle
+  access to the random oracle used in the Fiat–Shamir transformation ... The
+  circuit C INCLUDES f-GATES, granting direct access to the random oracle f.
+  Notably, THIS SETUP MIRRORS THE STRUCTURE EXPLOITED IN THE RECENT ATTACK ON THE
+  GKR SCHEME [KRS25]."
+  THE TWO RESULTS IN THAT MODEL:
+    * standard FS: diagonalization attacks GO THROUGH, "meaning they DO NOT
+      REQUIRE AN EXPLICIT INSTANTIATION of the random oracle";
+    * *** XFS: PROVED UNCONDITIONALLY SECURE in the model, for a Sigma protocol
+      with an appropriate knowledge definition. ***
+  "Consequently, ANY SUCCESSFUL ATTACK ON XFS MUST DEVIATE FROM KNOWN TECHNIQUES
+  and exploit aspects not captured by our model."
+  AND THE HONEST CAVEAT: "it remains an open question whether our framework truly
+  captures all attack strategies in the standard model."
+
+  APPLICABILITY vs THE OTHER DE-INTERACTION TRANSFORMS.  "Our transformation
+  serves as a replacement for the FS transformation and is applicable in the same
+  settings (namely, PUBLIC-COIN protocols).  Other transformations (e.g.,
+  [Pas03; Fis05; RT24]) ... have MORE LIMITED APPLICABILITY.  For example,
+  FISCHLIN's transformation [Fis05] is secure ONLY FOR PROTOCOLS THAT SATISFY
+  SPECIAL SOUNDNESS, even when analyzed in the random oracle model.  In contrast,
+  diagonalization attacks apply to protocols over a rich and expressive circuit
+  family, WHICH TYPICALLY DO NOT SATISFY SPECIAL SOUNDNESS.  We remark that
+  white-box attacks on Fischlin's protocol REMAIN LARGELY UNEXPLORED."
+
+================================================================================
+3. *** A LIVE DISAGREEMENT IN THE LITERATURE — RECORD IT PRECISELY ***
+================================================================================
+  [KRS25] §5 says of [AY25]: "the authors additionally propose an extension of
+  the random oracle model geared at capturing diagonalization attacks.  HOWEVER,
+  DUE TO TECHNICAL REASONS THEIR MODEL FAILS TO CAPTURE OUR ATTACK (as well as
+  attacks in [BBH+19])."
+  [AY25] §1 says of [KRS25]: "we demonstrate how it CIRCUMVENTS the recent
+  practical attack on GKR [KRS25], and ADAPTING THIS ATTACK TO BREAK OUR
+  CONSTRUCTION APPEARS NONTRIVIAL."
+
+  *** THESE ARE NOT ACTUALLY CONTRADICTORY, AND THE DISTINCTION IS WORTH GETTING
+  RIGHT:
+    - [KRS25]'s objection is about [AY25]'s MODEL — the relativized ROM does not
+      formally capture their attack, so [AY25]'s unconditional theorem in that
+      model does not, by itself, rule the attack out.
+    - [AY25]'s claim is about its CONSTRUCTION — XFS's proof-of-work defeats the
+      specific attack, whether or not the model captures it.
+  BOTH PAPERS ALSO AGREE ON THE BOTTOM LINE: [AY25] "it remains an open question
+  whether our framework truly captures all attack strategies"; [KRS25] "whether
+  or not they are actually secure is an open question."
+  ==> IF THE PAPER TOUCHES FS AT ALL, STATE IT THIS WAY.  A one-sentence summary
+      that says "XFS fixes it" or "XFS does not work" would be wrong in both
+      directions. ***
+
+================================================================================
+4. LIMITATIONS
+================================================================================
+  L1. *** XFS IS 3-MESSAGE ONLY.  Multi-round is explicitly left to future work,
+      and multi-round FS is precisely what needs round-by-round soundness — i.e.
+      exactly the setting of FRI, STIR, WHIR, multi-table FRI, and S-two.  SO
+      XFS DOES NOT CURRENTLY COVER ANY SYSTEM IN THIS CORPUS. ***
+  L2. The proof-of-work hardness ℓ must EXCEED THE CIRCUIT COMPLEXITY OF C.  For
+      a zkVM proving a large trace that is a large, statement-dependent cost, and
+      no concrete parameters are given here for that regime.
+  L3. Security is proved in a RELATIVIZED ROM, not the standard model, and the
+      authors say the model may not capture all attacks.  [KRS25] says it does
+      not capture theirs.
+  L4. [BBH+19]'s first result rests on "very strong but plausible cryptographic
+      assumptions"; only its second (PCIP/IOP) result is unconditional.
+  L5. Both papers concern SOUNDNESS OF A COMPILATION STEP.  Neither says anything
+      about codes, distances, list sizes, or proximity gaps.
+
+================================================================================
+5. RELATION TO THE_PROOF
+================================================================================
+  R1. *** THE HONEST ONE-SENTENCE VERSION OF THE FS CAVEAT, NOW THAT BOTH ENDS
+      ARE READ: "The step from round-by-round soundness errors to a
+      non-interactive bit count is proved in the random oracle model
+      ([BCS16] Thm 1.2, [CMS19] Thm 8.6); that model has an unconditional
+      counterexample for some IOP ([BBH+19]) and a practical attack on a
+      deployed protocol family ([KRS25]); a defence exists but is currently
+      limited to 3-message protocols ([AY25])."  Every clause is citable and
+      none of it overclaims. ***
+  R2. THE PROXIMITY-GAP RESULTS ARE UNAFFECTED, AND SAYING SO IS PART OF BEING
+      ACCURATE.  ε_pg, ε_ca, ε_mca are information-theoretic statements about
+      codes.  What is in question is the compilation.  *** A PAPER THAT
+      CONFLATES THE TWO WOULD BE MAKING A CATEGORY ERROR, AND A REFEREE WOULD
+      SAY SO. ***
+  R3. *** GRINDING IS NOT A DEFENCE AGAINST DIAGONALIZATION, AND THE DISTINCTION
+      IS SUBTLE ENOUGH TO BE WORTH A FOOTNOTE.  [CGHLL26] §5.3's grinding is the
+      Bitcoin-style leading-zeros proof-of-work, which [AY25] footnote 1
+      explicitly excludes: "such a scheme can be solved in constant time with
+      probability 1/ℓ simply by guessing."  XFS needs a proof-of-work with no
+      such shortcut, even against preprocessing.  Grinding buys ε_i; XFS buys
+      white-box resistance.  DIFFERENT OBJECTS, SAME WORD. ***
+  R4. [AY25]'s §1.2 DIAGNOSIS IS THE BEST AVAILABLE EXPLANATION OF *WHY* THE ROM
+      PROOF FAILS ON INSTANTIATION: the model fixes the protocol before the
+      oracle and grants the protocol no access to it, and instantiation reverses
+      that.  If the paper needs one sentence on the ROM's limits, use this rather
+      than the vaguer "random oracles are an idealisation".
+  R5. [AY25] REBUTS [KRS25]'s OWN MITIGATION IN PRINT ("highly impractical ...
+      unclear whether restricting the expressiveness of circuits provides any
+      meaningful security benefits").  If [CGHLL26] §6's claim that logUp-GKR is
+      "elementary and homogeneous, rendering it resistant" is quoted, this
+      rebuttal belongs next to it: circuit-restriction defences are contested.
+  R6. [BBH+19]'s "tightness" observation is a nice rhetorical move worth
+      borrowing: any PCP outside the scope of their negative result TRIVIALLY
+      IMPLIES A SNARK, "eliminating the need for FSKM in the first place."  A
+      negative result that is tight because escaping it solves the problem
+      outright.
+
+================================================================================
+6. CROSS-REFERENCES
+================================================================================
+  krs25_fiat_shamir_attack_gkr.txt        (the attack; §2's mitigations)
+  bcs16_cms19_cch18_the_transform_layer.txt  (what is proved, and in which model)
+  cghll26_stwo_whitepaper.txt             (§5.3 grinding, §5.4 the ROM note,
+                                           §6's logUp-GKR resistance claim)
+  _tables/TABLE_3_protocol_chain.txt      (CAVEAT B on the top rung)
+  TO FETCH  [Fis05] Fischlin's transformation — the alternative whose white-box
+            security is "largely unexplored" — C46
+            [RT24], [Pas03] — the other de-interaction transforms — C46
+
+================================================================================
+APPENDIX — THE ALTERNATIVE DE-INTERACTION TRANSFORMS  (discharges C46)
+================================================================================
+PRIMARY NOT OBTAINED: Fischlin, "Communication-Efficient Non-Interactive Proofs
+of Knowledge with Online Extractors", CRYPTO 2005 (Springer; not on ePrint).
+Sourced through [AY25] §1.1 and [ARU14] §8, both read.
+  @inproceedings{Fis05, author = {Marc Fischlin}, title = {Communication-Efficient
+    Non-Interactive Proofs of Knowledge with Online Extractors},
+    booktitle = {CRYPTO 2005}, series = {LNCS}, volume = {3621},
+    pages = {152--168}, year = {2005}}
+  Also named alongside it: [Pas03] Pass, and [RT24].
+
+  WHAT [AY25] SAYS ABOUT THE ALTERNATIVES (§1.1, "Applicability"):
+  "Our transformation serves as a replacement for the FS transformation and is
+  applicable IN THE SAME SETTINGS (namely, PUBLIC-COIN protocols).  Other
+  transformations (e.g., [Pas03; Fis05; RT24]) for removing interaction have MORE
+  LIMITED APPLICABILITY.  For example, FISCHLIN'S TRANSFORMATION [Fis05] IS
+  SECURE ONLY FOR PROTOCOLS THAT SATISFY SPECIAL SOUNDNESS, even when analyzed in
+  the random oracle model.  In contrast, DIAGONALIZATION ATTACKS APPLY TO
+  PROTOCOLS OVER A RICH AND EXPRESSIVE CIRCUIT FAMILY, WHICH TYPICALLY DO NOT
+  SATISFY SPECIAL SOUNDNESS.  We remark that white-box attacks on Fischlin's
+  protocol REMAIN LARGELY UNEXPLORED, making it an interesting open question to
+  identify suitable attack strategies against this transformation."
+  Fischlin's selling point, for the record: an ONLINE (straight-line, no
+  rewinding) extractor, which is why it recurs whenever extraction is the
+  problem.
+
+  *** BUT THE OPEN QUESTION [AY25] POSES IS NARROWER THAN IT LOOKS, AND THIS
+  CORPUS CAN NOW SAY SO: WHITE-BOX ATTACKS ON FISCHLIN MAY BE UNEXPLORED, BUT
+  *QUANTUM* ATTACKS ON IT ARE NOT.  [ARU14] §8 IS TITLED "ATTACKING FISCHLIN'S
+  SCHEME", and its abstract lists it explicitly: "sigma-protocols, THE FIAT–SHAMIR
+  CONSTRUCTION, AND FISCHLIN'S PROOF SYSTEM ARE QUANTUM INSECURE under assumptions
+  that are sufficient for classical security."  The mechanism is the PICK-ONE
+  TRICK — and it bites Fischlin for the same reason it bites everything else in
+  that paper: FISCHLIN *REQUIRES* SPECIAL SOUNDNESS, AND SPECIAL SOUNDNESS IS
+  EXACTLY WHAT THE PICK-ONE TRICK DEFEATS (one accepting conversation obtainable,
+  two not).  See quantum_security_ring.txt A1. ***
+
+  ==> *** THE NET STATEMENT ABOUT FISCHLIN, WHICH IS WORTH HAVING BECAUSE IT IS
+      A NATURAL "WHY NOT JUST USE SOMETHING ELSE?" REBUTTAL:
+        - Fischlin dodges diagonalization attacks BECAUSE it demands special
+          soundness, which the expressive circuit families those attacks target
+          do not have.
+        - But that same requirement is what makes it QUANTUM-INSECURE relative to
+          an oracle ([ARU14] §8), since the pick-one trick converts "special
+          sound" into "answers one challenge, not two".
+        - AND IT DOES NOT APPLY TO THE PROTOCOLS IN THIS CORPUS ANYWAY: FRI,
+          STIR, WHIR and multi-table FRI are multi-round public-coin IOPs, not
+          special-sound Σ-protocols.
+      SO FISCHLIN IS NOT AN ESCAPE HATCH FROM THE FIAT–SHAMIR PROBLEM HERE, ON
+      THREE INDEPENDENT GROUNDS.  ONE SENTENCE, THREE CITATIONS. ***
+
+  UPDATED SCORECARD OF FS DEFENCES IN THIS CORPUS (supersedes R5's list):
+    1. RESTRICT THE CIRCUIT ([KRS25] §5) — rebutted in print by [AY25] as
+       "highly impractical" and of unclear benefit.
+    2. XFS PROOF-OF-WORK ([AY25]) — proved in a relativized ROM, but
+       *** 3-MESSAGE PROTOCOLS ONLY ***, so it covers no system here; and
+       [KRS25] says its model does not capture their attack.
+    3. NON-ALGEBRAIC CHALLENGE HASH (Round 530 mitigation 1) — restricts the
+       HASH, not the circuit, so [AY25]'s objection does not reach it; deployable
+       today; *** the only one both uncontested and applicable. ***
+    4. EXTENSION-FIELD CHALLENGES (Round 530 mitigation 2) — already deployed,
+       free, and structurally motivated.
+    5. FISCHLIN / [Pas03] / [RT24] — inapplicable to multi-round public-coin
+       IOPs, and quantum-insecure relative to an oracle.  *** NOT AN OPTION. ***

@@ -1,0 +1,106 @@
+================================================================================
+FOLDED REED-SOLOMON, SUBSPACE DESIGNS, AND MULTIPLICITY CODES
+[GR08] Guruswami-Rudra · [GK16] Guruswami-Kopparty · [GW13] Guruswami-Wang
+· [KSY14] Kopparty-Saraf-Yekhanin · [CZ25] Chen-Zhang · [BCDZ26] the alphabet barrier
+================================================================================
+TIER 2 — Spine A, list-decoding ring.
+ROLE    *** THE CODES THAT DO REACH CAPACITY EXPLICITLY.  They are the reason
+        the prize has to say "UNFOLDED": everything works for these, and the
+        alphabet growth is exactly what eats the gain in applications. ***
+
+BIB
+  @article{GR08,
+    author = {Venkatesan Guruswami and Atri Rudra},
+    title  = {Explicit Codes Achieving List Decoding Capacity: Error-Correction
+              With Optimal Redundancy},
+    journal = {IEEE Trans. Inform. Theory}, volume = {54}, number = {1},
+    pages = {135--150}, year = {2008},
+  }
+  @article{GK16,
+    author = {Venkatesan Guruswami and Swastik Kopparty},
+    title  = {Explicit subspace designs},
+    journal = {Combinatorica}, volume = {36}, number = {2}, pages = {161--185},
+    year = {2016}, note = {Preliminary version FOCS 2013, pp. 608--617},
+  }
+  @article{GW13,
+    author = {Venkatesan Guruswami and Carol Wang},
+    title  = {Linear-Algebraic List Decoding for Variants of {Reed--Solomon} Codes},
+    journal = {IEEE Trans. Inform. Theory}, volume = {59}, pages = {3257--3268},
+    year = {2013},
+  }
+  @article{KSY14,
+    author = {Swastik Kopparty and Shubhangi Saraf and Sergey Yekhanin},
+    journal = {J. ACM}, volume = {61}, number = {5}, year = {2014},
+  }
+  @inproceedings{CZ25,
+    author = {Yeyuan Chen and Zihan Zhang},
+    title  = {Explicit Folded {Reed--Solomon} and Multiplicity Codes Achieve
+              Relaxed Generalized Singleton Bound},
+    booktitle = {STOC 2025}, pages = {1--12}, year = {2025},
+  }
+  @inproceedings{BCDZ26,
+    author = {Brakensiek and Chen and Dhar and Zhang},
+    booktitle = {STOC 2026}, year = {2026},
+  }
+
+THE OBJECTS ([ABF26] §2.4-2.5)
+  DEF 2.15 FOLDED RS, FRS[F,L,k,s,omega] [GR08]: read the RS codeword in blocks
+    of s consecutive points along an omega-orbit; alphabet becomes F^s.
+    (DEF 2.14: omega is (L,s)-ADMISSIBLE if alpha omega^i != beta for all
+    alpha,beta in L and i in [s-1].)
+  DEF A.6/A.7 UNIVARIATE MULTIPLICITY CODES [GW13; KSY14], UM[F,L,k,s]: the
+    vector of Hasse derivatives up to order s on L.  Requires char(F) >= k and
+    |F| >= n.
+  DEF 2.16 tau-SUBSPACE-DESIGN CODE [GX13]: for every low-dimensional subspace A
+    of C, the average dimension of A ∩ C_i over random i in [n] drops to
+    ~ rho dim(A), where C_i = {c in C : c_i = 0}.
+    LEMMA 2.17 ([GG25]): such a code of rate rho has min_r tau(r) >= rho - 1/n.
+    *** [GK16] IS THE EXPLICIT-CONSTRUCTION PAPER FOR SUBSPACE DESIGNS, AND
+    FOLDED RS / MULTIPLICITY CODES ARE THE PROMINENT EXAMPLES. ***
+
+THE RESULTS
+  THM 2.18 ([GK16]; [ABF26]).  If |F| > n and C is folded RS or a univariate
+    multiplicity code, it is list-decodable up to capacity.
+  THM 3.4 ([CZ25] Thm B.5).  For a tau-subspace-design code and every eta > 0:
+    |Lambda(C, 1 - tau(1/eta) - eta)| <= (1 - tau(1/eta))/eta.
+  COR 3.5 ([CZ25] Cor 2.21).  For C = FRS[F,L,k,s,omega] of rate rho, any eta > 0
+    with 1/eta < s:
+      |Lambda(C, 1 - rho s/(s - 1/eta + 1) - eta)| <= (s(1-rho) + 1 - 1/eta)/(eta(s + 1 - 1/eta)).
+    In particular eta >= sqrt(3/s)  ==>  |Lambda(C, 1-rho-eta)| <= 1/eta.
+  THMS 4.13/4.14 ([GG25] Cors 4.9/4.10).  Subspace-design codes and FOLDED RS
+    have MCA UP TO CAPACITY:
+      eps_mca(FRS, 1-rho-eta) <= 2n/(eta|F|) + 24/(eta^3|F|)  for s > 16/eta^2.
+  *** SO FOR FOLDED RS BOTH GRAND CHALLENGES ARE SOLVED. ***
+
+THE PRICE, AND WHY IT DOES NOT SETTLE THE PRIZE
+  * Alphabet Sigma = F^s with s = O(1/eta^2) for delta = delta_min - eta.
+  * *** [ABF26] §6.4.2 (Table 9) SHOWS THE ALPHABET GROWTH EATS THE ARGUMENT-SIZE
+    GAIN: at rho = 1/2, going from s = 2^0 to s = 2^12 moves delta* from 0.468 to
+    0.500 and the query count from 141 to 129 — but the proof size goes from
+    93.6 KiB to 3.94 MiB. ***  Larger s does not pay.
+  * [BCDZ26] Thm 1.11: the QUADRATIC ALPHABET DEPENDENCY s = O(1/eta^2) is
+    INHERENT over algebraically closed fields.  So any improvement must exploit
+    finite-field structure; conversely a universal barrier would rule the route
+    out.  ([ABF26] open direction §7.4.)
+
+LIMITATIONS
+  L1. *** THE PRIZE IS SPECIFICALLY ABOUT THE UNFOLDED CODE ([ABF26] §2.3), WHERE
+      ALL OF THIS IS OPEN. ***
+  L2. Multiplicity codes need char(F) >= k — a real restriction at k = 2^20.
+  L3. None of these papers is local; statements are quoted through [ABF26] §§2-4.
+
+RELATION TO THE_PROOF
+  * The related-work paragraph should say: folded RS and multiplicity codes solve
+    BOTH challenges (Thm 2.18, Cor 3.5, Thm 4.14); the obstruction is economic,
+    not mathematical (Table 9's size column, [BCDZ26]'s inherent s = O(1/eta^2)).
+    THAT is why the unfolded code is the question.
+  * *** A POINT OF CONTACT WORTH MAKING: folding is what buys the subspace-design
+    property, and THE_PROOF §5 is a claim about what the FRI fold preserves on the
+    UNFOLDED code — full rank at every truncation, by one resultant.  So both
+    lines of work extract their power from the same operation, applied
+    differently: [GG25]/[CZ25] fold the CODE (bigger alphabet, subspace design);
+    THE_PROOF folds the ANALYSIS (same alphabet, a descent).  One sentence
+    contrasting them tells an expert reader exactly what is new. ***
+  * [ABF26] §7.4's framing — "any improvement must exploit finite-field
+    structure" — is close to THE_PROOF's own thesis (a 2-adic chart on a smooth
+    domain is finite-field structure of a very specific kind).  Cite it.

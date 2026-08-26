@@ -1,0 +1,110 @@
+================================================================================
+[BBHR18a]  Ben-Sasson, Bentov, Horesh, Riabzev — FAST REED-SOLOMON INTERACTIVE
+           ORACLE PROOFS OF PROXIMITY  (FRI)
+================================================================================
+TIER 1 — Spine A, protocol layer.
+ROLE    *** THE PROTOCOL.  Its folding step is the operation THE_PROOF §5 is
+        about, its soundness is what every proximity-gap theorem in this corpus
+        is ultimately for, and its query count is what a larger delta* buys. ***
+STATUS  Abstract read in full; the protocol body via [Hab22] §3, which
+        reproduces it completely (see hab22_fri_summary_deep_ali_air.txt §3).
+LOCAL   refs/lit/_pdf/fri_eccc_tr17-134.pdf  (ECCC TR17-134, 7 Sep 2017 — the
+        full version of the ICALP 2018 paper)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY  — AND A DISAMBIGUATION THAT MATTERS
+--------------------------------------------------------------------------------
+@inproceedings{BBHR18a,
+  author    = {Eli Ben-Sasson and Iddo Bentov and Ynon Horesh and Michael Riabzev},
+  title     = {Fast {Reed--Solomon} Interactive Oracle Proofs of Proximity},
+  booktitle = {45th International Colloquium on Automata, Languages and
+               Programming (ICALP 2018)}, pages = {14:1--14:17}, year = {2018},
+  note      = {Full version: ECCC TR17-134},
+}
+*** TWO PAPERS BY THE SAME FOUR AUTHORS ARE BOTH CITED AS "[BBHR18]":
+      [BBHR18a] = THIS ONE, the FRI protocol, ICALP 2018 / ECCC TR17-134;
+      [BBHR18b] = "Scalable, transparent, and post-quantum secure computational
+                   integrity", ePrint 2018/046 — the STARK paper, and the source
+                   of the FRI QUERY CONJECTURE.
+    [Hab22] uses exactly this a/b convention.  ALWAYS DISAMBIGUATE. ***
+    (See bbhr18_stark_and_the_fri_query_conjecture.txt for the other one.)
+
+--------------------------------------------------------------------------------
+2. WHAT IT DOES (abstract, verbatim in substance)
+--------------------------------------------------------------------------------
+"we present a new interactive oracle proof of proximity (IOPP) for RS codes; we
+call it the Fast RS IOPP (FRI) because (i) IT RESEMBLES THE UBIQUITOUS FAST
+FOURIER TRANSFORM (FFT) and (ii) the arithmetic complexity of its prover is
+STRICTLY LINEAR and that of the verifier is STRICTLY LOGARITHMIC (in comparison,
+FFT arithmetic complexity is quasi-linear but not strictly linear).  Prior RS
+IOPPs and PCPs of proximity (PCPPs) required super-linear proving time even for
+polynomially large query complexity."
+
+CONCRETE COMPLEXITIES, for block length n:
+    interactive FRI prover:  arithmetic complexity  <  6n
+    interactive FRI verifier: arithmetic complexity <= 21 log n
+    query complexity:        2 log n
+    soundness:  "words that are delta-far from the code are rejected with
+                probability  min{ delta (1 - o(1)), delta_0 }, where delta_0 is a
+                positive constant that depends only on the code rate."
+"The particular combination of query complexity and soundness obtained by FRI is
+better than that of the quasilinear PCPP of [Ben-Sasson and Sudan, SICOMP 2008],
+even with the tighter soundness analysis of [Ben-Sasson et al., STOC 2013;
+ECCC 2016]."
+
+*** THE PROOF-COMPOSITION OBSERVATION, and it is the one that made FRI practical:
+"Previous concretely efficient PCPPs and IOPPs suffered a CONSTANT MULTIPLICATIVE
+FACTOR LOSS IN SOUNDNESS WITH EACH ROUND of 'proof composition' and thus used at
+most O(log log n) rounds.  We show that WHEN delta IS SMALLER THAN THE UNIQUE
+DECODING RADIUS of the code (delta < (1-rho)/2), FRI SUFFERS ONLY A NEGLIGIBLE
+ADDITIVE LOSS IN SOUNDNESS.  This observation allows us to increase the number of
+'proof composition' rounds to Theta(log n) and thereby reduce prover and verifier
+running time for fixed soundness." ***
+    NOTE THE HYPOTHESIS: delta < (1-rho)/2, THE UNIQUE-DECODING RADIUS.  Pushing
+    the round-by-round accounting past that is precisely what [BCIKS20] §7-§8
+    (weighted correlated agreement, Thm 8.3) had to build, and why a proximity
+    gap at larger delta is worth anything at all.
+
+--------------------------------------------------------------------------------
+3. THE FOLD  (see hab22_*.txt §3 for the full statement)
+--------------------------------------------------------------------------------
+Commit phase, round i, reduction factor a_i:
+    p_{i-1}(X) = F_0(X^{a_i}) + X F_1(X^{a_i}) + ... + X^{a_i-1} F_{a_i-1}(X^{a_i})
+    p_i(Y)     = F_0(Y) + lambda_i F_1(Y) + ... + lambda_i^{a_i-1} F_{a_i-1}(Y)
+    D_i = D_{i-1}^{a_i},   pi_i : x |-> x^{a_i},   ker(pi_i) = {1,tau,...,tau^{a_i-1}}
+*** AT a_i = 2 THIS IS THE ODD/EVEN SPLIT, ker(pi) = {+1,-1}, AND D_i = D_{i-1}^2.
+IT IS THE_PROOF §5's  D_U(X) = A_U(X^2) + X B_U(X^2)  AND §4's BINARY TREE OF
+INVOLUTIONS x |-> -x, VERBATIM. ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. The original soundness analysis stops at the unique-decoding radius; the
+      Johnson-regime analysis is [BCIKS20] §8 (Thm 8.3, batched FRI), refined by
+      [BCHKS25]/[Hab25].
+  L2. The domain must be an FFT domain — a smooth multiplicative subgroup (or, in
+      the char-2 setting of the original, an F_2-affine subspace).  *** THAT
+      REQUIREMENT IS WHERE "SMOOTH DOMAIN" COMES FROM; it is not an artefact of
+      the coding theory but of wanting a linear-time prover. ***
+  L3. Its query complexity 2 log n and the constant delta_0 are the unconditional
+      statement; deployed systems use far fewer queries on the strength of
+      conjectured soundness (see [BBHR18b]'s FRI query conjecture and
+      ethSTARK's Conjecture 1).
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF.md
+--------------------------------------------------------------------------------
+  * CITE IT FOR THE FOLD, alongside [Hab22] Protocol 1 and [BCIKS20] Claim 8.1
+    ("folding preserves membership", k -> (k+1)/l - 1).  Three citations, one
+    operation, and it is §5's.
+  * *** L2 IS THE ANSWER TO "WHY SMOOTH DOMAINS?" AND THE PAPER SHOULD GIVE IT
+    EXPLICITLY.  [ABF26] Def 2.12's motivation is "quasi-linear FFT encoding";
+    the FRI abstract's "strictly linear prover" is the sharper reason.  The prize
+    studies smooth domains BECAUSE FRI needs an FFT domain to be fast — the
+    structure is imposed by the protocol, not chosen by the coding theorist.
+    THE_PROOF §2½'s "smoothness means the fold exists" is the same observation
+    from the other side, and saying so ties the mathematical premise to the
+    engineering one in one sentence. ***
+  * The "negligible additive loss below unique decoding / constant multiplicative
+    loss above" dichotomy is the historical reason the whole area cares about
+    where delta sits.  Worth one line of motivation.

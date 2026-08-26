@@ -1,0 +1,159 @@
+================================================================================
+FAST DECODING *ON SMOOTH DOMAINS* — the FFT-friendly condition is the prize's
+================================================================================
+  [Gao03]   Gao — A NEW ALGORITHM FOR DECODING REED–SOLOMON CODES (Clemson;
+            interpolation-based, O(n log²n) on FFT-friendly fields)
+  [GM10]    Gao, Mateer — ADDITIVE FAST FOURIER TRANSFORMS OVER FINITE FIELDS
+  [CH08]    Chen, Han (et al.) — COMPLEXITY ANALYSIS OF REED–SOLOMON DECODING
+            OVER GF(2^m) WITHOUT USING SYNDROMES; arXiv:0803.0731
+  [LCH14]   Lin, Chung, Han — the LCH-FFT basis for characteristic-2 fields
+  [SBM23]   — EFFICIENT INTERPOLATION-BASED DECODING OF REED–SOLOMON CODES;
+            arXiv:2307.00891
+  [THP25]   Tang, Han, Pei — A FAST DECODING ALGORITHM FOR GENERALIZED
+            REED–SOLOMON CODES AND ALTERNANT CODES; arXiv:2502.02356
+================================================================================
+TIER 2 — *** "SMOOTH DOMAIN" HAS A SECOND, OLDER NAME IN CODING THEORY:
+        "FFT-FRIENDLY".  THE CONDITION IS THE SAME ONE — `n | q − 1`, i.e.
+        `p ≡ 1 (mod n)` — AND AN ENTIRE ALGORITHMIC LITERATURE IS ORGANISED
+        AROUND IT.  THE CORPUS HAD NOT CONNECTED THE TWO VOCABULARIES. ***
+STATUS  Abstracts read for [SBM23], [THP25], [CH08]; [Gao03] and [GM10] are the
+        standard references and their statements are quoted from the secondary
+        literature (both PDFs 404'd at the Clemson URLs — see L1).
+LOCAL   refs/lit/_pdf/{interpolation_decoding_rs, fast_grs_alternant_decoding,
+        rs_decoding_without_syndromes}.pdf
+
+--------------------------------------------------------------------------------
+1. THE CONDITION, AND THE FACT THAT IT IS THE PRIZE'S CONDITION
+--------------------------------------------------------------------------------
+  *** A MULTIPLICATIVE FFT OF LENGTH n OVER F_q EXISTS IFF F_q CONTAINS A
+  PRIMITIVE n-TH ROOT OF UNITY, i.e. IFF n | q − 1.  Codes of that length are
+  called FFT-FRIENDLY.  [Gao03] is stated for exactly this setting: "codes with
+  length n over an FFT-friendly finite field of size q, WHERE q − 1 IS DIVISIBLE
+  BY n", with complexity O(n log²n).
+  THAT IS, VERBATIM, THE PRIZE'S SMOOTHNESS CONDITION ([ABF26] Def 2.12) AND
+  [KKH26]'s CONSTRUCTION HYPOTHESIS (p ≡ 1 mod n, so F_p^* ⊇ μ_n).  THE CODING-
+  THEORY LITERATURE HAS BEEN CALLING IT "FFT-FRIENDLY" SINCE THE 1990s. ***
+  ==> AND THE REASON THE PROTOCOL LITERATURE WANTS IT IS THE SAME REASON: FRI
+      needs a strictly linear prover ([BBHR18fri]), i.e. an FFT.  *** SO
+      "SMOOTH DOMAIN" IS NOT A CRYPTOGRAPHIC COINAGE; IT IS THE ALGORITHMIC
+      CONDITION FOR FAST ENCODING AND DECODING, IMPORTED.  Saying that in one
+      sentence places the prize's hypothesis in a fifty-year-old algorithmic
+      tradition rather than making it look like an artefact of one protocol. ***
+
+  THE CHARACTERISTIC-2 CONTRAST, WHICH IS THE OTHER HALF OF THE STORY.
+  [CH08] states it plainly: its analysis "focuses on RS codes over
+  CHARACTERISTIC-2 FIELDS, *** FOR WHICH SOME MULTIPLICATIVE FFT TECHNIQUES ARE
+  NOT APPLICABLE. *** "  In F_{2^m}, the multiplicative group has order 2^m − 1,
+  which is ODD — so there is NO 2-power multiplicative subgroup and no
+  multiplicative radix-2 FFT.  That is why [GM10]'s ADDITIVE FFT and [LCH14]'s
+  basis exist: they use the F_2-LINEAR (additive) structure instead.
+  *** THIS IS THE SAME PRIME-VS-CHARACTERISTIC-2 FORK THAT RUNS THROUGH THE
+  WHOLE CORPUS, ARRIVING FROM THE ALGORITHMIC SIDE:
+      PRIME FIELD, n | p−1   →  MULTIPLICATIVE FFT on μ_n     →  smooth domain
+      CHARACTERISTIC 2        →  ADDITIVE FFT on an F_2-subspace →  subspace
+                                                                    polynomials
+  AND THE OBJECT THAT MAKES THE ADDITIVE FFT WORK — an F_2-subspace and its
+  vanishing polynomial — IS EXACTLY THE OBJECT [BKR10]/[BCHKS25] §5 USE TO BREAK
+  LIST-DECODING IN CHARACTERISTIC 2.  *** THE SAME STRUCTURE THAT BUYS THE FAST
+  TRANSFORM BUYS THE COUNTEREXAMPLE.  THAT IS A GENUINE AND, AS FAR AS THIS
+  REVIEW FOUND, UNSTATED OBSERVATION, AND IT SHARPENS [CGHLL26] A.5's
+  "the absence of (non-trivial) additive subspaces" CONJECTURE CONSIDERABLY:
+  prime fields lack additive subspaces, which is *why* they need a
+  multiplicative FFT, which is *why* they need n | p−1 — and the conjecture is
+  that lacking those subspaces is also why they may be safe. ONE MECHANISM,
+  THREE CONSEQUENCES. *** ***
+
+--------------------------------------------------------------------------------
+2. WHAT THE ALGORITHMS ACTUALLY SAY
+--------------------------------------------------------------------------------
+  [THP25] — *** THE CLEANEST STATEMENT, AND IT BEARS DIRECTLY ON §2¾:
+  "it is shown that THE SYNDROMES of generalized Reed–Solomon (GRS) codes and
+  alternant codes CAN BE CHARACTERIZED IN TERMS OF INVERSE FAST FOURIER
+  TRANSFORM, REGARDLESS OF CODE DEFINITIONS." ***  Complexity
+  O(n log(n−k) + (n−k) log²(n−k)) for all (n,k) GRS and alternant codes; a new
+  decoding method for GOPPA codes; "nearly 10 times faster than traditional
+  methods" for the binary Goppa code of length 8192 with t = 128; and "suitable
+  for the McEliece cryptosystem".
+  ==> *** "THE SYNDROME MAP IS AN INVERSE FFT" IS THE ONE-LINE TRANSLATION OF
+      `THE_PROOF` §2¾'s λ_i(f) = Σ_x x^i f(x)/V_S'(x).  On a smooth domain the
+      x^i are characters of μ_n and the sum IS a DFT; the 1/V_S'(x) are the GRS
+      multipliers.  SAYING SO COSTS ONE SENTENCE AND MAKES §2¾ LEGIBLE TO A
+      CODING THEORIST IMMEDIATELY. ***
+  [SBM23] — for n = q − 1: "we employ the FAST FOURIER TRANSFORM together with
+  properties of a CIRCULANT MATRIX associated with the error interpolation
+  polynomial and some known results from ELIMINATION THEORY", achieving
+  O(t log²t) over FFT-friendly fields and O(n log²n log log n) over arbitrary
+  ones — "achieving the best currently known asymptotic decoding complexity".
+  *** CIRCULANT MATRICES AND ELIMINATION THEORY (i.e. RESULTANTS) ARE
+  `THE_PROOF` §3's AND §5's TOOLS.  §3's "the one determinant of the proof"
+  Res(A_U, B_U) = ±∏_{i<j}(u_i + u_j) is an elimination-theory computation, and
+  the circulant structure is what a multiplicative domain gives you (μ_n acts by
+  rotation).  THIS IS THE PAPER TO COMPARE TECHNIQUES WITH. ***
+  [Gao03] — the interpolation ("syndromeless") decoder: interpolate through the
+  received points, run the extended Euclidean algorithm on
+  (Π_{x∈D}(X − x), g_1) stopping at degree (n+k)/2.  O(n log²n) FFT-friendly.
+  [GM10]/[LCH14] — the additive-FFT line for characteristic 2.
+  [CH08] — the honest comparison: "For HIGH RATE RS codes, when compared to
+  syndrome-based decoding algorithms, NOT ONLY DO SYNDROMELESS DECODING
+  ALGORITHMS REQUIRE MORE FIELD OPERATIONS regardless of implementation, but
+  also decoder architectures based on their direct implementations have HIGHER
+  HARDWARE COSTS AND LOWER THROUGHPUT."  *** A USEFUL CORRECTIVE: THE
+  SYNDROMELESS/INTERPOLATION ROUTE IS ASYMPTOTICALLY ELEGANT AND CONCRETELY
+  WORSE AT HIGH RATE.  The prize's rates are ρ ∈ {½,¼,⅛,1/16} — not high — so
+  the comparison does not obviously cut against the interpolation view, but it
+  should not be assumed either way. ***
+
+--------------------------------------------------------------------------------
+3. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. [Gao03] and [GM10] PDFs 404'd at the Clemson URLs tried; their statements
+      above are from the secondary literature and from [CH08]/[SBM23]'s framing.
+      *** VERIFY GAO'S COMPLEXITY AND STOPPING RULE AGAINST THE PRIMARY BEFORE
+      QUOTING. ***  [LCH14] not fetched.
+  L2. *** ALL OF THIS IS UNIQUE-DECODING-RADIUS, AND ALL OF IT IS ABOUT SPEED,
+      NOT ABOUT RADIUS.  Nothing here decodes further than (d−1)/2; it decodes
+      to the same place faster.  So this literature is relevant to `THE_PROOF`
+      as VOCABULARY AND AS A SOURCE OF TECHNIQUE COMPARISONS, and NOT as a route
+      to δ*.  The same caveat as the locator entry's L2 — and it should be
+      stated once, in the paper, covering all three decoding entries. ***
+  L3. §1's observation (additive structure buys both the FFT and the
+      counterexample in char 2) is an OBSERVATION, drawn from putting two
+      literatures side by side.  It is not a theorem and nothing here proves the
+      converse for prime fields.
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** "SMOOTH" = "FFT-FRIENDLY", AND THE CONDITION IS LITERALLY n | q − 1.
+      One sentence in the introduction places the prize's hypothesis in the
+      algorithmic tradition it came from, and pre-empts a reader who wonders why
+      anyone would restrict to such a special domain. ***
+  R2. *** §2¾'s SYNDROME MAP IS AN INVERSE FFT ON μ_n ([THP25]).  Say it.  It
+      converts a bespoke-looking construction into a standard object and costs
+      nothing. ***
+  R3. [SBM23] IS THE NEAREST TECHNICAL NEIGHBOUR ON METHOD: FFT + CIRCULANT
+      MATRICES + ELIMINATION THEORY, on n = q − 1.  §3's single resultant and
+      §5's coprimality argument are elimination theory on a multiplicative
+      domain.  *** IF THE PAPER WANTS ONE "OUR TOOLS ARE THE FIELD'S TOOLS"
+      CITATION FOR THE ALGEBRA RATHER THAN THE CODING THEORY, THIS IS IT. ***
+  R4. *** THE CHAR-2/PRIME FORK, STATED ALGORITHMICALLY, IS THE STRONGEST
+      VERSION OF THE CORPUS'S RECURRING THEME.  Characteristic 2 has additive
+      subspaces; those give the additive FFT ([GM10], [LCH14]) *and* the
+      subspace-polynomial counterexamples ([BKR10], [BCHKS25] §5).  Prime fields
+      have neither, so they need n | p−1 for a multiplicative FFT — and
+      [CGHLL26] A.5 conjectures the same absence is why they may be safe.
+      ONE STRUCTURAL FACT EXPLAINS THE TRANSFORM, THE COUNTEREXAMPLE, AND THE
+      CONJECTURE.  That is a paragraph worth writing carefully. ***
+
+--------------------------------------------------------------------------------
+5. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  classical_decoding_locators_and_the_key_equation.txt   (what a syndrome is)
+  cyclic_bounds_bch_ht_roos_shift.txt
+  hardness_of_decoding_rs.txt
+  fri18_fast_rs_iopp.txt          (why the protocol needs the same condition)
+  bad_words_for_structured_rs.txt, aggz25_random_rs_linear_alphabets.txt §3
+                                  (the char-2 subspace-polynomial counterexamples)
+  cghll26_stwo_whitepaper.txt §(c)  (A.5's "absence of additive subspaces")
+  pcs_ring_the_commitment_layer.txt §7, §8  (Binius's additive towers; ECFFT)
+  prime_selection_thornerzaman_linnik_dirichlet.txt   (p ≡ 1 mod n, arithmetically)

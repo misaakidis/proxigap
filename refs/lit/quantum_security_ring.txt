@@ -1,0 +1,507 @@
+================================================================================
+THE QUANTUM SECURITY RING — what is actually proved about hash-based SNARKs
+  against quantum attackers, and where Round 529's accounting needs care
+  supporting notes/PRIZE_PROOF_ROUND529_20260825.md (commit fc0840e)
+================================================================================
+  [Gro96]   Grover — a fast quantum mechanical algorithm for database search
+  [BBBV97]  Bennett, Bernstein, Brassard, Vazirani — STRENGTHS AND WEAKNESSES
+            OF QUANTUM COMPUTING (the Ω(√N) optimality of Grover)
+  [DFMS19]  Don, Fehr, Majenz, Schaffner — MEASURE-AND-REPROGRAM: security of
+            Fiat–Shamir in the QROM
+  [LZ19]    Liu, Zhandry — Revisiting Post-Quantum Fiat–Shamir
+  [CMS19]   Chiesa, Manohar, Spooner — succinct arguments in the QROM
+  [CMSZ21]  Chiesa, Ma, Spooner, Zhandry — POST-QUANTUM SUCCINCT ARGUMENTS:
+            BREAKING THE QUANTUM REWINDING BARRIER
+================================================================================
+TIER 2 — security scope, GROUPED ENTRY.
+ROLE    *** ROUND 529 IS A GROVER ACCOUNTING: "the non-interactive version loses
+        half of every exponent", giving the design rule
+        λ_PQ = min(spare/2, ℓ·log₂(1/α)/2, h/2).  THAT IS THE RIGHT HEURISTIC AND
+        IT IS THE STANDARD ONE.  BUT THE *PROVED* BOUNDS FOR THE BCS TRANSFORM IN
+        THE QROM ARE NOT ALL QUADRATIC, AND ONE OF THEM IS CUBIC — WHICH CHANGES
+        WHICH TERM BINDS.  THAT IS THIS ENTRY'S MAIN CONTRIBUTION. ***
+STATUS  [CMS19] §8 read (see bcs16_cms19_cch18_the_transform_layer.txt);
+        [DFMS19] §1 and comparison table; [CMSZ21] §1; [LZ19], [Gro96],
+        [BBBV97] at abstract/statement level.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/{grover96, bbbv97_strengths_weaknesses,
+        dfms19_measure_and_reprogram, lz19_quantum_fiat_shamir,
+        cms19_succinct_args_qrom, cmsz21_post_quantum_succinct_args}.pdf
+
+================================================================================
+1. THE GROVER LAYER — AND WHY §1's "HALF OF EVERY EXPONENT" IS EXACTLY RIGHT
+   *FOR UNSTRUCTURED SEARCH*
+================================================================================
+  [Gro96]: unstructured search over N items in O(√N) queries.
+  *** [BBBV97] IS THE PART THAT MATTERS, AND IT IS THE ONE TO CITE: it proves the
+  MATCHING LOWER BOUND — Ω(√N) quantum queries are NECESSARY for unstructured
+  search.  So the quadratic speedup is EXACTLY the speedup, not merely an upper
+  bound, and "half the exponent" is tight for a genuinely unstructured target. ***
+  ==> ROUND 529 §1's THREE SURFACES ARE ALL UNSTRUCTURED SEARCHES (grind the
+      batching challenge; grind the query positions; find a second preimage), SO
+      THE HALVING IS CORRECT AND OPTIMAL FOR EACH, TAKEN INDIVIDUALLY.
+  *** BUT NOTE THE INTERACTION WITH ROUND 530.  [BBBV97]'s optimality is for an
+  UNSTRUCTURED target.  Round 530's whole point is that the bad-challenge set is
+  NOT unstructured — it is algebraically parametrized.  So Round 529 §1's
+  "grinding the batching/folding challenge into the bad set" is a structured
+  search, and Grover's √ is a CEILING on the quantum cost of the generic route,
+  not a floor on the cost of every route.  Round 530 §5 says "both routes halve",
+  which is right for the two GENERIC routes it compares; it should say so. ***
+
+================================================================================
+2. WHAT IS PROVED ABOUT FIAT–SHAMIR IN THE QROM
+================================================================================
+  THE PRIOR STATE, as [DFMS19] §1 records it: "Mainly NEGATIVE results are known
+  about the security of the Fiat-Shamir transformation against quantum attacks.
+  [ARU14] presented attacks (relative to some oracle) against Σ-protocols that
+  satisfy only COMPUTATIONAL unique responses ... Currently, the ONLY known
+  positive result ... is the result by Unruh [Unr17], which shows that
+  STATISTICAL soundness of the Σ-protocol implies statistical soundness of the
+  Fiat-Shamir transformation."
+
+  *** [DFMS19] — MEASURE-AND-REPROGRAM.  "a GENERIC REDUCTION that transforms any
+  quantum dishonest prover attacking the Fiat-Shamir transformation IN THE QROM
+  into a similarly successful quantum dishonest prover attacking the underlying
+  Σ-protocol (IN THE STANDARD MODEL).  Applied to the standard soundness and
+  proof-of-knowledge definitions, our reduction implies that BOTH these security
+  properties, in BOTH the computational and the statistical variant, ARE
+  PRESERVED under the Fiat-Shamir transformation even when allowing quantum
+  attacks."
+  THE QUANTITATIVE LOSS: *** "the probability that (x,z) satisfies the required
+  relation DROPS BY NO MORE THAN A FACTOR O(q²), where q is the number of oracle
+  queries A makes." ***
+  AND THE COMPARISON WITH [LZ19]: "In [LZ19], the result on the Fiat-Shamir
+  transformation is obtained using a very different approach, resulting in a
+  GREATER LOSS in the reduction: *** O(q⁹) COMPARED TO THE O(q²) LOSS THAT WE
+  OBTAIN. *** "
+  IT ALSO CORRECTS THE RECORD TWICE: Unruh's suggestion that computational
+  soundness does not carry over rests on a Σ-protocol that is "computationally
+  SPECIAL sound but not computationally sound (the issue being that IN THE
+  QUANTUM SETTING, SPECIAL SOUNDNESS DOES NOT IMPLY ORDINARY SOUNDNESS)"; and
+  [DFG13]'s impossibility result "only applies to a restricted notion of proof of
+  knowledge WHERE THE EXTRACTOR IS NOT ALLOWED TO MEASURE any of the adversary's
+  queries."
+
+  *** WHAT O(q²) MEANS FOR ROUND 529, AND IT IS GOOD NEWS: an O(q²) loss in
+  SUCCESS PROBABILITY is precisely "halve the exponent in the query budget" — to
+  reach success ε a quantum prover needs q ≈ √(1/ε).  SO §1's HEURISTIC AND THE
+  PROVED 3-ROUND REDUCTION AGREE IN THE LEADING TERM.  Cite [DFMS19] for it
+  rather than Grover alone: it is the same factor, but proved for FS
+  specifically, and it is the best known (O(q²) vs [LZ19]'s O(q⁹)). ***
+  *** CAVEAT: [DFMS19] IS FOR THREE-ROUND Σ-PROTOCOLS.  FRI IS MULTI-ROUND.  The
+  multi-round QROM analysis is [CMS19] — see §3. ***
+
+================================================================================
+3. *** THE CORRECTION: [CMS19] Thm 8.6 IS CUBIC IN t FOR THE HASH TERM ***
+================================================================================
+  [CMS19] THEOREM 8.6 (recorded in full in
+  bcs16_cms19_cch18_the_transform_layer.txt §2): for an IOP with round-by-round
+  soundness error ε, the BCS construction gives a non-interactive argument with
+        SOUNDNESS ERROR   O( t²·ε  +  t³ / 2^λ )
+  against QUANTUM attackers making at most t − O(q log ℓ) random-oracle queries.
+  (Classically, [BCS16] Thm 1.2 / [CGHLL26] eq. (89) give (T+R)·max_i ε_i +
+  3(T²+1)/2^λ — LINEAR in T on the first term, QUADRATIC on the second.)
+
+  READ OFF THE TWO TERMS SEPARATELY, TARGETING SOUNDNESS 2^{-σ}:
+    * FROM t²·ε:      t ≈ 2^{(σ' )/2} where ε = 2^{-σ'} — *** a HALVING, exactly
+      as Round 529 §1 assumes for the proximity and query surfaces. ***
+    * FROM t³/2^λ:    t³ <= 2^{λ-σ}  ⟹  *** t <= 2^{(λ-σ)/3} — A THIRD, NOT A
+      HALF. ***
+  ROUND 529 §1's third surface says: "hash — Grover second-preimage 2^{h/2}; at
+  h = 256 that is 2^{128} and NOT BINDING."  *** UNDER THE PROVED QROM BOUND THE
+  HASH TERM IS NOT h/2.  At λ = 256 and a target of σ = 100 bits the collision
+  term permits only t <= 2^{(256-100)/3} = 2^{52}; solving instead for the
+  largest σ with t = 2^σ gives 3σ <= 256, i.e. σ <= 85.3.  SO THE PROVED BOUND
+  CAPS QUANTUM SECURITY AT ≈85 BITS FOR A 256-BIT HASH, WHICH *IS* BINDING
+  AGAINST λ_q = 100 AND WOULD CHANGE THE TABLE IN §2. ***
+  *** HOW TO HANDLE THIS HONESTLY — AND ROUND 529's OWN FENCE ALREADY ANTICIPATES
+  IT ("no FS transform tightness, no measure-and-reprogram loss"):
+    (i) The 2^{h/2} figure is the GENERIC ATTACK COST (what an attacker is known
+        to achieve).  The (λ-σ)/3 figure is the PROVED REDUCTION (what we can
+        currently guarantee).  THESE ARE DIFFERENT QUANTITIES AND BOTH ARE
+        CORRECT STATEMENTS OF DIFFERENT THINGS.
+    (ii) The gap between them is a known artefact of QROM proof technique, not a
+        known attack — exactly parallel to the classical situation where
+        [BCS16]'s bound is "tight up to small factors" but the constants are
+        loose.
+    (iii) *** BUT THE PAPER SHOULD SAY WHICH IT IS QUOTING.  §1's "not binding"
+        is true of the attack and false of the proof, and a referee who knows
+        [CMS19] will notice.  ONE SENTENCE FIXES IT: "we quote generic attack
+        costs; the best proved QROM reduction ([CMS19] Thm 8.6) is cubic in the
+        query budget and would cap the guarantee near 85 bits at h = 256." *** ***
+
+================================================================================
+4. THE INTERACTIVE CLAIM, AND ITS ONE LIMIT
+================================================================================
+  ROUND 529 §1: "Interactive FRI KEEPS ITS CLASSICAL SOUNDNESS; the
+  non-interactive version loses half of every exponent."
+  *** THE SOUNDNESS HALF IS CORRECT.  For a public-coin interactive protocol the
+  challenge is genuinely random and unavailable to the prover in advance, so
+  there is nothing to Grover; the per-round soundness error ε_i is
+  information-theoretic and quantum-independent.  This is also why [DFMS19] can
+  reduce QROM-FS security TO standard-model Σ-protocol security: the interactive
+  object is the safe one. ***
+  *** BUT IT DOES NOT EXTEND TO KNOWLEDGE SOUNDNESS, AND THAT IS THE POINT OF
+  [CMSZ21]: "Kilian's security reduction COMPLETELY FALLS APART if the attacker
+  has a quantum computer!  The reduction has access to ONLY A SINGLE COPY of the
+  attacker's state, due to the NO-CLONING theorem.  Moreover, since quantum
+  measurements are DESTRUCTIVE, any attempt to measure the attacker's response
+  may IRREVERSIBLY DAMAGE the attacker's state ... existing quantum rewinding
+  techniques are LIMITED TO RECORDING A CONSTANT NUMBER of attacker responses.
+  This is particularly problematic for Kilian's protocol and beyond: ALL KNOWN
+  TECHNIQUES for reducing security of a succinct argument to an underlying
+  (falsifiable) assumption [require many]." ***
+  THEIR RESULT: "Kilian's four-message succinct argument system is POST-QUANTUM
+  SECURE IN THE STANDARD MODEL when instantiated with ANY probabilistically
+  checkable proof and ANY COLLAPSING HASH FUNCTION (which in turn exist based on
+  the post-quantum hardness of LEARNING WITH ERRORS).  This yields THE FIRST
+  POST-QUANTUM SUCCINCT ARGUMENT SYSTEM FROM ANY FALSIFIABLE ASSUMPTION.  At the
+  heart of our proof is A NEW QUANTUM REWINDING PROCEDURE that enables a reduction
+  to repeatedly query a quantum adversary for accepting transcripts AS MANY TIMES
+  AS DESIRED.  Prior techniques were limited to a CONSTANT number."
+  *** NOTE "COLLAPSING", NOT "COLLISION-RESISTANT".  Collapsing is the
+  post-quantum-correct strengthening of collision resistance for hash-based
+  commitments, and it is what a Merkle-tree extraction argument actually needs
+  quantumly.  IF THE PAPER SAYS ANYTHING ABOUT POST-QUANTUM EXTRACTION, THE HASH
+  ASSUMPTION IS COLLAPSING. ***
+  ==> SO THE CORRECT VERSION OF §1's CLAIM IS: "interactive FRI keeps its
+      classical SOUNDNESS; KNOWLEDGE soundness against a quantum prover is a
+      separate and harder question, resolved for Kilian's protocol only in 2021
+      and only for collapsing hashes."
+
+================================================================================
+5. WHAT THE LITERATURE SAYS ABOUT THE DEPLOYED SYSTEMS
+================================================================================
+  * [BFRW25] TensorSwitch §1: "Hash-based SNARGs are PLAUSIBLY SECURE against
+    quantum adversaries.  In particular, they can be constructed UNCONDITIONALLY
+    IN THE QUANTUM RANDOM ORACLE MODEL [CMS19]."  — the standard claim, and note
+    the load-bearing citation is [CMS19], i.e. §3's cubic bound.
+  * [BFRW25] §1 also supplies the reason the prize matters here: deployments
+    shrink hash-based proofs by WRAPPING them in a group-based SNARG, which
+    "REMOVES ANY PLAUSIBLE POST-QUANTUM SECURITY", and the Ethereum Foundation
+    has called for systems that do not need wrapping [Gol25].  *** A BETTER δ
+    SHRINKS THE HASH-BASED PROOF DIRECTLY AND REMOVES THE REASON TO WRAP.  That
+    is the cleanest link from the prize to post-quantum security and it needs no
+    quantum coding theory — see pcs_ring_the_commitment_layer.txt T6 / B84. ***
+  * [CGHLL26] §6, last item: "QUANTUM SECURITY.  In a future version of the
+    whitepaper, we will explicitly discuss the security of S-two in the quantum
+    random oracle model."  *** THE DEPLOYED SYSTEM HAS NO PUBLISHED QROM
+    ANALYSIS.  Round 529 is therefore working ahead of the vendor, which is worth
+    saying — and worth fencing, since S-two's own numbers are classical. ***
+  * [Sta21] ethSTARK and [BBHR18stark] claim post-quantum plausibility on the
+    same "hash-based, no algebraic assumptions" grounds.
+
+================================================================================
+6. LIMITATIONS
+================================================================================
+  L1. *** ABSTRACT/STATEMENT DEPTH FOR [Gro96], [BBBV97], [LZ19], [CMSZ21].
+      [DFMS19] read at §1 depth; [CMS19] §8 read in full elsewhere.  Do not
+      attribute a constant to any of these on this entry's strength. ***
+  L2. [CMSZ21] is about KILIAN's four-message protocol in the STANDARD model, not
+      about BCS-transformed multi-round IOPs in the QROM.  It does not directly
+      cover FRI; it removes a barrier that stood in the way.
+  L3. [DFMS19]'s O(q²) is for THREE-ROUND Σ-protocols.  Multi-round FS in the
+      QROM is [CMS19]'s territory and its constants are worse.
+  L4. NO QUANTUM CODING THEORY IS INVOLVED ANYWHERE HERE.  Proximity gaps, list
+      sizes and the Elias radius are information-theoretic facts about codes and
+      are quantum-independent.  *** THE ONLY QUANTUM CONTENT IS IN THE
+      COMPILATION AND THE SEARCH COSTS.  Round 529 §1 says this correctly
+      ("Nothing in the code, the fold, the numeral, or the census changes") and
+      it should stay stated that plainly. ***
+  L5. Grover's optimality [BBBV97] is for UNSTRUCTURED search; it is not a lower
+      bound on structured problems (see §1's note and Round 530).
+
+================================================================================
+7. RELATION TO ROUND 529
+================================================================================
+  R1. *** THE ONE SUBSTANTIVE CORRECTION: §1's third surface and §4's h/2 term.
+      The best proved QROM bound for the BCS transform ([CMS19] Thm 8.6) is
+      O(t²ε + t³/2^λ) — CUBIC in the query budget on the hash term, giving
+      ≈(λ−σ)/3 rather than λ/2.  At h = 256 that caps the PROVED guarantee near
+      85 bits, which would bind against λ_q = 100.  The 2^{h/2} figure remains
+      correct as a GENERIC ATTACK COST.  ONE SENTENCE DISTINGUISHING THE TWO
+      CLOSES THE GAP, and Round 529's fences already anticipate it. ***
+  R2. CITE [DFMS19] FOR THE HALVING, NOT GROVER ALONE.  O(q²) is the same factor
+      §1 assumes, but proved for Fiat–Shamir specifically, and it is the best
+      known (against [LZ19]'s O(q⁹)).  It also makes the point §1 needs: the
+      halving is a THEOREM about FS in the QROM, not a heuristic.
+  R3. CITE [BBBV97], NOT JUST [Gro96], FOR "half the exponent."  The lower bound
+      is what makes the halving exact rather than an upper bound — and it is
+      what makes §3's "Grover gives him nothing else" defensible.
+  R4. *** QUALIFY §1's INTERACTIVE CLAIM WITH [CMSZ21].  "Interactive FRI keeps
+      its classical soundness" is right for SOUNDNESS and silent about KNOWLEDGE
+      soundness, where quantum rewinding was an open barrier until 2021 and is
+      resolved only for COLLAPSING hashes.  One clause fixes it. ***
+  R5. §5's LAYERED-BINDING PICTURE (hash binds levels 0–11, arithmetic binds
+      12+) IS UNAFFECTED BY ANYTHING HERE, and its conclusion — "leaf binding is
+      the hash's job" — is exactly the division of labour [CMSZ21] formalises
+      with collapsing hashes.  A supporting citation, not a correction.
+  R6. *** THE HEADLINE SURVIVES.  "One bracket below δ* is the PQ optimum — half
+      the proof at equal post-quantum security (205 vs 400 queries)" is a
+      statement about the PROXIMITY and QUERY surfaces, both of which are
+      genuinely quadratic under both the heuristic and [DFMS19]/[CMS19]'s first
+      term.  The cubic hash term is a uniform additive constraint that shifts
+      every row of §2's table by the same amount and does not change which row
+      wins.  SO R1's correction changes the absolute numbers, not the ranking or
+      the conclusion — and saying that explicitly is stronger than not raising
+      it. ***
+  R7. AND THE MOTIVATION THAT NEEDS NO QUANTUM ACCOUNTING AT ALL: deployments
+      wrap hash-based proofs in group-based SNARGs to shrink them, destroying
+      post-quantum security; a better δ shrinks the proof directly.  [BFRW25]
+      §1 + [Gol25].  *** IF ROUND 529 WANTS ONE SENTENCE OF EXTERNAL MOTIVATION,
+      THAT IS IT, AND IT IS FIRST-PARTY TO THE FOUNDATION RUNNING THE PRIZE. ***
+
+================================================================================
+8. CROSS-REFERENCES
+================================================================================
+  bcs16_cms19_cch18_the_transform_layer.txt   (Thm 8.6 in full; Defs 8.3–8.5)
+  krs25_fiat_shamir_attack_gkr.txt            (the classical FS break)
+  fs_defences_ay25_bbh19.txt                  (XFS; the relativized ROM)
+  arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt  (Round 530 §5)
+  pcs_ring_the_commitment_layer.txt           (A5/T6: wrapping and PQ)
+  cghll26_stwo_whitepaper.txt                 (§6: QROM deferred)
+  sta21_ethstark_documentation.txt
+  ../notes/PRIZE_PROOF_ROUND529_20260825.md
+  TO FETCH  [Unr16b] Unruh, collapsing hash functions — the assumption [CMSZ21]
+            needs — C51
+            [ARU14] Ambainis–Rosmanis–Unruh, the oracle separation — C52
+            [Zha19] Zhandry, compressed oracles — the technique underlying much
+            of this line — C53
+
+================================================================================
+APPENDIX — THE THREE FOUNDATIONS  (discharges C51, C52, C53)
+  [ARU14] Ambainis, Rosmanis, Unruh — QUANTUM ATTACKS ON CLASSICAL PROOF
+          SYSTEMS: THE HARDNESS OF QUANTUM REWINDING
+  [Unr16] Unruh — COMPUTATIONALLY BINDING QUANTUM COMMITMENTS (collapse-binding
+          and COLLAPSING HASH FUNCTIONS)
+  [Zha19] Zhandry — HOW TO RECORD QUANTUM QUERIES (compressed oracles)
+================================================================================
+LOCAL   refs/lit/_pdf/{aru14_quantum_attacks_fs, unr16_collapsing_commitments,
+        zha19_compressed_oracles}.pdf
+BIB
+  @inproceedings{ARU14, author = {Andris Ambainis and Ansis Rosmanis and
+    Dominique Unruh}, title = {Quantum Attacks on Classical Proof Systems:
+    The Hardness of Quantum Rewinding}, booktitle = {FOCS 2014}, year = {2014},
+    note = {arXiv:1404.6898}}
+  @inproceedings{Unr16, author = {Dominique Unruh},
+    title = {Computationally Binding Quantum Commitments},
+    booktitle = {EUROCRYPT 2016}, year = {2016}, note = {ePrint 2015/361}}
+  @inproceedings{Zha19, author = {Mark Zhandry}, title = {How to Record Quantum
+    Queries, and Applications to Quantum Indifferentiability},
+    booktitle = {CRYPTO 2019}, year = {2019}, note = {ePrint 2018/276}}
+  *** NAMING NOTE: [DFMS19] and [CMSZ21] cite the collapsing paper as [Unr16b];
+  its ePrint number is 2015/361 and its title says nothing about "collapsing" —
+  §4 is where collapsing hash functions are defined.  Do not search for a paper
+  titled "collapsing hash functions"; there isn't one. ***
+
+--------------------------------------------------------------------------------
+A1. [ARU14] — WHY QUANTUM REWINDING IS *PROVABLY* HARD, NOT MERELY UNSOLVED
+--------------------------------------------------------------------------------
+*** THIS IS THE PAPER THAT TURNS "WE DON'T KNOW HOW TO REWIND QUANTUMLY" INTO
+"THERE IS AN ORACLE RELATIVE TO WHICH YOU CANNOT", AND IT IS MORE DAMAGING THAN
+THIS CORPUS HAD RECORDED. ***
+  "Quantum zero-knowledge proofs and quantum proofs of knowledge are inherently
+  difficult to analyze because their security analysis uses REWINDING.  Certain
+  cases ... are handled by Watrous (2009) and Unruh (2012), yet IN GENERAL THE
+  PROBLEM REMAINS ELUSIVE.  *** We show that this is NOT ONLY DUE TO A LACK OF
+  PROOF TECHNIQUES: RELATIVE TO AN ORACLE, WE SHOW THAT CLASSICALLY SECURE PROOFS
+  AND PROOFS OF KNOWLEDGE ARE INSECURE IN THE QUANTUM SETTING.  More
+  specifically, SIGMA-PROTOCOLS, THE FIAT–SHAMIR CONSTRUCTION, AND FISCHLIN'S
+  PROOF SYSTEM ARE QUANTUM INSECURE under assumptions that are sufficient for
+  classical security.  Additionally, we show that for similar reasons,
+  COMPUTATIONALLY BINDING COMMITMENTS PROVIDE ALMOST NO SECURITY GUARANTEES IN A
+  QUANTUM SETTING. *** "
+
+  *** THE PICK-ONE TRICK, IN FULL — IT IS SHORT AND IT IS THE WHOLE MECHANISM
+  (§"Our technique", p.6):
+    The schemes analysed rest on SPECIAL SOUNDNESS: from two accepting
+    conversations (com, ch, resp) and (com, ch', resp') one extracts a witness.
+    "In the classical case, we can ensure that the prover cannot produce ONE
+    accepting conversation without having enough information to produce TWO.
+    This is typically proven BY REWINDING ... So in order to break the schemes in
+    the quantum case, we need to give the prover some information that allows him
+    TO SUCCEED IN ONE INTERACTION, BUT NOT IN TWO."
+    THE CONSTRUCTION: let S be a set of accepting conversations; hand the
+    adversary the uniform superposition
+          |Ψ⟩ = (1/√|S|) · Σ_{x ∈ S} |x⟩,
+    plus an oracle applying the reflection O_F with O_F|Ψ⟩ = −|Ψ⟩ and
+    O_F|Ψ^⊥⟩ = |Ψ^⊥⟩.  "Now the adversary can use (a variant of) GROVER'S SEARCH
+    starting with state |Ψ⟩ to find some x ∈ S that satisfies a predicate P(x)
+    OF HIS CHOOSING, as long as |S|/|{x ∈ S : P(x)}| is polynomially bounded.
+    *** Note however: ONCE THE ADVERSARY DID THIS, |Ψ⟩ IS GONE, HE CANNOT GET A
+    SECOND x ∈ S. *** "
+    THE ATTACK ON A Σ-PROTOCOL (polynomial challenge space): fix com; let S be
+    all (ch, resp) accepting with com; give the prover com and |Ψ⟩.  He sends
+    com, receives ch', and pick-ones an (ch, resp) ∈ S with ch = ch'.  The
+    verifier accepts.  *** AND HE STILL CANNOT PRODUCE A WITNESS, because that
+    would need TWO elements of S (Theorem 5, Corollary 8). *** ***
+  ==> *** A QUANTUM PROVER WHO CAN ANSWER ANY *ONE* CHALLENGE BUT NO *TWO* IS
+      EXACTLY THE OBJECT CLASSICAL SPECIAL-SOUNDNESS EXTRACTION ASSUMES AWAY.
+      "IN THE QUANTUM SETTING, SPECIAL SOUNDNESS DOES NOT IMPLY ORDINARY
+      SOUNDNESS" ([DFMS19]'s phrasing) IS THE PICK-ONE TRICK IN ONE LINE. ***
+
+  THREE CONSEQUENCES THIS CORPUS SHOULD CARRY:
+   (a) It is why [DFMS19]'s positive result is about SOUNDNESS AND
+       PROOF-OF-KNOWLEDGE FOR THE Σ-PROTOCOL ITSELF, not about special soundness.
+       [DFMS19] §1 resolves the apparent conflict: Unruh's suggested
+       counterexample "is ... a Σ-protocol that is computationally SPECIAL sound
+       BUT NOT computationally sound".
+   (b) *** IT ALSO ATTACKS FISCHLIN'S SCHEME (§8), WHICH BEARS DIRECTLY ON C46.
+       [AY25] remarks that "white-box attacks on Fischlin's protocol remain
+       largely unexplored" — TRUE OF WHITE-BOX ATTACKS, BUT [ARU14] ALREADY HAS
+       AN ORACLE-RELATIVE *QUANTUM* ATTACK ON IT.  So Fischlin is not a free
+       escape from the FS problems: it dodges diagonalization (special soundness
+       is a strong requirement) and walks into quantum rewinding. ***
+   (c) "Computationally binding commitments provide ALMOST NO SECURITY GUARANTEES
+       in a quantum setting" is the sentence that motivates [Unr16].
+
+--------------------------------------------------------------------------------
+A2. [Unr16] — COLLAPSE-BINDING, AND WHY "COLLAPSING" IS THE RIGHT WORD
+--------------------------------------------------------------------------------
+  "We present a NEW DEFINITION of computationally binding commitment schemes in
+  the quantum setting, which we call 'COLLAPSE-BINDING'.  The definition applies
+  to STRING commitments, COMPOSES IN PARALLEL, and WORKS WELL WITH REWINDING-BASED
+  PROOFS.  We give simple constructions of collapse-binding commitments in the
+  random oracle model, GIVING EVIDENCE THAT THEY CAN BE REALIZED FROM HASH
+  FUNCTIONS LIKE SHA-3.  We evidence the usefulness of our definition by
+  constructing THREE-ROUND STATISTICAL ZERO-KNOWLEDGE QUANTUM ARGUMENTS OF
+  KNOWLEDGE FOR ALL NP LANGUAGES."
+  STRUCTURE: §3 commitments from collision-resistant hashes; *** §4 COLLAPSING
+  HASH FUNCTIONS ***; §5 commitments from collapsing hash functions; *** §6
+  RANDOM ORACLES ARE COLLAPSING ***; §7 the ZK arguments of knowledge.
+
+  *** THE IDEA, IN THE FORM THIS CORPUS NEEDS.  Collision resistance says: hard
+  to produce two preimages of one value.  A quantum adversary can hold a
+  SUPERPOSITION of preimages without ever producing two — and [ARU14] shows that
+  is not a hypothetical.  COLLAPSING says: an adversary cannot distinguish
+  between (i) being handed a superposition of preimages of a given hash value and
+  (ii) having that superposition MEASURED (collapsed) to a single preimage.  If
+  it cannot tell, then for extraction purposes the superposition "is" a single
+  value, and rewinding-style arguments go through.  §6's "random oracles are
+  collapsing" is what lets QROM proofs use it. ***
+  ==> *** THIS IS EXACTLY THE ASSUMPTION [CMSZ21] NEEDS: "when instantiated with
+      any probabilistically checkable proof and ANY COLLAPSING HASH FUNCTION
+      (which in turn exist based on the post-quantum hardness of LEARNING WITH
+      ERRORS)."  AND IT IS WHY §4 OF THIS ENTRY SAYS: IF THE PAPER MENTIONS
+      POST-QUANTUM EXTRACTION, THE MERKLE-TREE HASH ASSUMPTION IS COLLAPSING,
+      NOT COLLISION RESISTANCE. ***
+  *** AND IT MATTERS FOR ROUND 529 §5's LAYERED BINDING.  "Levels 0–11: only the
+  Merkle hash binds" is a statement about the hash's binding property.
+  CLASSICALLY that is collision resistance; QUANTUMLY it must be collapsing, and
+  the two are not equivalent ([ARU14]).  Round 529 §5's conclusion is unchanged —
+  leaf binding is still the hash's job — but the PROPERTY being assumed of the
+  hash changes name under quantization, and saying so is a one-clause fix. ***
+  A HAZARD WORTH RECORDING: ePrint 2022/671, "The Gap Is Sensitive to Size of
+  Preimages: Collapsing Property Doesn't Go Beyond ...", and ePrint 2022/786,
+  "On the Necessity of Collapsing for Post-Quantum and Quantum Commitments",
+  indicate the notion has a live literature with limitations.  NOT READ — C54.
+
+--------------------------------------------------------------------------------
+A3. [Zha19] — COMPRESSED ORACLES, AND THE "RECORDING BARRIER"
+--------------------------------------------------------------------------------
+  "The quantum random oracle model (QROM) has become the STANDARD MODEL in which
+  to prove the post-quantum security of random-oracle-based constructions.
+  *** Unfortunately, NONE OF THE KNOWN PROOF TECHNIQUES ALLOW THE REDUCTION TO
+  RECORD INFORMATION ABOUT THE ADVERSARY'S QUERIES, A CRUCIAL FEATURE OF MANY
+  CLASSICAL ROM PROOFS, including all proofs of indifferentiability for hash
+  function domain extension.  In this work, we give a new QROM proof technique
+  that OVERCOMES THIS 'RECORDING BARRIER'.  We do so by giving a new 'COMPRESSED
+  ORACLE' which allows for efficient ON-THE-FLY SIMULATION of random oracles,
+  roughly analogous to the usual classical simulation. *** "
+  APPLICATIONS: "the FIRST PROOF OF QUANTUM INDIFFERENTIABILITY FOR THE
+  MERKLE–DAMGÅRD DOMAIN EXTENDER for hash functions", and a proof of security for
+  the Fujisaki–Okamoto transformation without modifying the scheme.
+
+  *** WHY IT BELONGS IN THIS CORPUS, AND IT IS NOT AN ABSTRACT POINT.  Every
+  classical proof in bcs16_cms19_cch18_the_transform_layer.txt works by RECORDING
+  the adversary's oracle queries — [BCS16]'s Valiant extractor walks the hash
+  chain backwards, and [CMS19]'s HExtract does the same.  THAT IS PRECISELY THE
+  MOVE THE RECORDING BARRIER FORBIDS QUANTUMLY.  Compressed oracles are the
+  technique that restores it, and it is why a QROM analysis of BCS exists at all.
+  IF THE PAPER EVER EXPLAINS *WHY* THE QUANTUM CONSTANTS ARE WORSE, THIS IS THE
+  REASON: THE REDUCTION HAS TO SIMULATE THE ORACLE COMPRESSIBLY RATHER THAN JUST
+  READ A TRANSCRIPT, AND THAT COSTS POWERS OF t. ***
+  *** AND THE MERKLE–DAMGÅRD POINT IS DIRECTLY RELEVANT: quantum
+  indifferentiability of a DOMAIN EXTENDER is what justifies treating a
+  hash-of-a-long-message as a random oracle.  Every Fiat–Shamir hash chain in
+  this corpus (BLAKE2s in S-two, BLAKE3/Keccak elsewhere) hashes long
+  transcripts.  [Zha19] is the paper that makes that step legitimate quantumly. ***
+
+--------------------------------------------------------------------------------
+A4. WHAT THE THREE ADD, TOGETHER
+--------------------------------------------------------------------------------
+  *** THE THREE FIT INTO ONE STORY, AND IT IS WORTH TELLING IN THREE SENTENCES:
+    [ARU14] proves that classical rewinding-based security arguments FAIL
+    quantumly — not for want of technique, but relative to an oracle, and for
+    Σ-protocols, Fiat–Shamir, Fischlin, and computationally binding commitments
+    alike.
+    [Unr16] supplies the replacement ASSUMPTION (collapsing / collapse-binding),
+    under which commitments behave well enough that rewinding-style extraction
+    works again — and shows random oracles satisfy it.
+    [Zha19] supplies the replacement TECHNIQUE (compressed oracles), restoring
+    the query-recording that classical ROM proofs depend on.
+    Everything positive in this corpus's quantum section — [DFMS19]'s O(q²),
+    [CMS19]'s Thm 8.6, [CMSZ21]'s standard-model result — stands on those two
+    replacements. ***
+  ==> ADDITIONS TO §7's RELATION LIST:
+      R8. *** ROUND 529 §5's "only the Merkle hash binds" NEEDS ONE CLAUSE UNDER
+          QUANTIZATION: classically the property is collision resistance,
+          quantumly it is COLLAPSING ([Unr16]), and [ARU14] shows they are not
+          equivalent.  The conclusion is unchanged; the assumption's name is not. ***
+      R9. FISCHLIN IS NOT AN ESCAPE HATCH.  [AY25] notes white-box attacks on it
+          are unexplored; [ARU14] §8 already breaks it QUANTUMLY relative to an
+          oracle.  Relevant to C46 and to any discussion of FS alternatives.
+      R10. *** IF THE PAPER ASKS WHY THE QUANTUM BOUNDS ARE WORSE THAN THE
+          CLASSICAL ONES, THE ANSWER IS THE RECORDING BARRIER ([Zha19]), NOT
+          GROVER.  Grover explains the ATTACKER's speedup; the recording barrier
+          explains the REDUCTION's loss.  Round 529 accounts for the first and
+          fences the second — naming the second by its name would sharpen the
+          fence. ***
+
+--------------------------------------------------------------------------------
+A5. IS COLLAPSING THE *RIGHT* ASSUMPTION, OR MERELY A SUFFICIENT ONE?
+    (discharges C54 — and the answer is: it is exactly right)
+--------------------------------------------------------------------------------
+  [DFH22] Dall'Agnol et al., "ON THE NECESSITY OF COLLAPSING FOR POST-QUANTUM AND
+  QUANTUM COMMITMENTS", ePrint 2022/786:
+  "Collapse binding and collapsing were proposed by Unruh (Eurocrypt '16) as
+  post-quantum strengthenings of computational binding and collision resistance
+  ... These notions have been VERY SUCCESSFUL in facilitating the 'LIFTING' of
+  classical security proofs to the quantum setting.  *** A basic and natural
+  question remains unanswered, however: ARE THEY THE WEAKEST NOTIONS THAT SUFFICE
+  FOR SUCH LIFTING?  In this work we ANSWER THIS QUESTION IN THE AFFIRMATIVE by
+  giving a classical COMMIT-AND-OPEN protocol which is post-quantum secure IF AND
+  ONLY IF the commitment scheme (resp. hash function) used is collapse binding
+  (resp. collapsing). *** "
+  CONSEQUENCES: "a variety of 'WEAK' BINDING NOTIONS (SUM BINDING, CDMS BINDING
+  AND UNEQUIVOCALITY) ARE IN FACT EQUIVALENT TO COLLAPSE BINDING", for both
+  post-quantum and quantum commitments; and a "WIN-WIN" result — a post-quantum
+  computationally binding scheme that is NOT collapse binding yields an EQUIVOCAL
+  commitment, hence one-shot signatures and (strengthening Zhandry) quantum
+  lightning.
+  *** SO COLLAPSING IS NOT A CONVENIENT SUFFICIENT CONDITION THAT A CLEVERER
+  PROOF MIGHT WEAKEN.  IT IS EXACTLY THE PROPERTY A COMMIT-AND-OPEN PROTOCOL —
+  I.E. A MERKLE-TREE IOP COMPILATION — NEEDS.  Anyone hoping to get post-quantum
+  Merkle extraction from plain quantum collision resistance is asking for
+  something provably impossible in general, and the win-win says failure would
+  itself be a cryptographic windfall. ***
+
+  [ZLLL22] "THE GAP IS SENSITIVE TO SIZE OF PREIMAGES", ePrint 2022/671, maps the
+  remaining gap:
+   * "when the SIZE OF PREIMAGES of each hash value is BOUNDED BY SOME POLYNOMIAL,
+     we demonstrate that the collapsing property and the collision-resistance
+     MUST HOLD SIMULTANEOUSLY";
+   * for exponential-sized preimages, collapsing "IS IMPLIED BY the quantum
+     collision-resistant hash functions WHEN THE SIZE OF PREIMAGES IS NOT TOO
+     LARGE TO THE EXPECTED VALUE."
+  "Our results indicate that THE GAP BETWEEN THESE TWO PROPERTIES IS SENSITIVE TO
+  THE SIZE OF PREIMAGES."
+  *** FOR A MERKLE TREE COMPRESSING 2λ BITS TO λ, PREIMAGE SETS ARE EXPONENTIAL
+  BUT OF THE EXPECTED SIZE — the favourable case in the second bullet.  SO FOR
+  THE HASHES ACTUALLY USED HERE THE GAP IS NARROW.  A useful thing to be able to
+  say, and it costs one clause. ***
+  ==> NET FOR THE PAPER: *** "post-quantum extraction needs the Merkle hash to be
+      COLLAPSING [Unr16]; collapsing is not merely sufficient but NECESSARY for
+      commit-and-open protocols [ePrint 2022/786]; and for compressing hashes
+      with expected-size preimage sets it is implied by quantum collision
+      resistance [ePrint 2022/671]."  Three clauses, fully sourced, and it turns
+      Q4/R8's clause from a caveat into a settled statement. ***

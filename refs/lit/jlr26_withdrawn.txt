@@ -1,0 +1,45 @@
+================================================================================
+[JLR26]  Jeronimo, Liu, Rajpal — OPTIMAL PROXIMITY GAP FOR FOLDED REED-SOLOMON
+         CODES VIA SUBSPACE DESIGNS      *** WITHDRAWN BY THE AUTHORS ***
+================================================================================
+TIER 3 — Spine A.  Recorded because [ABF26] cites it.
+STATUS  arXiv listing read.  *** NO PDF: the paper has been WITHDRAWN. ***
+
+BIB / STATUS
+  arXiv:2601.10047 [cs.IT].  Fernando Granha Jeronimo, Lenny Liu, Pranav Rajpal.
+  Submitted 15 Jan 2026 (v1); last revised 10 Jun 2026 (v2).
+  *** THE arXiv ABSTRACT PAGE STATES: "This paper has been withdrawn by Fernando
+  Granha Jeronimo" and "No PDF available".  Verified 2026-08-26. ***
+
+WHAT IT CLAIMED
+  From the (still-listed) abstract: [BCIKS20] showed that affine subspaces exhibit
+  a (delta,eps)-proximity gap w.r.t. RS codewords up to the Johnson bound, via
+  the Guruswami-Sudan list decoder.  Folded RS codes achieve the optimal list
+  decoding radius (capacity), and a rich line of list-decoding algorithms exists
+  for them; "It is then natural to ask if FRS codes can be shown to exhibit an
+  analogous (delta,eps)-proximity gap, but up to the so-called optimal capacity
+  regime.  WE ANSWER THIS QUESTION IN THE AFFIRMATIVE (and the framework
+  naturally applies more generally to suitable subspace-design codes)."
+  Additional motivation cited: [BCDZ'25] (FRS codes exhibit properties similar to
+  random linear codes), [LMS'25] (relating those to random-evaluation-point RS),
+  and [JS'25] (constant-size-alphabet codes via AEL).
+
+WHERE IT IS CITED
+  * [ABF26] Theorems 4.13/4.14's discussion attributes the folded-RS
+    capacity-regime MCA result to [GG25], noting it was obtained
+    "INDEPENDENTLY IN PART [JLR26]".
+  * [YZ26] §1 and §1.1 list it among "follow-up results for explicit code
+    families such as folded Reed-Solomon codes [BCGM25, JLR26]".
+
+--------------------------------------------------------------------------------
+WHAT TO DO WITH IT
+--------------------------------------------------------------------------------
+  *** DO NOT CITE [JLR26] AS A RESULT.  It is withdrawn.  The folded-RS
+  capacity-regime statement should be cited to [GG25] Thm 1.2 / Cor 4.10
+  (= [ABF26] Thm 4.14), which is not withdrawn and which this review has read. ***
+  If the paper's related work reproduces [ABF26]'s "independently in part
+  [JLR26]" phrasing, DROP the parenthetical or mark the withdrawal — repeating a
+  citation to a withdrawn preprint is the kind of thing a referee notices and
+  which costs credibility disproportionately.
+  This is recorded as ACTION_ITEMS A10 for `LANDING.md`, whose §12 "not local"
+  list currently carries [JLR26] arXiv 2601.10047 with no indication of status.

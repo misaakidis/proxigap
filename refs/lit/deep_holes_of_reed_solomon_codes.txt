@@ -1,0 +1,65 @@
+================================================================================
+DEEP HOLES OF REED-SOLOMON CODES — [CM07] Cheng-Murray, and the follow-ups
+================================================================================
+TIER 2 — Spine B (compact entry).
+ROLE    *** THE_PROOF §11 (R524/B127) says its attack pair is "two monomials
+        (x^{k+m}, x^k), m = a*-1 — THE CLASSICAL DEEP HOLES".  That phrase names
+        a literature; the paper must cite it. ***  It is also the witness [CS25]
+        Corollary 1 chooses (u^{(1)} = the evaluation of x^k) and the role
+        [KKH26] Appendix A's u_1 = 1/(x^m - z^m) plays.
+
+BIB
+  @inproceedings{ChengMurray2007,
+    author    = {Qi Cheng and Elizabeth Murray},
+    title     = {On Deciding Deep Holes of {Reed--Solomon} Codes},
+    booktitle = {Theory and Applications of Models of Computation (TAMC 2007)},
+    series    = {LNCS}, volume = {4484}, pages = {296--305}, year = {2007},
+    doi       = {10.1007/978-3-540-72504-6_27},
+  }
+  Follow-ups: Wu, Hong, "On deep holes of standard Reed-Solomon codes",
+  Sci. China Math. 55 (2012); Zhu-Wan, "Computing error distance of Reed-Solomon
+  codes" (TAMC 2012); Li-Wan, "On the subset sum problem over finite fields",
+  FFA 14 (2008) 911-929 (the counting tool the deep-hole work uses).
+
+WHAT "DEEP HOLE" MEANS
+  For C = RS[F_q, D, k] with n = |D|, the COVERING RADIUS is n - k, and a word u
+  is a DEEP HOLE if d(u, C) = n - k, i.e. it is as far from the code as any word
+  can be.  THE CLASSICAL EXAMPLE: the evaluation of x^k (degree exactly k) is a
+  deep hole for the full-domain code, since a codeword has degree < k and can
+  therefore agree with x^k on at most k points.  More generally x^{k+d} for
+  small d >= 1, and the "standard" deep holes are the evaluations of
+  x^{k}, ..., and their affine translates.
+  DECIDING deep-holeness in general is hard: [CM07] shows the decision problem is
+  co-NP-complete under randomized reductions, which is why the literature focuses
+  on classifying deep holes for STANDARD RS codes.  The counting behind those
+  classifications is the SUBSET-SUM machinery of Li-Wan / Zhu-Wan (see
+  zhuwan2011_liwan2008_subset_sums.txt).
+
+WHY IT MATTERS FOR THE PRIZE
+  Deep holes are the natural centres for an ATTACK: a word maximally far from the
+  code, paired with a second word, gives a line on which many combinations can be
+  close while one endpoint is provably far.  All three published attack templates
+  use one:
+    [CS25] Cor 1        u^{(1)} = evaluation of x^k
+    [KKH26] App. A      u_1 = 1/(x^m - z^m), described as a deep hole
+    THE_PROOF R524      the pair (x^{k+m}, x^k)
+
+LIMITATIONS
+  L1. "Deep hole" is a statement about the COVERING radius, i.e. exact maximal
+      distance.  Being a deep hole does NOT by itself say anything about the
+      proximity error of the LINE through it — that needs the second word and the
+      counting.
+  L2. The classification results are for standard/full-domain RS codes; for a
+      SMOOTH DOMAIN L strictly inside F_q^*, the deep-hole classification is not
+      the same problem, and the classical x^k example needs its own check.
+      *** THE_PROOF R524's degree count ("x^k agrees with no codeword on > k =
+      rho n points") is exactly that check, and it is correct and elementary —
+      but it should be presented as such rather than as an appeal to the
+      classical result, which is about a different domain. ***
+
+RELATION TO THE_PROOF
+  * §11 (R524): cite [CM07] (and Wu-Hong for the standard-RS classification) when
+    the phrase "the classical deep holes" is used, and immediately note the
+    smooth-domain caveat in L2 above with the one-line degree count that settles it.
+  * Citing [CS25] Cor 1's proof next to it shows the choice of witness is the
+    field's standard one, which pre-empts "why that pair?".

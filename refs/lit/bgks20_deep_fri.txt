@@ -1,0 +1,84 @@
+================================================================================
+[BGKS20]  Ben-Sasson, Goldberg, Kopparty, Saraf — DEEP-FRI: SAMPLING OUTSIDE THE
+          BOX IMPROVES SOUNDNESS
+================================================================================
+TIER 2 — Spine A (second ring).
+ROLE    Origin of the "1.5 Johnson" radius, of the DEEP quotienting technique
+        that every later attack construction uses, and of Conjecture 2.3
+        (list-decodability up to capacity).  Also the source of the CA/list-
+        decoding SEPARATION ([ABF26] Thm 5.4).
+STATUS  Abstract read; §§ not read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2019-336.pdf
+
+BIB
+  @inproceedings{BGKS20,
+    author = {Eli Ben-Sasson and Lior Goldberg and Swastik Kopparty and
+              Shubhangi Saraf},
+    title  = {{DEEP-FRI}: Sampling Outside the Box Improves Soundness},
+    booktitle = {ITCS 2020}, year = {2020},
+    note = {Cryptology ePrint Archive, Paper 2019/336},
+  }
+
+WHAT IT DOES (abstract, in substance)
+  Revisits worst-case-to-average-case reductions for linear spaces [RVW13].
+  Prior state of the art [BKS18, CCC 2018]: if some member of an affine space U
+  is delta-far from a linear code V, then most elements of U are almost-delta-far
+  — but only below the "DOUBLE JOHNSON" function, delta < 1 - (1-delta_V)^{1/4}.
+  THIS PAPER:
+   (1) raises the soundness bound to the "ONE-AND-A-HALF JOHNSON" function,
+       delta < 1 - (1-delta_V)^{1/3}, and shows THIS BOUND IS TIGHT — "somewhat
+       surprising because the one-and-a-half Johnson function is unfamiliar in
+       the literature on error correcting codes";
+   (2) introduces *** DEEP — Domain Extending for Eliminating Pretenders ***:
+       the verifier samples a single point z OUTSIDE the domain D and asks the
+       prover for the value at z of the interpolating polynomial of a random
+       element of U.  "Intuitively, the answer provided by the prover FORCES it
+       to choose one codeword from a list of PRETENDERS that are close to U."
+       This improves the reduction for RS codes up to their LIST DECODING RADIUS
+       (>= Johnson), i.e. delta < 1 - (1-delta_V)^{1/2}.  Under a plausible
+       conjecture about the list-decoding radius, up to ALL delta.
+   (3) two protocols: DEEP-FRI (an IOPP for RS improving FRI's soundness at the
+       same linear prover / logarithmic verifier cost) and DEEP-ALI (improving
+       the ALI step of ZK-STARKs from a constant < 1/8 to arbitrarily close to 1).
+
+THE ITEMS CITED DOWNSTREAM
+  * Lemma 3.2:  eps_ca(delta, delta+eta) <= 2/(eta^2 |F|) for general linear
+    codes up to 1.5 Johnson  ([ABF26] Thm 4.11).
+  * *** Lemma 3.3 — THE SEPARATION ([ABF26] Thm 5.4).  In characteristic 2 the
+    full-domain code RS[F,F,|F|/8] has eps_ca(C, 1 - rho^{1/3}) >= 1 - 1/|F|,
+    although the Johnson bound gives CONSTANT list size at that distance.  SO
+    LIST DECODABILITY DOES NOT TIGHTLY IMPLY CA. ***  Caveat: the witness is
+    full-domain (L = F), while the SNARK setting has |F| >> n, so the
+    implication may still hold there.
+  * Conjecture 2.3 (list-decodability up to capacity, list <= (n/eta)^{C_rho}) —
+    [KKH26]'s "Conjecture 2".  *** FALSE: it contradicts the Elias bound
+    ([CS25] §3.1), and is constructively false in the deployed setting by
+    [KKH26] Thm 1 Item 1. ***  [CS25]'s repaired form is its Conjecture 1
+    (H_q(delta) <= 1-rho-eta).
+  * Appendix B rules out c_1 = c_2 = 1 in [BCIKS20] Conjecture 8.4 in
+    characteristic two.
+  * *** THE DEEP QUOTIENTING IDEA IS THE ROOT OF EVERY LATER ATTACK. ***
+    [KKH26] Appendix A attributes quotienting to "DEEP algebraic linking
+    [BGKS20]", with its use for BAD proximity gaps due to [CS25] and [BCHKS25].
+
+LIMITATIONS
+  L1. The 1.5 Johnson bound is for GENERAL LINEAR codes; for RS the DEEP method
+      reaches the list-decoding radius, which is only Johnson unconditionally.
+  L2. "Under a plausible conjecture" — the up-to-capacity claim is conditional on
+      Conjecture 2.3, which is now FALSE.
+  L3. [BCIKS20] §8.2 argues FRI now DOMINATES DEEP-FRI (same Johnson-radius
+      soundness, quadratic rather than cubic field size, less prover work),
+      leaving DEEP-FRI only the virtue that its soundness is tied to the
+      classically studied list-decodability problem.
+
+RELATION TO THE_PROOF
+  * Cite Lemma 3.3 whenever the paper asserts that a list bound does not
+    automatically give CA — it is the published separation, and it is the reason
+    §11 item 4 cannot be discharged by invoking a list theorem.
+  * Cite the DEEP quotienting idea when introducing the attack's witness pair:
+    R524's pair is not a quotient, but the DEEP lineage is what the audience will
+    expect, so saying "we do not quotient; we use the two monomials directly" is
+    a useful one-line orientation.
+  * The "1.5 Johnson" radius belongs in the radii ladder alongside Johnson and
+    Elias (it is the general-linear-code bound, WORSE than Johnson for MDS codes
+    at rho >= 1/2 — see the ladder in eli57_johnson62_the_classical_radii.txt).

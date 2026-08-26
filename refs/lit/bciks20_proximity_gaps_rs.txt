@@ -1,0 +1,415 @@
+================================================================================
+[BCIKS20] / [BCI+20] / [BCIKS23]
+Ben-Sasson, Carmon, Ishai, Kopparty, Saraf — PROXIMITY GAPS FOR REED-SOLOMON CODES
+================================================================================
+TIER 1 — Spine A (proximity / correlated agreement).
+ROLE    The foundational positive result; the origin of the entire area's
+        quantitative toolbox.  Everything downstream either improves it
+        ([BCHKS25], [Hab25]), refutes its conjecture ([CS25],[KKH26],[DG25],
+        [BCHKS25] Thm 1.6), or reframes it ([GG25], [ABF26]).
+STATUS  READ IN FULL, all 61 pp. incl. Appendices A-E (ePrint v. 3 July 2021).
+        Local digest: refs/DIGEST_bci20_2020-654.md
+LOCAL   refs/bci20_eprint_2020-654.pdf
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@article{BCIKS23,
+  author  = {Eli Ben-Sasson and Dan Carmon and Yuval Ishai and Swastik Kopparty
+             and Shubhangi Saraf},
+  title   = {Proximity Gaps for {Reed--Solomon} Codes},
+  journal = {Journal of the ACM},
+  volume  = {70}, number = {5}, pages = {31:1--31:57}, year = {2023},
+  doi     = {10.1145/3614423},
+}
+@inproceedings{BCIKS20,
+  ... same authors, FOCS 2020, pp. 900--909.
+}
+ePrint: Cryptology ePrint Archive, Paper 2020/654.
+
+WHICH TO CITE.  Cite J. ACM 70(5) 2023 for the record.  All theorem numbers used
+below are the ePrint's; they are stable into J. ACM at least for Conjecture 8.4,
+which [CS25] quotes verbatim from J. ACM and which matches the ePrint word for
+word.  Do NOT cite "[BCI+20] Conjecture 1" or "[BCI+20] Lemma 3" — see §8.
+
+--------------------------------------------------------------------------------
+2. NOTATION AS THIS PAPER FIXES IT   (read before quoting any formula)
+--------------------------------------------------------------------------------
+F_q the field;  D subset F_q the evaluation domain, n = |D|.
+    RS[F_q, D, k] = polynomials of degree <= k
+    => DIMENSION k+1,  RATE rho = (k+1)/n.
+Delta = relative Hamming distance;  Delta(u,V) <= delta = "u is delta-close".
+Divergence  Dv(U,V) := max_{u in U} Delta(u,V)   (§1.2; not symmetric).
+
+*** k IS THE DEGREE, NOT THE DIMENSION.  rho = (k+1)/n, NOT k/n. ***
+[ABF26] and [CS25] use k = dimension, degree < k, rho = k/n.  Every numeric
+comparison across the two conventions must fix this off-by-one.  §4.1 of the
+paper flags the same trap internally: the Berlekamp-Welch condition reads
+k + 2e < n, not k + 2e <= n.
+
+--------------------------------------------------------------------------------
+3. THE WORK — what is proved
+--------------------------------------------------------------------------------
+DEFINITION 1.1 (PROXIMITY GAP).  Let P subset Sigma^n be a property and
+C subset 2^{Sigma^n} a collection of sets.  C displays a (delta,eps)-PROXIMITY
+GAP w.r.t. P under Delta if every S in C satisfies EXACTLY ONE of
+    (1)  Pr_{s in S}[ Delta(s,P) <= delta ] = 1
+    (2)  Pr_{s in S}[ Delta(s,P) <= delta ] <= eps.
+delta is the PROXIMITY PARAMETER, eps the ERROR PARAMETER.
+
+THEOREM 1.2 (MAIN — proximity gap for RS codes).  The collection C_Affine of
+affine spaces in F_q^D displays a (delta,eps)-proximity gap w.r.t.
+V = RS[F_q,D,k] for ANY delta in (0, 1 - sqrt(rho)), with piecewise error:
+  * UNIQUE-DECODING regime, delta in (0, (1-rho)/2]:
+        eps = eps_U := n/q                                          (Eq. 1.1)
+  * JOHNSON regime, delta in ((1-rho)/2, 1 - sqrt(rho)),  eta := 1-sqrt(rho)-delta:
+        eps = eps_J := (k+1)^2 / ( (2 min(eta, sqrt(rho)/20))^7 q )
+                     = O( (1/(eta rho)^{O(1)}) * n^2 / q )          (Eq. 1.2)
+Two headline features the paper names itself: delta reaches the
+Johnson/Guruswami-Sudan bound, and the field is SMALL — linear in n below unique
+decoding, quadratic in n up to Johnson.
+
+REMARK 1.1 (TIGHTNESS), three bullets, all three load-bearing:
+  (a) PROXIMITY PARAMETER.  1-sqrt(rho) is where the technique stops, because it
+      rests on list-decoding algorithms that reach exactly that bound.  They
+      CONJECTURE Thm 1.2 holds up to capacity 1-rho  (=> Conjecture 8.4).
+  (b) FIELD SIZE.  Eq. (1.2) is nontrivial only for q at least QUADRATIC in n.
+      For some field/rate combinations one provably CANNOT reach Johnson with
+      linear-size fields — that would contradict [BKS18].
+  (c) ERROR PARAMETER.  In the unique-decoding regime eps = n/q is SHARP.
+      Explicit witness: the affine line {u_0 + z u_1} with
+      u_0|_{D'} = u_1|_{D'} = 0 on |D'| = n(1-delta)-1,  u_1|_{D\D'} = 1, and
+      u_0 taking delta*n+1 distinct nonzero values off D'.  It has delta*n+1
+      good z's yet Delta(u_0,V) = delta + 1/n > delta, so it does NOT display a
+      (delta, delta*n/q) gap.
+      *** Any claim that the unique-decoding side can be improved is refuted at
+      source by this construction. ***
+
+COROLLARY 1.3 (CONCENTRATION).  U affine, delta* := Dv(U,V).  If
+delta* in (0, 1-sqrt(rho)) then Pr_{u in U}[Delta(u,V) != delta*] <= eps.
+(Proof: take delta = (ceil(n delta*)-1)/n, use integrality of Delta and
+monotonicity of eps in delta.)
+  OPEN PROBLEM stated right after it: when delta* > 1-sqrt(rho), are nearly all
+  members MAXIMALLY far?  [BGKS20] shows NOT, for RS codes with q = O(n).
+
+CORRELATED AGREEMENT (§1.3) — the notion the prize paper inherits.  Informally:
+if enough z give Delta(u_0 + z u_1, V) <= delta, then there is ONE subdomain
+D' subset D of density >= 1-delta on which BOTH u_0 and u_1 are simultaneously
+codewords.  Not individually close — a COMMON large agreement set.
+
+THEOREM 1.4 (MAIN TECHNICAL — correlated agreement over lines).
+delta in (0, 1-sqrt(rho)).  If  Pr_{z in F_q}[Delta(u_0 + z u_1, V) <= delta] > eps
+then there exist D' subset D and v_0, v_1 in V with
+    DENSITY   |D'|/|D| >= 1-delta,
+    AGREEMENT v_i = u_i on ALL of D'.
+
+REMARK 1.2 (SAMPLING FROM EXTENSION FIELDS).  One may sample z in F_{q'} ⊇ F_q;
+replace q by q' in the DENOMINATORS of (1.1)/(1.2) only.  The deduced v_0,v_1
+still lie in RS[F_q,D,k], not merely RS[F_{q'},D,k].
+
+THEOREM 1.5 (LOW-DEGREE PARAMETERIZED CURVES).  For
+curve(u) := { u_z := sum_{i=0}^{l} z^i u_i : z in F_q },
+if Pr_{u in curve(u)}[Delta(u,V) <= delta] > l * eps, the same D', v_0..v_l
+conclusion holds.  (This is the DERANDOMIZATION hook: the l coefficients become
+powers of one random field element — exactly the Gen(l;alpha) = (1,a,...,a^{l-1})
+generator of the WHIR conjecture.)
+
+THEOREM 1.6 (AFFINE SPACES).  U = u_0 + span{u_1,...,u_l}; if
+Pr_{u in U}[Delta(u,V) <= delta] > eps, same conclusion.  THEOREM 1.2 FOLLOWS
+FROM THIS.  Furthermore, in the unique-decoding regime delta in (0,(1-rho)/2]
+the maximal D' is UNIQUE, with unique v_i.
+
+  OPEN PROBLEM closing §1.3, and it is the prize's shape:
+  *** IS CORRELATED AGREEMENT ALSO *NECESSARY* FOR A PROXIMITY GAP?  If not, one
+  might get proximity gaps for delta > 1-sqrt(rho) while BYPASSING correlated
+  agreement altogether. ***
+
+--------------------------------------------------------------------------------
+4. METHODOLOGY — the technique, in enough detail to reuse
+--------------------------------------------------------------------------------
+CORE IDEA (§2).  Work in the RATIONAL FUNCTION FIELD  K = F_q(Z).  Form the
+FORMAL received word  w = u_0 + Z*u_1 : D -> K  and RUN A REED-SOLOMON DECODER
+ON IT; then relate that execution to the executions on the small-field words
+u_0 + z u_1.  Two instantiations:
+
+(A) BERLEKAMP-WELCH, for unique decoding.  The first step yields A(X,Z),B(X,Z);
+    substituting Z = z recovers exactly the small-field BW run, so A(X,z)|B(X,z)
+    for many z.  The POLISHCHUK-SPIELMAN lemma upgrades this to A(X,Z)|B(X,Z) in
+    F_q[X,Z].  Finally P(X,Z) must be LINEAR in Z, because a low-degree rational
+    function and a linear function cannot agree at too many points unless equal.
+
+(B) GURUSWAMI-SUDAN, for list decoding up to Johnson.  Interpolate Q(X,Y,Z);
+    factor it into Y-linear factors IN R = Kbar[[X]] via HENSEL LIFTING
+    (polynomial factors do not suffice); substitute Z = z in the algebraic
+    functions; bound how often a nonzero algebraic function of controlled
+    "degree" can vanish.  Technical devices: work with ONE irreducible factor
+    R_i responsible for many P_z instead of a full factorization, and work in a
+    small algebraic extension L of K rather than Kbar.
+
+RELATION TO ARORA-SUDAN [AS03].  Heavily influenced by AS03's line-vs-point
+low-degree test, with ONE CRUCIAL DIFFERENCE: Z is pushed into the BASE FIELD
+rather than treated as a third variable.  Consequences: bivariate (not
+trivariate) interpolation; power series in ONE variable over function fields;
+restrictions are axis-parallel Z = z (simpler, and what applications need);
+REACHES JOHNSON where AS03 reaches a smaller radius; needs fields quadratic, not
+quartic, in the degree.
+
+--- the unique-decoding half (§4), in full ---
+THEOREM 4.1.  delta <= (1-rho)/2;  S = {z : Delta(u_0+z u_1, V) <= delta}.
+IF |S| > n THEN S = F_q, and there exist v_0,v_1 in V with
+Delta(u_0+z u_1, v_0+z v_1) <= delta for ALL z; in fact
+|{x : (u_0(x),u_1(x)) != (v_0(x),v_1(x))}| <= delta |D|.
+REMARK 4.1: inside unique decoding these v_0,v_1 are UNIQUE.
+
+LEMMA 4.2 (Berlekamp-Welch; standard, proof omitted).  For e = floor(delta n)
+<= (n-k-1)/2, the homogeneous system A(x)w(x) = B(x) with deg A <= e,
+deg B <= k+e satisfies: (1) Delta(w,V) <= delta => a nonzero solution exists;
+(2) then every nonzero solution has A|B and B/A realizes the distance;
+(3) conversely any nonzero solution with A|B gives P = B/A with Delta(w,P)<=delta.
+
+LEMMA 4.3 (POLISHCHUK-SPIELMAN — THIS PAPER'S REPAIRED VERSION).
+With d_X = b_X - a_X, d_Z = b_Z - a_Z and degree bounds deg_X A <= a_X,
+deg_X B <= b_X, deg_Z A <= a_Z, deg_Z B <= b_Z:  if for >= n_X values of x there
+are P_{Z,x} with deg_Z <= d_Z and B(x,Z) = P_{Z,x}(Z) A(x,Z), and symmetrically
+for >= n_Z values of z with deg_X P_{X,z} <= d_X, AND
+        b_X/n_X + b_Z/n_Z < 1                                          (*)
+then A(X,Z) | B(X,Z) in F_q[X,Z], with deg_X P <= d_X, deg_Z P <= d_Z,
+P(X,z) = P_{X,z}(X) for >= n_Z - a_Z values of z, and P(x,Z) = P_{Z,x}(Z) for
+>= n_X - a_X values of x.
+  PROVENANCE, AND IT IS A CAUTIONARY TALE.  A FLAW in [Spi95, Lemma 4.2.18] AS
+  CITED was pointed out by Cramer and Nardi (counterexamples at [Beg19]); the
+  fix — requiring the quotients to have bounded degrees matching b-a — is THIS
+  PAPER'S, proved in Appendix D.  The acknowledgements name Guruswami and
+  Ta-Shma as auditors and the ETHEREUM FOUNDATION as funder of the audit.
+  *** Anything built on a "standard" divisibility lemma should be re-sourced to
+  Lemma 4.3 + Appendix D, not to Spielman's thesis. ***
+
+§4.3 PROOF OF THM 4.1, three steps.
+ (1) The n x (k+2e+2) matrix M(Z) has every (k+2e+2)-minor determinant R(Z) of
+     degree <= e+1, vanishing on all of S; |S| > e+1 forces R = 0, so
+     rank M < k+2e+2, and a homogeneous Cramer's rule gives a POLYNOMIAL (not
+     merely rational) solution with deg_Z A <= e, deg_Z B <= e+1.
+ (2) Apply Lemma 4.3 with a_X = a_Z = e, b_X = k+e, b_Z = e+1, d_X = k, d_Z = 1,
+     n_X = n, n_Z = |S|; condition (*) reads (k+e)/n + (e+1)/|S| < (k+2e+1)/n <= 1.
+ (3) The quotient is v_0(X) + Z v_1(X) and agrees with w at >= n-e points.  QED
+
+--- the list-decoding half (§5), in full ---
+THEOREM 5.1.  m >= 3,  delta_0(rho,m) := 1 - sqrt(rho) - sqrt(rho)/(2m),
+delta <= delta_0,  S = {z : Delta(u_0 + z u_1, V) <= delta}.  If
+        |S| > ( (1 + 1/2m)^7 m^7 / (3 rho^{3/2}) ) * n^2                (Eq. 5.3)
+then u_0,u_1 are SIMULTANEOUSLY delta-close: there are v_0,v_1 in V agreeing
+with them on >= (1-delta)|D| points.
+  *** This a = Theta(n^2) is the quantity [BCHKS25] Thm 1.5 improves "by more
+  than a factor n" to O_rho(n/eta^5), and [BCHKS25] Cor 1.7 shows the improved
+  bound is tight. ***
+
+THEOREM 5.2 (alternative form).  eta <= sqrt(rho)/20, delta <= 1-sqrt(rho)-eta;
+if Pr_z[Delta(u_0+z u_1,V) <= delta] > rho^2 n^2/((2 eta)^7 q) =: eps_J then the
+same conclusion.  (Proof: set m = ceil(sqrt(rho)/2eta) >= 10.)
+
+LEMMA 5.3 (Guruswami-Sudan).  With D_X(m) = (m+1/2) sqrt(rho) n:
+(1) the interpolation system has a nonzero Q(X,Y); (2) every P in V with
+Delta(w,P) <= delta_0(rho,m) gives (Y - P(X)) | Q(X,Y).  (The paper notes
+delta_0 and D_X are slightly sub-optimal, chosen for simplicity.)
+
+CLAIM 5.4 (the interpolated Q(X,Y,Z)):  mult(Q,(x,w(x))) >= m;
+  deg_X Q < D_X = (m+1/2) sqrt(rho) n                                   (5.5)
+  D_Y := deg_Y Q < D_X/k = (m+1/2)/sqrt(rho)                            (5.6)
+  every coefficient Q_{ji}(Z) in F_q[Z];
+  D_{YZ} := deg_{Y,Z} Q <= ((m+1/2)^3/(6 sqrt(rho))) n           (5.7, App. B.1)
+Together these restate (5.3) as   |S| > 2 D_Y^3 D_X D_{YZ}              (5.8)
+— the form actually used in the proof.
+
+PROPOSITION 5.5 (the core).  There exist S' subset S and P(X,Z) in F_q[X,Z] with
+  |S'| > |S|/(2 D_Y)                                                    (5.9)
+  P_z(X) = P(X,z) for all z in S'                                       (5.10)
+  deg_X P <= k, deg_Z P <= 1                                            (5.11)
+
+THE EIGHT STEPS (the paper's own architecture; this is the reusable part):
+ 1. interpolate Q(X,Y,Z)                                          (Claim 5.4)
+ 2. (Y - P_z(X)) | Q(X,Y,z) for every z in S, because
+    1-delta >= 1-delta_0 = D_X/(m n)
+ 3. find a good x_0 to start Hensel lifting.  CLAIM 5.6: there is x_0 in F_q
+    with disc_Y(R_i(X,Y,Z))(x_0) != 0 for ALL irreducible factors R_i.  (Proof
+    bounds deg_X disc*_Y(Q) < (m+1/2)^2 n <= q via the Sylvester matrix.)
+ 4. CLAIM 5.7: there is a factor R = R_i and an irreducible factor H(Y,Z) of
+    R(x_0,Y,Z) with |S_{x_0,R,H}| >= |S|/D_Y > 2 D_Y^2 D_X D_{YZ}      (5.13)
+    — pure pigeonhole over the at most D_Y pairs (i,j).
+ 5. interlude: build the algebraic function field L and the power series
+    gamma(X)                                                     (Appendix A)
+ 6. CLAIM 5.8: alpha_t = 0 for all t > k, i.e. gamma = gamma_k is a POLYNOMIAL
+    in X of degree <= k.  This is where S' is defined and (5.9) proved, via
+    |S'| > D_Y^2 D_{YZ} (2 D_X - 1)                                    (5.14)
+ 7. CLAIM 5.9: gamma = v_0(X) + Z v_1(X) with deg <= k, i.e. Z-degree <= 1.
+    Proved from CLAIM 5.10 (if |S'_x| > (2k+1) d_H d D then gamma(x) = w(x,Z))
+    and CLAIM 5.11 (there are k+1 such points, "D_top"), then interpolating.
+ 8. the correlated agreement itself: D' = {x : |S'_x| >= 2}, and double counting
+    bad pairs (5.17) gives |D \ D'| <= e <= delta n.  QED
+REMARK 5.1.  Ex post R = Y - P(X,Z) is monic and linear in Y, and so is H.
+  "It is an interesting open problem whether this conclusion can be reached
+  without passing through the various extension fields our proof required."
+
+--- generalizations and weighted versions (§§6-7) ---
+THEOREM 6.1 = Thm 4.1 for degree-l curves: |S| > l*n => S = F_q + corr. agreement.
+THEOREM 6.2 = Thm 5.1 for curves, with (5.3) multiplied by l                (6.1)
+LEMMA 6.3.  If Pr_{u in U}[Delta(u,V) <= delta] > eps for affine U = u_0 + U',
+  then Delta(u',V) <= delta for EVERY u' in the LINEAR part U'.  (Partition U
+  into lines parallel to u', average, apply Thm 1.4.)  Theorem 1.2 is proved
+  from this, en route to Theorem 1.6.
+§6.3, the list-size step worth banking: in the Johnson regime the number L of
+  codewords at distance exactly delta* satisfies L <= D_Y < (2m+1)/(2 sqrt(rho))
+  < 2^{-17} q; the U_i = {u in U : u|_{D'_i} in V|_{D'_i}} are affine subspaces
+  covering U, so the largest has |U_i| >= |U|/L > |U|/q, forcing U_i = U.
+§7 WEIGHTED CORRELATED AGREEMENT.  agree_mu(u,v) := (1/|D|) sum_{x: u(x)=v(x)} mu(x),
+  weights mu(x) = a_x/M with common denominator M.
+  THEOREMS 7.1/7.2 (curves; Version I with eta, Version II with m, the latter
+  needing (7.1));  THEOREMS 7.3/7.4 (affine spaces, same two versions, (7.2)).
+  The extra hypothesis in every case is a SECOND lower bound of the shape
+  Pr[...] >= (l(M|D|+1)/q)(1/eta + 3/sqrt(rho)).
+  LEMMA 7.5: mu(D') > alpha - l/(|S'|-l), by double counting.
+  LEMMA 7.6: if mu has denominator M and |S'| >= M|D| l + l, the loss rounds
+  away and mu(D') >= alpha.
+
+--------------------------------------------------------------------------------
+5. APPLICATIONS (§3, §8) — why the whole SNARK/MPC stack cares
+--------------------------------------------------------------------------------
+THEOREM 3.1 (distributed proximity test for INTERLEAVED RS).  V_int = IRS(V,l),
+delta <= (1-rho)/2, u' = r^T u for r random in F_q^l, Gamma(u,V) the disagreement
+set.
+  COMPLETENESS: Delta(u,V_int) <= delta => Pr[Delta(u',V)<=delta] = 1 and
+                Pr[Gamma(u',V) != Gamma(u,V_int)] <= n/q.
+  SOUNDNESS:    Delta(u,V_int) > delta  => Pr[Delta(u',V) <= delta] <= n/q.
+Consequences: adaptive security for [DI06,IPS09]-style MPC at ~1/3 corruption
+where [RZ18,BKS18,BGKS20] reached only 1/4; and (§3.2) FRI query count cut by
+33%, from t ~ 3 lambda/log(1/rho) to t ~ 2 lambda/log(1/rho), for q >> n^2.
+
+§8.1 VSS.  Threshold t, n > 3t; the ADAPTIVE adversary is defeated because
+Thm 3.1 gives Gamma(u',V) = Gamma(u,V_int) except with probability n/q, so the
+adversary must corrupt the whole set T' it revealed.  The union-bound
+alternative would need q = 2^{Omega(n)} and quadratic communication.
+
+§8.2 FRI.
+  CLAIM 8.1 (folding preserves membership): f^{(i+1)} is a codeword of V^{(i+1)}
+    with k^{(i+1)} = (k^{(i)}+1)/l^{(i)} - 1.   (Proof in Appendix E.)
+  LEMMA 8.2 (batched FRI error bound):  Pr[eps_Q > alpha^{(0)}(rho,m)] <= eps_C
+    with eps_C = ((m+1/2)^7 |D^{(0)}|^2)/(2 rho^{3/2} |F|)
+                 + ((2m+1)(|D^{(0)}|+1)/sqrt(rho)) * (sum_i l^{(i)}/|F|).
+  CLAIM 8.5: eps_Q = E_{g^{(r)}}[mu^{(r)}(g^{(r)})] for the inductive weight
+    functions mu^{(i)}, nu^{(i)} — the device that makes §7 bite.
+  THEOREM 8.3 (BATCHED FRI SOUNDNESS): acceptance probability > eps_FRI :=
+    eps_C + alpha^s implies correlated agreement of f_0^{(0)},...,f_t^{(0)} with
+    V^{(0)} on density >= alpha.
+  WORKED NUMERICAL EXAMPLE, AND IT IS NEARLY THE PRIZE'S CELL:
+    q >= 2^256, n = 2^20, rho = 2^-4, k+1 = 2^16, m = 2^11 - 1
+    =>  eps_C < 2^-133,  alpha ~ 0.25006,  and s = 65 QUERY invocations give
+        eps_FRI < 2^-128.
+  This is the closest thing in the published literature to a worked instance at
+  prize parameters, and it is BELOW JOHNSON.
+
+CONJECTURE 8.4 — THE conjecture of the area (verbatim shape):
+  "There exist constants c_1, c_2 such that for all eta > 0:
+   Theorems 1.2, 1.4 and 1.6 hold for proximity parameter delta <= 1-rho-eta
+   with error eps <= (1/(eta rho)^{c_1}) * (n^{c_2}/q);  and Theorem 1.5 holds
+   for degree-l curves with eps <= (1/(eta rho)^{c_1}) * ((l n)^{c_2}/q)."
+  Two attached remarks: "nothing contradicts setting c_1 = c_2 = 2"; and for
+  char > k they are "not aware of anything contradicting c_1 = c_2 = 1", though
+  [BGKS20, App. B] rules the smaller exponents out in characteristic two.
+  A proof of Conjecture 8.4 would imply [BBHR18b]'s conjecture that
+  s ~ lambda/log(1/rho) FRI queries suffice (against the proved 2 lambda/log(1/rho)).
+  *** STATUS: FALSE AS STATED.  See [CS25] Cor 1, [BCHKS25] Thm 1.6, [KKH26]
+  Thm 1, [DG25].  Never cite it as open. ***
+
+SECOND OPEN QUESTION (§8.2 discussion): combine these techniques with DEEP-FRI.
+The paper argues FRI now DOMINATES DEEP-FRI (same Johnson-radius soundness,
+quadratic rather than cubic field size, less prover work), leaving DEEP-FRI only
+the virtue that its soundness is tied to the classically studied
+list-decodability problem.
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. STOPS AT JOHNSON.  Nothing is proved for delta >= 1 - sqrt(rho); the
+      barrier is intrinsic to the method (it decodes, and GS decodes to Johnson).
+  L2. Johnson-regime error is QUADRATIC in n (Thm 5.1's Theta(n^2)); eps_J needs
+      q >> n^2 to be nontrivial at all.
+  L3. Requires passing through extension fields and power series (Remark 5.1
+      names removing this as an open problem).
+  L4. Conjecture 8.4 is refuted; the paper's own bet (c_1=c_2=2) is wrong.
+  L5. The results are for AFFINE families (lines, curves, spaces).  Whether
+      correlated agreement is NECESSARY for a proximity gap is open (§1.3) —
+      so a bound-side route that bypasses CA is not excluded by anything here.
+  L6. Nothing is domain-specific: the theorems hold for arbitrary D subset F_q.
+      That generality is a strength for applicability and a WEAKNESS for
+      sharpness — no smooth-domain structure is exploited anywhere.
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+POSITIONING.  This is the safety baseline the paper must beat.  THE_PROOF §1
+claims delta* ABOVE Johnson at every menu row (rho=1/2: 0.4961 vs 0.2929;
+1/4: 0.7461 vs 0.5; 1/8: 0.8711 vs 0.6464).  The positioning paragraph should
+quote Thm 1.2's two regimes, Thm 5.1's Theta(n^2), and Remark 1.1(a) — the
+authors' own statement that the method stops at Johnson because the decoder does.
+
+FIVE SPECIFIC POINTS OF CONTACT, all currently unmade in THE_PROOF.md:
+
+ (i) HENSEL.  [BCIKS20] Step 3/Step 5 Hensel-lift the interpolant's factors from
+     a point x_0 where the discriminant is nonzero.  THE_PROOF §11 (R522/B125)
+     identifies its Lemma A with "B55/B21's Hensel nondegeneracy (simple poles =
+     unit diagonals, by pair-freeness)".  BOTH ARGUMENTS BUY RIGIDITY FROM A
+     NONVANISHING DISCRIMINANT/RESULTANT AT A GOOD POINT.  This is a real
+     structural analogy and the paper should draw it explicitly — it is the
+     cleanest way to explain to this audience what §5's determinant is doing.
+
+ (ii) THE DETERMINANT.  Lemma 4.3 (repaired Polishchuk-Spielman) is what makes
+     [BCIKS20]'s descent exact; THE_PROOF §5's "full row rank at every
+     truncation ... Res = +/- prod(u_i+u_j) != 0" is what makes ITS descent
+     exact.  Cite Lemma 4.3 as the analogue, and note the contrast: PS needs the
+     degree inequality (*) b_X/n_X + b_Z/n_Z < 1; the resultant argument needs
+     only pair-freeness.  If that contrast holds up it is a selling point.
+
+ (iii) FOLDING.  Claim 8.1 ("folding preserves membership", k -> (k+1)/l - 1) is
+     the published statement of the operation THE_PROOF §5 calls "the fold".
+     Cite Claim 8.1 + Appendix E when introducing the fold, so the reader sees
+     that the fold is the FRI fold and not a new object.
+
+ (iv) THE WORKED CELL.  §8.2's example (q >= 2^256, n = 2^20, rho = 2^-4,
+     eps_C < 2^-133, s = 65) is the literature's own instance at prize
+     parameters.  THE_PROOF's menu (n = 2^20, a* = 4097) should be tabulated
+     against it so a reader can see the two side by side at matched n and q.
+
+ (v) SHARPNESS.  Remark 1.1(c)'s explicit line is the reason no claim may
+     improve the unique-decoding error below n/q.  THE_PROOF's §4 remark that
+     "a = 1 is always available (e_1 alive at every mass — hyperplanes are
+     always met)" is the same phenomenon in the locator language; saying so
+     connects the census picture to a fact the audience already believes.
+
+CONJECTURE 8.4 AND THE PAPER'S PLACE IN THE REFUTATION LANDSCAPE.  THE_PROOF's
+delta* = 1 - rho - a*/n sits at capacity minus Theta(a*/n), i.e. inside exactly
+the region Conj 8.4 predicted and the refutations constrain.  RELATED WORK MUST
+STATE WHICH SIDE OF EACH REFUTATION THE CLAIM LANDS ON — [CS25] Thm 3 (entropy /
+Elias), [KKH26] Thm 1 (prime fields, smooth domains, |F| = poly(n)), [BCHKS25]
+Thm 1.6 (char 2, every polynomial error), [DG25] (covering / random words).
+That is the single most load-bearing literature paragraph in the paper.
+
+--------------------------------------------------------------------------------
+8. NUMBERING WARNING — verified against all 61 pp.
+--------------------------------------------------------------------------------
+NEITHER "Conjecture 1" NOR "Lemma 3" EXISTS IN THIS PAPER.  The complete list of
+numbered items is:
+  Def 1.1; Thms 1.2, 1.4, 1.5, 1.6; Cor 1.3; Remarks 1.1, 1.2; Thm 3.1;
+  Thm 4.1, Remark 4.1, Lemmas 4.2, 4.3; Thms 5.1, 5.2, Lemma 5.3, Claim 5.4,
+  Prop 5.5, Claims 5.6-5.11, Remark 5.1; Thms 6.1, 6.2, Lemma 6.3;
+  Thms 7.1-7.4, Lemmas 7.5, 7.6; Claim 8.1, Lemma 8.2, Thm 8.3, Conjecture 8.4,
+  Claim 8.5; Lemma A.1, Claim A.2; Claim B.1.
+Therefore:
+  "[BCI+20] Conjecture 1"  ==  Conjecture 8.4 here.  "Conjecture 1" is [KKH26]'s
+      OWN local numbering.  [CS25] quotes Conj 8.4 verbatim from J. ACM and it
+      matches this ePrint word for word, so 8.4 survives into J. ACM 2023.
+  "[BCI+20] Lemma 3"  ==  [KKH26]'s own Lemma 3, merely ATTRIBUTED to [BCI+20].
+      No statement of that shape (E_{alpha in S}[|L(alpha)|] >= (1/2) min(|L|,|S|/A))
+      appears here in any numbering, and this paper contains NO second-moment
+      argument on value distributions W_alpha.  [KKH26]'s own proof pointer is
+      [BCHKS25] Section 6.  CITE [BCHKS25] §6 FOR THAT LEMMA.
+  "[BCI+20] Thm 5.1" (BCHKS25's factor-n improvement target)  ==  Theorem 5.1
+      here.  Matches exactly.

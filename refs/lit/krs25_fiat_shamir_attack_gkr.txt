@@ -1,0 +1,229 @@
+================================================================================
+[KRS25]  Khovratovich, Rothblum, Soukhanov — HOW TO PROVE FALSE STATEMENTS:
+         PRACTICAL ATTACKS ON FIAT-SHAMIR
+================================================================================
+TIER 2 — protocol layer.  *** THE FIRST FIAT–SHAMIR BREAK OF A PROTOCOL THAT
+         WAS NOT DESIGNED TO FAIL.  Named by [CGHLL26] §5.4 as such. ***
+STATUS  §§1–3, 5 read.  FETCHED 2026-08-26.  Discharges C27.
+LOCAL   refs/lit/_pdf/krs25_2025-118.pdf   (23 pp., dated 11 Dec 2025)
+        Affiliations: Khovratovich (ETHEREUM FOUNDATION), Rothblum (Succinct),
+        Soukhanov (ETHEREUM FOUNDATION).  *** TWO OF THREE AUTHORS ARE AT THE
+        SAME FOUNDATION THAT RUNS THE PROXIMITY PRIZE. ***
+
+BIB
+  @misc{KRS25,
+    author = {Dmitry Khovratovich and Ron D. Rothblum and Lev Soukhanov},
+    title  = {How to Prove False Statements: Practical Attacks on {Fiat-Shamir}},
+    howpublished = {Cryptology ePrint Archive, Paper 2025/118}, year = {2025},
+    url    = {https://eprint.iacr.org/2025/118},
+  }
+
+--------------------------------------------------------------------------------
+1. WHAT IT DOES
+--------------------------------------------------------------------------------
+The FS transform is sound in the ROM [PS00, BR93].  Counterexamples showing it
+fails for SOME concrete hash have existed since [CGH04], [Bar01], [GK03], and
+[BBH+19] extended them to Kilian-style hash-based SNARGs — but "all these
+attacks were based on some unnatural components and so far NO ATTACK IS KNOWN
+AGAINST 'REAL-WORLD PROTOCOLS', in particular, protocols that were not
+intentionally designed to be susceptible to such an attack."
+
+  *** THIS PAPER SUPPLIES ONE.  The target is the standard GKR + multilinear-PCS
+  succinct argument for non-deterministic bounded-depth computation — the
+  construction of [ZGK+17, WTS+18, XZZ+19, ZLW+21], e.g. [XZZ+19, Construction
+  2] — "which lies at the heart of practical deployed systems such as Expander
+  [Pol24]."  Footnote 4: "We informed the designers of [Pol24] of our attack
+  prior to its publication and they have introduced mitigations." ***
+
+THE PROTOCOL Π_{comm,d}.
+  PREPROCESSING: verifier picks the MLPCS parametrization (key/salt); prover
+    and verifier agree on a depth-d arithmetic circuit C; the verifier keeps
+    only a SHORT DIGEST ⟨C⟩ (a domain separator) so that it can run in time
+    sublinear in |C|.
+  ONLINE:
+    1. Prover picks x, w, y; sends x, y in the clear and α = comm(w).
+    2. Verifier picks random r ∈ F^{log ℓ}, deduces a claim on ŷ(r).
+    3. GKR reduces the claim about ŷ(r) to claims about x̂(r_x) and ŵ(r_w).
+    4. Verifier checks x̂ itself and ŵ via the MLPCS evaluation phase.
+  FS VERSION: r = h( ⟨C⟩, comm(w), x, y ).   Denote it FS_h(Π_{comm,d}).
+
+THEOREM 1 (BASIC ATTACK).  Let F be a finite field, comm an MLPCS computable
+  by a depth-d_comm arithmetic circuit, and h a hash computable by a depth-d_h
+  arithmetic circuit.  Then for every d >= d_comm + d_h + O(1), FS_h(Π_{comm,d})
+  is NOT ADAPTIVELY SOUND.  Moreover the attack is "highly efficient" and makes
+  the verifier accept a false statement WITH PROBABILITY 1.
+
+  *** CONSTRUCTION 1 — THE WHOLE ATTACK, IN FOUR LINES. ***
+    C*(w):  1. interpret w as a circuit digest ψ;
+            2. α  = comm(w);
+            3. γ  = h(ψ, y*, α)   where y* = (0,0);
+            4. OUTPUT (γ, γ - 1).
+    C* is polynomial-size, depth d_comm + d_h + O(1).  Its two outputs always
+    DIFFER BY 1, so C*(w) = (0,0) is false for every w.
+    THE CHEATING PROOF IS THE HONEST PROOF AT w = ⟨C*⟩ (A QUINE):
+      set w = ⟨C*⟩, α = comm(w), and run the honest prover.
+    WHY IT VERIFIES:  C*(w) outputs y = (γ, γ-1) with γ = h(⟨C*⟩, y*, α).  The
+    multilinear extension of a length-2 vector (γ, γ-1) is ŷ(X) = γ - X.  The
+    FS challenge is r = h(⟨C*⟩, y*, α) = γ.  Hence
+          ŷ(r) = γ - r = 0,
+    and the MLE of the claimed output y* = (0,0) is identically 0.  *** THE TWO
+    MULTILINEAR EXTENSIONS AGREE AT EXACTLY THE CHALLENGE POINT.  In round-by-
+    round language: THE PROVER HAS MOVED FROM A DOOMED STATE INTO AN ACCEPTING
+    STATE IN ONE ROUND, and from there the honest strategy finishes. ***
+
+THEOREM 2 (EXTENDED ATTACK — ARBITRARY CIRCUIT).  There is a polynomial-time A
+  taking (instantiations of comm and h; a depth-d ADMISSIBLE arithmetic circuit
+  C : F^n × F^m → F^ℓ; arbitrary x* ∈ F^n; desired y* ∈ F^ℓ) and outputting
+    * a circuit C* of depth d' = d + d_comm + O(d_h · log ℓ), and
+    * a proof π,
+  such that C* COMPUTES EXACTLY THE SAME FUNCTION AS C (∀(x,w): C(x,w)=C*(x,w))
+  and yet the FS_h(Π_{comm,d'}) verifier ACCEPTS (C*, x*, y*, π).
+  ("Admissible" = the witness size is at least the digest size |⟨C⟩|.)
+
+  CONSTRUCTION 2 — THE BACKDOOR.  With
+    IF-THEN-ELSE(a,b,c,d) := (a-b)(c-d) + d   [= d if a=b, = c if a=b+1]
+    C*(x,w):  1. y = C(x,w);
+              2. γ = g(x,w,y);
+              3. u_real = (γ, γ-1, y, y*);
+              4. output IF-THEN-ELSE(u_real).
+    g(x,w,y): 1. interpret w as a digest ψ;  2. α = comm(ψ);
+              3. r = h(ψ, x, y*, α);
+              4. u_fake = (0,0,y,y*); run the HONEST GKR prover for output y*,
+                 digest ψ, circuit IF-THEN-ELSE, input u_fake — note
+                 IF-THEN-ELSE(u_fake) = y* — obtaining a point r';
+              5. output the first coordinate of r'.
+    FUNCTIONAL EQUIVALENCE IS IMMEDIATE: IF-THEN-ELSE(γ, γ-1, y, y*) = y for
+    ANY γ.  *** THE BACKDOOR IS INVISIBLE IN THE FUNCTION AND LIVES ENTIRELY IN
+    THE IMPLEMENTATION. ***
+
+  *** THEOREM 2's CONSEQUENCE, IN THE AUTHORS' WORDS: "the soundness of the FS
+  transform for Π_{comm,d} (and potentially other protocols) FUNDAMENTALLY
+  DEPENDS ON THE SPECIFIC IMPLEMENTATION OF THE CIRCUIT C BEING PROVED, RATHER
+  THAN MERELY ITS FUNCTIONALITY.  Given the difficulty of 'reverse engineering'
+  the implementation of the circuit (especially given tools such as
+  obfuscation) one should take extreme care when using this proof-system for
+  any complex circuit C." ***
+
+  §4 — UNIVERSAL CIRCUITS AND QUINES.  Theorems 1–2 break ADAPTIVE soundness:
+  the cheating prover must know the key/salt of h and comm.  §4 gives versions
+  using UNIVERSAL CIRCUITS AND QUINES whose attacking circuit is FIXED and
+  independent of the cryptographic primitives, thus violating NON-ADAPTIVE
+  soundness — "either less practical (as the attacking circuit has very large
+  depth) or make some additional (reasonable) assumptions".
+
+  REMARK 3 (the scope limit, and it is a real one).  "The GKR protocol is
+  sometimes used to prove correctness of very specific and simple circuits,
+  especially in the context of lookup arguments ... in particular grand product
+  arguments.  SINCE THESE FUNCTIONALITIES HAVE A CANONICAL REPRESENTATION,
+  WHICH IS EXTREMELY SIMPLE, OUR ATTACK DOES NOT SEEM TO BE APPLICABLE IN THIS
+  SETTING."  ==> This is exactly the escape [CGHLL26] §6 claims for its planned
+  logUp-GKR ("elementary and homogeneous").
+
+--------------------------------------------------------------------------------
+2. §5 — WHY IT WORKED, AND THE PROPOSED MITIGATIONS
+--------------------------------------------------------------------------------
+  TWO ENABLING PROPERTIES, NAMED BY THE AUTHORS:
+   (i) MODERN FS IS APPLIED TO GENERAL-PURPOSE COMPUTATION.  "The original use
+       was applied to very specific identification schemes (e.g., built around
+       concrete number theoretic problems).  In contrast, the modern usage is
+       intentionally designed for protocols that are used to prove general
+       purpose computations.  Our attack leverages this in order to invoke the
+       proof-system relative to a computation that involves the computation of
+       THE FIAT–SHAMIR HASH FUNCTION ITSELF (as well as polynomial
+       commitment)."
+   (ii) *** GKR DOES NOT COMMIT TO THE COMPUTATION TRACE. ***  "the GKR-based
+       protocol, in contrast to other protocols in the literature, has the key
+       property that THE PROVER DOES NOT COMMIT TO THE FULL COMPUTATION TRACE
+       (indeed, this is one of the most compelling features of this protocol).
+       Unfortunately, the fact that the computation is not committed to ALSO
+       ENABLES OUR ATTACK — we can consider explicitly invoking the Fiat–Shamir
+       hash function, without needing to commit to the corresponding
+       computation trace."
+
+  MITIGATIONS PROPOSED HERE:  "ensure that the circuit family considered is not
+  powerful enough to compute the hash function.  This can be due to any natural
+  computational resource, but some natural ones are DEPTH (as an arithmetic
+  circuit) or potentially ALGEBRAIC DEGREE.  This may be achieved by attempting
+  to increase the depth of the hash function used (possibly via composition), or
+  reducing the depth of the circuit in question (possibly by committing to some
+  of the intermediate values)."
+  MITIGATION IN A FOLLOW-UP: [AY25] Arnon–Yogev, "Towards a white-box secure
+  Fiat–Shamir transformation" (ePrint 2025/329) — increase the FS hash size,
+  with a proof-of-work protocol to avoid paying in verifier time, plus an
+  extension of the ROM aimed at capturing diagonalization attacks.  *** "However,
+  due to technical reasons THEIR MODEL FAILS TO CAPTURE OUR ATTACK (as well as
+  attacks in [BBH+19])." ***
+  AND THE HONEST CAVEAT: "while we do not know how to attack protocols that
+  place either our countermeasures or the one in [AY25], WHETHER OR NOT THEY ARE
+  ACTUALLY SECURE IS AN OPEN QUESTION."
+
+--------------------------------------------------------------------------------
+3. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. THE TARGET IS GKR + MLPCS, NOT FRI/STARK.  The attack needs the verifier
+      to derive a challenge from a digest of a circuit the PROVER chose, and
+      needs the circuit to be able to evaluate h and comm within its depth
+      budget.  A system that COMMITS THE ENTIRE EXECUTION TRACE does not
+      obviously admit it — see §5(ii), and [CGHLL26] §5.4's "it is currently
+      unknown if the attack on GKR generalizes to proof systems which commit
+      the entire computation trace."  *** THAT IS AN OPEN QUESTION, NOT A
+      SAFETY PROOF, AND BOTH PAPERS SAY SO. ***
+  L2. THEOREM 1 BREAKS ADAPTIVE SOUNDNESS ONLY; the non-adaptive versions (§4)
+      are "either less practical ... or make some additional assumptions."
+  L3. THE DEPTH CONDITION d >= d_comm + d_h + O(1) IS NECESSARY AS STATED.  A
+      protocol whose supported depth is genuinely below the hash's depth escapes
+      Theorem 1 — that is precisely the proposed mitigation, and its adequacy is
+      unproven.
+  L4. REMARK 3's EXEMPTION (canonical, simple circuits — grand products, lookup
+      arguments) IS STATED AS "does not SEEM to be applicable", not as a proof.
+  L5. NOTHING HERE IS ABOUT PROXIMITY GAPS, LIST DECODING, OR CODE DISTANCE.
+      It is a soundness-compilation result.  Keep it in its lane.
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THIS IS THE PRIMARY SOURCE FOR THE REPOSITORY'S OWN "ALGEBRAIC FS
+      RISK" FINDING (commit 4924046).  The mechanism recorded there — a circuit
+      that internally evaluates the Fiat–Shamir challenge and arranges for a
+      polynomial identity to hold at exactly that challenge — is Construction 1
+      verbatim: C* outputs (γ, γ-1) so that ŷ(X) = γ - X vanishes precisely at
+      X = γ = r.  CITE [KRS25] DIRECTLY; do not present the observation as new. ***
+  R2. THE CORRECT WAY TO USE IT IN THE PAPER IS AS A SCOPE REMARK, NOT A RESULT.
+      The chain _tables/TABLE_3_protocol_chain.txt builds ends at "bits of
+      security" via [CGHLL26] Thm 22 in the ROM.  [KRS25] is the standing
+      caveat on that last rung: THE ROM STEP IS A HEURISTIC WITH A KNOWN
+      COUNTEREXAMPLE AGAINST A DEPLOYED PROTOCOL.  One sentence, with the
+      citation, and a pointer to [CGHLL26] §5.4's first-party concession.
+  R3. THE "DOOMED STATE" LANGUAGE IS ROUND-BY-ROUND SOUNDNESS LANGUAGE, and the
+      attack is precisely a violation of the RBR-to-FS heuristic — not of the
+      RBR bound itself, which remains true.  *** SAY THAT EXPLICITLY IF THE
+      PAPER TOUCHES FS: the proximity-gap literature's ε_i are unaffected;
+      what fails is the step from {ε_i} to a non-interactive bit count when the
+      random oracle is instantiated. ***  [CGHLL26] Thm 22 is stated IN the ROM
+      and so is not contradicted.
+  R4. IF THE PAPER MAKES A DEPLOYMENT-SCOPE CLAIM (see cghll26_*.txt R1), THIS
+      IS THE OTHER HALF OF THE HONEST VERSION: the construction under discussion
+      is a coding-theoretic object, and the deployed systems have an ORTHOGONAL,
+      ALREADY-DEMONSTRATED soundness hazard that has nothing to do with
+      proximity gaps.  Naming it is a point in the paper's favour: it shows the
+      author knows where the real deployed risk currently sits.
+  R5. INSTITUTIONAL NOTE WORTH ONE PARENTHESIS: two of the three authors are at
+      the Ethereum Foundation, which also runs the Proximity Prize [ABF26].
+      The same institution is simultaneously (a) offering a prize for resolving
+      the proximity-gap question and (b) publishing the attack that shows the
+      FS compilation step above it is not unconditionally safe.  That is a
+      coherent research programme, and it tells you the EF regards BOTH rungs
+      of TABLE_3 as open.
+
+--------------------------------------------------------------------------------
+5. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  cghll26_stwo_whitepaper.txt  §5.4 (the first-party discussion; the claimed
+                               logUp-GKR escape in §6)
+  _tables/TABLE_3_protocol_chain.txt  (the ROM caveat on the top rung)
+  bcs16_cms19_cch18_the_transform_layer.txt  (BCS/CMS: what IS proved, and in
+                               which model)
+  TO FETCH  [AY25] Arnon–Yogev, ePrint 2025/329 — the white-box FS mitigation
+            and its acknowledged failure to capture this attack — C31
+            [BBH+19] Bartusek–Bronfman–Holmgren–Ma–Rothblum, TCC 2019, "On the
+            (in)security of Kilian-based SNARGs" — the nearest prior art — C32
