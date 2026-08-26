@@ -3201,6 +3201,26 @@ never;
 same for the base-point code; injectivity = its difference form:
 > ### **one question — does the cyclotomic code at the prime have a short ternary word?** — three instances; the syzygy calculus + per-prime computation are its instruments. Next: κ-rung 6 + "synchronized streams are Prouhet" completeness; Ψ̄-code min weights at 256; the archimedean/flatness rung (the only place with teeth left). ⟨R556⟩
 
+**B160 · THE κ-LADDER IN CLOSED FORM: the digit stream of the FERMAT QUOTIENT AT 3; the sub-`h`
+ladder is ONE SIGN-BLIND congruence — the `𝔮`-place cannot see signs below depth `h`** `[P]`
+*(R557; pure algebra over banked identities, anchored by R556's measurements)*
+**(i) Defect functional** `[P]`: `T/(xy) = Φ(x) − ζ_hΦ(y)`, `Φ(z) := σ₃(z)/z − z²` — the whole
+ladder = `Φ(x) = ζ_hΦ(y)` digit by digit (theta cocycle = the triangular shift).
+**(ii) Fermat quotient** `[P]`: `z³ ≡ σ₃(z) mod 3` ⟹ `Ψ₃(z) := (z³ − σ₃(z))/3` integral, and by
+Newton
+> ### `Ψ₃ = 2e₃ + zp₂ − p₃`, `Φ = −3Ψ₃/z` — **the κ-ladder is the digit stream of the Fermat quotient at 3**: the ×2/×3 tension (B157) as one element. Explains R556's facts: first rung at depth 4 (`v(2e₃/z) ≥ h`; `p₂` cancels depth 2), no depth 5, `κ = d₃ + d₁d₂`.
+
+**(iii) Sub-`h` collapse + SIGN-BLINDNESS** `[P]`: mod `𝔮^h`: `Φ ≡ p₃/z − p₂`, all sub-`h` rungs ⟺
+`σ₃(x)/x − p₂(A) ≡ ζ_h(σ₃(y)/y − p₂(B))`; residue char 2 ⟹ every sub-`h` digit is SUPPORT-ONLY:
+> ### **the `𝔮`-place cannot see sign data below depth `h`** — the sub-`h` ladder constrains supports at best; sign rigidity must come from depth `≥ h` (the different's channel), the odd places (cyclotomic-code min weight, B159(v)), or the archimedean place (Parseval/flatness). R554's doctrine made quantitative: the chart's reach = `h` digits of support, zero of sign. Settles R556's completeness hope NEGATIVELY for the sub-`h` part (sign-blind rungs cannot force the signed circular family).
+
+**(iv) Invariant form** `[P one line]`: the residue ⟺ `ρ(A) = ζ_hρ(B) = R := e₂(A) + ζ_he₂(B)`
+with `ρ = (e₁e₂ − e₃)/e₁` — a ρ-matching across the theta line (R542's family; `e₁e₂ − e₃` = the
+B149 determinant; `R = E₂` the machine's own cofactor). General `j`: the ladder family = the
+Fermat-quotient family `Ψ_j = (z^j − σ_j z)/j` through B155's recurrences [program note]. Next:
+the first sign-sensitive rung at depth `h` (retain the 2-carry in the expansion — the ladder
+meets the different); code min-weights at 256; the flatness rung. ⟨R557⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
