@@ -10,7 +10,9 @@ ROLE    The sharpest positive result to date (linear-in-n error up to Johnson),
         is a PREREQUISITE for proximity-gap progress beyond Johnson.
         Direct ancestor of [KKH26]: §7 IS KKH's construction, with an additive-
         combinatorics conjecture still attached.
-STATUS  §1 read in full; §§2-8 proofs NOT read (flagged below).
+STATUS  §1 read in full, including §1.3.3 (the Siegel's-Lemma mechanism) and
+        §1.4.5 (the STARK framing).  §§5, 6, 7, 8.3 read (see §§11, 12, 12b, 12c).
+        §§2-4's formal proofs and §5.1-5.4's proof of Thm 5.1 NOT read.
         Local digest: refs/DIGEST_bch25_2025-2055.md
 LOCAL   refs/2025-2055.pdf   (~48 pp., 6 Nov 2025)
         Authors: StarkWare (Ben-Sasson, Carmon, Haböck) + Toronto (Kopparty, Saraf)
@@ -74,13 +76,87 @@ eta = 1 - sqrt(rho) - gamma, m = max(ceil(sqrt(rho)/2eta), 3):
   (eps_mca(C,delta) <= (1/|F|)[...] = O_rho(n/(eta^5 |F|)), with rho+ := rho+1/n).
   When citing "the best known MCA bound up to Johnson", cite THIS plus [Hab25].
 
-METHOD FOR THE POSITIVE HALF (§1.3.3).  Same skeleton as [BCIKS20] —
-Berlekamp-Welch and Guruswami-Sudan decoding in the rational function field
-K = F_q(Z) — but with the interpolation LINEAR SYSTEM MADE SIGNIFICANTLY MORE
-UNDER-DETERMINED, so that a low-Z-degree kernel vector is guaranteed to exist.
-The authors name this "A POLYNOMIAL ANALOGUE OF SIEGEL'S LEMMA".  For the GS
-branch the slack was already present in [BCIKS20] ("a fluke"), giving Z-degree
-O(1) instead of O(n).
+METHOD FOR THE POSITIVE HALF (§1.3.3) — READ IN FULL  [ACTION ITEM C18, PART 1]
+*** THE POLYNOMIAL ANALOGUE OF SIEGEL'S LEMMA, in the authors' own words. ***
+  Given an n x (n+1) matrix A whose entries are DEGREE-1 polynomials in Z, one
+  wants a kernel vector v in (F_q[Z])^{n+1} of low degree.  "In general the kernel
+  is only guaranteed to be at least 1 dimensional, and the formula for the vector
+  in this kernel is given by CRAMER'S FORMULA.  Since it involves n x n
+  determinants, we get that v can be taken to have all entries with DEGREE AT
+  MOST n (and this happens to be THE BEST UPPER BOUND ON THE DEGREE THAT ONE CAN
+  GET)."
+  "Now suppose instead we are given an n x (n + lambda n) matrix A whose entries
+  are all degree 1 polynomials in Z. ... *** It turns out that now there is a
+  vector v in the kernel with all entries having degree O_lambda(1)!  The proof is
+  simple (DIMENSION COUNTING over F_q). *** This is the phenomenon that we use –
+  BY MAKING OUR LINEAR SYSTEMS HAVE MORE SLACK THAN THE BARE MINIMUM NEEDED
+  (which comes at a manageable cost to other parameters), WE GET SOLUTIONS OF
+  MUCH LOWER DEGREE IN Z.  It can be viewed as A POLYNOMIAL ANALOGUE OF SIEGEL'S
+  LEMMA from number theory, which is used in Diophantine approximation and
+  transcendence."
+THE TWO APPLICATIONS:
+  1. BERLEKAMP-WELCH.  "we change the linear system from BARELY under-determined
+     to SIGNIFICANTLY under-determined, by increasing the X-degree of
+     Q(X,Y) = A(X)Y + B(X).  (That is, WE INCREASE THE DEGREE OF WHAT WOULD HAVE
+     BEEN THE ERROR-LOCATOR POLYNOMIAL, A(X).)  However, a generously oversized
+     error-locator polynomial yields A LARGE DISTANCE LOSS for correlated
+     agreement.  WE RESTORE THE DISTANCE AFTERWARDS, by applying a standard lemma
+     for COLLINEAR PROXIMATES."  (That standard lemma is [AHIV17]/[BKS18]'s
+     collinearity lemma — see hab25_mca_up_to_johnson.txt §5.)
+  2. GURUSWAMI-SUDAN.  "we discover that the linear system as set up in [BCI+20]
+     WAS ALREADY SUFFICIENTLY UNDER-DETERMINED.  (This was A FLUKE: for the
+     argument in [BCI+20], it just needed to be barely under-determined.)
+     Utilizing this slack, we find an interpolating polynomial Q(X,Y) in K[X,Y]
+     of Z-DEGREE O(1), compared to O(n) as obtained therein.  The smaller
+     Z-degree directly translates to the improved bounds."
+
+--------------------------------------------------------------------------------
+14. §1.4.5's FRAMING OF THE STARK PROTOCOL, AND THE DEPLOYED REGIME
+    [ACTION ITEM C18, PART 2]
+--------------------------------------------------------------------------------
+"The main theorem about STARKs [BSBHR18, BGKS20] shows how to interactively prove
+(in the IOPP model) the satisfiability of a CSP presented in ALGEBRAIC
+INTERMEDIATE REPRESENTATION (AIR)."  TWO PARTS:
+  1. *** REDUCE AIR SATISFIABILITY TO PROXIMITY.  Prover and verifier interact;
+     if the verifier does not reject, the prover has written down functions
+     h_1..h_c : D -> F_q, and must prove that (h_1..h_c) has HIGH CORRELATED
+     AGREEMENT with C = RS[F_q,D,k]. ***
+     Built from: low-degree extension of the satisfying assignment,
+     arithmetization of the constraints, checking vanishing on S via the
+     VANISHING POLYNOMIAL of S, and the DEEP QUOTIENTING method.
+     COMPLETENESS/SOUNDNESS, "expressed in terms of the LIST-DECODABILITY of C":
+       - satisfiable  ==> some prover strategy ends with (h_1..h_c) in C^c;
+       - unsatisfiable ==> for ANY prover strategy,
+             Pr[ Delta([h_1..h_c], C^c) <= gamma_L ]  <=  O( L^2 k / q ),
+         where gamma_L = LDR_{F_q,D,L}(delta).
+  2. CHECK THE CLAIM using proximity gaps (to combine the c functions into one)
+     plus an IOPP for RS codes — "such as FRI, STIR or WHIR (which typically also
+     rely on some form of proximity gaps)."
+*** THE DEPLOYED REGIME AS THIS PAPER STATES IT: "In practical STARKs, this
+protocol is typically instantiated with the Reed-Solomon code C having distance
+delta some large constant like 0.75.  Furthermore, q is typically VERY VERY LARGE
+(eg. 2^120, for cryptographic security), and n is MODERATE (eg. 2^20).  This will
+help interpret our results below: WE VIEW 1/q AS NEGLIGIBLE PROBABILITY AND 1/n
+AS NOTICEABLE PROBABILITY." ***
+THE ATTACK (Thm 1.17, proved in §8): "we give a simple unsatisfiable constraint
+satisfaction problem (specified by a simple AIR) and a prover strategy that makes
+the first part of the protocol produce (h_1..h_c) such that
+    Pr[ Delta([h_1..h_c], C^c) <= (1 + gamma_q)/2 ]  >=  Omega(1/n),
+where gamma_q = LDR_{F_q,D,q}(delta).  In more detail, GIVEN A 'BAD LIST DECODING
+CENTER' FOR C, we find a prover strategy that uses it to get a probability
+Omega(1/n) of finding (h_1..h_c) that are much closer than trivial to C^c."
+*** SO THE SOUNDNESS OF THE AIR-TO-PROXIMITY REDUCTION IS "TRULY GOVERNED BY THE
+LIST-DECODABILITY OF C (FOR LIST SIZE q)" — the paper's own phrase.  THAT IS THE
+SHARPEST STATEMENT IN THE CORPUS OF WHY THE LIST HALF OF THE PRIZE IS NOT
+OPTIONAL. ***
+§1.4.4 CLOSING REMARK, worth keeping: the delta/3 and delta/2 transitions "cannot
+hold for delta being Omega(1).  This is because we do know positive proximity gaps
+results at radius J_{1.5}(delta) - eta and J(delta) - eta with a equal to
+O_eta(1) and O_eta(n) respectively, and when delta = Omega(1) we have that
+delta/3 < J_{1.5}(delta) - Omega_delta(1) and delta/2 < J(delta) - Omega_delta(1)."
+
+--------------------------------------------------------------------------------
+13. READING GAPS — what is still NOT read here
 
 --------------------------------------------------------------------------------
 4. NEGATIVE RESULTS
@@ -433,11 +509,12 @@ App. A, and here), AND THE SECOND APPEARANCE OF THE POINT-QUOTIENT
 ingredients. ***
 
 --------------------------------------------------------------------------------
-13. READING GAPS — what is still NOT read here
+15. READING GAPS — what is still NOT read here
 --------------------------------------------------------------------------------
-  §§2-4 (the Berlekamp-Welch/GS improvements and the "polynomial analogue of
-  Siegel's Lemma"), and §§5.1-5.4's PROOF of Theorem 5.1 (the second-moment
-  analysis of subspace-polynomial coefficients, the Lambda-collisions lemma, and
-  Lemma 5.6).  §8.1/§8.2's protocol details are skimmed only.
-  §§6 and 7 (previously the highest-value gaps), §5's construction and diversity
-  theorem, and §8.3's ethSTARK attack ARE NOW READ (§§11, 12, 12b, 12c above).
+  §§2-4's FORMAL PROOFS (the Berlekamp-Welch and Guruswami-Sudan analyses over
+  K = F_q(Z) with the enlarged slack), and §§5.1-5.4's PROOF of Theorem 5.1 (the
+  second-moment analysis of subspace-polynomial coefficients, the Lambda-collisions
+  lemma, Lemma 5.6).  §8.1/§8.2's protocol details are skimmed only.
+  NOW READ: §1.3.3's Siegel's-Lemma mechanism and §1.4.5's STARK framing (§§13-14
+  above); §§6 and 7 (§§11-12); §5's construction and diversity theorem (§12b);
+  §8.3's ethSTARK attack (§12c).
