@@ -1,0 +1,89 @@
+================================================================================
+[Kum52]  Kummer — ÜBER DIE ERGÄNZUNGSSÄTZE ZU DEN ALLGEMEINEN
+         RECIPROCITÄTSGESETZEN  ("Kummer's theorem" on carries)
+================================================================================
+TIER 1 — Spine B.
+ROLE    *** THE_PROOF §2½ names it as the shared error of both distribution laws
+        ("Kummer's theorem is the counting shadow of the slack tax — the same
+        carries, counted on the census instead of the budget"), and §8 names it
+        as "the dictionary (delays = carries)".  It is the exact-valuation
+        companion to Lucas.  Currently uncited. ***
+STATUS  Classical.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@article{Kummer1852,
+  author  = {Ernst Eduard Kummer},
+  title   = {\"Uber die Erg\"anzungss\"atze zu den allgemeinen
+             Reciprocit\"atsgesetzen},
+  journal = {Journal f\"ur die reine und angewandte Mathematik (Crelle)},
+  volume  = {44}, year = {1852}, pages = {93--146},
+}
+MODERN REFERENCE (recommended for a paper): A. Granville, "Arithmetic properties
+of binomial coefficients I", CMS Conf. Proc. 20 (1997), 253-276, §1.
+
+--------------------------------------------------------------------------------
+2. THE STATEMENT
+--------------------------------------------------------------------------------
+KUMMER'S THEOREM.  For a prime p and non-negative integers j <= m:
+    *** v_p( C(m, j) )  =  the NUMBER OF CARRIES that occur when j and m-j are
+        added in base p. ***
+Equivalently, with s_p(.) the base-p digit sum,
+    v_p( C(m,j) )  =  ( s_p(j) + s_p(m-j) - s_p(m) ) / (p-1).
+
+RELATION TO LUCAS.  Lucas says C(m,j) != 0 mod p iff every base-p digit of j is
+<= the corresponding digit of m.  Kummer says the same thing quantitatively:
+ZERO CARRIES <=> digitwise domination <=> C(m,j) is a unit mod p.  Kummer
+measures HOW FAR the digitwise domination fails, in units of carries.
+
+THE p = 2 SPECIALISATION.  v_2(C(m,j)) = s_2(j) + s_2(m-j) - s_2(m), the number
+of carries in the binary addition j + (m-j) = m.
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY
+--------------------------------------------------------------------------------
+From Legendre's formula v_p(m!) = (m - s_p(m))/(p-1) applied to
+C(m,j) = m!/(j!(m-j)!):
+    v_p(C(m,j)) = [ (m - s_p(m)) - (j - s_p(j)) - ((m-j) - s_p(m-j)) ] / (p-1)
+                = ( s_p(j) + s_p(m-j) - s_p(m) ) / (p-1),
+and each carry in the base-p addition reduces the total digit sum by exactly
+p-1.  *** THE WHOLE CONTENT IS THAT A CARRY COSTS EXACTLY ONE p-ADIC DIGIT. ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. It computes the VALUATION only, not the unit part.  For the unit part mod
+      p^k the reference is Granville / the Andrew Granville generalisation of
+      Lucas (Davis-Webb, Anton's congruence).
+  L2. It is about ONE binomial coefficient.  Statements about how many m in a
+      range have a prescribed carry count are separate (Kummer + Delange's
+      theorem on digit sums, or the Cusick-style literature).
+  L3. Nothing about roots of unity, values, or units — it is purely a
+      valuation statement about integers.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * §2½'s claim — "The shared error of both [distribution laws] is CARRIES
+    (Kummer's theorem is the counting shadow of the slack tax — the same carries,
+    counted on the census instead of the budget)" — is a claim of an IDENTITY
+    between two carry counts: the one Kummer counts in the binomial, and the one
+    §7's slack law charges (sigma' = sigma/2 - u).  *** THAT IDENTITY IS THE
+    PAPER'S OWN AND MUST BE PROVED, NOT ASSERTED BY CITING KUMMER.  Kummer
+    supplies one side of it. ***  Be explicit about which side is classical.
+  * §8's "Lucas runs and carry-free renormalization are the same condition in two
+    charts; Kummer is the dictionary (delays = carries)" is exactly the
+    Lucas/Kummer equivalence stated above (zero carries <=> digitwise
+    domination).  That half IS classical and should be cited, not proved.
+  * §8's "Odd rungs pay forced carries (u == a): the bracket-entry rung
+    2^{s-1}+1 pays s-1 of them" is a Kummer computation: adding 1 to 2^{s-1}
+    in a context where the low s-1 digits must clear produces s-1 carries.
+    Writing it as an explicit v_2(C(.,.)) evaluation would make it checkable by
+    any reader in one line, and would replace a measured claim ("rung 3: dust
+    ×≈3, measured") with an arithmetic one.
+  * §10's toolbox entry "Pascal — ... delays ..." should carry Lucas + Kummer.
+  * TERMINOLOGY NOTE FOR THE WRITE-UP: the literature says "carries"; THE_PROOF
+    says "delays", "dust", "slack tax", "forced carries".  A one-line dictionary
+    in the preliminaries (delay = carry; slack = m - a; tax = the p-adic digit a
+    carry costs) will save a referee ten minutes and buy considerable goodwill.
