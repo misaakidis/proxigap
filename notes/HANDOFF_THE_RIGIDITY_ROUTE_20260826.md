@@ -6,6 +6,11 @@ that route from what replaced it, where and why we left it, what the rigidity ro
 proved (including four results from this session), and the one correction that must be applied
 before anything downstream is trusted.
 
+> ### **SUPERSEDED IN PART (2026-08-26).** `notes/HANDOFF_THE_HORIZON_ROUTE_20260826.md` is the
+> operative handoff: it carries the method rules, R499's isometry as the destination, and the
+> R539–R543 results. **§8 of this document (its open list) is superseded there.** §§0–7 below remain
+> valid and are the best account of the arc and of how the program diverged — read them first.
+
 **Read this before `THE_PROOF.md`.** That document is now current on constants (R532–R538) but
 carries a wrong slack coefficient — §7 below.
 
