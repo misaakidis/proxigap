@@ -405,3 +405,272 @@ BIB  @inproceedings{BSCKL22, author = {Eli Ben-Sasson and Dan Carmon and
             [BMNW24] the bounded-depth predecessor of ARC — C34
             ePrint 2026/1489 SwitchFold — C35
             [DP25] the FRI-Binius follow-up — C36
+
+================================================================================
+APPENDIX — [BFRW25] TENSORSWITCH READ PROPERLY  (discharges C37)
+  and the identifications it hands over (C33, C36, [BMMS25a/b])
+================================================================================
+
+--------------------------------------------------------------------------------
+A1. THREE CORRECTIONS TO §6 ABOVE
+--------------------------------------------------------------------------------
+  (i) *** THE HYPOTHESIS IS MUTUAL CORRELATED AGREEMENT, NOT PLAIN CA. ***
+      Theorem 1.1 (informal): "Let C : F^k → F^ℓ be a linear code of rate
+      ρ = k/ℓ, with MUTUAL CORRELATED AGREEMENT (Definition 3.20) and
+      LIST-DECODING (Definition 3.11) up to distance δ ∈ (0,1)".  The abstract's
+      looser "list-decoding and correlated agreement" is the informal phrasing;
+      §3.5 defines Def 3.20 as [ACFY25]'s MCA.  *** SO THE HYPOTHESIS IS THE
+      STRONGER OF THE THREE NOTIONS AND IS EXACTLY [ABF26]'s GRAND MCA
+      CHALLENGE OBJECT.  Correct any citation accordingly. ***
+  (ii) *** δ IS A GEOMETRIC AVERAGE, NOT A SINGLE RADIUS. ***  Theorem 8.5
+      (formal) fixes δ_row ∈ (0, δ(C_row)) and δ_col ∈ (0, δ(C_col)) separately
+      and sets δ := sqrt(δ_row·δ_col); likewise ρ := sqrt(ρ_row·ρ_col).  The
+      query complexity is λ/(−log(1 − δ_row·δ_col)) = λ/(−log(1 − δ²)).  MCA is
+      required "up to distance δ_row" for the ROW code specifically (§2.3).
+  (iii) THE EXACT CLAIM ABOUT OPTIMALITY.  "even just to DISTINGUISH two valid
+      codewords from each other with soundness 2^{-λ}, a verifier has to check
+      λ/δ queries ... Thus, our proof size and verifier time is essentially
+      optimal UP TO A (1/δ + o(1)) FACTOR ... This additional factor stems from
+      the use of TENSOR CODES, WHICH HAVE DISTANCE δ² when using a base code of
+      distance δ.  It seems that NO PROTOCOL USING TENSOR CODES to encode the
+      polynomial can do better than our protocol."  Footnote 4 is explicit:
+      "More precisely, (1/−log(1−δ²) + o(1))·λ.  For convenience, we approximate
+      −log(1−x) ≈ x for small x > 0 throughout the introduction."
+      *** SO THE HEADLINE λ/δ² IS AN APPROXIMATION OF λ/(−log(1−δ²)), AND THE
+      GAP BETWEEN THEM MATTERS AT LARGE δ — WHICH IS PRECISELY THE REGIME A
+      BETTER PROXIMITY RESULT WOULD REACH.  QUOTE THE EXACT FORM. ***
+
+--------------------------------------------------------------------------------
+A2. THEOREM 1.1's FULL EFFICIENCY LEDGER (n = k², |F| = 2^λ·poly(n))
+--------------------------------------------------------------------------------
+      Commitment time            (τ(1/ρ² + 1/ρ) + 3)·n + (λn)^{0.5+o(1)}  ≈ (τ/ρ²)n
+      Opening time               6n + (λn)^{0.5+o(1)}                      ≈ 6n
+      Commitment oracle length   (1/ρ²)·n + (λn)^{0.5+o(1)}
+      Proof oracle length        (λn)^{0.5+o(1)}   ≪ n
+      Round complexity           O(log λ)
+      Number of oracles          O(log log n)
+      *** QUERY COMPLEXITY       (1/(−log(1−δ²)) + o(1))·λ ***
+      Verification time          O(λ log n)
+      Non-oracle communication   O(λ + log n) field elements
+  REMARK 1.3 (the base/extension split, and it is the paper's second headline).
+  "In TensorSwitch, the prover's EXTENSION FIELD multiplications are dominated by
+  6n.  Moreover, extension field encoding/committing is only performed on data of
+  total size (λn)^{0.5+o(1)}.  IN CONTRAST, ALL PRIOR HASH-BASED PCSs WITH
+  POLYLOGARITHMIC PROOF SIZE REQUIRE EXTENSION FIELD ENCODING/COMMITTING ON DATA
+  OF TOTAL SIZE Ω̃(n)."
+  *** THIS IS THE SMALL-FIELD PROBLEM FROM THE PROVER SIDE, AND IT IS THE SAME
+  BASE-VS-EXTENSION SPLIT THAT [FS25]/[BCFW25] ANALYSE FROM THE SOUNDNESS SIDE.
+  Two independent reasons the base field is the parameter that matters. ***
+
+  TABLE 1 (their comparison, up to lower-order terms; F = field mults,
+  F+ = additions, H = hashes, MP = Merkle paths):
+      Brakedown          25.5n F, 2n H     | O(n) F        | O(sqrt(λn)) F
+      Blaze              8n F+, 4n H       | O(n) F, O(n) H| O_δ(λ log²n) MP
+      FRI                log(n)/ρ·n F, n/ρ H | O(n) F,O(n) H| O_δ(λ log n) MP
+      WHIR               log(n)/ρ·n F, n/ρ H | Õ(n) F,O(n) H| O_δ(λ log log n) MP
+      TensorSwitch (RS)  log(n)/ρ²·n F, n/ρ H| 6n F, (λn)^{0.51} H
+                                             | *** λ/(−log(1−δ²)) MP ***
+      TensorSwitch (Blaze) 42n F+, 3n F, 16n H | 6n F, (λn)^{0.51} H | 19λ MP
+  Instantiations: Brakedown at τ = 14.8, ρ = 0.58; Blaze at τ = 2, ρ = 1/4,
+  *** "we assume CORRELATED AGREEMENT UP TO DISTANCE δ = 0.19" ***.
+  ==> A PUBLISHED TABLE IN WHICH ONE COLUMN IS A FUNCTION OF δ AND ANOTHER ROW'S
+      NUMBER IS AN EXPLICIT ASSUMPTION ABOUT δ.  THIS IS THE CLEANEST ARTEFACT
+      IN THE CORPUS FOR "WHAT A PROXIMITY RESULT IS WORTH".
+
+--------------------------------------------------------------------------------
+A3. §2.3's TWO ROUNDS OF OUT-OF-DOMAIN SAMPLING, AND FOOTNOTE 12
+--------------------------------------------------------------------------------
+  The straw men (already recorded in §6 above) fail because beyond unique
+  decoding there may be exponentially many choices of G and many of M.  Two
+  rounds of out-of-domain sampling [BGKS20] fix both, and the tool is:
+  LEMMA 3.19 (out-of-domain sampling, specialised).  For C : F^k → F^ℓ with k a
+  power of two, f : [ℓ] → F, δ ∈ [0,1],
+        Pr_{ζ ← F^{log k}}[ ∃ distinct u_1,u_2 ∈ Λ(C,f,δ) : m̂_1(ζ) = m̂_2(ζ) ]
+              <=  (|Λ(C,δ)|²/2)·(log k)/|F|.
+    PROOF: Schwartz–Zippel per pair, union bound over C(|Λ|,2) <= |Λ|²/2 pairs. □
+    *** THE LIST SIZE ENTERS **SQUARED**.  Every earlier entry in this corpus
+    that says "out-of-domain sampling costs ℓ(θ)/|F|" is quoting the FRI/S-two
+    shape; TENSORSWITCH'S IS ℓ(θ)²/|F| BECAUSE IT NEEDS *ALL PAIRS* TO SEPARATE,
+    NOT JUST THE TRUE ONE TO BE PINNED.  A quadratic list-size dependence is a
+    materially stronger demand on the Grand List-Decoding Challenge. ***
+  §2.3 sets t := λ/(−log(1 − δ_row·δ_col)) repetitions, and requires C to
+  "exhibit proximity gaps (with MUTUAL CORRELATED AGREEMENT [ACFY25]) up to
+  distance δ_row".
+  REMARK 2.2 (query optimisation): send `ood` as a LINEAR oracle rather than a
+  point oracle, incurring t linear queries instead of t point queries; since
+  ood ∈ C when honest, it suffices to send its decoding.
+
+  *** FOOTNOTE 12 — A COMPACT, CITABLE STATEMENT OF THE WHOLE FIELD'S STATUS,
+  WITH A LINK TO THE PRIZE: "Loosely speaking, it is known that GENERAL CODES
+  exhibit proximity gaps up to the so-called 'ONE-AND-A-HALF JOHNSON BOUND'
+  [BGKS20; GKL24; Zei24].  For REED–SOLOMON codes, δ_row may be ARBITRARILY
+  CLOSE TO THE JOHNSON BOUND (albeit with a larger error) [BCIKS20].  For many
+  codes, it seems reasonable to CONJECTURE that δ_row can be close to the
+  minimal distance, ALTHOUGH THIS IS NOT NECESSARILY TRUE [BGKS20; DG25].  See
+  also https://proximityprize.org." ***
+  ==> ONE FOOTNOTE THAT NAMES THE 1.5-JOHNSON TIER, THE JOHNSON TIER, THE
+      CONJECTURAL TIER, ITS KNOWN FAILURE, AND THE PRIZE.  If the paper needs a
+      single citation for "this is the live question and here is who cares",
+      this is a strong candidate.
+
+--------------------------------------------------------------------------------
+A4. §2.5 — ROUND-BY-ROUND SECURITY, AND A PARALLEL-REPETITION TRAP
+--------------------------------------------------------------------------------
+  Lemma A.1: combining a polynomial IOP with an interactive oracle PCS yields an
+  IOP, compilable to a hash-based SNARG [Kil92; Mic00; BCS16].  "This
+  transformation requires the IOP to satisfy STATE-RESTORATION security
+  [BCS16; CY24]; in this paper, we focus on the STRONGER, MORE CONVENIENT NOTION
+  OF ROUND-BY-ROUND SOUNDNESS [CCHLRR18]."
+  *** NEW NOTION: ROUND-BY-ROUND BINDING.  "The commitment phase is NOT
+  COMPARABLE TO AN IOP, so the notion of round-by-round soundness is not
+  applicable.  We introduce the notion of ROUND-BY-ROUND BINDING, which is a
+  natural analogue" (§4).  The opening phase is an ordinary IOP. ***
+
+  *** THE TRAP, AND IT IS WORTH KNOWING GENERALLY: "PARALLEL REPETITION REDUCES
+  THE ROUND-BY-ROUND SOUNDNESS ERROR IN A SUB-OPTIMAL WAY (see [CCHLRR18,
+  Proposition 5.5] and [AFK23, Theorem 5]).  In particular, since the spot check
+  has TWO ROUNDS of interaction, THE NUMBER OF REPETITIONS t NEEDS TO BE DOUBLED
+  (from what is required to achieve standard soundness) to achieve
+  round-by-round soundness error 2^{-λ}." ***
+  THEIR FIX: over-sample s = Õ(λ) columns instead of t; a random column is bad
+  with probability δ_row, so by Chernoff a random s-subset contains a
+  (δ_row − o(1))-fraction of bad columns; after the prover sends the col_i
+  oracles, the verifier SUBSAMPLES (1+o(1))·t indices for the spot check.
+  ==> *** A FACTOR-OF-TWO IN QUERY COUNT THAT IS INVISIBLE IF ONE ONLY PROVES
+      STANDARD SOUNDNESS.  ANY PARAMETER TABLE DERIVED FROM A PLAIN-SOUNDNESS
+      ANALYSIS OF A TWO-ROUND SPOT CHECK IS OFF BY 2× UNDER RBR.  Relevant to
+      _tables/TABLE_3 and to any query-count claim. ***
+
+  KNOWLEDGE SOUNDNESS.  "When the code C has an efficient error-tolerant (list)
+  decoder, as is the case for Reed-Solomon codes [GS99], we further prove that
+  our protocols have ROUND-BY-ROUND KNOWLEDGE SOUNDNESS [BCFW25]; assuming the
+  PIOP also satisfies this notion, the resulting hash-based SNARG has
+  STRAIGHTLINE knowledge soundness in the ROM."  [fn 15: only the COLUMN code
+  needs an efficient decoder, for a tensor of different codes.]
+  *** "In the case where C is NOT known to have an efficient error-tolerant
+  decoder, WE DO NOT KNOW HOW TO OBTAIN A STRAIGHTLINE EXTRACTOR.  On the other
+  hand, we believe that our protocols satisfy certain notions of REWINDING
+  knowledge soundness [BMMS25a]; we leave proving this to future work." ***
+  ==> A LIST *DECODER*, NOT JUST A LIST *BOUND*, IS WHAT BUYS STRAIGHTLINE
+      EXTRACTION.  That is a distinct requirement from either Grand Challenge,
+      and it is another reason Reed–Solomon is hard to replace.
+
+--------------------------------------------------------------------------------
+A5. §1.2's RELATED-WORK TAXONOMY — THE BEST MAP OF THE RING IN PRINT
+--------------------------------------------------------------------------------
+  IOPs FOR RS CODES.  FRI [BBHR18], [ZCF24], [ACFY24], [ACFY25].  State of the
+    art query complexity O(λ log log n).  Two downsides: quasilinear prover
+    (Reed–Solomon), and Ω̃(n) extension-field encoding/committing, "This stems
+    from the use of 'FOLDING' REDUCTIONS, which reduce a statement of size n to
+    a statement, OVER THE EXTENSION FIELD, of size at most n/polylog(n)."
+  IOPs FOR INTERLEAVED CODES.  Ligero [AHIV23], [GLSTW23].  Linear prover; the
+    PCS prover "does not encode or commit to any extension field elements"; but
+    proof size O(sqrt(λn)), not polylogarithmic.
+  CODE-SWITCHING.  Blaze [BCFRRZ25] and [BMMS25a; NA25] "employ CODE SWITCHING
+    [RR24] to achieve polylogarithmic proof sizes while maintaining linear
+    prover time.  The state-of-the-art query complexity is O(λ log log n)
+    [BMMS25a].  However, these techniques lead to Ω̃(n) extension field
+    encoding/committing costs."
+  WRAPPING.  Always possible to wrap Ligero proofs in a hash-based SNARG
+    [XZS22] (+ [CBBZ23; HS24] fixing soundness issues in the original).
+    *** "Note that WRAPPING IS NOT PROVABLY SECURE IN THE ROM, since it requires
+    NON-BLACK-BOX USE OF THE UNDERLYING HASH FUNCTION." ***
+  IOPs FOR TENSOR CODES.  Ligero++ [BFHVXZ20] is the direct ancestor; its query
+    complexity is Ω(λ²·log n) "and at least Ω(λ²) seems inherent to their
+    approach".  TensorSwitch uses ALMOST-SQUARE tensors of ARBITRARY linear
+    codes and gets O(λ).
+  THEORETICAL.  [ACY23] O(log log n) rounds and queries but only inverse-
+    polynomial soundness; [MZ25] improves the soundness error to negligible with
+    effectively O(λ) queries, "however, the construction is only instantiable
+    with large statements, due to large constants."
+
+  *** AND THE MOTIVATION, WHICH NAMES THE FUNDER: "most practical deployments
+  compress a hash-based SNARG proof by 'WRAPPING' it in a group-based SNARG
+  [Sta21] ... it adds latency to proof generation, incurs non-native field
+  arithmetic emulation, REMOVES ANY PLAUSIBLE POST-QUANTUM SECURITY, and
+  typically requires a trusted setup for the outer SNARG.  For this reason, THE
+  ETHEREUM FOUNDATION RECENTLY PUT OUT A CALL TO BUILD PROOF SYSTEMS THAT ARE
+  SOLELY HASH-BASED AND DO NOT REQUIRE WRAPPING [Gol25]." ***
+      @misc{Gol25, author = {Sophia Gold}, title = {Shipping an {L1} {zkEVM} #1:
+        Realtime Proving}, year = {2025},
+        url = {https://blog.ethereum.org/2025/07/10/realtime-proving}}
+  ==> THE SAME FOUNDATION RUNS THE PROXIMITY PRIZE.  Wrapping is the escape
+      hatch that a better δ would make unnecessary, and it is the escape hatch
+      that costs post-quantum security.  *** THAT IS A ONE-SENTENCE CONNECTION
+      BETWEEN THE PRIZE, THE COMMITMENT LAYER, AND QUANTUM SECURITY. ***
+
+--------------------------------------------------------------------------------
+A6. IDENTIFICATIONS HANDED OVER BY THIS ENTRY
+--------------------------------------------------------------------------------
+  *** C33 DISCHARGED (identification).  CODE-SWITCHING IS:
+      @article{RR25, author = {Noga Ron-Zewi and Ron D. Rothblum},
+        title = {Proving as Fast as Computing: Succinct Arguments with Constant
+                 Prover Overhead}, journal = {J. ACM}, volume = {72}, number = {2},
+        pages = {15:1--15:54}, year = {2025}, doi = {10.1145/3721477}}
+      Blaze cites it as "Ron-Zewi and Rothblum, JACM 2024"; TensorSwitch cites
+      it as [RR24] in text and [RR25] in the bibliography.  SAME PAPER. ***
+
+  *** C36 DISCHARGED, AND IT CORRECTS A FILENAME IN THIS CORPUS.  There are
+  THREE Diamond–Posen papers, and the local PDF is mislabelled:
+      [DP24a] "Proximity Testing with Logarithmic Randomness",
+              IACR Communications in Cryptology 1.1 (2024).
+      [DP24b] "Polylogarithmic Proofs for Multilinears over Binary Towers",
+              ePrint 2024/504.   *** THIS is FRI-Binius. ***
+      [DP25]  "Succinct Arguments over Towers of Binary Fields", EUROCRYPT 2025
+              (= ePrint 2023/1784).
+  refs/lit/_pdf/dp24_fri_binius.pdf IS ePrint 2023/1784, i.e. [DP25] "Succinct
+  Arguments over Towers of Binary Fields" — NOT FRI-Binius.  §7 above describes
+  the right paper under the wrong key; read [DP24] there as [DP25], and treat
+  FRI-Binius ([DP24b], ePrint 2024/504) as still unfetched — C36b. ***
+
+  *** [BMMS25a/b] IDENTIFIED (they appeared in the earlier scope list with no
+  bib data):
+      @misc{BMMS25a, author = {Anubhav Baweja and Pratyush Mishra and
+        Tushar Mopuri and Matan Shtepel}, title = {{FICS} and {FACS}: Fast
+        {IOPPs} and Accumulation via Code-Switching},
+        howpublished = {Cryptology ePrint Archive, Report 2025/737}, year = {2025}}
+      @misc{BMMS25b, author = {Anubhav Baweja and Pratyush Mishra and
+        Tushar Mopuri and Matan Shtepel}, title = {Query-Optimal {IOPPs} for
+        Linear-Time Encodable Codes},
+        howpublished = {Cryptology ePrint Archive, Paper 2025/1588}, year = {2025}}
+  [BMMS25a] holds the state-of-the-art O(λ log log n) query complexity in the
+  code-switching family, and is the source of the REWINDING knowledge-soundness
+  notion TensorSwitch defers to.  See C44. ***
+
+  OTHER KEYS WORTH RECORDING FROM THIS BIBLIOGRAPHY:
+      [RR25]      = code-switching (above)
+      [HJRRR25]   Hemo, Jue, Rabinovich, Roh, Rothblum, "Jagged Polynomial
+                   Commitments (or: How to Stack Multilinears)", ePrint 2025/917
+      [RRR21]     Reingold, Rothblum, Rothblum, SICOMP 50(3) (2021)
+      [BCFW25]    the source of ROUND-BY-ROUND KNOWLEDGE SOUNDNESS as used here
+                   — already in this corpus as bcfw25_linear_time_accumulation.txt
+
+--------------------------------------------------------------------------------
+A7. WHAT THIS ADDS FOR THE PAPER
+--------------------------------------------------------------------------------
+  T1. *** THE HYPOTHESIS IS MCA AND THE LIST SIZE ENTERS SQUARED.  Both are
+      STRONGER demands than the loose reading in §6 above.  If the paper quotes
+      TensorSwitch as the "what is δ worth" citation — and it should — quote
+      Theorem 1.1's actual hypotheses (Def 3.20 MCA + Def 3.11 list decoding)
+      and Lemma 3.19's |Λ(C,δ)|²·log k/|F|. ***
+  T2. THE EXACT QUERY FORMULA IS λ/(−log(1−δ²)), NOT λ/δ².  The approximation is
+      the authors' own convenience and it is stated as such in footnote 4.  At
+      δ = 0.19 (their Blaze instantiation) the difference is small; near the
+      Johnson or Elias radius it is not.
+  T3. FOOTNOTE 12 IS THE SINGLE BEST ONE-SENTENCE MAP OF THE PROXIMITY-GAP
+      LANDSCAPE WRITTEN BY OUTSIDERS, AND IT LINKS TO THE PRIZE.
+  T4. §2.5's PARALLEL-REPETITION TRAP IS A GENERAL WARNING: a two-round spot
+      check needs 2× the repetitions under RBR versus plain soundness
+      ([CCHLRR18, Prop 5.5], [AFK23, Thm 5]).  Any query count in this corpus
+      derived from a plain-soundness argument should be checked against it.
+  T5. STRAIGHTLINE EXTRACTION NEEDS AN EFFICIENT LIST *DECODER*, not a list
+      *bound* — a third requirement beyond the two Grand Challenges, and one
+      Reed–Solomon uniquely satisfies ([GS99]).  Worth a sentence: it is part of
+      why the field cannot simply switch codes.
+  T6. *** THE WRAPPING ARGUMENT IS THE BRIDGE TO QUANTUM.  Deployments wrap
+      hash-based proofs in group-based SNARGs to shrink them, which "REMOVES ANY
+      PLAUSIBLE POST-QUANTUM SECURITY", and the Ethereum Foundation has called
+      for systems that do not need wrapping [Gol25].  A better δ shrinks the
+      hash-based proof directly and removes the reason to wrap.  THAT IS A
+      DIRECT, CITABLE LINK FROM THE PROXIMITY PRIZE TO POST-QUANTUM SECURITY,
+      and it does not require any quantum coding theory to state. ***
