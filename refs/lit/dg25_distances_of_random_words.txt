@@ -1,0 +1,222 @@
+================================================================================
+[DG25]  Diamond, Gruen — ON THE DISTRIBUTION OF THE DISTANCES OF RANDOM WORDS
+================================================================================
+TIER 1 — Spine A.
+ROLE    The COVERING / RANDOM-WORD refutation of Conjecture 8.4, with sharp new
+        combinatorial estimates for Hamming-ball volumes and their intersections.
+        Its Theorem 2.5 — err(C,z) >= ((q-1)/q) Pr_u[d(u,C) <= z] — is the
+        cleanest statement in the literature of the information-theoretic floor
+        on proximity error, and it is DOMAIN-INDEPENDENT and
+        CHARACTERISTIC-INDEPENDENT.  Also gives a concrete-security table for the
+        four deployed rates.
+STATUS  Abstract, §1 (incl. §§1.1-1.5) read in full; Thms 2.5, 3.10, 3.16, 4.14
+        and Conjecture 5.1 located; §§2-5 proofs not read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-2010.pdf
+        Authors: Benjamin E. Diamond (unaffiliated), Angus Gruen (Zero Latency Labs)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{DG25,
+  author       = {Benjamin E. Diamond and Angus Gruen},
+  title        = {On the Distribution of the Distances of Random Words},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/2010},
+  year         = {2025},
+}
+The literature also cites [DG25a,b] / [DG24]; [BCHKS25] §1.5 records that
+Diamond-Gruen "disprove Conjecture 1.2 for tau < 1 and a stronger for-all-tau
+version".  [KKH26] notes DG25 produced a near-capacity counterexample
+CONCURRENTLY with [CS25] "yet they did not connect their techniques with the
+information-theoretic limit."
+
+--------------------------------------------------------------------------------
+2. NOTATION (this paper's — ABSOLUTE, not relative)
+--------------------------------------------------------------------------------
+Works in the ABSOLUTE setting: absolute distances and radii.
+  n block length, k message length, q alphabet size, z the ball radius,
+  d = n-k+1 the (MDS) distance, R the covering radius.
+  *** h := n - k - z  is the SHORTFALL: the difference between the covering
+  radius and the ball radius. ***
+  rho := k/n and eta := (n-k-z)/n = h/n are the relative counterparts.
+  err(C,z) is the proximity-gap "false witness bound".
+  B_q(0,z) the Hamming ball;  P(n,q,z) := |B_q(0,z)|/q^n.
+
+--------------------------------------------------------------------------------
+3. THE WORK
+--------------------------------------------------------------------------------
+ABSTRACT, in substance: "For each positive integer c*, we construct an infinite
+sequence of Reed-Solomon codes C subset F_q^n, together with ball radii z, for
+which the proportion of F_q^n collectively covered by the radius-z Hamming balls
+decays asymptotically MORE SLOWLY than n^{c*}/q does. ... Our result proves that
+the capacity conjecture of Ben-Sasson, Carmon, Ishai, Kopparty and Saraf
+(J. ACM '23) is FALSE.  Our code families' relative rates converge to 0 and their
+relative radii converge to 1. ... Our work shows that many deployed SNARKs may be
+less secure than they were formerly — optimistically — assumed to be."
+
+THE CONJECTURE REPRODUCED (their Conjecture 2.2, = [BCIKS20] Conj 8.4 in absolute
+form): there exist c_1, c_2 such that for each RS code C = RS_{F_q}[n,k] and each
+z in {0,...,n-k-1},
+    err(C,z)  <=  (1/q) * n^{c_2} / (rho * eta)^{c_1},   rho := k/n, eta := (n-k-z)/n.
+
+*** THE SCOPE OF THE RESULT.  "Our result applies to ALL Reed-Solomon codes, over
+ALL characteristics, and ALL DOMAINS.  In fact, we use only the property of
+Reed-Solomon codes whereby for each n, each prime power q >= n, and each message
+length k, an [n,k,d]-code C subset F_q^n exists and is MDS.  Our result applies to
+all code families for which this property is true." ***  This is why [DG25] bites
+where the algebraic constructions cannot: it needs no domain structure at all.
+
+--------------------------------------------------------------------------------
+4. THE KEY THEOREM FOR ANY delta* CLAIM
+--------------------------------------------------------------------------------
+THEOREM 2.5.  "If C features proximity gaps with respect to the proximity
+parameter z in {0,...,R-1} and the false witness bound err(C,z), then
+    *** err(C,z)  >=  ((q-1)/q) * Pr_{u <- F_q^n}[ d(u,C) <= z ]. ***"
+  I.e. THE PROXIMITY ERROR CANNOT BE MUCH LESS THAN THE PROBABILITY THAT A
+  UNIFORMLY RANDOM WORD IS z-CLOSE TO THE CODE.  In [ABF26]'s restatement
+  (Lemma 4.20): for any linear code and delta below the covering radius,
+  eps_ca(C,delta) >= ((q-1)/q) Pr_{u <- F^n}[Delta(u,C) <= delta].
+  *** THIS IS THE ENGINE OF BOTH [DG25]'s AND [CS25]'s LOWER BOUNDS, and it links
+  the CA attack radius to the Elias count. ***
+  Combined with [ABF26] Fact 4.5 (eps_pg <= eps_ca <= eps_mca), it is a lower
+  bound on eps_mca as well.
+
+--------------------------------------------------------------------------------
+5. METHODOLOGY — the estimates, and the heuristic that drives them
+--------------------------------------------------------------------------------
+THE BALL-VOLUME ESTIMATE.
+    |B_q(0,z)|  ~  e^{-n/q} * n^{n-z} * q^z / (n-z)!,
+  hence  P(n,q,z) := |B_q(0,z)|/q^n  ~  e^{-n/q} (n/q)^{n-z} / (n-z)!.
+THEOREM 3.10 gives the sharp version:
+    |B_q(0,z)| = sqrt(n/z) * n^{n-z} * q^z * e^{-((n-z)^2/n - z)/q} / (n-z)! * (controllers).
+  *** For certain n, q, z this estimate is SHARPER THAN THE CLASSICAL,
+  ENTROPY-BASED ONE, and — more importantly — it is CONTROLLABLE: the ratio
+  between it and the ground truth can be driven arbitrarily close to 1. ***
+  Example 3.11 tabulates its accuracy (q = 365, n = 23) against the entropy-based
+  lower and upper bounds; it sharpens as z -> n.
+THEOREM 3.16 handles the mass in INTERSECTIONS of two or more Hamming balls, for
+  MDS codes and radii z in {n/2, ..., d}.
+
+THE FIRST-ORDER (DISJOINTNESS) HEURISTIC.  Assuming balls around distinct
+codewords are disjoint,
+    Pr_{u}[d(u,C) <= z]  ~=  (|C|/q^n) * |B_q(0,z)| = |C| * P(n,q,z)
+                          ~   e^{-n/q} * n^{k+h} * q^{-h} / (k+h)!.            (1)
+  Sanity check: at k = 1, h = 1 this IS THE BIRTHDAY PARADOX (n^2/q), and for
+  n = 23, q = 365 it gives 0.68 against the true 0.507.
+
+THE SECOND-ORDER (INDEPENDENCE) HEURISTIC — the actual engine.  Instead of
+disjointness, assume the indicators X_v(u) = 1[u in B_q(v,z)] are INDEPENDENT:
+    Pr[exists v : X_v = 1] = 1 - (1 - P)^{|C|}
+                           = |C| P - (|C|^2/2) P^2 + (|C|^3/3!) P^3 - ...
+  The birthday case converges rapidly: 0.680, 0.449, 0.501, 0.492 -> ~0.494
+  against the truth 0.507 (the residual error is in the BALL estimate, not the
+  independence assumption).
+  *** THE PAPER PROVES THAT THE SECOND-ORDER TRUNCATION IS A GENUINE LOWER BOUND
+  for judiciously chosen n, q, z, k:
+      Pr_u[d(u,C) <= z]  >=  |C| P(n,q,z) - (|C|^2/2) P(n,q,z)^2. ***
+
+THE CONSTRUCTION (§1.4).  Fix q = n^{c*+1}, write k = A*h for a tunable constant
+A, and (A+1)h = eps*n.  Stirling then gives, in base-n logarithms, an inequality
+that FAILS for
+    A := (c* + E(eps,n))/(1 - E(eps,n))  ~  c* + 1/log_n(e/eps),
+    E(eps,n) := log_n(2 pi eps)/(2 eps n) + log_n(e)/(12(eps n)^2) - log_n(e/eps) + 1.
+THEOREM 4.14.  For each integer c* >= 2 there is an infinite sequence of block
+lengths n, alphabets q(n), message lengths k(n) and radii z(n) such that each MDS
+[n,k,d]-code C subset F_q^n satisfies err(C,z) > n^{c*}/q.
+*** Theorem 4.14 shows Conjecture 2.2 is FALSE. ***
+REMARK 4.2 records that the argument critically leverages f(n)^2 = o(n), so the
+technique "seems to work in general only when k and h grow like o(sqrt n)".
+
+--------------------------------------------------------------------------------
+6. §1.5 — CONCRETE FAILURE CASES, and the query-count table
+--------------------------------------------------------------------------------
+The illuminating question: for which q, n, k, z is err(C,z) ~ Pr_u[d(u,C)<=z] ~ 1?
+Using (1) with k >> h and solving for the relative shortfall eta:
+    *** eta  ~  log_2(e/rho) * rho / log_2(q).                                 (3) ***
+  "Each proximity parameter whose distance away from 1 - rho falls beneath this
+  very eta is liable to induce ball radii that ALL-BUT FILL THE SPACE, and so
+  cause proximity gaps to fail."
+For b bits of security one must make  -b / log_2(rho + eta)  queries.        (4)
+Substituting (3) into (4) and taking log_2 q = 128, b = 100, the paper tabulates:
+
+  Regime            Unique Decoding      List Decoding   Random Words                Capacity
+  Queries           -100/log_2((1+rho)/2) -100/log_2(sqrt rho) -100/log_2(rho + log_2(e/rho) rho/log_2 q)  -100/log_2(rho)
+  rho = 1/2         240.94                200.00          102.80                      100.00
+  rho = 1/4         147.48                100.00           50.98                       50.00
+  rho = 1/8         120.47                 66.67           33.89                       33.33
+  rho = 1/16        109.58                 50.00           25.38                       25.00
+  rho = 1/32        104.65                 40.00           20.29                       20.00
+
+*** THIS IS THE "RANDOM WORDS" COLUMN: the query count achievable if one could
+work at the radius where random words become close — i.e. the practical value of
+the whole prize — and it is within ~3% of the capacity column at every rate. ***
+
+§5 — THE PROPOSED AMENDMENT.  CONJECTURE 5.1: restrict the capacity conjecture to
+code families whose RELATIVE RATES AND RELATIVE SHORTFALLS ARE BOUNDED BELOW BY
+POSITIVE CONSTANTS, predict an error of the shape err(C,z) = K n^c/q with K, c
+depending on rho and eta (NOT universal), and require n larger than some
+unspecified constant (Remark 5.2 — a measure that protects the amendment against
+this paper's own results).
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. THE COUNTEREXAMPLE FAMILIES ARE "RATHER UNREALISTIC CODES", in the authors'
+      own words: relative rates -> 0 and relative radii -> 1, with both k = o(n)
+      and h = o(n) (and the technique works only for k, h ~ o(sqrt n),
+      Remark 4.2).  THEY DO NOT DIRECTLY REFUTE ANYTHING AT A FIXED RATE
+      rho in {1/2,1/4,1/8,1/16}.
+  L2. Theorem 2.5 bounds err (the proximity-gap error) from below; it says
+      nothing about eps_mca from above, so it yields no delta*.
+  L3. §1.5's concrete-failure discussion is explicitly HEURISTIC ("our approach
+      HINTS that the capacity conjecture likely fails even in settings of
+      real-world interest"); the proved statements are asymptotic (Thm 4.14).
+  L4. The paper is asymptotic in orientation; the sharp estimates (Thms 3.10,
+      3.16) are stated with "controller expressions" that must be tracked to make
+      any finite-n claim rigorous.
+  L5. [KKH26]'s criticism: DG25 "did not connect their techniques with the
+      information-theoretic limit" (the Elias radius), which [CS25] did.
+
+--------------------------------------------------------------------------------
+8. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+*** THEOREM 2.5 IS THE FLOOR EVERY delta* CLAIM MUST CLEAR, AND IT IS STATED IN
+THE_PROOF'S OWN COORDINATE. ***  THE_PROOF's shortfall a* IS [DG25]'s h = n-k-z
+exactly.  So Theorem 2.5 reads: at radius delta* = 1 - rho - a*/n, the MCA error
+is at least ((q-1)/q) Pr_u[d(u,C) <= delta* n], and formula (1) evaluates that
+probability in closed form as ~ e^{-n/q} n^{k+a*}/((k+a*)! q^{a*}).  THE PAPER
+SHOULD EVALUATE THAT EXPRESSION AT EACH MENU ROW AND REPORT IT.  It is one line
+of arithmetic, it is the first thing a referee will compute, and reporting it
+first is far stronger than having it produced in review.  ([ABF26] Table 9 is the
+same ceiling computed by the survey's authors, at rho = 1/2, in the deployed
+field — quote both.)
+
+EQUATION (3) IS THE COMPETING PREDICTION FOR THE DEFICIT, IN CLOSED FORM.
+  [DG25] (3):        eta*  ~  rho log_2(e/rho) / log_2 q          — set by the FIELD
+  [CS25] Claim 1:    deficit <= 1/log_2 q                          — set by the FIELD
+  THE_PROOF §9:      a*/n   ~  H/A,  A = log_2(eps*|F|)            — set by the BUDGET
+THREE DIFFERENT FUNCTIONAL FORMS FOR THE SAME QUANTITY.  A table of all three at
+rho in {1/2,1/4,1/8,1/16}, n = 2^20, log_2|F| in {186, 255}, IS THE SINGLE MOST
+INFORMATIVE OBJECT THE PAPER CAN CONTAIN.  Note that [DG25]'s (3) carries a
+rho-dependence that THE_PROOF's a* does not (THE_PROOF's a* is rate-independent,
+since s* = ceil(log_2(H n / A)) has no rho in it) — that structural difference
+should be addressed head-on, since it is visible at a glance.
+
+THE §1.5 QUERY TABLE IS THE BEST AVAILABLE STATEMENT OF WHAT THE PRIZE IS WORTH.
+"Random Words" 102.80 queries vs "List Decoding" 200.00 at rho = 1/2 is the
+factor-of-two argument-size claim, quantified, by a third party.  Cite it in the
+introduction instead of (or alongside) [ABF26] §6.4's 64-vs-128 bits.
+
+THE SECOND-ORDER INCLUSION-EXCLUSION IS THE PUBLISHED PRECEDENT FOR
+"THE CENSUS IS THE ERROR".  THE_PROOF §2¾ claims Bad(L) = image(S |-> gamma_S) —
+an exact census equals the error.  [DG25] computes the analogous quantity by
+inclusion-exclusion over ball intersections and proves the two-term truncation is
+a lower bound.  Both are "count the configurations, that IS the error".  A
+sentence placing §2¾ against Theorem 2.5 + the second-order bound tells the
+reader precisely what is claimed to be new: an EQUALITY where [DG25] has a
+one-sided estimate, and a count of GAPPED LOCATORS where [DG25] counts BALLS.
+
+CONJECTURE 5.1 IS THE HYPOTHESIS UNDER WHICH THE PRIZE IS STILL WELL-POSED.
+[DG25]'s amendment restricts to families with rate and relative shortfall bounded
+below by constants.  The prize's menu (fixed rho, fixed n = 2^20) is exactly such
+a family.  Citing Conjecture 5.1 is the cleanest way to say "the refutations do
+not apply at the prize's parameters, and here is the published statement of why."

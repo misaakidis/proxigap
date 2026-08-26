@@ -1,0 +1,228 @@
+================================================================================
+[GG25]  Goyal, Guruswami — OPTIMAL PROXIMITY GAPS FOR SUBSPACE-DESIGN CODES AND
+        (RANDOM) REED-SOLOMON CODES
+================================================================================
+TIER 1 — Spine A.
+ROLE    The first codes with proximity gaps EXCEEDING 1 - sqrt(R): folded RS,
+        univariate multiplicity, random linear, random LDPC, AEL-based, and
+        RANDOM-DOMAIN RS all reach delta -> 1 - R, with MCA, over fields only
+        LINEAR in n.  Introduces LINE-/CURVE-DECODABILITY, which [ABF26] names
+        as a concrete route into the Grand MCA Challenge.
+        *** It is also the sharpest statement of what the prize's code LACKS:
+        every family it reaches is either folded (bigger alphabet) or random
+        (unstructured domain).  The unfolded RS code on a SMOOTH domain is
+        exactly the gap left behind. ***
+STATUS  Abstract, §1 (Introduction, §1.1 Our results, §1.2 Overview) read in
+        full; §§2-5 proofs not read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-2054.pdf   (March 2026 on the title page)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{GG25,
+  author       = {Rohan Goyal and Venkatesan Guruswami},
+  title        = {Optimal Proximity Gaps for Subspace-Design Codes and
+                  (Random) {Reed--Solomon} Codes},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/2054},
+  year         = {2025},
+}
+Affiliations: Goyal (MIT), Guruswami (Simons Institute / UC Berkeley).
+Note the key is [GG25] but the PDF title page reads March 2026.
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+Abstract, in substance: "most codes in the literature that have been shown to
+achieve list-decoding capacity ... exhibit proximity gaps for delta < 1 - R."
+This includes FOLDED RS [GR08], UNIVARIATE MULTIPLICITY codes [GW13a, Kop14],
+RANDOM LINEAR codes [AGG+25], and RANDOM RS codes [BGM23, AGG+25].
+The previous best for all these families, due to [GCXK25], only reached 1 - sqrt(R).
+
+Two headline features the paper stresses:
+  (a) THE FIELD SIZE IS ONLY LINEAR IN THE BLOCK LENGTH, where [BCIKS20]'s
+      Johnson-radius proof required a QUADRATIC field size;
+  (b) the analysis AVOIDS THE HEAVY ALGEBRAIC MACHINERY (function fields, Hensel
+      lifting, Guruswami-Sudan interpolants) of the previous works.
+It establishes not just proximity gaps but CORRELATED AGREEMENT and MUTUAL
+correlated agreement.
+
+DEFINITION 1.1.  An F-additive code C subset Sigma^n has (delta, err)-PROXIMITY
+GAP (for lines) if for all u_0, u_1 in Sigma^n:
+    Pr_{alpha in F}[ Delta(u_0 + alpha u_1, C) <= delta ] > err
+    ==>  Delta(u_0 + alpha u_1, C) <= delta for ALL alpha in F.
+
+THEOREM 1.2 (OPTIMAL PROXIMITY GAPS FOR FOLDED RS).  For all R, eta, err in (0,1),
+a rate-R folded Reed-Solomon code over alphabet F^s and block length n has
+(1 - R - eta, err)-proximity gap — IN FACT MUTUAL CORRELATED AGREEMENT — for
+lines, if
+    s  >~  1/eta^2     and     err * |F|  >~  n/eta + 1/eta^3.
+The same holds for ORDER-s UNIVARIATE MULTIPLICITY CODES.
+
+THEOREM 1.3 (RANDOM RS CODES HAVE OPTIMAL PROXIMITY GAPS).  For all R, eta in
+(0,1) and large enough n, for any err > 0, a rate-R Reed-Solomon code with n
+RANDOM EVALUATION POINTS from F_q has (1 - R - eta, err)-proximity gap — in fact
+MCA — for lines with high probability, if
+    err * q  >~  n/eta + 1/eta^5.
+A similar result holds for RANDOM LINEAR CODES (§5.5).
+
+TABLE 1 (the paper's own summary of all its results):
+  Code            |Sigma|                Distance     Slack  err                        Expl./Random
+  Folded RS       Omega(n/eta^2)^{O(1/eta^2)}  1-R-eta  1/m   (O(m/eta)+O(1)/eta^3)/|Sigma|  Explicit
+  Random Linear   Omega_eta(1)          1-R-eta      1/m    (O(m/eta)+O(1)/eta^5)/|Sigma|  Random
+  Random RS       Omega_eta(n)          1-R-eta      1/m    (O(m/eta)+O(1)/eta^5)/|Sigma|  Random
+  Random LDPC     Omega_eta(1)          1-R-eta      1/m    (O(m/eta)+O(1)/eta^5)/|Sigma|  Random
+  AEL based       Omega_eta(1)          1-R-eta      1/m    (O(m/eta)+O(1)/eta^5)/|Sigma|  Explicit
+  (Setting m = n+1 has the same effect as having no slack.)
+Constant-sized fields are reachable when a SMALL SLACK in the proximity parameter
+is allowed — e.g. "either most points on a line are delta-far, or all points are
+within 1.01 delta of some codeword" — shown for random linear codes and for
+explicit EXPANDER-based codes via the Alon-Edmonds-Luby transform (following
+[JS25]).  §§4.4 and 5.5.
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY — line-/curve-decodability, and the pruning idea
+--------------------------------------------------------------------------------
+THE ABSTRACTION.  "Informally, we say a code is (delta, a, b) LINE-DECODABLE if
+for every line in the universe of the form u_0 + alpha u_1, and an arbitrary set
+of codewords c_1, ..., c_a which are delta-close to DISTINCT points on the line,
+AT LEAST b OF THESE CODEWORDS MUST ALSO LIE ON A CORRESPONDING LINE."
+  ([ABF26] Def 4.21 restates it as (delta,alpha,beta) line-decodability: any
+  codeword-valued function gamma |-> U(gamma) tracing the line's decodings with
+  probability alpha must be AFFINE in gamma with probability >= beta.  [ABF26]
+  Thm 4.22 = [GG25] Thm 3.5: (delta, alpha, (n+1)/|F|)-line-decodable implies
+  eps_mca(C,delta) <= alpha.)
+LINE-DECODABILITY IMPLIES PROXIMITY GAPS AND (MUTUAL) CORRELATED AGREEMENT,
+"since if there are many close codewords on a single line, then the entire line
+is close to the line of codewords."  These proofs are SHORT AND MODULAR (§3.2),
+and the parameters improve substantially if one additionally assumes the code's
+LIST-DECODABILITY (which holds for subspace-design codes).
+
+SUBSPACE-DESIGN CODES.  "Informally, a rate-R code C subset (F^s)^n is a good
+subspace-design code if for every low-dimensional subspace A of C, the average
+dimension of A ∩ C_i for random i in [n] drops to ~ R * dim(A), where
+C_i = {c in C : c_i = 0}."  Such codes achieve list-decoding capacity with
+optimal list size O(1/eta) [Sri25, CZ25].
+
+THE PRUNING ARGUMENT (the technical core).  To prove line-decodability of
+subspace-design codes:
+  (i) First prove a LIST-RECOVERY result: recover a subspace-design code into a
+      SMALL SUBSPACE of solutions, given LOW-DIMENSIONAL (as opposed to small)
+      input spaces at each position.
+  (ii) Given a low-dimensional linear space H of dimension r, randomly sample a
+      set S = {s_1,...,s_r} of r coordinates.  If H ∩ (∩_{j=1}^r C_{s_j}) = {0}
+      then for any pair y in Sigma^n and c in H with Delta(y,c) <= delta_C - eta,
+      y|_S = c|_S holds with probability at least eta^r.  (This is the idea
+      behind [KRSW23, Tam24], the first constant-size list bounds for FRS codes.)
+  (iii) *** THE KEY OBSERVATION: the pruning algorithm can be run to produce a
+      set S of coordinates INDEPENDENT OF y AND c.  So it can be run for ALL
+      (y,c) pairs WITH THE SAME SHARED RANDOMNESS. ***  This implies the
+      existence of one set S on which MANY such pairs agree; complete agreement
+      on a single set immediately gives line-decodability, hence proximity gaps.
+  (iv) The naive version has low success probability.  [AHS25] gave an efficient
+      list-decoding algorithm via step-by-step pruning with a more judicious
+      distribution for choosing the next coordinate.  *** [GG25]'s "technically
+      simple but conceptually powerful" novelty: PIN POSITIONS WITHOUT FIXING
+      CODEWORD VALUES AT THOSE POSITIONS. ***  Where [AHS25] restricts to the
+      subspace of H equal to y_i at coordinate i, [GG25] always fixes coordinates
+      to 0, and only at the END looks for codewords agreeing with y on the fixed
+      set.  This lets the pruning run ALONG THE ENTIRE LINE IN ONE GO with the
+      same randomness — yielding a set S on which many points on the line
+      completely agree with their nearby codewords, hence all such codewords lie
+      on a line.
+
+FOR RANDOM RS (Theorem 1.3).  Recent results show folded RS, random linear, and
+random RS codes behave similarly with respect to all "LOCAL" properties
+[LMS25, BCDZ25b].  [GG25] identifies a LOCAL PROPERTY (V-decoding, §5.1) that
+IMPLIES curve decodability, and transfers.  *** This requires technical work
+because PROXIMITY GAPS CANNOT DIRECTLY BE CAST AS LOCAL PROPERTIES (§5.3: "Not
+V-decoding is a local property"). ***
+
+--------------------------------------------------------------------------------
+4. CONTRIBUTIONS (numbered, as cited downstream)
+--------------------------------------------------------------------------------
+  Def 1.1   proximity gap for lines
+  Thm 1.2   optimal proximity gaps + MCA for folded RS and univariate multiplicity
+  Thm 1.3   random RS codes have optimal proximity gaps + MCA
+  Table 1   the five code families with alphabet / slack / err
+  §2.2      subspace-design codes;  Lemma 2.17 (in [ABF26]'s numbering): a
+            tau-subspace-design code of rate rho has min_r tau(r) >= rho - 1/n
+  §3.1      Def 3.1 CURVE-DECODABILITY  (= [ABF26] Def 4.21)
+  §3.2      Thm 3.5: curve decodability => correlated agreement
+            (= [ABF26] Thm 4.22:  (delta,alpha,(n+1)/|F|)-line-decodable
+             ==> eps_mca(C,delta) <= alpha)
+  §3.3      MCA from curve-decoding
+  §3.4      improving curve-decoding parameters using list-decoding
+  §4.1-4.4  dimension bounds, new pruning methods, curve decoding, main results
+            for subspace-design codes.  In [ABF26]'s numbering:
+            Thm 4.13 = Cor 4.9 (subspace-design);
+            Thm 4.14 = Cor 4.10: eps_mca(FRS, 1-rho-eta) <= 2n/(eta|F|) + 24/(eta^3|F|)
+            for s > 16/eta^2.
+  §5        V-decoding; V-decoding <=> curve decoding; "not V-decoding" is a
+            local property; V- and curve-decodability of random linear, LDPC, RS
+            and AEL-based codes; correlated agreement for all of them.
+            In [ABF26]'s numbering: Thm 4.15 = Thm 5.15:
+            eps_mca(C, 1-rho-eta) <= (2n(1-rho) + O(1/eta^4))/(eta |F|) w.p. >= 2/3
+            for L a uniform n-subset, over prime fields.
+  §4.4/5.5  slacked proximity gaps over CONSTANT-SIZED fields via AEL.
+
+--------------------------------------------------------------------------------
+5. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** THE UNFOLDED RS CODE ON AN EXPLICIT (SMOOTH) DOMAIN IS NOT COVERED. ***
+      Every family reached is either FOLDED/multiplicity (alphabet Sigma = F^s
+      with s >~ 1/eta^2) or RANDOM (unstructured domain).  This is precisely the
+      prize's code and precisely the hole.
+  L2. Folded RS needs s >~ 1/eta^2, and [ABF26] §6.4 shows the alphabet growth
+      EATS THE ARGUMENT-SIZE GAIN in applications; [BCDZ26 Thm 1.11] shows the
+      quadratic alphabet dependency is INHERENT over algebraically closed fields.
+  L3. Theorem 1.3 is EXISTENTIAL over the choice of evaluation points ("with high
+      probability"), and MCA does not appear to be a local property, so IT DOES
+      NOT TRANSFER BLACK-BOX TO EXPLICIT DOMAINS.  Derandomizing it is [ABF26]
+      open direction §7.6.
+  L4. Error bounds are of the shape err |F| >~ n/eta + 1/eta^k — i.e. linear in
+      n, matching the linear floor ([ABF26] Lemma 4.16); good, but not better.
+  L5. The constant-field results carry a SLACK (1/m) in the proximity parameter.
+
+--------------------------------------------------------------------------------
+6. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+*** THIS IS THE PAPER THAT DEFINES THE SHAPE OF THE PRIZE'S REMAINING HOLE, AND
+THE RELATED-WORK SECTION SHOULD USE IT TO DO EXACTLY THAT. ***  One paragraph:
+capacity-approaching MCA is known for folded RS and multiplicity codes (Thm 1.2),
+for random-domain RS (Thm 1.3), for random linear / LDPC / AEL codes; what
+remains open is the UNFOLDED code on an EXPLICIT SMOOTH domain — which is the
+prize's object and THE_PROOF's object.  That framing is more precise, and more
+generous to the field, than "no one has done it".
+
+LINE-DECODABILITY IS THE FRAMEWORK [ABF26] NAMES AS A ROUTE, AND THE_PROOF'S
+§2¾ BRIDGE IS A DIFFERENT ANSWER TO THE SAME QUESTION.  Def 3.1 asks: must many
+close codewords on a line themselves lie on a line?  THE_PROOF's bridge answers
+the sharper question directly — rank M(S) = 0 is correlated agreement, rank 1 is
+EXACTLY ONE bad challenge, and Bad(L) = image(S |-> gamma_S) is an EQUALITY.
+The paper should state the relationship: line-decodability is a sufficient
+condition for eps_mca <= alpha (Thm 3.5); the bridge is a computation of Bad(L)
+itself.  Cite Def 3.1 / Thm 3.5 when introducing §2¾ so a reader placed in the
+[GG25] frame sees immediately what is being replaced.
+
+THE SUBSPACE-DESIGN PROPERTY IS THE PUBLISHED "WHY FOLDING HELPS", AND
+THE_PROOF §5 IS A CLAIM ABOUT WHAT THE *FRI* FOLD PRESERVES.  [GG25] gets
+capacity because folding gives a subspace design (average dimension of
+A ∩ C_i drops to ~R dim A).  THE_PROOF §5 claims the FRI fold preserves the gap
+with FULL RANK at every truncation, by one resultant.  These are two different
+statements about what a fold buys, and putting them side by side is the natural
+way to explain §5 to this audience.  It also raises the obvious referee question
+— DOES THE SMOOTH DOMAIN'S FOLD GIVE A SUBSPACE DESIGN? — which the paper should
+address in one sentence even if only to say it is not the route taken.
+
+THE FIELD-SIZE POINT IS WORTH BORROWING.  [GG25] emphasises that its fields are
+LINEAR in n, against [BCIKS20]'s quadratic.  Any claim about the prize's cell
+should state its own field-size requirement in the same units, because that is
+the axis this community now compares on.  THE_PROOF R523's requirement
+(log_2|F| >= 1.55 A, "true at the menu") should be stated in the abstract in
+these terms.
+
+"AVOIDS HEAVY ALGEBRAIC MACHINERY" IS THE SELLING POINT [GG25] LEADS WITH, AND
+IT IS ALSO THE_PROOF'S.  If the paper wants that framing it must earn it against
+[GG25], not only against [BCIKS20] — [GG25] already replaced function fields with
+a pruning/counting argument.  The honest differentiator is the DOMAIN
+(explicit smooth vs folded/random), not the machinery.  Say that.
