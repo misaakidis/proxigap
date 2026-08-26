@@ -1,0 +1,253 @@
+================================================================================
+[BCHKS25] / [BCH+25]
+Ben-Sasson, Carmon, Haböck, Kopparty, Saraf — ON PROXIMITY GAPS FOR REED-SOLOMON
+CODES
+================================================================================
+TIER 1 — Spine A.
+ROLE    The sharpest positive result to date (linear-in-n error up to Johnson),
+        the proof that it is TIGHT, the char-2 refutation of Conjecture 8.4, and
+        — most important structurally — the theorem that list-decoding progress
+        is a PREREQUISITE for proximity-gap progress beyond Johnson.
+        Direct ancestor of [KKH26]: §7 IS KKH's construction, with an additive-
+        combinatorics conjecture still attached.
+STATUS  §1 read in full; §§2-8 proofs NOT read (flagged below).
+        Local digest: refs/DIGEST_bch25_2025-2055.md
+LOCAL   refs/2025-2055.pdf   (~48 pp., 6 Nov 2025)
+        Authors: StarkWare (Ben-Sasson, Carmon, Haböck) + Toronto (Kopparty, Saraf)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{BCHKS25,
+  author       = {Eli Ben-Sasson and Dan Carmon and Ulrich Hab\"ock and
+                  Swastik Kopparty and Shubhangi Saraf},
+  title        = {On Proximity Gaps for {Reed--Solomon} Codes},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/2055},
+  year         = {2025}, month = nov,
+}
+Written "[BCH+25]" throughout the literature.
+
+--------------------------------------------------------------------------------
+2. NOTATION AS THIS PAPER FIXES IT
+--------------------------------------------------------------------------------
+Delta relative Hamming distance; [f,g] in (Sigma^2)^n the interleaving; C^2 the
+interleaved code.  rho = k/n, delta = code distance.
+
+DEFINITION 1.1 (PROXIMITY GAPS, this paper's parametrisation).  C has proximity
+gaps up to radius gamma with parameters a in N and eps* in [0,1] if for all f,g
+and all gamma' <= gamma:
+    |{ z : Delta(f + z g, C) <= gamma' }| >= a   ==>   Delta([f,g], C^2) <= gamma' + eps*.
+*** a/q is the SOUNDNESS ERROR;  eps* is the PROXIMITY LOSS. ***
+This "a" parametrisation is the paper's own and differs from [BCIKS20]'s eps and
+from [ABF26]'s eps_ca(delta_fld, delta_int).  Translating: a/q <-> eps, and
+eps* <-> delta_int - delta_fld.  Get this right before quoting any bound.
+
+CONJECTURE 1.2 (n^tau-BOUNDED PROXIMITY GAPS).  For every RS code of distance
+delta and every eta > 0: proximity gaps up to gamma = delta - eta with
+eps* = o_eta(1) and a = O_eta(n^tau).
+  (This is the paper's local restatement of the family of statements
+  [BCIKS20] Conjecture 8.4 asserts.)
+
+--------------------------------------------------------------------------------
+3. POSITIVE RESULTS — the parameter a drops by a factor n
+--------------------------------------------------------------------------------
+THEOREM 1.3 (up to half the minimum distance).  gamma in [delta/3, delta/2 - 1/n];
+if  a >= (delta/gamma - 1) * 1/(delta - 2 gamma)  then
+    Delta([u_0,u_1], C^2) <= (1 + 1/(a-1)) * gamma.
+For a prescribed distance loss eps* it suffices that
+    a >= max( (delta/gamma - 1)/(delta - 2 gamma),  1 + gamma/eps* ).
+  *** a = O(1) when eps* and delta/2 - gamma are positive constants — where
+  [BCIKS20] needed a = n. ***
+
+COROLLARY 1.4 (lossless).  For delta >= (3 - sqrt 2)/sqrt(n) and
+gamma in [delta/3, delta/2 - 3/(8n)], a > gamma n + 1 suffices — matching the
+tight [AHIV17]/[RZ18] bound, hence OPTIMAL on its range.
+
+THEOREM 1.5 (up to the JOHNSON radius).  rho = k/n, gamma in (0, 1-sqrt(rho)),
+eta = 1 - sqrt(rho) - gamma, m = max(ceil(sqrt(rho)/2eta), 3):
+    a > [ 2(m+1/2)^5 + 3(m+1/2) gamma rho ] / (3 rho^{3/2}) * n
+        + (m+1/2)/sqrt(rho)
+      = O_rho( n / eta^5 ).
+  *** LINEAR IN n — improving [BCIKS20] Thm 5.1 "by more than a factor n."
+  Leading constant 1/(48 (1-delta)^{3/2}) for eta << sqrt(1-delta). ***
+  This is the theorem [ABF26] restates as its Theorem 4.12 in MCA form
+  (eps_mca(C,delta) <= (1/|F|)[...] = O_rho(n/(eta^5 |F|)), with rho+ := rho+1/n).
+  When citing "the best known MCA bound up to Johnson", cite THIS plus [Hab25].
+
+METHOD FOR THE POSITIVE HALF (§1.3.3).  Same skeleton as [BCIKS20] —
+Berlekamp-Welch and Guruswami-Sudan decoding in the rational function field
+K = F_q(Z) — but with the interpolation LINEAR SYSTEM MADE SIGNIFICANTLY MORE
+UNDER-DETERMINED, so that a low-Z-degree kernel vector is guaranteed to exist.
+The authors name this "A POLYNOMIAL ANALOGUE OF SIEGEL'S LEMMA".  For the GS
+branch the slack was already present in [BCIKS20] ("a fluke"), giving Z-degree
+O(1) instead of O(n).
+
+--------------------------------------------------------------------------------
+4. NEGATIVE RESULTS
+--------------------------------------------------------------------------------
+THEOREM 1.6 (char 2; Conjecture 1.2 is FALSE FOR EVERY tau).  With
+lambda_tau = 2^{-(tau+2)}, delta = 1 - lambda_tau, gamma = 1 - 4 lambda_tau:
+there are RS codes over F_q, n = O(q^{(1+eps)/tau}), with
+    |{ z : Delta(f + z g, C) <= gamma }| >= (1 - o(1)) q >= n^{tau(1-eps)}
+yet  Delta([f,g], C^2) >= 1 - 2 lambda_tau.
+  METHOD: D a random F_2-SUBSPACE; f,g the evaluations of MONOMIALS X^u, X^v;
+  one needs H(X) = X^u + z X^v - P_z(X) to have many roots in D — supplied by
+  SUBSPACE POLYNOMIALS plus the SECOND MOMENT METHOD.
+
+COROLLARY 1.7 (THE JUMP AT JOHNSON).  At gamma = J(delta) with delta = 15/16,
+one needs a >= n^{2-eps}.  In [ABF26]'s restatement (Thm 4.19): char 2, RS codes
+with delta_min = 15/16, n = |F|^{(1+eps)/2}, and
+    eps_ca( J(delta_min), J(delta_min) + 1/8 + 1/n ) >= n^{2(1-eps)}/|F|.
+  *** So Theorem 1.5 IS TIGHT: just below Johnson the error is O_rho(n/eta^5);
+  EXACTLY AT Johnson it jumps to Omega(n^2/|F|). ***
+
+DEFINITION 1.8.  LDR_{F_q,D,L}(delta) := the largest gamma such that all
+radius-gamma lists have size <= L.
+
+THEOREM 1.9 (CA => LIST DECODING; the structural constraint).  With
+gamma = LDR_{F_q,D,q}(delta) + 2/n, there exist f,g with
+    |{ z : Delta(f + z g, C) <= gamma }| >= q/(2n)   but   Delta([f,g],C^2) >= delta - 1/n.
+  In [ABF26]'s restatement (Thm 5.2): for C = RS and delta in (0,1-rho), if
+  eps_ca(C, delta + 2/n, 1 - rho - 1/n) < 1/(2n) then |Lambda(C,delta)| < |F|.
+  *** THE ABSTRACT'S OWN GLOSS: "improved bounds on the list-decoding radius of
+  Reed-Solomon codes is a PREREQUISITE for any new proximity gaps results beyond
+  the Johnson radius." ***
+  The proof came out of studying the ETHSTARK toy problem; LEMMA 6.1 (structure
+  of any bad list-decoding configuration) is the reusable part.
+
+--------------------------------------------------------------------------------
+5. §1.4.3 — LIMITS OVER PRIME FIELDS, and the conjecture [KKH26] discharged
+--------------------------------------------------------------------------------
+DEFINITION 1.10.  E^{(+l)} := { e_1 + ... + e_l : e_i in E, DISTINCT }.
+DEFINITION 1.11.  (q,a,b) is ADMISSIBLE if some multiplicative G subset F_q^*
+  has |G| = b and |G^{(+l)}| >= a for l = floor(b/2).
+CONJECTURE 1.12.  For infinitely many primes q there is b <= 10 log q with
+  (q, q/10, b) admissible.
+THEOREM 1.13.  If (q,a,b) is admissible with b even, G the subgroup of order b,
+  H ⊇ G any multiplicative subgroup, C = RS[F_q,D,k] with D = H,
+  k = (1/2 - 2/b) n,  delta = 1/2 + 2/b: then there are f,g with
+      |{ z : Delta(f + z g, C) <= delta - 2/b }| >= a
+  but Delta([f,g], C^2) >= delta - 1/b.
+
+INSTANTIATIONS THE PAPER GIVES.
+  * q = M_31 = 2^31 - 1, G = <-2>: binary expansions make every element a sum of
+    exactly p elements of G, so (q, q, 2 log_2(q+1)) is admissible.  Hence
+    CONJECTURE 1.12 IS WEAKER THAN THE INFINITUDE OF MERSENNE PRIMES.
+  * Closer to practice: q = M_31^4 ~ 2^124 with b = 8*31 ~ 2 log_2 q gives
+    delta ~ 0.508 and proximity gaps at gamma = delta - 2/b ~ delta - 0.008 with
+    loss eps* = 1/b ~ 0.004 at a = q.
+  Glibichuk-Konyagin's |G|^{Omega(log l)} is named here as "far short of what the
+  conjecture asks for".
+  *** [KKH26] IS PRECISELY THE DISCHARGE OF THIS CONJECTURE: its Lemma 1 proves
+  a weaker-but-sufficient variant (q > s^{s/2} => |G^{(+r)}| >= 2^r C(s/2,r)),
+  and its Remark 5 removes the additive combinatorics altogether for the
+  list-size route. ***
+
+--------------------------------------------------------------------------------
+6. §1.4.4 — phase transitions when delta = o(1)
+--------------------------------------------------------------------------------
+THEOREM 1.14 ([AHIV17]/[RZ18]/[BKS18]).  For gamma < delta/3, a >= gamma n + 1
+  gives Delta([f,g],C^2) <= gamma with ZERO loss.
+THEOREM 1.15.  At exactly gamma = delta/3 there are RS codes with
+  |{z}| >= (q-1)/c = n/c yet Delta >= 2 delta/3 — a genuine transition at delta/3.
+THEOREM 1.16.  At gamma = delta/2, n = O(q^{0.5 + 2eps}), one needs
+  a >= q - 1 = Omega(n^{2 - 8eps}).
+BOTH are delta = o(1) phenomena and CANNOT hold at delta = Omega(1).
+
+--------------------------------------------------------------------------------
+7. §1.4.5 — limits to STARK soundness (CYCLE-SUM)
+--------------------------------------------------------------------------------
+CYCLE-SUM: G = <g> of order a | q-1; ask for f : G -> F_q with f(gx) = f(x)+1.
+No such f exists (telescoping gives f(1) = f(1) + a, and a != 0 in F_q).
+THEOREM 1.17.  For the DEEP-ALI IOP on CYCLE-SUM with D a union of t cosets of G,
+|D| = a t = n, k = a = n/t, delta = 1 - 1/t: there is a prover strategy that is
+NOT REJECTED and produces (h_1,...,h_c) with
+    Pr[ Delta([h_1,...,h_c], C^c) <= (1 + gamma_q)/2 ] >= Omega(1/n),
+    gamma_q = LDR_{F_q,D,q}(delta) + 1/n.
+
+--------------------------------------------------------------------------------
+8. §1.5 — the neighbours, as this paper frames them
+--------------------------------------------------------------------------------
+  [Hab25]   RS codes have MUTUAL correlated agreement up to the Johnson radius,
+            plus a general method via "collinearity" versions of proximity gaps.
+            (This is the MCA positive result a bound-side claim must beat.)
+  [GCXK25]  black-box: every code of distance delta has proximity gaps up to
+            J(LDR(delta)), including in the MCA form.
+  [Zei24], [GKL24]   [BKS18]/[BGKS20] in the stronger MCA form.
+  [DG25a,b] Diamond-Gruen: disprove Conjecture 1.2 for tau < 1 and a stronger
+            for-all-tau version.
+
+--------------------------------------------------------------------------------
+9. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. The positive results STILL STOP AT JOHNSON.  Thm 1.5 improves the error,
+      not the radius.
+  L2. Cor 1.7's jump is CHARACTERISTIC 2 ONLY, and its witness has
+      n = |F|^{(1+eps)/2} — the opposite regime from the prize's |F| >> n.
+      Behaviour AT Johnson over prime fields with smooth domains is OPEN.
+  L3. Thm 1.6's counterexample domains are random F_2-SUBSPACES, not smooth
+      multiplicative cosets.  It does not touch the prize's domain class.
+  L4. §1.4.3's prime-field limits are CONDITIONAL on Conjecture 1.12.  Cite
+      [KKH26] for the unconditional statement; cite this only for the framework
+      and the definitions.
+  L5. §§1.4.4's phase transitions require delta = o(1) and are explicitly
+      inapplicable at constant rate.
+  L6. Thm 1.9 is an EXISTENCE statement about bad f,g at the LDR; it converts
+      list-decoding failures into CA failures, not the reverse.
+
+--------------------------------------------------------------------------------
+10. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+INCUMBENT.  Theorem 1.5 (with [Hab25]) is the record for the prize's code.  The
+paper must state it as the incumbent and say exactly what is gained: THE_PROOF's
+safety half claims a radius above Johnson at every menu row, which is a
+DIFFERENT KIND of improvement from Thm 1.5's (error, not radius).  Say so —
+otherwise a reader will assume the two are comparable and they are not.
+
+THEOREM 1.9 IS THE STRUCTURAL CONSTRAINT ON THE WHOLE PROGRAMME, AND SHOULD BE
+QUOTED IN THE INTRODUCTION.  It says that a small-error CA statement beyond
+Johnson CARRIES a list bound with it.  THE_PROOF §11 open item 4 currently
+treats the list-decoding half as a corollary "to be written out, both sides".
+Theorem 1.9 says that half is not optional bookkeeping but a LOGICAL CONSEQUENCE
+of the safety half.  Presenting the list half as FORCED by Thm 1.9 — rather than
+as an extra deliverable — is both more honest and rhetorically stronger.
+Pair it with [CS25] Thm 2 (the converse direction).
+
+COR 1.7 AS INDEPENDENT EVIDENCE FOR A STAIRCASE.  THE_PROOF §§8-9 predict that
+the census, and hence the error, is CONSTANT ON DYADIC BRACKETS AND HALVES AT
+2-POWER EDGES — a discontinuous, staircase-shaped eps as a function of the
+radius.  Cor 1.7 is a published sighting of exactly such a discontinuity:
+O_rho(n/eta^5) just below Johnson, Omega(n^2/|F|) exactly at it.  In char 2, on
+subspace domains — so it is a SUPPORTING ANALOGY, not evidence for the smooth
+case, and must be labelled as such.  But it is citable and it is currently
+unused; it makes §8's staircase sound less exotic to this audience.
+
+DEFINITIONS 1.10/1.11 ARE THE RIGHT WAY TO NAME THE_PROOF'S ARITHMETIC INPUT.
+THE_PROOF §11 open item 1 needs the "spread numeral" values to be distinct
+integers mod p.  Distinct-element sumsets of a multiplicative subgroup is
+exactly Def 1.10's E^{(+l)}, and ADMISSIBILITY (Def 1.11) is the field's own
+name for the quantity being asked for.  Introduce THE_PROOF's requirement in
+these terms and the reader immediately knows what class of statement it is —
+and knows, from Conj 1.12 and its Mersenne instantiation, how hard that class
+has been.  This is the single most useful piece of vocabulary this paper offers
+THE_PROOF.
+
+§6 IS THE ACTUAL HOME OF THE ONLY PROBABILISTIC STEP IN THE KKH ATTACK.
+[KKH26] Appendix A rests on E_{alpha in S}[|L(alpha)|] >= (1/2) min(|L|, |S|/A),
+which it attributes to [BCI+20] but for whose proof it points here ("We refer to
+[BCH+25, Section 6] for details").  Reading [BCIKS20] in full establishes that
+no such statement is in that paper.  If the write-up compares THE_PROOF's
+2 x a incidence-matrix bridge (§2-3/4) against the published way of deciding
+which challenges are bad, §6 IS THE THING TO COMPARE AGAINST.
+
+§7 IS THE CONSTRUCTION [KKH26] INHERITS.  If the attack section positions
+against KKH (it must), it should credit §1.4.3/§7 as the origin.
+
+--------------------------------------------------------------------------------
+11. READING GAPS — what is NOT yet read here
+--------------------------------------------------------------------------------
+  §§2-8 proofs are unread in this corpus: the Berlekamp-Welch/GS improvements,
+  the Lambda-collisions lemma of §5, Lemma 6.1's proof, and §7's prime-field
+  proofs.  Two are named as highest-value remaining reads:
+    §6 — the value-distribution / separating-point lemma (above);
+    §7 — the construction KKH inherits.

@@ -1,0 +1,338 @@
+================================================================================
+[KKH26]  Krachun, Kazanin, Haböck — FAILURE OF PROXIMITY GAPS CLOSE TO CAPACITY
+================================================================================
+TIER 1 — Spine A.
+ROLE    STATE OF THE ART ON THE ATTACK SIDE, IN EXACTLY THE PRIZE'S SETTING:
+        prime fields, smooth (multiplicative) domains, unconditional.
+        Discharges [BCHKS25] Conjecture 1.12.  Refutes [BCIKS20] Conj 8.4 and
+        [BGKS20] Conj 2.3 for every choice of constants.
+STATUS  READ IN FULL (16 pp.).  Local digest: refs/DIGEST_kkh_eprint_2026-782.md
+LOCAL   refs/kkh_eprint_2026-782.pdf
+        Footnote p.1: "A preliminary version of this paper has been recently
+        shared with the Ethereum Foundation, in the context of their proximity
+        prize [Fou25]."
+        Affiliations: Krachun (Princeton), Kazanin (Stanford), Haböck (StarkWare).
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{KKH26,
+  author       = {Dmitrii Krachun and Sergei Kazanin and Ulrich Hab\"ock},
+  title        = {Failure of proximity gaps close to capacity},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/782},
+  year         = {2026},
+}
+
+--------------------------------------------------------------------------------
+2. COMPLETE LIST OF NUMBERED ITEMS  (checked against the PDF, all 16 pp.)
+--------------------------------------------------------------------------------
+  Conjecture 1 [BCI+20]  (= [BCIKS20] Conjecture 8.4 — KKH's OWN local number)
+  Conjecture 2 [BGKS20]
+  THEOREM 1  (main)
+  §2:  Proposition 1, Remark 1, LEMMA 1, Remark 2, the cited Theorem [TZ24],
+       Lemma 2, Remark 3
+  §3:  Proposition 2, Remark 4, REMARK 5
+  Appendix A:  Lemma 3 [BCI+20], Proposition 3, Proposition 4
+  equations (1)-(6)
+Every one is covered below.
+
+--------------------------------------------------------------------------------
+3. WHAT IT KILLS
+--------------------------------------------------------------------------------
+CONJECTURE 1 [BCI+20], quoted verbatim by KKH:
+  "There exist universal constants c_1, c_2 > 0 such that for every finite field
+   F and every RS code C = RS[F,D,k] of length n = |D| and distance delta = 1-k/n,
+   the proximity gaps soundness error at distance theta = delta - eta, eta > 0,
+   is at most  a(theta) <= n^{c_1} / (eta (1-delta))^{c_2}."
+  *** This is [BCIKS20]'s own CONJECTURE 8.4 in the ePrint numbering. ***
+CONJECTURE 2 [BGKS20]:
+  "for every delta in (0,1) there is c_delta > 0 such that every RS code of
+   length n and relative distance delta is list-decodable from theta = delta-eta
+   with l(theta) <= (n/eta)^{c_delta}."
+BOTH, for RS codes over SMOOTH MULTIPLICATIVE SUBGROUPS OF PRIME FIELDS, at
+theta = delta - eta with eta = Theta(1/log n).  Abstract: 2^{Omega_rho(1/eta)}
+such points; "the proof uses a new additive-combinatorics lemma on sums of roots
+of unity".
+
+§1 LANDSCAPE AS KKH FRAMES IT (worth banking as the field's own map):
+  positive results up to Johnson theta < 1 - sqrt(1-delta) [BCI+20, BCH+25];
+  random RS codes are optimally list-decodable up to the ELIAS RADIUS
+  r_E(rho) = max{theta : rho + H_q(theta) <= 1}  [RW14, ST20, FKS22, GLS+24,
+  BGM23, GZ23, AGL24];  [GG25] gives random-DOMAIN RS optimal proximity gaps up
+  to r_E(rho), i.e. c_1 = c_2 = 1;  [CS25] shows Conjecture 1 cannot hold ABOVE
+  r_E(rho);  over BINARY fields [BSKR06], refined by [BCH+25], bad list-decoding
+  starts well before Elias.
+NAMING NOTE (KKH Related Work): correlated agreement [BSBHR18, BSKS18] is called
+  LINE DECODABILITY in [GG25] and "COLLINEARITY OF PROXIMATES" in [Hab24]; the
+  stronger global notion, MUTUAL correlated agreement, is due to Zeilberger
+  [Zei24] and Arnon-Chiesa-Fenzi-Yogev [ACFY25] — the prize paper's framework.
+  [GKL24, Zei24, Hab25] generalize BSKS18/BGKS20 and BCI+20 to MCA.
+  [DG25] produced a near-capacity counterexample concurrently with CS25 "yet they
+  did not connect their techniques with the information-theoretic limit."
+
+--------------------------------------------------------------------------------
+4. THEOREM 1 (MAIN)
+--------------------------------------------------------------------------------
+For tau >= 1, delta in (0,1), beta > max{tau+1, 12/5}: there are infinitely many
+n = 2^b and primes p = 1 mod n, p = Theta(n^beta), with C = RS[F_p, H, k],
+H subset F_p^x a multiplicative subgroup of size n, delta* = delta + o(1/log n),
+and eta = (c/(tau log n))(1 + o(1)) where c = c(delta*) in (0,1):
+
+  1. LIST SIZE.   some u has
+     l(delta* - eta) = |{ c in C : Delta(c,u) <= delta* - eta }| >= 2^{c/eta}
+                    = n^{tau - o(1)}.
+  2. PROXIMITY GAP.  some u_0,u_1 have
+     a(delta* - 2eta) = |{ lambda in F_p : Delta(u_0 + lambda u_1, C) <= delta*-2eta }|
+                      >= 2^{c/eta} = n^{tau - o(1)},
+     AND YET  Delta(u_1, C) >= delta* - eta.
+
+Since the smallest possible eta is 1/n, this invalidates Conjectures 8.4 and 2.3
+for EVERY choice of constants.  Item 1 is a genuine CODEWORD-COUNT lower bound.
+
+OVERVIEW (§1, the authors' own three-line map).  §2 proves Item 2 for a slightly
+larger beta, "along the same lines as [BCH+25, Section 7]", replacing their
+conjecture on sumsets of multiplicative subgroups by a weaker variant that IS
+proved and still sufficient.  §3 reads the list-decoding centre (Item 1) off the
+same construction.  Appendix A gives a SIMPLER proof via the quotienting
+construction of [CS25] and [BCH+25], "generic and highlighting the important
+role of list-decodability", and — "somewhat surprisingly" — SLIGHTLY BETTER
+concrete bounds than §2.  Closing note: Theorem 1 hits practical IOP parameters
+harder than [FS25] suggested; see the [CGH+26] "S-two" whitepaper (2026/532).
+
+--------------------------------------------------------------------------------
+5. §2 — THE VANISHING-POLYNOMIAL CONSTRUCTION  (the part nearest THE_PROOF)
+--------------------------------------------------------------------------------
+PROPOSITION 1 (the §2 result).  For tau >= 1, delta in [1/2,1), beta > 2tau+1:
+infinitely many n = 2^b and primes p = 1 mod n, p = Theta(n^beta), H
+multiplicative of size n, with |delta* - delta| <= 3/(2 tau log n) and, for
+eta ~ c/(tau log n) with  c = rho + (1/2) H_2(2 rho),  rho := 1 - delta:
+  |{lambda : Delta(u_0 + lambda u_1, C) <= delta* - 2eta}| >= 2^{(c-o(1))/eta} = n^{tau-o(1)}
+while Delta(u_1, C) >= delta* - eta.
+REMARK 1.  Taking COMPLEMENTS of subsets gives Prop 1 for delta in (0,1/2) too,
+with c = (1-rho) + (1/2) H(2(1-rho)).
+  *** Prop 1 + Remark 1 together cover ALL delta in (0,1).  Any statement that
+  the construction is restricted to rho < 1/2 comes from [Kam26], not from KKH. ***
+
+THE CONSTRUCTION.  pi : H -> G, x |-> x^m, onto a subgroup G of LOGARITHMIC size
+|G| = s ~ log n;  m = n/s.  For S subset G with |S| = r, the vanishing polynomial
+pulls back to an m-GAP POLYNOMIAL
+    v_S(pi(X)) = X^{rm} + c_1 X^{(r-1)m} + O(X^{(r-2)m}),
+    with the EXACT leading coefficient   c_1 = - sum_{x in S} x.
+Take  u_0 = x^{rm},  u_1 = x^{(r-1)m},  and C generated by degrees <= (r-2)m.
+Then  Delta(u_0 + c_1 u_1, C) <= delta* - 2/s  while  Delta(u_1, C) >= delta* - 1/s,
+with  delta* = 1 - (r-2)/s.
+The number of GOOD lambda is the number of DISTINCT SUBSET SUMS.
+
+LEMMA 1 (THE ADDITIVE-COMBINATORICS LEMMA).  G a multiplicative subgroup of F_p
+of size s, A POWER OF TWO.  IF p > s^{s/2}, then for 1 <= r <= s/2,
+    |{ x_1 + ... + x_r : distinct x_i in G }|  >=  2^r * C(s/2, r).
+PROOF IDEA.  Since -g^i = g^{s/2+i}, sums from S with S ∩ (-S) = empty correspond
+to SUM-POLYNOMIALS P(X) = (-1)^{e_1} X^{i_1} + ... + (-1)^{e_r} X^{i_r} with
+e in {0,1}^r and distinct i_j in [0, s/2) — hence the count 2^r C(s/2,r).  Equal
+values at X = g force Res(P-Q, Phi_s) = 0 mod p; but
+    |Res(P-Q, Phi_s)| <= (2r)^{phi(s)} <= s^{s/2} < p,
+so Res = 0 exactly, and irreducibility of Phi_s gives P = Q.
+REMARK 2 recasts this as a CYCLOTOMIC NORM:
+    N_{Q(zeta_s)/Q}( R(zeta_s) ) = prod_{Phi_s(z)=0} R(z).
+
+THE CLEAN INTERMEDIATE STEP (§2.1, end).  With p > s^{s/2} chosen by DIRICHLET
+alone, Lemma 1 already gives
+    a = 2^r C(s/2,r) ~ 2^{s(rho + (1/2)H_2(2rho) - o(1))} = 2^{(c-o(1))/eta} = n^{tau+o(1)}.
+So Proposition 1 is FREE for huge p; all of §2.3 exists only to push p down to
+O(n^beta).
+
+§2.3 — POLYNOMIAL FIELD SIZES.  Exclude the prime factors of Res(P-Q, Phi_s) for
+each pairwise difference of sum-polynomials.  Density of primes = 1 mod n in
+[x,2x] is ~ 1/(phi(n) log x).                                              (4)
+
+THEOREM [TZ24] (quoted; Thorner-Zaman).  For any SMOOTH n (in particular a power
+of two) and any eps > 0, over intervals [x-h, x] with h/phi(n) >= x^{7/12+eps}:
+    sum_{x-h < p <= x, p = d mod n} log p = (h/phi(n))(1 + o(1)),
+for each of the phi(n) coprime classes.  (Their Corollary 3.1; *** the 7/12 is
+the source of KKH's 12/5 ***, via partial summation for x > n^{12/5+eps}.)
+
+LEMMA 2.  For beta > max{2tau+1, 12/5} and s large, there is a prime
+p in [n^beta, 2n^beta] with Res(P-Q, Phi_s) != 0 mod p for EVERY pair of
+distinct sum-polynomials.
+PROOF.  Each resultant has <= s log s/(2 beta log n) = O(log log n) prime factors
+above n^beta; with a ~ n^{tau+o(1)} sum-polynomials that is <= n^{2tau+o(1)} bad
+primes, against Omega(n^{beta-1-o(1)}) available ones.
+
+REMARK 3.  Lemma 2 improves to beta > max{tau+1, 12/5} by ALLOWING a few
+resultants to vanish: choose p in [n^beta, 2n^beta] for which at most eps*a
+resultants are divisible by p, then delete the <= 2 eps a sum-polynomials
+involved, keeping |S| >= (1 - 2eps) a.
+  *** This is where the tau+1 in Theorem 1 comes from — Remark 3, not the main
+  line.  Under MONTGOMERY'S CONJECTURE [Mon73] the 12/5 becomes 1, so
+  beta > tau+1 suffices outright. ***
+
+--------------------------------------------------------------------------------
+6. §3 + REMARK 5 — the simplification that removes the hypothesis
+--------------------------------------------------------------------------------
+Vanishing polynomials of S' subset G of size r-1 give
+    v_{S'}(pi(X)) = X^{(r-1)m} + c_1' X^{(r-2)m} + O(X^{(r-3)m}),  c_1' = -sum_{S'} x,
+so Delta(u_1, p_{S'}) = delta* - 1/s for each distinct sum.
+PROPOSITION 2.  For tau >= 1, delta in [1/2,1), beta > max{2tau+1, 12/5}:
+    l(delta* - eta) ~ 2^{(c-o(1))/eta} = n^{tau-o(1)}.
+REMARK 4.  Remark 3 improves this to beta > max{tau+1, 12/5} as well.
+REMARK 5, VERBATIM:
+  "We do not need any additive combinatorics to see that different subsets S'
+   yield different polynomials p_{S'}(X).  This follows from that different
+   subsets have different vanishing polynomials!  We therefore obtain
+   C(s,r-1) ~ 2^{s(H_2(rho)-o(1))} many proximate codewords, without additional
+   argument.  Since no resultants are involved, the discussion from Section 2.3
+   can be even relaxed to beta > max{tau+1, 12/5}."
+  *** THE LIST-SIZE ROUTE NEEDS NO DISTINCTNESS HYPOTHESIS AND NO p > s^{s/2}. ***
+
+--------------------------------------------------------------------------------
+7. APPENDIX A — the simpler proof (quotienting), and Proposition 4
+--------------------------------------------------------------------------------
+THE PRINCIPLE (verbatim frame).  For u with a large list L of close codewords and
+any z in F_p (not necessarily in D), (u(x) - v)/(x - z) is again close to a
+polynomial IFF v is the value at z of one of the proximates.  So a z that
+SEPARATES the list gives a line u_0 = u/(x-z), u_1 = 1/(x-z) with many proximate
+combinations while u_1 is a DEEP HOLE.
+  ATTRIBUTION as KKH gives it: quotienting has its root in DEEP algebraic linking
+  [BGKS20]; its use for BAD proximity gaps is due to [CS25] and [BCH+25].
+
+LEMMA 3 [attributed to BCI+20].  For L a set of functions S -> F_q, any two of
+which agree on <= A points, and L(alpha) = {f(alpha) : f in L}:
+    E_{alpha in S}[ |L(alpha)| ]  >=  (1/2) * min( |L|, |S|/A ).
+KKH's own note on the proof: it "uses the second moments of the probability
+distributions W_alpha(x) = |{f(alpha)=x : f in L}|/|L(alpha)|, for estimating
+|L(alpha)| >= 1/sum_x W_alpha(x)^2", and "We refer to [BCH+25, Section 6] for
+details."
+  *** PROVENANCE CORRECTION, earned by reading [BCIKS20] at source: NO lemma of
+  this shape exists anywhere in [BCIKS20] ePrint 2020/654 (all 61 pp. read), and
+  that paper contains no second-moment argument on distributions W_alpha.  The
+  bracket "[BCI+20]" here points at J. ACM 70(5) 2023.  THE PROOF KKH ACTUALLY
+  RELIES ON IS IN [BCHKS25] §6, by its own pointer.  Cite accordingly. ***
+
+THE CONSTRUCTION (App. A).  s = 2^b with r < s so that delta+ = 1 - (r-1)/s has
+|delta - delta+| < 1/s; tau log n/c <= s < tau(1 + log n)/c with c = H_2(rho);
+p in [n^beta, 2n^beta], p = 1 mod n; u(x) = x^{rm};
+C+ = RS[F_p, H, k+] with k+ = (r-1)m;
+L = {c in C+ : Delta(c,u) <= delta+ - 1/s} has |L| >= C(s,r) ~ 2^{s(H_2(rho)-o(1))}
+  = n^{tau-o(1)}.
+Since p > n^beta > n^{tau+1}, Lemma 3 yields a z with |L(z)| >= (1/2) n^{tau-o(1)}.
+The p_S(X^m) in L are constant on cosets of the m-th roots of unity, so
+q_S(X) = (p_S(X^m) - p_S(z^m))/(X^m - z^m) is a polynomial of degree <= (r-2)m.
+Take
+    u_0 = u(x)/(x^m - z^m),     u_1 = 1/(x^m - z^m),                        (5)
+    C = RS[F_p, H, k],          k = (r-2)m.                                 (6)
+Then Delta(u_1, C) >= 1 - (r-1)/s = delta* - 1/s  (u_1 can agree with a
+degree-<=(r-2)m polynomial on at most (r-1)m points), and FOR EVERY lambda in
+L(z),  Delta(u_0 + lambda u_1, C) <= 1 - r/s = delta* - 2/s.
+
+PROPOSITION 3.  For tau >= 1, delta in (0,1) (NO half-range restriction),
+beta > max{tau+1, 12/5}:  |delta* - delta| <= 3/(2 tau log n),
+eta ~ c/(tau log n) with c = H_2(rho), count >= 2^{(c-o(1))/eta} = n^{tau-o(1)},
+and Delta(u_1,C) >= delta* - eta.
+  Note the constant differs from §2's: H_2(rho) here vs rho + (1/2)H_2(2rho) in
+  Prop 1.  That is the "somewhat surprisingly ... slightly better concrete
+  bounds" of the Overview.
+
+PROPOSITION 4 (EXTREME VARIANT, "in the spirit of [BCH+25]").  For any
+delta in (0,1) and beta > 12/5 ONLY — no tau condition at all:
+    |{ lambda : Delta(u_0 + lambda u_1, C) <= delta* - 2 eta }|  >=  p/(2n),
+with eta = Theta(1/log n).  (Proof: choose tau > beta-1 so the list size is >= p/n.)
+  *** Prop 4 is the sharpest form: SOUNDNESS ERROR >= 1/(2n), INDEPENDENT OF HOW
+  LARGE p IS. ***
+
+--------------------------------------------------------------------------------
+8. THE CONCRETE INSTANTIATION AT PRIZE PARAMETERS
+--------------------------------------------------------------------------------
+Instantiated at s = 256 the construction lands EXACTLY on the deployed cell:
+    n = 2^20,  m = n/s = 4096,  r = 130,  k = (r-2)m = 2^19,  delta* = 1/2,
+and Appendix A's chain is exact combinatorics there — giving
+    eps_ca >= 2^{-20}   at gap  2n/s = 8192.
+*** THIS NUMBER (gap 8192 at rho = 1/2, n = 2^20) IS THE ONE TO PUT NEXT TO
+THE_PROOF'S a* CANDIDATES 4097 / 8193.  It is the closest published attack point
+to the claim, at matched n and rate. ***
+
+--------------------------------------------------------------------------------
+9. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. ASYMPTOTIC, and it needs p = Theta(n^beta) — i.e. |F| = poly(n).  The prize
+      has n = 2^20 and |F| < 2^256, nowhere near poly(n).  The construction does
+      not, as stated, give an attack at prize parameters; Prop 4 removes the
+      dependence on how large p is only for the SOUNDNESS ERROR value 1/(2n),
+      not for the radius.
+  L2. The distance from capacity is Theta(1/log n).  It says nothing about radii
+      further below capacity — and that is exactly where the OPEN WINDOW
+      (Johnson up to capacity - Theta(1/log n)) lives.
+  L3. Lemma 1 needs q > s^{s/2}, and the field-size reduction (Lemma 2, Remark 3)
+      needs the Thorner-Zaman input; §3/Remark 5 relaxes both but only for LIST
+      sizes, not for the proximity gap.
+  L4. s ~ log n is forced: the subgroup G is of LOGARITHMIC size.  Constructions
+      with larger G are not covered.
+  L5. The domain is the full multiplicative subgroup H; cosets and other smooth
+      domains are not separately treated (they should transfer, but are not
+      stated).
+
+--------------------------------------------------------------------------------
+10. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+THIS IS THE NEAREST NEIGHBOUR OF THE_PROOF'S ATTACK HALF.  The attack section is
+not credible without an explicit, itemised comparison.  Both constructions:
+  * pull back along x |-> x^{power} from a SMALL SUBGROUP / SMALL SET;
+  * read the certificate off an ELEMENTARY SYMMETRIC FUNCTION of that small set
+    — KKH: c_1 = -sum_{x in S} x, i.e. +/- e_1(S);
+      THE_PROOF R523: certificate = +/- e_1(B_eps) = +/- sum_j eps_j r^j;
+  * need the resulting certificate values to be DISTINCT MOD p;
+  * use a DEEP HOLE as the second word of the line (KKH App. A: u_1 = 1/(x^m-z^m);
+    THE_PROOF R524: the monomial x^k, which agrees with no codeword on > k points).
+
+DIFFERENCES TO STATE PLAINLY:
+  * KKH projects onto a subgroup of size s ~ log n and needs p = Theta(n^beta)
+    plus the resultant bound |Res| <= s^{s/2}.  THE_PROOF R523 fixes the
+    conductor at 2A/H = 256 and asks instead for ord_p(r) = 256 with a small
+    integer r >= 5, so distinctness becomes POSITIONAL ARITHMETIC on integers
+    < p (the 3^84 >= 2^A challenges are distinct integers).  IF that substitution
+    is sound it is a genuine simplification of Lemma 1 and should be presented
+    as one, WITH Lemma 1 quoted next to it so the reader can see the trade.
+  * KKH's radius is capacity - Theta(1/log n); THE_PROOF's is
+    capacity - a*/n with a*/n ~ 3.9e-3 at n = 2^20.  Tabulate both at n = 2^20.
+  * KKH's Remark 5 (different subsets have different vanishing polynomials, no
+    additive combinatorics needed) is the precedent for THE_PROOF §9's
+    "horizon injectivity" / "the configuration IS its value's coordinates".
+    THE SAME OBSERVATION, in two languages.  Citing Remark 5 here costs nothing
+    and buys the reader an anchor for what is otherwise the paper's most
+    surprising claim.
+
+LEMMA 3 AND THE_PROOF'S BRIDGE (§2-3/4).  Lemma 3 is the published tool for
+deciding which challenges are bad — via a second-moment estimate on the value
+distributions.  THE_PROOF's bridge does the same job EXACTLY: rank M(S) = 1 with
+lambda(f_1) != 0 gives exactly one bad challenge gamma_S = -lambda_i(f_0)/lambda_i(f_1),
+and Bad(L) = image(S |-> gamma_S).  One is an averaging bound, the other an
+equality.  A remark comparing the two is high-value and cheap: it is the
+clearest way to explain what §2-3/4 buys.
+
+THE PRIME-FIELD/SMOOTH-DOMAIN SCOPE.  KKH is the reason THE_PROOF §1's scope
+paragraph ("the construction is a tightness counterexample for capacity-seeking
+proposals, not an exploit against systems in use") needs care: KKH already
+covers prime fields and smooth domains, so the paper must say what its attack
+adds — presumably CONCRETENESS at fixed n and |F|, where KKH is asymptotic.
+State that difference in one sentence in the abstract.
+
+NUMBERING WARNINGS (verified at source):
+  "[BCI+20] Conjecture 1"  ==  [BCIKS20] Conjecture 8.4.  "Conjecture 1" is
+      KKH's own local number.
+  "[BCI+20] Lemma 3"  ==  KKH's own Lemma 3, merely ATTRIBUTED to [BCI+20]; the
+      proof is in [BCHKS25] §6.
+  KKH uses k = DEGREE; theta = delta - eta is the tested radius while delta* is
+      the code's distance.  [BCIKS20] uses delta for the tested radius.
+  m in KKH is the COSET SIZE n/s (not interleaving degree, not GS multiplicity).
+
+--------------------------------------------------------------------------------
+11. COMPANIONS
+--------------------------------------------------------------------------------
+[Kam26] (Kambiré, arXiv 2604.09724) fleshes out the §2 route with all constants
+explicit ("fleshing out a sketch by Krachun and Kazanin").  ITS stated family has
+rho = u/2^v < 1/2 and log_2 n a power of two — RESTRICTIONS OF THE COMPANION,
+NOT OF [KKH26], which covers delta in (0,1) via Prop 1 + Remark 1 and counts
+2^r C(s/2,r) (§2) or C(s,r-1) (§3/App. A).  Anything derived from Kambiré alone
+UNDER-COUNTS AND OVER-RESTRICTS.
+[CGHLL26] (S-two whitepaper, ePrint 2026/532) analyses the practical impact on
+deployed IOPs, which [KKH26] states is more significant than [FS25]
+(Fenzi-Sanso) had suggested.
