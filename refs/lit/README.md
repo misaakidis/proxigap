@@ -76,6 +76,19 @@ relation.
 | `bcs16_cms19_cch18_the_transform_layer.txt` | [BCS16], [CMS19], [CCH+19] | **the top rung of TABLE_3.** State-restoration attacks; Thm 1.2 (IOP → NIROP) = [CGHLL26] Thm 22 without constants; Thm 1.5's tight binomial degradation (*why* the field needs RBR); **CMS19 Defs 8.3–8.5 — the round-by-round errors every `ε_pg`/`ε_ca`/`ε_mca` refers to**; and the quadratic quantum bound |
 | `pcs_ring_the_commitment_layer.txt` | Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II | **the demand side**: which code, which agreement property, which radius, which field, for each. **Three exposure tiers**, code-switching's indirection, and **TensorSwitch's `λ/(−log(1−δ²))`** — the best published answer to "what is a larger δ worth?" |
 
+## Security and quantum scope — supporting the two scope rounds
+
+Added for `notes/PRIZE_PROOF_ROUND529_20260825.md` (quantum, commit `fc0840e`) and
+`notes/PRIZE_PROOF_ROUND530_20260825.md` (algebraic Fiat–Shamir, commit `4924046`).
+Action items are the `Q` and `S` blocks in `ACTION_ITEMS.md`.
+
+| file | key | why it matters |
+|---|---|---|
+| `quantum_security_ring.txt` | [Gro96], [BBBV97], [DFMS19], [LZ19], [CMS19], [CMSZ21] | **the one substantive correction to Round 529**: the proved QROM bound for BCS is **cubic** in the query budget on the hash term ([CMS19] Thm 8.6's `t³/2^λ`), so ≈(λ−σ)/3 not λ/2 — capping the *guarantee* near 85 bits at h = 256, where the round quotes the *generic attack* figure 2^{h/2}. Both correct about different things. **The headline survives**: the cubic term shifts every row equally |
+| `arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt` | [ACGKLRS19b], [GKRRS21], [BBLP24], [GKKSS25], [MSS26] | **the strongest support in the corpus, and it postdates the round**: two independent 2025–26 papers report *"the first examples where finding preimages is easier than solving the corresponding CICO problem"* — Round 530's exact mechanism. Plus the Jarvis/Friday precedent, and FreeLunch's lesson that **system shape, not nominal degree, decides the cost** |
+| `fs_defences_ay25_bbh19.txt` | [AY25], [BBH+19] | the two ends of [KRS25]: its unconditional 2019 prior art, and XFS — **3-message protocols only**, so it does not yet cover FRI, STIR, WHIR or S-two |
+| `low_density_subset_sum.txt` | [LO85], [CJLOSS92] | the **0.9408** threshold both rounds compare against and neither cites, with the two caveats it needs (average-case; ternary density) |
+
 ## Spine A, protocol layer — FRI, AIR, DEEP, and the deployed systems
 
 Where a proximity-gap theorem turns into a security number. `_tables/TABLE_3_protocol_chain.txt`
@@ -343,6 +356,54 @@ cites.
    drifted.** Published Theorem 22 is the BCS/CMS transform, *not* a correlated-
    agreement statement; the CA content is published Thms 25/28/29/31. Anyone
    chasing the citation lands on the wrong theorem.
+37. **Two 2025–26 papers independently confirm Round 530's mechanism.**
+   [GKKSS25] (ePrint 2025/954) and [MSS26] (ePrint 2026/306) each report *"the
+   first examples where finding preimages is easier than solving the
+   corresponding CICO problem"* — i.e. a **relaxed, cheaply parametrized target
+   is strictly easier than a prescribed one**, and the CICO-based security
+   evaluations these hashes were sized against did not capture it. That is
+   exactly the observation the algebraic-FS round makes. **Quote their caveat
+   with them**: the gains, even at 2^106, are absorbed by the algebraic security
+   margin.
+38. **The proved QROM bound is cubic where the quantum round assumes quadratic.**
+   [CMS19] Thm 8.6 gives `O(t²ε + t³/2^λ)`. The first term is the halving the
+   round assumes; the second caps the *proved guarantee* near 85 bits at
+   h = 256, against the round's `2^{h/2} = 2^128` **generic attack** figure.
+   Both are correct about different things — and the round's own fences already
+   anticipate it. **The conclusion survives**: the cubic term is a uniform
+   additive constraint that shifts every row of its table equally.
+39. **Grover is a ceiling on a structured problem, never a floor.** [BBBV97]'s
+   Ω(√N) optimality holds only for *unstructured* search — which is precisely
+   why the algebraic-FS round matters, and why "both routes halve" should read
+   "both **generic** routes halve".
+40. **Of the three Fiat–Shamir defences in this corpus, only one is both
+   uncontested and deployable today.** Restrict the circuit ([KRS25] — rebutted
+   in print by [AY25] as *"highly impractical"*); XFS's proof-of-work ([AY25] —
+   **3-message protocols only**, so it does not cover any system here); or use a
+   non-algebraic **challenge** hash even when the tree hash is algebraic. The
+   third restricts the *hash*, not the circuit, so [AY25]'s objection does not
+   reach it.
+41. **The base-field/extension-field split now has four independent
+   appearances**: [FS25]/[BCFW25] on the Elias ceiling, [BFRW25] Remark 1.3 on
+   prover cost, [DP24b]'s ring-switching pushing the base field to 𝔽₂, and the
+   algebraic-FS round's extension-field mitigation (the bad set consists of
+   symmetric functions of domain points and so lives in the **base** field).
+42. **[BMMS25b] proves the honest ceiling on what the prize can buy**: *"when
+   proving proximity to constant-rate codes, one cannot construct IOPPs with
+   query complexity better than O(λ)."* A better δ improves the **constant** in
+   λ/(−log(1−δ)); it never removes the λ. **Quoting the bound makes the claim
+   more credible, not less.**
+43. **The field is routing around the problem the prize poses.** Blaze's RAA
+   codes, SwitchFold's quasi-Abelian codes and Bolt's "proof-system friendly"
+   code are three new families in eighteen months, introduced because the
+   Reed–Solomon proximity theory is the bottleneck — **at the cost of codes whose
+   own proximity properties are unproven.**
+44. **Linnik is not the lever in [KKH26], and this corpus said otherwise until
+   §2.3 was read.** No least-prime bound is used. Lemma 2 is a pigeonhole
+   between two counts of primes, powered by **[TZ24] Corollary 3.1** — a
+   short-interval PNT in arithmetic progressions, uniform over all φ(n) residue
+   classes, stated *"for any smooth integer n (in particular a power of two)"*.
+   A **third** Thorner–Zaman paper, absent from the repository's notes.
 36. **An orthogonal, already-demonstrated deployed hazard exists, and it is not
    about proximity gaps.** [KRS25] breaks Fiat–Shamir for GKR + MLPCS — the first
    such break of a protocol not designed to fail — and [CGHLL26] §5.4 concedes
