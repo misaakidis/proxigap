@@ -3049,6 +3049,29 @@ residue = `m ≡ 1, 2 (4)`, `m ≥ 9`, non-monomial ambiguous branch. Next: kill
 stream / Ennola relations on which units twist ternary→ternary; replicate for `j = 5, 7`
 (`σ_5, σ_7`-towers); then even `j` via `O_j`. ⟨R550⟩
 
+**B154 · THE ODD-`j` MACHINE: ambiguity PROPAGATES TO THE SHEETS; the norm-difference identity
+kills all odd masses; the machine has good reduction — a TIV-FREE PRIME EXHIBITS NOTHING**
+`[P as marked]` *(R551; three identities machine-checked 300/300 each)*
+**(i) Component factorization** `[P]`: split the NEWTON EQUATION (not raw `e_j`): with
+`s = e_1(U) = x + ζ_ny`, `2σ_3(s) = s(3p_2 − s²) + 6e_3` splits exactly into
+`2σ_3(x) = xC_A + 6E_3`, `2ζ_hσ_3(y) = yC_B + 6O_3` (`C_A = 3p_2 − x² − 3ζ_hy²`,
+`C_B = 3p_2 − 3x² − ζ_hy²`). With `e_3 = 0`, mixed sheets: `N(C_•) = ±2^{φ(h)}` ⟹ `(C_•) = (2)` ⟹
+> ### `σ_3(x) = u_Ax`, `σ_3(y) = u_By` — **both sheet encodings are σ₃-ambiguous, with 2-unit cofactors.** The vanishing's ambiguity structure descends, not just the vanishing.
+
+**(ii) Norm-difference identity + parity kill** `[P]`: `C_A − C_B = 2sσ(s)` ⟹
+> ### `u_A − ζ_hu_B = N_{n/h}(e_1(U))`; mod `𝔮` the LHS ≡ 0 ⟹ `m` EVEN ⟹ with R550's sieve: **`e_3 = 0` forces `m ≡ 2 (mod 4)`** — `(9,3)` and every odd mass closed; residue `m ≡ 2 (4), m ≥ 10`, with SOME sheet non-monomially ambiguous (both monomial ⟹ `m ≤ 6` dead by B153(iii) at conductor `h`).
+
+**(iii) Char-0 TIV frame**: define char-0 TIV = non-monomial σ₃-ambiguous ternary encoding of
+weight ≥ 4 (= `gw^eμ` form, B153(iv)); weight ≤ 2 solutions exist = the CYCLOTOMIC UNITS
+(`1−ζ ↦ (1+ζ+ζ²)(1−ζ)`) ⟹ the right statement is a **WEIGHT FLOOR** (char-0 mirror of R404's
+mod-`p` floor): *every σ₃-ambiguous ternary encoding of weight ≥ 4 is torsion* — given the
+machine, this closes all of `j = 3`; `σ_j`-analogues close every odd `j` (general-`j` factoring =
+next verification).
+**(iv) Good reduction of the machine** `[P at j = 3]`: every cofactor is 2-supported (B150's
+family) ⟹ the factorization reduces faithfully mod every odd `𝔭` ⟹ a dirty odd-`j` window runs
+the same machine mod `𝔭` and lands on an encoding collision at the prime — a TIV:
+> ### **a TIV-free prime exhibits no odd-`j` windows** — dirty by good reduction, clean by the weight floor (whose violations are char-0 TIVs); char 0 is the generic prime and B135's base injectivity is its weight-1 TIV-freeness, already a theorem. ONE hypothesis covers residue and terminals. ⟨R551⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
