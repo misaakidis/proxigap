@@ -13,11 +13,23 @@ LOCAL   refs/kkh_eprint_2026-782.pdf
         prize [Fou25]."
         Affiliations: Krachun (Princeton), Kazanin (Stanford), Haböck (StarkWare).
 
-  *** ALIAS WARNING — CITED AS [KK25] ELSEWHERE. ***
+  *** ALIAS WARNING — CITED AS [KK25] ELSEWHERE, WITH A DIFFERENT TITLE AND
+  ONE FEWER AUTHOR. ***
   The S-two whitepaper ([CGHLL26], ePrint 2026/532) cites this work throughout
-  as "[KK25] Krachun and Kazanin" — two authors, year 2025 — because it saw a
-  pre-publication draft.  Its Theorem 37 and Lemma 9 are this paper's results.
+  as [KK25], and its reference list reads, verbatim:
+      "KK25.  Dmitry Krachun and Stepan Kazanin.  FAILURE OF THE PROXIMITY GAP
+       CONJECTURE FOR REED-SOLOMON CODE CLOSE TO THE CAPACITY REGIME.
+       IN COMMUNICATION WITH THE ETHEREUM FOUNDATION, DECEMBER 2025."
+  So: TWO authors, a DIFFERENT title, and a December 2025 private communication
+  to the EF — the same channel this paper's own footnote 1 describes ("A
+  preliminary version of this paper has been recently shared with the Ethereum
+  Foundation, in the context of their proximity prize [Fou25]").  The published
+  ePrint 2026/782 adds HABÖCK as third author and retitles.
+  Its Theorem 37 and Lemma 9 are this paper's results.
   When reading S-two, [KK25] = [KKH26].  See cghll26_stwo_whitepaper.txt §(c).
+  *** FIRST NAMES, VERIFIED AGAINST THE PDF TITLE PAGE: Dmitry Krachun
+  (Princeton), STEPAN Kazanin (Stanford) — not Sergei — Ulrich Haböck
+  (StarkWare). ***
 
   *** THIRD-PARTY PLACEMENT OF THIS RESULT ON THE DISTANCE AXIS. ***
   [CGHLL26] Remark 38 proves that this paper's θ = 1 - ρ - η, η = ρ/(τ log n),
@@ -53,7 +65,7 @@ LOCAL   refs/kkh_eprint_2026-782.pdf
 1. BIB ENTRY
 --------------------------------------------------------------------------------
 @misc{KKH26,
-  author       = {Dmitrii Krachun and Sergei Kazanin and Ulrich Hab\"ock},
+  author       = {Dmitry Krachun and Stepan Kazanin and Ulrich Hab\"ock},
   title        = {Failure of proximity gaps close to capacity},
   howpublished = {Cryptology ePrint Archive, Paper 2026/782},
   year         = {2026},

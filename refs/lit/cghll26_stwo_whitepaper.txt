@@ -500,7 +500,10 @@ METHODOLOGY — the parts that matter for this literature
       13–15 in Table 5) and 14–20 in round 3 (vs 2–8).
 
 (e) §6 — FUTURE RELEASES (each a live pointer).
-    * LIFTED FRI [HHM25]: commit the ensemble lifted to the LARGEST domain,
+    * LIFTED FRI [HHM25] = Ulrich Haböck, Adrian Hamelink, Andrew Milson,
+      "Lifted FRI: A uniform multi-domain polynomial commitment scheme", 2025,
+      *** listed in S-two's own bibliography as "TO APPEAR SOON" — NOT YET
+      PUBLIC (checked 2026-08-26). ***  Commit the ensemble lifted to the LARGEST domain,
       without duplication cost, via a MEMOIZED MERKLE TREE branching along the
       bit-reverse indexed tree.  "It furthermore GREATLY SIMPLIFIES THE
       SOUNDNESS ANALYSIS, SINCE CROSS-DOMAIN CORRELATED AGREEMENT IS GIVEN PER
