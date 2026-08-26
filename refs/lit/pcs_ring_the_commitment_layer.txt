@@ -1,0 +1,407 @@
+================================================================================
+THE COMMITMENT LAYER — WHO CONSUMES A PROXIMITY GAP, AND AT WHAT RADIUS
+  [BCRSVW19] Aurora  · [GLSTW23] Brakedown/Shockwave · [BCFRRZ25] Blaze
+  [NA25] Ligerito    · [BMNW25] ARC                  · [BFRW25] TensorSwitch
+  [DP24] Binius      · [BSCKL22] ECFFT Part II
+================================================================================
+TIER 2 — protocol layer, GROUPED ENTRY.
+ROLE    *** THE DEMAND SIDE.  Each of these is a system whose security bound
+        contains a correlated-agreement or list-size term.  This entry answers,
+        for each: WHICH CODE, WHICH AGREEMENT PROPERTY, AT WHICH RADIUS, OVER
+        WHICH FIELD.  That is the table a paper needs when it claims a result
+        "matters for deployed systems" — or claims it does not. ***
+STATUS  Abstracts + technique sections read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/{bcrsvw19_aurora, glstw23_brakedown, bcfrrz25_blaze,
+        na25_ligerito, bmnw25_arc, bfrw25_tensorswitch, dp24_fri_binius,
+        bsckl22_ecfft2}.pdf
+NOTE    BaseFold [ZCF24], WHIR [ACFY25], STIR [ACFY24] and FRI itself have their
+        own entries (zcf24_basefold.txt, acfy25_whir.txt, stir24_*.txt,
+        fri18_fast_rs_iopp.txt).  This entry covers the rest of the ring.
+
+================================================================================
+SUMMARY TABLE — WHAT EACH SYSTEM NEEDS FROM THIS LITERATURE
+================================================================================
+  system        code                    agreement property needed    radius
+  ------------  ----------------------  ---------------------------  ----------
+  Aurora        RS, smooth subgroup     CA for a random linear        UD / Johnson
+                                        combination of oracles
+  Brakedown     linear-time encodable   interleaved-code proximity    UD (δ/3-ish)
+                (expander-based)        (Ligero-style row test)
+  Shockwave     RS                      same, RS instantiation        UD / Johnson
+  Blaze         RAA (repeat-accumulate  proximity for the OUTER code  UD
+                -accumulate), binary    only; code-switching moves
+                                        the rest to an existing IOPP
+  Ligerito      ANY code whose          Ligero-style interleaved      UD
+                generator rows are      proximity + sumcheck
+                efficiently evaluable
+  ARC           RS                      *** CA up to 1-sqrt(ρ), and
+                                        the conjectured regime past  Johnson,
+                                        it ***                       capacity
+                                                                     conjecturally
+  TensorSwitch  *** ANY linear code
+                with rate ρ, LIST-
+                DECODING and
+                CORRELATED AGREEMENT
+                up to δ ***             both, explicitly, as inputs  δ, generic
+  Binius        RS / Reed–Muller over   Brakedown-style interleaved   UD
+                towers of BINARY fields proximity
+  ECFFT II      ELLIPTIC-CURVE codes    proximity to an AG code on    UD / Johnson
+                (AG codes of positive   an elliptic-curve subgroup
+                genus) over ANY large
+                field
+
+  *** THE TWO ENTRIES THAT MATTER MOST FOR THE PRIZE QUESTION ARE [BFRW25] AND
+  [BMNW25]: TensorSwitch takes list-decodability AND correlated agreement up to
+  δ as EXPLICIT HYPOTHESES OF ITS MAIN THEOREM, and ARC's efficiency claim
+  depends on reaching the list-decoding radius.  THOSE ARE THE PLACES WHERE A
+  δ* RESULT CHANGES A PUBLISHED EFFICIENCY NUMBER DIRECTLY. ***
+
+================================================================================
+1. [BCRSVW19] AURORA — Ben-Sasson, Chiesa, Riabzev, Spooner, Virza, Ward
+================================================================================
+BIB  @inproceedings{BCRSVW19, author = {Eli Ben-Sasson and Alessandro Chiesa and
+       Michael Riabzev and Nicholas Spooner and Madars Virza and Nicholas P.
+       Ward}, title = {Aurora: Transparent Succinct Arguments for {R1CS}},
+       booktitle = {EUROCRYPT 2019}, year = {2019}, note = {ePrint 2018/828}}
+
+  A zkSNARK for R1CS with a TRANSPARENT setup, plausibly post-quantum, from
+  lightweight cryptography.  Proof size O(log^2 n); prover O(n log n) field
+  ops; verifier O(n).  "At 128 bits of security, proofs are less than 130 kB
+  even for several million constraints, more than 20x shorter than prior zkSNARK
+  with similar features."
+  *** THE KEY INGREDIENT: A UNIVARIATE SUMCHECK.  "a new Interactive Oracle Proof
+  (IOP) for solving a UNIVARIATE ANALOGUE of the classical sumcheck problem
+  [LFKN92], originally studied for multivariate polynomials.  Our protocol
+  verifies the sum of entries of a REED–SOLOMON CODEWORD OVER ANY SUBGROUP OF A
+  FIELD." ***
+  Also ships `libiop`, "an open-source library for writing IOP-based arguments,
+  in which a toolchain of transformations enables programmers to write new
+  arguments by writing simple IOP sub-components."
+
+  WHY IT IS IN THIS LITERATURE:
+   * It is the canonical RS-code-over-a-smooth-subgroup IOP other than FRI/STARK,
+     and the one whose SUMCHECK is carried into the circle setting by [CGHLL26]
+     §6 (the flat sumcheck of [BCR+19] "can be carried over to the circle by
+     using the Laurent representation of circle polynomials [DH24]").
+   * ITS SECURITY ANALYSIS IS WHERE THE "BATCH SEVERAL ORACLES WITH ONE RANDOM
+     COMBINATION" STEP IS PAID FOR BY A PROXIMITY GAP.  Aurora predates
+     [BCIKS20], so its bounds are the pre-improvement ones.
+  RELATION TO THE_PROOF: cite as the univariate-sumcheck source and as the
+  origin of libiop; it is NOT a proximity-gap paper and should not be cited as
+  one.
+
+================================================================================
+2. [GLSTW23] BRAKEDOWN (and SHOCKWAVE) — Golovnev, Lee, Setty, Thaler, Wahby
+================================================================================
+BIB  @inproceedings{GLSTW23, author = {Alexander Golovnev and Jonathan Lee and
+       Srinath Setty and Justin Thaler and Riad S. Wahby}, title = {Brakedown:
+       Linear-time and field-agnostic {SNARKs} for {R1CS}},
+       booktitle = {CRYPTO 2023}, year = {2023}, note = {ePrint 2021/1043}}
+
+  *** THE FIRST BUILT SYSTEM WITH A LINEAR-TIME PROVER: O(N) field operations
+  for an N-sized R1CS instance.  No trusted setup, plausibly post-quantum.  "It
+  is COMPATIBLE WITH ARBITRARY FINITE FIELDS OF SUFFICIENT SIZE; this property
+  is NEW among built proof systems with sublinear proof sizes." ***
+  METHOD: the polynomial commitment of Bootle–Chiesa–Groth (TCC 2020) + the
+  linear-time IP of Spartan (CRYPTO 2020).  "A core ingredient ... is a
+  LINEAR-TIME ENCODABLE CODE.  Existing constructions of such codes are believed
+  to be impractical.  Nonetheless, we design and engineer a new one that is
+  practical in our context."  The RS-code variant is SHOCKWAVE: "not a
+  linear-time SNARK, but it provides shorter proofs and lower verification
+  times than Brakedown, and also provides a faster prover than prior plausibly
+  post-quantum SNARKs."
+
+  *** THE FIELD-AGNOSTICISM IS THE POINT FOR THIS LITERATURE.  Brakedown needs
+  NO smooth subgroup and NO FFT-friendly field; it needs a code with good
+  distance and a Ligero-style interleaved proximity test in the UNIQUE-DECODING
+  regime.  IT IS THEREFORE COMPLETELY INSENSITIVE TO ANY RESULT ABOUT RS CODES
+  BEYOND JOHNSON.  A paper claiming "no impact on deployed systems" should name
+  Brakedown as a system that genuinely has no exposure — and then say which ones
+  do. ***
+  RELATION: the antipode of the FRI line.  Cite it as the existence proof that
+  the smooth-domain / large-field regime is a CHOICE made for proof size, not a
+  necessity.
+
+================================================================================
+3. [BCFRRZ25] BLAZE — Brehm, Chen, Fisch, Resch, Rothblum, Zhang
+================================================================================
+BIB  @misc{BCFRRZ25, author = {Martijn Brehm and Binyi Chen and Ben Fisch and
+       Nicolas Resch and Ron D. Rothblum and Zhang}, title = {Blaze: Fast
+       {SNARKs} from Interleaved {RAA} Codes},
+       howpublished = {ePrint 2024/1609}, year = {2025}}
+       [Cited by CGHLL26 as [BCF+24].]
+
+  A multilinear PCS over BINARY FIELDS.  "The commitment is dominated by 8n
+  field additions (i.e., XORs) and one Merkle tree computation.  The evaluation
+  proof generation is dominated by 6n additions and 5n multiplications ...
+  The verifier runs in time O_λ(log^2 n)."  Prover faster than everything but
+  Brakedown, with much smaller proofs.
+  TWO INGREDIENTS:
+   1. *** CODE-SWITCHING (building on Ron-Zewi–Rothblum, JACM 2024): "we show
+      how to COMPOSE ANY ERROR-CORRECTING CODE together with an interactive
+      oracle proof of proximity (IOPP) underlying existing MLPCS constructions,
+      into a new MLPCS.  The new MLPCS INHERITS ITS PROVING TIME FROM THE CODE'S
+      ENCODING TIME, AND ITS VERIFICATION COMPLEXITY FROM THE UNDERLYING MLPCS.
+      The composition is distinctive in that IT IS DONE PURELY ON THE
+      INFORMATION-THEORETIC SIDE." ***
+   2. The RAA (REPEAT-ACCUMULATE-ACCUMULATE) code, with "new asymptotic and
+      concrete bounds, which demonstrate that (for sufficiently large message
+      sizes) this code has a BETTER ENCODING TIME VS. DISTANCE TRADEOFF than
+      previous linear-time encodable codes".
+
+  *** WHY CODE-SWITCHING MATTERS HERE.  It DECOUPLES the code you encode with
+  from the code you prove proximity to.  A system can take its prover speed from
+  an RAA code and its verifier and soundness analysis from an RS-based IOPP.
+  THAT MEANS AN RS PROXIMITY RESULT PROPAGATES INTO SYSTEMS THAT DO NOT
+  ENCODE WITH RS AT ALL.  Any scope claim must account for this indirection. ***
+  [CGHLL26] p.81 lists Blaze among the systems line-decodability underpins.
+  NOTE the follow-up in the same family: [BFRW25] TensorSwitch (§6 below) and
+  ePrint 2026/1489 "SwitchFold: Code-Agnostic Succinct Polynomial Commitments
+  via Recursive Code Switching".
+
+================================================================================
+4. [NA25] LIGERITO — Novakovic, Angeris
+================================================================================
+BIB  @misc{NA25, author = {Andrija Novakovic and Guillermo Angeris},
+       title = {Ligerito: A Small and Concretely Fast Polynomial Commitment
+       Scheme}, howpublished = {ePrint 2025/1187}, year = {2025}}
+
+  Proof size ~log(N)^2 / log log(N) for univariate and multilinear evaluations
+  over a large enough field.  Benchmark: "for a polynomial with 2^24
+  coefficients over a 32-bit BINARY field, our Julia prover implementation has a
+  proving time of 1.3 seconds and a proof size of 255 KiB" on an M1 MacBook Pro.
+  *** THE FLEXIBILITY CLAIM IS THE RELEVANT PART: "any linear code for which THE
+  ROWS OF THE GENERATOR MATRIX CAN BE EFFICIENTLY EVALUATED can be used.  Such
+  codes include Reed–Solomon codes, Reed–Muller codes, among others." ***
+  Its framing of the field: "state-of-the-art schemes require the use of
+  specific error correcting codes, such as Reed–Solomon codes, or require fields
+  with particular properties" — Ligero being the noted exception, and Ligerito
+  the modernisation of it.
+  Sumcheck is used to express "arbitrary inner products with the coefficients of
+  the provided polynomial ... with nearly no additional overhead".
+  RELATION: another data point that the RS/smooth-domain dependency is a design
+  choice.  Its proximity requirement is Ligero-style and lives in the
+  unique-decoding regime.
+
+================================================================================
+5. [BMNW25] ARC — Bünz, Mishra, Nguyen, Wang
+================================================================================
+BIB  @misc{BMNW25, author = {Benedikt B\"unz and Pratyush Mishra and
+       Wilson Nguyen and William Wang}, title = {{ARC}: Accumulation for
+       {Reed--Solomon} Codes}, howpublished = {ePrint 2024/1731}, year = {2025}}
+
+  *** A HASH-BASED ACCUMULATION SCHEME FOR PROOF-CARRYING DATA WITH AN
+  UNBOUNDED NUMBER OF ACCUMULATION STEPS, WHOSE CORE IS "A NEW ACCUMULATION
+  SCHEME FOR CLAIMS ABOUT PROXIMITY OF CLAIMED CODEWORDS TO THE REED–SOLOMON
+  CODE." ***  Prior hash-based accumulation [BMNW24] bounded the depth d of the
+  PCD graph; ARC removes the bound.
+
+  THE PROXIMITY NUMBERS, VERBATIM:
+   * "for accumulating claims about proximity to the RS code of rate ρ, our
+     scheme requires only  2λ·log(1/ρ)  MERKLE TREE OPENINGS, and WE CAN GET RID
+     OF THE FACTOR OF 2 WHEN ASSUMING COMMON CONJECTURES ABOUT LIST-DECODING OF
+     RS CODES [BBHR18; BGKS20]."
+     *** A FACTOR-OF-TWO EFFICIENCY CLAIM THAT IS EXPLICITLY CONDITIONAL ON THE
+     CONJECTURES THE PRIZE IS ABOUT. ***
+   * By comparison [BMNW24]'s verifier needs O(dλ) openings for depth d.
+   * "We are able to avoid this depth bound because the techniques underlying
+     our scheme are DISTANCE-PRESERVING: if the inputs are at most δ-far from
+     the RS code, then so is the output.  In contrast, the approach of Bünz et
+     al. [BMNW24] is not distance-preserving: the output is only guaranteed to be
+     δ+ε-far."
+     *** "DISTANCE-PRESERVING" IS THE ACCUMULATION-SETTING NAME FOR ZERO
+     DISTANCE LOSS — the same quantity [KKH26] Theorem 1 lower-bounds as θ*, and
+     the same quantity [GG25]/[Hab25] call the CA distance loss.  A result about
+     how much distance a batching step must lose is DIRECTLY a result about how
+     deep an ARC-style PCD graph can go. ***
+   * "unlike the approach of [BMNW24], OUR SCHEME EXTENDS TO LIST-DECODING RADIUS
+     1 - sqrt(ρ), which enables further efficiency improvements."
+  TOOLS: out-of-domain sampling from [BGKS20] (= DEEP-FRI) and [ACFY24] (STIR).
+  NEW NOTION: INTERACTIVE ORACLE REDUCTIONS (IORs), "extend[ing] prior notions of
+  Reductions of Knowledge to the setting of IOPs", for modular security analysis.
+  TWO NP SCHEMES BUILT ON IT: one accumulating RS proximity claims as "an
+  almost-drop-in replacement in existing PCD deployments based on IOP-based
+  SNARKs"; one directly for R1CS / polynomial constraint systems.
+
+  *** RELATION TO THE_PROOF: THIS IS THE CLEAREST PUBLISHED CASE WHERE THE
+  DISTANCE LOSS OF A BATCHING STEP IS THE ENTIRE POINT.  If THE_PROOF §7's slack
+  law σ' = σ/2 - u is a statement about how much slack a fold consumes, ARC is
+  the application in which that quantity is the headline efficiency parameter.
+  Cite it when motivating why zero-loss (or bounded-loss) correlated agreement
+  is worth proving. ***
+
+================================================================================
+6. [BFRW25] TENSORSWITCH — Bünz, Fisch, Rothblum, Wang
+================================================================================
+BIB  @misc{BFRW25, author = {Benedikt B\"unz and Ben Fisch and Ron D. Rothblum
+       and William Wang}, title = {{TensorSwitch}: Nearly Optimal Polynomial
+       Commitments from Tensor Codes},
+       howpublished = {ePrint 2025/2065}, year = {2025}}
+
+  *** THE MAIN THEOREM TAKES THE PRIZE'S TWO PROPERTIES AS EXPLICIT HYPOTHESES.
+  Abstract, verbatim: "The protocol uses ANY LINEAR CODE with rate ρ,
+  LIST-DECODING AND CORRELATED AGREEMENT UP TO δ, and encoding time τ·ℓ, where ℓ
+  is the block length."  Then, up to lower-order terms:
+      commitment time   (τ/ρ^2 + τ/ρ + 3)·n field multiplications
+      opening time      6n field multiplications
+      QUERY COMPLEXITY  λ / ( -log(1 - δ^2) )
+      verification      O(λ log n)
+      proof             O(log log n) oracles of total size (λn)^{0.5+o(1)}
+  INSTANTIATIONS GIVEN:
+      RS, rate 1/2:  query complexity 2.41λ; commitment (6 log n + 3)·n mults
+      RAA, rate 1/4, distance 0.19:  query complexity 19λ; commitment 42n
+                                     additions + 3n mults
+  *** δ ENTERS THE QUERY COUNT AS λ/(-log(1-δ^2)).  A LARGER PROVEN δ IS
+  IMMEDIATELY FEWER QUERIES AND A SMALLER PROOF, WITH A PUBLISHED FORMULA.  THIS
+  IS THE SINGLE BEST CITATION FOR "WHAT A BIGGER δ IS WORTH", BECAUSE THE
+  DEPENDENCE IS EXPLICIT AND THE CODE IS GENERIC. ***
+
+  §2.3 "BEYOND THE UNIQUE DECODING RADIUS" — the mechanism, in their words:
+    The base protocol has query complexity t = λ/(-log(1 - δ_UD^2)) because G
+    and M are defined by correcting fewer than δ_UD errors.  Two straw men fail:
+     * "Suppose we define G to be the column-wise decoding of F under C ...
+       If δ_col is beyond the unique decoding radius of C, THERE MAY BE
+       (EXPONENTIALLY) MANY CHOICES OF G."
+     * "Even if G were fixed, suppose we define M to be the decoding of G under
+       the k-fold interleaving of C ... If δ_row is beyond the unique decoding
+       radius, THERE MAY BE MANY CHOICES OF M."
+    "We address both issues with OUT-OF-DOMAIN SAMPLING [BGKS20], which enables
+    setting δ_col and δ_row to be within the LIST DECODING radius of C and of
+    the k-fold interleaving of C, respectively.  Unlike prior work, we leverage
+    'TWO ROUNDS' of out-of-domain sampling."
+    The two binding conditions, for a sufficiently large field:
+      (i) the codewords within δ_col of any column of F disagree on the
+          multilinear evaluations of their messages at a random ζ ∈ F^{log k};
+      (ii) the interleaved codewords within δ_row of G disagree on the
+          multilinear evaluations at a random ζ' ∈ F^{log n}.
+    *** OUT-OF-DOMAIN SAMPLING IS HOW A LIST IS COLLAPSED TO A UNIQUE ELEMENT,
+    AND ITS ERROR IS ℓ(θ)·(something)/|F| — SO THE LIST SIZE IS THE PRICE.  THAT
+    IS EXACTLY THE STRUCTURE OF [CGHLL26]'s DEEP ROUND (Lemma 7) AND OF STIR AND
+    WHIR.  IT ALSO EXPLAINS WHY *BOTH* GRAND CHALLENGES ARE NEEDED: correlated
+    agreement gives you the batching step, list size gives you out-of-domain
+    sampling. ***
+  §3.5 has a dedicated MUTUAL CORRELATED AGREEMENT preliminary; §2.5 is
+  round-by-round security; §7 introduces RIGHT-EXTENSIONS OF LINEAR CODES with
+  succinct and delegatable variants.
+  [CGHLL26] p.81 names TensorSwitch among the systems line-decodability
+  underpins.
+
+================================================================================
+7. [DP24] BINIUS / FRI-BINIUS — Diamond, Posen
+================================================================================
+BIB  @misc{DP24, author = {Benjamin E. Diamond and Jim Posen},
+       title = {Succinct Arguments over Towers of Binary Fields},
+       howpublished = {ePrint 2023/1784}, year = {2024}}
+
+  A SNARK for TOWERS OF BINARY FIELDS.  "Adapting Brakedown (CRYPTO '23), we
+  construct a multilinear polynomial commitment scheme suitable for polynomials
+  over TINY FIELDS, INCLUDING THAT WITH JUST TWO ELEMENTS.  Our commitment
+  scheme, unlike those of previous works, treats small-field polynomials WITH NO
+  EMBEDDING OVERHEAD."  Plus binary-field adaptations of HyperPlonk's product
+  and permutation checks and Lasso's lookup.  "Our binary PLONKish variant
+  captures standard hash functions — like Keccak-256 and Grøstl — extremely
+  efficiently ... precisely those Keccak-256-proofs which critically underlie
+  modern efforts to scale Ethereum."
+
+  *** WHY IT IS HERE, AND IT IS NOT WHAT ONE MIGHT EXPECT.  Binius is the
+  clearest case of the SMALL-BASE-FIELD regime taken to its extreme: F_2 as the
+  base.  By [BCFW25] Lemma D.3 / [FS25] Cor 3.6 the Elias ceiling for a code
+  whose ALPHABET is a small field is computed with H over that small field, so
+  the ceiling r_E = the θ with ρ = 1 - H_{|B|}(θ) is at its lowest here.
+  SIMULTANEOUSLY, [BKR10]/[BCHKS25] §5's SUBSPACE POLYNOMIALS make characteristic
+  2 the one setting where bad list-decoding and CA are PROVEN well inside
+  capacity.  *** BINARY TOWERS ARE THE WORST CASE ON BOTH AXES, WHICH IS WHY
+  [CGHLL26] A.5 SAYS THE CHAR-2 CASE "basically rules out any distance beyond
+  Johnson radius" AND WHY THE PRIME-FIELD CONJECTURE IS STATED SEPARATELY. ***
+  Binius's own commitment is Brakedown-style and lives in the unique-decoding
+  regime, so it is not directly exposed — but any FRI-Binius variant that pushes
+  past Johnson would be, and in the worst possible field.
+  RELATION: cite as the concrete instantiation of "small base field", and as the
+  reason the char-2 counterexample literature is not academic.
+
+================================================================================
+8. [BSCKL22] ECFFT PART II — Ben-Sasson, Carmon, Kopparty, Levit
+================================================================================
+BIB  @inproceedings{BSCKL22, author = {Eli Ben-Sasson and Dan Carmon and
+       Swastik Kopparty and David Levit}, title = {Scalable and Transparent
+       Proofs over All Large Fields, via Elliptic Curves ({ECFFT} Part {II})},
+       booktitle = {TCC 2022}, year = {2022}, note = {ePrint 2022/1542}}
+
+  *** THE PAPER THAT REMOVES THE SMOOTHNESS ASSUMPTION ALTOGETHER.  "Scalable
+  IOPs ... have been known to exist thus far only over a set of finite fields of
+  NEGLIGIBLE DENSITY, namely, over 'FFT-FRIENDLY' fields that contain a subgroup
+  of size 2^k.  Our main result is to show that scalable IOPs can be constructed
+  OVER ANY SUFFICIENTLY LARGE FINITE FIELD, of size that is at least QUADRATIC in
+  the length of computation." ***
+  METHOD: "we generalize the prior techniques and use NEW ALGEBRAIC GEOMETRY
+  CODES EVALUATED ON SUB-GROUPS OF ELLIPTIC CURVES (ELLIPTIC CURVE CODES).  We
+  also show a new arithmetization scheme that uses the rich and well-understood
+  GROUP STRUCTURE OF ELLIPTIC CURVES to reduce statements of computational
+  integrity to other statements about the PROXIMITY OF FUNCTIONS EVALUATED ON THE
+  ELLIPTIC CURVE to the new family of elliptic curve codes."
+  THE HONEST DIFFICULTY, IN THEIR WORDS: "our new IOP constructions force us to
+  use new codes (ones that are NOT BASED ON POLYNOMIALS), and this poses a new
+  set of challenges involving THE MORE RESTRICTED AUTOMORPHISM GROUP OF THESE
+  CODES, and the constraints of RIEMANN–ROCH SPACES OF STRICTLY POSITIVE GENUS."
+
+  *** RELATION TO THE_PROOF — THIS IS THE THIRD DOMAIN, AND THE HARDEST TEST.
+  The prize (Def 2.12) fixes SMOOTH domains — a multiplicative coset of a 2-power
+  subgroup.  [HLP24]/[CGHLL26] use the CIRCLE group over a Mersenne prime.
+  [BSCKL22] uses SUBGROUPS OF ELLIPTIC CURVES with codes of positive genus.  All
+  three are "a group of 2-power order with a 2-to-1 endomorphism", and FRI's fold
+  is the same operation in each.  IF THE_PROOF's §4 INVOLUTION TREE AND §5 FOLD
+  ARE REALLY STATEMENTS ABOUT A 2-ADIC GROUP CHART RATHER THAN ABOUT F^*, THEN
+  ALL THREE SHOULD BE EXPRESSIBLE IN THE SAME LANGUAGE — AND THE POSITIVE-GENUS
+  CASE IS WHERE THAT CLAIM WOULD ACTUALLY BE TESTED, BECAUSE THERE THE CODE IS
+  NOT A SPACE OF POLYNOMIALS.  Either the machinery survives (a real strengthening)
+  or it visibly needs polynomials (a scope statement worth making). ***
+
+================================================================================
+9. WHAT THIS ENTRY IS FOR — ACTION-ORIENTED SUMMARY
+================================================================================
+  A1. *** THE HONEST SCOPE PARAGRAPH HAS THREE TIERS, NOT TWO. ***
+      (i) NO EXPOSURE: Brakedown, Ligerito, Binius's own commitment, Blaze's
+          RAA layer — unique-decoding regime, no RS-beyond-Johnson dependency.
+      (ii) EXPOSED VIA A CONJECTURE, WITH A PUBLISHED PRICE: ARC (a factor 2 in
+          Merkle openings), S-two (0.83β–0.91β vs β bits/query; ~2x proof size),
+          WHIR/STIR/BaseFold (their list-decoding-regime analyses).
+      (iii) EXPOSED BY HYPOTHESIS: TensorSwitch, whose main theorem literally
+          reads "any linear code with rate ρ, list-decoding and correlated
+          agreement up to δ", with query complexity λ/(-log(1-δ^2)).
+      A claim about deployed impact should say which tier it is talking about.
+  A2. CODE-SWITCHING ([BCFRRZ25]) MEANS TIER (i) IS NOT CLOSED UNDER COMPOSITION.
+      A system can take encoding from an RAA code and soundness from an RS IOPP.
+      Do not conclude "does not use RS" from "does not encode with RS".
+  A3. OUT-OF-DOMAIN SAMPLING IS WHERE LIST SIZE IS PAID FOR, IN EVERY SYSTEM
+      THAT GOES PAST UNIQUE DECODING: [BGKS20] DEEP-FRI, STIR, WHIR, ARC,
+      TensorSwitch (twice), and S-two's DEEP round.  *** THAT IS WHY [ABF26]'s
+      GRAND LIST-DECODING CHALLENGE IS NOT A SIDE QUEST: correlated agreement
+      buys the batching round, list size buys the out-of-domain round, and
+      every deployed past-Johnson system needs both. ***
+  A4. TENSORSWITCH'S λ/(-log(1-δ^2)) IS THE BEST ONE-LINE ANSWER TO "WHAT IS A
+      LARGER δ WORTH?", AND ARC'S 2λ·log(1/ρ) (halved under the conjectures) IS
+      THE SECOND BEST.  Both are generic in the code, so neither depends on the
+      smoothness question being settled to be quotable.
+  A5. ECFFT II IS THE DOMAIN-ROBUSTNESS TEST.  See §8.
+
+================================================================================
+10. CROSS-REFERENCES
+================================================================================
+  cghll26_stwo_whitepaper.txt     (p.81 names Basefold, WHIR, STIR, Blaze,
+                                   TensorSwitch as line-decodability consumers)
+  acfy25_whir.txt, stir24_shift_to_improve_rate.txt, zcf24_basefold.txt,
+  bgks20_deep_fri.txt             (out-of-domain sampling, the shared tool)
+  hlp24_circle_starks.txt         (the second domain)
+  fs25_small_field_snargs.txt, bcfw25_linear_time_accumulation.txt
+                                   (the base-field effect that makes Binius the
+                                    extreme case)
+  bad_words_for_structured_rs.txt, aggz25_random_rs_linear_alphabets.txt §3
+                                   ([BKR10]: why char 2 is the bad case)
+  ahiv17_ligero.txt               (the interleaved proximity test all of
+                                   Brakedown/Blaze/Ligerito descend from)
+  bcs16_cms19_cch18_the_transform_layer.txt   (§2.5 of TensorSwitch is RBR)
+  _tables/TABLE_3_protocol_chain.txt
+  TO FETCH  Ron-Zewi–Rothblum, JACM 2024 (code-switching) — C33
+            [BMNW24] the bounded-depth predecessor of ARC — C34
+            ePrint 2026/1489 SwitchFold — C35
+            [DP25] the FRI-Binius follow-up — C36
