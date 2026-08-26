@@ -2671,6 +2671,44 @@ literature.** Likewise the self-inversive literature answers the *converse* ques
 char-0 horizon corner (item 49b's middle) has **no literature at all** — good for novelty, no help
 available. ⟨R540⟩
 
+**B144 · The move at the horizon: the kernel is DIHEDRAL, and M4's "level-down ties" are the
+other tree's symmetries** `[P for (i)-(iii); M exhaustive at n=16]` *(R541; verification
+`experiments/r541_horizon_move_kernel.py`)*
+**(i) The move law, integrally.** `E_{T^δ}(z) = E_{T∖B}(z)·E_B(−z)` gives
+> ### `e_j(T^δ) − e_j(T) = −2·Σ_{i odd}(−1)^i·e_i(B)·e_{j−i}(T∖B)`
+
+— item 39's kernel functional law with the factor `2` and the signs restored (39 is its mod-2
+shadow). `[M]` 127,232/127,232 at `|B| = 1`, `n = 16`, `m = 4,5,6` pair-free.
+**(ii) Every move costs ≥ `h`, so the horizon is move-blind.** `v_𝔮(Δ_j) = h + v_𝔮(e_{j−1}(T∖α))`
+since `v_𝔮(2) = h`; the certificate is a `𝔮`-unit on alive pencils (15′), so **no move ever changes
+the leading digit** — item 35's "signs cost `h` digits", one-sided.
+**(iii) Single-move forcing IS the horizon corner.** `Δ_j = −2α·e_{j−1}(T∖α)`, so invisible ⟺
+`e_{j−1}(T∖α) = 0`: the same statement one size and one index down. Base cases proved (`j=1`:
+`e_0 = 1`; `j=2`: antichain). `[M]` **0 of 72,576** invisible at `j = 1,2,3`. *Two open items are one.*
+**(iv) But the kernel is NOT the rotations.** `[M]` exhaustive at `n = 16`: `(4,2) → {0,4}`,
+`(4,3) → {0}`, `(6,2) → {0,6}` all give `∅` + global involution only — **but `(6,3)` gives
+`{0: 1792, 4: 960}`**, with `e_3(T) ≠ 0` for all 960. The naive forcing statement is false.
+**(v) The 960 are the REFLECTION STRATUM, in closed form.** At `|B| = 4`, `T∖B = {α,β}`,
+invisibility ⟺ `e_1(B)·αβ + e_3(B) = 0`. If `B` is reflection-closed with axis `ν = ζ^v`
+(`B = ν/B`, the Joukowski cells of item 34) then `σ_{−1}(e_1(B)) = e_1(B)/ν` and `e_4(B) = ν²`, so
+reciprocity turns it into `e_1(B)·(αβ + ν) = 0` — and **`e_1(B) ≠ 0` by the antichain**, so
+> ### invisible ⟺ `B` reflection-closed with axis `ν` **and** `αβ = −ν`, i.e. `a+b ≡ v+h (mod n)`.
+
+`[M]` **necessary AND sufficient, 0 errors over all 26,880** `(T,B)` at `(m,j,|B|) = (6,3,4)`.
+Reflection-closure alone is insufficient (6,912 of 26,880 are closed; only 960 fire).
+**(vi) Consequence — binding needs BOTH trees.** Collisions = rotations ∪ global involution ∪
+reflection strata: the **dihedral** group, item 34's *"the dihedral group is both trees jointly"*,
+confirmed from the move side. **M4's "collisions = symmetries × level-down ties" has its ties
+identified — they are the horizon tree's symmetries, not a separate arithmetic phenomenon.** This
+also re-derives B70's reality condition (`αβ·e_1(B) + e_4(B)σ_{−1}(e_1(B)) = 0`) as exactly what
+reflection-closure solves, explaining "pays in dimension, half of it": the `(−1)`-eigenspace of the
+twisted conjugation has dimension `φ(n)/2` and the reflection strata populate it. **(E2)/Kronecker
+is untouched** — reflection solutions are not valuation-neutral moves but two-term cancellations, so
+the product formula does not see them; the second symmetry lives at the other place.
+**Fences:** (v) is proved and verified *in the stated cell only*; at larger `|B|` the terms
+`e_3(B), e_5(B), …` enter (i)'s sum and the two-term cancellation is unavailable — the same boundary
+B142(iii) found at `t = 3`. (iv)'s "and nothing else" is measured at `n = 16`, not proved. ⟨R541⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
