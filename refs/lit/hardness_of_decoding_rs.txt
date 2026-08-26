@@ -1,0 +1,186 @@
+================================================================================
+HARDNESS OF DECODING REED–SOLOMON — AND ON WHICH DOMAINS IT IS KNOWN
+  [GV05]  Guruswami, Vardy — MAXIMUM-LIKELIHOOD DECODING OF REED–SOLOMON CODES
+          IS NP-HARD; arXiv:cs/0405005
+  [CW04]  Cheng, Wan — ON THE LIST AND BOUNDED DISTANCE DECODABILITY OF
+          REED–SOLOMON CODES; arXiv:math/0405082
+  [CW08]  Cheng, Wan — COMPLEXITY OF DECODING POSITIVE-RATE REED–SOLOMON CODES;
+          arXiv:0802.1220
+  [AMS12] Augot et al. — DISCRETE LOGARITHM COMPUTATIONS OVER FINITE FIELDS
+          USING REED–SOLOMON CODES; arXiv:1202.4361
+================================================================================
+TIER 1 — *** THE SCOPE RESULT IN THIS ENTRY IS THE POINT: THE STRONGEST KNOWN
+        HARDNESS RESULT FOR RS DECODING *CONSTRUCTS ITS OWN EVALUATION SET*, IN
+        CHARACTERISTIC 2, FROM THE NP-HARD INSTANCE.  IT THEREFORE SAYS NOTHING
+        ABOUT SMOOTH DOMAINS — AND SAYING SO PRECISELY IS WORTH A PARAGRAPH IN
+        ANY PAPER TITLED "UNIQUE DECODING OF SMOOTH DOMAINS". ***
+STATUS  [GV05] §§1–2 read (including the reduction's construction); [CW04],
+        [CW08] abstracts read.  [AMS12] identified, not read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/{guruswami_vardy_mds_hardness, chengwan_list_bdd_rs,
+        chengwan_positive_rate_rs, dlog_via_rs_codes}.pdf
+
+--------------------------------------------------------------------------------
+1. [GV05] — NP-HARD, BUT LOOK AT THE DOMAIN
+--------------------------------------------------------------------------------
+  "It has been known for over 25 years that maximum-likelihood decoding of
+  GENERAL LINEAR codes is NP-hard [BMvT78].  Nevertheless, it was so far unknown
+  whether ML decoding remains hard for ANY SPECIFIC FAMILY OF CODES WITH
+  NONTRIVIAL ALGEBRAIC STRUCTURE.  In this paper, we prove that ML decoding is
+  NP-hard for the family of REED–SOLOMON CODES.  We moreover show that [it]
+  remains hard EVEN WITH UNLIMITED PREPROCESSING, thereby strengthening a result
+  of Bruck and Naor."
+  MOTIVATION, in their words: "all these algorithms fall in the general framework
+  of BOUNDED-DISTANCE decoders.  *** Our result shows that ASSUMING A BOUND ON
+  THE NUMBER OF CORRECTABLE ERRORS, AS THESE ALGORITHMS DO, IS NECESSARY, since
+  maximum-likelihood decoding is NP-hard. *** "
+  It also settles a question left open by Goldreich–Rubinfeld–Sudan, whose
+  polynomial-reconstruction hardness "does not include the essential restriction
+  that the evaluation points x_1,…,x_n are ALL DISTINCT (in fact, the proof of
+  [GRS] crucially exploits the fact that x_i = x_j for some i ≠ j)".
+
+  *** THE REDUCTION'S DOMAIN, READ OFF §2 STEP B VERBATIM — THIS IS THE SCOPE
+  FACT.  From a THREE-DIMENSIONAL MATCHING instance {t, T}:
+      "Set m = 3t, k = |T| − (t+1), w = t.  Let n = |T|."
+      "COMPUTING THE EVALUATION SET: *** LET q = 2^m. ***  First, construct the
+      finite field F_q ... Let α denote a root ... Now, CONVERT EACH TRIPLE
+      (a,b,c) ∈ T INTO A NONZERO ELEMENT OF F_q as follows:
+            (a, b, c)  ↦  x = α^{a−1} + α^{t+b−1} + α^{2t+c−1}
+      This produces n = |T| distinct nonzero elements x_1,…,x_n ∈ F_q.
+      *** SET THE EVALUATION SET D TO {x_1,…,x_n}. *** "
+  SO THE HARD INSTANCES ARE:
+    * over a field of characteristic 2 (q = 2^{3t}), NOT a prime field;
+    * with an evaluation set BUILT FROM THE 3DM INSTANCE — an arbitrary, sparse,
+      instance-dependent subset of F_{2^m} chosen for its F_2-linear structure
+      (each point is a sum of three distinct basis elements, i.e. a weight-3
+      vector in the chosen basis);
+    * NOT a multiplicative coset, NOT a subgroup, NOT smooth, and of size
+      n = |T| ≪ q.
+  *** THEREFORE: [GV05] ESTABLISHES THAT *THE FAMILY* OF RS CODES CONTAINS HARD
+  INSTANCES.  IT ESTABLISHES NOTHING ABOUT RS ON A FIXED MULTIPLICATIVE SUBGROUP
+  OF A PRIME FIELD.  THE HARDNESS COMES FROM THE FREEDOM TO CHOOSE D, AND THE
+  PRIZE REMOVES EXACTLY THAT FREEDOM.  This is the same structural point as
+  everywhere else in this corpus — see §3. ***
+  (Note also the weight-3-in-a-basis structure of D: it is an ADDITIVE-SUBSPACE
+  flavoured construction, kin to the subspace-polynomial counterexamples of
+  [BKR10]/[BCHKS25] §5.  Characteristic 2 again supplies the structure.)
+
+--------------------------------------------------------------------------------
+2. [CW04]/[CW08] — HARDNESS FROM DISCRETE LOG, AND A COUNTING THRESHOLD
+--------------------------------------------------------------------------------
+  *** [CW04] DEFINES A COUNTING THRESHOLD THAT IS EXACTLY THE KIND OF OBJECT
+  `THE_PROOF` COMPUTES, AND IT DEFINES THE WINDOW IN WHICH EVERYTHING IS OPEN. ***
+  "For a Reed–Solomon code [n,k]_q, A SIMPLE COUNTING ARGUMENT shows that for any
+  integer g < n, there exists at least one Hamming ball of radius n − g which
+  contains at least C(n,g)·q^{g−k} many codewords.  *** LET ĝ(n,k,q) BE THE
+  SMALLEST INTEGER g SUCH THAT C(n,g)·q^{g−k} < 1.  For the distance bound
+  BETWEEN n − √(nk) AND n − ĝ(n,k,q), WE DO NOT KNOW WHETHER THE REED–SOLOMON
+  CODE IS LIST, OR BOUNDED DISTANCE DECODABLE, nor do we know whether there are
+  polynomially many codewords in all balls of that radius.  IT IS GENERALLY
+  BELIEVED THAT THE ANSWERS TO BOTH QUESTIONS ARE NO. *** "
+  ==> *** n − √(nk) IS THE JOHNSON RADIUS AND n − ĝ IS A FIRST-MOMENT COUNTING
+  THRESHOLD.  SO THE "OPEN WINDOW" [CW04] NAMES IN 2004 IS *THE SAME WINDOW*
+  THIS ENTIRE CORPUS IS ABOUT — Johnson on one side, an annealed/counting bound
+  on the other.  ĝ IS THE ELIAS/ANNEALED THRESHOLD OF [ABF26] Cor 3.8 AND
+  `_tables/TABLE_1_deficit.txt` IN COMBINATORIAL DRESS.  A 2004 NUMBER-THEORY
+  PAPER AND A 2026 PRIZE ANNOUNCEMENT NAMING THE SAME INTERVAL, TWENTY-TWO YEARS
+  APART, IS WORTH ONE SENTENCE IN AN INTRODUCTION. ***
+  THE TWO RESULTS:
+   (1) "LIST DECODING CANNOT BE DONE for radius n − ĝ(n,k,q) or larger, OTHERWISE
+       THE DISCRETE LOGARITHM over F_{q^{ĝ(n,k,q)−k}} IS EASY."
+   (2) "Let h be a positive integer with h < q^{1/4} − 2.  THE DISCRETE LOGARITHM
+       PROBLEM OVER F_{q^h} CAN BE EFFICIENTLY REDUCED TO THE BOUNDED DISTANCE
+       DECODING PROBLEM of the Reed–Solomon code [q, 3h+4]_q WITH RADIUS
+       q − 4h − 4."
+   "These results show that THE DECODING PROBLEMS FOR THE REED–SOLOMON CODE ARE
+   AT LEAST AS HARD AS THE DISCRETE LOGARITHM PROBLEM over finite fields."
+   *** NOTE THE DOMAIN IN (2): the code is [q, 3h+4]_q — the FULL field as
+   evaluation set (extended RS), or F_q^* for [q−1, k].  THAT IS A GENUINELY
+   NATURAL DOMAIN, unlike [GV05]'s.  BUT IT IS THE WHOLE FIELD, NOT A 2-POWER
+   MULTIPLICATIVE SUBGROUP, AND THE RATE IS (3h+4)/q → 0. ***
+  [CW08] REMOVES THE RATE RESTRICTION: "The only known result [CW04] ... states
+  that it is at least as hard as the discrete logarithm in some cases where THE
+  INFORMATION RATE UNFORTUNATELY GOES TO ZERO.  In this paper, WE REMOVE THE RATE
+  RESTRICTION and prove that the same complexity result holds FOR ANY POSITIVE
+  INFORMATION RATE ... and RULES OUT THE POSSIBILITY OF A POLYNOMIAL TIME
+  ALGORITHM for ML decoding of RS codes of any rate under a well known
+  cryptographic hardness assumption."
+  *** AND A SIDE RESULT THAT BELONGS IN `TABLE_2`: "an EXPLICIT CONSTRUCTION of
+  Hamming balls of radius BOUNDED AWAY FROM THE MINIMUM DISTANCE, which contain
+  EXPONENTIALLY MANY CODEWORDS for Reed–Solomon code of ANY POSITIVE RATE less
+  than one.  The previous constructions ... only apply to Reed–Solomon codes of
+  DIMINISHING RATES."  THAT IS A LIST-SIZE COUNTEREXAMPLE AT CONSTANT RATE, FROM
+  2008, AND IT IS NOT IN `_tables/TABLE_2_attacks.txt`.  The domain is
+  RS_q[q−1,k], i.e. the FULL multiplicative group F_q^* — which IS a
+  multiplicative subgroup, though of order q−1 rather than a 2-power.  *** THAT
+  MAKES IT THE CLOSEST PRE-2020 RELATIVE OF THE MODERN COUNTEREXAMPLES AND IT
+  DESERVES A ROW. *** ***
+  [AMS12] is the constructive continuation — computing discrete logarithms *via*
+  RS decoding, i.e. the reduction run as an algorithm.  Identified only.
+
+--------------------------------------------------------------------------------
+3. THE PATTERN, AND WHY IT KEEPS RECURRING
+--------------------------------------------------------------------------------
+  *** THREE INDEPENDENT HARDNESS/COUNTEREXAMPLE LITERATURES, AND ALL THREE BUY
+  THEIR STRENGTH BY CHOOSING SOMETHING THE PRIZE FIXES:
+      [GV05]              chooses the EVALUATION SET (and char 2)
+      [BKR10]/[BCHKS25]§5 choose CHARACTERISTIC 2 (subspace polynomials)
+      [KKH26]             chooses the PRIME (via [TZ24]-selected primes)
+      [CW04]/[CW08]       choose the RATE → 0 (fixed in [CW08]) and use the
+                          full field or full multiplicative group
+  THE PRIZE FIXES ALL FOUR: prime field, 2-power multiplicative coset, rate in
+  {½,¼,⅛,1/16}, k <= 2^40, |𝔽| < 2^256.  *** THAT IS THE SINGLE BEST ARGUMENT
+  FOR WHY THE PRIZE'S QUESTION IS NOT SETTLED BY THE EXISTING HARDNESS
+  LITERATURE, AND IT IS AN ARGUMENT BY ENUMERATION OF WHAT EACH RESULT NEEDS —
+  which is more convincing than any assertion that "these do not apply". ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. [CW04]/[CW08] read at abstract depth; [AMS12] not read.  The reductions'
+      details, and in particular the exact domains in [CW08]'s constant-rate
+      construction, should be checked before the `TABLE_2` row in §2 is written.
+  L2. *** HARDNESS OF DECODING IS NOT THE SAME QUESTION AS A PROXIMITY GAP.
+      A proximity gap is a statement about the DENSITY OF BAD CHALLENGES on a
+      line; ML-decoding hardness is about an ALGORITHM.  A code can have
+      excellent proximity gaps and NP-hard ML decoding simultaneously — indeed RS
+      does, in the Johnson regime.  KEEP THEM APART, and use this entry for scope
+      ("what is known to be hard, and where") rather than for any claim about
+      ε_mca. ***
+  L3. [GV05]'s "unlimited preprocessing" strengthening is conditional on NP not
+      having polynomial-size circuits.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THE TITLE INVITES THE QUESTION AND THE PAPER SHOULD ANSWER IT.
+      "Unique decoding of smooth domains" will make a coding theorist reach for
+      [GV05] immediately.  ONE PARAGRAPH — "[GV05] is NP-hardness for the RS
+      *family*, via an evaluation set constructed from the 3DM instance over
+      F_{2^{3t}}; it says nothing about a fixed 2-power multiplicative coset of a
+      prime field" — pre-empts the obvious objection and demonstrates command of
+      it. ***
+  R2. *** [CW04]'s ĝ WINDOW IS THIS CORPUS'S WINDOW, TWENTY-TWO YEARS EARLIER.
+      Johnson n − √(nk) on one side, a first-moment counting threshold n − ĝ on
+      the other, "and it is generally believed that the answers to both questions
+      are no."  If the introduction wants to show the question is old and
+      load-bearing rather than a recent cryptographic fashion, this is the
+      citation. ***
+  R3. [CW08]'s CONSTANT-RATE HAMMING BALLS WITH EXPONENTIALLY MANY CODEWORDS
+      BELONG IN `_tables/TABLE_2_attacks.txt` as its earliest row, on the full
+      multiplicative group F_q^*.  (Action item, not acted on.)
+  R4. §3's ENUMERATION IS THE ARGUMENT.  Every hardness result and every
+      counterexample in the corpus buys its strength by choosing the domain, the
+      characteristic, the prime, or the rate.  The prize fixes all four.  *** THAT
+      IS A COMPLETE, CHECKABLE, ONE-TABLE ARGUMENT AND IT IS STRONGER THAN THE
+      PROSE VERSION CURRENTLY IN THE SCOPE NOTES. ***
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  classical_decoding_locators_and_the_key_equation.txt
+  cyclic_bounds_bch_ht_roos_shift.txt
+  bad_words_for_structured_rs.txt        (the char-2 counterexamples)
+  kkh26_failure_of_proximity_gaps.txt    (the chosen prime)
+  deep_holes_of_reed_solomon_codes.txt   (Cheng–Murray; the same authors' line)
+  _tables/TABLE_2_attacks.txt            (needs the [CW08] row — R3)
+  aggz25_random_rs_linear_alphabets.txt §4  (the alphabet-size landscape)

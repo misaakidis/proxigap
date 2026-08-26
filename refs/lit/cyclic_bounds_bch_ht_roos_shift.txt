@@ -1,0 +1,134 @@
+================================================================================
+WHAT A *GAPPED* LOCATOR MEANS CLASSICALLY —
+  BCH, HARTMANN–TZENG, ROOS, AND THE SHIFT BOUND
+================================================================================
+  [BC60/Hoc59] Bose, Ray-Chaudhuri; Hocquenghem — THE BCH BOUND
+  [HT72]       Hartmann, Tzeng — GENERALIZATIONS OF THE BCH BOUND
+  [Roo83]      Roos — A NEW LOWER BOUND FOR THE MINIMUM DISTANCE OF A CYCLIC CODE
+  [vLW86]      van Lint, Wilson — ON THE MINIMUM DISTANCE OF CYCLIC CODES
+               (the AB-METHOD and the SHIFT BOUND, with van Eupen)
+  [ZB12]       Zeh, Bezzateev — A NEW BOUND ON THE MINIMUM DISTANCE OF CYCLIC
+               CODES USING SMALL-MINIMUM-DISTANCE CYCLIC CODES; arXiv:1206.4976
+================================================================================
+TIER 1 — *** `THE_PROOF.md` §4's CENTRAL OBJECT IS A LOCATOR WITH A RUN OF
+        VANISHING TOP COEFFICIENTS: "its first `a−1` entries vanishing
+        (`e_1 = ⋯ = e_{a−1} = 0`, THE GAP) and the next one as certificate."
+        A RUN OF CONSECUTIVE ZEROS IN A POLYNOMIAL ATTACHED TO A CYCLIC OBJECT
+        IS *EXACTLY* THE HYPOTHESIS OF THE BCH BOUND AND ITS DESCENDANTS.  THIS
+        IS THE CLOSEST CLASSICAL LITERATURE TO §4, AND THE REPOSITORY'S OWN
+        COMMIT `d332254` REFERS TO "THE BCH CARRY GAP". ***
+STATUS  [ZB12] fetched and read at abstract depth; the four classical bounds are
+        stated from the standard hierarchy (confirmed against [ZB12]'s framing
+        and the secondary literature).  Primaries not fetched — see L1.
+LOCAL   refs/lit/_pdf/new_bound_cyclic_min_distance.pdf  ([ZB12])
+
+--------------------------------------------------------------------------------
+1. THE HIERARCHY, AND WHAT EACH ONE ASKS FOR
+--------------------------------------------------------------------------------
+  THE SETTING.  A cyclic code of length n over F_q is determined by its set of
+  ZEROS — a union of q-cyclotomic cosets mod n.  Every bound below infers a lower
+  bound on the minimum distance FROM THE PATTERN OF ZEROS ALONE.
+  *** THAT IS THE SAME MOVE §4 MAKES: infer a structural conclusion from a
+  PATTERN OF VANISHING, not from the values. ***
+
+  [BCH]  If the zeros include δ−1 CONSECUTIVE powers α^{b}, α^{b+1}, …,
+         α^{b+δ−2}, then d >= δ.
+         *** ONE RUN OF CONSECUTIVE ZEROS.  This is the prototype, and it is
+         exactly §4's gap read as a hypothesis rather than a conclusion. ***
+  [HT72] HARTMANN–TZENG: if the zeros include
+         { α^{b + i_1 + i_2·c} : 0 <= i_1 <= δ−2, 0 <= i_2 <= s }
+         with gcd(c, n) < δ, then d >= δ + s.
+         *** A RUN, PLUS s SHIFTED COPIES OF IT AT STRIDE c.  The stride
+         condition gcd(c,n) < δ is where the *arithmetic of n* enters — and n is
+         a power of two in the smooth setting, so gcd(c, n) is a power of two.
+         THAT IS A DIRECTLY CHECKABLE SPECIALISATION AND NOBODY IN THIS CORPUS
+         HAS CHECKED IT. ***
+  [Roo83] ROOS: generalises HT by allowing the shifted copies to sit at a set of
+         strides that is itself not too spread out.  The standard modern proof is
+         two lines via van Lint–Wilson's AB-method.
+  [vLW86] THE AB-METHOD AND THE SHIFT BOUND.  The AB-method: if A and B are sets
+         with |A·B| controlled, a rank argument on the product bounds the weight.
+         *** The SHIFT BOUND is obtained by "SHIFTING" — building up a set of
+         independent positions recursively — and it DOMINATES BCH, HT and Roos.
+         It is also the one that extends beyond cyclic codes: van Lint–Wilson
+         state it for "cyclic, Reed–Muller AND GEOMETRIC GOPPA codes." ***
+  [ZB12] The modern continuation, and the one fetched:
+         "A new bound on the minimum distance of q-ary cyclic codes is proposed.
+         It is based on the description by ANOTHER CYCLIC CODE WITH SMALL MINIMUM
+         DISTANCE ... We show that for many cases our approach IMPROVES THE HT
+         BOUND ... *** We define SYNDROMES and formulate a KEY EQUATION that
+         allows an efficient decoding UP TO OUR BOUND with the Extended Euclidean
+         Algorithm. *** "  The descriptive code is called a NON-ZERO-LOCATOR CODE.
+         ==> *** THE PATTERN WORTH NOTING: EVERY IMPROVEMENT TO A DISTANCE BOUND
+         IN THIS LINE COMES WITH A MATCHING KEY EQUATION AND A EUCLIDEAN
+         DECODER.  A bound on how much a gapped locator forces IS a decoding
+         algorithm, in this literature.  That is a strong hint about what §4's
+         gap condition is worth if it can be made effective. ***
+
+--------------------------------------------------------------------------------
+2. THE SPECIALISATION NOBODY HAS RUN: n A POWER OF TWO
+--------------------------------------------------------------------------------
+  *** THE PRIZE'S DOMAIN IS μ_n WITH n = 2^b.  A CYCLIC CODE OF LENGTH n = 2^b
+  OVER F_q WITH q ODD IS A *REPEATED-ROOT* CODE ONLY IF p | n — HERE p IS ODD AND
+  n IS A POWER OF TWO, SO gcd(n, q) = 1 AND THE CODE IS SEMISIMPLE.  Good: the
+  classical theory applies.  BUT THE q-CYCLOTOMIC COSETS MOD 2^b ARE GOVERNED BY
+  THE MULTIPLICATIVE ORDER OF q MOD 2^b, WHICH IS EXACTLY THE 2-ADIC DATA
+  `THE_PROOF` §3 CHARTS. ***
+  THREE CONCRETE QUESTIONS THIS RAISES, ALL CHEAP TO ASK AND NONE ASKED:
+   (i) HT's stride condition is gcd(c, n) < δ.  With n = 2^b every stride's gcd
+       is a power of two, so the condition reads 2^{v₂(c)} < δ.  *** THE
+       ADMISSIBLE STRIDES ARE GRADED BY THE 2-ADIC VALUATION OF c — WHICH IS
+       `THE_PROOF` §3's SHELL STRUCTURE (`v(u_x) = 2^{v₂(pos)}`) IN THE STRIDE
+       VARIABLE.  Whether that is a coincidence or the same phenomenon is a
+       one-page question. ***
+  (ii) Does §4's gap (e_1 = ⋯ = e_{a−1} = 0) satisfy an HT- or Roos-type
+       hypothesis with shifts, rather than only a BCH-type one?  If so the
+       conclusion available from the classical theory is STRONGER than δ >= a.
+  (iii) [vLW86]'s shift bound applies to "cyclic, Reed–Muller and geometric
+       Goppa codes" — i.e. it is already domain-robust in the direction
+       `pcs_ring_the_commitment_layer.txt` §8 asks about (ECFFT's AG codes).
+       *** IF §4's ARGUMENT IS REALLY A SHIFT-BOUND ARGUMENT, ITS DOMAIN
+       ROBUSTNESS MAY BE INHERITED RATHER THAN NEEDING SEPARATE PROOF. ***
+
+--------------------------------------------------------------------------------
+3. THE HONEST CAVEAT — AND IT IS A REAL ONE
+--------------------------------------------------------------------------------
+  *** THESE ARE BOUNDS ON THE MINIMUM DISTANCE OF A *CODE*, INFERRED FROM ITS
+  ZERO SET.  §4's gapped locator is a property of an *ERROR SET* T, not of a
+  code's zero set.  THE TWO ARE DUAL-ADJACENT BUT NOT IDENTICAL, AND THE
+  TRANSLATION IS NOT FREE:
+    - a cyclic code's zeros are a union of cyclotomic cosets, closed under
+      x ↦ x^q;  an arbitrary T is not;
+    - the BCH-type conclusion bounds the weight of EVERY nonzero codeword;
+      §4 wants a statement about the SPECIFIC T realising a gap.
+  SO THE RIGHT CLAIM IS NOT "§4 IS THE BCH BOUND".  IT IS: "§4's HYPOTHESIS IS
+  THE BCH FAMILY'S HYPOTHESIS, TRANSPOSED FROM ZERO SETS TO ERROR SETS, AND THE
+  BCH FAMILY IS WHERE TO LOOK FOR WHAT A RUN OF VANISHING COEFFICIENTS BUYS."
+  *** THAT IS STILL A STRONG STATEMENT AND IT IS DEFENSIBLE.  Overclaiming it
+  would not be. ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. FOUR OF THE FIVE PRIMARIES NOT FETCHED (BCH, HT, Roos, van Lint–Wilson are
+      1959–1986 journal papers).  The hierarchy BCH ⊆ HT ⊆ Roos ⊆ shift and the
+      AB-method's role are stated from [ZB12]'s framing and the secondary
+      literature; the exact HT hypothesis above should be checked against [HT72]
+      or a textbook before use.
+  L2. §2's three questions are QUESTIONS.  Nothing here establishes that §4's gap
+      satisfies an HT or Roos hypothesis, and the answer could be no.
+  L3. This literature is about MINIMUM DISTANCE, i.e. unique decoding. Same
+      caveat as the locator entry's L2: it is vocabulary and technique, not a
+      route to δ*.
+
+--------------------------------------------------------------------------------
+5. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  classical_decoding_locators_and_the_key_equation.txt  (the locator itself)
+  lucas1878_binomial_congruence.txt, kummer1852_carries_and_binomials.txt
+                                        (the 2-adic data the cosets depend on)
+  hardness_of_decoding_rs.txt
+  pcs_ring_the_commitment_layer.txt §8   (domain robustness; the shift bound is
+                                         already stated for AG codes)
+  ../THE_PROOF.md §4 ("the gap"), §3 (the shells)
+  ../CHAIN.md commit d332254 ("the BCH carry gap ... it is not B133")
