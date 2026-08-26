@@ -1,10 +1,13 @@
 ================================================================================
-[CGHLL26]  Carmon, Goldberg, Haböck, Lerer, Lesokhin, Papini, Samocha —
+[CGHLL26] = [Sta25]  Carmon, Goldberg, Haböck, Lerer, Lesokhin, Papini, Samocha
            S-TWO WHITEPAPER
 ================================================================================
-TIER 2 — Spine A (second ring).  Deployment context.
-STATUS  Preface read.  FETCHED 2026-08-26.
+TIER 2 — Spine A (second ring).  DEPLOYMENT CONTEXT + a first-party conjecture
+         that is the closest published analogue of THE_PROOF's thesis.
+STATUS  §§1, 5.3–5.5 and Appendix A.2, A.5 read in full.  FETCHED 2026-08-26.
+        (Preface-only status of the earlier draft of this entry superseded.)
 LOCAL   refs/lit/_pdf/2026-532.pdf   (StarkWare Industries + Attestable)
+        84 pp. + refs.
 
 BIB
   @misc{CGHLL26,
@@ -12,50 +15,675 @@ BIB
               and Ilya Lesokhin and Shahar Papini and Shahar Samocha},
     title  = {S-two Whitepaper},
     howpublished = {Cryptology ePrint Archive, Paper 2026/532}, year = {2026},
+    url    = {https://eprint.iacr.org/2026/532},
   }
 
+  *** IDENTITY NOTE — RESOLVES C26. ***
+  [BCHKS25] §4 cites "[Sta25, Theorem 22]" as a personal communication, 2025.
+  That manuscript is this whitepaper, published as ePrint 2026/532.  BUT THE
+  NUMBERING DRIFTED between the communicated draft and the published version:
+  in the published version Theorem 22 is the BCS/CMS state-restoration transform
+  theorem (§5.4, p.42), NOT a correlated-agreement statement.  The CA statements
+  BCHKS25 is pointing at are, in published numbering, Theorem 25 (curve-
+  decodability up to Johnson), Theorem 28 (set-specific CA), Theorem 29
+  (weighted CA), Theorem 31 (CA under linear constraints), all in Appendix A.2.
+  ==> WHEN CITING, CITE THE PUBLISHED NUMBERS AND SAY SO.  Anyone chasing
+      "[Sta25, Thm 22]" into ePrint 2026/532 lands on the wrong theorem.
+
+================================================================================
 WHAT IT IS
-  The second-generation proof system for StarkNet.  *** A CIRCLE STARK [HLP24]:
-  a hash-based argument of knowledge over the prime field of modulus
-  p = 2^31 - 1, a MERSENNE PRIME "which admits exceptional efficient field
-  arithmetics on conventional computer architectures." ***
-  It targets FLAT ALGEBRAIC INTERMEDIATE REPRESENTATIONS — the arithmetization
-  paradigm for zkVMs that "breaks with the regular monolithic layout of execution
-  traces" in favour of "a network of micro components, flat specific-purpose
-  gates, interconnected by a universal communication channel, a bus."
-  It uses the FRI low-degree test in the MULTI-TABLE setting, adapted to the
-  circle and serving ensembles of execution tables of different heights.  §1
-  recaps the circle curve over Mersenne prime fields and the circle FFT.
-  The stated main goal is "the description of the protocols as they are
-  implemented in our repositories, BACKED BY THOROUGH SECURITY PROOFS."
+================================================================================
+The second-generation proof system for StarkNet.  A CIRCLE STARK [HLP24]: a
+hash-based argument of knowledge over the prime field of modulus
 
-WHY IT IS IN THIS LITERATURE
-  * [ABF26] Table 1 row 4 lists [CGHLL26] among the near-capacity attack
-    references.
-  * [KKH26]'s closing note: its Theorem 1 hits practical IOP parameters harder
-    than [FS25] suggested, "see the [CGH+26] 'S-two' whitepaper".
-  * *** IT IS THE DEPLOYED SYSTEM THE PRIZE'S SCOPE QUESTION IS ABOUT: p = 2^31-1
-    is a 31-bit base field, so it sits squarely in the small-base-field regime of
-    [FS25] and of Case B of _tables/TABLE_1_deficit.txt. ***
+    q = p = 2^31 - 1   (M31, a Mersenne prime),
 
+"which admits exceptional efficient field arithmetics on conventional computer
+architectures."  It targets FLAT ALGEBRAIC INTERMEDIATE REPRESENTATIONS — the
+zkVM arithmetization paradigm that "breaks with the regular monolithic layout of
+execution traces" in favour of "a network of micro components, flat specific-
+purpose gates, interconnected by a universal communication channel, a bus."  It
+uses FRI in the MULTI-TABLE setting, adapted to the circle and serving ensembles
+of execution tables of DIFFERENT HEIGHTS.  Stated goal: "the description of the
+protocols as they are implemented in our repositories, BACKED BY THOROUGH
+SECURITY PROOFS."
+
+FIELD TOWER (§1.1, p.4).  A DEGREE-4 TOWERED EXTENSION
+
+    F_q  ⊂  F_{q^2} = CM31  ⊂  F_{q^4} = QM31,
+    CM31 = F_q[i]/(i^2+1),   QM31 = F_{q^2}[χ]/(χ^2 - 2 - i)   (adjoining
+                                                  j = sqrt(2+i)).
+
+  *** log2 |F| = 4 · 31 = 124 < 128. ***
+  So ε_mca <= 2^-128 is UNREACHABLE IN ONE SHOT in S-two's extension field:
+  any single-challenge soundness error of the form ℓ(θ)·poly(n)/|F| is bounded
+  below by 1/|F| = 2^-124.  S-two does not claim otherwise — security is stated
+  PER QUERY through the BCS transform, at λ = 100 bits (§5.5), with grinding
+  making up the shortfall round by round.  THIS IS THE SINGLE MOST IMPORTANT
+  SCOPE FACT ABOUT THE DEPLOYED SETTING vs [ABF26]'s ε* = 2^-128 target.
+
+DOMAIN.  The circle curve C(F) = {(x,y) : x^2+y^2 = 1} over F_q, with canonical
+cosets G'_n = Q_{n+1}·G_n viewed as TWIN-COSETS, and the group-squaring map π
+playing FRI's folding role, with π_x : G'_n -> S_{n-1} the projection to the
+x-axis line domain.  |C(F_q)| = q+1 = 2^31, so the 2-adicity of the circle group
+is 31 — this is exactly why M31 works for circle STARKs even though q-1 = 2^31-2
+has 2-adicity 1.
+
+================================================================================
+METHODOLOGY — the parts that matter for this literature
+================================================================================
+
+(a) APPENDIX A.2 — CORRELATED AGREEMENT UNDER CONSTRAINTS.
+    Everything is run through CURVE-DECODABILITY, not through a bespoke
+    proximity-gap argument.  Working regime is the Johnson window
+
+        θ ∈ [ δ/2 , 1 - sqrt(1-δ) ),      δ = 1 - ρ,
+
+    and instead of the combinatorial Johnson list bound it uses the
+    GURUSWAMI–SUDAN bound
+
+        ℓ_GS(θ) = ( m(θ) + 1/2 ) / sqrt(1-δ),
+        m(θ)    = max{ ceil( sqrt(1-δ) / (2(α - sqrt(1-δ))) ) , 3 },  α = 1-θ,
+
+    "which emerges naturally in the algebraic analysis of the Guruswami–Sudan
+    list decoder.  (Recall that it is slightly larger than the combinatorial
+    bound.)"  ==> A DEPLOYED SYSTEM USING THE *ALGEBRAIC*, NOT THE COMBINATORIAL,
+    LIST BOUND.  Table 5 shows the two side by side: ℓ(θ) = 32 vs ℓ_GS(θ) = 49
+    at (n=20, β=3); 13 vs 45 at (n=20, β=1).  The gap is a factor 1.5–3.5.
+
+    DEFINITION 24 (Curve-decodability, verbatim from [GG25]).
+      A linear code C ⊆ F^n is DEGREE-M CURVE-DECODABLE at distance θ, with
+      threshold a > 0 and concurrency number b > 0, if for any degree-M curve
+      f : F -> F^n, f(z) = f_0 + z f_1 + ... + z^M f_M:
+        for any selection of codewords {p_z}_{z∈S} with d(f(z), p_z) <= θ for
+        every z ∈ S, and |S| > a, there exists a degree-M CURVE OF CODEWORDS
+        P : F -> C with  |{ z ∈ S : p_z = P(z) }| > b.
+      M = 1 is LINE-DECODABILITY.
+
+    THEOREM 25 ([BCI+20] = [BCIKS20] framed via curve-decodability, with the
+    improved constants of [BCH+25] = [BCHKS25]).
+      Let C = RS[F, D, k] over ANY finite field F, ANY evaluation domain D ⊆ F.
+      Then C is curve-decodable for θ ∈ (δ/2, 1 - sqrt(1-δ)) with
+        threshold          a = ℓ_GS(θ) · b,
+        concurrency number b >= ( (2 ℓ_GS(θ)^4 / 3)·(1-δ) + 1 ) · M · |D|.
+      In words: given >  a = ℓ_GS(θ)·((2ℓ_GS(θ)^4/3)(1-δ)+1)·M·|D|  proximates,
+      at least a (1/ℓ_GS(θ))-fraction lie on a degree-M curve of codewords
+      P(X,Z) = P_0(X) + Z P_1(X) + ... + Z^M P_M(X), P_i ∈ F[X]_{<k}.
+      *** NO ASSUMPTION ON D.  Smoothness is nowhere used. ***
+
+    REMARK 26.  The bounds are deliberately loosened from [BCHKS25]'s
+        a = ℓ_GS(θ)·( (2ℓ_GS(θ)^4/3)(1-δ) + (θ|D|+1)/|D| )·M·|D|,  b = a/ℓ_GS(θ),
+      by replacing θ|D|+1 by |D|; "a convenience choice."
+
+    REMARK 27 (unique decoding).  For θ ∈ (0, δ/2), [BCIKS20, Thm 6.1] gives
+      a = b >= M·|D| — ALL proximates lie on the same curve — improved by
+      [BCHKS25, Thm 4.1] to M·(θ|D|+1), up to θ = δ/2 - 3/(nδ).
+
+    THEOREM 28 (CA OVER GIVEN SETS — set-specific CA).
+      θ ∈ [δ/2, 1-sqrt(1-δ)), f_0,...,f_M ∈ F^D.  Let A = {A_z}_{z∈S} be ANY
+      family of sets of density 1-θ over which f(z) coincides with a codeword.
+      If |S| > ℓ_GS(θ)·((2ℓ_GS(θ)^4/3)(1-δ)+1)·M·|D|, then THERE EXISTS z_0 ∈ S
+      and (p_0,...,p_M) ∈ C^{M+1} with (p_0,...,p_M)|_A = (f_0,...,f_M)|_A for
+      A = A_{z_0}.
+      PROOF IDEA (the "finalization argument", short and worth knowing): take
+      the curve P from Thm 25, agreeing with p_z for z in S' with |S'| > M|D|.
+      Let A = joint agreement set of (f_0..f_M) with (P_0..P_M).  At each
+      x ∈ D\A there is a disagreement; the z's that "resolve" a disagreement
+      (make the curve values coincide at that x) number at most M per point of
+      disagreement, so at most M·|D\A| <= M·|D| in total.  Since |S'| > M|D|,
+      some z_0 ∈ S' resolves NOTHING, and for it A_{z_0} = A.  □
+      *** THE ENTIRE STRENGTH OF THE THEOREM IS THE COUNTING M·|D| — this is
+      why the concurrency number must exceed M·|D|, and it is the same
+      pigeon-hole shape THE_PROOF's staircase census argues about. ***
+
+    THEOREM 29 (CA WITH WEIGHTS).  For a sub-probability measure
+    µ({x}) = δ(x)/|D| with δ(x) ∈ [0,1], and
+      S = { z ∈ F : ∃ p_z ∈ C, µ({x : f_z(x)=p_z(x)}) >= 1-θ },
+    if |S| > (the same threshold), there exist (p_0,...,p_M) ∈ C^{M+1} and a set
+    A with µ(A) >= 1-θ such that (p_0,...,p_M)|_A = (f_0,...,f_M)|_A.
+      PROOF: one line.  µ is dominated by the uniform density, so |A_z|/|D| >=
+      1-θ; apply Thm 28.  ==> "IMMEDIATELY IMPLIES THE WEIGHTED AGREEMENT
+      THEOREM FROM [BCIKS20] IN A SIMPLER FORM THAN THEREIN, AND WITH NO
+      RESTRICTION ON THE WEIGHTS."  (Compare TABLE_3 link 5.)
+
+    THEOREM 31 (CA UNDER LINEAR CONSTRAINTS).
+      For F_q <= F <= K and C' an F-LINEAR SUBSPACE of C = RS[K,D,k]:
+      if |{z ∈ F : d(f(z),C') <= θ}| > (the same threshold), then there exist
+      p_0,...,p_M IN THE SUBSPACE C' and a set A of density 1-θ over which
+      (f_0,...,f_M)|_A = (p_0,...,p_M)|_A.
+      PROOF: L' is an intersection of kernels of F-linear functionals Λ.  If
+      ΛP(z,X)=0 for more than M values of z, then ΛP_i = 0 for all i by
+      F-linearity (a degree-M polynomial in z with M+1 roots).  Then Thm 28's
+      finalization.  □
+      COROLLARY 1: the same over the circle, via the univariate parametrization
+      that turns circle codes into RS codes (§1.4).
+
+(b) §5.3–5.4 — THE BCS TRANSFORM AND WHAT "λ BITS" MEANS.
+    Hash: BLAKE2s, λ = 256, for both the Merkle tree and the Fiat–Shamir hash
+    chain (initialized with the proof context = FRI parameters + flat AIR +
+    preprocessed columns, incrementally updated per round).  M31 elements are
+    rejection-sampled from 32-bit chunks in [0, 2q).
+
+    THEOREM 22 ([BCS16, CMS19]) — THE LINK FROM ROUND-BY-ROUND TO DEPLOYED:
+      Given an IOP with R >= 1 rounds and RBR soundness errors ε_1,...,ε_R, the
+      NON-INTERACTIVE random oracle proof obtained by the BCS transform is
+      (adaptively) KNOWLEDGE SOUND against T-query attackers with
+                                                                       (89)
+          ε(T)  <=  (T + R) · max_{i=1..R} ε_i  +  3·(T^2 + 1)/2^λ.
+
+      *** NOTE THE MAX, NOT THE UNION BOUND. ***  §5.4: "Round-by-round
+      soundness ... implies soundness against state restoration attacks
+      [CMS19], yet the overall soundness error is the MAXIMUM of the round
+      errors, rather than the stated union bound.  Intuitively, the maximum
+      stands for the weakest link in the chain of reductions, and this is the
+      only round the attacker needs to break."
+
+    SECURITY-LEVEL CONVENTION (90).  "σ bits of security against T-query
+    attackers" iff such an attacker needs on average 2^σ/T oracle accesses, i.e.
+          ε(T)/T <= 2^-σ,   i.e.   (1+R/T)·max_i ε_i + 3(T^2+1)/T · 2^-λ <= 2^-σ.
+    With T well below 2^128 and λ = 256, the collision term is < 2^-128.
+    ==> THE PER-QUERY SUCCESS PROBABILITY IS THE DEPLOYED QUANTITY.  This is a
+    DIFFERENT normalization from [ABF26]'s ε* = 2^-128 on ε_mca directly.
+
+    GRINDING.  Round i's verifier accepts only ρ_i ∈ {0}^{z_i} × {0,1}^{λ-z_i};
+    soundness error drops to ε'_i = 2^{-z_i}·ε_i at a completeness cost that is
+    harmless non-interactively.  Prover appends a salt s_{i-1} until
+    ρ_i = H(m_0‖...‖m_{i-1}‖s_{i-1}) has z_i leading zeros.
+      *** "We stress the fact that SALTS DO NOT AFFECT THEOREM 22, since the
+      BCS state-restoration analysis presumes them per default." ***
+
+    ROM CAVEAT + [KRS25].  §5.4 closes with the FS-in-the-ROM discussion:
+    the classical contrived separations [Bar02, GK03, CGH04, BBH+19], and then
+      *** "the recent work [KRS25] instead BREAKS FIAT–SHAMIR OF A PROTOCOL
+      ACTIVELY USED IN PRACTICE: GKR [GKR08] ... the authors construct a circuit
+      which ENCAPSULATES AN EMULATION OF THE ENTIRE FIRST ROUND of the Fiat–
+      Shamir transformed protocol, and use it to trick false input-output
+      statements into acceptance.  (They construct a circuit polynomial which
+      always tests to zero at the first Fiat–Shamir challenge.)  This type of
+      attack is more concerning than it seems at first glance, since IT IS HARD
+      TO REASON THAT CERTAIN CIRCUITS ARE NOT HIDING THE LOGIC OF THE FIAT–
+      SHAMIR ROUND, in particular for universal circuits." ***
+      Mitigation claimed: "it is currently unknown if the attack on GKR
+      generalizes to proof systems which commit the entire computation trace."
+      And §6: S-two's planned logUp-GKR circuit is "elementary and homogeneous,
+      rendering it resistant against the recent attacks [KRS25]."
+      ==> SEE ACTION ITEM.  This is the published, first-party statement of the
+      same hazard the repository recorded independently as "ALGEBRAIC FS RISK"
+      (commit 4924046).  A paper section on FS should cite [KRS25] via this.
+
+(c) APPENDIX A.5 — "BEYOND THE JOHNSON RADIUS?"  *** THE CORE OF THIS ENTRY. ***
+
+    THE TWO REQUIREMENTS.  Extending soundness past Johnson is tied to:
+      1. "Correlated agreement with acceptable soundness error, and in ALL THE
+         FACETS as required by our analysis of FRI.  That is, WITH AND WITHOUT
+         CONSTRAINTS, SET-SPECIFIC AND WEIGHTED.  A good notion that underpins
+         all these variants is CURVE-DECODABILITY [GG25], or in a more
+         elementary form LINE-DECODABILITY."
+      2. "Combinatorial list-decodability with SMALL LIST SIZES ... the number
+         of θ-close polynomials at given proximity parameter θ should be
+         ASYMPTOTICALLY CONSTANT, i.e. independent of the domain size, and the
+         constants should be reasonably small."
+      ==> A DEPLOYED SYSTEM'S OWN STATEMENT THAT THE PRIZE'S TWO GRAND
+      CHALLENGES ARE EXACTLY THE TWO THINGS IT NEEDS.  [ABF26]'s split into
+      the Grand MCA Challenge and the Grand List-Decoding Challenge is
+      independently reproduced here as requirements (1) and (2).
+
+    CA ⟹ LIST-DECODING (cited from [CS25], "with slightly modified bounds"):
+      Assume C = RS(F_q, D, k) satisfies correlated agreement (over lines) with
+      soundness error ε <= 1/(γ·k) for some γ > 1.  Then C+ = RS(F_q, D, k+1)
+      is list-decodable at θ with  ℓ(θ) <= (γ/(γ-1))·ε·q.
+      (S-two adds that [BCHKS25] shows the same implication.)
+
+    THE ELIAS RADIUS AS THE PRACTICAL LIMIT (p.75), verbatim:
+      "Given ρ the rate of the code, we ask for the maximum possible distance
+      θ = r_E = r_E(ρ) so that ρ = 1 - H_q(r_E), and we call this radius the
+      ELIAS RADIUS.  This information theoretic limit is known since the
+      introduction of list decoding by Elias and Wozencraft [Eli57, Woz58], yet
+      only lately entered the discussion of proximity gaps, FOREMOST WITH CRITES
+      AND STEWART IN [CS25], AND IMPLICIT IN THE COUNTER EXAMPLES OF DIAMOND AND
+      GRUEN [DG25].  The Elias radius lies within the interval
+            1 - ρ - 1/log2 q  <=  r_E  <  1 - ρ,
+      which does not matter much for large fields.  However, beyond that limit
+      THE LIST SIZES GROW EXPONENTIALLY IN n·(θ - r_E), MAKING THE ELIAS RADIUS
+      OVER THE CHARACTERISTIC OF THE FIELD THE ESSENTIAL LIMIT IN PRACTICAL
+      APPLICATIONS [CS25], see also Fenzi and Sanso [FS25]."
+      ==> STARKWARE'S OWN STATEMENT OF WHAT _tables/TABLE_1_deficit.txt CASE B
+      COMPUTES.  "OVER THE CHARACTERISTIC" = H_p with p the PRIME, not H_{|F|}.
+      This is the [BCFW25] Lemma D.3 / [FS25] Lemma 3.5 base-field effect,
+      stated as an engineering constraint by the system that lives under it.
+
+    SUBSPACE POLYNOMIALS, BINARY FIELDS.  "Over binary fields, the main source
+    of counter examples are subspace polynomials, which are sparse polynomials
+    with their zeros guaranteed in the field.  The examples from [BKR10] and
+    their refinement in [BCH+25, Section 5] show that in the case q = 2^m,
+    Reed–Solomon codes CAN HAVE BAD LIST-DECODING AND CORRELATED AGREEMENT
+    PROPERTIES OUTSIDE THE JOHNSON RADIUS, WAY BEFORE LIST-DECODING CAPACITY.
+    This basically RULES OUT ANY DISTANCE BEYOND JOHNSON RADIUS, even though
+    these counter examples imply existential, yet not practical attacks."
+
+    *** THE MAJOR FIND — "... AND PRIME FIELDS" (p.75), verbatim: ***
+      "In prime fields however, THE SITUATION IS MUCH LESS CLEAR.  All known
+      counter examples, including the most significant one from Krachun and
+      Kazanin [KK25], SEEM ONLY BE ABLE TO TACKLE THE ISSUE NEAR CAPACITY,[fn:
+      in the δ = Ω(1) regime] and THE REASON FOR THIS MIGHT VERY WELL BE THE
+      ABSENCE OF (NON-TRIVIAL) ADDITIVE SUBSPACES.  In other words, THERE COULD
+      BE SOMETHING SPECIAL ABOUT PRIME FIELDS THAT ENABLES GOOD LIST AND CURVE-
+      DECODABILITY PROPERTIES BEYOND THE JOHNSON RADIUS.  This hope is bolstered
+      by the recent progress on random codes, which shows that most codes in
+      fact are list- and curve-decodable up to list-decoding capacity."
+      ==> THE CLOSEST PUBLISHED THIRD-PARTY STATEMENT TO THE_PROOF'S THESIS
+      FOUND IN THE ENTIRE CORPUS.  A 2026 whitepaper by the authors of the
+      deployed system, naming "the absence of non-trivial additive subspaces"
+      as the conjectured mechanism separating prime fields from F_{2^m}.
+      SEE "RELATION TO THE_PROOF" BELOW FOR WHAT IS AND IS NOT SHARED.
+
+    RANDOM-CODE EVIDENCE CITED IN SUPPORT.
+      [AGGZ25] (Alrabiah–Guo–Guruswami–Zhang, Advances in Combinatorics 2025),
+      as S-two states it:  Let η ∈ (0,1) and q >= n + k·2^{10/η^2}.  Then with
+      probability >= 1 - 2^{-n^η}, a randomly punctured RS code of block length
+      n and rate ρ = k/n over F_q has, at θ = 1 - ρ - (3/2)η,
+            ℓ(θ) = |{c ∈ C : d(c,f) <= θ}|  <=  (1-ρ)/η.
+      "the list-capacity condition ρ < C_q is hidden in the choice of q."
+
+      [GG25, Lemma 5.11] as S-two states it:  for ρ, η ∈ (0,1), M >= 1, large
+      enough n, prime power q = O(n·2^{1/η^2}); w.h.p. a randomly punctured RS
+      code of rate ρ is degree-M curve-decodable at θ = 1 - ρ - 2η with
+      threshold a = O(1/η^{2M+2})·b, for any concurrency number b >= 1.
+
+      LEMMA 8 (S-two's restatement of [GG25, Thm 3.4]) — "OPTIMAL CURVE-
+      DECODABILITY FOR LARGE CONCURRENCY NUMBERS":  same hypotheses, with
+      probability >= 2/3, degree-M curve-decodable at θ = 1-ρ-2η with
+            a = b·(1-ρ)/η  +  O( M^{M+2} / η^{2M+3} ),   any b >= 1.
+      *** "As THE DOMINANCE OF LIST SIZES IN CURVE-DECODABILITY plays a role in
+      our conjectures, we outline the proof." ***
+      PROOF (M=1, reproduced because the bootstrapping shape is the point):
+        Inputs: curve-decodability at θ+η with a' = O(1/η^4)·b, b' = ceil(1/η),
+        and list-decodability at θ+η with ℓ(θ+η) <= (3/2)·(1-ρ)/η.
+        Given f_0, f_1 and codewords {p_z}_{z∈S}, d(f_0+z f_1, p_z) <= θ,
+        |S| > a.
+        1. Since a > a', more than b' proximates lie on a line in C spanned by
+           P_0, P_1.  Hence d((f_0,f_1),(P_0,P_1)) <= ((b'+1)/b')·θ <= θ+η, so
+           (f_0,f_1) is (θ+η)-close to the INTERLEAVED code C^2.
+        2. C^2 is list-decodable with the same bound, so at most ℓ(θ+η) words
+           (P_0^{(i)}, P_1^{(i)}) ∈ C^2 lie within θ+η; each spans a line in C.
+        Let S' ⊂ S be the proximates on none of those lines.  |S'| <= a', else
+        step 1 applied to S' yields a NEW (θ+η)-close word of C^2, contradicting
+        the list size.  Remove S', pigeon-hole on S\S'.  □
+        ==> THE PATTERN: curve-decodability with SMALL threshold  ⟹ (η distance
+        loss) CA  ⟹ list-size bound at θ+η  ⟹ curve-decodability with LARGE
+        threshold.  A list-size bound is the currency; the threshold is the
+        change.  Cf. [GCXK25] and [CS25] for the converse direction.
+
+    THEOREM 37 ([KK25]) as S-two restates it (powers of two, for simplicity):
+      For rate ρ = 2^{-m}, m >= 2, integer τ = 2^t, t >= 0, and β >= τ/ρ >= 4:
+      for any sufficiently large block length n = 2^{2^b} there is a prime
+      p ∈ [n^β, n^{2β}] with F_p containing a multiplicative subgroup H of order
+      n, such that for C = RS[F_p, H, ρn+1] at distance
+            θ = 1 - ρ - η,      η = ρ / (τ log n):
+      1. Proximity gaps with distance loss smaller than θ* = ρ/(τ log n) require
+         more than  a = 2^{H(2ρ)/(2η)} > n^τ  linear combinations being θ-close.
+      2. There exists f ∈ F_p^H with  ℓ(θ) >= 2^{H(2ρ)/(2η)} > n^τ  codewords
+         θ-close to f.
+      (H = binary entropy throughout.)
+
+    REMARK 38 — *** WHY [KK25] IS THE ONLY SUB-ELIAS PRIME-FIELD EXAMPLE ***
+      By β >= τ/ρ,     1/log p <= 1/(β log n) < (1/2)·ρ/(τ log n) = η/2,
+      "which shows that the distance θ IS CLEARLY BELOW THE ELIAS RADIUS
+      r_E(ρ).  THE GAP TO ELIAS RADIUS IS AT LEAST η/2, and it approaches η the
+      larger we choose β."  Also H(2ρ) <= 2H(ρ) for the rates in question.
+      AND p.78: "Most counter examples for prime fields [DG25, CS25] and
+      [BCH+25] REFLECT THE LIST-SIZE GROWTH WHEN PASSING THE INFORMATION-
+      THEORETIC LIMIT, and hence apply only to the small interval between
+            r_E <= θ < 1 - ρ.
+      The ONLY example that reaches below the Elias radius[fn: for rates
+      ρ = Ω(1); the examples from [JH01] and [BCI+20, Section 7] do not fall in
+      this regime] is the recent one from Krachun and Kazanin [KK25]."
+      ==> A PUBLISHED TAXONOMY OF THE PRIME-FIELD ATTACK LANDSCAPE BY DISTANCE:
+      everything except [KK25] lives in [r_E, 1-ρ).  THIS IS THE AXIS OF
+      _tables/TABLE_2_attacks.txt, stated by a third party.
+
+    THE [KK25] CONSTRUCTION, as S-two describes it (p.79):
+      Vanishing polynomials of subsets S = {x_1,...,x_r} of a SMALL
+      multiplicative subgroup G ≪ H of LOGARITHMIC size |G| = m = (τ/ρ)·log n:
+            v_S(X) = Π_{x∈S}(X-x) = X^r + (x_1+...+x_r)·X^{r-1} + O(X^{r-2}).
+      "If there are many distinct sums λ = x_1+...+x_r, then THE LINE SPANNED BY
+      X^r AND X^{r-1} has many polynomials of degree <= r-2 with larger agreement
+      than X^{r-1} admits."  Lifted to H via  v_S(X^{n/m}).
+      FOOTNOTE 18 (the list-size-only shortcut): "The construction greatly
+      simplifies if one is only interested in the list sizes.  All r-subsets
+      S ⊂ G yield different vanishing polynomials, and the concrete form of the
+      second-highest order coefficient does not play a role.  In this case, the
+      polynomial X^{r·n/m} has more than
+            ℓ(θ) >= C(m,r) = 2^{(H(ρ)+o(1))·m} = 2^{(H(ρ)+o(1))/η}
+      polynomials of degree at most (r-1)·n/m, which agree on a set of density
+      r/m, also for rate ρ = 1/2."
+      "The main difference to [BCH+25] is that Krachun and Kazanin DO NOT RELY
+      ON ANY CONJECTURE ON THE NUMBER OF DISTINCT SUMS."
+
+      LEMMA 9 ([KK25]) — the number-theoretic engine:
+        Let G <= F_p^* with |G| = m, p prime, and assume  p > φ(m)^{φ(m)}.
+        Then for any integer 1 <= r <= φ(m)/2,
+            | { x_1+...+x_r : x_1,...,x_r ∈ G distinct } |  >=  C(φ(m), r).
+        "The proof uses the fact that the FIRST φ(m)-1 POWERS OF A PRIMITIVE
+        m-TH ROOT OF UNITY ARE LINEARLY INDEPENDENT OVER THE INTEGERS, and
+        elaborates that this does not change modulo the large prime, at least
+        not if the coefficients are from {-1,0,+1}.  (The concrete bound for p
+        stems from BOUNDING THE ABSOLUTE VALUE OF THE RESULTANT OF THE m-TH
+        CYCLOTOMIC POLYNOMIAL Φ_m(X) with a polynomial that expresses a
+        collision of two r-sums.)"
+        With m = τ·2^b a power of two, φ(m) = m/2 and C(m/2, r) =
+        2^{(H(2ρ)+o(1))·m/2}, giving the theorem for a prime of EXPONENTIAL
+        order in n; the poly(n) prime needs [KK25]'s refinement.
+        Existence of p ≡ 1 mod n: Dirichlet.
+      *** THIS IS SPINE B'S ARITHMETIC, USED AS AN ATTACK ENGINE. ***
+      See lamleung2000_conwayjones1976_vanishing_sums.txt (vanishing sums of
+      roots of unity), apostol1975_resultants_cyclotomic.txt (the resultant
+      bound), zhuwan2011_liwan2008_subset_sums.txt (subset sums in F_p^*),
+      bass1966_ennola1972_cyclotomic_units.txt (independence of root-of-unity
+      powers).  The {-1,0,+1} coefficient restriction is exactly the
+      Conway–Jones / Lam–Leung regime.
+
+    *** THE TWO CONJECTURES (p.80) — S-TWO'S OWN, STATED AS SUCH. ***
+
+      CONJECTURE 1 (list-decodability up to list-capacity).
+        For any ρ ∈ (0,1) there exist relatively small constants c_1, c_2 >= 1
+        such that EVERY Reed–Solomon code defined over a PRIME field F_p with
+        rate ρ is (combinatorial) list-decodable up to the Elias radius
+        r_E = r_E(ρ), with list sizes
+              ℓ(θ)  <=  c_1 · 2^{ c_2 · H(ρ) / η },
+        at distance θ = 1 - ρ - η, H the binary entropy.
+        "By relatively small constants, we expect c_1 = c_2 = O(1) if the rate ρ
+        stays away from zero (or one).  To take the example of Krachun and
+        Kazanin into account, IT SUFFICES TO CHOOSE c_1 = c_2 = 1, and we use
+        these to determine the security parameters in Section 5.5."
+
+      CONJECTURE 2 (line-decodability up to list-capacity).
+        Any Reed–Solomon code with domain of definition D in a PRIME field F_p
+        is LINE-DECODABLE up to the Elias radius r_E = r_E(ρ), with threshold
+              a  =  ℓ(θ)·n + o(n),
+        for concurrency number n = |D|, with ℓ(θ) as in Conjecture 1.
+        *** "THE SAME IS TRUE IF THE ALPHABET OF THE CODE IS FROM AN EXTENSION
+        FIELD OF F_p." ***  (Note: the RADIUS is still r_E over the PRIME p.)
+        Motivated by Lemma 8: "for large concurrency numbers, THE LIST SIZES
+        ESSENTIALLY DETERMINE THE THRESHOLD."
+
+      WHY LINE-DECODABILITY, NOT CURVE-DECODABILITY (p.81):
+        "Our pivot for line-decodability over curve-decodability is deliberate.
+        The line case captures already the core difficulty of the problem, yet
+        it is flexible enough to serve essentially everything that could be
+        wished for: In practice, HIGHER DEGREE COMBINATIONS CAN BE THROUGHOUT
+        REPLACED BY MULTILINEAR ONES, at minor implementation costs, and
+        correlated agreement for multilinear combinations can be derived from
+        the line case IN A BLACK-BOX MANNER."
+        And: line-decodability implies set-specific CA (Thm 28), weighted CA
+        (Thm 29) and CA under linear constraints (Thm 31) all with
+              ε <= ℓ(θ)·n/|F| + o(n/|F|)   for M = 1,
+        "and by a factor log2 M larger in their multilinear variants."
+        And it "can be used to underpin the security of a wide range of other
+        low-degree tests ... Basefold [ZCF23], WHIR [ACFY24b] (as demonstrated
+        in [Hab24a]), STIR [ACFY24a], Blaze [BCF+24] and TensorSwitch [BFRW25]."
+        And it implies the LINE CASE of mutual correlated agreement [ACFY24b],
+        "an agreement notion preferred by some cryptographers for its
+        simplicity.  We refer to [Hab25] and [GG25] for details."
+        ==> A ONE-PARAGRAPH MAP OF THE WHOLE PROTOCOL LAYER ONTO ONE PROPERTY.
+        THIS IS THE SINGLE BEST CITATION FOR "WHY LINE-DECODABILITY IS THE RIGHT
+        PRIMITIVE" AND FOR TABLE_3's LINK 6.
+
+(d) §5.5 — EXAMPLE PARAMETERS.  *** THE NUMBERS. ***
+    Target λ = 100 bits.  ρ = 2^{-β}.  τ components, tables T_t ∈ M31^{N_t×(k_t+1)},
+    logUp interaction tables T'_t ∈ QM31^{N_t×(k_t+s_t)}.  Assumptions:
+    deg(A) = 3; M_M31 : M_QM31 ≈ 4:1; max batch size L ≈ (M_M31+M_QM31)/4;
+    r = 4; FRI runs MULTILINEAR combinations, not powers of one randomness.
+
+    TABLE 4 gives the roundwise errors in two columns — "proven"
+    (θ ∈ [δ/2, 1-sqrt(1-δ)), via Appendix A) and "conjectured" (θ < r_E, via
+    Conjectures 1–2).  The proven column carries the ℓ_GS-quartic thresholds
+        a/b = log(L)·ℓ_GS(θ)·( (2ℓ_GS(θ)^4/3)·(1-δ) + 1 );
+    the conjectured column collapses to  a/b = log(L)·ℓ(θ).
+    The main-round errors are ℓ(θ)·r·(k_in+k_out+Σ_t(r_t+s_t)N_t)/|F| (logUp),
+    ℓ(θ)·Σ_t(k_t+r_t+s_t)/|F| (composition), ℓ(θ)·(1+deg(A)·N)/|C(F)\C(F_q)|
+    (DEEP), and the query error is (1-θ)^s.
+    The conjectured list size is exactly Conjecture 1 at c_1=c_2=1:
+        ℓ(θ) = 2^{ H(ρ) / (1-ρ-θ) }.
+    [The PDF prints the exponent as H(ρ)/(θ-1-ρ); read it as H(ρ)/η,
+     η = 1-ρ-θ.  VERIFIED against Table 6 below to 2 decimals at every row.]
+
+    TABLE 5 (Johnson regime, 100-bit, <=26 bits grinding):
+      small ensemble n=20 (M_M31=594, M_QM31=84):
+        β=3: log2(1-θ)=1.46, ℓ=32, ℓ_GS=49, s_θ=51 queries, 694 kiB
+        β=2: log2(1-θ)=0.97, ℓ=25, ℓ_GS=51, s_θ=77,        1.04 MiB
+        β=1: log2(1-θ)=0.48, ℓ=13, ℓ_GS=45, s_θ=155,       2.1 MiB
+      CASM + precomp. n=26 (M_M31=3769, M_QM31=577):
+        β=4: 1.83 / 13 / 18 / 41 queries / 1.68 MiB
+        β=2: 0.93 / 10 / 21 / 80        / 3.20 MiB
+        β=1: 0.45 /  6 / 14 / 165       / 6.54 MiB
+      (row s_{1-sqrt(ρ)} added for comparison: 50/74/148 and 37/74/148.)
+
+    TABLE 6 (conjectured regime, θ up to r_E, 100-bit, <=26 bits grinding):
+      small ensemble n=20:  β=3: log2(1-r_E)=2.79, log2(1-θ)=2.65,
+                                 log2 ℓ(θ)=15.8, s_θ=28,  386 kiB
+                            β=2: 1.85 / 1.73 / 15.8 / 43,  587 kiB
+                            β=1: 0.91 / 0.83 / 16.0 / 90,  1.22 MiB
+      CASM + precomp. n=26: β=4: 3.74 / 3.56 / 15.3 / 21,  0.89 MiB
+                            β=2: 1.85 / 1.73 / 15.8 / 43,  1.75 MiB
+                            β=1: 0.91 / 0.83 / 16.0 / 90,  3.60 MiB
+      (row s_{1-ρ} under the LEGACY conjecture: 25/37/74 and 20/37/74.)
+
+    *** INDEPENDENT CONFIRMATION OF _tables/TABLE_1_deficit.txt CASE B. ***
+    S-two's log2(1-r_E) values invert to r_E over the PRIME field p = 2^31-1:
+        β=1 (ρ=1/2):  1-r_E = 2^-0.91 = 0.5320  ==>  r_E = 0.4680
+        β=2 (ρ=1/4):  1-r_E = 2^-1.85 = 0.2775  ==>  r_E = 0.7225
+        β=3 (ρ=1/8):  1-r_E = 2^-2.79 = 0.1446  ==>  r_E = 0.8554
+        β=4 (ρ=1/16): 1-r_E = 2^-3.74 = 0.0748  ==>  r_E = 0.9252
+    TABLE_1's Case B (base field of 31 bits) computed 0.4678 / 0.7225 / 0.8558 /
+    0.9251 from  ρ = 1 - H_{2^31}(r_E).  AGREEMENT TO 3–4 DECIMALS AT ALL FOUR
+    RATES, from an entirely independent source, on the deployed system's own
+    published parameter table.  [FS25] Table 1's 0.47/0.72/0.86/0.93 is the
+    third agreeing witness.  ==> THE CASE-B METHODOLOGY IS SETTLED.
+
+    *** THE COST OF THE MODERN CONJECTURES, QUANTIFIED (p.46–47). ***
+      "The conventional line of conjectures [BBHR18, BGKS20, BCI+20, Sta23]
+      assumed correlated agreement for distances UP TO CAPACITY 1-ρ, and they
+      estimated the security of FRI with β BITS PER QUERY, for a blow-up factor
+      of 2^β.  However, Crites and Stewart [CS25] showed that correlated
+      agreement can hold AT MOST UP TO THE ELIAS RADIUS r_E ≈ 1-ρ-1/log p,
+      which is slightly below capacity.  Moreover, both the list sizes and the
+      soundness error for correlated agreement can AT BEST DEPEND EXPONENTIALLY
+      ON THE GAP TO r_E [KK25].  That exponential behavior DEGRADES SECURITY
+      DOWN TO ≈ 0.83β – 0.91β BITS PER QUERY, given the limit we put on
+      grinding.  Compared to proven security, Table 5, this is still less than
+      55% of the proof size, approaching 50% the higher the blow-up."
+      ==> ONE SENTENCE THAT PRICES THE ENTIRE [CS25]+[KK25] DEVELOPMENT FOR A
+      PRODUCTION SYSTEM: 9–17% loss per query vs the legacy capacity conjecture,
+      and roughly a 2x proof-size win vs proven Johnson-regime security.
+      GRINDING IS DOING HEAVY LIFTING: Table 6 needs 26 bits in round 1 (vs
+      13–15 in Table 5) and 14–20 in round 3 (vs 2–8).
+
+(e) §6 — FUTURE RELEASES (each a live pointer).
+    * LIFTED FRI [HHM25]: commit the ensemble lifted to the LARGEST domain,
+      without duplication cost, via a MEMOIZED MERKLE TREE branching along the
+      bit-reverse indexed tree.  "It furthermore GREATLY SIMPLIFIES THE
+      SOUNDNESS ANALYSIS, SINCE CROSS-DOMAIN CORRELATED AGREEMENT IS GIVEN PER
+      DEFAULT."  (Also Remark 23: Theorem 22's generalized Valiant extractor
+      "can be adapted to mixed-domain Merkle trees ... without giving a formal
+      proof" — AN ACKNOWLEDGED GAP in the current release.)
+    * Entirely flat constraints: the flat sumcheck of [BCR+19] carried to the
+      circle via the Laurent representation of circle polynomials [DH24].
+    * Zero-knowledge (randomization; [HK24]).
+    * logUp-GKR [GKR08, PH23], claimed [KRS25]-resistant by homogeneity.
+    * Quantum security in the QROM: deferred to a future version.
+
+================================================================================
+CONTRIBUTIONS (for citation purposes)
+================================================================================
+  C1. The first fully specified, security-proved description of a deployed
+      circle-STARK zkVM over M31 with a degree-4 extension.
+  C2. Appendix A.2: set-specific CA (Thm 28), weighted CA with NO restriction on
+      the weights (Thm 29), and CA under linear constraints (Thm 31), all
+      derived from ONE curve-decodability statement (Thm 25) by the same
+      M·|D| counting argument.  The weighted theorem is a strict simplification
+      of [BCIKS20]'s.
+  C3. Appendix A.5: the two-requirement decomposition (CA in all facets +
+      constant list sizes) matching [ABF26]'s two grand challenges.
+  C4. Conjectures 1 and 2 — the first published, quantitative, PRIME-FIELD-
+      SPECIFIC conjectures on list- and line-decodability up to the Elias
+      radius, with explicit constants (c_1=c_2=1) chosen to be consistent with
+      [KK25], and USED TO SET REAL DEPLOYMENT PARAMETERS.
+  C5. The conjectured mechanism: "the absence of (non-trivial) additive
+      subspaces" as the reason prime fields might behave better than F_{2^m}.
+  C6. The published attack taxonomy by distance: [DG25], [CS25], [BCHKS25]
+      live in [r_E, 1-ρ); [KK25] alone reaches below r_E (Remark 38).
+  C7. Tables 5 and 6: a like-for-like proof-size and query-count comparison of
+      proven-Johnson vs conjectured-Elias security at 100 bits, plus the
+      "0.83β–0.91β bits per query" figure.
+  C8. The "why line-decodability" paragraph mapping BaseFold / WHIR / STIR /
+      Blaze / TensorSwitch / mutual-CA onto the single M=1 property.
+
+================================================================================
 LIMITATIONS
-  L1. A whitepaper describing an implemented system, not a coding-theory result.
-      Cite it for parameters and for deployment claims, not for theorems.
+================================================================================
+  L1. A whitepaper describing an implemented system, not a coding-theory paper.
+      Theorems 25/28/29/31 are explicitly "a byproduct of the proof in
+      [BCI+20], yet require an explicit discussion" — attribution for the hard
+      content belongs to [BCIKS20] and [BCHKS25].
   L2. THE DOMAIN IS THE CIRCLE CURVE, not a multiplicative coset of a 2-power
-      subgroup.  *** Circle STARKs use the circle group over a Mersenne prime;
-      the prize's Def 2.12 smoothness is a MULTIPLICATIVE coset.  These are
-      related but not identical, and any transfer of a smooth-domain theorem to
-      S-two needs that step stated. ***
-  L3. Preface only, here.
+      subgroup.  Circle codes reduce to RS codes via the univariate
+      parametrization (§1.4, Corollary 1), but the domain D ⊆ C(F_q) is a
+      twin-coset of the circle group of order 2^n, not a coset of µ_{2^n} ⊂ F^*.
+      *** ANY TRANSFER OF A SMOOTHNESS-USING THEOREM TO S-TWO NEEDS THAT STEP
+      STATED.  Note that Thms 25/28/29/31 need NO transfer step precisely
+      because they assume nothing about D — the same free ride recorded in
+      hlp24_circle_starks.txt.  A theorem that DOES use smoothness gets no
+      free ride. ***
+  L3. Conjectures 1 and 2 are CONJECTURES, and the whitepaper says so; Table 6's
+      parameters are conditional.  Table 5 is the unconditional fallback and
+      costs roughly 2x in proof size.
+  L4. THE FORMAL ROM TREATMENT IS DEFERRED: "We postpone a formal treatment to
+      a future version of the whitepaper, and only state the following theorem"
+      (Thm 22).  Remark 23's mixed-domain Merkle extractor is asserted "without
+      giving a formal proof."  QROM security is deferred entirely.
+  L5. log2|F| = 124.  Nothing in S-two can attain a 2^-128 single-challenge
+      soundness error; the security claim is λ = 100 bits per query under (90),
+      with 26 bits of grinding.  Do not compare S-two's λ = 100 with [ABF26]'s
+      ε* = 2^-128 without saying which normalization is in use.
+  L6. The ℓ_GS bound (algebraic) is used in place of the combinatorial Johnson
+      bound and is 1.5–3.5x larger in the tabulated regimes; the fourth power
+      ℓ_GS(θ)^4 in the concurrency number makes the proven-regime thresholds
+      very large.  This is a real conservatism cost, and [BCHKS25] Thm 4.1 /
+      Cor 4.4 is where it is being reduced.
+  L7. [Sta25]/[CGHLL26] numbering drift (see BIB note) — a citation hazard.
 
+================================================================================
 RELATION TO THE_PROOF
-  * *** IT IS THE RIGHT CITATION FOR "THE DEPLOYED SETTING", and the right place
-    to be careful.  THE_PROOF §1's scope paragraph
-    (notes/PRIZE_SCOPE_ATTACK_APPLICABILITY_20260825.md) claims the construction
-    "is a tightness counterexample for capacity-seeking proposals, not an exploit
-    against systems in use".  That claim is about deployed systems, so it should
-    name them and their parameters — S-two (p = 2^31-1, circle domain), and the
-    sextic-KoalaBear WHIR instantiation of [ABF26] §6.4. ***
-  * L2 matters: a circle-STARK domain is not a 2-power multiplicative coset, so
-    a theorem about smooth domains does not automatically apply to S-two.  Saying
-    so is a scope statement in the paper's favour.
+================================================================================
+  R1. *** IT IS THE RIGHT CITATION FOR "THE DEPLOYED SETTING", AND THE RIGHT
+      PLACE TO BE CAREFUL. ***  THE_PROOF §1's scope paragraph
+      (notes/PRIZE_SCOPE_ATTACK_APPLICABILITY_20260825.md) says the
+      construction "is a tightness counterexample for capacity-seeking
+      proposals, not an exploit against systems in use."  That claim is ABOUT
+      deployed systems, so name them and their parameters:
+        - S-two: p = 2^31-1, QM31 (log2|F| = 124), circle twin-coset domain,
+          ρ ∈ {2^-1,...,2^-4}, n ∈ {2^20, 2^26}, λ = 100 per-query, <=26 bits
+          grinding, Table 5 (proven) or Table 6 (conjectured).
+        - the sextic-KoalaBear WHIR instantiation of [ABF26] §6.4.
+      With S-two's Table 6 in hand the scope claim can be made SHARP rather
+      than rhetorical: state which θ S-two actually runs at (log2(1-θ) column)
+      and whether the construction's δ* is above or below it.
+
+  R2. *** THE PRIME-FIELD CONJECTURE IS THE CLOSEST PUBLISHED ANALOGUE OF
+      THE_PROOF'S THESIS, AND SHOULD BE CITED AS SUCH — CAREFULLY. ***
+      WHAT IS SHARED:
+        - Both hold that PRIME fields are structurally different from F_{2^m}
+          for this problem.
+        - Both locate the difference in an ADDITIVE-STRUCTURE deficiency of
+          F_p: S-two says "the absence of (non-trivial) additive subspaces";
+          THE_PROOF §3's antichain thesis is an additive/carry-structure
+          statement about the 2-adic chart.
+        - Both take the practical ceiling to be the ELIAS RADIUS OVER THE
+          CHARACTERISTIC, not capacity 1-ρ.
+      WHAT IS NOT SHARED — SAY SO EXPLICITLY, OR A REFEREE WILL:
+        - S-two's Conjecture 1/2 asserts GOOD behaviour up to r_E (a SAFETY
+          claim, in [ABF26]'s language).  It is the direction the prize's
+          Grand Challenges ask about.  THE_PROOF's staircase census produces a
+          δ* and a construction; whether that is a safety statement, a tightness
+          statement, or an attack depends on which side of r_E its δ* falls
+          (see _tables/TABLE_1_deficit.txt).  DO NOT PRESENT S-TWO AS
+          ENDORSING THE_PROOF'S CONCLUSION — present it as an independent,
+          first-party statement that the QUESTION IS OPEN AND PLAUSIBLY
+          FAVOURABLE for prime fields, and as the reason the question matters
+          commercially.
+        - S-two's mechanism ("no non-trivial additive subgroups of F_p") is an
+          absence-of-structure argument about F_p as an additive group.
+          THE_PROOF's mechanism is a positive combinatorial structure (the
+          carry tree / staircase) on 2-adic exponents.  These are different
+          claims that happen to point the same way.  A paper should note the
+          coincidence of direction and be honest about the difference of
+          mechanism.
+
+  R3. *** [KK25]'s ENGINE IS SPINE B'S ARITHMETIC. ***  Lemma 9 rests on the
+      Z-linear independence of the first φ(m)-1 powers of a primitive m-th root
+      of unity, transported mod p by a RESULTANT bound on Φ_m.  That is exactly
+      the Conway–Jones / Lam–Leung / Apostol material in Spine B.  If
+      THE_PROOF's machinery says anything about r-subset sums of a small
+      multiplicative subgroup — and the staircase census is a statement about
+      subset structure — then [KK25] is the paper it must be compared against,
+      because [KK25] is the current record-holder for going below r_E in a
+      prime field.  S-two's footnote 18 gives the SIMPLEST form of the
+      construction (X^{r·n/m} with C(m,r) close polynomials) — that is the
+      cheapest sanity check to run against any new census bound.
+
+  R4. THE_PROOF §5's fold and §4's involution tree have their circle analogue
+      here: the group-squaring map π on twin-cosets G'_n = Q_{n+1}G_{n-1} ∪
+      Q^{-1}_{n+1}G_{n-1}, with the two halves exchanged by the INVERSE MAP
+      J(x,y) = (x,-y), and J(Q'(i_1,i_2,...,i_n)) = Q'(1-i_1, i_2,...,i_n)
+      (eq. 126) — the least significant bit toggles the involution, exactly as
+      ker(π) = {±1} does at a = 2 in the multiplicative setting.  If the paper
+      wants to claim its machinery is domain-robust, THIS IS THE CONCRETE
+      SECOND DOMAIN TO CHECK IT ON, and eq. (125)–(127) is the dictionary.
+
+  R5. *** THE 0.83β–0.91β FIGURE IS THE BEST ONE-NUMBER ANSWER TO "WHY DOES
+      THIS MATTER?" ***  Any introduction that needs to justify the stakes can
+      cite it: [CS25] + [KK25] moved a production system from an assumed β bits
+      per query to 0.83β–0.91β, and the difference between proven-Johnson and
+      conjectured-Elias security is roughly 2x in proof size (694 kiB vs 386
+      kiB; 6.54 MiB vs 3.60 MiB).  That is the commercial value of the prize's
+      Grand Challenges, stated by the vendor.
+
+  R6. THE [KRS25] PASSAGE IS FIRST-PARTY CORROBORATION OF THE REPOSITORY'S OWN
+      "ALGEBRAIC FS RISK" NOTE (commit 4924046).  If THE_PROOF or its companion
+      material discusses Fiat–Shamir hazards, cite [KRS25] through this §5.4
+      paragraph: it is a deployed vendor conceding that "it is hard to reason
+      that certain circuits are not hiding the logic of the Fiat–Shamir round,
+      in particular for universal circuits."
+
+  R7. Theorem 22 is the missing rung in _tables/TABLE_3_protocol_chain.txt
+      between round-by-round soundness and a deployed bit count.  Cite it —
+      WITH the max-not-union-bound remark and with (90) — whenever the paper
+      converts an ε into "bits of security."
+
+================================================================================
+CROSS-REFERENCES
+================================================================================
+  UPSTREAM   bciks20_proximity_gaps_rs.txt (Thm 25 is its Thm 1.5/6.1 restated)
+             bchks25_improved_proximity_gaps.txt (the improved constants; §5
+                 subspace-polynomial refinement; §7 the [KK25] construction's
+                 ancestor)
+             gg25_optimal_proximity_gaps.txt (Def 24, Lemma 5.11, Thm 3.4=Lem 8)
+             cs25_crites_stewart_conjectures.txt (CA ⟹ list-decoding; r_E)
+             kkh26_failure_of_proximity_gaps.txt (= [KK25] here; Thm 37, Lem 9)
+             hlp24_circle_starks.txt (the circle construction and the
+                 domain-agnosticism free ride)
+             fs25_small_field_snargs.txt (Table 1; r_E over the base field)
+             hab24_basefold_list_decoding.txt (= [Hab24a]; CA under constraints)
+             hab25_mca_up_to_johnson.txt (= [Hab25]; mutual CA)
+  DOWNSTREAM _tables/TABLE_1_deficit.txt   (Case B confirmed by Table 6)
+             _tables/TABLE_2_attacks.txt   (Remark 38's r_E axis)
+             _tables/TABLE_3_protocol_chain.txt (Thm 22 = the top rung)
+  SPINE B    lamleung2000_conwayjones1976_vanishing_sums.txt
+             apostol1975_resultants_cyclotomic.txt
+             bass1966_ennola1972_cyclotomic_units.txt
+             zhuwan2011_liwan2008_subset_sums.txt
+  TO FETCH   [KRS25] (breaks FS of GKR) — C27
+             [HHM25] (memoized Merkle trees, lifted FRI) — C28
+             [AGGZ25] (random RS at capacity, linear alphabets) — C29
+             [BKR10] (Ben-Sasson–Kopparty–Radhakrishnan, subspace polys) — C30

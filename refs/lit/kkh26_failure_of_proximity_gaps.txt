@@ -13,6 +13,42 @@ LOCAL   refs/kkh_eprint_2026-782.pdf
         prize [Fou25]."
         Affiliations: Krachun (Princeton), Kazanin (Stanford), Haböck (StarkWare).
 
+  *** ALIAS WARNING — CITED AS [KK25] ELSEWHERE. ***
+  The S-two whitepaper ([CGHLL26], ePrint 2026/532) cites this work throughout
+  as "[KK25] Krachun and Kazanin" — two authors, year 2025 — because it saw a
+  pre-publication draft.  Its Theorem 37 and Lemma 9 are this paper's results.
+  When reading S-two, [KK25] = [KKH26].  See cghll26_stwo_whitepaper.txt §(c).
+
+  *** THIRD-PARTY PLACEMENT OF THIS RESULT ON THE DISTANCE AXIS. ***
+  [CGHLL26] Remark 38 proves that this paper's θ = 1 - ρ - η, η = ρ/(τ log n),
+  sits STRICTLY BELOW the Elias radius, with gap >= η/2, because β >= τ/ρ gives
+  1/log p <= 1/(β log n) < η/2.  And [CGHLL26] p.78 states that this is the
+  ONLY known prime-field counterexample below r_E (for rates ρ = Ω(1)):
+  "Most counter examples for prime fields [DG25, CS25] and [BCH+25] reflect the
+  list-size growth when passing the information-theoretic limit, and hence apply
+  only to the small interval between r_E <= θ < 1 - ρ.  The only example that
+  reaches below the Elias radius is the recent one from Krachun and Kazanin."
+  ==> THE STRONGEST AVAILABLE THIRD-PARTY STATEMENT OF THIS PAPER'S PLACE IN
+      THE LITERATURE, AND THE ORGANISING AXIS OF _tables/TABLE_2_attacks.txt.
+
+  *** [CGHLL26] footnote 18 — THE CHEAPEST FORM OF THE CONSTRUCTION. ***
+  "The construction greatly simplifies if one is only interested in the list
+  sizes.  All r-subsets S ⊂ G yield different vanishing polynomials, and the
+  concrete form of the second-highest order coefficient does not play a role.
+  In this case, the polynomial X^{r·n/m} has more than
+        ℓ(θ) >= C(m,r) = 2^{(H(ρ)+o(1))·m} = 2^{(H(ρ)+o(1))/η}
+  polynomials of degree at most (r-1)·n/m, which agree on a set of density r/m,
+  ALSO FOR RATE ρ = 1/2."  ==> Use this as the sanity check against any new
+  census bound: it needs no distinct-sums input at all.
+
+  *** AND THE PRICE THIS PAPER PUT ON A DEPLOYED SYSTEM. ***
+  [CGHLL26] p.46: together with [CS25]'s Elias ceiling, the exponential
+  dependence of list sizes and CA soundness error on the gap to r_E proved here
+  "degrades security down to ≈ 0.83β - 0.91β bits per query" for S-two, against
+  the legacy conjecture's β bits per query.  S-two's Conjecture 1 fixes its
+  constants c_1 = c_2 = 1 explicitly "to take the example of Krachun and Kazanin
+  into account."  ==> THIS PAPER IS ALREADY PRICED INTO PRODUCTION PARAMETERS.
+
 --------------------------------------------------------------------------------
 1. BIB ENTRY
 --------------------------------------------------------------------------------
