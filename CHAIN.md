@@ -2941,6 +2941,35 @@ configuration variety **properly** (expected codimension) in char 0, and the dir
 **zero** vanishings of `e_2, e_3, e_4` (⟹ all of mass 8 via antichain + palindrome) — total
 rigidity at mass 8 extends to `n = 64`; two-block `(8,2)` families empty at `n = 32, 64`. ⟨R546⟩
 
+**B150 · GOOD REDUCTION AWAY FROM 2: the chain's discriminant support is the `(1+ζ^c)` family
+(2-power norms) ⟹ the dichotomy holds for EVERY split prime, base injectivity = the entire
+prime-dependence** `[P as marked]` *(R547; symbolic check `u = 2..6` exact)*
+**(i) Norm lemma** `[P]`: `N(1 − ζ^d) = 2^{2^{v₂(d)}}` for `n = 2^k`; hence
+`N(t_i + t_j) = ±2^{2^{v₂(c+h)}}` — pairwise sums of distinct domain points are invertible mod
+every `𝔭 ∤ 2`. One family, three uses: the lowbit law (read at `𝔮`), R523's tower twists
+`u_i(1+ω^e)`, and (new) the descent's discriminant.
+**(ii) Resultant identity** `[P]`:
+> ### `Res(A_e, A_o) = ±∏_{i<j}(t_i + t_j)` — the descent's discriminant IS the pair divisor.
+
+(Divisibility from the shared factor at `t_j = −t_i`; isobaric weight `C(u,2)` on both sides;
+constant `±1` by all-ones; exact symbolically `u ≤ 6`.) Generalizes B149(i)'s `u = 3` closed form.
+Corollary: `N(Res)` is a power of 2.
+**(iii) Good reduction** `[P]`: Sylvester–Cramer Bezout `pA_e + qA_o = Res` ⟹ on the Bezout range
+`Res·B_κ = 0`, and `Res` is invertible mod every odd `𝔭` ⟹ **copy law and pinch hold verbatim over
+`𝔽_p` for every odd `p`** — the fold resolution has good reduction at every odd prime; the only
+"degeneration" is at 2, where it is the chart itself. *Fence*: mod-`p` guaranteed gap = Bezout
+range (slightly shorter than char-0's over-pinch); `u ≈ a` boundary strata and the free branch's
+`σ_{−1}(e_1)`-cornered row minors are assigned to the VALUE layer.
+**(iv) The dichotomy, exact, for every split prime** `[P as assembled]`: splitting is FORCED
+(smoothness ⟹ `p ≡ 1 mod n`, reduction = evaluation at `g` of order `n`); the configuration side
+never degenerates (iii); every mod-`p`-only vanishing cascades down the tower (good reduction +
+R523 faithfulness + B138 decomposition) to the collapsed base, conductor `2A/H = 256`, rank 128:
+> ### either the base evaluation is injective on the census difference set — then MCA holds at `δ*` with the staircase census AND the attack's `2^A` challenges are distinct (both halves = ONE injectivity, R499's ball count mod `p`) — or the failing difference is a TIV: a finite per-prime certificate. **Splitting is the theorem's only arithmetic hypothesis; by C17 (split ⟺ zero Galois rigidity) the dichotomy is sharp — it cannot and need not eliminate the TIV branch; good reduction makes the TIV branch the ENTIRE prime-dependence.**
+
+Upgrades R537–R538 from "residue located" to "residue unique, derived"; R534's fixed norm list
+splits into the 2-power sublist (never accidents) and the TIV list; B149(vi)'s excess intersection
+is supported on the value layer only. ⟨R547⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
