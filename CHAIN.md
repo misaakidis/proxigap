@@ -3181,6 +3181,26 @@ the dichotomy's own hardness; the elegance = ONE object does double duty. Next: 
 machine ON the theta line (merge the `ζ_h` bookkeeping; hunt a Cobham-style two-base argument);
 circular sheets as `φ`-vs-`Γ` compatibility; Moore ranks at 256. ⟨R555⟩
 
+**B159 · THE MACHINE ON THE THETA LINE: shallow digits TAUTOLOGICAL, first content = the
+κ-LADDER (`κ = d₃ + d₁d₂`); circular depth–weight bound; Moore/TIV/injectivity = MIN TERNARY
+WEIGHT OF CYCLOTOMIC CODES** `[P as marked]` *(R556; 120- and 80-config sharp verifications)*
+**(i) Theta rewrite** `[P]`: `ζ_h ≡ 1 + w²` in digits = `χ(σ₃)`; the `j = 3` residue =
+`σ₃(x) = u_Ax, σ₃(y) = u_By, u_A − χ(σ₃)u_B = N(s)` — a semilinear eigenline equation on the
+theta bundle.
+**(ii) Unit digits closed-form** `[P; 80/80]`: `v(x) = 0` ⟹
+`σ₃(x)/x ≡ 1 + d₁w² + (d₂+d₃+d₁d₂)w⁴ mod w⁵` — NO odd-depth terms (Frobenius/theta parity).
+**(iii) Tautology + κ-ladder** `[P; sharp]`: the identity defect has `v(T) ≥ 4` always, `= 5`
+never;
+> ### tautological through depth 3; first content: `v(T) ≥ 6 ⟺ κ(x) = κ(y)`, `κ = d₃ + d₁d₂` (80/80 sharp) — combinatorially `κ(A) = #{c ≡ 3 (4)} + #odd·#bit₁ mod 2` (Sierpiński statistics). The residue's `𝔮`-content = an explicit ladder of `𝔽₂` bit-constraints (depth 2 = R551's parity, depth 4 = κ, observed deeper rungs {6,7,8,10,12,13,14}) — **the Berlekamp discrepancy sequence of the unit equation**; no shallow-digit argument closes the residue, but the ladder is the exact `𝔮`-instrument.
+
+**(iv) Circular depth–weight** `[P]`: `(x) = 𝔮^e` ternary weight `α` ⟹ `e ≤ (φ(h)/2)log₂α`
+(Parseval; equality = flatness). Recorded: `u₃ = e₁({0,1,2})` is mass-3 NON-monomially ambiguous
+(a ternary unit) — small unit sheets are live in the residue (no conflict with B153(iii)).
+**(v) The unification** `[P identification]`: Moore deficiency ⟺ the half-cyclotomic code
+(`Ψ̄ mod 𝔓`, `Φ_n = ΨΨ'` over `ℚ(√−2)`, deg `n/4`) has a ternary word of weight ≤ m; TIV = the
+same for the base-point code; injectivity = its difference form:
+> ### **one question — does the cyclotomic code at the prime have a short ternary word?** — three instances; the syzygy calculus + per-prime computation are its instruments. Next: κ-rung 6 + "synchronized streams are Prouhet" completeness; Ψ̄-code min weights at 256; the archimedean/flatness rung (the only place with teeth left). ⟨R556⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
