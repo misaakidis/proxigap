@@ -71,12 +71,30 @@ LOCAL   refs/lit/_pdf/{guruswami_vardy_mds_hardness, chengwan_list_bdd_rs,
   `THE_PROOF` COMPUTES, AND IT DEFINES THE WINDOW IN WHICH EVERYTHING IS OPEN. ***
   "For a Reed–Solomon code [n,k]_q, A SIMPLE COUNTING ARGUMENT shows that for any
   integer g < n, there exists at least one Hamming ball of radius n − g which
-  contains at least C(n,g)·q^{g−k} many codewords.  *** LET ĝ(n,k,q) BE THE
-  SMALLEST INTEGER g SUCH THAT C(n,g)·q^{g−k} < 1.  For the distance bound
+  contains at least  C(n,g) / q^{g−k}  many codewords.  *** LET ĝ(n,k,q) BE THE
+  SMALLEST INTEGER g SUCH THAT  C(n,g) / q^{g−k} < 1.  For the distance bound
   BETWEEN n − √(nk) AND n − ĝ(n,k,q), WE DO NOT KNOW WHETHER THE REED–SOLOMON
   CODE IS LIST, OR BOUNDED DISTANCE DECODABLE, nor do we know whether there are
   polynomially many codewords in all balls of that radius.  IT IS GENERALLY
   BELIEVED THAT THE ANSWERS TO BOTH QUESTIONS ARE NO. *** "
+  *** TRANSCRIPTION CORRECTION (2026-08-26).  An earlier version of this entry
+  wrote the threshold as C(n,g)·q^{g−k}, from the arXiv abstract, whose PDF text
+  layer LOSES THE FRACTION BAR.  The body of [CW04] is unambiguous — "there
+  exists at least one Hamming ball of radius n − g, which contains at least
+  C(n,g)/q^{g−k} many codewords ... let ĝ(n,k,q) be the smallest integer such
+  that C(n,g)/q^{g−k} is less than 1" — and the DIVIDED form is the one that
+  makes sense: C(n,g)/q^{g−k} = C(n,g)·q^{k−g}, which is the expected number of
+  codewords agreeing with a fixed word on >= g positions (q^k codewords times
+  q^{−g} for the agreement, times C(n,g) placements).  It DECREASES in g, so a
+  smallest g with value < 1 exists and lies above k.  *** `LANDING.md` §5.2 HAS
+  IT RIGHT ("C(n,t)/q^{t−k} ≤ 1"); THIS ENTRY HAD IT WRONG AND IS NOW FIXED. ***
+  ATTRIBUTION [CW04] SUPPLIES AND `LANDING.md` DOES NOT: the counting bound
+  itself is due to *** JUSTESEN AND HØHOLDT *** — "No negative result is known
+  about the list decodability of Reed–Solomon codes, EXCEPT A SIMPLE BOUND GIVEN
+  BY JUSTESEN AND HØHOLDT [10]".  (`LANDING.md` §5.2 lists [JH01] separately as
+  "Theorem 3.14, high-rate examples, prime fields included" — same authors, and
+  worth checking whether it is the same paper.  See C55.)
+
   ==> *** n − √(nk) IS THE JOHNSON RADIUS AND n − ĝ IS A FIRST-MOMENT COUNTING
   THRESHOLD.  SO THE "OPEN WINDOW" [CW04] NAMES IN 2004 IS *THE SAME WINDOW*
   THIS ENTIRE CORPUS IS ABOUT — Johnson on one side, an annealed/counting bound
