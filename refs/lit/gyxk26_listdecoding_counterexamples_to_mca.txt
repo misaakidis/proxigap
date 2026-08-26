@@ -9,7 +9,8 @@ ROLE    *** THE CONVERSE OF [GCXK25], BY AN OVERLAPPING TEAM: list-decoding
         list-to-MCA link and it is the one that runs in the ATTACK direction. ***
         *** IT IS LOCAL IN THIS REPOSITORY, WAS UNDIGESTED, AND DOES NOT APPEAR
         IN LANDING.md AT ALL. ***  Found in the Phase 4 shelf sweep.
-STATUS  Abstract, §1, §1.1, Theorems 1-2 and Corollary 1 read.
+STATUS  Abstract, §1, §1.1, §1.2 (the full method), §1.3 (related work),
+        Theorems 1-2 and Corollary 1 read.  §§2+ formal proofs not read.
 LOCAL   refs/gyxk_2607.10572.pdf   (arXiv:2607.10572v1 [cs.IT], 12 July 2026)
         Fudan University + Shanghai Engineering Research Center of Blockchain.
 
@@ -73,17 +74,67 @@ THEOREM 2 (Omega = the evaluation points, v the Vandermonde column, lambda = k-1
 since a nonzero degree-<k polynomial has at most k-1 roots). ***
 
 --------------------------------------------------------------------------------
-3. METHODOLOGY
+3. METHODOLOGY — §1.2 READ IN FULL  [ACTION ITEM C11, DISCHARGED]
 --------------------------------------------------------------------------------
-The idea is a ONE-COORDINATE PERTURBATION.  A list-decoding counterexample gives
-a word with L+1 codewords near it.  Changing a single generator-matrix column —
-equivalently, in the indexed setting, swapping one evaluation point for another
-in the same family — converts that crowded ball into a pair of words whose random
-combination creates a NEW agreement not explained by the pair's own correlated
-agreement, which is exactly the event Def 4.3 measures.  The counting is the
-pigeonhole over the L+1 codewords against the q challenges, and the
-structure-preserving version replaces the linear-algebraic count by the
-collision bound lambda for the column map.
+THE APPEND-ONLY ARGUMENT (the source of the bound).  A list-decoding
+counterexample gives a word with L+1 nearby codewords P_1, ..., P_{L+1}.  Adjoin
+a NEW evaluation point x_0 as an extra coordinate, chosen so that pi_1 is ZERO on
+the existing agreement set A_i but NONZERO at x_0.  Then:
+    "This is a NEWLY GENERATED AGREEMENT: the pair (pi_0, pi_1) has the original
+    correlated agreement on A_i, but it does NOT have correlated agreement on
+    A_i ∪ {x_0}, because pi_1 is zero on A_i but nonzero at x_0.  Thus the scalar
+    alpha_i = P_i(x_0) is a BAD COMBINING POINT."
+*** THAT IS EXACTLY THE EVENT [ABF26] Def 4.3 MEASURES: an agreement set on which
+the combination lies in the code but the PAIR does not. ***
+
+THE COLLISION-AWARE AVERAGING STEP (where the ceil(...) comes from).  Different
+P_i may give the same combining point, so x_0 is chosen by averaging: any pair
+P_i, P_j can agree at only a limited number of field elements, because P_i - P_j
+is a nonzero polynomial of degree at most k-1.  Averaging over x_0 in F_q yields
+a point at which P_1(x_0), ..., P_{L+1}(x_0) contain at least
+    *** ceil( (L+1) q / ( q + L(k-1) ) )  DISTINCT VALUES, ***
+each giving a distinct bad combining point.  "Thus the construction remains
+effective even when collisions occur and DOES NOT REQUIRE ALL L+1 EVALUATIONS TO
+BE DISTINCT."
+  (Theorem 1's stated bound (1/q)ceil((L+1)q/(q+L)) is this with k-1 replaced by
+  the general linear-algebraic collision count; Theorem 2's
+  (1/q)ceil((L+1)N/(N + L lambda)) is the same expression with the index set's
+  size N and its collision bound lambda.  For AG codes lambda = deg G, "supplied
+  by the fact that a nonzero function in the relevant Riemann-Roch space has at
+  most deg G rational zeros"; for RS, lambda = k-1.)
+
+THE PUNCTURE-AND-APPEND PROCEDURE (how the block length is preserved).  Appending
+x_0 increases the block length by one.  To keep it fixed: choose x_0 by the
+averaging argument; if x_0 in S, puncture that point, otherwise puncture ANY
+point of S.  Either way one obtains a domain S'' not containing x_0, and "the
+same list-decoding counterexample SURVIVES this puncturing step with only the
+expected rescaling of the relative distance parameter".  Then append x_0 and
+apply the append-only construction to S' = S'' ∪ {x_0}.
+*** HENCE "the final Reed-Solomon code has the SAME BLOCK LENGTH as the original
+one and DIFFERS FROM IT IN AT MOST ONE EVALUATION POINT." ***
+The structured version (Thm 2) is the same pattern with field elements replaced
+by an index set Omega and evaluation columns by a map v : Omega -> F_q^k; the
+averaging step only needs a collision bound for the indices on which two messages
+evaluate equally.
+
+--------------------------------------------------------------------------------
+3b. §1.3 — HOW IT DIFFERS FROM [BCHKS25] Thm 1.9 AND [CS25] Thm 2
+--------------------------------------------------------------------------------
+The paper states the distinction itself, and it is worth quoting because it names
+the technique the other two share:
+    "[Ben+25, Theorem 1.9] and [CS25, Theorem 2] INDEPENDENTLY derive lower
+    bounds on the correlated agreement error for Reed-Solomon codes from
+    list-decoding counterexamples.  More precisely, they show that sufficiently
+    strong correlated agreement for RS(S,k) implies list decodability of
+    RS(S,k+1) with an explicit list-size bound.
+    *** Their arguments use DIVISION BY X - beta, a Reed-Solomon-specific
+    operation that produces the shift from degree k to degree k+1.  Our
+    construction instead APPENDS A COORDINATE, allowing it to apply to ARBITRARY
+    LINEAR CODES and to lower-bound MUTUAL correlated agreement error, BUT
+    WITHOUT THIS DEGREE SHIFT. *** "
+So the three results are: two RS-specific ones via quotienting, and one
+general-linear one via coordinate surgery.  The trade is generality (any linear
+code, and MCA rather than CA) against the loss of the k -> k+1 shift.
 
 --------------------------------------------------------------------------------
 4. LIMITATIONS
@@ -99,7 +150,13 @@ collision bound lambda for the column map.
   L3. It needs an EXPLICIT counterexample to (p,L)-list-decodability as input.
       For smooth-domain RS the available explicit counterexamples are [KKH26]'s,
       which live at capacity - Theta(1/log n) with |F| = poly(n).
-  L4. §§2 onward (proofs, and the AG specialisation details) not read here.
+  L4. §§2 onward (the formal proofs and the AG specialisation details) not read
+      here; §1.2's method description IS read and is complete enough to
+      reconstruct the argument.
+  L5. The averaging bound ceil((L+1)q/(q + L(k-1))) is ~ (L+1)/(1 + Lk/q), so it
+      degrades once L k approaches q — i.e. the construction wants a LARGE FIELD
+      relative to (list size) x (dimension).  At the prize's k = 2^20 and
+      |F| < 2^256 that is comfortable, but it should be checked before use.
 
 --------------------------------------------------------------------------------
 5. RELATION TO THE_PROOF.md — and how to use it in the paper
