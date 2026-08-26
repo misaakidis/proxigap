@@ -15,7 +15,9 @@ ROLE    The first codes with proximity gaps EXCEEDING 1 - sqrt(R): folded RS,
 STATUS  Abstract, §1, *** §3 IN FULL *** (Defs 3.1-3.2, Lemma 3.3, Thms 3.4-3.6,
         Remark 3.8, Cor 3.9), and *** §§4.1-4.2, 5.1-5.2 *** (Lemma 4.1, Remarks
         4.2-4.3, Algorithms 1-2, Def 4.4, Thm 4.5, Def 5.1, Props 5.3-5.4) read.
-        §§4.3-4.4, 5.3-5.5 and §2 not read.  FETCHED 2026-08-26.
+        and *** §§4.3-4.4, 5.4-5.5's THEOREM STATEMENTS *** (Thms 4.7-4.8,
+        Cors 4.9-4.11, Remarks 4.12-4.13, Thms 5.15-5.22) read.  §2 and the
+        §§5.1-5.3 proofs (V-decoding, the local-property argument) not read.
 LOCAL   refs/lit/_pdf/2025-2054.pdf   (March 2026 on the title page)
 
 --------------------------------------------------------------------------------
@@ -350,6 +352,64 @@ have |S_0|, |S_1| >= l+1 and |S_0 ∪ S_1| >= l+2.
 PROPOSITION 5.3.  (l,delta,a,l+2) curve-decodable  ==>  (l,delta,a) V-decodable.
 PROPOSITION 5.4.  (l,delta,a) V-decodable  ==>  (l,delta,a,l+2) curve-decodable,
   *** PROVIDED |F| > a^{2l+2} *** — the "quite lossy" conversion.
+
+--------------------------------------------------------------------------------
+5d. §§4.3-4.4 AND 5.3-5.5 — THE MAIN THEOREMS, EXACTLY  [ACTION ITEM C23, DISCHARGED]
+--------------------------------------------------------------------------------
+THEOREM 4.8 (CORRELATED AGREEMENT FOR SUBSPACE-DESIGN CODES).  For integers
+t, m, l, any tau-subspace-design code C ⊆ Sigma^n has
+    ( l,  1 - tau(t l + t) - 3/(2t),
+      t l ( m(1 - tau(t l + t)) + 2 t^2 (l+1) ) / |F|,   1/m )
+correlated agreement.  (Parameters in the proof: r = (l+1)t, t_1 = 2 l t,
+t_2 = m l, delta = 1 - tau(r) - 3/(2t) <= (1 - tau(r) - 1/t)(1 - l/t_1); Thm 4.7
+gives (l, delta, t_1(2rt/3 + 1), t_1) line-decodability, then Cor 3.9.)
+
+COROLLARY 4.9 (PERFECT CA for subspace-design codes).  For integers t, l and
+eps >= 0, any F-additive tau-subspace-design code has MUTUAL correlated agreement
+    ( l,  1 - tau(t l + l) - 3/(2t),  t l ( n + 2 t^2 (l+1) ) / |F| ).
+
+*** COROLLARY 4.10 (FOLDED REED-SOLOMON) — the headline, in full.  For integers
+t, m, l and s > 4 t^2 l, every s-FOLDED RS code over F has
+    (CA)   ( l, 1 - R - 2/t, (m t l + 3 t^3 l^2)/|F|, 1/m )  correlated agreement;
+    (MCA)  ( l, 1 - R - 2/t, (n t l + 3 t^3 l^2)/|F| )  mutual correlated agreement;
+    (PERFECT LINE MCA)  ( 1 - R - 2/t, (n t + O(t^3))/|F|, 0 )  line correlated
+           agreement — *** THIS ONE ONLY REQUIRES s > 4 t^2. ***
+  (Perfect CA is m = n+1; perfect LINE CA additionally l = 1.) ***
+COROLLARY 4.11 (AFFINE SPACES for FRS).  For s > 4t^2, every s-folded RS code has
+  ( 1 - R - 2/t, (m t + O(t^3))/(|F| - 1), 1/m ) affine-space proximity gap, and
+  ( 1 - R - 2/t, (n t + O(t^3))/(|F| - 1), 0 ) perfect affine-space CA.
+REMARK 4.12: all of the above extends to UNIVARIATE MULTIPLICITY CODES, which
+  also have the subspace-design property by [GK16].
+REMARK 4.13: for explicit subspace-design codes there are efficient decoding and
+  knowledge-extraction algorithms ([GW13b] etc.).
+
+§5.4-5.5 — THE RANDOM AND EXPLICIT-CONSTANT-ALPHABET FAMILIES.
+THEOREM 5.15 (RANDOM LINEAR CODES).  For all l and R, eps in (0,1) there are
+  C_1, C_2 such that for q > C_1, n > C_2, w.p. 2/3 a random linear code of rate R has
+    ( l, 1 - R - 2eps, (m l (1-R) + poly(l,1/eps)^l)/(eps |F|), 1/m )  CA for all m,
+    ( l, 1 - R - 2eps, (n l (1-R) + poly(l,1/eps)^l)/(eps |F|) )       MCA,
+    and a line variant ( 1 - R - 2eps, (n(1-R) + poly(1/eps))/(eps|F|), ... ).
+THEOREM 5.16 (RANDOM REED-SOLOMON CODES).  There is C_1 such that for constant l
+  and eps in (0,1) there is C_2 with: for all n > C_1 (e/eps)^{4l+5} l^{2l+2} and
+  *** q > n^{C_2} ***, for any R, a random RS code of rate R has
+    ( l, 1 - R - 2eps, (m l (1-R) + O((e l)^{l+2}/eps^{2l+2}))/(eps|F|), 1/m )  CA,
+    ( l, 1 - R - 2eps, (n l (1-R) + O(l^{l+2} e^l/eps^{2l+2}))/(eps|F|) )       MCA,
+    and a line variant with O(1/eps^4).
+  *** NOTE THE FIELD SIZE: POLYNOMIAL IN n (q > n^{C_2}), NOT LINEAR.  That is
+  precisely what [YZ26] Remark 1.4 improves to q >= n 2^{O(eps^{-3})}. ***
+THEOREM 5.17 (EXPLICIT CONSTANT-ALPHABET, AEL-based) and THEOREM 5.18 (RANDOM
+  LDPC) give the same shape of CA for those families.
+THEOREMS 5.19-5.22 specialise to AFFINE SPACES for RLCs (Thm 5.19; needs
+  q > C_1, n > C_2), random RS (Thm 5.20; needs n > C_1 (1/eps)^9 and q > n^{C_2}),
+  and explicit AEL codes (Thm 5.21).  Each follows from the l = 1 case of the
+  corresponding curve theorem plus Lemmas 2.11/2.13.
+
+*** A NUMBERING DISCREPANCY TO WATCH.  [ABF26] Theorem 4.15 attributes the
+RANDOM-RS MCA statement to "[GG25] Thm 5.15".  In THIS version of [GG25],
+Thm 5.15 is for RANDOM LINEAR codes and Thm 5.16 is the random-RS one — and the
+O(1/eta^4) term in [ABF26]'s statement matches Thm 5.16's line variant.  So
+[ABF26]'s "Thm 5.15" is most likely THIS VERSION'S Thm 5.16.  CHECK BEFORE
+CITING, and cite the statement rather than the number. ***
 
 --------------------------------------------------------------------------------
 6. RELATION TO THE_PROOF.md — and how to use it in the paper
