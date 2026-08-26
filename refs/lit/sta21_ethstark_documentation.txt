@@ -1,0 +1,119 @@
+================================================================================
+[Sta21] / [Sta23]  StarkWare — ETHSTARK DOCUMENTATION (Version 1.2)
+================================================================================
+TIER 1 — Spine A, protocol layer.
+ROLE    *** THE DEPLOYED PARAMETER SETTINGS AND THE CONJECTURED SECURITY MODEL —
+        including the TOY PROBLEM that [BCHKS25] §8.3 attacks and that [ABF26]
+        §6 generalises.  If the paper says anything about "systems in use", this
+        is the document that defines them. ***
+STATUS  §§5.9, 5.9.1, 5.10, 5.10.1 read.  The AIR/protocol body not read.
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2021-582.pdf   (52 pp.; version 1.2, July 2023)
+
+BIB
+  @misc{Sta21,
+    author = {Eli Ben-Sasson and Dan Brownstein and Dan Carmon and Lior Goldberg
+              and David Levit and Dori Medini and Alon Shtaierman and Eylon Yogev},
+    title  = {{ethSTARK} Documentation --- Version 1.2},
+    howpublished = {Cryptology ePrint Archive, Paper 2021/582}, year = {2021},
+    note = {StarkWare Industries Ltd.},
+  }
+  Cited as [Sta21] by [ABF26] and as [Sta23] by [Hab22] and [BCHKS25] (the v1.2
+  date).  SAME DOCUMENT.
+
+--------------------------------------------------------------------------------
+§5.9.1 — THE IOP TOY PROBLEM (verbatim in substance)
+--------------------------------------------------------------------------------
+RATIONALE.  A malicious prover P* who does not know a satisfying assignment will
+find that "the random (rational) constraint Q_r, when composed with an assignment
+P known to P*, will likely HAVE A POLE in H_0."  The toy problem isolates that
+POLE-APPEARANCE problem.
+
+THE PROTOCOL.  Fix F with D ⊂ F^* a multiplicative group of size 2^h/rho, where
+rho = 2^{-R}.
+  1. EXECUTION TRACE ORACLE: prover sends oracle access to f : D -> F.
+  2. CONSTRAINT RANDOMNESS: verifier samples alpha in F uniformly; define
+     *** g(x) := (f(x) - alpha)/x *** (well defined since 0 not in D).
+  3. FRI: both parties run FRI to check proximity of g to RS[F,D,rho].
+
+CONJECTURE 1 (TOY PROBLEM AS GENERAL SECURITY PROXY — informal).  "If P* attacks
+the toy problem over field F and rate rho with time complexity T and success
+probability eps, then the IOP of Section 5.3 invoking the FRI protocol over field
+F and rate rho can be attacked in time T with success probability eps.  Vice
+versa, if P* attacks the IOP of Section 5.3 applied to an 'interesting' family of
+AIR instances ... in time T and with success probability eps, then the toy
+problem over F with rate rho can be attacked in time T with success probability
+eps."
+
+*** THE STATE-OF-THE-ART ATTACK THEY RECORD, AND THE CONJECTURED SECURITY LEVEL. ***
+P* commits to a low-degree f (e.g. the constant 1).  With probability 1/|F|,
+alpha = f(0) and g is low-degree, so P* succeeds outright.  Otherwise g is a
+nontrivial rational function (in the example g(x) = alpha/x).  In the first FRI
+round P* picks a rho-fraction subset S of D (closed under negation, "to respect
+the cosets used by the FRI protocol"), interpolates P_S of degree < |S| agreeing
+with g on S, and runs the HONEST FRI prover on P_S.  All t queries falling in S
+gives acceptance rho^t.  Hence:
+    *** SUCCESS PROBABILITY  1/|F| + rho^t  — "and this is our CONJECTURED
+    SECURITY LEVEL for instances of ethSTARK that invoke FRI over a field F with
+    rate rho." ***
+*** THIS IS EXACTLY WHAT [BCHKS25] LEMMA 8.4 BEATS: it gives a prover strategy
+with success 1/(2n) + (1 - gamma_q)^t, where gamma_q = LDR_{F_q,D,q}(delta)+1/n.
+Since 1/(2n) >> 1/|F| and gamma_q < delta, that is "potentially a much larger
+success probability" whenever the code has a small list-decoding radius at list
+size q — and infinite families with gamma_q < delta - Omega(1) are known
+([BKR06]).  SEE bchks25_improved_proximity_gaps.txt §12c. ***
+
+--------------------------------------------------------------------------------
+§5.10 — PARAMETERS, GRINDING, AND THE SECURITY FORMULA
+--------------------------------------------------------------------------------
+ethSTARK operates over a base field of size p = 2^61 + 20*2^32 + 1 (log_2 p >= 61);
+the extension field for DEEP and FRI is F_{p^2} or F_{p^3} (extension degree e).
+rho is the rate, R = -log_2 rho, s the number of FRI QUERY invocations.
+HASHES AND GRINDING.  Blake2s for Merkle commitments and as the random oracle for
+Fiat-Shamir [BCS16]; digest size >= 2 lambda for lambda bits.  *** GRINDING: the
+Fiat-Shamir challenge is chosen to have zeta leading zero bits.  "In ethSTARK
+grinding is applied ONLY BEFORE THE VERY LAST STEP of the protocol, that of
+selecting the FRI queries", adding zeta bits to that step. ***  Total acceptance
+in the ROM:
+    eps_0 + (1 - eps_0) * 2^{-zeta} * eps_1,            (18)
+so    lambda >= min{ -log_2 eps_0, zeta - log_2 eps_1 } - 1.
+§5.10.1 CONJECTURED-SOUNDNESS PARAMETERS.  Based on Conjecture 1,
+    *** lambda >= min{ zeta + R*s, log_2 |K| } - 1.     (19) ***
+E.g. at rho = 1/4 (R = 2) and zeta = 20 bits of grinding: lambda = 80 needs
+extension degree e = 2 and s = 31 FRI QUERY invocations.
+Footnote 17: increasing R (decreasing rho) raises proving time but reduces s and
+total argument length.
+
+--------------------------------------------------------------------------------
+LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. Conjecture 1 is INFORMAL and is a proxy assumption, not a theorem.  The
+      parameters of §5.10.1 are CONJECTURED-soundness parameters.
+  L2. [Hab22] clarifies two points of this document: degree correction factors
+      are NOT needed for the DEEP method, and the decoder list-size bound enters
+      the soundness formula LINEARLY, not quadratically.  Use [Hab22]'s forms.
+  L3. The base field here (2^61-ish) is not the KoalaBear/Mersenne generation used
+      by later systems; for current deployed parameters see [ABF26] §6.4
+      (sextic KoalaBear) and [CGHLL26] (S-two, p = 2^31 - 1, circle domain).
+  L4. Only §§5.9-5.10 read here.
+
+--------------------------------------------------------------------------------
+RELATION TO THE_PROOF.md
+--------------------------------------------------------------------------------
+  * *** THE TOY PROBLEM IS THE ANCESTOR OF [ABF26] §6's TOY PROTOCOL, and the
+    conjectured 1/|F| + rho^t is the number every attack in this corpus is
+    measured against.  If the paper's attack half makes a deployment claim, THIS
+    is the baseline to state it against — and [BCHKS25] Lemma 8.4 is the
+    published improvement on it. ***
+  * The quotient g(x) = (f(x) - alpha)/x is the same point-quotient device as
+    [BCHKS25] §6.2's (c(x) - z)/(x - alpha) and §8.3's (f(x) - beta)/(x - alpha),
+    and the coset-quotient of [KKH26] App. A.  ONE DEVICE, FOUR APPEARANCES.
+  * GRINDING (§5.10) is directly relevant to the repository's own algebraic
+    Fiat-Shamir finding (commit 4924046): ethSTARK grinds with BLAKE2s, a
+    non-algebraic hash, and only before FRI query selection.  *** The repo's risk
+    analysis applies to systems that use an ARITHMETIC hash for the FS challenge;
+    ethSTARK as documented is not one.  State that distinction if the finding is
+    written up — it is the difference between a live issue and a hypothetical. ***
+  * Formula (19), lambda >= min{zeta + R s, log_2|K|} - 1, is the cleanest
+    statement of what a larger delta* buys in deployed terms: it lowers s for
+    fixed lambda.  Pair it with [DG25] §1.5's query table.
