@@ -1,0 +1,209 @@
+================================================================================
+[YZ26]  Yuan, Zhu — A SYNDROME-SPACE APPROACH TO PROXIMITY GAPS AND CORRELATED
+        AGREEMENT FOR RANDOM LINEAR CODES AND RANDOM REED-SOLOMON CODES
+================================================================================
+TIER 1 — Spine A.
+ROLE    *** THE ONLY PAPER IN THE LITERATURE THAT PROVES PROXIMITY GAPS AND
+        CORRELATED AGREEMENT *WITHOUT LIST DECODING AS THE ENGINE*, AND IT DOES
+        SO IN SYNDROME SPACE, BY A RANK ARGUMENT ON A LOW-WEIGHT WITNESS MATRIX.
+        That is, structurally, what THE_PROOF §2¾'s bridge and §5's full-rank
+        transfer do.  It is the closest methodological neighbour of the safety
+        half anywhere in the field. ***
+        *** ABSENT FROM LANDING.md ENTIRELY.  Located via [GYXK26]'s §1, itself
+        found on the undigested local shelf in the Phase 4 sweep. ***
+STATUS  Abstract, §1 (incl. the technique paragraph) and §1.1 Related Work read.
+        §§2+ (the syndrome machinery, rank reduction, local-profile step) NOT
+        read — see the reading gap at the end.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/yz26_2605.07595.pdf   (arXiv:2605.07595v2 [cs.IT], 10 Jul 2026)
+        Chen Yuan and Ruiqi Zhu, School of Computer Science, Shanghai Jiao Tong
+        University.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{YZ26,
+  author = {Chen Yuan and Ruiqi Zhu},
+  title  = {A Syndrome-Space Approach to Proximity Gaps and Correlated Agreement
+            for Random Linear Codes and Random {Reed--Solomon} Codes},
+  howpublished = {arXiv:2605.07595}, year = {2026},
+}
+Cited as [YZ26] in [GYXK26] §1 ("develops a syndrome-space approach for random
+linear codes").  The repository's own notes/lit_2026_proximity_papers.md refers
+to "refs/2605.07595v2.pdf (Yuan-Zhu, May/Jul)" — the file was not in `refs/`;
+it is now in `refs/lit/_pdf/`.
+
+--------------------------------------------------------------------------------
+2. THE QUESTION IT POSES — and it is THE_PROOF's question
+--------------------------------------------------------------------------------
+Verbatim, §1: "Most known approaches first prove an intermediate property related
+to decoding, and then use that property to derive a proximity gap.  For example,
+recent work uses SUBSPACE DESIGNS, LINE- OR CURVE-DECODABILITY, and
+LOCAL-PROPERTY FRAMEWORKS to prove proximity gaps and correlated agreement for
+several algebraic and random code families [GK16, GR08, Kop15, LMS25, JS25].
+These results show that proximity gaps are closely related to decoding, but they
+do not show that list decoding is NECESSARY for proving them. ...
+    *** These works leave open a more basic question: DOES ONE ACTUALLY NEED THE
+    LIST-DECODING THEORY OF A CODE IN ORDER TO PROVE A PROXIMITY GAP FOR THAT
+    CODE? *** "
+And the answer, for random linear codes: "we show that LIST DECODING IS NOT
+NEEDED FOR THE MAIN PROOF."
+
+*** THIS IS THE SAME QUESTION [BCIKS20] REMARK 5.1 AND [Hab25] FOOTNOTE 2 ASK
+FROM THE ALGEBRAIC SIDE ("can this be reached without the various extension
+fields our proof required?"), AND IT IS THE QUESTION A CENSUS-BASED SAFETY
+ARGUMENT ANSWERS FOR SMOOTH DOMAINS.  THREE INDEPENDENT STATEMENTS OF THE SAME
+OPEN PROBLEM, FROM 2020, 2025 AND 2026. ***
+Note the tension with [BCHKS25] Theorem 1.9, which says list-decoding bounds are
+a PREREQUISITE past Johnson for RS.  These are compatible — 1.9 is about RS and
+about what a small CA error CARRIES with it; [YZ26] is about what a PROOF must
+USE — but the paper should be careful to state both, because a reader will hear
+them as contradictory.
+
+--------------------------------------------------------------------------------
+3. THE TECHNIQUE, IN THE AUTHORS' OWN WORDS
+--------------------------------------------------------------------------------
+"We work directly with a RANDOM PARITY-CHECK MATRIX.  The key idea is to
+    (i)   TRANSLATE PROXIMITY INTO A STATEMENT ABOUT SYNDROMES,
+    (ii)  ENCODE A BAD LINE, SPACE, OR CURVE BY A LOW-WEIGHT WITNESS MATRIX,
+    (iii) and then use a RANK-REDUCTION ARGUMENT to show that this witness matrix
+          MUST HAVE HIGH RANK.
+A random parity-check matrix is very unlikely to map many independent low-weight
+vectors to a prescribed low-dimensional syndrome structure, and this gives the
+desired proximity-gap and correlated-agreement statements."
+
+FOR RANDOM REED-SOLOMON CODES the first part is identical — "a bad affine space
+or curve again gives a HIGH-RANK LOW-WEIGHT WITNESS MATRIX".  *** ONLY THE LAST
+STEP DIFFERS: "For random linear codes, a direct union bound over the random
+parity-check matrix shows that such matrices cannot occur with high probability.
+For random Reed-Solomon codes, THE PARITY-CHECK MATRIX IS STRUCTURED, SO THIS
+UNION BOUND IS NOT AVAILABLE.  Instead, the high-rank low-weight witness produced
+by the rank-reduction argument would make the code contain a LOW-DIMENSIONAL
+LOCAL PROFILE, and the LOCAL-PROFILE THEOREM of [LMS25] shows that this cannot
+happen with high probability." ***
+  *** THAT SENTENCE IS THE WHOLE STRATEGIC PICTURE FOR A SMOOTH DOMAIN.  The
+  syndrome/rank half is STRUCTURE-INDEPENDENT and survives; the probabilistic
+  half is what a structured parity-check matrix destroys, and it has to be
+  replaced by something that knows the structure.  For random RS, [LMS25]'s
+  local-profile theorem is that replacement.  FOR A SMOOTH DOMAIN THERE IS NO
+  RANDOMNESS AT ALL, SO THE REPLACEMENT MUST BE AN EXACT COUNT — WHICH IS WHAT
+  A CENSUS IS. ***
+
+--------------------------------------------------------------------------------
+4. RESULTS
+--------------------------------------------------------------------------------
+RANDOM LINEAR CODES (random parity-check-matrix model), for AFFINE LINES, AFFINE
+SPACES, and POLYNOMIAL CURVES:
+  * CONSTANT ALPHABET: proximity gaps under the natural ENTROPY CONDITION
+        H_q(rho) < 1 - R,
+    once q is a sufficiently large constant.  (Note this is exactly the
+    [CS25]-style entropy form — see cs25_crites_stewart_conjectures.txt §6.)
+  * LARGE ALPHABET, q = Theta(n): proximity gaps and correlated agreement up to
+    EVERY radius rho < 1 - R - eps — "OPTIMAL UP TO THE eps-LOSS".
+  "These results IMPROVE the currently available random-linear-code consequences
+  of [GG25a] both in the ACHIEVABLE RADIUS and in the REQUIRED ALPHABET SIZE."
+RANDOM REED-SOLOMON CODES: correlated agreement over affine spaces and polynomial
+  curves up to radius rho <= 1 - R - eps, with field size
+      q >= n * 2^{O(eps^{-3})}        for affine spaces,
+      q >= n * 2^{O_l(eps^{-3})}      for degree-l curves.
+CLOSING SENTENCE OF §1: "We hope that the SYNDROME-SPACE VIEWPOINT developed here
+will be useful more broadly for studying LOCAL GEOMETRIC PROPERTIES OF CODES
+BEYOND THE REGIMES CURRENTLY ACCESSIBLE THROUGH LIST DECODING."
+
+--------------------------------------------------------------------------------
+5. HOW IT FRAMES THE FIELD (§1.1) — a useful independent cross-check on LANDING.md
+--------------------------------------------------------------------------------
+  * Origins: proximity testing and IPs for general linear codes, with SLACK
+    versions used for soundness amplification and local testing
+    [RVW13, AHIV23, BSKS18].
+  * [BSCI+23] = [BCIKS20]: beyond unique decoding up to Johnson, "by importing
+    powerful ingredients from algebraic unique decoding, list decoding, and
+    low-degree testing; their proof also builds on an extension of the
+    ARORA-SUDAN low-degree-testing paradigm to the FUNCTION-FIELD setting [AS97]."
+  * Recent refinements: [BSCH+25] = [BCHKS25], [Hab25], [CS25].
+  * The structural line: subspace designs, line-/curve-decodability, and local
+    coordinate-wise linear properties [GK16, LMS25, BCDZ25, JS25] — "treats
+    proximity gaps and correlated agreement as CONSEQUENCES of local structural
+    properties related to decoding", and gives a common framework for comparing
+    random, algebraic and explicit families.
+  * Motivated stronger formulations: generator-based and mutual correlated
+    agreement [BCGM25], and follow-ups for explicit families [JLR26].
+  * *** "PROXIMITY GAPS AND CORRELATED AGREEMENT ARE NOT THEMSELVES LOCAL
+    PROPERTIES: they concern whole structured families of words, such as lines,
+    affine spaces, and curves." ***  This is the same caveat [GG25] §5.3 and
+    [ABF26] §7.6 record, stated crisply.
+  * Names [LMS25] (random RS and random linear codes are LOCALLY EQUIVALENT for
+    broad classes of local coordinate-wise linear properties) as the transfer
+    mechanism — a reference absent from LANDING.md.
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** THE CODES ARE RANDOM. ***  Random linear codes in the random
+      parity-check-matrix model, and random RS codes (random evaluation set).
+      NOTHING here applies to a SMOOTH domain, which has neither a random
+      parity-check matrix nor a random evaluation set.  The paper is a
+      METHODOLOGICAL precedent, not a transferable theorem.
+  L2. The random-RS results are for AFFINE SPACES and CURVES with field size
+      q >= n 2^{O(eps^{-3})} — exponential in 1/eps, so the eps-loss is expensive.
+  L3. The constant-alphabet result needs q a "sufficiently large constant" and
+      gives the entropy condition H_q(rho) < 1 - R, i.e. it respects (and does
+      not beat) the Elias/entropy ceiling.
+  L4. The last step for random RS is [LMS25]'s local-profile theorem — an
+      imported probabilistic input, so the proof is not list-decoding-free ALL
+      the way down for the RS case; it is free of list decoding as the ENGINE.
+  L5. §§2+ not read here.  The rank-reduction argument and the syndrome
+      reformulation — the two things most worth comparing against §2¾ and §5 —
+      are exactly what remains unread.  See ACTION_ITEMS C13.
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+*** THIS IS THE PAPER TO POSITION THE SAFETY HALF AGAINST METHODOLOGICALLY, AND
+IT SHOULD BE CITED IN THE INTRODUCTION, NOT BURIED IN RELATED WORK. ***
+
+ (i) THE QUESTION IS SHARED, AND [YZ26] STATES IT BEST.  "Does one actually need
+     the list-decoding theory of a code in order to prove a proximity gap for
+     that code?"  [YZ26] answers NO for random linear codes.  A census-based
+     argument for smooth domains would answer NO for the maximally STRUCTURED
+     case — the opposite end of the same axis.  Framing the contribution as
+     "the structured answer to [YZ26]'s question" is precise, generous, and
+     immediately legible to this audience.
+
+ (ii) THE MACHINERY IS THE SAME SHAPE, AND THE CORRESPONDENCE IS CLOSE ENOUGH TO
+     TABULATE.
+        [YZ26]                              THE_PROOF
+        translate proximity to SYNDROMES    §2¾: the classical GRS dual
+                                            lambda_i(f) = sum_{x in S} x^i f(x)/V_S'(x),
+                                            and "in syndrome polynomials: the gap
+                                            is proportionality Lambda_{f_0} = -gamma Lambda_{f_1}"
+        a bad line -> LOW-WEIGHT WITNESS    §4: a lie IS a gapped locator V_T,
+        MATRIX                              factored along the carry tree
+        RANK-REDUCTION: the witness matrix  §2¾: rank M(S) in {0,1} decides
+        must have HIGH RANK                 everything;  §5: FULL ROW RANK at
+                                            every truncation, by one resultant
+        random parity-check => union bound  §§8-9: an EXACT CENSUS (there is no
+        kills it                            randomness to average over)
+     *** THE 2 x a INCIDENCE MATRIX M(S) OF §2¾ IS A WITNESS MATRIX IN [YZ26]'s
+     SENSE, AND THE RESULTANT OF §5 IS A RANK-REDUCTION ARGUMENT.  WRITING THAT
+     DICTIONARY OUT IS THE SINGLE HIGHEST-VALUE EXPOSITORY PARAGRAPH AVAILABLE
+     TO THE SAFETY HALF. ***
+
+ (iii) IT ALSO SAYS EXACTLY WHERE THE SMOOTH CASE MUST DIFFER, AND WHY.  For
+     random linear codes the final step is a union bound over the parity-check
+     matrix; for random RS that is unavailable "because the parity-check matrix
+     is STRUCTURED", and [LMS25]'s local-profile theorem substitutes.  A smooth
+     domain is structured with NO randomness left, so neither substitute exists
+     and the count must be exact.  *** THAT IS A PRINCIPLED, CITABLE
+     JUSTIFICATION FOR WHY §§8-9 COMPUTE A CENSUS RATHER THAN A PROBABILITY —
+     and it comes from a third party, which is worth far more than asserting it. ***
+
+ (iv) THE PARAMETER COMPARISON IS FAVOURABLE TO STATE HONESTLY.  [YZ26] reaches
+     rho < 1 - R - eps for random codes at q = Theta(n), and H_q(rho) < 1 - R at
+     constant alphabet.  Both RESPECT the entropy ceiling of
+     _tables/TABLE_1_deficit.txt.  So the deficit form is the same one three
+     other papers predict; what a smooth-domain claim adds is DETERMINISM, not a
+     larger radius.  Say that.
+
+ (v) [LMS25] IS A REFERENCE THIS REPOSITORY DOES NOT HAVE and which both [YZ26]
+     and [GG25] lean on (local equivalence of random RS and random linear codes
+     for local coordinate-wise linear properties).  Tracked as ACTION_ITEMS C14.
