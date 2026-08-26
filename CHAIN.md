@@ -2769,6 +2769,59 @@ places** — the two halves are not symmetric here.
 general ratio invariant has more terms; (v)'s equivalence is measured at one cell (the forward
 direction is proved by (i)). ⟨R542⟩
 
+**B146 · The readout is a PALINDROME; its centre is the defect; the centre drifts by exactly the
+accumulated carry** `[P for (i)-(v); M exhaustive at n=16]` *(R543;
+`experiments/r543_palindrome_and_drift.py`)*
+**(i) The move sum's reciprocity** `[P; M 10224/10224]`. With `S(j) := Σ_{i odd}e_i(B)e_{j−i}(R)`,
+apply `σ_{−1}`, use reciprocity on **each** part, substitute `i ↦ b−i` (parity-preserving iff `b`
+even):
+> ### `σ_{−1}(S(j))·e_m(T) = S(m−j)` — so `S(j) = 0 ⟺ S(m−j) = 0`.
+
+**At the horizon this is not a conjugation statement**: `σ_{−1}` is inversion on the domain,
+**reversal** on the locator, so the identity says only that the readout stream is a **palindrome**.
+*(Method: whenever a reciprocal appears, go to the horizon where it becomes a re-indexing.)*
+**(ii) The centre is the defect, and it is half price** `[P; M 1584/1584]`. The involution
+`j ↔ m−j` has exactly one fixed point when `m` is even, and there
+> ### `S = e_m(T)·σ_{−1}(S)` **automatically**, for every `B` and `R` — so `S = 0` is a condition on a REAL element, codimension `φ(n)/2` instead of `φ(n)`.
+
+The mirror condition is *implied*, hence free: off-centre you pay once, at double rate.
+**(iii) This locates the kernel exactly** `[M exhaustive, n=16, m=8]`: `b = 0` trivial; `b = m` has
+`R = ∅` so `S(j) = e_j(T)[j` odd`]`, invisible ⟺ `j` even (the global involution); **`b` odd has no
+self-reciprocity at all** (the substitution flips parity) ⟹ full codimension ⟹ empty; `b` even off
+the centre ⟹ full codimension ⟹ empty; **`b` even at `j = m/2` ⟹ populated**. Measured: nonzero only
+at `b ∈ \{0, 8\}` and at `b = 4` **only at `j = 4 = m/2`**. *The R542 table is the fixed point of
+the reversal, not an artefact of `n = 16`.*
+**(iv) The palindrome is FOLD-STABLE** `[P; M 312+228+212, 0 violations]`. `ε_{u−i} = ε_uσ_{−1}(ε_i)`
+splits by parity (`u` even), so both polyphase halves `A, B` of the carry are palindromes; a product
+of palindromes is a palindrome, so `A·G` and `B·G` are; and `m = 2t + 2m′` is **always even**, so the
+level-0 palindrome never mixes the bands. **The symmetry descends intact at every carry — what fails
+to descend is the defect's membership in the fixed locus.**
+**(v) The centre map DERIVES 67a's trichotomy** `[P]`. Level-0 centre `j = m/2 = t + m′` maps to
+`⌊j/2⌋`; level-1's centre is `m′/2`:
+> ### on-centre ⟺ `t ≤ 1` (**the floor absorbs `t = 1`**); for `t ≥ 2` the centre drifts by `t/2` per level.
+
+So 67a's three regimes — `t=0` crystal, `t=1` "the band is a unit and divides out", `t≥2` "the band
+couples" — have **one cause**: whether the floor absorbs the carry's shift. Same boundary B142(iii)
+found at `t=3` and the width law found a third way. Consistent with B136's `u = 0` or `u ≥ a`.
+**(vi) The drift identity** `[P; M 1200 towers, 0 violations]`. With `D_b := 2^b m_b/2`:
+> ### `D_0 − D_b = Σ_{c<b} 2^c t_c` — the centre's displacement **is** the accumulated carry.
+
+A **pinned** tower has drift 0: dead-centre from horizon to root while `σ` halves to the corner.
+Carries displace at rate `2^b t_b` — **doubling per level**, so a horizon carry costs `2^b` times a
+root carry (*depth is cheap, the horizon expensive* — the same asymmetry as "signs cost `h` digits",
+on the other axis). **Seam consequence**: composition is loss-free while `t ≤ 1`; the first `t ≥ 2`
+carry forfeits the half-price discount **permanently** (accumulated drift never returns to zero) —
+B138's "pinned at every level ⟺ coset union", re-derived from reciprocity.
+**CORRECTIONS.** (a) A guessed bound `drift ≤ σ_0/2` is **FALSE** (off by exactly 1 — the summary
+counted the terminal corner's `u=1` as drift); the identity of (vi) is the correct relation.
+(b) Two harness bugs, caught by the checks not by inspection: the fold `μ_n → μ_h` is `c ↦ c mod h`
+**not** `2c mod n`; and running `σ′ = σ/2 − t` past the level where `a` turns odd makes every tower
+falsely overshoot — compute `σ_b = m_b − a_b` directly with `a_{b+1} = ⌈a_b/2⌉`.
+(c) **Recall correcting an in-session claim**: the fibre's *lower* bound is **not** missing —
+R490's band arithmetic forces collisions wherever `rank_s ≤ 2^s < ` freedom (pigeonhole in a band),
+and retrodicts R470's profile as `min(l_s, 2^s)`. Caveat: that is the rung-1 statement, where the
+total is the full entropy, so it shapes the fibre profile without bounding the census. ⟨R543⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

@@ -1312,3 +1312,4 @@ Paper items ↦ `CHAIN.md` ids (ledger of record, with per-item provenance and t
 | the residue's home | B143 | R540 |
 | the horizon move | B144 | R541 |
 | pinning the axis | B145 | R542 |
+| the palindrome | B146 | R543 |
