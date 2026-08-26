@@ -6,6 +6,13 @@ paper can be drafted **without reopening the papers**. Source documents are
 
 ---
 
+**Correctness and novelty:** [`ASSESSMENT.md`](ASSESSMENT.md) — written on the premise
+that `THE_PROOF.md` §11's proved list is proved. Three results: (a) under the prize's own
+`|𝔽| < 2²⁵⁶` cap, [KKH26] as certified by [ABF26] Lemma C.2 **never clears `ε*|𝔽|`, at any
+`n` or rate** — which is both the answer to the obvious referee objection and the real
+novelty claim for the attack half; (b) `a*` is **not rate-independent** — at `ρ = 1/16` it
+is 2049, not 4097; (c) what remains, and how big it is.
+
 **Start here if you are drafting the paper:** [`SYNTHESIS.md`](SYNTHESIS.md) — the corpus
 read as one argument (what the field agrees on, where it disagrees with itself, the
 1957→2026 chronology, where `THE_PROOF.md` sits in it, the citation traps this review
