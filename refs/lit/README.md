@@ -124,6 +124,19 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 | `aggz25_random_rs_linear_alphabets.txt` | [AGGZ25] | **the load-bearing evidence under S-two Conjecture 1.** Random RS at capacity with **linear** alphabet `q ≥ n + k·2^{10L/ε}`; the agreement-hypergraph / weak-partition-connectivity / **Reduced Intersection Matrix** framework (ancestor of [LMS25]'s local profiles); and §5's reproduction of **[BKR10]'s subspace-polynomial mechanism** |
 | `list_recovery_ring.txt` | [KRSW23], [Tam24], [Sri25], [CZ25], [AHS25], [BCDZ25a/b], [JS25] | **where "constant list size" comes from**, hence the shape of S-two Conjecture 1. The pruning argument in full; the subspace-design dimension-decay condition; [BCDZ25a]'s discrete Brascamp–Lieb route. **All of it folded RS / subspace-design / random RS — none of it plain RS on a smooth domain** |
 
+## Decoding — the literature the paper's own title names
+
+`THE_PROOF.md` is titled *"unique decoding of smooth domains"*; its §2¾ builds a
+GRS dual and calls it a syndrome; its §4 says "a lie is a **gapped locator**".
+Every one of those objects has a classical name, and the corpus had none of them.
+
+| file | covers | why it matters |
+|---|---|---|
+| `classical_decoding_locators_and_the_key_equation.txt` | PGZ, Berlekamp–Massey, Forney, Sugiyama, Gao | **the dictionary**: `V_T` is the error-locator, `e_j(T)` its coefficients, `λ_i` the GRS syndrome map with the textbook multipliers `1/V_S'(x)`, and §2¾'s rank-1 condition is two key equations sharing a locator. §5's Bézout/resultant argument is the Euclidean decoder's algebra **run backwards**. And the observation it produces: classical decoding solves for Λ given syndromes; **§4 fixes a shape for Λ and counts which error sets realise it** — the inverse problem, which is why a census appears where an algorithm would |
+| `cyclic_bounds_bch_ht_roos_shift.txt` | BCH, Hartmann–Tzeng, Roos, van Lint–Wilson | a run of consecutive vanishing coefficients **is** the BCH family's hypothesis. Records the hierarchy and three unasked questions about `n = 2^b` — including that HT's stride condition `gcd(c,n) < δ` reads `2^{v₂(c)} < δ`, which is §3's shell grading in the stride variable. **States the caveat honestly**: these bound a *code's* distance from its *zero set*, not an *error set* |
+| `fast_decoding_on_smooth_domains.txt` | Gao, Gao–Mateer, LCH, and the FFT-friendly line | ***"smooth" is "FFT-friendly"*** — the condition is literally `n \| q−1`. And the observation: in char 2 the additive structure buys **both** the additive FFT **and** the subspace-polynomial counterexamples, which sharpens [CGHLL26] A.5's conjecture into one mechanism with three consequences |
+| `hardness_of_decoding_rs.txt` | Guruswami–Vardy, Cheng–Wan | **the scope result**: GV's NP-hardness *constructs its own evaluation set* from the 3DM instance over `F_{2^{3t}}`, so it says nothing about a fixed 2-power coset of a prime field. And Cheng–Wan's `ĝ` window is **this corpus's window, named in 2004** |
+
 ## Spine B — the arithmetic machinery
 
 `THE_PROOF.md` names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell,
