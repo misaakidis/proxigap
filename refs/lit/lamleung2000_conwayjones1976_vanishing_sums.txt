@@ -70,6 +70,21 @@ MINIMAL vanishing sums are the antipodal pairs  zeta + (-zeta) = 0. ***
 That is exactly THE_PROOF §3's "minimal vanishing sums of domain points are
 antipodal pairs x + (-x)", and it is a published theorem.
 
+*** THE DISTINCT-ROOTS REFINEMENT — [Siv10], AND IT IS THE VERSION A PAIR-FREE
+SET ACTUALLY NEEDS. ***  Lam-Leung allow REPETITIONS.  Sivek removes them:
+  SIVEK (INTEGERS 10 (2010) #A31, 365-368), verbatim abstract: "We show that for
+  any integers n >= 2 and 0 <= k <= n, one may find k DISTINCT nth roots of unity
+  whose sum is 0 IF AND ONLY IF BOTH k AND n-k are expressible as linear
+  combinations of prime factors of n with nonnegative coefficients."
+  (His motivating picture: "given a centrifuge with n buckets, for which k can we
+  fill k of the buckets such that the centrifuge is balanced?")
+  At n = 2^h the condition is that k and n-k are both even — so a vanishing sum
+  of DISTINCT 2-power roots of unity exists exactly for even k with n-k even,
+  and the minimal such configuration is again the antipodal pair.
+  *** THE_PROOF §3's sets ARE sets, not multisets, so [Siv10] is the precise
+  citation and [LL00] is the ambient theorem.  Cite Sivek first. ***
+LOCAL: refs/sivek_integers-2010-A31.pdf.
+
 THE CONWAY-JONES CONTRIBUTION.  [CJ76] classifies the vanishing sums of SMALL
 WEIGHT completely (up to weight 9 with explicit lists), showing that every
 minimal vanishing sum of weight <= 9 is built from the "rotated regular p-gons"
