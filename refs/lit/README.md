@@ -73,6 +73,19 @@ relation.
 | `ahiv17_ligero.txt` | [AHIV17] | the **collinearity lemma** (App. A) — final step of most CA theorems |
 | `bks18_worstcase_to_averagecase.txt` | [BKS18] | double Johnson; the historical predecessor (venue is CCC 2018, not CCS) |
 
+## Spine A, protocol layer — FRI, AIR, DEEP, and the deployed systems
+
+Where a proximity-gap theorem turns into a security number. `_tables/TABLE_3_protocol_chain.txt`
+is the dependency chain end to end.
+
+| file | key | why it matters |
+|---|---|---|
+| `hab22_fri_summary_deep_ali_air.txt` | [Hab22] | **the connective tissue.** CA → FRI → PCS → DEEP-ALI → AIR, with error bounds at each step, and **§5.4 "Beyond the Johnson bound?"** — the prize question from the protocol side. Contains the fold in full |
+| `fri18_fast_rs_iopp.txt` | [BBHR18a] | the protocol. Strictly-linear prover is **why the domain must be smooth**; the fold at `a=2` is §5's parity split verbatim |
+| `sta21_ethstark_documentation.txt` | [Sta21] | the **toy problem**, its conjectured security `1/\|𝔽\| + ρᵗ`, grinding, and `λ ≥ min{ζ+Rs, log₂\|K\|}−1`. The baseline [BCHKS25] §8.3 beats |
+| `hlp24_circle_starks.txt` | [HLP24] | **scope-critical**: S-two's domain is the *circle curve*, not a 2-power coset — but Appendix A transfers CA to circle codes, so the honest verdict is "applies after transfer", not "does not apply" |
+| `stir24_shift_to_improve_rate.txt` | [ACFY24a] | the **other lever** on argument size — rate-shifting, already worth 1.25×–2.46× |
+
 ## Spine A, list-decoding ring
 
 Phase 3. Grouped the way the field cites them; the full statements are already in
@@ -123,6 +136,9 @@ settings — validated by reproducing [ABF26] Table 9 to three decimals) and
 
 `INVENTORY_local_shelf.md` is the Phase 4 sweep of the fifteen undigested PDFs in
 `refs/` — what each one actually is, which were promoted, which are other threads.
+
+`_tables/TABLE_3_protocol_chain.txt` traces a proximity-gap theorem all the way
+to a deployed security number, and marks the one link that is missing.
 
 `ACTION_ITEMS.md` is the running to-do list.
 
@@ -208,7 +224,20 @@ cites.
 17. **[BCHKS25] Lemma 6.1 is tight**, with an explicit witness family — so the
    repository's "W4" aim (capping [KKH26] by an upper bound on the same
    expectation) is closed.
-18. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+18. **The prize is the one unproved link in an otherwise complete chain.**
+   [Hab22] §5.4: the conjectured FRI soundness "is not good enough to argue the
+   security of DEEP-ALI beyond the Guruswami–Sudan list decoding bound", and the
+   only route offered — [BGKS20] Conjecture 21 — is now false. Every other link
+   from the code to the deployed number is proved and citable.
+19. **The scope argument and the ceiling argument are the same argument.**
+   [Hab22] §5.3 explains why deployments sample challenges from an *extension*
+   field (resampling FRI challenges costs proof size; extension sampling does
+   not). That is exactly why the base field is small, and therefore why Case B
+   of Table 1 is the relevant column at deployed parameters.
+20. **S-two's domain is the circle curve, not a 2-power multiplicative coset** —
+   but [HLP24] Appendix A transfers correlated agreement to circle codes, so the
+   right claim is "applies after an Appendix-A-style transfer".
+21. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
