@@ -1,0 +1,58 @@
+================================================================================
+[Hab24]  Haböck — BASEFOLD IN THE LIST DECODING REGIME
+================================================================================
+TIER 2 — Spine A (second ring).
+ROLE    Source of "COLLINEARITY OF PROXIMATES", the name [KKH26] records for
+        correlated agreement in this line of work; and of the SUBSPACE
+        generalisation of the [BCIKS20] correlated agreement theorem.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2024-1571.pdf   (StarkWare; a revision of the Polygon-era
+        preprint, clarified for round-by-round soundness)
+
+BIB
+  @misc{Hab24,
+    author = {Ulrich Hab\"ock},
+    title  = {Basefold in the List Decoding Regime},
+    howpublished = {Cryptology ePrint Archive, Paper 2024/1571}, year = {2024},
+  }
+
+WHAT IT DOES (abstract, verbatim in substance)
+  "we discuss the soundness of the Basefold multilinear polynomial commitment
+  scheme [ZCF23] applied to Reed-Solomon codes, and run with proximity parameters
+  UP TO THE JOHNSON LIST DECODING BOUND.  Our security analysis relies on a
+  GENERALIZATION OF THE CELEBRATED CORRELATED AGREEMENT THEOREM FROM [BCI+20] TO
+  LINEAR SUBSPACES OF REED-SOLOMON CODES, which turns out a by-product of the
+  Guruswami-Sudan decoder analysis from [BCI+20].  We further highlight a
+  NON-LINEAR VARIANT of the subspace theorem, which is flexible enough to apply
+  to Basefold-like protocols such [Dia24b] a row-batched version of FRI-Binius
+  [DP24], and WHIR [ACFY24]."
+  The present version "clarifies the soundness analysis in terms of
+  round-by-round soundness, and discusses soundness of WHIR as a polynomial
+  commitment scheme."
+
+WHAT THE LITERATURE CITES IT FOR
+  * *** THE NAME.  [KKH26] Related Work: correlated agreement "is called LINE
+    DECODABILITY in [GG25] and 'COLLINEARITY OF PROXIMATES' in [Hab24]". ***
+    [ABF26] Thm 4.22's discussion notes the same: Haböck's collinearity of
+    proximates is a notion similar to and independent of [GG25]'s line decoding.
+  * [ABF26] Table 1 row 3 credits [Hab25] among the Johnson-radius MCA results;
+    [Hab24] is the BaseFold-facing predecessor.
+  * [ABF26] Remark 6.7: the need for MUTUAL (not plain) CA "appears in BaseFold
+    [ZCF24; Zei24; Hab24] and WHIR [ACFY25]" — i.e. this is one of the papers
+    that discovered the need for the stronger notion in practice.
+
+LIMITATIONS
+  L1. Johnson radius; inherits the [BCIKS20] GS analysis and its barrier.
+  L2. It is a soundness note for a specific PCS, not a standalone coding theorem;
+      the general statement is better cited from [Hab25].
+  L3. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * *** THREE NAMES, ONE OBJECT: correlated agreement = line decodability [GG25]
+    = collinearity of proximates [Hab24].  A one-line note to that effect in the
+    preliminaries prevents a reader from thinking three different things are
+    being discussed, and it is exactly the service [KKH26]'s Related Work
+    performs.  Reproduce it. ***
+  * The SUBSPACE generalisation (CA for linear subspaces of RS codes) is the
+    relevant statement if the paper's safety half is ever applied to a batched or
+    constrained code rather than to RS itself.

@@ -1,0 +1,72 @@
+================================================================================
+[ACFY25]  Arnon, Chiesa, Fenzi, Yogev — WHIR: REED-SOLOMON PROXIMITY TESTING
+          WITH SUPER-FAST VERIFICATION
+================================================================================
+TIER 2 — Spine A (second ring).
+ROLE    *** THE SOURCE OF THE MCA CONJECTURE THE PRIZE IS BUILT ON (Conj 4.12),
+        and of the definition of mutual correlated agreement itself. ***  Also
+        the protocol whose deployed parameters [ABF26] §6.4 analyses.
+STATUS  Abstract read; §§ not read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2024-1586.pdf  (21 Nov 2024; EUROCRYPT 2025)
+
+BIB
+  @inproceedings{ACFY25,
+    author = {Gal Arnon and Alessandro Chiesa and Giacomo Fenzi and Eylon Yogev},
+    title  = {{WHIR}: {Reed--Solomon} Proximity Testing with Super-Fast Verification},
+    booktitle = {EUROCRYPT 2025}, year = {2025},
+    note = {Cryptology ePrint Archive, Paper 2024/1586},
+  }
+  Cited in the older literature as [ACFY24b].  Its companion STIR is [ACFY24a].
+
+WHAT IT DOES
+  An IOP of proximity for CONSTRAINED Reed-Solomon codes, expressing a rich class
+  of queries to multilinear and univariate polynomials, with "exceptionally fast
+  verification" — a few hundred microseconds against milliseconds elsewhere.  A
+  direct replacement for FRI, STIR, BaseFold.  Concretely: a PCS for degree 2^22
+  at 100 bits of security commits and opens in 1.2 s, communicates 63 KiB, and
+  verifies in 360 microseconds.
+
+WHY IT MATTERS FOR THE PRIZE
+  * *** DEFINITION OF MCA. ***  [Hab25] Definition 1 and [ABF26] Definition 4.3
+    both attribute mutual correlated agreement to [ACFY24] (= this paper) — with
+    the independent "strong correlated agreement" of [Zei24].  Cite this paper
+    when the term is introduced.
+  * *** CONJECTURE 4.12 — the conjecture the prize inherits. ***  As restated in
+    LANDING.md §7.1: Gen(l;alpha) := (1, alpha, ..., alpha^{l-1}) is a proximity
+    generator with MCA for every smooth RS code,
+      (1) up to the Johnson bound B* = sqrt(rho), with
+          err = (l-1) 2^{2m}/(|F| (2 min{1-sqrt(rho)-delta, sqrt(rho)/20})^7);
+      (2) up to CAPACITY B* = rho, with
+          err* = (l-1)^{c_2} d^{c_2}/(eta^{c_1} rho^{c_1+c_2} |F|).
+    STATUS: part (2) is FALSE ([CS25]: MCA implies CA, so the CA counterexamples
+    apply).  Part (1) is now PROVED — [Hab25], and [BCHKS25] Thm 4.6 as restated
+    in [ABF26] Thm 4.12.
+    [CS25]'s repaired form is its "Our Conjecture 3":
+      0 < H_q(delta) < 1 - 1/n - rho - eta,  q prime.  *** THIS IS THE CONJECTURE
+    THE PRIZE LIVES UNDER. ***
+  * [ACFY25] Lemma 4.10 = [ABF26] Lemma 4.6: for delta < delta_min/2,
+    eps_mca = eps_ca — the notions coincide inside unique decoding.
+  * [ACFY25] proved MCA for RS up to delta/2, and conjectured Johnson.
+  * [ABF26] §6's toy protocol is explicitly engineered to reproduce the analysis
+    difficulties of WHIR / Ligerito / accumulation schemes.
+
+LIMITATIONS
+  L1. The capacity half of Conjecture 4.12 is refuted; deployed instantiations
+      that assume it are operating past what is proved (this is the subject of
+      [FS25] and [CGHLL26]).
+  L2. Not read beyond the abstract here.  Do not quote a numbered item without
+      opening it; the conjecture is quoted above from LANDING.md §7.1, which
+      took it from [CS25]'s verbatim restatement.
+
+RELATION TO THE_PROOF
+  * The paper's claim is, in the field's own terms, an answer to Conjecture 4.12
+    — a determination of exactly how far part (1) extends.  SAY THAT EXPLICITLY
+    in the introduction: it locates the result on a named conjecture rather than
+    on an abstract radius.
+  * The generator Gen(l;alpha) = (1, alpha, ..., alpha^{l-1}) is the univariate
+    powers generator; the repository's own batching ledger ("powers-of-gamma
+    batching costs up to log_2(l) bits") is a statement about exactly this
+    generator, and should be reconciled with [Jo26]'s exact interleaving transfer
+    and [BCGM25]'s polynomial-generator theorem.  See ACTION_ITEMS B11.
+  * §6.4's deployed parameters (sextic KoalaBear, k = 2^20, rho = 1/2, t = 128)
+    are WHIR-shaped; that is the menu row the paper's numbers should match.
