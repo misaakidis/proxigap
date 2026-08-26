@@ -161,4 +161,5 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | 2 | second ring of Spine A — 13 entries, 11 PDFs fetched ([JLR26] not obtained, see C9) | **DONE** |
 | 3 | list-decoding ring — 7 grouped entries | **DONE** |
 | 4 | the 15 undigested local PDFs — all identified; see `INVENTORY_local_shelf.md` | **DONE** |
-| — | **all five phases complete.** What remains is the reading gaps C1–C11 and the paper-facing items B1–B20. | — |
+| 6 | transform layer ([BCS16]/[CMS19]/[CCH+]), commitment layer (Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II), pruning/list-recovery ring, [AGGZ25], [KRS25], Spine B prime selection | **DONE** |
+| — | **all six phases complete.** 26 of 30 reading gaps discharged; C31–C43 are new gaps opened by the later rounds, not old debt. Three items are recorded as unobtainable with reasons: [BKR10] (paywalled; reproduced in [AGGZ25] §5), [JLR26] (withdrawn), [HHM25] (unpublished). What remains is the paper-facing B-items. | — |

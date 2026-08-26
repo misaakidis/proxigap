@@ -122,6 +122,63 @@ WHERE THE CHAIN BREAKS, AND WHO SAYS SO
     motivation paragraph, and every step of it is citable.
 
 --------------------------------------------------------------------------------
+UPDATE (2026-08-26) — THE TOP RUNG IS NOW SOURCED, AND IT CARRIES TWO CAVEATS
+--------------------------------------------------------------------------------
+  THE TOP RUNG, WITH CITATIONS.  What was written above as "link 11, the deployed
+  number" is precisely:
+      proximity gap / MCA bound
+        ⟹ per-round ROUND-BY-ROUND soundness error ε_i
+           [CMS19] Def 8.4 (state function Def 8.3; knowledge error Def 8.5)
+        ⟹ state-restoration soundness  [BCS16] §1.3.3
+        ⟹ BCS-transformed NIROP soundness  [BCS16] Thm 1.2:
+               s_sr(x, m) + O(m^2 · 2^{-λ}),  "tight up to small factors"
+           with explicit constants as [CGHLL26] Thm 22:
+               ε(T) <= (T + R)·max_i ε_i  +  3(T^2 + 1)/2^λ                (89)
+        ⟹ σ bits iff  ε(T)/T <= 2^{-σ}                                     (90)
+  See bcs16_cms19_cch18_the_transform_layer.txt.
+
+  CAVEAT A — IT IS A MAXIMUM, NOT A SUM.  [CGHLL26] §5.4: "the overall soundness
+  error is THE MAXIMUM OF THE ROUND ERRORS, rather than the stated union bound.
+  Intuitively, the maximum stands for the WEAKEST LINK in the chain of
+  reductions, and this is the only round the attacker needs to break."
+  *** A CONSTRUCTION THAT WORSENS ONE ROUND'S ε_i TO THE LEVEL OF THE CURRENT MAX
+  COSTS NOTHING; ONE THAT PUSHES A SINGLE ROUND ABOVE THE MAX SETS THE WHOLE
+  SYSTEM'S SECURITY.  ANY CLAIM ABOUT δ* MUST NAME ITS ROUND AND COMPARE AGAINST
+  THE MAX. ***
+  AND GRINDING IS ALREADY INSIDE THE MODEL: [CGHLL26] §5.3, "salts do not affect
+  Theorem 22, since the BCS state-restoration analysis PRESUMES THEM PER DEFAULT."
+
+  CAVEAT B — THE WHOLE RUNG IS IN THE RANDOM ORACLE MODEL, AND THAT MODEL NOW HAS
+  A COUNTEREXAMPLE AGAINST A DEPLOYED PROTOCOL.  [KRS25] breaks Fiat–Shamir for
+  the standard GKR + multilinear-PCS argument — the first such break of a
+  protocol not designed to fail — and [CGHLL26] §5.4 concedes: "it is hard to
+  reason that certain circuits are not hiding the logic of the Fiat–Shamir round,
+  in particular for universal circuits", adding that "it is currently unknown if
+  the attack on GKR generalizes to proof systems which commit the entire
+  computation trace."  *** THE RBR BOUNDS ε_i ARE UNTOUCHED.  WHAT FAILS IS THE
+  STEP FROM {ε_i} TO A NON-INTERACTIVE BIT COUNT ONCE THE ORACLE IS INSTANTIATED.
+  Say it in one sentence and cite krs25_fiat_shamir_attack_gkr.txt. ***
+
+  CAVEAT C — POST-QUANTUM IS QUADRATIC, NOT LINEAR.  [CMS19] Thm 8.6: soundness
+  error O(t^2·ε + t^3/2^λ) against quantum attackers, where the classical bound is
+  linear in T.  [CGHLL26] defers QROM analysis to a future version.  DO NOT CARRY
+  A CLASSICAL σ ACROSS.
+
+  LINK 5 UPGRADED.  The weighted correlated agreement theorem feeding FRI's RBR
+  analysis now has two better sources than [BCIKS20]'s: [BCHKS25] Cor 4.4
+  (replacing the O(n^2) bound) and [CGHLL26] Thm 29 (a one-line derivation from
+  set-specific CA, "in a simpler form than therein, and WITH NO RESTRICTION ON THE
+  WEIGHTS").
+
+  LINK 11 QUANTIFIED FOR THE CURRENT GENERATION.  [CGHLL26] §5.5: λ = 100 bits
+  PER QUERY under (90), <=26 bits of grinding, log2|F| = 124 (QM31), so 2^-128 is
+  UNREACHABLE IN ONE SHOT in the deployed system.  Proven-Johnson vs conjectured-
+  Elias: 694 kiB vs 386 kiB (n = 2^20, ρ = 2^-3) and 6.54 MiB vs 3.60 MiB
+  (n = 2^26, ρ = 2^-1); the modern conjectures are priced at 0.83β–0.91β bits per
+  query against the legacy β.  [Hab22] §3.5 is the same ledger four years earlier
+  and in a different field — the two together are the longitudinal view.
+
+--------------------------------------------------------------------------------
 THE OTHER LEVERS ON THE SAME BUDGET (so the motivation stays honest)
 --------------------------------------------------------------------------------
   Argument size ~ O(t lambda log n) with (1-delta)^t <= 2^{-lambda} ([FS25] §1).
