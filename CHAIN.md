@@ -2994,6 +2994,37 @@ math; replaces unbounded-mass M1]; (2) value form + assembly [bookkeeping]; (3) 
 skeleton, not the assembly; conductor arithmetic is exact at the menu row and shifts with
 `a^*(ρ)` per B135's bookkeeping. ⟨R548⟩
 
+**B152 · THE TELEPORT: the sheet-split telescope — `j = 2` falls at EVERY mass and conductor in
+five lines; R541–545's move/ratio theory = the split's odd coordinate** `[P as marked]`
+*(R549; master identity machine-checked 1596/1596)*
+**(i) The master identity** `[P]`: with `U = 2A ⊔ (2B+1)` (address-parity sheets) and
+`ℤ[ζ_n] = ℤ[ζ_h] ⊕ ζ_nℤ[ζ_h]` (the monogenic step's free basis):
+> ### `e_j(U) = E_j + ζ_nO_j`, `E_j = Σ_{i≡j(2)} e_i(A)e_{j−i}(B)ζ_h^{(j−i)/2}`, `O_j = Σ_{i≢j(2)} e_i(A)e_{j−i}(B)ζ_h^{(j−i−1)/2}` — **one vanishing at conductor `n` = two component vanishings at conductor `h`.**
+
+Sheets inherit distinctness AND pair-freeness (same forbidden relation); mass conserved, capacity
+halves. The relative Galois action IS the odd-sheet flip (`σ(e_j(U)) = e_j(U^δ)`); `E, O` = its
+isotypic coordinates.
+**(ii) THEOREM (`j = 2`, all masses, all 2-power conductors)** `[P, five lines]`: pair-free
+`|U| ≥ 2` ⟹ `e_2(U) ≠ 0` (and `e_{m−2} ≠ 0`, `m ≥ 4`). Proof: `O_2 = e_1(A)e_1(B)` FACTORS;
+domain + antichain ⟹ a sheet dies ⟹ pure lift ⟹ same cell at conductor `h`, same mass ⟹ strangled
+by capacity. Subsumes `(4,2)` (B147), `(5,2)` Petersen (B148), closes `(8,2)` (B149's scan =
+confirmation). Killed uniformly: `j ∈ {1, 2, m−2, m−1}` + Lucas-alive + all `m ≤ 7`.
+**(iii) The teleport principle**: close the statement family under the split, induct on the
+conductor — odd component dies by the domain property (a domain has no room for the pairing) +
+lower cells; even component reproduces the family; the antichain is the family's own `j = 1`
+case; termination = mass conservation vs capacity halving. No counting; no step depends on mass.
+(The regular-local frame acting on STATEMENTS: the split is the free basis of B150's quadratic
+step; the banded category R431 is the closure.)
+**(iv) `j = 3` residual form** `[P as marked]`: coupled system `e_3(A) = −ζ_he_1(A)e_2(B)`,
+`e_3(B) = −ζ_h^{−1}e_2(A)e_1(B)`; sheet-empty branch = induction; `|sheet| ≤ 2` branches DEAD
+(via (ii)); both-sheets-≥3 forces the multiplicative invariant `φ(A)φ(B) = 1`, `φ = e_1e_2/e_3` —
+open, with the Lucas mass sieve as next tool.
+**(v) Unification**: `O_4 = 0` ⟺ `(e_3/e_1)(A) = −ζ_h(e_3/e_1)(B)` — R542's ratio verbatim;
+`O_j` IS the move sum `S(j)` (R541/R543): palindrome, centre half-price, reflection strata,
+syzygy matchings = shadows of the odd coordinate. **(vi) Arena update**: conductor-256 residual =
+interior `j ∈ [3, m−3]`, `C(m,j)` even, `m ≥ 8`; route = family closure + one conductor
+induction. ⟨R549⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
