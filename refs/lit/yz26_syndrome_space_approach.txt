@@ -240,6 +240,86 @@ cannot be bad, so a bad line forces rank t to be large — and §3's probabilist
 step then kills large-rank witnesses under a random H.
 
 --------------------------------------------------------------------------------
+3d. §§4-6 READ — AFFINE SPACES, CURVES, AND THE RANDOM-RS STEP
+    [ACTION ITEM C22, DISCHARGED]
+--------------------------------------------------------------------------------
+*** LEMMA 4.2 — CORRELATED AGREEMENT *IS* A LOW-ROW-WEIGHT WITNESS MATRIX.  This
+is the definitional heart of the paper and it is proved in two lines. ***
+  Let U = u_0 + span(u_1..u_m) ⊆ F_q^n and S = UH = s_0 + span(s_1..s_m) with
+  s_i = H u_i.  THE FOLLOWING ARE EQUIVALENT:
+    (1) there is an AFFINE CODE SPACE V = c_0 + span(c_1..c_m) ⊆ C with
+        | union_{j=0}^{m} supp(c_j - u_j) |  <=  E+ ;
+    (2) there is a matrix X = [x_0|...|x_m] in F_q^{n x (m+1)} with
+        H x_i = s_i (0 <= i <= m)  and  *** rowwt(X) <= E+. ***
+  PROOF: set x_j := u_j - c_j.  Since c_j in C = ker(H), H x_j = H u_j = s_j, and
+  rowsupp(X) is exactly the union of the supports.  QED
+  *** SO "CORRELATED AGREEMENT ON A SET OF DENSITY 1 - E+/n" AND "A WITNESS
+  MATRIX OF ROW-WEIGHT <= E+" ARE THE SAME STATEMENT.  THAT IS THE TRANSLATION
+  THE WHOLE PAPER RUNS ON, AND IT IS FREE. ***
+
+LEMMA 4.3 (the affine-space version of Lemma 3.2).  For
+U = {u_0 + sum_{j=1}^{m} alpha_j u_j : alpha in F_q^m}, if |Supp(U)| > E+ then
+    |U ∩ B_E|  <=  ((E+ + 1)/(E+ - E + 1)) * q^{m-1}.
+  PROOF MECHANISM — THE SAME OBSERVATION AGAIN, NOW IN m VARIABLES: for each
+  i in T := Supp(U) the AFFINE LINEAR FORM f_i(alpha) = (u_0)_i + sum_j alpha_j (u_j)_i
+  is NOT identically zero, so its zero set has size at most q^{m-1}.  Sum over alpha.
+
+DEFINITION 4.4 (witness matrix for an affine syndrome space).  For
+S = s_0 + span(s_1..s_m) of dimension m and pairwise distinct beta_1..beta_K in
+F_q^m, X = [x_1|...|x_K] is an E-WITNESS MATRIX for (S; beta_1..beta_K) if
+H x_j = s_0 + sum_i (beta_j)_i s_i with wt(x_j) <= E.  Write
+h_S := dim span{s_0,...,s_m} in {m, m+1}.
+LEMMA 4.5 extends the rank-reduction of Thm 3.5 to this setting, under the
+hypothesis that beta_1..beta_K are NOT CONTAINED IN ANY AFFINE HYPERPLANE of
+F_q^m (the m-dimensional analogue of "pairwise distinct").
+
+DEFINITION 5.1 ((l, E, E+, tau)-CORRELATED AGREEMENT FOR DEGREE-l CURVES).  C has
+the property if every degree-l syndrome curve S(alpha) := s_0 + sum_{j=1}^{l} alpha^j s_j
+satisfies: if (1/q)|{alpha : S(alpha) in H_E}| > tau, then there is
+X = [x_0|...|x_l] with H x_j = s_j and *** rowwt(X) <= E+. ***
+  The paper then shows this "is exactly the syndrome-space reformulation of the
+  coefficient-wise correlated-agreement notion for degree-l curves."
+
+*** LEMMA 6.4 — THE CONVERSION TO A LOCAL PROFILE (what [LMS25] then kills). ***
+  Let X = [x_1|...|x_t] have RANK t with wt(x_j) <= E for all j.  Let U ⊆ F_q^t be
+  a b-dimensional subspace, 1 <= b < t, with X . U ⊆ C.  Choose a basis
+  u_1..u_b of U; for each j in [t] set m_j := ((u_1)_j, ..., (u_b)_j) in F_q^b, and
+  for each coordinate i in [n] set V_i := span{ m_j : j in J_i(X) } ⊆ F_q^b, where
+  J_i(X) indexes the columns nonzero at i.  Put V = (V_1,...,V_n).  Then
+      *** C CONTAINS (V, F_q^b),  AND  sum_{i=1}^{n} dim V_i  <=  t E. ***
+  (Proof: A := [X u_1 | ... | X u_b] has codeword columns since X.U ⊆ C, and row i
+  of A depends only on the columns of X nonzero at i.)
+
+PROPOSITION 6.5 (the probabilistic close for random RS).  Fix R in (0,1),
+integers 1 <= b < T, and reals rho, theta > 0 with *** T rho < theta < b(1-R) ***.
+Let E = floor(rho n).  There is a constant C_{R,b,T,theta} such that IF
+*** q >= C_{R,b,T,theta} * n *** then with probability >= 1 - exp(-Omega(n)) the
+i.i.d. random RS code C has: there do NOT exist an integer t with b+1 <= t <= T,
+a b-dimensional U ⊆ F_q^t, and a FULL-RANK X = [x_1|...|x_t] with every column of
+weight <= E and all U-linear combinations of columns codewords.
+  *** NOTE THE FIELD SIZE IS LINEAR IN n. ***
+  The proof enumerates local profiles and applies a union bound; Lemma 6.4 shows
+  C would contain such a profile with sum_i dim V_i <= tE <= T rho n < theta n,
+  contradicting it.
+
+THEOREM 6.6 (the random-RS correlated-agreement theorem).  Fix R in (0,1),
+0 < eps < (1-R)/2, integers m, l >= 1.  There is C_{R,eps,m,l} such that for all
+large n, for 0 < rho <= 1 - R - eps and E = floor(rho n): the affine m-space and
+degree-l curve correlated-agreement statements hold, with
+B_{E,E+} := floor((E+ + 1)/(E+ - E + 1)).
+  *** THE OUTPUT RADIUS E+ IS FREE: "E+ = E gives the NO-SLACK statement in the
+  i.i.d. random-RS model, while E+ = E + Omega(n) gives the FIXED-SLACK form that
+  will later transfer to the distinct-evaluation model" (via [LMS25]'s comparison
+  lemma). ***
+THE ASSEMBLY, in the authors' words: "The deterministic part shows that a bad
+affine space or a bad degree-l curve forces the existence of many linearly
+independent low-weight witness columns.  After collecting these columns into a
+matrix X, the syndrome matrix HX HAS SMALL RANK: in the affine-space case, all
+its columns lie in span(s_0..s_m), and in the degree-l curve case, all its columns
+lie in span(s_0..s_l).  Hence ker(HX) HAS POSITIVE DIMENSION", so one picks
+U ⊆ ker(HX) of the dimension Prop 6.5 needs, and X . U ⊆ C.
+
+--------------------------------------------------------------------------------
 4. RESULTS
 --------------------------------------------------------------------------------
 RANDOM LINEAR CODES (random parity-check-matrix model), for AFFINE LINES, AFFINE
@@ -320,11 +400,11 @@ BEYOND THE REGIMES CURRENTLY ACCESSIBLE THROUGH LIST DECODING."
   L4. The last step for random RS is [LMS25]'s local-profile theorem — an
       imported probabilistic input, so the proof is not list-decoding-free ALL
       the way down for the RS case; it is free of list decoding as the ENGINE.
-  L5. §1.2's overview AND §3's formal statements and proofs (Lemmas 3.1, 3.2,
-      Thm 3.3, Def 3.4, Thm 3.5, Cor 3.6, Thm 3.7) are now read — §§3b, 3c above.
-      STILL UNREAD: §4 (affine spaces), §5 (curves), §6 (the random-RS
-      local-profile step, Lemmas 6.4/6.5, Thm 6.6), and Appendix A.
-      See ACTION_ITEMS C22.
+  L5. §1.2's overview, §3's formal statements and proofs, and the key statements
+      of §§4-6 (Lemmas 4.2/4.3/4.5, Defs 4.4/5.1, Lemma 6.4, Prop 6.5, Thm 6.6)
+      are all read — §§3b, 3c, 3d above.  STILL UNREAD: the PROOFS in §§4-5's
+      rank-reduction for spaces and curves, Prop 6.5's union-bound enumeration,
+      and Appendix A (the space-lifting lemma and the slack-necessity argument).
   L6. The rank-reduction lemma's shrinkage factor (d-E)/d degrades as E -> d.
       Since E = rho n and d ~ (1-R)n, at rho -> 1-R the factor -> 0 and iterating
       t-2 times costs ((d-E)/d)^{t-2}.  *** THAT IS WHERE THE eps-LOSS COMES
@@ -392,6 +472,12 @@ IT SHOULD BE CITED IN THE INTRODUCTION, NOT BURIED IN RELATED WORK. ***
      REDUCES RANK AT A COST SET BY THE CODE'S DISTANCE; THE OTHER REDUCES SLACK
      AT A COST SET BY THE FOLD.  Stating the two side by side is the sharpest way
      to say what is different, and it is checkable line by line. ***
+     AND LEMMA 4.2 IS THE CLEANEST SINGLE SENTENCE TO BORROW: correlated
+     agreement on a set of density 1 - E+/n IS a witness matrix of row-weight
+     <= E+.  THE_PROOF §2¾ already works with a matrix M(S) whose rank decides
+     the event; saying "in [YZ26]'s language, correlated agreement is a
+     low-row-weight witness matrix, and our M(S) is its 2 x a dual" places §2¾ in
+     a published frame in one line.
      Note also the shrinkage factors: [YZ26] pays (d-E)/d per step, which -> 0 as
      rho -> 1-R, and that is where its eps-loss comes from (L6).  THE_PROOF's
      fold pays a factor 1/2 per step (§10: "the telescope's counting operator has
