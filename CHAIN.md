@@ -2630,6 +2630,47 @@ per bracket" was derived at the wrong decay rate and the staircase exponent must
 `e_j(T) ≠ 0` for odd `j`; smallest instance `e_3(U) ≠ 0` at `|U| = 6`), and whether (ii) extends to
 `t = 4`. Scope: rigidity owns char 0 only — `ℤ[ζ] → 𝔽_p` is one-way, so ★ stays arithmetic. ⟨R539⟩
 
+**B143 · The residue has a published home — and two of our kills are classical**
+`[literature; one verified distinction; one false friend]` *(independent review of the rigidity
+direction; entries `refs/lit/ll96_dz02_vanishing_sums_mod_p.txt`, `polynomial_pell_false_friend.txt`)*
+**(i) THE DECIDING DISTINCTION.** Two different "vanishing mod `p`" questions exist and only the
+second is ours: **(A)** `x ≡ 0 mod (ℓ)` — the *rational* prime, so every coordinate divisible —
+which is [DZ02]'s setting; **(B)** `x ≡ 0 mod 𝔭` — *one prime ideal*, so only `N(x)` divisible —
+which is ★/TIV. **At 2-power order (A) is trivial and (B) is the whole problem**: in `ℤ[ζ_16]` a
+ternary vector already has coordinates in `\{−1,0,1\}`, so `ℓ > 2` dividing all of them forces
+`v = 0` — *no* mod-`(ℓ)` accidents — while an independent recount of all `3^8−1` rank-8 vectors
+reproduces B137 **exactly**: `2560 / 512 / 256 / 0 / 256 / 0 / 128` at `p = 17/97/193/257/353/449/577`.
+*Any argument concluding the residue is empty has used the wrong congruence.*
+**(ii) THE RESIDUE IS A WEIGHT-SET QUESTION.** A ternary accident of weight `w` **is** a vanishing
+sum of `w` `N`-th roots of unity in `𝔽_p`, i.e. `w ∈ W_p(N)` — the object of **[LL96]** (Lam–Leung,
+*Vanishing sums of m-th roots of unity in finite fields*). That paper states in print there is
+**"no viable conjecture on the structure of the weight set `W_p(m)`"**, and every positive result is
+a *large-weight* result (Thm 1.3: all `n ≥ d+1`, `d = (p^k−1)/m`; Thm 3.1 likewise). At the prize's
+parameters `p ≡ 1 (mod N)` gives `k = 1`, `m₀ = N = 256`, so the threshold is
+> ### `d = (p−1)/256 ≈ 2^{248}` — against our weights `≤ 128`, effective floor `≈ 29`.
+
+**(iii) SMOOTHNESS LANDS US IN THE EXCLUDED CASE.** [LL96] Thm 2.6 classifies `W_p(ℓ^a)` *and* the
+minimal vanishing sums — **but only if `Φ_m` stays irreducible mod `p`**, and Remark 2.7 says that
+hypothesis is *essential*, its counterexamples being exactly where `Φ_m` **splits completely**.
+Smoothness forces `p ≡ 1 (mod n)`, i.e. total splitting. *So the one hypothesis under which the
+question is solved is the one smoothness destroys* — a third-party, elementary confirmation of
+R537's "blocked" verdict, and the published form of item 16's "`𝔭` = the rigidity-free place".
+**Lead with this framing over the Gauss-sum/smoothing diagnosis; keep R537 as the second reason.**
+**(iv) TWO KILLS ARE CLASSICAL.** `e_j(T)` is a vanishing sum of `C(m,j)` roots of unity *with
+multiplicity*, and [LL00] Thm 1.1 makes every realizable weight **even** at 2-power order — so
+`C(m,j)` odd ⟹ `ℱ_j = ∅` is a **corollary of Lam–Leung**, i.e. item 23's emptiness kill is not new
+(the *congruence* `e_j ≡ C(m,j) mod 𝔮` is finer and does the deeper-digit work). And **[DZ02]'s
+`p = 2` trace decomposition — split the support by exponent parity, descend to half order — IS the
+program's fold/parity split** (B136, (R8)), published 2002, ancestor [Man65]. *Cite both; the
+novelty is the use.*
+**(v) FALSE FRIEND.** The polynomial-Pell theory (Pellian/non-Pellian, torsion at infinity,
+hyperelliptic continued fractions — Masser–Zannier, Avanzi–Zannier) is **genus ≥ 1**. Our
+`P(y)² − y·Q(y)² = E_{T²}(y)` has `D = y` of degree 1, curve `v² = y` **rational**, and reduces to
+the split-norm identity `E_U(u)E_U(−u) = E_{U²}(u²)`. **Item 49c cannot be discharged by citing that
+literature.** Likewise the self-inversive literature answers the *converse* question only, and the
+char-0 horizon corner (item 49b's middle) has **no literature at all** — good for novelty, no help
+available. ⟨R540⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

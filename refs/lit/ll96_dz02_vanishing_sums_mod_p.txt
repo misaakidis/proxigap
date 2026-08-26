@@ -1,0 +1,185 @@
+================================================================================
+[LL96]  Lam, Leung — VANISHING SUMS OF m-TH ROOTS OF UNITY IN FINITE FIELDS
+[DZ02]  Dvornicich, Zannier — SUMS OF ROOTS OF UNITY VANISHING MODULO A PRIME
+================================================================================
+TIER 1 — Spine B, and *** THE PUBLISHED HOME OF THE (*)/TIV QUESTION. ***
+ROLE    *** THE RESIDUE IS A QUESTION ABOUT [LL96]'s WEIGHT SET W_p(2^s) AT SMALL
+        WEIGHT.  A ternary accident of weight w IS a vanishing sum of w N-th
+        roots of unity in F_p, i.e. exactly "w in W_p(N)".  [LL96] states in
+        print that there is NO VIABLE CONJECTURE on the structure of W_p(m),
+        proves only LARGE-weight results, and -- Remark 2.7 -- names TOTAL
+        SPLITTING of Phi_m mod p as precisely the case where its clean
+        classification FAILS.  Smoothness forces p == 1 (mod n), i.e. total
+        splitting.  SO THE SMOOTH-DOMAIN REQUIREMENT PUTS US IN THE EXCLUDED
+        CASE, BY A THIRD PARTY, ELEMENTARILY. ***
+        [DZ02] is the companion for the RATIONAL-prime congruence, and its p = 2
+        case IS the program's fold (section 4 below).
+STATUS  [LL96] read: abstract, section 1 (Thms 1.1, 1.3), section 2 (Examples
+        2.1-2.5, Thm 2.6, Remark 2.7), section 3 (Thm 3.1).  NOT read: sections 4-6
+        (the case-by-case n_0 estimates (4.1), (5.6)).
+        [DZ02] read IN FULL (5 pp).
+        Local: _pdf/ll96_math-9605216.pdf (15 pp),
+               _pdf/dvornicich_zannier_2002_archiv_math.pdf (5 pp).
+        Added 2026-08-26 by an independent review of the rigidity direction;
+        both were on the local shelf UNDIGESTED and neither was indexed.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRIES
+--------------------------------------------------------------------------------
+@article{LL96, author = {T. Y. Lam and K. H. Leung},
+  title = {Vanishing Sums of $m$th Roots of Unity in Finite Fields},
+  journal = {Finite Fields and Their Applications}, volume = {2}, year = {1996},
+  note = {Preprint arXiv:math/9605216}}
+@article{DZ02, author = {Roberto Dvornicich and Umberto Zannier},
+  title = {Sums of roots of unity vanishing modulo a prime},
+  journal = {Archiv der Mathematik}, volume = {79}, year = {2002},
+  pages = {104--108}}
+
+--------------------------------------------------------------------------------
+2. *** THE DISTINCTION THAT DECIDES WHICH PAPER APPLIES -- READ THIS FIRST ***
+--------------------------------------------------------------------------------
+There are TWO different "vanishing modulo p" questions and the program needs the
+second one.  Conflating them produces a false proof that the residue is empty.
+
+  (A)  x == 0  mod (l)     -- the RATIONAL prime.  Means l divides x in Z[zeta],
+                              i.e. EVERY coordinate is divisible by l.
+                              *** THIS IS [DZ02]'s SETTING. ***
+  (B)  x == 0  mod P       -- ONE PRIME IDEAL above p.  Means only N(x) == 0 mod p.
+                              *** THIS IS (*)/TIV, AND [LL96]'s SETTING. ***
+
+AT 2-POWER ORDER, (A) IS TRIVIAL AND (B) IS THE WHOLE PROBLEM.  Verified both
+ways, 2026-08-26:
+  (A) In Z[zeta_16] with power basis 1..zeta^7, a ternary v has coordinates
+      already in {-1,0,1}; l | every coordinate with l > 2 forces v = 0.  So there
+      are NO mod-(l) accidents at all.
+  (B) Independent recomputation of B137's table (all 3^8 - 1 = 6560 ternary
+      vectors of rank 8, N(v) = Res(v, x^8+1)) reproduces R534 EXACTLY:
+        p     =  17    97   193   257   353   449   577
+        count = 2560   512   256     0   256     0   128
+      -- 2560 accidents at p = 17, none at the Fermat prime 257.  Nonzero.
+  *** So mod-(l) says "no accidents" while mod-P says "thousands".  If an
+  argument ever concludes the residue is empty, check WHICH congruence it used. ***
+
+--------------------------------------------------------------------------------
+3. [LL96] -- THE WEIGHT SET, AND WHY IT DOES NOT REACH US
+--------------------------------------------------------------------------------
+DEFINITION.  W_p(m) := the set of weights n for which some vanishing sum
+  alpha_1 + ... + alpha_n = 0 exists with each alpha_i an m-th root of unity in
+  the algebraic closure of F_p.  (Char 0: [LL00] Thm 1.1 gives W(m) = N p_1 + ... + N p_r.)
+
+WHY IT IS OUR OBJECT.  A ternary accident is sum_j eps_j omega^j == 0 in F_p with
+eps in {-1,0,1}.  Since -1 = omega^{N/2}, negations are absorbed into the
+exponent, so this IS a vanishing sum of w = weight(v) roots of unity of order
+dividing N.  *** A TERNARY ACCIDENT OF WEIGHT w EXISTS ONLY IF w IN W_p(N). ***
+
+WHAT IS KNOWN.  (1.2): W_p(m) contains N p + N p_1 + ... + N p_r -- note p itself
+is now a weight (p . 1 = 0), which is the entire difference from char 0.  Then,
+verbatim from section 1:
+  *** "Easy examples show that this need not be an equality in general, so we are
+  left with NO VIABLE CONJECTURE ON THE STRUCTURE OF THE WEIGHT SET W_p(m) in
+  characteristic p." ***
+Every positive result is a LARGE-weight result:
+  Thm 1.3  K = F_{p^k} containing the m-th roots, d := (p^k - 1)/m, m != 1,
+           (m,k) != (2,1).  Then W_p(m) contains all integers >= d + 1.
+  Thm 3.1  m_0 := gcd(p-1, m) >= 3, d_0 := (p-1)/m_0.  Then
+           [d_0 + 1, infinity) is contained in W_p(m_0), hence in W_p(m).
+  Method: additive number theory (Cauchy-Davenport), not Gauss/Jacobi sums --
+  section 1 explains that the conventional analytic methods "do not seem to give
+  enough information if q is small in comparison to d", which is our regime too.
+
+*** AT THE PRIZE'S PARAMETERS THE THRESHOLD IS ASTRONOMICALLY ABOVE US. ***
+  p == 1 (mod N) (smoothness) => k = 1, all N-th roots already in F_p, m_0 = N.
+  With N = 256 and log_2 p = 256:   d = d_0 = (p-1)/256 ~ 2^248.
+  Our weights are <= L = 128, with effective floor w ~ 29 (R537).
+  *** The literature begins at weight ~2^248; we live at ~29.  Nothing published
+  touches the regime, and section 1 says no conjecture even exists for it. ***
+
+--------------------------------------------------------------------------------
+4. [LL96] Thm 2.6 / Remark 2.7 -- *** SMOOTHNESS LANDS US IN THE EXCLUDED CASE ***
+--------------------------------------------------------------------------------
+Thm 2.6.  Let m = l^a with l prime, l != p, AND ASSUME Phi_m(X) REMAINS
+  IRREDUCIBLE MOD p.  Then W_p(m) = N p + N l.
+Remark 2.7.  Under that hypothesis the MINIMAL vanishing sums are also completely
+  classified: up to multiplication by a power of zeta they are (1) p . 1 = 0 and
+  (2) 1 + alpha + ... + alpha^{l-1} = 0.  And then, verbatim:
+  *** "For this conclusion, however, THE ASSUMPTION ON THE IRREDUCIBILITY OF
+  Phi_m(X) MODULO p IS ESSENTIAL, as examples (2.1), (2.4) and (2.5) show.  (In
+  (2.1) and (2.4), Phi_m(X) SPLITS COMPLETELY MODULO p ...)" ***
+
+  A smooth domain needs mu_n inside F_p^*, i.e. n | p - 1, i.e. p == 1 (mod n) --
+  which is TOTAL SPLITTING of Phi_n mod p.  Hence:
+  *** THE ONE HYPOTHESIS UNDER WHICH THE WEIGHT SET AND THE MINIMAL SUMS ARE
+  CLASSIFIED IS EXACTLY THE HYPOTHESIS SMOOTHNESS DESTROYS.  This is the cleanest
+  third-party statement available that the residue is hard for a STRUCTURAL
+  reason, and it is elementary -- no Gauss sums, no smoothing parameter. ***
+  It also matches CHAIN_PAPER item 16's own reading of the three faces of
+  smoothness: "P | total splitting -- p == 1 (mod n): trivial Frobenius | the
+  RIGIDITY-FREE PLACE".  The chain named the phenomenon; [LL96] Remark 2.7 is its
+  published form.
+
+--------------------------------------------------------------------------------
+5. [DZ02] -- THE RATIONAL-PRIME THEORY, AND ITS p = 2 CASE IS OUR FOLD
+--------------------------------------------------------------------------------
+THEOREM ([DZ02]).  If sum_{i<k} a_i zeta_i == 0 (mod l), a_i in Z, is NORMALIZED
+  ((i) zeta_0 = 1, (ii) no proper subsum is == 0 mod l), then the least common
+  order Q of the zeta_i is SQUAREFREE and satisfies sum_{p | Q} (p-2) <= k - 2.
+  (The same inequality Conway-Jones proved over Q; Mann 1965 is the ancestor.)
+
+THE SQUAREFREENESS PROOF, AND WHY IT IS THE FOLD.  Suppose p^2 | Q.  Take the
+trace from Q(zeta) to Q(zeta^p), using Tr(zeta^m) = 0 if p does not divide m and
+= p zeta^m otherwise.  This yields p . sum_{p | n_i} a_i zeta^{n_i} = l xi^*, and
+dividing by p (legitimate mod l since p != l) gives
+      sum_{p | n_i} a_i zeta^{n_i}  ==  0  (mod l),
+a PROPER NONEMPTY SUBSUM -- contradicting normalization.
+  *** AT Q = 2^s THIS IS EXACTLY: SPLIT THE SUPPORT BY THE PARITY OF THE EXPONENT
+  AND DESCEND TO HALF ORDER.  That is the program's parity split / fold
+  (B136, (R8) in THE_RESIDUE.md), published in 2002 and traceable to Mann 1965.
+  Cite it; do not present the parity split as new. ***
+CAVEAT.  This governs congruence (A), not (B) -- see section 2.  At 2-power order it
+therefore says nothing about (*)/TIV.  Iterating it to the leaves would "prove"
+every ternary accident impossible, which section 2's table refutes; the error is
+using the wrong congruence.
+
+--------------------------------------------------------------------------------
+6. CONSEQUENCES FOR THE WRITE-UP
+--------------------------------------------------------------------------------
+  C1. *** STATE THE RESIDUE AS A W_p(2^s) QUESTION AT SMALL WEIGHT. ***  It is
+      more legible than the Gauss-sum / smoothing-parameter diagnosis of R537,
+      strictly more elementary, and THIRD-PARTY: [LL96] section 1 says no conjecture
+      exists, and Remark 2.7 says total splitting is why.  R537's diagnosis is
+      then a second, independent reason -- keep both, lead with this one.
+  C2. STATE THE (A)/(B) DISTINCTION EXPLICITLY, with the mu_8 one-liner.  It is
+      the difference between a trivial problem and the open one, and any reader
+      who knows [DZ02] will otherwise think the residue is already dead.
+  C3. THE PARITY SPLIT IS NOT NEW.  Cite [DZ02] section 2 (and [Man65]).  What is
+      ours is the USE -- the fold tower and the digit calculus built on it.
+  C4. Pair with `lamleung2000_conwayjones1976_vanishing_sums.txt`'s finding that
+      the DIGITAL THEOREM'S EMPTINESS COROLLARY (C(m,j) odd => F_j empty) is
+      itself a corollary of [LL00] Thm 1.1.  Two of the program's kills are
+      classical; say so before a referee does.
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. [LL96] sections 4-6 unread; do not quote (4.1) or (5.6)'s n_0 estimates.
+  L2. W_p(m) is a statement about WEIGHTS ONLY -- which w are realizable, not
+      which vectors.  Our question also fixes the SUPPORT GEOMETRY (a ternary
+      vector on a power basis) and asks for a count, so even a full determination
+      of W_p(2^s) would not by itself close the residue.  It would, however,
+      decide EMPTINESS at a given weight, which is what the dichotomy needs.
+  L3. Both are characteristic-p statements and say nothing about the char-0
+      horizon corner (item 49b).  That direction has no literature at all --
+      see `polynomial_pell_false_friend.txt` section 3.
+
+--------------------------------------------------------------------------------
+8. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  lamleung2000_conwayjones1976_vanishing_sums.txt   (the char-0 branch; [Siv10])
+  polynomial_pell_false_friend.txt                  (what NOT to pursue)
+  low_density_subset_sum.txt                        (the algorithmic side of (*))
+  zhuwan2011_liwan2008_subset_sums.txt              (subset sums over subgroups)
+  prime_selection_thornerzaman_linnik_dirichlet.txt (p == 1 mod n as a constraint)
+  notes/THE_RESIDUE.md (R6), (R8)                   (the program's own forms)
+NOT LOCAL: [Man65] H. B. Mann, "On linear relations between roots of unity",
+  Mathematika 12 (1965) 107-117 -- the common ancestor of [CJ76], [LL00], [DZ02].
+  Worth fetching before the bibliography freezes.

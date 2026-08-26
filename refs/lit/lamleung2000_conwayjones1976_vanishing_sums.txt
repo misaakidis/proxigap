@@ -14,8 +14,29 @@ ROLE    *** THE_PROOF §3's SECOND BULLET — "The ultrametric is a strong
 STATUS  [LL00] abstract + §1 read from the local PDF.  [CJ76] not local.
 LOCAL   refs/lam-leung_math-9511209.pdf  (arXiv math/9511209v1, 13 Nov 1995;
         published J. Algebra 224 (2000) 91-109)
-RELATED LOCAL, UNDIGESTED: refs/dvornicich_zannier_2002_archiv_math.pdf,
-        refs/sivek_integers-2010-A31.pdf, refs/mansfield-mudgal_2310.02950.pdf.
+RELATED, NOW DIGESTED (2026-08-26): [Siv10] read in full (section 2b below);
+        [DZ02] and [LL96] moved to `ll96_dz02_vanishing_sums_mod_p.txt`;
+        [MM23] to `mm23_quadratic_vinogradov_finite_fields.txt`.  All PDFs now in
+        `_pdf/`.
+
+*** FINDING (2026-08-26) -- THE DIGITAL THEOREM'S KILL IS A COROLLARY OF [LL00].
+e_j(T) is a sum of C(m,j) n-th roots of unity WITH MULTIPLICITY (distinct
+j-subsets may share a product).  By Thm 1.1 at n = 2^k the only realizable weights
+are the EVEN ones.  Hence C(m,j) odd => e_j(T) != 0 => F_j is empty -- which is
+exactly CHAIN_PAPER item 23's emptiness corollary, with a 1965/1976/2000 proof.
+The CONGRUENCE e_j == C(m,j) (mod q) is finer and does the deeper-digit work, but
+THE KILL ITSELF IS CLASSICAL.  Present it that way; the novelty is the USE. ***
+
+2b. [Siv10] -- THE DISTINCT-ROOTS VERSION (read in full, 4 pp)
+    Main Theorem: for n >= 2 and 0 <= k <= n, one may find k DISTINCT n-th roots
+    of unity summing to 0 IFF both k and n-k lie in N p_1 + ... + N p_r.
+    *** At n = 2^s this says simply: k must be EVEN. ***  So [Siv10] sharpens the
+    weight question to distinct roots but, like [LL00], answers WEIGHT and not
+    STRUCTURE -- L1 below stands.  The structure statement the program actually
+    uses (a vanishing sum of DISTINCT domain points is a union of antipodal pairs)
+    is the one-line kernel argument ker(Z[x]/(x^n-1) -> Z[zeta_n]) = (x^h + 1),
+    i.e. CHAIN_PAPER item 25, and should be cited as such -- with [LL00]/[CJ76]/
+    [Siv10] as CONTEXT, not as the proof.
 
 --------------------------------------------------------------------------------
 1. BIB ENTRIES

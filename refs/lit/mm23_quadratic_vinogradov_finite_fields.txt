@@ -1,0 +1,50 @@
+================================================================================
+[MM23]  Mansfield, Mudgal — A QUADRATIC VINOGRADOV MEAN VALUE THEOREM IN
+        FINITE FIELDS
+================================================================================
+TIER 2 — Spine B.  Short entry; located on the local shelf, undigested, during
+the 2026-08-26 rigidity-direction review.
+ROLE    The moment-matching / Prouhet neighbourhood of K1 ("kernel = symmetries
+        = Prouhet rigidity"), in F_p.  It counts solutions to SIMULTANEOUS
+        first- and second-moment equality -- which is the two-row case of the
+        chain's moment ladder (item 47d) read over the prime field.
+STATUS  Abstract + section 1 opening read.  Local: _pdf/mansfield-mudgal_2310.02950.pdf
+        (arXiv:2310.02950v2, 12 Oct 2023, 23 pp).
+
+BIB
+  @misc{MM23, author = {Sam Mansfield and Akshat Mudgal},
+    title = {A quadratic {V}inogradov mean value theorem in finite fields},
+    howpublished = {arXiv:2310.02950}, year = {2023}}
+
+STATEMENT.  Let p be prime, s >= 3, A subset of F_p with |A| << p^{1/2}.  Let
+J_s(A) count solutions of the SIMULTANEOUS system
+      sum_{i<=s} (x_i - x_{i+s}) = 0   and   sum_{i<=s} (x_i^2 - x_{i+s}^2) = 0
+with all x in A.  Then  *** J_s(A) << |A|^{2s - 2 - 1/9}. ***
+Method: combinatorial-geometric -- incidences between A x A and a family of
+modular hyperbolae.
+
+RELATION TO THE PROGRAM.
+  R1. The system is exactly "two configurations with equal first AND second
+      moments" -- a PROUHET-TARRY-ESCOTT condition of degree 2, over F_p.  The
+      chain's moment ladder (item 47d) and K1's shell rigidity are the same shape
+      at higher degree and over Z[zeta] rather than F_p.
+  R2. *** IT IS A COUNTING RESULT, NOT A RIGIDITY RESULT. ***  It bounds how many
+      moment-matched pairs exist; the program's K1 asks whether the only ones are
+      the symmetries.  So it is the right neighbourhood but the wrong side, and
+      it is inadmissible as-is under CHAIN_PAPER item 15's "identities only" rule.
+      Useful as a CALIBRATION (what a strong analytic bound in this setting looks
+      like: a saving of |A|^{1/9} over the trivial count) and as evidence that the
+      degree-2 case over F_p is already hard analytically.
+  R3. The hypothesis |A| << p^{1/2} is a small-set condition of exactly the kind
+      R537 found we sit inside; note the parallel when discussing why analytic
+      methods do not reach our regime.
+
+LIMITATIONS.  L1. Only sections read as stated; do not quote a numbered lemma.
+  L2. Degree 2 only, over F_p, for SETS (not weighted/ternary vectors).
+  L3. Its saving is in the exponent of |A| -- irrelevant to an exact-count or
+      emptiness question.
+
+CROSS-REFERENCES
+  ll96_dz02_vanishing_sums_mod_p.txt   (the vanishing-sum branch in F_p)
+  gottig_perez_privitelli_moment_subset_sum.txt  (moment subset sums)
+  zhuwan2011_liwan2008_subset_sums.txt
