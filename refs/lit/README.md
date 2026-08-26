@@ -80,6 +80,8 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 
 | file | covers | why it matters |
 |---|---|---|
+| `yz26_syndrome_space_approach.txt` | [YZ26] | **Tier 1, was missing entirely.** Proximity gaps and CA **without list decoding as the engine** — a syndrome reformulation, a low-weight witness matrix, and a rank-reduction argument. Structurally what §2¾ and §5 do. Poses THE_PROOF's own question in print |
+| `jlr26_withdrawn.txt` | [JLR26] | **withdrawn by the authors** — do not cite as a result; `LANDING.md` §12 lists it without status |
 | `gyxk26_listdecoding_counterexamples_to_mca.txt` | [GYXK26] | **Tier 1, found on the local shelf.** List-decoding counterexamples ⟹ MCA error lower bounds, **constructively**, with explicit witness pairs and a structure-preserving version. Absent from `LANDING.md` |
 | `st20_generalized_singleton_bound.txt` | [ST20], [BDG24], [AGL23] | the generalized Singleton bound `δ ≤ (ℓ/(ℓ+1))(1−ρ)`, and the **exponential-alphabet price** of attaining it |
 | `random_rs_reaches_capacity.txt` | [BGM23], [GZ23], [AGL24], [AGGLZ25] | RS **does** reach capacity — on a *random* domain. The prize's domain is maximally structured; the whole difficulty is derandomisation |
@@ -180,7 +182,18 @@ cites.
 12. **[Siv10] is a sharper citation than [LL00] for §3's antichain**: THE_PROOF's
    sets are sets, and Sivek's theorem is the *distinct*-roots version. Local, and
    was unused.
-13. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+13. **[YZ26] asks THE_PROOF's question in print, and answers it for random codes.**
+   *"Does one actually need the list-decoding theory of a code in order to prove a
+   proximity gap for that code?"* — answered no for random linear codes, via a
+   **syndrome-space reformulation, a low-weight witness matrix, and a
+   rank-reduction argument**. That is the shape of §2¾'s incidence matrix and
+   §5's resultant. It also says why the structured case must differ: the final
+   union bound over a random parity-check matrix is unavailable once the matrix
+   is structured. Absent from `LANDING.md`; found via [GYXK26], itself found on
+   the undigested shelf.
+14. **[JLR26] is withdrawn.** `LANDING.md` §12 and [ABF26] Thm 4.14's
+   "independently in part [JLR26]" both carry it without status.
+15. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
@@ -203,7 +216,7 @@ Not obtained: [JLR26] arXiv 2601.10047 (404).
 `INVENTORY_local_shelf.md`. Two promoted to full entries, four folded into
 existing ones, nine identified as other threads of the repository.
 
-**Remaining.** The reading gaps `C1–C10` in `ACTION_ITEMS.md` — chiefly
+**Remaining.** The reading gaps in `ACTION_ITEMS.md` — chiefly
 [BCHKS25] §§6–7 (the value-distribution lemma and the construction [KKH26]
 inherits), [GG25] §§3–5, and locating [YZ26] and [JLR26].
 
