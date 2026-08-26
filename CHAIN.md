@@ -2822,6 +2822,42 @@ R490's band arithmetic forces collisions wherever `rank_s ≤ 2^s < ` freedom (p
 and retrodicts R470's profile as `min(l_s, 2^s)`. Caveat: that is the rung-1 statement, where the
 total is the full entropy, so it shapes the fibre profile without bounding the census. ⟨R543⟩
 
+**B147 · The offset-1 window is FORCED-PINNED; free strata are MIXTURES at interior offsets; the
+horizon corner measures TOTALLY rigid — vanishing = descending** `[P as marked; M exhaustive
+n=16, all pair-free m≤8 at n=32]` *(R544; `experiments/r544_offset1_forcing_and_odd_middle.py`)*
+**(i) Forcing** `[P; M 0/65536]`. Nonneg elements of `ker(ℤ[x]/(x^n−1) ↠ ℤ[ζ]) = (x^h+1)` are
+nonneg combinations of antipodal pairs, so `e_1(T) = 0 ⟺ T` pair-closed — multiset-safe. Iterating
+up the gap (pairs ↔ points bijectively, no multiplicity created):
+> ### at offset 1, witnesses exist ONLY at rungs `a = 2^s` — full lifts of `T_s ⊆ μ_{n/2^s}`, `e_1(T_s) ≠ 0` — the census is the pure staircase with **zero dust**; odd rungs **empty**; §6's pay branch is **empty**: pinning is forced, and the slack law has no offset-1 domain.
+
+`[M]` n=16 rungs 2–6: **240, 0, 12, 0, 0** — all predicted (240 = base `μ_8`, 12 = base `μ_4`).
+Consequences: `a^* = 2^{s^*−1}+1` is odd ⟹ **the answer rung is interior-only** (R524's attack does
+sit at an interior window); R527's retraction explained — the coordinate section is **anti-extremal**
+(empty at odd rungs where interior pencils are populated); R504 re-read — every `u ≥ 1` stratum in
+its tables is at a deep pencil, so the measured quantization law is about the **interior-window
+fold, which is derived nowhere** (`THE_PROOF` §§4–7 derive offset 1 only).
+**(ii) Free strata are mixtures** `[M]`. n=16, `e_2 = 0, e_1 ≠ 0, u ≥ 1`: populated, carries of
+**both parities** (`u ≡ a (2)` is offset-1-specific). *A carry can never vanish alone (iii); it can
+only hide behind pairs.*
+**(iii) Vanishing = descending** `[P criterion]`:
+> ### `e_j(U) = 0 ⟺ N_j(c) = N_j(c+h) ∀c` — the `j`-subset-sum distribution is antipode-invariant; equivalently the `j`-slice of `∏(1+zx^u)` lies in the folded component (mod `x^h−1`) of `ℤ[x]/(x^n−1)`.
+
+Lucas kill `[P]`: invariance forces `\binom mj` even. Matching mechanism: invariance = perfect
+matching of `j`-sums differing by `h`; shared-all-but-one-element pairs force an antipode `[P]`;
+the rest impose linear systems mod `2^k`. **`(4,2)` proved at every 2-power `n`** `[P]` (unique
+disjoint matching; subtract two equations ⟹ `2(b−c) ≡ 0` ⟹ kill). `[M]` 5,459,452 pair-free
+configs (n ≤ 32, m ≤ 8): **no `e_j = 0` at all** — via the palindrome this covers every
+`1 ≤ j ≤ m−1` at even `m`; **stronger than the banked odd-`j` conjecture**. Open cells at `m ≤ 8`:
+`(5,2)` (⟺ `(5,3)`; Petersen matchings), `(6,3)`, `(8,2..4)`. *Fence*: matching systems gain
+freedom with `m` — the all-`j` form may fail out of range; odd-`j` is what safety needs (terminal
+conditions are odd); n ≤ 32 sits under B137's calibration fence.
+**(iv) Review verdict** (the R544 §5 mechanism map): understood — bridge, chart, fold rank, gate,
+base census; open — **M0** interior-window descent equation (subsumes the slack-law redo: derive
+`σ′ = σ/2 − t` on its true domain, then the staircase exponent), **M1** horizon-corner rigidity
+(the matching systems), **M2** carry tax → census (dimension count), **M3** the seam. Order
+M0 → M2 → M3, M1 independent. **CORRECTION (own)**: predicted pair-free even-`e_j` freedom;
+measured **none** — the freedom exists only in mixtures. ⟨R544⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

@@ -235,6 +235,17 @@ certificate) — *the key equation is equivalent to a collision.*
 
 Not this route's problem: ★, the dirty side, the menu bookkeeping, the `ρ=½` field-size condition.
 
+**Addendum (R544, same day — read `notes/PRIZE_PROOF_ROUND544_20260826.md` next).** Item 4 is
+**reframed**: at offset 1 there is no slack law and no dust — the antichain forces pinning outright
+(pay branch empty; witnesses only at rungs `2^s`; census = the pure staircase, proved) — so the
+slack law must be derived once, correctly, on its true domain: the **interior-window fold** (M0),
+which also carries the whole answer point (`a^*` is odd — unrealizable at offset 1). Item 3 now has
+its mechanism named: `e_j(U) = 0 ⟺` the `j`-subset-sum distribution is antipode-invariant, so the
+corner's rigidity = **antipodal matchings + linear systems mod `2^k`**; `(4,2)` proved for all `n`,
+open cells `(5,2), (6,3), (8,2..4)`; measured totally rigid (all `j`, not just odd) for
+`n ≤ 32, m ≤ 8`. Item 2 unchanged, with sharpened context: the tax's entire domain is
+interior-offset **mixtures** — a carry can never vanish alone, only hide behind pairs.
+
 ---
 
 ## 9. Artifacts
