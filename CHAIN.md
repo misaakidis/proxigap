@@ -2970,6 +2970,30 @@ Upgrades R537–R538 from "residue located" to "residue unique, derived"; R534's
 splits into the 2-power sublist (never accidents) and the TIV list; B149(vi)'s excess intersection
 is supported on the value layer only. ⟨R547⟩
 
+**B151 · The descent's algebra CLOSES without the rank lemma; the TERMINAL SPECTRUM: all
+remaining char-0 content lives at CONDUCTOR 256, mass ≤ 128 — the TIV's arena** `[P as marked]`
+*(R548; symbolic bookkeeping check `u ≤ 8`, all parities, no failures)*
+**(i) Free-branch row rank, two lines** `[P]`: if `ℓ_e ≤ d_o` and `ℓ_o ≤ d_e` (holds throughout
+`u ≥ a`; parity edge resolved by which parity carries the longer half-window), the `a−1` window
+functionals are independent — a vanishing combination gives `A_e^*C = −z^δA_o^*D` with
+degree-honest reversals (`A_e(0)=1`, `A_o(0) = −e_1 ≠ 0` antichain, tops units), coprimality ⟹
+`A_o^* | C`, degree ⟹ `C = D = 0`; mod `𝔭 ∤ 2` by Res-invertibility (B150).
+**(ii) The load-bearing descent complete** `[P]`: `u = 0` copy ⊕ `0 < u < a` Bezout pinch (gap
+`≥ ⌈(a−u)/2⌉`) ⊕ `u ≥ a` row rank — all priced by the ONE determinant, all characteristics `≠ 2`.
+**The over-pinch/rank lemma is RETIRED from the critical path** (true-but-optional refinement;
+dropping conditions is safety-sound for upper bounds). M0's algebra closed; remaining = value
+form + assembly (bookkeeping).
+**(iii) The terminal spectrum** `[P skeleton]`: the telescope deposits only at corners (banked)
+and horizon-corner cells `(N_b = n/2^b, m_b ≤ N_b/2, window a_b − 1 = ⌈a/2^b⌉ − 1)`; shallow
+cells are massively overdetermined (Lucas-pruned); the deepest have rung 2 — ONE vanishing:
+> ### at the answer point the least-determined cells are pair-free `U ⊂ μ_{256}`, `m ≤ 128`, single `e_j(U) = 0` — conductor `≈ 2A/c` = the SAME collapse scale as ★/TIV (conductor `2A/H = 256`, rank 128), same cause: the budget sets the dimension. **Char-0 terminals and mod-`p` TIV are the two faces of one injectivity (R499's ball count) in ONE finite arena.**
+
+**(iv) Adjusted open list**: (1) horizon-corner rigidity at conductor ≤ 256 [the remaining char-0
+math; replaces unbounded-mass M1]; (2) value form + assembly [bookkeeping]; (3) TIV per-prime
+[quarantined]. Retired: the rank lemma, M1-at-all-masses. *Fence*: (iii) is the assembly's
+skeleton, not the assembly; conductor arithmetic is exact at the menu row and shifts with
+`a^*(ρ)` per B135's bookkeeping. ⟨R548⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
