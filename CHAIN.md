@@ -3025,6 +3025,30 @@ syzygy matchings = shadows of the odd coordinate. **(vi) Arena update**: conduct
 interior `j ∈ [3, m−3]`, `C(m,j)` even, `m ≥ 8`; route = family closure + one conductor
 induction. ⟨R549⟩
 
+**B153 · `j = 3` REDUCED TO A CHAR-0 TIV: mass sieve kills `m ≡ 0 (4)` (closing `(8,3)`), the
+monomial branch dies on the `⟨3⟩`-tower (torsion = conductor-8, mass ≤ 3), residue = ONE ambiguous
+ideal over `ℚ(√−2)`** `[P as marked]` *(R550; four machine checks pass, Newton form 200/200)*
+**(i) Newton descent** `[P]`: identically `σ_3(e_1) = e_1(e_1(πU) − e_2) + 3e_3` (cubing = Galois,
+squaring = the fold), so `e_3(U) = 0 ⟺ σ_3(e_1) = e_1·ε`, `ε := e_1(πU) − e_2(U)` a **global
+unit** (`N(ε) = ±1` by Galois; `∏σ_3^l(ε) = 1`): a unit multiplies the weight-`m` ternary vector
+`e_1(U)` to the weight-`m` ternary vector `e_1(3U)` — **TIV shape at the unit level, char 0**.
+**(ii) Mass sieve** `[P]`: `v(ε) = 0` forces leading digit `m − C(m,2)` odd ⟹
+> ### `e_3(U) = 0` needs `m ≡ 1, 2 (mod 4)` — **`m ≡ 0 (4)` closed at every conductor, incl. `(8,3)`**; `m ≡ 3` consistent with Lucas.
+
+**(iii) Monomial branch dead** `[P]`: `ε = ±ζ^a` + `e_1`-injectivity (B135) ⟹ `3U = U + a` (set
+equation!); trivial stabilizer (pair-free: every nontrivial subgroup contains `h`) ⟹ `a` even ⟹
+translate to `3V = V`; for `k ≥ 4` every odd `⟨3⟩`-orbit contains its antipode
+(`3^{2^{k−3}}x = x + h`; verified `k = 4..7`) ⟹ descend to conductor 8 ⟹ **mass ≤ 3** (max = 3 at
+every conductor, e.g. scaled `{0,1,3}`) — "sporadics = torsion" as a theorem for `j = 3`.
+**(iv) The residue** `[P factorization; kill open]`: non-monomial `ε` ⟹ `(e_1)` ambiguous for
+`ℚ(ζ_n)/ℚ(√−2)` (the `σ_3`-fixed field); `h(ℚ(√−2)) = 1` + `𝔮 = (w)` principal ⟹
+> ### `e_1(U) = g·w^e·μ` exactly (`g ∈ ℤ[√−2]`, `μ` a unit) ⟹ the odd part of `N(e_1(U))` is a **perfect `2^{k−2}`-th power** (64th at conductor 256) — an exact certificate against a weight-`m` ternary vector; the two towers meet (`⟨2⟩` = encoding/injectivity, `⟨3⟩` = descent; `(ℤ/2^k)^× = ⟨−1⟩×⟨3⟩`).
+
+**(v) `j = 3` ledger**: `m ≡ 3 (4)` alive-by-Lucas; `m ≡ 0 (4)` closed; `m ≤ 7` closed (B148);
+residue = `m ≡ 1, 2 (4)`, `m ≥ 9`, non-monomial ambiguous branch. Next: kill (iv) via `w`-digit
+stream / Ennola relations on which units twist ternary→ternary; replicate for `j = 5, 7`
+(`σ_5, σ_7`-towers); then even `j` via `O_j`. ⟨R550⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
