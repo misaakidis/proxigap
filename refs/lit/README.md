@@ -124,6 +124,14 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 | `aggz25_random_rs_linear_alphabets.txt` | [AGGZ25] | **the load-bearing evidence under S-two Conjecture 1.** Random RS at capacity with **linear** alphabet `q ≥ n + k·2^{10L/ε}`; the agreement-hypergraph / weak-partition-connectivity / **Reduced Intersection Matrix** framework (ancestor of [LMS25]'s local profiles); and §5's reproduction of **[BKR10]'s subspace-polynomial mechanism** |
 | `list_recovery_ring.txt` | [KRSW23], [Tam24], [Sri25], [CZ25], [AHS25], [BCDZ25a/b], [JS25] | **where "constant list size" comes from**, hence the shape of S-two Conjecture 1. The pruning argument in full; the subspace-design dimension-decay condition; [BCDZ25a]'s discrete Brascamp–Lieb route. **All of it folded RS / subspace-design / random RS — none of it plain RS on a smooth domain** |
 
+## Coding theory and information theory — the frame everything else sits in
+
+| file | covers | why it matters |
+|---|---|---|
+| `reed_solomon_mds_and_weight_enumerators.txt` | [RS60], [Sin64], MDS, GRS duality, [MS77] Ch. 11 | **the code itself.** The GRS dual's multipliers are `1/V_D'(x)` — that *is* §2¾'s `λ_i`; on `μ_n` it becomes `x/n`. Plus the **exact MDS weight enumerator, verified here against brute force on four RS codes**, and two findings: the weight distribution **cannot see the evaluation set**, and [DG25]'s Lemma 3.13 bound is already exact to `1 + O(1/q)` |
+| `classical_rate_distance_bounds.txt` | Hamming, Singleton, Plotkin, GV, Elias–Bassalygo, LP | **resolves the Elias name collision.** `r_E` is *not* the Elias–Bassalygo bound; it is the q-ary Johnson radius of the EB-extremal distance at rate ρ (verified: both = 0.467838 at ρ = ½ over 2³¹−1). **Reframing: RS is Singleton-extremal but not EB-extremal, and the prize's window is the gap between the two extremalities** |
+| `information_theory_capacity_and_list_decoding.txt` | [Sha48], [Eli57]/[Woz58], the capacity theorem | the capacity transition is a **list-size** transition, not a possibility one — which is what [KKH26], [DG25] and [CS25] actually prove. And **"the prize is quenched, the random-code literature is annealed"** — the shortest correct form of the scope argument. Flags that **Shannon is the wrong citation for "capacity"** here |
+
 ## Decoding — the literature the paper's own title names
 
 `THE_PROOF.md` is titled *"unique decoding of smooth domains"*; its §2¾ builds a
