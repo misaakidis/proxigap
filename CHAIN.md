@@ -2858,6 +2858,43 @@ base census; open — **M0** interior-window descent equation (subsumes the slac
 M0 → M2 → M3, M1 independent. **CORRECTION (own)**: predicted pair-free even-`e_j` freedom;
 measured **none** — the freedom exists only in mixtures. ⟨R544⟩
 
+**B148 · The SYZYGY CALCULUS; the mass-6 middle CLOSED; total rigidity through mass 7; the Newton
+telescope of the middles** `[P + finite certificates]` *(R545; `experiments/r545_syzygy_calculus.py`,
+`r545_stage2_survivors.py`)*
+**(i) The calculus** `[P]`. `e_j(U) = 0` (pair-free `U`) forces a perfect matching of `G_{m,j}`
+(`j`-subsets, `|A∩B| ≤ j−2` — sharing all but one element is an instant antipode) with equations
+`⟨χ_A − χ_B, x⟩ ≡ h (mod 2h)`. Orientation free (`h ≡ −h`). Kills, one line each: **K1** odd-weight
+null syzygy ⟹ `0 ≡ h`; **K3′** `d(e_b−e_c) ∈ L`, `d` odd ⟹ `x_b − x_c ∈ {0,h}`; **K2′** `d = 2·odd`,
+even weight ⟹ `x_b ≡ x_c mod h`. All matchings killed ⟹ the cell is empty in EVERY `μ_{2^k}` — one
+finite certificate, uniform in `n`. **CORRECTION (own)**: first implementation tested `d = 1` only —
+incomplete; the criterion is RATIONAL membership with the minimal denominator's `v₂` deciding.
+**(ii) `(5,2)` closed** `[P]`: matching = Petersen 1-factor; balanced split (outer/inner, transported
+by `S_5`) ⟹ `0 ≡ 5h ≡ h`. `[M]` 6/6 K1-killed. Digitally: `C(5,2) ≡ 2 mod 4` (one Kummer carry) makes
+the pair count odd — **K1 is Pascal's second 2-adic digit, as Lucas is its first**. `(5,3)` follows by
+the palindrome.
+**(iii) The mass-6 middle CLOSED** `[P + certificate]`:
+> ### **Theorem: `e_3(U) ≠ 0` for every pair-free 6-set in every smooth domain `μ_{2^k}`.** Certificate: all **1,411,136** perfect matchings of `G_{6,3}` killed (K1 732,126 / K3′ 623,916 / K2′ 55,094; survivors 0).
+
+Discovery path: the incomplete catalog left 324 survivors = **2 `S_6`-orbits** whose solution sets
+(computed at `n = 32..256`) are fixed **quarter-point torsion patterns** up to translation (rep 0
+forces `x_1 = x_3, x_2 = x_5`; rep 1 forces five equal addresses) — *the only near-realizations of
+middle vanishing are torsion configurations* (R405's "sporadics = torsion" in the matching lattice).
+**(iv) Total rigidity through mass 7** `[P]`: assembling ends (antichain + palindrome), Lucas-alive
+cells, `(4,2)`, `(5,2)`, `(6,3)`:
+> ### for every pair-free `U`, `|U| ≤ 7`, and every `j`: `e_j(U) ≠ 0`, in every `μ_{2^k}`. First open cell: `(8,2)`.
+
+Closes the handoff item-3 smallest instance (`e_3` at `|U| = 6`).
+**(v) The Newton telescope** `[P]`: `p_{2^v k'}(U) = σ_{k'}(e_1(π^v U))` — odd twists are Galois
+rotations at the same level, even parts are descents; every `e_j` is a polynomial in Galois twists of
+folded first readouts. Instances: **`e_2 = 0 ⟺ e_1(U)² = e_1(πU)`** (the level-1 readout is the
+SQUARE of the level-0 readout — a Merkle collision with algebraic structure; the `(8,2)` object);
+**`3e_3 = σ_3(e_1) − e_1³ + 3e_1e_2`** ⟹ `e_3 = 0` forces `(e_1)` **`σ_3`-stable** with **unit**
+cofactor `e_1² − 3e_2` (Galois preserves norms — algebraic, not archimedean) — the `σ_3`-analogue of
+B145's `σ_{−1}` self-conjugate ideal: **the middles are ideal-stability conditions under Galois**.
+*Fences*: certificates per-cell; kill catalog sound but not proven complete (survivor lattices decide
+exactly when it isn't); `(8,j)` not swept (enumeration too large — routes: the Newton identity,
+structural kill theorems, orbit pruning). ⟨R545⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

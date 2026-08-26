@@ -246,6 +246,12 @@ open cells `(5,2), (6,3), (8,2..4)`; measured totally rigid (all `j`, not just o
 `n ≤ 32, m ≤ 8`. Item 2 unchanged, with sharpened context: the tax's entire domain is
 interior-offset **mixtures** — a carry can never vanish alone, only hide behind pairs.
 
+**Addendum 2 (R545 — `notes/PRIZE_PROOF_ROUND545_20260827.md`).** Item 3's smallest instance is
+**CLOSED**: `e_3(U) ≠ 0` for every pair-free 6-set in every `μ_{2^k}` (the syzygy calculus — three
+one-line kill lemmas + a 1,411,136-matching finite certificate, uniform in `n`), and with it
+**total rigidity through mass 7** (all `e_j ≠ 0`, all `j`). First open cell now `(8,2)`, whose
+exact form is the fold-collision equation `e_1(U)² = e_1(πU)` (Newton telescope, B148(v)).
+
 ---
 
 ## 9. Artifacts
