@@ -3245,6 +3245,26 @@ Ammann–Beenker inflation; crystal/quasicrystal/glass = torsion/Prouhet/dirty a
 base-camp reduction of TIV/★ into `(±ζ₈^a, η^m)`-coordinates; Fermat-quotient checks at menu
 primes; then B160's three instruments. ⟨R558⟩
 
+**B162 · THE BASE-CAMP REDUCTION: norms telescope as ITERATED PELL FORMS, every TIV pushes to a
+floor divisibility, the floor has complete coordinates `(±ζ₈^a, η^m, w₈^e)` — the certificate =
+a FINITE PELL BOX** `[P as marked]` *(R559; verified 6/6 end to end)*
+**(i) Fold-Pell norm tower** `[P]`: `N_{2^k/2^{k−1}}(v₀ + ζv₁) = v₀² − ζ_hv₁²` (B154's `N(s)`
+re-read: the next root is the form's "2"); iterated: `N_{c/8}` = composed fold-Pell forms;
+`𝔭 | v ⟹ 𝔭₈ | N_{c/8}(v)`: **every TIV pushes to a floor divisibility of an iterated-Pell
+value** (companion to the banked det-tower = ∏ carry locators).
+**(ii) Floor decomposition** `[P; 6/6]`: 2-power-norm floor elements factor UNIQUELY as
+`±ζ₈^aη^mw₈^e` (units = `⟨±ζ₈⟩×⟨η⟩`, `𝔮₈` principal) — the PELL INDEX `m` read archimedean-then-
+verified-exact. Measured: R553's counterexample = `−w₈³` (index 0); `1−ζ³` ⟹ index 1; the η-lift
+⟹ `η⁴ = 17 + 12√2` (**the ladder prime 17 as coefficient**); non-circular `1+ζ+ζ²+ζ⁵` ⟹ NO
+decomposition, odd part `4·641` (**the Fermat-factor prime as the obstruction**): circular data
+lands on the ladder; leaving the circular family admits odd primes — the certificate's subjects.
+**(iii) The Pell index = the residue's floor invariant** `[P]`: cocycle-FREE (`σ₃(η) = −η⁻¹` ⟹ η
+cancels pairwise in `N₃`; only torsion is constrained) but HEIGHT-BOXED
+(`|σ(C_A/2)| ≲ 2m²` ⟹ `|m_A| = O(φ log m / log η)`): **the certificate's Pell window is finite
+and explicit.**
+**(iv) The certificate architecture**:
+> ### per-prime certificate = **Pell-rank order clause** (2-part of ord_p(η̄), one exponentiation) + **finite Pell box** avoiding `𝔭₈` (`p | αH_m + βP_m` divisibilities) + **finitely many small-odd-prime checks** (B156's `p' ≤ m`, the 641-role) + **one Fermat-quotient nonvanishing** (mod-`p` face of B160's `Ψ₃`). Every clause literal Pell/Proth arithmetic at the floor. *Fence*: the pushforward is a SCREEN (necessary, not sufficient — information is lost going down); the exact per-prime decision remains the conductor-256 computation; the box's exact contents = remaining bookkeeping. ⟨R559⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
