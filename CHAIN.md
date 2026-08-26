@@ -2895,6 +2895,52 @@ B145's `σ_{−1}` self-conjugate ideal: **the middles are ideal-stability condi
 exactly when it isn't); `(8,j)` not swept (enumeration too large — routes: the Newton identity,
 structural kill theorems, orbit pruning). ⟨R545⟩
 
+**B149 · The interior descent DERIVED (carry = Berlekamp–Massey connection polynomial), and the
+chain through the REGULAR-LOCAL lens** `[P as marked]` *(R546; `experiments/r546_82_structured_probe.py`,
+`r546_m8_n64_scan.c`)*
+**(i) The descent skeleton** `[P; M exhaustive n=16 rung 3]`. The rung-`a` window at offset `j`
+splits by parity into two half-windows on `(A_e·B, A_o·B)`; since `(A_e)_0 = 1` and
+`(A_o)_0 = −e_1(U) ≠ 0`, each half-window says the descendant's stream **follows the carry's
+polyphase recurrence** — the carry IS the connection polynomial, the window the run of zero
+discrepancies, the rung the linear complexity (BM verbatim, not analogy). Pair-freeness ⟺
+`(A_e, A_o)` coprime; the interleaved Sylvester band pinches: **`u = 0` copy** (gap `⌈(a−1)/2⌉`,
+cert copies — R504's law derived at `u ≤ 1`, 320/320), **`0 < u < a` OVER-PINCH** (gap
+`⌈(a−1)/2⌉ + ⌊u/2⌋`, longer — the stratum's values are deeper-rung values one level down: **R512's
+leak derived**; 128/128 at `u = 3`), **`u ≥ a` free** (codim `a−1`, `F ≈ (u−a)/2` on its true
+domain). *Carries never shorten the gap; they lengthen it.* Closed form at `u = 3`:
+`e_1e_2 − e_3 = (α+β)(β+γ)(γ+α)` [448/448] — the R513 determinant as the descent's nonsingularity;
+its death mod `p` IS R534's dirty side. Residue: the general rank lemma (4000 generic trials, 0
+failures; rank collapses exactly on antipodal carries), boundary/value form, staircase.
+**(ii) The antichain IS regularity** `[P]`: `ℤ[ζ]_𝔮` is regular local dim 1, `gr = 𝔽₂[w̄]` — one
+bit per grade; the lowbit law says the `𝔮`-filtration of `μ_n` IS the fold tower (*the tree is the
+metric*; R417's total ramification restated).
+**(iii) "Signs cost h" is the DIFFERENT of the fold** `[P]`: `ℤ[ζ_n] = ℤ[ζ_h][z]/(z² − ζ_h)`
+(monogenic), étale off `𝔮` (all content at one prime), `𝔡 = (2ζ_n) = (2)`, `v_𝔮(2) = h` — the
+fold's fibre is a `μ_2`-torsor whose sheets agree to depth exactly `h`. Item 35, the sign channel,
+and M4's attribution sheet have this single source. Build/verify meet = Hensel on the smooth locus
+(Lemma A's unit diagonals = the lifting criterion); the census is a census of the NON-smooth locus
+stratified by corank = rung.
+**(iv) Rigidity = ultrametric HADAMARD EQUALITY** `[P]`: `v(det) ≥ Σ row-min`, equality iff the
+leading matrix is nonsingular over `𝔽₂` — decided by **Lucas** (digital theorem: leading matrices
+are Pascal mod 2). Rank-lemma strategy: eliminate grade by grade, Lucas pivots. Archimedean
+Hadamard vacuous (B145); the finite-place one carries everything. And exactly
+(`v(u_i+u_j) = v(x_i+x_j) ≤ h/2 < h`):
+> ### `v_𝔮(Res) = Σ_{i<j} 2^{v₂(a_i−a_j−h)}` — the determinant's depth = the configuration's total antipodal proximity = its distance to the pair divisor — **and this is R499's transport metric: the isometry's metric is the valuation of the descent's discriminant.**
+
+**(v) The syzygy calculus is COMPLETE** `[P]`: gl.dim 1 (dimension-1 Hilbert syzygy — kernels
+free, first syzygies are everything; elementary divisor ring) ⟹ Smith data is the full theory of
+each matching system ⟹ **B148's calculus is a decision procedure per cell**; R545's "sound, not
+proven complete" upgrades.
+**(vi) The chain simplified**: THE_PROOF §3+§5+§8 = one principle (graded elimination, Lucas
+pivots, Hadamard equality priced by the pair divisor); `Bad` = the rank-1 **determinantal
+stratum** with Eagon–Northcott expected codimension `(2−1)(a−1) = a−1` — the codimension the
+census uses; **open item 3(B) re-homed**: safety = the determinantal locus meets the domain's
+configuration variety **properly** (expected codimension) in char 0, and the dirty side =
+**excess intersection mod `p`** — clean/dirty = proper/improper, one picture.
+**(vii) Frontier datum** `[M]`: exhaustive `m = 8` at `n = 64` (1.35·10⁹ pair-free configs, exact):
+**zero** vanishings of `e_2, e_3, e_4` (⟹ all of mass 8 via antichain + palindrome) — total
+rigidity at mass 8 extends to `n = 64`; two-block `(8,2)` families empty at `n = 32, 64`. ⟨R546⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
