@@ -220,3 +220,260 @@ CONJECTURE 5.1 IS THE HYPOTHESIS UNDER WHICH THE PRIZE IS STILL WELL-POSED.
 below by constants.  The prize's menu (fixed rho, fixed n = 2^20) is exactly such
 a family.  Citing Conjecture 5.1 is the cleanest way to say "the refutations do
 not apply at the prize's parameters, and here is the published statement of why."
+
+================================================================================
+§§3–5 IN FULL — THE CONTROLLERS, THE CONSTRUCTION, AND THE AMENDED CONJECTURE
+  (discharges C5)
+================================================================================
+
+--------------------------------------------------------------------------------
+§3.3  THE BALL-VOLUME ESTIMATE — WHY THE ENTROPY BOUND IS NOT GOOD ENOUGH
+--------------------------------------------------------------------------------
+THE STANDARD ESTIMATE (MacWilliams–Sloane Ch.10 §11 Lem. 8, sharper than
+Guruswami's (3.3)):
+        q^{n·H_q(ζ)} / sqrt(8·n·ζ·(1-ζ))  <=  |B_q(0,z)|  <=  q^{n·H_q(ζ)},   (7)
+with ζ := z/n.  *** THE OBJECTION, IN THE AUTHORS' WORDS: "This estimate assumes
+that both q and the relative radius ζ are HELD CONSTANT, and lets n grow to
+infinity.  This estimate is NOT SUITABLE FOR US, as we need finer-grained —
+i.e., INDEPENDENT — control over the quantities n, q and z." ***  And: (7)'s
+two sides "drift apart from each other by the multiplicative ratio
+sqrt(8·n·ζ·(1-ζ))", which grows without bound for fixed ζ.
+  THEIR ESTIMATE IS "TOTALLY DIFFERENT IN FLAVOR.  IT'S BIDIRECTIONAL; moreover,
+  its two-sided error — i.e., the ratio between it and the ground truth — CAN BE
+  DRIVEN ARBITRARILY CLOSE TO 1, provided that q, n and z are taken from suitable
+  regions of the parameter space.  As a side benefit, our estimate further manages
+  to AVOID THE q-ARY ENTROPY FUNCTION H_q(ζ), WHICH IS HARD TO MAKE USE OF IN
+  PROOFS."
+  *** THIS IS THE METHODOLOGICAL HEART OF THE PAPER AND THE REASON IT CAN SAY
+  ANYTHING AT FINITE n.  Everything in this corpus that quotes an Elias-radius
+  number (TABLE_1, [FS25] Table 1, [CGHLL26] Table 6) is using H_q asymptotically.
+  DG25 IS THE ONE PAPER THAT REFUSES TO. ***
+
+THE PROBABILISTIC REFRAMING (the move that makes it work).  u ∈ F_q^n lies in
+B_q(0,z) iff it has at least n - z zeros, so with X := Binom(n, 1/q),
+        |B_q(0,z)| = q^n · Pr[X >= n - z],
+        Pr[X = j] = C(n,j)·(1/q)^j·(1 - 1/q)^{n-j},
+        Pr[X >= n-z] = Σ_{j=n-z}^{n} C(n,j)·q^{-j}·(1 - 1/q)^{n-j}.          (8)
+  THEOREM 3.9 (the free lower bound, just the first term):
+        |B_q(0,z)|  >=  C(n, n-z) · q^z · (1 - 1/q)^z.
+
+*** THEOREM 3.10 — THE ESTIMATE, WITH ITS FOUR CONTROLLERS.  For q >= n and
+z ∈ {1,...,n-1},
+      |B_q(0,z)|  =  sqrt(n/z) · n^{n-z} · q^z · e^{-(n-z)^2/n - z/q} / (n-z)!
+                     · ( 1 + O( 1/z , z/q^2 , z/(q(n-z)) , (n-z)^2·z/n^2 ) ). ***
+  THE FOUR CONTROLLERS, NAMED:
+        (a) 1/z                  — the radius must be large
+        (b) z/q^2                — the field must dominate the radius, squared
+        (c) z/(q·(n-z))          — the geometric-series truncation of (8)
+        (d) (n-z)^2·z/n^2        — the co-radius must be small relative to n
+  PROOF SHAPE (two steps): (1) the ratio P_{j+1}/P_j = (n-j)/((j+1)(q-1))
+  <= (n-j)/(qj) is decreasing in j, so (8) is bounded by a decaying geometric
+  series and can be truncated after its first term with error O(z/(q(n-z))) —
+  that is controller (c);  (2) a "chaining" Poisson-style estimate for
+  Pr[X = n-z] via Stirling (Def 3.5, Lemma 3.6, Cor 3.7, Lemma 3.8) — the rest.
+  *** THE CONTROLLERS ARE WHAT C5 ASKED FOR.  ANY FINITE-n USE OF DG25's
+  ESTIMATES MUST CHECK ALL FOUR ARE SMALL AT THE INTENDED (n, q, z).  AT THE
+  PRIZE'S PARAMETERS (n = 2^20, q ≈ 2^{255} or 2^{124}, z ≈ (1-ρ-δ)n) THEY ARE:
+  (a) 1/z ~ 2^{-19}; (b) z/q^2 astronomically small; (c) similar; (d) is the
+  binding one — (n-z)^2·z/n^2 ≈ (n-z)^2/n for z ≈ n, so IT REQUIRES
+  n - z = o(sqrt(n)).  *** AT δ NEAR THE ELIAS RADIUS, n - z IS Θ(n), SO
+  CONTROLLER (d) DOES NOT VANISH AND THEOREM 3.10 IS NOT DIRECTLY APPLICABLE.
+  THE ESTIMATE IS FOR THE NEAR-COVERING-RADIUS REGIME (z close to n), WHICH IS
+  EXACTLY THE REGIME §4's COUNTEREXAMPLE LIVES IN.  SAY THIS IF DG25 IS CITED
+  FOR A FINITE-n CLAIM. ***
+  REMARK 3.12 puts the estimate and (7) on the same (log_q) footing: DG25's
+  error term "almost exactly matches (10)'s, though with a 2π instead of an 8",
+  and the unmatched pieces are -z·log_q(z/n) (which (7) has and DG25 does not)
+  against (n-z-(n-z)^2/n - z/q)·log_q(e) (which DG25 has and (7) does not) —
+  the latter being, when z ≪ q, the first-order Taylor approximation of the
+  former.  *** THE TWO ESTIMATES AGREE TO FIRST ORDER AND DIFFER IN WHICH
+  DIRECTION THEY ARE EXACT. ***
+
+--------------------------------------------------------------------------------
+§3.4  THE INTERSECTION ESTIMATE — THE SECOND-ORDER TERM
+--------------------------------------------------------------------------------
+By translation-invariance and symmetry, for an [n,k,d] code C with A_w the set
+of weight-w codewords,
+      Σ_{v≠v'} |B_q(v,z) ∩ B_q(v',z)| = q^k · Σ_{w=d}^{n} |A_w|·|B_q(0,z)∩B_q(v,z)|
+(the left side counts ORDERED pairs, hence the ÷2 in (12)).
+
+  LEMMA 3.13 (MDS weight enumerator, upper bound).  |A_w| <= C(n,w)·q^{k-(n-w)}.
+    PROOF: map v ∈ A_w to (its zero set S' of size n-w) together with (its values
+    on a fixed (k-(n-w))-subset S'' of the complement).  |S' ∪ S''| = k, and MDS
+    makes the map injective: a collision would give two codewords agreeing on k
+    positions, i.e. at distance <= n-k < d. □  ("We could replace q by q-1 ...
+    That lemma's bound OVERCOUNTS.")
+  LEMMA 3.14 (two-ball intersection).  For z ∈ {0,...,d} and v of weight w,
+      |B_q(0,z) ∩ B_q(v,z)|  <=  Σ_{s=0}^{n-w} C(n-w, s)·multinom(w; w+s-z, w+s-z)
+                                  · q^{2z-s-w}.
+    PROOF is a direct combinatorial accounting (their Figure 1): s = the number
+    of positions OUTSIDE Δ(v,0) where u differs from 0; then at least w+s-z
+    positions inside Δ(v,0) carry u_i = 0 (set S_0) and at least w+s-z carry
+    u_i = v_i (set S_v), and S_0 ∩ S_v = ∅ since v_i ≠ 0 there; the remaining
+    2z-2s-w positions are free. □
+    REMARK 3.15: the multinomials vanish for negative entries, correctly — "if
+    2z < w, the TRIANGLE INEQUALITY implies that B_q(0,z) ∩ B_q(v,z) must be
+    empty."
+  COMBINING (11):  Σ_w |A_w|·|B∩B|  <=  Σ_{s=0}^{n-d} Σ_{w=d}^{n-s} I_{s,w},
+      I_{s,w} := q^{2z-s+k-n}·multinom(n; s, n-w-s, w+s-z, w+s-z).
+
+  *** THEOREM 3.16.  For an MDS [n,k,d] code and z ∈ {⌈n/2⌉,...,d}, the double
+  sum is dominated by its single corner term I_{0,n}:
+        Σ_{s}Σ_{w} I_{s,w} = C(n; n-z, n-z)·q^{2z+k-n}
+                             · (1 + O( (n-z)·z^2/q , (n-z)^2/(2z-n+1) )). ***
+    PROOF SHAPE — TWO NESTED GEOMETRIC-SERIES ARGUMENTS, both by monotonicity
+    of adjacent ratios:
+      (i) OVER s.  I'_{s+1,w}/I'_{s,w} = (n-w-s)(2z-w-2s)(2z-w-2s-1) /
+          ((s+1)(w+s+1-z)^2), decreasing in w, so substitute w = d; the result
+          is decreasing in s, so substitute s = 0; using z <= d this gives
+          P_{s+1}/P_s <= (1/q)·(n-z)·z·(z-1) <= (n-z)·z^2/q — THE FIRST
+          CONTROLLER OF THM 3.16.
+      (ii) OVER w, HIGH TO LOW.  R_w := I_{0,w-1}/I_{0,w} = (w-z)^2 /
+          ((n-w+1)(2z-w+1)) is INCREASING in w, so the telescoping
+          I_{0,w}/I_{0,n} = R_n···R_{w+1} is dominated by a geometric series of
+          ratio R_n = (n-z)^2/(2z-n+1) — THE SECOND CONTROLLER. □
+  COROLLARY 3.17 (the EFFECTIVE variant actually used).  If (n-z)z^2/q < 1 and
+  (n-z)^2/(2z-n+1) < 1 then
+        Σ_w |A_w|·|B∩B|  <=  C(n; n-z,n-z)·q^{2z+k-n} · R(n,q,z),
+  with R the explicit correction factor 1/(1 - (n-z)z^2/q)·(...).
+  *** COROLLARY 3.17 IS THE ONE TO CITE FOR A FINITE-n CLAIM: IT IS AN
+  INEQUALITY WITH AN EXPLICIT, CHECKABLE HYPOTHESIS, NOT AN ASYMPTOTIC. ***
+
+--------------------------------------------------------------------------------
+§4  THE BOUND, AND THE CONSTRUCTION THAT REFUTES CONJECTURE 2.2
+--------------------------------------------------------------------------------
+  INCLUSION–EXCLUSION (12), truncated at the second order:
+      Pr_{u←F_q^n}[d(u,C) <= z] = |∪_{v∈C} B_q(v,z)|/q^n
+          >=  Σ_v |B_q(v,z)|/q^n  -  (1/2)·Σ_{v≠v'}|B∩B|/q^n.
+  Feeding Theorem 3.9 into the first term and Corollary 3.17 into the second:
+      Pr[d(u,C) <= z]  >=  C(n,n-z)·q^{z+k-n}·(1-1/q)^z
+                           - (1/2)·C(n; n-z,n-z)·q^{2z+2k-2n}·R(n,q,z)      (13)
+      =: Q(n,q,z,k).
+  "It's remarkable how clean the expression Q(n,q,z,k) just above really is.  Up
+  to a few nonsense factors that will disappear for large z, n and q ... what
+  remains is simply  C(n,n-z)·q^{z+k-n} - (1/2)·C(n; n-z,n-z)·q^{2z+2k-2n}."
+  *** AND err(C,z) IS LOWER-BOUNDED BY Pr_{u}[d(u,C) <= z] (their §2.4) — A
+  RANDOM WORD THAT HAPPENS TO BE z-CLOSE IS A FALSE WITNESS.  THE WHOLE
+  COUNTEREXAMPLE IS "THE BALLS ALREADY COVER TOO MUCH OF THE SPACE." ***
+
+*** DEFINITION 4.1 — THE PARAMETER FAMILY.  For a prescribed integer c* >= 2:
+        q(n) = n^{c*+1},
+        f(n) = ⌊e·n^{1/3}⌋,
+        z(n) = n - f(n),
+        k(n) = (1 - (2/3)/(c*+1))·f(n).
+  The key identity (14):  log_n( n^{n-z}·q^{k+z-n} ) = (1/3)·f(n). ***
+  REMARK 4.2: "our bounds below CRITICALLY LEVERAGE the asymptotic relationship
+  f(n)^2 = o(n).  In particular, the choice f(n) := ⌊e·n^{1/2}⌋ WOULD NOT HAVE
+  WORKED."  (This is exactly controller (d) of Thm 3.10 — see §3.3 above.)
+
+  *** LEMMA 4.3 — AND HERE IS THE FIND.  "There are infinitely many primes n
+  such that k(n) is an integer."  The proof is a PRIME-GAP argument: k(n) is an
+  integer iff 3(c*+1) | ⌊e·n^{1/3}⌋, i.e. iff n lies in the interval
+  ((m/e)^3, ((m+1)/e)^3) for a suitable m; that interval has width
+  (3m^2+3m+1)/e^3 >= l(m)^{2/3}, and "A CLASSIC RESULT OF INGHAM [Ing37]
+  establishes that, for each ε > 0, for each large enough x, the interval
+  (x, x + x^{5/8+ε}) CONTAINS A PRIME."  Take ε = 1/48, so 5/8 + ε = 31/48 < 2/3.
+  □  [Footnote 2: "his work, together with that of his contemporaries, implies
+  that x^{577/925+ε} is enough."] ***
+  REMARK 4.4 — AND THE BOUNDARY IT DRAWS.  "Our techniques seem to work for any
+  α < 1/2 [where f(n) = ⌊e·n^α⌋]; we chose α = 1/3 mainly to keep things
+  simple.  On the other hand, Lemma 4.3 implies another incidental — though
+  fascinating — reason not to let α get too close to 1/2.  Indeed, if
+  1 - α = θ approached 1/2 too closely from above, then the analogue of Lemma
+  4.3 COULD BECOME VERY HARD TO PROVE.  The strongest known, unconditional
+  result in this direction appears to be that of BAKER, HARMAN AND PINTZ
+  [BHP01], who show that θ can be taken to be 21/40 + ε.  As Ingham notes, IF
+  THE LINDELÖF HYPOTHESIS (a consequence of the RIEMANN HYPOTHESIS) IS TRUE,
+  then even for θ = 1/2 + ε taken arbitrarily close to 1/2, the intervals
+  (x, x+x^θ) eventually contain primes.  The condition α < 1/2 thus seems — for
+  this further, independent reason — TO NATURALLY DEMARCATE THE BOUNDARY LINE
+  BEYOND WHICH OUR TECHNIQUES MUST CEASE TO WORK."
+  REMARK 4.5: "we really only need n to be a PRIME POWER."
+
+  LEMMA 4.6: A(n) := n^{(1/3)f(n)}/f(n)! → 0, and A(n) >= e^{-1}/sqrt(2π)·n^{-1/6}
+  for large n (via Robbins' Stirling variant).
+  LEMMA 4.13: all four of Theorem 3.10's controllers vanish along Def 4.1 —
+  (a)–(c) because q = n^{c*+1} and z/n → 1; (d) because
+  (n-z)^2 z/n^2 <= e^2 n^{5/3}/n^2 = e^2/n^{1/3} → 0, "where we again need
+  f(n)^2 = o(n)."
+  PROPOSITION 4.9 ⟹ B(n,q,z,k) >= e^{-1}/sqrt(8π)·n^{-1/6}, so n·B → ∞.
+
+  *** THEOREM 4.14.  For each integer c* >= 2, there is an infinite sequence of
+  (n, q(n), k(n), z(n)) such that EVERY MDS [n,k,d] code C ⊂ F_q^n — in
+  particular RS_{F_q}[n,k] — satisfies
+        err(C, z)  >  n^{c*}/q.
+  Hence Conjecture 2.2 (= [BCIKS20] Conjecture 8.4) IS FALSE. ***
+  The chain: err(C,z) >= ((q-1)/q)·Pr_u[d(u,C) <= z] (their Thm 2.5, valid while
+  z < n-k)  >=  ((q-1)/q)·Q(n,q,z,k)  >  ((q-1)/q)·(2/n)  >=  1/n  = n^{c*}/q.
+
+--------------------------------------------------------------------------------
+§5  THE AMENDED CONJECTURE, AND ITS AUTHORS' OWN CONFIDENCE IN IT
+--------------------------------------------------------------------------------
+*** CONJECTURE 5.1.  For each ρ ∈ (0,1) and η ∈ (0, 1-ρ) there exist constants
+c >= 1 and K > 0 (depending on ρ and η) such that for each large enough n and
+each RS code C = RS_{F_q}[n,k]: if k >= ⌊ρ·n⌋ and z ∈ {0,...,n-k-⌈η·n⌉}, then C
+features proximity gaps with respect to z and the false-witness bound
+      err(C, z) := K·n^c / q. ***
+  THE INNOVATION, IN THEIR WORDS: "Our main innovation is TO FORCE BOTH THE
+  MESSAGE LENGTH k AND THE SHORTFALL h = n - k - z — that is, the difference
+  between the COVERING RADIUS and the proximity parameter — TO GROW LIKE Ω(n)."
+  AND THE DIAGNOSIS OF WHAT WENT WRONG: "Ben-Sasson, Carmon, Ishai, Kopparty and
+  Saraf's Conjecture 2.2 is essentially that which would arise from our
+  Conjecture 5.1 IF THAT CONJECTURE'S CONSTANTS ρ AND η WERE FIXED AT 0 (a
+  parameterization which we of course forbid)."
+  *** AND THE HONESTY: "OUR CONFIDENCE THAT CONJECTURE 5.1 IS TRUE AS WRITTEN IS
+  RATHER LOW; WE SUSPECT THAT YET FURTHER RESTRICTIONS ON q, η, ρ AND n MIGHT BE
+  NECESSARY." ***
+  A neat consistency check they note: for η := (1-ρ)/2 and k := ⌊ρn⌋, one gets
+  ⌊(d-1)/2⌋ = n - k - ⌈η·n⌉ exactly — the unique-decoding radius falls out of the
+  floor/ceiling convention.
+
+================================================================================
+WHAT §§3–5 ADD FOR THE PAPER
+================================================================================
+  W1. *** THE FOUR CONTROLLERS OF THEOREM 3.10 ARE THE ANSWER TO C5, AND THE
+      ANSWER IS A CAVEAT: controller (d), (n-z)^2·z/n^2, requires
+      n - z = o(sqrt(n)).  DG25's machinery is exact in the NEAR-COVERING-RADIUS
+      regime and does not directly apply at δ near the Elias radius, where
+      n - z = Θ(n).  ANY FINITE-n USE OF DG25 MUST STATE WHICH REGIME IT IS IN.
+      Cite COROLLARY 3.17, not Theorem 3.10, when an inequality with a checkable
+      hypothesis is wanted. ***
+  W2. *** BOTH PRIME-FIELD COUNTEREXAMPLE FAMILIES REST ON ANALYTIC NUMBER
+      THEORY, AND THIS IS THE SECOND INSTANCE.  [KKH26] needs Thorner–Zaman-style
+      prime selection to bring p down to poly(n) (see
+      prime_selection_thornerzaman_linnik_dirichlet.txt).  [DG25] Lemma 4.3
+      needs INGHAM's prime-gap theorem (a prime in (x, x+x^{5/8+ε})) merely to
+      make its parameter family non-empty — and Remark 4.4 shows the technique's
+      boundary α < 1/2 is drawn by BAKER–HARMAN–PINTZ (θ = 21/40+ε
+      unconditionally) and by LINDELÖF/RH.  *** THE REFUTATION OF THE CAPACITY
+      CONJECTURE WAS DELIVERED BY PRIME-DISTRIBUTION THEOREMS, TWICE, BY
+      DIFFERENT AUTHORS, USING DIFFERENT THEOREMS.  THAT IS A STRIKING AND
+      CITABLE OBSERVATION, AND IT STRENGTHENS B67 CONSIDERABLY. ***
+  W3. THE REFUTATION IS A COVERING ARGUMENT, NOT A CODE-STRUCTURE ARGUMENT.
+      err(C,z) >= Pr_u[d(u,C) <= z], and (13) is just inclusion–exclusion to
+      second order on Hamming balls.  *** NOTHING ABOUT REED–SOLOMON IS USED
+      BEYOND MDS-NESS (Lemma 3.13).  THEOREM 4.14 HOLDS FOR *EVERY* MDS CODE AT
+      THOSE PARAMETERS.  That is why §5 must restrict k and the shortfall to
+      Ω(n): the failure is a DEGENERATE-PARAMETER failure, not an RS failure. ***
+      Contrast [KKH26], whose failure is genuinely about the multiplicative
+      structure of F_p.  TWO REFUTATIONS OF THE SAME CONJECTURE FOR ENTIRELY
+      DIFFERENT REASONS — worth one sentence in related work.
+  W4. CONJECTURE 5.1's ρ, η > 0 RESTRICTION IS THE REASON THE ASYMPTOTIC
+      REFUTATIONS DO NOT BITE AT THE PRIZE'S MENU (action item B10).  The prize
+      fixes ρ ∈ {1/2,1/4,1/8,1/16} and n <= 2^40 with k <= 2^40 — relative rate
+      and shortfall both bounded below.  *** DG25 §5 IS THE PUBLISHED STATEMENT
+      OF EXACTLY THAT RESTRICTION, BY THE AUTHORS OF THE REFUTATION. ***
+  W5. AND QUOTE THEIR OWN CAVEAT WITH IT: "our confidence that Conjecture 5.1 is
+      true as written is RATHER LOW; we suspect that yet further restrictions on
+      q, η, ρ and n might be necessary."  *** PAIR WITH [Hab22] §3.6's "nothing
+      seems to contradict".  TWO CONSECUTIVE GENERATIONS OF THE SAME CONJECTURE,
+      BOTH DISCLAIMED IN PRINT BY THEIR OWN PROPOSERS.  [CGHLL26] Conjecture 1
+      is the third, and the first with a stated mechanism and a calibration
+      against a counterexample. ***
+  W6. §3.3's REFUSAL TO USE H_q IS A METHODOLOGICAL PRECEDENT WORTH CITING.
+      Every Elias-radius number in this corpus (TABLE_1, [FS25] Table 1,
+      [CGHLL26] Table 6) is an asymptotic H_q computation.  DG25 shows what it
+      costs to do the same work exactly, and the cost is four controllers and a
+      restricted regime.  If the paper computes anything at finite n, this is
+      the standard it will be held to — and the honest thing is to say which
+      quantities are asymptotic.
