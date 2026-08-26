@@ -12,9 +12,10 @@ ROLE    The first codes with proximity gaps EXCEEDING 1 - sqrt(R): folded RS,
         every family it reaches is either folded (bigger alphabet) or random
         (unstructured domain).  The unfolded RS code on a SMOOTH domain is
         exactly the gap left behind. ***
-STATUS  Abstract, §1 (Introduction, §1.1, §1.2) and *** §3 IN FULL (Defs 3.1-3.2,
-        Lemma 3.3, Thms 3.4-3.6, Remark 3.8, Cor 3.9) *** read.  §§2, 4, 5 proofs
-        not read.  FETCHED 2026-08-26.
+STATUS  Abstract, §1, *** §3 IN FULL *** (Defs 3.1-3.2, Lemma 3.3, Thms 3.4-3.6,
+        Remark 3.8, Cor 3.9), and *** §§4.1-4.2, 5.1-5.2 *** (Lemma 4.1, Remarks
+        4.2-4.3, Algorithms 1-2, Def 4.4, Thm 4.5, Def 5.1, Props 5.3-5.4) read.
+        §§4.3-4.4, 5.3-5.5 and §2 not read.  FETCHED 2026-08-26.
 LOCAL   refs/lit/_pdf/2025-2054.pdf   (March 2026 on the title page)
 
 --------------------------------------------------------------------------------
@@ -264,6 +265,91 @@ COROLLARY 3.9 (the combined statement).  Under (1) and (2) above and
 q > (L+1)^2 l, C has
     ( l, delta, ((t_2 - 1) L + a)/q, l/t_2 )  CORRELATED AGREEMENT,
     and ( l, delta, (l n L + a)/q )           MUTUAL CORRELATED AGREEMENT.
+
+--------------------------------------------------------------------------------
+5c. §§4-5 READ — PRUNING, AND WHY CURVE-DECODABILITY IS NOT A LOCAL PROPERTY
+    [ACTION ITEM C15, DISCHARGED]
+--------------------------------------------------------------------------------
+§4.1 DIMENSION BOUNDS.  LEMMA 4.1.  Let C be a tau-subspace-design additive code.
+For inputs L_1..L_n ⊆ Sigma with each L_i a LINEAR SPACE of dimension l_i, and
+r in N, the output list
+    { c in C : Delta(c, L_1 x ... x L_n) < 1 - tau(r) - (sum_i l_i)/(n r) }
+is contained in a LINEAR SPACE OF DIMENSION LESS THAN r.
+  *** THE KEY DIFFERENCE FROM ORDINARY LIST RECOVERY: the input lists are
+  LOW-DIMENSIONAL SUBSPACES, not small subsets.  "This observation that output
+  lists are contained in low dimensional spaces ... EVEN FOR LOW DIMENSIONAL
+  INPUTS AND NOT JUST SMALL INPUTS is crucial to us being able to leverage
+  techniques from the list decoding literature for proximity gaps." ***
+  PROOF (three lines).  Take r linearly independent codewords c^{(1)}..c^{(r)};
+  put B_j = {c^{(i)} : c^{(i)}_j in L_j}, A = span(c^{(1)}..c^{(r)}),
+  A_j = {c in A : c_j = 0}.  Then l_j + dim A_j >= |B_j|, and the SUBSPACE-DESIGN
+  PROPERTY gives  n r tau(r) + sum_j l_j >= sum_j (dim A_j + l_j) >= sum_j |B_j|.
+  So some c^{(i)} is far.
+REMARK 4.2: the proof natively gives the stronger AVERAGE-RADIUS
+  list-recoverability.
+REMARK 4.3 (worth knowing, and it names a reference this corpus lacks): "There
+  has been exciting progress on the list-recovery problem via a striking
+  connection to DISCRETE BRASCAMP-LIEB INEQUALITIES in [BCDZ25a] to get near
+  optimal list sizes for subspace-design codes.  They then use the framework of
+  [LMS25, BCDZ25b] to carry these optimal list bounds even to random linear and
+  random Reed-Solomon codes."
+
+§4.2 THE PRUNING ALGORITHMS.  A variation of [AHS25]'s list-decoding algorithm.
+    ALGORITHM 1  PRUNED(H, y):  H an affine space, y a received word;
+      H_i = {h in H : h_i = y_i}.  If dim H = 0 output the unique element; else
+      sample i ~ D(H,y) and recurse on H_i.
+    ALGORITHM 2  PRUNED(H):  H an affine space;  H_i = {h in H : h_i = 0}.
+      If dim H = 0 output the empty set; else sample i ~ D(H) and return
+      {i} ∪ PRUNED(H_i).
+  *** THE KEY CHANGE, STATED BY THE AUTHORS: "We make a key change in the above
+  algorithms to work ONLY ON LINEAR SPACES H and making the algorithm OBLIVIOUS
+  OF THE CODEWORD y and just to output a set S ⊆ [n]."  That obliviousness is
+  what lets the same randomness be reused along the whole line — the point §1.2
+  called "technically simple but conceptually powerful". ***
+  (Earlier pruning arguments: [KRSW23, Tam24], same structure but with the
+  UNIFORM distribution on coordinates; they work for general codes.)
+DEFINITION 4.4 (PINNED SUBSPACES).  H_S = {h in H : h_i = 0 for all i in S};
+  H_i for singletons.
+THEOREM 4.5 ([AHS25]-based pruning).  C a tau-subspace-design additive code,
+  H ⊆ C a linear space of dimension r, y in Sigma^n, and c in C ∩ H with
+  Delta(c,y) <= 1 - tau(r) - eps.  Then the set S output by PRUNED_eps satisfies
+      *** Pr_S[ c_i = y_i for all i in S  AND  dim H_S = 0 ]  >=  eps/(r + eps). ***
+  where D_eps(H) samples coordinate i with probability proportional to weights
+  w_i (w_i = 0 when H_i = H, etc.).
+
+§5 — AND HERE IS THE PART WORTH THE MOST.  The section opens by trying the
+obvious thing and reporting that it fails:
+  *** "Since we already know that all local profiles that are avoided by
+  subspace-design codes are also avoided by random linear and random
+  Reed-Solomon codes, IT IS ENTICING TO JUST CAST THE DEFINITION OF
+  CURVE-DECODABILITY AS A LOCAL PROFILE.  UNFORTUNATELY, AS FAR AS WE CAN TELL,
+  IT DOES NOT FIT THE CURRENT FRAMEWORK OF LOCAL PROFILES.  In particular,
+  current framework of local profiles Definition 2.26 require that all codewords
+  are PAIRWISE DISTINCT.  A direct casting as local profiles for us would require
+  the property of containment as 'no l+2 are all equal', i.e., we seem to need to
+  use a MORE GENERAL DEFINITION OF LOCAL PROPERTIES." ***
+  Their workaround: define V-DECODING, which CAN be cast as a local property, and
+  show it implies curve decoding with a loss.  *** "This conversion is QUITE
+  LOSSY FOR LARGE l and we view this as GOOD MOTIVATION TO REWORK THE LOCAL
+  PROPERTIES FRAMEWORK in an appropriately more general language.  But for
+  simplicity ... we have not attempted such a generalization in this version." ***
+
+DEFINITION 5.1 (V-DECODABLE).  C is (l, delta, a) V-decodable if for all
+u_0..u_l and all f : F_q -> C, whenever
+A = {alpha : Delta(sum_j u_j alpha^j, f(alpha)) <= delta} has |A| >= a, then FOR
+EVERY beta in F there exist codewords c_0..c_l and c'_0..c'_l such that the two
+codeword curves g_0(alpha) = sum_j c_j alpha^j and g_1(alpha) = sum_j c'_j alpha^j
+satisfy  (1) g_0(beta) = g_1(beta);  (2) S_b := {alpha in A : f(alpha) = g_b(alpha)}
+have |S_0|, |S_1| >= l+1 and |S_0 ∪ S_1| >= l+2.
+  INTERPRETATION the paper gives: if some degree-l codeword curve already matches
+  f at l+2 points of A, the conditions hold trivially.  "The more interesting
+  case is when no l+2 are on a single curve, then this definition says that FOR
+  ANY beta, THERE ARE TWO DISTINCT DEGREE-l CURVES passing through l+1 points of
+  f(A) AND ALSO INTERSECTING AT beta.  Since this property holds for all beta, we
+  can use this to get a degenerate curve as well if the field is large."
+PROPOSITION 5.3.  (l,delta,a,l+2) curve-decodable  ==>  (l,delta,a) V-decodable.
+PROPOSITION 5.4.  (l,delta,a) V-decodable  ==>  (l,delta,a,l+2) curve-decodable,
+  *** PROVIDED |F| > a^{2l+2} *** — the "quite lossy" conversion.
 
 --------------------------------------------------------------------------------
 6. RELATION TO THE_PROOF.md — and how to use it in the paper

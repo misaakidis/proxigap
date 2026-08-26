@@ -156,6 +156,90 @@ replacement, and it is worth reading closely:
     consequences E+ = E + Omega(n) transfer by [LMS25]'s comparison lemma.
 
 --------------------------------------------------------------------------------
+3c. §3 READ IN FULL — THE FORMAL STATEMENTS  [ACTION ITEM C17, DISCHARGED for §3]
+--------------------------------------------------------------------------------
+NOTATION.  l(a,b) = {a + alpha b : alpha in F_q} an AFFINE LINE in F_q^n;
+L(s_0,s_1) = {s_0 + alpha s_1} an AFFINE SYNDROME LINE in F_q^r;
+B_E the Hamming ball of radius E;  H_E = {Hx : wt(x) <= E} the SYNDROME BALL.
+
+LEMMA 3.1 (degenerate lines are harmless).  If dim span{s_0,s_1} <= 1 then
+|L ∩ H_E| in {0,1,q}.  So *** only dim span{s_0,s_1} = 2 can produce a bad line ***
+— everything after assumes nondegeneracy.
+
+LEMMA 3.2 (the counting principle, WITH ITS PROOF).  l = {a + alpha b}, b != 0,
+0 <= E <= E+ <= n.  If l is NOT contained in B_{E+}, then
+    *** |l ∩ B_E|  <=  (E+ + 1)/(E+ - E + 1). ***
+At E+ = E this reads: if l ⊄ B_E then |l ∩ B_E| <= E + 1.
+THE AUTHORS' OWN GLOSS, and it identifies the shared mechanism explicitly:
+  "Along an affine line a + alpha b, A FIXED COORDINATE CAN VANISH FOR AT MOST ONE
+  VALUE OF alpha.  Hence, if many elements on the line have small Hamming weight,
+  there must be many such coordinate-wise cancellations. ...  *** THIS IS THE
+  SAME BASIC IDEA USED IN THE EARLY d/3 PROXIMITY-GAP ARGUMENT OF [BSKS18]: at
+  each coordinate where two affine descriptions differ, at most one element on
+  the line can cancel the discrepancy. *** "
+PROOF: put T := supp(b), t := |supp(a) \ T|.  Then
+wt(a + alpha b) = t + wt(b) - |{i in T : a_i + alpha b_i = 0}|, and
+wt(b) = |T| = sum_{alpha} |{i in T : a_i + alpha b_i = 0}|.  Since l ⊄ B_{E+}
+there is alpha_0 with wt(a + alpha_0 b) > E+, so t + wt(b) >= E+ + 1.  Every
+a + alpha b in l ∩ B_E has |{i in T : a_i + alpha b_i = 0}| >= t + wt(b) - E, so
+    wt(b) >= |l ∩ B_E| (t + wt(b) - E),  hence  |l ∩ B_E| <= (t+wt(b))/(t+wt(b)-E),
+and x |-> x/(x-E) is decreasing for x > E with t + wt(b) >= E+ + 1.  QED
+*** THIS IS THE SAME LINEAR-FUNCTIONAL OBSERVATION AS [AHIV17]/[Hab25] LEMMA 1
+AND [GG25] LEMMA 3.3, NOW STATED IN THE WEIGHT COORDINATE.  Four papers, one
+mechanism — and YZ26 is the one that says so out loud. ***
+
+THEOREM 3.3 (SLACK IS NECESSARY).  For integers 1 <= K <= E+1 < n with K < q and
+pairwise distinct alpha_1..alpha_K, there exist x_1, x_2 in F_q^n with
+wt(x_1 + alpha_j x_2) = E for every j in [K] and wt(x_1 + alpha x_2) = E+1 for
+every other alpha.  Consequently for every linear code with d(C) >= 2E + 2, the
+syndrome line L = {Hx_1 + alpha Hx_2} has |L ∩ H_E| >= K and L ⊄ H_E — so
+*** L VIOLATES THE STRONG (E, E, (K-1)/q) PROXIMITY-GAP CONCLUSION. ***
+  I.e. AT ZERO SLACK (E+ = E) ONE CANNOT DO BETTER THAN ERROR ~ E/q.
+  *** THIS IS [ABF26] LEMMA 4.16's LINEAR FLOOR AND [BCIKS20] REMARK 1.1(c)'s
+  SHARPNESS WITNESS, RE-DERIVED IN SYNDROME LANGUAGE.  Note the hypothesis
+  d(C) >= 2E+2, i.e. E below the unique-decoding radius. ***
+  The paper adds (via Appendix A) that for constant-size alphabets a POSITIVE
+  SLACK E+ > E is NECESSARY for the proximity-gap property.
+
+DEFINITION 3.4 (WITNESS MATRIX).  For a nondegenerate affine syndrome line
+L = {s_0 + alpha s_1} and pairwise distinct alpha_1..alpha_K, a matrix
+X = [x_1|...|x_K] in F_q^{n x K} is an E-WITNESS MATRIX for (L; alpha_1..alpha_K) if
+    H x_j = s_0 + alpha_j s_1   and   wt(x_j) <= E   for every j in [K].
+
+*** THEOREM 3.5 — THE RANK-REDUCTION LEMMA, PROVED. ***  Let d(C) >= d,
+0 < E < d, gamma := (d-E)/d.  Given an E-witness matrix X of rank t:
+  SETUP.  With u := (1,...,1), v := (alpha_1,...,alpha_K), one has
+    Y := HX = s_0 u^T + s_1 v^T,  Row(Y) = span{u,v} ⊆ Row(X).
+    Extend {u,v} to a basis u, v, w_3, ..., w_t of Row(X) and write
+        X = a u^T + b v^T + sum_{l=3}^{t} c_l w_l^T.
+    From HX = Y and linear independence:
+        *** H a = s_0,   H b = s_1,   H c_l = 0  (l = 3..t)
+        — SO EVERY c_l IS A CODEWORD. ***
+  THE PIGEONHOLE.  Assume c_t != 0 (else rank <= t-1 already).  Put S := supp(c_t),
+    so |S| = wt(c_t) >= d.  Each column has weight <= E, hence at least |S| - E
+    ZERO coordinates inside S.  Therefore there is h in S with
+        |{ j in [K] : (x_j)_h = 0 }|  >=  K (|S| - E)/|S|  >=  K (d-E)/d  =  K gamma.
+  THE ELIMINATION.  Let J be that set of columns.  For j in J, since (x_j)_h = 0
+    and (c_t)_h != 0, solve for (w_t)_j and substitute; every x_j (j in J) becomes
+        x_j = a' + alpha_j b' + sum_{l=3}^{t-1} (w_l)_j c'_l,
+        a'  := a - (a_h/(c_t)_h) c_t,   b' := b - (b_h/(c_t)_h) c_t,
+        c'_l := c_l - ((c_l)_h/(c_t)_h) c_t.
+    Hence rank(X_J) <= t - 1.  And because H c_t = 0, one still has H a' = s_0,
+    H b' = s_1, H c'_l = 0, and the columns still have weight <= E — *** SO X_J
+    IS STILL AN E-WITNESS MATRIX FOR THE SAME SYNDROME LINE L. ***
+
+COROLLARY 3.6 (iterate to the terminal case).  If rank(X) = t >= 2 there is
+J ⊆ [K] with |J| >= K gamma^{t-2} and vectors ã, b̃ (b̃ != 0) such that for all
+j in J,  x_j = ã + alpha_j b̃,  H ã = s_0,  H b̃ = s_1.
+*** THE SURVIVING WITNESSES LIE ON AN ACTUAL AFFINE LINE l̃ = {ã + alpha b̃} IN
+MESSAGE SPACE, WITH l̃ H = L.  THAT IS THE TERMINAL CASE. ***
+
+THEOREM 3.7 combines Cor 3.6 with Lemma 3.2's cap
+B_{E,E+} := floor( (E+ + 1)/(E+ - E + 1) ): if K gamma^{t-2} > B_{E,E+} the line
+cannot be bad, so a bad line forces rank t to be large — and §3's probabilistic
+step then kills large-rank witnesses under a random H.
+
+--------------------------------------------------------------------------------
 4. RESULTS
 --------------------------------------------------------------------------------
 RANDOM LINEAR CODES (random parity-check-matrix model), for AFFINE LINES, AFFINE
@@ -236,12 +320,11 @@ BEYOND THE REGIMES CURRENTLY ACCESSIBLE THROUGH LIST DECODING."
   L4. The last step for random RS is [LMS25]'s local-profile theorem — an
       imported probabilistic input, so the proof is not list-decoding-free ALL
       the way down for the RS case; it is free of list decoding as the ENGINE.
-  L5. §1.2's OVERVIEW of the machinery is now read in full (§3b above), including
-      the syndrome reformulation, the witness matrix, the rank-reduction lemma
-      with its K(d-E)/d shrinkage, Lemma 3.2's rank-2 cap B_{E,E+}, and the
-      local-profile substitution.  STILL UNREAD: the formal statements and proofs
-      in §§3-6 (Lemma 3.2 itself, the rank-reduction theorems of §§4-5, and
-      Lemmas 6.4/6.5 and Theorem 6.6).  See ACTION_ITEMS C17.
+  L5. §1.2's overview AND §3's formal statements and proofs (Lemmas 3.1, 3.2,
+      Thm 3.3, Def 3.4, Thm 3.5, Cor 3.6, Thm 3.7) are now read — §§3b, 3c above.
+      STILL UNREAD: §4 (affine spaces), §5 (curves), §6 (the random-RS
+      local-profile step, Lemmas 6.4/6.5, Thm 6.6), and Appendix A.
+      See ACTION_ITEMS C22.
   L6. The rank-reduction lemma's shrinkage factor (d-E)/d degrades as E -> d.
       Since E = rho n and d ~ (1-R)n, at rho -> 1-R the factor -> 0 and iterating
       t-2 times costs ((d-E)/d)^{t-2}.  *** THAT IS WHERE THE eps-LOSS COMES
@@ -298,6 +381,17 @@ IT SHOULD BE CITED IN THE INTRODUCTION, NOT BURIED IN RELATED WORK. ***
      corner V = X^a + c, a torsor t*mu_a.  AND §2¾'s rank dichotomy
      (rank 0 = good, rank 1 = exactly one bad challenge) IS THE RANK-2 TERMINAL
      ANALYSIS DONE EXACTLY RATHER THAN BOUNDED. ***
+     AND THE MECHANISMS ARE NOW COMPARABLE IN DETAIL, WHICH IS BETTER THAN AN
+     ANALOGY.  [YZ26] Thm 3.5 reduces rank by SUBTRACTING A MULTIPLE OF A
+     CODEWORD (each c_l in the row decomposition satisfies H c_l = 0), choosing
+     the pivot coordinate h inside supp(c_t) by pigeonhole — so the step is
+     "move within the code and kill one basis direction", and it costs the factor
+     gamma = (d-E)/d because a weight-<= E column has >= |S| - E zeros in a
+     weight->= d support.  THE_PROOF §5 instead reduces MASS by FOLDING, keeping
+     full row rank via Res != 0, and §7 charges the carry against slack.  *** ONE
+     REDUCES RANK AT A COST SET BY THE CODE'S DISTANCE; THE OTHER REDUCES SLACK
+     AT A COST SET BY THE FOLD.  Stating the two side by side is the sharpest way
+     to say what is different, and it is checkable line by line. ***
      Note also the shrinkage factors: [YZ26] pays (d-E)/d per step, which -> 0 as
      rho -> 1-R, and that is where its eps-loss comes from (L6).  THE_PROOF's
      fold pays a factor 1/2 per step (§10: "the telescope's counting operator has
