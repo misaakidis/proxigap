@@ -1,0 +1,59 @@
+================================================================================
+[ZCF24]  Zeilberger, Chen, Fisch — BASEFOLD: EFFICIENT FIELD-AGNOSTIC POLYNOMIAL
+         COMMITMENT SCHEMES FROM FOLDABLE CODES
+================================================================================
+TIER 3 — Spine A (second ring).  Application context, not a coding theorem.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2023-1705.pdf   (CRYPTO 2024; PDF dated 10 July 2026)
+
+BIB
+  @inproceedings{ZCF24,
+    author = {Hadas Zeilberger and Binyi Chen and Ben Fisch},
+    title  = {{BaseFold}: Efficient Field-Agnostic Polynomial Commitment Schemes
+              from Foldable Codes},
+    booktitle = {CRYPTO 2024}, year = {2024},
+    note = {Cryptology ePrint Archive, Paper 2023/1705},
+  }
+  Cited as [ZCF23] in some papers (the ePrint year) and [ZCF24] in others (the
+  conference year).  Same paper.
+
+WHAT IT DOES
+  A field-agnostic multilinear PCS with O(log^2 n) verifier cost and O(n log n)
+  prover time.  Two ingredients: (i) a generalisation of the FRI IOPP that works
+  over any FOLDABLE linear code in linear time — foldability being the second
+  property of RS codes over FFT-friendly fields that FRI exploits, alongside
+  O(n log n) encoding; (ii) RANDOM FOLDABLE CODES, a family of punctured
+  Reed-Muller codes with tight minimum-distance bounds, foldable and
+  O(n log n)-encodable over ANY sufficiently large field.  The PCS interleaves
+  the IOPP with the classical sumcheck protocol.
+  2-3x faster than prior multilinear PCS from FRI over the same field.
+
+WHY IT APPEARS IN THIS LITERATURE
+  * *** IT IS WHERE MCA WAS FIRST FOUND TO BE NECESSARY. ***  [Hab25] §1: MCA
+    "was first considered useful in the soundness analysis of Basefold [ZCF23],
+    for which Zeilberger, Chen and Fisch observed that it holds for general
+    linear codes up to theta = delta/3."
+  * [ABF26] Remark 6.7: the pattern of needing MUTUAL (not plain) CA "appears in
+    BaseFold [ZCF24; Zei24; Hab24] and WHIR [ACFY25]" — plain CA proves the words
+    are close to SOME codewords but does not let one prove properties of the
+    encoded MESSAGES.
+  * Its proof-size gap (relative to univariate counterparts) is what [Zei24]
+    closes and what [Hab24] analyses in the list-decoding regime.
+  * *** FOLDABILITY as an abstract property is the operational content of
+    "smoothness". ***
+
+LIMITATIONS
+  L1. Not a coding-theoretic result about RS codes; the codes it introduces are
+      random foldable codes, a different family.
+  L2. Its own MCA bound is delta/3, long superseded.
+  L3. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * *** CITE IT WHEN INTRODUCING THE FOLD. ***  THE_PROOF §2½ opens with
+    "Smoothness means the fold exists" and §5 is entirely about what the fold
+    preserves.  BaseFold is the paper that isolated FOLDABILITY as the property,
+    and [BCIKS20] Claim 8.1 is the RS instance.  Together they say that §5's
+    object is the field's object.
+  * Cite it in Remark 6.7's company when explaining why MUTUAL CA is the right
+    notion — the practical origin of the requirement is more persuasive than the
+    definitional one.
