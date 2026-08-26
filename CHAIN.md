@@ -3094,6 +3094,36 @@ known solutions = cyclotomic units + torsion (mass ≤ 3, B153(iii)) — exactly
 faithfully mod every admissible split prime for every odd `j` ⟹
 > ### **a TIV-free prime exhibits no odd-`j` window, for every odd `j`** — dirty by good reduction, clean by incompressibility, whose violations are char-0 TIVs. Safety's conditional final form: MCA at `δ*` modulo orbit incompressibility (char 0) + TIV-freeness (the named prime) — two faces of one injectivity. ⟨R552⟩
 
+**B156 · CORRECTION: the weight floor (B154(iii)/B155(iv)) is FALSE as stated — ambiguous ternary
+encodings include the CIRCULAR/PROUHET family; the corrected classification; Sierpiński → Hilbert**
+`[P as marked]` *(R553; all checks pass)*
+**(i) COUNTEREXAMPLE** `[P]`: `x = (1−ζ)(1+ζ²) = 1 − ζ + ζ² − ζ³` — ternary weight 4,
+`(x) = 𝔮³ = (σ₃x)` (σ₃ fixes 𝔮; equal-valuation 𝔮-powers are equal ⟹ ratio is a unit, trivially
+for EVERY pure-𝔮 ternary vector), configuration non-affine (difference multisets differ). B154(iii)
+and B155(iv) as stated are REFUTED; all `[P]` items of B153–B155 stand (the floor was conjectural);
+the odd-`j` residues re-open into (iii).
+**(ii) The counterexamples are the CIRCULAR/PROUHET family**: ternary products `∏(1−ζ^{c_i})` =
+±1-weighted subset sums = Prouhet–Thue–Morse configurations = the ⟨2⟩-tower's own torsion (R431's
+Prouhet rigidity family). **Two torsion families, one per tower**: ⟨3⟩-affine (mass ≤ 3, B153(iii))
+and ⟨2⟩-circular (any weight). "Sporadics = torsion" survives with torsion meaning both towers.
+**(iii) Corrected classification** `[P as marked]`: `(x)` ambiguous ternary weight `m` ⟹
+`(x) = 𝔟𝔮^e` with: **(a)** `[P]` every odd `p | N(𝔟)` has `p ≤ m` (`p^d | N(x)`, Parseval exact
+`Σ|σx|² = φ(n)m` + AM-GM `|N(x)| ≤ m^{φ(n)/2}` — R534's banked move); **(b)** `[P structure]` for
+`3 ∉ ⟨p⟩`: `𝔭 | x` forces the `m`-sparse reduction to vanish on the FULL ⟨3⟩-orbit of a primitive
+root — `n/4` distinct zeros vs `m ≤ n/4` coefficients (pair-free capacity!) ⟹ the ⟨3⟩-MOORE matrix
+`(ω^{3^tc_l})` must be rank-deficient; full rank (per-prime finite; = char-`p` Gauss-sum
+nonvanishing over ⟨3⟩) excludes `p`; **(c)** `[P]` at `p = 3` and 3-covered primes the orbit
+conditions are FROBENIUS-FREE (`f³ ≡ f(X³) mod 3` for ternary `f`) — the tower's own prime is
+cheap; **(d)** pure-𝔮 = the circular family, unconditionally ambiguous.
+> ### Corrected target: the odd-`j` residue closes iff the machine's SPECIFIC cofactors (`ε = e_1(πU) − e_2`, `R_A/R_B`, `u_A − ζ_hu_B = N(s)`) cannot be realized by **circular or small-`𝔟` sheets** at the surviving masses — structured and finite-flavoured, no longer an abstract unit question.
+
+**(iv) Sierpiński → Hilbert placed**: `ℤ[ζ]/𝔮^h ≅ 𝔽₂[w]/(w^h)` as RINGS; digit stream of a ternary
+encoding = the SUBSET-ZETA (Sierpiński) transform of its support, an involution mod 2 (digit-
+bijective = Hilbert behaviour = B135); `σ₃` = the substitution automaton `w ↦ w + w² + w³` (the
+CA); the circular family = the Sierpiński curve's self-touching set; ambiguity at `p` needs
+3-coverage or a Gauss-sum vanishing — **"Sierpiński becomes Hilbert at a TIV-free prime"**, made
+precise. ⟨R553⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
