@@ -1,0 +1,236 @@
+================================================================================
+[YZ25]  Yuan, Zhu — LIST DECODING OF REED-SOLOMON CODES AND FOLDED REED-SOLOMON
+        CODES OVER GALOIS RING
+================================================================================
+TIER 1 — Spine A (method), and the ONLY published p-adic-tree argument in the
+        list-decoding literature.
+ROLE    *** THE NEAREST PUBLISHED NEIGHBOUR OF THE PROGRAM'S "DIGITAL" FRAMING,
+        AND IT IS BY THE SAME AUTHOR PAIR AS [YZ26] — the paper this corpus
+        already calls "the closest methodological neighbour of the safety half
+        anywhere in the field."  Section 7 organises a bad list by a P-ADIC
+        CONGRUENCE TREE, passes each internal node to a RESIDUAL FRS INSTANCE
+        OVER THE RESIDUE FIELD, applies a finite-field lemma locally, and
+        recombines with a tree decomposition identity plus a tree threshold
+        inequality.  That is the SHAPE of the carry tree + digital theorem +
+        census recursion, in a different place.  Any novelty claim about the
+        2-adic chart must be stated against this paper. ***
+        *** ADDED 2026-08-26, after the main review.  Located by web search
+        while auditing the novelty of the digital framing; MISSED by the
+        original sweep, which had no Galois-ring query. ***
+STATUS  READ: abstract, §1 (intro, related work, contributions), §1.2's
+        statements, §7 IN FULL (Alg. 6, Defs/Lemmas 7.1-7.11), Appendix 8.1
+        (Johnson over Galois rings).  NOT READ: §§2.2-6 proofs (GS extension,
+        Gur11 framework, the O(1/eps^2) algorithmic bound).
+        Local copy: _pdf/yz25_2511.04135.pdf (39 pp).
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{YZ25,
+  author       = {Chen Yuan and Ruiqi Zhu},
+  title        = {List Decoding of Reed--Solomon Codes and Folded
+                  Reed--Solomon Codes Over Galois Ring},
+  howpublished = {arXiv:2511.04135},
+  year         = {2025},
+  note         = {v1 6 Nov 2025; v2 13 May 2026},
+}
+*** IDENTITY — CHECKED, AND THEY ARE TWO DIFFERENT PAPERS.  The overlapping
+dates invite the opposite conclusion, so the check is recorded here:
+
+      [YZ25] arXiv 2511.04135v2, 13 May 2026, 39 pp
+             "List Decoding of RS and Folded RS Codes Over Galois Ring"
+      [YZ26] arXiv 2605.07595v2, 10 Jul 2026, 45 pp
+             "A Syndrome-Space Approach to Proximity Gaps and Correlated
+              Agreement for Random Linear Codes and Random RS Codes"
+
+Distinct arXiv identifiers (arXiv never renumbers), distinct titles, distinct
+lengths, distinct file digests, distinct subjects — Galois-ring LIST DECODING
+versus random-code PROXIMITY GAPS.  NOT a v1/v2 of one work.
+
+AND NEITHER CITES THE OTHER: "syndrome" does not occur in [YZ25]; "Galois" and
+"2511.04135" do not occur in [YZ26].  *** The same two authors produced a
+p-adic-tree list-decoding paper and a syndrome-space proximity-gap paper eight
+months apart and cross-referenced neither.  Worth knowing before writing a
+related-work sentence that assumes one builds on the other — it does not. ***
+
+Same authors throughout (Chen Yuan, Ruiqi Zhu, Shanghai Jiao Tong University),
+so do not describe the two as "independent" confirmations of anything. ***
+
+--------------------------------------------------------------------------------
+2. WHAT IT PROVES
+--------------------------------------------------------------------------------
+Setting: RS and folded RS codes over a GALOIS RING GR(p^a, l) = Z_{p^a}[x]/(h(x)),
+residue field F_{p^l}.  Elements carry a p-adic digit expansion
+c = b_0 + b_1 p + ... + b_{a-1} p^{a-1} with b_i in the Teichmuller set
+{0, 1, gamma, ..., gamma^{p^l - 2}}.
+
+  (1) Sec 4 — GURUSWAMI-SUDAN OVER GALOIS RINGS.  Via unique quasi-prime
+      factorisation: for f in GR(p^a,l)[x] with p not dividing f, the reduction
+      mod p factors over F_{p^l} and lifts, and every linear factor has the form
+      x - gamma with gamma = c_i + h * p^{ceil(a/l_i)}.  Rate-r RS codes over
+      GR(p^a,l) are list decodable up to 1 - sqrt(r) — the Johnson bound.
+  (2) Sec 5 — FRS over Galois rings via [Gur11]'s linear-algebraic framework;
+      list decoding radius reaches the Singleton bound, list of polynomial size.
+  (3) Sec 6 — ALGORITHMIC list size O(1/eps^2), extending [Sri25], by bounding
+      the intersection of the code with a free module of rank <= s-1.
+  (4) Sec 7 — COMBINATORIAL, and the section that matters here.  For every
+      1 <= L <= m, the m-folded RS code over GR(p^a,l) is
+          ( (L/(L+1)) (1 - mR/(m-L+1)), L )   AVERAGE-RADIUS list decodable,
+      giving (1 - R - eps, O(1/eps)) at L = Theta(1/eps), m = Theta(1/eps^2).
+      *** The authors state plainly that this is NOT a straightforward extension
+      of [CZ25] from finite fields: "instead, we develop a more delicate
+      tree-based argument that exploits the p-adic congruence structure of
+      Galois rings." ***
+  (5) Appendix 8.1 — an "ALPHABET-FREE JOHNSON BOUND" (Thm 8.2) for any code
+      over GR(p^a,l), proved from the Zarankiewicz theorem (Lemma 8.1).  Worth
+      noting: it needs nothing about the alphabet, exactly like [HLP24] App. A.
+
+MOTIVATION IS OURS.  The paper's stated driver is the PROXIMITY GAP for codes
+over Galois rings, for ZK systems over Z_{2^k} — Rinocchio [GNS23], the
+polynomial commitments of [JLX+25], transparent SNARKs over Galois rings
+[WZD25] extending Brakedown [GLS+23].  It records that the state of the art for
+RS over Galois rings is a proximity gap of only (1-r)/2 [JLX+25], i.e. unique
+decoding, versus 1 - sqrt(r) over finite fields [BCIKS20].
+
+--------------------------------------------------------------------------------
+3. THE MECHANISM — the p-adic congruence tree (Sec 7)
+--------------------------------------------------------------------------------
+ALGORITHM 6.  Input: pairwise distinct f_0, ..., f_L in GR(p^a,l)[X]_{<k} (the
+bad list).  Pi_0 := {{0,...,L}} is the root.  For r = 0, ..., a-1, refine
+Pi_r -> Pi_{r+1} by
+        s, t in the same child   <=>   f_s == f_t  (mod p^{r+1}).
+Level-r vertices are the classes of Pi_r; children of C are the classes of
+Pi_{r+1} inside C.  Since the f's are pairwise distinct, Pi_a is discrete, so the
+LEAVES ARE SINGLETONS.  Unary nodes occur and are kept explicitly.
+
+DEF 7.5 — THE LOCAL RESIDUAL POLYNOMIAL.  For a child D of an internal node C at
+level r, with representatives t_D, t_C:
+        g_D(X) := ( f_{t_D}(X) - f_{t_C}(X) ) / p^r   (mod p)   in F_{p^l}[X]_{<k}.
+LEMMA 7.6.  g_D is well defined; {g_D : D in ch(C)} are PAIRWISE DISTINCT; and
+the rescaled received word y'[i] := (y[i] - f_{t_C}[i]) / p^r (mod p) is well
+defined with g_D[i] = y'[i].
+    *** DIVIDING BY p^r IS THE WHOLE TRICK: one p-adic digit of separation
+    becomes a full finite-field instance at the residue field. ***
+
+LEMMA 7.7 — THE LOCAL BOUND.  |ch(C)| = 1 => W(C) = 0.  |ch(C)| >= 2 =>
+        W(C) < ( |ch(C)| - 1 ) k / ( m - |ch(C)| + 2 ),
+by applying the FINITE-FIELD lemma ([CZ25] Lemma 2.15, restated here as Lemma
+7.3 / Cor 7.4) to {g_D} and y' AT THAT NODE.
+
+LEMMA 7.9 — TREE DECOMPOSITION IDENTITY.  W = sum over C in Int(T) of W(C).
+Proof is a leaf-count identity on the minimal subtree spanned by e_i, by
+induction on height.
+
+LEMMA 7.10 — TREE THRESHOLD INEQUALITY.  For any rooted tree with L+1 leaves,
+        sum_{C in Int(T)} ( |ch(C)| - 1 ) / ( m - |ch(C)| + 2 )  <=  L / (m - L + 1).
+Proof: psi(x) := x/(m+1-x) is SUPERADDITIVE on [0,m], then induct on the number
+of leaves.  *** THIS IS THE REUSABLE PIECE — see Sec 4. ***
+
+THM 7.1, assembled: Lemma 7.2 gives the global lower bound W >= Lk/(m-L+1) from
+the failure of average-radius list decodability; Lemmas 7.7 + 7.9 + 7.10 give
+W < Lk/(m-L+1); contradiction, so no bad list exists.
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE PROGRAM — and what it does and does not cost us
+--------------------------------------------------------------------------------
+R1. *** THE TWO TREES ARE DIFFERENT OBJECTS AT DIFFERENT PLACES.  Tabulate it
+    before claiming novelty. ***
+
+      axis                | [YZ25] congruence tree      | our carry tree
+      --------------------|-----------------------------|---------------------------
+      tree is on          | the BAD LIST (codewords)    | the CONFIGURATION (error
+                          |                             | support / addresses)
+      the place           | p in the ALPHABET GR(p^a,l);| q | 2 in Z[zeta_n], the
+                          | p is the alphabet's char    | DOMAIN's coefficient ring.
+                          |                             | Alphabet is a prime field
+                          |                             | F_p, and 2 is unrelated to p
+      refinement step     | congruence mod p^{r+1}      | antipodal fold x -> x^2;
+                          |                             | addresses shift left
+      what a node yields  | a residual FRS instance     | the SAME problem one level
+                          | over F_{p^l}                | down, half the mass
+      role of the p-adics | a REDUCTION DEVICE, to get  | where the mathematics
+                          | back to finite fields where | happens: Lucas EMPTIES
+                          | results already exist       | families outright
+      recombination       | tree decomposition identity | census recursion over strata
+                          | + threshold inequality      |
+      direction           | upper bound on list size    | both halves
+
+R2. *** WHAT THIS COSTS THE NOVELTY CLAIM, EXACTLY — NARROW IT, DO NOT DROP IT.
+    The claim "nobody in this literature organises a coding-theoretic argument
+    by a p-adic digit tree, recursing to the residue field" IS NO LONGER TRUE.
+    Someone does, and it is the same author pair as our nearest methodological
+    neighbour.  WHAT SURVIVES: nobody works at a prime ABOVE 2 IN THE CYCLOTOMIC
+    RING OF THE EVALUATION DOMAIN while the code itself is over a prime field.
+    The PLACE is still ours; the SHAPE is not unprecedented, and a referee who
+    knows this paper will say so.  State the distinction ourselves, first. ***
+
+R3. THE DIGITAL THEOREM IS UNAFFECTED.  [YZ25] has no analogue of
+    e_j(T) == C(m,j) (mod q).  Its residue-field step is "apply a known
+    finite-field lemma at this node"; ours is "the family is EMPTY, by Lucas,
+    with no computation and no prime."  Killing families outright has no
+    counterpart here.  Likewise §3's resultant FACTORISATION (versus [KKH26]'s
+    resultant BOUND) is a different subject and is untouched.
+
+R4. *** THE BORROWABLE TECHNIQUE, AND IT LANDS ON AN OPEN ITEM.  Lemma 7.9 +
+    Lemma 7.10 are exactly the shape CHAIN_PAPER item 68's (E3) asks for:
+    "census(n) = orbit-count(n) + f(census(n/2))", a closed recursion over the
+    tree rather than an enumeration.  Their route is (i) a PER-NODE bound, (ii)
+    an exact decomposition identity summing node weights to the global weight,
+    (iii) a purely combinatorial threshold inequality over all rooted trees with
+    L+1 leaves, proved from SUPERADDITIVITY of psi(x) = x/(m+1-x) plus induction
+    on leaves.  Step (iii) is generic — it knows nothing about codes — and it is
+    LOSSY, which is precisely what item 69 says suffices for THE CENSUS ("at an
+    odd rung this target carries ~60 bits of head-room, so LOSSY SUFFICES").
+    WORTH A SERIOUS ATTEMPT ON THE WIDE-STRATUM SPREAD. ***
+
+R5. IT ALSO CONFIRMS THE COMMERCIAL FRAME.  The paper's motivation is the
+    proximity gap for ring-based ZK, and it records that RS over Galois rings
+    sits at (1-r)/2 — unique decoding — while finite fields have 1 - sqrt(r).
+    Same driver as the prize, one algebraic step sideways.  Useful for the
+    introduction's "who needs this" paragraph, and it is a THIRD-PARTY statement.
+
+R6. APPENDIX 8.2 IS ANOTHER "FREE RIDE" DATA POINT.  The Johnson bound transfers
+    to Galois rings because its proof (Zarankiewicz) assumes nothing about the
+    alphabet — the same observation [HLP24] App. A makes for circle codes, and
+    the same warning applies to us: A SMOOTHNESS-EXPLOITING RESULT GETS NO SUCH
+    FREE RIDE.  Two independent instances of that pattern now; say it once.
+
+--------------------------------------------------------------------------------
+5. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. NOT ABOUT PRIME FIELDS.  Everything is over GR(p^a,l); at a = 1 it
+      degenerates to the finite field F_{p^l} and the tree is trivial (one
+      level).  The prize's domain is a 2-power coset of a PRIME field, so no
+      statement transfers directly.
+  L2. THE TREE DEPTH IS a, THE RING'S p-ADIC LENGTH — a small constant fixed by
+      the alphabet.  Our tree depth is log_2 n, set by the domain.  Their
+      threshold inequality is over trees with L+1 leaves and does not care about
+      depth; ours would need the depth-graded version.  DO NOT ASSUME LEMMA 7.10
+      TRANSFERS WITHOUT CHECKING THE GRADING.
+  L3. ITS BOUND IS AVERAGE-RADIUS, and the constant is O(1/eps) only in that
+      sense; the algorithmic bound is O(1/eps^2).  Quote which one.
+  L4. NO PROXIMITY GAP OR CORRELATED AGREEMENT IS PROVED HERE — only list
+      decoding.  The proximity gap over Galois rings remains at [JLX+25]'s
+      (1-r)/2.  Do not cite this paper for a CA statement.
+  L5. §§2.2-6 NOT READ.  Do not quote a numbered statement from them.
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  yz26_syndrome_space_approach.txt        (SAME AUTHORS — read the two together)
+  bciks20_proximity_gaps_rs.txt           (the 1 - sqrt(r) they compare against)
+  hlp24_circle_starks.txt                 (the other "free ride" appendix)
+  lucas1878_binomial_congruence.txt       (our residue-field step; theirs is a
+                                           lemma call, ours is an emptiness thm)
+  folded_rs_subspace_designs_multiplicity.txt   ([Gur11], [Sri25], [CZ25])
+  eli57_johnson62_the_classical_radii.txt (Appendix 8.2's alphabet-free Johnson)
+
+NOT YET IN THE CORPUS, cited here and plausibly relevant to the ring layer:
+  [JLX+25] Jia, Li, Xing, Yao, Yuan — polynomial commitments for Galois rings,
+           SNARKs over Z_{2^k}, CRYPTO 2025.  *** Carries the (1-r)/2 proximity
+           gap over Galois rings; the direct ring-side analogue of the prize's
+           question.  Note Chen Yuan is an author of this too. ***
+  [WZD25]  Wei, Zhang, Deng — transparent SNARKs over Galois rings, PKC 2025.
+  [GNS23]  Ganesh, Nitulescu, Soria-Vazquez — Rinocchio, J. Cryptol. 36(4).
+  [CZ25]   Chen, Zhang — explicit folded RS achieving relaxed generalized
+           Singleton, STOC 2025.  (Lemma 2.15 is the local lemma Sec 7 calls.)

@@ -2592,6 +2592,44 @@ new here: the **norm mechanism** (B137), the **small-subgroup + smoothing diagno
 B137 reports accident counts erratic against the same heuristic — different quantities, but to be
 reconciled before either is quoted. ⟨R538⟩
 
+**B142 · The rigidity route: envelope by slack, interior by cascade — plus a slack-law
+correction** `[P for (i)-(iv); one correction against banked measurement]` *(the R513 line resumed;
+handoff at `notes/HANDOFF_THE_RIGIDITY_ROUTE_20260826.md`)*
+**(i) The `j = 1` pencil closes with no Lucas.** Antipodal pairs cancel in `e_1`, so
+`e_1(T) = e_1(U)`; by `ker = (x^h+1)` a vanishing sum of distinct domain points is a union of
+antipodal pairs, so `e_1(T) = 0 ⟹ U = ∅` — **pinned**, and `A ≡ 1` reproduces the same window at
+index 1 one level down, so pinned at *every* level. Re-proves `τ(1) ⟹ max t = 0` by antichain
+rather than B71's descend-then-Lucas.
+**(ii) The `t = 2` theorem — B70's measurement is FORCED.** `|U| = 4` pair-free ⟹
+`ε_3 = ε_4σ_{−1}(ε_1)`, `ε_4 ∈ μ_n`; the condition `ε_1g_i + ε_3g_{i−1} = 0` plus `ε_1 ≠ 0`
+(antichain) gives on norms
+> ### `|N(g_i)| = |N(g_{i−1})|`, and at the bottom window (`g_0 = 1`) **the level-down `e_1` is a unit**.
+
+Predicts B70's split exactly: `G` self-inversive with `p = |P̄| = 5`, so `j = 7 ↔ i = 3` pairs
+`g_3,g_2` with `3+2 = p` — **automatic** (299,648, "no constraint") — while `j = 3 ↔ i = 1` pairs
+`g_1,g_0`, `1+0 ≠ p` — a **cut** (6,528, *all* with `e_1` a unit, 0 exceptions). Digital half
+consistent and needed: `|P̄| = 5` odd ⟹ `e_1(P̄) ≡ 1 mod 𝔮`.
+**(iii) The `t = 3` boundary, with its mechanism.** `B` has `t` coefficients and reciprocity pairs
+`ε_r ↔ ε_{2t−r}`: **`t` even ⟹ all paired (a constraint); `t` odd ⟹ `ε_t` self-paired (a free
+twisted-real direction).** At `t = 3` the norm move is a **tautology** (`ε_1g_1 = ε_5σ_{−1}(g_1)`
+*is* `ε_3`'s self-conjugacy), and digit 1 is blind (`C(6,1) = 6`, `C(6,3) = 20` both even). So from
+`t = 3` the kill is **genuinely digital, digit 2 onward** — B71's statement, reached from the other
+side.
+**(iv) A pencil-free ceiling.** A free step gives `σ′ = (σ−u)/2 = σ/2 − t`, so overshoot forces
+> ### `t ≤ σ/2 = (m−a)/2` — no pencil dependence, no binomial.
+
+At `n = 32`, rung 2, rate ½ this is `t ≤ 6` = **exactly** B69's exhaustive maximum, attained at the
+equator. **Division of labour:** rigidity sets the envelope `(m−a)/2`, the cascade carves the
+pencil-dependent `2^{τ(j)}−2` inside it, and *the equator is where the two coincide* — so the
+cascade is **not** eliminable.
+**(v) CORRECTION — `THE_PROOF.md` §6/§7 double-count the carry.** `σ′ = σ/2 − u` with `u = |U|`
+predicts `max t = 3` at `n = 32`; B69 measures **6**. The consistent law is `σ′ = σ/2 − t`,
+`t = |U|/2`. B136's dichotomy is unaffected, but **§9's "free steps land corner-early ⟹ `O(1)` dust
+per bracket" was derived at the wrong decay rate and the staircase exponent must be re-derived.**
+**Open, in this route's terms:** the horizon corner (item 49b's middle — `T` pair-free ⟹
+`e_j(T) ≠ 0` for odd `j`; smallest instance `e_3(U) ≠ 0` at `|U| = 6`), and whether (ii) extends to
+`t = 4`. Scope: rigidity owns char 0 only — `ℤ[ζ] → 𝔽_p` is one-way, so ★ stays arithmetic. ⟨R539⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
