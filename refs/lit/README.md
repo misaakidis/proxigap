@@ -52,6 +52,27 @@ The papers the related-work and positioning sections are made of.
 | `jo26_interleaving_stability.txt` | [Jo26] | interleaving is free for MCA — **why a base-code `δ*` is the right object**. Plus the ABF26-versioning warning on "item 4.7" |
 | `kam26_kambire_explicit_constants.txt` | [Kam26] | explicit constants for the KKH route; **its `ρ < ½` restriction is its own, not KKH's** |
 
+## Spine A, second ring — protocols, generators, and the deployment context
+
+Phase 2. Medium depth: bib, what it does, the items cited downstream, limitations,
+relation.
+
+| file | key | why it matters |
+|---|---|---|
+| `fs25_small_field_snargs.txt` | [FS25] | **promoted to Tier 1.** The published third-party version of the base-field effect: a list-decoding attack at deployed parameters giving **2^−116.5 where 128 bits were conjectured** (ρ=½, t=128, 31-bit base field) |
+| `bcgm25_all_polynomial_generators.txt` | [BCGM25] | *all* polynomial generators have MCA for every linear code; isolates **zero-evasion** as the necessary condition. Its own §1: every known analysis "is limited by the list-decoding bound of the given code" — the barrier, in the field's words |
+| `acfy25_whir.txt` | [ACFY25] | source of the **MCA definition** and of **Conjecture 4.12** — the conjecture the prize inherits |
+| `bgks20_deep_fri.txt` | [BGKS20] | DEEP quotienting (root of every later attack), 1.5 Johnson, Conjecture 2.3, and **Lemma 3.3 — the CA/list-decoding separation** |
+| `zei24_khatam.txt` | [Zei24] | independent origin of MCA ("strong correlated agreement"); 1.5 Johnson for all linear codes via set-intersection games |
+| `hab24_basefold_list_decoding.txt` | [Hab24] | "collinearity of proximates" — the third name for correlated agreement |
+| `gkl24_linear_proximity_gaps.txt` | [GKL24] | linear-in-`n` MCA within 1.5 Johnson; the bound [BCGM25] recovers |
+| `zcf24_basefold.txt` | [ZCF24] | where MCA was first found to be *necessary*; isolates **foldability** as the property |
+| `cghll26_stwo_whitepaper.txt` | [CGHLL26] | the deployed system (`p = 2³¹−1`, **circle** domain — not a 2-power multiplicative coset) |
+| `bcfw25_linear_time_accumulation.txt` | [BCFW25] | its **Lemma D.3** is [ABF26] Lemma 2.21: an extension code's list *is* the interleaved base code's list |
+| `bbhr18_stark_and_the_fri_query_conjecture.txt` | [BBHR18] | origin of the **FRI query conjecture** and of the "factor ≈2 in argument size" claim |
+| `ahiv17_ligero.txt` | [AHIV17] | the **collinearity lemma** (App. A) — final step of most CA theorems |
+| `bks18_worstcase_to_averagecase.txt` | [BKS18] | double Johnson; the historical predecessor (venue is CCC 2018, not CCS) |
+
 ## Spine B — the arithmetic machinery
 
 `THE_PROOF.md` names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell,
@@ -70,8 +91,18 @@ Kraft — **and contains no bibliography at all**. These files supply it.
 | `deep_holes_of_reed_solomon_codes.txt` | Cheng–Murray and the deep-hole literature | §11 R524's "the classical deep holes" |
 | `kraft_mcmillan_and_the_coding_theorem.txt` | Kraft, McMillan, unique decodability | §11's closing coding theorem |
 
-`_pdf/` holds the five papers fetched during this review that were not previously
-local: [Hab25], [GG25], [DG25], [GCXK25], [Jo26].
+`_pdf/` holds the sixteen papers fetched during this review that were not
+previously local: [Hab25], [GG25], [DG25], [GCXK25], [Jo26], [BGKS20], [ACFY25],
+[Zei24], [Hab24], [GKL24], [ZCF24], [BCGM25], [CGHLL26], [FS25], [BCFW25],
+[BBHR18].
+
+`_tables/` holds the Phase 5 deliverables: `TABLE_1_deficit.txt` (four published
+predictions for `δ*`, side by side, at the four menu rates and two field
+settings — validated by reproducing [ABF26] Table 9 to three decimals) and
+`TABLE_2_attacks.txt` (eleven attack constructions on one axis).
+`deficit_table.py` regenerates Table 1.
+
+`ACTION_ITEMS.md` is the running to-do list.
 
 ---
 
@@ -113,6 +144,18 @@ cites.
    conclusion can be reached without function fields and power series.** A proof
    that avoids them answers a question the incumbents asked. This is the
    strongest available framing for the method, independent of radius.
+10. **The Elias ceiling is set by the *base* field, not the extension field** —
+   [ABF26] Lemma 2.21 = [BCFW25] Lemma D.3. Reproducing [ABF26] Table 9 confirms
+   it: the survey's own ceiling uses `H_{|B|}` with `|B| = 2³¹`, not `H_{|F|}`.
+   At ρ=½ that moves the ceiling from `δ ≈ 0.496` (prime field) to `δ ≈ 0.468`
+   (sextic KoalaBear). [FS25] is the published third-party statement of the same
+   effect, with `2^−116.5` at deployed parameters — the same number as Table 9's
+   unfolded row. **Which field the theorem is stated for is therefore a
+   first-order scope decision, not a detail.**
+11. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+   analyses that establish distance preservation for generators (including those
+   in this paper) are limited by the list-decoding bound of the given code C."
+   That is the sentence to quote in the introduction.
 
 ---
 
@@ -121,15 +164,12 @@ cites.
 **Phase 1 — done (this pass).** Spine A at full depth (11 files), Spine B compact
 (10 files), five missing PDFs fetched, bib data verified against Crossref.
 
-**Phase 2 — the second ring of Spine A.** Cited in `LANDING.md`, load-bearing for
-the related-work section, not yet local:
-[BGKS20] DEEP-FRI 2019/336 · [BKS18] · [AHIV17] Ligero · [ACFY25] WHIR 2024/1586
-· [Zei24] Khatam 2024/1843 · [Hab24] 2024/1571 · [GKL24] 2024/1810 · [ZCF24]
-BaseFold · [BCGM25] 2025/2051 · [CGHLL26] S-two 2026/532 · [FS25] 2025/2197 ·
-[BCFW25] 2025/753 · [JLR26] arXiv 2601.10047. Same schema, medium depth
-(bib / claim / limitation / relation). ~2 passes.
+**Phase 2 — done.** The second ring of Spine A: 13 entries, 11 PDFs fetched.
+Not obtained: [JLR26] arXiv 2601.10047 (404).
 
-**Phase 3 — the list-decoding ring.** [ST20] · [AGL24] · [BGM23] · [GZ23] ·
+**Phase 5 — done.** The two tables, in `_tables/`.
+
+**Phase 3 — next: the list-decoding ring.** [ST20] · [AGL24] · [BGM23] · [GZ23] ·
 [CZ25] · [GK16] · [GR08] · [GGR11] · [BKR06] · [GHSZ02] · [JH01] · [CW07] ·
 [BDG24] · [KR26] (the recent survey). Mostly one-paragraph entries keyed to
 `LANDING.md` §5; the exceptions are [ST20] and [CZ25].

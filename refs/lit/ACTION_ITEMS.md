@@ -20,7 +20,12 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 
 | # | item | source | status |
 |---|---|---|---|
-| B1 | **State which field the theorem is for.** Prime field (Case A of Table 1) vs deployed sextic-KoalaBear (Case B). By [ABF26] Lemma 2.21 the Elias ceiling is set by the **base** field, and the two cases differ by a factor ~4 in the shortfall. One sentence in the theorem statement. | `_tables/TABLE_1_deficit.txt` Case B | **OPEN** |
+| B1 | **State which field the theorem is for.** Prime field (Case A of Table 1) vs deployed sextic-KoalaBear (Case B). By [ABF26] Lemma 2.21 = [BCFW25] Lemma D.3 the Elias ceiling is set by the **base** field, and the two cases differ by a factor ≈4 in the shortfall. One sentence in the theorem statement. Now corroborated by [FS25], which instantiates the same effect at deployed parameters and gets 2^−116.5. | `TABLE_1` Case B, `fs25_*.txt` | **OPEN** |
+| B13 | **Quote [BCGM25]'s own statement of the barrier** in the introduction: "all known analyses that establish distance preservation for generators (including those in this paper) are limited by the list-decoding bound of the given code C." A 2026 paper naming the obstacle the work claims to pass. | `bcgm25_*.txt` L1 | **OPEN** |
+| B14 | **Use [BCGM25]'s zero-evading frame.** Its Theorem 1 has the shape `ε_mca ≤ ε_ZE × overhead`. If the safety half reads `ε_mca ≤ census/|𝔽|`, the comparison is immediate and favourable — a census is a finer object than a zero-evading error. | `bcgm25_*.txt` | **DECIDE** |
+| B15 | **Cite [BCGM25] §4's toolbox** (linear transformations, tensor products, matrix-vector composition) rather than redoing the batching bookkeeping by hand. Ties directly to B11. | `bcgm25_*.txt` | **OPEN** |
+| B16 | **Be careful with S-two.** Its domain is the **circle** curve over `p = 2³¹−1`, not a 2-power multiplicative coset ([ABF26] Def 2.12). A smooth-domain theorem does not transfer to it without a stated step. Relevant to §1's "not an exploit against systems in use" scope claim. | `cghll26_*.txt` L2 | **OPEN** |
+| B17 | **Say "three names, one object"** in the preliminaries: correlated agreement = line decodability [GG25] = collinearity of proximates [Hab24]. [KKH26]'s Related Work does this; reproduce it. | `hab24_*.txt` | **OPEN** |
 | B2 | **The rate-independence question.** §9's `a*` does not depend on `ρ`; all three literature predictions do. Either explain why the census does not see `ρ`, or write the `H(μ_ρ)` per-rate bookkeeping that §11 item 5 already lists as unwritten. | `TABLE_1` Case A | **OPEN** |
 | B3 | **Put the Elias/CS25 ceiling next to the ρ=½ tie-break.** §11 item 2 declares `a* ∈ {4097, 8193}` open; the ceiling sits at 4111 — *inside* that window. Whichever way the tie-break resolves, this computation belongs beside it. | `TABLE_1` Case A | **OPEN** |
 | B4 | **Position the attack against [KKH26] explicitly**, itemised: same certificate (`e₁` of a small set), different arithmetic input (radix congruence vs resultant bound + Thorner–Zaman), different regime (concrete at fixed `n`, `|𝔽|` vs asymptotic `|𝔽| = poly(n)`). | `_tables/TABLE_2_attacks.txt` §C | **OPEN** |
@@ -42,6 +47,10 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | C3 | **[GG25] §§3–5** — line-/curve-decodability proofs. Needed if the paper claims a relationship between §2¾ and Def 3.1. | `gg25_*.txt` header | **OPEN** |
 | C4 | **[Hab25] — check for a newer version.** The note says a verbose update incorporating [BCHKS25]'s improvements "will be posted thereafter". Do not quote the error term without checking. | `hab25_*.txt` L2 | **OPEN** |
 | C5 | **[DG25] §§2–5** proofs, in particular the controller expressions in Thms 3.10/3.16 — needed to make any finite-`n` use of the estimates rigorous. | `dg25_*.txt` header | **OPEN** |
+| C6 | **[BCFW25] Appendix D** — read Lemma D.3 before citing it. It carries the base-field argument that B1 turns on. | `bcfw25_*.txt` L3 | **OPEN** |
+| C7 | **[FS25] §§2–4**, especially §4.3's concrete instantiation, before quoting its 2^−116.5. | `fs25_*.txt` L3 | **OPEN** |
+| C8 | **Disambiguate [BBHR18]**: the STARK paper (ePrint 2018/046, local) and the FRI paper (ICALP 2018) are both cited under that key. | `bbhr18_*.txt` bib | **OPEN** |
+| C9 | **[JLR26] arXiv 2601.10047 could not be fetched** (404). Cited by [ABF26] Thm 4.14's discussion as an independent partial result. Locate it. | Phase 2 | **OPEN** |
 
 ## D. Phases still to run
 
@@ -49,6 +58,6 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 |---|---|---|
 | 1 | Spine A full depth (11), Spine B compact (10) | **DONE** |
 | 5 | the two tables | **DONE** |
-| 2 | second ring of Spine A: [BGKS20], [BKS18], [AHIV17], [ACFY25] WHIR, [Zei24], [Hab24], [GKL24], [ZCF24] BaseFold, [BCGM25], [CGHLL26], [FS25], [BCFW25], [JLR26] | **NEXT** |
-| 3 | list-decoding ring: [ST20], [AGL24], [BGM23], [GZ23], [CZ25], [GK16], [GR08], [GGR11], [BKR06], [GHSZ02], [JH01], [CW07], [BDG24], [KR26] | OPEN |
+| 2 | second ring of Spine A — 13 entries, 11 PDFs fetched ([JLR26] not obtained, see C9) | **DONE** |
+| 3 | list-decoding ring: [ST20], [AGL24], [BGM23], [GZ23], [CZ25], [GK16], [GR08], [GGR11], [BKR06], [GHSZ02], [JH01], [CW07], [BDG24], [KR26] | **NEXT** |
 | 4 | the 15 undigested local PDFs in `refs/` — keep-or-drop, then digest the keepers | OPEN |
