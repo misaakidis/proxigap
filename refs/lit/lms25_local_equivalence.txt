@@ -177,3 +177,329 @@ DIMENSION, WITH HIGH PROBABILITY.
     rely on external results such as the GM-MDS theorem".  A recurring pattern in
     this literature — the elementary re-derivation is publishable in its own
     right — and the same pattern a chart-and-census argument would instantiate.
+
+--------------------------------------------------------------------------------
+6. §§2.3, 4 AND 7 IN FULL  (discharges C25)
+--------------------------------------------------------------------------------
+
+6a. §2.3 — WHAT AN LCL PROPERTY ACTUALLY IS.
+
+  A property of q-ary length-n codes is a family P of codes in F_q^n.
+  Fix b ∈ N.  A b-LOCAL PROFILE is a sequence
+        V = (V_1,...,V_n) ∈ L(F_q^b)^n
+  of linear subspaces of F_q^b, one per coordinate.  A matrix A ∈ F_q^{n×b}
+  SATISFIES V if its i-th ROW lies in V_i for every i.  Write
+        M_V      = { A ∈ F_q^{n×b} : A satisfies V },
+        M_V^Dist = M_V ∩ Dist_q^{n,b}   (matrices with DISTINCT columns).
+  A code C ⊆ F_q^n CONTAINS V if it contains (as a set of codewords = columns)
+  some A ∈ M_V^Dist.  A property P of length-n codes is (monotone-increasing)
+  b-LCL if there is a family F ⊆ L(F_q^b)^n of b-local profiles with
+        P = { C ⊆ F_q^n : ∃ V ∈ F such that C contains V }.
+
+  *** THE COLUMNS ARE THE CODEWORDS, THE ROWS ARE THE COORDINATES, AND EVERY
+  CONSTRAINT IS A LINEAR CONDITION ON ONE ROW. ***  That is the whole framework.
+
+  FOOTNOTE 9 (a convention trap worth carrying):  list-decodability and list-
+  recoverability are monotone-DECREASING (adding codewords makes them harder).
+  The paper works with monotone-INCREASING properties throughout, so it studies
+  THE COMPLEMENTS — "not (ρ,L)-list-decodable" — everywhere.  Read every
+  threshold R_P as the threshold for FAILURE.
+
+  LINEAGE.  "The notion of b-local profiles can be regarded as a generalization
+  of INTERSECTION MATRICES, originally introduced in [ST20] (see also [GZ23],
+  which presents an equivalent concept under the name REDUCED INTERSECTION
+  MATRICES).  The fundamental observation underlying these works is that any
+  code that is not list-decodable must contain a subset of codewords that
+  exhibit significant agreement with some fixed vector in the ambient space.
+  Equivalently, these codewords must agree with one another on a substantial
+  number of coordinates.  [ST20] and [GZ23] leveraged this insight by
+  representing codewords as COLUMNS of a matrix, where coordinate-wise
+  agreements among codewords manifest as LINEAR CONSTRAINTS ON THE MATRIX ROWS.
+  ... The concept of a b-local profile extends this framework by encoding
+  constraints on coordinates in a more general manner, permitting the
+  representation of LINEAR constraints rather than merely AGREEMENT
+  constraints."
+  ==> THE GENERALISATION FROM "AGREEMENT" TO "ARBITRARY LINEAR CONDITION" IS
+      WHAT MAKES BOTH THE RLC THRESHOLD THEOREM AND THE RS EQUIVALENCE GO
+      THROUGH.  See st20_generalized_singleton_bound.txt.
+
+  PROPOSITION 2.2 (list properties are LCL).
+    1. The complement of (ρ,L)-list-decodability is (L+1)-LCL with a profile
+       family of size at most  C(n, ρn)^{L+1}.
+    2. The complement of (ρ,ℓ,L)-list-recoverability is (L+1)-LCL with a profile
+       family of size at most  C(n, ρn)^{L+1} · ℓ^{(L+1)n}.
+    PROOF (worth knowing, because it shows exactly what the subspaces V_i are).
+      Take sets I_1,...,I_{L+1} ⊆ [n], each of size >= (1-ρ)n (the agreement
+      sets), and for each coordinate i an equivalence relation ~_i on [L+1] with
+      at most ℓ classes (which of the L+1 codewords agree at coordinate i).
+      Define
+        V_i^{I,~} := { x ∈ F_q^{L+1} :
+                       ∀ r,s ∈ [L+1], if i ∈ I_r ∩ I_s and r ~_i s then
+                       x_r = x_s }.
+      F = all such profiles.  Both containments are checked directly. □
+    ==> *** THE PROFILE IS LITERALLY "WHICH CODEWORDS AGREE AT WHICH
+    COORDINATES", ENCODED AS A SUBSPACE PER COORDINATE.  A CENSUS OF AGREEMENT
+    PATTERNS IS EXACTLY A PROFILE FAMILY. ***
+
+  REMARK 3.3 — THE "REASONABLE PROPERTY" CONDITION, AND WHY THE ALPHABET SIZE
+  IS THE HINGE.  The threshold theorem is only useful if F is not too large in
+  terms of q; at the very least one needs
+        q >= |F|^{Ω(1/(εn))}.                                            (1)
+  "It seems that many natural LCL properties have |F| >= 2^{Ω(n)} at the very
+  least, making q >= 2^{Ω(1/ε)} A MINIMUM REQUIREMENT."  A property is called
+  REASONABLE if  |F| <= q^{o_{q→∞}(n)}.                                  (2)
+  Let M = { V_i : V ∈ F } be the set of subspaces of F_q^b that can appear.
+  Then |F| <= |M|^n, so P is reasonable as soon as |M| DEPENDS ONLY ON b AND
+  NOT ON q.  For non-list-recoverability, each element of M is given by an
+  equivalence relation on [b], so |M| <= b^b: REASONABLE.
+  *** THE CONTRAST WITH THE CLASSIC LOCAL-PROPERTY FRAMEWORK [MRRSW20] IS THE
+  POINT: there the number of types is the number of ways to distribute n
+  unlabeled balls among q^b bins, WHICH GROWS EXPONENTIALLY IN q.  Here |M| can
+  stay CONSTANT as q grows.  "The fact that |M| can remain constant as q grows
+  is crucial to the suitability of LCL properties for studying THE LARGE
+  ALPHABET REGIME." ***
+  ==> THIS IS THE STRUCTURAL REASON THE FRAMEWORK REACHES RS CODES OVER HUGE
+      FIELDS AT ALL, and it is also the precise place where a proximity gap
+      falls out of scope (see §5 and the L-notes: a proximity gap is not an
+      LCL property, so no profile family exists to be counted).
+
+6b. §4 — THE THRESHOLD THEOREM FOR RLCs, AND THE POTENTIAL FUNCTION.
+
+  LEMMA 4.1 (the one-line fact everything rests on).  For an RLC C ⊆ F_q^n of
+  rate R and any A ∈ F_q^{n×b},
+        Pr[ A ⊆ C ] = q^{ -(1-R)·n·rank A }.
+    PROOF: write C = ker P with P ∈ F_q^{(1-R)n × n} uniform; the (1-R)n rows
+    are independent and each kills A with probability q^{-rank A}. □
+    *** NOTE THE SHAPE: THE EXPONENT SEES ONLY THE RANK OF A, NOT ITS ENTRIES.
+    This is exactly the parity-check/syndrome viewpoint of [YZ26], and Lemma
+    4.1 is the union-bound step [YZ26] says is UNAVAILABLE for structured
+    parity-check matrices.  See yz26_syndrome_space_approach.txt §7(iii). ***
+
+  FIRST-MOMENT ATTEMPT.  Classify matrices by ROW SPAN:
+        M_{V,U} = { A ∈ M_V : row-span(A) = U },
+        L^Dist(F_q^b) = { U : ∀ 1<=i<j<=b ∃ x ∈ U with x_i ≠ x_j }
+  (A ∈ M_V is in M_V^Dist iff row-span(A) ∈ L^Dist(F_q^b)).  Then
+        max_U Pr[∃A ∈ M_{V,U}, A ⊆ C]  <=  Pr[C contains V]
+                                        <=  Σ_U Pr[∃A ∈ M_{V,U}, A ⊆ C],
+  and the two sides differ by at most |L(F_q^b)| <= q^{b^2}, polynomial in q for
+  constant b — negligible.  Since every A ∈ M_{V,U} has rank = dim U,
+        E[ |{A ∈ M_{V,U} : A ⊆ C}| ] = |M_{V,U}| · q^{-(1-R)n·dim U}.      (6)
+  Bound |M_{V,U}| by the LINEAR SPACE M*_{V,U} = {A ∈ M_V : row-span(A) ⊆ U},
+  whose dimension is computable coordinate by coordinate:
+        dim M*_{V,U} = Σ_{i=1}^n dim(V_i ∩ U).                            (7)
+
+  *** DEFINITION — THE POTENTIAL FUNCTION (eq. 8): ***
+        Φ(V, U, R)  :=  Σ_{i=1}^n dim(V_i ∩ U)  -  (1-R)·n·dim U.
+  Then                                                                    (9)
+        E[ |{A ∈ M_{V,U} : A ⊆ C}| ]  <=  q^{Φ(V,U,R)},
+  and by Markov                                                          (10)
+        Pr[ ∃A ∈ M_{V,U}, A ⊆ C ]  <=  q^{Φ(V,U,R)}.
+  Φ >= Ω(n) is called LARGE, Φ <= -Ω(n) SMALL.  The dichotomy is essentially
+  exhaustive because Φ(V,U,R±ε) = Φ(V,U,R) ± εn·dim U.
+
+  *** EXAMPLE 4.2 — WHY THE FIRST MOMENT IS NOT ENOUGH.  THE KEY EXAMPLE. ***
+    b = 2, U = F_q^2, and
+        V_i = F_q^2                      for 1 <= i <= n/2,
+        V_i = { x ∈ F_q^2 : x_1 = x_2 }  for n/2 <= i <= n.
+    Then Φ(V, F_q^2, R) = n(2R - 1/2); at R = 1/3 this is n/6, LARGE.
+    BUT an RLC of rate 1/3 is very unlikely to contain (V, F_q^2).  Project the
+    two columns of A onto their DIFFERENCE, giving A' with profile
+        V'_i = F_q for i <= n/2,   V'_i = {0} for i >= n/2,
+    and Φ(V', F_q^1, R) = n(R - 1/2) = -n/6 at R = 1/3.  Linearity of C means
+    C ⊇ A ⟹ C ⊇ A', so
+        Pr[C contains (V, F_q^2)] <= q^{-n/6}.
+    *** THE FIRST MOMENT OVERCOUNTS BECAUSE THE CONSTRAINTS ARE SKEWED TOWARD
+    ONE DIRECTION OF F_q^2 — THE DIFFERENCE COORDINATE.  The fix is to take the
+    minimum of Φ over all IMPLIED sub-profiles. ***
+
+  PROPOSITION 4.3 (RLC thresholds for linear profiles).
+    Fix b, U ∈ L(F_q^b)\{0}, V ∈ L(F_q^b)^n, and set
+        M = min{ Φ(V,U,R) - Φ(V,W,R) : W ∈ L(F_q^b), W ⊊ U }.
+    1. If M < 0 then Pr[C contains (V,U)] <= q^M.
+    2. If M > 0 then Pr[C contains (V,U)] >= 1 - q^{-M + b^2}.
+    PROOF OF (1) — the generalisation of Example 4.2's projection.  Pick the
+    minimising W, let d = dim U - dim W and φ : U → F_q^d linear with ker φ = W,
+    realised by B ∈ F_q^{b×d} (xB = φ(x)).  C linear ⟹ C ⊇ A ⟹ C ⊇ AB, and
+    every AB with A ∈ M_{V,U} has rank exactly d since φ(row-span A) = φ(U) =
+    F_q^d.  Then Lemma 4.1 plus
+        log_q |M_{V,U}B| <= dim M*_{V,U}B = Σ_i dim(φ(V_i ∩ U))
+                          = Σ_i ( dim(V_i∩U) - dim(V_i∩W) )
+    gives Pr <= q^{Φ(V,U,R) - Φ(V,W,R)} = q^M. □
+    "The second part of the proposition says that THIS METHOD IS ESSENTIALLY
+    TIGHT."  (Note Φ(V,{0},R) = 0 always, so M > 0 forces Φ(V,U,R) > 0 — the
+    first-moment condition is subsumed.)
+
+  *** THE THRESHOLD RATES (eqs. 11–14) — the characterisation Remark 3.2
+  promises: ***
+        R_{V,U} := max_{W ⊊ U}  ( 1 - [ Σ_i (dim(V_i∩U) - dim(V_i∩W)) ]
+                                      / [ n·(dim U - dim W) ] )          (11)
+                 = min{ R : Φ(V,U,R) >= Φ(V,W,R) for every W ⊆ U }        (12)
+        R_V     := min_{U ∈ L^Dist(F_q^b)}  R_{V,U}                       (13)
+        R_P     := min_{V ∈ F}  R_V  =  min_{V∈F, U∈L^Dist(F_q^b)} R_{V,U} (14)
+  M > 0 ⟺ R > R_{V,U}.
+
+  THEOREM 4.4 (= the detailed Theorem 3.1).  With R_P as in (14):
+    1. R >= R_P + ε  ⟹  Pr[C satisfies P] >= 1 - q^{-εn + b^2}.
+    2. R <= R_P - ε  ⟹  Pr[C satisfies P] <= |F| · q^{-εn + b^2}.
+    3. If also q >= 2^{2 log2|F| / (εn)} then Pr[C satisfies P] <= q^{-εn/2 + b^2}.
+    PROOF: pick the (V,U) achieving R_P; in direction 1, M >= εnd >= εn; in
+    direction 2, M_{V,U} <= -εnd for every (V,U), then union-bound over
+    F × L^Dist(F_q^b), contributing the |F| and the q^{b^2}. □
+    *** ONE SIDE IS A SINGLE WITNESS, THE OTHER IS A UNION BOUND OVER |F|.
+    THE ASYMMETRY IS WHY |F| MATTERS ONLY FOR THE UPPER BOUND. ***
+
+  THEOREM 3.4 (the threshold for list-decodability, computed from (14)).
+    For P = "not (ρ,L)-list-decodable" and P' = "not (ρ,L)-AVERAGE-WEIGHT
+    list-decodable",
+        R_P >= R_{P'} >= max{ 1 - ρ(1 + 1/L), 0 },
+    with EQUALITY when n is divisible by binom(L+1, (1-ρ)(L+1)).
+    ==> *** 1 - ρ(1 + 1/L) IS THE GENERALIZED SINGLETON RATE [ST20]/[GST22].
+    THE LCL MACHINE REPRODUCES IT FROM THE POTENTIAL FUNCTION ALONE. ***
+    REMARK 3.5: the lower bound also follows from [AGL23], but "the reasoning
+    in [AGL23] relies on that paper's main result about random RS codes, and,
+    in particular, ON THE GM-MDS THEOREM.  In contrast, OUR PROOF IS MORE
+    DIRECT AND ELEMENTARY."  The upper bound "can also be inferred from the
+    generalized Singleton bound [GST22]"; here it is proved inside the
+    framework.
+  COROLLARY 3.6: R <= 1 - ρ(1+1/L) - ε ⟹ C is (ρ,L)-list-decodable w.p. >=
+    1 - 2^{n(L+1)}·q^{-εn+(L+1)^2}; and if q > 2^{2(L+1)/ε}, average-weight
+    list-decodable w.p. >= 1 - q^{-εn/2 + (L+1)^2}.
+  THEOREM 3.8: an UPPER bound on the list-RECOVERABILITY threshold,
+    R_{P'} <= R_P <= (1 - 1/m)(1 - ρ(L+1)/(L+1-ℓ)) for L+1 = ℓ^m — the
+    list-recovery threshold is NOT determined here, only bounded (see L-notes
+    and [LMS25] §1.4.1's open problem).
+  REMARK 3.9: the divisibility conditions are cosmetic — puncture a tiny
+    fraction of coordinates and reapply.
+
+6c. §7 — LOCAL POLYNOMIAL PROFILES: HOW THE RS SIDE IS DONE.
+
+  The RS side (Prop 6.1) cannot use Lemma 4.1, because a random RS code's
+  parity-check matrix is NOT uniform.  §7 replaces the F_q-linear-algebra
+  bookkeeping with F_q(X)-LINEAR bookkeeping over the RATIONAL FUNCTION FIELD,
+  and replaces the union bound with a MARTINGALE-STYLE STEP ANALYSIS in which
+  the evaluation points α_1,...,α_n are revealed ONE AT A TIME.
+
+  THE OBJECTS.  A b-LOCAL POLYNOMIAL PROFILE Ψ = (ψ_1,...,ψ_n).  For an
+  F_q(X)-linear space W ⊆ F_q(X)^b, Dim denotes F_q(X)-dimension, and
+        strength_W(Ψ) := Σ_{i=1}^n Dim ψ_i(W).
+  For S ⊆ F_q[X]^b a finite F_q-linear space,
+        d_W(S) := dim(S ∩ W),
+        Π_W(S, Ψ) := d_W(S) - strength_W(Ψ).                    [the potential]
+  S[Ψ_{1..i}, α_{1..i}] is the space after the first i evaluation points are
+  revealed; the chain S = S[·_0] ⊇ S[·_1] ⊇ ... ⊇ S[·_n] = S[Ψ,α] is decreasing.
+
+  THE BRIDGE TO §4 (p.35).  For U ⊆ F_q(X)^b and the corresponding U' ⊆ F_q^b
+  with dim U' = Dim U,
+        Φ(V, U', R) >= R·n·Dim U - strength_U(Ψ),
+  i.e. *** THE F_q(X)-STRENGTH AND THE F_q-POTENTIAL ARE THE SAME QUANTITY
+  READ IN TWO ALGEBRAS. ***  Concretely (proof of Prop 6.1):
+        strength_U(Ψ_V) >= Σ_i (Dim U - dim(U' ∩ V_i))
+                         = k·dim U' - Φ(V, U', R)
+                         >= (k + εn)·dim U'  =  (k + λ)·Dim U.
+
+  LEMMA 7.9 (the single step).  With p = Π_W(S,Ψ), p_α = Π_W(S[ψ_1,α], Ψ_{2..n}),
+  D = Dim ψ_1(W), g = deg ψ_1:
+        p <= p_α <= p + D   for all α,   and   Pr_{α∼U(F_q)}[p_α = p] >= 1 - (k+g)D/q.
+  *** THE POTENTIAL IS A SUBMARTINGALE THAT INCREASES ONLY WITH PROBABILITY
+  <= (k+g)D/q PER STEP.  THAT SINGLE PROBABILITY IS WHERE THE FIELD SIZE
+  ENTERS, AND IT IS WHY q MUST BE LARGE COMPARED TO k. ***
+
+  EQ. (31) — the deterministic half:
+        d_W(S[Ψ,α]) >= d_W(S) - strength_W(Ψ) = Π_W(S,Ψ),
+  so Π_W(S,Ψ) > 0 GUARANTEES S[Ψ,α] ⊋ {0}.  The converse fails for the same
+  reason Example 4.2 fails — a subspace W' ⊊ W can have positive potential —
+  hence the min-over-subspaces again.
+
+  LEMMA 7.8 (very negative potential ⟹ W is probably dead).  For S k-bounded,
+  g = deg Ψ, D = Dim W, and Π_W(S,Ψ) <= -L:
+        Pr_α[ W is S[Ψ,α]-LIVE ] <= C(n, ⌈L/D⌉) · ( (k+g)D / q )^{⌈L/D⌉}.  (32)
+  with a refined "stopping-time" version (33) for the first index s at which W
+  dies.  PROOF: the bad event forces some step t with W still live at t-1 and
+  p_t >= -L', i.e. at least ⌈(L-L')/D⌉ of the steps must be INCREASING steps,
+  each of probability <= (k+g)D/q, and there are at most C(n, ·) ways to place
+  them. □
+
+  LEMMA 7.7 (the packaged statement).  If deg(Ψ) = 0 and there is λ >= 2b(b+1)
+  such that EVERY Q_{k,b}-live nonzero F_q(X)-linear U ⊆ F_q(X)^b satisfies
+        strength_U(Ψ) >= (k + λ)·Dim U,                                   (30)
+  then
+        Pr_α[ dim Q_{k,b}[Ψ,α] > 0 ]
+              <=  (2b-1) · ( 4e·2^b·b^{2b+1}·k·n / (λ q) )^{λ/(2b)}.
+  With λ = εn this yields Proposition 6.1 and hence Theorem 3.10's
+        Pr[C satisfies P] <= (2b-1)·( (4b)^{4b} k / (εq) )^{εn/(2b)} · |F|.
+
+  *** WHAT §7 COSTS: THEOREM 3.10 NEEDS  q > c·(4b)^{4b}·k/ε.  THE FIELD SIZE
+  MUST EXCEED THE DIMENSION BY A FACTOR EXPONENTIAL IN b = L+1.  Corollary 3.12
+  spells it out: q >= 2^{2(L+1)(L+1+η)/ε} · k · (4(L+1))^{4(L+1)/ε}, and the
+  paper notes this is "somewhat more demanding than the q >= n + k·2^{10L/ε}
+  bound stipulated by [AGL23]."  Compare [AGGZ25]'s q >= n + k·2^{10/η^2}
+  (cited by [CGHLL26] A.5), which is the current best. ***
+
+  COROLLARY 3.11 (the transfer, stated as a recipe).  For q >= 2^{c/ε·n} and
+  R' = R - ε - c'/n:  if an RLC of rate R is (ρ,ℓ,L)-list-recoverable with
+  probability >= 1/2, then a random RS code of rate R' is (ρ,ℓ,L)-list-
+  recoverable with probability >= 1 - 2^{-n}.
+  ==> "ANY POSITIVE RESULT ABOUT LOCAL PROPERTIES OF RLCs CAN IMMEDIATELY BE
+      TRANSFERRED TO RANDOM RS CODES, AND VICE VERSA."
+
+--------------------------------------------------------------------------------
+7. WHAT §§2.3/4/7 ADD FOR THE PAPER
+--------------------------------------------------------------------------------
+  7a. *** THE PRECISE REASON PROXIMITY GAPS ARE OUT OF SCOPE IS NOW VISIBLE, NOT
+      JUST ASSERTED. ***  An LCL property is a condition on the ROWS of a matrix
+      whose COLUMNS are codewords, one linear subspace per coordinate, quantified
+      by ∃V ∈ F.  A proximity gap is a statement about a FAMILY OF LINEAR
+      COMBINATIONS of a pair of arbitrary functions, quantified over a set of
+      SCALARS, with the codewords appearing only as proximates.  There is no
+      per-coordinate subspace family whose containment expresses it.  Both
+      [YZ26] §1.1 and [GG25] §5 say so; §§2.3 and 4 show WHY — the framework's
+      currency is Φ(V,U,R), a coordinate-wise dimension count, and a proximity
+      gap has no coordinate-wise dimension count to be.
+      CITE §2.3's definition and eq. (8) when making this point; it converts an
+      assertion into a structural observation.
+
+  7b. *** THE POTENTIAL FUNCTION IS A CENSUS, AND EXAMPLE 4.2 IS THE WARNING. ***
+      Φ(V,U,R) = Σ_i dim(V_i ∩ U) - (1-R)n·dim U is a first-moment count of
+      matrices satisfying a coordinate-wise pattern, and IT IS NOT TIGHT.  The
+      correction is min over all W ⊊ U — that is, over all IMPLIED patterns
+      obtained by projecting along a subspace.  Any census-style argument that
+      counts configurations satisfying a local pattern and concludes from the
+      count alone is exposed to exactly Example 4.2's failure: the constraints
+      may be skewed toward a proper subspace, making the true probability
+      exponentially smaller than the first moment suggests.
+      ==> IF THE_PROOF §9's STAIRCASE CENSUS β(a,n) IS USED AS AN UPPER BOUND
+      ON A COUNT, IT IS SAFE; IF IT IS USED AS AN ESTIMATE OF A PROBABILITY,
+      EXAMPLE 4.2 IS THE OBJECTION TO PRE-EMPT.  Proposition 4.3 is the
+      published statement of what the correction has to be.
+      (This is a methodological note for the paper's own exposition, not a
+      claim about the correctness of anything in the repository.)
+
+  7c. THE PROFILE V_i^{I,~} OF PROPOSITION 2.2 IS AN AGREEMENT PATTERN.  If the
+      paper ever wants to say "an agreement pattern is a combinatorial object
+      one can count", Prop 2.2's proof is the citation that makes the
+      identification exact: the pattern is (which coordinates each codeword
+      agrees on) × (which codewords agree with each other where), and the
+      subspace V_i is that data at coordinate i.
+
+  7d. LEMMA 4.1 IS THE UNION-BOUND STEP [YZ26] SAYS IS UNAVAILABLE FOR
+      STRUCTURED CODES.  Pr[A ⊆ C] = q^{-(1-R)n·rank A} holds because the
+      parity-check matrix is uniform.  §7 is what it costs to do without it:
+      an F_q(X)-linear potential, a step-by-step revelation of the evaluation
+      points, a submartingale argument (Lemmas 7.8/7.9), and a field-size
+      requirement q > c(4b)^{4b}k/ε.  *** AND A SMOOTH DOMAIN HAS NO
+      EVALUATION-POINT RANDOMNESS LEFT AT ALL, SO EVEN §7'S SUBSTITUTE IS
+      UNAVAILABLE.  THAT IS THE THIRD-PARTY JUSTIFICATION FOR COMPUTING AN
+      EXACT COUNT RATHER THAN A PROBABILITY (action item B26). ***
+
+  7e. THE ALPHABET-SIZE HINGE (Remark 3.3) IS THE SAME HINGE AS EVERYWHERE ELSE
+      IN THIS CORPUS.  The classic local-property framework [MRRSW20] has a type
+      count growing exponentially in q; LCL's |M| can stay constant in q.  That
+      is why this machine reaches large alphabets and the older one does not.
+      Pair it with [FS25]/[BCFW25]'s base-field effect and [CGHLL26] A.5's
+      "Elias radius over the characteristic": THREE INDEPENDENT PLACES WHERE THE
+      RIGHT PARAMETER TURNS OUT TO BE THE ALPHABET, NOT THE FIELD ONE COMPUTES IN.
+
+  7f. THEOREM 3.4 REPRODUCES THE GENERALIZED SINGLETON RATE 1 - ρ(1+1/L) FROM
+      THE POTENTIAL FUNCTION, without GM-MDS (Remark 3.5).  If the paper cites
+      [ST20]/[GST22] for the generalized Singleton bound, cite Thm 3.4 as the
+      independent, elementary derivation — it is the cleanest available.
