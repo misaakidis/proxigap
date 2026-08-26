@@ -1,0 +1,84 @@
+================================================================================
+RANDOM AND RANDOMLY-PUNCTURED REED-SOLOMON CODES REACH LIST-DECODING CAPACITY
+[BGM23] Brakensiek-Gopi-Makam · [GZ23] Guo-Zhang · [AGL24] Alrabiah-Guruswami-Li
+        · [AGGLZ25] · with [RW14], [FKS22], [GLS+24] in the lineage
+================================================================================
+TIER 2 — Spine A, list-decoding ring.
+ROLE    *** THE POSITIVE RESULT THAT MAKES THE PRIZE HARD IN EXACTLY ONE WAY:
+        RS codes DO reach capacity — when the evaluation domain is RANDOM.  The
+        prize's domain is SMOOTH, i.e. maximally structured.  The whole
+        difficulty is derandomisation. ***
+STATUS  [BGM23] LOCAL and UNDIGESTED: refs/brakensiek-gopi-makam_2206.05256.pdf.
+        Others via [ABF26] §3.1 and [KKH26] §1.
+
+BIB
+  @inproceedings{BGM23,
+    author = {Joshua Brakensiek and Sivakanth Gopi and Visu Makam},
+    title  = {Generic {Reed--Solomon} Codes Achieve List-Decoding Capacity},
+    booktitle = {STOC 2023}, pages = {1488--1501}, year = {2023},
+    note = {arXiv:2206.05256; SIAM J. Comput. 2024},
+  }
+  @inproceedings{GZ23,
+    author = {Zeyu Guo and Zihan Zhang},
+    title  = {Randomly Punctured {Reed--Solomon} Codes Achieve the List Decoding
+              Capacity over Polynomial-Size Alphabets},
+    booktitle = {FOCS 2023}, pages = {164--176}, year = {2023},
+  }
+  @inproceedings{AGL24,
+    author = {Omar Alrabiah and Venkatesan Guruswami and Ray Li},
+    title  = {Randomly Punctured {Reed--Solomon} Codes Achieve List-Decoding
+              Capacity over Linear-Sized Fields},
+    booktitle = {STOC 2024}, pages = {1458--1469}, year = {2024},
+  }
+  @article{AGGLZ25,
+    author = {Alrabiah and Guo and Guruswami and Li and Zhang},
+    title  = {Random {Reed--Solomon} codes achieve list-decoding capacity with
+              linear-sized alphabets},
+    journal = {Advances in Combinatorics}, year = {2025},
+  }
+
+THE PROGRESSION (as [ABF26] §3.1 and [KKH26] §1 lay it out)
+  [RW14; ST20; FKS22; GLS+24; BGM23; GZ23; AGL24] — the line of work.
+  * [BGM23] resolves [ST20]'s conjecture: GENERIC RS codes attain the
+    generalized Singleton bound — but with EXPONENTIAL alphabet.
+  * [GZ23] brings the alphabet down to POLYNOMIAL size.
+  * [AGL24] brings it to LINEAR size.  THEOREM 1.1 ( = [ABF26] Thm 3.6): for
+    l >= 2, eta in (0,1), and |F| >= n + k 2^{10 l/eta},
+        Pr[ |Lambda(C, (l/(l+1))(1-rho-eta))| <= l ] >= 1 - 2^{-l n}
+    where L is a uniform n-subset of F and C := RS[F,L,k].  Taking
+    l = 2(1-rho-eta)/eta gives |Lambda(C, 1-rho-eta)| <= 2(1-rho-eta)/eta with
+    probability 1 - 2^{-2n(1-rho-eta)/eta} for |F| >= n + k 2^{20(1-rho-eta)/eta^2}.
+    A similar statement holds for random LINEAR codes.
+  * [GG25] Thm 5.15 ( = [ABF26] Thm 4.15) upgrades this from list decoding to
+    MCA: RANDOM-DOMAIN RS reaches capacity for MCA over prime fields, with
+    eps_mca(C, 1-rho-eta) <= (2n(1-rho) + O(1/eta^4))/(eta|F|) w.p. >= 2/3.
+    In [KKH26]'s summary: [GG25] gives random-domain RS optimal proximity gaps up
+    to the ELIAS RADIUS, i.e. c_1 = c_2 = 1 in Conjecture 8.4's notation.
+
+LIMITATIONS
+  L1. *** ALL EXISTENTIAL / PROBABILISTIC OVER THE CHOICE OF EVALUATION POINTS.
+      NONE apply to a structured domain, let alone a smooth one. ***
+  L2. The field-size requirements, while "linear", carry constants exponential in
+      1/eta (|F| >= n + k 2^{10l/eta}).
+  L3. MCA does not appear to be a "LOCAL PROPERTY", so [GG25] Thm 5.15 does NOT
+      transfer black-box to explicit domains.  [GG25] §5.3 has to identify a
+      local property (V-decoding) that IMPLIES curve decodability to get there.
+  L4. [BGM23] is local but undigested; [GZ23], [AGL24], [AGGLZ25] are not local.
+      Quoted here through [ABF26] §3.1.
+
+RELATION TO THE_PROOF
+  * *** THIS IS THE CLEANEST WAY TO STATE WHAT THE PRIZE ACTUALLY ASKS, AND THE
+    PAPER'S INTRODUCTION SHOULD USE IT.  Capacity is reached: by folded RS
+    (bigger alphabet), and by random-domain RS (unstructured domain).  What is
+    open is the UNFOLDED code on an EXPLICIT SMOOTH domain.  "Derandomising the
+    Reed-Solomon results" is [ABF26]'s own open direction §7.6. ***
+  * A smooth domain is the OPPOSITE of a random one — it is a multiplicative
+    coset of a 2-power subgroup, the most structured domain in use.  So the
+    paper's claim is not "random behaviour also holds here"; it is a claim about
+    what the STRUCTURE itself buys.  THE_PROOF §2½'s "smoothness means the fold
+    exists" is exactly that claim.  Frame it against §7.6.
+  * [KKH26] Thm 1 is the negative counterpart in the same coordinate: for
+    prime fields and SMOOTH domains the list DOES blow up at
+    capacity - Theta(1/log n).  So the smooth domain is provably not random.
+    The pair (random reaches capacity / smooth fails near capacity) brackets the
+    question, and Table 1's deficit columns say where in between.

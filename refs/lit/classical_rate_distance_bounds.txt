@@ -1,0 +1,141 @@
+================================================================================
+THE CLASSICAL RATE–DISTANCE BOUNDS — and the Elias name collision this corpus
+  has been living with
+================================================================================
+  [Ham50]  Hamming — the SPHERE-PACKING bound
+  [Sin64]  Singleton — d <= n − k + 1
+  [Plo60]  Plotkin — the PLOTKIN bound
+  [Gil52]/[Var57]  Gilbert; Varshamov — the GV EXISTENCE bound
+  [Bas65]  Bassalygo (after Elias) — the ELIAS–BASSALYGO BOUND
+  [Del73]  Delsarte — the LINEAR PROGRAMMING bound; [MRRW77] McEliece, Rodemich,
+           Rumsey, Welch — the LP bound's best explicit form
+================================================================================
+TIER 2 — *** THIS CORPUS USES H_q, "JOHNSON", "ELIAS RADIUS" AND "CAPACITY" ON
+        EVERY OTHER PAGE AND HAS NEVER WRITTEN DOWN THE FAMILY THEY BELONG TO.
+        IT ALSO CARRIES A LIVE NAME COLLISION: THE "ELIAS RADIUS" IT COMPUTES IS
+        *NOT* THE ELIAS–BASSALYGO BOUND, THOUGH BOTH ARE "1 − H_q(·)"
+        STATEMENTS NAMED AFTER ELIAS.  §2 RESOLVES IT — AND THE RESOLUTION TURNS
+        OUT TO BE AN EXACT IDENTITY WORTH KNOWING. ***
+STATUS  CLASSICAL, not fetched (Spine B convention).  *** THE NUMBERS AND THE
+        IDENTITY IN §2 WERE COMPUTED HERE — see §2's verification note. ***
+
+--------------------------------------------------------------------------------
+1. THE FAMILY, IN ONE PLACE
+--------------------------------------------------------------------------------
+  Notation: rate R = k/n, relative distance δ = d/n, q-ary entropy
+        H_q(x) = x·log_q(q−1) − x·log_q x − (1−x)·log_q(1−x).
+  UPPER BOUNDS ON R GIVEN δ (what a code CANNOT do):
+    SINGLETON      R <= 1 − δ + 1/n.   *** MET WITH EQUALITY BY RS — THAT IS THE
+                   MDS PROPERTY, AND IT IS WHY RS IS THE EXTREMAL OBJECT
+                   THROUGHOUT THIS CORPUS. ***
+    HAMMING        R <= 1 − H_q(δ/2) + o(1)   (sphere-packing: disjoint balls of
+                   radius d/2 fit in the space).
+    PLOTKIN        R = 0 for δ >= 1 − 1/q; and a linear decay below it.  *** THE
+                   1 − 1/q CEILING IS WHY EVERY RADIUS IN THIS CORPUS IS
+                   COMPARED AGAINST 1 − 1/q RATHER THAN 1. ***
+    ELIAS–BASSALYGO  R <= 1 − H_q( J_q(δ) ) + o(1),  where
+                   J_q(δ) = (1 − 1/q)·( 1 − sqrt( 1 − q·δ/(q−1) ) )
+                   is the q-ARY JOHNSON RADIUS of δ.  *** SEE §2. ***
+    LP (DELSARTE)  the strongest known; [MRRW77] gives the best explicit form.
+  LOWER BOUND (what a code CAN do):
+    GILBERT–VARSHAMOV   R >= 1 − H_q(δ)  is ACHIEVABLE.
+    *** GV IS THE BENCHMARK THE QUASI-ABELIAN CODES OF `code_switching_family.txt`
+    §11 ARE MEASURED AGAINST ("attains the well-known Gilbert–Varshamov bound up
+    to a small constant gap n/(c·log₂p)").  Now it has a home in the corpus. ***
+
+--------------------------------------------------------------------------------
+2. *** THE ELIAS COLLISION, RESOLVED — AND THE IDENTITY BEHIND IT ***
+--------------------------------------------------------------------------------
+  TWO DIFFERENT OBJECTS, BOTH BEARING ELIAS'S NAME, BOTH OF THE FORM 1 − H_q(·):
+    (a) THIS CORPUS'S "ELIAS RADIUS" r_E, defined by  ρ = 1 − H_q(r_E)
+        — i.e. r_E = H_q^{-1}(1 − ρ), the q-ARY LIST-DECODING CAPACITY at rate ρ.
+        Used in `_tables/TABLE_1_deficit.txt`, [CS25], [FS25], [CGHLL26] A.5.
+    (b) THE ELIAS–BASSALYGO BOUND, R <= 1 − H_q(J_q(δ))
+        — an UPPER BOUND ON RATE given relative DISTANCE, via the Johnson radius.
+
+  *** THE IDENTITY THAT RELATES THEM, VERIFIED NUMERICALLY HERE AT ρ = 1/2 OVER
+  p = 2^31 − 1:
+        corpus Elias radius  r_E                                 = 0.467838
+        the δ whose Elias–Bassalygo rate ceiling is exactly 1/2   = 0.716804
+        that δ's q-ary Johnson radius  J_q(0.716804)             = 0.467838  ✓
+  THE MATCH IS EXACT AND IT IS NOT A COINCIDENCE — IT IS TAUTOLOGICAL FROM THE
+  TWO DEFINITIONS: r_E solves ρ = 1 − H_q(r_E); the EB-extremal δ solves
+  ρ = 1 − H_q(J_q(δ)); hence J_q(δ_EB) = r_E.
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  IN WORDS: THE "ELIAS RADIUS" AT RATE ρ IS THE q-ARY JOHNSON RADIUS OF    │
+  │  THE DISTANCE THAT AN ELIAS–BASSALYGO-EXTREMAL CODE OF RATE ρ WOULD HAVE. │
+  └──────────────────────────────────────────────────────────────────────────┘ ***
+
+  *** AND HERE IS THE CONTENT, NOT JUST THE BOOKKEEPING.  At ρ = 1/2:
+        an EB-extremal code would have δ = 0.7168, Johnson radius 0.4678 = r_E
+        REED–SOLOMON has          δ = 0.5000, Johnson radius 0.2929
+  SO THE PRIZE'S WINDOW — Johnson 0.2929 up to r_E 0.4678 — IS EXACTLY THE GAP
+  BETWEEN WHAT RS'S ACTUAL MINIMUM DISTANCE BUYS THROUGH THE JOHNSON BOUND, AND
+  WHAT AN ELIAS–BASSALYGO-EXTREMAL CODE OF THE SAME RATE WOULD BUY THROUGH THE
+  SAME JOHNSON BOUND.
+  RS is MDS — it MAXIMISES distance for its rate — yet its Johnson radius falls
+  far short of r_E, because Singleton-extremal and Elias–Bassalygo-extremal are
+  different extremalities.  *** THAT IS A GENUINELY ILLUMINATING REFRAMING OF
+  WHAT THE PRIZE IS ASKING, AND IT IS ONE SENTENCE: "can Reed–Solomon, which is
+  distance-extremal, be list-decoded as far as a rate-extremal code could be?" *** ***
+
+--------------------------------------------------------------------------------
+3. TWO MORE CONVENTION TRAPS IN THE SAME NEIGHBOURHOOD
+--------------------------------------------------------------------------------
+  (i) *** "JOHNSON RADIUS" IS ALSO OVERLOADED.  For RS this corpus writes
+      1 − sqrt(ρ); the q-ary Johnson function above is J_q(δ) in terms of the
+      DISTANCE.  They agree for MDS codes (δ = 1 − ρ, and the large-q limit of
+      J_q(1−ρ) is 1 − sqrt(ρ)), but the arguments differ — one takes a RATE, the
+      other a DISTANCE, and one is q-dependent.  STATE WHICH FORM IS IN USE. ***
+  (ii) "CAPACITY" is already flagged in `abf26_*.txt` §14 as meaning either
+      δ_min = 1 − ρ or the Elias radius depending on author.  §2 now explains
+      WHY the two get conflated: they differ only by the H_q correction, which
+      vanishes as q → ∞ (1 − ρ − 1/log₂q <= r_E < 1 − ρ, [CGHLL26] A.5).  *** AT
+      A 31-BIT BASE FIELD THAT CORRECTION IS 1/31 ≈ 0.032 — THE ENTIRE DEFICIT
+      `TABLE_1` CASE B MEASURES.  The convention trap and the physical effect
+      are the same phenomenon. ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. Classical sources not fetched.  Bound statements are the standard
+      asymptotic forms (Cover–Thomas / MacWilliams–Sloane / Guruswami's notes);
+      the o(1)'s and the exact finite-n forms differ between sources.
+  L2. *** THESE ARE ASYMPTOTIC RATE–DISTANCE BOUNDS FOR CODE FAMILIES.  They do
+      not directly bound list sizes, correlated agreement, or anything else this
+      corpus computes at fixed n.  §2's identity is a statement about the
+      DEFINITIONS, and its value is expository, not technical. ***
+  L3. The LP/Delsarte bound is mentioned for completeness only; nothing in this
+      corpus uses it, and it is not obviously applicable to the prize's question.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** FIX THE ELIAS TERMINOLOGY ONCE, EARLY.  A referee who knows coding
+      theory will read "Elias radius" and think "Elias–Bassalygo bound".  One
+      footnote — "we follow [CS25]/[FS25] in calling r_E, defined by
+      ρ = 1 − H_q(r_E), the Elias radius; it is the q-ary Johnson radius of the
+      Elias–Bassalygo-extremal distance at rate ρ, and is not the EB bound
+      itself" — removes the ambiguity and demonstrates command of both. ***
+  R2. *** §2's REFRAMING IS THE BEST ONE-SENTENCE STATEMENT OF THE PRIZE FOUND
+      IN THIS REVIEW: "RS is Singleton-extremal but not Elias–Bassalygo-extremal;
+      the open window is the gap between the two extremalities, measured through
+      the Johnson bound."  It is verified, it is short, and it needs no
+      cryptography to state. ***
+  R3. GV IS THE BENCHMARK FOR THE NEW CODE FAMILIES (quasi-Abelian, RAA, Bolt's).
+      With this entry the corpus can now say what "attains GV up to a gap" means
+      relative to what RS attains — see `code_switching_family.txt` §11.
+  R4. THE PLOTKIN 1 − 1/q CEILING EXPLAINS WHY q-ARY QUANTITIES SATURATE AT
+      1 − 1/q RATHER THAN 1 — relevant wherever a radius is compared to "1".
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  eli57_johnson62_the_classical_radii.txt   (the list-decoding radii proper)
+  reed_solomon_mds_and_weight_enumerators.txt  (Singleton met with equality)
+  st20_generalized_singleton_bound.txt
+  _tables/TABLE_1_deficit.txt               (r_E in the sense of (a))
+  cs25_crites_stewart_conjectures.txt, fs25_small_field_snargs.txt
+  cghll26_stwo_whitepaper.txt §(c)          (1 − ρ − 1/log₂q <= r_E < 1 − ρ)
+  code_switching_family.txt §11             (GV as the benchmark)
+  abf26_arnon_boneh_fenzi_open_problems.txt §14  (the "capacity" trap)

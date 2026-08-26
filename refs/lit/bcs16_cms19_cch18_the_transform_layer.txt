@@ -1,0 +1,273 @@
+================================================================================
+THE TRANSFORM LAYER — [BCS16], [CMS19], [CCH+18/19]
+  Ben-Sasson–Chiesa–Spooner, INTERACTIVE ORACLE PROOFS
+  Chiesa–Manohar–Spooner, SUCCINCT ARGUMENTS IN THE QUANTUM RANDOM ORACLE MODEL
+  Canetti–Chen–Holmgren–Lombardi–Rothblum–Rothblum–Wichs, FIAT–SHAMIR
+================================================================================
+TIER 2 — protocol layer, GROUPED ENTRY.
+ROLE    *** THE MACHINERY THAT TURNS A ROUND-BY-ROUND SOUNDNESS ERROR — THE
+        THING PROXIMITY GAPS ACTUALLY BOUND — INTO A DEPLOYED BIT COUNT.
+        THIS IS THE TOP RUNG OF _tables/TABLE_3_protocol_chain.txt. ***
+STATUS  BCS16 §§1.3.2–1.4 read; CMS19 §8 read; CCH+18 abstract/positioning.
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/bcs16_iop.pdf                    (48 pp.)
+        refs/lit/_pdf/cms19_succinct_args_qrom.pdf     (56 pp.)
+        refs/lit/_pdf/cchlrrw18_fiat_shamir_correlation.pdf  ("Fiat-Shamir From
+                                                        Simpler Assumptions")
+
+BIB
+  @inproceedings{BCS16,
+    author = {Eli Ben-Sasson and Alessandro Chiesa and Nicholas Spooner},
+    title  = {Interactive Oracle Proofs}, booktitle = {TCC 2016-B},
+    series = {LNCS}, volume = {9986}, pages = {31--60}, year = {2016},
+    note   = {ePrint 2016/116},
+  }
+  @inproceedings{CMS19,
+    author = {Alessandro Chiesa and Peter Manohar and Nicholas Spooner},
+    title  = {Succinct Arguments in the Quantum Random Oracle Model},
+    booktitle = {TCC 2019}, year = {2019}, note = {ePrint 2019/834},
+  }
+  @inproceedings{CCHLRRW19,
+    author = {Ran Canetti and Yilei Chen and Justin Holmgren and Alex Lombardi
+              and Guy N. Rothblum and Ron D. Rothblum and Daniel Wichs},
+    title  = {Fiat-Shamir: from practice to theory}, booktitle = {STOC 2019},
+    pages  = {1082--1090}, year = {2019},
+    note   = {ePrint 2018/1004 is the companion "Fiat-Shamir From Simpler
+              Assumptions"; the round-by-round notion is usually cited as
+              [CCH+19] or [CCHLRR18]},
+  }
+  *** CITATION-KEY WARNING.  This trio appears under many keys.  [CGHLL26] Thm
+  22 cites "[BCS16, CMS19]"; [CMS19] itself cites the RBR definition as
+  "[CCHLRR18]"; [KRS25] cites it as "[CCH+19]".  ALL THREE MEAN THE SAME
+  ROUND-BY-ROUND SOUNDNESS NOTION. ***
+
+================================================================================
+1. [BCS16] — IOPs, STATE-RESTORATION ATTACKS, AND THE COMPILER
+================================================================================
+THE MODEL.  An INTERACTIVE ORACLE PROOF generalises both IPs (prover messages
+become ORACLE strings the verifier queries locally) and PCPs (more than one
+round).  A NON-INTERACTIVE RANDOM-ORACLE PROOF (NIROP) is what you deploy.
+
+*** STATE-RESTORATION ATTACKS — THE DEFINITION EVERYTHING ELSE HANGS ON. ***
+  "the malicious prover and the verifier start interacting, as they normally
+  would in an IOP; AT ANY MOMENT, HOWEVER, THE PROVER CAN CHOOSE TO SET THE
+  VERIFIER TO ANY STATE AT WHICH THE VERIFIER HAS PREVIOUSLY BEEN, and the
+  verifier then continues onwards from that point WITH FRESH RANDOMNESS."
+  An unbounded prover would always win, so budget it: a prover is b-ROUND if it
+  plays at most b rounds in any interaction.  The IOP has STATE-RESTORATION
+  SOUNDNESS s_sr(x, b) if no b-round state-restoring prover makes the verifier
+  accept x ∉ L with probability greater than s_sr(x, b).
+  *** THIS IS THE PRECISE FORMALISATION OF "THE PROVER RE-GRINDS THE CHALLENGE
+  UNTIL IT LIKES IT", WHICH IS EXACTLY WHAT A NON-INTERACTIVE PROVER CAN DO
+  FOR FREE.  GRINDING AND SALTING ARE INSIDE THIS MODEL BY DEFAULT — see
+  [CGHLL26] §5.3: "salts do not affect Theorem 22, since the BCS state-
+  restoration analysis presumes them per default." ***
+
+THEOREM 1.2 (IOP → NIROP).  There is a polynomial-time transformation T such
+that if (P,V) is a PUBLIC-COIN IOP for R with state-restoration soundness
+s_sr(x,b), then T(P,V) is a NIROP for R with soundness
+        s_sr(x, m)  +  O(m^2 · 2^{-λ}),
+where m bounds the malicious prover's random-oracle queries and λ is the
+security parameter.  *** "The aforementioned soundness is TIGHT UP TO SMALL
+FACTORS." ***  Compare [CGHLL26] eq. (89): (T+R)·max_i ε_i + 3(T^2+1)/2^λ — the
+same two terms, the second being the collision term m^2/2^λ.
+  T IS BENIGN: (1) prover and verifier runtimes are linear in the IOP's (up to
+  poly(λ)); (2) proof of knowledge is preserved; (3) HONEST-VERIFIER statistical
+  ZK becomes MALICIOUS-VERIFIER statistical ZK.
+  ZK CAVEAT (Remark 1.4): the ZK notion is in the EXPLICITLY-PROGRAMMABLE random
+  oracle (EPRO) model; the non-programmable notion is NOT achievable for NIROPs
+  (Appendix C).  Soundness and PoK do NOT rely on programming.
+
+THEOREM 1.5 (state-restoration soundness vs ordinary soundness, TIGHT).
+  For any public-coin k-round IOP and x ∉ L, for all b >= k(x)+1,
+        C(b, k(x)+1)·s(x)·(1-o(1))  <=  s_sr(x,b)  <=  C(b, k(x)+1)·s(x),
+  and BOTH bounds are attained by some IOP.
+  *** THE COST OF NON-INTERACTIVITY IS A BINOMIAL FACTOR C(b, k+1) IN THE
+  SOUNDNESS ERROR.  For k rounds and a b-round budget that is roughly b^{k+1}.
+  THAT IS WHY MULTI-ROUND PROTOCOLS LIKE FRI NEED ROUND-BY-ROUND SOUNDNESS
+  RATHER THAN PLAIN SOUNDNESS: plain soundness degrades by b^{k+1}. ***
+  Remark 1.6: r-fold parallel repetition with r = Ω((k log b + λ)/log s(x))
+  gives s_sr = 2^{-λ} in general, "pessimistic" for robust IOPs.
+
+THE COMPILER, CONCRETELY.  It unifies two older transformations:
+  * FIAT–SHAMIR [FS86, PS96]: IP → NIROP.  Prover runs the interaction in its
+    head, setting the verifier's next message to ρ(transcript so far).
+  * MICALI/VALIANT CS PROOFS [Mic00, Val08]: PCP → NIROP.  Merkle-commit the
+    PCP, query ρ on the root for the PCP verifier's randomness, ship the root
+    plus authentication paths.
+  BCS handles both at once: σ_0 := ρ(x), and round i derives the verifier's
+  message from σ_{i-1} while Merkle-committing the prover's i-th oracle.
+  *** "Our analysis of the compiler gives, in particular, a UNIFIED
+  UNDERSTANDING of all of these constructions."  And a pointed remark: "we are
+  not aware of works that study the security of the Fiat–Shamir paradigm, in
+  the random oracle model, applied to a public-coin IP with ARBITRARY NUMBER OF
+  ROUNDS; the analyses that we are aware of focus on the case of 2 rounds." ***
+
+RELATED NOTIONS (Remark 1.3).  State restoration GENERALISES resetting attacks
+[BGGL01] (so resettable soundness is bounded above by s_sr, and bounds on the
+former do not imply bounds on the latter), and is polynomially related to
+BACKTRACKING [BD16], which charges more for restoring older states.
+
+§8 — OPTIMAL ATTACKS.  BCS16 also proves that for any public-coin IOP there is a
+SIMPLE state-restoration attack of optimal expected cost, via a correspondence
+between IOP verifiers and TREE EXPLORATION GAMES against Nature.
+  *** THE EXISTENCE OF A UNIVERSAL OPTIMAL ATTACK IS WHY THE BOUND IS TIGHT AND
+  NOT MERELY AN UPPER BOUND. ***
+
+================================================================================
+2. [CMS19] — ROUND-BY-ROUND SOUNDNESS, AND THE QUANTUM CASE
+================================================================================
+*** THE DEFINITIONS THE WHOLE PROXIMITY-GAP LITERATURE'S ε_i REFER TO. ***
+
+DEFINITION 8.3 (STATE FUNCTION).  A deterministic, POSSIBLY INEFFICIENT
+  function state(x, tr) ∈ {0,1} with:
+    * EMPTY TRANSCRIPT: state(x, ∅) = 0.
+    * PROVER MOVES: if the prover is about to move and state(x, tr) = 0, then
+      ∀Π, state(x, tr‖Π) = 0.  [THE PROVER CAN NEVER ESCAPE A DOOMED STATE.]
+    * FULL TRANSCRIPT: if tr is full and state(x, tr) = 0, then V^Π(x; m) = 0.
+      [A DOOMED FULL TRANSCRIPT IS REJECTED.]
+
+DEFINITION 8.4 (ROUND-BY-ROUND SOUNDNESS, [CCHLRR18] adapted to IOPs).
+  (P,V) has RBR soundness error ε if there is a state function such that for all
+  x ∉ L(R) and every transcript tr where THE VERIFIER is about to move with
+  state(x,tr) = 0,
+        Pr_m [ state(x, tr‖m) = 1 ]  <=  ε.
+  *** IN WORDS: FROM A DOOMED STATE, A FRESH VERIFIER CHALLENGE RESCUES THE
+  PROVER WITH PROBABILITY AT MOST ε.  THIS IS EXACTLY WHAT A PROXIMITY GAP
+  BOUNDS: "the set of bad λ has density <= ε."  THE ε_pg / ε_ca / ε_mca OF
+  [ABF26] ARE THE ε OF THIS DEFINITION, ROUND BY ROUND. ***
+  DEFINITION 8.5 (RBR KNOWLEDGE ERROR k): same, with a polynomial-time extractor
+  E such that whenever Pr_m[state(x,tr‖m)=1] > k, (x, E(x,tr)) ∈ R.
+
+*** WHY RBR AND NOT PLAIN SOUNDNESS: BY BCS16 THM 1.5 PLAIN SOUNDNESS DEGRADES
+BY C(b, k+1) UNDER STATE RESTORATION.  RBR SOUNDNESS DOES NOT — the prover
+must win ONE round from a doomed state no matter how many times it restores,
+so the error is the MAX over rounds times the query budget, not a product.
+THAT IS THE CONTENT OF [CGHLL26] Thm 22's "(T+R)·max_i ε_i", and its remark
+"the maximum stands for the weakest link in the chain of reductions, and this
+is the only round the attacker needs to break." ***
+
+THEOREM 8.6 (CMS19's main result, QUANTUM).  For an IOP with proof length ℓ and
+query complexity q, the BCS construction gives a non-interactive argument with:
+  1. SOUNDNESS: if the IOP has RBR soundness error ε, the argument has soundness
+     error  O( t^2·ε + t^3/2^λ )  against QUANTUM attackers making at most
+     t - O(q log ℓ) random-oracle queries.
+  2. KNOWLEDGE: if RBR knowledge error k, extraction probability
+     Ω( µ - t^2·k - t^3/2^λ ) against quantum attackers winning w.p. >= µ;
+     positive for µ = Ω(t^2 k + t^3/2^λ).
+  3. ZERO KNOWLEDGE: preserved from honest-verifier statistical ZK.
+  *** THE CLASSICAL BOUND IS LINEAR IN t (BCS16/[CGHLL26] eq. 89: (T+R)·max ε);
+  THE QUANTUM BOUND IS QUADRATIC, O(t^2 ε), WITH A CUBIC COLLISION TERM t^3/2^λ.
+  A DEPLOYMENT TARGETING σ BITS CLASSICALLY DOES NOT AUTOMATICALLY GET σ BITS
+  POST-QUANTUM: the t^2 costs roughly a factor 2 in the exponent.  [CGHLL26]
+  defers QROM security to a future version — this is the bound it will need. ***
+
+BCS VERIFIER MECHANICS (§8.2, needed to read Remark 23 of [CGHLL26]).
+  π = ( σ, (rt_j)_{j∈[k]}, (ap_i)_{i∈[q]}, (v_i)_{i∈[q]} ).  The verifier
+  initialises σ_0 := 0^λ; for j ∈ [k] computes m_j := h(σ_{j-1}, "j") and
+  σ_j := h(m_j, rt_j); checks σ = σ_k; sets the query randomness
+  m_{k+1} := h(σ, "k+1"); runs the IOP verifier V(x; m) with m = (m_1,...,m_{k+1}),
+  answering its i-th query by CheckPath^h(rt_j, s, v_i, ap_i).
+  *** THE HASH CHAIN IS WHAT FORCES ROUNDS TO BE IN ORDER; the Merkle roots are
+  what bind the oracles.  Remark 8.2: CMS19 uses a SLIGHTLY DIFFERENT hash chain
+  from BCS16's for proof-technique reasons, and the BCS16 chain also works
+  quantumly "provided that the underlying IOP satisfies a slightly stronger
+  variant of round-by-round soundness" (§8.6; Appendix B shows RBR vs STRONG RBR
+  are tightly but not identically related, with a separating example in
+  Prop B.4). ***
+  Extraction is via HExtract (walk the hash chain backwards, abort on a
+  collision) plus the Merkle path extractor — the "generalized Valiant
+  extractor" [CGHLL26] Remark 23 says it adapts to MIXED-DOMAIN Merkle trees
+  "without giving a formal proof".  *** THAT ACKNOWLEDGED GAP IS IN S-TWO'S
+  CURRENT RELEASE, AND IT IS AN ARTEFACT OF MULTI-TABLE FRI'S DIFFERENT-HEIGHT
+  DOMAINS.  [HHM25]'s memoized Merkle tree is a regular tree over the largest
+  domain and removes it. ***
+
+================================================================================
+3. [CCH+18/19] — FIAT–SHAMIR FROM CORRELATION INTRACTABILITY
+================================================================================
+The theory-side programme: prove FS sound in the PLAIN model, from standard
+assumptions, by building CORRELATION-INTRACTABLE hash families.  A hash family H
+is correlation intractable for a relation R if it is hard, given h ← H, to find
+x with (x, h(x)) ∈ R.  If the interactive protocol's "bad challenge function" is
+in the class R is intractable for, FS is sound.
+  * This is the source of the ROUND-BY-ROUND notion itself (for IPs), which
+    [CMS19] adapted to IOPs — Def 8.4 above.
+  * The line runs [KRR17], [CCRR18], [CCH+19], [PS19], [BKM20], [HLR21],
+    [JKKZ21], [CJJ21], [CGJ+23], reaching FS soundness from LWE and from
+    sub-exponential DDH, for INTERACTIVE PROOFS and limited forms of arguments.
+  *** THE GAP THAT MATTERS HERE: THESE RESULTS COVER PROOFS (statistically
+  sound) AND SOME ARGUMENTS, NOT THE HASH-BASED IOP+PCS ARGUMENTS ACTUALLY
+  DEPLOYED.  For the deployed constructions the ROM heuristic is still what is
+  relied on — which is the opening [KRS25] walks through. ***
+
+================================================================================
+4. LIMITATIONS
+================================================================================
+  L1. *** EVERYTHING HERE IS IN THE RANDOM ORACLE MODEL (BCS16, CMS19) OR NEEDS
+      ASSUMPTIONS THAT DO NOT YET COVER DEPLOYED SYSTEMS (CCH+).  [KRS25] shows
+      the ROM step is not a theorem about instantiated hashes for at least one
+      deployed protocol family.  See krs25_fiat_shamir_attack_gkr.txt. ***
+  L2. BCS16 Thm 1.2's soundness is s_sr(x,m), and getting a good s_sr from a
+      plain soundness bound costs C(b, k+1) (Thm 1.5).  RBR soundness is the
+      escape, and it must be PROVED per protocol — it is not automatic.
+  L3. CMS19's quantum bound is O(t^2 ε + t^3/2^λ): quadratic in the query
+      budget.  Do not quote a classical bit count as post-quantum.
+  L4. CMS19 Remark 8.2 / §8.6 / App. B: the exact hash-chain shape matters, and
+      RBR vs STRONG RBR are not the same notion (Prop B.4 separates them).
+  L5. BCS16's ZK is in the EXPLICITLY-PROGRAMMABLE ROM; non-programmable ZK is
+      impossible for NIROPs (BCS16 App. C).
+  L6. Neither paper says anything about codes, distances, or list sizes.  They
+      consume an ε and produce a bit count.  *** THE ε IS WHERE THE PROXIMITY-GAP
+      LITERATURE LIVES, AND IT IS THE ONLY PLACE THE TWO BODIES OF WORK MEET. ***
+
+================================================================================
+5. RELATION TO THE_PROOF
+================================================================================
+  R1. *** THIS ENTRY IS THE ANSWER TO "WHAT IS ε_mca <= 2^-128 FOR?"  The chain
+      is: proximity gap / MCA bound  ⟹  per-round RBR soundness error ε_i
+      (Def 8.4)  ⟹  state-restoration soundness  ⟹  BCS-transformed NIROP
+      soundness (BCS16 Thm 1.2, restated with explicit constants as [CGHLL26]
+      Thm 22)  ⟹  a per-query success probability ε(T)/T <= 2^-σ  ⟹  "σ bits."
+      _tables/TABLE_3_protocol_chain.txt should name BCS16 Thm 1.2 and CMS19
+      Def 8.4 explicitly at those rungs. ***
+  R2. DEFINITION 8.4 IS THE RIGHT WAY TO SAY WHAT A PROXIMITY GAP IS FOR.  If
+      the paper wants one sentence connecting a combinatorial statement about
+      δ* to a security claim, it is: "a proximity gap with error ε is exactly a
+      round-by-round soundness bound of ε for the batching round, in the sense
+      of [CMS19, Def. 8.4]."  That is precise, citable, and short.
+  R3. BCS16 THM 1.5's BINOMIAL FACTOR IS THE REASON THE FIELD CARES ABOUT
+      ROUND-BY-ROUND AT ALL.  Worth one sentence: plain soundness s degrades to
+      ~C(b,k+1)·s under state restoration, and that is TIGHT (both bounds
+      attained).  RBR soundness is what survives non-interactivity.
+  R4. THE MAX-NOT-SUM POINT IS LOAD-BEARING FOR ANY PARAMETER CLAIM.  Under
+      Thm 22 the deployed error is (T+R)·MAX_i ε_i, not Σ_i ε_i.  A construction
+      that worsens ONE round's ε to the level of the current max costs nothing;
+      one that pushes a single round's ε above the max sets the whole system's
+      security.  *** IF THE PAPER MAKES A CLAIM ABOUT WHAT A GIVEN δ* WOULD DO
+      TO A DEPLOYED SYSTEM, IT MUST SAY WHICH ROUND AND COMPARE AGAINST THE MAX,
+      NOT THE SUM. ***
+  R5. GRINDING IS ALREADY INSIDE THE MODEL.  [CGHLL26] §5.3's salts "do not
+      affect Theorem 22, since the BCS state-restoration analysis presumes them
+      per default" — because a state-restoring prover may already re-draw
+      challenges.  So a table of grinding bits (S-two Tables 5–6) is a
+      LEGITIMATE reduction of ε_i, not a modelling gap.
+  R6. IF THE PAPER EVER SAYS "POST-QUANTUM", CMS19 THM 8.6 IS THE ONLY BOUND
+      AVAILABLE, AND IT IS QUADRATIC IN t.  S-two explicitly defers QROM
+      analysis.  Do not carry a classical σ across.
+
+================================================================================
+6. CROSS-REFERENCES
+================================================================================
+  cghll26_stwo_whitepaper.txt      (Thm 22 = BCS16 Thm 1.2 with constants;
+                                    Remark 23's mixed-domain extractor gap;
+                                    §5.3 grinding and salts)
+  krs25_fiat_shamir_attack_gkr.txt (what the ROM assumption is worth in practice)
+  _tables/TABLE_3_protocol_chain.txt
+  hab22_fri_summary_deep_ali_air.txt   (where FRI's per-round ε_i come from)
+  bchks25_improved_proximity_gaps.txt  (Cor 4.4: the weighted-CA bound that
+                                    feeds FRI's RBR analysis)
+  bbhr18_stark_and_the_fri_query_conjecture.txt
+  TO FETCH  [AY25] Arnon–Yogev, ePrint 2025/329 (white-box FS) — C31
+            [BBH+19] Bartusek et al., TCC 2019 — C32
+            [HHM25] memoized Merkle trees — C28

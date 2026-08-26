@@ -1,0 +1,84 @@
+================================================================================
+[BBHR18]  Ben-Sasson, Bentov, Horesh, Riabzev — SCALABLE, TRANSPARENT, AND
+          POST-QUANTUM SECURE COMPUTATIONAL INTEGRITY  (the STARK paper)
+================================================================================
+TIER 3 — Spine A (second ring).  Cited for the FRI QUERY CONJECTURE.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2018-046.pdf   (6 March 2018)
+
+BIB
+  @misc{BBHR18,
+    author = {Eli Ben-Sasson and Iddo Bentov and Yinon Horesh and Michael Riabzev},
+    title  = {Scalable, transparent, and post-quantum secure computational integrity},
+    howpublished = {Cryptology ePrint Archive, Paper 2018/046}, year = {2018},
+  }
+--------------------------------------------------------------------------------
+  *** [BBHR18] DISAMBIGUATION — DISCHARGES C8.  THERE ARE TWO PAPERS, SAME FOUR
+  AUTHORS, SAME YEAR, AND THE LITERATURE CITES BOTH AS [BBHR18]. ***
+
+  (A) THE STARK PAPER — THIS ENTRY.  Systems paper; the FRI query conjecture.
+      @misc{BBHR18stark,
+        author = {Eli Ben-Sasson and Iddo Bentov and Yinon Horesh and
+                  Michael Riabzev},
+        title  = {Scalable, transparent, and post-quantum secure computational
+                  integrity},
+        howpublished = {Cryptology ePrint Archive, Paper 2018/046}, year = {2018},
+        url    = {https://eprint.iacr.org/2018/046} }
+      LOCAL refs/lit/_pdf/2018-046.pdf
+
+  (B) THE FRI PAPER — fri18_fast_rs_iopp.txt.  The protocol and its soundness.
+      @inproceedings{BBHR18fri,
+        author    = {Eli Ben-Sasson and Iddo Bentov and Yinon Horesh and
+                     Michael Riabzev},
+        title     = {Fast {Reed--Solomon} Interactive Oracle Proofs of Proximity},
+        booktitle = {ICALP 2018}, series = {LIPIcs}, volume = {107},
+        pages     = {14:1--14:17}, year = {2018},
+        note      = {ECCC TR17-134} }
+      LOCAL refs/lit/_pdf/fri_eccc_tr17-134.pdf
+
+  HOW OTHERS CITE THEM:
+    [BCIKS20]  uses [BBHR18a] = FRI (B), [BBHR18b] = STARK (A).
+    [CGHLL26]  writes [BBHR18] for the *conjecture* line ("[BBHR18, BGKS20,
+               BCI+20, Sta23] assumed correlated agreement ... up to capacity"),
+               i.e. the STARK paper (A), and [BBHR18a] elsewhere for FRI (B).
+    [DP24]     writes [BBHR18a] for FRI (B).
+    [CGHLL26] A.2 lists "[BBHR18, BKS18, BGKS20]" among the *agreement-theorem*
+               ancestors — there it means the FRI paper (B).
+  *** RULE FOR THIS REPOSITORY: use BBHR18stark and BBHR18fri as bib keys, never
+  a bare BBHR18, and check which one a quoted claim belongs to.  A claim about
+  the FRI FOLD or its soundness is (B); a claim about the QUERY CONJECTURE or
+  about a deployed STARK is (A). ***
+--------------------------------------------------------------------------------
+
+WHAT IT IS
+  The first realisation of a transparent ZK proof system (ZK-STARK) with
+  verification scaling exponentially faster than database size, demonstrated
+  concretely.  No trusted setup, no trapdoors, post-quantum plausible.  Built on
+  interactive oracle proofs, including "a 'fast' (linear time) IOP system for
+  error correcting codes."
+
+WHY IT IS IN THIS LITERATURE
+  * *** THE FRI QUERY CONJECTURE (LANDING.md §7.2): s ~ lambda/log(1/rho) FRI
+    QUERY invocations should suffice for lambda-bit security.  [BCIKS20] proves
+    s ~ 2 lambda/log(1/rho) and shows that Conjecture 8.4 would imply the rest. ***
+    STATUS: inherits Conjecture 8.4's fate; the repaired form is open.
+  * It is the system [BCIKS20] §3.2's "33% fewer FRI queries" and §8.1's VSS
+    application are aimed at, and the ALI protocol [BGKS20]'s DEEP-ALI improves.
+  * [BCHKS25] §1.4.5's CYCLE-SUM / DEEP-ALI limit (Thm 1.17) is a limit on this
+    system's soundness analysis.
+
+LIMITATIONS
+  L1. A systems paper.  Its coding content is inherited from the FRI paper and
+      from [BCIKS20].
+  L2. The query conjecture is a CONJECTURE, and a downstream one — it follows
+      from Conjecture 8.4, which is false as stated.  Cite it as an open question
+      in its repaired form, not as folklore.
+  L3. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * *** THIS IS WHERE THE "FACTOR ~2 IN ARGUMENT SIZE" CLAIM COMES FROM, and the
+    right citation for what a larger delta* buys. ***  [BCIKS20] proves
+    s ~ 2 lambda/log(1/rho); the conjecture asks for s ~ lambda/log(1/rho); the
+    gap is the factor of two.  [ABF26] §6.4.1's 64-vs-128 bits and [DG25] §1.5's
+    query table (102.80 vs 200.00 at rho = 1/2) are the same statement in two
+    other currencies.  Quote whichever fits, and cite this for the origin.

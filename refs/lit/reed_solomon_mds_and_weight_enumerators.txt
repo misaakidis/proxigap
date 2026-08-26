@@ -1,0 +1,143 @@
+================================================================================
+REED–SOLOMON, MDS, AND THE EXACT WEIGHT ENUMERATOR
+  the code itself — which this corpus had never entered
+================================================================================
+  [RS60]   Reed, Solomon — POLYNOMIAL CODES OVER CERTAIN FINITE FIELDS
+  [Sin64]  Singleton — MAXIMUM DISTANCE q-NARY CODES
+  [MS77]   MacWilliams, Sloane — THE THEORY OF ERROR-CORRECTING CODES
+           (Ch. 11 Thm 6: the MDS weight enumerator; Ch. 5: MacWilliams identities)
+  [Mac63]  MacWilliams — the identity relating a code's and its dual's weight
+           enumerators
+================================================================================
+TIER 1 — *** THE CORPUS HAD 64 ENTRIES ABOUT REED–SOLOMON CODES AND NO ENTRY FOR
+        REED–SOLOMON CODES.  Three facts it needs and did not have: the GRS DUAL
+        (which `THE_PROOF` §2¾ uses by name), the MDS property, and the EXACT
+        WEIGHT ENUMERATOR — the canonical exact census in coding theory, which is
+        precisely the kind of object §9 computes. ***
+STATUS  CLASSICAL / TEXTBOOK, not fetched (Spine B convention).  *** THE WEIGHT
+        ENUMERATOR FORMULA BELOW WAS VERIFIED HERE AGAINST BRUTE-FORCE
+        ENUMERATION OF FOUR RS CODES — see §3. ***
+
+--------------------------------------------------------------------------------
+1. THE CODE, AND THE TWO DUALITY FACTS §2¾ RELIES ON
+--------------------------------------------------------------------------------
+  RS_k(D) = { (f(x))_{x∈D} : f ∈ F_q[X], deg f < k },  |D| = n <= q.
+  GRS_k(D, v) = { (v_x f(x))_{x∈D} } for nonzero multipliers v.
+
+  FACT 1 — MDS.  RS is [n, k, n−k+1]: it meets the SINGLETON BOUND d <= n−k+1
+  with equality.  Equivalently: EVERY k coordinates are an information set, and
+  any two distinct codewords agree in at most k−1 positions.  *** THE SECOND
+  FORM IS THE ONE THIS CORPUS ACTUALLY USES EVERYWHERE (agreement <= k−1 is what
+  makes "agreement > k−1 ⟹ equal" the workhorse of every quotient argument —
+  e.g. [Hab22] §4.1.1's "X·p_1(X) − p_2(X) has at least k+1 zeroes and hence must
+  be trivial"). ***
+
+  *** FACT 2 — THE DUAL OF A GRS CODE IS A GRS CODE, AND ITS MULTIPLIERS ARE
+  1/V_D'(x).  Precisely: GRS_k(D,v)^⊥ = GRS_{n−k}(D, w) with
+        w_x  =  1 / ( v_x · Π_{y ∈ D, y ≠ x} (x − y) )  =  1 / ( v_x · V_D'(x) ),
+  where V_D(X) = Π_{y∈D}(X − y).  *** THAT IS EXACTLY `THE_PROOF` §2¾'s
+  λ_i(f) = Σ_{x∈S} x^i f(x) / V_S'(x):  IT IS THE STANDARD GRS DUAL PAIRING WITH
+  v ≡ 1, EVALUATED AGAINST THE MONOMIAL BASIS.  §2¾ calls the resulting object
+  the "classical GRS dual", correctly — this is the theorem it is invoking, and
+  naming it costs one citation. *** ***
+  (On a smooth domain D = μ_n the derivative is explicit: V_D(X) = X^n − 1, so
+  V_D'(x) = n x^{n−1} = n/x for x ∈ μ_n.  *** SO ON THE PRIZE'S DOMAIN THE DUAL
+  MULTIPLIERS ARE 1/V_D'(x) = x/n — a SCALAR TIMES x.  The GRS dual of an RS code
+  on μ_n is an RS code again, up to the shift by one power of x.  THAT IS WHY THE
+  SMOOTH CASE IS SO CLEAN, AND IT IS WORTH ONE LINE IN THE PAPER. *** )
+
+--------------------------------------------------------------------------------
+2. *** THE EXACT WEIGHT ENUMERATOR — THE CLASSICAL EXACT CENSUS ***
+--------------------------------------------------------------------------------
+  For ANY [n, k, d = n−k+1] MDS code over F_q, the number of codewords of weight
+  exactly w is KNOWN EXACTLY ([MS77] Ch. 11 Thm 6):
+        A_0 = 1,      A_w = 0  for  1 <= w < d,   and for  d <= w <= n:
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │   A_w  =  C(n, w) · Σ_{j=0}^{w−d} (−1)^j C(w, j) ( q^{w−d+1−j} − 1 )      │
+  └──────────────────────────────────────────────────────────────────────────┘
+  *** THE WEIGHT DISTRIBUTION OF AN MDS CODE DEPENDS ONLY ON (n, k, q) — NOT ON
+  THE EVALUATION SET.  Every RS code with the same parameters has the SAME weight
+  enumerator, whatever its domain.  THAT IS A STRONG AND EASILY-OVERLOOKED FACT
+  IN A CORPUS PREOCCUPIED WITH DOMAINS: at the level of weights, the domain is
+  invisible; everything domain-dependent in this literature lives in the
+  JOINT/AGREEMENT structure of several words, not in the weight distribution of
+  one. ***
+  ==> *** THAT OBSERVATION IS WORTH A PARAGRAPH.  It explains why every
+      counterexample in `_tables/TABLE_2_attacks.txt` is built from a
+      CONFIGURATION (a line, a pair of monomials, a subspace) and never from a
+      single codeword's weight: single-codeword statistics cannot see the domain.
+      It also says where a census must live to be domain-sensitive. ***
+
+  MacWILLIAMS.  For any linear [n,k] code C over F_q with weight enumerator
+  W_C(x,y) = Σ_w A_w x^{n−w} y^w,
+        W_{C^⊥}(x, y)  =  (1/|C|) · W_C( x + (q−1)y,  x − y ).
+  *** SO THE DUAL'S ENUMERATOR IS DETERMINED.  Combined with Fact 2 (the dual of
+  RS is GRS with the same parameters swapped), the MDS formula is self-consistent
+  under duality — and any census that claims to count something dual-flavoured
+  can be sanity-checked against it. ***
+
+--------------------------------------------------------------------------------
+3. VERIFICATION DONE HERE, AND A FINDING ABOUT [DG25]
+--------------------------------------------------------------------------------
+  *** VERIFIED (2026-08-26): the formula above was checked against BRUTE-FORCE
+  enumeration of all q^k codewords for the RS codes
+        (n,k,q) = (4,2,5), (4,3,5), (6,3,7), (3,1,3),
+  matching A_w at every w and summing to q^k in each case. ***
+
+  *** AND THE FINDING.  [DG25] Lemma 3.13 uses the BOUND
+        |A_w|  <=  C(n, w) · q^{k − (n − w)}
+  and apologises for it — "That lemma's bound OVERCOUNTS, as it counts codewords
+  of weight less than w, and moreover counts those codewords multiple times."
+  BUT THE EXACT FORMULA EXISTS, AND THE COMPARISON IS FAVOURABLE.  Computed here:
+        ratio  bound / exact
+        q = 11,         n=8,  k=4 :  1.10 – 2.15   (loose at tiny q)
+        q = 101,        n=8,  k=4 :  1.01 – 1.08
+        q = 2^31 − 1,   n=64, k=32:  1.0000000005 – 1.0000000298
+  *** SO AT DEPLOYED FIELD SIZES [DG25]'s BOUND AGREES WITH THE EXACT MDS WEIGHT
+  ENUMERATOR TO WITHIN A FACTOR 1 + O(1/q).  THE OVERCOUNTING IT APOLOGISES FOR
+  IS NEGLIGIBLE IN THE REGIME THAT MATTERS.  That is worth knowing in both
+  directions: it means [DG25]'s §4 estimates lose essentially nothing there, and
+  it means replacing the bound with the exact formula would NOT tighten its
+  conclusions — a dead end worth not walking down. *** ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. Classical sources not fetched; the enumerator formula is verified
+      numerically here but the attribution ([MS77] Ch. 11 Thm 6) should be
+      checked against the book before citation, and there are several equivalent
+      forms in the literature (some written with C(w−1, j) and a (q−1) prefactor).
+  L2. *** THE WEIGHT ENUMERATOR IS A ONE-CODEWORD STATISTIC.  It says nothing
+      about lists, agreements between several words, or proximity gaps.  Do not
+      let §2's "exact census" language suggest otherwise — the exact object here
+      is the analogue of, not a substitute for, what §9 computes. ***
+  L3. The §1 remark about μ_n's dual multipliers (x/n) is a one-line computation
+      done here, not a citation; verify before use.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** §2¾'s "classical GRS dual" IS Fact 2, and it deserves the citation.
+      λ_i(f) = Σ x^i f(x)/V_S'(x) is the standard dual pairing with unit
+      multipliers.  On μ_n it simplifies to x/n. ***
+  R2. THE MDS AGREEMENT PROPERTY (any two codewords agree in <= k−1 places) IS
+      THE WORKHORSE OF EVERY QUOTIENT ARGUMENT IN THIS CORPUS.  Stating it once,
+      early, saves restating the degree count each time.
+  R3. *** THE DOMAIN-INVISIBILITY OF THE WEIGHT ENUMERATOR IS A GENUINE
+      OBSERVATION AND IT SUPPORTS THE PAPER'S FRAMING: single-codeword statistics
+      cannot distinguish a smooth domain from any other, so any domain-sensitive
+      result MUST be about configurations.  That is exactly what §2¾'s
+      two-row incidence matrix and §9's census are. ***
+  R4. [DG25]'s BOUND IS ALREADY ESSENTIALLY EXACT AT LARGE q (§3).  If anyone
+      proposes tightening `TABLE_1`'s DG25 column by using the exact enumerator,
+      the answer is: it buys a factor 1 + O(1/q) and changes nothing.
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  classical_rate_distance_bounds.txt          (Singleton in its family)
+  st20_generalized_singleton_bound.txt        (the list-decoding generalisation)
+  classical_decoding_locators_and_the_key_equation.txt  (the dual as syndrome map)
+  dg25_distances_of_random_words.txt          (Lemma 3.13 — see §3)
+  hardness_of_decoding_rs.txt
+  ../THE_PROOF.md §2¾

@@ -1,0 +1,28 @@
+================================================================================
+[KR26]  Kumar, Ron-Zewi — ADVANCES IN LIST DECODING OF POLYNOMIAL CODES
+================================================================================
+TIER 3 — Spine A, list-decoding ring (compact entry).  A SURVEY.
+ROLE    [ABF26] §3 points at it as "a recent full survey" of the combinatorial
+        list-decoding question.  The right single citation for background the
+        paper does not want to reproduce.
+STATUS  Metadata verified at ECCC; NOT READ.
+
+BIB
+  @techreport{KR26,
+    author      = {Mrinal Kumar and Noga Ron-Zewi},
+    title       = {Advances in List Decoding of Polynomial Codes},
+    institution = {Electronic Colloquium on Computational Complexity},
+    number      = {TR26-032}, year = {2026}, month = feb,
+    note        = {\url{https://eccc.weizmann.ac.il/report/2026/032/}},
+  }
+  Published 28 February 2026.  ECCC keywords: algebraic coding theory, error
+  correcting codes, list decodable codes, list decoding capacity, Reed-Muller
+  codes, Reed-Solomon codes.
+
+RELATION TO THE_PROOF
+  * Cite ONCE in the preliminaries, as the pointer for readers who want the
+    list-decoding background in full: "[ABF26] §3 surveys what is needed here;
+    see [KR26] for the broader picture."  That discharges the obligation to
+    recapitulate [ST20], [BGM23], [GZ23], [AGL24], [CZ25] in detail.
+  * TO READ if the list half (§11 item 4) is written out — a 2026 survey is the
+    fastest way to check that no newer result supersedes the bounds quoted here.

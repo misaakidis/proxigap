@@ -1,0 +1,167 @@
+================================================================================
+CLASSICAL ALGEBRAIC DECODING — LOCATORS, SYNDROMES, AND THE KEY EQUATION
+  the vocabulary `THE_PROOF.md` §§2¾ and 4 are written in, sourced
+================================================================================
+  [PGZ60/61] Peterson; Gorenstein, Zierler — the first algebraic RS/BCH decoder
+  [Ber68]    Berlekamp — ALGEBRAIC CODING THEORY (the iterative algorithm)
+  [Mas69]    Massey — SHIFT-REGISTER SYNTHESIS AND BCH DECODING
+  [For65]    Forney — ON DECODING BCH CODES (the error evaluator)
+  [SKHN75]   Sugiyama, Kasahara, Hirasawa, Namekawa — the EUCLIDEAN algorithm
+             decoder
+  [WB86]     Welch, Berlekamp — the "no-syndrome" / remainder decoder (patent)
+  [Gao03]    Gao — A NEW ALGORITHM FOR DECODING REED-SOLOMON CODES
+================================================================================
+TIER 1 — *** THIS IS NOT BACKGROUND.  `THE_PROOF.md` IS TITLED "UNIQUE DECODING
+        OF SMOOTH DOMAINS"; ITS §2¾ CONSTRUCTS THE GRS DUAL AND CALLS Λ_f A
+        "SYNDROME POLYNOMIAL"; ITS §4 SAYS "A LIE IS A GAPPED LOCATOR" AND CITES
+        AN "A9: THE LOCATOR DICTIONARY".  EVERY ONE OF THOSE OBJECTS HAS A NAME,
+        A 1960s PAPER, AND A STANDARD NORMALISATION.  THE CORPUS HAD NONE OF
+        THEM. ***
+STATUS  CLASSICAL / TEXTBOOK.  Primaries not fetched, by the same convention this
+        review uses for Spine B: the statements below are the standard ones and
+        are stable across MacWilliams–Sloane Ch. 9, Blahut, and Roth Ch. 6.
+        *** VERIFY A NORMALISATION AGAINST A TEXTBOOK BEFORE PUTTING A FORMULA IN
+        THE PAPER — conventions differ on whether the locator's roots are the
+        error positions or their inverses, and that sign flips half the
+        identities. ***
+
+--------------------------------------------------------------------------------
+1. THE OBJECTS, IN THE FORM `THE_PROOF` USES THEM
+--------------------------------------------------------------------------------
+  THE CODE.  RS_k(D) = { (f(x))_{x∈D} : deg f < k }, |D| = n, δ_min = 1 − ρ.
+  THE ERROR.  A received word r = c + e; the ERROR SET is T = supp(e).
+
+  *** THE ERROR-LOCATOR POLYNOMIAL.
+        Λ(X)  =  V_T(X)  =  Π_{x ∈ T} (X − x)
+                =  X^{|T|} − e_1(T)X^{|T|−1} + e_2(T)X^{|T|−2} − ⋯ ± e_{|T|}(T),
+  whose coefficients are (up to sign) the ELEMENTARY SYMMETRIC FUNCTIONS of the
+  error positions.  `THE_PROOF` §4's `V_T(X)` IS Λ; ITS `e_j(T)` ARE THE LOCATOR
+  COEFFICIENTS; AND ITS "WINDOW — THE TOP `a` COEFFICIENTS OF `V_T`" IS THE TOP
+  OF THE LOCATOR.  §2¾'s parenthetical confirms the identification: "specializing
+  to the monomial pair it re-derives the gap `e_1=⋯=e_{a−1}=0` with certificate
+  `±e_a(T)`." ***
+
+  *** THE SYNDROMES.  For a GRS code with dual multipliers v_x, the syndromes are
+        S_i  =  Σ_{x ∈ D} v_x x^i r(x),     i = 0, 1, …, n−k−1,
+  and they depend only on e, not on c (the defining property).  `THE_PROOF` §2¾'s
+        λ_i(f) = Σ_{x∈S} x^i f(x) / V_S'(x),   i < a
+  IS EXACTLY A SYNDROME MAP, with the standard GRS dual multipliers
+  v_x = 1/V_S'(x) — the derivative of the vanishing polynomial of the agreement
+  set, which is the textbook GRS dual normalisation (MacWilliams–Sloane Ch. 10,
+  or Roth Prop. 5.10).  *** SO §2¾'s "2×a incidence matrix M(S) = [λ(f_0); λ(f_1)]"
+  IS A PAIR OF SYNDROME VECTORS, AND ITS RANK CONDITION IS A STATEMENT ABOUT WHEN
+  TWO SYNDROME VECTORS ARE PROPORTIONAL.  §2¾ says so itself: "In syndrome
+  polynomials: the gap is proportionality Λ_{f_0} = −γΛ_{f_1}, the certificate is
+  the constant." *** ***
+
+  *** THE KEY EQUATION.  With S(X) = Σ_i S_i X^i the syndrome polynomial,
+        Λ(X) · S(X)  ≡  Ω(X)   (mod X^{n−k}),      deg Ω < deg Λ,
+  where Ω is the ERROR-EVALUATOR (Forney) polynomial.  Decoding = solve for
+  (Λ, Ω) of minimal degree.  FORNEY'S FORMULA then recovers the error magnitudes:
+        e_x  =  −Ω(x^{-1}) / Λ'(x^{-1})   (in one common normalisation).
+  *** THE KEY EQUATION IS THE STATEMENT THAT A LOCATOR AND A SYNDROME VECTOR
+  DETERMINE EACH OTHER UP TO A BOUNDED-DEGREE REMAINDER.  `THE_PROOF` §2¾'s
+  rank-1 condition — one bad challenge γ_S = −λ_i(f_0)/λ_i(f_1) *independent of
+  i* — IS THE STATEMENT THAT TWO KEY EQUATIONS SHARE A LOCATOR.  That is the
+  cleanest one-line translation of §2¾ into standard language, and it is worth
+  having. ***
+
+  THE THREE CLASSICAL SOLVERS, and why the choice matters here:
+   * [PGZ60/61] PETERSON–GORENSTEIN–ZIERLER: solve the linear system for Λ's
+     coefficients directly — a Hankel/Toeplitz system in the syndromes, O(t³).
+     *** PGZ IS THE ONE WHOSE SHAPE MATCHES §2¾: it is a RANK CONDITION ON A
+     STRUCTURED MATRIX BUILT FROM SYNDROMES.  The classical statement is that
+     the syndrome Hankel matrix has rank exactly |T|.  §2¾'s M(S) is a 2×a
+     matrix rather than a Hankel one, but the move — "read the error off the
+     rank of a syndrome matrix" — is PGZ's. ***
+   * [Ber68]/[Mas69] BERLEKAMP–MASSEY: find the shortest LFSR generating the
+     syndrome sequence; O(t²).  *** MASSEY'S REFRAMING IS THE ONE TO CITE FOR
+     THE "GAP" LANGUAGE: A RUN OF CONSECUTIVE SYNDROMES IS A LINEAR RECURRENCE,
+     AND THE LOCATOR IS ITS CONNECTION POLYNOMIAL.  A locator whose top a−1
+     coefficients vanish is a connection polynomial with a prescribed run of
+     zero taps — an unusually structured LFSR. ***
+   * [SKHN75] SUGIYAMA ET AL.: run the EXTENDED EUCLIDEAN ALGORITHM on
+     (X^{n−k}, S(X)) and stop when the remainder degree drops below (n−k)/2;
+     the Bézout cofactor is Λ.  *** THIS IS THE ONE THAT MATCHES §5's PROOF
+     TECHNIQUE.  §5 argues: "A row dependency is a pair (p, q) of bounded degrees
+     with pB_U + qA_U = 0; coprimality (Res ≠ 0) forces A_U ∣ p with
+     deg p < deg A_U, so p = q = 0."  THAT IS A BÉZOUT/RESULTANT ARGUMENT ON A
+     COPRIME PAIR — structurally the Euclidean decoder's correctness proof, run
+     backwards to prove NON-existence of a low-degree relation rather than to
+     find one.  §5 and Sugiyama are the same algebra with opposite intent. ***
+   * [WB86] WELCH–BERLEKAMP and [Gao03] GAO: skip syndromes entirely.  Gao's
+     version: interpolate g_1 through the received points, run the EEA on
+     (Π_{x∈D}(X−x), g_1) stopping at degree (n+k)/2, and the quotient is the
+     message.  *** GAO'S ALGORITHM IS THE CLEANEST "NO-SYNDROME" DECODER AND THE
+     ONE THAT GENERALISES BEST TO ARBITRARY EVALUATION SETS — worth knowing
+     because the syndrome formulation quietly assumes a convenient dual, which
+     on a general domain costs the V_S'(x) multipliers §2¾ carries explicitly. ***
+
+--------------------------------------------------------------------------------
+2. WHY THE DICTIONARY IS WORTH WRITING DOWN
+--------------------------------------------------------------------------------
+  *** A REFEREE WHO KNOWS CODING THEORY WILL READ §§2¾–5 AND SEE SYNDROMES,
+  LOCATORS, AND A EUCLIDEAN-STYLE COPRIMALITY ARGUMENT.  IF THE PAPER DOES NOT
+  NAME THEM, ONE OF TWO THINGS HAPPENS: EITHER THE REFEREE ASSUMES THE AUTHOR
+  DOES NOT KNOW THE CLASSICAL THEORY, OR THE REFEREE SPENDS THE REVIEW
+  RE-DERIVING THE TRANSLATION.  NAMING THEM COSTS FIVE SENTENCES AND CONVERTS A
+  SUSPICION INTO A CREDENTIAL. ***
+
+  THE DICTIONARY, EXPLICITLY:
+      THE_PROOF                          CLASSICAL NAME
+      ---------------------------------  --------------------------------------
+      V_T(X), the "locator"              error-locator polynomial Λ(X)
+      e_j(T)                             elementary symmetric functions =
+                                         (signed) locator coefficients
+      λ_i(f) = Σ x^i f(x)/V_S'(x)        GRS syndrome map with the standard
+                                         dual multipliers v_x = 1/V_S'(x)
+      Λ_{f_0}, Λ_{f_1}                   syndrome polynomials
+      "the gap": e_1 = ⋯ = e_{a−1} = 0   a run of vanishing top locator
+                                         coefficients  (see the BCH/HT/Roos
+                                         entry — this is *their* hypothesis)
+      certificate γ = ±e_a(T)            the first non-vanishing coefficient
+      rank M(S) = 1                      two syndrome vectors proportional; two
+                                         key equations sharing a locator
+      §5's Bézout/resultant argument     the Euclidean (Sugiyama) decoder's
+                                         correctness algebra, used to prove
+                                         non-existence rather than existence
+      "the window — the top a            the leading segment of Λ
+       coefficients of V_T"
+
+  *** AND ONE GENUINE OBSERVATION THE DICTIONARY PRODUCES, NOT MERELY A RENAMING:
+  CLASSICAL DECODING SOLVES FOR Λ GIVEN THE SYNDROMES.  `THE_PROOF` GOES THE
+  OTHER WAY — IT FIXES A *SHAPE* FOR Λ (the gap) AND COUNTS WHICH ERROR SETS T
+  REALISE IT.  THAT IS AN INVERSE PROBLEM TO DECODING, AND IT IS WHY A CENSUS
+  APPEARS WHERE AN ALGORITHM NORMALLY WOULD.  Saying that explicitly locates the
+  work: it is not a decoder, it is an enumeration of the locators a decoder could
+  face. *** ***
+
+--------------------------------------------------------------------------------
+3. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** CLASSICAL SOURCES, NOT FETCHED.  Normalisation conventions differ
+      (roots at error positions vs their inverses; syndrome index from 0 or 1;
+      Λ monic or with Λ(0) = 1).  CHECK ONE TEXTBOOK AND FIX A CONVENTION BEFORE
+      WRITING ANY FORMULA, and say which convention. ***
+  L2. ALL OF THIS IS UNIQUE-DECODING-RADIUS MACHINERY.  Berlekamp–Massey,
+      Sugiyama and Gao all stop at (d−1)/2.  Beyond it one needs
+      Guruswami–Sudan (already in `eli57_johnson62_the_classical_radii.txt`) or
+      power/interpolation decoding.  *** `THE_PROOF`'s δ* IS FAR BEYOND UNIQUE
+      DECODING, SO THE CLASSICAL DECODERS ARE THE *VOCABULARY*, NOT THE
+      *METHOD* — and the paper should say so in the same breath, or a reader
+      will object that BM cannot reach δ*. ***
+  L3. NOTHING HERE IS ABOUT SMOOTH DOMAINS SPECIFICALLY.  The classical theory is
+      domain-agnostic (that is its strength).  The smooth-domain specialisation
+      is the next entry's subject.
+
+--------------------------------------------------------------------------------
+4. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  cyclic_bounds_bch_ht_roos_shift.txt   (what a *gapped* locator means classically)
+  hardness_of_decoding_rs.txt           (what is known to be hard, and on which
+                                         domains)
+  yz26_syndrome_space_approach.txt      (the modern syndrome reformulation of
+                                         proximity gaps — same currency)
+  eli57_johnson62_the_classical_radii.txt   (Guruswami–Sudan, beyond unique)
+  deep_holes_of_reed_solomon_codes.txt
+  ../THE_PROOF.md §§2¾, 4, 5, and A9 ("the locator dictionary")

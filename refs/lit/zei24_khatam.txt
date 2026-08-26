@@ -1,0 +1,67 @@
+================================================================================
+[Zei24]  Zeilberger — KHATAM: PROXIMITY GAPS FOR MULTILINEAR EVALUATION FOR ALL
+         LINEAR CODES
+================================================================================
+TIER 2 — Spine A (second ring).
+ROLE    Independent origin of the MCA notion ("strong correlated agreement"), and
+        the general-linear-code proof of it — first at double Johnson, upgraded
+        to 1.5 Johnson in a later version.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2024-1843.pdf   (Hadas Zeilberger, Yale)
+
+BIB
+  @misc{Zei24,
+    author = {Hadas Zeilberger},
+    title  = {Khatam: Proximity Gaps For Multilinear Evaluation For All Linear Codes},
+    howpublished = {Cryptology ePrint Archive, Paper 2024/1843}, year = {2024},
+  }
+
+THE MAIN STATEMENT (abstract, verbatim in substance)
+  "if pi_L, pi_R are two vectors in F^n and if pi_L + r pi_R is close to a
+  codeword in C, then pi_L, pi_R AND (pi_L + r pi_R) ALL AGREE WITH CODEWORDS AT
+  POSITIONS IN THE SAME SET S subset [n], except with negligible probability over
+  r <- F."
+  *** THAT IS MUTUAL CORRELATED AGREEMENT, stated for ALL LINEAR CODES. ***
+  Quantitatively: the result holds as long as
+      |S| > ( (1 - Delta_C + eps)^{1/3} + eta ) n,
+  for eps, eta in [0,1], with failure probability smaller than  3/(eps eta |F|),
+  where Delta_C is the minimum distance of the code.
+  *** THE 1/3 EXPONENT IS THE 1.5 JOHNSON BOUND. ***  (An early version of the
+  paper proved the DOUBLE Johnson radius 1 - (1-delta)^{1/4}; a later version
+  upgraded to 1.5 Johnson, concurrently with [GKL24] — see [Hab25] §1 footnote 1.)
+
+MOTIVATION
+  BaseFold (CRYPTO 2024) combines multilinear PCS with code-based SNARKs and gets
+  an excellent prover/verifier trade-off, but "suffered from larger proof sizes
+  than its univariate counterparts, DUE TO UNPROVEN CLAIMS ABOUT LINEAR CODES,
+  WHICH WERE NOT RELEVANT IN THE UNIVARIATE SETTING."  This paper closes that gap
+  and gives a 2x reduction in proof size against BaseFold and other
+  field-agnostic hash-based SNARKs.
+
+WHAT THE LITERATURE CITES IT FOR
+  * The name: [KKH26] Related Work records that the stronger global notion,
+    MUTUAL correlated agreement, "is due to [Zei24] and [ACFY25]".
+  * [Hab25] §1: "An early version of [Zei24] proves mutual correlated agreement
+    up to theta = 1 - (1-delta)^{1/4} (the 'double' Johnson radius)", later
+    upgraded to 1.5 Johnson.
+  * [BCHKS25] §1.5: [Zei24] and [GKL24] give [BKS18]/[BGKS20] in the stronger MCA
+    form.
+  * [Hab25] footnote 2: [Zei24]'s and [GKL24]'s proofs "rely on SET INTERSECTION
+    GAMES, and the decomposition of E is done with respect to the various lines
+    of polynomials which are constructed from agreement set intersections" —
+    a combinatorial route, against [Hab25]'s algebraic one.
+
+LIMITATIONS
+  L1. 1.5 Johnson, for GENERAL linear codes.  For RS at rho >= 1/2 the ordinary
+      Johnson radius 1 - sqrt(rho) is LARGER, so this is not the record for the
+      prize's code (see the ladder: at rho = 1/2, 1.5 Johnson = 0.2063 against
+      Johnson 0.2929).
+  L2. The error 3/(eps eta |F|) is field-size-limited in the usual way.
+  L3. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * Cite for the ORIGIN OF THE NOTION alongside [ACFY25].
+  * Cite footnote-2's methodological contrast (set-intersection games vs. algebraic
+    decomposition) when explaining that THE_PROOF's route is a third one —
+    neither combinatorial intersection games nor function-field decoding, but a
+    2-adic census.  Three named routes is a better framing than two.

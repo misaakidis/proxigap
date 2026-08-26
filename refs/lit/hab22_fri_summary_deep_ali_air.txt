@@ -1,0 +1,599 @@
+================================================================================
+[Hab22]  Haböck — A SUMMARY ON THE FRI LOW DEGREE TEST
+         (FRI · DEEP algebraic linking · AIR · the list-decoding regime)
+================================================================================
+TIER 1 — Spine A, protocol layer.
+ROLE    *** THE CONNECTIVE TISSUE OF THE WHOLE STACK, AND THE BEST SINGLE
+        REFERENCE FOR HOW A PROXIMITY-GAP THEOREM BECOMES SNARK SOUNDNESS.
+        It runs the chain: correlated agreement -> FRI soundness -> FRI as a
+        polynomial commitment scheme -> DEEP-ALI -> satisfiability of an AIR,
+        with explicit error bounds at each step, and closes with §5.4 "Beyond
+        the Johnson bound?" — which is the prize question, stated from the
+        protocol side. ***
+        *** IT ALSO CONTAINS THE FRI FOLD IN FULL, WHICH IS THE OPERATION
+        THE_PROOF §5 IS ABOUT. ***
+STATUS  §§1, 2, 3.1-3.5, 4.2, 5.1-5.4 read.  §4.1 (the PCS constructions in the
+        unique-decoding regime) and the appendices skimmed.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2022-1216.pdf   (ePrint 2022/1216; this version dated
+        17 Dec 2024.  Polygon Labs.)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{Hab22,
+  author = {Ulrich Hab\"ock},
+  title  = {A summary on the {FRI} low degree test},
+  howpublished = {Cryptology ePrint Archive, Paper 2022/1216}, year = {2022},
+}
+The author is explicit about its status: "We stress the fact that this summary
+does not present any novelties.  Instead it is an outcome of my learnings when
+reading the papers [BCI+20], [BGKS20], [BBHR18a], [KPV19] and [Sta23]."
+It nevertheless CLARIFIES TWO POINTS OF THE ETHSTARK DOCUMENTATION [Sta23]:
+"the usage of DEGREE CORRECTION FACTORS (these are NOT NEEDED for the DEEP
+method), and the QUADRATIC occurrence of the decoder list size bound in their
+soundness error formula, WHICH CAN BE REPLACED BY A LINEAR TERM."
+
+--------------------------------------------------------------------------------
+2. THE SETTING
+--------------------------------------------------------------------------------
+"FRI ... is a low-degree test for functions on an FFT DOMAIN, i.e. A SMOOTH
+MULTIPLICATIVE SUBGROUP D OF A FINITE FIELD F."  Given f : D -> F, FRI proves f
+corresponds to a polynomial of low degree relative to |D|.
+NOTATION: |D| and k both powers of two; F^* smooth enough to contain subgroups of
+order k and |D|;  RS_k[F,D] = {p(x)|_{x in D} : deg p <= k-1}, rate rho = k/n.
+*** NOTE THE CONVENTION: RS_k has degree <= k-1, i.e. k is the DIMENSION. ***
+The verifier learns only that f is theta-CLOSE to a low-degree p, i.e. agrees
+with p on a set A of density >= 1 - theta.  "In applications the agreement set is
+chosen large enough to infer GLOBAL properties on the low degree polynomial.  It
+is exactly this INFERENCE PRINCIPLE which makes FRI applicable to proving
+algebraic relations between a set of low-degree polynomials, might it be circuit
+satisfiability or the evaluation identities for building a polynomial commitment
+scheme."
+§2 opens: "As in polynomial IOPs, BUILDING RANDOM LINEAR COMBINATIONS IS THE CORE
+REDUCTION ARGUMENT IN FRI.  While the soundness of it is easily proven in the
+polynomial model, THIS IS NOT THE CASE FOR DOMAIN EVALUATIONS."  — i.e.
+correlated agreement is exactly what is needed to close that gap.
+
+--------------------------------------------------------------------------------
+3. THE FRI FOLD, IN FULL  (§3.1)  — this is THE_PROOF §5's operation
+--------------------------------------------------------------------------------
+PROTOCOL 1 (COMMIT PHASE).  Polynomials p_0, p_1, ..., p_r over domains
+D_0 ⊇ D_1 ⊇ ... ⊇ D_r, with degree bounds k_i decreasing at the same ratio as the
+domains.  REDUCTION FACTORS a_i = k_{i-1}/k_i = |D_{i-1}|/|D_i| >= 2 (powers of
+two).  In round i the prover DECOMPOSES
+    *** p_{i-1}(X) = F_0(X^{a_i}) + X F_1(X^{a_i}) + ... + X^{a_i - 1} F_{a_i-1}(X^{a_i}),
+        each deg F_j < k_{i-1}/a_i = k_i.
+        "(For a_i = 2 THIS IS THE DECOMPOSITION INTO ODD AND EVEN PARTS.)" ***
+The verifier samples lambda_i <- F; the prover returns
+    *** p_i(Y) = F_0(Y) + lambda_i F_1(Y) + ... + lambda_i^{a_i-1} F_{a_i-1}(Y) ***
+as a word on the reduced domain D_i = D_{i-1}^{a_i} = {x^{a_i} : x in D_{i-1}}.
+At the last step p_r is revealed in full.
+
+THE REDUCTION MAP.  pi_i : D_{i-1} -> D_i, x |-> x^{a_i}.  For y = x^{a_i} the
+values F_0(y),...,F_{a_i-1}(y) are uniquely determined by p_{i-1} on the COSET
+pi_i^{-1}(y) = x * ker(pi_i).  With tau a generator of
+ker(pi_i) = {1, tau, ..., tau^{a_i - 1}} and (L_0,...,L_{a_i-1}) the Lagrange
+interpolation map for that coset,
+    *** p_i(pi_i(x)) = FFT_{lambda_i / x}( p_{i-1}(tau^0 x), ..., p_{i-1}(tau^{a_i-1} x) )   (4)
+    — THE FOLD IS THE FOURIER TRANSFORM OF THE FIBRE, EVALUATED AT lambda_i/x. ***
+Equation (4) is what the query phase uses to check consistency.
+COST NOTE: computing p_i from p_{i-1} via (4) costs
+|D_i|((a_i + 1 + (a_i/2)log a_i) M + ...), and beats the FFT-of-the-combination
+route whenever 1 + (a_i/2) log_2 a_i < log_2 |D_i| — true for most steps at
+a_i = 2.
+
+*** THE CORRESPONDENCE WITH THE_PROOF, AND IT IS EXACT AT a = 2:
+      Protocol 1's decomposition   p_{i-1}(X) = F_0(X^2) + X F_1(X^2)
+      IS §5's                      D_U(X) = A_U(X^2) + X B_U(X^2).
+      ker(pi_i) at a_i = 2 is {1, -1}, so pi_i^{-1}(y) = {x, -x}
+      IS §4's "binary tree of INVOLUTIONS x |-> -x; folding is squaring,
+      mu_n -> mu_{n/2}".
+      D_i = D_{i-1}^2 IS §4's carry-tree level structure.
+    THE PAPER SHOULD CITE PROTOCOL 1 WHEN INTRODUCING §5's FOLD.  It costs one
+    sentence and establishes, to the exact audience that will referee this, that
+    the object under study is the deployed one and not a new construction. ***
+
+--------------------------------------------------------------------------------
+3b. §§3.3-3.5 — BATCHING, SOUNDNESS, AND WORKED PARAMETERS
+    [ACTION ITEM C21, DISCHARGED]
+--------------------------------------------------------------------------------
+§3.3 BATCHING.  For a batch q_0,...,q_{L-1} in F^D the prover forms
+    h(X) = sum_i lambda_i q_i(X)                                          (6)
+and sends its oracle; both parties then run FRI on h.  Each query point
+x_0 <- D_0 = D from the FRI query phase is ADDITIONALLY used to check consistency
+between the oracle for h and the ones in the batch, via (6).
+
+*** THEOREM 2 (BATCHED FRI SOUNDNESS ERROR, "full version of [BCI+20],
+Theorem 8.3"). ***  If an adversary passes batched FRI for RS_k[F,D] at
+theta = 1 - sqrt(rho)(1 + 1/(2m)), m >= 3, with probability larger than
+    eps = (L - 1/2) * ((m + 1/2)^7 / (3 sqrt(rho)^3)) * |D_0|^2 / |F|
+          + (2m + 1)(|D_0| + 1)(sum_{i=1}^{r} a_i) / (sqrt(rho) |F|)
+          + (1 - theta)^s                                                 (7)
+then the q_i have CORRELATED AGREEMENT with RS_k[D,F] on a set of density
+alpha > (1 + 1/(2m)) sqrt(rho).
+  (Footnote 2 thanks Paul Gafni for a typo correction in (7) in an earlier
+  version — check you have the current one before quoting.)
+REMARK 3: linear batching of two functions is L = 2, where (L - 1/2) = 3/2; the
+  same factor 3/2 applies to AFFINE batching of several functions.
+THE SPLIT, and it is the useful part:
+    *** eps_C = the first two terms = COMMIT-PHASE error — "the SYSTEMATIC error
+    estimated by the correlated agreement theorem and collected over the batching
+    step and the reduction rounds.  In words, if the oracles in the batch do not
+    share the claimed correlated agreement for alpha = 1 - theta, then except
+    with probability eps_C, the oracles produced during the commit phase cannot
+    be 'nice'."
+    eps_Q = (1 - theta)^s = QUERY-PHASE error — "the probability not to detect
+    such a set of non-'nice' oracles using s independent samples." ***
+  *** THIS IS WHERE delta* ENTERS THE DEPLOYED NUMBER.  theta is the proximity
+  parameter; raising it lowers eps_Q = (1-theta)^s for fixed s, or lowers s for
+  fixed eps_Q.  eps_C is where the correlated-agreement error lives.  EVERY
+  CLAIM ABOUT WHAT A LARGER delta* BUYS IS A CLAIM ABOUT THIS FORMULA. ***
+
+§3.5 PARAMETER SETTING, the recipe: for target 2^{-lambda},
+    1. choose the maximum Johnson proximity m >= 3 with eps_C <= (1/2) 2^{-lambda};
+    2. with that m, determine s from
+       eps_Q = sqrt(rho)^s (1 + 1/(2m))^s <= (1/2) 2^{-lambda}.
+WORKED EXAMPLE (§3.5, "similar to the one in Plonky2").  Base field |F_b| = 2^64;
+sampling domain |D_0| = 2^12 rho^{-1} with the blow-up varied; L = 300
+polynomials grouped as {100, 100, 100}, each group committed by a single tree
+with MERKLE CAPS (cap height chosen to minimise proof size); hash size 256 bits.
+  §3.5.1, 66 BITS: "With a degree 2 extension of F_b, hence a field size of 128
+  bits, the best security level one can obtain for rho = 2^{-5} is about 69 bits.
+  The commit phase error is eps_C ~ 2^{-67.21}, with Johnson proximity m = 3.  To
+  have about the same soundness error in the query phase, we demand s = 29
+  samples, yielding eps_Q ~ 2^{-68.33}.  With a reduction strategy
+  {a_1, a_2} = {2^4, 2^3} we obtain PROOF SIZES OF ABOUT 104 kB."
+  *** AND THE GRINDING NOTE: "Such a configuration might be still interesting in
+  practice, as its security can be increased by GRINDING (see [Sta23]): Another
+  14 bits proof of work bound to the proof generation, and one obtains overall
+  80 bits of security." ***
+  (Footnote 3: the current example parameters use ALGEBRAIC batching, an earlier
+  version used LINEAR batching.  Another reason to check the version.)
+
+--------------------------------------------------------------------------------
+4. FRI AS A POLYNOMIAL COMMITMENT SCHEME, AND LIST COMMITMENTS  (§4)
+--------------------------------------------------------------------------------
+§4.1 gives the unique-decoding-regime construction (a first construction, a
+refined scheme, and multi-point queries).  §4.2 "LIST COMMITMENTS": beyond unique
+decoding the committed object is no longer a single polynomial.  Assuming
+alpha > sqrt(rho+) with rho+ = (k+1)/|D|, Guruswami-Sudan bounds the number of
+codewords by
+    *** L <= 1/(2 eta rho+). ***
+This motivates LIST POLYNOMIAL COMMITMENT SCHEMES [KPV19], where the oracle holds
+a list of l <= L low-degree polynomials and may choose which to evaluate.
+*** HABOCK'S OBJECTION, WHICH IS THE REASON THE REST OF THE DOCUMENT EXISTS:
+"the notion of list polynomial oracles as given in [KPV19] IS NOT STRONG ENOUGH
+TO CAPTURE CORRELATED AGREEMENT, and as a consequence SOUNDNESS ERROR BOUNDS ARE
+TOO COARSE.  For this reason we do not dive into formal details of that model,
+and instead directly work with DEEP algebraic linking." ***
+
+--------------------------------------------------------------------------------
+5. DEEP-ALI AND AIR  (§5)
+--------------------------------------------------------------------------------
+§5.1 ALGEBRAIC LINKING AND THE DEEP METHOD.  "Algebraic linking transforms
+satisfiability of algebraic identities over algebraic subsets of F into PROXIMITY
+problems of low-degree extensions to Reed-Solomon codes over 'outside' domains."
+Functions g_1..g_N on Omega = {x_1..x_n} satisfy P(x, g_1(x),...,g_N(x)) = 0 on
+Omega iff their low-degree extensions make
+    h(X) = P(X, p_1(X), ..., p_N(X)) / v_Omega(X)
+a low-degree polynomial, where v_Omega(X) = prod_i (X - x_i).
+*** THE DEEP MOVE: instead of testing proximity of the quotient h, SAMPLE A
+RANDOM POINT z OUTSIDE D, have the prover supply claimed evaluations v_i for p_i
+and v for h, CHECK THE IDENTITY (12) AT X = z, and support the claimed values by
+proving proximity of the POINT-EVALUATION QUOTIENTS
+    (f_i(x) - v_i)/(x - z),   i = 1..w,      and     (h(x) - v)/(x - z). ***
+Plus a decomposition h(X) = h_0(X) + X^{|Omega|} h_1(X) + ... + X^{(d-1)|Omega|} h_{d-1}(X)
+so the sampling domain need not be sized by deg h.  (Haböck notes he uses a
+DIFFERENT decomposition from [BGKS20]/[Sta23], "which does not imply any further
+constraints on the sampling space for z".)
+IN THE UNIQUE-DECODING REGIME, "the DEEP-ALI approach is EQUIVALENT to a
+(univariate) polynomial IOP using FRI as a polynomial commitment scheme".
+
+§5.2 DEEP-ALI OF AN AIR.  *** THE DEFINITION OF AIR, WHICH THE_PROOF's
+DEPLOYMENT CLAIMS NEED: ***
+An ALGEBRAIC INTERMEDIATE REPRESENTATION is defined over an FFT domain H ⊂ F with
+generator g.  Each x in H carries a ROW of w witnesses ("columns")
+(g_1(x), ..., g_w(x)), subject to algebraic constraints.  Restricting to
+constraints between NEIGHBOURING ROWS: polynomials P_1..P_C in
+F[X_1..X_w, Y_1..Y_w], each P_i imposed on a specified COSET a_i H_i ⊆ H with
+H_i a subgroup of H.  Satisfiability is
+    P_i(x, g_1(x),...,g_w(x), g_1(g x),...,g_w(g x)) = 0   for all x in a_i H_i,
+for i = 1..C.  In polynomial terms this is divisibility of
+P_i(p_1(X),...,p_w(X), p_1(gX),...,p_w(gX)) by the vanishing polynomial of the
+coset,  v_{a_i H_i}(X) = X^{|H_i|} - a_i^{|H_i|}.
+*** HABOCK PREFERS A PLONK-STYLE IDENTITY INSTEAD OF THE QUOTIENT:
+    s_i(X) * P_i(...) = 0  mod v_H(X),     where     s_i(X) = v_H(X)/v_{a_i H_i}(X)
+is the SELECTOR POLYNOMIAL for constraint P_i.  (15)-(16) ***
+AIR DEGREE d = max_i deg(P_i) (total degree).  The FRI sampling domain has
+|D| = beta |H| with BLOW-UP FACTOR beta = 1/rho a power of two, and k = |H|, so
+rho = k/n.  The FRI agreement parameter is taken slightly larger than
+alpha = (1 + 1/(2m)) sqrt(rho), m >= 3.
+§5.2.1 EXTRACTABILITY.
+
+§5.3 BOOSTING SOUNDNESS, two mechanisms, both worth knowing:
+  §5.3.1 EXTENSION FIELDS.  Draw challenges from F_e ⊇ F; the soundness bound
+    replaces |F| by |F_e|.  Disadvantage: "all FRI quotients have to be computed
+    over F_e."
+  §5.3.2 MORE CHALLENGES.  Sample the first challenge lambda N_lambda times and
+    prove the identity for all: first-round error becomes
+        eps_1 = ( L+ * C / |F| )^{N_lambda},
+    at the cost of N_lambda times as many h_{lambda,j} polynomials.  Likewise
+    N_z DEEP queries z_1..z_{N_z} from F \ D give
+        eps_2 = ( (L+ * d * (k+ - 1) + (k-1)) / |F \ (D ∪ H)| )^{N_z},
+    at the cost of enlarging the FRI batch by N_z.
+    *** "On the contrary, RESAMPLING OF FRI CHALLENGES WOULD INCREASE THE PROOF
+    SIZE TOO MUCH.  Hence for FRI EXTENSION FIELD SAMPLING IS PREFERABLE." ***
+    (This is why the deployed instantiation uses a sextic extension of a 31-bit
+    base field — and therefore why the base-field Elias ceiling of
+    _tables/TABLE_1_deficit.txt Case B applies.  THE TWO FACTS ARE CONNECTED,
+    AND THE CONNECTION IS WORTH ONE SENTENCE IN THE PAPER.)
+
+§5.4 BEYOND THE JOHNSON BOUND?  — *** THE PRIZE QUESTION, FROM THE PROTOCOL
+SIDE. ***  "The conjectured soundness error for FRI alone (Conjecture 1) IS NOT
+GOOD ENOUGH to argue the security of DEEP-ALI beyond the Guruswami-Sudan list
+decoding bound.  For that reason we also cite a general conjecture on the list
+decodability of Reed-Solomon codes, which is used by Ben-Sasson et al. to
+conjecture the soundness error of DEEP-FRI up to capacity bound."
+  CONJECTURE 2 ([BGKS20] Conjecture 21).  For RS_k[F,D] over a PRIME field with
+  rate rho, there is a constant C_rho such that for every theta = 1 - rho - eta,
+  eta > 0, the code is list-decodable from a theta fraction of errors with
+      L <= ( |D| / eta )^{C_rho}.
+  REMARK 11: "No concrete assumptions on the constant C_rho are made in [BGKS20]."
+  *** STATUS TODAY: THIS IS [KKH26]'s "Conjecture 2", AND IT IS FALSE — refuted
+  by the Elias bound ([CS25] §3.1) and constructively in the deployed setting by
+  [KKH26] Thm 1 Item 1.  SO §5.4's ONLY ROUTE TO SECURITY BEYOND JOHNSON IS
+  CLOSED, AND HAS BEEN SINCE 2026.  THAT IS EXACTLY THE HOLE THE PRIZE ASKS TO
+  FILL, AND §5.4 IS THE CLEANEST STATEMENT OF WHY IT MATTERS OPERATIONALLY. ***
+  HABOCK'S CLOSING OBSERVATION, worth quoting: "practitioners seem to AVOID this
+  conjecture.  The ethSTARK documentation [Sta23] takes a TOY PROTOCOL as a
+  representative for the entire DEEP-ALI of AIR, whereas the Plonky2 writeup only
+  SKETCHES soundness in the polynomial oracle model, WITH NO REFERENCE TO LIST
+  BOUNDS."
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. A SUMMARY, by its own statement — no new theorems.  Cite it for exposition,
+      for the AIR/DEEP-ALI formalisation, and for the two [Sta23] clarifications;
+      cite [BCIKS20]/[BCHKS25]/[Hab25] for the coding theorems.
+  L2. Everything is at or below the Johnson bound; §5.4 is a statement of what is
+      missing, not a result.
+  L3. Restricted to constraints between NEIGHBOURING ROWS for simplicity; "other
+      representations such as randomized AIR or Plonk [GWC19] can be treated
+      similarly" but are not.
+  L4. Conjecture 2, on which §5.4's beyond-Johnson discussion rests, is now known
+      FALSE.  The document predates the refutations; read §5.4 as a statement of
+      the operational need, not as a live route.
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * *** CITE PROTOCOL 1 FOR THE FOLD (§3 above).  §5's parity split IS the FRI
+    fold at a = 2, and §4's involution tree IS ker(pi).  This is the single
+    cheapest way to establish that the paper's central operation is the deployed
+    one. ***
+  * *** §5.4 IS THE BEST AVAILABLE STATEMENT OF WHY delta* MATTERS OPERATIONALLY,
+    AND IT IS BY A STARKWARE/POLYGON AUTHOR.  The chain is: no proximity
+    statement beyond Johnson => no DEEP-ALI security beyond Johnson => the only
+    route on offer was [BGKS20] Conjecture 21 => which is false.  Quote it in the
+    introduction alongside [ABF26] §6.4's 64-vs-128 bits. ***
+  * §5.2's AIR definition is what a deployment-scope claim must be stated
+    against.  THE_PROOF §1's scope paragraph and the repository's
+    notes/PRIZE_SCOPE_ATTACK_APPLICABILITY_20260825.md talk about "systems in
+    use"; the object those systems prove is an AIR over an FFT domain H with a
+    blow-up factor beta = 1/rho, and the code is RS_k[F,D] with k = |H|,
+    |D| = beta|H|.  STATE THE SCOPE IN THOSE TERMS.
+  * *** THEOREM 2's SPLIT eps = eps_C + eps_Q IS THE EQUATION A delta* CLAIM
+    ACTS ON, AND THE PAPER SHOULD SHOW IT.  eps_Q = (1-theta)^s is the term a
+    larger theta shrinks; eps_C is where the correlated-agreement error sits.
+    §3.5's recipe (pick m for eps_C, then s for eps_Q) makes the trade explicit,
+    and §3.5.1's worked instance (rho = 2^-5, m = 3, s = 29, 104 kB, 69 bits,
+    +14 by grinding = 80) is a concrete anchor at Plonky2-like parameters. ***
+  * §5.3.1/§5.3.2 explain WHY deployments use extension fields for challenges
+    (resampling FRI challenges costs proof size; extension sampling does not).
+    That is the operational reason the deployed field is an extension of a small
+    base field — and therefore the reason Case B of TABLE_1 (the base-field
+    Elias ceiling) is the relevant column for deployed parameters.  *** THE
+    SCOPE ARGUMENT AND THE CEILING ARGUMENT ARE THE SAME ARGUMENT; connect them. ***
+  * §4.2's objection to [KPV19] ("not strong enough to capture correlated
+    agreement") is a precedent for the paper's own framing: the right object is
+    the correlated-agreement structure itself, not a list abstraction over it.
+    §2¾'s Bad(L) = image(S |-> gamma_S) is a further step in the same direction.
+  * The two [Sta23] clarifications (degree correction factors not needed for
+    DEEP; the list-size bound enters LINEARLY, not quadratically) are worth
+    knowing before quoting any ethSTARK soundness formula.
+
+================================================================================
+§§3.3–3.7 AND §4 IN FULL  (discharges C21)
+================================================================================
+
+--------------------------------------------------------------------------------
+§3.3  BATCHING — AND WHY IT IS THE ALGEBRAIC VARIANT
+--------------------------------------------------------------------------------
+  "As for linear polynomial commitment schemes, batching is done via RANDOM
+  LINEAR COMBINATIONS.  We will only discuss the ALGEBRAIC VARIANT, WHICH USES
+  POWERS OF A SINGLE RANDOM CHALLENGE.  (Again, this is the one FAVORED IN THE
+  CONTEXT OF PROOF COMPOSITION.)"
+  Given q_0,...,q_{L-1}, the verifier samples λ ←$ F; the prover computes
+        h(X) = Σ_{i=0}^{L-1} λ^i · q_i(X)                                    (6)
+  and sends the oracle [h(x)|_{x∈D}].  Both then run FRI on h.  Each x_0 ←$ D_0
+  from the FRI query phase ALSO checks consistency between h's oracle and the
+  batch's, using (6).
+  *** THE POWERS-OF-ONE-CHALLENGE GENERATOR IS THE ONE [Jo26] ANALYSES EXACTLY
+  AND THE ONE [BCGM25] CLASSIFIES.  It is chosen for RECURSION (one field
+  element instead of L), and the price is that the proximity gap must hold for
+  the PARAMETRISED CURVE {Σ λ^i q_i : λ ∈ F} — a degree-(L-1) curve — rather
+  than for a uniform random point of the span.  THAT IS EXACTLY WHY [GG25]'s
+  DEGREE-M CURVE-DECODABILITY (Def 24 in [CGHLL26]) IS THE RIGHT PRIMITIVE AND
+  NOT JUST LINE-DECODABILITY. ***
+  (Cf. [CGHLL26] p.81's counter-move: "in practice, higher degree combinations
+  can be throughout replaced by MULTILINEAR ones, at minor implementation
+  costs" — S-two's Tables 5–6 assume a multilinear batching step precisely to
+  stay in the M = 1 case.  TWO DEPLOYED SYSTEMS, TWO OPPOSITE CHOICES.)
+
+--------------------------------------------------------------------------------
+§3.4  SOUNDNESS — THE FULL BATCHED-FRI ERROR, TERM BY TERM
+--------------------------------------------------------------------------------
+  "The soundness analysis of FRI is based on a STRENGTHENING of the correlated
+  agreement theorem, which allows to additionally KEEP TRACK OF THE SUCCESS
+  PROBABILITY FOR THE FRI QUERY PHASE BY A SUB-PROBABILITY MEASURE µ."  (That
+  is the WEIGHTED correlated agreement theorem, App. A.3 — the one [CGHLL26]
+  Thm 29 re-derives in one line and [BCHKS25] Cor 4.4 improves.)
+
+  THEOREM 2 (BATCHED FRI SOUNDNESS ERROR; full version of [BCIKS20] Thm 8.3).
+  Let q_i ∈ F^D, i = 0,...,L-1, be a batch given by evaluation oracles.  If an
+  adversary passes batched FRI for RS_k[F,D] at proximity parameter
+        θ = 1 - sqrt(ρ)·(1 + 1/(2m)),   m >= 3,
+  with probability larger than
+        ε = ((L-1)/2)·( (m + 1/2)^7 / (3·sqrt(ρ)^3) · |D_0|^2/|F|
+                        + (2m+1)·(|D_0|+1)·Σ_{i=1}^r a_i / (sqrt(ρ)·|F|) )
+            + (1-θ)^s,                                                       (7)
+  then the q_i have CORRELATED AGREEMENT with RS_k[D,F] on a set of density
+  at least α > (1 + 1/(2m))·sqrt(ρ).
+  [Footnote 2 thanks Paul Gafni for a typo fix in (7) in a previous version —
+  *** QUOTE (7) FROM THE CURRENT VERSION ONLY. ***]
+
+  REMARK 3.  LINEAR batching of two functions is L = 2, giving (L-1)/2 = 3/2.
+  *** "The same is true for AFFINE batching of several functions, its soundness
+  error is obtained from (7) by replacing (L-1)/2 by 3/2." ***  So affine
+  batching of many functions costs the SAME as batching two — the L-dependence
+  is entirely an artefact of the powers-of-λ generator.  A CONCRETE, PUBLISHED
+  PRICE FOR THE RECURSION-FRIENDLY CHOICE.
+
+  THE DECOMPOSITION, IN THE AUTHOR'S WORDS:
+    ε_C = the first two terms = COMMIT-PHASE error, "reflecting the systematic
+      error estimated by the correlated agreement theorem and COLLECTED OVER THE
+      BATCHING STEP AND THE REDUCTION ROUNDS.  In words, if the oracles in the
+      batch do not share the claimed correlated agreement for α = 1 - θ, then
+      except with probability ε_C, the oracles produced during the commit phase
+      cannot be 'nice'.  That is, THE SET WHERE ALL CONSISTENCY CHECKS WOULD
+      HOLD IS AT MOST OF DENSITY α."
+    ε_Q = (1-θ)^s = QUERY-PHASE error with s rounds.  "This is the probability
+      NOT TO DETECT such a set of non-'nice' oracles using s independent samples."
+  *** THAT TWO-TERM SPLIT IS THE WHOLE OF TABLE_3's MIDDLE: ε_C IS WHERE A
+  PROXIMITY GAP ENTERS AND WHERE |D_0|^2/|F| MAKES THE FIELD SIZE BITE; ε_Q IS
+  WHERE δ* ENTERS AND SETS THE QUERY COUNT.  A RESULT ABOUT δ* MOVES ε_Q; A
+  RESULT ABOUT ε_ca MOVES ε_C.  THEY ARE DIFFERENT LEVERS. ***
+  Note the |D_0|^2/|F| in ε_C: QUADRATIC in the domain size.  [BCHKS25] Cor 4.4
+  is what replaces that O(n^2) with a better bound.
+
+--------------------------------------------------------------------------------
+§3.5  EXAMPLE PARAMETERS — A PLONKY2-SHAPED LEDGER
+--------------------------------------------------------------------------------
+  THE RECIPE.  For target 2^{-λ}: (1) choose the maximum Johnson proximity
+  m >= 3 with ε_C <= (1/2)·2^{-λ}; (2) with that m, solve
+        ε_Q = sqrt(ρ)^s · (1 + 1/(2m))^s  <=  (1/2)·2^{-λ}
+  for the number s of query rounds.
+  SETTING: base field |F_b| = 2^64, |D_0| = 2^12·ρ^{-1}, L = 300 polynomials in
+  three groups of 100, each committed by one tree with MERKLE CAPS (cap height
+  chosen to minimise proof size), hash size 256 bits.  Prover cost measured
+  coarsely as the number of hashes.  (Footnote 3: the current numbers use
+  ALGEBRAIC batching; a previous version used linear.)
+
+  §3.5.1 — 66-BIT CONFIGURATIONS (intended to be lifted by grinding: "Another 14
+  bits proof of work bound to the proof generation, and one obtains overall 80
+  bits of security" [Sta23]).
+    DEGREE-2 EXTENSION, |F| = 2^128.  Best at ρ = 2^{-5} is ~69 bits;
+    ε_C ≈ 2^{-67.21} at m = 3; s = 29 gives ε_Q ≈ 2^{-68.33}; reduction strategy
+    {a_1,a_2} = {2^4, 2^3}; proof ≈ 104 kB.
+        -log2 ρ |  m  |  s  |  T (hashes) |  |π| (bytes)
+             3  |  6  | 49  |    17.4 k   |   166.9 k
+             4  |  4  | 37  |    34.8 k   |   129.5 k
+             5  |  3  | 30  |    69.6 k   |   107.5 k
+    DEGREE-3 EXTENSION, |F| = 2^192.  Higher blow-ups become available.  At
+    ρ = 2^{-6}: 67 bits with ε_C ≈ 2^{-67.00} and *** JOHNSON PROXIMITY
+    m = 1,427 ***; only s = 23 samples for ε_Q ≈ 2^{-68.99}; proof 89 kB, "at the
+    cost of about TRIPLING THE PROVER COST."
+        -log2 ρ |   m    |  s  |  T (hashes) |  |π| (bytes)
+             6  | 1,427  | 23  |    209 k    |    88.9 k
+             8  |   713  | 18  |    836 k    |    68.4 k
+            10  |   356  | 14  |  3,342 k    |    58.4 k
+      *** m = 1,427 MEANS θ IS PUSHED TO WITHIN 1/(2·1427) OF THE JOHNSON RADIUS.
+      A BIGGER FIELD BUYS PROXIMITY TO JOHNSON, WHICH BUYS QUERIES, WHICH BUYS
+      PROOF SIZE — AND THE COST IS PROVER TIME.  THAT IS THE ENTIRE TRADE, IN
+      ONE TABLE.  It is also the clearest illustration of why the field size and
+      the radius are not independent knobs. ***
+    §3.5.2 — 112 BITS (degree-3 extensions, meant to reach 128 by grinding):
+        -log2 ρ | m  |  s  | T (hashes) | |π|
+             6  | 14 | 39  |   209 k    | 149 k
+             8  |  7 | 29  |   836 k    | 115 k
+            10  |  3 | 24  | 3,342 k    |  99 k
+      At -log2 ρ = 11 the best degree-3 security is 109 bits, "leaving 19 bits
+      for grinding"; proof 88.2 kB at 6,684,672 hashes.
+    §3.5.3 — 128 BITS, NO GRINDING (degree-3): "quite large proof sizes."
+        -log2 ρ | m |  s  | T (hashes) | |π|
+             3  | 8 | 92  |    26 k    | 326 k
+             4  | 5 | 70  |    52 k    | 254 k
+             5  | 3 | 57  |   104 k    | 211 k
+  *** COMPARE WITH [CGHLL26] TABLES 5–6: same shape of ledger, four years and a
+  different field later.  S-two at 100 bits, ρ = 2^{-3}, n = 2^20 needs s = 51
+  queries and 694 kiB proven / 28 queries and 386 kiB conjectured.  THE TWO
+  TABLES TOGETHER ARE THE BEST AVAILABLE LONGITUDINAL VIEW OF WHAT THIS
+  LITERATURE HAS BOUGHT. ***
+
+--------------------------------------------------------------------------------
+§3.6  CONJECTURED SECURITY — AND HABÖCK'S OWN CAVEAT
+--------------------------------------------------------------------------------
+  CONJECTURE 1 (full version of [BCIKS20] Conjecture 8.4).  There exist constants
+  c_1, c_2 such that for all θ = 1 - ρ - η with η > 0, the soundness error in the
+  correlated agreement theorem on f_0,...,f_{N-1} is bounded by
+        ε  <=  (1/(η·ρ))^{c_1} · (N·n)^{c_2} / |F|.
+  REMARK 4: "For purely linear batching, a similar conjecture is stated."
+
+  *** THE CAVEAT, VERBATIM AND WORTH QUOTING: "We point out that the above
+  conjecture (as well as its corresponding one in [BBHR18a]) is STATED ISOLATED
+  FROM ANY GENERAL CONJECTURED PROPERTIES ON REED–SOLOMON CODES, such as list
+  decodability up to capacity bound (as done for DEEP method, see Section 5.4).
+  Instead it is rather justified by '[to the best of our knowledge...] NOTHING
+  SEEMS TO CONTRADICT'." ***
+  ==> A 2022 SURVEY BY A STARKWARE AUTHOR SAYING, IN PRINT, THAT THE LOAD-BEARING
+      CONJECTURE HAD NO STRUCTURAL JUSTIFICATION.  [KKH26] SUBSEQUENTLY REFUTED
+      IT FOR EVERY CHOICE OF CONSTANTS.  *** THIS IS THE SINGLE BEST QUOTATION
+      FOR "THE FIELD KNEW THIS WAS UNSUPPORTED", AND IT IS FROM THE INSIDE. ***
+  THE CONSTANTS, AND WHO USED THEM: "The authors consider the choice of
+  c_1 = c_2 = 2 reasonable, and FOR FIELDS OF CHARACTERISTIC q > n they estimate
+  that c_1 = c_2 = 1.  The c_1 = c_2 = 1 assumption is of particular interest for
+  practitioners, as IT YIELDS PROOFS OF HALF THE SIZE as in the c_1 = c_2 = 2
+  case.  For example, it is used by the ethSTARK [Sta23] (besides its provably
+  secure parameter setting), as well as by PLONKY2 [Pol]."
+  *** NOTE THE ECHO: [CGHLL26] CONJECTURE 1 ALSO PICKS c_1 = c_2 = 1 — but there
+  it is chosen "to take the example of Krachun and Kazanin into account", i.e.
+  CALIBRATED AGAINST A KNOWN COUNTEREXAMPLE, and the exponent is
+  2^{c_2 H(ρ)/η} rather than (1/(ηρ))^{c_1}·(Nn)^{c_2}/|F|.  SAME NUMERALS,
+  DIFFERENT AND MUCH MORE DEFENSIBLE OBJECT.  DO NOT CONFLATE THEM. ***
+  ALSO NOTE the "characteristic q > n" caveat on c_1 = c_2 = 1 — a prime-field
+  condition, in 2022, three years before [CGHLL26] A.5 conjectured a mechanism
+  for why prime fields might be special.
+
+--------------------------------------------------------------------------------
+§3.7  ZERO KNOWLEDGE — AND A CORRECTION THE SURVEY MAKES TO ITSELF
+--------------------------------------------------------------------------------
+  ZK "has to be provided on APPLICATION LEVEL."  Witnesses are values of q(X) on
+  a proving domain H; to protect them from the s queries (and from the final
+  reduction polynomial), run everything on an H-DISJOINT COSET a·D:
+        a·D_0 ⊇ a·D_1 ⊇ ... ⊇ a·D_r,   (a·D_0) ∩ H = ∅,
+  i.e. run batched FRI over the unshifted D_0 on the SHIFTED polynomials
+  q_i(a·X).  The randomisation budget depends on the number of FRI queries, the
+  degree of the extension they come from, and the polynomial IOP on top.
+  *** "Furthermore, and UNLIKE DESCRIBED IN A PREVIOUS VERSION OF THE SURVEY, IT
+  IS CRUCIAL TO ADD A SEPARATE BLINDING POLYNOMIAL h(x) TO THE BATCH, in order
+  to assure that NO INFORMATION IS REVEALED BY THE FOLDING ORACLES OF FRI." ***
+  Refers to [HK24] for the [BCR+19] randomisation of FRI "plus additional
+  subtleties one has to take care of in the context of the complete IOP of the
+  STARK."
+  ==> A DOCUMENTED, CORRECTED ZK LEAK THROUGH THE FOLDING ORACLES.  If the paper
+      touches ZK at all, this is the citation and the caveat.
+
+--------------------------------------------------------------------------------
+§4  FRI AS A POLYNOMIAL COMMITMENT SCHEME
+--------------------------------------------------------------------------------
+THE DEEP METHOD.  Turn FRI into a PCS via EVALUATION QUOTIENTS
+        h(x) = (f(x) - v)/(x - z),      z ∉ D.
+  "This approach, called the DEEP method in [BGKS20], corresponds to the
+  ALGEBRAIC LINKING of the evaluation identity f(X) = v + h(x)·(X - z) with a
+  low-degree problem on the sampling domain D."  (For z ∈ D the oracle answers
+  directly.)
+  *** UP TO THE UNIQUE DECODING RADIUS ONE GETS A POLYNOMIAL COMMITMENT SCHEME
+  IN THE CLASSICAL SENSE.  IN THE LIST-DECODING REGIME ONE DOES NOT — see §4.2. ***
+
+§4.1.1 THE NAIVE SCHEME, AND THE DEGREE-CORRECTION FACTOR.  At θ = (1-ρ)/2, batch
+  f_1(x) + λ·f_2(x) = (1 + λ·x)·(p(x)-v)/(x-z) and run FRI.  *** "The linear term
+  λ·x is called DEGREE CORRECTION FACTOR." ***  Note f_1, f_2 need no separate
+  oracle: their values on D are computable from p's.
+  WHY IT COMMITS TO A UNIQUE POLYNOMIAL (the argument, because it is short and
+  it is the template for every quotient argument in this corpus):
+    passing above the batched-FRI error gives p_1, p_2 of degree <= d and a
+    correlated agreement set A of density 1-θ >= (1+ρ)/2 with
+        f_1(x) = p_1(x) on A,   x·f_1(x) = p_2(x) on A,
+    hence X·p_1(X) = p_2(X) on A.  Since |A|/|D| > ρ, the polynomial
+    X·p_1(X) - p_2(X) has at least k+1 = d+2 zeroes and IS THEREFORE
+    IDENTICALLY ZERO.  So deg p_1 <= d-1, and p agrees on A with
+        P(X) = v + (X - z)·p_1(X),   P(z) = v,
+    with δ(p, P) < (1-ρ)/2.  *** A SINGLE EVALUATION PROOF THEREFORE PINS p TO
+    WITHIN THE UNIQUE DECODING RADIUS OF ONE DEGREE-d POLYNOMIAL, so every other
+    evaluation proof is consistent with that same polynomial. ***
+§4.1.2 THE REFINED SCHEME.  The degree-correction factor can be dropped: run FRI
+  at θ < (1-ρ)/2 on the quotient alone.  For two claims (z_1,v_1), (z_2,v_2) one
+  gets p_1, p_2 of degree <= k-1 and sets A_1, A_2 of density 1-θ > (1+ρ)/2;
+  |A_1 ∩ A_2| has density >= 1 - 2θ > ρ, hence at least k+1 points, hence the
+  FORMAL IDENTITY  v_1 + (X-z_1)p_1(X) = v_2 + (X-z_2)p_2(X).
+    SETUP: max degree d^+ = k.  COMMIT: [p(x)|_{x∈D}].  EVALUATION PROOF:
+    batched FRI on (p(x)-v)/(x-z) at θ < (1-ρ)/2.
+§4.1.3 MULTI-POINT QUERIES.  For Ω = {z_1,...,z_m} ⊂ F \ D, use
+        Σ_i (p(X) - v_i)·L(z_i, X) ≡ 0  mod v_Ω(X),                          (8)
+  with v_Ω = Π_j (X - z_j) and L the Lagrange kernel; quotient
+        h(x) = (p(x) - V(x))/v_Ω(x),   V = Σ_i v_i L(z_i, ·).                (9)
+  Or, as in [BDFG21], the non-normalised kernel D(z_i,X) = Π_{j≠i}(X - z_j),
+        Σ_i (p(X) - v_i)·D(z_i, X) ≡ 0 mod v_Ω(X),                          (10)
+  with h'(x) = Σ_i (p(x) - v_i)/(x - z_i).
+  *** THE CONSTRAINT: k + m_max < (1-θ)·n.  Taking θ_0 gives k + m_max <=
+  (k+n)/2, so m_max <= (n-k)/2, and since n >= 2k even at the lowest blow-up,
+  m_max <= k/2 suffices (11).  The setup's max degree then rises to
+  d_max = k + m - 1. ***
+  ==> COMPARE [CGHLL26]'s DEEP round (Lemma 7), whose error is
+  ℓ(θ)·(1 + (B+2)N)/|C(F)\C(F_q)| — the same quotient argument with the list
+  size in front, because it runs in the list-decoding regime.
+
+§4.2 LIST COMMITMENTS — WHERE THE PCS GUARANTEE DEGRADES.
+  For (1-ρ)/2 < θ < 1 - sqrt(ρ), FRI on h(x) = (p(x)-v)/(x-z) "only proves
+  agreement of p with an evaluation-claim-consistent polynomial of degree
+  d^+ = k on a set of density greater than α = 1-θ.  *** THIS MIGHT BE NOT LARGE
+  ENOUGH FOR PROVING THE POLYNOMIALS OF DIFFERENT RUNS OF FRI BEING EQUAL.  In
+  fact, THEY MIGHT DIFFER FROM CLAIM TO CLAIM, unless one runs a JOINT FRI
+  argument on them." ***
+  With α > sqrt(ρ^+), ρ^+ = (k+1)/|D|, Guruswami–Sudan bounds the number of such
+  codewords by
+        L  <=  1 / (2·η·ρ^+).
+  This motivates LIST POLYNOMIAL COMMITMENT SCHEMES [KPV19]: "The prover sets up
+  an oracle which contains a LIST of l, 1 <= l <= L, low-degree polynomials, and
+  THE ORACLE IS ALLOWED TO CHOOSE WHICH ONE TO EVALUATE on a given query."
+  *** THE SURVEY'S VERDICT: "the notion of list polynomial oracles as given in
+  [KPV19] IS NOT STRONG ENOUGH TO CAPTURE CORRELATED AGREEMENT, and as a
+  consequence SOUNDNESS ERROR BOUNDS ARE TOO COARSE.  For this reason we do not
+  dive into formal details of that model, and instead directly work with DEEP
+  ALGEBRAIC LINKING." ***
+
+================================================================================
+WHAT §§3.3–3.7 AND §4 ADD FOR THE PAPER
+================================================================================
+  W1. *** ε = ε_C + ε_Q IS THE CLEANEST DECOMPOSITION IN THE LITERATURE OF WHERE
+      A PROXIMITY-GAP RESULT ACTUALLY LANDS.  ε_C carries the CA error and the
+      |D_0|^2/|F| field-size term; ε_Q = (1-θ)^s carries the radius and sets the
+      query count.  A claim about δ* moves ε_Q; a claim about ε_ca moves ε_C.
+      SAY WHICH ONE, AND CITE THEOREM 2 (7) FOR THE FORMULA. ***
+  W2. REMARK 3 IS A FREE ARGUMENT AGAINST THE POWERS-OF-λ GENERATOR: AFFINE
+      batching of MANY functions costs what batching TWO costs ((L-1)/2 → 3/2).
+      The L-dependence in (7) is the price of recursion-friendliness, and it is
+      quantified.  Pair with [Jo26]'s exact transfer and [BCGM25]'s
+      classification.  (Action item B11's "two accountings" is resolved here:
+      the survey's ledger and [Jo26]'s are for DIFFERENT generators.)
+  W3. *** §3.6's CAVEAT IS THE BEST INSIDE QUOTATION AVAILABLE FOR WHY THE
+      CAPACITY CONJECTURE WAS FRAGILE: Conjecture 8.4 was "STATED ISOLATED FROM
+      ANY GENERAL CONJECTURED PROPERTIES ON REED–SOLOMON CODES" and "rather
+      justified by '[to the best of our knowledge...] nothing seems to
+      contradict'."  Written in 2022 by a StarkWare author; refuted in 2026 by
+      [KKH26] for every choice of constants.  QUOTE IT. ***
+  W4. AND THE CONTRAST THAT FOLLOWS: [CGHLL26] Conjecture 1 also takes
+      c_1 = c_2 = 1, but calibrated AGAINST [KKH26] and in the form
+      2^{c_2 H(ρ)/η}, tied to the Elias radius.  *** THE FIELD REPLACED AN
+      UNGROUNDED CONJECTURE WITH ONE ANCHORED TO AN INFORMATION-THEORETIC LIMIT
+      AND TO A KNOWN COUNTEREXAMPLE.  That is the story of the last four years
+      in two sentences, and both citations are first-party. ***
+  W5. §3.5's LEDGER + [CGHLL26] TABLES 5–6 IS THE LONGITUDINAL VIEW.  Note in
+      particular the m = 1,427 row: a larger field buys proximity to Johnson,
+      which buys queries, which buys proof size, at the cost of prover time.
+      *** THE RADIUS AND THE FIELD SIZE ARE NOT INDEPENDENT KNOBS, AND THIS
+      TABLE IS THE PROOF. ***
+  W6. §4.1.1's UNIQUENESS ARGUMENT IS THE TEMPLATE FOR EVERY QUOTIENT ARGUMENT
+      IN THIS CORPUS (X·p_1 - p_2 has d+2 zeroes on a set of density > ρ, hence
+      vanishes).  If §5's fold or §7's slack law is ever compared against a
+      quotient argument, this is the two-line version to compare with.
+  W7. §4.2 IS THE PRECISE STATEMENT OF WHAT IS LOST PAST UNIQUE DECODING: DIFFERENT
+      FRI RUNS MAY COMMIT TO DIFFERENT POLYNOMIALS unless run jointly.  *** THAT
+      IS THE REAL, CONCRETE MEANING OF "list-decoding regime" FOR A DEPLOYED
+      SYSTEM — not a worse constant, a WEAKER BINDING GUARANTEE.  It is also why
+      out-of-domain sampling exists (see pcs_ring_the_commitment_layer.txt §9 A3):
+      it is how the list is collapsed back to one element, at a cost of ℓ(θ)/|F|. ***
+  W8. §3.7's SELF-CORRECTION (a separate blinding polynomial IS required, "unlike
+      described in a previous version") is a documented ZK leak through the
+      folding oracles.  Cite [HK24] with it.

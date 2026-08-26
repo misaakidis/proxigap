@@ -1,0 +1,259 @@
+================================================================================
+[CS25]  Crites, Stewart — ON REED-SOLOMON PROXIMITY GAPS CONJECTURES
+================================================================================
+TIER 1 — Spine A.
+ROLE    The refutations, the CA => LIST-DECODING reduction, and the ENTROPY-FORM
+        REPAIRS.  "Our Conjecture 3" is the conjecture the prize lives under.
+        Purely information-theoretic: indifferent to the domain, so it applies to
+        SMOOTH domains and PRIME fields where the algebraic constructions need
+        structure.
+STATUS  All numbered statements verified verbatim against the PDF.  Proofs of
+        Lemma 1, Lemma 2, Claims 2-4, Thm 2, Thm 3 not read closely.
+        Local digest: refs/DIGEST_cs25_2025-2046.md
+LOCAL   refs/cs25_eprint_2025-2046.pdf  (Web3 Foundation, 19 Dec 2025, 24 pp.)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{CS25,
+  author       = {Elizabeth Crites and Alistair Stewart},
+  title        = {On {Reed--Solomon} Proximity Gaps Conjectures},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/2046},
+  year         = {2025}, month = dec,
+}
+Its Theorem 3 is [ABF26]'s Theorem 4.18.
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+Disproves three conjectures CONSTRUCTIVELY, then repairs them.  Verbatim from the
+abstract, the following are proved FALSE:
+  1. the CORRELATED-AGREEMENT-UP-TO-CAPACITY conjecture of Ben-Sasson-Carmon-
+     Ishai-Kopparty-Saraf (J. ACM'23) — i.e. [BCI+23] Conjecture 8.4;
+  2. the MUTUAL-correlated-agreement-up-to-capacity conjecture of WHIR;
+  3. the LIST-DECODABILITY-up-to-capacity conjecture of DEEP-FRI (which "follows
+     from existing results in the literature").
+It then proposes MINIMALLY MODIFIED conjectures, replacing delta <= 1-rho-eta by
+H_q(delta) <= 1-rho-eta — the q-ARY-ENTROPY FORM.
+SECOND MAIN CONTRIBUTION: correlated agreement with small enough error IMPLIES
+LIST DECODING of RS codes — "a reduction from proximity gaps to list-decodability
+was heretofore a natural open problem."
+Named as affected: FRI [BBHR18], DEEP-FRI [BGKS20], STIR [ACFY24a], WHIR [ACFY24b].
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY
+--------------------------------------------------------------------------------
+COUNTING, NOT ALGEBRA.  The engine: near the Elias radius a RANDOM WORD is
+already delta-close to the code; so a random line through such a word has many
+close points, and eps_ca cannot be small.  Ball volumes against code size.
+This is why it bites where the algebraic constructions ([KKH26], [BCHKS25] char 2)
+need structure — it is INDIFFERENT TO THE DOMAIN.
+Technical tools declared in §2: little Bezout (Def 3), Schwartz-Zippel (Def 4),
+Cauchy-Schwarz (Def 5), and CHEBYSHEV-CANTELLI (Def 6:
+Pr[X - E X >= a] <= Var/(Var + a^2)) — the one-sided concentration inequality
+that drives the second-moment argument and the reason Lemma 2's pair
+probabilities are needed at all.
+
+--------------------------------------------------------------------------------
+4. THE MAIN STATEMENTS, IN FULL
+--------------------------------------------------------------------------------
+THEOREM 1 — THE SINGLE-FIELD BOUND (the one that applies to prime fields).
+  "Suppose f < n-k and Delta(u^{(1)}, RS(F_q,D,k)) > f.  Then there exists a
+   u^{(0)} such that there are at least
+       C(n,f) / ( C(n,f) + q^{n-f-k} * g( f(n-f)/q ) )
+   [fraction of] values of lambda in F_q such that
+   Delta(u^{(0)} + lambda u^{(1)}, RS(F_q,D,k)) <= f, where
+       g(x) = exp(x)                                  for x <= 3/2,
+       g(x) = exp(2 sqrt x)/( sqrt(2 pi) floor(sqrt x) )  for x > 3/2."
+  *** ONE FIELD.  D subset F_q ARBITRARY — smooth domains included, prime fields
+  included. ***  Writing A = C(n,f) and B = q^{n-f-k} g, this is
+      eps_ca >= A/(A+B),  i.e.  eps_ca >= 1 - 2^{deficit}
+  with deficit = b log_2 q + log_2 g - log_2 C(n,f) and b = n-f-k the AGREEMENT GAP.
+
+COROLLARY 1 — eps_ca = 1, EXACTLY.
+  "Given n,q with q >= 10, q >= n, if
+       n(1 - H_q(f/n)) + 2 + sqrt( n H_q(f/n) - f )  <=  k  <=  n - f - 2,
+   then there exist u^{(0)}, u^{(1)} in F_q^n with Delta(u^{(1)}, RS) > f and,
+   FOR EVERY lambda in F_q, Delta(u^{(0)} + lambda u^{(1)}, RS) <= f.  Indeed
+   there is a u^{(0)} for which this holds for ANY u^{(1)} with
+   Delta(u^{(1)}, RS) > f."
+  No epsilon at all: the ENTIRE LINE is close.  The paper's gloss: "Because one
+  quantity in the expression is exponential in k with base q, quite close to the
+  list-decoding capacity, all points on the affine line are within distance f of
+  the code."  USABLE RESTATEMENT THE PAPER SUPPLIES:
+      *** "the attack applies when  n - f - k  <=  n / log_2 q" ***
+  — i.e. the AGREEMENT GAP must be below n/log_2 q.
+  PROOF INGREDIENTS (worth banking): take u^{(1)} = the evaluation of x^k
+  (which lies in RS(F_q,D,k+1) \ RS(F_q,D,k) — A DEEP HOLE), and use
+  C(n,f) >= sqrt( n/(8 f (n-f)) ) * 2^{n H_2(f/n)}.
+
+THEOREM 3 — THE EXTENSION-FIELD BOUND ([ABF26] Thm 4.18).
+  "Suppose f < n-k.  Then there exist u^{(0)}, u^{(1)} such that
+   Delta(u^{(1)}, RS(F_{q_ext},D,k)) > f and there are at least
+       q_ext - q_ext^2 * q_sub^{n-f-k} * g(x) / C(n,f)
+   values of lambda in F_{q_ext} with
+   Delta(u^{(0)} + lambda u^{(1)}, RS(F_{q_ext},D,k)) <= f."
+  *** CRITICAL PLACEMENT.  Theorem 3 sits in §5, "Extension Fields and When the
+  Domain is in a Subfield", whose STANDING HYPOTHESIS is F_{q_sub} subset
+  F_{q_ext} with q_ext = q_sub^d, d >= 2, and D subset F_{q_sub}.  The proof takes
+  "a to be an arbitrary element of F_{q_ext} that is not in any subfield", using
+  it twice: z_{F∪F'}(a) != 0 because a not in F_{q_sub} while x_i in D subset
+  F_{q_sub}; and deg m_a = d exactly, which yields the collision probability
+  q_sub^{-d} = 1/q_ext.
+  THEREFORE THEOREM 3 MUST NOT BE APPLIED AT d = 1.  [ABF26]'s phrasing
+  "B subset F are finite fields" reads as permitting B = F, which the source does
+  not support.  USE THEOREM 1 FOR SINGLE-FIELD / PRIME-FIELD INSTANCES — it is
+  also STRONGER there, carrying one fewer factor of q. ***
+  In [ABF26]'s restatement: eps_ca(C,delta) >= 1 - |F| |B|^{n(1-rho-delta)}
+  g(delta(1-delta)n^2/|B|)/C(n, delta n) — close to 1 once
+  H_{|B|}(delta) >~ 1-rho + (log_{|B|}|F| + log_{|B|} g)/n, i.e. ROUGHLY THE
+  ELIAS RADIUS OF THE BASE CODE.
+
+THEOREM 2 — CA => LIST DECODING (second main result).
+  If RS(F_q,D,k) satisfies correlated agreement over lines with f < n-k-1 errors
+  and error parameter eps < (q-n)/(k q), then RS(F_q,D,k+1) is
+  (f/n, L)-list-decodable with L = ceil( eps q (q-n) / (q - n - k eps q) );
+  for eps < (q-n)/(2 k q) simply L <= 2 eps q.
+  In [ABF26]'s restatement (Thm 5.3): if eps_ca(RS[F,L,k],delta) <= eta(1/k - n/(k|F|))
+  then |Lambda(RS[F,L,k+1],delta)| <= (|F|/(1-eta)) eps_ca(C,delta).
+  *** THE AUTHORS' OWN CAVEAT: for SNARK parameters (q ~ 2^32, k ~ 2^20) one has
+  eps > 1/k and "Theorem 2 does not demonstrate anything" — it bites only for
+  q > 2 k F(n,k,f). ***
+  CLAIM 3 (the reduction's core): L codewords of RS(.,k+1) within f of some u
+  produce u^{(0)}, u^{(1)} with E >= (L-1)(q-n)/(q-n+(L-1)k) good lambda.
+  CLAIM 4: existence of a in F_q \ D with the required non-vanishing.
+
+--------------------------------------------------------------------------------
+5. THE SUPPORTING LEMMAS (the counting engine)
+--------------------------------------------------------------------------------
+THEOREM 7.4.1 (LIST-DECODING CAPACITY) [GRS14, Eli57], quoted:
+  (i)  rho <= 1 - H_q(delta) - eta  ==>  a (delta, O(1/eta))-list-decodable code exists;
+  (ii) rho >= 1 - H_q(delta) + eta  ==>  EVERY (delta,L)-list-decodable code has
+       L >= q^{Omega(eta n)}.
+  *** (ii) IS THE WHOLE ENGINE OF THE PAPER'S NEGATIVE RESULTS. ***
+
+CLAIM 1 (the entropy-vs-distance gap, with proof).  For delta <= 1 - 1/(q-1):
+    0 <= H_2(delta)/log_2 q - delta/((ln 2)(q-1) log_2 q)
+      <= H_q(delta) - delta
+      <= H_2(delta)/log_2 q  <=  1/log_2 q,
+  and H_2(delta) >= 4 delta (1-delta).
+  *** THIS IS THE EXACT PRICE OF THE delta -> H_q(delta) SUBSTITUTION: AT MOST
+  1/log_2 q.  At the prize's q < 2^256 that is < 1/255. ***
+
+LEMMA 1.  Two-sided bound on Pr(Delta(u,RS) <= f) for uniform u in F_q^n:
+  lower  C(n,f) / ( C(n,f) + q^{n-f-k} g(f(n-f)/q) ),
+  upper  q^{ H_q(f/n) n - n + k }.
+  This is the annealed-covering engine; Theorem 1 is built on it.
+
+LEMMA 2 (THE PAIR-PROBABILITY LEMMA — the published second moment).  For
+F, F' subset [n] of size f, u uniform, and X_F the indicator that the Lagrange
+interpolant off F has degree <= k-1:
+  (i)   Pr[X_F = 1] = q^{-(n-f-k)};
+  (ii)  Pr[X_F = X_{F'} = 1 AND p_F = p_{F'}] = q^{-(n-k-|F ∩ F'|)};
+  (iii) if |F ∪ F'| <= n-k then X_F = X_{F'} = 1 FORCES p_F = p_{F'};
+  (iv)  hence Pr[X_F = X_{F'} = 1] = q^{-(n-k-|F ∩ F'|)} in that range;
+  (v)   for |F ∪ F'| >= n-k, the splitting
+        p_F = p_{F ∪ F'} + z_{F ∪ F'} * a_{F \ F'}
+        with the three parts INDEPENDENT AND UNIFORM, of degrees
+        n - |F ∪ F'| - 1,  |F \ F'| - 1,  |F' \ F| - 1.
+
+CLAIM 2.  sum_{l <= ...} x^l/l! <= g(x) — the elementary bound defining g.
+
+§5 EXTENSION FIELDS (standing hypothesis q_ext = q_sub^d, d >= 2, D subset F_{q_sub}):
+  LEMMA 3.  RS(F_{q_sub},D,k) not list-decodable ==> nor is RS(F_{q_ext},D,k).
+  COROLLARY 2.  k/n >= 1 - H_{q_sub}(delta) + eta  ==>  L >= q^{Omega(eta n)}.
+  [FS25] (Fenzi-Sanso) drew SNARK-security consequences for small fields (q_sub ~ 2^32).
+
+--------------------------------------------------------------------------------
+6. THE SIX "OUR CONJECTURES" — the current best guesses, all OPEN
+--------------------------------------------------------------------------------
+  #  modifies                                replacement                      scope
+  1  Conj 2.3 [BGKS20] list-decodability     H_q(delta) <= 1-rho-eta          q prime
+  2  Conj 8.4 [BCI+23] proximity gap / CA    H_q(delta) <= 1-rho-1/n-eta      q prime
+  3  Conj 4.12 [ACFY24b] **MCA**             0 < H_q(delta) < 1-1/n-rho-eta   q prime
+  4  Conj 2.3 list-decodability              H_p(delta) <= 1-rho-eta          q=p^d, d>=1
+  5  Conj 8.4 proximity gap / CA             H_p(delta) <= 1-rho-1/n-eta      q=p^d, d>=1
+  6  Conj 4.12 **MCA**                       0 < H_p(delta) < 1-1/n-rho-eta   q=p^d, d>=1
+
+  *** TYPO IN THE SOURCE, FLAGGED NOT FIXED.  Conjectures 2 and 5 AS PRINTED read
+  "delta <= 1 - H_q(delta) - 1/n - eta", with delta on both sides and no rho.
+  From the surrounding derivation ("under the assumptions of the modified
+  conjecture, rho <= 1 - H_q(delta) - 1/n") and from the parallel Conjectures 3
+  and 6, the INTENDED statement is H_q(delta) <= 1 - rho - 1/n - eta.  Use the
+  intended form; quote the printed one if quoting verbatim. ***
+  *** CONJECTURE 3 IS THE ONE THE PRIZE LIVES UNDER: MCA, prime fields, the
+  deployed setting. ***
+  The authors are explicit that in small characteristic (p = 2) they CANNOT
+  confidently give a maximal form, citing [BCHKS25] Theorem 1.6 as the reason.
+
+REFUTATION MECHANICS.  In Corollary 1's regime eps cannot be < 1, while
+Conjecture 8.4 gives eps <= (2n)^{c_1+c_2}/q — so q > (2n)^{c_1+c_2} suffices for
+FAILURE.  Conjecture 2.3 is refuted by Thm 7.4.1(ii) since H_q(delta) > delta.
+Conjecture 4.12(2) (MCA to capacity) falls because MCA implies CA.
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. All bounds are on eps_ca, not eps_mca.  They transfer UPWARD by
+      eps_ca <= eps_mca ([ABF26] Fact 4.5) and give nothing about the gap
+      between the notions.
+  L2. Counting LOWER bounds only: they say the error is large above a threshold;
+      they give NO upper bound anywhere, hence no delta*.
+  L3. Theorem 3 requires d >= 2 (see §4 above).  Do not use it at d = 1.
+  L4. Theorem 2 is vacuous at deployed SNARK parameters, by the authors' own
+      statement.
+  L5. No maximal form is offered in characteristic 2.
+  L6. Theorem 3's strength depends on the BASE field B; for a prime field B = F
+      the statement degrades (which is why Theorem 1 is the right tool there).
+
+--------------------------------------------------------------------------------
+8. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+THE ENTROPY FORM IS THE COMPETING PREDICTION, AND THE PAPER MUST MEET IT HEAD ON.
+Conjecture 3 predicts safety up to H_q(delta) ~ 1-rho, i.e. a deficit from
+capacity of order 1/log_2 q (Claim 1).  THE_PROOF §9 predicts
+delta* = 1 - rho - a*/n with deficit "~ H/A, inversely proportional to the
+security parameter", A = log_2(eps* |F|).  THESE ARE TWO DIFFERENT FUNCTIONAL
+FORMS FOR THE SAME QUANTITY — one set by the field size alone, the other by the
+soundness budget.  Because A = log_2|F| - 128 carries log|F| too, the two are
+close but not identical.  *** TABULATE THEM SIDE BY SIDE AT THE FOUR MENU ROWS.
+That is the single most informative table the related-work section can contain,
+and it is currently missing from THE_PROOF.md. ***
+
+CLAIM 1 IS THE RIGHT CITATION for "the Elias radius is within 1/log_2 q of
+capacity" — the sentence LANDING.md §4 already uses, and the sentence
+THE_PROOF §9's "deficit ~ 3.9e-3" needs standing next to it.
+
+COROLLARY 1's "n - f - k <= n/log_2 q" IS A CLEAN, CITABLE CEILING IN
+THE_PROOF'S OWN COORDINATE.  THE_PROOF's shortfall is exactly a* = n - f - k.
+So Corollary 1 says: an attack exists whenever a* <= n/log_2 q.  At n = 2^20 and
+log_2 q = 255 that is a* <= 4112.  Quoting Corollary 1 in the paper puts
+THE_PROOF's a* on the same axis as the published attack threshold and lets the
+reader see the margin directly, in one line, with no new computation.  This is
+the most economical way to establish the claim's position in the landscape.
+
+COROLLARY 1's WITNESS IS A DEEP HOLE (u^{(1)} = evaluation of x^k), AND SO IS
+THE_PROOF R524's.  R524's pair is (x^{k+m}, x^k) with m = a*-1, and it notes
+"x^k agrees with no codeword on > k = rho n points".  That is precisely why
+Corollary 1 chooses x^k.  CITE COROLLARY 1's PROOF as the precedent for the
+choice of witness; it costs one sentence and pre-empts the obvious referee
+question ("why that pair?").
+
+THEOREM 2 CLOSES THE LOOP WITH [BCHKS25] THEOREM 1.9.  Together: list-decoding
+bounds are NECESSARY for proximity gaps past Johnson (BCHKS25 1.9), and
+correlated agreement with small enough eps is SUFFICIENT for list decoding
+(CS25 Thm 2).  *** THE PRIZE'S TWO CHALLENGES ARE THE TWO DIRECTIONS OF ONE
+EQUIVALENCE. ***  THE_PROOF §11 open item 4 should be framed this way.
+
+LEMMA 2 IS THE PUBLISHED SECOND MOMENT of the count of f-subsets carrying a
+codeword, computed by INTERPOLATION AND INDEPENDENCE.  THE_PROOF §9's census is
+a count of the same kind of object by a different route (the carry tree /
+horizon injectivity).  If the paper claims its census is sharper than a volume
+count, Lemma 2 is the specific published computation to beat, and item (iii)
+("if |F ∪ F'| <= n-k then X_F = X_{F'} = 1 forces p_F = p_{F'}") is the sharp
+statement to compare against §7's corner theorem.
+
+METHODOLOGICAL CONTRAST TO STATE EXPLICITLY.  [CS25] is a ball-volume count over
+ALL words.  THE_PROOF §9 counts GAPPED LOCATORS.  The claimed source of any
+improvement is exactly that restriction.  Say so in a named paragraph — a reader
+who knows [CS25] will otherwise assume the two counts must agree.

@@ -1,0 +1,123 @@
+================================================================================
+[Luc78]  Lucas — THÉORIE DES FONCTIONS NUMÉRIQUES SIMPLEMENT PÉRIODIQUES
+         ("Lucas's theorem" on binomial coefficients modulo a prime)
+================================================================================
+TIER 1 — Spine B (the arithmetic machinery).
+ROLE    *** THE_PROOF §8 IS LUCAS'S THEOREM.  §2½ names it as one of the two
+        distribution laws ("Counts distribute by Lucas").  §8's ROW LAW, WINDOW
+        LAW and STAIRCASE are all consequences of it at p = 2.  There is
+        currently NO CITATION for it anywhere in THE_PROOF.md, CHAIN.md or
+        LANDING.md.  A paper cannot state "the leading census is the product of
+        the tree levels' censuses" without naming Lucas. ***
+STATUS  Classical.  No local copy needed; statement and proof are textbook.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@article{Lucas1878,
+  author  = {\'Edouard Lucas},
+  title   = {Th\'eorie des Fonctions Num\'eriques Simplement P\'eriodiques},
+  journal = {American Journal of Mathematics},
+  volume  = {1}, year = {1878},
+  pages   = {184--196, 197--240, 289--321},
+  doi     = {10.2307/2369308},
+}
+The binomial congruence is in the third instalment (pp. 229-230 of the
+1878 volume; often cited simply as "Lucas's theorem").
+STANDARD MODERN REFERENCES (use one of these if a modern citation is preferred):
+  - A. Granville, "Arithmetic properties of binomial coefficients I: Binomial
+    coefficients modulo prime powers", CMS Conf. Proc. 20 (1997), 253-276.
+    (The definitive survey; contains Lucas, Kummer, Wolstenholme, Jacobsthal,
+    Andrew Granville's own prime-power generalisations, and full history.)
+  - N. J. Fine, "Binomial coefficients modulo a prime", Amer. Math. Monthly 54
+    (1947), 589-592.  (The p = 2 corollary in the cleanest form.)
+
+--------------------------------------------------------------------------------
+2. THE STATEMENT
+--------------------------------------------------------------------------------
+LUCAS'S THEOREM.  Let p be prime and write m and j in base p:
+    m = sum_b m_b p^b,     j = sum_b j_b p^b,     0 <= m_b, j_b < p.
+Then
+    *** C(m, j)  ==  prod_b C(m_b, j_b)   (mod p), ***
+with the convention C(a,b) = 0 for b > a.
+
+THE p = 2 SPECIALISATION — the only case THE_PROOF uses.  C(1,0) = C(1,1) = C(0,0) = 1
+and C(0,1) = 0, so the product is 1 iff every binary digit of j is <= the
+corresponding digit of m.  Hence:
+    *** C(m,j) is ODD  <=>  j AND m = j  (bitwise)  <=>  j is a "submask" of m. ***
+COROLLARY (FINE).  The number of odd entries in row m of Pascal's triangle is
+    2^{s_2(m)},  where s_2(m) is the binary digit sum of m.
+COROLLARY (THE RUN STRUCTURE — THE_PROOF §8's ROW LAW).  The submasks of m
+occupy positions that, read as an interval of consecutive j, form maximal runs of
+length exactly 2^{v_2(m+1)} ... more usefully in the form THE_PROOF uses: the
+odd entries of row m-1 form runs of consecutive j of length exactly 2^{v_2(m)},
+because the low v_2(m) binary digits of m-1 are all 1 (trailing ones of m-1
+= v_2(m)) and every pattern on those digits is a submask.
+COROLLARY (THE WINDOW LAW).  A block of a consecutive positions
+j-1, ..., j+a-2 is entirely submask-of-(m-1) iff the low ceil(log_2 a) digits of
+m-1 are all 1, i.e. iff 2^{ceil(log_2 a)} divides m.
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY (the proof, in one line — it is worth quoting)
+--------------------------------------------------------------------------------
+Over F_p, the Frobenius gives (1+X)^{p^b} = 1 + X^{p^b}.  Hence
+    (1+X)^m = prod_b ((1+X)^{p^b})^{m_b} = prod_b (1 + X^{p^b})^{m_b},
+and comparing the coefficient of X^j on both sides, digit by digit (base-p
+digits of j are uniquely determined), gives the product formula.
+*** THE MECHANISM IS EXACTLY "THE GENERATING FUNCTION FACTORS ALONG THE p-ADIC
+DIGIT TREE."  This is the same statement as THE_PROOF §2½'s "Counts distribute by
+Lucas — the leading census is the product of the tree levels' censuses", and the
+same statement as THE_PROOF §4's carry-tree factorisation
+V_T(X) = prod_b D_{U_b}(X^{2^b}).  The paper should present its carry tree as the
+polynomial-identity form of Lucas, because that is what it is. ***
+
+--------------------------------------------------------------------------------
+4. CONTRIBUTIONS / WHY IT IS THE RIGHT CITATION
+--------------------------------------------------------------------------------
+  * It is the ORIGINAL source for "counts distribute over the p-adic digit tree".
+  * It is a MOD-p statement only.  For prime powers p^k the correct reference is
+    GRANVILLE (1997) / ANDREW GRANVILLE's theorem, or Davis-Webb; DO NOT cite
+    Lucas for a mod-4 or mod-2^h claim.  THE_PROOF §3 explicitly works modulo
+    q^h (signs cost h digits), so any statement there beyond the residue field
+    is NOT Lucas and must be sourced separately.
+  * The companion counting statement — how far the congruence fails, i.e. the
+    exact power of p dividing C(m,j) — is KUMMER's theorem; see
+    kummer1852_carries_and_binomials.txt.  THE_PROOF §8 uses both and names both
+    ("Lucas runs and carry-free renormalization are the same condition in two
+    charts; Kummer is the dictionary").
+
+--------------------------------------------------------------------------------
+5. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. MOD p ONLY.  Gives no information about the p-adic valuation beyond
+      "zero or nonzero".
+  L2. It is a statement about a SINGLE binomial coefficient.  Sums of binomials
+      along a row (which is what a census is) require additional work — Lucas
+      alone does not evaluate sum_j C(m,j) mod 2 beyond parity counting.
+  L3. Nothing about the VALUE side.  THE_PROOF §2½ pairs Lucas with the
+      distribution relation (1-zeta_{2N})(1+zeta_{2N}) = 1-zeta_N for values;
+      that half needs a different citation (see bass_ennola_cyclotomic_units.txt).
+
+--------------------------------------------------------------------------------
+6. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * §2½ ("Counts distribute by Lucas: C(m,j) == prod_b C(m_b,j_b)") IS Lucas's
+    theorem, stated correctly.  CITE IT THERE.
+  * §3 ("Pascal is the leading theory ... e_j(T) == C(m,j) mod q") is the
+    2-adic-chart form: since every domain point is 1 + (small), the elementary
+    symmetric functions of m points reduce mod the prime above 2 to the
+    binomials.  That reduction step is elementary but is the paper's own; Lucas
+    is what makes the resulting binomials tractable.
+  * §8's ROW LAW ("alive readouts at mass m are the odd entries of row m-1;
+    trailing-ones(m-1) = v_2(m), so they form runs of length exactly 2^{v_2(m)}")
+    IS the p = 2 corollary above.  IT IS NOT A NEW RESULT AND SHOULD NOT BE
+    PRESENTED AS ONE; presenting it as classical is stronger, because it means
+    §8's gate is built on 150-year-old ground.
+  * §8's WINDOW LAW ("the rung-a window is fully alive iff 2^{ceil(log_2 a)} | m")
+    is likewise the submask criterion applied to a consecutive block.
+  * §9's staircase ("beta(a,n) = beta_free(n/2^{ceil(log_2 a)}) + O(1) — constant
+    on dyadic brackets, halving at each edge") is the counting consequence: each
+    pinned binary digit halves the number of admissible masses.  The DYADIC
+    BRACKET STRUCTURE IS FORCED BY LUCAS and nothing else; say so.
+  * §10's toolbox entry "Pascal — the binomial transform: alive bits, delays, the
+    gate, the staircase" should carry this citation.

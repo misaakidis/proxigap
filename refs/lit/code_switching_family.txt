@@ -1,0 +1,441 @@
+================================================================================
+THE CODE-SWITCHING FAMILY — and why "tier one is not closed under composition"
+  [RR25]     Ron-Zewi, Rothblum — the technique
+  [BMMS25a]  Baweja, Mishra, Mopuri, Shtepel — FICS and FACS
+  [BMMS25b]  Baweja, Mishra, Mopuri, Shtepel — Query-Optimal IOPPs
+  [CDLT26]   SwitchFold (BrakeFold, QAFold)
+  [DP24b]    Diamond, Posen — ring-switching / FRI-Binius
+================================================================================
+TIER 2 — protocol layer, GROUPED ENTRY.  Discharges C33 (identification),
+        C35, C36b, C44.
+ROLE    *** THIS IS THE MACHINERY THAT MAKES `pcs_ring_the_commitment_layer.txt`
+        §9 A2 TRUE: THE CODE YOU ENCODE WITH AND THE CODE YOU PROVE PROXIMITY TO
+        NEED NOT BE THE SAME CODE.  A system can take prover speed from a
+        linear-time code and its soundness analysis from an RS-based IOPP, so
+        "does not encode with RS" does NOT imply "not exposed to RS proximity
+        results". ***
+STATUS  Abstracts + contribution sections read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/{bmms25a_fics_facs, bmms25b_query_optimal_iopps,
+        switchfold_2026-1489, dp24b_fri_binius}.pdf   ([RR25] not fetched.)
+
+--------------------------------------------------------------------------------
+1. [RR25] — THE TECHNIQUE  (discharges C33's identification; primary unread)
+--------------------------------------------------------------------------------
+  @article{RR25, author = {Noga Ron-Zewi and Ron D. Rothblum},
+    title = {Proving as Fast as Computing: Succinct Arguments with Constant
+             Prover Overhead}, journal = {J. Amer. Comput. Mach. (J. ACM)},
+    volume = {72}, number = {2}, pages = {15:1--15:54}, year = {2025},
+    doi = {10.1145/3721477}}
+  *** CITATION HAZARD: Blaze cites it as "Ron-Zewi and Rothblum, JACM 2024";
+  TensorSwitch cites it as [RR24] in running text and [RR25] in the
+  bibliography; FICS/FACS cites it as "Ron-Zewi and Rothblum [JACM 2024]".
+  ONE PAPER, FOUR RENDERINGS. ***
+  WHAT CODE-SWITCHING DOES, as Blaze states it: "we show how to COMPOSE ANY
+  ERROR-CORRECTING CODE together with an interactive oracle proof of proximity
+  (IOPP) underlying existing MLPCS constructions, into a new MLPCS.  The new
+  MLPCS INHERITS ITS PROVING TIME FROM THE CODE'S ENCODING TIME, AND ITS
+  VERIFICATION COMPLEXITY FROM THE UNDERLYING MLPCS.  The composition is
+  distinctive in that IT IS DONE PURELY ON THE INFORMATION-THEORETIC SIDE."
+
+--------------------------------------------------------------------------------
+2. [BMMS25a] FICS AND FACS  (ePrint 2025/737)
+--------------------------------------------------------------------------------
+  @misc{BMMS25a, author = {Anubhav Baweja and Pratyush Mishra and Tushar Mopuri
+    and Matan Shtepel}, title = {{FICS} and {FACS}: Fast {IOPPs} and
+    Accumulation via Code-Switching},
+    howpublished = {Cryptology ePrint Archive, Report 2025/737}, year = {2025}}
+
+  TWO PROTOCOLS:
+   * FICS — "the FIRST IOPP (for multilinear polynomial evaluation) for
+     LINEAR-TIME ENCODABLE codes of block length n that achieves O(n) PROVER
+     TIME and O(λ log log n + log n) verifier oracle query complexity."
+   * FACS — "the FIRST ACCUMULATION SCHEME FOR NP that achieves LINEAR PROVER
+     TIME and O(λ) ORACLE QUERIES PER STEP of the accumulation."
+  METHOD: "a sequence of simple intermediate relations, designing efficient
+  INTERACTIVE ORACLE REDUCTIONS (IORs) between them, and composing them", then
+  "a novel 'codeswitching' IOR FOR TENSOR CODES [RR25] that achieves much better
+  efficiency than prior IORs for such codes."
+  *** SAME IOR ABSTRACTION AS [BMNW25] ARC.  Two independent 2025 papers converge
+  on interactive oracle reductions as the right composition unit; see
+  pcs_ring_the_commitment_layer.txt Appendix B1. ***
+
+  *** THE PART THAT MATTERS MOST FOR THIS CORPUS — A NEW KNOWLEDGE-SOUNDNESS
+  NOTION THAT ESCAPES THE DECODER REQUIREMENT:
+  "we introduce a new notion of knowledge soundness called ROUND-BY-ROUND TREE
+  EXTRACTIBILITY (RBRTE), and show that it enjoys several attractive properties:
+  (1) IORs achieving RBRTE are CLOSED UNDER COMPOSITION; (2) applying the BCS
+  transform to such IORs yields a secure non-interactive reduction in the random
+  oracle model; and (3) RBRTE captures a LARGER CLASS OF PROTOCOLS than prior
+  work.  In particular, WHILE IT IS NOT KNOWN HOW TO SHOW THAT IORs WHICH PROVE
+  CLAIMS ABOUT CODES WITHOUT EFFICIENT DECODERS SATISFY PRIOR NOTIONS OF
+  ROUND-BY-ROUND KNOWLEDGE SOUNDNESS, WE SHOW THAT SUCH IORs DO ACHIEVE RBRTE." ***
+  ==> *** THIS IS THE DIRECT ANSWER TO TENSORSWITCH'S OPEN PROBLEM.  [BFRW25]
+      §2.5: "In the case where C is NOT known to have an efficient error-tolerant
+      decoder, WE DO NOT KNOW HOW TO OBTAIN A STRAIGHTLINE EXTRACTOR ... we
+      believe that our protocols satisfy certain notions of REWINDING knowledge
+      soundness [BMMS25a]; we leave proving this to future work."  RBRTE is that
+      notion.  SO ACTION ITEM B83's "straightline extraction needs an efficient
+      list DECODER" MUST BE QUALIFIED: it needs one for STRAIGHTLINE extraction;
+      RBRTE gives a (rewinding, tree-based) alternative that does not. ***
+
+--------------------------------------------------------------------------------
+3. [BMMS25b] QUERY-OPTIMAL IOPPs  (ePrint 2025/1588)
+--------------------------------------------------------------------------------
+  @misc{BMMS25b, ... title = {Query-Optimal {IOPPs} for Linear-Time Encodable
+    Codes}, howpublished = {Cryptology ePrint Archive, Paper 2025/1588},
+    year = {2025}}
+
+  "the FIRST IOPP for linear-time encodable codes that achieves λ-bit security
+  with LINEAR PROVER TIME and OPTIMAL O(λ) QUERY COMPLEXITY.  This implies (via
+  standard techniques) the first IOP for NP with O(n) prover time and O(λ) query
+  complexity, and hence also THE FIRST SNARK FOR NP IN THE RANDOM ORACLE MODEL
+  WITH LINEAR PROVER TIME AND O(λ² log n) PROOF SIZE."
+
+  *** THE TECHNICAL IDEA, AND IT IS A GOOD ONE TO KNOW: "Our tensor IOPP
+  LEVERAGES ERROR CORRECTION IN A NOVEL WAY to reduce checking proximity of a
+  purported codeword to the tensor code to checking the proximity of Θ(λ)-many of
+  its COLUMNS to the column code.  OUR KEY INSIGHT IS THAT IT SUFFICES TO JUST
+  PROVE THAT A CONSTANT FRACTION OF THESE NEW PROXIMITY CLAIMS HOLD (AS OPPOSED
+  TO ALL OF THEM).  We devise a new LOSSY BATCHING PROTOCOL that provides the
+  foregoing guarantee with just O(λ) query complexity." ***
+  ==> "PROVE A CONSTANT FRACTION, NOT ALL" IS THE SAME MOVE AS [KKH26] REMARK 3
+      ("allow ε·a resultants to vanish and delete the affected sum-polynomials")
+      AND AS [BFRW25] §2.5's OVER-SAMPLE-AND-SUBSAMPLE.  *** THREE INDEPENDENT
+      APPEARANCES OF "DO NOT DEMAND THE WHOLE FAMILY, DEMAND A CONSTANT
+      FRACTION" IN THIS CORPUS.  Worth naming as a technique. ***
+
+  *** AND A MATCHING LOWER BOUND: "we complement our IOPP construction with a
+  LOWER BOUND that shows that, WHEN PROVING PROXIMITY TO CONSTANT-RATE CODES, ONE
+  CANNOT CONSTRUCT IOPPs WITH QUERY COMPLEXITY BETTER THAN O(λ).  This
+  establishes the OPTIMALITY of our IOPP's query complexity." ***
+  ==> A PUBLISHED Ω(λ) FLOOR ON QUERY COMPLEXITY FOR CONSTANT-RATE CODES.
+      Compare [BFRW25]'s informal version ("even just to DISTINGUISH two valid
+      codewords ... a verifier has to check λ/δ queries").  *** THIS IS THE
+      CEILING ON WHAT A BETTER δ CAN BUY: it improves the CONSTANT in λ/δ or
+      λ/δ², never the λ.  SAY THAT WHEN CLAIMING WHAT A PROXIMITY RESULT IS
+      WORTH — it bounds the claim honestly and makes it more credible. ***
+
+--------------------------------------------------------------------------------
+4. [CDLT26] SWITCHFOLD  (ePrint 2026/1489)  — the newest member
+--------------------------------------------------------------------------------
+  @misc{SwitchFold26, author = {Mingshu Cong and others},
+    title = {{SwitchFold}: Code-Agnostic Succinct Polynomial Commitments via
+             Recursive Code Switching},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/1489}, year = {2026}}
+  (Author list not fully extracted; first author Mingshu Cong.  Verify before
+  citing — see L1.)
+
+  SETTING: "hash-based polynomial commitment schemes (PCSs) OVER LARGE PRIME
+  FIELDS that scale to witnesses containing BILLIONS OF SCALARS.  Such PCSs are
+  important for emerging DATA-SCIENCE-RELATED applications of ... zkSNARKs."
+  GOAL: "code-agnostic, succinct PCS constructions that can be instantiated with
+  ANY LINEAR CODE OVER ANY TARGET FIELD, allowing the most efficient code for the
+  chosen field to be selected."
+  *** THE DEPARTURE FROM PRIOR CODE-SWITCHING: "SwitchFold achieves
+  polylogarithmic verification by RECURSIVELY applying the code-switching
+  technique between codes of DECREASING BLOCK LENGTHS.  PRIOR CODE-SWITCHING PCSs
+  SWITCH FROM AN UNSTRUCTURED CODE TO A FOLDABLE CODE; IN CONTRAST, SWITCHFOLD
+  REQUIRES NO CODE FOLDABILITY AND THUS DECOUPLES PCS DESIGN FROM CODE DESIGN." ***
+  EFFICIENCY: for polynomial size N and security λ, with linear-time encodable
+  codes, O(N) prover, O(λ log² N) proof size and verifier time.
+  INSTANTIATIONS: BrakeFold (Brakedown codes [GLSTW23]) and QAFold
+  (QUASI-ABELIAN codes, Li et al., ePrint 2026).
+  BENCHMARKS: "At N = 2³⁰, QAFold achieves THE FASTEST PROVER TIME among all
+  evaluated PCSs with succinct verification.  Compared with TensorSwitch ...
+  QAFold reduces total and marginal prover time by factors of 2.2× and 2.7×
+  under the same QA-code instantiation.  With Brakedown codes, BrakeFold reduces
+  the marginal prover time per additional opening by a factor of 2.9× relative
+  to TensorSwitch."
+  *** NOTE THE FIELD: "OVER LARGE PRIME FIELDS".  Together with the
+  code-agnosticism, SwitchFold is the clearest case of a system that is
+  DELIBERATELY INDIFFERENT to which code it uses — and therefore the clearest
+  case where an RS-specific proximity result buys nothing directly, while
+  code-switching still routes RS-based analyses into it. ***
+  NEW REFERENCE THIS SURFACES: QUASI-ABELIAN CODES (Li et al., ePrint 2026) —
+  a code family absent from this corpus.  See C47.
+
+--------------------------------------------------------------------------------
+5. [DP24b] RING-SWITCHING / "FRI-BINIUS"  (ePrint 2024/504)
+--------------------------------------------------------------------------------
+  @misc{DP24b, author = {Benjamin E. Diamond and Jim Posen},
+    title = {Polylogarithmic Proofs for Multilinears over Binary Towers},
+    howpublished = {Cryptology ePrint Archive, Paper 2024/504}, year = {2024}}
+  *** THIS is the paper the earlier scope list meant by "FRI-Binius".  It is NOT
+  the same as [DP25] "Succinct Arguments over Towers of Binary Fields"
+  (EUROCRYPT '25 = ePrint 2023/1784), which is what
+  refs/lit/_pdf/dp25_succinct_args_binary_towers.pdf holds.  See
+  pcs_ring_the_commitment_layer.txt A6 for the full three-paper disambiguation. ***
+
+  "A TINY-FIELD polynomial — in the nomenclature of Diamond and Posen
+  (EUROCRYPT '25) — is defined over a field that HAS FEWER ELEMENTS THAN THE
+  POLYNOMIAL ITSELF HAS COEFFICIENTS.  We focus on multilinears over the field
+  with JUST TWO ELEMENTS."
+  *** THE COMPILER: "we GENERICALLY REDUCE the problem of TINY-FIELD commitment
+  to that of LARGE-FIELD commitment.  We introduce a SUMCHECK-BASED COMPILER —
+  called 'RING-SWITCHING' — which, upon being fed a multilinear polynomial
+  commitment scheme over some LARGE EXTENSION FIELD, yields a further scheme over
+  THAT FIELD'S GROUND FIELD.  The resulting scheme LACKS EMBEDDING OVERHEAD, in
+  that its commitment cost, on each input, EQUALS THAT OF THE LARGE-FIELD SCHEME
+  on each input of identical size (in bits).  Its evaluation protocol's overhead
+  is LINEAR FOR THE PROVER AND LOGARITHMIC FOR THE VERIFIER, and is essentially
+  optimal." ***
+  INSTANTIATED ON BASEFOLD — "or more precisely on a CHARACTERISTIC-2 ADAPTATION
+  of that scheme that we develop at length" — giving "an extremely fast
+  polynomial commitment scheme for BIT-VALUED multilinears."
+  HISTORY, in their words: "Before 2022, virtually all SNARKs operated over just
+  one — cryptographically large — field.  THE SMALL-FIELD REVOLUTION BEGAN IN
+  EARNEST WITH ethSTARK AND PLONKY2.  Those systems DECOUPLE the respective
+  fields used within their ARITHMETIZATION and CRYPTOGRAPHY portions."
+  *** RING-SWITCHING IS THE BASE-FIELD/EXTENSION-FIELD SPLIT TAKEN TO ITS LIMIT:
+  ARITHMETIZE OVER F_2, COMMIT OVER A LARGE TOWER EXTENSION, WITH NO EMBEDDING
+  OVERHEAD.  Pair with [FS25]/[BCFW25] (the base-field effect on the Elias
+  ceiling) and [BFRW25] Remark 1.3 (the base-field effect on prover cost).
+  THREE INDEPENDENT REASONS THE BASE FIELD IS THE PARAMETER THAT MATTERS, AND
+  THIS ONE PUSHES IT TO |B| = 2. ***
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** ABSTRACT-DEPTH ONLY.  [RR25] not fetched; the other four read at the
+      level of abstract + contributions.  SwitchFold's author list was not fully
+      extracted from the PDF header — verify before citing.  Do not attribute a
+      theorem number or a constant to any of these on this entry's strength. ***
+  L2. NONE OF THESE IS A CODING-THEORY RESULT.  They are protocol constructions
+      that CONSUME proximity/agreement properties.  The one exception worth
+      noting is [BMMS25b]'s Ω(λ) query lower bound for constant-rate codes,
+      which is an unconditional negative result.
+  L3. The efficiency comparisons between SwitchFold and TensorSwitch are the
+      authors' own benchmarks under their own instantiations; treat the 2.2×/
+      2.7×/2.9× figures as claims, not as independent measurements.
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THIS ENTRY IS THE EVIDENCE FOR ACTION ITEM B59.  Code-switching is not
+      one paper's trick: it is [RR25]'s technique, used by Blaze, by
+      [BMMS25a/b], by SwitchFold recursively, and (in the ring-switching variant)
+      by [DP24b].  A system's ENCODING code and its PROXIMITY code are routinely
+      different, so "does not encode with RS" does not imply "unexposed to RS
+      proximity results".  Any scope paragraph must account for this. ***
+  R2. *** [BMMS25b]'s Ω(λ) LOWER BOUND IS THE HONEST CEILING ON WHAT THE PRIZE
+      CAN BUY.  "when proving proximity to constant-rate codes, one cannot
+      construct IOPPs with query complexity better than O(λ)."  A better δ
+      improves the CONSTANT in λ/(−log(1−δ)) or λ/(−log(1−δ²)); it never removes
+      the λ.  QUOTING THIS ALONGSIDE THE TENSORSWITCH AND ARC FORMULAS MAKES THE
+      "WHAT IS δ WORTH" CLAIM BOTH BOUNDED AND CREDIBLE. ***
+  R3. *** [BMMS25a]'s RBRTE QUALIFIES ACTION ITEM B83.  An efficient list
+      DECODER is needed for STRAIGHTLINE extraction; round-by-round tree
+      extractibility is a composable alternative that provably covers "IORs which
+      prove claims about codes WITHOUT efficient decoders".  So the correct
+      statement is: RS's decoder buys straightline extraction in the ROM; without
+      it one falls back to a rewinding/tree notion.  NOT "you need RS". ***
+  R4. "PROVE A CONSTANT FRACTION, NOT ALL" APPEARS THREE TIMES IN THIS CORPUS
+      INDEPENDENTLY: [BMMS25b]'s lossy batching, [KKH26] Remark 3's
+      delete-the-ε-fraction, and [BFRW25] §2.5's over-sample-and-subsample.
+      *** IF A CENSUS ARGUMENT NEEDS A WHOLE FAMILY TO SATISFY A CONDITION, THIS
+      IS THE STANDARD ESCAPE, AND THREE PAPERS DEMONSTRATE IT. ***
+  R5. RING-SWITCHING PUSHES THE BASE FIELD TO F_2, WHICH IS THE WORST CASE FOR
+      THE ELIAS CEILING (H over the alphabet, [BCFW25] Lem D.3 / [FS25] Cor 3.6)
+      AND THE ONE SETTING WHERE BAD LIST-DECODING IS *PROVEN* WELL INSIDE
+      CAPACITY ([BKR10], [BCHKS25] §5).  Reinforces B64.
+  R6. SWITCHFOLD IS OVER LARGE PRIME FIELDS AND CODE-AGNOSTIC BY DESIGN — the
+      cleanest example of a system that would gain nothing directly from an
+      RS-specific result, and therefore a good test of any scope claim's
+      precision.
+
+--------------------------------------------------------------------------------
+8. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  pcs_ring_the_commitment_layer.txt  (§3 Blaze, §7 Binius, §9 A2, Appendices A/B)
+  bcfrrz25 → §3 of that entry        (Blaze, the first code-switching PCS here)
+  bfrw25 → Appendix A of that entry  (TensorSwitch; RBRTE answers its §2.5)
+  bmnw25 → Appendix B of that entry  (ARC; the same IOR abstraction)
+  fs25_small_field_snargs.txt, bcfw25_linear_time_accumulation.txt (base field)
+  bad_words_for_structured_rs.txt    (why char 2 is the bad case)
+  TO FETCH  [RR25] J. ACM 72(2) — the technique itself — C33b
+            Li et al., QUASI-ABELIAN codes, ePrint 2026 — C47
+
+--------------------------------------------------------------------------------
+9. [GNR26] BOLT  (ePrint 2026/310)  — discharges C39
+--------------------------------------------------------------------------------
+  @misc{GNR26, author = {Kobi Gurkan and Andrija Novakovic and Ron D. Rothblum},
+    title = {{Bolt}: Faster {SNARKs} from Sketched Codes},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/310}, year = {2026}}
+  (Gurkan and Novakovic: Bain Capital Crypto — Novakovic is also the N of
+  [NA25] Ligerito.  Rothblum: Succinct — also an author of [KRS25], [BBH+19],
+  [BCFRRZ25] Blaze, and [RR25] code-switching.)
+
+  *** THIS IS THE [GNR26] [GG25]'s ACKNOWLEDGEMENTS THANK RON ROTHBLUM FOR
+  POINTING THEM TO, "and inquiring about RANDOM LDPCs". ***
+
+  "a new Multilinear Polynomial Commitment Scheme (MLPCS) designed for
+  high-performance SNARKs ... geared towards SNARKs for LARGE COMPUTATIONS, in
+  which PROVER SPEED IS PARAMOUNT but one can afford slightly larger proofs.
+  The construction is based on the CODE-SWITCHING PARADIGM; our core technical
+  contribution is A NEW 'PROOF-SYSTEM FRIENDLY' ERROR-CORRECTING CODE with
+  extremely efficient encoding both asymptotically and concretely."
+  NUMBERS: commitment ≈ (3+ε)·N field ADDITIONS plus a Merkle hash of size
+  (1+ε)·N field elements, against Blaze's 8N additions and 4N-size hash.
+  "for N = 2³⁰ over the field GF(2³²) Bolt's commitment time is roughly 3×–4×
+  FASTER THAN REED–SOLOMON BASED SCHEMES ... In the slower variant, the
+  proof-size is ~2MB ... its commitment time is about 20% faster than Brakedown
+  with a 5×–15× SMALLER PROOF."
+  *** A FIFTH CODE-SWITCHING SYSTEM, AND THE ONE WHOSE CONTRIBUTION IS THE *CODE*
+  RATHER THAN THE SWITCHING.  "Proof-system friendly" is the design goal made
+  explicit: the code is chosen for what the IOPP needs, not for classical coding
+  merit.  Together with SwitchFold's quasi-Abelian codes and Blaze's RAA codes,
+  THAT IS THREE NEW CODE FAMILIES INTRODUCED IN 18 MONTHS *BECAUSE* THE
+  PROXIMITY THEORY FOR REED–SOLOMON IS THE BOTTLENECK.  A short observation
+  worth making: the field is routing around the problem the prize poses, and the
+  cost is a proliferation of codes whose proximity properties are themselves
+  unproven. ***
+
+--------------------------------------------------------------------------------
+10. [RR25] READ — WHAT CODE-SWITCHING ACTUALLY IS  (discharges C33b)
+--------------------------------------------------------------------------------
+LOCAL  refs/lit/_pdf/rr25_proving_as_fast_as_computing.pdf  (ePrint 2021/1673)
+  THE HEADLINE: "succinct arguments for general computations, expressed as
+  BOOLEAN CIRCUITS (of bounded fan-in), with a STRICTLY LINEAR SIZE PROVER ...
+  Prior to this work, succinct arguments were known with a QUASI-LINEAR size
+  prover for general Boolean circuits, or with LINEAR-SIZE ONLY FOR ARITHMETIC
+  CIRCUITS, defined over LARGE finite fields."
+  PARAMETERS: for every Boolean C = C(x,w), an O(log|C|)-round argument whose
+  prover is a size-O(|C|) Boolean circuit, ARBITRARILY SMALL CONSTANT soundness
+  error, poly(λ, log|C|) communication; verifier size O(|x|) + poly(λ, log|C|)
+  after a size-O(|C|) private preprocessing, or a PURELY PUBLIC-COIN variant with
+  a size-O(|C|) verifier.  Soundness is computational, from collision-resistant
+  hashing.
+  *** NOTE "ARBITRARILY SMALL CONSTANT SOUNDNESS ERROR", NOT NEGLIGIBLE.  That is
+  the theoretical shape; the deployed descendants (Blaze, FICS/FACS, SwitchFold,
+  Bolt) are what turn it into λ-bit security. ***
+
+  *** THE TECHNIQUE, IN THE AUTHORS' OWN WORDS (§2, p.10) — and it is a cleaner
+  statement than any of the secondary descriptions in this entry:
+    The recursion reduces a multi-sumcheck claim about codewords c, c′ ∈ C to one
+    about c(·,r), c′(·,r) ∈ D.  "However ... WE CANNOT SIMPLY ASSUME THAT D IS A
+    TENSOR CODE."
+    "Our approach for resolving this difficulty, which is inspired by the
+    CODE-SWITCHING TECHNIQUE IN [RR20], is to have the prover and verifier
+    'SWITCH' the current codewords, which belong to the code D, TO EQUIVALENT
+    CODEWORDS UNDER A NEW CODE C′."
+    AND THE KEY OBSERVATION, which is the whole reason it is a gain:
+    "At first glance this may seem odd — after all IN WHAT WAY IS THE CODE C′
+    BETTER THAN D?  The key observation is that while we use D to encode EACH ONE
+    of the poly(a) COLUMNS of c and c′, WE WILL ONLY USE C′ TO ENCODE THE r-TH
+    COLUMN, AFTER IT IS SELECTED.  *** SINCE WE ARE ENCODING LESS INFORMATION, WE
+    CAN AFFORD FOR C′ TO HAVE WORSE RATE THAN D, AND THEREFORE HAVE LARGER
+    MINIMAL DISTANCE. *** "
+    Mechanically: "the prover sends a FRESH ENCODING under the code C′ of the
+    messages encoded within c(·,r) and c′(·,r) ... these new codewords are QUITE
+    LONG (e.g., linear in n) and WE RELY HERE ON THE IOP MODEL which allows the
+    prover to send long messages (from which the verifier will only read a few
+    bits)." ***
+  ALSO NOTE the motivation for switching at all: "since each round introduces a
+  soundness error of 1 − δ, the overall soundness error is 1 − δ^t which is
+  ENORMOUS (as δ is at most a constant and t is logarithmic)."  *** SWITCHING IS
+  HOW THE DISTANCE IS *RAISED* AS THE RECURSION PROCEEDS — it is a
+  distance-management technique, not merely a code-compatibility trick. ***
+  [RR20] is the earlier code-switching paper this one is "inspired by".
+
+  *** WHAT THIS CORRECTS AND SHARPENS IN §1 ABOVE:
+   (i) Blaze's summary ("compose ANY error-correcting code with an IOPP ...
+       inherits proving time from the code's encoding time and verification from
+       the underlying MLPCS") is the DOWNSTREAM USE.  The original motivation is
+       the opposite direction: switch to a WORSE-RATE, BETTER-DISTANCE code
+       because you are encoding less, so the per-round soundness error shrinks as
+       the recursion deepens.
+   (ii) THAT IS EXACTLY WHAT [BFRW25] §2.4 DOES ("as the recursion progresses,
+       the linear oracles become dramatically smaller, and WE CAN AFFORD TO
+       ENCODE THEM USING A CODE WITH LOWER RATE AND MUCH HIGHER MINIMAL DISTANCE
+       ... rate 1/log^{ω(1)}(n) ... δ_row and δ_col to be 1 − 1/log^{ω(1)}(n)")
+       and what [CDLT26] SwitchFold generalises ("recursively applying the
+       code-switching technique between codes of DECREASING BLOCK LENGTHS").
+       *** THE WHOLE FAMILY IS ONE IDEA: SPEND RATE ON DISTANCE WHERE THE DATA IS
+       SMALL. ***
+   (iii) AND IT SHARPENS ACTION ITEM B59.  The reason "does not encode with RS"
+       fails to imply "unexposed to RS proximity results" is not incidental: the
+       switching TARGET is chosen for its distance, and Reed–Solomon at low rate
+       is the natural high-distance choice — which is exactly what [BFRW25]
+       §2.4 does ("the commitment schemes used within recursion CAN BE
+       INSTANTIATED WITH REED–SOLOMON CODES, since they only encode messages of
+       size at most O(λ√n)").  *** THE OUTER CODE IS LINEAR-TIME; THE INNER
+       CODES ARE REED–SOLOMON.  THAT IS THE MECHANISM BY WHICH AN RS PROXIMITY
+       RESULT REACHES A SYSTEM THAT DOES NOT ENCODE WITH RS. *** ***
+
+--------------------------------------------------------------------------------
+11. QUASI-ABELIAN CODES  (discharges C47) — and this one matters beyond SwitchFold
+--------------------------------------------------------------------------------
+  @misc{LLXY26, author = {Zhe Li and Hongqing Liu and Chaoping Xing and
+    Yizhou Yao and others},
+    title = {More Efficient {SNARKs} via {Quasi-Abelian} Codes: Faster, Smaller,
+             and Field-Agnostic},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/939}, year = {2026}}
+  LOCAL  refs/lit/_pdf/qa26_snarks_quasi_abelian.pdf.  Abstract read.
+  (Lineage: quasi-Abelian codes entered cryptography via ePrint 2023/845,
+  "Correlated Pseudorandomness from the Hardness of Quasi-Abelian Decoding".)
+
+  *** THE PROBLEM STATEMENT IS THE CLEANEST IN THIS CORPUS, AND IT IS THE PRIZE'S
+  PROBLEM SEEN FROM THE CODE-DESIGN SIDE:
+    "the key to practical efficiency is a linear code with a CONCRETELY FAST
+    ENCODING and a HIGH MINIMUM DISTANCE.  However, to date, NONE OF THE
+    CANDIDATE CODES ACHIEVES THE BEST OF THE TWO WORLDS: codes with PROVABLE high
+    minimum distance, e.g., REED–SOLOMON codes, suffer from QUASI-LINEAR TIME
+    ENCODING, while LINEAR-TIME ENCODABLE codes, e.g., SPIELMAN'S code, have LOW
+    PROVABLE MINIMUM DISTANCE." ***
+  THE CONSTRUCTION: an explicit family of QA codes over ARBITRARILY LARGE PRIME
+  FIELDS, via "a fine-grained analysis on the concrete minimum distance of random
+  QA codes of rank 1 and index c over the GROUP RING F_p[Z_2^n]".  "We show that
+  in practical regimes it ATTAINS THE WELL-KNOWN GILBERT–VARSHAMOV BOUND UP TO A
+  SMALL CONSTANT GAP n/(c·log₂ p)."
+  *** THE NUMBERS, AND THEY ARE THE POINT.  With probability >= 1 − 2^{-127},
+  over a 128-BIT PRIME FIELD with n = 20, the random QA code achieves RELATIVE
+  MINIMUM DISTANCE at least
+        0.4142  at rate 1/2,
+        0.6070  at rate 1/3,
+        0.7040  at rate 1/4,
+  "In comparison, SPIELMAN'S CODE ONLY ACHIEVES A MINIMUM DISTANCE 0.1 FOR CODE
+  RATE 1/2 in the same setting by the state-of-the-art analyses." ***
+  ENCODING: via the WALSH–HADAMARD TRANSFORM; for code length c·2^n and rate 1/c,
+  "our encoding only needs c·n·2^n additions/subtractions and (c−1)·2^n
+  multiplications over F_p, which turns out to be CONCRETELY FASTER THAN
+  SPIELMAN'S CODE."
+
+  *** WHY THIS BELONGS IN *THIS* CORPUS AND NOT ONLY IN SWITCHFOLD'S FOOTNOTES:
+   (i) PUT THE NUMBERS SIDE BY SIDE AT RATE 1/2 OVER A LARGE PRIME FIELD:
+         Reed–Solomon  minimum distance  δ = 1 − ρ = 0.5      (MDS, exact)
+         QA code       PROVABLE          δ >= 0.4142          (GV up to a gap)
+         Spielman      PROVABLE          δ >= 0.1
+       AND FOR CONTEXT, THE RADII THIS CORPUS COMPUTES FOR RS AT ρ = 1/2:
+         Johnson       1 − √ρ            ≈ 0.2929
+         Elias r_E over a 128-bit prime  ≈ 0.4922  (TABLE_1's method)
+       *** SO A LINEAR-TIME-ENCODABLE QA CODE'S *PROVABLE MINIMUM DISTANCE*
+       (0.4142) ALREADY EXCEEDS REED–SOLOMON'S *JOHNSON RADIUS* (0.2929) BY A
+       WIDE MARGIN — AND SITS BELOW ITS ELIAS RADIUS.  THAT IS A STRIKING
+       COMPARISON AND IT REFRAMES WHAT THE PRIZE BUYS: for a system willing to
+       use a QA code, unique decoding alone reaches δ/2 ≈ 0.207, and a
+       1.5-Johnson-type argument on a code of distance 0.4142 competes with RS
+       beyond Johnson.  THE PRIZE'S VALUE IS SPECIFIC TO SYSTEMS COMMITTED TO
+       REED–SOLOMON — WHICH IS EXACTLY WHAT THE THREE-TIER SCOPE CLAIM (B58)
+       SAYS, NOW WITH NUMBERS. ***
+   (ii) BUT THE COMPARISON IS NOT LIKE FOR LIKE, AND THE PAPER MUST SAY SO:
+       *** MINIMUM DISTANCE IS NOT A PROXIMITY-GAP RADIUS.  A code of minimum
+       distance 0.4142 gives unique decoding to 0.2071 and, via
+       [BGKS20]/[GKL24]/[Zei24], correlated agreement to the 1.5-Johnson bound —
+       NOT to 0.4142.  Reed–Solomon's advantage is that its list-decoding and
+       correlated-agreement theory reaches much further relative to δ.  SO THE
+       HONEST STATEMENT IS: QA codes buy DISTANCE cheaply; Reed–Solomon buys
+       THEORY.  The prize is about extending the theory, and no amount of
+       distance substitutes for it. ***
+   (iii) "FIELD-AGNOSTIC" AND "ARBITRARILY LARGE PRIME FIELDS" PUTS QA CODES ON
+       THE SAME AXIS AS [BSCKL22] ECFFT II (any large field, no smoothness) and
+       SwitchFold (any code, any field).  *** THREE INDEPENDENT ROUTES OUT OF THE
+       SMOOTH-DOMAIN/RS CORNER, ALL PUBLISHED IN THE LAST FOUR YEARS. ***
+   (iv) GILBERT–VARSHAMOV IS THE RIGHT BENCHMARK FOR A *RANDOM* CODE FAMILY, and
+       the gap n/(c·log₂ p) shrinks as the field grows — *** ANOTHER APPEARANCE
+       OF "A BIGGER FIELD BUYS BETTER PARAMETERS", the same shape as [Hab22]
+       §3.5.1's m = 1,427 and as the Elias-ceiling dependence on log₂|B|. ***
+  ==> AND IT COMPLETES THE OBSERVATION IN §9: Blaze's RAA codes, Bolt's
+      "proof-system friendly" code, and now QA codes — *** FOUR new code families
+      in eighteen months, each introduced because Reed–Solomon's encoding cost or
+      its proximity theory is the bottleneck.  QA codes are the first of them
+      with a PROVABLE distance guarantee competitive with RS. ***

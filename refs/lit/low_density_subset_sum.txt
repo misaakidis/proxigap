@@ -1,0 +1,110 @@
+================================================================================
+SPINE B — LOW-DENSITY SUBSET SUM: the one threshold two scope rounds rest on
+  [LO85]     Lagarias, Odlyzko — SOLVING LOW-DENSITY SUBSET SUM PROBLEMS
+  [CJLOSS92] Coster, Joux, LaMacchia, Odlyzko, Schnorr, Stern — IMPROVED
+             LOW-DENSITY SUBSET SUM ALGORITHMS
+================================================================================
+TIER 2 — Spine B (COMPACT, by the brief).  Discharges C50.
+ROLE    *** TWO SEPARATE CLAIMS IN THE PROGRAM DEPEND ON THIS ONE THRESHOLD, AND
+        NEITHER CURRENTLY CITES IT:
+          - ROUND 530 §2: "membership in B is LOW-DENSITY SUBSET-SUM (density
+            0.40 at L = 64, threshold 0.94), decided by ONE LATTICE REDUCTION IN
+            DIMENSION 64."
+          - ROUND 529 §1: "TIV search is LOW-DENSITY SUBSET-SUM, WHERE CLASSICAL
+            LATTICE REDUCTION BEATS GROVER OUTRIGHT."
+        Both are standard and both are correct as stated; they need a citation
+        and one caveat each. ***
+STATUS  Classical results, not fetched (per the brief's compact treatment of
+        Spine B).  Statements below are the standard ones; verify constants
+        against the primaries before quoting a number in the paper.
+
+BIB
+  @article{LO85, author = {J. C. Lagarias and A. M. Odlyzko},
+    title = {Solving Low-Density Subset Sum Problems},
+    journal = {J. ACM}, volume = {32}, number = {1}, pages = {229--246},
+    year = {1985}}
+  @article{CJLOSS92, author = {Matthijs J. Coster and Antoine Joux and
+    Brian A. LaMacchia and Andrew M. Odlyzko and Claus-Peter Schnorr and
+    Jacques Stern},
+    title = {Improved Low-Density Subset Sum Algorithms},
+    journal = {Computational Complexity}, volume = {2}, pages = {111--128},
+    year = {1992}}
+
+--------------------------------------------------------------------------------
+1. THE STATEMENT
+--------------------------------------------------------------------------------
+  SUBSET SUM: given a_1,...,a_n and s, find e ∈ {0,1}^n with Σ e_i a_i = s.
+  THE DENSITY:      d  :=  n / log_2( max_i a_i ).
+  *** [LO85]: almost all instances of density d < 0.6463 are solved in polynomial
+  time, given an oracle for the shortest-vector problem in a lattice of dimension
+  n+1 (in practice, LLL/BKZ).
+  [CJLOSS92]: the threshold is improved to  d < 0.9408.  ***
+  THE MECHANISM: build a lattice whose short vectors encode the solution; at low
+  density the solution vector is the unique shortest vector by a margin, so
+  reduction finds it.  *** THE COST IS ONE LATTICE REDUCTION IN DIMENSION ≈ n,
+  NOT A SEARCH OVER 2^n. ***
+
+  THE TWO CAVEATS THAT MATTER FOR BOTH ROUNDS:
+   (i) "ALMOST ALL" IS A DENSITY STATEMENT OVER RANDOM INSTANCES, not a worst-
+       case guarantee.  A structured instance can fail to be solved even at low
+       density.  *** THE a_i IN ROUND 530 §2 ARE ω^i FOR A ROOT OF UNITY ω —
+       MAXIMALLY STRUCTURED, NOT RANDOM.  Whether the lattice argument applies
+       to that instance is a question, not a corollary.  This cuts BOTH ways:
+       it weakens "testing is cheap" (§2's forward route) and it weakens
+       "lattice reduction beats Grover" (R529 §1). ***
+   (ii) THE COEFFICIENTS IN ROUND 530 ARE TERNARY, e ∈ {−1,0,1}^L, NOT BINARY.
+       The classical thresholds are stated for {0,1}.  The ternary variant is
+       standard and the density definition adjusts (the search space is 3^n, so
+       the effective density is n·log_2(3)/log_2(max a_i)).  *** CHECK WHICH
+       CONVENTION §2's "density 0.40" USES BEFORE QUOTING IT: with L = 64 over a
+       256-bit modulus, 64/256 = 0.25 binary and 64·log₂3/256 = 0.396 ternary.
+       0.40 IS THE TERNARY FIGURE, WHICH IS THE RIGHT ONE — SAY SO, because a
+       reader computing 64/256 will get a different number and wonder. ***
+
+--------------------------------------------------------------------------------
+2. WHY LATTICE REDUCTION BEATS GROVER HERE  (Round 529 §1)
+--------------------------------------------------------------------------------
+  Grover on subset sum is generic search: 2^{n/2} for binary, 3^{n/2} = 2^{0.79n}
+  for ternary.  Low-density lattice reduction is polynomial in n given an SVP
+  oracle, and in practice BKZ at dimension ~64 is minutes.  *** SO AT L = 64 THE
+  CLASSICAL ROUTE IS OVERWHELMINGLY CHEAPER AND ROUND 529 §1's PARENTHETICAL IS
+  CORRECT — subject to caveat (i). ***
+  THE GENERAL POINT WORTH MAKING ONCE: *** GROVER IS A CEILING ON THE COST OF A
+  STRUCTURED PROBLEM, NEVER A FLOOR.  [BBBV97]'s Ω(√N) optimality holds only for
+  UNSTRUCTURED search.  Anywhere the program says "quantum costs 2^{n/2}", the
+  honest form is "the GENERIC quantum attack costs 2^{n/2}; a structured
+  algorithm may do better, and here one does."  See quantum_security_ring.txt §1
+  and action item S5. ***
+
+--------------------------------------------------------------------------------
+3. RELATION TO THE PROGRAM
+--------------------------------------------------------------------------------
+  R1. CITE [CJLOSS92] FOR THE 0.9408 THRESHOLD IN BOTH ROUNDS.  It is the number
+      both are comparing against, and neither names its source.
+  R2. *** STATE CAVEAT (i) EXPLICITLY IN ROUND 530 §2.  "Testing is cheap:
+      membership in B is low-density subset-sum" is a claim about a highly
+      structured instance (powers of a root of unity), and the LO/CJLOSS results
+      are average-case.  The round's conclusion is unaffected either way —
+      §2 notes that cheap testing "does not change the hit probability, so the
+      cost stays 2^{spare}" — SO THE CAVEAT COSTS NOTHING AND BUYS PRECISION. ***
+  R3. STATE THE TERNARY CONVENTION.  0.40 is n·log₂3/log₂(modulus); a reader
+      computing the binary density gets 0.25.  One parenthesis.
+  R4. THE STRUCTURE THAT MAKES THE INSTANCE NON-RANDOM IS THE SAME STRUCTURE
+      SPINE B IS ABOUT: sums of distinct roots of unity, i.e. the
+      Conway–Jones / Lam–Leung / cyclotomic-independence setting.  *** [KKH26]
+      LEMMA 1 IS A LOWER BOUND ON THE NUMBER OF DISTINCT SUCH SUMS; A SUBSET-SUM
+      SOLVER IS AN ALGORITHM FOR INVERTING THEM.  The same object appears on both
+      sides — as an attack's engine in [KKH26] and as a testing cost in
+      Round 530 — and pointing that out is a genuine observation, not a
+      coincidence to be glossed. ***
+
+--------------------------------------------------------------------------------
+4. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt  (Round 530 §2)
+  quantum_security_ring.txt §1                                   (Round 529 §1)
+  lamleung2000_conwayjones1976_vanishing_sums.txt
+  zhuwan2011_liwan2008_subset_sums.txt   (k-subset sums over multiplicative
+                                          subgroups — the structured setting)
+  kkh26_failure_of_proximity_gaps.txt    (Lemma 1: the counting lower bound)
+  prime_selection_thornerzaman_linnik_dirichlet.txt

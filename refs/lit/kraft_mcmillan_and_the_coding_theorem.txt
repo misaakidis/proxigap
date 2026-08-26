@@ -1,0 +1,141 @@
+================================================================================
+KRAFT'S INEQUALITY / McMILLAN'S THEOREM, and unique decodability
+================================================================================
+TIER 2 — Spine B (compact entry).
+ROLE    THE_PROOF §11's closing "coding theorem" claims the smooth domain is its
+        own code, and lists four properties by name: COMPLETE ("Kraft equality
+        4^{N/2} = 2^N"), BALANCED, PREFIX-FREE ACROSS BRANCHES, and UNIQUELY
+        DECODABLE.  Three of those four are Kraft/McMillan vocabulary and are
+        uncited.
+
+BIB
+  @mastersthesis{Kraft1949,
+    author = {Leon G. Kraft},
+    title  = {A device for quantizing, grouping, and coding amplitude-modulated
+              pulses}, school = {MIT}, year = {1949},
+  }
+  @article{McMillan1956,
+    author = {Brockway McMillan},
+    title  = {Two inequalities implied by unique decipherability},
+    journal = {IRE Transactions on Information Theory}, volume = {2},
+    number = {4}, year = {1956}, pages = {115--116},
+  }
+  Textbook: Cover & Thomas, "Elements of Information Theory", 2nd ed., §5.2-5.5.
+
+WHAT THEY SAY
+  KRAFT.  A prefix-free code over an alphabet of size D with codeword lengths
+  l_1, ..., l_m exists iff  sum_i D^{-l_i} <= 1.  EQUALITY holds iff the code is
+  COMPLETE (the code tree has no unused leaves).
+  McMILLAN.  The same inequality holds for every UNIQUELY DECODABLE code, not
+  just prefix-free ones.  *** CONSEQUENCE: unique decodability buys nothing over
+  prefix-freeness in terms of achievable lengths. ***
+  Together with Shannon: the expected length of an optimal code lies in
+  [H(X)/log D, H(X)/log D + 1), and EQUALITY WITH THE ENTROPY holds exactly when
+  the length distribution matches the source distribution (a "dyadic" source) —
+  which is the sense in which "Kraft equality = full entropy".
+
+LIMITATIONS
+  L1. Kraft/McMillan are about LENGTHS ONLY.  Equality says the code tree is
+      full; it does NOT by itself say the code achieves the entropy of any
+      particular source — that additionally needs the length distribution to
+      match  l_i = -log_D p_i.
+  L2. So "Kraft equality => c = H(mu)" is not a citation, it is a claim, and it
+      needs the matching step.  *** THE PAPER MUST NOT LEAN ON THE NAME. ***
+      (The repository's own record already reflects movement on this constant —
+      commit a64bf30 records c = log_2(3)/2 with the earlier H(mu) form retracted
+      — so the write-up should state which value it is asserting and derive it,
+      rather than resting on the Kraft analogy.)
+
+RELATION TO THE_PROOF
+  * §11's four bullets are a good rhetorical close and should keep their
+    vocabulary, with Cover-Thomas §5 cited once for the terms.
+  * "UNIQUELY DECODABLE (the antichain)" is the substantive one, and it connects
+    to the vanishing-sums literature: unique decodability of the domain as a code
+    IS the no-nontrivial-vanishing-sums property.  See
+    lamleung2000_conwayjones1976_vanishing_sums.txt.
+  * "PREFIX-FREE ACROSS BRANCHES (shells are the code's intervals, ties its
+    boundaries)" is the Kraft tree statement, and McMillan says the distinction
+    from unique decodability costs nothing — a small simplification the write-up
+    can take for free.
+  * Recommended framing: present §11's coding theorem as an ANALOGY that
+    organises the four proved statements, and mark it as such.  Presented as a
+    theorem it invites a referee to check Kraft-equality-implies-entropy, which
+    is L2 and does not hold without the extra step.
+
+================================================================================
+APPENDIX — ARITHMETIC CODING, AND WHAT "NUMERAL" MEANS IN SOURCE-CODING TERMS
+================================================================================
+  [Sha48]  Shannon — A MATHEMATICAL THEORY OF COMMUNICATION (the source coding
+           theorem: H(μ) <= E[length] < H(μ) + 1 for a prefix code)
+  [Ris76]  Rissanen — GENERALIZED KRAFT INEQUALITY AND ARITHMETIC CODING
+  [Pas76]  Pasco — SOURCE CODING ALGORITHMS FOR FAST DATA COMPRESSION (thesis)
+  [WNC87]  Witten, Neal, Cleary — ARITHMETIC CODING FOR DATA COMPRESSION
+  STATUS  CLASSICAL, NOT FETCHED — compact by the Spine B convention.  Statements
+          below are standard and stable across Cover–Thomas Ch. 5 and
+          MacKay Ch. 6.
+
+--------------------------------------------------------------------------------
+A1. WHY THIS IS HERE AT ALL
+--------------------------------------------------------------------------------
+  `THE_PROOF.md` uses NUMERALS throughout — "mass numeral m = Σ_b 2^b|U_b|" (§4),
+  "the numeral normal form (B55)", "affine images composed along numerals" (§11),
+  "its only prime input is numeral distinctness mod p" (§11) — and closes on a
+  CODING THEOREM: "a smooth domain is its own code — COMPLETE (Kraft equality
+  4^{N/2} = 2^N)".
+  *** A NUMERAL SYSTEM IS A CODE, AND ITS UNIQUE DECODABILITY IS EXACTLY THE
+  PROPERTY McMILLAN'S THEOREM IS ABOUT.  The three notions are distinct and the
+  distinction is the useful part:
+      PREFIX-FREE  ⊊  UNIQUELY DECODABLE,  but
+      McMILLAN: both families realise the SAME length profiles (Σ D^{-ℓ_i} <= 1).
+      COMPLETE / EXHAUSTIVE  =  Kraft EQUALITY, Σ D^{-ℓ_i} = 1  —  no codeword
+      can be added without destroying unique decodability.
+  So §11's "complete" is the Kraft-equality notion, and it is a statement that
+  THE NUMERAL SYSTEM WASTES NOTHING — not, by itself, that it achieves H(μ).
+  That distinction is already recorded in L1–L2 above and is why commit a64bf30
+  retracted c = H(μ) in favour of c = log₂(3)/2. ***
+
+--------------------------------------------------------------------------------
+A2. ARITHMETIC CODING — THE CANONICAL COMPLETE, NON-PREFIX CODE
+--------------------------------------------------------------------------------
+  THE IDEA: encode a whole message as a single number in [0,1), by recursively
+  subdividing the interval in proportion to the source probabilities; the codeword
+  is any sufficiently precise numeral naming the final subinterval.  DECODING is
+  the inverse: read the numeral digit by digit and follow the subdivisions.
+  *** THREE PROPERTIES THAT MATTER FOR THE ANALOGY:
+   (i) IT IS NOT A PREFIX CODE ON SYMBOLS — there is no per-symbol codeword at
+       all.  Unique decodability comes from the INTERVAL NESTING, not from a
+       prefix tree.  This is exactly why McMillan's theorem (unique decodability,
+       not prefix-freeness, is what Kraft governs) is the right citation.
+   (ii) IT ACHIEVES THE ENTROPY TO WITHIN O(1/n) PER SYMBOL, beating the +1 slack
+       of any symbol-wise prefix code — [Ris76] is titled "GENERALIZED KRAFT
+       INEQUALITY AND ARITHMETIC CODING" precisely because the Kraft condition is
+       what the construction is engineered against.
+   (iii) IT IS A RADIX/POSITIONAL OBJECT: the codeword IS a numeral, and carries
+       propagate.  *** THAT IS THE ONE PLACE THE ANALOGY WITH `THE_PROOF` IS
+       MORE THAN VOCABULARY: arithmetic coding's implementation difficulty is
+       CARRY PROPAGATION across the numeral (hence "bit stuffing" and the
+       underflow/renormalisation machinery in [WNC87]), and `THE_PROOF`'s central
+       object is a CARRY TREE on a radix-2 mass numeral with a slack law
+       σ′ = σ/2 − u.  Both are statements about how carries move through a
+       positional representation. *** ***
+
+--------------------------------------------------------------------------------
+A3. THE HONEST LIMIT OF THE ANALOGY — AND IT IS A REAL LIMIT
+--------------------------------------------------------------------------------
+  *** THIS IS AN ANALOGY OF VOCABULARY AND OF ONE MECHANISM (CARRIES IN A
+  POSITIONAL SYSTEM).  IT IS NOT A THEOREM IMPORT.  Specifically:
+    - Source coding is about EXPECTED LENGTH under a probability measure;
+      `THE_PROOF`'s census is a COUNT of configurations.  The bridge between them
+      is exactly the "Kraft equality ⟹ entropy" step that L2 above already flags
+      as a claim rather than a citation, and that a64bf30 retracted.
+    - Arithmetic coding's carries are an IMPLEMENTATION artefact of finite
+      precision; `THE_PROOF`'s carries are the 2-adic structure of the domain
+      (Lucas/Kummer).  The formal content is different even where the word is
+      the same.
+  ==> SO: CITE Kraft/McMillan FOR "COMPLETE", CITE [Ris76] IF THE PAPER WANTS A
+      PRECEDENT FOR "A NUMERAL SYSTEM ENGINEERED AGAINST THE KRAFT CONDITION",
+      AND DO NOT CITE THE SOURCE CODING THEOREM FOR ANYTHING THE CENSUS PROVES.
+      *** THE SAFEST FORM OF §11's CLOSING LINE IS THE COMBINATORIAL ONE —
+      "Kraft equality: the numeral system is complete, 4^{N/2} = 2^N" — WITH NO
+      ENTROPY CLAIM ATTACHED.  That is exactly what the retraction already did,
+      and this appendix confirms it was the right call. *** ***

@@ -1,0 +1,51 @@
+================================================================================
+[Kam26]  Kambiré — PROXIMITY GAPS CONJECTURE FAILS NEAR CAPACITY OVER PRIME
+         FIELDS
+================================================================================
+TIER 2 — Spine A.  The explicit-constants companion to [KKH26].
+STATUS  Digest local: refs/DIGEST_kambire_2604.09724.md
+LOCAL   refs/kambire_2604.09724.pdf   (arXiv 2604.09724, April)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{Kam26,
+  author       = {Antonio Kambir\'e},
+  title        = {Proximity Gaps Conjecture Fails Near Capacity over Prime Fields},
+  howpublished = {arXiv:2604.09724},
+  year         = {2026}, month = apr,
+}
+Kambiré is acknowledged in [ABF26].
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+Fleshes out the §2 route of [KKH26] "with all constants explicit", describing
+itself as "fleshing out a sketch by Krachun and Kazanin".  Same object: RS codes
+over prime fields with smooth (multiplicative-subgroup) domains, failing the
+capacity conjecture at distance capacity - Theta(1/log n).
+
+--------------------------------------------------------------------------------
+3. THE CRITICAL SCOPE WARNING
+--------------------------------------------------------------------------------
+*** KAMBIRE'S STATED FAMILY HAS rho = u/2^v < 1/2 AND log_2 n A POWER OF TWO.
+THESE ARE RESTRICTIONS OF THE COMPANION, NOT OF [KKH26]. ***
+[KKH26] covers delta in (0,1) entirely — Proposition 1 gives delta in [1/2,1) and
+Remark 1 extends to (0,1/2) by complementation — and its counts are
+2^r C(s/2,r) (§2, via Lemma 1) or C(s,r-1) (§3 / Appendix A, with no additive
+combinatorics at all).  Kambiré counts C(s/2,r).
+*** ANYTHING DERIVED FROM KAMBIRE ALONE UNDER-COUNTS AND OVER-RESTRICTS.  Cite
+[KKH26] for the general statement; cite [Kam26] only when explicit constants at a
+concrete parameter set are wanted. ***
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE_PROOF.md
+--------------------------------------------------------------------------------
+  * Useful as the one place in the literature where the KKH-type construction is
+    written with ALL CONSTANTS EXPLICIT.  THE_PROOF R524's attack claims to be
+    "three paragraphs" and fully concrete; the natural comparison for CONCRETENESS
+    (as opposed to generality) is [Kam26], not [KKH26].
+  * [ABF26] Table 1 lists [Kam26] alongside [BCHKS25], [KKH26], [CGHLL26] as the
+    near-capacity attack row.  Cite it in that group.
+  * Do NOT use its rho < 1/2 restriction to argue that the KKH construction
+    misses rho = 1/2.  It does not.

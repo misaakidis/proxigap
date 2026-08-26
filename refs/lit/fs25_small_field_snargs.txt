@@ -1,0 +1,226 @@
+================================================================================
+[FS25]  Fenzi, Sanso — SMALL-FIELD HASH-BASED SNARGS ARE LESS SOUND THAN
+        CONJECTURED
+================================================================================
+TIER 1 — Spine A (second ring, but promoted).
+ROLE    *** THE PUBLISHED, THIRD-PARTY VERSION OF THE BASE-FIELD EFFECT THAT
+        DOMINATES CASE B OF _tables/TABLE_1_deficit.txt.  It instantiates a
+        list-decoding attack at DEPLOYED parameters and gets 2^{-116.5} where
+        128 bits were conjectured — the same number as [ABF26] Table 9's
+        unfolded row.  A referee working at deployed parameters will cite this. ***
+STATUS  Abstract, §§1, 1.1, 1.2 and *** §4.3 (the concrete estimate and Table 1) ***
+        read.  §§2-4.2 (Construction 4.2, Lemmas 4.3/4.4, Corollary 4.5) not read.
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-2197.pdf   (Giacomo Fenzi, EPFL; Antonio Sanso,
+        Ethereum Foundation; 9 April 2026)
+        Footnote: "A subset of the material in this note also appears in an
+        upcoming survey [ABF26]."
+
+BIB
+  @misc{FS25,
+    author = {Giacomo Fenzi and Antonio Sanso},
+    title  = {Small-field hash-based {SNARGs} are less sound than conjectured},
+    howpublished = {Cryptology ePrint Archive, Paper 2025/2197}, year = {2025},
+  }
+
+WHAT IT DOES (§1.1, verbatim in substance)
+  1. Formalises a "toy" IOPP abstracting core components of several hash-based
+     SNARGs, and recalls (from companion work [ABF26]) that its soundness depends
+     only on eps_mca(C,delta), the list size |Lambda(C,delta)| (Lemma 4.3), and
+     a proximity term (1-delta)^t.
+  2. *** Shows this dependence is ESSENTIALLY TIGHT, by a LIST-DECODING BASED
+     ATTACK whose success probability is lower bounded in terms of
+     |Lambda(C,delta)| and (1-delta)^t (Lemma 4.4).  "In particular, LARGE LISTS
+     AT RADIUS delta NECESSARILY TRANSLATE INTO NON-NEGLIGIBLE SOUNDNESS
+     ERROR." ***
+  3. *** Specialises to EXTENSION CODES, where C over F is obtained from a base
+     code C_B over a smaller field B.  "We observe that the list size of C is
+     LOWER BOUNDED BY THAT OF C_B (Section 4 and Section 3), so COMBINATORIAL
+     LOWER BOUNDS OVER THE SMALL ALPHABET B IMPLY SOUNDNESS LIMITATIONS OF THE
+     PROOF SYSTEM OVER F." ***
+  4. *** Instantiates the attack at concrete RS parameters resembling deployed
+     SNARG systems (§4.3): success probability ~ 2^{-116.5} for typical
+     parameters PREVIOUSLY CONJECTURED TO PROVIDE 128 BITS OF SECURITY — namely
+     rate rho = 1/2, t = 128, and a 31-BIT BASE FIELD. ***
+
+THE ARGUMENT-SIZE FRAME IT SETS UP (§1)
+  Argument size is dominated by O(t lambda log n) with t such that
+  (1-delta)^t <= 2^{-lambda}.  As delta -> 1, t -> 0, so minimising argument size
+  means analysing at delta as large as possible; but large delta hurts both
+  eps_mca(C,delta) and |Lambda(C,delta)|, "and thus a balance must be struck."
+
+HOW IT SUMMARISES ITS NEIGHBOURS (§1.2)
+  * [DG25]: for every fixed c > 0 and all large enough n there are infinitely
+    many parameter choices with
+        delta  >~  delta(C) - rho log(e/rho)/log|F|
+    at which eps_mca(C,delta) >= n^{-c}/|F|.
+    *** THIS IS THE FORM USED AS THE "DG25 eq. (3)" COLUMN IN TABLE 1. ***
+  * [CS25] §3.1: whenever H_{|F|}(delta) > delta(C), any (delta,L)-list-decodable
+    code has L >= |F|^{Omega(eta n)}; hence no up-to-capacity proximity-gap or
+    MCA conjecture with eps_mca << 1 at delta ~ 1-rho, and the repaired
+    conjectures replace delta <= 1-rho-eta by H_{|F|}(delta) <= 1-rho-eta.
+
+--------------------------------------------------------------------------------
+§4.3 READ IN FULL — THE CONCRETE ESTIMATE  [ACTION ITEM C7, DISCHARGED]
+--------------------------------------------------------------------------------
+THE WORKED EXAMPLE.  Construction 4.2 instantiated with
+    F a SEXTIC extension of B = F_q, q = 2^31 - 2^24 + 1  (KoalaBear);
+    k = 2^20, n = 2^21, so rho = 1/2;
+    L subset B a SMOOTH domain with |L| = n;
+    C := RS[F, L, k],   C_B := RS[B, L, k];   t = 128.
+"This instantiation closely resembles concretely deployed instances of hash-based
+proof systems."  By Corollary 4.5 the success probability of the prover of
+Lemma 4.4 is at least
+    max_{delta in (0,1)}
+        |B|^{n(rho - 1 + H_{|B|}(delta))} (1-delta)^t
+        -----------------------------------------------------------------
+        (|F| - 1) sqrt( 8 n delta (1-delta) )  +  |B|^{n(rho-1+H_{|B|}(delta))}
+    =   max_delta  [ 2^{31 * 2^21 (1/2 + H_{2^31}(delta))} (1-delta)^{128} ]
+                   / [ (2^{31*6} - 1) sqrt(8 * 2^21 delta(1-delta))
+                       + 2^{31 * 2^21 (1/2 + H_{2^31}(delta))} ]
+    >=  2^{-116.5}      (by numerical search).
+*** AND THE PAPER STATES THE MAXIMISER IN CLOSED FORM: "the value at which the
+success probability is maximized  ~  1 - rho - 1/log|B|  =  0.4678..." ***
+
+TABLE 1 (their numbering) — OTHER INSTANTIATIONS.  Each cell is
+(delta, eps, 128 - eps): delta the maximising distance, eps the log_2 success
+probability, and 128 - eps the SECURITY SHORTFALL in bits.  t is always set to
+128/(-log rho).  Scripts at the gist linked in the paper.
+
+    rho      log2|B| = 16 (e=9)      31 (e=5)                64 (e=3)
+    1/2      (0.44, -106.58, 21.42)  (0.47, -116.55, 11.45)  (0.48, -122.36,  5.64)
+    1/4      (0.69, -109.63, 18.37)  (0.72, -118.52,  9.48)  (0.74, -123.48,  4.52)
+    1/8      (0.83, -111.75, 16.25)  (0.86, -120.19,  7.81)  (0.87, -124.88,  3.12)
+    1/16     (0.91, -111.38, 16.62)  (0.93, -119.84,  8.16)  (0.93, -124.05,  3.95)
+
+  "As expected, SMALLER BASE FIELDS B AND LARGER RATE rho YIELD IMPROVED ATTACKS."
+
+*** THIS TABLE INDEPENDENTLY VALIDATES CASE B OF _tables/TABLE_1_deficit.txt AT
+EVERY RATE.  The Elias-ceiling column computed there (n = 2^20, base field
+B = KoalaBear, log2|B| = 30.99) reads
+    rho = 1/2 : 0.4678   1/4 : 0.7225   1/8 : 0.8558   1/16 : 0.9251
+against this paper's  0.47, 0.72, 0.86, 0.93.  ALL FOUR AGREE.  Together with
+the earlier reproduction of [ABF26] Table 9 at rho = 1/2, the base-field ceiling
+is now confirmed by TWO independent published computations. ***
+
+*** THE CLOSED FORM, AND ITS CORRECT REFINEMENT.  [FS25] quotes the maximiser as
+1 - rho - 1/log_2|B|.  That is exact at rho = 1/2 (0.5 - 1/30.99 = 0.4677) and
+good at rho = 1/4, but it drifts at low rates (it predicts 0.843 and 0.905 where
+the truth is 0.856 and 0.925).  The reason is [CS25] Claim 1: the gap is
+H_q(delta) - delta <= H_2(delta)/log_2 q, and H_2(delta) < 1 away from
+delta = 1/2.  So the sharp implicit form is
+    *** delta_ceiling  ~  1 - rho - H_2(delta_ceiling)/log_2|B| ***
+which reproduces all four rates.  USE THE IMPLICIT FORM IN THE PAPER, AND CITE
+[FS25] FOR THE SIMPLE ONE AND [CS25] CLAIM 1 FOR WHY IT IS ONLY THE delta = 1/2
+CASE. ***
+
+§4.3 also notes: "our attacks apply to modifications of the [Sta21] toy problem
+(for example, when the quotient is replaced by (f(X) - alpha)/(X - beta)), but we
+did not investigate this further."
+
+--------------------------------------------------------------------------------
+§§3.5-4.2 READ — THE DERIVATION BEHIND THE NUMBERS  [ACTION ITEM C16, DISCHARGED]
+--------------------------------------------------------------------------------
+LEMMA 3.5 is [BCFW25] Lemma D.3 restated with its proof: for an extension field
+presentation (B,F,e,psi,phi) and every delta,  |Lambda(C_F,delta)| = |Lambda(C_B^e,delta)|.
+*** COROLLARY 3.6 IS THE STEP TABLE 1 CASE B ACTUALLY USES, and this paper states
+it as a named corollary: "Let C : F^k -> F^n be the extension code of a linear
+code C_B : B^k -> B^n.  Then for any delta in (0,1) we have that
+    |Lambda(C, delta)|  >=  |Lambda(C_B, delta)|."
+So the base-field chain is now sourced twice — [BCFW25] Lemma D.3 for the
+equality, [FS25] Cor 3.6 for the inequality in the direction needed. ***
+
+DEFINITION 4.1 (THE TOY RELATION).  The relation is about CONSTRAINED CODES —
+codewords whose underlying MESSAGES satisfy a linear constraint:
+    R_o := { ((v, mu_1, mu_2), (f_1, f_2), (f_1, f_2))  :
+             (f_1,f_2) = C^{=2}(f_1,f_2)  AND  <f_1,v> = mu_1  AND  <f_2,v> = mu_2 }.
+
+CONSTRUCTION 4.2 (the protocol).  C : F^k -> F^n linear.
+  INPUTS.  Verifier: explicit x = (v, mu_1, mu_2), implicit y = f_1, f_2 : L -> F.
+    Honest prover additionally w = f_1, f_2 in F^k with <f_i, v> = mu_i.
+  INTERACTIVE PHASE.
+    1. COMBINATION RANDOMNESS: verifier samples and sends gamma <- F.
+    2. Prover sends g in F^k; honestly g := f_1 + gamma f_2.
+    3. IN-DOMAIN RANDOMNESS: verifier samples and sends x_1,...,x_t <- L.
+  DECISION.  Verifier computes g := C(g) and checks
+    (1) <g, v> = mu_1 + gamma mu_2;
+    (2) g(x_i) = f_1(x_i) + gamma f_2(x_i) for every i in [t].
+  *** NOTE THAT THE CONSTRAINT IS ON THE MESSAGE, NOT THE CODEWORD.  That is
+  exactly why MUTUAL correlated agreement is the right notion here and plain CA
+  is not — cf. [ABF26] Remark 6.7 ("CA proves the words are close to SOME
+  codewords but does not let one prove properties of the encoded MESSAGES"). ***
+
+LEMMA 4.3 (stated without proof; the proof is in [ABF26]).  Construction 4.2 has
+round-by-round knowledge soundness with errors
+    *** min_{delta in (0,1)} { eps_mca(C,delta) + |Lambda(C,delta)|/|F| ,  (1-delta)^t }. ***
+
+LEMMA 4.4 (THE LIST-DECODING ATTACK).  The soundness error of Construction 4.2 is
+at least
+    *** max_{delta in (0,1)}  [ |Lambda(C,delta)| / ( |F| + |Lambda(C,delta)| - 1 ) ] * (1-delta)^t. ***
+  THE ATTACK, in full (it is six lines and worth having):
+    1. Let f attain the maximal list size, and S := {f : C(f) in Lambda(C,f,delta)}
+       be the MESSAGES underlying the codewords in the list.
+    2. Let v in F^k MAXIMISE |S_v| where S_v := {<f,v> : f in S}, and pick
+       mu in F \ S_v.
+    3. Run Construction 4.2 on x = (v, 0, mu) and implicit input y = (0^n, f).
+    4. Verifier samples gamma <- F.
+    5. If there is g in S with <g,v> = gamma * mu, reply with g; else reply 0.
+    6. Verifier samples x_1..x_t; accepts iff C(g)(x_i) = f(x_i) for all i.
+  ANALYSIS.  By construction Delta(y, R_C[x]) > delta, so the instance is false.
+  The prover succeeds at step 5 exactly when gamma is in {1/mu' : mu' in S_v};
+  *** by CLAIM 2.3 applied to the IDENTITY ZERO-EVADER,
+      |S_v|  >=  |F| |Lambda(C,delta)| / ( |F| + |Lambda(C,delta)| - 1 ), ***
+  so that event has probability >= |Lambda|/(|F| + |Lambda| - 1).  Conditioned on
+  it, the chosen g is in the list, hence agrees with f on a (1-delta)-fraction,
+  and all t queries land in the agreement set with probability (1-delta)^t.
+  *** THE ATTACK'S WHOLE CONTENT: ONCE gamma IS FIXED, A LARGE LIST LETS THE
+  ADVERSARY PICK WHICHEVER CODEWORD SATISFIES THE MESSAGE CONSTRAINT.  This is
+  [ABF26] Lemma 6.12's mechanism, made concrete and with the zero-evader
+  supplying the count. ***
+  COMPARING 4.3 AND 4.4: the upper bound carries eps_mca + |Lambda|/|F|, the
+  lower bound carries |Lambda|/(|F| + |Lambda| - 1) — *** SO THE LIST TERM IS
+  ESSENTIALLY TIGHT, AND ONLY THE eps_mca TERM IS UNMATCHED.  That is [ABF26]
+  Remark 6.14 ("no attack reaching eps_mca is currently known") in concrete
+  form. ***
+
+TOOLS IT INTRODUCES
+  Lemma 2.1 (Ore-DeMillo-Lipton-Schwartz-Zippel).
+  Definition 2.2 (ZERO-EVADER): ZE : D_ZE -> F^m with
+    Pr_{rho}[<ZE(rho), v> = 0] <= eps_zero for every nonzero v.
+  Claim 2.3: for any S subset F^k there is a seed rho with
+    |{<f, ZE(rho)> : f in S}| >= |S| / ((|S|-1) eps_zero + 1).
+  (The same zero-evader vocabulary [BCGM25] builds its framework on.)
+
+LIMITATIONS
+  L1. The attack is a LIST-DECODING attack ([ABF26] Lemma 6.12's shape): it lower
+      bounds soundness error via |Lambda|/|F|, not via eps_mca directly.  It is
+      an attack on the PROTOCOL, not on MCA as a coding statement.
+  L2. It is specific to EXTENSION codes over small base fields.  Over a PRIME
+      field of the prize's size the base-field amplification does not occur —
+      which is exactly the Case A / Case B split of Table 1.
+  L3. §§3.5-3.6, 4.1-4.3 are now read (above): Lemma 3.5, Cor 3.6, Def 4.1,
+      Construction 4.2, Lemma 4.3, Lemma 4.4 and the §4.3 estimates.  Corollary
+      4.5 (which combines Lemma 4.4 with the Elias bound to give the displayed
+      max-expression) is inferred from its use in §4.3 rather than read verbatim.
+      LEMMA 4.3 IS STATED WITHOUT PROOF in this paper — the proof is in [ABF26].
+  L5. Their n = 2^21, k = 2^20 (so rho = 1/2 with n = 2^21).  THE_PROOF's menu
+      uses n = 2^20.  The ceiling is essentially n-insensitive (it is set by
+      H_{|B|}(delta) = 1 - rho), but state which n when quoting.
+  L4. [KKH26]'s own closing note says Theorem 1 hits practical IOP parameters
+      HARDER than [FS25] suggested — so [FS25] is not the strongest statement
+      even in its own regime.
+
+RELATION TO THE_PROOF
+  * *** THIS IS THE CITATION FOR ACTION ITEM B1 (state which field the theorem
+    is for).  [FS25] is the paper that made "small base field => weaker than
+    conjectured" a named result, and its 2^{-116.5} at rho = 1/2 with a 31-bit
+    base field is the number a deployment-minded referee already knows. ***
+  * If the paper's delta* is stated over a PRIME field, say so and cite [FS25]
+    to explain what changes over an extension field — that pre-empts the
+    objection rather than inviting it.
+  * Its Lemma 4.4 (attack success from list size) is the concrete form of
+    [ABF26] Lemma 6.12; cite whichever is closer to the paper's own attack.
+  * The zero-evader vocabulary (Def 2.2, Claim 2.3) is shared with [BCGM25] and
+    is the natural language for "how many distinct challenge values does a
+    generator produce" — which is the quantity R524's spread numeral is
+    engineered to control.

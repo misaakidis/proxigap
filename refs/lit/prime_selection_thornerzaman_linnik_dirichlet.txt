@@ -1,0 +1,196 @@
+================================================================================
+SPINE B — PRIME SELECTION: DIRICHLET, LINNIK, THORNER–ZAMAN
+  How an attack construction gets a prime p ≡ 1 (mod n) that is not too large
+================================================================================
+TIER 2 — Spine B (COMPACT, by the brief).
+ROLE    *** THE ARITHMETIC INPUT THAT TURNS [KKH26]'s CONSTRUCTION FROM
+        "EXISTS A PRIME OF EXPONENTIAL SIZE" INTO "EXISTS A PRIME OF POLYNOMIAL
+        SIZE".  IT IS THE ONLY REASON THE ONLY SUB-ELIAS PRIME-FIELD
+        COUNTEREXAMPLE IS IN THE DEPLOYABLE FIELD-SIZE REGIME AT ALL. ***
+STATUS  Sourced through [CGHLL26] A.5 (its restatement of [KKH26]), the local
+        digest refs/DIGEST_kkh_eprint_2026-782.md, and the repository's own
+        provenance_audit.md.  PRIMARIES NOT FETCHED — see L0.
+
+--------------------------------------------------------------------------------
+1. THE REQUIREMENT, STATED PRECISELY
+--------------------------------------------------------------------------------
+[KKH26]'s construction (see kkh26_failure_of_proximity_gaps.txt, and [CGHLL26]
+§A.5's Theorem 37 / Lemma 9) needs a prime p with BOTH:
+   (a) p ≡ 1 (mod n),  so that F_p^* contains a multiplicative subgroup H of
+       order exactly n = 2^{2^b} — THE SMOOTH DOMAIN.  Inside H it also needs a
+       small subgroup G ≪ H of logarithmic order m = (τ/ρ)·log n.
+   (b) p LARGE ENOUGH for Lemma 9's resultant bound to survive reduction mod p.
+       The naive requirement is  p > φ(m)^{φ(m)}, which for m = τ·2^b gives a
+       prime of size EXPONENTIAL IN n.
+
+  *** THE TENSION IS THE WHOLE POINT.  (a) alone is Dirichlet and costs nothing.
+  (b) alone is trivial.  TOGETHER, at p = poly(n), they are a genuine analytic
+  number theory problem: one needs a prime in the arithmetic progression
+  1 mod n that appears EARLY — i.e. an effective bound on the least prime in a
+  progression, or a suitable zero-density / large-sieve substitute. ***
+
+  [CGHLL26] A.5 records both regimes explicitly:
+   * The easy version: "In the construction, take any prime p > φ(m)^{φ(m)}
+     satisfying p ≡ 1 mod n, for our chosen n = 2^{2^b} and m = (τ/ρ) log n =
+     τ2^b, all powers of two.  [fn 19: By DIRICHLET'S THEOREM, any arithmetic
+     progression contains infinitely many primes.]  ... This yields the bounds
+     claimed in the theorem, FOR A PRIME OF EXPONENTIAL ORDER IN n."
+   * The hard version, which is the theorem: "For achieving THE poly n
+     ASSUMPTION, Krachun and Kazanin REFINE THE ARGUMENT behind Lemma 9."
+     Theorem 37's statement then reads: "for any sufficiently large block length
+     n = 2^{2^b} THERE IS A PRIME p ∈ [n^β, n^{2β}]" — polynomial, with an
+     explicit window.
+
+--------------------------------------------------------------------------------
+2. THE THREE INPUTS
+--------------------------------------------------------------------------------
+DIRICHLET (1837).  Every arithmetic progression a mod q with gcd(a,q) = 1
+  contains infinitely many primes.  *** GIVES EXISTENCE, NO BOUND.  It is what
+  [CGHLL26] footnote 19 invokes for the exponential-prime version. ***
+  @article{Dirichlet1837, author = {P. G. L. Dirichlet},
+    title = {Beweis des Satzes, dass jede unbegrenzte arithmetische Progression
+             ...}, journal = {Abh. K\"onigl. Preuss. Akad. Wiss.}, year = {1837}}
+
+LINNIK (1944).  The LEAST prime in the progression a mod q is O(q^L) for an
+  absolute constant L (LINNIK'S CONSTANT).  Best known effective L has come down
+  over decades (Heath-Brown, Xylouris, and successors) to L = 5.
+  *** THIS IS THE SHAPE OF BOUND THAT MAKES "p ∈ [n^β, n^{2β}]" POSSIBLE:
+  a POLYNOMIAL bound on how far into the progression one must look. ***
+  [Kam26] (kam26_kambire_explicit_constants.txt) is recorded in this corpus as
+  fleshing out the Krachun–Kazanin sketch "via a QUANTITATIVE LINNIK THEOREM" —
+  that is the same lever, made explicit.
+  @article{Linnik1944, author = {Yu. V. Linnik},
+    title = {On the least prime in an arithmetic progression},
+    journal = {Rec. Math. (Mat. Sbornik)}, volume = {15}, year = {1944}}
+
+THORNER–ZAMAN.  *** THREE DIFFERENT PAPERS, ROUTINELY CONFLATED — DISAMBIGUATE.
+UPDATED 2026-08-26 AFTER READING [KKH26] §2.3: THE ONE ACTUALLY USED IS (C),
+WHICH THE REPOSITORY'S EARLIER NOTES DID NOT LIST AT ALL. ***
+  (A) PNT-IN-AP EDGE.  @article{TZ23, author = {Jesse Thorner and Asif Zaman},
+      journal = {Math. Z.}, year = {2023}, note = {arXiv:2108.10878},
+      note2 = {Theorem 1.1; cited in the repo's other thread for the s^{12/5}
+               arithmetic-progression edge}}
+  (B) EFFECTIVE CHEBOTAREV.  @article{TZ19, author = {Jesse Thorner and
+      Asif Zaman}, journal = {Algebra \& Number Theory}, year = {2019},
+      note = {arXiv:1803.02823}}
+  *** (C) THE ONE [KKH26] §2.3 ACTUALLY CITES, AND THE ONE THIS ENTRY IS ABOUT:
+      @article{TZ24, author = {Jesse Thorner and Asif Zaman},
+        title = {Refinements to the prime number theorem for arithmetic
+                 progressions},
+        journal = {Mathematische Zeitschrift}, volume = {306}, number = {3},
+        year = {2024}}
+      KKH26: "The following theorem is covered by COROLLARY 3.1 in [TZ24], and
+      the subsequent discussion therein."  THE STATEMENT USED:
+        For any SMOOTH integer n (in particular a power of two) and arbitrarily
+        small ε > 0, over intervals [x-h, x] with  h/φ(n) >= x^{7/12+ε},
+              Σ_{x-h < p <= x, p ≡ d mod n} log p  =  (h/φ(n))·(1 + o(1))
+        as x → ∞, for EACH of the φ(n) coprime residue classes d mod n.
+      *** NOTE "FOR ANY SMOOTH INTEGER n (IN PARTICULAR A POWER OF TWO)" — THE
+      THEOREM IS STATED FOR EXACTLY THE MODULI THE PRIZE'S DOMAINS REQUIRE.
+      That is not a coincidence; it is why this paper is the right lever. ***
+      KKH26 then derives the density (4) by PARTIAL SUMMATION (citing
+      Iwaniec–Kowalski, *Analytic Number Theory*, AMS Colloq. Publ. 53, 2004),
+      valid for x > n^{12/5+ε}.  *** THE 12/5 IN EVERY β-CONDITION IS THE 7/12
+      READ BACKWARDS: h/φ(n) >= x^{7/12+ε} with h ≈ x forces x^{5/12} >~ n. *** ***
+  *** (A) IS THE ONE THE REPOSITORY'S OTHER THREAD USES.  provenance_audit.md records the lineage:
+  [BCHKS25] Thm 1.13 (the multiplicative-subgroup limit) is CONDITIONAL on
+  admissibility Conjecture 1.12 with mild loss Θ(1/b) ~ Θ(1/log n); [KKH26] made
+  it UNCONDITIONAL using THORNER–ZAMAN-SELECTED PRIMES; [Kam26] then supplies
+  explicit constants via quantitative Linnik.  THAT THREE-STEP CHAIN — CONDITIONAL
+  → UNCONDITIONAL VIA PRIME SELECTION → EXPLICIT CONSTANTS — IS THE ATTACK SIDE'S
+  ENTIRE RECENT HISTORY, AND ITS PIVOT IS AN ANALYTIC NUMBER THEORY INPUT, NOT A
+  CODING-THEORY ONE. ***
+  NOTE: the repository's own notes also cite Thorner–Zaman for an exponent
+  κ = 9/20 in an AVERAGE (not quenched) additive-energy role.  *** THAT IS A
+  DIFFERENT USE IN A DIFFERENT THREAD; do not merge the two citations. ***
+
+--------------------------------------------------------------------------------
+2b. HOW [KKH26] ACTUALLY SPENDS IT  (added 2026-08-26; full detail in
+    kkh26_failure_of_proximity_gaps.txt §"§2.3 AND §3")
+--------------------------------------------------------------------------------
+  THE MECHANISM IS A PIGEONHOLE BETWEEN TWO COUNTS OF PRIMES, not a bound on the
+  least prime in a progression.  §2.3: "we tweak the proof of Lemma 1, by
+  EXCLUDING THE PRIME FACTORS OF Res(P(X)-Q(X), Φ_s(X)) of each pairwise
+  difference of sum-polynomials."
+      HOW MANY PRIMES COULD SPOIL A RESULTANT:  each |Res| <= s^{s/2}, so it has
+        <= (s log s)/(2β log n) = O(log log n) prime factors above n^β; with
+        a ~ n^{τ+o(1)} sum-polynomials that is <= n^{2τ+o(1)} in total.
+      HOW MANY PRIMES ARE AVAILABLE:  by [TZ24],
+        |{p ∈ [n^β, 2n^β] : p ≡ 1 mod n}| = Ω(n^{β-1-o(1)}).
+      LEMMA 2:  β > max{2τ+1, 12/5}  ⟹  n^{β-1} beats n^{2τ}  ⟹  a good prime
+        p ∈ [n^β, 2n^β] exists.
+      REMARK 3:  relaxing to "at most ε·a resultants may vanish, delete the
+        <= 2εa affected sum-polynomials" improves this to β > max{τ+1, 12/5}.
+  *** SO LINNIK IS *NOT* THE LEVER — no least-prime bound is invoked.  What is
+  needed is a DENSITY statement for primes in a progression over a SHORT
+  INTERVAL, uniform over all φ(n) residue classes, at a modulus that is a power
+  of two.  That is precisely [TZ24] Corollary 3.1.  CORRECT THE SHAPE OF THE
+  CLAIM ACCORDINGLY: Linnik-type results are the right *family*, but the
+  citation is a short-interval PNT, not a least-prime theorem. ***
+  RESULTING FIELD SIZE: p ∈ [n^β, 2n^β], β > max{τ+1, 12/5}.  At τ = 1 and
+  n = 2^20 that is p ≈ 2^{48} — SMALLER than any deployed field.  *** BUT THE
+  CONSTRUCTION ALSO FIXES η ~ c/(τ log n) AND REQUIRES p ≡ 1 mod n, so it is an
+  EXISTENCE STATEMENT OVER A FAMILY, not a statement about a given deployed
+  prime.  The poly(n) requirement is mild; the prime is still SELECTED.  Both
+  halves of that sentence are needed for B66 to be honest. ***
+
+--------------------------------------------------------------------------------
+3. LIMITATIONS
+--------------------------------------------------------------------------------
+  L0. *** PARTLY SOURCED SECONDARILY.  [KKH26] §2.3 HAS NOW BEEN READ IN FULL and
+      §2b above is first-hand.  Dirichlet, Linnik, Xylouris and the Thorner–Zaman
+      papers themselves have NOT been read; their statements above are shapes,
+      taken from [KKH26] §2.3, [CGHLL26] A.5, and the repository's provenance
+      audit.  DO NOT ATTRIBUTE A CONSTANT TO (A), (B) OR TO LINNIK ON THE
+      STRENGTH OF THIS ENTRY.  The [TZ24] statement IS quoted verbatim from
+      [KKH26] and may be relied on as such. ***
+  L1. THORNER–ZAMAN (A) vs (B) IS A LIVE CITATION HAZARD, and the repository's
+      own notes already flag it ("two papers, not to be conflated").
+  L2. THE PRECISE FORM OF THE PRIME-SELECTION STEP INSIDE [KKH26] HAS NOT BEEN
+      READ HERE.  [CGHLL26] only says "Krachun and Kazanin refine the argument
+      behind Lemma 9"; the local digest and [Kam26] are the places to look.
+      See C41.
+
+--------------------------------------------------------------------------------
+4. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THE STRONGEST AVAILABLE FRAMING OF WHAT SEPARATES A CONSTRUCTION FROM
+      AN ATTACK IS THE FIELD SIZE, AND THE FIELD SIZE IS DECIDED BY PRIME
+      SELECTION.  [KKH26] is the only prime-field counterexample below the Elias
+      radius ([CGHLL26] Remark 38), and it is there ONLY because the analytic
+      input brings p from φ(m)^{φ(m)} down to [n^β, n^{2β}].  If THE_PROOF's
+      construction is concrete at a FIXED n and a FIXED |𝔽| (action item B5),
+      then this entry is the axis on which the novelty claim should be made:
+      every proved prime-field / smooth-domain attack in the literature needs
+      |𝔽| = poly(n) SELECTED BY AN ANALYTIC THEOREM.  A construction at a prime
+      someone actually deploys is a different kind of object. ***
+  R2. THE THREE-STEP LINEAGE (conditional [BCHKS25] Thm 1.13 → unconditional
+      [KKH26] via Thorner–Zaman-selected primes → explicit [Kam26] via
+      quantitative Linnik) IS A CLEAN PARAGRAPH FOR THE RELATED-WORK SECTION,
+      and it makes clear that the recent progress on the attack side came from
+      NUMBER THEORY, not from new coding theory.  That is a point in favour of
+      any method whose input is also arithmetic.
+  R3. THE CONSTRAINT p ≡ 1 (mod n) IS THE SMOOTHNESS CONSTRAINT IN ARITHMETIC
+      FORM.  Everything the prize's Def 2.12 asks for reduces, on the prime-field
+      side, to: F_p^* has a subgroup of order 2^k.  *** THAT IS THE SAME
+      CONDITION THE REPOSITORY'S OWN FIELD SEARCH (notes/field_search_artifacts.md)
+      OPTIMISES FOR AS "2-ADICITY", and the Proth/Solinas/Montgomery taxonomy
+      there is the engineering face of it.  Worth one cross-reference: the
+      attack literature and the field-selection engineering are constrained by
+      the same congruence. ***
+
+--------------------------------------------------------------------------------
+5. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  kkh26_failure_of_proximity_gaps.txt      (Theorem 37, Lemma 9, the [KK25] alias)
+  kam26_kambire_explicit_constants.txt     (quantitative Linnik)
+  bchks25_improved_proximity_gaps.txt      (Thm 1.13, Conjecture 1.12)
+  cghll26_stwo_whitepaper.txt              (§A.5's two regimes, footnotes 18–19)
+  apostol1975_resultants_cyclotomic.txt    (the resultant bound Lemma 9 needs)
+  lamleung2000_conwayjones1976_vanishing_sums.txt
+  bass1966_ennola1972_cyclotomic_units.txt
+  ../provenance_audit.md                   (the lineage, as the repo recorded it)
+  ../notes/field_search_artifacts.md       (2-adicity as an engineering constraint)
+  TO FETCH  the [KKH26] prime-selection refinement itself — C41
+            Xylouris / Heath-Brown on Linnik's constant — C42
+            Thorner–Zaman arXiv:2108.10878 Thm 1.1 — C43

@@ -1,0 +1,46 @@
+================================================================================
+[Apo75]  Apostol — THE RESULTANT OF THE CYCLOTOMIC POLYNOMIALS F_m(ax) AND F_n(bx)
+================================================================================
+TIER 2 — Spine B (compact entry).
+ROLE    The standard reference for evaluating resultants of cyclotomic
+        polynomials in closed form.  Needed at TWO separate places: [KKH26]
+        Lemma 1's bound |Res(P-Q, Phi_s)| <= s^{s/2} (and its Remark 2 recasting
+        as a cyclotomic norm), and THE_PROOF §3's one determinant
+        Res(A_U, B_U) = ± prod_{i<j}(u_i + u_j).
+
+BIB
+  @article{Apostol1975,
+    author  = {Tom M. Apostol},
+    title   = {The Resultant of the Cyclotomic Polynomials $F_m(ax)$ and $F_n(bx)$},
+    journal = {Mathematics of Computation}, volume = {29}, number = {129},
+    year = {1975}, pages = {1--6},
+  }
+  Companion, for the classical Res(Phi_m, Phi_n) evaluation:
+  T. M. Apostol, "Resultants of cyclotomic polynomials", Proc. Amer. Math. Soc.
+  24 (1970), 457-462.
+
+WHAT IT SAYS
+  Closed-form evaluation of Res(F_m(ax), F_n(bx)) in terms of a, b, m, n.  The
+  1970 companion gives the classical special case: for m > n >= 1,
+    Res(Phi_m, Phi_n) = p^{phi(n)} if m/n is a power of a prime p, and 1 otherwise.
+  The general tool behind all of these is the product formula
+    Res(f, g) = lc(g)^{deg f} prod_{g(beta) = 0} f(beta)
+              = ± prod_{f(alpha)=0, g(beta)=0} (alpha - beta),
+  i.e. A RESULTANT IS A NORM.
+
+RELATION TO THE_PROOF
+  * §3's third bullet — "Res(A_U, B_U) = ± prod_{i<j}(u_i + u_j) != 0, THE ONE
+    DETERMINANT OF THE PROOF (a factor vanishes iff u_j = -u_i, an antipodal
+    pair)" — is an instance of the product formula above.  The identity should be
+    stated with its standard justification and a pointer; a referee will want to
+    see it in one line rather than take it on trust.
+  * §5's coprimality argument ("A_U | p with deg p < deg A_U, so p = q = 0")
+    turns Res != 0 into full row rank.  That step is the classical
+    resultant-vs-common-factor equivalence; cite any algebra text (Lang, Ch. IV)
+    alongside Apostol for the evaluation.
+  * *** THE COMPARISON WORTH DRAWING: [KKH26] Lemma 1 must BOUND a cyclotomic
+    resultant (|Res| <= s^{s/2}) and then argue it is smaller than p, which is
+    why it needs q > s^{s/2}.  THE_PROOF §3 instead FACTORS its resultant
+    completely and shows it is a unit.  A factored resultant needs no size bound.
+    That is a real methodological difference and it is the natural one-paragraph
+    justification for the 2-adic chart. ***

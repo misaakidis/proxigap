@@ -1,0 +1,235 @@
+================================================================================
+[Hab25]  Haböck — A NOTE ON MUTUAL CORRELATED AGREEMENT FOR REED-SOLOMON CODES
+================================================================================
+TIER 1 — Spine A.
+ROLE    *** THE INCUMBENT POSITIVE RESULT FOR THE PRIZE'S EXACT CODE. ***
+        RS codes satisfy MUTUAL correlated agreement up to the JOHNSON RADIUS.
+        This is the statement a safety half must beat, and it was NOT LOCAL to
+        this repository before this review.
+STATUS  READ (pp. 1-5 in full: abstract, §1, §2, §3 through Claim 1's proof).
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-2110.pdf   (Ulrich Haböck, StarkWare, 17 Nov 2025)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{Hab25,
+  author       = {Ulrich Hab\"ock},
+  title        = {A note on mutual correlated agreement for {Reed--Solomon} codes},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/2110},
+  year         = {2025}, month = nov,
+}
+
+--------------------------------------------------------------------------------
+2. NOTATION (this paper's; it follows [BCIKS20], NOT [ABF26])
+--------------------------------------------------------------------------------
+C = RS[F_q, D, k] with domain D subset F_q and *** DIMENSION k+1 *** (so k is the
+degree, rho = k/n is described as "the slightly reduced rate" — see Remark 3).
+C^2 the interleaved code of all [p_0,p_1] with p_0,p_1 in C.
+delta = 1 - k/n is the minimum distance;  rho = k/n.
+Correlated alpha-agreement: [f_0,f_1] and [g_0,g_1] agree on a set A of density
+alpha, i.e. Delta([f_0,f_1],[g_0,g_1]) <= 1 - alpha.
+L([f_0,f_1], gamma) := {[p_0,p_1] in C^2 : Delta([p_0,p_1],[f_0,f_1]) <= gamma}
+  — the set of gamma-PROXIMATE codewords.
+
+--------------------------------------------------------------------------------
+3. THE WORK
+--------------------------------------------------------------------------------
+The abstract, verbatim: "We outline how to generalize the Guruswami-Sudan list
+decoder analysis from Ben-Sasson, Carmon, Ishai, Kopparty and Saraf [BCI+20] in
+order to obtain a 'global' proximity gap, called MUTUAL CORRELATED AGREEMENT in
+[ACFY24], or STRONG CORRELATED AGREEMENT in [Zei24]."
+
+THE DISTINCTION, IN THE PAPER'S OWN FRAMING (§1).  A REGULAR proximity gap says:
+if for sufficiently many z in F_q the combination f_z = f_0 + z f_1 is
+gamma-close to C, then Delta([f_0,f_1], C^2) <= gamma (and consequently
+Delta(f_z,C) <= gamma for every z).  A GLOBAL proximity gap aspires to more:
+    L(f_z, gamma) = {p in C : Delta(p, f_0 + z f_1) <= gamma}
+                  = {p_0 + z p_1 : [p_0,p_1] in L([f_0,f_1], gamma)}
+for all z in F_q \ E, where E, THE SET OF EXCEPTIONS, IS SMALL.
+*** THE CRUCIAL TASK IS TO BOUND |E|. ***  Every proximate of the combination
+must ARISE AS a combination of proximates of the pair.
+
+DEFINITION 1 ([ACFY24]).  C = RS[F_q,D,k] satisfies MUTUAL CORRELATED AGREEMENT
+up to distance theta with soundness error eps : (0,theta) -> [0,inf) if for every
+0 < gamma < theta and words f_0, f_1 : D -> F_q,
+    Pr_z [ exists A subset D, |A| >= (1-gamma) n, s.t.
+           (f_0 + z f_1)|_A in C|_A,  but  [f_0,f_1]|_A not in C^2|_A ]  <=  eps(gamma).
+
+HISTORY THE PAPER RECORDS (§1).  MCA "was first considered useful in the
+soundness analysis of BaseFold [ZCF23], for which Zeilberger, Chen and Fisch
+observed that it holds for general linear codes up to theta = delta/3."  An early
+version of [Zei24] proves MCA up to theta = 1 - (1-delta)^{1/4} (the "DOUBLE
+Johnson radius"); concurrently Gao, Kan and Li [GKL24] showed validity up to
+theta = 1 - (1-delta)^{1/3} (the "ONE-AND-A-HALF Johnson bound"); a later version
+of [Zei24] upgraded to 1.5 Johnson as well.  For RS specifically,
+Arnon-Chiesa-Fenzi-Yogev [ACFY24] proved MCA up to delta/2 and CONJECTURED it up
+to the Johnson radius theta = 1 - sqrt(1-delta).
+*** THIS NOTE PROVES THAT CONJECTURE. ***
+
+REMARK ON TIMING (§1, verbatim): "We have let the proof circulate in the
+community for about a year.  Since time flies, and in particular in the light of
+the recent progress [GG25] and [BCH+25], we decided to eventually share it
+publicly now, and in an essentially unchanged form (yet somewhat polished).  A
+more verbose update incorporating the improvements from [BCH+25] will be posted
+thereafter."
+  *** SO: [Hab25] GIVES THE RADIUS (Johnson, for MCA); [BCHKS25] GIVES THE BEST
+  ERROR (linear in n).  THEY ARE NOT THE SAME BOUND, AND THEY ARE ROUTINELY
+  CONFLATED — see §7 below. ***
+
+--------------------------------------------------------------------------------
+4. THE MAIN THEOREM
+--------------------------------------------------------------------------------
+THEOREM 2.  Let C = RS[F_q,D,k] with |D| = n, minimum distance delta = 1 - k/n,
+rho = k/n.  Take gamma = 1 - (1 + 1/(2m)) sqrt(rho) for an integer m >= 3.  Then
+for any f_0, f_1 in F_q^D the size of
+    E = { z in F_q : exists A subset D, |A| >= (1-gamma) n, s.t.
+                     f_z|_A in C|_A,  but  [f_0,f_1]|_A not in C^2|_A }
+is bounded as
+    *** |E|  <=  (l^7 / 3) * (rho * n)^2,    where l = (m + 1/2)/sqrt(rho). ***
+REMARK 3.  "This is essentially the same bound as for ordinary correlated
+agreement in [BCI+20, Theorem 5.1], with the minimal difference that in our
+notation rho is the slightly reduced rate of the code."
+  *** THE ERROR IS QUADRATIC IN n — the same order as [BCIKS20], NOT the
+  linear-in-n bound of [BCHKS25] Thm 1.5. ***
+
+--------------------------------------------------------------------------------
+5. METHODOLOGY — the proof architecture, in full outline
+--------------------------------------------------------------------------------
+STEP 0 — THE COLLINEARITY LEMMA (§2), the final step of many CA theorems.
+LEMMA 1 ([AHIV17], [BKS18]), stated LOSSLESSLY and for GENERAL LINEAR CODES.
+  Given an arbitrary linear code C over the domain D, functions f_0, f_1 : D -> F_q,
+  gamma in (0,1), and two codewords p_0, p_1 in C such that
+  Delta(p_0 + z p_1, f_0 + z f_1) <= gamma for all z in a set S subset F_q.  Then
+  if
+      |S| > ceil(gamma n) + 1,
+  it holds that Delta([p_0,p_1],[f_0,f_1]) <= gamma.
+  PROOF (short, and worth reproducing).  WLOG gamma = e/n for an integer e.
+  Suppose e < n Delta([p_0,p_1],[f_0,f_1]).  Then the disagreement set
+  E = {x in D : (p_0(x),p_1(x)) != (f_0(x),f_1(x))} contains a subset E' of size
+  e+1.  For any z in S, Delta(f_z, c_z) <= e/n where c_z = p_0 + z p_1, so at
+  least one x in E' has c_z(x) = f_z(x).  On the other hand each x in E has AT
+  MOST ONE z with c_z(x) = f_z(x), because
+      c_z(x) - f_z(x) = (p_0(x) - f_0(x)) + z (p_1(x) - f_1(x))
+  is a NONTRIVIAL LINEAR FUNCTIONAL in z.  Hence |S| <= |E'| = e+1, contradiction.
+  *** This lemma is used as the final step in [BKS18, BCI+20, Hab24, GKL24,
+  Zei24, BCH+25]. ***
+
+STEP 1-2 — GENERALIZING [BCIKS20] §5 (§3).  The key idea of [BCIKS20] is to run
+the Guruswami-Sudan list decoder on the word f = f_0 + Z f_1 over K = F_q(Z), and
+draw conclusions from its known behaviour at those Z = z for which f_z is
+gamma-proximate.  Haböck's proof "requires merely a careful inspection of the
+steps in [BCI+20], Section 5."
+  Given multiplicity m >= 1, take the GS interpolating polynomial of the K-valued
+  word f_0 + Z f_1 as in [BCIKS20] §5.2.1, decomposed as
+      Q(X,Y,Z) = C(X,Z) * prod_i R_i(X, Y^{p^{f_i}}, Z)^{e_i},
+  each R_i irreducible and separable, p = char(F).  Degrees ([BCIKS20] Claim 5.4):
+      D_Y < l,   D_X < l rho n,   D_{YZ} <= (l^3/6) rho n.
+  The discriminant in Y has deg_X disc_Y(Q) < l^2 rho n if nonzero; [BCIKS20]
+  §5.2.3 uses this to find x_0 with disc_Y R_i(x_0,Y,Z) != 0 for every i, as long
+  as |F| > l^2 rho n.  (For |F| <= l^2 rho n the theorem is trivial.)  x_0 is the
+  starting point for the HENSEL LIFT.
+
+STEP 3 — THE DECOMPOSITION (the actual new ingredient).  "In analogy to the
+decomposition used by Zeilberger [Zei24] and Gao, Kan and Li [GKL24], we
+decompose the folding proximates WITH RESPECT TO THE IRREDUCIBLE FACTOR THEY
+BELONG TO."  Write E = union_i E_i where
+    E_i = { z : exists A, |A| >= (1-gamma)n, exists p in L = F[X]_{<k},
+            with f_z|_A = p|_A,  R_i(X, p(X)^{p^{f_i}}, z) = 0,
+            but [f_0,f_1]|_A not in C^2|_A }.
+Then REFINE each E_i by the irreducible components R_i(x_0,Y,Z) = prod_j H_{i,j}(Y,Z),
+as required for the potentially different starting values of the Hensel lift:
+    E_{i,j} = { z : ... AND H_{i,j}(p(x_0)^{p^{f_i}}, z) = 0 ... }.
+The number of (i,j) is bounded by D_Y < l, so Theorem 2 follows from:
+
+CLAIM 1.  For each (i,j),  |E_{i,j}| <= (l^6/3)(rho n)^2.
+PROOF (by contradiction).  Suppose |E_{i,j}| > (l^6/3)(rho n)^2; for each z in
+E_{i,j} choose p_z in L satisfying the defining conditions.  Then R = R_i(X,Y,Z)
+is a "USEFUL" factor in [BCIKS20]'s sense, having an irreducible factor
+H = H_{i,j}(Y,Z) of R_i(x_0,Y,Z) for which
+    S_{x_0,R,H} = { z in E : R(X, p_z(X)^{p^{f_i}}, z) = 0 AND H(p_z(x_0)^{p^{f_i}}, z) = 0 }
+has |S_{x_0,R,H}| > (l^6/3)(rho n)^2 > 2 D_Y^2 D_X D_{YZ}, as stated by [BCIKS20]
+Claim 5.7.  This is sufficient to let STEP 5 - STEP 7 of [BCIKS20]'s analysis go
+through, together with the inseparable-case generalization in [BCIKS20] Appendix
+C (f_i > 0), showing that there exist a(X), b(X) in L with
+    R_i(X, Y^{p^{f_i}}, Z) = Y^{p^{f_i}} - (a(X) + Z b(X))^{p^{f_i}}
+                           = (Y - (a(X) + Z b(X)))^{p^{f_i}}.
+Then Lemma 1 converts the resulting collinearity into correlated agreement.
+FOOTNOTE 2 (worth quoting).  Zeilberger's and Gao-Kan-Li's "proofs rely on set
+intersection games, and the decomposition of E is done with respect to the
+various lines of polynomials which are constructed from agreement set
+intersections.  IN THE ALGEBRAIC WORLD, and for f_i = 0, each factor R_i(X,Y,Z)
+is EXPECTED TO BE OF THE FORM Y - p_0(X) + Z p_1(X) with polynomials p_0,p_1 of
+degree at most k, REPRESENTING LINES."
+
+SCOPE REMARK (§1).  "We note that restricting to linear combinations is for the
+sake of simplicity.  General combinations of more than two functions, in a
+multilinear manner, or using POWERS OF z, CAN BE PROVEN SIMILARLY, WITHOUT
+ADDITIONAL TECHNICAL OBSTACLES."
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. THE RADIUS STOPS AT JOHNSON, gamma = 1 - (1 + 1/(2m)) sqrt(rho).  The whole
+      argument is a Guruswami-Sudan analysis, so it inherits GS's barrier.
+  L2. THE ERROR IS QUADRATIC IN n: |E| <= (l^7/3)(rho n)^2.  [BCHKS25] Thm 1.5
+      does better (O_rho(n/eta^5)) for ordinary CA; the paper says a verbose
+      update incorporating those improvements "will be posted thereafter" — CHECK
+      FOR A NEWER VERSION BEFORE CITING THE ERROR TERM.
+  L3. It is a NOTE, explicitly an OUTLINE ("we outline how to generalize ...";
+      "requires merely a careful inspection of the steps in [BCI+20] Section 5").
+      Steps 5-7 are not reproduced; the reader is sent to [BCIKS20].
+  L4. Needs |F| > l^2 rho n for the discriminant argument (otherwise trivial).
+  L5. Multi-word / power generators are asserted to go through, not proved.
+  L6. Nothing domain-specific: no use is made of smoothness.  As with [BCIKS20],
+      that is generality bought at the price of sharpness.
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+*** THIS IS THE PAPER TO NAME AS THE INCUMBENT IN THE ABSTRACT. ***  The
+sentence "the strongest known safety result for the prize's code is MCA up to the
+Johnson radius" points HERE (and to [BCHKS25] Thm 4.6 for the error).  THE_PROOF
+§1 claims delta* above Johnson at every menu row; that is a claim to beat
+Theorem 2's radius.
+
+A CITATION HAZARD TO AVOID.  LANDING.md §11's diagram currently prints
+"eps_mca <= O_rho(n/(eta^5|F|))  [Hab25; BCHKS25]", attributing the LINEAR-in-n
+error to both.  THAT IS NOT WHAT [Hab25] PROVES: its Theorem 2 is quadratic,
+|E| <= (l^7/3)(rho n)^2, and Remark 3 says so explicitly ("essentially the same
+bound as ... [BCI+20, Theorem 5.1]").  In the paper, split the credit:
+    RADIUS (MCA up to Johnson)  ->  [Hab25], and [BCHKS25] Thm 4.6;
+    ERROR   (linear in n)       ->  [BCHKS25] Thm 1.5 / Thm 4.6.
+A referee from StarkWare will notice.
+
+LEMMA 1 IS THE CHEAPEST TOOL IN THE LITERATURE AND IS DIRECTLY REUSABLE.  Its
+whole content is: c_z(x) - f_z(x) = (p_0(x)-f_0(x)) + z(p_1(x)-f_1(x)) IS A
+NONTRIVIAL LINEAR FUNCTIONAL IN z, so each disagreement position kills at most
+one challenge.  *** THAT IS EXACTLY THE MECHANISM OF THE_PROOF §2¾'s BRIDGE:
+rank M(S) = 1 gives EXACTLY ONE bad challenge gamma_S = -lambda_i(f_0)/lambda_i(f_1). ***
+The two statements are the same linear-functional observation, one counted over
+positions and one over dual functionals.  THE PAPER SHOULD OPEN §2¾ BY SAYING SO
+— it immediately tells an expert reader that the bridge is not exotic, and it
+earns the right to the stronger claim (an EQUALITY Bad(L) = image(S |-> gamma_S),
+where Lemma 1 gives only a counting bound).
+
+THE DECOMPOSITION-BY-IRREDUCIBLE-FACTOR IDEA IS THE PUBLISHED ANALOGUE OF
+STRATIFICATION.  Haböck splits E = union_i E_i by which irreducible factor the
+proximate belongs to, then refines by the Hensel starting value.  THE_PROOF §6
+stratifies by the level's carry u = |U| and splits into PINNED (u <= a) and FREE
+(u > a).  Both are "partition the bad set by an algebraic invariant, bound each
+part, multiply by the number of parts".  Worth one comparison sentence in §6.
+
+FOOTNOTE 2 IS AN INVITATION.  Haböck notes that in the algebraic world each
+factor is EXPECTED to be Y - p_0(X) + Z p_1(X), "representing lines", but the
+proof does not establish that directly.  [BCIKS20] Remark 5.1 says the same:
+"It is an interesting open problem whether this conclusion can be reached WITHOUT
+PASSING THROUGH THE VARIOUS EXTENSION FIELDS our proof required."  *** A proof
+that avoids function fields and power series entirely — which is what THE_PROOF's
+2-adic chart claims to be — ANSWERS AN OPEN QUESTION THE INCUMBENTS THEMSELVES
+POSED.  Say this explicitly in the introduction; it is the single strongest
+framing available for the method, independent of how far the radius goes. ***
+
+CONVENTION WARNING: [Hab25] uses [BCIKS20]'s convention (dimension k+1, k the
+degree), while THE_PROOF and [ABF26] use dimension k.  Fix the off-by-one before
+comparing any numeric radius.

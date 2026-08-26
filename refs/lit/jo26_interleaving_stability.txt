@@ -1,0 +1,131 @@
+================================================================================
+[Jo26]  Jo — INTERLEAVING STABILITY FOR MUTUAL CORRELATED AGREEMENT AND CURVE
+        DECODABILITY
+================================================================================
+TIER 2 — Spine A.
+ROLE    Removes the interleaving-width loss from MCA.  Answers an open question
+        posed in [ABF26].  Makes eps_mca an invariant of the BASE code, which is
+        why a delta* claim for RS transfers to the interleaved/batched codes
+        actually deployed.
+STATUS  Abstract + §1 (incl. §1.1 Our results) read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2026-891.pdf
+        Sunghyeon Jo, Georgia Institute of Technology, 19 August 2026.
+
+*** DO NOT CONFUSE WITH refs/jo_eprint_2026-1432.pdf, WHICH IS ePrint 2026/1432,
+A DIFFERENT PAPER (digest: refs/DIGEST_jo_eprint_2026-1432.md). ***
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{Jo26,
+  author       = {Sunghyeon Jo},
+  title        = {Interleaving Stability for Mutual Correlated Agreement and
+                  Curve Decodability},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/891},
+  year         = {2026}, month = aug,
+}
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+For a base code C, the s-fold ROW-WISE INTERLEAVING is C^{=s} := {(c_1,...,c_s) :
+c_i in C}.  Soundness analyses need MCA or curve decodability for C^{=s} even
+when the available theorem is for C.  The standard first analysis is a ROW-WISE
+UNION BOUND, which costs a factor s.  This paper removes that factor.
+
+RESULT 1 — GENERATOR-MCA.  Let G : Omega -> F_q^l be a coefficient generator over
+a finite seed set and C an F_q-additive code.  For every interleaving width s and
+distance parameter delta:
+    *** eps_G(C, delta)  <=  eps_G(C^{=s}, delta)  <=  A(q,s) * eps_G(C, delta),
+        A(q,s) := 1 + 1/q + ... + 1/q^{s-1}. ***
+Since A(q,s) < q/(q-1), THIS REMOVES ANY LINEAR DEPENDENCE ON THE INTERLEAVING
+WIDTH.  Moreover, IF |Omega| <= q THE TRANSFER IS EXACT:
+    *** eps_G(C^{=s}, delta) = eps_G(C, delta). ***
+AFFINE-LINE MCA is the case G(gamma) = (1, gamma), so it is EXACTLY INVARIANT
+under row-wise interleaving.  The univariate powers generator
+alpha |-> (1, alpha, ..., alpha^d) is another exact case.  Combined with the
+closure lemmas of [BCGM25], this transfers [BCGM25]'s polynomial-generator MCA
+bounds to row-wise interleavings without an interleaving-width factor.
+
+RESULT 2 — CURVE DECODABILITY (in the sense of [GG25] Def 3.1).  The paper
+introduces a MARKED FORMULATION (the close set is fixed in advance), proves it
+equivalent to [GG25] Def 3.1 for F_q-additive codes and 1 <= b <= a <= q, and
+uses it to transfer curve decodability:
+    if C is (l, delta, a, b)-curve-decodable and C(a,b) <= q, then C^{=s} is also
+    (l, delta, a, b)-curve-decodable for every s >= 1.
+More generally, (l,delta,a,b_0)-curve decodability of C transfers to
+(l,delta,a,b)-curve decodability of C^{=s} whenever
+    C(b_0, b) / C(a, b)  >  (q^{s-1} - 1)/(q^s - 1).
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY — the one idea
+--------------------------------------------------------------------------------
+"This paper replaces ROW-WISE UNION BOUNDS by ROW-COMBINATION PROJECTIONS."
+Instead of analysing the s rows of C^{=s} separately, choose
+lambda = (lambda_1,...,lambda_s) in F_q^s and project an interleaved word
+U = (u_1,...,u_s) to the base-code word  lambda . U := sum_i lambda_i u_i.
+*** FOR EACH FIXED WITNESS that an interleaved instance fails to preserve the
+desired property, THE SET OF lambda FOR WHICH THAT WITNESS DISAPPEARS IS A PROPER
+LINEAR SUBSPACE OF F_q^s. ***  So the transfer from C to C^{=s} is controlled by
+AVOIDING PROPER SUBSPACES, not by a union bound over rows.
+The mechanism is the same in both settings: for generator-MCA the witness family
+is indexed by BAD SEEDS; for curve decodability by b-SUBSETS of a fixed close set.
+Exact transfer follows from a SUBSPACE-COVER LEMMA; the field-size-weighted
+bounds follow by counting incidences between nonzero row-combinations and the
+corresponding witness subspaces.
+
+--------------------------------------------------------------------------------
+4. CONTEXT AND A VERSIONING WARNING
+--------------------------------------------------------------------------------
+Jo26's introduction states: "[ABF26, Lemma 4.7] proves
+eps_mca(C^{=s},delta) <= s * eps_mca(C,delta), and asks whether this loss in the
+interleaving parameter is tight.  The same linear loss is present for general
+generator-MCA in the interleaving operation lemma of [BCGM25, Lemma 10.1]."
+It also notes that in the unique-decoding regime [ABF26] observes the affine-line
+result of [DG24] gives eps_mca(C^{=s},delta) = eps_mca(C,delta) for
+delta < delta_min(C)/2; the affine-line theorem here proves the identity FOR
+EVERY delta in (0,1).
+
+*** VERSIONING WARNING, VERIFIED AGAINST THE LOCAL PDF. ***  The copy of [ABF26]
+in this repository (2026-680.pdf) already carries
+    "Theorem 4.7 ([Jo26]).  For any F-additive code C subset (F^s)^n, t in N and
+     delta in (0,1):  eps_mca(C^{=t}, delta) = eps_mca(C, delta),"
+i.e. the EQUALITY, attributed to [Jo26].  So "[ABF26] item 4.7" NAMES DIFFERENT
+STATEMENTS IN DIFFERENT VERSIONS: the earlier version had a Lemma 4.7 with the
+factor s (which Jo26 quotes and removes); the current version has a Theorem 4.7
+with equality (citing Jo26).  WHEN CITING "ABF26 4.7", SAY WHICH.
+
+--------------------------------------------------------------------------------
+5. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. It is a TRANSFER theorem: it says nothing about the base code's eps_mca.
+      It cannot help establish delta* — only propagate it.
+  L2. Exactness needs |Omega| <= q (satisfied by affine lines and univariate
+      powers, but not by every generator).
+  L3. The curve-decodability transfer needs C(a,b) <= q (or the weighted variant).
+  L4. Row-wise interleaving only; other batching structures are not treated.
+
+--------------------------------------------------------------------------------
+6. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * *** THIS IS WHY A delta* FOR THE PLAIN RS CODE IS THE RIGHT OBJECT TO STUDY.
+    Deployed systems commit to INTERLEAVED codes (trace columns, batched
+    constraints, folded views).  If eps_mca were to degrade with the interleaving
+    width, a base-code delta* would be of limited use.  Jo26 says it does not
+    degrade AT ALL for affine lines.  ONE SENTENCE CITING THIS, EARLY, JUSTIFIES
+    THE ENTIRE SCOPE OF THE PAPER. ***
+  * THE_PROOF's own generalization note (the R-round "powers-of-gamma batching
+    costs up to log_2(l) bits" ledger correction in the repository's CHAIN)
+    should be stated against Jo26's exact-transfer result for the univariate
+    powers generator alpha |-> (1,alpha,...,alpha^d) — these are statements about
+    the same operation and should be reconciled explicitly in the write-up.
+  * The PROOF MECHANISM is directly relevant to THE_PROOF §2¾.  Jo26's core
+    observation is that THE SET OF BAD ROW-COMBINATIONS FOR A FIXED WITNESS IS A
+    PROPER LINEAR SUBSPACE.  THE_PROOF's bridge observes that FOR A FIXED
+    AGREEMENT SET S, THE BAD CHALLENGES FORM THE IMAGE OF A SINGLE RATIO
+    gamma_S = -lambda_i(f_0)/lambda_i(f_1) — a codimension statement of the same
+    kind, one dimension down.  Both are "fix the witness, and linearity collapses
+    the bad set".  A comparison remark costs a sentence and situates §2¾ in
+    published company.
+  * Cite [ABF26] Thm 4.7 (attributing [Jo26]) whenever the paper says
+    "interleaving is free for MCA".

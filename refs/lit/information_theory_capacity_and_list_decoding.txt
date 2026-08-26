@@ -1,0 +1,154 @@
+================================================================================
+INFORMATION THEORY — CAPACITY, THE LIST-DECODING CAPACITY THEOREM,
+  AND THE ANNEALED/QUENCHED DISTINCTION THIS CORPUS RELIES ON
+================================================================================
+  [Sha48]  Shannon — A MATHEMATICAL THEORY OF COMMUNICATION
+  [Eli57]  Elias; [Woz58] Wozencraft — LIST DECODING, independently
+  [ZP81]   Zyablov, Pinsker — the list-decoding capacity theorem's
+           random-coding form
+  [Gur06]  Guruswami — ALGORITHMIC RESULTS IN LIST DECODING (the survey whose
+           Thm 7.4.1 the corpus already cites through [AGGZ25])
+================================================================================
+TIER 2 — *** THE CORPUS COMPUTES ENTROPIES, QUOTES "CAPACITY", AND USES AN
+        "ANNEALED" BOUND ([ABF26] Cor 3.8) WITHOUT EVER STATING THE
+        INFORMATION-THEORETIC FRAME.  THE ONE PIECE THAT IS GENUINELY
+        LOAD-BEARING — AND GENUINELY SUBTLE — IS THE ANNEALED/QUENCHED
+        DISTINCTION, WHICH IS WHERE HALF THE CORPUS'S BOUNDS LIVE. ***
+STATUS  CLASSICAL, not fetched (Spine B convention).  The list-decoding capacity
+        statement is quoted as [AGGZ25] §1 states it, which is read.
+
+--------------------------------------------------------------------------------
+1. THE LIST-DECODING CAPACITY THEOREM, AS THIS CORPUS NEEDS IT
+--------------------------------------------------------------------------------
+  [AGGZ25] §1, verbatim: "It is well known that the largest fraction of errors
+  that can be list-decoded with small lists approaches the quantity 1 − R
+  [Gur06, Theorem 7.4.1].  Specifically, for p = 1 − R − ε, there are (infinite
+  families of) rate R codes that are (p, L) list-decodable for a list-size L AS
+  SMALL AS O(1/ε).  On the other hand, for p = 1 − R + ε, if a rate R code is
+  (p, L) list decodable, THE LIST SIZE L MUST BE EXPONENTIAL IN THE CODE LENGTH n.
+  The quantity 1 − R is therefore referred to as the LIST-DECODING CAPACITY."
+  *** TWO THINGS THE CORPUS SHOULD TAKE FROM THIS:
+   (i) THE PHASE TRANSITION IS SHARP AND IT IS A LIST-SIZE TRANSITION, NOT A
+       POSSIBILITY TRANSITION.  Beyond capacity list decoding is still *possible*
+       — the lists are just exponentially large.  That is exactly the shape of
+       [CGHLL26] A.5's "beyond that limit THE LIST SIZES GROW EXPONENTIALLY in
+       n·(θ − r_E)", and of [KKH26] Theorem 1 Item 2.  THE PRIZE IS NOT ASKING
+       WHETHER DECODING IS POSSIBLE; IT IS ASKING WHERE THE LIST SIZE BLOWS UP.
+   (ii) 1 − R IS THE *BINARY-FIELD-FREE* STATEMENT.  The q-ary refinement — the
+       Elias radius r_E with ρ = 1 − H_q(r_E) — is what you get when q is not
+       taken to infinity first.  `classical_rate_distance_bounds.txt` §3(ii)
+       records that the correction is 1/log₂q, which at a 31-bit base field is
+       the entire deficit `TABLE_1` Case B measures.  *** SO "CAPACITY = 1 − ρ"
+       IS AN ASYMPTOTIC-IN-q STATEMENT, AND THIS CORPUS OPERATES PRECISELY WHERE
+       THAT ASYMPTOTIC IS NOT VALID. *** ***
+  ORIGINS: list decoding was introduced INDEPENDENTLY by [Eli57] and [Woz58] —
+  [CGHLL26] A.5 cites both, and this corpus's `eli57_johnson62_*.txt` covers
+  Elias.  *** THE PAIR CITATION IS THE CORRECT ONE; citing Elias alone is a
+  common but avoidable slip. ***
+
+--------------------------------------------------------------------------------
+2. *** ANNEALED VS QUENCHED — THE DISTINCTION HALF THIS CORPUS TURNS ON ***
+--------------------------------------------------------------------------------
+  THE TWO QUESTIONS, for a random object X and a count N(X):
+      ANNEALED:  bound  E[N(X)]      — a FIRST MOMENT.  Easy.
+      QUENCHED:  bound  N(X) for a TYPICAL or a FIXED X.  Hard.
+  *** THE FIRST MOMENT ALWAYS GIVES AN *EXISTENCE* LOWER BOUND (some X has
+  N(X) >= E[N]) AND A *MARKOV* UPPER BOUND ON THE PROBABILITY THAT N IS LARGE.
+  IT NEVER GIVES A QUENCHED UPPER BOUND WITHOUT MORE WORK. ***
+
+  WHERE THIS CORPUS SITS ON THAT LINE — AND IT IS ON BOTH SIDES:
+    ANNEALED / FIRST-MOMENT OBJECTS:
+      * [ABF26] Cor 3.8's bound |Λ(C,δ)| >= q^{n(ρ−1+H_q(δ))}/sqrt(8nδ(1−δ)) —
+        an EXISTENCE statement: SOME word has a big list.  It is a LOWER bound
+        on the worst case, which is why it functions as a CEILING on any safety
+        claim.
+      * [CW04]'s ĝ(n,k,q), smallest g with C(n,g)q^{g−k} < 1 — the same first
+        moment, in combinatorial dress (see `hardness_of_decoding_rs.txt` §2).
+      * [LMS25]'s potential Φ(V,U,R) = Σ_i dim(V_i ∩ U) − (1−R)n·dim U — and
+        *** [LMS25] EXAMPLE 4.2 IS PRECISELY A DEMONSTRATION THAT THE FIRST
+        MOMENT IS NOT TIGHT: Φ large yet the probability exponentially small,
+        because the constraints skew toward a proper subspace.  Prop 4.3's fix
+        (min over W ⊊ U) is the annealed-to-quenched correction. ***
+      * [DG25]'s inclusion–exclusion (13) — a SECOND-moment truncation, i.e. one
+        step past annealed.
+    QUENCHED OBJECTS (what is actually wanted):
+      * ε_pg, ε_ca, ε_mca for a FIXED code on a FIXED smooth domain.
+      * the list size of ONE specific RS code, not of a random one.
+  ==> *** THAT IS THE CLEANEST STATEMENT OF WHY THE RANDOM-CODE LITERATURE
+      ([AGGZ25], [BGM23], [LMS25], [GG25] §5) DOES NOT SETTLE THE PRIZE: IT IS
+      ANNEALED (or annealed-with-concentration over an ensemble), AND THE PRIZE
+      IS QUENCHED AT A SINGLE, MAXIMALLY STRUCTURED POINT OF THAT ENSEMBLE.
+      THE CORPUS HAS BEEN MAKING THIS ARGUMENT AS "ensemble vs single code"
+      (action item B65); "ANNEALED VS QUENCHED" IS THE SAME ARGUMENT IN THE
+      LANGUAGE A PHYSICIST OR AN INFORMATION THEORIST WILL RECOGNISE
+      IMMEDIATELY, AND IT IS ONE WORD SHORTER. *** ***
+  (The repository already uses the vocabulary elsewhere: `provenance_audit.md`
+  distinguishes "average (not quenched) control" for the additive-energy
+  exponents.  So the term is native to the project — it simply has not been
+  applied to the proximity-gap side.)
+
+--------------------------------------------------------------------------------
+3. WHAT SHANNON DOES AND DOES NOT GIVE HERE
+--------------------------------------------------------------------------------
+  [Sha48]'s channel coding theorem: reliable communication is possible at any
+  rate below capacity and impossible above it, ASYMPTOTICALLY, with random codes
+  and typical-set decoding.
+  *** IT IS NOT THE RIGHT CITATION FOR ANYTHING IN THIS CORPUS, AND SAYING SO
+  MATTERS.  Three reasons:
+    (i) it is about AVERAGE error probability over a random code and a random
+        message — annealed, per §2;
+    (ii) it is about a CHANNEL with a noise distribution, whereas everything here
+        is ADVERSARIAL (worst-case Hamming errors);
+    (iii) it is asymptotic in n with q fixed, whereas this corpus needs finite n
+        and q growing.
+  THE CORRECT ANCESTOR FOR THIS CORPUS IS THE *LIST-DECODING* CAPACITY THEOREM
+  (§1), WHICH IS THE ADVERSARIAL ANALOGUE, AND [Eli57]/[Woz58] ARE THE RIGHT
+  ORIGIN CITATION.  Citing Shannon for "capacity" here would be a category
+  error of exactly the kind `quantum_security_ring.txt` L4 warns about
+  elsewhere. ***
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. Classical sources not fetched; §1's statement is quoted from [AGGZ25] §1,
+      which is read, and attributed there to [Gur06, Thm 7.4.1].
+  L2. §2's annealed/quenched framing is EXPOSITORY.  It renames an argument the
+      corpus already makes; it does not prove anything new, and it should be
+      presented as clarification rather than as a result.
+  L3. Nothing here is q-ary-exact; §1(ii) points at where the q-ary correction
+      lives but the corrected statements belong to
+      `classical_rate_distance_bounds.txt` and `_tables/TABLE_1_deficit.txt`.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** "THE PRIZE IS A QUENCHED QUESTION; THE RANDOM-CODE LITERATURE IS
+      ANNEALED" IS THE SHORTEST CORRECT STATEMENT OF THE SCOPE ARGUMENT, AND IT
+      SUPERSEDES THE LONGER "ensemble vs single code" PHRASING IN B65.  It also
+      makes [LMS25] Example 4.2 land as what it is: a published demonstration
+      that the annealed bound is not tight, with the correction (Prop 4.3)
+      spelled out. ***
+  R2. *** THE CAPACITY TRANSITION IS A LIST-SIZE TRANSITION, NOT A POSSIBILITY
+      ONE.  Beyond 1 − ρ decoding remains possible with exponential lists.  That
+      reframes every "beyond capacity" statement in the corpus — [KKH26],
+      [DG25], [CS25] — as statements about WHERE THE LIST SIZE BLOWS UP, which
+      is what they actually prove. ***
+  R3. "CAPACITY = 1 − ρ" IS ASYMPTOTIC IN q, AND THIS CORPUS WORKS WHERE THAT
+      ASYMPTOTIC FAILS BY 1/log₂q.  At a 31-bit base field that is the whole
+      deficit.  *** THE q-ARY CORRECTION IS NOT A TECHNICALITY HERE; IT IS THE
+      SUBJECT. ***
+  R4. DO NOT CITE SHANNON FOR "CAPACITY" (§3).  Cite [Eli57]/[Woz58] for list
+      decoding and [Gur06, Thm 7.4.1] for the capacity theorem.
+
+--------------------------------------------------------------------------------
+6. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  classical_rate_distance_bounds.txt         (the q-ary corrections)
+  eli57_johnson62_the_classical_radii.txt    (Elias; add Wozencraft)
+  abf26_arnon_boneh_fenzi_open_problems.txt  (Cor 3.8, the annealed bound)
+  lms25_local_equivalence.txt §6b            (Example 4.2 — annealed not tight)
+  dg25_distances_of_random_words.txt         (the second-moment truncation)
+  hardness_of_decoding_rs.txt §2             ([CW04]'s ĝ, the same first moment)
+  aggz25_random_rs_linear_alphabets.txt      (§1's statement, as quoted)
+  random_rs_reaches_capacity.txt
+  kraft_mcmillan_and_the_coding_theorem.txt  (the source-coding side)

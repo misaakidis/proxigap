@@ -1,0 +1,309 @@
+================================================================================
+[AGGZ25]  Alrabiah, Guo, Guruswami, Li, Zhang — RANDOM REED–SOLOMON CODES
+          ACHIEVE LIST-DECODING CAPACITY WITH LINEAR-SIZED ALPHABETS
+================================================================================
+TIER 1 — list-decoding ring.  *** THE LOAD-BEARING EVIDENCE UNDER [CGHLL26]
+          CONJECTURE 1 AND UNDER [GG25] LEMMA 5.11. ***
+STATUS  §§1, 2, 5, App. A read.  FETCHED 2026-08-26.  Discharges C29.
+LOCAL   refs/lit/_pdf/aggz25_random_rs_linear_alphabets.pdf   (39 pp.)
+
+BIB
+  @article{AGGZ25,
+    author  = {Omar Alrabiah and Zeyu Guo and Venkatesan Guruswami and
+               Ray Li and Zihan Zhang},
+    title   = {Random {Reed--Solomon} Codes Achieve List-Decoding Capacity
+               With Linear-Sized Alphabets},
+    journal = {Advances in Combinatorics}, volume = {2025:8}, pages = {39},
+    year    = {2025}, doi = {10.19086/aic.2025.8},
+    note    = {arXiv:2304.09445v6; preliminary versions FOCS'23 and STOC'24},
+  }
+  *** NAMING TRAP.  [CGHLL26] A.5 cites this as "[AGGZ25] Alrabiah, Gua,
+  Guruswami and Zhang" — FOUR authors, one misspelled.  The published paper has
+  FIVE: Alrabiah, Guo, Guruswami, LI, Zhang.  Cite the five-author journal
+  version.  Also: [CGHLL26] attributes its "Lemma 5.11" to [GG25], and quotes
+  an [AGGZ25] theorem separately; both are used together in the proof of its
+  Lemma 8.  Keep them straight. ***
+
+--------------------------------------------------------------------------------
+1. WHAT IT DOES, AND WHY IT IS THE HINGE PAPER OF THE LIST-DECODING RING
+--------------------------------------------------------------------------------
+Brakensiek–Gopi–Makam [BGM23] proved that RANDOMLY PUNCTURED RS codes are
+list-decodable exactly to the generalized Singleton bound — but only over fields
+of size 2^{O(n)}, EXPONENTIAL in the block length.  This paper brings the field
+size down to LINEAR, q = O(n), "which is evidently optimal up to a constant
+factor", and Proposition 1.5 shows the constant cannot be pushed to 1.
+
+  *** THE ENTIRE PRACTICAL RELEVANCE OF "RANDOM RS CODES REACH CAPACITY" TO
+  DEPLOYED PROOF SYSTEMS RESTS ON THIS FIELD-SIZE REDUCTION.  A theorem needing
+  q = 2^{O(n)} says nothing about M31 or KoalaBear at n = 2^20.  A theorem
+  needing q = O(n) is in the deployed regime. ***
+
+THEOREM 1.1 (main).  Let ε ∈ (0,1), L >= 2, and q a prime power with
+      q  >=  n + k · 2^{10L/ε}.
+Then with probability at least 1 - 2^{-Ln}, a randomly punctured RS code of
+block length n and rate R = k/n over F_q is
+      ( (L/(L+1))·(1-R-ε),  L )-AVERAGE-RADIUS list-decodable.
+  AVERAGE-RADIUS is strictly stronger than list-decodability: for ANY L+1
+  distinct codewords c^{(1)},...,c^{(L+1)} and ANY y ∈ F_q^n, the AVERAGE
+  Hamming distance from the c^{(j)} to y is at least (L/(L+1))(1-R-ε).
+  (L/(L+1))(1-R) is the GENERALIZED SINGLETON BOUND of [ST20]/[GST22].
+
+COROLLARY 1.2 (the form [CGHLL26] quotes).  For q >= n + k·2^{O(1/ε^2)}, with
+probability >= 1 - 2^{-Ω(n/ε)}, a randomly punctured RS code of rate R is
+      ( 1 - R - ε,  O(1/ε) )-average-radius list-decodable.
+  *** S-two's A.5 states this as: q >= n + k·2^{10/η^2}, probability
+  >= 1 - 2^{-n^η}, at θ = 1 - ρ - (3/2)η, with ℓ(θ) <= (1-ρ)/η.  Same theorem,
+  their normalisation.  THE LIST SIZE IS O(1/ε) — CONSTANT IN n — WHICH IS
+  EXACTLY REQUIREMENT (2) OF S-TWO'S APPENDIX A.5. ***
+
+THEOREM 1.3 (random linear codes, same framework).  RLCs are list-decodable to
+capacity with OPTIMAL list size O(1/ε) and NEAR-OPTIMAL alphabet 2^{O(1/ε^2)}.
+  Two questions the paper says were open before it:
+   (i) are rate-R RLCs (1-R-ε, O(1/ε))-list-decodable w.h.p. over ANY alphabet?
+       (Best prior list size for RLCs at radius 1-R-ε was >= 2^{Ω(1/ε)}.)
+   (ii) do there exist ANY linear codes, even non-constructively, over
+       CONSTANT-SIZED alphabets that are (1-R-ε, O(1/ε))-list-decodable?
+  Both answered affirmatively.
+  ==> PAIR WITH [LMS25]: LMS25 Thm 3.4 computes the RLC threshold rate for
+  list-decodability as 1 - ρ(1+1/L) from its potential function; AGGZ25 gets the
+  same rate with an explicit list size and alphabet bound.  Two independent
+  routes to the generalized Singleton rate for RLCs.
+
+--------------------------------------------------------------------------------
+2. METHODOLOGY — THE HYPERGRAPH PERSPECTIVE
+--------------------------------------------------------------------------------
+*** THE FRAMEWORK IS A CENSUS OF AGREEMENT PATTERNS, AND IT IS WORTH KNOWING
+IN DETAIL BECAUSE IT IS THE COMMON ANCESTOR OF [ST20]'s INTERSECTION MATRICES,
+[GZ23]'s REDUCED INTERSECTION MATRICES, AND [LMS25]'s LOCAL PROFILES. ***
+
+DEFINITION 2.1 (AGREEMENT HYPERGRAPH).  Given y, c^{(1)},...,c^{(t)} ∈ F_q^n,
+the agreement hypergraph has
+      VERTEX SET   [t]                       (one vertex per candidate codeword)
+      HYPEREDGES   (e_1,...,e_n),  e_i := { j ∈ [t] : c^{(j)}_i = y_i }
+                                            (one hyperedge per COORDINATE).
+  Edge weight wt(e) := max(0, |e|-1); wt(E) := Σ_{e∈E} wt(e).
+  *** THE CODEWORDS ARE VERTICES, THE COORDINATES ARE HYPEREDGES, AND EACH
+  HYPEREDGE RECORDS WHICH CODEWORDS AGREE WITH y AT THAT COORDINATE. ***
+  Compare [LMS25] Prop 2.2's profile V_i^{I,~}: same data (agreement sets I_r
+  plus a per-coordinate equivalence relation ~_i), expressed as a subspace of
+  F_q^{L+1} instead of a hyperedge.  LMS25 §2.3 says explicitly that local
+  profiles GENERALISE the intersection-matrix idea of [ST20]/[GZ23]; this paper
+  is where the hypergraph reading of it was introduced (crediting [GZ23]).
+
+DEFINITION 2.2 (WEAK-PARTITION-CONNECTIVITY).  H = ([t], E) is k-WEAKLY-
+PARTITION-CONNECTED if for EVERY partition P of [t],
+      Σ_{e ∈ E} max{ |P(e)| - 1, 0 }  >=  k · (|P| - 1),
+where |P(e)| is the number of parts the edge e meets.  (The max{·,0} is needed
+only because agreement hyperedges can be empty.)
+  PLACEMENT among standard notions [45]:
+      k-partition-connected ⟹ k-weakly-partition-connected ⟹ k-edge-connected,
+  all three generalising graph notions; on ordinary graphs the first two coincide.
+  TWO EQUIVALENT READINGS: (a) k-edge-connectivity + hypergraph Menger ⟹ every
+  pair of vertices has k edge-disjoint hyperpaths; (b) replacing each hyperedge
+  by a spanning tree of its vertices gives a k-partition-connected graph, so by
+  NASH-WILLIAMS–TUTTE there are k EDGE-DISJOINT SPANNING TREES.
+
+LEMMA 2.3 (bad list ⟹ connected hypergraph) + LEMMA 2.4.
+  If Σ_{j=1}^{L+1} d(y, c^{(j)}) <= L(n-k) — i.e. the average distance is at
+  most (L/(L+1))(n-k), a violation of the generalized Singleton bound — then
+  for SOME J ⊆ [L+1] with |J| >= 2, the agreement hypergraph of (y, c^{(j)}: j∈J)
+  is k-WEAKLY-PARTITION-CONNECTED.
+  PROOF OF 2.4 (short, and the shape is instructive): take V' inclusion-minimal
+  with |V'| >= 2 and Σ_e wt(e ∩ V') >= (|V'|-1)k.  Minimality gives
+  Σ_e wt(e ∩ V'') <= (|V''|-1)k for every nonempty V'' ⊊ V'; subtract over the
+  parts of a partition, and the two bounds telescope to (p-1)k. □
+  PROOF OF 2.3: Σ_e wt(e) >= -n + Σ_i Σ_j 1[y_i = c^{(j)}_i]
+                            = -n + Σ_j (n - d(y,c^{(j)})) >= Lk. □
+  *** A DISTANCE HYPOTHESIS BECOMES A CONNECTIVITY HYPOTHESIS BY COUNTING
+  AGREEMENTS.  THAT IS THE WHOLE TRANSLATION. ***
+  Remark 2.5: |J| >= 2 is needed so the reduced intersection matrix is not 0×0.
+
+DEFINITION 2.6 (REDUCED INTERSECTION MATRIX, RIM).
+  RIM_{k,q,H} is a wt(E) × (t-1)k matrix over the FIELD OF FRACTIONS
+  F_q(X_1,...,X_n).  For each hyperedge e_i with vertices j_1 < ... < j_{|e_i|},
+  add wt(e_i) = |e_i| - 1 rows; for u = 2,...,|e_i| the row r_{i,u} of length
+  (t-1)k has, in block j:
+      +V_i   if j = j_1,      -V_i  if j = j_u and j_u ≠ t,      0^k otherwise,
+  where V_i = [1, X_i, X_i^2, ..., X_i^{k-1}] is a VANDERMONDE ROW.
+  EXAMPLE 2.7 (Fig. 1's edges e_{n-2} = {1,2,4}, e_{n-1} = {5,6}, e_n = {7}):
+      [ V_{n-2}  -V_{n-2}    0        0        0        0     ]
+      [ V_{n-2}    0         0     -V_{n-2}    0        0     ]
+      [   0        0         0        0     V_{n-1}  -V_{n-1} ]
+  Note e_n contributes NO rows (a singleton hyperedge has weight 0).
+
+LEMMA 2.8.  If H is the agreement hypergraph of (y, c^{(1)},...,c^{(t)}) with
+  the c^{(j)} codewords of RS_{n,k}(α_1,...,α_n), not all equal, then
+  RIM_H(X_{[n]} = α_{[n]}) does NOT have full column rank — because it kills the
+  vector of coefficient differences (f^{(1)} - f^{(t)}, ..., f^{(t-1)} - f^{(t)}).
+  *** CONTRAPOSITIVE = THE PROOF STRATEGY: SHOW EVERY RIM ARISING FROM A
+  POSSIBLE BAD CONFIGURATION HAS FULL COLUMN RANK AT A RANDOM α, AND THE CODE
+  IS LIST-DECODABLE.  A rank statement about a structured symbolic matrix,
+  evaluated at random points — SCHWARTZ–ZIPPEL IS WHERE q ENTERS, AND THAT IS
+  WHY THE FIELD SIZE BOUND IS WHAT IT IS. ***
+
+APPENDIX A — THE GM-MDS CONNECTION, MADE DIRECT.
+  DEF A.1 (GENERIC ZERO PATTERN).  Sets S_1,...,S_{n-k} ⊆ [n] with
+      | ∩_{ℓ ∈ K} S_ℓ |  <=  n - k - |K|   for every K ⊆ [n-k].
+  THM A.2 (GM-MDS [DSY14/YH19/Lov21]).  For q >= 2n - k - 1 and any generic zero
+  pattern, there exist pairwise distinct α_1,...,α_n and an invertible
+  M ∈ F_q^{(n-k)×(n-k)} such that MH achieves that zero pattern, H the RS
+  parity-check matrix (A.1) — the GRS dual, H_{ℓ,i} = β_i α_i^{ℓ-1}.
+  THM A.3 (HYPERGRAPH ORIENTATION [Frank]).  H is k-weakly-partition-connected
+  IFF it has an orientation in which some root vertex v is reachable from every
+  other vertex by k edge-disjoint directed paths.
+  ==> "the heavy-lifting in the combinatorics is done using known results on
+  hypergraph orientations", replacing [BGM23]'s higher-order-MDS machinery.
+  *** THE CHAIN IS: BAD LIST ⟹ WEAKLY-PARTITION-CONNECTED AGREEMENT HYPERGRAPH
+  ⟹ (ORIENTATION THM) A GENERIC ZERO PATTERN ⟹ (GM-MDS) A CHOICE OF EVALUATION
+  POINTS MAKING THE RIM FULL RANK ⟹ (SCHWARTZ–ZIPPEL) A RANDOM CHOICE WORKS. ***
+  [LMS25] Remark 3.5 notes that [AGL23]'s route to the same RLC bound "relies on
+  ... the GM-MDS theorem", whereas LMS25's is elementary.  THIS is the paper
+  where the GM-MDS route is at its most transparent.
+
+--------------------------------------------------------------------------------
+3. §5 — THE ALPHABET-SIZE LOWER BOUND, AND [BKR10]'s MECHANISM IN FULL
+--------------------------------------------------------------------------------
+*** THIS SECTION ALSO DISCHARGES C30: it reproduces [BKR10]'s subspace-polynomial
+construction in three lemmas, which is all this literature needs from it. ***
+[BKR10] = Ben-Sasson, Kopparty, Radhakrishnan, "Subspace polynomials and limits
+to list decoding of Reed–Solomon codes", IEEE Trans. IT 56(1):113–120, 2010
+(FOCS'06).  PRIMARY NOT OBTAINED (IEEE paywalled); sourced here and in
+[BCHKS25] §5 and [CGHLL26] A.5.
+
+  For S ⊆ F_{2^m} write P_S(X) = Π_{α ∈ S}(X - α).  An AFFINE SUBSPACE is
+  L + α for L a linear subspace.
+  LEMMA 5.1 (= [BKR10] Prop 3.2).  For L a LINEAR subspace of F_{2^m},
+        P_L(X) = X^{2^{dim L}} + Σ_{i=0}^{dim L - 1} α_i X^{2^i}.
+    *** A SUBSPACE POLYNOMIAL IS 2-SPARSE IN THE EXPONENT: ONLY POWERS OF TWO
+    APPEAR.  It is F_2-LINEAR as a map.  THAT IS THE WHOLE SOURCE OF THE
+    CHARACTERISTIC-2 PATHOLOGY. ***
+  LEMMA 5.2.  For L AFFINE, P_L(X) = X^{2^{dim L}} + Σ α_i X^{2^i} + β.
+    PROOF: L - γ is linear, P_{L-γ} is F_2-linear, so
+    P_L(X) = P_{L-γ}(X+γ) = P_{L-γ}(X) + P_{L-γ}(γ); take β = P_{L-γ}(γ). □
+  LEMMA 5.3 (= [BKR10] Lemma 3.5).  For S ⊆ F_{2^m} of size n and 0 <= u <= v
+    <= m, there is a family L of at least  2^{(u+1)m - v^2}  affine subspaces of
+    dimension v with |L ∩ S| >= n/2^{m-v} for each, and such that P_L - P_{L'}
+    has degree at most 2^u for ANY two L, L' ∈ L.
+    PROOF: pigeonhole a v-dimensional L's cosets against S; count v-dimensional
+    subspaces (>= 2^{v(m-v)}); pigeonhole again on the top coefficients
+    α_{u+1},...,α_{v-1} being equal (a 2^{-m(v-u-1)} fraction). □
+  PROPOSITION 1.5.  For δ = 2^{-b}, b >= 3, there are infinitely many q such
+    that ANY RS code of length n >= 4δ^{0.99}q and rate δ over F_q is NOT
+    (1 - 2δ, n^{Ω(log(1/δ))})-list-decodable.
+    PROOF: apply Lemma 5.3 with u = m - ⌈1.99r⌉, v = m - r; the family L has
+    >= q^{Ω(log(1/δ))} members, each with |L ∩ S| >= 2δn; fix L_0 ∈ L, and the
+    polynomials {P_{L_0} - P_L : L ∈ L} all have degree <= 2^u <= δn and each
+    agrees with P_{L_0} on >= 2δn points of S. □
+    *** THE CERTIFICATE IS AGAIN A DIFFERENCE OF TWO VANISHING POLYNOMIALS OF
+    STRUCTURED SETS, WITH THE HIGH-ORDER COEFFICIENTS CANCELLING — THE SAME
+    TWO-MONOMIAL / LOW-DEGREE-DIFFERENCE TEMPLATE AS [BCHKS25] §§5 AND 7 AND
+    [KKH26].  In char 2 the structured sets are AFFINE SUBSPACES and the
+    cancellation is free (Lemma 5.1); in a prime field there are no additive
+    subspaces, so [KKH26] must buy the cancellation with a resultant bound on
+    Φ_m.  *** THAT CONTRAST IS EXACTLY [CGHLL26] A.5's CONJECTURED MECHANISM,
+    AND THIS IS WHERE TO SEE IT SIDE BY SIDE. ***
+
+--------------------------------------------------------------------------------
+4. THE ALPHABET-SIZE LANDSCAPE, ASSEMBLED
+--------------------------------------------------------------------------------
+  UPPER BOUNDS (what suffices for random RS at capacity):
+    [BGM23]         q = 2^{O(n)}          exact generalized Singleton bound
+    [AGGZ25] Thm1.1 q >= n + k·2^{10L/ε}  ε-slack, average-radius, LINEAR in n
+    [AGGZ25] Cor1.2 q >= n + k·2^{O(1/ε^2)}    list size O(1/ε)
+    [LMS25] Thm3.10 q >  c·(4b)^{4b}k/ε        via LCL transfer; "somewhat more
+                                               demanding than [AGL23]"
+    [GG25] Lem5.11  q = O(n·2^{1/η^2})         CURVE-decodability, not just list
+  LOWER BOUNDS (what is necessary):
+    capacity theorem                      q >= 2^{Ω(1/ε)}  for ε < O(1/log n)
+    [BKR10] via Prop 1.5                  q > n is necessary; and for any c > 1
+                                          there is a rate R(c) and infinitely
+                                          many q with all RS codes of length
+                                          n >= q/c NOT list-decodable to
+                                          capacity with list size n^c
+    [ABF26]/[Ala25]                       exponential q necessary to hit the
+                                          generalized Singleton bound EXACTLY
+  *** SO "RANDOM RS REACHES CAPACITY" IS TRUE WITH q LINEAR IN n AND FALSE WITH
+  q = (1+γ)n IN THE WORST CASE.  THE CONSTANT MATTERS, AND SO DOES "RANDOMLY
+  PUNCTURED" — Prop 1.5 is about ALL RS codes of the stated length. ***
+
+--------------------------------------------------------------------------------
+5. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** RANDOMLY PUNCTURED, NOT SMOOTH.  The evaluation points α_1,...,α_n are
+      uniform over n-tuples of DISTINCT elements of F_q.  A multiplicative coset
+      of a 2-power subgroup is a single, maximally structured point in that
+      probability space, and it is exactly the point the union bound cannot
+      reach.  NOTHING HERE APPLIES TO THE PRIZE'S DOMAINS. ***  This is the same
+      wall as [LMS25] (see its §7 and yz26_*.txt §7(iii)).
+  L2. COMBINATORIAL, NOT ALGORITHMIC.  No efficient decoder is given or claimed.
+      Requirement (2) of [CGHLL26] A.5 is combinatorial, so this suffices there;
+      an algorithmic claim would not follow.
+  L3. THE FIELD-SIZE CONSTANT IS 2^{10L/ε} — for the deployed regime
+      (ρ = 1/2, ε = 0.06 as in S-two Table 6, L ≈ 2^16) this is astronomically
+      larger than 2^{31} or 2^{124}.  *** DO NOT QUOTE "LINEAR ALPHABET SIZE"
+      AS THOUGH IT MEANS "SMALL FIELD": q >= n + k·2^{10L/ε} is linear in n with
+      a constant exponential in L/ε.  It is asymptotically optimal and
+      practically enormous. ***
+  L4. Only list-DECODING (and average-radius).  Curve-/line-decodability, which
+      is what a proximity gap needs, is [GG25]'s contribution; this paper is the
+      list-size input to [GG25]'s bootstrapping (see [CGHLL26] Lemma 8's proof).
+  L5. List-RECOVERY is not covered; [LMS25] Thm 3.8 only bounds that threshold
+      from above, and [LMS25] §1.4.1 lists it as open.
+
+--------------------------------------------------------------------------------
+6. RELATION TO THE_PROOF
+--------------------------------------------------------------------------------
+  R1. *** THIS IS THE PAPER THE "BOLSTERED HOPE" IN [CGHLL26] A.5 POINTS AT, AND
+      ITS L1 IS THE REASON THE HOPE IS ONLY A HOPE.  S-two writes: "This hope is
+      bolstered by the recent progress on random codes, which shows that most
+      codes in fact are list- and curve-decodable up to list-decoding capacity."
+      MOST codes.  The prize's codes are ONE code per parameter set, chosen for
+      structure.  A paper making a claim about smooth domains should state this
+      gap explicitly and in its own favour: the random-code results say nothing
+      about the smooth case, in either direction. ***
+  R2. THE AGREEMENT HYPERGRAPH IS A CENSUS OBJECT, AND LEMMA 2.3 IS A CENSUS
+      ARGUMENT: a distance hypothesis is converted into a counting inequality
+      (Σ_e wt(e) >= Lk) and then into a connectivity property.  If §9's
+      staircase census counts agreement configurations, Def 2.1 + Lemma 2.3 is
+      the cleanest published statement of the same move, and the vocabulary
+      (vertices = codewords, hyperedges = coordinates, weight = |e|-1) is worth
+      adopting or at least dictionary-mapping.
+  R3. THE RIM (Def 2.6) IS A STRUCTURED SYMBOLIC MATRIX WHOSE FULL-COLUMN-RANK
+      AT RANDOM α IS THE WHOLE GAME.  Compare [YZ26]'s witness matrix and its
+      rank-reduction lemma: same currency (rank of a matrix built from the
+      agreement pattern), different route to controlling it (Schwartz–Zippel over
+      random evaluation points here; rank reduction there).  *** THREE
+      INDEPENDENT FRAMEWORKS — RIM, WITNESS MATRIX, LOCAL PROFILE — ALL REDUCE
+      THE PROBLEM TO A RANK/DIMENSION COUNT ON AN AGREEMENT PATTERN.  THAT IS A
+      GOOD PARAGRAPH FOR THE PAPER'S RELATED-WORK SECTION. ***
+  R4. §5's LEMMAS 5.1–5.3 GIVE THE CLEANEST STATEMENT OF WHY CHARACTERISTIC 2 IS
+      DIFFERENT: a subspace polynomial is supported on powers of two, hence
+      F_2-linear, hence differences of subspace polynomials are automatically
+      low-degree.  In a prime field NOTHING plays this role, which is precisely
+      [CGHLL26] A.5's "absence of (non-trivial) additive subspaces".  *** IF
+      THE_PROOF §3's ANTICHAIN THESIS IS TO BE COMPARED WITH THE CHAR-2 CASE,
+      LEMMA 5.1 IS THE ONE-LINE FOIL. ***
+  R5. PROPOSITION 1.5 IS A PUBLISHED "ALL RS CODES OF THIS SHAPE FAIL" RESULT,
+      not a "some random code fails" result.  If the paper wants a precedent for
+      a UNIVERSALLY QUANTIFIED negative statement about structured RS codes at a
+      given rate and length, this is it — and its hypothesis (q = 2^m, n >=
+      4δ^{0.99}q) makes clear how much structure it needs.
+  R6. L3 IS AN ACTION ITEM FOR ANY PARAMETER TABLE.  "Linear alphabet size" is
+      a statement about the n-dependence only.  At S-two's ε ≈ 0.06 the constant
+      2^{10L/ε} is not a field anyone instantiates.  Say so when citing.
+
+--------------------------------------------------------------------------------
+7. CROSS-REFERENCES
+--------------------------------------------------------------------------------
+  st20_generalized_singleton_bound.txt   (intersection matrices; the bound)
+  random_rs_reaches_capacity.txt         ([BGM23] and the exponential-q version)
+  gg25_optimal_proximity_gaps.txt        (curve-decodability; Lemma 5.11)
+  lms25_local_equivalence.txt            (local profiles generalise the RIM;
+                                          Thm 3.4 vs Thm 1.3; Remark 3.5 on
+                                          GM-MDS)
+  cghll26_stwo_whitepaper.txt            (A.5 requirement (2); Lemma 8's proof
+                                          consumes Cor 1.2)
+  bad_words_for_structured_rs.txt        ([BKR10]; see §3 above)
+  bchks25_improved_proximity_gaps.txt    (§5 refines [BKR10] into a CA failure)
+  kkh26_failure_of_proximity_gaps.txt    (the prime-field analogue, at a price)
+  yz26_syndrome_space_approach.txt       (witness matrix vs RIM, §6 R3)

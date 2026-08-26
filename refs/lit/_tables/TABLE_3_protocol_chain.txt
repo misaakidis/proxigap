@@ -1,0 +1,212 @@
+================================================================================
+TABLE 3 — FROM A PROXIMITY-GAP THEOREM TO DEPLOYED SECURITY
+           the dependency chain, with the citation for each link
+================================================================================
+Built from refs/lit/{hab22,fri18,sta21,abf26,bciks20,hlp24,stir24,fs25,cghll26}_*.txt.
+Purpose: any claim about delta* has to travel this chain before it means anything
+operationally.  Each row is a link, its citation, and what it costs.
+
+--------------------------------------------------------------------------------
+THE CHAIN
+--------------------------------------------------------------------------------
+ 1. THE CODE.  RS_k[F,D] with D an FFT DOMAIN — a smooth multiplicative subgroup.
+    WHY SMOOTH: [BBHR18a] needs an FFT domain for a STRICTLY LINEAR prover;
+    [ABF26] Def 2.12 records the same requirement as "quasi-linear FFT encoding".
+    *** THE STRUCTURE IS IMPOSED BY THE PROTOCOL, NOT CHOSEN BY THE CODING
+    THEORIST. ***
+    In an AIR ([Hab22] §5.2): D has |D| = beta |H| with BLOW-UP beta = 1/rho a
+    power of two, k = |H|, so rho = k/n.
+
+ 2. THE FOLD.  [BBHR18a] Protocol 1 / [Hab22] §3.1 / [BCIKS20] Claim 8.1:
+        p_{i-1}(X) = F_0(X^a) + X F_1(X^a) + ... + X^{a-1} F_{a-1}(X^a)
+        p_i(Y)     = F_0(Y) + lambda F_1(Y) + ... + lambda^{a-1} F_{a-1}(Y)
+        D_i = D_{i-1}^a,  ker(pi) = {1, tau, ..., tau^{a-1}}
+    At a = 2: the odd/even split, ker(pi) = {+1,-1}.
+    *** THIS IS THE_PROOF §5's OPERATION AND §4's INVOLUTION TREE. ***
+
+ 3. THE RANDOM LINEAR COMBINATION.  [Hab22] §2: "building random linear
+    combinations is the CORE REDUCTION ARGUMENT in FRI.  While the soundness of
+    it is easily proven in the polynomial model, THIS IS NOT THE CASE FOR DOMAIN
+    EVALUATIONS."
+    *** THIS IS THE GAP CORRELATED AGREEMENT EXISTS TO CLOSE.  It is the reason
+    the coding question is not academic. ***
+
+ 4. THE PROXIMITY-GAP INPUT.  eps_mca(C, delta) — the object of the prize.
+    Below unique decoding: n/|F|, SHARP ([BCIKS20] Thm 1.2, Remark 1.1(c)).
+    Up to Johnson: O_rho(n/(eta^5 |F|)) ([BCHKS25] Thm 1.5/4.6), MCA ([Hab25]).
+    Beyond Johnson: NOTHING PROVED.  ([ABF26] Table 1 row 4 is the attack side.)
+
+ 5. FRI SOUNDNESS.  [BCIKS20] Thm 8.3 (batched FRI): acceptance > eps_C + alpha^s
+    implies correlated agreement of density alpha.  Needs the WEIGHTED versions
+    (§7, Thms 7.1-7.4) for round-by-round accounting.
+    FULL FORM: [Hab22] Theorem 2, with
+      eps = (L - 1/2)((m+1/2)^7/(3 sqrt(rho)^3))|D_0|^2/|F|
+            + (2m+1)(|D_0|+1)(sum_i a_i)/(sqrt(rho)|F|)
+            + (1 - theta)^s
+    split as eps_C (commit phase, the systematic CA error) + eps_Q = (1-theta)^s
+    (query phase).  *** THIS IS THE EQUATION A LARGER delta* ACTS ON. ***
+    *** UPGRADE, AND IT IS RECENT: [BCHKS25] COROLLARY 4.4 gives weighted
+    correlated agreement in "a SIMPLER FORM than stated by [BCI+20, Theorem 7.2],
+    and WITH NO RESTRICTION ON THE WEIGHTS", and its error bound "REPLACES THE
+    O(n^2)-BOUND FROM [BCI+20], USED IN ANY ROUND-BY-ROUND ANALYSIS OF FRI IN THE
+    LIST-DECODING REGIME ... YIELDING SIGNIFICANTLY SMALLER SOUNDNESS ERRORS."
+    Its engine is [BCHKS25] Thm 4.3 (CA with GIVEN agreement sets).  USE Cor 4.4's
+    FORM FOR ANY DEPLOYED-PARAMETER CLAIM. ***
+    For BaseFold-shaped protocols the relevant statement is [BCHKS25] Thm 4.5
+    (weighted CA for SUBSPACES); WHIR and FRI-Binius need its non-linear
+    generalisation, per [Hab24].
+    [BBHR18a]'s own analysis: negligible ADDITIVE soundness loss per round only
+    BELOW UNIQUE DECODING; above it the loss was multiplicative, which is why
+    §§7-8 of [BCIKS20] had to be built.
+
+ 6. FRI AS A POLYNOMIAL COMMITMENT SCHEME.  [Hab22] §4.  Beyond unique decoding
+    the committed object is a LIST, not a polynomial: L <= 1/(2 eta rho+) by
+    Guruswami-Sudan.  [KPV19]'s list-PCS model is, per [Hab22] §4.2, "NOT STRONG
+    ENOUGH TO CAPTURE CORRELATED AGREEMENT, and as a consequence soundness error
+    bounds are too coarse."
+
+ 7. DEEP-ALI.  [BGKS20]; [Hab22] §5.1.  Algebraic identities on Omega become
+    proximity of the quotient h = P(X, p_1..p_N)/v_Omega.  THE DEEP MOVE: sample
+    z OUTSIDE D, take claimed values v_i, check the identity at X = z, and prove
+    proximity of the POINT-EVALUATION QUOTIENTS (f_i(x) - v_i)/(x - z).
+    *** THE SAME QUOTIENT DEVICE THE ATTACK LITERATURE USES — [Sta21] §5.9.1's
+    (f(x)-alpha)/x, [BCHKS25] §6.2's (c(x)-z)/(x-alpha) and §8.3's, and
+    [KKH26] App. A's coset version 1/(x^m - z^m). ***
+
+ 8. AIR SATISFIABILITY.  [Hab22] §5.2.  An AIR over an FFT domain H with
+    generator g: each x in H carries a row (g_1(x),...,g_w(x)); constraints
+    P_1..P_C in F[X_1..X_w, Y_1..Y_w] imposed on cosets a_i H_i:
+        P_i(x, g_1(x),..,g_w(x), g_1(gx),..,g_w(gx)) = 0  for all x in a_i H_i.
+    Equivalently (Plonk-style, [Hab22] (15)-(16)):
+        s_i(X) P_i(...) = 0 mod v_H(X),   s_i(X) = v_H(X)/v_{a_i H_i}(X)
+    with s_i the SELECTOR polynomial.  AIR DEGREE d = max_i deg P_i.
+
+ 9. SOUNDNESS BOOSTING.  [Hab22] §5.3.  EXTENSION FIELDS (replace |F| by |F_e|;
+    cost: all FRI quotients computed over F_e) or MORE CHALLENGES
+    (eps_1 = (L+ C/|F|)^{N_lambda}, eps_2 = ((L+ d (k+-1) + (k-1))/|F\(D∪H)|)^{N_z}).
+    *** "RESAMPLING OF FRI CHALLENGES WOULD INCREASE THE PROOF SIZE TOO MUCH.
+    HENCE FOR FRI EXTENSION FIELD SAMPLING IS PREFERABLE." ***
+    ===> THIS IS WHY DEPLOYED FIELDS ARE EXTENSIONS OF SMALL BASE FIELDS,
+    ===> AND THEREFORE WHY CASE B OF TABLE 1 (THE BASE-FIELD ELIAS CEILING,
+    ===> [BCFW25] Lemma D.3 + [FS25]) IS THE RELEVANT COLUMN AT DEPLOYED
+    ===> PARAMETERS.  THE SCOPE ARGUMENT AND THE CEILING ARGUMENT ARE ONE.
+
+10. FIAT-SHAMIR AND GRINDING.  [Sta21] §5.10.  Blake2s as the random oracle
+    [BCS16]; digest >= 2 lambda.  GRINDING: zeta leading zero bits on the
+    challenge, applied ONLY before FRI query selection, adding zeta bits there.
+        total = eps_0 + (1-eps_0) 2^{-zeta} eps_1,
+        lambda >= min{ -log_2 eps_0, zeta - log_2 eps_1 } - 1.
+
+11. THE DEPLOYED NUMBER.  [Sta21] (19): lambda >= min{zeta + R s, log_2|K|} - 1
+    under Conjecture 1, whose conjectured attack probability is 1/|F| + rho^t.
+    *** [BCHKS25] LEMMA 8.4 BEATS THAT CONJECTURE: 1/(2n) + (1 - gamma_q)^t. ***
+    Current-generation parameters: [ABF26] §6.4 (sextic KoalaBear, k = 2^20,
+    rho = 1/2, t = 128 — "at most 64 bits of provable security where 128 are
+    wanted"); [CGHLL26] S-two (p = 2^31 - 1, CIRCLE domain).
+
+--------------------------------------------------------------------------------
+WHERE THE CHAIN BREAKS, AND WHO SAYS SO
+--------------------------------------------------------------------------------
+  * LINK 4 IS THE ONLY MISSING ONE.  [Hab22] §5.4: "The conjectured soundness
+    error for FRI alone (Conjecture 1) is NOT GOOD ENOUGH to argue the security
+    of DEEP-ALI beyond the Guruswami-Sudan list decoding bound."  The only route
+    offered was [BGKS20] Conjecture 21 (list size (|D|/eta)^{C_rho}) — *** WHICH
+    IS NOW FALSE ([CS25] §3.1 via Elias; [KKH26] Thm 1 Item 1 constructively). ***
+  * [Hab22] §5.4's closing observation on practice: "practitioners seem to AVOID
+    this conjecture.  The ethSTARK documentation takes a TOY PROTOCOL as a
+    representative for the entire DEEP-ALI of AIR, whereas the Plonky2 writeup
+    only SKETCHES soundness in the polynomial oracle model, WITH NO REFERENCE TO
+    LIST BOUNDS."
+  * SO: THE PRIZE IS THE ONE UNPROVED LINK IN AN OTHERWISE COMPLETE CHAIN FROM
+    CODING THEORY TO A DEPLOYED SECURITY NUMBER.  That is the strongest possible
+    motivation paragraph, and every step of it is citable.
+
+--------------------------------------------------------------------------------
+UPDATE (2026-08-26) — THE TOP RUNG IS NOW SOURCED, AND IT CARRIES TWO CAVEATS
+--------------------------------------------------------------------------------
+  THE TOP RUNG, WITH CITATIONS.  What was written above as "link 11, the deployed
+  number" is precisely:
+      proximity gap / MCA bound
+        ⟹ per-round ROUND-BY-ROUND soundness error ε_i
+           [CMS19] Def 8.4 (state function Def 8.3; knowledge error Def 8.5)
+        ⟹ state-restoration soundness  [BCS16] §1.3.3
+        ⟹ BCS-transformed NIROP soundness  [BCS16] Thm 1.2:
+               s_sr(x, m) + O(m^2 · 2^{-λ}),  "tight up to small factors"
+           with explicit constants as [CGHLL26] Thm 22:
+               ε(T) <= (T + R)·max_i ε_i  +  3(T^2 + 1)/2^λ                (89)
+        ⟹ σ bits iff  ε(T)/T <= 2^{-σ}                                     (90)
+  See bcs16_cms19_cch18_the_transform_layer.txt.
+
+  CAVEAT A — IT IS A MAXIMUM, NOT A SUM.  [CGHLL26] §5.4: "the overall soundness
+  error is THE MAXIMUM OF THE ROUND ERRORS, rather than the stated union bound.
+  Intuitively, the maximum stands for the WEAKEST LINK in the chain of
+  reductions, and this is the only round the attacker needs to break."
+  *** A CONSTRUCTION THAT WORSENS ONE ROUND'S ε_i TO THE LEVEL OF THE CURRENT MAX
+  COSTS NOTHING; ONE THAT PUSHES A SINGLE ROUND ABOVE THE MAX SETS THE WHOLE
+  SYSTEM'S SECURITY.  ANY CLAIM ABOUT δ* MUST NAME ITS ROUND AND COMPARE AGAINST
+  THE MAX. ***
+  AND GRINDING IS ALREADY INSIDE THE MODEL: [CGHLL26] §5.3, "salts do not affect
+  Theorem 22, since the BCS state-restoration analysis PRESUMES THEM PER DEFAULT."
+
+  CAVEAT B — THE WHOLE RUNG IS IN THE RANDOM ORACLE MODEL, AND THAT MODEL NOW HAS
+  A COUNTEREXAMPLE AGAINST A DEPLOYED PROTOCOL.  [KRS25] breaks Fiat–Shamir for
+  the standard GKR + multilinear-PCS argument — the first such break of a
+  protocol not designed to fail — and [CGHLL26] §5.4 concedes: "it is hard to
+  reason that certain circuits are not hiding the logic of the Fiat–Shamir round,
+  in particular for universal circuits", adding that "it is currently unknown if
+  the attack on GKR generalizes to proof systems which commit the entire
+  computation trace."  *** THE RBR BOUNDS ε_i ARE UNTOUCHED.  WHAT FAILS IS THE
+  STEP FROM {ε_i} TO A NON-INTERACTIVE BIT COUNT ONCE THE ORACLE IS INSTANTIATED.
+  Say it in one sentence and cite krs25_fiat_shamir_attack_gkr.txt. ***
+
+  CAVEAT C — POST-QUANTUM IS QUADRATIC, NOT LINEAR.  [CMS19] Thm 8.6: soundness
+  error O(t^2·ε + t^3/2^λ) against quantum attackers, where the classical bound is
+  linear in T.  [CGHLL26] defers QROM analysis to a future version.  DO NOT CARRY
+  A CLASSICAL σ ACROSS.
+
+  LINK 5 UPGRADED.  The weighted correlated agreement theorem feeding FRI's RBR
+  analysis now has two better sources than [BCIKS20]'s: [BCHKS25] Cor 4.4
+  (replacing the O(n^2) bound) and [CGHLL26] Thm 29 (a one-line derivation from
+  set-specific CA, "in a simpler form than therein, and WITH NO RESTRICTION ON THE
+  WEIGHTS").
+
+  LINK 11 QUANTIFIED FOR THE CURRENT GENERATION.  [CGHLL26] §5.5: λ = 100 bits
+  PER QUERY under (90), <=26 bits of grinding, log2|F| = 124 (QM31), so 2^-128 is
+  UNREACHABLE IN ONE SHOT in the deployed system.  Proven-Johnson vs conjectured-
+  Elias: 694 kiB vs 386 kiB (n = 2^20, ρ = 2^-3) and 6.54 MiB vs 3.60 MiB
+  (n = 2^26, ρ = 2^-1); the modern conjectures are priced at 0.83β–0.91β bits per
+  query against the legacy β.  [Hab22] §3.5 is the same ledger four years earlier
+  and in a different field — the two together are the longitudinal view.
+
+--------------------------------------------------------------------------------
+THE OTHER LEVERS ON THE SAME BUDGET (so the motivation stays honest)
+--------------------------------------------------------------------------------
+  Argument size ~ O(t lambda log n) with (1-delta)^t <= 2^{-lambda} ([FS25] §1).
+  RAISE delta            <- the prize.  [ABF26] §6.4: worth ~2x.
+  LOWER THE TESTED RATE  <- [ACFY24a] STIR: query complexity
+                            O(log d + lambda log log d) vs FRI's O(lambda log d);
+                            1.25x-2.46x argument size in practice.
+  BIGGER ALPHABET        <- folded RS reaches capacity ([GG25] Thm 1.2), but
+                            [ABF26] Table 9's size column shows the alphabet
+                            growth eats the gain, and [BCDZ26] Thm 1.11 says the
+                            s = O(1/eta^2) dependence is inherent.
+  GRINDING               <- [Sta21] §5.10: zeta free bits at the last step.
+  *** STIR ALREADY DELIVERS A COMPARABLE FACTOR BY A DIFFERENT ROUTE, AND THE
+  TWO COMPOSE.  A motivation paragraph that does not say so will read as
+  overclaiming to anyone who works on these protocols. ***
+
+--------------------------------------------------------------------------------
+DOMAIN CAVEAT — WHICH SYSTEMS A SMOOTH-DOMAIN THEOREM ACTUALLY COVERS
+--------------------------------------------------------------------------------
+  ethSTARK [Sta21]        base field ~2^61, D a multiplicative group.  COVERED.
+  WHIR-style [ABF26] §6.4 sextic KoalaBear, L subset B smooth.  COVERED, but the
+                          BASE-FIELD ceiling applies (Table 1 Case B).
+  S-two [CGHLL26]         p = 2^31 - 1, CIRCLE curve of size p+1.  *** NOT a
+                          2-power multiplicative coset — [ABF26] Def 2.12 does
+                          not literally apply. ***
+  BUT [HLP24] Appendix A "cites the celebrated correlated agreement theorem for
+  Reed-Solomon codes [BSCI+20] and explains how it is TAKEN OVER TO CIRCLE
+  CODES".  So the transfer is routine for this class of theorem — it has been
+  done once, for CA, and would need redoing for anything new.
+  *** THE HONEST SENTENCE IS "applies after an Appendix-A-style transfer", NOT
+  "does not apply". ***

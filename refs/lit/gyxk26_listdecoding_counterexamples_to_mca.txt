@@ -1,0 +1,190 @@
+================================================================================
+[GYXK26]  Gao, Yang, Xu, Kan — LIST-DECODING COUNTEREXAMPLES YIELD LOWER BOUNDS
+          ON MUTUAL CORRELATED AGREEMENT ERROR
+================================================================================
+TIER 1 — Spine A.
+ROLE    *** THE CONVERSE OF [GCXK25], BY AN OVERLAPPING TEAM: list-decoding
+        counterexamples => MCA ERROR LOWER BOUNDS, CONSTRUCTIVELY, with an
+        explicit witness pair.  It is the most recent statement of the
+        list-to-MCA link and it is the one that runs in the ATTACK direction. ***
+        *** IT IS LOCAL IN THIS REPOSITORY, WAS UNDIGESTED, AND DOES NOT APPEAR
+        IN LANDING.md AT ALL. ***  Found in the Phase 4 shelf sweep.
+STATUS  Abstract, §1, §1.1, §1.2 (the full method), §1.3 (related work),
+        Theorems 1-2 and Corollary 1 read.  §§2+ formal proofs not read.
+LOCAL   refs/gyxk_2607.10572.pdf   (arXiv:2607.10572v1 [cs.IT], 12 July 2026)
+        Fudan University + Shanghai Engineering Research Center of Blockchain.
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{GYXK26,
+  author = {Yiwen Gao and Hong Yang and Yang Xu and Haibin Kan},
+  title  = {List-Decoding Counterexamples Yield Lower Bounds on Mutual
+            Correlated Agreement Error},
+  howpublished = {arXiv:2607.10572}, year = {2026}, month = jul,
+}
+Gao, Xu and Kan are three of the four authors of [GCXK25] (2025/870), which
+proves the OPPOSITE implication (list-decodability => proximity gaps + MCA).
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+"We show CONSTRUCTIVELY that list-decoding counterexamples yield lower bounds on
+the mutual correlated agreement error.  Given an explicit counterexample to the
+(p,L)-list-decodability of a linear code over F_q, we construct a related code C'
+of the same length and dimension such that
+    err_MCA(C', p) >= (1/q) ceil( (L+1)q / (q+L) ),
+WHILE DECREASING ITS MINIMUM DISTANCE BY AT MOST ONE.  The construction also
+produces AN EXPLICIT PAIR OF WORDS WITNESSING THIS ERROR."
+
+THEOREM 1 (core).  Let C subset F_q^n be linear of dimension k with generator
+matrix G.  If n > k, C is NOT (p,L)-list-decodable, and p < Delta(C) - 1/n, then
+there is a linear C' subset F_q^n of dimension k with
+    Delta(C')  >=  Delta(C) - 1/n,     and
+    err_MCA(C', p)  >=  (1/q) ceil( (L+1) q / (q + L) ).
+Moreover, GIVEN a received word and L+1 nearby codewords witnessing the failure
+of (p,L)-list-decodability, the construction EXPLICITLY produces both C' and a
+witnessing pair of words.
+FURTHERMORE, if  union_{c in C, wt(c) = d_min(C)} supp(c)  !=  [n]
+(i.e. some coordinate is missed by every minimum-weight codeword's support),
+then C' can be chosen with  Delta(C') >= Delta(C)  — NO DISTANCE LOSS AT ALL.
+
+THEOREM 2 (STRUCTURE-PRESERVING VERSION).  Let Omega be a finite index set,
+|Omega| = N, and v : Omega -> F_q^k a COLUMN MAP.  Assume there is lambda with
+    |{ omega in Omega : u . v(omega)^T = 0 }|  <=  lambda   for every nonzero u in F_q^k.
+Let C be k-dimensional with n > k and a full-row-rank generator matrix
+G = [v(omega_1) | ... | v(omega_n)] for distinct omega_i.  If C is not
+(p,L)-list-decodable and p < Delta(C) - 1/n, then there is a k-dimensional C'
+with generator columns G' = [v(omega'_1) | ... | v(omega'_n)] for distinct
+omega'_i, such that
+    *** |{omega_1..omega_n} ∩ {omega'_1..omega'_n}|  >=  n - 1 ***
+    (AT MOST ONE COORDINATE INDEX CHANGES — C' STAYS IN THE SAME INDEXED FAMILY),
+    Delta(C') >= Delta(C) - 1/n,   and
+    err_MCA(C', p)  >=  (1/q) ceil( (L+1) N / (N + L lambda) ).
+
+COROLLARY 1 (AG EVALUATION CODES).  F/F_q a function field, G a divisor,
+D = P_1 + ... + P_n distinct rational places disjoint from supp(G).  If
+deg G < n, n > l(G), C_L(D,G) is not (p,L)-list-decodable, and
+p < Delta(C_L(D,G)) - 1/n, then with
+P := {P : deg P = 1, P not in supp(G)} and N := |P|, there are an index j and a
+place P in P \ supp(D - P_j) such that D' = D - P_j + P gives
+    err_MCA( C_L(D',G), p )  >=  (1/q) ceil( (L+1) N / (N + L deg G) ).
+*** THE REED-SOLOMON CONCLUSION IS THE VANDERMONDE-COLUMN SPECIALIZATION OF
+THEOREM 2 (Omega = the evaluation points, v the Vandermonde column, lambda = k-1
+since a nonzero degree-<k polynomial has at most k-1 roots). ***
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY — §1.2 READ IN FULL  [ACTION ITEM C11, DISCHARGED]
+--------------------------------------------------------------------------------
+THE APPEND-ONLY ARGUMENT (the source of the bound).  A list-decoding
+counterexample gives a word with L+1 nearby codewords P_1, ..., P_{L+1}.  Adjoin
+a NEW evaluation point x_0 as an extra coordinate, chosen so that pi_1 is ZERO on
+the existing agreement set A_i but NONZERO at x_0.  Then:
+    "This is a NEWLY GENERATED AGREEMENT: the pair (pi_0, pi_1) has the original
+    correlated agreement on A_i, but it does NOT have correlated agreement on
+    A_i ∪ {x_0}, because pi_1 is zero on A_i but nonzero at x_0.  Thus the scalar
+    alpha_i = P_i(x_0) is a BAD COMBINING POINT."
+*** THAT IS EXACTLY THE EVENT [ABF26] Def 4.3 MEASURES: an agreement set on which
+the combination lies in the code but the PAIR does not. ***
+
+THE COLLISION-AWARE AVERAGING STEP (where the ceil(...) comes from).  Different
+P_i may give the same combining point, so x_0 is chosen by averaging: any pair
+P_i, P_j can agree at only a limited number of field elements, because P_i - P_j
+is a nonzero polynomial of degree at most k-1.  Averaging over x_0 in F_q yields
+a point at which P_1(x_0), ..., P_{L+1}(x_0) contain at least
+    *** ceil( (L+1) q / ( q + L(k-1) ) )  DISTINCT VALUES, ***
+each giving a distinct bad combining point.  "Thus the construction remains
+effective even when collisions occur and DOES NOT REQUIRE ALL L+1 EVALUATIONS TO
+BE DISTINCT."
+  (Theorem 1's stated bound (1/q)ceil((L+1)q/(q+L)) is this with k-1 replaced by
+  the general linear-algebraic collision count; Theorem 2's
+  (1/q)ceil((L+1)N/(N + L lambda)) is the same expression with the index set's
+  size N and its collision bound lambda.  For AG codes lambda = deg G, "supplied
+  by the fact that a nonzero function in the relevant Riemann-Roch space has at
+  most deg G rational zeros"; for RS, lambda = k-1.)
+
+THE PUNCTURE-AND-APPEND PROCEDURE (how the block length is preserved).  Appending
+x_0 increases the block length by one.  To keep it fixed: choose x_0 by the
+averaging argument; if x_0 in S, puncture that point, otherwise puncture ANY
+point of S.  Either way one obtains a domain S'' not containing x_0, and "the
+same list-decoding counterexample SURVIVES this puncturing step with only the
+expected rescaling of the relative distance parameter".  Then append x_0 and
+apply the append-only construction to S' = S'' ∪ {x_0}.
+*** HENCE "the final Reed-Solomon code has the SAME BLOCK LENGTH as the original
+one and DIFFERS FROM IT IN AT MOST ONE EVALUATION POINT." ***
+The structured version (Thm 2) is the same pattern with field elements replaced
+by an index set Omega and evaluation columns by a map v : Omega -> F_q^k; the
+averaging step only needs a collision bound for the indices on which two messages
+evaluate equally.
+
+--------------------------------------------------------------------------------
+3b. §1.3 — HOW IT DIFFERS FROM [BCHKS25] Thm 1.9 AND [CS25] Thm 2
+--------------------------------------------------------------------------------
+The paper states the distinction itself, and it is worth quoting because it names
+the technique the other two share:
+    "[Ben+25, Theorem 1.9] and [CS25, Theorem 2] INDEPENDENTLY derive lower
+    bounds on the correlated agreement error for Reed-Solomon codes from
+    list-decoding counterexamples.  More precisely, they show that sufficiently
+    strong correlated agreement for RS(S,k) implies list decodability of
+    RS(S,k+1) with an explicit list-size bound.
+    *** Their arguments use DIVISION BY X - beta, a Reed-Solomon-specific
+    operation that produces the shift from degree k to degree k+1.  Our
+    construction instead APPENDS A COORDINATE, allowing it to apply to ARBITRARY
+    LINEAR CODES and to lower-bound MUTUAL correlated agreement error, BUT
+    WITHOUT THIS DEGREE SHIFT. *** "
+So the three results are: two RS-specific ones via quotienting, and one
+general-linear one via coordinate surgery.  The trade is generality (any linear
+code, and MCA rather than CA) against the loss of the k -> k+1 shift.
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** IT PERTURBS THE CODE.  The bound is for C', not for C.  In the RS
+      setting that means A DIFFERENT EVALUATION SET — one point swapped.  A
+      SMOOTH DOMAIN IS A MULTIPLICATIVE COSET OF A 2-POWER SUBGROUP; swapping one
+      point DESTROYS SMOOTHNESS.  So Theorem 2 does NOT directly give a bound for
+      the prize's code, and the paper does not claim it does. ***
+  L2. The error bound (1/q) ceil((L+1)q/(q+L)) is of order L/q for L << q — i.e.
+      the same shape as the trivial list-to-error transfer.  It is a CONSTRUCTIVE
+      and STRUCTURE-PRESERVING statement, not a quantitatively new one.
+  L3. It needs an EXPLICIT counterexample to (p,L)-list-decodability as input.
+      For smooth-domain RS the available explicit counterexamples are [KKH26]'s,
+      which live at capacity - Theta(1/log n) with |F| = poly(n).
+  L4. §§2 onward (the formal proofs and the AG specialisation details) not read
+      here; §1.2's method description IS read and is complete enough to
+      reconstruct the argument.
+  L5. The averaging bound ceil((L+1)q/(q + L(k-1))) is ~ (L+1)/(1 + Lk/q), so it
+      degrades once L k approaches q — i.e. the construction wants a LARGE FIELD
+      relative to (list size) x (dimension).  At the prize's k = 2^20 and
+      |F| < 2^256 that is comfortable, but it should be checked before use.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * *** IT COMPLETES THE IMPLICATION SQUARE, AND THE RELATED-WORK SECTION SHOULD
+    NOW SHOW ALL FOUR ARROWS:
+        list-decodable          => MCA (sqrt loss)      [GCXK25] Thm 3
+        NOT list-decodable      => MCA error bound      [GYXK26] Thms 1-2   <-- NEW
+        CA small               => list bound            [BCHKS25] Thm 1.9, [CS25] Thm 2
+        list-decodable         =/=> CA tightly          [BGKS20] Lemma 3.3
+    THE_PROOF §11 item 4 sits inside this square, and [GYXK26] is the arrow that
+    says the ATTACK side transfers too — which is what "the attack transfers
+    verbatim" in item 4 is claiming.  Cite it there. ***
+  * *** L1 IS ALSO THE OPPORTUNITY. ***  Theorem 2's structure-preserving
+    machinery is parameterised by the collision bound lambda for the column map
+    v : Omega -> F_q^k.  For RS, lambda = k-1.  The theorem changes ONE index.
+    THE_PROOF's setting is a 2-power multiplicative coset, where changing one
+    index leaves the family — so the natural question the paper can pose (or
+    answer) is whether a SMOOTHNESS-PRESERVING version exists: an analogue of
+    Theorem 2 whose perturbation stays inside the smooth-domain family.  *** That
+    is a well-posed, publishable question that this paper's framework raises and
+    does not settle, and THE_PROOF's machinery (the carry tree, the fold) is
+    exactly the kind of structure that would answer it. ***
+  * The paper's own §1 landscape paragraph is a compact, independent, July-2026
+    summary of the field — useful as a cross-check on LANDING.md's §§5-6, and it
+    cites [YZ26] (a syndrome-space approach for random linear codes) which
+    LANDING.md does not have.  *** TRACK DOWN [YZ26]. ***
+  * A witness pair produced CONSTRUCTIVELY, with an explicit code, is the same
+    deliverable shape as R524's.  If the paper's attack half is presented as
+    "explicit pair + explicit certificate", this is the nearest published
+    comparison for that FORM (as [KKH26] is for the CONSTRUCTION).

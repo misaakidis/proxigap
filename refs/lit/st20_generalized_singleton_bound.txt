@@ -1,0 +1,70 @@
+================================================================================
+[ST20] Shangguan, Tamo — COMBINATORIAL LIST-DECODING OF REED-SOLOMON CODES BEYOND
+       THE JOHNSON RADIUS   (+ [BDG24], [AGL23]: the alphabet price)
+================================================================================
+TIER 2 — Spine A, list-decoding ring.
+ROLE    *** THE GENERALIZED SINGLETON BOUND — the hard combinatorial ceiling on
+        (radius, list size) for ANY linear code, and therefore the frame in which
+        every capacity-approaching result is stated. ***
+
+BIB
+  @inproceedings{ST20,
+    author = {Chong Shangguan and Itzhak Tamo},
+    title  = {Combinatorial list-decoding of {Reed--Solomon} codes beyond the
+              {Johnson} radius},
+    booktitle = {STOC 2020}, pages = {538--551}, year = {2020},
+  }
+  Journal version, RETITLED: "Generalized Singleton Bound and List-Decoding
+  Reed-Solomon Codes Beyond the Johnson Radius", SIAM J. Comput. 52 (2023) 684-717.
+  @article{BDG24,
+    author = {Joshua Brakensiek and Manik Dhar and Sivakanth Gopi},
+    title  = {Improved Field Size Bounds for Higher Order {MDS} Codes},
+    journal = {IEEE Trans. Inform. Theory}, volume = {70}, pages = {6950--6960},
+    year = {2024},
+  }
+  @misc{AGL23,
+    author = {Omar Alrabiah and Venkatesan Guruswami and Ray Li},
+    title  = {Randomly punctured {Reed--Solomon} codes achieve list-decoding
+              capacity over linear-sized fields},
+    howpublished = {arXiv:2308.13424}, year = {2023},
+  }
+
+THE STATEMENTS
+  THEOREM ([ST20] Thm 1.2 = [ABF26] Thm 3.9 — GENERALIZED SINGLETON).  For linear
+  C : F^k -> F^n of rate rho, if |Lambda(C,delta)| <= l then
+      |C| <= |F|^{n - floor( ((l+1)/l) delta n )},   consequently
+      *** delta  <=  (l/(l+1)) (1 - rho). ***
+  At l = 1 this is ordinary Singleton (unique decoding at (1-rho)/2); as l -> inf
+  it approaches capacity 1-rho.  It is the exact trade-off between list size and
+  radius, and every "capacity-achieving" claim is a claim about approaching it.
+  [ST20] also CONJECTURED that generic RS codes attain it — resolved by [BGM23].
+
+  THEOREM ([BDG24]; [AGL23]; = [ABF26] Thm 3.10).  For constants l >= 2,
+  rho in (0,1) there is alpha_{l,rho} such that for any eta > 0 and
+  n >= Omega_{l,rho}(1/eta), any rate-rho code with
+  |Lambda(C, (l/(l+1))(1-rho-eta))| <= l has
+      *** |Sigma|  >=  2^{alpha_{l,rho}/eta}. ***
+  I.e. HITTING THE GENERALIZED SINGLETON BOUND EXACTLY REQUIRES AN EXPONENTIAL
+  ALPHABET.  This is the price that makes "capacity with small alphabet" hard,
+  and the reason [AGL24]'s linear-sized-field result is a headline.
+
+LIMITATIONS
+  L1. The generalized Singleton bound is an UPPER bound on the radius given a
+      list size.  It says nothing about which codes attain it, and nothing about
+      the regime where the list is allowed to be large but sub-|F|.
+  L2. It is a bound for LINEAR codes.
+  L3. [BDG24]/[AGL23]'s alphabet lower bound is asymptotic in 1/eta.
+
+RELATION TO THE_PROOF
+  * *** IT IS THE RIGHT FRAME FOR THE LIST HALF (§11 item 4). ***  The Grand
+    List-Decoding Challenge asks for the largest delta with
+    |Lambda(C^{=m},delta)| <= eps*|F|, i.e. l ~ eps*|F| = 2^{log_2|F| - 128}.
+    Plugging that l into delta <= (l/(l+1))(1-rho) gives a ceiling of essentially
+    (1-rho)(1 - 2^{-(log_2|F|-128)}) — utterly non-binding at the prize's
+    parameters.  *** SO THE GENERALIZED SINGLETON BOUND IS *NOT* WHAT CONSTRAINS
+    THE PRIZE; THE ELIAS COUNT IS.  Saying that explicitly saves the reader a
+    wrong guess, since Singleton is the bound they will reach for first. ***
+  * Thm 3.10's exponential-alphabet price is the reason folded RS (alphabet
+    F^s, s ~ 1/eta^2) is not a free win, and it is what [ABF26] §7.4 and
+    [BCDZ26] Thm 1.11 develop.  Cite it when explaining why the prize is about
+    the UNFOLDED code.

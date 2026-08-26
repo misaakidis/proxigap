@@ -1,0 +1,53 @@
+================================================================================
+[BKS18]  Ben-Sasson, Kopparty, Saraf — WORST-CASE TO AVERAGE CASE REDUCTIONS FOR
+         THE DISTANCE TO A CODE
+================================================================================
+TIER 3 — Spine A (second ring).  Cited constantly.
+STATUS  *** NOW LOCAL, 2026-08-26: `_pdf/bks18_worstcase_to_averagecase.pdf`,
+        the LIPIcs/CCC 2018 open-access version (23 pp.), from
+        drops.dagstuhl.de.  The earlier "no local copy" status was wrong —
+        CCC is an open-access venue and the paper was one URL away.
+        NOT YET READ beyond the front matter.  Written from the descriptions in [BGKS20] abstract,
+        [BCIKS20], [Hab25] §2 and [ABF26] Thm 4.11 — all consistent.
+
+BIB
+  @inproceedings{BKS18,
+    author = {Eli Ben-Sasson and Swastik Kopparty and Shubhangi Saraf},
+    title  = {Worst-Case to Average Case Reductions for the Distance to a Code},
+    booktitle = {33rd Computational Complexity Conference (CCC 2018)},
+    year = {2018},
+  }
+  *** [ABF26]'s citation key lists "[BKS18] ... CCS'18"; the venue is CCC 2018,
+  not CCS.  Check before copying the key. ***
+
+WHAT IT DOES
+  The predecessor of [BGKS20]: if some member of an affine space U is delta-far
+  from a linear code V, then most members of U are almost-delta-far — proved up
+  to the "DOUBLE JOHNSON" function delta < 1 - (1-delta_V)^{1/4}.  [BGKS20]
+  raises this to 1.5 Johnson and shows that IS tight.
+
+WHY IT KEEPS BEING CITED
+  * It is the origin of the AFFINE-SPACE formulation that [BCIKS20] Thm 1.6 and
+    everything after inherit.
+  * *** Its collinearity lemma (jointly credited with [AHIV17]) is the FINAL STEP
+    of most correlated-agreement theorems. ***  [Hab25] Lemma 1 states it
+    losslessly and for general linear codes; see hab25_mca_up_to_johnson.txt §5
+    for the full statement and its two-line proof.
+  * [BCIKS20] Remark 1.1(b) cites it for the fact that for SOME field/rate
+    combinations one provably CANNOT reach the Johnson radius with LINEAR-size
+    fields.
+  * [BCHKS25] Thm 1.14 credits [AHIV17]/[RZ18]/[BKS18] jointly for the lossless
+    statement below delta/3.
+
+LIMITATIONS
+  L1. Double Johnson only; superseded on the radius by [BGKS20] and on the RS
+      case by [BCIKS20].
+  L2. Not read here.  Do not quote a numbered statement from it without opening
+      the paper.
+
+RELATION TO THE_PROOF
+  * Only via the collinearity lemma, which is better cited through [Hab25]
+    Lemma 1 (stated cleanly, with proof) or [AHIV17].
+  * Cite [BKS18] in the historical chain sentence: [BKS18] (double Johnson) ->
+    [BGKS20] (1.5 Johnson) -> [BCIKS20] (Johnson, for RS) -> [BCHKS25]/[Hab25]
+    (error refined; MCA).

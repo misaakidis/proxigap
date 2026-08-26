@@ -1,0 +1,106 @@
+================================================================================
+[GCXK25]  Gao, Cai, Xu, Kan — FROM LIST-DECODABILITY TO PROXIMITY GAPS
+================================================================================
+TIER 2 — Spine A.
+ROLE    The black-box reduction: list-decodability => proximity gaps and MCA, for
+        ANY linear code, with no decoding algorithm required.  It is the generic
+        route that [GG25] later beat for subspace-design codes, and it is the
+        direction of implication OPPOSITE to [BCHKS25] Thm 1.9 / [CS25] Thm 2.
+STATUS  Abstract + §1 (§1.1, §1.2 with Theorems 1 and 2) read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-870.pdf
+        Authors: Yiwen Gao, Dongliang Cai, Yang Xu, Haibin Kan (Fudan University)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@misc{GCXK25,
+  author       = {Yiwen Gao and Dongliang Cai and Yang Xu and Haibin Kan},
+  title        = {From List-Decodability to Proximity Gaps},
+  howpublished = {Cryptology ePrint Archive, Paper 2025/870},
+  year         = {2025},
+}
+
+--------------------------------------------------------------------------------
+2. THE WORK
+--------------------------------------------------------------------------------
+"We present a general framework for deriving proximity gaps from the
+list-decodability properties of the underlying linear code."
+MAIN RESULT (abstract): if C subset F_q^n is (p,L)-list-decodable, then the
+probability that a random combination of a batch of t codewords containing a
+delta-far codeword (for delta <= 1 - sqrt(1-p) + eps) remains delta-far from C is
+bounded by  O( t L^2 p n / q  +  t/(eps q) ).
+This also establishes a form of (MUTUAL) CORRELATED AGREEMENT for linear codes,
+"which can be used to strengthen soundness analyses in protocols that rely on
+proximity testing, thereby reducing query complexity and enabling practical
+instantiations over smaller finite fields."
+Applied to RANDOMLY PUNCTURED RS codes and FOLDED RS codes — both known to achieve
+list-decodability up to capacity — it derives LINEAR proximity gaps for these
+families UNDER THE JOHNSON BOUND.
+
+THEOREM 1 (informal: PLAIN COMBINATION).  Let C subset F_q^n be (p,L)
+list-decodable, eps > 0, delta <= 1 - sqrt(1-p) + eps.  Let pi_0,...,pi_t in F_q^n
+with some pi_i satisfying delta(pi_i, C) >= delta.  Then
+    Pr_{alpha_1..alpha_t in F_q}[ delta(pi_0 + alpha_1 pi_1 + ... + alpha_t pi_t, C) < delta ]
+        <  (t/q) * ( L^2 p n + 1/eps ).                                        (1)
+
+THEOREM 2 (informal: TENSOR COMBINATION).  Same hypotheses, pi_1,...,pi_{2^t}:
+    Pr[ delta( <pi_1,...,pi_{2^t}> * (tensor_{i=1}^{t} <1,alpha_i>), c ) < delta ]
+        <  ((2^t - 1)/q) * ( L^2 p n + 1/eps ).                                (2)
+  *** The TENSOR structure is the one that arises in FOLDING-based proximity
+  tests, notably FRI. ***
+The formal, stronger versions are Corollary 3 and Corollary 4.
+
+IN [ABF26]'s NUMBERING — THEOREM 5.1 ([GCXK25] Thm 3, LIST DECODING => MCA):
+for linear C and delta, eta in (0,1), if |Lambda(C,delta)| <= L then
+    *** eps_mca(C, 1 - sqrt(1-delta) + eta)  <=  (L^2 delta n + 1/eta)/|F|. ***
+  Black-box, BUT WITH A SQUARE-ROOT PROXIMITY LOSS delta |-> 1 - sqrt(1-delta);
+  removing the loss cannot be done in general ([ABF26] Thm 5.4 = [BGKS20]
+  Lemma 3.3).
+
+--------------------------------------------------------------------------------
+3. METHODOLOGY
+--------------------------------------------------------------------------------
+"Our method DOES NOT REQUIRE A CONCRETE LIST-DECODING ALGORITHM" — this is the
+central methodological point, and it is what distinguishes the paper from
+[BCIKS20], whose proof runs Berlekamp-Welch / Guruswami-Sudan over F_q(Z).
+The framework converts a list-size bound into a bound on the "BAD-COMBINING
+PROBABILITY": the probability, over the combining coefficients, that a batch
+containing a far word combines to something close.  The Johnson-type loss
+delta <= 1 - sqrt(1-p) + eps enters because the argument goes through a Johnson
+bound on the number of codewords consistent with the combination.
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** THE SQUARE-ROOT PROXIMITY LOSS IS THE WHOLE PROBLEM. ***  Even a
+      capacity list bound (p -> 1-R) only yields proximity gaps at
+      1 - sqrt(1-p) ~ 1 - sqrt(R) — the Johnson radius.  So the reduction cannot
+      by itself carry any code past Johnson.  This is exactly why [GG25] had to
+      introduce line-decodability instead.
+  L2. The bound is QUADRATIC IN THE LIST SIZE L, so it is only useful when L is
+      constant or small-polynomial.
+  L3. Superseded for subspace-design / random families by [GG25], which reaches
+      1 - R for the same families ("the previous best known results for all these
+      codes, due to [GCXK25], only established proximity gaps up to 1 - sqrt(R)").
+  L4. For UNFOLDED RS on an explicit smooth domain there is no list bound beyond
+      Johnson to feed it, so the reduction gives nothing new there.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF.md — and how to use it in the paper
+--------------------------------------------------------------------------------
+  * IT COMPLETES THE LOGICAL PICTURE OF THE TWO CHALLENGES, and the paper's
+    related work should present all three implications together:
+        list decoding  =>  MCA          [GCXK25] Thm 3, with sqrt loss
+        CA  =>  list decoding           [BCHKS25] Thm 1.9
+        CA (small error)  =>  list decoding   [CS25] Thm 2
+        list decoding  =/=>  CA tightly [BGKS20] Lemma 3.3 (char 2, full domain)
+    THE_PROOF §11 open item 4 ("the list-decoding half") sits inside this square.
+    Note in particular that [GCXK25] would deliver the list half FOR FREE ONLY UP
+    TO JOHNSON — so THE_PROOF cannot use it, and must argue the list half
+    directly.  SAYING THIS EXPLICITLY PRE-EMPTS THE OBVIOUS REVIEWER SUGGESTION
+    ("why not just invoke [GCXK25]?").
+  * ITS TENSOR-COMBINATION THEOREM (Thm 2) IS THE RIGHT CITATION FOR FRI-STYLE
+    FOLDED BATCHING, which is the operational context of THE_PROOF §5's fold.
+  * The "no decoding algorithm required" stance is shared with THE_PROOF; cite it
+    when justifying that a purely combinatorial argument is legitimate here
+    ([ABF26] §1.2 makes the same point for the list challenge).
