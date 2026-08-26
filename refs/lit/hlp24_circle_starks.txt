@@ -73,6 +73,76 @@ FOOTNOTE 1, worth recording: "the PROJECTIVE LINE VIEW allows the entire circle
 STARK to be seen as A UNIVARIATE ONE BASED ON GENERALIZED REED-SOLOMON CODES."
 
 --------------------------------------------------------------------------------
+APPENDIX A READ IN FULL — CORRELATED AGREEMENT ON CIRCLE CODES
+[ACTION ITEM C20, DISCHARGED — AND THE ANSWER IS SHARPER THAN EXPECTED]
+--------------------------------------------------------------------------------
+§A "resumes the correlated agreement theorem from [BSCI+20]", restricted to
+theta in ((1-rho)/2, 1 - sqrt(rho)) "as we aspire largest possible distances in
+our application".
+
+THEOREM 4 (CORRELATED AGREEMENT, "full version of [BSCI+20], Theorem 6.2").
+RS_k = RS_k[F,S] over F with defining set S ⊆ F and rate rho = k/|S|.  Take
+theta = 1 - sqrt(rho)(1 + 1/(2m)), m >= 3, and words f_1..f_L in F^S with
+    |{ lambda in F : d(f_1 + lambda f_2 + ... + lambda^{L-1} f_L, RS_k) <= theta }| / |F|  >  eps,
+where
+    *** eps = (L-1) * ((m + 1/2)^7 / (3 rho^{3/2})) * |S|^2 / |F|.        (39) ***
+Then there are p_1..p_L in RS_k and a set A ⊆ S of density >= 1 - theta on which
+f_1..f_L jointly coincide with p_1..p_L.
+  (Note the (L-1) FACTOR: this is the UNIVARIATE POWERS generator
+  (1, lambda, ..., lambda^{L-1}), and the batching cost is linear in L.  Compare
+  [Jo26]'s exact interleaving transfer and [BCGM25]'s polynomial-generator
+  theorem, and the repository's own "powers-of-gamma batching costs up to
+  log_2(l) bits" ledger entry — THREE ACCOUNTINGS OF THE SAME OPERATION.)
+METHOD, as Haböck summarises it: "an algebraic analysis of the Guruswami-Sudan
+list decoder over the rational function field K = F(Z).  It uses the
+POLICHUK-SPIELMANN LEMMA to 'glue together' the outputs of the decoder for
+f_1 + lambda f_2 + ... over the 'small' field F by means of the decoder result
+for the word f_1 + Z f_2 + ... + Z^{N-1} f_N in K^D over the infinite field K."
+
+THEOREM 5 (WEIGHTED CORRELATED AGREEMENT, "full version of [BSCI+20], Theorem 7.2").
+For weights mu : S -> [0,1] with common denominator M (mu({x}) = m_x/M), define
+mu(A) = (1/|S|) sum_{x in A} mu(x) and agree_mu(f,g) = mu({x : f(x)=g(x)}).  If
+    |{lambda : agree_mu(f_1 + lambda f_2 + ... + lambda^{L-1} f_L, RS_k) > alpha}| / |F|
+        >  max{ eps,  ((L-1)(M|S| + 1)/|F|) * (2m+1)/sqrt(rho) },        (40)
+with eps as in (39), then there are p_0..p_{L-1} in RS_k and a set A of relative
+weight mu(A) > alpha on which f_i coincides with p_i.
+  *** THE WEIGHTED VERSION IS WHAT FRI NEEDS: "In FRI the oracles are tested
+  jointly across the rounds, and one wishes to control the fraction of 'good
+  points' (where a query would succeed) under each further folding step." ***
+
+*** AND THEN THE ONE SENTENCE THAT SETTLES THE SCOPE QUESTION, VERBATIM:
+    "Both Theorem 4 and Theorem 5 DO NOT MAKE ANY ASSUMPTIONS ON THE FORM OF THE
+    EVALUATION DOMAIN S and hence, by Theorem 1, THEY ALSO APPLY TO CIRCLE CODES
+    (Definition 3)." ***
+
+--------------------------------------------------------------------------------
+WHAT THAT MEANS — AND IT CUTS BOTH WAYS
+--------------------------------------------------------------------------------
+  *** THE TRANSFER IS FREE PRECISELY BECAUSE [BCIKS20]'s THEOREMS ARE
+  DOMAIN-AGNOSTIC.  They never use smoothness; S is an arbitrary subset of F.
+  Circle codes are, by [HLP24] Theorem 1, of the right shape, so the theorems
+  apply verbatim with no work at all. ***
+  CONSEQUENCE 1 (for the incumbents): the whole Johnson-radius safety literature
+  reaches S-two for free.  Nothing to prove.
+  CONSEQUENCE 2 (and this is the one that matters here): *** A RESULT THAT
+  *USES* SMOOTHNESS DOES NOT TRANSFER FOR FREE — for exactly the reason
+  [BCIKS20]'s does.  THE_PROOF's argument is built on the 2-adic chart, the carry
+  tree, and the fold on a 2-power multiplicative coset; none of that is available
+  verbatim on the circle curve of size p+1.  So the honest statement is NOT
+  "applies after an Appendix-A-style transfer" (my earlier reading, now
+  corrected) — Appendix A performs NO transfer, it observes that none is needed.
+  A smooth-domain delta* WOULD need real work to reach the circle. ***
+  CONSEQUENCE 3 (the opportunity): the circle DOES have a 2-to-1 squaring map and
+  an FRI-style fold ([HLP24] §6, "with the folding steps in circle FFT style"),
+  and §3.3 develops its vanishing polynomials and quotients.  So a circle
+  analogue of the fold/carry-tree machinery is PLAUSIBLE and the ingredients are
+  published — but it is future work, not a corollary.
+  *** THIS IS ALSO A GENERAL LESSON ABOUT THE TRADE THE PAPER IS MAKING: the
+  incumbent theorems are weaker (Johnson) but DOMAIN-AGNOSTIC, hence portable; a
+  smoothness-exploiting theorem is stronger but NOT portable.  Stating that trade
+  explicitly is more honest and more interesting than leaving it implicit. ***
+
+--------------------------------------------------------------------------------
 LIMITATIONS
 --------------------------------------------------------------------------------
   L1. The domain is the circle curve of size p+1, NOT a multiplicative coset of a
@@ -84,8 +154,9 @@ LIMITATIONS
       view makes it univariate over GRS codes).
   L4. The dimension gap of one is a genuine structural difference from the
       classical case.
-  L5. §§2-6 and the appendices not read here.  *** APPENDIX A IS THE ONE TO READ
-      IF THE TRANSFER QUESTION IS PURSUED — tracked as ACTION_ITEMS C20. ***
+  L5. §§2-6, Appendix B (soundness in the oracle model), Appendix C (the
+      superset-domain variant) and Appendix D (benchmarks) not read.
+      *** APPENDIX A IS NOW READ (above) and settles the transfer question. ***
 
 --------------------------------------------------------------------------------
 RELATION TO THE_PROOF.md
@@ -98,12 +169,17 @@ RELATION TO THE_PROOF.md
     (it is one more reason the construction does not threaten S-two) and it is a
     caveat for the safety half (a smooth-domain delta* does not certify S-two).
     STATE BOTH. ***
-  * *** BUT APPENDIX A SHOWS THE TRANSFER IS ROUTINE FOR THIS CLASS OF THEOREM:
-    the correlated agreement theorem of [BCIKS20] is "taken over to circle
-    codes".  So the honest statement is not "does not apply" but "applies after
-    the Appendix-A-style transfer, which is written for CA and would need
-    redoing".  That is a much better sentence, and it suggests a concrete
-    follow-up the paper can name as future work. ***
+  * *** APPENDIX A IS NOW READ, AND IT SHARPENS THIS RATHER THAN SOFTENING IT.
+    [BCIKS20]'s Theorems 6.2/7.2 reach circle codes for free BECAUSE THEY MAKE NO
+    ASSUMPTION ON THE EVALUATION DOMAIN.  A theorem that USES smoothness has no
+    such free ride.  So the correct sentence for the paper is:
+      "The Johnson-radius safety results are domain-agnostic and therefore apply
+       to circle codes verbatim [HLP24, App. A]; a smoothness-exploiting result
+       such as ours does not transfer automatically, and extending it to the
+       circle curve — which has its own 2-to-1 squaring map and FRI-style fold
+       [HLP24, §6] — is left as future work."
+    That is honest, precise, names a real follow-up, and pre-empts the question
+    from anyone working on S-two. ***
   * THE FOLD EXISTS ON THE CIRCLE, and is 2-to-1 (benefit 1), with §6's
     low-degree test being "FRI with the folding steps in circle FFT style".
     THE_PROOF §2½'s thesis is "smoothness means the fold exists".  *** THE CIRCLE
