@@ -1,0 +1,54 @@
+================================================================================
+[Mil14]  Miller — CLASS NUMBERS OF TOTALLY REAL FIELDS AND APPLICATIONS TO THE
+         WEBER CLASS NUMBER PROBLEM
+================================================================================
+TIER 1 — Spine B (compact entry).
+ROLE    *** THE ONLY NAMED THEOREM IN THE_PROOF §11's OPEN ITEM 1, AND IT IS
+        UNCITED.  §11 (R523/B126) says the number-theoretic input "drops from
+        Weber's conjecture to h^+(256) = 1, a theorem (Miller)".  THIS IS THAT
+        THEOREM. ***
+
+BIB
+  @article{Miller2014,
+    author  = {John C. Miller},
+    title   = {Class numbers of totally real fields and applications to the
+               {Weber} class number problem},
+    journal = {Acta Arithmetica}, volume = {164}, number = {4},
+    year = {2014}, pages = {381--397},
+    note = {arXiv:1405.1094},
+  }
+
+WHAT IT SAYS
+  Thm 2.1: h(Q(zeta_256 + zeta_256^{-1})) = 1, UNCONDITIONALLY.
+  Thm 2.2: under GRH, h(Q(zeta_512 + zeta_512^{-1})) = 1.
+  Method: unconditional discriminant/Odlyzko-style lower bounds on the regulator
+  combined with explicit computation, pushing the Weber tower two layers past
+  what was previously unconditional.
+
+CONTEXT — WEBER'S CLASS NUMBER PROBLEM
+  Weber's conjecture: h^+(2^v) = h(Q(zeta_{2^v} + zeta^{-1})) = 1 for ALL v.
+  STATUS: OPEN in general.  Known unconditionally through v = 8 (conductor 256)
+  by [Mil14]; under GRH through 512.  Fukuda-Komatsu (Exp. Math. 2009; JTNB
+  2010; Int. J. Number Theory 2011) show no prime < 10^9 divides h_n for the
+  2-tower, so any counterexample involves only huge prime factors.
+  This is verified in the repository at notes/lit_verify_resonance_privacy.md
+  ([VERIFIED]) and notes/lit_sweep25_Sinnott_Weber_BakerYu.md.
+
+LIMITATIONS
+  L1. A FINITE computation plus effective bounds.  It settles conductor 256; it
+      does not settle the conjecture, and it does not extend for free.
+  L2. Conductor 512 needs GRH.  If any part of the argument needs 512, the
+      status changes from "theorem" to "conditional".
+
+RELATION TO THE_PROOF
+  * §11 open item 1 should carry this citation, with the conductor stated: the
+    input used is h^+ = 1 AT CONDUCTOR 256, which is exactly Miller's
+    unconditional range.  *** THAT COINCIDENCE IS LOAD-BEARING AND SHOULD BE
+    STATED AS A DELIBERATE DESIGN CHOICE, NOT LEFT TO LOOK LIKE LUCK. ***
+  * §11 (R523/B126) derives the conductor as 2A/H = 256 from the SOUNDNESS
+    BUDGET A = 128.  So the argument is unconditional AT THE PRIZE'S eps* = 2^-128
+    and would become GRH-conditional (conductor 512) at eps* = 2^-256, and open
+    beyond.  *** SAY THIS EXPLICITLY: it converts an apparent fragility into a
+    precise, honest statement of the theorem's scope. ***
+  * §2½'s "complete by Bass/Ennola" is a separate input; see
+    bass1966_ennola1972_cyclotomic_units.txt.
