@@ -244,10 +244,117 @@ which challenges are bad, §6 IS THE THING TO COMPARE AGAINST.
 against KKH (it must), it should credit §1.4.3/§7 as the origin.
 
 --------------------------------------------------------------------------------
-11. READING GAPS — what is NOT yet read here
+11. §6 READ IN FULL — THE VALUE-DISTRIBUTION LEMMA  [ACTION ITEM C1, DISCHARGED]
 --------------------------------------------------------------------------------
-  §§2-8 proofs are unread in this corpus: the Berlekamp-Welch/GS improvements,
-  the Lambda-collisions lemma of §5, Lemma 6.1's proof, and §7's prime-field
-  proofs.  Two are named as highest-value remaining reads:
-    §6 — the value-distribution / separating-point lemma (above);
-    §7 — the construction KKH inherits.
+§6 proves Theorem 1.9, in two steps.
+
+LEMMA 6.1 (the structural lemma; = [KKH26]'s "Lemma 3", attributed there to
+[BCI+20], whose actual proof is HERE).  "The basic phenomenon that we will use is
+that ANY LARGE COLLECTION OF FAR-APART FUNCTIONS TAKE MANY DIFFERENT VALUES AT A
+RANDOM POINT."  Let L be a set of functions from S to F_q, and for alpha in S set
+L(alpha) = {h(alpha) : h in L}.  Suppose ANY TWO ELEMENTS OF L HAVE AT MOST A
+AGREEMENTS.  Then
+    *** E_{alpha in S}[ |L(alpha)| ]  >=  (1/2) min( |L|, |S|/A ). ***
+
+PROOF, IN FULL (half a page, reproduced because this corpus has mis-sourced it
+twice).  Put L = |L| and, for alpha in S and y in F_q,
+    W(alpha, y) = (1/L) |{h in L : h(alpha) = y}|,
+the distribution of h(alpha) for uniform h in L; L(alpha) is its support.
+ (i) CAUCHY-SCHWARZ gives the second-moment support bound
+     |L(alpha)| >= (sum_y W(alpha,y))^2 / sum_y W(alpha,y)^2 = 1 / sum_y W(alpha,y)^2.
+ (ii) By definition sum_y W(alpha,y)^2 = (1/L^2)|{(h_1,h_2) : h_1(alpha)=h_2(alpha)}|,
+     so by linearity of expectation
+     E_alpha[sum_y W^2] = (1/L^2)( L + sum_{h_1 != h_2} agree(h_1,h_2) )
+                       <= (1/L^2)( L + L(L-1) A/|S| ).
+ (iii) JENSEN (E[1/X] >= 1/E[X] for nonnegative X) turns that into
+     E_alpha[|L(alpha)|] >= L^2/(L + L(L-1)A/|S|) >= (1/2) * 2/(1/L + A/|S|),
+     and the harmonic mean of L and |S|/A is at least the smaller of the two.  QED
+
+*** TIGHTNESS, STATED BY THE AUTHORS IMMEDIATELY AFTER THE PROOF: "In general,
+the term |S|/A CANNOT BE IMPROVED (for example, if L consists of perfect A'th
+powers of degree 1 polynomials evaluated on S = F_q, and A divides q-1)." ***
+CONSEQUENCE FOR THIS REPOSITORY: the idea recorded in refs/REFS_THE_LANDSCAPE.md
+of capping [KKH26] by a matching UPPER bound on E_alpha[|L(alpha)|] (the "W4"
+aim) IS DEAD.  The bound is tight, with an explicit witness family.  Do not
+spend further effort there.
+
+§6.2 — PROOF OF THEOREM 1.9 (proximity gaps stop at the list-decoding radius).
+C = RS[F_q,D,k], |D| = n, k = (1-delta)n, gamma = LDR_{F_q,D,q}(delta) + 2/n.
+Since LDR = gamma - 2/n, some Hamming ball of radius gamma - 1/n contains > q
+codewords; let c : D -> F_q be its centre and L the set of H(X) of degree <= k
+with Delta(c,H) <= gamma - 1/n, so |L| >= q.  Viewing L as functions on ALL of
+F_q and applying Lemma 6.1 with S = F_q gives an alpha in F_q with
+|L(alpha)| >= min(q/2, q/2k) >= q/(2n).  *** THEN QUOTIENT:
+    f(x) = c(x)/(x - alpha),     g(x) = -1/(x - alpha),
+so that (f + z g)(x) = (c(x) - z)/(x - alpha). ***
+CLAIM 6.2: if z in L(alpha) then some P of degree <= k-1 has
+Delta(f + z g, P) <= gamma — take H in L with H(alpha) = z and use the quotient
+H_{alpha,z}(X) = (H(X) - z)/(X - alpha), giving
+Delta(f+zg, H_{alpha,z}) <= Delta(H,c) + 1/n <= gamma.
+FARNESS OF g: if deg P <= k and g(x) = P(x) for x in D \ {alpha}, then
+P(x)(x - alpha) + 1 = 0, a polynomial of degree <= k+1, so at most k+1 such x.
+Hence Delta(g,P) >= 1 - (k+1)/n = delta - 1/n, and Delta([f,g],C^2) >= delta - 1/n.
+*** THIS IS THE QUOTIENTING CONSTRUCTION [KKH26] APPENDIX A GENERALISES: KKH
+replaces (x - alpha) by (x^m - z^m), i.e. quotients by a COSET rather than a
+point — which is what lets its witness stay inside a smooth domain. ***
+
+--------------------------------------------------------------------------------
+12. §7 READ IN FULL — THE CONSTRUCTION [KKH26] INHERITS  [ACTION ITEM C2, DISCHARGED]
+--------------------------------------------------------------------------------
+THEOREM 7.1 (the general prime-field construction).  Let G subset H subset F_q^*
+be multiplicative subgroups and Phi : H -> G the onto map x |-> x^c, c = |H|/|G|.
+Given E subset G and integers l, a >= 1 with
+    |E^{(+l)}| = |{ sum_{i=1}^{l} e_i : e_1..e_l in E distinct }|  >=  a,
+let C = RS[F_q, D, n - (l+2)c] with D = Phi^{-1}(E) of size n and minimum
+distance delta = (l+2)c/n.  Then for gamma = lc/n = (l/(l+2)) delta there exist
+f, g : D -> F_q with
+    |{ z in F_q : Delta(f + zg, C) <= gamma }|  >=  a,
+    and yet  Delta([f,g], C^2)  >=  (l+1)c/n = ((l+1)/(l+2)) delta = ((l+1)/l) gamma.
+
+*** THE WITNESS PAIR IS TWO MONOMIALS:
+      f(x) = x^{n - l c},        g(x) = x^{n - (l+1) c}.   ***
+*** THE CERTIFICATE IS A COMPLEMENTARY SUBSET SUM: with s := sum_{alpha in E} alpha,
+    the good challenges are  z = s - sum_{i=1}^{l} e_i,  e_i distinct in E. ***
+PROOF MECHANISM: for such a z take S' = E \ {e_1..e_l} (size n/c - l) and
+S = Phi^{-1}(S'); the vanishing polynomial
+    P_S(X) = prod_{alpha in S'} (X^c - alpha)
+           = X^{n-lc} - ( sum_{alpha in S'} alpha ) X^{n-(l+1)c} + (deg <= n-(l+2)c)
+           = X^{n-lc} + z X^{n-(l+1)c} + (deg <= n-(l+2)c),
+which is exactly f + zg minus a codeword.  Farness of g is a degree count:
+deg g = n - (l+1)c > k.
+
+§7.1 THEOREM 1.15 (the delta/3 transition).  Instantiate Thm 7.1 with l = 1,
+  E = G, H = F_q^*, a = |G| = (q-1)/c, for any prime q with c | q-1 (Dirichlet).
+  Gives D = F_q^*, n = q-1, k = n-c, |{z : Delta(f+zg,C) <= delta/3}| >= n/c
+  = O(1/delta), and Delta([f,g],C) >= 2delta/3.  Starkest form: at delta = O(1/n)
+  and gamma = delta/3, even a = Omega(n) forces loss eps* >= gamma; at
+  gamma < delta/3, already a = gamma n + 1 = O(1) gives eps* = 0.
+§7.2 THEOREM 1.16 (the delta/2 transition).  Instantiate with l = 2 and
+  LEMMA 7.2: for constants beta < 1/4, theta > 1/2, theta + beta < 1, F_q prime,
+  G subset F_q^* of size (q-1)/c with c in Theta(q^beta), there is E subset G of
+  size O(q^theta) with |{e_1+e_2 : distinct}| >= q-1.
+  TOOLS: the probabilistic method (Bernoulli sampling of E at rate
+  p = q^theta/|G|; Chernoff for the size) plus *** THE FINITE-FIELD WARING
+  THEOREM: every nonzero element of F_q is x + y for (x,y) in G^2 in
+  |G|^2/q +/- O(sqrt q) = Omega(q^{1-2beta}) ways ***, then a union bound.
+  Primes with the required factorisation of q-1 come from BOMBIERI-VINOGRADOV.
+§7.3 THEOREM 1.13 (the delta = Omega(1) regime, CONDITIONAL).  Instantiate
+  Thm 7.1 with G = E, H = D, l = b/2, from an ADMISSIBLE (q,a,b): gives
+  delta = 1/2 + 2/b, gamma = 1/2, good-z count >= a, Delta([f,g],C^2) >= gamma + 1/b.
+  REMARK 7.3 (the Mersenne instantiation, in full).  Let q = 2^p - 1 be a
+  Mersenne prime, p an odd prime.  Then (q, q, 2p) IS admissible: take G generated
+  by -2, so G = {+-1, +-2, ..., +-2^{p-1}}, |G| = 2p.  For any u in F_q write
+  u/2 = sum_{i<p} b_i 2^i in binary; the p distinct elements e_i = (2 b_i - 1) 2^i
+  in G satisfy sum_i e_i = 2 sum_i b_i 2^i - sum_i 2^i = u (mod q).  So u in G^{(+p)}.
+  *** CONJECTURE 1.12 IS THEREFORE WEAKER THAN THE INFINITUDE OF MERSENNE PRIMES,
+  AND THE MECHANISM IS BINARY POSITIONAL ARITHMETIC — SIGNED BINARY DIGITS
+  SUMMING TO AN ARBITRARY RESIDUE. ***
+
+--------------------------------------------------------------------------------
+13. READING GAPS — what is still NOT read here
+--------------------------------------------------------------------------------
+  §§2-4 (the Berlekamp-Welch/GS improvements and the Siegel's-Lemma analogue),
+  §5 (the Lambda-collisions lemma and Lemma 5.6), and §8 (attacks on STARKs near
+  the list-decoding radius: Thm 1.17's proof, the DEEP-query variant, and the
+  attack on the ethSTARK toy problem).
+  §§6 and 7 — the two previously named as highest-value — ARE NOW READ (above).

@@ -9,6 +9,7 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 
 | # | item | source | status |
 |---|---|---|---|
+| A9 | **`refs/REFS_THE_LANDSCAPE.md`'s "W4" aim is dead.** It proposes capping [KKH26] by a matching *upper* bound on `E_α[\|L(α)\|]`. [BCHKS25] Lemma 6.1 is **tight** — the authors give the witness family (perfect `A`-th powers of degree-1 polynomials on `S = 𝔽_q`, `A \| q−1`). Mark it closed so no further effort goes there. | `bchks25_*.txt` §11 | **OPEN** |
 | A1 | `LANDING.md` §11's picture prints `ε_mca ≤ O_ρ(n/(η⁵|𝔽|)) [Hab25; BCHKS25]`. [Hab25] Thm 2 is **quadratic** (`|E| ≤ (ℓ⁷/3)(ρn)²`) and its Remark 3 says so. Split: radius → [Hab25], error → [BCHKS25] Thm 1.5. | `hab25_*.txt` §7 | **OPEN** |
 | A2 | `LANDING.md` §12 lists [Hab25], [GG25], [DG25], [GCXK25], [Jo26] as "not local". They are now local in `refs/lit/_pdf/`. Update the table. | `README.md` | **OPEN** |
 | A3 | `LANDING.md` §12 cites [Jo26] as ePrint 2026/891. `refs/jo_eprint_2026-1432.pdf` is a **different paper** (2026/1432). Make sure the two are not conflated anywhere. | `jo26_*.txt` header | **OPEN** |
@@ -31,7 +32,10 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | B17 | **Say "three names, one object"** in the preliminaries: correlated agreement = line decodability [GG25] = collinearity of proximates [Hab24]. [KKH26]'s Related Work does this; reproduce it. | `hab24_*.txt` | **OPEN** |
 | B2 | **The rate-independence question.** §9's `a*` does not depend on `ρ`; all three literature predictions do. Either explain why the census does not see `ρ`, or write the `H(μ_ρ)` per-rate bookkeeping that §11 item 5 already lists as unwritten. | `TABLE_1` Case A | **OPEN** |
 | B3 | **Put the Elias/CS25 ceiling next to the ρ=½ tie-break.** §11 item 2 declares `a* ∈ {4097, 8193}` open; the ceiling sits at 4111 — *inside* that window. Whichever way the tie-break resolves, this computation belongs beside it. | `TABLE_1` Case A | **OPEN** |
-| B4 | **Position the attack against [KKH26] explicitly**, itemised: same certificate (`e₁` of a small set), different arithmetic input (radix congruence vs resultant bound + Thorner–Zaman), different regime (concrete at fixed `n`, `|𝔽|` vs asymptotic `|𝔽| = poly(n)`). | `_tables/TABLE_2_attacks.txt` §C | **OPEN** |
+| B4 | **Position the attack against [KKH26] explicitly**, itemised: same certificate (`e₁` of a small set), different arithmetic input (radix congruence vs resultant bound + Thorner–Zaman), different regime (concrete at fixed `n`, `|𝔽|` vs asymptotic `|𝔽| = poly(n)`). | `TABLE_2` §C | **OPEN** |
+| B21 | **The two-monomial witness pair is [BCHKS25] Theorem 7.1's**, not new to R524: Thm 7.1 takes `f = x^{n−ℓc}`, `g = x^{n−(ℓ+1)c}`; R524 takes `(x^{k+m}, x^k)`. Same shape, same degree-count farness, same `e₁` certificate. **Say so, and make the contribution the distinctness input** (`ord_p(r) = 256` vs `\|E^{(+ℓ)}\| ≥ a`). Presented as a new construction it invites the referee to find Thm 7.1. | `TABLE_2` §C3 | **OPEN** |
+| B22 | **Trace the quotienting lineage** in one line: [BCHKS25] §6.2 quotients by a **point** (`x−α`); [KKH26] App. A quotients by a **coset** (`x^m − z^m`) — and the coset version is exactly what keeps the witness inside a smooth domain. | `TABLE_2` §C3c | **OPEN** |
+| B23 | **[BCHKS25] Remark 7.3's Mersenne mechanism is signed binary positional arithmetic** (`G = ⟨−2⟩`, `e_i = (2b_i − 1)2^i`, `Σ e_i ≡ u`). That is structurally the same move as R523's radix congruence with `ord_p(r) = 256`. A comparison paragraph makes R523 look like a known technique applied at a new conductor, rather than an assumption. | `bchks25_*.txt` §12 | **OPEN** |
 | B5 | **Claim the right novelty in the abstract.** Table 2 §C4: every proved prime-field/smooth-domain attack needs `|𝔽| = poly(n)`. A *concrete* attack at fixed `n` and fixed `|𝔽|` is what nobody has published — that, not the radius, is the differentiator. | `TABLE_2` §C4 | **DECIDE** |
 | B6 | **Name §4's gap condition as a `(G,r,a−1)`-useful family** ([ABF26] Def C.3). One sentence; places the normal form inside a published framework. Also reproduce the C.6-vs-C.7 degree-window trap, which is why the wide window is mandatory at exact prize rates. | `abf26_*.txt` §13, `TABLE_2` §C5 | **OPEN** |
 | B7 | **Frame the method against the incumbents' own open question.** [BCIKS20] Remark 5.1 and [Hab25] footnote 2 both ask whether the conclusion can be reached without function fields and power series. A proof that avoids them answers that. Strongest available framing, independent of radius. | `hab25_*.txt` §7 | **OPEN** |
@@ -45,8 +49,9 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 
 | # | item | why | status |
 |---|---|---|---|
-| C1 | **[BCHKS25] §6** — the value-distribution lemma. It is the actual home of the only probabilistic step in the KKH attack (KKH's "Lemma 3", misattributed to [BCI⁺20]), and the published thing §2¾'s bridge should be compared against. | `bchks25_*.txt` §11 | **OPEN** |
-| C2 | **[BCHKS25] §7** — the construction [KKH26] inherits. Needed for the attack positioning (B4). | `bchks25_*.txt` §11 | **OPEN** |
+| C1 | **[BCHKS25] §6** — the value-distribution lemma (KKH's "Lemma 3"). | `bchks25_*.txt` §11 | **DONE** — Lemma 6.1 + proof + the tightness remark now in `bchks25_*.txt` §11 |
+| C2 | **[BCHKS25] §7** — the construction [KKH26] inherits. | `bchks25_*.txt` §12 | **DONE** — Thm 7.1 + all three instantiations + Remark 7.3 now in `bchks25_*.txt` §12 |
+| C12 | **[BCHKS25] §5** (the Λ-collisions lemma, Lemma 5.6) and **§8** (attacks on STARKs near the list-decoding radius, incl. the ethSTARK toy-problem attack). The remaining unread parts. | `bchks25_*.txt` §13 | **OPEN** |
 | C3 | **[GG25] §§3–5** — line-/curve-decodability proofs. Needed if the paper claims a relationship between §2¾ and Def 3.1. | `gg25_*.txt` header | **OPEN** |
 | C4 | **[Hab25] — check for a newer version.** The note says a verbose update incorporating [BCHKS25]'s improvements "will be posted thereafter". Do not quote the error term without checking. | `hab25_*.txt` L2 | **OPEN** |
 | C5 | **[DG25] §§2–5** proofs, in particular the controller expressions in Thms 3.10/3.16 — needed to make any finite-`n` use of the estimates rigorous. | `dg25_*.txt` header | **OPEN** |
