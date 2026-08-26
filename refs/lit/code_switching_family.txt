@@ -289,3 +289,75 @@ LOCAL   refs/lit/_pdf/{bmms25a_fics_facs, bmms25b_query_optimal_iopps,
   worth making: the field is routing around the problem the prize poses, and the
   cost is a proliferation of codes whose proximity properties are themselves
   unproven. ***
+
+--------------------------------------------------------------------------------
+10. [RR25] READ — WHAT CODE-SWITCHING ACTUALLY IS  (discharges C33b)
+--------------------------------------------------------------------------------
+LOCAL  refs/lit/_pdf/rr25_proving_as_fast_as_computing.pdf  (ePrint 2021/1673)
+  THE HEADLINE: "succinct arguments for general computations, expressed as
+  BOOLEAN CIRCUITS (of bounded fan-in), with a STRICTLY LINEAR SIZE PROVER ...
+  Prior to this work, succinct arguments were known with a QUASI-LINEAR size
+  prover for general Boolean circuits, or with LINEAR-SIZE ONLY FOR ARITHMETIC
+  CIRCUITS, defined over LARGE finite fields."
+  PARAMETERS: for every Boolean C = C(x,w), an O(log|C|)-round argument whose
+  prover is a size-O(|C|) Boolean circuit, ARBITRARILY SMALL CONSTANT soundness
+  error, poly(λ, log|C|) communication; verifier size O(|x|) + poly(λ, log|C|)
+  after a size-O(|C|) private preprocessing, or a PURELY PUBLIC-COIN variant with
+  a size-O(|C|) verifier.  Soundness is computational, from collision-resistant
+  hashing.
+  *** NOTE "ARBITRARILY SMALL CONSTANT SOUNDNESS ERROR", NOT NEGLIGIBLE.  That is
+  the theoretical shape; the deployed descendants (Blaze, FICS/FACS, SwitchFold,
+  Bolt) are what turn it into λ-bit security. ***
+
+  *** THE TECHNIQUE, IN THE AUTHORS' OWN WORDS (§2, p.10) — and it is a cleaner
+  statement than any of the secondary descriptions in this entry:
+    The recursion reduces a multi-sumcheck claim about codewords c, c′ ∈ C to one
+    about c(·,r), c′(·,r) ∈ D.  "However ... WE CANNOT SIMPLY ASSUME THAT D IS A
+    TENSOR CODE."
+    "Our approach for resolving this difficulty, which is inspired by the
+    CODE-SWITCHING TECHNIQUE IN [RR20], is to have the prover and verifier
+    'SWITCH' the current codewords, which belong to the code D, TO EQUIVALENT
+    CODEWORDS UNDER A NEW CODE C′."
+    AND THE KEY OBSERVATION, which is the whole reason it is a gain:
+    "At first glance this may seem odd — after all IN WHAT WAY IS THE CODE C′
+    BETTER THAN D?  The key observation is that while we use D to encode EACH ONE
+    of the poly(a) COLUMNS of c and c′, WE WILL ONLY USE C′ TO ENCODE THE r-TH
+    COLUMN, AFTER IT IS SELECTED.  *** SINCE WE ARE ENCODING LESS INFORMATION, WE
+    CAN AFFORD FOR C′ TO HAVE WORSE RATE THAN D, AND THEREFORE HAVE LARGER
+    MINIMAL DISTANCE. *** "
+    Mechanically: "the prover sends a FRESH ENCODING under the code C′ of the
+    messages encoded within c(·,r) and c′(·,r) ... these new codewords are QUITE
+    LONG (e.g., linear in n) and WE RELY HERE ON THE IOP MODEL which allows the
+    prover to send long messages (from which the verifier will only read a few
+    bits)." ***
+  ALSO NOTE the motivation for switching at all: "since each round introduces a
+  soundness error of 1 − δ, the overall soundness error is 1 − δ^t which is
+  ENORMOUS (as δ is at most a constant and t is logarithmic)."  *** SWITCHING IS
+  HOW THE DISTANCE IS *RAISED* AS THE RECURSION PROCEEDS — it is a
+  distance-management technique, not merely a code-compatibility trick. ***
+  [RR20] is the earlier code-switching paper this one is "inspired by".
+
+  *** WHAT THIS CORRECTS AND SHARPENS IN §1 ABOVE:
+   (i) Blaze's summary ("compose ANY error-correcting code with an IOPP ...
+       inherits proving time from the code's encoding time and verification from
+       the underlying MLPCS") is the DOWNSTREAM USE.  The original motivation is
+       the opposite direction: switch to a WORSE-RATE, BETTER-DISTANCE code
+       because you are encoding less, so the per-round soundness error shrinks as
+       the recursion deepens.
+   (ii) THAT IS EXACTLY WHAT [BFRW25] §2.4 DOES ("as the recursion progresses,
+       the linear oracles become dramatically smaller, and WE CAN AFFORD TO
+       ENCODE THEM USING A CODE WITH LOWER RATE AND MUCH HIGHER MINIMAL DISTANCE
+       ... rate 1/log^{ω(1)}(n) ... δ_row and δ_col to be 1 − 1/log^{ω(1)}(n)")
+       and what [CDLT26] SwitchFold generalises ("recursively applying the
+       code-switching technique between codes of DECREASING BLOCK LENGTHS").
+       *** THE WHOLE FAMILY IS ONE IDEA: SPEND RATE ON DISTANCE WHERE THE DATA IS
+       SMALL. ***
+   (iii) AND IT SHARPENS ACTION ITEM B59.  The reason "does not encode with RS"
+       fails to imply "unexposed to RS proximity results" is not incidental: the
+       switching TARGET is chosen for its distance, and Reed–Solomon at low rate
+       is the natural high-distance choice — which is exactly what [BFRW25]
+       §2.4 does ("the commitment schemes used within recursion CAN BE
+       INSTANTIATED WITH REED–SOLOMON CODES, since they only encode messages of
+       size at most O(λ√n)").  *** THE OUTER CODE IS LINEAR-TIME; THE INNER
+       CODES ARE REED–SOLOMON.  THAT IS THE MECHANISM BY WHICH AN RS PROXIMITY
+       RESULT REACHES A SYSTEM THAT DOES NOT ENCODE WITH RS. *** ***

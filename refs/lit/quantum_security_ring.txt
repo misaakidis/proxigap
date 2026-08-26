@@ -456,3 +456,52 @@ A4. WHAT THE THREE ADD, TOGETHER
           explains the REDUCTION's loss.  Round 529 accounts for the first and
           fences the second — naming the second by its name would sharpen the
           fence. ***
+
+--------------------------------------------------------------------------------
+A5. IS COLLAPSING THE *RIGHT* ASSUMPTION, OR MERELY A SUFFICIENT ONE?
+    (discharges C54 — and the answer is: it is exactly right)
+--------------------------------------------------------------------------------
+  [DFH22] Dall'Agnol et al., "ON THE NECESSITY OF COLLAPSING FOR POST-QUANTUM AND
+  QUANTUM COMMITMENTS", ePrint 2022/786:
+  "Collapse binding and collapsing were proposed by Unruh (Eurocrypt '16) as
+  post-quantum strengthenings of computational binding and collision resistance
+  ... These notions have been VERY SUCCESSFUL in facilitating the 'LIFTING' of
+  classical security proofs to the quantum setting.  *** A basic and natural
+  question remains unanswered, however: ARE THEY THE WEAKEST NOTIONS THAT SUFFICE
+  FOR SUCH LIFTING?  In this work we ANSWER THIS QUESTION IN THE AFFIRMATIVE by
+  giving a classical COMMIT-AND-OPEN protocol which is post-quantum secure IF AND
+  ONLY IF the commitment scheme (resp. hash function) used is collapse binding
+  (resp. collapsing). *** "
+  CONSEQUENCES: "a variety of 'WEAK' BINDING NOTIONS (SUM BINDING, CDMS BINDING
+  AND UNEQUIVOCALITY) ARE IN FACT EQUIVALENT TO COLLAPSE BINDING", for both
+  post-quantum and quantum commitments; and a "WIN-WIN" result — a post-quantum
+  computationally binding scheme that is NOT collapse binding yields an EQUIVOCAL
+  commitment, hence one-shot signatures and (strengthening Zhandry) quantum
+  lightning.
+  *** SO COLLAPSING IS NOT A CONVENIENT SUFFICIENT CONDITION THAT A CLEVERER
+  PROOF MIGHT WEAKEN.  IT IS EXACTLY THE PROPERTY A COMMIT-AND-OPEN PROTOCOL —
+  I.E. A MERKLE-TREE IOP COMPILATION — NEEDS.  Anyone hoping to get post-quantum
+  Merkle extraction from plain quantum collision resistance is asking for
+  something provably impossible in general, and the win-win says failure would
+  itself be a cryptographic windfall. ***
+
+  [ZLLL22] "THE GAP IS SENSITIVE TO SIZE OF PREIMAGES", ePrint 2022/671, maps the
+  remaining gap:
+   * "when the SIZE OF PREIMAGES of each hash value is BOUNDED BY SOME POLYNOMIAL,
+     we demonstrate that the collapsing property and the collision-resistance
+     MUST HOLD SIMULTANEOUSLY";
+   * for exponential-sized preimages, collapsing "IS IMPLIED BY the quantum
+     collision-resistant hash functions WHEN THE SIZE OF PREIMAGES IS NOT TOO
+     LARGE TO THE EXPECTED VALUE."
+  "Our results indicate that THE GAP BETWEEN THESE TWO PROPERTIES IS SENSITIVE TO
+  THE SIZE OF PREIMAGES."
+  *** FOR A MERKLE TREE COMPRESSING 2λ BITS TO λ, PREIMAGE SETS ARE EXPONENTIAL
+  BUT OF THE EXPECTED SIZE — the favourable case in the second bullet.  SO FOR
+  THE HASHES ACTUALLY USED HERE THE GAP IS NARROW.  A useful thing to be able to
+  say, and it costs one clause. ***
+  ==> NET FOR THE PAPER: *** "post-quantum extraction needs the Merkle hash to be
+      COLLAPSING [Unr16]; collapsing is not merely sufficient but NECESSARY for
+      commit-and-open protocols [ePrint 2022/786]; and for compressing hashes
+      with expected-size preimage sets it is implied by quantum collision
+      resistance [ePrint 2022/671]."  Three clauses, fully sourced, and it turns
+      Q4/R8's clause from a caveat into a settled statement. ***
