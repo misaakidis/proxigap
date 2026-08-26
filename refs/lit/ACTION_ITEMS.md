@@ -25,6 +25,9 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | B14 | **Use [BCGM25]'s zero-evading frame.** Its Theorem 1 has the shape `ε_mca ≤ ε_ZE × overhead`. If the safety half reads `ε_mca ≤ census/|𝔽|`, the comparison is immediate and favourable — a census is a finer object than a zero-evading error. | `bcgm25_*.txt` | **DECIDE** |
 | B15 | **Cite [BCGM25] §4's toolbox** (linear transformations, tensor products, matrix-vector composition) rather than redoing the batching bookkeeping by hand. Ties directly to B11. | `bcgm25_*.txt` | **OPEN** |
 | B16 | **Be careful with S-two.** Its domain is the **circle** curve over `p = 2³¹−1`, not a 2-power multiplicative coset ([ABF26] Def 2.12). A smooth-domain theorem does not transfer to it without a stated step. Relevant to §1's "not an exploit against systems in use" scope claim. | `cghll26_*.txt` L2 | **OPEN** |
+| B18 | **Cite [GYXK26] at §11 item 4.** It is the published arrow saying the *attack* side transfers from list decoding to MCA — which is what "the attack transfers verbatim" claims. Note its one-coordinate perturbation leaves the smooth family (its L1), which is both the caveat and an open question the paper could pose. | `gyxk26_*.txt` §5 | **OPEN** |
+| B19 | **Name §4's gap condition as a moment subset sum constraint** alongside [ABF26] Def C.3. It makes the size of the §§8–9 census claim legible: an exact count for a system that is NP-complete in general. | `gottig_*.txt` | **OPEN** |
+| B20 | **Cite [Siv10], not only [LL00], for §3's antichain** — THE_PROOF's sets are sets, and Sivek is the distinct-roots theorem. | `lamleung2000_*.txt` §2 | **OPEN** |
 | B17 | **Say "three names, one object"** in the preliminaries: correlated agreement = line decodability [GG25] = collinearity of proximates [Hab24]. [KKH26]'s Related Work does this; reproduce it. | `hab24_*.txt` | **OPEN** |
 | B2 | **The rate-independence question.** §9's `a*` does not depend on `ρ`; all three literature predictions do. Either explain why the census does not see `ρ`, or write the `H(μ_ρ)` per-rate bookkeeping that §11 item 5 already lists as unwritten. | `TABLE_1` Case A | **OPEN** |
 | B3 | **Put the Elias/CS25 ceiling next to the ρ=½ tie-break.** §11 item 2 declares `a* ∈ {4097, 8193}` open; the ceiling sits at 4111 — *inside* that window. Whichever way the tie-break resolves, this computation belongs beside it. | `TABLE_1` Case A | **OPEN** |
@@ -51,6 +54,8 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | C7 | **[FS25] §§2–4**, especially §4.3's concrete instantiation, before quoting its 2^−116.5. | `fs25_*.txt` L3 | **OPEN** |
 | C8 | **Disambiguate [BBHR18]**: the STARK paper (ePrint 2018/046, local) and the FRI paper (ICALP 2018) are both cited under that key. | `bbhr18_*.txt` bib | **OPEN** |
 | C9 | **[JLR26] arXiv 2601.10047 could not be fetched** (404). Cited by [ABF26] Thm 4.14's discussion as an independent partial result. Locate it. | Phase 2 | **OPEN** |
+| C10 | **Locate [YZ26]** — "a syndrome-space approach for random linear codes", cited in [GYXK26] §1 and absent from `LANDING.md` and from every entry here. | `gyxk26_*.txt` §5 | **OPEN** |
+| C11 | **[GYXK26] §§2 onward** — proofs and the AG specialisation, before citing Theorems 1–2. | `gyxk26_*.txt` L4 | **OPEN** |
 
 ## D. Phases still to run
 
@@ -59,5 +64,6 @@ Running list. Each item names the file that raised it. Status: `OPEN` / `DONE` /
 | 1 | Spine A full depth (11), Spine B compact (10) | **DONE** |
 | 5 | the two tables | **DONE** |
 | 2 | second ring of Spine A — 13 entries, 11 PDFs fetched ([JLR26] not obtained, see C9) | **DONE** |
-| 3 | list-decoding ring: [ST20], [AGL24], [BGM23], [GZ23], [CZ25], [GK16], [GR08], [GGR11], [BKR06], [GHSZ02], [JH01], [CW07], [BDG24], [KR26] | **NEXT** |
-| 4 | the 15 undigested local PDFs in `refs/` — keep-or-drop, then digest the keepers | OPEN |
+| 3 | list-decoding ring — 7 grouped entries | **DONE** |
+| 4 | the 15 undigested local PDFs — all identified; see `INVENTORY_local_shelf.md` | **DONE** |
+| — | **all five phases complete.** What remains is the reading gaps C1–C11 and the paper-facing items B1–B20. | — |

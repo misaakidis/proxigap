@@ -73,6 +73,21 @@ relation.
 | `ahiv17_ligero.txt` | [AHIV17] | the **collinearity lemma** (App. A) — final step of most CA theorems |
 | `bks18_worstcase_to_averagecase.txt` | [BKS18] | double Johnson; the historical predecessor (venue is CCC 2018, not CCS) |
 
+## Spine A, list-decoding ring
+
+Phase 3. Grouped the way the field cites them; the full statements are already in
+the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
+
+| file | covers | why it matters |
+|---|---|---|
+| `gyxk26_listdecoding_counterexamples_to_mca.txt` | [GYXK26] | **Tier 1, found on the local shelf.** List-decoding counterexamples ⟹ MCA error lower bounds, **constructively**, with explicit witness pairs and a structure-preserving version. Absent from `LANDING.md` |
+| `st20_generalized_singleton_bound.txt` | [ST20], [BDG24], [AGL23] | the generalized Singleton bound `δ ≤ (ℓ/(ℓ+1))(1−ρ)`, and the **exponential-alphabet price** of attaining it |
+| `random_rs_reaches_capacity.txt` | [BGM23], [GZ23], [AGL24], [AGGLZ25] | RS **does** reach capacity — on a *random* domain. The prize's domain is maximally structured; the whole difficulty is derandomisation |
+| `folded_rs_subspace_designs_multiplicity.txt` | [GR08], [GK16], [GW13], [KSY14], [CZ25], [BCDZ26] | folded RS solves **both** challenges; the obstruction is economic (Table 9's size column, `s = O(1/η²)` inherent) |
+| `ggr11_interleaved_lists.txt` | [GGR11] | the interleaved list bound — **degrades exactly where the prize lives**, and its tightness is open ([ABF26] §7.3) |
+| `bad_words_for_structured_rs.txt` | [BKR06], [GHSZ02], [JH01], [CW07] | the pre-2026 negative results, with a **miss-table** showing exactly which gap [KKH26] closed |
+| `kr26_survey_list_decoding_polynomial_codes.txt` | [KR26] | the 2026 survey — one citation to discharge the background |
+
 ## Spine B — the arithmetic machinery
 
 `THE_PROOF.md` names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell,
@@ -90,6 +105,7 @@ Kraft — **and contains no bibliography at all**. These files supply it.
 | `apostol1975_resultants_cyclotomic.txt` | resultants of cyclotomic polynomials | §3's one determinant; the contrast with KKH Lemma 1 |
 | `deep_holes_of_reed_solomon_codes.txt` | Cheng–Murray and the deep-hole literature | §11 R524's "the classical deep holes" |
 | `kraft_mcmillan_and_the_coding_theorem.txt` | Kraft, McMillan, unique decodability | §11's closing coding theorem |
+| `gottig_perez_privitelli_moment_subset_sum.txt` | the **moment subset sum problem** | §4's gap condition = [ABF26] Def C.3's useful family, *named* |
 
 `_pdf/` holds the sixteen papers fetched during this review that were not
 previously local: [Hab25], [GG25], [DG25], [GCXK25], [Jo26], [BGKS20], [ACFY25],
@@ -101,6 +117,9 @@ predictions for `δ*`, side by side, at the four menu rates and two field
 settings — validated by reproducing [ABF26] Table 9 to three decimals) and
 `TABLE_2_attacks.txt` (eleven attack constructions on one axis).
 `deficit_table.py` regenerates Table 1.
+
+`INVENTORY_local_shelf.md` is the Phase 4 sweep of the fifteen undigested PDFs in
+`refs/` — what each one actually is, which were promoted, which are other threads.
 
 `ACTION_ITEMS.md` is the running to-do list.
 
@@ -152,7 +171,16 @@ cites.
    effect, with `2^−116.5` at deployed parameters — the same number as Table 9's
    unfolded row. **Which field the theorem is stated for is therefore a
    first-order scope decision, not a detail.**
-11. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+11. **Two load-bearing papers were sitting undigested in `refs/`.**
+   `gyxk_2607.10572.pdf` is [GYXK26], *List-Decoding Counterexamples Yield Lower
+   Bounds on MCA Error* — the converse of [GCXK25], constructive, July 2026, and
+   nowhere in `LANDING.md`. `gottig-perez-privitelli_2401.06964.pdf` is the
+   **moment subset sum problem**, which is [ABF26] Def C.3's useful-family
+   condition and THE_PROOF §4's gap condition under a third name.
+12. **[Siv10] is a sharper citation than [LL00] for §3's antichain**: THE_PROOF's
+   sets are sets, and Sivek's theorem is the *distinct*-roots version. Local, and
+   was unused.
+13. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
@@ -169,16 +197,15 @@ Not obtained: [JLR26] arXiv 2601.10047 (404).
 
 **Phase 5 — done.** The two tables, in `_tables/`.
 
-**Phase 3 — next: the list-decoding ring.** [ST20] · [AGL24] · [BGM23] · [GZ23] ·
-[CZ25] · [GK16] · [GR08] · [GGR11] · [BKR06] · [GHSZ02] · [JH01] · [CW07] ·
-[BDG24] · [KR26] (the recent survey). Mostly one-paragraph entries keyed to
-`LANDING.md` §5; the exceptions are [ST20] and [CZ25].
+**Phase 3 — done.** The list-decoding ring, 7 grouped entries.
 
-**Phase 4 — close the undigested local shelf.** Fifteen PDFs in `refs/` have no
-digest and are unreferenced by `LANDING.md`; several are Spine B
-(`dvornicich_zannier`, `sivek`, `mansfield-mudgal`, `lam-leung`, `zhu-wan`,
-`brakensiek-gopi-makam`, `gyxk_2607.10572`). Decide keep-or-drop, and digest the
-keepers.
+**Phase 4 — done.** All fifteen undigested PDFs identified; see
+`INVENTORY_local_shelf.md`. Two promoted to full entries, four folded into
+existing ones, nine identified as other threads of the repository.
+
+**Remaining.** The reading gaps `C1–C10` in `ACTION_ITEMS.md` — chiefly
+[BCHKS25] §§6–7 (the value-distribution lemma and the construction [KKH26]
+inherits), [GG25] §§3–5, and locating [YZ26] and [JLR26].
 
 **Phase 5 — the two tables.** Not more entries: the two objects the paper needs
 and does not have.
