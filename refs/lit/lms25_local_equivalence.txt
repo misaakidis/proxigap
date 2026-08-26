@@ -1,0 +1,137 @@
+================================================================================
+[LMS25]  Levi, Mosheiff, Shagrithaya — RANDOM REED-SOLOMON CODES AND RANDOM
+         LINEAR CODES ARE LOCALLY EQUIVALENT
+================================================================================
+TIER 2 — Spine A.
+ROLE    *** THE PROBABILISTIC ENGINE BOTH [YZ26] AND [GG25] RUN ON.  [YZ26]'s
+        random-RS result closes with its LOCAL-PROFILE THEOREM (their §7 /
+        Prop 6.1); [GG25] §5 uses its local-property equivalence to transfer
+        results from folded RS and random linear codes to random RS.  IT ALSO
+        CARRIES THE CAVEAT THAT MATTERS MOST: proximity gaps and correlated
+        agreement ARE NOT LOCAL PROPERTIES, so the equivalence does not deliver
+        them directly. ***
+        Absent from LANDING.md.  Located via [YZ26]'s bibliography.
+STATUS  Abstract, §1, §1.1 read; the LCL framework (§§2.3, 4), the equivalence
+        theorem (§6) and the local-profile analysis (§7) not read in detail.
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/lms25_2406.02238.pdf  (arXiv:2406.02238v7)
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@inproceedings{LMS25,
+  author    = {Matan Levi and Jonathan Mosheiff and Nikhil Shagrithaya},
+  title     = {Random {Reed--Solomon} Codes and Random Linear Codes are Locally
+               Equivalent},
+  booktitle = {2025 IEEE 66th Annual Symposium on Foundations of Computer
+               Science (FOCS)},
+  pages     = {2097--2131}, publisher = {IEEE}, year = {2025},
+  note      = {arXiv:2406.02238},
+}
+
+--------------------------------------------------------------------------------
+2. THE TWO ENSEMBLES, AS THIS PAPER FIXES THEM
+--------------------------------------------------------------------------------
+  RANDOM LINEAR CODE (RLC) of length n, rate R: the KERNEL of a uniformly random
+    P in F_q^{(n-k) x n}, k = Rn.  (Footnote 1: the more common definition
+    samples a uniform k-dimensional subspace; Appendix A.1 shows the two models
+    are almost identical.)
+  RANDOM REED-SOLOMON CODE: RS_{F_q}((alpha_1..alpha_n); k) with the evaluation
+    points sampled INDEPENDENTLY AND UNIFORMLY from F_q.
+    *** FOOTNOTE 2: THIS MODEL ALLOWS THE EVALUATION POINTS TO REPEAT.  The
+    "arguably more common" model chooses them WITHOUT repetition; Appendix A.2
+    shows the two are close "in a certain well-defined manner", allowing one as a
+    proxy for the other.  [YZ26] §1 depends on this: its no-slack case E+ = E is
+    for the i.i.d. model, and the fixed-slack consequences E+ = E + Omega(n) for
+    the distinct-evaluation model transfer "by the comparison lemma of [LMS25]". ***
+  PROPERTIES STUDIED: (rho,L)-LIST-DECODABILITY and (rho,l,L)-LIST-RECOVERABILITY
+    (every list of sets Z_1..Z_n of size <= l has at most L codewords disagreeing
+    with all of them on <= rho n coordinates).  List-decodability is the l = 1
+    case.  All results also hold for the AVERAGE-WEIGHT variants (§2.2).
+
+--------------------------------------------------------------------------------
+3. THE FRAMEWORK AND THE RESULTS
+--------------------------------------------------------------------------------
+LCL PROPERTIES.  The paper introduces (monotone-decreasing) LOCAL COORDINATE-WISE
+LINEAR properties — "a new class of properties tailored for the large alphabet
+regime.  This class encompasses list-decodability, list-recoverability, and their
+average-weight variants."  (The body works with the dual monotone-INCREASING
+notion, so as to discuss the complements directly.)
+
+THRESHOLD THEOREM FOR RLCs (§§3.1, 4).  *** For any LCL property P there is a
+THRESHOLD RATE R_P such that an RLC of rate R satisfies P with high probability
+when R < R_P, and fails it with high probability when R > R_P. ***
+CONSEQUENCES they draw:
+  * LIST-DECODABILITY: RLCs approach the GENERALIZED SINGLETON BOUND [GST22]
+    provided q >= 2^{Omega(L^2)}.  "This recovers a recent result from [AGL23],
+    VIA AN ELEMENTARY APPROACH THAT DOES NOT RELY ON EXTERNAL RESULTS SUCH AS THE
+    GM-MDS THEOREM [DSY14; Lov21; YH19b] employed in [AGL23]."
+  * LIST-RECOVERABILITY: the threshold rate for (rho, l, L)-list-recoverability
+    is at most
+        ( 1 - 1/log_l(L+1) ) ( 1 - ((L+1)/(L+1-l)) rho ) + o(1),
+    CONJECTURED TIGHT.  The same upper bound was shown by [CZ24] for (folded) RS
+    codes, who also conjectured tightness there.
+
+THE EQUIVALENCE THEOREM (§3.2, §6).  A threshold theorem for LCL properties in
+the RANDOM RS model — *** and the threshold is THE SAME R_P. ***  "This means
+that P is likely to hold for a random RS code IF AND ONLY IF it is likely to hold
+for an RLC of similar rate, provided the alphabet size q is sufficiently large.
+We thus say that these two code models are EQUIVALENT FOR LCL PROPERTIES or
+LOCALLY EQUIVALENT."
+  IMMEDIATE CONSEQUENCE: random RS codes and RLCs share the same
+  list-recoverability parameters — "to prove that a random RS code of rate R is
+  (rho,l,L)-list-recoverable, IT ESSENTIALLY SUFFICES TO ESTABLISH THE SAME FOR
+  AN RLC, and vice versa."
+
+§7 — LOCAL PROFILES IN A RANDOM RS CODE (Proposition 6.1).  *** THIS IS THE PART
+[YZ26] IMPORTS. ***  §7.1 defines LOCAL POLYNOMIAL PROFILES; §7.2 builds a
+POTENTIAL FUNCTION Pi_W(S,Psi) for them; §7.3 shows that if Pi_W(S,Psi) is very
+negative then W is probably "S[Psi,alpha]-dead"; §7.4 shows that if Pi_U(S,Psi)
+is very negative for all U then S[Psi,alpha] is probably trivial.  The upshot
+[YZ26] uses: A RANDOM RS CODE DOES NOT CONTAIN A LOCAL PROFILE OF SMALL TOTAL
+DIMENSION, WITH HIGH PROBABILITY.
+
+--------------------------------------------------------------------------------
+4. LIMITATIONS
+--------------------------------------------------------------------------------
+  L1. *** PROXIMITY GAPS AND CORRELATED AGREEMENT ARE NOT LCL PROPERTIES.  Both
+      [YZ26] §1.1 ("proximity gaps and correlated agreement are not themselves
+      local properties: they concern whole structured families of words, such as
+      lines, affine spaces, and curves") and [GG25] §5.3 ("Not V-decoding is a
+      local property" — they must find a local property that IMPLIES curve
+      decodability) say so explicitly.  SO THE EQUIVALENCE THEOREM DOES NOT
+      TRANSFER PROXIMITY GAPS.  It transfers list-type properties, and the
+      proximity-gap papers each have to build their own bridge to it. ***
+  L2. Both ensembles are RANDOM.  Nothing here touches a structured, let alone a
+      smooth, domain.
+  L3. "provided the alphabet size q is sufficiently large" — the equivalence is a
+      LARGE-ALPHABET phenomenon, and the list-decodability consequence needs
+      q >= 2^{Omega(L^2)}.
+  L4. The i.i.d.-evaluation-point model allows REPEATED points; the transfer to
+      the distinct-point model is via Appendix A.2's comparison, and it costs
+      slack (see [YZ26]'s E+ = E vs E+ = E + Omega(n)).
+  L5. §§2.3, 4, 6, 7 not read in detail here.
+
+--------------------------------------------------------------------------------
+5. RELATION TO THE_PROOF.md
+--------------------------------------------------------------------------------
+  * *** L1 IS THE POINT WORTH TAKING INTO THE PAPER, AND IT IS A GIFT.  Two 2026
+    papers state, independently and in print, that PROXIMITY GAPS AND CORRELATED
+    AGREEMENT ARE NOT LOCAL PROPERTIES — i.e. that the powerful random-ensemble
+    transfer machinery does not reach them.  That is precisely why the smooth,
+    deterministic case cannot be handled by any of the existing probabilistic
+    routes, and it is a third-party statement of the obstruction rather than an
+    assertion by the paper's own author. ***
+  * It also sharpens the "derandomisation" framing ([ABF26] §7.6).  What IS
+    known to transfer between random RS and random linear codes is the LOCAL
+    (LCL) layer; what does not transfer is the structured-family layer.  A
+    smooth-domain argument has to work at the structured-family layer with no
+    randomness at all — which is what a census does.
+  * The list-recoverability threshold formula is the sharpest available statement
+    of what random ensembles achieve; if the paper's list half (§11 item 4) ever
+    needs a benchmark for "what the best possible code does", this is it.
+  * The elementary-versus-GM-MDS remark is a small precedent worth noting: this
+    paper recovers [AGL23]'s result "via an elementary approach that does not
+    rely on external results such as the GM-MDS theorem".  A recurring pattern in
+    this literature — the elementary re-derivation is publishable in its own
+    right — and the same pattern a chart-and-census argument would instantiate.
