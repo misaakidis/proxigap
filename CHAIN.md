@@ -3072,6 +3072,28 @@ family) ⟹ the factorization reduces faithfully mod every odd `𝔭` ⟹ a dirt
 the same machine mod `𝔭` and lands on an encoding collision at the prime — a TIV:
 > ### **a TIV-free prime exhibits no odd-`j` windows** — dirty by good reduction, clean by the weight floor (whose violations are char-0 TIVs); char 0 is the generic prime and B135's base injectivity is its weight-1 TIV-freeness, already a theorem. ONE hypothesis covers residue and terminals. ⟨R551⟩
 
+**B155 · THE ODD MACHINE FOR ALL `j`: partition-parity teleport, GALOIS-ORBIT RECURRENCES, the
+norm ladder — all odd rigidity reduces to ONE incompressibility statement** `[P as marked]`
+*(R552; six identities machine-checked 250/250 each)*
+**(i) Partition-parity lemma** `[P]`: every partition of odd `i` has an odd number of odd parts ⟹
+`i!e_i ∈ (p_k : k odd ≤ i)`; odd `p_k = σ_k(x) + ζ_nζ_h^{(k−1)/2}σ_k(y)` (sheets never mix); even
+`p`'s pure-even; odd powers `s^r`: even comp ∈ `(x)`, odd ∈ `(y)`. **One proof for the machine's
+shape at every odd `j` — no per-`j` algebra.**
+**(ii) The orbit-recurrence theorem** `[P]`:
+> ### for odd `j`, `e_j(U) = 0` (mixed sheets) ⟹ `(j−1)!σ_j(x) + Σ_{k<j odd}Γ_kσ_k(x) ∈ (x)` (and the `y`-analogue): **the odd Galois orbit of each sheet encoding satisfies an explicit linear recurrence modulo the encoding's ideal.** `j = 3`: length 1 = B154's ambiguity; `j = 5` explicit: `24σ_5x + 40E_2σ_3x − 120E_5 = xR_A` (+ `y`-twin), verified. BM reading: the vanishing certifies the orbit has SMALL LINEAR COMPLEXITY — the configuration is compressible.
+
+**(iii) The norm ladder** `[P at j = 3, 5]`: `R_A − R_B = 40·even(s·σ_3σ(s)) − 2N_{n/h}(s)·G` —
+the difference identities are even parts of twisted norms `s·σ_kσ(s)`; `j = 3`'s rung was the pure
+norm (⟹ the odd-mass kill); each odd `j`'s kill route = its rung's digit analysis (open at 5).
+**(iv) ONE target for all odds — ORBIT INCOMPRESSIBILITY (the general char-0 TIV)**: non-torsion
+pair-free encodings (mass ≥ 4) admit NO machine-shaped orbit recurrence mod `(x)`. Subsumes
+B154's weight floor (`j = 3` instance); weight-1 shadow = B135's base injectivity (a theorem);
+known solutions = cyclotomic units + torsion (mass ≤ 3, B153(iii)) — exactly the allowed ones.
+**Good reduction for every relevant prime**: constants divide `j!` and `p > j` always
+(`p ≈ 2^{128}`, `j ≤ 4097`); structural cofactors 2-supported (B150) ⟹ the machine reduces
+faithfully mod every admissible split prime for every odd `j` ⟹
+> ### **a TIV-free prime exhibits no odd-`j` window, for every odd `j`** — dirty by good reduction, clean by incompressibility, whose violations are char-0 TIVs. Safety's conditional final form: MCA at `δ*` modulo orbit incompressibility (char 0) + TIV-freeness (the named prime) — two faces of one injectivity. ⟨R552⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
