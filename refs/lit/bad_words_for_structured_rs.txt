@@ -36,6 +36,19 @@ BIB
     journal = {SIAM J. Comput.}, volume = {37}, number = {1}, pages = {195--209},
     year = {2007}, note = {Preliminary version FOCS 2004, pp. 335--341},
   }
+  *** LABEL DISAMBIGUATION (three Cheng–Wan items, one of which is two items). ***
+    [CW07] = [CW04].  ONE PAPER, TWO LABELS.  `LANDING.md` §5.2 cites the SIAM
+      J. Comput. 37(1) journal version as [CW07]; `hardness_of_decoding_rs.txt`
+      cites the FOCS'04 / arXiv version as [CW04].  Same result, same authors,
+      same ĝ threshold.  The corpus holds the primary
+      (`_pdf/chengwan_list_bdd_rs.pdf`).  *** PICK ONE LABEL BEFORE THE PAPER'S
+      BIBLIOGRAPHY IS FROZEN; [CW07] is the citable one. ***
+    [CW08] IS A DIFFERENT PAPER — "Complexity of decoding positive-rate
+      Reed–Solomon codes" (ICALP 2008; IEEE-IT 2010), which REMOVES [CW04]'s
+      rate→0 restriction.  `_pdf/chengwan_positive_rate_rs.pdf`.  It is NOT in
+      `LANDING.md` at all.
+    A THIRD Cheng–Wan-adjacent item, `_pdf/dlog_via_rs_codes.pdf`, is shelved in
+      `hardness_of_decoding_rs.txt`; do not conflate.
 
 THE FOUR STATEMENTS ([ABF26] §3.2)
   THM 3.12 ([BKR06] Cor 2.2).  Fix 0 < alpha < beta < 1.  For infinitely many
@@ -55,6 +68,28 @@ THE FOUR STATEMENTS ([ABF26] §3.2)
     rho ~ (j-1)/(j+1), and a word w with |Lambda(C, 1/(j+1), w)| > j.
     *** HIGH-RATE regime, prime fields included — but the block length is
     CONSTANT (|L| = j+1). ***
+    *** [ABF26] §3.2 QUOTES ONLY HALF OF [JH01].  (Found 2026-08-26 by reading
+    [CW04]'s own text; C55.)  The same paper carries TWO MORE RESULTS that no
+    secondary in this corpus reports:
+      (i) THE AVERAGED COUNTING BOUND.  For any integer g < n there is at least
+          one Hamming ball of radius n − g containing at least
+              C(n,g) / q^{g−k}   *** on the average ***
+          codewords.  This is the bound [CW04] calls "a simple bound given by
+          Justesen and Hoholdt [10]", from which it defines ĝ(n,k,q) — and it is
+          THE SAME first-moment threshold as [ABF26] Cor 3.8's annealed count,
+          `LANDING.md` §5.2's t, and `_tables/TABLE_1_deficit.txt`'s Elias
+          ceiling.  *** THE CORPUS HAS BEEN ATTRIBUTING IT TO CHENG–WAN.  IT IS
+          JUSTESEN–HØHOLDT, 2001. ***
+      (ii) A POSITIVE DIRECTION.  [CW04]: "In the same paper, Justesen and
+          Hoholdt also gave AN UPPER BOUND FOR THE RADIUS OF THE HAMMING BALLS
+          CONTAINING A CONSTANT OR LESS NUMBER OF CODEWORDS."  *** That is the
+          shape of the GRAND LIST-DECODING CHALLENGE itself, for MDS codes,
+          twenty-five years early. ***
+    So [JH01] is MIS-SHELVED HERE: it is not purely a "bad words" paper.  It is
+    the earliest two-sided list-decoding-of-MDS paper in the corpus, and its
+    Theorem 2 (above) is only its negative half.
+    STATUS: NOT LOCAL — IEEE-IT 47(4), paywalled; everything above is quoted
+    through [CW04] and [ABF26].  Obtaining it is C56.
   THM 3.16 ([CW07]).  Fix q, C := RS[F_q,L,k], |L| = n.  Let t be least with
     C(n,t)/q^{t-k} <= 1 and delta := 1 - t/n.  A polynomial-time algorithm
     outputting Lambda(C,delta,f) for every f yields a RANDOMIZED POLYNOMIAL-TIME
@@ -73,7 +108,12 @@ HOW EACH ONE MISSES THE PRIZE'S CELL
   constant rate, growing n. ***
 
 LIMITATIONS
-  L1. None is local; all quoted through [ABF26] §3.2.
+  L1. None is local EXCEPT [CW07], whose primary this corpus does hold under the
+      [CW04] label (`_pdf/chengwan_list_bdd_rs.pdf`; see
+      `hardness_of_decoding_rs.txt` §2).  The rest are quoted through [ABF26]
+      §3.2 — and for [JH01] that is now known to be a REAL loss, not a
+      formality: [ABF26] reports its Theorem 2 and omits both its counting bound
+      and its positive radius bound (see the inset under Thm 3.14).
   L2. [BKR06]'s dependence on extension-field structure is the single most
       important caveat in this group and is stated by [ABF26] explicitly.
   L3. [CW07]'s conclusion is conditional on the discrete-log assumption being

@@ -434,6 +434,65 @@ cites.
    Fiat–Shamir round."* Naming it is a point in the paper's favour: it shows
    where the real deployed risk currently sits.
 
+### Findings from the 2026-08-26 reread of `LANDING.md` + `THE_PROOF.md`
+
+45. **The ĝ threshold everyone in this corpus attributes to Cheng–Wan is
+   Justesen–Høholdt's, 2001.** [CW04] calls it *"a simple bound given by
+   Justesen and Hoholdt [10]"*, and reference [10] is exactly `LANDING.md`
+   §5.2's [JH01]. It is stated there **"on the average"** — an explicit
+   first-moment count, i.e. the annealed side, named as such twenty-five years
+   before [CS25] gave it that name. **The bound at the centre of the Grand
+   List-Decoding Challenge has a 2001 provenance the corpus was not citing.**
+46. **And [JH01] proves the positive direction too, which no secondary here
+   reports.** [CW04], immediately after: *"In the same paper, Justesen and
+   Hoholdt also gave an upper bound for the radius of the Hamming balls
+   containing a constant or less number of codewords."* That is the Grand
+   List-Decoding Challenge's own statement — a radius below which lists stay
+   bounded — for MDS codes, in 2001. [ABF26] §3.2's Theorem 3.14 quotes only
+   [JH01]'s *negative* Theorem 2, so the corpus has been seeing half the paper.
+   **Obtaining [JH01] is now the single highest-value unfetched reference
+   (C56).**
+47. **A transcription hazard worth stating once, because it bit this corpus.**
+   The arXiv PDF text layer **drops fraction bars**: [CW04]'s
+   `C(n,g)/q^{g−k}` extracts as `C(n,g)·q^{g−k}`, which is the same symbols in
+   the wrong relation and *increases* in `g`, so no smallest-`g` threshold
+   exists. `LANDING.md` had it right; `hardness_of_decoding_rs.txt` had it
+   wrong until 2026-08-26. **Every displayed quotient pulled from a PDF in this
+   corpus should be checked against the rendered page, not the text layer.**
+48. **`LANDING.md` §12's "Not local" list is stale — all 13 checked references
+   are now on the shelf.** [GG25] 2025/2054, [Hab25] 2025/2110, [Hab24]
+   2024/1571, [DG25] 2025/2010, [GCXK25] 2025/870, [GKL24] 2024/1810, [Zei24]
+   2024/1843, [ACFY25] 2024/1586, [BGKS20] 2019/336, [CGHLL26] 2026/532,
+   [FS25] 2025/2197, [Jo26] 2026/891, [BCGM25] 2025/2051 are all in
+   `refs/lit/_pdf/` (filed by ePrint number — which is why a filename grep for
+   the citation key finds nothing), and [BKS18], [AHIV17], [ST20], [Eli57],
+   [Joh62] and [AGL24] all have dedicated entries. What is *genuinely* still not local, and
+   the list worth keeping, is four items: **[JH01]** (C56), **[BKR10]**
+   (paywalled; reproduced in [AGGZ25] §5), **[JLR26]** (withdrawn), **[HHM25]**
+   (unpublished), plus **[TZ24]** Math. Z. 306(3), needed only if a constant is
+   quoted.
+49. **`THE_PROOF.md` §1's deployed-scope sentence is right for the *proven*
+   column and needs one clause for the *conjectured* one.** S-two's own example
+   parameters ([CGHLL26] §5.5) come in two columns: **Table 5** is the proven
+   Johnson-regime configuration (`θ < 1−√ρ` throughout — the sentence holds
+   exactly), while **Table 6** runs at `θ` just under the **Elias radius**, on
+   Conjectures 1–2 — `log₂(1−θ) = 2.65` against `log₂(1−r_E) = 2.79` at
+   `ρ = ⅛`, i.e. **θ ≈ 0.842 versus a Johnson radius of 0.646**. So a deployed
+   system already *publishes* a conjectured configuration above Johnson, and
+   the tightness counterexample is aimed precisely at that column. **This
+   strengthens the scope paragraph rather than weakening it**: it names the
+   real target instead of a hypothetical "capacity-seeking proposal", and
+   Table 6's own `1−r_E` values reproduce `TABLE_1_deficit.txt` Case B to 3–4
+   decimals (finding 25).
+50. **Two Cheng–Wan labels, one paper — and a third paper hiding behind the
+   third label.** `LANDING.md` §5.2's [CW07] (SIAM J. Comput. 37(1)) and
+   `hardness_of_decoding_rs.txt`'s [CW04] (FOCS'04) are the **same work**;
+   [CW08] *Complexity of decoding positive-rate Reed–Solomon codes* is a
+   **different, later** paper that removes the rate→0 restriction and appears
+   in `LANDING.md` **not at all**. Pick one label for the first before the
+   bibliography freezes, and add the second — it is the one whose hardness
+   result survives at constant rate, which is the deployed regime.
+
 ---
 
 ## The plan

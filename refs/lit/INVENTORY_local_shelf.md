@@ -41,6 +41,48 @@ monodromy / exponential-sums / physics threads in `notes/`.
 table does not mean a file is unused. The five Spine B files above should be
 added to §12.
 
+## 2026-08-26 — `LANDING.md` §12's "Not local" list, rechecked
+
+The reread of `LANDING.md` re-tested every reference §12 lists as *"Not local
+(cited above from the papers that quote them)"*. **Thirteen of them are now on
+the shelf**, fetched during phases 2–6 and filed in `refs/lit/_pdf/` **by ePrint
+number**, which is why a filename grep for the citation key finds nothing:
+
+| §12 says "not local" | actually at |
+|---|---|
+| [GG25] 2025/2054 | `_pdf/2025-2054.pdf` |
+| [Hab25] 2025/2110 | `_pdf/2025-2110.pdf` |
+| [Hab24] 2024/1571 | `_pdf/2024-1571.pdf` |
+| [DG25] 2025/2010 | `_pdf/2025-2010.pdf` |
+| [GCXK25] 2025/870 | `_pdf/2025-870.pdf` |
+| [GKL24] 2024/1810 | `_pdf/2024-1810.pdf` |
+| [Zei24] 2024/1843 | `_pdf/2024-1843.pdf` |
+| [ACFY25] (WHIR) 2024/1586 | `_pdf/2024-1586.pdf` |
+| [BGKS20] (DEEP-FRI) 2019/336 | `_pdf/2019-336.pdf` |
+| [CGHLL26] 2026/532 | `_pdf/2026-532.pdf` |
+| [FS25] 2025/2197 | `_pdf/2025-2197.pdf` |
+| [Jo26] 2026/891 | `_pdf/2026-891.pdf` |
+| [BCGM25] 2025/2051 | `_pdf/2025-2051.pdf` |
+
+[BKS18], [AHIV17], [ST20], [Eli57], [Joh62] and [AGL24] all have dedicated
+entries: `bks18_worstcase_to_averagecase.txt`, `ahiv17_ligero.txt`,
+`st20_generalized_singleton_bound.txt`,
+`eli57_johnson62_the_classical_radii.txt` (covers both [Eli57] and [Joh62]) and
+`random_rs_reaches_capacity.txt` ([AGL24]).
+
+**What is genuinely still not local**, and is the list worth keeping in §12:
+
+| ref | why | status |
+|---|---|---|
+| **[JH01]** Justesen–Høholdt, IEEE-IT 47(4):1604–1609, 2001 | paywalled | **ACTION_ITEMS C56 — now the highest-value unfetched reference in the corpus**, because [CW04] reveals it contains both the `C(n,g)/q^{g−k}` counting bound *and* a positive bounded-list radius bound, and [ABF26] quotes neither |
+| **[BKR10]** | paywalled | reproduced in [AGGZ25] §5; recorded as unobtainable |
+| **[JLR26]** | withdrawn by the authors | recorded as unobtainable |
+| **[HHM25]** | unpublished | recorded as unobtainable |
+| **[TZ24]** Math. Z. 306(3) | not fetched | needed only if a constant is quoted (C43) |
+
+Note the same caveat as the recommendation above: this is a note *about* §12, not
+an edit to it.
+
 ## The one follow-up this sweep generated
 
 `gyxk_2607.10572.pdf` §1 cites **[YZ26]** — "a syndrome-space approach for

@@ -91,9 +91,31 @@ LOCAL   refs/lit/_pdf/{guruswami_vardy_mds_hardness, chengwan_list_bdd_rs,
   ATTRIBUTION [CW04] SUPPLIES AND `LANDING.md` DOES NOT: the counting bound
   itself is due to *** JUSTESEN AND HØHOLDT *** — "No negative result is known
   about the list decodability of Reed–Solomon codes, EXCEPT A SIMPLE BOUND GIVEN
-  BY JUSTESEN AND HØHOLDT [10]".  (`LANDING.md` §5.2 lists [JH01] separately as
-  "Theorem 3.14, high-rate examples, prime fields included" — same authors, and
-  worth checking whether it is the same paper.  See C55.)
+  BY JUSTESEN AND HØHOLDT [10]".
+  *** C55 RESOLVED (2026-08-26): [CW04]'s REFERENCE [10] IS EXACTLY [JH01]. ***
+  Read from [CW04]'s own bibliography: "[10] Jorn Justesen and Tom Hoholdt.
+  Bounds on list decoding of MDS codes.  IEEE Transactions on Information
+  Theory, 47(4):1604-1609, 2001." — character-for-character `LANDING.md` §5.2's
+  [JH01] (Theorem 3.14) and this corpus's @article{JH01,...} in
+  `bad_words_for_structured_rs.txt`.  THREE CONSEQUENCES:
+   (a) THE ĝ THRESHOLD IS JH01'S BOUND, NOT CHENG–WAN'S.  [CW04] is the paper
+       that USES it, to power a discrete-log reduction.  Wherever this corpus
+       (or the paper) attributes C(n,g)/q^{g−k} it should cite *** [JH01], with
+       [CW04] as the reduction built on top. ***
+   (b) [CW04] STATES IT WITH A QUALIFIER THE CORPUS HAD NOT RECORDED: the count
+       is "C(n,g) / q^{g−k}  *** ON THE AVERAGE ***".  So it is explicitly a
+       FIRST-MOMENT / AVERAGING count over Hamming balls — the ANNEALED side,
+       named as such in 2001.  This independently confirms the fraction form of
+       the transcription correction above (an averaged count must decrease in g).
+   (c) *** JH01 ALSO PROVES THE POSITIVE DIRECTION, AND NO SECONDARY IN THIS
+       CORPUS SAYS SO. ***  [CW04], immediately after: "In the same paper,
+       Justesen and Hoholdt ALSO GAVE AN UPPER BOUND FOR THE RADIUS OF THE
+       HAMMING BALLS CONTAINING A CONSTANT OR LESS NUMBER OF CODEWORDS."
+       THAT IS THE GRAND LIST-DECODING CHALLENGE'S OWN STATEMENT — a radius
+       below which lists stay bounded — proved for MDS codes in 2001.  [ABF26]
+       §3.2's Theorem 3.14 quotes only JH01's NEGATIVE Theorem 2 (constant block
+       length, high rate), so the corpus has been seeing half of that paper.
+       *** [JH01] IS NOT LOCAL (IEEE-IT, paywalled).  NEW GAP C56. ***
 
   ==> *** n − √(nk) IS THE JOHNSON RADIUS AND n − ĝ IS A FIRST-MOMENT COUNTING
   THRESHOLD.  SO THE "OPEN WINDOW" [CW04] NAMES IN 2004 IS *THE SAME WINDOW*

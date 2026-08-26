@@ -592,6 +592,29 @@ RELATION TO THE_PROOF
       With S-two's Table 6 in hand the scope claim can be made SHARP rather
       than rhetorical: state which θ S-two actually runs at (log2(1-θ) column)
       and whether the construction's δ* is above or below it.
+      *** DONE, 2026-08-26 (reread of THE_PROOF §1).  THE ANSWER IS TWO-COLUMN,
+      AND IT STRENGTHENS THE SCOPE PARAGRAPH RATHER THAN WEAKENING IT. ***
+      THE_PROOF §1 says "Deployed STARK/FRI parameters lie at or below Johnson."
+      For S-two's PROVEN column (Table 5) that is exactly right — Appendix A
+      confines it to θ ∈ [δ/2, 1-sqrt(1-δ)) by construction, so it CANNOT
+      exceed Johnson.  For the CONJECTURED column (Table 6) it is not:
+        rho = 1/8 (beta=3), n = 2^20:  log2(1-theta) = 2.65  ==>  theta = 0.8407
+                                       log2(1-r_E)   = 2.79  ==>  r_E   = 0.8554
+                                       Johnson 1-sqrt(rho)   =       0.6464
+      *** S-TWO'S PUBLISHED CONJECTURED CONFIGURATION RUNS AT theta = 0.841,
+      WHICH IS 0.19 ABOVE JOHNSON AND 0.015 BELOW THE ELIAS RADIUS. ***  Same
+      shape at every rate: Table 6's theta sits just under r_E by design (that
+      IS Conjectures 1-2's content), and r_E is far above Johnson.
+      SO THE PRECISE SENTENCE IS:  deployed systems run at or below Johnson in
+      their PROVEN configurations; the configurations that go above Johnson are
+      exactly the ones resting on the entropy-form conjectures — WHICH IS WHERE
+      A TIGHTNESS COUNTEREXAMPLE BELONGS.  That names a real, published target
+      (S-two Table 6) instead of a hypothetical "capacity-seeking proposal",
+      and it costs the scope claim nothing, because delta* = 1-rho-a*/n sits
+      ABOVE r_E only at rho=1/2 and below it at 1/4, 1/8, 1/16
+      (_tables/TABLE_1_deficit.txt) — i.e. the construction does not threaten
+      Table 6's operating point either, it BOUNDS how far that column could
+      ever be pushed.
 
   R2. *** THE PRIME-FIELD CONJECTURE IS THE CLOSEST PUBLISHED ANALOGUE OF
       THE_PROOF'S THESIS, AND SHOULD BE CITED AS SUCH — CAREFULLY. ***
