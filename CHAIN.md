@@ -2565,6 +2565,33 @@ subset-sum, decided by one BKZ run at rank 128**, classically cheaper than any q
 R413's dichotomy, now with the general-theorem side blocked for *stated* reasons rather than
 merely unfinished. ⟨R537⟩
 
+**B141 · The meeting is integral or modular-only; freedom is horizon-only (`a^*−1 = n/\log_2|F|`);
+and a reconciliation with `THE_RESIDUE.md`** `[P for §2; identification for §1; one scoping
+correction]` **(1) The residue in build/verify terms**: building runs leaves→root, verifying
+root→leaves, meeting at every rung — for a **clean** build the meetings are **integral** (the
+descent reproduces the numeral digit by digit in `ℤ[ζ]`, no reduction), for a **dirty** build
+**modular-only** (agreeing mod `𝔭`, disagreeing over `ℤ`). **The residue is exactly the values
+whose meeting is modular-only.** Explains two measured facts — the clean census is exactly
+`p`-independent (B135), and every *integral* instrument (determinant, Bellman, fold, slack law) is
+**structurally** blind to it (B131). **(2) The answer point without a census**: the builder
+controls the leaves and nothing above (the fold forces every rung), and his leverage on the
+certificate is exactly that choice — the codeword and quotient in `g = u + V_S·h` are invisible to
+`γ`. So freedom is horizon-only (`n` bits, before `γ`) and cost is per-rung (one field element per
+condition):
+> ### `a^*−1 = n/\log_2|F| = 4096` ⟹ `a^* = 4097`, `δ^* ≈ 1 − ρ − 1/\log_2|F|`
+
+agreeing with the structured-census route (B135) and the list threshold (B139) — **three
+independent derivations of one rung**, and the only one needing no census. **(3) Scoping
+correction**: `notes/THE_RESIDUE.md` (2026-07-21) already states the residue in three cousin
+forms — **(R6)** cyclotomic divisibility (`𝔭` divides every syndrome, nonzero in char 0) = TIV;
+**(R8)** half-window odd-frequency lift uniqueness `[THM]` = the spectral parity split; **(R5)**
+split-BCH low-weight codewords. *The residue was stated a month before this session.* Genuinely
+new here: the **norm mechanism** (B137), the **small-subgroup + smoothing diagnosis** (B140), and
+(1)–(2) above. Addendum §8 appended to that file rather than rewriting it. **⚠ Tension flagged**:
+(R8) reports mod-`p` lift multiplicity matching the counting heuristic to within a percent, while
+B137 reports accident counts erratic against the same heuristic — different quantities, but to be
+reconciled before either is quoted. ⟨R538⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim

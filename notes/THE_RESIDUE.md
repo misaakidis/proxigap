@@ -288,3 +288,56 @@ The `w = 2` object `R_3(μ_s) ≤ Cs³` at `s ≈ √p` — the campaign's origi
 challenge (`degree_capacity_dichotomy.md`). Its own residue (`max|W| ≪ √(n log n)`, the
 mixed subgroup sum) is a real and interesting open problem, but closing it would not close
 the challenge. Do not re-derive the challenge from it.
+
+---
+
+## 8. Addendum — session R517–R538 (2026-08-26)
+
+*Appended, not rewritten: §§0–7 stand. This session produced two further equivalent forms, one
+new mechanism, and a diagnosis of why the general theorem is out of reach. Where a form below is
+a cousin of an existing one, it says so.*
+
+**(R9) Integral vs modular-only meeting.** Building runs leaves → root, verifying root → leaves,
+and they meet at every rung. For a **clean** build the meetings are **integral** — the verifier's
+descent reproduces the builder's numeral digit by digit as an identity in `ℤ[ζ]`, no reduction
+anywhere. For a **dirty** build they are **modular-only** — the two sides agree mod `𝔭` and would
+not agree over `ℤ`. **(R) = bound the values whose meeting is modular-only.** Explains two
+measured facts: the clean census is exactly `p`-independent (255 / 8 / 25 at every prime tested,
+B135), and every integral instrument — determinant, Bellman, fold, slack law — is *structurally*
+blind to the residue (B131). Cousin of **(R6)**; the new content is the build/verify reading and
+the blindness it explains. `⟨R538, B141⟩`
+
+**(R10) Norm divisibility, with a derived bound.** An accident at `p` ⟺ `p \mid N(v)` for a
+nonzero ternary `v`; **the norms are a fixed finite `p`-independent set determined by the ring**,
+so accidents are pure divisibility of a precomputed list. Parseval (`Σ_σ|σ(v)|^2 = L·w`) plus
+AM-GM give `|N(v)| ≤ w^{L/2}`, **verified attained** (ratio `1.0000`; `w{=}2→2^4`, `w{=}3→3^4`,
+`w{=}7→7^4` at `L{=}8`). Three consequences: **`w ≥ p^{2/L}` — the weight floor, derived**;
+`p > L^{L/2}` ⟹ **zero accidents**; and **AM-GM equality ⟺ spectral flatness**, so *large primes
+need flat vectors* — which is why flatness kept appearing. Not previously in this file.
+`⟨R534, B137⟩`
+
+**The answer point, without any census.** The builder controls the leaves and nothing above (the
+fold forces every rung), and his leverage on the certificate is exactly that choice — the codeword
+and quotient are invisible to `γ`. So freedom is horizon-only and cost is per-rung:
+`a^*−1 = n/\log_2|F|`. Agrees with the structured-census and list routes — three independent
+derivations of one rung. `⟨R538, B141⟩`
+
+**Why no general theorem — two independent obstructions** (`⟨R537, B140⟩`). By orthogonality the
+count is `\frac1p\sum_λ\prod_i(1+2\cos(2πλω^i/p))`, whose error is governed by **Gauss sums over
+the multiplicative subgroup `μ_N`**. (i) At the answer point `N = p^{1/32}`, while nontrivial
+subgroup bounds need `|G| > p^{δ}` with `δ ≈ 1/4` — far outside the known range. (ii) `𝔭 ⊂ ℤ^L`
+⟹ `𝔭^* ⊇ ℤ^L` ⟹ `λ_1(𝔭^*) ≤ 1` ⟹ smoothing `η_ε(𝔭) ≳ 1.3`, above the ternary cube's
+per-coordinate spread of `1` — **the volume heuristic is not justified.** This is adjacent to §5's
+"exponential sums" and "geometry of numbers" rows but is a *different* reason: small-subgroup, and
+smoothing. It also explains why our own accident estimates are erratic at every measurable scale.
+
+**What is NOT blocked.** Per instance the question has density `128\log_23/256 = 0.79 < 0.9408` —
+low-density subset-sum, decided by **one BKZ run at rank 128**, cheaper classically than by any
+quantum method. **Honest final form: the dichotomy** — MCA holds at `δ^*` unless the named prime
+admits a short ternary vector at rank 128, and that is decidable per instance.
+
+**⚠ Tension to resolve before the paper.** (R8) records that the mod-`p` lift multiplicity
+"is measured to match the counting heuristic to within a percent". B137 records that toy-scale
+*accident counts* are erratic against the same kind of heuristic (0 where 21 predicted, 32 where 3
+predicted). Different quantities — lift multiplicity vs accident count — but the two statements
+should be reconciled before either number is quoted.
