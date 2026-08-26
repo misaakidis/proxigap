@@ -237,7 +237,19 @@ cites.
 20. **S-two's domain is the circle curve, not a 2-power multiplicative coset** —
    but [HLP24] Appendix A transfers correlated agreement to circle codes, so the
    right claim is "applies after an Appendix-A-style transfer".
-21. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
+21. **Two independent 2026 papers report that the local-property machinery does
+   not reach proximity gaps** — [YZ26] §1.1 states it flatly, and [GG25] §5
+   records having *tried* the cast and found it doesn't fit (their Def 2.26 needs
+   pairwise-distinct codewords; containment needs "no ℓ+2 all equal"). Their
+   workaround costs `|𝔽| > a^{2ℓ+2}` and they call it "quite lossy", explicitly
+   inviting a reworking. From the authors who built the machinery.
+22. **Correlated agreement reaches circle codes for free — *because* it is
+   domain-agnostic.** [HLP24] App. A: Thms 4/5 "do not make any assumptions on
+   the form of the evaluation domain". So the incumbents are weaker (Johnson) but
+   **portable**; a smoothness-exploiting theorem is stronger but **not**. That
+   trade is worth stating explicitly, and it corrects a softer reading I recorded
+   a round earlier.
+23. **[BCGM25] states the barrier in one sentence, from 2026**: "all known
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
@@ -260,7 +272,7 @@ Not obtained: [JLR26] arXiv 2601.10047 (404).
 `INVENTORY_local_shelf.md`. Two promoted to full entries, four folded into
 existing ones, nine identified as other threads of the repository.
 
-**Reading gaps.** Eleven of nineteen discharged, including every one originally
+**Reading gaps.** Seventeen of twenty-five discharged, including every one originally
 named as highest-value. What remains is listed in `ACTION_ITEMS.md` — chiefly
 [BCHKS25] §§6–7 (the value-distribution lemma and the construction [KKH26]
 inherits), [GG25] §§3–5, and locating [YZ26] and [JLR26].
