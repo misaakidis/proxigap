@@ -11,8 +11,9 @@ ROLE    *** THE PROBABILISTIC ENGINE BOTH [YZ26] AND [GG25] RUN ON.  [YZ26]'s
         agreement ARE NOT LOCAL PROPERTIES, so the equivalence does not deliver
         them directly. ***
         Absent from LANDING.md.  Located via [YZ26]'s bibliography.
-STATUS  Abstract, §1, §1.1 read; the LCL framework (§§2.3, 4), the equivalence
-        theorem (§6) and the local-profile analysis (§7) not read in detail.
+STATUS  Abstract, §1, §1.1 read; *** Theorem 3.10 and Proposition 6.1 (§6) read
+        in full *** — these are the statements [YZ26] imports.  The LCL framework
+        (§§2.3, 4) and §7's potential-function analysis not read in detail.
         FETCHED 2026-08-26.
 LOCAL   refs/lit/_pdf/lms25_2406.02238.pdf  (arXiv:2406.02238v7)
 
@@ -83,6 +84,41 @@ LOCALLY EQUIVALENT."
   (rho,l,L)-list-recoverable, IT ESSENTIALLY SUFFICES TO ESTABLISH THE SAME FOR
   AN RLC, and vice versa."
 
+*** THEOREM 3.10 (THRESHOLD THEOREM FOR RANDOM RS CODES) — the formal
+equivalence, read.  [ACTION ITEM C19, DISCHARGED] ***
+  Let P be a b-LCL property of codes in F_q^n with associated LOCAL PROFILE FAMILY
+  F ⊆ L(F_q^b)^n.  Let 0 < R < 1 and C = RS_{F_q}(alpha_1..alpha_n; k) with
+  k = Rn and the alpha_i sampled independently and uniformly from F_q.  Fix
+  eps > 0 with eps n >= 2b(b+1), and let q > c (4b)^{4b} k / eps for a constant
+  c > 1.  Then
+    1. R <= R_P - eps  ==>  Pr[C satisfies P]  <=  (2^b - 1) ((4b)^{4b} k/(eps q))^{eps n/(2b)} |F|;
+    2. R >= R_P + eps  ==>  Pr[C satisfies P]  >=  1 - C(b,2)(2^b - 1)((4b)^{4b} k/(eps q))^{eps n/(2b)}.
+  *** SO THE RANDOM-RS THRESHOLD IS THE SAME R_P AS THE RLC THRESHOLD — that is
+  the equivalence, and the field-size price is q > c (4b)^{4b} k/eps, i.e.
+  EXPONENTIAL IN THE LOCALITY b. ***
+
+*** PROPOSITION 6.1 — "THE TECHNICAL CORE", AND THE STATEMENT [YZ26] IMPORTS. ***
+  Let n <= q with q a prime power, b in N, and V in L(F_q^b)^n a b-LOCAL PROFILE.
+  Let 0 <= R <= 1 and eps > 0 be such that the POTENTIAL satisfies
+      *** Phi(V, U, R)  <=  - eps * dim U * n      for all U in L(F_q^b), U != {0}. ***
+  Let C = RS_{F_q}(alpha_1..alpha_n; k), k = Rn, alpha_i i.i.d. uniform.  Then
+      *** Pr[ C contains a nonzero n x b matrix satisfying V ]
+              <=  (2^b - 1) * ( (4b)^{4b} k / (eps q) )^{eps n / (2b)}. ***
+  Proved in §7 via the potential function Phi of §7.2 (§7.3: if Pi_W(S,Psi) is
+  very negative then W is probably S[Psi,alpha]-dead; §7.4: if Pi_U(S,Psi) is
+  very negative for all U then S[Psi,alpha] is probably trivial).
+  *** THIS IS EXACTLY WHAT [YZ26] §6 USES: its Lemma 6.4 shows that a high-rank
+  low-weight witness matrix X, together with U ⊆ ker(HX), would force the random
+  RS code to CONTAIN A LOCAL PROFILE OF SMALL TOTAL DIMENSION (<= tE, by the
+  sparsity of X); Proposition 6.1 says a random RS code contains no such profile
+  with high probability.  THE PROBABILISTIC HALF OF [YZ26]'s RANDOM-RS RESULT IS
+  THIS PROPOSITION. ***
+  The reduction in the proof of Thm 3.10 is worth noting: given V, one picks
+  W maximising Phi(V,W,R_V), sets D = dim W, fixes phi : F_q^b -> F_q^{b-D} with
+  ker phi = W, and passes to the (b-D)-local profile
+  V' = (phi(V_1),...,phi(V_n)) — "for C to contain V it must also contain V'",
+  by linearity.
+
 §7 — LOCAL PROFILES IN A RANDOM RS CODE (Proposition 6.1).  *** THIS IS THE PART
 [YZ26] IMPORTS. ***  §7.1 defines LOCAL POLYNOMIAL PROFILES; §7.2 builds a
 POTENTIAL FUNCTION Pi_W(S,Psi) for them; §7.3 shows that if Pi_W(S,Psi) is very
@@ -110,7 +146,13 @@ DIMENSION, WITH HIGH PROBABILITY.
   L4. The i.i.d.-evaluation-point model allows REPEATED points; the transfer to
       the distinct-point model is via Appendix A.2's comparison, and it costs
       slack (see [YZ26]'s E+ = E vs E+ = E + Omega(n)).
-  L5. §§2.3, 4, 6, 7 not read in detail here.
+  L5. §§2.3 and 4 (the LCL framework and the RLC threshold theorem) and §7's
+      potential-function analysis not read in detail; Thm 3.10 and Prop 6.1 ARE
+      read (above).
+  L6. *** THE FIELD-SIZE PRICE IS EXPONENTIAL IN THE LOCALITY: q > c(4b)^{4b}k/eps.
+      For [YZ26]'s use the relevant b is tied to the witness matrix's total local
+      dimension (<= tE), so the transfer is not cheap — this is part of why
+      [YZ26]'s random-RS alphabet requirement is q >= n 2^{O(eps^{-3})}. ***
 
 --------------------------------------------------------------------------------
 5. RELATION TO THE_PROOF.md
