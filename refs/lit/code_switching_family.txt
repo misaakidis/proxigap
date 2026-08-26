@@ -254,3 +254,38 @@ LOCAL   refs/lit/_pdf/{bmms25a_fics_facs, bmms25b_query_optimal_iopps,
   bad_words_for_structured_rs.txt    (why char 2 is the bad case)
   TO FETCH  [RR25] J. ACM 72(2) — the technique itself — C33b
             Li et al., QUASI-ABELIAN codes, ePrint 2026 — C47
+
+--------------------------------------------------------------------------------
+9. [GNR26] BOLT  (ePrint 2026/310)  — discharges C39
+--------------------------------------------------------------------------------
+  @misc{GNR26, author = {Kobi Gurkan and Andrija Novakovic and Ron D. Rothblum},
+    title = {{Bolt}: Faster {SNARKs} from Sketched Codes},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/310}, year = {2026}}
+  (Gurkan and Novakovic: Bain Capital Crypto — Novakovic is also the N of
+  [NA25] Ligerito.  Rothblum: Succinct — also an author of [KRS25], [BBH+19],
+  [BCFRRZ25] Blaze, and [RR25] code-switching.)
+
+  *** THIS IS THE [GNR26] [GG25]'s ACKNOWLEDGEMENTS THANK RON ROTHBLUM FOR
+  POINTING THEM TO, "and inquiring about RANDOM LDPCs". ***
+
+  "a new Multilinear Polynomial Commitment Scheme (MLPCS) designed for
+  high-performance SNARKs ... geared towards SNARKs for LARGE COMPUTATIONS, in
+  which PROVER SPEED IS PARAMOUNT but one can afford slightly larger proofs.
+  The construction is based on the CODE-SWITCHING PARADIGM; our core technical
+  contribution is A NEW 'PROOF-SYSTEM FRIENDLY' ERROR-CORRECTING CODE with
+  extremely efficient encoding both asymptotically and concretely."
+  NUMBERS: commitment ≈ (3+ε)·N field ADDITIONS plus a Merkle hash of size
+  (1+ε)·N field elements, against Blaze's 8N additions and 4N-size hash.
+  "for N = 2³⁰ over the field GF(2³²) Bolt's commitment time is roughly 3×–4×
+  FASTER THAN REED–SOLOMON BASED SCHEMES ... In the slower variant, the
+  proof-size is ~2MB ... its commitment time is about 20% faster than Brakedown
+  with a 5×–15× SMALLER PROOF."
+  *** A FIFTH CODE-SWITCHING SYSTEM, AND THE ONE WHOSE CONTRIBUTION IS THE *CODE*
+  RATHER THAN THE SWITCHING.  "Proof-system friendly" is the design goal made
+  explicit: the code is chosen for what the IOPP needs, not for classical coding
+  merit.  Together with SwitchFold's quasi-Abelian codes and Blaze's RAA codes,
+  THAT IS THREE NEW CODE FAMILIES INTRODUCED IN 18 MONTHS *BECAUSE* THE
+  PROXIMITY THEORY FOR REED–SOLOMON IS THE BOTTLENECK.  A short observation
+  worth making: the field is routing around the problem the prize poses, and the
+  cost is a proliferation of codes whose proximity properties are themselves
+  unproven. ***
